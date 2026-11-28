@@ -10,6 +10,8 @@ import {
   type Meter,
   meterPercent,
 } from "@/app/(app)/settings/usage/_lib/meters";
+import { ProPreviewButton } from "@/components/billing/pro-preview-button";
+import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
@@ -19,7 +21,10 @@ import { UpgradeButton } from "./upgrade-button";
 /**
  * One limit at 90% or more: the count against the cap, why, and the one
  * thing to do about it (upgrade, when this person can and checkout sells
- * that plan). `usageHref` adds a link to Plan & usage.
+ * that plan). Next to an upgrade to Pro, someone who may start a Pro
+ * preview (lib/pro-preview.ts) is offered that too, except for AI
+ * allowances, which a preview doesn't lift. `usageHref` adds a link to
+ * Plan & usage.
  */
 export function LimitCard({
   meter,
@@ -52,6 +57,12 @@ export function LimitCard({
   // the limit too (lib/invites), said under the upgrade, never instead of it.
   const limits = usePlanLimits();
   const invite = meter.id === "dynamicCodes" && limits?.inviteOffer === true;
+  const preview = offersProPreview({
+    preview: limits?.proPreview,
+    canLift: limits?.canUpgrade === true,
+    plan: upgrade?.plan,
+    ai: meter.id === "aiArt" || meter.id === "aiThemes",
+  });
   return (
     <div className={cn("space-y-3", className)}>
       <div className="flex items-baseline justify-between gap-4">
@@ -75,13 +86,16 @@ export function LimitCard({
         <p className="text-muted-foreground text-xs">{meter.note}</p>
       )}
       {upgrade && (
-        <div className="pt-1">
+        <div className="space-y-3 pt-1">
           <UpgradeButton
             checkout
             onNavigate={onNavigate}
             surface={surface}
             upgrade={upgrade}
           />
+          {preview && (
+            <ProPreviewButton onStarted={onNavigate} source={surface} />
+          )}
         </div>
       )}
       {invite && (

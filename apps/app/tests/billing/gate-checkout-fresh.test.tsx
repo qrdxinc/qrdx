@@ -128,8 +128,11 @@ describe("checkout from a workspace gate outside the app shell", () => {
       buttons: true,
       waiting: true,
       askOwner: false,
+      canLift: false,
     });
     expect(seen.some((s) => s.buttons && !s.waiting)).toBe(false);
+    // Nor does it offer a Pro preview (lib/pro-preview.ts) on the cached yes.
+    expect(seen.some((s) => s.canLift)).toBe(false);
 
     // The session is now on a team this person is only a member of.
     await settle(() => answer(summary(false)));
@@ -137,6 +140,7 @@ describe("checkout from a workspace gate outside the app shell", () => {
       buttons: false,
       waiting: false,
       askOwner: true,
+      canLift: false,
     });
     expect(seen.some((s) => s.buttons && !s.waiting)).toBe(false);
   });
@@ -153,6 +157,7 @@ describe("checkout from a workspace gate outside the app shell", () => {
       buttons: true,
       waiting: false,
       askOwner: false,
+      canLift: true,
     });
   });
 

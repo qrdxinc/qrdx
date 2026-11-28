@@ -63,6 +63,8 @@ function stubDb({
       ? []
       : [{ productId: plan === "business" ? BUSINESS : "pro-id" }]) as never,
   );
+  // Nobody has a Pro preview running (packages/auth/pro-preview.ts).
+  vi.spyOn(q.proPreview, "findMany").mockResolvedValue([] as never);
 }
 
 afterEach(() => vi.restoreAllMocks());

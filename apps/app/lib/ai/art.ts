@@ -12,7 +12,7 @@ import {
 import { isArtAvailable } from "@/lib/ai/art-availability";
 import { HttpError } from "@/lib/error-response";
 import { noteLimitUsage } from "@/lib/limit-notices";
-import { getPlanForScope, getPlanLimits } from "@/lib/plans";
+import { getPaidPlanForScope, getPlanLimits } from "@/lib/plans";
 import { enforceRateLimits, getClientIp } from "@/lib/request-guards";
 import { logError } from "@/lib/shared";
 import { SubscriptionRequiredError } from "@/types/errors";
@@ -103,13 +103,15 @@ async function poolUserIds(scope: ArtScope, pooled: boolean) {
 
 /**
  * This month's AI art allowance for a scope: the plan's `aiArtPerMonth`, per
- * user, or shared by the whole team when the plan pools it (Business).
+ * user, or shared by the whole team when the plan pools it (Business). The
+ * paid plan's: a Pro preview keeps Free's allowance, since every image
+ * costs money (lib/pro-preview.ts).
  */
 export async function getArtCredits(
   scope: ArtScope,
   now = new Date(),
 ): Promise<AIArtCredits> {
-  const plan = await getPlanForScope(scope);
+  const plan = await getPaidPlanForScope(scope);
   const limits = getPlanLimits(plan);
   const pooled = Boolean(scope.organizationId && limits.aiArtPooled);
   const userIds = await poolUserIds(scope, pooled);

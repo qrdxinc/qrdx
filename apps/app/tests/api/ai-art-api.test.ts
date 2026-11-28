@@ -62,6 +62,8 @@ vi.mock("@/lib/shared", async (importOriginal) => ({
 vi.mock("@/lib/plans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/plans")>()),
   getPlanForScope: async () => state.plan,
+  // AI art reads the paid plan (a Pro preview doesn't lift it).
+  getPaidPlanForScope: async () => state.plan,
 }));
 vi.mock("@/lib/api-keys/service", () => ({
   authenticateApiKey: async (token: string) => {

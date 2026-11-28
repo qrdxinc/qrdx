@@ -82,6 +82,8 @@ export function useGateCheckout({
     buttons: sells && (answer === "yes" || answer === "waiting"),
     waiting: answer === "waiting",
     askOwner: answer === "no",
+    /** Confirmed: their plan is the one behind the gate (a Pro preview's too) */
+    canLift: answer === "yes",
   };
 }
 

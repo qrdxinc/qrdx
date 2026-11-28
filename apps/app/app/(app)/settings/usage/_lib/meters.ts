@@ -202,6 +202,11 @@ export interface MeterCap {
   /** null = unlimited; 0 = not on this plan */
   limit: number | null;
   /**
+   * The plan this cap comes from when it isn't the workspace's: AI art
+   * during a Pro preview stays at the paid plan's (lib/pro-preview.ts)
+   */
+  plan?: Plan;
+  /**
    * Of `limit`, what invites added (dynamic codes in the owner's own
    * workspace, lib/code-limit.ts); absent or 0 when nothing
    */

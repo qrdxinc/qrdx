@@ -24,6 +24,7 @@ import {
   oauthApp,
   organization,
   passkey,
+  proPreview,
   qrCode,
   qrCodeTag,
   qrCodeVersion,
@@ -603,6 +604,16 @@ export function exportQueries(userId: string) {
       .from(subscription)
       .where(eq(subscription.userId, userId))
       .orderBy(asc(subscription.createdAt)),
+
+    // The free Pro preview, if they started one (lib/pro-preview.ts).
+    proPreview: db
+      .select({
+        startedAt: proPreview.startedAt,
+        endsAt: proPreview.endsAt,
+        source: proPreview.source,
+      })
+      .from(proPreview)
+      .where(eq(proPreview.userId, userId)),
   };
 }
 

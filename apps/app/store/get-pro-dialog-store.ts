@@ -11,6 +11,12 @@ export type UpgradePayer = "workspace" | "self";
 
 export interface UpgradeDialogOptions {
   payer?: UpgradePayer;
+  /**
+   * The gate is an AI allowance (AI chat requests, AI art images). A Pro
+   * preview leaves those at Free's (lib/pro-preview.ts), so the dialog
+   * doesn't offer one.
+   */
+  ai?: boolean;
 }
 
 interface GetProDialogState {
@@ -18,6 +24,8 @@ interface GetProDialogState {
   /** The plan the dialog highlights: the lowest one with the locked feature. */
   plan: PaidPlan;
   payer: UpgradePayer;
+  /** An AI allowance's gate (UpgradeDialogOptions.ai) */
+  ai: boolean;
   /**
    * The app shell's answer for the open workspace (an owner or billing
    * member: PlanLimitsProvider sets it); null outside the shell.
@@ -35,14 +43,16 @@ export const useGetProDialogStore = create<GetProDialogState>()((set) => ({
   isOpen: false,
   plan: "pro",
   payer: "workspace",
+  ai: false,
   shellCanUpgrade: null,
   openGetProDialog: () =>
-    set({ isOpen: true, plan: "pro", payer: "workspace" }),
+    set({ isOpen: true, plan: "pro", payer: "workspace", ai: false }),
   openUpgradeDialog: (plan, options = {}) =>
     set({
       isOpen: true,
       plan: plan === "business" ? "business" : "pro",
       payer: options.payer ?? "workspace",
+      ai: options.ai ?? false,
     }),
   closeGetProDialog: () => set({ isOpen: false }),
   setShellCanUpgrade: (value) => set({ shellCanUpgrade: value }),

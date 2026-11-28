@@ -212,6 +212,19 @@
       "unavailable": "Le paiement n’est pas disponible pour le moment.",
       "rateLimited": "Trop de tentatives de paiement. Réessayez dans quelques minutes."
     },
+    "proPreview": {
+      "start": "Essayez Pro gratuitement pendant {days, number} jours",
+      "note": "Aucune carte requise, et rien n’est facturé à la fin de l’essai. L’art IA et le chat IA restent limités au quota du plan Gratuit.",
+      "started": "Votre aperçu Pro est actif jusqu’au {date}.",
+      "errors": {
+        "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
+        "notEligible": "L’aperçu Pro est réservé aux comptes n’ayant jamais eu d’abonnement.",
+        "unavailable": "L’aperçu Pro n’est pas disponible ici pour le moment.",
+        "signIn": "Connectez-vous pour démarrer un aperçu Pro.",
+        "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+        "failed": "L’aperçu Pro n’a pas démarré. Réessayez dans un instant."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Changer de thème"
     }
@@ -8733,7 +8746,13 @@
             "usage": "Utilisation",
             "limitsAndBillingForName": "Limites et facturation de {name}.",
             "planUsage": "Plan et utilisation",
-            "countedForName": "Comptabilisé pour {name}."
+            "countedForName": "Comptabilisé pour {name}.",
+            "proPreview": {
+              "title": "Aperçu Pro",
+              "endsOn": "Aperçu Pro, se termine le {date}.",
+              "whenItEnds": "Rien ne cesse de fonctionner à la fin : vos codes continuent de rediriger, et les nouveaux éléments comptent de nouveau dans les limites du plan Gratuit. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’aperçu.",
+              "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici."
+            }
           }
         },
         "webhooks": {
@@ -9960,6 +9979,16 @@
       "button": "Créer un code dynamique",
       "reply": "Si quelque chose vous a freiné, répondez à cet e-mail. Une personne lit chaque réponse.",
       "reason": "Vous recevez cet e-mail parce que vous avez créé un compte QRdx il y a quelques jours et que vous n’avez pas encore créé de code dynamique. QRdx ne l’envoie qu’une fois."
+    },
+    "proPreviewEnding": {
+      "subject": "Votre essai de QRdx Pro se termine le {date}",
+      "greeting": "Bonjour {name},",
+      "ends": "Votre essai gratuit de Pro se termine le {date}. Rien ne vous sera facturé.",
+      "after": "Rien de ce que vous avez créé ne cesse de fonctionner : vos QR codes dynamiques continuent de rediriger et vos pages restent en ligne. Votre compte repasse à Gratuit : les nouveaux codes, pages et autres éléments sont de nouveau soumis aux limites du plan Gratuit.",
+      "keep": "Si vous souhaitez conserver Pro, vous pouvez l’acheter avant ou après la fin de l’essai.",
+      "button": "Voir les prix de Pro",
+      "reply": "Si quelque chose vous a gêné, répondez à cet e-mail. Une personne lit chaque réponse.",
+      "reason": "Vous recevez ce message parce que vous avez commencé un essai de Pro sur QRdx. QRdx l’envoie une seule fois, peu avant la fin de l’essai."
     },
     "paymentFailed": {
       "subject": "Votre dernier paiement QRdx n’a pas abouti",

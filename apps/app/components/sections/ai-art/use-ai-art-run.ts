@@ -126,9 +126,11 @@ export function useAIArtRun({ store, onSignedOut }: UseAIArtRunOptions) {
   const showError = (error: MyErrorResponseType | null, title: string) => {
     if (error?.code === "AI_NOT_CONFIGURED") return;
     if (error?.code === "SUBSCRIPTION_REQUIRED") {
-      // The workspace's plan: the dialog checks who may lift it.
+      // The workspace's paid plan: the dialog checks who may lift it. AI
+      // art isn't lifted by a Pro preview, so it offers none.
       openUpgradeDialog(
         creditsRef.current?.plan === "pro" ? "business" : "pro",
+        { ai: true },
       );
     }
     if (!error) {

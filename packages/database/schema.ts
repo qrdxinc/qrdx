@@ -475,6 +475,30 @@ export const checkoutSession = pgTable(
   ]
 );
 
+// Pro previews (apps/app/lib/pro-preview.ts): a free, no-card taste of Pro
+// that someone who never had a subscription starts once, by pressing a
+// button. While `ends_at` is ahead their own plan counts as Pro for limits
+// and features (apps/app/lib/plans.ts getPlan, packages/auth/pro-preview.ts),
+// AI allowances excepted; after it nothing changes here and nothing stops
+// working, it simply no longer counts. One row per person, never reused:
+// the primary key keeps a second start (or two at once) from adding
+// another. `source` is the button or page it was started from
+// (lib/checkout-surface.ts names). Deleted with the account.
+export const proPreview = pgTable(
+  "pro_preview",
+  {
+    userId: text("user_id")
+      .primaryKey()
+      .references(() => user.id, { onDelete: "cascade" }),
+    startedAt: timestamp("started_at").notNull().defaultNow(),
+    endsAt: timestamp("ends_at").notNull(),
+    source: text("source"),
+  },
+  // The reminder before the end (apps/app/lib/email/pro-preview-ending.tsx)
+  // looks previews up by when they end.
+  (table) => [index("pro_preview_ends_at_idx").on(table.endsAt)]
+);
+
 export const integration = pgTable(
   "integration",
   {
@@ -2131,7 +2155,8 @@ export const lifecycleEmail = pgTable(
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
-    // "activation-nudge", "free-scan-milestone" or "new-customer"
+    // "activation-nudge", "free-scan-milestone", "new-customer" or
+    // "pro-preview-ending"
     kind: text("kind").notNull(),
     subject: text("subject").notNull(),
     createdAt: timestamp("created_at").notNull().defaultNow(),
