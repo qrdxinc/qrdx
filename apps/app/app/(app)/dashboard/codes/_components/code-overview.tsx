@@ -140,13 +140,18 @@ export function CodeOverview({
               {t("opens")}
             </p>
             <a
-              className="inline-flex max-w-full items-center gap-1 text-sm break-all hover:underline"
+              className="flex max-w-full items-start gap-1 text-sm hover:underline"
               href={code.destinationUrl}
               rel="noopener noreferrer nofollow"
               target="_blank"
+              title={code.destinationUrl}
             >
-              {code.destinationUrl}
-              <ExternalLink className="text-muted-foreground size-3.5 shrink-0" />
+              {/* A long address (a data link can run to five lines) shows
+                  its first two; the whole of it is the link and its title. */}
+              <span className="line-clamp-2 min-w-0 break-all">
+                {code.destinationUrl}
+              </span>
+              <ExternalLink className="text-muted-foreground mt-0.5 size-3.5 shrink-0" />
             </a>
           </div>
         </CardContent>
