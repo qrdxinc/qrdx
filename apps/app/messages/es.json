@@ -212,6 +212,19 @@
       "unavailable": "El pago no está disponible aquí ahora mismo.",
       "rateLimited": "Demasiados intentos de pago. Inténtalo de nuevo en unos minutos."
     },
+    "proPreview": {
+      "start": "Prueba Pro gratis durante {days, number} días",
+      "note": "No necesitas tarjeta y no se cobra nada cuando termina. El arte con IA y el chat con IA se mantienen en el límite del plan Gratis.",
+      "started": "Tu prueba de Pro está activa hasta el {date}.",
+      "errors": {
+        "alreadyUsed": "Ya usaste tu prueba de Pro.",
+        "notEligible": "La prueba de Pro es para cuentas que nunca han tenido una suscripción.",
+        "unavailable": "La prueba de Pro no está disponible aquí en este momento.",
+        "signIn": "Inicia sesión para empezar una prueba de Pro.",
+        "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+        "failed": "La prueba de Pro no se inició. Inténtalo de nuevo en un momento."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Cambiar tema"
     }
@@ -527,7 +540,7 @@
       "items": {
         "free": {
           "question": "¿QRdx es realmente gratis? ¿Hay límites ocultos?",
-          "answer": "Sí. Crear, personalizar y descargar códigos QR estáticos es gratis y no requiere cuenta: códigos ilimitados, todas las opciones de diseño ({bodyPatterns, number} patrones de cuerpo, {eyeShapes, number} formas de ojo de esquina y {eyeCentres, number} centros de ojo, degradados, logos, marcos y arte Logo QR o Image QR) y descargas en PNG, JPG, SVG, PDF, EPS y TIFF. No hay marcas de agua ni anuncios. Los códigos estáticos guardan tu contenido en el propio código, así que nunca caducan y no tienen límite de escaneos. Una cuenta gratuita añade 10 códigos QR dinámicos, 3 páginas alojadas, {historyYears, plural, one {# año} other {# años}} de analíticas de escaneo, 10 temas guardados y 5 generaciones de temas con IA; Pro ({proMonthly}/mes o {proYearly}/año) y Business ({businessMonthly}/mes o {businessYearly}/año) amplían esos límites."
+          "answer": "Sí. Crear, personalizar y descargar códigos QR estáticos es gratis y no requiere cuenta: códigos ilimitados, todas las opciones de diseño ({bodyPatterns, number} patrones de cuerpo, {eyeShapes, number} formas de ojos de esquina y {eyeCentres, number} centros de ojo, degradados, logos, marcos y arte Logo QR o Image QR) y descargas en PNG, JPG, SVG, PDF, EPS y TIFF. No hay marcas de agua ni anuncios. Los códigos estáticos guardan tu contenido en el propio código, así que nunca caducan y no tienen límites de escaneo. Una cuenta gratuita añade 10 códigos QR dinámicos, 3 páginas alojadas, {historyYears, plural, one {# año} other {# años}} de analíticas de escaneo, 10 temas guardados y 5 generaciones de temas con IA al mes; Pro ({proMonthly}/mes o {proYearly}/año) y Business ({businessMonthly}/mes o {businessYearly}/año) amplían esos límites."
         },
         "signup": {
           "question": "¿Necesito registrarme o crear una cuenta?",
@@ -747,7 +760,7 @@
         "pagesWhiteLabel": "{count}, marca blanca",
         "pagesNoFooter": "{count}, sin pie de página",
         "themesShared": "{count}, compartidos con tu equipo",
-        "aiThemesTotal": "{count} en total",
+        "aiThemesTotal": "{count} al mes",
         "aiArtPooled": "{count}, compartidos por equipo",
         "noTeams": "1 (sin equipos)",
         "storage": "{size} ({perFile} por archivo)",
@@ -3230,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "Generador de códigos QR con IA: diseña códigos QR a partir de un prompt",
-    "metaDescription": "Describe un código QR y la IA de QRdx lo diseña, lo repara hasta que la puntuación de escaneo sea Excelente y te pregunta antes de modificar tu editor. Las cuentas Gratis incluyen {count, number} solicitudes de IA.",
+    "metaDescription": "Describe un código QR y la IA de QRdx lo diseña, lo repara hasta que la puntuación de escaneo sea Excelente y pregunta antes de cambiar tu editor. Las cuentas Gratis tienen {count, number} solicitudes de IA al mes.",
     "artLink": "O convierte un enlace en arte QR con IA que se puede escanear",
     "chat": {
       "upgrade": "Pásate a Pro para solicitudes ilimitadas",
@@ -3593,7 +3606,9 @@
         "pluginsHint": {
           "noneListed": "Aún no están en sus tiendas: instala desde el código fuente.",
           "someListed": "Algunos se instalan desde el código fuente por ahora."
-        }
+        },
+        "switchToDark": "Cambiar a modo oscuro",
+        "switchToLight": "Cambiar a modo claro"
       },
       "publishButton": {
         "published": "Publicado",
@@ -5531,7 +5546,15 @@
       "generate": "Generar",
       "content": "Contenido",
       "design": "Diseño",
-      "art": "Arte"
+      "art": "Arte",
+      "style": "Estilo",
+      "downloadYourCode": "Descarga tu código",
+      "steps": {
+        "content": "Paso 1 · Lo que abre el código",
+        "customisations": "Paso 2 · Cómo se ve",
+        "art": "Paso 2 · Una imagen en el código",
+        "ai": "Paso 2 · Describe un estilo y la IA lo diseña"
+      }
     },
     "qrPreviewPanel": {
       "sample": "Ejemplo",
@@ -8733,7 +8756,13 @@
             "usage": "Uso",
             "limitsAndBillingForName": "Límites y facturación de {name}.",
             "planUsage": "Plan y uso",
-            "countedForName": "Contabilizado para {name}."
+            "countedForName": "Contabilizado para {name}.",
+            "proPreview": {
+              "title": "Prueba de Pro",
+              "endsOn": "Prueba de Pro, termina el {date}.",
+              "whenItEnds": "Nada deja de funcionar cuando termina: tus códigos siguen redirigiendo y lo nuevo vuelve a contar para los límites de Gratis. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
+              "buyToKeep": "Para conservar Pro después, cómpralo aquí."
+            }
           }
         },
         "webhooks": {
@@ -9961,6 +9990,16 @@
       "reply": "Si algo se interpuso, responde a este correo. Una persona lee todas las respuestas.",
       "reason": "Recibes este correo porque creaste una cuenta de QRdx hace un par de días y aún no has creado un código dinámico. QRdx lo envía una sola vez."
     },
+    "proPreviewEnding": {
+      "subject": "Tu prueba de QRdx Pro termina el {date}",
+      "greeting": "Hola, {name}:",
+      "ends": "Tu prueba gratuita de Pro termina el {date}. No se cobra nada.",
+      "after": "Nada de lo que has creado deja de funcionar: tus códigos dinámicos siguen redirigiendo y tus páginas siguen activas. Tu cuenta vuelve al plan Gratis, así que los códigos, las páginas y otros elementos nuevos vuelven a contar para los límites de Gratis.",
+      "keep": "Si quieres conservar Pro, puedes comprarlo antes o después de que termine la prueba.",
+      "button": "Ver precios de Pro",
+      "reply": "Si algo te lo impidió, responde a este correo. Una persona lee cada respuesta.",
+      "reason": "Recibes este correo porque iniciaste una prueba de Pro en QRdx. QRdx lo envía una sola vez, poco antes de que termine."
+    },
     "paymentFailed": {
       "subject": "No se pudo procesar tu último pago de QRdx",
       "heading": "No se pudo procesar tu último pago",
@@ -10293,7 +10332,7 @@
       "makeDynamic": "Los códigos dinámicos viven en tu cuenta: cambia a dónde apuntan después de imprimirlos y cuenta cada escaneo.",
       "hostedPage": "Las páginas alojadas viven en tu cuenta, así que puedes cambiarlas después de imprimir.",
       "aiArt": "El arte con IA funciona con una cuenta gratuita, que incluye imágenes mensuales.",
-      "aiChat": "El diseñador con IA necesita una cuenta gratuita. Las cuentas gratuitas tienen {count, number} solicitudes en total.",
+      "aiChat": "El diseñador con IA necesita una cuenta gratuita. Las cuentas gratuitas incluyen {count, number} solicitudes al mes.",
       "uploadFrame": "Subir tus propios marcos requiere una cuenta gratuita.",
       "publishFrame": "Compartir un marco con la comunidad requiere una cuenta gratuita.",
       "communityAction": "Dar me gusta, guardar como marcador, copiar y publicar diseños de la comunidad requiere una cuenta gratuita.",

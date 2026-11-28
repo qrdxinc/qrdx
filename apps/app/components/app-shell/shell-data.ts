@@ -19,11 +19,14 @@ import { canStillEarnFromInvites } from "@/lib/invites/bonus";
 import { can } from "@/lib/permissions";
 import {
   cheapestPlanWith,
+  getPaidPlan,
+  getPaidPlanForScope,
   getPlan,
   getPlanForScope,
   getPlanLimits,
   type Plan,
 } from "@/lib/plans";
+import { getProPreviewSummary } from "@/lib/pro-preview";
 import { getActiveWorkspace, TwoFactorRequiredError } from "@/lib/scope";
 import { logError } from "@/lib/shared";
 import { workspaceHref } from "@/lib/workspace-paths";
@@ -42,9 +45,15 @@ export interface ShellData {
   workspace: ShellWorkspace;
   /** Every workspace the person is in, for the switcher (their own first) */
   workspaces: ShellWorkspace[];
-  /** Plan of the open workspace (from its owners' subscriptions). */
+  /**
+   * Plan of the open workspace (from its owners' subscriptions, or Pro
+   * while one of them has a Pro preview).
+   */
   plan: Plan;
-  /** The signed-in person's own plan (their subscription). */
+  /**
+   * The signed-in person's own paid plan (their subscription; a Pro
+   * preview leaves it at Free): the account menu's badge and billing link.
+   */
   personalPlan: Plan;
   /** May change the workspace's plan: its owners and billing members. */
   canUpgrade: boolean;
@@ -81,14 +90,29 @@ const toShellWorkspace = ({
 export async function getShellData(): Promise<ShellData | null> {
   try {
     const { scope, workspace, user } = await getActiveWorkspace();
-    const [plan, personalPlan, workspaces, seen] = await Promise.all([
+    const [
+      plan,
+      personalPlan,
+      paidPlan,
+      paidPersonalPlan,
+      workspaces,
+      seen,
+      proPreview,
+    ] = await Promise.all([
       getPlanForScope(scope),
       getPlan(scope.userId),
+      getPaidPlanForScope(scope),
+      getPaidPlan(scope.userId),
       loadWorkspaces(user),
       // Without it nothing is marked new; the rest of the chrome still works.
       getChangelogSeen(scope.userId).catch((error: unknown) => {
         logError(error as Error, { action: "app-shell.changelogSeen" });
         return null;
+      }),
+      // Without it no preview is offered; the rest still works.
+      getProPreviewSummary(scope.userId).catch((error: unknown) => {
+        logError(error as Error, { action: "app-shell.proPreview" });
+        return { eligible: false, endsAt: null };
       }),
     ]);
     const isTeam = !workspace.own;
@@ -116,8 +140,9 @@ export async function getShellData(): Promise<ShellData | null> {
       workspace: toShellWorkspace(workspace),
       workspaces: workspaces.map(toShellWorkspace),
       plan,
-      personalPlan,
+      personalPlan: paidPersonalPlan,
       canUpgrade,
+      // A Pro preview counts here: more workspaces are a Pro feature.
       canCreateWorkspace: getPlanLimits(personalPlan).teams,
       codes,
       limits: {
@@ -125,12 +150,13 @@ export async function getShellData(): Promise<ShellData | null> {
         canUpgrade,
         checkoutOpen: getCheckoutOpen(),
         caps: withCodeBonus(
-          meterCapsFor(plan, { isTeam, personalPlan }),
+          meterCapsFor(plan, { isTeam, paidPlan, paidPersonalPlan }),
           bonus,
         ),
         isTeam,
         usageHref: workspaceHref(workspace.slug, "/settings/usage"),
         inviteOffer,
+        proPreview,
       },
       changelogSeen: seen && { viewerId: scope.userId, ...seen },
     };
@@ -156,9 +182,9 @@ export async function getShellData(): Promise<ShellData | null> {
 export async function getShellLimitWarnings(): Promise<Meter[]> {
   try {
     const { scope } = await getActiveWorkspace();
-    // AI theme requests are the person's one-time allowance on Free, used in
-    // the playground (which says so when it runs out); once used up it
-    // would sit here for good, so it stays on Plan & usage only.
+    // AI theme requests are the person's own monthly allowance on Free, used
+    // in the playground (which says so when it runs out), so they stay on
+    // Plan & usage only.
     const usage = await getUsageMeters(scope, {
       cappedOnly: true,
       skip: ["aiThemes"],

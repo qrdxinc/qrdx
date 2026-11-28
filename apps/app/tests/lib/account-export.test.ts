@@ -333,6 +333,7 @@ describe("exportQueries", () => {
         "pageVersions",
         "pages",
         "passkeys",
+        "proPreview",
         "profile",
         "scanPage",
         "scannedCodes",

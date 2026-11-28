@@ -1,16 +1,11 @@
 "use client";
 
-import { Separator } from "@repo/design-system/components/ui/separator";
 import { useMemo } from "react";
 import { useThemesData } from "@/lib/hooks/themes/use-themes-data";
 import { useAIQRGenerationCore } from "@/lib/hooks/use-ai-qr-generation-core";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { useQREditorStore } from "@/store/editor-store";
 import { useThemePresetStore } from "@/store/theme-preset-store";
-import { ThemeToggle } from "../../theme-toggle";
-import ContrastChecker from "../contrast-checker";
-import { CodeButton } from "./code-button";
-import { CopySVGButton } from "./copy-svg-button";
 import { DownloadButton } from "./download-button";
 import { EditButton } from "./edit-button";
 import { MoreMenu } from "./more-menu";
@@ -24,21 +19,22 @@ interface ActionBarButtonsProps {
   onSaveClick: () => void;
   onShareClick: (id?: string) => void;
   isSaving: boolean;
-  codeDialogOpen: boolean;
-  setCodeDialogOpen: (open: boolean) => void;
   /**
-   * "mobile": Share and Download live in the bottom bar instead, and More
-   * (a bottom drawer there) is pinned by ActionBar outside the scrolling row.
+   * "mobile": Undo, Redo and More only; Share and Download live in the
+   * bottom bar, and Save, Reset and the rest open from More (a drawer).
    */
   layout?: "desktop" | "mobile";
 }
 
+/**
+ * The design actions: history on the left, then the labelled actions
+ * (Save or Publish, Share), More with everything else, and Download, the
+ * one thing everyone came for, last and in the primary colour.
+ */
 export function ActionBarButtons({
   onSaveClick,
   onShareClick,
   isSaving,
-  codeDialogOpen,
-  setCodeDialogOpen,
   layout = "desktop",
 }: ActionBarButtonsProps) {
   const { themeState, resetToCurrentPreset, hasUnsavedChanges } =
@@ -69,65 +65,61 @@ export function ActionBarButtons({
   const editDisabled = !isMounted || isGenerating;
   const shareDisabled = !isMounted || isGenerating;
   const saveDisabled = !isMounted || isGenerating;
-  const contrastDisabled = !isMounted || isGenerating;
   const undoRedoDisabled = !isMounted || isGenerating;
 
-  return (
-    <div className="flex w-full items-center justify-between gap-1">
-      <div className="flex items-center gap-1">
+  if (!desktop) {
+    return (
+      <div className="flex items-center gap-0.5">
         <UndoRedoButtons disabled={undoRedoDisabled} />
-        <ResetButton onClick={handleReset} disabled={resetDisabled} />
+        <MoreMenu
+          isSaving={isSaving}
+          layout="mobile"
+          onReset={handleReset}
+          onSave={onSaveClick}
+          resetDisabled={resetDisabled}
+          saveDisabled={saveDisabled}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex w-full items-center justify-between gap-2">
+      <div className="flex items-center gap-0.5">
+        <UndoRedoButtons disabled={undoRedoDisabled} />
+        <ResetButton disabled={resetDisabled} onClick={handleReset} />
       </div>
 
       <div className="flex items-center gap-1">
-        <ContrastChecker
-          currentStyles={themeState.styles}
-          disabled={contrastDisabled}
-        />
-        <Separator
-          orientation="vertical"
-          className="mx-1 h-8! w-px bg-border"
-        />
-        <ThemeToggle />
-        <Separator
-          orientation="vertical"
-          className="mx-1 h-8! w-px bg-border"
-        />
         {isSavedPreset && (
           <EditButton
-            themeId={themeState.preset as string}
             disabled={editDisabled}
-          />
-        )}
-        {desktop && (
-          <ShareButton
-            onClick={() => onShareClick()}
-            disabled={shareDisabled}
+            themeId={themeState.preset as string}
           />
         )}
         {isSavedPreset && !hasUnsavedChanges() ? (
           <PublishButton
-            themeId={themeState.preset as string}
+            disabled={isGenerating}
             isPublished={isPublished}
+            themeId={themeState.preset as string}
             themeName={savedTheme?.name}
             themeStyle={savedTheme?.style}
-            disabled={isGenerating}
           />
         ) : (
           <SaveButton
-            onClick={onSaveClick}
-            isSaving={isSaving}
             disabled={saveDisabled}
+            isSaving={isSaving}
+            labelled
+            onClick={onSaveClick}
           />
         )}
-        <CopySVGButton />
-        <CodeButton
-          dialogOpen={codeDialogOpen}
-          setDialogOpen={setCodeDialogOpen}
+        <ShareButton
+          disabled={shareDisabled}
+          labelled
+          onClick={() => onShareClick()}
         />
-        {/* On phones ActionBar pins More outside the scrolling row. */}
-        {desktop && <MoreMenu />}
-        {desktop && <DownloadButton className="ml-2" />}
+        <MoreMenu />
+        <DownloadButton className="ml-1" size="default" />
       </div>
     </div>
   );

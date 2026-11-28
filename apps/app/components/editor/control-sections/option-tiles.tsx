@@ -107,7 +107,9 @@ export function OptionGrid({
 
 /**
  * One option: a white preview well (codes are dark-on-light) with the name
- * under it. The selected tile gets a stronger border and a small check.
+ * under it, on the section's surface (no edge at rest, a soft fill on
+ * hover). The selected one gets a soft fill, a ring around its well and a
+ * small check.
  */
 export function OptionTile({
   selected,
@@ -154,10 +156,9 @@ export function OptionTile({
       }
       aria-pressed={selected}
       className={cn(
-        "group bg-card relative flex min-w-0 flex-col items-center gap-1.5 rounded-lg border p-1.5 pb-2 text-center transition-[color,background-color,border-color,transform] outline-none active:scale-[0.97]",
-        "hover:border-foreground/20 hover:bg-accent/40 focus-visible:border-foreground/30 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
-        selected &&
-          "border-foreground/40 bg-accent/60 hover:border-foreground/40",
+        "group relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl p-1.5 pb-2 text-center transition-[color,background-color,transform] outline-none active:scale-[0.97]",
+        "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
+        selected && "bg-foreground/5",
         blocked && "cursor-not-allowed opacity-45 active:scale-100",
         className,
       )}
@@ -166,7 +167,12 @@ export function OptionTile({
       title={risk ?? undefined}
       type="button"
     >
-      <span className="grid aspect-square w-full place-items-center overflow-hidden rounded-[10px] bg-white p-2 ring-1 ring-black/5 [&_svg]:max-h-full [&_svg]:max-w-full">
+      <span
+        className={cn(
+          "grid aspect-square w-full place-items-center overflow-hidden rounded-[10px] bg-white p-2 ring-1 ring-black/5 transition-shadow [&_svg]:max-h-full [&_svg]:max-w-full",
+          selected && "ring-2 ring-foreground",
+        )}
+      >
         {children}
       </span>
       <span
@@ -221,7 +227,7 @@ export function OptionGroupLabel({
 }
 
 const SMALL_TILE =
-  "group bg-card relative grid aspect-square min-w-0 place-items-center rounded-[14px] border p-1 transition-[background-color,border-color,transform] outline-none active:scale-[0.96] hover:border-foreground/20 hover:bg-accent/40 focus-visible:border-foreground/30 focus-visible:ring-ring/40 focus-visible:ring-[3px]";
+  "group relative grid aspect-square min-w-0 place-items-center rounded-[14px] p-1 transition-[background-color,transform] outline-none active:scale-[0.96] hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]";
 
 /** Small preview-only tile for the compact row; the name is its label. */
 export function CompactTile({
@@ -258,8 +264,7 @@ export function CompactTile({
       aria-pressed={selected}
       className={cn(
         SMALL_TILE,
-        selected &&
-          "border-foreground/40 bg-accent/60 hover:border-foreground/40",
+        selected && "bg-foreground/5",
         blocked && "cursor-not-allowed opacity-45 active:scale-100",
       )}
       disabled={blocked}
@@ -273,7 +278,12 @@ export function CompactTile({
       }
       type="button"
     >
-      <span className="grid size-full place-items-center overflow-hidden rounded-[10px] bg-white p-1.5 ring-1 ring-black/5 [&_svg]:max-h-full [&_svg]:max-w-full">
+      <span
+        className={cn(
+          "grid size-full place-items-center overflow-hidden rounded-[10px] bg-white p-1.5 ring-1 ring-black/5 transition-shadow [&_svg]:max-h-full [&_svg]:max-w-full",
+          selected && "ring-2 ring-foreground",
+        )}
+      >
         {children}
       </span>
       {selected && (
@@ -284,7 +294,7 @@ export function CompactTile({
       {risk && (
         <span
           aria-hidden
-          className="ring-card absolute bottom-1 left-1 size-1.5 rounded-full bg-amber-500 ring-2"
+          className="ring-background absolute bottom-1 left-1 size-1.5 rounded-full bg-amber-500 ring-2"
         />
       )}
       {isNew && !blocked && (
@@ -431,7 +441,7 @@ export function ShapePicker<T extends string>({
       className={cn(
         SMALL_TILE,
         "bg-muted/40 text-muted-foreground hover:text-foreground flex flex-col items-center justify-center gap-0 text-center",
-        open && "border-foreground/30 bg-accent text-foreground",
+        open && "bg-foreground/5 text-foreground ring-2 ring-foreground/80",
       )}
       onClick={
         inPanel ? () => (open ? closeInline() : setOpen(true)) : undefined
@@ -631,7 +641,7 @@ export function ShapePicker<T extends string>({
       {inPanel && open && (
         // biome-ignore lint/a11y/noStaticElementInteractions: Escape closes the browser from anywhere inside it.
         <div
-          className="bg-muted/30 animate-in fade-in-0 slide-in-from-top-1 mt-2 rounded-xl border p-2.5 duration-200 motion-reduce:animate-none"
+          className="animate-in fade-in-0 slide-in-from-top-1 mt-3 border-t pt-3 duration-200 motion-reduce:animate-none"
           id={browserId}
           onKeyDown={(event) => {
             if (event.key === "Escape") {

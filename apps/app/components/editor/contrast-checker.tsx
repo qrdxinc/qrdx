@@ -31,6 +31,8 @@ import { TooltipWrapper } from "../tooltip-wrapper";
 type ContrastCheckerProps = {
   currentStyles: ThemeStyles;
   disabled?: boolean;
+  /** A small text button (the Design tab's Colors section) instead of an icon. */
+  labelled?: boolean;
 };
 
 const MIN_CONTRAST_RATIO = 4.5;
@@ -92,7 +94,11 @@ function getColorDisplayText(color: ColorConfig | string | undefined): string {
   return "Radial Gradient";
 }
 
-const ContrastChecker = ({ currentStyles, disabled }: ContrastCheckerProps) => {
+const ContrastChecker = ({
+  currentStyles,
+  disabled,
+  labelled = false,
+}: ContrastCheckerProps) => {
   const tx = useTranslations("editor.contrastChecker");
   const t = useTranslations("editor.contrastChecker");
   const [filter, setFilter] = useState<"all" | "issues">("all");
@@ -215,19 +221,34 @@ const ContrastChecker = ({ currentStyles, disabled }: ContrastCheckerProps) => {
 
   return (
     <ResponsiveDialog>
-      <TooltipWrapper label={t("contrastChecker")} asChild>
+      {labelled ? (
         <ResponsiveDialogTrigger asChild>
           <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t("openContrastChecker")}
-            className="justify-start px-2"
+            className="text-muted-foreground hover:text-foreground -ml-2 h-7 gap-1.5 px-2 text-xs"
             disabled={disabled}
+            size="sm"
+            type="button"
+            variant="ghost"
           >
-            <Contrast className="h-4 w-4" />
+            <Contrast className="size-3.5" />
+            {t("contrastChecker")}
           </Button>
         </ResponsiveDialogTrigger>
-      </TooltipWrapper>
+      ) : (
+        <TooltipWrapper label={t("contrastChecker")} asChild>
+          <ResponsiveDialogTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={t("openContrastChecker")}
+              className="justify-start px-2"
+              disabled={disabled}
+            >
+              <Contrast className="h-4 w-4" />
+            </Button>
+          </ResponsiveDialogTrigger>
+        </TooltipWrapper>
+      )}
 
       <ResponsiveDialogContent className="flex max-h-[95dvh] flex-col gap-0 space-y-6 overflow-hidden shadow-lg sm:max-h-[min(700px,85dvh)] sm:w-[calc(100%-2rem)] sm:max-w-4xl sm:pt-6">
         <div className="flex flex-col items-end justify-between gap-4 px-6 sm:flex-row">

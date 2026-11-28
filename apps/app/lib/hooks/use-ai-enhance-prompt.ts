@@ -29,8 +29,9 @@ export function useAIEnhancePrompt() {
         });
 
         if (normalized.code === "SUBSCRIPTION_REQUIRED") {
-          // AI requests follow the person's own subscription.
-          openUpgradeDialog("pro", { payer: "self" });
+          // AI requests follow the person's own subscription (not a Pro
+          // preview).
+          openUpgradeDialog("pro", { payer: "self", ai: true });
         }
 
         toast.error(t("anErrorOccurred"), {

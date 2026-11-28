@@ -1,0 +1,167 @@
+import { Skeleton } from "@repo/design-system/components/ui/skeleton";
+import { cn } from "@repo/design-system/lib/utils";
+import { type ReactNode, use } from "react";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
+
+/**
+ * The pieces the dashboard's loading.tsx files are built from. Each copies
+ * the layout classes of the component it stands in for (named in its
+ * comment), so a page's skeleton is the size of the page and nothing moves
+ * when the page arrives.
+ */
+
+/** The busy region every dashboard skeleton sits in, with "Loading…" for screen readers. */
+export function LoadingRegion({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const t = use(getAppTranslations("app.dashboard.loading"));
+  return (
+    <div
+      aria-busy="true"
+      aria-live="polite"
+      className={cn("space-y-6", className)}
+    >
+      <span className="sr-only">{t("loading")}</span>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * PageHeader (components/app-shell/page-header.tsx): a title, usually a
+ * description, and the actions on the right. `title` replaces the title
+ * bar when the real title holds more than text (an avatar).
+ */
+export function PageHeaderSkeleton({
+  children,
+  description = true,
+  title,
+}: {
+  children?: ReactNode;
+  description?: boolean;
+  title?: ReactNode;
+}) {
+  return (
+    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0 space-y-1">
+        {title ?? <Skeleton className="h-7 w-40 md:h-8" />}
+        {description && (
+          <div className="flex h-5 items-center md:h-6">
+            <Skeleton className="h-4 w-72 max-w-full" />
+          </div>
+        )}
+      </div>
+      {children && (
+        <div className="flex shrink-0 flex-wrap gap-2">{children}</div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The list pages' title row (codes-header.tsx, pages/page.tsx,
+ * barcodes-header.tsx): the title with the count beside it from sm up, and
+ * the buttons on the right. `switcher` is for the codes and barcodes
+ * titles, which sit in the folder switcher's button (40px tall).
+ */
+export function ListHeaderSkeleton({
+  children,
+  switcher = false,
+}: {
+  children?: ReactNode;
+  switcher?: boolean;
+}) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <Skeleton className={cn("h-8 w-36", switcher && "my-1 w-44")} />
+        <Skeleton className="hidden h-4 w-16 sm:block" />
+      </div>
+      {children && (
+        <div className="flex shrink-0 items-center gap-2">{children}</div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The usage box (components/limits/cap-meter.tsx) the codes and pages
+ * lists show under their title: a label row, the bar and a note.
+ */
+export function CapMeterSkeleton() {
+  return (
+    <div className="flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:gap-6">
+      <div className="min-w-0 flex-1 space-y-2">
+        <div className="flex h-5 items-center justify-between gap-3">
+          <Skeleton className="h-4 w-44 max-w-full" />
+          <Skeleton className="h-4 w-16 shrink-0" />
+        </div>
+        <Skeleton className="h-1.5 w-full rounded-full" />
+        <Skeleton className="h-4 w-80 max-w-full" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The Filter and Display toolbar with its search field (codes-toolbar.tsx,
+ * pages-toolbar.tsx, barcodes-toolbar.tsx): two pill buttons on the left,
+ * the search field filling the rest of the row from sm up.
+ */
+export function ListToolbarSkeleton() {
+  return (
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+      <div className="flex gap-2">
+        <Skeleton className="h-9 w-24 rounded-full" />
+        <Skeleton className="h-9 w-24 rounded-full" />
+      </div>
+      <Skeleton className="h-9 flex-1 sm:ml-auto sm:max-w-sm" />
+    </div>
+  );
+}
+
+/**
+ * One row of a list in its card view (codes-cards.tsx, pages/page.tsx):
+ * the checkbox from sm up, the square code when the list shows one
+ * (`code`, the codes list), the round icon, two lines of text, then
+ * `children` (a date, a scans pill) and the row's menu on the right.
+ */
+export function ListRowSkeleton({
+  children,
+  code = false,
+}: {
+  children?: ReactNode;
+  code?: boolean;
+}) {
+  return (
+    <div className="bg-card flex items-center gap-3 rounded-xl border px-3 py-3 sm:px-4">
+      <Skeleton className="size-4 shrink-0 rounded-[4px] max-sm:hidden" />
+      {code && <Skeleton className="size-11 shrink-0 rounded-md" />}
+      <Skeleton className="size-8 shrink-0 rounded-full" />
+      <div className="min-w-0 flex-1 space-y-1.5 py-0.5">
+        <Skeleton className="h-4 w-1/3 max-w-48" />
+        <Skeleton className="h-3 w-1/2 max-w-64" />
+      </div>
+      {children}
+      <Skeleton className="size-8 shrink-0 rounded-full" />
+    </div>
+  );
+}
+
+/** ListPagination (_components/list-pagination.tsx): the summary and the page-size and pager buttons. */
+export function ListPaginationSkeleton() {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <Skeleton className="h-4 w-36 max-w-full" />
+      <div className="flex items-center gap-2">
+        <Skeleton className="h-8 w-24" />
+        <Skeleton className="h-8 w-20" />
+        <Skeleton className="h-8 w-16" />
+      </div>
+    </div>
+  );
+}

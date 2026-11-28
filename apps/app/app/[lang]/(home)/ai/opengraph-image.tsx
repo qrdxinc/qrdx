@@ -22,6 +22,6 @@ export default async function Image({
     title: "Design a QR code from a prompt",
     description:
       "Say what the code should open and how it should look. The AI checks the scan score and repairs the design until it's Great.",
-    footer: `Free accounts include ${AI_REQUEST_FREE_TIER_LIMIT} AI requests`,
+    footer: `Free accounts include ${AI_REQUEST_FREE_TIER_LIMIT} AI requests a month`,
   });
 }

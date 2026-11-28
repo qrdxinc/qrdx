@@ -1,10 +1,12 @@
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import type { EmailOTPOptions } from "better-auth/plugins";
+import { reviewSignIn } from "./review-sign-in";
 import {
   EMAIL_CHANGE_UNAVAILABLE,
   REQUEST_EMAIL_CHANGE_PATH,
   SEND_SIGN_IN_CODE_PATH,
+  SIGN_IN_CODE_RATE_LIMITED,
   SIGN_IN_CODES_UNAVAILABLE,
 } from "./sign-in-code-rules";
 
@@ -20,6 +22,8 @@ import {
  *   per-address limit and how to run work after the answer (Next's after()).
  * Email verification and password reset codes are not used; their endpoints
  * are disabled in ./server.ts.
+ * The reviewer account (./review-sign-in.ts) is the one exception: its
+ * sign-in code is fixed, so nothing is sent for it.
  */
 
 /** Delivers one code. Throw when it couldn't be sent. */
@@ -169,7 +173,7 @@ const ERRORS: Record<
   "sign-in": {
     notSent: SIGN_IN_CODE_NOT_SENT,
     notSentMessage: "We couldn't send a sign-in code right now.",
-    rateLimited: "SIGN_IN_CODE_RATE_LIMITED",
+    rateLimited: SIGN_IN_CODE_RATE_LIMITED,
   },
   "change-email": {
     notSent: EMAIL_CHANGE_CODE_NOT_SENT,
@@ -225,7 +229,7 @@ export function emailChangeUnavailable(): APIError {
 }
 
 // Codes and addresses never go into these logs.
-function log(level: "warn" | "error", event: string, fields = {}) {
+function log(level: "info" | "warn" | "error", event: string, fields = {}) {
   console[level](JSON.stringify({ event, ...fields }));
 }
 
@@ -260,6 +264,12 @@ export const sendVerificationOTP: EmailOTPOptions["sendVerificationOTP"] =
   async ({ email, otp, type }, ctx) => {
     if (type !== "sign-in" && type !== "change-email") {
       log("warn", "auth.email_otp.ignored", { type });
+      return;
+    }
+    if (type === "sign-in" && reviewSignIn().isReviewAccount(email)) {
+      // The reviewer's code is fixed (./review-sign-in.ts): nothing to send,
+      // and the request answers "sent" as for anyone else.
+      log("info", "auth.email_otp.review_account");
       return;
     }
     const sender = (globalThis as unknown as SenderSlots)[SENDERS[type]];
@@ -351,6 +361,9 @@ async function checkCodeLimit(
  * The plugin emails a sign-in code whether or not the address has an
  * account (sign-up is on), and the limit counts by address alone, so none
  * of these answers says anything about accounts.
+ * The reviewer account (./review-sign-in.ts) gets no email, so it's let
+ * through where none can be delivered; its code requests are still counted
+ * by the per-address limit where one is registered.
  *
  * And the request-email-change endpoint (called by the app through auth.api,
  * which runs these hooks too), before the session is checked or Better Auth
@@ -372,18 +385,20 @@ export const signInCodeGate = () =>
         {
           matcher: onSendCodePath,
           handler: createAuthMiddleware(async (ctx) => {
-            const mayRequest = signInCodeLimit();
-            if (!(mayRequest && signInCodesOffered())) {
-              log("warn", "auth.email_otp.unavailable");
-              throw signInCodesUnavailable();
-            }
             // Only sign-in codes are sent from here: the endpoint refuses
             // change-email and sends nothing for the other types.
             const { email, type } = (ctx.body ?? {}) as {
               email?: unknown;
               type?: unknown;
             };
-            if (type === "sign-in") {
+            const review =
+              type === "sign-in" && reviewSignIn().isReviewAccount(email);
+            const mayRequest = signInCodeLimit();
+            if (!(review || (mayRequest && signInCodesOffered()))) {
+              log("warn", "auth.email_otp.unavailable");
+              throw signInCodesUnavailable();
+            }
+            if (type === "sign-in" && mayRequest) {
               await checkCodeLimit("sign-in", email, mayRequest);
             }
           }),

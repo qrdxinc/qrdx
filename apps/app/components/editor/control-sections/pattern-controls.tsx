@@ -230,11 +230,11 @@ export function EyeControls({
         value={preset?.id ?? ""}
       />
 
-      <div className="rounded-lg border">
+      <div className="border-t pt-1">
         <button
           aria-controls={customId}
           aria-expanded={custom}
-          className="hover:bg-accent/30 focus-visible:ring-ring/40 flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium outline-none focus-visible:ring-[3px]"
+          className="hover:bg-foreground/5 focus-visible:ring-ring/40 -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-xs font-medium outline-none focus-visible:ring-[3px]"
           onClick={() => setCustom((open) => !open)}
           type="button"
         >
@@ -255,7 +255,7 @@ export function EyeControls({
           </span>
         </button>
         {custom && (
-          <div className="space-y-4 border-t px-3 pt-3 pb-3" id={customId}>
+          <div className="space-y-4 pt-3 pb-1" id={customId}>
             <EyeOuterShapeControl />
             <EyeCentreShapeControl />
           </div>

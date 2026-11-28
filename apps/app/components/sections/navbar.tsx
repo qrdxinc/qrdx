@@ -108,7 +108,7 @@ export function Navbar() {
             className="flex w-fit items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <QrdxLogo className="block size-5 fill-secondary-foreground lg:hidden" />
-            <QrdxLogoAnimation size={28} className="hidden lg:block" />
+            <QrdxLogoAnimation size={24} className="hidden lg:block" />
             <span className="text-lg font-semibold tracking-tight text-secondary-foreground">
               QRdx
             </span>

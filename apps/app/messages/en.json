@@ -212,6 +212,19 @@
       "unavailable": "Checkout isn't available here right now.",
       "rateLimited": "Too many checkout attempts. Try again in a few minutes."
     },
+    "proPreview": {
+      "start": "Try Pro free for {days, number} days",
+      "note": "No card needed, and nothing is charged when it ends. AI art and AI chat stay at Free's allowance.",
+      "started": "Your Pro preview is on until {date}.",
+      "errors": {
+        "alreadyUsed": "You've already used your Pro preview.",
+        "notEligible": "The Pro preview is for accounts that haven't had a subscription.",
+        "unavailable": "The Pro preview isn't available here right now.",
+        "signIn": "Sign in to start a Pro preview.",
+        "rateLimited": "Too many attempts. Try again in a few minutes.",
+        "failed": "The Pro preview didn't start. Try again in a moment."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Toggle theme"
     }
@@ -527,7 +540,7 @@
       "items": {
         "free": {
           "question": "Is QRdx really free? Are there hidden limits?",
-          "answer": "Yes. Creating, customizing and downloading static QR codes is free and needs no account: unlimited codes, every design option ({bodyPatterns, number} body patterns, {eyeShapes, number} corner-eye shapes and {eyeCentres, number} eye centers, gradients, logos, frames and Logo QR or Image QR art), and PNG, JPG, SVG, PDF, EPS and TIFF downloads. There are no watermarks and no ads. Static codes store your content in the code itself, so they never expire and have no scan limits. A free account adds 10 dynamic QR codes, 3 hosted pages, {historyYears, plural, one {# year} other {# years}} of scan analytics, 10 saved themes and 5 AI theme generations; Pro ({proMonthly}/mo or {proYearly}/yr) and Business ({businessMonthly}/mo or {businessYearly}/yr) raise those limits."
+          "answer": "Yes. Creating, customizing and downloading static QR codes is free and needs no account: unlimited codes, every design option ({bodyPatterns, number} body patterns, {eyeShapes, number} corner-eye shapes and {eyeCentres, number} eye centers, gradients, logos, frames and Logo QR or Image QR art), and PNG, JPG, SVG, PDF, EPS and TIFF downloads. There are no watermarks and no ads. Static codes store your content in the code itself, so they never expire and have no scan limits. A free account adds 10 dynamic QR codes, 3 hosted pages, {historyYears, plural, one {# year} other {# years}} of scan analytics, 10 saved themes and 5 AI theme generations a month; Pro ({proMonthly}/mo or {proYearly}/yr) and Business ({businessMonthly}/mo or {businessYearly}/yr) raise those limits."
         },
         "signup": {
           "question": "Do I need to sign up or create an account?",
@@ -747,7 +760,7 @@
         "pagesWhiteLabel": "{count}, white-label",
         "pagesNoFooter": "{count}, no footer",
         "themesShared": "{count}, shared with your team",
-        "aiThemesTotal": "{count} in total",
+        "aiThemesTotal": "{count} a month",
         "aiArtPooled": "{count}, pooled per team",
         "noTeams": "1 (no teams)",
         "storage": "{size} ({perFile} per file)",
@@ -3631,7 +3644,7 @@
   },
   "ai": {
     "metaTitle": "AI QR Code Generator: Design QR Codes From a Prompt",
-    "metaDescription": "Describe a QR code and QRdx's AI designs it, repairs it until the scan score is Great and asks before changing your editor. Free accounts get {count, number} AI requests.",
+    "metaDescription": "Describe a QR code and QRdx's AI designs it, repairs it until the scan score is Great and asks before changing your editor. Free accounts get {count, number} AI requests a month.",
     "artLink": "Or turn a link into scannable AI QR art",
     "chat": {
       "upgrade": "Upgrade to Pro for unlimited requests",
@@ -3994,7 +4007,9 @@
         "pluginsHint": {
           "noneListed": "Not in their stores yet: install from source.",
           "someListed": "Some install from source for now."
-        }
+        },
+        "switchToDark": "Switch to dark mode",
+        "switchToLight": "Switch to light mode"
       },
       "publishButton": {
         "published": "Published",
@@ -5932,7 +5947,15 @@
       "generate": "Generate",
       "content": "Content",
       "design": "Design",
-      "art": "Art"
+      "art": "Art",
+      "style": "Style",
+      "downloadYourCode": "Download your code",
+      "steps": {
+        "content": "Step 1 · What the code opens",
+        "customisations": "Step 2 · How it looks",
+        "art": "Step 2 · A picture in the code",
+        "ai": "Step 2 · Describe a look and AI designs it"
+      }
     },
     "qrPreviewPanel": {
       "sample": "Sample",
@@ -9138,7 +9161,13 @@
             "usage": "Usage",
             "limitsAndBillingForName": "Limits and billing for {name}.",
             "planUsage": "Plan & usage",
-            "countedForName": "Counted for {name}."
+            "countedForName": "Counted for {name}.",
+            "proPreview": {
+              "title": "Pro preview",
+              "endsOn": "Pro preview, ends on {date}.",
+              "whenItEnds": "Nothing stops working when it ends: your codes keep redirecting, and new things count against Free's limits again. AI art and AI chat stay at Free's allowance during the preview.",
+              "buyToKeep": "To keep Pro after that, buy it here."
+            }
           }
         },
         "webhooks": {
@@ -10366,6 +10395,16 @@
       "reply": "If something got in the way, reply to this email. A person reads every reply.",
       "reason": "You're getting this because you made a QRdx account a couple of days ago and haven't made a dynamic code yet. QRdx sends this once."
     },
+    "proPreviewEnding": {
+      "subject": "Your QRdx Pro preview ends on {date}",
+      "greeting": "Hi {name},",
+      "ends": "Your free Pro preview ends on {date}. Nothing is charged.",
+      "after": "Nothing you made stops working: your dynamic codes keep redirecting and your pages stay live. Your account goes back to Free, so new codes, pages and other things count against Free's limits again.",
+      "keep": "If you want to keep Pro, you can buy it before or after the preview ends.",
+      "button": "See Pro prices",
+      "reply": "If something got in the way, reply to this email. A person reads every reply.",
+      "reason": "You're getting this because you started a Pro preview on QRdx. QRdx sends this once, shortly before it ends."
+    },
     "paymentFailed": {
       "subject": "Your last QRdx payment didn't go through",
       "heading": "Your last payment didn't go through",
@@ -10698,7 +10737,7 @@
       "makeDynamic": "Dynamic codes live in your account: change where they point after printing, and count every scan.",
       "hostedPage": "Hosted pages live in your account, so you can change them after printing.",
       "aiArt": "AI art runs on a free account, which comes with monthly images.",
-      "aiChat": "The AI designer needs a free account. Free accounts get {count, number} requests in total.",
+      "aiChat": "The AI designer needs a free account. Free accounts get {count, number} requests a month.",
       "uploadFrame": "Uploading your own frames needs a free account.",
       "publishFrame": "Sharing a frame with the community needs a free account.",
       "communityAction": "Liking, bookmarking, copying and publishing community designs needs a free account.",

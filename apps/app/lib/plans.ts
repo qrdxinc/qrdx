@@ -2,6 +2,7 @@ import "server-only";
 
 import type { EeFeature } from "@repo/auth/ee-license";
 import { registerPlanLimits } from "@repo/auth/plan-limits";
+import { hasActiveProPreview } from "@repo/auth/pro-preview";
 import { eeOnEveryPlan, type FeatureContext } from "@repo/availability";
 import { MAX_FREE_THEMES } from "@repo/config";
 import { database as db, member } from "@repo/database";
@@ -33,6 +34,15 @@ import { getMyActiveSubscription } from "./subscription";
  * Never-Hostage Guarantee: limits only block creating new things. Existing
  * dynamic codes keep redirecting on every plan, including after a downgrade,
  * a failed payment or a cancellation; scans are unlimited and never paused.
+ *
+ * Pro preview (lib/pro-preview.ts): someone who never had a subscription
+ * can start 14 days of Pro once, without a card. While it runs, getPlan
+ * counts their own plan as Pro, and so do the workspaces they pay for
+ * (getOwnerPlanForOrganization, getPlanForScope, packages/auth/plan.ts).
+ * When it ends it is the same as a Pro subscription ending: nothing stops
+ * working, new things are counted against Free's limits again. Billing
+ * state and AI allowances (AI art, AI chat requests) follow the paid plan
+ * only: getPaidPlan, getPaidPlanForScope.
  */
 export type { Plan };
 
@@ -383,35 +393,67 @@ export function planForSubscription(
     : "free";
 }
 
-/** A user's own plan, from their entitled Polar subscription. */
-export const getPlan = cache(
+/**
+ * A user's own paid plan, from their entitled Polar subscription only: what
+ * they're billed for (the pricing page, checkout, the account menu) and what
+ * sets AI allowances. Limits and features use getPlan.
+ */
+export const getPaidPlan = cache(
   async (userId: string): Promise<Plan> =>
     planForSubscription(await getMyActiveSubscription(userId)),
 );
 
 /**
+ * A user's own plan for limits and features: their paid plan, or Pro while
+ * a Pro preview runs and nothing paid gives them more (lib/pro-preview.ts).
+ */
+export const getPlan = cache(async (userId: string): Promise<Plan> => {
+  const paid = await getPaidPlan(userId);
+  if (paid !== "free") return paid;
+  return (await hasActiveProPreview(userId)) ? "pro" : "free";
+});
+
+/** An organization's owners and billing members: whose plan it gets. */
+async function payersOf(organizationId: string): Promise<string[]> {
+  const payers = await db
+    .select({ userId: member.userId, role: member.role })
+    .from(member)
+    .where(
+      and(
+        eq(member.organizationId, organizationId),
+        or(like(member.role, "%owner%"), like(member.role, "%billing%")),
+      ),
+    );
+  return payers.filter((m) => holdsPlanRole(m.role)).map((m) => m.userId);
+}
+
+/**
  * Plan for resources owned by an organization: the best plan among the
  * members who pay for it, its owners and billing members (PLAN_ROLES in
- * lib/permissions.ts; packages/auth/server.ts counts seats the same way). An
- * organization without either falls back to Free.
+ * lib/permissions.ts; packages/auth/server.ts counts seats the same way),
+ * a Pro preview included. An organization without either falls back to
+ * Free.
  */
 export const getOwnerPlanForOrganization = cache(
-  async (organizationId: string): Promise<Plan> => {
-    const payers = await db
-      .select({ userId: member.userId, role: member.role })
-      .from(member)
-      .where(
-        and(
-          eq(member.organizationId, organizationId),
-          or(like(member.role, "%owner%"), like(member.role, "%billing%")),
-        ),
-      );
+  async (organizationId: string): Promise<Plan> =>
+    highestPlan(
+      await Promise.all(
+        (await payersOf(organizationId)).map((id) => getPlan(id)),
+      ),
+    ),
+);
 
-    const plans = await Promise.all(
-      payers.filter((m) => holdsPlanRole(m.role)).map((m) => getPlan(m.userId)),
-    );
-    return highestPlan(plans);
-  },
+/**
+ * getOwnerPlanForOrganization from paid plans only (no Pro preview): what
+ * sets the workspace's AI allowances.
+ */
+export const getPaidOwnerPlanForOrganization = cache(
+  async (organizationId: string): Promise<Plan> =>
+    highestPlan(
+      await Promise.all(
+        (await payersOf(organizationId)).map((id) => getPaidPlan(id)),
+      ),
+    ),
 );
 
 /** Plan that governs a personal or team scope (see lib/scope). */
@@ -422,6 +464,19 @@ export function getPlanForScope(scope: {
   return scope.organizationId
     ? getOwnerPlanForOrganization(scope.organizationId)
     : getPlan(scope.userId);
+}
+
+/**
+ * getPlanForScope from paid plans only (no Pro preview): AI art credits
+ * (lib/ai/art.ts) and anything else that costs QRdx money per use.
+ */
+export function getPaidPlanForScope(scope: {
+  userId: string;
+  organizationId: string | null;
+}): Promise<Plan> {
+  return scope.organizationId
+    ? getPaidOwnerPlanForOrganization(scope.organizationId)
+    : getPaidPlan(scope.userId);
 }
 
 // packages/auth decides who may create more workspaces, seats, workspace SSO

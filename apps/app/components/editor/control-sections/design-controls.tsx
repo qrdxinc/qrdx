@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 
 import { type ColorConfig, getColorString } from "qrdx";
 import * as React from "react";
+import ContrastChecker from "@/components/editor/contrast-checker";
 import ControlSection, {
   sectionAnchorId,
 } from "@/components/editor/control-section";
@@ -12,6 +13,7 @@ import {
 } from "@/components/editor/gradient-picker";
 import { storedStyleDefaults } from "@/config/qr";
 import { useFrameLibrary } from "@/lib/frames/use-frame-library";
+import { useMounted } from "@/lib/hooks/use-mounted";
 import type { DesignSection } from "@/lib/playground-links";
 import type { QRStyle } from "@/types/theme";
 import { ColorPresets } from "./color-presets";
@@ -86,6 +88,9 @@ export function DesignControls({
 }: DesignControlsProps) {
   const frameShapeNames = useFrameShapeNames();
   const t = useTranslations("editor.controlSections.designControls");
+  // The contrast check's dialog is a drawer on phones, which only renders in
+  // a browser: it joins the live panel, not the server snapshot.
+  const mounted = useMounted();
   const current = React.useMemo(
     () => ({ ...storedStyleDefaults, ...styles }),
     [styles],
@@ -173,11 +178,13 @@ export function DesignControls({
             value={current.dotColor}
           />
         </div>
-        {/* Palettes sit right under the four colors they set. */}
+        {/* Palettes sit right under the four colors they set, and the
+            contrast check under them (it used to be a toolbar icon). */}
         <ColorPresets
           onApply={(colors) => onChange({ ...styles, ...colors })}
           style={current}
         />
+        {mounted && <ContrastChecker currentStyles={current} labelled />}
       </ControlSection>
 
       <ControlSection

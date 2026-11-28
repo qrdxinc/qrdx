@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 import { useAvailability } from "@/components/availability-provider";
+import { visitHref } from "@/lib/analytics/landing";
 import { type KnownCheckoutSurface, pricingHref } from "@/lib/checkout-surface";
 import { useSubscription } from "@/lib/hooks/use-subscription";
 import { type BillingInterval, type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
@@ -82,6 +83,8 @@ export function useGateCheckout({
     buttons: sells && (answer === "yes" || answer === "waiting"),
     waiting: answer === "waiting",
     askOwner: answer === "no",
+    /** Confirmed: their plan is the one behind the gate (a Pro preview's too) */
+    canLift: answer === "yes",
   };
 }
 
@@ -158,8 +161,9 @@ export function CheckoutButtons({
       setPending(null);
       if (result.reason === "sign_in") {
         // The pricing page signs them in and carries on to checkout, still
-        // from this button.
-        window.location.assign(pricingHref(surface, interval));
+        // from this button. It may be the marketing site's page (another
+        // app), so the visit's start rides along for the sign-up's record.
+        window.location.assign(visitHref(pricingHref(surface, interval)));
         return;
       }
       // The server's message is English; the page may not be.

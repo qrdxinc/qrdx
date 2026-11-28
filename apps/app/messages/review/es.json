@@ -495,6 +495,42 @@
     "source": "3f1000f6990d",
     "status": "machine"
   },
+  "nav.proPreview.start": {
+    "source": "930072f73e10",
+    "status": "machine"
+  },
+  "nav.proPreview.note": {
+    "source": "b541917bb822",
+    "status": "machine"
+  },
+  "nav.proPreview.started": {
+    "source": "4befaaf844e0",
+    "status": "machine"
+  },
+  "nav.proPreview.errors.alreadyUsed": {
+    "source": "61c523cc1f04",
+    "status": "machine"
+  },
+  "nav.proPreview.errors.notEligible": {
+    "source": "3d19b07d4762",
+    "status": "machine"
+  },
+  "nav.proPreview.errors.unavailable": {
+    "source": "8462ab5048ca",
+    "status": "machine"
+  },
+  "nav.proPreview.errors.signIn": {
+    "source": "c187ecff4d9e",
+    "status": "machine"
+  },
+  "nav.proPreview.errors.rateLimited": {
+    "source": "52eb86aa5050",
+    "status": "machine"
+  },
+  "nav.proPreview.errors.failed": {
+    "source": "605d1d702db8",
+    "status": "machine"
+  },
   "nav.themeToggle.toggleTheme": {
     "source": "6026719f081a",
     "status": "machine"
@@ -1384,7 +1420,7 @@
     "status": "machine"
   },
   "home.faq.items.free.answer": {
-    "source": "000b37bd1630",
+    "source": "dd6af51bc704",
     "status": "machine"
   },
   "home.faq.items.signup.question": {
@@ -2028,7 +2064,7 @@
     "status": "machine"
   },
   "pricing.comparison.cells.aiThemesTotal": {
-    "source": "f4f7e58a595c",
+    "source": "0e2bfc70742d",
     "status": "machine"
   },
   "pricing.comparison.cells.aiArtPooled": {
@@ -9576,7 +9612,7 @@
     "status": "machine"
   },
   "ai.metaDescription": {
-    "source": "e4d10fc42957",
+    "source": "1741371eea8e",
     "status": "machine"
   },
   "ai.artLink": {
@@ -10741,6 +10777,14 @@
   },
   "editor.actionBar.moreMenu.pluginsHint.someListed": {
     "source": "0756c2683ed2",
+    "status": "machine"
+  },
+  "editor.actionBar.moreMenu.switchToDark": {
+    "source": "fc43ea9804c7",
+    "status": "machine"
+  },
+  "editor.actionBar.moreMenu.switchToLight": {
+    "source": "bfa0cab91d75",
     "status": "machine"
   },
   "editor.actionBar.publishButton.published": {
@@ -17017,6 +17061,30 @@
   },
   "editor.qrControlPanel.art": {
     "source": "75df3579c730",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.style": {
+    "source": "7e744141b40e",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.downloadYourCode": {
+    "source": "d19c9b292274",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.steps.content": {
+    "source": "c714470f47ae",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.steps.customisations": {
+    "source": "e0b61f0844b5",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.steps.art": {
+    "source": "9188179a5b4f",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.steps.ai": {
+    "source": "3b3784aa0514",
     "status": "machine"
   },
   "editor.qrPreviewPanel.sample": {
@@ -27823,6 +27891,22 @@
     "source": "ca3871625706",
     "status": "machine"
   },
+  "app.dashboard.settings.usage.page.proPreview.title": {
+    "source": "f9778a19adfe",
+    "status": "machine"
+  },
+  "app.dashboard.settings.usage.page.proPreview.endsOn": {
+    "source": "70c49fc8c3d7",
+    "status": "machine"
+  },
+  "app.dashboard.settings.usage.page.proPreview.whenItEnds": {
+    "source": "1d262533c097",
+    "status": "machine"
+  },
+  "app.dashboard.settings.usage.page.proPreview.buyToKeep": {
+    "source": "d7ad7e58346e",
+    "status": "machine"
+  },
   "app.dashboard.settings.webhooks.page.webhooks": {
     "source": "45808d75bf89",
     "status": "machine"
@@ -31691,6 +31775,38 @@
     "source": "a63569c6442e",
     "status": "machine"
   },
+  "emails.proPreviewEnding.subject": {
+    "source": "57b87891817f",
+    "status": "machine"
+  },
+  "emails.proPreviewEnding.greeting": {
+    "source": "9f7b52b0f23b",
+    "status": "machine"
+  },
+  "emails.proPreviewEnding.ends": {
+    "source": "c22a3a4fbfea",
+    "status": "machine"
+  },
+  "emails.proPreviewEnding.after": {
+    "source": "48f125cb2930",
+    "status": "machine"
+  },
+  "emails.proPreviewEnding.keep": {
+    "source": "6fb3c68ee32f",
+    "status": "machine"
+  },
+  "emails.proPreviewEnding.button": {
+    "source": "57db8e288fc6",
+    "status": "machine"
+  },
+  "emails.proPreviewEnding.reply": {
+    "source": "ca61f95b8a76",
+    "status": "machine"
+  },
+  "emails.proPreviewEnding.reason": {
+    "source": "90e3cdecb0f0",
+    "status": "machine"
+  },
   "emails.paymentFailed.subject": {
     "source": "2929de5c074b",
     "status": "machine"
@@ -32752,7 +32868,7 @@
     "status": "machine"
   },
   "auth.reasons.aiChat": {
-    "source": "97c6317b29f7",
+    "source": "bfd2df846e7c",
     "status": "machine"
   },
   "auth.reasons.uploadFrame": {

@@ -7,8 +7,9 @@ import { isMissingSchemaError } from "@/lib/community/tables";
 
 // Lifecycle emails that go once (the lifecycle_email table): the 48-hour
 // note to accounts with no dynamic code (./activation-nudge.tsx), Free's
-// 100-scan email (./free-scan-milestone.tsx) and the note after a first
-// payment (./new-customer.tsx). A row is claimed before sending, so two
+// 100-scan email (./free-scan-milestone.tsx), the note after a first
+// payment (./new-customer.tsx) and the one before a Pro preview ends
+// (./pro-preview-ending.tsx). A row is claimed before sending, so two
 // runs at once send one email, and released when the send fails, so a
 // later run tries again. A row also stays for someone it was decided not
 // to email (the nudge for a banned account), so they aren't looked at
@@ -18,7 +19,8 @@ import { isMissingSchemaError } from "@/lib/community/tables";
 export type LifecycleKind =
   | "activation-nudge"
   | "free-scan-milestone"
-  | "new-customer";
+  | "new-customer"
+  | "pro-preview-ending";
 
 export interface LifecycleClaim {
   kind: LifecycleKind;

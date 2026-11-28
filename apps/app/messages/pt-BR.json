@@ -212,6 +212,19 @@
       "unavailable": "O checkout não está disponível agora.",
       "rateLimited": "Muitas tentativas de checkout. Tente de novo em alguns minutos."
     },
+    "proPreview": {
+      "start": "Teste o Pro grátis por {days, number} dias",
+      "note": "Não precisa de cartão e nada é cobrado quando o teste termina. A arte com IA e o chat com IA continuam no limite do plano Grátis.",
+      "started": "Seu teste do Pro está ativo até {date}.",
+      "errors": {
+        "alreadyUsed": "Você já usou seu teste do Pro.",
+        "notEligible": "O teste do Pro é para contas que nunca tiveram uma assinatura.",
+        "unavailable": "O teste do Pro não está disponível aqui no momento.",
+        "signIn": "Entre na sua conta para iniciar um teste do Pro.",
+        "rateLimited": "Muitas tentativas. Tente de novo em alguns minutos.",
+        "failed": "O teste do Pro não foi iniciado. Tente de novo daqui a pouco."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Alternar tema"
     }
@@ -527,7 +540,7 @@
       "items": {
         "free": {
           "question": "O QRdx é grátis mesmo? Existem limites escondidos?",
-          "answer": "Sim. Criar, personalizar e baixar QR codes estáticos é grátis e não exige conta: códigos ilimitados, todas as opções de design ({bodyPatterns, number} padrões de corpo, {eyeShapes, number} formatos de olho de canto e {eyeCentres, number} centros de olho, gradientes, logos, molduras e arte de Logo QR ou Image QR) e downloads em PNG, JPG, SVG, PDF, EPS e TIFF. Não há marcas d’água nem anúncios. Os QR codes estáticos guardam seu conteúdo no próprio código, então nunca expiram e não têm limite de leituras. Uma conta grátis inclui 10 QR codes dinâmicos, 3 páginas hospedadas, {historyYears, plural, one {# ano} other {# anos}} de análises de leituras, 10 temas salvos e 5 gerações de tema com IA; Pro ({proMonthly}/mês ou {proYearly}/ano) e Business ({businessMonthly}/mês ou {businessYearly}/ano) ampliam esses limites."
+          "answer": "Sim. Criar, personalizar e baixar QR codes estáticos é grátis e não exige conta: códigos ilimitados, todas as opções de design ({bodyPatterns, number} padrões de corpo, {eyeShapes, number} formatos de olho de canto e {eyeCentres, number} centros de olho, degradês, logos, molduras e arte de Logo QR ou Image QR) e downloads em PNG, JPG, SVG, PDF, EPS e TIFF. Não há marcas d’água nem anúncios. Os códigos estáticos guardam seu conteúdo no próprio código, então nunca expiram e não têm limite de leituras. Uma conta grátis inclui 10 QR codes dinâmicos, 3 páginas hospedadas, {historyYears, plural, one {# ano} other {# anos}} de análise de leituras, 10 temas salvos e 5 gerações de tema com IA por mês; Pro ({proMonthly}/mês ou {proYearly}/ano) e Business ({businessMonthly}/mês ou {businessYearly}/ano) aumentam esses limites."
         },
         "signup": {
           "question": "Preciso me cadastrar ou criar uma conta?",
@@ -747,7 +760,7 @@
         "pagesWhiteLabel": "{count}, white-label",
         "pagesNoFooter": "{count}, sem rodapé",
         "themesShared": "{count}, compartilhados com sua equipe",
-        "aiThemesTotal": "{count} no total",
+        "aiThemesTotal": "{count} por mês",
         "aiArtPooled": "{count}, compartilhadas por equipe",
         "noTeams": "1 (sem equipes)",
         "storage": "{size} ({perFile} por arquivo)",
@@ -3230,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "Gerador de QR code com IA: crie QR codes a partir de um prompt",
-    "metaDescription": "Descreva um QR code e a IA do QRdx cria o design, ajusta até a pontuação de leitura ficar Ótima e pede confirmação antes de mexer no seu editor. Contas grátis têm {count, number} solicitações de IA.",
+    "metaDescription": "Descreva um QR code e a IA do QRdx faz o design, ajusta até a nota de leitura ficar Ótima e pergunta antes de mudar o seu editor. Contas grátis têm {count, number} solicitações de IA por mês.",
     "artLink": "Ou transforme um link em arte de QR code com IA que dá para ler",
     "chat": {
       "upgrade": "Assine o Pro para solicitações ilimitadas",
@@ -3593,7 +3606,9 @@
         "pluginsHint": {
           "noneListed": "Ainda não estão nas lojas deles: instale a partir do código-fonte.",
           "someListed": "Alguns, por enquanto, só a partir do código-fonte."
-        }
+        },
+        "switchToDark": "Mudar para modo escuro",
+        "switchToLight": "Mudar para modo claro"
       },
       "publishButton": {
         "published": "Publicado",
@@ -5531,7 +5546,15 @@
       "generate": "Gerar",
       "content": "Conteúdo",
       "design": "Design",
-      "art": "Arte"
+      "art": "Arte",
+      "style": "Estilo",
+      "downloadYourCode": "Baixe seu código",
+      "steps": {
+        "content": "Passo 1 · O que o código abre",
+        "customisations": "Passo 2 · Como ele fica",
+        "art": "Passo 2 · Uma imagem no código",
+        "ai": "Passo 2 · Descreva um visual e a IA cria"
+      }
     },
     "qrPreviewPanel": {
       "sample": "Exemplo",
@@ -8733,7 +8756,13 @@
             "usage": "Uso",
             "limitsAndBillingForName": "Limites e cobrança de {name}.",
             "planUsage": "Plano e uso",
-            "countedForName": "Contabilizado para {name}."
+            "countedForName": "Contabilizado para {name}.",
+            "proPreview": {
+              "title": "Prévia do Pro",
+              "endsOn": "Prévia do Pro, termina em {date}.",
+              "whenItEnds": "Nada deixa de funcionar quando ela termina: seus códigos continuam redirecionando, e as novas criações voltam a contar nos limites do plano Grátis. Durante a prévia, a arte com IA e o chat com IA continuam na cota do plano Grátis.",
+              "buyToKeep": "Para continuar com o Pro depois disso, compre aqui."
+            }
           }
         },
         "webhooks": {
@@ -9961,6 +9990,16 @@
       "reply": "Se alguma coisa atrapalhou, responda a este e-mail. Uma pessoa lê todas as respostas.",
       "reason": "Você está recebendo este e-mail porque criou uma conta no QRdx há alguns dias e ainda não criou um código dinâmico. O QRdx envia este aviso uma única vez."
     },
+    "proPreviewEnding": {
+      "subject": "Seu período de teste do QRdx Pro termina em {date}",
+      "greeting": "Oi, {name},",
+      "ends": "Seu período de teste grátis do Pro termina em {date}. Nada será cobrado.",
+      "after": "Nada do que você criou deixa de funcionar: seus QR codes dinâmicos continuam redirecionando e suas páginas continuam no ar. Sua conta volta para o plano Grátis, então novos códigos, páginas e outros itens voltam a contar nos limites do Grátis.",
+      "keep": "Se quiser continuar com o Pro, você pode assinar antes ou depois do fim do período de teste.",
+      "button": "Ver preços do Pro",
+      "reply": "Se algo atrapalhou, responda a este e-mail. Uma pessoa lê cada resposta.",
+      "reason": "Você está recebendo este e-mail porque iniciou um período de teste do Pro no QRdx. O QRdx envia este aviso uma única vez, pouco antes do fim do teste."
+    },
     "paymentFailed": {
       "subject": "Seu último pagamento do QRdx não foi aprovado",
       "heading": "Seu último pagamento não foi aprovado",
@@ -10293,7 +10332,7 @@
       "makeDynamic": "Os códigos dinâmicos ficam na sua conta: mude para onde eles apontam depois de imprimir e conte cada leitura.",
       "hostedPage": "As páginas hospedadas ficam na sua conta, então você pode alterá-las depois de imprimir.",
       "aiArt": "A arte com IA funciona em uma conta grátis, que inclui imagens mensais.",
-      "aiChat": "O designer de IA precisa de uma conta grátis. As contas grátis têm {count, number} solicitações no total.",
+      "aiChat": "O designer de IA precisa de uma conta grátis. Contas grátis têm {count, number} solicitações por mês.",
       "uploadFrame": "Para enviar seus próprios frames, você precisa de uma conta grátis.",
       "publishFrame": "Para compartilhar um frame com a comunidade, você precisa de uma conta grátis.",
       "communityAction": "Curtir, adicionar aos favoritos, copiar e publicar designs da comunidade exige uma conta grátis.",

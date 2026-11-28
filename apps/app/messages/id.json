@@ -212,6 +212,19 @@
       "unavailable": "Pembayaran belum tersedia di sini saat ini.",
       "rateLimited": "Terlalu banyak percobaan pembayaran. Coba lagi dalam beberapa menit."
     },
+    "proPreview": {
+      "start": "Coba Pro gratis selama {days, number} hari",
+      "note": "Tidak perlu kartu, dan tidak ada biaya saat masa percobaan berakhir. Seni AI dan obrolan AI tetap pada batas paket Gratis.",
+      "started": "Pratinjau Pro Anda aktif hingga {date}.",
+      "errors": {
+        "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
+        "notEligible": "Pratinjau Pro hanya untuk akun yang belum pernah berlangganan.",
+        "unavailable": "Pratinjau Pro belum tersedia di sini saat ini.",
+        "signIn": "Masuk untuk memulai pratinjau Pro.",
+        "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
+        "failed": "Pratinjau Pro gagal dimulai. Coba lagi sebentar lagi."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Ganti tema"
     }
@@ -527,7 +540,7 @@
       "items": {
         "free": {
           "question": "Apakah QRdx benar-benar gratis? Apakah ada batasan tersembunyi?",
-          "answer": "Ya. Membuat, menyesuaikan, dan mengunduh kode QR statis gratis dan tidak memerlukan akun: kode tanpa batas, semua opsi desain ({bodyPatterns, number} pola badan, {eyeShapes, number} bentuk mata sudut, dan {eyeCentres, number} pusat mata, gradien, logo, bingkai, serta karya Logo QR atau Image QR), dan unduhan PNG, JPG, SVG, PDF, EPS, dan TIFF. Tanpa tanda air dan tanpa iklan. Kode statis menyimpan konten Anda di dalam kode itu sendiri, sehingga tidak pernah kedaluwarsa dan tidak memiliki batas pemindaian. Akun gratis menambahkan 10 kode QR dinamis, 3 halaman yang di-hosting, analitik pemindaian selama {historyYears, plural, other {# tahun}}, 10 tema tersimpan, dan 5 pembuatan tema dengan AI; Pro ({proMonthly}/bln atau {proYearly}/thn) dan Business ({businessMonthly}/bln atau {businessYearly}/thn) meningkatkan batas tersebut."
+          "answer": "Ya. Membuat, menyesuaikan, dan mengunduh kode QR statis gratis dan tidak memerlukan akun: kode tanpa batas, semua opsi desain ({bodyPatterns, number} pola badan, {eyeShapes, number} bentuk mata sudut, dan {eyeCentres, number} pusat mata, gradasi, logo, bingkai, serta karya Logo QR atau Image QR), dan unduhan PNG, JPG, SVG, PDF, EPS, dan TIFF. Tanpa watermark dan tanpa iklan. Kode statis menyimpan konten Anda di dalam kode itu sendiri, jadi tidak pernah kedaluwarsa dan tidak memiliki batas pemindaian. Akun gratis menambahkan 10 kode QR dinamis, 3 halaman yang di-hosting, analitik pemindaian selama {historyYears, plural, one {# tahun} other {# tahun}}, 10 tema tersimpan, dan 5 pembuatan tema AI per bulan; Pro ({proMonthly}/bln atau {proYearly}/thn) dan Business ({businessMonthly}/bln atau {businessYearly}/thn) meningkatkan batas tersebut."
         },
         "signup": {
           "question": "Apakah saya perlu mendaftar atau membuat akun?",
@@ -747,7 +760,7 @@
         "pagesWhiteLabel": "{count}, white-label",
         "pagesNoFooter": "{count}, tanpa footer",
         "themesShared": "{count}, dibagikan ke tim Anda",
-        "aiThemesTotal": "{count} secara total",
+        "aiThemesTotal": "{count} per bulan",
         "aiArtPooled": "{count}, digabung per tim",
         "noTeams": "1 (tanpa tim)",
         "storage": "{size} ({perFile} per file)",
@@ -3230,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "Generator Kode QR AI: Desain Kode QR dari Sebuah Prompt",
-    "metaDescription": "Deskripsikan kode QR dan AI QRdx akan merancangnya, memperbaikinya hingga skor pemindaian menjadi Great, serta meminta persetujuan sebelum mengubah editor Anda. Akun Gratis mendapat {count, number} permintaan AI.",
+    "metaDescription": "Deskripsikan kode QR dan AI QRdx akan merancangnya, memperbaikinya hingga skor pemindaian mencapai Great, serta meminta konfirmasi sebelum mengubah editor Anda. Akun Gratis mendapatkan {count, number} permintaan AI per bulan.",
     "artLink": "Atau ubah tautan menjadi seni kode QR AI yang bisa dipindai",
     "chat": {
       "upgrade": "Upgrade ke Pro untuk permintaan tanpa batas",
@@ -3593,7 +3606,9 @@
         "pluginsHint": {
           "noneListed": "Belum ada di toko mereka: pasang dari sumber.",
           "someListed": "Sebagian dipasang dari sumber untuk saat ini."
-        }
+        },
+        "switchToDark": "Beralih ke mode gelap",
+        "switchToLight": "Beralih ke mode terang"
       },
       "publishButton": {
         "published": "Dipublikasikan",
@@ -5531,7 +5546,15 @@
       "generate": "Buat",
       "content": "Konten",
       "design": "Desain",
-      "art": "Seni"
+      "art": "Seni",
+      "style": "Gaya",
+      "downloadYourCode": "Unduh kode Anda",
+      "steps": {
+        "content": "Langkah 1 · Apa yang dibuka kode",
+        "customisations": "Langkah 2 · Tampilannya",
+        "art": "Langkah 2 · Gambar di dalam kode",
+        "ai": "Langkah 2 · Deskripsikan tampilan, AI yang mendesainnya"
+      }
     },
     "qrPreviewPanel": {
       "sample": "Contoh",
@@ -8733,7 +8756,13 @@
             "usage": "Penggunaan",
             "limitsAndBillingForName": "Batas dan penagihan untuk {name}.",
             "planUsage": "Paket & penggunaan",
-            "countedForName": "Dihitung untuk {name}."
+            "countedForName": "Dihitung untuk {name}.",
+            "proPreview": {
+              "title": "Pratinjau Pro",
+              "endsOn": "Pratinjau Pro, berakhir pada {date}.",
+              "whenItEnds": "Tidak ada yang berhenti berfungsi saat pratinjau berakhir: kode Anda tetap dialihkan, dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Seni AI dan chat AI tetap pada jatah paket Gratis selama pratinjau.",
+              "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
+            }
           }
         },
         "webhooks": {
@@ -9961,6 +9990,16 @@
       "reply": "Jika ada kendala, balas email ini. Setiap balasan dibaca oleh manusia.",
       "reason": "Anda menerima email ini karena Anda membuat akun QRdx beberapa hari lalu dan belum membuat kode dinamis. QRdx hanya mengirim email ini sekali."
     },
+    "proPreviewEnding": {
+      "subject": "Pratinjau QRdx Pro Anda berakhir pada {date}",
+      "greeting": "Halo {name},",
+      "ends": "Pratinjau Pro gratis Anda berakhir pada {date}. Tidak ada biaya yang dikenakan.",
+      "after": "Semua yang Anda buat tetap berfungsi: kode dinamis Anda tetap mengalihkan dan halaman Anda tetap aktif. Akun Anda kembali ke paket Gratis, sehingga kode baru, halaman, dan hal lainnya kembali dihitung sesuai batas paket Gratis.",
+      "keep": "Jika Anda ingin tetap memakai Pro, Anda bisa membelinya sebelum atau sesudah pratinjau berakhir.",
+      "button": "Lihat harga Pro",
+      "reply": "Jika ada kendala, balas email ini. Setiap balasan dibaca oleh seorang manusia.",
+      "reason": "Anda menerima email ini karena Anda memulai pratinjau Pro di QRdx. QRdx mengirim email ini satu kali, tidak lama sebelum pratinjau berakhir."
+    },
     "paymentFailed": {
       "subject": "Pembayaran QRdx terakhir Anda tidak berhasil",
       "heading": "Pembayaran terakhir Anda tidak berhasil",
@@ -10293,7 +10332,7 @@
       "makeDynamic": "Kode dinamis tersimpan di akun Anda: ubah tujuannya setelah dicetak, dan hitung setiap pemindaian.",
       "hostedPage": "Halaman yang di-hosting tersimpan di akun Anda, sehingga Anda bisa mengubahnya setelah dicetak.",
       "aiArt": "Seni AI berjalan di akun gratis, yang menyertakan gambar bulanan.",
-      "aiChat": "Desainer AI memerlukan akun gratis. Akun gratis mendapat total {count, number} permintaan.",
+      "aiChat": "Desainer AI memerlukan akun gratis. Akun gratis mendapatkan {count, number} permintaan per bulan.",
       "uploadFrame": "Mengunggah bingkai Anda sendiri memerlukan akun gratis.",
       "publishFrame": "Membagikan bingkai ke komunitas memerlukan akun gratis.",
       "communityAction": "Menyukai, memberi bookmark, menyalin, dan memublikasikan desain komunitas memerlukan akun gratis.",

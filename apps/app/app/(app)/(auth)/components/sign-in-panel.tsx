@@ -198,7 +198,7 @@ export function SignInPanel({
   return (
     <>
       <div className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center">
-        <QrdxLogoAnimation size={52} className="mb-3" />
+        <QrdxLogoAnimation size={44} className="mb-3" />
         <Title className="text-xl font-semibold tracking-tight">
           {twoFactor
             ? secondStep

@@ -5,6 +5,7 @@ import {
   type PlanTier,
   planLimitsFor,
 } from "./plan-limits";
+import { activeProPreviewUserIds } from "./pro-preview";
 import {
   ENTITLED_SUBSCRIPTION_STATUSES,
   graceCutoff,
@@ -29,7 +30,11 @@ const BUSINESS_PRODUCT_IDS = new Set(
 // The roles that pay for a workspace (PLAN_ROLES in apps/app/lib/permissions.ts).
 const PLAN_ROLES = new Set(["owner", "billing"]);
 
-/** The best plan among these people's entitled subscriptions. */
+/**
+ * The best plan among these people's entitled subscriptions; Pro when none
+ * has one but one of them has a Pro preview running (./pro-preview.ts),
+ * like getPlan in apps/app/lib/plans.ts.
+ */
 async function bestPlanOf(userIds: string[]): Promise<WorkspacePlanTier> {
   if (userIds.length === 0) return "free";
   const subscriptions = await database.query.subscription.findMany({
@@ -46,7 +51,9 @@ async function bestPlanOf(userIds: string[]): Promise<WorkspacePlanTier> {
         )
       ),
   });
-  if (subscriptions.length === 0) return "free";
+  if (subscriptions.length === 0) {
+    return (await activeProPreviewUserIds(userIds)).size > 0 ? "pro" : "free";
+  }
   return subscriptions.some((s) => BUSINESS_PRODUCT_IDS.has(s.productId))
     ? "business"
     : "pro";
@@ -54,7 +61,8 @@ async function bestPlanOf(userIds: string[]): Promise<WorkspacePlanTier> {
 
 /**
  * A workspace's plan: the best entitled subscription among its owners and
- * billing members, like getOwnerPlanForOrganization in apps/app/lib/plans.ts.
+ * billing members (or Pro while one of them has a Pro preview), like
+ * getOwnerPlanForOrganization in apps/app/lib/plans.ts.
  */
 export async function workspacePlanTier(
   organizationId: string
@@ -85,8 +93,9 @@ export async function workspacePlanLimits(
 }
 
 /**
- * The limits of a person's own plan, from their entitled subscriptions.
- * Whether they may create more workspaces (`teams`) is decided by it.
+ * The limits of a person's own plan, from their entitled subscriptions or
+ * a Pro preview. Whether they may create more workspaces (`teams`) is
+ * decided by it.
  */
 export async function userPlanLimits(userId: string): Promise<AuthPlanLimits> {
   return planLimitsFor(await bestPlanOf([userId]));

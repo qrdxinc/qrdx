@@ -438,10 +438,9 @@ function ArtSampleGrid({
             <button
               aria-pressed={isSelected}
               className={cn(
-                "group bg-card relative flex min-w-0 flex-col items-center gap-1 rounded-lg border p-1 pb-1.5 text-center transition-[background-color,border-color,transform] outline-none active:scale-[0.97]",
-                "hover:border-foreground/20 hover:bg-accent/40 focus-visible:border-foreground/30 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
-                isSelected &&
-                  "border-foreground/40 bg-accent/60 hover:border-foreground/40",
+                "group relative flex min-w-0 flex-col items-center gap-1 rounded-xl p-1 pb-1.5 text-center transition-[background-color,transform] outline-none active:scale-[0.97]",
+                "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
+                isSelected && "bg-foreground/5",
               )}
               key={sample.id}
               onClick={() => onPick(sample)}
@@ -450,6 +449,7 @@ function ArtSampleGrid({
               <span
                 className={cn(
                   "block aspect-square w-full overflow-hidden rounded-[10px] bg-white ring-1 ring-black/5",
+                  isSelected && "ring-2 ring-foreground",
                   mode === "logo" && "p-1",
                 )}
               >

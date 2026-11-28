@@ -10,7 +10,7 @@ const LoadingSkeleton = () => (
     </div>
 
     <div className="absolute inset-0 flex items-center justify-center">
-      <QrdxLogoAnimation size={100} />
+      <QrdxLogoAnimation size={86} />
     </div>
   </div>
 );

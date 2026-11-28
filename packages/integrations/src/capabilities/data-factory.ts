@@ -405,13 +405,14 @@ export async function revokeDataProviderToken(
       await revokeSlackToken(tokens.accessToken);
       return true;
     case "zoho-crm":
-      // Zoho CRM's revoke needs only the refresh token (no client credentials)
-      if (!tokens.refreshToken) return false;
+      // Zoho Accounts' revoke takes the refresh token and the app's credentials
+      if (!(client && tokens.refreshToken)) return false;
       await revokeZohoToken({
         token: tokens.refreshToken,
         // A connection made on accounts.zoho.com keeps no server of its own
         accountsOrigin:
           str(metadata, OAUTH_TOKEN_ORIGIN_KEY) ?? ZOHO_DEFAULT_ACCOUNTS,
+        ...client,
       });
       return true;
     default:

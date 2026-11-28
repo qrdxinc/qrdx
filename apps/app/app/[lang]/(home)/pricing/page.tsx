@@ -23,7 +23,7 @@ import { isFeatureAvailable } from "@/lib/feature-availability";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { baseUrl } from "@/lib/metadata";
-import { getPlan, PLAN_LIMITS, type Plan } from "@/lib/plans";
+import { getPaidPlan, PLAN_LIMITS, type Plan } from "@/lib/plans";
 import { parseBillingInterval } from "@/lib/pricing";
 import {
   CURRENCY_COOKIE,
@@ -103,11 +103,14 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-/** The signed-in visitor's own plan; null when signed out (or unknown). */
+/**
+ * The signed-in visitor's own paid plan; null when signed out (or
+ * unknown). A Pro preview leaves it at Free, so the Pro buttons stay.
+ */
 async function currentPlan(requestHeaders: Headers): Promise<Plan | null> {
   try {
     const session = await auth.api.getSession({ headers: requestHeaders });
-    return session?.user?.id ? await getPlan(session.user.id) : null;
+    return session?.user?.id ? await getPaidPlan(session.user.id) : null;
   } catch (error) {
     logError(error as Error, { page: "/pricing" });
     return null;

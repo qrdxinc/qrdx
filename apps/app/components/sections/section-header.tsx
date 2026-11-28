@@ -1,10 +1,11 @@
 import { cn } from "@repo/design-system/lib/utils";
 import { AsciiField, type AsciiVariant } from "@/components/fx/ascii-field";
 import { GridLines } from "@/components/fx/grid-lines";
+import { SectionStrip } from "./section-strip";
 
 interface SectionHeaderProps {
   children: React.ReactNode;
-  /** Small mono label above the title, e.g. "Use cases". */
+  /** The section's short name on its opening strip, e.g. "Use cases". */
   eyebrow?: string;
   /** Hairline grid behind the header that lights up around the pointer. */
   grid?: boolean;
@@ -27,30 +28,30 @@ export function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div
-      className={cn(
-        "relative w-full h-full border-b p-10 md:p-14",
-        (grid || pattern) && "overflow-hidden",
-        className,
-      )}
-    >
-      {pattern ? (
-        <AsciiField
-          variant={pattern}
-          focus={focus}
-          seed={11}
-          className="[mask-image:radial-gradient(ellipse_75%_95%_at_50%_50%,rgba(0,0,0,0.3)_20%,black_55%,transparent_88%)]"
-        />
-      ) : (
-        grid && <GridLines cell={40} />
-      )}
-      <div className="relative max-w-xl mx-auto flex flex-col items-center justify-center gap-2">
-        {eyebrow && (
-          <p className="mb-1 font-mono text-xs tracking-wider text-muted-foreground uppercase">
-            {eyebrow}
-          </p>
+    <div className="flex h-full w-full flex-col">
+      {/* Every section opens the same way: its number and name on a ruled
+          strip, then the heading. */}
+      <SectionStrip label={eyebrow} />
+      <div
+        className={cn(
+          "relative w-full flex-1 border-b p-10 md:p-14",
+          (grid || pattern) && "overflow-hidden",
+          className,
         )}
-        {children}
+      >
+        {pattern ? (
+          <AsciiField
+            variant={pattern}
+            focus={focus}
+            seed={11}
+            className="[mask-image:radial-gradient(ellipse_75%_95%_at_50%_50%,rgba(0,0,0,0.3)_20%,black_55%,transparent_88%)]"
+          />
+        ) : (
+          grid && <GridLines cell={40} />
+        )}
+        <div className="relative mx-auto flex max-w-xl flex-col items-center justify-center gap-2">
+          {children}
+        </div>
       </div>
     </div>
   );

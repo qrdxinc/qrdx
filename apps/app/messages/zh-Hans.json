@@ -212,6 +212,19 @@
       "unavailable": "此处暂时无法结账。",
       "rateLimited": "结账尝试次数过多，请几分钟后再试。"
     },
+    "proPreview": {
+      "start": "免费试用 Pro {days, number} 天",
+      "note": "无需绑定银行卡，试用结束时不会扣费。AI 绘图和 AI 对话的额度与免费版相同。",
+      "started": "你的 Pro 试用有效期至 {date}。",
+      "errors": {
+        "alreadyUsed": "你已经使用过 Pro 试用。",
+        "notEligible": "Pro 试用仅限从未订阅过的账户。",
+        "unavailable": "Pro 试用目前在此不可用。",
+        "signIn": "请登录后开始 Pro 试用。",
+        "rateLimited": "尝试次数过多，请几分钟后再试。",
+        "failed": "Pro 试用未能开始，请稍后再试。"
+      }
+    },
     "themeToggle": {
       "toggleTheme": "切换主题"
     }
@@ -527,7 +540,7 @@
       "items": {
         "free": {
           "question": "QRdx 真的免费吗？有隐藏限制吗？",
-          "answer": "是的。创建、自定义和下载静态二维码完全免费，也无需账号：二维码数量不限，所有设计选项均可使用（{bodyPatterns, number} 种主体图案、{eyeShapes, number} 种角部定位点形状和 {eyeCentres, number} 种定位点中心、渐变、徽标、边框，以及 Logo QR 或 Image QR 艺术二维码），还可下载 PNG、JPG、SVG、PDF、EPS 和 TIFF 格式。没有水印，也没有广告。静态二维码会把内容直接存储在二维码本身中，因此永不过期，也没有扫描次数限制。免费账号可额外获得 10 个动态二维码、3 个托管页面、{historyYears, plural, one {# 年} other {# 年}}的扫描分析、10 个已保存的主题和 5 次 AI 主题生成；Pro（{proMonthly}/月或 {proYearly}/年）和 Business（{businessMonthly}/月或 {businessYearly}/年）可提高这些额度。"
+          "answer": "是的。创建、自定义和下载静态二维码免费，且无需注册账号：二维码数量不限，所有设计选项均可使用（{bodyPatterns, number} 种码身图案、{eyeShapes, number} 种角部定位点形状和 {eyeCentres, number} 种定位点中心、渐变、徽标、边框以及 Logo QR 或 Image QR 艺术码），并支持下载 PNG、JPG、SVG、PDF、EPS 和 TIFF 格式。没有水印，也没有广告。静态二维码把内容直接存储在码本身中，因此永不过期，也没有扫描次数限制。免费账号可额外使用 10 个动态二维码、3 个托管页面、{historyYears, plural, one {# 年} other {# 年}}的扫描分析、10 个已保存主题，以及每月 5 次 AI 主题生成；Pro（{proMonthly}/月或 {proYearly}/年）和 Business（{businessMonthly}/月或 {businessYearly}/年）可提高这些限额。"
         },
         "signup": {
           "question": "我需要注册或创建账号吗？",
@@ -747,7 +760,7 @@
         "pagesWhiteLabel": "{count}，白标",
         "pagesNoFooter": "{count}，无页脚",
         "themesShared": "{count}，团队共享",
-        "aiThemesTotal": "共 {count}",
+        "aiThemesTotal": "每月 {count} 个",
         "aiArtPooled": "{count}，团队内共用",
         "noTeams": "1（无团队）",
         "storage": "{size}（每个文件 {perFile}）",
@@ -3230,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "AI 二维码生成器：用一句提示词设计二维码",
-    "metaDescription": "描述你想要的二维码，QRdx 的 AI 会为你设计，并持续修复，直到扫描评分达到“优秀”，修改你的编辑器之前还会先征求你的同意。免费版账户可获得 {count, number} 次 AI 请求。",
+    "metaDescription": "描述你想要的二维码，QRdx 的 AI 就会为你设计，并不断修复，直到扫描评分达到“优秀”，修改编辑器内容前还会先征求你的同意。免费版账户每月可获得 {count, number} 次 AI 请求。",
     "artLink": "或者把链接变成可扫描的 AI 二维码艺术图",
     "chat": {
       "upgrade": "升级到 Pro，享无限次请求",
@@ -3593,7 +3606,9 @@
         "pluginsHint": {
           "noneListed": "尚未上架其应用商店：请从源码安装。",
           "someListed": "部分目前需从源码安装。"
-        }
+        },
+        "switchToDark": "切换到深色模式",
+        "switchToLight": "切换到浅色模式"
       },
       "publishButton": {
         "published": "已发布",
@@ -5531,7 +5546,15 @@
       "generate": "生成",
       "content": "内容",
       "design": "设计",
-      "art": "艺术"
+      "art": "艺术",
+      "style": "样式",
+      "downloadYourCode": "下载你的二维码",
+      "steps": {
+        "content": "第 1 步 · 二维码打开的内容",
+        "customisations": "第 2 步 · 外观设计",
+        "art": "第 2 步 · 二维码中的图片",
+        "ai": "第 2 步 · 描述外观，由 AI 设计"
+      }
     },
     "qrPreviewPanel": {
       "sample": "示例",
@@ -8733,7 +8756,13 @@
             "usage": "用量",
             "limitsAndBillingForName": "{name} 的额度与账单。",
             "planUsage": "套餐与用量",
-            "countedForName": "{name} 的统计数据。"
+            "countedForName": "{name} 的统计数据。",
+            "proPreview": {
+              "title": "Pro 试用",
+              "endsOn": "Pro 试用，将于 {date} 结束。",
+              "whenItEnds": "试用结束后，所有功能都不会失效：您的二维码仍会继续跳转，新建内容将重新计入免费版的限额。试用期间，AI 绘图和 AI 对话仍按免费版的额度计算。",
+              "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。"
+            }
           }
         },
         "webhooks": {
@@ -9961,6 +9990,16 @@
       "reply": "如果遇到了问题，请直接回复这封邮件。每一封回复都有真人阅读。",
       "reason": "你收到这封邮件，是因为你几天前注册了 QRdx 账户，但还没有创建动态二维码。QRdx 只会发送一次。"
     },
+    "proPreviewEnding": {
+      "subject": "你的 QRdx Pro 试用将于 {date} 结束",
+      "greeting": "{name}，你好：“,",
+      "ends": "你的 Pro 免费试用将于 {date} 结束，不会产生任何扣费。",
+      "after": "你创建的内容都不会失效：动态二维码会继续跳转，你的页面也会保持在线。你的账户将回到免费版，因此新建二维码、页面等内容将重新按免费版的额度计算。",
+      "keep": "如果想继续使用 Pro，可以在试用结束前或结束后购买。",
+      "button": "查看 Pro 价格",
+      "reply": "如果遇到了什么阻碍，请直接回复这封邮件。每一封回复都有真人阅读。",
+      "reason": "你收到这封邮件，是因为你在 QRdx 上开启了 Pro 试用。QRdx 只会在试用结束前不久发送这一次。"
+    },
     "paymentFailed": {
       "subject": "你最近一次 QRdx 付款未成功",
       "heading": "你最近一次付款未成功",
@@ -10293,7 +10332,7 @@
       "makeDynamic": "动态二维码保存在你的账户中：打印后仍可更改它们指向的地址，并统计每一次扫描。",
       "hostedPage": "托管页面保存在你的账户中，因此打印后仍可修改。",
       "aiArt": "AI 绘图需使用免费账户，账户每月附带一定数量的图片。",
-      "aiChat": "AI 设计师需要免费账户。免费账户共可发送 {count, number} 次请求。",
+      "aiChat": "AI 设计器需要免费账户。免费账户每月可发送 {count, number} 次请求。",
       "uploadFrame": "上传自己的边框需要免费账户。",
       "publishFrame": "向社区分享边框需要免费账户。",
       "communityAction": "点赞、收藏、复制和发布社区设计需要一个免费账户。",

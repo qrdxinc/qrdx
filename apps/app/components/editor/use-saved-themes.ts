@@ -37,13 +37,17 @@ function applyDefaultTheme(workspace: string) {
   if (pristine) applyThemePreset(defaultPresetId);
 }
 
-/** Keeps the editor's saved themes in sync with the signed-in user's workspace. */
-export function useSavedThemes() {
+/**
+ * Keeps the editor's saved themes in sync with the signed-in user's
+ * workspace. `enabled` false leaves that to another caller on the page.
+ */
+export function useSavedThemes(enabled = true) {
   const { data: session } = authClient.useSession();
   const userId = session?.user?.id ?? null;
   const workspace = session?.session.activeOrganizationId ?? "personal";
 
   useEffect(() => {
+    if (!enabled) return;
     const { loadSavedPresets, unloadSavedPresets } =
       useThemePresetStore.getState();
     if (!userId) {
@@ -58,5 +62,5 @@ export function useSavedThemes() {
     return () => {
       cancelled = true;
     };
-  }, [userId, workspace]);
+  }, [enabled, userId, workspace]);
 }

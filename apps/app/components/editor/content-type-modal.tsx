@@ -31,11 +31,7 @@ import {
   TypeIconTile,
 } from "@/components/editor/content-type-icons";
 import { DialogCloseButton } from "@/components/editor/dialog-close-button";
-import {
-  TYPE_MARK_LIFT,
-  TypeMark,
-  TypeMarkArt,
-} from "@/components/editor/type-mark";
+import { TYPE_MARK_LIFT, TypeMark } from "@/components/editor/type-mark";
 import { InfoHint } from "@/components/help/info-hint";
 import { useContentText } from "@/components/i18n/content-text";
 import { useLocalizeHref } from "@/components/i18n/locale-link";
@@ -52,6 +48,10 @@ import {
 } from "@/types/qr-content";
 
 const RECENT_KEY = "qrdx:recent-qr-types";
+
+/** The ring the current type's mark wears (the tile itself only gets a soft fill). */
+const CURRENT_MARK =
+  "ring-2 ring-foreground ring-offset-2 ring-offset-background";
 const MAX_RECENT = 4;
 const PAGES_SECTION = "hosted-pages";
 const POPULAR_SECTION = "popular";
@@ -514,17 +514,20 @@ export function ContentTypeModal({
     }
   };
 
+  // A row on the dialog's surface: no edge at rest, a soft fill on hover.
+  // The current type's mark wears a ring; the first search result (Enter
+  // picks it) gets the fill and a ring around the row.
   const renderTile = (item: PickerItem, highlighted = false) => {
     const isCurrent = item.kind === "type" && item.type === contentType;
     return (
       <button
         aria-current={isCurrent ? "true" : undefined}
         className={cn(
-          "group bg-card flex w-full min-w-0 items-center gap-3 rounded-xl border p-2.5 text-left transition-colors outline-none sm:p-3",
-          "hover:border-foreground/15 hover:bg-accent/40",
-          "focus-visible:border-foreground/25 focus-visible:bg-accent/40 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
-          isCurrent && "border-foreground/20 bg-accent/50",
-          highlighted && "border-foreground/20 bg-accent/60",
+          "group flex w-full min-w-0 items-center gap-3 rounded-xl p-2 text-left transition-colors outline-none sm:p-2.5",
+          "hover:bg-foreground/5",
+          "focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
+          isCurrent && "bg-foreground/5",
+          highlighted && "bg-foreground/5 ring-2 ring-foreground/70",
         )}
         data-picker-tile=""
         key={item.key}
@@ -532,7 +535,11 @@ export function ContentTypeModal({
         type="button"
       >
         {item.kind === "type" ? (
-          <TypeIconTile icon={item.icon} type={item.type} />
+          <TypeIconTile
+            className={isCurrent ? CURRENT_MARK : undefined}
+            icon={item.icon}
+            type={item.type}
+          />
         ) : (
           <TypeMark fallbackIcon={item.Icon} pageType={item.pageType} />
         )}
@@ -540,7 +547,7 @@ export function ContentTypeModal({
           <span className="flex items-center gap-2 text-sm leading-5 font-medium">
             <span className="truncate">{tc(item.label)}</span>
             {isCurrent && (
-              <span className="text-muted-foreground shrink-0 rounded-full border px-1.5 text-[10px] leading-4 font-medium">
+              <span className="text-muted-foreground shrink-0 text-[10px] leading-4 font-medium tracking-wider uppercase">
                 {t("current")}
               </span>
             )}
@@ -558,37 +565,37 @@ export function ContentTypeModal({
     );
   };
 
-  // Popular: visual cards (the mark on a soft wash of its colour), 4 across
-  // where the list is wide enough, 2 on phones. Same keys as the rows.
+  // Popular: the mark big, on the surface (no card, no glow behind it), 4
+  // across where the list is wide enough, 2 on phones. Same keys as the rows.
   const renderCard = (item: TypeItem) => {
     const isCurrent = item.type === contentType;
     return (
       <button
         aria-current={isCurrent ? "true" : undefined}
         className={cn(
-          "group bg-card flex w-full min-w-0 flex-col rounded-xl border text-left transition-colors outline-none",
-          "hover:border-foreground/15 hover:bg-accent/40",
-          "focus-visible:border-foreground/25 focus-visible:bg-accent/40 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
-          isCurrent && "border-foreground/20 bg-accent/50",
+          "group flex w-full min-w-0 flex-col items-center rounded-xl px-2 pt-5 pb-3 text-center transition-colors outline-none sm:px-3 sm:pb-4",
+          "hover:bg-foreground/5",
+          "focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
+          isCurrent && "bg-foreground/5",
         )}
         data-picker-tile=""
         key={item.key}
         onClick={() => selectItem(item)}
         type="button"
       >
-        <TypeMarkArt
-          className="h-[5.5rem] w-full"
-          fallbackIcon={getTypeIcon(item.icon)}
-          markClassName={TYPE_MARK_LIFT}
-          phoneSize={44}
-          size={56}
-          type={item.type}
-        />
-        <span className="block w-full min-w-0 px-3 pb-3 sm:px-4 sm:pb-4">
-          <span className="flex items-center gap-2 text-sm leading-5 font-medium">
+        <span className="grid max-sm:[scale:0.8]">
+          <TypeMark
+            className={cn(TYPE_MARK_LIFT, isCurrent && CURRENT_MARK)}
+            fallbackIcon={getTypeIcon(item.icon)}
+            size={56}
+            type={item.type}
+          />
+        </span>
+        <span className="mt-3 block w-full min-w-0">
+          <span className="flex items-center justify-center gap-2 text-sm leading-5 font-medium">
             <span className="truncate">{tc(item.label)}</span>
             {isCurrent && (
-              <span className="text-muted-foreground shrink-0 rounded-full border px-1.5 text-[10px] leading-4 font-medium">
+              <span className="text-muted-foreground shrink-0 text-[10px] leading-4 font-medium tracking-wider uppercase">
                 {t("current")}
               </span>
             )}
@@ -602,7 +609,7 @@ export function ContentTypeModal({
   };
 
   const grid =
-    "grid gap-2 sm:grid-cols-2 sm:gap-3 sm:[&>*:last-child:nth-child(odd)]:col-span-2";
+    "grid gap-1 sm:grid-cols-2 sm:gap-x-3 sm:gap-y-1 sm:[&>*:last-child:nth-child(odd)]:col-span-2";
 
   return (
     <ResponsiveDialog onOpenChange={onOpenChange} open={open}>
@@ -656,7 +663,7 @@ export function ContentTypeModal({
                     size="sm"
                     type="button"
                     variant={
-                      activeSection === section.id ? "secondary" : "outline"
+                      activeSection === section.id ? "secondary" : "ghost"
                     }
                   >
                     {tc(section.label)}
@@ -721,7 +728,7 @@ export function ContentTypeModal({
                   </section>
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center gap-3 py-10 text-center">
-                    <span className="bg-muted/40 text-foreground/80 grid size-9 place-items-center rounded-full border">
+                    <span className="bg-muted/40 text-foreground/80 grid size-9 place-items-center rounded-full">
                       <SearchNormal1 className="size-4" />
                     </span>
                     <p className="text-muted-foreground max-w-64 text-sm text-pretty">
@@ -753,14 +760,14 @@ export function ContentTypeModal({
                         return (
                           <Button
                             className={cn(
-                              "h-8 shrink-0 rounded-full px-3 text-xs",
-                              item.type === contentType && "bg-accent",
+                              "hover:bg-foreground/5 h-8 shrink-0 rounded-full px-3 text-xs",
+                              item.type === contentType && "bg-foreground/5",
                             )}
                             key={item.key}
                             onClick={() => selectItem(item)}
                             size="sm"
                             type="button"
-                            variant="outline"
+                            variant="ghost"
                           >
                             <ItemIcon className="size-3.5" />
                             {tc(item.label)}
@@ -800,7 +807,7 @@ export function ContentTypeModal({
                         )}
                       </div>
                       {section.id === POPULAR_SECTION ? (
-                        <div className="grid grid-cols-2 gap-2 sm:gap-3 @lg:grid-cols-4">
+                        <div className="grid grid-cols-2 gap-1 sm:gap-2 @lg:grid-cols-4">
                           {section.items.map((item) =>
                             item.kind === "type"
                               ? renderCard(item)

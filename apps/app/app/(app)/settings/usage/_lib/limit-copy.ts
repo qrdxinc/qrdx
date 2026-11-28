@@ -96,6 +96,7 @@ const WORDS: Record<MeterId, MeterWords> = {
     one: "AI theme request",
     many: "AI theme requests",
     short: "requests",
+    monthly: true,
   },
 };
 
@@ -183,7 +184,9 @@ export function limitCopy(meter: Meter, ctx: LimitContext): LimitCopy | null {
   if (level !== "near" && level !== "full") return null;
   const limit = meter.limit as number;
   const words = WORDS[meter.id];
-  const plan = PLAN_NAMES[ctx.plan];
+  // The cap's own plan when it isn't the workspace's (AI art in a Pro preview).
+  const capPlan = ctx.cap?.plan ?? ctx.plan;
+  const plan = PLAN_NAMES[capPlan];
   const canUpgrade = ctx.canUpgrade || PERSONAL.has(meter.id);
   const upgrade = upgradeTo(
     ctx.cap?.lift?.plan ?? null,
@@ -218,7 +221,7 @@ export function limitCopy(meter: Meter, ctx: LimitContext): LimitCopy | null {
 
   return {
     level,
-    value: meterValue(meter, ctx.plan),
+    value: meterValue(meter, capPlan),
     status: level === "full" ? "Limit reached" : "Almost full",
     reason: sentences.join(" "),
     upgrade,

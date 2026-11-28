@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@repo/analytics";
 import { toast } from "@repo/design-system";
 import { Bot, Close } from "@repo/design-system/components/icons";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
@@ -573,6 +574,14 @@ function CreditsNote({
   const short =
     typeof credits?.remaining === "number" && credits.remaining < variations;
   const { target, offer: upgrade, waiting } = useArtUpgrade(credits, short);
+  // No images left this month: Generate waits, which is this plan's limit
+  // gate (once per studio view while it lasts).
+  const noneLeft = signedIn && credits?.remaining === 0;
+  const plan = credits?.plan;
+  useEffect(() => {
+    if (noneLeft)
+      track("limit_gate_shown", { limit: "ai_art", plan: plan ?? "unknown" });
+  }, [noneLeft, plan]);
   const plans = `Free ${formatAllowance(allowances.free)}, Pro ${formatAllowance(allowances.pro)}, Business ${formatAllowance(allowances.business)} (shared by the team) images a month.`;
   if (!signedIn) {
     return (

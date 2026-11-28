@@ -28,6 +28,8 @@ import { formatBytes } from "@/lib/files/types";
 import { listOAuthApps } from "@/lib/oauth-apps/service";
 import { can } from "@/lib/permissions";
 import {
+  getPaidPlan,
+  getPaidPlanForScope,
   getPlan,
   getPlanForScope,
   getPlanLimits,
@@ -35,12 +37,15 @@ import {
   type Plan,
   planForSubscriptionProduct,
 } from "@/lib/plans";
+import { getProPreviewSummary } from "@/lib/pro-preview";
 import type { ActiveScope } from "@/lib/scope";
 import { logError } from "@/lib/shared";
 import {
+  aiRequestWindow,
   getMyActiveSubscription,
   validateSubscriptionAndUsage,
 } from "@/lib/subscription";
+import type { ProPreviewSummary } from "@/types/subscription";
 import {
   aiArtNote,
   type CheckoutOpen,
@@ -74,21 +79,37 @@ export interface PlanUsage {
   caps: MeterCaps;
   /** Paid plans checkout can sell here right now */
   checkoutOpen: CheckoutOpen;
+  /** The signed-in person's Pro preview (lib/pro-preview.ts) */
+  proPreview: ProPreviewSummary;
 }
 
 /**
- * The caps of a workspace on `plan`, and which plan lifts each. AI theme
- * requests follow the person's own subscription: a one-time allowance on
- * Free, none once they pay.
+ * The caps of a workspace on `plan`, and which plan lifts each. AI follows
+ * paid plans only (a Pro preview doesn't lift it, lib/pro-preview.ts): AI
+ * art the workspace's paid plan (`paidPlan`), AI theme requests the
+ * person's own subscription (`paidPersonalPlan`), a monthly allowance on
+ * Free (refilled on the 1st, UTC), none once they pay.
  */
 export function meterCapsFor(
   plan: Plan,
-  { isTeam, personalPlan }: { isTeam: boolean; personalPlan: Plan },
+  {
+    isTeam,
+    paidPlan = plan,
+    paidPersonalPlan,
+  }: { isTeam: boolean; paidPlan?: Plan; paidPersonalPlan: Plan },
 ): MeterCaps {
+  const caps = resolveMeterCaps(PLAN_LIMITS, plan, { isTeam });
+  const aiArt =
+    paidPlan === plan
+      ? caps.aiArt
+      : resolveMeterCaps(PLAN_LIMITS, paidPlan, { isTeam }).aiArt;
   return {
-    ...resolveMeterCaps(PLAN_LIMITS, plan, { isTeam }),
+    ...caps,
+    ...(aiArt && {
+      aiArt: paidPlan === plan ? aiArt : { ...aiArt, plan: paidPlan },
+    }),
     aiThemes:
-      personalPlan === "free"
+      paidPersonalPlan === "free"
         ? {
             limit: AI_REQUEST_FREE_TIER_LIMIT,
             lift: { plan: "pro", limit: null },
@@ -114,11 +135,17 @@ async function hasAnySubscription(userId: string): Promise<boolean> {
  */
 export async function getPlanUsage(scope: ActiveScope): Promise<PlanUsage> {
   const isTeam = !isOwnWorkspaceOf(scope.organizationId, scope.userId);
-  const [usage, own, team, billingHistory] = await Promise.all([
+  const [usage, own, team, billingHistory, proPreview] = await Promise.all([
     getUsageMeters(scope),
     getMyActiveSubscription(scope.userId),
     getTeam(scope.organizationId),
     hasAnySubscription(scope.userId),
+    getProPreviewSummary(scope.userId).catch(
+      (error: unknown): ProPreviewSummary => {
+        logError(error as Error, { action: "plan-usage.proPreview" });
+        return { eligible: false, endsAt: null };
+      },
+    ),
   ]);
 
   return {
@@ -146,6 +173,7 @@ export async function getPlanUsage(scope: ActiveScope): Promise<PlanUsage> {
     meters: usage.meters,
     caps: usage.caps,
     checkoutOpen: getCheckoutOpen(),
+    proPreview,
   };
 }
 
@@ -163,14 +191,16 @@ export async function getUsageMeters(
   }: { cappedOnly?: boolean; skip?: readonly MeterId[] } = {},
 ): Promise<{ plan: Plan; meters: MeterResult[]; caps: MeterCaps }> {
   const isTeam = !isOwnWorkspaceOf(scope.organizationId, scope.userId);
-  const [plan, personalPlan] = await Promise.all([
+  const [plan, personalPlan, paidPlan, paidPersonalPlan] = await Promise.all([
     getPlanForScope(scope),
     getPlan(scope.userId),
+    getPaidPlanForScope(scope),
+    getPaidPlan(scope.userId),
   ]);
   const limits = getPlanLimits(plan);
   // Dynamic codes invites added to a capped plan (lib/code-limit.ts).
   const caps = withCodeBonus(
-    meterCapsFor(plan, { isTeam, personalPlan }),
+    meterCapsFor(plan, { isTeam, paidPlan, paidPersonalPlan }),
     (await dynamicCodeLimit(scope, plan)).bonus,
   );
 
@@ -330,11 +360,14 @@ export async function getUsageMeters(
           used: usage.requestsUsed,
           limit: usage.isSubscribed ? null : AI_REQUEST_FREE_TIER_LIMIT,
           unit: "count",
+          ...(usage.isSubscribed
+            ? {}
+            : { resetsAt: aiRequestWindow().resetsAt.toISOString() }),
           note: usage.isSubscribed
             ? isTeam
               ? "Counted for you, not the team."
               : undefined
-            : "A one-time allowance on Free.",
+            : "Free's allowance refills on the 1st of each month (UTC).",
         };
       },
     });

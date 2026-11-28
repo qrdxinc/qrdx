@@ -19,6 +19,10 @@ import {
   sendActivationNudges,
 } from "@/lib/email/activation-nudge";
 import {
+  type PreviewReminderSummary,
+  sendProPreviewReminders,
+} from "@/lib/email/pro-preview-ending";
+import {
   nextDeliveryDueAt,
   pruneDeliveries,
   runDeliveryWorker,
@@ -46,8 +50,9 @@ const noStore = { "Cache-Control": "no-store" };
  * no dynamic code (lib/email/activation-nudge.tsx), prunes deliveries older
  * than 30 days and deletes expired Better Auth verification values. The daily
  * call also forgets browsers no account has seen for 400 days, completes
- * support's turn-offs of two-step verification that are due, and deletes
- * self-registered OAuth clients nobody ever used.
+ * support's turn-offs of two-step verification that are due, deletes
+ * self-registered OAuth clients nobody ever used, and sends the note before
+ * a Pro preview ends (lib/email/pro-preview-ending.tsx).
  *
  * Callers: .github/workflows/webhook-worker.yml every 5 minutes with
  * ?source=github, and vercel.json once a day. The frequent call first checks
@@ -139,6 +144,16 @@ export async function GET(request: Request) {
       );
     }
   }
+  // The note before a Pro preview ends (lib/email/pro-preview-ending.tsx):
+  // previews ending within two days, so once a day is enough, and a missed
+  // day is made up by the next. At most 3 s, ending by 45 s like the
+  // housekeeping below, so the syncs still fit; what's left waits a day.
+  const previewReminders: PreviewReminderSummary | null =
+    trigger === "daily"
+      ? await sendProPreviewReminders({
+          deadline: Math.min(Date.now() + 3_000, startedAt + 45_000),
+        })
+      : null;
   // Workspace audit log rows past 365 days (ee/audit-log/retention.ts): at
   // most 5 s, ending by 45 s so the syncs' 12 s fit in maxDuration; the
   // rest goes in the next daily run.
@@ -249,6 +264,7 @@ export async function GET(request: Request) {
       webRisk,
       invites,
       nudges,
+      previewReminders,
       nextDueAt: nextDueAt === null ? null : new Date(nextDueAt).toISOString(),
     }),
   );

@@ -64,6 +64,8 @@ vi.mock("@repo/rate-limit", () => ({
 vi.mock("@/lib/plans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/plans")>()),
   getPlanForScope: async () => state.plan,
+  // AI art reads the paid plan (a Pro preview doesn't lift it).
+  getPaidPlanForScope: async () => state.plan,
 }));
 
 const picture = await import("@/app/api/ai/art/picture/route");

@@ -335,6 +335,12 @@ export interface AnalyticsEvents {
     surface: string;
   };
   /**
+   * Server side: someone started their free 14-day Pro preview (no card,
+   * apps/app/lib/pro-preview.ts), and the button or page they pressed it on
+   * (a name from apps/app/lib/checkout-surface.ts, "unknown" otherwise).
+   */
+  pro_preview_started: { source: string };
+  /**
    * Server side, from the Polar webhook: the plan, how the account found
    * QRdx, and what the subscription charges (`amount` in the currency's
    * minor units, `currency` as Polar names it: "usd").
@@ -387,6 +393,7 @@ export type ServerAnalyticsEventName =
   | "integration_connected"
   | "subscription_activated"
   | "subscription_canceled"
+  | "pro_preview_started"
   | "import_started"
   | "import_finished"
   | "import_bridge_run"
