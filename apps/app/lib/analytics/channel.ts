@@ -90,6 +90,8 @@ const SOCIAL_SITES = [
   "reddit.com",
   "news.ycombinator.com",
   "producthunt.com",
+  "indiehackers.com",
+  "dev.to",
   "bsky.app",
   "facebook.com",
   "instagram.com",
