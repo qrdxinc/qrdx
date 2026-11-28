@@ -8,7 +8,17 @@ import { AI_REQUEST_FREE_TIER_LIMIT } from "@repo/config";
 import { aiUsage, database as db } from "@repo/database";
 import { subscription } from "@repo/database/schema";
 import cuid from "cuid";
-import { and, count, desc, eq, gt, inArray, notInArray, or } from "drizzle-orm";
+import {
+  and,
+  count,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  notInArray,
+  or,
+} from "drizzle-orm";
 import { SubscriptionRequiredError } from "@/types/errors";
 import type { SubscriptionCheck } from "@/types/subscription";
 import { ART_USAGE_MODEL_IDS } from "./ai/art-models";
@@ -28,18 +38,43 @@ const entitledSubscription = (now: Date = new Date()) =>
     ),
   );
 
-const FREE_LIMIT_REACHED_MESSAGE = `You've reached your free limit of ${AI_REQUEST_FREE_TIER_LIMIT} requests. Please upgrade to continue.`;
+/**
+ * Free's AI requests are a monthly allowance that refills on the 1st: the
+ * calendar month (UTC) `now` falls in, the same window as AI art's credits
+ * (lib/ai/art.ts artCreditWindow). Requests from earlier months don't count.
+ */
+export function aiRequestWindow(now: Date = new Date()): {
+  start: Date;
+  resetsAt: Date;
+} {
+  return {
+    start: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)),
+    resetsAt: new Date(
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1),
+    ),
+  };
+}
 
-// AI art has its own monthly credits (lib/ai/art.ts), so its rows, including
-// those of earlier art models (Nano Banana 2.1, fal.ai), don't use up the free
-// AI theme requests.
-const freeTierUsage = (userId: string) =>
+function freeLimitReachedMessage(now: Date = new Date()): string {
+  const refills = aiRequestWindow(now).resetsAt.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+  return `You've reached this month's free limit of ${AI_REQUEST_FREE_TIER_LIMIT} AI requests. It refills on ${refills}, or upgrade for unlimited requests.`;
+}
+
+// This month's rows only. AI art has its own monthly credits (lib/ai/art.ts),
+// so its rows, including those of earlier art models (Nano Banana 2.1,
+// fal.ai), don't use up the free AI theme requests.
+const freeTierUsage = (userId: string, now: Date = new Date()) =>
   and(
     eq(aiUsage.userId, userId),
     notInArray(aiUsage.modelId, ART_USAGE_MODEL_IDS),
+    gte(aiUsage.createdAt, aiRequestWindow(now).start),
   );
 
-async function getAllTimeRequestCount(userId: string): Promise<number> {
+async function getMonthRequestCount(userId: string): Promise<number> {
   const result = await db
     .select({ count: count() })
     .from(aiUsage)
@@ -85,7 +120,7 @@ function usageCheck(
       isSubscribed: false,
       requestsUsed,
       requestsRemaining: 0,
-      error: FREE_LIMIT_REACHED_MESSAGE,
+      error: freeLimitReachedMessage(),
     };
   }
 
@@ -109,7 +144,7 @@ export async function subscriptionAndUsage(userId: string): Promise<{
   try {
     const [activeSubscription, requestsUsed] = await Promise.all([
       getMyActiveSubscription(userId),
-      getAllTimeRequestCount(userId),
+      getMonthRequestCount(userId),
     ]);
     return {
       check: usageCheck(Boolean(activeSubscription), requestsUsed),
@@ -158,7 +193,7 @@ export async function reserveAIRequest(
 
   if ((result?.count ?? 0) > AI_REQUEST_FREE_TIER_LIMIT) {
     await releaseAIRequest(usageId);
-    throw new SubscriptionRequiredError(FREE_LIMIT_REACHED_MESSAGE, {
+    throw new SubscriptionRequiredError(freeLimitReachedMessage(), {
       requestsRemaining: 0,
     });
   }

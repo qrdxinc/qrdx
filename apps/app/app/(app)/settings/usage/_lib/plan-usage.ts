@@ -38,6 +38,7 @@ import {
 import type { ActiveScope } from "@/lib/scope";
 import { logError } from "@/lib/shared";
 import {
+  aiRequestWindow,
   getMyActiveSubscription,
   validateSubscriptionAndUsage,
 } from "@/lib/subscription";
@@ -78,8 +79,8 @@ export interface PlanUsage {
 
 /**
  * The caps of a workspace on `plan`, and which plan lifts each. AI theme
- * requests follow the person's own subscription: a one-time allowance on
- * Free, none once they pay.
+ * requests follow the person's own subscription: a monthly allowance on
+ * Free (refilled on the 1st, UTC), none once they pay.
  */
 export function meterCapsFor(
   plan: Plan,
@@ -330,11 +331,14 @@ export async function getUsageMeters(
           used: usage.requestsUsed,
           limit: usage.isSubscribed ? null : AI_REQUEST_FREE_TIER_LIMIT,
           unit: "count",
+          ...(usage.isSubscribed
+            ? {}
+            : { resetsAt: aiRequestWindow().resetsAt.toISOString() }),
           note: usage.isSubscribed
             ? isTeam
               ? "Counted for you, not the team."
               : undefined
-            : "A one-time allowance on Free.",
+            : "Free's allowance refills on the 1st of each month (UTC).",
         };
       },
     });

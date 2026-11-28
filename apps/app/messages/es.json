@@ -527,7 +527,7 @@
       "items": {
         "free": {
           "question": "¿QRdx es realmente gratis? ¿Hay límites ocultos?",
-          "answer": "Sí. Crear, personalizar y descargar códigos QR estáticos es gratis y no requiere cuenta: códigos ilimitados, todas las opciones de diseño ({bodyPatterns, number} patrones de cuerpo, {eyeShapes, number} formas de ojo de esquina y {eyeCentres, number} centros de ojo, degradados, logos, marcos y arte Logo QR o Image QR) y descargas en PNG, JPG, SVG, PDF, EPS y TIFF. No hay marcas de agua ni anuncios. Los códigos estáticos guardan tu contenido en el propio código, así que nunca caducan y no tienen límite de escaneos. Una cuenta gratuita añade 10 códigos QR dinámicos, 3 páginas alojadas, {historyYears, plural, one {# año} other {# años}} de analíticas de escaneo, 10 temas guardados y 5 generaciones de temas con IA; Pro ({proMonthly}/mes o {proYearly}/año) y Business ({businessMonthly}/mes o {businessYearly}/año) amplían esos límites."
+          "answer": "Sí. Crear, personalizar y descargar códigos QR estáticos es gratis y no requiere cuenta: códigos ilimitados, todas las opciones de diseño ({bodyPatterns, number} patrones de cuerpo, {eyeShapes, number} formas de ojos de esquina y {eyeCentres, number} centros de ojo, degradados, logos, marcos y arte Logo QR o Image QR) y descargas en PNG, JPG, SVG, PDF, EPS y TIFF. No hay marcas de agua ni anuncios. Los códigos estáticos guardan tu contenido en el propio código, así que nunca caducan y no tienen límites de escaneo. Una cuenta gratuita añade 10 códigos QR dinámicos, 3 páginas alojadas, {historyYears, plural, one {# año} other {# años}} de analíticas de escaneo, 10 temas guardados y 5 generaciones de temas con IA al mes; Pro ({proMonthly}/mes o {proYearly}/año) y Business ({businessMonthly}/mes o {businessYearly}/año) amplían esos límites."
         },
         "signup": {
           "question": "¿Necesito registrarme o crear una cuenta?",
@@ -747,7 +747,7 @@
         "pagesWhiteLabel": "{count}, marca blanca",
         "pagesNoFooter": "{count}, sin pie de página",
         "themesShared": "{count}, compartidos con tu equipo",
-        "aiThemesTotal": "{count} en total",
+        "aiThemesTotal": "{count} al mes",
         "aiArtPooled": "{count}, compartidos por equipo",
         "noTeams": "1 (sin equipos)",
         "storage": "{size} ({perFile} por archivo)",
@@ -3230,7 +3230,7 @@
   },
   "ai": {
     "metaTitle": "Generador de códigos QR con IA: diseña códigos QR a partir de un prompt",
-    "metaDescription": "Describe un código QR y la IA de QRdx lo diseña, lo repara hasta que la puntuación de escaneo sea Excelente y te pregunta antes de modificar tu editor. Las cuentas Gratis incluyen {count, number} solicitudes de IA.",
+    "metaDescription": "Describe un código QR y la IA de QRdx lo diseña, lo repara hasta que la puntuación de escaneo sea Excelente y pregunta antes de cambiar tu editor. Las cuentas Gratis tienen {count, number} solicitudes de IA al mes.",
     "artLink": "O convierte un enlace en arte QR con IA que se puede escanear",
     "chat": {
       "upgrade": "Pásate a Pro para solicitudes ilimitadas",
@@ -10293,7 +10293,7 @@
       "makeDynamic": "Los códigos dinámicos viven en tu cuenta: cambia a dónde apuntan después de imprimirlos y cuenta cada escaneo.",
       "hostedPage": "Las páginas alojadas viven en tu cuenta, así que puedes cambiarlas después de imprimir.",
       "aiArt": "El arte con IA funciona con una cuenta gratuita, que incluye imágenes mensuales.",
-      "aiChat": "El diseñador con IA necesita una cuenta gratuita. Las cuentas gratuitas tienen {count, number} solicitudes en total.",
+      "aiChat": "El diseñador con IA necesita una cuenta gratuita. Las cuentas gratuitas incluyen {count, number} solicitudes al mes.",
       "uploadFrame": "Subir tus propios marcos requiere una cuenta gratuita.",
       "publishFrame": "Compartir un marco con la comunidad requiere una cuenta gratuita.",
       "communityAction": "Dar me gusta, guardar como marcador, copiar y publicar diseños de la comunidad requiere una cuenta gratuita.",

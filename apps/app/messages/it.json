@@ -527,7 +527,7 @@
       "items": {
         "free": {
           "question": "QRdx è davvero gratuito? Ci sono limiti nascosti?",
-          "answer": "Sì. Creare, personalizzare e scaricare QR code statici è gratuito e non richiede un account: codici illimitati, tutte le opzioni di design ({bodyPatterns, number} motivi del corpo, {eyeShapes, number} forme degli occhi agli angoli e {eyeCentres, number} centri degli occhi, sfumature, loghi, cornici e grafiche Logo QR o Image QR) e download in PNG, JPG, SVG, PDF, EPS e TIFF. Non ci sono filigrane né pubblicità. I QR code statici memorizzano i tuoi contenuti nel codice stesso, quindi non scadono mai e non hanno limiti di scansione. Un account gratuito aggiunge 10 QR code dinamici, 3 pagine ospitate, {historyYears, plural, one {# anno} other {# anni}} di analisi delle scansioni, 10 temi salvati e 5 generazioni di temi con l’IA; Pro ({proMonthly}/mese o {proYearly}/anno) e Business ({businessMonthly}/mese o {businessYearly}/anno) aumentano questi limiti."
+          "answer": "Sì. Creare, personalizzare e scaricare QR code statici è gratuito e non richiede un account: codici illimitati, tutte le opzioni di design ({bodyPatterns, number} motivi del corpo, {eyeShapes, number} forme degli occhi agli angoli e {eyeCentres, number} centri dell’occhio, sfumature, loghi, cornici e grafiche Logo QR o Image QR) e download in PNG, JPG, SVG, PDF, EPS e TIFF. Non ci sono filigrane né pubblicità. I QR code statici conservano i tuoi contenuti nel codice stesso, quindi non scadono mai e non hanno limiti di scansione. Un account gratuito aggiunge 10 QR code dinamici, 3 pagine ospitate, {historyYears, plural, one {# anno} other {# anni}} di statistiche sulle scansioni, 10 temi salvati e 5 generazioni di temi con l’AI al mese; Pro ({proMonthly}/mese o {proYearly}/anno) e Business ({businessMonthly}/mese o {businessYearly}/anno) alzano questi limiti."
         },
         "signup": {
           "question": "Devo registrarmi o creare un account?",
@@ -747,7 +747,7 @@
         "pagesWhiteLabel": "{count}, white-label",
         "pagesNoFooter": "{count}, senza footer",
         "themesShared": "{count}, condivisi con il tuo team",
-        "aiThemesTotal": "{count} in totale",
+        "aiThemesTotal": "{count} al mese",
         "aiArtPooled": "{count}, in comune per team",
         "noTeams": "1 (nessun team)",
         "storage": "{size} ({perFile} per file)",
@@ -3230,7 +3230,7 @@
   },
   "ai": {
     "metaTitle": "Generatore di QR code con AI: crea QR code a partire da un prompt",
-    "metaDescription": "Descrivi un QR code e l’IA di QRdx lo progetta, lo corregge finché il punteggio di scansione non è Ottimo e chiede prima di modificare il tuo editor. Gli account gratuiti hanno {count, number} richieste IA.",
+    "metaDescription": "Descrivi un QR code e l’IA di QRdx lo progetta, lo corregge finché il punteggio di scansione non è Ottimo e ti chiede conferma prima di modificare il tuo editor. Gli account gratuiti hanno {count, number} richieste IA al mese.",
     "artLink": "Oppure trasforma un link in arte QR con AI da scansionare",
     "chat": {
       "upgrade": "Passa a Pro per richieste illimitate",
@@ -10293,7 +10293,7 @@
       "makeDynamic": "I codici dinamici vivono nel tuo account: cambia la destinazione dopo la stampa e conta ogni scansione.",
       "hostedPage": "Le pagine ospitate vivono nel tuo account, così puoi modificarle dopo la stampa.",
       "aiArt": "L’arte AI funziona con un account gratuito, che include immagini mensili.",
-      "aiChat": "Il designer AI richiede un account gratuito. Gli account gratuiti hanno {count, number} richieste in totale.",
+      "aiChat": "Il designer AI richiede un account gratuito. Gli account gratuiti hanno {count, number} richieste al mese.",
       "uploadFrame": "Per caricare le tue cornici serve un account gratuito.",
       "publishFrame": "Per condividere una cornice con la community serve un account gratuito.",
       "communityAction": "Per mettere like, aggiungere ai segnalibri, copiare e pubblicare i design della community serve un account gratuito.",

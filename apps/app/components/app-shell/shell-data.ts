@@ -156,9 +156,9 @@ export async function getShellData(): Promise<ShellData | null> {
 export async function getShellLimitWarnings(): Promise<Meter[]> {
   try {
     const { scope } = await getActiveWorkspace();
-    // AI theme requests are the person's one-time allowance on Free, used in
-    // the playground (which says so when it runs out); once used up it
-    // would sit here for good, so it stays on Plan & usage only.
+    // AI theme requests are the person's own monthly allowance on Free, used
+    // in the playground (which says so when it runs out), so they stay on
+    // Plan & usage only.
     const usage = await getUsageMeters(scope, {
       cappedOnly: true,
       skip: ["aiThemes"],
