@@ -126,13 +126,21 @@ export function ListToolbarSkeleton() {
 
 /**
  * One row of a list in its card view (codes-cards.tsx, pages/page.tsx):
- * the checkbox from sm up, the round icon, two lines of text, then
+ * the checkbox from sm up, the square code when the list shows one
+ * (`code`, the codes list), the round icon, two lines of text, then
  * `children` (a date, a scans pill) and the row's menu on the right.
  */
-export function ListRowSkeleton({ children }: { children?: ReactNode }) {
+export function ListRowSkeleton({
+  children,
+  code = false,
+}: {
+  children?: ReactNode;
+  code?: boolean;
+}) {
   return (
     <div className="bg-card flex items-center gap-3 rounded-xl border px-3 py-3 sm:px-4">
       <Skeleton className="size-4 shrink-0 rounded-[4px] max-sm:hidden" />
+      {code && <Skeleton className="size-11 shrink-0 rounded-md" />}
       <Skeleton className="size-8 shrink-0 rounded-full" />
       <div className="min-w-0 flex-1 space-y-1.5 py-0.5">
         <Skeleton className="h-4 w-1/3 max-w-48" />

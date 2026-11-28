@@ -14,8 +14,8 @@ const ROWS = [0, 1, 2, 3, 4];
 
 /**
  * Home's skeleton (_components/home/home-view.tsx): the header, three stat
- * tiles and the recent codes card. Every other section has its own
- * loading.tsx beside its page.
+ * tiles and the recent codes card with its grid of code cards. Every other
+ * section has its own loading.tsx beside its page.
  */
 export default function DashboardLoading() {
   return (
@@ -40,14 +40,18 @@ export default function DashboardLoading() {
           <Skeleton className="h-4 w-14" />
         </CardHeader>
         <CardContent className="pt-0">
-          <div className="-mx-2 divide-y">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {ROWS.map((row) => (
-              <div className="flex items-center gap-4 px-2 py-3" key={row}>
-                <div className="min-w-0 flex-1 space-y-1 py-0.5">
-                  <Skeleton className="h-4 w-1/3 max-w-48" />
-                  <Skeleton className="h-3 w-1/2 max-w-64" />
+              <div
+                className="flex items-center gap-3 rounded-xl border p-3"
+                key={row}
+              >
+                <Skeleton className="size-16 shrink-0 rounded-lg" />
+                <div className="min-w-0 flex-1 py-0.5">
+                  <Skeleton className="h-4 w-2/3 max-w-40" />
+                  <Skeleton className="mt-1 h-3 w-full max-w-48" />
+                  <Skeleton className="mt-1.5 h-3 w-14" />
                 </div>
-                <Skeleton className="h-4 w-14 shrink-0" />
               </div>
             ))}
           </div>
