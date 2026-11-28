@@ -527,7 +527,7 @@
       "items": {
         "free": {
           "question": "Is QRdx really free? Are there hidden limits?",
-          "answer": "Yes. Creating, customizing and downloading static QR codes is free and needs no account: unlimited codes, every design option ({bodyPatterns, number} body patterns, {eyeShapes, number} corner-eye shapes and {eyeCentres, number} eye centers, gradients, logos, frames and Logo QR or Image QR art), and PNG, JPG, SVG, PDF, EPS and TIFF downloads. There are no watermarks and no ads. Static codes store your content in the code itself, so they never expire and have no scan limits. A free account adds 10 dynamic QR codes, 3 hosted pages, {historyYears, plural, one {# year} other {# years}} of scan analytics, 10 saved themes and 5 AI theme generations; Pro ({proMonthly}/mo or {proYearly}/yr) and Business ({businessMonthly}/mo or {businessYearly}/yr) raise those limits."
+          "answer": "Yes. Creating, customizing and downloading static QR codes is free and needs no account: unlimited codes, every design option ({bodyPatterns, number} body patterns, {eyeShapes, number} corner-eye shapes and {eyeCentres, number} eye centers, gradients, logos, frames and Logo QR or Image QR art), and PNG, JPG, SVG, PDF, EPS and TIFF downloads. There are no watermarks and no ads. Static codes store your content in the code itself, so they never expire and have no scan limits. A free account adds 10 dynamic QR codes, 3 hosted pages, {historyYears, plural, one {# year} other {# years}} of scan analytics, 10 saved themes and 5 AI theme generations a month; Pro ({proMonthly}/mo or {proYearly}/yr) and Business ({businessMonthly}/mo or {businessYearly}/yr) raise those limits."
         },
         "signup": {
           "question": "Do I need to sign up or create an account?",
@@ -747,7 +747,7 @@
         "pagesWhiteLabel": "{count}, white-label",
         "pagesNoFooter": "{count}, no footer",
         "themesShared": "{count}, shared with your team",
-        "aiThemesTotal": "{count} in total",
+        "aiThemesTotal": "{count} a month",
         "aiArtPooled": "{count}, pooled per team",
         "noTeams": "1 (no teams)",
         "storage": "{size} ({perFile} per file)",
@@ -3631,7 +3631,7 @@
   },
   "ai": {
     "metaTitle": "AI QR Code Generator: Design QR Codes From a Prompt",
-    "metaDescription": "Describe a QR code and QRdx's AI designs it, repairs it until the scan score is Great and asks before changing your editor. Free accounts get {count, number} AI requests.",
+    "metaDescription": "Describe a QR code and QRdx's AI designs it, repairs it until the scan score is Great and asks before changing your editor. Free accounts get {count, number} AI requests a month.",
     "artLink": "Or turn a link into scannable AI QR art",
     "chat": {
       "upgrade": "Upgrade to Pro for unlimited requests",
@@ -10698,7 +10698,7 @@
       "makeDynamic": "Dynamic codes live in your account: change where they point after printing, and count every scan.",
       "hostedPage": "Hosted pages live in your account, so you can change them after printing.",
       "aiArt": "AI art runs on a free account, which comes with monthly images.",
-      "aiChat": "The AI designer needs a free account. Free accounts get {count, number} requests in total.",
+      "aiChat": "The AI designer needs a free account. Free accounts get {count, number} requests a month.",
       "uploadFrame": "Uploading your own frames needs a free account.",
       "publishFrame": "Sharing a frame with the community needs a free account.",
       "communityAction": "Liking, bookmarking, copying and publishing community designs needs a free account.",

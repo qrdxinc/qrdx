@@ -8,7 +8,7 @@ type Feature = {
 export const FREE_SUB_FEATURES: Feature[] = [
   { description: "Full QR code customization", status: "done" },
   {
-    description: `${AI_REQUEST_FREE_TIER_LIMIT} AI generated themes`,
+    description: `${AI_REQUEST_FREE_TIER_LIMIT} AI generated themes a month`,
     status: "done",
   },
   {
