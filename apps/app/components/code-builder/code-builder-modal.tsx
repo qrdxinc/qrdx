@@ -1641,7 +1641,9 @@ export default function CodeBuilderModal({
                 : t("yourChangesStayInDrafts")}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          {/* Three actions: in a language with longer labels they wrap to a
+              second row instead of leaving the dialog. */}
+          <AlertDialogFooter className="sm:flex-wrap">
             <AlertDialogCancel>{t("keepEditing")}</AlertDialogCancel>
             <Button
               onClick={() => finishClose({ keepDraft: false })}
