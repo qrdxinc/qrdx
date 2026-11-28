@@ -14,6 +14,7 @@ import {
   finderOrigins,
   finderPaths,
   local,
+  type ModuleShape,
   matrixX,
   matrixY,
   matrixZLocal,
@@ -29,8 +30,10 @@ import {
 // The QRdx flow, drawn in code as one isometric SVG and played as one 13 s
 // loop of CSS keyframes (transform and opacity only, no script per frame):
 //    0.2 s  design: the studio screen builds a code, then a sweep styles it
-//           (round dots, rounded eyes) while the side dial turns
-//    2.5 s  print: the printer feeds that card out onto its tray
+//           while the side dial turns. Each loop gives it a different look
+//           (LOOKS: dots, a gradient, your logo in the middle, diamonds)
+//    2.5 s  print: the printer feeds that card out onto its tray, in the
+//           look just designed
 //    3.8 s  pick and place: the arm lifts the card onto the belt (6.2 s)
 //   always  the belt carries the printed cards round, four at a time
 //    8.6 s  scan: a card passes the gate, the beam lights, the phone ticks
@@ -38,8 +41,9 @@ import {
 //           chart along and grows a new bar (10.4 s)
 //   11.3 s  dynamic: the big card swaps its destination link, same code
 //   12.3 s  the studio screen clears for the next design
-// Belt cards and chart bars run on longer cycles (4 and 7 loops) with
-// staggered delays, so the picture repeats every loop without jumps. Paused
+// Belt cards, looks and chart bars run on longer cycles (4, 4 and 7 loops)
+// with staggered delays, so the motion repeats every loop without jumps
+// while the belt always carries four different codes. Paused
 // off screen and in background tabs; reduced motion freezes one frame.
 
 const LOOP = 13;
@@ -110,6 +114,72 @@ const blip = (t0: number, t1: number, fade = 0.08): Frame[] => [
   [LOOP, op(0)],
 ];
 
+// --- Looks: a different code every loop ---------------------------------------
+
+/**
+ * The looks the studio gives the code, one a loop, and the card each one
+ * prints. Ink plus the brand's blue and violet, as everywhere in the scene.
+ */
+const LOOKS: readonly {
+  key: string;
+  shape: ModuleShape;
+  /** Module fill. */
+  fill: string;
+  roundEyes: boolean;
+  ring: string;
+  eye: string;
+  /** Modules left clear in the middle for a logo tile. */
+  hole?: number;
+}[] = [
+  {
+    key: "dots",
+    shape: "dot",
+    fill: "var(--sc-ink)",
+    roundEyes: true,
+    ring: "var(--sc-ink)",
+    eye: "url(#sc-hue)",
+  },
+  {
+    key: "gradient",
+    shape: "round",
+    fill: "url(#sc-look)",
+    roundEyes: true,
+    ring: "url(#sc-look)",
+    eye: "url(#sc-look)",
+  },
+  {
+    key: "logo",
+    shape: "square",
+    fill: "var(--sc-ink)",
+    roundEyes: false,
+    ring: "var(--sc-ink)",
+    eye: "var(--sc-ink)",
+    hole: 7,
+  },
+  {
+    key: "diamonds",
+    shape: "diamond",
+    fill: "var(--sc-ink)",
+    roundEyes: true,
+    ring: "#7c5cff",
+    eye: "var(--sc-ink)",
+  },
+];
+const LOOK_CYCLE = LOOP * LOOKS.length;
+/**
+ * Shows an element during loop k of the cycle only. Every switch falls on a
+ * loop boundary, when the screen is clear and no card is in the printer or
+ * the arm's grip, so nothing changes in view.
+ */
+const TURN = LOOKS.map((look, k) => {
+  const frames: Frame[] = [];
+  if (k > 0) frames.push([0, op(0)], [k * LOOP - 0.01, op(0)]);
+  frames.push([k * LOOP, op(1)], [(k + 1) * LOOP, op(1)]);
+  if (k < LOOKS.length - 1)
+    frames.push([(k + 1) * LOOP + 0.01, op(0)], [LOOK_CYCLE, op(0)]);
+  return anim(`turn-${look.key}`, frames, LOOK_CYCLE);
+});
+
 // --- The studio: design -------------------------------------------------------
 
 const QR = QRDX_QR_M;
@@ -141,7 +211,7 @@ function finderSet(top: boolean, round: boolean) {
 
 /**
  * The code arrives in five row bands (square modules settling in), then a
- * sweep restyles each band as it passes: round dots, rounded accent eyes.
+ * sweep restyles each band as it passes, into this loop's look.
  */
 const DESIGN = Array.from({ length: BANDS }, (_, i) => {
   const from = i * ROWS;
@@ -159,7 +229,9 @@ const DESIGN = Array.from({ length: BANDS }, (_, i) => {
   return {
     key: `band-${from}`,
     raw: modulesPath(QR, true, { from, to }),
-    dots: modulesPath(QR, true, { from, to, dot: true }),
+    looks: LOOKS.map((look) =>
+      modulesPath(QR, true, { from, to, shape: look.shape, hole: look.hole }),
+    ),
     finders,
     rawCls: anim(`raw${i}`, [
       [0, `${op(0)}transform:translateY(-1.4px);`],
@@ -179,6 +251,18 @@ const DESIGN = Array.from({ length: BANDS }, (_, i) => {
     ]),
   };
 });
+/** The band the code's centre is in: the logo tile arrives with it. */
+const LOGO_BAND = Math.floor(QN / 2 / ROWS);
+/** The logo look's tile: a brand square over the cleared middle, with a scan-corner mark. */
+const LOGO_TILE = (() => {
+  const c = QN / 2;
+  const corner = (sx: number, sy: number) =>
+    `M${c + sx * 1.9} ${c + sy * 0.9}v${sy * 0.5}a.5 .5 0 0 ${sx * sy > 0 ? 1 : 0} ${-sx * 0.5} ${sy * 0.5}h${-sx * 0.5}`;
+  return {
+    tile: roundRect(c - 3.1, c - 3.1, 6.2, 6.2, 1.5),
+    mark: [corner(1, 1), corner(-1, 1), corner(1, -1), corner(-1, -1)].join(""),
+  };
+})();
 /** The style sweep: passes each band's top row as that band morphs (25 rows/s). */
 const SWEEP_CLS = (() => {
   const y = (t: number) => QUIET + 25 * (t - T.design - 0.1);
@@ -240,15 +324,37 @@ const MINI = [
   "101001011",
   "111010110",
 ];
-const MINI_PATH = modulesPath(MINI);
+const MINI_PATHS = LOOKS.map((look) =>
+  modulesPath(MINI, false, { shape: look.shape, hole: look.hole ? 3 : 0 }),
+);
 const MINI_AT = matrixZLocal(-17, -17, 0, 34 / MINI.length);
 
-function QrCard() {
+/** A printed card in one of the looks. */
+function QrCard({ look }: { look: number }) {
+  const { fill, hole } = LOOKS[look] ?? LOOKS[0];
   return (
     <>
       <path d={CARD.side} className="s" />
       <path d={CARD.top} className="f" />
-      <path d={MINI_PATH} transform={MINI_AT} fill="var(--sc-icon)" />
+      <g transform={MINI_AT}>
+        <path d={MINI_PATHS[look]} fill={fill} />
+        {hole ? (
+          <path d={roundRect(3.1, 3.1, 2.8, 2.8, 0.8)} fill="url(#sc-hue)" />
+        ) : null}
+      </g>
+    </>
+  );
+}
+
+/** The card of the loop being played: every look stacked, one shown a loop. */
+function LoopCard() {
+  return (
+    <>
+      {LOOKS.map((look, k) => (
+        <g key={look.key} className={TURN[k]}>
+          <QrCard look={k} />
+        </g>
+      ))}
     </>
   );
 }
@@ -455,9 +561,11 @@ const BELT_CLS = (() => {
     ),
   };
 })();
-const BELT_CARDS = [0, 1, 2, 3].map((k) =>
-  offset(`o-belt-${k}`, T.place + k * LOOP - BELT),
-);
+/** Card k lands in loop k of the cycle, so it carries look k all the way round. */
+const BELT_CARDS = LOOKS.map((_, k) => ({
+  look: k,
+  cls: offset(`o-belt-${k}`, T.place + k * LOOP - BELT),
+}));
 
 // --- Scan ----------------------------------------------------------------------
 
@@ -838,6 +946,12 @@ export function HeroScene({
           <stop offset="0.5" style={{ stopColor: "var(--sc-band)" }} />
           <stop offset="1" stopColor="#7c5cff" />
         </linearGradient>
+        {/* The gradient look: bounding-box units, so it also fills a small card. */}
+        <linearGradient id="sc-look" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--primary)" />
+          <stop offset="0.6" stopColor="#7c5cff" />
+          <stop offset="1" stopColor="#22c3ee" />
+        </linearGradient>
         <linearGradient id="sc-glint" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
           <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.55" />
@@ -969,7 +1083,7 @@ export function HeroScene({
         <g clipPath="url(#sc-feed)">
           <g transform={`translate(${TRAY_AT[0]} ${TRAY_AT[1]})`}>
             <g className={cn(PRINT_CLS, "still-arm")}>
-              <QrCard />
+              <LoopCard />
             </g>
           </g>
         </g>
@@ -996,10 +1110,10 @@ export function HeroScene({
 
       {/* Printed cards riding the belt; each gets a tick once it is read. */}
       <g>
-        {BELT_CARDS.map((o) => (
-          <g key={o} className={cn(BELT_CLS.move, o)}>
+        {BELT_CARDS.map(({ look, cls }) => (
+          <g key={cls} className={cn(BELT_CLS.move, cls)}>
             <g className={BELT_CLS.fade}>
-              <QrCard />
+              <QrCard look={look} />
               <g className={BELT_CLS.mark}>
                 <circle cx={30} cy={-16} r={7} fill="url(#sc-hue)" />
                 <path
@@ -1062,7 +1176,7 @@ export function HeroScene({
                   />
                   <g className={ARM_CLS.held}>
                     <g transform={`translate(0 ${LT}) scale(${1 / ARM_K})`}>
-                      <QrCard />
+                      <LoopCard />
                     </g>
                   </g>
                   <circle r={6} className="f" />
@@ -1108,7 +1222,7 @@ export function HeroScene({
         />
         <path d={DEVICE.screen} className="scr" />
         <path d={DEVICE.screen} className="rim" strokeWidth={3.2} />
-        {/* A real, scannable code for https://qrdx.dev, styled live. */}
+        {/* The matrix of a real code for https://qrdx.dev, restyled every loop. */}
         <g transform={DEVICE.qr}>
           <rect width={QS} height={QS} fill="url(#sc-cells)" opacity={0.6} />
           <g transform={`translate(${QUIET} ${QUIET})`}>
@@ -1128,27 +1242,52 @@ export function HeroScene({
                   ) : null}
                 </g>
                 <g className={band.dotCls}>
-                  <path d={band.dots} fill="var(--sc-ink)" />
-                  {band.finders ? (
-                    <>
-                      <path
-                        d={band.finders.round.halo}
-                        fill="none"
-                        stroke="url(#sc-hue)"
-                        strokeWidth={0.4}
-                        opacity={0.7}
-                      />
-                      <path
-                        d={band.finders.round.ring}
-                        fill="var(--sc-ink)"
-                        fillRule="evenodd"
-                      />
-                      <path d={band.finders.round.eye} fill="url(#sc-hue)" />
-                    </>
-                  ) : null}
+                  {LOOKS.map((look, k) => {
+                    const eyes = look.roundEyes
+                      ? band.finders?.round
+                      : band.finders?.raw;
+                    return (
+                      <g key={look.key} className={TURN[k]}>
+                        <path d={band.looks[k]} fill={look.fill} />
+                        {eyes ? (
+                          <>
+                            {look.roundEyes ? (
+                              <path
+                                d={eyes.halo}
+                                fill="none"
+                                stroke="url(#sc-hue)"
+                                strokeWidth={0.4}
+                                opacity={0.7}
+                              />
+                            ) : null}
+                            <path
+                              d={eyes.ring}
+                              fill={look.ring}
+                              fillRule="evenodd"
+                            />
+                            <path d={eyes.eye} fill={look.eye} />
+                          </>
+                        ) : null}
+                      </g>
+                    );
+                  })}
                 </g>
               </g>
             ))}
+            {/* The logo look's tile, arriving with the middle band. */}
+            <g className={DESIGN[LOGO_BAND]?.dotCls}>
+              <g className={TURN[LOOKS.findIndex((look) => look.hole)]}>
+                <path d={LOGO_TILE.tile} fill="url(#sc-hue)" />
+                <path
+                  d={LOGO_TILE.mark}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth={0.6}
+                  strokeLinecap="round"
+                />
+                <circle cx={QN / 2} cy={QN / 2} r={0.7} fill="#ffffff" />
+              </g>
+            </g>
           </g>
           <g className={SWEEP_CLS}>
             <rect
@@ -1251,9 +1390,9 @@ export function HeroScene({
         ))}
       </g>
 
-      {PARKED.map(([x, y]) => (
+      {PARKED.map(([x, y], i) => (
         <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
-          <QrCard />
+          <QrCard look={i === 0 ? 1 : 3} />
         </g>
       ))}
 

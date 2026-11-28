@@ -30,7 +30,7 @@ export function Header() {
           <HeaderMobileMenu />
           <Link href="/" className="flex items-center gap-2">
             <QrdxLogo className="size-5 md:hidden block fill-secondary-foreground" />
-            <QrdxLogoAnimation size={40} className="hidden md:block" />
+            <QrdxLogoAnimation size={34} className="hidden md:block" />
             <p className="text-sm md:text-lg font-semibold text-secondary-foreground">
               QRdx
             </p>

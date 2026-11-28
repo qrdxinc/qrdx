@@ -8,7 +8,7 @@ import { QrdxLogoAnimation } from "@/components/qrdx-logo-animation";
 export const logo = (
   <>
     <QrdxLogo className="size-5 md:hidden block text-primary" />
-    <QrdxLogoAnimation size={28} className="hidden md:block" />
+    <QrdxLogoAnimation size={24} className="hidden md:block" />
   </>
 );
 
