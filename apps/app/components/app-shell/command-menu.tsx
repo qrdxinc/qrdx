@@ -40,7 +40,7 @@ import {
 } from "@/components/workspace-provider";
 import { type CreateKind, useCreate } from "./create-actions";
 import { HELP_LINKS } from "./help-links";
-import { mainNav, settingsNav } from "./nav-config";
+import { accountSettingsNav, mainNav, settingsNav } from "./nav-config";
 import { paletteFilter } from "./palette-filter";
 import { type SearchHit, searchWorkspace } from "./search-actions";
 
@@ -151,7 +151,7 @@ export function CommandMenu({ docsSearch }: { docsSearch: boolean }) {
   const href = useWorkspaceHref();
   const navGroups = workspace
     ? [...mainNav(workspace.slug), ...settingsNav(workspace.slug)]
-    : settingsNav("").filter((group) => group.id === "account");
+    : accountSettingsNav();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const term = useDebounced(query.trim(), SEARCH_DELAY_MS);

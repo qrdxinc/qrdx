@@ -66,6 +66,10 @@ describe("sidebar areas", () => {
       // Hidden where the program is off (feature-availability-rules.ts).
       "Affiliate program",
     ]);
+    expect(areas.settings.groups.map((g) => g.label)).toEqual([
+      "Account",
+      "Rewards",
+    ]);
     expect(areas.settings.back?.href).toBe("/dashboard");
   });
 
@@ -86,8 +90,16 @@ describe("sidebar areas", () => {
       "Page templates (action)",
       "Form templates (action)",
     ]);
+    expect(areas.settings.groups.map((g) => g.label)).toEqual([
+      "Workspace",
+      "Connections",
+      "Account",
+      "Rewards",
+    ]);
     expect(labels(areas.settings)).toContain("Plan & usage");
+    expect(labels(areas.settings)).toContain("Domains");
     expect(labels(areas.settings)).toContain("Profile & security");
+    expect(labels(areas.settings)).toContain("Invite friends");
   });
 
   it("gives every area but the top level a way back to the dashboard", () => {

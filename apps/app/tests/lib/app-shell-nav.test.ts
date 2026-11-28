@@ -3,6 +3,7 @@
 // (/dashboard/<slug>/...) and the account's (/settings/...).
 import { describe, expect, it } from "vitest";
 import {
+  accountSettingsNav,
   allNavItems,
   findActiveNavItem,
   isSettingsPath,
@@ -38,22 +39,31 @@ describe("app nav", () => {
     ]);
   });
 
-  it("splits settings into the workspace's and the account's", () => {
+  it("groups settings: Workspace, Connections, Account, Rewards", () => {
     const nav = settingsNav(SLUG);
-    expect(nav.map((g) => g.label)).toEqual(["Workspace", "Account"]);
+    expect(nav.map((g) => [g.id, g.label])).toEqual([
+      ["workspace", "Workspace"],
+      ["connections", "Connections"],
+      ["account", "Account"],
+      ["rewards", "Rewards"],
+    ]);
     expect(settingsHome(SLUG)).toBe("/dashboard/acme/settings");
     const group = (id: string) => nav.find((g) => g.id === id)?.items ?? [];
+    // The workspace itself.
     expect(group("workspace").map((i) => [i.label, i.href])).toEqual([
       ["General", "/dashboard/acme/settings"],
       ["Plan & usage", "/dashboard/acme/settings/usage"],
       ["Team", "/dashboard/acme/settings/team"],
       // Agency tools (Business)
       ["Client portal", "/dashboard/acme/settings/clients"],
+    ]);
+    // What the workspace plugs into, still under the workspace's URL.
+    expect(group("connections").map((i) => [i.label, i.href])).toEqual([
       ["Domains", "/dashboard/acme/settings/domains"],
       ["Single sign-on", "/dashboard/acme/settings/sso"],
-      ["Audit log", "/dashboard/acme/settings/audit-log"],
       ["Webhooks", "/dashboard/acme/settings/webhooks"],
       ["API keys & apps", "/dashboard/acme/settings/developers"],
+      ["Audit log", "/dashboard/acme/settings/audit-log"],
     ]);
     // Account pages are the same in every workspace.
     expect(group("account").map((i) => [i.label, i.href])).toEqual([
@@ -62,6 +72,9 @@ describe("app nav", () => {
       ["Notifications", "/settings/notifications"],
       ["Integrations", "/settings/integrations"],
       ["Authorized apps", "/settings/authorized-apps"],
+    ]);
+    // The person's rewards, the account's pages too.
+    expect(group("rewards").map((i) => [i.label, i.href])).toEqual([
       // Hidden where invite rewards are off (feature-availability-rules.ts).
       ["Invite friends", "/settings/invite"],
       // Hidden where the program is off (feature-availability-rules.ts).
@@ -70,6 +83,60 @@ describe("app nav", () => {
     expect(settingsNav("other").find((g) => g.id === "account")).toEqual(
       expect.objectContaining({ label: "Account" }),
     );
+  });
+
+  it("keeps every settings page, under the same URL, when regrouped", () => {
+    // The regrouping (29 Nov 2026) moved links between groups; none was
+    // added, dropped or re-addressed.
+    const links = settingsNav(SLUG)
+      .flatMap((g) => g.items.map((i) => i.href))
+      .sort();
+    expect(links).toEqual(
+      [
+        "/dashboard/acme/settings",
+        "/dashboard/acme/settings/usage",
+        "/dashboard/acme/settings/team",
+        "/dashboard/acme/settings/clients",
+        "/dashboard/acme/settings/domains",
+        "/dashboard/acme/settings/sso",
+        "/dashboard/acme/settings/audit-log",
+        "/dashboard/acme/settings/webhooks",
+        "/dashboard/acme/settings/developers",
+        "/settings/account",
+        "/settings/general",
+        "/settings/notifications",
+        "/settings/integrations",
+        "/settings/authorized-apps",
+        "/settings/invite",
+        "/settings/affiliate",
+      ].sort(),
+    );
+    // Workspace pages sit in the workspace's groups and the person's in theirs.
+    for (const group of settingsNav(SLUG)) {
+      const inWorkspace = ["workspace", "connections"].includes(group.id);
+      for (const item of group.items) {
+        expect(item.href.startsWith("/dashboard/acme/"), item.label).toBe(
+          inWorkspace,
+        );
+      }
+    }
+  });
+
+  it("offers the account's groups, Rewards too, without a workspace", () => {
+    const nav = accountSettingsNav();
+    expect(nav.map((g) => [g.id, g.label])).toEqual([
+      ["account", "Account"],
+      ["rewards", "Rewards"],
+    ]);
+    expect(nav.flatMap((g) => g.items.map((i) => i.href))).toEqual([
+      "/settings/account",
+      "/settings/general",
+      "/settings/notifications",
+      "/settings/integrations",
+      "/settings/authorized-apps",
+      "/settings/invite",
+      "/settings/affiliate",
+    ]);
   });
 
   it("links every destination once, with its own icon", () => {
