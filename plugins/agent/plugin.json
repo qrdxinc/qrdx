@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qrdx",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Styled, scannable QR codes from your agent: a skill that runs the QRdx CLI on your machine, and the QRdx MCP server for scan-checked designs, barcodes, and Wi-Fi, contact and payment codes.",
   "author": {
     "name": "QRdx",
@@ -16,9 +16,9 @@
       "interface": {
         "displayName": "QRdx",
         "shortDescription": "Styled, scannable QR codes",
-        "longDescription": "QRdx makes QR codes and barcodes in the conversation. Say what the code should open (a link, a Wi-Fi network, a contact card, an email, a text message, a map location, a social profile or a bank payment request such as SEPA, Pix or PayNow) and how it should look (colours, gradients, dot and corner shapes, a call-to-action frame, a logo icon). QRdx draws it, checks that phones can scan it and adjusts the style when they can't. Each code comes back as a PNG with links to SVG, PNG, WebP and EPS files, and with a link that opens it in the QRdx editor.\n\nIt also draws barcodes, among them EAN-13, UPC-A, Code 128, ITF-14, GS1-128, Data Matrix, PDF417 and Aztec, checking lengths and check digits, and it searches the free frames and themes in the QRdx community.\n\nFor agents that can run commands, such as Codex, the plugin includes a skill that saves codes as files with the QRdx command-line tool (needs Node.js 22 or later).\n\nWith a QRdx account it also makes dynamic codes: the code holds a short link, so where it goes can change after printing, and its scans are counted. The first time, you're asked to sign in to QRdx (new accounts sign up there, and the Free plan includes dynamic codes); after that it can list your codes, change where one goes and report its scans.\n\nLimitations: the codes it makes without signing in are static, so their content is in the code itself and can't be changed after printing. QRdx can't read or decode QR codes from images. Saving designs and barcodes to a QRdx workspace and AI art need a QRdx API key, which this plugin doesn't connect.",
+        "longDescription": "QRdx makes QR codes and barcodes in the conversation. Say what the code should open (a link, a Wi-Fi network, a contact card, an email, a text message, a map location, a social profile or a bank payment request such as SEPA, Pix or PayNow) and how it should look (colours, gradients, dot and corner shapes, a call-to-action frame, a logo icon). QRdx draws it, checks that phones can scan it and adjusts the style when they can't. Each code comes back as a PNG with links to SVG, PNG, WebP and EPS files, and with a link that opens it in the QRdx editor.\n\nIt also draws barcodes, among them EAN-13, UPC-A, Code 128, ITF-14, GS1-128, Data Matrix, PDF417 and Aztec, checking lengths and check digits, and it searches the free frames and themes in the QRdx community.\n\nFor agents that can run commands, such as Codex, the plugin includes a skill that saves codes as files with the QRdx command-line tool (needs Node.js 22 or later).\n\nWith a QRdx account it also makes dynamic codes: the code holds a short link, so where it goes can change after printing, and its scans are counted. The first time, you're asked to sign in to QRdx (new accounts can sign up there); after that it can list your codes, change where one goes and report its scans.\n\nLimitations: the codes it makes without signing in are static, so their content is in the code itself and can't be changed after printing. QRdx can't read or decode QR codes from images. Saving designs and barcodes to a QRdx workspace and AI art need a QRdx API key, which this plugin doesn't connect.",
         "developerName": "QRdx",
-        "category": "Design",
+        "category": "Productivity",
         "capabilities": [
           "Design styled QR codes",
           "Create dynamic codes whose link can change later",
