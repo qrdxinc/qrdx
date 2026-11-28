@@ -17,7 +17,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** A workspace's Home: counts and the newest codes. */
+/**
+ * A workspace's Home: counts and the newest codes. The (home) route group
+ * keeps the URL at /dashboard/<slug> and gives Home a loading.tsx of its
+ * own without putting one above every section (see loading.tsx here).
+ */
 export default async function DashboardPage({
   params,
 }: {

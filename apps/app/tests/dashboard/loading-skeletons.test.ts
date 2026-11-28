@@ -1,8 +1,12 @@
 // Every section of a workspace (app/(app)/dashboard/[workspace]/<section>)
-// has its own loading.tsx shaped like that section, so navigating never
-// flashes Home's skeleton over a list or a form. A new section without one
-// inherits Home's and shows up here. Each skeleton sits in LoadingRegion,
-// which carries aria-busy and the "Loading…" text for screen readers.
+// has its own loading.tsx shaped like that section, and nothing sits as a
+// loading boundary above them: a loading.tsx straight under [workspace]
+// would be the first boundary on every section's path and the one a
+// navigation shows, so the sections' own skeletons would never appear
+// (Next's prefetch stops at the first loading boundary). Home's page and
+// skeleton live together in the (home) route group, which keeps the URL
+// and wraps Home alone. Each skeleton sits in LoadingRegion, which carries
+// aria-busy and the "Loading…" text for screen readers.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -37,6 +41,7 @@ describe("dashboard loading skeletons", () => {
   it("finds the sections", () => {
     expect(SECTIONS).toEqual(
       expect.arrayContaining([
+        "(home)",
         "analytics",
         "barcodes",
         "codes",
@@ -46,6 +51,13 @@ describe("dashboard loading skeletons", () => {
         "themes",
       ]),
     );
+  });
+
+  it("keeps Home's page and skeleton in the (home) group, with no page or loading boundary straight under [workspace]", () => {
+    expect(existsSync(path.join(WORKSPACE, "(home)/page.tsx"))).toBe(true);
+    expect(existsSync(path.join(WORKSPACE, "(home)/loading.tsx"))).toBe(true);
+    expect(existsSync(path.join(WORKSPACE, "page.tsx"))).toBe(false);
+    expect(existsSync(path.join(WORKSPACE, "loading.tsx"))).toBe(false);
   });
 
   it.each(SECTIONS)("gives %s its own loading.tsx", (section) => {

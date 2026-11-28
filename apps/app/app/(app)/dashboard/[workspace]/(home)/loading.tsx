@@ -14,8 +14,13 @@ const ROWS = [0, 1, 2, 3, 4];
 
 /**
  * Home's skeleton (_components/home/home-view.tsx): the header, three stat
- * tiles and the recent codes card with its grid of code cards. Every other
- * section has its own loading.tsx beside its page.
+ * tiles and the recent codes card with its grid of code cards.
+ *
+ * It lives in the (home) route group with Home's page so that it wraps Home
+ * alone. A loading.tsx straight under [workspace] would be the first
+ * boundary on every section's path, and the one a navigation shows, so the
+ * sections' own skeletons would never appear. Every section keeps its own
+ * loading.tsx beside its page.
  */
 export default function DashboardLoading() {
   return (

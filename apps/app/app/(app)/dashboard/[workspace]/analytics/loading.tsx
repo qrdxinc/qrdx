@@ -63,7 +63,7 @@ export default function AnalyticsLoading() {
           </div>
         </CardHeader>
         <CardContent className="space-y-3 px-4">
-          <Skeleton className="h-2 w-full rounded-full" />
+          <Skeleton className="h-1.5 w-full rounded-full" />
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <Skeleton className="h-3 w-20" />
