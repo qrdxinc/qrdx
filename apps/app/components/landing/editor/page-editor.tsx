@@ -1234,7 +1234,9 @@ export function PageEditor({
               </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
+          {/* Three actions don't fit one row of this dialog (the first one
+              hung outside it), so they stack: the main action on top. */}
+          <AlertDialogFooter className="sm:flex-col-reverse">
             <AlertDialogCancel>Keep editing</AlertDialogCancel>
             <Button
               onClick={() => {

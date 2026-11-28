@@ -22,6 +22,7 @@ import type { QrCodeListItem } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { CopyButton } from "@/components/copy-button";
 import { useCan, useWorkspaceHref } from "@/components/workspace-provider";
 import { CodeActionsMenu } from "./code-actions-menu";
+import { CodeQr } from "./code-qr";
 import { displayUrl, formatDate, formatNumber } from "./format";
 import { Sparkline } from "./sparkline";
 import { StatusBadge } from "./status-badge";
@@ -210,6 +211,12 @@ export function CodesCards({
               aria-label={t("selectTitle", { title })}
               className="max-sm:hidden"
               {...selection.checkboxProps(code.id)}
+            />
+            {/* The code in its saved design, so a list of codes looks like one. */}
+            <CodeQr
+              className="bg-muted/40 size-11 shrink-0 rounded-md border p-1"
+              style={code.style}
+              value={code.shortLink}
             />
             <DestinationIcon code={code} />
 

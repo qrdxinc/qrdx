@@ -1,3 +1,4 @@
+import type { ThemeStyles } from "@/types/theme";
 import "server-only";
 
 import { database as db, qrCode } from "@repo/database";
@@ -16,6 +17,9 @@ export interface RecentCode {
   id: string;
   title: string;
   shortLink: string;
+  /** The full short link the code encodes, and its saved design, for the thumbnail. */
+  qrValue: string;
+  style: ThemeStyles | null;
   scans: number;
   status: QrCodeStatus;
   paused: boolean;
@@ -72,6 +76,8 @@ export async function getHomeData(scope: ActiveScope): Promise<HomeData> {
       id: code.id,
       title: code.title?.trim() || code.destinationUrl,
       shortLink: code.shortLink.replace(/^https?:\/\//, ""),
+      qrValue: code.shortLink,
+      style: code.style,
       scans: code.scanCount,
       status: code.status,
       paused: code.pausedAt !== null,
