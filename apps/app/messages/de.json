@@ -8740,7 +8740,7 @@
             "countedForName": "Gezählt für {name}.",
             "proPreview": {
               "title": "Pro-Vorschau",
-              "endsOn": "Pro-Vorschau, endet am {date}.",
+              "endsOn": "Endet am {date}.",
               "whenItEnds": "Wenn sie endet, funktioniert weiterhin alles: Deine Codes leiten weiter und neue Inhalte zählen wieder auf die Limits von Kostenlos. KI-Art und KI-Chat bleiben während der Vorschau auf dem Kontingent von Kostenlos.",
               "buyToKeep": "Um Pro danach zu behalten, kaufe es hier."
             }

@@ -129,33 +129,40 @@ export default async function UsagePage({
                 : t("plannamePlan", { planName })}
             </CardTitle>
             <CardDescription>{planLine}</CardDescription>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {usage.hasBillingHistory && (
-              <Button
-                asChild
-                variant={subscription && !upgrade ? "default" : "outline"}
-              >
-                {/* A route handler that redirects to Polar, so no <Link>. */}
-                <a href="/settings/portal">
-                  <CreditCard aria-hidden />
-                  {t("manageBilling")}
-                </a>
-              </Button>
-            )}
-            {upgrade && (
-              <Button asChild variant={subscription ? "outline" : "default"}>
-                <Link href={upgrade.href}>{upgrade.label}</Link>
-              </Button>
-            )}
             {offerPreview && (
-              <ProPreviewButton
-                note={false}
-                size="default"
-                source="plan_usage"
-              />
+              <p className="text-muted-foreground text-sm text-pretty">
+                {tPreview("note")}
+              </p>
             )}
           </div>
+          {(usage.hasBillingHistory || upgrade || offerPreview) && (
+            <div className="flex flex-wrap gap-2">
+              {usage.hasBillingHistory && (
+                <Button
+                  asChild
+                  variant={subscription && !upgrade ? "default" : "outline"}
+                >
+                  {/* A route handler that redirects to Polar, so no <Link>. */}
+                  <a href="/settings/portal">
+                    <CreditCard aria-hidden />
+                    {t("manageBilling")}
+                  </a>
+                </Button>
+              )}
+              {upgrade && (
+                <Button asChild variant={subscription ? "outline" : "default"}>
+                  <Link href={upgrade.href}>{upgrade.label}</Link>
+                </Button>
+              )}
+              {offerPreview && (
+                <ProPreviewButton
+                  note={false}
+                  size="default"
+                  source="plan_usage"
+                />
+              )}
+            </div>
+          )}
         </CardHeader>
         {previewEnds && (
           <CardContent className="space-y-3 border-t pt-4 text-sm">
@@ -165,13 +172,14 @@ export default async function UsagePage({
             {usage.checkoutOpen.pro && (
               <>
                 <p>{t("proPreview.buyToKeep")}</p>
-                <CheckoutButtons plan="pro" surface="pro_preview" />
+                <div className="max-w-md">
+                  <CheckoutButtons plan="pro" surface="pro_preview" />
+                </div>
               </>
             )}
           </CardContent>
         )}
         <CardContent className="text-muted-foreground border-t pt-4 text-sm">
-          {offerPreview && <p className="mb-2">{tPreview("note")}</p>}
           {t.rich("limitsOnlyStopNewThings", {
             link: (chunks) => (
               <Link

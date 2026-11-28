@@ -8740,7 +8740,7 @@
             "countedForName": "Conteggio per {name}.",
             "proPreview": {
               "title": "Anteprima Pro",
-              "endsOn": "Anteprima Pro, termina il {date}.",
+              "endsOn": "Termina il {date}.",
               "whenItEnds": "Alla fine non smette di funzionare nulla: i tuoi codici continuano a reindirizzare e le nuove risorse tornano a contare nei limiti del piano Gratuito. Durante l’anteprima, arte AI e chat AI restano ai limiti del piano Gratuito.",
               "buyToKeep": "Per mantenere Pro dopo questa data, acquistalo qui."
             }

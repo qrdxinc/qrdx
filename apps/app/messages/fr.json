@@ -8740,7 +8740,7 @@
             "countedForName": "Comptabilisé pour {name}.",
             "proPreview": {
               "title": "Aperçu Pro",
-              "endsOn": "Aperçu Pro, se termine le {date}.",
+              "endsOn": "Se termine le {date}.",
               "whenItEnds": "Rien ne cesse de fonctionner à la fin : vos codes continuent de rediriger, et les nouveaux éléments comptent de nouveau dans les limites du plan Gratuit. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’aperçu.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici."
             }

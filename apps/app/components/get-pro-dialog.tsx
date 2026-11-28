@@ -87,7 +87,7 @@ export function GetProDialog({
     <ResponsiveDialog open={isOpen} onOpenChange={onClose}>
       <ResponsiveDialogContent
         closeButtonClassName="backdrop-blur-md bg-muted/15"
-        className="gap-0 overflow-hidden sm:max-w-lg md:w-[calc(100vw-2rem)] md:max-w-4xl"
+        className="gap-0 overflow-y-auto sm:max-w-lg md:w-[calc(100vw-2rem)] md:max-w-4xl"
       >
         <div className="flex flex-col md:flex-row">
           <section className="w-full space-y-6 border-r md:w-3/5">
