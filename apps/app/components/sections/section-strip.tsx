@@ -36,10 +36,6 @@ export function SectionStrip({ label, className }: SectionStripProps) {
         className,
       )}
     >
-      <span
-        aria-hidden
-        className="absolute top-1/2 left-6 h-3.5 w-0.5 -translate-y-1/2 bg-primary"
-      />
       <span aria-hidden className="flex items-center gap-1.5">
         <span className="text-muted-foreground/50">[</span>
         <span className={cn(styles.index, "text-primary")} />
@@ -64,8 +60,8 @@ export function SectionStrip({ label, className }: SectionStripProps) {
           />
         ))}
       </span>
-      <span aria-hidden className={cn(styles.eye, "left-[20px]")} />
-      <span aria-hidden className={cn(styles.eye, "right-[20px]")} />
+      <span aria-hidden className={cn(styles.eye, styles.eyeStart)} />
+      <span aria-hidden className={cn(styles.eye, styles.eyeEnd)} />
     </div>
   );
 }
