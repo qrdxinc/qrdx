@@ -27,6 +27,8 @@ export const CHECKOUT_SURFACES = [
   "pages_meter",
   /** Settings → Plan & usage */
   "plan_usage",
+  /** The buttons beside a running Pro preview (Plan & usage; lib/pro-preview.ts) */
+  "pro_preview",
   /** The AI art studio, /ai/art */
   "ai_art_studio",
   /** The editor's Art tab */
@@ -60,6 +62,8 @@ export const CHECKOUT_SURFACES = [
   "first_scan_email",
   /** Free's 100-scan email's pricing link */
   "scan_milestone_email",
+  /** The email shortly before a Pro preview ends (lib/email/pro-preview-ending.tsx) */
+  "pro_preview_email",
 ] as const;
 
 export type KnownCheckoutSurface = (typeof CHECKOUT_SURFACES)[number];

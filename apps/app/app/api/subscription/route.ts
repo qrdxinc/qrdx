@@ -2,9 +2,10 @@ import type { NextRequest } from "next/server";
 import { handleError } from "@/lib/error-response";
 import { can } from "@/lib/permissions";
 import { planForSubscription } from "@/lib/plans";
+import { getProPreviewSummary } from "@/lib/pro-preview";
 import { chargedCurrency } from "@/lib/region";
 import { getActiveScope } from "@/lib/scope";
-import { getCurrentUserId } from "@/lib/shared";
+import { getCurrentUserId, logError } from "@/lib/shared";
 import { subscriptionAndUsage } from "@/lib/subscription";
 import {
   crossOriginRead,
@@ -20,15 +21,25 @@ import type { SubscriptionSummary } from "@/types/subscription";
 // would charge them (the in-app upgrade buttons, components/billing). Only
 // this app's own pages call it (a same-origin fetch), so another site's page
 // is refused, and no cache keeps an answer. The subscription is read once for
-// both.
+// both. `plan` is the paid plan only: during a Pro preview (lib/pro-preview.ts)
+// it stays Free, so the buttons to buy Pro stay; `proPreview` says whether
+// one can start and when a running one ends, for the upgrade dialog.
 export async function GET(request: NextRequest) {
   if (!isSameOriginRead(request)) return crossOriginRead();
   try {
     const userId = await getCurrentUserId(request);
-    const {
-      check: { isSubscribed, requestsRemaining, requestsUsed },
-      subscription,
-    } = await subscriptionAndUsage(userId);
+    const [
+      {
+        check: { isSubscribed, requestsRemaining, requestsUsed },
+        subscription,
+      },
+      canUpgradeWorkspace,
+      proPreview,
+    ] = await Promise.all([
+      subscriptionAndUsage(userId),
+      upgradesWorkspace(request.headers),
+      readProPreview(userId),
+    ]);
 
     const response: SubscriptionSummary = {
       isSubscribed,
@@ -36,7 +47,8 @@ export async function GET(request: NextRequest) {
       requestsUsed,
       plan: planForSubscription(subscription),
       currency: chargedCurrency(request.headers),
-      canUpgradeWorkspace: await upgradesWorkspace(request.headers),
+      canUpgradeWorkspace,
+      proPreview,
     };
 
     return jsonResponse(response);
@@ -58,5 +70,20 @@ async function upgradesWorkspace(headers: Headers): Promise<boolean | null> {
     return can((await getActiveScope(headers)).role, "billing.manage");
   } catch {
     return null;
+  }
+}
+
+/** The person's Pro preview; left out when it can't be read. */
+async function readProPreview(
+  userId: string,
+): Promise<SubscriptionSummary["proPreview"]> {
+  try {
+    return await getProPreviewSummary(userId);
+  } catch (error) {
+    logError(error as Error, {
+      route: "/api/subscription",
+      part: "proPreview",
+    });
+    return undefined;
   }
 }

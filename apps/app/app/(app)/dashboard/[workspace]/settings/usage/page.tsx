@@ -21,8 +21,11 @@ import {
   upgradeAction,
 } from "@/app/(app)/settings/usage/_lib/meters";
 import { getPlanUsage } from "@/app/(app)/settings/usage/_lib/plan-usage";
+import { CheckoutButtons } from "@/components/billing/checkout-buttons";
+import { ProPreviewButton } from "@/components/billing/pro-preview-button";
+import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
 
 export const metadata: Metadata = {
@@ -36,6 +39,7 @@ export default async function UsagePage({
   searchParams: Promise<{ billing?: string | string[] }>;
 }) {
   const t = await getAppTranslations("app.dashboard.settings.usage.page");
+  const tPreview = await getAppTranslations("nav.proPreview");
   const scope = await requireDashboardScope();
   const usage = await getPlanUsage(scope);
 
@@ -44,13 +48,32 @@ export default async function UsagePage({
   const portalUnavailable = billing === "unavailable";
 
   const planName = PLAN_NAMES[usage.plan];
-  // Only plans checkout can sell here are offered.
-  const upgrade = upgradeAction(
-    usage.plan,
-    usage.canChangePlan,
-    usage.checkoutOpen,
-  );
   const subscription = usage.subscription;
+  // The person's running Pro preview is what puts this workspace on Pro:
+  // nothing paid, and it's theirs or they pay for it (lib/pro-preview.ts).
+  const previewEndsAt =
+    usage.proPreview.endsAt !== null &&
+    subscription === null &&
+    usage.canChangePlan &&
+    usage.plan === "pro"
+      ? new Date(usage.proPreview.endsAt)
+      : null;
+  // Only plans checkout can sell here are offered; during a preview, Pro
+  // itself (the buttons below the plan line).
+  const upgrade = previewEndsAt
+    ? null
+    : upgradeAction(usage.plan, usage.canChangePlan, usage.checkoutOpen);
+  const offerPreview = offersProPreview({
+    preview: usage.proPreview,
+    canLift: usage.canChangePlan,
+    plan: upgrade?.plan,
+  });
+  const previewEnds =
+    previewEndsAt &&
+    new Intl.DateTimeFormat(await getAppLocale(), {
+      dateStyle: "long",
+      timeZone: "UTC",
+    }).format(previewEndsAt);
   // The person's own subscription sets this workspace's plan when it is
   // their own, or when they pay for it (owner or billing member) and their
   // plan is the one in force.
@@ -61,11 +84,13 @@ export default async function UsagePage({
 
   const planLine = ownPlanApplies
     ? renewalLine(subscription)
-    : usage.workspace.isTeam && usage.plan !== "free"
-      ? "This workspace's plan comes from the subscription of an owner or billing member."
-      : usage.workspace.isTeam && !usage.canChangePlan
-        ? "Ask a workspace owner or billing member to upgrade."
-        : "Your static codes are free and never expire.";
+    : previewEnds
+      ? t("proPreview.endsOn", { date: previewEnds })
+      : usage.workspace.isTeam && usage.plan !== "free"
+        ? "This workspace's plan comes from the subscription of an owner or billing member."
+        : usage.workspace.isTeam && !usage.canChangePlan
+          ? "Ask a workspace owner or billing member to upgrade."
+          : "Your static codes are free and never expire.";
 
   return (
     <div className="space-y-6">
@@ -88,7 +113,9 @@ export default async function UsagePage({
         <CardHeader className="gap-4 sm:flex sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-1.5">
             <CardTitle className="flex items-center gap-2 text-lg">
-              {t("plannamePlan", { planName })}
+              {previewEnds
+                ? t("proPreview.title")
+                : t("plannamePlan", { planName })}
             </CardTitle>
             <CardDescription>{planLine}</CardDescription>
           </div>
@@ -110,9 +137,30 @@ export default async function UsagePage({
                 <Link href={upgrade.href}>{upgrade.label}</Link>
               </Button>
             )}
+            {offerPreview && (
+              <ProPreviewButton
+                note={false}
+                size="default"
+                source="plan_usage"
+              />
+            )}
           </div>
         </CardHeader>
+        {previewEnds && (
+          <CardContent className="space-y-3 border-t pt-4 text-sm">
+            <p className="text-muted-foreground text-pretty">
+              {t("proPreview.whenItEnds")}
+            </p>
+            {usage.checkoutOpen.pro && (
+              <>
+                <p>{t("proPreview.buyToKeep")}</p>
+                <CheckoutButtons plan="pro" surface="pro_preview" />
+              </>
+            )}
+          </CardContent>
+        )}
         <CardContent className="text-muted-foreground border-t pt-4 text-sm">
+          {offerPreview && <p className="mb-2">{tPreview("note")}</p>}
           {t.rich("limitsOnlyStopNewThings", {
             link: (chunks) => (
               <Link

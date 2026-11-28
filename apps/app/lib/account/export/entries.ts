@@ -400,6 +400,15 @@ export function exportEntries(userId: string): ExportEntry[] {
     },
     {
       kind: "json",
+      path: "pro-preview.json",
+      title: "Pro preview",
+      description:
+        "If you started the free Pro preview: when it started, when it ends and the page you started it from.",
+      // Empty, not an error, before the table exists.
+      load: async () => (await whenCommunityExists(q.proPreview)) ?? [],
+    },
+    {
+      kind: "json",
       path: "affiliate.json",
       title: "Affiliate program",
       description:

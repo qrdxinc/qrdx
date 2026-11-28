@@ -866,11 +866,16 @@ describe("GET /api/subscription (the plan /pricing reads in the browser)", () =>
       plan: "free",
       currency: "USD",
       canUpgradeWorkspace: true,
+      // Never paid, never had one: may start a Pro preview (lib/pro-preview.ts).
+      proPreview: { eligible: true, endsAt: null },
     });
     expect(state.subscriptionReads).toEqual(["subscriptionAndUsage"]);
 
     state.subscriptionReads = [];
     state.subscription = { productId: "prod_pro_year" };
+    fakeDb.seed("subscription", [
+      { id: "sub_ana", userId: "u_ana", status: "active" },
+    ]);
     expect(await json(await get())).toEqual({
       isSubscribed: true,
       // Unlimited (Infinity) is null in JSON, as before.
@@ -879,12 +884,26 @@ describe("GET /api/subscription (the plan /pricing reads in the browser)", () =>
       plan: "pro",
       currency: "USD",
       canUpgradeWorkspace: true,
+      proPreview: { eligible: false, endsAt: null },
     });
     expect(state.subscriptionReads).toEqual(["subscriptionAndUsage"]);
 
     // A product it doesn't know (renamed, legacy) counts as Pro, as getPlan says.
     state.subscription = { productId: "prod_from_2025" };
     expect((await json(await get())).plan).toBe("pro");
+  });
+
+  it("keeps the paid plan during a Pro preview, so /pricing still sells Pro", async () => {
+    signIn();
+    const endsAt = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
+    fakeDb.seed("proPreview", [
+      { userId: "u_ana", startedAt: new Date(), endsAt, source: "plan_usage" },
+    ]);
+    expect(await json(await get())).toMatchObject({
+      plan: "free",
+      isSubscribed: false,
+      proPreview: { eligible: false, endsAt: endsAt.toISOString() },
+    });
   });
 
   it("answers the currency checkout would charge: the country's, never the display switch", async () => {

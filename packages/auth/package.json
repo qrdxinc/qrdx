@@ -23,6 +23,7 @@
     "./passkey-client": "./passkey-client.ts",
     "./passkey-rp": "./passkey-rp.ts",
     "./plan-limits": "./plan-limits.ts",
+    "./pro-preview": "./pro-preview.ts",
     "./referral": "./referral.ts",
     "./referral-keys": "./referral-keys.ts",
     "./session-lifetime": "./session-lifetime.ts",

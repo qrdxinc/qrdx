@@ -30,6 +30,15 @@ export const MAX_GRADIENT_STOPS = 16;
 
 export const MAX_TAGS_PER_THEME = 5;
 
+// ─── Pro preview ─────────────────────────────────────────────────────────────
+
+/**
+ * Days a Pro preview lasts: a free, no-card taste of Pro that someone who
+ * never had a subscription starts once, by pressing a button
+ * (apps/app/lib/pro-preview.ts). Nothing is charged when it ends.
+ */
+export const PRO_PREVIEW_DAYS = 14;
+
 // ─── Batches ─────────────────────────────────────────────────────────────────
 // How many codes one batch can make, in one place for the code and the copy
 // (docs, compare pages, llms.txt and the tools quote these).

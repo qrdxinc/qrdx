@@ -212,6 +212,19 @@
       "unavailable": "Pembayaran belum tersedia di sini saat ini.",
       "rateLimited": "Terlalu banyak percobaan pembayaran. Coba lagi dalam beberapa menit."
     },
+    "proPreview": {
+      "start": "Coba Pro gratis selama {days, number} hari",
+      "note": "Tidak perlu kartu, dan tidak ada biaya saat masa percobaan berakhir. Seni AI dan obrolan AI tetap pada batas paket Gratis.",
+      "started": "Pratinjau Pro Anda aktif hingga {date}.",
+      "errors": {
+        "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
+        "notEligible": "Pratinjau Pro hanya untuk akun yang belum pernah berlangganan.",
+        "unavailable": "Pratinjau Pro belum tersedia di sini saat ini.",
+        "signIn": "Masuk untuk memulai pratinjau Pro.",
+        "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
+        "failed": "Pratinjau Pro gagal dimulai. Coba lagi sebentar lagi."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Ganti tema"
     }
@@ -8733,7 +8746,13 @@
             "usage": "Penggunaan",
             "limitsAndBillingForName": "Batas dan penagihan untuk {name}.",
             "planUsage": "Paket & penggunaan",
-            "countedForName": "Dihitung untuk {name}."
+            "countedForName": "Dihitung untuk {name}.",
+            "proPreview": {
+              "title": "Pratinjau Pro",
+              "endsOn": "Pratinjau Pro, berakhir pada {date}.",
+              "whenItEnds": "Tidak ada yang berhenti berfungsi saat pratinjau berakhir: kode Anda tetap dialihkan, dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Seni AI dan chat AI tetap pada jatah paket Gratis selama pratinjau.",
+              "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
+            }
           }
         },
         "webhooks": {
@@ -9960,6 +9979,16 @@
       "button": "Buat kode dinamis",
       "reply": "Jika ada kendala, balas email ini. Setiap balasan dibaca oleh manusia.",
       "reason": "Anda menerima email ini karena Anda membuat akun QRdx beberapa hari lalu dan belum membuat kode dinamis. QRdx hanya mengirim email ini sekali."
+    },
+    "proPreviewEnding": {
+      "subject": "Pratinjau QRdx Pro Anda berakhir pada {date}",
+      "greeting": "Halo {name},",
+      "ends": "Pratinjau Pro gratis Anda berakhir pada {date}. Tidak ada biaya yang dikenakan.",
+      "after": "Semua yang Anda buat tetap berfungsi: kode dinamis Anda tetap mengalihkan dan halaman Anda tetap aktif. Akun Anda kembali ke paket Gratis, sehingga kode baru, halaman, dan hal lainnya kembali dihitung sesuai batas paket Gratis.",
+      "keep": "Jika Anda ingin tetap memakai Pro, Anda bisa membelinya sebelum atau sesudah pratinjau berakhir.",
+      "button": "Lihat harga Pro",
+      "reply": "Jika ada kendala, balas email ini. Setiap balasan dibaca oleh seorang manusia.",
+      "reason": "Anda menerima email ini karena Anda memulai pratinjau Pro di QRdx. QRdx mengirim email ini satu kali, tidak lama sebelum pratinjau berakhir."
     },
     "paymentFailed": {
       "subject": "Pembayaran QRdx terakhir Anda tidak berhasil",

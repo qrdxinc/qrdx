@@ -212,6 +212,19 @@
       "unavailable": "Der Checkout ist hier gerade nicht verfügbar.",
       "rateLimited": "Zu viele Checkout-Versuche. Versuche es in ein paar Minuten erneut."
     },
+    "proPreview": {
+      "start": "Pro {days, number} Tage kostenlos testen",
+      "note": "Keine Karte nötig, und am Ende wird nichts abgebucht. KI-Art und KI-Chat bleiben bei dem Kontingent von Kostenlos.",
+      "started": "Deine Pro-Vorschau läuft bis {date}.",
+      "errors": {
+        "alreadyUsed": "Du hast deine Pro-Vorschau schon genutzt.",
+        "notEligible": "Die Pro-Vorschau gibt es für Konten, die noch kein Abo hatten.",
+        "unavailable": "Die Pro-Vorschau ist hier gerade nicht verfügbar.",
+        "signIn": "Melde dich an, um eine Pro-Vorschau zu starten.",
+        "rateLimited": "Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.",
+        "failed": "Die Pro-Vorschau wurde nicht gestartet. Versuch es gleich noch einmal."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Design wechseln"
     }
@@ -8733,7 +8746,13 @@
             "usage": "Nutzung",
             "limitsAndBillingForName": "Limits und Abrechnung für {name}.",
             "planUsage": "Tarif & Nutzung",
-            "countedForName": "Gezählt für {name}."
+            "countedForName": "Gezählt für {name}.",
+            "proPreview": {
+              "title": "Pro-Vorschau",
+              "endsOn": "Pro-Vorschau, endet am {date}.",
+              "whenItEnds": "Wenn sie endet, funktioniert weiterhin alles: Deine Codes leiten weiter und neue Inhalte zählen wieder auf die Limits von Kostenlos. KI-Art und KI-Chat bleiben während der Vorschau auf dem Kontingent von Kostenlos.",
+              "buyToKeep": "Um Pro danach zu behalten, kaufe es hier."
+            }
           }
         },
         "webhooks": {
@@ -9960,6 +9979,16 @@
       "button": "Dynamischen Code erstellen",
       "reply": "Falls dir etwas im Weg stand, antworte einfach auf diese E-Mail. Jede Antwort wird von einem Menschen gelesen.",
       "reason": "Du erhältst diese E-Mail, weil du vor ein paar Tagen ein QRdx-Konto erstellt und noch keinen dynamischen Code angelegt hast. QRdx sendet sie nur einmal."
+    },
+    "proPreviewEnding": {
+      "subject": "Deine QRdx Pro-Vorschau endet am {date}",
+      "greeting": "Hallo {name},",
+      "ends": "Deine kostenlose Pro-Vorschau endet am {date}. Es wird nichts abgebucht.",
+      "after": "Nichts, was du erstellt hast, hört auf zu funktionieren: Deine dynamischen QR-Codes leiten weiter und deine Seiten bleiben online. Dein Konto wechselt zurück zu Kostenlos, deshalb zählen neue Codes, Seiten und anderes wieder gegen die Limits von Kostenlos.",
+      "keep": "Wenn du Pro behalten möchtest, kannst du es vor oder nach dem Ende der Vorschau kaufen.",
+      "button": "Pro-Preise ansehen",
+      "reply": "Falls dir etwas im Weg stand, antworte einfach auf diese E-Mail. Jede Antwort wird von einem Menschen gelesen.",
+      "reason": "Du erhältst diese E-Mail, weil du bei QRdx eine Pro-Vorschau gestartet hast. QRdx sendet sie einmal, kurz vor dem Ende."
     },
     "paymentFailed": {
       "subject": "Deine letzte QRdx-Zahlung ist fehlgeschlagen",

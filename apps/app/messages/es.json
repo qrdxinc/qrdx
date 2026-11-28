@@ -212,6 +212,19 @@
       "unavailable": "El pago no está disponible aquí ahora mismo.",
       "rateLimited": "Demasiados intentos de pago. Inténtalo de nuevo en unos minutos."
     },
+    "proPreview": {
+      "start": "Prueba Pro gratis durante {days, number} días",
+      "note": "No necesitas tarjeta y no se cobra nada cuando termina. El arte con IA y el chat con IA se mantienen en el límite del plan Gratis.",
+      "started": "Tu prueba de Pro está activa hasta el {date}.",
+      "errors": {
+        "alreadyUsed": "Ya usaste tu prueba de Pro.",
+        "notEligible": "La prueba de Pro es para cuentas que nunca han tenido una suscripción.",
+        "unavailable": "La prueba de Pro no está disponible aquí en este momento.",
+        "signIn": "Inicia sesión para empezar una prueba de Pro.",
+        "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+        "failed": "La prueba de Pro no se inició. Inténtalo de nuevo en un momento."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Cambiar tema"
     }
@@ -8733,7 +8746,13 @@
             "usage": "Uso",
             "limitsAndBillingForName": "Límites y facturación de {name}.",
             "planUsage": "Plan y uso",
-            "countedForName": "Contabilizado para {name}."
+            "countedForName": "Contabilizado para {name}.",
+            "proPreview": {
+              "title": "Prueba de Pro",
+              "endsOn": "Prueba de Pro, termina el {date}.",
+              "whenItEnds": "Nada deja de funcionar cuando termina: tus códigos siguen redirigiendo y lo nuevo vuelve a contar para los límites de Gratis. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
+              "buyToKeep": "Para conservar Pro después, cómpralo aquí."
+            }
           }
         },
         "webhooks": {
@@ -9960,6 +9979,16 @@
       "button": "Crear un código dinámico",
       "reply": "Si algo se interpuso, responde a este correo. Una persona lee todas las respuestas.",
       "reason": "Recibes este correo porque creaste una cuenta de QRdx hace un par de días y aún no has creado un código dinámico. QRdx lo envía una sola vez."
+    },
+    "proPreviewEnding": {
+      "subject": "Tu prueba de QRdx Pro termina el {date}",
+      "greeting": "Hola, {name}:",
+      "ends": "Tu prueba gratuita de Pro termina el {date}. No se cobra nada.",
+      "after": "Nada de lo que has creado deja de funcionar: tus códigos dinámicos siguen redirigiendo y tus páginas siguen activas. Tu cuenta vuelve al plan Gratis, así que los códigos, las páginas y otros elementos nuevos vuelven a contar para los límites de Gratis.",
+      "keep": "Si quieres conservar Pro, puedes comprarlo antes o después de que termine la prueba.",
+      "button": "Ver precios de Pro",
+      "reply": "Si algo te lo impidió, responde a este correo. Una persona lee cada respuesta.",
+      "reason": "Recibes este correo porque iniciaste una prueba de Pro en QRdx. QRdx lo envía una sola vez, poco antes de que termine."
     },
     "paymentFailed": {
       "subject": "No se pudo procesar tu último pago de QRdx",

@@ -212,6 +212,19 @@
       "unavailable": "此处暂时无法结账。",
       "rateLimited": "结账尝试次数过多，请几分钟后再试。"
     },
+    "proPreview": {
+      "start": "免费试用 Pro {days, number} 天",
+      "note": "无需绑定银行卡，试用结束时不会扣费。AI 绘图和 AI 对话的额度与免费版相同。",
+      "started": "你的 Pro 试用有效期至 {date}。",
+      "errors": {
+        "alreadyUsed": "你已经使用过 Pro 试用。",
+        "notEligible": "Pro 试用仅限从未订阅过的账户。",
+        "unavailable": "Pro 试用目前在此不可用。",
+        "signIn": "请登录后开始 Pro 试用。",
+        "rateLimited": "尝试次数过多，请几分钟后再试。",
+        "failed": "Pro 试用未能开始，请稍后再试。"
+      }
+    },
     "themeToggle": {
       "toggleTheme": "切换主题"
     }
@@ -8733,7 +8746,13 @@
             "usage": "用量",
             "limitsAndBillingForName": "{name} 的额度与账单。",
             "planUsage": "套餐与用量",
-            "countedForName": "{name} 的统计数据。"
+            "countedForName": "{name} 的统计数据。",
+            "proPreview": {
+              "title": "Pro 试用",
+              "endsOn": "Pro 试用，将于 {date} 结束。",
+              "whenItEnds": "试用结束后，所有功能都不会失效：您的二维码仍会继续跳转，新建内容将重新计入免费版的限额。试用期间，AI 绘图和 AI 对话仍按免费版的额度计算。",
+              "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。"
+            }
           }
         },
         "webhooks": {
@@ -9960,6 +9979,16 @@
       "button": "创建动态二维码",
       "reply": "如果遇到了问题，请直接回复这封邮件。每一封回复都有真人阅读。",
       "reason": "你收到这封邮件，是因为你几天前注册了 QRdx 账户，但还没有创建动态二维码。QRdx 只会发送一次。"
+    },
+    "proPreviewEnding": {
+      "subject": "你的 QRdx Pro 试用将于 {date} 结束",
+      "greeting": "{name}，你好：“,",
+      "ends": "你的 Pro 免费试用将于 {date} 结束，不会产生任何扣费。",
+      "after": "你创建的内容都不会失效：动态二维码会继续跳转，你的页面也会保持在线。你的账户将回到免费版，因此新建二维码、页面等内容将重新按免费版的额度计算。",
+      "keep": "如果想继续使用 Pro，可以在试用结束前或结束后购买。",
+      "button": "查看 Pro 价格",
+      "reply": "如果遇到了什么阻碍，请直接回复这封邮件。每一封回复都有真人阅读。",
+      "reason": "你收到这封邮件，是因为你在 QRdx 上开启了 Pro 试用。QRdx 只会在试用结束前不久发送这一次。"
     },
     "paymentFailed": {
       "subject": "你最近一次 QRdx 付款未成功",

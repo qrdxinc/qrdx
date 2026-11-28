@@ -212,6 +212,19 @@
       "unavailable": "지금은 여기서 결제할 수 없어요.",
       "rateLimited": "결제 시도가 너무 많아요. 몇 분 후에 다시 시도해 주세요."
     },
+    "proPreview": {
+      "start": "{days, number}일 동안 Pro 무료로 체험하기",
+      "note": "카드 등록은 필요 없고, 체험이 끝나도 요금이 청구되지 않아요. AI 아트와 AI 채팅은 무료 플랜의 제공량 그대로 유지돼요.",
+      "started": "Pro 체험은 {date}까지 이용할 수 있어요.",
+      "errors": {
+        "alreadyUsed": "Pro 체험을 이미 사용하셨어요.",
+        "notEligible": "Pro 체험은 구독한 적이 없는 계정만 이용할 수 있어요.",
+        "unavailable": "지금은 이곳에서 Pro 체험을 이용할 수 없어요.",
+        "signIn": "Pro 체험을 시작하려면 로그인하세요.",
+        "rateLimited": "시도 횟수가 너무 많아요. 몇 분 후에 다시 시도해 주세요.",
+        "failed": "Pro 체험을 시작하지 못했어요. 잠시 후 다시 시도해 주세요."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "테마 전환"
     }
@@ -8733,7 +8746,13 @@
             "usage": "사용량",
             "limitsAndBillingForName": "{name}의 한도와 결제 정보예요.",
             "planUsage": "플랜 및 사용량",
-            "countedForName": "{name} 기준으로 집계돼요."
+            "countedForName": "{name} 기준으로 집계돼요.",
+            "proPreview": {
+              "title": "Pro 미리보기",
+              "endsOn": "Pro 미리보기는 {date}에 종료돼요.",
+              "whenItEnds": "종료되어도 작동이 멈추는 것은 없어요. 코드는 계속 리디렉션되고, 새로 만드는 항목은 다시 무료 플랜의 한도에 포함돼요. 미리보기 기간에도 AI 아트와 AI 채팅은 무료 플랜의 제공량으로 유지돼요.",
+              "buyToKeep": "이후에도 Pro를 계속 사용하려면 여기에서 구매하세요."
+            }
           }
         },
         "webhooks": {
@@ -9960,6 +9979,16 @@
       "button": "동적 QR 코드 만들기",
       "reply": "어려운 점이 있었다면 이 이메일에 답장해 주세요. 모든 답장은 사람이 직접 읽어요.",
       "reason": "며칠 전에 QRdx 계정을 만들었지만 아직 동적 QR 코드를 만들지 않아서 이 이메일을 받으셨어요. QRdx는 이 메일을 한 번만 보내요."
+    },
+    "proPreviewEnding": {
+      "subject": "QRdx Pro 체험이 {date}에 끝나요",
+      "greeting": "{name}님, 안녕하세요.",
+      "ends": "무료 Pro 체험이 {date}에 끝나요. 청구되는 금액은 없어요.",
+      "after": "만든 항목은 모두 계속 작동해요. 동적 QR 코드는 계속 리디렉션되고 페이지도 그대로 공개돼요. 계정은 무료 플랜으로 돌아가므로, 새 코드와 페이지 등은 다시 무료 플랜의 한도에 포함돼요.",
+      "keep": "Pro를 계속 사용하고 싶다면 체험이 끝나기 전이나 끝난 후에 구매할 수 있어요.",
+      "button": "Pro 요금 보기",
+      "reply": "사용하는 데 방해가 된 점이 있다면 이 이메일에 답장해 주세요. 모든 답장은 사람이 직접 읽어요.",
+      "reason": "QRdx에서 Pro 체험을 시작하셔서 이 이메일을 받으셨어요. QRdx는 체험이 끝나기 직전에 이 이메일을 한 번만 보내요."
     },
     "paymentFailed": {
       "subject": "QRdx 최근 결제가 완료되지 않았어요",

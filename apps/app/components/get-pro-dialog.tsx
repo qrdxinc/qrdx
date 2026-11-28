@@ -22,11 +22,14 @@ import {
   CheckoutButtons,
   useGateCheckout,
 } from "@/components/billing/checkout-buttons";
+import { ProPreviewButton } from "@/components/billing/pro-preview-button";
+import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { GridLines } from "@/components/fx";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { buildUpgradeHighlights } from "@/components/sections/pricing/upgrade-highlights";
 import { pricingHref } from "@/lib/checkout-surface";
 import { easterEggUrl } from "@/lib/easter-eggs";
+import { useSubscription } from "@/lib/hooks/use-subscription";
 import { PAID_PLANS, type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import type { UpgradePayer } from "@/store/get-pro-dialog-store";
 
@@ -39,6 +42,8 @@ interface GetProDialogProps {
   payer?: UpgradePayer;
   /** The app shell's answer for the open workspace; null outside the shell */
   shellCanUpgrade?: boolean | null;
+  /** An AI allowance's gate: no Pro preview offered (it doesn't lift it) */
+  ai?: boolean;
 }
 
 export function GetProDialog({
@@ -47,6 +52,7 @@ export function GetProDialog({
   plan = "pro",
   payer = "workspace",
   shellCanUpgrade = null,
+  ai = false,
 }: GetProDialogProps) {
   const t = useTranslations("nav.getProDialog");
   // Headline features; nothing this deployment can't offer (custom domains,
@@ -64,7 +70,19 @@ export function GetProDialog({
     buttons: checkout,
     waiting,
     askOwner,
+    canLift,
   } = useGateCheckout({ open: isOpen, plan, payer, shellCanUpgrade });
+  // Someone who may start a Pro preview, at a gate it lifts, next to the
+  // buttons to buy (lib/pro-preview.ts).
+  const { subscriptionStatus } = useSubscription();
+  const preview =
+    checkout &&
+    offersProPreview({
+      preview: subscriptionStatus?.proPreview,
+      canLift,
+      plan,
+      ai,
+    });
   return (
     <ResponsiveDialog open={isOpen} onOpenChange={onClose}>
       <ResponsiveDialogContent
@@ -163,6 +181,13 @@ export function GetProDialog({
                   plan={plan}
                   surface="get_pro_dialog"
                   waiting={waiting}
+                />
+              )}
+              {preview && (
+                <ProPreviewButton
+                  onStarted={onClose}
+                  size="default"
+                  source="get_pro_dialog"
                 />
               )}
               {askOwner && (

@@ -7,6 +7,7 @@ import type {
 } from "@/app/(app)/settings/usage/_lib/meters";
 import type { Plan } from "@/lib/pricing";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
+import type { ProPreviewSummary } from "@/types/subscription";
 
 /** What limit cards need to know about the open workspace's plan. */
 export interface ShellLimits {
@@ -27,6 +28,11 @@ export interface ShellLimits {
    * earn codes (lib/invites). The dynamic-code limit card adds one line.
    */
   inviteOffer?: boolean;
+  /**
+   * The signed-in person's Pro preview (lib/pro-preview.ts): limit cards
+   * offer it to someone eligible whose plan lifts this workspace.
+   */
+  proPreview?: ProPreviewSummary;
 }
 
 const PlanLimitsContext = createContext<ShellLimits | null>(null);

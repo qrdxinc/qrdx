@@ -212,6 +212,19 @@
       "unavailable": "Checkout isn't available here right now.",
       "rateLimited": "Too many checkout attempts. Try again in a few minutes."
     },
+    "proPreview": {
+      "start": "Try Pro free for {days, number} days",
+      "note": "No card needed, and nothing is charged when it ends. AI art and AI chat stay at Free's allowance.",
+      "started": "Your Pro preview is on until {date}.",
+      "errors": {
+        "alreadyUsed": "You've already used your Pro preview.",
+        "notEligible": "The Pro preview is for accounts that haven't had a subscription.",
+        "unavailable": "The Pro preview isn't available here right now.",
+        "signIn": "Sign in to start a Pro preview.",
+        "rateLimited": "Too many attempts. Try again in a few minutes.",
+        "failed": "The Pro preview didn't start. Try again in a moment."
+      }
+    },
     "themeToggle": {
       "toggleTheme": "Toggle theme"
     }
@@ -9138,7 +9151,13 @@
             "usage": "Usage",
             "limitsAndBillingForName": "Limits and billing for {name}.",
             "planUsage": "Plan & usage",
-            "countedForName": "Counted for {name}."
+            "countedForName": "Counted for {name}.",
+            "proPreview": {
+              "title": "Pro preview",
+              "endsOn": "Pro preview, ends on {date}.",
+              "whenItEnds": "Nothing stops working when it ends: your codes keep redirecting, and new things count against Free's limits again. AI art and AI chat stay at Free's allowance during the preview.",
+              "buyToKeep": "To keep Pro after that, buy it here."
+            }
           }
         },
         "webhooks": {
@@ -10365,6 +10384,16 @@
       "button": "Make a dynamic code",
       "reply": "If something got in the way, reply to this email. A person reads every reply.",
       "reason": "You're getting this because you made a QRdx account a couple of days ago and haven't made a dynamic code yet. QRdx sends this once."
+    },
+    "proPreviewEnding": {
+      "subject": "Your QRdx Pro preview ends on {date}",
+      "greeting": "Hi {name},",
+      "ends": "Your free Pro preview ends on {date}. Nothing is charged.",
+      "after": "Nothing you made stops working: your dynamic codes keep redirecting and your pages stay live. Your account goes back to Free, so new codes, pages and other things count against Free's limits again.",
+      "keep": "If you want to keep Pro, you can buy it before or after the preview ends.",
+      "button": "See Pro prices",
+      "reply": "If something got in the way, reply to this email. A person reads every reply.",
+      "reason": "You're getting this because you started a Pro preview on QRdx. QRdx sends this once, shortly before it ends."
     },
     "paymentFailed": {
       "subject": "Your last QRdx payment didn't go through",
