@@ -8749,7 +8749,7 @@
             "countedForName": "Dihitung untuk {name}.",
             "proPreview": {
               "title": "Pratinjau Pro",
-              "endsOn": "Pratinjau Pro, berakhir pada {date}.",
+              "endsOn": "Berakhir pada {date}.",
               "whenItEnds": "Tidak ada yang berhenti berfungsi saat pratinjau berakhir: kode Anda tetap dialihkan, dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Seni AI dan chat AI tetap pada jatah paket Gratis selama pratinjau.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
             }

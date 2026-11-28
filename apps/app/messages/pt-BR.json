@@ -8749,7 +8749,7 @@
             "countedForName": "Contabilizado para {name}.",
             "proPreview": {
               "title": "Prévia do Pro",
-              "endsOn": "Prévia do Pro, termina em {date}.",
+              "endsOn": "Termina em {date}.",
               "whenItEnds": "Nada deixa de funcionar quando ela termina: seus códigos continuam redirecionando, e as novas criações voltam a contar nos limites do plano Grátis. Durante a prévia, a arte com IA e o chat com IA continuam na cota do plano Grátis.",
               "buyToKeep": "Para continuar com o Pro depois disso, compre aqui."
             }

@@ -9154,7 +9154,7 @@
             "countedForName": "Counted for {name}.",
             "proPreview": {
               "title": "Pro preview",
-              "endsOn": "Pro preview, ends on {date}.",
+              "endsOn": "Ends on {date}.",
               "whenItEnds": "Nothing stops working when it ends: your codes keep redirecting, and new things count against Free's limits again. AI art and AI chat stay at Free's allowance during the preview.",
               "buyToKeep": "To keep Pro after that, buy it here."
             }
