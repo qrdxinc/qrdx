@@ -53,6 +53,7 @@ import {
 import { passkeyRelyingParty } from "./passkey-rp";
 import { userPlanLimits, workspacePlanLimits } from "./plan";
 import { noteSignUpState, recordNewUser } from "./referral";
+import { reviewSignIn } from "./review-sign-in";
 import { sessionLifetime } from "./session-lifetime";
 import { sessionOriginGuard } from "./session-origin";
 import { signInChallenge } from "./sign-in-challenge";
@@ -72,6 +73,7 @@ import {
 import {
   REQUEST_EMAIL_CHANGE_PATH,
   SEND_SIGN_IN_CODE_PATH,
+  SIGN_IN_WITH_CODE_PATH,
 } from "./sign-in-code-rules";
 import { signInMethodForPath } from "./sign-in-method";
 import { saveSignUpLocale } from "./sign-up-locale";
@@ -149,7 +151,7 @@ const socialProviders: BetterAuthOptions["socialProviders"] = {
 // Email sign-in codes: request one, then sign in with it. Verification and
 // password reset, which the emailOTP plugin also offers, are off.
 const SEND_CODE_PATH = SEND_SIGN_IN_CODE_PATH;
-const SIGN_IN_CODE_PATH = "/sign-in/email-otp";
+const SIGN_IN_CODE_PATH = SIGN_IN_WITH_CODE_PATH;
 const UNUSED_EMAIL_OTP_PATHS = [
   "/email-otp/check-verification-otp",
   "/email-otp/verify-email",
@@ -199,6 +201,12 @@ const twoFactorPlugin = twoFactor({
 // blocked paths and rate limits are left out entirely. A licence that runs
 // out while the server is up turns SSO off through ./ee/sso.ts's checks.
 const ssoLicensed = eeFeatureLicensed("sso");
+
+// A reviewer account for app-store reviews: one address, named in the
+// environment, signs in with a fixed code instead of an emailed one, with a
+// hard cap on wrong codes (./review-sign-in.ts). Off unless
+// REVIEW_SIGN_IN_EMAIL and REVIEW_SIGN_IN_CODE are set.
+const review = reviewSignIn();
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -330,6 +338,9 @@ export const auth = betterAuth({
     // answering "sent". Asking to change the email where no code can be
     // delivered fails the same way, for every address (./email-otp.ts).
     signInCodeGate(),
+    // The reviewer account's cap on wrong codes, before a code is issued or
+    // checked (./review-sign-in.ts). Does nothing for anyone else.
+    review.gate(),
     // A first sign-in creates the account, like social sign-in.
     emailOTP({
       otpLength: 6,
@@ -341,6 +352,9 @@ export const auth = betterAuth({
       // first instead of a second code to the current one (see above).
       changeEmail: { enabled: true },
       sendVerificationOTP,
+      // The reviewer account's fixed code; undefined means Better Auth's own
+      // random one, for everyone else (./review-sign-in.ts).
+      generateOTP: review.generateOTP,
     }),
     admin({ adminUserIds: getAdminUserIds() }),
     // And any other path under /admin/ (a future endpoint) over HTTP.

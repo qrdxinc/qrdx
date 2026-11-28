@@ -1,6 +1,7 @@
 import { onValidationError } from "@repo/next-config/env-errors";
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
+import { REVIEW_SIGN_IN_CODE_PATTERN } from "./sign-in-code-rules";
 
 export const keys = () =>
   createEnv({
@@ -22,6 +23,14 @@ export const keys = () =>
       // client portal, white-label, conversion tracking), as QRdx issues it:
       // signed and expiring, checked offline (./ee/license.ts)
       QRDX_EE_LICENSE: z.string().min(1).optional(),
+      // A reviewer account for app-store reviews (./review-sign-in.ts): this
+      // one address signs in with this fixed 6-digit code instead of an
+      // emailed one. On only when both are set.
+      REVIEW_SIGN_IN_EMAIL: z.string().min(1).optional(),
+      REVIEW_SIGN_IN_CODE: z
+        .string()
+        .regex(REVIEW_SIGN_IN_CODE_PATTERN, "must be exactly 6 digits")
+        .optional(),
     },
     client: {},
     runtimeEnv: {
@@ -34,6 +43,8 @@ export const keys = () =>
       ADMIN_EMAILS: process.env.ADMIN_EMAILS,
       ADMIN_USER_IDS: process.env.ADMIN_USER_IDS,
       QRDX_EE_LICENSE: process.env.QRDX_EE_LICENSE,
+      REVIEW_SIGN_IN_EMAIL: process.env.REVIEW_SIGN_IN_EMAIL,
+      REVIEW_SIGN_IN_CODE: process.env.REVIEW_SIGN_IN_CODE,
     },
     emptyStringAsUndefined: true,
     onValidationError,

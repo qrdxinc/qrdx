@@ -68,6 +68,14 @@ export class FakeRedis {
       return value === undefined ? null : parse(value);
     },
     mget: (...keys: string[]) => keys.map((key) => this.ops.get(key)),
+    incr: (key: string) => {
+      const next = Number(this.strings.get(key) ?? 0) + 1;
+      if (!Number.isInteger(next)) {
+        throw new Error("fake-redis: value is not an integer");
+      }
+      this.strings.set(key, String(next));
+      return next;
+    },
     zadd: (key: string, ...items: unknown[]) => {
       const set = this.sets.get(key) ?? new Map<string, number>();
       let added = 0;
@@ -125,6 +133,7 @@ export class FakeRedis {
   get = async (key: string) => this.run("get", () => this.ops.get(key));
   mget = async (...keys: string[]) =>
     this.run("mget", () => this.ops.mget(...keys));
+  incr = async (key: string) => this.run("incr", () => this.ops.incr(key));
   zadd = async (key: string, ...items: unknown[]) =>
     this.run("zadd", () => this.ops.zadd(key, ...items));
   zscore = async (key: string, member: string) =>

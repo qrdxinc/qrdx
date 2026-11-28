@@ -4,6 +4,19 @@
 /** The endpoint that emails a sign-in code (the emailOTP plugin's). */
 export const SEND_SIGN_IN_CODE_PATH = "/email-otp/send-verification-otp";
 
+/** The endpoint that signs in with an emailed code (the emailOTP plugin's). */
+export const SIGN_IN_WITH_CODE_PATH = "/sign-in/email-otp";
+
+/**
+ * Error code for a sign-in code refused because too many were asked for
+ * (429), and for the reviewer account's sign-in once too many wrong codes
+ * were tried (./review-sign-in.ts). The form shows any 429 as "too many".
+ */
+export const SIGN_IN_CODE_RATE_LIMITED = "SIGN_IN_CODE_RATE_LIMITED";
+
+/** What REVIEW_SIGN_IN_CODE must be: exactly 6 digits (./review-sign-in.ts). */
+export const REVIEW_SIGN_IN_CODE_PATTERN = /^\d{6}$/;
+
 /**
  * Error code for a code asked for where none can be delivered: this
  * deployment has no way to email one (no Resend, or a production build on a
