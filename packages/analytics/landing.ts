@@ -275,6 +275,20 @@ export function withVisit(href: string, from: string): string {
 }
 
 /**
+ * `href` for a page load this page starts itself (window.location.assign,
+ * a router sending the visitor into the other app) rather than through a
+ * link: the visit rides along as withVisit adds it to a link, under the same
+ * rules. The marketing site's sign-in and upgrade prompts, and the core's
+ * checkout buttons sending a signed-out visitor to /pricing, load a page of
+ * the other app this way; without it the visit ended there and the sign-up
+ * recorded "direct" from /sign-in. Unchanged on the server.
+ */
+export function visitHref(href: string): string {
+  if (typeof window === "undefined") return href;
+  return withVisit(href, window.location.href);
+}
+
+/**
  * What a link carries: the visit's start, or only its `ref` and invite code
  * under Do Not Track or Global Privacy Control.
  */

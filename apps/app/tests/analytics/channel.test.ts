@@ -143,6 +143,8 @@ describe("sign-up channels", () => {
       "old.reddit.com",
       "news.ycombinator.com",
       "www.producthunt.com",
+      "www.indiehackers.com",
+      "dev.to",
       "bsky.app",
       "l.facebook.com",
       "www.instagram.com",
