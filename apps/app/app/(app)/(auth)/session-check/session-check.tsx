@@ -90,7 +90,7 @@ function SessionCheckScreen({
     <main className="bg-background flex min-h-svh flex-col items-center justify-center gap-4 px-4 py-10">
       <div className="bg-card w-full max-w-sm overflow-hidden rounded-xl border shadow-sm">
         <div className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center">
-          <QrdxLogoAnimation className="mb-3" size={52} />
+          <QrdxLogoAnimation className="mb-3" size={44} />
           <h1 className="text-xl font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-muted-foreground text-sm text-pretty">
             {t("body")}

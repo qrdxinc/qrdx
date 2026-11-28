@@ -1,4 +1,4 @@
-import { isAuthCookieName, withoutAuthCookies } from "@repo/auth/auth-cookies";
+import { withoutAuthCookies } from "@repo/auth/auth-cookies";
 import { workspaceSlugFromPath } from "@repo/availability/workspace-pattern";
 import {
   CONSOLE_KEY_HEADER,
@@ -189,14 +189,6 @@ function next(request: NextRequest): NextResponse {
   return response;
 }
 
-/** Whether the request carries a Better Auth session cookie (not whether it's valid). */
-const hasSessionCookie = (request: NextRequest) =>
-  request.cookies
-    .getAll()
-    .some(
-      ({ name }) => isAuthCookieName(name) && name.endsWith("session_token"),
-    );
-
 export default async function proxy(request: NextRequest) {
   // Customers' domains only serve their short links (null on QRdx's own hosts).
   const customDomainResponse = await routeCustomDomain(request);
@@ -225,18 +217,11 @@ export default async function proxy(request: NextRequest) {
   ) {
     return new NextResponse("Not found", { status: 404 });
   }
-  // Signed-in visitors on the home page go straight to their dashboard (from
-  // /es too: next.config.ts redirects it to / first). Only a request with a
-  // session cookie pays for the session lookup; everyone else, crawlers
-  // included, gets the page: next() sends it on to the site while the home
-  // group is on, so this check comes first.
+  // The home page is the same page for everyone, signed in or not: no
+  // session lookup and no redirect here. A signed-in visitor reaches the
+  // dashboard from the header (components/header-account-links). next()
+  // sends the request on to the site while the home group is on.
   if (isHomePath(request.nextUrl.pathname)) {
-    if (hasSessionCookie(request)) {
-      const session = await getSessionAllowingHold(await headers());
-      if (session) {
-        return NextResponse.redirect(new URL("/dashboard", request.url));
-      }
-    }
     return next(request);
   }
   // The catch-all matcher also reaches here on hosts that aren't custom domains.
