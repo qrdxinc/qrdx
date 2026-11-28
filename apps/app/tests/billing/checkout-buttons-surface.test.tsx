@@ -12,6 +12,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { forgetLanding, VISIT_PARAM } from "@/lib/analytics/landing";
 import en from "@/messages/en.json";
 
 const state = vi.hoisted(() => {
@@ -138,15 +139,44 @@ describe("CheckoutButtons", () => {
     expect(state.visited).toEqual(["https://checkout.example/session"]);
   });
 
-  it("signed out at checkout: the pricing page, still from this button and on this period", async () => {
+  it("signed out at checkout: the pricing page, still from this button and on this period, with the visit's start", async () => {
+    // A launch visitor from X, on the AI art page's upgrade button: the
+    // pricing page may be the marketing site's (another app), so the visit
+    // rides along for the sign-up's record (lib/analytics/landing.ts).
+    forgetLanding();
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: {
+        ...realLocation,
+        href: "https://qrdx.dev/ai/art?utm_source=x&utm_medium=social&utm_campaign=launch-2026-12",
+        assign: (url: string) => {
+          state.visited.push(url);
+        },
+      },
+    });
+    Object.defineProperty(document, "referrer", {
+      configurable: true,
+      value: "https://t.co/abc",
+    });
     state.answer = { error: "Sign in to upgrade.", reason: "sign_in" };
     await clickButton("limit_dialog", "month");
     expect(state.checkouts).toEqual([
       { plan: "pro", interval: "month", surface: "limit_dialog" },
     ]);
-    expect(state.visited).toEqual([
-      "/pricing?interval=month&from=limit_dialog",
-    ]);
+    expect(state.visited).toHaveLength(1);
+    const pricing = new URL(state.visited[0] as string);
+    expect(pricing.origin).toBe("https://qrdx.dev");
+    expect(pricing.pathname).toBe("/pricing");
+    expect(pricing.searchParams.get("interval")).toBe("month");
+    expect(pricing.searchParams.get("from")).toBe("limit_dialog");
+    expect(JSON.parse(pricing.searchParams.get(VISIT_PARAM) ?? "")).toEqual({
+      referrer_host: "t.co",
+      landing_path: "/ai/art",
+      utm_source: "x",
+      utm_medium: "social",
+      utm_campaign: "launch-2026-12",
+    });
+    forgetLanding();
   });
 });
 

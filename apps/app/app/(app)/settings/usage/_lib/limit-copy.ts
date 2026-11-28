@@ -96,6 +96,7 @@ const WORDS: Record<MeterId, MeterWords> = {
     one: "AI theme request",
     many: "AI theme requests",
     short: "requests",
+    monthly: true,
   },
 };
 

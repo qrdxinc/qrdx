@@ -35,6 +35,15 @@ export function limitRequestMeter(
 }
 
 /**
+ * limit_gate_shown's `limit` for a meter, in snake case like the
+ * playground's own gates ("dynamic_codes", "ai_requests"), so one limit has
+ * one name wherever it was hit: "landingPages" → "landing_pages".
+ */
+export function limitGateName(meterId: MeterId): string {
+  return meterId.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+}
+
+/**
  * What a LIMIT_REACHED answer shows: the limit card when the app shell can
  * show one for a cap this plan has; inside the shell otherwise, the
  * server's message alone (a fixed cap no plan lifts); outside the shell,

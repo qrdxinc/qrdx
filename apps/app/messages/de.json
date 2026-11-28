@@ -540,7 +540,7 @@
       "items": {
         "free": {
           "question": "Ist QRdx wirklich kostenlos? Gibt es versteckte Limits?",
-          "answer": "Ja. Statische QR-Codes zu erstellen, anzupassen und herunterzuladen ist kostenlos und funktioniert ohne Konto: unbegrenzt viele Codes, alle Designoptionen ({bodyPatterns, number} Körpermuster, {eyeShapes, number} Eckaugen-Formen und {eyeCentres, number} Augenzentren, Verläufe, Logos, Rahmen sowie Logo QR- oder Image QR-Designs) und Downloads als PNG, JPG, SVG, PDF, EPS und TIFF. Es gibt keine Wasserzeichen und keine Werbung. Statische Codes speichern deinen Inhalt im Code selbst, deshalb laufen sie nie ab und haben kein Scan-Limit. Ein kostenloses Konto bringt 10 dynamische QR-Codes, 3 gehostete Seiten, {historyYears, plural, one {# Jahr} other {# Jahre}} Scan-Analysen, 10 gespeicherte Themes und 5 KI-Theme-Generierungen mit; Pro ({proMonthly}/Monat oder {proYearly}/Jahr) und Business ({businessMonthly}/Monat oder {businessYearly}/Jahr) erhöhen diese Limits."
+          "answer": "Ja. Statische QR-Codes zu erstellen, anzupassen und herunterzuladen ist kostenlos und braucht kein Konto: unbegrenzt viele Codes, alle Design-Optionen ({bodyPatterns, number} Körpermuster, {eyeShapes, number} Eckaugen-Formen und {eyeCentres, number} Augenzentren, Farbverläufe, Logos, Rahmen sowie Logo QR oder Image QR) und Downloads als PNG, JPG, SVG, PDF, EPS und TIFF. Es gibt keine Wasserzeichen und keine Werbung. Statische Codes speichern deinen Inhalt im Code selbst, deshalb laufen sie nie ab und haben keine Scan-Limits. Ein kostenloses Konto bringt 10 dynamische QR-Codes, 3 gehostete Seiten, {historyYears, plural, one {# Jahr} other {# Jahre}} Scan-Statistiken, 10 gespeicherte Themes und 5 KI-Theme-Generierungen pro Monat; Pro ({proMonthly}/Monat oder {proYearly}/Jahr) und Business ({businessMonthly}/Monat oder {businessYearly}/Jahr) erhöhen diese Limits."
         },
         "signup": {
           "question": "Muss ich mich registrieren oder ein Konto erstellen?",
@@ -760,7 +760,7 @@
         "pagesWhiteLabel": "{count}, White-Label",
         "pagesNoFooter": "{count}, ohne Footer",
         "themesShared": "{count}, im Team geteilt",
-        "aiThemesTotal": "{count} insgesamt",
+        "aiThemesTotal": "{count} pro Monat",
         "aiArtPooled": "{count}, pro Team gebündelt",
         "noTeams": "1 (keine Teams)",
         "storage": "{size} ({perFile} pro Datei)",
@@ -3243,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "KI-QR-Code-Generator: QR-Codes per Prompt gestalten",
-    "metaDescription": "Beschreibe einen QR-Code und die KI von QRdx gestaltet ihn, verbessert ihn so lange, bis der Scan-Score „Great“ erreicht, und fragt nach, bevor sie etwas in deinem Editor ändert. Kostenlose Konten erhalten {count, number} KI-Anfragen.",
+    "metaDescription": "Beschreibe einen QR-Code und die KI von QRdx gestaltet ihn, korrigiert ihn, bis der Scan-Score „Great“ erreicht, und fragt nach, bevor sie etwas in deinem Editor ändert. Kostenlose Konten bekommen {count, number} KI-Anfragen pro Monat.",
     "artLink": "Oder verwandle einen Link in scanbare KI-QR-Kunst",
     "chat": {
       "upgrade": "Mit Pro unbegrenzt Anfragen stellen",
@@ -10322,7 +10322,7 @@
       "makeDynamic": "Dynamische Codes leben in deinem Konto: Ändere nach dem Druck, wohin sie führen, und zähle jeden Scan.",
       "hostedPage": "Gehostete Seiten liegen in deinem Konto, sodass du sie auch nach dem Druck noch ändern kannst.",
       "aiArt": "KI-Art läuft mit einem kostenlosen Konto, das monatliche Bilder enthält.",
-      "aiChat": "Der KI-Designer braucht ein kostenloses Konto. Kostenlose Konten erhalten insgesamt {count, number} Anfragen.",
+      "aiChat": "Der KI-Designer braucht ein kostenloses Konto. Mit einem kostenlosen Konto hast du {count, number} Anfragen pro Monat.",
       "uploadFrame": "Zum Hochladen eigener Rahmen brauchst du ein kostenloses Konto.",
       "publishFrame": "Um einen Rahmen mit der Community zu teilen, brauchst du ein kostenloses Konto.",
       "communityAction": "Für Likes, Lesezeichen, Kopieren und Veröffentlichen von Community-Designs brauchst du ein kostenloses Konto.",

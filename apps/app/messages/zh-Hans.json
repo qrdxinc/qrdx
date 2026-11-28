@@ -540,7 +540,7 @@
       "items": {
         "free": {
           "question": "QRdx 真的免费吗？有隐藏限制吗？",
-          "answer": "是的。创建、自定义和下载静态二维码完全免费，也无需账号：二维码数量不限，所有设计选项均可使用（{bodyPatterns, number} 种主体图案、{eyeShapes, number} 种角部定位点形状和 {eyeCentres, number} 种定位点中心、渐变、徽标、边框，以及 Logo QR 或 Image QR 艺术二维码），还可下载 PNG、JPG、SVG、PDF、EPS 和 TIFF 格式。没有水印，也没有广告。静态二维码会把内容直接存储在二维码本身中，因此永不过期，也没有扫描次数限制。免费账号可额外获得 10 个动态二维码、3 个托管页面、{historyYears, plural, one {# 年} other {# 年}}的扫描分析、10 个已保存的主题和 5 次 AI 主题生成；Pro（{proMonthly}/月或 {proYearly}/年）和 Business（{businessMonthly}/月或 {businessYearly}/年）可提高这些额度。"
+          "answer": "是的。创建、自定义和下载静态二维码免费，且无需注册账号：二维码数量不限，所有设计选项均可使用（{bodyPatterns, number} 种码身图案、{eyeShapes, number} 种角部定位点形状和 {eyeCentres, number} 种定位点中心、渐变、徽标、边框以及 Logo QR 或 Image QR 艺术码），并支持下载 PNG、JPG、SVG、PDF、EPS 和 TIFF 格式。没有水印，也没有广告。静态二维码把内容直接存储在码本身中，因此永不过期，也没有扫描次数限制。免费账号可额外使用 10 个动态二维码、3 个托管页面、{historyYears, plural, one {# 年} other {# 年}}的扫描分析、10 个已保存主题，以及每月 5 次 AI 主题生成；Pro（{proMonthly}/月或 {proYearly}/年）和 Business（{businessMonthly}/月或 {businessYearly}/年）可提高这些限额。"
         },
         "signup": {
           "question": "我需要注册或创建账号吗？",
@@ -760,7 +760,7 @@
         "pagesWhiteLabel": "{count}，白标",
         "pagesNoFooter": "{count}，无页脚",
         "themesShared": "{count}，团队共享",
-        "aiThemesTotal": "共 {count}",
+        "aiThemesTotal": "每月 {count} 个",
         "aiArtPooled": "{count}，团队内共用",
         "noTeams": "1（无团队）",
         "storage": "{size}（每个文件 {perFile}）",
@@ -3243,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "AI 二维码生成器：用一句提示词设计二维码",
-    "metaDescription": "描述你想要的二维码，QRdx 的 AI 会为你设计，并持续修复，直到扫描评分达到“优秀”，修改你的编辑器之前还会先征求你的同意。免费版账户可获得 {count, number} 次 AI 请求。",
+    "metaDescription": "描述你想要的二维码，QRdx 的 AI 就会为你设计，并不断修复，直到扫描评分达到“优秀”，修改编辑器内容前还会先征求你的同意。免费版账户每月可获得 {count, number} 次 AI 请求。",
     "artLink": "或者把链接变成可扫描的 AI 二维码艺术图",
     "chat": {
       "upgrade": "升级到 Pro，享无限次请求",
@@ -10322,7 +10322,7 @@
       "makeDynamic": "动态二维码保存在你的账户中：打印后仍可更改它们指向的地址，并统计每一次扫描。",
       "hostedPage": "托管页面保存在你的账户中，因此打印后仍可修改。",
       "aiArt": "AI 绘图需使用免费账户，账户每月附带一定数量的图片。",
-      "aiChat": "AI 设计师需要免费账户。免费账户共可发送 {count, number} 次请求。",
+      "aiChat": "AI 设计器需要免费账户。免费账户每月可发送 {count, number} 次请求。",
       "uploadFrame": "上传自己的边框需要免费账户。",
       "publishFrame": "向社区分享边框需要免费账户。",
       "communityAction": "点赞、收藏、复制和发布社区设计需要一个免费账户。",

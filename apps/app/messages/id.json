@@ -540,7 +540,7 @@
       "items": {
         "free": {
           "question": "Apakah QRdx benar-benar gratis? Apakah ada batasan tersembunyi?",
-          "answer": "Ya. Membuat, menyesuaikan, dan mengunduh kode QR statis gratis dan tidak memerlukan akun: kode tanpa batas, semua opsi desain ({bodyPatterns, number} pola badan, {eyeShapes, number} bentuk mata sudut, dan {eyeCentres, number} pusat mata, gradien, logo, bingkai, serta karya Logo QR atau Image QR), dan unduhan PNG, JPG, SVG, PDF, EPS, dan TIFF. Tanpa tanda air dan tanpa iklan. Kode statis menyimpan konten Anda di dalam kode itu sendiri, sehingga tidak pernah kedaluwarsa dan tidak memiliki batas pemindaian. Akun gratis menambahkan 10 kode QR dinamis, 3 halaman yang di-hosting, analitik pemindaian selama {historyYears, plural, other {# tahun}}, 10 tema tersimpan, dan 5 pembuatan tema dengan AI; Pro ({proMonthly}/bln atau {proYearly}/thn) dan Business ({businessMonthly}/bln atau {businessYearly}/thn) meningkatkan batas tersebut."
+          "answer": "Ya. Membuat, menyesuaikan, dan mengunduh kode QR statis gratis dan tidak memerlukan akun: kode tanpa batas, semua opsi desain ({bodyPatterns, number} pola badan, {eyeShapes, number} bentuk mata sudut, dan {eyeCentres, number} pusat mata, gradasi, logo, bingkai, serta karya Logo QR atau Image QR), dan unduhan PNG, JPG, SVG, PDF, EPS, dan TIFF. Tanpa watermark dan tanpa iklan. Kode statis menyimpan konten Anda di dalam kode itu sendiri, jadi tidak pernah kedaluwarsa dan tidak memiliki batas pemindaian. Akun gratis menambahkan 10 kode QR dinamis, 3 halaman yang di-hosting, analitik pemindaian selama {historyYears, plural, one {# tahun} other {# tahun}}, 10 tema tersimpan, dan 5 pembuatan tema AI per bulan; Pro ({proMonthly}/bln atau {proYearly}/thn) dan Business ({businessMonthly}/bln atau {businessYearly}/thn) meningkatkan batas tersebut."
         },
         "signup": {
           "question": "Apakah saya perlu mendaftar atau membuat akun?",
@@ -760,7 +760,7 @@
         "pagesWhiteLabel": "{count}, white-label",
         "pagesNoFooter": "{count}, tanpa footer",
         "themesShared": "{count}, dibagikan ke tim Anda",
-        "aiThemesTotal": "{count} secara total",
+        "aiThemesTotal": "{count} per bulan",
         "aiArtPooled": "{count}, digabung per tim",
         "noTeams": "1 (tanpa tim)",
         "storage": "{size} ({perFile} per file)",
@@ -3243,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "Generator Kode QR AI: Desain Kode QR dari Sebuah Prompt",
-    "metaDescription": "Deskripsikan kode QR dan AI QRdx akan merancangnya, memperbaikinya hingga skor pemindaian menjadi Great, serta meminta persetujuan sebelum mengubah editor Anda. Akun Gratis mendapat {count, number} permintaan AI.",
+    "metaDescription": "Deskripsikan kode QR dan AI QRdx akan merancangnya, memperbaikinya hingga skor pemindaian mencapai Great, serta meminta konfirmasi sebelum mengubah editor Anda. Akun Gratis mendapatkan {count, number} permintaan AI per bulan.",
     "artLink": "Atau ubah tautan menjadi seni kode QR AI yang bisa dipindai",
     "chat": {
       "upgrade": "Upgrade ke Pro untuk permintaan tanpa batas",
@@ -10322,7 +10322,7 @@
       "makeDynamic": "Kode dinamis tersimpan di akun Anda: ubah tujuannya setelah dicetak, dan hitung setiap pemindaian.",
       "hostedPage": "Halaman yang di-hosting tersimpan di akun Anda, sehingga Anda bisa mengubahnya setelah dicetak.",
       "aiArt": "Seni AI berjalan di akun gratis, yang menyertakan gambar bulanan.",
-      "aiChat": "Desainer AI memerlukan akun gratis. Akun gratis mendapat total {count, number} permintaan.",
+      "aiChat": "Desainer AI memerlukan akun gratis. Akun gratis mendapatkan {count, number} permintaan per bulan.",
       "uploadFrame": "Mengunggah bingkai Anda sendiri memerlukan akun gratis.",
       "publishFrame": "Membagikan bingkai ke komunitas memerlukan akun gratis.",
       "communityAction": "Menyukai, memberi bookmark, menyalin, dan memublikasikan desain komunitas memerlukan akun gratis.",

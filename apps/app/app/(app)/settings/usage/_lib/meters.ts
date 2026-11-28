@@ -27,7 +27,7 @@ const METER_LABELS: Record<MeterId, string> = {
   savedThemes: "Saved themes",
   oauthApps: "OAuth apps",
   aiArt: "AI art images this month",
-  aiThemes: "AI theme requests",
+  aiThemes: "AI theme requests this month",
 };
 
 /** A meter's name; a team's saved themes are the ones it shares. */
@@ -247,8 +247,8 @@ const raises = (next: number | null, current: number | null) =>
 
 /**
  * Every plan-set meter's cap on `plan`, and which higher plan lifts it.
- * AI theme requests aren't a plan field (any subscription removes the
- * one-time allowance), so plan-usage.ts gives that meter its own cap.
+ * AI theme requests aren't a plan field (any subscription removes Free's
+ * monthly allowance), so plan-usage.ts gives that meter its own cap.
  */
 export function resolveMeterCaps(
   limitsByPlan: Record<Plan, PlanLimits>,

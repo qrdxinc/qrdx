@@ -1,5 +1,5 @@
-// Free-tier counting for AI requests with the database replaced by an
-// in-memory table. The drizzle operators are swapped for predicates the fake
+// Free-tier counting for AI requests (a monthly allowance that refills on
+// the 1st, UTC) with the database replaced by an in-memory table. The drizzle operators are swapped for predicates the fake
 // table evaluates, so the real where-clauses in lib/subscription.ts decide
 // which rows count. Nothing connects to a database.
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -30,6 +30,10 @@ vi.mock("drizzle-orm", () => {
     gt: (column: Column, bound: Date) => (row: Row) => {
       const current = value(row, column);
       return current instanceof Date && current > bound;
+    },
+    gte: (column: Column, bound: Date) => (row: Row) => {
+      const current = value(row, column);
+      return current instanceof Date && current >= bound;
     },
     inArray: (column: Column, list: unknown[]) => (row: Row) =>
       list.includes(value(row, column)),
@@ -132,6 +136,7 @@ vi.mock("@repo/database/schema", () => ({
 }));
 
 const {
+  aiRequestWindow,
   finalizeAIRequest,
   releaseAIRequest,
   reserveAIRequest,
@@ -143,8 +148,13 @@ const { SubscriptionRequiredError } = await import("@/types/errors");
 
 const USER = "user-1";
 const usage = () => store.tables.get("ai_usage") ?? [];
-const addUsage = (modelId: string, userId = USER) =>
-  usage().push({ id: `${modelId}-${usage().length}`, userId, modelId });
+const addUsage = (modelId: string, userId = USER, createdAt = new Date()) =>
+  usage().push({
+    id: `${modelId}-${usage().length}`,
+    userId,
+    modelId,
+    createdAt,
+  });
 const subscribe = (
   status: string,
   userId = USER,
@@ -219,7 +229,29 @@ describe("validateSubscriptionAndUsage", () => {
     const result = await validateSubscriptionAndUsage(USER);
     expect(result).toMatchObject({ canProceed: false, requestsRemaining: 0 });
     expect(result.error).toMatch(
-      new RegExp(`free limit of ${AI_REQUEST_FREE_TIER_LIMIT}`),
+      new RegExp(`this month's free limit of ${AI_REQUEST_FREE_TIER_LIMIT}`),
+    );
+    const refills = aiRequestWindow().resetsAt.toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+    expect(result.error).toContain(`It refills on ${refills}`);
+  });
+
+  it("refills on the 1st: requests from earlier months don't count", async () => {
+    const { start } = aiRequestWindow();
+    const lastMonth = new Date(start.getTime() - 1);
+    for (let i = 0; i < 40; i++) addUsage("gemini-2.5-flash", USER, lastMonth);
+    addUsage("gemini-2.5-flash", USER, start);
+    expect(await validateSubscriptionAndUsage(USER)).toEqual({
+      canProceed: true,
+      isSubscribed: false,
+      requestsUsed: 1,
+      requestsRemaining: AI_REQUEST_FREE_TIER_LIMIT - 1,
+    });
+    await expect(reserveAIRequest(USER, "gemini-2.5-flash")).resolves.toEqual(
+      expect.any(String),
     );
   });
 
@@ -250,6 +282,24 @@ describe("validateSubscriptionAndUsage", () => {
       canProceed: false,
       isSubscribed: false,
     });
+  });
+});
+
+describe("aiRequestWindow", () => {
+  it("is the calendar month in UTC, whatever the server's time zone", () => {
+    expect(aiRequestWindow(new Date("2026-11-30T23:59:59Z"))).toEqual({
+      start: new Date("2026-11-01T00:00:00Z"),
+      resetsAt: new Date("2026-12-01T00:00:00Z"),
+    });
+    expect(aiRequestWindow(new Date("2026-12-01T00:00:00Z")).start).toEqual(
+      new Date("2026-12-01T00:00:00Z"),
+    );
+  });
+
+  it("rolls over into the next year in December", () => {
+    expect(aiRequestWindow(new Date("2026-12-31T12:00:00Z")).resetsAt).toEqual(
+      new Date("2027-01-01T00:00:00Z"),
+    );
   });
 });
 

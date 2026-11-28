@@ -540,7 +540,7 @@
       "items": {
         "free": {
           "question": "QRdx est-il vraiment gratuit ? Y a-t-il des limites cachées ?",
-          "answer": "Oui. Créer, personnaliser et télécharger des QR codes statiques est gratuit et ne nécessite aucun compte : codes illimités, toutes les options de design ({bodyPatterns, number} motifs de corps, {eyeShapes, number} formes d’œil d’angle et {eyeCentres, number} centres d’œil, dégradés, logos, cadres et créations Logo QR ou Image QR), ainsi que des téléchargements en PNG, JPG, SVG, PDF, EPS et TIFF. Il n’y a ni filigrane ni publicité. Les QR codes statiques stockent votre contenu dans le code lui-même : ils n’expirent jamais et n’ont aucune limite de scans. Un compte gratuit ajoute 10 QR codes dynamiques, 3 pages hébergées, {historyYears, plural, one {# an} other {# ans}} de statistiques de scan, 10 thèmes enregistrés et 5 générations de thèmes par IA ; Pro ({proMonthly}/mois ou {proYearly}/an) et Business ({businessMonthly}/mois ou {businessYearly}/an) relèvent ces limites."
+          "answer": "Oui. Créer, personnaliser et télécharger des QR codes statiques est gratuit et ne demande aucun compte : codes illimités, toutes les options de design ({bodyPatterns, number} motifs de corps, {eyeShapes, number} formes d’yeux d’angle et {eyeCentres, number} centres d’yeux, dégradés, logos, cadres et créations Logo QR ou Image QR), et téléchargements en PNG, JPG, SVG, PDF, EPS et TIFF. Il n’y a ni filigrane ni publicité. Les QR codes statiques stockent votre contenu dans le code lui-même, donc ils n’expirent jamais et n’ont aucune limite de scans. Un compte gratuit ajoute 10 QR codes dynamiques, 3 pages hébergées, {historyYears, plural, one {# an} other {# ans}} d’analyses de scans, 10 thèmes enregistrés et 5 générations de thèmes par IA par mois ; Pro ({proMonthly}/mois ou {proYearly}/an) et Business ({businessMonthly}/mois ou {businessYearly}/an) relèvent ces limites."
         },
         "signup": {
           "question": "Dois-je m'inscrire ou créer un compte ?",
@@ -760,7 +760,7 @@
         "pagesWhiteLabel": "{count}, en marque blanche",
         "pagesNoFooter": "{count}, sans pied de page",
         "themesShared": "{count}, partagés avec votre équipe",
-        "aiThemesTotal": "{count} au total",
+        "aiThemesTotal": "{count} par mois",
         "aiArtPooled": "{count}, mutualisés par équipe",
         "noTeams": "1 (pas d'équipes)",
         "storage": "{size} ({perFile} par fichier)",
@@ -3243,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "Générateur de QR code IA : créez des QR codes à partir d’un prompt",
-    "metaDescription": "Décrivez un QR code et l’IA de QRdx le conçoit, le répare jusqu’à ce que le score de scan soit « Excellent » et vous demande votre accord avant de modifier votre éditeur. Les comptes gratuits disposent de {count, number} requêtes IA.",
+    "metaDescription": "Décrivez un QR code et l’IA de QRdx le conçoit, le corrige jusqu’à ce que le score de scan soit Excellent, puis vous demande avant de modifier votre éditeur. Les comptes gratuits disposent de {count, number} requêtes d’IA par mois.",
     "artLink": "Ou transformez un lien en art QR IA scannable",
     "chat": {
       "upgrade": "Passez à Pro pour des requêtes illimitées",
@@ -10322,7 +10322,7 @@
       "makeDynamic": "Les codes dynamiques vivent dans votre compte : modifiez leur destination après l’impression et comptez chaque scan.",
       "hostedPage": "Les pages hébergées vivent dans votre compte, vous pouvez donc les modifier après l’impression.",
       "aiArt": "L’art IA fonctionne avec un compte gratuit, qui inclut des images chaque mois.",
-      "aiChat": "Le designer IA nécessite un compte gratuit. Les comptes gratuits disposent de {count, number} requêtes au total.",
+      "aiChat": "Le concepteur IA nécessite un compte gratuit. Les comptes gratuits disposent de {count, number} requêtes par mois.",
       "uploadFrame": "Importer vos propres cadres nécessite un compte gratuit.",
       "publishFrame": "Partager un cadre avec la communauté nécessite un compte gratuit.",
       "communityAction": "Aimer, ajouter en favori, copier et publier des designs de la communauté nécessite un compte gratuit.",

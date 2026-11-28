@@ -540,7 +540,7 @@
       "items": {
         "free": {
           "question": "QRdxは本当に無料ですか?隠れた制限はありますか?",
-          "answer": "はい。静的QRコードの作成、カスタマイズ、ダウンロードは無料で、アカウントも不要です。コードの数に制限はなく、すべてのデザインオプション（{bodyPatterns, number}種類のボディパターン、{eyeShapes, number}種類のコーナーアイシェイプ、{eyeCentres, number}種類のアイセンター、グラデーション、ロゴ、フレーム、Logo QRやImage QRのアート）を使え、PNG、JPG、SVG、PDF、EPS、TIFFでダウンロードできます。ウォーターマークも広告もありません。静的QRコードはコンテンツをコード自体に保存するため、有効期限がなく、スキャン数の上限もありません。フリーアカウントでは、動的QRコード10個、ホスト型ページ3つ、{historyYears, plural, one {#年} other {#年}}分のスキャン解析、保存テーマ10個、AIテーマ生成5回が加わります。Pro（月額{proMonthly}、年額{proYearly}）とBusiness（月額{businessMonthly}、年額{businessYearly}）では、これらの上限が引き上げられます。"
+          "answer": "はい。静的QRコードの作成、カスタマイズ、ダウンロードは無料で、アカウントも不要です。コードの数は無制限で、すべてのデザインオプション（{bodyPatterns, number}種類のボディパターン、{eyeShapes, number}種類のコーナーアイの形、{eyeCentres, number}種類のアイの中心、グラデーション、ロゴ、フレーム、Logo QRやImage QRアート）と、PNG、JPG、SVG、PDF、EPS、TIFFのダウンロードを利用できます。透かしも広告もありません。静的QRコードはコンテンツをコード自体に保存するため、有効期限がなく、スキャン数の制限もありません。無料アカウントでは、動的QRコード10個、ホスト型ページ3つ、{historyYears, plural, other {#年分}}のスキャン分析、保存テーマ10個、毎月5回のAIテーマ生成が追加されます。Pro（月額{proMonthly}／年額{proYearly}）とBusiness（月額{businessMonthly}／年額{businessYearly}）では、これらの上限が引き上げられます。"
         },
         "signup": {
           "question": "登録やアカウント作成は必要ですか?",
@@ -760,7 +760,7 @@
         "pagesWhiteLabel": "{count}、ホワイトラベル",
         "pagesNoFooter": "{count}、フッターなし",
         "themesShared": "{count}、チームで共有",
-        "aiThemesTotal": "合計{count}",
+        "aiThemesTotal": "月{count}回",
         "aiArtPooled": "{count}、チームで共有枠",
         "noTeams": "1（チームなし）",
         "storage": "{size}（1ファイル{perFile}）",
@@ -3243,7 +3243,7 @@
   },
   "ai": {
     "metaTitle": "AI QRコードジェネレーター：プロンプトからQRコードをデザイン",
-    "metaDescription": "作りたいQRコードを言葉で伝えると、QRdxのAIがデザインし、スキャンスコアが「Great」になるまで修正します。エディターを変更する前には確認します。フリーアカウントでは {count, number} 件のAIリクエストをご利用いただけます。",
+    "metaDescription": "作りたいQRコードを言葉で伝えると、QRdxのAIがデザインし、スキャンスコアが「Great」になるまで修正します。エディターを変更する前には確認します。フリーアカウントでは、AIリクエストを月に{count, number}回までご利用いただけます。",
     "artLink": "またはリンクからスキャン可能なAI QRアートを作成",
     "chat": {
       "upgrade": "Proにアップグレードして無制限に利用",
@@ -10322,7 +10322,7 @@
       "makeDynamic": "動的QRコードはアカウント内で管理されます。印刷後でもリンク先を変更でき、すべてのスキャンを数えられます。",
       "hostedPage": "ホスト型ページはアカウント内で管理されるため、印刷後でも変更できます。",
       "aiArt": "AIアートはフリーアカウントで利用でき、毎月の画像枠が付いています。",
-      "aiChat": "AIデザイナーのご利用にはフリーアカウントが必要です。フリーアカウントでは合計{count, number}回までリクエストできます。",
+      "aiChat": "AIデザイナーのご利用には無料アカウントが必要です。無料アカウントでは、1か月に{count, number}回までリクエストできます。",
       "uploadFrame": "オリジナルのフレームをアップロードするには、フリーアカウントが必要です。",
       "publishFrame": "フレームをコミュニティと共有するには、フリーアカウントが必要です。",
       "communityAction": "コミュニティデザインへのいいね、ブックマーク、コピー、公開には、無料アカウントが必要です。",

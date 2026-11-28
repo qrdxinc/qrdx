@@ -17,6 +17,7 @@ import {
   installVisitForwarding,
   signUpLanding,
   VISIT_PARAM,
+  visitHref,
   visitRef,
   withVisit,
 } from "@/lib/analytics/landing";
@@ -330,5 +331,50 @@ describe("links that carry nothing", () => {
     openPage("/pricing", "");
     installVisitForwarding();
     expect(follow("/sign-in").followed).toBe("https://qrdx.dev/sign-in");
+  });
+});
+
+describe("a page load the page starts itself", () => {
+  it("carries the visit's start as a link would: the sign-in page, the pricing page", () => {
+    openPage(
+      "/pricing?utm_source=producthunt&utm_medium=directory&utm_campaign=launch-2026-12",
+      "https://www.producthunt.com/",
+    );
+    captureLanding();
+    const visit = {
+      referrer_host: "www.producthunt.com",
+      landing_path: "/pricing",
+      utm_source: "producthunt",
+      utm_medium: "directory",
+      utm_campaign: "launch-2026-12",
+    };
+    const signIn = new URL(
+      visitHref("/sign-in?mode=signup&next=%2Fpricing%3Ffrom%3Dsite_pricing"),
+    );
+    expect(signIn.origin).toBe("https://qrdx.dev");
+    expect(signIn.pathname).toBe("/sign-in");
+    expect(signIn.searchParams.get("next")).toBe("/pricing?from=site_pricing");
+    expect(JSON.parse(signIn.searchParams.get(VISIT_PARAM) ?? "")).toEqual(
+      visit,
+    );
+    const pricing = new URL(visitHref("/pricing?interval=month&from=ai_page"));
+    expect(pricing.searchParams.get("from")).toBe("ai_page");
+    expect(JSON.parse(pricing.searchParams.get(VISIT_PARAM) ?? "")).toEqual(
+      visit,
+    );
+  });
+
+  it("leaves alone what a link would: another site, a redirect, this page", () => {
+    openPage("/playground?utm_source=x", "https://t.co/abc");
+    captureLanding();
+    expect(visitHref("https://checkout.example/session")).toBe(
+      "https://checkout.example/session",
+    );
+    expect(visitHref("/api/integrations/slack/install")).toBe(
+      "/api/integrations/slack/install",
+    );
+    expect(visitHref("/playground?utm_source=x")).toBe(
+      "/playground?utm_source=x",
+    );
   });
 });

@@ -1420,7 +1420,7 @@
     "status": "machine"
   },
   "home.faq.items.free.answer": {
-    "source": "000b37bd1630",
+    "source": "dd6af51bc704",
     "status": "machine"
   },
   "home.faq.items.signup.question": {
@@ -2064,7 +2064,7 @@
     "status": "machine"
   },
   "pricing.comparison.cells.aiThemesTotal": {
-    "source": "f4f7e58a595c",
+    "source": "0e2bfc70742d",
     "status": "machine"
   },
   "pricing.comparison.cells.aiArtPooled": {
@@ -9612,7 +9612,7 @@
     "status": "machine"
   },
   "ai.metaDescription": {
-    "source": "e4d10fc42957",
+    "source": "1741371eea8e",
     "status": "machine"
   },
   "ai.artLink": {
@@ -32836,7 +32836,7 @@
     "status": "machine"
   },
   "auth.reasons.aiChat": {
-    "source": "97c6317b29f7",
+    "source": "bfd2df846e7c",
     "status": "machine"
   },
   "auth.reasons.uploadFrame": {
