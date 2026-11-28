@@ -10,6 +10,7 @@ import {
   Edit2 as Pencil,
   Printer,
 } from "iconsax-reactjs";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
@@ -36,6 +37,10 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
   const inWorkspace = useWorkspaceHref();
   // Viewers and billing members read only (lib/permissions.ts).
   const canWrite = useCan("content.write");
+  // Frozen over a Free limit (lib/freeze): the server refuses every edit,
+  // so the edit buttons give way to the note below and its two ways out.
+  const frozen = code.status === "active" && code.frozen === true;
+  const canEdit = canWrite && !frozen;
   // Website link ⇄ hosted page, same short link (code-kind.ts).
   const [changingType, setChangingType] = useState(false);
 
@@ -47,14 +52,18 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
             <h1 className="truncate text-xl font-bold md:text-2xl">
               {code.title || displayUrl(code.destinationUrl)}
             </h1>
-            <StatusBadge held={code.heldForReview} status={code.status} />
+            <StatusBadge
+              frozen={code.frozen}
+              held={code.heldForReview}
+              status={code.status}
+            />
           </div>
           <p className="text-muted-foreground truncate text-sm">
             {displayUrl(code.shortLink)}
           </p>
         </div>
         <div className="flex shrink-0 gap-1">
-          {canWrite && (
+          {canEdit && (
             <Button
               onClick={() => openCodeBuilder({ mode: "edit", code })}
               size="sm"
@@ -63,7 +72,7 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
               {t("editLink")}
             </Button>
           )}
-          {canWrite && (
+          {canEdit && (
             <Button
               onClick={() => setChangingType(true)}
               size="sm"
@@ -80,6 +89,25 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
           />
         </div>
       </div>
+      {frozen && (
+        <div className="bg-muted space-y-3 rounded-md p-3 text-sm">
+          <p>{t("frozenNote")}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild size="sm" variant="outline">
+              <Link href={inWorkspace("/settings/usage")}>
+                {t("frozenUpgrade")}
+              </Link>
+            </Button>
+            {canWrite && (
+              <Button asChild size="sm" variant="outline">
+                <Link href={inWorkspace("/codes/keep")}>
+                  {t("frozenChoose")}
+                </Link>
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
       {code.status !== "active" && (
         <p className="bg-muted rounded-md p-3 text-sm">
           {code.status === "disabled" && code.heldForReview

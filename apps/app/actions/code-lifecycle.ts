@@ -20,6 +20,7 @@ import {
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import { HttpError } from "@/lib/error-response";
+import { assertNotFrozen } from "@/lib/freeze/server";
 import { assertCan } from "@/lib/permissions-server";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { type EndedReason, lifecycleState } from "@/lib/redirect/lifecycle";
@@ -63,6 +64,7 @@ export type LifecycleErrorCode =
   | "VALIDATION_ERROR"
   | "NOT_FOUND"
   | "PLAN_REQUIRED"
+  | "CODE_FROZEN"
   | "RATE_LIMITED"
   | "UNSAFE_DESTINATION"
   | "UNKNOWN_ERROR";
@@ -74,6 +76,7 @@ export type LifecycleActionResult =
 const KNOWN_CODES = new Set<string>([
   "NOT_FOUND",
   "PLAN_REQUIRED",
+  "CODE_FROZEN",
   "RATE_LIMITED",
   "UNSAFE_DESTINATION",
 ]);
@@ -272,6 +275,8 @@ export async function updateCodeLifecycle(
         { limiter: updateLimiter, key: `code-lifecycle:user:${scope.userId}` },
       ]);
       const row = await findRow(scope, id);
+      // Frozen over a Free limit (lib/freeze): its options don't change.
+      assertNotFrozen(row);
 
       const values: Partial<typeof qrCode.$inferInsert> = {};
       if (password !== undefined) {
@@ -353,6 +358,8 @@ export async function setCodePaused(
       ]);
       const row = await findRow(scope, id);
       if (Boolean(row.pausedAt) === paused) return toView(scope, row);
+      // Frozen over a Free limit (lib/freeze): archive it instead.
+      assertNotFrozen(row);
 
       await snapshotCodeVersion(id, scope.userId);
       const [updated] = await db

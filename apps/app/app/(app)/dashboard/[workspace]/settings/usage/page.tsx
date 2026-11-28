@@ -13,6 +13,7 @@ import {
 } from "@repo/design-system/components/ui/card";
 import { Card as CreditCard, Warning2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
+import { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
@@ -25,8 +26,10 @@ import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { syncFreeze } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
+import { workspaceHref } from "@/lib/workspace-paths";
 
 export const metadata: Metadata = {
   title: "Plan & usage",
@@ -34,14 +37,22 @@ export const metadata: Metadata = {
 };
 
 export default async function UsagePage({
+  params,
   searchParams,
 }: {
+  params: Promise<{ workspace: string }>;
   searchParams: Promise<{ billing?: string | string[] }>;
 }) {
   const t = await getAppTranslations("app.dashboard.settings.usage.page");
   const tPreview = await getAppTranslations("nav.proPreview");
   const scope = await requireDashboardScope();
-  const usage = await getPlanUsage(scope);
+  // Codes frozen over a Free limit (lib/freeze) are brought in line first,
+  // so the meter and the notice below agree.
+  const freeze = await syncFreeze(scope);
+  const [usage, { workspace }] = await Promise.all([
+    getPlanUsage(scope),
+    params,
+  ]);
 
   // Set by /settings/portal when the Polar customer portal can't be opened.
   const { billing } = await searchParams;
@@ -173,6 +184,11 @@ export default async function UsagePage({
           })}
         </CardContent>
       </Card>
+
+      <FrozenNotice
+        chooseHref={workspaceHref(workspace, "/codes/keep")}
+        freeze={freeze}
+      />
 
       <Card>
         <CardHeader>

@@ -1,0 +1,246 @@
+import "server-only";
+
+import { ownWorkspaceId } from "@repo/auth/own-workspace-id";
+import {
+  ENTITLED_SUBSCRIPTION_STATUSES,
+  graceEndsAt,
+  grantsPlan,
+} from "@repo/auth/subscription-access";
+import {
+  database as db,
+  member,
+  organization,
+  subscription,
+} from "@repo/database";
+import { and, eq, inArray, like, or } from "drizzle-orm";
+import { logError } from "@/lib/log-error";
+import { holdsPlanRole } from "@/lib/permissions";
+import {
+  highestPlan,
+  type Plan,
+  planForSubscriptionProduct,
+} from "@/lib/plans";
+import { syncFreeze } from "./server";
+
+// The billing webhook (app/api/webhook/polar) is where a workspace's paid
+// plan ends: it stamps organization.moved_to_free_at with the exact time
+// and brings the codes in line (./server.ts syncFreeze). A person's
+// subscription sets the plan of their own workspace and of every workspace
+// they pay for (lib/plans.ts getOwnerPlanForOrganization), so the webhook
+// takes a snapshot of those workspaces' plans before it saves the
+// subscription and compares after. Plans are read fresh here, never through
+// React's per-request cache: both snapshots happen in one request.
+//
+// Two exact times:
+// - A subscription that granted its plan until this event (a cancellation
+//   taking effect, a refund's revoke): the plan ended at Polar's ended_at,
+//   else modified_at, else now.
+// - A failed payment whose grace (packages/auth/subscription-access.ts)
+//   ran out before this event: the plan ended when the grace did, which
+//   this event is the first chance to write down. ./server.ts movedToFreeAt
+//   reads that time from the subscription row until then.
+// A workspace that was already on Free before the event isn't stamped.
+// Nothing here can fail the webhook: errors are logged.
+
+interface WorkspacePlans {
+  /** Granting now (the grace of a failed payment counted by the clock) */
+  plan: Plan;
+  /** As if a payer's failed payment were still within its grace */
+  planIgnoringGrace: Plan;
+}
+
+export type FreezeSnapshot = Map<string, WorkspacePlans>;
+
+/** The workspaces `userId` pays for: their own, and teams where they hold a plan role. */
+async function paidWorkspacesOf(userId: string): Promise<string[]> {
+  const rows = await db
+    .select({ organizationId: member.organizationId, role: member.role })
+    .from(member)
+    .where(eq(member.userId, userId));
+  const ids = new Set<string>([ownWorkspaceId(userId)]);
+  for (const row of rows)
+    if (holdsPlanRole(row.role)) ids.add(row.organizationId);
+  return [...ids];
+}
+
+/** Who pays for each of these workspaces (owners and billing members). */
+async function payersOf(
+  organizationIds: string[],
+): Promise<Map<string, string[]>> {
+  const payers = new Map<string, string[]>(
+    organizationIds.map((id) => [id, []]),
+  );
+  if (organizationIds.length === 0) return payers;
+  const rows = await db
+    .select({
+      organizationId: member.organizationId,
+      userId: member.userId,
+      role: member.role,
+    })
+    .from(member)
+    .where(
+      and(
+        inArray(member.organizationId, organizationIds),
+        or(like(member.role, "%owner%"), like(member.role, "%billing%")),
+      ),
+    );
+  for (const row of rows) {
+    if (holdsPlanRole(row.role))
+      payers.get(row.organizationId)?.push(row.userId);
+  }
+  return payers;
+}
+
+/** Each payer's plan now, and as if their failed payment were still in grace. */
+async function plansOfPayers(
+  userIds: string[],
+  now: Date,
+): Promise<Map<string, WorkspacePlans>> {
+  const plans = new Map<string, WorkspacePlans>();
+  if (userIds.length === 0) return plans;
+  const rows = await db
+    .select({
+      userId: subscription.userId,
+      productId: subscription.productId,
+      status: subscription.status,
+      pastDueSince: subscription.pastDueSince,
+    })
+    .from(subscription)
+    .where(
+      and(
+        inArray(subscription.userId, userIds),
+        or(
+          inArray(subscription.status, ENTITLED_SUBSCRIPTION_STATUSES),
+          eq(subscription.status, "past_due"),
+        ),
+      ),
+    );
+  for (const userId of userIds) {
+    const own = rows.filter((row) => row.userId === userId);
+    const granting = own.filter((row) => grantsPlan(row, now));
+    const lapsedToo = own.filter(
+      (row) =>
+        grantsPlan(row, now) ||
+        (row.status === "past_due" && row.pastDueSince !== null),
+    );
+    plans.set(userId, {
+      plan: highestPlan(
+        granting.map((row) => planForSubscriptionProduct(row.productId)),
+      ),
+      planIgnoringGrace: highestPlan(
+        lapsedToo.map((row) => planForSubscriptionProduct(row.productId)),
+      ),
+    });
+  }
+  return plans;
+}
+
+async function workspacePlans(
+  userId: string,
+  now: Date,
+): Promise<FreezeSnapshot> {
+  const workspaces = await paidWorkspacesOf(userId);
+  const payers = await payersOf(workspaces);
+  // The person's own workspace may not have its member row yet (it's made
+  // on the first dashboard visit): their own subscription still sets it.
+  const own = ownWorkspaceId(userId);
+  if (!payers.get(own)?.includes(userId)) payers.get(own)?.push(userId);
+  const personal = await plansOfPayers(
+    [...new Set([...payers.values()].flat())],
+    now,
+  );
+  const snapshot: FreezeSnapshot = new Map();
+  const onFree: WorkspacePlans = { plan: "free", planIgnoringGrace: "free" };
+  for (const organizationId of workspaces) {
+    const people = (payers.get(organizationId) ?? []).map(
+      (id) => personal.get(id) ?? onFree,
+    );
+    snapshot.set(organizationId, {
+      plan: highestPlan(people.map((person) => person.plan)),
+      planIgnoringGrace: highestPlan(
+        people.map((person) => person.planIgnoringGrace),
+      ),
+    });
+  }
+  return snapshot;
+}
+
+/**
+ * Before the webhook saves a subscription: the plans of the workspaces its
+ * owner pays for. Null when there's no user or the lookup failed.
+ */
+export async function freezeSnapshotBefore(
+  userId: string | null | undefined,
+  now = new Date(),
+): Promise<FreezeSnapshot | null> {
+  if (!userId) return null;
+  try {
+    return await workspacePlans(userId, now);
+  } catch (error) {
+    logError(error as Error, { action: "freeze.snapshot" });
+    return null;
+  }
+}
+
+/** Keeps the later of the stamp and `at`: the latest move to Free wins. */
+async function stampMovedToFree(organizationId: string, at: Date) {
+  const [row] = await db
+    .select({ movedToFreeAt: organization.movedToFreeAt })
+    .from(organization)
+    .where(eq(organization.id, organizationId))
+    .limit(1);
+  if (!row) return;
+  if (row.movedToFreeAt && row.movedToFreeAt >= at) return;
+  await db
+    .update(organization)
+    .set({ movedToFreeAt: at })
+    .where(eq(organization.id, organizationId));
+}
+
+const earliest = (a: Date, b: Date) => (a < b ? a : b);
+
+/**
+ * After the webhook saved the subscription: stamps each workspace whose
+ * plan ended with the exact time, and brings every workspace's codes in
+ * line (a paid plan thaws them). `event` is what the webhook stored:
+ * Polar's times for this subscription and the past_due_since the row had
+ * before, for a grace that ran out unseen.
+ */
+export async function applyFreezeAfterBilling(
+  userId: string | null | undefined,
+  before: FreezeSnapshot | null,
+  event: {
+    endedAt: Date | null;
+    modifiedAt: Date | null;
+    pastDueSinceBefore: Date | null;
+  },
+  now = new Date(),
+): Promise<void> {
+  if (!userId) return;
+  try {
+    const after = await workspacePlans(userId, now);
+    const eventAt = event.endedAt ?? event.modifiedAt ?? now;
+    for (const [organizationId, plans] of after) {
+      const scope = { userId, organizationId };
+      if (plans.plan !== "free") {
+        await syncFreeze(scope, { plan: plans.plan, now });
+        continue;
+      }
+      const was = before?.get(organizationId);
+      let endedAt: Date | null = null;
+      if (was && was.plan !== "free") {
+        endedAt = eventAt;
+      } else if (
+        was &&
+        was.planIgnoringGrace !== "free" &&
+        event.pastDueSinceBefore
+      ) {
+        endedAt = earliest(graceEndsAt(event.pastDueSinceBefore), eventAt);
+      }
+      if (endedAt) await stampMovedToFree(organizationId, endedAt);
+      await syncFreeze(scope, { plan: "free", now });
+    }
+  } catch (error) {
+    logError(error as Error, { action: "freeze.billing" });
+  }
+}

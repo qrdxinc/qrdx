@@ -31,9 +31,12 @@ import { getMyActiveSubscription } from "./subscription";
  * verification. A self-hosted server changes PLAN_LIMITS below; without
  * billing (Polar) every account is on Free.
  *
- * Never-Hostage Guarantee: limits only block creating new things. Existing
+ * Never-Hostage Guarantee: limits block creating new things, and existing
  * dynamic codes keep redirecting on every plan, including after a downgrade,
  * a failed payment or a cancellation; scans are unlimited and never paused.
+ * One bound (lib/freeze): a workspace that moves to Free from the effective
+ * date with more active codes than Free includes keeps only that many
+ * editable and measured; the rest redirect but are frozen.
  *
  * Pro preview (lib/pro-preview.ts): someone who never had a subscription
  * can start 14 days of Pro once, without a card. While it runs, getPlan

@@ -9,6 +9,7 @@ import {
 } from "@repo/database";
 import { and, eq, isNull } from "drizzle-orm";
 import { dynamicCodeLimit } from "@/lib/code-limit";
+import { resyncFreeze } from "@/lib/freeze/server";
 import {
   forbiddenText,
   WorkspaceActionError,
@@ -184,6 +185,10 @@ export async function moveCodeToWorkspace(
       .set({
         organizationId: target.id,
         folderId: null,
+        // A freeze and a "keep" choice belong to the workspace left behind
+        // (lib/freeze); both workspaces are brought in line below.
+        frozenAt: null,
+        keptOnFreeAt: null,
         ...(creator ? {} : { userId: scope.userId }),
       })
       .where(
@@ -216,6 +221,10 @@ export async function moveCodeToWorkspace(
     ]);
     throw limitError();
   }
+
+  // A slot freed here may thaw a frozen code; the target's own rule applies.
+  await resyncFreeze(scope);
+  await resyncFreeze(targetScope);
 
   return {
     code: await getCode(targetScope, id),

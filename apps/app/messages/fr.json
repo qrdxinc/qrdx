@@ -551,8 +551,7 @@
           "answer": "Oui. Un code dynamique encode un lien court : vous pouvez donc modifier sa destination après l’impression, et chaque scan est comptabilisé avec des statistiques par pays, appareil et navigateur. Un code peut ouvrir un site web ou une page mobile hébergée (liste de liens, menu, vCard, coupon, événement, formulaire, PDF, galerie, audio ou vidéo). Pro et Business ajoutent le routage intelligent selon l’appareil, le pays, la langue ou l’heure, les tests A/B, les balises UTM, les mots de passe, les dates d’expiration et les limites de scans. Les comptes gratuits disposent de 10 codes dynamiques actifs avec {historyYears, plural, one {# an} other {# ans}} d’historique ; Pro et Business sont illimités et conservent tout votre historique de scans."
         },
         "guarantee": {
-          "question": "Mes QR codes cesseront-ils de fonctionner si j'arrête de payer ?",
-          "answer": "Non. Avec notre Garantie Never-Hostage, chaque QR code dynamique continue de rediriger sur tous les forfaits, y compris après un passage à une offre inférieure, un paiement échoué ou une résiliation. Les scans sont illimités et jamais suspendus, et nous n'affichons jamais de publicité ni n'envoyons vos utilisateurs vers une page QRdx. Les limites du forfait vous empêchent seulement de créer de nouveaux éléments. Les QR codes statiques ne dépendent pas du tout de QRdx."
+          "question": "Mes QR codes cesseront-ils de fonctionner si j'arrête de payer ?"
         },
         "compare": {
           "question": "Comment QRdx se compare-t-il à QR Tiger, QR Code Monkey ou Flowcode ?",
@@ -788,10 +787,7 @@
           "title": "Ni suspension, ni pub",
           "body": "Nous ne suspendons jamais vos codes pour un motif de facturation, n'affichons ni publicités ni pages intermédiaires, et n'envoyons jamais vos scanners via une page QRdx."
         },
-        "limits": {
-          "title": "Les limites bloquent le neuf",
-          "body": "Dépasser une limite empêche d'en créer davantage. Les codes et pages existants continuent de fonctionner, et vous pouvez toujours modifier la destination de vos codes."
-        },
+        "limits": {},
         "export": {
           "title": "Exportez tout",
           "body": "Téléchargez n'importe quel code en SVG ou PNG, exportez ses scans en CSV et consultez vos codes via la REST API, sur tous les forfaits."
@@ -808,8 +804,7 @@
       "somethingElse": "Une autre question ? Écrivez à <link>{email}</link>",
       "items": {
         "cancel": {
-          "question": "Que se passe-t-il si je résilie ?",
-          "answer": "Rien ne casse. Votre plan reste actif jusqu’à la fin de la période payée, puis votre compte passe au plan Gratuit. Chaque QR code dynamique continue de rediriger et chaque scan est toujours comptabilisé : c’est notre Garantie Never-Hostage. Avec le plan Gratuit, vous ne pouvez pas créer plus que ne le permettent ses limites, et les statistiques couvrent {historyYears, plural, one {la dernière année} other {les # dernières années}}. Les scans plus anciens sont conservés : ils réapparaissent si vous repassez à un plan supérieur."
+          "question": "Que se passe-t-il si je résilie ?"
         },
         "refund": {
           "question": "Puis-je être remboursé ?",
@@ -982,7 +977,6 @@
       "unlimited": "Illimité",
       "badgeShown": "Affiché",
       "badgeRemoved": "Retiré",
-      "plansNote": "Chaque page utilise l’un des codes dynamiques du plan. Les limites vous empêchent seulement de créer de nouvelles pages. <pricing>Voir les tarifs</pricing> ou <docs>lire la documentation</docs>.",
       "staticLink": "Ouvrir le générateur de QR code {name}"
     }
   },
@@ -1013,7 +1007,6 @@
       "metaDescription": "Des idées de QR codes pour {count, number} secteurs, de la restauration et du commerce de détail à la santé et au BTP : quel type de code utiliser, tailles d'impression et textes d'appel à l'action.",
       "title": "QR codes par secteur",
       "intro1": "Un restaurant a besoin d'un menu modifiable à 6 h du soir, un chantier a besoin de documents de sécurité derrière un panneau résistant aux intempéries, et un musée a besoin d'audioguides en quatre langues. Le bon QR code dépend de l'usage. Chaque guide ci-dessous traite donc un secteur : vers quoi renvoient les entreprises concernées, quel type de code QRdx convient, quelle taille d'impression choisir et quoi écrire à côté du code.",
-      "intro2": "Les codes statiques des générateurs sont gratuits et ne nécessitent aucun compte. Les codes dynamiques et les pages hébergées peuvent être modifiés après l'impression et comptabilisent chaque scan, et ils continuent de fonctionner avec tous les forfaits.",
       "placementsTitle": "Parcourir par support",
       "placementsDescription": "Cartes de visite, emballages, panneaux d'affichage, tickets de caisse et {count, number} autres supports, avec les tailles pour chacun.",
       "generatorsTitle": "Générateurs gratuits par type",
@@ -1025,8 +1018,7 @@
         "benefitAnswer": "Toute entreprise qui imprime un support qu'un client tient en main ou devant lequel il passe : menus, emballages, panneaux, billets, étiquettes et publipostages. Le gain est le plus élevé lorsque les informations changent après l'impression (menus, prix, horaires, documents), car un QR code dynamique se met à jour sans nouvelle impression.",
         "staticQuestion": "Une entreprise doit-elle utiliser des QR codes statiques ou dynamiques ?",
         "staticAnswer": "Utilisez des QR codes statiques pour un contenu qui ne change jamais, comme un identifiant Wi-Fi, un identifiant de paiement ou une carte de contact : ils sont gratuits et fonctionnent sans service intermédiaire. Utilisez des QR codes dynamiques pour tout ce qui est imprimé en volume ou conservé pendant des mois, afin de corriger un lien erroné, de changer la destination et de mesurer les scans.",
-        "cancelQuestion": "Les codes QRdx cessent-ils de fonctionner si je résilie ?",
-        "cancelAnswer": "Non. Les QR codes statiques n'expirent jamais. Les QR codes dynamiques continuent de rediriger avec tous les forfaits, y compris après un passage à une formule inférieure, un paiement refusé ou une résiliation, sans publicité ni page intermédiaire. Les limites du forfait vous empêchent seulement de créer de nouveaux codes."
+        "cancelQuestion": "Les codes QRdx cessent-ils de fonctionner si je résilie ?"
       }
     },
     "placements": {
@@ -1064,7 +1056,6 @@
       "pageGeneratorLink": "Voir comment ça marche",
       "guidesTitle": "Guides et outils",
       "typesTitle": "Quel QR code choisir",
-      "typesDescription": "Les codes statiques sont gratuits et sans compte, mais ne peuvent plus être modifiés après l'impression. Les codes dynamiques et les pages hébergées peuvent être modifiés à tout moment, comptent chaque scan et continuent de fonctionner avec tous les forfaits, même si vous annulez.",
       "sizingTitle": "Quelle taille d'impression",
       "sizingCaption": "Taille minimale imprimée du QR code selon la distance de scan",
       "colWhere": "Où les gens scannent",
@@ -2175,7 +2166,6 @@
   },
   "guarantee": {
     "metaTitle": "Garantie Never-Hostage : vos QR codes continuent de fonctionner",
-    "metaDescription": "QRdx ne prend jamais vos QR codes en otage : les codes dynamiques continuent de rediriger après un passage à un plan inférieur, un paiement refusé ou une résiliation. Pas de mise en pause, pas de publicités, export complet.",
     "crumb": "Garantie Never-Hostage",
     "title": "La garantie Never-Hostage",
     "intro1": "Un QR code imprimé ne peut pas être réimprimé lorsqu'un abonnement prend fin. Sur QRdx, les codes que vous placez sur des emballages, des menus et des affiches continuent donc de fonctionner, quoi qu'il arrive à votre plan.",
@@ -2186,20 +2176,16 @@
     "scenariosTitle": "Que se passe-t-il quand...",
     "scenarios": {
       "cancel": {
-        "when": "Vous résiliez",
-        "outcome": "Votre plan reste actif jusqu'à la fin de la période payée, puis votre compte passe à Gratuit. Chaque QR code dynamique continue de rediriger et chaque scan est toujours enregistré."
+        "when": "Vous résiliez"
       },
       "failed": {
-        "when": "Un paiement échoue",
-        "outcome": "C'est la même chose qu'une résiliation une fois l'abonnement expiré. Les codes ne sont jamais mis en pause pendant que la facturation est réglée."
+        "when": "Un paiement échoue"
       },
       "downgrade": {
-        "when": "Vous passez à un plan inférieur",
-        "outcome": "Les codes existants, les pages d'atterrissage{domains, select, yes { et les domaines personnalisés vérifiés} other {}} continuent de fonctionner. Les statistiques affichent l'historique inclus dans votre nouveau plan."
+        "when": "Vous passez à un plan inférieur"
       },
       "limit": {
-        "when": "Vous dépassez une limite",
-        "outcome": "Vous ne pouvez pas en créer davantage tant que vous n'êtes pas repassé sous la limite. Vous pouvez toujours modifier la destination des codes existants, les archiver et les exporter."
+        "when": "Vous dépassez une limite"
       },
       "team": {
         "when": "Le plan d'un propriétaire d'équipe change",
@@ -2215,10 +2201,8 @@
       }
     },
     "moneyBackTitle": "Garantie de remboursement",
-    "moneyBack": "Votre premier paiement pour Pro ou Business, mensuel ou annuel, est couvert par une garantie de remboursement de {days, number} jours. Si le forfait ne vous convient pas, écrivez à <mail>{email}</mail> dans les {days, number} jours suivant le paiement et nous vous remboursons intégralement, sans poser de questions. Elle est valable une seule fois par client, et vos codes continuent ensuite de fonctionner avec le forfait Gratuit.",
     "moneyBackLink": "Lire la politique de remboursement",
     "exceptionTitle": "La seule exception : les abus",
-    "exception": "Nous ne désactivons un code que s'il enfreint nos <terms>conditions d'utilisation</terms>, par exemple en redirigeant vers du phishing ou des logiciels malveillants. C'est une décision de sécurité prise après un signalement ou un examen, jamais une décision de facturation. Chacun peut <report>signaler un code</report>.",
     "questions": "Des questions sur la garantie ? Écrivez à <mail>{email}</mail>. Dernière mise à jour : <time>{date, date, long}</time>."
   },
   "enterprise": {
@@ -3071,7 +3055,6 @@
     "freeLink": "Comparer tous les forfaits",
     "guaranteeEyebrow": "Si vous cessez de payer",
     "guaranteeTitle": "Les codes imprimés continuent de fonctionner",
-    "guaranteeBody": "Avec la Garantie Never-Hostage, chaque QR code dynamique continue de rediriger sur tous les forfaits, y compris après une rétrogradation, un paiement échoué ou une résiliation. Les scans ne sont jamais mis en pause, et les personnes qui scannent ne voient jamais de publicité ni de page d’inscription QRdx. Dépasser une limite vous empêche seulement de créer de nouveaux codes.",
     "guaranteeLink": "Lire la garantie",
     "openSourceBody": "La redirection et les statistiques sont open source : vous pouvez lire ce qui se passe à chaque scan ou les exécuter sur votre propre serveur.",
     "openSourceLink": "Open source et auto-hébergement",
@@ -8466,7 +8449,6 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# code dynamique actif} other {# codes dynamiques actifs}} · offre {plan}, codes illimités",
-          "archivedNote": "Les codes archivés ne sont pas comptés. Les codes existants continuent de fonctionner avec tous les forfaits.",
           "newCode": "Nouveau code"
         }
       },
@@ -8752,7 +8734,6 @@
             "yourPlanIsUnchangedTry": "Votre plan n’a pas changé. Réessayez dans quelques minutes, ou écrivez à support@qrdx.dev si le problème persiste.",
             "plannamePlan": "Plan {planName}",
             "manageBilling": "Gérer la facturation",
-            "limitsOnlyStopNewThings": "Les limites ne bloquent que les nouveaux éléments. Les codes que vous avez déjà continuent de fonctionner sur tous les plans. <link>Notre garantie</link>",
             "usage": "Utilisation",
             "limitsAndBillingForName": "Limites et facturation de {name}.",
             "planUsage": "Plan et utilisation",

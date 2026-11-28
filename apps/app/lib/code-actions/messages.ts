@@ -22,6 +22,7 @@ import {
   MAX_TAGS,
   MAX_TAGS_PER_CODE,
 } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
+import { FROZEN_CODE_MESSAGE } from "@/lib/freeze/rule";
 import type { Translator } from "@/lib/i18n/translator";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 
@@ -56,11 +57,14 @@ export const CODE_ACTION_MESSAGES = {
     planRequired:
       "Passwords, schedules, scan limits and fallback URLs are part of Pro.",
     endBeforeStart: "The end date must be after the start date",
+    /** A code frozen over a Free limit (lib/freeze/rule.ts) */
+    frozen: FROZEN_CODE_MESSAGE,
   },
   marketing: {
     signIn: "Sign in to manage this code.",
     failed: "Something went wrong.",
     notFound: "QR code not found",
+    frozen: FROZEN_CODE_MESSAGE,
     countryCode: "Use a 2-letter country code",
     regionCode: "Use a region code like CA",
     invalidUrl: "invalid URL",
@@ -93,6 +97,7 @@ export const CODE_ACTION_MESSAGES = {
     signIn: "Sign in to manage dynamic QR codes.",
     failed: "Something went wrong.",
     nothingToUpdate: "Nothing to update",
+    frozen: FROZEN_CODE_MESSAGE,
   },
   customDomains: {
     signIn: "Sign in to manage custom domains.",
@@ -226,11 +231,13 @@ export function codeActionMessages(
       scanLimitMax: t("lifecycle.scanLimitMax"),
       planRequired: t("lifecycle.planRequired"),
       endBeforeStart: t("lifecycle.endBeforeStart"),
+      frozen: t("lifecycle.frozen"),
     },
     marketing: {
       signIn: t("marketing.signIn"),
       failed: t("marketing.failed"),
       notFound: t("marketing.notFound"),
+      frozen: t("marketing.frozen"),
       countryCode: t("marketing.countryCode"),
       regionCode: t("marketing.regionCode"),
       invalidUrl: t("marketing.invalidUrl"),
@@ -259,6 +266,7 @@ export function codeActionMessages(
       signIn: t("qrCodes.signIn"),
       failed: t("qrCodes.failed"),
       nothingToUpdate: t("qrCodes.nothingToUpdate"),
+      frozen: t("qrCodes.frozen"),
     },
     customDomains: {
       signIn: t("customDomains.signIn"),

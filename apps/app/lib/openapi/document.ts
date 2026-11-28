@@ -498,6 +498,7 @@ const exampleCode = {
   updatedAt: EXAMPLE_TIME,
   organizationId: null,
   preciseLocation: false,
+  frozen: false,
 };
 
 const exampleAlias = {
@@ -987,7 +988,7 @@ Read it before you change a code, to see its current \`destinationUrl\`, \`statu
         security: security("codes:write"),
         description: `Changes a code's destination, title, design, domain or back-half, switches what it opens, or archives it.
 
-Send only the fields to change. \`archived: true\` stops redirects and frees a plan slot; \`false\` restores the code. The destination, title and design stay editable on every plan.
+Send only the fields to change. \`archived: true\` stops redirects and frees a plan slot; \`false\` restores the code. The destination, title and design stay editable on every plan, with one exception: a code whose \`frozen\` is true (its workspace moved to Free with more active codes than Free includes) answers \`402 CODE_FROZEN\` to every change but \`archived\`, until the workspace upgrades, archives down to the limit or keeps this code instead of another.
 
 To change what a printed code opens, send \`kind\`. \`"kind": "page"\` with \`page\` makes a hosted page from a template (or from the \`content\` you send) and points the code at it; with \`pageId\` it opens a page the workspace already has, such as one it opened before. \`"kind": "redirect"\` with \`destinationUrl\` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.
 
@@ -1050,6 +1051,7 @@ To change what a printed code opens, send \`kind\`. \`"kind": "page"\` with \`pa
               "DOMAIN_NOT_VERIFIED",
               "PLAN_REQUIRED",
               "LIMIT_REACHED",
+              "CODE_FROZEN",
               "SLUG_TAKEN",
               "UNSAFE_DESTINATION",
               "SLUG_UNAVAILABLE",

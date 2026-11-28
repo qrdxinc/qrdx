@@ -1,3 +1,4 @@
+import { PAST_DUE_GRACE_DAYS } from "@repo/auth/subscription-access";
 import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowRight } from "iconsax-reactjs";
 import type { Metadata } from "next";
@@ -7,6 +8,8 @@ import { GUARANTEE_PROMISES } from "@/components/sections/pricing/guarantee-bloc
 import { ToolHero } from "@/components/sections/tools/tool-hero";
 import { siteConfig } from "@/config/site";
 import { isFeatureAvailable } from "@/lib/feature-availability";
+import { FREE_DYNAMIC_CODES } from "@/lib/free-plan-limits";
+import { FREEZE_EFFECTIVE_AT } from "@/lib/freeze/rule";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { MONEY_BACK_DAYS } from "@/lib/pricing";
@@ -23,7 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const UPDATED = "2026-11-13";
+// The last change: the bound on codes over a Free limit (lib/freeze/rule.ts).
+const UPDATED = "2026-11-29";
 
 const SCENARIOS = [
   "cancel",
@@ -132,7 +136,17 @@ export default async function GuaranteePage() {
               <dd className="text-sm leading-relaxed text-muted-foreground">
                 {key === "downgrade"
                   ? t("scenarios.downgrade.outcome", { domains })
-                  : t(`scenarios.${key}.outcome`)}
+                  : key === "cancel" || key === "limit"
+                    ? t(`scenarios.${key}.outcome`, {
+                        from: FREEZE_EFFECTIVE_AT,
+                        limit: FREE_DYNAMIC_CODES,
+                      })
+                    : key === "failed"
+                      ? t("scenarios.failed.outcome", {
+                          from: FREEZE_EFFECTIVE_AT,
+                          grace: PAST_DUE_GRACE_DAYS,
+                        })
+                      : t(`scenarios.${key}.outcome`)}
               </dd>
             </div>
           ))}

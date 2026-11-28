@@ -44,6 +44,7 @@ import {
 } from "@/lib/dynamic-content";
 import { HttpError } from "@/lib/error-response";
 import { formatCount } from "@/lib/format-count";
+import { assertNotFrozen, resyncFreeze } from "@/lib/freeze/server";
 import { canStillEarnFromInvites } from "@/lib/invites/bonus";
 import { noteDynamicCodesCreated } from "@/lib/invites/qualify";
 import { noteLimitUsage } from "@/lib/limit-notices";
@@ -282,6 +283,14 @@ export interface QrCodeView {
    * moderation decision. Dashboard wording only; never in the REST API.
    */
   heldForReview?: boolean;
+  /**
+   * Frozen over a Free limit (lib/freeze): it keeps redirecting, but its
+   * destination, design and options can't be changed and its scans aren't
+   * recorded, until the workspace upgrades, archives down to the limit or
+   * keeps this code instead of another. Every edit path answers
+   * CODE_FROZEN for it.
+   */
+  frozen?: boolean;
 }
 
 type QrCodeRow = typeof qrCode.$inferSelect;
@@ -322,6 +331,7 @@ export function toCodeView(
     createdBy: row.userId,
     preciseLocation: asksPreciseLocation(row.pixels),
     paused: row.pausedAt !== null,
+    frozen: Boolean(row.frozenAt),
   };
 }
 
@@ -1329,6 +1339,8 @@ export async function updateCode(
 ): Promise<QrCodeView> {
   assertCan(scope, "content.write");
   const current = await findCodeRow(scope, id);
+  // Frozen over a Free limit (lib/freeze): nothing about it changes.
+  assertNotFrozen(current);
 
   const values: Partial<typeof qrCode.$inferInsert> = {};
   let hold: HoldRequest | null = null;
@@ -1473,6 +1485,8 @@ export async function setCodeArchived(
     scope,
     codeEvents(archived ? "code.archived" : "code.unarchived", [row]),
   );
+  // Archiving down to the limit thaws frozen codes (lib/freeze).
+  if (Number.isFinite(codeLimit)) await resyncFreeze(scope);
   return toOneCodeView(row);
 }
 
@@ -1496,5 +1510,7 @@ export async function deleteCode(
   }
   await db.delete(qrCode).where(and(eq(qrCode.id, id), scopeWhere(scope)));
   recordAuditEvent(scope, codeEvents("code.deleted", [current]));
+  // Deleting down to the limit thaws frozen codes (lib/freeze).
+  if (!current.archivedAt) await resyncFreeze(scope);
   return { id };
 }

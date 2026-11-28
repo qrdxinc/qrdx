@@ -285,6 +285,13 @@ export const organization = pgTable("organization", {
   logo: text("logo"),
   createdAt: timestamp("created_at").notNull(),
   metadata: text("metadata"),
+  // When the workspace's paid plan last ended and it moved to Free: the
+  // exact time from the billing webhook (apps/app/lib/freeze/billing.ts),
+  // kept as the latest such move. NULL = never stamped (never paid, or its
+  // plan ended before this column existed), which the freeze rule
+  // (apps/app/lib/freeze/rule.ts) treats as "before the effective date":
+  // nothing changes for it.
+  movedToFreeAt: timestamp("moved_to_free_at"),
 });
 
 export const member = pgTable(
@@ -1598,6 +1605,17 @@ export const qrCode = pgTable(
     // Where the code was made (CODE_CREATED_VIA): set by createCodesBatch's
     // callers. NULL = made before the column existed (13 Nov 2026).
     createdVia: text("created_via", { enum: CODE_CREATED_VIA }),
+    // Frozen over a Free limit (apps/app/lib/freeze): the code keeps
+    // redirecting, but its destination, design and options can't be
+    // changed and its scans aren't recorded, until the workspace upgrades,
+    // archives down to the limit or keeps this code instead of another.
+    // Written only by lib/freeze/server.ts syncFreeze. NULL = not frozen
+    // (every older code).
+    frozenAt: timestamp("frozen_at"),
+    // The owner chose this code as one to keep editable and measured on
+    // Free ("Choose which codes to keep"). Read by the freeze rule before
+    // scan counts. NULL = no choice made for it.
+    keptOnFreeAt: timestamp("kept_on_free_at"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at")
       .notNull()

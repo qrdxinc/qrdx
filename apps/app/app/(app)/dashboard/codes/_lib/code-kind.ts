@@ -15,6 +15,7 @@ import { type AuditEventInput, recordAuditEvent } from "@/ee/audit-log/record";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import { contentTypeForDestination } from "@/lib/dynamic-content";
 import { HttpError } from "@/lib/error-response";
+import { assertNotFrozen } from "@/lib/freeze/server";
 import { getTemplate } from "@/lib/landing/templates";
 import { assertCan } from "@/lib/permissions-server";
 import { screenUrlChange } from "@/lib/safety/destinations";
@@ -78,6 +79,8 @@ export async function switchCodeKind(
   const current = await findLiveCode(scope, id);
   // Not even to a page, which files no hold: QRdx keeps what it opens.
   await assertNotModerated(current);
+  // Frozen over a Free limit (lib/freeze): what it opens doesn't change.
+  assertNotFrozen(current);
 
   if (change.kind === "redirect") {
     // Already a website link: this is an ordinary destination edit.

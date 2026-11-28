@@ -551,8 +551,7 @@
           "answer": "Sí. Un código dinámico codifica un enlace corto, así que puedes cambiar adónde apunta después de imprimirlo, y cada escaneo se cuenta con analíticas de país, dispositivo y navegador. Un código puede abrir un sitio web o una página móvil alojada (lista de enlaces, menú, vCard, cupón, evento, formulario, PDF, galería, audio o vídeo). Pro y Business añaden enrutamiento inteligente por dispositivo, país, idioma u hora, pruebas A/B, etiquetas UTM, contraseñas, fechas de caducidad y límites de escaneo. Las cuentas gratis tienen 10 códigos dinámicos activos con {historyYears, plural, one {# año} other {# años}} de historial; Pro y Business son ilimitados y conservan todo tu historial de escaneos."
         },
         "guarantee": {
-          "question": "¿Dejarán de funcionar mis códigos QR si dejo de pagar?",
-          "answer": "No. Con nuestra Garantía Never-Hostage, todos los códigos dinámicos siguen redirigiendo en cualquier plan, incluso tras una rebaja de plan, un pago fallido o una cancelación. Los escaneos son ilimitados y nunca se pausan, y jamás mostramos anuncios ni enviamos a quienes escanean a una página de QRdx. Los límites del plan solo te impiden crear cosas nuevas. Los códigos estáticos no dependen de QRdx en absoluto."
+          "question": "¿Dejarán de funcionar mis códigos QR si dejo de pagar?"
         },
         "compare": {
           "question": "¿Cómo se compara QRdx con QR Tiger, QR Code Monkey o Flowcode?",
@@ -788,10 +787,7 @@
           "title": "Sin pausas ni anuncios",
           "body": "Nunca pausamos tus códigos por temas de facturación, mostramos anuncios o pantallas intermedias, ni enviamos a quienes escanean a través de una página de QRdx."
         },
-        "limits": {
-          "title": "Los límites solo frenan lo nuevo",
-          "body": "Superar un límite impide crear más. Los códigos y páginas existentes siguen funcionando, y aún puedes cambiar el destino de tus códigos."
-        },
+        "limits": {},
         "export": {
           "title": "Exporta todo",
           "body": "Descarga cualquier código como SVG o PNG, exporta sus escaneos como CSV y consulta tus códigos mediante la REST API, en todos los planes."
@@ -808,8 +804,7 @@
       "somethingElse": "¿Algo más? Escribe a <link>{email}</link>",
       "items": {
         "cancel": {
-          "question": "¿Qué pasa si cancelo?",
-          "answer": "No se rompe nada. Tu plan sigue activo hasta el final del período que has pagado y después tu cuenta pasa a Gratis. Todos los códigos QR dinámicos siguen redirigiendo y cada escaneo se sigue contando: esa es nuestra Garantía Never-Hostage. En Gratis no puedes crear más de lo que permiten los límites de Gratis, y las analíticas muestran {historyYears, plural, one {el último año} other {los últimos # años}}. Los escaneos anteriores se conservan, así que reaparecen si vuelves a mejorar tu plan."
+          "question": "¿Qué pasa si cancelo?"
         },
         "refund": {
           "question": "¿Puedo recuperar mi dinero?",
@@ -982,7 +977,6 @@
       "unlimited": "Ilimitado",
       "badgeShown": "Visible",
       "badgeRemoved": "Quitado",
-      "plansNote": "Cada página usa uno de los códigos dinámicos del plan. Los límites solo te impiden crear páginas nuevas. <pricing>Consulta los precios</pricing> o <docs>lee la documentación</docs>.",
       "staticLink": "Abrir el generador de código QR de {name}"
     }
   },
@@ -1013,7 +1007,6 @@
       "metaDescription": "Ideas de código QR para {count, number} sectores, desde restaurantes y comercio hasta salud y construcción: qué tipo de código usar, tamaños de impresión y textos para la llamada a la acción.",
       "title": "Códigos QR por sector",
       "intro1": "Un restaurante necesita un menú que pueda editar a las 6 de la tarde, una obra necesita documentos de seguridad tras un cartel resistente a la intemperie, y un museo necesita audioguías en cuatro idiomas. El código QR adecuado depende de la tarea, así que cada guía de abajo trata un sector: a qué enlazan los negocios de ese sector, qué tipo de código de QRdx encaja, qué tamaño imprimir y qué escribir junto al código.",
-      "intro2": "Los códigos estáticos de los generadores son gratuitos y no requieren cuenta. Los códigos dinámicos y las páginas alojadas se pueden cambiar después de imprimir y cuentan cada escaneo, y siguen funcionando en todos los planes.",
       "placementsTitle": "Explora por ubicación",
       "placementsDescription": "Tarjetas de visita, envases, vallas publicitarias, recibos y {count, number} superficies más, con tamaños para cada una.",
       "generatorsTitle": "Generadores gratis por tipo",
@@ -1025,8 +1018,7 @@
         "benefitAnswer": "Cualquier negocio que imprima algo que un cliente sostiene o ve al pasar: menús, envases, carteles, entradas, etiquetas y correo directo. El retorno es mayor donde la información cambia después de imprimir (menús, precios, horarios, documentos), porque un código QR dinámico se actualiza sin volver a imprimir.",
         "staticQuestion": "¿Debe un negocio usar códigos QR estáticos o dinámicos?",
         "staticAnswer": "Usa códigos estáticos para contenido que nunca cambia, como el acceso a una red Wi-Fi, un identificador de pago o una tarjeta de contacto, porque son gratuitos y funcionan sin ningún servicio intermedio. Usa códigos dinámicos para todo lo que se imprima en volumen o se conserve durante meses, para poder corregir un enlace equivocado, cambiar el destino y medir los escaneos.",
-        "cancelQuestion": "¿Dejan de funcionar los códigos de QRdx si cancelo?",
-        "cancelAnswer": "No. Los códigos estáticos nunca caducan. Los códigos dinámicos siguen redirigiendo en todos los planes, incluso después de un cambio a un plan inferior, un pago fallido o una cancelación, sin anuncios ni páginas intermedias. Los límites del plan solo te impiden crear códigos nuevos."
+        "cancelQuestion": "¿Dejan de funcionar los códigos de QRdx si cancelo?"
       }
     },
     "placements": {
@@ -1064,7 +1056,6 @@
       "pageGeneratorLink": "Ver cómo funciona",
       "guidesTitle": "Guías y herramientas",
       "typesTitle": "Qué código QR usar",
-      "typesDescription": "Los códigos estáticos son gratis y no requieren cuenta, pero no se pueden cambiar después de imprimirlos. Los códigos dinámicos y las páginas alojadas se pueden editar en cualquier momento, cuentan cada escaneo y siguen funcionando en todos los planes, incluso si cancelas.",
       "sizingTitle": "De qué tamaño imprimirlo",
       "sizingCaption": "Tamaño mínimo impreso del código QR según la distancia de escaneo",
       "colWhere": "Dónde se escanea",
@@ -2175,7 +2166,6 @@
   },
   "guarantee": {
     "metaTitle": "Garantía Never-Hostage: tus códigos QR siguen funcionando",
-    "metaDescription": "QRdx nunca retiene tus códigos QR como rehenes: los códigos dinámicos siguen redirigiendo tras una bajada de plan, un pago fallido o una cancelación. Sin pausas, sin anuncios y con exportación completa.",
     "crumb": "Garantía Never-Hostage",
     "title": "La Garantía Never-Hostage",
     "intro1": "Un código QR impreso no se puede reimprimir cuando termina una suscripción. Por eso, en QRdx los códigos que pones en envases, menús y carteles siguen funcionando pase lo que pase con tu plan.",
@@ -2186,20 +2176,16 @@
     "scenariosTitle": "Qué pasa cuando...",
     "scenarios": {
       "cancel": {
-        "when": "Cancelas",
-        "outcome": "Tu plan sigue activo hasta el final del período que pagaste y después tu cuenta pasa a Gratis. Todos los códigos dinámicos siguen redirigiendo y cada escaneo se sigue registrando."
+        "when": "Cancelas"
       },
       "failed": {
-        "when": "Falla un pago",
-        "outcome": "Lo mismo que una cancelación, una vez que vence la suscripción. Los códigos nunca se pausan mientras se resuelve la facturación."
+        "when": "Falla un pago"
       },
       "downgrade": {
-        "when": "Cambias a un plan menor",
-        "outcome": "Los códigos existentes, las páginas de destino{domains, select, yes { y los dominios personalizados verificados} other {}} siguen funcionando. Las analíticas muestran el historial que incluye tu nuevo plan."
+        "when": "Cambias a un plan menor"
       },
       "limit": {
-        "when": "Superas un límite",
-        "outcome": "No puedes crear más hasta volver a estar por debajo. Aun así, puedes cambiar a dónde apuntan los códigos existentes, archivarlos y exportarlos."
+        "when": "Superas un límite"
       },
       "team": {
         "when": "Cambia el plan del propietario de un equipo",
@@ -2215,10 +2201,8 @@
       }
     },
     "moneyBackTitle": "Garantía de reembolso",
-    "moneyBack": "Tu primer pago de Pro o Business, mensual o anual, incluye una garantía de reembolso de {days, number} días. Si el plan no es para ti, escribe a <mail>{email}</mail> en los {days, number} días siguientes al pago y te lo reembolsamos por completo, sin preguntas. Se aplica una vez por cliente, y después tus códigos siguen funcionando en el plan Gratis.",
     "moneyBackLink": "Lee la política de reembolsos",
     "exceptionTitle": "La única excepción: el abuso",
-    "exception": "Solo desactivamos un código cuando incumple nuestros <terms>términos del servicio</terms>, por ejemplo si apunta a phishing o malware. Es una decisión de seguridad tomada tras una denuncia o una revisión, nunca por motivos de facturación. Cualquiera puede <report>denunciar un código</report>.",
     "questions": "¿Tienes preguntas sobre la garantía? Escribe a <mail>{email}</mail>. Última actualización: <time>{date, date, long}</time>."
   },
   "enterprise": {
@@ -3071,7 +3055,6 @@
     "freeLink": "Compara todos los planes",
     "guaranteeEyebrow": "Si dejas de pagar",
     "guaranteeTitle": "Los códigos impresos siguen funcionando",
-    "guaranteeBody": "Con la Garantía Never-Hostage, todos los códigos dinámicos siguen redirigiendo en todos los planes, incluso tras una rebaja de plan, un pago fallido o una cancelación. Los escaneos nunca se pausan y quienes escanean nunca ven un anuncio ni una página de registro de QRdx. Superar un límite solo te impide crear códigos nuevos.",
     "guaranteeLink": "Lee la garantía",
     "openSourceBody": "La redirección y las analíticas son de código abierto, así que puedes leer qué ocurre en cada escaneo o ejecutarlas en tu propio servidor.",
     "openSourceLink": "Código abierto y autoalojamiento",
@@ -8466,7 +8449,6 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# código dinámico activo} other {# códigos dinámicos activos}} · plan {plan}, códigos ilimitados",
-          "archivedNote": "Los códigos archivados no cuentan. Los códigos existentes siguen funcionando en todos los planes.",
           "newCode": "Nuevo código"
         }
       },
@@ -8752,7 +8734,6 @@
             "yourPlanIsUnchangedTry": "Tu plan no ha cambiado. Inténtalo de nuevo en unos minutos o escribe a support@qrdx.dev si sigue ocurriendo.",
             "plannamePlan": "Plan {planName}",
             "manageBilling": "Gestionar facturación",
-            "limitsOnlyStopNewThings": "Los límites solo impiden crear cosas nuevas. Los códigos que ya tienes siguen funcionando en todos los planes. <link>Nuestra garantía</link>",
             "usage": "Uso",
             "limitsAndBillingForName": "Límites y facturación de {name}.",
             "planUsage": "Plan y uso",

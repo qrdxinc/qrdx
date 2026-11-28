@@ -235,6 +235,7 @@ export function CodesCards({
                 {!inTrash && <FavoriteButton code={code} />}
                 {quiet && (
                   <StatusBadge
+                    frozen={code.frozen}
                     held={code.heldForReview}
                     paused={Boolean(code.pausedAt)}
                     status={code.status}

@@ -13,6 +13,7 @@ export function StatusBadge({
   status,
   paused = false,
   held = false,
+  frozen = false,
 }: {
   status: QrCodeStatus;
   /** Shown instead of "Active" for paused codes */
@@ -22,12 +23,25 @@ export function StatusBadge({
    * moderation decision, so it never says so.
    */
   held?: boolean;
+  /**
+   * Frozen over a Free limit (QrCodeView.frozen, lib/freeze): still
+   * redirects, but can't be changed and its scans aren't recorded. Shown
+   * instead of "Active" (and before "Paused").
+   */
+  frozen?: boolean;
 }) {
   const t = useTranslations("app.dashboard.codes.statusBadge");
   if (held && status === "disabled") {
     return (
       <Badge title={t("heldTitle", { email: SUPPORT_EMAIL })} variant="outline">
         {t("held")}
+      </Badge>
+    );
+  }
+  if (frozen && status === "active") {
+    return (
+      <Badge title={t("frozenTitle")} variant="outline">
+        {t("frozen")}
       </Badge>
     );
   }

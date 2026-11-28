@@ -118,7 +118,7 @@ async function scanStatusPage(
 export async function resolveShortLink(
   request: NextRequest,
   lookup: ShortLinkLookup,
-  { record }: { record: boolean },
+  { record: wanted }: { record: boolean },
 ): Promise<Response> {
   if ("slug" in lookup && !isValidSlug(lookup.slug)) {
     return scanStatusPage(request, "not-found");
@@ -173,6 +173,10 @@ export async function resolveShortLink(
   const scanId = createScanId();
   // resolveDestination sets `variant`; the scan is recorded after the response.
   const routingContext: RoutingContext = { scanId, now };
+  // A code frozen over a Free limit (lib/freeze) redirects exactly as any
+  // other; only the scan isn't recorded. Rows read without the column
+  // (older fakes) aren't frozen.
+  const record = wanted && !code.frozenAt;
   // Precise location (lib/scan-location/server.ts): only codes whose owner
   // turned it on look any further (plan check, step page, cookie); every
   // other scan goes on exactly as before.

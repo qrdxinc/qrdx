@@ -4,6 +4,7 @@ import { database as db, qrCode } from "@repo/database";
 import { and, eq, isNull } from "drizzle-orm";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import { HttpError } from "@/lib/error-response";
+import { assertNotFrozen } from "@/lib/freeze/server";
 import { assertCan } from "@/lib/permissions-server";
 import { cheapestPlanWith, getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
@@ -60,6 +61,7 @@ export async function setCodePreciseLocation(
       id: qrCode.id,
       organizationId: qrCode.organizationId,
       pixels: qrCode.pixels,
+      frozenAt: qrCode.frozenAt,
     })
     .from(qrCode)
     .where(and(eq(qrCode.id, codeId), isNull(qrCode.deletedAt)))
@@ -69,6 +71,8 @@ export async function setCodePreciseLocation(
   }
   const previous = parsePixelConfig(row.pixels);
   if ((previous?.preciseLocation === true) === enabled) return;
+  // Frozen over a Free limit (lib/freeze): its options don't change.
+  assertNotFrozen(row);
   if (enabled && !getPlanLimits(await getPlanForScope(scope)).preciseLocation) {
     throw preciseLocationPlanRequired();
   }
