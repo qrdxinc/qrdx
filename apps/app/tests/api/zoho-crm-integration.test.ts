@@ -143,8 +143,9 @@ function stubZoho() {
           ...tokenExtra,
         });
       }
-      // Zoho CRM's documented revoke: the token in the query string
-      if (method === "POST" && url.pathname === "/oauth/v2/token/revoke") {
+      // Zoho Accounts' documented revoke: the token in a form body, the app's
+      // credentials as Basic auth
+      if (method === "POST" && url.pathname === "/oauth/v2/revoke/token") {
         return new Response(null, { status: 200 });
       }
       throw new Error(`Unexpected Zoho call ${method} ${url.pathname}`);
@@ -285,8 +286,9 @@ describe("Zoho CRM: connect", () => {
         "https://accounts.zoho.eu",
         "https://accounts.zoho.eu",
       ]);
-      expect(calls[1]?.url.pathname).toBe("/oauth/v2/token/revoke");
-      expect(calls[1]?.url.searchParams.get("token")).toBe(REFRESH_TOKEN);
+      expect(calls[1]?.url.pathname).toBe("/oauth/v2/revoke/token");
+      expect(calls[1]?.form.get("token")).toBe(REFRESH_TOKEN);
+      expect(calls[1]?.url.search).toBe("");
       // Logged without the token
       const logged = log.mock.calls.map((args) => String(args[0])).join("\n");
       expect(logged).toContain("integrations.unsupported_region_revoked");
@@ -301,7 +303,7 @@ describe("Zoho CRM: connect", () => {
     vi.stubGlobal(
       "fetch",
       async (input: RequestInfo | URL, init?: RequestInit) =>
-        String(input).includes("/oauth/v2/token/revoke")
+        String(input).includes("/oauth/v2/revoke/token")
           ? new Response("{}", { status: 500 })
           : zoho(input, init),
     );
@@ -333,6 +335,7 @@ describe("Zoho CRM: disconnect", () => {
     calls = [];
     // Calls to connected tools are off outside production unless allowed.
     vi.stubEnv("QRDX_ALLOW_DEV_DELIVERY", "1");
+    const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
 
     const res = await connect.DELETE(
       new Request(`${ORIGIN}/api/integrations/zoho-crm`, { method: "DELETE" }),
@@ -340,14 +343,54 @@ describe("Zoho CRM: disconnect", () => {
     );
     expect(res.status).toBe(200);
     expect(calls).toHaveLength(1);
-    // https://www.zoho.com/crm/developer/docs/api/v8/revoke-tokens.html
+    // https://www.zoho.com/accounts/protocol/oauth/revoke-refresh-token.html
     expect(calls[0]?.method).toBe("POST");
-    expect(calls[0]?.url.origin + calls[0]?.url.pathname).toBe(
-      "https://accounts.zoho.eu/oauth/v2/token/revoke",
+    expect(calls[0]?.url.href).toBe(
+      "https://accounts.zoho.eu/oauth/v2/revoke/token",
     );
-    expect(calls[0]?.url.searchParams.get("token")).toBe(REFRESH_TOKEN);
-    expect(calls[0]?.authorization).toBeNull();
+    expect(Object.fromEntries(calls[0]?.form ?? [])).toEqual({
+      token: REFRESH_TOKEN,
+      token_type: "refresh_token",
+    });
+    expect(calls[0]?.authorization).toBe(
+      `Basic ${Buffer.from("zoho_client_test:zoho_secret_test").toString("base64")}`,
+    );
     expect(fakeDb.rows("integration")).toEqual([]);
+    // The outcome is logged, without the token
+    const logged = info.mock.calls.map((args) => String(args[0])).join("\n");
+    expect(logged).toContain('"event":"integrations.disconnect_revoke"');
+    expect(logged).toContain('"revoked":true');
+    expect(logged).not.toContain(REFRESH_TOKEN);
+  });
+
+  it("logs the failure, and still disconnects, when Zoho refuses the revoke", async () => {
+    await connectZoho({ "accounts-server": "https://accounts.zoho.eu" });
+    vi.stubEnv("QRDX_ALLOW_DEV_DELIVERY", "1");
+    const error = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    const zoho = globalThis.fetch;
+    vi.stubGlobal(
+      "fetch",
+      async (input: RequestInfo | URL, init?: RequestInit) =>
+        String(input).includes("/oauth/v2/revoke/token")
+          ? Response.json(
+              { error: "invalid_request", error_description: "Invalid." },
+              { status: 400 },
+            )
+          : zoho(input, init),
+    );
+
+    const res = await connect.DELETE(
+      new Request(`${ORIGIN}/api/integrations/zoho-crm`, { method: "DELETE" }),
+      params,
+    );
+    expect(res.status).toBe(200);
+    expect(fakeDb.rows("integration")).toEqual([]);
+    const logged = error.mock.calls.map((args) => String(args[0])).join("\n");
+    expect(logged).toContain('"event":"integrations.revoke_failed"');
+    expect(logged).toContain('"provider":"zoho-crm"');
+    expect(logged).not.toContain(REFRESH_TOKEN);
   });
 });
 
