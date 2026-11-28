@@ -122,7 +122,7 @@ export function FooterSection() {
       <div className="flex flex-col gap-12 px-10 pt-14 pb-12">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-            {/* The home page (English only). */}
+            {/* The home page (English only) at its /home address. */}
             <LocaleLink
               href={LANDING_PATH}
               className="flex w-fit items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"

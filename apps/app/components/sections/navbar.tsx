@@ -100,7 +100,8 @@ export function Navbar() {
       />
       <div className="relative h-full px-10">
         <div className="relative grid h-full grid-cols-[1fr_auto] items-center gap-3 lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
-          {/* The home page, the same for signed-in visitors. English only. */}
+          {/* The home page's /home address, which a signed-in visitor can
+              open too (/ sends them to the dashboard). English only. */}
           <LocaleLink
             href={LANDING_PATH}
             onClick={close}
