@@ -1,40 +1,58 @@
+import {
+  Card,
+  CardContent,
+  CardHeader,
+} from "@repo/design-system/components/ui/card";
 import { Skeleton } from "@repo/design-system/components/ui/skeleton";
-import { use } from "react";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import {
+  LoadingRegion,
+  PageHeaderSkeleton,
+} from "@/app/(app)/dashboard/_components/loading-skeletons";
 
-/** Shown inside the app shell while a dashboard page loads, so navigation never looks frozen. */
+const TILES = [0, 1, 2];
+const ROWS = [0, 1, 2, 3, 4];
+
+/**
+ * Home's skeleton (_components/home/home-view.tsx): the header, three stat
+ * tiles and the recent codes card. Every other section has its own
+ * loading.tsx beside its page.
+ */
 export default function DashboardLoading() {
-  const t = use(getAppTranslations("app.dashboard.loading"));
   return (
-    <div aria-busy="true" aria-live="polite" className="space-y-6">
-      <span className="sr-only">{t("loading")}</span>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-2">
-          <Skeleton className="h-7 w-48" />
-          <Skeleton className="h-4 w-72 max-w-full" />
-        </div>
-        <Skeleton className="h-9 w-36 rounded-full" />
-      </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <div className="space-y-3 rounded-xl border bg-card p-5" key={i}>
-            <Skeleton className="h-3 w-20" />
-            <Skeleton className="h-7 w-16" />
+    <LoadingRegion>
+      <PageHeaderSkeleton>
+        <Skeleton className="h-9 w-28 rounded-full" />
+      </PageHeaderSkeleton>
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        {TILES.map((tile) => (
+          <div
+            className="bg-card min-w-0 rounded-xl border p-3 sm:p-4"
+            key={tile}
+          >
+            <Skeleton className="h-3 w-20 max-w-full sm:h-4" />
+            <Skeleton className="mt-1 h-7 w-16 sm:h-8" />
           </div>
         ))}
       </div>
-      <div className="divide-y rounded-xl border bg-card">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div className="flex items-center gap-4 p-4" key={i}>
-            <Skeleton className="size-10 shrink-0 rounded-lg" />
-            <div className="min-w-0 flex-1 space-y-2">
-              <Skeleton className="h-4 w-1/3" />
-              <Skeleton className="h-3 w-1/2" />
-            </div>
-            <Skeleton className="hidden h-8 w-20 rounded-full sm:block" />
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between gap-4">
+          <Skeleton className="h-4 w-28" />
+          <Skeleton className="h-4 w-14" />
+        </CardHeader>
+        <CardContent className="pt-0">
+          <div className="-mx-2 divide-y">
+            {ROWS.map((row) => (
+              <div className="flex items-center gap-4 px-2 py-3" key={row}>
+                <div className="min-w-0 flex-1 space-y-1 py-0.5">
+                  <Skeleton className="h-4 w-1/3 max-w-48" />
+                  <Skeleton className="h-3 w-1/2 max-w-64" />
+                </div>
+                <Skeleton className="h-4 w-14 shrink-0" />
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-    </div>
+        </CardContent>
+      </Card>
+    </LoadingRegion>
   );
 }
