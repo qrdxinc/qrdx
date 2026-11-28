@@ -68,7 +68,7 @@ export function CodeLiveCard({
   };
 
   return (
-    <Card className="gap-3 p-5 shadow-xs">
+    <Card className="gap-3 p-5 shadow-none">
       <div className="space-y-1">
         <p className="text-sm font-semibold tracking-tight">{t("title")}</p>
         <p className="text-muted-foreground text-sm text-pretty">{t("body")}</p>

@@ -160,7 +160,7 @@ export async function CodesView({
           <UsageMeter usage={usage} />
 
           {brandNew ? (
-            <Empty className="border">
+            <Empty>
               <EmptyHeader>
                 <HairlineFigure
                   className="mx-auto mb-2 h-28 w-40"
@@ -218,7 +218,7 @@ export async function CodesView({
               )}
 
               {codes.length === 0 ? (
-                <div className="text-muted-foreground space-y-2 rounded-xl border py-10 text-center text-sm">
+                <div className="text-muted-foreground space-y-2 py-10 text-center text-sm">
                   <p>
                     {effective.status === "trash"
                       ? t("theTrashIsEmpty")
