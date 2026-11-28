@@ -19,20 +19,27 @@ import {
  * - the emailOTP plugin's generateOTP returns it for that address's sign-in
  *   codes and for nothing else (./server.ts);
  * - sendVerificationOTP sends nothing for it (./email-otp.ts);
- * - the gate below caps wrong codes for it, as a fixed code that could be
- *   guessed would be a password without a lockout: WRONG_CODE_BUDGET wrong
- *   codes in WRONG_CODE_WINDOW_SECONDS across the deployment, then asking
- *   for a code and signing in are both refused (429, which the sign-in
- *   dialog shows as "too many tries") until the window runs out or the code
- *   changes. The count lives in Redis under the code's keyed hash, so a new
- *   code starts a fresh count and the key names no code.
+ * - the gate below caps the codes checked for it, as a fixed code that
+ *   could be guessed would be a password without a lockout. Every sign-in
+ *   attempt is charged one unit first, atomically (Redis INCR orders
+ *   parallel attempts), so at most WRONG_CODE_BUDGET codes are ever
+ *   compared in WRONG_CODE_WINDOW_SECONDS across the deployment, however
+ *   many requests arrive at once; a right code gets its unit back, so only
+ *   wrong codes count in the end. Over budget, asking for a code and
+ *   signing in are both refused (429, which the sign-in dialog shows as
+ *   "too many tries") until the window runs out or the code changes. The
+ *   count lives in Redis under the code's keyed hash, so a new code starts
+ *   a fresh count and the key names no code.
  * Everything else stays as it is for everyone: the per-IP limits, 3 tries
  * per code, the 5-minute expiry and the per-address limit on code requests.
  * The account is an ordinary one, made on its first sign-in like any
  * email-code sign-up. On only when both variables are set.
  */
 
-/** Wrong codes allowed in a window before the account is locked. */
+/**
+ * Wrong codes allowed in a window before the account is locked (a right
+ * code's unit is given back).
+ */
 export const WRONG_CODE_BUDGET = 10;
 /** The window: 30 days from the first wrong code. */
 export const WRONG_CODE_WINDOW_SECONDS = 30 * 24 * 60 * 60;
@@ -79,15 +86,18 @@ const defaultLog: Log = (level, event, fields = {}) => {
 const describeError = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
 
-/** Wrong codes counted so far: in Redis, shared, or in this instance's memory. */
+/** Units charged so far: in Redis, shared, or in this instance's memory. */
 export interface FailureCounter {
-  /** Wrong codes counted under `key` in the current window. */
+  /** Units charged under `key` in the current window. */
   count(key: string): Promise<number>;
   /**
-   * Counts one more under `key`, which expires `ttlSeconds` after the
-   * first one; the new total.
+   * Charges one more under `key`, which expires `ttlSeconds` after the
+   * first one; the new total. Atomic, so parallel callers each get their
+   * own total.
    */
   add(key: string, ttlSeconds: number): Promise<number>;
+  /** Gives one unit back under `key` (a right code), never below 0; the new total. */
+  release(key: string): Promise<number>;
 }
 
 /** The counter in this instance's memory. */
@@ -111,6 +121,12 @@ export function memoryFailureCounter(
       counts.set(key, entry);
       return Promise.resolve(entry.total);
     },
+    release: (key) => {
+      const entry = live(key);
+      if (!entry) return Promise.resolve(0);
+      entry.total = Math.max(0, entry.total - 1);
+      return Promise.resolve(entry.total);
+    },
   };
 }
 
@@ -118,6 +134,7 @@ export function memoryFailureCounter(
 export interface CounterClient {
   get: (key: string) => Promise<unknown>;
   incr: (key: string) => Promise<number>;
+  decr: (key: string) => Promise<number>;
   expire: (key: string, seconds: number) => Promise<unknown>;
 }
 
@@ -142,7 +159,7 @@ export function redisFailureCounter(
   return {
     async count(key) {
       try {
-        return Number(await client.get(key)) || 0;
+        return Math.max(0, Number(await client.get(key)) || 0);
       } catch (error) {
         unavailable(error);
         return fallback.count(key);
@@ -156,6 +173,19 @@ export function redisFailureCounter(
       } catch (error) {
         unavailable(error);
         return fallback.add(key, ttlSeconds);
+      }
+    },
+    async release(key) {
+      try {
+        const total = await client.decr(key);
+        if (total >= 0) return total;
+        // Below 0 (the key expired between the charge and this): put the
+        // unit back, so the count is never short one.
+        await client.incr(key);
+        return 0;
+      } catch (error) {
+        unavailable(error);
+        return fallback.release(key);
       }
     },
   };
@@ -227,9 +257,13 @@ export function createReviewSignIn(
     typeof email === "string" &&
     normalise(email) === settings.email;
   const key = settings ? failureKey(settings) : "";
-  // The lock is logged once per instance, when this instance spends the
-  // last unit; refusals after that are warnings.
+  // The lock is logged once per instance, when this instance first sees an
+  // attempt over budget; refusals are warnings.
   let lockedLogged = false;
+  const refuse = (path: string | undefined): never => {
+    log("warn", "auth.review_sign_in.refused", { path });
+    throw tooManyWrongCodes();
+  };
 
   return {
     on: settings !== null,
@@ -252,32 +286,43 @@ export function createReviewSignIn(
                   otp?: unknown;
                 };
                 if (!isReviewAccount(email)) return;
-                // Spent: no code is issued and none is checked.
-                if ((await counter.count(key)) >= WRONG_CODE_BUDGET) {
-                  log("warn", "auth.review_sign_in.refused", {
-                    path: ctx.path,
-                  });
-                  throw tooManyWrongCodes();
+                if (ctx.path !== SIGN_IN_WITH_CODE_PATH) {
+                  // Asking for a code checks none, so a look is enough:
+                  // over budget, no code is issued.
+                  if ((await counter.count(key)) >= WRONG_CODE_BUDGET) {
+                    refuse(ctx.path);
+                  }
+                  return;
                 }
                 // A code that isn't a string is refused by Better Auth's
                 // own validation; it isn't a guess.
-                if (ctx.path !== SIGN_IN_WITH_CODE_PATH) return;
-                if (typeof otp !== "string" || sameCode(otp, settings.code)) {
+                if (typeof otp !== "string") return;
+                // Charged first, before the code is looked at: the counter
+                // orders parallel attempts, so at most WRONG_CODE_BUDGET
+                // codes are ever compared in a window, however many
+                // requests arrive at once.
+                const total = await counter.add(key, WRONG_CODE_WINDOW_SECONDS);
+                if (total > WRONG_CODE_BUDGET) {
+                  if (total === WRONG_CODE_BUDGET + 1 && !lockedLogged) {
+                    lockedLogged = true;
+                    log("error", "auth.review_sign_in.locked", {
+                      budget: WRONG_CODE_BUDGET,
+                      windowSeconds: WRONG_CODE_WINDOW_SECONDS,
+                    });
+                  }
+                  refuse(ctx.path);
+                }
+                if (sameCode(otp, settings.code)) {
+                  // The right code costs nothing in the end.
+                  await counter.release(key);
                   return;
                 }
-                // A wrong code spends one unit; Better Auth then refuses it
+                // A wrong code keeps its unit; Better Auth then refuses it
                 // as it refuses any wrong code, counting it against the
                 // code's 3 tries.
-                const total = await counter.add(key, WRONG_CODE_WINDOW_SECONDS);
-                const remaining = Math.max(0, WRONG_CODE_BUDGET - total);
-                log("warn", "auth.review_sign_in.wrong_code", { remaining });
-                if (remaining === 0 && !lockedLogged) {
-                  lockedLogged = true;
-                  log("error", "auth.review_sign_in.locked", {
-                    budget: WRONG_CODE_BUDGET,
-                    windowSeconds: WRONG_CODE_WINDOW_SECONDS,
-                  });
-                }
+                log("warn", "auth.review_sign_in.wrong_code", {
+                  remaining: Math.max(0, WRONG_CODE_BUDGET - total),
+                });
               }),
             },
           ],

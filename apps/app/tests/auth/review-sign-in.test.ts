@@ -1,10 +1,13 @@
 // The reviewer account for app-store reviews (packages/auth/review-sign-in.ts):
 // one address, named in the environment, signs in with a fixed 6-digit code
 // instead of an emailed one, and gets no email. A fixed code that could be
-// guessed would be a password without a lockout, so wrong codes for it are
-// capped across the deployment, counted in Redis: once the budget is spent,
-// asking for a code and signing in are both refused, right code or not,
-// until the window runs out or the code changes. Off unless both variables
+// guessed would be a password without a lockout, so every sign-in attempt
+// for it is charged one unit first, atomically, in a counter shared across
+// the deployment (Redis), and a right code gets its unit back: at most the
+// budget's worth of codes is ever compared in a window, however many
+// requests arrive at once, and once it's spent, asking for a code and
+// signing in are both refused, right code or not, until the window runs
+// out or the code changes. Off unless both variables
 // are set; everyone else is unaffected. The sign-in part runs inside a real
 // Better Auth (memory adapter) with the real emailOTP plugin, as
 // sign-in-code-gate.test.ts does; the counter talks to a fake Upstash.
@@ -221,6 +224,21 @@ describe("the counter in Redis", () => {
     expect(logged).toEqual([]);
   });
 
+  it("gives a unit back in Redis, never below 0", async () => {
+    const counter = redisFailureCounter(redis(), memoryFailureCounter(), log);
+    await counter.add("k", 60);
+    await counter.add("k", 60);
+    expect(await counter.release("k")).toBe(1);
+    expect(await counter.count("k")).toBe(1);
+    // A key that is gone (expired between the charge and the refund) is
+    // put back to 0, not left at -1.
+    redis().calls = [];
+    expect(await counter.release("gone")).toBe(0);
+    expect(redis().calls).toEqual(["decr", "incr"]);
+    expect(await counter.count("gone")).toBe(0);
+    expect(logged).toEqual([]);
+  });
+
   it("counts in this instance's memory while Redis fails, and says so", async () => {
     const counter = redisFailureCounter(redis(), memoryFailureCounter(), log);
     redis().failing = true;
@@ -232,6 +250,8 @@ describe("the counter in Redis", () => {
       error: "fake-redis: unreachable",
     };
     expect(logged).toEqual([unavailable, unavailable]);
+    expect(await counter.release("k")).toBe(0);
+    expect(logged).toHaveLength(3);
     // Redis is tried again as soon as it answers; it keeps its own count.
     redis().failing = false;
     expect(await counter.count("k")).toBe(0);
@@ -250,6 +270,21 @@ describe("the counter in memory", () => {
     now += 2_000;
     expect(await counter.count("k")).toBe(0);
     expect(await counter.add("k", 60)).toBe(1);
+  });
+
+  it("gives a unit back, never below 0", async () => {
+    let now = 1_000_000;
+    const counter = memoryFailureCounter(() => now);
+    expect(await counter.release("k")).toBe(0);
+    expect(await counter.add("k", 60)).toBe(1);
+    expect(await counter.release("k")).toBe(0);
+    expect(await counter.release("k")).toBe(0);
+    expect(await counter.count("k")).toBe(0);
+    // After the window, there's nothing to give back.
+    await counter.add("k", 60);
+    now += 61_000;
+    expect(await counter.release("k")).toBe(0);
+    expect(await counter.count("k")).toBe(0);
   });
 });
 
@@ -397,8 +432,9 @@ describe("signing in as the reviewer", () => {
       emailVerified: true,
     });
     expect(db.session).toHaveLength(1);
-    // The right code spends nothing.
-    expect(counted()).toBeNull();
+    // The right code is charged first, then given back: nothing spent.
+    expect(counted()?.value).toBe(0);
+    expect(redis().calls.filter((call) => call === "decr")).toHaveLength(1);
     expect(event("auth.review_sign_in.wrong_code")).toEqual([]);
   });
 
@@ -450,7 +486,8 @@ describe("signing in as the reviewer", () => {
       },
     ]);
     expect(event("auth.review_sign_in.locked")).toEqual([]);
-    // With budget left, the right code still signs in.
+    // With budget left, the right code still signs in, and gives its unit
+    // back: the count after equals the count before.
     expect((await signInWith(REVIEWER, CODE)).status).toBe(200);
     expect(counted()?.value).toBe(1);
   });
@@ -463,6 +500,12 @@ describe("signing in as the reviewer", () => {
       expect([400, 403], `try ${tried}`).toContain(reply.status);
       expect(counted()?.value, `try ${tried}`).toBe(tried);
     }
+    // The budget is spent, but nothing has been refused yet.
+    expect(event("auth.review_sign_in.locked")).toEqual([]);
+
+    // Spent: nothing is issued and nothing is checked.
+    const refusedCode = await askForCode(REVIEWER);
+    const refusedSignIn = await signInWith(REVIEWER, CODE);
     expect(event("auth.review_sign_in.locked")).toEqual([
       {
         event: "auth.review_sign_in.locked",
@@ -470,10 +513,6 @@ describe("signing in as the reviewer", () => {
         windowSeconds: WRONG_CODE_WINDOW_SECONDS,
       },
     ]);
-
-    // Spent: nothing is issued and nothing is checked.
-    const refusedCode = await askForCode(REVIEWER);
-    const refusedSignIn = await signInWith(REVIEWER, CODE);
     expect(refusedCode).toEqual({
       status: 429,
       body: {
@@ -486,8 +525,10 @@ describe("signing in as the reviewer", () => {
       SEND_SIGN_IN_CODE_PATH,
       SIGN_IN_WITH_CODE_PATH,
     ]);
-    // Refusals spend nothing more, and the lock is logged once.
-    expect(counted()?.value).toBe(WRONG_CODE_BUDGET);
+    // A refused sign-in attempt was charged like any other (that's what
+    // orders them); asking for a code only looks. The lock is logged once.
+    expect(counted()?.value).toBe(WRONG_CODE_BUDGET + 1);
+    expect((await signInWith(REVIEWER, CODE)).status).toBe(429);
     expect(event("auth.review_sign_in.locked")).toHaveLength(1);
     expect(db.session).toEqual([]);
     expect(delivered.size).toBe(0);
@@ -540,5 +581,92 @@ describe("signing in as the reviewer", () => {
     expect((await signInWith(REVIEWER, CODE)).status).toBe(200);
     redis().failing = false;
     expect(counted()).toBeNull();
+  });
+
+  describe("a burst of parallel attempts", () => {
+    const BURST = 25;
+    /** Attempts whose code was compared: every answer but the refusals. */
+    const compared = (statuses: number[]) =>
+      statuses.filter((status) => status !== 429).length;
+    const fresh = (): Db => ({
+      user: [],
+      session: [],
+      account: [],
+      verification: [],
+    });
+
+    // Each attempt is charged before its code is looked at, and the
+    // counter orders the charges, so a burst can't overrun the budget: the
+    // first ten to charge are compared, the rest are refused, however the
+    // requests interleave.
+    it.each([
+      ["this instance's memory", () => memoryFailureCounter()],
+      ["Redis", () => redisFailureCounter(redis(), memoryFailureCounter())],
+    ])(
+      "compares at most the budget's worth of codes, counted in %s, then refuses even the right code",
+      async (_where, counter) => {
+        const rows = fresh();
+        const server = build(createReviewSignIn(settings, counter()), rows);
+        expect((await askForCode(REVIEWER, server)).status).toBe(200);
+        const statuses = (
+          await Promise.all(
+            Array.from({ length: BURST }, () =>
+              signInWith(REVIEWER, WRONG, server),
+            ),
+          )
+        ).map((reply) => reply.status);
+        expect(compared(statuses)).toBe(WRONG_CODE_BUDGET);
+        expect(statuses.filter((status) => status === 429)).toHaveLength(
+          BURST - WRONG_CODE_BUDGET,
+        );
+        expect(event("auth.review_sign_in.wrong_code")).toHaveLength(
+          WRONG_CODE_BUDGET,
+        );
+        expect(event("auth.review_sign_in.locked")).toHaveLength(1);
+        // Over budget, the right code is refused without being looked at.
+        const right = await signInWith(REVIEWER, CODE, server);
+        expect(right.status).toBe(429);
+        expect(right.body?.code).toBe(SIGN_IN_CODE_RATE_LIMITED);
+        expect(rows.session).toEqual([]);
+        expect((await askForCode(REVIEWER, server)).status).toBe(429);
+      },
+    );
+
+    it("compares the right code when it charges within the budget, and gives its unit back", async () => {
+      const rows = fresh();
+      const server = build(
+        createReviewSignIn(
+          settings,
+          redisFailureCounter(redis(), memoryFailureCounter()),
+        ),
+        rows,
+      );
+      expect((await askForCode(REVIEWER, server)).status).toBe(200);
+      // Fewer wrong codes than the budget, and the right one with them.
+      const wrong = Array.from({ length: WRONG_CODE_BUDGET - 1 }, () =>
+        signInWith(REVIEWER, WRONG, server),
+      );
+      const replies = await Promise.all([
+        signInWith(REVIEWER, CODE, server),
+        ...wrong,
+      ]);
+      // Every attempt charged within the budget, so every code was compared
+      // and none refused. Which of them Better Auth then accepts is its
+      // one-time record's business: the wrong attempts consume and recreate
+      // it under the right one, so that one can answer 400 here.
+      expect(replies.map((reply) => reply.status)).not.toContain(429);
+      expect(event("auth.review_sign_in.refused")).toEqual([]);
+      expect(event("auth.review_sign_in.wrong_code")).toHaveLength(
+        WRONG_CODE_BUDGET - 1,
+      );
+      // Only the wrong codes count in the end.
+      expect(counted()?.value).toBe(WRONG_CODE_BUDGET - 1);
+      // With the budget they left, the right code signs in on its own, and
+      // the count after equals the count before.
+      expect((await askForCode(REVIEWER, server)).status).toBe(200);
+      expect((await signInWith(REVIEWER, CODE, server)).status).toBe(200);
+      expect(rows.session).toHaveLength(1);
+      expect(counted()?.value).toBe(WRONG_CODE_BUDGET - 1);
+    });
   });
 });
