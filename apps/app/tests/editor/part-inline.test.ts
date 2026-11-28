@@ -376,7 +376,7 @@ const MEASURED: MeasuredParts = {
 };
 
 describe("the preview's inline editors", () => {
-  it("none on the blurred sample, frame text or not", () => {
+  it("none on the sample, frame text or not", () => {
     for (const frameActive of [false, true]) {
       expect(previewEditors({ hasContent: false, frameActive })).toEqual({
         parts: false,

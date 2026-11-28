@@ -56,8 +56,15 @@ export function InviteCard({ link }: { link: string }) {
         <span className="sr-only">{t("messageLabel")} </span>
         {message}
       </p>
+      {/* Outlined, not filled: Home's one filled button is the page header's
+          "New dynamic code". */}
       <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={() => copy("message")} size="sm" type="button">
+        <Button
+          onClick={() => copy("message")}
+          size="sm"
+          type="button"
+          variant="outline"
+        >
           {copied === "message" ? <Tick aria-hidden /> : <Copy aria-hidden />}
           {copied === "message" ? t("copied") : t("copyMessage")}
         </Button>

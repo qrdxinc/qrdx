@@ -111,10 +111,12 @@ export function mainNav(slug: string): AppNavGroup[] {
 }
 
 /**
- * The settings area (its own sidebar, with a way back to the dashboard).
+ * The settings area (its own sidebar, with a way back to the dashboard), in
+ * four groups so the list scans: the workspace itself, then what it connects
+ * to (Connections), then the signed-in person (Account) and their rewards.
  * Workspace settings live under /dashboard/<slug>/settings and follow the
- * switcher; Account is the signed-in person, under /settings, the same in
- * every workspace.
+ * switcher; the Account and Rewards pages are the signed-in person's, under
+ * /settings, the same in every workspace.
  */
 export function settingsNav(slug: string): AppNavGroup[] {
   const general = workspaceHref(slug, "/settings");
@@ -155,6 +157,14 @@ export function settingsNav(slug: string): AppNavGroup[] {
           icon: Briefcase,
           keywords: ["clients", "agency", "white-label", "reports", "share"],
         },
+      ],
+    },
+    {
+      // What the workspace plugs into: its own domains, its identity
+      // provider, and the ways other software reads from and writes to it.
+      id: "connections",
+      label: "Connections",
+      items: [
         {
           href: workspaceHref(slug, "/settings/domains"),
           label: "Domains",
@@ -168,12 +178,6 @@ export function settingsNav(slug: string): AppNavGroup[] {
           keywords: ["sso", "saml", "oidc", "okta", "identity provider"],
         },
         {
-          href: workspaceHref(slug, "/settings/audit-log"),
-          label: "Audit log",
-          icon: AuditLog,
-          keywords: ["activity", "history", "security", "changes", "export"],
-        },
-        {
           href: workspaceHref(slug, "/settings/webhooks"),
           label: "Webhooks",
           icon: Webhook,
@@ -184,6 +188,12 @@ export function settingsNav(slug: string): AppNavGroup[] {
           label: "API keys & apps",
           icon: CodeXml,
           keywords: ["api", "oauth", "developers", "keys"],
+        },
+        {
+          href: workspaceHref(slug, "/settings/audit-log"),
+          label: "Audit log",
+          icon: AuditLog,
+          keywords: ["activity", "history", "security", "changes", "export"],
         },
       ],
     },
@@ -221,6 +231,14 @@ export function settingsNav(slug: string): AppNavGroup[] {
           icon: ShieldTick,
           keywords: ["oauth", "access", "revoke"],
         },
+      ],
+    },
+    {
+      // The signed-in person's rewards, so they don't sit among the account
+      // settings. Both pages are the account's (under /settings).
+      id: "rewards",
+      label: "Rewards",
+      items: [
         {
           // Only where invite rewards run (packages/availability/rules.ts
           // hides the path elsewhere).
@@ -240,6 +258,18 @@ export function settingsNav(slug: string): AppNavGroup[] {
       ],
     },
   ];
+}
+
+/** The settings groups that are the signed-in person's, not a workspace's. */
+const ACCOUNT_GROUP_IDS: ReadonlySet<string> = new Set(["account", "rewards"]);
+
+/**
+ * The settings offered without a workspace (signed out of every workspace,
+ * or the shell's lookup failed): the account's groups, whose pages live
+ * under /settings and are the same everywhere.
+ */
+export function accountSettingsNav(): AppNavGroup[] {
+  return settingsNav("").filter((group) => ACCOUNT_GROUP_IDS.has(group.id));
 }
 
 /** Where the switcher's Settings link goes: the workspace's General page. */

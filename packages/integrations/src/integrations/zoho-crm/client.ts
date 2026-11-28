@@ -8,8 +8,8 @@ import { zohoDataCentreByAccounts, zohoDataCentreByApi } from "./data-centres";
 const PROVIDER = { slug: "zoho-crm", name: "Zoho CRM" };
 /** Zoho's limit on records in one upsert call. */
 export const ZOHO_CRM_BATCH_SIZE = 100;
-/** Zoho CRM's documented revoke (see revokeZohoToken). */
-export const ZOHO_REVOKE_PATH = "/oauth/v2/token/revoke";
+/** Zoho Accounts' refresh-token revoke (see revokeZohoToken). */
+export const ZOHO_REVOKE_PATH = "/oauth/v2/revoke/token";
 const API_VERSION = "v8";
 
 /** A lead's fields by Zoho API name; `Email` is always there. */
@@ -194,18 +194,26 @@ export function createZohoCrmClient(
 
 /**
  * Revokes the refresh token on the connection's accounts server, which ends
- * the access tokens made from it too, as Zoho CRM's docs describe it
- * (https://www.zoho.com/crm/developer/docs/api/v8/revoke-tokens.html):
- * `POST {Accounts_URL}/oauth/v2/token/revoke?token={refresh_token}`, on the
- * account's own accounts server, with no client credentials. (Zoho's
- * accounts docs, zoho.com/accounts/protocol/oauth/revoke-refresh-token.html,
- * describe another form, POST /oauth/v2/revoke/token with Basic auth; the
- * CRM page is the one for this API.) Throws for a server that isn't one of
- * Zoho's data centres, so the token never goes anywhere else.
+ * the access tokens made from it too, as Zoho Accounts documents it
+ * (https://www.zoho.com/accounts/protocol/oauth/revoke-refresh-token.html):
+ * `POST {accounts-server}/oauth/v2/revoke/token` with `token` and
+ * `token_type` in a form body and the app's client ID and secret as Basic
+ * auth; 200 means revoked, 400 means Zoho refused it (an unknown token, or
+ * one that isn't this app's), and that throws here.
+ *
+ * Not the form on Zoho CRM's revoke page (POST /oauth/v2/token/revoke?token=,
+ * no credentials), which documents no response at all: after a disconnect
+ * that used it on 29 Nov 2026, the person's Zoho account still listed QRdx
+ * under Connected Apps, and nothing had been logged.
+ *
+ * Throws for a server that isn't one of Zoho's data centres, so the token
+ * and the app's credentials never go anywhere else.
  */
 export async function revokeZohoToken(options: {
   token: string;
   accountsOrigin: string;
+  clientId: string;
+  clientSecret: string;
 }): Promise<void> {
   const dc = zohoDataCentreByAccounts(options.accountsOrigin);
   if (!dc) {
@@ -216,10 +224,20 @@ export async function revokeZohoToken(options: {
       message: "Zoho CRM's accounts server is unknown.",
     });
   }
-  const url = new URL(ZOHO_REVOKE_PATH, dc.accounts);
-  url.searchParams.set("token", options.token);
-  await providerRequest(PROVIDER, url.toString(), {
+  await providerRequest(PROVIDER, new URL(ZOHO_REVOKE_PATH, dc.accounts).href, {
     method: "POST",
+    headers: {
+      Authorization: `Basic ${Buffer.from(
+        `${options.clientId}:${options.clientSecret}`
+      ).toString("base64")}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({
+      token: options.token,
+      token_type: "refresh_token",
+    }).toString(),
+    // The status is the answer (200 revoked, 400 refused); no body is
+    // documented for a success.
     ignoreBody: true,
   });
 }

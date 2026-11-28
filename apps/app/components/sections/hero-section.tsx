@@ -69,13 +69,15 @@ export function HeroSection() {
             </Button>
           </div>
         </div>
-        <HeroScene
-          className="relative left-1/2 mt-6 w-[120%] max-w-none -translate-x-1/2 sm:w-full sm:max-w-6xl sm:px-2 md:mt-4"
-          label={t("sceneLabel")}
-        />
-        <div className="relative mx-auto mt-4 w-full max-w-5xl px-10 md:mt-6">
+        {/* Try it first: the editor sits right under the headline, and the
+            scene that tells the rest of the story comes after it. */}
+        <div className="relative mx-auto mt-10 w-full max-w-5xl px-10 md:mt-12">
           <HeroEditor />
         </div>
+        <HeroScene
+          className="relative left-1/2 mt-8 w-[120%] max-w-none -translate-x-1/2 sm:w-full sm:max-w-6xl sm:px-2 md:mt-10"
+          label={t("sceneLabel")}
+        />
       </div>
     </section>
   );

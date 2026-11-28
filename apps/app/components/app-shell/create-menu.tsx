@@ -26,6 +26,11 @@ import { useCreate } from "./create-actions";
 /**
  * The app's one "make something" entry point, on every app page: a split
  * button. The main half starts a dynamic code; the arrow lists the rest.
+ *
+ * It is an outlined pill, never filled: Home, Codes and Pages put their own
+ * filled "New …" button in the page header, and one filled button a screen
+ * is enough. Both halves stay `ghost` inside the bordered wrapper
+ * (tests/app-shell/create-menu.test.tsx pins it).
  */
 export function CreateMenu() {
   const t = useTranslations("app.shell.createMenu");

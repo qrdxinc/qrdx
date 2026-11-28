@@ -11,14 +11,15 @@ import { organizationSchema } from "@/lib/seo-schema";
 
 /**
  * The frame every marketing page sits in: the header, the page, the closing
- * band and the footer, between two ruled edges. Both (home) layouts use it:
+ * band and the footer, between two ruled edges. It starts the count the
+ * sections' opening strips number themselves with (section-strip.tsx). Both (home) layouts use it:
  * app/[lang]/(home) for the pages under [lang] (/ai, /mcp and /scan
  * translated, the rest English only, packages/i18n/localized-paths.json), app/(app)/(home)
  * for the other public pages, in English.
  */
 export function MarketingShell({ children }: { children: ReactNode }) {
   return (
-    <div className="relative mx-auto w-full max-w-7xl border-x">
+    <div className="relative mx-auto w-full max-w-7xl border-x [counter-reset:qsec]">
       <JsonLd data={organizationSchema} />
       <div className="absolute top-0 left-6 z-10 block h-full w-px border-l border-border" />
       <div className="absolute top-0 right-6 z-10 block h-full w-px border-r border-border" />

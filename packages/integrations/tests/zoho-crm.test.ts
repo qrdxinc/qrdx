@@ -739,9 +739,10 @@ describe("Zoho CRM connection details and disconnect", () => {
     }
   );
 
-  // https://www.zoho.com/crm/developer/docs/api/v8/revoke-tokens.html:
-  // POST {Accounts_URL}/oauth/v2/token/revoke?token={refresh_token}
-  it("revokes the refresh token on the connection's accounts server, as Zoho CRM's docs say", async () => {
+  // https://www.zoho.com/accounts/protocol/oauth/revoke-refresh-token.html:
+  // POST {accounts-server}/oauth/v2/revoke/token, token and token_type in a
+  // form body, the app's client ID and secret as Basic auth
+  it("revokes the refresh token on the connection's accounts server, as Zoho Accounts documents it", async () => {
     const { calls } = mockFetch(new Response(null, { status: 200 }));
     await expect(
       revokeDataProviderToken(
@@ -753,12 +754,20 @@ describe("Zoho CRM connection details and disconnect", () => {
     ).resolves.toBe(true);
     expect(calls).toHaveLength(1);
     expect(calls[0]?.method).toBe("POST");
+    // The token goes in the body, never the URL
     expect(calls[0]?.url).toBe(
-      "https://accounts.zoho.in/oauth/v2/token/revoke?token=1000.z-refresh"
+      "https://accounts.zoho.in/oauth/v2/revoke/token"
     );
-    // The documented request carries the token only: no client credentials
-    expect(calls[0]?.headers.authorization).toBeUndefined();
-    expect(calls[0]?.body).toBeUndefined();
+    expect(calls[0]?.headers.authorization).toBe(
+      `Basic ${Buffer.from("zoho-id:zoho-secret").toString("base64")}`
+    );
+    expect(calls[0]?.headers["content-type"]).toBe(
+      "application/x-www-form-urlencoded"
+    );
+    expect(Object.fromEntries(new URLSearchParams(calls[0]?.body))).toEqual({
+      token: "1000.z-refresh",
+      token_type: "refresh_token",
+    });
   });
 
   it("revokes on accounts.zoho.com when the connection named no data centre", async () => {
@@ -770,35 +779,59 @@ describe("Zoho CRM connection details and disconnect", () => {
       { apiDomain: "https://www.zohoapis.com" }
     );
     expect(calls[0]?.url).toBe(
-      "https://accounts.zoho.com/oauth/v2/token/revoke?token=r"
+      "https://accounts.zoho.com/oauth/v2/revoke/token"
     );
   });
 
-  it("never sends the token to an accounts server off Zoho's list", async () => {
+  // What accounts.zoho.in answered a made-up token on 29 Nov 2026
+  it("fails loudly when Zoho refuses the revoke", async () => {
+    mockFetch(
+      Response.json(
+        {
+          error_description:
+            "The request is invalid. Ensure client credentials are correct and the token is active.",
+          error: "invalid_request",
+        },
+        { status: 400 }
+      )
+    );
+    const error = await rejection(
+      revokeDataProviderToken(
+        "zoho-crm",
+        { accessToken: "a", refreshToken: "r" },
+        client,
+        { oauthTokenOrigin: "https://accounts.zoho.in" }
+      )
+    );
+    expect(error).toBeInstanceOf(IntegrationApiError);
+    expect((error as IntegrationApiError).status).toBe(400);
+  });
+
+  it("never sends the token or the app's credentials to an accounts server off Zoho's list", async () => {
     const { calls } = mockFetch();
     const error = await rejection(
       revokeZohoToken({
         token: "z-refresh",
         accountsOrigin: "https://evil.example",
+        ...client,
       })
     );
     expect(error).toBeInstanceOf(IntegrationApiError);
     expect(calls).toEqual([]);
   });
 
-  it("has nothing to revoke without a refresh token, and needs no app credentials", async () => {
+  it("revokes nothing without a refresh token or the app's credentials", async () => {
     const { calls } = mockFetch(new Response(null, { status: 200 }));
     expect(
       await revokeDataProviderToken("zoho-crm", { accessToken: "a" }, client)
     ).toBe(false);
-    expect(calls).toEqual([]);
     expect(
       await revokeDataProviderToken("zoho-crm", {
         accessToken: "a",
         refreshToken: "r",
       })
-    ).toBe(true);
-    expect(calls).toHaveLength(1);
+    ).toBe(false);
+    expect(calls).toEqual([]);
   });
 });
 

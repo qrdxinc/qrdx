@@ -60,7 +60,9 @@ const SLOTS = [
  * The QRdx mark with its inner squares morphing through square, triangle,
  * circle and hexagon every 2 s while the corners turn a quarter. Pure CSS
  * (qrdx-logo-animation.module.css): no script, no re-renders, and a still
- * mark with reduced motion.
+ * mark with reduced motion. `size` is the mark's own width: the box is the
+ * 256-unit mark with no margin, so the caller's gap is the only space
+ * beside it.
  */
 export const QrdxLogoAnimation: React.FC<QrdxLogoAnimationProps> = ({
   season = "default",
@@ -69,7 +71,7 @@ export const QrdxLogoAnimation: React.FC<QrdxLogoAnimationProps> = ({
   className = "",
 }) => {
   return (
-    <div className={cn("relative mr-2", className)}>
+    <div className={cn("relative", className)}>
       {season === "christmas" && (
         <div className="relative z-1">
           <SantaHatMark
@@ -89,7 +91,7 @@ export const QrdxLogoAnimation: React.FC<QrdxLogoAnimationProps> = ({
         className={styles.logo}
         width={size}
         height={size}
-        viewBox="0 0 300 300"
+        viewBox="0 0 256 256"
         fill="none"
         style={{ overflow: "visible" }}
       >

@@ -187,23 +187,49 @@ export function cable(points: [number, number, number?][], r = 18) {
 export function modulesPath(
   code: readonly string[],
   skipFinders = false,
-  { from = 0, to = code.length, dot = false } = {},
+  {
+    from = 0,
+    to = code.length,
+    dot = false,
+    shape = dot ? "dot" : "square",
+    hole = 0,
+  }: {
+    from?: number;
+    to?: number;
+    dot?: boolean;
+    /** How each dark module is drawn. */
+    shape?: ModuleShape;
+    /** Side of a centred square left empty (for a logo), in modules. */
+    hole?: number;
+  } = {},
 ) {
   const n = code.length;
   const finder = (x: number, y: number) =>
     (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+  const h0 = (n - hole) / 2;
+  const inHole = (x: number, y: number) =>
+    hole > 0 && x >= h0 && x < h0 + hole && y >= h0 && y < h0 + hole;
   let d = "";
   code.forEach((row, y) => {
     if (y < from || y >= to) return;
     for (let x = 0; x < row.length; x++) {
-      if (row[x] !== "1" || (skipFinders && finder(x, y))) continue;
-      d += dot
-        ? `M${x + 0.08} ${y + 0.5}a.42 .42 0 1 0 .84 0a.42 .42 0 1 0-.84 0z`
-        : `M${x} ${y}h1v1h-1z`;
+      if (row[x] !== "1" || (skipFinders && finder(x, y)) || inHole(x, y))
+        continue;
+      d += MODULE[shape](x, y);
     }
   });
   return d;
 }
+
+export type ModuleShape = "square" | "dot" | "round" | "diamond";
+const MODULE: Record<ModuleShape, (x: number, y: number) => string> = {
+  square: (x, y) => `M${x} ${y}h1v1h-1z`,
+  dot: (x, y) =>
+    `M${x + 0.08} ${y + 0.5}a.42 .42 0 1 0 .84 0a.42 .42 0 1 0-.84 0z`,
+  round: (x, y) =>
+    `M${x + 0.36} ${y + 0.06}h.28a.3 .3 0 0 1 .3 .3v.28a.3 .3 0 0 1-.3 .3h-.28a.3 .3 0 0 1-.3-.3v-.28a.3 .3 0 0 1 .3-.3z`,
+  diamond: (x, y) => `M${x + 0.5} ${y}l.5 .5-.5 .5-.5-.5z`,
+};
 
 /** A rounded rectangle path (SVG units), clockwise. */
 export function roundRect(

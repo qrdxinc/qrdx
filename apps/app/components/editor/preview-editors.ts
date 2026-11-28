@@ -1,6 +1,6 @@
 // Which inline editors the playground preview mounts over the code: the
 // part toolbars (part-inline/) and frame text editing (frame-inline/).
-// Neither is on the blurred sample shown before there's content: no
+// Neither is on the sample shown before there's content: no
 // buttons, outlines, Tab stops or editors. Unmounting an editor keeps an
 // edit that was open as one undo step and closes it, so clearing the
 // content mid-edit loses nothing. Pure.
