@@ -22,6 +22,7 @@ import {
 import { workspaceHref } from "@/lib/workspace-paths";
 import {
   type AppNavItem,
+  accountSettingsNav,
   isSettingsPath,
   settingsHome,
   settingsNav,
@@ -75,7 +76,7 @@ export function navAreas(
   { canWrite = true }: { canWrite?: boolean } = {},
 ): Record<NavAreaId, NavArea> {
   if (!slug) {
-    const account = settingsNav("").filter((group) => group.id === "account");
+    const account = accountSettingsNav();
     const empty = (id: NavAreaId, title: string): NavArea => ({
       id,
       title,

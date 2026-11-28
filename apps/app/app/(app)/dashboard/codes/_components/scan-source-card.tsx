@@ -13,17 +13,20 @@ import { SCAN_SOURCE_LABELS } from "@/lib/nfc/links";
 import type { ScanSourceCounts } from "@/lib/scans";
 import { formatNumber } from "./format";
 
+// QR in the primary colour, NFC in a quiet grey: with no NFC taps yet the
+// bar is all primary, which reads as "all QR", not as something unloaded.
 const SEGMENTS = [
-  { key: "qr", swatch: "bg-foreground" },
-  { key: "nfc", swatch: "bg-foreground/35" },
+  { key: "qr", swatch: "bg-primary" },
+  { key: "nfc", swatch: "bg-foreground/25" },
 ] as const;
 
 const percent = (part: number, total: number) =>
   total > 0 ? Math.round((part / total) * 100) : 0;
 
 /**
- * QR scans next to NFC taps for a range: one split bar and the two counts
- * (lib/nfc/links.ts). `action` sits in the header (a link to set up NFC).
+ * QR scans next to NFC taps for a range: one slim split bar (6px, rounded)
+ * and the two counts (lib/nfc/links.ts). A side at 0% leaves the bar full
+ * in the other's colour. `action` sits in the header (a link to set up NFC).
  */
 export function ScanSourceCard({
   sources,
@@ -53,14 +56,15 @@ export function ScanSourceCard({
             qr: formatNumber(sources.qr),
             nfc: formatNumber(sources.nfc),
           })}
-          className="bg-muted flex h-2 gap-0.5 overflow-hidden rounded-full"
+          className="bg-muted flex h-1.5 gap-0.5 overflow-hidden rounded-full"
           role="img"
         >
           {total > 0 &&
             SEGMENTS.map(({ key, swatch }) =>
               sources[key] > 0 ? (
                 <span
-                  className={cn("h-full", swatch)}
+                  className={cn("h-full rounded-full", swatch)}
+                  data-source={key}
                   key={key}
                   style={{ width: `${(sources[key] / total) * 100}%` }}
                 />
