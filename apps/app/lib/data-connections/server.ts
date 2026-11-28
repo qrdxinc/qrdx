@@ -533,6 +533,16 @@ export async function cleanupDataConnection(
       client,
       connection.metadata,
     );
+    // Every disconnect that reached the provider says what came of it, so
+    // one that revoked nothing (no refresh token, no revoke API) shows up.
+    console.info(
+      JSON.stringify({
+        event: "integrations.disconnect_revoke",
+        provider,
+        revoked,
+        hadRefreshToken: Boolean(connection.refreshToken),
+      }),
+    );
   } catch (error) {
     console.error(
       JSON.stringify({
