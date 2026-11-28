@@ -40,10 +40,11 @@ const QRCode = lazy(() =>
 );
 
 /**
- * What the preview encodes until there's content: our own site. It is shown
- * blurred past scanning, faded and labelled, and it never reaches a download
- * (Download, Copy SVG and the dialog read the store's value, which stays
- * empty).
+ * What the preview encodes until there's content: our own site, so a scan
+ * of the sample lands somewhere harmless. It is drawn sharp, exactly as a
+ * real code, with a "Sample" label under it, and it never reaches a
+ * download (Download, Copy SVG and the dialog read the store's value, which
+ * stays empty).
  */
 export const SAMPLE_PREVIEW_VALUE = CANONICAL_ORIGIN;
 
@@ -120,15 +121,12 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
                 {/* Fit the whole code (and frame) in the panel: on phones the
                     editor sheet leaves a short area, and a fixed 512px code
                     was cropped at the bottom. The SVG scales by its viewBox.
-                    The sample is blurred so nobody takes it for a real code.
-                    The blur scales with the code (cqmin): about 16px on a
-                    desktop, where zbar stops reading at 12 to 14px. */}
+                    The sample is drawn sharp, like a real code: the first
+                    thing a visitor sees is the product, and the label under
+                    it says it is a sample. */}
                 <div
                   aria-hidden={hasContent ? undefined : true}
-                  className={cn(
-                    "flex items-center justify-center transition-[opacity,filter] [&>img]:size-full [&>svg]:size-full",
-                    !hasContent && "opacity-40 blur-[2.5cqmin]",
-                  )}
+                  className="flex items-center justify-center [&>img]:size-full [&>svg]:size-full"
                   data-preview-code=""
                   style={{
                     width: "min(100cqw, 100cqh)",
@@ -170,8 +168,8 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
         )}
         {/* The eyes, dots, logo, background and frame are edited where
             they're drawn (part-inline/), under the frame text's buttons,
-            and frame text too (frame-inline/). Neither on the blurred
-            sample: unmounting keeps an open edit and closes it. */}
+            and frame text too (frame-inline/). Neither on the sample:
+            unmounting keeps an open edit and closes it. */}
         {editors.parts && (
           <PartOverlay
             disabled={shownArt.visible}
