@@ -73,7 +73,7 @@ function EditorShell() {
         <div className="flex h-[32svh] min-h-52 items-center justify-center px-12 py-14 md:h-auto md:flex-1 md:py-16">
           <img
             alt=""
-            className="aspect-square h-full max-w-full object-contain opacity-40"
+            className="aspect-square h-full max-w-full object-contain"
             decoding="async"
             fetchPriority="high"
             height={512}
