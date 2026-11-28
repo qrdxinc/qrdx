@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@repo/design-system/components/ui/button";
+import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import { type ColorConfig, getSolidColor } from "qrdx/types";
 import { soundEvent } from "@/lib/sound/emit";
@@ -139,7 +140,10 @@ export function ColorPresets({ style, onApply }: ColorPresetsProps) {
           return (
             <Button
               aria-pressed={selected}
-              className="h-7 gap-1.5 px-2 text-xs has-[>span]:px-2"
+              className={cn(
+                "hover:bg-foreground/5 h-7 gap-1.5 px-2 text-xs has-[>span]:px-2",
+                selected && "bg-foreground/5 ring-[1.5px] ring-foreground/80",
+              )}
               key={palette.id}
               onClick={() => {
                 onApply({
@@ -153,7 +157,7 @@ export function ColorPresets({ style, onApply }: ColorPresetsProps) {
               size="sm"
               title={palette.inverted ? t("lightCodeOnDarkMay") : undefined}
               type="button"
-              variant={selected ? "secondary" : "outline"}
+              variant="ghost"
             >
               <PaletteSwatch palette={palette} />
               {palette.name}

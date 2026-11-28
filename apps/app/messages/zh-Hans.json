@@ -3606,7 +3606,9 @@
         "pluginsHint": {
           "noneListed": "尚未上架其应用商店：请从源码安装。",
           "someListed": "部分目前需从源码安装。"
-        }
+        },
+        "switchToDark": "切换到深色模式",
+        "switchToLight": "切换到浅色模式"
       },
       "publishButton": {
         "published": "已发布",
@@ -5544,7 +5546,15 @@
       "generate": "生成",
       "content": "内容",
       "design": "设计",
-      "art": "艺术"
+      "art": "艺术",
+      "style": "样式",
+      "downloadYourCode": "下载你的二维码",
+      "steps": {
+        "content": "第 1 步 · 二维码打开的内容",
+        "customisations": "第 2 步 · 外观设计",
+        "art": "第 2 步 · 二维码中的图片",
+        "ai": "第 2 步 · 描述外观，由 AI 设计"
+      }
     },
     "qrPreviewPanel": {
       "sample": "示例",

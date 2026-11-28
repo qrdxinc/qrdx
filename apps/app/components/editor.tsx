@@ -49,7 +49,7 @@ export interface EditorProps {
 const SAMPLE_QR_SRC = "/images/editor/sample-qr.svg";
 
 /**
- * Static placeholder in the editor's layout (toolbar, preview, controls),
+ * Static placeholder in the editor's layout (top bar, preview, controls),
  * shown when the browser has to draw the editor before it's ready: a
  * client-side navigation to the playground, which has no server snapshot.
  */
@@ -58,19 +58,19 @@ function EditorShell() {
   return (
     <div
       aria-busy="true"
-      className="relative isolate flex flex-1 flex-col overflow-hidden md:flex-row"
+      className="relative isolate flex flex-1 flex-col overflow-hidden"
     >
-      <div className="order-2 flex min-h-0 flex-1 flex-col gap-3 border-t p-4 md:order-1 md:w-[30%] md:min-w-[22rem] md:flex-none md:border-t-0 md:border-r">
-        <div className="bg-muted/60 h-10 animate-pulse rounded-full" />
-        <div className="bg-muted/40 h-16 animate-pulse rounded-xl" />
-        <div className="bg-muted/40 h-9 animate-pulse rounded-md" />
-        <div className="bg-muted/30 hidden h-40 animate-pulse rounded-xl md:block" />
-      </div>
-      <div className="order-1 flex shrink-0 flex-col md:order-2 md:min-w-0 md:flex-1">
-        <div className="h-14 shrink-0 border-b" />
+      <div className="h-14 shrink-0 border-b" />
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <div className="order-2 flex min-h-0 flex-1 flex-col gap-3 border-t p-4 md:order-1 md:w-[30%] md:min-w-[22rem] md:flex-none md:border-t-0 md:border-r">
+          <div className="bg-muted/60 h-10 animate-pulse rounded-md" />
+          <div className="bg-muted/40 h-12 animate-pulse rounded-xl" />
+          <div className="bg-muted/40 h-9 animate-pulse rounded-md" />
+          <div className="bg-muted/30 hidden h-40 animate-pulse rounded-xl md:block" />
+        </div>
         {/* The preview's padding (p-4 plus px-8 py-10 md:py-12), so the
             sample sits where the live preview draws it. */}
-        <div className="flex h-[32svh] min-h-52 items-center justify-center px-12 py-14 md:h-auto md:flex-1 md:py-16">
+        <div className="order-1 flex h-[34svh] min-h-52 shrink-0 items-center justify-center px-12 py-14 md:order-2 md:h-auto md:min-w-0 md:flex-1 md:py-16">
           <img
             alt=""
             className="aspect-square h-full max-w-full object-contain"
@@ -188,12 +188,13 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   if (!(isMounted && settled)) {
     editor = snapshot;
   } else if (isMobile) {
-    // Preview stays visible on top; the controls sit in a sheet below it.
+    // The top bar, then the preview, which stays in view; the controls sit
+    // in a sheet below it, and Share and Download in the bottom bar.
     editor = (
       <DialogActionsProvider>
         <div className="relative isolate flex flex-1 flex-col overflow-hidden">
           <ActionBar layout="mobile" />
-          <div className="relative flex h-[32svh] min-h-52 shrink-0 flex-col overflow-hidden">
+          <div className="relative flex h-[34svh] min-h-52 shrink-0 flex-col overflow-hidden">
             <QRPreviewPanel style={styles} />
             <AIWorkingGlow />
             <TrackQrGenerated />
@@ -211,11 +212,13 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
       </DialogActionsProvider>
     );
   } else {
-    // Desktop layout
+    // Desktop: the top bar across the width, then the controls beside the
+    // preview, which gets the rest of the height.
     editor = (
       <DialogActionsProvider>
-        <div className="relative isolate flex flex-1 overflow-hidden">
-          <div className="size-full">
+        <div className="relative isolate flex flex-1 flex-col overflow-hidden">
+          <ActionBar />
+          <div className="relative isolate flex min-h-0 flex-1 overflow-hidden">
             <ResizablePanelGroup direction="horizontal" className="isolate">
               <ResizablePanel
                 defaultSize={30}
@@ -233,20 +236,17 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
               <ResizableHandle />
               <ResizablePanel defaultSize={70}>
                 {/* Room for the docked community sheet (25rem), so the
-                  preview and toolbar stay in view beside it. */}
+                  preview stays in view beside it. */}
                 <div
                   className={cn(
                     "flex h-full flex-col",
                     communityOpen && "pr-[25rem]",
                   )}
                 >
-                  <div className="flex min-h-0 flex-1 flex-col">
-                    <ActionBar />
-                    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-                      <QRPreviewPanel style={styles} />
-                      <AIWorkingGlow />
-                      <TrackQrGenerated />
-                    </div>
+                  <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+                    <QRPreviewPanel style={styles} />
+                    <AIWorkingGlow />
+                    <TrackQrGenerated />
                   </div>
                 </div>
               </ResizablePanel>

@@ -1332,8 +1332,9 @@ async function testSidePanels(page: Page) {
   }
 }
 
-/** Opens the preset picker: the dialog trigger next to "Previous theme". */
+/** Opens the preset picker (the Design tab's Style row): the dialog trigger next to "Previous theme". */
 async function openPresetPicker(page: Page) {
+  await openTab(page, "design");
   const ok = await page.evaluate(`() => {
     let box = __e2e.byRole("button", "previous theme", { exact: true });
     for (let i = 0; i < 4 && box; i++) {

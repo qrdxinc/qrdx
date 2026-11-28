@@ -3606,7 +3606,9 @@
         "pluginsHint": {
           "noneListed": "Noch nicht in den Stores: Installation aus dem Quellcode.",
           "someListed": "Manche installierst du vorerst aus dem Quellcode."
-        }
+        },
+        "switchToDark": "Zum dunklen Modus wechseln",
+        "switchToLight": "Zum hellen Modus wechseln"
       },
       "publishButton": {
         "published": "Veröffentlicht",
@@ -5544,7 +5546,15 @@
       "generate": "Erstellen",
       "content": "Inhalt",
       "design": "Design",
-      "art": "Art"
+      "art": "Art",
+      "style": "Stil",
+      "downloadYourCode": "Code herunterladen",
+      "steps": {
+        "content": "Schritt 1 · Was der Code öffnet",
+        "customisations": "Schritt 2 · So sieht er aus",
+        "art": "Schritt 2 · Ein Bild im Code",
+        "ai": "Schritt 2 · Beschreibe einen Look, die KI gestaltet ihn"
+      }
     },
     "qrPreviewPanel": {
       "sample": "Beispiel",

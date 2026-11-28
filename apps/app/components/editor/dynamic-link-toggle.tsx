@@ -337,8 +337,10 @@ export function DynamicLimitCard({
   );
 }
 
+// A choice on the panel's surface: nothing at rest, a soft fill on hover,
+// and the picked one a soft fill with a ring.
 const choiceItemClass =
-  "h-auto flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left whitespace-normal data-[state=on]:border-foreground/40 data-[state=on]:bg-accent/60";
+  "hover:bg-foreground/5 hover:text-foreground data-[state=on]:bg-foreground/5 data-[state=on]:text-foreground data-[state=on]:ring-2 data-[state=on]:ring-foreground/80 h-auto flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left whitespace-normal";
 
 /**
  * Static or Dynamic, under a valid website address. Static encodes the
@@ -603,7 +605,6 @@ export function DynamicLinkToggle() {
           spacing={2}
           type="single"
           value={linked ? "dynamic" : "static"}
-          variant="outline"
         >
           <ToggleGroupItem
             className={choiceItemClass}

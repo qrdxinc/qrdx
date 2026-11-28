@@ -111,8 +111,10 @@ export function brandLogoName(logo: string | undefined): string | null {
   return logoMarkerOf(logo)?.includes(":") ? logoTitleOf(logo) : null;
 }
 
+// On the section's surface: no edge at rest, a soft fill on hover, and the
+// white well itself takes the ring when chosen.
 const tileClass =
-  "group bg-card relative grid aspect-square min-w-0 place-items-center rounded-lg border p-1 transition-[background-color,border-color,transform] outline-none active:scale-[0.97] hover:border-foreground/20 hover:bg-accent/40 focus-visible:border-foreground/30 focus-visible:ring-ring/40 focus-visible:ring-[3px]";
+  "group relative grid aspect-square min-w-0 place-items-center rounded-xl p-1 transition-[background-color,transform] outline-none active:scale-[0.97] hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]";
 
 interface LogoPresetsProps {
   /** Current logo (data URL or URL) */
@@ -144,11 +146,7 @@ export function LogoPresets({
           <button
             aria-label={t("nameIcon", { name })}
             aria-pressed={selected}
-            className={cn(
-              tileClass,
-              selected &&
-                "border-foreground/40 bg-accent/60 hover:border-foreground/40",
-            )}
+            className={cn(tileClass, selected && "bg-foreground/5")}
             key={id}
             onClick={(event) => {
               if (brand) {
@@ -163,7 +161,12 @@ export function LogoPresets({
             title={name}
             type="button"
           >
-            <span className="grid size-full place-items-center rounded-[9px] bg-white ring-1 ring-black/5">
+            <span
+              className={cn(
+                "grid size-full place-items-center rounded-[9px] bg-white ring-1 ring-black/5",
+                selected && "ring-2 ring-foreground",
+              )}
+            >
               {brand ? (
                 // The same share of the tile as in the QR logo (52 of 96)
                 <BrandLogo className="size-[54%]" slug={brand} />
@@ -185,7 +188,7 @@ export function LogoPresets({
       })}
       <button
         aria-label={t("uploadYourLogo")}
-        className={cn(tileClass, "border-dashed")}
+        className={cn(tileClass, "border border-dashed")}
         onClick={onUpload}
         title={t("yourLogo")}
         type="button"
