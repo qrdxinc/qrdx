@@ -8759,7 +8759,7 @@
             "countedForName": "Contabilizado para {name}.",
             "proPreview": {
               "title": "Prueba de Pro",
-              "endsOn": "Prueba de Pro, termina el {date}.",
+              "endsOn": "Termina el {date}.",
               "whenItEnds": "Nada deja de funcionar cuando termina: tus códigos siguen redirigiendo y lo nuevo vuelve a contar para los límites de Gratis. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí."
             }

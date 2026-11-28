@@ -8759,7 +8759,7 @@
             "countedForName": "{name} 的统计数据。",
             "proPreview": {
               "title": "Pro 试用",
-              "endsOn": "Pro 试用，将于 {date} 结束。",
+              "endsOn": "结束于 {date}。",
               "whenItEnds": "试用结束后，所有功能都不会失效：您的二维码仍会继续跳转，新建内容将重新计入免费版的限额。试用期间，AI 绘图和 AI 对话仍按免费版的额度计算。",
               "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。"
             }
