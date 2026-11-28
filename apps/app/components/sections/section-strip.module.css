@@ -1,0 +1,33 @@
+/*
+ * The numbered strip that opens a section (section-strip.tsx). The number is
+ * a CSS counter, so sections number themselves in page order; the marketing
+ * shell resets it (counter-reset: qsec).
+ */
+
+.strip {
+  counter-increment: qsec;
+}
+
+.index::before {
+  content: counter(qsec, decimal-leading-zero);
+}
+
+/* A finder eye where the strip's rule crosses each of the page's rails. */
+.eye {
+  position: absolute;
+  bottom: -5px;
+  z-index: 20;
+  width: 9px;
+  height: 9px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 28%, transparent);
+  border-radius: 2px;
+  background: var(--background);
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 0.5px;
+  background: var(--primary);
+}

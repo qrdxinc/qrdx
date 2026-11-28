@@ -224,12 +224,12 @@ describe("translated chrome and home sections, rendered in Hindi", () => {
   // the crawl of /hi: sample codes open /playground?type=…&sample=1, the
   // wall's generator pages, the use-case cards' tools). The marketing pages
   // are English only, so their links stay unprefixed; the logo goes to the
-  // English home page's /home address.
+  // English home page.
   it.each([
     [
       "navbar",
       () => import("@/components/sections/navbar").then((m) => <m.Navbar />),
-      ["/hi/playground", "/home", "/pricing"],
+      ["/hi/playground", "/", "/pricing"],
     ],
     [
       "footer",
@@ -241,7 +241,7 @@ describe("translated chrome and home sections, rendered in Hindi", () => {
         "/hi/playground",
         "/hi/ai/art",
         "/hi/mcp",
-        "/home",
+        "/",
         "/pricing",
         "/qr-codes-for/restaurants",
       ],
@@ -437,7 +437,7 @@ describe("links to the site's pages", () => {
     }
   });
 
-  it("hold for the logo, which links to the home page's /home", async () => {
+  it("hold for the logo, which links to the home page", async () => {
     const { Navbar } = await import("@/components/sections/navbar");
     const { FooterSection } = await import(
       "@/components/sections/footer-section"
@@ -448,7 +448,7 @@ describe("links to the site's pages", () => {
     ] as const) {
       const logos = [...renderHindi(node).matchAll(/<a\b[^>]*>/g)]
         .map((match) => match[0])
-        .filter((tag) => /\bhref="\/home"/.test(tag));
+        .filter((tag) => /\bhref="\/"/.test(tag));
       expect(logos.length, name).toBeGreaterThan(0);
       for (const tag of logos) {
         expect(tag, `${name}: ${tag}`).not.toContain("data-next-link");
