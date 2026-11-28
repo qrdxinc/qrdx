@@ -3593,7 +3593,9 @@
         "pluginsHint": {
           "noneListed": "Ainda não estão nas lojas deles: instale a partir do código-fonte.",
           "someListed": "Alguns, por enquanto, só a partir do código-fonte."
-        }
+        },
+        "switchToDark": "Mudar para modo escuro",
+        "switchToLight": "Mudar para modo claro"
       },
       "publishButton": {
         "published": "Publicado",
@@ -5531,7 +5533,15 @@
       "generate": "Gerar",
       "content": "Conteúdo",
       "design": "Design",
-      "art": "Arte"
+      "art": "Arte",
+      "style": "Estilo",
+      "downloadYourCode": "Baixe seu código",
+      "steps": {
+        "content": "Passo 1 · O que o código abre",
+        "customisations": "Passo 2 · Como ele fica",
+        "art": "Passo 2 · Uma imagem no código",
+        "ai": "Passo 2 · Descreva um visual e a IA cria"
+      }
     },
     "qrPreviewPanel": {
       "sample": "Exemplo",

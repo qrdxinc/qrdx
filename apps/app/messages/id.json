@@ -3593,7 +3593,9 @@
         "pluginsHint": {
           "noneListed": "Belum ada di toko mereka: pasang dari sumber.",
           "someListed": "Sebagian dipasang dari sumber untuk saat ini."
-        }
+        },
+        "switchToDark": "Beralih ke mode gelap",
+        "switchToLight": "Beralih ke mode terang"
       },
       "publishButton": {
         "published": "Dipublikasikan",
@@ -5531,7 +5533,15 @@
       "generate": "Buat",
       "content": "Konten",
       "design": "Desain",
-      "art": "Seni"
+      "art": "Seni",
+      "style": "Gaya",
+      "downloadYourCode": "Unduh kode Anda",
+      "steps": {
+        "content": "Langkah 1 · Apa yang dibuka kode",
+        "customisations": "Langkah 2 · Tampilannya",
+        "art": "Langkah 2 · Gambar di dalam kode",
+        "ai": "Langkah 2 · Deskripsikan tampilan, AI yang mendesainnya"
+      }
     },
     "qrPreviewPanel": {
       "sample": "Contoh",

@@ -7,12 +7,15 @@ import { TooltipWrapper } from "@/components/tooltip-wrapper";
 
 interface SaveButtonProps extends React.ComponentProps<typeof Button> {
   isSaving: boolean;
+  /** Show the label next to the icon (the top bar on wide screens). */
+  labelled?: boolean;
 }
 
 export function SaveButton({
   isSaving,
   disabled,
   className,
+  labelled = false,
   ...props
 }: SaveButtonProps) {
   const t = useTranslations("editor.actionBar.saveButton");
@@ -30,7 +33,9 @@ export function SaveButton({
         ) : (
           <Heart className="size-4" />
         )}
-        <span className="hidden text-sm md:block sr-only">{t("save")}</span>
+        <span className={cn("text-sm", !labelled && "sr-only")}>
+          {t("save")}
+        </span>
       </Button>
     </TooltipWrapper>
   );

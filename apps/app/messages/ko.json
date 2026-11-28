@@ -3593,7 +3593,9 @@
         "pluginsHint": {
           "noneListed": "아직 각 스토어에 없어요. 소스에서 설치하세요.",
           "someListed": "일부는 지금은 소스에서 설치해요."
-        }
+        },
+        "switchToDark": "다크 모드로 전환",
+        "switchToLight": "라이트 모드로 전환"
       },
       "publishButton": {
         "published": "게시됨",
@@ -5531,7 +5533,15 @@
       "generate": "생성",
       "content": "콘텐츠",
       "design": "디자인",
-      "art": "아트"
+      "art": "아트",
+      "style": "스타일",
+      "downloadYourCode": "코드 다운로드하기",
+      "steps": {
+        "content": "1단계 · 코드가 여는 내용",
+        "customisations": "2단계 · 코드의 모양",
+        "art": "2단계 · 코드 속 이미지",
+        "ai": "2단계 · 원하는 모양을 설명하면 AI가 디자인해요"
+      }
     },
     "qrPreviewPanel": {
       "sample": "샘플",

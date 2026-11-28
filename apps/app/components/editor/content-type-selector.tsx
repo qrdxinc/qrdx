@@ -10,7 +10,11 @@ import { useContentText } from "@/components/i18n/content-text";
 import { useQREditorStore } from "@/store/editor-store";
 import { CONTENT_TYPES_METADATA } from "@/types/qr-content";
 
-/** Compact "current QR type" row at the top of the Content tab; opens the type picker. */
+/**
+ * The current QR type at the top of the Content tab, as one row on the
+ * panel (no box of its own): its mark, its name and what it does, and
+ * "Change", which opens the type picker. The whole row is the button.
+ */
 export function ContentTypeSelector({ className }: { className?: string }) {
   const t = useTranslations("editor.contentTypeSelector");
   const tc = useContentText();
@@ -26,8 +30,8 @@ export function ContentTypeSelector({ className }: { className?: string }) {
       <button
         aria-haspopup="dialog"
         className={cn(
-          "group bg-card flex w-full items-center gap-3 rounded-xl border p-2.5 pr-3 text-left transition-colors outline-none",
-          "hover:border-foreground/15 hover:bg-accent/40 focus-visible:border-foreground/25 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
+          "group -mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors outline-none",
+          "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
           className,
         )}
         onClick={() => setModalOpen(true)}
@@ -48,7 +52,7 @@ export function ContentTypeSelector({ className }: { className?: string }) {
             )}
           </span>
         </span>
-        <span className="text-muted-foreground group-hover:text-foreground flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors">
+        <span className="text-muted-foreground group-hover:text-foreground flex shrink-0 items-center gap-1.5 text-xs font-medium transition-colors">
           <ArrowSwapHorizontal className="size-3.5" />
           {t("change")}
         </span>

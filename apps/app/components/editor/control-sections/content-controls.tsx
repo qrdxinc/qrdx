@@ -4,7 +4,7 @@ import { track } from "@repo/analytics";
 import { CANONICAL_ORIGIN } from "@repo/config";
 import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
-import { ArrowRight, Element3 } from "iconsax-reactjs";
+import { Element3 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrdx";
 import type * as React from "react";
@@ -82,6 +82,7 @@ import {
 } from "@/components/editor/content-forms";
 import { ExampleForm } from "@/components/editor/content-forms/example-form";
 import { ContentTypeSelector } from "@/components/editor/content-type-selector";
+import { NextStep } from "@/components/editor/next-step";
 import { ThemeGallery } from "@/components/editor/theme-gallery";
 import { seasonalPresetsFirst } from "@/components/seasonal/preset-order";
 import { soundEvent } from "@/lib/sound/emit";
@@ -216,10 +217,12 @@ function QuickStyles() {
             <button
               aria-label={t("applyTheLabelStyle", { label })}
               aria-pressed={selected}
+              // On the panel's surface: the code's own preview takes the
+              // ring when chosen, the tile only a soft fill.
               className={cn(
-                "group bg-card flex min-w-0 flex-col items-center gap-1.5 rounded-lg border p-1.5 pb-2 transition-[background-color,border-color,transform] outline-none active:scale-[0.97]",
-                "hover:border-foreground/20 hover:bg-accent/40 focus-visible:border-foreground/30 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
-                selected && "border-foreground/40 bg-accent/60",
+                "group flex min-w-0 flex-col items-center gap-1.5 rounded-xl p-1.5 pb-2 transition-[background-color,transform] outline-none active:scale-[0.97]",
+                "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
+                selected && "bg-foreground/5",
               )}
               key={id}
               onClick={() => {
@@ -229,7 +232,12 @@ function QuickStyles() {
               }}
               type="button"
             >
-              <span className="grid aspect-square w-full place-items-center overflow-hidden rounded-[10px] p-1.5 ring-1 ring-black/5">
+              <span
+                className={cn(
+                  "grid aspect-square w-full place-items-center overflow-hidden rounded-[10px] p-1.5 ring-1 ring-black/5 transition-shadow dark:ring-white/10",
+                  selected && "ring-2 ring-foreground dark:ring-foreground",
+                )}
+              >
                 <QRCodeSVG
                   bgColor={style.bgColor}
                   bodyPattern={style.bodyPattern}
@@ -271,21 +279,24 @@ export function ContentControls({ onNext }: { onNext?: () => void }) {
   const Form = FORMS[contentType];
 
   return (
-    <div className="space-y-6 p-4">
-      <div className="space-y-5">
-        <ContentTypeSelector />
-        <ExampleForm Form={Form} key={contentType} type={contentType} />
-      </div>
+    <div>
+      <div className="space-y-6 p-4">
+        <div className="space-y-5">
+          <ContentTypeSelector />
+          <ExampleForm Form={Form} key={contentType} type={contentType} />
+        </div>
 
-      <div className="space-y-4 border-t pt-5">
-        <QuickStyles />
-        {onNext && (
-          <Button className="w-full" onClick={onNext} variant="outline">
-            {t("fineTuneColorsDotsAnd")}
-            <ArrowRight />
-          </Button>
-        )}
+        <div className="border-t pt-5">
+          <QuickStyles />
+        </div>
       </div>
+      {onNext && (
+        <NextStep
+          label={t("fineTuneColorsDotsAnd")}
+          onClick={onNext}
+          step={2}
+        />
+      )}
     </div>
   );
 }

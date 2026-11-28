@@ -3994,7 +3994,9 @@
         "pluginsHint": {
           "noneListed": "Not in their stores yet: install from source.",
           "someListed": "Some install from source for now."
-        }
+        },
+        "switchToDark": "Switch to dark mode",
+        "switchToLight": "Switch to light mode"
       },
       "publishButton": {
         "published": "Published",
@@ -5932,7 +5934,15 @@
       "generate": "Generate",
       "content": "Content",
       "design": "Design",
-      "art": "Art"
+      "art": "Art",
+      "style": "Style",
+      "downloadYourCode": "Download your code",
+      "steps": {
+        "content": "Step 1 · What the code opens",
+        "customisations": "Step 2 · How it looks",
+        "art": "Step 2 · A picture in the code",
+        "ai": "Step 2 · Describe a look and AI designs it"
+      }
     },
     "qrPreviewPanel": {
       "sample": "Sample",

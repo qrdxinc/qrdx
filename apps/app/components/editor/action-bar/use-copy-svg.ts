@@ -2,24 +2,27 @@
 
 import { track } from "@repo/analytics";
 import { toast } from "@repo/design-system";
-import { Tick as Check } from "@repo/design-system/components/icons";
-import { Button } from "@repo/design-system/components/ui/button";
-import { Copy } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { getQRData, getSVGString } from "qrdx";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { emitSound } from "@/components/editor/sound";
-import { TooltipWrapper } from "@/components/tooltip-wrapper";
 import { DEFAULT_QR_LOGO } from "@/lib/constants";
 import { styleEngineOptions } from "@/lib/qr-design/engine-options";
 import { useQREditorStore } from "@/store/editor-store";
 
-export function CopySVGButton() {
+/**
+ * Copies the design as SVG text: the More menu's "Copy SVG" (the C shortcut
+ * does the same in use-playground-shortcuts.tsx). Nothing to copy while the
+ * preview is a sample.
+ */
+export function useCopySvg() {
   const t = useTranslations("editor.actionBar.copySvgButton");
-  const { themeState, value } = useQREditorStore();
+  const canCopy = useQREditorStore((state) => state.value.trim() !== "");
   const [copied, setCopied] = useState(false);
 
-  const handleCopySVG = async () => {
+  const copy = useCallback(async () => {
+    const { themeState, value } = useQREditorStore.getState();
+    if (!value.trim()) return;
     try {
       const qrProps = {
         ...getQRData({
@@ -53,32 +56,7 @@ export function CopySVGButton() {
       console.error("Error copying SVG:", error);
       toast.error(t("failedToCopySvg"));
     }
-  };
+  }, [t]);
 
-  return (
-    <TooltipWrapper label={t("copySvg")} kbd="C" asChild>
-      <Button
-        disabled={!value.trim()}
-        onClick={handleCopySVG}
-        size="sm"
-        variant="ghost"
-      >
-        {copied ? (
-          <>
-            <Check className="size-4" />
-            <span className="hidden text-sm md:block sr-only">
-              {t("copied")}
-            </span>
-          </>
-        ) : (
-          <>
-            <Copy className="size-4" />
-            <span className="hidden text-sm md:block sr-only">
-              {t("copySvg")}
-            </span>
-          </>
-        )}
-      </Button>
-    </TooltipWrapper>
-  );
+  return { copy, copied, canCopy };
 }

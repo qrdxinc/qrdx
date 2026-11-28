@@ -25,16 +25,17 @@ const NoQueryAdapter = createAdapterProvider(() => ({
 const ignoreChange = () => undefined;
 
 /**
- * The editor as it first looks, for the page's server HTML: the real toolbar,
- * preview and controls with the default state (or a shared theme's look),
- * so crawlers and the first paint get the editor instead of a skeleton.
- * Shown through ServerSnapshot (components/server-snapshot.tsx) until the
- * live editor takes over in components/editor.tsx.
+ * The editor as it first looks, for the page's server HTML: the real top
+ * bar, preview and controls with the default state (or a shared theme's
+ * look), so crawlers and the first paint get the editor instead of a
+ * skeleton. Shown through ServerSnapshot (components/server-snapshot.tsx)
+ * until the live editor takes over in components/editor.tsx.
  *
- * One tree for both layouts: on phones the toolbar, the preview, the
+ * One tree for both layouts: on phones the top bar, the preview, the
  * controls sheet and the bottom bar stack (Editor's mobile layout); from
- * md up the controls are the left panel and the toolbar and preview the
- * right one, at the resizable panels' default 30/70 split.
+ * md up the top bar spans the width, with the controls as the left panel
+ * and the preview the right one, at the resizable panels' default 30/70
+ * split.
  */
 export function EditorSnapshot({
   styles,
@@ -47,28 +48,28 @@ export function EditorSnapshot({
   return (
     <NoQueryAdapter>
       <DialogActionsProvider>
-        <div className="relative isolate flex flex-1 flex-col overflow-hidden md:flex-row">
-          <div className="flex shrink-0 flex-col md:order-3 md:min-w-0 md:flex-[70_1_0px] md:shrink md:overflow-hidden">
-            <div className="md:hidden">
-              <ActionBar layout="mobile" />
-            </div>
-            <div className="hidden md:block">
-              <ActionBar />
-            </div>
-            <div className="relative flex h-[32svh] min-h-52 shrink-0 flex-col overflow-hidden md:h-auto md:min-h-0 md:flex-1 md:shrink">
+        <div className="relative isolate flex flex-1 flex-col overflow-hidden">
+          <div className="md:hidden">
+            <ActionBar layout="mobile" />
+          </div>
+          <div className="hidden md:block">
+            <ActionBar />
+          </div>
+          <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+            <div className="relative flex h-[34svh] min-h-52 shrink-0 flex-col overflow-hidden md:order-3 md:h-auto md:min-h-0 md:min-w-0 md:flex-[70_1_0px] md:shrink">
               <QRPreviewPanel sampleSrc={sampleSrc} still style={styles} />
             </div>
-          </div>
-          <div
-            aria-hidden
-            className="bg-border hidden w-px shrink-0 md:order-2 md:block"
-          />
-          <div className="bg-background relative z-10 -mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[calc(var(--radius)+0.25rem)] border-t shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.25)] md:z-1 md:order-1 md:mt-0 md:min-w-[max(20%,22rem)] md:flex-[30_1_0px] md:rounded-none md:border-t-0 md:shadow-none">
             <div
               aria-hidden
-              className="bg-muted-foreground/25 mx-auto mt-2 mb-1 h-1 w-10 shrink-0 rounded-full md:hidden"
+              className="bg-border hidden w-px shrink-0 md:order-2 md:block"
             />
-            <ThemeControlPanel onChange={ignoreChange} styles={styles} />
+            <div className="bg-background relative z-10 -mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[calc(var(--radius)+0.25rem)] border-t shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.25)] md:z-1 md:order-1 md:mt-0 md:min-w-[max(20%,22rem)] md:flex-[30_1_0px] md:rounded-none md:border-t-0 md:shadow-none">
+              <div
+                aria-hidden
+                className="bg-muted-foreground/25 mx-auto mt-2 mb-1 h-1 w-10 shrink-0 rounded-full md:hidden"
+              />
+              <ThemeControlPanel onChange={ignoreChange} styles={styles} />
+            </div>
           </div>
           <div className="shrink-0 md:hidden">
             <MobileActionBar />

@@ -10743,6 +10743,14 @@
     "source": "0756c2683ed2",
     "status": "machine"
   },
+  "editor.actionBar.moreMenu.switchToDark": {
+    "source": "fc43ea9804c7",
+    "status": "machine"
+  },
+  "editor.actionBar.moreMenu.switchToLight": {
+    "source": "bfa0cab91d75",
+    "status": "machine"
+  },
   "editor.actionBar.publishButton.published": {
     "source": "2ef42ec21d93",
     "status": "machine"
@@ -17017,6 +17025,30 @@
   },
   "editor.qrControlPanel.art": {
     "source": "75df3579c730",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.style": {
+    "source": "7e744141b40e",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.downloadYourCode": {
+    "source": "d19c9b292274",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.steps.content": {
+    "source": "c714470f47ae",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.steps.customisations": {
+    "source": "e0b61f0844b5",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.steps.art": {
+    "source": "9188179a5b4f",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.steps.ai": {
+    "source": "3b3784aa0514",
     "status": "machine"
   },
   "editor.qrPreviewPanel.sample": {

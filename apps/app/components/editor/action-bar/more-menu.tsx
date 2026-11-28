@@ -1,6 +1,7 @@
 "use client";
 
 import { authClient } from "@repo/auth/client";
+import { Tick } from "@repo/design-system/components/icons";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Drawer,
@@ -21,17 +22,24 @@ import {
 import { Kbd } from "@repo/design-system/components/ui/kbd";
 import { cn } from "@repo/design-system/lib/utils";
 import {
+  Code,
+  Copy,
   Element3,
   Flash,
+  Heart,
   type Icon,
   Keyboard,
+  Moon,
   More,
   People,
+  RotateLeft,
   ScanBarcode,
+  Sun1,
   TableDocument,
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useState } from "react";
+import { useTheme } from "next-themes";
+import { type ComponentType, type ReactNode, useState } from "react";
 import { PLUGINS } from "@/app/[lang]/(home)/plugins/plugin-data";
 import {
   currentBuilderRequest,
@@ -41,12 +49,15 @@ import {
   dynamicBlockedReason,
   openCodeBuilderIntent,
 } from "@/components/code-builder/playground-request";
+import { useCodeDialogStore } from "@/components/editor/action-bar/code-dialog-store";
+import { useCopySvg } from "@/components/editor/action-bar/use-copy-svg";
 import { useCommunitySheetStore } from "@/components/editor/community-sheet-store";
 import { useDynamicLinkStore } from "@/components/editor/dynamic-link-toggle";
 import { usePhotoScanDialogStore } from "@/components/editor/photo-scan-dialog-store";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { useKeyboardShortcutsModal } from "@/components/keyboard-shortcuts-trigger";
 import { TooltipWrapper } from "@/components/tooltip-wrapper";
+import { useMounted } from "@/lib/hooks/use-mounted";
 import { useUserSettings } from "@/lib/hooks/use-user-settings";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
@@ -67,7 +78,7 @@ interface MoreItem {
   id: string;
   label: string;
   hint?: string;
-  icon: Icon;
+  icon: Icon | ComponentType<{ className?: string }>;
   /** A page to go to; otherwise `run` opens something over the editor. */
   href?: string;
   run?: () => void;
@@ -81,23 +92,89 @@ interface MoreItem {
 interface MoreMenuProps {
   /** "mobile": a bottom drawer, without the keyboard shortcuts item. */
   layout?: "desktop" | "mobile";
+  /** On phones Save and Reset live here (the top bar has no room for them). */
+  onSave?: () => void;
+  isSaving?: boolean;
+  saveDisabled?: boolean;
+  onReset?: () => void;
+  resetDisabled?: boolean;
 }
 
 /**
- * The action bar's overflow: hand-offs and surfaces that don't earn a button
- * of their own. A dropdown on desktop, a bottom drawer on phones.
+ * Everything the top bar doesn't show as a button: the design's other
+ * outputs (Copy SVG, Get code), light or dark, hand-offs and the
+ * shortcuts. A dropdown on desktop, a bottom drawer on phones.
  */
-export function MoreMenu({ layout = "desktop" }: MoreMenuProps) {
+export function MoreMenu({
+  layout = "desktop",
+  onSave,
+  isSaving = false,
+  saveDisabled = false,
+  onReset,
+  resetDisabled = false,
+}: MoreMenuProps) {
   const tx = useTranslations("editor.actionBar.moreMenu");
   const t = useTranslations("editor.actionBar.moreMenu");
+  const ta = useTranslations("editor.actionBar");
   const [open, setOpen] = useState(false);
   const { setOpen: openShortcuts } = useKeyboardShortcutsModal();
   const { settings } = useUserSettings();
+  const shortcutsOn = settings?.keyboardShortcuts ?? true;
   const desktop = layout === "desktop";
   const dynamicItem = useMakeDynamicItem();
+  const copySvg = useCopySvg();
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useMounted();
+  const dark = mounted && resolvedTheme === "dark";
 
   const items: MoreItem[] = [
-    dynamicItem,
+    // On phones Save and Reset come first: they were toolbar buttons.
+    ...(desktop
+      ? []
+      : [
+          {
+            id: "save",
+            label: ta("saveButton.saveDesign"),
+            icon: Heart,
+            run: onSave,
+            disabled: saveDisabled || isSaving,
+          } satisfies MoreItem,
+          {
+            id: "reset",
+            label: ta("resetButton.resetToPresetDefaults"),
+            icon: RotateLeft,
+            run: onReset,
+            disabled: resetDisabled,
+          } satisfies MoreItem,
+        ]),
+    {
+      id: "copy-svg",
+      label: copySvg.copied
+        ? ta("copySvgButton.copied")
+        : ta("copySvgButton.copySvg"),
+      icon: copySvg.copied ? Tick : Copy,
+      kbd: "C",
+      run: () => {
+        void copySvg.copy();
+      },
+      disabled: !copySvg.canCopy,
+    },
+    {
+      id: "code",
+      label: ta("codeButton.getCode"),
+      hint: ta("qrCodeDialog.useThisDesignInYour"),
+      icon: Code,
+      kbd: "V",
+      run: () => useCodeDialogStore.getState().setOpen(true),
+    },
+    {
+      id: "theme",
+      label: dark ? t("switchToLight") : t("switchToDark"),
+      icon: dark ? Sun1 : Moon,
+      kbd: "L",
+      run: () => setTheme(dark ? "light" : "dark"),
+    },
+    { ...dynamicItem, separated: true },
     {
       id: "bulk",
       label: t("makeManyFromACsv"),
@@ -134,7 +211,7 @@ export function MoreMenu({ layout = "desktop" }: MoreMenuProps) {
             id: "shortcuts",
             label: t("keyboardShortcuts"),
             icon: Keyboard,
-            kbd: (settings?.keyboardShortcuts ?? true) ? "?" : undefined,
+            kbd: "?",
             run: () => openShortcuts(true),
           } satisfies MoreItem,
         ]
@@ -142,7 +219,7 @@ export function MoreMenu({ layout = "desktop" }: MoreMenuProps) {
   ];
 
   const trigger = (
-    <Button aria-label={t("more")} size="sm" variant="ghost">
+    <Button aria-label={t("more")} size="icon-sm" variant="ghost">
       <More className="size-4" />
     </Button>
   );
@@ -201,7 +278,7 @@ export function MoreMenu({ layout = "desktop" }: MoreMenuProps) {
       </TooltipWrapper>
       <DropdownMenuContent align="end" className="w-76 p-1.5">
         {items.map((item) => (
-          <MenuEntry item={item} key={item.id} />
+          <MenuEntry item={item} key={item.id} showKbd={shortcutsOn} />
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
@@ -267,7 +344,7 @@ function useMakeDynamicItem(): MoreItem {
   };
 }
 
-function MenuEntry({ item }: { item: MoreItem }) {
+function MenuEntry({ item, showKbd }: { item: MoreItem; showKbd: boolean }) {
   // A disabled item keeps its reason readable: only the label dims.
   const itemClass =
     "cursor-pointer items-start gap-3 px-2.5 py-2 data-[disabled]:opacity-100";
@@ -288,7 +365,7 @@ function MenuEntry({ item }: { item: MoreItem }) {
         onSelect={() => item.run?.()}
       >
         <ItemBody item={item} />
-        {item.kbd && (
+        {item.kbd && showKbd && (
           <DropdownMenuShortcut className="self-center tracking-normal">
             <Kbd>{item.kbd}</Kbd>
           </DropdownMenuShortcut>

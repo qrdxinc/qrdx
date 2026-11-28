@@ -65,6 +65,11 @@ import { useSavedThemes } from "./use-saved-themes";
 interface ThemePresetSelectProps extends React.ComponentProps<typeof Button> {
   withCycleThemes?: boolean;
   disabled?: boolean;
+  /**
+   * Load the signed-in person's saved themes here (the /ai page's picker).
+   * The playground's panel loads them itself, whichever tab is open.
+   */
+  withSavedThemes?: boolean;
 }
 
 interface ColorBoxProps {
@@ -239,6 +244,7 @@ const ThemePresetCycleControls: React.FC<ThemePresetCycleControlsProps> = ({
 
 const ThemePresetSelect: React.FC<ThemePresetSelectProps> = ({
   withCycleThemes = true,
+  withSavedThemes = true,
   className,
   ...props
 }) => {
@@ -265,7 +271,7 @@ const ThemePresetSelect: React.FC<ThemePresetSelectProps> = ({
   );
   const openCommunitySheet = useCommunitySheetStore((store) => store.setOpen);
 
-  useSavedThemes();
+  useSavedThemes(withSavedThemes);
 
   const isSavedTheme = useCallback(
     (presetId: string) => {
