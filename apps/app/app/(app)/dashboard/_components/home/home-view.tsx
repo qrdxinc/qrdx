@@ -11,6 +11,7 @@ import { PageHeader } from "@/components/app-shell/page-header";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { workspaceHref } from "@/lib/workspace-paths";
+import { CodeQr } from "../../codes/_components/code-qr";
 import { CodeLiveCard } from "./code-live-card";
 import type { HomeFirstRun } from "./first-run-rules";
 import { FirstCodeButton, FirstStepsCard } from "./first-steps-card";
@@ -130,8 +131,6 @@ export function HomeView({
         />
       )}
 
-      {firstRun.invite && <InviteCard link={firstRun.invite.link} />}
-
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-4">
           <CardTitle className="text-base">{t("recentCodes")}</CardTitle>
@@ -153,7 +152,7 @@ export function HomeView({
               <FirstCodeButton />
             </div>
           ) : (
-            <ul className="-mx-2 divide-y">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {data.recent.map((code) => {
                 const status =
                   code.status === "active"
@@ -163,22 +162,30 @@ export function HomeView({
                     : STATUS_LABELS[code.status];
                 return (
                   <li key={code.id}>
+                    {/* Each code shows as the code itself, in its saved design. */}
                     <Link
-                      className="hover:bg-muted/50 focus-visible:ring-ring/50 flex items-center gap-4 rounded-md px-2 py-3 outline-none focus-visible:ring-[3px]"
+                      className="hover:border-foreground/20 focus-visible:ring-ring/50 flex h-full items-center gap-3 rounded-xl border p-3 outline-none transition-colors focus-visible:ring-[3px]"
                       href={href(`/codes/${encodeURIComponent(code.id)}`)}
                     >
+                      <CodeQr
+                        className="bg-muted/40 size-16 shrink-0 rounded-lg border p-1.5"
+                        style={code.style}
+                        value={code.qrValue}
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-medium">
                           {code.title}
                         </div>
-                        <div className="text-muted-foreground truncate text-xs">
+                        <div className="text-muted-foreground truncate font-mono text-xs">
                           {code.shortLink}
                         </div>
-                      </div>
-                      {status && <Badge variant="outline">{status}</Badge>}
-                      <div className="text-muted-foreground shrink-0 text-sm">
-                        {number(code.scans)}{" "}
-                        {code.scans === 1 ? t("scan") : t("scans")}
+                        <div className="text-muted-foreground mt-1.5 flex items-center gap-2 text-xs">
+                          <span>
+                            {number(code.scans)}{" "}
+                            {code.scans === 1 ? t("scan") : t("scans")}
+                          </span>
+                          {status && <Badge variant="outline">{status}</Badge>}
+                        </div>
                       </div>
                     </Link>
                   </li>
@@ -188,6 +195,9 @@ export function HomeView({
           )}
         </CardContent>
       </Card>
+
+      {/* After the visitor's own codes, never ahead of them. */}
+      {firstRun.invite && <InviteCard link={firstRun.invite.link} />}
 
       {firstRun.askWhereHeard && <WhereHeardCard />}
     </div>
