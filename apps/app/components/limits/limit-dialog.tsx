@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@repo/analytics";
 import { toast } from "@repo/design-system";
 import {
   ResponsiveDialog,
@@ -18,6 +19,7 @@ import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import { LimitCard } from "./limit-card";
 import {
   type LimitRequest,
+  limitGateName,
   limitRequestMeter,
   limitResponse,
 } from "./limit-request";
@@ -51,7 +53,9 @@ export const useLimitDialogStore = create<LimitDialogState>()((set) => ({
  * For a server answer of LIMIT_REACHED (or a create that would get one): the
  * matching limit card with its upgrade action. In the app shell, a cap this
  * plan doesn't have (a fixed cap no plan lifts) is just `message`; outside
- * the shell, the upgrade dialog, as before.
+ * the shell, the upgrade dialog, as before. Whatever it shows counts as one
+ * limit_gate_shown, so hit a limit → upgrade_clicked → paid can be read per
+ * limit; a `message` answer with no message shows nothing and isn't counted.
  */
 export function useShowLimit() {
   const limits = usePlanLimits();
@@ -67,6 +71,12 @@ export function useShowLimit() {
       const request = { meterId, used: options.used };
       const hosted = useLimitDialogStore.getState().hosts > 0;
       const response = limitResponse(request, { hosted, limits });
+      if (response !== "message" || options.message) {
+        track("limit_gate_shown", {
+          limit: limitGateName(meterId),
+          plan: limits?.plan ?? "unknown",
+        });
+      }
       if (response === "card") show(request);
       else if (response === "message") {
         if (options.message) toast.error(options.message);
