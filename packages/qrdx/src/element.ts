@@ -46,6 +46,7 @@ export interface QRdxCodeProperties {
   eyeShapes?: QRProps["eyeShapes"];
   halo?: QRProps["halo"];
   shadow?: QRProps["shadow"];
+  finish?: QRProps["finish"];
   art?: QRProps["art"];
   customTemplate?: QRProps["customTemplate"];
   customProps?: QRProps["customProps"];
@@ -116,6 +117,7 @@ const ATTRIBUTES: Record<string, [OptionKey, AttributeKind]> = {
   "eye-gradient": ["eyeGradient", "string"],
   "bg-radius": ["bgRadius", "number"],
   backdrop: ["backdrop", "string"],
+  finish: ["finish", "string"],
 };
 
 /** Options that are properties of the element. */

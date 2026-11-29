@@ -72,6 +72,7 @@ export function QRCodeCanvas(props: QRPropsCanvas): ReactQRElement {
     eyeGradient: _eyeGradient,
     halo: _halo,
     shadow: _shadow,
+    finish: _finish,
     autoLevel,
     exactLevel,
     shape,

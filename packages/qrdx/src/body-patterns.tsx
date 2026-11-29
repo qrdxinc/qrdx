@@ -264,24 +264,35 @@ function moduleShape(
   }
 }
 
+export interface ShapedBodyOptions {
+  margin: number;
+  pixelSize: number;
+  pattern: ShapedBodyPattern;
+  scale?: number;
+  /** Decorative modules (a circle code's ring): no finders or alignment */
+  plain?: boolean;
+  /**
+   * Draw at exactly `scale` (no decode floor), alignment modules included:
+   * for a module finish's inner layers (module-finish.tsx), which sit
+   * inside the full-size modules drawn under them.
+   */
+  exactScale?: boolean;
+}
+
 /**
- * Renders the data modules for one of the `SHAPED_BODY_PATTERNS`. `scale`
- * shrinks each module (or, for connected styles, the line width) around its
- * center; alignment patterns keep full-size modules.
+ * Path data of the data modules for one of the `SHAPED_BODY_PATTERNS`:
+ * `shapes` (the modules, unioned under the nonzero rule) and `solid` (the
+ * alignment patterns, full-size squares). `scale` shrinks each module (or,
+ * for connected styles, the line width) around its center.
  */
-export function renderShapedBody(
+export function shapedBodyPaths(
   modules: Modules,
-  options: {
-    margin: number;
-    pixelSize: number;
-    pattern: ShapedBodyPattern;
-    scale?: number;
-    /** Decorative modules (a circle code's ring): no finders or alignment */
-    plain?: boolean;
-  }
-): QRNode[] {
+  options: ShapedBodyOptions
+): { shapes: string[]; solid: string[] } {
   const { margin, pixelSize: cell, pattern } = options;
-  const scale = clampModuleScale(options.scale, pattern);
+  const scale = options.exactScale
+    ? (options.scale ?? 1)
+    : clampModuleScale(options.scale, pattern);
   const size = modules.length;
   const isAlignment = options.plain ? () => false : alignmentMask(size);
   const finder = (x: number, y: number) =>
@@ -307,8 +318,9 @@ export function renderShapedBody(
       const cx = centerOf(x);
       const cy = centerOf(y);
       if (isAlignment(x, y)) {
+        const side = options.exactScale ? cell * scale : cell;
         solid.push(
-          compact`M${cx - cell / 2} ${cy - cell / 2}h${cell}v${cell}h${-cell}z`
+          compact`M${cx - side / 2} ${cy - side / 2}h${side}v${side}h${-side}z`
         );
         continue;
       }
@@ -380,6 +392,19 @@ export function renderShapedBody(
     }
   }
 
+  return { shapes, solid };
+}
+
+/**
+ * Renders the data modules for one of the `SHAPED_BODY_PATTERNS`. `scale`
+ * shrinks each module (or, for connected styles, the line width) around its
+ * center; alignment patterns keep full-size modules.
+ */
+export function renderShapedBody(
+  modules: Modules,
+  options: ShapedBodyOptions
+): QRNode[] {
+  const { shapes, solid } = shapedBodyPaths(modules, options);
   const elements: QRNode[] = [];
   if (shapes.length > 0) {
     elements.push(<path d={shapes.join("")} key="modules" />);

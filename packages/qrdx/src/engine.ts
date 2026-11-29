@@ -45,6 +45,7 @@ export {
   linearGradientSchema,
   logoOptionsSchema,
   logoShapeSchema,
+  moduleFinishSchema,
   pickableCornerEyeDotPatternSchema,
   pickableCornerEyePatternSchema,
   qrArtImageSchema,
@@ -209,6 +210,14 @@ export {
   resolveShadow,
   weakestEyePattern,
 } from "./looks";
+export {
+  BLOCK_DEPTH,
+  FINISH_CONTRAST_MIN,
+  type FinishPaints,
+  type FinishRisk,
+  finishPaints,
+  getFinishRisk,
+} from "./module-finish";
 export {
   partMarker,
   QR_EYE_ATTRIBUTE,
