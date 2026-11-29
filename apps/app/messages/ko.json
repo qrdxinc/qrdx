@@ -5108,6 +5108,17 @@
         "centerShapes": "중앙 모양",
         "errorCorrection": "오류 정정"
       },
+      "finishControl": {
+        "finish": "마감",
+        "flat": "플랫",
+        "gloss": "글로스",
+        "clay": "클레이",
+        "keycap": "키캡",
+        "studs": "스터드",
+        "blocks": "블록",
+        "notVisibleHere": "여기서는 보이지 않아요",
+        "shadesOfTheDotColor": "점 색상의 음영으로 각 점에 광택, 부드러움, 도드라짐, 쌓인 느낌을 더해요. 어떤 마감이든 플랫 점이 스캔되는 곳이라면 모두 스캔돼요."
+      },
       "sidePanel": {
         "closeTitle": "{title} 닫기"
       },
@@ -5155,7 +5166,13 @@
         "across": "가로",
         "down": "세로",
         "opacity": "불투명도",
-        "color": "색상"
+        "color": "색상",
+        "atFullOpacity": "불투명도가 100%이면 인쇄 위치가 살짝 어긋난 2색 인쇄처럼 두 번째 잉크가 돼요. 어두운 잉크는 코드가 스캔되도록 더 투명하게 그려져요.",
+        "softShadow": "부드러운 그림자",
+        "offsetPrint": "오프셋 인쇄",
+        "drawnAt": "코드가 스캔되도록 {picked} 대신 {opacity}로 그려져요. {picked}의 경우 더 밝은 잉크를 선택하세요:",
+        "useLighterInk": "선택한 색에 가장 가까운 잉크인 {color} 사용",
+        "blocksFinish": "블록 마감에서는 그림자가 그려지지 않아요. 블록의 옆면이 이미 점 사이 틈까지 닿아 있어서, 그 위에 겹친 이동 복사본은 엄격한 디코더가 인식하지 못해요. 그림자를 보려면 다른 마감을 선택하세요."
       }
     },
     "customTextarea": {
@@ -5380,6 +5397,33 @@
         "removeStopDelete": "정지점 삭제(Delete)",
         "aGradientKeepsMinStops": "그라데이션에는 정지점이 최소 {MIN_STOPS, number}개 필요해요"
       },
+      "paletteEditor": {
+        "colors": "팔레트 색상",
+        "colorValueColor": "색상 {value, number}, {color}",
+        "addAColor": "색상 추가",
+        "upToMaxColors": "팔레트에는 최대 {max, number}개의 색상을 담을 수 있어요",
+        "removeTheSelectedColor": "선택한 색상 삭제",
+        "removeColorDelete": "색상 삭제 (Delete)",
+        "aPaletteKeepsMinColors": "팔레트는 색상을 {min, number}개 유지해요",
+        "howTheColorsAreHandedOut": "색상을 나누는 방식",
+        "modes": {
+          "groups": "그룹",
+          "modules": "점",
+          "rows": "행",
+          "tones": "톤"
+        },
+        "modeHints": {
+          "groups": "이어진 점 묶음마다 색상 하나를 사용해요",
+          "modules": "각 점이 자기만의 색상을 사용해요",
+          "rows": "위에서 아래로 색상 띠를 만들어요",
+          "tones": "코드 전체에 부드러운 색 얼룩이 퍼져요"
+        },
+        "shuffle": "섞기",
+        "shuffleHint": "색상 순서를 바꿔요",
+        "shadesOfThisColor": "이 색의 음영",
+        "shadesHint": "선택한 색의 음영으로 색상을 바꿔요",
+        "presets": "프리셋 팔레트"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "이 도형들을 통해 사진을 채워 보세요. PNG, JPEG, WebP 형식, 최대 10MB까지 지원해요.",
         "chooseAPicture": "사진 선택",
@@ -5434,6 +5478,7 @@
           "linear": "선형",
           "radial": "원형",
           "angular": "각도형",
+          "palette": "팔레트",
           "image": "이미지"
         },
         "sources": {
@@ -5443,7 +5488,8 @@
           "theme": "테마",
           "suggested": "기본값"
         },
-        "imageOpacity": "이미지 · {percent, number}%"
+        "imageOpacity": "이미지 · {percent, number}%",
+        "paletteSummary": "팔레트 · 색상 {count, number}개"
       }
     },
     "photoScanDialog": {
