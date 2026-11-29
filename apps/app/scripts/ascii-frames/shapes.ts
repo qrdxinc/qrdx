@@ -174,7 +174,8 @@ export function scatter(
   }
 }
 
-export type ModuleState = "on" | "pending" | "off";
+/** "live": a dark module being placed right now, drawn in the accent. */
+export type ModuleState = "on" | "live" | "pending" | "off";
 
 export interface ModuleLooks {
   /** Both modules of a half-block cell dark (█), or the module of a square cell. */
@@ -186,6 +187,10 @@ export interface ModuleLooks {
   light: number;
   /** A module not resolved yet. */
   pending: number;
+  /** The accent looks for a "live" module; `full` when missing. */
+  accent?: number;
+  accentTop?: number;
+  accentBottom?: number;
 }
 
 /**
@@ -215,7 +220,9 @@ export function modules(
         const s = state(x, y);
         if (s === "off") continue;
         if (s === "pending") g.put(c + x, r + y, looks.pending);
-        else g.put(c + x, r + y, dark(x, y) ? looks.full : looks.light);
+        else if (!dark(x, y)) g.put(c + x, r + y, looks.light);
+        else if (s === "live") g.put(c + x, r + y, looks.accent ?? looks.full);
+        else g.put(c + x, r + y, looks.full);
       }
     }
     return;
@@ -232,16 +239,16 @@ export function modules(
         g.put(c + x, r + ry, looks.pending);
         continue;
       }
-      const d0 = s0 === "on" && dark(x, y0);
-      const d1 = s1 === "on" && dark(x, y1);
-      const look =
-        d0 && d1
-          ? looks.full
-          : d0
-            ? (looks.top ?? looks.full)
-            : d1
-              ? (looks.bottom ?? looks.full)
-              : looks.light;
+      const d0 = (s0 === "on" || s0 === "live") && dark(x, y0);
+      const d1 = (s1 === "on" || s1 === "live") && dark(x, y1);
+      // A cell with a live module shows the accent for its dark half or halves.
+      const live = (d0 && s0 === "live") || (d1 && s1 === "live");
+      const full = live ? (looks.accent ?? looks.full) : looks.full;
+      const top = live ? (looks.accentTop ?? full) : (looks.top ?? full);
+      const bottom = live
+        ? (looks.accentBottom ?? full)
+        : (looks.bottom ?? full);
+      const look = d0 && d1 ? full : d0 ? top : d1 ? bottom : looks.light;
       g.put(c + x, r + ry, look);
     }
   }

@@ -31,6 +31,12 @@ import {
 } from "../../../../packages/qrdx/tests/support/raster";
 
 const BUDGET_PER_SET = 12 * 1024;
+/** Timing-pattern dividers may use the quiet 20–30 % band (DECISIONS 15). */
+const DIVIDER_SETS = new Set([
+  "strip-timing",
+  "footer-timing",
+  "changelog-ladder",
+]);
 /** spec 6.10: the home page loads at most this much frame data. */
 const BUDGET_HOME = 60 * 1024;
 const KNOWN_GLYPHS = new Set(` .:-=+*#%@▀▄█${SHAPES}`);
@@ -127,6 +133,39 @@ describe.each(sets)("set $info.name", ({ info, set }) => {
     );
   });
 
+  test("keeps every look in the backdrop or object band, or the accent", () => {
+    const glyphs = Array.from(set.chars);
+    set.palette.forEach(([g, a, accent], i) => {
+      if (i === 0) return;
+      const glyph = glyphs[g];
+      if (accent) {
+        expect(a, `${set.name} accent look ${glyph}`).toBeGreaterThanOrEqual(
+          0.7,
+        );
+        return;
+      }
+      const backdrop = a >= 0.12 && a <= 0.18;
+      const object = a >= 0.7 && a <= 1;
+      const divider = DIVIDER_SETS.has(set.name) && a >= 0.2 && a <= 0.3;
+      expect(
+        backdrop || object || divider,
+        `${set.name} look ${i} (${glyph}) at ${a} is between the ink bands`,
+      ).toBe(true);
+    });
+  });
+
+  test("shows its object at object ink in the still frame", () => {
+    // The scatter is a backdrop alone; the timing dividers are quiet by rule.
+    if (set.name === "scatter" || DIVIDER_SETS.has(set.name)) return;
+    const cells = decodeFrame(set, set.still);
+    let objects = 0;
+    for (const c of cells) if ((set.palette[c]?.[1] ?? 0) >= 0.7) objects++;
+    expect(
+      objects,
+      `${set.name}: no object cells in the still frame`,
+    ).toBeGreaterThan(0);
+  });
+
   test("holds a still frame no frame reaches by accident", () => {
     // The still frame is drawn as the base; a set that plays once ends on it.
     if (!set.loop) expect(set.still).toBe(set.frames.length - 1);
@@ -145,6 +184,8 @@ function modulesOf(set: FrameSet, code: AsciiSetCode): boolean[][] {
     for (let x = 0; x < code.size; x++) {
       if (code.mode === "square") {
         row.push(at(code.col + x, code.row + y) === "█");
+      } else if (code.mode === "wide") {
+        row.push(at(code.col + x * 2, code.row + y) === "█");
       } else {
         const g = at(code.col + x, code.row + Math.floor(y / 2));
         row.push(g === "█" || (y % 2 === 0 ? g === "▀" : g === "▄"));

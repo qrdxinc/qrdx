@@ -233,9 +233,25 @@ function ThemeSwitch() {
   );
 }
 
+/** The hero editor's card: max-w-5xl minus its px-10, about this tall. */
+const EDITOR_BOX = { width: 938, height: 540 };
+
 export function Gallery() {
   const [reduced, setReduced] = useState(false);
+  const [playAll, setPlayAll] = useState(false);
   const byName = new Map(ASCII_SETS.map((s) => [s.name, s]));
+
+  // Replays every loaded set from its first frame together, to see the
+  // page-level calm; off pauses them all. Sets that load later start on
+  // their own as they come into view.
+  const togglePlayAll = () => {
+    const next = !playAll;
+    setPlayAll(next);
+    for (const player of players.values()) {
+      if (next) player.replay();
+      else player.pause();
+    }
+  };
 
   useEffect(() => {
     window.__fxSheet = {
@@ -278,11 +294,68 @@ export function Gallery() {
         >
           Reduced motion{reduced ? ": still frames" : ""}
         </Button>
+        <Button
+          aria-pressed={playAll}
+          disabled={reduced}
+          onClick={togglePlayAll}
+          size="sm"
+          variant={playAll ? "default" : "outline"}
+        >
+          {playAll ? "Playing every set" : "Play every set at once"}
+        </Button>
         <Readout>
           {ASCII_SETS.length} sets ·{" "}
           {kb(ASCII_SETS.reduce((a, s) => a + s.gzip, 0))} gzipped in total
         </Readout>
       </div>
+      <section>
+        <div className="h-8 border-b md:h-14" />
+        <SectionStrip label="In context" />
+        <div className="h-8 md:h-14" />
+        <div className="grid gap-px border-y bg-border">
+          <article className={cn(cellClass, "flex flex-col gap-6 p-8")}>
+            <header className="flex flex-col gap-1">
+              <h3 className="font-medium text-foreground tracking-tight">
+                hero-resolve under the editor's box
+              </h3>
+              <p className="text-muted-foreground text-sm">
+                The field at full width with a plain ruled box the size of the
+                hero editor's card ({EDITOR_BOX.width} × {EDITOR_BOX.height},
+                max-w-5xl minus its padding) centred over it, as the hero lays
+                them out today. Nothing in the box is real; it is there to judge
+                the composition.
+              </p>
+            </header>
+            <div className="overflow-x-auto">
+              <div
+                className="relative"
+                style={{
+                  width: heroStill.cols * heroStill.cellW,
+                  height: heroStill.rows * heroStill.cellH,
+                }}
+              >
+                <AsciiFrames
+                  className="absolute inset-0"
+                  source={() =>
+                    import("@/generated/ascii/hero-resolve").then(
+                      (m) => m.default,
+                    )
+                  }
+                  still={heroStill}
+                />
+                <div
+                  className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-end rounded-xl border bg-background p-8"
+                  style={EDITOR_BOX}
+                >
+                  <Readout>
+                    hero editor · {EDITOR_BOX.width} × {EDITOR_BOX.height}
+                  </Readout>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
       {SHEET_GROUPS.map((group) => {
         const sets = group.names
           .map((n) => byName.get(n))

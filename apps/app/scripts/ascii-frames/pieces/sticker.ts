@@ -1,11 +1,12 @@
-// 6.5 The CTA sticker: a dashed cut line draws itself, a real code (/m/footer)
-// resolves inside it under a SCAN ME label, a scan line crosses it and a
-// tick lands. Loops every eight seconds.
+// 6.5 The CTA sticker: the sticker (cut line, a real code for /m/footer,
+// SCAN ME) is the object at full ink. It peels on in three steps, a scan
+// line (the accent) crosses the code and a tick lands. Loops every eight
+// seconds.
 
-import { egg, matrix, placementRank, regionOf } from "../qr";
+import { egg, matrix } from "../qr";
 import { Piece } from "../render";
-import { box, boxPath, hline, modules, textHalf, textWidth } from "../shapes";
-import { dashedBox, halfLooks, INK } from "./common";
+import { box, hline, modules, textHalf, textWidth } from "../shapes";
+import { dashedBox, halfLooks } from "./common";
 
 export interface StickerOptions {
   name: string;
@@ -39,7 +40,7 @@ export function sticker(o: StickerOptions): Piece {
   const p = new Piece({
     name: o.name,
     depicts:
-      "A sticker: the dashed cut line draws itself, a real code for /m/footer resolves inside it, SCAN ME appears under it, a scan line crosses the code and a tick lands. Loops every eight seconds.",
+      "A printed sticker, at full ink: its cut line, a real code for /m/footer and SCAN ME peel on in three steps, a scan line crosses the code and a tick lands. Loops every eight seconds.",
     cols: o.cols,
     rows: o.rows,
     cellW: o.cellW,
@@ -49,71 +50,38 @@ export function sticker(o: StickerOptions): Piece {
     codes: [{ value, size: n, col: cc, row: cr, mode: "half" }],
     pages: o.pages ?? ["home", "pricing", "product", "use-case"],
   });
-  const edge = dashedBox(p, "edge", INK.line);
-  const body = halfLooks(p, "mod", INK.backdrop, 0.07, 0.1);
-  const eye = halfLooks(p, "eye", INK.eye, 0.07, 0.1);
-  const text = halfLooks(p, "label", INK.label, 0, 0.1);
-  const scan = p.look("scan", "═", INK.accent, true);
-  const tickAccent = p.look("tick-accent", "✓", INK.accent, true);
-  const tick = p.look("tick", "✓", 0.4);
+  const edge = dashedBox(p, "edge", "object");
+  const body = halfLooks(p, "mod", "object", { dots: false });
+  const text = halfLooks(p, "label", "object", { dots: false });
+  const scan = p.look("scan", "═", "accent");
+  const tickAccent = p.look("tick-accent", "✓", "accent");
+  const tick = p.look("tick", "✓", "object");
 
-  const rank = placementRank(n);
-  const total = Math.max(...rank.flat()) + 1;
-  const region = (x: number, y: number) => regionOf(n, x, y);
-  const isEye = (x: number, y: number) => region(x, y) === "finder";
+  const whole = p.grid();
+  box(whole, bc, br, bw, bh, edge);
+  modules(whole, cc, cr, code, body, "half");
+  textHalf(whole, labelCol, labelRow2, label, text);
 
-  const path = boxPath(bc, br, bw, bh);
-  const g = p.grid();
-  p.add(g); // blank
-  // The cut line draws clockwise over four frames.
-  for (let k = 1; k <= 4; k++) {
-    const upto = Math.round((k / 4) * path.length);
-    const h = p.grid();
-    const full = p.grid();
-    box(full, bc, br, bw, bh, edge);
-    for (const [x, y] of path.slice(0, upto)) h.put(x, y, full.get(x, y));
-    p.add(h);
+  p.add(p.grid()); // nothing yet
+  // The peel: the sticker lands in three steps from the top.
+  for (let k = 1; k <= 3; k++) {
+    const upto = br + Math.round((k / 3) * bh);
+    const g = p.grid();
+    for (let r = br; r < upto; r++) {
+      for (let c = bc; c < bc + bw; c++) g.put(c, r, whole.get(c, r));
+    }
+    p.add(g);
   }
-  const withBox = p.grid();
-  box(withBox, bc, br, bw, bh, edge);
-  const drawCode = (
-    state: (x: number, y: number) => "on" | "pending" | "off",
-    into: typeof g,
-  ) => {
-    modules(into, cc, cr, code, body, "half", state);
-    modules(into, cc, cr, code, eye, "half", (x, y) =>
-      isEye(x, y) && state(x, y) === "on" ? "on" : "off",
-    );
-  };
-  const stages: ((x: number, y: number) => "on" | "pending" | "off")[] = [
-    (x, y) => (isEye(x, y) ? "on" : "pending"),
-    (x, y) => (region(x, y) !== "data" ? "on" : "pending"),
-    (x, y) =>
-      region(x, y) !== "data" || (rank[y]?.[x] ?? 0) < total / 2
-        ? "on"
-        : "pending",
-    () => "on",
-  ];
-  for (const state of stages) {
-    const h = withBox.clone();
-    drawCode(state, h);
-    p.add(h);
-  }
-  const resolved = withBox.clone();
-  drawCode(() => "on", resolved);
-  const labelled = resolved.clone();
-  textHalf(labelled, labelCol, labelRow2, label, text);
-  p.add(labelled);
   // The scan line crosses the code, four rows per step.
   for (let row = cr; row < cr + codeRows; row += 4) {
-    const h = labelled.clone();
-    hline(h, cc - 1, row, n + 2, scan);
-    p.add(h);
+    const g = whole.clone();
+    hline(g, cc - 1, row, n + 2, scan);
+    p.add(g);
   }
-  const ticked = labelled.clone();
+  const ticked = whole.clone();
   ticked.put(tickCol, tickRow, tickAccent);
   p.add(ticked);
-  const rest = labelled.clone();
+  const rest = whole.clone();
   rest.put(tickCol, tickRow, tick);
   p.add(rest, 8000 - 160 * p.frames.length);
   p.still();

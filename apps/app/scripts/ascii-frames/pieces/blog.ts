@@ -1,6 +1,6 @@
 // 6.9 Blog header: three printed things (a card, a poster, a label) drawn
 // as outlines, each with a real version-1 code, one of them resolving at a
-// time.
+// time. The printed things are the object; an unresolved band is backdrop.
 
 import { matrix, regionOf, SITE } from "../qr";
 import { Piece } from "../render";
@@ -25,9 +25,9 @@ export function blogHeader(): Piece {
     loop: true,
     pages: ["blog"],
   });
-  const edge = solidBox(p, "edge", 0.12);
-  const line = p.look("line", "─", 0.1);
-  const body = halfLooks(p, "mod", 0.14, 0.06, 0.08);
+  const edge = solidBox(p, "edge", "object", 0.7);
+  const line = p.look("line", "─", "object", 0.7);
+  const body = halfLooks(p, "mod", "object", { dots: false });
   const things: {
     c: number;
     r: number;
@@ -65,18 +65,19 @@ export function blogHeader(): Piece {
       ],
     },
   ];
-  things.forEach((t) => {
+  for (const t of things) {
     if (t.code[1] + codeRows > t.r + t.h - 1)
       throw new Error("blog: code fits");
-  });
-  const codes = things.map((t) => ({
-    value: SITE,
-    size: n,
-    col: t.code[0],
-    row: t.code[1],
-    mode: "half" as const,
-  }));
-  p.codes.push(...codes);
+  }
+  p.codes.push(
+    ...things.map((t) => ({
+      value: SITE,
+      size: n,
+      col: t.code[0],
+      row: t.code[1],
+      mode: "half" as const,
+    })),
+  );
   const draw = (resolving: number) => {
     const g = p.grid();
     things.forEach((t, i) => {
