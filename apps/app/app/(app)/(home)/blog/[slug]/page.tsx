@@ -1,14 +1,21 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
+import { cn } from "@repo/design-system/lib/utils";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { BlogCard } from "@/components/sections/blog/blog-card";
 import { Contribute } from "@/components/sections/blog/blog-contribute";
 import { BlogToc } from "@/components/sections/blog/blog-toc";
 import { BlogTocMobile } from "@/components/sections/blog/blog-toc-mobile";
 import { Breadcrumbs } from "@/components/sections/breadcrumbs";
 import { SectionHeader } from "@/components/sections/section-header";
+import {
+  FRAME_LABEL,
+  PAGE_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { type ResolvedAuthor, resolveAuthors } from "@/lib/blog-authors";
 import { blogSource } from "@/lib/content-source";
 import { brandedTitle, seoOverride } from "@/lib/seo-overrides";
@@ -129,12 +136,18 @@ export default async function BlogPostPage({ params }: PageProps) {
   const readingTime = getReadingTime(page);
   const categorySlug = getCategorySlug(category);
 
+  const [t, tCommon, tSections] = await Promise.all([
+    getTranslations({ locale: "en", namespace: "contentPages.blog" }),
+    getTranslations({ locale: "en", namespace: "common" }),
+    getTranslations({ locale: "en", namespace: "sections" }),
+  ]);
+
   const relatedPosts = getRelatedPosts(page);
   const relatedSubtitle = relatedPosts.every(
     (p) => p.data.category === category,
   )
-    ? `More posts from ${category}`
-    : "More posts from the QRdx blog";
+    ? t("morePostsFrom", { category })
+    : t("morePostsFromBlog");
 
   return (
     <div className="flex flex-col items-center justify-center w-full">
@@ -149,49 +162,71 @@ export default async function BlogPostPage({ params }: PageProps) {
         }}
       />
       <article className="flex flex-col items-center justify-center w-full relative">
-        {/* Post header */}
-        <header className="w-full border-b p-10 md:p-14">
-          <div className="max-w-4xl mx-auto flex flex-col gap-4">
+        {/* Post header: left-aligned, on the same edge as the text below. */}
+        <header className="w-full border-b px-10 pt-8 pb-8 md:px-14 md:pt-14 md:pb-14">
+          <div className="flex max-w-4xl flex-col gap-5">
             <Breadcrumbs
               align="start"
               items={[
-                { name: "Home", path: "/" },
-                { name: "Blog", path: "/blog" },
+                { name: tCommon("home"), path: "/" },
+                { name: t("title"), path: "/blog" },
                 ...(categorySlug
                   ? [{ name: category, path: `/blog/category/${categorySlug}` }]
                   : []),
                 { name: title, path: `/blog/${slug}` },
               ]}
             />
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+            <p
+              className={cn(
+                FRAME_LABEL,
+                "flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground",
+              )}
+            >
               {categorySlug ? (
-                <Link href={`/blog/category/${categorySlug}`}>
-                  <Badge variant="secondary">{category}</Badge>
+                <Link
+                  className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                  href={`/blog/category/${categorySlug}`}
+                >
+                  {category}
                 </Link>
               ) : (
-                <Badge variant="secondary">{category}</Badge>
+                <span className="text-foreground">{category}</span>
               )}
+              <span aria-hidden className="text-muted-foreground/40">
+                ·
+              </span>
               <time dateTime={date}>{formatDate(date)}</time>
               {updated && updated !== date && (
-                <span>
-                  Updated <time dateTime={updated}>{formatDate(updated)}</time>
-                </span>
+                <>
+                  <span aria-hidden className="text-muted-foreground/40">
+                    ·
+                  </span>
+                  <span>
+                    {t("updated")}{" "}
+                    <time dateTime={updated}>{formatDate(updated)}</time>
+                  </span>
+                </>
               )}
-              <span>{readingTime} min read</span>
-            </div>
+              <span aria-hidden className="text-muted-foreground/40">
+                ·
+              </span>
+              <span>{t("minRead", { minutes: readingTime })}</span>
+            </p>
 
-            <h1 className="text-3xl md:text-5xl font-medium tracking-tighter text-balance">
+            <h1
+              className={cn(PAGE_TITLE, "text-3xl text-secondary-foreground")}
+            >
               {title}
             </h1>
 
             {description && (
-              <p className="text-lg text-muted-foreground text-balance">
+              <p className="max-w-[60ch] text-lg text-pretty text-muted-foreground">
                 {description}
               </p>
             )}
 
             {authors.length > 0 && (
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
                 {authors.map((a) => (
                   <Link
                     key={a.id}
@@ -219,41 +254,37 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </header>
 
-        <div className="px-6 md:px-10 w-full border-b">
-          <div className="md:border-x md:mx-10 relative">
-            <div className="absolute hidden lg:block top-0 -left-4 md:-left-14 h-full w-4 md:w-14 text-foreground/5 bg-size-[10px_10px] bg-[repeating-linear-gradient(315deg,currentColor_0_1px,#0000_0_50%)]" />
-            <div className="absolute hidden lg:block top-0 -right-4 md:-right-14 h-full w-4 md:w-14 text-foreground/5 bg-size-[10px_10px] bg-[repeating-linear-gradient(315deg,currentColor_0_1px,#0000_0_50%)]" />
-
-            <div className="flex flex-col lg:flex-row">
-              {/* MDX Body */}
-              <div className="flex-1 min-w-0 lg:border-r">
-                {image && (
-                  <div className="relative aspect-video w-full overflow-hidden border-b border-border">
-                    <Image
-                      src={image}
-                      alt={imageAlt ?? title}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 1280px) 880px, 100vw"
-                      priority
-                    />
-                  </div>
-                )}
-                {toc && toc.length > 0 && <BlogTocMobile items={toc} />}
-                <div className="prose prose-neutral max-w-none transition-all px-4 py-10 sm:px-12">
-                  <MDX components={getMDXComponents()} />
+        {/* The post and its contents, rail to rail, one hairline between. */}
+        <div className="w-full border-b">
+          <div className="mx-6 flex flex-col lg:flex-row">
+            {/* MDX Body */}
+            <div className="min-w-0 flex-1 lg:border-r">
+              {image && (
+                <div className="relative aspect-video w-full overflow-hidden border-b border-border">
+                  <Image
+                    src={image}
+                    alt={imageAlt ?? title}
+                    fill
+                    className="object-cover"
+                    sizes="(min-width: 1280px) 880px, 100vw"
+                    priority
+                  />
                 </div>
+              )}
+              {toc && toc.length > 0 && <BlogTocMobile items={toc} />}
+              <div className="prose prose-neutral max-w-3xl px-4 py-10 md:px-8">
+                <MDX components={getMDXComponents()} />
               </div>
-
-              {/* Sidebar — TOC + contribute (author/date live in the header on all sizes) */}
-              <aside className="hidden lg:sticky lg:top-24 lg:flex lg:h-max lg:w-full lg:max-w-xs lg:shrink-0 lg:flex-col lg:overflow-y-auto">
-                <div className="flex flex-col">
-                  {toc && toc.length > 0 && <BlogToc items={toc} />}
-
-                  <Contribute page={page} />
-                </div>
-              </aside>
             </div>
+
+            {/* Sidebar — TOC + contribute (author/date live in the header on all sizes) */}
+            <aside className="hidden lg:sticky lg:top-24 lg:flex lg:h-max lg:w-full lg:max-w-xs lg:shrink-0 lg:flex-col lg:overflow-y-auto">
+              <div className="flex flex-col">
+                {toc && toc.length > 0 && <BlogToc items={toc} />}
+
+                <Contribute page={page} />
+              </div>
+            </aside>
           </div>
         </div>
       </article>
@@ -264,16 +295,11 @@ export default async function BlogPostPage({ params }: PageProps) {
           className="flex flex-col items-center justify-center w-full"
         >
           <div className="w-full">
-            <SectionHeader>
-              <h2
-                id="read-more-heading"
-                className="text-2xl md:text-3xl font-semibold tracking-tight text-center text-balance"
-              >
-                Read more
+            <SectionHeader eyebrow={tSections("related")}>
+              <h2 id="read-more-heading" className={SECTION_TITLE}>
+                {t("readMore")}
               </h2>
-              <p className="text-muted-foreground text-center text-balance font-medium">
-                {relatedSubtitle}
-              </p>
+              <p className={SECTION_LEDE}>{relatedSubtitle}</p>
             </SectionHeader>
 
             <div className="px-6">
