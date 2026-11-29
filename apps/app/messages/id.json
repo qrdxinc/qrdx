@@ -214,7 +214,6 @@
     },
     "proPreview": {
       "start": "Coba Pro gratis selama {days, number} hari",
-      "note": "Tidak perlu kartu, dan tidak ada biaya saat masa percobaan berakhir. Seni AI dan obrolan AI tetap pada batas paket Gratis.",
       "started": "Pratinjau Pro Anda aktif hingga {date}.",
       "errors": {
         "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
@@ -8744,7 +8743,6 @@
             "proPreview": {
               "title": "Pratinjau Pro",
               "endsOn": "Berakhir pada {date}.",
-              "whenItEnds": "Tidak ada yang berhenti berfungsi saat pratinjau berakhir: kode Anda tetap dialihkan, dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Seni AI dan chat AI tetap pada jatah paket Gratis selama pratinjau.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
             }
           }

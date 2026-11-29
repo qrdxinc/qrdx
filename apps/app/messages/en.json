@@ -214,7 +214,7 @@
     },
     "proPreview": {
       "start": "Try Pro free for {days, number} days",
-      "note": "No card needed, and nothing is charged when it ends. AI art and AI chat stay at Free's allowance.",
+      "note": "No card needed, and nothing is charged when it ends. From {freezeFromDate}, codes over Free's limit when it ends keep redirecting but are frozen until you upgrade or choose which to keep. AI art and AI chat stay at Free's allowance.",
       "started": "Your Pro preview is on until {date}.",
       "errors": {
         "alreadyUsed": "You've already used your Pro preview.",
@@ -2624,7 +2624,7 @@
     "scenarios": {
       "cancel": {
         "when": "You cancel",
-        "outcome": "Your plan stays active until the end of the period you paid for, then your account moves to Free. Every dynamic code keeps redirecting. If you have more active codes than Free includes for your workspace, it depends on when your paid plan ended. Before {from, date, long}: every code you had then stays editable and measured for good, even after a later paid plan ends; codes made after that date follow the limit. From {from, date, long}: as many of them as Free includes stay editable and measured, the ones you choose or else the most scanned, and the rest are frozen. A frozen code keeps redirecting to where it pointed, but it can't be changed and its scans aren't recorded, until you upgrade, archive down to the limit or choose which codes to keep. A code you drop from the kept set can't be kept again for {cooldown, number} days."
+        "outcome": "Your plan stays active until the end of the period you paid for, then your account moves to Free. Every dynamic code keeps redirecting. If you have more active codes than Free includes for your workspace, it depends on when your paid plan ended. Before {from, date, long}: every code you had then stays editable and measured for good, even after a later paid plan ends; codes made after that date follow the limit. From {from, date, long}: as many of them as Free includes stay editable and measured, the ones you choose or else the most scanned, and the rest are frozen. A frozen code keeps redirecting to where it pointed, but it can't be changed and its scans aren't recorded (you can still pause, resume, archive, export and delete it), until you upgrade, archive down to the limit or choose which codes to keep. A code can be kept once another is dropped, you can drop at most as many codes as Free includes every {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days."
       },
       "failed": {
         "when": "A payment fails",
@@ -2636,7 +2636,7 @@
       },
       "limit": {
         "when": "You go over a limit",
-        "outcome": "You can't create more until you're back under it. You can archive, export and download codes on every plan. Whether codes over the limit stay editable and measured depends on when your paid plan ended, as in the cancellation case: before {from, date, long}, all the codes you had then do, for good, even after a later paid plan ends (codes made after that date follow the limit); from {from, date, long}, as many of them as Free includes for your workspace do and the rest are frozen until you upgrade, archive down to the limit or choose which codes to keep. A code you drop from the kept set can't be kept again for {cooldown, number} days."
+        "outcome": "You can't create more until you're back under it. You can archive, export and download codes on every plan. Whether codes over the limit stay editable and measured depends on when your paid plan ended, as in the cancellation case: before {from, date, long}, all the codes you had then do, for good, even after a later paid plan ends (codes made after that date follow the limit); from {from, date, long}, as many of them as Free includes for your workspace do and the rest are frozen until you upgrade, archive down to the limit or choose which codes to keep. A Pro preview that ends counts the same as a paid plan ending. A code can be kept once another is dropped, you can drop at most as many codes as Free includes every {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days."
       },
       "team": {
         "when": "A team owner's plan changes",
@@ -8316,7 +8316,7 @@
           "editDesignInPlayground": "Edit design in playground",
           "printReadyFile": "Print-ready PDF or EPS",
           "shortLinkCopied": "Short link copied",
-          "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting but can't be changed, and its scans aren't recorded. Archiving, exporting and downloading still work. Upgrade, or choose which codes to keep, to change it.",
+          "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting but can't be changed, and its scans aren't recorded. Pausing, resuming, archiving, exporting and downloading still work. Upgrade, or choose which codes to keep, to change it.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Choose which codes to keep"
         },
@@ -8918,7 +8918,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# code is frozen} other {# codes are frozen}}",
-          "body": "On Free this workspace may keep {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and it has {used, number}. Frozen codes keep redirecting, but can't be changed and their scans aren't recorded. The {limit, plural, one {code} other {# codes}} with the most scans stay editable and measured unless you choose others. Upgrade, or archive down to the limit, to thaw them all.",
+          "body": "On Free this workspace may keep {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. Frozen codes keep redirecting, but can't be changed and their scans aren't recorded; pausing, resuming, archiving, exporting and deleting still work. The {limit, plural, one {code} other {# codes}} with the most scans stay editable and measured unless you choose others. Upgrade, or archive down to the limit, to thaw them all.",
           "choose": "Choose which codes to keep",
           "upgrade": "Upgrade"
         },
@@ -8926,9 +8926,9 @@
           "allCodes": "All codes",
           "title": "Choose which codes to keep",
           "unlimited": "This workspace's plan has no limit on active codes, so no code is frozen.",
-          "intro": "On Free this workspace may keep {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and it has {used, number}. Pick up to {limit, number} to keep editable and measured. The rest keep redirecting but are frozen: they can't be changed and their scans aren't recorded. Slots you leave open go to the codes with the most scans. A code you drop can't be kept again for {cooldown, number} days.",
-          "nothingFrozen": "No code is frozen. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes you choose here stay editable and measured first.",
-          "chosenOfLimit": "{chosen, number} of {limit, number} chosen",
+          "intro": "On Free this workspace may keep {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. Pick which to keep: a code can be kept once another is dropped. The rest keep redirecting but are frozen: they can't be changed and their scans aren't recorded (pausing, resuming, archiving, exporting and deleting still work). Slots you leave open go to the codes with the most scans. You can drop at most {limit, number} codes from the kept set every {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days.",
+          "nothingFrozen": "No code is frozen, so there is nothing to choose here. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes with the most scans stay editable and measured, and you can choose others here.",
+          "chosenOfLimit": "{chosen, number} of {limit, number} kept",
           "viewOnly": "You have view-only access, so this can't be changed.",
           "scans": "{formatted} {count, plural, one {scan} other {scans}}",
           "frozen": "Frozen",
@@ -8940,7 +8940,10 @@
           "pageOf": "Page {page, number} of {pageCount, number} ({total} codes)",
           "previous": "Previous",
           "next": "Next",
-          "keepAgainOn": "Can be kept again on {date}"
+          "keepAgainOn": "Can be kept again on {date}",
+          "dropFirst": "Every slot is taken by codes on other pages. Untick a kept code on its page to drop it before keeping another.",
+          "dropsLeft": "You can drop {left, plural, =0 {no more codes} one {# more code} other {# more codes}} from the kept set before {date, date, long}.",
+          "exempt": "Codes made before {date} are always kept in this workspace and aren't listed; the limit applies to the codes made since."
         }
       },
       "files": {
@@ -9233,7 +9236,7 @@
             "proPreview": {
               "title": "Pro preview",
               "endsOn": "Ends on {date}.",
-              "whenItEnds": "Nothing stops working when it ends: your codes keep redirecting, and new things count against Free's limits again. AI art and AI chat stay at Free's allowance during the preview.",
+              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable and measured and the rest are frozen, as when a paid plan ends. AI art and AI chat stay at Free's allowance during the preview.",
               "buyToKeep": "To keep Pro after that, buy it here."
             }
           }
@@ -10468,6 +10471,7 @@
       "greeting": "Hi {name},",
       "ends": "Your free Pro preview ends on {date}. Nothing is charged.",
       "after": "Nothing you made stops working: your dynamic codes keep redirecting and your pages stay live. Your account goes back to Free, so new codes, pages and other things count against Free's limits again.",
+      "overLimit": "If you have more active codes than Free includes when it ends, only that many stay editable and measured (the ones you choose, else the most scanned); the rest keep redirecting but are frozen until you upgrade or choose which codes to keep.",
       "keep": "If you want to keep Pro, you can buy it before or after the preview ends.",
       "button": "See Pro prices",
       "reply": "If something got in the way, reply to this email. A person reads every reply.",
@@ -10513,7 +10517,7 @@
       "scanLimitMax": "The scan limit is too high",
       "planRequired": "Passwords, schedules, scan limits and fallback URLs are part of Pro.",
       "endBeforeStart": "The end date must be after the start date",
-      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Archiving, exporting, downloading and deleting still work."
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
     },
     "marketing": {
       "signIn": "Sign in to manage this code.",
@@ -10532,7 +10536,7 @@
         "conversions": "{plan, select, pro {Conversion tracking is a Pro feature.} business {Conversion tracking is a Business feature.} other {Conversion tracking isn't on your plan.}} You can still turn off or remove what's already set up.",
         "preciseLocation": "{plan, select, pro {Precise scan location is a Pro feature.} business {Precise scan location is a Business feature.} other {Precise scan location isn't on your plan.}} You can still turn off or remove what's already set up."
       },
-      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Archiving, exporting, downloading and deleting still work."
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
     },
     "landingPages": {
       "signIn": "Sign in to manage pages.",
@@ -10548,7 +10552,7 @@
       "signIn": "Sign in to manage dynamic QR codes.",
       "failed": "Something went wrong.",
       "nothingToUpdate": "Nothing to update",
-      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Archiving, exporting, downloading and deleting still work."
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
     },
     "customDomains": {
       "signIn": "Sign in to manage custom domains.",

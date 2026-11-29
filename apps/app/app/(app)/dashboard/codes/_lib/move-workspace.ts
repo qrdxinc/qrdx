@@ -9,7 +9,7 @@ import {
 } from "@repo/database";
 import { and, eq, isNull } from "drizzle-orm";
 import { dynamicCodeLimit } from "@/lib/code-limit";
-import { resyncFreeze } from "@/lib/freeze/server";
+import { clearFreezeMarks, resyncFreeze } from "@/lib/freeze/server";
 import {
   forbiddenText,
   WorkspaceActionError,
@@ -222,6 +222,9 @@ export async function moveCodeToWorkspace(
     throw limitError();
   }
 
+  // The cooldown belongs to the workspace left behind too (the batch above
+  // can't name a column an older database lacks; this tolerates it).
+  await clearFreezeMarks([id]);
   // A slot freed here may thaw a frozen code; the target's own rule applies.
   await resyncFreeze(scope);
   await resyncFreeze(targetScope);

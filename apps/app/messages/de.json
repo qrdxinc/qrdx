@@ -214,7 +214,6 @@
     },
     "proPreview": {
       "start": "Pro {days, number} Tage kostenlos testen",
-      "note": "Keine Karte nötig, und am Ende wird nichts abgebucht. KI-Art und KI-Chat bleiben bei dem Kontingent von Kostenlos.",
       "started": "Deine Pro-Vorschau läuft bis {date}.",
       "errors": {
         "alreadyUsed": "Du hast deine Pro-Vorschau schon genutzt.",
@@ -8744,7 +8743,6 @@
             "proPreview": {
               "title": "Pro-Vorschau",
               "endsOn": "Endet am {date}.",
-              "whenItEnds": "Wenn sie endet, funktioniert weiterhin alles: Deine Codes leiten weiter und neue Inhalte zählen wieder auf die Limits von Kostenlos. KI-Art und KI-Chat bleiben während der Vorschau auf dem Kontingent von Kostenlos.",
               "buyToKeep": "Um Pro danach zu behalten, kaufe es hier."
             }
           }

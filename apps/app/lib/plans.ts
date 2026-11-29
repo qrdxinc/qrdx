@@ -489,10 +489,19 @@ export function getPaidPlanForScope(scope: {
 // them over; instrumentation.ts and the auth route load it at start-up.
 registerPlanLimits(getPlanLimits);
 
-// A member change can change a workspace's plan with no billing event:
-// bring its frozen codes in line (lib/freeze). Imported late, because
-// lib/freeze reads this module.
-registerWorkspacePlanChangeListener(async (organizationId) => {
-  const { resyncFreeze } = await import("./freeze/server");
-  await resyncFreeze({ userId: "", organizationId });
+// A member change can change a workspace's plan with no billing event: the
+// plan is snapshotted before it, and after it a move from paid to Free is
+// stamped and the frozen codes are brought in line (lib/freeze/billing.ts).
+// Imported late, because lib/freeze reads this module.
+registerWorkspacePlanChangeListener({
+  before: async (organizationId) => {
+    const { freezeSnapshotBeforeMemberChange } = await import(
+      "./freeze/billing"
+    );
+    await freezeSnapshotBeforeMemberChange(organizationId);
+  },
+  after: async (organizationId) => {
+    const { applyFreezeAfterMemberChange } = await import("./freeze/billing");
+    await applyFreezeAfterMemberChange(organizationId);
+  },
 });

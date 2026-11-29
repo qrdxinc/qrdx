@@ -89,7 +89,10 @@ import {
   handRowsBackToCreators,
   initialWorkspaceId,
 } from "./workspace-hooks";
-import { notifyWorkspacePlanChange } from "./workspace-plan-change";
+import {
+  beforeWorkspacePlanChange,
+  notifyWorkspacePlanChange,
+} from "./workspace-plan-change";
 import { workspaceRoleGate, workspaceRoleHooks } from "./workspace-roles";
 import { workspaceTwoFactorGate } from "./workspace-two-factor";
 
@@ -400,13 +403,13 @@ export const auth = betterAuth({
           await assertDeletable(org.id);
           await handRowsBackToCreators(org.id);
         },
-        beforeRemoveMember: ({ member, organization: org }) => {
+        beforeRemoveMember: async ({ member, organization: org }) => {
           assertNotOwnMember(
             org.id,
             member.userId,
             "Nobody can be removed from their own workspace."
           );
-          return Promise.resolve();
+          await beforeWorkspacePlanChange(org.id);
         },
         beforeUpdateMemberRole: async (data) => {
           await workspaceRoleHooks.beforeUpdateMemberRole(data);
@@ -417,9 +420,11 @@ export const auth = betterAuth({
               "The person whose own workspace this is stays an owner."
             );
           }
+          await beforeWorkspacePlanChange(data.organization.id);
         },
         // A workspace's plan follows its owners and billing members
-        // (./plan.ts): the app re-checks what depends on it after a member
+        // (./plan.ts): the app snapshots it before a removal or a role
+        // change (above) and re-checks what depends on it after any member
         // change (./workspace-plan-change.ts).
         afterAddMember: ({ organization: org }) =>
           notifyWorkspacePlanChange(org?.id),

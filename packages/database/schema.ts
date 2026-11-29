@@ -1643,6 +1643,11 @@ export const qrCode = pgTable(
       table.id.desc().nullsFirst()
     ),
     index("qr_code_organization_id_idx").on(table.organizationId),
+    // The freeze's "is anything frozen here?" (apps/app/lib/freeze/server.ts
+    // anyFrozen), which a paid workspace's sync runs: a few rows at most.
+    index("qr_code_frozen_idx")
+      .on(table.organizationId)
+      .where(sql`${table.frozenAt} is not null`),
     index("qr_code_domain_id_idx").on(table.domainId),
     index("qr_code_folder_id_idx").on(table.folderId),
     index("qr_code_page_id_idx").on(table.pageId),

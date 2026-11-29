@@ -24,9 +24,12 @@ export type {
 // so do the workspaces they own or pay for (lib/plans.ts getPlan,
 // packages/auth/pro-preview.ts). AI art images and AI chat requests stay at
 // Free's allowance (getPaidPlanForScope, lib/subscription.ts). When it ends
-// nothing stops working: like a Pro subscription ending, limits only stop
-// new things (the Never-Hostage Guarantee). There is no expiry job: the row
-// simply stops counting after ends_at. Buying Pro works as before; the paid
+// every code keeps redirecting, and, like a Pro subscription ending, the
+// end counts as a move to Free: from the freeze's effective date, codes
+// over Free's limit are frozen until the workspace upgrades or chooses
+// which to keep (lib/freeze; the copy where the preview is offered, shown
+// and announced says so). There is no expiry job: the row simply stops
+// counting after ends_at. Buying Pro works as before; the paid
 // plan always wins.
 //
 // Only where this deployment sells Pro (lib/checkout-availability.ts): a

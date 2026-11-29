@@ -13,10 +13,15 @@
 // instead. A frozen code that is kept records scans from then on; nothing
 // is back-filled.
 //
-// Two bounds on changing the kept set (owner decisions, 29 Nov 2026):
+// Three bounds on changing the kept set (owner decisions, 29 Nov 2026):
 // - A code that leaves the kept set by the owner's change can't rejoin it
 //   for KEPT_COOLDOWN_DAYS (`keptLeftAt`); the set the system picks by
 //   scans never starts a cooldown. Upgrading clears it.
+// - The owner can drop at most `limit` codes from the kept set every
+//   KEPT_COOLDOWN_DAYS, and a code can only be kept once another has been
+//   dropped (lib/freeze/server.ts chooseKeptCodes), so at most that many
+//   codes can enter the kept set in that time: no script can give every
+//   code an edit window by rotating it through.
 // - A workspace that was on Free and over the limit before the effective
 //   date stays exempt for the codes it had then (`exempt`, stamped on the
 //   organization by the owner's one-time statement): those are always kept,
@@ -75,7 +80,7 @@ export function canKeepAgainAt(
  * as is.
  */
 export const FROZEN_CODE_MESSAGE =
-  "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Archiving, exporting, downloading and deleting still work.";
+  "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work.";
 
 /** What the rule needs to know about one active code. */
 export interface FreezeCode {

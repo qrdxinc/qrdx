@@ -101,7 +101,7 @@ export const API_ERRORS = [
     status: 402,
     meaning:
       "The code is frozen: its workspace moved to Free with more active codes than Free includes, so the code keeps redirecting but its destination, title, design, type and options can't be changed, and its scans aren't recorded (`frozen` is true on the code).",
-    fix: "Upgrade the workspace, or choose this code among the ones to keep (Codes → Choose which codes to keep in the dashboard). Archiving (`archived: true`) and deleting the code still work.",
+    fix: "Upgrade the workspace, or choose this code among the ones to keep (Codes → Choose which codes to keep in the dashboard). Archiving (`archived: true`), pausing, resuming and deleting the code still work.",
   },
   {
     code: "AI_ART_CREDITS_EXHAUSTED",

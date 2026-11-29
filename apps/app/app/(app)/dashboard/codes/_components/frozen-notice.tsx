@@ -31,7 +31,7 @@ export async function FrozenNotice({
         {t("title", { frozen: freeze.frozen })}
       </h2>
       <p className="text-muted-foreground">
-        {t("body", { used: freeze.used, limit: freeze.limit })}
+        {t("body", { counted: freeze.counted, limit: freeze.limit })}
       </p>
       <div className="flex flex-wrap gap-2">
         <Button asChild size="sm">

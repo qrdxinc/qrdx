@@ -214,7 +214,6 @@
     },
     "proPreview": {
       "start": "Prova Pro gratis per {days, number} giorni",
-      "note": "Non serve la carta e alla fine non ti viene addebitato nulla. AI art e AI chat restano entro il limite del piano Gratuito.",
       "started": "La tua anteprima Pro è attiva fino al {date}.",
       "errors": {
         "alreadyUsed": "Hai già usato la tua anteprima Pro.",
@@ -8744,7 +8743,6 @@
             "proPreview": {
               "title": "Anteprima Pro",
               "endsOn": "Termina il {date}.",
-              "whenItEnds": "Alla fine non smette di funzionare nulla: i tuoi codici continuano a reindirizzare e le nuove risorse tornano a contare nei limiti del piano Gratuito. Durante l’anteprima, arte AI e chat AI restano ai limiti del piano Gratuito.",
               "buyToKeep": "Per mantenere Pro dopo questa data, acquistalo qui."
             }
           }

@@ -26,7 +26,7 @@ import {
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { dynamicCodeLimit } from "@/lib/code-limit";
 import { HttpError } from "@/lib/error-response";
-import { assertNotFrozen, resyncFreeze } from "@/lib/freeze/server";
+import { resyncFreeze } from "@/lib/freeze/server";
 import { noteLimitUsage } from "@/lib/limit-notices";
 import { can } from "@/lib/permissions";
 import { assertCan } from "@/lib/permissions-server";
@@ -954,21 +954,16 @@ export async function setCodeTags(
 
 /**
  * Paused codes send visitors to the owner's fallback URL or a neutral
- * "paused" page (lib/redirect/lifecycle.ts). Available on every plan.
+ * "paused" page (lib/redirect/lifecycle.ts). Available on every plan, and
+ * on codes frozen over a Free limit too (lib/freeze): pausing and resuming
+ * change nothing about a code's destination, design or options, and a
+ * printed code must always be resumable.
  */
 export async function setPaused(
   scope: ActiveScope,
   ids: string[],
   paused: boolean,
 ) {
-  // Frozen over a Free limit (lib/freeze): pausing is an option; archive
-  // instead. The whole batch answers, so the person sees why.
-  const [frozen] = await db
-    .select({ id: qrCode.id, frozenAt: qrCode.frozenAt })
-    .from(qrCode)
-    .where(and(codesWhere(scope, ids), isNotNull(qrCode.frozenAt)))
-    .limit(1);
-  if (frozen) await assertNotFrozen(scope, frozen);
   const changed = await db
     .update(qrCode)
     .set({ pausedAt: paused ? new Date() : null })

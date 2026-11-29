@@ -214,7 +214,6 @@
     },
     "proPreview": {
       "start": "免费试用 Pro {days, number} 天",
-      "note": "无需绑定银行卡，试用结束时不会扣费。AI 绘图和 AI 对话的额度与免费版相同。",
       "started": "你的 Pro 试用有效期至 {date}。",
       "errors": {
         "alreadyUsed": "你已经使用过 Pro 试用。",
@@ -8744,7 +8743,6 @@
             "proPreview": {
               "title": "Pro 试用",
               "endsOn": "结束于 {date}。",
-              "whenItEnds": "试用结束后，所有功能都不会失效：您的二维码仍会继续跳转，新建内容将重新计入免费版的限额。试用期间，AI 绘图和 AI 对话仍按免费版的额度计算。",
               "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。"
             }
           }

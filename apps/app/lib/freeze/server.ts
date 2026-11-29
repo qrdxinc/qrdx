@@ -17,13 +17,13 @@ import {
   count,
   desc,
   eq,
+  gt,
   gte,
   inArray,
   isNotNull,
   isNull,
   like,
   lte,
-  notInArray,
   or,
   type SQL,
   sql,
@@ -37,6 +37,7 @@ import { ValidationError } from "@/types/errors";
 import {
   canKeepAgainAt,
   FREEZE_EFFECTIVE_AT,
+  FREEZE_EFFECTIVE_DATE_LABEL,
   FROZEN_CODE_MESSAGE,
   type FreezeCode,
   freezeApplies,
@@ -52,12 +53,13 @@ import {
 // never decide. Called after billing changes (./billing.ts), after a member
 // change (lib/plans.ts registers it with packages/auth), when codes are
 // archived, trashed, restored, deleted or moved, when the owner chooses
-// which codes to keep, when the dashboard shows the codes, and once more
-// before a frozen row refuses an edit or drops a scan, so a row left stale
-// by a plan change with no event heals itself.
+// which codes to keep, and once more before a frozen row refuses an edit or
+// drops a scan, so a row left stale by a plan change with no event heals
+// itself. Page renders read readFreezeStatus, which never throws and reads
+// nothing for a workspace on a paid plan.
 //
-// Two columns may not exist yet (their SQL in the pull request): the
-// cooldown (qr_code.kept_left_at) and the exemption
+// Two columns may not exist on an older database (their SQL in the pull
+// request): the cooldown (qr_code.kept_left_at) and the exemption
 // (organization.freeze_exempt_at). Every read and write of them here is
 // guarded: a missing column reads as "no cooldown" / "not exempt" and a
 // write is skipped (logged once), the way ./read.ts tolerates one.
@@ -73,11 +75,22 @@ export interface FreezeStatus {
   affected: boolean;
   /** Active codes the workspace may keep; null = unlimited */
   limit: number | null;
-  /** Active codes it has (archived and trashed ones don't count) */
-  used: number;
-  /** Of `used`, the frozen ones */
+  /** Active codes the limit applies to (an exempt workspace's pre-date codes never count) */
+  counted: number;
+  /** Of `counted`, the frozen ones */
   frozen: number;
+  /** On Free and over the limit before the effective date: its pre-date codes are always kept */
+  exempt: boolean;
 }
+
+/** Nothing applies: a paid or unlimited plan, or a status that couldn't be read. */
+const NOTHING: FreezeStatus = {
+  affected: false,
+  limit: null,
+  counted: 0,
+  frozen: 0,
+  exempt: false,
+};
 
 /** 402 CODE_FROZEN: the one answer every edit path gives a frozen code. */
 export function frozenError(): HttpError {
@@ -130,6 +143,16 @@ const activeCodesOf = (scope: FreezeScope): SQL =>
     isNull(qrCode.deletedAt),
   ) as SQL;
 
+/** The active codes the limit applies to: all of them, or, for an exempt workspace, those made on or after the date. */
+const countedCodesOf = (
+  scope: FreezeScope,
+  exempt: boolean,
+  effectiveAt: Date,
+): SQL =>
+  exempt
+    ? (and(activeCodesOf(scope), gte(qrCode.createdAt, effectiveAt)) as SQL)
+    : activeCodesOf(scope);
+
 async function frozenAtOf(id: string): Promise<Date | null> {
   const [row] = await db
     .select({ frozenAt: qrCode.frozenAt })
@@ -155,25 +178,32 @@ export async function assertNotFrozen(
 }
 
 /**
- * The same for a hosted page: a page opened by a frozen code can't be
- * republished, since the page is what the code opens (landing-pages.ts
- * publishPage).
+ * The same for a hosted page: a page opened only by frozen codes can't be
+ * republished, since the page is what those codes open (landing-pages.ts
+ * publishPage). A page that a kept code opens too stays editable: that
+ * code's content must stay editable, and no new code can be made to share
+ * a page while the workspace is over its limit.
  */
 export async function assertPageNotFrozen(
   scope: FreezeScope,
   pageId: string,
 ): Promise<void> {
-  const frozenCodeOf = async () =>
-    (
-      await db
-        .select({ id: qrCode.id })
-        .from(qrCode)
-        .where(and(eq(qrCode.pageId, pageId), isNotNull(qrCode.frozenAt)))
-        .limit(1)
-    )[0];
-  if (!(await frozenCodeOf())) return;
+  const openers = () =>
+    db
+      .select({ id: qrCode.id, frozenAt: qrCode.frozenAt })
+      .from(qrCode)
+      .where(
+        and(
+          eq(qrCode.pageId, pageId),
+          isNull(qrCode.archivedAt),
+          isNull(qrCode.deletedAt),
+        ),
+      );
+  const onlyFrozen = (rows: { frozenAt: Date | null }[]) =>
+    rows.length > 0 && rows.every((row) => row.frozenAt);
+  if (!onlyFrozen(await openers())) return;
   await syncFreeze(scope);
-  if (await frozenCodeOf()) throw frozenError();
+  if (onlyFrozen(await openers())) throw frozenError();
 }
 
 /** The people whose subscriptions set the workspace's plan (lib/plans.ts). */
@@ -197,10 +227,10 @@ async function payersOf(scope: FreezeScope): Promise<string[]> {
 /**
  * When the workspace's paid plan last ended, or null when it never did (or
  * did before the stamp existed). The latest of exact times: the stamp the
- * billing webhook wrote (organization.moved_to_free_at, ./billing.ts), the
- * end of a payer's grace after a failed payment, and the end of a payer's
- * Pro preview (lib/pro-preview.ts); the last two pass by the clock, with
- * no event, and are read from their rows.
+ * billing webhook or a member change wrote (organization.moved_to_free_at,
+ * ./billing.ts), the end of a payer's grace after a failed payment, and
+ * the end of a payer's Pro preview (lib/pro-preview.ts); the last two pass
+ * by the clock, with no event, and are read from their rows.
  */
 export async function movedToFreeAt(
   scope: FreezeScope,
@@ -331,16 +361,35 @@ async function setKeptLeftAt(ids: string[], at: Date | null): Promise<void> {
   }
 }
 
+/**
+ * Resets everything the rule wrote on these codes: the freeze, the choice
+ * and the cooldown. For a code moved to another workspace, whose rule then
+ * applies afresh (dashboard/codes/_lib/move-workspace.ts).
+ */
+export async function clearFreezeMarks(ids: string[]): Promise<void> {
+  for (const part of chunks(ids)) {
+    await db
+      .update(qrCode)
+      .set({ frozenAt: null, keptOnFreeAt: null, ...keepUpdatedAt() })
+      .where(inArray(qrCode.id, part));
+  }
+  await setKeptLeftAt(ids, null);
+}
+
 async function thawAll(scope: FreezeScope): Promise<void> {
-  if (!(await anyFrozen(scope))) return;
   await db
     .update(qrCode)
     .set({ frozenAt: null, ...keepUpdatedAt() })
     .where(and(codesOf(scope), isNotNull(qrCode.frozenAt)));
 }
 
-/** Upgrading clears everything: the choices and the cooldowns too. */
-async function clearChoices(scope: FreezeScope): Promise<void> {
+/**
+ * Paying again clears everything the owner set while on Free: the choices
+ * and the cooldowns. The billing webhook runs it after a thaw
+ * (./billing.ts); a paid workspace's sync runs it when it still had a
+ * frozen row.
+ */
+export async function clearFreezeChoices(scope: FreezeScope): Promise<void> {
   await db
     .update(qrCode)
     .set({ keptOnFreeAt: null, ...keepUpdatedAt() })
@@ -356,16 +405,23 @@ async function clearChoices(scope: FreezeScope): Promise<void> {
   );
 }
 
+/** A workspace back on a paid plan that still has a frozen row: thaw it all and clear what was set on Free. */
+async function thawWorkspace(scope: FreezeScope): Promise<void> {
+  await thawAll(scope);
+  await clearFreezeChoices(scope);
+}
+
 /**
  * Brings the workspace's rows in line with the rule, and says where it
- * stands. Cheap when nothing applies: a workspace on a paid plan, under its
- * limit, or on Free from before the effective date reads a count and a
- * stamp and writes nothing (unless rows were frozen earlier, which it
- * thaws). An affected workspace whose frozen count already matches is left
- * as it is without reading its codes (frozen codes gain no scans, so the
- * ranking can't change); `force` re-splits anyway, after a choice. Pass
- * `plan` when it's already known. Callers that can't fail on it use
- * resyncFreeze.
+ * stands. A workspace on a paid or unlimited plan reads one row at most
+ * (is anything frozen?) and writes only to thaw what an earlier move to
+ * Free left behind. A Free workspace under its limit, or from before the
+ * effective date, reads a count and a stamp and writes nothing (unless rows
+ * were frozen earlier, which it thaws). An affected workspace whose frozen
+ * count already matches is left as it is without reading its codes (frozen
+ * codes gain no scans, so the ranking can't change); `force` re-splits
+ * anyway, after a choice. Pass `plan` when it's already known. Page renders
+ * use readFreezeStatus instead.
  */
 export async function syncFreeze(
   scope: FreezeScope,
@@ -377,13 +433,20 @@ export async function syncFreeze(
   }: { plan?: Plan; now?: Date; effectiveAt?: Date; force?: boolean } = {},
 ): Promise<FreezeStatus> {
   const plan = known ?? (await getPlanForScope(scope));
+  if (plan !== "free") {
+    // A paid workspace never stays frozen.
+    if (await anyFrozen(scope)) await thawWorkspace(scope);
+    return NOTHING;
+  }
   const { limit } = await dynamicCodeLimit(
     { userId: scope.userId, organizationId: scope.organizationId ?? "" },
     plan,
   );
-  const capped = plan === "free" && Number.isFinite(limit);
-  const used = await countWhere(activeCodesOf(scope));
-  const moved = capped ? await movedToFreeAt(scope, now) : null;
+  if (!Number.isFinite(limit)) {
+    if (await anyFrozen(scope)) await thawWorkspace(scope);
+    return NOTHING;
+  }
+  const moved = await movedToFreeAt(scope, now);
   const applies = freezeApplies({
     plan,
     limit,
@@ -392,16 +455,11 @@ export async function syncFreeze(
   });
   const exempt = applies ? await isExempt(scope) : false;
   // An exempt workspace's codes from before the date never count.
-  const counted = exempt
-    ? await countWhere(
-        and(activeCodesOf(scope), gte(qrCode.createdAt, effectiveAt)) as SQL,
-      )
-    : used;
+  const counted = await countWhere(countedCodesOf(scope, exempt, effectiveAt));
   const affected = applies && counted > limit;
-  const status = { limit: capped ? limit : null, used };
+  const status = { limit, counted, exempt };
   if (!affected) {
-    await thawAll(scope);
-    if (plan !== "free") await clearChoices(scope);
+    if (await anyFrozen(scope)) await thawAll(scope);
     return { ...status, affected: false, frozen: 0 };
   }
 
@@ -460,6 +518,31 @@ export async function syncFreeze(
 }
 
 /**
+ * The status a page shows (the codes list, a code's page, Plan & usage,
+ * "Choose which codes to keep"). A workspace on a paid plan reads nothing:
+ * the rule can't apply to it, and a row left frozen heals where it matters
+ * (an edit, a scan, the webhook, a member change). A Free workspace is
+ * brought in line, and a failure never fails the page: it's logged and
+ * reads as "nothing frozen".
+ */
+export async function readFreezeStatus(
+  scope: FreezeScope,
+  plan?: Plan,
+): Promise<FreezeStatus> {
+  const known = plan ?? (await getPlanForScope(scope));
+  if (known !== "free") return NOTHING;
+  try {
+    return await syncFreeze(scope, { plan: known });
+  } catch (error) {
+    logError(error as Error, {
+      action: "freeze.render",
+      organizationId: scope.organizationId,
+    });
+    return NOTHING;
+  }
+}
+
+/**
  * syncFreeze after a change that can move codes in or out of the active
  * set (archive, trash, restore, delete, a move between workspaces) or
  * change the plan (a member change): a failure is logged, never thrown, so
@@ -509,15 +592,16 @@ export interface KeepableCode {
 
 export interface KeepableCodesPage {
   codes: KeepableCode[];
-  /** Active codes in the workspace */
+  /** Active codes the limit applies to */
   total: number;
-  /** Of them, chosen by the owner */
-  chosen: number;
+  /** Of them, kept (editable and measured) now */
+  kept: number;
 }
 
 /**
- * A page of the workspace's active codes, most scans first, newest on a
+ * A page of the codes the limit applies to, most scans first, newest on a
  * tie (the rule's own order), so a large workspace never loads every code.
+ * An exempt workspace's pre-date codes are always kept and aren't listed.
  */
 export async function listKeepableCodes(
   scope: FreezeScope,
@@ -525,9 +609,18 @@ export async function listKeepableCodes(
     limit = 50,
     offset = 0,
     now = new Date(),
-  }: { limit?: number; offset?: number; now?: Date } = {},
+    exempt = false,
+    effectiveAt = FREEZE_EFFECTIVE_AT,
+  }: {
+    limit?: number;
+    offset?: number;
+    now?: Date;
+    exempt?: boolean;
+    effectiveAt?: Date;
+  } = {},
 ): Promise<KeepableCodesPage> {
-  const [rows, total, chosen] = await Promise.all([
+  const where = countedCodesOf(scope, exempt, effectiveAt);
+  const [rows, total, kept] = await Promise.all([
     db
       .select({
         id: qrCode.id,
@@ -539,14 +632,12 @@ export async function listKeepableCodes(
         keptOnFreeAt: qrCode.keptOnFreeAt,
       })
       .from(qrCode)
-      .where(activeCodesOf(scope))
+      .where(where)
       .orderBy(desc(qrCode.scanCount), desc(qrCode.createdAt), desc(qrCode.id))
       .limit(limit)
       .offset(offset),
-    countWhere(activeCodesOf(scope)),
-    countWhere(
-      and(activeCodesOf(scope), isNotNull(qrCode.keptOnFreeAt)) as SQL,
-    ),
+    countWhere(where),
+    countWhere(and(where, isNull(qrCode.frozenAt)) as SQL),
   ]);
   const cooldowns = await keptLeftAtOf(rows.map((row) => row.id));
   return {
@@ -562,7 +653,52 @@ export async function listKeepableCodes(
         canKeepAgainAt(cooldowns.get(row.id), now)?.toISOString() ?? null,
     })),
     total,
-    chosen,
+    kept,
+  };
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** How many more codes the owner may drop from the kept set now, and when the count resets. */
+export interface KeptChangeBudget {
+  /** Drops left in the current KEPT_COOLDOWN_DAYS */
+  dropsLeft: number;
+  /** When the oldest recent drop stops counting (ISO); null when none counts */
+  resetAt: string | null;
+}
+
+/**
+ * The owner may drop at most `limit` codes from the kept set every
+ * KEPT_COOLDOWN_DAYS (the ones that left by their change carry
+ * kept_left_at), and a code can only be kept once another was dropped, so
+ * this bounds how many codes can be made editable by rotating them through.
+ */
+export async function keptChangeBudget(
+  scope: FreezeScope,
+  limit: number,
+  now = new Date(),
+): Promise<KeptChangeBudget> {
+  const cutoff = new Date(now.getTime() - KEPT_COOLDOWN_DAYS * DAY_MS);
+  const recent = await tolerating(
+    "qr_code.kept_left_at",
+    () =>
+      db
+        .select({ keptLeftAt: qrCode.keptLeftAt })
+        .from(qrCode)
+        .where(and(activeCodesOf(scope), gt(qrCode.keptLeftAt, cutoff))),
+    [] as { keptLeftAt: Date | null }[],
+  );
+  const times = recent.flatMap((row) =>
+    row.keptLeftAt ? [row.keptLeftAt.getTime()] : [],
+  );
+  return {
+    dropsLeft: Math.max(0, Math.floor(limit) - times.length),
+    resetAt:
+      times.length > 0
+        ? new Date(
+            Math.min(...times) + KEPT_COOLDOWN_DAYS * DAY_MS,
+          ).toISOString()
+        : null,
   };
 }
 
@@ -576,12 +712,14 @@ const LONG_DAY = new Intl.DateTimeFormat("en-GB", {
 /**
  * Saves the owner's choice a page at a time: `keep` are codes to keep
  * editable and measured, `drop` codes to stop keeping; codes on other
- * pages keep their choice. At most the limit may be chosen in all, every
- * id must be an active code of the workspace, and a code still in its
- * cooldown can't be kept. Then the rows are brought in line, and every
- * code that was kept before and is frozen now starts its cooldown (only
- * the owner's change does this; the set the system picks never does). The
- * caller checks the role (content.write).
+ * pages keep their place. Every id must be an active code the limit
+ * applies to. The kept set never grows past the limit: a code can only be
+ * kept once another was dropped, so nothing is displaced unseen. A code
+ * still in its cooldown can't be kept, and at most the limit's worth of
+ * codes may be dropped every KEPT_COOLDOWN_DAYS. Only the owner's drops
+ * start a cooldown; the set the system picks never does. While nothing is
+ * frozen there is no kept set to change: the choice is a no-op. The caller
+ * checks the role (content.write).
  */
 export async function chooseKeptCodes(
   scope: FreezeScope,
@@ -591,9 +729,17 @@ export async function chooseKeptCodes(
   const keepIds = [...new Set(keep)];
   const dropIds = [...new Set(drop)].filter((id) => !keepIds.includes(id));
   const ids = [...keepIds, ...dropIds];
+  const plan = await getPlanForScope(scope);
+  const { limit } = await dynamicCodeLimit(
+    { userId: scope.userId, organizationId: scope.organizationId ?? "" },
+    plan,
+  );
+  if (!Number.isFinite(limit)) return syncFreeze(scope, { plan, now });
+  // The workspace as it stands (a stale row isn't "kept").
+  const status = await syncFreeze(scope, { plan, now });
   if (ids.length > 0) {
     const found = await db
-      .select({ id: qrCode.id })
+      .select({ id: qrCode.id, createdAt: qrCode.createdAt })
       .from(qrCode)
       .where(and(activeCodesOf(scope), inArray(qrCode.id, ids)));
     if (found.length !== ids.length) {
@@ -603,23 +749,33 @@ export async function chooseKeptCodes(
         "One of the codes isn't an active code of this workspace.",
       );
     }
-  }
-  const plan = await getPlanForScope(scope);
-  const { limit } = await dynamicCodeLimit(
-    { userId: scope.userId, organizationId: scope.organizationId ?? "" },
-    plan,
-  );
-  if (Number.isFinite(limit)) {
-    const chosenElsewhere = await countWhere(
-      and(
-        activeCodesOf(scope),
-        isNotNull(qrCode.keptOnFreeAt),
-        ...(ids.length > 0 ? [notInArray(qrCode.id, ids)] : []),
-      ) as SQL,
-    );
-    if (chosenElsewhere + keepIds.length > limit) {
-      throw new ValidationError(`Choose up to ${limit} codes to keep.`);
+    if (
+      status.exempt &&
+      found.some(
+        (row) => row.createdAt.getTime() < FREEZE_EFFECTIVE_AT.getTime(),
+      )
+    ) {
+      throw new ValidationError(
+        `A code made before ${FREEZE_EFFECTIVE_DATE_LABEL} is always kept in this workspace: it can't be chosen or dropped.`,
+      );
     }
+  }
+  if (!status.affected) return status;
+
+  const counted = countedCodesOf(scope, status.exempt, FREEZE_EFFECTIVE_AT);
+  const keptBefore = new Set(
+    (
+      await db
+        .select({ id: qrCode.id })
+        .from(qrCode)
+        .where(and(counted, isNull(qrCode.frozenAt)))
+    ).map((row) => row.id),
+  );
+  const keptElsewhere = [...keptBefore].filter((id) => !ids.includes(id));
+  if (keptElsewhere.length + keepIds.length > limit) {
+    throw new ValidationError(
+      `Choose up to ${limit} codes to keep. Drop a kept code before keeping another.`,
+    );
   }
   const cooldowns = await keptLeftAtOf(keepIds);
   for (const id of keepIds) {
@@ -630,16 +786,22 @@ export async function chooseKeptCodes(
       );
     }
   }
-  // The kept set as it stands, after a sync (a stale row isn't "kept").
-  await syncFreeze(scope, { plan, now });
-  const keptBefore = new Set(
-    (
-      await db
-        .select({ id: qrCode.id })
-        .from(qrCode)
-        .where(and(activeCodesOf(scope), isNull(qrCode.frozenAt)))
-    ).map((row) => row.id),
-  );
+  // A kept code the owner drops leaves the set now, whatever its scans.
+  const leaving = dropIds.filter((id) => keptBefore.has(id));
+  if (leaving.length > 0) {
+    const budget = await keptChangeBudget(scope, limit, now);
+    if (leaving.length > budget.dropsLeft) {
+      const used = limit - budget.dropsLeft;
+      const when = budget.resetAt
+        ? LONG_DAY.format(new Date(budget.resetAt))
+        : LONG_DAY.format(
+            new Date(now.getTime() + KEPT_COOLDOWN_DAYS * DAY_MS),
+          );
+      throw new ValidationError(
+        `You can drop at most ${limit} codes from the kept set every ${KEPT_COOLDOWN_DAYS} days, and ${used} ${used === 1 ? "has" : "have"} left it in the last ${KEPT_COOLDOWN_DAYS} days. ${budget.dropsLeft > 0 ? `Drop at most ${budget.dropsLeft} now, or try again` : "Try again"} on ${when}.`,
+      );
+    }
+  }
   if (dropIds.length > 0) {
     for (const part of chunks(dropIds)) {
       await db
@@ -647,8 +809,6 @@ export async function chooseKeptCodes(
         .set({ keptOnFreeAt: null, ...keepUpdatedAt() })
         .where(and(codesOf(scope), inArray(qrCode.id, part)));
     }
-    // A kept code the owner drops leaves the set now, whatever its scans.
-    const leaving = dropIds.filter((id) => keptBefore.has(id));
     if (leaving.length > 0) await setKeptLeftAt(leaving, now);
   }
   if (keepIds.length > 0) {
@@ -665,14 +825,5 @@ export async function chooseKeptCodes(
         );
     }
   }
-  const status = await syncFreeze(scope, { plan, now, force: true });
-  const frozenAfter = await db
-    .select({ id: qrCode.id })
-    .from(qrCode)
-    .where(and(activeCodesOf(scope), isNotNull(qrCode.frozenAt)));
-  const left = frozenAfter
-    .map((row) => row.id)
-    .filter((id) => keptBefore.has(id));
-  if (left.length > 0) await setKeptLeftAt(left, now);
-  return status;
+  return syncFreeze(scope, { plan, now, force: true });
 }

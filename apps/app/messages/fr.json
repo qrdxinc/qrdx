@@ -214,7 +214,6 @@
     },
     "proPreview": {
       "start": "Essayez Pro gratuitement pendant {days, number} jours",
-      "note": "Aucune carte requise, et rien n’est facturé à la fin de l’essai. L’art IA et le chat IA restent limités au quota du plan Gratuit.",
       "started": "Votre aperçu Pro est actif jusqu’au {date}.",
       "errors": {
         "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
@@ -8744,7 +8743,6 @@
             "proPreview": {
               "title": "Aperçu Pro",
               "endsOn": "Se termine le {date}.",
-              "whenItEnds": "Rien ne cesse de fonctionner à la fin : vos codes continuent de rediriger, et les nouveaux éléments comptent de nouveau dans les limites du plan Gratuit. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’aperçu.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici."
             }
           }

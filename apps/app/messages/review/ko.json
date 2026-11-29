@@ -499,10 +499,6 @@
     "source": "930072f73e10",
     "status": "machine"
   },
-  "nav.proPreview.note": {
-    "source": "b541917bb822",
-    "status": "machine"
-  },
   "nav.proPreview.started": {
     "source": "4befaaf844e0",
     "status": "machine"
@@ -27837,10 +27833,6 @@
   },
   "app.dashboard.settings.usage.page.proPreview.endsOn": {
     "source": "138801b49890",
-    "status": "machine"
-  },
-  "app.dashboard.settings.usage.page.proPreview.whenItEnds": {
-    "source": "1d262533c097",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.buyToKeep": {

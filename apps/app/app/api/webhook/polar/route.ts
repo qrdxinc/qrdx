@@ -137,6 +137,17 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
           startedAt: subscription.startedAt,
         });
       await recordPlanChanges(userId, plansBefore);
+      // The failed-payment email or the new-customer note, after the
+      // response (lib/email/billing-notes.ts). Queued before the freeze
+      // step below, which may fail the delivery on purpose: on Polar's
+      // retry `before` already equals the new state and the note wouldn't
+      // be sent.
+      if (stored) sendBillingNotes(before, { id: data.id, ...stored });
+
+      // subscription_activated and subscription_canceled, after the response
+      // (lib/analytics/subscription-events.ts).
+      trackSubscriptionEvent(type, data);
+
       // Only when this snapshot was saved: an older, redelivered one changes
       // nothing, so it must not stamp a plan's end either.
       if (stored) {
@@ -146,13 +157,6 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
           pastDueSinceBefore: before?.pastDueSince ?? null,
         });
       }
-      // The failed-payment email or the new-customer note, after the
-      // response (lib/email/billing-notes.ts).
-      if (stored) sendBillingNotes(before, { id: data.id, ...stored });
-
-      // subscription_activated and subscription_canceled, after the response
-      // (lib/analytics/subscription-events.ts).
-      trackSubscriptionEvent(type, data);
 
       console.log("Processed Polar webhook:", {
         type,

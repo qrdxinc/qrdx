@@ -21,7 +21,7 @@ import {
   type Plan,
   planForSubscriptionProduct,
 } from "@/lib/plans";
-import { syncFreeze } from "./server";
+import { clearFreezeChoices, syncFreeze } from "./server";
 
 // The billing webhook (app/api/webhook/polar) is where a workspace's paid
 // plan ends: it stamps organization.moved_to_free_at with the exact time
@@ -45,6 +45,15 @@ import { syncFreeze } from "./server";
 // Stamping and freezing never fail the webhook (errors are logged). A thaw
 // that fails does: a workspace that pays and stays frozen is the one
 // outcome that can't wait, so the webhook answers 5xx and Polar retries.
+//
+// A team's plan can also end with no billing event: its paying owner hands
+// it to a free owner and leaves, or drops to admin (packages/auth's
+// organization hooks, the leave action and account deletion call
+// packages/auth/workspace-plan-change.ts around the change). The plan is
+// snapshotted before the change (freezeSnapshotBeforeMemberChange) and,
+// when it went from paid to Free, the workspace is stamped with the time
+// of the change and brought in line (applyFreezeAfterMemberChange), exactly
+// as after a cancellation.
 
 interface WorkspacePlans {
   /** Granting now (the grace of a failed payment counted by the clock) */
@@ -240,8 +249,10 @@ export async function applyFreezeAfterBilling(
   for (const [organizationId, plans] of after) {
     const scope = { userId, organizationId };
     if (plans.plan !== "free") {
-      // Loud: a paid workspace must never stay frozen.
+      // Loud: a paid workspace must never stay frozen. Paying again also
+      // clears the choices and cooldowns set while on Free.
       await syncFreeze(scope, { plan: plans.plan, now });
+      await clearFreezeChoices(scope);
       continue;
     }
     try {
@@ -261,5 +272,64 @@ export async function applyFreezeAfterBilling(
     } catch (error) {
       logError(error as Error, { action: "freeze.billing", organizationId });
     }
+  }
+}
+
+/** The plan a workspace resolves to now, read fresh (lib/plans.ts getOwnerPlanForOrganization, uncached). */
+async function workspacePlanNow(
+  organizationId: string,
+  now: Date,
+): Promise<Plan> {
+  const people = (await payersOf([organizationId])).get(organizationId) ?? [];
+  const plans = await plansOfPayers(people, now);
+  return highestPlan(people.map((id) => plans.get(id)?.plan ?? "free"));
+}
+
+/** Plans snapshotted before a member change, by workspace; read once after it. */
+const memberChangeSnapshots = new Map<string, { plan: Plan; at: number }>();
+/** A snapshot older than this (the change never finished) is ignored. */
+const SNAPSHOT_TTL_MS = 10 * 60 * 1000;
+
+/** Before a member change in `organizationId`: remembers the plan it resolves to now. Never throws. */
+export async function freezeSnapshotBeforeMemberChange(
+  organizationId: string,
+  now = new Date(),
+): Promise<void> {
+  try {
+    const plan = await workspacePlanNow(organizationId, now);
+    memberChangeSnapshots.set(organizationId, { plan, at: now.getTime() });
+  } catch (error) {
+    logError(error as Error, {
+      action: "freeze.member_change.snapshot",
+      organizationId,
+    });
+  }
+}
+
+/**
+ * After a member change in `organizationId`: when its plan went from paid
+ * to Free, stamps the move with the time of the change, then brings the
+ * codes in line. With no snapshot nothing is stamped (an older path), but
+ * the rows are still brought in line. Never throws.
+ */
+export async function applyFreezeAfterMemberChange(
+  organizationId: string,
+  now = new Date(),
+): Promise<void> {
+  const before = memberChangeSnapshots.get(organizationId);
+  memberChangeSnapshots.delete(organizationId);
+  const scope = { userId: "", organizationId };
+  try {
+    const plan = await workspacePlanNow(organizationId, now);
+    const fresh = before && now.getTime() - before.at < SNAPSHOT_TTL_MS;
+    if (fresh && before.plan !== "free" && plan === "free") {
+      await stampMovedToFree(organizationId, now);
+    }
+    await syncFreeze(scope, { plan, now });
+  } catch (error) {
+    logError(error as Error, {
+      action: "freeze.member_change",
+      organizationId,
+    });
   }
 }

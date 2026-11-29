@@ -20,9 +20,10 @@ import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { syncFreeze } from "@/lib/freeze/server";
+import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
+import { PRODUCT_FACTS } from "@/lib/product-facts";
 import { workspaceHref } from "@/lib/workspace-paths";
 
 export const metadata: Metadata = {
@@ -41,8 +42,8 @@ export default async function UsagePage({
   const tPreview = await getAppTranslations("nav.proPreview");
   const scope = await requireDashboardScope();
   // Codes frozen over a Free limit (lib/freeze) are brought in line first,
-  // so the meter and the notice below agree.
-  const freeze = await syncFreeze(scope);
+  // so the meter and the notice below agree; a failure never fails the page.
+  const freeze = await readFreezeStatus(scope);
   const [usage, { workspace }] = await Promise.all([
     getPlanUsage(scope),
     params,
@@ -152,7 +153,9 @@ export default async function UsagePage({
             {offerPreview && (
               <>
                 <br />
-                {tPreview("note")}
+                {tPreview("note", {
+                  freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+                })}
               </>
             )}
           </>
@@ -165,7 +168,9 @@ export default async function UsagePage({
         {previewEnds && (
           <div className="space-y-3 text-sm">
             <p className="text-muted-foreground text-pretty">
-              {t("proPreview.whenItEnds")}
+              {t("proPreview.whenItEnds", {
+                freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+              })}
             </p>
             {usage.checkoutOpen.pro && (
               <>

@@ -194,7 +194,8 @@ describe("syncFreeze", () => {
     expect(status).toEqual({
       affected: true,
       limit: LIMIT,
-      used: LIMIT + 2,
+      counted: LIMIT + 2,
+      exempt: false,
       frozen: 2,
     });
     expect(frozenIds()).toEqual(["code_0", "code_1"]);
@@ -210,7 +211,8 @@ describe("syncFreeze", () => {
     expect(status).toEqual({
       affected: false,
       limit: LIMIT,
-      used: 50,
+      counted: 50,
+      exempt: false,
       frozen: 0,
     });
     expect(frozenIds()).toEqual([]);
@@ -240,7 +242,8 @@ describe("syncFreeze", () => {
     expect(status).toEqual({
       affected: false,
       limit: null,
-      used: LIMIT + 2,
+      counted: 0,
+      exempt: false,
       frozen: 0,
     });
     expect(frozenIds()).toEqual([]);
@@ -424,13 +427,19 @@ describe("a frozen code", () => {
     await rejectsFrozen(restoreCodeVersion(scope, "code_0", "ver_1"));
   });
 
-  it("refuses precise location and pausing", async () => {
+  it("refuses precise location, but can be paused and resumed", async () => {
     await rejectsFrozen(setCodePreciseLocation(scope, "code_0", true));
-    await rejectsFrozen(setPaused(scope, ["code_5", "code_0"], true));
+    expect(await setPaused(scope, ["code_5", "code_0"], true)).toEqual({
+      updated: 2,
+    });
     expect(
-      (fakeDb.find("qrCode", { id: "code_5" }) as { pausedAt: Date | null })
+      (fakeDb.find("qrCode", { id: "code_0" }) as { pausedAt: Date | null })
         .pausedAt,
-    ).toBeNull();
+    ).not.toBeNull();
+    expect(await setPaused(scope, ["code_0"], false)).toEqual({
+      updated: 1,
+    });
+    expect(frozenIds()).toEqual(["code_0", "code_1"]);
   });
 
   it("leaves a kept code editable", async () => {
@@ -459,13 +468,16 @@ describe("a frozen code", () => {
 });
 
 describe("chooseKeptCodes", () => {
-  it("keeps the owner's choice and freezes the least scanned of the rest", async () => {
+  it("keeps the owner's choice in place of the code they drop", async () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2);
     await syncFreeze(scope);
-    const status = await chooseKeptCodes(scope, { keep: ["code_0"], drop: [] });
+    const status = await chooseKeptCodes(scope, {
+      keep: ["code_0"],
+      drop: ["code_11"],
+    });
     expect(status.frozen).toBe(2);
-    expect(frozenIds()).toEqual(["code_1", "code_2"]);
+    expect(frozenIds()).toEqual(["code_1", "code_11"]);
     expect(
       rows()
         .filter((row) => row.keptOnFreeAt)
@@ -476,12 +488,13 @@ describe("chooseKeptCodes", () => {
   it("replaces an earlier choice", async () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2);
-    await chooseKeptCodes(scope, { keep: ["code_0"], drop: [] });
+    await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_11"] });
     await chooseKeptCodes(scope, { keep: ["code_1"], drop: ["code_0"] });
-    expect(frozenIds()).toEqual(["code_0", "code_2"]);
+    expect(frozenIds()).toEqual(["code_0", "code_11"]);
     await chooseKeptCodes(scope, { keep: [], drop: ["code_1"] });
-    // code_0, code_1 and code_2 all left the kept set by the owner's hand.
-    expect(frozenIds()).toEqual(["code_0", "code_1", "code_2"]);
+    // code_0, code_1 and code_11 all left the kept set by the owner's hand,
+    // and a code in its cooldown takes no slot: one stays open.
+    expect(frozenIds()).toEqual(["code_0", "code_1", "code_11"]);
   });
 
   it("refuses more codes than the limit, and codes that aren't active here", async () => {
@@ -563,7 +576,7 @@ describe("the keep list", () => {
       "code_7",
     ]);
     expect(first.total).toBe(LIMIT + 2);
-    expect(first.chosen).toBe(0);
+    expect(first.kept).toBe(LIMIT);
     const last = await listKeepableCodes(scope, { limit: 5, offset: 10 });
     expect(last.codes.map((code) => code.id)).toEqual(["code_1", "code_0"]);
     expect(last.codes.every((code) => code.frozen)).toBe(true);
@@ -572,7 +585,7 @@ describe("the keep list", () => {
   it("saves a page at a time, keeping the other pages' choices, up to the limit", async () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2);
-    await chooseKeptCodes(scope, { keep: ["code_0"], drop: [] });
+    await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_11"] });
     await chooseKeptCodes(scope, { keep: ["code_1"], drop: ["code_5"] });
     expect(
       rows()
@@ -580,8 +593,9 @@ describe("the keep list", () => {
         .map((row) => row.id)
         .sort(),
     ).toEqual(["code_0", "code_1"]);
-    // code_5 left the kept set by the owner's hand; code_2 was displaced.
-    expect(frozenIds()).toEqual(["code_2", "code_5"]);
+    // code_11 and code_5 left the kept set by the owner's hand; nothing
+    // else moved.
+    expect(frozenIds()).toEqual(["code_11", "code_5"]);
     await expect(
       chooseKeptCodes(scope, {
         keep: Array.from({ length: LIMIT - 1 }, (_, i) => `code_${i + 2}`),

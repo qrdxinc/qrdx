@@ -19,27 +19,25 @@ export interface KeepPaging {
 }
 
 /**
- * One page of active codes with their scans, a checkbox each, and Save:
- * the page's checked codes are kept, its unchecked ones dropped; other
- * pages keep their choice. Starts from what is kept now (the owner's
- * choices, else the most-scanned), so saving without a change keeps
- * things as they are. At most `limit` chosen in all.
+ * One page of the codes the limit applies to, with their scans, a checkbox
+ * each, and Save: the page's checked codes are kept, its unchecked ones
+ * dropped; other pages keep their place. Starts from what is kept now, so
+ * saving without a change keeps things as they are. The kept set never
+ * grows past `limit`: the counter spans every page, so a code can only be
+ * kept once another is dropped, never by displacing one unseen.
  */
 export function KeepCodesForm({
   codes,
   limit,
-  affected,
-  chosenTotal,
+  keptTotal,
   paging,
   readOnly,
   upgradeHref,
 }: {
   codes: KeepableCode[];
   limit: number;
-  /** The rule applies and the workspace is over the limit */
-  affected: boolean;
-  /** Codes chosen by the owner across every page */
-  chosenTotal: number;
+  /** Kept codes across every page */
+  keptTotal: number;
   paging: KeepPaging;
   readOnly: boolean;
   upgradeHref: string;
@@ -48,22 +46,19 @@ export function KeepCodesForm({
   const locale = useLocale();
   const router = useRouter();
   const headingId = useId();
-  const chosenHere = codes.filter((code) => code.chosen).length;
+  const keptHere = codes.filter((code) => !code.frozen).length;
   const [selected, setSelected] = useState<Set<string>>(
-    () =>
-      new Set(
-        codes
-          .filter((code) => (affected ? !code.frozen : code.chosen))
-          .map((code) => code.id),
-      ),
+    () => new Set(codes.filter((code) => !code.frozen).map((code) => code.id)),
   );
   const [pending, startTransition] = useTransition();
   const [notice, setNotice] = useState<
     { kind: "saved" } | { kind: "error"; message: string } | null
   >(null);
-  // Chosen in all once this page is saved as it stands.
-  const chosen = chosenTotal - chosenHere + selected.size;
+  // Kept in all once this page is saved as it stands.
+  const chosen = keptTotal - keptHere + selected.size;
   const full = chosen >= limit;
+  // Every slot is taken by codes on other pages: drop one there first.
+  const dropElsewhere = full && keptHere === 0;
 
   const toggle = (id: string, checked: boolean) => {
     setNotice(null);
@@ -114,6 +109,9 @@ export function KeepCodesForm({
         </p>
         {readOnly && (
           <p className="text-muted-foreground text-sm">{t("viewOnly")}</p>
+        )}
+        {!readOnly && dropElsewhere && (
+          <p className="text-muted-foreground text-sm">{t("dropFirst")}</p>
         )}
       </div>
 

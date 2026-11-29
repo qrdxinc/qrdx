@@ -275,8 +275,6 @@ export async function updateCodeLifecycle(
         { limiter: updateLimiter, key: `code-lifecycle:user:${scope.userId}` },
       ]);
       const row = await findRow(scope, id);
-      // Frozen over a Free limit (lib/freeze): its options don't change.
-      await assertNotFrozen(scope, row);
 
       const values: Partial<typeof qrCode.$inferInsert> = {};
       if (password !== undefined) {
@@ -297,6 +295,15 @@ export async function updateCodeLifecycle(
         values.fallbackUrl = fallbackUrl;
       }
       if (Object.keys(values).length === 0) return toView(scope, row);
+      // Frozen over a Free limit (lib/freeze): its options don't change,
+      // with one exception: a printed code must never stay dark for billing
+      // reasons, so a start, an end date or a scan cap can still be cleared.
+      const onlyClears = Object.entries(values).every(
+        ([key, value]) =>
+          ["startsAt", "expiresAt", "scanLimit"].includes(key) &&
+          value === null,
+      );
+      if (!onlyClears) await assertNotFrozen(scope, row);
 
       // Setting or changing a control needs Pro; removing one never does.
       const setsControl = Object.values(values).some((value) => value !== null);
@@ -344,7 +351,12 @@ export async function updateCodeLifecycle(
   );
 }
 
-/** Pausing works on every plan: scans go to the fallback URL or a neutral page. */
+/**
+ * Pausing works on every plan: scans go to the fallback URL or a neutral
+ * page. A code frozen over a Free limit (lib/freeze) can be paused and
+ * resumed too: that changes nothing about where it points, how it looks or
+ * its options, and a printed code must always be resumable.
+ */
 export async function setCodePaused(
   input: z.input<typeof pauseSchema>,
   pageLocale?: string,
@@ -358,8 +370,6 @@ export async function setCodePaused(
       ]);
       const row = await findRow(scope, id);
       if (Boolean(row.pausedAt) === paused) return toView(scope, row);
-      // Frozen over a Free limit (lib/freeze): archive it instead.
-      await assertNotFrozen(scope, row);
 
       await snapshotCodeVersion(id, scope.userId);
       const [updated] = await db

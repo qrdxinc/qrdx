@@ -19,6 +19,7 @@ import { pricingHref } from "@/lib/checkout-surface";
 import { isMissingSchemaError } from "@/lib/community/tables";
 import { teamNotesUnsubscribeUrl } from "@/lib/events/unsubscribe";
 import { isFeatureAvailable } from "@/lib/feature-availability";
+import { FREEZE_EFFECTIVE_AT } from "@/lib/freeze/rule";
 import { emailIntl } from "@/lib/i18n/email";
 import { getMyActiveSubscription } from "@/lib/subscription";
 import { greetingName } from "./greeting";
@@ -200,6 +201,9 @@ export async function sendProPreviewReminders({
         subject: proPreviewEndingSubject(intl, account.endsAt),
         react: (
           <ProPreviewEndingEmail
+            codesOverLimitFreeze={
+              account.endsAt.getTime() >= FREEZE_EFFECTIVE_AT.getTime()
+            }
             endsAt={account.endsAt}
             firstName={greetingName(account.name, account.email).name}
             intl={intl}

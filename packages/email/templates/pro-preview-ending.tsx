@@ -15,6 +15,11 @@ export interface ProPreviewEndingEmailProps {
   senderName: string;
   /** When the preview ends */
   endsAt: Date | string;
+  /**
+   * The preview ends on or after the day codes over a Free limit freeze
+   * (apps/app/lib/freeze/rule.ts): one more sentence says so.
+   */
+  codesOverLimitFreeze?: boolean;
   /** The pricing page (absolute) */
   pricingUrl: string;
   /** Turns notes from the team off in one click */
@@ -44,6 +49,7 @@ export function ProPreviewEndingEmail({
   firstName,
   senderName,
   endsAt,
+  codesOverLimitFreeze = false,
   pricingUrl,
   unsubscribeUrl,
   recipient,
@@ -65,6 +71,9 @@ export function ProPreviewEndingEmail({
       </EmailText>
       <EmailText>{t("proPreviewEnding.ends", { date })}</EmailText>
       <EmailText>{t("proPreviewEnding.after")}</EmailText>
+      {codesOverLimitFreeze && (
+        <EmailText>{t("proPreviewEnding.overLimit")}</EmailText>
+      )}
       <EmailText>{t("proPreviewEnding.keep")}</EmailText>
       <EmailButton href={pricingUrl}>
         {t("proPreviewEnding.button")}

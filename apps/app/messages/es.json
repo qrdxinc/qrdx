@@ -214,7 +214,6 @@
     },
     "proPreview": {
       "start": "Prueba Pro gratis durante {days, number} días",
-      "note": "No necesitas tarjeta y no se cobra nada cuando termina. El arte con IA y el chat con IA se mantienen en el límite del plan Gratis.",
       "started": "Tu prueba de Pro está activa hasta el {date}.",
       "errors": {
         "alreadyUsed": "Ya usaste tu prueba de Pro.",
@@ -8744,7 +8743,6 @@
             "proPreview": {
               "title": "Prueba de Pro",
               "endsOn": "Termina el {date}.",
-              "whenItEnds": "Nada deja de funcionar cuando termina: tus códigos siguen redirigiendo y lo nuevo vuelve a contar para los límites de Gratis. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí."
             }
           }
