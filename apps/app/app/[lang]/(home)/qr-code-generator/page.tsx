@@ -3,12 +3,14 @@ import { Routing2, Ruler, TableDocument } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { TypeMarkCardArt } from "@/components/editor/type-mark";
-import type { AsciiVariant } from "@/components/fx/ascii-field";
 import { MockupImage } from "@/components/mockups/mockup-image";
 import { qrTypeGroupImages } from "@/components/mockups/visuals";
-import { GeneratorHubStrip } from "@/components/sections/page-codes/page-code-sections";
+import { CELL_PAD, RAIL_INSET } from "@/components/sections/frame";
+import {
+  GeneratorHubStrip,
+  SampleNote,
+} from "@/components/sections/page-codes/page-code-sections";
 import { SectionHeader } from "@/components/sections/section-header";
-import { SectionStrip } from "@/components/sections/section-strip";
 import { CardGrid, LinkCard } from "@/components/sections/tools/cards";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
 import {
@@ -25,18 +27,6 @@ import { QR_TYPE_GROUPS, QR_TYPES } from "@/lib/qr-types-content";
 import { HOSTED_QR_TYPES, hostedTypePath } from "@/lib/qr-types-content-hosted";
 
 const count = QR_TYPES.length;
-
-/** One backdrop per section, in page order, so neighbours never share one. */
-const PATTERNS: readonly AsciiVariant[] = [
-  "scan",
-  "topo",
-  "ramp",
-  "rain",
-  "halo",
-  "wave",
-  "noise",
-  "qr",
-];
 
 // "QR code types": the home page owns "QR code generator".
 export async function generateMetadata(): Promise<Metadata> {
@@ -73,18 +63,18 @@ export default async function QrTypesHubPage() {
   return (
     <main className="flex flex-col divide-y divide-border min-h-screen w-full">
       <ToolHero
-        pattern="qr"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: t("crumb"), path: "/qr-code-generator" },
         ]}
         title={t("hub.title")}
         intro={[t("hub.intro1", { count }), t("hub.intro2")]}
+        below={<GeneratorHubStrip />}
       >
-        <GeneratorHubStrip />
+        <SampleNote />
       </ToolHero>
 
-      {groups.map((group, index) => {
+      {groups.map((group) => {
         const items = types.filter((item) => item.group === group.id);
         if (items.length === 0) return null;
 
@@ -92,34 +82,31 @@ export default async function QrTypesHubPage() {
           <section
             key={group.id}
             aria-labelledby={`group-${group.id}`}
-            className="flex flex-col items-center w-full"
+            className="flex w-full flex-col"
           >
-            <SectionHeader
-              eyebrow={sections("generators")}
-              pattern={PATTERNS[index % PATTERNS.length]}
-            >
-              <h2
-                id={`group-${group.id}`}
-                className={cn(SECTION_TITLE, "text-center")}
-              >
+            <SectionHeader eyebrow={sections("generators")}>
+              <h2 id={`group-${group.id}`} className={SECTION_TITLE}>
                 {group.title}
               </h2>
-              <p className={cn(SECTION_LEDE, "text-center text-balance")}>
-                {group.description}
-              </p>
+              <p className={SECTION_LEDE}>{group.description}</p>
             </SectionHeader>
-            <div className="w-full px-10 py-12 grid gap-8 md:py-16 lg:grid-cols-3">
-              <MockupImage
-                {...qrTypeGroupImages[group.id]}
-                sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 100vw"
-                className="aspect-[3/2] object-cover lg:sticky lg:top-24 lg:self-start"
-              />
-              {/* The ruled grid sits beside the picture, so it keeps a
-                  hairline around it. */}
+            {/* The group's picture in a cell of its own, then its types as
+                ruled cells, all one grid rail to rail. */}
+            <div
+              className={cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-3")}
+            >
+              <div className={cn("bg-background", CELL_PAD)}>
+                <MockupImage
+                  bare
+                  {...qrTypeGroupImages[group.id]}
+                  sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 100vw"
+                  className="aspect-[3/2] object-cover lg:sticky lg:top-24"
+                />
+              </div>
               <CardGrid
                 count={items.length}
                 max={2}
-                className="min-w-0 border lg:col-span-2"
+                className="min-w-0 lg:col-span-2"
               >
                 {items.map((item) => (
                   <LinkCard
@@ -141,22 +128,14 @@ export default async function QrTypesHubPage() {
         );
       })}
 
-      <section
-        aria-labelledby="hosted"
-        className="flex flex-col items-center w-full"
-      >
-        <SectionHeader
-          eyebrow={sections("hostedPages")}
-          pattern={PATTERNS[groups.length % PATTERNS.length]}
-        >
-          <h2 id="hosted" className={cn(SECTION_TITLE, "text-center")}>
+      <section aria-labelledby="hosted" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("hostedPages")}>
+          <h2 id="hosted" className={SECTION_TITLE}>
             {t("hub.hostedTitle")}
           </h2>
-          <p className={cn(SECTION_LEDE, "text-center text-balance")}>
-            {t("hub.hostedDescription")}
-          </p>
+          <p className={SECTION_LEDE}>{t("hub.hostedDescription")}</p>
         </SectionHeader>
-        <CardGrid count={hosted.length + 1} className="mx-6">
+        <CardGrid count={hosted.length + 1} className={RAIL_INSET}>
           {hosted.map((item) => (
             <LinkCard
               key={item.slug}
@@ -185,26 +164,33 @@ export default async function QrTypesHubPage() {
         </CardGrid>
       </section>
 
-      <section aria-label={t("hub.moreTools")} className="flex w-full flex-col">
-        <SectionStrip label={sections("moreTools")} />
-        <CardGrid count={3} className="mx-6">
+      <section aria-labelledby="more-tools" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("moreTools")}>
+          <h2 id="more-tools" className={SECTION_TITLE}>
+            {t("hub.moreTools")}
+          </h2>
+        </SectionHeader>
+        <CardGrid count={3} className={RAIL_INSET}>
           <LinkCard
             href="/dynamic-qr-code"
             icon={Routing2}
             title={t("hub.dynamicTitle")}
             description={t("hub.dynamicDescription")}
+            className={CELL_PAD}
           />
           <LinkCard
             href="/tools/bulk"
             icon={TableDocument}
             title={t("hub.bulkTitle")}
             description={t("hub.bulkDescription")}
+            className={CELL_PAD}
           />
           <LinkCard
             href="/tools/print-size"
             icon={Ruler}
             title={t("hub.printTitle")}
             description={t("hub.printDescription")}
+            className={CELL_PAD}
           />
         </CardGrid>
       </section>

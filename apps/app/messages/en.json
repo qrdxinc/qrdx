@@ -1312,6 +1312,7 @@
     "tools": "Tools",
     "seeAll": "See all",
     "faq": "FAQ",
+    "faqElse": "Something else? Email <link>{email}</link>",
     "designFree": "Design a free QR code",
     "createDynamic": "Create a dynamic code",
     "newTag": "New",
@@ -3306,6 +3307,17 @@
     "title": "Free QR code API",
     "intro1": "Put a QR code anywhere a URL can go. One GET request to api.qrdx.dev returns the image itself: no account, no API key, no SDK. Colors, shapes, error correction and a logo go in the query string.",
     "intro2": "It draws with the same open-source engine as the QRdx playground. The same query always returns the same bytes, so responses are cached for a year and an image in a README, an email or a web page is served from the cache after the first request.",
+    "demoEyebrow": "Request",
+    "demoTitle": "One request, one SVG",
+    "demoDescription": "A plain GET returns the image. This is the API's real response to the request below, drawn element by element.",
+    "demo": {
+      "request": "request",
+      "status": "200 OK · image/svg+xml · {kilobytes} KB",
+      "response": "response",
+      "elements": "{shown, number} of {total, number} elements",
+      "urlLabel": "image URL",
+      "codeLabel": "The QR code in the response"
+    },
     "facts": {
       "noKey": "No key or signup",
       "rateLimit": "{perMinute, number} requests a minute per IP",
@@ -3461,6 +3473,7 @@
     "docsLink": "Dynamic QR code docs",
     "howEyebrow": "How it works",
     "howTitle": "A short link you can point somewhere else",
+    "howDescription": "The printed code holds a short link. Change where the link goes and the same code opens the new page.",
     "steps": {
       "create": {
         "title": "Create the code",
@@ -3473,6 +3486,36 @@
       "change": {
         "title": "Change it when you need to",
         "body": "Edit the destination and the next scan opens the new page. Each scan gets a 302 redirect that browsers don't cache, so a phone that scanned last week doesn't remember the old address."
+      }
+    },
+    "scansEyebrow": "Scans",
+    "scansTitle": "Every scan is counted",
+    "scansDescription": "Each scan opens the destination and adds one to the code's chart.",
+    "demos": {
+      "printedOnce": {
+        "example": "Example",
+        "label": "A printed QR code. It is never redrawn.",
+        "caption": "Scan for the menu",
+        "printedOnce": "printed once",
+        "sameCode": "same code · {count, number} destinations",
+        "opens": "opens",
+        "change": "Change",
+        "changeLabel": "Change where the code opens",
+        "save": "Save",
+        "saveLabel": "Save the new destination"
+      },
+      "scanLanding": {
+        "example": "Example numbers",
+        "codeLabel": "A printed QR code",
+        "landed": "A scan landed",
+        "scans": "scans, last {span}",
+        "spanWeek": "7 days",
+        "spanMonth": "30 days",
+        "chart": "Example chart: {total, number} scans over the last {span}",
+        "dayFirst": "{count, plural, one {# day ago} other {# days ago}}",
+        "dayLast": "today",
+        "range": "range",
+        "rangeLabel": "Chart range"
       }
     },
     "featuresEyebrow": "Features",

@@ -4,7 +4,6 @@ import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import {
   ArrowRight,
-  ArrowRight2,
   Chart,
   Code1,
   Edit2,
@@ -18,19 +17,32 @@ import {
 } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import {
+  CELL_PAD,
+  RAIL_INSET,
+  TEXT_CELL_PAD,
+  TEXT_MEASURE,
+} from "@/components/sections/frame";
+import { PrintedOnceDemo } from "@/components/sections/product/printed-once-demo";
+import {
+  PRINTED_CODE,
+  symbolFact,
+} from "@/components/sections/product/product-code";
+import { ScanLandingDemo } from "@/components/sections/product/scan-landing-demo";
 import { SectionHeader } from "@/components/sections/section-header";
-import { SectionStrip } from "@/components/sections/section-strip";
 import {
   CardGrid,
   type CardIcon,
   cellClass,
   IconTile,
   LinkCard,
+  SectionLink,
   textLinkClass,
 } from "@/components/sections/tools/cards";
 import { FaqList } from "@/components/sections/tools/faq-list";
-import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { HeroFacts, ToolHero } from "@/components/sections/tools/tool-hero";
 import {
   ITEM_TITLE,
   SECTION_LEDE,
@@ -62,6 +74,9 @@ import { SHORT_LINK_BASE } from "@/lib/short-links";
 // - the guarantee: app/[lang]/(home)/guarantee and lib/plans.ts
 // Custom domains are only mentioned where they can be added
 // (packages/availability/rules.ts).
+// The two demos (components/sections/product) draw a real code with the
+// engine and say on their face that their destinations and numbers are
+// examples; the band's "25×25 · M" is counted from that same code.
 
 const PATH = "/dynamic-qr-code";
 
@@ -96,9 +111,9 @@ interface Feature {
   needs: ((limits: PlanLimits) => boolean) | null;
 }
 
+// Analytics has its own section, beside the scan demo.
 const FEATURES: Feature[] = [
   { key: "edit", icon: Edit2, needs: null },
-  { key: "analytics", icon: Chart, needs: null },
   { key: "pages", icon: Mobile, needs: null },
   { key: "routing", icon: Routing2, needs: (limits) => limits.routing },
   { key: "controls", icon: Lock1, needs: (limits) => limits.linkControls },
@@ -247,14 +262,13 @@ export default async function DynamicQrCodePage() {
         }}
       />
       <ToolHero
-        pattern="halo"
-        focus={[0.5, 0.4]}
         crumbs={[
           { name: common("home"), path: "/" },
           { name: t("crumb"), path: PATH },
         ]}
         title={t("title")}
         intro={[t("intro1"), t("intro2", values)]}
+        below={<HeroFacts facts={facts} />}
       >
         <div className="flex flex-wrap items-center justify-center gap-2.5">
           <Button asChild>
@@ -267,75 +281,112 @@ export default async function DynamicQrCodePage() {
             <Link href="/pricing">{t("pricingCta")}</Link>
           </Button>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-          <ul className="contents">
-            {facts.map((fact) => (
-              <li key={fact} className="inline-flex items-center gap-1.5">
-                <TickCircle aria-hidden className="size-3.5" />
-                {fact}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/docs/dynamic-qr-codes"
-            className="inline-flex items-center gap-1 font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
-          >
-            {t("docsLink")}
-            <ArrowRight2 aria-hidden className="size-3.5" />
-          </Link>
-        </div>
+        <SectionLink href="/docs/dynamic-qr-codes">{t("docsLink")}</SectionLink>
       </ToolHero>
 
-      <section aria-labelledby="how" className="flex w-full flex-col">
-        <SectionHeader eyebrow={t("howEyebrow")} pattern="topo" align="start">
-          <h2 id="how" className={SECTION_TITLE}>
-            {t("howTitle")}
-          </h2>
-        </SectionHeader>
-        {/* The three steps as one ruled row, rail to rail. */}
-        <ol className="mx-6 grid gap-px bg-border md:grid-cols-3">
-          {STEPS.map((step, index) => (
-            <li
-              key={step}
-              className="flex flex-col gap-2 bg-background px-4 py-6"
+      <ClientMessages namespaces={["dynamicQrCode.demos"]}>
+        <section aria-labelledby="how" className="flex w-full flex-col">
+          <SectionHeader
+            eyebrow={t("howEyebrow")}
+            fact={symbolFact(PRINTED_CODE)}
+          >
+            <h2 id="how" className={SECTION_TITLE}>
+              {t("howTitle")}
+            </h2>
+            <p className={SECTION_LEDE}>{t("howDescription")}</p>
+          </SectionHeader>
+          {/* The three steps beside the printed code whose destination
+              changes, as one ruled row, rail to rail. */}
+          <div
+            className={cn(
+              RAIL_INSET,
+              "grid gap-px bg-border lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]",
+            )}
+          >
+            <ol className="flex flex-col divide-y bg-background">
+              {STEPS.map((step, index) => (
+                <li key={step} className={cn("flex gap-4", CELL_PAD)}>
+                  <span className="shrink-0 pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <h3 className={ITEM_TITLE}>{t(`steps.${step}.title`)}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+                      {t(`steps.${step}.body`, {
+                        example: `${shortHost}/q/aB3dE5f`,
+                      })}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="min-h-[24rem] bg-background">
+              <PrintedOnceDemo />
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="scans" className="flex w-full flex-col">
+          <SectionHeader eyebrow={t("scansEyebrow")}>
+            <h2 id="scans" className={SECTION_TITLE}>
+              {t("scansTitle")}
+            </h2>
+            <p className={SECTION_LEDE}>{t("scansDescription")}</p>
+          </SectionHeader>
+          {/* A scan landing on the chart, beside what the dashboard shows. */}
+          <div
+            className={cn(
+              RAIL_INSET,
+              "grid gap-px bg-border lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]",
+            )}
+          >
+            <div className="min-h-[22rem] bg-background">
+              <ScanLandingDemo />
+            </div>
+            <div
+              className={cn("flex flex-col gap-3 bg-background", TEXT_CELL_PAD)}
             >
-              <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className={ITEM_TITLE}>{t(`steps.${step}.title`)}</h3>
+              <IconTile icon={Chart} />
+              <h3 className={ITEM_TITLE}>{t("features.analytics.title")}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-                {t(`steps.${step}.body`, {
-                  example: `${shortHost}/q/aB3dE5f`,
-                })}
+                {t("features.analytics.body", values)}
               </p>
-            </li>
-          ))}
-        </ol>
-      </section>
+              <p className="mt-auto text-xs font-medium text-muted-foreground">
+                {t("planAll")}
+              </p>
+            </div>
+          </div>
+        </section>
+      </ClientMessages>
 
       <section aria-labelledby="features" className="flex w-full flex-col">
-        <SectionHeader
-          eyebrow={t("featuresEyebrow")}
-          pattern="qr"
-          align="start"
-        >
+        <SectionHeader eyebrow={t("featuresEyebrow")}>
           <h2 id="features" className={SECTION_TITLE}>
             {t("featuresTitle")}
           </h2>
           <p className={SECTION_LEDE}>{t("featuresDescription")}</p>
         </SectionHeader>
-        <CardGrid count={FEATURES.length} className="mx-6">
+        <CardGrid count={FEATURES.length} className={RAIL_INSET}>
           {FEATURES.map(({ key, icon, needs }) => {
             const { title, body } = featureCopy(key);
             return (
               <div
                 key={key}
-                className={cn(cellClass, "flex h-full flex-col gap-3 p-5")}
+                className={cn(
+                  cellClass,
+                  "flex h-full flex-col gap-3",
+                  CELL_PAD,
+                )}
               >
                 <IconTile icon={icon} />
                 <div className="flex min-w-0 flex-col gap-1.5">
                   <h3 className={ITEM_TITLE}>{title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+                  <p
+                    className={cn(
+                      "text-sm leading-relaxed text-muted-foreground text-pretty",
+                      TEXT_MEASURE,
+                    )}
+                  >
                     {body}
                   </p>
                 </div>
@@ -351,47 +402,56 @@ export default async function DynamicQrCodePage() {
       </section>
 
       <section aria-labelledby="free" className="flex w-full flex-col">
-        <SectionStrip label={t("freeEyebrow")} />
-        <div className="grid w-full gap-8 px-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-12">
-          <div className="flex flex-col gap-4">
-            <div className="flex max-w-2xl flex-col gap-2">
-              <h2 id="free" className={SECTION_TITLE}>
-                {t("freeTitle")}
-              </h2>
-              <p className={SECTION_LEDE}>{t("freeDescription")}</p>
-            </div>
-            <Link href="/pricing" className={`${textLinkClass} w-fit text-sm`}>
-              {t("freeLink")}
-            </Link>
-          </div>
-          <ul className="self-start border-t">
-            {FREE_ITEMS.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3 border-b py-3.5 text-sm text-foreground"
-              >
-                <TickCircle
-                  aria-hidden
-                  className="mt-0.5 size-4 shrink-0 text-foreground/70"
-                />
-                {t(`freeItems.${item}`, values)}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <SectionHeader
+          eyebrow={t("freeEyebrow")}
+          action={<SectionLink href="/pricing">{t("freeLink")}</SectionLink>}
+        >
+          <h2 id="free" className={SECTION_TITLE}>
+            {t("freeTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("freeDescription")}</p>
+        </SectionHeader>
+        <ul
+          className={cn(
+            RAIL_INSET,
+            "grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3",
+          )}
+        >
+          {FREE_ITEMS.map((item) => (
+            <li
+              key={item}
+              className={cn(
+                "flex items-start gap-3 bg-background text-sm text-foreground text-pretty",
+                CELL_PAD,
+              )}
+            >
+              <TickCircle
+                aria-hidden
+                className="mt-0.5 size-4 shrink-0 text-foreground/70"
+              />
+              {t(`freeItems.${item}`, values)}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="guarantee" className="flex w-full flex-col">
-        <SectionStrip label={t("guaranteeEyebrow")} />
+        <SectionHeader eyebrow={t("guaranteeEyebrow")}>
+          <h2 id="guarantee" className={SECTION_TITLE}>
+            {t("guaranteeTitle")}
+          </h2>
+        </SectionHeader>
         {/* The guarantee and the static case side by side as one ruled
             pair, rail to rail. */}
-        <div className="mx-6 grid gap-px bg-border lg:grid-cols-2">
-          <div className="flex h-full flex-col gap-4 bg-background px-4 py-8 md:px-8">
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-2")}>
+          <div
+            className={cn(
+              "flex h-full flex-col gap-4 bg-background",
+              TEXT_CELL_PAD,
+            )}
+          >
             <IconTile icon={ShieldTick} />
             <div className="flex flex-col gap-2">
-              <h2 id="guarantee" className={cn("text-xl", ITEM_TITLE)}>
-                {t("guaranteeTitle")}
-              </h2>
               <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
                 {t("guaranteeBody", {
                   freezeFromDate: PRODUCT_FACTS.freezeFromDate,
@@ -413,10 +473,15 @@ export default async function DynamicQrCodePage() {
               </Link>
             </div>
           </div>
-          <div className="flex h-full flex-col gap-4 bg-background px-4 py-8 md:px-8">
+          <div
+            className={cn(
+              "flex h-full flex-col gap-4 bg-background",
+              TEXT_CELL_PAD,
+            )}
+          >
             <IconTile icon={Edit2} />
             <div className="flex flex-col gap-2">
-              <h2 className={cn("text-xl", ITEM_TITLE)}>{t("staticTitle")}</h2>
+              <h3 className={ITEM_TITLE}>{t("staticTitle")}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
                 {t("staticBody")}
               </p>
@@ -437,13 +502,12 @@ export default async function DynamicQrCodePage() {
       </section>
 
       <section aria-labelledby="more" className="flex w-full flex-col">
-        <SectionStrip label={sections("more")} />
-        <div className="px-10 pt-12 pb-8 md:pt-14">
+        <SectionHeader eyebrow={sections("more")}>
           <h2 id="more" className={SECTION_TITLE}>
             {t("moreTitle")}
           </h2>
-        </div>
-        <CardGrid count={more.length} className="mx-6">
+        </SectionHeader>
+        <CardGrid count={more.length} className={RAIL_INSET}>
           {more.map(({ href, key, icon }) => (
             <LinkCard
               key={key}
@@ -451,6 +515,7 @@ export default async function DynamicQrCodePage() {
               icon={icon}
               title={t(`more.${key}Title`)}
               description={t(`more.${key}Body`)}
+              className={CELL_PAD}
             />
           ))}
         </CardGrid>
