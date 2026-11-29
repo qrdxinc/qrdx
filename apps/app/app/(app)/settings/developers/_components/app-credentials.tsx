@@ -11,18 +11,12 @@ import {
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Refresh2 } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { CopyButton } from "@/app/(app)/dashboard/webhooks/_components/event-checkboxes";
+import { PageSection } from "@/components/app-shell/page-section";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { regenerateOAuthAppSecretAction } from "../_lib/actions";
 import { formatDate } from "./format";
@@ -66,12 +60,12 @@ export function AppCredentials({
     });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("credentials")}</CardTitle>
-        <CardDescription>{t("sendBothWithEveryToken")}</CardDescription>
-      </CardHeader>
-      <CardContent className="divide-y">
+    <PageSection
+      description={t("sendBothWithEveryToken")}
+      id="credentials"
+      title={t("credentials")}
+    >
+      <div className="divide-y">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
           <div className="min-w-0 space-y-1">
             <p className="text-sm font-medium">{t("clientId")}</p>
@@ -101,7 +95,7 @@ export function AppCredentials({
             </Button>
           )}
         </div>
-      </CardContent>
+      </div>
 
       <AlertDialog onOpenChange={setConfirming} open={confirming}>
         <AlertDialogContent>
@@ -129,6 +123,6 @@ export function AppCredentials({
         onClose={() => setSecret(null)}
         title={t("newClientSecret")}
       />
-    </Card>
+    </PageSection>
   );
 }

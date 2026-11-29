@@ -1,11 +1,5 @@
 import { database as db, landingPage, qrCode } from "@repo/database";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { and, eq } from "drizzle-orm";
 import { ExportSquare as ExternalLink, Edit2 as Pencil } from "iconsax-reactjs";
 import Link from "next/link";
@@ -13,6 +7,7 @@ import {
   requireDashboardScope,
   scopeWhere,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { PageSection } from "@/components/app-shell/page-section";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { getTemplate } from "@/lib/landing/templates";
 import { can } from "@/lib/permissions";
@@ -43,30 +38,17 @@ export async function LandingPagePanel({ codeId }: { codeId: string }) {
 
   if (!row.pageId) {
     return (
-      <Card className="gap-2 py-4">
-        <CardHeader className="px-4">
-          <CardTitle className="text-base">{t("hostedPage")}</CardTitle>
-          <CardDescription>{t("thePageThisCodeOpened")}</CardDescription>
-        </CardHeader>
-      </Card>
+      <PageSection
+        description={t("thePageThisCodeOpened")}
+        title={t("hostedPage")}
+      />
     );
   }
 
   const label = getTemplate(row.type ?? "")?.label ?? "Page";
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="flex flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0 space-y-1">
-          <CardTitle className="text-base">{t("hostedPage")}</CardTitle>
-          <CardDescription className="sm:truncate">
-            {row.title
-              ? t("scansOpenTitle", { title: row.title, label })
-              : t("scansOpenYourPage", { label })}{" "}
-            {can(scope.role, "content.write")
-              ? t("editItAnytimeThePrinted")
-              : t("thePrintedCodeAlwaysOpens")}
-          </CardDescription>
-        </div>
+    <PageSection
+      action={
         <div className="flex shrink-0 gap-2">
           <Button asChild size="sm" variant="outline">
             <a
@@ -90,7 +72,18 @@ export async function LandingPagePanel({ codeId }: { codeId: string }) {
             </Link>
           </Button>
         </div>
-      </CardHeader>
-    </Card>
+      }
+      description={
+        <>
+          {row.title
+            ? t("scansOpenTitle", { title: row.title, label })
+            : t("scansOpenYourPage", { label })}{" "}
+          {can(scope.role, "content.write")
+            ? t("editItAnytimeThePrinted")
+            : t("thePrintedCodeAlwaysOpens")}
+        </>
+      }
+      title={t("hostedPage")}
+    />
   );
 }

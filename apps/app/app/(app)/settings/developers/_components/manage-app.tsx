@@ -11,18 +11,12 @@ import {
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { PageSection } from "@/components/app-shell/page-section";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import type { OAuthAppView } from "@/lib/oauth-apps/service";
 import {
@@ -100,16 +94,16 @@ export function AppDangerZone({
     });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("status")}</CardTitle>
-        <CardDescription>
-          {app.userCount > 0
-            ? t("peopleHaveAccess", { count: app.userCount })
-            : t("nobodyHasAuthorizedThisApp")}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="divide-y">
+    <PageSection
+      description={
+        app.userCount > 0
+          ? t("peopleHaveAccess", { count: app.userCount })
+          : t("nobodyHasAuthorizedThisApp")
+      }
+      id="status"
+      title={t("status")}
+    >
+      <div className="divide-y">
         <div className="flex items-start justify-between gap-4 pb-4">
           <div className="space-y-0.5">
             <Label htmlFor="oauth-app-active">{t("active")}</Label>
@@ -140,7 +134,7 @@ export function AppDangerZone({
             {t("deleteApp")}
           </Button>
         </div>
-      </CardContent>
+      </div>
 
       <AlertDialog onOpenChange={setConfirmDelete} open={confirmDelete}>
         <AlertDialogContent>
@@ -164,6 +158,6 @@ export function AppDangerZone({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
+    </PageSection>
   );
 }

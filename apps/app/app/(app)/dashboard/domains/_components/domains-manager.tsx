@@ -17,17 +17,9 @@ import {
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
-import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@repo/design-system/components/ui/empty";
 import { Input } from "@repo/design-system/components/ui/input";
@@ -37,7 +29,6 @@ import {
   TickCircle as CheckCircle2,
   Clock,
   Flash,
-  Global as Globe,
   Add as Plus,
   Refresh2 as RefreshCw,
   Trash as Trash2,
@@ -139,17 +130,18 @@ function DomainCard({
   const provider = oneClick?.providerName ?? null;
 
   return (
-    <Card className="gap-4 py-4">
-      <CardHeader className="px-4">
+    // One row of the domains list, divided from its neighbours by a hairline.
+    <li className="space-y-4 p-4">
+      <div>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <CardTitle className="font-mono text-base break-all">
+              <h3 className="font-mono text-base font-semibold break-all">
                 {domain.hostname}
-              </CardTitle>
+              </h3>
               <DomainStatusBadge verified={domain.verified} />
             </div>
-            <CardDescription>
+            <p className="text-muted-foreground text-sm">
               {domain.verified
                 ? t("shortLinksLookLikeHttps", {
                     hostname: domain.hostname,
@@ -160,7 +152,7 @@ function DomainCard({
                     ? t("providerCanAddRecords", { provider })
                     : t("yourProviderCanAddRecords")
                   : t("addTheseRecordsAtYour")}
-            </CardDescription>
+            </p>
           </div>
           {canManage && (
             <div className="flex shrink-0 gap-1">
@@ -191,8 +183,8 @@ function DomainCard({
             </div>
           )}
         </div>
-      </CardHeader>
-      <CardContent className="space-y-3 px-4">
+      </div>
+      <div className="space-y-3">
         {oneClick && (
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
             <Button asChild className="w-full sm:w-auto">
@@ -213,10 +205,10 @@ function DomainCard({
         {domain.message && (
           <p
             className={cn(
-              "rounded-md p-3 text-sm",
+              "text-sm",
               domain.verified
-                ? "bg-muted"
-                : "bg-amber-500/10 text-amber-800 dark:text-amber-300",
+                ? "text-muted-foreground"
+                : "text-amber-800 dark:text-amber-300",
             )}
           >
             {domain.verified
@@ -251,8 +243,8 @@ function DomainCard({
             </Button>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </li>
   );
 }
 
@@ -406,7 +398,7 @@ export function DomainsManager({
   }, [connectReturn, domains, pathname, router, t]);
 
   const renderCards = (offers: DomainConnectOffers) => (
-    <div className="space-y-3">
+    <ul className="divide-y rounded-lg border">
       {domains.map((domain) => (
         <DomainCard
           busy={
@@ -421,7 +413,7 @@ export function DomainsManager({
           verifying={busyId === domain.id}
         />
       ))}
-    </div>
+    </ul>
   );
 
   const confirmRemove = () => {
@@ -442,62 +434,60 @@ export function DomainsManager({
   return (
     <div className="space-y-4">
       {canManage ? (
-        <Card className="gap-3 py-4">
-          <CardContent className="px-4">
-            <form className="space-y-2" onSubmit={add}>
-              <Label htmlFor="custom-domain">{t("addADomain")}</Label>
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <Input
-                  autoCapitalize="none"
-                  autoComplete="off"
-                  disabled={!canAdd || isAdding}
-                  id="custom-domain"
-                  inputMode="url"
-                  maxLength={300}
-                  onChange={(event) => setHostname(event.target.value)}
-                  placeholder="go.yourbrand.com"
-                  spellCheck={false}
-                  value={hostname}
-                />
-                <Button
-                  disabled={!canAdd || isAdding || !hostname.trim()}
-                  type="submit"
-                >
-                  <Plus />
-                  {isAdding ? t("adding") : t("addDomain")}
-                </Button>
-              </div>
-              {canAdd || limit === 0 ? (
-                <p className="text-muted-foreground text-xs">
-                  {canAdd
-                    ? t("aSubdomainSuchAsGo")
-                    : t("addingDomainsNeedsProOr")}
-                </p>
-              ) : (
-                <InlineLimit
-                  className="mt-1"
-                  fallback={
-                    <p className="text-muted-foreground text-xs">
-                      {t("youveAddedValueTheMost", {
-                        count: limit,
-                      })}
-                    </p>
-                  }
-                  meterId="customDomains"
-                  used={domains.length}
-                />
-              )}
-              {addError && (
-                <p
-                  className="bg-destructive/10 text-destructive rounded-md p-3 text-sm"
-                  role="alert"
-                >
-                  {addError}
-                </p>
-              )}
-            </form>
-          </CardContent>
-        </Card>
+        <div>
+          <form className="space-y-2" onSubmit={add}>
+            <Label htmlFor="custom-domain">{t("addADomain")}</Label>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Input
+                autoCapitalize="none"
+                autoComplete="off"
+                disabled={!canAdd || isAdding}
+                id="custom-domain"
+                inputMode="url"
+                maxLength={300}
+                onChange={(event) => setHostname(event.target.value)}
+                placeholder="go.yourbrand.com"
+                spellCheck={false}
+                value={hostname}
+              />
+              <Button
+                disabled={!canAdd || isAdding || !hostname.trim()}
+                type="submit"
+              >
+                <Plus />
+                {isAdding ? t("adding") : t("addDomain")}
+              </Button>
+            </div>
+            {canAdd || limit === 0 ? (
+              <p className="text-muted-foreground text-xs">
+                {canAdd
+                  ? t("aSubdomainSuchAsGo")
+                  : t("addingDomainsNeedsProOr")}
+              </p>
+            ) : (
+              <InlineLimit
+                className="mt-1"
+                fallback={
+                  <p className="text-muted-foreground text-xs">
+                    {t("youveAddedValueTheMost", {
+                      count: limit,
+                    })}
+                  </p>
+                }
+                meterId="customDomains"
+                used={domains.length}
+              />
+            )}
+            {addError && (
+              <p
+                className="bg-destructive/10 text-destructive rounded-md p-3 text-sm"
+                role="alert"
+              >
+                {addError}
+              </p>
+            )}
+          </form>
+        </div>
       ) : (
         <p className="text-muted-foreground text-sm">
           {t("teamOwnersAndAdminsAdd")}
@@ -505,11 +495,8 @@ export function DomainsManager({
       )}
 
       {domains.length === 0 ? (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Globe />
-            </EmptyMedia>
             <EmptyTitle>{t("noCustomDomainsYet")}</EmptyTitle>
             <EmptyDescription>{t("addADomainCreateThe")}</EmptyDescription>
           </EmptyHeader>

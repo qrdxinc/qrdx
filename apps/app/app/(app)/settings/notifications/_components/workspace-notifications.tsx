@@ -13,13 +13,6 @@ import {
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
-import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -45,6 +38,7 @@ import { useTranslations } from "next-intl";
 import { type FormEvent, useState, useTransition } from "react";
 import { EventCheckboxes } from "@/app/(app)/dashboard/webhooks/_components/event-checkboxes";
 import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/upgrade-plan-button";
+import { PageSection } from "@/components/app-shell/page-section";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import type { NotificationWorkspace } from "@/lib/events/notification-settings";
@@ -240,7 +234,7 @@ export function WorkspaceNotifications({
   };
 
   const lockedNote = (plan: "pro" | "business", note: string) => (
-    <div className="bg-muted/40 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
       <p className="text-muted-foreground text-sm">
         {note}
         {isTeam ? ` ${t("thisWorkspaceFollowsThePlan")}` : ""}
@@ -250,21 +244,20 @@ export function WorkspaceNotifications({
   );
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex flex-wrap items-center gap-2">
-          <CardTitle>{workspace.name}</CardTitle>
-          <Badge variant={workspace.plan === "free" ? "secondary" : "default"}>
-            {PLAN_NAMES[workspace.plan]}
-          </Badge>
-        </div>
-        <CardDescription>
-          {isTeam
-            ? t("alertsAboutThisWorkspacesCodes")
-            : t("alertsAboutTheCodesAnd")}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
+    <PageSection
+      aside={
+        <Badge variant={workspace.plan === "free" ? "secondary" : "default"}>
+          {PLAN_NAMES[workspace.plan]}
+        </Badge>
+      }
+      description={
+        isTeam
+          ? t("alertsAboutThisWorkspacesCodes")
+          : t("alertsAboutTheCodesAnd")
+      }
+      title={workspace.name}
+    >
+      <div className="space-y-6">
         <section aria-labelledby={`email-${workspace.organizationId ?? "me"}`}>
           <div className="mb-3 flex items-center gap-2">
             <Mail aria-hidden className="text-muted-foreground size-4" />
@@ -388,10 +381,10 @@ export function WorkspaceNotifications({
               </p>
             )
           ) : (
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 divide-y rounded-lg border">
               {workspace.chats.map((chat) => (
                 <li
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-md border p-3"
+                  className="flex flex-wrap items-center justify-between gap-3 p-3"
                   key={chat.id}
                 >
                   <div className="min-w-0 space-y-1.5">
@@ -449,7 +442,7 @@ export function WorkspaceNotifications({
             </ul>
           )}
         </section>
-      </CardContent>
+      </div>
 
       <Dialog
         onOpenChange={(open) => !open && setChatDialog(null)}
@@ -554,7 +547,7 @@ export function WorkspaceNotifications({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
+    </PageSection>
   );
 }
 

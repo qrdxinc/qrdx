@@ -93,10 +93,10 @@ export function SessionsSection({ sessions }: { sessions: SessionView[] }) {
           ].filter(Boolean);
           return (
             <li
-              className="flex items-center gap-3 px-5 py-4 sm:gap-4 sm:px-6"
+              className="flex items-center gap-3 py-4 sm:gap-4"
               key={session.id}
             >
-              <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full border">
+              <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full">
                 <Icon aria-hidden className="size-4" />
               </span>
               <div className="min-w-0 flex-1">

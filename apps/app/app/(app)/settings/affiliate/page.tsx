@@ -74,7 +74,8 @@ function Amounts({ totals }: { totals: ByCurrency }) {
 
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="min-w-0 space-y-1 rounded-xl border px-4 py-3">
+    // One figure of a ruled strip (the grid draws the hairlines), no tile.
+    <div className="bg-background min-w-0 space-y-1 px-4 py-3">
       <p className="text-muted-foreground text-xs">{label}</p>
       <p className="truncate text-lg font-semibold tabular-nums">{value}</p>
     </div>
@@ -160,7 +161,7 @@ export default async function AffiliateSettingsPage({
           title={t("affiliateProgram")}
         />
         {!loaded.ready ? (
-          <p className="bg-muted/40 rounded-lg border p-4 text-sm">
+          <p className="rounded-lg border p-4 text-sm">
             {t("theAffiliateProgramIsntAvailable")}
           </p>
         ) : (
@@ -253,7 +254,7 @@ function Dashboard({ dashboard }: { dashboard: AffiliateDashboard }) {
             )}
           </SettingsRow>
         )}
-        <div className="grid grid-cols-1 gap-3 px-5 py-5 sm:grid-cols-3 sm:px-6">
+        <div className="grid grid-cols-1 gap-px bg-border py-5 sm:grid-cols-3">
           <Stat
             label={t("linkVisits")}
             value={dashboard.clicks.toLocaleString("en-US")}
@@ -276,7 +277,7 @@ function Dashboard({ dashboard }: { dashboard: AffiliateDashboard }) {
         id="earnings"
         title={t("earnings")}
       >
-        <div className="grid grid-cols-1 gap-3 px-5 py-5 sm:grid-cols-3 sm:px-6">
+        <div className="grid grid-cols-1 gap-px bg-border py-5 sm:grid-cols-3">
           <Stat
             label={t("onHold")}
             value={<Amounts totals={dashboard.totals.pending} />}
@@ -304,11 +305,11 @@ function Dashboard({ dashboard }: { dashboard: AffiliateDashboard }) {
 
       <SettingsSection id="payouts" title={t("payouts")}>
         {dashboard.payouts.length === 0 ? (
-          <p className="text-muted-foreground px-5 py-5 text-sm sm:px-6">
+          <p className="text-muted-foreground py-5 text-sm">
             {t("noPayoutsYet")}
           </p>
         ) : (
-          <div className="px-5 py-3 sm:px-6">
+          <div className="py-3">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -354,11 +355,11 @@ function Dashboard({ dashboard }: { dashboard: AffiliateDashboard }) {
         title={t("commissions")}
       >
         {dashboard.commissions.total === 0 ? (
-          <p className="text-muted-foreground px-5 py-5 text-sm sm:px-6">
+          <p className="text-muted-foreground py-5 text-sm">
             {t("noCommissionsYetTheyAppear")}
           </p>
         ) : (
-          <div className="px-5 py-3 sm:px-6">
+          <div className="py-3">
             <Table>
               <TableHeader>
                 <TableRow>

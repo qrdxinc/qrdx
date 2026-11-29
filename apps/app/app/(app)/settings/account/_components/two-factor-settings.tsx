@@ -85,9 +85,9 @@ function MethodRow({
 }) {
   return (
     // On phones the buttons sit under the text, so it keeps its width.
-    <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
+    <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4">
       <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-        <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full border">
+        <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full">
           {icon}
         </span>
         <div className="min-w-0 flex-1">
@@ -393,11 +393,11 @@ export function TwoFactorSettings({
             title={t("passkeys")}
           />
           {passkeys.length === 0 ? (
-            <p className="text-muted-foreground -mt-1 px-5 pb-4 text-xs sm:pr-6 sm:pl-[4.75rem]">
+            <p className="text-muted-foreground -mt-1 pb-4 text-xs sm:pl-[3.25rem]">
               {t("noPasskeysYet")}
             </p>
           ) : (
-            <ul className="mx-5 mb-4 divide-y rounded-lg border sm:mr-6 sm:ml-[4.75rem]">
+            <ul className="mb-4 divide-y rounded-lg border sm:ml-[3.25rem]">
               {passkeys.map((passkey) => {
                 const details = [passkey.added, passkey.provider].filter(
                   Boolean,

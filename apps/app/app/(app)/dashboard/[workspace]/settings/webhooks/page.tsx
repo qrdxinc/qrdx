@@ -73,7 +73,7 @@ export default async function WebhooksPage() {
     return (
       <div className="space-y-6">
         {header}
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <HairlineFigure
               className="mx-auto mb-2 h-28 w-40"
@@ -107,7 +107,7 @@ export default async function WebhooksPage() {
       {header}
 
       {!allowed && (
-        <div className="bg-muted/40 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
           <p className="text-sm">
             {isTeam
               ? t("thisTeamsPlanNoLonger")
@@ -119,7 +119,7 @@ export default async function WebhooksPage() {
       )}
 
       {!canManage && (
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("onlyTeamOwnersAndAdmins")}
         </p>
       )}

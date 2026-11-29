@@ -2,7 +2,6 @@
 
 import { SUPPORT_EMAIL } from "@repo/config";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card, CardContent } from "@repo/design-system/components/ui/card";
 import {
   ArrowSwapHorizontal,
   ExportSquare as ExternalLink,
@@ -100,7 +99,8 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
 
 /**
  * The Overview tab: short link and destination, the QR code with downloads,
- * and `children` (scans and options cards) under the details.
+ * and `children` (the scans and options sections) under the details. No
+ * boxes: the code's own preview is the one thing with an edge.
  */
 export function CodeOverview({
   code,
@@ -117,28 +117,28 @@ export function CodeOverview({
   return (
     // Phones: details, QR code, then the rest. Wide screens: the QR code
     // sits in its own column beside everything else.
-    <div className="grid gap-4 lg:grid-cols-[1fr_280px] lg:grid-rows-[auto_1fr]">
-      <Card className="min-w-0 gap-4 py-5 lg:col-start-1">
-        <CardContent className="space-y-4 px-5">
-          <div className="space-y-1">
-            <p className="text-muted-foreground text-xs font-medium uppercase">
-              {t("shortLinkEncodedInThe")}
-            </p>
-            <div className="flex items-center gap-1">
-              <code className="bg-muted min-w-0 truncate rounded-md px-2 py-1 text-sm">
-                {code.shortLink}
-              </code>
-              <CopyButton
-                className="size-8"
-                successMessage={{ title: t("shortLinkCopied") }}
-                textToCopy={code.shortLink}
-              />
-            </div>
-          </div>
-          <div className="space-y-1">
-            <p className="text-muted-foreground text-xs font-medium uppercase">
-              {t("opens")}
-            </p>
+    <div className="grid gap-6 lg:grid-cols-[1fr_280px] lg:grid-rows-[auto_1fr]">
+      <dl className="min-w-0 space-y-4 border-b pb-6 lg:col-start-1">
+        <div className="space-y-1">
+          <dt className="text-muted-foreground text-xs font-medium uppercase">
+            {t("shortLinkEncodedInThe")}
+          </dt>
+          <dd className="flex items-center gap-1">
+            <code className="bg-muted min-w-0 truncate rounded-md px-2 py-1 text-sm">
+              {code.shortLink}
+            </code>
+            <CopyButton
+              className="size-8"
+              successMessage={{ title: t("shortLinkCopied") }}
+              textToCopy={code.shortLink}
+            />
+          </dd>
+        </div>
+        <div className="space-y-1">
+          <dt className="text-muted-foreground text-xs font-medium uppercase">
+            {t("opens")}
+          </dt>
+          <dd>
             <a
               className="flex max-w-full items-start gap-1 text-sm hover:underline"
               href={code.destinationUrl}
@@ -153,45 +153,44 @@ export function CodeOverview({
               </span>
               <ExternalLink className="text-muted-foreground mt-0.5 size-3.5 shrink-0" />
             </a>
-          </div>
-        </CardContent>
-      </Card>
+          </dd>
+        </div>
+      </dl>
 
-      <Card className="h-fit gap-3 py-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <CardContent className="space-y-3 px-4">
-          <CodeQr
-            className="bg-muted/40 rounded-lg border p-3"
-            style={code.style}
-            value={code.shortLink}
-          />
-          <CodeDownloadButtons code={code} />
-          {canWrite && (
-            <>
-              <Button
-                className="w-full"
-                onClick={() => openInPlayground(code, { print: true })}
-                size="sm"
-                variant="outline"
-              >
-                <Printer />
-                {t("printReadyFile")}
-              </Button>
-              <Button
-                className="w-full"
-                onClick={() => openInPlayground(code)}
-                size="sm"
-                variant="ghost"
-              >
-                <Palette />
-                {t("editDesignInPlayground")}
-              </Button>
-            </>
-          )}
-        </CardContent>
-      </Card>
+      <div className="h-fit space-y-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        {/* The code's preview keeps its edge: the white quiet zone needs one on a dark page. */}
+        <CodeQr
+          className="bg-muted/40 rounded-lg border p-3"
+          style={code.style}
+          value={code.shortLink}
+        />
+        <CodeDownloadButtons code={code} />
+        {canWrite && (
+          <>
+            <Button
+              className="w-full"
+              onClick={() => openInPlayground(code, { print: true })}
+              size="sm"
+              variant="outline"
+            >
+              <Printer />
+              {t("printReadyFile")}
+            </Button>
+            <Button
+              className="w-full"
+              onClick={() => openInPlayground(code)}
+              size="sm"
+              variant="ghost"
+            >
+              <Palette />
+              {t("editDesignInPlayground")}
+            </Button>
+          </>
+        )}
+      </div>
 
       {children && (
-        <div className="min-w-0 space-y-4 lg:col-start-1">{children}</div>
+        <div className="min-w-0 space-y-8 lg:col-start-1">{children}</div>
       )}
     </div>
   );

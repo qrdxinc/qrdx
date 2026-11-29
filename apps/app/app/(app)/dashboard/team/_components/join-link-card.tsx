@@ -205,7 +205,7 @@ export function JoinLinkCard({
       )}
 
       {url && (
-        <div className="bg-muted/40 space-y-2 rounded-lg border p-3">
+        <div className="space-y-2 rounded-lg border p-3">
           <p className="text-sm text-pretty">
             {t("copyItNowItsShown", { role })}
           </p>

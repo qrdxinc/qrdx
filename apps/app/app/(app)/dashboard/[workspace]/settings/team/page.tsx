@@ -1,13 +1,6 @@
 import { isOwnWorkspaceOf } from "@repo/auth/own-workspace-id";
 import { ssoRejoinDomains } from "@repo/auth/sso";
 import { Badge } from "@repo/design-system/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,6 +27,7 @@ import {
 } from "@/app/(app)/dashboard/team/_lib/team";
 import { loadTwoFactorRequirement } from "@/app/(app)/dashboard/team/_lib/two-factor-requirement";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
@@ -128,17 +122,17 @@ export default async function TeamPage() {
         />
 
         {received.length > 0 && (
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("invitationsForYou")}</CardTitle>
-              <CardDescription>
-                {t("pendingInvitationsSentToEmail", { email: user.email })}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2">
+          <PageSection
+            description={t("pendingInvitationsSentToEmail", {
+              email: user.email,
+            })}
+            id="invitations-for-you"
+            title={t("invitationsForYou")}
+          >
+            <ul className="divide-y">
               {received.map((invite) => (
-                <div
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3"
+                <li
+                  className="flex flex-wrap items-center justify-between gap-2 py-3"
                   key={invite.id}
                 >
                   <div>
@@ -156,16 +150,15 @@ export default async function TeamPage() {
                   >
                     {t("viewInvitation")}
                   </Link>
-                </div>
+                </li>
               ))}
-            </CardContent>
-          </Card>
+            </ul>
+          </PageSection>
         )}
 
-        <Card>
-          <CardHeader>
-            <div className="flex flex-wrap items-center gap-2">
-              <CardTitle>{t("members")}</CardTitle>
+        <PageSection
+          aside={
+            <>
               <Badge
                 title={WORKSPACE_ROLE_DESCRIPTIONS[scope.role]}
                 variant="outline"
@@ -175,15 +168,20 @@ export default async function TeamPage() {
               <Badge variant={teamPlan !== "free" ? "default" : "secondary"}>
                 {PLAN_NAMES[teamPlan]}
               </Badge>
-            </div>
-            <CardDescription>
+            </>
+          }
+          description={
+            <>
               {Number.isFinite(seats)
                 ? t("membersOfSeats", { count: members.length, seats })
                 : t("membersCount", { count: members.length })}{" "}
               {t("seatsFollowThePlanOf")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </>
+          }
+          id="members"
+          title={t("members")}
+        >
+          <div className="overflow-hidden rounded-lg border">
             <MembersTable
               currentRole={scope.role}
               currentUserId={scope.userId}
@@ -199,8 +197,8 @@ export default async function TeamPage() {
               }))}
               ssoDomains={ssoDomains}
             />
-          </CardContent>
-        </Card>
+          </div>
+        </PageSection>
 
         {/* Everyone sees it while it's on; owners and admins always. */}
         {(canManage || twoFactor.required) && (
@@ -223,14 +221,12 @@ export default async function TeamPage() {
 
         {canManage &&
           (seats > 1 ? (
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("invitePeople")}</CardTitle>
-                <CardDescription>
-                  {t("inviteLinksExpireAfter48")}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
+            <PageSection
+              description={t("inviteLinksExpireAfter48")}
+              id="invite"
+              title={t("invitePeople")}
+            >
+              <div className="space-y-6">
                 <InviteForm currentRole={scope.role} />
                 <div className="space-y-2">
                   <h3 className="text-sm font-medium">
@@ -246,10 +242,10 @@ export default async function TeamPage() {
                     }))}
                   />
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </PageSection>
           ) : (
-            <Card className="flex-col items-start gap-3 px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col items-start gap-3 rounded-lg border px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-0.5">
                 <p className="font-medium">{t("inviteYourColleagues")}</p>
                 <p className="text-muted-foreground text-sm text-pretty">
@@ -262,27 +258,23 @@ export default async function TeamPage() {
                 </p>
               </div>
               {can(scope.role, "billing.manage") && <UpgradeButton size="sm" />}
-            </Card>
+            </div>
           ))}
 
         {canManage && seats > 1 && (
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("joinLink")}</CardTitle>
-              <CardDescription className="text-pretty">
-                {t("oneLinkForTheWhole")}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {joinLink === "unavailable" ? (
-                <p className="text-muted-foreground text-sm">
-                  {t("joinLinksArentSetUp")}
-                </p>
-              ) : (
-                <JoinLinkCard currentRole={scope.role} link={joinLink} />
-              )}
-            </CardContent>
-          </Card>
+          <PageSection
+            description={t("oneLinkForTheWhole")}
+            id="join-link"
+            title={t("joinLink")}
+          >
+            {joinLink === "unavailable" ? (
+              <p className="text-muted-foreground text-sm">
+                {t("joinLinksArentSetUp")}
+              </p>
+            ) : (
+              <JoinLinkCard currentRole={scope.role} link={joinLink} />
+            )}
+          </PageSection>
         )}
       </div>
     </ConfirmIdentityProvider>

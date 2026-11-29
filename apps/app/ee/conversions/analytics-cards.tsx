@@ -1,13 +1,7 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { use } from "react";
 import { BreakdownCard } from "@/app/(app)/dashboard/codes/_components/breakdown-card";
 import { formatNumber } from "@/app/(app)/dashboard/codes/_components/format";
+import { PageSection } from "@/components/app-shell/page-section";
 import type { ConversionSummary } from "@/ee/conversions/queries";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 
@@ -44,13 +38,13 @@ export function ConversionsCard({
 }) {
   const t = use(getAppTranslations("app.dashboard.codes.analyticsExtra"));
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Card className="gap-3 py-4">
-        <CardHeader className="px-4">
-          <CardTitle>{t("conversions")}</CardTitle>
-          <CardDescription>{t("attributedToScansOfThis")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-6 px-4">
+    <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+      <PageSection
+        description={t("attributedToScansOfThis")}
+        size="sm"
+        title={t("conversions")}
+      >
+        <div className="flex flex-wrap gap-6">
           <Stat
             label={t("conversions")}
             value={formatNumber(conversions.count)}
@@ -64,8 +58,8 @@ export function ConversionsCard({
                 value={formatMoney(row.total, row.currency)}
               />
             ))}
-        </CardContent>
-      </Card>
+        </div>
+      </PageSection>
       <BreakdownCard
         items={conversions.names.map((row) => ({
           label: row.name,
@@ -87,12 +81,11 @@ export function ConversionsSummary({
   const t = use(getAppTranslations("app.dashboard.analytics.page"));
   const revenue = conversions.revenue.filter((row) => Number(row.total) > 0);
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="px-4">
-        <CardTitle>{t("conversions")}</CardTitle>
-        <CardDescription>{t("salesAndSignUpsAttributed")}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-wrap gap-6 px-4">
+    <PageSection
+      description={t("salesAndSignUpsAttributed")}
+      title={t("conversions")}
+    >
+      <div className="flex flex-wrap gap-6">
         <div>
           <p className="text-muted-foreground text-xs">{t("conversions")}</p>
           <p className="text-xl font-bold tabular-nums">
@@ -113,7 +106,7 @@ export function ConversionsSummary({
             </p>
           </div>
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }

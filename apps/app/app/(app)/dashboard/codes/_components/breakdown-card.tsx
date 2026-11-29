@@ -1,10 +1,5 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import type { BreakdownMark as Mark } from "@/app/(app)/dashboard/codes/_lib/breakdown-marks";
+import { PageSection } from "@/components/app-shell/page-section";
 import { BreakdownMark } from "./breakdown-mark";
 import { formatNumber } from "./format";
 
@@ -15,7 +10,7 @@ export interface BreakdownItem {
   mark?: Mark;
 }
 
-/** Top-N list with proportional bars (share of all scans in the range). */
+/** Top-N list with proportional bars (share of all scans in the range): a small labelled section, no box. */
 export function BreakdownCard({
   title,
   items,
@@ -28,11 +23,8 @@ export function BreakdownCard({
   empty?: string;
 }) {
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="px-4">
-        <CardTitle className="text-sm">{title}</CardTitle>
-      </CardHeader>
-      <CardContent className="px-4">
+    <PageSection size="sm" title={title}>
+      <div>
         {items.length === 0 ? (
           <p className="text-muted-foreground py-4 text-center text-sm">
             {empty}
@@ -70,7 +62,7 @@ export function BreakdownCard({
             })}
           </ul>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }

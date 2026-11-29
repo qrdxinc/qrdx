@@ -47,11 +47,11 @@ export function TwoFactorResetNotice({
 
   return (
     <div
-      className="bg-muted/40 flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6"
+      className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4"
       role="status"
     >
       <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-        <span className="bg-background flex size-9 shrink-0 items-center justify-center rounded-full border">
+        <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full">
           <ShieldCross aria-hidden className="size-4" />
         </span>
         <div className="min-w-0 flex-1">

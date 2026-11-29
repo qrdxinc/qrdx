@@ -105,7 +105,7 @@ export function DeliveriesTable({
 
   if (deliveries.length === 0) {
     return (
-      <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
+      <p className="text-muted-foreground py-6 text-center text-sm">
         {t("noDeliveriesHereYetUse")}
       </p>
     );
