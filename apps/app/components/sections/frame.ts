@@ -33,7 +33,7 @@ export const HEADING_BOTTOM = "pb-8";
 export const LEDE_MEASURE = "max-w-[44ch]";
 /** A cell's padding: the quiet zone from md, 6 units on phones. */
 export const CELL_PAD = "p-6 md:p-8";
-/** A cell that holds only text. */
-export const TEXT_CELL_PAD = "p-10";
+/** A cell that holds only text: 10 units from md, 6 on phones so the text keeps its width. */
+export const TEXT_CELL_PAD = "p-6 md:p-10";
 /** A text column inside a cell. */
 export const TEXT_MEASURE = "max-w-[52ch]";
