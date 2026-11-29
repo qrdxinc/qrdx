@@ -6,6 +6,7 @@ import {
   WIFI_PHASE2_METHODS,
   wifiIssue,
 } from "@/utils/qr-content-encoder";
+import { refusedPaymentKey } from "./payment-keys";
 
 // QR payload builders for structured content. Each follows the format that
 // scanner apps (iOS Camera, Google Lens, ZXing) recognize:
@@ -400,7 +401,7 @@ export const paymentPayloadSchema = z.object({
   amount: optionalField(
     "Amount in the scheme's currency (BRL, EUR, SGD, THB, whole VND, CHF/EUR, CZK, SEK, KHR/USD) or coin (ADA, TON or USDT, XLM or USDC). Leave out to let the payer choose.",
   ),
-  pixKey: optionalField("pix: CPF, CNPJ, +55 phone, email or random key"),
+  pixKey: optionalField("pix: +55 phone, email or random key"),
   city: optionalField(
     "pix: receiver city, up to 15 characters; khqr: city (default Phnom Penh)",
   ),
@@ -414,12 +415,14 @@ export const paymentPayloadSchema = z.object({
   remittance: optionalField(
     "sepa: payment reference text, up to 140 characters (not with reference)",
   ),
+  // No PromptPay "id" (national/tax ID) here: app directories refuse tools
+  // that ask for government-issued identifiers (./payment-keys.ts).
   proxyType: z
-    .enum(["mobile", "uen", "id", "ewallet"])
+    .enum(["mobile", "uen", "ewallet"])
     .optional()
-    .describe("paynow: mobile or uen; promptpay: mobile, id or ewallet"),
+    .describe("paynow: mobile or uen; promptpay: mobile or ewallet"),
   proxy: optionalField(
-    "paynow or promptpay: the mobile number, UEN, national/tax ID or e-wallet ID",
+    "paynow or promptpay: the mobile number, UEN (paynow) or e-wallet ID (promptpay)",
   ),
   editable: z
     .boolean()
@@ -429,11 +432,12 @@ export const paymentPayloadSchema = z.object({
     "paynow: last day the code works; khqr: required with an amount. YYYY-MM-DD",
   ),
   bankBin: optionalField("vietqr: the bank's 6-digit BIN"),
+  // Bank accounts only, no cards, for the same reason (./payment-keys.ts).
   accountType: z
-    .enum(["account", "card"])
+    .enum(["account"])
     .optional()
-    .describe("vietqr: account (default) or card"),
-  accountNumber: optionalField("vietqr: account or card number"),
+    .describe("vietqr: account, the default"),
+  accountNumber: optionalField("vietqr: bank account number"),
   // Added 2026-11-22 (payments)
   street: optionalField("swiss-qr-bill: creditor street"),
   buildingNumber: optionalField("swiss-qr-bill: creditor building number"),
@@ -523,5 +527,7 @@ export function buildPaymentPayload(
   input: z.output<typeof paymentPayloadSchema>,
 ): PaymentPayloadResult {
   const { scheme, ...fields } = input;
+  const refused = refusedPaymentKey({ type: scheme, ...fields });
+  if (refused) return { ok: false, message: refused };
   return fromDesignContent(validateDesignContent({ type: scheme, ...fields }));
 }

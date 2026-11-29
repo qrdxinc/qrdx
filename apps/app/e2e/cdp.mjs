@@ -34,30 +34,56 @@ export async function serverIsUp(baseUrl) {
   }
 }
 
+/**
+ * A DevTools call that Chrome never answers (a severed connection, a wedged
+ * page) fails after this long instead of hanging the suite for ever.
+ */
+const CDP_TIMEOUT_MS = Number(process.env.E2E_CDP_TIMEOUT_MS) || 120_000;
+
 function connect(url) {
   return new Promise((resolve, reject) => {
     const ws = new WebSocket(url);
     let id = 0;
     const pending = new Map();
     const listeners = new Set();
+    const settle = (messageId) => {
+      const call = pending.get(messageId);
+      if (!call) return null;
+      pending.delete(messageId);
+      clearTimeout(call.timer);
+      return call;
+    };
     ws.onmessage = (event) => {
       const message = JSON.parse(event.data);
-      if (message.id && pending.has(message.id)) {
-        const { res, rej } = pending.get(message.id);
-        pending.delete(message.id);
-        if (message.error) rej(new Error(JSON.stringify(message.error)));
-        else res(message.result);
+      const call = message.id ? settle(message.id) : null;
+      if (call) {
+        if (message.error) call.rej(new Error(JSON.stringify(message.error)));
+        else call.res(message.result);
       } else {
         for (const listener of listeners) listener(message);
       }
     };
     ws.onerror = reject;
+    // Chrome went away: every call still waiting fails now, loudly.
+    ws.onclose = () => {
+      for (const messageId of [...pending.keys()]) {
+        settle(messageId)?.rej(new Error("DevTools connection closed"));
+      }
+    };
     ws.onopen = () =>
       resolve({
         send: (method, params = {}) =>
           new Promise((res, rej) => {
             const messageId = ++id;
-            pending.set(messageId, { res, rej });
+            const timer = setTimeout(() => {
+              settle(messageId)?.rej(
+                new Error(
+                  `DevTools call ${method} got no answer in ${CDP_TIMEOUT_MS / 1000} s`,
+                ),
+              );
+            }, CDP_TIMEOUT_MS);
+            timer.unref?.();
+            pending.set(messageId, { res, rej, timer });
             ws.send(JSON.stringify({ id: messageId, method, params }));
           }),
         on: (fn) => listeners.add(fn),

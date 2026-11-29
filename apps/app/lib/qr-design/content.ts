@@ -409,23 +409,49 @@ const FIELD_DESCRIPTIONS: Record<string, string> = {
 };
 
 /**
+ * The payment-key fields as the MCP tools describe them: without the key
+ * types they refuse (a CPF or CNPJ Pix key, PromptPay's national/tax ID, a
+ * VietQR card number; app/api/mcp/payment-keys.ts), which app directories
+ * don't allow tools to ask for. Everything else reads as FIELD_DESCRIPTIONS.
+ */
+const MCP_FIELD_DESCRIPTIONS: Record<string, string> = {
+  pixKey: "Pix key: +55 phone, email or random key",
+  proxyType: "Who gets paid: paynow mobile|uen, promptpay mobile|ewallet",
+  proxy: "Mobile number, UEN (paynow) or e-wallet ID (promptpay)",
+  accountType: "account (vietqr), the default",
+  accountNumber: "Bank account number (vietqr)",
+};
+
+function buildContentInputSchema(
+  descriptions: Record<string, string>,
+): z.ZodType<ContentInput> {
+  return z.object({
+    type: z
+      .enum(CONTENT_TYPE_IDS)
+      .describe("What the code opens. Fields per type are in the description."),
+    ...Object.fromEntries(
+      ALL_FIELD_NAMES.map((name) => [
+        name,
+        (BOOLEAN_FIELD_NAMES.has(name) ? z.boolean() : z.string())
+          .optional()
+          .describe(descriptions[name] ?? name),
+      ]),
+    ),
+  }) as unknown as z.ZodType<ContentInput>;
+}
+
+/**
  * Content as tools take it: the type plus a flat set of optional fields.
  * Flat on purpose: no unions or records, so every model provider's tool
  * schema format accepts it. Each type's own schema validates it after.
  */
-export const contentInputSchema = z.object({
-  type: z
-    .enum(CONTENT_TYPE_IDS)
-    .describe("What the code opens. Fields per type are in the description."),
-  ...Object.fromEntries(
-    ALL_FIELD_NAMES.map((name) => [
-      name,
-      (BOOLEAN_FIELD_NAMES.has(name) ? z.boolean() : z.string())
-        .optional()
-        .describe(FIELD_DESCRIPTIONS[name] ?? name),
-    ]),
-  ),
-}) as z.ZodType<ContentInput>;
+export const contentInputSchema = buildContentInputSchema(FIELD_DESCRIPTIONS);
+
+/** The same, as the MCP tools (design_qr) describe it: MCP_FIELD_DESCRIPTIONS. */
+export const mcpContentInputSchema = buildContentInputSchema({
+  ...FIELD_DESCRIPTIONS,
+  ...MCP_FIELD_DESCRIPTIONS,
+});
 
 export type ContentInput = { type: ContentType } & Record<
   string,
