@@ -1,5 +1,4 @@
 import { faqSchema, JsonLd } from "@repo/design-system/components/seo/json-ld";
-import { cn } from "@repo/design-system/lib/utils";
 import { ArrowDown2 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import type { AsciiVariant } from "@/components/fx/ascii-field";
@@ -9,26 +8,29 @@ import { SECTION_TITLE } from "@/components/sections/type-scale";
 interface FaqListProps {
   title: string;
   faqs: { question: string; answer: string }[];
-  /** The backdrop behind the heading; the section before it must use another. */
+  /**
+   * A texture behind the heading. None by default: a heading block is plain
+   * (section-header.tsx). Kept for the pages that still pass one.
+   */
   pattern?: AsciiVariant;
 }
 
 /**
- * The questions of a marketing page, the way the home page shows its own
- * (components/sections/faq-section.tsx): a strip, the heading on a backdrop,
- * then rows divided by hairlines. Native <details> (one open at a time, by
- * `name`) keeps every answer in the server-rendered HTML.
+ * The questions of a marketing page: a strip, the heading left-aligned like
+ * every section's, then rows divided by hairlines in a band under it. Native
+ * <details> (one open at a time, by `name`) keeps every answer in the
+ * server-rendered HTML.
  */
-export function FaqList({ title, faqs, pattern = "halo" }: FaqListProps) {
+export function FaqList({ title, faqs, pattern }: FaqListProps) {
   const t = useTranslations("common");
   return (
-    <section id="faq" className="flex w-full flex-col items-center">
+    <section id="faq" className="flex w-full flex-col">
       <JsonLd data={faqSchema(faqs)} />
       <SectionHeader eyebrow={t("faq")} pattern={pattern}>
-        <h2 className={cn(SECTION_TITLE, "text-center")}>{title}</h2>
+        <h2 className={SECTION_TITLE}>{title}</h2>
       </SectionHeader>
-      <div className="mx-auto w-full max-w-3xl px-10 py-12 md:py-16">
-        <div className="w-full border-t [interpolate-size:allow-keywords]">
+      <div className="w-full max-w-3xl p-10">
+        <div className="w-full [interpolate-size:allow-keywords]">
           {faqs.map((faq) => (
             <details
               className="group border-b [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-200 [&::details-content]:ease-out [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto motion-reduce:[&::details-content]:transition-none"

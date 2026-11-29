@@ -34,8 +34,6 @@ export function CompareOthers({ currentSlug }: CompareOthersProps) {
     <section aria-labelledby="compare-others" className="flex w-full flex-col">
       <SectionHeader
         eyebrow="More"
-        pattern="rain"
-        align="start"
         action={
           <a
             className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"

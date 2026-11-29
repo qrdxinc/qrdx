@@ -1,7 +1,6 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
 import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowDown, ArrowRight } from "iconsax-reactjs";
-import { AsciiField } from "@/components/fx";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { Breadcrumbs } from "@/components/sections/breadcrumbs";
 import { CompareHeroLogos } from "@/components/sections/compare/compare-hero-logos";
@@ -36,14 +35,9 @@ export function CompareHero({
   const migration = compareMigration(slug, competitor);
 
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="w-full">
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <AsciiField
-        variant="topo"
-        seed={slug.length * 13 + slug.charCodeAt(0)}
-        className="[mask-image:radial-gradient(ellipse_70%_75%_at_50%_45%,rgba(0,0,0,0.3)_15%,black_50%,transparent_80%)]"
-      />
-      <div className="relative mx-auto flex max-w-[50rem] flex-col items-center gap-8 px-10 pt-14 pb-16 text-center md:pt-20 md:pb-20">
+      <div className="mx-auto flex max-w-[50rem] flex-col items-center gap-8 px-10 pt-14 pb-14 text-center md:pt-16 md:pb-16">
         <CompareHeroLogos competitor={competitor} slug={slug} />
         <div className="flex flex-col items-center gap-4">
           <Breadcrumbs items={crumbs} />

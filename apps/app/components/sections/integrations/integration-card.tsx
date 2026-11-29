@@ -39,7 +39,7 @@ export function IntegrationCard({
       className={cn(
         cellClass,
         cellLinkClass,
-        "flex h-full flex-col gap-3 p-5",
+        "flex h-full flex-col gap-3 p-6",
         className,
       )}
     >

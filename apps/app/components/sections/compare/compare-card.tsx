@@ -31,7 +31,7 @@ export function CompareCard({
 }: CompareCardProps) {
   return (
     <SpotlightLink
-      className={cn(cellClass, cellLinkClass, "flex h-full flex-col gap-3 p-5")}
+      className={cn(cellClass, cellLinkClass, "flex h-full flex-col gap-3 p-6")}
       href={`/compare/${slug}`}
     >
       <span className="flex items-center gap-3">

@@ -1521,6 +1521,10 @@
       "title": "Free QR code tools",
       "intro": "Small, focused tools for the jobs around a QR code: making many at once, sizing them for print and checking that they scan, plus a barcode generator for products and labels. They are free, need no account and run in your browser.",
       "listLabel": "Tools",
+      "jobsTitle": "Make, size and check codes",
+      "jobsLede": "Hundreds of codes from one file, the smallest size that still scans from where people stand, and a check of a code you already have.",
+      "moreTitle": "One code at a time",
+      "moreLede": "A scanner with a link preview, generators for Wi-Fi, contact cards, barcodes and every QR type, and an image API.",
       "items": {
         "scanner": {
           "title": "QR code scanner",
@@ -1576,7 +1580,18 @@
       "cliLink": "qrdx batch in the CLI",
       "apiLink": "Free QR code API",
       "toolLabel": "Bulk QR code generator",
+      "demo": {
+        "example": "Example",
+        "file": "tables.csv",
+        "rows": "{count, plural, one {# row} other {# rows}}",
+        "waiting": "Drop a CSV",
+        "landed": "Reading the file",
+        "reading": "Row {row, number} of {count, number}",
+        "done": "{count, number} codes · zip",
+        "label": "An example: a CSV of {count, number} links becomes {count, number} QR codes, one for each row."
+      },
       "howTitle": "How it works",
+      "howLede": "From a spreadsheet to a zip of codes, without the file leaving your browser.",
       "steps": {
         "prepare": {
           "title": "Prepare a CSV",
@@ -1685,6 +1700,7 @@
       "intro2": "It goes beyond the simple distance ÷ 10 rule by accounting for how dense your code is: a long link or a vCard needs more modules than a short URL, so each module, and the whole code, must be printed bigger.",
       "toolLabel": "Print size calculator",
       "howTitle": "How the size is calculated",
+      "howLede": "Three steps, from what the code holds and how far away it is read to its printed size.",
       "how1": "The content decides the QR version. The calculator picks the smallest version (1 to 40) that holds your text at the chosen error-correction level, using the same capacity tables as the QRdx encoder. Version n is 17 + 4n modules wide.",
       "how2": "The distance decides the module size. The {ratio, number}:1 rule of thumb is treated as describing a simple {reference, number, ::group-off} × {reference, number} code, so each module must be at least distance ÷ ({divisor, number}), and never less than {minimum, number} mm.",
       "how3": "Module size × modules per side gives the code size. Adding {quiet, number} blank modules on each side gives the space the code needs on the page.",
@@ -1765,6 +1781,7 @@
       "intro2": "The checker decodes the code, then shrinks and blurs it the way a phone camera would and tests it again at several sizes, with checks for contrast, clear space and resolution. Everything happens in your browser.",
       "toolLabel": "QR code scan checker",
       "testsTitle": "What the checker tests",
+      "testsLede": "Each picture is tested the way a phone camera would see it.",
       "test1": "Decoding at 96, 160 and 320 pixels wide with simulated camera blur: roughly a small or distant print, normal phone distance and a close-up.",
       "test2": "Contrast between the dark and light modules, measured from the image pixels.",
       "test3": "Polarity: light codes on dark backgrounds are not read by every scanner app.",
@@ -3056,6 +3073,8 @@
     },
     "more": {
       "label": "AI assistants and plugins",
+      "title": "In your AI assistant and your other apps",
+      "lede": "The MCP server and the plugins have pages of their own.",
       "mcpEyebrow": "MCP server · free, no account",
       "mcpTitle": "Use QRdx from AI assistants",
       "mcpDescription": "Claude, ChatGPT, Cursor, VS Code and other MCP apps make styled QR codes and Wi-Fi, contact and email payloads in the chat.",

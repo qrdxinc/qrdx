@@ -24,6 +24,7 @@ import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { useSlidingPill } from "@/components/mockups/sliding-pill";
 import { IntegrationCard } from "@/components/sections/integrations/integration-card";
 import { IntegrationLogo } from "@/components/sections/integrations/integration-logo";
+import { FRAME_LABEL, ITEM_TITLE } from "@/components/sections/type-scale";
 
 type Filter = "all" | CatalogCategory;
 
@@ -101,12 +102,12 @@ function FilterButton({
 function ElsewhereList({ entries }: { entries: IntegrationCatalogEntry[] }) {
   const t = useTranslations("integrations.directory");
   return (
-    <ul className="flex w-full max-w-md flex-col divide-y rounded-xl border text-left">
+    <ul className="flex w-full max-w-md flex-col divide-y border text-left">
       {entries.map((entry) => (
         <li key={entry.slug}>
           <Link
             href={entry.canonicalPath ?? "/integrations"}
-            className="group flex items-center gap-3 px-3.5 py-2.5 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-accent/40"
+            className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-foreground/5"
           >
             <IntegrationLogo logo={entry.logo} size="sm" />
             <span className="min-w-0 flex-1">
@@ -277,10 +278,15 @@ function DirectoryView({
       : tc(categories.find((entry) => entry.id === item)?.label ?? "");
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
-      <nav aria-label={t("categoriesLabel")} className="hidden lg:block">
-        <div className="sticky top-24 flex flex-col gap-0.5">
-          <p className="px-3 pb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+    // One ruled row, rail to rail: the categories in their own cell from
+    // lg, then the search and the cards, which fill their cell edge to edge.
+    <div className="mx-6 grid gap-px bg-border lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <nav
+        aria-label={t("categoriesLabel")}
+        className="hidden bg-background lg:block"
+      >
+        <div className="sticky top-14 flex flex-col gap-0.5 p-6">
+          <p className={cn(FRAME_LABEL, "px-3 pb-2 text-muted-foreground")}>
             {t("categories")}
           </p>
           {filters.map((item) => (
@@ -294,7 +300,12 @@ function DirectoryView({
               className="w-full"
             />
           ))}
-          <p className="mt-6 border-t px-3 pt-5 pb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <p
+            className={cn(
+              FRAME_LABEL,
+              "mt-6 border-t px-3 pt-6 pb-2 text-muted-foreground",
+            )}
+          >
             {t("alsoOn")}
           </p>
           {MORE_LINKS.map((link) => (
@@ -313,8 +324,8 @@ function DirectoryView({
         </div>
       </nav>
 
-      <div className="flex min-w-0 flex-col gap-6">
-        <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col bg-background">
+        <div className="flex flex-col gap-4 p-6 md:p-8">
           <div className="relative">
             <SearchNormal1
               aria-hidden
@@ -334,7 +345,7 @@ function DirectoryView({
           <div
             role="toolbar"
             aria-label={t("categoriesLabel")}
-            className="-mx-10 flex snap-x gap-1 overflow-x-auto px-10 [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-24px),transparent)] [scrollbar-width:none] lg:hidden"
+            className="-mx-6 flex snap-x gap-1 overflow-x-auto px-6 [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-24px),transparent)] [scrollbar-width:none] md:-mx-8 md:px-8 lg:hidden"
           >
             {filters.map((item) => (
               <FilterButton
@@ -348,24 +359,30 @@ function DirectoryView({
               />
             ))}
           </div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            {category ? (
+              <div className="flex min-w-0 flex-col gap-1">
+                <h3 className={cn("text-lg", ITEM_TITLE)}>
+                  {tc(category.label)}
+                </h3>
+                <p className="text-sm text-muted-foreground text-pretty">
+                  {tc(category.description)}
+                </p>
+              </div>
+            ) : null}
+            <p
+              aria-live="polite"
+              className={cn(FRAME_LABEL, "ml-auto text-muted-foreground")}
+            >
+              {t("shown", { count: results.length })}
+            </p>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-lg font-medium tracking-tight">
-            {category ? tc(category.label) : t("allTitle")}
-          </h2>
-          <p className="text-sm text-muted-foreground text-pretty">
-            {category ? tc(category.description) : t("allDescription")}
-          </p>
-          <p className="sr-only" aria-live="polite">
-            {t("shown", { count: results.length })}
-          </p>
-        </div>
-
-        {/* A ruled grid inside the column: hairlines between the cells and
-            one around them, no cards. */}
+        {/* The cards fill the cell: hairlines between them and a rule
+            above, no cards of their own. */}
         {results.length > 0 ? (
-          <ul className="grid gap-px border bg-border sm:grid-cols-2 xl:grid-cols-6">
+          <ul className="grid gap-px border-t bg-border sm:grid-cols-2 xl:grid-cols-6">
             {results.map((entry, index) => (
               <li
                 key={entry.slug}
@@ -379,7 +396,7 @@ function DirectoryView({
             ))}
           </ul>
         ) : (
-          <div className="flex flex-col items-center gap-4 border-t px-6 py-10 text-center">
+          <div className="flex flex-col items-center gap-4 border-t p-10 text-center">
             {elsewhere.length === 0 && (
               <HairlineFigure figure="Plug" className="aspect-square w-28" />
             )}

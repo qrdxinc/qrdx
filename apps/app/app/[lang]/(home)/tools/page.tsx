@@ -14,18 +14,25 @@ import {
 } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { MockupImage } from "@/components/mockups/mockup-image";
-import { productShots, type Visual } from "@/components/mockups/visuals";
-import { SectionStrip } from "@/components/sections/section-strip";
+import { SectionHeader } from "@/components/sections/section-header";
 import {
   type CardIcon,
   cellClass,
   cellLinkClass,
   IconTile,
+  ruledGridClass,
 } from "@/components/sections/tools/cards";
+import {
+  type OrnamentName,
+  SectionOrnament,
+} from "@/components/sections/tools/ornament";
 import { SpotlightLink } from "@/components/sections/tools/spotlight-link";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
-import { ITEM_TITLE } from "@/components/sections/type-scale";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
@@ -59,44 +66,38 @@ interface Tool {
   key: ToolKey;
   href: string;
   icon: CardIcon;
-  /** Screenshot of the tool; tools with one are shown as large cards. */
-  image?: Visual;
-  /** object-position for the cropped thumbnail. */
-  imagePosition?: string;
+  /** The tool's own fact, drawn above its title (spec 6.3). */
+  ornament?: OrnamentName;
 }
 
-const tools: Tool[] = [
-  { key: "scanner", href: "/scan", icon: Camera },
+/** The tools for the jobs around a code: make many, size, check. */
+const jobTools: Tool[] = [
   {
     key: "bulk",
     href: "/tools/bulk",
     icon: TableDocument,
-    image: productShots.bulkGenerator,
-    imagePosition: "object-right-top",
-  },
-  {
-    key: "scanChecker",
-    href: "/tools/scan-checker",
-    icon: Verify,
-    image: productShots.scanChecker,
-    imagePosition: "object-[50%_78%]",
+    ornament: "bulk",
   },
   {
     key: "printSize",
     href: "/tools/print-size",
     icon: Ruler,
-    image: productShots.printSize,
-    imagePosition: "object-left-top",
+    ornament: "print-size",
   },
-  { key: "barcode", href: "/barcode-generator", icon: Barcode },
   {
-    key: "wifi",
-    href: "/qr-code-generator/wifi",
-    icon: Wifi,
-    image: productShots.wifiGenerator,
-    imagePosition: "object-right-top",
+    key: "scanChecker",
+    href: "/tools/scan-checker",
+    icon: Verify,
+    ornament: "scan-score",
   },
+];
+
+/** One code at a time, the scanner and the API. */
+const moreTools: Tool[] = [
+  { key: "scanner", href: "/scan", icon: Camera },
+  { key: "wifi", href: "/qr-code-generator/wifi", icon: Wifi },
   { key: "vcard", href: "/qr-code-generator/vcard", icon: Personalcard },
+  { key: "barcode", href: "/barcode-generator", icon: Barcode },
   { key: "types", href: "/qr-code-generator", icon: Category },
   { key: "imageApi", href: "/docs/developers/image-api", icon: Code1 },
 ];
@@ -108,12 +109,9 @@ const VALUES = {
   types: QR_TYPES.length,
 };
 
-const featuredTools = tools.filter((tool) => tool.image);
-const otherTools = tools.filter((tool) => !tool.image);
-
 type ToolText = (tool: Tool) => { title: string; description: string };
 
-/** One cell of the ruled grid; the whole cell is the link. */
+/** One cell of a ruled grid; the whole cell is the link. */
 function ToolCard({ tool, text }: { tool: Tool; text: ToolText }) {
   const { title, description } = text(tool);
   return (
@@ -122,20 +120,11 @@ function ToolCard({ tool, text }: { tool: Tool; text: ToolText }) {
       className={cn(
         cellClass,
         cellLinkClass,
-        "flex h-full min-w-0 flex-col overflow-hidden",
+        "flex h-full min-w-0 flex-col gap-6 p-6 md:p-8",
       )}
     >
-      {tool.image && (
-        <div className="aspect-[16/8] overflow-hidden border-b border-border bg-muted/30">
-          <MockupImage
-            {...tool.image}
-            bare
-            sizes="(min-width: 1280px) 600px, (min-width: 640px) 50vw, 100vw"
-            className={cn("h-full object-cover", tool.imagePosition)}
-          />
-        </div>
-      )}
-      <div className="flex flex-1 items-start gap-3.5 px-4 py-5">
+      {tool.ornament && <SectionOrnament name={tool.ornament} />}
+      <div className="flex flex-1 items-start gap-3.5">
         <IconTile icon={tool.icon} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <span
@@ -158,11 +147,11 @@ function ToolCard({ tool, text }: { tool: Tool; text: ToolText }) {
 
 export default async function ToolsPage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "tools.hub" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
-  const sections = await getTranslations({ locale, namespace: "sections" });
   const text: ToolText = ({ key }) => {
     switch (key) {
       case "bulk":
@@ -187,9 +176,26 @@ export default async function ToolsPage() {
         };
     }
   };
+  const groups = [
+    {
+      id: "jobs",
+      strip: sections("tools"),
+      title: t("jobsTitle"),
+      lede: t("jobsLede"),
+      tools: jobTools,
+    },
+    {
+      id: "more",
+      strip: sections("moreTools"),
+      title: t("moreTitle"),
+      lede: t("moreLede"),
+      tools: moreTools,
+    },
+  ];
   return (
     <main className="flex flex-col divide-y divide-border min-h-screen w-full">
       <ToolHero
+        pattern="scan"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: common("tools"), path: "/tools" },
@@ -198,25 +204,29 @@ export default async function ToolsPage() {
         intro={[t("intro")]}
       />
 
-      {/* The tools with a screenshot as one ruled pair, then the rest as a
-          ruled row, rail to rail: hairlines between the cells, no cards. */}
-      <section aria-label={t("listLabel")} className="flex w-full flex-col">
-        <SectionStrip label={sections("tools")} />
-        <div className="mx-6 flex flex-col gap-px bg-border">
-          <div className="grid gap-px sm:grid-cols-2">
-            {featuredTools.map((tool) => (
-              <ToolCard key={tool.href} tool={tool} text={text} />
+      {/* Each group: its heading block, then its tools as one ruled grid,
+          rail to rail: hairlines between the cells, no cards. */}
+      {groups.map((group) => (
+        <section
+          key={group.id}
+          aria-labelledby={`tools-${group.id}`}
+          className="flex w-full flex-col"
+        >
+          <SectionHeader eyebrow={group.strip}>
+            <h2 id={`tools-${group.id}`} className={SECTION_TITLE}>
+              {group.title}
+            </h2>
+            <p className={SECTION_LEDE}>{group.lede}</p>
+          </SectionHeader>
+          <ul className={cn("mx-6", ruledGridClass(group.tools.length))}>
+            {group.tools.map((tool) => (
+              <li key={tool.href} className="min-w-0">
+                <ToolCard tool={tool} text={text} />
+              </li>
             ))}
-          </div>
-          {/* Five cells on four columns: the last one takes the rest of its
-              row rather than leaving the grid's background beside it. */}
-          <div className="grid gap-px sm:grid-cols-2 xl:grid-cols-4 sm:[&>*:last-child]:col-span-2 xl:[&>*:last-child]:col-span-4">
-            {otherTools.map((tool) => (
-              <ToolCard key={tool.href} tool={tool} text={text} />
-            ))}
-          </div>
-        </div>
-      </section>
+          </ul>
+        </section>
+      ))}
     </main>
   );
 }

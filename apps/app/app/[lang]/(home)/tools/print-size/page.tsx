@@ -5,13 +5,15 @@ import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { MockupImage } from "@/components/mockups/mockup-image";
 import { useCaseImages } from "@/components/mockups/visuals";
+import { CELL_PAD } from "@/components/sections/frame";
 import { PrintSizePlacements } from "@/components/sections/page-codes/page-code-sections";
 import { SectionHeader } from "@/components/sections/section-header";
 import { SectionStrip } from "@/components/sections/section-strip";
 import { FaqList } from "@/components/sections/tools/faq-list";
+import { SectionOrnament } from "@/components/sections/tools/ornament";
 import { PrintSizeCalculator } from "@/components/sections/tools/print-size-calculator";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
-import { SECTION_TITLE } from "@/components/sections/type-scale";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { NEW_DESIGN_MARGIN } from "@/config/qr";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -66,10 +68,20 @@ export default async function PrintSizePage() {
       answer: t("faq.resolutionAnswer"),
     },
   ];
+  const steps = [
+    t("how1"),
+    t("how2", {
+      ratio: DISTANCE_TO_SIZE_RATIO,
+      reference: REFERENCE_MODULES,
+      divisor: DISTANCE_TO_SIZE_RATIO * REFERENCE_MODULES,
+      minimum: MIN_MODULE_MM,
+    }),
+    t("how3", { quiet: QUIET_ZONE_MODULES }),
+  ];
   return (
     <main className="flex flex-col divide-y divide-border min-h-screen w-full">
       <ToolHero
-        pattern="ramp"
+        pattern="scan"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: common("tools"), path: "/tools" },
@@ -81,7 +93,7 @@ export default async function PrintSizePage() {
 
       <section aria-label={t("toolLabel")} className="flex w-full flex-col">
         <SectionStrip label={sections("tool")} />
-        <div className="px-10 py-10">
+        <div className="p-10">
           <ClientMessages namespaces={["tools.printSize.calculator"]}>
             <PrintSizeCalculator />
           </ClientMessages>
@@ -89,35 +101,42 @@ export default async function PrintSizePage() {
       </section>
 
       <section aria-labelledby="how" className="flex w-full flex-col">
-        <SectionHeader eyebrow={sections("howItWorks")} pattern="topo">
-          <h2 id="how" className={cn(SECTION_TITLE, "text-center")}>
+        <SectionHeader
+          eyebrow={sections("howItWorks")}
+          backdrop={<SectionOrnament name="print-size" placement="heading" />}
+        >
+          <h2 id="how" className={SECTION_TITLE}>
             {t("howTitle")}
           </h2>
+          <p className={SECTION_LEDE}>{t("howLede")}</p>
         </SectionHeader>
-        <div className="mx-auto w-full max-w-3xl px-10 py-12 md:py-16">
-          <ol className="flex list-decimal flex-col gap-3 pl-5 text-muted-foreground leading-relaxed">
-            <li>{t("how1")}</li>
-            <li>
-              {t("how2", {
-                ratio: DISTANCE_TO_SIZE_RATIO,
-                reference: REFERENCE_MODULES,
-                divisor: DISTANCE_TO_SIZE_RATIO * REFERENCE_MODULES,
-                minimum: MIN_MODULE_MM,
-              })}
+        {/* The three steps as one ruled row, rail to rail. */}
+        <ol className="mx-6 grid gap-px bg-border md:grid-cols-3">
+          {steps.map((step, index) => (
+            <li
+              key={step}
+              className={cn("flex flex-col gap-2 bg-background", CELL_PAD)}
+            >
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+                {step}
+              </p>
             </li>
-            <li>{t("how3", { quiet: QUIET_ZONE_MODULES })}</li>
-          </ol>
-        </div>
+          ))}
+        </ol>
       </section>
 
       <section aria-labelledby="tips" className="flex w-full flex-col">
-        <SectionHeader eyebrow={sections("tips")} pattern="qr">
-          <h2 id="tips" className={cn(SECTION_TITLE, "text-center")}>
+        <SectionHeader eyebrow={sections("tips")}>
+          <h2 id="tips" className={SECTION_TITLE}>
             {t("tipsTitle")}
           </h2>
         </SectionHeader>
-        <div className="grid w-full gap-10 px-10 py-12 md:grid-cols-2 md:py-16">
-          <ul className="flex list-disc flex-col gap-3 pl-5 text-muted-foreground leading-relaxed">
+        {/* The tips beside a code where it is read from afar: two ruled cells. */}
+        <div className="mx-6 grid gap-px bg-border md:grid-cols-2">
+          <ul className="flex list-disc flex-col gap-3 bg-background p-6 pl-10 text-muted-foreground leading-relaxed md:p-10 md:pl-14">
             <li>{t("tip1")}</li>
             <li>{t("tip2")}</li>
             <li>{t("tip3")}</li>
@@ -136,16 +155,18 @@ export default async function PrintSizePage() {
               })}
             </li>
           </ul>
-          <MockupImage
-            {...useCaseImages.busStopPoster}
-            sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-          />
+          <div className={cn("bg-background", CELL_PAD)}>
+            <MockupImage
+              {...useCaseImages.busStopPoster}
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+            />
+          </div>
         </div>
       </section>
 
       <PrintSizePlacements />
 
-      <FaqList title={t("faqTitle")} faqs={faqs} pattern="halo" />
+      <FaqList title={t("faqTitle")} faqs={faqs} />
     </main>
   );
 }

@@ -52,7 +52,7 @@ function CellValue({ value }: { value: string | boolean }) {
 }
 
 const GRID =
-  "grid grid-cols-2 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]";
+  "grid grid-cols-2 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] md:[&>*+*]:border-l max-md:[&>*:last-child]:border-l";
 
 export function CompareTable({
   slug,
@@ -68,24 +68,22 @@ export function CompareTable({
       className="flex w-full scroll-mt-20 flex-col"
       id="at-a-glance"
     >
-      <SectionHeader eyebrow="At a glance" pattern="scan">
-        <h2
-          className={cn(SECTION_TITLE, "text-center")}
-          id="at-a-glance-heading"
-        >
+      <SectionHeader eyebrow="At a glance">
+        <h2 className={SECTION_TITLE} id="at-a-glance-heading">
           QRdx vs {competitor} at a glance
         </h2>
-        <p className={cn(SECTION_LEDE, "text-center text-balance")}>
+        <p className={SECTION_LEDE}>
           Pricing, design options and developer tooling side by side. Where{" "}
           {competitor} is ahead, the table says so.
         </p>
       </SectionHeader>
 
-      {notice && <div className="px-10 pt-8">{notice}</div>}
+      {notice && <div className="border-b px-10 py-6">{notice}</div>}
 
-      {/* One table ruled by hairlines, rail to rail, with no box around it. */}
+      {/* One table ruled by hairlines, rail to rail, with no box around it:
+          a rule between the rows and between the columns. */}
       <div className="mx-6">
-        <div className={cn(GRID, "items-end")}>
+        <div className={cn(GRID, "items-stretch")}>
           <div className="p-4 text-sm font-medium text-muted-foreground max-md:hidden">
             Feature
           </div>

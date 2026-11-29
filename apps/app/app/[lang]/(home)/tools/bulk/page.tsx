@@ -11,12 +11,18 @@ import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { BrowserFrame } from "@/components/mockups/browser-frame";
 import { LoopVideo } from "@/components/mockups/loop-video";
 import { loopVideos } from "@/components/mockups/visuals";
+import { CELL_PAD } from "@/components/sections/frame";
 import { SectionHeader } from "@/components/sections/section-header";
 import { SectionStrip } from "@/components/sections/section-strip";
 import { BulkGenerator } from "@/components/sections/tools/bulk-generator";
+import { BulkGeneratorDemo } from "@/components/sections/tools/bulk-generator-demo";
 import { FaqList } from "@/components/sections/tools/faq-list";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
-import { ITEM_TITLE, SECTION_TITLE } from "@/components/sections/type-scale";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { PLAN_LIMITS } from "@/lib/plans";
@@ -65,7 +71,7 @@ export default async function BulkPage() {
   return (
     <main className="flex flex-col divide-y divide-border min-h-screen w-full">
       <ToolHero
-        pattern="rain"
+        pattern="scan"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: common("tools"), path: "/tools" },
@@ -104,11 +110,19 @@ export default async function BulkPage() {
             </Link>
           ))}
         </div>
+        {/* What the tool below does, played with an example file. */}
+        <ClientMessages namespaces={["tools.bulk.demo"]}>
+          <BulkGeneratorDemo className="mt-8" />
+        </ClientMessages>
       </ToolHero>
 
-      <section aria-label={t("toolLabel")} className="flex w-full flex-col">
+      <section
+        id="tool"
+        aria-label={t("toolLabel")}
+        className="flex w-full scroll-mt-20 flex-col"
+      >
         <SectionStrip label={sections("tool")} />
-        <div className="px-10 py-10">
+        <div className="p-10">
           <ClientMessages
             namespaces={[
               "tools.bulk.generator",
@@ -123,17 +137,18 @@ export default async function BulkPage() {
       </section>
 
       <section aria-labelledby="how" className="flex w-full flex-col">
-        <SectionHeader eyebrow={sections("howItWorks")} pattern="topo">
-          <h2 id="how" className={cn(SECTION_TITLE, "text-center")}>
+        <SectionHeader eyebrow={sections("howItWorks")}>
+          <h2 id="how" className={SECTION_TITLE}>
             {t("howTitle")}
           </h2>
+          <p className={SECTION_LEDE}>{t("howLede")}</p>
         </SectionHeader>
         {/* The four steps as one ruled row, rail to rail. */}
         <ol className="mx-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, index) => (
             <li
               key={step}
-              className="flex flex-col gap-2 bg-background px-4 py-6"
+              className={cn("flex flex-col gap-2 bg-background", CELL_PAD)}
             >
               <span className="font-mono text-xs text-muted-foreground tabular-nums">
                 {String(index + 1).padStart(2, "0")}
@@ -145,7 +160,7 @@ export default async function BulkPage() {
             </li>
           ))}
         </ol>
-        <div className="border-t px-10 py-12 md:py-16">
+        <div className="border-t p-10">
           <BrowserFrame
             url="qrdx.dev/tools/bulk"
             className="mx-auto w-full max-w-4xl"
