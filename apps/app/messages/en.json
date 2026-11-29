@@ -9917,7 +9917,8 @@
           "continueWithGoogle": "Continue with Google",
           "continueWithGithub": "Continue with GitHub",
           "youllReviewThesePermissionsBefore": "You'll review these permissions before anything is shared.",
-          "continueToSignIn": "Continue to sign in"
+          "continueToSignIn": "Continue to sign in",
+          "otherWaysToSignIn": "Other ways to sign in"
         },
         "oauthConsent": {
           "thisLinkCantBeUsed": "This link can't be used",
