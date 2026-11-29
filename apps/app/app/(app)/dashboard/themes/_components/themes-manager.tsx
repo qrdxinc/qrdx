@@ -2,7 +2,6 @@
 
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
 import { Input } from "@repo/design-system/components/ui/input";
 import {
   Select,
@@ -188,15 +187,12 @@ export function ThemesManager({
       )}
 
       {noMatches && (
-        <Card className="items-center py-12 text-center">
-          <Search className="text-muted-foreground size-10" />
-          <div>
-            <h3 className="text-lg font-medium">{t("noThemesFound")}</h3>
-            <p className="text-muted-foreground text-sm text-pretty">
-              {t("noThemesMatchSearch", { search: search.trim() })}
-            </p>
-          </div>
-        </Card>
+        <div className="py-12 text-center">
+          <h3 className="text-lg font-medium">{t("noThemesFound")}</h3>
+          <p className="text-muted-foreground text-sm text-pretty">
+            {t("noThemesMatchSearch", { search: search.trim() })}
+          </p>
+        </div>
       )}
 
       {team && !noMatches && (
@@ -229,17 +225,18 @@ export function ThemesManager({
               )}
             </>
           ) : query ? null : team.themesAllowed ? (
-            <Card className="text-muted-foreground px-6 py-8 text-center text-sm">
+            <p className="text-muted-foreground py-8 text-center text-sm">
               {team.canManage
                 ? t("noSharedThemesYetUse")
                 : t("noSharedThemesYetOwners")}
-            </Card>
+            </p>
           ) : (
-            <Card className="flex-col items-start gap-3 px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col items-start gap-3 rounded-lg border px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
-                <div className="bg-muted rounded-md p-2">
-                  <Lock className="text-muted-foreground size-4" />
-                </div>
+                <Lock
+                  aria-hidden
+                  className="text-muted-foreground mt-0.5 size-4 shrink-0"
+                />
                 <div className="space-y-0.5">
                   <p className="font-medium">
                     {t("shareThemesWithThisWorkspace")}
@@ -256,7 +253,7 @@ export function ThemesManager({
               {team.canUpgrade && (
                 <UpgradeButton size="sm">{t("upgrade")}</UpgradeButton>
               )}
-            </Card>
+            </div>
           )}
         </section>
       )}
@@ -278,7 +275,7 @@ export function ThemesManager({
               workspace={workspace}
             />
           ) : query ? null : (
-            <Card className="items-center gap-4 px-6 py-12 text-center">
+            <div className="flex flex-col items-center gap-4 px-6 py-12 text-center">
               <HairlineFigure className="aspect-square w-32" figure="Palette" />
               <div className="space-y-1">
                 <h3 className="text-lg font-semibold">
@@ -294,7 +291,7 @@ export function ThemesManager({
                   {t("createATheme")}
                 </Link>
               </Button>
-            </Card>
+            </div>
           )}
         </section>
       )}

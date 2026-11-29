@@ -1,8 +1,9 @@
 "use client";
 import { useTranslations } from "next-intl";
 
-// The codes list as cards: what it opens first (icon, title, short link, destination), then tags, date, scans and
-// the code's menu.
+// The codes list as rows in one container, divided by hairlines: what it
+// opens first (icon, title, short link, destination), then tags, date, scans
+// and the code's menu.
 
 import { Star } from "@repo/design-system/components/icons";
 import { Checkbox } from "@repo/design-system/components/ui/checkbox";
@@ -92,7 +93,7 @@ export function DestinationIcon({
   const host = code.kind === "page" ? null : iconHost(code.destinationUrl);
   const [failed, setFailed] = useState(false);
   const tile = cn(
-    "bg-muted/50 text-muted-foreground grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border text-xs font-medium uppercase",
+    "bg-muted/50 text-muted-foreground grid size-8 shrink-0 place-items-center overflow-hidden rounded-full text-xs font-medium uppercase",
     className,
   );
   if (code.kind === "page") {
@@ -188,7 +189,10 @@ export function CodesCards({
   const shows = (property: CodeProperty) => properties.includes(property);
 
   return (
-    <ul aria-label={t("codes")} className="space-y-2">
+    <ul
+      aria-label={t("codes")}
+      className="divide-y overflow-hidden rounded-lg border"
+    >
       {codes.map((code) => {
         const href = inWorkspace(`/codes/${encodeURIComponent(code.id)}`);
         const inTrash = Boolean(code.deletedAt);
@@ -198,11 +202,9 @@ export function CodesCards({
         return (
           <li
             className={cn(
-              "bg-card relative flex items-center gap-3 rounded-xl border px-3 py-3 transition-colors sm:px-4",
+              "relative flex items-center gap-3 px-3 py-3 transition-colors sm:px-4",
               LIST_ROW_FOCUS,
-              isSelected
-                ? "border-foreground/30 bg-muted/40"
-                : "hover:border-foreground/20",
+              isSelected ? "bg-muted" : "hover:bg-muted/40",
             )}
             key={code.id}
             {...selection.rowProps(code.id)}

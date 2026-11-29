@@ -6,7 +6,6 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@repo/design-system/components/ui/empty";
-import { Barcode } from "iconsax-reactjs";
 import { getUserSettings } from "@/actions/user-settings";
 import { ListPagination } from "@/app/(app)/dashboard/_components/list-pagination";
 import {
@@ -119,11 +118,8 @@ export async function BarcodesListView({
       </p>
 
       {brandNew ? (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
-            <span className="bg-muted/50 text-muted-foreground mx-auto mb-2 grid size-12 place-items-center rounded-full border">
-              <Barcode aria-hidden className="size-6" />
-            </span>
             <EmptyTitle>{t("noBarcodesYet")}</EmptyTitle>
             <EmptyDescription>
               {canWrite
@@ -159,7 +155,7 @@ export async function BarcodesListView({
             </p>
           )}
           {cards.length === 0 ? (
-            <div className="text-muted-foreground space-y-2 rounded-xl border py-10 text-center text-sm">
+            <div className="text-muted-foreground space-y-2 py-10 text-center text-sm">
               <p>
                 {effective.status === "trash"
                   ? t("theTrashIsEmpty")

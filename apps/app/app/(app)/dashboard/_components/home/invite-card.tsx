@@ -44,15 +44,16 @@ export function InviteCard({ link }: { link: string }) {
   };
 
   return (
-    <Card className="gap-3 p-5 shadow-xs">
+    <Card className="gap-3 p-5 shadow-none">
       <div className="space-y-1">
         <h2 className="text-sm font-semibold tracking-tight">{t("title")}</h2>
         <p className="text-muted-foreground text-sm text-pretty">
           {t("body", { count: INVITE_BONUS_CODES })}
         </p>
       </div>
-      {/* Text that wraps rather than a field, so nothing is cut off on a phone. */}
-      <p className="bg-muted/40 rounded-md border px-3 py-2 text-sm text-pretty break-words select-all">
+      {/* Text that wraps rather than a field, so nothing is cut off on a phone;
+          a hairline marks it, not a box inside the panel. */}
+      <p className="border-foreground/15 border-l-2 pl-3 text-sm text-pretty break-words select-all">
         <span className="sr-only">{t("messageLabel")} </span>
         {message}
       </p>

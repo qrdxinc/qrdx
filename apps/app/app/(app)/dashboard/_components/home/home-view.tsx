@@ -1,10 +1,4 @@
 import { Badge } from "@repo/design-system/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import Link from "next/link";
 import { use } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
@@ -23,6 +17,10 @@ import { WhereHeardCard } from "./where-heard-card";
 
 const number = (value: number) => value.toLocaleString("en-US");
 
+/**
+ * One figure of the strip under the header: the label above the number,
+ * a hairline between neighbours, no box of its own.
+ */
 function Stat({
   href,
   label,
@@ -34,7 +32,7 @@ function Stat({
 }) {
   return (
     <Link
-      className="bg-card hover:bg-muted/40 focus-visible:ring-ring/50 min-w-0 rounded-xl border p-3 outline-none transition-colors focus-visible:ring-[3px] sm:p-4"
+      className="hover:bg-muted/40 focus-visible:ring-ring/50 min-w-0 px-3 py-3 outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset sm:px-4"
       href={href}
     >
       <div className="text-muted-foreground text-[11px] font-medium leading-tight sm:text-xs">
@@ -89,7 +87,8 @@ export function HomeView({
         <NewCodeButton />
       </PageHeader>
 
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+      {/* One ruled strip of figures, not three cards. */}
+      <div className="grid grid-cols-3 divide-x border-y">
         <Stat
           href={href("/codes")}
           label={t("dynamicQrCodes")}
@@ -131,9 +130,12 @@ export function HomeView({
         />
       )}
 
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between gap-4">
-          <CardTitle className="text-base">{t("recentCodes")}</CardTitle>
+      {/* The newest codes sit on the page as rows, with no box around them. */}
+      <section aria-labelledby="home-recent-title">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-base font-semibold" id="home-recent-title">
+            {t("recentCodes")}
+          </h2>
           {data.recent.length > 0 && (
             <Link
               className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 hover:underline"
@@ -142,59 +144,57 @@ export function HomeView({
               {t("viewAll")}
             </Link>
           )}
-        </CardHeader>
-        <CardContent className="pt-0">
-          {data.recent.length === 0 ? (
-            <div>
-              <p className="text-muted-foreground text-sm">
-                {t("noDynamicCodesYetTheyre")}
-              </p>
-              <FirstCodeButton />
-            </div>
-          ) : (
-            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {data.recent.map((code) => {
-                const status =
-                  code.status === "active"
-                    ? code.paused
-                      ? "Paused"
-                      : null
-                    : STATUS_LABELS[code.status];
-                return (
-                  <li key={code.id}>
-                    {/* Each code shows as the code itself, in its saved design. */}
-                    <Link
-                      className="hover:border-foreground/20 focus-visible:ring-ring/50 flex h-full items-center gap-3 rounded-xl border p-3 outline-none transition-colors focus-visible:ring-[3px]"
-                      href={href(`/codes/${encodeURIComponent(code.id)}`)}
-                    >
-                      <CodeQr
-                        className="bg-muted/40 size-16 shrink-0 rounded-lg border p-1.5"
-                        style={code.style}
-                        value={code.qrValue}
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-sm font-medium">
-                          {code.title}
-                        </div>
-                        <div className="text-muted-foreground truncate font-mono text-xs">
-                          {code.shortLink}
-                        </div>
-                        <div className="text-muted-foreground mt-1.5 flex items-center gap-2 text-xs">
-                          <span>
-                            {number(code.scans)}{" "}
-                            {code.scans === 1 ? t("scan") : t("scans")}
-                          </span>
-                          {status && <Badge variant="outline">{status}</Badge>}
-                        </div>
+        </div>
+        {data.recent.length === 0 ? (
+          <div className="mt-3">
+            <p className="text-muted-foreground text-sm">
+              {t("noDynamicCodesYetTheyre")}
+            </p>
+            <FirstCodeButton />
+          </div>
+        ) : (
+          <ul className="mt-2 divide-y">
+            {data.recent.map((code) => {
+              const status =
+                code.status === "active"
+                  ? code.paused
+                    ? "Paused"
+                    : null
+                  : STATUS_LABELS[code.status];
+              return (
+                <li key={code.id}>
+                  {/* Each code shows as the code itself, in its saved design. */}
+                  <Link
+                    className="hover:bg-muted/40 focus-visible:ring-ring/50 -mx-2 flex items-center gap-3 rounded-lg px-2 py-3 outline-none transition-colors focus-visible:ring-[3px]"
+                    href={href(`/codes/${encodeURIComponent(code.id)}`)}
+                  >
+                    <CodeQr
+                      className="bg-muted/40 size-14 shrink-0 rounded-md border p-1"
+                      style={code.style}
+                      value={code.qrValue}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-sm font-medium">
+                        {code.title}
                       </div>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
+                      <div className="text-muted-foreground truncate font-mono text-xs">
+                        {code.shortLink}
+                      </div>
+                    </div>
+                    <div className="text-muted-foreground flex shrink-0 items-center gap-2 text-xs tabular-nums">
+                      {status && <Badge variant="outline">{status}</Badge>}
+                      <span>
+                        {number(code.scans)}{" "}
+                        {code.scans === 1 ? t("scan") : t("scans")}
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
 
       {/* After the visitor's own codes, never ahead of them. */}
       {firstRun.invite && <InviteCard link={firstRun.invite.link} />}

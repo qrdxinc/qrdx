@@ -14,13 +14,6 @@ import {
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -31,7 +24,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@repo/design-system/components/ui/empty";
 import { Progress } from "@repo/design-system/components/ui/progress";
@@ -45,7 +37,6 @@ import {
   Forbidden2 as Ban,
   Copy,
   ExportSquare as ExternalLink,
-  FolderOpen,
   More as MoreHorizontal,
   Refresh2 as RefreshCw,
   Trash as Trash2,
@@ -110,7 +101,8 @@ function usageLabel(
   return t("notUsedYet");
 }
 
-function UsageCard({
+/** The storage meter at the top of the page: a labelled section, not a card. */
+function StorageSection({
   overview,
   canUpgrade,
   isTeam,
@@ -127,53 +119,48 @@ function UsageCard({
   // Pro workspaces are offered Business, the next plan up, not the plan they have.
   const upgradeTo = overview.plan === "free" ? "pro" : "business";
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="px-4">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="space-y-1">
-            <CardTitle className="text-base">{t("storage")}</CardTitle>
-            <CardDescription>
-              {quota === null
-                ? t("storageUsageUnlimited", {
-                    used: formatBytes(overview.usedBytes),
-                    maxFile: formatBytes(overview.maxFileBytes),
-                    plan: overview.planName,
-                  })
-                : t("storageUsage", {
-                    used: formatBytes(overview.usedBytes),
-                    quota: formatBytes(quota),
-                    maxFile: formatBytes(overview.maxFileBytes),
-                    plan: overview.planName,
-                  })}
-            </CardDescription>
-          </div>
-          {canUpgrade && (
-            <UpgradeButton
-              onClick={() => openUpgradeDialog(upgradeTo)}
-              size="sm"
-            >
-              {upgradeTo === "pro" ? t("upgradeToPro") : t("upgradeToBusiness")}
-            </UpgradeButton>
-          )}
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-2 px-4">
-        {quota !== null && (
-          <Progress
-            aria-label={t("storageUsed")}
-            className={cn(
-              over && "[&>[data-slot=progress-indicator]]:bg-destructive",
-            )}
-            value={percent}
-          />
-        )}
-        {over && (
-          <p className="text-muted-foreground text-xs">
-            {isTeam ? t("overStorageTeam") : t("overStorage")}
+    <section aria-labelledby="files-storage-title" className="space-y-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="space-y-1">
+          <h2 className="text-base font-semibold" id="files-storage-title">
+            {t("storage")}
+          </h2>
+          <p className="text-muted-foreground text-sm">
+            {quota === null
+              ? t("storageUsageUnlimited", {
+                  used: formatBytes(overview.usedBytes),
+                  maxFile: formatBytes(overview.maxFileBytes),
+                  plan: overview.planName,
+                })
+              : t("storageUsage", {
+                  used: formatBytes(overview.usedBytes),
+                  quota: formatBytes(quota),
+                  maxFile: formatBytes(overview.maxFileBytes),
+                  plan: overview.planName,
+                })}
           </p>
+        </div>
+        {canUpgrade && (
+          <UpgradeButton onClick={() => openUpgradeDialog(upgradeTo)} size="sm">
+            {upgradeTo === "pro" ? t("upgradeToPro") : t("upgradeToBusiness")}
+          </UpgradeButton>
         )}
-      </CardContent>
-    </Card>
+      </div>
+      {quota !== null && (
+        <Progress
+          aria-label={t("storageUsed")}
+          className={cn(
+            over && "[&>[data-slot=progress-indicator]]:bg-destructive",
+          )}
+          value={percent}
+        />
+      )}
+      {over && (
+        <p className="text-muted-foreground text-xs">
+          {isTeam ? t("overStorageTeam") : t("overStorage")}
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -325,7 +312,11 @@ export function FilesManager({
 
   return (
     <div className="space-y-6">
-      <UsageCard canUpgrade={canUpgrade} isTeam={isTeam} overview={overview} />
+      <StorageSection
+        canUpgrade={canUpgrade}
+        isTeam={isTeam}
+        overview={overview}
+      />
 
       {canWrite && (
         <section
@@ -394,11 +385,8 @@ export function FilesManager({
       />
 
       {total === 0 ? (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <FolderOpen />
-            </EmptyMedia>
             <EmptyTitle>{t("noFilesYet")}</EmptyTitle>
             <EmptyDescription>
               {canWrite
