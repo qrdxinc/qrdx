@@ -292,6 +292,8 @@ describe("language conventions", () => {
       "Create QR code from specification",
       "Make a QR code",
       "Make QR code",
+      // Segment's default event name (packages/integrations, segment/settings.ts).
+      "QR Code Scanned",
     ];
     const latin = /QR[ \u00a0][Cc]odes?/g;
     const wrong: string[] = [];
