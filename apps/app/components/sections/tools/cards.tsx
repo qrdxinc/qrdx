@@ -3,7 +3,11 @@ import { ArrowRight } from "iconsax-reactjs";
 import type { ComponentType, ReactNode } from "react";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { PRESSABLE } from "@/components/mockups/motion";
-import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { SpotlightLink } from "./spotlight-link";
 
 export type CardIcon = ComponentType<{
@@ -89,7 +93,7 @@ interface LinkCardProps {
   /** Small line under the description (badges, counts). */
   meta?: ReactNode;
   /**
-   * A picture across the top of the card (the hub's type marks); the text
+   * A picture across the top of the cell (the hub's type marks); the text
    * moves under it and `icon` is left out.
    */
   art?: ReactNode;
@@ -97,8 +101,8 @@ interface LinkCardProps {
 }
 
 /**
- * Dense link card: icon tile, title with an arrow, one or two lines of
- * description. The whole card is the link.
+ * A cell of a ruled grid that is a link: icon, title with an arrow, one or
+ * two lines of description. The whole cell is the link.
  */
 export function LinkCard({
   href,
@@ -113,11 +117,11 @@ export function LinkCard({
     <SpotlightLink
       href={href}
       className={cn(
-        cardClass,
-        interactiveCardClass,
+        cellClass,
+        cellLinkClass,
         art
           ? "flex h-full min-w-0 flex-col"
-          : "flex h-full min-w-0 items-start gap-3.5 p-4",
+          : "flex h-full min-w-0 items-start gap-3.5 p-5",
         className,
       )}
     >
@@ -126,10 +130,15 @@ export function LinkCard({
       <span
         className={cn(
           "flex min-w-0 flex-1 flex-col gap-1",
-          art && "px-4 pt-1 pb-4",
+          art && "px-5 pt-1 pb-5",
         )}
       >
-        <span className="flex items-start gap-2 text-sm font-medium leading-snug text-foreground">
+        <span
+          className={cn(
+            "flex items-start gap-2 text-sm leading-snug",
+            ITEM_TITLE,
+          )}
+        >
           <span className="min-w-0 text-pretty">{title}</span>
           <ArrowRight
             aria-hidden
@@ -148,9 +157,12 @@ export function LinkCard({
 }
 
 /**
- * Card grid sized by its container (1, 2 or 3 columns) that never leaves a
- * lone card on the last row: the last card spans the free columns instead.
- * Pass the items as `children` in order; `count` must match.
+ * A ruled grid: its cells are divided by hairlines (the grid's border colour
+ * shows through the 1px gaps) and nothing is drawn around them, so a grid
+ * that runs rail to rail is ruled by the page itself. Sized by its container
+ * (1, 2 or 3 columns) and never leaves a lone cell on the last row: the last
+ * cell spans the free columns instead. Pass the cells as `children` in
+ * order, each painting its own background (`cellClass`); `count` must match.
  */
 export function CardGrid({
   count,
@@ -164,7 +176,7 @@ export function CardGrid({
   className?: string;
   children: ReactNode;
 }) {
-  // Four (or 10, 16…) cards read better as 2 × n than 3 + 3 + 1.
+  // Four (or 10, 16…) cells read better as 2 × n than 3 + 3 + 1.
   const cols = max === 3 && count % 3 === 1 && count % 2 === 0 ? 2 : max;
   const odd = count % 2 === 1 && count > 1;
   const rest3 = count % 3;
@@ -172,11 +184,11 @@ export function CardGrid({
     <div className={cn("@container", className)}>
       <div
         className={cn(
-          "grid gap-3",
+          "grid gap-px bg-border",
           max === 3 && cols === 3
             ? "@xl:grid-cols-2 @4xl:grid-cols-3"
             : "@xl:grid-cols-2",
-          // Last card fills what is left of its row.
+          // Last cell fills what is left of its row.
           odd && "@xl:[&>*:last-child]:col-span-2",
           cols === 3 &&
             (rest3 === 0

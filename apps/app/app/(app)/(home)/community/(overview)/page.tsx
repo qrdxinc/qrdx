@@ -57,6 +57,7 @@ export default async function CommunityPage() {
             href={row.href}
             id={id}
             key={id}
+            strip
             sub={row.sub}
             title={row.title}
           >

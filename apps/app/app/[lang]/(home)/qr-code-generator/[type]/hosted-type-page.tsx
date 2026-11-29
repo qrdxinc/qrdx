@@ -1,6 +1,5 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
 import { Button } from "@repo/design-system/components/ui/button";
-import { cn } from "@repo/design-system/lib/utils";
 import type { Locale } from "@repo/i18n/config";
 import { localizeHref } from "@repo/i18n/paths";
 import { ArrowRight, Eye, ShieldTick } from "iconsax-reactjs";
@@ -8,9 +7,10 @@ import { getTranslations } from "next-intl/server";
 import { SignInLink } from "@/components/auth/sign-in-link";
 import { TypeMarkCardArt, TypeMarkHero } from "@/components/editor/type-mark";
 import { LocaleLink } from "@/components/i18n/locale-link";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
 import {
   CardGrid,
-  cardClass,
   LinkCard,
   SectionLink,
   textLinkClass,
@@ -21,6 +21,11 @@ import {
   PAGE_TYPE_ICONS,
   QR_TYPE_ICONS,
 } from "@/components/sections/tools/topic-icons";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { isPathAvailable } from "@/lib/feature-availability";
 import { formatBytes } from "@/lib/files/types";
 import { QR_TYPE_RULES } from "@/lib/i18n/content-rules";
@@ -51,9 +56,10 @@ export async function HostedTypePage({
   content: HostedQrTypeContent;
   locale: Locale;
 }) {
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "qrGenerator" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const path = hostedTypePath(content.slug);
   const start = dashboardEntry("pages", { new: content.page });
@@ -162,19 +168,19 @@ export async function HostedTypePage({
         </p>
       </ToolHero>
 
-      <section className="grid w-full grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
-        <div className="px-10 py-10 flex flex-col gap-4">
-          <h2 className="text-2xl font-medium tracking-tighter">
+      <section aria-labelledby="how-to" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("howTo")} pattern="scan" align="start">
+          <h2 id="how-to" className={SECTION_TITLE}>
             {t("type.howTo", { name: content.name })}
           </h2>
-          <p className="text-muted-foreground leading-relaxed text-pretty">
-            {content.intro[1]}
-          </p>
-          <ol className="flex flex-col gap-3">
+          <p className={SECTION_LEDE}>{content.intro[1]}</p>
+        </SectionHeader>
+        <div className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-2">
+          <ol className="flex flex-col gap-4">
             {content.steps.map((step, index) => (
-              <li key={step} className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40 font-mono text-xs text-foreground/80">
-                  {index + 1}
+              <li key={step} className="flex gap-4">
+                <span className="pt-1 font-mono text-xs text-muted-foreground tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-muted-foreground leading-relaxed">
                   {step}
@@ -182,140 +188,147 @@ export async function HostedTypePage({
               </li>
             ))}
           </ol>
-        </div>
-        <div className="px-10 py-10 flex flex-col gap-4 min-w-0">
-          <h2 className="text-2xl font-medium tracking-tighter">
-            {t("hosted.featuresTitle")}
-          </h2>
-          <ul className="grid gap-2">
-            {content.features.map((feature) => (
-              <li
-                key={feature.title}
-                className={cn(cardClass, "flex flex-col gap-1 p-4")}
-              >
-                <h3 className="text-sm font-medium text-foreground">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
-                  {feature.description}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <div className="flex min-w-0 flex-col gap-4">
+            <h3 className={ITEM_TITLE}>{t("hosted.featuresTitle")}</h3>
+            <ul className="border-t">
+              {content.features.map((feature) => (
+                <li
+                  key={feature.title}
+                  className="flex flex-col gap-1 border-b py-4"
+                >
+                  <h4 className="text-sm font-medium text-foreground">
+                    {feature.title}
+                  </h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+                    {feature.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="grid w-full grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
-        <div className="px-10 py-10 flex flex-col gap-4">
-          <h2 className="text-2xl font-medium tracking-tighter">
-            {t("hosted.editTitle")}
-          </h2>
-          {content.editing.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-muted-foreground leading-relaxed text-pretty"
-            >
-              {paragraph}
+      <section aria-labelledby="editing" className="flex w-full flex-col">
+        <SectionStrip label={sections("details")} />
+        <div className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-2">
+          <div className="flex flex-col gap-4">
+            <h2 id="editing" className={SECTION_TITLE}>
+              {t("hosted.editTitle")}
+            </h2>
+            {content.editing.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="text-muted-foreground leading-relaxed text-pretty"
+              >
+                {paragraph}
+              </p>
+            ))}
+            <p className="flex items-start gap-2.5 border-t pt-4 text-sm text-foreground">
+              <ShieldTick
+                aria-hidden
+                className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+              />
+              <span className="leading-relaxed text-pretty">
+                {t.rich("hosted.guarantee", {
+                  link: (chunks) => (
+                    <LocaleLink href="/guarantee" className={textLinkClass}>
+                      {chunks}
+                    </LocaleLink>
+                  ),
+                })}
+              </span>
             </p>
-          ))}
-          <p className="flex items-start gap-2.5 rounded-lg border border-border bg-muted/30 px-3 py-2.5 text-sm text-foreground">
-            <ShieldTick
-              aria-hidden
-              className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-            />
-            <span className="leading-relaxed text-pretty">
-              {t.rich("hosted.guarantee", {
-                link: (chunks) => (
-                  <LocaleLink href="/guarantee" className={textLinkClass}>
+          </div>
+          <div className="flex min-w-0 flex-col gap-4">
+            <h3 className={ITEM_TITLE}>{t("hosted.plansTitle")}</h3>
+            <div className="overflow-x-auto border-y border-border">
+              <table className="w-full text-sm">
+                <caption className="sr-only">
+                  {t("hosted.plansCaption", { name: content.name })}
+                </caption>
+                <thead className="text-left">
+                  <tr>
+                    <th scope="col" className="px-3 py-2 font-medium">
+                      <span className="sr-only">{t("hosted.colLimit")}</span>
+                    </th>
+                    {PLANS.map((plan) => (
+                      <th
+                        key={plan}
+                        scope="col"
+                        className="px-3 py-2 font-medium"
+                      >
+                        {PLAN_NAMES[plan]}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {rows.map((row) => (
+                    <tr key={row.label}>
+                      <th
+                        scope="row"
+                        className="px-3 py-2 text-left font-normal text-secondary-foreground"
+                      >
+                        {row.label}
+                      </th>
+                      {PLANS.map((plan) => (
+                        <td
+                          key={plan}
+                          className="px-3 py-2 text-muted-foreground whitespace-nowrap"
+                        >
+                          {row.value(plan)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {t.rich("hosted.plansNote", {
+                pricing: (chunks) => (
+                  <LocaleLink href="/pricing" className={textLinkClass}>
+                    {chunks}
+                  </LocaleLink>
+                ),
+                docs: (chunks) => (
+                  <LocaleLink
+                    href={
+                      content.page === "pdf"
+                        ? "/docs/files"
+                        : "/docs/landing-pages"
+                    }
+                    className={textLinkClass}
+                  >
                     {chunks}
                   </LocaleLink>
                 ),
               })}
-            </span>
-          </p>
-        </div>
-        <div className="px-10 py-10 flex flex-col gap-4 min-w-0">
-          <h2 className="text-2xl font-medium tracking-tighter">
-            {t("hosted.plansTitle")}
-          </h2>
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full text-sm">
-              <caption className="sr-only">
-                {t("hosted.plansCaption", { name: content.name })}
-              </caption>
-              <thead className="bg-muted/50 text-left">
-                <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">
-                    <span className="sr-only">{t("hosted.colLimit")}</span>
-                  </th>
-                  {PLANS.map((plan) => (
-                    <th
-                      key={plan}
-                      scope="col"
-                      className="px-3 py-2 font-medium"
-                    >
-                      {PLAN_NAMES[plan]}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {rows.map((row) => (
-                  <tr key={row.label}>
-                    <th
-                      scope="row"
-                      className="px-3 py-2 text-left font-normal text-secondary-foreground"
-                    >
-                      {row.label}
-                    </th>
-                    {PLANS.map((plan) => (
-                      <td
-                        key={plan}
-                        className="px-3 py-2 text-muted-foreground whitespace-nowrap"
-                      >
-                        {row.value(plan)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            </p>
           </div>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {t.rich("hosted.plansNote", {
-              pricing: (chunks) => (
-                <LocaleLink href="/pricing" className={textLinkClass}>
-                  {chunks}
-                </LocaleLink>
-              ),
-              docs: (chunks) => (
-                <LocaleLink
-                  href={
-                    content.page === "pdf"
-                      ? "/docs/files"
-                      : "/docs/landing-pages"
-                  }
-                  className={textLinkClass}
-                >
-                  {chunks}
-                </LocaleLink>
-              ),
-            })}
-          </p>
         </div>
       </section>
 
-      <section
-        aria-labelledby="compare"
-        className="w-full px-10 py-10 flex flex-col gap-5"
-      >
-        <h2
-          id="compare"
-          className="text-2xl font-medium tracking-tighter text-balance"
+      <section aria-labelledby="compare" className="flex w-full flex-col">
+        <SectionHeader
+          eyebrow={sections("comparePlans")}
+          pattern="topo"
+          align="start"
+          action={
+            staticType && (
+              <SectionLink href={`/qr-code-generator/${staticType.type}`}>
+                {t("hosted.staticLink", { name: staticType.name })}
+              </SectionLink>
+            )
+          }
         >
-          {content.compare.title}
-        </h2>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <h2 id="compare" className={SECTION_TITLE}>
+            {content.compare.title}
+          </h2>
+        </SectionHeader>
+        {/* The two kinds side by side as one ruled pair, rail to rail. */}
+        <div className="mx-6 grid gap-px bg-border md:grid-cols-2">
           {[
             {
               label: content.compare.staticLabel,
@@ -328,9 +341,9 @@ export async function HostedTypePage({
           ].map((column) => (
             <div
               key={column.label}
-              className={cn(cardClass, "flex flex-col gap-3 p-5")}
+              className="flex flex-col gap-3 bg-background px-4 py-6"
             >
-              <h3 className="font-medium text-foreground">{column.label}</h3>
+              <h3 className={ITEM_TITLE}>{column.label}</h3>
               <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground leading-relaxed">
                 {column.points.map((point) => (
                   <li key={point}>{point}</li>
@@ -339,11 +352,6 @@ export async function HostedTypePage({
             </div>
           ))}
         </div>
-        {staticType && (
-          <SectionLink href={`/qr-code-generator/${staticType.type}`}>
-            {t("hosted.staticLink", { name: staticType.name })}
-          </SectionLink>
-        )}
       </section>
 
       <FaqList
@@ -351,16 +359,17 @@ export async function HostedTypePage({
         faqs={content.faqs}
       />
 
-      <section className="w-full px-10 py-10 flex flex-col gap-5">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-2xl font-semibold tracking-tight">
+      <section aria-labelledby="related" className="flex w-full flex-col">
+        <SectionStrip label={sections("related")} />
+        <div className="flex flex-wrap items-end justify-between gap-3 px-10 pt-12 pb-8 md:pt-14">
+          <h2 id="related" className={SECTION_TITLE}>
             {t("type.related")}
           </h2>
           <SectionLink href="/qr-code-generator">
             {t("type.allTypes", { count: QR_TYPE_SLUGS.length })}
           </SectionLink>
         </div>
-        <CardGrid count={otherHosted.length + statics.length}>
+        <CardGrid count={otherHosted.length + statics.length} className="mx-6">
           {otherHosted.map((item) => (
             <LinkCard
               key={item.slug}

@@ -1,9 +1,11 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
+import { cn } from "@repo/design-system/lib/utils";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { SectionHeader } from "@/components/sections/section-header";
-import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
+import { SectionStrip } from "@/components/sections/section-strip";
+import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { ITEM_TITLE } from "@/components/sections/type-scale";
 import { CUSTOMERS_PATH, customerStoryHref } from "@/lib/customers";
 import { baseUrl, createMetadata } from "@/lib/metadata";
 import { getCustomerStories } from "./_lib/stories";
@@ -25,13 +27,13 @@ export default async function CustomersPage() {
   const stories = getCustomerStories();
   // English only, like the rest of this section; the line is the one the
   // home page's "Used by" row shows.
-  const t = await getTranslations({
-    locale: "en",
-    namespace: "home.customers",
-  });
+  const [t, sections] = await Promise.all([
+    getTranslations({ locale: "en", namespace: "home.customers" }),
+    getTranslations({ locale: "en", namespace: "sections" }),
+  ]);
 
   return (
-    <section className="flex w-full flex-col items-center justify-center">
+    <main className="flex w-full flex-col divide-y divide-border">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -50,30 +52,33 @@ export default async function CustomersPage() {
           },
         }}
       />
-      <JsonLd
-        data={breadcrumbSchema([
+      {/* The breadcrumb trail's structured data comes with the hero. */}
+      <ToolHero
+        pattern="noise"
+        crumbs={[
           { name: "Home", path: "/" },
           { name: "Customers", path: CUSTOMERS_PATH },
-        ])}
+        ]}
+        title="Customers"
+        intro={[
+          "Companies that make their QR codes with QRdx, and what they built.",
+        ]}
       />
-      <div className="w-full">
-        <SectionHeader eyebrow="Case studies" pattern="noise">
-          <h1 className="text-center text-4xl font-medium tracking-tighter md:text-5xl">
-            Customers
-          </h1>
-          <p className="text-balance text-center font-medium text-muted-foreground">
-            Companies that make their QR codes with QRdx, and what they built.
-          </p>
-        </SectionHeader>
 
-        <ul className="px-6 pb-16">
+      <section
+        aria-label={sections("caseStudies")}
+        className="flex w-full flex-col"
+      >
+        <SectionStrip label={sections("caseStudies")} />
+        {/* One ruled list of stories, rail to rail. */}
+        <ul className="mx-6 [&>li+li]:border-t">
           {stories.map(({ customer }) => {
             const Logo = customer.logo;
             return (
               <li key={customer.id}>
                 <Link
                   href={customerStoryHref(customer)}
-                  className="group flex w-full flex-col border-x border-b border-border transition-colors duration-200 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                  className="group flex w-full flex-col transition-colors duration-200 hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
                 >
                   <div className="flex h-40 items-center justify-center border-b border-border md:h-full md:min-h-48 md:border-r md:border-b-0">
                     <Logo
@@ -81,8 +86,8 @@ export default async function CustomersPage() {
                       className="h-10 w-auto text-foreground/80 transition-colors group-hover:text-foreground motion-reduce:transition-none md:h-12"
                     />
                   </div>
-                  <div className="flex flex-col justify-center gap-2 p-6 md:p-10">
-                    <h2 className="text-lg font-semibold tracking-tight text-foreground md:text-2xl">
+                  <div className="flex flex-col justify-center gap-2 px-4 py-8 md:px-10">
+                    <h2 className={cn("text-lg md:text-2xl", ITEM_TITLE)}>
                       {customer.name}
                     </h2>
                     <p className="text-balance text-sm text-muted-foreground md:text-base">
@@ -97,7 +102,7 @@ export default async function CustomersPage() {
             );
           })}
         </ul>
-      </div>
-    </section>
+      </section>
+    </main>
   );
 }
