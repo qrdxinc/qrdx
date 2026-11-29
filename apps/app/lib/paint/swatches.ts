@@ -24,6 +24,9 @@ export function paintColors(paint: ColorConfig | undefined): string[] {
   if (normalized.type === "image") {
     return normalized.underlay ? [normalized.underlay] : [];
   }
+  if (normalized.type === "palette") {
+    return normalized.colors;
+  }
   return normalized.type === "solid"
     ? [normalized.color]
     : normalized.stops.map((stop) => stop.color);

@@ -10,6 +10,7 @@ import type {
   ImageSettings,
   LinearGradient,
   Modules,
+  ModuleFinish,
   PalettePaint,
   QRSVGOptions,
   RadialGradient,

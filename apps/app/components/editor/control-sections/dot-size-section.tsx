@@ -2,7 +2,7 @@
 
 import { Slider } from "@repo/design-system/components/ui/slider";
 import { useTranslations } from "next-intl";
-import { MODULE_SCALE_FLOOR } from "qrdx";
+import { isPalettePaint, MODULE_SCALE_FLOOR, paletteModuleScale } from "qrdx";
 import ControlSection from "@/components/editor/control-section";
 import type { QRStyle } from "@/types/theme";
 import { patternName } from "./pattern-controls";
@@ -59,10 +59,18 @@ export function DotSizeControl({
   );
 }
 
-/** The dot size shown (percent) and the smallest the shape allows. */
+/**
+ * The dot size shown (percent) and the smallest the shape allows: with a
+ * palette on the dots, the floor several colors need (qrdx
+ * PALETTE_MODULE_SCALE_FLOOR), which the engine draws at anyway.
+ */
 export function dotSize(style: Partial<QRStyle>) {
   const pattern = style.bodyPattern ?? "circle";
-  const floor = Math.round((MODULE_SCALE_FLOOR[pattern] ?? 1) * 100);
+  const floor = Math.round(
+    (isPalettePaint(style.fgColor)
+      ? paletteModuleScale(0, pattern)
+      : (MODULE_SCALE_FLOOR[pattern] ?? 1)) * 100,
+  );
   const value = Math.max(floor, Math.round((style.moduleScale ?? 1) * 100));
   return { pattern, floor, value, fixed: floor >= 100 };
 }

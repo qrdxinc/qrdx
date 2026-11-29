@@ -22,7 +22,12 @@ import { Moon, Sun1, Warning2 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import type { ColorConfig } from "qrdx/types";
-import { EYE_POSITIONS, isGradient, normalizeColorConfig } from "qrdx/types";
+import {
+  EYE_POSITIONS,
+  getNormalizedColor,
+  isGradient,
+  normalizeColorConfig,
+} from "qrdx/types";
 import { useMemo, useState } from "react";
 import { useContrastChecker } from "@/lib/hooks/use-contrast-checker";
 import type { ThemeStyles } from "@/types/theme";
@@ -63,6 +68,10 @@ function getColorStyle(color: ColorConfig | string | undefined): string {
   if (normalized.type === "image") {
     // The picture's underlay stands in for it here
     return normalized.underlay ?? "transparent";
+  }
+  if (normalized.type === "palette") {
+    // The colors as bands
+    return getNormalizedColor(normalized);
   }
 
   // Generate gradient CSS

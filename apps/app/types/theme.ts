@@ -40,7 +40,7 @@ export const themeStylePropsSchema = z.object({
   fgColor: savedColorConfigSchema
     .optional()
     .describe(
-      "Foreground (main) color of the QR code - supports solid colors, gradients and image fills (a data:image URL, never a link)",
+      "Foreground (main) color of the QR code - supports solid colors, gradients, palettes (several colors across the dots) and image fills (a data:image URL, never a link)",
     ),
   eyeColor: savedColorConfigSchema
     .optional()

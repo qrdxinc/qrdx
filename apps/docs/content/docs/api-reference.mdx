@@ -247,12 +247,13 @@ The types below come from `qrdx`, `qrdx/core` and `qrdx/types`. The option lists
 | `QRProps` | The props table above, without the logo API |
 | `QRCodeProps` | `QRProps` plus `logo`, `logoOptions`, `hideLogo`, `scale` |
 | `QRSVGOptions` | `QRProps` plus any root attribute: what the core draws |
-| `ColorConfig` | `string \| SolidColor \| LinearGradient \| RadialGradient \| AngularGradient \| ImagePaint` |
+| `ColorConfig` | `string \| SolidColor \| LinearGradient \| RadialGradient \| AngularGradient \| ImagePaint \| PalettePaint` |
 | `LinearGradient` | `{ type: "linear", stops, angle? }`; `angle` in degrees, default 0 |
 | `RadialGradient` | `{ type: "radial", stops }` |
 | `AngularGradient` | `{ type: "angular", stops, angle? }` |
 | `GradientStop` | `{ color, offset }`; `offset` 0 to 100 |
 | `ImagePaint` | `{ type: "image", src, fit?, scale?, position?, opacity?, underlay? }` |
+| `PalettePaint` | `{ type: "palette", colors, mode?, seed? }`: 2 to 8 colors across the dots (`fgColor` only); `mode` is a `PaletteMode` (`groups`, `modules`, `rows`, `tones`), default `groups` |
 | `ImageSettings`, `LogoOptions`, `EyeColors` | As in the tables above |
 | `QRFrame` | `{ style: FrameStyle, text?, color?, textColor?, secondaryText?, secondaryColor?, fontScale? }` |
 | `QRCustomFrame`, `AnyQRFrame`, `FrameSpec` | `{ style: "custom", spec, ...labels and colors }`, the union, and the spec format |
