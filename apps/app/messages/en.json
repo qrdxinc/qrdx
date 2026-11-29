@@ -5508,6 +5508,17 @@
         "centerShapes": "center shapes",
         "errorCorrection": "Error correction"
       },
+      "finishControl": {
+        "finish": "Finish",
+        "flat": "Flat",
+        "gloss": "Gloss",
+        "clay": "Clay",
+        "keycap": "Keycap",
+        "studs": "Studs",
+        "blocks": "Blocks",
+        "notVisibleHere": "Not visible here",
+        "shadesOfTheDotColor": "Shades of the dot color give each dot a shiny, soft, raised or stacked look. Every finish scans wherever the flat dots do."
+      },
       "sidePanel": {
         "closeTitle": "Close {title}"
       },

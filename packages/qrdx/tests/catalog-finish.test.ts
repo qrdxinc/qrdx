@@ -13,10 +13,10 @@
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, it as test } from "vitest";
 import { createQRArtImage } from "../src/art";
-import { svgToEPS } from "../src/eps";
 import { toQRdxCodeHTML } from "../src/element";
+import { svgToEPS } from "../src/eps";
 import {
   BLOCK_DEPTH,
   FINISH_CONTRAST_MIN,
@@ -69,7 +69,11 @@ const CONDITIONS: {
 }[] = [
   { name: "default eyes", props: {} },
   { name: "square eyes", props: PLAIN },
-  { name: "light on dark", props: { ...PLAIN, ...INVERTED }, page: INVERTED.bgColor },
+  {
+    name: "light on dark",
+    props: { ...PLAIN, ...INVERTED },
+    page: INVERTED.bgColor,
+  },
   { name: "brand colours", props: { ...PLAIN, ...BRAND } },
   { name: "mid-tone", props: { ...PLAIN, fgColor: MID_TONE } },
 ];
@@ -203,7 +207,8 @@ describe("finish: shades", () => {
       "#ffffff"
     );
     expect(paints?.light).toMatchObject({ type: "linear", angle: 45 });
-    expect((paints?.light as { stops: unknown[] }).stops).toHaveLength(2);
+    const light = paints?.light as { stops: unknown[] } | undefined;
+    expect(light?.stops).toHaveLength(2);
   });
 
   it("keep the scan score's contrast line against the background", () => {
@@ -236,7 +241,7 @@ describe("finish: shades", () => {
 });
 
 describe.each(FINISHES)("%s reads wherever the flat body reads", (finish) => {
-  it.each(BODY_PATTERN)("%s body", (bodyPattern) => {
+  test.each(BODY_PATTERN)("%s body", (bodyPattern) => {
     const lost: string[] = [];
     for (const condition of CONDITIONS) {
       const flat = flatMissed(bodyPattern, condition);
@@ -379,14 +384,20 @@ describe("finishes with the other looks", () => {
     ["smaller dots", { moduleScale: 0.8 }],
     ["a circle code", { shape: "circle", bodyPattern: "liquid" }],
     ["a heart code", { shape: "heart" }],
-    ["a centre logo at H", {
-      level: "H",
-      imageSettings: { src: LOGO, width: 56, height: 56, excavate: true },
-    }],
+    [
+      "a centre logo at H",
+      {
+        level: "H",
+        imageSettings: { src: LOGO, width: 56, height: 56, excavate: true },
+      },
+    ],
     ["a halo", { halo: { width: 0.5 } }],
     ["a shadow", { shadow: { dx: SHADOW_OFFSET_MAX, dy: SHADOW_OFFSET_MAX } }],
     ["rounded corners", { bgRadius: 0.2, backdrop: "#1e3a8a" }],
-    ["per-eye shapes", { eyeShapes: { topRight: { outer: "leaf", inner: "leaf" } } }],
+    [
+      "per-eye shapes",
+      { eyeShapes: { topRight: { outer: "leaf", inner: "leaf" } } },
+    ],
   ];
 
   describe.each(FINISHES)("%s", (finish) => {

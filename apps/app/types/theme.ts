@@ -11,6 +11,7 @@ import {
   logoOptionsSchema,
   MODULE_SCALE_MAX,
   MODULE_SCALE_MIN,
+  moduleFinishSchema,
   qrArtSchema,
   qrShapeSchema,
   shadowSchema,
@@ -146,6 +147,11 @@ export const themeStylePropsSchema = z.object({
     .optional()
     .describe(
       "A see-through copy of the dark modules and eyes under them: { color, opacity 0.1 to 0.4, dx and dy from -0.3 to 0.3 modules }",
+    ),
+  finish: moduleFinishSchema
+    .optional()
+    .describe(
+      "How each dark module is surfaced: flat (default), gloss, clay, keycap, studs or blocks, drawn in shades of the dots' color",
     ),
 });
 

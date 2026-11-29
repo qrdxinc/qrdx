@@ -9334,6 +9334,18 @@
                       }
                     }
                   },
+                  "finish": {
+                    "description": "How each dark module is surfaced: flat (default), gloss, clay, keycap, studs or blocks, drawn in shades of the dots' color",
+                    "type": "string",
+                    "enum": [
+                      "flat",
+                      "gloss",
+                      "clay",
+                      "keycap",
+                      "studs",
+                      "blocks"
+                    ]
+                  },
                   "logoIcon": {
                     "description": "A quick logo icon or a brand logo, by id (instead of customLogo): `wifi`, `spotify`, `paypal:white`",
                     "type": "string"
@@ -13057,6 +13069,11 @@
                 "maximum": 0.3
               }
             }
+          },
+          "finish": {
+            "description": "How each dark module is surfaced: flat (default), gloss, clay, keycap, studs or blocks, drawn in shades of the dots' color",
+            "type": "string",
+            "enum": ["flat", "gloss", "clay", "keycap", "studs", "blocks"]
           }
         },
         "description": "A QR design: colors, shapes, logo and frame, the fields of the playground's design panel. Every field is optional; leave `style` out of a new code to use the workspace's default theme."

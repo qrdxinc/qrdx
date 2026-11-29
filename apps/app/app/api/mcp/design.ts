@@ -147,6 +147,7 @@ const engineInputFields = {
   backdrop: apiStyleFields.backdrop,
   halo: apiStyleFields.halo,
   shadow: apiStyleFields.shadow,
+  finish: apiStyleFields.finish,
 };
 type EngineInput = {
   [K in keyof typeof engineInputFields]?: z.output<
@@ -261,6 +262,7 @@ export function styleFromInput(style: DesignQrInput["style"]): DesignStyle {
     backdrop: _backdrop,
     halo: _halo,
     shadow: _shadow,
+    finish: _finish,
     ...rest
   } = style ?? {};
   return {
@@ -290,6 +292,7 @@ function styleOnBase(base: DesignStyle, style: StyleInput | undefined) {
     backdrop: _backdrop,
     halo: _halo,
     shadow: _shadow,
+    finish: _finish,
     ...rest
   } = style ?? {};
   const fg = rest.fgColor;

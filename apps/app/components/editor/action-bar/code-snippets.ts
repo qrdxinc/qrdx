@@ -233,6 +233,7 @@ export const LEFT_OUT = {
   bgRadius: "The rounded background and its backdrop",
   halo: "The halo",
   shadow: "The shadow",
+  finish: "The finish",
   silhouette:
     "Your code shape (traced from your picture, it stays with your design)",
   apiArt:
@@ -323,6 +324,7 @@ function noteEngineOptions(style: ThemeStyles, value: string, notes: Notes) {
   const options = styleEngineOptions(style, value);
   if (options.eyeColors) notes.add(LEFT_OUT.eyeColors);
   if (options.moduleScale !== undefined) notes.add(LEFT_OUT.moduleScale);
+  if (options.finish) notes.add(LEFT_OUT.finish);
   const logo = logoOf(style).kind !== "none";
   if (logo && options.autoLevel) notes.add(LEFT_OUT.autoLevel);
   if (logo && options.logoOptions) notes.add(LEFT_OUT.logoOptions);
@@ -377,6 +379,7 @@ function apiEngineOptions(
     if (Object.keys(eyes).length > 0) out.eyeColors = eyes;
   }
   if (options.moduleScale !== undefined) out.moduleScale = options.moduleScale;
+  if (options.finish) out.finish = options.finish;
   // Named shapes only: a traced silhouette stays with the design
   if (typeof options.shape === "string") out.shape = options.shape;
   if (drawsLogo && options.autoLevel) out.autoLevel = true;
@@ -1236,6 +1239,7 @@ function libraryProps(
   if (engine.backdrop) props.backdrop = engine.backdrop;
   if (engine.halo) props.halo = engine.halo;
   if (engine.shadow) props.shadow = engine.shadow;
+  if (engine.finish) props.finish = engine.finish;
   if (style.level) props.level = style.level;
   // The default quiet zone is 0, as in the editor.
   if (style.margin) props.margin = style.margin;
@@ -1528,6 +1532,7 @@ const ELEMENT_ATTRIBUTES: Record<string, "string" | "number" | "boolean"> = {
   eyeGradient: "string",
   bgRadius: "number",
   backdrop: "string",
+  finish: "string",
 };
 
 /** Characters an attribute in double quotes escapes. */

@@ -37,6 +37,7 @@ import {
   LOGO_SHAPES,
   LOGO_SIZE_MAX,
   LOGO_SIZE_MIN,
+  MODULE_FINISHES,
   MODULE_SCALE_MAX,
   MODULE_SCALE_MIN,
   pickableCornerEyeDotPatternSchema,
@@ -118,6 +119,7 @@ export const LOOK_KEYS = [
   "shadow",
   "logoOptions",
   "autoLevel",
+  "finish",
 ] as const;
 export type LookKey = (typeof LOOK_KEYS)[number];
 
@@ -410,6 +412,11 @@ const lookFieldsOf = ({ hex, num }: Builders) => ({
   autoLevel: z
     .boolean()
     .describe("Raise error correction to H when the logo covers a lot"),
+  finish: z
+    .enum(MODULE_FINISHES)
+    .describe(
+      "How each dot is surfaced: flat (the default), gloss, clay, keycap, studs or blocks, drawn in shades of the dot color",
+    ),
 });
 
 const styleSchemaOf = (builders: Builders) => {
@@ -667,6 +674,7 @@ function cleanLooks(
     MODULE_SCALE_MAX,
   );
   const shape = pickOf(DESIGN_SHAPES, raw.shape);
+  const finish = pickOf(MODULE_FINISHES, raw.finish);
   const bgRadius = clamp(raw.bgRadius, 0, BG_RADIUS_MAX);
   const halo =
     raw.halo && typeof raw.halo === "object"
@@ -700,6 +708,8 @@ function cleanLooks(
         moduleScale !== undefined && moduleScale < 1 ? moduleScale : undefined,
       // Square is the default: left out
       shape: shape === "circle" || shape === "heart" ? shape : undefined,
+      // Flat is the default: left out
+      finish: finish && finish !== "flat" ? finish : undefined,
       bgRadius: bgRadius ? bgRadius : undefined,
       backdrop: bgRadius ? hexOrNone(raw.backdrop) : undefined,
       // A halo or shadow object turns it on; its fields default in the engine
@@ -1138,6 +1148,7 @@ function looksOf(styles: ThemeStyles): Partial<Pick<DesignStyle, LookKey>> {
     shadow: styles.shadow,
     logoOptions: styles.logoOptions,
     autoLevel: styles.autoLevel,
+    finish: styles.finish,
   });
 }
 
@@ -1226,6 +1237,7 @@ const PLAIN_NAMES: Record<string, string> = {
   shadow: "shadow",
   logoOptions: "logo layout",
   autoLevel: "auto error correction",
+  finish: "finish",
 };
 
 /** "topLeft frame circle, bottomLeft center dots" for a per-eye option. */

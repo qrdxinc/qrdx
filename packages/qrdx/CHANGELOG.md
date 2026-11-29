@@ -2,6 +2,17 @@
 
 Release notes for earlier versions are at [qrdx.dev/changelog](https://qrdx.dev/changelog).
 
+## Unreleased
+
+### Module finishes
+
+- **`finish`**, a new optional prop of every component and of `qrdx/core`, surfaces each dark module: `flat` (the default, drawn exactly as before), `gloss` (a light spot and a darker lower edge on each module), `clay` (a soft pillow with a lighter centre and a drop shadow), `keycap` (a lighter top face raised on a darker base, with a small gap between keys), `studs` (a round stud on each module) or `blocks` (side faces down and to the right, like stacked blocks). It draws on top of any body pattern, `moduleScale`, colour or gradient. The names are `MODULE_FINISHES`, the type `ModuleFinish` and the schema `moduleFinishSchema`.
+- **Flat vector layers, one path per shade.** A finish is a few merged `<path>`s in shades of the modules' colour, with no filters, masks or opacity, so the SVG, the PNG rasterisers, the PDF and EPS exporters and the framework wrappers paint the same picture, and a version-10 code has about ten elements rather than one per module. A gradient's shades are gradients of their own (`fg-light-…`, `fg-dark-…`, `fg-side-…`). An image fill stays flat, as do art modes, which draw their own body. `QRCodeCanvas` ignores it.
+- **Scan-safe by construction.** Shades come from the colour's OKLab lightness and are fitted to the scan score's contrast line (`FINISH_CONTRAST_MIN`, 4.5:1) against every background colour, so a finish never costs a readable colour its contrast; a colour already past the line gets no shade. `tests/catalog-finish.test.ts` reads every finish with every body pattern wherever the flat body reads: through the camera model at 4, 6 and 9 px per module with default and square eyes, light-on-dark, brand colours and a mid-tone, and drawn sharp by resvg with jsQR and ZXing. The finder eyes stay flat. `blocks` reaches `BLOCK_DEPTH` (0.2) of a module into the gaps, within the shadow look's range.
+- **With the other looks.** A halo and the shadow look copy the finish's footprint (the side faces included), a circle or heart code's decorative modules take the finish, and frames, logos, per-eye shapes and `moduleScale` work as before.
+- **`getFinishRisk(props)`** says why a finish isn't drawn (a picture fill) or isn't visible (dots too light for any shade), and `finishPaints(finish, fgColor, bgColor)` returns the shades a code is drawn with. The scan score adds a `finish` check, a warning that passes and costs nothing, in those two cases.
+- `qrdx/element` takes a `finish` attribute, the Angular, Vue, Preact, Solid and Svelte wrappers take the prop, and `@qrdx/cli` takes `--finish`.
+
 ## 0.0.67: Svelte
 
 - **`qrdx/svelte`**, a Svelte action that draws the code into an element: `<div use:qrcode={options}></div>` (#328). It takes `QRCodeSVG`'s props, puts root attributes (`class`, `aria-label`…) on the `<svg>`, and redraws when the options change; options that draw the same markup leave the `<svg>` alone. It removes the code on destroy. It's a plain function on `qrdx/core`: the entry has no `.svelte` files and imports nothing from Svelte, so it needs no Svelte compiler or preprocessor and adds no peer dependency. Checked in production builds of SvelteKit 3 with Svelte 5 and SvelteKit 2 with Svelte 4.

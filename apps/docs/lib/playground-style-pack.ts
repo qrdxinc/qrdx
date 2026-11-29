@@ -37,6 +37,8 @@ export const STYLE_KEYS = {
   backdrop: "bd",
   halo: "ha",
   shadow: "sd",
+  // Module finishes (qrdx module-finish.ts)
+  finish: "fn",
 } as const satisfies Partial<Record<keyof ThemeStyles, string>>;
 
 export type LinkedField = keyof typeof STYLE_KEYS;

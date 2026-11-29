@@ -1,0 +1,135 @@
+"use client";
+
+import { CANONICAL_ORIGIN } from "@repo/config";
+import { useTranslations } from "next-intl";
+import { getFinishRisk, getSolidColor, QRCodeSVG } from "qrdx";
+import { MODULE_FINISHES, type ModuleFinish } from "qrdx/types";
+import { useEffect, useState } from "react";
+import { useEditableStyle } from "@/components/editor/style-scope";
+import { soundEvent } from "@/lib/sound/emit";
+import { isNewIn } from "@/lib/whats-new";
+import { NEW_FINISHES } from "@/lib/whats-new/finishes";
+import { CompactTile, OptionGrid } from "./option-tiles";
+
+/**
+ * A close-up of a few data modules drawn by the real renderer with the
+ * finish, in the design's own dot shape and colour, so a tile shows what
+ * the finish does to this design.
+ */
+function FinishSwatch({
+  finish,
+  bodyPattern,
+  fgColor,
+}: {
+  finish: ModuleFinish;
+  bodyPattern: string | undefined;
+  fgColor: string;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-full"
+      // The code is 21 modules at 10 px each: a 4-module window of data
+      // modules away from the eyes
+      viewBox="85 85 42 42"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <QRCodeSVG
+        bgColor="transparent"
+        bodyPattern={(bodyPattern ?? "circle") as never}
+        fgColor={fgColor}
+        finish={finish}
+        level="L"
+        margin={0}
+        size={210}
+        value={CANONICAL_ORIGIN}
+      />
+    </svg>
+  );
+}
+
+/** Whether a finish is new, decided after mount (see pattern-controls). */
+function useNewFinish() {
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => setToday(new Date()), []);
+  return (id: string) => (today ? isNewIn(NEW_FINISHES, id, today) : false);
+}
+
+/**
+ * How each dot is surfaced (qrdx `finish`): flat, or one of the finishes
+ * drawn in shades of the dot colour. One compact row under the dot shape;
+ * a tile shows the current design's dots with that finish. The engine
+ * keeps every finish scannable (its shades stop at the scan score's
+ * contrast line), so no tile is blocked: a design whose dots are too light
+ * for any shade gets the engine's note as the tile's hint.
+ */
+export function FinishControl() {
+  const t = useTranslations("editor.controlSections.finishControl");
+  const { style, setStyle } = useEditableStyle();
+  const selected: ModuleFinish = style.finish ?? "flat";
+  const fgColor = getSolidColor(style.fgColor, "#000000");
+  const isNew = useNewFinish();
+  const riskOf = (finish: ModuleFinish) => {
+    const risk = getFinishRisk({
+      finish,
+      fgColor: style.fgColor,
+      bgColor: style.bgColor,
+    });
+    return risk ? `${risk.message}. ${risk.fix}.` : null;
+  };
+  const currentRisk = riskOf(selected);
+  const names: Record<ModuleFinish, string> = {
+    flat: t("flat"),
+    gloss: t("gloss"),
+    clay: t("clay"),
+    keycap: t("keycap"),
+    studs: t("studs"),
+    blocks: t("blocks"),
+  };
+
+  return (
+    <div>
+      <div className="mb-2 flex items-baseline justify-between gap-3 text-xs">
+        <span className="text-muted-foreground font-medium">{t("finish")}</span>
+        <span className="flex min-w-0 items-baseline gap-1.5 truncate">
+          <span className="text-foreground font-medium">{names[selected]}</span>
+          {currentRisk && (
+            <span
+              className="size-1.5 shrink-0 self-center rounded-full bg-amber-500"
+              title={currentRisk}
+            >
+              <span className="sr-only">{t("notVisibleHere")}</span>
+            </span>
+          )}
+        </span>
+      </div>
+      <OptionGrid columns={6} label={t("finish")}>
+        {MODULE_FINISHES.map((finish) => (
+          <CompactTile
+            isNew={isNew(finish)}
+            key={finish}
+            name={names[finish]}
+            onSelect={() => {
+              // Flat is the default: it leaves the style, so it saves and
+              // links as before
+              const { finish: _finish, ...rest } = style;
+              setStyle(finish === "flat" ? rest : { ...rest, finish });
+              soundEvent("tick");
+            }}
+            risk={riskOf(finish)}
+            selected={selected === finish}
+          >
+            <FinishSwatch
+              bodyPattern={style.bodyPattern}
+              fgColor={fgColor}
+              finish={finish}
+            />
+          </CompactTile>
+        ))}
+      </OptionGrid>
+      <p className="text-muted-foreground mt-2 text-xs text-pretty">
+        {t("shadesOfTheDotColor")}
+      </p>
+    </div>
+  );
+}

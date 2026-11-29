@@ -312,11 +312,7 @@ function originalModulePath(
       return circle(cx, cy, half);
     case "circle-mixed": {
       const factor =
-        (x + y) % 3 === 0
-          ? CIRCLE_MIXED_SMALL
-          : (x + y) % 2 === 0
-            ? 1
-            : 1.25;
+        (x + y) % 3 === 0 ? CIRCLE_MIXED_SMALL : (x + y) % 2 === 0 ? 1 : 1.25;
       return circle(cx, cy, unit * 0.45 * factor);
     }
     case "small-square": {
@@ -517,7 +513,12 @@ function finishLayers(
   switch (finish) {
     case "gloss":
       return [
-        { d: body(base, false), fill: fills.dark, shift: [0, GLOSS_EDGE], footprint: false },
+        {
+          d: body(base, false),
+          fill: fills.dark,
+          shift: [0, GLOSS_EDGE],
+          footprint: false,
+        },
         { d: body(base, false), footprint: true },
         {
           d: body(base * GLOSS_SPOT, true),
@@ -530,9 +531,18 @@ function finishLayers(
       // The rim is the darker shade and the centre the lighter one, so the
       // module reads as dark as the flat one
       return [
-        { d: body(base, false), fill: fills.shadow, shift: CLAY_SHADOW, footprint: true },
+        {
+          d: body(base, false),
+          fill: fills.shadow,
+          shift: CLAY_SHADOW,
+          footprint: true,
+        },
         { d: body(base, false), fill: fills.dark, footprint: true },
-        { d: body(base * CLAY_CENTRE, true), fill: fills.light, footprint: false },
+        {
+          d: body(base * CLAY_CENTRE, true),
+          fill: fills.light,
+          footprint: false,
+        },
       ];
     case "keycap": {
       // A darker base plate under a lighter top face, as with clay
@@ -566,7 +576,13 @@ function finishLayers(
           footprint: false,
         },
         {
-          d: studPath(modules, geometry, STUD_RADIUS * base, 0, -STUD_LIFT * base),
+          d: studPath(
+            modules,
+            geometry,
+            STUD_RADIUS * base,
+            0,
+            -STUD_LIFT * base
+          ),
           fill: fills.light,
           footprint: false,
         },

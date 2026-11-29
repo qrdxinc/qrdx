@@ -4,6 +4,7 @@ import type {
   EyeGradientSpan,
   EyeShapes,
   LogoOptions,
+  ModuleFinish,
   QRCodeShape,
   QRHalo,
   QRShadow,
@@ -30,6 +31,8 @@ export interface StyleEngineOptions {
   backdrop?: string;
   halo?: QRHalo;
   shadow?: QRShadow;
+  // How each module is surfaced (qrdx module-finish.ts); flat is left out
+  finish?: ModuleFinish;
 }
 
 /** The looks a style sets, each only when it draws something. */
@@ -37,7 +40,13 @@ function styleLooks(
   style: Partial<ThemeStyles>,
 ): Pick<
   StyleEngineOptions,
-  "eyeShapes" | "eyeGradient" | "bgRadius" | "backdrop" | "halo" | "shadow"
+  | "eyeShapes"
+  | "eyeGradient"
+  | "bgRadius"
+  | "backdrop"
+  | "halo"
+  | "shadow"
+  | "finish"
 > {
   const eyeShapes = style.eyeShapes;
   const hasEyeShapes =
@@ -52,6 +61,7 @@ function styleLooks(
     ...(style.halo && { halo: style.halo }),
     ...(style.shadow &&
       resolveShadow(style.shadow) && { shadow: style.shadow }),
+    ...(style.finish && style.finish !== "flat" && { finish: style.finish }),
   };
 }
 
