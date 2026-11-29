@@ -278,7 +278,8 @@ describe("the ink in the drawing", () => {
     );
     const shadow = { color: "#5cd6ff", opacity: 1, dx: 0.3, dy: 0.3 };
     const base = { value: VALUE, level: "H" as const, size: 256, shadow };
-    /** The shadow group's paths, and the length of their outlines. */
+    /** The shadow group's shapes (the default body draws circles, not a path). */
+    const SHAPES = new Set(["path", "circle", "rect", "polygon", "ellipse"]);
     const groupOf = (svg: string) => {
       const find = (node: SvgNode): SvgNode | null => {
         if (node.attrs["data-qrdx-look"] === "shadow") {
@@ -294,19 +295,17 @@ describe("the ink in the drawing", () => {
       };
       const group = find(parseSvgMarkup(svg) as SvgNode);
       expect(group).not.toBeNull();
-      let paths = 0;
-      let outline = 0;
+      let shapes = 0;
       const walk = (node: SvgNode) => {
-        if (node.name === "path") {
-          paths += 1;
-          outline += node.attrs.d?.length ?? 0;
+        if (SHAPES.has(node.name)) {
+          shapes += 1;
         }
         for (const child of node.children) {
           walk(child);
         }
       };
       walk(group as SvgNode);
-      return { paths, outline, opacity: group?.attrs.opacity };
+      return { shapes, opacity: group?.attrs.opacity };
     };
     const plain = groupOf(renderSvg(base));
     const art = groupOf(
@@ -315,9 +314,9 @@ describe("the ink in the drawing", () => {
         art: { mode: "logo", variant: "badge", image, intensity: 0.5 },
       })
     );
-    // The dots' outline is gone from the copy; the eyes stay, opaque
-    expect(art.outline).toBeLessThan(plain.outline / 2);
-    expect(art.paths).toBeGreaterThan(0);
+    // The dots are gone from the copy; the eyes stay, opaque
+    expect(art.shapes).toBeLessThan(plain.shapes / 2);
+    expect(art.shapes).toBeGreaterThan(0);
     expect(art.opacity).toBe("1");
   });
 });
