@@ -118,7 +118,7 @@ function parseColorFlag(value: string): ColorConfig {
   const result = colorConfigSchema.safeParse(parsed);
   if (!result.success) {
     throw new Error(
-      `Invalid gradient: ${trimmed}\nExpected {"type":"linear"|"radial"|"angular","stops":[{"color":"#hex","offset":0-100}, ...]} with at least 2 stops.`
+      `Invalid gradient: ${trimmed}\nExpected {"type":"linear"|"radial"|"angular","stops":[{"color":"#hex","offset":0-100}, ...]} with at least 2 stops, or {"type":"palette","colors":["#hex", ...]} with 2 to 8 colors.`
     );
   }
   return result.data;

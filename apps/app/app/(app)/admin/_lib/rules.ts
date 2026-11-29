@@ -4,6 +4,7 @@
 
 import { z } from "zod";
 import type { ImportJob, JobItem } from "@/lib/migrate/types";
+import type { ProPreviewState } from "@/lib/pro-preview";
 
 // ─── Reasons ─────────────────────────────────────────────────────────────────
 
@@ -218,6 +219,27 @@ export function polarCustomerUrl({
   const origin = sandbox ? "https://sandbox.polar.sh" : "https://polar.sh";
   if (!organizationSlug) return `${origin}/dashboard`;
   return `${origin}/dashboard/${encodeURIComponent(organizationSlug)}/customers/${encodeURIComponent(customerId)}`;
+}
+
+/**
+ * The Pro preview line on a user's billing. A running preview is why the
+ * plan reads Pro with no subscription; otherwise it says whether they can
+ * still start one. Dates are UTC days, like the rest of the panel.
+ */
+export function proPreviewLabel(state: ProPreviewState): string {
+  const day = (date: Date) => date.toISOString().slice(0, 10);
+  switch (state.status) {
+    case "active":
+      return `Running until ${day(state.endsAt)}`;
+    case "ended":
+      return `Ended ${day(state.endsAt)}`;
+    case "eligible":
+      return "Not started";
+    case "subscribed":
+      return "Not offered (has had a subscription)";
+    case "unavailable":
+      return "Not offered here";
+  }
 }
 
 // ─── Teams ───────────────────────────────────────────────────────────────────

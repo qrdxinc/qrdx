@@ -46,6 +46,8 @@ export {
   logoOptionsSchema,
   logoShapeSchema,
   moduleFinishSchema,
+  paletteModeSchema,
+  palettePaintSchema,
   pickableCornerEyeDotPatternSchema,
   pickableCornerEyePatternSchema,
   qrArtImageSchema,
@@ -218,6 +220,16 @@ export {
   finishPaints,
   getFinishRisk,
 } from "./module-finish";
+export {
+  PALETTE_MODULE_SCALE_FLOOR,
+  PALETTE_NONE,
+  paletteColorsOf,
+  paletteIndexMap,
+  paletteMasks,
+  paletteModeOf,
+  paletteModuleScale,
+  paletteShades,
+} from "./palette";
 export {
   partMarker,
   QR_EYE_ATTRIBUTE,

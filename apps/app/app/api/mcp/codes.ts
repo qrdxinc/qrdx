@@ -380,11 +380,14 @@ const updateInput = z.object({
     .describe("The new destination: a full http(s) URL"),
 });
 
+// Open world: a dynamic code is a public short link that sends whoever
+// scans it to someone else's website, so making one or changing where it
+// goes reaches outside QRdx (OpenAI's plugin scan flagged false here).
 const writeAnnotations = {
   readOnlyHint: false,
   destructiveHint: false,
   idempotentHint: false,
-  openWorldHint: false,
+  openWorldHint: true,
 };
 const readAnnotations = {
   readOnlyHint: true,
@@ -642,7 +645,8 @@ export function registerCodeTools(server: McpServer) {
         readOnlyHint: false,
         destructiveHint: true,
         idempotentHint: true,
-        openWorldHint: false,
+        // It repoints a public link at an outside website (writeAnnotations).
+        openWorldHint: true,
         title: "Change where a code goes",
       },
       _meta: signInMeta,

@@ -18,7 +18,7 @@ import {
   formatMoney,
   formatNumber,
 } from "../../_lib/format";
-import { signInMethodLabel } from "../../_lib/rules";
+import { proPreviewLabel, signInMethodLabel } from "../../_lib/rules";
 import { safeLoad } from "../../_lib/safe";
 import {
   loadAbuseReports,
@@ -207,7 +207,7 @@ export function SignInSection({ profile }: { profile: UserProfile }) {
 export async function BillingSection({ userId }: { userId: string }) {
   const loaded = await safeLoad("billing", () => loadBilling(userId));
   if (!loaded.ok) return <LoadFailed />;
-  const { plan, subscriptions, customerId, polarUrl } = loaded.data;
+  const { plan, preview, subscriptions, customerId, polarUrl } = loaded.data;
   const current = subscriptions[0];
 
   return (
@@ -216,6 +216,7 @@ export async function BillingSection({ userId }: { userId: string }) {
         items={[
           { label: "Plan", value: <span className="capitalize">{plan}</span> },
           { label: "Status", value: current?.status ?? "No subscription" },
+          { label: "Pro preview", value: proPreviewLabel(preview) },
           {
             label: "Price",
             value: current

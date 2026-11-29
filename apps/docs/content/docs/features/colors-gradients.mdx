@@ -1,6 +1,6 @@
 ---
 title: Set colors and gradients
-description: Color the modules, eyes and background with solid colors, linear, radial or angular gradients, see-through colors or image fills, and check it still scans.
+description: Color the modules, eyes and background with solid colors, linear, radial or angular gradients, a palette of several colors, see-through colors or image fills, and check it still scans.
 icon: Palette
 ---
 
@@ -117,6 +117,36 @@ export function AngularCode() {
 ```
 
 SVG has no conic gradient, so the code draws a fan of thin wedges, about two color levels apart. PDF and EPS draw the same wedges.
+
+## Palettes
+
+A palette hands several colors out across the data modules. It is for `fgColor` only: the eyes keep their own colors (`eyeColor`, `dotColor`, `eyeColors`, which default to the palette's first color), and a palette on the background or an eye draws as its first color.
+
+```tsx title="components/palette-code.tsx"
+import { QRCode } from "qrdx";
+
+export function PaletteCode() {
+  return (
+    <QRCode
+      value="https://example.com"
+      size={256}
+      bodyPattern="liquid"
+      fgColor={{
+        type: "palette",
+        colors: ["#1d4ed8", "#b91c1c", "#065f46", "#6d28d9"],
+        mode: "groups",
+        seed: 0,
+      }}
+    />
+  );
+}
+```
+
+- `colors` holds 2 to 8 colors, each any CSS color a solid color takes.
+- `mode` says how they are handed out. `groups` (the default) gives every run of joined dark modules one color, touching runs different colors where the palette has one to spare, and splits a run longer than 9 modules into pieces; with a connected body such as `liquid` or `classy`, each piece reads as one colored shape. `modules` colors each dot on its own. `rows` runs the colors as bands from top to bottom, mixed dot by dot where two bands meet (an ordered dither, so the edge stays crisp). `tones` lays soft patches of color across the code and suits shades of one hue: `paletteShades("#1d4ed8", 5)` builds them.
+- `seed` (0 by default) moves the colors around. The same props always draw the same picture, in the SVG and in every export.
+- `PALETTE_PRESETS` holds eight palettes whose colors all read at 6:1 or more on white. Several colors leave each one less margin under a decoder's threshold than one color alone gets, so keep every color of your own palette dark: the scan score checks each one against the background, as it checks each gradient stop, and the playground's **Make it scannable** darkens the ones that fall short. Thin body patterns keep their dots a little larger with a palette (`PALETTE_MODULE_SCALE_FLOOR`): `liquid` no smaller than 0.85, `classy` 0.8, `star` and the thin liquids at full size.
+- Palettes carry into every download: SVG, PNG and the other bitmaps, the print PDF and EPS. `QRCodeCanvas` draws them with its plain square modules. In an art mode (Logo QR, Image QR) the body takes the palette's first color.
 
 ## One gradient across the eyes
 

@@ -65,7 +65,7 @@ const lossy = await getQRAsWebP({ value: "https://example.com", size: 1024 }, { 
 
 ### GIF
 
-GIF is for the older tools and email builders that only take it. A GIF holds at most 256 colors and one transparent color. A code in flat colors fits as it is, so the GIF has exactly the pixels of the PNG. A gradient, an image fill or a photo logo has more colors, so it is reduced to a 256-color palette, with no dithering, because dither noise is what stops a code scanning. A pixel under half opaque becomes the transparent color and any other becomes opaque, so the soft edge of a code on a transparent background comes out hard-edged.
+GIF is for the older tools and email builders that only take it. A GIF holds at most 256 colors and one transparent color. A code in flat colors (a palette of up to 8 included) fits as it is, so the GIF has exactly the pixels of the PNG. A gradient, an image fill or a photo logo has more colors, so it is reduced to a 256-color palette, with no dithering, because dither noise is what stops a code scanning. A pixel under half opaque becomes the transparent color and any other becomes opaque, so the soft edge of a code on a transparent background comes out hard-edged.
 
 After a reduction the library decodes the original and the GIF: if the original reads and the GIF would not, `downloadQRCode` and `getQRAsGIF` throw a `GIFScanError` instead of saving a code that no longer scans, and the download dialog turns the button off and says to use a PNG. A design that doesn't decode to begin with isn't blamed on GIF. The check loads `jsqr` (a dependency of `qrdx`); a page without a bundler maps it in its import map, and without it a reduced GIF is refused, not passed on unchecked.
 

@@ -105,6 +105,7 @@ function solid(color: ColorConfig | undefined): string | undefined {
   if (typeof color === "string") return color;
   if (color.type === "solid") return color.color;
   if (color.type === "image") return color.underlay;
+  if (color.type === "palette") return color.colors[0];
   return color.stops[0]?.color;
 }
 

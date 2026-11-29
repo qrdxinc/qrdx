@@ -92,3 +92,39 @@
   top: -0.5px;
   transform: translate(50%, -50%);
 }
+
+/*
+ * The timing line's two halves (section-strip.tsx, TimingLine): a dark
+ * half-module then a light one, repeated from the half's own end, in the
+ * element's colour. The alignment mark in each half stands a fixed number of
+ * modules in from that end, on the same grid; on a narrow screen it falls
+ * outside the half and is clipped.
+ */
+.track,
+.trackEnd {
+  overflow: hidden;
+}
+
+.track {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 calc(var(--spacing) * 1),
+    transparent calc(var(--spacing) * 1) calc(var(--spacing) * 2)
+  );
+}
+
+.trackEnd {
+  background-image: repeating-linear-gradient(
+    to left,
+    currentColor 0 calc(var(--spacing) * 1),
+    transparent calc(var(--spacing) * 1) calc(var(--spacing) * 2)
+  );
+}
+
+.markStartSide {
+  left: calc(var(--spacing) * 72);
+}
+
+.markEndSide {
+  right: calc(var(--spacing) * 72);
+}

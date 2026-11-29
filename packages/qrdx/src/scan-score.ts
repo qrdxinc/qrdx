@@ -377,6 +377,10 @@ function colorStops(
   if (normalized.type === "solid") {
     return [normalized.color];
   }
+  // Every color of a palette is judged: one light color fails the check
+  if (normalized.type === "palette") {
+    return normalized.colors;
+  }
   if (normalized.type !== "image") {
     return normalized.stops.map((stop) => stop.color);
   }

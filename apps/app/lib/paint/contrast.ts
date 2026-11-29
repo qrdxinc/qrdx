@@ -204,6 +204,12 @@ export function makeScannable(
   if (normalized.type === "solid") {
     return nudge(normalized.color, role, passes);
   }
+  // A palette: each of its colors moved on its own
+  if (normalized.type === "palette") {
+    const colors = normalized.colors.map((color) => nudge(color, role, passes));
+    if (colors.some((color) => color === null)) return null;
+    return { ...normalized, colors: colors as string[] };
+  }
   const stops = normalized.stops.map((stop) => ({
     ...stop,
     color: nudge(stop.color, role, passes),

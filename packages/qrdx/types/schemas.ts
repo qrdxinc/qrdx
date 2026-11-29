@@ -19,6 +19,8 @@ export {
   imagePaintSchema,
   imagePositionSchema,
   linearGradientSchema,
+  paletteModeSchema,
+  palettePaintSchema,
   radialGradientSchema,
   solidColorSchema,
 } from "./color";

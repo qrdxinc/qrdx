@@ -165,6 +165,7 @@ function colorsOf(color: ColorConfig | undefined): string[] {
   const paint = normalizeColorConfig(color);
   if (paint.type === "solid") return [paint.color];
   if (paint.type === "image") return paint.underlay ? [paint.underlay] : [];
+  if (paint.type === "palette") return paint.colors;
   return paint.stops.map((stop) => stop.color);
 }
 

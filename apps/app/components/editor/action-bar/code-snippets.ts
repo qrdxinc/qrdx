@@ -242,6 +242,7 @@ export const LEFT_OUT = {
   customFrameTooLarge: "The custom frame (too large for an image URL)",
   eyeGradients: "Gradients on single eyes (drawn in their first color)",
   angularGradients: "Angular gradients (drawn in their first color)",
+  palettes: "Palettes (drawn in their first color)",
   imageFills:
     "Image fills (an uploaded picture never goes in a snippet; drawn in their underlay color)",
   longContent: "Content over 2,048 characters (the image API's limit)",
@@ -440,9 +441,9 @@ type PublishedPaint =
 
 /**
  * `color` as the published packages, the image API and MCP take it: they
- * have no angular gradient yet (drawn in its first color), and an image
- * fill is an upload a snippet never carries (drawn in its underlay, or
- * `fallback`). Both are noted.
+ * have no angular gradient or palette yet (drawn in its first color), and
+ * an image fill is an upload a snippet never carries (drawn in its
+ * underlay, or `fallback`). All three are noted.
  */
 function publishedNormalized(
   color: ColorConfig,
@@ -453,6 +454,10 @@ function publishedNormalized(
   if (paint.type === "angular") {
     notes.add(LEFT_OUT.angularGradients);
     return { type: "solid", color: paint.stops[0]?.color ?? fallback };
+  }
+  if (paint.type === "palette") {
+    notes.add(LEFT_OUT.palettes);
+    return { type: "solid", color: paint.colors[0] ?? fallback };
   }
   if (paint.type === "image") {
     notes.add(LEFT_OUT.imageFills);

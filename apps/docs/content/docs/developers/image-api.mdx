@@ -154,7 +154,7 @@ Enum values (`level`, `format`, `frame`) are case-insensitive. With a frame, `si
 
 | Field | Takes |
 | --- | --- |
-| `bgColor`, `fgColor`, `eyeColor`, `dotColor` | A color (hex such as `#155dfc`, `rgb()`, `hsl()` or a color name), or a gradient: `{ "type": "linear", "angle": 45, "stops": [...] }` or `{ "type": "radial", "stops": [...] }`, with 2 to 8 stops of `{ "color", "offset" }` (offset 0 to 100) |
+| `bgColor`, `fgColor`, `eyeColor`, `dotColor` | A color (hex such as `#155dfc`, `rgb()`, `hsl()` or a color name), or a gradient: `{ "type": "linear", "angle": 45, "stops": [...] }` or `{ "type": "radial", "stops": [...] }`, with 2 to 8 stops of `{ "color", "offset" }` (offset 0 to 100). `fgColor` also takes a palette of 2 to 8 colors across the dots: `{ "type": "palette", "colors": ["#1d4ed8", "#b91c1c", "#065f46"], "mode": "groups", "seed": 0 }` (`mode`: `groups`, `modules`, `rows` or `tones`) |
 | `bodyPattern`, `cornerEyePattern`, `cornerEyeDotPattern` | The [pattern values](#pattern-values) |
 | `level`, `margin` | As the parameters above (`margin` 0 to 16) |
 | `frame` | A built-in frame, `{ "style": "banner-bottom", "text": "Scan me", "color": "#155dfc", "textColor": "#ffffff" }`; an official frame by id (with a version or not, as in `frame`), with your labels and colors, `{ "style": "autumn-maple.v1", "text": "Hello autumn", "secondaryText": "", "color": "#4c1d95" }` (`secondaryColor` is its accent, `fontScale` sizes its labels, and an empty label hides it); or a custom one, `{ "style": "custom", "spec": { … } }`, with a frame spec from the [community](#community-items) or a custom frame made in the playground's Frame section. Specs are checked against the engine's frame-spec rules (no markup, links or images; at most 32 KB) |

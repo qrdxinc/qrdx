@@ -16,6 +16,7 @@ import { AngularCode } from "../docs-examples/colors/angular-code";
 import { BrandCode as ColorsBrandCode } from "../docs-examples/colors/brand-code";
 import { EyeGradientCode } from "../docs-examples/colors/eye-gradient-code";
 import { GradientCode } from "../docs-examples/colors/gradient-code";
+import { PaletteCode } from "../docs-examples/colors/palette-code";
 import { RadialCode } from "../docs-examples/colors/radial-code";
 import { HaloCode } from "../docs-examples/effects/halo-code";
 import { RoundedCode as EffectsRoundedCode } from "../docs-examples/effects/rounded-code";
@@ -99,6 +100,7 @@ const PAGES: Record<string, string[]> = {
     "colors/gradient-code.tsx",
     "colors/radial-code.tsx",
     "colors/angular-code.tsx",
+    "colors/palette-code.tsx",
     "colors/eye-gradient-code.tsx",
   ],
   "features/effects.mdx": [
@@ -316,6 +318,7 @@ describe("the shape, color, logo and frame examples", () => {
     ["a linear gradient", <GradientCode key="linear" />],
     ["a radial gradient", <RadialCode key="radial" />],
     ["an angular gradient", <AngularCode key="angular" />],
+    ["a palette", <PaletteCode key="palette" />],
     ["a logo", <LogosLogoCode key="logo" />],
     ["a placed logo", <PlacedLogoCode key="placed" />],
     ["a round logo on a plate", <RoundLogoCode key="round" />],

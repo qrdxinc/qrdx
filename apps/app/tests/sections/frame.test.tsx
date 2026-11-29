@@ -5,9 +5,15 @@
 
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { AsciiDivider } from "@/components/fx/ascii-divider";
 import * as frame from "@/components/sections/frame";
 import { SectionHeader } from "@/components/sections/section-header";
-import { QuietBand, SectionStrip } from "@/components/sections/section-strip";
+import {
+  ORNAMENT_INK,
+  QuietBand,
+  SectionStrip,
+  TimingLine,
+} from "@/components/sections/section-strip";
 import { FRAME_LABEL, SECTION_TITLE } from "@/components/sections/type-scale";
 
 const count = (html: string, needle: string) => html.split(needle).length - 1;
@@ -63,9 +69,14 @@ describe("the strip", () => {
     expect(count(html, 'data-mark="eye"')).toBe(4);
   });
 
-  it("shows the timing pattern unless an ornament replaces it", () => {
+  it("shows the timing pattern on the half-module grid unless an ornament replaces it", () => {
     const still = renderToStaticMarkup(<SectionStrip />);
+    // 28 dark half-modules a unit apart, from md; the first 14 on phones.
     expect(count(still, "size-1")).toBe(28);
+    expect(count(still, "hidden md:block")).toBe(14);
+    expect(still).toContain("gap-1");
+    expect(still).not.toContain("gap-[3px]");
+    for (const cls of ORNAMENT_INK.split(" ")) expect(still).toContain(cls);
     const live = renderToStaticMarkup(
       <SectionStrip ornament={<i data-ornament="" />} />,
     );
@@ -78,6 +89,28 @@ describe("the strip", () => {
     expect(renderToStaticMarkup(<QuietBand fact="25×25 · H" />)).toContain(
       "25×25 · H",
     );
+  });
+});
+
+describe("the timing line", () => {
+  it("runs rail to rail in the same vocabulary, quietly", () => {
+    const html = renderToStaticMarkup(<TimingLine />);
+    // A three-module run at each end (w-6), a light module, the two halves,
+    // the middle mark (w-2) and one mark in each half: all at one ink.
+    expect(count(html, "w-6")).toBe(2);
+    expect(count(html, "w-2")).toBe(3);
+    for (const cls of ORNAMENT_INK.split(" ")) expect(html).toContain(cls);
+    expect(html).not.toContain("<canvas");
+    expect(html).not.toMatch(/foreground\/(3|4|5|6|7|8|9)\d/);
+  });
+
+  it("is the divider between sections, ten units tall, rail to rail", () => {
+    const html = renderToStaticMarkup(<AsciiDivider />);
+    expect(html).toContain("h-10");
+    expect(html).toContain("mx-6");
+    // Full width outside, so a centring parent can't collapse it.
+    expect(html).toMatch(/^<div class="w-full"/);
+    expect(html).not.toContain("<canvas");
   });
 });
 
@@ -103,6 +136,34 @@ describe("the section header", () => {
     expect(SECTION_TITLE).toContain("md:text-[2.75rem]");
     expect(SECTION_TITLE).toContain("md:leading-[1.1]");
     expect(SECTION_TITLE).not.toContain("text-primary");
+  });
+
+  it("is left-aligned by default, with the action on the lede's row", () => {
+    const html = renderToStaticMarkup(
+      <SectionHeader eyebrow="Plans" action={<a href="/x">All</a>}>
+        <h2>Title</h2>
+        <p>Lede.</p>
+      </SectionHeader>,
+    );
+    expect(html).toContain("md:items-end md:justify-between");
+    expect(html).not.toContain("items-center justify-center");
+    expect(html).not.toContain("mx-auto");
+    const centred = renderToStaticMarkup(
+      <SectionHeader align="center">
+        <h2>Title</h2>
+      </SectionHeader>,
+    );
+    expect(centred).toContain("mx-auto");
+  });
+
+  it("has no backdrop unless a page still passes one", () => {
+    const plain = renderToStaticMarkup(
+      <SectionHeader>
+        <h2>Title</h2>
+      </SectionHeader>,
+    );
+    expect(plain).not.toContain("<canvas");
+    expect(plain).not.toContain("overflow-hidden");
   });
 
   it("takes the section's own animation in place of a pattern", () => {

@@ -4,8 +4,9 @@
 // tools (`style`) and save_template. Safe to import anywhere.
 //
 // - Colours are hex, rgb()/hsl() or a colour name, solid or a gradient
-//   (linear with an angle, or radial) of 2 to GRADIENT_STOPS_MAX stops, so a
-//   value can't point a renderer at a remote resource.
+//   (linear with an angle, or radial) of 2 to GRADIENT_STOPS_MAX stops, or
+//   a palette (2 to 8 colors across the dots), so a value can't point a
+//   renderer at a remote resource.
 // - Frames are a built-in style, or `{ style: "custom", spec }` validated
 //   by the engine's frame-spec schema (types/frame-spec.ts: no markup, no
 //   URL, no image, hard limits). The image API's `style` (parseStyleQuery)
@@ -18,7 +19,7 @@
 // - Art (Logo QR, Image QR) is refused: it's built in the browser from the
 //   picture (see apps/docs/content/docs/developers/image-api.mdx#limits).
 //
-// Engine options (per-eye colours, `moduleScale`, `autoLevel`, the logo's
+// Engine options (per-eye colors, `moduleScale`, `autoLevel`, the logo's
 // size, clear space, position, crop and plate, the circle shape) are fields
 // here with the engine's own ranges, and reach the engine through
 // lib/qr-design/engine-options.ts in designQRProps, which every server
@@ -48,6 +49,10 @@ import {
   MODULE_SCALE_MAX,
   MODULE_SCALE_MIN,
   moduleFinishSchema,
+  PALETTE_COLORS_MAX,
+  PALETTE_COLORS_MIN,
+  PALETTE_SEED_MAX,
+  paletteModeSchema,
   qrShapeSchema,
   SHADOW_OFFSET_MAX,
   SHADOW_OPACITY_MAX,
@@ -115,7 +120,34 @@ const stopsSchema = z
   .max(GRADIENT_STOPS_MAX)
   .describe(`2 to ${GRADIENT_STOPS_MAX} color stops`);
 
-/** A solid colour or a gradient, in the engine's ColorConfig shape. */
+/**
+ * A palette: several colors across the dots (the engine draws it on
+ * `fgColor` only; anywhere else it stands for its first colour).
+ */
+const paletteSchema = z
+  .object({
+    type: z.literal("palette"),
+    colors: z
+      .array(colorString)
+      .min(PALETTE_COLORS_MIN)
+      .max(PALETTE_COLORS_MAX)
+      .describe(`${PALETTE_COLORS_MIN} to ${PALETTE_COLORS_MAX} colors`),
+    mode: paletteModeSchema
+      .optional()
+      .describe(
+        "How the colors are handed out: groups (each run of joined dots takes one color, the default), modules (each dot its own), rows (bands top to bottom) or tones (soft patches)",
+      ),
+    seed: z
+      .number()
+      .int()
+      .min(0)
+      .max(PALETTE_SEED_MAX)
+      .optional()
+      .describe("Reshuffles where the colors land (0 when unset)"),
+  })
+  .strict();
+
+/** A solid colour, a gradient or a palette, in the engine's ColorConfig shape. */
 export const apiColorSchema = z
   .union(
     [
@@ -134,13 +166,14 @@ export const apiColorSchema = z
         })
         .strict(),
       z.object({ type: z.literal("radial"), stops: stopsSchema }).strict(),
+      paletteSchema,
     ],
     {
-      error: `Must be a colour (hex, rgb()/hsl() or a colour name) or a linear or radial gradient with 2 to ${GRADIENT_STOPS_MAX} stops`,
+      error: `Must be a colour (hex, rgb()/hsl() or a colour name), a linear or radial gradient with 2 to ${GRADIENT_STOPS_MAX} stops, or a palette of ${PALETTE_COLORS_MIN} to ${PALETTE_COLORS_MAX} colors`,
     },
   )
   .describe(
-    'A color, or a gradient: { "type": "linear", "angle": 45, "stops": [{ "color": "#155dfc", "offset": 0 }, { "color": "#7c3aed", "offset": 100 }] } or { "type": "radial", "stops": [...] }',
+    'A color, a gradient: { "type": "linear", "angle": 45, "stops": [{ "color": "#155dfc", "offset": 0 }, { "color": "#7c3aed", "offset": 100 }] } or { "type": "radial", "stops": [...] }, or, on fgColor, a palette: { "type": "palette", "colors": ["#1d4ed8", "#b91c1c", "#065f46"], "mode": "groups", "seed": 0 }',
   );
 
 const frameColor = colorString.optional();
@@ -214,7 +247,7 @@ const eyeOverrideSchema = z
   })
   .strict();
 
-/** Per-eye colours: each eye's frame and centre, over eyeColor and dotColor. */
+/** Per-eye colors: each eye's frame and centre, over eyeColor and dotColor. */
 const eyeColorsSchema = z
   .object(
     Object.fromEntries(
@@ -346,7 +379,9 @@ const logoOptionsSchema = z
 /** Every field the API accepts (ThemeStyles names, plus the logo fields). */
 export const apiStyleFields = {
   bgColor: apiColorSchema.optional().describe("Background"),
-  fgColor: apiColorSchema.optional().describe("Dots (data modules)"),
+  fgColor: apiColorSchema
+    .optional()
+    .describe("Dots (data modules); the one place a palette draws as one"),
   eyeColor: apiColorSchema
     .optional()
     .describe("The three corner eye frames (defaults to fgColor)"),
@@ -456,7 +491,7 @@ export type ApiStyle = z.output<typeof apiStyleSchema>;
 export const apiStyleToolSchema = z
   .record(z.string(), z.unknown())
   .describe(
-    'The editor\'s style JSON, as design_qr returns it in qrdxStyle and a saved theme stores it. Fields: bgColor, fgColor, eyeColor, dotColor (a color such as #155dfc, or a gradient { type: linear | radial, angle, stops: [{ color, offset 0-100 }] } with 2 to 8 stops), bodyPattern, cornerEyePattern, cornerEyeDotPattern, level (L, M, Q, H), margin (0-16), frame (a built-in style with text, or { style: "custom", spec }), eyeColors ({ topLeft, topRight, bottomLeft: { outer, inner } }), moduleScale (0.5-1), autoLevel, shape (square or circle), logoOptions ({ size 0.1-0.3, padding 0-2, x and y 0-1, shape square, rounded or circle, plate }), eyeShapes ({ topLeft, topRight, bottomLeft: { outer, inner } shapes }), eyeGradient (corner or code), bgRadius (0-0.5, needs a margin), backdrop (a color outside the rounded background), halo ({ color, width 0.1-0.5 }), shadow ({ color, opacity 0.1-0.4, dx and dy -0.3 to 0.3 }), finish (flat, gloss, clay, keycap, studs or blocks), showLogo, logoIcon, logoFileId. Unknown fields are refused.',
+    'The editor\'s style JSON, as design_qr returns it in qrdxStyle and a saved theme stores it. Fields: bgColor, fgColor, eyeColor, dotColor (a color such as #155dfc, or a gradient { type: linear | radial, angle, stops: [{ color, offset 0-100 }] } with 2 to 8 stops; fgColor also takes a palette { type: "palette", colors: [2 to 8 colors], mode: groups | modules | rows | tones, seed }), bodyPattern, cornerEyePattern, cornerEyeDotPattern, level (L, M, Q, H), margin (0-16), frame (a built-in style with text, or { style: "custom", spec }), eyeColors ({ topLeft, topRight, bottomLeft: { outer, inner } }), moduleScale (0.5-1), autoLevel, shape (square or circle), logoOptions ({ size 0.1-0.3, padding 0-2, x and y 0-1, shape square, rounded or circle, plate }), eyeShapes ({ topLeft, topRight, bottomLeft: { outer, inner } shapes }), eyeGradient (corner or code), bgRadius (0-0.5, needs a margin), backdrop (a color outside the rounded background), halo ({ color, width 0.1-0.5 }), shadow ({ color, opacity 0.1-0.4, dx and dy -0.3 to 0.3 }), finish (flat, gloss, clay, keycap, studs or blocks), showLogo, logoIcon, logoFileId. Unknown fields are refused.',
   );
 
 export interface StyleIssue {
