@@ -504,9 +504,10 @@ const TYPE_CASES: Record<string, TypeCase> = {
   },
   solana: {
     label: "Solana",
+    // The Coin select (SOL, USDC, USDT) stays on SOL, so the amount is in SOL
     fields: {
       "Wallet address": "mvines9iiHiQTysrwkJjGf2gb9Ex9jXJX8ns3qwf2kN",
-      "Amount (SOL)": "1",
+      Amount: "1",
     },
     config: {
       type: "solana",
@@ -524,6 +525,492 @@ const TYPE_CASES: Record<string, TypeCase> = {
       type: "monero",
       address:
         "44AFFq5kSiGBoZ4NMDwYtN18obc8AemS33DBLWs3H7otXft3XjrpDtQGv7SqSsaBYBb98uNbr2VBBEt7f2wfn3RVGQBEP3A",
+    },
+  },
+
+  // ── Payments (added 2026-11-22) ──
+  mecard: {
+    label: "MeCard",
+    fields: {
+      "First name": "Alex",
+      "Last name": "Morgan",
+      Phone: "+1 202 555 0142",
+      Email: "alex@example.com",
+    },
+    config: {
+      type: "mecard",
+      firstName: "Alex",
+      lastName: "Morgan",
+      phone: "+1 202 555 0142",
+      email: "alex@example.com",
+    },
+  },
+  // Opening this form puts the QR-bill style on the design (Swiss cross logo,
+  // error correction M, black on white, clear border) and it stays for the
+  // types after it. The cross is 7/46 of the symbol, so they still decode,
+  // but reset the design afterwards if a later check depends on it.
+  "swiss-qr-bill": {
+    label: "Swiss QR-bill",
+    fields: {
+      "IBAN or QR-IBAN": "CH93 0076 2011 6238 5295 7",
+      Name: "Robert Schneider AG",
+      Postcode: "8001",
+      Town: "Zurich",
+      Message: "Invoice 2026-114",
+    },
+    config: {
+      type: "swiss-qr-bill",
+      iban: "CH93 0076 2011 6238 5295 7",
+      name: "Robert Schneider AG",
+      postalCode: "8001",
+      town: "Zurich",
+      country: "CH",
+      currency: "CHF",
+      message: "Invoice 2026-114",
+    },
+  },
+  "czech-spd": {
+    label: "QR Platba",
+    fields: {
+      Account: "19-2000145399/0800",
+      "Amount (Kč)": "480.50",
+      Message: "Platba za fakturu 2026114",
+    },
+    config: {
+      type: "czech-spd",
+      account: "19-2000145399/0800",
+      amount: "480.50",
+      message: "Platba za fakturu 2026114",
+    },
+  },
+  swish: {
+    label: "Swish",
+    fields: {
+      "Swish number": "070 123 45 67",
+      "Amount (kr)": "120",
+      Message: "Fika for two",
+    },
+    config: {
+      type: "swish",
+      payee: "070 123 45 67",
+      amount: "120",
+      message: "Fika for two",
+    },
+  },
+  // No amount on purpose: with one the form needs "Expires" (a date input)
+  // and tag 99 carries the creation minute, so the payload would move.
+  khqr: {
+    label: "KHQR",
+    fields: { "Bakong account ID": "qrdx@bkrt", Name: "QRdx Shop" },
+    config: {
+      type: "khqr",
+      bakongId: "qrdx@bkrt",
+      name: "QRdx Shop",
+      currency: "KHR",
+    },
+  },
+  // The field is a textarea. A Lightning Address becomes a static LNURL, so
+  // the code is the same every time (an invoice would be too, but expires).
+  lightning: {
+    label: "Lightning",
+    fields: { "Invoice, LNURL or Lightning Address": "pay@qrdx.dev" },
+    config: { type: "lightning", request: "pay@qrdx.dev" },
+  },
+  xrp: {
+    label: "XRP",
+    fields: { "Wallet address": "rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe" },
+    config: { type: "xrp", address: "rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe" },
+  },
+  cardano: {
+    label: "Cardano",
+    fields: {
+      "Wallet address":
+        "addr1qx2fxv2umyhttkxyxp8x0dlpdt3k6cwng5pxj3jhsydzer3n0d3vllmyqwsx5wktcd8cc3sq835lu7drv2xwl2wywfgse35a3x",
+      "Amount (ADA)": "25",
+    },
+    config: {
+      type: "cardano",
+      address:
+        "addr1qx2fxv2umyhttkxyxp8x0dlpdt3k6cwng5pxj3jhsydzer3n0d3vllmyqwsx5wktcd8cc3sq835lu7drv2xwl2wywfgse35a3x",
+      amount: "25",
+    },
+  },
+  tron: {
+    label: "Tron",
+    fields: { "Wallet address": "TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7" },
+    config: { type: "tron", address: "TLa2f6VPqDgRE67v1736s7bJ8Ray5wYjU7" },
+  },
+  ton: {
+    label: "TON",
+    fields: {
+      "Wallet address": "EQDtFpEwcFAEcRe5mLVh2N6C0x-_hJEM7W61_JLnSF74p4q2",
+      Amount: "1.5",
+      Comment: "Order 12",
+    },
+    config: {
+      type: "ton",
+      address: "EQDtFpEwcFAEcRe5mLVh2N6C0x-_hJEM7W61_JLnSF74p4q2",
+      token: "TON",
+      amount: "1.5",
+      message: "Order 12",
+    },
+  },
+  stellar: {
+    label: "Stellar",
+    fields: {
+      "Wallet address":
+        "GCEZWKCA5VLDNRLN3RPRJMRZOX3Z6G5CHCGSNFHEYVXM3XOJMDS674JZ",
+      Amount: "10",
+      Memo: "Order 12",
+    },
+    config: {
+      type: "stellar",
+      address: "GCEZWKCA5VLDNRLN3RPRJMRZOX3Z6G5CHCGSNFHEYVXM3XOJMDS674JZ",
+      token: "XLM",
+      amount: "10",
+      memo: "Order 12",
+    },
+  },
+
+  // ── Messaging and calls (added 2026-11-22) ──
+  messenger: {
+    label: "Messenger",
+    fields: { "Facebook username or m.me link": "qrdxdev" },
+    config: { type: "messenger", username: "qrdxdev" },
+  },
+  // The "Open" select starts on "A chat with a business", which shows these
+  // two fields; the invite-link field is in the other mode.
+  viber: {
+    label: "Viber",
+    fields: {
+      "Viber Business number": "+1 202 555 0142",
+      "Message (optional)": "Hi there",
+    },
+    config: {
+      type: "viber",
+      phoneNumber: "+1 202 555 0142",
+      message: "Hi there",
+    },
+  },
+  kakaotalk: {
+    label: "KakaoTalk",
+    fields: { "Open chat or channel link": "https://open.kakao.com/o/gAbCdEf" },
+    config: { type: "kakaotalk", url: "https://open.kakao.com/o/gAbCdEf" },
+  },
+  zalo: {
+    label: "Zalo",
+    fields: { "Official Account ID or link": "https://zalo.me/qrdx" },
+    config: { type: "zalo", url: "https://zalo.me/qrdx" },
+  },
+  // "Open" starts on "A call to a number or email"; "Audio call only" stays off.
+  facetime: {
+    label: "FaceTime",
+    fields: { "Phone number or email": "+1 202 555 0142" },
+    config: { type: "facetime", contact: "+1 202 555 0142" },
+  },
+  // "Open" starts on "A meeting", which shows only the link field.
+  "microsoft-teams": {
+    label: "Microsoft Teams",
+    fields: {
+      "Meeting link": "https://teams.microsoft.com/meet/9876543210?p=AbCdEf",
+    },
+    config: {
+      type: "microsoft-teams",
+      url: "https://teams.microsoft.com/meet/9876543210?p=AbCdEf",
+    },
+  },
+  webex: {
+    label: "Webex",
+    fields: { "Meeting link": "https://qrdx.webex.com/meet/qrdx" },
+    config: { type: "webex", url: "https://qrdx.webex.com/meet/qrdx" },
+  },
+  calendly: {
+    label: "Calendly",
+    fields: { "Calendly name or link": "qrdx/30min" },
+    config: { type: "calendly", username: "qrdx/30min" },
+  },
+  "google-classroom": {
+    label: "Google Classroom",
+    fields: {
+      "Class invite link": "https://classroom.google.com/c/NzA4MzQ1NjE2",
+    },
+    config: {
+      type: "google-classroom",
+      url: "https://classroom.google.com/c/NzA4MzQ1NjE2",
+    },
+  },
+
+  // ── Social and creators (added 2026-11-22) ──
+  vk: {
+    label: "VK",
+    fields: { "Profile, page or group link": "https://vk.com/qrdx" },
+    config: { type: "vk", url: "https://vk.com/qrdx" },
+  },
+  weibo: {
+    label: "Weibo",
+    fields: { "Profile link": "https://weibo.com/u/1234567890" },
+    config: { type: "weibo", url: "https://weibo.com/u/1234567890" },
+  },
+  tumblr: {
+    label: "Tumblr",
+    fields: { "Blog name or link": "qrdx" },
+    config: { type: "tumblr", username: "qrdx" },
+  },
+  medium: {
+    label: "Medium",
+    fields: { "Username or link": "@qrdx" },
+    config: { type: "medium", username: "@qrdx" },
+  },
+  substack: {
+    label: "Substack",
+    fields: { "Publication name or link": "qrdx" },
+    config: { type: "substack", username: "qrdx" },
+  },
+  github: {
+    label: "GitHub",
+    fields: { "Username, repository or link": "qrdxinc/qrdx" },
+    config: { type: "github", username: "qrdxinc/qrdx" },
+  },
+  behance: {
+    label: "Behance",
+    fields: { "Username or link": "qrdx" },
+    config: { type: "behance", username: "qrdx" },
+  },
+  dribbble: {
+    label: "Dribbble",
+    fields: { "Username or link": "qrdx" },
+    config: { type: "dribbble", username: "qrdx" },
+  },
+  linktree: {
+    label: "Linktree",
+    fields: { "Linktree username or link": "qrdx" },
+    config: { type: "linktree", username: "qrdx" },
+  },
+  patreon: {
+    label: "Patreon",
+    fields: { "Page name or link": "qrdx" },
+    config: { type: "patreon", username: "qrdx" },
+  },
+  kofi: {
+    label: "Ko-fi",
+    fields: { "Page name or link": "qrdx" },
+    config: { type: "kofi", username: "qrdx" },
+  },
+  buymeacoffee: {
+    label: "Buy Me a Coffee",
+    fields: { "Page name or link": "qrdx" },
+    config: { type: "buymeacoffee", username: "qrdx" },
+  },
+
+  // ── Music and podcasts (added 2026-11-22) ──
+  "apple-music": {
+    label: "Apple Music",
+    fields: {
+      "Apple Music link": "https://music.apple.com/us/album/1440857781",
+    },
+    config: {
+      type: "apple-music",
+      url: "https://music.apple.com/us/album/1440857781",
+    },
+  },
+  "youtube-music": {
+    label: "YouTube Music",
+    fields: {
+      "YouTube Music link": "https://music.youtube.com/watch?v=dQw4w9WgXcQ",
+    },
+    config: {
+      type: "youtube-music",
+      url: "https://music.youtube.com/watch?v=dQw4w9WgXcQ",
+    },
+  },
+  "apple-podcasts": {
+    label: "Apple Podcasts",
+    fields: {
+      "Show or episode link":
+        "https://podcasts.apple.com/us/podcast/id1234567890",
+    },
+    config: {
+      type: "apple-podcasts",
+      url: "https://podcasts.apple.com/us/podcast/id1234567890",
+    },
+  },
+  "amazon-music": {
+    label: "Amazon Music",
+    fields: {
+      "Amazon Music link": "https://music.amazon.com/albums/B0ABCDEFG",
+    },
+    config: {
+      type: "amazon-music",
+      url: "https://music.amazon.com/albums/B0ABCDEFG",
+    },
+  },
+  deezer: {
+    label: "Deezer",
+    fields: { "Deezer link": "https://www.deezer.com/track/3135556" },
+    config: { type: "deezer", url: "https://www.deezer.com/track/3135556" },
+  },
+  tidal: {
+    label: "TIDAL",
+    fields: { "TIDAL link": "https://tidal.com/browse/track/12345678" },
+    config: { type: "tidal", url: "https://tidal.com/browse/track/12345678" },
+  },
+  bandcamp: {
+    label: "Bandcamp",
+    fields: { "Bandcamp name or link": "qrdx" },
+    config: { type: "bandcamp", username: "qrdx" },
+  },
+
+  // ── Documents and forms (added 2026-11-22) ──
+  "google-docs": {
+    label: "Google Docs",
+    fields: {
+      "Document link":
+        "https://docs.google.com/document/d/1AbCdEfGhIjKlMnOp/edit",
+    },
+    config: {
+      type: "google-docs",
+      url: "https://docs.google.com/document/d/1AbCdEfGhIjKlMnOp/edit",
+    },
+  },
+  "google-sheets": {
+    label: "Google Sheets",
+    fields: {
+      "Spreadsheet link":
+        "https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOp/edit",
+    },
+    config: {
+      type: "google-sheets",
+      url: "https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOp/edit",
+    },
+  },
+  "google-slides": {
+    label: "Google Slides",
+    fields: {
+      "Presentation link":
+        "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOp/edit",
+    },
+    config: {
+      type: "google-slides",
+      url: "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOp/edit",
+    },
+  },
+  "google-forms": {
+    label: "Google Forms",
+    fields: { "Form link": "https://forms.gle/AbCdEf123" },
+    config: { type: "google-forms", url: "https://forms.gle/AbCdEf123" },
+  },
+  "microsoft-forms": {
+    label: "Microsoft Forms",
+    fields: { "Form link": "https://forms.office.com/r/AbCdEf1234" },
+    config: {
+      type: "microsoft-forms",
+      url: "https://forms.office.com/r/AbCdEf1234",
+    },
+  },
+  notion: {
+    label: "Notion",
+    fields: {
+      "Public page link": "https://qrdx.notion.site/Launch-notes-1a2b3c",
+    },
+    config: {
+      type: "notion",
+      url: "https://qrdx.notion.site/Launch-notes-1a2b3c",
+    },
+  },
+  canva: {
+    label: "Canva",
+    fields: { "Design link": "https://www.canva.com/design/DAFabc123/view" },
+    config: {
+      type: "canva",
+      url: "https://www.canva.com/design/DAFabc123/view",
+    },
+  },
+
+  // ── App stores, reviews and stays (added 2026-11-22) ──
+  // "Open the review form" stays off, so the link is kept as pasted.
+  "app-store": {
+    label: "App Store",
+    fields: {
+      "App Store link or app ID":
+        "https://apps.apple.com/us/app/qrdx/id1234567890",
+    },
+    config: {
+      type: "app-store",
+      app: "https://apps.apple.com/us/app/qrdx/id1234567890",
+    },
+  },
+  "google-play": {
+    label: "Google Play",
+    fields: { "Google Play link or package name": "com.qrdx.app" },
+    config: { type: "google-play", app: "com.qrdx.app" },
+  },
+  tripadvisor: {
+    label: "Tripadvisor",
+    fields: {
+      "Listing link":
+        "https://www.tripadvisor.com/Hotel_Review-g187147-d188729.html",
+    },
+    config: {
+      type: "tripadvisor",
+      url: "https://www.tripadvisor.com/Hotel_Review-g187147-d188729.html",
+    },
+  },
+  // "Open the review form" starts on, so the form stores writeReview: true
+  // and the code opens trustpilot.com/evaluate/….
+  trustpilot: {
+    label: "Trustpilot",
+    fields: { "Your website": "qrdx.dev" },
+    config: { type: "trustpilot", website: "qrdx.dev", writeReview: true },
+  },
+  yelp: {
+    label: "Yelp",
+    fields: {
+      "Business page link": "https://www.yelp.com/biz/qrdx-cafe-san-francisco",
+    },
+    config: {
+      type: "yelp",
+      url: "https://www.yelp.com/biz/qrdx-cafe-san-francisco",
+    },
+  },
+  airbnb: {
+    label: "Airbnb",
+    fields: { "Listing link": "https://www.airbnb.com/rooms/12345678" },
+    config: { type: "airbnb", url: "https://www.airbnb.com/rooms/12345678" },
+  },
+  "booking-com": {
+    label: "Booking.com",
+    fields: {
+      "Property link": "https://www.booking.com/hotel/ch/qrdx-zurich.html",
+    },
+    config: {
+      type: "booking-com",
+      url: "https://www.booking.com/hotel/ch/qrdx-zurich.html",
+    },
+  },
+
+  // ── Calendar event (added 2026-11-25) ──
+  // CHECK: "Start date" is an <input type="date">. fill() types with
+  // Input.insertText, which Chrome's date field doesn't take, so the runner
+  // needs another way in for date/time kinds: __e2e.setValue(el, "2026-12-07")
+  // (React sees the input event), or key events for the digits ("12072026"
+  // in an en-US Chrome). The switch is toggled after the fields, which makes
+  // the form valid only at the end: all-day needs no "Start time" (a time
+  // input) and no time zone. The form still stores this device's zone in
+  // timeZone; the all-day encoder ignores it, so it's left out here.
+  "calendar-event": {
+    label: "Calendar event",
+    fields: {
+      "Event name": "Launch party",
+      "Start date": "2026-12-07",
+      Location: "Hall 3",
+    },
+    switches: ["All-day event"],
+    config: {
+      type: "calendar-event",
+      title: "Launch party",
+      allDay: true,
+      startDate: "2026-12-07",
+      location: "Hall 3",
     },
   },
 };
@@ -748,6 +1235,15 @@ async function fill(page: Page, label: string, value: string) {
     label,
   );
   if (!ok) throw new Error(`No field labelled "${label}"`);
+  // A date or time field takes its value whole: typing doesn't reach it.
+  const whole = await page.evaluate(
+    `(value) => { const el = document.activeElement; if (!(el instanceof HTMLInputElement) || !["date", "time", "datetime-local"].includes(el.type)) return false; __e2e.setValue(el, value); el.blur(); return true; }`,
+    value,
+  );
+  if (whole) {
+    await sleep(150);
+    return;
+  }
   // Clear, then type like a user (each character is its own input event).
   await page.cdp.send("Input.dispatchKeyEvent", {
     type: "keyDown",
@@ -928,6 +1424,17 @@ async function optionsIn(page: Page, group: string): Promise<string[]> {
   )) as string[];
 }
 
+/** The groups on screen, for a failure's detail: "panel: a, b | page: c". */
+async function visibleGroups(page: Page): Promise<string> {
+  return (await page.evaluate(
+    `() => {
+      const labels = (root) => [...root.querySelectorAll('[role=group],[role=radiogroup],fieldset[aria-label]')].filter((el) => __e2e.visible(el)).map((el) => el.getAttribute("aria-label")).filter(Boolean);
+      const panels = [...document.querySelectorAll('[role=dialog]')].map((d) => labels(d).join(", "));
+      return "panels: [" + panels.join(" / ") + "] page: " + labels(document).join(", ");
+    }`,
+  )) as string;
+}
+
 async function pick(page: Page, group: string, option: string) {
   const ok = await page.evaluate(
     `(group, option) => {
@@ -1009,7 +1516,12 @@ async function testDesignPickers(page: Page) {
     await revealGroup(page, group);
     const options = await optionsIn(page, group);
     if (options.length === 0) {
-      record("design", group, false, "group not found in the Design tab");
+      record(
+        "design",
+        group,
+        false,
+        `group not found in the Design tab (${await visibleGroups(page)})`,
+      );
       continue;
     }
     const original = await pressedIn(page, group);
@@ -1447,6 +1959,23 @@ async function readClipboard(page: Page): Promise<string> {
   )) as string;
 }
 
+/**
+ * Runs an item of the top bar's More menu (Copy SVG, Get code and the other
+ * outputs live there since the editor got its own top bar). A real mouse
+ * click: the menu's items ignore synthetic clicks.
+ */
+async function runMoreMenuItem(page: Page, item: string) {
+  await clickByRole(page, "button", "more", true);
+  await sleep(400);
+  const ok = await mouseClick(
+    page,
+    `(item) => [...document.querySelectorAll('[role="menuitem"]')].find((el) => __e2e.name(el).startsWith(item))`,
+    item,
+  );
+  if (!ok) throw new Error(`No "${item}" in the More menu`);
+  await sleep(300);
+}
+
 async function testCopy(page: Page) {
   await setUrlContent(page);
   await page.cdp.send("Browser.grantPermissions", {
@@ -1456,7 +1985,7 @@ async function testCopy(page: Page) {
   await page.evaluate(
     `async () => { await navigator.clipboard.writeText(""); return true; }`,
   );
-  await clickByRole(page, "button", "copy svg", true);
+  await runMoreMenuItem(page, "copy svg");
   await sleep(1500);
   const svg = await readClipboard(page);
   const svgOk =
@@ -1477,7 +2006,7 @@ async function testCopy(page: Page) {
     `decoded ${JSON.stringify(decoded)}`,
   );
 
-  await clickByRole(page, "button", "code", true);
+  await runMoreMenuItem(page, "get code");
   await sleep(800);
   // Get code opens on the React tab: its code card's Copy button (the
   // install line has its own "Copy command").
@@ -1720,8 +2249,9 @@ const savedFgColor = (page: Page) =>
   ) as Promise<string | null>;
 
 /**
- * Previewing a theme on /community leaves the visitor's own design alone;
- * "Open in Playground" puts the theme in, and Undo brings their design back.
+ * Browsing a theme on /community leaves the visitor's own design alone;
+ * "Use in editor" on its page puts the theme in, and Undo brings their
+ * design back. Needs at least one published theme in the community.
  */
 async function testCommunityPreview(page: Page) {
   // The visitor's own color, as savedFgColor reports it (JSON).
@@ -1732,30 +2262,26 @@ async function testCommunityPreview(page: Page) {
   );
   await page.goto(`${BASE_URL}/community/themes`, { wait: 3000 });
   await install(page);
+  // A card is a link named "<name>, Theme" to the theme's own page.
+  const card = `() => __e2e.all("link").find((a) => __e2e.visible(a) && /, theme$/.test(__e2e.name(a)))`;
+  await page.waitFor(`() => !!(${card})()`, { timeout: 60_000 });
+  const before = await savedFgColor(page);
+  await page.evaluate(`() => { __e2e.click((${card})()); return true; }`);
   await page.waitFor(
-    `() => !!document.querySelector('[aria-label^="Preview "][role="button"]')`,
+    `() => location.pathname.startsWith("/community/themes/") && !!(window.__e2e && __e2e.byRole("button", "use in editor"))`,
     { timeout: 60_000 },
   );
-  const before = await savedFgColor(page);
-  await page.evaluate(
-    `() => { document.querySelector('[aria-label^="Preview "][role="button"]').click(); return true; }`,
-  );
-  await page.waitFor(`() => !!document.querySelector('[role="dialog"]')`, {
-    timeout: 20_000,
-  });
-  await sleep(800);
-  const previewed = await savedFgColor(page);
-  await pressKey(page, "ArrowRight", 39);
+  await install(page);
   await sleep(800);
   const browsed = await savedFgColor(page);
   record(
     "community",
-    "previewing themes leaves the saved design alone",
-    before === mine && previewed === mine && browsed === mine,
-    `before ${before}, preview ${previewed}, next ${browsed}`,
+    "opening a theme's page leaves the saved design alone",
+    before === mine && browsed === mine,
+    `before ${before}, on its page ${browsed}`,
   );
 
-  await clickByRole(page, "button", "open in playground", true);
+  await clickByRole(page, "button", "use in editor", true);
   await page.waitFor(
     `() => location.pathname === "/playground" && !!(window.__e2e && __e2e.byRole("tab", "content"))`,
     { timeout: 60_000 },
@@ -1768,7 +2294,7 @@ async function testCommunityPreview(page: Page) {
   const undone = await savedFgColor(page);
   record(
     "community",
-    "Open in Playground uses the theme, one Undo from the old design",
+    "Use in editor puts the theme in, one Undo from the old design",
     used !== mine && undone === mine,
     `used ${used}, after undo ${undone}`,
   );

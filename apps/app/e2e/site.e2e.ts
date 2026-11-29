@@ -83,9 +83,16 @@ type Result = {
   name: string;
   ok: boolean;
   known?: string;
+  skipped?: string;
   detail?: string;
 };
 const results: Result[] = [];
+
+/** A check this server can't run (a feature that's off here): not a failure. */
+function skip(area: string, name: string, reason: string) {
+  results.push({ area, name, ok: true, skipped: reason });
+  console.log(`  - ${area} › ${name} — skipped: ${reason}`);
+}
 
 function record(area: string, name: string, ok: boolean, detail?: string) {
   const known = ok
@@ -407,6 +414,14 @@ const CONSOLE_NOISE: { pattern: RegExp; why: string }[] = [
     // production has no HMR.
     pattern: /webpack-hmr|turbopack-hmr|\/_next\/webpack-hmr|HMR/i,
     why: "dev-only hot reload connection",
+  },
+  {
+    // The dev server preloads one chunk of a lazy import under a name it
+    // never serves (a `<link rel="preload">` to /_next/static/chunks/*._.js,
+    // 404). Dev chunk names end in "._.js"; a production build serves its
+    // chunks from /_next/static/immutable/, every one of them.
+    pattern: /^network: .*status of 404.*\/_next\/static\/chunks\/[^/]*\._\.js/,
+    why: "dev-only preload of a chunk the dev server doesn't emit",
   },
 ];
 
@@ -893,7 +908,7 @@ async function testImageApi() {
   const invalid: [string, string, string][] = [
     ["size too small", `/api/v1/qr?data=hi&size=10`, "size"],
     ["no data", `/api/v1/qr?format=png`, "data"],
-    ["unknown format", `/api/v1/qr?data=hi&format=gif`, "format"],
+    ["unknown format", `/api/v1/qr?data=hi&format=psd`, "format"],
     ["bad color", `/api/v1/qr?data=hi&fg=zzz`, "fg"],
     [
       "data too long for the level",
@@ -1059,6 +1074,14 @@ async function testMcp() {
       ),
     ])
     .map((m) => m[1] as string);
+  // The tools only a connection with an API key is shown (KEYED_MCP_TOOLS in
+  // tools.ts); this suite connects without one.
+  const keyed =
+    readFileSync(join(mcpDir, "tools.ts"), "utf8")
+      .match(/KEYED_MCP_TOOLS = \[([^\]]*)\]/)?.[1]
+      .match(/"([^"]+)"/g)
+      ?.map((quoted) => quoted.slice(1, -1)) ?? [];
+  const keyless = registered.filter((name) => !keyed.includes(name));
 
   await check("mcp", "tools/list", async () => {
     const { message } = await mcpCall("tools/list", {}, 2);
@@ -1068,10 +1091,13 @@ async function testMcp() {
     }[];
     const names = tools.map((t) => t.name).sort();
     return [
-      registered.length > 0 &&
-        JSON.stringify(names) === JSON.stringify([...registered].sort()) &&
+      keyless.length > 0 &&
+        keyed.length > 0 &&
+        JSON.stringify(names) === JSON.stringify([...keyless].sort()) &&
         tools.every((t) => t.inputSchema),
-      names.join(", ") || JSON.stringify(message?.error),
+      names.length
+        ? `${names.join(", ")} (with a key also: ${keyed.join(", ")})`
+        : JSON.stringify(message?.error),
     ];
   });
 
@@ -1237,6 +1263,14 @@ const decodeEntities = (html: string) =>
     .replaceAll("&gt;", ">")
     .replaceAll("&amp;", "&");
 
+/**
+ * Legal pages about a feature the server may not run (lib/feature-availability
+ * answers 404 for them): the feature's own public page says whether it's on.
+ */
+const GATED_LEGAL_PAGES: Record<string, string> = {
+  "affiliate-terms": "/affiliates",
+};
+
 async function testLegal() {
   const legalDir = join(APP_DIR, "content/legal");
   for (const file of readdirSync(legalDir).filter((f) => f.endsWith(".mdx"))) {
@@ -1244,6 +1278,11 @@ async function testLegal() {
     const title = readFileSync(join(legalDir, file), "utf8").match(
       /^title:\s*(.+)$/m,
     )?.[1];
+    const featurePath = GATED_LEGAL_PAGES[slug];
+    if (featurePath && (await get(featurePath)).status === 404) {
+      skip("legal", `/legal/${slug}`, `${featurePath} is off on this server`);
+      continue;
+    }
     await check("legal", `/legal/${slug}`, async () => {
       const response = await get(`/legal/${slug}`);
       const html = await response.text();
@@ -1478,8 +1517,9 @@ async function main() {
 
   const failed = results.filter((r) => !(r.ok || r.known));
   const known = results.filter((r) => r.known);
+  const skipped = results.filter((r) => r.skipped);
   console.log(
-    `\n${results.length - failed.length - known.length} passed, ${failed.length} failed, ${known.length} known bugs (${results.length} checks, ${Math.round((Date.now() - started) / 1000)}s)`,
+    `\n${results.length - failed.length - known.length - skipped.length} passed, ${failed.length} failed, ${known.length} known bugs, ${skipped.length} skipped (${results.length} checks, ${Math.round((Date.now() - started) / 1000)}s)`,
   );
   for (const r of failed) {
     console.log(`  ✗ ${r.area} › ${r.name}${r.detail ? ` — ${r.detail}` : ""}`);
