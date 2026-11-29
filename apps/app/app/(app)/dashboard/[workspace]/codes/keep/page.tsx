@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/** Codes a page, most scans first; a large workspace never loads every code. */
+const PAGE_SIZE = 50;
+
 /**
  * "Choose which codes to keep" (lib/freeze): on Free over the limit, the
  * active codes that stay editable and measured. Reached from a frozen
@@ -22,15 +25,28 @@ export const metadata: Metadata = {
  */
 export default async function KeepCodesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ workspace: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
 }) {
   const t = await getAppTranslations("app.dashboard.codes.keep");
   const scope = await requireDashboardScope();
-  const { workspace } = await params;
+  const [{ workspace }, query] = await Promise.all([params, searchParams]);
   const freeze = await syncFreeze(scope);
-  const codes = await listKeepableCodes(scope);
+  const pageCount = Math.max(1, Math.ceil(freeze.used / PAGE_SIZE));
+  const wanted = Number.parseInt(String(query.page ?? "1"), 10);
+  const page = Math.min(
+    pageCount,
+    Math.max(1, Number.isFinite(wanted) ? wanted : 1),
+  );
+  const listed = await listKeepableCodes(scope, {
+    limit: PAGE_SIZE,
+    offset: (page - 1) * PAGE_SIZE,
+  });
   const readOnly = !can(scope.role, "content.write");
+  const pageHref = (n: number) =>
+    workspaceHref(workspace, n === 1 ? "/codes/keep" : `/codes/keep?page=${n}`);
 
   return (
     <div className="space-y-6">
@@ -55,16 +71,16 @@ export default async function KeepCodesPage({
       {freeze.limit !== null && (
         <KeepCodesForm
           affected={freeze.affected}
-          codes={codes.map((code) => ({
-            id: code.id,
-            title: code.title,
-            destinationUrl: code.destinationUrl,
-            shortSlug: code.shortSlug,
-            scanCount: code.scanCount,
-            frozen: code.frozen,
-            chosen: code.chosen,
-          }))}
+          chosenTotal={listed.chosen}
+          codes={listed.codes}
           limit={freeze.limit}
+          paging={{
+            page,
+            pageCount,
+            total: listed.total,
+            previousHref: page > 1 ? pageHref(page - 1) : null,
+            nextHref: page < pageCount ? pageHref(page + 1) : null,
+          }}
           readOnly={readOnly}
           upgradeHref={workspaceHref(workspace, "/settings/usage")}
         />

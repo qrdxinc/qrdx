@@ -3,6 +3,8 @@ import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { after, type NextRequest } from "next/server";
 import { CUSTOM_DOMAIN_HEADER } from "@/app/(app)/dashboard/domains/_lib/hostname";
+import { isFrozenCode } from "@/lib/freeze/read";
+import { resyncAfterFrozenScan } from "@/lib/freeze/server";
 import { scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 // NFC taps: `?nfc` on the short link marks the scan as a tap (lib/nfc/links.ts).
 import { scanSourceOf } from "@/lib/nfc/links";
@@ -174,9 +176,19 @@ export async function resolveShortLink(
   // resolveDestination sets `variant`; the scan is recorded after the response.
   const routingContext: RoutingContext = { scanId, now };
   // A code frozen over a Free limit (lib/freeze) redirects exactly as any
-  // other; only the scan isn't recorded. Rows read without the column
-  // (older fakes) aren't frozen.
-  const record = wanted && !code.frozenAt;
+  // other; only the scan isn't recorded. Read apart from the code, so a
+  // missing column answers "not frozen" (lib/freeze/read.ts). A frozen row
+  // can be stale after a plan change with no event: the workspace is
+  // brought in line after the response, so the next scan counts.
+  const frozen = wanted && (await isFrozenCode(code.id));
+  const record = wanted && !frozen;
+  if (frozen) {
+    const workspace = {
+      userId: code.userId,
+      organizationId: code.organizationId,
+    };
+    after(() => resyncAfterFrozenScan(workspace));
+  }
   // Precise location (lib/scan-location/server.ts): only codes whose owner
   // turned it on look any further (plan check, step page, cookie); every
   // other scan goes on exactly as before.

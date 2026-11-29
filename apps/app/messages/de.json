@@ -807,8 +807,7 @@
           "question": "Was passiert, wenn ich kündige?"
         },
         "refund": {
-          "question": "Bekomme ich mein Geld zurück?",
-          "answer": "Ja. Auf deine erste Zahlung für Pro oder Business, monatlich oder jährlich, gibt es eine Geld-zurück-Garantie von {days, number} Tagen: Schreib innerhalb von {days, number} Tagen nach der Zahlung von der E-Mail-Adresse deines Kontos an support@qrdx.dev, und wir erstatten sie dir vollständig, ohne Rückfragen. Das gilt einmal pro Kunde. Deine Codes funktionieren danach weiter im Tarif Kostenlos."
+          "question": "Bekomme ich mein Geld zurück?"
         },
         "paymentFails": {
           "question": "Was passiert, wenn eine Zahlung fehlschlägt?",
@@ -2188,8 +2187,7 @@
         "when": "Du überschreitest ein Limit"
       },
       "team": {
-        "when": "Der Tarif eines Team-Inhabers ändert sich",
-        "outcome": "Team-QR-Codes funktionieren weiter und aktuelle Mitglieder bleiben. Die Limits des Teams richten sich nach dem besten Tarif unter seinen Inhabern."
+        "when": "Der Tarif eines Team-Inhabers ändert sich"
       },
       "ended": {
         "when": "Ein von dir geplanter, pausierter oder begrenzter QR-Code endet",

@@ -3,6 +3,7 @@ import "server-only";
 import type { EeFeature } from "@repo/auth/ee-license";
 import { registerPlanLimits } from "@repo/auth/plan-limits";
 import { hasActiveProPreview } from "@repo/auth/pro-preview";
+import { registerWorkspacePlanChangeListener } from "@repo/auth/workspace-plan-change";
 import { eeOnEveryPlan, type FeatureContext } from "@repo/availability";
 import { MAX_FREE_THEMES } from "@repo/config";
 import { database as db, member } from "@repo/database";
@@ -487,3 +488,11 @@ export function getPaidPlanForScope(scope: {
 // (packages/auth/plan-limits.ts). Every server that loads this module hands
 // them over; instrumentation.ts and the auth route load it at start-up.
 registerPlanLimits(getPlanLimits);
+
+// A member change can change a workspace's plan with no billing event:
+// bring its frozen codes in line (lib/freeze). Imported late, because
+// lib/freeze reads this module.
+registerWorkspacePlanChangeListener(async (organizationId) => {
+  const { resyncFreeze } = await import("./freeze/server");
+  await resyncFreeze({ userId: "", organizationId });
+});

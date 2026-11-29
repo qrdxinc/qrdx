@@ -1,6 +1,7 @@
 import "server-only";
 
 import { ownWorkspaceId } from "@repo/auth/own-workspace-id";
+import { activeProPreviewUserIds } from "@repo/auth/pro-preview";
 import {
   ENTITLED_SUBSCRIPTION_STATUSES,
   graceEndsAt,
@@ -40,7 +41,10 @@ import { syncFreeze } from "./server";
 //   this event is the first chance to write down. ./server.ts movedToFreeAt
 //   reads that time from the subscription row until then.
 // A workspace that was already on Free before the event isn't stamped.
-// Nothing here can fail the webhook: errors are logged.
+//
+// Stamping and freezing never fail the webhook (errors are logged). A thaw
+// that fails does: a workspace that pays and stays frozen is the one
+// outcome that can't wait, so the webhook answers 5xx and Polar retries.
 
 interface WorkspacePlans {
   /** Granting now (the grace of a failed payment counted by the clock) */
@@ -58,8 +62,9 @@ async function paidWorkspacesOf(userId: string): Promise<string[]> {
     .from(member)
     .where(eq(member.userId, userId));
   const ids = new Set<string>([ownWorkspaceId(userId)]);
-  for (const row of rows)
+  for (const row of rows) {
     if (holdsPlanRole(row.role)) ids.add(row.organizationId);
+  }
   return [...ids];
 }
 
@@ -85,8 +90,9 @@ async function payersOf(
       ),
     );
   for (const row of rows) {
-    if (holdsPlanRole(row.role))
+    if (holdsPlanRole(row.role)) {
       payers.get(row.organizationId)?.push(row.userId);
+    }
   }
   return payers;
 }
@@ -115,6 +121,8 @@ async function plansOfPayers(
         ),
       ),
     );
+  // A running Pro preview counts as Pro, as lib/plans.ts getPlan counts it.
+  const previews = await activeProPreviewUserIds(userIds, now);
   for (const userId of userIds) {
     const own = rows.filter((row) => row.userId === userId);
     const granting = own.filter((row) => grantsPlan(row, now));
@@ -123,13 +131,16 @@ async function plansOfPayers(
         grantsPlan(row, now) ||
         (row.status === "past_due" && row.pastDueSince !== null),
     );
+    const preview: Plan[] = previews.has(userId) ? ["pro"] : [];
     plans.set(userId, {
-      plan: highestPlan(
-        granting.map((row) => planForSubscriptionProduct(row.productId)),
-      ),
-      planIgnoringGrace: highestPlan(
-        lapsedToo.map((row) => planForSubscriptionProduct(row.productId)),
-      ),
+      plan: highestPlan([
+        ...granting.map((row) => planForSubscriptionProduct(row.productId)),
+        ...preview,
+      ]),
+      planIgnoringGrace: highestPlan([
+        ...lapsedToo.map((row) => planForSubscriptionProduct(row.productId)),
+        ...preview,
+      ]),
     });
   }
   return plans;
@@ -202,9 +213,10 @@ const earliest = (a: Date, b: Date) => (a < b ? a : b);
 /**
  * After the webhook saved the subscription: stamps each workspace whose
  * plan ended with the exact time, and brings every workspace's codes in
- * line (a paid plan thaws them). `event` is what the webhook stored:
- * Polar's times for this subscription and the past_due_since the row had
- * before, for a grace that ran out unseen.
+ * line. `event` is what the webhook stored: Polar's times for this
+ * subscription and the past_due_since the row had before, for a grace that
+ * ran out unseen. Throws only when a workspace on a paid plan couldn't be
+ * thawed (see the top of the file).
  */
 export async function applyFreezeAfterBilling(
   userId: string | null | undefined,
@@ -217,15 +229,22 @@ export async function applyFreezeAfterBilling(
   now = new Date(),
 ): Promise<void> {
   if (!userId) return;
+  let after: FreezeSnapshot;
   try {
-    const after = await workspacePlans(userId, now);
-    const eventAt = event.endedAt ?? event.modifiedAt ?? now;
-    for (const [organizationId, plans] of after) {
-      const scope = { userId, organizationId };
-      if (plans.plan !== "free") {
-        await syncFreeze(scope, { plan: plans.plan, now });
-        continue;
-      }
+    after = await workspacePlans(userId, now);
+  } catch (error) {
+    logError(error as Error, { action: "freeze.billing" });
+    return;
+  }
+  const eventAt = event.endedAt ?? event.modifiedAt ?? now;
+  for (const [organizationId, plans] of after) {
+    const scope = { userId, organizationId };
+    if (plans.plan !== "free") {
+      // Loud: a paid workspace must never stay frozen.
+      await syncFreeze(scope, { plan: plans.plan, now });
+      continue;
+    }
+    try {
       const was = before?.get(organizationId);
       let endedAt: Date | null = null;
       if (was && was.plan !== "free") {
@@ -239,8 +258,8 @@ export async function applyFreezeAfterBilling(
       }
       if (endedAt) await stampMovedToFree(organizationId, endedAt);
       await syncFreeze(scope, { plan: "free", now });
+    } catch (error) {
+      logError(error as Error, { action: "freeze.billing", organizationId });
     }
-  } catch (error) {
-    logError(error as Error, { action: "freeze.billing" });
   }
 }

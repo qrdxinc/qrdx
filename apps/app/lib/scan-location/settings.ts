@@ -72,7 +72,7 @@ export async function setCodePreciseLocation(
   const previous = parsePixelConfig(row.pixels);
   if ((previous?.preciseLocation === true) === enabled) return;
   // Frozen over a Free limit (lib/freeze): its options don't change.
-  assertNotFrozen(row);
+  await assertNotFrozen(scope, row);
   if (enabled && !getPlanLimits(await getPlanForScope(scope)).preciseLocation) {
     throw preciseLocationPlanRequired();
   }

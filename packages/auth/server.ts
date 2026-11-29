@@ -89,6 +89,7 @@ import {
   handRowsBackToCreators,
   initialWorkspaceId,
 } from "./workspace-hooks";
+import { notifyWorkspacePlanChange } from "./workspace-plan-change";
 import { workspaceRoleGate, workspaceRoleHooks } from "./workspace-roles";
 import { workspaceTwoFactorGate } from "./workspace-two-factor";
 
@@ -417,6 +418,15 @@ export const auth = betterAuth({
             );
           }
         },
+        // A workspace's plan follows its owners and billing members
+        // (./plan.ts): the app re-checks what depends on it after a member
+        // change (./workspace-plan-change.ts).
+        afterAddMember: ({ organization: org }) =>
+          notifyWorkspacePlanChange(org?.id),
+        afterRemoveMember: ({ organization: org }) =>
+          notifyWorkspacePlanChange(org?.id),
+        afterUpdateMemberRole: ({ organization: org }) =>
+          notifyWorkspacePlanChange(org?.id),
       },
     }),
     // Sign-in security (the two_factor, passkey and sso_provider tables).

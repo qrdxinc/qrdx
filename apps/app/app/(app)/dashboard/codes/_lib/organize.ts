@@ -26,7 +26,7 @@ import {
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { dynamicCodeLimit } from "@/lib/code-limit";
 import { HttpError } from "@/lib/error-response";
-import { frozenError, resyncFreeze } from "@/lib/freeze/server";
+import { assertNotFrozen, resyncFreeze } from "@/lib/freeze/server";
 import { noteLimitUsage } from "@/lib/limit-notices";
 import { can } from "@/lib/permissions";
 import { assertCan } from "@/lib/permissions-server";
@@ -964,11 +964,11 @@ export async function setPaused(
   // Frozen over a Free limit (lib/freeze): pausing is an option; archive
   // instead. The whole batch answers, so the person sees why.
   const [frozen] = await db
-    .select({ id: qrCode.id })
+    .select({ id: qrCode.id, frozenAt: qrCode.frozenAt })
     .from(qrCode)
     .where(and(codesWhere(scope, ids), isNotNull(qrCode.frozenAt)))
     .limit(1);
-  if (frozen) throw frozenError();
+  if (frozen) await assertNotFrozen(scope, frozen);
   const changed = await db
     .update(qrCode)
     .set({ pausedAt: paused ? new Date() : null })

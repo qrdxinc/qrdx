@@ -807,8 +807,7 @@
           "question": "Que se passe-t-il si je résilie ?"
         },
         "refund": {
-          "question": "Puis-je être remboursé ?",
-          "answer": "Oui. Votre premier paiement pour Pro ou Business, mensuel ou annuel, est couvert par une garantie de remboursement de {days, number} jours : écrivez à support@qrdx.dev depuis l’adresse e-mail de votre compte dans les {days, number} jours suivant le paiement et nous vous remboursons intégralement, sans poser de questions. Cette garantie s’applique une seule fois par client. Ensuite, vos codes continuent de fonctionner avec le plan Gratuit."
+          "question": "Puis-je être remboursé ?"
         },
         "paymentFails": {
           "question": "Que se passe-t-il si un paiement échoue ?",
@@ -2188,8 +2187,7 @@
         "when": "Vous dépassez une limite"
       },
       "team": {
-        "when": "Le plan d'un propriétaire d'équipe change",
-        "outcome": "Les codes de l'équipe continuent de fonctionner et les membres actuels restent. Les limites de l'équipe suivent le meilleur plan parmi ses propriétaires."
+        "when": "Le plan d'un propriétaire d'équipe change"
       },
       "ended": {
         "when": "Un code que vous avez programmé, mis en pause ou plafonné prend fin",

@@ -29,15 +29,14 @@ export const redirectCodeColumns = {
   // (lib/scan-location/server.ts canAskPreciseLocation).
   userId: qrCode.userId,
   organizationId: qrCode.organizationId,
-  // Frozen over a Free limit (lib/freeze): still redirects, scan not recorded.
-  frozenAt: qrCode.frozenAt,
 };
 
-// `frozenAt` is optional in the type: a row built without it (older
-// fixtures) is simply not frozen, which is also how resolve.ts reads it.
-export type RedirectCode = Omit<
-  Pick<typeof qrCode.$inferSelect, keyof typeof redirectCodeColumns>,
-  "frozenAt"
+// `frozenAt` isn't among the columns: the paths a visitor hits read it
+// apart (lib/freeze/read.ts), so a missing column can never stop a
+// redirect. Optional here, so a row built without it is simply not frozen.
+export type RedirectCode = Pick<
+  typeof qrCode.$inferSelect,
+  keyof typeof redirectCodeColumns
 > & { frozenAt?: Date | null };
 
 export type Awaitable<T> = T | Promise<T>;

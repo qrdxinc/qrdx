@@ -80,7 +80,7 @@ export async function switchCodeKind(
   // Not even to a page, which files no hold: QRdx keeps what it opens.
   await assertNotModerated(current);
   // Frozen over a Free limit (lib/freeze): what it opens doesn't change.
-  assertNotFrozen(current);
+  await assertNotFrozen(scope, current);
 
   if (change.kind === "redirect") {
     // Already a website link: this is an ordinary destination edit.

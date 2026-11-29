@@ -1,23 +1,28 @@
 import "server-only";
 
 import { isOwnWorkspaceOf } from "@repo/auth/own-workspace-id";
+import { isMissingProPreviewTable } from "@repo/auth/pro-preview";
 import { graceCutoff, graceEndsAt } from "@repo/auth/subscription-access";
 import {
   database as db,
   member,
   organization,
+  proPreview,
   qrCode,
   subscription,
 } from "@repo/database";
+import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import {
   and,
   count,
+  desc,
   eq,
   inArray,
   isNotNull,
   isNull,
   like,
   lte,
+  notInArray,
   or,
   type SQL,
   sql,
@@ -38,11 +43,14 @@ import {
 // Applies lib/freeze/rule.ts to a workspace's rows: which active codes are
 // frozen (qr_code.frozen_at) is worked out here and nowhere else, from the
 // plan, the limit, when the workspace moved to Free and the codes' scans
-// and choices. The redirect (app/q/[slug]/resolve.ts) and every edit path
-// read the column; they never decide. Called after billing changes
-// (./billing.ts), when codes are archived, trashed, restored or deleted,
-// when the owner chooses which codes to keep, and when the dashboard shows
-// the codes, so a stale row is corrected at the next look.
+// and choices. The redirect (app/q/[slug]/resolve.ts, through ./read.ts)
+// and every edit path read the column; they never decide. Called after
+// billing changes (./billing.ts), after a member change (lib/plans.ts
+// registers it with packages/auth), when codes are archived, trashed,
+// restored, deleted or moved, when the owner chooses which codes to keep,
+// when the dashboard shows the codes, and once more before a frozen row
+// refuses an edit or drops a scan, so a row left stale by a plan change
+// with no event heals itself.
 
 /** A workspace, as lib/scope's ActiveScope names it (the organization may be null on old rows). */
 export interface FreezeScope {
@@ -66,11 +74,6 @@ export function frozenError(): HttpError {
   return new HttpError(402, "CODE_FROZEN", FROZEN_CODE_MESSAGE);
 }
 
-/** Throws CODE_FROZEN for a frozen code; a row read without the column passes. */
-export function assertNotFrozen(code: { frozenAt?: Date | null }): void {
-  if (code.frozenAt) throw frozenError();
-}
-
 function codesOf(scope: FreezeScope): SQL {
   return scope.organizationId
     ? eq(qrCode.organizationId, scope.organizationId)
@@ -86,6 +89,52 @@ const activeCodesOf = (scope: FreezeScope): SQL =>
     isNull(qrCode.archivedAt),
     isNull(qrCode.deletedAt),
   ) as SQL;
+
+async function frozenAtOf(id: string): Promise<Date | null> {
+  const [row] = await db
+    .select({ frozenAt: qrCode.frozenAt })
+    .from(qrCode)
+    .where(eq(qrCode.id, id))
+    .limit(1);
+  return row?.frozenAt ?? null;
+}
+
+/**
+ * Throws CODE_FROZEN for a frozen code. A frozen row can be stale when the
+ * plan changed with no event (a new paying owner, an invite bonus, a thaw
+ * that failed): the workspace is brought in line first, and only a code
+ * still frozen after that is refused. A row read without the column passes.
+ */
+export async function assertNotFrozen(
+  scope: FreezeScope,
+  code: { id: string; frozenAt?: Date | null },
+): Promise<void> {
+  if (!code.frozenAt) return;
+  await syncFreeze(scope);
+  if (await frozenAtOf(code.id)) throw frozenError();
+}
+
+/**
+ * The same for a hosted page: a page opened by a frozen code can't be
+ * republished, since the page is what the code opens (landing-pages.ts
+ * publishPage).
+ */
+export async function assertPageNotFrozen(
+  scope: FreezeScope,
+  pageId: string,
+): Promise<void> {
+  const frozenCodeOf = async () =>
+    (
+      await db
+        .select({ id: qrCode.id })
+        .from(qrCode)
+        .where(and(eq(qrCode.pageId, pageId), isNotNull(qrCode.frozenAt)))
+        .limit(1)
+    )[0];
+  if (!(await frozenCodeOf())) return;
+  await syncFreeze(scope);
+  if (await frozenCodeOf()) throw frozenError();
+}
 
 /** The people whose subscriptions set the workspace's plan (lib/plans.ts). */
 async function payersOf(scope: FreezeScope): Promise<string[]> {
@@ -107,11 +156,11 @@ async function payersOf(scope: FreezeScope): Promise<string[]> {
 
 /**
  * When the workspace's paid plan last ended, or null when it never did (or
- * did before the stamp existed). The later of two exact times: the stamp
- * the billing webhook wrote (organization.moved_to_free_at, ./billing.ts),
- * and the end of a payer's grace after a failed payment, which passes
- * without any webhook (packages/auth/subscription-access.ts: past_due_since
- * plus the grace days), for the days until Polar's next event stamps it.
+ * did before the stamp existed). The latest of exact times: the stamp the
+ * billing webhook wrote (organization.moved_to_free_at, ./billing.ts), the
+ * end of a payer's grace after a failed payment, and the end of a payer's
+ * Pro preview (lib/pro-preview.ts); the last two pass by the clock, with
+ * no event, and are read from their rows.
  */
 export async function movedToFreeAt(
   scope: FreezeScope,
@@ -142,15 +191,26 @@ export async function movedToFreeAt(
       const ended = graceEndsAt(pastDueSince);
       if (!latest || ended > latest) latest = ended;
     }
+    // Until the preview's table exists, nobody has one.
+    try {
+      const previews = await db
+        .select({ endsAt: proPreview.endsAt })
+        .from(proPreview)
+        .where(
+          and(inArray(proPreview.userId, payers), lte(proPreview.endsAt, now)),
+        );
+      for (const { endsAt } of previews) {
+        if (!latest || endsAt > latest) latest = endsAt;
+      }
+    } catch (error) {
+      if (!isMissingProPreviewTable(error)) throw error;
+    }
   }
   return latest;
 }
 
-async function countActive(scope: FreezeScope): Promise<number> {
-  const [row] = await db
-    .select({ total: count() })
-    .from(qrCode)
-    .where(activeCodesOf(scope));
+async function countWhere(where: SQL): Promise<number> {
+  const [row] = await db.select({ total: count() }).from(qrCode).where(where);
   return row?.total ?? 0;
 }
 
@@ -168,8 +228,9 @@ const keepUpdatedAt = () => ({ updatedAt: sql`${qrCode.updatedAt}` });
 
 function chunks<T>(items: T[], size = 500): T[][] {
   const out: T[][] = [];
-  for (let i = 0; i < items.length; i += size)
+  for (let i = 0; i < items.length; i += size) {
     out.push(items.slice(i, i + size));
+  }
   return out;
 }
 
@@ -195,8 +256,11 @@ async function thawAll(scope: FreezeScope): Promise<void> {
  * stands. Cheap when nothing applies: a workspace on a paid plan, under its
  * limit, or on Free from before the effective date reads a count and a
  * stamp and writes nothing (unless rows were frozen earlier, which it
- * thaws). Pass `plan` when it's already known. Never throws into a page or
- * a mutation: callers that can't fail on it use resyncFreeze.
+ * thaws). An affected workspace whose frozen count already matches is left
+ * as it is without reading its codes (frozen codes gain no scans, so the
+ * ranking can't change); `force` re-splits anyway, after a choice. Pass
+ * `plan` when it's already known. Callers that can't fail on it use
+ * resyncFreeze.
  */
 export async function syncFreeze(
   scope: FreezeScope,
@@ -204,7 +268,8 @@ export async function syncFreeze(
     plan: known,
     now = new Date(),
     effectiveAt = FREEZE_EFFECTIVE_AT,
-  }: { plan?: Plan; now?: Date; effectiveAt?: Date } = {},
+    force = false,
+  }: { plan?: Plan; now?: Date; effectiveAt?: Date; force?: boolean } = {},
 ): Promise<FreezeStatus> {
   const plan = known ?? (await getPlanForScope(scope));
   const { limit } = await dynamicCodeLimit(
@@ -212,7 +277,7 @@ export async function syncFreeze(
     plan,
   );
   const capped = plan === "free" && Number.isFinite(limit);
-  const used = await countActive(scope);
+  const used = await countWhere(activeCodesOf(scope));
   const moved = capped ? await movedToFreeAt(scope, now) : null;
   const affected =
     freezeApplies({ plan, limit, movedToFreeAt: moved, effectiveAt }) &&
@@ -221,6 +286,28 @@ export async function syncFreeze(
   if (!affected) {
     await thawAll(scope);
     return { ...status, affected: false, frozen: 0 };
+  }
+
+  // Archived and trashed codes are out of the running: never left frozen.
+  await db
+    .update(qrCode)
+    .set({ frozenAt: null, ...keepUpdatedAt() })
+    .where(
+      and(
+        codesOf(scope),
+        isNotNull(qrCode.frozenAt),
+        or(isNotNull(qrCode.archivedAt), isNotNull(qrCode.deletedAt)),
+      ),
+    );
+
+  const expected = used - limit;
+  if (!force) {
+    const frozenNow = await countWhere(
+      and(activeCodesOf(scope), isNotNull(qrCode.frozenAt)) as SQL,
+    );
+    if (frozenNow === expected) {
+      return { ...status, affected: true, frozen: frozenNow };
+    }
   }
 
   const codes = await db
@@ -245,24 +332,14 @@ export async function syncFreeze(
   const toThaw = outcome.kept.filter((id) => byId.get(id)?.frozenAt);
   if (toFreeze.length > 0) await setFrozen(toFreeze, now);
   if (toThaw.length > 0) await setFrozen(toThaw, null);
-  // Archived and trashed codes are out of the running: never left frozen.
-  await db
-    .update(qrCode)
-    .set({ frozenAt: null, ...keepUpdatedAt() })
-    .where(
-      and(
-        codesOf(scope),
-        isNotNull(qrCode.frozenAt),
-        or(isNotNull(qrCode.archivedAt), isNotNull(qrCode.deletedAt)),
-      ),
-    );
   return { ...status, affected: true, frozen: outcome.frozen.length };
 }
 
 /**
  * syncFreeze after a change that can move codes in or out of the active
- * set (archive, trash, restore, delete, a move between workspaces): a
- * failure is logged, never thrown, so the change itself still answers.
+ * set (archive, trash, restore, delete, a move between workspaces) or
+ * change the plan (a member change): a failure is logged, never thrown, so
+ * the change itself still answers.
  */
 export async function resyncFreeze(scope: FreezeScope): Promise<void> {
   try {
@@ -275,6 +352,23 @@ export async function resyncFreeze(scope: FreezeScope): Promise<void> {
   }
 }
 
+// A scan of a frozen code re-checks its workspace after the response, at
+// most once in a while per workspace, so a row left frozen by a plan change
+// with no event thaws by itself and the next scan counts.
+const scanResyncLimiter = createRateLimiter({
+  limiter: slidingWindow(1, "5 m"),
+});
+
+export async function resyncAfterFrozenScan(scope: FreezeScope): Promise<void> {
+  try {
+    const key = `freeze:scan:${scope.organizationId ?? scope.userId}`;
+    if (!(await scanResyncLimiter.limit(key)).success) return;
+  } catch {
+    // The limiter being down is no reason to skip the check.
+  }
+  await resyncFreeze(scope);
+}
+
 /** One active code of the workspace, as "Choose which codes to keep" lists it. */
 export interface KeepableCode {
   id: string;
@@ -282,74 +376,84 @@ export interface KeepableCode {
   destinationUrl: string;
   shortSlug: string;
   scanCount: number;
-  createdAt: Date;
   frozen: boolean;
   /** Chosen by the owner */
   chosen: boolean;
 }
 
-/** The workspace's active codes, most scans first (the rule's own order). */
+export interface KeepableCodesPage {
+  codes: KeepableCode[];
+  /** Active codes in the workspace */
+  total: number;
+  /** Of them, chosen by the owner */
+  chosen: number;
+}
+
+/**
+ * A page of the workspace's active codes, most scans first, newest on a
+ * tie (the rule's own order), so a large workspace never loads every code.
+ */
 export async function listKeepableCodes(
   scope: FreezeScope,
-): Promise<KeepableCode[]> {
-  const rows = await db
-    .select({
-      id: qrCode.id,
-      title: qrCode.title,
-      destinationUrl: qrCode.destinationUrl,
-      slug: qrCode.slug,
-      scanCount: qrCode.scanCount,
-      createdAt: qrCode.createdAt,
-      frozenAt: qrCode.frozenAt,
-      keptOnFreeAt: qrCode.keptOnFreeAt,
-    })
-    .from(qrCode)
-    .where(activeCodesOf(scope));
-  return rows
-    .map((row) => ({
+  { limit = 50, offset = 0 }: { limit?: number; offset?: number } = {},
+): Promise<KeepableCodesPage> {
+  const [rows, total, chosen] = await Promise.all([
+    db
+      .select({
+        id: qrCode.id,
+        title: qrCode.title,
+        destinationUrl: qrCode.destinationUrl,
+        slug: qrCode.slug,
+        scanCount: qrCode.scanCount,
+        frozenAt: qrCode.frozenAt,
+        keptOnFreeAt: qrCode.keptOnFreeAt,
+      })
+      .from(qrCode)
+      .where(activeCodesOf(scope))
+      .orderBy(desc(qrCode.scanCount), desc(qrCode.createdAt), desc(qrCode.id))
+      .limit(limit)
+      .offset(offset),
+    countWhere(activeCodesOf(scope)),
+    countWhere(
+      and(activeCodesOf(scope), isNotNull(qrCode.keptOnFreeAt)) as SQL,
+    ),
+  ]);
+  return {
+    codes: rows.map((row) => ({
       id: row.id,
       title: row.title,
       destinationUrl: row.destinationUrl,
       shortSlug: row.slug,
       scanCount: row.scanCount,
-      createdAt: row.createdAt,
       frozen: Boolean(row.frozenAt),
       chosen: Boolean(row.keptOnFreeAt),
-    }))
-    .sort((a, b) => {
-      if (b.scanCount !== a.scanCount) return b.scanCount - a.scanCount;
-      const created = b.createdAt.getTime() - a.createdAt.getTime();
-      if (created !== 0) return created;
-      return b.id < a.id ? -1 : b.id > a.id ? 1 : 0;
-    });
+    })),
+    total,
+    chosen,
+  };
 }
 
 /**
- * Saves the owner's choice: `ids` are the codes to keep editable and
- * measured (at most the limit, every one an active code of the workspace);
- * every other code's choice is cleared. Then the rows are brought in line.
- * The caller checks the role (content.write).
+ * Saves the owner's choice a page at a time: `keep` are codes to keep
+ * editable and measured, `drop` codes to stop keeping; codes on other
+ * pages keep their choice. At most the limit may be chosen in all, and
+ * every id must be an active code of the workspace. Then the rows are
+ * brought in line. The caller checks the role (content.write).
  */
 export async function chooseKeptCodes(
   scope: FreezeScope,
-  ids: readonly string[],
+  { keep, drop }: { keep: readonly string[]; drop: readonly string[] },
   now = new Date(),
 ): Promise<FreezeStatus> {
-  const chosen = [...new Set(ids)];
-  const plan = await getPlanForScope(scope);
-  const { limit } = await dynamicCodeLimit(
-    { userId: scope.userId, organizationId: scope.organizationId ?? "" },
-    plan,
-  );
-  if (Number.isFinite(limit) && chosen.length > limit) {
-    throw new ValidationError(`Choose up to ${limit} codes to keep.`);
-  }
-  if (chosen.length > 0) {
+  const keepIds = [...new Set(keep)];
+  const dropIds = [...new Set(drop)].filter((id) => !keepIds.includes(id));
+  const ids = [...keepIds, ...dropIds];
+  if (ids.length > 0) {
     const found = await db
       .select({ id: qrCode.id })
       .from(qrCode)
-      .where(and(activeCodesOf(scope), inArray(qrCode.id, chosen)));
-    if (found.length !== chosen.length) {
+      .where(and(activeCodesOf(scope), inArray(qrCode.id, ids)));
+    if (found.length !== ids.length) {
       throw new HttpError(
         404,
         "NOT_FOUND",
@@ -357,17 +461,44 @@ export async function chooseKeptCodes(
       );
     }
   }
-  await db
-    .update(qrCode)
-    .set({ keptOnFreeAt: null, ...keepUpdatedAt() })
-    .where(and(codesOf(scope), isNotNull(qrCode.keptOnFreeAt)));
-  if (chosen.length > 0) {
-    for (const part of chunks(chosen)) {
+  const plan = await getPlanForScope(scope);
+  const { limit } = await dynamicCodeLimit(
+    { userId: scope.userId, organizationId: scope.organizationId ?? "" },
+    plan,
+  );
+  if (Number.isFinite(limit)) {
+    const chosenElsewhere = await countWhere(
+      and(
+        activeCodesOf(scope),
+        isNotNull(qrCode.keptOnFreeAt),
+        ...(ids.length > 0 ? [notInArray(qrCode.id, ids)] : []),
+      ) as SQL,
+    );
+    if (chosenElsewhere + keepIds.length > limit) {
+      throw new ValidationError(`Choose up to ${limit} codes to keep.`);
+    }
+  }
+  if (dropIds.length > 0) {
+    for (const part of chunks(dropIds)) {
       await db
         .update(qrCode)
-        .set({ keptOnFreeAt: now, ...keepUpdatedAt() })
+        .set({ keptOnFreeAt: null, ...keepUpdatedAt() })
         .where(and(codesOf(scope), inArray(qrCode.id, part)));
     }
   }
-  return syncFreeze(scope, { plan, now });
+  if (keepIds.length > 0) {
+    for (const part of chunks(keepIds)) {
+      await db
+        .update(qrCode)
+        .set({ keptOnFreeAt: now, ...keepUpdatedAt() })
+        .where(
+          and(
+            codesOf(scope),
+            inArray(qrCode.id, part),
+            isNull(qrCode.keptOnFreeAt),
+          ),
+        );
+    }
+  }
+  return syncFreeze(scope, { plan, now, force: true });
 }

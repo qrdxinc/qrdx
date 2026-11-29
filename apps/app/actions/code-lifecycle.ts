@@ -276,7 +276,7 @@ export async function updateCodeLifecycle(
       ]);
       const row = await findRow(scope, id);
       // Frozen over a Free limit (lib/freeze): its options don't change.
-      assertNotFrozen(row);
+      await assertNotFrozen(scope, row);
 
       const values: Partial<typeof qrCode.$inferInsert> = {};
       if (password !== undefined) {
@@ -359,7 +359,7 @@ export async function setCodePaused(
       const row = await findRow(scope, id);
       if (Boolean(row.pausedAt) === paused) return toView(scope, row);
       // Frozen over a Free limit (lib/freeze): archive it instead.
-      assertNotFrozen(row);
+      await assertNotFrozen(scope, row);
 
       await snapshotCodeVersion(id, scope.userId);
       const [updated] = await db

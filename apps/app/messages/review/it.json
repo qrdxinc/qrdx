@@ -2167,10 +2167,6 @@
     "source": "895d605d64ef",
     "status": "machine"
   },
-  "pricing.faq.items.refund.answer": {
-    "source": "17aedeffc3df",
-    "status": "machine"
-  },
   "pricing.faq.items.paymentFails.question": {
     "source": "2fa2244fbaa4",
     "status": "machine"
@@ -6589,10 +6585,6 @@
   },
   "guarantee.scenarios.team.when": {
     "source": "8cede8302ce9",
-    "status": "machine"
-  },
-  "guarantee.scenarios.team.outcome": {
-    "source": "3e267df73499",
     "status": "machine"
   },
   "guarantee.scenarios.ended.when": {

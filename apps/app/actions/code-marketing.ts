@@ -403,7 +403,7 @@ async function saveColumn(
   >,
 ): Promise<CodeMarketingSettings> {
   // Frozen over a Free limit (lib/freeze): routing, UTM and pixels stay.
-  assertNotFrozen(row);
+  await assertNotFrozen(scope, row);
   await snapshotCodeVersion(row.id, scope.userId);
   const [updated] = await db
     .update(qrCode)

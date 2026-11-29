@@ -7,37 +7,40 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState, useTransition } from "react";
 import { saveKeptCodes } from "@/actions/kept-codes";
+import type { KeepableCode } from "@/lib/freeze/server";
 import { displayUrl, formatNumber } from "./format";
 
-export interface KeepableCodeItem {
-  id: string;
-  title: string | null;
-  destinationUrl: string;
-  shortSlug: string;
-  scanCount: number;
-  /** Frozen right now */
-  frozen: boolean;
-  /** Chosen by the owner earlier */
-  chosen: boolean;
+export interface KeepPaging {
+  page: number;
+  pageCount: number;
+  total: number;
+  previousHref: string | null;
+  nextHref: string | null;
 }
 
 /**
- * The list of active codes with their scans, a checkbox each, up to
- * `limit` checked, and Save. Starts from the codes that are kept now (the
- * owner's choices, else the most-scanned), so saving without a change
- * keeps things as they are.
+ * One page of active codes with their scans, a checkbox each, and Save:
+ * the page's checked codes are kept, its unchecked ones dropped; other
+ * pages keep their choice. Starts from what is kept now (the owner's
+ * choices, else the most-scanned), so saving without a change keeps
+ * things as they are. At most `limit` chosen in all.
  */
 export function KeepCodesForm({
   codes,
   limit,
   affected,
+  chosenTotal,
+  paging,
   readOnly,
   upgradeHref,
 }: {
-  codes: KeepableCodeItem[];
+  codes: KeepableCode[];
   limit: number;
   /** The rule applies and the workspace is over the limit */
   affected: boolean;
+  /** Codes chosen by the owner across every page */
+  chosenTotal: number;
+  paging: KeepPaging;
   readOnly: boolean;
   upgradeHref: string;
 }) {
@@ -45,6 +48,7 @@ export function KeepCodesForm({
   const locale = useLocale();
   const router = useRouter();
   const headingId = useId();
+  const chosenHere = codes.filter((code) => code.chosen).length;
   const [selected, setSelected] = useState<Set<string>>(
     () =>
       new Set(
@@ -57,14 +61,16 @@ export function KeepCodesForm({
   const [notice, setNotice] = useState<
     { kind: "saved" } | { kind: "error"; message: string } | null
   >(null);
-  const full = selected.size >= limit;
+  // Chosen in all once this page is saved as it stands.
+  const chosen = chosenTotal - chosenHere + selected.size;
+  const full = chosen >= limit;
 
   const toggle = (id: string, checked: boolean) => {
     setNotice(null);
     setSelected((current) => {
       const next = new Set(current);
       if (checked) {
-        if (next.size >= limit) return current;
+        if (chosen >= limit) return current;
         next.add(id);
       } else {
         next.delete(id);
@@ -75,7 +81,15 @@ export function KeepCodesForm({
 
   const save = () => {
     startTransition(async () => {
-      const result = await saveKeptCodes({ ids: [...selected] }, locale);
+      const result = await saveKeptCodes(
+        {
+          keep: [...selected],
+          drop: codes
+            .filter((code) => !selected.has(code.id))
+            .map((code) => code.id),
+        },
+        locale,
+      );
       if (result.success) {
         setNotice({ kind: "saved" });
         router.refresh();
@@ -96,7 +110,7 @@ export function KeepCodesForm({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-medium" id={headingId}>
-          {t("chosenOfLimit", { chosen: selected.size, limit })}
+          {t("chosenOfLimit", { chosen, limit })}
         </p>
         {readOnly && (
           <p className="text-muted-foreground text-sm">{t("viewOnly")}</p>
@@ -142,6 +156,33 @@ export function KeepCodesForm({
           );
         })}
       </ul>
+
+      {paging.pageCount > 1 && (
+        <nav
+          aria-label={t("pages")}
+          className="text-muted-foreground flex items-center justify-between gap-2 text-sm"
+        >
+          <span>
+            {t("pageOf", {
+              page: paging.page,
+              pageCount: paging.pageCount,
+              total: formatNumber(paging.total),
+            })}
+          </span>
+          <span className="flex gap-2">
+            {paging.previousHref && (
+              <Link className="underline" href={paging.previousHref}>
+                {t("previous")}
+              </Link>
+            )}
+            {paging.nextHref && (
+              <Link className="underline" href={paging.nextHref}>
+                {t("next")}
+              </Link>
+            )}
+          </span>
+        </nav>
+      )}
 
       {notice?.kind === "error" && (
         <p className="text-destructive text-sm" role="alert">

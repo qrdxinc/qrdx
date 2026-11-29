@@ -13,15 +13,17 @@ import { UnauthorizedError, ValidationError } from "@/types/errors";
 
 // "Choose which codes to keep" (lib/freeze): the owner's pick of the
 // active codes that stay editable and measured while the workspace is on
-// Free over its limit. Roles that may change codes (content.write) may
-// change it; the server checks.
+// Free over its limit, saved a page at a time (`keep` and `drop` are the
+// page's codes; the rest keep their choice). Roles that may change codes
+// (content.write) may change it; the server checks.
 
 export type KeptCodesResult =
   | { success: true; data: FreezeStatus }
   | { success: false; error: { code: string; message: string } };
 
 const schema = z.object({
-  ids: z.array(codeIdSchema).max(10_000),
+  keep: z.array(codeIdSchema).max(500),
+  drop: z.array(codeIdSchema).max(500),
 });
 
 export async function saveKeptCodes(
@@ -40,7 +42,7 @@ export async function saveKeptCodes(
         error: { code: "VALIDATION_ERROR", message: "Invalid input" },
       };
     }
-    const data = await chooseKeptCodes(scope, parsed.data.ids);
+    const data = await chooseKeptCodes(scope, parsed.data);
     revalidatePath("/dashboard", "layout");
     return { success: true, data };
   } catch (error) {

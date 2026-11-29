@@ -807,8 +807,7 @@
           "question": "Apa yang terjadi jika saya berhenti berlangganan?"
         },
         "refund": {
-          "question": "Bisakah uang saya dikembalikan?",
-          "answer": "Bisa. Pembayaran pertama Anda untuk Pro atau Business, bulanan maupun tahunan, disertai garansi uang kembali {days, number} hari: kirim email ke support@qrdx.dev dari alamat email akun Anda dalam {days, number} hari setelah pembayaran, dan kami akan mengembalikan dana sepenuhnya tanpa banyak pertanyaan. Garansi ini berlaku satu kali per pelanggan. Setelah itu, kode Anda tetap berfungsi di paket Gratis."
+          "question": "Bisakah uang saya dikembalikan?"
         },
         "paymentFails": {
           "question": "Apa yang terjadi jika pembayaran gagal?",
@@ -2188,8 +2187,7 @@
         "when": "Anda melewati batas"
       },
       "team": {
-        "when": "Paket pemilik tim berubah",
-        "outcome": "Kode tim tetap berfungsi dan anggota saat ini tetap ada. Batas tim mengikuti paket terbaik di antara para pemiliknya."
+        "when": "Paket pemilik tim berubah"
       },
       "ended": {
         "when": "Kode yang Anda jadwalkan, jeda, atau batasi telah berakhir",

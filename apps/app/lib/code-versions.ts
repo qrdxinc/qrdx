@@ -254,7 +254,7 @@ export async function restoreCodeVersion(
   // An older version is what the code opened before QRdx switched it off.
   await assertNotModerated(current);
   // Frozen over a Free limit (lib/freeze): a restore is an edit too.
-  assertNotFrozen(current);
+  await assertNotFrozen(scope, current);
   const [version] = await db
     .select()
     .from(qrCodeVersion)

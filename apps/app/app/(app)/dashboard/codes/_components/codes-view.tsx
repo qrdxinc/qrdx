@@ -78,9 +78,12 @@ const STATUS_NOTES = {
  */
 export async function CodesView({
   basePath,
+  upgradeHref,
   searchParams,
 }: {
   basePath: string;
+  /** Plan & usage of the same workspace */
+  upgradeHref: string;
   searchParams: Promise<SearchParams>;
 }) {
   const t = await getAppTranslations("app.dashboard.codes.codesView");
@@ -164,7 +167,11 @@ export async function CodesView({
             usage={usage}
           />
           <UsageMeter usage={usage} />
-          <FrozenNotice chooseHref={`${basePath}/keep`} freeze={freeze} />
+          <FrozenNotice
+            chooseHref={`${basePath}/keep`}
+            freeze={freeze}
+            upgradeHref={upgradeHref}
+          />
 
           {brandNew ? (
             <Empty className="border">

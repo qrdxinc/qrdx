@@ -8,11 +8,11 @@ import { GUARANTEE_PROMISES } from "@/components/sections/pricing/guarantee-bloc
 import { ToolHero } from "@/components/sections/tools/tool-hero";
 import { siteConfig } from "@/config/site";
 import { isFeatureAvailable } from "@/lib/feature-availability";
-import { FREE_DYNAMIC_CODES } from "@/lib/free-plan-limits";
 import { FREEZE_EFFECTIVE_AT } from "@/lib/freeze/rule";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { MONEY_BACK_DAYS } from "@/lib/pricing";
+import { PRODUCT_FACTS } from "@/lib/product-facts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requireLocale();
@@ -106,7 +106,9 @@ export default async function GuaranteePage() {
                   {promises(`${promise.key}.title`)}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  {promises(`${promise.key}.body`)}
+                  {promises(`${promise.key}.body`, {
+                    freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+                  })}
                 </p>
               </div>
             </li>
@@ -136,10 +138,9 @@ export default async function GuaranteePage() {
               <dd className="text-sm leading-relaxed text-muted-foreground">
                 {key === "downgrade"
                   ? t("scenarios.downgrade.outcome", { domains })
-                  : key === "cancel" || key === "limit"
+                  : key === "cancel" || key === "limit" || key === "team"
                     ? t(`scenarios.${key}.outcome`, {
                         from: FREEZE_EFFECTIVE_AT,
-                        limit: FREE_DYNAMIC_CODES,
                       })
                     : key === "failed"
                       ? t("scenarios.failed.outcome", {

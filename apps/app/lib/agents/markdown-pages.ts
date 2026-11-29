@@ -39,7 +39,7 @@ import {
   type Plan,
   PRICING,
 } from "@/lib/pricing";
-import { fillFacts } from "@/lib/product-facts";
+import { fillFacts, PRODUCT_FACTS } from "@/lib/product-facts";
 import { mcpServerCardUrl } from "./hosts";
 
 const PLANS: Plan[] = ["free", ...PAID_PLANS];
@@ -126,7 +126,7 @@ export function pricingMarkdown({
     "## Compare plans",
     `${header}\n${table}`,
     `## ${GUARANTEE_NAME}`,
-    `${GUARANTEE_PROMISES.map((promise) => `- **${promise.title}.** ${promise.body}`).join("\n")}\n\nMore: ${abs("/guarantee")}`,
+    `${GUARANTEE_PROMISES.map((promise) => `- **${promise.title}.** ${promise.body.replace("{freezeFromDate}", PRODUCT_FACTS.freezeFromDate)}`).join("\n")}\n\nMore: ${abs("/guarantee")}`,
     "## FAQ",
     faqSection(faqs),
     "## More",

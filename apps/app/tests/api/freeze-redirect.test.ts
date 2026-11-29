@@ -158,3 +158,39 @@ describe("a frozen code at its short link", () => {
     expect(scansRecorded()).toBe(0);
   });
 });
+
+const planState = vi.hoisted(() => ({ plan: "free" as "free" | "pro" }));
+vi.mock("@/lib/plans", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/plans")>()),
+  getPlanForScope: async () => planState.plan,
+}));
+
+beforeEach(() => {
+  planState.plan = "free";
+});
+
+describe("when the column doesn't exist yet (the SQL not applied)", () => {
+  it("still redirects, and records the scan as before", async () => {
+    seedCode({ frozenAt: new Date("2026-12-18T00:00:00Z") });
+    fakeDb.missingColumn("qrCode", "frozenAt");
+    const response = await visit("Menu123");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe("https://cafe.example/menu");
+    expect(scansRecorded()).toBe(1);
+  });
+});
+
+describe("a frozen row left stale by a plan change", () => {
+  it("drops this scan, heals after the response, and records the next", async () => {
+    seedCode({ frozenAt: new Date("2026-12-18T00:00:00Z") });
+    planState.plan = "pro";
+    expect((await visit("Menu123")).status).toBe(302);
+    expect(scansRecorded()).toBe(0);
+    expect(
+      (fakeDb.find("qrCode", { id: "code_1" }) as { frozenAt: Date | null })
+        .frozenAt,
+    ).toBeNull();
+    expect((await visit("Menu123")).status).toBe(302);
+    expect(scansRecorded()).toBe(1);
+  });
+});

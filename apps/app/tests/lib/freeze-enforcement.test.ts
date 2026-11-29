@@ -69,9 +69,13 @@ vi.mock("@/lib/code-actions/messages-server", () => ({
 
 const { fakeDb } = await import("../support/fake-db");
 const { FREEZE_EFFECTIVE_AT } = await import("@/lib/freeze/rule");
-const { chooseKeptCodes, movedToFreeAt, syncFreeze } = await import(
-  "@/lib/freeze/server"
-);
+const {
+  assertPageNotFrozen,
+  chooseKeptCodes,
+  listKeepableCodes,
+  movedToFreeAt,
+  syncFreeze,
+} = await import("@/lib/freeze/server");
 const { deleteCode, getCode, setCodeArchived, updateCode } = await import(
   "@/app/(app)/dashboard/codes/_lib/qr-codes"
 );
@@ -335,6 +339,53 @@ describe("the grace of a failed payment", () => {
   });
 });
 
+describe("a Pro preview (lib/pro-preview.ts)", () => {
+  function seedPreview(endsAt: Date) {
+    fakeDb.seed("proPreview", [
+      {
+        userId: USER,
+        startedAt: new Date(endsAt.getTime() - 14 * DAY),
+        endsAt,
+        source: "test",
+      },
+    ]);
+  }
+
+  it("that ended on or after the date counts as the move to Free", async () => {
+    seedWorkspace(null);
+    const endsAt = new Date(FREEZE_EFFECTIVE_AT.getTime() + 2 * DAY);
+    seedPreview(endsAt);
+    expect((await movedToFreeAt(scope, NOW))?.toISOString()).toBe(
+      endsAt.toISOString(),
+    );
+    seedCodes(LIMIT + 1);
+    expect((await syncFreeze(scope)).frozen).toBe(1);
+  });
+
+  it("that ended before the date freezes nothing", async () => {
+    seedWorkspace(null);
+    const endsAt = new Date(FREEZE_EFFECTIVE_AT.getTime() - DAY);
+    seedPreview(endsAt);
+    expect((await movedToFreeAt(scope, NOW))?.toISOString()).toBe(
+      endsAt.toISOString(),
+    );
+    seedCodes(LIMIT + 1);
+    expect((await syncFreeze(scope)).frozen).toBe(0);
+  });
+
+  it("that still runs isn't a move to Free", async () => {
+    seedWorkspace(null);
+    seedPreview(new Date(NOW.getTime() + 3 * DAY));
+    expect(await movedToFreeAt(scope, NOW)).toBeNull();
+  });
+
+  it("is simply absent while its table doesn't exist yet", async () => {
+    seedWorkspace(null);
+    fakeDb.missing("proPreview");
+    expect(await movedToFreeAt(scope, NOW)).toBeNull();
+  });
+});
+
 describe("a frozen code", () => {
   beforeEach(async () => {
     seedWorkspace(AFTER);
@@ -412,7 +463,7 @@ describe("chooseKeptCodes", () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2);
     await syncFreeze(scope);
-    const status = await chooseKeptCodes(scope, ["code_0"]);
+    const status = await chooseKeptCodes(scope, { keep: ["code_0"], drop: [] });
     expect(status.frozen).toBe(2);
     expect(frozenIds()).toEqual(["code_1", "code_2"]);
     expect(
@@ -425,10 +476,10 @@ describe("chooseKeptCodes", () => {
   it("replaces an earlier choice", async () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2);
-    await chooseKeptCodes(scope, ["code_0"]);
-    await chooseKeptCodes(scope, ["code_1"]);
+    await chooseKeptCodes(scope, { keep: ["code_0"], drop: [] });
+    await chooseKeptCodes(scope, { keep: ["code_1"], drop: ["code_0"] });
     expect(frozenIds()).toEqual(["code_0", "code_2"]);
-    await chooseKeptCodes(scope, []);
+    await chooseKeptCodes(scope, { keep: [], drop: ["code_1"] });
     expect(frozenIds()).toEqual(["code_0", "code_1"]);
   });
 
@@ -436,13 +487,135 @@ describe("chooseKeptCodes", () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2);
     await expect(
-      chooseKeptCodes(
-        scope,
-        Array.from({ length: LIMIT + 1 }, (_, i) => `code_${i}`),
-      ),
+      chooseKeptCodes(scope, {
+        keep: Array.from({ length: LIMIT + 1 }, (_, i) => `code_${i}`),
+        drop: [],
+      }),
     ).rejects.toThrow(`Choose up to ${LIMIT} codes to keep.`);
-    await expect(chooseKeptCodes(scope, ["code_nope"])).rejects.toMatchObject({
+    await expect(
+      chooseKeptCodes(scope, { keep: ["code_nope"], drop: [] }),
+    ).rejects.toMatchObject({
       status: 404,
     });
+  });
+});
+
+// The REST API's scope comes from the API key; here it's the owner's.
+vi.mock("@/app/api/v1/codes/_lib/api", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/app/api/v1/codes/_lib/api")>()),
+  resolveApiScope: async () => scope,
+}));
+vi.mock("@/lib/analytics/usage", () => ({
+  withApiUsage: (_name: string, handler: unknown) => handler,
+}));
+vi.mock("@/lib/api-quota", () => ({
+  withApiQuotaHeaders: (handler: unknown) => handler,
+}));
+
+describe("a frozen row left stale by a plan change", () => {
+  it("heals itself before refusing an edit once the workspace pays again", async () => {
+    seedWorkspace(AFTER);
+    seedCodes(LIMIT + 2);
+    await syncFreeze(scope);
+    expect(frozenIds()).toEqual(["code_0", "code_1"]);
+    state.plan = "pro";
+    const code = await updateCode(scope, "code_0", { title: "Thawed" });
+    expect(code.title).toBe("Thawed");
+    expect(frozenIds()).toEqual([]);
+  });
+
+  it("heals itself before refusing a page's publish, and refuses it otherwise", async () => {
+    seedWorkspace(AFTER);
+    seedCodes(LIMIT + 2, { kind: "page" });
+    for (const row of fakeDb.rows("qrCode") as {
+      id: string;
+      pageId: string | null;
+    }[]) {
+      row.pageId = `page_${row.id}`;
+    }
+    await syncFreeze(scope);
+    await expect(
+      assertPageNotFrozen(scope, "page_code_0"),
+    ).rejects.toMatchObject({ status: 402, code: "CODE_FROZEN" });
+    await expect(
+      assertPageNotFrozen(scope, "page_code_5"),
+    ).resolves.toBeUndefined();
+    state.plan = "pro";
+    await expect(
+      assertPageNotFrozen(scope, "page_code_0"),
+    ).resolves.toBeUndefined();
+    expect(frozenIds()).toEqual([]);
+  });
+});
+
+describe("the keep list", () => {
+  it("is paged, most scans first, with the totals", async () => {
+    seedWorkspace(AFTER);
+    seedCodes(LIMIT + 2);
+    await syncFreeze(scope);
+    const first = await listKeepableCodes(scope, { limit: 5, offset: 0 });
+    expect(first.codes.map((code) => code.id)).toEqual([
+      "code_11",
+      "code_10",
+      "code_9",
+      "code_8",
+      "code_7",
+    ]);
+    expect(first.total).toBe(LIMIT + 2);
+    expect(first.chosen).toBe(0);
+    const last = await listKeepableCodes(scope, { limit: 5, offset: 10 });
+    expect(last.codes.map((code) => code.id)).toEqual(["code_1", "code_0"]);
+    expect(last.codes.every((code) => code.frozen)).toBe(true);
+  });
+
+  it("saves a page at a time, keeping the other pages' choices, up to the limit", async () => {
+    seedWorkspace(AFTER);
+    seedCodes(LIMIT + 2);
+    await chooseKeptCodes(scope, { keep: ["code_0"], drop: [] });
+    await chooseKeptCodes(scope, { keep: ["code_1"], drop: ["code_5"] });
+    expect(
+      rows()
+        .filter((row) => row.keptOnFreeAt)
+        .map((row) => row.id)
+        .sort(),
+    ).toEqual(["code_0", "code_1"]);
+    expect(frozenIds()).toEqual(["code_2", "code_3"]);
+    await expect(
+      chooseKeptCodes(scope, {
+        keep: Array.from({ length: LIMIT - 1 }, (_, i) => `code_${i + 2}`),
+        drop: [],
+      }),
+    ).rejects.toThrow(`Choose up to ${LIMIT} codes to keep.`);
+  });
+});
+
+describe("REST PATCH /v1/codes/{id} on a frozen code", () => {
+  async function patch(id: string, body: Record<string, unknown>) {
+    const { PATCH } = await import("@/app/api/v1/codes/[id]/route");
+    const { NextRequest } = await import("next/server");
+    const response = await PATCH(
+      new NextRequest(`http://localhost:3000/api/v1/codes/${id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+      { params: Promise.resolve({ id }) },
+    );
+    return {
+      status: response.status,
+      body: (await response.json()) as Record<string, unknown>,
+    };
+  }
+
+  it("answers 402 CODE_FROZEN for a change, and still archives", async () => {
+    seedWorkspace(AFTER);
+    seedCodes(LIMIT + 2);
+    await syncFreeze(scope);
+    const refused = await patch("code_0", { title: "Renamed" });
+    expect(refused.status).toBe(402);
+    expect(refused.body.code).toBe("CODE_FROZEN");
+    const archived = await patch("code_0", { archived: true });
+    expect(archived.status).toBe(200);
+    expect((archived.body.data as { status: string }).status).toBe("archived");
   });
 });

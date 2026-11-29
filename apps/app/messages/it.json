@@ -807,8 +807,7 @@
           "question": "Cosa succede se disdico?"
         },
         "refund": {
-          "question": "Posso essere rimborsato?",
-          "answer": "Sì. Il tuo primo pagamento per Pro o Business, mensile o annuale, include una garanzia di rimborso di {days, number} giorni: scrivi a support@qrdx.dev dall’indirizzo email del tuo account entro {days, number} giorni dal pagamento e ti rimborsiamo l’intero importo, senza fare domande. Vale una volta per cliente. Dopo il rimborso i tuoi codici continuano a funzionare con il piano Gratuito."
+          "question": "Posso essere rimborsato?"
         },
         "paymentFails": {
           "question": "Cosa succede se un pagamento non va a buon fine?",
@@ -2188,8 +2187,7 @@
         "when": "Superi un limite"
       },
       "team": {
-        "when": "Cambia il piano del proprietario del team",
-        "outcome": "I codici del team continuano a funzionare e i membri attuali restano. I limiti del team seguono il miglior piano tra quelli dei suoi proprietari."
+        "when": "Cambia il piano del proprietario del team"
       },
       "ended": {
         "when": "Un codice che hai programmato, messo in pausa o limitato termina",

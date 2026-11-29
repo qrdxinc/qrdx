@@ -807,8 +807,7 @@
           "question": "O que acontece se eu cancelar?"
         },
         "refund": {
-          "question": "Posso pedir meu dinheiro de volta?",
-          "answer": "Sim. Seu primeiro pagamento do Pro ou do Business, mensal ou anual, vem com garantia de reembolso de {days, number} dias: envie um e-mail para support@qrdx.dev usando o e-mail da sua conta em até {days, number} dias após pagar e devolvemos o valor total, sem perguntas. Vale uma vez por cliente. Depois disso, seus códigos continuam funcionando no plano Grátis."
+          "question": "Posso pedir meu dinheiro de volta?"
         },
         "paymentFails": {
           "question": "O que acontece se um pagamento falhar?",
@@ -2188,8 +2187,7 @@
         "when": "Você passa de um limite"
       },
       "team": {
-        "when": "O plano do dono de uma equipe muda",
-        "outcome": "Os códigos da equipe continuam funcionando e os membros atuais permanecem. Os limites da equipe seguem o melhor plano entre os donos."
+        "when": "O plano do dono de uma equipe muda"
       },
       "ended": {
         "when": "Um código que você agendou, pausou ou limitou chega ao fim",

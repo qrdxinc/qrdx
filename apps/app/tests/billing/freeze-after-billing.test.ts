@@ -334,3 +334,37 @@ describe("paying again", () => {
     expect(frozenIds()).toEqual(["code_0", "code_1"]);
   });
 });
+
+const thaw = vi.hoisted(() => ({ fail: false }));
+vi.mock("@/lib/freeze/server", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/freeze/server")>();
+  return {
+    ...real,
+    syncFreeze: async (
+      scope: Parameters<typeof real.syncFreeze>[0],
+      options?: Parameters<typeof real.syncFreeze>[1],
+    ) => {
+      if (thaw.fail && options?.plan && options.plan !== "free") {
+        throw new Error("thaw failed");
+      }
+      return real.syncFreeze(scope, options);
+    },
+  };
+});
+
+describe("a thaw that fails", () => {
+  it("fails the webhook, so Polar retries it", async () => {
+    seedWorkspace(LIMIT + 1);
+    vi.setSystemTime(START);
+    thaw.fail = true;
+    try {
+      // deliver() expects a 200; a thaw failure answers 5xx.
+      await expect(
+        deliver("subscription.created", "active", START),
+      ).rejects.toThrow();
+    } finally {
+      thaw.fail = false;
+    }
+    await deliver("subscription.created", "active", START);
+  });
+});

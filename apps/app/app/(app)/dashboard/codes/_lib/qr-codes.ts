@@ -1328,7 +1328,8 @@ async function slugChange(
 }
 
 /**
- * Destination, title and design stay editable on any plan ("codes never die").
+ * Destination, title and design stay editable on any plan, except on a code
+ * frozen over a Free limit (lib/freeze).
  * Moving a code to a custom domain needs Pro; back to the default link never does.
  * Choosing a new back-half needs Pro and changes the link.
  */
@@ -1340,7 +1341,7 @@ export async function updateCode(
   assertCan(scope, "content.write");
   const current = await findCodeRow(scope, id);
   // Frozen over a Free limit (lib/freeze): nothing about it changes.
-  assertNotFrozen(current);
+  await assertNotFrozen(scope, current);
 
   const values: Partial<typeof qrCode.$inferInsert> = {};
   let hold: HoldRequest | null = null;

@@ -196,6 +196,7 @@ export default async function UsagePage({
       <FrozenNotice
         chooseHref={workspaceHref(workspace, "/codes/keep")}
         freeze={freeze}
+        upgradeHref={workspaceHref(workspace, "/settings/usage")}
       />
 
       <Card>

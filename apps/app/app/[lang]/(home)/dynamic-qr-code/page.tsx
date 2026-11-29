@@ -389,7 +389,9 @@ export default async function DynamicQrCodePage() {
               {t("guaranteeTitle")}
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-              {t("guaranteeBody")}
+              {t("guaranteeBody", {
+                freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+              })}
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
               {t("openSourceBody")}
