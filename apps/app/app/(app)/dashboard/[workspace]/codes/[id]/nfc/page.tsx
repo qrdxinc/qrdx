@@ -1,11 +1,4 @@
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { ArrowLeft } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -21,6 +14,7 @@ import {
   getCode,
   requireDashboardScope,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { PageSection } from "@/components/app-shell/page-section";
 import { CopyButton } from "@/components/copy-button";
 import { HttpError } from "@/lib/error-response";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
@@ -72,14 +66,14 @@ export default async function CodeNfcPage({
         title={businessCard ? t("putThisCardOnNfc") : t("useWithNfc")}
       />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 space-y-4">
-          <Card className="gap-3 py-5">
-            <CardHeader className="px-5">
-              <CardTitle className="text-base">{t("nfcLink")}</CardTitle>
-              <CardDescription>{t("theCodesShortLinkWith")}</CardDescription>
-            </CardHeader>
-            <CardContent className="px-5">
+      <div className="grid gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-8">
+          <PageSection
+            description={t("theCodesShortLinkWith")}
+            id="nfc-link"
+            title={t("nfcLink")}
+          >
+            <div>
               <div className="flex items-center gap-1">
                 <code className="bg-muted min-w-0 rounded-md px-2 py-1 text-sm break-all">
                   {link}
@@ -90,17 +84,12 @@ export default async function CodeNfcPage({
                   textToCopy={link}
                 />
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </PageSection>
 
-          <Card className="gap-4 py-5">
-            <CardHeader className="px-5">
-              <CardTitle className="text-base">{t("writeToATag")}</CardTitle>
-            </CardHeader>
-            <CardContent className="px-5">
-              <NfcWritePanel nfcUrl={link} pageUrl={pageUrl} />
-            </CardContent>
-          </Card>
+          <PageSection id="write-to-a-tag" title={t("writeToATag")}>
+            <NfcWritePanel nfcUrl={link} pageUrl={pageUrl} />
+          </PageSection>
         </div>
 
         <NfcGuide

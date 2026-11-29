@@ -1,10 +1,4 @@
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { ArrowRight } from "iconsax-reactjs";
 import Link from "next/link";
 import { getCodeLifecycle } from "@/actions/code-lifecycle";
@@ -26,6 +20,7 @@ import {
 } from "@/app/(app)/dashboard/codes/_lib/code-options";
 import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { PageSection } from "@/components/app-shell/page-section";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { getScanSparklines } from "@/lib/scans";
@@ -33,6 +28,7 @@ import { requestWorkspaceSlug } from "@/lib/scope";
 import { LandingPagePanel } from "./landing-page-panel";
 import type { MarketingSettingsPromise } from "./routing-panel";
 
+/** One figure of the scans strip: the label above the number, a hairline between neighbours. */
 function Stat({
   label,
   value,
@@ -43,7 +39,7 @@ function Stat({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="min-w-0 space-y-1">
+    <div className="min-w-0 space-y-1 px-3 py-2 first:pl-0 last:pr-0">
       <p className="text-muted-foreground text-xs">{label}</p>
       <div className="flex items-center gap-2">
         <p className="text-base font-semibold tabular-nums sm:text-lg">
@@ -55,7 +51,7 @@ function Stat({
   );
 }
 
-/** The Overview tab: the code, its scans at a glance and its options. */
+/** The Overview tab: the code, its scans at a glance and its options, as sections with no boxes. */
 export async function OverviewTab({
   code,
   plans,
@@ -93,40 +89,37 @@ export async function OverviewTab({
   return (
     <CodeOverview code={code}>
       <LandingPagePanel codeId={code.id} />
-      <Card className="gap-3 py-4">
-        <CardHeader className="flex flex-row items-center justify-between gap-2 px-4">
-          <CardTitle className="text-base">{t("scans")}</CardTitle>
+      <PageSection
+        action={
           <Button asChild className="-my-1" size="sm" variant="ghost">
             <Link href={codeTabHref(slug, code.id, "analytics")}>
               {t("viewAnalytics")}
               <ArrowRight />
             </Link>
           </Button>
-        </CardHeader>
-        <CardContent className="grid grid-cols-3 gap-3 px-4">
+        }
+        title={t("scans")}
+      >
+        {/* One ruled strip of figures. */}
+        <div className="grid grid-cols-3 divide-x">
           <Stat label={t("total")} value={formatNumber(code.scanCount)} />
           <Stat label={t("last7Days")} value={formatNumber(weekTotal)}>
             {weekTotal > 0 && <Sparkline values={week} />}
           </Stat>
           <Stat label={t("lastScan")} value={formatDate(code.lastScannedAt)} />
-        </CardContent>
-      </Card>
+        </div>
+      </PageSection>
       {/* NFC (feat/nfc) */}
       <NfcCard code={code} />
-      <Card className="gap-3 py-4">
-        <CardHeader className="px-4">
-          <CardTitle className="text-base">{t("options")}</CardTitle>
-        </CardHeader>
-        <CardContent className="px-4">
-          <CodeOptionGrid
-            className="xl:grid-cols-3"
-            hrefs={hrefs}
-            kind={kind}
-            plans={plans}
-            status={status}
-          />
-        </CardContent>
-      </Card>
+      <PageSection title={t("options")}>
+        <CodeOptionGrid
+          className="xl:grid-cols-3"
+          hrefs={hrefs}
+          kind={kind}
+          plans={plans}
+          status={status}
+        />
+      </PageSection>
     </CodeOverview>
   );
 }

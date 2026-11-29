@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
 import { Input } from "@repo/design-system/components/ui/input";
 import { cn } from "@repo/design-system/lib/utils";
 import { getCapabilityLabel } from "@repo/integration-kit";
@@ -176,7 +175,7 @@ export function IntegrationsClient({
           <h2 className="text-sm font-medium text-muted-foreground">
             {t("connectedLength", { length: connected.length })}
           </h2>
-          <Card className="gap-0 overflow-hidden p-0 shadow-xs dark:shadow-none">
+          <div className="overflow-hidden rounded-xl border">
             {connected.map((integration) => (
               <Link
                 key={integration.slug}
@@ -210,7 +209,7 @@ export function IntegrationsClient({
                 />
               </Link>
             ))}
-          </Card>
+          </div>
         </section>
       )}
 
@@ -250,7 +249,7 @@ export function IntegrationsClient({
               <ArrowRight aria-hidden className="size-3.5" />
             </Link>
           </div>
-          <Card className="gap-0 overflow-hidden p-0 shadow-xs dark:shadow-none">
+          <div className="overflow-hidden rounded-xl border">
             {shortcuts.map((shortcut) => (
               <Link
                 key={shortcut.title}
@@ -286,19 +285,19 @@ export function IntegrationsClient({
                 />
               </Link>
             ))}
-          </Card>
+          </div>
         </section>
       )}
 
       {nothing && (
-        <Card className="items-center gap-3 px-6 py-10 text-center shadow-xs dark:shadow-none">
+        <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
           <p className="text-sm text-muted-foreground">
             {t("noIntegrationsMatchSearch", { search: search.trim() })}
           </p>
           <Button variant="outline" size="sm" onClick={() => setSearch("")}>
             {t("clearSearch")}
           </Button>
-        </Card>
+        </div>
       )}
     </div>
   );

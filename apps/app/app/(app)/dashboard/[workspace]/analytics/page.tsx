@@ -1,13 +1,6 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
-import {
   Empty,
   EmptyContent,
   EmptyDescription,
@@ -55,7 +48,12 @@ import {
   LanguagesCard,
   TimeCard,
 } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-extra";
+import {
+  METRIC_STRIP,
+  Metric,
+} from "@/app/(app)/dashboard/codes/[id]/_components/analytics-tab";
 import { upgradeAction } from "@/app/(app)/settings/usage/_lib/meters";
+import { PageSection } from "@/components/app-shell/page-section";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { conversionsAllowed } from "@/ee/conversions/access";
@@ -129,32 +127,6 @@ function parseCompare(value: string | undefined): string[] {
     .map((id) => id.trim())
     .filter((id) => /^[A-Za-z0-9_-]{1,64}$/.test(id));
   return [...new Set(ids)].slice(0, MAX_COMPARE);
-}
-
-function Metric({
-  label,
-  value,
-  hint,
-}: {
-  label: string;
-  value: string;
-  hint?: string;
-}) {
-  return (
-    <Card className="gap-1 py-4">
-      <CardHeader className="px-4">
-        <CardDescription>{label}</CardDescription>
-        <CardTitle className="text-2xl font-bold tracking-tight tabular-nums">
-          {value}
-        </CardTitle>
-      </CardHeader>
-      {hint && (
-        <CardContent className="text-muted-foreground px-4 text-xs">
-          {hint}
-        </CardContent>
-      )}
-    </Card>
-  );
 }
 
 function hrefWith(
@@ -260,7 +232,7 @@ export default async function AnalyticsPage({
     return (
       <div className="space-y-6">
         {header}
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <HairlineFigure className="mx-auto mb-2 h-28 w-40" figure="Chart" />
             <EmptyTitle>{t("noDynamicCodesYet")}</EmptyTitle>
@@ -331,7 +303,7 @@ export default async function AnalyticsPage({
           )}
       </nav>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className={METRIC_STRIP}>
         <Metric
           label={t("dynamicCodes")}
           value={formatNumber(overview.codes)}
@@ -367,26 +339,20 @@ export default async function AnalyticsPage({
         sources={overview.sources}
       />
 
-      <Card className="gap-4 py-4">
-        <CardHeader className="px-4">
-          <CardTitle>{t("scansOverTime")}</CardTitle>
-          <CardDescription>
-            {allTime
-              ? t("allCodesPerIntervalSince", { interval, date: since })
-              : t("allCodesPerDayLast", { value: lastRange })}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="px-2 sm:px-4">
-          <ScansChart data={overview.series} interval={overview.interval} />
-        </CardContent>
-      </Card>
+      <PageSection
+        description={
+          allTime
+            ? t("allCodesPerIntervalSince", { interval, date: since })
+            : t("allCodesPerDayLast", { value: lastRange })
+        }
+        title={t("scansOverTime")}
+      >
+        <ScansChart data={overview.series} interval={overview.interval} />
+      </PageSection>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card className="gap-3 py-4">
-          <CardHeader className="px-4">
-            <CardTitle className="text-sm">{t("topCodes")}</CardTitle>
-          </CardHeader>
-          <CardContent className="px-4">
+      <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+        <PageSection size="sm" title={t("topCodes")}>
+          <div>
             {overview.topCodes.length === 0 ? (
               <p className="text-muted-foreground py-4 text-center text-sm">
                 {t("noScansInThisPeriod")}
@@ -411,8 +377,8 @@ export default async function AnalyticsPage({
                 ))}
               </ol>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </PageSection>
         <BreakdownCard
           items={toItems(overview.countries, countryMark, countryName)}
           title={t("topCountries")}
@@ -445,16 +411,15 @@ export default async function AnalyticsPage({
         />
       )}
 
-      <Card className="gap-4 py-4">
-        <CardHeader className="px-4">
-          <CardTitle>{t("compareCodes")}</CardTitle>
-          <CardDescription>
-            {interval === "day"
-              ? t("dailyScansOfUpTo", { MAX_COMPARE })
-              : t("scansPerIntervalOfUpTo", { interval, MAX_COMPARE })}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4 px-2 sm:px-4">
+      <PageSection
+        description={
+          interval === "day"
+            ? t("dailyScansOfUpTo", { MAX_COMPARE })
+            : t("scansPerIntervalOfUpTo", { interval, MAX_COMPARE })
+        }
+        title={t("compareCodes")}
+      >
+        <div className="space-y-4">
           <ComparePicker
             defaults={{
               options: options.options.map(toCompareOption),
@@ -478,18 +443,22 @@ export default async function AnalyticsPage({
                   counts: sparklines.get(id) ?? [],
                 }))}
               />
-              <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {/* The compared codes as rows divided by hairlines, not tiles. */}
+              <ul className="divide-y">
                 {compareIds.map((id) => {
                   const totals = compareTotals.get(id);
                   return (
-                    <li className="rounded-md border p-3 text-sm" key={id}>
+                    <li
+                      className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2 text-sm"
+                      key={id}
+                    >
                       <Link
-                        className="block truncate font-medium hover:underline"
+                        className="min-w-0 truncate font-medium hover:underline"
                         href={href(`/codes/${encodeURIComponent(id)}`)}
                       >
                         {optionLabels.get(id) ?? id}
                       </Link>
-                      <p className="text-muted-foreground tabular-nums">
+                      <p className="text-muted-foreground shrink-0 tabular-nums">
                         {t("valueScansValue2Unique", {
                           value: formatNumber(totals?.scans ?? 0),
                           value2: formatNumber(totals?.unique ?? 0),
@@ -501,12 +470,12 @@ export default async function AnalyticsPage({
               </ul>
             </>
           ) : (
-            <p className="text-muted-foreground px-2 text-sm sm:px-0">
+            <p className="text-muted-foreground text-sm">
               {t("pickCodesAboveToCompare")}
             </p>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </PageSection>
 
       {conversions && conversions.count > 0 && (
         <ConversionsSummary conversions={conversions} />

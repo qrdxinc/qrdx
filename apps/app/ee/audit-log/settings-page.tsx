@@ -72,7 +72,7 @@ export default async function AuditLogSettingsPage({
     return (
       <div className="space-y-6">
         {header}
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <HairlineFigure className="mx-auto mb-2 h-28 w-40" figure="Loupe" />
             <EmptyTitle>The audit log is part of {PLAN_NAMES[plan]}</EmptyTitle>
@@ -108,7 +108,7 @@ export default async function AuditLogSettingsPage({
     return (
       <div className="space-y-6">
         {header}
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {forbiddenMessage(scope.role, "auditLog.view")}
         </p>
       </div>
@@ -131,7 +131,7 @@ export default async function AuditLogSettingsPage({
     return (
       <div className="space-y-6">
         {header}
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           The audit log isn't set up on this server yet, so nothing is being
           recorded. The server's operator needs to create its database table.
         </p>

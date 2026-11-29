@@ -1,13 +1,6 @@
 "use client";
 
 import { toast } from "@repo/design-system";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Label } from "@repo/design-system/components/ui/label";
 import {
   Select,
@@ -21,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { updateUserLocale } from "@/actions/user-locale";
+import { PageSection } from "@/components/app-shell/page-section";
 
 /**
  * Settings > General: the language of the app and of the emails QRdx sends.
@@ -49,12 +43,12 @@ export function LanguageForm({ initialLocale }: { initialLocale: Locale }) {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("title")}</CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-2">
+    <PageSection
+      description={t("description")}
+      id="language"
+      title={t("title")}
+    >
+      <div className="space-y-2">
         <Label htmlFor="app-language">{t("label")}</Label>
         <Select disabled={pending} onValueChange={change} value={locale}>
           <SelectTrigger className="w-full sm:w-72" id="app-language">
@@ -69,7 +63,7 @@ export function LanguageForm({ initialLocale }: { initialLocale: Locale }) {
           </SelectContent>
         </Select>
         <p className="text-muted-foreground text-xs">{t("note")}</p>
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }

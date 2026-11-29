@@ -35,7 +35,8 @@ const PAGE = "/settings/invite";
 
 function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="min-w-0 space-y-1 rounded-xl border px-4 py-3">
+    // One figure of a ruled strip (the grid draws the hairlines), no tile.
+    <div className="bg-background min-w-0 space-y-1 px-4 py-3">
       <p className="text-muted-foreground text-xs">{label}</p>
       <p className="truncate text-lg font-semibold tabular-nums">{value}</p>
     </div>
@@ -69,9 +70,7 @@ export default async function InviteFriendsPage() {
       {dashboard ? (
         <LinkSection dashboard={dashboard} />
       ) : (
-        <p className="bg-muted/40 rounded-lg border p-4 text-sm">
-          {t("notReady")}
-        </p>
+        <p className="rounded-lg border p-4 text-sm">{t("notReady")}</p>
       )}
       <Rules />
     </div>
@@ -90,7 +89,7 @@ async function LinkSection({ dashboard }: { dashboard: InviteDashboard }) {
       <SettingsRow description={t("sameVisit")} label={t("link")}>
         <InviteLinkField link={inviteLink(dashboard.code)} />
       </SettingsRow>
-      <div className="grid grid-cols-1 gap-3 px-5 py-5 sm:grid-cols-3 sm:px-6">
+      <div className="grid grid-cols-1 gap-px bg-border py-5 sm:grid-cols-3">
         <Stat
           label={t("friendsJoined")}
           value={dashboard.joined.toLocaleString("en-US")}
@@ -108,7 +107,7 @@ async function LinkSection({ dashboard }: { dashboard: InviteDashboard }) {
         />
       </div>
       {(dashboard.waiting > 0 || atCap || dashboard.rewardedAsFriend) && (
-        <div className="text-muted-foreground space-y-1.5 px-5 pb-5 text-sm text-pretty sm:px-6">
+        <div className="text-muted-foreground space-y-1.5 pb-5 text-sm text-pretty">
           {dashboard.waiting > 0 && (
             <p>
               {t("waiting", {
@@ -158,7 +157,7 @@ async function Rules() {
   ];
   return (
     <SettingsSection id="rules" title={t("howItWorks")}>
-      <div className="space-y-3 px-5 py-5 text-sm sm:px-6">
+      <div className="space-y-3 py-5 text-sm">
         <ul className="list-disc space-y-1.5 pl-5 text-pretty">
           {rules.map((rule) => (
             <li key={rule}>{rule}</li>

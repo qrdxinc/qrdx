@@ -1,10 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { use } from "react";
 import { displayUrl } from "@/app/(app)/dashboard/codes/_components/format";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
@@ -12,6 +5,7 @@ import type {
   VersionChange,
   VersionField,
 } from "@/app/(app)/dashboard/codes/_lib/version-diff";
+import { PageSection } from "@/components/app-shell/page-section";
 import { listCodeVersions } from "@/lib/code-versions";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import type { Translator } from "@/lib/i18n/translator";
@@ -83,14 +77,13 @@ export async function HistoryPanel({ codeId }: { codeId: string }) {
   const { entries, total } = history;
 
   return (
-    <Card className="gap-4 py-4" id="history">
-      <CardHeader className="px-4">
-        <CardTitle>{t("versionHistory")}</CardTitle>
-        <CardDescription>{t("eachEditToTheType")}</CardDescription>
-      </CardHeader>
-      <CardContent className="px-4">
+    <PageSection
+      description={t("eachEditToTheType")}
+      title={t("versionHistory")}
+    >
+      <div>
         {entries.length === 0 ? (
-          <p className="text-muted-foreground rounded-lg border border-dashed p-4 text-sm">
+          <p className="text-muted-foreground text-sm">
             {t("noChangesYetWhenYou")}
           </p>
         ) : (
@@ -148,7 +141,7 @@ export async function HistoryPanel({ codeId }: { codeId: string }) {
             {t("showingTheLatestShownOf", { SHOWN, total })}
           </p>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }

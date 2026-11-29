@@ -1,11 +1,4 @@
 import { isOwnWorkspaceOf } from "@repo/auth/own-workspace-id";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,6 +12,7 @@ import {
   listTeamMembers,
 } from "@/app/(app)/dashboard/team/_lib/queries";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageSection } from "@/components/app-shell/page-section";
 import { WorkspaceAvatar } from "@/components/workspaces/workspace-avatar";
 import { WorkspaceGeneralForm } from "@/components/workspaces/workspace-general-form";
 import { WorkspaceLogoField } from "@/components/workspaces/workspace-logo-field";
@@ -58,16 +52,14 @@ export default async function WorkspaceSettingsPage() {
         }
       />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("workspace")}</CardTitle>
-          {!canEdit && (
-            <CardDescription>
-              {forbiddenMessage(scope.role, "workspace.update")}
-            </CardDescription>
-          )}
-        </CardHeader>
-        <CardContent className="space-y-6">
+      <PageSection
+        description={
+          canEdit ? undefined : forbiddenMessage(scope.role, "workspace.update")
+        }
+        id="workspace"
+        title={t("workspace")}
+      >
+        <div className="space-y-6">
           <WorkspaceLogoField
             canEdit={canEdit}
             logo={team.logo}
@@ -78,26 +70,28 @@ export default async function WorkspaceSettingsPage() {
             name={team.name}
             slug={team.slug}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </PageSection>
 
-      <Card className="border-destructive/40">
-        <CardHeader>
-          <CardTitle>{t("dangerZone")}</CardTitle>
-          {ownWorkspace && (
-            <CardDescription>
-              {t.rich("thisIsYourOwnWorkspace", {
+      {/* A labelled section with the destructive buttons: no red box. */}
+      <PageSection
+        description={
+          ownWorkspace
+            ? t.rich("thisIsYourOwnWorkspace", {
                 link: (chunks) => (
                   <Link className="underline" href="/settings/account">
                     {chunks}
                   </Link>
                 ),
-              })}
-            </CardDescription>
-          )}
-        </CardHeader>
+              })
+            : undefined
+        }
+        id="danger"
+        title={t("dangerZone")}
+        tone="danger"
+      >
         {!ownWorkspace && (
-          <CardContent className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <LeaveTeamButton
               disabledReason={
                 isOnlyOwner
@@ -114,9 +108,9 @@ export default async function WorkspaceSettingsPage() {
                 teamSlug={team.slug}
               />
             )}
-          </CardContent>
+          </div>
         )}
-      </Card>
+      </PageSection>
     </div>
   );
 }

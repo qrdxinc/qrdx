@@ -1,8 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@repo/design-system/components/ui/card";
 import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import {
   LoadingRegion,
@@ -11,8 +6,9 @@ import {
 
 /**
  * The workspace settings skeleton (settings/page.tsx; its sub-pages share
- * it): the header with the workspace's avatar, a form card with the logo
- * field, two inputs and Save, and the second card under it.
+ * it): the header with the workspace's avatar, then two labelled sections
+ * (a label row with a hairline under it, no boxes): the form with the logo
+ * field, two inputs and Save, and the second section's buttons.
  */
 export default function WorkspaceSettingsLoading() {
   return (
@@ -26,11 +22,11 @@ export default function WorkspaceSettingsLoading() {
         }
       />
 
-      <Card>
-        <CardHeader>
-          <Skeleton className="h-4 w-28" />
-        </CardHeader>
-        <CardContent className="space-y-6">
+      <div className="space-y-4">
+        <div className="border-b pb-3">
+          <Skeleton className="h-5 w-28" />
+        </div>
+        <div className="space-y-6">
           <div className="space-y-3">
             <Skeleton className="h-3.5 w-10" />
             <div className="flex flex-wrap items-center gap-4">
@@ -53,18 +49,18 @@ export default function WorkspaceSettingsLoading() {
             </div>
             <Skeleton className="h-9 w-20 rounded-full" />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <Skeleton className="h-4 w-28" />
-        </CardHeader>
-        <CardContent className="flex flex-wrap items-center gap-3">
+      <div className="space-y-4">
+        <div className="border-b pb-3">
+          <Skeleton className="h-5 w-28" />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
           <Skeleton className="h-9 w-36 rounded-full" />
           <Skeleton className="h-9 w-40 rounded-full" />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </LoadingRegion>
   );
 }

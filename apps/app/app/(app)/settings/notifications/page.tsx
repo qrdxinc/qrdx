@@ -42,7 +42,7 @@ export default async function NotificationsPage() {
         />
 
         {!isEmailConfigured && (
-          <p className="bg-muted/40 rounded-lg border p-4 text-sm">
+          <p className="rounded-lg border p-4 text-sm">
             {t.rich("emailIsntSetUpOn", {
               link: (chunks) => (
                 <Link className="underline" href="/docs/notifications">

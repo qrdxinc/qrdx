@@ -166,7 +166,7 @@ export function CommunityProfileSection({
             </label>
           </div>
         </SettingsRow>
-        <div className="flex flex-wrap items-center justify-end gap-3 px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-end gap-3 py-4">
           {error && (
             <p className="text-destructive mr-auto text-sm" role="alert">
               {error}
