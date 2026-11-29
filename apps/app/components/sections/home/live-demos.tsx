@@ -1,11 +1,17 @@
 "use client";
 
 // Below-the-fold demos: their JS is fetched only when the slot nears the
-// viewport. Until then (and on the server) a same-size skeleton holds the space.
+// viewport. Until then (and on the server) a same-size slot holds the space,
+// with a small code decoding in it (generated/ascii/loading, spec 6.7).
 
 import { cn } from "@repo/design-system/lib/utils";
 import dynamic from "next/dynamic";
+import { AsciiFrames } from "@/components/fx/ascii-frames";
 import { LazyMount } from "@/components/mockups/lazy-mount";
+import loadingStill from "@/generated/ascii/loading.still";
+
+const loadLoading = () =>
+  import("@/generated/ascii/loading").then((mod) => mod.default);
 
 function DemoSkeleton({ className }: { className?: string }) {
   return (
@@ -13,15 +19,18 @@ function DemoSkeleton({ className }: { className?: string }) {
       aria-hidden="true"
       className={cn("flex size-full items-center justify-center", className)}
     >
-      <div className="aspect-square w-32 animate-pulse rounded-xl bg-muted motion-reduce:animate-none" />
+      <AsciiFrames source={loadLoading} still={loadingStill} />
     </div>
   );
 }
 
+// Not on the home page any more; apps/site's copy of the features still
+// mounts it by name until it is synced.
 const StudioDemo = dynamic(
   () => import("./demos/studio-demo").then((mod) => mod.StudioDemo),
   { ssr: false, loading: () => <DemoSkeleton /> },
 );
+
 const ScanScoreDemo = dynamic(
   () => import("./demos/scan-score-demo").then((mod) => mod.ScanScoreDemo),
   { ssr: false, loading: () => <DemoSkeleton /> },
@@ -38,6 +47,18 @@ const AnalyticsDemo = dynamic(
   () => import("./demos/analytics-demo").then((mod) => mod.AnalyticsDemo),
   { ssr: false, loading: () => <DemoSkeleton /> },
 );
+const BulkDemo = dynamic(
+  () => import("./demos/bulk-demo").then((mod) => mod.BulkDemo),
+  { ssr: false, loading: () => <DemoSkeleton /> },
+);
+const HostedPageDemo = dynamic(
+  () => import("./demos/hosted-page-demo").then((mod) => mod.HostedPageDemo),
+  { ssr: false, loading: () => <DemoSkeleton /> },
+);
+const ApiDemo = dynamic(
+  () => import("./demos/api-demo").then((mod) => mod.ApiDemo),
+  { ssr: false, loading: () => <DemoSkeleton /> },
+);
 
 const DEMOS = {
   studio: StudioDemo,
@@ -45,6 +66,9 @@ const DEMOS = {
   "print-size": PrintSizeDemo,
   dynamic: DynamicDemo,
   analytics: AnalyticsDemo,
+  bulk: BulkDemo,
+  "hosted-page": HostedPageDemo,
+  api: ApiDemo,
 };
 
 export type LiveDemoName = keyof typeof DEMOS;

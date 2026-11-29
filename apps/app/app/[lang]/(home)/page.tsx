@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { AsciiDivider } from "@/components/fx/ascii-divider";
 import { FAQSection } from "@/components/sections/faq-section";
 import { HeroSection } from "@/components/sections/hero-section";
-import { HeroVideoSection } from "@/components/sections/hero-video-section";
-import { FeatureRowsSection } from "@/components/sections/home/feature-rows-section";
+import {
+  BuildSection,
+  KeepWorkingSection,
+  MeasureSection,
+} from "@/components/sections/home/feature-rows-section";
 import { GallerySection } from "@/components/sections/home/gallery-section";
 import { HomeNumbers } from "@/components/sections/home/numbers/home-numbers";
+import { TestimonialsSection } from "@/components/sections/home/testimonials-section";
 import { UseCasesSection } from "@/components/sections/home/use-cases-section";
 import { UsedBySection } from "@/components/sections/home/used-by-section";
 import { isArtAvailable } from "@/lib/ai/art-availability";
@@ -172,6 +175,12 @@ const webSiteSchema = {
     "Free QR code generator with dynamic QR codes, hosted pages, scan analytics and developer tools. Open source.",
 };
 
+/**
+ * The home page, in the story's order (DECISIONS 10): the hero with the
+ * working editor and the scene, the proof row, then the numbered sections:
+ * keep it working, measure, build with it, use cases, the gallery, people,
+ * questions. The closing row and the footer come from the layout's shell.
+ */
 export default async function Home() {
   const locale = await requireLocale();
   return (
@@ -197,18 +206,19 @@ export default async function Home() {
           __html: JSON.stringify(homeWebPageSchema(locale)),
         }}
       />
-      <main className="flex flex-col items-center justify-center divide-y divide-border min-h-screen w-full">
+      <main className="flex min-h-screen w-full flex-col items-center justify-center divide-y divide-border">
         <HeroSection />
-        {/* Off until a customer is published in lib/customers.ts. */}
+        {/* Proof: the guarantee, who uses QRdx (lib/customers.ts), and the
+            numbers while QRDX_HOME_NUMBERS=1 (lib/home-numbers/flag.ts). */}
         <UsedBySection />
-        <GallerySection />
-        <UseCasesSection />
-        <AsciiDivider />
-        <FeatureRowsSection />
-        <AsciiDivider />
-        <HeroVideoSection />
-        {/* Off unless QRDX_HOME_NUMBERS=1 (lib/home-numbers/flag.ts). */}
         <HomeNumbers />
+        <KeepWorkingSection />
+        <MeasureSection />
+        <BuildSection />
+        <UseCasesSection />
+        <GallerySection />
+        {/* Absent in production until three people have approved (lib/testimonials.ts). */}
+        <TestimonialsSection />
         <FAQSection />
       </main>
     </>

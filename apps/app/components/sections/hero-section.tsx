@@ -2,9 +2,9 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowRight } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { AsciiField, Aurora, Backdrop } from "@/components/fx";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { HeroEditor } from "@/components/sections/home/hero-editor";
+import { HeroResolve } from "@/components/sections/home/hero-resolve";
 import { HeroScene } from "@/components/sections/home/hero-scene";
 import { playgroundHref } from "@/lib/playground-links";
 
@@ -24,22 +24,20 @@ function BadgeIcon() {
   );
 }
 
+/**
+ * The home hero: the headline, then the real editor in a ruled block rail
+ * to rail (try it first), the code that resolves out from under it (the
+ * hero's one texture) and the scene that tells the rest of the story. No
+ * backdrop behind the text.
+ */
 export function HeroSection() {
   const t = useTranslations("home.hero");
 
   return (
     <section id="hero" className="relative w-full">
-      <div className="relative overflow-hidden pt-20 pb-14 md:pt-28 md:pb-20">
-        <Backdrop className="bottom-auto h-[52rem]">
-          <Aurora />
-          <AsciiField
-            variant="scan"
-            density={0.9}
-            className="[mask-image:radial-gradient(ellipse_46%_34%_at_50%_46%,rgba(0,0,0,0.28)_55%,black_100%),radial-gradient(ellipse_80%_70%_at_50%_38%,black_45%,transparent_85%)] [mask-composite:intersect]"
-          />
-        </Backdrop>
+      <div className="relative overflow-hidden pt-20 pb-14 md:pt-28">
         <div className="relative mx-auto flex w-full max-w-[50rem] flex-col items-center gap-7 px-10 text-center md:gap-8">
-          <p className="flex min-h-8 items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-balance text-sm text-muted-foreground backdrop-blur">
+          <p className="flex min-h-8 items-center gap-2 rounded-full border bg-background px-3 py-1 text-balance text-sm text-muted-foreground">
             <BadgeIcon />
             {t("badge")}
           </p>
@@ -69,13 +67,13 @@ export function HeroSection() {
             </Button>
           </div>
         </div>
-        {/* Try it first: the editor sits right under the headline, and the
-            scene that tells the rest of the story comes after it. */}
-        <div className="relative mx-auto mt-10 w-full max-w-5xl px-10 md:mt-12">
+        {/* Try it first: the editor sits a quiet zone under the headline. */}
+        <div className="relative mt-8 w-full md:mt-14">
           <HeroEditor />
         </div>
+        <HeroResolve />
         <HeroScene
-          className="relative left-1/2 mt-8 w-[120%] max-w-none -translate-x-1/2 sm:w-full sm:max-w-6xl sm:px-2 md:mt-10"
+          className="relative left-1/2 mt-8 w-[120%] max-w-none -translate-x-1/2 sm:w-full sm:max-w-6xl sm:px-2 md:mt-14"
           label={t("sceneLabel")}
         />
       </div>
