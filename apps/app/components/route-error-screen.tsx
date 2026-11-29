@@ -8,12 +8,17 @@ import {
 } from "@repo/design-system/components/ui/tooltip";
 import { Home2, RefreshCircle } from "iconsax-reactjs";
 import { useEffect } from "react";
-import { AsciiField } from "@/components/fx/ascii-field";
 import { AsciiQr } from "@/components/fx/ascii-qr";
 import { EGG_QR } from "@/components/fx/qr-matrix";
+import { ScreenFrame } from "@/components/screen-frame";
 import { siteConfig } from "@/config/site";
 
-/** The route error screen; app/(app)/error.tsx loads it only when a page throws. */
+/**
+ * The route error screen; app/(app)/error.tsx loads it only when a page
+ * throws. Its copy stays in this file: the boundary sits outside the
+ * layouts that send each page its messages, and it must show even when one
+ * of them is what failed.
+ */
 export function RouteErrorScreen({
   error,
   reset,
@@ -26,12 +31,8 @@ export function RouteErrorScreen({
   }, [error]);
 
   return (
-    <main className="relative isolate flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden px-6 py-16">
-      <AsciiField
-        variant="noise"
-        className="-z-10 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,transparent_30%,black_65%,transparent_100%)]"
-      />
-      <div className="flex max-w-md flex-col items-center gap-6 text-center">
+    <ScreenFrame label="Error" scatter>
+      <div className="flex max-w-md flex-col items-center gap-8 text-center">
         <Tooltip delayDuration={500}>
           <TooltipTrigger asChild>
             <div className="rounded-[22px] bg-white p-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_24px_48px_-24px_rgba(0,0,0,0.35)] ring-1 ring-black/5">
@@ -40,11 +41,8 @@ export function RouteErrorScreen({
           </TooltipTrigger>
           <TooltipContent side="bottom">Go on, scan it</TooltipContent>
         </Tooltip>
-        <div className="flex flex-col items-center gap-3">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            Error
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+        <div className="flex flex-col items-center gap-4">
+          <h1 className="text-balance text-3xl font-semibold tracking-tighter md:text-4xl">
             Something went wrong
           </h1>
           <p className="text-pretty text-muted-foreground">
@@ -64,7 +62,7 @@ export function RouteErrorScreen({
             </p>
           )}
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <Button onClick={reset} type="button">
             <RefreshCircle className="size-4" />
             Try again
@@ -77,6 +75,6 @@ export function RouteErrorScreen({
           </Button>
         </div>
       </div>
-    </main>
+    </ScreenFrame>
   );
 }

@@ -6654,6 +6654,37 @@
       "notWorking": "Search isn't working right now."
     }
   },
+  "contentPages": {
+    "blog": {
+      "title": "Blog",
+      "intro": "QR code guides, engineering deep dives and product news from QRdx",
+      "listName": "Posts",
+      "updated": "Updated",
+      "minRead": "{minutes, number} min read",
+      "readMore": "Read more",
+      "morePostsFrom": "More posts from {category}",
+      "morePostsFromBlog": "More posts from the QRdx blog"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "intro": "New features, improvements and fixes in QRdx, newest first.",
+      "releases": "Releases",
+      "comingToNpm": "Coming to npm"
+    },
+    "legal": {
+      "label": "Legal",
+      "lastUpdated": "Last updated"
+    },
+    "notFound": {
+      "label": "Not found",
+      "title": "This page could not be found",
+      "lede": "The link may be broken or the page moved. Scan the code. Or pick a way back below.",
+      "scanHint": "Go on, scan it",
+      "home": "Go home",
+      "playground": "Open the playground",
+      "docs": "Docs"
+    }
+  },
   "app": {
     "settings": {
       "general": {
