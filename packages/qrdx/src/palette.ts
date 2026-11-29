@@ -45,6 +45,8 @@ export const PALETTE_MODULE_SCALE_FLOOR: Partial<Record<BodyPattern, number>> =
     heart: 0.95,
     "random-dots": 1,
     mosaic: 0.9,
+    // Measured 30 Nov 2026: the stitch reads from 0.75 with a palette
+    stitch: 0.8,
   };
 
 /**

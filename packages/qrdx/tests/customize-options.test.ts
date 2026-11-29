@@ -288,7 +288,10 @@ describe("looks.ts helpers", () => {
       qrPropsSchema.safeParse({ ...base, halo: { width: 0.6 } }).success
     ).toBe(false);
     expect(
-      qrPropsSchema.safeParse({ ...base, shadow: { dx: 0.4 } }).success
+      qrPropsSchema.safeParse({ ...base, shadow: { dx: 0.5 } }).success
+    ).toBe(false);
+    expect(
+      qrPropsSchema.safeParse({ ...base, shadow: { opacity: 1.1 } }).success
     ).toBe(false);
     expect(
       qrPropsSchema.safeParse({ ...base, shadow: { opacity: 0.05 } }).success
