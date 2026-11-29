@@ -3,6 +3,8 @@
 import { Label } from "@repo/design-system/components/ui/label";
 import { Slider } from "@repo/design-system/components/ui/slider";
 import { Switch } from "@repo/design-system/components/ui/switch";
+import { cn } from "@repo/design-system/lib/utils";
+import { ArrowRight } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { getSolidColor, resolveShadow } from "qrdx";
 import {
@@ -17,8 +19,16 @@ import {
 import { useId } from "react";
 import ControlSection from "@/components/editor/control-section";
 import { GradientPicker } from "@/components/editor/gradient-picker";
+import { SwatchDot } from "@/components/editor/paint-picker/controls";
 import type { QRStyle } from "@/types/theme";
 import { NewLookTag } from "./new-look-tag";
+import {
+  SHADOW_PRESETS,
+  type ShadowPreset,
+  shadowDrawnAt,
+  shadowPresetOf,
+  shadowRefusal,
+} from "./shadow-rules";
 
 const percent = (share: number) => Math.round(share * 100);
 
@@ -46,14 +56,19 @@ export function shadowValues(shadow: QRShadow): {
 }
 
 /**
- * The collapsed section's summary: the opacity the engine draws, or `off`
+ * The collapsed section's summary: the opacity the engine draws (on
+ * `code`'s colors, where a dark ink is drawn lower than picked), or `off`
  * when it draws nothing (no shadow, or a shift of 0 both ways).
  */
 export function shadowSummary(
   shadow: QRShadow | undefined,
   off: string,
+  code?: Pick<
+    QRStyle,
+    "bgColor" | "fgColor" | "eyeColor" | "dotColor" | "eyeColors"
+  >,
 ): string {
-  const drawn = resolveShadow(shadow);
+  const drawn = resolveShadow(shadow, code);
   return drawn ? `${percent(drawn.opacity)}%` : off;
 }
 
@@ -100,9 +115,11 @@ function SliderRow({
 }
 
 /**
- * A shadow: a see-through copy of the dots and eyes shifted under them
- * (qrdx `shadow`). Shifts and opacity stay in the engine's ranges, where
- * every dot shape still decodes at phone distances.
+ * A shadow: a copy of the dots and eyes shifted under them (qrdx
+ * `shadow`), see-through at a low opacity or a second ink at full
+ * opacity. Shifts stay in the engine's range, where every dot shape still
+ * decodes; an ink too dark for the dots next to it is drawn more
+ * see-through (qrdx getShadowRisk), and the section says so.
  */
 export function ShadowSection({
   style,
@@ -116,7 +133,7 @@ export function ShadowSection({
       badge={<NewLookTag id="shadow" />}
       expanded={expanded}
       section="shadow"
-      summary={shadowSummary(style.shadow, t("off"))}
+      summary={shadowSummary(style.shadow, t("off"), style)}
       title={t("shadow")}
     >
       <ShadowControl onChange={onChange} style={style} />
@@ -124,20 +141,58 @@ export function ShadowSection({
   );
 }
 
+/** One of the two looks, as a small chip: soft shadow or offset print. */
+function PresetChip({
+  label,
+  selected,
+  onSelect,
+}: {
+  label: string;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      aria-pressed={selected}
+      className={cn(
+        "focus-visible:ring-ring/40 rounded-[8px] border px-2.5 py-1 text-xs font-medium outline-none transition-colors focus-visible:ring-[3px]",
+        selected
+          ? "bg-foreground text-background border-foreground"
+          : "hover:bg-foreground/5 text-foreground",
+      )}
+      onClick={onSelect}
+      type="button"
+    >
+      {label}
+    </button>
+  );
+}
+
 /**
- * The shadow's switch, shifts, opacity and color: the Shadow section, and
- * the preview's dots toolbar.
+ * The shadow's switch, the two looks, shifts, opacity and color, with the
+ * opacity drawn when the engine lowered it and the closest ink that would
+ * print as picked: the Shadow section, and the preview's dots toolbar.
  */
 export function ShadowControl({
   style,
   onChange,
 }: Omit<ShadowSectionProps, "expanded">) {
   const t = useTranslations("editor.controlSections.shadowSection");
+  const tiles = useTranslations("editor.controlSections.optionTiles");
   const switchId = useId();
-  const shadow = style.shadow ? shadowValues(style.shadow) : null;
+  // Why the engine draws no shadow here (the blocks finish takes none)
+  const refusal = shadowRefusal(style);
+  const shadow = style.shadow && !refusal ? shadowValues(style.shadow) : null;
   const on = shadow !== null;
   const set = (change: NonNullable<QRStyle["shadow"]>) =>
     onChange({ ...style.shadow, ...change });
+  const preset = shadowPresetOf(style.shadow);
+  // The opacity drawn where the engine lowered a dark ink, and a lighter one
+  const drawn = on ? shadowDrawnAt(style) : null;
+  const presets: { id: ShadowPreset; label: string }[] = [
+    { id: "soft", label: t("softShadow") },
+    { id: "print", label: t("offsetPrint") },
+  ];
 
   return (
     <>
@@ -145,17 +200,36 @@ export function ShadowControl({
         <Label className="text-sm" htmlFor={switchId}>
           {t("showAShadow")}
         </Label>
+        {/* Off is always one click away; on only where it can be drawn */}
         <Switch
-          checked={on}
+          checked={style.shadow !== undefined}
+          disabled={style.shadow === undefined && refusal !== null}
           id={switchId}
           onCheckedChange={(next) => onChange(next ? {} : undefined)}
         />
       </div>
-      <p className="text-muted-foreground text-xs text-pretty">
-        {t("aSeeThroughCopy")}
-      </p>
+      {refusal ? (
+        <p className="text-xs text-pretty">
+          <span className="font-medium">{tiles("wontScanHere")}</span>{" "}
+          <span className="text-muted-foreground">{t("blocksFinish")}</span>
+        </p>
+      ) : (
+        <p className="text-muted-foreground text-xs text-pretty">
+          {t("aSeeThroughCopy")} {t("atFullOpacity")}
+        </p>
+      )}
       {on && (
         <>
+          <div className="flex flex-wrap gap-1.5" data-shadow-presets>
+            {presets.map((item) => (
+              <PresetChip
+                key={item.id}
+                label={item.label}
+                onSelect={() => onChange({ ...SHADOW_PRESETS[item.id] })}
+                selected={preset === item.id}
+              />
+            ))}
+          </div>
           <SliderRow
             label={t("across")}
             max={percent(SHADOW_OFFSET_MAX)}
@@ -180,15 +254,50 @@ export function ShadowControl({
             step={5}
             value={percent(shadow.opacity)}
           />
-          <GradientPicker
-            kinds={["solid"]}
-            label={t("color")}
-            name="shadow.color"
-            onChange={(color) =>
-              set({ color: getSolidColor(color, SHADOW_COLOR_DEFAULT) })
-            }
-            value={shadow.color}
-          />
+          <div className="space-y-2">
+            <GradientPicker
+              kinds={["solid"]}
+              label={t("color")}
+              name="shadow.color"
+              onChange={(color) =>
+                set({ color: getSolidColor(color, SHADOW_COLOR_DEFAULT) })
+              }
+              value={shadow.color}
+            />
+            {drawn && (
+              <p
+                className="flex flex-wrap items-center gap-2 text-xs"
+                data-shadow-drawn={drawn.opacity}
+              >
+                <span className="text-muted-foreground text-pretty">
+                  {t("drawnAt", {
+                    opacity: `${percent(drawn.opacity)}%`,
+                    picked: `${percent(shadow.opacity)}%`,
+                  })}
+                </span>
+                {drawn.ink && (
+                  <button
+                    aria-label={t("useLighterInk", {
+                      color: drawn.ink.toUpperCase(),
+                    })}
+                    className="hover:bg-foreground/5 focus-visible:ring-ring/40 flex items-center gap-1 rounded-[6px] px-1 py-0.5 outline-none focus-visible:ring-[3px]"
+                    onClick={() => set({ color: drawn.ink ?? shadow.color })}
+                    type="button"
+                  >
+                    <SwatchDot background={shadow.color} className="size-4" />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="text-muted-foreground size-3"
+                    />
+                    <SwatchDot background={drawn.ink} className="size-4" />
+                    <span className="text-muted-foreground">
+                      {drawn.ink.toUpperCase()}
+                    </span>
+                  </button>
+                )}
+              </p>
+            )}
+          </div>
         </>
       )}
     </>

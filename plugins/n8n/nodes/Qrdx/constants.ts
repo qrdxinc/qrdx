@@ -44,6 +44,8 @@ export const BODY_SHAPES = [
   "random-dots",
   "mosaic",
   "octagon",
+  "stitch",
+  "pixel",
 ] as const;
 
 /** `eye`: shape of the three corner eye frames */

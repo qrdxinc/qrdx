@@ -146,7 +146,7 @@ export const themeStylePropsSchema = z.object({
   shadow: shadowSchema
     .optional()
     .describe(
-      "A see-through copy of the dark modules and eyes under them: { color, opacity 0.1 to 0.4, dx and dy from -0.3 to 0.3 modules }",
+      "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.3 to 0.3 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
     ),
   finish: moduleFinishSchema
     .optional()

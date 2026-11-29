@@ -15,6 +15,7 @@ import {
   roundedRectPath,
   starPoints,
 } from "./shapes";
+import { PIXEL_STEP, pixelTilePath, stitchPath } from "./texture-patterns";
 import { compact } from "./utils/fmt";
 
 // Body patterns added after the original nine. Each one is drawn as a single
@@ -39,6 +40,9 @@ export const SHAPED_BODY_PATTERNS = [
   "random-dots",
   "mosaic",
   "octagon",
+  // Added after 0.0.67 (src/texture-patterns.ts)
+  "stitch",
+  "pixel",
 ] as const satisfies readonly BodyPattern[];
 
 type ShapedBodyPattern = (typeof SHAPED_BODY_PATTERNS)[number];
@@ -75,6 +79,11 @@ export const MODULE_SCALE_FLOOR: Partial<Record<BodyPattern, number>> = {
   "random-dots": 0.85,
   mosaic: 0.8,
   octagon: 0.8,
+  // Measured 29 Nov 2026 with square eyes, the default eyes and light on
+  // dark: the stitch reads from 0.6, the pixel's thin stepped lines only
+  // from 0.85, so it barely shrinks
+  stitch: 0.65,
+  pixel: 0.9,
 };
 
 /**
@@ -187,6 +196,15 @@ const CONNECTED: Partial<Record<ShapedBodyPattern, ConnectedStyle>> = {
     radius: (corner) => (corner === 0 || corner === 2 ? 1 : 0.4),
     fillets: false,
   },
+  // Exposed corners are cut in square steps (texture-patterns.ts), not
+  // rounded: `radius` is unused; inside corners stay square
+  pixel: {
+    horizontal: true,
+    vertical: true,
+    thickness: 1,
+    radius: () => 0,
+    fillets: false,
+  },
 };
 
 /** Outline of one module drawn on its own, centered on (cx, cy). */
@@ -259,6 +277,8 @@ function moduleShape(
       return polygonPath(
         regularPolygon(cx, cy, (unit * 0.48) / Math.cos(Math.PI / 8), 8, 22.5)
       );
+    case "stitch":
+      return stitchPath(cx, cy, unit);
     default:
       return circlePath(cx, cy, unit * 0.45);
   }
@@ -345,10 +365,22 @@ export function shapedBodyPaths(
         !(south || east),
         !(south || west),
       ];
-      const radii = exposed.map((open, corner) =>
-        open ? h * style.radius(corner as Corner) : 0
-      ) as [number, number, number, number];
-      shapes.push(roundedRectPath(cx - h, cy - h, 2 * h, 2 * h, radii));
+      if (pattern === "pixel") {
+        shapes.push(
+          pixelTilePath(
+            cx - h,
+            cy - h,
+            2 * h,
+            exposed as [boolean, boolean, boolean, boolean],
+            cell * scale * PIXEL_STEP
+          )
+        );
+      } else {
+        const radii = exposed.map((open, corner) =>
+          open ? h * style.radius(corner as Corner) : 0
+        ) as [number, number, number, number];
+        shapes.push(roundedRectPath(cx - h, cy - h, 2 * h, 2 * h, radii));
+      }
       // Bridges to the next module when lines are thinner than a module
       if (2 * h < cell) {
         if (east) {

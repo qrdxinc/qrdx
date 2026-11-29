@@ -183,7 +183,9 @@
                 "heart",
                 "random-dots",
                 "mosaic",
-                "octagon"
+                "octagon",
+                "stitch",
+                "pixel"
               ]
             }
           },
@@ -7891,7 +7893,9 @@
                       "heart",
                       "random-dots",
                       "mosaic",
-                      "octagon"
+                      "octagon",
+                      "stitch",
+                      "pixel"
                     ]
                   },
                   "cornerEyePattern": {
@@ -9611,7 +9615,7 @@
                     }
                   },
                   "shadow": {
-                    "description": "A see-through copy of the dark modules and eyes under them: { color, opacity 0.1 to 0.4, dx and dy from -0.3 to 0.3 modules }",
+                    "description": "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.3 to 0.3 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
                     "type": "object",
                     "properties": {
                       "color": {
@@ -9620,7 +9624,7 @@
                       "opacity": {
                         "type": "number",
                         "minimum": 0.1,
-                        "maximum": 0.4
+                        "maximum": 1
                       },
                       "dx": {
                         "type": "number",
@@ -11927,7 +11931,9 @@
               "heart",
               "random-dots",
               "mosaic",
-              "octagon"
+              "octagon",
+              "stitch",
+              "pixel"
             ]
           },
           "cornerEyePattern": {
@@ -13617,7 +13623,7 @@
             }
           },
           "shadow": {
-            "description": "A see-through copy of the dark modules and eyes under them: { color, opacity 0.1 to 0.4, dx and dy from -0.3 to 0.3 modules }",
+            "description": "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.3 to 0.3 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
             "type": "object",
             "properties": {
               "color": {
@@ -13626,7 +13632,7 @@
               "opacity": {
                 "type": "number",
                 "minimum": 0.1,
-                "maximum": 0.4
+                "maximum": 1
               },
               "dx": {
                 "type": "number",

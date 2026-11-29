@@ -57,6 +57,7 @@ import {
   SHADOW_OFFSET_MAX,
   SHADOW_OPACITY_MAX,
   SHADOW_OPACITY_MIN,
+  SHADOW_OPACITY_PLAIN,
 } from "qrdx/types";
 import { z } from "zod";
 import {
@@ -311,7 +312,7 @@ const haloSchema = z
     `A light rim around the dark modules and eyes. Drawn only on an opaque bgColor (no picture) at least as light as ${HALO_LIGHT_MIN}; otherwise the code is drawn without it (the scan score's halo check says why). Its color is adjusted to stay scannable, never refused: a rim must read at least as light as ${HALO_LIGHT_MIN} and no lighter than any background color, so a color outside that range is drawn in the closest one inside it`,
   );
 
-/** A shadow: a see-through copy of the dark shapes, shifted. */
+/** A shadow: a copy of the dark shapes, shifted; see-through or an ink. */
 const shadowSchema = z
   .object({
     color: colorString
@@ -322,7 +323,9 @@ const shadowSchema = z
       .min(SHADOW_OPACITY_MIN)
       .max(SHADOW_OPACITY_MAX)
       .optional()
-      .describe(`${SHADOW_OPACITY_MIN} to ${SHADOW_OPACITY_MAX} (default 0.3)`),
+      .describe(
+        `${SHADOW_OPACITY_MIN} to ${SHADOW_OPACITY_MAX} (default 0.3). Up to ${SHADOW_OPACITY_PLAIN} the copy is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows (a light ink prints solid, a dark one is lowered toward ${SHADOW_OPACITY_PLAIN}; light modules on a dark background take a lighter ink still) so the code still scans, and the scan score's shadow check names the opacity drawn`,
+      ),
     dx: z
       .number()
       .min(-SHADOW_OFFSET_MAX)
@@ -342,7 +345,7 @@ const shadowSchema = z
   })
   .strict()
   .describe(
-    "A see-through copy of the dark modules and eyes drawn under them, shifted a fraction of a module",
+    "A copy of the dark modules and eyes drawn under them, shifted a fraction of a module: see-through at a low opacity, a second ink at full opacity (a two-color print laid slightly out of register)",
   );
 
 /** The logo's layout, in the engine's ranges. */
@@ -491,7 +494,7 @@ export type ApiStyle = z.output<typeof apiStyleSchema>;
 export const apiStyleToolSchema = z
   .record(z.string(), z.unknown())
   .describe(
-    'The editor\'s style JSON, as design_qr returns it in qrdxStyle and a saved theme stores it. Fields: bgColor, fgColor, eyeColor, dotColor (a color such as #155dfc, or a gradient { type: linear | radial, angle, stops: [{ color, offset 0-100 }] } with 2 to 8 stops; fgColor also takes a palette { type: "palette", colors: [2 to 8 colors], mode: groups | modules | rows | tones, seed }), bodyPattern, cornerEyePattern, cornerEyeDotPattern, level (L, M, Q, H), margin (0-16), frame (a built-in style with text, or { style: "custom", spec }), eyeColors ({ topLeft, topRight, bottomLeft: { outer, inner } }), moduleScale (0.5-1), autoLevel, shape (square or circle), logoOptions ({ size 0.1-0.3, padding 0-2, x and y 0-1, shape square, rounded or circle, plate }), eyeShapes ({ topLeft, topRight, bottomLeft: { outer, inner } shapes }), eyeGradient (corner or code), bgRadius (0-0.5, needs a margin), backdrop (a color outside the rounded background), halo ({ color, width 0.1-0.5 }), shadow ({ color, opacity 0.1-0.4, dx and dy -0.3 to 0.3 }), finish (flat, gloss, clay, keycap, studs or blocks), showLogo, logoIcon, logoFileId. Unknown fields are refused.',
+    'The editor\'s style JSON, as design_qr returns it in qrdxStyle and a saved theme stores it. Fields: bgColor, fgColor, eyeColor, dotColor (a color such as #155dfc, or a gradient { type: linear | radial, angle, stops: [{ color, offset 0-100 }] } with 2 to 8 stops; fgColor also takes a palette { type: "palette", colors: [2 to 8 colors], mode: groups | modules | rows | tones, seed }), bodyPattern, cornerEyePattern, cornerEyeDotPattern, level (L, M, Q, H), margin (0-16), frame (a built-in style with text, or { style: "custom", spec }), eyeColors ({ topLeft, topRight, bottomLeft: { outer, inner } }), moduleScale (0.5-1), autoLevel, shape (square or circle), logoOptions ({ size 0.1-0.3, padding 0-2, x and y 0-1, shape square, rounded or circle, plate }), eyeShapes ({ topLeft, topRight, bottomLeft: { outer, inner } shapes }), eyeGradient (corner or code), bgRadius (0-0.5, needs a margin), backdrop (a color outside the rounded background), halo ({ color, width 0.1-0.5 }), shadow ({ color, opacity 0.1-1, dx and dy -0.3 to 0.3 modules; above 0.4 the copy is an ink drawn as opaque as its lightness allows }), finish (flat, gloss, clay, keycap, studs or blocks), showLogo, logoIcon, logoFileId. Unknown fields are refused.',
   );
 
 export interface StyleIssue {
