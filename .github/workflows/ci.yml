@@ -42,10 +42,12 @@ jobs:
     name: Typecheck, test, lint
     runs-on: ubuntu-latest
     # The full suite took 17.8 and 18.9 minutes on 2026-11-10, with the Test
-    # step at 15.5 and 16.7. A release run can first wait up to 20 minutes
-    # for a staging run of the same code, so 45 still guards against a hung
-    # job without cancelling a healthy one.
-    timeout-minutes: 45
+    # step at 15.5 and 16.7. On 2026-11-29 the styles round's catalogue tests
+    # (#943, #945) took the qrdx package alone from 16 to 30 minutes, and two
+    # full runs were cut off at 45 with the app's tests still going. 75 fits
+    # a full run plus a release run's wait of up to 20 minutes for a staging
+    # run of the same code, and still stops a hung job.
+    timeout-minutes: 75
     # An explicit bash shell runs with -eo pipefail, so a failing command
     # piped into tee still fails its step.
     defaults:
