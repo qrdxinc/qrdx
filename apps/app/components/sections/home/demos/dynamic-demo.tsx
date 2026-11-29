@@ -108,7 +108,7 @@ export function DynamicDemo() {
 
   return (
     <div ref={ref} className="flex h-full flex-col">
-      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-3 px-5 pt-6 sm:gap-6">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-3 px-5 pt-12 sm:gap-6 sm:pt-6">
         <ExampleTag />
         <div className="flex shrink-0 flex-col items-center gap-2">
           <div className="flex w-24 flex-col items-center gap-1.5 rounded-2xl bg-white p-2 pb-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_24px_-14px_rgba(0,0,0,0.28)] ring-1 ring-black/5 sm:w-32 sm:p-2.5 sm:pb-2">

@@ -82,7 +82,7 @@ export function HostedPageDemo() {
 
   return (
     <div ref={ref} className="flex h-full flex-col">
-      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-4 px-5 pt-6 sm:gap-8">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-4 px-5 pt-12 sm:gap-8 sm:pt-6">
         <ExampleTag />
         <div className="flex shrink-0 flex-col items-center gap-2">
           <QrTile
