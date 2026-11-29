@@ -16,7 +16,6 @@ import {
 } from "@repo/design-system/components/ui/alert-dialog";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -185,10 +184,12 @@ export function ThemeCard({ theme, workspace, canCopyToTeam }: ThemeCardProps) {
   };
 
   return (
-    <Card className="group gap-0 overflow-hidden border py-0 shadow-sm transition-shadow hover:shadow-md">
+    // A tile on the page, not a card: the code on its soft surface, the
+    // name and menu under it, a soft fill on hover.
+    <div className="group hover:bg-muted/40 flex flex-col rounded-xl transition-colors">
       <Link
         aria-label={t("openNameInThePlayground", { name: theme.name })}
-        className="bg-muted/40 flex items-center justify-center p-6"
+        className="bg-muted/40 focus-visible:ring-ring/50 flex items-center justify-center rounded-xl p-6 outline-none focus-visible:ring-[3px]"
         href={playgroundHref({ themeId: theme.id })}
       >
         <CodeQr
@@ -198,7 +199,7 @@ export function ThemeCard({ theme, workspace, canCopyToTeam }: ThemeCardProps) {
         />
       </Link>
 
-      <div className="bg-background flex items-center justify-between gap-2 border-t p-3">
+      <div className="flex items-center justify-between gap-2 p-3">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-1.5">
             <h3 className="text-foreground truncate text-sm font-medium">
@@ -460,6 +461,6 @@ export function ThemeCard({ theme, workspace, canCopyToTeam }: ThemeCardProps) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </Card>
+    </div>
   );
 }

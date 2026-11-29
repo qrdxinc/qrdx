@@ -9,12 +9,15 @@ import { ArrowRight, ExportSquare } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { IntegrationLogo } from "@/components/sections/integrations/integration-logo";
-import {
-  cardClass,
-  interactiveCardClass,
-  SectionHeading,
-} from "@/components/sections/tools/cards";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
+import { cellClass, cellLinkClass } from "@/components/sections/tools/cards";
 import { SpotlightLink } from "@/components/sections/tools/spotlight-link";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 
 const pick = (slugs: string[]) =>
   slugs
@@ -54,13 +57,14 @@ function LogoStack({ entries }: { entries: IntegrationCatalogEntry[] }) {
           key={entry.slug}
           logo={entry.logo}
           size="sm"
-          className="shadow-[0_0_0_3px_color-mix(in_oklab,var(--foreground)_9%,transparent)] ring-2 ring-card"
+          className="shadow-[0_0_0_3px_color-mix(in_oklab,var(--foreground)_9%,transparent)] ring-2 ring-background"
         />
       ))}
     </span>
   );
 }
 
+/** One cell of the ruled pair: the logos, a line, the title and its text. */
 function Tile({
   href,
   eyebrow,
@@ -78,19 +82,19 @@ function Tile({
     <SpotlightLink
       href={href}
       className={cn(
-        cardClass,
-        interactiveCardClass,
-        "flex h-full min-w-0 flex-col gap-5 p-5 shadow-xs md:p-6 dark:shadow-none",
+        cellClass,
+        cellLinkClass,
+        "flex h-full min-w-0 flex-col gap-5 px-4 py-8 md:px-8",
       )}
     >
       <span className="flex items-center justify-between gap-3">
         <LogoStack entries={logos} />
-        <span className="truncate text-xs text-muted-foreground">
+        <span className="truncate font-mono text-xs text-muted-foreground">
           {eyebrow}
         </span>
       </span>
       <span className="flex min-w-0 flex-col gap-1.5">
-        <span className="flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground">
+        <span className={cn("flex items-center gap-2 text-lg", ITEM_TITLE)}>
           {title}
           <ArrowRight
             aria-hidden
@@ -106,18 +110,17 @@ function Tile({
 }
 
 /**
- * What used to be mixed into the directory: AI assistants (the MCP page),
- * plugins for other apps, and the APIs and libraries to build your own.
+ * What used to be mixed into the directory: AI assistants (the MCP page) and
+ * plugins for other apps as one ruled pair, then the APIs and libraries to
+ * build your own as a ruled grid under its heading.
  */
 export function IntegrationsMore() {
   const t = useTranslations("integrations.more");
   return (
     <>
-      <section
-        aria-label={t("label")}
-        className="border-b px-10 py-12 md:py-16"
-      >
-        <ul className="grid gap-4 md:grid-cols-2">
+      <section aria-label={t("label")} className="flex w-full flex-col">
+        <SectionStrip label={t("label")} />
+        <ul className="mx-6 grid gap-px bg-border md:grid-cols-2">
           <li className="min-w-0">
             <Tile
               href="/mcp"
@@ -142,17 +145,14 @@ export function IntegrationsMore() {
       <section
         id="build"
         aria-labelledby="build-heading"
-        className="scroll-mt-20 px-10 py-12 md:py-16"
+        className="flex w-full scroll-mt-20 flex-col"
       >
-        <div className="grid gap-8 rounded-2xl border bg-card p-6 shadow-xs md:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 dark:shadow-none">
-          <div className="flex min-w-0 flex-col justify-between gap-6">
-            <SectionHeading
-              id="build-heading"
-              eyebrow={t("buildEyebrow")}
-              title={t("buildTitle")}
-              description={t("buildDescription")}
-            />
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <SectionHeader
+          eyebrow={t("buildEyebrow")}
+          pattern="qr"
+          align="start"
+          action={
+            <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3">
               <Link
                 href={BUILD_YOUR_OWN}
                 className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
@@ -173,38 +173,45 @@ export function IntegrationsMore() {
                 <ExportSquare aria-hidden className="size-3.5" />
               </a>
             </div>
-          </div>
-          <ul className="grid content-start gap-2 sm:grid-cols-2">
-            {BUILD.map((entry) => (
-              <li key={entry.slug} className="min-w-0">
-                <SpotlightLink
-                  href={entry.canonicalPath ?? entry.docs ?? "/docs"}
-                  className={cn(
-                    "group flex h-full min-w-0 items-center gap-3 rounded-xl border bg-background/60 p-3 transition-colors hover:border-foreground/15 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 dark:bg-background/30",
-                  )}
-                >
-                  <IntegrationLogo logo={entry.logo} size="sm" />
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-sm font-medium text-foreground">
-                      {entry.name}
-                    </span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      {entry.slug in BUILD_LABELS
-                        ? t(
-                            `build.${BUILD_LABELS[entry.slug as keyof typeof BUILD_LABELS]}`,
-                          )
-                        : entry.tagline}
-                    </span>
+          }
+        >
+          <h2 id="build-heading" className={SECTION_TITLE}>
+            {t("buildTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("buildDescription")}</p>
+        </SectionHeader>
+        <ul className="mx-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {BUILD.map((entry) => (
+            <li key={entry.slug} className="min-w-0">
+              <SpotlightLink
+                href={entry.canonicalPath ?? entry.docs ?? "/docs"}
+                className={cn(
+                  cellClass,
+                  cellLinkClass,
+                  "flex h-full min-w-0 items-center gap-3 px-4 py-5",
+                )}
+              >
+                <IntegrationLogo logo={entry.logo} size="sm" />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className={cn("truncate text-sm", ITEM_TITLE)}>
+                    {entry.name}
                   </span>
-                  <ArrowRight
-                    aria-hidden
-                    className="size-3.5 shrink-0 text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
-                  />
-                </SpotlightLink>
-              </li>
-            ))}
-          </ul>
-        </div>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {entry.slug in BUILD_LABELS
+                      ? t(
+                          `build.${BUILD_LABELS[entry.slug as keyof typeof BUILD_LABELS]}`,
+                        )
+                      : entry.tagline}
+                  </span>
+                </span>
+                <ArrowRight
+                  aria-hidden
+                  className="size-3.5 shrink-0 text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
+                />
+              </SpotlightLink>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

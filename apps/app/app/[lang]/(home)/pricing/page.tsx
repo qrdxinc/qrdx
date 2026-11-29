@@ -51,8 +51,10 @@ const OPTIONS: PricingOptions = {
   invoiceRequests: isFeatureAvailable("invoiceRequests"),
 };
 
-/** What the plan cards (a client component) read from the catalog. */
+/** What the plan columns (a client component) read from the catalog. */
 const PRICING_CARD_NAMESPACES = [
+  // The name on the plans' opening strip (components/sections/section-strip.tsx)
+  "sections.plans",
   "pricing.plans",
   "pricing.header",
   "pricing.billing",
@@ -135,7 +137,7 @@ export default async function PricingPage({
   return (
     <main className="flex flex-col items-center justify-center divide-y divide-border min-h-screen w-full">
       <JsonLd data={pricingSchema(buildPricingDescription(OPTIONS))} />
-      {/* The plan cards are a client component: they get their copy. */}
+      {/* The plan columns are a client component: they get their copy. */}
       <NextIntlClientProvider
         messages={pickMessages(messages, [
           ...CHROME_NAMESPACES,

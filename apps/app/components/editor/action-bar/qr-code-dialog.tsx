@@ -358,7 +358,7 @@ function GetCode({ onLeave }: { onLeave: () => void }) {
 
           <TabsContent className="mt-0 space-y-4" value="api">
             {rest.unavailable ? (
-              <p className="bg-muted/40 text-muted-foreground rounded-lg border px-4 py-3 text-sm">
+              <p className="text-muted-foreground text-sm">
                 {rest.unavailable}
               </p>
             ) : (

@@ -189,7 +189,7 @@ export default async function PagesPage({
         <PageUsageMeter usage={usage} />
 
         {usage.used === 0 ? (
-          <Empty className="border">
+          <Empty>
             <EmptyHeader>
               <HairlineFigure
                 className="mx-auto mb-2 aspect-square w-32"
@@ -214,7 +214,7 @@ export default async function PagesPage({
           <div className="space-y-4">
             <PagesToolbar filters={filters} types={types} />
             {rows.length === 0 ? (
-              <p className="text-muted-foreground rounded-xl border py-10 text-center text-sm">
+              <p className="text-muted-foreground py-10 text-center text-sm">
                 {t("noPagesMatchTheseFilters")}
               </p>
             ) : (
@@ -227,11 +227,14 @@ export default async function PagesPage({
                 }))}
               >
                 {display.view === "cards" ? (
-                  <ul aria-label={t("pages")} className="space-y-2">
+                  <ul
+                    aria-label={t("pages")}
+                    className="divide-y overflow-hidden rounded-lg border"
+                  >
                     {rows.map((row) => (
                       <PageRow
                         as="li"
-                        className="bg-card flex items-center gap-3 rounded-xl border px-3 py-3 transition-colors sm:px-4"
+                        className="flex items-center gap-3 px-3 py-3 transition-colors sm:px-4"
                         id={row.page.id}
                         key={row.page.id}
                       >
@@ -240,7 +243,7 @@ export default async function PagesPage({
                           id={row.page.id}
                           title={row.title}
                         />
-                        <span className="bg-muted/50 text-muted-foreground grid size-8 shrink-0 place-items-center rounded-full border">
+                        <span className="bg-muted/50 text-muted-foreground grid size-8 shrink-0 place-items-center rounded-full">
                           <row.Icon aria-hidden className="size-4" />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -358,7 +361,7 @@ export default async function PagesPage({
                             </PageCheckboxCell>
                             <TableCell className="max-w-[240px] max-sm:max-w-[190px]">
                               <div className="flex min-w-0 items-center gap-2.5">
-                                <span className="bg-muted/50 text-muted-foreground grid size-7 shrink-0 place-items-center rounded-full border">
+                                <span className="bg-muted/50 text-muted-foreground grid size-7 shrink-0 place-items-center rounded-full">
                                   <row.Icon aria-hidden className="size-3.5" />
                                 </span>
                                 <Link

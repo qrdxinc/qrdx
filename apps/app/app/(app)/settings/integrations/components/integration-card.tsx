@@ -39,8 +39,9 @@ export function IntegrationCard({
   return (
     <Link
       href={`/settings/integrations/${slug}`}
+      // A tile in the grid: no box at rest, a soft fill on hover.
       className={cn(
-        "group relative flex h-full flex-col gap-3 rounded-xl border bg-card p-5 shadow-xs hover:border-foreground/15 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:shadow-none",
+        "group relative flex h-full flex-col gap-3 rounded-xl p-5 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         PRESSABLE,
       )}
     >

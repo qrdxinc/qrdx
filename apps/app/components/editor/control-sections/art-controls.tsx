@@ -54,6 +54,7 @@ import {
   DEFAULT_ART_STRENGTH,
 } from "./art-presets";
 import { OptionGrid, OptionGroupLabel } from "./option-tiles";
+import { toggleTileClass } from "./toggle-tile";
 
 // Same rules as the logo upload (components/editor/control-sections/logo-controls.tsx)
 const ALLOWED_ART_TYPES = [
@@ -257,7 +258,7 @@ export function ArtControls({
   return (
     <div className="space-y-4">
       {colorIssue && (
-        <div className="bg-muted/40 flex flex-col gap-2.5 rounded-lg border p-3">
+        <div className="flex flex-col gap-2.5">
           <p className="text-muted-foreground flex gap-2 text-xs" role="status">
             <InfoCircle aria-hidden="true" className="mt-px size-4 shrink-0" />
             {ART_COLOR_ISSUE_COPY[colorIssue]}
@@ -337,13 +338,13 @@ export function ArtControls({
               onValueChange={(id) => {
                 if (id) update({ ...art, variant: id as QRArtVariant });
               }}
+              spacing={2}
               type="single"
               value={variantOption(art.mode, art).id}
-              variant="outline"
             >
               {ART_VARIANT_OPTIONS[art.mode].map((option) => (
                 <ToggleGroupItem
-                  className="flex-1 text-xs"
+                  className={cn(toggleTileClass, "flex-1 text-xs")}
                   key={option.id}
                   value={option.id}
                 >
@@ -520,13 +521,13 @@ function ArtStrength({
           const next = ART_STRENGTHS.find((strength) => strength.id === id);
           if (next) onChange(next.value);
         }}
+        spacing={2}
         type="single"
         value={preset?.id ?? ""}
-        variant="outline"
       >
         {ART_STRENGTHS.map((strength) => (
           <ToggleGroupItem
-            className="flex-1 text-xs"
+            className={cn(toggleTileClass, "flex-1 text-xs")}
             key={strength.id}
             value={strength.id}
           >
@@ -624,7 +625,7 @@ function ArtScanScore({ art, style }: { art: QRArt; style: QRStyle }) {
   }, [qrProps]);
 
   return (
-    <div className="space-y-3 rounded-lg border p-3">
+    <div className="space-y-3 border-t pt-4">
       <div className="flex items-center gap-3">
         <QRCodeSVG
           {...withQRSize(qrProps, 240)}

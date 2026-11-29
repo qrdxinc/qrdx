@@ -11,13 +11,6 @@ import {
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Input } from "@repo/design-system/components/ui/input";
 import {
   Eye,
@@ -26,6 +19,7 @@ import {
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { PageSection } from "@/components/app-shell/page-section";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { CopyButton } from "../../_components/event-checkboxes";
 import { revealWebhookSecret, rotateWebhookSecret } from "../../_lib/actions";
@@ -74,16 +68,15 @@ export function EndpointSecret({
     });
 
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="px-4">
-        <CardTitle className="text-sm">{t("signingSecret")}</CardTitle>
-        <CardDescription>
-          {t.rich("verifyTheXQrdxSignature", {
-            code: (chunks) => <code className="font-mono">{chunks}</code>,
-          })}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-wrap items-center gap-2 px-4">
+    <PageSection
+      description={t.rich("verifyTheXQrdxSignature", {
+        code: (chunks) => <code className="font-mono">{chunks}</code>,
+      })}
+      id="signing-secret"
+      size="sm"
+      title={t("signingSecret")}
+    >
+      <div className="flex flex-wrap items-center gap-2">
         <Input
           aria-label={t("signingSecret")}
           className="min-w-0 flex-1 font-mono text-xs"
@@ -110,7 +103,7 @@ export function EndpointSecret({
           <RefreshCw />
           {t("rotate")}
         </Button>
-      </CardContent>
+      </div>
 
       <AlertDialog onOpenChange={setConfirmRotate} open={confirmRotate}>
         <AlertDialogContent>
@@ -128,6 +121,6 @@ export function EndpointSecret({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
+    </PageSection>
   );
 }

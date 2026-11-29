@@ -154,7 +154,7 @@ export default async function AuthorPage({ params }: PageProps) {
           </div>
         </div>
 
-        <BlogList posts={authorPosts} showCategories={false} />
+        <BlogList name="Posts" posts={authorPosts} showCategories={false} />
       </div>
     </section>
   );

@@ -18,14 +18,16 @@ import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { RegisterScannerServiceWorker } from "@/components/scanner/register-sw";
 import { Scanner } from "@/components/scanner/scanner";
-import {
-  type CardIcon,
-  cardClass,
-  IconTile,
-  SectionHeading,
-} from "@/components/sections/tools/cards";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
+import { type CardIcon, IconTile } from "@/components/sections/tools/cards";
 import { FaqList } from "@/components/sections/tools/faq-list";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -136,9 +138,10 @@ const SCANNER_MESSAGES = ["scanner"];
 
 export default async function ScanPage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "scan" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const webRisk = isWebRiskConfigured() ? "yes" : "no";
   const domains = isFeatureAvailable("customDomains") ? "yes" : "no";
@@ -193,34 +196,39 @@ export default async function ScanPage() {
 
       <section
         aria-label={t("toolLabel")}
-        className="w-full px-10 py-10"
+        className="flex w-full flex-col"
         data-scanner-tool=""
       >
-        <ClientMessages namespaces={SCANNER_MESSAGES}>
-          <Scanner />
-        </ClientMessages>
-        <RegisterScannerServiceWorker scope={scannerScope(locale)} />
+        <SectionStrip label={sections("tool")} />
+        <div className="px-10 py-10">
+          <ClientMessages namespaces={SCANNER_MESSAGES}>
+            <Scanner />
+          </ClientMessages>
+          <RegisterScannerServiceWorker scope={scannerScope(locale)} />
+        </div>
       </section>
 
-      <section
-        aria-labelledby="reads"
-        className="w-full px-10 py-12 flex flex-col gap-8"
-      >
-        <SectionHeading
-          id="reads"
+      <section aria-labelledby="reads" className="flex w-full flex-col">
+        <SectionHeader
           eyebrow={t("formatsEyebrow")}
-          title={t("readsTitle")}
-          description={t("readsDescription", { formats })}
-        />
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1">
+          pattern="scan"
+          align="start"
+        >
+          <h2 id="reads" className={SECTION_TITLE}>
+            {t("readsTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("readsDescription", { formats })}</p>
+        </SectionHeader>
+        {/* One ruled grid of content types, rail to rail. */}
+        <ul className="mx-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3 sm:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1">
           {CONTENT_TYPES.map((type) => (
             <li
               key={type.key}
-              className={cn(cardClass, "flex min-w-0 items-start gap-3.5 p-4")}
+              className="flex min-w-0 items-start gap-3.5 bg-background p-5"
             >
               <IconTile icon={type.icon} />
               <div className="flex min-w-0 flex-col gap-0.5">
-                <h3 className="text-sm font-medium text-foreground">
+                <h3 className={cn("text-sm", ITEM_TITLE)}>
                   {t(`types.${type.key}.name`)}
                 </h3>
                 <p className="text-sm leading-snug text-muted-foreground text-pretty">
@@ -232,55 +240,50 @@ export default async function ScanPage() {
         </ul>
       </section>
 
-      <section
-        aria-labelledby="safety"
-        className="w-full px-10 py-12 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-      >
-        <SectionHeading
-          id="safety"
-          eyebrow={t("safetyEyebrow")}
-          title={t("safetyTitle")}
-          description={t.rich("safetyDescription", {
-            generators: (chunks) => (
-              <LocaleLink href="/qr-code-generator" className={linkClass}>
-                {chunks}
-              </LocaleLink>
-            ),
-            editor: (chunks) => (
-              <LocaleLink href={playgroundHref()} className={linkClass}>
-                {chunks}
-              </LocaleLink>
-            ),
-            checker: (chunks) => (
-              <LocaleLink href="/tools/scan-checker" className={linkClass}>
-                {chunks}
-              </LocaleLink>
-            ),
-          })}
-          className="items-start self-start"
-        />
-        <ol className="flex flex-col gap-2">
+      <section aria-labelledby="safety" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("safetyEyebrow")} pattern="qr" align="start">
+          <h2 id="safety" className={SECTION_TITLE}>
+            {t("safetyTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>
+            {t.rich("safetyDescription", {
+              generators: (chunks) => (
+                <LocaleLink href="/qr-code-generator" className={linkClass}>
+                  {chunks}
+                </LocaleLink>
+              ),
+              editor: (chunks) => (
+                <LocaleLink href={playgroundHref()} className={linkClass}>
+                  {chunks}
+                </LocaleLink>
+              ),
+              checker: (chunks) => (
+                <LocaleLink href="/tools/scan-checker" className={linkClass}>
+                  {chunks}
+                </LocaleLink>
+              ),
+            })}
+          </p>
+        </SectionHeader>
+        <ol className="mx-auto w-full max-w-3xl px-10 py-12 md:py-16 [&>li+li]:border-t">
           {[
             t("safety1"),
             t("safety2"),
             t("safety3", { webRisk }),
             t("safety4"),
           ].map((step, index) => (
-            <li
-              key={step}
-              className={cn(cardClass, "flex gap-3.5 p-4 text-sm")}
-            >
-              <span className="grid size-7 shrink-0 place-items-center rounded-md border bg-muted/40 font-mono text-xs text-foreground/80">
-                {index + 1}
+            <li key={step} className="flex gap-4 py-5 text-sm">
+              <span className="pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+                {String(index + 1).padStart(2, "0")}
               </span>
               <span className="leading-relaxed text-muted-foreground text-pretty">
                 {step}
               </span>
             </li>
           ))}
-          <li className={cn(cardClass, "flex gap-3.5 p-4 text-sm")}>
-            <span className="grid size-7 shrink-0 place-items-center rounded-md border bg-muted/40 font-mono text-xs text-foreground/80">
-              5
+          <li className="flex gap-4 py-5 text-sm">
+            <span className="pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+              05
             </span>
             <span className="leading-relaxed text-muted-foreground text-pretty">
               {t.rich("safety5", {

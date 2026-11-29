@@ -139,7 +139,7 @@ export function FirstStepsCard({
   if (done === rows.length) return null;
 
   return (
-    <Card className="gap-0 p-0 shadow-xs">
+    <Card className="gap-0 p-0 shadow-none">
       <div className="flex items-start gap-3 px-5 pt-4 pb-3">
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-semibold tracking-tight">{t("title")}</h2>

@@ -11,18 +11,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useState, useTransition } from "react";
+import { PageSection } from "@/components/app-shell/page-section";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { pricingHref } from "@/lib/checkout-surface";
@@ -148,14 +142,12 @@ export function TwoFactorRequirementCard({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("twoStepVerification")}</CardTitle>
-        <CardDescription className="text-pretty">
-          {t("askEveryoneInWorkspacenameTo", { workspaceName })}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <PageSection
+      description={t("askEveryoneInWorkspacenameTo", { workspaceName })}
+      id="two-step-verification"
+      title={t("twoStepVerification")}
+    >
+      <div className="space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <Label htmlFor="require-two-factor">
@@ -173,11 +165,9 @@ export function TwoFactorRequirementCard({
           />
         </div>
         {note && (
-          <p className="text-muted-foreground rounded-lg border p-4 text-sm text-pretty">
-            {note}
-          </p>
+          <p className="text-muted-foreground text-sm text-pretty">{note}</p>
         )}
-      </CardContent>
+      </div>
 
       <AlertDialog
         onOpenChange={(open) => !(open || pending) && setAsking(false)}
@@ -211,6 +201,6 @@ export function TwoFactorRequirementCard({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
+    </PageSection>
   );
 }

@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 export interface AIPillActionButtonProps
   extends ComponentProps<typeof Button> {}
 
-/** Suggestion chip under the AI prompt box. */
+/** Suggestion chip under the AI prompt box: no edge, a soft fill on hover. */
 export function PillActionButton({
   className,
   children,
@@ -14,11 +14,11 @@ export function PillActionButton({
   return (
     <Button
       className={cn(
-        "text-muted-foreground hover:text-foreground shrink-0 gap-1.5 font-medium whitespace-nowrap shadow-none select-none active:scale-[0.97] [&>svg]:size-3.5",
+        "text-muted-foreground hover:text-foreground shrink-0 gap-1.5 rounded-full font-medium whitespace-nowrap select-none active:scale-[0.97] [&>svg]:size-3.5",
         className,
       )}
       size="sm"
-      variant="outline"
+      variant="ghost"
       {...props}
     >
       {children}

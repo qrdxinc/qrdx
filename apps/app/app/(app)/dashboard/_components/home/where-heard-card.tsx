@@ -49,7 +49,7 @@ export function WhereHeardCard() {
 
   if (state === "thanks") {
     return (
-      <Card className="p-5 shadow-xs" role="status">
+      <Card className="p-5 shadow-none" role="status">
         <p className="text-muted-foreground text-sm">{t("thanks")}</p>
       </Card>
     );
@@ -58,7 +58,7 @@ export function WhereHeardCard() {
   return (
     <Card
       aria-labelledby={headingId}
-      className="gap-3 p-5 shadow-xs"
+      className="gap-3 p-5 shadow-none"
       role="group"
     >
       <div className="flex items-start gap-3">

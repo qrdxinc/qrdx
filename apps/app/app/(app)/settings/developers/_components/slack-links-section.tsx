@@ -84,11 +84,11 @@ export function SlackLinksSection({
       </div>
 
       {!state.available ? (
-        <p className="text-muted-foreground rounded-xl border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("slackLinksArentAvailableOn")}
         </p>
       ) : links.length === 0 ? (
-        <p className="text-muted-foreground rounded-xl border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("noSlackAccountIsLinked")}
         </p>
       ) : (

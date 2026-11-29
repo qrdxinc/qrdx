@@ -4,13 +4,6 @@ import {
   AlertTitle,
 } from "@repo/design-system/components/ui/alert";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Card as CreditCard, Warning2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
@@ -21,6 +14,7 @@ import {
   upgradeAction,
 } from "@/app/(app)/settings/usage/_lib/meters";
 import { getPlanUsage } from "@/app/(app)/settings/usage/_lib/plan-usage";
+import { PageSection } from "@/components/app-shell/page-section";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
@@ -109,58 +103,70 @@ export default async function UsagePage({
         </Alert>
       )}
 
-      <Card>
-        <CardHeader className="gap-4 sm:flex sm:flex-row sm:items-start sm:justify-between">
-          <div className="space-y-1.5">
-            <CardTitle className="flex items-center gap-2 text-lg">
-              {previewEnds
-                ? t("proPreview.title")
-                : t("plannamePlan", { planName })}
-            </CardTitle>
-            <CardDescription>{planLine}</CardDescription>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {usage.hasBillingHistory && (
-              <Button
-                asChild
-                variant={subscription && !upgrade ? "default" : "outline"}
-              >
-                {/* A route handler that redirects to Polar, so no <Link>. */}
-                <a href="/settings/portal">
-                  <CreditCard aria-hidden />
-                  {t("manageBilling")}
-                </a>
-              </Button>
-            )}
-            {upgrade && (
-              <Button asChild variant={subscription ? "outline" : "default"}>
-                <Link href={upgrade.href}>{upgrade.label}</Link>
-              </Button>
-            )}
+      {/* The plan: a labelled section with its buttons on the right, no card. */}
+      <PageSection
+        action={
+          (usage.hasBillingHistory || upgrade || offerPreview) && (
+            <div className="flex flex-wrap gap-2">
+              {usage.hasBillingHistory && (
+                <Button
+                  asChild
+                  variant={subscription && !upgrade ? "default" : "outline"}
+                >
+                  {/* A route handler that redirects to Polar, so no <Link>. */}
+                  <a href="/settings/portal">
+                    <CreditCard aria-hidden />
+                    {t("manageBilling")}
+                  </a>
+                </Button>
+              )}
+              {upgrade && (
+                <Button asChild variant={subscription ? "outline" : "default"}>
+                  <Link href={upgrade.href}>{upgrade.label}</Link>
+                </Button>
+              )}
+              {offerPreview && (
+                <ProPreviewButton
+                  note={false}
+                  size="default"
+                  source="plan_usage"
+                />
+              )}
+            </div>
+          )
+        }
+        description={
+          <>
+            {planLine}
             {offerPreview && (
-              <ProPreviewButton
-                note={false}
-                size="default"
-                source="plan_usage"
-              />
+              <>
+                <br />
+                {tPreview("note")}
+              </>
             )}
-          </div>
-        </CardHeader>
+          </>
+        }
+        id="plan"
+        title={
+          previewEnds ? t("proPreview.title") : t("plannamePlan", { planName })
+        }
+      >
         {previewEnds && (
-          <CardContent className="space-y-3 border-t pt-4 text-sm">
+          <div className="space-y-3 text-sm">
             <p className="text-muted-foreground text-pretty">
               {t("proPreview.whenItEnds")}
             </p>
             {usage.checkoutOpen.pro && (
               <>
                 <p>{t("proPreview.buyToKeep")}</p>
-                <CheckoutButtons plan="pro" surface="pro_preview" />
+                <div className="max-w-md">
+                  <CheckoutButtons plan="pro" surface="pro_preview" />
+                </div>
               </>
             )}
-          </CardContent>
+          </div>
         )}
-        <CardContent className="text-muted-foreground border-t pt-4 text-sm">
-          {offerPreview && <p className="mb-2">{tPreview("note")}</p>}
+        <p className="text-muted-foreground text-sm">
           {t.rich("limitsOnlyStopNewThings", {
             link: (chunks) => (
               <Link
@@ -171,28 +177,25 @@ export default async function UsagePage({
               </Link>
             ),
           })}
-        </CardContent>
-      </Card>
+        </p>
+      </PageSection>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("usage")}</CardTitle>
-          <CardDescription>
-            {t("countedForName", { name: usage.workspace.name })}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pt-0">
-          <UsageMeters
-            context={{
-              plan: usage.plan,
-              canUpgrade: usage.canChangePlan,
-              checkoutOpen: usage.checkoutOpen,
-              caps: usage.caps,
-            }}
-            meters={usage.meters}
-          />
-        </CardContent>
-      </Card>
+      <PageSection
+        className="space-y-0"
+        description={t("countedForName", { name: usage.workspace.name })}
+        id="usage"
+        title={t("usage")}
+      >
+        <UsageMeters
+          context={{
+            plan: usage.plan,
+            canUpgrade: usage.canChangePlan,
+            checkoutOpen: usage.checkoutOpen,
+            caps: usage.caps,
+          }}
+          meters={usage.meters}
+        />
+      </PageSection>
     </div>
   );
 }

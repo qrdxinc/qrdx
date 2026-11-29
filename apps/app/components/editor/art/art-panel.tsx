@@ -4,6 +4,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@repo/design-system/components/ui/toggle-group";
+import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import type { QRArtMode } from "qrdx/types";
 import { useCallback } from "react";
@@ -12,6 +13,7 @@ import {
   ArtControls,
   useVectorArt,
 } from "@/components/editor/control-sections/art-controls";
+import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { InfoHint } from "@/components/help/info-hint";
 import { usePostLoginAction } from "@/lib/hooks/use-post-login-action";
 import { resolveArtMode, useArtSessionStore } from "@/store/art-session-store";
@@ -77,21 +79,33 @@ export function ArtPanel({ styles, onChange }: ArtPanelProps) {
         aria-label={t("artMode")}
         className="w-full"
         onValueChange={choose}
+        spacing={2}
         type="single"
         value={mode}
-        variant="outline"
       >
-        <ToggleGroupItem className="flex-1 px-1 text-xs" value="off">
+        <ToggleGroupItem
+          className={cn(toggleTileClass, "flex-1 px-1 text-xs")}
+          value="off"
+        >
           {t("off")}
         </ToggleGroupItem>
-        <ToggleGroupItem className="flex-1 px-1 text-xs" value="logo">
+        <ToggleGroupItem
+          className={cn(toggleTileClass, "flex-1 px-1 text-xs")}
+          value="logo"
+        >
           {t("logoQr")}
         </ToggleGroupItem>
-        <ToggleGroupItem className="flex-1 px-1 text-xs" value="halftone">
+        <ToggleGroupItem
+          className={cn(toggleTileClass, "flex-1 px-1 text-xs")}
+          value="halftone"
+        >
           {t("imageQr")}
         </ToggleGroupItem>
         {aiArt && (
-          <ToggleGroupItem className="flex-1 px-1 text-xs" value="ai">
+          <ToggleGroupItem
+            className={cn(toggleTileClass, "flex-1 px-1 text-xs")}
+            value="ai"
+          >
             {t("aiArt")}
           </ToggleGroupItem>
         )}

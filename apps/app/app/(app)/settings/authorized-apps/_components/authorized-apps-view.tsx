@@ -55,7 +55,7 @@ export function AuthorizedAppsView({ apps }: { apps: AuthorizedAppView[] }) {
       />
 
       {apps.length === 0 ? (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <HairlineFigure
               className="mx-auto mb-2 h-28 w-40"

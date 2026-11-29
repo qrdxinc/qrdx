@@ -3,6 +3,7 @@ import { GithubLogo } from "@repo/design-system/components/icons";
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Card } from "@repo/design-system/components/ui/card";
+import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import {
   ArrangeHorizontal,
@@ -25,6 +26,7 @@ import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
 import {
   CardGrid,
   type CardIcon,
+  cellClass,
   IconTile,
   LinkCard,
   SectionHeading,
@@ -355,9 +357,12 @@ export default async function OpenSourcePage() {
           eyebrow={t("waysEyebrow")}
           title={t("waysTitle")}
         />
-        <CardGrid count={ways.length}>
+        <CardGrid count={ways.length} className="border">
           {ways.map((way) => (
-            <Card key={way.key} className="h-full gap-3 p-5">
+            <div
+              key={way.key}
+              className={cn(cellClass, "flex h-full flex-col gap-3 p-5")}
+            >
               <IconTile icon={way.icon} />
               <div className="flex min-w-0 flex-col gap-1.5">
                 <h3 className="font-medium text-foreground">
@@ -378,7 +383,7 @@ export default async function OpenSourcePage() {
                   </Link>
                 ))}
               </div>
-            </Card>
+            </div>
           ))}
         </CardGrid>
       </section>
@@ -428,9 +433,12 @@ export default async function OpenSourcePage() {
           eyebrow={t("licenseEyebrow")}
           title={t("licenseTitle")}
         />
-        <CardGrid count={licenses.length}>
+        <CardGrid count={licenses.length} className="border">
           {licenses.map((license) => (
-            <Card key={license.key} className="h-full gap-2 p-5">
+            <div
+              key={license.key}
+              className={cn(cellClass, "flex h-full flex-col gap-2 p-5")}
+            >
               <h3 className="font-medium text-foreground">
                 {t(`licenses.${license.key}Title`)}
               </h3>
@@ -441,7 +449,7 @@ export default async function OpenSourcePage() {
                     })
                   : t(`licenses.${license.key}Body`)}
               </p>
-            </Card>
+            </div>
           ))}
         </CardGrid>
         <p className="text-sm text-muted-foreground">{t("licenseNote")}</p>
@@ -479,7 +487,7 @@ export default async function OpenSourcePage() {
         className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
       >
         <SectionHeading id="more" title={t("moreTitle")} />
-        <CardGrid count={more.length}>
+        <CardGrid count={more.length} className="border">
           {more.map(({ href, key, icon }) => (
             <LinkCard
               key={key}

@@ -286,11 +286,11 @@ function VariantStrip({
           aria-label={`Variation ${index + 1}${index === best ? ", best to scan" : ""}`}
           aria-selected={index === selected}
           className={cn(
-            "relative aspect-square shrink-0 overflow-hidden rounded-lg border transition-[border-color,box-shadow]",
+            "relative aspect-square shrink-0 overflow-hidden rounded-lg ring-1 ring-black/5 transition-shadow dark:ring-white/10",
             compact ? "size-9" : "size-16",
             index === selected
-              ? "border-foreground ring-foreground/15 ring-2"
-              : "hover:border-foreground/30",
+              ? "ring-2 ring-foreground dark:ring-foreground"
+              : "hover:ring-foreground/30 dark:hover:ring-foreground/30",
           )}
           key={`${item.seed}-${index}`}
           onClick={() => select(index)}

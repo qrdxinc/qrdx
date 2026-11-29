@@ -71,7 +71,7 @@ export default async function ThemesPage() {
       </PageHeader>
 
       {limited && atLimit && (
-        <div className="bg-muted/40 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
           <p className="text-sm">
             {t("theValuePlanIncludesLimit", {
               value: PLAN_NAMES[personalPlan],

@@ -205,11 +205,11 @@ export function ApiKeysSection({
       </div>
 
       {!state.available ? (
-        <p className="text-muted-foreground rounded-xl border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("apiKeysArentAvailableOn")}
         </p>
       ) : keys.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border px-6 py-10 text-center">
+        <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
           {emptyFigure}
           <div className="space-y-1">
             <p className="text-sm font-medium">{t("noApiKeysYet")}</p>

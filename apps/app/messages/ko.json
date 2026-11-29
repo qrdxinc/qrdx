@@ -2623,7 +2623,7 @@
       "mcpTitle": "AI 어시스턴트에서 QRdx 사용하기",
       "mcpDescription": "Claude, ChatGPT, Cursor, VS Code 등 MCP 앱에서 대화 중에 스타일이 적용된 QR 코드와 Wi-Fi, 연락처, 이메일 페이로드를 만들 수 있어요.",
       "pluginsEyebrow": "플러그인 {count, number}개 · 오픈 소스",
-      "pluginsTitle": "Chrome, Figma, Raycast, Canva에서 만나는 QRdx",
+      "pluginsTitle": "Chrome, Figma, Raycast, Canva, Google Workspace에서 쓰는 QRdx",
       "pluginsDescription": "지금 보고 있는 페이지의 코드를 만들거나, 디자인에 벡터 코드를 삽입하거나, 런처에서 바로 생성할 수 있어요.",
       "buildEyebrow": "개발자",
       "buildTitle": "QRdx로 개발하기",
@@ -2672,13 +2672,14 @@
     "metaDescription": "사용하는 도구를 떠나지 않고 스타일 QR 코드를 만드세요. Chrome 확장 프로그램, Figma 플러그인, Raycast 확장 프로그램, Canva 앱을 제공합니다. 무료 오픈 소스이며 계정이 필요 없습니다.",
     "crumb": "플러그인",
     "title": "이미 쓰고 있는 앱 안에서 만드는 QR 코드",
-    "intro": "Chrome에서 보고 있는 페이지의 코드를 만들고, Figma 디자인에 벡터 코드를 삽입하고, Raycast 런처에서 바로 생성하고, Canva 디자인에 추가해 보세요. 네 가지 모두 무료 오픈 소스이며 QRdx 계정이 필요하지 않습니다.",
+    "intro": "Chrome에서 보고 있는 페이지의 코드를 만들거나, Figma 디자인에 벡터 코드를 넣거나, Raycast 런처에서 코드를 생성하거나, Canva 디자인에 코드를 추가하거나, Google 문서, 스프레드시트, 프레젠테이션에 코드를 넣을 수 있어요. 다섯 가지 모두 무료 오픈 소스이고, QRdx 계정이 필요하지 않아요.",
     "badges": "무료 · 계정 불필요 · 오픈 소스(MIT)",
     "kinds": {
       "chrome": "브라우저 확장 프로그램",
       "figma": "Figma 플러그인",
       "raycast": "Raycast 확장 프로그램",
-      "canva": "Canva 앱"
+      "canva": "Canva 앱",
+      "google-workspace": "문서, 스프레드시트, 프레젠테이션용 부가 기능"
     },
     "runsOn": "실행 환경",
     "getIt": "{store}에서 받기",
@@ -2706,11 +2707,11 @@
       "storeListed": "{names}은(는) {count, plural, one {{store}에 등록되어 있어요} other {각 스토어에 등록되어 있어요}}.",
       "storeSource": "{names}은(는) 아직 {count, plural, one {등록되지 않았어요} other {등록되지 않았어요}}. 그때까지는 오픈소스 QRdx 저장소에서 몇 가지 명령어로 빌드할 수 있습니다. 방법은 이 페이지와 GitHub의 각 플러그인 폴더에 나와 있습니다.",
       "accountQuestion": "QRdx 계정이 필요한가요?",
-      "accountAnswer": "아니요. 플러그인은 무료이며 계정 없이 사용할 수 있습니다. 각 플러그인은 qrdx.dev의 전체 편집기로 연결됩니다(Chrome과 Raycast에서는 Open in QRdx, Figma와 Canva에서는 More options). 여기서 로그인하면 인쇄한 후에도 수정할 수 있는 동적 QR 코드를 만들 수 있습니다.",
+      "accountAnswer": "아니요. 플러그인은 무료이며 계정 없이 작동해요. 각 플러그인은 qrdx.dev로 연결되고, 그곳에서 로그인하면 인쇄한 뒤에도 수정할 수 있는 동적 QR 코드를 사용할 수 있어요. Chrome과 Raycast의 QRdx에서 열기, Figma와 Canva의 더 많은 옵션은 전체 편집기를 열고, Google Workspace 부가 기능의 동적 코드 만들기는 동적 QR 코드에 관한 페이지를 열어요. Raycast 확장 프로그램은 계정의 API 키로 동적 QR 코드를 목록으로 보고, 만들고, 수정하고, 스캔 수도 보여 줄 수 있어요.",
       "dataQuestion": "플러그인이 내 데이터를 어딘가로 보내나요?",
-      "dataAnswer": "Chrome 확장 프로그램과 Figma 플러그인은 네트워크 요청을 보내지 않습니다. QR 코드는 qrdx 라이브러리가 사용자의 기기에서 그립니다. Raycast 확장 프로그램은 저장한 코드를 Raycast의 로컬 저장소에 보관하며, Generate QR with AI는 입력한 설명을 Raycast AI로 보냅니다. Canva 앱은 패널에서 코드를 그린 뒤 이미지로 디자인에 추가합니다. 플러그인에서 Playground를 열 때는 웹 주소만 링크의 # 뒤에 담겨 전달되며, 브라우저는 이 부분을 서버로 보내지 않습니다.",
+      "dataAnswer": "Chrome 확장 프로그램과 Figma 플러그인은 네트워크 요청을 보내지 않아요. 코드는 qrdx 라이브러리가 사용자의 기기에서 그려요. Raycast 확장 프로그램은 저장한 코드를 Raycast의 로컬 저장소에 보관하고, AI로 QR 생성은 입력한 설명을 Raycast AI로 보내며, API 키가 있으면 동적 코드 명령이 api.qrdx.dev의 API를 호출해요. Canva 앱은 패널에서 코드를 그린 뒤 이미지로 디자인에 추가해요. Google Workspace 부가 기능은 입력한 내용을 api.qrdx.dev의 Image API로 보내 코드를 그린 다음, 그 이미지를 파일에 저장해요. =IMAGE() 수식을 쓰면 Google 스프레드시트가 셀의 텍스트와 함께 해당 API에서 각 코드를 불러와요. 둘 다 데이터베이스에는 보관되지 않아요. 플러그인에서 Playground를 열 때는 링크의 # 뒤에 웹 주소만 함께 전달되며, 브라우저는 이 부분을 서버로 보내지 않아요.",
       "changeQuestion": "코드를 추가한 뒤에 바꿀 수 있나요?",
-      "changeAnswer": "Figma에서는 코드를 선택하고 Edit QR code를 클릭하거나, Replace selected QR를 사용하면 크기와 위치를 그대로 유지할 수 있습니다. Raycast에서는 저장한 코드를 편집하고 다시 내보낼 수 있습니다. Chrome과 Canva에서는 새 코드를 만들어 주세요. 인쇄한 코드의 링크를 나중에 바꾸고 싶다면 QRdx 대시보드의 동적 QR 코드를 사용하세요."
+      "changeAnswer": "Figma에서는 코드를 선택하고 QR 코드 편집을 클릭하거나, 선택한 QR 교체를 사용해 크기와 위치를 그대로 유지하세요. Raycast에서는 저장한 코드를 수정하고 다시 내보낼 수 있어요. Google Workspace 부가 기능이 =IMAGE() 수식으로 스프레드시트에 추가한 코드는 셀을 수정하면 함께 바뀌어요. Chrome과 Canva에서, 또는 부가 기능이 삽입한 이미지는 새 코드를 만들어야 해요. 인쇄한 코드의 링크를 나중에 바꾸고 싶다면 QRdx 대시보드의 동적 QR 코드를 사용하세요."
     }
   },
   "mcp": {
@@ -6843,6 +6844,7 @@
           "theQrdxBotIsIn": "QRdx 봇이 Slack 워크스페이스에 추가되었어요. 거기서 /qr을 사용해 보세요.",
           "failedToConnectName": "{name} 연결에 실패했어요",
           "nameIsntAvailableRightNow": "{name}을(를) 지금은 사용할 수 없어요. 나중에 다시 시도해 주세요.",
+          "nameRegionNotSupported": "{name} 계정이 QRdx가 아직 연결하지 않는 데이터 센터에 있어요.",
           "failedToInitiateConnection": "연결을 시작하지 못했어요",
           "failedToConnectIntegration": "통합 연결에 실패했어요",
           "nameDisconnectedAndQrdxsAccess": "{name} 연결을 해제하고 QRdx의 접근 권한을 취소했어요",
@@ -6868,6 +6870,7 @@
           "members": "멤버",
           "contacts": "연락처",
           "persons": "사람",
+          "leads": "리드",
           "pickAnAudience": "오디언스 선택",
           "qrSpringMenu": "qr, spring-menu",
           "nameFieldForLabel": "{label}의 {name} 필드",
@@ -6875,6 +6878,8 @@
           "newResponsesAddOrUpdate": "새 응답은 오디언스의 멤버를 추가하거나 업데이트해요. 답변이 있고 매핑된 질문만 전송돼요.",
           "newResponsesCreateOrUpdate": "새 응답은 이메일을 기준으로 연락처를 만들거나 업데이트해요. 답변이 있고 매핑된 질문만 전송돼요.",
           "newResponsesCreateOrUpdatePerson": "새 응답이 들어오면 이메일을 기준으로 사람 정보를 만들거나 업데이트해요. 답변이 있고 매핑된 질문만 전송돼요.",
+          "newResponsesCreateOrUpdateLead": "새 응답은 이메일 기준으로 리드를 만들거나 업데이트해요. 답변이 있고 매핑된 질문만 전송돼요.",
+          "zohoLastNameHelp": "Zoho CRM에서 리드를 만들려면 성이 필요해요. 응답에 성이 없으면 QRdx는 먼저 성 없이 리드를 보내고, Zoho CRM이 그렇게 만들 수 없을 때만 이름을 사용해요. 이름도 없으면 이메일에서 @ 앞부분을 사용해요.",
           "addALeadForEveryResponse": "모든 응답에 리드 추가",
           "addALeadHelp": "응답이 들어올 때마다 해당 사람과 연결된 리드도 추가되며, Pipedrive의 리드 수신함에 표시돼요.",
           "on": "켜짐",
@@ -8759,7 +8764,7 @@
             "countedForName": "{name} 기준으로 집계돼요.",
             "proPreview": {
               "title": "Pro 미리보기",
-              "endsOn": "Pro 미리보기는 {date}에 종료돼요.",
+              "endsOn": "{date}에 종료돼요.",
               "whenItEnds": "종료되어도 작동이 멈추는 것은 없어요. 코드는 계속 리디렉션되고, 새로 만드는 항목은 다시 무료 플랜의 한도에 포함돼요. 미리보기 기간에도 AI 아트와 AI 채팅은 무료 플랜의 제공량으로 유지돼요.",
               "buyToKeep": "이후에도 Pro를 계속 사용하려면 여기에서 구매하세요."
             }

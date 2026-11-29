@@ -9,7 +9,7 @@ const CARDS = [0, 1, 2, 3, 4, 5, 6, 7];
 /**
  * The themes page's skeleton (themes/_components/themes-manager.tsx and
  * theme-card.tsx): the header with its badges and New theme, the search
- * and sort row, a section heading and the grid of theme cards.
+ * and sort row, a section heading and the grid of theme tiles.
  */
 export default function ThemesLoading() {
   return (
@@ -37,14 +37,11 @@ export default function ThemesLoading() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {CARDS.map((card) => (
-              <div
-                className="bg-card overflow-hidden rounded-xl border shadow-sm"
-                key={card}
-              >
-                <div className="bg-muted/40 flex items-center justify-center p-6">
+              <div className="flex flex-col rounded-xl" key={card}>
+                <div className="bg-muted/40 flex items-center justify-center rounded-xl p-6">
                   <Skeleton className="size-32 rounded-md" />
                 </div>
-                <div className="bg-background flex items-center justify-between gap-2 border-t p-3">
+                <div className="flex items-center justify-between gap-2 p-3">
                   <div className="min-w-0 space-y-1.5 py-0.5">
                     <Skeleton className="h-4 w-24" />
                     <Skeleton className="h-3 w-16" />

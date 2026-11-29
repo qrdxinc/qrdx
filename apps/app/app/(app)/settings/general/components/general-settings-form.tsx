@@ -3,18 +3,12 @@
 import type { UserSettings } from "@repo/database/schema";
 import { toast } from "@repo/design-system";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { updateUserSettings } from "@/actions/user-settings";
+import { PageSection } from "@/components/app-shell/page-section";
 import { useUserSettings } from "@/lib/hooks/use-user-settings";
 
 interface GeneralSettingsFormProps {
@@ -58,32 +52,26 @@ export function GeneralSettingsForm({
     keyboardShortcuts !== (initialSettings?.keyboardShortcuts ?? true);
 
   return (
-    <div className="space-y-6">
-      <Card>
-        <CardHeader className="sr-only">
-          <CardTitle>{t("keyboardShortcuts")}</CardTitle>
-          <CardDescription>
-            {t("controlKeyboardShortcutsThroughoutThe")}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <Label htmlFor="keyboard-shortcuts">
-                {t("enableKeyboardShortcuts")}
-              </Label>
-              <p className="text-muted-foreground text-sm">
-                {t("allowKeyboardShortcutsForQuick")}
-              </p>
-            </div>
-            <Switch
-              id="keyboard-shortcuts"
-              checked={keyboardShortcuts}
-              onCheckedChange={setKeyboardShortcuts}
-            />
-          </div>
-        </CardContent>
-      </Card>
+    <PageSection
+      description={t("controlKeyboardShortcutsThroughoutThe")}
+      id="keyboard-shortcuts-section"
+      title={t("keyboardShortcuts")}
+    >
+      <div className="flex items-center justify-between gap-4">
+        <div className="space-y-0.5">
+          <Label htmlFor="keyboard-shortcuts">
+            {t("enableKeyboardShortcuts")}
+          </Label>
+          <p className="text-muted-foreground text-sm">
+            {t("allowKeyboardShortcutsForQuick")}
+          </p>
+        </div>
+        <Switch
+          id="keyboard-shortcuts"
+          checked={keyboardShortcuts}
+          onCheckedChange={setKeyboardShortcuts}
+        />
+      </div>
 
       {hasChanges && (
         <div className="flex justify-end">
@@ -92,6 +80,6 @@ export function GeneralSettingsForm({
           </Button>
         </div>
       )}
-    </div>
+    </PageSection>
   );
 }

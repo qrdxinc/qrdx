@@ -7640,7 +7640,7 @@
     "status": "machine"
   },
   "integrations.more.pluginsTitle": {
-    "source": "6826e04e9071",
+    "source": "a76a411db191",
     "status": "machine"
   },
   "integrations.more.pluginsDescription": {
@@ -7800,7 +7800,7 @@
     "status": "machine"
   },
   "plugins.intro": {
-    "source": "7b3cae032605",
+    "source": "ec4591da642a",
     "status": "machine"
   },
   "plugins.badges": {
@@ -7821,6 +7821,10 @@
   },
   "plugins.kinds.canva": {
     "source": "ed39276ec5e6",
+    "status": "machine"
+  },
+  "plugins.kinds.google-workspace": {
+    "source": "5c9640cb00b7",
     "status": "machine"
   },
   "plugins.runsOn": {
@@ -7924,7 +7928,7 @@
     "status": "machine"
   },
   "plugins.faq.accountAnswer": {
-    "source": "dc77eaae21b6",
+    "source": "ff5178408f49",
     "status": "machine"
   },
   "plugins.faq.dataQuestion": {
@@ -7932,7 +7936,7 @@
     "status": "machine"
   },
   "plugins.faq.dataAnswer": {
-    "source": "54e0926321d8",
+    "source": "c31a4a39b18d",
     "status": "machine"
   },
   "plugins.faq.changeQuestion": {
@@ -7940,7 +7944,7 @@
     "status": "machine"
   },
   "plugins.faq.changeAnswer": {
-    "source": "b5314d441534",
+    "source": "4a81dbe38109",
     "status": "machine"
   },
   "mcp.metaTitle": {
@@ -21231,6 +21235,10 @@
     "source": "a0684aabf68d",
     "status": "machine"
   },
+  "app.settings.integrations.integrationDetail.nameRegionNotSupported": {
+    "source": "b30b351730f2",
+    "status": "machine"
+  },
   "app.settings.integrations.integrationDetail.failedToInitiateConnection": {
     "source": "8a63967db33f",
     "status": "machine"
@@ -21323,6 +21331,10 @@
     "source": "d39245fa8f8a",
     "status": "machine"
   },
+  "app.settings.integrations.responseSinkPanel.leads": {
+    "source": "aef450dc78ea",
+    "status": "machine"
+  },
   "app.settings.integrations.responseSinkPanel.pickAnAudience": {
     "source": "efcb6cb7c830",
     "status": "machine"
@@ -21349,6 +21361,14 @@
   },
   "app.settings.integrations.responseSinkPanel.newResponsesCreateOrUpdatePerson": {
     "source": "6ab1759c002f",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.newResponsesCreateOrUpdateLead": {
+    "source": "634a7749d994",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.zohoLastNameHelp": {
+    "source": "c0af6c01a42c",
     "status": "machine"
   },
   "app.settings.integrations.responseSinkPanel.addALeadForEveryResponse": {
@@ -27896,7 +27916,7 @@
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.endsOn": {
-    "source": "70c49fc8c3d7",
+    "source": "138801b49890",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.whenItEnds": {

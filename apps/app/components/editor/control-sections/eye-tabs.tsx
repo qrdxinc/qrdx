@@ -60,7 +60,7 @@ export function EyeTabs({
     <>
       <div
         aria-label={t("whichEye")}
-        className="grid grid-cols-3 gap-1 rounded-lg border p-1"
+        className="grid grid-cols-3 gap-1"
         role="tablist"
       >
         {EYE_POSITIONS.map((eye, index) => (

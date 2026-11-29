@@ -1,14 +1,8 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import Link from "next/link";
 import { formatNumber } from "@/app/(app)/dashboard/codes/_components/format";
 import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { PageSection } from "@/components/app-shell/page-section";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { cheapestPlanWith, getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
@@ -129,16 +123,16 @@ export async function PreciseLocationsCard({
   if (!body) return null;
 
   return (
-    <Card className="gap-4 py-4" id="precise-locations">
-      <CardHeader className="px-4">
-        <CardTitle>{t("preciseLocations")}</CardTitle>
-        <CardDescription>
-          {since
-            ? t("sharedByScannersWhoAllowedSince", { date: since })
-            : t("sharedByScannersWhoAllowed", { days })}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="px-4">{body}</CardContent>
-    </Card>
+    <PageSection
+      description={
+        since
+          ? t("sharedByScannersWhoAllowedSince", { date: since })
+          : t("sharedByScannersWhoAllowed", { days })
+      }
+      id="precise-locations"
+      title={t("preciseLocations")}
+    >
+      {body}
+    </PageSection>
   );
 }

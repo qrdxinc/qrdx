@@ -33,7 +33,7 @@ export function BlogCard({
     <Link
       href={`/blog/${slug}`}
       className={cn(
-        "group w-full h-full flex flex-col border-r border-b border-border transition-colors duration-200 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40",
+        "group flex h-full w-full flex-col border-r border-b transition-colors duration-200 hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40",
         featured && "col-span-full md:grid md:grid-cols-2",
       )}
     >
@@ -58,19 +58,19 @@ export function BlogCard({
       </div>
       <div
         className={cn(
-          "flex flex-1 flex-col justify-between p-6",
-          featured && "md:p-10",
+          "flex flex-1 flex-col justify-between px-4 py-6",
+          featured && "md:px-10 md:py-10",
         )}
       >
         <div>
           {featured && (
-            <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="mb-3 font-mono text-xs text-muted-foreground">
               Latest post
             </p>
           )}
           <h2
             className={cn(
-              "line-clamp-2 font-semibold tracking-tight text-balance text-foreground",
+              "line-clamp-2 font-medium tracking-tight text-balance text-foreground",
               featured ? "text-2xl md:text-3xl" : "text-lg",
             )}
           >

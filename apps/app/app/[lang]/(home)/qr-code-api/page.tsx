@@ -1,6 +1,6 @@
 import { CANONICAL_ORIGIN } from "@repo/config";
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
-import { Card } from "@repo/design-system/components/ui/card";
+import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import {
   ArrowRight2,
@@ -22,16 +22,23 @@ import { BODY_PATTERN } from "qrdx/types";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
 import {
   CardGrid,
   type CardIcon,
+  cellClass,
   IconTile,
   LinkCard,
-  SectionHeading,
   textLinkClass,
 } from "@/components/sections/tools/cards";
 import { FaqList } from "@/components/sections/tools/faq-list";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { apiBaseUrl } from "@/lib/agents/hosts";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -106,9 +113,10 @@ const LIMIT_ICONS = {
 
 export default async function QrCodeApiPage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "qrCodeApi" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const pageUrl = new URL(localizeHref("/qr-code-api", locale), baseUrl);
   const freeDynamicCodes = getPlanLimits("free").dynamicCodes;
@@ -310,48 +318,52 @@ export default async function QrCodeApiPage() {
         </div>
       </ToolHero>
 
-      <section
-        aria-labelledby="builder"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="builder"
+      <section aria-labelledby="builder" className="flex w-full flex-col">
+        <SectionHeader
           eyebrow={t("builderEyebrow")}
-          title={t("builderTitle")}
-          description={t("builderDescription")}
-        />
-        <ClientMessages namespaces={["qrCodeApi.builder", "codeSnippet"]}>
-          <UrlBuilder
-            apiBase={API}
-            previewBase="/api/v1"
-            formats={qrImageFormats}
-            bodies={BODY_PATTERN}
-            logoIcons={LOGO_ICON_IDS}
-            sizeMin={QR_SIZE_MIN}
-            sizeMax={QR_SIZE_MAX}
-            dataMax={QR_DATA_MAX_LENGTH}
-            perMinute={perMinute}
-            initial={{
-              ...API_DEFAULTS,
-              data: CANONICAL_ORIGIN,
-              logoIcon: "none",
-            }}
-          />
-        </ClientMessages>
+          pattern="scan"
+          align="start"
+        >
+          <h2 id="builder" className={SECTION_TITLE}>
+            {t("builderTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("builderDescription")}</p>
+        </SectionHeader>
+        <div className="px-10 py-12 md:py-16">
+          <ClientMessages namespaces={["qrCodeApi.builder", "codeSnippet"]}>
+            <UrlBuilder
+              apiBase={API}
+              previewBase="/api/v1"
+              formats={qrImageFormats}
+              bodies={BODY_PATTERN}
+              logoIcons={LOGO_ICON_IDS}
+              sizeMin={QR_SIZE_MIN}
+              sizeMax={QR_SIZE_MAX}
+              dataMax={QR_DATA_MAX_LENGTH}
+              perMinute={perMinute}
+              initial={{
+                ...API_DEFAULTS,
+                data: CANONICAL_ORIGIN,
+                logoIcon: "none",
+              }}
+            />
+          </ClientMessages>
+        </div>
       </section>
 
-      <section
-        aria-labelledby="examples"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="examples"
+      <section aria-labelledby="examples" className="flex w-full flex-col">
+        <SectionHeader
           eyebrow={t("examplesEyebrow")}
-          title={t("examplesTitle")}
-          description={t("examplesDescription")}
-        />
+          pattern="qr"
+          align="start"
+        >
+          <h2 id="examples" className={SECTION_TITLE}>
+            {t("examplesTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("examplesDescription")}</p>
+        </SectionHeader>
         <ClientMessages namespaces={["codeSnippet"]}>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-4 px-10 py-12 md:py-16 lg:grid-cols-2">
             {(["markdown", "html", "curl", "js"] as const).map((key) => (
               <CodeSnippet
                 key={key}
@@ -364,41 +376,45 @@ export default async function QrCodeApiPage() {
         </ClientMessages>
       </section>
 
-      <section
-        aria-labelledby="parameters"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="parameters"
+      <section aria-labelledby="parameters" className="flex w-full flex-col">
+        <SectionHeader
           eyebrow={t("paramsEyebrow")}
-          title={t("paramsTitle")}
-          description={t.rich("paramsDescription", {
-            link: (chunks) => (
-              <Link
-                href="/docs/developers/image-api#parameters"
-                className={textLinkClass}
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
-        />
-        <div className="overflow-x-auto rounded-xl border bg-card shadow-sm">
+          pattern="topo"
+          align="start"
+        >
+          <h2 id="parameters" className={SECTION_TITLE}>
+            {t("paramsTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>
+            {t.rich("paramsDescription", {
+              link: (chunks) => (
+                <Link
+                  href="/docs/developers/image-api#parameters"
+                  className={textLinkClass}
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
+        </SectionHeader>
+        {/* One table ruled by hairlines, rail to rail, with no box around it. */}
+        <div className="mx-6 overflow-x-auto">
           <table className="w-full min-w-[36rem] text-left text-sm">
-            <thead className="border-b bg-muted/40 text-xs text-muted-foreground">
+            <thead className="font-mono text-xs text-muted-foreground">
               <tr>
-                <th scope="col" className="px-4 py-2.5 font-medium">
+                <th scope="col" className="px-4 py-3 font-normal">
                   {t("paramsHeader.name")}
                 </th>
-                <th scope="col" className="px-4 py-2.5 font-medium">
+                <th scope="col" className="px-4 py-3 font-normal">
                   {t("paramsHeader.default")}
                 </th>
-                <th scope="col" className="px-4 py-2.5 font-medium">
+                <th scope="col" className="px-4 py-3 font-normal">
                   {t("paramsHeader.description")}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y">
+            <tbody className="border-t [&>tr+tr]:border-t">
               {params.map((param) => (
                 <tr key={param.name} className="align-top">
                   <th
@@ -420,44 +436,49 @@ export default async function QrCodeApiPage() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="limits"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="limits"
+      <section aria-labelledby="limits" className="flex w-full flex-col">
+        <SectionHeader
           eyebrow={t("limitsEyebrow")}
-          title={t("limitsTitle")}
-        />
-        <CardGrid count={limits.length}>
+          pattern="ramp"
+          align="start"
+        >
+          <h2 id="limits" className={SECTION_TITLE}>
+            {t("limitsTitle")}
+          </h2>
+        </SectionHeader>
+        <CardGrid count={limits.length} className="mx-6">
           {limits.map(({ icon, title, body }) => (
-            <Card key={title} className="h-full gap-3 p-5">
+            <div
+              key={title}
+              className={cn(cellClass, "flex h-full flex-col gap-3 p-5")}
+            >
               <IconTile icon={icon} />
               <div className="flex min-w-0 flex-col gap-1.5">
-                <h3 className="font-medium text-foreground">{title}</h3>
+                <h3 className={ITEM_TITLE}>{title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
                   {body}
                 </p>
               </div>
-            </Card>
+            </div>
           ))}
         </CardGrid>
       </section>
 
-      <section
-        aria-labelledby="rest"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="rest"
-          eyebrow={t("restEyebrow")}
-          title={t("restTitle")}
-          description={t("restDescription")}
-        />
-        <div className="grid gap-3 md:grid-cols-2">
+      <section aria-labelledby="rest" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("restEyebrow")} pattern="rain" align="start">
+          <h2 id="rest" className={SECTION_TITLE}>
+            {t("restTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("restDescription")}</p>
+        </SectionHeader>
+        {/* The two APIs side by side as one ruled pair, rail to rail. */}
+        <div className="mx-6 grid gap-px bg-border md:grid-cols-2">
           {cards.map((card) => (
-            <Card key={card.title} className="h-full gap-4 p-5">
-              <h3 className="font-medium text-foreground">{card.title}</h3>
+            <div
+              key={card.title}
+              className="flex h-full flex-col gap-4 bg-background px-4 py-6 md:px-6"
+            >
+              <h3 className={ITEM_TITLE}>{card.title}</h3>
               <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
                 {card.lines.map((line) => (
                   <li key={line} className="flex items-start gap-2">
@@ -485,17 +506,19 @@ export default async function QrCodeApiPage() {
                   </Link>
                 </div>
               )}
-            </Card>
+            </div>
           ))}
         </div>
       </section>
 
-      <section
-        aria-labelledby="more"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading id="more" title={t("moreTitle")} />
-        <CardGrid count={more.length}>
+      <section aria-labelledby="more" className="flex w-full flex-col">
+        <SectionStrip label={sections("more")} />
+        <div className="px-10 pt-12 pb-8 md:pt-14">
+          <h2 id="more" className={SECTION_TITLE}>
+            {t("moreTitle")}
+          </h2>
+        </div>
+        <CardGrid count={more.length} className="mx-6">
           {more.map(({ href, key, icon }) => (
             <LinkCard
               key={key}

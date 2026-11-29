@@ -2623,7 +2623,7 @@
       "mcpTitle": "Usa QRdx desde asistentes de IA",
       "mcpDescription": "Claude, ChatGPT, Cursor, VS Code y otras apps MCP crean códigos QR con estilo y datos de Wi-Fi, contacto y correo electrónico dentro del chat.",
       "pluginsEyebrow": "{count, number} plugins · código abierto",
-      "pluginsTitle": "QRdx en Chrome, Figma, Raycast y Canva",
+      "pluginsTitle": "QRdx en Chrome, Figma, Raycast, Canva y Google Workspace",
       "pluginsDescription": "Crea un código para la página en la que estás, inserta códigos vectoriales en un diseño o genera uno desde el launcher.",
       "buildEyebrow": "Desarrolladores",
       "buildTitle": "Crea con QRdx",
@@ -2672,13 +2672,14 @@
     "metaDescription": "Códigos QR con estilo sin salir de tus herramientas: una extensión de Chrome, un plugin de Figma, una extensión de Raycast y una app de Canva. Gratis y de código abierto, sin cuenta.",
     "crumb": "Plugins",
     "title": "Códigos QR dentro de las apps que ya usas",
-    "intro": "Crea un código para la página en la que estás en Chrome, inserta códigos vectoriales en un diseño de Figma, genera uno desde el lanzador de Raycast o añade uno a un diseño de Canva. Los cuatro son gratis y de código abierto, y ninguno necesita una cuenta de QRdx.",
+    "intro": "Crea un código para la página en la que estás en Chrome, inserta códigos vectoriales en un diseño de Figma, genera uno desde el lanzador de Raycast, añade uno a un diseño de Canva o pon códigos en Google Docs, Sheets y Slides. Los cinco son gratuitos y de código abierto, y ninguno necesita una cuenta de QRdx.",
     "badges": "Gratis · Sin cuenta · Código abierto (MIT)",
     "kinds": {
       "chrome": "Extensión de navegador",
       "figma": "Plugin de Figma",
       "raycast": "Extensión de Raycast",
-      "canva": "App de Canva"
+      "canva": "App de Canva",
+      "google-workspace": "Complemento para Docs, Sheets y Slides"
     },
     "runsOn": "Funciona en",
     "getIt": "Consíguelo en {store}",
@@ -2706,11 +2707,11 @@
       "storeListed": "{names} {count, plural, one {está en {store}} other {están en sus tiendas}}.",
       "storeSource": "{names} aún no {count, plural, one {está publicado} other {están publicados}}. Mientras tanto, cada uno se compila desde el repositorio de código abierto de QRdx con unos pocos comandos; los pasos están en esta página y en la carpeta de cada plugin en GitHub.",
       "accountQuestion": "¿Necesito una cuenta de QRdx?",
-      "accountAnswer": "No. Los plugins son gratis y funcionan sin cuenta. Cada uno enlaza con el editor completo en qrdx.dev (Abrir en QRdx en Chrome y Raycast, Más opciones en Figma y Canva), donde puedes iniciar sesión para crear códigos QR dinámicos que puedes editar después de imprimirlos.",
+      "accountAnswer": "No. Los plugins son gratuitos y funcionan sin cuenta. Cada uno enlaza a qrdx.dev, donde puedes iniciar sesión para usar códigos dinámicos que puedes editar después de imprimirlos: Abrir en QRdx en Chrome y Raycast, y Más opciones en Figma y Canva, abren el editor completo, y Crear un código dinámico en el complemento de Google Workspace abre la página sobre códigos dinámicos. La extensión de Raycast también puede listar, crear y editar tus códigos dinámicos y mostrar sus escaneos, con una clave de API de tu cuenta.",
       "dataQuestion": "¿Los plugins envían mis datos a algún sitio?",
-      "dataAnswer": "La extensión de Chrome y el plugin de Figma no hacen ninguna solicitud de red: los códigos se dibujan en tu dispositivo con la biblioteca qrdx. La extensión de Raycast guarda los códigos guardados en el almacenamiento local de Raycast, y Generar QR con IA envía tu descripción a Raycast AI. La app de Canva dibuja el código en su panel y lo añade a tu diseño como imagen. Cuando abres el Playground desde un plugin, solo se envía una dirección web, después del # del enlace, que los navegadores nunca envían a un servidor.",
+      "dataAnswer": "La extensión de Chrome y el plugin de Figma no hacen ninguna solicitud de red: los códigos se dibujan en tu dispositivo con la biblioteca qrdx. La extensión de Raycast guarda los códigos guardados en el almacenamiento local de Raycast, Generar QR con IA envía tu descripción a Raycast AI y, con una clave de API, sus comandos de códigos dinámicos llaman a la API en api.qrdx.dev. La app de Canva dibuja el código en su panel y lo añade a tu diseño como imagen. El complemento de Google Workspace envía lo que escribes a la Image API en api.qrdx.dev para dibujar el código y luego guarda la imagen en tu archivo; con fórmulas =IMAGE(), Google Sheets carga cada código desde esa API con el texto de su celda. Ninguno de los dos se guarda en una base de datos. Cuando abres el Playground desde un plugin, solo viaja una dirección web, después del # del enlace, que los navegadores nunca envían a un servidor.",
       "changeQuestion": "¿Puedo cambiar un código después de añadirlo?",
-      "changeAnswer": "En Figma, selecciónalo y haz clic en Editar código QR, o usa Reemplazar QR seleccionado para conservar su tamaño y posición. En Raycast, los códigos guardados se pueden editar y exportar de nuevo. En Chrome y Canva, crea un código nuevo; para códigos impresos cuyo enlace quieras cambiar más adelante, usa un código QR dinámico del panel de QRdx."
+      "changeAnswer": "En Figma, selecciónalo y haz clic en Editar código QR, o usa Reemplazar QR seleccionado para conservar su tamaño y posición. En Raycast, los códigos guardados se pueden editar y exportar de nuevo. Los códigos que el complemento de Google Workspace añade a Sheets como fórmulas =IMAGE() cambian cuando editas sus celdas. En Chrome y Canva, o para una imagen que insertó el complemento, crea un código nuevo; para códigos impresos cuyo enlace quieras cambiar más adelante, usa un código dinámico del panel de QRdx."
     }
   },
   "mcp": {
@@ -6843,6 +6844,7 @@
           "theQrdxBotIsIn": "El bot de QRdx está en tu espacio de trabajo de Slack. Prueba /qr allí.",
           "failedToConnectName": "No se pudo conectar {name}",
           "nameIsntAvailableRightNow": "{name} no está disponible en este momento. Inténtalo de nuevo más tarde.",
+          "nameRegionNotSupported": "Tu cuenta de {name} está en un centro de datos con el que QRdx todavía no puede conectarse.",
           "failedToInitiateConnection": "No se pudo iniciar la conexión",
           "failedToConnectIntegration": "No se pudo conectar la integración",
           "nameDisconnectedAndQrdxsAccess": "{name} se desconectó y se revocó el acceso de QRdx",
@@ -6868,6 +6870,7 @@
           "members": "miembros",
           "contacts": "contactos",
           "persons": "personas",
+          "leads": "leads",
           "pickAnAudience": "Elige una audiencia",
           "qrSpringMenu": "qr, menú-primavera",
           "nameFieldForLabel": "Campo {name} para {label}",
@@ -6875,6 +6878,8 @@
           "newResponsesAddOrUpdate": "Las nuevas respuestas añaden o actualizan a un miembro de la audiencia. Solo se envían las preguntas respondidas y asignadas.",
           "newResponsesCreateOrUpdate": "Las nuevas respuestas crean o actualizan un contacto según su correo electrónico. Solo se envían las preguntas respondidas y asignadas.",
           "newResponsesCreateOrUpdatePerson": "Las nuevas respuestas crean o actualizan a una persona según su correo electrónico. Solo se envían las preguntas respondidas y asignadas.",
+          "newResponsesCreateOrUpdateLead": "Las respuestas nuevas crean o actualizan un lead según el correo electrónico. Solo se envían las preguntas respondidas y asignadas.",
+          "zohoLastNameHelp": "Zoho CRM necesita un apellido para crear un lead. Si una respuesta no lo incluye, QRdx envía primero el lead sin apellido y, solo si Zoho CRM no puede crearlo así, usa el nombre o, en su defecto, la parte del correo anterior a la @.",
           "addALeadForEveryResponse": "Añadir un lead por cada respuesta",
           "addALeadHelp": "Cada respuesta también añade un lead vinculado a la persona, que aparece en tu bandeja de leads de Pipedrive.",
           "on": "Activado",
@@ -8759,7 +8764,7 @@
             "countedForName": "Contabilizado para {name}.",
             "proPreview": {
               "title": "Prueba de Pro",
-              "endsOn": "Prueba de Pro, termina el {date}.",
+              "endsOn": "Termina el {date}.",
               "whenItEnds": "Nada deja de funcionar cuando termina: tus códigos siguen redirigiendo y lo nuevo vuelve a contar para los límites de Gratis. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí."
             }

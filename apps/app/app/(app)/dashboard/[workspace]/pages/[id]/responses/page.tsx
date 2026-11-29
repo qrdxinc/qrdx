@@ -1,13 +1,6 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
-import {
   Empty,
   EmptyContent,
   EmptyDescription,
@@ -34,6 +27,7 @@ import {
   getInboxPage,
   listPageResponses,
 } from "@/app/api/forms/_lib/responses";
+import { PageSection } from "@/components/app-shell/page-section";
 import { SheetsExport } from "@/components/data-connections/sheets-export";
 import { HttpError } from "@/lib/error-response";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
@@ -170,12 +164,12 @@ export default async function FormResponsesPage({
       />
 
       {coupons.length > 0 && (
-        <Card className="gap-3 py-4">
-          <CardHeader className="px-4">
-            <CardTitle>{t("couponRedemptions")}</CardTitle>
-            <CardDescription>{t("tapsOnRedeemOnePhone")}</CardDescription>
-          </CardHeader>
-          <CardContent className="px-4">
+        <PageSection
+          description={t("tapsOnRedeemOnePhone")}
+          id="coupon-redemptions"
+          title={t("couponRedemptions")}
+        >
+          <div>
             <ul className="divide-y text-sm">
               {coupons.map((coupon) => (
                 <li
@@ -189,8 +183,8 @@ export default async function FormResponsesPage({
                 </li>
               ))}
             </ul>
-          </CardContent>
-        </Card>
+          </div>
+        </PageSection>
       )}
 
       {multipleForms && (
@@ -229,7 +223,7 @@ export default async function FormResponsesPage({
       )}
 
       {items.length === 0 ? (
-        <Empty className="border">
+        <Empty>
           <HairlineFigure className="aspect-square w-32" figure="PageForm" />
           <EmptyHeader>
             <EmptyTitle>{t("noResponsesYet")}</EmptyTitle>

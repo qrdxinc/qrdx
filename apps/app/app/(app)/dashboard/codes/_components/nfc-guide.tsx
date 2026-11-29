@@ -1,12 +1,7 @@
 import { Tick } from "@repo/design-system/components/icons";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import Link from "next/link";
 import { use } from "react";
+import { PageSection } from "@/components/app-shell/page-section";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { NFC_TAGS } from "@/lib/nfc/links";
 
@@ -42,13 +37,12 @@ export function NfcGuide({
 }) {
   const t = use(getAppTranslations("app.dashboard.codes.nfcGuide"));
   return (
-    <Card className="h-fit gap-4 py-5">
-      <CardHeader className="px-5">
-        <CardTitle className="text-base">
-          {businessCard ? t("makeAnNfcBusinessCard") : t("whichTagsWork")}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-5 px-5">
+    <PageSection
+      className="h-fit"
+      id="nfc-guide"
+      title={businessCard ? t("makeAnNfcBusinessCard") : t("whichTagsWork")}
+    >
+      <div className="space-y-5">
         <Section title={t("whatToBuy")}>
           <p>
             {businessCard
@@ -109,7 +103,7 @@ export function NfcGuide({
         <Section title={t("tapping")}>
           <p>{t("androidPhonesWithNfcOn")}</p>
         </Section>
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }

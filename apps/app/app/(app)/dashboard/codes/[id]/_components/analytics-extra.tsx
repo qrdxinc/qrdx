@@ -1,12 +1,5 @@
 import { database as db, qrCode } from "@repo/database";
 import { Badge } from "@repo/design-system/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { eq } from "drizzle-orm";
 import { use } from "react";
 import { CountBarChart } from "@/app/(app)/dashboard/analytics/_components/charts";
@@ -24,6 +17,7 @@ import {
   languageMark,
   targetMark,
 } from "@/app/(app)/dashboard/codes/_lib/breakdown-marks";
+import { PageSection } from "@/components/app-shell/page-section";
 import { ConversionsCard } from "@/ee/conversions/analytics-cards";
 import { getConversionSummary } from "@/ee/conversions/queries";
 import { isFeatureAvailable } from "@/lib/feature-availability";
@@ -93,33 +87,28 @@ export function TimeCard({
   const busiestHour = time.hours.indexOf(Math.max(...time.hours));
   const total = time.hours.reduce((sum, value) => sum + value, 0);
   return (
-    <Card className="gap-4 py-4">
-      <CardHeader className="px-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="space-y-1">
-            <CardTitle>{t("whenPeopleScan")}</CardTitle>
-            <CardDescription>
-              {since
-                ? total > 0
-                  ? t("sinceDateBusiest", {
-                      date: since,
-                      timeZone: time.timeZone,
-                      hour: HOURS[busiestHour],
-                    })
-                  : t("sinceDate", { date: since, timeZone: time.timeZone })
-                : total > 0
-                  ? t("lastDaysBusiest", {
-                      days,
-                      timeZone: time.timeZone,
-                      hour: HOURS[busiestHour],
-                    })
-                  : t("lastDays", { days, timeZone: time.timeZone })}
-            </CardDescription>
-          </div>
-          {switcher}
-        </div>
-      </CardHeader>
-      <CardContent className="grid gap-6 px-2 sm:px-4 md:grid-cols-2">
+    <PageSection
+      action={switcher}
+      description={
+        since
+          ? total > 0
+            ? t("sinceDateBusiest", {
+                date: since,
+                timeZone: time.timeZone,
+                hour: HOURS[busiestHour],
+              })
+            : t("sinceDate", { date: since, timeZone: time.timeZone })
+          : total > 0
+            ? t("lastDaysBusiest", {
+                days,
+                timeZone: time.timeZone,
+                hour: HOURS[busiestHour],
+              })
+            : t("lastDays", { days, timeZone: time.timeZone })
+      }
+      title={t("whenPeopleScan")}
+    >
+      <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-2">
           <p className="px-2 text-sm font-medium sm:px-0">{t("hourOfDay")}</p>
           <CountBarChart
@@ -140,8 +129,8 @@ export function TimeCard({
             label={t("scansByDayOfWeek", { timeZone: time.timeZone })}
           />
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }
 
@@ -160,16 +149,12 @@ function SplitCard({
     0,
   );
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="px-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <CardTitle>
-            {t("aBSplit")}
-            {plan.ruleName ? `: ${plan.ruleName}` : ""}
-          </CardTitle>
-          {replayed > 0 && <Badge variant="outline">{t("estimate")}</Badge>}
-        </div>
-        <CardDescription>
+    <PageSection
+      aside={
+        replayed > 0 ? <Badge variant="outline">{t("estimate")}</Badge> : null
+      }
+      description={
+        <>
           {t("scansPerVariant")}
           {plan.since
             ? t("sinceValue", {
@@ -181,9 +166,11 @@ function SplitCard({
           {replayed > 0 &&
             `. ${formatNumber(replayed)} older ${replayed === 1 ? "scan was" : "scans were"} recorded before variants were stored and ${replayed === 1 ? "is" : "are"} replayed with the current rules`}
           {replayed > 0 && plan.approximate && t("languageAndScanCountRules")}.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="px-4">
+        </>
+      }
+      title={`${t("aBSplit")}${plan.ruleName ? `: ${plan.ruleName}` : ""}`}
+    >
+      <div>
         <ul className="space-y-1.5">
           {plan.variants.map((variant) => {
             const value = counts.get(variant.id) ?? 0;
@@ -217,8 +204,8 @@ function SplitCard({
             );
           })}
         </ul>
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }
 
@@ -253,21 +240,21 @@ export function LanguagesCard({ languages }: { languages: LanguageBreakdown }) {
 function PageEventsCard({ events }: { events: PageEventSummary }) {
   const t = use(getAppTranslations("app.dashboard.codes.analyticsExtra"));
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <Card className="gap-3 py-4">
-        <CardHeader className="px-4">
-          <CardTitle>{t("pageActivity")}</CardTitle>
-          <CardDescription>{t("viewsAndTapsOnThe")}</CardDescription>
-        </CardHeader>
-        <CardContent className="grid grid-cols-3 gap-3 px-4">
+    <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+      <PageSection
+        description={t("viewsAndTapsOnThe")}
+        size="sm"
+        title={t("pageActivity")}
+      >
+        <div className="grid grid-cols-3 gap-3">
           <Stat label={t("pageViews")} value={formatNumber(events.views)} />
           <Stat
             label={t("uniqueViewers")}
             value={formatNumber(events.visitors)}
           />
           <Stat label={t("taps")} value={formatNumber(events.interactions)} />
-        </CardContent>
-      </Card>
+        </div>
+      </PageSection>
       <BreakdownCard
         empty="No taps in this period"
         items={events.targets.map((row) => ({
@@ -350,7 +337,7 @@ export async function AnalyticsExtra({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {time && (
         <TimeCard
           days={days}
@@ -366,7 +353,7 @@ export async function AnalyticsExtra({
         />
       )}
       {languages && (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
           <LanguagesCard languages={languages} />
         </div>
       )}

@@ -3,7 +3,6 @@
 import { configuredEntry } from "@repo/availability";
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
 import { Input } from "@repo/design-system/components/ui/input";
 import { cn } from "@repo/design-system/lib/utils";
 import {
@@ -352,7 +351,7 @@ function DirectoryView({
         </div>
 
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="text-lg font-semibold tracking-tight">
+          <h2 className="text-lg font-medium tracking-tight">
             {category ? tc(category.label) : t("allTitle")}
           </h2>
           <p className="text-sm text-muted-foreground text-pretty">
@@ -363,8 +362,10 @@ function DirectoryView({
           </p>
         </div>
 
+        {/* A ruled grid inside the column: hairlines between the cells and
+            one around them, no cards. */}
         {results.length > 0 ? (
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+          <ul className="grid gap-px border bg-border sm:grid-cols-2 xl:grid-cols-6">
             {results.map((entry, index) => (
               <li
                 key={entry.slug}
@@ -378,7 +379,7 @@ function DirectoryView({
             ))}
           </ul>
         ) : (
-          <Card className="items-center gap-4 px-6 py-10 text-center shadow-xs dark:shadow-none">
+          <div className="flex flex-col items-center gap-4 border-t px-6 py-10 text-center">
             {elsewhere.length === 0 && (
               <HairlineFigure figure="Plug" className="aspect-square w-28" />
             )}
@@ -414,7 +415,7 @@ function DirectoryView({
                 </Button>
               )}
             </div>
-          </Card>
+          </div>
         )}
       </div>
     </div>

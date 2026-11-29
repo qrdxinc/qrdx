@@ -22,13 +22,6 @@ import {
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
-import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -55,6 +48,7 @@ import {
 import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
 import { RoleSelect } from "@/app/(app)/dashboard/team/_components/role-select";
+import { PageSection } from "@/components/app-shell/page-section";
 import {
   ConfirmIdentityProvider,
   useConfirmation,
@@ -253,15 +247,12 @@ function SetupCard({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Set up single sign-on</CardTitle>
-        <CardDescription>
-          Create an app for QRdx in your identity provider with the values
-          below, then fill in what it gives you.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <PageSection
+      description="Create an app for QRdx in your identity provider with the values below, then fill in what it gives you."
+      id="set-up-sso"
+      title="Set up single sign-on"
+    >
+      <div>
         <form className="space-y-5" onSubmit={submit}>
           <Tabs
             onValueChange={(value) => {
@@ -406,8 +397,8 @@ function SetupCard({
             </Button>
           </div>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }
 
@@ -585,55 +576,50 @@ function ConnectionCard({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <CardTitle className="font-mono text-base break-all">
-                {connection.domain}
-              </CardTitle>
-              <StatusBadge verified={connection.verified} />
-            </div>
-            <CardDescription>
-              {connection.verified
-                ? allowed
-                  ? required
-                    ? `People at ${connection.domain} sign in with ${PROTOCOL_NAMES[connection.protocol]} only.`
-                    : `People at ${connection.domain} can sign in with ${PROTOCOL_NAMES[connection.protocol]}.`
-                  : licensed
-                    ? "Paused: the workspace's plan doesn't include single sign-on."
-                    : "Paused: single sign-on isn't available on this server."
-                : "Nobody can sign in with it until the domain is verified."}
-            </CardDescription>
-          </div>
-          {canManage && (
-            <div className="flex shrink-0 gap-1">
-              {allowed && !connection.fromMetadata && (
-                <Button
-                  className="max-sm:h-10"
-                  onClick={() => setUpdating(true)}
-                  size="sm"
-                  variant="outline"
-                >
-                  <Edit2 />
-                  {isSaml ? "Replace certificate" : "Replace secret"}
-                </Button>
-              )}
+    // One connection: a labelled section, its buttons on the right, no card.
+    <PageSection
+      action={
+        canManage && (
+          <div className="flex shrink-0 gap-1">
+            {allowed && !connection.fromMetadata && (
               <Button
-                aria-label="Remove single sign-on"
-                className="max-sm:size-10"
-                onClick={() => setRemoving(true)}
-                size="icon-sm"
-                variant="ghost"
+                className="max-sm:h-10"
+                onClick={() => setUpdating(true)}
+                size="sm"
+                variant="outline"
               >
-                <Trash2 />
+                <Edit2 />
+                {isSaml ? "Replace certificate" : "Replace secret"}
               </Button>
-            </div>
-          )}
-        </div>
-      </CardHeader>
-      <CardContent>
+            )}
+            <Button
+              aria-label="Remove single sign-on"
+              className="max-sm:size-10"
+              onClick={() => setRemoving(true)}
+              size="icon-sm"
+              variant="ghost"
+            >
+              <Trash2 />
+            </Button>
+          </div>
+        )
+      }
+      aside={<StatusBadge verified={connection.verified} />}
+      description={
+        connection.verified
+          ? allowed
+            ? required
+              ? `People at ${connection.domain} sign in with ${PROTOCOL_NAMES[connection.protocol]} only.`
+              : `People at ${connection.domain} can sign in with ${PROTOCOL_NAMES[connection.protocol]}.`
+            : licensed
+              ? "Paused: the workspace's plan doesn't include single sign-on."
+              : "Paused: single sign-on isn't available on this server."
+          : "Nobody can sign in with it until the domain is verified."
+      }
+      id="sso-connection"
+      title={<span className="font-mono break-all">{connection.domain}</span>}
+    >
+      <div>
         <dl className="space-y-2">
           <Detail
             label="Protocol"
@@ -672,7 +658,7 @@ function ConnectionCard({
             />
           )}
         </dl>
-      </CardContent>
+      </div>
 
       <UpdateDialog
         connection={connection}
@@ -699,7 +685,7 @@ function ConnectionCard({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
+    </PageSection>
   );
 }
 
@@ -737,28 +723,23 @@ function VerifyCard({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 space-y-1.5">
-            <CardTitle>Verify {connection.domain}</CardTitle>
-            <CardDescription>
-              Add this TXT record at your DNS provider, then click Verify. It
-              proves this workspace owns the domain.
-            </CardDescription>
-          </div>
-          <Button
-            className="max-sm:h-10"
-            disabled={busy || !record}
-            onClick={verify}
-            size="sm"
-          >
-            {busy ? <FinderTrace aria-hidden /> : <RefreshCw />}
-            Verify
-          </Button>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-3">
+    <PageSection
+      action={
+        <Button
+          className="max-sm:h-10"
+          disabled={busy || !record}
+          onClick={verify}
+          size="sm"
+        >
+          {busy ? <FinderTrace aria-hidden /> : <RefreshCw />}
+          Verify
+        </Button>
+      }
+      description="Add this TXT record at your DNS provider, then click Verify. It proves this workspace owns the domain."
+      id="verify-domain"
+      title={`Verify ${connection.domain}`}
+    >
+      <div className="space-y-3">
         {record ? (
           <DnsRecord domain={connection.domain} record={record} />
         ) : (
@@ -767,12 +748,12 @@ function VerifyCard({
           </p>
         )}
         {message && (
-          <p className="rounded-md bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300">
+          <p className="text-sm text-amber-800 dark:text-amber-300">
             {message}
           </p>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }
 
@@ -826,14 +807,14 @@ function RequireSsoCard({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Require single sign-on</CardTitle>
-        <CardDescription>
-          Make your identity provider the only way in for people at {domain}.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
+    <PageSection
+      description={
+        <>Make your identity provider the only way in for people at {domain}.</>
+      }
+      id="require-sso"
+      title="Require single sign-on"
+    >
+      <div className="space-y-3">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0 space-y-0.5">
             <Label htmlFor={`${id}-required`}>
@@ -862,7 +843,7 @@ function RequireSsoCard({
             {blocked}
           </p>
         )}
-      </CardContent>
+      </div>
 
       <AlertDialog onOpenChange={setAsking} open={asking}>
         <AlertDialogContent>
@@ -886,7 +867,7 @@ function RequireSsoCard({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
+    </PageSection>
   );
 }
 
@@ -922,15 +903,12 @@ function JoinRoleCard({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>New members</CardTitle>
-        <CardDescription>
-          The first time someone signs in with SSO, they join this workspace
-          with this role. You can change anyone's role later in Team.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex items-center gap-3">
+    <PageSection
+      description="The first time someone signs in with SSO, they join this workspace with this role. You can change anyone's role later in Team."
+      id="new-members"
+      title="New members"
+    >
+      <div className="flex items-center gap-3">
         <Label htmlFor={`${id}-role`}>Join as</Label>
         <RoleSelect
           disabled={busy}
@@ -939,8 +917,8 @@ function JoinRoleCard({
           roles={SSO_JOIN_ROLES}
           value={value}
         />
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }
 
@@ -999,22 +977,22 @@ export function SsoManager({ overview }: { overview: SsoOverview }) {
           />
         )}
         {canManage && (
-          <Card>
-            <CardHeader>
-              <CardTitle>In your identity provider</CardTitle>
-              <CardDescription>
-                {connection.protocol === "oidc"
-                  ? "Your QRdx app there must allow this redirect URI."
-                  : 'Your QRdx app there must use these values. Send the email address as the NameID or as an "email" attribute.'}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
+          <PageSection
+            description={
+              connection.protocol === "oidc"
+                ? "Your QRdx app there must allow this redirect URI."
+                : 'Your QRdx app there must use these values. Send the email address as the NameID or as an "email" attribute.'
+            }
+            id="identity-provider"
+            title="In your identity provider"
+          >
+            <div>
               <IdpValues
                 protocol={connection.protocol}
                 urls={connection.urls}
               />
-            </CardContent>
-          </Card>
+            </div>
+          </PageSection>
         )}
         {canManage && allowed && (
           <JoinRoleCard report={report} role={joinRole} />

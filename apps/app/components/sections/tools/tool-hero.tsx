@@ -1,9 +1,11 @@
 import { type Crumb, JsonLd } from "@repo/design-system/components/seo/json-ld";
+import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
 import { AsciiField, type AsciiVariant, Backdrop } from "@/components/fx";
 import { Breadcrumbs } from "@/components/sections/breadcrumbs";
+import { PAGE_TITLE } from "@/components/sections/type-scale";
 import { breadcrumbSchema } from "./json-ld";
 
 interface ToolHeroProps {
@@ -11,7 +13,7 @@ interface ToolHeroProps {
   crumbs: Crumb[];
   title: string;
   intro: string[];
-  /** ASCII backdrop (see .claude/build/BACKDROPS.md). Default "topo". */
+  /** ASCII backdrop (components/fx/ascii-field.tsx). Default "topo". */
   pattern?: AsciiVariant;
   /** Focal point for "halo" and "ramp", as fractions [x, y]. */
   focus?: readonly [number, number];
@@ -65,7 +67,9 @@ export function ToolHero({
         <div className="max-w-3xl flex flex-col items-center gap-5">
           <Breadcrumbs items={crumbs} />
           {mark}
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tighter text-balance text-center text-secondary-foreground">
+          <h1
+            className={cn(PAGE_TITLE, "text-center text-secondary-foreground")}
+          >
             {title}
           </h1>
           <div className="flex flex-col gap-3">
