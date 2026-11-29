@@ -34,8 +34,8 @@ import {
 } from "@/lib/qr-api/style";
 import {
   contentCatalog,
-  contentInputSchema,
   describeContent,
+  mcpContentInputSchema,
   validateDesignContent,
 } from "@/lib/qr-design/content";
 import { logoIconDataUrl } from "@/lib/qr-design/logo";
@@ -68,6 +68,7 @@ import {
 import type { ActiveScope } from "@/lib/scope";
 import type { ThemeStyles } from "@/types/theme";
 import { defaultPresets } from "@/utils/qr-presets";
+import { refusedPaymentKey } from "./payment-keys";
 
 // The MCP design_qr tool: the same content validation, style vocabulary and
 // score-and-repair loop as the editor's AI chat, without a model on QRdx's
@@ -200,7 +201,7 @@ const styleInputSchema = designStyleSchema
   );
 
 export const designQrInputSchema = z.object({
-  content: contentInputSchema.describe(
+  content: mcpContentInputSchema.describe(
     "What the code opens: a type and its fields (list_options lists the fields of every type)",
   ),
   style: styleInputSchema.optional(),
@@ -403,6 +404,9 @@ export async function designQr(
   input: DesignQrInput,
   context: DesignContext = { scope: async () => null },
 ): Promise<DesignQrResult> {
+  // Payment keys app directories don't allow tools to ask for (./payment-keys.ts).
+  const refused = refusedPaymentKey(input.content);
+  if (refused) return { ok: false, message: refused };
   const content = validateDesignContent(input.content);
   if (!content.ok) {
     return {
