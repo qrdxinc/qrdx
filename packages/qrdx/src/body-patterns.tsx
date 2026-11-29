@@ -277,6 +277,11 @@ export interface ShapedBodyOptions {
    * inside the full-size modules drawn under them.
    */
   exactScale?: boolean;
+  /**
+   * Draws only the modules this passes (a palette paint draws the body
+   * once per color); every module still shapes its neighbours' joins.
+   */
+  only?: (x: number, y: number) => boolean;
 }
 
 /**
@@ -290,6 +295,7 @@ export function shapedBodyPaths(
   options: ShapedBodyOptions
 ): { shapes: string[]; solid: string[] } {
   const { margin, pixelSize: cell, pattern } = options;
+  const only = options.only ?? (() => true);
   const scale = options.exactScale
     ? (options.scale ?? 1)
     : clampModuleScale(options.scale, pattern);
@@ -312,7 +318,7 @@ export function shapedBodyPaths(
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      if (!dark(x, y)) {
+      if (!(dark(x, y) && only(x, y))) {
         continue;
       }
       const cx = centerOf(x);
@@ -368,22 +374,43 @@ export function shapedBodyPaths(
         const y0 = centerOf(y) - cell / 2;
         const x1 = x0 + cell;
         const y1 = y0 + cell;
-        if (dark(x - 1, y) && dark(x, y - 1) && dark(x - 1, y - 1)) {
+        // A fillet belongs to the diagonal module (with a palette, its color)
+        if (
+          dark(x - 1, y) &&
+          dark(x, y - 1) &&
+          dark(x - 1, y - 1) &&
+          only(x - 1, y - 1)
+        ) {
           shapes.push(
             compact`M${x0} ${y0}h${r}A${r} ${r} 0 0 0 ${x0} ${y0 + r}Z`
           );
         }
-        if (dark(x + 1, y) && dark(x, y - 1) && dark(x + 1, y - 1)) {
+        if (
+          dark(x + 1, y) &&
+          dark(x, y - 1) &&
+          dark(x + 1, y - 1) &&
+          only(x + 1, y - 1)
+        ) {
           shapes.push(
             compact`M${x1} ${y0}v${r}A${r} ${r} 0 0 0 ${x1 - r} ${y0}Z`
           );
         }
-        if (dark(x + 1, y) && dark(x, y + 1) && dark(x + 1, y + 1)) {
+        if (
+          dark(x + 1, y) &&
+          dark(x, y + 1) &&
+          dark(x + 1, y + 1) &&
+          only(x + 1, y + 1)
+        ) {
           shapes.push(
             compact`M${x1} ${y1}h${-r}A${r} ${r} 0 0 0 ${x1} ${y1 - r}Z`
           );
         }
-        if (dark(x - 1, y) && dark(x, y + 1) && dark(x - 1, y + 1)) {
+        if (
+          dark(x - 1, y) &&
+          dark(x, y + 1) &&
+          dark(x - 1, y + 1) &&
+          only(x - 1, y + 1)
+        ) {
           shapes.push(
             compact`M${x0} ${y1}v${-r}A${r} ${r} 0 0 0 ${x0 + r} ${y1}Z`
           );

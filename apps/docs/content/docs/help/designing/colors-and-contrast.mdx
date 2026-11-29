@@ -9,7 +9,7 @@ Scanners look for dark squares on a light background. Most color problems come f
 
 1. In the [playground](/playground?tab=design&section=colors), open the **Design** tab, then **Colors**.
 2. Pick the color to change. **Background** is the area behind the code. **Foreground** colors the small squares that hold your data. **Eyes** colors the three big squares in the corners. **Dots** colors the center of each corner square.
-3. Choose a fill: **Solid**, **Linear**, **Radial**, **Angular** or **Image**.
+3. Choose a fill: **Solid**, **Linear**, **Radial**, **Angular** or **Image**. For the foreground, **Palette** hands several colors out across the dots: pick a preset or your own colors (2 to 8), choose how they are handed out (**Groups** gives each run of joined dots one color, **Dots** each dot its own, **Rows** bands from top to bottom, **Tones** soft patches), and **Shuffle** to move them around. **Shades of this color** turns the palette into shades of the selected color.
 
 The preview and the **Scan score** under it update as you go. **Color palettes**, under the four colors, sets them all at once.
 
@@ -20,6 +20,7 @@ The preview and the **Scan score** under it update as you go. **Color palettes**
 - **Dark code, light background.** Light codes on dark backgrounds fail in some camera apps.
 - **Strong contrast.** Aim for a contrast ratio of 4.5:1 or more between the code and the background.
 - **Gradients stay dark.** A gradient is fine when every color in it is dark enough against the background.
+- **Palettes stay dark too.** Every color of a palette is checked against the background. Several colors give each one less margin than one color alone, so the presets all sit at 6:1 or more on white, and **Make it scannable** darkens any color that falls short.
 - **Plain background.** A busy photo behind the code makes it harder to read. If you want a picture in the code, use [Image QR](/docs/help/designing/art) instead, which tests the result for you.
 
 These rules come from how decoders differ. In our [scan study](/blog/qr-code-scan-study), two of the three decoders tested read grey-on-white codes down to a 2:1 contrast ratio, but jsQR, which many web scanners use, needed 4.5:1. And zbar, with its default settings, read none of 300 light-on-dark codes that the other two read almost every time.

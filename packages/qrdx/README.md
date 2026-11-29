@@ -71,7 +71,7 @@ import { QRCodeSVG } from "qrdx";
 | `value` | `string` | **required** | Text or URL to encode |
 | `size` | `number` | `128` | Width and height in pixels |
 | `level` | `"L" \| "M" \| "Q" \| "H"` | `"Q"` | Error correction level |
-| `fgColor` | `ColorConfig` | `"#000000"` | Data module color (solid or gradient) |
+| `fgColor` | `ColorConfig` | `"#000000"` | Data module color (solid, gradient or a palette of 2 to 8 colors) |
 | `bgColor` | `ColorConfig` | `"#FFFFFF"` | Background color (solid or gradient) |
 | `eyeColor` | `ColorConfig` | `fgColor` | Color of the three corner eyes (outer squares) |
 | `dotColor` | `ColorConfig` | `fgColor` | Color of the dots inside the corner eyes |

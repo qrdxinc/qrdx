@@ -155,6 +155,9 @@ function paintColors(paint: ColorConfig | undefined, fallback: string) {
   if (normalized.type === "image") {
     return [normalized.underlay ?? fallback];
   }
+  if (normalized.type === "palette") {
+    return normalized.colors;
+  }
   return normalized.stops.map((stop) => stop.color);
 }
 
@@ -178,6 +181,11 @@ function shadePaint(
   }
   if (normalized.type === "solid") {
     return shade(normalized.color);
+  }
+  // A palette: each colour shaded (utils.tsx draws each colour's layers in
+  // the shades of that colour alone)
+  if (normalized.type === "palette") {
+    return { ...normalized, colors: normalized.colors.map(shade) };
   }
   return {
     ...normalized,
@@ -366,6 +374,8 @@ interface BodyGeometry {
   pixelSize: number;
   pattern: BodyPattern;
   plain: boolean;
+  /** Draws only the modules this passes (a palette: one colour at a time) */
+  only?: (x: number, y: number) => boolean;
 }
 
 /** Every dark data module's centre, in output units, with its cell. */
@@ -380,6 +390,9 @@ function darkCells(
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       if (!modules[y]?.[x] || (!plain && isFinder(x, y, size))) {
+        continue;
+      }
+      if (geometry.only && !geometry.only(x, y)) {
         continue;
       }
       cells.push({
@@ -413,6 +426,7 @@ function bodyPath(
       pattern,
       scale,
       plain,
+      only: geometry.only,
       exactScale: exact,
     });
     return shapes.join("") + solid.join("");
@@ -638,6 +652,8 @@ export function renderFinishedBody(
     plain?: boolean;
     finish: ModuleFinish;
     fills: FinishFills;
+    /** Draws only the modules this passes (a palette: one colour at a time) */
+    only?: (x: number, y: number) => boolean;
   }
 ): FinishedBody {
   const geometry: BodyGeometry = {
@@ -645,6 +661,7 @@ export function renderFinishedBody(
     pixelSize: options.pixelSize,
     pattern: withdrawnFallback(WITHDRAWN_BODY_PATTERNS, options.pattern),
     plain: options.plain ?? false,
+    ...(options.only && { only: options.only }),
   };
   const cell = options.pixelSize;
   const layers = finishLayers(

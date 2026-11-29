@@ -9,6 +9,7 @@ import {
   type ColorConfig,
   imagePaintSchema,
   linearGradientSchema,
+  palettePaintSchema,
   radialGradientSchema,
   solidColorSchema,
 } from "qrdx/types";
@@ -49,8 +50,9 @@ const savedImagePaintSchema = imagePaintSchema.extend({
 });
 
 /**
- * A color, a gradient or an image fill, as a saved design may hold it: an
- * image fill's `src` must be a data:image URL under the size cap.
+ * A color, a gradient, a palette or an image fill, as a saved design may
+ * hold it: an image fill's `src` must be a data:image URL under the size
+ * cap.
  */
 export const savedColorConfigSchema = z
   .union([
@@ -60,6 +62,7 @@ export const savedColorConfigSchema = z
     radialGradientSchema,
     angularGradientSchema,
     savedImagePaintSchema,
+    palettePaintSchema,
   ])
   .superRefine((paint, ctx) => {
     if (typeof paint !== "object" || paint.type !== "image") return;
