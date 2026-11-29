@@ -5,7 +5,7 @@
 //
 // - Colours are hex, rgb()/hsl() or a colour name, solid or a gradient
 //   (linear with an angle, or radial) of 2 to GRADIENT_STOPS_MAX stops, or
-//   a palette (2 to 8 colours across the dots), so a value can't point a
+//   a palette (2 to 8 colors across the dots), so a value can't point a
 //   renderer at a remote resource.
 // - Frames are a built-in style, or `{ style: "custom", spec }` validated
 //   by the engine's frame-spec schema (types/frame-spec.ts: no markup, no
@@ -19,7 +19,7 @@
 // - Art (Logo QR, Image QR) is refused: it's built in the browser from the
 //   picture (see apps/docs/content/docs/developers/image-api.mdx#limits).
 //
-// Engine options (per-eye colours, `moduleScale`, `autoLevel`, the logo's
+// Engine options (per-eye colors, `moduleScale`, `autoLevel`, the logo's
 // size, clear space, position, crop and plate, the circle shape) are fields
 // here with the engine's own ranges, and reach the engine through
 // lib/qr-design/engine-options.ts in designQRProps, which every server
@@ -121,7 +121,7 @@ const stopsSchema = z
   .describe(`2 to ${GRADIENT_STOPS_MAX} color stops`);
 
 /**
- * A palette: several colours across the dots (the engine draws it on
+ * A palette: several colors across the dots (the engine draws it on
  * `fgColor` only; anywhere else it stands for its first colour).
  */
 const paletteSchema = z
@@ -169,7 +169,7 @@ export const apiColorSchema = z
       paletteSchema,
     ],
     {
-      error: `Must be a colour (hex, rgb()/hsl() or a colour name), a linear or radial gradient with 2 to ${GRADIENT_STOPS_MAX} stops, or a palette of ${PALETTE_COLORS_MIN} to ${PALETTE_COLORS_MAX} colours`,
+      error: `Must be a colour (hex, rgb()/hsl() or a colour name), a linear or radial gradient with 2 to ${GRADIENT_STOPS_MAX} stops, or a palette of ${PALETTE_COLORS_MIN} to ${PALETTE_COLORS_MAX} colors`,
     },
   )
   .describe(
@@ -247,7 +247,7 @@ const eyeOverrideSchema = z
   })
   .strict();
 
-/** Per-eye colours: each eye's frame and centre, over eyeColor and dotColor. */
+/** Per-eye colors: each eye's frame and centre, over eyeColor and dotColor. */
 const eyeColorsSchema = z
   .object(
     Object.fromEntries(
