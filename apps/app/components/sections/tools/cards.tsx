@@ -3,6 +3,7 @@ import { ArrowRight } from "iconsax-reactjs";
 import type { ComponentType, ReactNode } from "react";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { PRESSABLE } from "@/components/mockups/motion";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { SpotlightLink } from "./spotlight-link";
 
 export type CardIcon = ComponentType<{
@@ -10,7 +11,11 @@ export type CardIcon = ComponentType<{
   "aria-hidden"?: boolean;
 }>;
 
-/** R4 icon tile: hairline square with a muted fill and a 16px icon. */
+/**
+ * An item's icon, bare: nothing inside a section's surface gets a box of its
+ * own, so the icon sits in a 36px cell that lines it up with the first line
+ * of the text beside it.
+ */
 export function IconTile({
   icon: Icon,
   className,
@@ -21,18 +26,54 @@ export function IconTile({
   return (
     <span
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-lg border bg-muted/40 transition-colors duration-200 group-hover:bg-background",
+        "grid size-9 shrink-0 place-items-center text-foreground/80",
         className,
       )}
     >
-      <Icon aria-hidden className="size-4 text-foreground/80" />
+      <Icon aria-hidden className="size-5" />
     </span>
   );
 }
 
-/** The core Card surface, for cards that are links (Card is a div). */
-export const cardClass =
-  "rounded-xl border bg-card text-card-foreground shadow-sm";
+/**
+ * The one box a surface may have (a table that scrolls sideways, a panel):
+ * a hairline, no shadow. Things inside it get no box of their own.
+ */
+export const cardClass = "rounded-xl border bg-card text-card-foreground";
+
+/** A cell of a ruled grid (CardGrid): it paints the page background over the grid's hairlines. */
+export const cellClass = "bg-background";
+
+/**
+ * A cell that is a link: a soft fill on hover, the focus ring inside the
+ * cell (the cells touch, so an outer ring would be cut by its neighbours).
+ */
+export const cellLinkClass =
+  "group relative transition-colors duration-200 hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset";
+
+/**
+ * Classes for a ruled grid of `count` cells that runs rail to rail: two
+ * columns from sm and `max` from lg, with hairlines between the cells. A
+ * row that isn't full would show the grid's background beside its last
+ * cell, so the last cell spans what is left of its row instead.
+ */
+export function ruledGridClass(count: number, max: 2 | 3 = 3): string {
+  const odd = count % 2 === 1 && count > 1;
+  const rest3 = count % 3;
+  return cn(
+    "grid gap-px bg-border sm:grid-cols-2",
+    odd && "sm:[&>*:last-child]:col-span-2",
+    max === 3 && "lg:grid-cols-3",
+    max === 3 &&
+      (rest3 === 0
+        ? "lg:[&>*:last-child]:col-span-1"
+        : rest3 === 1 && count > 1
+          ? "lg:[&>*:last-child]:col-span-3"
+          : rest3 === 2
+            ? "lg:[&>*:last-child]:col-span-2"
+            : ""),
+  );
+}
 
 /** Hover + press treatment shared by every clickable card. */
 export const interactiveCardClass = cn(
@@ -153,7 +194,11 @@ export function CardGrid({
   );
 }
 
-/** R4 section header: optional eyebrow, title, description, side action. */
+/**
+ * A section's heading inside its band: optional eyebrow, the title at the
+ * section scale, a lede, and a side action ("See all"). The section's name
+ * belongs on its strip (section-strip.tsx), so most sections pass none.
+ */
 export function SectionHeading({
   id,
   eyebrow,
@@ -180,19 +225,12 @@ export function SectionHeading({
     >
       <div className="flex min-w-0 max-w-2xl flex-col gap-2">
         {eyebrow && (
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            {eyebrow}
-          </p>
+          <p className="font-mono text-xs text-muted-foreground">{eyebrow}</p>
         )}
-        <Tag
-          id={id}
-          className="text-2xl font-semibold tracking-tight text-balance md:text-3xl"
-        >
+        <Tag id={id} className={SECTION_TITLE}>
           {title}
         </Tag>
-        {description && (
-          <p className="text-muted-foreground text-pretty">{description}</p>
-        )}
+        {description && <p className={SECTION_LEDE}>{description}</p>}
       </div>
       {action}
     </div>
@@ -221,6 +259,6 @@ export function SectionLink({
   );
 }
 
-/** In-text link per R4: neutral, underlined. */
+/** In-text link: neutral, underlined. */
 export const textLinkClass =
   "font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground";

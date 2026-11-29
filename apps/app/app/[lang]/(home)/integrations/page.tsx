@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { ClientContent } from "@/components/i18n/client-content";
 import { ClientMessages } from "@/components/i18n/client-messages";
+import { SectionStrip } from "@/components/sections/section-strip";
 import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -69,16 +70,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function IntegrationsPage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "integrations" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const listed = listedIntegrations();
   const slugs = listed.map((entry) => entry.slug);
   const { needsSetup } = toAvailabilityView(getIntegrationAvailability());
 
   return (
-    <main className="flex w-full flex-col">
+    <main className="flex w-full flex-col divide-y divide-border">
       <JsonLd
         data={breadcrumbSchema([
           { name: common("home"), path: "/" },
@@ -93,30 +95,33 @@ export default async function IntegrationsPage() {
       <section
         id="directory"
         aria-label={t("directory.allTitle")}
-        className="scroll-mt-20 border-b px-10 py-12 md:py-16"
+        className="flex w-full scroll-mt-20 flex-col"
       >
-        {/* The fallback is the full, unfiltered list, so the server HTML
+        <SectionStrip label={sections("directory")} />
+        <div className="px-10 py-12 md:py-16">
+          {/* The fallback is the full, unfiltered list, so the server HTML
             links every listed integration (crawlers don't run the filter). */}
-        <ClientMessages namespaces={["integrations.directory"]}>
-          <ClientContent
-            data={{
-              categories: CATALOG_CATEGORIES,
-              kinds: CATALOG_KIND_LABELS,
-              taglines: listed.map((entry) => entry.tagline),
-            }}
-          >
-            <Suspense
-              fallback={
-                <IntegrationsDirectoryFallback
-                  slugs={slugs}
-                  needsSetup={needsSetup}
-                />
-              }
+          <ClientMessages namespaces={["integrations.directory"]}>
+            <ClientContent
+              data={{
+                categories: CATALOG_CATEGORIES,
+                kinds: CATALOG_KIND_LABELS,
+                taglines: listed.map((entry) => entry.tagline),
+              }}
             >
-              <IntegrationsDirectory slugs={slugs} needsSetup={needsSetup} />
-            </Suspense>
-          </ClientContent>
-        </ClientMessages>
+              <Suspense
+                fallback={
+                  <IntegrationsDirectoryFallback
+                    slugs={slugs}
+                    needsSetup={needsSetup}
+                  />
+                }
+              >
+                <IntegrationsDirectory slugs={slugs} needsSetup={needsSetup} />
+              </Suspense>
+            </ClientContent>
+          </ClientMessages>
+        </div>
       </section>
 
       <IntegrationsMore />

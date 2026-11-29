@@ -1,4 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import { SectionStrip } from "@/components/sections/section-strip";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { PAGE_CODE_RULES, QR_TYPE_RULES } from "@/lib/i18n/content-rules";
 import { localized } from "@/lib/i18n/content-server";
 import {
@@ -40,29 +42,30 @@ export async function TypeCodesSection({
   /** The type's name in the page's language. */
   name: string;
 }) {
-  const [t, codes] = await Promise.all([
+  const [t, sections, codes] = await Promise.all([
     getTranslations("pageCodes"),
+    getTranslations("sections"),
     localCodes(TYPE_CODES[type]),
   ]);
   return (
-    <section
-      aria-labelledby="designs"
-      className="flex w-full flex-col gap-5 px-10 py-10"
-    >
-      <div className="flex flex-col gap-1.5">
-        <h2 id="designs" className="text-2xl font-semibold tracking-tight">
-          {t("typeDesigns", { name })}
-        </h2>
-        <p className="text-sm text-muted-foreground text-pretty">
-          {t("sampleNote")} {t("startNote")}
-        </p>
+    <section aria-labelledby="designs" className="flex w-full flex-col">
+      <SectionStrip label={sections("designs")} />
+      <div className="flex flex-col gap-8 px-10 py-12 md:py-16">
+        <div className="flex max-w-2xl flex-col gap-2">
+          <h2 id="designs" className={SECTION_TITLE}>
+            {t("typeDesigns", { name })}
+          </h2>
+          <p className={SECTION_LEDE}>
+            {t("sampleNote")} {t("startNote")}
+          </p>
+        </div>
+        <CodeTiles
+          items={codes.map((code) => ({ code }))}
+          label={t("typeDesigns", { name })}
+          heading
+          className="grid-cols-2 md:grid-cols-4"
+        />
       </div>
-      <CodeTiles
-        items={codes.map((code) => ({ code }))}
-        label={t("typeDesigns", { name })}
-        heading
-        className="grid-cols-2 md:grid-cols-4"
-      />
     </section>
   );
 }
@@ -196,33 +199,34 @@ export async function PrintSizePlacements() {
       ? [{ code, label: topic.name, href: `${placements.path(slug)}#sizing` }]
       : [];
   });
-  const [t, items] = await Promise.all([
+  const [t, sections, items] = await Promise.all([
     getTranslations("pageCodes"),
+    getTranslations("sections"),
     // The label is the placement's name (translated SEO content).
     localized(source, { skip: ["code"] }),
   ]);
   return (
     <section
       aria-labelledby="sizes-by-placement"
-      className="flex w-full flex-col gap-5 px-10 py-10"
+      className="flex w-full flex-col"
     >
-      <div className="flex flex-col gap-1.5">
-        <h2
-          id="sizes-by-placement"
-          className="text-2xl font-medium tracking-tighter"
-        >
-          {t("sizesTitle")}
-        </h2>
-        <p className="text-sm text-muted-foreground text-pretty">
-          {t("sizesDescription")} {t("sampleNote")}
-        </p>
+      <SectionStrip label={sections("sizing")} />
+      <div className="flex flex-col gap-8 px-10 py-12 md:py-16">
+        <div className="flex max-w-2xl flex-col gap-2">
+          <h2 id="sizes-by-placement" className={SECTION_TITLE}>
+            {t("sizesTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>
+            {t("sizesDescription")} {t("sampleNote")}
+          </p>
+        </div>
+        <CodeTiles
+          items={items}
+          label={t("sizesLabel")}
+          heading
+          className="grid-cols-2 md:grid-cols-4"
+        />
       </div>
-      <CodeTiles
-        items={items}
-        label={t("sizesLabel")}
-        heading
-        className="grid-cols-2 md:grid-cols-4"
-      />
     </section>
   );
 }

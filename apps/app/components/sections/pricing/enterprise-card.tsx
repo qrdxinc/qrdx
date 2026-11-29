@@ -2,22 +2,22 @@
 
 import { Tick } from "@repo/design-system/components/icons";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
 import { useTranslations } from "next-intl";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { ENTERPRISE_REPLY } from "@/lib/enterprise";
 
-// The fourth plan card on /pricing: Enterprise is the Business plan under a
-// contract (lib/enterprise.ts), so it has no checkout and no price of its
-// own. Its button goes to /enterprise. Kept apart from the other cards
-// (components/sections/pricing-section.tsx renders it last in the grid).
+// The fourth plan column on /pricing: Enterprise is the Business plan under
+// a contract (lib/enterprise.ts), so it has no checkout and no price of its
+// own. Its button goes to /enterprise. Kept apart from the other columns
+// (components/sections/pricing-section.tsx renders it last in the ruled
+// grid, so it paints the same background and padding as they do).
 
 const ADDS = ["contract", "replies", "review", "selfHost"] as const;
 
 export function EnterpriseCard() {
   const t = useTranslations("pricing.enterprise");
   return (
-    <Card className="relative bg-muted/40 p-6 shadow-none dark:bg-card">
+    <article className="flex flex-col gap-6 bg-background px-4 py-8">
       <div className="flex flex-col gap-1.5">
         <h2 className="text-lg font-semibold tracking-tight">{t("name")}</h2>
         <p className="text-sm text-muted-foreground">{t("tagline")}</p>
@@ -61,6 +61,6 @@ export function EnterpriseCard() {
           ))}
         </ul>
       </div>
-    </Card>
+    </article>
   );
 }
