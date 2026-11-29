@@ -888,7 +888,11 @@ export function PaintPanel({
         >
           {kinds.map((item) => (
             <ToggleGroupItem
-              className="text-muted-foreground hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground dark:data-[state=on]:bg-input/40 h-7 min-w-0 rounded-md px-1 text-xs font-medium hover:bg-transparent data-[state=on]:shadow-sm"
+              className={cn(
+                "text-muted-foreground hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground dark:data-[state=on]:bg-input/40 h-7 min-w-0 rounded-md px-1 text-xs font-medium hover:bg-transparent data-[state=on]:shadow-sm",
+                // Six tabs share the width of five
+                kinds.length > 5 && "px-0.5 text-[11px]",
+              )}
               key={item}
               value={item}
             >

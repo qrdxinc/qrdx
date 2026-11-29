@@ -44,19 +44,17 @@ import {
   PALETTE_PRESET_CONTRAST_MIN,
   PALETTE_PRESETS,
 } from "../types/palettes";
+import { installFakeDom } from "./support/fake-dom";
 import {
   channelDistance,
   pixel,
   rasterizeEps,
   rasterizePdf,
 } from "./support/print-raster";
-import { installFakeDom } from "./support/fake-dom";
 import { capture, renderSvg } from "./support/qr";
 import { decodeQR, rasterizeSvg } from "./support/raster";
 
 const VALUE = "https://qrdx.dev/q/Ab3dE9x";
-const SPECTRUM = PALETTE_PRESETS.find((preset) => preset.id === "spectrum")
-  ?.colors as readonly string[];
 const FOUR = ["#1d4ed8", "#b91c1c", "#047857", "#6d28d9"];
 
 const palette = (over: Partial<PalettePaint> = {}): PalettePaint => ({
@@ -101,9 +99,10 @@ describe("the palette paint type", () => {
       { type: "palette", colors: FOUR, seed: 1.5 },
       { type: "palette" },
     ]) {
-      expect(colorConfigSchema.safeParse(bad).success, JSON.stringify(bad)).toBe(
-        false
-      );
+      expect(
+        colorConfigSchema.safeParse(bad).success,
+        JSON.stringify(bad)
+      ).toBe(false);
     }
   });
 
@@ -122,9 +121,9 @@ describe("the palette paint type", () => {
   });
 
   it("previews as hard bands of its colors", () => {
-    expect(getNormalizedColor(palette({ colors: ["#111111", "#222222"] }))).toBe(
-      "linear-gradient(90deg, #111111 0% 50%, #222222 50% 100%)"
-    );
+    expect(
+      getNormalizedColor(palette({ colors: ["#111111", "#222222"] }))
+    ).toBe("linear-gradient(90deg, #111111 0% 50%, #222222 50% 100%)");
   });
 
   it("ships presets of 4 to 5 colors that all read at 6:1 or more on white", () => {
@@ -158,9 +157,13 @@ describe("the palette paint type", () => {
     }
     // A light color starts from a mid tone that still reads
     const light = paletteShades("#93c5fd", 3) as string[];
-    expect(getContrastRatio(light[0] as string, "#ffffff")).toBeGreaterThan(
-      4
-    );
+    expect(
+      getContrastRatio(light[0] as string, "#ffffff")
+    ).toBeGreaterThanOrEqual(4.5);
+    // Black gets shades that can be told apart
+    const greys = paletteShades("#000000", 4) as string[];
+    expect(new Set(greys).size).toBe(4);
+    expect(greys[0]).not.toBe("#000000");
     expect(paletteShades("#1d4ed8", 1)).toHaveLength(2);
     expect(paletteShades("#1d4ed8", 20)).toHaveLength(8);
     expect(paletteShades("not a color", 4)).toBeNull();
@@ -358,7 +361,9 @@ describe("a palette body in the SVG", () => {
   it("leaves the eyes exactly as a solid code in the first color draws them", () => {
     // The eye groups (frames and centres) in a markup, by their fill
     const eyes = (markup: string, fill: string) =>
-      markup.match(new RegExp(`<g fill="${fill}"><(?:path|circle)[^]*?</g>`, "g"));
+      markup.match(
+        new RegExp(`<g fill="${fill}"><(?:path|circle)[^]*?</g>`, "g")
+      );
     // Eyes left to the dots' paint: drawn as a solid code in the first
     // color draws them (the solid code's body is one more group in it)
     const solid = renderSvg({ ...BASE, fgColor: "#1d4ed8" });
@@ -366,14 +371,21 @@ describe("a palette body in the SVG", () => {
     expect(eyes(solid, "#1d4ed8")).toHaveLength(7);
     expect(eyes(colored, "#1d4ed8")).toEqual(eyes(solid, "#1d4ed8")?.slice(1));
     // Eye colors are kept as given
-    const own = renderSvg({ ...props, eyeColor: "#111111", dotColor: "#222222" });
+    const own = renderSvg({
+      ...props,
+      eyeColor: "#111111",
+      dotColor: "#222222",
+    });
     expect(eyes(own, "#111111")).toEqual(
       eyes(renderSvg({ ...BASE, eyeColor: "#111111" }), "#111111")
     );
     expect(eyes(own, "#222222")).toHaveLength(3);
     // A palette on an eye draws its first color
     expect(
-      renderSvg({ ...props, eyeColor: palette({ colors: ["#333333", "#444"] }) })
+      renderSvg({
+        ...props,
+        eyeColor: palette({ colors: ["#333333", "#444"] }),
+      })
     ).toContain('<g fill="#333333"');
   });
 
@@ -416,7 +428,11 @@ describe("a palette body in the SVG", () => {
   it("draws nothing differently without a palette", () => {
     // The `only` filter defaults to every module: a solid code's markup has
     // no palette group and its body is one path per shape as before
-    const svg = renderSvg({ ...BASE, fgColor: "#1d4ed8", bodyPattern: "liquid" });
+    const svg = renderSvg({
+      ...BASE,
+      fgColor: "#1d4ed8",
+      bodyPattern: "liquid",
+    });
     expect(svg).not.toContain("data-qrdx-palette");
     expect(svg).toMatch(/<g fill="#1d4ed8"><path d="/);
   });
@@ -459,22 +475,22 @@ describe("the canvas", () => {
     const finders = finderModules(modules);
     // What QRCodeCanvas paints: every dark module once, in its color
     const painted = new Map<string, string>();
-    masks.forEach((mask, index) => {
-      mask.forEach((row, y) =>
-        row.forEach((cell, x) => {
+    for (const [index, mask] of masks.entries()) {
+      for (const [y, row] of mask.entries()) {
+        for (const [x, cell] of row.entries()) {
           if (cell) painted.set(`${x},${y}`, FOUR[index] as string);
-        })
-      );
-    });
-    finders.forEach((row, y) =>
-      row.forEach((cell, x) => {
+        }
+      }
+    }
+    for (const [y, row] of finders.entries()) {
+      for (const [x, cell] of row.entries()) {
         if (cell) painted.set(`${x},${y}`, FOUR[0] as string);
-      })
-    );
+      }
+    }
     let dark = 0;
-    modules.forEach((row) => {
+    for (const row of modules) {
       for (const cell of row) if (cell) dark++;
-    });
+    }
     expect(painted.size).toBe(dark);
     expect(painted.get("3,3")).toBe(FOUR[0]);
   });
@@ -499,7 +515,10 @@ describe("PDF and EPS paint the palette as the SVG does", () => {
   };
   const code = qrcodegen.QrCode.encodeText(VALUE, ERROR_LEVEL_MAP.M);
   const unit = RENDER_SIZE / (code.size + 8);
-  const map = paletteIndexMap(symbolModules(VALUE), palette({ mode: "modules" }));
+  const map = paletteIndexMap(
+    symbolModules(VALUE),
+    palette({ mode: "modules" })
+  );
   const centres: { px: [number, number]; color: string }[] = [];
   for (let y = 0; y < code.size; y++) {
     for (let x = 0; x < code.size; x++) {
@@ -579,9 +598,9 @@ describe("the scan score judges every palette color", () => {
       expect(contrast?.message).toContain("Low contrast");
       expect(score.grade).toBe("fails");
       const fine = await getScanScore({ ...BASE, fgColor: palette() });
-      expect(
-        fine.checks.find((check) => check.id === "contrast")?.passed
-      ).toBe(true);
+      expect(fine.checks.find((check) => check.id === "contrast")?.passed).toBe(
+        true
+      );
       expect(fine.grade).not.toBe("fails");
     } finally {
       uninstall();

@@ -37,11 +37,6 @@ import {
   renderShapedBody,
 } from "./body-patterns";
 import {
-  paletteColorsOf,
-  paletteIndexMap,
-  paletteModuleScale,
-} from "./palette";
-import {
   DEFAULT_BGCOLOR,
   DEFAULT_FGCOLOR,
   DEFAULT_IMG_SCALE,
@@ -61,6 +56,11 @@ import {
   finishPaints,
   renderFinishedBody,
 } from "./module-finish";
+import {
+  paletteColorsOf,
+  paletteIndexMap,
+  paletteModuleScale,
+} from "./palette";
 import { partMarker, type QRPart, type QRPartEye } from "./part-markers";
 import { getLayoutMargin, shapeBackground, shapeDecoration } from "./qr-shape";
 import { hashString } from "./shapes";

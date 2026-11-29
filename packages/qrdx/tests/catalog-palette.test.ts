@@ -12,7 +12,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, describe, expect, it, test } from "vitest";
+import { afterAll, describe, expect, it, it as test } from "vitest";
 import { MODULE_SCALE_FLOOR } from "../src/body-patterns";
 import {
   PALETTE_MODULE_SCALE_FLOOR,
@@ -21,9 +21,9 @@ import {
 } from "../src/palette";
 import { getLayoutMargin } from "../src/qr-shape";
 import type { PaletteMode, PalettePaint, QRProps } from "../types";
+import { PALETTE_MODES } from "../types/constants";
 import { CORNER_EYE_PATTERNS } from "../types/corner-eye";
 import { BODY_PATTERN } from "../types/image-pattern";
-import { PALETTE_MODES } from "../types/constants";
 import { PALETTE_PRESETS } from "../types/palettes";
 import {
   captureFramed,
@@ -124,7 +124,9 @@ describe("every body pattern at its smallest palette module scale", () => {
               fgColor: paint(colors, mode, seed),
             });
             if (misses.length > 0) {
-              missed.push(`${name} ${mode} seed ${seed}: ${misses.join(", ")}px`);
+              missed.push(
+                `${name} ${mode} seed ${seed}: ${misses.join(", ")}px`
+              );
             }
           }
         }
@@ -155,9 +157,19 @@ describe("every body pattern at its smallest palette module scale", () => {
     ).toBe(atFloor);
     // A solid body keeps the plain floor
     expect(
-      renderSvg({ value: VALUE, size: 256, bodyPattern: "liquid", moduleScale: 0.75 })
+      renderSvg({
+        value: VALUE,
+        size: 256,
+        bodyPattern: "liquid",
+        moduleScale: 0.75,
+      })
     ).not.toBe(
-      renderSvg({ value: VALUE, size: 256, bodyPattern: "liquid", moduleScale: 0.85 })
+      renderSvg({
+        value: VALUE,
+        size: 256,
+        bodyPattern: "liquid",
+        moduleScale: 0.85,
+      })
     );
   });
 });
@@ -176,7 +188,11 @@ describe("a palette with every eye shape, level and seed", () => {
   it.each(LEVELS)("decodes at level %s in every mode", (level) => {
     for (const mode of PALETTE_MODES) {
       expect(
-        unreadable({ fgColor: paint(SPECTRUM, mode), level, bodyPattern: "liquid" }),
+        unreadable({
+          fgColor: paint(SPECTRUM, mode),
+          level,
+          bodyPattern: "liquid",
+        }),
         mode
       ).toEqual([]);
     }
@@ -200,14 +216,16 @@ describe("a palette with every eye shape, level and seed", () => {
 
   it("decodes large and on screen", () => {
     const fgColor = paint(SPECTRUM, "groups");
-    expect(unreadable({ fgColor, size: 1024, bodyPattern: "liquid" }, [9])).toEqual(
-      []
-    );
-    expect(unreadable({ fgColor, size: 640, bodyPattern: "liquid" }, [12])).toEqual(
-      []
-    );
     expect(
-      unreadable({ fgColor, size: 148, level: "M" }, [148 / symbolSize(VALUE, "M")])
+      unreadable({ fgColor, size: 1024, bodyPattern: "liquid" }, [9])
+    ).toEqual([]);
+    expect(
+      unreadable({ fgColor, size: 640, bodyPattern: "liquid" }, [12])
+    ).toEqual([]);
+    expect(
+      unreadable({ fgColor, size: 148, level: "M" }, [
+        148 / symbolSize(VALUE, "M"),
+      ])
     ).toEqual([]);
   });
 });
@@ -284,7 +302,10 @@ describe("a palette with the rest of the design", () => {
         {
           margin: 4,
           bgColor: "#111827",
-          fgColor: paint(["#ffffff", "#e0f2fe", "#fef3c7", "#f5f5f4"], "groups"),
+          fgColor: paint(
+            ["#ffffff", "#e0f2fe", "#fef3c7", "#f5f5f4"],
+            "groups"
+          ),
         },
         PHONE_MODULE_SIZES,
         "#111827"
@@ -325,29 +346,22 @@ describe("sharp renders and ZXing", () => {
       "modules, candy, liquid",
       { fgColor: paint(CANDY, "modules"), bodyPattern: "liquid" },
     ],
-    [
-      "rows, ocean, square",
-      { fgColor: paint(OCEAN, "rows"), ...PLAIN },
-    ],
+    ["rows, ocean, square", { fgColor: paint(OCEAN, "rows"), ...PLAIN }],
     [
       "tones, shades, classy-rounded",
       { fgColor: paint(SHADES, "tones"), bodyPattern: "classy-rounded" },
     ],
   ];
   for (const [name, style] of cases) {
-    test(
-      `${name}: jsQR and ZXing read every sharp render and camera frame`,
-      async () => {
-        expect(
-          await missedRenders(
-            { size: 256, level: "M", margin: 4, ...style },
-            SHARP_VALUES,
-            { sharp: [4, 6, 9, 14], camera: [4, 6, 9] }
-          )
-        ).toEqual([]);
-      },
-      120_000
-    );
+    it(`${name}: jsQR and ZXing read every sharp render and camera frame`, async () => {
+      expect(
+        await missedRenders(
+          { size: 256, level: "M", margin: 4, ...style },
+          SHARP_VALUES,
+          { sharp: [4, 6, 9, 14], camera: [4, 6, 9] }
+        )
+      ).toEqual([]);
+    }, 120_000);
   }
 });
 

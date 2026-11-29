@@ -20,8 +20,8 @@ import {
   useRef,
   useState,
 } from "react";
-import type { Modules } from "../types/common";
 import { isPalettePaint } from "../types/color-helpers";
+import type { Modules } from "../types/common";
 import type { QRPropsCanvas, ReactQRElement } from "../types/react";
 import {
   DEFAULT_BGCOLOR,
@@ -216,7 +216,11 @@ export function QRCodeCanvas(props: QRPropsCanvas): ReactQRElement {
                   ]
                 )
               : []),
-            [finderModules(cells), layoutMargin, paletteColorsOf(palette)[0] as string],
+            [
+              finderModules(cells),
+              layoutMargin,
+              paletteColorsOf(palette)[0] as string,
+            ],
           ]
         : [
             [cells, layoutMargin, getSolidColor(fgColor, DEFAULT_FGCOLOR)],

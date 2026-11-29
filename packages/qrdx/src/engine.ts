@@ -46,6 +46,8 @@ export {
   logoOptionsSchema,
   logoShapeSchema,
   moduleFinishSchema,
+  paletteModeSchema,
+  palettePaintSchema,
   pickableCornerEyeDotPatternSchema,
   pickableCornerEyePatternSchema,
   qrArtImageSchema,
@@ -236,6 +238,14 @@ export {
   paletteModuleScale,
   paletteShades,
 } from "./palette";
+export {
+  partMarker,
+  QR_EYE_ATTRIBUTE,
+  QR_PART_ATTRIBUTE,
+  QR_PARTS,
+  type QRPart,
+  type QRPartEye,
+} from "./part-markers";
 export { getQRAsSVGNode } from "./plain";
 export * from "./print";
 export {

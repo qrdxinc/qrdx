@@ -1,13 +1,15 @@
 /** biome-ignore-all lint/style/noMagicNumbers: dither and noise constants */
+/** biome-ignore-all lint/suspicious/noBitwiseOperators: the dither matrix and the seed's bits */
 // The palette paint (`fgColor: { type: "palette" }`): which of its colors
 // each dark module takes. Pure and deterministic: the same modules, paint
 // and seed give the same map in every renderer (the SVG tree, the canvas,
 // the exports drawn from the SVG), so a code looks the same wherever it is
 // drawn. Finder modules are never colored here: the eyes keep their own
 // paint (utils.tsx draws them apart). See PALETTE_MODES for the modes.
+
+import type { PaletteMode, PalettePaint } from "../types/color";
 import type { Modules } from "../types/common";
 import { PALETTE_COLORS_MAX, PALETTE_GROUP_MAX } from "../types/constants";
-import type { PaletteMode, PalettePaint } from "../types/color";
 import type { BodyPattern } from "../types/image-pattern";
 import { clampModuleScale } from "./body-patterns";
 import { hash2 } from "./shapes";
@@ -232,13 +234,15 @@ function fillTones(
       const y0 = Math.floor(gy);
       const fx = smooth(gx - x0);
       const fy = smooth(gy - y0);
-      const top =
-        hash2(x0, y0, salt) * (1 - fx) + hash2(x0 + 1, y0, salt) * fx;
+      const top = hash2(x0, y0, salt) * (1 - fx) + hash2(x0 + 1, y0, salt) * fx;
       const bottom =
         hash2(x0, y0 + 1, salt) * (1 - fx) + hash2(x0 + 1, y0 + 1, salt) * fx;
       const value = top * (1 - fy) + bottom * fy;
       // Blended noise crowds the middle: stretch it so every level shows
-      const stretched = Math.min(0.999_99, Math.max(0, (value - 0.5) * 1.8 + 0.5));
+      const stretched = Math.min(
+        0.999_99,
+        Math.max(0, (value - 0.5) * 1.8 + 0.5)
+      );
       map[y * size + x] = Math.min(count - 1, Math.floor(stretched * count));
     }
   }
@@ -335,7 +339,8 @@ function fillGroups(
         free.push(color);
       }
     }
-    const choices = free.length > 0 ? free : [...Array(count).keys()];
+    const choices =
+      free.length > 0 ? free : Array.from({ length: count }, (_, at) => at);
     const pick = Math.min(
       choices.length - 1,
       Math.floor(hash2(id, groups, seed + 23) * choices.length)
@@ -384,10 +389,11 @@ export function paletteMasks(
 }
 
 /**
- * `count` shades of `color` for a "tones" palette, from the color itself
- * (no lighter than a mid tone, so it keeps reading as dark) down to a deep
- * shade: its OKLab hue and chroma kept, its lightness stepped. Null when
- * `color` doesn't parse.
+ * `count` shades of `color` for a "tones" palette: its OKLab hue and chroma
+ * kept, its lightness stepped from the color itself down to a deeper
+ * shade. The top stays no lighter than a mid tone (so every shade reads
+ * on white) and no darker than a dark one (so a black or near-black still
+ * gets shades that can be told apart). Null when `color` doesn't parse.
  */
 export function paletteShades(color: string, count: number): string[] | null {
   const parsed = parseColor(color);
@@ -396,10 +402,10 @@ export function paletteShades(color: string, count: number): string[] | null {
   }
   const steps = Math.max(2, Math.min(PALETTE_COLORS_MAX, Math.floor(count)));
   const base = rgbToOklch(parsed);
-  // Lightness from the color's own (capped where contrast on white holds)
-  // down to a deep shade, evenly
-  const top = Math.min(base.l, 0.58);
-  const bottom = Math.min(top - 0.12, 0.3);
+  // Lightness from the color's own (between a dark and a mid tone) down to
+  // a deep shade, evenly
+  const top = Math.min(0.55, Math.max(base.l, 0.3));
+  const bottom = Math.max(top - 0.3, 0.12);
   const hex = (channel: number) =>
     Math.round(channel).toString(16).padStart(2, "0");
   return Array.from({ length: steps }, (_, index) => {
