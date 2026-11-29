@@ -84,9 +84,11 @@ export const MODULE_SCALE_FLOOR: Partial<Record<BodyPattern, number>> = {
   "random-dots": 0.85,
   mosaic: 0.8,
   octagon: 0.8,
-  // Both read at every scale down to MODULE_SCALE_MIN (29 Nov 2026)
-  stitch: 0.55,
-  pixel: 0.55,
+  // Measured 29 Nov 2026 with square eyes, the default eyes and light on
+  // dark: the stitch reads from 0.6, the pixel's thin stepped lines only
+  // from 0.85, so it barely shrinks
+  stitch: 0.65,
+  pixel: 0.9,
 };
 
 /**
