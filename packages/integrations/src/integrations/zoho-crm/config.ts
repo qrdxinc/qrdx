@@ -20,9 +20,12 @@ export const zohoCrmIntegration: IntegrationDefinition = {
   name: "Zoho CRM",
   description:
     "Create or update a Zoho CRM lead for every form response on your hosted pages",
-  // No logo file: Zoho's marks need Zoho's approval. The catalog entry's
-  // icon is shown until then (catalog/entries/crm.ts).
-  logos: { light: "", dark: "" },
+  // Served from R2 through lib/media-manifest.json, not committed (Zoho's
+  // brand guidelines; apps/app/tests/repo/hosted-logos.test.ts).
+  logos: {
+    light: "/integrations/zoho-crm.svg",
+    dark: "/integrations/zoho-crm.svg",
+  },
   category: ["crm"],
   type: "oauth",
   oauth: {

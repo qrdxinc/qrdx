@@ -6,6 +6,7 @@ import {
   fetchDataAccountMetadata,
   revokeDataProviderToken,
 } from "../src/capabilities/data-factory";
+import { getCatalogEntry } from "../src/catalog";
 import {
   IntegrationApiError,
   UnsupportedRegionError,
@@ -16,6 +17,7 @@ import {
   ZOHO_CRM_BATCH_SIZE,
   type ZohoLeadFields,
 } from "../src/integrations/zoho-crm/client";
+import { zohoCrmIntegration } from "../src/integrations/zoho-crm/config";
 import {
   ZOHO_DATA_CENTRES,
   zohoDataCentreByAccounts,
@@ -832,6 +834,20 @@ describe("Zoho CRM connection details and disconnect", () => {
       })
     ).toBe(false);
     expect(calls).toEqual([]);
+  });
+});
+
+describe("Zoho CRM's logo", () => {
+  // Hosted, never committed: apps/app/tests/repo/hosted-logos.test.ts.
+  it("is Zoho CRM's symbol from R2, in the catalogue and on the connect page", () => {
+    expect(getCatalogEntry("zoho-crm")?.logo).toEqual({
+      type: "image",
+      src: "/integrations/zoho-crm.svg",
+    });
+    expect(zohoCrmIntegration.logos).toEqual({
+      light: "/integrations/zoho-crm.svg",
+      dark: "/integrations/zoho-crm.svg",
+    });
   });
 });
 
