@@ -74,11 +74,20 @@ describe("the picker's palette helpers", () => {
       { color: "#065f46", offset: 67 },
       { color: "#6d28d9", offset: 100 },
     ]);
-    // A picture: its underlay, else the target
+    // A picture: its underlay, else the target (shades start from it)
     expect(
-      toPalette({ type: "image", src: "data:image/png;base64,AA==" }, "#111111")
-        .colors[0],
-    ).toBe("#111111");
+      toPalette(
+        {
+          type: "image",
+          src: "data:image/png;base64,AA==",
+          fit: "cover",
+          scale: 1,
+          position: "center",
+          opacity: 1,
+        },
+        "#1d4ed8",
+      ).colors[0],
+    ).toBe("#1d4ed8");
   });
 
   it("edits colors between 2 and 8, keeping the selection sensible", () => {
