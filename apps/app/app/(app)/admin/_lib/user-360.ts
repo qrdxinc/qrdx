@@ -48,6 +48,7 @@ import { readJobs, summarizeJob } from "@/lib/migrate/jobs";
 import { JOB_STORE_PROVIDER } from "@/lib/migrate/server/repo";
 import { listAuthorizedApps } from "@/lib/oauth-apps/authorized";
 import { getPlan } from "@/lib/plans";
+import { getProPreviewState } from "@/lib/pro-preview";
 import { parseUserAgent } from "@/lib/scans";
 import { getPolarCustomerUrl } from "./polar";
 import { isStuckImport } from "./rules";
@@ -145,8 +146,9 @@ export type UserProfile = NonNullable<Awaited<ReturnType<typeof loadProfile>>>;
 // ─── Plan and billing ────────────────────────────────────────────────────────
 
 export async function loadBilling(userId: string) {
-  const [plan, subscriptions] = await Promise.all([
+  const [plan, preview, subscriptions] = await Promise.all([
     getPlan(userId),
+    getProPreviewState(userId),
     db
       .select({
         id: subscription.id,
@@ -171,6 +173,7 @@ export async function loadBilling(userId: string) {
   const customerId = subscriptions[0]?.customerId ?? null;
   return {
     plan,
+    preview,
     subscriptions,
     customerId,
     polarUrl: customerId ? await getPolarCustomerUrl(customerId) : null,
