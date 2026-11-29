@@ -115,6 +115,22 @@ describe("the Shadow control", () => {
     expect(plain).not.toContain("Drawn at");
   });
 
+  it("says a shadow won't scan under the blocks finish, and keeps the switch usable", () => {
+    const html = render({
+      finish: "blocks",
+      shadow: { opacity: 1, color: "#5cd6ff" },
+    });
+    expect(html).toContain("Won&#x27;t scan here");
+    expect(html).toContain("blocks finish");
+    expect(html).not.toContain("Offset print");
+    expect(html).toContain('aria-checked="true"');
+    const off = render({ finish: "blocks" });
+    expect(off).toContain("disabled");
+    expect(render({ finish: "gloss", shadow: { opacity: 0.3 } })).toContain(
+      "Offset print",
+    );
+  });
+
   it("offers the full range of opacity", () => {
     const html = render({ shadow: { opacity: 1, color: "#5cd6ff" } });
     expect(html).toContain("100%");

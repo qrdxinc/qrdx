@@ -2,7 +2,8 @@
 
 // The body patterns added after 0.0.67: the stitch, drawn module by
 // module, and the pixel style, whose modules merge like liquid's with
-// stair-stepped corners instead of curves. Each shape is one sub-path of
+// stair-stepped outside corners instead of curves (inside corners stay
+// square: stepping them cost 6 px reads next to a palette). Each shape is one sub-path of
 // the body's single <path> (body-patterns.tsx unions them under the
 // nonzero rule).
 //
@@ -13,12 +14,7 @@
 // and the ring reads as a finder pattern to jsQR at 14 and 20 px.
 
 import type { Point } from "./shapes";
-import {
-  circlePath,
-  polygonPath,
-  rotatePoints,
-  roundedRectPath,
-} from "./shapes";
+import { circlePath, polygonPath, rotatePoints } from "./shapes";
 
 /**
  * Width of each stroke of a stitch, as a share of the module: at 0.5 jsQR
@@ -26,8 +22,13 @@ import {
  * that circle, square and rounded read; at 0.54 none (29 Nov 2026).
  */
 export const STITCH_WIDTH = 0.54;
-/** One stair step of a pixel tile's corner, a share of the module. */
-export const PIXEL_STEP = 0.2;
+/**
+ * One stair step of a pixel tile's corner, a share of the module. At 0.2
+ * the body read plain, but with a palette paint it missed 6 px per module
+ * through the camera model even at full size, and the studs finish lost a
+ * 6 px read in brand colors; at 0.15 both read (30 Nov 2026).
+ */
+export const PIXEL_STEP = 0.15;
 
 /**
  * A cross-stitch: two thick strokes along the module's diagonals, each
@@ -63,7 +64,7 @@ export function stitchPath(cx: number, cy: number, unit: number): string {
 /**
  * A pixel tile: a square whose exposed corners (`open`, clockwise from the
  * top-left) are cut in two square steps of `step`, as a bitmap draws a
- * curve. Inside corners get the matching step from `pixelInsideStep`.
+ * curve.
  */
 export function pixelTilePath(
   x0: number,
@@ -121,31 +122,4 @@ export function pixelTilePath(
     points.push([x0, y1]);
   }
   return polygonPath(points);
-}
-
-/**
- * The square step that fills a light module's corner where the two
- * neighbours at that corner and the module between them are dark, so an
- * inside corner steps like an outside one. `corner` is clockwise from the
- * top-left; (x0, y0) to (x1, y1) is the light module.
- */
-export function pixelInsideStep(
-  x0: number,
-  y0: number,
-  x1: number,
-  y1: number,
-  corner: 0 | 1 | 2 | 3,
-  step: number
-): string {
-  const s = Math.min(step, (x1 - x0) / 4);
-  switch (corner) {
-    case 0:
-      return roundedRectPath(x0, y0, s, s);
-    case 1:
-      return roundedRectPath(x1 - s, y0, s, s);
-    case 2:
-      return roundedRectPath(x1 - s, y1 - s, s, s);
-    default:
-      return roundedRectPath(x0, y1 - s, s, s);
-  }
 }

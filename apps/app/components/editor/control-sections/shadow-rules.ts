@@ -5,7 +5,7 @@
 // Shadow section shows the opacity drawn next to the one picked, with the
 // closest ink that would print as picked. No dot or eye shape decides it,
 // so no shape picker blocks for it, and a shadow is never refused.
-import { getShadowRisk, resolveShadow } from "qrdx";
+import { getShadowRisk, resolveShadow, type ShadowRefusal } from "qrdx";
 import type { QRShadow } from "qrdx/types";
 import type { QRStyle } from "@/types/theme";
 
@@ -16,7 +16,17 @@ const codeOf = (style: Partial<QRStyle>) => ({
   eyeColor: style.eyeColor,
   dotColor: style.dotColor,
   eyeColors: style.eyeColors,
+  finish: style.finish,
 });
+
+/**
+ * Why no shadow is drawn on `style` (the blocks finish takes none), or
+ * null: with one switched on, or the one the switch would turn on.
+ */
+export function shadowRefusal(style: Partial<QRStyle>): ShadowRefusal | null {
+  const risk = getShadowRisk({ shadow: style.shadow ?? {}, ...codeOf(style) });
+  return risk && risk.reason === "blocks" ? risk : null;
+}
 
 /**
  * The opacity the engine draws `shadow` at on `style`'s colors, or null
@@ -39,7 +49,9 @@ export function shadowDrawnAt(
 ): { opacity: number; ink: string | null } | null {
   if (style.shadow === undefined) return null;
   const risk = getShadowRisk({ shadow: style.shadow, ...codeOf(style) });
-  return risk ? { opacity: risk.opacity, ink: risk.ink } : null;
+  return risk && risk.reason === "adjusted"
+    ? { opacity: risk.opacity, ink: risk.ink }
+    : null;
 }
 
 /** The two looks the Shadow section offers in one tap. */

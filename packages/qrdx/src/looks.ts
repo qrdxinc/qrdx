@@ -669,11 +669,19 @@ export function resolveHalo(
 // Where a paint can't be read (a picture, a see-through color) the plain
 // range is all that is drawn.
 
-/** The paints the shadow rule reads a code's colors from. */
+/** The paints the shadow rule reads a code's colors from, and its finish. */
 type ShadowCode = Pick<
   QRProps,
-  "bgColor" | "fgColor" | "eyeColor" | "dotColor" | "eyeColors"
+  "bgColor" | "fgColor" | "eyeColor" | "dotColor" | "eyeColors" | "finish"
 >;
+
+/**
+ * The finish no shadow is drawn under: the blocks' side faces already
+ * reach into the light gaps, and a copy shifted on top of them (at any
+ * opacity, the default included) misses jsQR in sharp 14 px renders on
+ * every body, measured 30 Nov 2026 (tests/shadow-ink.test.ts).
+ */
+const SHADOWLESS_FINISH = "blocks";
 
 /**
  * The opaque colors of a paint (one, or every gradient stop), or null for
@@ -688,10 +696,13 @@ function opaqueColors(
   if (normalized.type === "image") {
     return null;
   }
+  // A palette hands its colors out across the dots: every one counts
   const colors = (
     normalized.type === "solid"
       ? [normalized.color]
-      : normalized.stops.map((stop) => stop.color)
+      : normalized.type === "palette"
+        ? normalized.colors
+        : normalized.stops.map((stop) => stop.color)
   ).map(readColor);
   return colors.every((color) => color !== null && color.a >= 1)
     ? (colors as RGBAColor[])
@@ -847,8 +858,15 @@ export interface ShadowAdjustment {
   fix: string;
 }
 
-/** How a shadow's opacity was moved to keep the code readable. */
-export type ShadowRisk = ShadowAdjustment;
+export interface ShadowRefusal {
+  /** Which part of the design refuses a shadow */
+  reason: "blocks";
+  message: string;
+  fix: string;
+}
+
+/** Why a shadow isn't drawn on a code, or how its opacity was moved. */
+export type ShadowRisk = ShadowAdjustment | ShadowRefusal;
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
@@ -862,6 +880,14 @@ const percent = (share: number) => `${Math.round(share * 100)}%`;
 export function getShadowRisk(
   props: Pick<QRProps, "shadow"> & ShadowCode
 ): ShadowRisk | null {
+  if (props.shadow && props.finish === SHADOWLESS_FINISH) {
+    return {
+      reason: "blocks",
+      message:
+        "A shadow isn't drawn under the blocks finish: the blocks' side faces already reach into the gaps between the dots, and a copy shifted on top of them is missed by strict decoders on screens and in sharp prints",
+      fix: "Pick another finish to show the shadow, or turn the shadow off",
+    };
+  }
   const drawn = resolveShadow(props.shadow, props);
   if (!(props.shadow && drawn)) {
     return null;
@@ -884,7 +910,8 @@ export function getShadowRisk(
 
 /**
  * A shadow with its defaults filled in and its shift and opacity in range;
- * null without one, or when it wouldn't move (dx and dy both 0). With
+ * null without one, when it wouldn't move (dx and dy both 0), or under
+ * the blocks finish, which takes no shadow (getShadowRisk says so). With
  * `code`, the opacity is the one drawn on that code: as picked up to
  * SHADOW_OPACITY_PLAIN, and above it as opaque as the ink rule allows
  * (getShadowRisk says how far it was moved).
@@ -893,7 +920,7 @@ export function resolveShadow(
   shadow: QRShadow | undefined,
   code?: ShadowCode
 ): { color: string; opacity: number; dx: number; dy: number } | null {
-  if (!shadow) {
+  if (!shadow || code?.finish === SHADOWLESS_FINISH) {
     return null;
   }
   const shift = (value: number | undefined) =>

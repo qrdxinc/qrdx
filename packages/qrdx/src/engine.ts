@@ -213,6 +213,7 @@ export {
   resolveHalo,
   resolveShadow,
   type ShadowAdjustment,
+  type ShadowRefusal,
   type ShadowRisk,
   weakestEyePattern,
 } from "./looks";

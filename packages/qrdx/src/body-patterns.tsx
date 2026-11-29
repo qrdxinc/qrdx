@@ -15,12 +15,7 @@ import {
   roundedRectPath,
   starPoints,
 } from "./shapes";
-import {
-  PIXEL_STEP,
-  pixelInsideStep,
-  pixelTilePath,
-  stitchPath,
-} from "./texture-patterns";
+import { PIXEL_STEP, pixelTilePath, stitchPath } from "./texture-patterns";
 import { compact } from "./utils/fmt";
 
 // Body patterns added after the original nine. Each one is drawn as a single
@@ -202,13 +197,13 @@ const CONNECTED: Partial<Record<ShapedBodyPattern, ConnectedStyle>> = {
     fillets: false,
   },
   // Exposed corners are cut in square steps (texture-patterns.ts), not
-  // rounded: `radius` is unused, and its inside corners step too
+  // rounded: `radius` is unused; inside corners stay square
   pixel: {
     horizontal: true,
     vertical: true,
     thickness: 1,
     radius: () => 0,
-    fillets: true,
+    fillets: false,
   },
 };
 
@@ -402,8 +397,6 @@ export function shapedBodyPaths(
   // diagonal between them are dark gets a small concave fillet.
   if (style?.fillets && scale === 1) {
     const r = cell * 0.3;
-    const step = cell * PIXEL_STEP;
-    const stepped = pattern === "pixel";
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
         if (dark(x, y) || finder(x, y)) {
@@ -421,9 +414,7 @@ export function shapedBodyPaths(
           only(x - 1, y - 1)
         ) {
           shapes.push(
-            stepped
-              ? pixelInsideStep(x0, y0, x1, y1, 0, step)
-              : compact`M${x0} ${y0}h${r}A${r} ${r} 0 0 0 ${x0} ${y0 + r}Z`
+            compact`M${x0} ${y0}h${r}A${r} ${r} 0 0 0 ${x0} ${y0 + r}Z`
           );
         }
         if (
@@ -433,9 +424,7 @@ export function shapedBodyPaths(
           only(x + 1, y - 1)
         ) {
           shapes.push(
-            stepped
-              ? pixelInsideStep(x0, y0, x1, y1, 1, step)
-              : compact`M${x1} ${y0}v${r}A${r} ${r} 0 0 0 ${x1 - r} ${y0}Z`
+            compact`M${x1} ${y0}v${r}A${r} ${r} 0 0 0 ${x1 - r} ${y0}Z`
           );
         }
         if (
@@ -445,9 +434,7 @@ export function shapedBodyPaths(
           only(x + 1, y + 1)
         ) {
           shapes.push(
-            stepped
-              ? pixelInsideStep(x0, y0, x1, y1, 2, step)
-              : compact`M${x1} ${y1}h${-r}A${r} ${r} 0 0 0 ${x1} ${y1 - r}Z`
+            compact`M${x1} ${y1}h${-r}A${r} ${r} 0 0 0 ${x1} ${y1 - r}Z`
           );
         }
         if (
@@ -457,9 +444,7 @@ export function shapedBodyPaths(
           only(x - 1, y + 1)
         ) {
           shapes.push(
-            stepped
-              ? pixelInsideStep(x0, y0, x1, y1, 3, step)
-              : compact`M${x0} ${y1}v${-r}A${r} ${r} 0 0 0 ${x0 + r} ${y1}Z`
+            compact`M${x0} ${y1}v${-r}A${r} ${r} 0 0 0 ${x0 + r} ${y1}Z`
           );
         }
       }

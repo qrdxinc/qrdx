@@ -911,13 +911,25 @@ function haloCheck(props: QRProps): {
 /**
  * A shadow drawn more see-through than picked (looks.ts getShadowRisk):
  * an ink too dark for the light modules next to the dark ones is drawn
- * at the opacity the rule allows, so the check passes and says which.
+ * at the opacity the rule allows, so the check passes and says which; or
+ * one not drawn at all, under the blocks finish.
  */
 function shadowCheck(props: QRProps): ScanCheck | null {
   const risk = getShadowRisk(props);
-  return risk
-    ? { id: "shadow", passed: true, message: risk.message, fix: risk.fix }
-    : null;
+  if (!risk) {
+    return null;
+  }
+  // Under the blocks finish no copy is drawn: the code reads as it does
+  // without one, so the check passes as a warning, like an undrawn finish
+  return risk.reason === "blocks"
+    ? {
+        id: "shadow",
+        passed: true,
+        severity: "warning",
+        message: risk.message,
+        fix: risk.fix,
+      }
+    : { id: "shadow", passed: true, message: risk.message, fix: risk.fix };
 }
 
 /**

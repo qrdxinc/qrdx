@@ -24,12 +24,14 @@ import { parseSvgMarkup, type SvgNode } from "../src/utils/svg-geometry";
 import type { QRProps } from "../types";
 import {
   BODY_PATTERN,
+  MODULE_FINISHES,
   SHADOW_INK_SHARE,
   SHADOW_INK_SHARE_DARK,
   SHADOW_OFFSET_MAX,
   SHADOW_OPACITY_MAX,
   SHADOW_OPACITY_PLAIN,
 } from "../types/constants";
+import { PALETTE_PRESETS } from "../types/palettes";
 import { INVERTED } from "./support/catalog";
 import { installFakeDom } from "./support/fake-dom";
 import { SIZES, VALUES } from "./support/new-shapes";
@@ -99,6 +101,105 @@ describe("the ink rule's edge decodes on every body", () => {
     },
     600_000
   );
+});
+
+// The other looks added in the same round: a palette paint on the dots
+// (src/palette.ts) keeps the copy in the ink's one color, and a finish
+// (src/module-finish.tsx) has the copy follow its footprint. The ink rule
+// reads every palette color as a dot color, so a light palette color
+// leaves less room; the finish changes the footprint, not the sliver's
+// darkness. Each is read at the rule's edge, as the plain bodies are.
+describe("the ink with a palette body and with each finish", () => {
+  const spectrum = PALETTE_PRESETS.find((item) => item.id === "spectrum")
+    ?.colors as readonly string[];
+  const palette = { type: "palette" as const, colors: [...spectrum] };
+  // Blocks take no shadow at all (the refusal below)
+  const finishes = MODULE_FINISHES.filter(
+    (finish) => finish !== "flat" && finish !== "blocks"
+  );
+
+  it("draws no copy under the blocks finish, at any opacity, and says why", () => {
+    const code = { ...WHITE_ON_BLACK, finish: "blocks" as const };
+    for (const shadow of [{ opacity: 0.3 }, { opacity: 1, color: EDGE_INK }]) {
+      expect(resolveShadow(shadow, code)).toBeNull();
+      expect(getShadowRisk({ ...code, shadow })?.reason).toBe("blocks");
+      expect(
+        renderSvg({ value: VALUE, size: 256, finish: "blocks", shadow })
+      ).not.toContain('data-qrdx-look="shadow"');
+    }
+    // Measured 30 Nov 2026 on square, rounded, stitch and pixel: at the
+    // 0.3 shift even the default shadow (black at 30%) and an ink at 0.2
+    // of the contrast miss jsQR in sharp 14 px renders under blocks
+    expect(
+      getShadowRisk({ ...WHITE_ON_BLACK, finish: "gloss", shadow: {} })
+    ).toBeNull();
+  });
+
+  it("reads a palette's lightest color as a dot color and lowers the ink for it", () => {
+    const code = { bgColor: "#ffffff", fgColor: palette };
+    const lowered = resolveShadow({ color: EDGE_INK, opacity: 1 }, code);
+    expect(lowered?.opacity).toBeLessThan(1);
+    expect(lowered?.opacity).toBeGreaterThanOrEqual(SHADOW_OPACITY_PLAIN);
+    // Drawn as picked once the ink stays within the lightest color's room
+    const ink = fitShadowInk(EDGE_INK, 1, code);
+    expect(ink).not.toBeNull();
+    expect(resolveShadow({ color: ink ?? "", opacity: 1 }, code)?.opacity).toBe(
+      1
+    );
+  });
+
+  it.each(["stitch", "pixel", "square", "circle"] as const)(
+    "%s with the spectrum palette: the ink the rule prints solid reads wherever the code reads",
+    async (body) => {
+      const base = {
+        bodyPattern: body,
+        level: "M" as const,
+        size: 256,
+        fgColor: palette,
+      };
+      const ink = fitShadowInk(EDGE_INK, 1, base) as string;
+      const shadow = {
+        color: ink,
+        opacity: 1,
+        dx: SHADOW_OFFSET_MAX,
+        dy: SHADOW_OFFSET_MAX,
+      };
+      expect(resolveShadow(shadow, base)?.opacity).toBe(1);
+      const without = await missedRenders(base, VALUES, SIZES);
+      const missed = await missedRenders({ ...base, shadow }, VALUES, SIZES);
+      expect(missed.filter((render) => !without.includes(render))).toEqual([]);
+    },
+    600_000
+  );
+
+  for (const finish of finishes) {
+    it.each(["stitch", "pixel", "square", "rounded"] as const)(
+      `%s with the ${finish} finish: the darkest opaque ink at the widest shift reads wherever the code reads`,
+      async (body) => {
+        const base = {
+          bodyPattern: body,
+          level: "M" as const,
+          size: 256,
+          finish,
+        };
+        const shadow = {
+          color: EDGE_INK,
+          opacity: 1,
+          dx: SHADOW_OFFSET_MAX,
+          dy: SHADOW_OFFSET_MAX,
+        };
+        expect(resolveShadow(shadow, base)?.opacity).toBe(1);
+        const svg = renderSvg({ ...base, value: VALUE, shadow });
+        expect(svg).toContain('data-qrdx-look="shadow"');
+        const without = await missedRenders(base, VALUES, SIZES);
+        const missed = await missedRenders({ ...base, shadow }, VALUES, SIZES);
+        expect(missed.filter((render) => !without.includes(render))).toEqual(
+          []
+        );
+      },
+      600_000
+    );
+  }
 });
 
 describe("resolveShadow draws an ink as opaque as its lightness allows", () => {

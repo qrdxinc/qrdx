@@ -27,6 +27,7 @@ import {
   type ShadowPreset,
   shadowDrawnAt,
   shadowPresetOf,
+  shadowRefusal,
 } from "./shadow-rules";
 
 const percent = (share: number) => Math.round(share * 100);
@@ -177,8 +178,11 @@ export function ShadowControl({
   onChange,
 }: Omit<ShadowSectionProps, "expanded">) {
   const t = useTranslations("editor.controlSections.shadowSection");
+  const tiles = useTranslations("editor.controlSections.optionTiles");
   const switchId = useId();
-  const shadow = style.shadow ? shadowValues(style.shadow) : null;
+  // Why the engine draws no shadow here (the blocks finish takes none)
+  const refusal = shadowRefusal(style);
+  const shadow = style.shadow && !refusal ? shadowValues(style.shadow) : null;
   const on = shadow !== null;
   const set = (change: NonNullable<QRStyle["shadow"]>) =>
     onChange({ ...style.shadow, ...change });
@@ -196,15 +200,24 @@ export function ShadowControl({
         <Label className="text-sm" htmlFor={switchId}>
           {t("showAShadow")}
         </Label>
+        {/* Off is always one click away; on only where it can be drawn */}
         <Switch
-          checked={on}
+          checked={style.shadow !== undefined}
+          disabled={style.shadow === undefined && refusal !== null}
           id={switchId}
           onCheckedChange={(next) => onChange(next ? {} : undefined)}
         />
       </div>
-      <p className="text-muted-foreground text-xs text-pretty">
-        {t("aSeeThroughCopy")} {t("atFullOpacity")}
-      </p>
+      {refusal ? (
+        <p className="text-xs text-pretty">
+          <span className="font-medium">{tiles("wontScanHere")}</span>{" "}
+          <span className="text-muted-foreground">{t("blocksFinish")}</span>
+        </p>
+      ) : (
+        <p className="text-muted-foreground text-xs text-pretty">
+          {t("aSeeThroughCopy")} {t("atFullOpacity")}
+        </p>
+      )}
       {on && (
         <>
           <div className="flex flex-wrap gap-1.5" data-shadow-presets>
