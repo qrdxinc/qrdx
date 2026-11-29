@@ -15,6 +15,12 @@ import {
   roundedRectPath,
   starPoints,
 } from "./shapes";
+import {
+  PIXEL_STEP,
+  pixelInsideStep,
+  pixelTilePath,
+  stitchPath,
+} from "./texture-patterns";
 import { compact } from "./utils/fmt";
 
 // Body patterns added after the original nine. Each one is drawn as a single
@@ -39,6 +45,9 @@ export const SHAPED_BODY_PATTERNS = [
   "random-dots",
   "mosaic",
   "octagon",
+  // Added after 0.0.67 (src/texture-patterns.ts)
+  "stitch",
+  "pixel",
 ] as const satisfies readonly BodyPattern[];
 
 type ShapedBodyPattern = (typeof SHAPED_BODY_PATTERNS)[number];
@@ -187,6 +196,15 @@ const CONNECTED: Partial<Record<ShapedBodyPattern, ConnectedStyle>> = {
     radius: (corner) => (corner === 0 || corner === 2 ? 1 : 0.4),
     fillets: false,
   },
+  // Exposed corners are cut in square steps (texture-patterns.ts), not
+  // rounded: `radius` is unused, and its inside corners step too
+  pixel: {
+    horizontal: true,
+    vertical: true,
+    thickness: 1,
+    radius: () => 0,
+    fillets: true,
+  },
 };
 
 /** Outline of one module drawn on its own, centered on (cx, cy). */
@@ -259,6 +277,8 @@ function moduleShape(
       return polygonPath(
         regularPolygon(cx, cy, (unit * 0.48) / Math.cos(Math.PI / 8), 8, 22.5)
       );
+    case "stitch":
+      return stitchPath(cx, cy, unit);
     default:
       return circlePath(cx, cy, unit * 0.45);
   }
@@ -327,10 +347,22 @@ export function renderShapedBody(
         !(south || east),
         !(south || west),
       ];
-      const radii = exposed.map((open, corner) =>
-        open ? h * style.radius(corner as Corner) : 0
-      ) as [number, number, number, number];
-      shapes.push(roundedRectPath(cx - h, cy - h, 2 * h, 2 * h, radii));
+      if (pattern === "pixel") {
+        shapes.push(
+          pixelTilePath(
+            cx - h,
+            cy - h,
+            2 * h,
+            exposed as [boolean, boolean, boolean, boolean],
+            cell * scale * PIXEL_STEP
+          )
+        );
+      } else {
+        const radii = exposed.map((open, corner) =>
+          open ? h * style.radius(corner as Corner) : 0
+        ) as [number, number, number, number];
+        shapes.push(roundedRectPath(cx - h, cy - h, 2 * h, 2 * h, radii));
+      }
       // Bridges to the next module when lines are thinner than a module
       if (2 * h < cell) {
         if (east) {
@@ -347,6 +379,8 @@ export function renderShapedBody(
   // diagonal between them are dark gets a small concave fillet.
   if (style?.fillets && scale === 1) {
     const r = cell * 0.3;
+    const step = cell * PIXEL_STEP;
+    const stepped = pattern === "pixel";
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
         if (dark(x, y) || finder(x, y)) {
@@ -358,22 +392,30 @@ export function renderShapedBody(
         const y1 = y0 + cell;
         if (dark(x - 1, y) && dark(x, y - 1) && dark(x - 1, y - 1)) {
           shapes.push(
-            compact`M${x0} ${y0}h${r}A${r} ${r} 0 0 0 ${x0} ${y0 + r}Z`
+            stepped
+              ? pixelInsideStep(x0, y0, x1, y1, 0, step)
+              : compact`M${x0} ${y0}h${r}A${r} ${r} 0 0 0 ${x0} ${y0 + r}Z`
           );
         }
         if (dark(x + 1, y) && dark(x, y - 1) && dark(x + 1, y - 1)) {
           shapes.push(
-            compact`M${x1} ${y0}v${r}A${r} ${r} 0 0 0 ${x1 - r} ${y0}Z`
+            stepped
+              ? pixelInsideStep(x0, y0, x1, y1, 1, step)
+              : compact`M${x1} ${y0}v${r}A${r} ${r} 0 0 0 ${x1 - r} ${y0}Z`
           );
         }
         if (dark(x + 1, y) && dark(x, y + 1) && dark(x + 1, y + 1)) {
           shapes.push(
-            compact`M${x1} ${y1}h${-r}A${r} ${r} 0 0 0 ${x1} ${y1 - r}Z`
+            stepped
+              ? pixelInsideStep(x0, y0, x1, y1, 2, step)
+              : compact`M${x1} ${y1}h${-r}A${r} ${r} 0 0 0 ${x1} ${y1 - r}Z`
           );
         }
         if (dark(x - 1, y) && dark(x, y + 1) && dark(x - 1, y + 1)) {
           shapes.push(
-            compact`M${x0} ${y1}v${-r}A${r} ${r} 0 0 0 ${x0 + r} ${y1}Z`
+            stepped
+              ? pixelInsideStep(x0, y0, x1, y1, 3, step)
+              : compact`M${x0} ${y1}v${-r}A${r} ${r} 0 0 0 ${x0 + r} ${y1}Z`
           );
         }
       }

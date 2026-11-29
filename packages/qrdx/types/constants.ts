@@ -136,6 +136,9 @@ export const BODY_PATTERN = [
   "random-dots",
   "mosaic",
   "octagon",
+  // Added after 0.0.67 (drawn by src/texture-patterns.ts)
+  "stitch",
+  "pixel",
 ] as const;
 
 // ── Withdrawn before release ───────────────────────────────────────────────
@@ -316,10 +319,10 @@ export const HALO_LIGHT_MIN = "#d1d5db";
  * capped where every body shape still decodes through the camera model
  * (tests/customize-options.test.ts).
  */
-export const SHADOW_OFFSET_MAX = 0.3;
+export const SHADOW_OFFSET_MAX = 0.6;
 export const SHADOW_OFFSET_DEFAULT = 0.2;
 export const SHADOW_OPACITY_MIN = 0.1;
-export const SHADOW_OPACITY_MAX = 0.4;
+export const SHADOW_OPACITY_MAX = 1;
 export const SHADOW_OPACITY_DEFAULT = 0.3;
 export const SHADOW_COLOR_DEFAULT = "#000000";
 
