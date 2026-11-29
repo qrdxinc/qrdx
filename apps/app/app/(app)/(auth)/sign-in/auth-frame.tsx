@@ -14,7 +14,8 @@ const source = () =>
  * qrdx.dev resolves once in the order a scanner reads it
  * (generated/ascii/signin-resolve); under it the page's own rows; at the
  * bottom, the way back to the site. Layout only: the rows inside are the
- * same panels the sign-in dialog shows.
+ * same panels the sign-in dialog shows, without their mark (the code above
+ * stands in for it).
  */
 export function AuthFrame({
   label,

@@ -69,6 +69,11 @@ export interface SignInPanelProps {
    * /sign-in page). Without it the panel asks the server when it's shown.
    */
   options?: SignInOptions;
+  /**
+   * The QRdx mark above the heading. The /sign-in pages turn it off: their
+   * frame shows a code above the panel instead (sign-in/auth-frame.tsx).
+   */
+  showMark?: boolean;
 }
 
 /**
@@ -90,6 +95,7 @@ export function SignInPanel({
   notice,
   shown = true,
   options: given,
+  showMark = true,
 }: SignInPanelProps) {
   const t = useTranslations("auth.signInPanel");
   const tStep = useTranslations("auth.secondStep");
@@ -198,7 +204,7 @@ export function SignInPanel({
   return (
     <>
       <div className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center">
-        <QrdxLogoAnimation size={44} className="mb-3" />
+        {showMark && <QrdxLogoAnimation size={44} className="mb-3" />}
         <Title className="text-xl font-semibold tracking-tight">
           {twoFactor
             ? secondStep

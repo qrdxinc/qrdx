@@ -1,6 +1,5 @@
 "use client";
 
-import { QrdxLogoAnimation } from "@repo/design-system/components/brand/qrdx-logo-animation";
 import { Button } from "@repo/design-system/components/ui/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -24,14 +23,16 @@ export function TwoFactorPage({
   pending: boolean;
 }) {
   const t = useTranslations("app.signIn.twoFactor.twoFactorPage");
+  // The strip names the step it belongs to, sign-in; the heading names
+  // this one (the long name wraps the strip on phones).
+  const tPage = useTranslations("app.signIn.signInPage");
   const tStep = useTranslations("auth.secondStep");
   const router = useRouter();
   const [step, setStep] = useState<SecondStep | null>(null);
 
   return (
-    <AuthFrame back={t("backToQrdx")} label={t("twoStepVerification")}>
+    <AuthFrame back={t("backToQrdx")} label={tPage("pageTitle")}>
       <div className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center">
-        <QrdxLogoAnimation className="mb-3" size={44} />
         <h1 className="text-xl font-semibold tracking-tight">
           {pending
             ? step
