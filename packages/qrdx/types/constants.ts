@@ -320,7 +320,7 @@ export const HALO_LIGHT_MIN = "#d1d5db";
  * body shape still decodes, sharp and through the camera model
  * (tests/customize-options.test.ts, tests/shadow-ink.test.ts).
  */
-export const SHADOW_OFFSET_MAX = 0.4;
+export const SHADOW_OFFSET_MAX = 0.3;
 export const SHADOW_OFFSET_DEFAULT = 0.2;
 export const SHADOW_OPACITY_MIN = 0.1;
 export const SHADOW_OPACITY_MAX = 1;
@@ -340,8 +340,12 @@ export const SHADOW_OPACITY_PLAIN = 0.4;
  * the copy over the background must read closer to the background than
  * this share of the way to the dots (measured on every body shape, sharp
  * and through the camera model, jsQR and ZXing: tests/shadow-ink.test.ts).
+ * Light modules on a dark background take less: a light sliver on a dark
+ * cell is read sooner than a grey one on white, so SHADOW_INK_SHARE_DARK
+ * applies wherever the background reads darker than the dots.
  */
 export const SHADOW_INK_SHARE = 0.4;
+export const SHADOW_INK_SHARE_DARK = 0.2;
 
 /**
  * Where an eye's gradient runs (`eyeGradient`): "corner" sweeps each eye on

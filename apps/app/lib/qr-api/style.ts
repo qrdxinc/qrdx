@@ -290,7 +290,7 @@ const shadowSchema = z
       .max(SHADOW_OPACITY_MAX)
       .optional()
       .describe(
-        `${SHADOW_OPACITY_MIN} to ${SHADOW_OPACITY_MAX} (default 0.3). Up to ${SHADOW_OPACITY_PLAIN} the copy is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows (a light ink prints solid, a dark one is lowered toward ${SHADOW_OPACITY_PLAIN}) so the code still scans, and the scan score's shadow check names the opacity drawn`,
+        `${SHADOW_OPACITY_MIN} to ${SHADOW_OPACITY_MAX} (default 0.3). Up to ${SHADOW_OPACITY_PLAIN} the copy is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows (a light ink prints solid, a dark one is lowered toward ${SHADOW_OPACITY_PLAIN}; light modules on a dark background take a lighter ink still) so the code still scans, and the scan score's shadow check names the opacity drawn`,
       ),
     dx: z
       .number()
@@ -453,7 +453,7 @@ export type ApiStyle = z.output<typeof apiStyleSchema>;
 export const apiStyleToolSchema = z
   .record(z.string(), z.unknown())
   .describe(
-    'The editor\'s style JSON, as design_qr returns it in qrdxStyle and a saved theme stores it. Fields: bgColor, fgColor, eyeColor, dotColor (a color such as #155dfc, or a gradient { type: linear | radial, angle, stops: [{ color, offset 0-100 }] } with 2 to 8 stops), bodyPattern, cornerEyePattern, cornerEyeDotPattern, level (L, M, Q, H), margin (0-16), frame (a built-in style with text, or { style: "custom", spec }), eyeColors ({ topLeft, topRight, bottomLeft: { outer, inner } }), moduleScale (0.5-1), autoLevel, shape (square or circle), logoOptions ({ size 0.1-0.3, padding 0-2, x and y 0-1, shape square, rounded or circle, plate }), eyeShapes ({ topLeft, topRight, bottomLeft: { outer, inner } shapes }), eyeGradient (corner or code), bgRadius (0-0.5, needs a margin), backdrop (a color outside the rounded background), halo ({ color, width 0.1-0.5 }), shadow ({ color, opacity 0.1-1, dx and dy -0.4 to 0.4 modules; above 0.4 the copy is an ink drawn as opaque as its lightness allows }), showLogo, logoIcon, logoFileId. Unknown fields are refused.',
+    'The editor\'s style JSON, as design_qr returns it in qrdxStyle and a saved theme stores it. Fields: bgColor, fgColor, eyeColor, dotColor (a color such as #155dfc, or a gradient { type: linear | radial, angle, stops: [{ color, offset 0-100 }] } with 2 to 8 stops), bodyPattern, cornerEyePattern, cornerEyeDotPattern, level (L, M, Q, H), margin (0-16), frame (a built-in style with text, or { style: "custom", spec }), eyeColors ({ topLeft, topRight, bottomLeft: { outer, inner } }), moduleScale (0.5-1), autoLevel, shape (square or circle), logoOptions ({ size 0.1-0.3, padding 0-2, x and y 0-1, shape square, rounded or circle, plate }), eyeShapes ({ topLeft, topRight, bottomLeft: { outer, inner } shapes }), eyeGradient (corner or code), bgRadius (0-0.5, needs a margin), backdrop (a color outside the rounded background), halo ({ color, width 0.1-0.5 }), shadow ({ color, opacity 0.1-1, dx and dy -0.3 to 0.3 modules; above 0.4 the copy is an ink drawn as opaque as its lightness allows }), showLogo, logoIcon, logoFileId. Unknown fields are refused.',
   );
 
 export interface StyleIssue {

@@ -24,6 +24,7 @@ import {
   HALO_WIDTH_MIN,
   SHADOW_COLOR_DEFAULT,
   SHADOW_INK_SHARE,
+  SHADOW_INK_SHARE_DARK,
   SHADOW_OFFSET_DEFAULT,
   SHADOW_OFFSET_MAX,
   SHADOW_OPACITY_DEFAULT,
@@ -656,7 +657,8 @@ export function resolveHalo(
 // SHADOW_OPACITY_PLAIN it is drawn as picked, as it always was. Above it
 // the copy is an ink: the sliver, the ink composited over the background,
 // must read to every decoder no further from the background than
-// SHADOW_INK_SHARE of the way to the dots, so a light ink prints opaque
+// SHADOW_INK_SHARE of the way to the dots (SHADOW_INK_SHARE_DARK where
+// the background is darker than the dots), so a light ink prints opaque
 // and a dark one is drawn more see-through, never below the plain range.
 // Where a paint can't be read (a picture, a see-through color) the plain
 // range is all that is drawn.
@@ -727,8 +729,10 @@ function inkOf(shadow: QRShadow): RGBAColor {
 
 /**
  * How far from the background, to each decoder, a sliver of ink may read
- * on this code: SHADOW_INK_SHARE of the smallest contrast between a
- * background color and a dark color. Null where a paint can't be read.
+ * on this code: the ink share of the smallest contrast between a
+ * background color and a dark color (SHADOW_INK_SHARE where the
+ * background is the lighter of the two, SHADOW_INK_SHARE_DARK where the
+ * modules are the light ones). Null where a paint can't be read.
  */
 function inkBounds(code: ShadowCode): { lights: Lumas[]; room: Lumas } | null {
   const lights = opaqueColors(code.bgColor, DEFAULT_BGCOLOR)?.map(decoderLumas);
@@ -740,9 +744,13 @@ function inkBounds(code: ShadowCode): { lights: Lumas[]; room: Lumas } | null {
   for (const light of lights) {
     for (const dark of darks) {
       for (const decoder of [0, 1] as const) {
+        const share =
+          light[decoder] >= dark[decoder]
+            ? SHADOW_INK_SHARE
+            : SHADOW_INK_SHARE_DARK;
         room[decoder] = Math.min(
           room[decoder],
-          SHADOW_INK_SHARE * Math.abs(light[decoder] - dark[decoder])
+          share * Math.abs(light[decoder] - dark[decoder])
         );
       }
     }

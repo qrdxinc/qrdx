@@ -9269,7 +9269,7 @@
                     }
                   },
                   "shadow": {
-                    "description": "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.4 to 0.4 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
+                    "description": "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.3 to 0.3 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
                     "type": "object",
                     "properties": {
                       "color": {
@@ -9282,13 +9282,13 @@
                       },
                       "dx": {
                         "type": "number",
-                        "minimum": -0.6,
-                        "maximum": 0.6
+                        "minimum": -0.3,
+                        "maximum": 0.3
                       },
                       "dy": {
                         "type": "number",
-                        "minimum": -0.6,
-                        "maximum": 0.6
+                        "minimum": -0.3,
+                        "maximum": 0.3
                       }
                     }
                   },
@@ -12995,7 +12995,7 @@
             }
           },
           "shadow": {
-            "description": "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.4 to 0.4 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
+            "description": "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.3 to 0.3 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
             "type": "object",
             "properties": {
               "color": {
@@ -13008,13 +13008,13 @@
               },
               "dx": {
                 "type": "number",
-                "minimum": -0.6,
-                "maximum": 0.6
+                "minimum": -0.3,
+                "maximum": 0.3
               },
               "dy": {
                 "type": "number",
-                "minimum": -0.6,
-                "maximum": 0.6
+                "minimum": -0.3,
+                "maximum": 0.3
               }
             }
           }

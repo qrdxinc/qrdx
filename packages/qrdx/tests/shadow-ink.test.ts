@@ -7,18 +7,25 @@
 //
 // Measured 29 Nov 2026 on every body shape, sharp (resvg, 4 to 20 px per
 // module, jsQR and ZXing) and through the camera model (4, 6 and 9 px):
-// an ink at 0.4 of the contrast reads wherever the code reads without one
-// at shifts up to 0.4 modules on both axes; at 0.5 of the contrast the
-// 9 px sharp renders miss in both decoders at every shift, and at 0.5
-// modules the 14 px renders miss. The edge is pinned here on every body.
+// on white an ink at 0.4 of the contrast reads wherever the code reads
+// without one at shifts up to 0.4 modules on both axes; at 0.5 of the
+// contrast the 9 px sharp renders miss in both decoders at every shift,
+// and at 0.5 modules the 14 px renders miss. Light modules on a dark
+// background take less: at 0.3 modules on both axes an ink at 0.2 of the
+// contrast reads on every body, at 0.25 the star misses jsQR at 20 px and
+// at 0.3 the stitch and pixel do, and at 0.4 modules even 0.4 of the
+// contrast misses in both decoders, so the shift keeps its 0.3 cap. The
+// edges are pinned here on every body.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createQRArtImage } from "../src/art";
 import { fitShadowInk, getShadowRisk, resolveShadow } from "../src/looks";
 import { getScanScore } from "../src/scan-score";
+import { parseSvgMarkup, type SvgNode } from "../src/utils/svg-geometry";
 import type { QRProps } from "../types";
 import {
   BODY_PATTERN,
   SHADOW_INK_SHARE,
+  SHADOW_INK_SHARE_DARK,
   SHADOW_OFFSET_MAX,
   SHADOW_OPACITY_MAX,
   SHADOW_OPACITY_PLAIN,
@@ -74,9 +81,9 @@ describe("the ink rule's edge decodes on every body", () => {
         ...INVERTED,
       };
       const without = await missedRenders(base, VALUES, SIZES);
-      // #111827 reads 23.6 to both decoders; the edge ink sits 0.4 of the
-      // way to white
-      const ink = `#${Math.round(23.6 + SHADOW_INK_SHARE * (255 - 23.6))
+      // #111827 reads 23.6 to both decoders; the edge ink sits the dark
+      // share of the way to white
+      const ink = `#${Math.round(23.6 + SHADOW_INK_SHARE_DARK * (255 - 23.6))
         .toString(16)
         .padStart(2, "0")
         .repeat(3)}`;
@@ -172,11 +179,21 @@ describe("resolveShadow draws an ink as opaque as its lightness allows", () => {
     }
   });
 
-  it("light on dark: the same rule from the dark side", () => {
+  it("light on dark: a smaller share, from the dark side", () => {
     expect(opacityOf({ opacity: 1, color: "#ffffff" }, INVERTED)).toBe(
       SHADOW_OPACITY_PLAIN
     );
+    // #333333 reads 51: 27 past the background, within 0.2 × 231 of room
     expect(opacityOf({ opacity: 1, color: "#333333" }, INVERTED)).toBe(1);
+    // #808080 reads 128: 104 past it, over the room, so lowered
+    expect(opacityOf({ opacity: 1, color: "#808080" }, INVERTED)).toBeCloseTo(
+      (SHADOW_INK_SHARE_DARK * (255 - 23.6)) / (128 - 23.6),
+      2
+    );
+    // Dark dots on a light background keep the larger share
+    expect(
+      opacityOf({ opacity: 1, color: "#808080" }, WHITE_ON_BLACK)
+    ).toBeGreaterThan(0.75);
   });
 });
 
@@ -261,10 +278,35 @@ describe("the ink in the drawing", () => {
     );
     const shadow = { color: "#5cd6ff", opacity: 1, dx: 0.3, dy: 0.3 };
     const base = { value: VALUE, level: "H" as const, size: 256, shadow };
+    /** The shadow group's paths, and the length of their outlines. */
     const groupOf = (svg: string) => {
-      const start = svg.indexOf('data-qrdx-look="shadow"');
-      expect(start).toBeGreaterThan(-1);
-      return svg.slice(start, svg.indexOf("</g>", start));
+      const find = (node: SvgNode): SvgNode | null => {
+        if (node.attrs["data-qrdx-look"] === "shadow") {
+          return node;
+        }
+        for (const child of node.children) {
+          const found = find(child);
+          if (found) {
+            return found;
+          }
+        }
+        return null;
+      };
+      const group = find(parseSvgMarkup(svg) as SvgNode);
+      expect(group).not.toBeNull();
+      let paths = 0;
+      let outline = 0;
+      const walk = (node: SvgNode) => {
+        if (node.name === "path") {
+          paths += 1;
+          outline += node.attrs.d?.length ?? 0;
+        }
+        for (const child of node.children) {
+          walk(child);
+        }
+      };
+      walk(group as SvgNode);
+      return { paths, outline, opacity: group?.attrs.opacity };
     };
     const plain = groupOf(renderSvg(base));
     const art = groupOf(
@@ -273,9 +315,10 @@ describe("the ink in the drawing", () => {
         art: { mode: "logo", variant: "badge", image, intensity: 0.5 },
       })
     );
-    const paths = (group: string) => group.split("<path").length - 1;
-    expect(paths(art)).toBeLessThan(paths(plain));
-    expect(art).toContain('opacity="1"');
+    // The dots' outline is gone from the copy; the eyes stay, opaque
+    expect(art.outline).toBeLessThan(plain.outline / 2);
+    expect(art.paths).toBeGreaterThan(0);
+    expect(art.opacity).toBe("1");
   });
 });
 

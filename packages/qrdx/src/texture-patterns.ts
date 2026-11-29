@@ -20,33 +20,43 @@ import {
   roundedRectPath,
 } from "./shapes";
 
-/** Width of each stroke of a stitch, as a share of the module. */
-export const STITCH_WIDTH = 0.5;
+/**
+ * Width of each stroke of a stitch, as a share of the module: at 0.5 jsQR
+ * still missed four 20 px sharp renders over 31 eye and centre partners
+ * that circle, square and rounded read; at 0.54 none (29 Nov 2026).
+ */
+export const STITCH_WIDTH = 0.54;
 /** One stair step of a pixel tile's corner, a share of the module. */
 export const PIXEL_STEP = 0.2;
 
 /**
  * A cross-stitch: two thick strokes along the module's diagonals, each
- * ending in a round cap centred on the module's corner, so the stitches of
- * neighbouring modules touch there and read as embroidery.
+ * ending in a round cap that touches the module's corner, so the stitches
+ * of neighbouring modules meet there and read as embroidery. The caps stay
+ * inside the module: caps centred on the corners overlapped the neighbours
+ * and lined every module edge with dark discs half a module apart, which
+ * jsQR read as finder and alignment patterns at 14 to 20 px per module.
  */
 export function stitchPath(cx: number, cy: number, unit: number): string {
   const w = unit * STITCH_WIDTH;
   const h = unit / 2;
-  const half = h * Math.SQRT2;
+  // From the centre to a corner, less the cap's radius
+  const half = h * Math.SQRT2 - w / 2;
   const bar: Point[] = [
     [cx - half, cy - w / 2],
     [cx + half, cy - w / 2],
     [cx + half, cy + w / 2],
     [cx - half, cy + w / 2],
   ];
+  // The cap centres, that far from the centre along each diagonal
+  const inset = half / Math.SQRT2;
   return (
     polygonPath(rotatePoints(bar, cx, cy, 45)) +
     polygonPath(rotatePoints(bar, cx, cy, -45)) +
-    circlePath(cx - h, cy - h, w / 2) +
-    circlePath(cx + h, cy - h, w / 2) +
-    circlePath(cx + h, cy + h, w / 2) +
-    circlePath(cx - h, cy + h, w / 2)
+    circlePath(cx - inset, cy - inset, w / 2) +
+    circlePath(cx + inset, cy - inset, w / 2) +
+    circlePath(cx + inset, cy + inset, w / 2) +
+    circlePath(cx - inset, cy + inset, w / 2)
   );
 }
 
