@@ -110,6 +110,21 @@ export function OAuthSignIn({
             <Link href={signInPath(callbackURL)}>{t("continueToSignIn")}</Link>
           </Button>
         )}
+
+        {/* Next to Google or GitHub, the sign-in page's other ways too (an
+            email code, a passkey, single sign-on), returning here after.
+            Without it, an account that signs in with an email code, such as
+            an app directory's reviewer account, had no way in from this step. */}
+        {(providers.google || providers.github) && (
+          <p className="pt-1 text-center text-sm">
+            <Link
+              className="text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
+              href={signInPath(callbackURL)}
+            >
+              {t("otherWaysToSignIn")}
+            </Link>
+          </p>
+        )}
       </div>
 
       {scopes.length > 0 && (

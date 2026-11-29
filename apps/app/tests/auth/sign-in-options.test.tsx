@@ -227,6 +227,25 @@ describe("the OAuth authorize page, signed out", () => {
     expect(html).not.toContain(oauth.continueToSignIn);
   });
 
+  it("next to Google or GitHub, links to the sign-in page's other ways and back", () => {
+    // An email-code account (an app directory's reviewer account, say) has
+    // no way in from this step without it.
+    for (const providers of [
+      { google: true, github: true },
+      { google: true, github: false },
+      { google: false, github: true },
+    ]) {
+      const html = renderStep(providers);
+      expect(html).toContain(oauth.otherWaysToSignIn);
+      expect(html).toContain(
+        `href="/sign-in?next=${encodeURIComponent(callbackURL)}"`,
+      );
+    }
+    expect(renderStep({ google: false, github: false })).not.toContain(
+      oauth.otherWaysToSignIn,
+    );
+  });
+
   it("with neither, hands over to the sign-in page and comes back", () => {
     const html = renderStep({ google: false, github: false });
     expect(html).not.toContain(oauth.continueWithGithub);
