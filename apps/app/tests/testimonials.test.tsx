@@ -40,24 +40,32 @@ const approved = (
 
 const DRAFT_LABEL = en.home.people.draft;
 
+// Fixture drafts with made-up names: the real entries are not in this repo.
+const draft = (id: string, name: string, text: string): Testimonial => ({
+  id,
+  name,
+  handle: null,
+  network: null,
+  postUrl: null,
+  text,
+  photo: null,
+  role: null,
+  company: null,
+  draft: true,
+  approved: false,
+  approvedAt: null,
+  approvedVia: null,
+});
+const DRAFTS: readonly Testimonial[] = [
+  draft("a", "Ada Lovelace", "A draft quote written for Ada, not yet her own."),
+  draft("b", "Grace Hopper", "A draft quote written for Grace, not yet hers."),
+];
+
 describe("the live data", () => {
-  it("has the six people, named, and nothing invented for them", () => {
-    expect(TESTIMONIALS.map((entry) => entry.name)).toEqual([
-      "Debaditya Sen",
-      "Pranav Yellayi",
-      "Thirumuru Sasank",
-      "Arushi Jain",
-      "Vishal Garg",
-      "Bodhisatta Das",
-    ]);
+  it("holds no draft or unapproved entry: names go here only once approved", () => {
     for (const entry of TESTIMONIALS) {
-      // A draft and an approval never both hold.
-      expect(entry.approved && entry.draft).toBe(false);
-      // Nothing is written for a person who hasn't approved.
-      if (!entry.approved) {
-        expect(entry.role).toBeNull();
-        expect(entry.company).toBeNull();
-      }
+      expect(entry.draft).toBe(false);
+      expect(entry.approved).toBe(true);
     }
   });
 
@@ -73,21 +81,14 @@ describe("the live data", () => {
 
 describe("what a build shows", () => {
   it("outside production: every entry, drafts included", () => {
-    expect(visibleTestimonials(TESTIMONIALS, false)).toHaveLength(
-      TESTIMONIALS.length,
-    );
+    expect(visibleTestimonials(DRAFTS, false)).toHaveLength(DRAFTS.length);
   });
 
   it("in production: only publishable entries, and none below the minimum", () => {
-    expect(visibleTestimonials(TESTIMONIALS, true)).toEqual([]);
-    const two = [approved("1"), approved("2"), ...TESTIMONIALS];
+    expect(visibleTestimonials(DRAFTS, true)).toEqual([]);
+    const two = [approved("1"), approved("2"), ...DRAFTS];
     expect(visibleTestimonials(two, true)).toEqual([]);
-    const three = [
-      approved("1"),
-      approved("2"),
-      approved("3"),
-      ...TESTIMONIALS,
-    ];
+    const three = [approved("1"), approved("2"), approved("3"), ...DRAFTS];
     expect(visibleTestimonials(three, true).map((e) => e.id)).toEqual([
       "1",
       "2",
@@ -104,7 +105,7 @@ describe("what a build shows", () => {
   });
 
   it("makes initials for the avatar without a photo", () => {
-    expect(initials("Debaditya Sen")).toBe("DS");
+    expect(initials("Ada Lovelace")).toBe("AL");
     expect(initials("Cher")).toBe("C");
   });
 });
@@ -138,26 +139,21 @@ describe("the section", () => {
     const { TestimonialsSection } = await import(
       "@/components/sections/home/testimonials-section"
     );
-    const entries = [
-      approved("1"),
-      approved("2"),
-      approved("3"),
-      ...TESTIMONIALS,
-    ];
+    const entries = [approved("1"), approved("2"), approved("3"), ...DRAFTS];
     const html = render(createElement(TestimonialsSection, { entries }));
     expect(html).toContain("A real post, 1.");
     expect(html).toContain('href="https://x.com/person/status/1"');
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
     expect(html).not.toContain(DRAFT_LABEL);
-    for (const entry of TESTIMONIALS) {
+    for (const entry of DRAFTS) {
       expect(html).not.toContain(entry.name);
       expect(html).not.toContain(entry.text.slice(0, 40));
     }
     // With too few approved, nothing at all, whatever the drafts.
     const few = render(
       createElement(TestimonialsSection, {
-        entries: [approved("1"), ...TESTIMONIALS],
+        entries: [approved("1"), ...DRAFTS],
       }),
     );
     expect(few).toBe("");
@@ -168,14 +164,16 @@ describe("the section", () => {
     const { TestimonialsSection } = await import(
       "@/components/sections/home/testimonials-section"
     );
-    const html = render(createElement(TestimonialsSection));
-    expect(html.split(DRAFT_LABEL).length - 1).toBe(TESTIMONIALS.length);
-    expect(html).toContain("Debaditya Sen");
-    expect(html).toContain(">DS<");
+    const html = render(
+      createElement(TestimonialsSection, { entries: DRAFTS }),
+    );
+    expect(html.split(DRAFT_LABEL).length - 1).toBe(DRAFTS.length);
+    expect(html).toContain("Ada Lovelace");
+    expect(html).toContain(">AL<");
     expect(html).not.toContain("<a ");
     const empty = render(
       createElement(TestimonialsSection, {
-        entries: [{ ...(TESTIMONIALS[0] as Testimonial), text: "" }],
+        entries: [{ ...(DRAFTS[0] as Testimonial), text: "" }],
       }),
     );
     expect(empty).toContain(en.home.people.quoteToCome);
