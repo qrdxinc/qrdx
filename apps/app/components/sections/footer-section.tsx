@@ -26,7 +26,6 @@ import { ArrowUp2 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 import { useAvailability } from "@/components/availability-provider";
-import { AsciiDivider } from "@/components/fx/ascii-divider";
 import { GithubStarCount } from "@/components/github-stars";
 import { LocaleLink, useLocalizeHref } from "@/components/i18n/locale-link";
 import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
@@ -36,7 +35,7 @@ import {
   type FooterLink,
 } from "@/config/navigation";
 import { LANDING_PATH } from "@/lib/home-path";
-import { QuietBand } from "./section-strip";
+import { QuietBand, TimingLine } from "./section-strip";
 
 /** Which license covers which folder: the app is AGPL-3.0 (LICENSING.md). */
 const LICENSING_URL = `${GITHUB_REPO_URL}/blob/main/LICENSING.md`;
@@ -214,7 +213,7 @@ export function FooterSection({ line }: FooterSectionProps) {
         </nav>
 
         <div className="border-t">
-          {line ?? <AsciiDivider className="h-6" />}
+          {line ?? <TimingLine className="mx-6 w-auto" />}
         </div>
 
         <div className="flex min-h-12 flex-col gap-3 px-10 py-3 sm:flex-row sm:items-center sm:justify-between sm:py-0">
