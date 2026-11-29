@@ -8,10 +8,11 @@ import {
 import { ArrowRight, ExportSquare } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { CELL_PAD } from "@/components/sections/frame";
 import { IntegrationLogo } from "@/components/sections/integrations/integration-logo";
 import { SectionHeader } from "@/components/sections/section-header";
-import { SectionStrip } from "@/components/sections/section-strip";
 import { cellClass, cellLinkClass } from "@/components/sections/tools/cards";
+import { SectionOrnament } from "@/components/sections/tools/ornament";
 import { SpotlightLink } from "@/components/sections/tools/spotlight-link";
 import {
   ITEM_TITLE,
@@ -84,7 +85,8 @@ function Tile({
       className={cn(
         cellClass,
         cellLinkClass,
-        "flex h-full min-w-0 flex-col gap-5 px-4 py-8 md:px-8",
+        CELL_PAD,
+        "flex h-full min-w-0 flex-col gap-5",
       )}
     >
       <span className="flex items-center justify-between gap-3">
@@ -118,8 +120,13 @@ export function IntegrationsMore() {
   const t = useTranslations("integrations.more");
   return (
     <>
-      <section aria-label={t("label")} className="flex w-full flex-col">
-        <SectionStrip label={t("label")} />
+      <section aria-labelledby="more-heading" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("label")}>
+          <h2 id="more-heading" className={SECTION_TITLE}>
+            {t("title")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("lede")}</p>
+        </SectionHeader>
         <ul className="mx-6 grid gap-px bg-border md:grid-cols-2">
           <li className="min-w-0">
             <Tile
@@ -149,36 +156,33 @@ export function IntegrationsMore() {
       >
         <SectionHeader
           eyebrow={t("buildEyebrow")}
-          pattern="qr"
-          align="start"
-          action={
-            <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-3">
-              <Link
-                href={BUILD_YOUR_OWN}
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-              >
-                {t("buildOwn")}
-                <ArrowRight
-                  aria-hidden
-                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                />
-              </Link>
-              <a
-                href={REQUEST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {t("request")}
-                <ExportSquare aria-hidden className="size-3.5" />
-              </a>
-            </div>
-          }
+          backdrop={<SectionOrnament name="api" placement="heading" />}
         >
           <h2 id="build-heading" className={SECTION_TITLE}>
             {t("buildTitle")}
           </h2>
           <p className={SECTION_LEDE}>{t("buildDescription")}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
+            <Link
+              href={BUILD_YOUR_OWN}
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              {t("buildOwn")}
+              <ArrowRight
+                aria-hidden
+                className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </Link>
+            <a
+              href={REQUEST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {t("request")}
+              <ExportSquare aria-hidden className="size-3.5" />
+            </a>
+          </div>
         </SectionHeader>
         <ul className="mx-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
           {BUILD.map((entry) => (
@@ -188,7 +192,7 @@ export function IntegrationsMore() {
                 className={cn(
                   cellClass,
                   cellLinkClass,
-                  "flex h-full min-w-0 items-center gap-3 px-4 py-5",
+                  "flex h-full min-w-0 items-center gap-3 p-6",
                 )}
               >
                 <IntegrationLogo logo={entry.logo} size="sm" />
