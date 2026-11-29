@@ -5831,6 +5831,33 @@
         "removeStopDelete": "Remove stop (Delete)",
         "aGradientKeepsMinStops": "A gradient keeps {MIN_STOPS, number} stops"
       },
+      "paletteEditor": {
+        "colors": "Palette colors",
+        "colorValueColor": "Color {value, number}, {color}",
+        "addAColor": "Add a color",
+        "upToMaxColors": "A palette holds up to {max, number} colors",
+        "removeTheSelectedColor": "Remove the selected color",
+        "removeColorDelete": "Remove color (Delete)",
+        "aPaletteKeepsMinColors": "A palette keeps {min, number} colors",
+        "howTheColorsAreHandedOut": "How the colors are handed out",
+        "modes": {
+          "groups": "Groups",
+          "modules": "Dots",
+          "rows": "Rows",
+          "tones": "Tones"
+        },
+        "modeHints": {
+          "groups": "Each run of joined dots takes one color",
+          "modules": "Each dot takes its own color",
+          "rows": "Bands of color from top to bottom",
+          "tones": "Soft patches of color across the code"
+        },
+        "shuffle": "Shuffle",
+        "shuffleHint": "Move the colors around",
+        "shadesOfThisColor": "Shades of this color",
+        "shadesHint": "Replace the colors with shades of the selected one",
+        "presets": "Preset palettes"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "Paint a picture through these shapes. PNG, JPEG or WebP, up to 10 MB.",
         "chooseAPicture": "Choose a picture",
@@ -5885,6 +5912,7 @@
           "linear": "Linear",
           "radial": "Radial",
           "angular": "Angular",
+          "palette": "Palette",
           "image": "Image"
         },
         "sources": {
@@ -5894,7 +5922,8 @@
           "theme": "Theme",
           "suggested": "Defaults"
         },
-        "imageOpacity": "Image · {percent, number}%"
+        "imageOpacity": "Image · {percent, number}%",
+        "paletteSummary": "Palette · {count, number} colors"
       }
     },
     "photoScanDialog": {

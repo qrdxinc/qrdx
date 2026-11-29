@@ -6,6 +6,7 @@ import type {
   Gradient,
   ImagePaint,
   ImagePosition,
+  PalettePaint,
   SolidColor,
 } from "./color";
 
@@ -15,7 +16,7 @@ import type {
 export function normalizeColorConfig(
   color: ColorConfig | undefined,
   fallback = "#000000"
-): SolidColor | Gradient | ImagePaint {
+): SolidColor | Gradient | ImagePaint | PalettePaint {
   if (!color) {
     return { type: "solid", color: fallback };
   }
@@ -46,10 +47,19 @@ export function isImagePaint(
   return typeof color === "object" && color !== null && color.type === "image";
 }
 
+/** True for a palette paint (several colors across the dots). */
+export function isPalettePaint(
+  color: ColorConfig | undefined
+): color is PalettePaint {
+  return (
+    typeof color === "object" && color !== null && color.type === "palette"
+  );
+}
+
 /**
  * Helper to get a solid color string from any ColorConfig
  * For gradients, returns the first stop color; for an image fill, its
- * underlay (or `fallback`)
+ * underlay (or `fallback`); for a palette, its first color
  */
 export function getColorString(
   color: ColorConfig | undefined,
@@ -61,6 +71,9 @@ export function getColorString(
   }
   if (normalized.type === "image") {
     return normalized.underlay || fallback;
+  }
+  if (normalized.type === "palette") {
+    return normalized.colors[0] || fallback;
   }
   return normalized.stops[0]?.color || fallback;
 }
@@ -112,6 +125,18 @@ export function getNormalizedColor(
     const repeat = normalized.fit === "tile" ? "repeat" : "no-repeat";
     const url = `url("${normalized.src.replace(/"/g, "%22")}")`;
     return `${url} ${imagePositionCss(normalized.position)} / ${size} ${repeat}, ${normalized.underlay ?? "transparent"}`;
+  }
+
+  if (normalized.type === "palette") {
+    // The colors side by side, as hard bands
+    const count = normalized.colors.length;
+    const bands = normalized.colors
+      .map(
+        (color, index) =>
+          `${color} ${(index * 100) / count}% ${((index + 1) * 100) / count}%`
+      )
+      .join(", ");
+    return `linear-gradient(90deg, ${bands})`;
   }
 
   const sortedStops = [...normalized.stops].sort((a, b) => a.offset - b.offset);

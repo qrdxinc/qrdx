@@ -25,6 +25,7 @@ import {
   type ImagePaint,
   isImagePaint,
   normalizeColorConfig,
+  type PalettePaint,
 } from "qrdx/types";
 import {
   type ClipboardEvent,
@@ -71,6 +72,11 @@ import {
   setStopColor,
 } from "@/lib/paint/gradient-stops";
 import {
+  paletteToStops,
+  setPaletteColor,
+  toPalette,
+} from "@/lib/paint/palette";
+import {
   DEFAULT_SWATCHES,
   designColors,
   readRecent,
@@ -96,6 +102,7 @@ import {
   pictureMeasured,
   useImageTones,
 } from "./image-fill";
+import { PaletteSwatches, PaletteToolbar } from "./palette-editor";
 
 // ── Design context ─────────────────────────────────────────────────────────
 
@@ -154,7 +161,13 @@ function usePaintDesign(enabled: boolean): PaintDesign {
 
 // ── Kinds ──────────────────────────────────────────────────────────────────
 
-export type PaintKind = "solid" | "linear" | "radial" | "angular" | "image";
+export type PaintKind =
+  | "solid"
+  | "linear"
+  | "radial"
+  | "angular"
+  | "palette"
+  | "image";
 
 /** Every color fill type a QR color takes. */
 export const QR_PAINT_KINDS: PaintKind[] = [
@@ -171,6 +184,16 @@ export const QR_PAINT_KINDS: PaintKind[] = [
  */
 export const QR_IMAGE_KINDS: PaintKind[] = [...QR_PAINT_KINDS, "image"];
 
+/**
+ * What the dots (`fgColor`) take: the fills, a palette (several colors
+ * across the dots; the engine draws it only there) and an image fill.
+ */
+export const QR_BODY_KINDS: PaintKind[] = [
+  ...QR_PAINT_KINDS,
+  "palette",
+  "image",
+];
+
 /** A second color to start a gradient from `color`: hue +40°, or a tone. */
 function partnerOf(color: string): string {
   const parsed = parseColorString(color);
@@ -185,18 +208,22 @@ function partnerOf(color: string): string {
 
 /**
  * `paint` as another color kind, keeping its stops (and angle) where it
- * can. An image fill turns into its underlay color first.
+ * can. An image fill turns into its underlay color first; a palette's
+ * colors become evenly spaced stops, and a gradient's stops a palette.
  */
 function convert(
   paint: ColorConfig,
   kind: Exclude<PaintKind, "image">,
   target: string,
 ) {
+  if (kind === "palette") return toPalette(paint, target);
   const given = normalizeColorConfig(paint);
   const normalized =
     given.type === "image"
       ? { type: "solid" as const, color: given.underlay ?? target }
-      : given;
+      : given.type === "palette"
+        ? { type: "linear" as const, stops: paletteToStops(given), angle: 0 }
+        : given;
   if (kind === "solid") return { type: "solid" as const, color: target };
   let stops: GradientStop[];
   let angle = 0;
@@ -663,6 +690,7 @@ export function PaintPanel({
   const paint = normalizeColorConfig(value, fallback);
   const kind = paint.type as PaintKind;
   const stops = "stops" in paint ? paint.stops : null;
+  const palette: PalettePaint | null = paint.type === "palette" ? paint : null;
   // The Image tab before a picture is chosen, and the last picture used
   const [picking, setPicking] = useState(false);
   const lastPicture = useRef<string | null>(
@@ -672,13 +700,17 @@ export function PaintPanel({
   const imageMode = paint.type === "image" || picking;
 
   const [selected, setSelected] = useState(0);
-  const stopIndex = stops ? clamp(selected, 0, stops.length - 1) : 0;
+  // The stop or palette color being edited
+  const slots = stops?.length ?? palette?.colors.length ?? 0;
+  const stopIndex = slots > 0 ? clamp(selected, 0, slots - 1) : 0;
   const target =
     paint.type === "solid"
       ? paint.color
       : paint.type === "image"
         ? (paint.underlay ?? fallback)
-        : (paint.stops[stopIndex]?.color ?? fallback);
+        : paint.type === "palette"
+          ? (paint.colors[stopIndex] ?? fallback)
+          : (paint.stops[stopIndex]?.color ?? fallback);
 
   // The working color: HSB keeps hue and saturation through gray and black.
   const [hsba, setHsba] = useState<HSBA>(() =>
@@ -726,6 +758,8 @@ export function PaintPanel({
         ...paint,
         stops: setStopColor(stops, stopIndex, hex),
       } as ColorConfig);
+    } else if (palette) {
+      emit(setPaletteColor(palette, stopIndex, hex));
     } else {
       emit({ type: "solid", color: hex });
     }
@@ -854,7 +888,11 @@ export function PaintPanel({
         >
           {kinds.map((item) => (
             <ToggleGroupItem
-              className="text-muted-foreground hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground dark:data-[state=on]:bg-input/40 h-7 min-w-0 rounded-md px-1 text-xs font-medium hover:bg-transparent data-[state=on]:shadow-sm"
+              className={cn(
+                "text-muted-foreground hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground dark:data-[state=on]:bg-input/40 h-7 min-w-0 rounded-md px-1 text-xs font-medium hover:bg-transparent data-[state=on]:shadow-sm",
+                // Six tabs share the width of five
+                kinds.length > 5 && "px-0.5 text-[11px]",
+              )}
               key={item}
               value={item}
             >
@@ -913,6 +951,25 @@ export function PaintPanel({
                   setSelected(clamp(before - stopIndex, 0, before));
                   emit({ ...paint, stops: reversed } as ColorConfig);
                 }}
+              />
+            </div>
+          )}
+
+          {palette && (
+            <div className="space-y-2" data-vaul-no-drag="">
+              <PaletteSwatches
+                onChange={(next, index) => {
+                  setSelected(index);
+                  emit(next);
+                }}
+                onSelect={setSelected}
+                paint={palette}
+                selected={stopIndex}
+              />
+              <PaletteToolbar
+                onChange={(next) => emit(next)}
+                paint={palette}
+                selected={stopIndex}
               />
             </div>
           )}
@@ -1035,7 +1092,9 @@ export function PaintPanel({
                 ? next.color
                 : next.type === "image"
                   ? undefined
-                  : next.stops[stopIndex]?.color;
+                  : next.type === "palette"
+                    ? next.colors[stopIndex]
+                    : next.stops[stopIndex]?.color;
             const parsed = color ? parseColorString(color) : null;
             if (parsed) setHsba((previous) => toHsba(parsed, previous.h));
           }}
@@ -1140,6 +1199,9 @@ function paintSummary(
     return opacity < 1
       ? t("imageOpacity", { percent: round(opacity * 100) })
       : t("kinds.image");
+  }
+  if (paint.type === "palette") {
+    return t("paletteSummary", { count: paint.colors.length });
   }
   const label = t(`kinds.${paint.type as PaintKind}`);
   return paint.type === "radial"

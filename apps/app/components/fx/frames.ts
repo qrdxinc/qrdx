@@ -214,6 +214,7 @@ export function createFramePlayer(
   let ended = false;
   let allowed = false; // on screen and the tab is visible
   let wake: (() => void) | null = null;
+  let repaint: (() => void) | null = null;
   let shown = set.still;
   // Stopped by the host leaving the screen (resumes on return), as opposed
   // to pause() and seek(), which stay stopped until play().
@@ -254,6 +255,7 @@ export function createFramePlayer(
     still: -1,
     bind(ctl) {
       wake = ctl.wake;
+      repaint = ctl.repaint;
     },
     playing(on, now) {
       allowed = on;
@@ -309,7 +311,7 @@ export function createFramePlayer(
     accent: options.accent ?? "var(--primary)",
     grid: () => ({ cols: set.cols, rows: set.rows }),
     tone(dark) {
-      lightScale = dark ? 1 : 0.8;
+      lightScale = dark ? 1 : 0.9;
     },
     base(col, row, _cols, _rows, out) {
       const entry = set.palette[base[row * set.cols + col] ?? 0];
@@ -320,9 +322,11 @@ export function createFramePlayer(
       out.t = accent ? 1 : 0;
     },
     hot(_col, _row, t, _wave, out) {
-      // The pointer's lens lifts the ink a little; blank cells stay blank.
+      // The pointer's lens lifts backdrop ink a little; object cells and
+      // blank cells stay as they are.
       if (out.g === 0) return;
-      out.a += (Math.min(0.55, out.a * 2.6) - out.a) * t;
+      const target = Math.max(out.a, Math.min(0.55, out.a * 2.6));
+      out.a += (target - out.a) * t;
     },
     ambient,
     onPaint: options.onPaint,
@@ -339,6 +343,7 @@ export function createFramePlayer(
         t0 = now - held;
         running = true;
       }
+      repaint?.();
       wake?.();
     },
     pause() {
@@ -346,11 +351,13 @@ export function createFramePlayer(
       if (!running) return;
       held = performance.now() - t0;
       running = false;
+      repaint?.();
       wake?.();
     },
     replay() {
       suspended = false;
       start(performance.now());
+      repaint?.();
       if (allowed) wake?.();
     },
     seek(i) {
@@ -361,6 +368,7 @@ export function createFramePlayer(
       ended = false;
       held = k > 0 ? (ends[k - 1] ?? 0) : 0;
       notify(k);
+      repaint?.();
       wake?.();
     },
     frame() {

@@ -7259,11 +7259,38 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
                   "fgColor": {
-                    "description": "Foreground (main) color of the QR code - supports solid colors, gradients and image fills (a data:image URL, never a link)",
+                    "description": "Foreground (main) color of the QR code - supports solid colors, gradients, palettes (several colors across the dots) and image fills (a data:image URL, never a link)",
                     "anyOf": [
                       {
                         "type": "string"
@@ -7424,6 +7451,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -7589,6 +7643,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -7754,6 +7835,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -8174,6 +8282,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           },
@@ -8338,6 +8478,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           }
@@ -8507,6 +8679,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           },
@@ -8671,6 +8875,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           }
@@ -8840,6 +9076,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           },
@@ -9004,6 +9272,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           }
@@ -10995,11 +11295,38 @@
                   }
                 },
                 "required": ["type", "src"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "colors": {
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["groups", "modules", "rows", "tones"]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999999
+                  }
+                },
+                "required": ["type", "colors"]
               }
             ]
           },
           "fgColor": {
-            "description": "Foreground (main) color of the QR code - supports solid colors, gradients and image fills (a data:image URL, never a link)",
+            "description": "Foreground (main) color of the QR code - supports solid colors, gradients, palettes (several colors across the dots) and image fills (a data:image URL, never a link)",
             "anyOf": [
               {
                 "type": "string"
@@ -11160,6 +11487,33 @@
                   }
                 },
                 "required": ["type", "src"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "colors": {
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["groups", "modules", "rows", "tones"]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999999
+                  }
+                },
+                "required": ["type", "colors"]
               }
             ]
           },
@@ -11325,6 +11679,33 @@
                   }
                 },
                 "required": ["type", "src"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "colors": {
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["groups", "modules", "rows", "tones"]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999999
+                  }
+                },
+                "required": ["type", "colors"]
               }
             ]
           },
@@ -11490,6 +11871,33 @@
                   }
                 },
                 "required": ["type", "src"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "colors": {
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["groups", "modules", "rows", "tones"]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999999
+                  }
+                },
+                "required": ["type", "colors"]
               }
             ]
           },
@@ -11910,6 +12318,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -12074,6 +12509,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   }
@@ -12243,6 +12705,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -12407,6 +12896,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   }
@@ -12576,6 +13092,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -12740,6 +13283,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   }

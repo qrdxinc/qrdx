@@ -9,6 +9,7 @@ import ControlSection, {
 } from "@/components/editor/control-section";
 import {
   GradientPicker,
+  QR_BODY_KINDS,
   QR_IMAGE_KINDS,
 } from "@/components/editor/gradient-picker";
 import { storedStyleDefaults } from "@/config/qr";
@@ -158,7 +159,7 @@ export function DesignControls({
             value={current.bgColor}
           />
           <GradientPicker
-            kinds={QR_IMAGE_KINDS}
+            kinds={QR_BODY_KINDS}
             label={t("foreground")}
             name="fgColor"
             onChange={(color) => updateStyle("fgColor", color)}

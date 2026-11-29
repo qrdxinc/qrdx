@@ -34,6 +34,10 @@ function extractColorsForContrast(
   if (normalized.type === "image") {
     return normalized.underlay ? [normalized.underlay] : [];
   }
+  // Every color of a palette is checked
+  if (normalized.type === "palette") {
+    return normalized.colors;
+  }
 
   // For gradients, extract all stop colors
   return normalized.stops.map((stop) => stop.color);

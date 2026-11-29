@@ -9,6 +9,30 @@ import {
   stillOf,
 } from "../../components/fx/frames";
 
+/**
+ * The lead's two ink levels (DECISIONS 8 and the lane review): a backdrop
+ * cell (scatter, quiet-zone dots, guide lines, an unresolved module) is at
+ * 12–18 %; an object cell (a code's modules, a sticker, a label, a bar) at
+ * 70–100 %; the accent marks the one live thing in a piece. Timing-pattern
+ * dividers (DECISIONS 15) are a third, quiet class at 20–30 %. look()
+ * refuses an alpha outside its role's band; tests/fx checks the output.
+ */
+export type Role = "backdrop" | "divider" | "object" | "accent";
+
+export const INK_BANDS: Record<Role, readonly [number, number]> = {
+  backdrop: [0.12, 0.18],
+  divider: [0.2, 0.3],
+  object: [0.7, 1],
+  accent: [0.7, 1],
+};
+
+export const INK_DEFAULT: Record<Role, number> = {
+  backdrop: 0.15,
+  divider: 0.25,
+  object: 0.85,
+  accent: 1,
+};
+
 /** A frame's cells: one palette index per cell, row-major. */
 export class Grid {
   readonly cells: Uint8Array;
@@ -57,8 +81,11 @@ export interface CodeInSet {
   /** The cell of module (0, 0). */
   col: number;
   row: number;
-  /** "half": two modules per cell (▀▄█); "square": one per cell. */
-  mode: "half" | "square";
+  /**
+   * "half": two modules per cell (▀▄█); "square": one per cell; "wide":
+   * one module is two cells wide and one row tall (██).
+   */
+  mode: "half" | "square" | "wide";
   /** Glyph indices that mean a dark module in that cell: █ (both), ▀ (top), ▄ (bottom). */
   dark?: never;
 }
@@ -116,12 +143,23 @@ export class Piece {
 
   /**
    * Registers a cell look and returns its palette index. The same key
-   * always returns the same index; a glyph is added to `chars` once.
+   * always returns the same index; a glyph is added to `chars` once. The
+   * alpha defaults to the role's ink and must stay inside the role's band.
    */
-  look(key: string, ch: string, alpha: number, accent = false): number {
+  look(
+    key: string,
+    ch: string,
+    role: Role,
+    alpha: number = INK_DEFAULT[role],
+  ): number {
     const known = this.keys.get(key);
     if (known !== undefined) return known;
     if (Array.from(ch).length !== 1) throw new Error(`look ${key}: one glyph`);
+    const [lo, hi] = INK_BANDS[role];
+    if (alpha < lo || alpha > hi)
+      throw new Error(
+        `${this.name}: look ${key} is ${role} at ${alpha}, outside ${lo}–${hi}`,
+      );
     let g = this.chars.indexOf(ch);
     if (g < 0) {
       g = this.chars.length;
@@ -131,7 +169,7 @@ export class Piece {
     if (index >= FRAME_ALPHABET.length)
       throw new Error(`${this.name}: more than 64 looks`);
     const a = Math.round(alpha * 1000) / 1000;
-    this.palette.push(accent ? [g, a, 1] : [g, a]);
+    this.palette.push(role === "accent" ? [g, a, 1] : [g, a]);
     this.keys.set(key, index);
     return index;
   }

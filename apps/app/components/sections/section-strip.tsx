@@ -4,31 +4,79 @@ import { QUIET_BAND, STRIP } from "./frame";
 import styles from "./section-strip.module.css";
 import { FRAME_LABEL } from "./type-scale";
 
-/** The timing pattern's cells: all of them from md, the first half on phones. */
+/**
+ * The ink of every timing ornament on the frame: quiet in the light theme,
+ * and no brighter than a hairline in the dark one. The modules draw with
+ * `currentColor`, so one class on the ornament colours all of them.
+ */
+export const ORNAMENT_INK = "text-foreground/25 dark:text-foreground/[0.09]";
+
+/** The strip's pattern: this many dark modules from md, half on phones. */
 const CELLS = 28;
 const PHONE_CELLS = 14;
 const CELL_INDEXES = Array.from({ length: CELLS }, (_, at) => at);
 
 /**
- * The strip's ornament: a QR timing pattern, a dark module then a light one
- * along the row, 4 px cells on a 7 px pitch. This is the pattern at rest;
- * the live version, a module that walks along it as a scanner would read
- * it, takes its place through the strip's `ornament`.
+ * The strip's ornament: a QR timing pattern on the half-module grid, a dark
+ * half-module then a light one along the row (cells and gaps of one spacing
+ * unit, so the pitch is one module and every cell sits on the frame's
+ * grid), ending flush with the strip's content edge. This is the pattern at
+ * rest; the live version, a module that walks along it as a scanner would
+ * read it, takes its place through the strip's `ornament`.
  */
 export function TimingPattern({ className }: { className?: string }) {
   return (
-    <span aria-hidden className={cn("flex items-center gap-[3px]", className)}>
+    <span
+      aria-hidden
+      className={cn("flex items-center gap-1", ORNAMENT_INK, className)}
+    >
       {CELL_INDEXES.map((at) => (
         <span
           key={at}
           className={cn(
-            "size-1 rounded-[1px]",
-            at % 2 === 0 ? "bg-foreground/45" : "bg-foreground/10",
+            "size-1 bg-current",
             at >= PHONE_CELLS && "hidden md:block",
           )}
         />
       ))}
     </span>
+  );
+}
+
+/**
+ * A timing pattern rail to rail, in the same vocabulary: a three-module run
+ * at each end (the most a rail mark may be), a light module, then the
+ * alternating half-modules, with three alignment marks along it, each a
+ * whole dark module, no heavier than the rest. The two halves draw their
+ * pattern from their own end, so both ends are flush whatever the width,
+ * and the middle mark covers where they meet. At rest; the drifting
+ * version takes its place through the footer's `line`.
+ */
+export function TimingLine({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden
+      data-frame="line"
+      className={cn(
+        "flex h-6 w-full items-center gap-2",
+        ORNAMENT_INK,
+        className,
+      )}
+    >
+      <span className="h-1 w-6 shrink-0 bg-current" />
+      <span className={cn(styles.track, "relative h-1 min-w-0 flex-1")}>
+        <span
+          className={cn(styles.markStartSide, "absolute h-1 w-2 bg-current")}
+        />
+      </span>
+      <span className="h-1 w-2 shrink-0 bg-current" />
+      <span className={cn(styles.trackEnd, "relative h-1 min-w-0 flex-1")}>
+        <span
+          className={cn(styles.markEndSide, "absolute h-1 w-2 bg-current")}
+        />
+      </span>
+      <span className="h-1 w-6 shrink-0 bg-current" />
+    </div>
   );
 }
 
@@ -131,7 +179,9 @@ export function SectionStrip({
             <span>{label}</span>
           </>
         ) : null}
-        <span className="ml-auto">{ornament ?? <TimingPattern />}</span>
+        <span className="ml-auto" data-frame="ornament">
+          {ornament ?? <TimingPattern />}
+        </span>
         <span
           aria-hidden
           data-mark="eye"

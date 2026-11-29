@@ -17,8 +17,9 @@ interface SectionHeaderProps {
   /** Hairline grid behind the header that lights up around the pointer. */
   grid?: boolean;
   /**
-   * ASCII backdrop behind the header (instead of the grid). Neighbouring
-   * sections should not share one; prefer the QR-themed "qr" and "scan".
+   * An ASCII texture behind the heading. None by default: a heading block
+   * is plain, or carries the one animation that depicts its section
+   * (`backdrop`). Kept for the pages that still pass a texture.
    */
   pattern?: AsciiVariant;
   /** Focal point for "halo" and "ramp", as fractions [x, y]. */
@@ -30,9 +31,9 @@ interface SectionHeaderProps {
    */
   backdrop?: ReactNode;
   /**
-   * "center" (the home page's sections): the heading and its lede centred
-   * in a narrow column. "start": left-aligned, for a section whose heading
-   * is followed by a list or a grid rather than a feature.
+   * "start" (every section): the heading and its lede left-aligned, with
+   * `action` at the right on the lede's baseline. "center" is for the one
+   * block a page centres, its hero; sections don't.
    */
   align?: "center" | "start";
   /** A link or button at the end of a left-aligned header ("See all"). */
@@ -45,8 +46,8 @@ const LEDE = "[&>p]:max-w-[44ch]";
 
 /**
  * How every section opens: the quiet band and the numbered strip, then the
- * heading block, a finder under the strip, the lede 4 units under the h2,
- * and the quiet zone before the content (frame.ts).
+ * heading block, left-aligned: a finder under the strip, the lede 4 units
+ * under the h2, and the quiet zone before the content (frame.ts).
  */
 export function SectionHeader({
   children,
@@ -56,7 +57,7 @@ export function SectionHeader({
   pattern,
   focus,
   backdrop,
-  align = "center",
+  align = "start",
   action,
   className,
 }: SectionHeaderProps) {

@@ -164,7 +164,7 @@ export function manifestModule(all: Rendered[]): string {
     "  size: number;",
     "  col: number;",
     "  row: number;",
-    '  mode: "half" | "square";',
+    '  mode: "half" | "square" | "wide";',
     "}",
     "",
     "export interface AsciiSetInfo {",

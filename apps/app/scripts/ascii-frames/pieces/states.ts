@@ -1,12 +1,14 @@
 // 6.7 and 6.8: the loading code (a real version-1 code decoding left to
 // right, its eyes blinking once per loop), the sign-in code resolving in
 // the order a scanner reads it, and the 404 code resolving once with its
-// "404" knockout.
+// "404" knockout. The modules just placed are the accent.
 
 import { egg, matrix, placementRank, regionOf, SITE } from "../qr";
 import { Piece } from "../render";
 import { modules } from "../shapes";
-import { halfLooks, INK, squareLooks } from "./common";
+import { halfLooks, squareLooks } from "./common";
+
+type State = "on" | "live" | "pending" | "off";
 
 export function loading(): Piece {
   const code = matrix(SITE, "L", true);
@@ -14,7 +16,7 @@ export function loading(): Piece {
   const p = new Piece({
     name: "loading",
     depicts:
-      "A real version-1 code for qrdx.dev decodes column by column from the left; its finder eyes blink once per loop. Replaces the pulsing square while a demo loads.",
+      "A real version-1 code for qrdx.dev decodes column by column from the left (the column just placed is the accent); its finder eyes blink once per loop. Replaces the pulsing square while a demo loads.",
     cols: n + 2,
     rows: n + 2,
     cellW: 4,
@@ -24,7 +26,7 @@ export function loading(): Piece {
     codes: [{ value: SITE, size: n, col: 1, row: 1, mode: "square" }],
     pages: ["home", "community", "dashboard"],
   });
-  const body = squareLooks(p, "mod", 0.3);
+  const body = squareLooks(p, "mod", "object");
   const isFinder = (x: number, y: number) => regionOf(n, x, y) === "finder";
   // The 3 × 3 centre of each finder: local coordinates 2 … 4 in its 7 × 7.
   const isCentre = (x: number, y: number) => {
@@ -35,8 +37,9 @@ export function loading(): Piece {
   };
   for (let k = 0; k <= 10; k++) {
     const g = p.grid();
+    const upto = k * 2 + 2;
     modules(g, 1, 1, code, body, "square", (x, y) =>
-      isFinder(x, y) || x < k * 2 + 2 ? "on" : "off",
+      isFinder(x, y) ? "on" : x === upto - 1 ? "live" : x < upto ? "on" : "off",
     );
     p.add(g);
   }
@@ -63,7 +66,7 @@ export function signIn(): Piece {
   const p = new Piece({
     name: "signin-resolve",
     depicts:
-      "A real version-1 code for qrdx.dev resolves in the order a scanner reads it: the finder eyes, then the format and timing patterns, then the data in column pairs from the right.",
+      "A real version-1 code for qrdx.dev resolves in the order a scanner reads it: the finder eyes, then the format and timing patterns, then the data in column pairs from the right; the module just placed is the accent.",
     cols,
     rows,
     cellW: 4,
@@ -73,20 +76,28 @@ export function signIn(): Piece {
     codes: [{ value: SITE, size: n, col: cc, row: cr, mode: "half" }],
     pages: ["sign-in"],
   });
-  const body = halfLooks(p, "mod", INK.eye, 0.1, INK.pending);
+  const body = halfLooks(p, "mod", "object", { dots: true });
   const rank = placementRank(n);
   const total = Math.max(...rank.flat()) + 1;
   const region = (x: number, y: number) => regionOf(n, x, y);
-  const frames: ((x: number, y: number) => "on" | "pending" | "off")[] = [
+  const at = (x: number, y: number) => rank[y]?.[x] ?? -1;
+  const frames: ((x: number, y: number) => State)[] = [
     (x, y) => (region(x, y) === "finder" ? "on" : "off"),
     (x, y) => (region(x, y) !== "data" ? "on" : "pending"),
   ];
   for (let k = 1; k <= 6; k++) {
     const limit = Math.round((k / 6) * total);
     frames.push((x, y) =>
-      region(x, y) !== "data" || (rank[y]?.[x] ?? 0) < limit ? "on" : "pending",
+      region(x, y) !== "data"
+        ? "on"
+        : at(x, y) === limit - 1
+          ? "live"
+          : at(x, y) < limit
+            ? "on"
+            : "pending",
     );
   }
+  frames.push(() => "on");
   frames.forEach((state) => {
     const g = p.grid();
     modules(g, cc, cr, code, body, "half", state);
@@ -103,7 +114,7 @@ export function lostResolve(): Piece {
   const p = new Piece({
     name: "lost-resolve",
     depicts:
-      "The 404 page's real code for /m/lost (level H, which survives the 11 × 5 hole where the page writes 404) resolves once when the page opens.",
+      "The 404 page's real code for /m/lost (level H, which survives the 11 × 5 hole where the page writes 404) resolves once when the page opens; the module just placed is the accent.",
     cols: n + quiet * 2,
     rows: n + quiet * 2,
     cellW: 8,
@@ -115,7 +126,7 @@ export function lostResolve(): Piece {
     ],
     pages: ["404"],
   });
-  const body = squareLooks(p, "mod", INK.object, "█", 0.16, 0.2);
+  const body = squareLooks(p, "mod", "object", "█", { dots: true, alpha: 0.9 });
   // The same knockout as components/not-found-code.tsx: [11, 5] modules.
   const kw = 11;
   const kh = 5;
@@ -124,13 +135,34 @@ export function lostResolve(): Piece {
   const hole = (x: number, y: number) =>
     x >= k0x && x < k0x + kw && y >= k0y && y < k0y + kh;
   const region = (x: number, y: number) => regionOf(n, x, y);
-  const stages: ((x: number, y: number) => "on" | "pending" | "off")[] = [
+  const rank = placementRank(n);
+  const at = (x: number, y: number) => rank[y]?.[x] ?? -1;
+  /** The highest-ranked data module of rows below `rowEnd`, outside the hole. */
+  const lastIn = (rowEnd: number) => {
+    let best = -1;
+    for (let y = 0; y < Math.min(n, rowEnd); y++) {
+      for (let x = 0; x < n; x++) {
+        if (!hole(x, y) && region(x, y) === "data")
+          best = Math.max(best, at(x, y));
+      }
+    }
+    return best;
+  };
+  const stages: ((x: number, y: number) => State)[] = [
     (x, y) => (region(x, y) === "finder" ? "on" : "off"),
     (x, y) => (region(x, y) !== "data" ? "on" : "pending"),
   ];
   for (let band = 1; band <= 5; band++) {
+    const rowEnd = band * 6;
+    const live = lastIn(rowEnd);
     stages.push((x, y) =>
-      region(x, y) !== "data" || y < band * 6 ? "on" : "pending",
+      region(x, y) !== "data"
+        ? "on"
+        : y < rowEnd
+          ? at(x, y) === live
+            ? "live"
+            : "on"
+          : "pending",
     );
   }
   stages.push(() => "on");

@@ -9,7 +9,7 @@ const still: FrameStill = {
   rows: 16,
   cellW: 4,
   cellH: 8,
-  ink: 0.16,
+  ink: 0.67,
   lines: [
     "",
     "   █▀▀▀▀▀█·▄·▄█▀███▄·█▀▀▀▀▀█",

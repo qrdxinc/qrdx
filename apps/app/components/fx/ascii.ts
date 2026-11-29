@@ -93,8 +93,11 @@ export interface AsciiAmbient {
   live: (col: number, row: number, now: number, out: Cell) => void;
   /** The moment shown as a still frame under reduced motion. */
   still: number;
-  /** Receives a handle to wake the loop (a frame player calls it to repaint after seek). */
-  bind?: (ctl: { wake: () => void }) => void;
+  /**
+   * Receives handles to wake the loop and to repaint the whole canvas now
+   * (a frame player calls them after play, pause, replay and seek).
+   */
+  bind?: (ctl: { wake: () => void; repaint: () => void }) => void;
   /**
    * Told when the motion may run (on screen, tab visible) and when it may
    * not, so a clock can pause and resume instead of jumping ahead.
@@ -444,7 +447,12 @@ export function mountAscii(
     }
     return false;
   });
-  ambient?.bind?.({ wake: () => loop.wake() });
+  ambient?.bind?.({
+    wake: () => loop.wake(),
+    repaint: () => {
+      if (atlas) render(performance.now(), true);
+    },
+  });
 
   let lastAmbient = -1e9;
   let timer = 0;

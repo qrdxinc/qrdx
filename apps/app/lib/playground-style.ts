@@ -84,6 +84,9 @@ function isSafeColorConfig(value: unknown): value is ColorConfig {
   if (color.type === "solid") return isSafeColor(color.color);
   // An image fill travels like a logo: never in a link
   if (color.type === "image") return false;
+  // A palette: its colors (the schema has checked their number, the mode
+  // and the seed)
+  if (color.type === "palette") return color.colors.every(isSafeColor);
   return (
     color.stops.length <= MAX_GRADIENT_STOPS &&
     color.stops.every((stop) => isSafeColor(stop.color))

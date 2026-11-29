@@ -43,7 +43,9 @@ const firstStop = (color: ColorConfig | undefined) =>
       ? color.color
       : color.type === "image"
         ? color.underlay
-        : color.stops[0]?.color;
+        : color.type === "palette"
+          ? color.colors[0]
+          : color.stops[0]?.color;
 
 describe("built-in themes pass the hard filters", () => {
   for (const [id, preset] of entries) {
