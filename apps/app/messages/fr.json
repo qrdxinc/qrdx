@@ -214,6 +214,7 @@
     },
     "proPreview": {
       "start": "Essayez Pro gratuitement pendant {days, number} jours",
+      "note": "Aucune carte requise, et rien n’est facturé à la fin. À partir du {freezeFromDate}, les codes qui dépassent la limite du plan Gratuit à la fin de l’essai continuent de rediriger, mais sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez ceux à conserver. L’art IA et le chat IA restent à la limite du plan Gratuit.",
       "started": "Votre aperçu Pro est actif jusqu’au {date}.",
       "errors": {
         "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
@@ -550,7 +551,8 @@
           "answer": "Oui. Un code dynamique encode un lien court : vous pouvez donc modifier sa destination après l’impression, et chaque scan est comptabilisé avec des statistiques par pays, appareil et navigateur. Un code peut ouvrir un site web ou une page mobile hébergée (liste de liens, menu, vCard, coupon, événement, formulaire, PDF, galerie, audio ou vidéo). Pro et Business ajoutent le routage intelligent selon l’appareil, le pays, la langue ou l’heure, les tests A/B, les balises UTM, les mots de passe, les dates d’expiration et les limites de scans. Les comptes gratuits disposent de 10 codes dynamiques actifs avec {historyYears, plural, one {# an} other {# ans}} d’historique ; Pro et Business sont illimités et conservent tout votre historique de scans."
         },
         "guarantee": {
-          "question": "Mes QR codes cesseront-ils de fonctionner si j'arrête de payer ?"
+          "question": "Mes QR codes cesseront-ils de fonctionner si j'arrête de payer ?",
+          "answer": "Non. Avec notre Garantie Never-Hostage, chaque QR code dynamique continue de rediriger sur tous les forfaits, y compris après un passage à un forfait inférieur, un paiement échoué ou une résiliation. Les scans sont illimités et jamais suspendus, et nous n’affichons jamais de publicités ni n’envoyons vos scanneurs vers une page QRdx. Les limites des forfaits vous empêchent de créer de nouveaux éléments ; à partir du {freezeFromDate}, un espace de travail qui passe à Gratuit avec plus de codes que ce que Gratuit inclut conserve ce nombre de codes modifiables et mesurés, et les autres continuent de rediriger mais sont gelés. Les QR codes statiques ne dépendent pas du tout de QRdx."
         },
         "compare": {
           "question": "Comment QRdx se compare-t-il à QR Tiger, QR Code Monkey ou Flowcode ?",
@@ -786,7 +788,10 @@
           "title": "Ni suspension, ni pub",
           "body": "Nous ne suspendons jamais vos codes pour un motif de facturation, n'affichons ni publicités ni pages intermédiaires, et n'envoyons jamais vos scanners via une page QRdx."
         },
-        "limits": {},
+        "limits": {
+          "title": "Les limites bloquent le nouveau",
+          "body": "Dépasser une limite empêche d’en créer davantage. Les codes et pages existants continuent de rediriger. À partir du {freezeFromDate}, un espace de travail qui passe à Gratuit avec plus de codes que ce que Gratuit inclut conserve ce nombre de codes modifiables et mesurés ; les autres sont gelés jusqu’à ce que vous passiez à une offre supérieure ou choisissiez lesquels garder."
+        },
         "export": {
           "title": "Exportez tout",
           "body": "Téléchargez n'importe quel code en SVG ou PNG, exportez ses scans en CSV et consultez vos codes via la REST API, sur tous les forfaits."
@@ -803,10 +808,12 @@
       "somethingElse": "Une autre question ? Écrivez à <link>{email}</link>",
       "items": {
         "cancel": {
-          "question": "Que se passe-t-il si je résilie ?"
+          "question": "Que se passe-t-il si je résilie ?",
+          "answer": "Rien ne cesse de rediriger. Votre offre reste active jusqu’à la fin de la période payée, puis votre compte passe à Gratuit, et chaque QR code dynamique continue de rediriger : c’est notre Garantie Never-Hostage. Avec Gratuit, vous ne pouvez pas créer plus que ce que les limites de Gratuit autorisent, et les statistiques affichent {historyYears, plural, one {la dernière année} other {les # dernières années}}. Les scans plus anciens sont conservés : ils réapparaissent si vous repassez à une offre payante. Si vous avez plus de codes actifs que Gratuit n’en inclut à la fin de votre offre, à partir du {freezeFromDate}, seul ce nombre de codes reste modifiable et mesuré (ceux que vous choisissez, sinon les plus scannés) ; les autres continuent de rediriger mais sont gelés jusqu’à ce que vous passiez à une offre supérieure, archiviez des codes ou choisissiez lesquels garder."
         },
         "refund": {
-          "question": "Puis-je être remboursé ?"
+          "question": "Puis-je être remboursé ?",
+          "answer": "Oui. Votre premier paiement pour Pro ou Business, mensuel ou annuel, est couvert par une garantie de remboursement de {days, number} jours : écrivez à support@qrdx.dev depuis l’adresse e-mail de votre compte dans les {days, number} jours suivant le paiement et nous vous remboursons intégralement, sans poser de questions. Cette garantie s’applique une seule fois par client. Ensuite, vos codes continuent de rediriger avec l’offre Gratuit, selon les mêmes règles qu’une résiliation."
         },
         "paymentFails": {
           "question": "Que se passe-t-il si un paiement échoue ?",
@@ -910,6 +917,43 @@
     "newTag": "Nouveau",
     "nameIsNew": "{name}, nouveau"
   },
+  "sections": {
+    "plans": "Offres",
+    "guarantee": "Garantie",
+    "comparePlans": "Comparer les offres",
+    "faq": "FAQ",
+    "generator": "Générateur",
+    "designs": "Designs",
+    "howTo": "Comment faire",
+    "format": "Format",
+    "details": "Détails",
+    "related": "Voir aussi",
+    "moreTools": "Plus d’outils",
+    "tools": "Outils",
+    "directory": "Répertoire",
+    "more": "Plus",
+    "build": "Créer",
+    "about": "À propos",
+    "setup": "Installation",
+    "capabilities": "Fonctionnalités",
+    "generators": "Générateurs",
+    "libraries": "Bibliothèques",
+    "caseStudies": "Études de cas",
+    "latest": "Récents",
+    "ideas": "Idées",
+    "types": "Types",
+    "sizing": "Dimensions",
+    "tips": "Conseils",
+    "guides": "Guides",
+    "hostedPages": "Pages hébergées",
+    "promises": "Engagements",
+    "scenarios": "Scénarios",
+    "moneyBack": "Remboursement",
+    "exception": "Exception",
+    "howItWorks": "Fonctionnement",
+    "examples": "Exemples",
+    "tool": "Outil"
+  },
   "pageCodes": {
     "sampleNote": "Exemples dans les thèmes intégrés. Chacun se scanne, et aucun ne mène à un vrai compte.",
     "startNote": "Choisissez-en un pour partir de celui-ci dans le Playground.",
@@ -975,6 +1019,7 @@
       "unlimited": "Illimité",
       "badgeShown": "Affiché",
       "badgeRemoved": "Retiré",
+      "plansNote": "Chaque page utilise l’un des QR codes dynamiques du forfait. Les limites vous empêchent de créer de nouvelles pages. <pricing>Voir les tarifs</pricing> ou <docs>consulter la documentation</docs>.",
       "staticLink": "Ouvrir le générateur de QR code {name}"
     }
   },
@@ -1005,6 +1050,7 @@
       "metaDescription": "Des idées de QR codes pour {count, number} secteurs, de la restauration et du commerce de détail à la santé et au BTP : quel type de code utiliser, tailles d'impression et textes d'appel à l'action.",
       "title": "QR codes par secteur",
       "intro1": "Un restaurant a besoin d'un menu modifiable à 6 h du soir, un chantier a besoin de documents de sécurité derrière un panneau résistant aux intempéries, et un musée a besoin d'audioguides en quatre langues. Le bon QR code dépend de l'usage. Chaque guide ci-dessous traite donc un secteur : vers quoi renvoient les entreprises concernées, quel type de code QRdx convient, quelle taille d'impression choisir et quoi écrire à côté du code.",
+      "intro2": "Les codes statiques des générateurs sont gratuits et ne nécessitent aucun compte. Les codes dynamiques et les pages hébergées peuvent être modifiés après l’impression, avec le décompte des scans, et ils continuent de rediriger sur tous les forfaits.",
       "placementsTitle": "Parcourir par support",
       "placementsDescription": "Cartes de visite, emballages, panneaux d'affichage, tickets de caisse et {count, number} autres supports, avec les tailles pour chacun.",
       "generatorsTitle": "Générateurs gratuits par type",
@@ -1016,7 +1062,8 @@
         "benefitAnswer": "Toute entreprise qui imprime un support qu'un client tient en main ou devant lequel il passe : menus, emballages, panneaux, billets, étiquettes et publipostages. Le gain est le plus élevé lorsque les informations changent après l'impression (menus, prix, horaires, documents), car un QR code dynamique se met à jour sans nouvelle impression.",
         "staticQuestion": "Une entreprise doit-elle utiliser des QR codes statiques ou dynamiques ?",
         "staticAnswer": "Utilisez des QR codes statiques pour un contenu qui ne change jamais, comme un identifiant Wi-Fi, un identifiant de paiement ou une carte de contact : ils sont gratuits et fonctionnent sans service intermédiaire. Utilisez des QR codes dynamiques pour tout ce qui est imprimé en volume ou conservé pendant des mois, afin de corriger un lien erroné, de changer la destination et de mesurer les scans.",
-        "cancelQuestion": "Les codes QRdx cessent-ils de fonctionner si je résilie ?"
+        "cancelQuestion": "Les codes QRdx cessent-ils de fonctionner si je résilie ?",
+        "cancelAnswer": "Non. Les codes statiques n’expirent jamais. Les codes dynamiques continuent de rediriger sur tous les forfaits, y compris après un passage à un forfait inférieur, un paiement échoué ou une résiliation, sans publicité ni page intermédiaire. Les limites du forfait vous empêchent de créer de nouveaux codes ; à partir du {freezeFromDate}, un espace de travail qui passe à Gratuit avec plus de codes que ce que Gratuit inclut conserve ce nombre de codes modifiables et mesurés, et les autres continuent de rediriger mais sont gelés."
       }
     },
     "placements": {
@@ -1054,6 +1101,7 @@
       "pageGeneratorLink": "Voir comment ça marche",
       "guidesTitle": "Guides et outils",
       "typesTitle": "Quel QR code choisir",
+      "typesDescription": "Les codes statiques sont gratuits et ne nécessitent aucun compte, mais ils ne peuvent plus être modifiés après l’impression. Les codes dynamiques et les pages hébergées peuvent être modifiés, comptent les scans et continuent de rediriger sur tous les forfaits, même si vous résiliez.",
       "sizingTitle": "Quelle taille d'impression",
       "sizingCaption": "Taille minimale imprimée du QR code selon la distance de scan",
       "colWhere": "Où les gens scannent",
@@ -2164,6 +2212,7 @@
   },
   "guarantee": {
     "metaTitle": "Garantie Never-Hostage : vos QR codes continuent de fonctionner",
+    "metaDescription": "QRdx ne prend jamais vos QR codes en otage : les QR codes dynamiques continuent de rediriger après un passage à une offre inférieure, un paiement échoué ou une résiliation. Aucune mise en pause, aucune publicité, export complet, et ce qui change pour les codes au-delà de la limite de l’offre Gratuit.",
     "crumb": "Garantie Never-Hostage",
     "title": "La garantie Never-Hostage",
     "intro1": "Un QR code imprimé ne peut pas être réimprimé lorsqu'un abonnement prend fin. Sur QRdx, les codes que vous placez sur des emballages, des menus et des affiches continuent donc de fonctionner, quoi qu'il arrive à votre plan.",
@@ -2174,19 +2223,24 @@
     "scenariosTitle": "Que se passe-t-il quand...",
     "scenarios": {
       "cancel": {
-        "when": "Vous résiliez"
+        "when": "Vous résiliez",
+        "outcome": "Votre offre reste active jusqu’à la fin de la période payée, puis votre compte passe à l’offre Gratuit. Chaque QR code dynamique continue de rediriger. Si vous avez plus de codes actifs que n’en inclut l’offre Gratuit pour votre espace de travail, cela dépend de la date de fin de votre offre payante. Avant le {from, date, long} : tous les codes que vous aviez alors restent modifiables et mesurés à vie, même après la fin d’une offre payante ultérieure ; les codes créés après cette date suivent la limite. À partir du {from, date, long} : autant de codes que l’offre Gratuit en inclut restent modifiables et mesurés, ceux que vous choisissez ou, à défaut, les plus scannés, et les autres sont gelés. Un code gelé continue de rediriger vers sa destination, mais il ne peut pas être modifié et ses scans ne sont pas enregistrés (vous pouvez toujours le mettre en pause, le réactiver, l’archiver, l’exporter et le supprimer), jusqu’à ce que vous passiez à une offre supérieure, archiviez pour revenir sous la limite ou choisissiez les codes à conserver. Un code peut être conservé une fois qu’un autre est abandonné, vous pouvez abandonner au plus autant de codes que l’offre Gratuit en inclut tous les {cooldown, number} jours, et un code abandonné ne peut pas être conservé de nouveau pendant {cooldown, number} jours."
       },
       "failed": {
-        "when": "Un paiement échoue"
+        "when": "Un paiement échoue",
+        "outcome": "Comme pour une résiliation une fois l’abonnement expiré : les fonctionnalités payantes restent actives {grace, number} jours après l’échec du paiement, puis le compte passe à l’offre Gratuit, avec la même règle pour les codes au-delà de la limite Gratuit à partir du {from, date, long}. Les codes ne sont jamais mis en pause le temps de régler la facturation, et un paiement qui aboutit rétablit tout."
       },
       "downgrade": {
-        "when": "Vous passez à un plan inférieur"
+        "when": "Vous passez à un plan inférieur",
+        "outcome": "Les codes existants, les pages de destination{domains, select, yes { et les domaines personnalisés vérifiés} other {}} continuent de fonctionner. Les statistiques affichent l’historique inclus dans votre nouvelle offre. Passer à l’offre Gratuit avec plus de codes actifs que n’en inclut cette offre correspond au cas de la résiliation ci-dessus."
       },
       "limit": {
-        "when": "Vous dépassez une limite"
+        "when": "Vous dépassez une limite",
+        "outcome": "Vous ne pouvez pas en créer davantage tant que vous n’êtes pas repassé sous la limite. Vous pouvez archiver, exporter et télécharger vos codes sur toutes les offres. Que les codes au-delà de la limite restent modifiables et mesurés dépend de la date de fin de votre offre payante, comme dans le cas de la résiliation : avant le {from, date, long}, tous les codes que vous aviez alors le restent, à vie, même après la fin d’une offre payante ultérieure (les codes créés après cette date suivent la limite) ; à partir du {from, date, long}, autant de codes que l’offre Gratuit en inclut pour votre espace de travail le restent et les autres sont gelés jusqu’à ce que vous passiez à une offre supérieure, archiviez pour revenir sous la limite ou choisissiez les codes à conserver. Un aperçu Pro qui se termine compte comme la fin d’une offre payante. Un code peut être conservé une fois qu’un autre est abandonné, vous pouvez abandonner au plus autant de codes que l’offre Gratuit en inclut tous les {cooldown, number} jours, et un code abandonné ne peut pas être conservé de nouveau pendant {cooldown, number} jours."
       },
       "team": {
-        "when": "Le plan d'un propriétaire d'équipe change"
+        "when": "Le plan d'un propriétaire d'équipe change",
+        "outcome": "Les codes d’équipe continuent de rediriger et les membres actuels restent. Les limites de l’équipe suivent la meilleure offre parmi ses propriétaires et ses membres de facturation ; si cette offre prend fin, la même règle pour les codes au-delà de la limite Gratuit s’applique à partir du {from, date, long}."
       },
       "ended": {
         "when": "Un code que vous avez programmé, mis en pause ou plafonné prend fin",
@@ -2198,8 +2252,10 @@
       }
     },
     "moneyBackTitle": "Garantie de remboursement",
+    "moneyBack": "Votre premier paiement pour Pro ou Business, mensuel ou annuel, est couvert par une garantie de remboursement de {days, number} jours. Si l’offre ne vous convient pas, écrivez à <mail>{email}</mail> dans les {days, number} jours suivant le paiement et nous vous remboursons intégralement, sans poser de questions. Cela ne vaut qu’une fois par client, et vos codes continuent ensuite de rediriger avec l’offre Gratuit, selon les mêmes règles qu’une résiliation.",
     "moneyBackLink": "Lire la politique de remboursement",
     "exceptionTitle": "La seule exception : les abus",
+    "exception": "Nous ne désactivons un code que s’il enfreint nos <terms>conditions d’utilisation</terms>, par exemple en pointant vers du phishing ou un malware. Il s’agit d’une décision de sécurité prise après un signalement ou une vérification, jamais d’une décision de facturation. Créer des codes en masse pour contourner les limites des offres constitue aussi un abus de cette garantie, et ces codes peuvent être gelés ou supprimés. Tout le monde peut <report>signaler un code</report>.",
     "questions": "Des questions sur la garantie ? Écrivez à <mail>{email}</mail>. Dernière mise à jour : <time>{date, date, long}</time>."
   },
   "enterprise": {
@@ -3053,6 +3109,7 @@
     "freeLink": "Comparer tous les forfaits",
     "guaranteeEyebrow": "Si vous cessez de payer",
     "guaranteeTitle": "Les codes imprimés continuent de fonctionner",
+    "guaranteeBody": "Avec la Garantie Never-Hostage, chaque QR code dynamique continue de rediriger sur tous les forfaits, y compris après un passage à un forfait inférieur, un paiement refusé ou une résiliation. Les scans ne sont jamais suspendus, et les personnes qui scannent ne voient jamais de publicité ni de page d’inscription à QRdx. Dépasser une limite vous empêche de créer de nouveaux codes ; à partir du {freezeFromDate}, un espace de travail qui passe à Gratuit avec plus de codes que ce que Gratuit inclut conserve ce nombre de codes modifiables et mesurés, tandis que les autres continuent de rediriger mais sont gelés.",
     "guaranteeLink": "Lire la garantie",
     "openSourceBody": "La redirection et les statistiques sont open source : vous pouvez lire ce qui se passe à chaque scan ou les exécuter sur votre propre serveur.",
     "openSourceLink": "Open source et auto-hébergement",
@@ -6829,7 +6886,9 @@
           "failedToConnectIntegration": "Échec de la connexion de l’intégration",
           "nameDisconnectedAndQrdxsAccess": "{name} déconnecté et accès de QRdx révoqué",
           "nameDisconnected": "{name} déconnecté",
-          "failedToDisconnectIntegration": "Échec de la déconnexion de l’intégration"
+          "failedToDisconnectIntegration": "Échec de la déconnexion de l’intégration",
+          "connectNotFinished": "{name} n’a pas terminé la connexion",
+          "connectNotFinishedHint": "Si {name} a affiché sa propre page après votre connexion, réessayez ici. Vous êtes alors déjà connecté à {name}, la demande d’accès devrait donc s’afficher directement."
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Envoyer les réponses des formulaires à {name}",
@@ -7838,7 +7897,8 @@
           "copyOpensSamePage": "Nouveau lien court {link}. Il ouvre la même page de destination.",
           "copyScansFromZero": "Nouveau lien court {link}. Les scans repartent de zéro.",
           "movedToTrash": "Mis à la corbeille",
-          "codeRestored": "Code restauré"
+          "codeRestored": "Code restauré",
+          "frozen": "Gelé : le lien, le design et les réglages ne peuvent pas être modifiés"
         },
         "codeOptions": {
           "on": "(activé)",
@@ -7858,7 +7918,11 @@
           "opens": "Ouvre",
           "editDesignInPlayground": "Modifier le design dans Playground",
           "printReadyFile": "PDF ou EPS prêt à imprimer",
-          "shortLinkCopied": "Lien court copié"
+          "shortLinkCopied": "Lien court copié",
+          "frozenNote": "Gelé : cet espace de travail est sur l’offre Gratuit avec plus de codes actifs que Gratuit n’en comprend, donc ce code continue de rediriger mais ne peut pas être modifié et ses scans ne sont pas enregistrés. La mise en pause, la reprise, l’archivage, l’export et le téléchargement restent possibles.",
+          "frozenUpgrade": "Améliorer",
+          "frozenChoose": "Choisir les codes à garder",
+          "howItWorks": "Comment ça marche"
         },
         "codeQr": {
           "moreFormats": "Plus",
@@ -8422,7 +8486,15 @@
           "pausedScansGoToThe": "En pause : les scans mènent à l’URL de secours ou à une page « en pause » neutre",
           "turnedOffByQrdxModeration": "Désactivé par la modération de QRdx. Contactez le support s’il s’agit d’une erreur.",
           "held": "Contrôle sécurité",
-          "heldTitle": "En attente de vérification de sécurité avant sa mise en ligne. Des questions ? {email}"
+          "heldTitle": "En attente de vérification de sécurité avant sa mise en ligne. Des questions ? {email}",
+          "frozen": "Gelé",
+          "frozenTitle": "Gelé au-delà de la limite Gratuit : il continue de rediriger, mais ne peut pas être modifié et ses scans ne sont pas enregistrés tant que vous n’avez pas amélioré votre offre ou choisi les codes à garder",
+          "expired": "Expiré",
+          "expiredTitle": "Expiré : sa date de fin est passée, les scans mènent donc vers l’URL de secours ou une page neutre tant que vous n’avez pas effacé la date",
+          "scanLimit": "Limite de scans atteinte",
+          "scanLimitTitle": "Limite de scans atteinte : les scans mènent vers l’URL de secours ou une page neutre tant que vous n’avez pas relevé ou supprimé le plafond",
+          "notStarted": "Pas encore démarré",
+          "notStartedTitle": "Pas encore démarré : les scans voient une page « revenez plus tard » jusqu’à sa date de début"
         },
         "tagDialogs": {
           "color": "Couleur",
@@ -8451,7 +8523,44 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# code dynamique actif} other {# codes dynamiques actifs}} · offre {plan}, codes illimités",
+          "archivedNote": "Les codes archivés ne sont pas comptés. Les codes existants continuent de rediriger sur toutes les offres.",
           "newCode": "Nouveau code"
+        },
+        "frozenNotice": {
+          "title": "{frozen, plural, one {# code est gelé} other {# codes sont gelés}}",
+          "body": "Avec l’offre Gratuit, cet espace de travail garde {limit, plural, one {# code dynamique actif modifiable et mesuré} other {# codes dynamiques actifs modifiables et mesurés}}. Les autres continuent de rediriger, mais ne peuvent pas être modifiés et leurs scans ne sont pas enregistrés tant que vous n’avez pas amélioré votre offre ou choisi les codes à garder.",
+          "choose": "Choisir les codes à garder",
+          "upgrade": "Améliorer",
+          "howItWorks": "Comment ça marche",
+          "exempt": "La limite de création compte les {active, number} codes actifs ; seuls les {counted, number} créés depuis le {date} peuvent être gelés, et les {always, number} créés avant sont toujours conservés.",
+          "askUpgrade": "Demandez à un propriétaire de l’espace de travail ou à un membre facturation de changer d’offre.",
+          "askChoose": "Un propriétaire, un administrateur ou un membre de cet espace de travail peut choisir les codes à garder."
+        },
+        "keep": {
+          "allCodes": "Tous les codes",
+          "title": "Choisir les codes à garder",
+          "unlimited": "L’offre de cet espace de travail n’impose aucune limite de codes actifs : aucun code n’est gelé.",
+          "intro": "Avec l’offre Gratuit, cet espace de travail garde {limit, plural, one {# code dynamique actif modifiable et mesuré} other {# codes dynamiques actifs modifiables et mesurés}}, et {counted, number} comptent dans cette limite. Cochez les codes à garder ; un code ne peut être gardé qu’une fois un autre abandonné, et les autres continuent de rediriger mais sont gelés. <link>Comment ça marche</link>",
+          "introReadOnly": "Avec l’offre Gratuit, cet espace de travail garde {limit, plural, one {# code dynamique actif modifiable et mesuré} other {# codes dynamiques actifs modifiables et mesurés}}, et {counted, number} comptent dans cette limite. Un propriétaire, un administrateur ou un membre de cet espace de travail peut choisir lesquels garder ; les autres continuent de rediriger mais sont gelés. <link>Comment ça marche</link>",
+          "nothingFrozen": "Aucun code n’est gelé, il n’y a donc rien à choisir ici. Si cet espace de travail a un jour plus de codes actifs que ce que l’offre Gratuit permet de garder ({limit, number}), les codes ayant le plus de scans restent modifiables et mesurés et vous pouvez en choisir d’autres ici. <link>Comment ça marche</link>",
+          "chosenOfLimit": "{chosen, number} sur {limit, number} conservés",
+          "viewOnly": "Vous disposez d’un accès en lecture seule, ce paramètre ne peut donc pas être modifié.",
+          "scans": "{formatted} {count, plural, one {scan} other {scans}}",
+          "frozen": "Gelé",
+          "saved": "Enregistré.",
+          "saving": "Enregistrement…",
+          "save": "Enregistrer",
+          "upgrade": "Passer à Pro",
+          "pages": "Pages",
+          "pageOf": "Page {page, number} sur {pageCount, number} ({total} codes)",
+          "previous": "Précédent",
+          "next": "Suivant",
+          "keepAgainOn": "Peut être conservé à nouveau le {date}",
+          "dropFirst": "Toutes les places sont prises par des codes situés sur d’autres pages. Décochez un code conservé sur sa page pour le retirer avant d’en conserver un autre.",
+          "dropsLeft": "Vous pouvez retirer {left, plural, =0 {aucun autre code} one {# autre code} other {# autres codes}} de l’ensemble conservé avant le {date}.",
+          "exempt": "La limite de création compte les {active, number} codes actifs ({active, number} sur {limit, number}). Seuls les {counted, number} créés depuis le {date} peuvent être gelés et figurent ici ; les {always, number} créés avant sont toujours conservés.",
+          "howItWorks": "Comment ça marche",
+          "dropsAll": "Vous pouvez retirer jusqu’à {limit, number} codes de l’ensemble conservé dans les {cooldown, number} prochains jours, et un code retiré ne peut pas être conservé à nouveau pendant {cooldown, number} jours."
         }
       },
       "files": {
@@ -8736,13 +8845,16 @@
             "yourPlanIsUnchangedTry": "Votre plan n’a pas changé. Réessayez dans quelques minutes, ou écrivez à support@qrdx.dev si le problème persiste.",
             "plannamePlan": "Plan {planName}",
             "manageBilling": "Gérer la facturation",
+            "limitsOnlyStopNewThings": "Les codes que vous avez déjà continuent de rediriger avec tous les forfaits. <link>Notre garantie</link>",
             "usage": "Utilisation",
             "limitsAndBillingForName": "Limites et facturation de {name}.",
             "planUsage": "Plan et utilisation",
             "countedForName": "Comptabilisé pour {name}.",
+            "exemptCodes": "{always, plural, one {Le # code créé avant le {date} est toujours conservé} other {Les # codes créés avant le {date} sont toujours conservés}} ; seuls les {counted, number} créés depuis peuvent être gelés.",
             "proPreview": {
               "title": "Aperçu Pro",
               "endsOn": "Se termine le {date}.",
+              "whenItEnds": "À la fin, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du forfait Gratuit. À partir du {freezeFromDate}, si vous avez plus de codes actifs que n’en inclut le forfait Gratuit à la fin, seuls ce nombre de codes restent modifiables et mesurés et les autres sont gelés, comme à la fin d’un forfait payant. L’art IA et le chat IA restent au quota du forfait Gratuit pendant l’aperçu.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici."
             }
           }
@@ -9455,7 +9567,8 @@
           "continueWithGoogle": "Continuer avec Google",
           "continueWithGithub": "Continuer avec GitHub",
           "youllReviewThesePermissionsBefore": "Vous passerez en revue ces autorisations avant tout partage.",
-          "continueToSignIn": "Continuer vers la connexion"
+          "continueToSignIn": "Continuer vers la connexion",
+          "otherWaysToSignIn": "Autres moyens de connexion"
         },
         "oauthConsent": {
           "thisLinkCantBeUsed": "Ce lien est inutilisable",
@@ -9900,7 +10013,7 @@
       "askOwner": "{limit, select, dynamicCodes {Archivez-en un ou demandez à un propriétaire de l’espace de travail de passer au plan {plan}.} landingPages {Supprimez-en une ou demandez à un propriétaire de l’espace de travail de passer au plan {plan}.} storage {Supprimez les fichiers dont vous n’avez plus besoin ou demandez à un propriétaire de l’espace de travail de passer au plan {plan}.} savedThemes {Supprimez-en un ou demandez à un propriétaire de l’espace de travail de passer au plan {plan}.} other {Demandez à un propriétaire de l’espace de travail de passer au plan {plan}.}}",
       "makeRoom": "{limit, select, dynamicCodes {Archivez-en un pour faire de la place.} landingPages {Supprimez-en une pour faire de la place.} storage {Supprimez les fichiers dont vous n’avez plus besoin pour faire de la place.} savedThemes {Supprimez-en un pour faire de la place.} other {}}",
       "resets": "Remise à zéro le {date}.",
-      "keeps": "{limit, select, dynamicCodes {Vos codes existants continuent de fonctionner.} landingPages {Vos pages existantes restent en ligne.} formResponses {Les pages restent en ligne. Les formulaires acceptent de nouveau les réponses après la réinitialisation.} storage {Les fichiers que vous avez importés restent disponibles.} other {}}",
+      "keeps": "{limit, select, dynamicCodes {Les codes existants continuent de rediriger.} landingPages {Les pages existantes restent en ligne.} formResponses {Les pages restent en ligne. Les formulaires acceptent de nouveau les réponses après la réinitialisation.} storage {Les fichiers que vous avez importés restent disponibles.} other {}}",
       "upgradeButton": "Passer à {plan}",
       "includesBonus": "{plan} inclut {amount} et les invitations ont ajouté {bonus, number}.",
       "invite": "Ou <link>invitez un ami</link> : quand il crée son premier code dynamique, vous en recevez tous les deux {count, number} de plus."
@@ -9977,6 +10090,7 @@
       "greeting": "Bonjour {name},",
       "ends": "Votre essai gratuit de Pro se termine le {date}. Rien ne vous sera facturé.",
       "after": "Rien de ce que vous avez créé ne cesse de fonctionner : vos QR codes dynamiques continuent de rediriger et vos pages restent en ligne. Votre compte repasse à Gratuit : les nouveaux codes, pages et autres éléments sont de nouveau soumis aux limites du plan Gratuit.",
+      "overLimit": "Si, à la fin, vous avez plus de codes actifs que ce que le plan Gratuit inclut, seul ce nombre de codes reste modifiable et mesuré (ceux que vous choisissez, sinon les plus scannés) ; les autres continuent de rediriger mais sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez les codes à conserver.",
       "keep": "Si vous souhaitez conserver Pro, vous pouvez l’acheter avant ou après la fin de l’essai.",
       "button": "Voir les prix de Pro",
       "reply": "Si quelque chose vous a gêné, répondez à cet e-mail. Une personne lit chaque réponse.",
@@ -10021,7 +10135,8 @@
       "scanLimitMin": "La limite de scans doit être d’au moins 1",
       "scanLimitMax": "La limite de scans est trop élevée",
       "planRequired": "Les mots de passe, les planifications, les limites de scans et les URL de secours font partie de Pro.",
-      "endBeforeStart": "La date de fin doit être postérieure à la date de début"
+      "endBeforeStart": "La date de fin doit être postérieure à la date de début",
+      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
     },
     "marketing": {
       "signIn": "Connectez-vous pour gérer ce code.",
@@ -10039,13 +10154,15 @@
         "pixels": "{plan, select, pro {Les pixels de suivi sont une fonctionnalité Pro.} business {Les pixels de suivi sont une fonctionnalité Business.} other {Les pixels de suivi ne sont pas inclus dans votre offre.}} Vous pouvez toujours désactiver ou supprimer ce qui est déjà configuré.",
         "conversions": "{plan, select, pro {Le suivi des conversions est une fonctionnalité Pro.} business {Le suivi des conversions est une fonctionnalité Business.} other {Le suivi des conversions n’est pas inclus dans votre offre.}} Vous pouvez toujours désactiver ou supprimer ce qui est déjà configuré.",
         "preciseLocation": "{plan, select, pro {La localisation précise des scans est une fonctionnalité Pro.} business {La localisation précise des scans est une fonctionnalité Business.} other {La localisation précise des scans n’est pas incluse dans votre offre.}} Vous pouvez toujours désactiver ou supprimer ce qui est déjà configuré."
-      }
+      },
+      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
     },
     "landingPages": {
       "signIn": "Connectez-vous pour gérer les pages.",
       "failed": "Une erreur s’est produite.",
       "selectAtLeastOne": "Sélectionnez au moins une page",
-      "selectUpTo": "Sélectionnez jusqu’à {max, number} pages à la fois"
+      "selectUpTo": "Sélectionnez jusqu’à {max, number} pages à la fois",
+      "frozen": "Cette page ne peut pas être publiée pour le moment : les seuls codes qui l’ouvrent sont gelés au-delà de la limite du plan Gratuit, donc ce qu’ils ouvrent ne peut pas changer non plus. Elle reste telle que publiée en dernier. Passez l’espace de travail à un plan supérieur, ou conservez l’un de ces codes (Codes → Choisir les codes à garder), puis publiez à nouveau."
     },
     "files": {
       "signIn": "Connectez-vous pour gérer les fichiers.",
@@ -10054,7 +10171,8 @@
     "qrCodes": {
       "signIn": "Connectez-vous pour gérer les QR codes dynamiques.",
       "failed": "Une erreur s’est produite.",
-      "nothingToUpdate": "Rien à mettre à jour"
+      "nothingToUpdate": "Rien à mettre à jour",
+      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
     },
     "customDomains": {
       "signIn": "Connectez-vous pour gérer les domaines personnalisés.",

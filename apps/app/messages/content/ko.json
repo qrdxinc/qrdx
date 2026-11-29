@@ -11333,9 +11333,9 @@
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.question"
   },
-  "1678c79cd195": {
-    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
-    "text": "계속 작동합니다. Never-Hostage 보장에 따라, 이미 만든 코드와 페이지는 플랜 다운그레이드, 결제 실패, 해지 후에도 계속 작동하며 스캔이 중단되는 일은 없습니다. 플랜 한도는 새로 만드는 것만 제한해요.",
+  "6f42181b7235": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.",
+    "text": "계속 작동해요. Never-Hostage 보장에 따라 이미 만든 코드와 페이지는 요금제를 낮추거나 결제에 실패하거나 해지한 뒤에도 계속 리디렉션되며, 스캔이 중단되는 일은 없어요. 요금제 한도는 새로 만드는 것만 막아요. 무료 한도를 넘더라도 무료에 포함된 개수 이상의 코드는 계속 수정할 수 있고 측정돼요.",
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.answer"
   },
@@ -19223,9 +19223,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.question"
   },
-  "6e8359c76c31": {
-    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
-    "text": "계속 작동해요. QRdx 동적 QR 코드는 요금제를 낮추거나 해지한 뒤에도 계속 리디렉션돼요. 다만 요금제에서 허용하는 수보다 더 많이 만들 수는 없어요.",
+  "f321c12bae78": {
+    "source": "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
+    "text": "계속 리디렉션돼요. QRdx 동적 QR 코드는 요금제를 낮추거나 해지한 뒤에도 계속 리디렉션됩니다. 요금제가 허용하는 수를 넘겨 새로 만들 수는 없으며, 무료 한도를 넘은 경우에도 무료에 포함된 개수 이상의 코드는 계속 수정할 수 있고 스캔도 측정됩니다.",
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
@@ -39466,6 +39466,18 @@
     "text": "QRdx는 프롬프트, 참조 이미지, 생성된 이미지를 저장하지 않으며 크레딧 사용량만 집계해요. 아트워크를 만들기 위해 프롬프트, QR 코드 이미지, 참조 이미지는 Vercel AI Gateway를 거쳐 OpenAI의 GPT Image 2로 전송되고, 결과는 곧바로 브라우저로 돌아와요. 보관하고 싶은 이미지는 꼭 다운로드하세요.",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "1678c79cd195": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
+    "text": "계속 작동합니다. Never-Hostage 보장에 따라, 이미 만든 코드와 페이지는 플랜 다운그레이드, 결제 실패, 해지 후에도 계속 작동하며 스캔이 중단되는 일은 없습니다. 플랜 한도는 새로 만드는 것만 제한해요.",
+    "status": "machine",
+    "context": "hostedTypes.pdf.faqs.3.answer"
+  },
+  "6e8359c76c31": {
+    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+    "text": "계속 작동해요. QRdx 동적 QR 코드는 요금제를 낮추거나 해지한 뒤에도 계속 리디렉션돼요. 다만 요금제에서 허용하는 수보다 더 많이 만들 수는 없어요.",
+    "status": "machine",
+    "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
   "9758cc9e8333": {
     "source": "Social media and music",

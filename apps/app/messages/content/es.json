@@ -11333,9 +11333,9 @@
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.question"
   },
-  "1678c79cd195": {
-    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
-    "text": "Sigue funcionando. Con la Garantía Never-Hostage, los códigos y las páginas que ya tienes siguen funcionando tras una bajada de plan, un pago fallido o una cancelación, y los escaneos nunca se pausan. Los límites del plan solo te impiden crear otros nuevos.",
+  "6f42181b7235": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.",
+    "text": "Sigue funcionando. Con la Garantía Never-Hostage, los códigos y las páginas que ya tienes siguen redirigiendo tras una bajada de plan, un pago fallido o una cancelación, y los escaneos nunca se pausan. Los límites del plan te impiden crear códigos nuevos; si superas el límite de Gratis, al menos tantos códigos como incluye Gratis siguen siendo editables y medidos.",
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.answer"
   },
@@ -19223,9 +19223,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.question"
   },
-  "6e8359c76c31": {
-    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
-    "text": "Siguen funcionando. Los códigos dinámicos de QRdx siguen redirigiendo después de un cambio a un plan inferior o de una cancelación; solo que no puedes crear más de los que permite tu plan.",
+  "f321c12bae78": {
+    "source": "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
+    "text": "Siguen redirigiendo. Los códigos dinámicos de QRdx siguen redirigiendo después de una rebaja de plan o una cancelación; no puedes crear más de los que permite tu plan, y si superas el límite de Gratis, al menos tantos códigos como incluye Gratis siguen siendo editables y medibles.",
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
@@ -39466,6 +39466,18 @@
     "text": "QRdx no guarda tu prompt, tu imagen de referencia ni las imágenes generadas; solo cuenta tus créditos. El prompt, la imagen del código QR y cualquier imagen de referencia se envían a través de Vercel AI Gateway a GPT Image 2 de OpenAI para crear la ilustración, y el resultado vuelve directamente a tu navegador, así que descarga las que quieras conservar.",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "1678c79cd195": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
+    "text": "Sigue funcionando. Con la Garantía Never-Hostage, los códigos y las páginas que ya tienes siguen funcionando tras una bajada de plan, un pago fallido o una cancelación, y los escaneos nunca se pausan. Los límites del plan solo te impiden crear otros nuevos.",
+    "status": "machine",
+    "context": "hostedTypes.pdf.faqs.3.answer"
+  },
+  "6e8359c76c31": {
+    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+    "text": "Siguen funcionando. Los códigos dinámicos de QRdx siguen redirigiendo después de un cambio a un plan inferior o de una cancelación; solo que no puedes crear más de los que permite tu plan.",
+    "status": "machine",
+    "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
   "9758cc9e8333": {
     "source": "Social media and music",

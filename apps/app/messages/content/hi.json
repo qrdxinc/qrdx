@@ -11333,9 +11333,9 @@
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.question"
   },
-  "1678c79cd195": {
-    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
-    "text": "वह चलता रहता है। Never-Hostage गारंटी के तहत, डाउनग्रेड, पेमेंट फ़ेल होने या कैंसिल करने के बाद भी आपके मौजूदा कोड और पेज चलते रहते हैं, और स्कैन कभी रोके नहीं जाते। प्लान की सीमाएँ सिर्फ़ नए कोड या पेज बनाने से रोकती हैं।",
+  "6f42181b7235": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.",
+    "text": "यह काम करता रहता है। Never-Hostage गारंटी के तहत, डाउनग्रेड, पेमेंट फ़ेल होने या कैंसलेशन के बाद भी आपके पास पहले से मौजूद कोड और पेज रीडायरेक्ट होते रहते हैं, और स्कैन कभी रोके नहीं जाते। प्लान की सीमाएँ सिर्फ़ नए कोड बनाने से रोकती हैं; फ़्री की सीमा से ऊपर जाने पर भी कम से कम उतने कोड, जितने फ़्री में शामिल हैं, एडिट किए जा सकते हैं और उनके स्कैन गिने जाते हैं।",
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.answer"
   },
@@ -19223,9 +19223,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.question"
   },
-  "6e8359c76c31": {
-    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
-    "text": "वे काम करते रहते हैं। डाउनग्रेड या कैंसिल करने के बाद भी QRdx के डायनेमिक QR कोड रीडायरेक्ट करते रहते हैं। बस आप अपने प्लान की सीमा से ज़्यादा नए कोड नहीं बना सकते।",
+  "f321c12bae78": {
+    "source": "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
+    "text": "वे रीडायरेक्ट करते रहते हैं। डाउनग्रेड या कैंसिलेशन के बाद भी QRdx के डायनेमिक QR कोड रीडायरेक्ट करते रहते हैं। आप अपने प्लान की सीमा से ज़्यादा कोड नहीं बना सकते, और फ़्री की सीमा से ऊपर जाने पर भी कम से कम उतने कोड एडिट और मापे जा सकते हैं, जितने फ़्री में शामिल हैं।",
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
@@ -39466,6 +39466,18 @@
     "text": "QRdx आपका प्रॉम्प्ट, रेफ़रेंस इमेज या बनाई गई इमेज सेव नहीं करता; वह सिर्फ़ आपके क्रेडिट गिनता है। आर्टवर्क बनाने के लिए प्रॉम्प्ट, QR कोड इमेज और कोई भी रेफ़रेंस इमेज Vercel AI Gateway के ज़रिए OpenAI के GPT Image 2 को भेजी जाती हैं, और नतीजा सीधे आपके ब्राउज़र में लौट आता है, इसलिए जो इमेज रखनी हों उन्हें डाउनलोड कर लें।",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "1678c79cd195": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
+    "text": "वह चलता रहता है। Never-Hostage गारंटी के तहत, डाउनग्रेड, पेमेंट फ़ेल होने या कैंसिल करने के बाद भी आपके मौजूदा कोड और पेज चलते रहते हैं, और स्कैन कभी रोके नहीं जाते। प्लान की सीमाएँ सिर्फ़ नए कोड या पेज बनाने से रोकती हैं।",
+    "status": "machine",
+    "context": "hostedTypes.pdf.faqs.3.answer"
+  },
+  "6e8359c76c31": {
+    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+    "text": "वे काम करते रहते हैं। डाउनग्रेड या कैंसिल करने के बाद भी QRdx के डायनेमिक QR कोड रीडायरेक्ट करते रहते हैं। बस आप अपने प्लान की सीमा से ज़्यादा नए कोड नहीं बना सकते।",
+    "status": "machine",
+    "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
   "9758cc9e8333": {
     "source": "Social media and music",
