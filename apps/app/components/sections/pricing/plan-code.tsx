@@ -87,10 +87,9 @@ const PLACES: Record<Place, string> = {
 /**
  * A plan's ornament: the same real link (/m/pro) drawn at the plan's
  * error-correction level (generated/ascii/pricing-*), resolving once when
- * the cell scrolls into view, still under reduced motion. At a backdrop's
- * ink: a fifth of what the set draws, which measures about 18 % on the
- * light page (the engine draws block glyphs heavier there) and 16 % on
- * the dark one, so the price stays the thing you read.
+ * the cell scrolls into view, still under reduced motion. It is
+ * decoration, not what the cell shows (the plan is), so it takes the
+ * opacity every ornament behind text takes on the marketing pages: 40 %.
  */
 export function PlanCode({
   level,
@@ -103,7 +102,7 @@ export function PlanCode({
   return (
     <AsciiFrames
       className={cn(
-        "pointer-events-none opacity-20",
+        "pointer-events-none opacity-40",
         PLACES[place],
         set[place],
       )}

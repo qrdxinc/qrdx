@@ -68,12 +68,12 @@ describe("the plan cells", () => {
     for (const level of ["L", "M", "Q", "H"] as const) {
       for (const place of ["price", "foot"] as const) {
         const code = renderIntl(<PlanCode level={level} place={place} />);
-        // Server-rendered as the still frame, hidden from readers, at a
-        // backdrop's ink.
+        // Server-rendered as the still frame, hidden from readers, at an
+        // ornament's opacity.
         expect(code).toContain('aria-hidden="true"');
         expect(code).toContain("<pre");
         expect(code).toContain(CODE_BOX);
-        expect(code).toContain("opacity-20");
+        expect(code).toContain("opacity-40");
       }
     }
   });
