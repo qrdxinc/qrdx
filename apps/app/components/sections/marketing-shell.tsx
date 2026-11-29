@@ -11,11 +11,15 @@ import { organizationSchema } from "@/lib/seo-schema";
 
 /**
  * The frame every marketing page sits in: the header, the page, the closing
- * band and the footer, between two ruled edges. It starts the count the
- * sections' opening strips number themselves with (section-strip.tsx). Both (home) layouts use it:
+ * row and the footer, between two ruled edges, with a rail six spacing units
+ * inside each edge (frame.ts: RAIL) that runs the whole page. A page stacks
+ * its sections with a rule between them; each section opens with the quiet
+ * band and the numbered strip (section-strip.tsx), which put an alignment
+ * mark and finder eyes where those rules cross the rails. It starts the
+ * count the strips number themselves with. Both (home) layouts use it:
  * app/[lang]/(home) for the pages under [lang] (/ai, /mcp and /scan
- * translated, the rest English only, packages/i18n/localized-paths.json), app/(app)/(home)
- * for the other public pages, in English.
+ * translated, the rest English only, packages/i18n/localized-paths.json),
+ * app/(app)/(home) for the other public pages, in English.
  */
 export function MarketingShell({ children }: { children: ReactNode }) {
   return (

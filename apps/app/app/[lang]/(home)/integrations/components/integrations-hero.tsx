@@ -7,14 +7,12 @@ import {
 } from "@repo/integrations/src/catalog";
 import { ArrowDown, ArrowRight } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import type { CSSProperties } from "react";
-import { AsciiField, Backdrop, MeshGradient } from "@/components/fx";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { IntegrationLogo } from "@/components/sections/integrations/integration-logo";
-import { PAGE_TITLE } from "@/components/sections/type-scale";
+import { FRAME_LABEL, PAGE_TITLE } from "@/components/sections/type-scale";
 
-/** Logos for the orbit, best known first; the rest fill in when hidden. */
-const ORBIT_ORDER = [
+/** Logos for the sheet, best known first; the rest fill in when hidden. */
+const SHEET_ORDER = [
   "slack",
   "zapier",
   "google-drive",
@@ -28,9 +26,11 @@ const ORBIT_ORDER = [
   "stripe",
   "mailchimp",
   "dropbox",
+  "google-sheets",
 ];
-const OUTER_COUNT = 8;
-const ORBIT_COUNT = 13;
+/** Five columns by three rows (grid-cols-5); QRdx takes the middle cell. */
+const SHEET_CELLS = 15;
+const SHEET_MIDDLE = 7;
 
 /** Names for the headline, in order of preference. */
 const HEADLINE_ORDER = ["slack", "zapier", "google-drive", "hubspot", "make"];
@@ -46,83 +46,43 @@ function byPreference(
   return [...entries].sort((a, b) => rank(a) - rank(b));
 }
 
-function Ring({
-  entries,
-  radius,
-  reverse,
-  className,
-}: {
-  entries: IntegrationCatalogEntry[];
-  /** Fraction of the orbit's width. */
-  radius: number;
-  reverse?: boolean;
-  className?: string;
-}) {
-  const spin = reverse
-    ? "animate-[spin_120s_linear_infinite_reverse]"
-    : "animate-[spin_90s_linear_infinite]";
-  const counter = reverse
-    ? "animate-[spin_120s_linear_infinite]"
-    : "animate-[spin_90s_linear_infinite_reverse]";
+/**
+ * QRdx in the middle of a ruled sheet of the tools it connects to: the
+ * logos as the catalog has them, still, with hairlines between the cells.
+ * A deployment that lists too few for the sheet shows none.
+ */
+function LogoSheet({ entries }: { entries: IntegrationCatalogEntry[] }) {
+  const shown = byPreference(entries, SHEET_ORDER).slice(0, SHEET_CELLS - 1);
+  if (shown.length < SHEET_CELLS - 1) return null;
+  const cells: (IntegrationCatalogEntry | null)[] = [...shown];
+  cells.splice(SHEET_MIDDLE, 0, null);
 
   return (
-    <div
-      className={cn(
-        "absolute inset-0 motion-reduce:animate-none group-hover/orbit:[animation-play-state:paused]",
-        spin,
-        className,
-      )}
-    >
-      {entries.map((entry, index) => {
-        const angle = (360 / entries.length) * index;
-        return (
-          <div
-            key={entry.slug}
-            className="absolute top-1/2 left-1/2"
-            style={
-              {
-                transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(calc(var(--orbit) * ${radius})) rotate(${-angle}deg)`,
-              } as CSSProperties
-            }
-          >
-            <div
-              className={cn(
-                "motion-reduce:animate-none group-hover/orbit:[animation-play-state:paused]",
-                counter,
-              )}
-            >
-              <IntegrationLogo
-                logo={entry.logo}
-                className="shadow-sm ring-1 ring-black/5 dark:shadow-black/40"
-              />
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-/** QRdx in the middle, a few of the tools it connects to orbiting around it. */
-function Orbit({ entries }: { entries: IntegrationCatalogEntry[] }) {
-  const shown = byPreference(entries, ORBIT_ORDER).slice(0, ORBIT_COUNT);
-  const outer = shown.slice(0, OUTER_COUNT);
-  const inner = shown.slice(OUTER_COUNT);
-
-  return (
-    <div
+    <ul
       aria-hidden
-      className="group/orbit relative mx-auto aspect-square w-[var(--orbit)] [--orbit:min(18.5rem,calc(100vw-5rem))] sm:[--orbit:22rem]"
+      className="grid w-full max-w-[27rem] grid-cols-5 gap-px border bg-border lg:w-[27rem]"
     >
-      <div className="absolute inset-[7%] rounded-full border border-dashed border-foreground/10" />
-      <div className="absolute inset-[25%] rounded-full border border-dashed border-foreground/10" />
-      <div className="absolute inset-[38%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--foreground)_6%,transparent),transparent)]" />
-      <Ring entries={outer} radius={0.43} />
-      {inner.length > 0 && <Ring entries={inner} radius={0.25} reverse />}
-      <div className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border bg-card shadow-sm">
-        <QrdxLogo className="size-7 fill-foreground" />
-      </div>
-    </div>
+      {cells.map((entry) =>
+        entry ? (
+          <li
+            key={entry.slug}
+            className="grid aspect-square place-items-center bg-background"
+          >
+            <IntegrationLogo
+              logo={entry.logo}
+              className="max-sm:size-9 max-sm:p-2"
+            />
+          </li>
+        ) : (
+          <li
+            key="qrdx"
+            className="grid aspect-square place-items-center bg-background"
+          >
+            <QrdxLogo className="size-6 fill-foreground sm:size-7" />
+          </li>
+        ),
+      )}
+    </ul>
   );
 }
 
@@ -147,18 +107,10 @@ export function IntegrationsHero({
   ] as const;
 
   return (
-    <section className="relative isolate w-full overflow-hidden">
-      <Backdrop className="-z-10">
-        <MeshGradient />
-        <AsciiField
-          variant="rain"
-          seed={7}
-          className="[mask-image:radial-gradient(ellipse_70%_110%_at_76%_50%,black_25%,rgba(0,0,0,0.35)_70%,transparent_100%)]"
-        />
-      </Backdrop>
-      <div className="grid grid-cols-1 items-center gap-12 px-10 pt-14 pb-14 md:pt-20 md:pb-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+    <section className="w-full">
+      <div className="grid grid-cols-1 items-center gap-12 px-10 pt-14 pb-14 md:pt-22 md:pb-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
         <div className="flex max-w-2xl flex-col gap-6">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <p className={cn(FRAME_LABEL, "text-muted-foreground")}>
             {t("eyebrow")}
           </p>
           <h1 className={cn(PAGE_TITLE, "text-secondary-foreground")}>
@@ -197,7 +149,7 @@ export function IntegrationsHero({
             ))}
           </ul>
         </div>
-        <Orbit entries={entries} />
+        <LogoSheet entries={entries} />
       </div>
     </section>
   );

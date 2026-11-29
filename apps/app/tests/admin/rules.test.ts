@@ -9,6 +9,7 @@ import {
   isStuckImport,
   parseAdminSearch,
   polarCustomerUrl,
+  proPreviewLabel,
   requeueImportJob,
   requiredReason,
   resentInvitationExpiry,
@@ -229,5 +230,30 @@ describe("billing and invitations", () => {
     expect(resentInvitationExpiry(expired, now).getTime()).toBe(
       now.getTime() + INVITATION_TTL_MS,
     );
+  });
+});
+
+describe("proPreviewLabel", () => {
+  const startedAt = new Date("2026-11-29T03:58:00Z");
+  const endsAt = new Date("2026-12-13T03:58:00Z");
+
+  it("says until when a running preview makes the plan Pro", () => {
+    expect(proPreviewLabel({ status: "active", startedAt, endsAt })).toBe(
+      "Running until 2026-12-13",
+    );
+  });
+
+  it("dates a preview that ended", () => {
+    expect(proPreviewLabel({ status: "ended", startedAt, endsAt })).toBe(
+      "Ended 2026-12-13",
+    );
+  });
+
+  it("tells apart someone who can still start one from who can't", () => {
+    expect(proPreviewLabel({ status: "eligible" })).toBe("Not started");
+    expect(proPreviewLabel({ status: "subscribed" })).toBe(
+      "Not offered (has had a subscription)",
+    );
+    expect(proPreviewLabel({ status: "unavailable" })).toBe("Not offered here");
   });
 });

@@ -9,7 +9,9 @@ import type {
   ImagePaint,
   ImageSettings,
   LinearGradient,
+  ModuleFinish,
   Modules,
+  PalettePaint,
   QRSVGOptions,
   RadialGradient,
   TemplateConfig,
@@ -49,6 +51,16 @@ import { cloneElement, type QRNode } from "./jsx/runtime";
 import { LOGO_PLATE_INSET, LOGO_ROUNDED_RADIUS, renderLogo } from "./logo";
 import { capImageSettings } from "./logo-budget";
 import { clampBgRadius, eyeShapeOf, resolveHalo, resolveShadow } from "./looks";
+import {
+  type FinishFills,
+  finishPaints,
+  renderFinishedBody,
+} from "./module-finish";
+import {
+  paletteColorsOf,
+  paletteIndexMap,
+  paletteModuleScale,
+} from "./palette";
 import { partMarker, type QRPart, type QRPartEye } from "./part-markers";
 import { getLayoutMargin, shapeBackground, shapeDecoration } from "./qr-shape";
 import { hashString } from "./shapes";
@@ -154,6 +166,8 @@ function generateDataCircles(
     scale?: number;
     /** Decorative modules (a circle code's ring): no finders or alignment */
     plain?: boolean;
+    /** Draws only the modules this passes (a palette paint, one color at a time) */
+    only?: (x: number, y: number) => boolean;
   }
 ): QRNode[] {
   const { margin, pixelSize, pattern = "circle", plain = false } = options;
@@ -164,8 +178,10 @@ function generateDataCircles(
       pattern,
       scale: options.scale,
       plain,
+      ...(options.only && { only: options.only }),
     });
   }
+  const only = options.only ?? (() => true);
   const scale = clampModuleScale(options.scale, pattern);
   const shapes: QRNode[] = [];
   const qrSize = modules.length;
@@ -174,7 +190,7 @@ function generateDataCircles(
 
   modules.forEach((row, y) => {
     row.forEach((cell, x) => {
-      if (cell && (plain || !isCornerModule(x, y, qrSize))) {
+      if (cell && (plain || !isCornerModule(x, y, qrSize)) && only(x, y)) {
         const cx = (x + 0.5 + margin) * pixelSize;
         const cy = (y + 0.5 + margin) * pixelSize;
         const key = `${x}-${y}`;
@@ -822,9 +838,113 @@ function getFillProps(
       ? normalized.color
       : normalized.type === "image"
         ? (normalized.underlay ?? fallback)
-        : fallback;
+        : normalized.type === "palette"
+          ? (normalized.colors[0] ?? fallback)
+          : fallback;
   const { color: fill, opacity } = splitAlpha(color);
   return opacity === undefined ? { fill } : { fill, fillOpacity: opacity };
+}
+
+/**
+ * The body painted with a palette and a module finish: each color's modules
+ * drawn with `renderFinishedBody` in that color's own shades (finishPaints
+ * on the color against the background), inside a group filled with the
+ * color. A color the finish can't shade (none readable against the
+ * background) is drawn flat. The geometry is the one `renderFinishedBody`
+ * draws for the whole body, filtered per color, so the dark footprint is
+ * unchanged.
+ */
+function generatePaletteFinishedBody(
+  modules: Modules,
+  paint: PalettePaint,
+  finish: ModuleFinish,
+  bgColor: ColorConfig | undefined,
+  options: {
+    margin: number;
+    pixelSize: number;
+    pattern: BodyPattern;
+    scale?: number;
+    plain?: boolean;
+  }
+): QRNode[] {
+  const size = modules.length;
+  const map = paletteIndexMap(modules, paint, { plain: options.plain });
+  return paletteColorsOf(paint).flatMap((color, index) => {
+    if (!map.includes(index)) {
+      return [];
+    }
+    const only = (x: number, y: number) => map[y * size + x] === index;
+    const paints = finishPaints(finish, color, bgColor);
+    const fills: FinishFills | null = paints
+      ? {
+          light: getFillProps(paints.light, null, DEFAULT_FGCOLOR),
+          dark: getFillProps(paints.dark, null, DEFAULT_FGCOLOR),
+          side: getFillProps(paints.side, null, DEFAULT_FGCOLOR),
+          shadow: getFillProps(paints.shadow, null, DEFAULT_FGCOLOR),
+        }
+      : null;
+    const shapes = fills
+      ? renderFinishedBody(modules, { ...options, finish, fills, only }).layers
+      : generateDataCircles(modules, { ...options, only });
+    if (shapes.length === 0) {
+      return [];
+    }
+    const { color: fill, opacity } = splitAlpha(color);
+    return [
+      <g
+        data-qrdx-palette={index}
+        fill={fill}
+        fillOpacity={opacity}
+        key={`palette-${finish}-${index}`}
+      >
+        {shapes}
+      </g>,
+    ];
+  });
+}
+
+/**
+ * The body painted with a palette: the same shapes as `generateDataCircles`
+ * draws (so the halo, the shadow and every export see one outline), drawn
+ * once per color inside a group filled with it. `plain` grids (a shaped
+ * code's decoration) get their own run of the same palette.
+ */
+function generatePaletteBody(
+  modules: Modules,
+  paint: PalettePaint,
+  options: {
+    margin: number;
+    pixelSize: number;
+    pattern?: BodyPattern;
+    scale?: number;
+    plain?: boolean;
+  }
+): QRNode[] {
+  const size = modules.length;
+  const map = paletteIndexMap(modules, paint, { plain: options.plain });
+  return paletteColorsOf(paint).flatMap((color, index) => {
+    if (!map.includes(index)) {
+      return [];
+    }
+    const shapes = generateDataCircles(modules, {
+      ...options,
+      only: (x, y) => map[y * size + x] === index,
+    });
+    if (shapes.length === 0) {
+      return [];
+    }
+    const { color: fill, opacity } = splitAlpha(color);
+    return [
+      <g
+        data-qrdx-palette={index}
+        fill={fill}
+        fillOpacity={opacity}
+        key={`palette-${index}`}
+      >
+        {shapes}
+      </g>,
+    ];
+  });
 }
 
 // Re-export getSolidColor from color utils
@@ -983,6 +1103,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     backdrop,
     halo,
     shadow,
+    finish,
     frameLabelMarkers,
     partMarkers,
     ...otherProps
@@ -1179,6 +1300,13 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     fgColor: getSolidColor(fgColor, DEFAULT_FGCOLOR),
     bgColor: getSolidColor(bgColor, DEFAULT_BGCOLOR),
   };
+  // A palette body keeps its dots no smaller than the pattern reads at
+  // with several colors (palette.ts); the halo, shadow and decoration copy
+  // the same outline
+  const bodyScale =
+    normalizeColorConfig(fgColor, DEFAULT_FGCOLOR).type === "palette"
+      ? paletteModuleScale(moduleScale, bodyPattern)
+      : moduleScale;
   const artLayer = isQRArtActive(art)
     ? renderQRArt({
         art,
@@ -1192,7 +1320,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
             margin: layoutMargin,
             pixelSize,
             pattern: bodyPattern,
-            scale: moduleScale,
+            scale: bodyScale,
           }),
       })
     : null;
@@ -1203,24 +1331,32 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
       ? getQRArtEyeColors({ art, version: qrCode.version, ...artColors })
       : null;
 
+  // A module finish (module-finish.tsx) draws the body in layers of shades
+  // of the dots' colour; without one (or on a picture fill, or in an art
+  // mode, which draws its own body) the body is drawn flat, as always.
+  const paints = artLayer ? null : finishPaints(finish, fgColor, bgColor);
+  const finished = paints && finish && finish !== "flat" ? finish : null;
+
   // Generate data circles with selected pattern
-  const dataCircles = artLayer
-    ? null
-    : generateDataCircles(cells, {
-        margin: layoutMargin,
-        pixelSize,
-        pattern: bodyPattern,
-        scale: moduleScale,
-      });
-  const decorationShapes = decoration
-    ? generateDataCircles(decoration, {
-        margin: 0,
-        pixelSize,
-        pattern: bodyPattern,
-        scale: moduleScale,
-        plain: true,
-      })
-    : null;
+  const dataCircles =
+    artLayer || finished
+      ? null
+      : generateDataCircles(cells, {
+          margin: layoutMargin,
+          pixelSize,
+          pattern: bodyPattern,
+          scale: bodyScale,
+        });
+  const decorationShapes =
+    decoration && !finished
+      ? generateDataCircles(decoration, {
+          margin: 0,
+          pixelSize,
+          pattern: bodyPattern,
+          scale: bodyScale,
+          plain: true,
+        })
+      : null;
 
   // Normalize bgColor and fgColor first to ensure proper structure
   const normalizedBgColor = normalizeColorConfig(bgColor, DEFAULT_BGCOLOR);
@@ -1248,20 +1384,121 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     DEFAULT_FGCOLOR
   );
 
+  // The finish's shades: a gradient's shades are gradients of their own,
+  // laid over the code like the dots' (defined once each, below)
+  const finishDef = (paint: ColorConfig, prefix: string) => {
+    const normalized = normalizeColorConfig(paint, DEFAULT_FGCOLOR);
+    return hasPaintDef(normalized)
+      ? generateGradientDef(normalized, size, prefix)
+      : null;
+  };
+  // Blocks draw their side faces only; every other finish draws the
+  // highlight and the darker shade
+  const sided = finished === "blocks";
+  const finishLightDef =
+    paints && !sided ? finishDef(paints.light, "fg-light") : null;
+  const finishDarkDef =
+    paints && !sided ? finishDef(paints.dark, "fg-dark") : null;
+  const finishSideDef =
+    paints && sided ? finishDef(paints.side, "fg-side") : null;
+  const finishFills: FinishFills | null = paints
+    ? {
+        light: getFillProps(
+          paints.light,
+          finishLightDef?.id ?? null,
+          DEFAULT_FGCOLOR
+        ),
+        dark: getFillProps(
+          paints.dark,
+          finishDarkDef?.id ?? null,
+          DEFAULT_FGCOLOR
+        ),
+        side: getFillProps(
+          paints.side,
+          finishSideDef?.id ?? null,
+          DEFAULT_FGCOLOR
+        ),
+        shadow: getFillProps(paints.shadow, null, DEFAULT_FGCOLOR),
+      }
+    : null;
+  const finishedBody =
+    finished && finishFills
+      ? renderFinishedBody(cells, {
+          margin: layoutMargin,
+          pixelSize,
+          pattern: bodyPattern,
+          scale: bodyScale,
+          finish: finished,
+          fills: finishFills,
+        })
+      : null;
+  const finishedDecoration =
+    finished && finishFills && decoration
+      ? renderFinishedBody(decoration, {
+          margin: 0,
+          pixelSize,
+          pattern: bodyPattern,
+          scale: bodyScale,
+          plain: true,
+          finish: finished,
+          fills: finishFills,
+        })
+      : null;
+  const bodyShapes = finishedBody?.layers ?? dataCircles;
+  const decorationBody = finishedDecoration?.layers ?? decorationShapes;
+
+  // A palette paint draws the body once per color (palette.ts), each color
+  // with its own finish shades when a finish is on; art modes draw their
+  // own body in the palette's first color
+  const palette =
+    normalizedFgColor.type === "palette" ? normalizedFgColor : null;
+  const paletteOptions = {
+    margin: layoutMargin,
+    pixelSize,
+    pattern: bodyPattern,
+    scale: bodyScale,
+  };
+  const paletteCircles =
+    palette && !artLayer
+      ? finished
+        ? generatePaletteFinishedBody(
+            cells,
+            palette,
+            finished,
+            bgColor,
+            paletteOptions
+          )
+        : generatePaletteBody(cells, palette, paletteOptions)
+      : null;
+  const paletteDecoration =
+    palette && decoration
+      ? finished
+        ? generatePaletteFinishedBody(decoration, palette, finished, bgColor, {
+            ...paletteOptions,
+            margin: 0,
+            plain: true,
+          })
+        : generatePaletteBody(decoration, palette, {
+            ...paletteOptions,
+            margin: 0,
+            plain: true,
+          })
+      : null;
+
   // Data modules, plus a shaped code's decoration around them
   const dataLayer = markedArtLayer ? (
     <>
       {markedArtLayer}
-      {decorationShapes && (
+      {decorationBody && (
         <g {...fgFillValue} {...part("body")}>
-          {decorationShapes}
+          {paletteDecoration ?? decorationBody}
         </g>
       )}
     </>
   ) : (
     <g {...fgFillValue} {...part("body")}>
-      {dataCircles}
-      {decorationShapes}
+      {paletteCircles ?? bodyShapes}
+      {paletteDecoration ?? decorationBody}
     </g>
   );
 
@@ -1447,11 +1684,18 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
   // a shaped code's decoration) get them there. Neither carries a part
   // marker: a click lands on the shape above it.
   const resolvedHalo = resolveHalo(halo, { bgColor });
-  const resolvedShadow = resolveShadow(shadow);
+  const resolvedShadow = resolveShadow(shadow, {
+    bgColor,
+    fgColor,
+    eyeColor,
+    dotColor,
+    eyeColors,
+    finish,
+  });
   const darkShapes = (eyeFillRule: "evenodd" | "nonzero") => (
     <>
-      {artLayer ? null : dataCircles}
-      {decorationShapes}
+      {artLayer ? null : (finishedBody?.silhouette ?? dataCircles)}
+      {finishedDecoration?.silhouette ?? decorationShapes}
       <path d={topLeftEye} fillRule={eyeFillRule} />
       {topLeftDot}
       <path d={topRightEye} fillRule={eyeFillRule} />
@@ -1509,6 +1753,9 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
           topLeftDotGradient,
           topRightDotGradient,
           bottomLeftDotGradient,
+          finishLightDef,
+          finishDarkDef,
+          finishSideDef,
         ])}
       </defs>
 
@@ -1610,6 +1857,9 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
             topLeftDotGradient,
             topRightDotGradient,
             bottomLeftDotGradient,
+            finishLightDef,
+            finishDarkDef,
+            finishSideDef,
           ])}
         </defs>
 

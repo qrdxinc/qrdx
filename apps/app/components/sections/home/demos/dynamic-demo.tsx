@@ -1,24 +1,22 @@
 "use client";
 
 import { Button } from "@repo/design-system/components/ui/button";
+import { cn } from "@repo/design-system/lib/utils";
 import { Edit2 } from "iconsax-reactjs";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { QRCodeSVG } from "qrdx";
-import { useEffect, useRef, useState } from "react";
-import { DURATION, EASE } from "@/components/mockups/motion";
+import { useRef, useState } from "react";
+import { DURATION, EASE, EASE_CLASS } from "@/components/mockups/motion";
 import { PhoneFrame } from "@/components/mockups/phone-frame";
 import { HOME_CODES } from "./codes";
+import { signalFeature } from "./demo-signals";
 import { ControlBar, ExampleTag, QrTile, Readout } from "./demo-ui";
+import { useDemoLoop } from "./use-demo-loop";
 
 // Illustrative destinations for one printed code.
 const DESTINATIONS = [
   {
-    url: "yourcafe.com/menu",
+    path: "menu",
     title: "Summer menu",
     rows: [
       ["Iced latte", "4.50"],
@@ -27,7 +25,7 @@ const DESTINATIONS = [
     ],
   },
   {
-    url: "yourcafe.com/fall",
+    path: "fall",
     title: "Fall menu",
     rows: [
       ["Chai latte", "4.80"],
@@ -36,7 +34,7 @@ const DESTINATIONS = [
     ],
   },
   {
-    url: "yourcafe.com/jazz",
+    path: "jazz",
     title: "Tonight",
     rows: [
       ["Live jazz", "8 pm"],
@@ -46,33 +44,74 @@ const DESTINATIONS = [
   },
 ] as const;
 
-const CYCLE_MS = 4200;
 const SITE = "yourcafe.com";
+/** Each destination shows this long before the next edit (spec 7.6). */
+const HOLD_MS = 2500;
+const TAP_MS = 150;
+const TYPE_MS = 40;
 
-/** A printed dynamic code keeps working while its destination is edited. */
+type Phase = "hold" | "tap" | "typing";
+
+/**
+ * A printed dynamic code keeps working while its destination is edited.
+ * The loop: a pointer taps Change, the path is retyped, the phone's page
+ * swaps; the printed code never redraws. Pressing Change yourself takes
+ * over.
+ */
 export function DynamicDemo() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.4 });
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [auto, setAuto] = useState(true);
+  const [phase, setPhase] = useState<Phase>("hold");
+  const [typed, setTyped] = useState<number | null>(null);
+  const [edits, setEdits] = useState(0);
   const destination = DESTINATIONS[index] ?? DESTINATIONS[0];
+  const next =
+    DESTINATIONS[(index + 1) % DESTINATIONS.length] ?? DESTINATIONS[0];
 
-  useEffect(() => {
-    if (!auto || reduce || !inView) return;
-    const timer = setInterval(
-      () => setIndex((current) => (current + 1) % DESTINATIONS.length),
-      CYCLE_MS,
-    );
-    return () => clearInterval(timer);
-  }, [auto, reduce, inView]);
+  const loop = useDemoLoop(ref, () => {
+    if (phase === "hold") {
+      setPhase("tap");
+      return TAP_MS;
+    }
+    if (phase === "tap") {
+      setPhase("typing");
+      setTyped(0);
+      return TYPE_MS;
+    }
+    // Typing: one character of the next path at a time, then the swap.
+    const n = (typed ?? 0) + 1;
+    if (n < next.path.length) {
+      setTyped(n);
+      return TYPE_MS;
+    }
+    setTyped(null);
+    setPhase("hold");
+    setIndex((current) => (current + 1) % DESTINATIONS.length);
+    setEdits((count) => count + 1);
+    signalFeature("dynamic");
+    return HOLD_MS;
+  });
+
+  const change = () => {
+    loop.stop();
+    setPhase("hold");
+    setTyped(null);
+    setIndex((current) => (current + 1) % DESTINATIONS.length);
+    setEdits((count) => count + 1);
+    signalFeature("dynamic");
+  };
+
+  const shownPath =
+    typed === null ? destination.path : next.path.slice(0, typed);
+  const url = `${SITE}/${shownPath}`;
 
   return (
     <div ref={ref} className="flex h-full flex-col">
-      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-3 px-5 pt-6 sm:gap-6">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-3 px-5 pt-12 sm:gap-6 sm:pt-6">
         <ExampleTag />
         <div className="flex shrink-0 flex-col items-center gap-2">
-          <div className="flex w-24 flex-col items-center gap-1.5 rounded-2xl bg-white p-2 pb-1.5 sm:w-32 sm:p-2.5 sm:pb-2 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_24px_-14px_rgba(0,0,0,0.28)] ring-1 ring-black/5">
+          <div className="flex w-24 flex-col items-center gap-1.5 rounded-2xl bg-white p-2 pb-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_24px_-14px_rgba(0,0,0,0.28)] ring-1 ring-black/5 sm:w-32 sm:p-2.5 sm:pb-2">
             <QrTile
               label="Printed dynamic QR code"
               className="w-full p-0 shadow-none ring-0"
@@ -83,7 +122,10 @@ export function DynamicDemo() {
               Scan for menu
             </span>
           </div>
-          <Readout>printed once</Readout>
+          <Readout>
+            printed once · {edits + 1}{" "}
+            {edits === 0 ? "destination" : "destinations"}
+          </Readout>
         </div>
 
         <span
@@ -133,28 +175,45 @@ export function DynamicDemo() {
       </div>
       <ControlBar className="gap-2.5 sm:gap-3">
         <Readout className="shrink-0">opens</Readout>
-        {/* Announced only when the visitor changes it, not on the auto cycle. */}
+        {/* Announced only when the visitor changes it, not on the loop. */}
         <span
-          aria-live={auto ? "off" : "polite"}
+          aria-live="off"
           className="min-w-0 flex-1 truncate font-mono text-[11px] text-foreground sm:text-xs"
         >
-          {destination.url}
+          {url}
+          {typed !== null && (
+            <span
+              aria-hidden="true"
+              className="ml-px inline-block h-[1em] w-px translate-y-0.5 bg-foreground"
+            />
+          )}
         </span>
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          aria-label="Change the link"
-          // On phones the pencil alone keeps the whole link in view.
-          className="size-8 shrink-0 px-0 sm:w-auto sm:px-3"
-          onClick={() => {
-            setAuto(false);
-            setIndex((current) => (current + 1) % DESTINATIONS.length);
-          }}
-        >
-          <Edit2 aria-hidden="true" className="size-3.5" />
-          <span className="hidden sm:inline">Change</span>
-        </Button>
+        <span className="relative shrink-0">
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            aria-label="Change the link"
+            // On phones the pencil alone keeps the whole link in view.
+            className={cn(
+              "size-8 shrink-0 px-0 transition-transform duration-150 sm:w-auto sm:px-3",
+              EASE_CLASS,
+              phase === "tap" && "scale-95",
+            )}
+            onClick={change}
+          >
+            <Edit2 aria-hidden="true" className="size-3.5" />
+            <span className="hidden sm:inline">Change</span>
+          </Button>
+          {/* The pointer that taps Change on the loop's behalf. */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute -right-1 -bottom-1 size-3 rounded-full border-[1.5px] border-primary bg-background transition-opacity duration-150",
+              phase === "hold" ? "opacity-0" : "opacity-100",
+            )}
+          />
+        </span>
       </ControlBar>
     </div>
   );

@@ -136,6 +136,9 @@ export const BODY_PATTERN = [
   "random-dots",
   "mosaic",
   "octagon",
+  // Added after 0.0.67 (drawn by src/texture-patterns.ts)
+  "stitch",
+  "pixel",
 ] as const;
 
 // ── Withdrawn before release ───────────────────────────────────────────────
@@ -311,17 +314,38 @@ export const HALO_COLOR_DEFAULT = "#e5e7eb";
 export const HALO_LIGHT_MIN = "#d1d5db";
 
 /**
- * A shadow is a see-through copy of the dark modules and eyes drawn under
- * them, shifted by `dx` and `dy` modules (`shadow`). Shifts and opacity are
- * capped where every body shape still decodes through the camera model
- * (tests/customize-options.test.ts).
+ * A shadow is a copy of the dark modules and eyes drawn under them,
+ * shifted by `dx` and `dy` modules (`shadow`): see-through at a low
+ * opacity, a second ink at full opacity. Shifts are capped where every
+ * body shape still decodes, sharp and through the camera model
+ * (tests/customize-options.test.ts, tests/shadow-ink.test.ts).
  */
 export const SHADOW_OFFSET_MAX = 0.3;
 export const SHADOW_OFFSET_DEFAULT = 0.2;
 export const SHADOW_OPACITY_MIN = 0.1;
-export const SHADOW_OPACITY_MAX = 0.4;
+export const SHADOW_OPACITY_MAX = 1;
 export const SHADOW_OPACITY_DEFAULT = 0.3;
 export const SHADOW_COLOR_DEFAULT = "#000000";
+/**
+ * Up to this opacity a shadow is drawn as picked, in any color (the range
+ * every body shape was measured to decode in). Above it the copy is an
+ * ink, as a two-color print laid slightly out of register: it is drawn as
+ * opaque as the ink's lightness allows (looks.ts resolveShadow), so a
+ * light ink prints solid and a dark one is lowered toward this opacity.
+ */
+export const SHADOW_OPACITY_PLAIN = 0.4;
+/**
+ * The share of the contrast between the dots and the background that an
+ * ink may take on the light modules it covers, to every decoder's grey:
+ * the copy over the background must read closer to the background than
+ * this share of the way to the dots (measured on every body shape, sharp
+ * and through the camera model, jsQR and ZXing: tests/shadow-ink.test.ts).
+ * Light modules on a dark background take less: a light sliver on a dark
+ * cell is read sooner than a grey one on white, so SHADOW_INK_SHARE_DARK
+ * applies wherever the background reads darker than the dots.
+ */
+export const SHADOW_INK_SHARE = 0.4;
+export const SHADOW_INK_SHARE_DARK = 0.2;
 
 /**
  * Where an eye's gradient runs (`eyeGradient`): "corner" sweeps each eye on
@@ -330,3 +354,56 @@ export const SHADOW_COLOR_DEFAULT = "#000000";
  * continue it.
  */
 export const EYE_GRADIENT_SPANS = ["corner", "code"] as const;
+
+// ── Module finishes (module-finish.ts) ─────────────────────────────────────
+
+/**
+ * How each dark module is surfaced (`finish`), on top of any body pattern
+ * and colour: "flat" (the default, drawn as before), "gloss" (a shiny tile
+ * with a light spot and a darker lower edge), "clay" (a soft pillow with a
+ * lighter centre and a drop shadow), "keycap" (a smaller lighter top face
+ * on the module), "studs" (a round raised stud on each module) or "blocks"
+ * (an extruded block with darker side faces down and to the right). Every
+ * finish is drawn in flat vector shapes from shades of the module colour
+ * (src/module-finish.tsx), so every output paints the same, and every one
+ * decodes with jsQR and ZXing through the phone-camera model and in sharp
+ * renders (tests/catalog-finish.test.ts).
+ */
+export const MODULE_FINISHES = [
+  "flat",
+  "gloss",
+  "clay",
+  "keycap",
+  "studs",
+  "blocks",
+] as const;
+
+// ── Palette paint (color.ts, src/palette.ts) ───────────────────────────────
+
+/**
+ * How a palette paint (`{ type: "palette" }`) hands its colors to the dots:
+ * - "groups": every connected run of dark modules gets one color, and
+ *   touching runs get different colors where the palette allows it. Big
+ *   runs are split into pieces of PALETTE_GROUP_MAX modules.
+ * - "modules": each module takes a color, scattered by the seed.
+ * - "rows": the colors run top to bottom as bands, mixed module by module
+ *   where one band meets the next (an ordered dither, never a blend).
+ * - "tones": soft patches of color across the code, meant for shades of
+ *   one hue (the editor builds those with one click).
+ * The first one is the default.
+ */
+export const PALETTE_MODES = ["groups", "modules", "rows", "tones"] as const;
+
+/** Fewest and most colors a palette paint holds. */
+export const PALETTE_COLORS_MIN = 2;
+export const PALETTE_COLORS_MAX = 8;
+
+/** Largest `seed` a palette paint takes (the editor's shuffle picks one). */
+export const PALETTE_SEED_MAX = 999_999;
+
+/**
+ * Most modules one color group holds in "groups" mode: a run of dark
+ * modules longer than this is split into pieces, so one large blob of a
+ * connected body (liquid, classy) doesn't take a single color.
+ */
+export const PALETTE_GROUP_MAX = 9;

@@ -10,6 +10,7 @@ import {
   eyeShapesSchema,
   haloSchema,
   logoOptionsSchema,
+  moduleFinishSchema,
   qrShapeSchema,
   shadowSchema,
 } from "qrdx/types";
@@ -67,6 +68,7 @@ const styleSchema = z
     backdrop: lenient(z.string().max(64)),
     halo: lenient(haloSchema),
     shadow: lenient(shadowSchema),
+    finish: lenient(moduleFinishSchema),
     logoOptions: lenient(logoOptionsSchema),
     autoLevel: lenient(z.boolean()),
   })
@@ -96,6 +98,7 @@ const styleSchema = z
       backdrop,
       halo,
       shadow,
+      finish,
       logoOptions,
       autoLevel,
     } = withTemplateAsFrame(input);
@@ -122,6 +125,7 @@ const styleSchema = z
       backdrop,
       halo,
       shadow,
+      finish,
       logoOptions,
       autoLevel,
     } as ThemeStyles);

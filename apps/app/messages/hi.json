@@ -5108,6 +5108,17 @@
         "centerShapes": "बीच के आकार",
         "errorCorrection": "एरर करेक्शन"
       },
+      "finishControl": {
+        "finish": "फ़िनिश",
+        "flat": "फ़्लैट",
+        "gloss": "ग्लॉस",
+        "clay": "क्ले",
+        "keycap": "कीकैप",
+        "studs": "स्टड्स",
+        "blocks": "ब्लॉक्स",
+        "notVisibleHere": "यहाँ दिखता नहीं",
+        "shadesOfTheDotColor": "डॉट के रंग के शेड हर डॉट को चमकदार, मुलायम, उभरा हुआ या एक के ऊपर एक रखा हुआ लुक देते हैं। हर फ़िनिश वहीं स्कैन होता है जहाँ फ़्लैट डॉट स्कैन होते हैं।"
+      },
       "sidePanel": {
         "closeTitle": "{title} बंद करें"
       },
@@ -5155,7 +5166,13 @@
         "across": "आड़ा",
         "down": "नीचे",
         "opacity": "ओपेसिटी",
-        "color": "रंग"
+        "color": "रंग",
+        "atFullOpacity": "पूरी अपारदर्शिता पर यह दूसरी स्याही जैसा दिखता है, जैसे दो रंगों की प्रिंटिंग थोड़ी खिसककर छपी हो। गहरी स्याही को ज़्यादा पारदर्शी बनाया जाता है ताकि कोड फिर भी स्कैन हो।",
+        "softShadow": "हल्की छाया",
+        "offsetPrint": "ऑफ़सेट प्रिंट",
+        "drawnAt": "{picked} की जगह {opacity} पर बनाया गया है ताकि कोड स्कैन होता रहे। {picked} के लिए हल्की स्याही चुनें:",
+        "useLighterInk": "{color} इस्तेमाल करें, यह चुने हुए रंग के सबसे क़रीब की स्याही है",
+        "blocksFinish": "ब्लॉक्स फ़िनिश के नीचे छाया नहीं बनती: ब्लॉक्स के किनारे के हिस्से पहले से डॉट के बीच की खाली जगह तक पहुँचते हैं, और उन पर खिसकी हुई कॉपी को सख़्त डिकोडर पकड़ नहीं पाते। छाया देखने के लिए कोई दूसरा फ़िनिश चुनें।"
       }
     },
     "customTextarea": {
@@ -5380,6 +5397,33 @@
         "removeStopDelete": "स्टॉप हटाएँ (Delete)",
         "aGradientKeepsMinStops": "ग्रेडिएंट में कम से कम {MIN_STOPS, number} स्टॉप रहते हैं"
       },
+      "paletteEditor": {
+        "colors": "पैलेट के रंग",
+        "colorValueColor": "रंग {value, number}, {color}",
+        "addAColor": "रंग जोड़ें",
+        "upToMaxColors": "एक पैलेट में अधिकतम {max, number} रंग हो सकते हैं",
+        "removeTheSelectedColor": "चुना हुआ रंग हटाएँ",
+        "removeColorDelete": "रंग हटाएँ (Delete)",
+        "aPaletteKeepsMinColors": "पैलेट में कम से कम {min, number} रंग रहते हैं",
+        "howTheColorsAreHandedOut": "रंग कैसे बाँटे जाते हैं",
+        "modes": {
+          "groups": "ग्रुप",
+          "modules": "डॉट",
+          "rows": "पंक्तियाँ",
+          "tones": "टोन"
+        },
+        "modeHints": {
+          "groups": "आपस में जुड़े डॉट के हर समूह को एक रंग मिलता है",
+          "modules": "हर डॉट का अपना रंग होता है",
+          "rows": "ऊपर से नीचे तक रंगों की पट्टियाँ",
+          "tones": "कोड पर रंगों के हल्के धब्बे"
+        },
+        "shuffle": "शफ़ल करें",
+        "shuffleHint": "रंगों की जगह बदलें",
+        "shadesOfThisColor": "इस रंग के शेड्स",
+        "shadesHint": "चुने हुए रंग के शेड्स से रंग बदलें",
+        "presets": "प्रीसेट पैलेट"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "इन आकारों के ज़रिए एक तस्वीर पेंट करें। PNG, JPEG या WebP, 10 MB तक।",
         "chooseAPicture": "तस्वीर चुनें",
@@ -5434,6 +5478,7 @@
           "linear": "लीनियर",
           "radial": "रेडियल",
           "angular": "एंगुलर",
+          "palette": "पैलेट",
           "image": "इमेज"
         },
         "sources": {
@@ -5443,7 +5488,8 @@
           "theme": "थीम",
           "suggested": "डिफ़ॉल्ट"
         },
-        "imageOpacity": "इमेज · {percent, number}%"
+        "imageOpacity": "इमेज · {percent, number}%",
+        "paletteSummary": "पैलेट · {count, number} रंग"
       }
     },
     "photoScanDialog": {

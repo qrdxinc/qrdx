@@ -3,12 +3,12 @@ import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { AsciiField } from "@/components/fx";
 import { CompareCard } from "@/components/sections/compare/compare-card";
 import { SectionHeader } from "@/components/sections/section-header";
 import { ruledGridClass } from "@/components/sections/tools/cards";
 import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
 import {
+  FRAME_LABEL,
   PAGE_TITLE,
   SECTION_LEDE,
   SECTION_TITLE,
@@ -34,8 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
 // Competitor taglines and prices are facts checked on their sites, kept in
 // English (content/compare); the page around them is translated.
 const groups = [
-  { category: "generator", columns: 3, pattern: "qr" },
-  { category: "library", columns: 2, pattern: "scan" },
+  { category: "generator", columns: 3 },
+  { category: "library", columns: 2 },
 ] as const;
 
 export default async function CompareHubPage() {
@@ -70,14 +70,9 @@ export default async function CompareHubPage() {
           })),
         }}
       />
-      <section className="relative w-full overflow-hidden">
-        <AsciiField
-          variant="topo"
-          seed={41}
-          className="[mask-image:radial-gradient(ellipse_70%_75%_at_50%_45%,rgba(0,0,0,0.3)_15%,black_50%,transparent_80%)]"
-        />
-        <div className="relative mx-auto flex max-w-[50rem] flex-col items-center gap-4 px-10 pt-20 pb-16 text-center md:pt-28 md:pb-20">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+      <section className="w-full">
+        <div className="mx-auto flex max-w-[50rem] flex-col items-center gap-4 px-10 pt-16 pb-14 text-center md:pt-22 md:pb-16">
+          <p className={cn(FRAME_LABEL, "text-muted-foreground")}>
             {t("eyebrow", { count: pages.length })}
           </p>
           <h1 className={PAGE_TITLE}>{t("title")}</h1>
@@ -101,8 +96,6 @@ export default async function CompareHubPage() {
               eyebrow={sections(
                 group.category === "generator" ? "generators" : "libraries",
               )}
-              pattern={group.pattern}
-              align="start"
             >
               <h2 className={SECTION_TITLE} id={`compare-${group.category}`}>
                 {t(`groups.${group.category}.heading`)}

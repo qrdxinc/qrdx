@@ -29,6 +29,7 @@ import {
   logoShapeSchema,
   MODULE_SCALE_MAX,
   MODULE_SCALE_MIN,
+  moduleFinishSchema,
   qrShapeSchema,
   SHADOW_OFFSET_MAX,
   SHADOW_OPACITY_MAX,
@@ -83,6 +84,9 @@ function isSafeColorConfig(value: unknown): value is ColorConfig {
   if (color.type === "solid") return isSafeColor(color.color);
   // An image fill travels like a logo: never in a link
   if (color.type === "image") return false;
+  // A palette: its colors (the schema has checked their number, the mode
+  // and the seed)
+  if (color.type === "palette") return color.colors.every(isSafeColor);
   return (
     color.stops.length <= MAX_GRADIENT_STOPS &&
     color.stops.every((stop) => isSafeColor(stop.color))
@@ -182,6 +186,8 @@ const ENGINE_OPTION_FIELDS = {
     })
     .strict()
     .optional(),
+  // Module finishes (qrdx module-finish.ts)
+  finish: moduleFinishSchema.optional(),
 };
 
 /** The style a link carries, as strict as the editor's own schema or more. */

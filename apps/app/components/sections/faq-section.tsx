@@ -4,6 +4,7 @@ import type { Locale } from "@repo/i18n/config";
 import { ArrowDown2 } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 import { SectionHeader } from "@/components/sections/section-header";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import type { Messages } from "@/lib/i18n/messages";
 import { formatPrice, PRICING } from "@/lib/pricing";
@@ -86,16 +87,12 @@ export function FAQSection() {
         // biome-ignore lint/security/noDangerouslySetInnerHtml: schema markup requires raw JSON
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <SectionHeader eyebrow={t("eyebrow")} pattern="halo">
-        <h2 className="text-3xl md:text-4xl font-medium tracking-tighter text-center text-balance">
-          {t("title")}
-        </h2>
-        <p className="text-muted-foreground text-center text-balance font-medium">
-          {t("description")}
-        </p>
+      <SectionHeader eyebrow={t("eyebrow")} align="start">
+        <h2 className={SECTION_TITLE}>{t("title")}</h2>
+        <p className={SECTION_LEDE}>{t("description")}</p>
       </SectionHeader>
 
-      <div className="mx-auto grid w-full max-w-5xl gap-10 px-10 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-14">
+      <div className="grid w-full gap-10 px-10 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-14">
         <div className="hidden flex-col gap-4 md:flex">
           <HairlineFigure figure="Question" className="aspect-[5/4] w-full" />
           <p className="text-sm text-muted-foreground text-pretty leading-relaxed">

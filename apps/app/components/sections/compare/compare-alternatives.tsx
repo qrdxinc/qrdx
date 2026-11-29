@@ -121,15 +121,12 @@ export function CompareAlternatives({
           })),
         }}
       />
-      <SectionHeader eyebrow="Alternatives" pattern="rain">
-        <h2
-          className={cn(SECTION_TITLE, "text-center")}
-          id="alternatives-heading"
-        >
+      <SectionHeader eyebrow="Alternatives">
+        <h2 className={SECTION_TITLE} id="alternatives-heading">
           {heading}
         </h2>
-        <p className={cn(SECTION_LEDE, "text-center text-balance")}>{intro}</p>
-        <p className="text-center text-sm text-pretty text-muted-foreground">
+        <p className={SECTION_LEDE}>{intro}</p>
+        <p className="text-sm text-pretty text-muted-foreground">
           We make QRdx, so it's listed first. Free tiers and prices come from
           each vendor's pricing page on the date shown; check it before you buy.
         </p>
@@ -219,7 +216,7 @@ export function CompareAlternatives({
         </ul>
       </div>
 
-      <p className="mx-auto max-w-2xl border-t px-10 py-6 text-center text-sm text-pretty text-muted-foreground">
+      <p className="border-t px-10 py-6 text-sm text-pretty text-muted-foreground">
         Below: QRdx and {competitor} side by side, and where {competitor} is the
         better choice.
       </p>

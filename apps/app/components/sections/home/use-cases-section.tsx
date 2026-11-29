@@ -1,13 +1,13 @@
-import { Card } from "@repo/design-system/components/ui/card";
+import { cn } from "@repo/design-system/lib/utils";
 import { ArrowRight } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { SpotlightCard } from "@/components/fx/spotlight-card";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { MockupImage } from "@/components/mockups/mockup-image";
-import { PRESSABLE } from "@/components/mockups/motion";
-import { Reveal } from "@/components/mockups/reveal";
 import { useCaseImages, type Visual } from "@/components/mockups/visuals";
+import { RAIL_INSET } from "@/components/sections/frame";
 import { SectionHeader } from "@/components/sections/section-header";
+import { cellClass } from "@/components/sections/tools/cards";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import type { Messages } from "@/lib/i18n/messages";
 import { generatorPath } from "@/lib/landing/generator-paths";
 import {
@@ -86,84 +86,83 @@ export const useCases: UseCase[] = [
   },
 ];
 
+/**
+ * Eight jobs as ruled cells rail to rail, four across from lg, each with
+ * its drawn scene (a real code in every one) and two separate links: the
+ * cell opens the playground, the type's name opens its generator page.
+ */
 export function UseCasesSection() {
   const t = useTranslations("home.useCases");
   return (
     <section
       id="use-cases"
       aria-labelledby="use-cases-heading"
-      className="flex w-full flex-col items-center"
+      className="flex w-full flex-col"
     >
-      <SectionHeader eyebrow={t("eyebrow")} pattern="ramp" focus={[0, 0]}>
-        <h2
-          id="use-cases-heading"
-          className="text-3xl md:text-4xl font-medium tracking-tighter text-center text-balance"
-        >
+      <SectionHeader eyebrow={t("eyebrow")} align="start">
+        <h2 id="use-cases-heading" className={SECTION_TITLE}>
           {t("title")}
         </h2>
-        <p className="text-muted-foreground text-center text-balance font-medium">
-          {t("description")}
-        </p>
+        <p className={SECTION_LEDE}>{t("description")}</p>
       </SectionHeader>
-      <ul className="grid w-full gap-4 px-10 py-12 sm:grid-cols-2 md:py-16 lg:grid-cols-4">
-        {useCases.map((useCase, index) => (
-          <li key={useCase.href}>
-            <Reveal delay={(index % 4) * 60} className="h-full">
-              {/* Two separate links, never one inside the other: the card
-                  (stretched over it) opens the playground, and the type
-                  name at the bottom opens its generator page. */}
-              <div
-                className={`group h-full rounded-xl has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-4 has-[[data-card-link]:focus-visible]:outline-ring ${PRESSABLE}`}
-              >
-                <SpotlightCard asChild>
-                  <Card className="h-full gap-0 py-0 transition-[border-color,box-shadow] duration-200 group-hover:border-foreground/15 group-hover:shadow-md">
-                    <Link
-                      aria-label={t(`items.${useCase.key}.cardLabel`)}
-                      className="absolute inset-0 z-0 rounded-[inherit] outline-none"
-                      data-card-link=""
-                      href={useCase.href}
-                    />
-                    <div className="p-1.5 pb-0">
-                      <div className="aspect-[4/3] overflow-hidden rounded-[20px] bg-muted">
-                        {/* Decorative: the card's title names the scene. */}
-                        <MockupImage
-                          {...useCase.image}
-                          alt=""
-                          bare
-                          className="h-full object-cover transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                        />
-                      </div>
-                    </div>
-                    <div className="flex flex-1 flex-col gap-1.5 px-4 pt-4 pb-4">
-                      <h3 className="font-medium tracking-tight text-foreground">
-                        {t(`items.${useCase.key}.title`)}
-                      </h3>
-                      <p className="text-sm text-muted-foreground text-pretty leading-relaxed">
-                        {t(`items.${useCase.key}.description`)}
-                      </p>
-                      <span className="mt-auto flex items-center justify-between gap-2 pt-3 text-sm font-medium text-foreground">
-                        {useCase.about ? (
-                          <Link
-                            className="relative z-10 rounded-sm underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                            href={useCase.about}
-                          >
-                            {t(`items.${useCase.key}.linkText`)}
-                          </Link>
-                        ) : (
-                          t(`items.${useCase.key}.linkText`)
-                        )}
-                        <span
-                          aria-hidden="true"
-                          className="grid size-7 place-items-center rounded-full border bg-background text-muted-foreground transition-[color,transform,border-color] duration-200 ease-[cubic-bezier(.32,.72,0,1)] group-hover:translate-x-0.5 group-hover:border-foreground/20 group-hover:text-foreground"
-                        >
-                          <ArrowRight className="size-3.5" />
-                        </span>
-                      </span>
-                    </div>
-                  </Card>
-                </SpotlightCard>
-              </div>
-            </Reveal>
+      {/* The cells start under the header's rule and end at the section's. */}
+      <ul
+        className={cn(
+          RAIL_INSET,
+          "grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4",
+        )}
+      >
+        {useCases.map((useCase) => (
+          <li
+            key={useCase.href}
+            // Two separate links, never one inside the other: the cell's
+            // link (stretched over it) opens the playground, and the type
+            // name at the bottom opens its generator page.
+            className={cn(
+              cellClass,
+              "group relative flex flex-col transition-colors duration-200 hover:bg-foreground/[0.03] has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring/40 has-[[data-card-link]:focus-visible]:ring-inset",
+            )}
+          >
+            <Link
+              aria-label={t(`items.${useCase.key}.cardLabel`)}
+              className="absolute inset-0 z-0 outline-none"
+              data-card-link=""
+              href={useCase.href}
+            />
+            <div className="aspect-[4/3] overflow-hidden border-b bg-muted">
+              {/* Decorative: the cell's title names the scene. */}
+              <MockupImage
+                {...useCase.image}
+                alt=""
+                bare
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="h-full object-cover transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            </div>
+            <div className="flex flex-1 flex-col gap-1.5 p-6">
+              <h3 className="font-medium tracking-tight text-foreground">
+                {t(`items.${useCase.key}.title`)}
+              </h3>
+              <p className="text-sm text-muted-foreground text-pretty leading-relaxed">
+                {t(`items.${useCase.key}.description`)}
+              </p>
+              <span className="mt-auto flex items-center justify-between gap-2 pt-3 text-sm font-medium text-foreground">
+                {useCase.about ? (
+                  <Link
+                    className="relative z-10 rounded-sm underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    href={useCase.about}
+                  >
+                    {t(`items.${useCase.key}.linkText`)}
+                  </Link>
+                ) : (
+                  t(`items.${useCase.key}.linkText`)
+                )}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0 text-muted-foreground transition-[color,transform] duration-200 ease-[cubic-bezier(.32,.72,0,1)] group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none"
+                />
+              </span>
+            </div>
           </li>
         ))}
       </ul>

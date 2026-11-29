@@ -28,12 +28,12 @@ export function ShapedCode() {
 
 `bodyPattern` shapes the data modules. There are {facts.bodyPatterns} values; the default is `circle`.
 
-- Classic: `square`, `small-square`, `horizontal-line`, `vertical-line`, `octagon`
+- Classic: `square`, `small-square`, `horizontal-line`, `vertical-line`, `octagon`, `pixel`
 - Rounded: `circle`, `circle-large`, `rounded`, `liquid`, `liquid-horizontal`, `liquid-vertical`, `random-dots`
-- Decorative: `classy`, `classy-rounded`, `leaf`, `diamond`, `hexagon`
+- Decorative: `classy`, `classy-rounded`, `leaf`, `diamond`, `hexagon`, `stitch`
 - Playful: `mosaic`, `plus`, `star`, `heart`, `pacman`, `circle-mixed`
 
-`liquid`, `classy` and `classy-rounded` join neighboring modules into one smooth outline; `liquid-horizontal` and `liquid-vertical` join them in rows or columns only. `random-dots` and `mosaic` vary per module but always draw the same code for the same value. Alignment patterns are always drawn as solid squares, whatever the pattern, so decoders find them.
+`liquid`, `classy`, `classy-rounded` and `pixel` join neighboring modules into one outline (`pixel` cuts the corners in square steps, like a bitmap, instead of rounding them); `liquid-horizontal` and `liquid-vertical` join them in rows or columns only. `stitch` draws each module as a bold cross-stitch whose strokes touch at the corners, like embroidery. `random-dots` and `mosaic` vary per module but always draw the same code for the same value. Alignment patterns are always drawn as solid squares, whatever the pattern, so decoders find them.
 
 ### Module scale
 
@@ -52,6 +52,31 @@ export function LightCode() {
   );
 }
 ```
+
+## Finishes
+
+`finish` changes how each data module is surfaced, on top of any body pattern and colour: `flat` (the default), `gloss` (a light spot and a darker lower edge on each dot), `clay` (a soft pillow with a lighter centre and a drop shadow), `keycap` (a lighter top face raised on a darker base, with a small gap between keys), `studs` (a round stud on each dot) or `blocks` (side faces down and to the right, like stacked blocks). Every finish is drawn live in [Shapes, eyes and frames](/docs/styles#finishes).
+
+```tsx title="components/glossy-code.tsx"
+import { QRCode } from "qrdx";
+
+export function GlossyCode() {
+  return (
+    <QRCode
+      value="https://example.com"
+      size={256}
+      bodyPattern="rounded"
+      fgColor="#1d4ed8"
+      finish="gloss"
+    />
+  );
+}
+```
+
+- A finish is a few flat vector layers in shades of the dots' colour, one merged `<path>` per shade, so the SVG, PNG, PDF and EPS outputs paint the same picture and a code gains a handful of elements rather than one per module. `QRCodeCanvas` ignores it.
+- The shades come from the colour's OKLab lightness, so a finish works with any solid colour and with gradients (each stop is shaded). An image fill stays flat. The finder eyes stay flat too: a highlight on a finder ring would narrow the light gap decoders need.
+- Every shade keeps the scan score's contrast line (4.5:1) against the background: a highlight is moved back toward the dots' colour until it does, so a finish never costs a readable colour its contrast. In the package's decode tests every finish reads with every body pattern wherever the flat body reads, through the camera model at 4, 6 and 9 pixels per module and drawn sharp, with jsQR and ZXing, in black, brand colours, a mid-tone and light-on-dark. Dots that are already too light for any shade keep their colour, and the scan score's `finish` check says so (`getFinishRisk`).
+- `blocks` reaches `BLOCK_DEPTH` (0.2) of a module into the gaps, less than the shadow look's largest shift. A halo or a shadow copies the finish's footprint, and a circle or heart code's decorative modules take the finish too.
 
 ## Eye frames
 

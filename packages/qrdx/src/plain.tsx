@@ -72,6 +72,7 @@ export async function preparePlainQRCode(
     backdrop: _backdrop,
     halo: _halo,
     shadow: _shadow,
+    finish: _finish,
     frameLabelMarkers: _frameLabelMarkers,
     partMarkers: _partMarkers,
     autoLevel,

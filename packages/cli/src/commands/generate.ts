@@ -9,6 +9,7 @@ import type {
   CornerEyePattern,
   ErrorLevel,
   FrameStyle,
+  ModuleFinish,
   QRFrame,
 } from "qrdx";
 import {
@@ -24,6 +25,7 @@ import {
   FRAME_TEXT_MAX_LENGTH,
   getFrameDimensions,
   ICO_SIZES,
+  MODULE_FINISHES,
 } from "qrdx";
 import { idOptions } from "../lib/id-options";
 import {
@@ -44,6 +46,7 @@ export interface GenerateFlags {
   body?: BodyPattern;
   eye?: CornerEyePattern;
   dot?: CornerEyeDotPattern;
+  finish?: ModuleFinish;
   fg?: ColorConfig;
   bg?: ColorConfig;
   eyeColor?: ColorConfig;
@@ -115,7 +118,7 @@ function parseColorFlag(value: string): ColorConfig {
   const result = colorConfigSchema.safeParse(parsed);
   if (!result.success) {
     throw new Error(
-      `Invalid gradient: ${trimmed}\nExpected {"type":"linear"|"radial"|"angular","stops":[{"color":"#hex","offset":0-100}, ...]} with at least 2 stops.`
+      `Invalid gradient: ${trimmed}\nExpected {"type":"linear"|"radial"|"angular","stops":[{"color":"#hex","offset":0-100}, ...]} with at least 2 stops, or {"type":"palette","colors":["#hex", ...]} with 2 to 8 colors.`
     );
   }
   return result.data;
@@ -189,6 +192,7 @@ function validateFlags(flags: GenerateFlags): void {
   assertOneOf("--body", flags.body, BODY_PATTERN);
   assertOneOf("--eye", flags.eye, CORNER_EYE_PATTERNS);
   assertOneOf("--dot", flags.dot, CORNER_EYE_DOT_PATTERNS);
+  assertOneOf("--finish", flags.finish, MODULE_FINISHES);
   assertOneOf("--frame", flags.frame, FRAME_STYLES);
   if (
     flags.frameText !== undefined &&
@@ -343,6 +347,10 @@ function parseFlags(args: string[]): GenerateFlags {
         flags.dot = requireValue(arg, next) as CornerEyeDotPattern;
         i += 2;
         break;
+      case "--finish":
+        flags.finish = requireValue(arg, next).toLowerCase() as ModuleFinish;
+        i += 2;
+        break;
       case "--fg":
         flags.fg = parseColorFlag(requireValue(arg, next));
         i += 2;
@@ -423,6 +431,8 @@ export function buildQrProps(
     body: BodyPattern;
     eye: CornerEyePattern;
     dot: CornerEyeDotPattern;
+    /** How each dot is surfaced (qrdx MODULE_FINISHES); flat is left out */
+    finish?: ModuleFinish;
     fg: ColorConfig;
     bg: ColorConfig;
     eyeColor?: ColorConfig;
@@ -433,13 +443,14 @@ export function buildQrProps(
     logo?: string;
   }
 ) {
-  const { size, logo, frame, eyeColor, dotColor } = settings;
+  const { size, logo, frame, eyeColor, dotColor, finish } = settings;
   return {
     value,
     level: settings.level,
     bodyPattern: settings.body,
     cornerEyePattern: settings.eye,
     cornerEyeDotPattern: settings.dot,
+    ...(finish && finish !== "flat" ? { finish } : {}),
     fgColor: settings.fg,
     bgColor: settings.bg,
     ...(eyeColor ? { eyeColor } : {}),
@@ -474,6 +485,7 @@ export function styleFromArgs(args: string[]) {
       body: flags.body ?? ("square" as BodyPattern),
       eye: flags.eye ?? ("square" as CornerEyePattern),
       dot: flags.dot ?? ("square" as CornerEyeDotPattern),
+      finish: flags.finish,
       fg: flags.fg ?? "#000000",
       bg: flags.bg ?? "#ffffff",
       eyeColor: flags.eyeColor,

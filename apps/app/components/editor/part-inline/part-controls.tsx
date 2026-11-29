@@ -103,6 +103,7 @@ import { Swatch } from "../frame-inline/inline-toolbar";
 import {
   PaintPanel,
   paintBackground,
+  QR_BODY_KINDS,
   QR_IMAGE_KINDS,
 } from "../paint-picker/paint-panel";
 import { useEditorValue } from "../style-scope";
@@ -611,6 +612,7 @@ export function usePartItems(
           content: (
             <PaintField
               fallback="#000000"
+              kinds={QR_BODY_KINDS}
               label={t("dotColor")}
               name="fgColor"
               onChange={(color) => update({ fgColor: color })}

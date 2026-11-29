@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { BlogList } from "@/components/sections/blog/blog-list";
-import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { BlogPrinted } from "@/components/sections/blog/blog-printed";
+import { ContentHero } from "@/components/sections/blog/content-hero";
 import { isCategorySlug, SLUG_TO_CATEGORY } from "@/lib/blog-constants";
 import { blogCategoriesSource } from "@/lib/content-source";
 import { createMetadata } from "@/lib/metadata";
@@ -46,21 +48,25 @@ export default async function BlogCategoryPage({ params }: PageProps) {
   const filteredPosts = getCategoryPosts(SLUG_TO_CATEGORY[slug]).map(
     toPostCard,
   );
+  const [t, tCommon] = await Promise.all([
+    getTranslations({ locale: "en", namespace: "contentPages.blog" }),
+    getTranslations({ locale: "en", namespace: "common" }),
+  ]);
 
   return (
     <main className="flex w-full min-h-screen flex-col divide-y divide-border">
-      <ToolHero
-        pattern="noise"
+      <ContentHero
+        below={<BlogPrinted />}
         crumbs={[
-          { name: "Home", path: "/" },
-          { name: "Blog", path: "/blog" },
+          { name: tCommon("home"), path: "/" },
+          { name: t("title"), path: "/blog" },
           { name: headerTitle, path: `/blog/category/${slug}` },
         ]}
+        intro={headerDescription || undefined}
         title={headerTitle}
-        intro={headerDescription ? [headerDescription] : []}
       />
 
-      <BlogList posts={filteredPosts} name={headerTitle} />
+      <BlogList name={t("listName")} posts={filteredPosts} />
     </main>
   );
 }

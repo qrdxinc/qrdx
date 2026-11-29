@@ -1,0 +1,286 @@
+// Writes every ASCII frame set of the marketing pages (spec: the ten
+// feature ornaments, the hero resolve, the strip and footer lines, the
+// pricing codes, the CTA sticker, the loading, sign-in, 404, blog and
+// changelog pieces) as generated/ascii/<name>.ts, plus <name>.still.ts (the
+// still frame for server rendering), index.ts (the gallery's manifest) and
+// README.md (bytes per set). tests/fx/ascii-frames.test.ts checks the
+// output is current, within budget and that every real code scans.
+//
+// Run from the repo root: bun run ascii:frames (it formats the output with
+// ultracite afterwards; the test compares the data, not the text).
+// Print a frame as text, from apps/app: bun x tsx scripts/ascii-frames/generate.ts --show hero-resolve 14
+
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+import type { FrameSet } from "../../components/fx/frames";
+import { frameEnds } from "../../components/fx/frames";
+import { blogHeader } from "./pieces/blog";
+import { heroResolve, scatterOnly } from "./pieces/hero";
+import { changelogLadder, footerTiming, stripTiming } from "./pieces/lines";
+import { ORNAMENTS } from "./pieces/ornaments";
+import { PRICING_LEVELS, pricing } from "./pieces/pricing";
+import { loading, lostResolve, signIn } from "./pieces/states";
+import { sticker } from "./pieces/sticker";
+import { type CodeInSet, type Piece, setModule, stillModule } from "./render";
+
+export const OUT_DIR = join(import.meta.dirname, "../../generated/ascii");
+
+interface Registered {
+  /** The piece file, for the generated header. */
+  source: string;
+  build: () => Piece;
+}
+
+/** Every set, in the gallery's order. */
+export const PIECES: readonly Registered[] = [
+  {
+    source: "hero.ts",
+    build: () =>
+      heroResolve({
+        name: "hero-resolve",
+        cols: 154,
+        rows: 32,
+        pages: ["home"],
+      }),
+  },
+  {
+    source: "hero.ts",
+    build: () =>
+      heroResolve({
+        name: "hero-resolve-narrow",
+        cols: 44,
+        rows: 20,
+        pages: ["home"],
+      }),
+  },
+  { source: "hero.ts", build: () => scatterOnly("scatter", 154, 32) },
+  { source: "lines.ts", build: stripTiming },
+  { source: "lines.ts", build: footerTiming },
+  { source: "lines.ts", build: changelogLadder },
+  ...ORNAMENTS.map((build) => ({ source: "ornaments.ts", build })),
+  ...PRICING_LEVELS.map((level) => ({
+    source: "pricing.ts",
+    build: () => pricing(level),
+  })),
+  {
+    source: "sticker.ts",
+    build: () =>
+      sticker({ name: "cta-sticker", cols: 38, rows: 26, cellW: 8, cellH: 16 }),
+  },
+  {
+    source: "sticker.ts",
+    build: () =>
+      sticker({
+        name: "cta-sticker-narrow",
+        cols: 89,
+        rows: 20,
+        cellW: 4,
+        cellH: 8,
+      }),
+  },
+  { source: "states.ts", build: loading },
+  { source: "states.ts", build: signIn },
+  { source: "states.ts", build: lostResolve },
+  { source: "blog.ts", build: blogHeader },
+];
+
+export interface Rendered {
+  piece: Piece;
+  set: FrameSet;
+  source: string;
+  module: string;
+  still: string;
+  raw: number;
+  gzip: number;
+  codes: CodeInSet[];
+}
+
+export function renderAll(): Rendered[] {
+  const seen = new Set<string>();
+  return PIECES.map(({ source, build }) => {
+    const piece = build();
+    if (seen.has(piece.name)) throw new Error(`two sets named ${piece.name}`);
+    seen.add(piece.name);
+    const set = piece.toSet();
+    const module = setModule(set, source);
+    // Sizes are of the set's data (JSON), which is what a page ships; the
+    // module's text is formatted after generation and minified in a build.
+    const payload = JSON.stringify(set);
+    return {
+      piece,
+      set,
+      source,
+      module,
+      still: stillModule(set, source),
+      raw: Buffer.byteLength(payload),
+      gzip: gzipSync(payload).length,
+      codes: piece.codes,
+    };
+  });
+}
+
+const kb = (n: number) => `${(n / 1024).toFixed(1)} KB`;
+
+/** A set's manifest entry, without its loaders. */
+export function manifestEntry({ set, piece, raw, gzip, codes }: Rendered) {
+  return {
+    name: set.name,
+    depicts: piece.depicts,
+    cols: set.cols,
+    rows: set.rows,
+    cellW: set.cellW,
+    cellH: set.cellH,
+    frames: set.frames.length,
+    step: set.step,
+    cycle: frameEnds(set).at(-1) ?? 0,
+    still: set.still,
+    loop: set.loop,
+    raw,
+    gzip,
+    pages: piece.pages,
+    codes,
+  };
+}
+
+/** The manifest module, generated/ascii/index.ts. */
+export function manifestModule(all: Rendered[]): string {
+  const rows = all.map((r) => {
+    const fields = Object.entries(manifestEntry(r))
+      .map(([k, v]) => `    ${k}: ${JSON.stringify(v)},`)
+      .join("\n");
+    return `  {\n${fields}\n    load: () => import("./${r.set.name}").then((m) => m.default),\n    loadStill: () => import("./${r.set.name}.still").then((m) => m.default),\n  },`;
+  });
+  return [
+    "// Generated by `bun run ascii:frames` (scripts/ascii-frames/generate.ts).",
+    "// Do not edit by hand. The manifest the gallery (app/(app)/fx-sheet) and",
+    "// the tests read; pages import a set's module directly.",
+    "",
+    'import type { FrameSet, FrameStill } from "@/components/fx/frames";',
+    "",
+    "/** Where a real code sits in a set's still frame. */",
+    "export interface AsciiSetCode {",
+    "  value: string;",
+    "  size: number;",
+    "  col: number;",
+    "  row: number;",
+    '  mode: "half" | "square" | "wide";',
+    "}",
+    "",
+    "export interface AsciiSetInfo {",
+    "  name: string;",
+    "  depicts: string;",
+    "  cols: number;",
+    "  rows: number;",
+    "  cellW: number;",
+    "  cellH: number;",
+    "  frames: number;",
+    "  step: number;",
+    "  /** The cycle's length, ms. */",
+    "  cycle: number;",
+    "  still: number;",
+    "  loop: boolean;",
+    "  /** Bytes of the set's data as JSON, plain and gzipped. */",
+    "  raw: number;",
+    "  gzip: number;",
+    "  pages: string[];",
+    "  codes: AsciiSetCode[];",
+    "  load: () => Promise<FrameSet>;",
+    "  loadStill: () => Promise<FrameStill>;",
+    "}",
+    "",
+    "export const ASCII_SETS: readonly AsciiSetInfo[] = [",
+    ...rows,
+    "];",
+    "",
+  ].join("\n");
+}
+
+/** generated/ascii/README.md. */
+export function readmeText(all: Rendered[]): string {
+  const lines = [
+    "# ASCII frame sets",
+    "",
+    "Generated by `bun run ascii:frames` from `apps/app/scripts/ascii-frames`. Each `<name>.ts` is one set in the format of `components/fx/frames.ts`; `<name>.still.ts` is its still frame for server rendering; `index.ts` is the manifest. Sizes are of each set's data as JSON, plain and gzipped; the budget is 12 KB gzipped per set (`tests/fx/ascii-frames.test.ts`).",
+    "",
+    "| Set | Grid | Cell | Box | Frames | Cycle | Raw | Gzip | Pages |",
+    "|---|---|---|---|---|---|---|---|---|",
+    ...all.map(({ set, raw, gzip, piece }) => {
+      const cycle = frameEnds(set).at(-1) ?? 0;
+      return `| ${set.name} | ${set.cols} × ${set.rows} | ${set.cellW} × ${set.cellH} | ${set.cols * set.cellW} × ${set.rows * set.cellH} | ${set.frames.length}${set.loop ? " (loop)" : ""} | ${(cycle / 1000).toFixed(1)} s | ${kb(raw)} | ${kb(gzip)} | ${piece.pages.join(", ")} |`;
+    }),
+    "",
+    `Total: ${kb(all.reduce((a, r) => a + r.raw, 0))} raw, ${kb(all.reduce((a, r) => a + r.gzip, 0))} gzipped.`,
+    "",
+  ];
+  return lines.join("\n");
+}
+
+/** A frame as text, for a look in the terminal. */
+export function show(set: FrameSet, frame: number): string {
+  const glyphs = Array.from(set.chars);
+  const text = set.frames[frame] ?? "";
+  const out: string[] = [];
+  for (let r = 0; r < set.rows; r++) {
+    let line = "";
+    for (let c = 0; c < set.cols; c++) {
+      const ch = text[r * set.cols + c] ?? "A";
+      const index =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".indexOf(
+          ch,
+        );
+      const entry = set.palette[index];
+      line += glyphs[entry?.[0] ?? 0] ?? " ";
+    }
+    out.push(line);
+  }
+  return out.join("\n");
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const all = renderAll();
+  const showAt = args.indexOf("--show");
+  if (showAt >= 0) {
+    const name = args[showAt + 1];
+    const found = all.find((r) => r.set.name === name);
+    if (!found)
+      throw new Error(
+        `no set ${name}; sets: ${all.map((r) => r.set.name).join(", ")}`,
+      );
+    const which = args[showAt + 2];
+    const frames =
+      which === undefined
+        ? [found.set.still]
+        : which === "all"
+          ? found.set.frames.map((_, i) => i)
+          : [Number(which)];
+    for (const i of frames) {
+      console.log(
+        `--- ${name} frame ${i}/${found.set.frames.length - 1} (${found.set.dur?.[i] ?? found.set.step} ms)${i === found.set.still ? " still" : ""}`,
+      );
+      console.log(show(found.set, i));
+    }
+    return;
+  }
+  mkdirSync(OUT_DIR, { recursive: true });
+  for (const file of readdirSync(OUT_DIR)) {
+    if (file.endsWith(".ts") || file === "README.md")
+      rmSync(join(OUT_DIR, file));
+  }
+  for (const r of all) {
+    writeFileSync(join(OUT_DIR, `${r.set.name}.ts`), r.module);
+    writeFileSync(join(OUT_DIR, `${r.set.name}.still.ts`), r.still);
+    const over = r.gzip > 12 * 1024 ? "  OVER BUDGET" : "";
+    console.log(
+      `${r.set.name.padEnd(22)} ${String(r.set.cols).padStart(3)} × ${String(r.set.rows).padEnd(3)} ${String(r.set.frames.length).padStart(3)} frames  ${kb(r.raw).padStart(9)} raw ${kb(r.gzip).padStart(8)} gzip${over}`,
+    );
+  }
+  writeFileSync(join(OUT_DIR, "index.ts"), manifestModule(all));
+  writeFileSync(join(OUT_DIR, "README.md"), readmeText(all));
+  console.log(
+    `${all.length} sets, ${kb(all.reduce((a, r) => a + r.gzip, 0))} gzipped in total`,
+  );
+}
+
+if (process.argv[1]?.endsWith("generate.ts")) main();

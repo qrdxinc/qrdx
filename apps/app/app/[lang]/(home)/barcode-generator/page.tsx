@@ -7,17 +7,28 @@ import { ClientContent } from "@/components/i18n/client-content";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import {
+  CELL_PAD,
+  RAIL_INSET,
+  TEXT_CELL_PAD,
+  TEXT_MEASURE,
+} from "@/components/sections/frame";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
+import {
   CardGrid,
-  cardClass,
   cellClass,
   cellLinkClass,
-  SectionHeading,
   textLinkClass,
 } from "@/components/sections/tools/cards";
 import { FaqList } from "@/components/sections/tools/faq-list";
 import { PublicBarcodeGenerator } from "@/components/sections/tools/save-barcode";
 import { SpotlightLink } from "@/components/sections/tools/spotlight-link";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { BARCODE_FILES } from "@/lib/barcode/files";
 import { BARCODE_FORMATS } from "@/lib/barcode/formats";
 import { BARCODE_CONTENT_RULES } from "@/lib/i18n/content-rules";
@@ -51,9 +62,10 @@ const GENERATOR_CONTENT = { formats: BARCODE_FORMATS, files: BARCODE_FILES };
 
 export default async function BarcodeGeneratorPage() {
   const locale = await requireLocale();
-  const [t, common, { uses, faqs, tips }] = await Promise.all([
+  const [t, common, sections, { uses, faqs, tips }] = await Promise.all([
     getTranslations({ locale, namespace: "barcodeGenerator" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
     localizeContent(
       { uses: BARCODE_USES, faqs: BARCODE_FAQS, tips: BARCODE_TIPS },
       locale,
@@ -86,7 +98,6 @@ export default async function BarcodeGeneratorPage() {
         }}
       />
       <ToolHero
-        pattern="ramp"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: common("tools"), path: "/tools" },
@@ -96,25 +107,29 @@ export default async function BarcodeGeneratorPage() {
         intro={[t("intro1", { count: FORMAT_COUNT }), t("intro2")]}
       />
 
-      <section aria-label={t("toolLabel")} className="w-full px-10 py-10">
-        <ClientMessages namespaces={["barcodeTool", "editor.connections"]}>
-          <ClientContent data={GENERATOR_CONTENT} rules={BARCODE_CONTENT_RULES}>
-            <PublicBarcodeGenerator />
-          </ClientContent>
-        </ClientMessages>
+      <section aria-label={t("toolLabel")} className="flex w-full flex-col">
+        {/* Try it first: the form and the barcode as two ruled cells. */}
+        <SectionStrip label={sections("tool")} />
+        <div className={RAIL_INSET}>
+          <ClientMessages namespaces={["barcodeTool", "editor.connections"]}>
+            <ClientContent
+              data={GENERATOR_CONTENT}
+              rules={BARCODE_CONTENT_RULES}
+            >
+              <PublicBarcodeGenerator />
+            </ClientContent>
+          </ClientMessages>
+        </div>
       </section>
 
-      <section
-        aria-labelledby="which"
-        className="w-full px-10 py-12 flex flex-col gap-8"
-      >
-        <SectionHeading
-          id="which"
-          eyebrow={t("formatsEyebrow")}
-          title={t("whichTitle")}
-          description={t("whichDescription")}
-        />
-        <CardGrid count={BARCODE_FORMATS.length} className="border">
+      <section aria-labelledby="which" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("formatsEyebrow")}>
+          <h2 id="which" className={SECTION_TITLE}>
+            {t("whichTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("whichDescription")}</p>
+        </SectionHeader>
+        <CardGrid count={BARCODE_FORMATS.length} className={RAIL_INSET}>
           {BARCODE_FORMATS.map((format) => (
             <SpotlightLink
               key={format.id}
@@ -122,16 +137,27 @@ export default async function BarcodeGeneratorPage() {
               className={cn(
                 cellClass,
                 cellLinkClass,
-                "flex min-w-0 flex-col gap-1.5 p-5",
+                "flex min-w-0 flex-col gap-1.5",
+                CELL_PAD,
               )}
             >
-              <h3 className="flex items-baseline justify-between gap-2 text-sm font-medium text-foreground">
+              <h3
+                className={cn(
+                  "flex items-baseline justify-between gap-2 text-sm",
+                  ITEM_TITLE,
+                )}
+              >
                 {t("formatCard", { name: format.label })}
-                <span className="text-xs font-normal text-muted-foreground">
+                <span className="font-mono text-xs font-normal text-muted-foreground">
                   {format.kind === "linear" ? t("linear") : "2D"}
                 </span>
               </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+              <p
+                className={cn(
+                  "text-sm leading-relaxed text-muted-foreground text-pretty",
+                  TEXT_MEASURE,
+                )}
+              >
                 {uses[format.id]}
               </p>
             </SpotlightLink>
@@ -139,61 +165,73 @@ export default async function BarcodeGeneratorPage() {
         </CardGrid>
       </section>
 
-      <section
-        aria-labelledby="print"
-        className="w-full px-10 py-12 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-      >
-        <SectionHeading
-          id="print"
-          eyebrow={t("printingEyebrow")}
-          title={t("tipsTitle")}
-          description={t.rich("tipsDescription", {
-            generators: (chunks) => (
-              <LocaleLink href="/qr-code-generator" className={linkClass}>
-                {chunks}
-              </LocaleLink>
-            ),
-            scanner: (chunks) => (
-              <LocaleLink href="/scan" className={linkClass}>
-                {chunks}
-              </LocaleLink>
-            ),
-          })}
-          className="items-start self-start"
-        />
-        <ul className="flex flex-col gap-2">
+      <section aria-labelledby="print" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("printingEyebrow")}>
+          <h2 id="print" className={SECTION_TITLE}>
+            {t("tipsTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>
+            {t.rich("tipsDescription", {
+              generators: (chunks) => (
+                <LocaleLink href="/qr-code-generator" className={linkClass}>
+                  {chunks}
+                </LocaleLink>
+              ),
+              scanner: (chunks) => (
+                <LocaleLink href="/scan" className={linkClass}>
+                  {chunks}
+                </LocaleLink>
+              ),
+            })}
+          </p>
+        </SectionHeader>
+        {/* The tips and the credits as ruled cells, rail to rail. */}
+        <ul
+          className={cn(
+            RAIL_INSET,
+            "grid gap-px bg-border md:grid-cols-2",
+            (tips.length + 1) % 2 === 1 && "md:[&>*:last-child]:col-span-2",
+          )}
+        >
           {tips.map((tip) => (
-            <li key={tip} className={cn(cardClass, "p-4 text-sm")}>
-              <span className="leading-relaxed text-muted-foreground text-pretty">
-                {tip}
-              </span>
+            <li
+              key={tip}
+              className={cn(
+                "bg-background text-sm leading-relaxed text-muted-foreground text-pretty",
+                TEXT_CELL_PAD,
+              )}
+            >
+              {tip}
             </li>
           ))}
-          <li className={cn(cardClass, "p-4 text-sm")}>
-            <span className="leading-relaxed text-muted-foreground text-pretty">
-              {t.rich("credits", {
-                bwip: (chunks) => (
-                  <a
-                    className={linkClass}
-                    href="https://github.com/metafloor/bwip-js"
-                    rel="noopener"
-                    target="_blank"
-                  >
-                    {chunks}
-                  </a>
-                ),
-                zxing: (chunks) => (
-                  <a
-                    className={linkClass}
-                    href="https://github.com/zxing-cpp/zxing-cpp"
-                    rel="noopener"
-                    target="_blank"
-                  >
-                    {chunks}
-                  </a>
-                ),
-              })}
-            </span>
+          <li
+            className={cn(
+              "bg-background text-sm leading-relaxed text-muted-foreground text-pretty",
+              TEXT_CELL_PAD,
+            )}
+          >
+            {t.rich("credits", {
+              bwip: (chunks) => (
+                <a
+                  className={linkClass}
+                  href="https://github.com/metafloor/bwip-js"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  {chunks}
+                </a>
+              ),
+              zxing: (chunks) => (
+                <a
+                  className={linkClass}
+                  href="https://github.com/zxing-cpp/zxing-cpp"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
           </li>
         </ul>
       </section>

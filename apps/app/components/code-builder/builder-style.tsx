@@ -24,6 +24,7 @@ import { SidePanelPlacement } from "@/components/editor/control-sections/side-pa
 import {
   GradientPicker,
   PaintDesignProvider,
+  QR_BODY_KINDS,
   QR_IMAGE_KINDS,
 } from "@/components/editor/gradient-picker";
 import { QRStyleScopeProvider } from "@/components/editor/style-scope";
@@ -237,7 +238,7 @@ export function BuilderStyle({
                   value={current.bgColor}
                 />
                 <GradientPicker
-                  kinds={QR_IMAGE_KINDS}
+                  kinds={QR_BODY_KINDS}
                   label={t("foreground")}
                   name="fgColor"
                   onChange={(color) => update("fgColor", color)}

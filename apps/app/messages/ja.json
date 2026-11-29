@@ -5108,6 +5108,17 @@
         "centerShapes": "中央の形",
         "errorCorrection": "誤り訂正"
       },
+      "finishControl": {
+        "finish": "仕上げ",
+        "flat": "フラット",
+        "gloss": "光沢",
+        "clay": "粘土",
+        "keycap": "キーキャップ",
+        "studs": "スタッド",
+        "blocks": "ブロック",
+        "notVisibleHere": "ここでは表示されません",
+        "shadesOfTheDotColor": "ドットの色の濃淡によって、各ドットにつややかさ、やわらかさ、盛り上がり、積み重なった質感が生まれます。どの仕上げも、フラットなドットと同じ場面でスキャンできます。"
+      },
       "sidePanel": {
         "closeTitle": "{title}を閉じる"
       },
@@ -5155,7 +5166,13 @@
         "across": "横",
         "down": "縦",
         "opacity": "不透明度",
-        "color": "色"
+        "color": "色",
+        "atFullOpacity": "不透明度が最大のときは、2色刷りをわずかにずらして重ねたような、2色目のインクになります。濃いインクは、コードをスキャンできるよう、より透けて描画されます。",
+        "softShadow": "ソフトシャドウ",
+        "offsetPrint": "オフセット印刷",
+        "drawnAt": "コードをスキャンできるよう、{picked} ではなく {opacity} で描画しています。{picked} の場合は、より明るいインクを選んでください:",
+        "useLighterInk": "{color} を使用（選択色に最も近く描画できるインク）",
+        "blocksFinish": "ブロック仕上げでは影を描画しません。ブロックの側面がすでにドット間の隙間まで届いており、そこにずらしたコピーを重ねると、厳密なデコーダーでは読み取れなくなるためです。影を表示するには、別の仕上げを選んでください。"
       }
     },
     "customTextarea": {
@@ -5380,6 +5397,33 @@
         "removeStopDelete": "分岐点を削除（Delete）",
         "aGradientKeepsMinStops": "グラデーションには{MIN_STOPS, number}個の分岐点が必要です"
       },
+      "paletteEditor": {
+        "colors": "パレットの色",
+        "colorValueColor": "色 {value, number}、{color}",
+        "addAColor": "色を追加",
+        "upToMaxColors": "パレットには最大 {max, number} 色まで登録できます",
+        "removeTheSelectedColor": "選択した色を削除",
+        "removeColorDelete": "色を削除（Delete）",
+        "aPaletteKeepsMinColors": "パレットには {min, number} 色が必要です",
+        "howTheColorsAreHandedOut": "色の割り当て方",
+        "modes": {
+          "groups": "グループ",
+          "modules": "ドット",
+          "rows": "行",
+          "tones": "トーン"
+        },
+        "modeHints": {
+          "groups": "つながったドットのまとまりごとに1色を使います",
+          "modules": "ドットごとに異なる色を使います",
+          "rows": "上から下へ色の帯を重ねます",
+          "tones": "コード全体にやわらかな色のまだらが広がります"
+        },
+        "shuffle": "シャッフル",
+        "shuffleHint": "色の配置を入れ替えます",
+        "shadesOfThisColor": "この色の濃淡",
+        "shadesHint": "選択した色の濃淡に置き換えます",
+        "presets": "プリセットパレット"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "これらの図形を通して画像を描きます。PNG、JPEG、WebP に対応し、最大 10 MB までです。",
         "chooseAPicture": "画像を選択",
@@ -5434,6 +5478,7 @@
           "linear": "線形",
           "radial": "円形",
           "angular": "角度",
+          "palette": "パレット",
           "image": "画像"
         },
         "sources": {
@@ -5443,7 +5488,8 @@
           "theme": "テーマ",
           "suggested": "デフォルト"
         },
-        "imageOpacity": "画像 · {percent, number}%"
+        "imageOpacity": "画像 · {percent, number}%",
+        "paletteSummary": "パレット · {count, number}色"
       }
     },
     "photoScanDialog": {

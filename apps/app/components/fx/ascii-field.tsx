@@ -3,6 +3,7 @@
 import { cn } from "@repo/design-system/lib/utils";
 import { useEffect, useRef } from "react";
 import { type AsciiSpec, type Cell, mountAscii } from "./ascii";
+import { AsciiFrames, type AsciiFramesProps } from "./ascii-frames";
 import {
   haloSpec,
   type PatternOptions,
@@ -15,6 +16,7 @@ import { smoothstep, valueNoise } from "./engine";
 import { BLOCKS, RAMP } from "./glyphs";
 import { tiledModule as qrModule, TILE } from "./qr-matrix";
 
+/** The drawn patterns. */
 export type AsciiVariant =
   | "qr"
   | "noise"
@@ -25,7 +27,10 @@ export type AsciiVariant =
   | "halo"
   | "scan";
 
-interface AsciiFieldProps {
+/** Everything AsciiField draws: the patterns, or a generated frame set. */
+export type AsciiFieldVariant = AsciiVariant | "frames";
+
+interface AsciiPatternProps {
   className?: string;
   /**
    * "qr": QR modules as glyph density, "noise": static grain, "wave": slow
@@ -43,6 +48,14 @@ interface AsciiFieldProps {
   /** Focal point as fractions [x, y]: the halo centre or the ramp corner. */
   focus?: readonly [number, number];
 }
+
+/**
+ * "frames": a pre-authored frame set from generated/ascii, drawn at its own
+ * size (ascii-frames.tsx) rather than filling the parent.
+ */
+type AsciiFrameVariantProps = { variant: "frames" } & AsciiFramesProps;
+
+type AsciiFieldProps = AsciiPatternProps | AsciiFrameVariantProps;
 
 const DEFAULT_FOCUS: Partial<Record<AsciiVariant, readonly [number, number]>> =
   { ramp: [1, 0], halo: [0.5, 0.45], scan: [0.5, 0.16] };
@@ -167,16 +180,25 @@ function makeSpec(
  * Low-contrast monospace pattern that fills its (relative) parent. Near the
  * pointer the characters ripple and brighten; on first view it decodes in
  * once. Rain and scan also move slowly on their own while on screen. Static
- * with reduced motion; pointer effects are off on touch.
+ * with reduced motion; pointer effects are off on touch. The "frames"
+ * variant plays a generated frame set instead (ascii-frames.tsx).
  */
-export function AsciiField({
+export function AsciiField(props: AsciiFieldProps) {
+  if (props.variant === "frames") {
+    const { variant: _variant, ...rest } = props;
+    return <AsciiFrames {...rest} />;
+  }
+  return <AsciiPattern {...props} />;
+}
+
+function AsciiPattern({
   className,
   variant = "noise",
   density = 1,
   radius = 150,
   seed = 0,
   focus,
-}: AsciiFieldProps) {
+}: AsciiPatternProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const fx = focus?.[0];
   const fy = focus?.[1];

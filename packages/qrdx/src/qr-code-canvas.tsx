@@ -20,6 +20,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { isPalettePaint } from "../types/color-helpers";
+import type { Modules } from "../types/common";
 import type { QRPropsCanvas, ReactQRElement } from "../types/react";
 import {
   DEFAULT_BGCOLOR,
@@ -32,6 +34,7 @@ import { drawFrameOnCanvas, getFrameLayout, isFrameActive } from "./frame";
 import { logoImageBox, traceLogoShape } from "./logo";
 import { capImageSettings } from "./logo-budget";
 import { clampBgRadius } from "./looks";
+import { finderModules, paletteColorsOf, paletteMasks } from "./palette";
 import { getLayoutMargin, shapeBackground, shapeDecoration } from "./qr-shape";
 import { encodeSymbol } from "./symbol";
 import {
@@ -72,6 +75,7 @@ export function QRCodeCanvas(props: QRPropsCanvas): ReactQRElement {
     eyeGradient: _eyeGradient,
     halo: _halo,
     shadow: _shadow,
+    finish: _finish,
     autoLevel,
     exactLevel,
     shape,
@@ -191,18 +195,51 @@ export function QRCodeCanvas(props: QRPropsCanvas): ReactQRElement {
         ctx.fillRect(0, 0, numCells, numCells);
       }
 
-      ctx.fillStyle = getSolidColor(fgColor, DEFAULT_FGCOLOR);
-      if (SUPPORTS_PATH2D) {
-        // $FlowFixMe: Path2D c'tor doesn't support args yet.
-        ctx.fill(new Path2D(generatePath(cells, layoutMargin)));
-        if (decoration) {
-          ctx.fill(new Path2D(generatePath(decoration, 0)));
-        }
-      } else {
-        for (const [grid, offset] of [
-          [cells, layoutMargin],
-          [decoration ?? [], 0],
-        ] as const) {
+      // A palette paints the dots a color at a time (palette.ts), the eyes
+      // in its first color; the finders are left to the first pass
+      const palette = isPalettePaint(fgColor) ? fgColor : null;
+      const passes: [Modules, number, string][] = palette
+        ? [
+            ...paletteMasks(cells, palette).map(
+              (mask, index): [Modules, number, string] => [
+                mask,
+                layoutMargin,
+                paletteColorsOf(palette)[index] as string,
+              ]
+            ),
+            ...(decoration
+              ? paletteMasks(decoration, palette, { plain: true }).map(
+                  (mask, index): [Modules, number, string] => [
+                    mask,
+                    0,
+                    paletteColorsOf(palette)[index] as string,
+                  ]
+                )
+              : []),
+            [
+              finderModules(cells),
+              layoutMargin,
+              paletteColorsOf(palette)[0] as string,
+            ],
+          ]
+        : [
+            [cells, layoutMargin, getSolidColor(fgColor, DEFAULT_FGCOLOR)],
+            ...(decoration
+              ? [
+                  [decoration, 0, getSolidColor(fgColor, DEFAULT_FGCOLOR)] as [
+                    Modules,
+                    number,
+                    string,
+                  ],
+                ]
+              : []),
+          ];
+      for (const [grid, offset, color] of passes) {
+        ctx.fillStyle = color;
+        if (SUPPORTS_PATH2D) {
+          // $FlowFixMe: Path2D c'tor doesn't support args yet.
+          ctx.fill(new Path2D(generatePath(grid, offset)));
+        } else {
           grid.forEach((row, rdx) => {
             row.forEach((cell, cdx) => {
               if (cell) {

@@ -22,23 +22,24 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import { GridLines } from "@/components/fx";
 import { ClientContent } from "@/components/i18n/client-content";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { NeedsSetupNote } from "@/components/needs-setup";
 import { Breadcrumbs } from "@/components/sections/breadcrumbs";
+import { CELL_PAD, TEXT_CELL_PAD } from "@/components/sections/frame";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
 import { IntegrationAction } from "@/components/sections/integrations/integration-action";
 import { IntegrationCard } from "@/components/sections/integrations/integration-card";
 import { IntegrationLogo } from "@/components/sections/integrations/integration-logo";
 import { resolveAction } from "@/components/sections/integrations/resolve-action";
-import { SectionStrip } from "@/components/sections/section-strip";
+import { SectionHeader } from "@/components/sections/section-header";
 import { ruledGridClass } from "@/components/sections/tools/cards";
 import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
 import {
   ITEM_TITLE,
   PAGE_TITLE,
+  SECTION_LEDE,
   SECTION_TITLE,
 } from "@/components/sections/type-scale";
 import { getFeatures, isPathAvailable } from "@/lib/feature-availability";
@@ -109,15 +110,16 @@ const linkClass =
   "font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground";
 
 /**
- * A section of the page: its name on a strip, then its heading and content
- * in a band (`band`, the default) or rail to rail (`band={false}`, for a
- * ruled grid), with the heading in its own band above.
+ * A section of the page: its name on the strip, its heading block, then its
+ * content in a band (`band`, the default) or rail to rail (`band={false}`,
+ * for ruled cells).
  */
 function Section({
   id,
   name,
   title,
   description,
+  action,
   band = true,
   children,
 }: {
@@ -126,33 +128,20 @@ function Section({
   name: string;
   title: string;
   description?: string;
+  /** A link at the right of the heading ("All integrations"). */
+  action?: ReactNode;
   band?: boolean;
   children: ReactNode;
 }) {
-  const heading = (
-    <div className="flex flex-col gap-2">
-      <h2 id={id} className={SECTION_TITLE}>
-        {title}
-      </h2>
-      {description && (
-        <p className="text-muted-foreground text-pretty">{description}</p>
-      )}
-    </div>
-  );
   return (
     <section aria-labelledby={id} className="flex w-full scroll-mt-20 flex-col">
-      <SectionStrip label={name} />
-      {band ? (
-        <div className="flex flex-col gap-8 px-10 py-12 md:py-14">
-          {heading}
-          {children}
-        </div>
-      ) : (
-        <>
-          <div className="px-10 pt-12 pb-8 md:pt-14">{heading}</div>
-          {children}
-        </>
-      )}
+      <SectionHeader eyebrow={name} action={action}>
+        <h2 id={id} className={SECTION_TITLE}>
+          {title}
+        </h2>
+        {description && <p className={SECTION_LEDE}>{description}</p>}
+      </SectionHeader>
+      {band ? <div className="p-10">{children}</div> : children}
     </section>
   );
 }
@@ -235,9 +224,8 @@ export default async function IntegrationDetailPage({
     <main className="flex w-full flex-col divide-y divide-border">
       <JsonLd data={breadcrumbSchema(trail)} />
 
-      <header className="relative isolate overflow-hidden">
-        <GridLines className="-z-10" />
-        <div className="flex flex-col gap-8 px-10 pt-8 pb-10 md:pt-10 md:pb-12">
+      <header>
+        <div className="flex flex-col gap-8 px-10 pt-8 pb-10 md:pt-10 md:pb-14">
           <Breadcrumbs align="start" items={crumbs} />
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start">
@@ -290,10 +278,20 @@ export default async function IntegrationDetailPage({
         </div>
       </header>
 
-      {/* About: the text, with the facts about the integration beside it. */}
-      <Section id="about" name={sections("about")} title={t("about")}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
-          <div className="flex min-w-0 flex-col gap-5">
+      {/* About: the text and, beside it, the facts, as two ruled cells. */}
+      <Section
+        id="about"
+        name={sections("about")}
+        title={t("about")}
+        band={false}
+      >
+        <div className="mx-6 grid gap-px bg-border lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-5 bg-background",
+              TEXT_CELL_PAD,
+            )}
+          >
             <div className="flex max-w-3xl flex-col gap-3 text-base leading-relaxed text-muted-foreground text-pretty">
               {catalogParagraphs(entry, getFeatures()).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -309,7 +307,7 @@ export default async function IntegrationDetailPage({
               </Link>
             )}
           </div>
-          <dl className="flex flex-col divide-y self-start border-y">
+          <dl className="flex flex-col divide-y bg-background px-6 py-4 md:px-8">
             <MetaRow label={t("type")}>
               {labels.kinds[entry.kind]}
               <span className="mt-0.5 block text-xs font-normal leading-relaxed text-muted-foreground">
@@ -388,7 +386,8 @@ export default async function IntegrationDetailPage({
             <li
               key={capability.title}
               className={cn(
-                "flex flex-col gap-1.5 bg-background px-4 py-6",
+                "flex flex-col gap-1.5 bg-background",
+                CELL_PAD,
                 all.length !== 3 &&
                   all.length % 2 === 1 &&
                   index === all.length - 1 &&
@@ -407,20 +406,24 @@ export default async function IntegrationDetailPage({
       </Section>
 
       {related.length > 0 && (
-        <section aria-labelledby="related" className="flex w-full flex-col">
-          <SectionStrip label={sections("related")} />
-          <div className="flex flex-wrap items-end justify-between gap-3 px-10 pt-12 pb-8 md:pt-14">
-            <h2 id="related" className={SECTION_TITLE}>
-              {t("related")}
-            </h2>
+        <Section
+          id="related"
+          name={sections("related")}
+          title={t("related")}
+          band={false}
+          action={
             <Link
               href="/integrations"
-              className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {t("all")}
-              <ArrowRight aria-hidden className="size-4" />
+              <ArrowRight
+                aria-hidden
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
-          </div>
+          }
+        >
           <ClientContent data={CARD_CONTENT}>
             <ul className={cn("mx-6", ruledGridClass(related.length))}>
               {related.map((item) => (
@@ -433,7 +436,7 @@ export default async function IntegrationDetailPage({
               ))}
             </ul>
           </ClientContent>
-        </section>
+        </Section>
       )}
     </main>
   );

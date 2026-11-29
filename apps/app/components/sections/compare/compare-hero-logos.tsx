@@ -20,7 +20,7 @@ export function CompareHeroLogos({ slug, competitor }: CompareHeroLogosProps) {
   return (
     <div className="flex items-center gap-4 md:gap-6">
       <div className={ENTER}>
-        <span className="grid size-20 place-items-center rounded-full bg-white p-5 text-neutral-950 shadow-lg ring-1 shadow-black/5 ring-black/5 md:size-24 md:p-6 dark:shadow-black/40 dark:ring-white/10">
+        <span className="grid size-20 place-items-center rounded-full bg-white p-5 text-neutral-950 ring-1 ring-black/10 md:size-24 md:p-6 dark:ring-white/10">
           <QrdxLogo className="size-full" />
           <span className="sr-only">QRdx</span>
         </span>
@@ -34,12 +34,7 @@ export function CompareHeroLogos({ slug, competitor }: CompareHeroLogosProps) {
         </Badge>
       </div>
       <div className={cn(ENTER, "delay-160")}>
-        <CompetitorLogo
-          className="shadow-lg shadow-black/5 dark:shadow-black/40"
-          name={competitor}
-          size="lg"
-          slug={slug}
-        />
+        <CompetitorLogo name={competitor} size="lg" slug={slug} />
       </div>
     </div>
   );

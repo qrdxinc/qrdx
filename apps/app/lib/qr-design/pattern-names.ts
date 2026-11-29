@@ -34,6 +34,8 @@ export const BODY_PATTERNS: { id: BodyPattern; name: string }[] = [
   { id: "heart", name: "Heart" },
   { id: "pacman", name: "Pacman" },
   { id: "circle-mixed", name: "Mixed" },
+  { id: "stitch", name: "Stitch" },
+  { id: "pixel", name: "Pixel" },
 ];
 
 // Every offered eye frame (curly was retired: it doesn't scan reliably;

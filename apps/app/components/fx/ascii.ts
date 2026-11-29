@@ -21,10 +21,14 @@ import {
 } from "./engine";
 import { type Atlas, buildAtlas, monoFamily } from "./glyphs";
 
-/** A cell: glyph index into `chars` (0 = blank) and alpha (0…1). */
+/**
+ * A cell: glyph index into `chars` (0 = blank), alpha (0…1) and tone (0 the
+ * element's colour, 1 the accent of `AsciiSpec.accent`).
+ */
 export interface Cell {
   g: number;
   a: number;
+  t: number;
 }
 
 export interface AsciiSpec {
@@ -61,6 +65,13 @@ export interface AsciiSpec {
   tone?: (dark: boolean) => void;
   /** Slow ambient motion (rain, scan) that repaints a few cells over time. */
   ambient?: AsciiAmbient;
+  /**
+   * A CSS colour (e.g. "var(--primary)") for cells whose tone is 1, read in
+   * the element's context, so a frame set can mark one thing in the accent.
+   */
+  accent?: string;
+  /** Called after every paint with how long it took, ms (the gallery's readout). */
+  onPaint?: (ms: number) => void;
 }
 
 /** An inclusive range of cells. */
@@ -82,6 +93,16 @@ export interface AsciiAmbient {
   live: (col: number, row: number, now: number, out: Cell) => void;
   /** The moment shown as a still frame under reduced motion. */
   still: number;
+  /**
+   * Receives handles to wake the loop and to repaint the whole canvas now
+   * (a frame player calls them after play, pause, replay and seek).
+   */
+  bind?: (ctl: { wake: () => void; repaint: () => void }) => void;
+  /**
+   * Told when the motion may run (on screen, tab visible) and when it may
+   * not, so a clock can pause and resume instead of jumping ahead.
+   */
+  playing?: (on: boolean, now: number) => void;
 }
 
 const INTRO_MS = 1100;
@@ -118,21 +139,38 @@ export function mountAscii(
   let ox = 0;
   let oy = 0;
   let color: RGB = [128, 128, 128];
+  let accent: RGB | null = null;
   let gain = 1;
   let family = "monospace";
   let atlas: Atlas | null = null;
+  let accentAtlas: Atlas | null = null;
   let glyphs = new Uint8Array(0);
   let alphas = new Float32Array(0);
+  let tones = new Uint8Array(0);
   let visible = false;
   let px = -1e4;
   let py = -1e4;
   let energy = 0;
   let introStart = -1;
   let introDone = !runIntro;
-  const cell: Cell = { g: 0, a: 0 };
+  const cell: Cell = { g: 0, a: 0, t: 0 };
+
+  /** The accent colour, resolved where the canvas sits (CSS variables included). */
+  const readAccent = (): RGB | null => {
+    if (!spec.accent) return null;
+    const probe = document.createElement("span");
+    probe.style.color = spec.accent;
+    probe.style.position = "absolute";
+    probe.style.visibility = "hidden";
+    (canvas.parentElement ?? host).appendChild(probe);
+    const rgb = readColor(probe, color);
+    probe.remove();
+    return rgb;
+  };
 
   const readTheme = () => {
     color = readColor(canvas);
+    accent = readAccent();
     const dark = luminance(color) > 0.5;
     // Light text on dark needs a touch less alpha than dark text on light.
     gain = dark ? 1 : 1.15;
@@ -140,23 +178,24 @@ export function mountAscii(
   };
 
   const rebuildAtlas = () => {
-    atlas = buildAtlas(
-      spec.chars,
-      Math.round(cellW * dpr),
-      Math.round(cellH * dpr),
-      family,
-      color,
-    );
+    const cw = Math.round(cellW * dpr);
+    const ch = Math.round(cellH * dpr);
+    atlas = buildAtlas(spec.chars, cw, ch, family, color);
+    accentAtlas = accent
+      ? buildAtlas(spec.chars, cw, ch, family, accent)
+      : null;
   };
 
   const computeBase = () => {
     const n = cols * rows;
     glyphs = new Uint8Array(n);
     alphas = new Float32Array(n);
+    tones = new Uint8Array(n);
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         cell.g = 0;
         cell.a = 0;
+        cell.t = 0;
         spec.base(c, r, cols, rows, cell);
         // Reduced motion bakes one moment of the ambient motion into the still.
         if (reduced && spec.ambient)
@@ -164,6 +203,7 @@ export function mountAscii(
         const i = r * cols + c;
         glyphs[i] = cell.g;
         alphas[i] = cell.a;
+        tones[i] = cell.t;
       }
     }
   };
@@ -180,19 +220,21 @@ export function mountAscii(
     r: number,
     g: number,
     a: number,
+    t = 0,
   ) => {
-    if (!atlas || g <= 0 || a <= 0.003) return;
+    const sheet = t ? (accentAtlas ?? atlas) : atlas;
+    if (!sheet || g <= 0 || a <= 0.003) return;
     target.globalAlpha = Math.min(1, a * gain);
     target.drawImage(
-      atlas.canvas,
-      g * atlas.cw,
+      sheet.canvas,
+      g * sheet.cw,
       0,
-      atlas.cw,
-      atlas.ch,
+      sheet.cw,
+      sheet.ch,
       x0 + c * cw,
       y0 + r * chh,
-      atlas.cw,
-      atlas.ch,
+      sheet.cw,
+      sheet.ch,
     );
   };
 
@@ -204,7 +246,7 @@ export function mountAscii(
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const i = r * cols + c;
-        blit(bctx, c, r, glyphs[i] ?? 0, alphas[i] ?? 0);
+        blit(bctx, c, r, glyphs[i] ?? 0, alphas[i] ?? 0, tones[i] ?? 0);
       }
     }
     bctx.globalAlpha = 1;
@@ -229,7 +271,8 @@ export function mountAscii(
           (c / Math.max(cols, 1)) * 0.82 + (r / Math.max(rows, 1)) * 0.18;
         const i = r * cols + c;
         const a = alphas[i] ?? 0;
-        if (k < front - INTRO_BAND) blit(ctx, c, r, glyphs[i] ?? 0, a);
+        if (k < front - INTRO_BAND)
+          blit(ctx, c, r, glyphs[i] ?? 0, a, tones[i] ?? 0);
         else if (k < front) {
           const g = glyphs[i] ?? 0;
           if (g > 0 || (c + r) % 3 === 0)
@@ -275,8 +318,9 @@ export function mountAscii(
         stamp[i] = frameId;
         cell.g = glyphs[i] ?? 0;
         cell.a = alphas[i] ?? 0;
+        cell.t = tones[i] ?? 0;
         ambient.live(c, r, now, cell);
-        blit(ctx, c, r, cell.g, cell.a);
+        blit(ctx, c, r, cell.g, cell.a, cell.t);
       }
     }
   };
@@ -295,6 +339,12 @@ export function mountAscii(
   };
 
   const render = (now: number, force = false) => {
+    const t0 = spec.onPaint ? performance.now() : 0;
+    paint(now, force);
+    if (spec.onPaint) spec.onPaint(performance.now() - t0);
+  };
+
+  const paint = (now: number, force = false) => {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     if (introStart >= 0 && !introDone) {
@@ -340,6 +390,7 @@ export function mountAscii(
         const i = r * cols + c;
         cell.g = glyphs[i] ?? 0;
         cell.a = alphas[i] ?? 0;
+        cell.t = tones[i] ?? 0;
         ambient?.live(c, r, now, cell);
         const cx = (x0 + (c + 0.5) * cw) / dpr;
         const d = Math.hypot(cx - px, cy - py);
@@ -348,7 +399,7 @@ export function mountAscii(
           const wave = 0.5 + 0.5 * Math.sin(d * 0.11 - phase);
           spec.hot(c, r, t, wave, cell);
         }
-        blit(ctx, c, r, cell.g, cell.a);
+        blit(ctx, c, r, cell.g, cell.a, cell.t);
       }
     }
     ctx.globalAlpha = 1;
@@ -390,9 +441,17 @@ export function mountAscii(
         ambient.wait(now),
         0,
       );
-      schedule(wait);
+      // An ambient with nothing more to show (a set that played once) sleeps
+      // until something wakes it.
+      if (Number.isFinite(wait)) schedule(wait);
     }
     return false;
+  });
+  ambient?.bind?.({
+    wake: () => loop.wake(),
+    repaint: () => {
+      if (atlas) render(performance.now(), true);
+    },
   });
 
   let lastAmbient = -1e9;
@@ -408,7 +467,16 @@ export function mountAscii(
     window.clearTimeout(timer);
     timer = 0;
   };
+  let playingOn = false;
+  /** Tells the ambient whether its motion may run now. */
+  const syncPlaying = () => {
+    const on = visible && !document.hidden;
+    if (on === playingOn) return;
+    playingOn = on;
+    ambient?.playing?.(on, performance.now());
+  };
   const onPageVisibility = () => {
+    syncPlaying();
     if (document.hidden) {
       loop.stop();
       unschedule();
@@ -459,6 +527,7 @@ export function mountAscii(
   });
   const stopVisible = observeVisibility(canvas, (v) => {
     visible = v;
+    syncPlaying();
     if (!v) {
       loop.stop();
       unschedule();

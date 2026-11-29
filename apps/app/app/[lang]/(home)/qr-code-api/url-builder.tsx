@@ -15,9 +15,11 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@repo/design-system/components/ui/toggle-group";
+import { cn } from "@repo/design-system/lib/utils";
 import { ExportSquare } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
+import { CELL_PAD } from "@/components/sections/frame";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
 import {
   type ApiQuery,
@@ -138,8 +140,8 @@ export function UrlBuilder({
   const snippets = apiSnippets(apiBase, query);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <div className="flex flex-col gap-5 self-start rounded-xl border border-border bg-card p-5">
+    <div className="grid gap-px bg-border lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className={cn("flex flex-col gap-5 bg-background", CELL_PAD)}>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor={`${id}-data`}>{t("data")}</Label>
           <Input
@@ -285,10 +287,12 @@ export function UrlBuilder({
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-card p-5">
+      <div
+        className={cn("flex min-w-0 flex-col gap-4 bg-background", CELL_PAD)}
+      >
         <div
           aria-live="polite"
-          className="flex min-h-64 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted/40 p-4"
+          className="flex min-h-64 items-center justify-center overflow-hidden border border-border bg-muted/40 p-4"
         >
           {preview && !failed ? (
             // The live API response; never page markup.
@@ -312,10 +316,22 @@ export function UrlBuilder({
         {(query.format === "tiff" || query.format === "tiff-cmyk") && (
           <p className="text-xs text-muted-foreground">{t("tiffPreview")}</p>
         )}
-        <CodeSnippet code={snippets.url} label={t("url")} wrap />
-        <CodeSnippet code={snippets.html} label={t("html")} wrap />
-        <CodeSnippet code={snippets.markdown} label={t("markdown")} wrap />
-        <CodeSnippet code={snippets.curl} label={t("curl")} wrap />
+        {(
+          [
+            [snippets.url, t("url")],
+            [snippets.html, t("html")],
+            [snippets.markdown, t("markdown")],
+            [snippets.curl, t("curl")],
+          ] as const
+        ).map(([code, label]) => (
+          <CodeSnippet
+            key={label}
+            code={code}
+            label={label}
+            wrap
+            className="rounded-none"
+          />
+        ))}
         <Button asChild className="self-start" variant="outline">
           <a
             href={valid ? snippets.url : undefined}

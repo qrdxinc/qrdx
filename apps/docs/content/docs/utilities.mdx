@@ -8,7 +8,7 @@ These helpers are the small functions the renderer and the scan score use, expor
 
 | Function | Returns | Notes |
 | --- | --- | --- |
-| `getSolidColor(color, fallback?)` | `string` | One color that stands for a `ColorConfig`: the string, a solid's `color`, a gradient's first stop, an image fill's `underlay`, else `fallback` (`"#000000"`) |
+| `getSolidColor(color, fallback?)` | `string` | One color that stands for a `ColorConfig`: the string, a solid's `color`, a gradient's first stop, a palette's first color, an image fill's `underlay`, else `fallback` (`"#000000"`) |
 | `getContrastRatio(a, b)` | `number` | The WCAG contrast ratio between two CSS colors, 1 to 21. See-through colors are composited over white first. Returns 1 when a color cannot be parsed |
 | `getContrastLevel(ratio)` | `{ level, warning, message }` | `AAA` from 7, `AA` from 4.5, `AA Large` from 3 (with `warning: true`), `Fail` below 3 |
 | `getLuminance(r, g, b)` | `number` | Relative luminance of an sRGB color, 0 to 1 |
@@ -124,7 +124,8 @@ if (SUPPORTS_PATH2D) {
 
 ## Other helpers
 
-- `getColorString(color)` and `normalizeColorConfig(color)` turn the forms of `ColorConfig` into one another; `isGradient(color)` and `isImagePaint(color)` tell them apart.
+- `getColorString(color)` and `normalizeColorConfig(color)` turn the forms of `ColorConfig` into one another; `isGradient(color)`, `isImagePaint(color)` and `isPalettePaint(color)` tell them apart.
+- `paletteShades(color, count)` builds `count` shades of one color (2 to 8, darker as they go, each reading on white) for a `tones` [palette](/docs/features/colors-gradients#palettes); `paletteIndexMap(modules, paint)` says which color each module takes, and `paletteModuleScale(scale, pattern)` the smallest dot size a pattern keeps with a palette.
 - `sanitizeFrameText(text)` and `isLatin1Text(text)` apply the frame label rules (24 characters; Latin-1 for PDF and EPS).
 - `decodePNGPixels(bytes)` reads an 8-bit PNG into RGBA pixels with no DOM, for `createQRArtImage`, `createQRSilhouette` or `scanQRPixels` in Node.
 - `rgbToCmyk(color)` is the conversion the CMYK print files use.

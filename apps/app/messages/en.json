@@ -399,16 +399,22 @@
         "none": "No frame",
         "border": "Border"
       },
-      "more": "The full playground adds {bodyPatterns, number} body patterns, {eyeShapes, number} eye shapes, {eyeCentres, number} eye centers, any colors and gradients, logos, frames and PNG, SVG, PDF, EPS or TIFF downloads.",
+      "more": "The full playground adds {bodyPatterns, number} body patterns, {eyeShapes, number} eye shapes, {eyeCentres, number} eye centers, any colors and gradients, your own logo, frames and PNG, SVG, PDF, EPS or TIFF downloads.",
       "customize": "Customize in the playground",
       "qrLabel": "QR code for {value}",
-      "empty": "Type a link to see your QR code."
+      "empty": "Type a link to see your QR code.",
+      "logo": "Logo",
+      "logos": {
+        "none": "None",
+        "mark": "Example logo"
+      }
     },
     "gallery": {
       "title": "Made with QRdx",
       "description": "Real QRdx codes with sample content. Scan any of them, or open one to make it yours.",
       "seeAll": "See all",
-      "showMore": "Show more"
+      "showMore": "Show more",
+      "eyebrow": "Gallery"
     },
     "useCases": {
       "eyebrow": "Use cases",
@@ -508,8 +514,36 @@
       "developers": {
         "eyebrow": "Developers",
         "title": "Built for developers",
-        "description": "Render codes with the qrdx React library, get images from a URL with the image API, or let Claude, Cursor and VS Code make them through the MCP server. You can also self-host the app, which is open source under the AGPL-3.0.",
-        "link": "Developer docs"
+        "description": "Get a code from a URL with the image API, render one with the qrdx React library, or let Claude, Cursor and VS Code make them through the MCP server. The app is open source under the AGPL-3.0 and you can self-host it.",
+        "link": "Developer docs",
+        "tabs": {
+          "label": "Developer tools",
+          "api": "Image API",
+          "mcp": "MCP server"
+        },
+        "apiCaption": "The same renderer the playground uses, as an SVG",
+        "mcpCaption": "An assistant with the QRdx MCP server"
+      },
+      "keep": {
+        "eyebrow": "Dynamic",
+        "title": "Print once. Change the link whenever you like.",
+        "description": "The printed code never changes. Where it leads is yours to change, and it keeps working whatever happens to your plan."
+      },
+      "measure": {
+        "eyebrow": "Measure",
+        "title": "Know it scans before you print, then see every scan after",
+        "description": "Check a design against a real decoder, print it big enough for the distance, and count the scans that come in."
+      },
+      "build": {
+        "eyebrow": "Build",
+        "title": "Hundreds of codes, hosted pages and an API",
+        "description": "Make codes from a spreadsheet, give each one a page to open, and draw them from your own code or an AI assistant."
+      },
+      "hostedPages": {
+        "eyebrow": "Hosted pages",
+        "title": "A page for every code",
+        "description": "Give a dynamic code a hosted mobile page: a link list, a menu, a vCard, a coupon, an event or a form, from {types, number} page types. You build it in the editor, with no website of your own.",
+        "link": "About hosted pages"
       }
     },
     "video": {
@@ -575,6 +609,19 @@
           "answer": "Pro ({proMonthly}/mo or {proYearly}/yr) adds unlimited dynamic codes and hosted pages, your full scan history, {customDomains, select, yes {5 custom domains, } other {}}teams of up to 3, smart routing, A/B tests, UTM tags, pixels, email alerts and a weekly digest, and link controls such as passwords and expiry dates. Business ({businessMonthly}/mo or {businessYearly}/yr) adds white-label pages with custom CSS, {customDomains, select, yes {25 custom domains, } other {}}unlimited team members, conversion tracking, webhooks and Slack or Discord alerts. Creating, customizing and downloading static QR codes stays free."
         }
       }
+    },
+    "proof": {
+      "guaranteeLabel": "Guarantee",
+      "guarantee": "Dynamic codes keep redirecting on every plan, after a downgrade, a failed payment or a cancellation.",
+      "guaranteeLink": "The Never-Hostage Guarantee"
+    },
+    "people": {
+      "eyebrow": "People",
+      "title": "People who print with QRdx",
+      "description": "In their own words, each linked to the post it came from.",
+      "draft": "Draft, awaiting approval",
+      "quoteToCome": "Quote to come",
+      "openPost": "Open the post"
     }
   },
   "pricing": {
@@ -774,6 +821,7 @@
       "eyebrow": "On every plan, including Free",
       "title": "The Never-Hostage Guarantee",
       "description": "Printed codes outlive subscriptions. Whatever happens to your plan, the codes you printed keep working.",
+      "lede": "On every plan, including Free: whatever happens to your plan, the codes you printed keep working.",
       "link": "Read the full guarantee",
       "promises": {
         "static": {
@@ -1312,6 +1360,7 @@
     "tools": "Tools",
     "seeAll": "See all",
     "faq": "FAQ",
+    "faqElse": "Something else? Email <link>{email}</link>",
     "designFree": "Design a free QR code",
     "createDynamic": "Create a dynamic code",
     "newTag": "New",
@@ -1521,6 +1570,10 @@
       "title": "Free QR code tools",
       "intro": "Small, focused tools for the jobs around a QR code: making many at once, sizing them for print and checking that they scan, plus a barcode generator for products and labels. They are free, need no account and run in your browser.",
       "listLabel": "Tools",
+      "jobsTitle": "Make, size and check codes",
+      "jobsLede": "Hundreds of codes from one file, the smallest size that still scans from where people stand, and a check of a code you already have.",
+      "moreTitle": "One code at a time",
+      "moreLede": "A scanner with a link preview, generators for Wi-Fi, contact cards, barcodes and every QR type, and an image API.",
       "items": {
         "scanner": {
           "title": "QR code scanner",
@@ -1576,7 +1629,18 @@
       "cliLink": "qrdx batch in the CLI",
       "apiLink": "Free QR code API",
       "toolLabel": "Bulk QR code generator",
+      "demo": {
+        "example": "Example",
+        "file": "tables.csv",
+        "rows": "{count, plural, one {# row} other {# rows}}",
+        "waiting": "Drop a CSV",
+        "landed": "Reading the file",
+        "reading": "Row {row, number} of {count, number}",
+        "done": "{count, number} codes · zip",
+        "label": "An example: a CSV of {count, number} links becomes {count, number} QR codes, one for each row."
+      },
       "howTitle": "How it works",
+      "howLede": "From a spreadsheet to a zip of codes, without the file leaving your browser.",
       "steps": {
         "prepare": {
           "title": "Prepare a CSV",
@@ -1685,6 +1749,7 @@
       "intro2": "It goes beyond the simple distance ÷ 10 rule by accounting for how dense your code is: a long link or a vCard needs more modules than a short URL, so each module, and the whole code, must be printed bigger.",
       "toolLabel": "Print size calculator",
       "howTitle": "How the size is calculated",
+      "howLede": "Three steps, from what the code holds and how far away it is read to its printed size.",
       "how1": "The content decides the QR version. The calculator picks the smallest version (1 to 40) that holds your text at the chosen error-correction level, using the same capacity tables as the QRdx encoder. Version n is 17 + 4n modules wide.",
       "how2": "The distance decides the module size. The {ratio, number}:1 rule of thumb is treated as describing a simple {reference, number, ::group-off} × {reference, number} code, so each module must be at least distance ÷ ({divisor, number}), and never less than {minimum, number} mm.",
       "how3": "Module size × modules per side gives the code size. Adding {quiet, number} blank modules on each side gives the space the code needs on the page.",
@@ -1765,6 +1830,7 @@
       "intro2": "The checker decodes the code, then shrinks and blurs it the way a phone camera would and tests it again at several sizes, with checks for contrast, clear space and resolution. Everything happens in your browser.",
       "toolLabel": "QR code scan checker",
       "testsTitle": "What the checker tests",
+      "testsLede": "Each picture is tested the way a phone camera would see it.",
       "test1": "Decoding at 96, 160 and 320 pixels wide with simulated camera blur: roughly a small or distant print, normal phone distance and a close-up.",
       "test2": "Contrast between the dark and light modules, measured from the image pixels.",
       "test3": "Polarity: light codes on dark backgrounds are not read by every scanner app.",
@@ -3056,6 +3122,8 @@
     },
     "more": {
       "label": "AI assistants and plugins",
+      "title": "In your AI assistant and your other apps",
+      "lede": "The MCP server and the plugins have pages of their own.",
       "mcpEyebrow": "MCP server · free, no account",
       "mcpTitle": "Use QRdx from AI assistants",
       "mcpDescription": "Claude, ChatGPT, Cursor, VS Code and other MCP apps make styled QR codes and Wi-Fi, contact and email payloads in the chat.",
@@ -3287,6 +3355,17 @@
     "title": "Free QR code API",
     "intro1": "Put a QR code anywhere a URL can go. One GET request to api.qrdx.dev returns the image itself: no account, no API key, no SDK. Colors, shapes, error correction and a logo go in the query string.",
     "intro2": "It draws with the same open-source engine as the QRdx playground. The same query always returns the same bytes, so responses are cached for a year and an image in a README, an email or a web page is served from the cache after the first request.",
+    "demoEyebrow": "Request",
+    "demoTitle": "One request, one SVG",
+    "demoDescription": "A plain GET returns the image. This is the API's real response to the request below, drawn element by element.",
+    "demo": {
+      "request": "request",
+      "status": "200 OK · image/svg+xml · {kilobytes} KB",
+      "response": "response",
+      "elements": "{shown, number} of {total, number} elements",
+      "urlLabel": "image URL",
+      "codeLabel": "The QR code in the response"
+    },
     "facts": {
       "noKey": "No key or signup",
       "rateLimit": "{perMinute, number} requests a minute per IP",
@@ -3442,6 +3521,7 @@
     "docsLink": "Dynamic QR code docs",
     "howEyebrow": "How it works",
     "howTitle": "A short link you can point somewhere else",
+    "howDescription": "The printed code holds a short link. Change where the link goes and the same code opens the new page.",
     "steps": {
       "create": {
         "title": "Create the code",
@@ -3454,6 +3534,36 @@
       "change": {
         "title": "Change it when you need to",
         "body": "Edit the destination and the next scan opens the new page. Each scan gets a 302 redirect that browsers don't cache, so a phone that scanned last week doesn't remember the old address."
+      }
+    },
+    "scansEyebrow": "Scans",
+    "scansTitle": "Every scan is counted",
+    "scansDescription": "Each scan opens the destination and adds one to the code's chart.",
+    "demos": {
+      "printedOnce": {
+        "example": "Example",
+        "label": "A printed QR code. It is never redrawn.",
+        "caption": "Scan for the menu",
+        "printedOnce": "printed once",
+        "sameCode": "same code · {count, number} destinations",
+        "opens": "opens",
+        "change": "Change",
+        "changeLabel": "Change where the code opens",
+        "save": "Save",
+        "saveLabel": "Save the new destination"
+      },
+      "scanLanding": {
+        "example": "Example numbers",
+        "codeLabel": "A printed QR code",
+        "landed": "A scan landed",
+        "scans": "scans, last {span}",
+        "spanWeek": "7 days",
+        "spanMonth": "30 days",
+        "chart": "Example chart: {total, number} scans over the last {span}",
+        "dayFirst": "{count, plural, one {# day ago} other {# days ago}}",
+        "dayLast": "today",
+        "range": "range",
+        "rangeLabel": "Chart range"
       }
     },
     "featuresEyebrow": "Features",
@@ -5508,6 +5618,17 @@
         "centerShapes": "center shapes",
         "errorCorrection": "Error correction"
       },
+      "finishControl": {
+        "finish": "Finish",
+        "flat": "Flat",
+        "gloss": "Gloss",
+        "clay": "Clay",
+        "keycap": "Keycap",
+        "studs": "Studs",
+        "blocks": "Blocks",
+        "notVisibleHere": "Not visible here",
+        "shadesOfTheDotColor": "Shades of the dot color give each dot a shiny, soft, raised or stacked look. Every finish scans wherever the flat dots do."
+      },
       "sidePanel": {
         "closeTitle": "Close {title}"
       },
@@ -5555,7 +5676,13 @@
         "across": "Across",
         "down": "Down",
         "opacity": "Opacity",
-        "color": "Color"
+        "color": "Color",
+        "atFullOpacity": "At full opacity it's a second ink, like a two-color print laid slightly out of register. A dark ink is drawn more see-through so the code still scans.",
+        "softShadow": "Soft shadow",
+        "offsetPrint": "Offset print",
+        "drawnAt": "Drawn at {opacity} instead of {picked} so the code still scans. For {picked}, pick a lighter ink:",
+        "useLighterInk": "Use {color}, the closest ink drawn as picked",
+        "blocksFinish": "A shadow isn't drawn under the blocks finish: the blocks' side faces already reach into the gaps between dots, and a shifted copy on them is missed by strict decoders. Pick another finish to show it."
       }
     },
     "customTextarea": {
@@ -5780,6 +5907,33 @@
         "removeStopDelete": "Remove stop (Delete)",
         "aGradientKeepsMinStops": "A gradient keeps {MIN_STOPS, number} stops"
       },
+      "paletteEditor": {
+        "colors": "Palette colors",
+        "colorValueColor": "Color {value, number}, {color}",
+        "addAColor": "Add a color",
+        "upToMaxColors": "A palette holds up to {max, number} colors",
+        "removeTheSelectedColor": "Remove the selected color",
+        "removeColorDelete": "Remove color (Delete)",
+        "aPaletteKeepsMinColors": "A palette keeps {min, number} colors",
+        "howTheColorsAreHandedOut": "How the colors are handed out",
+        "modes": {
+          "groups": "Groups",
+          "modules": "Dots",
+          "rows": "Rows",
+          "tones": "Tones"
+        },
+        "modeHints": {
+          "groups": "Each run of joined dots takes one color",
+          "modules": "Each dot takes its own color",
+          "rows": "Bands of color from top to bottom",
+          "tones": "Soft patches of color across the code"
+        },
+        "shuffle": "Shuffle",
+        "shuffleHint": "Move the colors around",
+        "shadesOfThisColor": "Shades of this color",
+        "shadesHint": "Replace the colors with shades of the selected one",
+        "presets": "Preset palettes"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "Paint a picture through these shapes. PNG, JPEG or WebP, up to 10 MB.",
         "chooseAPicture": "Choose a picture",
@@ -5834,6 +5988,7 @@
           "linear": "Linear",
           "radial": "Radial",
           "angular": "Angular",
+          "palette": "Palette",
           "image": "Image"
         },
         "sources": {
@@ -5843,7 +5998,8 @@
           "theme": "Theme",
           "suggested": "Defaults"
         },
-        "imageOpacity": "Image · {percent, number}%"
+        "imageOpacity": "Image · {percent, number}%",
+        "paletteSummary": "Palette · {count, number} colors"
       }
     },
     "photoScanDialog": {
@@ -6562,6 +6718,37 @@
       "tooMany": "Too many searches. Wait a moment.",
       "signInAgain": "Sign in again to search.",
       "notWorking": "Search isn't working right now."
+    }
+  },
+  "contentPages": {
+    "blog": {
+      "title": "Blog",
+      "intro": "QR code guides, engineering deep dives and product news from QRdx",
+      "listName": "Posts",
+      "updated": "Updated",
+      "minRead": "{minutes, number} min read",
+      "readMore": "Read more",
+      "morePostsFrom": "More posts from {category}",
+      "morePostsFromBlog": "More posts from the QRdx blog"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "intro": "New features, improvements and fixes in QRdx, newest first.",
+      "releases": "Releases",
+      "comingToNpm": "Coming to npm"
+    },
+    "legal": {
+      "label": "Legal",
+      "lastUpdated": "Last updated"
+    },
+    "notFound": {
+      "label": "Not found",
+      "title": "This page could not be found",
+      "lede": "The link may be broken or the page moved. Scan the code. Or pick a way back below.",
+      "scanHint": "Go on, scan it",
+      "home": "Go home",
+      "playground": "Open the playground",
+      "docs": "Docs"
     }
   },
   "app": {

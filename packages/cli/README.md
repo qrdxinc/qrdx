@@ -40,6 +40,7 @@ qrdx generate <data> [options]
 | `--body` | | `square` | Body dot pattern |
 | `--eye` | | `square` | Corner eye pattern |
 | `--dot` | | `square` | Corner dot pattern |
+| `--finish` | | `flat` | How each dot is surfaced: `flat`, `gloss`, `clay`, `keycap`, `studs` or `blocks` |
 | `--fg` | | `#000000` | Foreground color (hex or JSON gradient) |
 | `--bg` | | `#ffffff` | Background color (hex or JSON gradient) |
 | `--eye-color` | | matches `--fg` | Corner eye color (hex or JSON gradient) |
@@ -124,9 +125,11 @@ Every style option of `generate` applies to all the codes. The file is read as a
 
 ## Patterns
 
-**Body** (`--body`): <!-- catalogue:BODY_PATTERN -->`circle`, `circle-large`, `square`, `diamond`, `circle-mixed`, `pacman`, `rounded`, `small-square`, `vertical-line`, `horizontal-line`, `liquid`, `liquid-horizontal`, `liquid-vertical`, `classy`, `classy-rounded`, `leaf`, `plus`, `hexagon`, `star`, `heart`, `random-dots`, `mosaic`, `octagon`<!-- /catalogue -->
+**Body** (`--body`): <!-- catalogue:BODY_PATTERN -->`circle`, `circle-large`, `square`, `diamond`, `circle-mixed`, `pacman`, `rounded`, `small-square`, `vertical-line`, `horizontal-line`, `liquid`, `liquid-horizontal`, `liquid-vertical`, `classy`, `classy-rounded`, `leaf`, `plus`, `hexagon`, `star`, `heart`, `random-dots`, `mosaic`, `octagon`, `stitch`, `pixel`<!-- /catalogue -->
 
 **Eye** (`--eye`): <!-- catalogue:CORNER_EYE_PATTERNS -->`square`, `rounded`, `gear`, `circle`, `diya`, `extra-rounded`, `message`, `pointy`, `leaf`, `drop`, `octagon`, `bevel`, `squircle`, `cushion`, `shield`, `petal`, `leaf-reverse`, `porthole`, `notch`, `plus`, `bud`, `bowl`<!-- /catalogue -->
+
+**Finish** (`--finish`): <!-- catalogue:MODULE_FINISHES -->`flat`, `gloss`, `clay`, `keycap`, `studs`, `blocks`<!-- /catalogue -->
 
 **Dot** (`--dot`): <!-- catalogue:CORNER_EYE_DOT_PATTERNS -->`square`, `rounded`, `circle`, `message`, `message-reverse`, `diya`, `diya-reverse`, `rounded-triangle`, `leaf`, `drop`, `plus`, `cross-rounded`, `hexagon`, `octagon`, `flower`, `heart`, `squircle`, `dots`, `extra-rounded`, `leaf-reverse`, `drop-reverse`, `cushion`<!-- /catalogue -->
 

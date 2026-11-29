@@ -12,9 +12,15 @@ Every value is also tested in the package (`packages/qrdx/tests/catalog-*.test.t
 
 ## Body patterns
 
-The shape of the data modules (`bodyPattern`, default `circle`). Connected styles (`liquid`, `classy`) merge neighboring modules into one outline. `random-dots` and `mosaic` vary per module but are deterministic: the same value always draws the same code.
+The shape of the data modules (`bodyPattern`, default `circle`). Connected styles (`liquid`, `classy`, `pixel`) merge neighboring modules into one outline. `random-dots` and `mosaic` vary per module but are deterministic: the same value always draws the same code.
 
 <QrCatalog kind="body" />
+
+## Finishes
+
+How each data module is surfaced (`finish`, default `flat`), drawn in shades of the dots' colour over any body pattern: shown here on rounded dots. Every finish reads wherever the flat dots read; its shades stop at the scan score's contrast line.
+
+<QrCatalog kind="finish" />
 
 ## Eye frames
 

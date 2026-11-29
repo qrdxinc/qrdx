@@ -3,6 +3,7 @@ import { faqSchema, JsonLd } from "@repo/design-system/components/seo/json-ld";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowDown2 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
+import { RAIL_INSET, TEXT_CELL_PAD } from "@/components/sections/frame";
 import { SectionHeader } from "@/components/sections/section-header";
 import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { siteConfig } from "@/config/site";
@@ -12,9 +13,10 @@ interface PricingFaqProps {
 }
 
 /**
- * The pricing questions, laid out like the home page's FAQ: the strip and
- * heading, then the figure and the support line beside rows divided by
- * hairlines. Native <details> keeps every answer in the server HTML.
+ * The pricing questions: the strip and the left-aligned heading block, then
+ * two ruled cells rail to rail: the figure and the support line on the
+ * left, the questions as rows divided by hairlines on the right. Native
+ * <details> keeps every answer in the server HTML.
  */
 export function PricingFaq({ faqs }: PricingFaqProps) {
   const t = useTranslations("pricing.faq");
@@ -26,17 +28,25 @@ export function PricingFaq({ faqs }: PricingFaqProps) {
       id="faq"
     >
       <JsonLd data={faqSchema(faqs)} />
-      <SectionHeader eyebrow={sections("faq")} pattern="halo">
-        <h2 className={cn(SECTION_TITLE, "text-center")} id="pricing-faq">
+      <SectionHeader eyebrow={sections("faq")} align="start">
+        <h2 className={SECTION_TITLE} id="pricing-faq">
           {t("title")}
         </h2>
-        <p className={cn(SECTION_LEDE, "text-center text-balance")}>
-          {t("description")}
-        </p>
+        <p className={SECTION_LEDE}>{t("description")}</p>
       </SectionHeader>
 
-      <div className="mx-auto grid w-full max-w-5xl gap-10 px-10 py-12 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-14 md:py-16">
-        <div className="hidden flex-col gap-4 md:flex">
+      <div
+        className={cn(
+          RAIL_INSET,
+          "grid gap-px bg-border md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]",
+        )}
+      >
+        <div
+          className={cn(
+            "hidden flex-col gap-4 bg-background md:flex",
+            TEXT_CELL_PAD,
+          )}
+        >
           <HairlineFigure figure="Question" className="aspect-[5/4] w-full" />
           <p className="text-sm text-muted-foreground text-pretty leading-relaxed">
             {t.rich("somethingElse", {
@@ -52,21 +62,21 @@ export function PricingFaq({ faqs }: PricingFaqProps) {
             })}
           </p>
         </div>
-        <div className="w-full border-t [interpolate-size:allow-keywords]">
+        <div className="flex w-full flex-col divide-y bg-background [interpolate-size:allow-keywords]">
           {faqs.map((faq) => (
             <details
-              className="group border-b [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-200 [&::details-content]:ease-out [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto motion-reduce:[&::details-content]:transition-none"
+              className="group px-6 md:px-8 [&::details-content]:h-0 [&::details-content]:overflow-hidden [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-200 [&::details-content]:ease-out [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto motion-reduce:[&::details-content]:transition-none"
               key={faq.question}
               name="pricing-faq"
             >
-              <summary className="focus-visible:border-ring focus-visible:ring-ring/50 text-foreground/85 group-open:text-foreground flex cursor-pointer list-none items-start justify-between gap-4 rounded-md py-5 text-left text-base font-medium transition-all outline-none focus-visible:ring-[3px] [&::-webkit-details-marker]:hidden">
+              <summary className="focus-visible:border-ring focus-visible:ring-ring/50 text-foreground/85 group-open:text-foreground flex cursor-pointer list-none items-start justify-between gap-4 rounded-md py-4 text-left text-base font-medium transition-all outline-none focus-visible:ring-[3px] [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <ArrowDown2
                   aria-hidden
                   className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-open:rotate-180"
                 />
               </summary>
-              <div className="pb-5 text-sm text-muted-foreground">
+              <div className="pb-4 text-sm text-muted-foreground">
                 <p className="max-w-prose leading-relaxed text-pretty">
                   {faq.answer}
                 </p>

@@ -26,9 +26,9 @@ import { workspaceHref } from "@/lib/workspace-paths";
 import { useAuthStore } from "@/store/auth-store";
 
 /**
- * The public generator, with "Save to dashboard" under its downloads. A
- * format's own page (/barcode-generator/<format>) starts on that format and
- * its example.
+ * The public generator, with "Save to dashboard" under its downloads, as
+ * two ruled cells the page insets by the rails. A format's own page
+ * (/barcode-generator/<format>) starts on that format and its example.
  */
 export function PublicBarcodeGenerator({
   format,
@@ -41,6 +41,7 @@ export function PublicBarcodeGenerator({
         format ? { format, value: getBarcodeFormat(format).example } : undefined
       }
       renderActions={(current) => <SaveBarcode current={current} />}
+      layout="ruled"
     />
   );
 }

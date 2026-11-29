@@ -60,7 +60,8 @@ import { QRCode } from "qrdx";
 | `bgRadius` | `number` | `0` | Corner radius of the background as a share of the code's width, up to `BG_RADIUS_MAX` (0.5); capped at `BG_RADIUS_QUIET_RATIO` × `margin` modules (`getBgRadiusLimit`) |
 | `backdrop` | `string` | none | Solid color outside the rounded corners (see-through without it) |
 | `halo` | `QRHalo` | none | `{ color, width }`: a light rim around the dark modules and eyes, `width` in modules (0.1 to 0.5), drawn opaque; only on an opaque background at least as light as `HALO_LIGHT_MIN` (`#d1d5db`). Any `color` is taken: one darker than `#d1d5db` or lighter than the background is drawn in the closest color between the two (`fitHaloColor`) |
-| `shadow` | `QRShadow` | none | `{ color, opacity, dx, dy }`: a see-through copy of the dark shapes under them, shifted `dx`/`dy` modules (−0.3 to 0.3) at `opacity` (0.1 to 0.4) |
+| `shadow` | `QRShadow` | none | `{ color, opacity, dx, dy }`: a copy of the dark shapes under them, shifted `dx`/`dy` modules (−`SHADOW_OFFSET_MAX` to `SHADOW_OFFSET_MAX`, 0.3) at `opacity` (0.1 to 1). Up to `SHADOW_OPACITY_PLAIN` (0.4) it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows (`getShadowRisk`) |
+| `finish` | `ModuleFinish` | `"flat"` | How each data module is surfaced, one of `MODULE_FINISHES`: `flat`, `gloss`, `clay`, `keycap`, `studs` or `blocks`, drawn in shades of the dots' colour fitted to the scan score's contrast line (`FINISH_CONTRAST_MIN`); an image fill stays flat |
 | `logo` | `string` | none | A path, URL or data URL drawn in the middle, with the modules behind it cleared. No logo is drawn without it |
 | `logoOptions` | `LogoOptions` | none | The logo's `size` (0.1 to 0.3, default 0.25), `padding` (0 to 2 modules), `x` and `y` (0 to 1), `shape` and `plate` |
 | `hideLogo` | `boolean` | `false` | Hides the logo even when `logo` is set |
@@ -96,7 +97,7 @@ A logo bigger than the code can repair is shrunk around its center (`capImageSet
 
 ### QRCodeCanvas
 
-`QRProps` plus React's canvas attributes (`QRPropsCanvas`), drawn on a `<canvas>` at the device's pixel ratio. It draws plain square modules with solid colors: a gradient falls back to its first stop, and the pattern, eye color, `eyeColors`, `eyeShapes`, `moduleScale`, `halo`, `shadow`, `art` and template props are ignored (`bgRadius` and `backdrop` are drawn). It ships with `"use client"`.
+`QRProps` plus React's canvas attributes (`QRPropsCanvas`), drawn on a `<canvas>` at the device's pixel ratio. It draws plain square modules with solid colors: a gradient falls back to its first stop, and the pattern, eye color, `eyeColors`, `eyeShapes`, `moduleScale`, `halo`, `shadow`, `finish`, `art` and template props are ignored (`bgRadius` and `backdrop` are drawn). It ships with `"use client"`.
 
 ### getQRAsSVG
 
@@ -211,6 +212,7 @@ A template is artwork you draw in code around the code, for what a frame spec ca
 | `getQRSilhouetteFit(silhouette)` | `{ ok: true, share }` or `{ ok: false, reason, message }` |
 | `isShapedCode(shape)`, `getQRShapePath(...)`, `circleQuietZone(...)`, `getLayoutMargin(...)` | Shape helpers |
 | `clampModuleScale(scale, pattern?)`, `MODULE_SCALE_FLOOR` | The smallest `moduleScale` each pattern scans at |
+| `getFinishRisk(props)`, `finishPaints(finish, fgColor, bgColor)`, `MODULE_FINISHES`, `FINISH_CONTRAST_MIN`, `BLOCK_DEPTH` | Why a finish isn't drawn or visible on a code, the shades it draws with, and the finishes |
 | `getBgRadiusLimit({ value, level, margin, shape })`, `clampBgRadius(...)` | The largest `bgRadius` a code keeps its quiet zone with |
 | `eyeShapeOf(props, position)`, `getEyeStyleRisk(props)`, `weakestEyePattern(props)` | Per-eye shapes: the shapes drawn at one eye, and the scan risk across the three |
 | `resolveHalo(halo, code?)`, `resolveShadow(shadow)` | A halo or a shadow with its defaults filled in and its values in range (with `code`, the rim in the color drawn on that background, or null where the halo isn't drawn) |
@@ -245,12 +247,13 @@ The types below come from `qrdx`, `qrdx/core` and `qrdx/types`. The option lists
 | `QRProps` | The props table above, without the logo API |
 | `QRCodeProps` | `QRProps` plus `logo`, `logoOptions`, `hideLogo`, `scale` |
 | `QRSVGOptions` | `QRProps` plus any root attribute: what the core draws |
-| `ColorConfig` | `string \| SolidColor \| LinearGradient \| RadialGradient \| AngularGradient \| ImagePaint` |
+| `ColorConfig` | `string \| SolidColor \| LinearGradient \| RadialGradient \| AngularGradient \| ImagePaint \| PalettePaint` |
 | `LinearGradient` | `{ type: "linear", stops, angle? }`; `angle` in degrees, default 0 |
 | `RadialGradient` | `{ type: "radial", stops }` |
 | `AngularGradient` | `{ type: "angular", stops, angle? }` |
 | `GradientStop` | `{ color, offset }`; `offset` 0 to 100 |
 | `ImagePaint` | `{ type: "image", src, fit?, scale?, position?, opacity?, underlay? }` |
+| `PalettePaint` | `{ type: "palette", colors, mode?, seed? }`: 2 to 8 colors across the dots (`fgColor` only); `mode` is a `PaletteMode` (`groups`, `modules`, `rows`, `tones`), default `groups` |
 | `ImageSettings`, `LogoOptions`, `EyeColors` | As in the tables above |
 | `QRFrame` | `{ style: FrameStyle, text?, color?, textColor?, secondaryText?, secondaryColor?, fontScale? }` |
 | `QRCustomFrame`, `AnyQRFrame`, `FrameSpec` | `{ style: "custom", spec, ...labels and colors }`, the union, and the spec format |

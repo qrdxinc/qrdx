@@ -1,6 +1,8 @@
 import { Tick } from "@repo/design-system/components/icons";
 import { cn } from "@repo/design-system/lib/utils";
+import { CELL_PAD } from "@/components/sections/frame";
 import { SectionHeader } from "@/components/sections/section-header";
+import { ruledGridClass } from "@/components/sections/tools/cards";
 import {
   ITEM_TITLE,
   SECTION_LEDE,
@@ -24,25 +26,20 @@ export function CompareFeatures({
 }: CompareFeaturesProps) {
   return (
     <section aria-labelledby="why-qrdx" className="flex w-full flex-col">
-      <SectionHeader eyebrow="Why QRdx" pattern="qr">
-        <h2 className={cn(SECTION_TITLE, "text-center")} id="why-qrdx">
+      <SectionHeader eyebrow="Why QRdx">
+        <h2 className={SECTION_TITLE} id="why-qrdx">
           Why choose QRdx over {competitor}?
         </h2>
-        <p className={cn(SECTION_LEDE, "text-center text-balance")}>
+        <p className={SECTION_LEDE}>
           The areas where QRdx is the stronger pick. The guide below also covers
           where {competitor} is the better choice.
         </p>
       </SectionHeader>
 
-      <ul
-        className={cn(
-          "mx-6 grid gap-px bg-border",
-          highlights.length % 2 === 0 && "md:grid-cols-2",
-        )}
-      >
+      <ul className={cn("mx-6", ruledGridClass(highlights.length, 2))}>
         {highlights.map((highlight) => (
           <li
-            className="flex items-start gap-4 bg-background px-4 py-6 md:px-6"
+            className={cn("flex items-start gap-4 bg-background", CELL_PAD)}
             key={highlight.title}
           >
             <Tick

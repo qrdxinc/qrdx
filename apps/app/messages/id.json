@@ -5108,6 +5108,17 @@
         "centerShapes": "bentuk tengah",
         "errorCorrection": "Koreksi kesalahan"
       },
+      "finishControl": {
+        "finish": "Hasil akhir",
+        "flat": "Datar",
+        "gloss": "Mengilap",
+        "clay": "Tanah liat",
+        "keycap": "Keycap",
+        "studs": "Stud",
+        "blocks": "Blok",
+        "notVisibleHere": "Tidak terlihat di sini",
+        "shadesOfTheDotColor": "Gradasi warna titik memberi setiap titik tampilan mengilap, lembut, timbul, atau bertumpuk. Setiap hasil akhir tetap dapat dipindai di tempat yang sama dengan titik datar."
+      },
       "sidePanel": {
         "closeTitle": "Tutup {title}"
       },
@@ -5155,7 +5166,13 @@
         "across": "Mendatar",
         "down": "Menurun",
         "opacity": "Opasitas",
-        "color": "Warna"
+        "color": "Warna",
+        "atFullOpacity": "Pada opasitas penuh, bayangan menjadi tinta kedua, seperti cetakan dua warna yang sedikit meleset dari register. Tinta gelap digambar lebih transparan agar kode tetap dapat dipindai.",
+        "softShadow": "Bayangan lembut",
+        "offsetPrint": "Cetak offset",
+        "drawnAt": "Digambar pada {opacity} alih-alih {picked} agar kode tetap dapat dipindai. Untuk {picked}, pilih tinta yang lebih terang:",
+        "useLighterInk": "Gunakan {color}, tinta terdekat yang digambar sesuai pilihan",
+        "blocksFinish": "Bayangan tidak digambar di bawah hasil akhir blok: sisi samping blok sudah masuk ke celah antar titik, dan salinan yang bergeser di atasnya terlewat oleh dekoder yang ketat. Pilih hasil akhir lain untuk menampilkannya."
       }
     },
     "customTextarea": {
@@ -5380,6 +5397,33 @@
         "removeStopDelete": "Hapus titik (Delete)",
         "aGradientKeepsMinStops": "Gradien harus memiliki minimal {MIN_STOPS, number} titik warna"
       },
+      "paletteEditor": {
+        "colors": "Warna palet",
+        "colorValueColor": "Warna {value, number}, {color}",
+        "addAColor": "Tambah warna",
+        "upToMaxColors": "Palet dapat berisi hingga {max, number} warna",
+        "removeTheSelectedColor": "Hapus warna yang dipilih",
+        "removeColorDelete": "Hapus warna (Delete)",
+        "aPaletteKeepsMinColors": "Palet harus memiliki minimal {min, number} warna",
+        "howTheColorsAreHandedOut": "Cara warna dibagikan",
+        "modes": {
+          "groups": "Grup",
+          "modules": "Titik",
+          "rows": "Baris",
+          "tones": "Nada"
+        },
+        "modeHints": {
+          "groups": "Setiap rangkaian titik yang menyatu memakai satu warna",
+          "modules": "Setiap titik memakai warnanya sendiri",
+          "rows": "Pita warna dari atas ke bawah",
+          "tones": "Bercak warna lembut di seluruh kode"
+        },
+        "shuffle": "Acak",
+        "shuffleHint": "Pindahkan susunan warna",
+        "shadesOfThisColor": "Gradasi warna ini",
+        "shadesHint": "Ganti warna dengan gradasi dari warna yang dipilih",
+        "presets": "Palet preset"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "Lukis gambar melalui bentuk-bentuk ini. PNG, JPEG, atau WebP, hingga 10 MB.",
         "chooseAPicture": "Pilih gambar",
@@ -5434,6 +5478,7 @@
           "linear": "Linear",
           "radial": "Radial",
           "angular": "Angular",
+          "palette": "Palet",
           "image": "Gambar"
         },
         "sources": {
@@ -5443,7 +5488,8 @@
           "theme": "Tema",
           "suggested": "Bawaan"
         },
-        "imageOpacity": "Gambar · {percent, number}%"
+        "imageOpacity": "Gambar · {percent, number}%",
+        "paletteSummary": "Palet · {count, number} warna"
       }
     },
     "photoScanDialog": {

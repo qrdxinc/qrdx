@@ -64,6 +64,7 @@ const QR_CODE_PROP_KEYS = {
   backdrop: true,
   halo: true,
   shadow: true,
+  finish: true,
   frameLabelMarkers: true,
   partMarkers: true,
   hideLogo: true,
@@ -153,6 +154,7 @@ export function getQRCodeSVGProps(
     autoLevel,
     exactLevel,
     shape,
+    finish,
     frameLabelMarkers,
     partMarkers,
   } = props;
@@ -204,6 +206,7 @@ export function getQRCodeSVGProps(
     ...(exactLevel && { exactLevel }),
     ...(shape && shape !== "square" && { shape }),
     ...looks,
+    ...(finish && finish !== "flat" && { finish }),
     ...(frameLabelMarkers && { frameLabelMarkers }),
     ...(partMarkers && { partMarkers }),
     size: renderSize,

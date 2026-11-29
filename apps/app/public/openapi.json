@@ -183,7 +183,9 @@
                 "heart",
                 "random-dots",
                 "mosaic",
-                "octagon"
+                "octagon",
+                "stitch",
+                "pixel"
               ]
             }
           },
@@ -7259,11 +7261,38 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
                   "fgColor": {
-                    "description": "Foreground (main) color of the QR code - supports solid colors, gradients and image fills (a data:image URL, never a link)",
+                    "description": "Foreground (main) color of the QR code - supports solid colors, gradients, palettes (several colors across the dots) and image fills (a data:image URL, never a link)",
                     "anyOf": [
                       {
                         "type": "string"
@@ -7424,6 +7453,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -7589,6 +7645,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -7754,6 +7837,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -7783,7 +7893,9 @@
                       "heart",
                       "random-dots",
                       "mosaic",
-                      "octagon"
+                      "octagon",
+                      "stitch",
+                      "pixel"
                     ]
                   },
                   "cornerEyePattern": {
@@ -8174,6 +8286,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           },
@@ -8338,6 +8482,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           }
@@ -8507,6 +8683,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           },
@@ -8671,6 +8879,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           }
@@ -8840,6 +9080,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           },
@@ -9004,6 +9276,38 @@
                                   }
                                 },
                                 "required": ["type", "src"]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "palette"
+                                  },
+                                  "colors": {
+                                    "minItems": 2,
+                                    "maxItems": 8,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "groups",
+                                      "modules",
+                                      "rows",
+                                      "tones"
+                                    ]
+                                  },
+                                  "seed": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 999999
+                                  }
+                                },
+                                "required": ["type", "colors"]
                               }
                             ]
                           }
@@ -9311,7 +9615,7 @@
                     }
                   },
                   "shadow": {
-                    "description": "A see-through copy of the dark modules and eyes under them: { color, opacity 0.1 to 0.4, dx and dy from -0.3 to 0.3 modules }",
+                    "description": "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.3 to 0.3 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
                     "type": "object",
                     "properties": {
                       "color": {
@@ -9320,7 +9624,7 @@
                       "opacity": {
                         "type": "number",
                         "minimum": 0.1,
-                        "maximum": 0.4
+                        "maximum": 1
                       },
                       "dx": {
                         "type": "number",
@@ -9333,6 +9637,18 @@
                         "maximum": 0.3
                       }
                     }
+                  },
+                  "finish": {
+                    "description": "How each dark module is surfaced: flat (default), gloss, clay, keycap, studs or blocks, drawn in shades of the dots' color",
+                    "type": "string",
+                    "enum": [
+                      "flat",
+                      "gloss",
+                      "clay",
+                      "keycap",
+                      "studs",
+                      "blocks"
+                    ]
                   },
                   "logoIcon": {
                     "description": "A quick logo icon or a brand logo, by id (instead of customLogo): `wifi`, `spotify`, `paypal:white`",
@@ -10983,11 +11299,38 @@
                   }
                 },
                 "required": ["type", "src"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "colors": {
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["groups", "modules", "rows", "tones"]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999999
+                  }
+                },
+                "required": ["type", "colors"]
               }
             ]
           },
           "fgColor": {
-            "description": "Foreground (main) color of the QR code - supports solid colors, gradients and image fills (a data:image URL, never a link)",
+            "description": "Foreground (main) color of the QR code - supports solid colors, gradients, palettes (several colors across the dots) and image fills (a data:image URL, never a link)",
             "anyOf": [
               {
                 "type": "string"
@@ -11148,6 +11491,33 @@
                   }
                 },
                 "required": ["type", "src"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "colors": {
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["groups", "modules", "rows", "tones"]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999999
+                  }
+                },
+                "required": ["type", "colors"]
               }
             ]
           },
@@ -11313,6 +11683,33 @@
                   }
                 },
                 "required": ["type", "src"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "colors": {
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["groups", "modules", "rows", "tones"]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999999
+                  }
+                },
+                "required": ["type", "colors"]
               }
             ]
           },
@@ -11478,6 +11875,33 @@
                   }
                 },
                 "required": ["type", "src"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "colors": {
+                    "minItems": 2,
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["groups", "modules", "rows", "tones"]
+                  },
+                  "seed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999999
+                  }
+                },
+                "required": ["type", "colors"]
               }
             ]
           },
@@ -11507,7 +11931,9 @@
               "heart",
               "random-dots",
               "mosaic",
-              "octagon"
+              "octagon",
+              "stitch",
+              "pixel"
             ]
           },
           "cornerEyePattern": {
@@ -11898,6 +12324,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -12062,6 +12515,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   }
@@ -12231,6 +12711,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -12395,6 +12902,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   }
@@ -12564,6 +13098,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   },
@@ -12728,6 +13289,33 @@
                           }
                         },
                         "required": ["type", "src"]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "palette"
+                          },
+                          "colors": {
+                            "minItems": 2,
+                            "maxItems": 8,
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "mode": {
+                            "type": "string",
+                            "enum": ["groups", "modules", "rows", "tones"]
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 999999
+                          }
+                        },
+                        "required": ["type", "colors"]
                       }
                     ]
                   }
@@ -13035,7 +13623,7 @@
             }
           },
           "shadow": {
-            "description": "A see-through copy of the dark modules and eyes under them: { color, opacity 0.1 to 0.4, dx and dy from -0.3 to 0.3 modules }",
+            "description": "A copy of the dark modules and eyes under them: { color, opacity 0.1 to 1, dx and dy from -0.3 to 0.3 modules }. Up to opacity 0.4 it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows so the code still scans",
             "type": "object",
             "properties": {
               "color": {
@@ -13044,7 +13632,7 @@
               "opacity": {
                 "type": "number",
                 "minimum": 0.1,
-                "maximum": 0.4
+                "maximum": 1
               },
               "dx": {
                 "type": "number",
@@ -13057,6 +13645,11 @@
                 "maximum": 0.3
               }
             }
+          },
+          "finish": {
+            "description": "How each dark module is surfaced: flat (default), gloss, clay, keycap, studs or blocks, drawn in shades of the dots' color",
+            "type": "string",
+            "enum": ["flat", "gloss", "clay", "keycap", "studs", "blocks"]
           }
         },
         "description": "A QR design: colors, shapes, logo and frame, the fields of the playground's design panel. Every field is optional; leave `style` out of a new code to use the workspace's default theme."

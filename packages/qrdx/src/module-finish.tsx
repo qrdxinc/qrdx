@@ -1,0 +1,753 @@
+/** @jsxImportSource ./jsx */
+/** biome-ignore-all lint/style/noMagicNumbers: finish geometry and shades */
+// Module finishes (`finish`): how each dark module is surfaced, on top of
+// any body pattern and colour. Every finish is a few flat vector layers in
+// shades of the module colour, one merged <path> per shade, so the SVG,
+// the PNG rasterisers, the PDF and EPS exporters and the framework
+// wrappers all paint the same picture, and a version-10 code gains a
+// handful of elements rather than one per module. The shades come from the
+// colour's OKLab lightness (utils/oklab.ts), so a finish works with any
+// solid colour and with gradients (each stop is shaded). An image fill
+// stays flat: shading would hide the picture.
+//
+// Scan safety: the module drawn in the colour itself (the base) is always
+// there at full size, so a dark module keeps its mean darkness; lighter
+// layers sit inside it and darker layers (a lower edge, a drop shadow, the
+// side faces) reach only a fraction of a module into the light gaps, less
+// than the shadow look's largest shift. tests/catalog-finish.test.ts
+// decodes every finish with a spread of body patterns and colours at 4, 6
+// and 9 px per module through the camera model and in sharp renders, with
+// jsQR and ZXing. The finder eyes stay flat: an inset highlight on a ring
+// narrows its light gap, which the finder's 1:1:3:1:1 check needs.
+import type { BodyPattern, ColorConfig, Modules, QRProps } from "../types";
+import { normalizeColorConfig } from "../types/color-helpers";
+import { WITHDRAWN_BODY_PATTERNS, withdrawnFallback } from "../types/constants";
+import type { ModuleFinish } from "../types/module-finish";
+import {
+  alignmentMask,
+  clampModuleScale,
+  isShapedBodyPattern,
+  MODULE_SCALE_FLOOR,
+  shapedBodyPaths,
+} from "./body-patterns";
+import { DEFAULT_BGCOLOR, DEFAULT_FGCOLOR } from "./constants";
+import type { QRNode } from "./jsx/runtime";
+import { getSolidColor } from "./utils/color";
+import { compact, fmt } from "./utils/fmt";
+import { oklchToRgb, rgbToOklch } from "./utils/oklab";
+import { toHex6 } from "./utils/paint";
+import { parseColor, type RGBAColor } from "./utils/parse-color";
+
+// ── Shades ─────────────────────────────────────────────────────────────────
+
+/** How far a highlight lightens the module colour (OKLab lightness). */
+const LIGHT_STEP = 0.24;
+/** How far an edge or a stud's rim darkens it. */
+const DARK_STEP = 0.14;
+/** How far a block's side faces move from the top face. */
+const SIDE_STEP = 0.2;
+/**
+ * Lightness below which side faces lighten instead of darkening: black
+ * can't darken, and a darker face reaching into the light gaps costs
+ * mid-tone colours reads that a lighter one doesn't.
+ */
+const SIDE_FLIP = 0.62;
+/** Share of the module colour in a clay shadow, over the background. */
+const CLAY_SHADOW_MIX = 0.35;
+
+const toLinear = (channel: number) => {
+  const c = channel / 255;
+  return c <= 0.039_28 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+
+/** WCAG relative luminance of an opaque colour. */
+const luminance = ({ r, g, b }: RGBAColor) =>
+  0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+
+const WHITE: RGBAColor = { r: 255, g: 255, b: 255, a: 1 };
+
+/** `color` composited over an opaque `backdrop`. */
+const flatten = (color: RGBAColor, backdrop: RGBAColor): RGBAColor => ({
+  r: color.r * color.a + backdrop.r * (1 - color.a),
+  g: color.g * color.a + backdrop.g * (1 - color.a),
+  b: color.b * color.a + backdrop.b * (1 - color.a),
+  a: 1,
+});
+
+/** The worst WCAG contrast of `color` against `backgrounds` (opaque). */
+function contrastWith(color: RGBAColor, backgrounds: RGBAColor[]): number {
+  let worst = Number.POSITIVE_INFINITY;
+  for (const background of backgrounds) {
+    const a = luminance(flatten(color, background));
+    const b = luminance(background);
+    worst = Math.min(worst, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
+  }
+  return worst;
+}
+
+/**
+ * Contrast against the background every shade keeps, the scan score's pass
+ * line: a shade is moved toward the module colour until it holds it, so a
+ * highlight never makes a readable colour unreadable.
+ */
+export const FINISH_CONTRAST_MIN = 4.5;
+
+/** Halvings of the lightness step when a shade is moved back: well past a channel step. */
+const FIT_STEPS = 16;
+
+/**
+ * `color` with its OKLab lightness moved by `delta` (its hue, chroma and
+ * alpha kept), or as far toward that as keeps FINISH_CONTRAST_MIN against
+ * every colour in `backgrounds`. A colour that is already past the line
+ * comes back as it is: no shade would be readable.
+ */
+function fitShade(
+  color: string,
+  delta: number,
+  backgrounds: RGBAColor[]
+): string {
+  const parsed = parseColor(color);
+  if (!parsed) {
+    return color;
+  }
+  const lch = rgbToOklch(parsed);
+  const at = (l: number) => oklchToRgb({ ...lch, l });
+  const readable = (rgb: RGBAColor) =>
+    contrastWith(flatten({ ...rgb, a: parsed.a }, WHITE), backgrounds) >=
+    FINISH_CONTRAST_MIN;
+  const target = Math.min(1, Math.max(0, lch.l + delta));
+  if (readable(at(target))) {
+    return withAlpha(at(target), parsed.a);
+  }
+  if (!readable(at(lch.l))) {
+    return color;
+  }
+  let ok = lch.l;
+  let past = target;
+  for (let step = 0; step < FIT_STEPS; step++) {
+    const l = (ok + past) / 2;
+    if (readable(at(l))) {
+      ok = l;
+    } else {
+      past = l;
+    }
+  }
+  return withAlpha(at(ok), parsed.a);
+}
+
+/** "#rrggbb", with "aa" appended when `alpha` is below 1. */
+function withAlpha(color: RGBAColor, alpha: number): string {
+  const hex = toHex6(color);
+  if (alpha >= 1) {
+    return hex;
+  }
+  return `${hex}${Math.round(alpha * 255)
+    .toString(16)
+    .padStart(2, "0")}`;
+}
+
+/** Every colour of a paint (a gradient's stops; an image's underlay). */
+function paintColors(paint: ColorConfig | undefined, fallback: string) {
+  const normalized = normalizeColorConfig(paint, fallback);
+  if (normalized.type === "solid") {
+    return [normalized.color];
+  }
+  if (normalized.type === "image") {
+    return [normalized.underlay ?? fallback];
+  }
+  if (normalized.type === "palette") {
+    return normalized.colors;
+  }
+  return normalized.stops.map((stop) => stop.color);
+}
+
+/** The background's colours as they show: each over white paper, opaque. */
+function backgroundsOf(bgColor: ColorConfig | undefined): RGBAColor[] {
+  const colors = paintColors(bgColor, DEFAULT_BGCOLOR)
+    .map((color) => parseColor(color))
+    .filter((color): color is RGBAColor => color !== null)
+    .map((color) => flatten(color, WHITE));
+  return colors.length > 0 ? colors : [WHITE];
+}
+
+/** Each colour of a paint moved by `shade`; null for an image fill. */
+function shadePaint(
+  paint: ColorConfig,
+  shade: (color: string) => string
+): ColorConfig | null {
+  const normalized = normalizeColorConfig(paint, DEFAULT_FGCOLOR);
+  if (normalized.type === "image") {
+    return null;
+  }
+  if (normalized.type === "solid") {
+    return shade(normalized.color);
+  }
+  // A palette: each colour shaded (utils.tsx draws each colour's layers in
+  // the shades of that colour alone)
+  if (normalized.type === "palette") {
+    return { ...normalized, colors: normalized.colors.map(shade) };
+  }
+  return {
+    ...normalized,
+    stops: normalized.stops.map((stop) => ({
+      ...stop,
+      color: shade(stop.color),
+    })),
+  };
+}
+
+/** The OKLab lightness of a paint's first colour. */
+function lightnessOf(paint: ColorConfig): number {
+  const parsed = parseColor(getSolidColor(paint, DEFAULT_FGCOLOR));
+  return parsed ? rgbToOklch(parsed).l : 0;
+}
+
+/** The shades a finish is drawn in, each a paint like the module colour's. */
+export interface FinishPaints {
+  /** The highlight: a lighter module colour */
+  light: ColorConfig;
+  /** An edge or rim: a darker module colour */
+  dark: ColorConfig;
+  /** A block's side faces: darker, or lighter when the colour is very dark */
+  side: ColorConfig;
+  /** A clay module's drop shadow: the module colour mixed into the background */
+  shadow: string;
+}
+
+/**
+ * The paints a finish draws `fgColor` with on `bgColor`, or null when no
+ * finish is drawn: `finish` is flat or unset, or the modules are filled
+ * with a picture.
+ */
+export function finishPaints(
+  finish: ModuleFinish | undefined,
+  fgColor: ColorConfig | undefined,
+  bgColor: ColorConfig | undefined
+): FinishPaints | null {
+  if (!finish || finish === "flat") {
+    return null;
+  }
+  const fg = normalizeColorConfig(fgColor, DEFAULT_FGCOLOR);
+  const backgrounds = backgroundsOf(bgColor);
+  const shade = (delta: number) => (color: string) =>
+    fitShade(color, delta, backgrounds);
+  const light = shadePaint(fg, shade(LIGHT_STEP));
+  const dark = shadePaint(fg, shade(-DARK_STEP));
+  const sideStep = lightnessOf(fg) < SIDE_FLIP ? SIDE_STEP : -SIDE_STEP;
+  const side = shadePaint(fg, shade(sideStep));
+  if (!(light && dark && side)) {
+    return null;
+  }
+  const fgSolid = parseColor(getSolidColor(fg, DEFAULT_FGCOLOR));
+  const bgSolid = parseColor(getSolidColor(bgColor, DEFAULT_BGCOLOR));
+  const over = bgSolid && bgSolid.a > 0 ? bgSolid : parseColor("#ffffff");
+  const shadow =
+    fgSolid && over
+      ? toHex6({
+          r: fgSolid.r * CLAY_SHADOW_MIX + over.r * (1 - CLAY_SHADOW_MIX),
+          g: fgSolid.g * CLAY_SHADOW_MIX + over.g * (1 - CLAY_SHADOW_MIX),
+          b: fgSolid.b * CLAY_SHADOW_MIX + over.b * (1 - CLAY_SHADOW_MIX),
+          a: 1,
+        })
+      : "#9ca3af";
+  return { light, dark, side, shadow };
+}
+
+// ── Geometry ───────────────────────────────────────────────────────────────
+
+type Point = [number, number];
+
+/** Radius factor of circle-mixed's smallest dots (as utils.tsx draws them). */
+const CIRCLE_MIXED_SMALL = 0.9;
+
+const SMALL_HALF = 0.357_143;
+const LINE = 0.714_286;
+
+function rect(x: number, y: number, w: number, h: number): string {
+  return compact`M${x} ${y}h${w}v${h}h${-w}z`;
+}
+
+function circle(cx: number, cy: number, r: number): string {
+  return compact`M${cx - r} ${cy}A${r} ${r} 0 1 1 ${cx + r} ${cy}A${r} ${r} 0 1 1 ${cx - r} ${cy}Z`;
+}
+
+function polygon(points: Point[]): string {
+  return `${points
+    .map(([x, y], index) => `${index === 0 ? "M" : "L"}${fmt(x)} ${fmt(y)}`)
+    .join("")}Z`;
+}
+
+function rotated(points: Point[], cx: number, cy: number, degrees: number) {
+  const angle = (degrees * Math.PI) / 180;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  return points.map(
+    ([x, y]): Point => [
+      cx + (x - cx) * cos - (y - cy) * sin,
+      cy + (x - cx) * sin + (y - cy) * cos,
+    ]
+  );
+}
+
+/**
+ * Outline of one module of the original nine patterns (utils.tsx
+ * generateDataCircles draws them as elements with transforms; a finish needs
+ * them as path data to merge), centred on (cx, cy), `unit` wide.
+ */
+function originalModulePath(
+  pattern: BodyPattern,
+  cx: number,
+  cy: number,
+  unit: number,
+  x: number,
+  y: number
+): string {
+  const half = unit / 2;
+  switch (pattern) {
+    case "square":
+      return rect(cx - half, cy - half, unit, unit);
+    case "rounded": {
+      const r = unit * 0.2;
+      return (
+        compact`M${cx - half + r} ${cy - half}h${unit - 2 * r}` +
+        compact`a${r} ${r} 0 0 1 ${r} ${r}v${unit - 2 * r}` +
+        compact`a${r} ${r} 0 0 1 ${-r} ${r}h${-(unit - 2 * r)}` +
+        compact`a${r} ${r} 0 0 1 ${-r} ${-r}v${-(unit - 2 * r)}` +
+        compact`a${r} ${r} 0 0 1 ${r} ${-r}z`
+      );
+    }
+    case "circle-large":
+      return circle(cx, cy, half);
+    case "circle-mixed": {
+      const factor =
+        (x + y) % 3 === 0 ? CIRCLE_MIXED_SMALL : (x + y) % 2 === 0 ? 1 : 1.25;
+      return circle(cx, cy, unit * 0.45 * factor);
+    }
+    case "small-square": {
+      const h = unit * SMALL_HALF;
+      return rect(cx - h, cy - h, 2 * h, 2 * h);
+    }
+    case "diamond": {
+      const h = unit * SMALL_HALF;
+      return polygon(
+        rotated(
+          [
+            [cx - h, cy - h],
+            [cx + h, cy - h],
+            [cx + h, cy + h],
+            [cx - h, cy + h],
+          ],
+          cx,
+          cy,
+          45
+        )
+      );
+    }
+    case "vertical-line": {
+      // A bar as tall as the module and 0.71 of it wide (utils.tsx draws a
+      // wide bar and rotates it)
+      const w = unit * LINE;
+      return rect(cx - w / 2, cy - half, w, unit);
+    }
+    case "pacman": {
+      // A "D": half a module of rectangle and a half-disc, bulging right on
+      // even cells and down on odd ones
+      const hh = unit * SMALL_HALF;
+      if ((x + y) % 2 === 0) {
+        return compact`M${cx - half} ${cy - hh}V${cy + hh}H${cx}A${hh} ${hh} 0 0 0 ${cx} ${cy - hh}Z`;
+      }
+      return compact`M${cx + hh} ${cy - half}H${cx - hh}V${cy}A${hh} ${hh} 0 0 0 ${cx + hh} ${cy}Z`;
+    }
+    default:
+      return circle(cx, cy, unit * 0.45);
+  }
+}
+
+function isFinder(x: number, y: number, size: number) {
+  return (
+    (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7)
+  );
+}
+
+interface BodyGeometry {
+  margin: number;
+  pixelSize: number;
+  pattern: BodyPattern;
+  plain: boolean;
+  /** Draws only the modules this passes (a palette: one colour at a time) */
+  only?: (x: number, y: number) => boolean;
+}
+
+/** Every dark data module's centre, in output units, with its cell. */
+function darkCells(
+  modules: Modules,
+  geometry: BodyGeometry
+): { x: number; y: number; cx: number; cy: number; alignment: boolean }[] {
+  const { margin, pixelSize: cell, plain } = geometry;
+  const size = modules.length;
+  const isAlignment = plain ? () => false : alignmentMask(size);
+  const cells: ReturnType<typeof darkCells> = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if (!modules[y]?.[x] || (!plain && isFinder(x, y, size))) {
+        continue;
+      }
+      if (geometry.only && !geometry.only(x, y)) {
+        continue;
+      }
+      cells.push({
+        x,
+        y,
+        cx: (x + 0.5 + margin) * cell,
+        cy: (y + 0.5 + margin) * cell,
+        alignment: isAlignment(x, y),
+      });
+    }
+  }
+  return cells;
+}
+
+/**
+ * The whole body as one path: every dark module in `pattern` at `scale`
+ * (clamped to the pattern's decode floor unless `exact`), alignment
+ * patterns as squares (full size unless `exact`).
+ */
+function bodyPath(
+  modules: Modules,
+  geometry: BodyGeometry,
+  scale: number,
+  exact: boolean
+): string {
+  const { margin, pixelSize: cell, pattern, plain } = geometry;
+  if (isShapedBodyPattern(pattern)) {
+    const { shapes, solid } = shapedBodyPaths(modules, {
+      margin,
+      pixelSize: cell,
+      pattern,
+      scale,
+      plain,
+      only: geometry.only,
+      exactScale: exact,
+    });
+    return shapes.join("") + solid.join("");
+  }
+  const unit = cell * (exact ? scale : clampModuleScale(scale, pattern));
+  const parts: string[] = [];
+  for (const { x, y, cx, cy, alignment } of darkCells(modules, geometry)) {
+    if (alignment) {
+      const side = exact ? unit : cell;
+      parts.push(rect(cx - side / 2, cy - side / 2, side, side));
+    } else {
+      parts.push(originalModulePath(pattern, cx, cy, unit, x, y));
+    }
+  }
+  return parts.join("");
+}
+
+/** One circle per dark module, `r` modules wide, shifted by (dx, dy) modules. */
+function studPath(
+  modules: Modules,
+  geometry: BodyGeometry,
+  r: number,
+  dx: number,
+  dy: number
+): string {
+  const cell = geometry.pixelSize;
+  return darkCells(modules, geometry)
+    .map(({ cx, cy }) => circle(cx + dx * cell, cy + dy * cell, r * cell))
+    .join("");
+}
+
+// ── Layers ─────────────────────────────────────────────────────────────────
+
+/** `fill` (and `fill-opacity`) of one layer, as utils.tsx resolves paints. */
+export interface FinishFill {
+  fill: string;
+  fillOpacity?: number;
+}
+
+/** The fills of a finish's shades (see FinishPaints), resolved by utils.tsx. */
+export interface FinishFills {
+  light: FinishFill;
+  dark: FinishFill;
+  side: FinishFill;
+  shadow: FinishFill;
+}
+
+interface Layer {
+  d: string;
+  /** Unset: the base, which inherits the module colour from its group */
+  fill?: FinishFill;
+  /** Shift in modules */
+  shift?: Point;
+  /** Part of the dark footprint (the halo and the shadow look copy it) */
+  footprint: boolean;
+}
+
+/** How far a gloss module's darker lower edge shows, in modules. */
+const GLOSS_EDGE = 0.08;
+/** Size and lift of the gloss spot, relative to the module. */
+const GLOSS_SPOT = 0.42;
+const GLOSS_LIFT = 0.17;
+/** A clay module's drop shadow shift, in modules. */
+const CLAY_SHADOW: Point = [0.12, 0.15];
+/** Size of a clay module's lighter centre, relative to the module. */
+const CLAY_CENTRE = 0.6;
+/** A keycap's base shrinks to this for the gap between keys. */
+const KEYCAP_BASE = 0.9;
+/**
+ * Only shapes whose decode floor leaves this much room shrink: a thin shape
+ * drawn at its floor (pacman, 0.9) lost a light-on-dark read at 4 px.
+ */
+const KEYCAP_ROOM = 0.1;
+/** Size and lift of a keycap's top face, relative to its base. */
+const KEYCAP_TOP = 0.58;
+const KEYCAP_LIFT = 0.06;
+/** A stud's radius and its rim's radius, in modules, and the rim's shift. */
+const STUD_RADIUS = 0.2;
+const STUD_RIM = 0.24;
+const STUD_RIM_SHIFT: Point = [0.03, 0.04];
+const STUD_LIFT = 0.02;
+/** How far a block's side faces reach down and right, in modules. */
+export const BLOCK_DEPTH = 0.2;
+/** Copies of the top face that sweep out the side faces. */
+const BLOCK_STEPS = 3;
+
+function finishLayers(
+  finish: ModuleFinish,
+  modules: Modules,
+  geometry: BodyGeometry,
+  moduleScale: number | undefined,
+  fills: FinishFills
+): Layer[] {
+  const { pattern } = geometry;
+  const base = clampModuleScale(moduleScale, pattern);
+  const body = (scale: number, exact: boolean) =>
+    bodyPath(modules, geometry, scale, exact);
+  switch (finish) {
+    case "gloss":
+      return [
+        {
+          d: body(base, false),
+          fill: fills.dark,
+          shift: [0, GLOSS_EDGE],
+          footprint: false,
+        },
+        { d: body(base, false), footprint: true },
+        {
+          d: body(base * GLOSS_SPOT, true),
+          fill: fills.light,
+          shift: [0, -GLOSS_LIFT * base],
+          footprint: false,
+        },
+      ];
+    case "clay":
+      // The rim is the darker shade and the centre the lighter one, so the
+      // module reads as dark as the flat one
+      return [
+        {
+          d: body(base, false),
+          fill: fills.shadow,
+          shift: CLAY_SHADOW,
+          footprint: true,
+        },
+        { d: body(base, false), fill: fills.dark, footprint: true },
+        {
+          d: body(base * CLAY_CENTRE, true),
+          fill: fills.light,
+          footprint: false,
+        },
+      ];
+    case "keycap": {
+      // A darker base plate under a lighter top face, as with clay
+      const floor = MODULE_SCALE_FLOOR[pattern] ?? 1;
+      const key =
+        floor <= KEYCAP_BASE - KEYCAP_ROOM
+          ? clampModuleScale(Math.min(base, KEYCAP_BASE), pattern)
+          : base;
+      return [
+        { d: body(key, false), fill: fills.dark, footprint: true },
+        {
+          d: body(key * KEYCAP_TOP, true),
+          fill: fills.light,
+          shift: [0, -KEYCAP_LIFT * key],
+          footprint: false,
+        },
+      ];
+    }
+    case "studs":
+      return [
+        { d: body(base, false), footprint: true },
+        {
+          d: studPath(
+            modules,
+            geometry,
+            STUD_RIM * base,
+            STUD_RIM_SHIFT[0] * base,
+            STUD_RIM_SHIFT[1] * base
+          ),
+          fill: fills.dark,
+          footprint: false,
+        },
+        {
+          d: studPath(
+            modules,
+            geometry,
+            STUD_RADIUS * base,
+            0,
+            -STUD_LIFT * base
+          ),
+          fill: fills.light,
+          footprint: false,
+        },
+      ];
+    case "blocks": {
+      // The side faces: the top face swept down and right, back to front.
+      // A copy shifted by the same amount on both axes is the body laid out
+      // with a larger margin, so the sweep is one path.
+      const sweep: string[] = [];
+      for (let step = BLOCK_STEPS; step >= 1; step--) {
+        const shift = (BLOCK_DEPTH * step) / BLOCK_STEPS;
+        sweep.push(
+          bodyPath(
+            modules,
+            { ...geometry, margin: geometry.margin + shift },
+            base,
+            false
+          )
+        );
+      }
+      return [
+        { d: sweep.join(""), fill: fills.side, footprint: true },
+        { d: body(base, false), footprint: true },
+      ];
+    }
+    default:
+      return [{ d: body(base, false), footprint: true }];
+  }
+}
+
+export interface FinishedBody {
+  /** The layers to draw where the flat body was, inside the body's fill group */
+  layers: QRNode[];
+  /** The dark footprint, unfilled, for the halo and the shadow look */
+  silhouette: QRNode[];
+}
+
+/**
+ * Renders the data modules with a finish: the body in `pattern` at
+ * `scale` (`moduleScale`) plus the finish's layers around and inside it,
+ * each a single path. The base layer carries no fill, so it takes the
+ * module colour (and gradient) from the group it is drawn in; the other
+ * layers are filled with `fills`.
+ */
+export function renderFinishedBody(
+  modules: Modules,
+  options: {
+    margin: number;
+    pixelSize: number;
+    pattern: BodyPattern;
+    scale?: number;
+    /** Decorative modules (a circle code's ring): no finders or alignment */
+    plain?: boolean;
+    finish: ModuleFinish;
+    fills: FinishFills;
+    /** Draws only the modules this passes (a palette: one colour at a time) */
+    only?: (x: number, y: number) => boolean;
+  }
+): FinishedBody {
+  const geometry: BodyGeometry = {
+    margin: options.margin,
+    pixelSize: options.pixelSize,
+    pattern: withdrawnFallback(WITHDRAWN_BODY_PATTERNS, options.pattern),
+    plain: options.plain ?? false,
+    ...(options.only && { only: options.only }),
+  };
+  const cell = options.pixelSize;
+  const layers = finishLayers(
+    options.finish,
+    modules,
+    geometry,
+    options.scale,
+    options.fills
+  ).filter((layer) => layer.d !== "");
+  const translate = (shift: Point | undefined) =>
+    shift && (shift[0] !== 0 || shift[1] !== 0)
+      ? compact`translate(${shift[0] * cell},${shift[1] * cell})`
+      : undefined;
+  const key = options.plain ? "decoration" : "body";
+  return {
+    layers: layers.map((layer, index) => (
+      <path
+        d={layer.d}
+        key={`${key}-${options.finish}-${index}`}
+        transform={translate(layer.shift)}
+        {...layer.fill}
+      />
+    )),
+    silhouette: layers
+      .filter((layer) => layer.footprint)
+      .map((layer, index) => (
+        <path
+          d={layer.d}
+          key={`${key}-${options.finish}-footprint-${index}`}
+          transform={translate(layer.shift)}
+        />
+      )),
+  };
+}
+
+// ── Risk ───────────────────────────────────────────────────────────────────
+
+export interface FinishRisk {
+  /**
+   * "picture": the finish isn't drawn, the modules are a picture.
+   * "contrast": the finish isn't visible, the dots' colour is already at or
+   * past the contrast line, so no shade of it would be readable.
+   */
+  reason: "picture" | "contrast";
+  message: string;
+  fix: string;
+}
+
+/**
+ * Why a finish isn't drawn or isn't visible on this code: null when it is
+ * drawn in shades that keep FINISH_CONTRAST_MIN against the background
+ * (every background colour, every gradient stop). Shades are fitted to that
+ * line (finishPaints), so a finish never costs a readable colour its
+ * contrast; a colour that is already past the line gets no shade, and the
+ * finish shows nothing. Art modes draw their own body and ignore the
+ * finish, which is no risk.
+ */
+export function getFinishRisk(
+  props: Pick<QRProps, "finish" | "fgColor" | "bgColor" | "art">
+): FinishRisk | null {
+  if (!props.finish || props.finish === "flat" || props.art) {
+    return null;
+  }
+  const paints = finishPaints(props.finish, props.fgColor, props.bgColor);
+  if (!paints) {
+    return {
+      reason: "picture",
+      message: `The ${props.finish} finish isn't drawn on a picture fill: its shades would hide the picture`,
+      fix: "Use a colour or a gradient for the dots, or the flat finish",
+    };
+  }
+  const backgrounds = backgroundsOf(props.bgColor);
+  const colors = paintColors(props.fgColor, DEFAULT_FGCOLOR)
+    .map((color) => parseColor(color))
+    .filter((color): color is RGBAColor => color !== null);
+  let worst = Number.POSITIVE_INFINITY;
+  for (const color of colors) {
+    worst = Math.min(worst, contrastWith(flatten(color, WHITE), backgrounds));
+  }
+  if (worst >= FINISH_CONTRAST_MIN) {
+    return null;
+  }
+  const ratio = Math.round(worst * 10) / 10;
+  return {
+    reason: "contrast",
+    message: `The ${props.finish} finish isn't visible: the dots read ${ratio}:1 against the background, and a shade of them would read below ${FINISH_CONTRAST_MIN}:1`,
+    fix: "Use a darker dot colour or a lighter background",
+  };
+}

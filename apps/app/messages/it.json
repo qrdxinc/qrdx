@@ -5108,6 +5108,17 @@
         "centerShapes": "forme centrali",
         "errorCorrection": "Correzione errori"
       },
+      "finishControl": {
+        "finish": "Finitura",
+        "flat": "Piatta",
+        "gloss": "Lucida",
+        "clay": "Argilla",
+        "keycap": "Tasto",
+        "studs": "Borchie",
+        "blocks": "Blocchi",
+        "notVisibleHere": "Non visibile qui",
+        "shadesOfTheDotColor": "Le sfumature del colore dei punti danno a ogni punto un aspetto lucido, morbido, in rilievo o impilato. Ogni finitura si scansiona ovunque si scansionino i punti piatti."
+      },
       "sidePanel": {
         "closeTitle": "Chiudi {title}"
       },
@@ -5155,7 +5166,13 @@
         "across": "Orizzontale",
         "down": "Verticale",
         "opacity": "Opacità",
-        "color": "Colore"
+        "color": "Colore",
+        "atFullOpacity": "A piena opacità è un secondo inchiostro, come una stampa a due colori leggermente fuori registro. Un inchiostro scuro viene disegnato più trasparente, così il codice si scansiona comunque.",
+        "softShadow": "Ombra morbida",
+        "offsetPrint": "Stampa sfalsata",
+        "drawnAt": "Disegnata a {opacity} invece di {picked} così il codice si scansiona comunque. Per {picked}, scegli un inchiostro più chiaro:",
+        "useLighterInk": "Usa {color}, l’inchiostro più vicino disegnato come scelto",
+        "blocksFinish": "Con la finitura a blocchi l’ombra non viene disegnata: le facce laterali dei blocchi arrivano già negli spazi tra i punti e una copia spostata sopra di esse non viene riconosciuta dai decodificatori rigorosi. Scegli un’altra finitura per mostrarla."
       }
     },
     "customTextarea": {
@@ -5380,6 +5397,33 @@
         "removeStopDelete": "Rimuovi punto (Canc)",
         "aGradientKeepsMinStops": "Un gradiente mantiene {MIN_STOPS, number} punti"
       },
+      "paletteEditor": {
+        "colors": "Colori della palette",
+        "colorValueColor": "Colore {value, number}, {color}",
+        "addAColor": "Aggiungi un colore",
+        "upToMaxColors": "Una palette contiene al massimo {max, number} colori",
+        "removeTheSelectedColor": "Rimuovi il colore selezionato",
+        "removeColorDelete": "Rimuovi colore (Canc)",
+        "aPaletteKeepsMinColors": "Una palette mantiene {min, number} colori",
+        "howTheColorsAreHandedOut": "Come vengono distribuiti i colori",
+        "modes": {
+          "groups": "Gruppi",
+          "modules": "Punti",
+          "rows": "Righe",
+          "tones": "Toni"
+        },
+        "modeHints": {
+          "groups": "Ogni serie di punti uniti prende un colore",
+          "modules": "Ogni punto prende il proprio colore",
+          "rows": "Fasce di colore dall’alto verso il basso",
+          "tones": "Morbide macchie di colore sparse sul codice"
+        },
+        "shuffle": "Mescola",
+        "shuffleHint": "Sposta i colori in giro",
+        "shadesOfThisColor": "Sfumature di questo colore",
+        "shadesHint": "Sostituisci i colori con sfumature di quello selezionato",
+        "presets": "Palette predefinite"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "Dipingi un’immagine attraverso queste forme. PNG, JPEG o WebP, fino a 10 MB.",
         "chooseAPicture": "Scegli un’immagine",
@@ -5434,6 +5478,7 @@
           "linear": "Lineare",
           "radial": "Radiale",
           "angular": "Angolare",
+          "palette": "Palette",
           "image": "Immagine"
         },
         "sources": {
@@ -5443,7 +5488,8 @@
           "theme": "Tema",
           "suggested": "Predefiniti"
         },
-        "imageOpacity": "Immagine · {percent, number}%"
+        "imageOpacity": "Immagine · {percent, number}%",
+        "paletteSummary": "Palette · {count, number} colori"
       }
     },
     "photoScanDialog": {

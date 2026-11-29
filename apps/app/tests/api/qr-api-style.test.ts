@@ -190,8 +190,8 @@ describe("the API style", () => {
       { halo: { width: 0.6 } },
       { halo: { color: "url(#x)" } },
       { halo: { blur: 1 } },
-      { shadow: { dx: 0.4 } },
-      { shadow: { opacity: 0.5 } },
+      { shadow: { dx: 0.5 } },
+      { shadow: { opacity: 1.1 } },
     ]) {
       expect(parseApiStyle(bad).ok, JSON.stringify(bad)).toBe(false);
     }

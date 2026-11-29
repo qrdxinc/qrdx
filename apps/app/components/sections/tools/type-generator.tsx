@@ -9,6 +9,7 @@ import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { Switch } from "@repo/design-system/components/ui/switch";
+import { cn } from "@repo/design-system/lib/utils";
 import { ArrowRight, Import as Download } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { DOWNLOAD_FORMATS, downloadQRCode, QRCode } from "qrdx";
@@ -95,6 +96,7 @@ import { WifiForm } from "@/components/editor/content-forms/wifi-form";
 import { YouTubeForm } from "@/components/editor/content-forms/youtube-form";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink } from "@/components/i18n/locale-link";
+import { CELL_PAD } from "@/components/sections/frame";
 import { ServerSnapshot } from "@/components/server-snapshot";
 import { downloadLookProps } from "@/lib/analytics/download-look";
 import {
@@ -258,11 +260,22 @@ function LinkOnlyForm({ type }: { type: "dubsh" | "google-drive" }) {
   );
 }
 
+/**
+ * The generator's two ruled cells, form and preview, with hairlines between
+ * them and no radius; the page insets them by the rails.
+ */
+const PANEL = "grid gap-px bg-border md:grid-cols-[1fr_minmax(0,22rem)]";
+const CELL = cn("bg-background", CELL_PAD);
+
 function GeneratorSkeleton() {
   return (
-    <div className="grid gap-6 md:grid-cols-[1fr_minmax(0,20rem)]">
-      <Skeleton className="h-64 w-full rounded-xl" />
-      <Skeleton className="aspect-square w-full rounded-xl" />
+    <div className={PANEL}>
+      <div className={CELL}>
+        <Skeleton className="h-64 w-full" />
+      </div>
+      <div className={CELL}>
+        <Skeleton className="aspect-square w-full" />
+      </div>
     </div>
   );
 }
@@ -380,10 +393,10 @@ function GeneratorPanel({
   const switched = activeType !== type;
 
   return (
-    <div className="grid gap-6 md:grid-cols-[1fr_minmax(0,20rem)]">
-      <div className="rounded-xl border border-border bg-card p-5 space-y-4">
+    <div className={PANEL}>
+      <div className={cn(CELL, "space-y-4")}>
         {switched && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted px-3 py-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border border-border bg-muted px-3 py-2 text-xs">
             <span>
               {t("detected", { type: labelFor(activeType) })}{" "}
               <LocaleLink
@@ -405,10 +418,10 @@ function GeneratorPanel({
         ) : null}
       </div>
 
-      <div className="flex flex-col items-center gap-4 rounded-xl border border-border bg-card p-5">
+      <div className={cn(CELL, "flex flex-col items-center gap-4")}>
         <div
           aria-live="polite"
-          className="flex aspect-square w-full max-w-72 items-center justify-center rounded-lg [&_svg]:size-full"
+          className="flex aspect-square w-full max-w-72 items-center justify-center [&_svg]:size-full"
         >
           {payload ? (
             <QRCode
@@ -486,7 +499,7 @@ function GeneratorPanel({
             <summary className="cursor-pointer text-muted-foreground">
               {t("showEncoded")}
             </summary>
-            <div className="mt-2 flex items-start gap-1 rounded-md bg-muted p-2">
+            <div className="mt-2 flex items-start gap-1 bg-muted p-2">
               <pre className="min-w-0 flex-1 whitespace-pre-wrap break-all font-mono">
                 {payload}
               </pre>

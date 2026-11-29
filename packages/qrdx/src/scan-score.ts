@@ -18,9 +18,11 @@ import { getLogoBlockDamage } from "./logo-budget";
 import {
   getEyeStyleRisk,
   getHaloRisk,
+  getShadowRisk,
   resolveHalo,
   weakestEyePattern,
 } from "./looks";
+import { getFinishRisk } from "./module-finish";
 import { circleQuietZone, getLayoutMargin, isShapedCode } from "./qr-shape";
 import { encodeSymbol } from "./symbol";
 import { getTemplateCodeShare } from "./template-placement";
@@ -375,6 +377,10 @@ function colorStops(
   const normalized = normalizeColorConfig(color, fallback);
   if (normalized.type === "solid") {
     return [normalized.color];
+  }
+  // Every color of a palette is judged: one light color fails the check
+  if (normalized.type === "palette") {
+    return normalized.colors;
   }
   if (normalized.type !== "image") {
     return normalized.stops.map((stop) => stop.color);
@@ -902,6 +908,50 @@ function haloCheck(props: QRProps): {
   };
 }
 
+/**
+ * A shadow drawn more see-through than picked (looks.ts getShadowRisk):
+ * an ink too dark for the light modules next to the dark ones is drawn
+ * at the opacity the rule allows, so the check passes and says which; or
+ * one not drawn at all, under the blocks finish.
+ */
+function shadowCheck(props: QRProps): ScanCheck | null {
+  const risk = getShadowRisk(props);
+  if (!risk) {
+    return null;
+  }
+  // Under the blocks finish no copy is drawn: the code reads as it does
+  // without one, so the check passes as a warning, like an undrawn finish
+  return risk.reason === "blocks"
+    ? {
+        id: "shadow",
+        passed: true,
+        severity: "warning",
+        message: risk.message,
+        fix: risk.fix,
+      }
+    : { id: "shadow", passed: true, message: risk.message, fix: risk.fix };
+}
+
+/**
+ * A finish the engine doesn't draw or can't make visible on this code
+ * (module-finish.ts getFinishRisk): a picture fill, or a colour already at
+ * the contrast line. The code reads as it does flat, so the check passes
+ * and says why the finish isn't showing; nothing is scored.
+ */
+function finishCheck(props: QRProps): ScanCheck | null {
+  const risk = getFinishRisk(props);
+  if (!risk) {
+    return null;
+  }
+  return {
+    id: "finish",
+    passed: true,
+    severity: "warning",
+    message: risk.message,
+    fix: risk.fix,
+  };
+}
+
 function eyeCheck(props: QRProps): { check: ScanCheck; penalty: number } {
   // QRCodeSVG draws "gear" eyes when no pattern is given; one fragile eye
   // among the three (eyeShapes) is judged like all three.
@@ -1100,6 +1150,14 @@ async function scoreArtwork(
   checks.push(eye.check, quietZone.check);
   if (halo.check) {
     checks.push(halo.check);
+  }
+  const shadow = shadowCheck(props);
+  if (shadow) {
+    checks.push(shadow);
+  }
+  const finish = finishCheck(props);
+  if (finish) {
+    checks.push(finish);
   }
   if (pairRisk) {
     checks.push({

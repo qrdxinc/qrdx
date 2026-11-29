@@ -25,7 +25,7 @@ export type { QrCatalogKind } from "./qr-catalog-tiles";
 export function catalogPlaygroundHref(
   tile: Pick<CatalogTile, "props">,
 ): string {
-  const { bodyPattern, cornerEyePattern, cornerEyeDotPattern, frame } =
+  const { bodyPattern, cornerEyePattern, cornerEyeDotPattern, frame, finish } =
     tile.props;
   return playgroundHref({
     style: packStyleParam({
@@ -33,6 +33,7 @@ export function catalogPlaygroundHref(
       cornerEyePattern,
       cornerEyeDotPattern,
       ...(frame && { frame: frame as LinkableStyle["frame"] }),
+      ...(finish && { finish }),
     }),
   });
 }

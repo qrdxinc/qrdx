@@ -1,7 +1,9 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { BlogList } from "@/components/sections/blog/blog-list";
-import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { BlogPrinted } from "@/components/sections/blog/blog-printed";
+import { ContentHero } from "@/components/sections/blog/content-hero";
 import { baseUrl, createMetadata, siteName } from "@/lib/metadata";
 import { getPublishedPosts, rssAlternateTypes, toPostCard } from "./_lib/posts";
 
@@ -19,8 +21,12 @@ export const metadata: Metadata = createMetadata({
 
 const url = (path: string): string => new URL(path, baseUrl).toString();
 
-export default function BlogPage() {
+export default async function BlogPage() {
   const posts = getPublishedPosts().map(toPostCard);
+  const [t, tCommon] = await Promise.all([
+    getTranslations({ locale: "en", namespace: "contentPages.blog" }),
+    getTranslations({ locale: "en", namespace: "common" }),
+  ]);
 
   return (
     <main className="flex w-full min-h-screen flex-col divide-y divide-border">
@@ -46,19 +52,17 @@ export default function BlogPage() {
         }}
       />
       {/* The breadcrumb trail's structured data comes with the hero. */}
-      <ToolHero
-        pattern="noise"
+      <ContentHero
+        below={<BlogPrinted />}
         crumbs={[
-          { name: "Home", path: "/" },
-          { name: "Blog", path: "/blog" },
+          { name: tCommon("home"), path: "/" },
+          { name: t("title"), path: "/blog" },
         ]}
-        title="Blog"
-        intro={[
-          "QR code guides, engineering deep dives and product news from QRdx",
-        ]}
+        intro={t("intro")}
+        title={t("title")}
       />
 
-      <BlogList posts={posts} featureFirst name="Guides and news" />
+      <BlogList posts={posts} featureFirst name={t("listName")} />
     </main>
   );
 }
