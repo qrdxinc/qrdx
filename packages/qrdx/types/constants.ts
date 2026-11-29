@@ -353,3 +353,33 @@ export const MODULE_FINISHES = [
   "studs",
   "blocks",
 ] as const;
+
+// ── Palette paint (color.ts, src/palette.ts) ───────────────────────────────
+
+/**
+ * How a palette paint (`{ type: "palette" }`) hands its colors to the dots:
+ * - "groups": every connected run of dark modules gets one color, and
+ *   touching runs get different colors where the palette allows it. Big
+ *   runs are split into pieces of PALETTE_GROUP_MAX modules.
+ * - "modules": each module takes a color, scattered by the seed.
+ * - "rows": the colors run top to bottom as bands, mixed module by module
+ *   where one band meets the next (an ordered dither, never a blend).
+ * - "tones": soft patches of color across the code, meant for shades of
+ *   one hue (the editor builds those with one click).
+ * The first one is the default.
+ */
+export const PALETTE_MODES = ["groups", "modules", "rows", "tones"] as const;
+
+/** Fewest and most colors a palette paint holds. */
+export const PALETTE_COLORS_MIN = 2;
+export const PALETTE_COLORS_MAX = 8;
+
+/** Largest `seed` a palette paint takes (the editor's shuffle picks one). */
+export const PALETTE_SEED_MAX = 999_999;
+
+/**
+ * Most modules one color group holds in "groups" mode: a run of dark
+ * modules longer than this is split into pieces, so one large blob of a
+ * connected body (liquid, classy) doesn't take a single color.
+ */
+export const PALETTE_GROUP_MAX = 9;

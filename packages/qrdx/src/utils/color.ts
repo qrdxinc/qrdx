@@ -30,6 +30,11 @@ export function getSolidColor(
     return colorConfig.underlay || fallback;
   }
 
+  // A palette stands for its first color (what anything but the dots draws)
+  if (colorConfig.type === "palette") {
+    return colorConfig.colors[0] || fallback;
+  }
+
   // For gradients, return the first stop color as representative
   if (
     colorConfig.type === "linear" ||

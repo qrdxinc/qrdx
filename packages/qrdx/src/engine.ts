@@ -226,6 +226,16 @@ export {
   type QRPart,
   type QRPartEye,
 } from "./part-markers";
+export {
+  PALETTE_MODULE_SCALE_FLOOR,
+  PALETTE_NONE,
+  paletteColorsOf,
+  paletteIndexMap,
+  paletteMasks,
+  paletteModeOf,
+  paletteModuleScale,
+  paletteShades,
+} from "./palette";
 export { getQRAsSVGNode } from "./plain";
 export * from "./print";
 export {

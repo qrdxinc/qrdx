@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  PALETTE_COLORS_MAX,
+  PALETTE_COLORS_MIN,
+  PALETTE_MODES,
+  PALETTE_SEED_MAX,
+} from "./constants";
 
 export {
   getColorString,
@@ -6,6 +12,7 @@ export {
   imagePositionCss,
   isGradient,
   isImagePaint,
+  isPalettePaint,
   normalizeColorConfig,
 } from "./color-helpers";
 
@@ -18,6 +25,7 @@ export const colorTypeSchema = z.enum([
   "radial",
   "angular",
   "image",
+  "palette",
 ]);
 export type ColorType = z.infer<typeof colorTypeSchema>;
 
@@ -119,6 +127,26 @@ export const imagePaintSchema = z.object({
 });
 export type ImagePaint = z.infer<typeof imagePaintSchema>;
 
+/** How a palette paint hands its colors to the dots (PALETTE_MODES). */
+export const paletteModeSchema = z.enum(PALETTE_MODES);
+export type PaletteMode = z.infer<typeof paletteModeSchema>;
+
+/**
+ * A palette paint: the dots (`fgColor`) take several colors, each a CSS
+ * color as a solid color is. `mode` says how the colors are handed out
+ * (PALETTE_MODES; "groups" when unset) and `seed` reshuffles them (0 when
+ * unset); the same props always draw the same picture. The eyes keep
+ * their own colors, and anything else painted with a palette (the
+ * background, an eye) takes its first color.
+ */
+export const palettePaintSchema = z.object({
+  type: z.literal("palette"),
+  colors: z.array(z.string()).min(PALETTE_COLORS_MIN).max(PALETTE_COLORS_MAX),
+  mode: paletteModeSchema.optional(),
+  seed: z.number().int().min(0).max(PALETTE_SEED_MAX).optional(),
+});
+export type PalettePaint = z.infer<typeof palettePaintSchema>;
+
 /**
  * Union type for color configuration
  * Supports:
@@ -128,6 +156,7 @@ export type ImagePaint = z.infer<typeof imagePaintSchema>;
  * - RadialGradient: radial gradient from the centre out
  * - AngularGradient: conic gradient around the centre
  * - ImagePaint: a picture painted through the shapes
+ * - PalettePaint: several colors handed out across the dots
  */
 export const colorConfigSchema = z.union([
   z.string(),
@@ -136,5 +165,6 @@ export const colorConfigSchema = z.union([
   radialGradientSchema,
   angularGradientSchema,
   imagePaintSchema,
+  palettePaintSchema,
 ]);
 export type ColorConfig = z.infer<typeof colorConfigSchema>;
