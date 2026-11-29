@@ -60,6 +60,7 @@ import {
 } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
+import { type EndedState, endedReason } from "@/lib/redirect/lifecycle";
 import { enforceRateLimits } from "@/lib/request-guards";
 import { signInPath } from "@/lib/safe-redirect";
 import { screenNewCodes, screenUrlChange } from "@/lib/safety/destinations";
@@ -278,6 +279,12 @@ export interface QrCodeView {
    */
   paused?: boolean;
   /**
+   * Not redirecting because of its own options (lib/redirect/lifecycle.ts
+   * endedReason): not started yet, expired, or its scan cap reached. Shown
+   * next to the status, apart from the pause.
+   */
+  ended?: EndedState | null;
+  /**
    * Switched off ("disabled") only while a safety check runs: a new
    * account's address waits for a person (lib/safety/holds.ts), not a
    * moderation decision. Dashboard wording only; never in the REST API.
@@ -331,6 +338,7 @@ export function toCodeView(
     createdBy: row.userId,
     preciseLocation: asksPreciseLocation(row.pixels),
     paused: row.pausedAt !== null,
+    ended: endedReason({ ...row, pausedAt: null }) as EndedState | null,
     frozen: Boolean(row.frozenAt),
   };
 }

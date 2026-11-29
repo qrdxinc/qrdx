@@ -88,7 +88,11 @@ export function ProPreviewEndingEmail({
 ProPreviewEndingEmail.PreviewProps = {
   firstName: "Sam",
   senderName: "Ritesh from QRdx",
-  endsAt: new Date("2026-12-13T10:00:00Z"),
+  // A preview ending after the freeze's effective date, so the preview app
+  // shows the sentence about codes over the limit too (the sender sets the
+  // flag from the date; apps/app/lib/email/pro-preview-ending.tsx).
+  endsAt: new Date("2026-12-20T10:00:00Z"),
+  codesOverLimitFreeze: true,
   pricingUrl: "https://qrdx.dev/pricing?interval=month&from=pro_preview_email",
   unsubscribeUrl: "https://qrdx.dev/api/email/unsubscribe?token=preview.token",
   recipient: "sam@example.com",

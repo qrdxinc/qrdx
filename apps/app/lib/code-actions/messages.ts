@@ -22,7 +22,7 @@ import {
   MAX_TAGS,
   MAX_TAGS_PER_CODE,
 } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
-import { FROZEN_CODE_MESSAGE } from "@/lib/freeze/rule";
+import { FROZEN_CODE_MESSAGE, FROZEN_PAGE_MESSAGE } from "@/lib/freeze/rule";
 import type { Translator } from "@/lib/i18n/translator";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 
@@ -88,6 +88,8 @@ export const CODE_ACTION_MESSAGES = {
     failed: "Something went wrong.",
     selectAtLeastOne: "Select at least one page",
     selectUpTo: `Select up to ${MAX_BULK_PAGES} pages at a time`,
+    /** A page whose only openers are frozen over a Free limit (lib/freeze/rule.ts) */
+    frozen: FROZEN_PAGE_MESSAGE,
   },
   files: {
     signIn: "Sign in to manage files.",
@@ -257,6 +259,7 @@ export function codeActionMessages(
       failed: t("landingPages.failed"),
       selectAtLeastOne: t("landingPages.selectAtLeastOne"),
       selectUpTo: t("landingPages.selectUpTo", { max: MAX_BULK_PAGES }),
+      frozen: t("landingPages.frozen"),
     },
     files: {
       signIn: t("files.signIn"),

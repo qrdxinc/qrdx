@@ -2,9 +2,10 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowLeft } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { formatDate } from "@/app/(app)/dashboard/codes/_components/format";
 import { KeepCodesForm } from "@/app/(app)/dashboard/codes/_components/keep-codes-form";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { KEPT_COOLDOWN_DAYS } from "@/lib/freeze/rule";
+import { FREEZE_EFFECTIVE_AT, KEPT_COOLDOWN_DAYS } from "@/lib/freeze/rule";
 import {
   keptChangeBudget,
   listKeepableCodes,
@@ -12,7 +13,6 @@ import {
 } from "@/lib/freeze/server";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { can } from "@/lib/permissions";
-import { PRODUCT_FACTS } from "@/lib/product-facts";
 import { workspaceHref } from "@/lib/workspace-paths";
 
 export const metadata: Metadata = {
@@ -23,13 +23,18 @@ export const metadata: Metadata = {
 /** Codes a page, most scans first; a large workspace never loads every code. */
 const PAGE_SIZE = 50;
 
+/** The help page behind "How it works" (apps/docs). */
+const HOW_IT_WORKS_HREF = "/docs/help/account-and-billing/never-hostage";
+
+const LINK = "text-foreground underline underline-offset-4";
+
 /**
  * "Choose which codes to keep" (lib/freeze): on Free over the limit, the
  * active codes that stay editable and measured. Reached from a frozen
  * code's note, the codes list and Plan & usage. While nothing is frozen
  * there is nothing to choose, so only the explanation shows. Viewers and
  * billing members see the list without the form (the server refuses saves
- * too).
+ * too). Every date here is written the way the codes list writes them.
  */
 export default async function KeepCodesPage({
   params,
@@ -61,6 +66,11 @@ export default async function KeepCodesPage({
   const readOnly = !can(scope.role, "content.write");
   const pageHref = (n: number) =>
     workspaceHref(workspace, n === 1 ? "/codes/keep" : `/codes/keep?page=${n}`);
+  const howItWorks = (chunks: React.ReactNode) => (
+    <Link className={LINK} href={HOW_IT_WORKS_HREF}>
+      {chunks}
+    </Link>
+  );
 
   return (
     <div className="space-y-6">
@@ -77,24 +87,38 @@ export default async function KeepCodesPage({
             {freeze.limit === null
               ? t("unlimited")
               : freeze.affected
-                ? t("intro", {
+                ? t.rich("intro", {
                     limit: freeze.limit,
                     counted: freeze.counted,
-                    cooldown: KEPT_COOLDOWN_DAYS,
+                    link: howItWorks,
                   })
-                : t("nothingFrozen", { limit: freeze.limit })}
+                : t.rich("nothingFrozen", {
+                    limit: freeze.limit,
+                    link: howItWorks,
+                  })}
           </p>
-          {freeze.affected && freeze.exempt && (
+          {freeze.affected && freeze.exempt && freeze.limit !== null && (
             <p className="text-muted-foreground max-w-2xl text-sm">
-              {t("exempt", { date: PRODUCT_FACTS.freezeFromDate })}
+              {t("exempt", {
+                active: freeze.active,
+                limit: freeze.limit,
+                counted: freeze.counted,
+                always: freeze.active - freeze.counted,
+                date: formatDate(FREEZE_EFFECTIVE_AT),
+              })}
             </p>
           )}
-          {budget?.resetAt && (
+          {budget && freeze.limit !== null && (
             <p className="text-muted-foreground max-w-2xl text-sm">
-              {t("dropsLeft", {
-                left: budget.dropsLeft,
-                date: new Date(budget.resetAt),
-              })}
+              {budget.resetAt
+                ? t("dropsLeft", {
+                    left: budget.dropsLeft,
+                    date: formatDate(budget.resetAt),
+                  })
+                : t("dropsAll", {
+                    limit: freeze.limit,
+                    cooldown: KEPT_COOLDOWN_DAYS,
+                  })}
             </p>
           )}
         </div>

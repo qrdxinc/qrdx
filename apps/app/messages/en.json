@@ -8297,7 +8297,8 @@
           "copyOpensSamePage": "New short link {link}. It opens the same landing page.",
           "copyScansFromZero": "New short link {link}. Scans start from zero.",
           "movedToTrash": "Moved to trash",
-          "codeRestored": "Code restored"
+          "codeRestored": "Code restored",
+          "frozen": "Frozen: the link, design and settings can't be changed"
         },
         "codeOptions": {
           "on": "(on)",
@@ -8318,9 +8319,10 @@
           "editDesignInPlayground": "Edit design in playground",
           "printReadyFile": "Print-ready PDF or EPS",
           "shortLinkCopied": "Short link copied",
-          "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting but can't be changed, and its scans aren't recorded. Pausing, resuming, archiving, exporting and downloading still work. Upgrade, or choose which codes to keep, to change it.",
+          "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting but can't be changed and its scans aren't recorded. Pausing, resuming, archiving, exporting and downloading still work.",
           "frozenUpgrade": "Upgrade",
-          "frozenChoose": "Choose which codes to keep"
+          "frozenChoose": "Choose which codes to keep",
+          "howItWorks": "How it works"
         },
         "codeQr": {
           "moreFormats": "More",
@@ -8886,7 +8888,13 @@
           "held": "Safety check",
           "heldTitle": "Waiting for a safety check before it goes live. Questions: {email}",
           "frozen": "Frozen",
-          "frozenTitle": "Frozen over the Free limit: it keeps redirecting, but it can't be changed and its scans aren't recorded until you upgrade or choose which codes to keep"
+          "frozenTitle": "Frozen over the Free limit: it keeps redirecting, but it can't be changed and its scans aren't recorded until you upgrade or choose which codes to keep",
+          "expired": "Expired",
+          "expiredTitle": "Expired: its end date has passed, so scans go to the fallback URL or a neutral page until you clear the date",
+          "scanLimit": "Scan limit reached",
+          "scanLimitTitle": "Scan limit reached: scans go to the fallback URL or a neutral page until you raise or clear the cap",
+          "notStarted": "Not started yet",
+          "notStartedTitle": "Not started yet: scans see a \"come back later\" page until its start date"
         },
         "tagDialogs": {
           "color": "Color",
@@ -8920,16 +8928,18 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# code is frozen} other {# codes are frozen}}",
-          "body": "On Free this workspace may keep {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. Frozen codes keep redirecting, but can't be changed and their scans aren't recorded; pausing, resuming, archiving, exporting and deleting still work. The {limit, plural, one {code} other {# codes}} with the most scans stay editable and measured unless you choose others. Upgrade, or archive down to the limit, to thaw them all.",
+          "body": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured. The rest keep redirecting, but can't be changed and their scans aren't recorded until you upgrade or choose which codes to keep.",
           "choose": "Choose which codes to keep",
-          "upgrade": "Upgrade"
+          "upgrade": "Upgrade",
+          "howItWorks": "How it works",
+          "exempt": "The creation limit counts all {active, number} active codes; only the {counted, number} made since {date} can be frozen, and the {always, number} made before are always kept."
         },
         "keep": {
           "allCodes": "All codes",
           "title": "Choose which codes to keep",
           "unlimited": "This workspace's plan has no limit on active codes, so no code is frozen.",
-          "intro": "On Free this workspace may keep {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. Pick which to keep: a code can be kept once another is dropped. The rest keep redirecting but are frozen: they can't be changed and their scans aren't recorded (pausing, resuming, archiving, exporting and deleting still work). Slots you leave open go to the codes with the most scans. You can drop at most {limit, number} codes from the kept set every {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days.",
-          "nothingFrozen": "No code is frozen, so there is nothing to choose here. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes with the most scans stay editable and measured, and you can choose others here.",
+          "intro": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. Tick the codes to keep; a code can be kept once another is dropped, and the rest keep redirecting but are frozen. <link>How it works</link>",
+          "nothingFrozen": "No code is frozen, so there is nothing to choose here. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes with the most scans stay editable and measured and you can choose others here. <link>How it works</link>",
           "chosenOfLimit": "{chosen, number} of {limit, number} kept",
           "viewOnly": "You have view-only access, so this can't be changed.",
           "scans": "{formatted} {count, plural, one {scan} other {scans}}",
@@ -8944,8 +8954,10 @@
           "next": "Next",
           "keepAgainOn": "Can be kept again on {date}",
           "dropFirst": "Every slot is taken by codes on other pages. Untick a kept code on its page to drop it before keeping another.",
-          "dropsLeft": "You can drop {left, plural, =0 {no more codes} one {# more code} other {# more codes}} from the kept set before {date, date, long}.",
-          "exempt": "Codes made before {date} are always kept in this workspace and aren't listed; the limit applies to the codes made since."
+          "dropsLeft": "You can drop {left, plural, =0 {no more codes} one {# more code} other {# more codes}} from the kept set before {date}.",
+          "exempt": "The creation limit counts all {active, number} active codes ({active, number} of {limit, number}). Only the {counted, number} made since {date} can be frozen and are listed here; the {always, number} made before are always kept.",
+          "howItWorks": "How it works",
+          "dropsAll": "You can drop up to {limit, number} codes from the kept set in the next {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days."
         }
       },
       "files": {
@@ -10545,7 +10557,8 @@
       "signIn": "Sign in to manage pages.",
       "failed": "Something went wrong.",
       "selectAtLeastOne": "Select at least one page",
-      "selectUpTo": "Select up to {max, number} pages at a time"
+      "selectUpTo": "Select up to {max, number} pages at a time",
+      "frozen": "This page can't be published right now: the only codes that open it are frozen over the Free limit, so what they open can't change either. It stays as last published. Upgrade the workspace, or keep one of those codes (Codes → Choose which codes to keep), then publish again."
     },
     "files": {
       "signIn": "Sign in to manage files.",

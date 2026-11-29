@@ -34,6 +34,30 @@ import { escapeHtml, neutralPage } from "./pages";
  */
 export type EndedReason = "not-started" | "expired" | "scan-limit" | "paused";
 
+/** What a code's own options say about its state, without the pause (the dashboard shows it apart). */
+export type EndedState = Exclude<EndedReason, "paused">;
+
+/**
+ * Why a code isn't redirecting right now, from its options alone: paused,
+ * not started, expired, or its scan cap reached; null when it redirects.
+ * Pure, so the dashboard can show the same state the redirect applies.
+ */
+export function endedReason(
+  code: Pick<
+    LifecycleCode,
+    "startsAt" | "expiresAt" | "scanLimit" | "scanCount" | "pausedAt"
+  >,
+  { now = new Date(), scanSlack = 0 }: { now?: Date; scanSlack?: number } = {},
+): EndedReason | null {
+  if (code.pausedAt) return "paused";
+  if (code.startsAt && now < code.startsAt) return "not-started";
+  if (code.expiresAt && now >= code.expiresAt) return "expired";
+  if (code.scanLimit !== null && code.scanCount >= code.scanLimit + scanSlack) {
+    return "scan-limit";
+  }
+  return null;
+}
+
 export type LifecycleResult =
   | { action: "allow" }
   | { action: "gate"; reason: "password" }
@@ -99,12 +123,8 @@ export function lifecycleState(
       reason === "not-started" ? null : safeFallback(code.fallbackUrl),
   });
 
-  if (code.pausedAt) return ended("paused");
-  if (code.startsAt && now < code.startsAt) return ended("not-started");
-  if (code.expiresAt && now >= code.expiresAt) return ended("expired");
-  if (code.scanLimit !== null && code.scanCount >= code.scanLimit + scanSlack) {
-    return ended("scan-limit");
-  }
+  const reason = endedReason(code, { now, scanSlack });
+  if (reason) return ended(reason);
   if (code.passwordHash && !unlocked) {
     return { action: "gate", reason: "password" };
   }

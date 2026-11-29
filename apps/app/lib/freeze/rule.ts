@@ -82,6 +82,14 @@ export function canKeepAgainAt(
 export const FROZEN_CODE_MESSAGE =
   "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work.";
 
+/**
+ * The answer when a hosted page can't be republished because every code
+ * that opens it is frozen (lib/freeze/server.ts assertPageNotFrozen): about
+ * the page, where the person was publishing one.
+ */
+export const FROZEN_PAGE_MESSAGE =
+  "This page can't be published right now: the only codes that open it are frozen over the Free limit, so what they open can't change either. It stays as last published. Upgrade the workspace, or keep one of those codes (Codes → Choose which codes to keep), then publish again.";
+
 /** What the rule needs to know about one active code. */
 export interface FreezeCode {
   id: string;

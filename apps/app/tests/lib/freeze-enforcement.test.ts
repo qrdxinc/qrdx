@@ -194,6 +194,7 @@ describe("syncFreeze", () => {
     expect(status).toEqual({
       affected: true,
       limit: LIMIT,
+      active: LIMIT + 2,
       counted: LIMIT + 2,
       exempt: false,
       frozen: 2,
@@ -211,6 +212,7 @@ describe("syncFreeze", () => {
     expect(status).toEqual({
       affected: false,
       limit: LIMIT,
+      active: 50,
       counted: 50,
       exempt: false,
       frozen: 0,
@@ -242,6 +244,7 @@ describe("syncFreeze", () => {
     expect(status).toEqual({
       affected: false,
       limit: null,
+      active: 0,
       counted: 0,
       exempt: false,
       frozen: 0,

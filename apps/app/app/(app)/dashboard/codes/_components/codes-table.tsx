@@ -250,6 +250,7 @@ export function CodesTable({
               )}
               <TableCell>
                 <StatusBadge
+                  ended={code.ended}
                   frozen={code.frozen}
                   held={code.heldForReview}
                   paused={Boolean(code.pausedAt)}

@@ -39,7 +39,6 @@ export default async function UsagePage({
   searchParams: Promise<{ billing?: string | string[] }>;
 }) {
   const t = await getAppTranslations("app.dashboard.settings.usage.page");
-  const tPreview = await getAppTranslations("nav.proPreview");
   const scope = await requireDashboardScope();
   // Codes frozen over a Free limit (lib/freeze) are brought in line first,
   // so the meter and the notice below agree; a failure never fails the page.
@@ -138,28 +137,14 @@ export default async function UsagePage({
                 </Button>
               )}
               {offerPreview && (
-                <ProPreviewButton
-                  note={false}
-                  size="default"
-                  source="plan_usage"
-                />
+                // The note about the preview reads under the button it
+                // describes, not in the plan line across the section.
+                <ProPreviewButton note size="default" source="plan_usage" />
               )}
             </div>
           )
         }
-        description={
-          <>
-            {planLine}
-            {offerPreview && (
-              <>
-                <br />
-                {tPreview("note", {
-                  freezeFromDate: PRODUCT_FACTS.freezeFromDate,
-                })}
-              </>
-            )}
-          </>
-        }
+        description={planLine}
         id="plan"
         title={
           previewEnds ? t("proPreview.title") : t("plannamePlan", { planName })

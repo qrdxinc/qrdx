@@ -58,13 +58,14 @@ describe("pausing and resuming a frozen code", () => {
     expect(at("app.dashboard.codes.codeOverview.frozenNote")).toMatch(
       /[Pp]ausing/,
     );
-    expect(at("app.dashboard.codes.frozenNotice.body")).toMatch(/[Pp]ausing/);
+    // The notice is two sentences and links to the rest (turn 6).
+    expect(at("app.dashboard.codes.frozenNotice.howItWorks")).toMatch(/How/);
   });
 });
 
 describe("the keep page", () => {
   it("names the weekly bound on changes and counts the kept set", () => {
-    expect(at("app.dashboard.codes.keep.intro")).toMatch(/drop at most/);
+    expect(at("app.dashboard.codes.keep.dropsAll")).toMatch(/drop up to/);
     expect(at("app.dashboard.codes.keep.chosenOfLimit")).toMatch(/kept/);
     expect(at("app.dashboard.codes.keep.dropFirst")).toMatch(/[Dd]rop/);
     expect(at("app.dashboard.codes.keep.nothingFrozen")).not.toMatch(

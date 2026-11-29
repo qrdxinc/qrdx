@@ -23,6 +23,9 @@ import { displayUrl } from "./format";
 import { StatusBadge } from "./status-badge";
 import { useOpenInPlayground } from "./use-open-in-playground";
 
+/** The help page behind "How it works" (apps/docs). */
+const HOW_IT_WORKS_HREF = "/docs/help/account-and-billing/never-hostage";
+
 const STATUS_NOTES = {
   archived:
     'Archived: scans show a "no longer active" page. Restore it from the menu to redirect again.',
@@ -52,8 +55,10 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
               {code.title || displayUrl(code.destinationUrl)}
             </h1>
             <StatusBadge
+              ended={code.ended}
               frozen={code.frozen}
               held={code.heldForReview}
+              paused={code.paused}
               status={code.status}
             />
           </div>
@@ -90,7 +95,15 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
       </div>
       {frozen && (
         <div className="bg-muted space-y-3 rounded-md p-3 text-sm">
-          <p>{t("frozenNote")}</p>
+          <p>
+            {t("frozenNote")}{" "}
+            <Link
+              className="text-foreground underline underline-offset-4"
+              href={HOW_IT_WORKS_HREF}
+            >
+              {t("howItWorks")}
+            </Link>
+          </p>
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="outline">
               <Link href={inWorkspace("/settings/usage")}>
@@ -204,15 +217,17 @@ export function CodeOverview({
               <Printer />
               {t("printReadyFile")}
             </Button>
-            <Button
-              className="w-full"
-              onClick={() => openInPlayground(code)}
-              size="sm"
-              variant="ghost"
-            >
-              <Palette />
-              {t("editDesignInPlayground")}
-            </Button>
+            {!(code.status === "active" && code.frozen) && (
+              <Button
+                className="w-full"
+                onClick={() => openInPlayground(code)}
+                size="sm"
+                variant="ghost"
+              >
+                <Palette />
+                {t("editDesignInPlayground")}
+              </Button>
+            )}
           </>
         )}
       </div>

@@ -37,8 +37,8 @@ import { ValidationError } from "@/types/errors";
 import {
   canKeepAgainAt,
   FREEZE_EFFECTIVE_AT,
-  FREEZE_EFFECTIVE_DATE_LABEL,
   FROZEN_CODE_MESSAGE,
+  FROZEN_PAGE_MESSAGE,
   type FreezeCode,
   freezeApplies,
   KEPT_COOLDOWN_DAYS,
@@ -75,7 +75,9 @@ export interface FreezeStatus {
   affected: boolean;
   /** Active codes the workspace may keep; null = unlimited */
   limit: number | null;
-  /** Active codes the limit applies to (an exempt workspace's pre-date codes never count) */
+  /** Active codes in the workspace (what the creation limit counts) */
+  active: number;
+  /** Of them, the ones the freeze applies to (an exempt workspace's pre-date codes never count) */
   counted: number;
   /** Of `counted`, the frozen ones */
   frozen: number;
@@ -87,6 +89,7 @@ export interface FreezeStatus {
 const NOTHING: FreezeStatus = {
   affected: false,
   limit: null,
+  active: 0,
   counted: 0,
   frozen: 0,
   exempt: false,
@@ -95,6 +98,11 @@ const NOTHING: FreezeStatus = {
 /** 402 CODE_FROZEN: the one answer every edit path gives a frozen code. */
 export function frozenError(): HttpError {
   return new HttpError(402, "CODE_FROZEN", FROZEN_CODE_MESSAGE);
+}
+
+/** The same code for a page whose only openers are frozen, said about the page. */
+export function frozenPageError(): HttpError {
+  return new HttpError(402, "CODE_FROZEN", FROZEN_PAGE_MESSAGE);
 }
 
 /** Postgres's undefined_column (42703), anywhere in the cause chain. */
@@ -203,7 +211,7 @@ export async function assertPageNotFrozen(
     rows.length > 0 && rows.every((row) => row.frozenAt);
   if (!onlyFrozen(await openers())) return;
   await syncFreeze(scope);
-  if (onlyFrozen(await openers())) throw frozenError();
+  if (onlyFrozen(await openers())) throw frozenPageError();
 }
 
 /** The people whose subscriptions set the workspace's plan (lib/plans.ts). */
@@ -455,9 +463,12 @@ export async function syncFreeze(
   });
   const exempt = applies ? await isExempt(scope) : false;
   // An exempt workspace's codes from before the date never count.
-  const counted = await countWhere(countedCodesOf(scope, exempt, effectiveAt));
+  const active = await countWhere(activeCodesOf(scope));
+  const counted = exempt
+    ? await countWhere(countedCodesOf(scope, exempt, effectiveAt))
+    : active;
   const affected = applies && counted > limit;
-  const status = { limit, counted, exempt };
+  const status = { limit, active, counted, exempt };
   if (!affected) {
     if (await anyFrozen(scope)) await thawAll(scope);
     return { ...status, affected: false, frozen: 0 };
@@ -702,9 +713,11 @@ export async function keptChangeBudget(
   };
 }
 
-const LONG_DAY = new Intl.DateTimeFormat("en-GB", {
+// Dates in refusals read like every other date in the dashboard
+// (dashboard/codes/_components/format.ts formatDate): "Dec 4, 2026".
+const SHORT_DAY = new Intl.DateTimeFormat("en-US", {
+  month: "short",
   day: "numeric",
-  month: "long",
   year: "numeric",
   timeZone: "UTC",
 });
@@ -756,7 +769,7 @@ export async function chooseKeptCodes(
       )
     ) {
       throw new ValidationError(
-        `A code made before ${FREEZE_EFFECTIVE_DATE_LABEL} is always kept in this workspace: it can't be chosen or dropped.`,
+        `A code made before ${SHORT_DAY.format(FREEZE_EFFECTIVE_AT)} is always kept in this workspace: it can't be chosen or dropped.`,
       );
     }
   }
@@ -782,7 +795,7 @@ export async function chooseKeptCodes(
     const until = canKeepAgainAt(cooldowns.get(id), now);
     if (until) {
       throw new ValidationError(
-        `A code that left the kept set can't be kept again for ${KEPT_COOLDOWN_DAYS} days: this one can be kept again on ${LONG_DAY.format(until)}.`,
+        `A code that left the kept set can't be kept again for ${KEPT_COOLDOWN_DAYS} days: this one can be kept again on ${SHORT_DAY.format(until)}.`,
       );
     }
   }
@@ -792,11 +805,11 @@ export async function chooseKeptCodes(
     const budget = await keptChangeBudget(scope, limit, now);
     if (leaving.length > budget.dropsLeft) {
       const used = limit - budget.dropsLeft;
-      const when = budget.resetAt
-        ? LONG_DAY.format(new Date(budget.resetAt))
-        : LONG_DAY.format(
-            new Date(now.getTime() + KEPT_COOLDOWN_DAYS * DAY_MS),
-          );
+      const when = SHORT_DAY.format(
+        budget.resetAt
+          ? new Date(budget.resetAt)
+          : new Date(now.getTime() + KEPT_COOLDOWN_DAYS * DAY_MS),
+      );
       throw new ValidationError(
         `You can drop at most ${limit} codes from the kept set every ${KEPT_COOLDOWN_DAYS} days, and ${used} ${used === 1 ? "has" : "have"} left it in the last ${KEPT_COOLDOWN_DAYS} days. ${budget.dropsLeft > 0 ? `Drop at most ${budget.dropsLeft} now, or try again` : "Try again"} on ${when}.`,
       );

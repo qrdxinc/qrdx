@@ -278,12 +278,13 @@ describe("finding 3: rotating every code through the kept set", () => {
     // Exactly the five left are fine; the message of the next names the day.
     await chooseKeptCodes(scope, { keep: [], drop: ids("code", 10, 15) });
     const until = new Date(NOW.getTime() + KEPT_COOLDOWN_DAYS * DAY);
+    // The date reads like every other date in the dashboard (format.ts).
     await expect(
       chooseKeptCodes(scope, { keep: [], drop: ["code_0"] }),
     ).rejects.toThrow(
-      new Intl.DateTimeFormat("en-GB", {
+      new Intl.DateTimeFormat("en-US", {
+        month: "short",
         day: "numeric",
-        month: "long",
         year: "numeric",
         timeZone: "UTC",
       }).format(until),

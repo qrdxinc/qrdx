@@ -25,6 +25,7 @@ import { useCan, useWorkspaceHref } from "@/components/workspace-provider";
 import { CodeActionsMenu } from "./code-actions-menu";
 import { CodeQr } from "./code-qr";
 import { displayUrl, formatDate, formatNumber } from "./format";
+import { needsStatusBadge } from "./row-state";
 import { Sparkline } from "./sparkline";
 import { StatusBadge } from "./status-badge";
 import { TagChip } from "./tag-chip";
@@ -199,7 +200,8 @@ export function CodesCards({
         const inTrash = Boolean(code.deletedAt);
         const isSelected = selection.isSelected(code.id);
         const title = code.title || displayUrl(code.destinationUrl);
-        const quiet = code.status !== "active" || Boolean(code.pausedAt);
+        // Frozen, paused or ended codes say so (row-state.ts).
+        const quiet = needsStatusBadge(code);
         return (
           <li
             className={cn(
@@ -238,6 +240,7 @@ export function CodesCards({
                 {!inTrash && <FavoriteButton code={code} />}
                 {quiet && (
                   <StatusBadge
+                    ended={code.ended}
                     frozen={code.frozen}
                     held={code.heldForReview}
                     paused={Boolean(code.pausedAt)}
