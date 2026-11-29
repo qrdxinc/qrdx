@@ -72,6 +72,8 @@ const tableDefaults = new Map<string, () => Row>();
 const uniqueKeys = new Map<string, string[][]>();
 /** Tables that "don't exist yet": every query on them fails like Postgres. */
 const missingTables = new Set<string>();
+/** Columns that "don't exist yet" (the SQL not applied): reading one fails like Postgres. */
+const missingColumns = new Set<string>();
 
 function rowsOf(table: string): Row[] {
   if (missingTables.has(table)) {
@@ -96,6 +98,7 @@ export const fakeDb = {
   reset() {
     tables.clear();
     missingTables.clear();
+    missingColumns.clear();
   },
   /** Forgets defaults and unique keys too. */
   resetAll() {
@@ -103,6 +106,7 @@ export const fakeDb = {
     tableDefaults.clear();
     uniqueKeys.clear();
     missingTables.clear();
+    missingColumns.clear();
   },
   /**
    * Makes tables behave as if they didn't exist yet: every
@@ -111,6 +115,14 @@ export const fakeDb = {
    */
   missing(...names: string[]) {
     for (const name of names) missingTables.add(name);
+  },
+  /**
+   * Makes a column behave as if it didn't exist yet (the SQL not applied):
+   * every query that reads it rejects with Postgres's 42703. Cleared by
+   * reset().
+   */
+  missingColumn(table: string, column: string) {
+    missingColumns.add(`${table}.${column}`);
   },
   /** Values a real column default would fill in on insert. */
   defaults(table: string, values: Row | (() => Row)) {
@@ -169,6 +181,11 @@ function compare(a: unknown, b: unknown): number {
 
 function evaluate(expr: unknown, ctx: Ctx): unknown {
   if (isColumn(expr)) {
+    if (missingColumns.has(`${expr.table}.${expr.name}`)) {
+      throw Object.assign(new Error(`column "${expr.name}" does not exist`), {
+        code: "42703",
+      });
+    }
     if (!(expr.table in ctx)) {
       throw new Error(
         `fake-db: column ${expr.table}.${expr.name} is not in this query`,

@@ -207,7 +207,7 @@ describe("sendLimitNotice", () => {
     });
     expect(full).toMatch(/acme has reached a plan limit/i);
     expect(full).toContain("Acme has used all its dynamic QR codes.");
-    expect(full).toContain("Existing codes keep working.");
+    expect(full).toContain("Existing codes keep redirecting.");
 
     state.sent.length = 0;
     await sendLimitNotice(scope, "landingPages", { used: 3, limit: 3 }, NOW);

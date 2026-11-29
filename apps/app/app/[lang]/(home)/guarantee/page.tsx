@@ -1,3 +1,4 @@
+import { PAST_DUE_GRACE_DAYS } from "@repo/auth/subscription-access";
 import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowRight } from "iconsax-reactjs";
 import type { Metadata } from "next";
@@ -10,9 +11,11 @@ import { ToolHero } from "@/components/sections/tools/tool-hero";
 import { ITEM_TITLE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { siteConfig } from "@/config/site";
 import { isFeatureAvailable } from "@/lib/feature-availability";
+import { FREEZE_EFFECTIVE_AT, KEPT_COOLDOWN_DAYS } from "@/lib/freeze/rule";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { MONEY_BACK_DAYS } from "@/lib/pricing";
+import { PRODUCT_FACTS } from "@/lib/product-facts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requireLocale();
@@ -26,7 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const UPDATED = "2026-11-13";
+// The last change: the bound on codes over a Free limit (lib/freeze/rule.ts).
+const UPDATED = "2026-11-29";
 
 const SCENARIOS = [
   "cancel",
@@ -105,7 +109,9 @@ export default async function GuaranteePage() {
                   {promises(`${promise.key}.title`)}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-                  {promises(`${promise.key}.body`)}
+                  {promises(`${promise.key}.body`, {
+                    freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+                  })}
                 </p>
               </div>
             </li>
@@ -133,7 +139,17 @@ export default async function GuaranteePage() {
               <dd className="text-sm leading-relaxed text-muted-foreground text-pretty">
                 {key === "downgrade"
                   ? t("scenarios.downgrade.outcome", { domains })
-                  : t(`scenarios.${key}.outcome`)}
+                  : key === "cancel" || key === "limit" || key === "team"
+                    ? t(`scenarios.${key}.outcome`, {
+                        from: FREEZE_EFFECTIVE_AT,
+                        cooldown: KEPT_COOLDOWN_DAYS,
+                      })
+                    : key === "failed"
+                      ? t("scenarios.failed.outcome", {
+                          from: FREEZE_EFFECTIVE_AT,
+                          grace: PAST_DUE_GRACE_DAYS,
+                        })
+                      : t(`scenarios.${key}.outcome`)}
               </dd>
             </div>
           ))}

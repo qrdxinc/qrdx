@@ -154,6 +154,11 @@ export const codeSchema = named(
       .describe(
         "Whether the code asks scanners for their precise location (Pro and Business; off by default)",
       ),
+    frozen: z
+      .boolean()
+      .describe(
+        "Frozen over a Free limit: the code keeps redirecting, but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and its scans aren't recorded, until the workspace upgrades, archives down to the limit or keeps this code instead of another",
+      ),
   }),
   "A dynamic QR code",
 );

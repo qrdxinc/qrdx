@@ -200,7 +200,7 @@ describe("limitCopy", () => {
       value: "10 of 10",
       status: "Limit reached",
       reason:
-        "Free includes 10 active dynamic codes. Archive one or upgrade to Pro for unlimited codes. Existing codes keep working.",
+        "Free includes 10 active dynamic codes. Archive one or upgrade to Pro for unlimited codes. Existing codes keep redirecting.",
       upgrade: { label: "Upgrade to Pro", plan: "pro" },
       blocked: true,
     });
@@ -224,7 +224,7 @@ describe("limitCopy", () => {
     );
     expect(copy?.upgrade).toBeNull();
     expect(copy?.reason).toBe(
-      "Free includes 10 active dynamic codes. Archive one, or ask a workspace owner to upgrade to Pro. Existing codes keep working.",
+      "Free includes 10 active dynamic codes. Archive one, or ask a workspace owner to upgrade to Pro. Existing codes keep redirecting.",
     );
   });
 
@@ -235,7 +235,7 @@ describe("limitCopy", () => {
     );
     expect(copy?.upgrade).toBeNull();
     expect(copy?.reason).toBe(
-      "Free includes 10 active dynamic codes. Archive one to make room. Existing codes keep working.",
+      "Free includes 10 active dynamic codes. Archive one to make room. Existing codes keep redirecting.",
     );
   });
 

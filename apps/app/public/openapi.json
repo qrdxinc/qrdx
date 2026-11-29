@@ -963,7 +963,8 @@
                           "createdAt": "2026-01-05T09:30:00.000Z",
                           "updatedAt": "2026-01-05T09:30:00.000Z",
                           "organizationId": null,
-                          "preciseLocation": false
+                          "preciseLocation": false,
+                          "frozen": false
                         }
                       ],
                       "pagination": {
@@ -1148,7 +1149,8 @@
                         "createdAt": "2026-01-05T09:30:00.000Z",
                         "updatedAt": "2026-01-05T09:30:00.000Z",
                         "organizationId": null,
-                        "preciseLocation": false
+                        "preciseLocation": false,
+                        "frozen": false
                       }
                     }
                   },
@@ -1181,7 +1183,8 @@
                           "createdAt": "2026-01-05T09:30:00.000Z",
                           "updatedAt": "2026-01-05T09:30:00.000Z",
                           "organizationId": null,
-                          "preciseLocation": false
+                          "preciseLocation": false,
+                          "frozen": false
                         }
                       ]
                     }
@@ -1311,7 +1314,8 @@
                         "createdAt": "2026-01-05T09:30:00.000Z",
                         "updatedAt": "2026-01-05T09:30:00.000Z",
                         "organizationId": null,
-                        "preciseLocation": false
+                        "preciseLocation": false,
+                        "frozen": false
                       }
                     }
                   }
@@ -1351,7 +1355,7 @@
             "oauth2": ["codes:write"]
           }
         ],
-        "description": "Changes a code's destination, title, design, domain or back-half, switches what it opens, or archives it.\n\nSend only the fields to change. `archived: true` stops redirects and frees a plan slot; `false` restores the code. The destination, title and design stay editable on every plan.\n\nTo change what a printed code opens, send `kind`. `\"kind\": \"page\"` with `page` makes a hosted page from a template (or from the `content` you send) and points the code at it; with `pageId` it opens a page the workspace already has, such as one it opened before. `\"kind\": \"redirect\"` with `destinationUrl` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.\n\n`preciseLocation: true` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](https://qrdx.dev/docs/precise-location).\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
+        "description": "Changes a code's destination, title, design, domain or back-half, switches what it opens, or archives it.\n\nSend only the fields to change. `archived: true` stops redirects and frees a plan slot; `false` restores the code. The destination, title and design stay editable on every plan, with one exception: a code whose `frozen` is true (its workspace moved to Free with more active codes than Free includes) answers `402 CODE_FROZEN` to every change but `archived` (pausing and resuming in the dashboard still work), until the workspace upgrades, archives down to the limit or keeps this code instead of another.\n\nTo change what a printed code opens, send `kind`. `\"kind\": \"page\"` with `page` makes a hosted page from a template (or from the `content` you send) and points the code at it; with `pageId` it opens a page the workspace already has, such as one it opened before. `\"kind\": \"redirect\"` with `destinationUrl` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.\n\n`preciseLocation: true` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](https://qrdx.dev/docs/precise-location).\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1453,7 +1457,8 @@
                         "createdAt": "2026-01-05T09:30:00.000Z",
                         "updatedAt": "2026-01-05T09:30:00.000Z",
                         "organizationId": null,
-                        "preciseLocation": false
+                        "preciseLocation": false,
+                        "frozen": false
                       }
                     }
                   }
@@ -1468,7 +1473,7 @@
             "$ref": "#/components/responses/Error401_Unauthorized_InvalidToken"
           },
           "402": {
-            "$ref": "#/components/responses/Error402_PlanRequired_LimitReached"
+            "$ref": "#/components/responses/Error402_PlanRequired_LimitReached_CodeFrozen"
           },
           "403": {
             "$ref": "#/components/responses/Error403_InsufficientScope_Forbidden_LimitReached_CodesWrite"
@@ -5401,6 +5406,42 @@
           }
         }
       },
+      "Error402_PlanRequired_LimitReached_CodeFrozen": {
+        "description": "`PLAN_REQUIRED`: The feature isn't on the workspace's plan: bulk creation, custom back-halves and custom domains (with their path aliases) need Pro; conversions and hooks need Business.\n\n`LIMIT_REACHED`: The workspace has as many active dynamic codes as its plan includes (10 on Free).\n\n`CODE_FROZEN`: The code is frozen: its workspace moved to Free with more active codes than Free includes, so the code keeps redirecting but its destination, title, design, type and options can't be changed, and its scans aren't recorded (`frozen` is true on the code).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "PLAN_REQUIRED": {
+                "summary": "PLAN_REQUIRED",
+                "value": {
+                  "code": "PLAN_REQUIRED",
+                  "message": "The feature isn't on the workspace's plan: bulk creation, custom back-halves and custom domains (with their path aliases) need Pro; conversions and hooks need Business.",
+                  "status": 402
+                }
+              },
+              "LIMIT_REACHED": {
+                "summary": "LIMIT_REACHED",
+                "value": {
+                  "code": "LIMIT_REACHED",
+                  "message": "The workspace has as many active dynamic codes as its plan includes (10 on Free).",
+                  "status": 402
+                }
+              },
+              "CODE_FROZEN": {
+                "summary": "CODE_FROZEN",
+                "value": {
+                  "code": "CODE_FROZEN",
+                  "message": "The code is frozen: its workspace moved to Free with more active codes than Free includes, so the code keeps redirecting but its destination, title, design, type and options can't be changed, and its scans aren't recorded (frozen is true on the code).",
+                  "status": 402
+                }
+              }
+            }
+          }
+        }
+      },
       "Error403_InsufficientScope_CodesRead": {
         "description": "`INSUFFICIENT_SCOPE`: The API key or token is valid but lacks the scope this endpoint needs, or the token belongs to an app that registered itself to use the MCP server, which works only there.",
         "content": {
@@ -6631,6 +6672,10 @@
           "preciseLocation": {
             "type": "boolean",
             "description": "Whether the code asks scanners for their precise location (Pro and Business; off by default)"
+          },
+          "frozen": {
+            "type": "boolean",
+            "description": "Frozen over a Free limit: the code keeps redirecting, but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and its scans aren't recorded, until the workspace upgrades, archives down to the limit or keeps this code instead of another"
           }
         },
         "required": [
@@ -6653,7 +6698,8 @@
           "createdAt",
           "updatedAt",
           "organizationId",
-          "preciseLocation"
+          "preciseLocation",
+          "frozen"
         ],
         "description": "A dynamic QR code"
       },

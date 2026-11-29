@@ -10,6 +10,7 @@ import {
   PRICING,
   type PricingCurrency,
 } from "@/lib/pricing";
+import { PRODUCT_FACTS } from "@/lib/product-facts";
 import { FREE_SCAN_HISTORY_YEARS } from "@/lib/scan-history";
 import { englishPricingCopy, type PricingCopy } from "./plan-content";
 
@@ -69,6 +70,7 @@ export function pricingFaqs(
     percent: NONPROFIT_DISCOUNT_PERCENT,
     // How far back Free's analytics reach, in years (lib/scan-history.ts)
     historyYears: FREE_SCAN_HISTORY_YEARS,
+    freezeFromDate: PRODUCT_FACTS.freezeFromDate,
   };
   return pricingFaqKeys(options).map((key) => ({
     question: copy.t(`faq.items.${key}.question`),

@@ -10,6 +10,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { type ComponentProps, useState } from "react";
 import { useLocaleRouter } from "@/components/i18n/locale-link";
 import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
+import { FREEZE_EFFECTIVE_DATE_LABEL } from "@/lib/freeze/rule";
 import { SUBSCRIPTION_STATUS_QUERY_KEY } from "@/lib/hooks/use-subscription";
 import {
   proPreviewErrorKey,
@@ -93,7 +94,9 @@ export function ProPreviewButton({
         {t("start", { days: PRO_PREVIEW_DAYS })}
       </Button>
       {note && (
-        <p className="text-muted-foreground text-xs text-pretty">{t("note")}</p>
+        <p className="text-muted-foreground text-xs text-pretty">
+          {t("note", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
+        </p>
       )}
     </div>
   );

@@ -419,6 +419,7 @@ describe("GET /v1/codes", () => {
         "defaultShortLink",
         "destinationUrl",
         "domain",
+        "frozen",
         "id",
         "kind",
         "lastScannedAt",

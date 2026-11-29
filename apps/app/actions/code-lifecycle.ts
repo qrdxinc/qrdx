@@ -20,6 +20,7 @@ import {
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import { HttpError } from "@/lib/error-response";
+import { assertNotFrozen } from "@/lib/freeze/server";
 import { assertCan } from "@/lib/permissions-server";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { type EndedReason, lifecycleState } from "@/lib/redirect/lifecycle";
@@ -63,6 +64,7 @@ export type LifecycleErrorCode =
   | "VALIDATION_ERROR"
   | "NOT_FOUND"
   | "PLAN_REQUIRED"
+  | "CODE_FROZEN"
   | "RATE_LIMITED"
   | "UNSAFE_DESTINATION"
   | "UNKNOWN_ERROR";
@@ -74,6 +76,7 @@ export type LifecycleActionResult =
 const KNOWN_CODES = new Set<string>([
   "NOT_FOUND",
   "PLAN_REQUIRED",
+  "CODE_FROZEN",
   "RATE_LIMITED",
   "UNSAFE_DESTINATION",
 ]);
@@ -292,6 +295,15 @@ export async function updateCodeLifecycle(
         values.fallbackUrl = fallbackUrl;
       }
       if (Object.keys(values).length === 0) return toView(scope, row);
+      // Frozen over a Free limit (lib/freeze): its options don't change,
+      // with one exception: a printed code must never stay dark for billing
+      // reasons, so a start, an end date or a scan cap can still be cleared.
+      const onlyClears = Object.entries(values).every(
+        ([key, value]) =>
+          ["startsAt", "expiresAt", "scanLimit"].includes(key) &&
+          value === null,
+      );
+      if (!onlyClears) await assertNotFrozen(scope, row);
 
       // Setting or changing a control needs Pro; removing one never does.
       const setsControl = Object.values(values).some((value) => value !== null);
@@ -339,7 +351,12 @@ export async function updateCodeLifecycle(
   );
 }
 
-/** Pausing works on every plan: scans go to the fallback URL or a neutral page. */
+/**
+ * Pausing works on every plan: scans go to the fallback URL or a neutral
+ * page. A code frozen over a Free limit (lib/freeze) can be paused and
+ * resumed too: that changes nothing about where it points, how it looks or
+ * its options, and a printed code must always be resumable.
+ */
 export async function setCodePaused(
   input: z.input<typeof pauseSchema>,
   pageLocale?: string,

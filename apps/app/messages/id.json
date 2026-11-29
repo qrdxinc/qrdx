@@ -214,7 +214,6 @@
     },
     "proPreview": {
       "start": "Coba Pro gratis selama {days, number} hari",
-      "note": "Tidak perlu kartu, dan tidak ada biaya saat masa percobaan berakhir. Seni AI dan obrolan AI tetap pada batas paket Gratis.",
       "started": "Pratinjau Pro Anda aktif hingga {date}.",
       "errors": {
         "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
@@ -551,8 +550,7 @@
           "answer": "Ya. Kode dinamis menyandikan tautan pendek, sehingga Anda dapat mengubah tujuannya setelah dicetak, dan setiap pemindaian dihitung dengan analitik negara, perangkat, dan browser. Sebuah kode dapat membuka situs web atau halaman seluler yang di-hosting (daftar tautan, menu, vCard, kupon, acara, formulir, PDF, galeri, audio, atau video). Pro dan Business menambahkan perutean cerdas berdasarkan perangkat, negara, bahasa, atau waktu, A/B tests, tag UTM, kata sandi, tanggal kedaluwarsa, dan batas pemindaian. Akun gratis mendapatkan 10 kode dinamis aktif dengan riwayat selama {historyYears, plural, other {# tahun}}; Pro dan Business tanpa batas dan menyimpan seluruh riwayat pemindaian Anda."
         },
         "guarantee": {
-          "question": "Apakah kode QR saya akan berhenti berfungsi jika saya berhenti membayar?",
-          "answer": "Tidak. Berdasarkan Jaminan Never-Hostage kami, setiap kode dinamis tetap mengalihkan di semua paket, termasuk setelah penurunan paket, pembayaran gagal, atau pembatalan. Pemindaian tidak terbatas dan tidak pernah dijeda, dan kami tidak pernah menampilkan iklan atau mengarahkan pemindai Anda ke halaman QRdx. Batas paket hanya menghentikan Anda membuat hal baru. Kode statis sama sekali tidak bergantung pada QRdx."
+          "question": "Apakah kode QR saya akan berhenti berfungsi jika saya berhenti membayar?"
         },
         "compare": {
           "question": "Bagaimana perbandingan QRdx dengan QR Tiger, QR Code Monkey, atau Flowcode?",
@@ -788,10 +786,7 @@
           "title": "Tanpa jeda, tanpa iklan",
           "body": "Kami tidak pernah menjeda kode Anda karena masalah tagihan, menampilkan iklan atau halaman perantara, atau mengarahkan pemindai Anda melalui halaman QRdx."
         },
-        "limits": {
-          "title": "Batas hanya menghentikan hal baru",
-          "body": "Melewati batas hanya memblokir pembuatan lebih banyak. Kode dan halaman yang ada tetap berfungsi, dan Anda tetap bisa mengubah tujuan kode Anda."
-        },
+        "limits": {},
         "export": {
           "title": "Ekspor semuanya",
           "body": "Unduh kode apa pun sebagai SVG atau PNG, ekspor data pemindaiannya sebagai CSV, dan baca kode Anda melalui REST API, di setiap paket."
@@ -808,12 +803,10 @@
       "somethingElse": "Ada pertanyaan lain? Kirim email ke <link>{email}</link>",
       "items": {
         "cancel": {
-          "question": "Apa yang terjadi jika saya berhenti berlangganan?",
-          "answer": "Tidak ada yang rusak. Paket Anda tetap aktif hingga akhir periode yang sudah Anda bayar, lalu akun Anda beralih ke Gratis. Setiap kode QR dinamis tetap mengarahkan pengunjung dan setiap pemindaian tetap dihitung: itulah Jaminan Never-Hostage kami. Di paket Gratis, Anda tidak dapat membuat lebih dari batas yang diizinkan paket Gratis, dan analitik menampilkan data {historyYears, plural, other {# tahun}} terakhir. Pemindaian yang lebih lama tetap disimpan, sehingga akan muncul kembali jika Anda meningkatkan paket lagi."
+          "question": "Apa yang terjadi jika saya berhenti berlangganan?"
         },
         "refund": {
-          "question": "Bisakah uang saya dikembalikan?",
-          "answer": "Bisa. Pembayaran pertama Anda untuk Pro atau Business, bulanan maupun tahunan, disertai garansi uang kembali {days, number} hari: kirim email ke support@qrdx.dev dari alamat email akun Anda dalam {days, number} hari setelah pembayaran, dan kami akan mengembalikan dana sepenuhnya tanpa banyak pertanyaan. Garansi ini berlaku satu kali per pelanggan. Setelah itu, kode Anda tetap berfungsi di paket Gratis."
+          "question": "Bisakah uang saya dikembalikan?"
         },
         "paymentFails": {
           "question": "Apa yang terjadi jika pembayaran gagal?",
@@ -982,7 +975,6 @@
       "unlimited": "Tanpa batas",
       "badgeShown": "Tampil",
       "badgeRemoved": "Dihapus",
-      "plansNote": "Setiap halaman menggunakan salah satu kode dinamis dari paket. Batas hanya mencegah Anda membuat halaman baru. <pricing>Lihat harga</pricing> atau <docs>baca dokumentasi</docs>.",
       "staticLink": "Buka generator kode QR {name}"
     }
   },
@@ -1013,7 +1005,6 @@
       "metaDescription": "Ide kode QR untuk {count, number} industri, dari restoran dan ritel hingga layanan kesehatan dan konstruksi: jenis kode yang dipakai, ukuran cetak, dan teks CTA.",
       "title": "Kode QR per industri",
       "intro1": "Sebuah restoran membutuhkan menu yang bisa diubah pukul 6 sore, lokasi konstruksi membutuhkan dokumen keselamatan di balik papan tahan cuaca, dan museum membutuhkan panduan audio dalam empat bahasa. Kode QR yang tepat bergantung pada kebutuhannya, jadi setiap panduan di bawah ini membahas satu industri: apa yang ditautkan oleh bisnis di bidang tersebut, jenis kode QRdx mana yang cocok, seberapa besar ukuran cetaknya, dan apa yang perlu ditulis di samping kodenya.",
-      "intro2": "Kode statis dari generator tersedia gratis dan tidak memerlukan akun. Kode dinamis dan halaman yang di-hosting bisa diubah setelah dicetak dan menghitung setiap pemindaian, serta tetap berfungsi di semua paket.",
       "placementsTitle": "Telusuri per penempatan",
       "placementsDescription": "Kartu nama, kemasan, baliho, struk, dan {count, number} permukaan lainnya, lengkap dengan ukuran untuk masing-masing.",
       "generatorsTitle": "Generator gratis per jenis",
@@ -1025,8 +1016,7 @@
         "benefitAnswer": "Bisnis apa pun yang mencetak sesuatu yang dipegang atau dilewati pelanggan: menu, kemasan, papan penunjuk, tiket, label, dan surat langsung. Manfaatnya paling besar jika informasi berubah setelah dicetak (menu, harga, jadwal, dokumen), karena kode dinamis bisa diperbarui tanpa cetak ulang.",
         "staticQuestion": "Sebaiknya bisnis memakai kode QR statis atau dinamis?",
         "staticAnswer": "Gunakan kode statis untuk konten yang tidak pernah berubah, seperti login Wi-Fi, ID pembayaran, atau kartu kontak, karena gratis dan berfungsi tanpa layanan perantara. Gunakan kode dinamis untuk apa pun yang dicetak dalam jumlah besar atau dipakai berbulan-bulan, sehingga Anda bisa memperbaiki tautan yang salah, mengganti tujuan, dan mengukur pemindaian.",
-        "cancelQuestion": "Apakah kode QRdx berhenti berfungsi jika saya berhenti berlangganan?",
-        "cancelAnswer": "Tidak. Kode statis tidak pernah kedaluwarsa. Kode dinamis tetap mengarahkan ulang di semua paket, termasuk setelah paket diturunkan, pembayaran gagal, atau langganan dibatalkan, tanpa iklan atau halaman perantara. Batas paket hanya menghentikan Anda membuat kode baru."
+        "cancelQuestion": "Apakah kode QRdx berhenti berfungsi jika saya berhenti berlangganan?"
       }
     },
     "placements": {
@@ -1064,7 +1054,6 @@
       "pageGeneratorLink": "Lihat cara kerjanya",
       "guidesTitle": "Panduan dan alat",
       "typesTitle": "Kode QR mana yang dipakai",
-      "typesDescription": "Kode statis gratis dan tidak memerlukan akun, tetapi tidak dapat diubah setelah dicetak. Kode dinamis dan halaman yang di-hosting dapat diedit kapan saja, menghitung setiap pemindaian, dan tetap berfungsi di semua paket, bahkan jika Anda berhenti berlangganan.",
       "sizingTitle": "Seberapa besar dicetak",
       "sizingCaption": "Ukuran cetak minimum kode QR menurut jarak pemindaian",
       "colWhere": "Lokasi pemindaian",
@@ -2175,7 +2164,6 @@
   },
   "guarantee": {
     "metaTitle": "Jaminan Never-Hostage: Kode QR Anda Tetap Berfungsi",
-    "metaDescription": "QRdx tidak pernah menyandera kode QR: kode dinamis tetap mengalihkan setelah penurunan paket, pembayaran gagal, atau pembatalan. Tanpa penjedaan, tanpa iklan, ekspor penuh.",
     "crumb": "Jaminan Never-Hostage",
     "title": "Jaminan Never-Hostage",
     "intro1": "Kode QR yang sudah dicetak tidak bisa dicetak ulang saat langganan berakhir. Karena itu di QRdx, kode yang Anda pasang pada kemasan, menu, dan poster tetap berfungsi apa pun yang terjadi pada paket Anda.",
@@ -2186,24 +2174,19 @@
     "scenariosTitle": "Apa yang terjadi jika...",
     "scenarios": {
       "cancel": {
-        "when": "Anda berhenti",
-        "outcome": "Paket Anda tetap aktif hingga akhir periode yang telah dibayar, lalu akun Anda beralih ke Gratis. Setiap kode QR dinamis tetap mengalihkan dan setiap pemindaian tetap dicatat."
+        "when": "Anda berhenti"
       },
       "failed": {
-        "when": "Pembayaran gagal",
-        "outcome": "Sama seperti pembatalan setelah langganan berakhir. Kode tidak pernah dijeda selama masalah penagihan diselesaikan."
+        "when": "Pembayaran gagal"
       },
       "downgrade": {
-        "when": "Anda pindah ke paket lebih kecil",
-        "outcome": "Kode yang ada, halaman tujuan{domains, select, yes { dan domain kustom terverifikasi} other {}} tetap berfungsi. Analitik menampilkan riwayat yang disertakan paket baru Anda."
+        "when": "Anda pindah ke paket lebih kecil"
       },
       "limit": {
-        "when": "Anda melewati batas",
-        "outcome": "Anda tidak bisa membuat lebih banyak hingga kembali di bawah batas. Anda tetap bisa mengubah tujuan kode yang ada, mengarsipkannya, dan mengekspornya."
+        "when": "Anda melewati batas"
       },
       "team": {
-        "when": "Paket pemilik tim berubah",
-        "outcome": "Kode tim tetap berfungsi dan anggota saat ini tetap ada. Batas tim mengikuti paket terbaik di antara para pemiliknya."
+        "when": "Paket pemilik tim berubah"
       },
       "ended": {
         "when": "Kode yang Anda jadwalkan, jeda, atau batasi telah berakhir",
@@ -2215,10 +2198,8 @@
       }
     },
     "moneyBackTitle": "Jaminan uang kembali",
-    "moneyBack": "Pembayaran pertama Anda untuk Pro atau Business, bulanan maupun tahunan, disertai jaminan uang kembali selama {days, number} hari. Jika paket ini tidak cocok untuk Anda, kirim email ke <mail>{email}</mail> dalam {days, number} hari setelah pembayaran dan kami akan mengembalikan dana Anda sepenuhnya, tanpa pertanyaan. Jaminan ini berlaku satu kali per pelanggan, dan kode Anda tetap berfungsi di paket Gratis setelahnya.",
     "moneyBackLink": "Baca kebijakan pengembalian dana",
     "exceptionTitle": "Satu-satunya pengecualian: penyalahgunaan",
-    "exception": "Kami menonaktifkan kode hanya jika melanggar <terms>ketentuan layanan</terms> kami, misalnya mengarah ke phishing atau malware. Itu keputusan keamanan yang diambil setelah laporan atau peninjauan, bukan karena penagihan. Siapa pun dapat <report>melaporkan kode</report>.",
     "questions": "Ada pertanyaan tentang jaminan ini? Kirim email ke <mail>{email}</mail>. Terakhir diperbarui <time>{date, date, long}</time>."
   },
   "enterprise": {
@@ -3072,7 +3053,6 @@
     "freeLink": "Bandingkan semua paket",
     "guaranteeEyebrow": "Jika Anda berhenti membayar",
     "guaranteeTitle": "Kode yang dicetak tetap berfungsi",
-    "guaranteeBody": "Berdasarkan Jaminan Never-Hostage, setiap kode dinamis tetap mengalihkan di semua paket, termasuk setelah downgrade, pembayaran gagal, atau pembatalan. Pemindaian tidak pernah dijeda, dan pemindai tidak pernah melihat iklan atau halaman pendaftaran QRdx. Melewati batas hanya menghentikan Anda membuat kode baru.",
     "guaranteeLink": "Baca jaminannya",
     "openSourceBody": "Pengalihan dan analitiknya bersumber terbuka, sehingga Anda dapat membaca apa yang terjadi pada setiap pemindaian atau menjalankannya di server Anda sendiri.",
     "openSourceLink": "Open source dan self-hosting",
@@ -8471,7 +8451,6 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, other {# kode dinamis aktif}} · paket {plan}, kode tanpa batas",
-          "archivedNote": "Kode yang diarsipkan tidak dihitung. Kode yang sudah ada tetap berfungsi di semua paket.",
           "newCode": "Kode baru"
         }
       },
@@ -8757,7 +8736,6 @@
             "yourPlanIsUnchangedTry": "Paket Anda tidak berubah. Coba lagi dalam beberapa menit, atau kirim email ke support@qrdx.dev jika masalah ini terus terjadi.",
             "plannamePlan": "Paket {planName}",
             "manageBilling": "Kelola penagihan",
-            "limitsOnlyStopNewThings": "Batas hanya menghentikan pembuatan hal baru. Kode yang sudah Anda miliki tetap berfungsi di setiap paket. <link>Jaminan kami</link>",
             "usage": "Penggunaan",
             "limitsAndBillingForName": "Batas dan penagihan untuk {name}.",
             "planUsage": "Paket & penggunaan",
@@ -8765,7 +8743,6 @@
             "proPreview": {
               "title": "Pratinjau Pro",
               "endsOn": "Berakhir pada {date}.",
-              "whenItEnds": "Tidak ada yang berhenti berfungsi saat pratinjau berakhir: kode Anda tetap dialihkan, dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Seni AI dan chat AI tetap pada jatah paket Gratis selama pratinjau.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
             }
           }

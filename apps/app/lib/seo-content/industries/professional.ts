@@ -94,7 +94,7 @@ export const professional: SeoGroup = {
         {
           question: "What happens to the codes if the agency stops paying?",
           answer:
-            "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+            "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
         },
       ],
       related: ["signs", "flyers", "business-cards", "window-decals"],
