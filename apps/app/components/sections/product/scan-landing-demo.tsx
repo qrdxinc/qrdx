@@ -63,7 +63,7 @@ function nextDay(values: readonly number[]): number[] {
 }
 
 export function ScanLandingDemo() {
-  const t = useTranslations("productDemos.scanLanding");
+  const t = useTranslations("dynamicQrCode.demos.scanLanding");
   const ref = useRef<HTMLDivElement>(null);
   const { playing, reduce } = useIdleLoop(ref);
   const [range, setRange] = useState<Range>("week");
@@ -107,7 +107,7 @@ export function ScanLandingDemo() {
 
   return (
     <div ref={ref} className="flex h-full flex-col">
-      <Stage className="gap-5 px-5 pt-8 pb-6 sm:px-8">
+      <Stage className="gap-6 px-6 pt-10 pb-8 md:px-8">
         <ExampleTag>{t("example")}</ExampleTag>
         <div className="flex items-center gap-4 sm:gap-6">
           <div className="relative shrink-0">
@@ -210,7 +210,7 @@ export function ScanLandingDemo() {
             aria-hidden="true"
             className="flex justify-between font-mono text-[10px] text-muted-foreground"
           >
-            <span>{t("dayFirst", { count: series.length })}</span>
+            <span>{t("dayFirst", { count: series.length - 1 })}</span>
             <span>{t("dayLast")}</span>
           </div>
         </div>

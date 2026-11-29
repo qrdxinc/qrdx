@@ -53,7 +53,7 @@ export function CornerLabel({
 /** Marks a demo whose numbers are made up. */
 export function ExampleTag({ children }: { children: ReactNode }) {
   return (
-    <Readout className="absolute top-3 right-4 border border-border/70 bg-background/70 px-1.5 py-0.5">
+    <Readout className="absolute top-4 right-4 border border-border/70 bg-background px-1 py-0.5">
       {children}
     </Readout>
   );
@@ -113,7 +113,7 @@ export function ControlBar({
   return (
     <div
       className={cn(
-        "flex h-12 shrink-0 items-center gap-3 border-t px-4",
+        "flex h-12 shrink-0 items-center gap-4 border-t px-6 md:px-8",
         className,
       )}
     >

@@ -2,7 +2,14 @@
 
 import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
-import { createElement, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createElement,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { CopyButton } from "@/components/sections/integrations/code-snippet";
 import {
   countNodes,
@@ -45,24 +52,32 @@ function propsOf(attrs: Record<string, string>): Record<string, string> {
   const props: Record<string, string> = {};
   for (const [name, value] of Object.entries(attrs)) {
     if (name === "xmlns") continue;
-    props[name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] =
-      value;
+    props[name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = value;
   }
   return props;
 }
 
-/** The elements revealed so far, those of the latest step in the accent. */
-function drawn(node: SvgNode, revealed: number, liveFrom: number): ReactNode {
+/**
+ * The elements revealed so far, the modules of the latest step in the
+ * accent. Modules are the shapes inside a group; the background rect
+ * before them never takes the accent.
+ */
+function drawn(
+  node: SvgNode,
+  revealed: number,
+  liveFrom: number,
+  inGroup = false,
+): ReactNode {
   if (node.n >= revealed) return null;
   const props = propsOf(node.attrs);
-  if (node.tag === "rect" && node.n >= liveFrom) {
-    props.fill = "var(--primary)";
-  }
+  if (inGroup && node.n >= liveFrom) props.fill = "var(--primary)";
   return createElement(
     node.tag,
     { ...props, key: node.n },
     node.children.length
-      ? node.children.map((child) => drawn(child, revealed, liveFrom))
+      ? node.children.map((child) =>
+          drawn(child, revealed, liveFrom, inGroup || node.tag === "g"),
+        )
       : undefined,
   );
 }
@@ -73,7 +88,7 @@ export function ApiRequestDemo({
   response,
   modules,
 }: ApiRequestDemoProps) {
-  const t = useTranslations("productDemos.api");
+  const t = useTranslations("qrCodeApi.demo");
   const ref = useRef<HTMLDivElement>(null);
   const { playing } = useIdleLoop(ref);
   const tree = useMemo(() => parseSvg(response), [response]);
@@ -95,9 +110,10 @@ export function ApiRequestDemo({
     const chunk = Math.ceil(total / STEPS);
     (async () => {
       while (!clock.cancelled) {
+        // The last response stays drawn while the next request is typed;
+        // it clears when the new one starts to arrive.
         setTyped(0);
         setStatus(false);
-        setRevealed(0);
         setLiveFrom(Number.POSITIVE_INFINITY);
         for (let length = 1; length <= request.length; length++) {
           setTyped(length);
@@ -107,6 +123,7 @@ export function ApiRequestDemo({
         await clock.wait(STATUS_MS);
         setStatus(true);
         await clock.wait(STATUS_MS);
+        setRevealed(0);
         for (let shown = chunk; shown < total + chunk; shown += chunk) {
           const upTo = Math.min(shown, total);
           setLiveFrom(upTo - chunk);
@@ -126,13 +143,13 @@ export function ApiRequestDemo({
     };
   }, [playing, request.length, total]);
 
-  const streaming = revealed < total || !status;
-  const window = lines.slice(Math.max(0, revealed - WINDOW), revealed);
+  const streaming = status && revealed < total;
+  const shownLines = lines.slice(Math.max(0, revealed - WINDOW), revealed);
 
   return (
     <div ref={ref} className="grid gap-px bg-border lg:grid-cols-2">
       <div className="flex min-w-0 flex-col bg-background">
-        <Stage className="gap-3 px-5 pt-6 pb-4 font-mono text-xs sm:px-8">
+        <Stage className="gap-4 px-6 pt-8 pb-6 font-mono text-xs md:px-8">
           <Readout>{t("request")}</Readout>
           <p className="min-h-[2lh] break-all leading-relaxed text-foreground">
             {request.slice(0, typed)}
@@ -156,12 +173,12 @@ export function ApiRequestDemo({
             aria-hidden="true"
             className="flex h-[7lh] flex-col justify-end overflow-hidden leading-relaxed text-muted-foreground"
           >
-            {window.map((line, i) => (
+            {shownLines.map((line, i) => (
               <li
                 key={`${revealed}-${i}`}
                 className={cn(
                   "truncate",
-                  i === window.length - 1 && streaming && "text-primary",
+                  i === shownLines.length - 1 && streaming && "text-primary",
                 )}
               >
                 {line}
@@ -177,9 +194,11 @@ export function ApiRequestDemo({
         </ControlBar>
       </div>
       <div className="relative flex min-w-0 flex-col bg-background">
-        <CornerLabel className="absolute top-4 right-5">SVG</CornerLabel>
-        <CornerLabel className="absolute bottom-4 left-5">{modules}</CornerLabel>
-        <Stage className="items-center justify-center px-5 py-10">
+        <CornerLabel className="absolute top-4 right-6">SVG</CornerLabel>
+        <CornerLabel className="absolute bottom-4 left-6">
+          {modules}
+        </CornerLabel>
+        <Stage className="items-center justify-center px-6 py-10 md:px-8">
           <svg
             viewBox={viewBoxOf(tree)}
             role="img"
@@ -187,9 +206,7 @@ export function ApiRequestDemo({
             className="aspect-square w-44 bg-white ring-1 ring-black/10 sm:w-52"
             shapeRendering="crispEdges"
           >
-            {svg?.children.map((child) =>
-              drawn(child, revealed, liveFrom),
-            )}
+            {svg?.children.map((child) => drawn(child, revealed, liveFrom))}
           </svg>
         </Stage>
       </div>

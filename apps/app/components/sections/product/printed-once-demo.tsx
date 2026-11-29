@@ -68,7 +68,7 @@ type Phase = "hold" | "press" | "edit" | "save";
 const next = (index: number) => (index + 1) % DESTINATIONS.length;
 
 export function PrintedOnceDemo() {
-  const t = useTranslations("productDemos.printedOnce");
+  const t = useTranslations("dynamicQrCode.demos.printedOnce");
   const ref = useRef<HTMLDivElement>(null);
   const { playing, touched, reduce } = useIdleLoop(ref);
   const [index, setIndex] = useState(0);
@@ -122,7 +122,7 @@ export function PrintedOnceDemo() {
 
   return (
     <div ref={ref} className="flex h-full flex-col">
-      <Stage className="items-center justify-center gap-4 px-5 pt-8 pb-6 sm:flex-row sm:gap-8">
+      <Stage className="items-center justify-center gap-4 px-6 pt-10 pb-8 sm:flex-row sm:gap-8 md:px-8">
         <ExampleTag>{t("example")}</ExampleTag>
         <div className="flex shrink-0 flex-col items-center gap-2">
           <Paper label={t("label")} className="w-28 sm:w-36">
@@ -132,17 +132,16 @@ export function PrintedOnceDemo() {
             </span>
           </Paper>
           <Readout>{t("printedOnce")}</Readout>
-          <Readout>
-            {t("sameCode", { count: DESTINATIONS.length })}
-          </Readout>
+          <Readout>{t("sameCode", { count: DESTINATIONS.length })}</Readout>
         </div>
 
+        {/* The hop from the code to the page: down when stacked, across beside. */}
         <span
           aria-hidden="true"
-          className="h-px w-6 shrink-0 bg-foreground/25 sm:w-10"
+          className="h-6 w-px shrink-0 bg-foreground/25 sm:h-px sm:w-10"
         />
 
-        <PhoneFrame className="w-[88px] shrink-0 sm:w-[104px]">
+        <PhoneFrame className="w-[96px] shrink-0 sm:w-[128px]">
           <div className="flex h-full flex-col bg-background">
             <div className="mx-1 mt-0.5 flex h-4 items-center justify-center rounded-full bg-muted px-1">
               <span className="whitespace-nowrap text-[6.5px] leading-none text-foreground">
@@ -182,7 +181,7 @@ export function PrintedOnceDemo() {
         </PhoneFrame>
       </Stage>
 
-      <ControlBar className="gap-2.5 sm:gap-3">
+      <ControlBar className="gap-2 sm:gap-4">
         <Readout className="shrink-0">{t("opens")}</Readout>
         {/* Announced only when the visitor changes it, never on the loop. */}
         <span

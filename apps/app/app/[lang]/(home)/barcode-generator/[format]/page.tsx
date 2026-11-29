@@ -1,4 +1,5 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
+import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import { Barcode, ScanBarcode } from "iconsax-reactjs";
 import type { Metadata } from "next";
@@ -8,6 +9,13 @@ import { ClientContent } from "@/components/i18n/client-content";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import {
+  CELL_PAD,
+  RAIL_INSET,
+  TEXT_CELL_PAD,
+} from "@/components/sections/frame";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
+import {
   CardGrid,
   LinkCard,
   SectionLink,
@@ -16,6 +24,11 @@ import {
 import { FaqList } from "@/components/sections/tools/faq-list";
 import { PublicBarcodeGenerator } from "@/components/sections/tools/save-barcode";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { apiBaseUrl } from "@/lib/agents/hosts";
 import { MM_PER_UNIT, MODULE_UNITS } from "@/lib/barcode/draw";
 import { BARCODE_FILES } from "@/lib/barcode/files";
@@ -160,9 +173,10 @@ const mm = (value: number) => Math.round(value * 1000) / 1000;
 
 export default async function BarcodeFormatPage({ params }: PageProps) {
   const { locale, content, format, aiNames, t } = await load(params);
-  const [common, hub] = await Promise.all([
+  const [common, hub, sections] = await Promise.all([
     getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "barcodeGenerator" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const { id, label } = format;
   const path = barcodeFormatPath(id);
@@ -218,7 +232,6 @@ export default async function BarcodeFormatPage({ params }: PageProps) {
         }}
       />
       <ToolHero
-        pattern="ramp"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: common("tools"), path: "/tools" },
@@ -231,243 +244,277 @@ export default async function BarcodeFormatPage({ params }: PageProps) {
 
       <section
         aria-label={t("toolLabel", { name: label })}
-        className="w-full px-10 py-10"
+        className="flex w-full flex-col"
       >
-        <ClientMessages namespaces={["barcodeTool", "editor.connections"]}>
-          <ClientContent data={GENERATOR_CONTENT} rules={BARCODE_CONTENT_RULES}>
-            <PublicBarcodeGenerator format={id} />
-          </ClientContent>
-        </ClientMessages>
+        {/* Try it first: the form and the barcode as two ruled cells. */}
+        <SectionStrip label={sections("tool")} />
+        <div className={RAIL_INSET}>
+          <ClientMessages namespaces={["barcodeTool", "editor.connections"]}>
+            <ClientContent
+              data={GENERATOR_CONTENT}
+              rules={BARCODE_CONTENT_RULES}
+            >
+              <PublicBarcodeGenerator format={id} />
+            </ClientContent>
+          </ClientMessages>
+        </div>
       </section>
 
-      <section className="grid w-full grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
-        <div className="px-10 py-10 flex flex-col gap-4 min-w-0">
-          <h2 className="text-2xl font-medium tracking-tighter">
+      <section aria-labelledby="used" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("about")}>
+          <h2 id="used" className={SECTION_TITLE}>
             {t("usedTitle", { name: label })}
           </h2>
-          {content.usedFor.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-muted-foreground leading-relaxed text-pretty"
-            >
-              {paragraph}
-            </p>
-          ))}
-          <h2 className="mt-4 text-2xl font-medium tracking-tighter">
-            {content.numbers.title}
-          </h2>
-          {content.numbers.paragraphs.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-muted-foreground leading-relaxed text-pretty"
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
-
-        <div className="px-10 py-10 flex flex-col gap-4 min-w-0">
-          <h2 className="text-2xl font-medium tracking-tighter">
-            {GS1_NUMBERS.has(id)
-              ? t("rulesTitle", { name: label })
-              : t("rulesTitleText", { name: label })}
-          </h2>
-          <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {t("takesLabel")}
-            </p>
-            <p className="text-sm text-foreground/80 leading-relaxed text-pretty">
-              {format.inputHint}
-            </p>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {t("exampleLabel")}
-            </p>
-            <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
-              <code>{value}</code>
-            </pre>
-          </div>
-          {fields.length > 0 && (
-            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
-              {fields.map((field) => (
-                <div key={field.ai} className="contents">
-                  <dt className="font-mono text-foreground">
-                    ({field.ai}) {field.value}
-                  </dt>
-                  <dd className="text-muted-foreground">
-                    {aiNames[field.ai] ?? ""}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {content.rules.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-sm text-muted-foreground leading-relaxed text-pretty"
-            >
-              {paragraph}
-            </p>
-          ))}
-          {body && check !== null && (
-            <div className="flex flex-col gap-2">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                {id === "upce"
-                  ? t("checkTitleUpce", { upce: value, upca: body + check })
-                  : t("checkTitle", { body })}
+        </SectionHeader>
+        {/* Where it is used and how its numbers work, beside its rules. */}
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border md:grid-cols-2")}>
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-4 bg-background",
+              TEXT_CELL_PAD,
+            )}
+          >
+            {content.usedFor.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="text-muted-foreground leading-relaxed text-pretty"
+              >
+                {paragraph}
               </p>
-              <div className="overflow-x-auto rounded-lg border border-border">
-                <table className="w-full text-center font-mono text-xs">
-                  <caption className="sr-only">
-                    {t("checkCaption", { body })}
-                  </caption>
-                  <tbody className="divide-y divide-border">
-                    <tr>
-                      <th
-                        scope="row"
-                        className="px-2 py-1.5 text-left font-sans font-medium text-muted-foreground"
-                      >
-                        {t("checkDigits")}
-                      </th>
-                      {digits.map((item) => (
-                        <td
-                          key={item.position}
-                          className="px-1.5 py-1.5 text-foreground"
-                        >
-                          {item.digit}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        className="px-2 py-1.5 text-left font-sans font-medium text-muted-foreground"
-                      >
-                        {t("checkWeights")}
-                      </th>
-                      {digits.map((item) => (
-                        <td
-                          key={item.position}
-                          className="px-1.5 py-1.5 text-muted-foreground"
-                        >
-                          ×{item.weight}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        className="px-2 py-1.5 text-left font-sans font-medium text-muted-foreground"
-                      >
-                        {t("checkProducts")}
-                      </th>
-                      {digits.map((item) => (
-                        <td
-                          key={item.position}
-                          className="px-1.5 py-1.5 text-foreground"
-                        >
-                          {item.product}
-                        </td>
-                      ))}
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
-                {t("checkSum", {
-                  sum,
-                  next: sum + check,
-                  check,
-                })}
+            ))}
+            <h3 className={cn("mt-4", ITEM_TITLE)}>{content.numbers.title}</h3>
+            {content.numbers.paragraphs.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="text-muted-foreground leading-relaxed text-pretty"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-4 bg-background",
+              CELL_PAD,
+            )}
+          >
+            <h3 className={ITEM_TITLE}>
+              {GS1_NUMBERS.has(id)
+                ? t("rulesTitle", { name: label })
+                : t("rulesTitleText", { name: label })}
+            </h3>
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                {t("takesLabel")}
+              </p>
+              <p className="text-sm text-foreground/80 leading-relaxed text-pretty">
+                {format.inputHint}
               </p>
             </div>
-          )}
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                {t("exampleLabel")}
+              </p>
+              <pre className="overflow-x-auto border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
+                <code>{value}</code>
+              </pre>
+            </div>
+            {fields.length > 0 && (
+              <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
+                {fields.map((field) => (
+                  <div key={field.ai} className="contents">
+                    <dt className="font-mono text-foreground">
+                      ({field.ai}) {field.value}
+                    </dt>
+                    <dd className="text-muted-foreground">
+                      {aiNames[field.ai] ?? ""}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {content.rules.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="text-sm text-muted-foreground leading-relaxed text-pretty"
+              >
+                {paragraph}
+              </p>
+            ))}
+            {body && check !== null && (
+              <div className="flex flex-col gap-2">
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  {id === "upce"
+                    ? t("checkTitleUpce", { upce: value, upca: body + check })
+                    : t("checkTitle", { body })}
+                </p>
+                <div className="overflow-x-auto border border-border">
+                  <table className="w-full text-center font-mono text-xs">
+                    <caption className="sr-only">
+                      {t("checkCaption", { body })}
+                    </caption>
+                    <tbody className="divide-y divide-border">
+                      <tr>
+                        <th
+                          scope="row"
+                          className="px-2 py-1.5 text-left font-sans font-medium text-muted-foreground"
+                        >
+                          {t("checkDigits")}
+                        </th>
+                        {digits.map((item) => (
+                          <td
+                            key={item.position}
+                            className="px-1.5 py-1.5 text-foreground"
+                          >
+                            {item.digit}
+                          </td>
+                        ))}
+                      </tr>
+                      <tr>
+                        <th
+                          scope="row"
+                          className="px-2 py-1.5 text-left font-sans font-medium text-muted-foreground"
+                        >
+                          {t("checkWeights")}
+                        </th>
+                        {digits.map((item) => (
+                          <td
+                            key={item.position}
+                            className="px-1.5 py-1.5 text-muted-foreground"
+                          >
+                            ×{item.weight}
+                          </td>
+                        ))}
+                      </tr>
+                      <tr>
+                        <th
+                          scope="row"
+                          className="px-2 py-1.5 text-left font-sans font-medium text-muted-foreground"
+                        >
+                          {t("checkProducts")}
+                        </th>
+                        {digits.map((item) => (
+                          <td
+                            key={item.position}
+                            className="px-1.5 py-1.5 text-foreground"
+                          >
+                            {item.product}
+                          </td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+                  {t("checkSum", {
+                    sum,
+                    next: sum + check,
+                    check,
+                  })}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      <section className="grid w-full grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
-        <div className="px-10 py-10 flex flex-col gap-4 min-w-0">
-          <h2 className="text-2xl font-medium tracking-tighter">
+      <section aria-labelledby="size" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("sizing")}>
+          <h2 id="size" className={SECTION_TITLE}>
             {t("sizeTitle", { name: label })}
           </h2>
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full text-sm">
-              <caption className="sr-only">
-                {t("sizeCaption", { name: label })}
-              </caption>
-              <tbody className="divide-y divide-border">
-                <tr>
-                  <th
-                    scope="row"
-                    className="px-3 py-2 text-left font-normal text-secondary-foreground"
-                  >
-                    {t("sizeDownload")}
-                  </th>
-                  <td className="px-3 py-2 text-muted-foreground">
-                    {t("sizeMm", { width: size.width, height: size.height })}
-                  </td>
-                </tr>
-                <tr>
-                  <th
-                    scope="row"
-                    className="px-3 py-2 text-left font-normal text-secondary-foreground"
-                  >
-                    {linear ? t("sizeModule") : t("sizeCell")}
-                  </th>
-                  <td className="px-3 py-2 text-muted-foreground">
-                    {t("sizeModuleValue", { size: moduleMm })}
-                  </td>
-                </tr>
-                {linear && (
+        </SectionHeader>
+        {/* The download's measurements beside how to size the print. */}
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border md:grid-cols-2")}>
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-4 bg-background",
+              CELL_PAD,
+            )}
+          >
+            <div className="overflow-x-auto border border-border">
+              <table className="w-full text-sm">
+                <caption className="sr-only">
+                  {t("sizeCaption", { name: label })}
+                </caption>
+                <tbody className="divide-y divide-border">
                   <tr>
                     <th
                       scope="row"
                       className="px-3 py-2 text-left font-normal text-secondary-foreground"
                     >
-                      {t("sizeBarHeight")}
+                      {t("sizeDownload")}
                     </th>
                     <td className="px-3 py-2 text-muted-foreground">
-                      {t("sizeModuleValue", {
-                        size: format.fixedBarHeightMm ?? style.barHeightMm,
-                      })}
+                      {t("sizeMm", { width: size.width, height: size.height })}
                     </td>
                   </tr>
-                )}
-                <tr>
-                  <th
-                    scope="row"
-                    className="px-3 py-2 text-left font-normal text-secondary-foreground"
-                  >
-                    {t("sizeQuietZone")}
-                  </th>
-                  <td className="px-3 py-2 text-muted-foreground">
-                    {linear
-                      ? t("quietModules", {
-                          min: format.quietZone.min,
-                          start: format.quietZone.default,
-                        })
-                      : t("quietCells", {
-                          min: format.quietZone.min,
-                          start: format.quietZone.default,
+                  <tr>
+                    <th
+                      scope="row"
+                      className="px-3 py-2 text-left font-normal text-secondary-foreground"
+                    >
+                      {linear ? t("sizeModule") : t("sizeCell")}
+                    </th>
+                    <td className="px-3 py-2 text-muted-foreground">
+                      {t("sizeModuleValue", { size: moduleMm })}
+                    </td>
+                  </tr>
+                  {linear && (
+                    <tr>
+                      <th
+                        scope="row"
+                        className="px-3 py-2 text-left font-normal text-secondary-foreground"
+                      >
+                        {t("sizeBarHeight")}
+                      </th>
+                      <td className="px-3 py-2 text-muted-foreground">
+                        {t("sizeModuleValue", {
+                          size: format.fixedBarHeightMm ?? style.barHeightMm,
                         })}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                      </td>
+                    </tr>
+                  )}
+                  <tr>
+                    <th
+                      scope="row"
+                      className="px-3 py-2 text-left font-normal text-secondary-foreground"
+                    >
+                      {t("sizeQuietZone")}
+                    </th>
+                    <td className="px-3 py-2 text-muted-foreground">
+                      {linear
+                        ? t("quietModules", {
+                            min: format.quietZone.min,
+                            start: format.quietZone.default,
+                          })
+                        : t("quietCells", {
+                            min: format.quietZone.min,
+                            start: format.quietZone.default,
+                          })}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground leading-relaxed">
-            {content.sizing.map((tip) => (
-              <li key={tip}>{tip}</li>
-            ))}
-          </ul>
+          <div className={cn("bg-background", CELL_PAD)}>
+            <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground leading-relaxed">
+              {content.sizing.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+          </div>
         </div>
+      </section>
 
-        <div className="px-10 py-10 flex flex-col gap-4 min-w-0">
-          <h2 className="text-2xl font-medium tracking-tighter">
+      <section aria-labelledby="api" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("build")}>
+          <h2 id="api" className={SECTION_TITLE}>
             {t("apiTitle", { name: label })}
           </h2>
-          <p className="text-muted-foreground leading-relaxed text-pretty">
+          <p className={SECTION_LEDE}>
             {t.rich("apiDescription", {
               docs: (chunks) => (
                 <LocaleLink
@@ -479,45 +526,59 @@ export default async function BarcodeFormatPage({ params }: PageProps) {
               ),
             })}
           </p>
-          <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {t("apiSvg")}
-            </p>
-            <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
-              <code>{api}</code>
-            </pre>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {t("apiPng")}
-            </p>
-            <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
-              <code>{`${api}&type=png&scale=3`}</code>
-            </pre>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {t("apiHtml")}
-            </p>
-            <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
-              <code>{`<img src="${api}" alt="${label} ${value}" />`}</code>
-            </pre>
-          </div>
+        </SectionHeader>
+        {/* The three ways to embed it, as ruled cells. */}
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-3")}>
+          {(
+            [
+              [t("apiSvg"), api],
+              [t("apiPng"), `${api}&type=png&scale=3`],
+              [t("apiHtml"), `<img src="${api}" alt="${label} ${value}" />`],
+            ] as const
+          ).map(([name, code]) => (
+            <div
+              key={name}
+              className={cn(
+                "flex min-w-0 flex-col gap-1.5 bg-background",
+                CELL_PAD,
+              )}
+            >
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                {name}
+              </p>
+              <pre className="overflow-x-auto border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
+                <code>{code}</code>
+              </pre>
+            </div>
+          ))}
         </div>
       </section>
 
       <FaqList title={t("faqTitle", { name: label })} faqs={content.faqs} />
 
-      <section className="w-full px-10 py-10 flex flex-col gap-5">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-2xl font-semibold tracking-tight">
+      <section aria-labelledby="others" className="flex w-full flex-col">
+        <SectionHeader
+          eyebrow={sections("related")}
+          action={
+            <SectionLink href="/barcode-generator">
+              {t("allFormats", { count: BARCODE_FORMATS.length })}
+            </SectionLink>
+          }
+        >
+          <h2 id="others" className={SECTION_TITLE}>
             {t("otherTitle")}
           </h2>
-          <SectionLink href="/barcode-generator">
-            {t("allFormats", { count: BARCODE_FORMATS.length })}
-          </SectionLink>
-        </div>
-        <CardGrid count={others.length}>
+          <p className={SECTION_LEDE}>
+            {t.rich("qrNote", {
+              generators: (chunks) => (
+                <LocaleLink href="/qr-code-generator" className={textLinkClass}>
+                  {chunks}
+                </LocaleLink>
+              ),
+            })}
+          </p>
+        </SectionHeader>
+        <CardGrid count={others.length} className={RAIL_INSET}>
           {others.map((item) => (
             <LinkCard
               key={item.id}
@@ -525,18 +586,10 @@ export default async function BarcodeFormatPage({ params }: PageProps) {
               icon={item.kind === "linear" ? Barcode : ScanBarcode}
               title={t("otherCard", { name: item.label })}
               description={item.summary}
+              className={CELL_PAD}
             />
           ))}
         </CardGrid>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {t.rich("qrNote", {
-            generators: (chunks) => (
-              <LocaleLink href="/qr-code-generator" className={textLinkClass}>
-                {chunks}
-              </LocaleLink>
-            ),
-          })}
-        </p>
       </section>
     </main>
   );
