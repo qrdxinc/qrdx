@@ -28,6 +28,7 @@ import {
 import { type CornerEyePattern, cornerEyePatternSchema } from "./corner-eye";
 import { type AnyQRFrame, anyFrameSchema } from "./frame-spec";
 import { type BodyPattern, bodyPatternSchema } from "./image-pattern";
+import { type ModuleFinish, moduleFinishSchema } from "./module-finish";
 import type { TemplateDefinition } from "./template";
 
 export {
@@ -243,6 +244,7 @@ export const qrPropsSchema = z.object({
   backdrop: z.string().optional(),
   halo: haloSchema.optional(),
   shadow: shadowSchema.optional(),
+  finish: moduleFinishSchema.optional(),
 });
 
 // Inferred types
@@ -320,6 +322,10 @@ export interface QRProps {
   // A see-through copy of the dark modules and eyes under them, shifted a
   // fraction of a module (see QRShadow)
   shadow?: QRShadow;
+  // How each dark module is surfaced: "flat" (default), "gloss", "clay",
+  // "keycap", "studs" or "blocks" (see MODULE_FINISHES). Drawn in shades of
+  // the module colour on top of any body pattern; an image fill stays flat.
+  finish?: ModuleFinish;
   // For editors drawing a live preview: marks each frame label <text> with
   // data-qrdx-frame-label (its FrameLabel.field). Off by default, and every
   // export (getQRAsSVGDataUri and the PNG, JPG, PDF and EPS built on it)

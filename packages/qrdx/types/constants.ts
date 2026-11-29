@@ -330,3 +330,26 @@ export const SHADOW_COLOR_DEFAULT = "#000000";
  * continue it.
  */
 export const EYE_GRADIENT_SPANS = ["corner", "code"] as const;
+
+// ── Module finishes (module-finish.ts) ─────────────────────────────────────
+
+/**
+ * How each dark module is surfaced (`finish`), on top of any body pattern
+ * and colour: "flat" (the default, drawn as before), "gloss" (a shiny tile
+ * with a light spot and a darker lower edge), "clay" (a soft pillow with a
+ * lighter centre and a drop shadow), "keycap" (a smaller lighter top face
+ * on the module), "studs" (a round raised stud on each module) or "blocks"
+ * (an extruded block with darker side faces down and to the right). Every
+ * finish is drawn in flat vector shapes from shades of the module colour
+ * (src/module-finish.tsx), so every output paints the same, and every one
+ * decodes with jsQR and ZXing through the phone-camera model and in sharp
+ * renders (tests/catalog-finish.test.ts).
+ */
+export const MODULE_FINISHES = [
+  "flat",
+  "gloss",
+  "clay",
+  "keycap",
+  "studs",
+  "blocks",
+] as const;

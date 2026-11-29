@@ -43,6 +43,7 @@ export {
   getFrameSpecIssues,
 } from "./frame-spec";
 export { bodyPatternSchema } from "./image-pattern";
+export { moduleFinishSchema } from "./module-finish";
 export {
   errorLevelSchema,
   eyeColorOverrideSchema,

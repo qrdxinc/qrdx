@@ -49,6 +49,11 @@ import { cloneElement, type QRNode } from "./jsx/runtime";
 import { LOGO_PLATE_INSET, LOGO_ROUNDED_RADIUS, renderLogo } from "./logo";
 import { capImageSettings } from "./logo-budget";
 import { clampBgRadius, eyeShapeOf, resolveHalo, resolveShadow } from "./looks";
+import {
+  type FinishFills,
+  finishPaints,
+  renderFinishedBody,
+} from "./module-finish";
 import { partMarker, type QRPart, type QRPartEye } from "./part-markers";
 import { getLayoutMargin, shapeBackground, shapeDecoration } from "./qr-shape";
 import { hashString } from "./shapes";
@@ -983,6 +988,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     backdrop,
     halo,
     shadow,
+    finish,
     frameLabelMarkers,
     partMarkers,
     ...otherProps
@@ -1203,24 +1209,32 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
       ? getQRArtEyeColors({ art, version: qrCode.version, ...artColors })
       : null;
 
+  // A module finish (module-finish.tsx) draws the body in layers of shades
+  // of the dots' colour; without one (or on a picture fill, or in an art
+  // mode, which draws its own body) the body is drawn flat, as always.
+  const paints = artLayer ? null : finishPaints(finish, fgColor, bgColor);
+  const finished = paints && finish && finish !== "flat" ? finish : null;
+
   // Generate data circles with selected pattern
-  const dataCircles = artLayer
-    ? null
-    : generateDataCircles(cells, {
-        margin: layoutMargin,
-        pixelSize,
-        pattern: bodyPattern,
-        scale: moduleScale,
-      });
-  const decorationShapes = decoration
-    ? generateDataCircles(decoration, {
-        margin: 0,
-        pixelSize,
-        pattern: bodyPattern,
-        scale: moduleScale,
-        plain: true,
-      })
-    : null;
+  const dataCircles =
+    artLayer || finished
+      ? null
+      : generateDataCircles(cells, {
+          margin: layoutMargin,
+          pixelSize,
+          pattern: bodyPattern,
+          scale: moduleScale,
+        });
+  const decorationShapes =
+    decoration && !finished
+      ? generateDataCircles(decoration, {
+          margin: 0,
+          pixelSize,
+          pattern: bodyPattern,
+          scale: moduleScale,
+          plain: true,
+        })
+      : null;
 
   // Normalize bgColor and fgColor first to ensure proper structure
   const normalizedBgColor = normalizeColorConfig(bgColor, DEFAULT_BGCOLOR);
@@ -1248,20 +1262,83 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     DEFAULT_FGCOLOR
   );
 
+  // The finish's shades: a gradient's shades are gradients of their own,
+  // laid over the code like the dots' (defined once each, below)
+  const finishDef = (paint: ColorConfig, prefix: string) => {
+    const normalized = normalizeColorConfig(paint, DEFAULT_FGCOLOR);
+    return hasPaintDef(normalized)
+      ? generateGradientDef(normalized, size, prefix)
+      : null;
+  };
+  // Blocks draw their side faces only; every other finish draws the
+  // highlight and the darker shade
+  const sided = finished === "blocks";
+  const finishLightDef =
+    paints && !sided ? finishDef(paints.light, "fg-light") : null;
+  const finishDarkDef =
+    paints && !sided ? finishDef(paints.dark, "fg-dark") : null;
+  const finishSideDef =
+    paints && sided ? finishDef(paints.side, "fg-side") : null;
+  const finishFills: FinishFills | null = paints
+    ? {
+        light: getFillProps(
+          paints.light,
+          finishLightDef?.id ?? null,
+          DEFAULT_FGCOLOR
+        ),
+        dark: getFillProps(
+          paints.dark,
+          finishDarkDef?.id ?? null,
+          DEFAULT_FGCOLOR
+        ),
+        side: getFillProps(
+          paints.side,
+          finishSideDef?.id ?? null,
+          DEFAULT_FGCOLOR
+        ),
+        shadow: getFillProps(paints.shadow, null, DEFAULT_FGCOLOR),
+      }
+    : null;
+  const finishedBody =
+    finished && finishFills
+      ? renderFinishedBody(cells, {
+          margin: layoutMargin,
+          pixelSize,
+          pattern: bodyPattern,
+          scale: moduleScale,
+          finish: finished,
+          fills: finishFills,
+        })
+      : null;
+  const finishedDecoration =
+    finished && finishFills && decoration
+      ? renderFinishedBody(decoration, {
+          margin: 0,
+          pixelSize,
+          pattern: bodyPattern,
+          scale: moduleScale,
+          plain: true,
+          finish: finished,
+          fills: finishFills,
+        })
+      : null;
+  const bodyShapes = finishedBody?.layers ?? dataCircles;
+  const decorationBody = finishedDecoration?.layers ?? decorationShapes;
+
   // Data modules, plus a shaped code's decoration around them
   const dataLayer = markedArtLayer ? (
     <>
       {markedArtLayer}
-      {decorationShapes && (
+      {decorationBody && (
         <g {...fgFillValue} {...part("body")}>
-          {decorationShapes}
+          {decorationBody}
         </g>
       )}
     </>
   ) : (
     <g {...fgFillValue} {...part("body")}>
-      {dataCircles}
-      {decorationShapes}
+      {bodyShapes}
+      {decorationBody}
     </g>
   );
 
@@ -1450,8 +1527,8 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
   const resolvedShadow = resolveShadow(shadow);
   const darkShapes = (eyeFillRule: "evenodd" | "nonzero") => (
     <>
-      {artLayer ? null : dataCircles}
-      {decorationShapes}
+      {artLayer ? null : (finishedBody?.silhouette ?? dataCircles)}
+      {finishedDecoration?.silhouette ?? decorationShapes}
       <path d={topLeftEye} fillRule={eyeFillRule} />
       {topLeftDot}
       <path d={topRightEye} fillRule={eyeFillRule} />
@@ -1509,6 +1586,9 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
           topLeftDotGradient,
           topRightDotGradient,
           bottomLeftDotGradient,
+          finishLightDef,
+          finishDarkDef,
+          finishSideDef,
         ])}
       </defs>
 
@@ -1610,6 +1690,9 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
             topLeftDotGradient,
             topRightDotGradient,
             bottomLeftDotGradient,
+            finishLightDef,
+            finishDarkDef,
+            finishSideDef,
           ])}
         </defs>
 

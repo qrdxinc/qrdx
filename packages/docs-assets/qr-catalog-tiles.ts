@@ -4,6 +4,7 @@ import {
   BODY_CATALOG,
   DOT_CATALOG,
   EYE_CATALOG,
+  FINISH_CATALOG,
   FRAME_CATALOG,
 } from "./pattern-catalog";
 
@@ -31,13 +32,14 @@ export interface CatalogTile {
   props: QRProps;
 }
 
-export type QrCatalogKind = "body" | "eye" | "dot" | "frame";
+export type QrCatalogKind = "body" | "eye" | "dot" | "frame" | "finish";
 
 export const CATALOG_KINDS: readonly QrCatalogKind[] = [
   "body",
   "eye",
   "dot",
   "frame",
+  "finish",
 ];
 
 /** How big a tile's code is drawn (frames grow around the code). */
@@ -99,6 +101,20 @@ export function tilesFor(kind: QrCatalogKind): CatalogTile[] {
           value: CATALOG_VALUE,
           ...PLAIN,
           cornerEyeDotPattern: item.value,
+        },
+      }));
+    case "finish":
+      // On rounded dots, where a finish shows best; flat is the default
+      return FINISH_CATALOG.map((item) => ({
+        id: `finish-${item.value}`,
+        label: item.label,
+        code: `finish="${item.value}"`,
+        category: item.note,
+        props: {
+          value: CATALOG_VALUE,
+          ...PLAIN,
+          bodyPattern: "rounded",
+          ...(item.value !== "flat" && { finish: item.value }),
         },
       }));
     default:

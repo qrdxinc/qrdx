@@ -57,6 +57,7 @@ export {
   LOGO_SIZE_DEFAULT,
   LOGO_SIZE_MAX,
   LOGO_SIZE_MIN,
+  MODULE_FINISHES,
   MODULE_SCALE_MAX,
   MODULE_SCALE_MIN,
   QR_ART_MAX_SAMPLE_SIZE,
@@ -111,6 +112,7 @@ export {
   sanitizeFrameText,
 } from "./frame-spec-rules";
 export type { BodyPattern } from "./image-pattern";
+export type { ModuleFinish } from "./module-finish";
 export type {
   ErrorLevel,
   EyeColorOverride,

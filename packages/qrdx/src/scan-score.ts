@@ -21,6 +21,7 @@ import {
   resolveHalo,
   weakestEyePattern,
 } from "./looks";
+import { getFinishRisk } from "./module-finish";
 import { circleQuietZone, getLayoutMargin, isShapedCode } from "./qr-shape";
 import { encodeSymbol } from "./symbol";
 import { getTemplateCodeShare } from "./template-placement";
@@ -902,6 +903,26 @@ function haloCheck(props: QRProps): {
   };
 }
 
+/**
+ * A finish the engine doesn't draw or can't make visible on this code
+ * (module-finish.ts getFinishRisk): a picture fill, or a colour already at
+ * the contrast line. The code reads as it does flat, so the check passes
+ * and says why the finish isn't showing; nothing is scored.
+ */
+function finishCheck(props: QRProps): ScanCheck | null {
+  const risk = getFinishRisk(props);
+  if (!risk) {
+    return null;
+  }
+  return {
+    id: "finish",
+    passed: true,
+    severity: "warning",
+    message: risk.message,
+    fix: risk.fix,
+  };
+}
+
 function eyeCheck(props: QRProps): { check: ScanCheck; penalty: number } {
   // QRCodeSVG draws "gear" eyes when no pattern is given; one fragile eye
   // among the three (eyeShapes) is judged like all three.
@@ -1100,6 +1121,10 @@ async function scoreArtwork(
   checks.push(eye.check, quietZone.check);
   if (halo.check) {
     checks.push(halo.check);
+  }
+  const finish = finishCheck(props);
+  if (finish) {
+    checks.push(finish);
   }
   if (pairRisk) {
     checks.push({

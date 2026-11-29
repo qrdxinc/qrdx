@@ -29,6 +29,7 @@ import {
   logoShapeSchema,
   MODULE_SCALE_MAX,
   MODULE_SCALE_MIN,
+  moduleFinishSchema,
   qrShapeSchema,
   SHADOW_OFFSET_MAX,
   SHADOW_OPACITY_MAX,
@@ -182,6 +183,8 @@ const ENGINE_OPTION_FIELDS = {
     })
     .strict()
     .optional(),
+  // Module finishes (qrdx module-finish.ts)
+  finish: moduleFinishSchema.optional(),
 };
 
 /** The style a link carries, as strict as the editor's own schema or more. */
