@@ -11333,9 +11333,9 @@
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.question"
   },
-  "1678c79cd195": {
-    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
-    "text": "Er funktioniert weiter. Mit der Never-Hostage-Garantie funktionieren bestehende Codes und Seiten nach einem Downgrade, einer fehlgeschlagenen Zahlung oder einer Kündigung weiter, und Scans werden nie pausiert. Planlimits verhindern nur, dass du neue erstellst.",
+  "6f42181b7235": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.",
+    "text": "Er funktioniert weiter. Dank der Never-Hostage-Garantie leiten Codes und Seiten, die du bereits hast, nach einem Downgrade, einer fehlgeschlagenen Zahlung oder einer Kündigung weiter, und Scans werden nie pausiert. Die Limits des Plans hindern dich nur daran, neue zu erstellen; bei Überschreitung des Free-Limits bleiben mindestens so viele Codes bearbeitbar und messbar, wie Kostenlos enthält.",
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.answer"
   },
@@ -19223,9 +19223,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.question"
   },
-  "6e8359c76c31": {
-    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
-    "text": "Sie funktionieren weiter. Dynamische QR-Codes von QRdx leiten nach einem Downgrade oder einer Kündigung weiter. Du kannst nur nicht mehr Codes erstellen, als dein Tarif erlaubt.",
+  "f321c12bae78": {
+    "source": "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
+    "text": "Sie leiten weiter. Dynamische QR-Codes von QRdx leiten auch nach einem Downgrade oder einer Kündigung weiter. Du kannst nicht mehr Codes erstellen, als dein Tarif erlaubt, und bei Überschreitung des Free-Limits bleiben mindestens so viele Codes bearbeitbar und messbar, wie Free enthält.",
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
@@ -39466,6 +39466,18 @@
     "text": "QRdx speichert weder deinen Prompt noch dein Referenzbild oder die generierten Bilder; es zählt nur deine Credits. Der Prompt, das QR-Code-Bild und ein eventuelles Referenzbild werden über Vercel AI Gateway an GPT Image 2 von OpenAI gesendet, um das Artwork zu erstellen. Das Ergebnis kommt direkt zurück in deinen Browser, lade also die Bilder herunter, die du behalten möchtest.",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "1678c79cd195": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
+    "text": "Er funktioniert weiter. Mit der Never-Hostage-Garantie funktionieren bestehende Codes und Seiten nach einem Downgrade, einer fehlgeschlagenen Zahlung oder einer Kündigung weiter, und Scans werden nie pausiert. Planlimits verhindern nur, dass du neue erstellst.",
+    "status": "machine",
+    "context": "hostedTypes.pdf.faqs.3.answer"
+  },
+  "6e8359c76c31": {
+    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+    "text": "Sie funktionieren weiter. Dynamische QR-Codes von QRdx leiten nach einem Downgrade oder einer Kündigung weiter. Du kannst nur nicht mehr Codes erstellen, als dein Tarif erlaubt.",
+    "status": "machine",
+    "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
   "9758cc9e8333": {
     "source": "Social media and music",

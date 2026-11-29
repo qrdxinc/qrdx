@@ -173,6 +173,18 @@
     },
     "QR code": {
       "hi": "QR कोड"
+    },
+    "frozen (a code over Free's limit: it keeps redirecting but can't be changed and its scans aren't recorded)": {
+      "es": "congelado",
+      "pt-BR": "congelado",
+      "fr": "gelé",
+      "de": "eingefroren",
+      "it": "congelato",
+      "ja": "凍結",
+      "ko": "동결",
+      "zh-Hans": "冻结",
+      "id": "dibekukan",
+      "hi": "फ़्रीज़"
     }
   },
   "register": {
