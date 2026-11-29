@@ -27,7 +27,7 @@ import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { NeedsSetupNote } from "@/components/needs-setup";
 import { Breadcrumbs } from "@/components/sections/breadcrumbs";
-import { CELL_PAD } from "@/components/sections/frame";
+import { CELL_PAD, TEXT_CELL_PAD } from "@/components/sections/frame";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
 import { IntegrationAction } from "@/components/sections/integrations/integration-action";
 import { IntegrationCard } from "@/components/sections/integrations/integration-card";
@@ -286,7 +286,12 @@ export default async function IntegrationDetailPage({
         band={false}
       >
         <div className="mx-6 grid gap-px bg-border lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="flex min-w-0 flex-col gap-5 bg-background p-6 md:p-10">
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-5 bg-background",
+              TEXT_CELL_PAD,
+            )}
+          >
             <div className="flex max-w-3xl flex-col gap-3 text-base leading-relaxed text-muted-foreground text-pretty">
               {catalogParagraphs(entry, getFeatures()).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
