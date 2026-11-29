@@ -81,7 +81,6 @@ export default async function PrintSizePage() {
   return (
     <main className="flex flex-col divide-y divide-border min-h-screen w-full">
       <ToolHero
-        pattern="scan"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: common("tools"), path: "/tools" },

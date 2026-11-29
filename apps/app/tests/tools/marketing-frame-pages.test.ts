@@ -1,7 +1,7 @@
 // The tools, integrations and compare pages in the marketing frame
-// (DECISIONS 14 and 16 of the 29 Nov redesign): a section's heading is
-// left-aligned and carries no generic texture behind it. Only the tool
-// pages' hero, ToolHero, still takes a pattern, the quiet `scan` one.
+// (DECISIONS 14, 16 and 18 of the 29 Nov redesign): a section's heading is
+// left-aligned and carries no generic texture behind it, and the tool
+// pages' hero, ToolHero, is plain.
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -37,6 +37,13 @@ describe("the tools, integrations and compare pages", () => {
       /pattern=["{]?"?(topo|rain|halo|ramp|noise|wave)/,
     );
     expect(source).not.toMatch(/<(AsciiField|MeshGradient|GridLines)\b/);
+  });
+
+  // The FAQ list forwards its own optional `pattern`; the rest pass none.
+  const USERS = FILES.filter((file) => !file.endsWith("faq-list.tsx"));
+
+  it.each(USERS)("%s passes no texture at all", (file) => {
+    expect(read(file)).not.toMatch(/\bpattern=/);
   });
 
   it.each(FILES)("%s left-aligns its section headings", (file) => {

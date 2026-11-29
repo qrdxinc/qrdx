@@ -13,8 +13,9 @@ import scanScoreStill from "@/generated/ascii/orn-scan-score.still";
 // that depicts the one fact the section is about, beside its heading or on
 // top of its cell. It plays once when it scrolls into view and again on
 // hover, and holds its still frame under reduced motion
-// (components/fx/ascii-frames.tsx). The sets draw their code at object ink;
-// beside text it is quieted to a backdrop's weight, so the page stays calm.
+// (components/fx/ascii-frames.tsx). In a cell, as the thing the cell
+// shows, it draws at the set's object ink; in a heading's backdrop it is
+// decoration behind text and shows at 40 % (DECISIONS 17).
 
 const ORNAMENTS = {
   /** A CSV's rows become a grid of codes. */
@@ -55,7 +56,7 @@ export type OrnamentName = keyof typeof ORNAMENTS;
  * the strip stay the frame's (section-header.tsx). It shows from lg, where
  * the heading's measure leaves room for it.
  */
-const HEADING = "absolute right-10 bottom-8 z-10 hidden lg:flex";
+const HEADING = "absolute right-10 bottom-8 z-10 hidden opacity-40 lg:flex";
 
 export function SectionOrnament({
   name,
@@ -71,7 +72,7 @@ export function SectionOrnament({
   return (
     <div
       className={cn(
-        "flex shrink-0 opacity-40",
+        "flex shrink-0",
         placement === "heading" && HEADING,
         className,
       )}

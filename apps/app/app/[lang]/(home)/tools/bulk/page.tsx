@@ -3,7 +3,7 @@ import {
   MAX_BULK_TOOL_ROWS_SIGNED_OUT,
 } from "@repo/config";
 import { cn } from "@repo/design-system/lib/utils";
-import { ArrowRight2, TickCircle } from "iconsax-reactjs";
+import { ArrowRight2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ClientMessages } from "@/components/i18n/client-messages";
@@ -17,7 +17,7 @@ import { SectionStrip } from "@/components/sections/section-strip";
 import { BulkGenerator } from "@/components/sections/tools/bulk-generator";
 import { BulkGeneratorDemo } from "@/components/sections/tools/bulk-generator-demo";
 import { FaqList } from "@/components/sections/tools/faq-list";
-import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { HeroFacts, ToolHero } from "@/components/sections/tools/tool-hero";
 import {
   ITEM_TITLE,
   SECTION_LEDE,
@@ -71,7 +71,6 @@ export default async function BulkPage() {
   return (
     <main className="flex flex-col divide-y divide-border min-h-screen w-full">
       <ToolHero
-        pattern="scan"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: common("tools"), path: "/tools" },
@@ -79,21 +78,18 @@ export default async function BulkPage() {
         ]}
         title={t("title")}
         intro={[t("intro1"), t("intro2", { rows, limit })]}
-      >
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-          <ul className="contents">
-            {[
+        below={
+          <HeroFacts
+            facts={[
               t("facts.rows", { rows }),
               t("facts.styled"),
               t("facts.svg"),
               t("facts.browser"),
-            ].map((fact) => (
-              <li key={fact} className="inline-flex items-center gap-1.5">
-                <TickCircle aria-hidden className="size-3.5" />
-                {fact}
-              </li>
-            ))}
-          </ul>
+            ]}
+          />
+        }
+      >
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
           {(
             [
               ["/docs/developers/cli#many-codes-from-a-csv", t("cliLink")],
@@ -112,7 +108,7 @@ export default async function BulkPage() {
         </div>
         {/* What the tool below does, played with an example file. */}
         <ClientMessages namespaces={["tools.bulk.demo"]}>
-          <BulkGeneratorDemo className="mt-8" />
+          <BulkGeneratorDemo className="mt-4" />
         </ClientMessages>
       </ToolHero>
 
