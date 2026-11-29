@@ -399,16 +399,22 @@
         "none": "No frame",
         "border": "Border"
       },
-      "more": "The full playground adds {bodyPatterns, number} body patterns, {eyeShapes, number} eye shapes, {eyeCentres, number} eye centers, any colors and gradients, logos, frames and PNG, SVG, PDF, EPS or TIFF downloads.",
+      "more": "The full playground adds {bodyPatterns, number} body patterns, {eyeShapes, number} eye shapes, {eyeCentres, number} eye centers, any colors and gradients, your own logo, frames and PNG, SVG, PDF, EPS or TIFF downloads.",
       "customize": "Customize in the playground",
       "qrLabel": "QR code for {value}",
-      "empty": "Type a link to see your QR code."
+      "empty": "Type a link to see your QR code.",
+      "logo": "Logo",
+      "logos": {
+        "none": "None",
+        "mark": "Example logo"
+      }
     },
     "gallery": {
       "title": "Made with QRdx",
       "description": "Real QRdx codes with sample content. Scan any of them, or open one to make it yours.",
       "seeAll": "See all",
-      "showMore": "Show more"
+      "showMore": "Show more",
+      "eyebrow": "Gallery"
     },
     "useCases": {
       "eyebrow": "Use cases",
@@ -469,12 +475,6 @@
       "eyebrow": "Features",
       "title": "Everything around the QR code",
       "description": "Design it, check it scans, print it the right size and keep it up to date. Try each one right here.",
-      "design": {
-        "eyebrow": "Design",
-        "title": "Design every detail",
-        "description": "{bodyPatterns, number} body patterns, {eyeShapes, number} eye shapes and {frames, number} frames, in solid colors or gradients. The playground and the qrdx React library draw with this same renderer.",
-        "link": "Open the playground"
-      },
       "scanScore": {
         "eyebrow": "Scan score",
         "title": "Know it scans before you print",
@@ -489,7 +489,7 @@
       },
       "dynamic": {
         "eyebrow": "Dynamic codes",
-        "title": "Change the link after printing",
+        "title": "The printed code stays, the link moves",
         "description": "A dynamic code opens a short link you can point somewhere new at any time. Free accounts get {count, number}.",
         "link": "About dynamic codes"
       },
@@ -508,8 +508,35 @@
       "developers": {
         "eyebrow": "Developers",
         "title": "Built for developers",
-        "description": "Render codes with the qrdx React library, get images from a URL with the image API, or let Claude, Cursor and VS Code make them through the MCP server. You can also self-host the app, which is open source under the AGPL-3.0.",
-        "link": "Developer docs"
+        "description": "Get a code from a URL with the image API, render one with the qrdx React library, or let Claude, Cursor and VS Code make them through the MCP server. The app is open source under the AGPL-3.0 and you can self-host it.",
+        "link": "Developer docs",
+        "tabs": {
+          "api": "Image API",
+          "mcp": "MCP server"
+        },
+        "apiCaption": "The same renderer the playground uses, as an SVG",
+        "mcpCaption": "An assistant with the QRdx MCP server"
+      },
+      "keep": {
+        "eyebrow": "Keep it working",
+        "title": "Print once. Change the link whenever you like.",
+        "description": "A dynamic code opens a short link you can point somewhere new at any time. The printed code never changes."
+      },
+      "measure": {
+        "eyebrow": "Measure",
+        "title": "Know it scans before you print, then see every scan after",
+        "description": "Check a design against a real decoder, print it big enough for the distance, and count the scans that come in."
+      },
+      "build": {
+        "eyebrow": "Build with it",
+        "title": "Hundreds of codes, hosted pages and an API",
+        "description": "Make codes from a spreadsheet, give each one a page to open, and draw them from your own code or an AI assistant."
+      },
+      "hostedPages": {
+        "eyebrow": "Hosted pages",
+        "title": "A page for every code",
+        "description": "Give a dynamic code a hosted mobile page: a link list, a menu, a vCard, a coupon, an event or a form, from {types, number} page types. It assembles in the editor and opens on qrdx.dev.",
+        "link": "About hosted pages"
       }
     },
     "video": {
@@ -575,6 +602,19 @@
           "answer": "Pro ({proMonthly}/mo or {proYearly}/yr) adds unlimited dynamic codes and hosted pages, your full scan history, {customDomains, select, yes {5 custom domains, } other {}}teams of up to 3, smart routing, A/B tests, UTM tags, pixels, email alerts and a weekly digest, and link controls such as passwords and expiry dates. Business ({businessMonthly}/mo or {businessYearly}/yr) adds white-label pages with custom CSS, {customDomains, select, yes {25 custom domains, } other {}}unlimited team members, conversion tracking, webhooks and Slack or Discord alerts. Creating, customizing and downloading static QR codes stays free."
         }
       }
+    },
+    "proof": {
+      "guaranteeLabel": "Guarantee",
+      "guarantee": "Dynamic codes keep redirecting on every plan, after a downgrade, a failed payment or a cancellation.",
+      "guaranteeLink": "The Never-Hostage Guarantee"
+    },
+    "people": {
+      "eyebrow": "People",
+      "title": "People who print with QRdx",
+      "description": "In their own words, each linked to the post it came from.",
+      "draft": "Draft, awaiting approval",
+      "quoteToCome": "Quote to come",
+      "openPost": "Open the post"
     }
   },
   "pricing": {

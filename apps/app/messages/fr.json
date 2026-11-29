@@ -469,12 +469,6 @@
       "eyebrow": "Fonctionnalités",
       "title": "Tout autour du QR code",
       "description": "Concevez-le, vérifiez qu'il se scanne, imprimez-le à la bonne taille et gardez-le à jour. Essayez chaque fonction ici même.",
-      "design": {
-        "eyebrow": "Design",
-        "title": "Soignez chaque détail",
-        "description": "{bodyPatterns, number} motifs de corps, {eyeShapes, number} formes d'yeux et {frames, number} cadres, en couleurs unies ou en dégradés. Le Playground et la bibliothèque React qrdx dessinent avec ce même moteur de rendu.",
-        "link": "Ouvrir le Playground"
-      },
       "scanScore": {
         "eyebrow": "Score de scan",
         "title": "Sachez qu'il se scanne avant d'imprimer",

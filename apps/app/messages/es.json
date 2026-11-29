@@ -469,12 +469,6 @@
       "eyebrow": "Funciones",
       "title": "Todo lo que rodea al código QR",
       "description": "Diséñalo, comprueba que se escanea, imprímelo del tamaño correcto y mantenlo al día. Prueba cada función aquí mismo.",
-      "design": {
-        "eyebrow": "Diseño",
-        "title": "Diseña cada detalle",
-        "description": "{bodyPatterns, number} patrones de cuerpo, {eyeShapes, number} formas de ojo y {frames, number} marcos, en colores sólidos o degradados. El Playground y la librería qrdx para React dibujan con este mismo renderizador.",
-        "link": "Abrir el Playground"
-      },
       "scanScore": {
         "eyebrow": "Puntuación",
         "title": "Sabe si se escanea antes de imprimir",

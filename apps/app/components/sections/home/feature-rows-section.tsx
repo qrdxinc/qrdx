@@ -1,25 +1,116 @@
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowRight } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { LocaleLink } from "@/components/i18n/locale-link";
-import { BrowserFrame } from "@/components/mockups/browser-frame";
-import { LoopVideo } from "@/components/mockups/loop-video";
 import { McpTerminal } from "@/components/mockups/mcp-terminal";
-import { Reveal } from "@/components/mockups/reveal";
-import { loopVideos } from "@/components/mockups/visuals";
+import {
+  CELL_PAD,
+  RAIL_INSET,
+  TEXT_CELL_PAD,
+  TEXT_MEASURE,
+} from "@/components/sections/frame";
 import { SectionHeader } from "@/components/sections/section-header";
 import { MAX_BULK_ROWS } from "@/components/sections/tools/bulk-utils";
+import { cellClass } from "@/components/sections/tools/cards";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { mcpServerUrl } from "@/lib/mcp-clients";
 import { baseUrl } from "@/lib/metadata";
 import { PLAN_LIMITS } from "@/lib/plans";
-import { playgroundHref } from "@/lib/playground-links";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
+import { DeveloperTabs } from "./developer-tabs";
+import { FeatureOrnament, type OrnamentName } from "./feature-ornament";
 import { LiveDemo, type LiveDemoName } from "./live-demos";
+
+// The three numbered feature sections of the home page, in the story's
+// order (DECISIONS 10): keep it working (the dynamic code), measure (scan
+// score, print size, analytics), build with it (bulk, hosted pages, the
+// API and MCP). Every feature is a ruled cell rail to rail with its real
+// demo playing a loop (demos/*), its ornament from generated/ascii under
+// the demo (feature-ornament.tsx), a mono label, a title, a line and a link.
 
 const MCP_URL = mcpServerUrl(baseUrl);
 const FREE = PLAN_LIMITS.free;
+
+/**
+ * The numbers the features' copy quotes, from code, never the catalog:
+ * Free's dynamic codes (lib/plans), its scan history in years
+ * (lib/scan-history), the bulk tool's rows and the hosted page types.
+ */
+const VALUES = {
+  count: FREE.dynamicCodes,
+  years: PRODUCT_FACTS.freeScanHistoryYears,
+  max: MAX_BULK_ROWS,
+  types: PRODUCT_FACTS.hostedPageTypes,
+};
+
+/** A feature's copy and demo: messages (home.features.<key>). */
+type FeatureKey =
+  | "scanScore"
+  | "printSize"
+  | "dynamic"
+  | "analytics"
+  | "bulk"
+  | "hostedPages"
+  | "developers";
+
+interface Feature {
+  key: FeatureKey;
+  demo: LiveDemoName;
+  ornament: OrnamentName;
+  href: string;
+}
+
+const KEEP: Feature = {
+  key: "dynamic",
+  demo: "dynamic",
+  ornament: "dynamic",
+  href: "/dynamic-qr-code",
+};
+
+const MEASURE: Feature[] = [
+  {
+    key: "scanScore",
+    demo: "scan-score",
+    ornament: "scan-score",
+    href: "/tools/scan-checker",
+  },
+  {
+    key: "printSize",
+    demo: "print-size",
+    ornament: "print-size",
+    href: "/tools/print-size",
+  },
+  {
+    key: "analytics",
+    demo: "analytics",
+    ornament: "analytics",
+    href: "/docs/help/dynamic-codes/scans",
+  },
+];
+
+const BULK: Feature = {
+  key: "bulk",
+  demo: "bulk",
+  ornament: "bulk",
+  href: "/tools/bulk",
+};
+const HOSTED: Feature = {
+  key: "hostedPages",
+  demo: "hosted-page",
+  ornament: "hosted-page",
+  href: "/templates",
+};
+const DEVELOPERS: Feature = {
+  key: "developers",
+  demo: "api",
+  ornament: "api",
+  href: "/docs/developers",
+};
 
 function MoreLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -36,176 +127,202 @@ function MoreLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-/** Names the feature above each title, in the same place on rows and cards. */
+/** Names the feature above its title, in the same place in rows and tiles. */
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <span className="font-mono text-xs text-muted-foreground">{children}</span>
   );
 }
 
-interface CardFeature {
-  demo: LiveDemoName;
-  /** Its copy: messages (home.features.<key>). */
-  key: "scanScore" | "printSize" | "dynamic" | "analytics";
-  href: string;
-}
-
-// Two print features, then two dynamic-code features: each pair shares a row.
-const cards: CardFeature[] = [
-  { demo: "scan-score", key: "scanScore", href: "/tools/scan-checker" },
-  { demo: "print-size", key: "printSize", href: "/tools/print-size" },
-  { demo: "dynamic", key: "dynamic", href: "/dynamic-qr-code" },
-  {
-    demo: "analytics",
-    key: "analytics",
-    href: "/docs/help/dynamic-codes/scans",
-  },
-];
-
-function Row({
-  eyebrow,
-  title,
-  description,
-  link,
-  visual,
-  reverse = false,
+/** The words of a feature: label, title, one line, link. */
+function Copy({
+  feature,
+  titleClass,
 }: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  link: ReactNode;
-  visual: ReactNode;
-  reverse?: boolean;
+  feature: Feature;
+  titleClass: string;
 }) {
+  const t = useTranslations("home.features");
   return (
-    <Reveal className="grid items-center gap-8 px-10 py-12 md:py-16 lg:grid-cols-5 lg:gap-12">
-      <div
+    <>
+      <Eyebrow>{t(`${feature.key}.eyebrow`)}</Eyebrow>
+      <h3 className={cn(ITEM_TITLE, titleClass)}>
+        {t(`${feature.key}.title`)}
+      </h3>
+      <p
         className={cn(
-          "flex max-w-xl flex-col gap-3 lg:col-span-2",
-          reverse && "lg:order-last",
+          TEXT_MEASURE,
+          "text-sm text-muted-foreground text-pretty leading-relaxed md:text-base",
         )}
       >
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h3 className="text-2xl font-medium tracking-tighter text-balance text-foreground md:text-3xl">
-          {title}
-        </h3>
-        <p className="text-muted-foreground text-pretty leading-relaxed">
-          {description}
-        </p>
-        <div className="pt-1">{link}</div>
+        {t(`${feature.key}.description`, VALUES)}
+      </p>
+      <div className="pt-1">
+        <MoreLink href={feature.href}>{t(`${feature.key}.link`)}</MoreLink>
       </div>
-      <div className="min-w-0 lg:col-span-3">{visual}</div>
-    </Reveal>
+    </>
   );
 }
 
-export function FeatureRowsSection() {
+/**
+ * A feature as a row of two cells: the words (two fifths from lg) and the
+ * demo (three fifths), the ornament under the words. `reverse` puts the
+ * demo first from lg; below lg the words always come first.
+ */
+function FeatureRow({
+  feature,
+  demo,
+  reverse = false,
+}: {
+  feature: Feature;
+  demo: ReactNode;
+  reverse?: boolean;
+}) {
+  return (
+    <>
+      <div
+        className={cn(
+          cellClass,
+          TEXT_CELL_PAD,
+          "flex flex-col gap-3 lg:col-span-2",
+          reverse && "lg:order-last",
+        )}
+      >
+        <Copy
+          feature={feature}
+          titleClass="text-2xl tracking-tighter text-balance md:text-3xl"
+        />
+        <FeatureOrnament name={feature.ornament} className="mt-auto pt-8" />
+      </div>
+      <div className={cn(cellClass, "flex flex-col lg:col-span-3")}>{demo}</div>
+    </>
+  );
+}
+
+/** A feature as one tile: the demo, the ornament, then the words. */
+function FeatureTile({ feature }: { feature: Feature }) {
+  return (
+    <li className={cn(cellClass, "flex flex-col")}>
+      <LiveDemo name={feature.demo} className="h-[19rem] border-b" />
+      <div className={cn(CELL_PAD, "flex flex-1 flex-col gap-1.5")}>
+        <FeatureOrnament name={feature.ornament} className="pb-6" />
+        <Copy feature={feature} titleClass="text-lg" />
+      </div>
+    </li>
+  );
+}
+
+/** The ruled grid of a section's cells, rail to rail, under the header's rule. */
+const ROWS = cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-5");
+
+/** Keep it working: the dynamic code, printed once, its link edited after. */
+export function KeepWorkingSection() {
   const t = useTranslations("home.features");
-  // Counts come from code (lib/plans, lib/product-facts), never the catalog.
-  const cardValues = {
-    count: FREE.dynamicCodes,
-    // Free's scan history in years (lib/scan-history.ts)
-    years: PRODUCT_FACTS.freeScanHistoryYears,
-  };
   return (
     <section
-      id="features"
-      aria-labelledby="features-heading"
-      className="flex w-full flex-col items-center"
+      id="keep-working"
+      aria-labelledby="keep-working-heading"
+      className="flex w-full flex-col"
     >
-      <SectionHeader eyebrow={t("eyebrow")} pattern="topo">
-        <h2
-          id="features-heading"
-          className="text-3xl md:text-4xl font-medium tracking-tighter text-center text-balance"
-        >
-          {t("title")}
+      <SectionHeader eyebrow={t("keep.eyebrow")} align="start">
+        <h2 id="keep-working-heading" className={SECTION_TITLE}>
+          {t("keep.title")}
         </h2>
-        <p className="text-muted-foreground text-center text-balance font-medium">
-          {t("description")}
-        </p>
+        <p className={SECTION_LEDE}>{t("keep.description")}</p>
       </SectionHeader>
-
-      <div className="w-full divide-y divide-border">
-        <Row
-          eyebrow={t("design.eyebrow")}
-          title={t("design.title")}
-          description={t("design.description", {
-            bodyPatterns: PRODUCT_FACTS.bodyPatterns,
-            eyeShapes: PRODUCT_FACTS.eyeShapes,
-            frames: PRODUCT_FACTS.frames,
-          })}
-          link={<MoreLink href={playgroundHref()}>{t("design.link")}</MoreLink>}
-          visual={
-            <Card className="gap-0 overflow-hidden py-0">
-              {/* The demo mounts as it nears the viewport, so the skeleton
-                  must already be its full height or everything below jumps
-                  (fast scrolls on phones). Below md the controls stack on the
-                  preview and the pattern buttons wrap, so the height depends
-                  on the width: these are the measured Patterns-tab heights
-                  (the tallest tab), rounded up. Re-measure if the demo's
-                  controls change. */}
-              <LiveDemo
-                name="studio"
-                className="min-h-[770px] min-[360px]:min-h-[724px] min-[390px]:min-h-[690px] min-[450px]:min-h-[654px] min-[570px]:min-h-[634px] md:h-[340px] md:min-h-0 lg:h-[400px] xl:h-[340px]"
-              />
-            </Card>
-          }
-        />
-
-        <ul className="grid gap-4 px-10 py-12 md:grid-cols-2 md:py-16">
-          {cards.map((card, index) => (
-            <li key={card.demo}>
-              <Reveal delay={(index % 2) * 70} className="h-full">
-                <Card className="h-full gap-0 py-0 transition-colors duration-200 hover:border-foreground/15">
-                  <div className="p-1.5 pb-0">
-                    <LiveDemo
-                      name={card.demo}
-                      className="h-[19rem] overflow-hidden rounded-[20px] bg-muted/60 dark:bg-muted/50"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col gap-1.5 px-5 pt-5 pb-5 md:px-6 md:pb-6">
-                    <Eyebrow>{t(`${card.key}.eyebrow`)}</Eyebrow>
-                    <h3 className="text-lg font-medium tracking-tight text-foreground">
-                      {t(`${card.key}.title`)}
-                    </h3>
-                    <p className="text-sm text-muted-foreground text-pretty leading-relaxed">
-                      {t(`${card.key}.description`, cardValues)}
-                    </p>
-                    <div className="mt-auto pt-3">
-                      <MoreLink href={card.href}>
-                        {t(`${card.key}.link`)}
-                      </MoreLink>
-                    </div>
-                  </div>
-                </Card>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-
-        <Row
-          reverse
-          eyebrow={t("bulk.eyebrow")}
-          title={t("bulk.title")}
-          description={t("bulk.description", { max: MAX_BULK_ROWS })}
-          link={<MoreLink href="/tools/bulk">{t("bulk.link")}</MoreLink>}
-          visual={
-            <BrowserFrame url="qrdx.dev/tools/bulk">
-              <LoopVideo {...loopVideos.bulk} />
-            </BrowserFrame>
-          }
-        />
-
-        <Row
-          eyebrow={t("developers.eyebrow")}
-          title={t("developers.title")}
-          description={t("developers.description")}
-          link={
-            <MoreLink href="/docs/developers">{t("developers.link")}</MoreLink>
-          }
-          visual={<McpTerminal mcpUrl={MCP_URL} />}
+      <div className={ROWS}>
+        <FeatureRow
+          feature={KEEP}
+          demo={<LiveDemo name="dynamic" className="h-[22rem] flex-1" />}
         />
       </div>
     </section>
+  );
+}
+
+/** Measure: the scan score, the print size, the scans that come in. */
+export function MeasureSection() {
+  const t = useTranslations("home.features");
+  return (
+    <section
+      id="measure"
+      aria-labelledby="measure-heading"
+      className="flex w-full flex-col"
+    >
+      <SectionHeader eyebrow={t("measure.eyebrow")} align="start">
+        <h2 id="measure-heading" className={SECTION_TITLE}>
+          {t("measure.title")}
+        </h2>
+        <p className={SECTION_LEDE}>{t("measure.description")}</p>
+      </SectionHeader>
+      <ul
+        className={cn(
+          RAIL_INSET,
+          "grid gap-px bg-border md:grid-cols-2 md:[&>*:last-child]:col-span-2 lg:grid-cols-3 lg:[&>*:last-child]:col-span-1",
+        )}
+      >
+        {MEASURE.map((feature) => (
+          <FeatureTile key={feature.key} feature={feature} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Build with it: bulk, hosted pages, the image API and the MCP server. */
+export function BuildSection() {
+  const t = useTranslations("home.features");
+  return (
+    <section
+      id="build"
+      aria-labelledby="build-heading"
+      className="flex w-full flex-col"
+    >
+      <SectionHeader eyebrow={t("build.eyebrow")} align="start">
+        <h2 id="build-heading" className={SECTION_TITLE}>
+          {t("build.title")}
+        </h2>
+        <p className={SECTION_LEDE}>{t("build.description")}</p>
+      </SectionHeader>
+      <div className={ROWS}>
+        <FeatureRow
+          feature={BULK}
+          demo={<LiveDemo name="bulk" className="h-[22rem] flex-1" />}
+        />
+        <FeatureRow
+          reverse
+          feature={HOSTED}
+          demo={<LiveDemo name="hosted-page" className="h-[22rem] flex-1" />}
+        />
+        <FeatureRow
+          feature={DEVELOPERS}
+          demo={
+            <DeveloperTabs
+              labels={{
+                api: t("developers.tabs.api"),
+                mcp: t("developers.tabs.mcp"),
+              }}
+              captions={{
+                api: t("developers.apiCaption"),
+                mcp: t("developers.mcpCaption"),
+              }}
+              api={<LiveDemo name="api" className="h-[19rem] flex-1" />}
+              mcp={<McpTerminal mcpUrl={MCP_URL} />}
+            />
+          }
+        />
+      </div>
+    </section>
+  );
+}
+
+/** All three, in order, for a page that wants them together. */
+export function FeatureRowsSection() {
+  return (
+    <>
+      <KeepWorkingSection />
+      <MeasureSection />
+      <BuildSection />
+    </>
   );
 }

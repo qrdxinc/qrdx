@@ -469,12 +469,6 @@
       "eyebrow": "功能",
       "title": "二维码所需的一切",
       "description": "设计、检查能否扫描、按合适的尺寸打印，并随时保持更新。每项功能都可以在这里直接试用。",
-      "design": {
-        "eyebrow": "设计",
-        "title": "设计每一处细节",
-        "description": "{bodyPatterns, number} 种主体图案、{eyeShapes, number} 种定位点样式和 {frames, number} 种边框，支持纯色或渐变色。Playground 和 qrdx React 库使用同一个渲染器绘制。",
-        "link": "打开 Playground"
-      },
       "scanScore": {
         "eyebrow": "扫描评分",
         "title": "打印前就知道能否扫描",

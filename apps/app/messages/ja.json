@@ -469,12 +469,6 @@
       "eyebrow": "機能",
       "title": "QRコードに必要なすべてを、ひとつに",
       "description": "デザインし、スキャンできるか確認し、適切なサイズで印刷し、最新の状態に保てます。それぞれをこのページですぐに試せます。",
-      "design": {
-        "eyebrow": "デザイン",
-        "title": "細部までデザイン",
-        "description": "ボディパターン{bodyPatterns, number}種類、アイシェイプ{eyeShapes, number}種類、フレーム{frames, number}種類を、単色でもグラデーションでも使えます。Playgroundとqrdx Reactライブラリは、この同じレンダラーで描画します。",
-        "link": "Playgroundを開く"
-      },
       "scanScore": {
         "eyebrow": "スキャンスコア",
         "title": "印刷前にスキャンできるか確認",

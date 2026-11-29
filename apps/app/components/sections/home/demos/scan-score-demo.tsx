@@ -9,8 +9,10 @@ import { EASE } from "@/components/mockups/motion";
 import { SegmentedControl } from "@/components/mockups/segmented-control";
 import { getScanScoreOffPage } from "@/lib/scan-score/off-page";
 import { HOME_CODES } from "./codes";
+import { signalFeature } from "./demo-signals";
 import { ControlBar, QrTile, Readout } from "./demo-ui";
 import { scanRows } from "./scan-rows";
+import { useDemoLoop } from "./use-demo-loop";
 
 const INKS = {
   black: { label: "Black", color: "#0b0b0d" },
@@ -19,15 +21,22 @@ const INKS = {
   pale: { label: "Pale", color: "#d4d4d8" },
 } as const;
 type InkKey = keyof typeof INKS;
-const INK_OPTIONS = (Object.keys(INKS) as InkKey[]).map((value) => ({
+const INK_KEYS = Object.keys(INKS) as InkKey[];
+const INK_OPTIONS = INK_KEYS.map((value) => ({
   value,
   label: INKS[value].label,
 }));
+/** Each ink shows this long on the loop (spec 7.10). */
+const STEP_MS = 1400;
 
 const R = 26;
 const CIRC = 2 * Math.PI * R;
 
-/** Lighten the ink and watch the real scan score (decoded in your browser) react. */
+/**
+ * Lighten the ink and watch the real scan score (decoded in your browser)
+ * react. On its own the demo steps through the inks, black to pale and
+ * back, each decoded for real; picking an ink yourself takes over.
+ */
 export function ScanScoreDemo() {
   const gradeLabels = useGradeLabels();
   const ref = useRef<HTMLDivElement>(null);
@@ -49,6 +58,21 @@ export function ScanScoreDemo() {
       dotColor: fg,
     }),
     [fg],
+  );
+
+  useDemoLoop(
+    ref,
+    () => {
+      setInk((current) => {
+        const next =
+          INK_KEYS[(INK_KEYS.indexOf(current) + 1) % INK_KEYS.length] ??
+          "black";
+        return next;
+      });
+      signalFeature("scan-score");
+      return STEP_MS;
+    },
+    { delay: STEP_MS },
   );
 
   useEffect(() => {

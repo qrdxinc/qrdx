@@ -469,12 +469,6 @@
       "eyebrow": "Recursos",
       "title": "Tudo em torno do QR code",
       "description": "Crie o design, confira se ele é lido, imprima no tamanho certo e mantenha tudo atualizado. Experimente cada recurso aqui mesmo.",
-      "design": {
-        "eyebrow": "Design",
-        "title": "Personalize cada detalhe",
-        "description": "{bodyPatterns, number} padrões de corpo, {eyeShapes, number} formatos de olho e {frames, number} molduras, em cores sólidas ou gradientes. O Playground e a biblioteca React do qrdx desenham com este mesmo renderizador.",
-        "link": "Abrir o Playground"
-      },
       "scanScore": {
         "eyebrow": "Nota de leitura",
         "title": "Saiba se ele é lido antes de imprimir",

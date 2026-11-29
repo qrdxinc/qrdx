@@ -469,12 +469,6 @@
       "eyebrow": "Fitur",
       "title": "Semua seputar kode QR",
       "description": "Desain, pastikan bisa dipindai, cetak dengan ukuran yang tepat, dan jaga agar tetap mutakhir. Coba semuanya langsung di sini.",
-      "design": {
-        "eyebrow": "Desain",
-        "title": "Atur setiap detail desain",
-        "description": "{bodyPatterns, number} pola badan, {eyeShapes, number} bentuk mata, dan {frames, number} bingkai, dalam warna solid atau gradasi. Playground dan pustaka React qrdx menggambar dengan renderer yang sama.",
-        "link": "Buka Playground"
-      },
       "scanScore": {
         "eyebrow": "Skor pemindaian",
         "title": "Pastikan terpindai sebelum dicetak",
