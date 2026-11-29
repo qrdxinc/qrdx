@@ -5108,6 +5108,17 @@
         "centerShapes": "中心形状",
         "errorCorrection": "纠错等级"
       },
+      "finishControl": {
+        "finish": "质感",
+        "flat": "平面",
+        "gloss": "光泽",
+        "clay": "黏土",
+        "keycap": "键帽",
+        "studs": "凸点",
+        "blocks": "方块",
+        "notVisibleHere": "此处不可见",
+        "shadesOfTheDotColor": "以圆点颜色的不同深浅，让每个圆点呈现光亮、柔和、凸起或堆叠的外观。所有质感在平面圆点能扫描的地方同样可以扫描。"
+      },
       "sidePanel": {
         "closeTitle": "关闭{title}"
       },
@@ -5155,7 +5166,13 @@
         "across": "横向",
         "down": "纵向",
         "opacity": "不透明度",
-        "color": "颜色"
+        "color": "颜色",
+        "atFullOpacity": "在完全不透明时，它就像第二种油墨，如同套印略有错位的双色印刷。深色油墨会画得更透明一些，以确保二维码仍可扫描。",
+        "softShadow": "柔和阴影",
+        "offsetPrint": "错位印刷",
+        "drawnAt": "为确保二维码仍可扫描，已按 {opacity} 绘制，而非 {picked}。若要使用 {picked}，请选择更浅的油墨：",
+        "useLighterInk": "使用 {color}，最接近所选的油墨",
+        "blocksFinish": "方块质感下不绘制阴影：方块的侧面已延伸到圆点之间的空隙中，再叠加一份偏移的副本，严格的解码器会读取不到。请选择其他质感来显示阴影。"
       }
     },
     "customTextarea": {
@@ -5380,6 +5397,33 @@
         "removeStopDelete": "移除色标（Delete）",
         "aGradientKeepsMinStops": "渐变至少保留 {MIN_STOPS, number} 个色标"
       },
+      "paletteEditor": {
+        "colors": "调色板颜色",
+        "colorValueColor": "颜色 {value, number}，{color}",
+        "addAColor": "添加颜色",
+        "upToMaxColors": "一个调色板最多可容纳 {max, number} 种颜色",
+        "removeTheSelectedColor": "移除所选颜色",
+        "removeColorDelete": "移除颜色（Delete）",
+        "aPaletteKeepsMinColors": "一个调色板至少保留 {min, number} 种颜色",
+        "howTheColorsAreHandedOut": "颜色的分配方式",
+        "modes": {
+          "groups": "分组",
+          "modules": "圆点",
+          "rows": "行",
+          "tones": "色调"
+        },
+        "modeHints": {
+          "groups": "每一段相连的圆点使用同一种颜色",
+          "modules": "每个圆点使用各自的颜色",
+          "rows": "从上到下按色带分布颜色",
+          "tones": "二维码上柔和的色块"
+        },
+        "shuffle": "随机打乱",
+        "shuffleHint": "调换颜色的位置",
+        "shadesOfThisColor": "此颜色的深浅变化",
+        "shadesHint": "用所选颜色的不同深浅替换现有颜色",
+        "presets": "预设调色板"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "用这些形状绘出一幅图片。支持 PNG、JPEG 或 WebP，最大 10 MB。",
         "chooseAPicture": "选择图片",
@@ -5434,6 +5478,7 @@
           "linear": "线性",
           "radial": "径向",
           "angular": "角度",
+          "palette": "调色板",
           "image": "图片"
         },
         "sources": {
@@ -5443,7 +5488,8 @@
           "theme": "主题",
           "suggested": "默认颜色"
         },
-        "imageOpacity": "图片 · {percent, number}%"
+        "imageOpacity": "图片 · {percent, number}%",
+        "paletteSummary": "调色板 · {count, number} 种颜色"
       }
     },
     "photoScanDialog": {

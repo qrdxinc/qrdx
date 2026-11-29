@@ -5108,6 +5108,17 @@
         "centerShapes": "Mittelformen",
         "errorCorrection": "Fehlerkorrektur"
       },
+      "finishControl": {
+        "finish": "Finish",
+        "flat": "Flach",
+        "gloss": "Glanz",
+        "clay": "Ton",
+        "keycap": "Tastenkappe",
+        "studs": "Noppen",
+        "blocks": "Blöcke",
+        "notVisibleHere": "Hier nicht sichtbar",
+        "shadesOfTheDotColor": "Farbtöne der Punktfarbe geben jedem Punkt einen glänzenden, weichen, erhabenen oder gestapelten Look. Jedes Finish lässt sich überall scannen, wo auch flache Punkte funktionieren."
+      },
       "sidePanel": {
         "closeTitle": "{title} schließen"
       },
@@ -5155,7 +5166,13 @@
         "across": "Horizontal",
         "down": "Vertikal",
         "opacity": "Deckkraft",
-        "color": "Farbe"
+        "color": "Farbe",
+        "atFullOpacity": "Bei voller Deckkraft ist es eine zweite Farbe, wie bei einem Zweifarbdruck, der leicht versetzt gedruckt wurde. Eine dunkle Farbe wird durchsichtiger gezeichnet, damit sich der Code weiterhin scannen lässt.",
+        "softShadow": "Weicher Schatten",
+        "offsetPrint": "Versetzter Druck",
+        "drawnAt": "Gezeichnet mit {opacity} statt {picked}, damit sich der Code weiterhin scannen lässt. Wähle für {picked} eine hellere Farbe:",
+        "useLighterInk": "{color} verwenden, die nächste Farbe, die wie gewählt gezeichnet wird",
+        "blocksFinish": "Beim Finish „Blöcke“ wird kein Schatten gezeichnet: Die Seitenflächen der Blöcke reichen bereits in die Lücken zwischen den Punkten, und eine versetzte Kopie darauf wird von strengen Decodern nicht erkannt. Wähle ein anderes Finish, um ihn anzuzeigen."
       }
     },
     "customTextarea": {
@@ -5380,6 +5397,33 @@
         "removeStopDelete": "Stopp entfernen (Entf)",
         "aGradientKeepsMinStops": "Ein Verlauf behält {MIN_STOPS, number} Stopps"
       },
+      "paletteEditor": {
+        "colors": "Palettenfarben",
+        "colorValueColor": "Farbe {value, number}, {color}",
+        "addAColor": "Farbe hinzufügen",
+        "upToMaxColors": "Eine Palette enthält bis zu {max, number} Farben",
+        "removeTheSelectedColor": "Ausgewählte Farbe entfernen",
+        "removeColorDelete": "Farbe entfernen (Entf)",
+        "aPaletteKeepsMinColors": "Eine Palette behält {min, number} Farben",
+        "howTheColorsAreHandedOut": "So werden die Farben verteilt",
+        "modes": {
+          "groups": "Gruppen",
+          "modules": "Punkte",
+          "rows": "Reihen",
+          "tones": "Töne"
+        },
+        "modeHints": {
+          "groups": "Jede Gruppe verbundener Punkte erhält eine Farbe",
+          "modules": "Jeder Punkt erhält seine eigene Farbe",
+          "rows": "Farbstreifen von oben nach unten",
+          "tones": "Weiche Farbflächen über den gesamten Code"
+        },
+        "shuffle": "Mischen",
+        "shuffleHint": "Farben neu anordnen",
+        "shadesOfThisColor": "Farbtöne dieser Farbe",
+        "shadesHint": "Ersetzt die Farben durch Farbtöne der ausgewählten Farbe",
+        "presets": "Vorgegebene Paletten"
+      },
       "imageFill": {
         "paintAPictureThroughThese": "Male ein Bild durch diese Formen. PNG, JPEG oder WebP, bis zu 10 MB.",
         "chooseAPicture": "Bild auswählen",
@@ -5434,6 +5478,7 @@
           "linear": "Linear",
           "radial": "Radial",
           "angular": "Kegelförmig",
+          "palette": "Palette",
           "image": "Bild"
         },
         "sources": {
@@ -5443,7 +5488,8 @@
           "theme": "Theme",
           "suggested": "Standard"
         },
-        "imageOpacity": "Bild · {percent, number} %"
+        "imageOpacity": "Bild · {percent, number} %",
+        "paletteSummary": "Palette · {count, number} Farben"
       }
     },
     "photoScanDialog": {

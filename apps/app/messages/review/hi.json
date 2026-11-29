@@ -15731,6 +15731,42 @@
     "source": "c7bdad567af2",
     "status": "machine"
   },
+  "editor.controlSections.finishControl.finish": {
+    "source": "a6c7a84baa67",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.flat": {
+    "source": "9285cedcf26a",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.gloss": {
+    "source": "839990c6da4a",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.clay": {
+    "source": "05947b7bdbad",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.keycap": {
+    "source": "58e91b8e6fcf",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.studs": {
+    "source": "ba39f905e420",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.blocks": {
+    "source": "1cd5a6687bb7",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.notVisibleHere": {
+    "source": "19ddaa84c422",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.shadesOfTheDotColor": {
+    "source": "e33c9c52ae47",
+    "status": "machine"
+  },
   "editor.controlSections.sidePanel.closeTitle": {
     "source": "6301612e18a5",
     "status": "machine"
@@ -15885,6 +15921,30 @@
   },
   "editor.controlSections.shadowSection.color": {
     "source": "6b73191a0a4b",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.atFullOpacity": {
+    "source": "1d83e3283d40",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.softShadow": {
+    "source": "13df7d67593f",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.offsetPrint": {
+    "source": "fa0db4490540",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.drawnAt": {
+    "source": "1f260e68748b",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.useLighterInk": {
+    "source": "5622a2dbeba9",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.blocksFinish": {
+    "source": "897bfdaf5bd4",
     "status": "machine"
   },
   "editor.customTextarea.thePastedContentWouldExceed": {
@@ -16547,6 +16607,90 @@
     "source": "0fd350ccb7ce",
     "status": "machine"
   },
+  "editor.paintPicker.paletteEditor.colors": {
+    "source": "d752a8369f8b",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.colorValueColor": {
+    "source": "6e6ad44a6d73",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.addAColor": {
+    "source": "0c4618b339c1",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.upToMaxColors": {
+    "source": "e6b1c75513f5",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.removeTheSelectedColor": {
+    "source": "bd7227903e9b",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.removeColorDelete": {
+    "source": "ebfb4a2954b9",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.aPaletteKeepsMinColors": {
+    "source": "6e7cb189152f",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.howTheColorsAreHandedOut": {
+    "source": "1476905ad7fd",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.modes.groups": {
+    "source": "39bbb719fa2b",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.modes.modules": {
+    "source": "6de335fa213a",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.modes.rows": {
+    "source": "101f2ff3de22",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.modes.tones": {
+    "source": "f6b22bcbbe3f",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.modeHints.groups": {
+    "source": "30285126295d",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.modeHints.modules": {
+    "source": "5c91b8bc6feb",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.modeHints.rows": {
+    "source": "2f33e0172582",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.modeHints.tones": {
+    "source": "97fc4ee3eff7",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.shuffle": {
+    "source": "317cb3a7efad",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.shuffleHint": {
+    "source": "80bdd6900fd4",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.shadesOfThisColor": {
+    "source": "560ee579cdb8",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.shadesHint": {
+    "source": "1b63bc2e71bf",
+    "status": "machine"
+  },
+  "editor.paintPicker.paletteEditor.presets": {
+    "source": "706af41c20d0",
+    "status": "machine"
+  },
   "editor.paintPicker.imageFill.paintAPictureThroughThese": {
     "source": "a6d04567564a",
     "status": "machine"
@@ -16731,6 +16875,10 @@
     "source": "e790528b3879",
     "status": "machine"
   },
+  "editor.paintPicker.paintPanel.kinds.palette": {
+    "source": "85794effd6e8",
+    "status": "machine"
+  },
   "editor.paintPicker.paintPanel.kinds.image": {
     "source": "1aa4cb0bcca7",
     "status": "machine"
@@ -16757,6 +16905,10 @@
   },
   "editor.paintPicker.paintPanel.imageOpacity": {
     "source": "2be92ac552f4",
+    "status": "machine"
+  },
+  "editor.paintPicker.paintPanel.paletteSummary": {
+    "source": "605c225b9959",
     "status": "machine"
   },
   "editor.photoScanDialog.checkAPhotoOfThe": {
