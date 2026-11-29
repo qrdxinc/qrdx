@@ -16,14 +16,16 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { MockupImage } from "@/components/mockups/mockup-image";
 import { productShots, type Visual } from "@/components/mockups/visuals";
+import { SectionStrip } from "@/components/sections/section-strip";
 import {
   type CardIcon,
-  cardClass,
+  cellClass,
+  cellLinkClass,
   IconTile,
-  interactiveCardClass,
 } from "@/components/sections/tools/cards";
 import { SpotlightLink } from "@/components/sections/tools/spotlight-link";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { ITEM_TITLE } from "@/components/sections/type-scale";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
@@ -111,14 +113,15 @@ const otherTools = tools.filter((tool) => !tool.image);
 
 type ToolText = (tool: Tool) => { title: string; description: string };
 
+/** One cell of the ruled grid; the whole cell is the link. */
 function ToolCard({ tool, text }: { tool: Tool; text: ToolText }) {
   const { title, description } = text(tool);
   return (
     <SpotlightLink
       href={tool.href}
       className={cn(
-        cardClass,
-        interactiveCardClass,
+        cellClass,
+        cellLinkClass,
         "flex h-full min-w-0 flex-col overflow-hidden",
       )}
     >
@@ -132,10 +135,12 @@ function ToolCard({ tool, text }: { tool: Tool; text: ToolText }) {
           />
         </div>
       )}
-      <div className="flex flex-1 items-start gap-3.5 p-4 sm:p-5">
+      <div className="flex flex-1 items-start gap-3.5 px-4 py-5">
         <IconTile icon={tool.icon} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="flex items-start gap-2 font-medium leading-snug text-foreground">
+          <span
+            className={cn("flex items-start gap-2 leading-snug", ITEM_TITLE)}
+          >
             <span className="min-w-0 text-pretty">{title}</span>
             <ArrowRight
               aria-hidden
@@ -157,6 +162,7 @@ export default async function ToolsPage() {
     getTranslations({ locale, namespace: "tools.hub" }),
     getTranslations({ locale, namespace: "common" }),
   ]);
+  const sections = await getTranslations({ locale, namespace: "sections" });
   const text: ToolText = ({ key }) => {
     switch (key) {
       case "bulk":
@@ -192,19 +198,23 @@ export default async function ToolsPage() {
         intro={[t("intro")]}
       />
 
-      <section
-        aria-label={t("listLabel")}
-        className="w-full px-10 py-10 flex flex-col gap-3"
-      >
-        <div className="grid gap-3 sm:grid-cols-2">
-          {featuredTools.map((tool) => (
-            <ToolCard key={tool.href} tool={tool} text={text} />
-          ))}
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {otherTools.map((tool) => (
-            <ToolCard key={tool.href} tool={tool} text={text} />
-          ))}
+      {/* The tools with a screenshot as one ruled pair, then the rest as a
+          ruled row, rail to rail: hairlines between the cells, no cards. */}
+      <section aria-label={t("listLabel")} className="flex w-full flex-col">
+        <SectionStrip label={sections("tools")} />
+        <div className="mx-6 flex flex-col gap-px bg-border">
+          <div className="grid gap-px sm:grid-cols-2">
+            {featuredTools.map((tool) => (
+              <ToolCard key={tool.href} tool={tool} text={text} />
+            ))}
+          </div>
+          {/* Five cells on four columns: the last one takes the rest of its
+              row rather than leaving the grid's background beside it. */}
+          <div className="grid gap-px sm:grid-cols-2 xl:grid-cols-4 sm:[&>*:last-child]:col-span-2 xl:[&>*:last-child]:col-span-4">
+            {otherTools.map((tool) => (
+              <ToolCard key={tool.href} tool={tool} text={text} />
+            ))}
+          </div>
         </div>
       </section>
     </main>

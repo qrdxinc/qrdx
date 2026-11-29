@@ -1,6 +1,6 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
+import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import {
   ArrowRight,
@@ -19,16 +19,23 @@ import {
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
 import {
   CardGrid,
   type CardIcon,
+  cellClass,
   IconTile,
   LinkCard,
-  SectionHeading,
   textLinkClass,
 } from "@/components/sections/tools/cards";
 import { FaqList } from "@/components/sections/tools/faq-list";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -111,9 +118,10 @@ const FREE_ITEMS = [
 
 export default async function DynamicQrCodePage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "dynamicQrCode" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const pageUrl = new URL(localizeHref(PATH, locale), baseUrl).toString();
   const domains = isFeatureAvailable("customDomains");
@@ -278,24 +286,23 @@ export default async function DynamicQrCodePage() {
         </div>
       </ToolHero>
 
-      <section
-        aria-labelledby="how"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="how"
-          eyebrow={t("howEyebrow")}
-          title={t("howTitle")}
-        />
-        <ol className="grid gap-6 md:grid-cols-3">
+      <section aria-labelledby="how" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("howEyebrow")} pattern="topo" align="start">
+          <h2 id="how" className={SECTION_TITLE}>
+            {t("howTitle")}
+          </h2>
+        </SectionHeader>
+        {/* The three steps as one ruled row, rail to rail. */}
+        <ol className="mx-6 grid gap-px bg-border md:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step} className="flex flex-col gap-2">
-              <span className="grid size-8 place-items-center rounded-full border bg-muted/40 text-sm font-medium tabular-nums text-secondary-foreground">
-                {index + 1}
+            <li
+              key={step}
+              className="flex flex-col gap-2 bg-background px-4 py-6"
+            >
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-medium text-foreground">
-                {t(`steps.${step}.title`)}
-              </h3>
+              <h3 className={ITEM_TITLE}>{t(`steps.${step}.title`)}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
                 {t(`steps.${step}.body`, {
                   example: `${shortHost}/q/aB3dE5f`,
@@ -306,24 +313,28 @@ export default async function DynamicQrCodePage() {
         </ol>
       </section>
 
-      <section
-        aria-labelledby="features"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="features"
+      <section aria-labelledby="features" className="flex w-full flex-col">
+        <SectionHeader
           eyebrow={t("featuresEyebrow")}
-          title={t("featuresTitle")}
-          description={t("featuresDescription")}
-        />
-        <CardGrid count={FEATURES.length}>
+          pattern="qr"
+          align="start"
+        >
+          <h2 id="features" className={SECTION_TITLE}>
+            {t("featuresTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("featuresDescription")}</p>
+        </SectionHeader>
+        <CardGrid count={FEATURES.length} className="mx-6">
           {FEATURES.map(({ key, icon, needs }) => {
             const { title, body } = featureCopy(key);
             return (
-              <Card key={key} className="h-full gap-3 p-5">
+              <div
+                key={key}
+                className={cn(cellClass, "flex h-full flex-col gap-3 p-5")}
+              >
                 <IconTile icon={icon} />
                 <div className="flex min-w-0 flex-col gap-1.5">
-                  <h3 className="font-medium text-foreground">{title}</h3>
+                  <h3 className={ITEM_TITLE}>{title}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
                     {body}
                   </p>
@@ -333,33 +344,31 @@ export default async function DynamicQrCodePage() {
                     ? t("planSome", { plans: planList(needs) })
                     : t("planAll")}
                 </p>
-              </Card>
+              </div>
             );
           })}
         </CardGrid>
       </section>
 
-      <section
-        aria-labelledby="free"
-        className="grid w-full gap-8 px-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-12"
-      >
-        <div className="flex flex-col gap-4">
-          <SectionHeading
-            id="free"
-            eyebrow={t("freeEyebrow")}
-            title={t("freeTitle")}
-            description={t("freeDescription")}
-          />
-          <Link href="/pricing" className={`${textLinkClass} w-fit text-sm`}>
-            {t("freeLink")}
-          </Link>
-        </div>
-        <Card className="gap-0 p-0">
-          <ul className="divide-y">
+      <section aria-labelledby="free" className="flex w-full flex-col">
+        <SectionStrip label={t("freeEyebrow")} />
+        <div className="grid w-full gap-8 px-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-12">
+          <div className="flex flex-col gap-4">
+            <div className="flex max-w-2xl flex-col gap-2">
+              <h2 id="free" className={SECTION_TITLE}>
+                {t("freeTitle")}
+              </h2>
+              <p className={SECTION_LEDE}>{t("freeDescription")}</p>
+            </div>
+            <Link href="/pricing" className={`${textLinkClass} w-fit text-sm`}>
+              {t("freeLink")}
+            </Link>
+          </div>
+          <ul className="self-start border-t">
             {FREE_ITEMS.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 px-5 py-3.5 text-sm text-foreground"
+                className="flex items-start gap-3 border-b py-3.5 text-sm text-foreground"
               >
                 <TickCircle
                   aria-hidden
@@ -369,76 +378,72 @@ export default async function DynamicQrCodePage() {
               </li>
             ))}
           </ul>
-        </Card>
+        </div>
       </section>
 
-      <section
-        aria-labelledby="guarantee"
-        className="grid w-full gap-4 px-10 py-12 md:py-16 lg:grid-cols-2"
-      >
-        <Card className="h-full gap-4 p-6">
-          <IconTile icon={ShieldTick} />
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {t("guaranteeEyebrow")}
-            </p>
-            <h2
-              id="guarantee"
-              className="text-xl font-semibold tracking-tight text-balance"
-            >
-              {t("guaranteeTitle")}
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-              {t("guaranteeBody", {
-                freezeFromDate: PRODUCT_FACTS.freezeFromDate,
-              })}
-            </p>
-            <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-              {t("openSourceBody")}
-            </p>
+      <section aria-labelledby="guarantee" className="flex w-full flex-col">
+        <SectionStrip label={t("guaranteeEyebrow")} />
+        {/* The guarantee and the static case side by side as one ruled
+            pair, rail to rail. */}
+        <div className="mx-6 grid gap-px bg-border lg:grid-cols-2">
+          <div className="flex h-full flex-col gap-4 bg-background px-4 py-8 md:px-8">
+            <IconTile icon={ShieldTick} />
+            <div className="flex flex-col gap-2">
+              <h2 id="guarantee" className={cn("text-xl", ITEM_TITLE)}>
+                {t("guaranteeTitle")}
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+                {t("guaranteeBody", {
+                  freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+                })}
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+                {t("openSourceBody")}
+              </p>
+            </div>
+            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <Link href="/guarantee" className={textLinkClass}>
+                {t("guaranteeLink")}
+              </Link>
+              <Link
+                href="/open-source-qr-code-generator"
+                className={textLinkClass}
+              >
+                {t("openSourceLink")}
+              </Link>
+            </div>
           </div>
-          <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <Link href="/guarantee" className={textLinkClass}>
-              {t("guaranteeLink")}
-            </Link>
-            <Link
-              href="/open-source-qr-code-generator"
-              className={textLinkClass}
-            >
-              {t("openSourceLink")}
-            </Link>
+          <div className="flex h-full flex-col gap-4 bg-background px-4 py-8 md:px-8">
+            <IconTile icon={Edit2} />
+            <div className="flex flex-col gap-2">
+              <h2 className={cn("text-xl", ITEM_TITLE)}>{t("staticTitle")}</h2>
+              <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+                {t("staticBody")}
+              </p>
+            </div>
+            <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <Link href="/qr-code-generator" className={textLinkClass}>
+                {t("staticLink")}
+              </Link>
+              <Link
+                href="/blog/dynamic-vs-static-qr-codes"
+                className={textLinkClass}
+              >
+                {t("blogLink")}
+              </Link>
+            </div>
           </div>
-        </Card>
-        <Card className="h-full gap-4 p-6">
-          <IconTile icon={Edit2} />
-          <div className="flex flex-col gap-2">
-            <h2 className="text-xl font-semibold tracking-tight text-balance">
-              {t("staticTitle")}
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-              {t("staticBody")}
-            </p>
-          </div>
-          <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <Link href="/qr-code-generator" className={textLinkClass}>
-              {t("staticLink")}
-            </Link>
-            <Link
-              href="/blog/dynamic-vs-static-qr-codes"
-              className={textLinkClass}
-            >
-              {t("blogLink")}
-            </Link>
-          </div>
-        </Card>
+        </div>
       </section>
 
-      <section
-        aria-labelledby="more"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading id="more" title={t("moreTitle")} />
-        <CardGrid count={more.length}>
+      <section aria-labelledby="more" className="flex w-full flex-col">
+        <SectionStrip label={sections("more")} />
+        <div className="px-10 pt-12 pb-8 md:pt-14">
+          <h2 id="more" className={SECTION_TITLE}>
+            {t("moreTitle")}
+          </h2>
+        </div>
+        <CardGrid count={more.length} className="mx-6">
           {more.map(({ href, key, icon }) => (
             <LinkCard
               key={key}

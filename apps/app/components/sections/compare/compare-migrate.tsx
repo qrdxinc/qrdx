@@ -1,8 +1,11 @@
 import { SUPPORT_EMAIL } from "@repo/config";
 import { Info } from "@repo/design-system/components/icons";
+import { cn } from "@repo/design-system/lib/utils";
 import { ArrowSwapHorizontal, Global, Printer } from "iconsax-reactjs";
 import type { ReactNode } from "react";
 import { LocaleLink } from "@/components/i18n/locale-link";
+import { SectionHeader } from "@/components/sections/section-header";
+import { ITEM_TITLE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { compareMigration } from "@/lib/migrate/compare";
 import { CompareMigrateButton } from "./compare-migrate-button";
@@ -138,41 +141,46 @@ export function CompareMigrate({ slug, competitor }: CompareMigrateProps) {
   ];
 
   return (
-    <section className="w-full px-10 py-14 md:py-16" id="switch">
-      <div className="mx-auto w-full max-w-3xl space-y-8">
-        <div className="space-y-2 text-center">
-          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            How to switch
-          </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
-            {migration.kind === "library"
-              ? `Switch from ${competitor} to qrdx`
-              : `Move from ${competitor} to QRdx`}
-          </h2>
-        </div>
+    <section
+      aria-labelledby="switch-heading"
+      className="flex w-full flex-col"
+      id="switch"
+    >
+      <SectionHeader eyebrow="How to switch" pattern="halo">
+        <h2 className={cn(SECTION_TITLE, "text-center")} id="switch-heading">
+          {migration.kind === "library"
+            ? `Switch from ${competitor} to qrdx`
+            : `Move from ${competitor} to QRdx`}
+        </h2>
+      </SectionHeader>
 
-        <ol className="grid gap-3 sm:grid-cols-3">
-          {migration.steps.map((step, index) => (
-            <li className="rounded-xl border bg-card p-5" key={step}>
-              <span className="grid size-7 place-items-center rounded-full border text-xs font-medium tabular-nums">
-                {index + 1}
-              </span>
-              <p className="mt-3 text-sm text-pretty">{step}</p>
-            </li>
-          ))}
-        </ol>
+      {/* The three steps as one ruled row, rail to rail. */}
+      <ol className="mx-6 grid gap-px bg-border sm:grid-cols-3">
+        {migration.steps.map((step, index) => (
+          <li
+            className="flex flex-col gap-2 bg-background px-4 py-6"
+            key={step}
+          >
+            <span className="font-mono text-xs text-muted-foreground tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p className="text-sm text-pretty">{step}</p>
+          </li>
+        ))}
+      </ol>
 
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 border-t px-10 py-12 md:py-16">
         {imported ? (
-          <div className="space-y-3">
-            <div className="space-y-1 text-center">
-              <h3 className="font-medium">Codes you&apos;ve already printed</h3>
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <h3 className={ITEM_TITLE}>Codes you&apos;ve already printed</h3>
               <p className="text-sm text-muted-foreground text-pretty">
                 Whether they need a reprint depends on where they point.
               </p>
             </div>
-            <ul className="divide-y rounded-xl border bg-muted/40 text-sm dark:bg-card">
+            <ul className="border-t text-sm">
               {cases.map((item) => (
-                <li className="flex gap-3 p-5" key={item.title}>
+                <li className="flex gap-3 border-b py-5" key={item.title}>
                   <item.icon
                     aria-hidden
                     className="mt-0.5 size-4 shrink-0 text-foreground/70"
@@ -194,7 +202,7 @@ export function CompareMigrate({ slug, competitor }: CompareMigrateProps) {
             </ul>
           </div>
         ) : (
-          <div className="flex gap-3 rounded-xl border bg-muted/40 p-5 text-sm dark:bg-card">
+          <div className="flex gap-3 border-y py-5 text-sm">
             <Info
               aria-hidden
               className="mt-0.5 size-4 shrink-0 text-foreground/70"

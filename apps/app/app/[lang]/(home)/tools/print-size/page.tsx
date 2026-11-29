@@ -1,3 +1,4 @@
+import { cn } from "@repo/design-system/lib/utils";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ClientMessages } from "@/components/i18n/client-messages";
@@ -5,9 +6,12 @@ import { LocaleLink } from "@/components/i18n/locale-link";
 import { MockupImage } from "@/components/mockups/mockup-image";
 import { useCaseImages } from "@/components/mockups/visuals";
 import { PrintSizePlacements } from "@/components/sections/page-codes/page-code-sections";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
 import { FaqList } from "@/components/sections/tools/faq-list";
 import { PrintSizeCalculator } from "@/components/sections/tools/print-size-calculator";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { SECTION_TITLE } from "@/components/sections/type-scale";
 import { NEW_DESIGN_MARGIN } from "@/config/qr";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -36,9 +40,10 @@ const LINK =
 
 export default async function PrintSizePage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "tools.printSize" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const faqs = [
     {
@@ -74,18 +79,23 @@ export default async function PrintSizePage() {
         intro={[t("intro1"), t("intro2")]}
       />
 
-      <section aria-label={t("toolLabel")} className="w-full px-10 py-10">
-        <ClientMessages namespaces={["tools.printSize.calculator"]}>
-          <PrintSizeCalculator />
-        </ClientMessages>
+      <section aria-label={t("toolLabel")} className="flex w-full flex-col">
+        <SectionStrip label={sections("tool")} />
+        <div className="px-10 py-10">
+          <ClientMessages namespaces={["tools.printSize.calculator"]}>
+            <PrintSizeCalculator />
+          </ClientMessages>
+        </div>
       </section>
 
-      <section className="w-full px-10 py-10 grid gap-8 md:grid-cols-2">
-        <div className="flex flex-col gap-3">
-          <h2 className="text-2xl font-medium tracking-tighter">
+      <section aria-labelledby="how" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("howItWorks")} pattern="topo">
+          <h2 id="how" className={cn(SECTION_TITLE, "text-center")}>
             {t("howTitle")}
           </h2>
-          <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm text-muted-foreground leading-relaxed">
+        </SectionHeader>
+        <div className="mx-auto w-full max-w-3xl px-10 py-12 md:py-16">
+          <ol className="flex list-decimal flex-col gap-3 pl-5 text-muted-foreground leading-relaxed">
             <li>{t("how1")}</li>
             <li>
               {t("how2", {
@@ -98,11 +108,16 @@ export default async function PrintSizePage() {
             <li>{t("how3", { quiet: QUIET_ZONE_MODULES })}</li>
           </ol>
         </div>
-        <div className="flex flex-col gap-3">
-          <h2 className="text-2xl font-medium tracking-tighter">
+      </section>
+
+      <section aria-labelledby="tips" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("tips")} pattern="qr">
+          <h2 id="tips" className={cn(SECTION_TITLE, "text-center")}>
             {t("tipsTitle")}
           </h2>
-          <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground leading-relaxed">
+        </SectionHeader>
+        <div className="grid w-full gap-10 px-10 py-12 md:grid-cols-2 md:py-16">
+          <ul className="flex list-disc flex-col gap-3 pl-5 text-muted-foreground leading-relaxed">
             <li>{t("tip1")}</li>
             <li>{t("tip2")}</li>
             <li>{t("tip3")}</li>
@@ -124,14 +139,13 @@ export default async function PrintSizePage() {
           <MockupImage
             {...useCaseImages.busStopPoster}
             sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-            className="mt-3"
           />
         </div>
       </section>
 
       <PrintSizePlacements />
 
-      <FaqList title={t("faqTitle")} faqs={faqs} />
+      <FaqList title={t("faqTitle")} faqs={faqs} pattern="halo" />
     </main>
   );
 }

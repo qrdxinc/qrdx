@@ -15,9 +15,9 @@ import { IntegrationLogo } from "@/components/sections/integrations/integration-
 import {
   CardGrid,
   type CardIcon,
-  cardClass,
+  cellClass,
+  cellLinkClass,
   IconTile,
-  interactiveCardClass,
   LinkCard,
   SectionHeading,
 } from "@/components/sections/tools/cards";
@@ -105,9 +105,9 @@ function BotCard({ id }: { id: ChatBotId }) {
     <SpotlightLink
       href={bot.path}
       className={cn(
-        cardClass,
-        interactiveCardClass,
-        "flex h-full min-w-0 items-start gap-3.5 p-4",
+        cellClass,
+        cellLinkClass,
+        "flex h-full min-w-0 items-start gap-3.5 p-5",
       )}
     >
       {logo && <IntegrationLogo logo={logo} size="sm" />}
@@ -218,9 +218,12 @@ export function BotLandingPage({
           title={commands.title}
           description={commands.description}
         />
-        <CardGrid count={commands.items.length}>
+        <CardGrid count={commands.items.length} className="border">
           {commands.items.map((command) => (
-            <Card key={command.title} className="h-full gap-3 p-5">
+            <div
+              key={command.title}
+              className={cn(cellClass, "flex h-full flex-col gap-3 p-5")}
+            >
               <IconTile icon={command.icon} />
               <div className="flex min-w-0 flex-col gap-1.5">
                 <h3 className="font-medium text-foreground">{command.title}</h3>
@@ -233,7 +236,7 @@ export function BotLandingPage({
                   {command.description}
                 </p>
               </div>
-            </Card>
+            </div>
           ))}
         </CardGrid>
       </section>
@@ -263,7 +266,7 @@ export function BotLandingPage({
               : "The docs and more integrations"
           }
         />
-        <CardGrid count={more.length}>
+        <CardGrid count={more.length} className="border">
           {more.map((item) =>
             item.kind === "docs" ? (
               <LinkCard

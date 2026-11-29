@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/sections/breadcrumbs";
 import { CompareHeroLogos } from "@/components/sections/compare/compare-hero-logos";
 import { CompareMigrateButton } from "@/components/sections/compare/compare-migrate-button";
 import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
+import { PAGE_TITLE } from "@/components/sections/type-scale";
 import { compareMigration } from "@/lib/migrate/compare";
 import { playgroundHref } from "@/lib/playground-links";
 
@@ -46,9 +47,7 @@ export function CompareHero({
         <CompareHeroLogos competitor={competitor} slug={slug} />
         <div className="flex flex-col items-center gap-4">
           <Breadcrumbs items={crumbs} />
-          <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-5xl">
-            QRdx vs {competitor}
-          </h1>
+          <h1 className={PAGE_TITLE}>QRdx vs {competitor}</h1>
           <p className="max-w-xl text-pretty text-muted-foreground md:text-lg">
             {tagline}
           </p>

@@ -1,4 +1,5 @@
 import { Button } from "@repo/design-system/components/ui/button";
+import { cn } from "@repo/design-system/lib/utils";
 import { ArrowRight } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -12,6 +13,14 @@ import { ArtModeExamples } from "@/components/sections/ai-art/art-mode-examples"
 import { ART_PLAYGROUND_HREF } from "@/components/sections/ai-art/config";
 import { AI_ART_PRESET_COUNT } from "@/components/sections/ai-art/preset-meta";
 import { VectorArtExamples } from "@/components/sections/ai-art/vector-art-examples";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
+import {
+  ITEM_TITLE,
+  PAGE_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { isArtConfigured } from "@/lib/ai/art";
 import { ART_MODEL_LABEL, ART_MODEL_NAME } from "@/lib/ai/art-models";
 import { localizeContent } from "@/lib/i18n/content-server";
@@ -57,19 +66,23 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
+/** The steps as one ruled row, rail to rail. */
 function NumberedSteps({
   steps,
 }: {
   steps: { title: string; description: string }[];
 }) {
   return (
-    <ol className="grid gap-6 md:grid-cols-3">
+    <ol className="mx-6 grid gap-px bg-border md:grid-cols-3">
       {steps.map((step, index) => (
-        <li className="flex flex-col gap-2" key={step.title}>
+        <li
+          className="flex flex-col gap-2 bg-background px-4 py-6"
+          key={step.title}
+        >
           <span className="font-mono text-xs text-muted-foreground tabular-nums">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <h3 className="font-medium tracking-tight">{step.title}</h3>
+          <h3 className={ITEM_TITLE}>{step.title}</h3>
           <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
             {step.description}
           </p>
@@ -91,67 +104,60 @@ function VectorArtSection({
   steps: typeof VECTOR_STEPS;
 }) {
   return (
-    <section
-      aria-labelledby="vector-art"
-      className="w-full px-10 py-14 md:px-12 md:py-16"
-    >
-      <div className="mx-auto flex max-w-5xl flex-col gap-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="flex max-w-2xl flex-col gap-2">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {t(lead ? "vectorEyebrowLead" : "vectorEyebrow")}
-            </p>
-            <h2
-              className="text-2xl font-semibold tracking-tight text-balance md:text-3xl"
-              id="vector-art"
-            >
-              {t(lead ? "vectorTitleLead" : "vectorTitle")}
-            </h2>
-            <p className="text-pretty text-muted-foreground">
-              {t("vectorDescription")}
-            </p>
-          </div>
-          {!lead && (
-            <Button asChild className="w-fit" variant="outline">
+    <section aria-labelledby="vector-art" className="flex w-full flex-col">
+      <SectionHeader
+        eyebrow={t(lead ? "vectorEyebrowLead" : "vectorEyebrow")}
+        pattern="topo"
+        align="start"
+        action={
+          !lead && (
+            <Button asChild className="w-fit shrink-0" variant="outline">
               <LocaleLink href={ART_PLAYGROUND_HREF}>
                 {t("openArt")}
                 <ArrowRight aria-hidden />
               </LocaleLink>
             </Button>
-          )}
-        </div>
+          )
+        }
+      >
+        <h2 className={SECTION_TITLE} id="vector-art">
+          {t(lead ? "vectorTitleLead" : "vectorTitle")}
+        </h2>
+        <p className={SECTION_LEDE}>{t("vectorDescription")}</p>
+      </SectionHeader>
+      <div className="mx-auto w-full max-w-5xl px-10 py-12 md:py-16">
         <VectorArtExamples />
-        {lead && (
-          <div className="grid gap-6 border-t pt-8 md:grid-cols-3">
-            {steps.map((step) => (
-              <div className="flex gap-3" key={step.title}>
-                <span className="grid size-9 shrink-0 place-items-center rounded-full border bg-muted/40">
-                  <step.icon
-                    aria-hidden
-                    className="size-4 text-foreground/80"
-                  />
-                </span>
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-sm font-medium tracking-tight">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
-                    {step.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
+      {lead && (
+        <div className="mx-6 grid gap-px border-t bg-border md:grid-cols-3">
+          {steps.map((step) => (
+            <div
+              className="flex gap-3 bg-background px-4 py-6"
+              key={step.title}
+            >
+              <step.icon
+                aria-hidden
+                className="mt-0.5 size-5 shrink-0 text-foreground/80"
+              />
+              <div className="flex flex-col gap-1">
+                <h3 className={cn("text-sm", ITEM_TITLE)}>{step.title}</h3>
+                <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
+                  {step.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
 
 export default async function AIArtPage() {
   const locale = await requireLocale();
-  const [t, content] = await Promise.all([
+  const [t, sections, content] = await Promise.all([
     getTranslations({ locale, namespace: "aiArt" }),
+    getTranslations({ locale, namespace: "sections" }),
     localizeContent({ steps: STEPS, vectorSteps: VECTOR_STEPS }, locale),
   ]);
   return (
@@ -166,9 +172,7 @@ export default async function AIArtPage() {
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             {t("eyebrow")}
           </p>
-          <h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance md:text-5xl">
-            {t("title")}
-          </h1>
+          <h1 className={cn(PAGE_TITLE, "max-w-2xl")}>{t("title")}</h1>
           {isArtConfigured ? (
             <p className="max-w-xl text-pretty text-muted-foreground md:text-lg">
               {t("intro", {
@@ -202,8 +206,9 @@ export default async function AIArtPage() {
 
       {isArtConfigured ? (
         <>
-          <section className="w-full px-10 py-12 md:px-12 md:py-16">
-            <div className="mx-auto max-w-5xl">
+          <section className="flex w-full flex-col">
+            <SectionStrip label={sections("tool")} />
+            <div className="mx-auto w-full max-w-5xl px-10 py-12 md:py-16">
               <ClientMessages namespaces={AI_ART_STUDIO_NAMESPACES}>
                 <AIArtStudio allowances={ALLOWANCES} configured />
               </ClientMessages>
@@ -215,17 +220,17 @@ export default async function AIArtPage() {
           </ClientMessages>
           <section
             aria-labelledby="how-it-works"
-            className="w-full px-10 py-14 md:px-12 md:py-16"
+            className="flex w-full flex-col"
           >
-            <div className="mx-auto flex max-w-5xl flex-col gap-8">
+            <SectionHeader eyebrow={sections("howItWorks")} pattern="ramp">
               <h2
-                className="text-2xl font-semibold tracking-tight text-balance md:text-3xl"
+                className={cn(SECTION_TITLE, "text-center")}
                 id="how-it-works"
               >
                 {t("howTitle")}
               </h2>
-              <NumberedSteps steps={content.steps} />
-            </div>
+            </SectionHeader>
+            <NumberedSteps steps={content.steps} />
           </section>
           <AIArtFAQ allowances={ALLOWANCES} />
         </>
@@ -234,7 +239,7 @@ export default async function AIArtPage() {
           <ClientMessages namespaces={["aiArt.vector"]}>
             <VectorArtSection lead t={t} steps={content.vectorSteps} />
           </ClientMessages>
-          <section className="w-full px-10 py-14 md:px-12 md:py-16">
+          <section className="w-full px-10 py-12 md:py-16">
             <ClientMessages namespaces={["aiArt.comingSoon"]}>
               <AIArtComingSoon />
             </ClientMessages>

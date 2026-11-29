@@ -1,10 +1,11 @@
 import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowRight } from "iconsax-reactjs";
 import Link from "next/link";
 import { CompetitorLogo } from "@/components/sections/compare/competitor-logo";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { compareSource } from "@/lib/content-source";
 import { baseUrl } from "@/lib/metadata";
 import { PLAN_LIMITS } from "@/lib/plans";
@@ -98,7 +99,7 @@ export function CompareAlternatives({
   return (
     <section
       aria-labelledby="alternatives-heading"
-      className="w-full scroll-mt-20 px-10 py-14 md:py-16"
+      className="flex w-full scroll-mt-20 flex-col"
       id="alternatives"
     >
       <JsonLd
@@ -120,22 +121,23 @@ export function CompareAlternatives({
           })),
         }}
       />
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-2 text-center">
+      <SectionHeader eyebrow="Alternatives" pattern="rain">
         <h2
-          className="text-2xl font-semibold tracking-tight text-balance md:text-3xl"
+          className={cn(SECTION_TITLE, "text-center")}
           id="alternatives-heading"
         >
           {heading}
         </h2>
-        <p className="text-pretty text-muted-foreground">{intro}</p>
-        <p className="text-sm text-pretty text-muted-foreground">
+        <p className={cn(SECTION_LEDE, "text-center text-balance")}>{intro}</p>
+        <p className="text-center text-sm text-pretty text-muted-foreground">
           We make QRdx, so it's listed first. Free tiers and prices come from
           each vendor's pricing page on the date shown; check it before you buy.
         </p>
-      </div>
+      </SectionHeader>
 
-      <Card className="mx-auto mt-10 max-w-5xl gap-0 overflow-hidden py-0 shadow-xs">
-        <div aria-hidden className={cn(GRID, "bg-muted/40 max-md:hidden")}>
+      {/* One table ruled by hairlines, rail to rail, with no box around it. */}
+      <div className="mx-6">
+        <div aria-hidden className={cn(GRID, "max-md:hidden")}>
           {COLUMNS.map((column) => (
             <div
               className="p-4 text-sm font-medium text-muted-foreground"
@@ -215,9 +217,9 @@ export function CompareAlternatives({
             </li>
           ))}
         </ul>
-      </Card>
+      </div>
 
-      <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-pretty text-muted-foreground">
+      <p className="mx-auto max-w-2xl border-t px-10 py-6 text-center text-sm text-pretty text-muted-foreground">
         Below: QRdx and {competitor} side by side, and where {competitor} is the
         better choice.
       </p>

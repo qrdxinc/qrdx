@@ -7,13 +7,12 @@ import { GithubLogo, Tick } from "@repo/design-system/components/icons";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { Book1, Code1, Driver } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import { useAvailability } from "@/components/availability-provider";
-import { AsciiField, RadialHalo } from "@/components/fx";
+import { AsciiField } from "@/components/fx";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { EASE_CLASS } from "@/components/mockups/motion";
 import { useSlidingPill } from "@/components/mockups/sliding-pill";
@@ -22,6 +21,8 @@ import { EnterpriseCard } from "@/components/sections/pricing/enterprise-card";
 import { InvoiceRequestDialog } from "@/components/sections/pricing/invoice-request-dialog";
 import { PricingOffers } from "@/components/sections/pricing/pricing-offers";
 import { maxYearlySavingsPercent } from "@/components/sections/pricing/savings";
+import { SectionStrip } from "@/components/sections/section-strip";
+import { PAGE_TITLE } from "@/components/sections/type-scale";
 import { siteConfig } from "@/config/site";
 import {
   type KnownCheckoutSurface,
@@ -244,6 +245,7 @@ export function PricingSection({
   surface: pageSurface = "pricing_page",
 }: PricingSectionProps) {
   const t = useTranslations("pricing");
+  const sections = useTranslations("sections");
   const locale = useLocale();
   // "Free" is translated; "Pro" and "Business" stay in English.
   const planName = (plan: Plan) =>
@@ -504,27 +506,22 @@ export function PricingSection({
   ];
 
   return (
-    <section
-      className="relative flex w-full flex-col items-center pb-12"
-      id="pricing"
-    >
-      <div className="relative w-full overflow-hidden">
+    <>
+      <section className="relative w-full overflow-hidden">
         <AsciiField
           variant="ramp"
           focus={[1, 0]}
           className="[mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
         />
-        <div className="relative mx-auto flex max-w-[44rem] flex-col items-center gap-3 px-10 pt-14 pb-10 text-center md:pt-20">
+        <div className="relative mx-auto flex max-w-[50rem] flex-col items-center gap-4 px-10 pt-20 pb-14 text-center md:pt-28 md:pb-16">
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             {t("header.eyebrow")}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-5xl">
-            {t("header.title")}
-          </h1>
+          <h1 className={PAGE_TITLE}>{t("header.title")}</h1>
           <p className="max-w-xl text-pretty text-muted-foreground md:text-lg">
             {description}
           </p>
-          <div className="mt-5 flex flex-col items-center gap-3">
+          <div className="mt-4 flex flex-col items-center gap-3">
             <BillingToggle
               interval={interval}
               onChange={changeInterval}
@@ -533,118 +530,122 @@ export function PricingSection({
             <CurrencyNote currency={currency} from={from} />
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Four cards: two by two on tablets, a row of four on wide screens. */}
-      <div className="relative grid w-full max-w-[80rem] gap-4 px-10 md:grid-cols-2 xl:grid-cols-4">
-        {/* The Pro card (the middle one, also when stacked) sits in a soft light. */}
-        <RadialHalo className="-inset-y-32" width={760} height={1000} />
-        {cards.map(({ plan, lead, action }) => {
-          // The plan QRdx recommends for most people who print a code.
-          const recommended = plan === "pro";
-          return (
-            <Card
-              className={cn(
-                "relative p-6",
-                recommended
-                  ? "border-foreground/20 shadow-lg shadow-black/[0.06] dark:border-white/20 dark:bg-accent/60 dark:shadow-black/40"
-                  : "bg-muted/40 shadow-none dark:bg-card",
-              )}
-              key={plan}
-            >
-              {recommended && (
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent via-foreground/60 to-transparent"
+      <section className="relative flex w-full flex-col" id="pricing">
+        <SectionStrip label={sections("plans")} />
+        {/* One ruled table of plans, rail to rail: four columns on wide
+            screens, two by two on tablets, stacked on phones. The hairlines
+            between them are the grid's own background showing through. */}
+        <div className="mx-6 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4">
+          {cards.map(({ plan, lead, action }) => {
+            // The plan QRdx recommends for most people who print a code:
+            // a soft fill and a label, nothing else.
+            const recommended = plan === "pro";
+            return (
+              <article
+                className={cn(
+                  "flex flex-col gap-6 px-4 py-8",
+                  recommended
+                    ? "bg-[color-mix(in_oklab,var(--foreground)_4%,var(--background))]"
+                    : "bg-background",
+                )}
+                key={plan}
+              >
+                <div className="flex flex-col gap-1.5">
+                  <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+                    {planName(plan)}
+                    {recommended && <Badge>{t("cards.recommended")}</Badge>}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`tiers.${plan}.tagline`)}
+                  </p>
+                </div>
+                <PriceLine
+                  currency={currency}
+                  interval={interval}
+                  plan={plan}
+                  toggled={toggled}
                 />
-              )}
-              <div className="flex flex-col gap-1.5">
-                <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-                  {planName(plan)}
-                  {recommended && <Badge>{t("cards.recommended")}</Badge>}
+                <div className="flex flex-col gap-2">
+                  {action.button}
+                  {action.caption && (
+                    <div className="text-center text-xs text-muted-foreground">
+                      {action.caption}
+                    </div>
+                  )}
+                </div>
+                <hr className="border-border" />
+                <FeatureList items={highlights[plan]} lead={lead} />
+              </article>
+            );
+          })}
+          {/* Enterprise: the Business plan under a contract (lib/enterprise.ts) */}
+          <EnterpriseCard />
+        </div>
+
+        <div className="flex w-full flex-col items-center gap-8 border-t px-10 py-10">
+          {/* Money-back guarantee and non-profit discount (pricing/pricing-offers.tsx) */}
+          <PricingOffers signedIn={isSignedIn} />
+
+          {invoices && isSignedIn && (
+            <InvoiceRequestDialog
+              email={session?.user?.email ?? ""}
+              onOpenChange={setInvoiceOpen}
+              open={invoiceOpen}
+              planName={PLAN_NAMES.business}
+            />
+          )}
+
+          {/* Self-hosting: a row under the plans, no box of its own. */}
+          <div className="flex w-full max-w-[80rem] flex-col gap-4 border-t pt-8 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-4">
+              <Driver
+                aria-hidden
+                className="mt-0.5 size-5 shrink-0 text-foreground/80"
+              />
+              <div className="flex flex-col gap-1">
+                <h2 className="flex flex-wrap items-baseline gap-x-2 font-semibold tracking-tight">
+                  {t("selfHost.title")}
+                  <span className="text-sm font-normal text-muted-foreground">
+                    {formatPrice(0, currency, locale)} · AGPL-3.0
+                  </span>
                 </h2>
-                <p className="text-sm text-muted-foreground">
-                  {t(`tiers.${plan}.tagline`)}
+                <p className="max-w-2xl text-sm text-pretty text-muted-foreground">
+                  {t("selfHost.description")}
                 </p>
               </div>
-              <PriceLine
-                currency={currency}
-                interval={interval}
-                plan={plan}
-                toggled={toggled}
-              />
-              <div className="flex flex-col gap-2">
-                {action.button}
-                {action.caption && (
-                  <div className="text-center text-xs text-muted-foreground">
-                    {action.caption}
-                  </div>
-                )}
-              </div>
-              <hr className="border-border" />
-              <FeatureList items={highlights[plan]} lead={lead} />
-            </Card>
-          );
-        })}
-        {/* Enterprise: the Business plan under a contract (lib/enterprise.ts) */}
-        <EnterpriseCard />
-      </div>
-
-      {/* Money-back guarantee and non-profit discount (pricing/pricing-offers.tsx) */}
-      <PricingOffers className="mt-6" signedIn={isSignedIn} />
-
-      {invoices && isSignedIn && (
-        <InvoiceRequestDialog
-          email={session?.user?.email ?? ""}
-          onOpenChange={setInvoiceOpen}
-          open={invoiceOpen}
-          planName={PLAN_NAMES.business}
-        />
-      )}
-
-      <div className="mt-4 w-full max-w-[80rem] px-10">
-        <Card className="gap-4 bg-muted/40 p-5 shadow-none md:flex-row md:items-center md:justify-between dark:bg-card">
-          <div className="flex items-start gap-4">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border bg-muted/40">
-              <Driver aria-hidden className="size-4 text-foreground/80" />
-            </span>
-            <div className="flex flex-col gap-1">
-              <h2 className="flex flex-wrap items-baseline gap-x-2 font-semibold tracking-tight">
-                {t("selfHost.title")}
-                <span className="text-sm font-normal text-muted-foreground">
-                  {formatPrice(0, currency, locale)} · AGPL-3.0
-                </span>
-              </h2>
-              <p className="max-w-2xl text-sm text-pretty text-muted-foreground">
-                {t("selfHost.description")}
-              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2 pl-9 md:pl-0">
+              <Button asChild size="sm" variant="outline">
+                <LocaleLink href="/docs/self-hosting">
+                  <Book1 aria-hidden />
+                  {t("selfHost.guide")}
+                </LocaleLink>
+              </Button>
+              <Button asChild size="sm" variant="ghost">
+                <LocaleLink href="/open-source-qr-code-generator">
+                  <Code1 aria-hidden />
+                  {t("selfHost.openSource")}
+                </LocaleLink>
+              </Button>
+              <Button asChild size="sm" variant="ghost">
+                <a
+                  href={siteConfig.links.github}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <GithubLogo aria-hidden />
+                  GitHub
+                </a>
+              </Button>
             </div>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-2 pl-13 md:pl-0">
-            <Button asChild size="sm" variant="outline">
-              <LocaleLink href="/docs/self-hosting">
-                <Book1 aria-hidden />
-                {t("selfHost.guide")}
-              </LocaleLink>
-            </Button>
-            <Button asChild size="sm" variant="ghost">
-              <LocaleLink href="/open-source-qr-code-generator">
-                <Code1 aria-hidden />
-                {t("selfHost.openSource")}
-              </LocaleLink>
-            </Button>
-            <Button asChild size="sm" variant="ghost">
-              <a href={siteConfig.links.github} rel="noopener" target="_blank">
-                <GithubLogo aria-hidden />
-                GitHub
-              </a>
-            </Button>
-          </div>
-        </Card>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-pretty text-muted-foreground">
-          {t(EUR_PRICES ? "footnoteEur" : "footnote")}
-        </p>
-      </div>
-    </section>
+          <p className="mx-auto max-w-2xl text-center text-xs text-pretty text-muted-foreground">
+            {t(EUR_PRICES ? "footnoteEur" : "footnote")}
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

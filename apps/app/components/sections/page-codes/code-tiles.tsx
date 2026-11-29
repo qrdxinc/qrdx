@@ -1,4 +1,3 @@
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { getTranslations } from "next-intl/server";
 import { LocaleLink } from "@/components/i18n/locale-link";
@@ -19,7 +18,9 @@ import { getQrType } from "@/lib/qr-types-content";
 // (lib/landing/page-codes): real codes in built-in themes, drawn at build
 // time (app/sample-codes/[file]) and loaded as lazy <img>s in a fixed
 // square, so they cost the first paint nothing and never shift the layout.
-// The tiles stay monochrome; the codes carry the color.
+// The tiles stay monochrome and have no box of their own: only the code's
+// preview is boxed, so its quiet zone keeps an edge on a dark page; the
+// codes carry the color.
 
 export interface CodeTileItem {
   code: PageCode;
@@ -71,7 +72,7 @@ async function altText(codes: readonly PageCode[]): Promise<AltText> {
 }
 
 const TILE_LINK =
-  "group block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+  "group flex h-full flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
 function CodeTile({
   item,
@@ -96,42 +97,38 @@ function CodeTile({
       prefetch={false}
       className={TILE_LINK}
     >
-      <Card className="h-full gap-0 py-0 transition-colors duration-200 group-hover:border-foreground/15">
-        <div className="p-1.5 pb-0">
-          <div className="relative aspect-square overflow-hidden rounded-[14px] bg-muted/60 dark:bg-muted/50">
-            <img
-              src={image.src}
-              alt={alt(code)}
-              width={image.width}
-              height={image.height}
-              loading="lazy"
-              decoding="async"
-              className={cn(
-                "absolute object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
-                EASE_CLASS,
-                compact ? "inset-[8%] size-[84%]" : "inset-[12%] size-[76%]",
-                !image.framed && "rounded-[6px]",
-              )}
-            />
-          </div>
-        </div>
-        <div
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-muted/60 ring-1 ring-foreground/5 transition-[box-shadow] duration-200 group-hover:ring-foreground/15 dark:bg-muted/50">
+        <img
+          src={image.src}
+          alt={alt(code)}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
           className={cn(
-            "flex min-w-0 flex-col gap-0.5 text-left",
-            compact ? "px-2.5 pt-2 pb-2.5" : "px-3 pt-2.5 pb-3",
+            "absolute object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+            EASE_CLASS,
+            compact ? "inset-[8%] size-[84%]" : "inset-[12%] size-[76%]",
+            !image.framed && "rounded-[6px]",
           )}
-        >
-          {/* Names and themes wrap instead of being cut; a row's tiles
+        />
+      </div>
+      <div
+        className={cn(
+          "flex min-w-0 flex-col gap-0.5 text-left",
+          compact ? "px-1 pt-2 pb-1" : "px-1 pt-2.5 pb-1",
+        )}
+      >
+        {/* Names and themes wrap instead of being cut; a row's tiles
               share its height, so a two-line name never makes them uneven. */}
-          <Label className="text-sm font-medium tracking-tight text-pretty break-words text-foreground">
-            {label}
-          </Label>
-          <p className="text-xs text-pretty break-words text-muted-foreground">
-            {themeName(code)}
-            {frame && !compact ? ` · ${frame}` : ""}
-          </p>
-        </div>
-      </Card>
+        <Label className="text-sm font-medium tracking-tight text-pretty break-words text-foreground">
+          {label}
+        </Label>
+        <p className="text-xs text-pretty break-words text-muted-foreground">
+          {themeName(code)}
+          {frame && !compact ? ` · ${frame}` : ""}
+        </p>
+      </div>
     </LocaleLink>
   );
 }

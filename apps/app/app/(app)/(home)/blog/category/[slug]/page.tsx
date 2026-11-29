@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogList } from "@/components/sections/blog/blog-list";
-import { Breadcrumbs } from "@/components/sections/breadcrumbs";
-import { SectionHeader } from "@/components/sections/section-header";
+import { ToolHero } from "@/components/sections/tools/tool-hero";
 import { isCategorySlug, SLUG_TO_CATEGORY } from "@/lib/blog-constants";
 import { blogCategoriesSource } from "@/lib/content-source";
 import { createMetadata } from "@/lib/metadata";
@@ -49,28 +48,20 @@ export default async function BlogCategoryPage({ params }: PageProps) {
   );
 
   return (
-    <section className="flex flex-col items-center justify-center w-full min-h-screen">
-      <div className="w-full">
-        <SectionHeader pattern="noise">
-          <Breadcrumbs
-            className="mb-2"
-            items={[
-              { name: "Home", path: "/" },
-              { name: "Blog", path: "/blog" },
-              { name: headerTitle, path: `/blog/category/${slug}` },
-            ]}
-          />
-          <h1 className="text-4xl md:text-5xl font-medium tracking-tighter text-center">
-            {headerTitle}
-          </h1>
-          <p className="text-muted-foreground text-center text-balance font-medium">
-            {headerDescription}
-          </p>
-        </SectionHeader>
+    <main className="flex w-full min-h-screen flex-col divide-y divide-border">
+      <ToolHero
+        pattern="noise"
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: headerTitle, path: `/blog/category/${slug}` },
+        ]}
+        title={headerTitle}
+        intro={headerDescription ? [headerDescription] : []}
+      />
 
-        <BlogList posts={filteredPosts} />
-      </div>
-    </section>
+      <BlogList posts={filteredPosts} name={headerTitle} />
+    </main>
   );
 }
 

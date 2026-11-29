@@ -5,7 +5,14 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AsciiField } from "@/components/fx";
 import { CompareCard } from "@/components/sections/compare/compare-card";
+import { SectionHeader } from "@/components/sections/section-header";
+import { ruledGridClass } from "@/components/sections/tools/cards";
 import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
+import {
+  PAGE_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { compareSource } from "@/lib/content-source";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -27,15 +34,16 @@ export async function generateMetadata(): Promise<Metadata> {
 // Competitor taglines and prices are facts checked on their sites, kept in
 // English (content/compare); the page around them is translated.
 const groups = [
-  { category: "generator", columns: "sm:grid-cols-2 lg:grid-cols-3" },
-  { category: "library", columns: "sm:grid-cols-2" },
+  { category: "generator", columns: 3, pattern: "qr" },
+  { category: "library", columns: 2, pattern: "scan" },
 ] as const;
 
 export default async function CompareHubPage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "compare" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const pages = compareSource
     .getPages()
@@ -72,9 +80,7 @@ export default async function CompareHubPage() {
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             {t("eyebrow", { count: pages.length })}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-5xl">
-            {t("title")}
-          </h1>
+          <h1 className={PAGE_TITLE}>{t("title")}</h1>
           <p className="max-w-2xl text-pretty text-muted-foreground md:text-lg">
             {t("intro")}
           </p>
@@ -88,38 +94,45 @@ export default async function CompareHubPage() {
         return (
           <section
             aria-labelledby={`compare-${group.category}`}
-            className="w-full px-10 py-14 md:py-16"
+            className="flex w-full flex-col"
             key={group.category}
           >
-            <div className="mx-auto max-w-6xl">
-              <div className="mb-8 flex max-w-2xl flex-col gap-2">
-                <h2
-                  className="text-2xl font-semibold tracking-tight text-balance md:text-3xl"
-                  id={`compare-${group.category}`}
-                >
-                  {t(`groups.${group.category}.heading`)}
-                </h2>
-                <p className="text-pretty text-muted-foreground">
-                  {t(`groups.${group.category}.intro`)}
-                </p>
-              </div>
-              <ul className={cn("grid gap-4", group.columns)}>
-                {items.map((page) => {
-                  const slug = page.slugs[0] ?? "";
-                  const { competitor, tagline, competitorPlan } = page.data;
-                  return (
-                    <li key={slug}>
-                      <CompareCard
-                        competitor={competitor}
-                        competitorPlan={competitorPlan}
-                        slug={slug}
-                        tagline={tagline}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+            <SectionHeader
+              eyebrow={sections(
+                group.category === "generator" ? "generators" : "libraries",
+              )}
+              pattern={group.pattern}
+              align="start"
+            >
+              <h2 className={SECTION_TITLE} id={`compare-${group.category}`}>
+                {t(`groups.${group.category}.heading`)}
+              </h2>
+              <p className={SECTION_LEDE}>
+                {t(`groups.${group.category}.intro`)}
+              </p>
+            </SectionHeader>
+            {/* One ruled grid of comparisons, rail to rail. */}
+            <ul
+              className={cn(
+                "mx-6",
+                ruledGridClass(items.length, group.columns),
+              )}
+            >
+              {items.map((page) => {
+                const slug = page.slugs[0] ?? "";
+                const { competitor, tagline, competitorPlan } = page.data;
+                return (
+                  <li key={slug} className="min-w-0">
+                    <CompareCard
+                      competitor={competitor}
+                      competitorPlan={competitorPlan}
+                      slug={slug}
+                      tagline={tagline}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         );
       })}

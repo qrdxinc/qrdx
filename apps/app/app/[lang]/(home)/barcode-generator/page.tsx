@@ -9,7 +9,8 @@ import { LocaleLink } from "@/components/i18n/locale-link";
 import {
   CardGrid,
   cardClass,
-  interactiveCardClass,
+  cellClass,
+  cellLinkClass,
   SectionHeading,
   textLinkClass,
 } from "@/components/sections/tools/cards";
@@ -113,15 +114,15 @@ export default async function BarcodeGeneratorPage() {
           title={t("whichTitle")}
           description={t("whichDescription")}
         />
-        <CardGrid count={BARCODE_FORMATS.length}>
+        <CardGrid count={BARCODE_FORMATS.length} className="border">
           {BARCODE_FORMATS.map((format) => (
             <SpotlightLink
               key={format.id}
               href={barcodeFormatPath(format.id)}
               className={cn(
-                cardClass,
-                interactiveCardClass,
-                "flex min-w-0 flex-col gap-1.5 p-4",
+                cellClass,
+                cellLinkClass,
+                "flex min-w-0 flex-col gap-1.5 p-5",
               )}
             >
               <h3 className="flex items-baseline justify-between gap-2 text-sm font-medium text-foreground">

@@ -11,6 +11,7 @@ import type { CSSProperties } from "react";
 import { AsciiField, Backdrop, MeshGradient } from "@/components/fx";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { IntegrationLogo } from "@/components/sections/integrations/integration-logo";
+import { PAGE_TITLE } from "@/components/sections/type-scale";
 
 /** Logos for the orbit, best known first; the rest fill in when hidden. */
 const ORBIT_ORDER = [
@@ -146,7 +147,7 @@ export function IntegrationsHero({
   ] as const;
 
   return (
-    <section className="relative isolate w-full overflow-hidden border-b">
+    <section className="relative isolate w-full overflow-hidden">
       <Backdrop className="-z-10">
         <MeshGradient />
         <AsciiField
@@ -160,7 +161,7 @@ export function IntegrationsHero({
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             {t("eyebrow")}
           </p>
-          <h1 className="text-4xl font-semibold tracking-tighter text-balance text-secondary-foreground md:text-5xl">
+          <h1 className={cn(PAGE_TITLE, "text-secondary-foreground")}>
             {more > 0
               ? t("titleMore", { names: named.join(", "), count: more })
               : t("title", { names: named.join(", ") })}

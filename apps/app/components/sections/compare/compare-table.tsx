@@ -1,10 +1,11 @@
 import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
 import { Close, Tick } from "@repo/design-system/components/icons";
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { Minus } from "iconsax-reactjs";
 import type { ReactNode } from "react";
 import { CompetitorLogo } from "@/components/sections/compare/competitor-logo";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 
 export interface TableRow {
   feature: string;
@@ -63,24 +64,28 @@ export function CompareTable({
 }: CompareTableProps) {
   return (
     <section
-      aria-labelledby="at-a-glance"
-      className="w-full scroll-mt-20 px-10 py-14 md:py-16"
+      aria-labelledby="at-a-glance-heading"
+      className="flex w-full scroll-mt-20 flex-col"
       id="at-a-glance"
     >
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-2 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+      <SectionHeader eyebrow="At a glance" pattern="scan">
+        <h2
+          className={cn(SECTION_TITLE, "text-center")}
+          id="at-a-glance-heading"
+        >
           QRdx vs {competitor} at a glance
         </h2>
-        <p className="text-pretty text-muted-foreground">
+        <p className={cn(SECTION_LEDE, "text-center text-balance")}>
           Pricing, design options and developer tooling side by side. Where{" "}
           {competitor} is ahead, the table says so.
         </p>
-      </div>
+      </SectionHeader>
 
-      {notice && <div className="mx-auto mt-8 max-w-4xl">{notice}</div>}
+      {notice && <div className="px-10 pt-8">{notice}</div>}
 
-      <Card className="mx-auto mt-10 max-w-4xl gap-0 overflow-hidden py-0 shadow-xs">
-        <div className={cn(GRID, "items-end bg-muted/40")}>
+      {/* One table ruled by hairlines, rail to rail, with no box around it. */}
+      <div className="mx-6">
+        <div className={cn(GRID, "items-end")}>
           <div className="p-4 text-sm font-medium text-muted-foreground max-md:hidden">
             Feature
           </div>
@@ -117,7 +122,7 @@ export function CompareTable({
             </div>
           </div>
         ))}
-      </Card>
+      </div>
     </section>
   );
 }
