@@ -11,6 +11,7 @@ import {
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { CELL_PAD, RAIL_INSET } from "@/components/sections/frame";
 import { SectionHeader } from "@/components/sections/section-header";
 import {
   ITEM_TITLE,
@@ -51,8 +52,10 @@ export const GUARANTEE_PROMISES: GuaranteePromise[] = [
 ];
 
 /**
- * Short version for the pricing page: the strip and heading, then the six
- * promises as one ruled grid, rail to rail.
+ * Short version for the pricing page: the strip and the left-aligned
+ * heading block, straight from the strip to the h2 (the lede says it holds
+ * on every plan, including Free), then the six promises as one ruled grid,
+ * rail to rail.
  */
 export function GuaranteeBlock({ className }: { className?: string }) {
   const t = useTranslations("pricing.guarantee");
@@ -64,7 +67,6 @@ export function GuaranteeBlock({ className }: { className?: string }) {
     >
       <SectionHeader
         eyebrow={sections("guarantee")}
-        pattern="scan"
         align="start"
         action={
           <Link
@@ -79,18 +81,22 @@ export function GuaranteeBlock({ className }: { className?: string }) {
           </Link>
         }
       >
-        <p className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-          <ShieldTick aria-hidden className="size-4" />
-          {t("eyebrow")}
-        </p>
         <h2 id="guarantee" className={SECTION_TITLE}>
           {t("title")}
         </h2>
-        <p className={SECTION_LEDE}>{t("description")}</p>
+        <p className={SECTION_LEDE}>{t("lede")}</p>
       </SectionHeader>
-      <ul className="mx-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+      <ul
+        className={cn(
+          RAIL_INSET,
+          "grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3",
+        )}
+      >
         {GUARANTEE_PROMISES.map((promise) => (
-          <li className="flex gap-4 bg-background px-4 py-6" key={promise.key}>
+          <li
+            className={cn("flex gap-4 bg-background", CELL_PAD)}
+            key={promise.key}
+          >
             <promise.icon
               aria-hidden
               className="mt-0.5 size-5 shrink-0 text-foreground/80"

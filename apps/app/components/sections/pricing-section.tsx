@@ -12,17 +12,25 @@ import { Book1, Code1, Driver } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import { useAvailability } from "@/components/availability-provider";
-import { AsciiField } from "@/components/fx";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { EASE_CLASS } from "@/components/mockups/motion";
 import { useSlidingPill } from "@/components/mockups/sliding-pill";
+import {
+  CELL_PAD,
+  LEDE_MEASURE,
+  RAIL_INSET,
+} from "@/components/sections/frame";
 import { CurrencyNote } from "@/components/sections/pricing/currency-note";
 import { EnterpriseCard } from "@/components/sections/pricing/enterprise-card";
 import { InvoiceRequestDialog } from "@/components/sections/pricing/invoice-request-dialog";
+import {
+  PLAN_CODE_LEVELS,
+  PlanCode,
+} from "@/components/sections/pricing/plan-code";
 import { PricingOffers } from "@/components/sections/pricing/pricing-offers";
 import { maxYearlySavingsPercent } from "@/components/sections/pricing/savings";
 import { SectionStrip } from "@/components/sections/section-strip";
-import { PAGE_TITLE } from "@/components/sections/type-scale";
+import { FRAME_LABEL, PAGE_TITLE } from "@/components/sections/type-scale";
 import { siteConfig } from "@/config/site";
 import {
   type KnownCheckoutSurface,
@@ -140,7 +148,7 @@ function BillingToggle({
 
 function SavingsBadge({ children }: { children: React.ReactNode }) {
   return (
-    <Badge className="border-transparent bg-emerald-500/10 text-emerald-700 tabular-nums dark:text-emerald-400">
+    <Badge className="tabular-nums" variant="secondary">
       {children}
     </Badge>
   );
@@ -507,21 +515,23 @@ export function PricingSection({
 
   return (
     <>
-      <section className="relative w-full overflow-hidden">
-        <AsciiField
-          variant="ramp"
-          focus={[1, 0]}
-          className="[mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
-        />
-        <div className="relative mx-auto flex max-w-[50rem] flex-col items-center gap-4 px-10 pt-20 pb-14 text-center md:pt-28 md:pb-16">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+      {/* The page's hero, the one block it centres: plain, a finder under
+          the header and above the plans' band (frame.ts). */}
+      <section className="relative w-full">
+        <div className="relative mx-auto flex max-w-[50rem] flex-col items-center gap-4 px-10 pt-8 pb-8 text-center md:pt-14 md:pb-14">
+          <p className={cn(FRAME_LABEL, "text-muted-foreground")}>
             {t("header.eyebrow")}
           </p>
           <h1 className={PAGE_TITLE}>{t("header.title")}</h1>
-          <p className="max-w-xl text-pretty text-muted-foreground md:text-lg">
+          <p
+            className={cn(
+              LEDE_MEASURE,
+              "text-pretty text-muted-foreground md:text-lg",
+            )}
+          >
             {description}
           </p>
-          <div className="mt-4 flex flex-col items-center gap-3">
+          <div className="mt-4 flex flex-col items-center gap-4">
             <BillingToggle
               interval={interval}
               onChange={changeInterval}
@@ -537,15 +547,21 @@ export function PricingSection({
         {/* One ruled table of plans, rail to rail: four columns on wide
             screens, two by two on tablets, stacked on phones. The hairlines
             between them are the grid's own background showing through. */}
-        <div className="mx-6 grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4">
+        <div
+          className={cn(
+            RAIL_INSET,
+            "grid gap-px bg-border md:grid-cols-2 xl:grid-cols-4",
+          )}
+        >
           {cards.map(({ plan, lead, action }) => {
             // The plan QRdx recommends for most people who print a code:
-            // a soft fill and a label, nothing else.
+            // a soft fill (the foreground at 4 %) and a label, nothing else.
             const recommended = plan === "pro";
             return (
               <article
                 className={cn(
-                  "flex flex-col gap-6 px-4 py-8",
+                  "flex flex-col gap-6",
+                  CELL_PAD,
                   recommended
                     ? "bg-[color-mix(in_oklab,var(--foreground)_4%,var(--background))]"
                     : "bg-background",
@@ -553,20 +569,29 @@ export function PricingSection({
                 key={plan}
               >
                 <div className="flex flex-col gap-1.5">
-                  <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+                  <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold tracking-tight">
                     {planName(plan)}
-                    {recommended && <Badge>{t("cards.recommended")}</Badge>}
+                    {recommended && (
+                      <Badge variant="outline">{t("cards.recommended")}</Badge>
+                    )}
                   </h2>
                   <p className="text-sm text-muted-foreground">
                     {t(`tiers.${plan}.tagline`)}
                   </p>
                 </div>
-                <PriceLine
-                  currency={currency}
-                  interval={interval}
-                  plan={plan}
-                  toggled={toggled}
-                />
+                {/* The plan's code behind its price, or at the cell's foot
+                    in the four-column row (plan-code.tsx). */}
+                <div className="relative">
+                  <PlanCode level={PLAN_CODE_LEVELS[plan]} place="price" />
+                  <div className="relative">
+                    <PriceLine
+                      currency={currency}
+                      interval={interval}
+                      plan={plan}
+                      toggled={toggled}
+                    />
+                  </div>
+                </div>
                 <div className="flex flex-col gap-2">
                   {action.button}
                   {action.caption && (
@@ -577,6 +602,7 @@ export function PricingSection({
                 </div>
                 <hr className="border-border" />
                 <FeatureList items={highlights[plan]} lead={lead} />
+                <PlanCode level={PLAN_CODE_LEVELS[plan]} place="foot" />
               </article>
             );
           })}
@@ -584,9 +610,13 @@ export function PricingSection({
           <EnterpriseCard />
         </div>
 
-        <div className="flex w-full flex-col items-center gap-8 border-t px-10 py-10">
+        {/* Under the plans: three ruled rows rail to rail, the offers, the
+            self-hosting line and the checkout footnote. */}
+        <div className={cn(RAIL_INSET, "flex flex-col divide-y border-t")}>
           {/* Money-back guarantee and non-profit discount (pricing/pricing-offers.tsx) */}
-          <PricingOffers signedIn={isSignedIn} />
+          <div className={CELL_PAD}>
+            <PricingOffers signedIn={isSignedIn} />
+          </div>
 
           {invoices && isSignedIn && (
             <InvoiceRequestDialog
@@ -598,7 +628,12 @@ export function PricingSection({
           )}
 
           {/* Self-hosting: a row under the plans, no box of its own. */}
-          <div className="flex w-full max-w-[80rem] flex-col gap-4 border-t pt-8 md:flex-row md:items-center md:justify-between">
+          <div
+            className={cn(
+              CELL_PAD,
+              "flex flex-col gap-4 md:flex-row md:items-center md:justify-between",
+            )}
+          >
             <div className="flex items-start gap-4">
               <Driver
                 aria-hidden
@@ -641,7 +676,12 @@ export function PricingSection({
               </Button>
             </div>
           </div>
-          <p className="mx-auto max-w-2xl text-center text-xs text-pretty text-muted-foreground">
+          <p
+            className={cn(
+              CELL_PAD,
+              "text-xs text-pretty text-muted-foreground",
+            )}
+          >
             {t(EUR_PRICES ? "footnoteEur" : "footnote")}
           </p>
         </div>
