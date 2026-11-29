@@ -1,5 +1,6 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
 import { Button } from "@repo/design-system/components/ui/button";
+import { cn } from "@repo/design-system/lib/utils";
 import type { Locale } from "@repo/i18n/config";
 import { localizeHref } from "@repo/i18n/paths";
 import { ArrowRight, Eye, ShieldTick } from "iconsax-reactjs";
@@ -7,8 +8,12 @@ import { getTranslations } from "next-intl/server";
 import { SignInLink } from "@/components/auth/sign-in-link";
 import { TypeMarkCardArt, TypeMarkHero } from "@/components/editor/type-mark";
 import { LocaleLink } from "@/components/i18n/locale-link";
+import {
+  CELL_PAD,
+  RAIL_INSET,
+  TEXT_CELL_PAD,
+} from "@/components/sections/frame";
 import { SectionHeader } from "@/components/sections/section-header";
-import { SectionStrip } from "@/components/sections/section-strip";
 import {
   CardGrid,
   LinkCard,
@@ -132,7 +137,6 @@ export async function HostedTypePage({
         }}
       />
       <ToolHero
-        pattern="qr"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: t("crumb"), path: "/qr-code-generator" },
@@ -169,17 +173,18 @@ export async function HostedTypePage({
       </ToolHero>
 
       <section aria-labelledby="how-to" className="flex w-full flex-col">
-        <SectionHeader eyebrow={sections("howTo")} pattern="scan" align="start">
+        <SectionHeader eyebrow={sections("howTo")}>
           <h2 id="how-to" className={SECTION_TITLE}>
             {t("type.howTo", { name: content.name })}
           </h2>
           <p className={SECTION_LEDE}>{content.intro[1]}</p>
         </SectionHeader>
-        <div className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-2">
-          <ol className="flex flex-col gap-4">
+        {/* The steps beside what the page can hold, as one ruled pair. */}
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-2")}>
+          <ol className="flex flex-col divide-y bg-background">
             {content.steps.map((step, index) => (
-              <li key={step} className="flex gap-4">
-                <span className="pt-1 font-mono text-xs text-muted-foreground tabular-nums">
+              <li key={step} className={cn("flex gap-4", CELL_PAD)}>
+                <span className="shrink-0 pt-1 font-mono text-xs text-muted-foreground tabular-nums">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-muted-foreground leading-relaxed">
@@ -188,13 +193,18 @@ export async function HostedTypePage({
               </li>
             ))}
           </ol>
-          <div className="flex min-w-0 flex-col gap-4">
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-4 bg-background",
+              CELL_PAD,
+            )}
+          >
             <h3 className={ITEM_TITLE}>{t("hosted.featuresTitle")}</h3>
             <ul className="border-t">
               {content.features.map((feature) => (
                 <li
                   key={feature.title}
-                  className="flex flex-col gap-1 border-b py-4"
+                  className="flex flex-col gap-1 border-b py-4 last:border-b-0"
                 >
                   <h4 className="text-sm font-medium text-foreground">
                     {feature.title}
@@ -210,12 +220,15 @@ export async function HostedTypePage({
       </section>
 
       <section aria-labelledby="editing" className="flex w-full flex-col">
-        <SectionStrip label={sections("details")} />
-        <div className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-2">
-          <div className="flex flex-col gap-4">
-            <h2 id="editing" className={SECTION_TITLE}>
-              {t("hosted.editTitle")}
-            </h2>
+        <SectionHeader eyebrow={sections("details")}>
+          <h2 id="editing" className={SECTION_TITLE}>
+            {t("hosted.editTitle")}
+          </h2>
+        </SectionHeader>
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-2")}>
+          <div
+            className={cn("flex flex-col gap-4 bg-background", TEXT_CELL_PAD)}
+          >
             {content.editing.map((paragraph) => (
               <p
                 key={paragraph}
@@ -240,7 +253,12 @@ export async function HostedTypePage({
               </span>
             </p>
           </div>
-          <div className="flex min-w-0 flex-col gap-4">
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-4 bg-background",
+              CELL_PAD,
+            )}
+          >
             <h3 className={ITEM_TITLE}>{t("hosted.plansTitle")}</h3>
             <div className="overflow-x-auto border-y border-border">
               <table className="w-full text-sm">
@@ -313,8 +331,6 @@ export async function HostedTypePage({
       <section aria-labelledby="compare" className="flex w-full flex-col">
         <SectionHeader
           eyebrow={sections("comparePlans")}
-          pattern="topo"
-          align="start"
           action={
             staticType && (
               <SectionLink href={`/qr-code-generator/${staticType.type}`}>
@@ -328,7 +344,7 @@ export async function HostedTypePage({
           </h2>
         </SectionHeader>
         {/* The two kinds side by side as one ruled pair, rail to rail. */}
-        <div className="mx-6 grid gap-px bg-border md:grid-cols-2">
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border md:grid-cols-2")}>
           {[
             {
               label: content.compare.staticLabel,
@@ -341,7 +357,7 @@ export async function HostedTypePage({
           ].map((column) => (
             <div
               key={column.label}
-              className="flex flex-col gap-3 bg-background px-4 py-6"
+              className={cn("flex flex-col gap-3 bg-background", TEXT_CELL_PAD)}
             >
               <h3 className={ITEM_TITLE}>{column.label}</h3>
               <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground leading-relaxed">
@@ -360,16 +376,22 @@ export async function HostedTypePage({
       />
 
       <section aria-labelledby="related" className="flex w-full flex-col">
-        <SectionStrip label={sections("related")} />
-        <div className="flex flex-wrap items-end justify-between gap-3 px-10 pt-12 pb-8 md:pt-14">
+        <SectionHeader
+          eyebrow={sections("related")}
+          action={
+            <SectionLink href="/qr-code-generator">
+              {t("type.allTypes", { count: QR_TYPE_SLUGS.length })}
+            </SectionLink>
+          }
+        >
           <h2 id="related" className={SECTION_TITLE}>
             {t("type.related")}
           </h2>
-          <SectionLink href="/qr-code-generator">
-            {t("type.allTypes", { count: QR_TYPE_SLUGS.length })}
-          </SectionLink>
-        </div>
-        <CardGrid count={otherHosted.length + statics.length} className="mx-6">
+        </SectionHeader>
+        <CardGrid
+          count={otherHosted.length + statics.length}
+          className={RAIL_INSET}
+        >
           {otherHosted.map((item) => (
             <LinkCard
               key={item.slug}

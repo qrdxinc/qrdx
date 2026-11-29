@@ -50,6 +50,7 @@ import {
 } from "react";
 import { BrandLoader } from "@/components/brand-loader";
 import { useContentText } from "@/components/i18n/content-text";
+import { CELL_PAD } from "@/components/sections/frame";
 import { useBarcodeIssueText } from "@/components/sections/tools/barcode-issue-text";
 import {
   useTrackBarcodeGenerated,
@@ -121,6 +122,12 @@ export interface BarcodeGeneratorProps {
   footnote?: ReactNode;
   /** Where downloads are counted from (analytics) */
   source?: "generator" | "dashboard";
+  /**
+   * "cards" (the dashboard): two rounded panels. "ruled" (the marketing
+   * pages): two cells of a ruled grid with no radius, which the page insets
+   * by the rails.
+   */
+  layout?: "cards" | "ruled";
 }
 
 const SCAN_CHECK_DELAY_MS = 400;
@@ -1233,19 +1240,29 @@ export function BarcodeGenerator({
   renderActions,
   footnote,
   source = "generator",
+  layout = "cards",
 }: BarcodeGeneratorProps = {}) {
   const t = useTranslations("barcodeTool");
   const state = useBarcodeGenerator({ initial, source });
+  const ruled = layout === "ruled";
+  const panel = ruled
+    ? cn("bg-background", CELL_PAD)
+    : "rounded-xl border border-border bg-card p-5";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <div className="flex flex-col gap-5 rounded-xl border border-border bg-card p-5">
+    <div
+      className={cn(
+        "grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]",
+        ruled ? "gap-px bg-border" : "gap-6",
+      )}
+    >
+      <div className={cn("flex flex-col gap-5", panel)}>
         {formTop}
         <BarcodeContentFields state={state} />
         <BarcodeStyleFields state={state} />
       </div>
 
-      <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-card p-5">
+      <div className={cn("flex min-w-0 flex-col gap-4", panel)}>
         <BarcodePreview state={state} />
         <BarcodeDownloads className="mt-auto" state={state} />
         {renderActions?.(state.current)}

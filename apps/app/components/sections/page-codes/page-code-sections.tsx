@@ -1,5 +1,7 @@
+import { cn } from "@repo/design-system/lib/utils";
 import { getTranslations } from "next-intl/server";
-import { SectionStrip } from "@/components/sections/section-strip";
+import { RAIL_INSET } from "@/components/sections/frame";
+import { SectionHeader } from "@/components/sections/section-header";
 import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { PAGE_CODE_RULES, QR_TYPE_RULES } from "@/lib/i18n/content-rules";
 import { localized } from "@/lib/i18n/content-server";
@@ -49,23 +51,20 @@ export async function TypeCodesSection({
   ]);
   return (
     <section aria-labelledby="designs" className="flex w-full flex-col">
-      <SectionStrip label={sections("designs")} />
-      <div className="flex flex-col gap-8 px-10 py-12 md:py-16">
-        <div className="flex max-w-2xl flex-col gap-2">
-          <h2 id="designs" className={SECTION_TITLE}>
-            {t("typeDesigns", { name })}
-          </h2>
-          <p className={SECTION_LEDE}>
-            {t("sampleNote")} {t("startNote")}
-          </p>
-        </div>
-        <CodeTiles
-          items={codes.map((code) => ({ code }))}
-          label={t("typeDesigns", { name })}
-          heading
-          className="grid-cols-2 md:grid-cols-4"
-        />
-      </div>
+      <SectionHeader eyebrow={sections("designs")}>
+        <h2 id="designs" className={SECTION_TITLE}>
+          {t("typeDesigns", { name })}
+        </h2>
+        <p className={SECTION_LEDE}>
+          {t("sampleNote")} {t("startNote")}
+        </p>
+      </SectionHeader>
+      <CodeTiles
+        items={codes.map((code) => ({ code }))}
+        label={t("typeDesigns", { name })}
+        heading
+        className={cn(RAIL_INSET, "grid-cols-2 md:grid-cols-4")}
+      />
     </section>
   );
 }
@@ -100,7 +99,7 @@ export async function TopicCodeStrip({
       <CodeTiles
         items={codes.map((code) => ({ code }))}
         label={t("topicSamples", { noun: topic.noun })}
-        className="grid-cols-2 sm:grid-cols-4"
+        className="w-full grid-cols-2 border sm:grid-cols-4"
       />
       <p className="text-xs text-muted-foreground text-center text-balance">
         {t("sampleNote")} {t("startNote")}
@@ -110,42 +109,60 @@ export async function TopicCodeStrip({
 }
 
 // Six codes (industries, placements) fill rows of 2, 3 or 6. Seven (one per
-// generator group) go 2, 4 or 7 across, the short last row centred: below
-// lg each tile spans two of twice as many columns, so the row's first tile
-// can start one column in.
-const SEVEN_ACROSS =
-  "grid-cols-4 *:col-span-2 [&>*:nth-child(7)]:col-start-2 sm:grid-cols-8 sm:[&>*:nth-child(7)]:col-start-auto sm:[&>*:nth-child(5)]:col-start-2 lg:grid-cols-7 lg:*:col-span-1 lg:[&>*:nth-child(5)]:col-start-auto";
+// generator group) go 7 across from lg; below it they fill rows of 2 and 4
+// with one empty cell after the last, so no row of the ruled grid is short.
+const SEVEN_ACROSS = "grid-cols-2 sm:grid-cols-4 lg:grid-cols-7";
+
+/** The note under (or, for a row, above) a hub's samples. */
+export async function SampleNote() {
+  const t = await getTranslations("pageCodes");
+  return (
+    <p className="text-xs text-muted-foreground text-center text-balance">
+      {t("sampleNote")} {t("startNote")}
+    </p>
+  );
+}
 
 async function HubStrip({
   items,
   label,
+  row = false,
 }: {
   items: { code: PageCode; label: string }[];
   label: string;
+  /**
+   * The row that closes a hero (ToolHero's `below`): rail to rail, with the
+   * note left to the page (SampleNote, above the row). Otherwise the tiles
+   * float in the hero with a hairline border and the note under them.
+   */
+  row?: boolean;
 }) {
-  const t = await getTranslations("pageCodes");
+  const seven = items.length === 7;
+  const tiles = (
+    <CodeTiles
+      items={items}
+      label={label}
+      compact
+      fillers={seven ? ["lg:hidden"] : undefined}
+      className={cn(
+        seven ? SEVEN_ACROSS : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6",
+        row ? RAIL_INSET : "w-full border",
+      )}
+    />
+  );
+  if (row) return tiles;
   return (
     <div className="flex w-full flex-col items-center gap-3 pt-4">
-      <CodeTiles
-        items={items}
-        label={label}
-        compact
-        className={
-          items.length === 7
-            ? SEVEN_ACROSS
-            : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-        }
-      />
-      <p className="text-xs text-muted-foreground text-center text-balance">
-        {t("sampleNote")} {t("startNote")}
-      </p>
+      {tiles}
+      <SampleNote />
     </div>
   );
 }
 
 /**
  * /qr-code-generator: one code per group, each opening the playground with
- * its design and type (the cards below link every type's page).
+ * its design and type (the cards below link every type's page), as the row
+ * that closes the hero.
  */
 export async function GeneratorHubStrip() {
   const source = GENERATOR_HUB_TYPES.flatMap((type) => {
@@ -158,7 +175,7 @@ export async function GeneratorHubStrip() {
     // The label is the type's name (translated QR type content).
     localized(source, { skip: [...(QR_TYPE_RULES.skip ?? []), "code"] }),
   ]);
-  return <HubStrip items={items} label={t("generatorSamples")} />;
+  return <HubStrip items={items} label={t("generatorSamples")} row />;
 }
 
 /**
@@ -210,23 +227,20 @@ export async function PrintSizePlacements() {
       aria-labelledby="sizes-by-placement"
       className="flex w-full flex-col"
     >
-      <SectionStrip label={sections("sizing")} />
-      <div className="flex flex-col gap-8 px-10 py-12 md:py-16">
-        <div className="flex max-w-2xl flex-col gap-2">
-          <h2 id="sizes-by-placement" className={SECTION_TITLE}>
-            {t("sizesTitle")}
-          </h2>
-          <p className={SECTION_LEDE}>
-            {t("sizesDescription")} {t("sampleNote")}
-          </p>
-        </div>
-        <CodeTiles
-          items={items}
-          label={t("sizesLabel")}
-          heading
-          className="grid-cols-2 md:grid-cols-4"
-        />
-      </div>
+      <SectionHeader eyebrow={sections("sizing")}>
+        <h2 id="sizes-by-placement" className={SECTION_TITLE}>
+          {t("sizesTitle")}
+        </h2>
+        <p className={SECTION_LEDE}>
+          {t("sizesDescription")} {t("sampleNote")}
+        </p>
+      </SectionHeader>
+      <CodeTiles
+        items={items}
+        label={t("sizesLabel")}
+        heading
+        className={cn(RAIL_INSET, "grid-cols-2 md:grid-cols-4")}
+      />
     </section>
   );
 }

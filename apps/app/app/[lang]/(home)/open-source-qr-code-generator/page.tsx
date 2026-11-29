@@ -2,12 +2,10 @@ import { ENTERPRISE_EMAIL } from "@repo/config";
 import { GithubLogo } from "@repo/design-system/components/icons";
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import {
   ArrangeHorizontal,
-  ArrowRight2,
   Book1,
   Code1,
   Driver,
@@ -22,18 +20,30 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import {
+  CELL_PAD,
+  RAIL_INSET,
+  TEXT_CELL_PAD,
+  TEXT_MEASURE,
+} from "@/components/sections/frame";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
+import { SectionHeader } from "@/components/sections/section-header";
 import {
   CardGrid,
   type CardIcon,
   cellClass,
   IconTile,
   LinkCard,
-  SectionHeading,
+  SectionLink,
   textLinkClass,
 } from "@/components/sections/tools/cards";
 import { FaqList } from "@/components/sections/tools/faq-list";
-import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { HeroFacts, ToolHero } from "@/components/sections/tools/tool-hero";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { siteConfig } from "@/config/site";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -138,9 +148,10 @@ const LIBRARY = [
 
 export default async function OpenSourcePage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, sections] = await Promise.all([
     getTranslations({ locale, namespace: "openSource" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
   ]);
   const pageUrl = new URL(localizeHref(PATH, locale), baseUrl).toString();
   const values = { count: FREE.dynamicCodes, pages: FREE.landingPages };
@@ -247,13 +258,13 @@ export default async function OpenSourcePage() {
         }}
       />
       <ToolHero
-        pattern="topo"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: t("crumb"), path: PATH },
         ]}
         title={t("title")}
         intro={[t("intro1"), t("intro2")]}
+        below={<HeroFacts facts={facts} />}
       >
         <div className="flex flex-wrap items-center justify-center gap-2.5">
           <Button asChild>
@@ -269,50 +280,42 @@ export default async function OpenSourcePage() {
             </Link>
           </Button>
         </div>
-        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-          {facts.map((fact) => (
-            <li key={fact} className="inline-flex items-center gap-1.5">
-              <TickCircle aria-hidden className="size-3.5" />
-              {fact}
-            </li>
-          ))}
-        </ul>
       </ToolHero>
 
-      <section
-        aria-labelledby="parts"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="parts"
-          eyebrow={t("partsEyebrow")}
-          title={t("partsTitle")}
-          description={t.rich("partsDescription", {
-            link: (chunks) => externalLink(blob("LICENSING.md"), chunks),
-          })}
-        />
-        <div className="overflow-x-auto rounded-xl border bg-card shadow-sm">
+      <section aria-labelledby="parts" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("partsEyebrow")}>
+          <h2 id="parts" className={SECTION_TITLE}>
+            {t("partsTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>
+            {t.rich("partsDescription", {
+              link: (chunks) => externalLink(blob("LICENSING.md"), chunks),
+            })}
+          </p>
+        </SectionHeader>
+        {/* One table ruled by hairlines, rail to rail, with no box around it. */}
+        <div className={cn(RAIL_INSET, "overflow-x-auto")}>
           <table className="w-full text-left text-sm md:min-w-[40rem]">
-            <thead className="border-b bg-muted/40 text-xs text-muted-foreground">
+            <thead className="font-mono text-xs text-muted-foreground">
               <tr>
-                <th scope="col" className="px-4 py-2.5 font-medium">
+                <th scope="col" className="px-6 py-3 font-normal md:px-8">
                   {t("partsHeader.part")}
                 </th>
                 <th
                   scope="col"
-                  className="hidden px-4 py-2.5 font-medium md:table-cell"
+                  className="hidden px-6 py-3 font-normal md:table-cell md:px-8"
                 >
                   {t("partsHeader.folder")}
                 </th>
-                <th scope="col" className="px-4 py-2.5 font-medium">
+                <th scope="col" className="px-6 py-3 font-normal md:px-8">
                   {t("partsHeader.license")}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y">
+            <tbody className="border-t [&>tr+tr]:border-t">
               {PARTS.map((part) => (
                 <tr key={part.key} className="align-top">
-                  <th scope="row" className="px-4 py-3 font-normal">
+                  <th scope="row" className="px-6 py-4 font-normal md:px-8">
                     <span className="block font-medium text-foreground">
                       {t(`parts.${part.key}Name`)}
                     </span>
@@ -324,10 +327,10 @@ export default async function OpenSourcePage() {
                       {part.folder}
                     </span>
                   </th>
-                  <td className="hidden px-4 py-3 font-mono text-xs text-muted-foreground md:table-cell">
+                  <td className="hidden px-6 py-4 font-mono text-xs text-muted-foreground md:table-cell md:px-8">
                     {part.folder}
                   </td>
-                  <td className="px-4 py-3 md:whitespace-nowrap">
+                  <td className="px-6 py-4 md:whitespace-nowrap md:px-8">
                     {externalLink(part.href, part.license ?? t("eeLicense"))}
                   </td>
                 </tr>
@@ -335,40 +338,42 @@ export default async function OpenSourcePage() {
             </tbody>
           </table>
         </div>
-        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground text-pretty">
-          {t("eeNote")}{" "}
-          {t.rich("eeAgreement", {
-            email: ENTERPRISE_EMAIL,
-            link: (chunks) => (
-              <Link href="/enterprise" className={textLinkClass}>
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
+        <div className={cn(RAIL_INSET, "border-t")}>
+          <p className="max-w-3xl px-6 py-6 text-sm leading-relaxed text-muted-foreground text-pretty md:px-8">
+            {t("eeNote")}{" "}
+            {t.rich("eeAgreement", {
+              email: ENTERPRISE_EMAIL,
+              link: (chunks) => (
+                <Link href="/enterprise" className={textLinkClass}>
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
+        </div>
       </section>
 
-      <section
-        aria-labelledby="ways"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="ways"
-          eyebrow={t("waysEyebrow")}
-          title={t("waysTitle")}
-        />
-        <CardGrid count={ways.length} className="border">
+      <section aria-labelledby="ways" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("waysEyebrow")}>
+          <h2 id="ways" className={SECTION_TITLE}>
+            {t("waysTitle")}
+          </h2>
+        </SectionHeader>
+        <CardGrid count={ways.length} className={RAIL_INSET}>
           {ways.map((way) => (
             <div
               key={way.key}
-              className={cn(cellClass, "flex h-full flex-col gap-3 p-5")}
+              className={cn(cellClass, "flex h-full flex-col gap-3", CELL_PAD)}
             >
               <IconTile icon={way.icon} />
               <div className="flex min-w-0 flex-col gap-1.5">
-                <h3 className="font-medium text-foreground">
-                  {t(`ways.${way.key}Title`)}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+                <h3 className={ITEM_TITLE}>{t(`ways.${way.key}Title`)}</h3>
+                <p
+                  className={cn(
+                    "text-sm leading-relaxed text-muted-foreground text-pretty",
+                    TEXT_MEASURE,
+                  )}
+                >
                   {t(`ways.${way.key}Body`, values)}
                 </p>
               </div>
@@ -388,58 +393,76 @@ export default async function OpenSourcePage() {
         </CardGrid>
       </section>
 
-      <section
-        aria-labelledby="run"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="run"
+      <section aria-labelledby="run" className="flex w-full flex-col">
+        <SectionHeader
           eyebrow={t("runEyebrow")}
-          title={t("runTitle")}
-          description={t("runDescription")}
-        />
+          action={
+            <SectionLink href="/docs/self-hosting">{t("runLink")}</SectionLink>
+          }
+        >
+          <h2 id="run" className={SECTION_TITLE}>
+            {t("runTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("runDescription")}</p>
+        </SectionHeader>
         <ClientMessages namespaces={["codeSnippet"]}>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <CodeSnippet code={DOCKER} label={t("runLabels.docker")} />
-            <CodeSnippet code={LIBRARY} label={t("runLabels.library")} />
+          {/* The two ways to run it, then what to know, as one ruled grid. */}
+          <div
+            className={cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-2")}
+          >
+            {(
+              [
+                [DOCKER, t("runLabels.docker")],
+                [LIBRARY, t("runLabels.library")],
+              ] as const
+            ).map(([code, label]) => (
+              <div
+                key={label}
+                className={cn("min-w-0 bg-background", CELL_PAD)}
+              >
+                <CodeSnippet
+                  code={code}
+                  label={label}
+                  className="h-full rounded-none"
+                />
+              </div>
+            ))}
+            <ul
+              className={cn(
+                "flex flex-col gap-2 bg-background text-sm text-muted-foreground lg:col-span-2",
+                CELL_PAD,
+              )}
+            >
+              {(["signIn", "postgres", "limits"] as const).map((note) => (
+                <li key={note} className="flex items-start gap-2">
+                  <TickCircle
+                    aria-hidden
+                    className="mt-0.5 size-4 shrink-0 text-foreground/70"
+                  />
+                  <span className="max-w-3xl text-pretty">
+                    {t(`runNotes.${note}`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </ClientMessages>
-        <ul className="flex max-w-3xl flex-col gap-2 text-sm text-muted-foreground">
-          {(["signIn", "postgres", "limits"] as const).map((note) => (
-            <li key={note} className="flex items-start gap-2">
-              <TickCircle
-                aria-hidden
-                className="mt-0.5 size-4 shrink-0 text-foreground/70"
-              />
-              <span className="text-pretty">{t(`runNotes.${note}`)}</span>
-            </li>
-          ))}
-        </ul>
-        <Link
-          href="/docs/self-hosting"
-          className="inline-flex w-fit items-center gap-1 text-sm font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-        >
-          {t("runLink")}
-          <ArrowRight2 aria-hidden className="size-3.5" />
-        </Link>
       </section>
 
-      <section
-        aria-labelledby="licenses"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="licenses"
-          eyebrow={t("licenseEyebrow")}
-          title={t("licenseTitle")}
-        />
-        <CardGrid count={licenses.length} className="border">
+      <section aria-labelledby="licenses" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("licenseEyebrow")}>
+          <h2 id="licenses" className={SECTION_TITLE}>
+            {t("licenseTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("licenseNote")}</p>
+        </SectionHeader>
+        <CardGrid count={licenses.length} className={RAIL_INSET}>
           {licenses.map((license) => (
             <div
               key={license.key}
-              className={cn(cellClass, "flex h-full flex-col gap-2 p-5")}
+              className={cn(cellClass, "flex h-full flex-col gap-2", CELL_PAD)}
             >
-              <h3 className="font-medium text-foreground">
+              <h3 className={ITEM_TITLE}>
                 {t(`licenses.${license.key}Title`)}
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
@@ -452,42 +475,47 @@ export default async function OpenSourcePage() {
             </div>
           ))}
         </CardGrid>
-        <p className="text-sm text-muted-foreground">{t("licenseNote")}</p>
       </section>
 
-      <section
-        aria-labelledby="contribute"
-        className="grid w-full gap-8 px-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-12"
-      >
-        <div className="flex flex-col gap-4">
-          <SectionHeading
-            id="contribute"
-            eyebrow={t("contributeEyebrow")}
-            title={t("contributeTitle")}
-            description={t("contributeBody")}
-          />
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {contributeLinks.map((link) => (
-              <li key={link.key}>
-                {externalLink(link.href, t(`contributeLinks.${link.key}`))}
-              </li>
-            ))}
-          </ul>
+      <section aria-labelledby="contribute" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("contributeEyebrow")}>
+          <h2 id="contribute" className={SECTION_TITLE}>
+            {t("contributeTitle")}
+          </h2>
+        </SectionHeader>
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-2")}>
+          <div
+            className={cn("flex flex-col gap-4 bg-background", TEXT_CELL_PAD)}
+          >
+            <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+              {t("contributeBody")}
+            </p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {contributeLinks.map((link) => (
+                <li key={link.key}>
+                  {externalLink(link.href, t(`contributeLinks.${link.key}`))}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div
+            className={cn("flex flex-col gap-2 bg-background", TEXT_CELL_PAD)}
+          >
+            <h3 className={ITEM_TITLE}>{t("stackTitle")}</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+              {t("stackBody")}
+            </p>
+          </div>
         </div>
-        <Card className="h-full gap-2 p-5">
-          <h3 className="font-medium text-foreground">{t("stackTitle")}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-            {t("stackBody")}
-          </p>
-        </Card>
       </section>
 
-      <section
-        aria-labelledby="more"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading id="more" title={t("moreTitle")} />
-        <CardGrid count={more.length} className="border">
+      <section aria-labelledby="more" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("more")}>
+          <h2 id="more" className={SECTION_TITLE}>
+            {t("moreTitle")}
+          </h2>
+        </SectionHeader>
+        <CardGrid count={more.length} className={RAIL_INSET}>
           {more.map(({ href, key, icon }) => (
             <LinkCard
               key={key}
@@ -495,6 +523,7 @@ export default async function OpenSourcePage() {
               icon={icon}
               title={t(`more.${key}Title`)}
               description={t(`more.${key}Body`)}
+              className={CELL_PAD}
             />
           ))}
         </CardGrid>

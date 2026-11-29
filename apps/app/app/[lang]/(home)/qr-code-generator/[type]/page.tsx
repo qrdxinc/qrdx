@@ -1,3 +1,4 @@
+import { cn } from "@repo/design-system/lib/utils";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -5,6 +6,11 @@ import { TypeMarkCardArt, TypeMarkHero } from "@/components/editor/type-mark";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { MockupImage } from "@/components/mockups/mockup-image";
 import { qrTypeGroupImages } from "@/components/mockups/visuals";
+import {
+  CELL_PAD,
+  RAIL_INSET,
+  TEXT_CELL_PAD,
+} from "@/components/sections/frame";
 import { TypeCodesSection } from "@/components/sections/page-codes/page-code-sections";
 import { SectionHeader } from "@/components/sections/section-header";
 import { SectionStrip } from "@/components/sections/section-strip";
@@ -117,7 +123,6 @@ export default async function QrTypePage({ params }: PageProps) {
   return (
     <main className="flex flex-col divide-y divide-border min-h-screen w-full">
       <ToolHero
-        pattern="qr"
         crumbs={[
           { name: common("home"), path: "/" },
           { name: t("crumb"), path: "/qr-code-generator" },
@@ -138,8 +143,10 @@ export default async function QrTypePage({ params }: PageProps) {
         aria-label={t("type.generatorLabel", { name })}
         className="flex w-full flex-col"
       >
+        {/* Try it first: the strip, then the form and the live code as two
+            ruled cells, rail to rail; the hero's h1 names the tool. */}
         <SectionStrip label={sections("generator")} />
-        <div className="px-10 py-10">
+        <div className={RAIL_INSET}>
           <ClientMessages
             namespaces={["typeGenerator", ...CONTENT_FORM_NAMESPACES]}
           >
@@ -151,18 +158,18 @@ export default async function QrTypePage({ params }: PageProps) {
       <TypeCodesSection type={content.type} name={name} />
 
       <section aria-labelledby="how-to" className="flex w-full flex-col">
-        <SectionHeader eyebrow={sections("howTo")} pattern="scan" align="start">
+        <SectionHeader eyebrow={sections("howTo")}>
           <h2 id="how-to" className={SECTION_TITLE}>
             {t("type.howTo", { name })}
           </h2>
           {/* The hero keeps one paragraph so the generator sits above the fold. */}
           <p className={SECTION_LEDE}>{content.intro[1]}</p>
         </SectionHeader>
-        <div className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-2">
-          <ol className="flex flex-col gap-4">
+        <div className={cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-2")}>
+          <ol className="flex flex-col divide-y bg-background">
             {content.steps.map((step, index) => (
-              <li key={step} className="flex gap-4">
-                <span className="pt-1 font-mono text-xs text-muted-foreground tabular-nums">
+              <li key={step} className={cn("flex gap-4", CELL_PAD)}>
+                <span className="shrink-0 pt-1 font-mono text-xs text-muted-foreground tabular-nums">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-muted-foreground leading-relaxed">
@@ -171,61 +178,85 @@ export default async function QrTypePage({ params }: PageProps) {
               </li>
             ))}
           </ol>
-          <MockupImage
-            {...qrTypeGroupImages[content.group]}
-            sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
-            className="aspect-[3/2] object-cover"
-          />
+          <div className={cn("bg-background", CELL_PAD)}>
+            <MockupImage
+              bare
+              {...qrTypeGroupImages[content.group]}
+              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+              className="aspect-[3/2] object-cover"
+            />
+          </div>
         </div>
       </section>
 
       <section aria-labelledby="format" className="flex w-full flex-col">
-        <SectionStrip label={sections("format")} />
-        <div className="flex w-full max-w-3xl flex-col gap-6 px-10 py-12 md:py-16">
+        <SectionHeader eyebrow={sections("format")}>
           <h2 id="format" className={SECTION_TITLE}>
             {t("type.format", { name })}
           </h2>
-          <div className="flex flex-col gap-1.5">
-            <p className="font-mono text-xs text-muted-foreground">
-              {t("type.formatLabel")}
-            </p>
-            <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
-              <code>{payload.format}</code>
-            </pre>
+        </SectionHeader>
+        {/* What the code holds and an example, beside the notes. */}
+        <div
+          className={cn(
+            RAIL_INSET,
+            "grid gap-px bg-border lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]",
+          )}
+        >
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-6 bg-background",
+              CELL_PAD,
+            )}
+          >
+            <div className="flex flex-col gap-1.5">
+              <p className="font-mono text-xs text-muted-foreground">
+                {t("type.formatLabel")}
+              </p>
+              <pre className="overflow-x-auto border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
+                <code>{payload.format}</code>
+              </pre>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <p className="font-mono text-xs text-muted-foreground">
+                {t("type.exampleLabel")}
+              </p>
+              <pre className="overflow-x-auto border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
+                <code>{payload.example}</code>
+              </pre>
+            </div>
           </div>
-          <div className="flex flex-col gap-1.5">
-            <p className="font-mono text-xs text-muted-foreground">
-              {t("type.exampleLabel")}
-            </p>
-            <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
-              <code>{payload.example}</code>
-            </pre>
+          <div className={cn("bg-background", CELL_PAD)}>
+            <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground leading-relaxed">
+              {payload.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
           </div>
-          <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground leading-relaxed">
-            {payload.notes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
       {content.details && (
         <section aria-labelledby="details" className="flex w-full flex-col">
-          <SectionStrip label={sections("details")} />
-          <div className="flex w-full max-w-3xl flex-col gap-6 px-10 py-12 md:py-16">
+          <SectionHeader eyebrow={sections("details")}>
             <h2 id="details" className={SECTION_TITLE}>
               {content.details.title}
             </h2>
-            <div className="flex flex-col gap-3">
-              {content.details.paragraphs.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-muted-foreground leading-relaxed text-pretty"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+          </SectionHeader>
+          <div
+            className={cn(
+              RAIL_INSET,
+              "flex flex-col gap-3 bg-background",
+              TEXT_CELL_PAD,
+            )}
+          >
+            {content.details.paragraphs.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="max-w-[68ch] text-muted-foreground leading-relaxed text-pretty"
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
         </section>
       )}
@@ -233,16 +264,22 @@ export default async function QrTypePage({ params }: PageProps) {
       <FaqList title={t("type.faqTitle", { name })} faqs={content.faqs} />
 
       <section aria-labelledby="related" className="flex w-full flex-col">
-        <SectionStrip label={sections("related")} />
-        <div className="flex flex-wrap items-end justify-between gap-3 px-10 pt-12 pb-8 md:pt-14">
+        <SectionHeader
+          eyebrow={sections("related")}
+          action={
+            <SectionLink href="/qr-code-generator">
+              {t("type.allTypes", { count: QR_TYPE_SLUGS.length })}
+            </SectionLink>
+          }
+        >
           <h2 id="related" className={SECTION_TITLE}>
             {t("type.related")}
           </h2>
-          <SectionLink href="/qr-code-generator">
-            {t("type.allTypes", { count: QR_TYPE_SLUGS.length })}
-          </SectionLink>
-        </div>
-        <CardGrid count={related.length + (hosted ? 1 : 0)} className="mx-6">
+        </SectionHeader>
+        <CardGrid
+          count={related.length + (hosted ? 1 : 0)}
+          className={RAIL_INSET}
+        >
           {hosted && (
             <LinkCard
               href={hostedTypePath(hosted.slug)}

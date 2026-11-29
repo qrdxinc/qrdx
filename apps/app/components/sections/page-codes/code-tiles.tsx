@@ -2,6 +2,8 @@ import { cn } from "@repo/design-system/lib/utils";
 import { getTranslations } from "next-intl/server";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { EASE_CLASS } from "@/components/mockups/motion";
+import { CELL_PAD } from "@/components/sections/frame";
+import { cellClass, cellLinkClass } from "@/components/sections/tools/cards";
 import { OFFICIAL_FRAME_RESOLVER } from "@/lib/community/catalog";
 import { localized } from "@/lib/i18n/content-server";
 import {
@@ -18,9 +20,9 @@ import { getQrType } from "@/lib/qr-types-content";
 // (lib/landing/page-codes): real codes in built-in themes, drawn at build
 // time (app/sample-codes/[file]) and loaded as lazy <img>s in a fixed
 // square, so they cost the first paint nothing and never shift the layout.
-// The tiles stay monochrome and have no box of their own: only the code's
-// preview is boxed, so its quiet zone keeps an edge on a dark page; the
-// codes carry the color.
+// The tiles are cells of a ruled grid, monochrome and without a radius;
+// the codes carry the color. A hairline round each code keeps its quiet
+// zone's edge on a page of the same color.
 
 export interface CodeTileItem {
   code: PageCode;
@@ -71,8 +73,8 @@ async function altText(codes: readonly PageCode[]): Promise<AltText> {
   };
 }
 
-const TILE_LINK =
-  "group flex h-full flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+/** A tile is the whole cell: a soft fill on hover, the focus ring inside it. */
+const TILE_LINK = cn("flex h-full flex-col gap-3", cellLinkClass);
 
 function CodeTile({
   item,
@@ -95,9 +97,9 @@ function CodeTile({
     <LocaleLink
       href={item.href ?? codePlaygroundHref(code)}
       prefetch={false}
-      className={TILE_LINK}
+      className={cn(TILE_LINK, compact ? "p-4 md:p-5" : CELL_PAD)}
     >
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-muted/60 ring-1 ring-foreground/5 transition-[box-shadow] duration-200 group-hover:ring-foreground/15 dark:bg-muted/50">
+      <div className="relative aspect-square">
         <img
           src={image.src}
           alt={alt(code)}
@@ -106,19 +108,13 @@ function CodeTile({
           loading="lazy"
           decoding="async"
           className={cn(
-            "absolute object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+            "absolute inset-[6%] size-[88%] object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
             EASE_CLASS,
-            compact ? "inset-[8%] size-[84%]" : "inset-[12%] size-[76%]",
-            !image.framed && "rounded-[6px]",
+            !image.framed && "ring-1 ring-foreground/10",
           )}
         />
       </div>
-      <div
-        className={cn(
-          "flex min-w-0 flex-col gap-0.5 text-left",
-          compact ? "px-1 pt-2 pb-1" : "px-1 pt-2.5 pb-1",
-        )}
-      >
+      <div className="flex min-w-0 flex-col gap-0.5 text-left">
         {/* Names and themes wrap instead of being cut; a row's tiles
               share its height, so a two-line name never makes them uneven. */}
         <Label className="text-sm font-medium tracking-tight text-pretty break-words text-foreground">
@@ -134,15 +130,18 @@ function CodeTile({
 }
 
 /**
- * A row of sample codes. `heading`: tile names are h3s (inside a section
- * with an h2). `compact`: smaller captions with the theme only, for the
- * six-across hub rows.
+ * A row of sample codes as a ruled grid: the caller sets the columns and
+ * either insets it by the rails (RAIL_INSET) or gives it a hairline border
+ * where it floats. `heading`: tile names are h3s (inside a section with an
+ * h2). `compact`: smaller cells and captions with the theme only, for the
+ * six- and seven-across hub rows.
  */
 export async function CodeTiles({
   items,
   label,
   heading = false,
   compact = false,
+  fillers,
   className,
 }: {
   items: CodeTileItem[];
@@ -150,15 +149,23 @@ export async function CodeTiles({
   label: string;
   heading?: boolean;
   compact?: boolean;
+  /**
+   * Empty cells after the tiles, one per class (say "lg:hidden"), where a
+   * row would otherwise be short and show the grid's hairline color.
+   */
+  fillers?: string[];
   className?: string;
 }) {
   const alt = await altText(items.map((item) => item.code));
   return (
-    <ul aria-label={label} className={cn("grid w-full gap-3", className)}>
+    <ul aria-label={label} className={cn("grid gap-px bg-border", className)}>
       {items.map((item) => (
-        <li key={item.code.id} className="min-w-0">
+        <li key={item.code.id} className={cn(cellClass, "min-w-0")}>
           <CodeTile item={item} heading={heading} compact={compact} alt={alt} />
         </li>
+      ))}
+      {fillers?.map((filler) => (
+        <li key={filler} aria-hidden="true" className={cn(cellClass, filler)} />
       ))}
     </ul>
   );
