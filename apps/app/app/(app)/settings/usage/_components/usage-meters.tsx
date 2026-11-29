@@ -82,6 +82,11 @@ function MeterRow({
       {details.length > 0 && (
         <p className="text-muted-foreground text-xs">{details.join(" · ")}</p>
       )}
+      {meter.detail && (
+        <p className="text-muted-foreground max-w-prose text-xs text-pretty">
+          {meter.detail}
+        </p>
+      )}
       {copy && (
         <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-start sm:justify-between">
           <p className="text-muted-foreground max-w-prose text-sm text-pretty">

@@ -200,8 +200,19 @@ export function CodesCards({
         const inTrash = Boolean(code.deletedAt);
         const isSelected = selection.isSelected(code.id);
         const title = code.title || displayUrl(code.destinationUrl);
-        // Frozen, paused or ended codes say so (row-state.ts).
-        const quiet = needsStatusBadge(code);
+        // Frozen, paused or ended codes say so (row-state.ts): beside the
+        // title, except on phones, where the title keeps its line and the
+        // badges go under it with the short link.
+        const badges = needsStatusBadge(code) && (
+          <StatusBadge
+            ended={code.ended}
+            frozen={code.frozen}
+            held={code.heldForReview}
+            paused={Boolean(code.pausedAt)}
+            status={code.status}
+          />
+        );
+        const detailsLine = shows("shortLink") || shows("destination");
         return (
           <li
             className={cn(
@@ -238,18 +249,20 @@ export function CodesCards({
                   </Link>
                 )}
                 {!inTrash && <FavoriteButton code={code} />}
-                {quiet && (
-                  <StatusBadge
-                    ended={code.ended}
-                    frozen={code.frozen}
-                    held={code.heldForReview}
-                    paused={Boolean(code.pausedAt)}
-                    status={code.status}
-                  />
+                {badges && (
+                  <span className="hidden shrink-0 items-center gap-1.5 sm:flex">
+                    {badges}
+                  </span>
                 )}
               </div>
-              {(shows("shortLink") || shows("destination")) && (
-                <div className="text-muted-foreground mt-0.5 flex min-w-0 items-center gap-1.5 text-xs">
+              {(detailsLine || badges) && (
+                <div
+                  className={cn(
+                    "text-muted-foreground mt-0.5 flex min-w-0 items-center gap-1.5 text-xs max-sm:flex-wrap",
+                    // Only the phone's badges: nothing on wider screens.
+                    !detailsLine && "sm:hidden",
+                  )}
+                >
                   {shows("shortLink") && (
                     <span className="flex min-w-0 shrink items-center gap-0.5">
                       <span className="text-foreground/80 truncate font-mono">
@@ -273,6 +286,11 @@ export function CodesCards({
                           ? t("hostedPage")
                           : displayUrl(code.destinationUrl)}
                       </span>
+                    </span>
+                  )}
+                  {badges && (
+                    <span className="flex shrink-0 items-center gap-1.5 sm:hidden">
+                      {badges}
                     </span>
                   )}
                 </div>

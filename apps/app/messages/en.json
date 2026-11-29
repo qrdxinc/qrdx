@@ -9247,6 +9247,7 @@
             "limitsAndBillingForName": "Limits and billing for {name}.",
             "planUsage": "Plan & usage",
             "countedForName": "Counted for {name}.",
+            "exemptCodes": "{always, plural, one {The # code made before {date} is always kept} other {The # codes made before {date} are always kept}}; only the {counted, number} made since can be frozen.",
             "proPreview": {
               "title": "Pro preview",
               "endsOn": "Ends on {date}.",

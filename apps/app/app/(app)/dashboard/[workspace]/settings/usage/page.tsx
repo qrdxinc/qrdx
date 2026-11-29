@@ -3,23 +3,28 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@repo/design-system/components/ui/alert";
-import { Button } from "@repo/design-system/components/ui/button";
-import { Card as CreditCard, Warning2 } from "iconsax-reactjs";
+import { Warning2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
+import { formatDate } from "@/app/(app)/dashboard/codes/_components/format";
 import { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PlanActions } from "@/app/(app)/settings/usage/_components/plan-actions";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
 import {
+  isReadMeter,
   renewalLine,
   upgradeAction,
 } from "@/app/(app)/settings/usage/_lib/meters";
 import { getPlanUsage } from "@/app/(app)/settings/usage/_lib/plan-usage";
 import { PageSection } from "@/components/app-shell/page-section";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
-import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import {
+  FREEZE_EFFECTIVE_AT,
+  FREEZE_EFFECTIVE_DATE_LABEL,
+} from "@/lib/freeze/rule";
 import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
@@ -39,6 +44,7 @@ export default async function UsagePage({
   searchParams: Promise<{ billing?: string | string[] }>;
 }) {
   const t = await getAppTranslations("app.dashboard.settings.usage.page");
+  const tPreview = await getAppTranslations("nav.proPreview");
   const scope = await requireDashboardScope();
   // Codes frozen over a Free limit (lib/freeze) are brought in line first,
   // so the meter and the notice below agree; a failure never fails the page.
@@ -87,6 +93,25 @@ export default async function UsagePage({
     (!usage.workspace.isTeam ||
       (usage.canChangePlan && subscription.plan === usage.plan));
 
+  // An exempt workspace (lib/freeze): the codes meter says what the keep
+  // page says, so "45 of 10" reads right there too: its codes from before
+  // the date are always kept, and only the later ones can be frozen.
+  const exemptLine =
+    freeze.affected && freeze.exempt && freeze.limit !== null
+      ? t("exemptCodes", {
+          always: freeze.active - freeze.counted,
+          counted: freeze.counted,
+          date: formatDate(FREEZE_EFFECTIVE_AT),
+        })
+      : null;
+  const meters = exemptLine
+    ? usage.meters.map((meter) =>
+        meter.id === "dynamicCodes" && isReadMeter(meter)
+          ? { ...meter, detail: exemptLine }
+          : meter,
+      )
+    : usage.meters;
+
   const planLine = ownPlanApplies
     ? renewalLine(subscription)
     : previewEnds
@@ -118,30 +143,35 @@ export default async function UsagePage({
       <PageSection
         action={
           (usage.hasBillingHistory || upgrade || offerPreview) && (
-            <div className="flex flex-wrap gap-2">
-              {usage.hasBillingHistory && (
-                <Button
-                  asChild
-                  variant={subscription && !upgrade ? "default" : "outline"}
-                >
-                  {/* A route handler that redirects to Polar, so no <Link>. */}
-                  <a href="/settings/portal">
-                    <CreditCard aria-hidden />
-                    {t("manageBilling")}
-                  </a>
-                </Button>
-              )}
-              {upgrade && (
-                <Button asChild variant={subscription ? "outline" : "default"}>
-                  <Link href={upgrade.href}>{upgrade.label}</Link>
-                </Button>
-              )}
-              {offerPreview && (
-                // The note about the preview reads under the button it
-                // describes, not in the plan line across the section.
-                <ProPreviewButton note size="default" source="plan_usage" />
-              )}
-            </div>
+            <PlanActions
+              manageBilling={
+                usage.hasBillingHistory
+                  ? {
+                      label: t("manageBilling"),
+                      primary: subscription !== null && !upgrade,
+                    }
+                  : null
+              }
+              preview={
+                offerPreview
+                  ? {
+                      // Under its button, not in the plan line across the section.
+                      note: tPreview("note", {
+                        freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
+                      }),
+                    }
+                  : null
+              }
+              upgrade={
+                upgrade
+                  ? {
+                      label: upgrade.label,
+                      href: upgrade.href,
+                      primary: subscription === null,
+                    }
+                  : null
+              }
+            />
           )
         }
         description={planLine}
@@ -200,7 +230,7 @@ export default async function UsagePage({
             checkoutOpen: usage.checkoutOpen,
             caps: usage.caps,
           }}
-          meters={usage.meters}
+          meters={meters}
         />
       </PageSection>
     </div>

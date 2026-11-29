@@ -46,6 +46,8 @@ export interface Meter {
   resetsAt?: string;
   /** One short line under the meter */
   note?: string;
+  /** A sentence of its own under that line (why a count reads as it does) */
+  detail?: string;
 }
 
 /** A meter, or why it couldn't be read this time. */
