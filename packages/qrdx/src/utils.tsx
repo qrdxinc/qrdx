@@ -9,8 +9,8 @@ import type {
   ImagePaint,
   ImageSettings,
   LinearGradient,
-  Modules,
   ModuleFinish,
+  Modules,
   PalettePaint,
   QRSVGOptions,
   RadialGradient,
@@ -1461,7 +1461,13 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
   const paletteCircles =
     palette && !artLayer
       ? finished
-        ? generatePaletteFinishedBody(cells, palette, finished, bgColor, paletteOptions)
+        ? generatePaletteFinishedBody(
+            cells,
+            palette,
+            finished,
+            bgColor,
+            paletteOptions
+          )
         : generatePaletteBody(cells, palette, paletteOptions)
       : null;
   const paletteDecoration =

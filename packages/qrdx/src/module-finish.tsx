@@ -155,6 +155,9 @@ function paintColors(paint: ColorConfig | undefined, fallback: string) {
   if (normalized.type === "image") {
     return [normalized.underlay ?? fallback];
   }
+  if (normalized.type === "palette") {
+    return normalized.colors;
+  }
   return normalized.stops.map((stop) => stop.color);
 }
 
@@ -178,6 +181,11 @@ function shadePaint(
   }
   if (normalized.type === "solid") {
     return shade(normalized.color);
+  }
+  // A palette: each colour shaded (utils.tsx draws each colour's layers in
+  // the shades of that colour alone)
+  if (normalized.type === "palette") {
+    return { ...normalized, colors: normalized.colors.map(shade) };
   }
   return {
     ...normalized,

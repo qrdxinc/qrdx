@@ -21,7 +21,7 @@ import {
 } from "../src/palette";
 import { getLayoutMargin } from "../src/qr-shape";
 import type { PaletteMode, PalettePaint, QRProps } from "../types";
-import { PALETTE_MODES } from "../types/constants";
+import { MODULE_FINISHES, PALETTE_MODES } from "../types/constants";
 import { CORNER_EYE_PATTERNS } from "../types/corner-eye";
 import { BODY_PATTERN } from "../types/image-pattern";
 import { PALETTE_PRESETS } from "../types/palettes";
@@ -332,6 +332,99 @@ describe("a palette with the rest of the design", () => {
   );
 });
 
+// ── With a module finish (module-finish.tsx) ───────────────────────────────
+
+const FINISHES = MODULE_FINISHES.filter((finish) => finish !== "flat");
+
+describe("a palette with every module finish", () => {
+  it.each(FINISHES)(
+    "%s decodes with every mode on circle and liquid dots",
+    (finish) => {
+      for (const mode of PALETTE_MODES) {
+        const colors = mode === "tones" ? SHADES : SPECTRUM;
+        for (const bodyPattern of ["circle", "liquid"] as const) {
+          expect(
+            unreadable({ fgColor: paint(colors, mode), finish, bodyPattern }),
+            `${mode} ${bodyPattern}`
+          ).toEqual([]);
+        }
+      }
+      expect(
+        unreadable({ ...PLAIN, fgColor: paint(CANDY, "groups"), finish })
+      ).toEqual([]);
+      expect(
+        unreadable({
+          fgColor: paint(INK, "modules"),
+          finish,
+          bodyPattern: "rounded",
+        })
+      ).toEqual([]);
+    }
+  );
+
+  it.each(BODY_PATTERN.filter((body) => body !== "small-square"))(
+    "%s decodes at its palette floor with gloss and blocks, two seeds",
+    (body) => {
+      const floor = paletteModuleScale(0.5, body);
+      const missed: string[] = [];
+      for (const finish of ["gloss", "blocks"] as const) {
+        for (const seed of [0, 1]) {
+          const misses = unreadable({
+            bodyPattern: body,
+            moduleScale: floor,
+            finish,
+            fgColor: paint(SPECTRUM, "groups", seed),
+          });
+          if (misses.length > 0)
+            missed.push(`${finish} seed ${seed}: ${misses.join(", ")}px`);
+        }
+      }
+      expect(missed).toEqual([]);
+    }
+  );
+
+  it("decodes with a halo, a shadow, a circle code and a frame", () => {
+    const fgColor = paint(SPECTRUM, "groups");
+    expect(
+      unreadable({
+        fgColor,
+        finish: "clay",
+        margin: 4,
+        halo: { color: "#e5e7eb" },
+      })
+    ).toEqual([]);
+    expect(
+      unreadable({
+        fgColor,
+        finish: "keycap",
+        shadow: { color: "#000000", opacity: 0.3 },
+      })
+    ).toEqual([]);
+    expect(
+      unreadable({
+        fgColor,
+        finish: "studs",
+        shape: "circle",
+        margin: 4,
+        bodyPattern: "rounded",
+      })
+    ).toEqual([]);
+    const framed: QRProps = {
+      value: VALUE,
+      size: 256,
+      level: "M",
+      margin: 2,
+      fgColor,
+      finish: "gloss",
+      bodyPattern: "rounded",
+      frame: { style: "banner-bottom", ...FRAME_TEXT },
+    };
+    for (const modulePx of PHONE_MODULE_SIZES) {
+      expect(captureFramed(framed, modulePx), `${modulePx}px`).toBe(VALUE);
+    }
+  });
+});
+
 // ── Sharp renders: resvg, read by jsQR and ZXing ───────────────────────────
 
 const SHARP_VALUES = [
@@ -350,6 +443,22 @@ describe("sharp renders and ZXing", () => {
     [
       "tones, shades, classy-rounded",
       { fgColor: paint(SHADES, "tones"), bodyPattern: "classy-rounded" },
+    ],
+    [
+      "groups, spectrum, liquid, gloss finish",
+      {
+        fgColor: paint(SPECTRUM, "groups"),
+        bodyPattern: "liquid",
+        finish: "gloss",
+      },
+    ],
+    [
+      "modules, candy, rounded, blocks finish",
+      {
+        fgColor: paint(CANDY, "modules"),
+        bodyPattern: "rounded",
+        finish: "blocks",
+      },
     ],
   ];
   for (const [name, style] of cases) {

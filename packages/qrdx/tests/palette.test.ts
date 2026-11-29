@@ -466,6 +466,60 @@ describe("a palette body in the SVG", () => {
   });
 });
 
+// ── With a module finish ───────────────────────────────────────────────────
+
+describe("a palette with a module finish", () => {
+  const props: QRProps = { ...BASE, fgColor: palette(), finish: "gloss" };
+
+  it("draws each color's modules in that color's own shades, the footprint unchanged", () => {
+    const svg = renderSvg(props);
+    expect(svg).toBe(renderSvg(props));
+    const groups =
+      svg.match(/<g data-qrdx-palette="\d"[^>]*>[\s\S]*?<\/g>/g) ?? [];
+    expect(groups).toHaveLength(FOUR.length);
+    const highlights = groups.map(
+      (group) => group.match(/<path[^>]*fill="(#[0-9a-f]{6})"/)?.[1]
+    );
+    // A highlight per color, each a lighter shade of its own color
+    expect(new Set(highlights).size).toBe(FOUR.length);
+    for (const [index, light] of highlights.entries()) {
+      expect(light, FOUR[index]).toBeDefined();
+      expect(light).not.toBe(FOUR[index]);
+      expect(
+        getContrastRatio(light as string, "#ffffff")
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+    // The halo copies the whole finished footprint, uncolored
+    const halo = renderSvg({ ...props, halo: { color: "#e5e7eb" } });
+    const rim = halo.slice(
+      halo.indexOf('data-qrdx-look="halo"'),
+      halo.indexOf('data-qrdx-palette="0"')
+    );
+    expect(rim).not.toContain("data-qrdx-palette");
+    expect(rim).toContain("<path");
+  });
+
+  it("keeps the palette's module-scale floor under a finish and decodes", () => {
+    const liquid: QRProps = {
+      ...props,
+      bodyPattern: "liquid",
+      moduleScale: 0.75,
+    };
+    expect(renderSvg(liquid)).toBe(renderSvg({ ...liquid, moduleScale: 0.85 }));
+    for (const finish of [
+      "gloss",
+      "clay",
+      "keycap",
+      "studs",
+      "blocks",
+    ] as const) {
+      expect(capture({ ...props, finish }, { modulePx: 6 }), finish).toBe(
+        VALUE
+      );
+    }
+  });
+});
+
 // ── The canvas ─────────────────────────────────────────────────────────────
 
 describe("the canvas", () => {

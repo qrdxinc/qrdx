@@ -221,14 +221,6 @@ export {
   getFinishRisk,
 } from "./module-finish";
 export {
-  partMarker,
-  QR_EYE_ATTRIBUTE,
-  QR_PART_ATTRIBUTE,
-  QR_PARTS,
-  type QRPart,
-  type QRPartEye,
-} from "./part-markers";
-export {
   PALETTE_MODULE_SCALE_FLOOR,
   PALETTE_NONE,
   paletteColorsOf,
