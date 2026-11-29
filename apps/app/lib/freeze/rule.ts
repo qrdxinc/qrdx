@@ -158,28 +158,26 @@ export function splitKeptAndFrozen(
         (code) => code.createdAt.getTime() >= effectiveAt.getTime(),
       )
     : input.codes;
-  const affected = applies && counted.length > input.limit;
-  if (!affected) {
+  // "affected" says the rule applies; whether the codes that count fit the
+  // limit decides what is frozen.
+  const affected = applies;
+  if (!affected || counted.length <= input.limit) {
     return { affected, kept: ids(input.codes), frozen: [] };
   }
   const slots = Math.max(0, Math.floor(input.limit));
   const free = counted.filter((code) => !canKeepAgainAt(code.keptLeftAt, now));
   const chosen = free.filter((code) => code.keptOnFreeAt !== null);
   const rest = free.filter((code) => code.keptOnFreeAt === null);
-  const keptIds = new Set(
-    ids(
-      [...[...chosen].sort(byMostScans), ...[...rest].sort(byMostScans)].slice(
-        0,
-        slots,
-      ),
-    ),
-  );
-  for (const code of input.codes) {
-    if (!counted.includes(code)) keptIds.add(code.id);
-  }
+  const ranked = [
+    ...[...chosen].sort(byMostScans),
+    ...[...rest].sort(byMostScans),
+  ].slice(0, slots);
+  const exempt = input.codes.filter((code) => !counted.includes(code));
+  const kept = [...exempt, ...ranked];
+  const keptIds = new Set(ids(kept));
   return {
     affected,
-    kept: ids(input.codes.filter((code) => keptIds.has(code.id))),
+    kept: ids(kept),
     frozen: ids(input.codes.filter((code) => !keptIds.has(code.id))),
   };
 }

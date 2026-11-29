@@ -604,15 +604,6 @@ export async function chooseKeptCodes(
       );
     }
   }
-  const cooldowns = await keptLeftAtOf(keepIds);
-  for (const id of keepIds) {
-    const until = canKeepAgainAt(cooldowns.get(id), now);
-    if (until) {
-      throw new ValidationError(
-        `A code that left the kept set can't be kept again for ${KEPT_COOLDOWN_DAYS} days: this one can be kept again on ${LONG_DAY.format(until)}.`,
-      );
-    }
-  }
   const plan = await getPlanForScope(scope);
   const { limit } = await dynamicCodeLimit(
     { userId: scope.userId, organizationId: scope.organizationId ?? "" },
@@ -630,6 +621,17 @@ export async function chooseKeptCodes(
       throw new ValidationError(`Choose up to ${limit} codes to keep.`);
     }
   }
+  const cooldowns = await keptLeftAtOf(keepIds);
+  for (const id of keepIds) {
+    const until = canKeepAgainAt(cooldowns.get(id), now);
+    if (until) {
+      throw new ValidationError(
+        `A code that left the kept set can't be kept again for ${KEPT_COOLDOWN_DAYS} days: this one can be kept again on ${LONG_DAY.format(until)}.`,
+      );
+    }
+  }
+  // The kept set as it stands, after a sync (a stale row isn't "kept").
+  await syncFreeze(scope, { plan, now });
   const keptBefore = new Set(
     (
       await db
@@ -645,6 +647,9 @@ export async function chooseKeptCodes(
         .set({ keptOnFreeAt: null, ...keepUpdatedAt() })
         .where(and(codesOf(scope), inArray(qrCode.id, part)));
     }
+    // A kept code the owner drops leaves the set now, whatever its scans.
+    const leaving = dropIds.filter((id) => keptBefore.has(id));
+    if (leaving.length > 0) await setKeptLeftAt(leaving, now);
   }
   if (keepIds.length > 0) {
     for (const part of chunks(keepIds)) {

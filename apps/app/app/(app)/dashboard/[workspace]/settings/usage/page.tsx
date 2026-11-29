@@ -6,7 +6,7 @@ import {
 import { Button } from "@repo/design-system/components/ui/button";
 import { Card as CreditCard, Warning2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
-import type { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
+import { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
@@ -23,7 +23,7 @@ import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { syncFreeze } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
-import type { workspaceHref } from "@/lib/workspace-paths";
+import { workspaceHref } from "@/lib/workspace-paths";
 
 export const metadata: Metadata = {
   title: "Plan & usage",

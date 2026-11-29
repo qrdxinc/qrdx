@@ -480,7 +480,8 @@ describe("chooseKeptCodes", () => {
     await chooseKeptCodes(scope, { keep: ["code_1"], drop: ["code_0"] });
     expect(frozenIds()).toEqual(["code_0", "code_2"]);
     await chooseKeptCodes(scope, { keep: [], drop: ["code_1"] });
-    expect(frozenIds()).toEqual(["code_0", "code_1"]);
+    // code_0, code_1 and code_2 all left the kept set by the owner's hand.
+    expect(frozenIds()).toEqual(["code_0", "code_1", "code_2"]);
   });
 
   it("refuses more codes than the limit, and codes that aren't active here", async () => {
@@ -579,7 +580,8 @@ describe("the keep list", () => {
         .map((row) => row.id)
         .sort(),
     ).toEqual(["code_0", "code_1"]);
-    expect(frozenIds()).toEqual(["code_2", "code_3"]);
+    // code_5 left the kept set by the owner's hand; code_2 was displaced.
+    expect(frozenIds()).toEqual(["code_2", "code_5"]);
     await expect(
       chooseKeptCodes(scope, {
         keep: Array.from({ length: LIMIT - 1 }, (_, i) => `code_${i + 2}`),

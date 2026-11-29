@@ -174,7 +174,8 @@ describe("the 7-day cooldown", () => {
     );
     vi.setSystemTime(new Date(NOW.getTime() + 7 * DAY));
     await chooseKeptCodes(scope, { keep: ["code_11"], drop: ["code_0"] });
-    expect(frozenIds()).toEqual(["code_0", "code_10"]);
+    // code_10's cooldown ended the same day, so it takes a slot again too.
+    expect(frozenIds()).toEqual(["code_0", "code_2"]);
   });
 
   it("the set the system picks never starts one, and a kept code can always be dropped", async () => {
@@ -186,8 +187,9 @@ describe("the 7-day cooldown", () => {
     expect(frozenIds()).toEqual(["code_1", "code_2"]);
     // Dropping a kept code is always allowed; it takes no slot back for a week.
     await chooseKeptCodes(scope, { keep: [], drop: ["code_0"] });
-    expect(frozenIds()).toEqual(["code_0", "code_1"]);
-    expect(frozenIds()).not.toContain("code_2");
+    // code_2 is still cooling down, so code_1 takes the slot code_0 left.
+    expect(frozenIds()).toEqual(["code_0", "code_2"]);
+    expect(frozenIds()).not.toContain("code_1");
   });
 
   it("stops the script that rotates every code through the kept set", async () => {
@@ -232,8 +234,9 @@ describe("the 7-day cooldown", () => {
     seedCodes(LIMIT + 2);
     fakeDb.missingColumn("qrCode", "keptLeftAt");
     await syncFreeze(scope);
+    // Without the column a drop can't take a code out of the system's pick.
     await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_11"] });
-    expect(frozenIds()).toEqual(["code_1", "code_11"]);
+    expect(frozenIds()).toEqual(["code_1", "code_2"]);
     await chooseKeptCodes(scope, { keep: ["code_11"], drop: ["code_0"] });
     expect(frozenIds()).toEqual(["code_0", "code_1"]);
   });
