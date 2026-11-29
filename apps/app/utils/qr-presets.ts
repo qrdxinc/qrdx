@@ -1049,6 +1049,39 @@ const library: Record<string, ThemePreset> = {
       },
     },
   },
+  // The body patterns added after qrdx 0.0.67 (29 Nov 2026)
+  crossStitch: {
+    label: "Cross-stitch",
+    category: "playful",
+    tags: ["stitch", "embroidery", "craft", "rose"],
+    styles: {
+      bgColor: "#FFF7ED",
+      fgColor: "#9F1239",
+      eyeColor: "#881337",
+      dotColor: "#881337",
+      bodyPattern: "stitch",
+      cornerEyePattern: "rounded",
+      cornerEyeDotPattern: "rounded",
+      level: "Q",
+      margin: 4,
+    },
+  },
+  pixelArt: {
+    label: "Pixel",
+    category: "bold",
+    tags: ["pixel", "bitmap", "retro", "game"],
+    styles: {
+      bgColor: "#F1F5F9",
+      fgColor: "#0F172A",
+      eyeColor: "#0F172A",
+      dotColor: "#1D4ED8",
+      bodyPattern: "pixel",
+      cornerEyePattern: "square",
+      cornerEyeDotPattern: "square",
+      level: "Q",
+      margin: 4,
+    },
+  },
 };
 
 /**

@@ -50,6 +50,8 @@ export const BODY_CATEGORY: Partial<Record<BodyPattern, ShapeCategory>> = {
   heart: "playful",
   pacman: "playful",
   "circle-mixed": "playful",
+  stitch: "decorative",
+  pixel: "classic",
 };
 
 export const EYE_FEATURED: CornerEyePattern[] = [
