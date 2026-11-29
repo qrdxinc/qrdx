@@ -2,29 +2,38 @@
 
 import { Tick } from "@repo/design-system/components/icons";
 import { Button } from "@repo/design-system/components/ui/button";
+import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import { LocaleLink } from "@/components/i18n/locale-link";
+import { CELL_PAD } from "@/components/sections/frame";
+import { PlanCode } from "@/components/sections/pricing/plan-code";
 import { ENTERPRISE_REPLY } from "@/lib/enterprise";
 
 // The fourth plan column on /pricing: Enterprise is the Business plan under
 // a contract (lib/enterprise.ts), so it has no checkout and no price of its
 // own. Its button goes to /enterprise. Kept apart from the other columns
 // (components/sections/pricing-section.tsx renders it last in the ruled
-// grid, so it paints the same background and padding as they do).
+// grid, so it paints the same background and padding as they do). Its code
+// is drawn at level H, the highest error correction (plan-code.tsx).
 
 const ADDS = ["contract", "replies", "review", "selfHost"] as const;
 
 export function EnterpriseCard() {
   const t = useTranslations("pricing.enterprise");
   return (
-    <article className="flex flex-col gap-6 bg-background px-4 py-8">
+    <article className={cn("flex flex-col gap-6 bg-background", CELL_PAD)}>
       <div className="flex flex-col gap-1.5">
         <h2 className="text-lg font-semibold tracking-tight">{t("name")}</h2>
         <p className="text-sm text-muted-foreground">{t("tagline")}</p>
       </div>
-      <div className="flex flex-col gap-1.5">
-        <p className="text-4xl font-semibold tracking-tight">{t("price")}</p>
-        <p className="text-xs text-muted-foreground">{t("priceNote")}</p>
+      {/* Its code behind the price, or at the cell's foot in the
+          four-column row, like the other plans' (plan-code.tsx). */}
+      <div className="relative">
+        <PlanCode level="H" place="price" />
+        <div className="relative flex flex-col gap-1.5">
+          <p className="text-4xl font-semibold tracking-tight">{t("price")}</p>
+          <p className="text-xs text-muted-foreground">{t("priceNote")}</p>
+        </div>
       </div>
       <div className="flex flex-col gap-2">
         <Button asChild className="w-full" variant="outline">
@@ -61,6 +70,7 @@ export function EnterpriseCard() {
           ))}
         </ul>
       </div>
+      <PlanCode level="H" place="foot" />
     </article>
   );
 }

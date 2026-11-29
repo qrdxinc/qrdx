@@ -6,6 +6,7 @@ import type { SignInOptions } from "@/lib/auth/sign-in-options";
 import { SignInPanel } from "../components/sign-in-panel";
 import { type SocialSignIn, signInErrorMessage } from "./_lib/error-message";
 import type { SignInPageMode } from "./_lib/params";
+import { AuthFrame } from "./auth-frame";
 
 function Heading({
   className,
@@ -28,7 +29,8 @@ function Lead({
 }
 
 /**
- * The sign-in panel on a page: centered, with a way back to the site.
+ * The sign-in panel on a page: in the sign-in frame (auth-frame.tsx), with
+ * a way back to the site.
  * Google, GitHub and the email code all land on `next` (already checked by
  * lib/safe-redirect on the server). `mode` "signup" shows it as the dialog's
  * sign-up (?mode=signup). `options` are the ways in the server offers for
@@ -55,30 +57,22 @@ export function SignInPage({
   const t = useTranslations("app.signIn.signInPage");
   const tErrors = useTranslations("auth.signInErrors");
   return (
-    <main className="bg-background flex min-h-svh flex-col items-center justify-center gap-4 px-4 py-10">
-      <div className="bg-card w-full max-w-sm overflow-hidden rounded-xl border shadow-sm">
-        <SignInPanel
-          callbackURL={() => next}
-          Description={Lead}
-          mode={mode}
-          notice={
-            error
-              ? signInErrorMessage(error, via, tErrors, options)
-              : signedOut
-                ? t("signedOut")
-                : undefined
-          }
-          options={options}
-          redirectTo={next}
-          Title={Heading}
-        />
-      </div>
-      <a
-        className="text-muted-foreground hover:text-foreground inline-flex min-h-10 items-center rounded-sm px-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        href="/"
-      >
-        {t("backToQrdx")}
-      </a>
-    </main>
+    <AuthFrame back={t("backToQrdx")} label={t("pageTitle")}>
+      <SignInPanel
+        callbackURL={() => next}
+        Description={Lead}
+        mode={mode}
+        notice={
+          error
+            ? signInErrorMessage(error, via, tErrors, options)
+            : signedOut
+              ? t("signedOut")
+              : undefined
+        }
+        options={options}
+        redirectTo={next}
+        Title={Heading}
+      />
+    </AuthFrame>
   );
 }

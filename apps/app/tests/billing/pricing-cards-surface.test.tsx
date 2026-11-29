@@ -34,6 +34,19 @@ vi.mock("@/lib/widget-routes/client", () => ({
   },
 }));
 
+// jsdom has no IntersectionObserver, which the plan cells' codes
+// (components/sections/pricing/plan-code.tsx) wait on before loading their
+// frames. One that never reports them in view keeps the frames out of a
+// test about checkout.
+globalThis.IntersectionObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+} as unknown as typeof IntersectionObserver;
+
 const { PricingSection } = await import(
   "@/components/sections/pricing-section"
 );

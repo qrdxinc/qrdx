@@ -1,27 +1,22 @@
 import { cn } from "@repo/design-system/lib/utils";
-import {
-  ArrangeHorizontal,
-  Code1,
-  Driver,
-  Flag,
-  Flash,
-  Gallery,
-  Link21,
-  People,
-  Routing2,
-  ShieldTick,
-} from "iconsax-reactjs";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { ChangelogBody } from "@/components/changelog/changelog-body";
 import { ChangelogPicture } from "@/components/changelog/changelog-picture";
-import { AsciiField } from "@/components/fx";
 import { NpmLagNotice } from "@/components/mdx/npm-status";
-import { IconTile } from "@/components/sections/tools/cards";
+import { ContentHero } from "@/components/sections/blog/content-hero";
+import {
+  ORNAMENT_INK,
+  SectionStrip,
+} from "@/components/sections/section-strip";
+import strip from "@/components/sections/section-strip.module.css";
+import { FRAME_LABEL, ITEM_TITLE } from "@/components/sections/type-scale";
 import { changelogAnchor } from "@/lib/changelog-feed";
 import { pictureUrl } from "@/lib/media";
 import { createMetadata } from "@/lib/metadata";
 import { getNpmLag, type NpmLag } from "@/lib/npm-version";
 import { changelogEntries } from "./entries";
+import { VersionLadder } from "./version-ladder";
 
 export const metadata: Metadata = createMetadata({
   title: "Changelog",
@@ -31,28 +26,12 @@ export const metadata: Metadata = createMetadata({
   ownOgImage: true,
 });
 
-/** Entry icon, picked from its first tag that has one. */
-const TAG_ICONS = {
-  Launch: Flag,
-  "Dynamic codes": Routing2,
-  Community: People,
-  Integrations: Link21,
-  CLI: Code1,
-  Developers: Code1,
-  Performance: Flash,
-  Security: ShieldTick,
-  "Self-hosting": Driver,
-  "Art QR": Gallery,
-  Feature: Flash,
-  UI: ArrangeHorizontal,
-} as const;
-
-function entryIcon(tags: string[] | undefined) {
-  for (const tag of tags ?? []) {
-    if (tag in TAG_ICONS) return TAG_ICONS[tag as keyof typeof TAG_ICONS];
-  }
-  return Flag;
-}
+/**
+ * The timing line down the entries' date column: half-module cells on a
+ * one-module pitch (frame.ts), in the frame's ornament ink.
+ */
+const TIMING_LINE =
+  "bg-[repeating-linear-gradient(to_bottom,currentColor_0_calc(var(--spacing)*1),transparent_calc(var(--spacing)*1)_calc(var(--spacing)*2))]";
 
 function formatDate(date: string): string {
   return new Date(date).toLocaleDateString("en-US", {
@@ -84,89 +63,106 @@ const Page = async () => {
     ),
   );
 
+  const [t, tCommon] = await Promise.all([
+    getTranslations({ locale: "en", namespace: "contentPages.changelog" }),
+    getTranslations({ locale: "en", namespace: "common" }),
+  ]);
+  // The latest versions on the hero's ladder, newest first.
+  const versions = entries
+    .filter((entry) => entry.data.version)
+    .slice(0, 3)
+    .map((entry) => ({
+      version: entry.data.version ?? "",
+      anchor: changelogAnchor(entry.slugs),
+    }));
+
   return (
-    <main className="flex w-full min-h-screen flex-col">
-      <header className="relative w-full overflow-hidden border-b px-10 py-14 md:py-20">
-        <AsciiField
-          variant="wave"
-          density={0.9}
-          className="[mask-image:radial-gradient(ellipse_75%_95%_at_50%_50%,rgba(0,0,0,0.3)_20%,black_55%,transparent_88%)]"
-        />
-        <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Release notes
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
-            Changelog
-          </h1>
-          <p className="text-muted-foreground text-pretty">
-            New features, improvements and fixes in QRdx, newest first.
-          </p>
-        </div>
-      </header>
+    <main className="flex w-full min-h-screen flex-col divide-y divide-border">
+      <ContentHero
+        below={<VersionLadder versions={versions} />}
+        crumbs={[
+          { name: tCommon("home"), path: "/" },
+          { name: t("title"), path: "/changelogs" },
+        ]}
+        intro={t("intro")}
+        title={t("title")}
+      />
 
-      <ol className="mx-auto w-full max-w-5xl px-10 py-10 md:py-16">
-        {entries.map((entry, index) => {
-          const Icon = entryIcon(entry.data.tags);
-          const isLast = index === entries.length - 1;
-          const lags = npmLags.get(entry.url) ?? [];
+      <section aria-label={t("releases")} className="flex w-full flex-col">
+        <SectionStrip label={t("releases")} />
+        {/* Ruled rows rail to rail, on a timing line down the date column. */}
+        <ol className="mx-6">
+          {entries.map((entry) => {
+            const lags = npmLags.get(entry.url) ?? [];
 
-          return (
-            <li
-              key={entry.url}
-              // The app's "What's new" links here (/changelogs#<slug>).
-              id={changelogAnchor(entry.slugs)}
-              className="grid min-w-0 scroll-mt-24 gap-3 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-0"
-            >
-              <div className="flex items-center gap-2 md:flex-col md:items-start md:gap-2 md:pt-1 md:pr-8">
-                <div className="flex items-center gap-2 md:sticky md:top-24 md:flex-col md:items-start">
-                  <time
-                    dateTime={entry.data.date}
-                    className="text-sm font-medium text-foreground"
-                  >
-                    {formatDate(entry.data.date)}
-                  </time>
-                  {entry.data.version && (
-                    <span className="rounded-full border px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                      v{entry.data.version}
-                    </span>
-                  )}
-                  {lags.length > 0 && (
-                    <span className="rounded-full border border-dashed px-2 py-0.5 text-xs text-muted-foreground">
-                      Coming to npm
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div
-                className={cn(
-                  "relative min-w-0 pb-10 md:border-l md:pb-16 md:pl-8",
-                  isLast && "pb-0 md:pb-0",
-                )}
+            return (
+              <li
+                key={entry.url}
+                // The app's "What's new" links here (/changelogs#<slug>).
+                id={changelogAnchor(entry.slugs)}
+                className="grid min-w-0 scroll-mt-24 border-b last:border-b-0 md:grid-cols-[14rem_minmax(0,1fr)]"
               >
-                <span
-                  aria-hidden
-                  className="absolute top-2.5 -left-[4.5px] hidden size-2 rounded-full bg-foreground/40 ring-4 ring-background md:block"
-                />
-                <article className="min-w-0 overflow-hidden rounded-xl border bg-card p-5 shadow-sm sm:p-6 md:p-8">
-                  {entry.data.image && (
-                    <div className="relative -mx-5 -mt-5 mb-6 aspect-video overflow-hidden border-b bg-muted sm:-mx-6 sm:-mt-6 md:-mx-8 md:-mt-8 md:mb-8">
-                      <ChangelogPicture
-                        alt={entry.data.imageAlt ?? ""}
-                        darkSrc={
-                          entry.data.imageDark &&
-                          pictureUrl(entry.data.imageDark)
-                        }
-                        sizes="(min-width: 1024px) 784px, 100vw"
-                        src={pictureUrl(entry.data.image)}
-                      />
-                    </div>
-                  )}
-                  <div className="flex items-start gap-3.5">
-                    <IconTile icon={Icon} />
-                    <div className="flex min-w-0 flex-col gap-1.5">
-                      <h2 className="text-xl font-semibold tracking-tight text-balance md:text-2xl">
+                <div className="relative px-4 pt-8 pb-4 md:py-14 md:pr-0">
+                  <span
+                    aria-hidden
+                    className={cn(
+                      TIMING_LINE,
+                      ORNAMENT_INK,
+                      "absolute inset-y-0 right-0 hidden w-1 translate-x-1/2 md:block",
+                    )}
+                  />
+                  <div className="relative flex flex-wrap items-center gap-x-3 gap-y-1 md:sticky md:top-24 md:flex-col md:items-start md:pr-8">
+                    {/* The entry's mark on the timing line, level with its date. */}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        strip.mark,
+                        "top-1.5 right-0 hidden translate-x-1/2 md:block",
+                      )}
+                    />
+                    <time
+                      dateTime={entry.data.date}
+                      className="text-sm font-medium text-foreground"
+                    >
+                      {formatDate(entry.data.date)}
+                    </time>
+                    {entry.data.version && (
+                      <span className="font-mono text-xs text-muted-foreground">
+                        v{entry.data.version}
+                      </span>
+                    )}
+                    {lags.length > 0 && (
+                      <span
+                        className={cn(FRAME_LABEL, "text-muted-foreground")}
+                      >
+                        {t("comingToNpm")}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <article className="min-w-0 px-4 pb-10 md:px-8 md:py-14">
+                  <div className="max-w-3xl">
+                    {entry.data.image && (
+                      <div className="relative mb-8 aspect-video overflow-hidden border bg-muted">
+                        <ChangelogPicture
+                          alt={entry.data.imageAlt ?? ""}
+                          darkSrc={
+                            entry.data.imageDark &&
+                            pictureUrl(entry.data.imageDark)
+                          }
+                          sizes="(min-width: 1024px) 768px, 100vw"
+                          src={pictureUrl(entry.data.image)}
+                        />
+                      </div>
+                    )}
+                    <div className="flex min-w-0 flex-col gap-2">
+                      <h2
+                        className={cn(
+                          ITEM_TITLE,
+                          "text-xl text-balance md:text-2xl",
+                        )}
+                      >
                         {entry.data.title}
                       </h2>
                       {entry.data.description && (
@@ -175,28 +171,28 @@ const Page = async () => {
                         </p>
                       )}
                     </div>
+                    {entry.data.tags && entry.data.tags.length > 0 && (
+                      <ul
+                        className={cn(
+                          FRAME_LABEL,
+                          "mt-4 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground",
+                        )}
+                      >
+                        {entry.data.tags.map((tag: string) => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="my-8 h-px bg-border" />
+                    <NpmLagNotice lags={lags} />
+                    <ChangelogBody entry={entry} />
                   </div>
-                  {entry.data.tags && entry.data.tags.length > 0 && (
-                    <ul className="mt-4 flex flex-wrap gap-1.5">
-                      {entry.data.tags.map((tag: string) => (
-                        <li
-                          key={tag}
-                          className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground"
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <div className="my-6 h-px bg-border" />
-                  <NpmLagNotice lags={lags} />
-                  <ChangelogBody entry={entry} />
                 </article>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
     </main>
   );
 };

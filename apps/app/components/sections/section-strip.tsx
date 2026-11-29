@@ -176,10 +176,14 @@ export function SectionStrip({
             <span aria-hidden className="text-muted-foreground/40">
               ·
             </span>
-            <span>{label}</span>
+            {/* The label keeps one line; on a narrow screen the ornament gives way first. */}
+            <span className="max-w-[70%] shrink-0 truncate">{label}</span>
           </>
         ) : null}
-        <span className="ml-auto" data-frame="ornament">
+        <span
+          className="ml-auto flex min-w-0 justify-end overflow-clip"
+          data-frame="ornament"
+        >
           {ornament ?? <TimingPattern />}
         </span>
         <span
