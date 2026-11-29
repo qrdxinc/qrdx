@@ -1,8 +1,7 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
 import type { Metadata } from "next";
 import { BlogList } from "@/components/sections/blog/blog-list";
-import { SectionHeader } from "@/components/sections/section-header";
-import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
+import { ToolHero } from "@/components/sections/tools/tool-hero";
 import { baseUrl, createMetadata, siteName } from "@/lib/metadata";
 import { getPublishedPosts, rssAlternateTypes, toPostCard } from "./_lib/posts";
 
@@ -24,7 +23,7 @@ export default function BlogPage() {
   const posts = getPublishedPosts().map(toPostCard);
 
   return (
-    <section className="flex flex-col items-center justify-center w-full min-h-screen">
+    <main className="flex w-full min-h-screen flex-col divide-y divide-border">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -46,24 +45,20 @@ export default function BlogPage() {
           })),
         }}
       />
-      <JsonLd
-        data={breadcrumbSchema([
+      {/* The breadcrumb trail's structured data comes with the hero. */}
+      <ToolHero
+        pattern="noise"
+        crumbs={[
           { name: "Home", path: "/" },
           { name: "Blog", path: "/blog" },
-        ])}
+        ]}
+        title="Blog"
+        intro={[
+          "QR code guides, engineering deep dives and product news from QRdx",
+        ]}
       />
-      <div className="w-full">
-        <SectionHeader eyebrow="Guides and news" pattern="noise">
-          <h1 className="text-4xl md:text-5xl font-medium tracking-tighter text-center">
-            Blog
-          </h1>
-          <p className="text-muted-foreground text-center text-balance font-medium">
-            QR code guides, engineering deep dives and product news from QRdx
-          </p>
-        </SectionHeader>
 
-        <BlogList posts={posts} featureFirst />
-      </div>
-    </section>
+      <BlogList posts={posts} featureFirst name="Guides and news" />
+    </main>
   );
 }

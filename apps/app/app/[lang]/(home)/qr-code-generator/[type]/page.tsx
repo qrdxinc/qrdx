@@ -6,6 +6,8 @@ import { ClientMessages } from "@/components/i18n/client-messages";
 import { MockupImage } from "@/components/mockups/mockup-image";
 import { qrTypeGroupImages } from "@/components/mockups/visuals";
 import { TypeCodesSection } from "@/components/sections/page-codes/page-code-sections";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
 import {
   CardGrid,
   LinkCard,
@@ -18,6 +20,7 @@ import {
   QR_TYPE_ICONS,
 } from "@/components/sections/tools/topic-icons";
 import { TypeGenerator } from "@/components/sections/tools/type-generator";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { HOSTED_TYPE_RULES, QR_TYPE_RULES } from "@/lib/i18n/content-rules";
 import { localizeContent } from "@/lib/i18n/content-server";
 import { localizedMetadata } from "@/lib/i18n/metadata";
@@ -91,7 +94,10 @@ export default async function QrTypePage({ params }: PageProps) {
     return <HostedTypePage content={loaded.hosted} locale={loaded.locale} />;
   }
   const { locale, content, t } = loaded;
-  const common = await getTranslations({ locale, namespace: "common" });
+  const [common, sections] = await Promise.all([
+    getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
+  ]);
 
   const { name, payload } = content;
   const hostedSource = content.hosted
@@ -130,31 +136,34 @@ export default async function QrTypePage({ params }: PageProps) {
       <section
         id="generator"
         aria-label={t("type.generatorLabel", { name })}
-        className="w-full px-10 py-10"
+        className="flex w-full flex-col"
       >
-        <ClientMessages
-          namespaces={["typeGenerator", ...CONTENT_FORM_NAMESPACES]}
-        >
-          <TypeGenerator key={content.type} type={content.type} />
-        </ClientMessages>
+        <SectionStrip label={sections("generator")} />
+        <div className="px-10 py-10">
+          <ClientMessages
+            namespaces={["typeGenerator", ...CONTENT_FORM_NAMESPACES]}
+          >
+            <TypeGenerator key={content.type} type={content.type} />
+          </ClientMessages>
+        </div>
       </section>
 
       <TypeCodesSection type={content.type} name={name} />
 
-      <section className="grid w-full md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
-        <div className="px-10 py-10 flex flex-col gap-4">
-          <h2 className="text-2xl font-medium tracking-tighter">
+      <section aria-labelledby="how-to" className="flex w-full flex-col">
+        <SectionHeader eyebrow={sections("howTo")} pattern="scan" align="start">
+          <h2 id="how-to" className={SECTION_TITLE}>
             {t("type.howTo", { name })}
           </h2>
           {/* The hero keeps one paragraph so the generator sits above the fold. */}
-          <p className="text-muted-foreground leading-relaxed text-pretty">
-            {content.intro[1]}
-          </p>
-          <ol className="flex flex-col gap-3">
+          <p className={SECTION_LEDE}>{content.intro[1]}</p>
+        </SectionHeader>
+        <div className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-2">
+          <ol className="flex flex-col gap-4">
             {content.steps.map((step, index) => (
-              <li key={step} className="flex gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40 font-mono text-xs text-foreground/80">
-                  {index + 1}
+              <li key={step} className="flex gap-4">
+                <span className="pt-1 font-mono text-xs text-muted-foreground tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-muted-foreground leading-relaxed">
                   {step}
@@ -164,17 +173,20 @@ export default async function QrTypePage({ params }: PageProps) {
           </ol>
           <MockupImage
             {...qrTypeGroupImages[content.group]}
-            sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-            className="mt-2 aspect-[3/2] object-cover"
+            sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+            className="aspect-[3/2] object-cover"
           />
         </div>
+      </section>
 
-        <div className="px-10 py-10 flex flex-col gap-4 min-w-0">
-          <h2 className="text-2xl font-medium tracking-tighter">
+      <section aria-labelledby="format" className="flex w-full flex-col">
+        <SectionStrip label={sections("format")} />
+        <div className="flex w-full max-w-3xl flex-col gap-6 px-10 py-12 md:py-16">
+          <h2 id="format" className={SECTION_TITLE}>
             {t("type.format", { name })}
           </h2>
           <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="font-mono text-xs text-muted-foreground">
               {t("type.formatLabel")}
             </p>
             <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
@@ -182,7 +194,7 @@ export default async function QrTypePage({ params }: PageProps) {
             </pre>
           </div>
           <div className="flex flex-col gap-1.5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="font-mono text-xs text-muted-foreground">
               {t("type.exampleLabel")}
             </p>
             <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs font-mono whitespace-pre-wrap break-all">
@@ -198,38 +210,39 @@ export default async function QrTypePage({ params }: PageProps) {
       </section>
 
       {content.details && (
-        <section
-          aria-labelledby="details"
-          className="w-full px-10 py-10 flex flex-col gap-4"
-        >
-          <h2 id="details" className="text-2xl font-medium tracking-tighter">
-            {content.details.title}
-          </h2>
-          <div className="flex max-w-3xl flex-col gap-3">
-            {content.details.paragraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="text-muted-foreground leading-relaxed text-pretty"
-              >
-                {paragraph}
-              </p>
-            ))}
+        <section aria-labelledby="details" className="flex w-full flex-col">
+          <SectionStrip label={sections("details")} />
+          <div className="flex w-full max-w-3xl flex-col gap-6 px-10 py-12 md:py-16">
+            <h2 id="details" className={SECTION_TITLE}>
+              {content.details.title}
+            </h2>
+            <div className="flex flex-col gap-3">
+              {content.details.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-muted-foreground leading-relaxed text-pretty"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
       <FaqList title={t("type.faqTitle", { name })} faqs={content.faqs} />
 
-      <section className="w-full px-10 py-10 flex flex-col gap-5">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-2xl font-semibold tracking-tight">
+      <section aria-labelledby="related" className="flex w-full flex-col">
+        <SectionStrip label={sections("related")} />
+        <div className="flex flex-wrap items-end justify-between gap-3 px-10 pt-12 pb-8 md:pt-14">
+          <h2 id="related" className={SECTION_TITLE}>
             {t("type.related")}
           </h2>
           <SectionLink href="/qr-code-generator">
             {t("type.allTypes", { count: QR_TYPE_SLUGS.length })}
           </SectionLink>
         </div>
-        <CardGrid count={related.length + (hosted ? 1 : 0)}>
+        <CardGrid count={related.length + (hosted ? 1 : 0)} className="mx-6">
           {hosted && (
             <LinkCard
               href={hostedTypePath(hosted.slug)}

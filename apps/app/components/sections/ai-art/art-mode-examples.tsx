@@ -4,6 +4,8 @@
 import { Badge } from "@repo/design-system/components/ui/badge";
 import type { Locale } from "@repo/i18n/config";
 import { getTranslations } from "next-intl/server";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { ART_MODE_EXAMPLES, artModeExampleSrc } from "./art-mode-examples-data";
 
 export async function ArtModeExamples({ locale }: { locale: Locale }) {
@@ -12,25 +14,15 @@ export async function ArtModeExamples({ locale }: { locale: Locale }) {
     namespace: "aiArt.artModes.examples",
   });
   return (
-    <section
-      aria-labelledby="scene-and-photo"
-      className="w-full px-10 py-14 md:px-12 md:py-16"
-    >
-      <div className="mx-auto flex max-w-5xl flex-col gap-8">
-        <div className="flex max-w-2xl flex-col gap-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            {t("eyebrow")}
-          </p>
-          <h2
-            className="text-2xl font-semibold tracking-tight text-balance md:text-3xl"
-            id="scene-and-photo"
-          >
-            {t("title")}
-          </h2>
-          <p className="text-pretty text-muted-foreground">
-            {t("description")}
-          </p>
-        </div>
+    <section aria-labelledby="scene-and-photo" className="flex w-full flex-col">
+      <SectionHeader eyebrow={t("eyebrow")} pattern="scan" align="start">
+        <h2 className={SECTION_TITLE} id="scene-and-photo">
+          {t("title")}
+        </h2>
+        <p className={SECTION_LEDE}>{t("description")}</p>
+      </SectionHeader>
+      <div className="mx-auto w-full max-w-5xl px-10 py-12 md:py-16">
+        {/* The pictures keep their edge: they are the art itself. */}
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {ART_MODE_EXAMPLES.map((example) => (
             <li className="flex flex-col gap-2" key={example.id}>

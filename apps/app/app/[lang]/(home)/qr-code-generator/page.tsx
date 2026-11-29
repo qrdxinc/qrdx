@@ -1,17 +1,21 @@
+import { cn } from "@repo/design-system/lib/utils";
 import { Routing2, Ruler, TableDocument } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { TypeMarkCardArt } from "@/components/editor/type-mark";
+import type { AsciiVariant } from "@/components/fx/ascii-field";
 import { MockupImage } from "@/components/mockups/mockup-image";
 import { qrTypeGroupImages } from "@/components/mockups/visuals";
 import { GeneratorHubStrip } from "@/components/sections/page-codes/page-code-sections";
 import { SectionHeader } from "@/components/sections/section-header";
+import { SectionStrip } from "@/components/sections/section-strip";
 import { CardGrid, LinkCard } from "@/components/sections/tools/cards";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
 import {
   PAGE_TYPE_ICONS,
   QR_TYPE_ICONS,
 } from "@/components/sections/tools/topic-icons";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { isPathAvailable } from "@/lib/feature-availability";
 import { HOSTED_TYPE_RULES, QR_TYPE_RULES } from "@/lib/i18n/content-rules";
 import { localizeContent } from "@/lib/i18n/content-server";
@@ -21,6 +25,18 @@ import { QR_TYPE_GROUPS, QR_TYPES } from "@/lib/qr-types-content";
 import { HOSTED_QR_TYPES, hostedTypePath } from "@/lib/qr-types-content-hosted";
 
 const count = QR_TYPES.length;
+
+/** One backdrop per section, in page order, so neighbours never share one. */
+const PATTERNS: readonly AsciiVariant[] = [
+  "scan",
+  "topo",
+  "ramp",
+  "rain",
+  "halo",
+  "wave",
+  "noise",
+  "qr",
+];
 
 // "QR code types": the home page owns "QR code generator".
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,9 +53,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function QrTypesHubPage() {
   const locale = await requireLocale();
-  const [t, common, { groups, types }, hosted] = await Promise.all([
+  const [t, common, sections, { groups, types }, hosted] = await Promise.all([
     getTranslations({ locale, namespace: "qrGenerator" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "sections" }),
     localizeContent(
       { groups: QR_TYPE_GROUPS, types: QR_TYPES },
       locale,
@@ -67,7 +84,7 @@ export default async function QrTypesHubPage() {
         <GeneratorHubStrip />
       </ToolHero>
 
-      {groups.map((group) => {
+      {groups.map((group, index) => {
         const items = types.filter((item) => item.group === group.id);
         if (items.length === 0) return null;
 
@@ -77,27 +94,32 @@ export default async function QrTypesHubPage() {
             aria-labelledby={`group-${group.id}`}
             className="flex flex-col items-center w-full"
           >
-            <SectionHeader>
+            <SectionHeader
+              eyebrow={sections("generators")}
+              pattern={PATTERNS[index % PATTERNS.length]}
+            >
               <h2
                 id={`group-${group.id}`}
-                className="text-2xl md:text-3xl font-medium tracking-tighter text-center text-balance"
+                className={cn(SECTION_TITLE, "text-center")}
               >
                 {group.title}
               </h2>
-              <p className="text-muted-foreground text-center text-balance font-medium text-sm">
+              <p className={cn(SECTION_LEDE, "text-center text-balance")}>
                 {group.description}
               </p>
             </SectionHeader>
-            <div className="w-full px-10 py-10 grid gap-6 lg:grid-cols-3">
+            <div className="w-full px-10 py-12 grid gap-8 md:py-16 lg:grid-cols-3">
               <MockupImage
                 {...qrTypeGroupImages[group.id]}
                 sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 100vw"
                 className="aspect-[3/2] object-cover lg:sticky lg:top-24 lg:self-start"
               />
+              {/* The ruled grid sits beside the picture, so it keeps a
+                  hairline around it. */}
               <CardGrid
                 count={items.length}
                 max={2}
-                className="min-w-0 lg:col-span-2"
+                className="min-w-0 border lg:col-span-2"
               >
                 {items.map((item) => (
                   <LinkCard
@@ -123,50 +145,49 @@ export default async function QrTypesHubPage() {
         aria-labelledby="hosted"
         className="flex flex-col items-center w-full"
       >
-        <SectionHeader>
-          <h2
-            id="hosted"
-            className="text-2xl md:text-3xl font-medium tracking-tighter text-center text-balance"
-          >
+        <SectionHeader
+          eyebrow={sections("hostedPages")}
+          pattern={PATTERNS[groups.length % PATTERNS.length]}
+        >
+          <h2 id="hosted" className={cn(SECTION_TITLE, "text-center")}>
             {t("hub.hostedTitle")}
           </h2>
-          <p className="text-muted-foreground text-center text-balance font-medium text-sm">
+          <p className={cn(SECTION_LEDE, "text-center text-balance")}>
             {t("hub.hostedDescription")}
           </p>
         </SectionHeader>
-        <div className="w-full px-10 py-10">
-          <CardGrid count={hosted.length + 1}>
-            {hosted.map((item) => (
-              <LinkCard
-                key={item.slug}
-                href={hostedTypePath(item.slug)}
-                art={
-                  <TypeMarkCardArt
-                    fallbackIcon={PAGE_TYPE_ICONS[item.page]}
-                    pageType={item.page}
-                  />
-                }
-                title={t("hub.cardTitle", { name: item.name })}
-                description={item.summary}
-              />
-            ))}
+        <CardGrid count={hosted.length + 1} className="mx-6">
+          {hosted.map((item) => (
             <LinkCard
-              href="/qr-codes-on/menus"
+              key={item.slug}
+              href={hostedTypePath(item.slug)}
               art={
                 <TypeMarkCardArt
-                  fallbackIcon={PAGE_TYPE_ICONS.menu}
-                  pageType="menu"
+                  fallbackIcon={PAGE_TYPE_ICONS[item.page]}
+                  pageType={item.page}
                 />
               }
-              title={t("hub.menuTitle")}
-              description={t("hub.menuDescription")}
+              title={t("hub.cardTitle", { name: item.name })}
+              description={item.summary}
             />
-          </CardGrid>
-        </div>
+          ))}
+          <LinkCard
+            href="/qr-codes-on/menus"
+            art={
+              <TypeMarkCardArt
+                fallbackIcon={PAGE_TYPE_ICONS.menu}
+                pageType="menu"
+              />
+            }
+            title={t("hub.menuTitle")}
+            description={t("hub.menuDescription")}
+          />
+        </CardGrid>
       </section>
 
-      <section aria-label={t("hub.moreTools")} className="w-full px-10 py-10">
-        <CardGrid count={3}>
+      <section aria-label={t("hub.moreTools")} className="flex w-full flex-col">
+        <SectionStrip label={sections("moreTools")} />
+        <CardGrid count={3} className="mx-6">
           <LinkCard
             href="/dynamic-qr-code"
             icon={Routing2}

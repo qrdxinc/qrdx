@@ -1,4 +1,3 @@
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import { ArrowRight2, TickCircle } from "iconsax-reactjs";
@@ -10,13 +9,19 @@ import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink as Link, LocaleLink } from "@/components/i18n/locale-link";
 import { McpTerminal } from "@/components/mockups/mcp-terminal";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
+import { SectionHeader } from "@/components/sections/section-header";
 import {
   IconTile,
-  SectionHeading,
+  ruledGridClass,
   textLinkClass,
 } from "@/components/sections/tools/cards";
 import { FaqList } from "@/components/sections/tools/faq-list";
 import { ToolHero } from "@/components/sections/tools/tool-hero";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 import { MCP_RULES } from "@/lib/i18n/content-rules";
 import { localizeContent } from "@/lib/i18n/content-server";
 import { localizedMetadata } from "@/lib/i18n/metadata";
@@ -142,79 +147,72 @@ export default async function McpPage() {
         </div>
       </ToolHero>
 
-      <section
-        aria-labelledby="prompts"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="prompts"
+      <section aria-labelledby="prompts" className="flex w-full flex-col">
+        <SectionHeader
           eyebrow={t("promptsEyebrow")}
-          title={t("promptsTitle")}
-          description={t("promptsDescription")}
-        />
-        <ClientMessages namespaces={["mcp.connect"]}>
-          <ClientContent data={CLIENT_CONTENT}>
-            <Suspense
-              fallback={
-                <McpPromptGalleryView
-                  url={MCP_URL}
-                  pageUrl={pageUrl}
-                  tab="claude"
-                />
-              }
-            >
-              <McpPromptGallery url={MCP_URL} pageUrl={pageUrl} />
-            </Suspense>
-          </ClientContent>
-        </ClientMessages>
+          pattern="scan"
+          align="start"
+        >
+          <h2 id="prompts" className={SECTION_TITLE}>
+            {t("promptsTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("promptsDescription")}</p>
+        </SectionHeader>
+        <div className="px-10 py-12 md:py-16">
+          <ClientMessages namespaces={["mcp.connect"]}>
+            <ClientContent data={CLIENT_CONTENT}>
+              <Suspense
+                fallback={
+                  <McpPromptGalleryView
+                    url={MCP_URL}
+                    pageUrl={pageUrl}
+                    tab="claude"
+                  />
+                }
+              >
+                <McpPromptGallery url={MCP_URL} pageUrl={pageUrl} />
+              </Suspense>
+            </ClientContent>
+          </ClientMessages>
+        </div>
       </section>
 
-      <section
-        aria-labelledby="how"
-        className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center"
-      >
-        <div className="flex min-w-0 flex-col gap-8">
-          <SectionHeading
-            id="how"
-            eyebrow={t("howEyebrow")}
-            title={t("howTitle")}
-            description={t("howDescription")}
-          />
-          <ol className="flex flex-col gap-3">
+      <section aria-labelledby="how" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("howEyebrow")} pattern="qr" align="start">
+          <h2 id="how" className={SECTION_TITLE}>
+            {t("howTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("howDescription")}</p>
+        </SectionHeader>
+        <div className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center">
+          <ol className="flex min-w-0 flex-col border-t">
             {content.steps.map((step, index) => (
-              <li key={step.title}>
-                <Card className="flex-row gap-4 p-4">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full border bg-muted/40 font-mono text-sm text-foreground/80">
-                    {index + 1}
-                  </span>
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <h3 className="font-medium text-foreground">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-                      {step.body}
-                    </p>
-                  </div>
-                </Card>
+              <li key={step.title} className="flex gap-4 border-b py-5">
+                <span className="pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h3 className={ITEM_TITLE}>{step.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
+                    {step.body}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>
+          <McpTerminal mcpUrl={MCP_URL} />
         </div>
-        <McpTerminal mcpUrl={MCP_URL} />
       </section>
 
-      <section
-        aria-labelledby="setup"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="setup"
-          eyebrow={t("setupEyebrow")}
-          title={t("setupTitle")}
-          description={t("setupDescription")}
-        />
+      <section aria-labelledby="setup" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("setupEyebrow")} pattern="topo" align="start">
+          <h2 id="setup" className={SECTION_TITLE}>
+            {t("setupTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>{t("setupDescription")}</p>
+        </SectionHeader>
         <ClientMessages namespaces={["codeSnippet"]}>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 px-10 py-12 md:py-16">
             <CodeSnippet code={MCP_URL} label={t("setupUrl")} wrap />
             <div className="grid gap-4 lg:grid-cols-2">
               {SETUP_SNIPPETS.map((snippet) => (
@@ -230,72 +228,64 @@ export default async function McpPage() {
         </ClientMessages>
       </section>
 
-      <section
-        aria-labelledby="tools"
-        className="flex w-full flex-col gap-8 px-10 py-12 md:py-16"
-      >
-        <SectionHeading
-          id="tools"
-          eyebrow={t("toolsEyebrow")}
-          title={t("toolsTitle")}
-          description={t.rich("toolsDescription", {
-            count: MCP_TOOLS.length,
-            link: (chunks) => (
-              <Link href="/docs/developers/mcp" className={textLinkClass}>
-                {chunks}
-              </Link>
-            ),
-          })}
-        />
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="tools" className="flex w-full flex-col">
+        <SectionHeader eyebrow={t("toolsEyebrow")} pattern="ramp" align="start">
+          <h2 id="tools" className={SECTION_TITLE}>
+            {t("toolsTitle")}
+          </h2>
+          <p className={SECTION_LEDE}>
+            {t.rich("toolsDescription", {
+              count: MCP_TOOLS.length,
+              link: (chunks) => (
+                <Link href="/docs/developers/mcp" className={textLinkClass}>
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
+        </SectionHeader>
+        {/* One ruled grid of tools, rail to rail; the first spans the row. */}
+        <ul className={cn("mx-6", ruledGridClass(content.tools.length - 1))}>
           {content.tools.map((tool, index) => (
             <li
               key={tool.name}
               className={cn(
-                "min-w-0",
-                index === 0 && "sm:col-span-2 lg:col-span-3",
+                "flex h-full min-w-0 flex-col gap-3 bg-background p-5",
+                index === 0 &&
+                  "sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-start lg:gap-5",
               )}
             >
-              <Card
-                className={cn(
-                  "h-full gap-3 p-5",
-                  index === 0 && "lg:flex-row lg:items-start lg:gap-5",
-                )}
-              >
-                <IconTile icon={tool.icon} />
-                <div className="flex min-w-0 flex-col gap-1.5">
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <h3 className="font-medium text-foreground">
-                      {tool.title}
-                    </h3>
-                    <code className="rounded-full border bg-muted/40 px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                      {tool.name}
-                    </code>
-                    <span
-                      className={cn(
-                        "rounded-full border px-2 py-0.5 text-xs",
-                        tool.needsKey || tool.needsSignIn
-                          ? "border-foreground/20 text-foreground"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      {tool.needsKey
-                        ? t("toolNeedsKey")
-                        : tool.needsSignIn
-                          ? t("toolNeedsSignIn")
-                          : t("toolNoKey")}
-                    </span>
-                  </div>
-                  <p
+              <IconTile icon={tool.icon} />
+              <div className="flex min-w-0 flex-col gap-1.5">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <h3 className={ITEM_TITLE}>{tool.title}</h3>
+                  <code className="rounded-full border bg-muted/40 px-2 py-0.5 font-mono text-xs text-muted-foreground">
+                    {tool.name}
+                  </code>
+                  <span
                     className={cn(
-                      "text-sm leading-relaxed text-muted-foreground text-pretty",
-                      index === 0 && "max-w-3xl",
+                      "rounded-full border px-2 py-0.5 text-xs",
+                      tool.needsKey || tool.needsSignIn
+                        ? "border-foreground/20 text-foreground"
+                        : "text-muted-foreground",
                     )}
                   >
-                    {tool.description}
-                  </p>
+                    {tool.needsKey
+                      ? t("toolNeedsKey")
+                      : tool.needsSignIn
+                        ? t("toolNeedsSignIn")
+                        : t("toolNoKey")}
+                  </span>
                 </div>
-              </Card>
+                <p
+                  className={cn(
+                    "text-sm leading-relaxed text-muted-foreground text-pretty",
+                    index === 0 && "max-w-3xl",
+                  )}
+                >
+                  {tool.description}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
