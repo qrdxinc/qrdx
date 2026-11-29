@@ -1,12 +1,47 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { AsciiFrames } from "@/components/fx/ascii-frames";
 import { ScreenFrame } from "@/components/screen-frame";
 import still from "@/generated/ascii/signin-resolve.still";
 
 const source = () =>
   import("@/generated/ascii/signin-resolve").then((m) => m.default);
+
+/**
+ * Where the code's ink sits in the set, in CSS px: the still frame's
+ * inked cells (every frame of the set stays inside them).
+ */
+const INK = (() => {
+  let left = still.cols;
+  let right = -1;
+  let top = still.rows;
+  let bottom = -1;
+  still.lines.forEach((line, row) => {
+    Array.from(line).forEach((glyph, col) => {
+      if (glyph === " ") return;
+      left = Math.min(left, col);
+      right = Math.max(right, col);
+      top = Math.min(top, row);
+      bottom = Math.max(bottom, row);
+    });
+  });
+  return {
+    x: left * still.cellW,
+    y: top * still.cellH,
+    width: (right - left + 1) * still.cellW,
+    height: (bottom - top + 1) * still.cellH,
+  };
+})();
+
+const CODE_BOX = {
+  "--box-w": `${still.cols * still.cellW}px`,
+  "--box-h": `${still.rows * still.cellH}px`,
+  "--ink-x": `${INK.x}px`,
+  "--ink-y": `${INK.y}px`,
+  "--ink-w": `${INK.width}px`,
+  "--ink-h": `${INK.height}px`,
+} as CSSProperties;
 
 /**
  * The sign-in pages' layout: the marketing frame (screen-frame.tsx) around
@@ -16,6 +51,11 @@ const source = () =>
  * bottom, the way back to the site. Layout only: the rows inside are the
  * same panels the sign-in dialog shows, without their mark (the code above
  * stands in for it).
+ *
+ * The code is drawn on the page in the light theme. In the dark one it
+ * sits on a white sticker, cropped to its ink with a four-module quiet
+ * zone, so a phone reads dark modules on a light ground, as on the 404's
+ * card.
  */
 export function AuthFrame({
   label,
@@ -39,7 +79,20 @@ export function AuthFrame({
     >
       <div className="w-full border bg-background md:max-w-[25rem]">
         <div className="flex justify-center overflow-hidden border-b py-5">
-          <AsciiFrames className="shrink-0" source={source} still={still} />
+          <div className="shrink-0 dark:rounded-[18px] dark:bg-white dark:p-4">
+            <div
+              className="relative h-(--box-h) w-(--box-w) overflow-hidden dark:h-(--ink-h) dark:w-(--ink-w)"
+              style={CODE_BOX}
+            >
+              <div className="absolute top-0 left-0 dark:-top-(--ink-y) dark:-left-(--ink-x)">
+                <AsciiFrames
+                  className="dark:text-neutral-950"
+                  source={source}
+                  still={still}
+                />
+              </div>
+            </div>
+          </div>
         </div>
         {children}
         <a
