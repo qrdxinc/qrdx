@@ -7286,7 +7286,9 @@
           "failedToConnectIntegration": "Failed to connect integration",
           "nameDisconnectedAndQrdxsAccess": "{name} disconnected and QRdx's access revoked",
           "nameDisconnected": "{name} disconnected",
-          "failedToDisconnectIntegration": "Failed to disconnect integration"
+          "failedToDisconnectIntegration": "Failed to disconnect integration",
+          "connectNotFinished": "{name} didn't finish connecting",
+          "connectNotFinishedHint": "If {name} showed its own page after you signed in, try again here. You're signed in to {name} by then, so it should go straight to asking for access."
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Send form responses to {name}",
@@ -9949,7 +9951,8 @@
           "continueWithGoogle": "Continue with Google",
           "continueWithGithub": "Continue with GitHub",
           "youllReviewThesePermissionsBefore": "You'll review these permissions before anything is shared.",
-          "continueToSignIn": "Continue to sign in"
+          "continueToSignIn": "Continue to sign in",
+          "otherWaysToSignIn": "Other ways to sign in"
         },
         "oauthConsent": {
           "thisLinkCantBeUsed": "This link can't be used",

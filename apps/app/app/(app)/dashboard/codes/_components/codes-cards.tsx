@@ -157,7 +157,8 @@ export function ScansPill({
         {formatNumber(code.scanCount)}
       </span>
       {recent > 0 && (
-        <span className="text-muted-foreground inline-flex items-center gap-1 border-l pl-1.5">
+        // Phones show the count alone, so the title keeps its room.
+        <span className="text-muted-foreground inline-flex items-center gap-1 border-l pl-1.5 max-sm:hidden">
           <Sparkline height={14} values={values} width={32} />
           7d
         </span>

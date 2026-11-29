@@ -1,12 +1,5 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
-import {
   Empty,
   EmptyContent,
   EmptyDescription,
@@ -26,6 +19,7 @@ import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes
 import { getTeam } from "@/app/(app)/dashboard/team/_lib/queries";
 import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/upgrade-plan-button";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageSection } from "@/components/app-shell/page-section";
 import { CopyButton } from "@/components/copy-button";
 import {
   clientTools,
@@ -125,19 +119,14 @@ export default async function ClientPortalSettingsPage() {
         <p className="bg-muted/40 rounded-lg border p-4 text-sm text-pretty">
           {t("theClientPortalIsOff")}
         </p>
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("clients")}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <PortalClientsManager
-              canEdit={false}
-              canInvite={false}
-              clients={clients}
-              folders={stored}
-            />
-          </CardContent>
-        </Card>
+        <PageSection title={t("clients")}>
+          <PortalClientsManager
+            canEdit={false}
+            canInvite={false}
+            clients={clients}
+            folders={stored}
+          />
+        </PageSection>
       </div>
     );
   }
@@ -198,7 +187,7 @@ export default async function ClientPortalSettingsPage() {
   const canEditBrand = can(scope.role, "workspace.update");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       {header}
 
       {!allowed && (
@@ -212,14 +201,11 @@ export default async function ClientPortalSettingsPage() {
         </div>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("portalAddress")}</CardTitle>
-          <CardDescription className="text-pretty">
-            {t("clientsSignInHereWith")}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex items-center gap-1">
+      <PageSection
+        description={t("clientsSignInHereWith")}
+        title={t("portalAddress")}
+      >
+        <div className="flex items-center gap-1">
           <code className="bg-muted/50 min-w-0 flex-1 truncate rounded-md border px-3 py-2 font-mono text-xs">
             {portalUrl}
           </code>
@@ -238,43 +224,34 @@ export default async function ClientPortalSettingsPage() {
               <ExportSquare />
             </a>
           </Button>
-        </CardContent>
-      </Card>
+        </div>
+      </PageSection>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("branding")}</CardTitle>
-          <CardDescription className="text-pretty">
-            {t("thePortalShowsThisName")}
-            {canEditBrand
-              ? ""
-              : ` ${forbiddenMessage(scope.role, "workspace.update")}`}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <PortalBrandingForm
-            brand={brand}
-            canEdit={canEditBrand && allowed}
-            fallback={{ name: team.name, logo: team.logo }}
-          />
-        </CardContent>
-      </Card>
+      <PageSection
+        description={`${t("thePortalShowsThisName")}${
+          canEditBrand
+            ? ""
+            : ` ${forbiddenMessage(scope.role, "workspace.update")}`
+        }`}
+        title={t("branding")}
+      >
+        <PortalBrandingForm
+          brand={brand}
+          canEdit={canEditBrand && allowed}
+          fallback={{ name: team.name, logo: team.logo }}
+        />
+      </PageSection>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("clients")}</CardTitle>
-          <CardDescription className="text-pretty">
-            {t("clientsArentMembersOfThe")}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <PortalClientsManager
-            canInvite={allowed}
-            clients={clients}
-            folders={folders}
-          />
-        </CardContent>
-      </Card>
+      <PageSection
+        description={t("clientsArentMembersOfThe")}
+        title={t("clients")}
+      >
+        <PortalClientsManager
+          canInvite={allowed}
+          clients={clients}
+          folders={folders}
+        />
+      </PageSection>
     </div>
   );
 }

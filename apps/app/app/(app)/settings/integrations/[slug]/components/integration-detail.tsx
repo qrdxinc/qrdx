@@ -4,6 +4,11 @@
 import { TWO_FACTOR_REQUIRED_MESSAGE } from "@repo/auth/workspace-two-factor-rules";
 import { Tick } from "@repo/design-system/components/icons";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@repo/design-system/components/ui/alert";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Separator } from "@repo/design-system/components/ui/separator";
@@ -41,6 +46,11 @@ import {
   disconnectIntegrationAction,
 } from "../../actions";
 import { ApiKeyConnect } from "./api-key-connect";
+import {
+  rememberConnectStart,
+  tabStorage,
+  takeUnfinishedConnect,
+} from "./connect-pending";
 import { ConnectedAccountPanel } from "./connected-account-panel";
 import {
   DataConnectionPanel,
@@ -116,6 +126,9 @@ export function IntegrationDetail({
   const searchParams = useSearchParams();
   const { withConfirmation } = useConfirmation();
   const [isLoading, setIsLoading] = useState(false);
+  // A sign-in Enable started in this tab came back without connecting
+  // (connect-pending.ts): the page says how to try again.
+  const [unfinished, setUnfinished] = useState(false);
   const hasShortLinks = hasCapability(capabilities, "short-link-provider");
   const canOAuth = oauthConfigured ?? isConfigured;
   const accountKind = isShortLinkProvider(slug)
@@ -168,6 +181,33 @@ export function IntegrationDetail({
     }
   }, [searchParams, slug, name, router, t]);
 
+  const working = isConnected && status !== "error";
+  useEffect(() => {
+    const check = () => {
+      if (searchParams.get(CONFIRM_RETURN_PARAM)) return;
+      const unfinishedConnect = takeUnfinishedConnect(tabStorage(), slug, {
+        now: Date.now(),
+        returned: Boolean(
+          searchParams.get("success") || searchParams.get("error"),
+        ),
+        connected: working,
+      });
+      // Only ever turns it on: the check forgets what it read, so a second
+      // run (Strict Mode) mustn't turn the hint off again.
+      if (unfinishedConnect) setUnfinished(true);
+    };
+    check();
+    // Back from the provider's page, the browser can restore this page as it
+    // was left, Enable still loading, without running effects again.
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      setIsLoading(false);
+      check();
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, [searchParams, slug, working]);
+
   const handleConnect = async () => {
     if (!canOAuth) {
       toast.error(t("nameIsntAvailableRightNow", { name }));
@@ -185,6 +225,8 @@ export function IntegrationDetail({
         // Cancelled, or still not confirmed (the dialog said so).
         setIsLoading(false);
       } else if ("url" in result && result.url) {
+        setUnfinished(false);
+        rememberConnectStart(tabStorage(), slug, Date.now());
         window.location.href = result.url;
       } else {
         toast.error(t("failedToInitiateConnection"));
@@ -389,6 +431,16 @@ export function IntegrationDetail({
             ) : null}
           </div>
         </div>
+
+        {unfinished && !working && (
+          <Alert className="mt-4">
+            <InfoCircle />
+            <AlertTitle>{t("connectNotFinished", { name })}</AlertTitle>
+            <AlertDescription>
+              {t("connectNotFinishedHint", { name })}
+            </AlertDescription>
+          </Alert>
+        )}
 
         <Separator className="my-5" />
 

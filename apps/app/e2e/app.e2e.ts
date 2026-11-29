@@ -19,11 +19,14 @@
 //
 // E2E_SESSION_COOKIE (the `better-auth.session_token=…` pair) works instead of
 // E2E_COOKIE_FILE. E2E_BASE_URL defaults to http://localhost:3000;
-// E2E_SUITES=codes,oauth runs a subset. Skips (exit 0) without a cookie, a
-// server or Chrome. Everything it creates is named "E2E …" and removed again.
+// E2E_SUITES=codes,oauth runs a subset. E2E_DEV_LOG=<the dev server's log>
+// lets the oauth suite answer "Confirm it's you" (asked once the session is
+// over 10 minutes old) with the code the dev server logs instead of emailing.
+// Skips (exit 0) without a cookie, a server or Chrome. Everything it creates
+// is named "E2E …" and removed again.
 // Elements are found by role, label or text only.
 import { createHash, randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { findChrome, launch, PAGE_HELPERS, serverIsUp, sleep } from "./cdp.mjs";
 
@@ -260,7 +263,10 @@ const APP_HELPERS = `(() => {
     }
     return best;
   };
-  const hasText = (text) => !!document.body && h.norm(document.body.innerText).includes(h.norm(text));
+  // Quotes compare by meaning, not typography: the app writes “name” where
+  // the checks write "name".
+  const plainQuotes = (s) => h.norm(s).replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
+  const hasText = (text) => !!document.body && plainQuotes(document.body.innerText).includes(plainQuotes(text));
   window.__app = { find, hasText };
   return true;
 })()`;
@@ -338,6 +344,54 @@ async function waitText(page: Page, text: string, timeout = 30_000) {
     args: [text],
     what: `text "${text}"`,
   });
+}
+
+/**
+ * Sensitive actions (creating an OAuth app, a new client secret) ask
+ * "Confirm it's you" once the sign-in is over 10 minutes old. With
+ * E2E_DEV_LOG (the dev server's log, where codes go instead of email) the
+ * emailed code is entered; without it the dialog is left for the caller to
+ * fail on. Returns whether the dialog showed.
+ */
+async function confirmIfAsked(page: Page): Promise<boolean> {
+  const asked = await ev<boolean>(
+    page,
+    `async () => { for (let i = 0; i < 20; i++) { if (__e2e.byRole("dialog", "confirm it's you")) return true; await new Promise((r) => setTimeout(r, 150)); } return false; }`,
+  );
+  if (!asked) return false;
+  const log = process.env.E2E_DEV_LOG;
+  if (!log) {
+    throw new Error(
+      "\"Confirm it's you\" opened: sign in again (a session under 10 minutes old) or set E2E_DEV_LOG to the dev server's log",
+    );
+  }
+  const since = statSync(log).size;
+  await click(page, {
+    role: "button",
+    name: "send code",
+    exact: true,
+    dialog: true,
+  });
+  const pattern = new RegExp(
+    `confirmation code for ${signedInEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: (\\d{6})`,
+  );
+  let code = "";
+  const started = Date.now();
+  while (!code && Date.now() - started < 20_000) {
+    const text = readFileSync(log).subarray(since).toString("utf8");
+    code = text.match(pattern)?.[1] ?? "";
+    if (!code) await sleep(250);
+  }
+  if (!code) throw new Error("No confirmation code in the dev log");
+  await until(
+    page,
+    `(code) => { const dialog = __e2e.byRole("dialog", "confirm it's you"); const input = dialog && dialog.querySelector("[data-input-otp]"); if (!input) return false; input.focus(); __e2e.setValue(input, code); return true; }`,
+    { args: [code], what: "the code field" },
+  );
+  await until(page, `() => !__e2e.byRole("dialog", "confirm it's you")`, {
+    what: '"Confirm it\'s you" to close',
+  });
+  return true;
 }
 
 async function waitNoText(page: Page, text: string, timeout = 30_000) {
@@ -817,8 +871,19 @@ async function testPages(page: Page) {
         what: "the editor",
       });
       await fill(page, { label: "page title" }, `${title} v2`);
-      await waitText(page, "unpublished changes");
+      // A page still on its template reads "Not published yet" until its
+      // first publish; one published before reads "Unpublished changes".
+      await until(
+        page,
+        `() => __app.hasText("unpublished changes") || __app.hasText("not published yet")`,
+        { what: "the page's unpublished state" },
+      );
       await click(page, { role: "button", name: "publish", exact: true });
+      // A page still carrying its template's samples asks first.
+      await ev(
+        page,
+        `async () => { for (let i = 0; i < 20; i++) { const dialog = __e2e.byRole("dialog", "publish with samples"); const button = dialog && __e2e.byRole("button", "publish anyway", { exact: true, root: dialog }); if (button) { __e2e.click(button); return true; } await new Promise((r) => setTimeout(r, 150)); } return false; }`,
+      );
       await waitText(page, "published · v2");
       livePath = await ev<string | null>(
         page,
@@ -1004,6 +1069,7 @@ async function testOAuth(page: Page) {
             name: "create app",
             exact: true,
           });
+          await confirmIfAsked(page);
           await waitText(page, "app created", 60_000);
           const credentials = await ev<{
             clientId: string;
