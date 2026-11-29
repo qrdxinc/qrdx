@@ -205,7 +205,7 @@ describe("the looks in the style vocabulary", () => {
       bgRadius: 0.5,
       backdrop: "#AABBCC",
       halo: { width: 0.5 },
-      shadow: { opacity: 0.4, dx: -0.3 },
+      shadow: { opacity: 0.9, dx: -0.4 },
       logoOptions: { size: 0.3, x: 1 },
       // A brand slug, lower-cased (whether it exists is checked on the server)
       logo: "spotify",

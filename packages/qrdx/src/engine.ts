@@ -197,9 +197,11 @@ export {
   colorAlpha,
   eyeShapeOf,
   fitHaloColor,
+  fitShadowInk,
   getBgRadiusLimit,
   getEyeStyleRisk,
   getHaloRisk,
+  getShadowRisk,
   type HaloAdjustment,
   type HaloRefusal,
   type HaloRisk,
@@ -207,6 +209,8 @@ export {
   isSeeThroughBackground,
   resolveHalo,
   resolveShadow,
+  type ShadowAdjustment,
+  type ShadowRisk,
   weakestEyePattern,
 } from "./looks";
 export {

@@ -128,6 +128,8 @@ const BODIES: Record<BodyPattern, Base> = {
   heart: { label: "Heart", category: "Playful", popularity: null },
   pacman: { label: "Pacman", category: "Playful", popularity: null },
   "circle-mixed": { label: "Mixed", category: "Playful", popularity: null },
+  stitch: { label: "Stitch", category: "Decorative", popularity: null },
+  pixel: { label: "Pixel", category: "Classic", popularity: null },
 };
 
 const EYES: Record<

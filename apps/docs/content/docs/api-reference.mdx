@@ -60,7 +60,7 @@ import { QRCode } from "qrdx";
 | `bgRadius` | `number` | `0` | Corner radius of the background as a share of the code's width, up to `BG_RADIUS_MAX` (0.5); capped at `BG_RADIUS_QUIET_RATIO` × `margin` modules (`getBgRadiusLimit`) |
 | `backdrop` | `string` | none | Solid color outside the rounded corners (see-through without it) |
 | `halo` | `QRHalo` | none | `{ color, width }`: a light rim around the dark modules and eyes, `width` in modules (0.1 to 0.5), drawn opaque; only on an opaque background at least as light as `HALO_LIGHT_MIN` (`#d1d5db`). Any `color` is taken: one darker than `#d1d5db` or lighter than the background is drawn in the closest color between the two (`fitHaloColor`) |
-| `shadow` | `QRShadow` | none | `{ color, opacity, dx, dy }`: a see-through copy of the dark shapes under them, shifted `dx`/`dy` modules (−0.3 to 0.3) at `opacity` (0.1 to 0.4) |
+| `shadow` | `QRShadow` | none | `{ color, opacity, dx, dy }`: a copy of the dark shapes under them, shifted `dx`/`dy` modules (−`SHADOW_OFFSET_MAX` to `SHADOW_OFFSET_MAX`, 0.4) at `opacity` (0.1 to 1). Up to `SHADOW_OPACITY_PLAIN` (0.4) it is drawn as picked; above it the copy is a second ink, drawn as opaque as its lightness allows (`getShadowRisk`) |
 | `logo` | `string` | none | A path, URL or data URL drawn in the middle, with the modules behind it cleared. No logo is drawn without it |
 | `logoOptions` | `LogoOptions` | none | The logo's `size` (0.1 to 0.3, default 0.25), `padding` (0 to 2 modules), `x` and `y` (0 to 1), `shape` and `plate` |
 | `hideLogo` | `boolean` | `false` | Hides the logo even when `logo` is set |

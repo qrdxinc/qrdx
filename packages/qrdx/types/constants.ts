@@ -314,17 +314,34 @@ export const HALO_COLOR_DEFAULT = "#e5e7eb";
 export const HALO_LIGHT_MIN = "#d1d5db";
 
 /**
- * A shadow is a see-through copy of the dark modules and eyes drawn under
- * them, shifted by `dx` and `dy` modules (`shadow`). Shifts and opacity are
- * capped where every body shape still decodes through the camera model
- * (tests/customize-options.test.ts).
+ * A shadow is a copy of the dark modules and eyes drawn under them,
+ * shifted by `dx` and `dy` modules (`shadow`): see-through at a low
+ * opacity, a second ink at full opacity. Shifts are capped where every
+ * body shape still decodes, sharp and through the camera model
+ * (tests/customize-options.test.ts, tests/shadow-ink.test.ts).
  */
-export const SHADOW_OFFSET_MAX = 0.6;
+export const SHADOW_OFFSET_MAX = 0.4;
 export const SHADOW_OFFSET_DEFAULT = 0.2;
 export const SHADOW_OPACITY_MIN = 0.1;
 export const SHADOW_OPACITY_MAX = 1;
 export const SHADOW_OPACITY_DEFAULT = 0.3;
 export const SHADOW_COLOR_DEFAULT = "#000000";
+/**
+ * Up to this opacity a shadow is drawn as picked, in any color (the range
+ * every body shape was measured to decode in). Above it the copy is an
+ * ink, as a two-color print laid slightly out of register: it is drawn as
+ * opaque as the ink's lightness allows (looks.ts resolveShadow), so a
+ * light ink prints solid and a dark one is lowered toward this opacity.
+ */
+export const SHADOW_OPACITY_PLAIN = 0.4;
+/**
+ * The share of the contrast between the dots and the background that an
+ * ink may take on the light modules it covers, to every decoder's grey:
+ * the copy over the background must read closer to the background than
+ * this share of the way to the dots (measured on every body shape, sharp
+ * and through the camera model, jsQR and ZXing: tests/shadow-ink.test.ts).
+ */
+export const SHADOW_INK_SHARE = 0.4;
 
 /**
  * Where an eye's gradient runs (`eyeGradient`): "corner" sweeps each eye on

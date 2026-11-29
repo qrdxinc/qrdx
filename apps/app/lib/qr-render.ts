@@ -89,6 +89,8 @@ const BODY_DESCRIPTIONS: Partial<Record<BodyPattern, string>> = {
   "random-dots": "Dots in varied sizes (the same every time)",
   mosaic: "Slightly turned square tiles (the same every time)",
   octagon: "Octagons",
+  stitch: "Bold cross-stitches that touch at the corners, like embroidery",
+  pixel: "Merged modules with stair-stepped corners, like a chunky bitmap",
 };
 
 // Complete over the offered values (retired shapes are never listed)

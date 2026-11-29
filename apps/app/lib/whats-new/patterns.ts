@@ -1,8 +1,11 @@
-// The shapes added in the November 2026 patterns round (qrdx after 0.0.57):
-// the pickers tag them "New" until the batch's date passes.
+// The shapes added in the November 2026 patterns rounds (qrdx after 0.0.57,
+// and the bodies after 0.0.67): the pickers tag them "New" until the
+// batch's date passes.
 import type { NewBatch } from "./index";
 
-export const NEW_BODY_PATTERNS: NewBatch[] = [];
+export const NEW_BODY_PATTERNS: NewBatch[] = [
+  { ids: ["stitch", "pixel"], until: "2027-01-31" },
+];
 
 export const NEW_EYE_FRAMES: NewBatch[] = [
   {

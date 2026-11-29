@@ -13,7 +13,12 @@
 // and the ring reads as a finder pattern to jsQR at 14 and 20 px.
 
 import type { Point } from "./shapes";
-import { circlePath, polygonPath, roundedRectPath, rotatePoints } from "./shapes";
+import {
+  circlePath,
+  polygonPath,
+  rotatePoints,
+  roundedRectPath,
+} from "./shapes";
 
 /** Width of each stroke of a stitch, as a share of the module. */
 export const STITCH_WIDTH = 0.5;

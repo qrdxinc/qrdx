@@ -5555,7 +5555,12 @@
         "across": "Across",
         "down": "Down",
         "opacity": "Opacity",
-        "color": "Color"
+        "color": "Color",
+        "atFullOpacity": "At full opacity it's a second ink, like a two-color print laid slightly out of register. A dark ink is drawn more see-through so the code still scans.",
+        "softShadow": "Soft shadow",
+        "offsetPrint": "Offset print",
+        "drawnAt": "Drawn at {opacity} instead of {picked} so the code still scans. For {picked}, pick a lighter ink:",
+        "useLighterInk": "Use {color}, the closest ink drawn as picked"
       }
     },
     "customTextarea": {

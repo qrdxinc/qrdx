@@ -84,6 +84,9 @@ export const MODULE_SCALE_FLOOR: Partial<Record<BodyPattern, number>> = {
   "random-dots": 0.85,
   mosaic: 0.8,
   octagon: 0.8,
+  // Both read at every scale down to MODULE_SCALE_MIN (29 Nov 2026)
+  stitch: 0.55,
+  pixel: 0.55,
 };
 
 /**

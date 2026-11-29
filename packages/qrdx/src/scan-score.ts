@@ -18,6 +18,7 @@ import { getLogoBlockDamage } from "./logo-budget";
 import {
   getEyeStyleRisk,
   getHaloRisk,
+  getShadowRisk,
   resolveHalo,
   weakestEyePattern,
 } from "./looks";
@@ -902,6 +903,18 @@ function haloCheck(props: QRProps): {
   };
 }
 
+/**
+ * A shadow drawn more see-through than picked (looks.ts getShadowRisk):
+ * an ink too dark for the light modules next to the dark ones is drawn
+ * at the opacity the rule allows, so the check passes and says which.
+ */
+function shadowCheck(props: QRProps): ScanCheck | null {
+  const risk = getShadowRisk(props);
+  return risk
+    ? { id: "shadow", passed: true, message: risk.message, fix: risk.fix }
+    : null;
+}
+
 function eyeCheck(props: QRProps): { check: ScanCheck; penalty: number } {
   // QRCodeSVG draws "gear" eyes when no pattern is given; one fragile eye
   // among the three (eyeShapes) is judged like all three.
@@ -1100,6 +1113,10 @@ async function scoreArtwork(
   checks.push(eye.check, quietZone.check);
   if (halo.check) {
     checks.push(halo.check);
+  }
+  const shadow = shadowCheck(props);
+  if (shadow) {
+    checks.push(shadow);
   }
   if (pairRisk) {
     checks.push({

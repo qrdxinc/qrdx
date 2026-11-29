@@ -341,8 +341,9 @@ describe("engine options: the looks around the shapes", () => {
       { ha: { width: 0.6 } },
       { ha: { color: "url(https://tracker.example/x)" } },
       { ha: { blur: 2 } },
-      { sd: { dx: 0.4 } },
+      { sd: { dx: 0.5 } },
       { sd: { opacity: 0.05 } },
+      { sd: { opacity: 1.1 } },
       { sd: { color: "url(https://tracker.example/x)" } },
     ]) {
       expect(decodeStyleParam(forge(json)), JSON.stringify(json)).toBeNull();

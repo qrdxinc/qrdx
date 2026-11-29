@@ -1447,7 +1447,13 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
   // a shaped code's decoration) get them there. Neither carries a part
   // marker: a click lands on the shape above it.
   const resolvedHalo = resolveHalo(halo, { bgColor });
-  const resolvedShadow = resolveShadow(shadow);
+  const resolvedShadow = resolveShadow(shadow, {
+    bgColor,
+    fgColor,
+    eyeColor,
+    dotColor,
+    eyeColors,
+  });
   const darkShapes = (eyeFillRule: "evenodd" | "nonzero") => (
     <>
       {artLayer ? null : dataCircles}

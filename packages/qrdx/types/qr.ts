@@ -195,10 +195,14 @@ export const haloSchema = z.object({
 });
 
 /**
- * A see-through copy of the dark modules and eyes under them, shifted by
- * `dx` and `dy` modules (−SHADOW_OFFSET_MAX to SHADOW_OFFSET_MAX, default
+ * A copy of the dark modules and eyes under them, shifted by `dx` and
+ * `dy` modules (−SHADOW_OFFSET_MAX to SHADOW_OFFSET_MAX, default
  * SHADOW_OFFSET_DEFAULT each), in a solid `color` (default black) at
- * `opacity` (SHADOW_OPACITY_MIN to SHADOW_OPACITY_MAX).
+ * `opacity` (SHADOW_OPACITY_MIN to SHADOW_OPACITY_MAX): see-through up to
+ * SHADOW_OPACITY_PLAIN, drawn as picked; above it a second ink, as a
+ * two-color print laid out of register, drawn as opaque as the ink's
+ * lightness allows so the code still scans (getShadowRisk says how far
+ * it was moved).
  */
 export const shadowSchema = z.object({
   color: z.string().optional(),
