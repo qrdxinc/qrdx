@@ -8932,13 +8932,16 @@
           "choose": "Choose which codes to keep",
           "upgrade": "Upgrade",
           "howItWorks": "How it works",
-          "exempt": "The creation limit counts all {active, number} active codes; only the {counted, number} made since {date} can be frozen, and the {always, number} made before are always kept."
+          "exempt": "The creation limit counts all {active, number} active codes; only the {counted, number} made since {date} can be frozen, and the {always, number} made before are always kept.",
+          "askUpgrade": "Ask a workspace owner or billing member to upgrade.",
+          "askChoose": "An owner, admin or member of this workspace can choose which codes to keep."
         },
         "keep": {
           "allCodes": "All codes",
           "title": "Choose which codes to keep",
           "unlimited": "This workspace's plan has no limit on active codes, so no code is frozen.",
           "intro": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. Tick the codes to keep; a code can be kept once another is dropped, and the rest keep redirecting but are frozen. <link>How it works</link>",
+          "introReadOnly": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. An owner, admin or member of this workspace can choose which to keep; the rest keep redirecting but are frozen. <link>How it works</link>",
           "nothingFrozen": "No code is frozen, so there is nothing to choose here. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes with the most scans stay editable and measured and you can choose others here. <link>How it works</link>",
           "chosenOfLimit": "{chosen, number} of {limit, number} kept",
           "viewOnly": "You have view-only access, so this can't be changed.",
@@ -10410,7 +10413,7 @@
       "askOwner": "{limit, select, dynamicCodes {Archive one, or ask a workspace owner to upgrade to {plan}.} landingPages {Delete one, or ask a workspace owner to upgrade to {plan}.} storage {Delete files you no longer need, or ask a workspace owner to upgrade to {plan}.} savedThemes {Delete one, or ask a workspace owner to upgrade to {plan}.} other {Ask a workspace owner to upgrade to {plan}.}}",
       "makeRoom": "{limit, select, dynamicCodes {Archive one to make room.} landingPages {Delete one to make room.} storage {Delete files you no longer need to make room.} savedThemes {Delete one to make room.} other {}}",
       "resets": "Resets {date}.",
-      "keeps": "{limit, select, dynamicCodes {Existing codes keep working.} landingPages {Existing pages stay live.} formResponses {Pages stay live. Forms accept responses again after the reset.} storage {Files you've uploaded stay available.} other {}}",
+      "keeps": "{limit, select, dynamicCodes {Existing codes keep redirecting.} landingPages {Existing pages stay live.} formResponses {Pages stay live. Forms accept responses again after the reset.} storage {Files you've uploaded stay available.} other {}}",
       "upgradeButton": "Upgrade to {plan}",
       "includesBonus": "{plan} includes {amount} and invites added {bonus, number}.",
       "invite": "Or <link>invite a friend</link>: when they make their first dynamic code, you both get {count, number} more."

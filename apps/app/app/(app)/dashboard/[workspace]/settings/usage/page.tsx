@@ -214,6 +214,7 @@ export default async function UsagePage({
       <FrozenNotice
         chooseHref={workspaceHref(workspace, "/codes/keep")}
         freeze={freeze}
+        role={scope.role}
         upgradeHref={workspaceHref(workspace, "/settings/usage")}
       />
 

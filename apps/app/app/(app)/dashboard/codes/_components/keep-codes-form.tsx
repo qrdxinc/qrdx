@@ -40,16 +40,18 @@ export function KeepCodesForm({
   keptTotal: number;
   paging: KeepPaging;
   readOnly: boolean;
-  upgradeHref: string;
+  /** Plan & usage, for a role that may upgrade; null hides the button */
+  upgradeHref: string | null;
 }) {
   const t = useTranslations("app.dashboard.codes.keep");
   const locale = useLocale();
   const router = useRouter();
   const headingId = useId();
   const keptHere = codes.filter((code) => !code.frozen).length;
-  const [selected, setSelected] = useState<Set<string>>(
-    () => new Set(codes.filter((code) => !code.frozen).map((code) => code.id)),
-  );
+  // What is kept now, as the server has it.
+  const kept = () =>
+    new Set(codes.filter((code) => !code.frozen).map((code) => code.id));
+  const [selected, setSelected] = useState<Set<string>>(kept);
   const [pending, startTransition] = useTransition();
   const [notice, setNotice] = useState<
     { kind: "saved" } | { kind: "error"; message: string } | null
@@ -89,6 +91,9 @@ export function KeepCodesForm({
         setNotice({ kind: "saved" });
         router.refresh();
       } else {
+        // Nothing was saved: the boxes and the counter go back to what is
+        // kept, under the reason.
+        setSelected(kept());
         setNotice({ kind: "error", message: result.error.message });
       }
     });
@@ -130,34 +135,42 @@ export function KeepCodesForm({
                 id={`keep-${code.id}`}
                 onCheckedChange={(value) => toggle(code.id, value === true)}
               />
-              <label
-                className="min-w-0 flex-1 cursor-pointer"
-                htmlFor={`keep-${code.id}`}
-              >
-                <span className="block truncate text-sm font-medium">
-                  {code.title || displayUrl(code.destinationUrl)}
-                </span>
-                <span className="text-muted-foreground block truncate text-xs">
-                  {code.shortSlug} · {displayUrl(code.destinationUrl)}
-                </span>
-              </label>
-              <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
-                {t("scans", {
-                  count: code.scanCount,
-                  formatted: formatNumber(code.scanCount),
-                })}
-              </span>
-              {code.canKeepAgainAt !== null && !checked ? (
-                <span className="text-muted-foreground shrink-0 text-xs">
-                  {t("keepAgainOn", { date: formatDate(code.canKeepAgainAt) })}
-                </span>
-              ) : (
-                code.frozen && (
-                  <span className="text-muted-foreground shrink-0 rounded-md border px-1.5 py-0.5 text-xs">
-                    {t("frozen")}
+              {/* Phones: the title and link keep their line; the scans and
+                  the note or chip go under them. */}
+              <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                <label
+                  className="min-w-0 flex-1 cursor-pointer"
+                  htmlFor={`keep-${code.id}`}
+                >
+                  <span className="block truncate text-sm font-medium">
+                    {code.title || displayUrl(code.destinationUrl)}
                   </span>
-                )
-              )}
+                  <span className="text-muted-foreground block truncate text-xs">
+                    {code.shortSlug} · {displayUrl(code.destinationUrl)}
+                  </span>
+                </label>
+                <span className="text-muted-foreground flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                  <span className="tabular-nums">
+                    {t("scans", {
+                      count: code.scanCount,
+                      formatted: formatNumber(code.scanCount),
+                    })}
+                  </span>
+                  {code.canKeepAgainAt !== null && !checked ? (
+                    <span>
+                      {t("keepAgainOn", {
+                        date: formatDate(code.canKeepAgainAt),
+                      })}
+                    </span>
+                  ) : (
+                    code.frozen && (
+                      <span className="rounded-md border px-1.5 py-0.5">
+                        {t("frozen")}
+                      </span>
+                    )
+                  )}
+                </span>
+              </div>
             </li>
           );
         })}
@@ -201,16 +214,20 @@ export function KeepCodesForm({
         </p>
       )}
 
-      <div className="flex flex-wrap gap-2">
-        {!readOnly && (
-          <Button disabled={pending} type="submit">
-            {pending ? t("saving") : t("save")}
-          </Button>
-        )}
-        <Button asChild variant="outline">
-          <Link href={upgradeHref}>{t("upgrade")}</Link>
-        </Button>
-      </div>
+      {(!readOnly || upgradeHref) && (
+        <div className="flex flex-wrap gap-2">
+          {!readOnly && (
+            <Button disabled={pending} type="submit">
+              {pending ? t("saving") : t("save")}
+            </Button>
+          )}
+          {upgradeHref && (
+            <Button asChild variant="outline">
+              <Link href={upgradeHref}>{t("upgrade")}</Link>
+            </Button>
+          )}
+        </div>
+      )}
     </form>
   );
 }

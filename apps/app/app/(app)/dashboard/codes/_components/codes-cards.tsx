@@ -158,7 +158,7 @@ export function ScansPill({
         {formatNumber(code.scanCount)}
       </span>
       {recent > 0 && (
-        // Phones show the count alone, so the title keeps its room.
+        // Phones show the count alone, so the short link keeps its room.
         <span className="text-muted-foreground inline-flex items-center gap-1 border-l pl-1.5 max-sm:hidden">
           <Sparkline height={14} values={values} width={32} />
           7d
@@ -213,6 +213,16 @@ export function CodesCards({
           />
         );
         const detailsLine = shows("shortLink") || shows("destination");
+        // Scans sit at the row's right, except on phones, where they go
+        // under the title with the short link so the title keeps its line
+        // whatever the count's width.
+        const scans = shows("scans") && (
+          <ScansPill
+            code={code}
+            href={`${href}?tab=analytics`}
+            values={sparklines[code.id] ?? []}
+          />
+        );
         return (
           <li
             className={cn(
@@ -255,11 +265,11 @@ export function CodesCards({
                   </span>
                 )}
               </div>
-              {(detailsLine || badges) && (
+              {(detailsLine || badges || scans) && (
                 <div
                   className={cn(
                     "text-muted-foreground mt-0.5 flex min-w-0 items-center gap-1.5 text-xs max-sm:flex-wrap",
-                    // Only the phone's badges: nothing on wider screens.
+                    // Only the phone's scans and badges: nothing on wider screens.
                     !detailsLine && "sm:hidden",
                   )}
                 >
@@ -273,6 +283,13 @@ export function CodesCards({
                         successMessage={{ title: t("shortLinkCopied") }}
                         textToCopy={code.shortLink}
                       />
+                      {/* On the short link's line, which truncates to make
+                          room, rather than a line of its own. */}
+                      {scans && (
+                        <span className="inline-flex pl-1 sm:hidden">
+                          {scans}
+                        </span>
+                      )}
                     </span>
                   )}
                   {shows("destination") && (
@@ -287,6 +304,9 @@ export function CodesCards({
                           : displayUrl(code.destinationUrl)}
                       </span>
                     </span>
+                  )}
+                  {scans && !shows("shortLink") && (
+                    <span className="contents sm:hidden">{scans}</span>
                   )}
                   {badges && (
                     <span className="flex shrink-0 items-center gap-1.5 sm:hidden">
@@ -317,13 +337,7 @@ export function CodesCards({
                 {formatDate(inTrash ? code.deletedAt : code.createdAt)}
               </span>
             )}
-            {shows("scans") && (
-              <ScansPill
-                code={code}
-                href={`${href}?tab=analytics`}
-                values={sparklines[code.id] ?? []}
-              />
-            )}
+            {scans && <span className="hidden sm:contents">{scans}</span>}
             <CodeActionsMenu
               code={code}
               folders={folders}

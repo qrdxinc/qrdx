@@ -273,7 +273,7 @@ describe("the codes rows on a phone (2)", () => {
     await rows(["shortLink", "destination", "scans"]);
     const line = titleLine("paused")?.nextElementSibling ?? null;
     expect(line?.textContent).toContain("qrdx.dev/q/paused");
-    const phone = line?.querySelector("span.sm\\:hidden") ?? null;
+    const phone = line?.querySelector("span.flex.sm\\:hidden") ?? null;
     expect(badgeTexts(phone)).toEqual(["Frozen", "Paused"]);
     expect(hasClass(line, "max-sm:flex-wrap")).toBe(true);
     // The title line itself shows no badge there.
@@ -288,7 +288,7 @@ describe("the codes rows on a phone (2)", () => {
   });
 
   it("still gives the badges a line when the short link is hidden", async () => {
-    await rows(["scans"]);
+    await rows([]);
     const line = titleLine("frozen")?.nextElementSibling ?? null;
     expect(badgeTexts(line)).toEqual(["Frozen"]);
     expect(hasClass(line, "sm:hidden")).toBe(true);

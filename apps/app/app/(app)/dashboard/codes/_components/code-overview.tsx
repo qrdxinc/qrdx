@@ -2,6 +2,7 @@
 
 import { SUPPORT_EMAIL } from "@repo/config";
 import { Button } from "@repo/design-system/components/ui/button";
+import { cn } from "@repo/design-system/lib/utils";
 import {
   ArrowSwapHorizontal,
   ExportSquare as ExternalLink,
@@ -36,9 +37,12 @@ const STATUS_NOTES = {
 /** Title, status and actions of the code page, above its tabs. */
 export function CodeHeader({ code }: { code: QrCodeView }) {
   const t = useTranslations("app.dashboard.codes.codeOverview");
+  const tNotice = useTranslations("app.dashboard.codes.frozenNotice");
   const inWorkspace = useWorkspaceHref();
   // Viewers and billing members read only (lib/permissions.ts).
   const canWrite = useCan("content.write");
+  // Owners and billing members run the plan.
+  const canUpgrade = useCan("billing.manage");
   // Frozen over a Free limit (lib/freeze): the server refuses every edit,
   // so the edit buttons give way to the note below and its two ways out.
   const frozen = code.status === "active" && code.frozen === true;
@@ -48,7 +52,16 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      {/* The edit buttons go under the title on phones; a lone menu button
+          (nothing to edit) stays on the title's line. */}
+      <div
+        className={cn(
+          "flex gap-3",
+          canEdit
+            ? "flex-col sm:flex-row sm:items-start sm:justify-between"
+            : "items-start justify-between",
+        )}
+      >
         <div className="min-w-0 space-y-1">
           <div className="flex min-w-0 items-center gap-2">
             <h1 className="truncate text-xl font-bold md:text-2xl">
@@ -96,7 +109,8 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
       {frozen && (
         <div className="bg-muted space-y-3 rounded-md p-3 text-sm">
           <p>
-            {t("frozenNote")}{" "}
+            {t("frozenNote")} {!canUpgrade && <>{tNotice("askUpgrade")} </>}
+            {!canWrite && <>{tNotice("askChoose")} </>}
             <Link
               className="text-foreground underline underline-offset-4"
               href={HOW_IT_WORKS_HREF}
@@ -104,20 +118,24 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
               {t("howItWorks")}
             </Link>
           </p>
-          <div className="flex flex-wrap gap-2">
-            <Button asChild size="sm" variant="outline">
-              <Link href={inWorkspace("/settings/usage")}>
-                {t("frozenUpgrade")}
-              </Link>
-            </Button>
-            {canWrite && (
-              <Button asChild size="sm" variant="outline">
-                <Link href={inWorkspace("/codes/keep")}>
-                  {t("frozenChoose")}
-                </Link>
-              </Button>
-            )}
-          </div>
+          {(canUpgrade || canWrite) && (
+            <div className="flex flex-wrap gap-2">
+              {canUpgrade && (
+                <Button asChild size="sm" variant="outline">
+                  <Link href={inWorkspace("/settings/usage")}>
+                    {t("frozenUpgrade")}
+                  </Link>
+                </Button>
+              )}
+              {canWrite && (
+                <Button asChild size="sm" variant="outline">
+                  <Link href={inWorkspace("/codes/keep")}>
+                    {t("frozenChoose")}
+                  </Link>
+                </Button>
+              )}
+            </div>
+          )}
         </div>
       )}
       {code.status !== "active" && (

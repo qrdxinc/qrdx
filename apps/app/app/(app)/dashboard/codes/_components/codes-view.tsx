@@ -181,6 +181,7 @@ export async function CodesView({
           <FrozenNotice
             chooseHref={`${basePath}/keep`}
             freeze={freeze}
+            role={scope.role}
             upgradeHref={upgradeHref}
           />
 

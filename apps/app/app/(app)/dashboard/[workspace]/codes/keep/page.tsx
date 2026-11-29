@@ -63,7 +63,10 @@ export default async function KeepCodesPage({
         keptChangeBudget(scope, freeze.limit ?? 0),
       ])
     : [null, null];
+  // Viewers and billing members read the list; the server refuses their
+  // saves too. Upgrade is offered to the roles that run the plan.
   const readOnly = !can(scope.role, "content.write");
+  const canUpgrade = can(scope.role, "billing.manage");
   const pageHref = (n: number) =>
     workspaceHref(workspace, n === 1 ? "/codes/keep" : `/codes/keep?page=${n}`);
   const howItWorks = (chunks: React.ReactNode) => (
@@ -87,7 +90,7 @@ export default async function KeepCodesPage({
             {freeze.limit === null
               ? t("unlimited")
               : freeze.affected
-                ? t.rich("intro", {
+                ? t.rich(readOnly ? "introReadOnly" : "intro", {
                     limit: freeze.limit,
                     counted: freeze.counted,
                     link: howItWorks,
@@ -136,7 +139,9 @@ export default async function KeepCodesPage({
             nextHref: page < pageCount ? pageHref(page + 1) : null,
           }}
           readOnly={readOnly}
-          upgradeHref={workspaceHref(workspace, "/settings/usage")}
+          upgradeHref={
+            canUpgrade ? workspaceHref(workspace, "/settings/usage") : null
+          }
         />
       )}
     </div>
