@@ -11333,9 +11333,9 @@
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.question"
   },
-  "1678c79cd195": {
-    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
-    "text": "Kode tetap berfungsi. Di bawah Jaminan Never-Hostage, kode dan halaman yang sudah Anda miliki tetap berfungsi setelah penurunan paket, pembayaran gagal, atau pembatalan, dan pemindaian tidak pernah dihentikan. Batas paket hanya mencegah Anda membuat yang baru.",
+  "6f42181b7235": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.",
+    "text": "Tetap berfungsi. Berdasarkan Jaminan Never-Hostage, kode dan halaman yang sudah Anda miliki tetap mengarahkan setelah penurunan paket, pembayaran yang gagal, atau pembatalan, dan pemindaian tidak pernah dijeda. Batas paket hanya menghentikan Anda membuat yang baru; jika melewati batas Gratis, sedikitnya sebanyak kode yang disertakan paket Gratis tetap dapat diedit dan terukur.",
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.answer"
   },
@@ -19223,9 +19223,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.question"
   },
-  "6e8359c76c31": {
-    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
-    "text": "Kode tetap berfungsi. Kode dinamis QRdx tetap mengalihkan setelah penurunan paket atau pembatalan; Anda hanya tidak bisa membuat lebih banyak dari yang diizinkan paket Anda.",
+  "f321c12bae78": {
+    "source": "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
+    "text": "Kode tetap mengarahkan pemindai ke tujuan. Kode dinamis QRdx tetap mengarahkan setelah paket diturunkan atau dibatalkan; Anda tidak dapat membuat kode melebihi batas paket Anda, dan jika melewati batas Gratis, setidaknya sebanyak kode yang disertakan paket Gratis tetap dapat diedit dan diukur.",
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
@@ -39466,6 +39466,18 @@
     "text": "QRdx tidak menyimpan prompt, gambar referensi, maupun gambar yang dihasilkan; QRdx hanya menghitung kredit Anda. Prompt, gambar kode QR, dan gambar referensi apa pun dikirim melalui Vercel AI Gateway ke GPT Image 2 dari OpenAI untuk membuat karya seninya, dan hasilnya langsung dikirim kembali ke browser Anda, jadi unduh gambar yang ingin Anda simpan.",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "1678c79cd195": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
+    "text": "Kode tetap berfungsi. Di bawah Jaminan Never-Hostage, kode dan halaman yang sudah Anda miliki tetap berfungsi setelah penurunan paket, pembayaran gagal, atau pembatalan, dan pemindaian tidak pernah dihentikan. Batas paket hanya mencegah Anda membuat yang baru.",
+    "status": "machine",
+    "context": "hostedTypes.pdf.faqs.3.answer"
+  },
+  "6e8359c76c31": {
+    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+    "text": "Kode tetap berfungsi. Kode dinamis QRdx tetap mengalihkan setelah penurunan paket atau pembatalan; Anda hanya tidak bisa membuat lebih banyak dari yang diizinkan paket Anda.",
+    "status": "machine",
+    "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
   "9758cc9e8333": {
     "source": "Social media and music",

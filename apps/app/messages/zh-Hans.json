@@ -214,6 +214,7 @@
     },
     "proPreview": {
       "start": "免费试用 Pro {days, number} 天",
+      "note": "无需绑定银行卡，试用结束时也不会扣费。从 {freezeFromDate} 起，试用结束时超出免费版上限的二维码会继续跳转，但会被冻结，直到你升级或选择保留哪些二维码。AI 绘图和 AI 对话仍按免费版额度使用。",
       "started": "你的 Pro 试用有效期至 {date}。",
       "errors": {
         "alreadyUsed": "你已经使用过 Pro 试用。",
@@ -550,7 +551,8 @@
           "answer": "可以。动态二维码编码的是一个短链接，因此印刷之后你仍可以更改它指向的位置，每次扫描都会被统计，并提供国家、设备和浏览器分析。一个二维码可以打开网站，或打开移动端托管页面（链接列表、菜单、vCard、优惠券、活动、表单、PDF、图集、音频或视频）。Pro 和 Business 还提供按设备、国家、语言或时间进行的智能路由、A/B 测试、UTM 标签、密码、有效期和扫描次数限制。免费账户可拥有 10 个有效的动态二维码，并保留 {historyYears, plural, one {# 年} other {# 年}}的历史记录；Pro 和 Business 不限数量，并保留完整的扫描历史。"
         },
         "guarantee": {
-          "question": "停止付费后，我的二维码会失效吗？"
+          "question": "停止付费后，我的二维码会失效吗？",
+          "answer": "不会。根据 Never-Hostage 保障，无论哪种套餐，每个动态二维码都会持续跳转，降级、付款失败或取消订阅后也一样。扫描次数不限，也绝不暂停，我们不会展示广告，也不会把扫描二维码的用户带到 QRdx 页面。套餐限制只会阻止你创建新内容；自 {freezeFromDate} 起，如果工作区转为免费版时二维码数量超过免费版包含的数量，将保留相应数量的二维码可编辑并统计扫描，其余二维码仍会继续跳转，但会被冻结。静态二维码完全不依赖 QRdx。"
         },
         "compare": {
           "question": "QRdx 与 QR Tiger、QR Code Monkey 或 Flowcode 相比如何？",
@@ -786,7 +788,10 @@
           "title": "不暂停，无广告",
           "body": "我们绝不会因账单问题暂停你的二维码，也不会展示广告或插页，更不会让扫描二维码的人先经过 QRdx 页面中转。"
         },
-        "limits": {},
+        "limits": {
+          "title": "限额只限制新建",
+          "body": "超出限额只会阻止继续创建，现有二维码和页面会继续跳转。自 {freezeFromDate} 起，如果工作区转为免费版时的二维码数量超出免费版包含的数量，则仅保留相应数量的二维码可编辑并计入统计；其余二维码会被冻结，直到你升级或选择保留哪些。"
+        },
         "export": {
           "title": "全部可导出",
           "body": "所有套餐均可将任意二维码下载为 SVG 或 PNG，将其扫描记录导出为 CSV，并通过 REST API 读取你的二维码。"
@@ -803,10 +808,12 @@
       "somethingElse": "还有其他问题？请发邮件至 <link>{email}</link>",
       "items": {
         "cancel": {
-          "question": "取消订阅会怎样？"
+          "question": "取消订阅会怎样？",
+          "answer": "所有跳转都不会停止。你的套餐会在已付费周期结束前保持有效，之后账户转为免费版，所有动态二维码都会继续跳转：这就是我们的 Never-Hostage 保障。在免费版中，你无法创建超出免费版限额的内容，数据分析显示最近 {historyYears, plural, one {# 年} other {# 年}}的数据。更早的扫描记录会保留，再次升级后即可恢复。如果套餐结束时，你的活跃二维码数量超过免费版包含的数量，那么自 {freezeFromDate} 起，只有相应数量的二维码可编辑并计入统计（优先为你选择的，否则为扫描次数最多的）；其余二维码会继续跳转，但会被冻结，直到你升级、归档至限额以内或选择保留哪些。"
         },
         "refund": {
-          "question": "可以退款吗？"
+          "question": "可以退款吗？",
+          "answer": "可以。你首次支付 Pro 或 Business（无论按月还是按年）都享有 {days, number} 天退款保证：在付款后 {days, number} 天内，用你的账户邮箱发送邮件至 support@qrdx.dev，我们会全额退款，不问原因。每位客户限一次。之后你的二维码会在免费版下继续跳转，规则与取消订阅相同。"
         },
         "paymentFails": {
           "question": "付款失败会怎么样？",
@@ -910,6 +917,43 @@
     "newTag": "新",
     "nameIsNew": "{name}，新"
   },
+  "sections": {
+    "plans": "套餐",
+    "guarantee": "保障",
+    "comparePlans": "套餐对比",
+    "faq": "常见问题",
+    "generator": "生成器",
+    "designs": "设计",
+    "howTo": "使用方法",
+    "format": "格式",
+    "details": "详情",
+    "related": "相关内容",
+    "moreTools": "更多工具",
+    "tools": "工具",
+    "directory": "目录",
+    "more": "更多",
+    "build": "构建",
+    "about": "关于",
+    "setup": "设置",
+    "capabilities": "功能",
+    "generators": "生成器",
+    "libraries": "库",
+    "caseStudies": "案例研究",
+    "latest": "最新",
+    "ideas": "创意",
+    "types": "类型",
+    "sizing": "尺寸",
+    "tips": "小贴士",
+    "guides": "指南",
+    "hostedPages": "托管页面",
+    "promises": "承诺",
+    "scenarios": "场景",
+    "moneyBack": "退款",
+    "exception": "例外情况",
+    "howItWorks": "工作原理",
+    "examples": "示例",
+    "tool": "工具"
+  },
   "pageCodes": {
     "sampleNote": "以下为内置主题的示例。每个二维码都可以扫描，但都不指向真实账户。",
     "startNote": "选择一个，即可在 Playground 中以它为起点开始设计。",
@@ -975,6 +1019,7 @@
       "unlimited": "不限",
       "badgeShown": "显示",
       "badgeRemoved": "已移除",
+      "plansNote": "每个页面占用套餐中的一个动态二维码额度。额度用尽后将无法创建新页面。<pricing>查看定价</pricing>或<docs>阅读文档</docs>。",
       "staticLink": "打开{name}二维码生成器"
     }
   },
@@ -1005,6 +1050,7 @@
       "metaDescription": "涵盖 {count, number} 个行业的二维码创意，从餐厅、零售到医疗和建筑：该用哪种二维码类型、印刷尺寸以及行动号召文案。",
       "title": "按行业选二维码",
       "intro1": "餐厅需要能在下午 6 点随时修改的菜单，建筑工地需要把安全文件放在防风雨的标牌后面，博物馆需要提供四种语言的语音导览。合适的二维码取决于具体用途，所以下面每篇指南只讲一个行业：该行业的商家通常链接到什么、适合用哪种 QRdx 二维码类型、印多大，以及在二维码旁边写什么。",
+      "intro2": "生成器中的静态二维码免费，无需账户。动态二维码和托管页面在印刷后仍可修改，并带有扫描次数统计，在每个套餐下都会持续跳转。",
       "placementsTitle": "按投放位置浏览",
       "placementsDescription": "名片、包装、广告牌、小票，以及另外 {count, number} 种载体，每种都附有尺寸建议。",
       "generatorsTitle": "按类型选择免费生成器",
@@ -1016,7 +1062,8 @@
         "benefitAnswer": "凡是印制了顾客会拿在手里或从旁经过的物品的企业都适合：菜单、包装、标牌、票券、标签和直邮。信息在印刷后会变化的场景（菜单、价格、时间表、文件）回报最高，因为动态二维码无需重新印刷就能更新。",
         "staticQuestion": "企业应该用静态二维码还是动态二维码？",
         "staticAnswer": "内容永远不变的场景用静态二维码，例如 Wi-Fi 登录信息、收款账号或联系人名片，因为它们免费，而且无需任何中间服务就能使用。批量印刷或要使用数月的内容则用动态二维码，这样可以修正错误链接、更改目标地址并统计扫描次数。",
-        "cancelQuestion": "取消订阅后，QRdx 二维码会失效吗？"
+        "cancelQuestion": "取消订阅后，QRdx 二维码会失效吗？",
+        "cancelAnswer": "不会。静态二维码永不过期。无论是降级、付款失败还是取消订阅，动态二维码在每个套餐下都会持续跳转，不会出现广告或中间页面。套餐限额只会阻止你创建新的二维码；自 {freezeFromDate} 起，如果工作区降级到免费版，且二维码数量超过免费版包含的数量，则在限额内的二维码仍可编辑并统计数据，其余二维码会继续跳转，但会被冻结。"
       }
     },
     "placements": {
@@ -1054,6 +1101,7 @@
       "pageGeneratorLink": "了解工作原理",
       "guidesTitle": "指南与工具",
       "typesTitle": "该用哪种二维码",
+      "typesDescription": "静态二维码免费，无需账户，但印刷后无法修改。动态二维码和托管页面可以编辑、统计扫描次数，并且在每个套餐下都会持续跳转，即使你取消订阅也一样。",
       "sizingTitle": "打印多大合适",
       "sizingCaption": "按扫描距离划分的二维码最小打印尺寸",
       "colWhere": "扫描场景",
@@ -2164,6 +2212,7 @@
   },
   "guarantee": {
     "metaTitle": "Never-Hostage 保障：您的二维码持续有效",
+    "metaDescription": "QRdx 绝不扣押二维码：降级、扣款失败或取消订阅后，动态二维码仍会继续跳转。不暂停，不插入广告，可完整导出，并说明超出免费版上限的二维码会有哪些变化。",
     "crumb": "Never-Hostage 保障",
     "title": "Never-Hostage 保障",
     "intro1": "印刷出来的二维码，无法在订阅结束时重新印刷。因此在 QRdx 上，无论您的套餐发生什么变化，您用在包装、菜单和海报上的二维码都会持续有效。",
@@ -2174,19 +2223,24 @@
     "scenariosTitle": "如果发生以下情况",
     "scenarios": {
       "cancel": {
-        "when": "您取消订阅"
+        "when": "您取消订阅",
+        "outcome": "你的套餐会在已付费周期结束前一直有效，之后账号转为免费版。所有动态二维码都会继续跳转。如果你的活跃二维码数量超过免费版为你的工作区提供的数量，则取决于付费套餐结束的时间。在 {from, date, long} 之前：当时已有的每个二维码都将永久保持可编辑、可统计，即使之后的付费套餐结束也不受影响；该日期之后创建的二维码则受数量上限约束。自 {from, date, long} 起：免费版所包含数量的二维码保持可编辑、可统计，由你选择，否则按扫描次数最多的优先，其余的将被冻结。被冻结的二维码仍会跳转到原来的地址，但无法修改，其扫描也不会被记录（你仍可暂停、恢复、归档、导出和删除），直到你升级、归档到上限以内或选择要保留的二维码。放弃一个二维码后才能保留另一个；每 {cooldown, number} 天最多可放弃免费版所含数量的二维码，被放弃的二维码在 {cooldown, number} 天内无法再次保留。"
       },
       "failed": {
-        "when": "付款失败"
+        "when": "付款失败",
+        "outcome": "与取消订阅相同，在订阅失效后生效：付款失败后，付费功能会再保留 {grace, number} 天，之后账号转为免费版，自 {from, date, long} 起，超出免费版上限的二维码适用同样的规则。账单问题处理期间，二维码绝不会被暂停，付款成功后一切都会恢复。"
       },
       "downgrade": {
-        "when": "您切换到更低的套餐"
+        "when": "您切换到更低的套餐",
+        "outcome": "现有二维码、落地页{domains, select, yes {和已验证的自定义域名} other {}}都会继续正常使用。分析数据会显示新套餐所包含的历史记录。转为免费版时若活跃二维码数量超过免费版所包含的数量，则按上文取消订阅的情形处理。"
       },
       "limit": {
-        "when": "超出限额"
+        "when": "超出限额",
+        "outcome": "在数量回到上限以内之前，你无法再创建新的二维码。在所有套餐中，你都可以归档、导出和下载二维码。超出上限的二维码是否保持可编辑、可统计，取决于付费套餐结束的时间，与取消订阅的情形相同：在 {from, date, long} 之前，当时已有的所有二维码都将永久保持，即使之后的付费套餐结束也不受影响（该日期之后创建的二维码受数量上限约束）；自 {from, date, long} 起，免费版为你的工作区所包含数量的二维码保持可编辑、可统计，其余的将被冻结，直到你升级、归档到上限以内或选择要保留的二维码。Pro 试用结束，等同于付费套餐结束。放弃一个二维码后才能保留另一个；每 {cooldown, number} 天最多可放弃免费版所含数量的二维码，被放弃的二维码在 {cooldown, number} 天内无法再次保留。"
       },
       "team": {
-        "when": "团队所有者的套餐发生变化"
+        "when": "团队所有者的套餐发生变化",
+        "outcome": "团队二维码会继续跳转，现有成员也会保留。团队的上限取决于其所有者和账单成员中最高的套餐；如果该套餐结束，则自 {from, date, long} 起，超出免费版上限的二维码适用同样的规则。"
       },
       "ended": {
         "when": "您设定了定时、暂停或次数上限的二维码到期结束",
@@ -2198,8 +2252,10 @@
       }
     },
     "moneyBackTitle": "退款保障",
+    "moneyBack": "你首次购买 Pro 或 Business（按月或按年）的付款享有 {days, number} 天退款保证。如果该套餐不适合你，请在付款后 {days, number} 天内发送邮件至 <mail>{email}</mail>，我们会全额退款，不问原因。每位客户限一次，之后你的二维码会在免费版上继续跳转，规则与取消订阅相同。",
     "moneyBackLink": "查看退款政策",
     "exceptionTitle": "唯一的例外：滥用",
+    "exception": "只有当二维码违反我们的<terms>服务条款</terms>时，例如指向钓鱼或恶意软件网站，我们才会停用它。这是在收到举报或经审核后做出的安全决定，与账单无关。批量创建二维码以规避套餐上限，同样属于滥用本保障，此类二维码可能被冻结或删除。任何人都可以<report>举报二维码</report>。",
     "questions": "对这项保障有疑问？请发送邮件至 <mail>{email}</mail>。最后更新于 <time>{date, date, long}</time>。"
   },
   "enterprise": {
@@ -3053,6 +3109,7 @@
     "freeLink": "对比所有套餐",
     "guaranteeEyebrow": "如果你停止付费",
     "guaranteeTitle": "已印刷的二维码仍可使用",
+    "guaranteeBody": "根据 Never-Hostage 保障，无论在哪种套餐下，每个动态二维码都会持续跳转，即使降级、付款失败或取消订阅后也一样。扫描不会被暂停，扫描二维码的人也不会看到广告或 QRdx 注册页面。超出限额只会限制你创建新的二维码；自 {freezeFromDate} 起，如果工作区转为免费版时的二维码数量超过免费版包含的数量，则相应数量的二维码仍可编辑并统计扫描数据，其余二维码继续跳转，但会被冻结。",
     "guaranteeLink": "阅读保障条款",
     "openSourceBody": "重定向和数据分析均为开源，你可以查看每次扫描时发生了什么，也可以在自己的服务器上运行它们。",
     "openSourceLink": "开源与自托管",
@@ -6829,7 +6886,9 @@
           "failedToConnectIntegration": "连接集成失败",
           "nameDisconnectedAndQrdxsAccess": "{name} 已断开连接，QRdx 的访问权限已撤销",
           "nameDisconnected": "{name} 已断开连接",
-          "failedToDisconnectIntegration": "断开集成失败"
+          "failedToDisconnectIntegration": "断开集成失败",
+          "connectNotFinished": "{name} 未完成连接",
+          "connectNotFinishedHint": "如果登录后 {name} 显示了它自己的页面，请在此重试。此时你已登录 {name}，所以应该会直接进入授权请求。"
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "将表单回复发送到 {name}",
@@ -7838,7 +7897,8 @@
           "copyOpensSamePage": "新的短链接：{link}。它打开的是同一个落地页。",
           "copyScansFromZero": "新的短链接：{link}。扫描次数从零开始计算。",
           "movedToTrash": "已移至回收站",
-          "codeRestored": "二维码已恢复"
+          "codeRestored": "二维码已恢复",
+          "frozen": "冻结：无法更改链接、设计和设置"
         },
         "codeOptions": {
           "on": "（已开启）",
@@ -7858,7 +7918,11 @@
           "opens": "打开",
           "editDesignInPlayground": "在 Playground 中编辑设计",
           "printReadyFile": "可直接印刷的 PDF 或 EPS",
-          "shortLinkCopied": "短链接已复制"
+          "shortLinkCopied": "短链接已复制",
+          "frozenNote": "冻结：此工作区使用免费版，且活跃二维码数量超出免费版包含的数量，因此该二维码仍会继续跳转，但无法更改，其扫描也不会被记录。暂停、恢复、归档、导出和下载仍可使用。",
+          "frozenUpgrade": "升级",
+          "frozenChoose": "选择要保留的二维码",
+          "howItWorks": "工作原理"
         },
         "codeQr": {
           "moreFormats": "更多",
@@ -8422,7 +8486,15 @@
           "pausedScansGoToThe": "已暂停：扫描将跳转到备用网址或中性的“已暂停”页面",
           "turnedOffByQrdxModeration": "已被 QRdx 审核关闭。如有误判，请联系支持团队。",
           "held": "安全检查",
-          "heldTitle": "上线前等待安全检查。如有疑问：{email}"
+          "heldTitle": "上线前等待安全检查。如有疑问：{email}",
+          "frozen": "已冻结",
+          "frozenTitle": "已超出免费版上限而冻结：仍会继续跳转，但在你升级或选择要保留的二维码之前，无法更改，其扫描也不会被记录",
+          "expired": "已过期",
+          "expiredTitle": "已过期：结束日期已过，扫描将跳转到备用 URL 或中性页面，直到你清除该日期",
+          "scanLimit": "已达扫描上限",
+          "scanLimitTitle": "已达扫描上限：扫描将跳转到备用 URL 或中性页面，直到你提高或清除上限",
+          "notStarted": "尚未开始",
+          "notStartedTitle": "尚未开始：在开始日期之前，扫描者会看到“稍后再来”页面"
         },
         "tagDialogs": {
           "color": "颜色",
@@ -8451,7 +8523,44 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# 个活跃动态二维码} other {# 个活跃动态二维码}} · {plan} 套餐，不限二维码数量",
+          "archivedNote": "已归档的二维码不计入。现有二维码在所有套餐下都会继续跳转。",
           "newCode": "新建二维码"
+        },
+        "frozenNotice": {
+          "title": "{frozen, plural, one {# 个二维码已冻结} other {# 个二维码已冻结}}",
+          "body": "在免费版中，此工作区可让 {limit, plural, one {# 个活跃的动态二维码} other {# 个活跃的动态二维码}} 保持可编辑、可统计状态。其余二维码仍会继续跳转，但无法更改，其扫描也不会被记录，直到你升级或选择要保留的二维码。",
+          "choose": "选择要保留的二维码",
+          "upgrade": "升级",
+          "howItWorks": "工作原理",
+          "exempt": "创建数量上限统计全部 {active, number} 个活跃二维码；只有自 {date} 起创建的 {counted, number} 个可能被冻结，此前创建的 {always, number} 个始终保留。",
+          "askUpgrade": "请让工作区所有者或账单成员升级。",
+          "askChoose": "此工作区的所有者、管理员或成员可以选择要保留的二维码。"
+        },
+        "keep": {
+          "allCodes": "全部二维码",
+          "title": "选择要保留的二维码",
+          "unlimited": "此工作区的套餐对活跃二维码没有数量限制，因此不会冻结任何二维码。",
+          "intro": "在免费版中，此工作区可让 {limit, plural, one {# 个活跃的动态二维码} other {# 个活跃的动态二维码}} 保持可编辑、可统计状态，目前有 {counted, number} 个计入该限额。请勾选要保留的二维码；只有放弃其他二维码后，才能保留该二维码，其余二维码仍会继续跳转，但会被冻结。<link>工作原理</link>",
+          "introReadOnly": "在免费版中，此工作区可让 {limit, plural, one {# 个活跃的动态二维码} other {# 个活跃的动态二维码}} 保持可编辑、可统计状态，目前有 {counted, number} 个计入该限额。此工作区的所有者、管理员或成员可以选择保留哪些；其余二维码仍会继续跳转，但会被冻结。<link>工作原理</link>",
+          "nothingFrozen": "没有被冻结的二维码，因此无需在此选择。如果此工作区的活跃二维码数量超过免费版允许保留的数量（{limit, number}），扫描次数最多的二维码会保持可编辑、可统计状态，你也可以在此选择其他二维码。<link>工作原理</link>",
+          "chosenOfLimit": "已保留 {chosen, number} / {limit, number}",
+          "viewOnly": "你只有查看权限，因此无法更改。",
+          "scans": "{formatted} {count, plural, other {次扫描}}",
+          "frozen": "已冻结",
+          "saved": "已保存。",
+          "saving": "正在保存…",
+          "save": "保存",
+          "upgrade": "升级",
+          "pages": "分页",
+          "pageOf": "第 {page, number} 页，共 {pageCount, number} 页（{total} 个二维码）",
+          "previous": "上一页",
+          "next": "下一页",
+          "keepAgainOn": "可在 {date} 再次保留",
+          "dropFirst": "所有名额都被其他页面上的二维码占用。请先在对应页面取消勾选一个已保留的二维码以将其移除，再保留其他二维码。",
+          "dropsLeft": "{date} 之前，你{left, plural, =0 {不能再从已保留的二维码中移除任何二维码} other {还可以从已保留的二维码中移除 # 个二维码}}。",
+          "exempt": "创建上限统计所有 {active, number} 个有效二维码（{active, number} / {limit, number}）。只有自 {date} 起创建的 {counted, number} 个可被冻结，并列在此处；在此之前创建的 {always, number} 个始终保留。",
+          "howItWorks": "运作方式",
+          "dropsAll": "在接下来的 {cooldown, number} 天内，你最多可以从已保留的二维码中移除 {limit, number} 个，被移除的二维码在 {cooldown, number} 天内无法再次保留。"
         }
       },
       "files": {
@@ -8736,13 +8845,16 @@
             "yourPlanIsUnchangedTry": "你的套餐没有变化。请几分钟后重试；如果问题持续出现，请发送电子邮件至 support@qrdx.dev。",
             "plannamePlan": "{planName} 套餐",
             "manageBilling": "管理账单",
+            "limitsOnlyStopNewThings": "你已有的二维码在所有套餐下都会继续跳转。<link>我们的保障</link>",
             "usage": "用量",
             "limitsAndBillingForName": "{name} 的额度与账单。",
             "planUsage": "套餐与用量",
             "countedForName": "{name} 的统计数据。",
+            "exemptCodes": "{always, plural, other {在 {date} 之前创建的 # 个二维码始终保留}}；只有此后创建的 {counted, number} 个可被冻结。",
             "proPreview": {
               "title": "Pro 试用",
               "endsOn": "结束于 {date}。",
+              "whenItEnds": "到期后，你的二维码会继续跳转，新建内容将重新按免费版的限额计算。自 {freezeFromDate} 起，如果到期时你的有效二维码数量超过免费版所含数量，则只有该数量内的二维码仍可编辑并统计扫描数据，其余将被冻结，与付费套餐结束时相同。预览期间，AI 绘画和 AI 对话仍按免费版的额度。",
               "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。"
             }
           }
@@ -9455,7 +9567,8 @@
           "continueWithGoogle": "使用 Google 继续",
           "continueWithGithub": "使用 GitHub 继续",
           "youllReviewThesePermissionsBefore": "在共享任何内容之前，你将先查看这些权限。",
-          "continueToSignIn": "继续登录"
+          "continueToSignIn": "继续登录",
+          "otherWaysToSignIn": "其他登录方式"
         },
         "oauthConsent": {
           "thisLinkCantBeUsed": "此链接无法使用",
@@ -9900,7 +10013,7 @@
       "askOwner": "{limit, select, dynamicCodes {归档一个，或请工作区所有者升级到 {plan}。} landingPages {删除一个，或请工作区所有者升级到 {plan}。} storage {删除不再需要的文件，或请工作区所有者升级到 {plan}。} savedThemes {删除一个，或请工作区所有者升级到 {plan}。} other {请工作区所有者升级到 {plan}。}}",
       "makeRoom": "{limit, select, dynamicCodes {归档一个以腾出空间。} landingPages {删除一个以腾出空间。} storage {删除不再需要的文件以腾出空间。} savedThemes {删除一个以腾出空间。} other {}}",
       "resets": "{date} 重置。",
-      "keeps": "{limit, select, dynamicCodes {现有二维码仍可正常使用。} landingPages {现有页面保持在线。} formResponses {页面保持在线。重置后，表单将再次接收回复。} storage {你已上传的文件仍可使用。} other {}}",
+      "keeps": "{limit, select, dynamicCodes {现有二维码会继续跳转。} landingPages {现有页面仍保持在线。} formResponses {页面仍保持在线。重置后，表单将重新接受回复。} storage {你已上传的文件仍可使用。} other {}}",
       "upgradeButton": "升级到 {plan}",
       "includesBonus": "{plan} 包含 {amount}，另有邀请新增的 {bonus, number} 个。",
       "invite": "或者<link>邀请好友</link>：好友创建第一个动态二维码后，你们双方各得 {count, number} 个额外名额。"
@@ -9977,6 +10090,7 @@
       "greeting": "{name}，你好：“,",
       "ends": "你的 Pro 免费试用将于 {date} 结束，不会产生任何扣费。",
       "after": "你创建的内容都不会失效：动态二维码会继续跳转，你的页面也会保持在线。你的账户将回到免费版，因此新建二维码、页面等内容将重新按免费版的额度计算。",
+      "overLimit": "如果预览结束时你的有效二维码数量超过免费版包含的数量，则只有该数量内的二维码可继续编辑并纳入统计（优先按你的选择，否则按扫描次数最多的）；其余二维码仍会继续跳转，但会被冻结，直到你升级或选择要保留的二维码。",
       "keep": "如果想继续使用 Pro，可以在试用结束前或结束后购买。",
       "button": "查看 Pro 价格",
       "reply": "如果遇到了什么阻碍，请直接回复这封邮件。每一封回复都有真人阅读。",
@@ -10021,7 +10135,8 @@
       "scanLimitMin": "扫描次数上限至少为 1",
       "scanLimitMax": "扫描次数上限过高",
       "planRequired": "密码、定时、扫描次数上限和备用网址属于 Pro 功能。",
-      "endBeforeStart": "结束日期必须晚于开始日期"
+      "endBeforeStart": "结束日期必须晚于开始日期",
+      "frozen": "此二维码已冻结：工作区使用免费版，但活跃二维码数量超出了免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、导出、下载和删除仍可使用。"
     },
     "marketing": {
       "signIn": "请登录后管理此二维码。",
@@ -10039,13 +10154,15 @@
         "pixels": "{plan, select, pro {跟踪像素是 Pro 功能。} business {跟踪像素是 Business 功能。} other {您的套餐不包含跟踪像素。}}您仍可以关闭或移除已设置的内容。",
         "conversions": "{plan, select, pro {转化跟踪是 Pro 功能。} business {转化跟踪是 Business 功能。} other {您的套餐不包含转化跟踪。}}您仍可以关闭或移除已设置的内容。",
         "preciseLocation": "{plan, select, pro {精确扫描位置是 Pro 功能。} business {精确扫描位置是 Business 功能。} other {您的套餐不包含精确扫描位置。}}您仍可以关闭或移除已设置的内容。"
-      }
+      },
+      "frozen": "此二维码已冻结：工作区使用免费版，但活跃二维码数量超出了免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、导出、下载和删除仍可使用。"
     },
     "landingPages": {
       "signIn": "请登录后管理页面。",
       "failed": "出了点问题。",
       "selectAtLeastOne": "请至少选择一个页面",
-      "selectUpTo": "一次最多可选择 {max, number} 个页面"
+      "selectUpTo": "一次最多可选择 {max, number} 个页面",
+      "frozen": "此页面目前无法发布：能打开它的二维码都因超出免费版限额而被冻结，它们打开的内容也就无法更改。页面将保持上次发布的状态。请升级工作区，或保留其中一个二维码（二维码 → 选择要保留的二维码），然后重新发布。"
     },
     "files": {
       "signIn": "请登录后管理文件。",
@@ -10054,7 +10171,8 @@
     "qrCodes": {
       "signIn": "请登录后管理动态二维码。",
       "failed": "出了点问题。",
-      "nothingToUpdate": "没有需要更新的内容"
+      "nothingToUpdate": "没有需要更新的内容",
+      "frozen": "此二维码已冻结：工作区使用免费版，但活跃二维码数量超出了免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、导出、下载和删除仍可使用。"
     },
     "customDomains": {
       "signIn": "请登录后管理自定义域名。",
