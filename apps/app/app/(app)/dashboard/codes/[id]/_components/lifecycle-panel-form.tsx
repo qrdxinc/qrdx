@@ -9,13 +9,6 @@ import {
 } from "@repo/design-system/components/ui/alert";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Switch } from "@repo/design-system/components/ui/switch";
@@ -27,6 +20,7 @@ import {
   setCodePaused,
   updateCodeLifecycle,
 } from "@/actions/code-lifecycle";
+import { PageSection } from "@/components/app-shell/page-section";
 import { useLocaleRouter as useRouter } from "@/components/i18n/locale-link";
 import type { Translator } from "@/lib/i18n/translator";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
@@ -229,10 +223,9 @@ export function LifecyclePanelForm({
   const badge = STATUS_BADGES[view.status];
 
   return (
-    <Card className="gap-4 py-4">
-      <CardHeader className="px-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <CardTitle>{t("accessSchedule")}</CardTitle>
+    <PageSection
+      aside={
+        <>
           <Badge variant={badge.variant}>{badge.label}</Badge>
           {view.hasPassword && (
             <Badge variant="outline">
@@ -240,11 +233,12 @@ export function LifecyclePanelForm({
               {t("password")}
             </Badge>
           )}
-        </div>
-        <CardDescription>{statusSummary(view, t)}</CardDescription>
-      </CardHeader>
-
-      <CardContent className="space-y-6 px-4">
+        </>
+      }
+      description={statusSummary(view, t)}
+      title={t("accessSchedule")}
+    >
+      <div className="space-y-6">
         {view.disabled && (
           // A safety hold isn't a moderation decision: no warning red.
           <Alert variant={view.heldForReview ? "default" : "destructive"}>
@@ -276,7 +270,7 @@ export function LifecyclePanelForm({
         </div>
 
         {locked && (
-          <div className="bg-muted/50 flex flex-col gap-3 rounded-lg border p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-lg border p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p>
               {plan
                 ? t("lifecycleOnPlan", { plan: PLAN_NAMES[plan] })
@@ -435,7 +429,7 @@ export function LifecyclePanelForm({
             </Button>
           </div>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }

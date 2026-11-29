@@ -13,6 +13,16 @@
 // instead. A frozen code that is kept records scans from then on; nothing
 // is back-filled.
 //
+// Two bounds on changing the kept set (owner decisions, 29 Nov 2026):
+// - A code that leaves the kept set by the owner's change can't rejoin it
+//   for KEPT_COOLDOWN_DAYS (`keptLeftAt`); the set the system picks by
+//   scans never starts a cooldown. Upgrading clears it.
+// - A workspace that was on Free and over the limit before the effective
+//   date stays exempt for the codes it had then (`exempt`, stamped on the
+//   organization by the owner's one-time statement): those are always kept,
+//   even after a paid plan ends; codes made after the date follow the
+//   limit.
+//
 // Only workspaces that move to Free on or after the effective date are
 // affected (`movedToFreeAt`, stamped by lib/freeze/billing.ts). A workspace
 // already on Free before it, or one never stamped, behaves exactly as
@@ -43,6 +53,21 @@ export const FREEZE_EFFECTIVE_DATE_LABEL = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 }).format(FREEZE_EFFECTIVE_AT);
 
+/** Days a code that left the kept set by the owner's change can't rejoin it. */
+export const KEPT_COOLDOWN_DAYS = 7;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** When a code that left the kept set at `keptLeftAt` may be kept again; null when it may now. */
+export function canKeepAgainAt(
+  keptLeftAt: Date | null | undefined,
+  now: Date,
+): Date | null {
+  if (!keptLeftAt) return null;
+  const until = new Date(keptLeftAt.getTime() + KEPT_COOLDOWN_DAYS * DAY_MS);
+  return until > now ? until : null;
+}
+
 /**
  * The one answer every edit path gives a frozen code (402 CODE_FROZEN):
  * why, and the two ways out. The action files translate it
@@ -59,6 +84,8 @@ export interface FreezeCode {
   createdAt: Date;
   /** When the owner chose it as one to keep; null for no choice */
   keptOnFreeAt: Date | null;
+  /** When it last left the kept set by the owner's change; null for never */
+  keptLeftAt?: Date | null;
 }
 
 export interface FreezeInput {
@@ -68,12 +95,16 @@ export interface FreezeInput {
   limit: number;
   /** When its paid plan last ended (organization.moved_to_free_at); null = never stamped */
   movedToFreeAt: Date | null;
+  /** On Free and over the limit before the effective date (organization.freeze_exempt_at) */
+  exempt?: boolean;
   /** Tests pass another day; everything else uses FREEZE_EFFECTIVE_AT */
   effectiveAt?: Date;
+  /** For cooldowns; defaults to the clock */
+  now?: Date;
 }
 
 export interface FreezeOutcome {
-  /** The rule applies to this workspace (see freezeApplies) */
+  /** The rule applies and the workspace is over its limit */
   affected: boolean;
   /** Ids that stay editable and measured */
   kept: string[];
@@ -108,29 +139,47 @@ function byMostScans(a: FreezeCode, b: FreezeCode): number {
 
 /**
  * Splits a workspace's active codes into kept and frozen. When the rule
- * doesn't apply, or the codes fit the limit, every code is kept. Otherwise
- * the owner's choices fill the slots first (most scans first if they chose
- * more than fit), then the codes with the most scans, newest first on a tie.
+ * doesn't apply, or the codes that count fit the limit, every code is
+ * kept. An exempt workspace's codes from before the effective date never
+ * count and are always kept. Otherwise the owner's choices fill the slots
+ * first (most scans first if they chose more than fit), then the codes
+ * with the most scans, newest first on a tie; a code in its cooldown takes
+ * no slot.
  */
 export function splitKeptAndFrozen(
   input: FreezeInput & { codes: readonly FreezeCode[] },
 ): FreezeOutcome {
-  const affected = freezeApplies(input);
+  const effectiveAt = input.effectiveAt ?? FREEZE_EFFECTIVE_AT;
+  const now = input.now ?? new Date();
   const ids = (codes: readonly FreezeCode[]) => codes.map((code) => code.id);
-  if (!affected || input.codes.length <= input.limit) {
+  const applies = freezeApplies({ ...input, effectiveAt });
+  const counted = input.exempt
+    ? input.codes.filter(
+        (code) => code.createdAt.getTime() >= effectiveAt.getTime(),
+      )
+    : input.codes;
+  const affected = applies && counted.length > input.limit;
+  if (!affected) {
     return { affected, kept: ids(input.codes), frozen: [] };
   }
   const slots = Math.max(0, Math.floor(input.limit));
-  const chosen = input.codes.filter((code) => code.keptOnFreeAt !== null);
-  const rest = input.codes.filter((code) => code.keptOnFreeAt === null);
-  const kept = [
-    ...[...chosen].sort(byMostScans),
-    ...[...rest].sort(byMostScans),
-  ].slice(0, slots);
-  const keptIds = new Set(ids(kept));
+  const free = counted.filter((code) => !canKeepAgainAt(code.keptLeftAt, now));
+  const chosen = free.filter((code) => code.keptOnFreeAt !== null);
+  const rest = free.filter((code) => code.keptOnFreeAt === null);
+  const keptIds = new Set(
+    ids(
+      [...[...chosen].sort(byMostScans), ...[...rest].sort(byMostScans)].slice(
+        0,
+        slots,
+      ),
+    ),
+  );
+  for (const code of input.codes) {
+    if (!counted.includes(code)) keptIds.add(code.id);
+  }
   return {
     affected,
-    kept: ids(kept),
+    kept: ids(input.codes.filter((code) => keptIds.has(code.id))),
     frozen: ids(input.codes.filter((code) => !keptIds.has(code.id))),
   };
 }

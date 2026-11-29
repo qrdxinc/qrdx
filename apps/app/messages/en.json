@@ -2587,7 +2587,7 @@
     "scenarios": {
       "cancel": {
         "when": "You cancel",
-        "outcome": "Your plan stays active until the end of the period you paid for, then your account moves to Free. Every dynamic code keeps redirecting. If you have more active codes than Free includes for your workspace, it depends on when your paid plan ended. Before {from, date, long}: every code stays editable and every scan is still recorded. From {from, date, long}: as many of them as Free includes stay editable and measured, the ones you choose or else the most scanned, and the rest are frozen. A frozen code keeps redirecting to where it pointed, but it can't be changed and its scans aren't recorded, until you upgrade, archive down to the limit or choose which codes to keep."
+        "outcome": "Your plan stays active until the end of the period you paid for, then your account moves to Free. Every dynamic code keeps redirecting. If you have more active codes than Free includes for your workspace, it depends on when your paid plan ended. Before {from, date, long}: every code you had then stays editable and measured for good, even after a later paid plan ends; codes made after that date follow the limit. From {from, date, long}: as many of them as Free includes stay editable and measured, the ones you choose or else the most scanned, and the rest are frozen. A frozen code keeps redirecting to where it pointed, but it can't be changed and its scans aren't recorded, until you upgrade, archive down to the limit or choose which codes to keep. A code you drop from the kept set can't be kept again for {cooldown, number} days."
       },
       "failed": {
         "when": "A payment fails",
@@ -2599,7 +2599,7 @@
       },
       "limit": {
         "when": "You go over a limit",
-        "outcome": "You can't create more until you're back under it. You can archive, export and download codes on every plan. Whether codes over the limit stay editable and measured depends on when your paid plan ended, as in the cancellation case: before {from, date, long}, all of them do; from {from, date, long}, as many of them as Free includes for your workspace do and the rest are frozen until you upgrade, archive down to the limit or choose which codes to keep."
+        "outcome": "You can't create more until you're back under it. You can archive, export and download codes on every plan. Whether codes over the limit stay editable and measured depends on when your paid plan ended, as in the cancellation case: before {from, date, long}, all the codes you had then do, for good, even after a later paid plan ends (codes made after that date follow the limit); from {from, date, long}, as many of them as Free includes for your workspace do and the rest are frozen until you upgrade, archive down to the limit or choose which codes to keep. A code you drop from the kept set can't be kept again for {cooldown, number} days."
       },
       "team": {
         "when": "A team owner's plan changes",
@@ -8889,7 +8889,7 @@
           "allCodes": "All codes",
           "title": "Choose which codes to keep",
           "unlimited": "This workspace's plan has no limit on active codes, so no code is frozen.",
-          "intro": "On Free this workspace may keep {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and it has {used, number}. Pick up to {limit, number} to keep editable and measured. The rest keep redirecting but are frozen: they can't be changed and their scans aren't recorded. Slots you leave open go to the codes with the most scans.",
+          "intro": "On Free this workspace may keep {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and it has {used, number}. Pick up to {limit, number} to keep editable and measured. The rest keep redirecting but are frozen: they can't be changed and their scans aren't recorded. Slots you leave open go to the codes with the most scans. A code you drop can't be kept again for {cooldown, number} days.",
           "nothingFrozen": "No code is frozen. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes you choose here stay editable and measured first.",
           "chosenOfLimit": "{chosen, number} of {limit, number} chosen",
           "viewOnly": "You have view-only access, so this can't be changed.",
@@ -8902,7 +8902,8 @@
           "pages": "Pages",
           "pageOf": "Page {page, number} of {pageCount, number} ({total} codes)",
           "previous": "Previous",
-          "next": "Next"
+          "next": "Next",
+          "keepAgainOn": "Can be kept again on {date}"
         }
       },
       "files": {

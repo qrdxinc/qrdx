@@ -8,7 +8,7 @@ import { GUARANTEE_PROMISES } from "@/components/sections/pricing/guarantee-bloc
 import { ToolHero } from "@/components/sections/tools/tool-hero";
 import { siteConfig } from "@/config/site";
 import { isFeatureAvailable } from "@/lib/feature-availability";
-import { FREEZE_EFFECTIVE_AT } from "@/lib/freeze/rule";
+import { FREEZE_EFFECTIVE_AT, KEPT_COOLDOWN_DAYS } from "@/lib/freeze/rule";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { MONEY_BACK_DAYS } from "@/lib/pricing";
@@ -141,6 +141,7 @@ export default async function GuaranteePage() {
                   : key === "cancel" || key === "limit" || key === "team"
                     ? t(`scenarios.${key}.outcome`, {
                         from: FREEZE_EFFECTIVE_AT,
+                        cooldown: KEPT_COOLDOWN_DAYS,
                       })
                     : key === "failed"
                       ? t("scenarios.failed.outcome", {

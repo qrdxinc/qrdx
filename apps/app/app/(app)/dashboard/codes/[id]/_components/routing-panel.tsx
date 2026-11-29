@@ -4,13 +4,6 @@ import { toast } from "@repo/design-system";
 import { Close as X } from "@repo/design-system/components/icons";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Checkbox } from "@repo/design-system/components/ui/checkbox";
 import {
   DropdownMenu,
@@ -63,6 +56,7 @@ import {
   saveCodeRouting,
   testCodeRouting,
 } from "@/actions/code-marketing";
+import { PageSection } from "@/components/app-shell/page-section";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { HintId } from "@/lib/help/hints";
@@ -102,6 +96,7 @@ export function useIsClient(): boolean {
   );
 }
 
+/** An option's panel: a labelled section with a hairline, not a card. */
 export function PanelCard({
   title,
   description,
@@ -118,31 +113,31 @@ export function PanelCard({
   children: ReactNode;
 }) {
   return (
-    <Card className="gap-4 py-4">
-      <CardHeader className="px-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <CardTitle>{title}</CardTitle>
+    <PageSection
+      aside={
+        <>
           {hint && <InfoHint align="start" className="-ml-0.5" id={hint} />}
           {badge && <Badge variant="outline">{PLAN_NAMES[badge]}</Badge>}
-        </div>
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4 px-4">{children}</CardContent>
-    </Card>
+        </>
+      }
+      description={description}
+      title={title}
+    >
+      <div className="space-y-4">{children}</div>
+    </PageSection>
   );
 }
 
+/** PanelCard's shape while an option's settings load. */
 export function PanelFallback() {
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="px-4">
+    <div className="space-y-4">
+      <div className="space-y-2 border-b pb-3">
         <Skeleton className="h-5 w-40" />
         <Skeleton className="h-4 w-72 max-w-full" />
-      </CardHeader>
-      <CardContent className="px-4">
-        <Skeleton className="h-20 w-full" />
-      </CardContent>
-    </Card>
+      </div>
+      <Skeleton className="h-20 w-full" />
+    </div>
   );
 }
 
@@ -157,7 +152,7 @@ export function PlanLock({
   const t = useTranslations("app.dashboard.codes.routingPanel");
   const openUpgradeDialog = useGetProDialogStore((s) => s.openUpgradeDialog);
   return (
-    <div className="bg-muted/50 flex flex-col gap-3 rounded-lg border border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-lg border border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-muted-foreground flex items-start gap-2 text-sm">
         <Lock className="mt-0.5 size-4 shrink-0" />
         <span>{children}</span>

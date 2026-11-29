@@ -14,12 +14,6 @@ import {
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -124,14 +118,15 @@ function EndpointCard({
   const t = useTranslations("app.dashboard.webhooks.webhooksManager");
   const inWorkspace = useWorkspaceHref();
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="px-4">
+    // One row of the endpoints list, divided from its neighbours by a hairline.
+    <li className="space-y-3 p-4">
+      <div>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <CardTitle className="font-mono text-sm break-all">
+              <h3 className="font-mono text-sm font-semibold break-all">
                 {endpoint.url}
-              </CardTitle>
+              </h3>
               {!endpoint.active && (
                 <Badge variant="outline">{t("disabled")}</Badge>
               )}
@@ -184,8 +179,8 @@ function EndpointCard({
             </div>
           )}
         </div>
-      </CardHeader>
-      <CardContent className="flex flex-wrap items-center justify-between gap-2 px-4 text-xs">
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <LastDelivery delivery={endpoint.lastDelivery} />
         <div className="flex gap-2">
           {canManage && (
@@ -210,8 +205,8 @@ function EndpointCard({
             </Link>
           </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </li>
   );
 }
 
@@ -387,11 +382,11 @@ export function WebhooksManager({
       )}
 
       {endpoints.length === 0 ? (
-        <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
+        <p className="text-muted-foreground py-6 text-center text-sm">
           {t("noEndpointsYetAddOne")}
         </p>
       ) : (
-        <div className="space-y-3">
+        <ul className="divide-y rounded-lg border">
           {endpoints.map((endpoint) => (
             <EndpointCard
               allowed={allowed}
@@ -409,7 +404,7 @@ export function WebhooksManager({
               onToggle={(active) => toggle(endpoint, active)}
             />
           ))}
-        </div>
+        </ul>
       )}
 
       <EndpointDialog

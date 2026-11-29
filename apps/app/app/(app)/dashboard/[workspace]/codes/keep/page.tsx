@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { KeepCodesForm } from "@/app/(app)/dashboard/codes/_components/keep-codes-form";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { KEPT_COOLDOWN_DAYS } from "@/lib/freeze/rule";
 import { listKeepableCodes, syncFreeze } from "@/lib/freeze/server";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { can } from "@/lib/permissions";
@@ -63,7 +64,11 @@ export default async function KeepCodesPage({
             {freeze.limit === null
               ? t("unlimited")
               : freeze.affected
-                ? t("intro", { limit: freeze.limit, used: freeze.used })
+                ? t("intro", {
+                    limit: freeze.limit,
+                    used: freeze.used,
+                    cooldown: KEPT_COOLDOWN_DAYS,
+                  })
                 : t("nothingFrozen", { limit: freeze.limit })}
           </p>
         </div>

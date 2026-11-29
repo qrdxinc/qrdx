@@ -2605,7 +2605,7 @@
       "mcpTitle": "Gunakan QRdx dari asisten AI",
       "mcpDescription": "Claude, ChatGPT, Cursor, VS Code, dan aplikasi MCP lainnya membuat kode QR bergaya serta payload Wi-Fi, kontak, dan email langsung di chat.",
       "pluginsEyebrow": "{count, number} plugin · open source",
-      "pluginsTitle": "QRdx di Chrome, Figma, Raycast, dan Canva",
+      "pluginsTitle": "QRdx di Chrome, Figma, Raycast, Canva, dan Google Workspace",
       "pluginsDescription": "Buat kode untuk halaman yang sedang Anda buka, sisipkan kode vektor ke dalam desain, atau buat dari launcher.",
       "buildEyebrow": "Developer",
       "buildTitle": "Bangun dengan QRdx",
@@ -2654,13 +2654,14 @@
     "metaDescription": "Kode QR bergaya tanpa meninggalkan aplikasi Anda: ekstensi Chrome, plugin Figma, ekstensi Raycast, dan aplikasi Canva. Gratis dan open source, tanpa akun.",
     "crumb": "Plugin",
     "title": "Kode QR di dalam aplikasi yang sudah Anda gunakan",
-    "intro": "Buat kode untuk halaman yang sedang Anda buka di Chrome, sisipkan kode vektor ke desain Figma, buat dari peluncur Raycast, atau tambahkan ke desain Canva. Keempatnya gratis dan open source, dan tidak ada yang memerlukan akun QRdx.",
+    "intro": "Buat kode untuk halaman yang sedang Anda buka di Chrome, sisipkan kode vektor ke desain Figma, buat kode dari peluncur Raycast, tambahkan kode ke desain Canva, atau letakkan kode di Google Docs, Sheets, dan Slides. Kelimanya gratis dan open source, dan tidak ada yang memerlukan akun QRdx.",
     "badges": "Gratis · Tanpa akun · Open source (MIT)",
     "kinds": {
       "chrome": "Ekstensi browser",
       "figma": "Plugin Figma",
       "raycast": "Ekstensi Raycast",
-      "canva": "Aplikasi Canva"
+      "canva": "Aplikasi Canva",
+      "google-workspace": "Add-on untuk Docs, Sheets, dan Slides"
     },
     "runsOn": "Berjalan di",
     "getIt": "Dapatkan di {store}",
@@ -2688,11 +2689,11 @@
       "storeListed": "{names} {count, plural, one {ada di {store}} other {ada di toko aplikasinya masing-masing}}.",
       "storeSource": "{names} {count, plural, one {belum} other {belum}} terdaftar. Sampai saat itu, masing-masing dibangun dari repositori sumber terbuka QRdx hanya dengan beberapa perintah; langkah-langkahnya ada di halaman ini dan di folder setiap plugin di GitHub.",
       "accountQuestion": "Apakah saya perlu akun QRdx?",
-      "accountAnswer": "Tidak. Plugin ini gratis dan berfungsi tanpa akun. Masing-masing terhubung ke editor lengkap di qrdx.dev (Open in QRdx di Chrome dan Raycast, More options di Figma dan Canva), tempat Anda bisa masuk untuk membuat kode dinamis yang dapat diedit setelah dicetak.",
+      "accountAnswer": "Tidak. Plugin ini gratis dan dapat digunakan tanpa akun. Masing-masing terhubung ke qrdx.dev, tempat Anda dapat masuk untuk membuat kode QR dinamis yang bisa diedit setelah dicetak: Open in QRdx di Chrome dan Raycast serta More options di Figma dan Canva membuka editor lengkap, sedangkan Make a dynamic code di add-on Google Workspace membuka halaman tentang kode QR dinamis. Ekstensi Raycast juga dapat menampilkan daftar, membuat, dan mengedit kode QR dinamis Anda serta menampilkan pemindaiannya, dengan kunci API dari akun Anda.",
       "dataQuestion": "Apakah plugin mengirim data saya ke suatu tempat?",
-      "dataAnswer": "Ekstensi Chrome dan plugin Figma tidak membuat permintaan jaringan apa pun: kode digambar di perangkat Anda oleh pustaka qrdx. Ekstensi Raycast menyimpan kode yang disimpan di penyimpanan lokal Raycast, dan Generate QR with AI mengirim deskripsi Anda ke Raycast AI. Aplikasi Canva menggambar kode di panelnya dan menambahkannya ke desain Anda sebagai gambar. Saat Anda membuka playground dari sebuah plugin, hanya alamat web yang ikut terkirim, yaitu setelah tanda # pada tautan, yang tidak pernah dikirim browser ke server.",
+      "dataAnswer": "Ekstensi Chrome dan plugin Figma tidak melakukan permintaan jaringan apa pun: kode digambar di perangkat Anda oleh pustaka qrdx. Ekstensi Raycast menyimpan kode yang tersimpan di penyimpanan lokal Raycast, Generate QR with AI mengirim deskripsi Anda ke Raycast AI, dan dengan kunci API, perintah kode QR dinamisnya memanggil API di api.qrdx.dev. Aplikasi Canva menggambar kode di panelnya dan menambahkannya ke desain Anda sebagai gambar. Add-on Google Workspace mengirim apa yang Anda masukkan ke Image API di api.qrdx.dev untuk menggambar kode, lalu menyimpan gambarnya di file Anda; dengan rumus =IMAGE(), Google Sheets memuat setiap kode dari API tersebut menggunakan teks sel-nya. Keduanya tidak disimpan di basis data. Saat Anda membuka Playground dari sebuah plugin, hanya alamat web yang ikut terkirim, yaitu setelah tanda # pada tautan, yang tidak pernah dikirim browser ke server.",
       "changeQuestion": "Bisakah saya mengubah kode setelah menambahkannya?",
-      "changeAnswer": "Di Figma, pilih kodenya lalu klik Edit QR code, atau gunakan Replace selected QR untuk mempertahankan ukuran dan posisinya. Di Raycast, kode yang disimpan dapat diedit dan diekspor lagi. Di Chrome dan Canva, buat kode baru; untuk kode cetak yang tautannya ingin Anda ubah nanti, gunakan kode dinamis dari dasbor QRdx."
+      "changeAnswer": "Di Figma, pilih kodenya lalu klik Edit QR code, atau gunakan Replace selected QR untuk mempertahankan ukuran dan posisinya. Di Raycast, kode yang tersimpan dapat diedit dan diekspor lagi. Kode yang ditambahkan add-on Google Workspace ke Sheets sebagai rumus =IMAGE() akan berubah saat Anda mengedit selnya. Di Chrome dan Canva, atau untuk gambar yang disisipkan add-on, buat kode baru; untuk kode cetak yang tautannya ingin Anda ubah nanti, gunakan kode QR dinamis dari dasbor QRdx."
     }
   },
   "mcp": {
@@ -6824,6 +6825,7 @@
           "theQrdxBotIsIn": "Bot QRdx sudah ada di workspace Slack Anda. Coba /qr di sana.",
           "failedToConnectName": "Gagal menghubungkan {name}",
           "nameIsntAvailableRightNow": "{name} sedang tidak tersedia. Silakan coba lagi nanti.",
+          "nameRegionNotSupported": "Akun {name} Anda berada di pusat data yang belum terhubung dengan QRdx.",
           "failedToInitiateConnection": "Gagal memulai koneksi",
           "failedToConnectIntegration": "Gagal menghubungkan integrasi",
           "nameDisconnectedAndQrdxsAccess": "{name} diputuskan dan akses QRdx dicabut",
@@ -6849,6 +6851,7 @@
           "members": "anggota",
           "contacts": "kontak",
           "persons": "kontak",
+          "leads": "lead",
           "pickAnAudience": "Pilih audiens",
           "qrSpringMenu": "qr, menu-musim-semi",
           "nameFieldForLabel": "Kolom {name} untuk {label}",
@@ -6856,6 +6859,8 @@
           "newResponsesAddOrUpdate": "Respons baru menambahkan atau memperbarui anggota audiens. Hanya pertanyaan yang dijawab dan dipetakan yang dikirim.",
           "newResponsesCreateOrUpdate": "Respons baru membuat atau memperbarui kontak berdasarkan email. Hanya pertanyaan yang dijawab dan dipetakan yang dikirim.",
           "newResponsesCreateOrUpdatePerson": "Respons baru akan membuat atau memperbarui kontak berdasarkan email. Hanya pertanyaan yang dijawab dan telah dipetakan yang dikirim.",
+          "newResponsesCreateOrUpdateLead": "Respons baru akan membuat atau memperbarui lead berdasarkan email. Hanya pertanyaan yang dijawab dan dipetakan yang dikirim.",
+          "zohoLastNameHelp": "Zoho CRM memerlukan nama belakang untuk membuat lead. Jika sebuah respons tidak memilikinya, QRdx terlebih dahulu mengirim lead tanpa nama belakang, dan hanya jika Zoho CRM tidak bisa membuatnya dengan cara itu, QRdx menggunakan nama depan, atau bagian email sebelum tanda @.",
           "addALeadForEveryResponse": "Tambahkan lead untuk setiap respons",
           "addALeadHelp": "Setiap respons juga menambahkan lead yang terhubung ke kontak tersebut, yang muncul di Leads Inbox Anda di Pipedrive.",
           "on": "Aktif",

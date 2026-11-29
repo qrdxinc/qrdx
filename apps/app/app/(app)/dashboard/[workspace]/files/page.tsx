@@ -49,7 +49,7 @@ export default async function FilesPage({
     return (
       <div className="space-y-6">
         {header}
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <ServerCog />

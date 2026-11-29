@@ -1,13 +1,7 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import type { ReactNode } from "react";
 import { use } from "react";
+import { PageSection } from "@/components/app-shell/page-section";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { SCAN_SOURCE_LABELS } from "@/lib/nfc/links";
 import type { ScanSourceCounts } from "@/lib/scans";
@@ -25,8 +19,9 @@ const percent = (part: number, total: number) =>
 
 /**
  * QR scans next to NFC taps for a range: one slim split bar (6px, rounded)
- * and the two counts (lib/nfc/links.ts). A side at 0% leaves the bar full
- * in the other's colour. `action` sits in the header (a link to set up NFC).
+ * and the two counts (lib/nfc/links.ts), as a labelled section with no box.
+ * A side at 0% leaves the bar full in the other's colour. `action` sits in
+ * the label row (a link to set up NFC).
  */
 export function ScanSourceCard({
   sources,
@@ -42,15 +37,14 @@ export function ScanSourceCard({
   const t = use(getAppTranslations("app.dashboard.codes.scanSourceCard"));
   const total = sources.qr + sources.nfc;
   return (
-    <Card className={cn("gap-3 py-4", className)}>
-      <CardHeader className="flex flex-row items-start justify-between gap-3 px-4">
-        <div className="min-w-0 space-y-1">
-          <CardTitle className="text-sm">{t("qrScansAndNfcTaps")}</CardTitle>
-          {description && <CardDescription>{description}</CardDescription>}
-        </div>
-        {action}
-      </CardHeader>
-      <CardContent className="space-y-3 px-4">
+    <PageSection
+      action={action}
+      className={className}
+      description={description}
+      size="sm"
+      title={t("qrScansAndNfcTaps")}
+    >
+      <div className="space-y-3">
         <div
           aria-label={t("qrQrScansNfcNfc", {
             qr: formatNumber(sources.qr),
@@ -92,7 +86,7 @@ export function ScanSourceCard({
             </div>
           ))}
         </dl>
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }

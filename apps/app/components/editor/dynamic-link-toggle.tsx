@@ -305,7 +305,7 @@ export function DynamicLimitCard({
     track("limit_gate_shown", { limit: "dynamic_codes", plan: "free" });
   }, []);
   return (
-    <div className="bg-muted/50 space-y-2 rounded-lg p-3 text-xs">
+    <div className="space-y-2 text-xs">
       <p>{message}</p>
       <div className="flex flex-wrap gap-2">
         <Button onClick={onUpgrade} size="sm">

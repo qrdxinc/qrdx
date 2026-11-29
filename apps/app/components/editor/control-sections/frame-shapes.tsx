@@ -263,7 +263,7 @@ export function useShapedCodes(): ShapedCodes {
         type="file"
       />
       {current === "silhouette" && (
-        <div className="flex items-center gap-3 rounded-lg border p-3">
+        <div className="flex items-center gap-3">
           {silhouette ? (
             <SilhouetteOutline silhouette={silhouette} />
           ) : (

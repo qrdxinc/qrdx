@@ -4,16 +4,9 @@ import {
   AlertTitle,
 } from "@repo/design-system/components/ui/alert";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Card as CreditCard, Warning2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
-import { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
+import type { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
@@ -22,6 +15,7 @@ import {
   upgradeAction,
 } from "@/app/(app)/settings/usage/_lib/meters";
 import { getPlanUsage } from "@/app/(app)/settings/usage/_lib/plan-usage";
+import { PageSection } from "@/components/app-shell/page-section";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
@@ -29,7 +23,7 @@ import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { syncFreeze } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
-import { workspaceHref } from "@/lib/workspace-paths";
+import type { workspaceHref } from "@/lib/workspace-paths";
 
 export const metadata: Metadata = {
   title: "Plan & usage",
@@ -120,22 +114,10 @@ export default async function UsagePage({
         </Alert>
       )}
 
-      <Card>
-        <CardHeader className="gap-4 sm:flex sm:flex-row sm:items-start sm:justify-between">
-          <div className="space-y-1.5">
-            <CardTitle className="flex items-center gap-2 text-lg">
-              {previewEnds
-                ? t("proPreview.title")
-                : t("plannamePlan", { planName })}
-            </CardTitle>
-            <CardDescription>{planLine}</CardDescription>
-            {offerPreview && (
-              <p className="text-muted-foreground text-sm text-pretty">
-                {tPreview("note")}
-              </p>
-            )}
-          </div>
-          {(usage.hasBillingHistory || upgrade || offerPreview) && (
+      {/* The plan: a labelled section with its buttons on the right, no card. */}
+      <PageSection
+        action={
+          (usage.hasBillingHistory || upgrade || offerPreview) && (
             <div className="flex flex-wrap gap-2">
               {usage.hasBillingHistory && (
                 <Button
@@ -162,10 +144,26 @@ export default async function UsagePage({
                 />
               )}
             </div>
-          )}
-        </CardHeader>
+          )
+        }
+        description={
+          <>
+            {planLine}
+            {offerPreview && (
+              <>
+                <br />
+                {tPreview("note")}
+              </>
+            )}
+          </>
+        }
+        id="plan"
+        title={
+          previewEnds ? t("proPreview.title") : t("plannamePlan", { planName })
+        }
+      >
         {previewEnds && (
-          <CardContent className="space-y-3 border-t pt-4 text-sm">
+          <div className="space-y-3 text-sm">
             <p className="text-muted-foreground text-pretty">
               {t("proPreview.whenItEnds")}
             </p>
@@ -177,9 +175,9 @@ export default async function UsagePage({
                 </div>
               </>
             )}
-          </CardContent>
+          </div>
         )}
-        <CardContent className="text-muted-foreground border-t pt-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t.rich("limitsOnlyStopNewThings", {
             link: (chunks) => (
               <Link
@@ -190,8 +188,8 @@ export default async function UsagePage({
               </Link>
             ),
           })}
-        </CardContent>
-      </Card>
+        </p>
+      </PageSection>
 
       <FrozenNotice
         chooseHref={workspaceHref(workspace, "/codes/keep")}
@@ -199,25 +197,22 @@ export default async function UsagePage({
         upgradeHref={workspaceHref(workspace, "/settings/usage")}
       />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("usage")}</CardTitle>
-          <CardDescription>
-            {t("countedForName", { name: usage.workspace.name })}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pt-0">
-          <UsageMeters
-            context={{
-              plan: usage.plan,
-              canUpgrade: usage.canChangePlan,
-              checkoutOpen: usage.checkoutOpen,
-              caps: usage.caps,
-            }}
-            meters={usage.meters}
-          />
-        </CardContent>
-      </Card>
+      <PageSection
+        className="space-y-0"
+        description={t("countedForName", { name: usage.workspace.name })}
+        id="usage"
+        title={t("usage")}
+      >
+        <UsageMeters
+          context={{
+            plan: usage.plan,
+            canUpgrade: usage.canChangePlan,
+            checkoutOpen: usage.checkoutOpen,
+            caps: usage.caps,
+          }}
+          meters={usage.meters}
+        />
+      </PageSection>
     </div>
   );
 }

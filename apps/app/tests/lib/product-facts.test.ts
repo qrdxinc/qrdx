@@ -114,6 +114,7 @@ describe("PRODUCT_FACTS", () => {
       switcherMoneyBackDays: 60,
       nonprofitDiscountPercent: 50,
       freezeFromDate: "15 December 2026",
+      keptCooldownDays: 7,
       // lib/pricing.ts PRICING, with the currency sign
       proMonthlyPrice: "$5",
       proYearlyPrice: "$48",

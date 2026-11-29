@@ -291,7 +291,7 @@ export function LogoSourceControls({
       </div>
 
       {showLogo && (
-        <div className="flex items-center gap-3 rounded-lg border p-3">
+        <div className="flex items-center gap-3">
           <span
             className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-white p-1.5 ring-1 ring-black/5"
             // On its plate, so a white brand logo shows

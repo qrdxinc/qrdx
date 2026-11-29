@@ -1,8 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@repo/design-system/components/ui/card";
 import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import {
   LoadingRegion,
@@ -13,8 +8,8 @@ const ROWS = [0, 1, 2, 3];
 
 /**
  * The files page's skeleton (files/_components/files-manager.tsx): the
- * header with the plan badge, the storage card, the drop zone, the kind
- * tabs and the file rows.
+ * header with the plan badge, the storage section, the drop zone, the
+ * kind tabs and the file rows.
  */
 export default function FilesLoading() {
   return (
@@ -23,24 +18,20 @@ export default function FilesLoading() {
         <Skeleton className="h-5 w-12 rounded-full" />
       </PageHeaderSkeleton>
 
-      <Card className="gap-3 py-4">
-        <CardHeader className="px-4">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="space-y-1">
-              <div className="flex h-6 items-center">
-                <Skeleton className="h-4 w-20" />
-              </div>
-              <div className="flex h-5 items-center">
-                <Skeleton className="h-4 w-80 max-w-full" />
-              </div>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="space-y-1">
+            <div className="flex h-6 items-center">
+              <Skeleton className="h-4 w-20" />
             </div>
-            <Skeleton className="h-8 w-32" />
+            <div className="flex h-5 items-center">
+              <Skeleton className="h-4 w-80 max-w-full" />
+            </div>
           </div>
-        </CardHeader>
-        <CardContent className="px-4">
-          <Skeleton className="h-2 w-full rounded-full" />
-        </CardContent>
-      </Card>
+          <Skeleton className="h-8 w-32" />
+        </div>
+        <Skeleton className="h-2 w-full rounded-full" />
+      </div>
 
       <div className="flex flex-col items-center gap-3 rounded-lg border-2 border-dashed p-6">
         <Skeleton className="size-6 rounded-md" />

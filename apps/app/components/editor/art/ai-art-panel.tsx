@@ -33,6 +33,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
+import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { useDynamicLinkStore } from "@/components/editor/dynamic-link-toggle";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { AIArtPresetGallery } from "@/components/sections/ai-art/ai-art-preset-gallery";
@@ -280,13 +281,13 @@ export function AIArtPanel({ style }: AIArtPanelProps) {
           onValueChange={(value) =>
             value && updateDraft({ variations: Number(value) })
           }
+          spacing={2}
           type="single"
           value={String(draft.variations)}
-          variant="outline"
         >
           {Array.from({ length: ART_MAX_VARIATIONS }, (_, index) => (
             <ToggleGroupItem
-              className="flex-1"
+              className={cn(toggleTileClass, "flex-1")}
               key={index}
               value={String(index + 1)}
             >
@@ -364,7 +365,7 @@ function EncodesNote({
   onOpenContent: () => void;
 }) {
   const t = useTranslations("editor.art.aiArtPanel");
-  const box = "bg-muted/40 flex gap-2.5 rounded-lg border p-3 text-xs";
+  const box = "flex gap-2.5 text-xs";
   if (issue === "empty") {
     return (
       <div className={cn(box, "flex-col")}>

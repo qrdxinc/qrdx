@@ -73,13 +73,13 @@ function OAuthAppsSection({
       </div>
 
       {!canManage && (
-        <p className="text-muted-foreground rounded-xl border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("onlyTeamOwnersCanCreate")}
         </p>
       )}
 
       {canManage && atLimit && apps.length > 0 && (
-        <div className="bg-muted/40 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4">
           <p className="text-sm">
             {isTeam
               ? `This team's plan includes ${limit === 1 ? "1 app" : `${limit} apps`}. A team owner on a higher plan raises the limit.`
@@ -95,7 +95,7 @@ function OAuthAppsSection({
       )}
 
       {apps.length === 0 ? (
-        <p className="text-muted-foreground rounded-xl border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t("noOauthAppsYetYou")}
         </p>
       ) : (

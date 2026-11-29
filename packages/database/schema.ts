@@ -292,6 +292,13 @@ export const organization = pgTable("organization", {
   // (apps/app/lib/freeze/rule.ts) treats as "before the effective date":
   // nothing changes for it.
   movedToFreeAt: timestamp("moved_to_free_at"),
+  // On Free and over its code limit before the freeze's effective date
+  // (apps/app/lib/freeze/rule.ts): set once by the owner's statement (the
+  // pull request's SQL), never by the app. Such a workspace keeps every
+  // code it had before the date editable and measured for good; codes made
+  // after the date follow the limit. NULL = not exempt. Every read
+  // tolerates the column not existing yet.
+  freezeExemptAt: timestamp("freeze_exempt_at"),
 });
 
 export const member = pgTable(
@@ -1616,6 +1623,11 @@ export const qrCode = pgTable(
     // Free ("Choose which codes to keep"). Read by the freeze rule before
     // scan counts. NULL = no choice made for it.
     keptOnFreeAt: timestamp("kept_on_free_at"),
+    // When the code last left the kept set by the owner's change: it can't
+    // be kept again for KEPT_COOLDOWN_DAYS (apps/app/lib/freeze/rule.ts).
+    // The set the system picks never writes it. NULL = never. Every read
+    // tolerates the column not existing yet (lib/freeze/server.ts).
+    keptLeftAt: timestamp("kept_left_at"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at")
       .notNull()

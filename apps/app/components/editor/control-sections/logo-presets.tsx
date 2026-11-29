@@ -188,7 +188,7 @@ export function LogoPresets({
       })}
       <button
         aria-label={t("uploadYourLogo")}
-        className={cn(tileClass, "border border-dashed")}
+        className={cn(tileClass, "bg-muted/40")}
         onClick={onUpload}
         title={t("yourLogo")}
         type="button"

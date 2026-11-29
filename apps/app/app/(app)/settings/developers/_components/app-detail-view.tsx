@@ -1,16 +1,10 @@
 import { SUPPORT_EMAIL } from "@repo/config";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { ArrowLeft2, Sms } from "iconsax-reactjs";
 import Link from "next/link";
 import { use } from "react";
+import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
@@ -95,7 +89,7 @@ export function OAuthAppDetailView({
         </SettingsHeader>
 
         {!canManage && (
-          <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+          <p className="text-muted-foreground text-sm">
             {t("onlyTeamOwnersCanChange")}
           </p>
         )}
@@ -123,22 +117,18 @@ export function OAuthAppDetailView({
           storageEnabled={storageEnabled}
         />
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("getListed")}</CardTitle>
-            <CardDescription>
-              {t("onceYourIntegrationWorksEnd")}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild size="sm" variant="outline">
-              <a href={listingMailto(app, t)}>
-                <Sms />
-                {t("emailSupportEmail", { SUPPORT_EMAIL })}
-              </a>
-            </Button>
-          </CardContent>
-        </Card>
+        <PageSection
+          description={t("onceYourIntegrationWorksEnd")}
+          id="get-listed"
+          title={t("getListed")}
+        >
+          <Button asChild size="sm" variant="outline">
+            <a href={listingMailto(app, t)}>
+              <Sms />
+              {t("emailSupportEmail", { SUPPORT_EMAIL })}
+            </a>
+          </Button>
+        </PageSection>
 
         {canManage && <AppDangerZone app={app} />}
       </div>

@@ -152,13 +152,14 @@ export function ResponsesList({
         </div>
       )}
 
-      <ul className="space-y-3">
+      {/* Rows divided by hairlines in one container; a selected row is filled. */}
+      <ul className="divide-y rounded-lg border">
         {items.map((item) => (
           <li
             className={cn(
               LIST_ROW_FOCUS,
-              "bg-card rounded-lg border p-4",
-              selection.isSelected(item.id) && "ring-primary/40 ring-2",
+              "p-4 transition-colors",
+              selection.isSelected(item.id) && "bg-muted",
             )}
             key={item.id}
             {...selection.rowProps(item.id)}

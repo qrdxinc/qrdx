@@ -212,7 +212,7 @@ export function PagesSelection({
   );
 }
 
-/** A page's card (`li`) or table row (`tr`), with its focus and keys. */
+/** A page's row (`li`, in the list's one container) or table row (`tr`), with its focus and keys. */
 export function PageRow({
   id,
   as,
@@ -242,9 +242,7 @@ export function PageRow({
       className={cn(
         LIST_ROW_FOCUS,
         className,
-        selected
-          ? "border-foreground/30 bg-muted/40"
-          : "hover:border-foreground/20",
+        selected ? "bg-muted" : "hover:bg-muted/40",
       )}
       {...selection.rowProps(id)}
     >

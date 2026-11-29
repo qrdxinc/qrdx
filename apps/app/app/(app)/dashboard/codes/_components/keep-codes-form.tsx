@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useId, useState, useTransition } from "react";
 import { saveKeptCodes } from "@/actions/kept-codes";
 import type { KeepableCode } from "@/lib/freeze/server";
-import { displayUrl, formatNumber } from "./format";
+import { displayUrl, formatDate, formatNumber } from "./format";
 
 export interface KeepPaging {
   page: number;
@@ -120,7 +120,9 @@ export function KeepCodesForm({
       <ul className="divide-y rounded-xl border">
         {codes.map((code) => {
           const checked = selected.has(code.id);
-          const disabled = readOnly || pending || (!checked && full);
+          // A code in its cooldown can't be kept again yet (lib/freeze).
+          const cooling = code.canKeepAgainAt !== null && !checked;
+          const disabled = readOnly || pending || cooling || (!checked && full);
           return (
             <li className="flex items-center gap-3 px-4 py-3" key={code.id}>
               <Checkbox
@@ -147,10 +149,16 @@ export function KeepCodesForm({
                   formatted: formatNumber(code.scanCount),
                 })}
               </span>
-              {code.frozen && (
-                <span className="text-muted-foreground shrink-0 rounded-md border px-1.5 py-0.5 text-xs">
-                  {t("frozen")}
+              {code.canKeepAgainAt !== null && !checked ? (
+                <span className="text-muted-foreground shrink-0 text-xs">
+                  {t("keepAgainOn", { date: formatDate(code.canKeepAgainAt) })}
                 </span>
+              ) : (
+                code.frozen && (
+                  <span className="text-muted-foreground shrink-0 rounded-md border px-1.5 py-0.5 text-xs">
+                    {t("frozen")}
+                  </span>
+                )
               )}
             </li>
           );

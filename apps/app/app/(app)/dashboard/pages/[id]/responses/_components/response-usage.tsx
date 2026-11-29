@@ -46,7 +46,7 @@ export function ResponseUsage({
 
   const full = used >= limit;
   return (
-    <div className="flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:gap-6">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       <div className="flex-1 space-y-2">
         <div className="flex items-center justify-between gap-2 text-sm">
           <span className="font-medium">

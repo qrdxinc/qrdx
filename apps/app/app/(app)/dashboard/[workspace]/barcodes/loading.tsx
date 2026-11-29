@@ -11,7 +11,7 @@ const CARDS = [0, 1, 2, 3, 4, 5, 6, 7];
 /**
  * The barcodes grid's skeleton (barcodes/_components/barcodes-list-view.tsx
  * and barcodes-list.tsx): the folder switcher title with New barcode, the
- * usage line, the toolbar, a grid of picture cards and the pager.
+ * usage line, the toolbar, a grid of picture tiles and the pager.
  */
 export default function BarcodesLoading() {
   return (
@@ -26,11 +26,8 @@ export default function BarcodesLoading() {
         <ListToolbarSkeleton />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {CARDS.map((card) => (
-            <div
-              className="bg-card flex flex-col overflow-hidden rounded-xl border"
-              key={card}
-            >
-              <div className="bg-muted/30 flex h-36 items-center justify-center border-b p-4">
+            <div className="flex flex-col rounded-xl" key={card}>
+              <div className="bg-muted/30 flex h-36 items-center justify-center rounded-xl p-4">
                 <Skeleton className="h-14 w-3/4" />
               </div>
               <div className="flex items-start gap-2 p-3">

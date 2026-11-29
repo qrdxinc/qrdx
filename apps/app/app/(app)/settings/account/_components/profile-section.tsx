@@ -50,7 +50,7 @@ function Avatar({
   const [failed, setFailed] = useState<string | null>(null);
   const showImage = image && failed !== image;
   return (
-    <span className="bg-muted text-muted-foreground relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border text-lg font-medium select-none">
+    <span className="bg-muted text-muted-foreground relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full text-lg font-medium select-none">
       {showImage ? (
         <img
           alt=""

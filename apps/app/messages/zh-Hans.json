@@ -2605,7 +2605,7 @@
       "mcpTitle": "在 AI 助手中使用 QRdx",
       "mcpDescription": "Claude、ChatGPT、Cursor、VS Code 等 MCP 应用可以在对话中生成带样式的二维码，以及 Wi-Fi、联系人和电子邮件内容的二维码。",
       "pluginsEyebrow": "{count, number} 个插件 · 开源",
-      "pluginsTitle": "在 Chrome、Figma、Raycast 和 Canva 中使用 QRdx",
+      "pluginsTitle": "在 Chrome、Figma、Raycast、Canva 和 Google Workspace 中使用 QRdx",
       "pluginsDescription": "为当前页面生成二维码，将矢量二维码插入设计稿，或从启动器中直接生成。",
       "buildEyebrow": "开发者",
       "buildTitle": "使用 QRdx 开发",
@@ -2654,13 +2654,14 @@
     "metaDescription": "不离开常用工具,就能生成带样式的二维码:Chrome 扩展、Figma 插件、Raycast 扩展和 Canva 应用。免费开源,无需账号。",
     "crumb": "插件",
     "title": "在你常用的应用里生成二维码",
-    "intro": "在 Chrome 中为当前页面生成二维码,在 Figma 设计中插入矢量二维码,从 Raycast 启动器生成二维码,或者把二维码添加到 Canva 设计中。这四款插件都免费开源,也都不需要 QRdx 账号。",
+    "intro": "在 Chrome 中为当前页面生成二维码，把矢量二维码插入 Figma 设计，从 Raycast 启动器生成二维码，在 Canva 设计中添加二维码，或者在 Google Docs、Sheets 和 Slides 中放入二维码。五款插件均免费开源，都无需 QRdx 账号。",
     "badges": "免费 · 无需账号 · 开源(MIT)",
     "kinds": {
       "chrome": "浏览器扩展",
       "figma": "Figma 插件",
       "raycast": "Raycast 扩展",
-      "canva": "Canva 应用"
+      "canva": "Canva 应用",
+      "google-workspace": "适用于 Docs、Sheets 和 Slides 的附加组件"
     },
     "runsOn": "运行于",
     "getIt": "前往 {store} 获取",
@@ -2688,11 +2689,11 @@
       "storeListed": "{names}{count, plural, one {已上架{store}} other {已上架各自的商店}}。",
       "storeSource": "{names}{count, plural, one {尚未上架} other {尚未上架}}。在此之前，可以通过几条命令，从开源的 QRdx 仓库自行构建；具体步骤见本页，以及 GitHub 上各插件的文件夹。",
       "accountQuestion": "需要 QRdx 账号吗？",
-      "accountAnswer": "不需要。这些插件免费，无需账号即可使用。每个插件都链接到 qrdx.dev 上的完整编辑器（Chrome 和 Raycast 中为“Open in QRdx”，Figma 和 Canva 中为“More options”），你可以在那里登录，使用印刷后仍可编辑的动态二维码。",
+      "accountAnswer": "不需要。这些插件免费，无需账号即可使用。每个插件都链接到 qrdx.dev，你可以在那里登录，使用打印后仍可编辑的动态二维码：Chrome 和 Raycast 中的“在 QRdx 中打开”，以及 Figma 和 Canva 中的“更多选项”，会打开完整编辑器；Google Workspace 附加组件中的“创建动态二维码”会打开介绍动态二维码的页面。Raycast 扩展还可以凭你账号中的 API 密钥列出、创建和编辑你的动态二维码，并显示它们的扫描数据。",
       "dataQuestion": "插件会把我的数据发送到别处吗？",
-      "dataAnswer": "Chrome 扩展和 Figma 插件不会发出任何网络请求：二维码由 qrdx 库在你的设备上绘制。Raycast 扩展将保存的二维码存放在 Raycast 的本地存储中，而“Generate QR with AI”会把你的描述发送给 Raycast AI。Canva 应用在其面板中绘制二维码，并以图片形式添加到你的设计中。从插件打开 Playground 时，只会附带一个网址，位于链接中的 # 之后，浏览器不会把这部分内容发送到服务器。",
+      "dataAnswer": "Chrome 扩展和 Figma 插件不会发出任何网络请求：二维码由 qrdx 库在你的设备上绘制。Raycast 扩展把已保存的二维码存放在 Raycast 的本地存储中，“用 AI 生成二维码”会把你的描述发送给 Raycast AI，使用 API 密钥时，它的动态二维码命令会调用 api.qrdx.dev 上的 API。Canva 应用在自己的面板中绘制二维码，并以图片形式添加到你的设计中。Google Workspace 附加组件会把你输入的内容发送到 api.qrdx.dev 的 Image API 来绘制二维码，然后把图片保存到你的文件中；使用 =IMAGE() 公式时，Google Sheets 会根据单元格中的文本从该 API 加载每个二维码。这两类数据都不会存入数据库。从插件打开 Playground 时，只会携带一个网址，位于链接中 # 之后，浏览器不会把这部分发送给服务器。",
       "changeQuestion": "添加二维码后还能修改吗？",
-      "changeAnswer": "在 Figma 中，选中二维码后点击“Edit QR code”，或使用“Replace selected QR”以保留其大小和位置。在 Raycast 中，已保存的二维码可以编辑并再次导出。在 Chrome 和 Canva 中，请重新生成二维码；如果已印刷的二维码日后需要更改链接，请使用 QRdx 控制台中的动态二维码。"
+      "changeAnswer": "在 Figma 中，选中二维码后点击“编辑二维码”，或使用“替换所选二维码”以保留其大小和位置。在 Raycast 中，已保存的二维码可以再次编辑和导出。Google Workspace 附加组件以 =IMAGE() 公式添加到 Sheets 的二维码，会随你编辑单元格而变化。在 Chrome 和 Canva 中，或者对于附加组件插入的图片，请重新生成二维码；对于已印刷、之后还想更改链接的二维码，请使用 QRdx 控制台中的动态二维码。"
     }
   },
   "mcp": {
@@ -6824,6 +6825,7 @@
           "theQrdxBotIsIn": "QRdx 机器人已加入你的 Slack 工作区。请在其中试试 /qr。",
           "failedToConnectName": "连接 {name} 失败",
           "nameIsntAvailableRightNow": "{name} 目前不可用，请稍后再试。",
+          "nameRegionNotSupported": "你的 {name} 账号所在的数据中心，QRdx 暂时还不支持连接。",
           "failedToInitiateConnection": "发起连接失败",
           "failedToConnectIntegration": "连接集成失败",
           "nameDisconnectedAndQrdxsAccess": "{name} 已断开连接，QRdx 的访问权限已撤销",
@@ -6849,6 +6851,7 @@
           "members": "成员",
           "contacts": "联系人",
           "persons": "联系人",
+          "leads": "线索",
           "pickAnAudience": "选择受众",
           "qrSpringMenu": "qr, spring-menu",
           "nameFieldForLabel": "{label}的{name}字段",
@@ -6856,6 +6859,8 @@
           "newResponsesAddOrUpdate": "新的回复会添加或更新受众中的成员。仅发送已回答且已映射的问题。",
           "newResponsesCreateOrUpdate": "新的回复会按电子邮件创建或更新联系人。仅发送已回答且已映射的问题。",
           "newResponsesCreateOrUpdatePerson": "新的回复将按电子邮件地址创建或更新联系人。仅发送已回答且已映射的问题。",
+          "newResponsesCreateOrUpdateLead": "新的回复会按电子邮件地址创建或更新线索。仅发送已回答且已映射的问题。",
+          "zohoLastNameHelp": "Zoho CRM 创建线索需要填写姓氏。如果某条回复没有姓氏，QRdx 会先不带姓氏发送该线索；仅当 Zoho CRM 无法这样创建时，才会改用名字，再不行则使用电子邮件地址中 @ 之前的部分。",
           "addALeadForEveryResponse": "为每条回复添加一条销售线索",
           "addALeadHelp": "每条回复还会添加一条与该联系人关联的销售线索，显示在 Pipedrive 的线索收件箱中。",
           "on": "开启",

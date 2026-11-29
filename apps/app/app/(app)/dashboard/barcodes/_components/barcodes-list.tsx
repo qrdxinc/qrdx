@@ -1,7 +1,8 @@
 "use client";
 import { useTranslations } from "next-intl";
 
-// The Barcodes grid: a card per saved barcode with its picture, a menu
+// The Barcodes grid: a tile per saved barcode with its picture (no box of
+// its own at rest; a soft fill on hover, a ring once selected), a menu
 // (edit, download in every format, duplicate, copy the image URL, move to a
 // folder, trash), and selection with a bulk toolbar, using the same keys as
 // the codes and pages lists (_components/list-selection.tsx).
@@ -441,14 +442,15 @@ function BarcodeCardItem({
     <li
       className={cn(
         LIST_ROW_FOCUS,
-        "bg-card group relative flex flex-col overflow-hidden rounded-xl border transition-colors",
+        "group relative flex flex-col rounded-xl transition-colors",
         selected
-          ? "border-foreground/30 bg-muted/40"
-          : "hover:border-foreground/20",
+          ? "bg-muted/40 ring-2 ring-foreground/80"
+          : "hover:bg-muted/40",
       )}
       {...selection.rowProps(card.id)}
     >
-      <div className="bg-muted/30 relative flex h-36 items-center justify-center border-b p-4">
+      {/* The picture keeps its own soft surface so the bars have an edge. */}
+      <div className="bg-muted/30 relative flex h-36 items-center justify-center rounded-xl p-4">
         {card.preview ? (
           // A data URL in an <img>: the SVG never becomes page markup.
           <img

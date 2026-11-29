@@ -1,13 +1,6 @@
 "use client";
 
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Checkbox } from "@repo/design-system/components/ui/checkbox";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
@@ -15,6 +8,7 @@ import { Switch } from "@repo/design-system/components/ui/switch";
 import { Textarea } from "@repo/design-system/components/ui/textarea";
 import { useTranslations } from "next-intl";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
+import { PageSection } from "@/components/app-shell/page-section";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
 import { UploadButton } from "@/lib/files/components/upload-button";
 import {
@@ -148,16 +142,18 @@ export function OAuthAppForm({
   const locked = disabled || pending;
 
   return (
-    <form className="space-y-6" onSubmit={submit}>
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("appDetails")}</CardTitle>
-          <CardDescription>
+    <form className="space-y-8" onSubmit={submit}>
+      <PageSection
+        description={
+          <>
             {t("whatPeopleSeeOnThe")}
             {verified && t("changingTheNameLogoOr")}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5">
+          </>
+        }
+        id="app-details"
+        title={t("appDetails")}
+      >
+        <div className="space-y-5">
           <div className="flex flex-wrap items-start gap-4">
             <OAuthAppLogo
               logoUrl={values.logoUrl.trim() || null}
@@ -240,15 +236,15 @@ export function OAuthAppForm({
               value={values.websiteUrl}
             />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </PageSection>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("oauth")}</CardTitle>
-          <CardDescription>{t("whereQrdxSendsPeopleBack")}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
+      <PageSection
+        description={t("whereQrdxSendsPeopleBack")}
+        id="oauth"
+        title={t("oauth")}
+      >
+        <div className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor={`${id}-redirects`}>{t("redirectUris")}</Label>
             <Textarea
@@ -270,7 +266,7 @@ export function OAuthAppForm({
               const checkboxId = `${id}-scope-${scope}`;
               return (
                 <label
-                  className="hover:bg-muted/40 flex cursor-pointer items-start gap-3 rounded-md border p-3 has-[button:disabled]:cursor-not-allowed has-[button:disabled]:opacity-60"
+                  className="hover:bg-muted/40 flex cursor-pointer items-start gap-3 rounded-md p-3 has-[button:disabled]:cursor-not-allowed has-[button:disabled]:opacity-60"
                   htmlFor={checkboxId}
                   key={scope}
                 >
@@ -326,8 +322,8 @@ export function OAuthAppForm({
               onCheckedChange={(checked) => set("pkceRequired", checked)}
             />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </PageSection>
 
       {error && (
         <p className="text-destructive text-sm" role="alert">

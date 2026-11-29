@@ -1,11 +1,4 @@
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { Import as Download, Lock } from "iconsax-reactjs";
 import {
   BreakdownCard,
@@ -31,6 +24,7 @@ import { nfcPageHref } from "@/app/(app)/dashboard/codes/_lib/nfc";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { AnalyticsExtra } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-extra";
 import { PreciseLocationsCard } from "@/app/(app)/dashboard/codes/[id]/_components/precise-locations-card";
+import { PageSection } from "@/components/app-shell/page-section";
 import { SheetsExport } from "@/components/data-connections/sheets-export";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { pricingHref } from "@/lib/checkout-surface";
@@ -130,6 +124,7 @@ function upgradeRetentionText(
     : `${longer[0] ?? ""}.`;
 }
 
+/** One figure of the strip: label above number, hairlines between (the strip draws them). */
 export function Metric({
   label,
   value,
@@ -140,21 +135,17 @@ export function Metric({
   hint?: string;
 }) {
   return (
-    <Card className="gap-1 py-4">
-      <CardHeader className="px-4">
-        <CardDescription>{label}</CardDescription>
-        <CardTitle className="text-2xl font-bold tracking-tight tabular-nums">
-          {value}
-        </CardTitle>
-      </CardHeader>
-      {hint && (
-        <CardContent className="text-muted-foreground px-4 text-xs">
-          {hint}
-        </CardContent>
-      )}
-    </Card>
+    <div className="bg-background min-w-0 space-y-1 px-4 py-3">
+      <p className="text-muted-foreground text-sm">{label}</p>
+      <p className="text-2xl font-bold tracking-tight tabular-nums">{value}</p>
+      {hint && <p className="text-muted-foreground text-xs">{hint}</p>}
+    </div>
   );
 }
+
+/** The figures in one ruled strip: a hairline between every cell, one above and below. */
+export const METRIC_STRIP =
+  "grid grid-cols-2 gap-px border-y bg-border lg:grid-cols-4";
 
 /** The Analytics tab: date range, totals, the chart and every breakdown. */
 export async function AnalyticsTab({
@@ -260,7 +251,7 @@ export async function AnalyticsTab({
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className={METRIC_STRIP}>
         <Metric
           hint="Since the code was created"
           label={t("totalScans")}
@@ -305,24 +296,21 @@ export async function AnalyticsTab({
         sources={analytics.sources}
       />
 
-      <Card className="gap-4 py-4">
-        <CardHeader className="px-4">
-          <CardTitle>{t("scansOverTime")}</CardTitle>
-          <CardDescription>
-            {since
-              ? t("scansPerIntervalSince", {
-                  interval: analytics.interval,
-                  date: since,
-                })
-              : t("scansPerDayLastDays", { days })}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="px-2 sm:px-4">
-          <ScansChart data={analytics.series} interval={analytics.interval} />
-        </CardContent>
-      </Card>
+      <PageSection
+        description={
+          since
+            ? t("scansPerIntervalSince", {
+                interval: analytics.interval,
+                date: since,
+              })
+            : t("scansPerDayLastDays", { days })
+        }
+        title={t("scansOverTime")}
+      >
+        <ScansChart data={analytics.series} interval={analytics.interval} />
+      </PageSection>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         <BreakdownCard
           items={toItems(
             analytics.countries,

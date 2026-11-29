@@ -1,13 +1,7 @@
 "use client";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/design-system/components/ui/card";
 import { useTranslations } from "next-intl";
+import { PageSection } from "@/components/app-shell/page-section";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { Snippet } from "./snippet";
 
@@ -52,32 +46,30 @@ export function AuthorizeExample({
   ].join("\n");
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("authorizeUrl")}</CardTitle>
-        <CardDescription>
-          {t.rich("sendPeopleToThisUrl", {
-            code: (chunks) => <code className="font-mono">{chunks}</code>,
-            code2: (chunks) => <code className="font-mono">{chunks}</code>,
-            link: (chunks) => (
-              <Link
-                className="text-foreground underline underline-offset-4"
-                href="/docs/developers/build-an-integration"
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
+    <PageSection
+      description={t.rich("sendPeopleToThisUrl", {
+        code: (chunks) => <code className="font-mono">{chunks}</code>,
+        code2: (chunks) => <code className="font-mono">{chunks}</code>,
+        link: (chunks) => (
+          <Link
+            className="text-foreground underline underline-offset-4"
+            href="/docs/developers/build-an-integration"
+          >
+            {chunks}
+          </Link>
+        ),
+      })}
+      id="authorize-url"
+      title={t("authorizeUrl")}
+    >
+      <div className="space-y-3">
         <Snippet
           code={readable}
           copy={authorizeUrl}
           label={t("authorizeUrl")}
         />
         <Snippet code={token} label={t("tokenRequest")} />
-      </CardContent>
-    </Card>
+      </div>
+    </PageSection>
   );
 }

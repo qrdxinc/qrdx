@@ -160,8 +160,8 @@ export function FrameTextSheet({
                   <button
                     aria-expanded={color === item.id}
                     className={cn(
-                      "bg-card hover:bg-accent/40 flex h-10 items-center gap-2 rounded-md border px-3 text-left text-xs font-medium transition-colors outline-none",
-                      "focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-expanded:border-foreground/40",
+                      "flex h-10 items-center gap-2 rounded-lg px-3 text-left text-xs font-medium transition-[background-color,box-shadow] outline-none",
+                      "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px] aria-expanded:bg-foreground/5 aria-expanded:ring-2 aria-expanded:ring-foreground",
                     )}
                     key={item.id}
                     onClick={() =>

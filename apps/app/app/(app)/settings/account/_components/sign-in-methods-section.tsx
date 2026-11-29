@@ -47,7 +47,7 @@ export type LinkOutcome =
 function MethodIcon({ kind }: { kind: SignInMethodView["kind"] }) {
   const Icon = kind === "email" ? null : PROVIDER_ICONS[kind];
   return (
-    <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full border">
+    <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full">
       {Icon ? (
         <Icon className="size-4" />
       ) : (
@@ -71,7 +71,7 @@ function MethodRow({
   action?: ReactNode;
 }) {
   return (
-    <li className="flex items-center gap-3 px-5 py-4 sm:gap-4 sm:px-6">
+    <li className="flex items-center gap-3 py-4 sm:gap-4">
       <MethodIcon kind={kind} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">

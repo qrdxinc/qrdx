@@ -20,8 +20,8 @@ import { UpgradeButton } from "./upgrade-button";
 /**
  * A capped count at the top of a list (codes, pages): the bar, a warning
  * from 90% in the limit cards' words, and the upgrade when this person can
- * buy the plan that lifts it. Only for a cap; unlimited counts get a line
- * of text instead.
+ * buy the plan that lifts it. It sits on the page with no box of its own.
+ * Only for a cap; unlimited counts get a line of text instead.
  */
 export function CapMeter({
   meterId,
@@ -66,7 +66,7 @@ export function CapMeter({
     : null;
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:gap-6">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex items-baseline justify-between gap-3 text-sm">
           <span className="font-medium">

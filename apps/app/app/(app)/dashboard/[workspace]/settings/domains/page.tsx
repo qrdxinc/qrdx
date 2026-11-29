@@ -6,10 +6,8 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@repo/design-system/components/ui/empty";
-import { CpuSetting as ServerCog } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -72,11 +70,8 @@ export default async function DomainsPage({
     return (
       <div className="space-y-6">
         {header}
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <ServerCog />
-            </EmptyMedia>
             <EmptyTitle>{t("customDomainsArentAvailableRight")}</EmptyTitle>
             <EmptyDescription>{t("youCantConnectANew")}</EmptyDescription>
           </EmptyHeader>
@@ -94,7 +89,7 @@ export default async function DomainsPage({
     return (
       <div className="space-y-6">
         {header}
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <HairlineFigure
               className="mx-auto mb-2 h-28 w-40"
@@ -158,7 +153,7 @@ export default async function DomainsPage({
       {header}
 
       {limit === 0 && (
-        <div className="bg-muted/40 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
           <p className="text-sm">
             {isTeam
               ? t("thisTeamsPlanNoLonger")
@@ -170,7 +165,7 @@ export default async function DomainsPage({
       )}
 
       {mode === "manual" && (
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+        <p className="text-muted-foreground text-sm">
           {t.rich("selfHostedModePointEach", {
             link: (chunks) => (
               <Link className="underline" href={DOCS_HREF}>

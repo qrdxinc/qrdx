@@ -2605,7 +2605,7 @@
       "mcpTitle": "Usa QRdx dagli assistenti AI",
       "mcpDescription": "Claude, ChatGPT, Cursor, VS Code e altre app MCP creano QR code personalizzati e payload per Wi-Fi, contatti ed e-mail direttamente in chat.",
       "pluginsEyebrow": "{count, number} plugin · open source",
-      "pluginsTitle": "QRdx in Chrome, Figma, Raycast e Canva",
+      "pluginsTitle": "QRdx in Chrome, Figma, Raycast, Canva e Google Workspace",
       "pluginsDescription": "Crea un codice per la pagina in cui ti trovi, inserisci codici vettoriali in un design o generane uno dal launcher.",
       "buildEyebrow": "Sviluppatori",
       "buildTitle": "Sviluppa con QRdx",
@@ -2654,13 +2654,14 @@
     "metaDescription": "QR code personalizzati senza uscire dai tuoi strumenti: un'estensione per Chrome, un plugin per Figma, un'estensione per Raycast e un'app per Canva. Gratuiti e open source, senza account.",
     "crumb": "Plugin",
     "title": "QR code dentro le app che usi già",
-    "intro": "Crea un codice per la pagina che stai visitando in Chrome, inserisci codici vettoriali in un design di Figma, generane uno dal launcher di Raycast o aggiungine uno a un design di Canva. Tutti e quattro sono gratuiti e open source, e nessuno richiede un account QRdx.",
+    "intro": "Crea un codice per la pagina in cui ti trovi in Chrome, inserisci codici vettoriali in un design di Figma, generane uno dal launcher di Raycast, aggiungine uno a un design di Canva, oppure inserisci codici in Google Docs, Sheets e Slides. Tutti e cinque sono gratuiti e open source, e nessuno richiede un account QRdx.",
     "badges": "Gratuito · Senza account · Open source (MIT)",
     "kinds": {
       "chrome": "Estensione per browser",
       "figma": "Plugin per Figma",
       "raycast": "Estensione per Raycast",
-      "canva": "App per Canva"
+      "canva": "App per Canva",
+      "google-workspace": "Add-on per Docs, Sheets e Slides"
     },
     "runsOn": "Funziona su",
     "getIt": "Scaricalo su {store}",
@@ -2688,11 +2689,11 @@
       "storeListed": "{count, plural, one {{names} è presente su {store}} other {{names} sono presenti nei rispettivi store}}.",
       "storeSource": "{count, plural, one {{names} non è ancora disponibile} other {{names} non sono ancora disponibili}} negli store. Nel frattempo, ognuno si compila dal repository open source di QRdx con pochi comandi; i passaggi sono in questa pagina e nella cartella di ciascun plugin su GitHub.",
       "accountQuestion": "Mi serve un account QRdx?",
-      "accountAnswer": "No. I plugin sono gratuiti e funzionano senza account. Ognuno rimanda all'editor completo su qrdx.dev (Open in QRdx in Chrome e Raycast, More options in Figma e Canva), dove puoi accedere per usare i QR code dinamici, che puoi modificare anche dopo la stampa.",
+      "accountAnswer": "No. I plugin sono gratuiti e funzionano senza account. Ognuno rimanda a qrdx.dev, dove puoi accedere per usare i codici dinamici che puoi modificare dopo la stampa: Apri in QRdx in Chrome e Raycast e Altre opzioni in Figma e Canva aprono l’editor completo, mentre Crea un codice dinamico nell’add-on di Google Workspace apre la pagina sui codici dinamici. L’estensione di Raycast può anche elencare, creare e modificare i tuoi codici dinamici e mostrarne le scansioni, con una chiave API del tuo account.",
       "dataQuestion": "I plugin inviano i miei dati da qualche parte?",
-      "dataAnswer": "L'estensione per Chrome e il plugin per Figma non fanno richieste di rete: i codici vengono disegnati sul tuo dispositivo dalla libreria qrdx. L'estensione per Raycast conserva i codici salvati nell'archivio locale di Raycast, e Generate QR with AI invia la tua descrizione a Raycast AI. L'app per Canva disegna il codice nel suo pannello e lo aggiunge al tuo design come immagine. Quando apri il Playground da un plugin, viene trasmesso solo un indirizzo web, dopo il # nel link, che i browser non inviano mai a un server.",
+      "dataAnswer": "L’estensione di Chrome e il plugin di Figma non effettuano richieste di rete: i codici vengono disegnati sul tuo dispositivo dalla libreria qrdx. L’estensione di Raycast conserva i codici salvati nell’archiviazione locale di Raycast, Genera QR con AI invia la tua descrizione a Raycast AI e, con una chiave API, i suoi comandi per i codici dinamici chiamano l’API su api.qrdx.dev. L’app di Canva disegna il codice nel suo pannello e lo aggiunge al tuo design come immagine. L’add-on di Google Workspace invia ciò che inserisci all’Image API su api.qrdx.dev per disegnare il codice, poi salva l’immagine nel tuo file; con le formule =IMAGE(), Google Sheets carica ogni codice da quell’API con il testo della sua cella. Nessuno dei due viene conservato in un database. Quando apri il Playground da un plugin, viaggia solo un indirizzo web, dopo il # nel link, che i browser non inviano mai a un server.",
       "changeQuestion": "Posso modificare un codice dopo averlo aggiunto?",
-      "changeAnswer": "In Figma, selezionalo e clicca su Edit QR code, oppure usa Replace selected QR per mantenere dimensione e posizione. In Raycast, i codici salvati si possono modificare ed esportare di nuovo. In Chrome e Canva, crea un nuovo codice; per i codici stampati di cui vuoi cambiare il link in seguito, usa un QR code dinamico dalla dashboard di QRdx."
+      "changeAnswer": "In Figma, selezionalo e clicca su Modifica QR code, oppure usa Sostituisci QR selezionato per mantenerne dimensione e posizione. In Raycast, i codici salvati possono essere modificati ed esportati di nuovo. I codici che l’add-on di Google Workspace aggiunge a Sheets come formule =IMAGE() cambiano quando modifichi le loro celle. In Chrome e Canva, o per un’immagine inserita dall’add-on, crea un nuovo codice; per i codici stampati il cui link vuoi cambiare in seguito, usa un QR code dinamico dalla dashboard di QRdx."
     }
   },
   "mcp": {
@@ -6824,6 +6825,7 @@
           "theQrdxBotIsIn": "Il bot di QRdx è nel tuo workspace Slack. Prova /qr lì.",
           "failedToConnectName": "Impossibile collegare {name}",
           "nameIsntAvailableRightNow": "{name} non è disponibile al momento. Riprova più tardi.",
+          "nameRegionNotSupported": "Il tuo account {name} si trova in un data center a cui QRdx non si collega ancora.",
           "failedToInitiateConnection": "Impossibile avviare la connessione",
           "failedToConnectIntegration": "Impossibile collegare l’integrazione",
           "nameDisconnectedAndQrdxsAccess": "{name} scollegato e accesso di QRdx revocato",
@@ -6849,6 +6851,7 @@
           "members": "membri",
           "contacts": "contatti",
           "persons": "persone",
+          "leads": "lead",
           "pickAnAudience": "Scegli un’audience",
           "qrSpringMenu": "qr, menu-primavera",
           "nameFieldForLabel": "Campo {name} per {label}",
@@ -6856,6 +6859,8 @@
           "newResponsesAddOrUpdate": "Le nuove risposte aggiungono o aggiornano un membro dell’audience. Vengono inviate solo le domande con risposta e mappate.",
           "newResponsesCreateOrUpdate": "Le nuove risposte creano o aggiornano un contatto tramite email. Vengono inviate solo le domande con risposta e mappate.",
           "newResponsesCreateOrUpdatePerson": "Le nuove risposte creano o aggiornano una persona in base all’email. Vengono inviate solo le domande con risposta e associate a un campo.",
+          "newResponsesCreateOrUpdateLead": "Le nuove risposte creano o aggiornano un lead in base all’email. Vengono inviate solo le domande con risposta e mappate.",
+          "zohoLastNameHelp": "Zoho CRM richiede un cognome per creare un lead. Quando una risposta non ne ha uno, QRdx invia prima il lead senza cognome e, solo se Zoho CRM non riesce a crearlo così, usa il nome, oppure la parte dell’email prima della @.",
           "addALeadForEveryResponse": "Aggiungi un lead per ogni risposta",
           "addALeadHelp": "Ogni risposta aggiunge anche un lead collegato alla persona, che compare nella tua Leads Inbox in Pipedrive.",
           "on": "Attivo",

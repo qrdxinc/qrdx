@@ -2605,7 +2605,7 @@
       "mcpTitle": "AIアシスタントからQRdxを使う",
       "mcpDescription": "Claude、ChatGPT、Cursor、VS Code、その他のMCPアプリで、スタイル付きQRコードや、Wi-Fi・連絡先・メールのデータをチャット上で作成できます。",
       "pluginsEyebrow": "{count, number}個のプラグイン · オープンソース",
-      "pluginsTitle": "Chrome、Figma、Raycast、Canvaで使えるQRdx",
+      "pluginsTitle": "Chrome、Figma、Raycast、Canva、Google WorkspaceでQRdxを使う",
       "pluginsDescription": "表示中のページ用のコードを作成したり、ベクターコードをデザインに挿入したり、ランチャーから生成したりできます。",
       "buildEyebrow": "開発者向け",
       "buildTitle": "QRdxで開発する",
@@ -2654,13 +2654,14 @@
     "metaDescription": "普段使っているツールから離れずに、スタイル付きQRコードを作成できます。Chrome拡張機能、Figmaプラグイン、Raycast拡張機能、Canvaアプリを用意しています。無料のオープンソースで、アカウントは不要です。",
     "crumb": "プラグイン",
     "title": "いつものアプリの中でQRコードを作成",
-    "intro": "Chromeで開いているページのコードを作成したり、Figmaのデザインにベクターのコードを挿入したり、Raycastランチャーから生成したり、Canvaのデザインに追加したりできます。4つとも無料のオープンソースで、QRdxのアカウントは必要ありません。",
+    "intro": "Chromeで開いているページのコードを作成したり、Figmaのデザインにベクターコードを挿入したり、Raycastのランチャーから生成したり、Canvaのデザインに追加したり、Google ドキュメント、スプレッドシート、スライドにコードを入れたりできます。5つともすべて無料のオープンソースで、QRdxのアカウントは不要です。",
     "badges": "無料 · アカウント不要 · オープンソース（MIT）",
     "kinds": {
       "chrome": "ブラウザ拡張機能",
       "figma": "Figmaプラグイン",
       "raycast": "Raycast拡張機能",
-      "canva": "Canvaアプリ"
+      "canva": "Canvaアプリ",
+      "google-workspace": "ドキュメント、スプレッドシート、スライド用アドオン"
     },
     "runsOn": "対応環境",
     "getIt": "{store}で入手",
@@ -2688,11 +2689,11 @@
       "storeListed": "{names}は{count, plural, one {{store}に公開されています} other {それぞれのストアに公開されています}}。",
       "storeSource": "{names}はまだ{count, plural, one {掲載されていません} other {掲載されていません}}。それまでは、オープンソースのQRdxリポジトリから数個のコマンドでビルドできます。手順はこのページと、GitHub上の各プラグインのフォルダに記載しています。",
       "accountQuestion": "QRdxのアカウントは必要ですか？",
-      "accountAnswer": "いいえ。プラグインは無料で、アカウントなしで使えます。それぞれqrdx.devのフル機能エディタにリンクしており（ChromeとRaycastでは「Open in QRdx」、FigmaとCanvaでは「More options」）、サインインすると、印刷後も編集できる動的QRコードを利用できます。",
+      "accountAnswer": "いいえ。プラグインは無料で、アカウントなしで使えます。各プラグインはqrdx.devへのリンクがあり、印刷後も編集できる動的QRコードを使いたい場合は、そこでサインインできます。ChromeとRaycastの「Open in QRdx」、FigmaとCanvaの「More options」はフルエディターを開き、Google Workspaceアドオンの「Make a dynamic code」は動的QRコードについてのページを開きます。Raycast拡張機能では、アカウントのAPIキーを使って、動的QRコードの一覧表示、作成、編集やスキャン数の確認もできます。",
       "dataQuestion": "プラグインはデータをどこかに送信しますか？",
-      "dataAnswer": "ChromeエクステンションとFigmaプラグインはネットワークリクエストを一切行いません。コードはqrdxライブラリによってお使いのデバイス上で描画されます。Raycastエクステンションは保存したコードをRaycastのローカルストレージに保管し、Generate QR with AIは入力した説明をRaycast AIに送信します。Canvaアプリはパネル内でコードを描画し、画像としてデザインに追加します。プラグインからPlaygroundを開くときに送られるのはWebアドレスだけで、リンクの#より後ろに含まれるため、ブラウザからサーバーに送信されることはありません。",
+      "dataAnswer": "Chrome拡張機能とFigmaプラグインはネットワークリクエストを一切行いません。コードはqrdxライブラリによってお使いのデバイス上で描画されます。Raycast拡張機能は保存したコードをRaycastのローカルストレージに保管し、「Generate QR with AI」は入力した説明をRaycast AIに送信します。APIキーを使う場合、動的コードのコマンドはapi.qrdx.devのAPIを呼び出します。Canvaアプリはパネル内でコードを描画し、画像としてデザインに追加します。Google Workspaceアドオンは、入力された内容をapi.qrdx.devのImage APIに送ってコードを描画し、その画像をファイルに保存します。=IMAGE()の数式を使う場合、Google スプレッドシートはセルのテキストを使って、そのAPIから各コードを読み込みます。どちらもデータベースには保存されません。プラグインからPlaygroundを開くときに送られるのはウェブアドレスだけで、リンクの#の後ろに付くため、ブラウザーがサーバーに送信することはありません。",
       "changeQuestion": "追加したコードは後から変更できますか？",
-      "changeAnswer": "Figmaでは、コードを選択して「Edit QR code」をクリックするか、「Replace selected QR」を使うとサイズと位置を保ったまま置き換えられます。Raycastでは、保存したコードを編集して再びエクスポートできます。ChromeとCanvaでは、新しいコードを作成してください。印刷したコードのリンクを後で変更したい場合は、QRdxのダッシュボードで動的QRコードをご利用ください。"
+      "changeAnswer": "Figmaでは、コードを選択して「Edit QR code」をクリックするか、「Replace selected QR」を使うとサイズと位置を保ったまま差し替えられます。Raycastでは、保存したコードを編集して再びエクスポートできます。Google Workspaceアドオンが=IMAGE()の数式としてスプレッドシートに追加したコードは、セルを編集すると変わります。ChromeとCanvaの場合や、アドオンが挿入した画像の場合は、新しいコードを作成してください。印刷したコードのリンクを後で変更したい場合は、QRdxのダッシュボードの動的QRコードを使ってください。"
     }
   },
   "mcp": {
@@ -6824,6 +6825,7 @@
           "theQrdxBotIsIn": "QRdxボットがSlackワークスペースに追加されました。そこで /qr をお試しください。",
           "failedToConnectName": "{name}に接続できませんでした",
           "nameIsntAvailableRightNow": "{name}は現在ご利用いただけません。しばらくしてからもう一度お試しください。",
+          "nameRegionNotSupported": "お使いの{name}アカウントは、QRdxがまだ接続に対応していないデータセンターにあります。",
           "failedToInitiateConnection": "接続を開始できませんでした",
           "failedToConnectIntegration": "連携に接続できませんでした",
           "nameDisconnectedAndQrdxsAccess": "{name}の接続を解除し、QRdxのアクセス権を取り消しました",
@@ -6849,6 +6851,7 @@
           "members": "メンバー",
           "contacts": "コンタクト",
           "persons": "連絡先",
+          "leads": "リード",
           "pickAnAudience": "オーディエンスを選択",
           "qrSpringMenu": "qr, spring-menu",
           "nameFieldForLabel": "{label}の{name}フィールド",
@@ -6856,6 +6859,8 @@
           "newResponsesAddOrUpdate": "新しい回答は、オーディエンスのメンバーとして追加または更新されます。送信されるのは、回答済みでマッピングされた質問のみです。",
           "newResponsesCreateOrUpdate": "新しい回答は、メールアドレスをもとにコンタクトとして作成または更新されます。送信されるのは、回答済みでマッピングされた質問のみです。",
           "newResponsesCreateOrUpdatePerson": "新しい回答があると、メールアドレスをもとに連絡先が作成または更新されます。送信されるのは、回答済みでマッピングされた質問のみです。",
+          "newResponsesCreateOrUpdateLead": "新しい回答は、メールアドレスをもとにリードとして作成または更新されます。送信されるのは、回答済みでマッピング済みの質問のみです。",
+          "zohoLastNameHelp": "Zoho CRMでリードを作成するには姓が必要です。回答に姓がない場合、QRdxはまず姓なしでリードを送信します。Zoho CRMがその方法で作成できない場合にのみ、名を使用し、それもなければメールアドレスの@より前の部分を使用します。",
           "addALeadForEveryResponse": "回答ごとにリードを追加する",
           "addALeadHelp": "回答ごとに、連絡先に紐づくリードも追加され、Pipedriveのリードインボックスに表示されます。",
           "on": "オン",
