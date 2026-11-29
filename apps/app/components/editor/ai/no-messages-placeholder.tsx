@@ -47,7 +47,7 @@ function cleanTitle(text: string) {
 }
 
 const grid =
-  "grid grid-cols-1 gap-2 @[22rem]:grid-cols-2 @[22rem]:[&>*:last-child:nth-child(odd)]:col-span-2";
+  "grid grid-cols-1 gap-1 @[22rem]:grid-cols-2 @[22rem]:[&>*:last-child:nth-child(odd)]:col-span-2";
 
 export function NoMessagesPlaceholder({
   onGenerateTheme,

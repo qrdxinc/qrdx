@@ -225,7 +225,7 @@ function ShuffleCard({ seed }: { seed: number }) {
     emitSound("back");
   };
   return (
-    <div className="bg-muted/30 flex items-center gap-3 rounded-xl border p-2 pr-3">
+    <div className="flex items-center gap-3">
       <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-[10px] ring-1 ring-black/5 dark:ring-white/10">
         <LazyThumb size={52} styles={theme.styles} />
       </span>

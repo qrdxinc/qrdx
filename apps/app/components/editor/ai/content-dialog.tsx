@@ -293,15 +293,15 @@ function TypeGrid({
   onPick: (type: ContentType) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div className="grid grid-cols-2 gap-1">
       {types.map((type) => {
         const meta = META.get(type);
         if (!meta) return null;
         return (
           <button
             className={cn(
-              "bg-card flex min-w-0 items-center gap-2.5 rounded-lg border p-2 text-left transition-colors outline-none",
-              "hover:border-foreground/15 hover:bg-accent/40 focus-visible:border-foreground/25 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
+              "flex min-w-0 items-center gap-2.5 rounded-xl p-2 text-left transition-colors outline-none",
+              "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
             )}
             key={type}
             onClick={() => onPick(type)}

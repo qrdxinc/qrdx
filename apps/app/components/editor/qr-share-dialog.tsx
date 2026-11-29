@@ -257,7 +257,7 @@ export function QRShareDialog({
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-lg border p-3">
+              <div className="flex items-center gap-3">
                 {/* A style link is long: a bigger, lower-density code so a
                     phone can still read it off the screen. */}
                 <div

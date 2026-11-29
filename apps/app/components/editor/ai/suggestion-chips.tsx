@@ -112,12 +112,12 @@ export function SuggestionChips({
           : english;
         return (
           <Button
-            className="text-muted-foreground hover:text-foreground h-7 rounded-full px-3 text-xs shadow-none"
+            className="text-muted-foreground hover:text-foreground h-7 rounded-full px-3 text-xs"
             disabled={disabled}
             key={suggestion}
             onClick={() => onPick(suggestion)}
             size="sm"
-            variant="outline"
+            variant="ghost"
           >
             {suggestion}
           </Button>

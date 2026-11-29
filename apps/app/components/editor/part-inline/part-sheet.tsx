@@ -36,7 +36,7 @@ function MenuRow({
       aria-controls={panelId}
       aria-expanded={expanded}
       aria-label={label}
-      className={cn(rowClass, "border-0")}
+      className={rowClass}
       onClick={onToggle}
       type="button"
     >
@@ -164,14 +164,14 @@ export function PartSheet({
           </SheetDescription>
         </div>
 
-        <div className="@container min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-4 pb-3">
+        <div className="@container min-h-0 flex-1 divide-y overflow-y-auto overscroll-contain px-4 pb-3">
           {items.map((item) => {
             if (item.kind === "segment") {
               return (
                 // biome-ignore lint/a11y/useSemanticElements: a two-way switch of toggle buttons
                 <div
                   aria-label={item.label}
-                  className="bg-muted/60 grid grid-cols-2 gap-1 rounded-md p-1"
+                  className="bg-muted/60 my-2 grid grid-cols-2 gap-1 rounded-md p-1"
                   key={item.id}
                   role="group"
                 >
@@ -208,7 +208,7 @@ export function PartSheet({
             const expanded = open === item.id;
             const panelId = `${baseId}-${item.id}`;
             return (
-              <div className="rounded-md border" key={item.id}>
+              <div key={item.id}>
                 <MenuRow
                   expanded={expanded}
                   item={item}
@@ -218,7 +218,7 @@ export function PartSheet({
                   panelId={panelId}
                 />
                 {expanded && (
-                  <div className="space-y-3 border-t p-3" id={panelId}>
+                  <div className="space-y-3 px-1 pt-1 pb-3" id={panelId}>
                     {item.content}
                   </div>
                 )}
@@ -266,5 +266,7 @@ export function PartSheet({
   );
 }
 
+// A row of the list: on the sheet's surface, a soft fill on hover or when
+// its toggle is on (the hairlines between rows come from the list).
 const rowClass =
-  "bg-card hover:bg-accent/40 focus-visible:ring-ring/50 aria-pressed:bg-accent flex h-10 w-full items-center justify-between gap-2 rounded-md border px-3 text-left text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]";
+  "hover:bg-foreground/5 focus-visible:ring-ring/50 aria-pressed:bg-foreground/5 flex h-11 w-full items-center justify-between gap-2 rounded-md px-1 text-left text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]";
