@@ -1,86 +1,37 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
-import {
-  AsciiField,
-  type AsciiVariant,
-  Aurora,
-  Backdrop,
-  Grain,
-  MeshGradient,
-  RadialHalo,
-} from "@/components/fx";
+import { PAGE_TITLE, SECTION_LEDE } from "@/components/sections/type-scale";
+import { Gallery } from "./gallery";
 
-// Dev-only contact sheet of every backdrop, for screenshots and tuning.
-// Not built into production.
+// The review page for the ASCII frame sets (generated/ascii): every set at
+// its real size with a frame scrubber, play/pause, light/dark, a reduced-
+// motion preview, bytes and the time each paint takes. Dev only: not built
+// into production.
 
 export const metadata: Metadata = {
-  title: "Backdrops",
+  title: "Frame sets",
   robots: { index: false, follow: false },
 };
-
-const VARIANTS: { variant: AsciiVariant; note: string }[] = [
-  { variant: "wave", note: "slow sine bands" },
-  { variant: "qr", note: "QR modules as glyph density" },
-  { variant: "noise", note: "static grain clusters" },
-  { variant: "topo", note: "contour lines in characters" },
-  { variant: "ramp", note: "density ramp from a corner" },
-  { variant: "rain", note: "slow falling columns" },
-  { variant: "halo", note: "radial density glow" },
-  { variant: "scan", note: "slow scan line" },
-];
-
-function Tile({
-  title,
-  note,
-  children,
-}: {
-  title: string;
-  note: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="relative isolate flex h-64 flex-col justify-end overflow-hidden rounded-xl border bg-background p-5">
-      {children}
-      <div className="relative">
-        <p className="font-mono text-xs text-muted-foreground">{note}</p>
-        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-      </div>
-    </div>
-  );
-}
 
 export default function FxSheetPage() {
   if (process.env.NODE_ENV === "production") notFound();
   return (
-    <main className="mx-auto w-full max-w-[1400px] p-8">
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight">Backdrops</h1>
-      <div className="grid grid-cols-4 gap-4">
-        {VARIANTS.map(({ variant, note }) => (
-          <Tile key={variant} title={`ascii ${variant}`} note={note}>
-            <Backdrop>
-              <AsciiField
-                variant={variant}
-                className="[mask-image:none]"
-                seed={3}
-              />
-            </Backdrop>
-          </Tile>
-        ))}
-        <Tile title="MeshGradient" note="cool">
-          <MeshGradient />
-        </Tile>
-        <Tile title="MeshGradient" note="warm">
-          <MeshGradient tone="warm" />
-        </Tile>
-        <Tile title="Aurora" note="brand">
-          <Aurora />
-        </Tile>
-        <Tile title="RadialHalo + Grain" note="violet">
-          <RadialHalo tone="violet" width={420} />
-          <Grain />
-        </Tile>
-      </div>
+    <main className="relative mx-auto w-full max-w-7xl border-x [counter-reset:qsec]">
+      <div className="absolute top-0 left-6 z-10 block h-full w-px border-l border-border" />
+      <div className="absolute top-0 right-6 z-10 block h-full w-px border-r border-border" />
+      <header className="flex flex-col gap-4 px-10 pt-14 pb-8">
+        <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+          [ fx ] · ASCII frames
+        </p>
+        <h1 className={PAGE_TITLE}>Frame sets</h1>
+        <p className={SECTION_LEDE}>
+          Every generated set at its real size. Scrub the frames, pause, switch
+          the theme, hold the still frame that reduced motion shows, and read
+          the bytes and the paint time per frame.
+        </p>
+      </header>
+      <Gallery />
+      <div className="h-14" />
     </main>
   );
 }
