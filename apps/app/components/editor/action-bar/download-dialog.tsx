@@ -31,6 +31,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@repo/design-system/components/ui/toggle-group";
+import { cn } from "@repo/design-system/lib/utils";
 import {
   Bezier,
   Colorfilter,
@@ -79,6 +80,7 @@ import React from "react";
 import { openCodeBuilderIntent } from "@/components/code-builder/playground-request";
 import { AIArtDownloadDialog } from "@/components/editor/art/ai-art-download";
 import { useShownArt } from "@/components/editor/art/art-canvas";
+import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { DialogCloseButton } from "@/components/editor/dialog-close-button";
 import { emitSound } from "@/components/editor/sound";
 import { InfoHint } from "@/components/help/info-hint";
@@ -698,15 +700,18 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                       if (next)
                         updateDownloadOption("format", next as ImageFormat);
                     }}
+                    spacing={2}
                     type="single"
                     value={
                       FORMATS.some((item) => item.id === format) ? format : ""
                     }
-                    variant="outline"
                   >
                     {FORMATS.map((item) => (
                       <ToggleGroupItem
-                        className="h-14 flex-col gap-1 px-1 text-xs font-medium"
+                        className={cn(
+                          toggleTileClass,
+                          "h-14 flex-col gap-1 px-1 text-xs font-medium",
+                        )}
                         disabled={item.id === "eps" && epsBlocked}
                         key={item.id}
                         title={
@@ -731,17 +736,20 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                       if (next)
                         updateDownloadOption("format", next as ImageFormat);
                     }}
+                    spacing={2}
                     type="single"
                     value={
                       MORE_FORMATS.some((item) => item.id === format)
                         ? format
                         : ""
                     }
-                    variant="outline"
                   >
                     {MORE_FORMATS.map((item) => (
                       <ToggleGroupItem
-                        className="h-auto min-h-14 flex-col gap-1 px-1 py-1.5 text-xs font-medium"
+                        className={cn(
+                          toggleTileClass,
+                          "h-auto min-h-14 flex-col gap-1 px-1 py-1.5 text-xs font-medium",
+                        )}
                         key={item.id}
                         value={item.id}
                       >
@@ -778,13 +786,16 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                             next as SizePreset,
                           );
                       }}
+                      spacing={2}
                       type="single"
                       value={downloadOptions.sizePreset}
-                      variant="outline"
                     >
                       {SIZE_PRESETS.map((preset) => (
                         <ToggleGroupItem
-                          className="h-14 flex-col gap-0.5 px-1"
+                          className={cn(
+                            toggleTileClass,
+                            "h-14 flex-col gap-0.5 px-1",
+                          )}
                           key={preset.id}
                           value={preset.id}
                         >
@@ -797,7 +808,10 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                         </ToggleGroupItem>
                       ))}
                       <ToggleGroupItem
-                        className="h-14 flex-col gap-0.5 px-1"
+                        className={cn(
+                          toggleTileClass,
+                          "h-14 flex-col gap-0.5 px-1",
+                        )}
                         value="custom"
                       >
                         <span className="text-xs font-medium">
@@ -852,14 +866,17 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                             updateDownloadOption("multiplier", Number(next));
                         }}
                         size="sm"
+                        spacing={2}
                         type="single"
                         value={String(multiplier)}
-                        variant="outline"
                       >
                         {SCALES.map((scale) => (
                           <ToggleGroupItem
                             aria-label={`${scale}×`}
-                            className="px-2.5 text-xs tabular-nums"
+                            className={cn(
+                              toggleTileClass,
+                              "rounded-[8px] px-2.5 text-xs tabular-nums",
+                            )}
                             key={scale}
                             value={String(scale)}
                           >
@@ -899,7 +916,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                 </section>
 
                 {printIntent && (
-                  <div className="bg-muted/40 flex items-start gap-3 rounded-lg border p-3">
+                  <div className="flex items-start gap-3">
                     <Printer
                       aria-hidden
                       className="text-muted-foreground mt-0.5 size-4 shrink-0"
@@ -1227,14 +1244,20 @@ function PrintOptions({
               setDistanceDraft(null);
               onUnitChange(next as PrintUnit);
             }}
+            spacing={2}
             type="single"
             value={unit}
-            variant="outline"
           >
-            <ToggleGroupItem className="text-xs" value="mm">
+            <ToggleGroupItem
+              className={cn(toggleTileClass, "text-xs")}
+              value="mm"
+            >
               {t("mm")}
             </ToggleGroupItem>
-            <ToggleGroupItem className="text-xs" value="in">
+            <ToggleGroupItem
+              className={cn(toggleTileClass, "text-xs")}
+              value="in"
+            >
               {t("inches")}
             </ToggleGroupItem>
           </ToggleGroup>
@@ -1252,14 +1275,20 @@ function PrintOptions({
             onValueChange={(next) => {
               if (next) onColorModeChange(next as PrintColorMode);
             }}
+            spacing={2}
             type="single"
             value={colorMode}
-            variant="outline"
           >
-            <ToggleGroupItem className="text-xs" value="rgb">
+            <ToggleGroupItem
+              className={cn(toggleTileClass, "text-xs")}
+              value="rgb"
+            >
               RGB
             </ToggleGroupItem>
-            <ToggleGroupItem className="text-xs" value="cmyk">
+            <ToggleGroupItem
+              className={cn(toggleTileClass, "text-xs")}
+              value="cmyk"
+            >
               CMYK
             </ToggleGroupItem>
           </ToggleGroup>
@@ -1275,14 +1304,20 @@ function PrintOptions({
             onValueChange={(next) => {
               if (next) onBleedChange(Number(next));
             }}
+            spacing={2}
             type="single"
             value={String(bleed)}
-            variant="outline"
           >
-            <ToggleGroupItem className="text-xs" value="0">
+            <ToggleGroupItem
+              className={cn(toggleTileClass, "text-xs")}
+              value="0"
+            >
               {t("none")}
             </ToggleGroupItem>
-            <ToggleGroupItem className="text-xs" value="3">
+            <ToggleGroupItem
+              className={cn(toggleTileClass, "text-xs")}
+              value="3"
+            >
               {t("n3Mm")}
             </ToggleGroupItem>
           </ToggleGroup>

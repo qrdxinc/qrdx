@@ -207,9 +207,9 @@ export function IconPicker({
               aria-label={iconName(icon)}
               aria-pressed={selected}
               className={cn(
-                "bg-card grid aspect-square place-items-center rounded-md border transition-colors outline-none",
-                "hover:border-foreground/20 hover:bg-accent/40 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
-                selected && "border-foreground/40 bg-accent/60",
+                "grid aspect-square place-items-center rounded-md transition-[background-color,box-shadow] outline-none",
+                "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
+                selected && "bg-foreground/5 ring-2 ring-foreground",
               )}
               key={icon}
               onClick={() => onPick(icon)}

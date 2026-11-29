@@ -4,9 +4,11 @@ import { CANONICAL_HOST } from "@repo/config";
 import { cn } from "@repo/design-system/lib/utils";
 import { QRCodeSVG } from "qrdx";
 import type { ThemeStyles } from "@/types/theme";
-import { ShineBorder } from "./shine-border";
 
-/** A rich AI suggestion: a mini live preview in its colors, a title and a hint. */
+/**
+ * A rich AI suggestion: a mini live preview in its colors, a title and a
+ * hint, on the panel's surface (no edge at rest, a soft fill on hover).
+ */
 export function PromptCard({
   title,
   hint,
@@ -25,8 +27,8 @@ export function PromptCard({
   return (
     <button
       className={cn(
-        "group bg-card/60 relative isolate flex min-w-0 items-center gap-3 rounded-lg border p-2 pr-3 text-left outline-none",
-        "transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-transparent hover:bg-card focus-visible:border-transparent focus-visible:bg-card active:scale-[0.98] motion-reduce:transform-none",
+        "group flex min-w-0 items-center gap-3 rounded-xl p-2 pr-3 text-left outline-none",
+        "transition-[background-color,transform] duration-200 ease-out hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px] active:scale-[0.98] motion-reduce:transform-none",
         "disabled:pointer-events-none disabled:opacity-50",
         className,
       )}
@@ -34,8 +36,7 @@ export function PromptCard({
       onClick={onClick}
       type="button"
     >
-      <ShineBorder className="opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
-      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-white p-0.5 shadow-xs ring-1 ring-black/10 [&_svg]:size-full">
+      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-white p-0.5 ring-1 ring-black/5 [&_svg]:size-full">
         <QRCodeSVG
           bgColor={preview.bgColor}
           bodyPattern={preview.bodyPattern}

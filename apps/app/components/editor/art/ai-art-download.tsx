@@ -18,9 +18,11 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@repo/design-system/components/ui/toggle-group";
+import { cn } from "@repo/design-system/lib/utils";
 import { Gallery, Image, Import, Printer } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { DialogCloseButton } from "@/components/editor/dialog-close-button";
 import type { AIArtRun } from "@/components/sections/ai-art/ai-art-run";
 import {
@@ -132,12 +134,12 @@ export function AIArtDownloadDialog({
               aria-label={t("format")}
               className="grid w-full grid-cols-2"
               onValueChange={(next) => next && setFormat(next as ArtFormat)}
+              spacing={2}
               type="single"
               value={format}
-              variant="outline"
             >
               <ToggleGroupItem
-                className="h-16 flex-col gap-0.5 px-2"
+                className={cn(toggleTileClass, "h-16 flex-col gap-0.5 px-2")}
                 value="png"
               >
                 <span className="flex items-center gap-1.5 text-xs font-medium">
@@ -149,7 +151,7 @@ export function AIArtDownloadDialog({
                 </span>
               </ToggleGroupItem>
               <ToggleGroupItem
-                className="h-16 flex-col gap-0.5 px-2"
+                className={cn(toggleTileClass, "h-16 flex-col gap-0.5 px-2")}
                 value="print"
               >
                 <span className="flex items-center gap-1.5 text-xs font-medium">
