@@ -46,13 +46,16 @@ export default async function CodeDetailPage({
     searchParams,
   ]);
 
-  const [code, plan] = await Promise.all([
+  const [loaded, plan] = await Promise.all([
     getCode(scope, id).catch((error: unknown) => {
       if (error instanceof HttpError && error.status === 404) notFound();
       throw error;
     }),
     getPlanForScope(scope),
   ]);
+  // A row left frozen on a paid workspace heals where it matters (an edit,
+  // a scan, the webhook); the page never shows it as frozen meanwhile.
+  const code = plan === "free" ? loaded : { ...loaded, frozen: false };
   const tab = resolveCodeTab(query);
   const plans = codeOptionPlansFor(plan);
   // Viewers and billing members see the settings, disabled (the server

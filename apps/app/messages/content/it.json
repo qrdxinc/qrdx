@@ -11333,9 +11333,9 @@
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.question"
   },
-  "1678c79cd195": {
-    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
-    "text": "Continua a funzionare. Con la Garanzia Never-Hostage, i codici e le pagine che hai già continuano a funzionare dopo un downgrade, un pagamento non riuscito o una disdetta, e le scansioni non vengono mai sospese. I limiti del piano ti impediscono solo di crearne di nuovi.",
+  "6f42181b7235": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.",
+    "text": "Continua a funzionare. Con la Garanzia Never-Hostage, i codici e le pagine che hai già continuano a reindirizzare dopo un downgrade, un pagamento non riuscito o una cancellazione, e le scansioni non vengono mai messe in pausa. I limiti del piano ti impediscono di crearne di nuovi; oltre il limite del piano Gratuito, almeno tutti i codici inclusi nel piano Gratuito restano modificabili e misurati.",
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.answer"
   },
@@ -19223,9 +19223,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.question"
   },
-  "6e8359c76c31": {
-    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
-    "text": "Continuano a funzionare. I QR code dinamici di QRdx continuano a reindirizzare dopo un downgrade o una cancellazione; semplicemente non puoi crearne più di quanti ne consente il tuo piano.",
+  "f321c12bae78": {
+    "source": "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
+    "text": "Continuano a reindirizzare. I QR code dinamici di QRdx continuano a reindirizzare anche dopo un downgrade o una cancellazione; non puoi crearne più di quanti ne consente il tuo piano e, oltre il limite del piano Gratuito, almeno tanti codici quanti ne include il piano Gratuito restano modificabili e misurati.",
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
@@ -39466,6 +39466,18 @@
     "text": "QRdx non salva il tuo prompt, l'immagine di riferimento né le immagini generate: conta soltanto i tuoi crediti. Il prompt, l'immagine del QR code e l'eventuale immagine di riferimento vengono inviati tramite Vercel AI Gateway a GPT Image 2 di OpenAI per creare l'opera, e il risultato torna direttamente al tuo browser, quindi scarica quelle che vuoi conservare.",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "1678c79cd195": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
+    "text": "Continua a funzionare. Con la Garanzia Never-Hostage, i codici e le pagine che hai già continuano a funzionare dopo un downgrade, un pagamento non riuscito o una disdetta, e le scansioni non vengono mai sospese. I limiti del piano ti impediscono solo di crearne di nuovi.",
+    "status": "machine",
+    "context": "hostedTypes.pdf.faqs.3.answer"
+  },
+  "6e8359c76c31": {
+    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+    "text": "Continuano a funzionare. I QR code dinamici di QRdx continuano a reindirizzare dopo un downgrade o una cancellazione; semplicemente non puoi crearne più di quanti ne consente il tuo piano.",
+    "status": "machine",
+    "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
   "9758cc9e8333": {
     "source": "Social media and music",

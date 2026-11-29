@@ -11333,9 +11333,9 @@
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.question"
   },
-  "1678c79cd195": {
-    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
-    "text": "会继续有效。根据 Never-Hostage 保障，降级、付款失败或取消订阅后，你已有的二维码和页面仍可正常使用，扫描也绝不会被暂停。套餐限制只会阻止你创建新的二维码和页面。",
+  "6f42181b7235": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.",
+    "text": "它会继续正常运作。根据 Never-Hostage 保障，降级、付款失败或取消订阅后，你已有的二维码和页面仍会继续跳转，扫描也绝不会暂停。套餐限制只会阻止你创建新的二维码和页面；超出免费版限额时，至少与免费版所含数量相同的二维码仍可编辑，并继续统计。",
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.answer"
   },
@@ -19223,9 +19223,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.question"
   },
-  "6e8359c76c31": {
-    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
-    "text": "它们会继续有效。降级或取消订阅后，QRdx 动态二维码仍会继续跳转；只是您无法再创建超出所在方案额度的二维码。",
+  "f321c12bae78": {
+    "source": "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
+    "text": "它们会继续跳转。QRdx 动态二维码在降级或取消订阅后仍会继续跳转；你无法创建超出套餐允许数量的二维码，而超出免费版上限时，至少与免费版包含数量相同的二维码仍可编辑并继续统计。",
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
@@ -39466,6 +39466,18 @@
     "text": "QRdx 不会保存你的提示词、参考图片或生成的图片，只会统计你的额度用量。提示词、二维码图片和所有参考图片会通过 Vercel AI Gateway 发送给 OpenAI 的 GPT Image 2 以生成作品，结果会直接返回到你的浏览器，因此请下载你想保留的图片。",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "1678c79cd195": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
+    "text": "会继续有效。根据 Never-Hostage 保障，降级、付款失败或取消订阅后，你已有的二维码和页面仍可正常使用，扫描也绝不会被暂停。套餐限制只会阻止你创建新的二维码和页面。",
+    "status": "machine",
+    "context": "hostedTypes.pdf.faqs.3.answer"
+  },
+  "6e8359c76c31": {
+    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+    "text": "它们会继续有效。降级或取消订阅后，QRdx 动态二维码仍会继续跳转；只是您无法再创建超出所在方案额度的二维码。",
+    "status": "machine",
+    "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
   "9758cc9e8333": {
     "source": "Social media and music",

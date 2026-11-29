@@ -31,9 +31,12 @@ export const redirectCodeColumns = {
   organizationId: qrCode.organizationId,
 };
 
+// `frozenAt` isn't among the columns: the paths a visitor hits read it
+// apart (lib/freeze/read.ts), so a missing column can never stop a
+// redirect. Optional here, so a row built without it is simply not frozen.
 export type RedirectCode = Pick<
   typeof qrCode.$inferSelect,
   keyof typeof redirectCodeColumns
->;
+> & { frozenAt?: Date | null };
 
 export type Awaitable<T> = T | Promise<T>;

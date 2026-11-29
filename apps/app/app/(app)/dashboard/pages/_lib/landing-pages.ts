@@ -39,6 +39,7 @@ import { changedFields } from "@/ee/audit-log/metadata";
 import { recordAuditEvent } from "@/ee/audit-log/record";
 import { assertCustomCssAllowed } from "@/ee/white-label/access";
 import { HttpError } from "@/lib/error-response";
+import { assertPageNotFrozen } from "@/lib/freeze/server";
 import { PRODUCT_BLOCK_TYPE, pageGtin } from "@/lib/gs1/digital-link";
 import { parseLandingPageContent } from "@/lib/landing/blocks";
 import { findSamples } from "@/lib/landing/samples";
@@ -592,6 +593,9 @@ export async function publishPage(
   input: PublishPageInput,
 ): Promise<{ version: number; updatedAt: Date }> {
   const page = await findPageRow(scope, input.id);
+  // A page opened by a code frozen over a Free limit (lib/freeze) is what
+  // that code opens: it can't change either.
+  await assertPageNotFrozen(scope, input.id);
   const content = validateContent(input.content);
   await assertContentAllowed(scope, content);
   const gtin = pageGtin(content);

@@ -257,6 +257,8 @@ describe("errors catalogue", () => {
     "ee/conversions/access.ts",
     "app/(app)/dashboard/codes/_lib/qr-codes.ts",
     "app/(app)/dashboard/codes/_lib/code-kind.ts",
+    // A code frozen over a Free limit refuses every change (CODE_FROZEN)
+    "lib/freeze/server.ts",
     "lib/api-errors.ts",
     "lib/api-quota.ts",
     "lib/request-guards.ts",

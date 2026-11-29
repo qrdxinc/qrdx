@@ -214,7 +214,7 @@
     },
     "proPreview": {
       "start": "Coba Pro gratis selama {days, number} hari",
-      "note": "Tidak perlu kartu, dan tidak ada biaya saat masa percobaan berakhir. Seni AI dan obrolan AI tetap pada batas paket Gratis.",
+      "note": "Tidak perlu kartu, dan tidak ada biaya saat masa ini berakhir. Mulai {freezeFromDate}, kode yang melebihi batas paket Gratis saat berakhir tetap mengalihkan, tetapi dibekukan hingga Anda meningkatkan paket atau memilih kode mana yang dipertahankan. Seni AI dan chat AI tetap pada jatah paket Gratis.",
       "started": "Pratinjau Pro Anda aktif hingga {date}.",
       "errors": {
         "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
@@ -552,7 +552,7 @@
         },
         "guarantee": {
           "question": "Apakah kode QR saya akan berhenti berfungsi jika saya berhenti membayar?",
-          "answer": "Tidak. Berdasarkan Jaminan Never-Hostage kami, setiap kode dinamis tetap mengalihkan di semua paket, termasuk setelah penurunan paket, pembayaran gagal, atau pembatalan. Pemindaian tidak terbatas dan tidak pernah dijeda, dan kami tidak pernah menampilkan iklan atau mengarahkan pemindai Anda ke halaman QRdx. Batas paket hanya menghentikan Anda membuat hal baru. Kode statis sama sekali tidak bergantung pada QRdx."
+          "answer": "Tidak. Berdasarkan Jaminan Never-Hostage, setiap kode QR dinamis tetap mengarahkan di semua paket, termasuk setelah penurunan paket, pembayaran gagal, atau pembatalan. Pemindaian tidak terbatas dan tidak pernah dijeda, dan kami tidak pernah menampilkan iklan atau mengarahkan orang yang memindai kode Anda ke halaman QRdx. Batas paket hanya menghentikan Anda membuat hal baru; mulai {freezeFromDate}, ruang kerja yang beralih ke paket Gratis dengan jumlah kode melebihi yang disertakan paket Gratis akan tetap memiliki sejumlah kode tersebut yang dapat diedit dan terukur, sedangkan sisanya tetap mengarahkan tetapi dibekukan. Kode QR statis sama sekali tidak bergantung pada QRdx."
         },
         "compare": {
           "question": "Bagaimana perbandingan QRdx dengan QR Tiger, QR Code Monkey, atau Flowcode?",
@@ -789,8 +789,8 @@
           "body": "Kami tidak pernah menjeda kode Anda karena masalah tagihan, menampilkan iklan atau halaman perantara, atau mengarahkan pemindai Anda melalui halaman QRdx."
         },
         "limits": {
-          "title": "Batas hanya menghentikan hal baru",
-          "body": "Melewati batas hanya memblokir pembuatan lebih banyak. Kode dan halaman yang ada tetap berfungsi, dan Anda tetap bisa mengubah tujuan kode Anda."
+          "title": "Batas menghentikan hal baru",
+          "body": "Melewati batas akan memblokir pembuatan lebih banyak. Kode dan halaman yang sudah ada tetap mengarahkan. Mulai {freezeFromDate}, workspace yang beralih ke Gratis dengan jumlah kode melebihi yang disertakan Gratis akan mempertahankan sejumlah itu tetap dapat diedit dan terukur; sisanya dibekukan hingga Anda upgrade atau memilih mana yang dipertahankan."
         },
         "export": {
           "title": "Ekspor semuanya",
@@ -809,11 +809,11 @@
       "items": {
         "cancel": {
           "question": "Apa yang terjadi jika saya berhenti berlangganan?",
-          "answer": "Tidak ada yang rusak. Paket Anda tetap aktif hingga akhir periode yang sudah Anda bayar, lalu akun Anda beralih ke Gratis. Setiap kode QR dinamis tetap mengarahkan pengunjung dan setiap pemindaian tetap dihitung: itulah Jaminan Never-Hostage kami. Di paket Gratis, Anda tidak dapat membuat lebih dari batas yang diizinkan paket Gratis, dan analitik menampilkan data {historyYears, plural, other {# tahun}} terakhir. Pemindaian yang lebih lama tetap disimpan, sehingga akan muncul kembali jika Anda meningkatkan paket lagi."
+          "answer": "Tidak ada yang berhenti mengarahkan. Paket Anda tetap aktif hingga akhir periode yang telah Anda bayar, lalu akun Anda beralih ke Gratis, dan setiap kode dinamis tetap mengarahkan: itulah Jaminan Never-Hostage kami. Di paket Gratis, Anda tidak dapat membuat lebih dari batas yang diizinkan Gratis, dan analitik menampilkan {historyYears, plural, one {tahun} other {# tahun}} terakhir. Pemindaian yang lebih lama tetap disimpan, sehingga akan kembali muncul jika Anda upgrade lagi. Jika saat paket Anda berakhir Anda memiliki lebih banyak kode aktif daripada yang disertakan Gratis, mulai {freezeFromDate} hanya sejumlah itu yang tetap dapat diedit dan terukur (yang Anda pilih, atau jika tidak, yang paling banyak dipindai); sisanya tetap mengarahkan tetapi dibekukan hingga Anda upgrade, mengarsipkan sebagian, atau memilih mana yang dipertahankan."
         },
         "refund": {
           "question": "Bisakah uang saya dikembalikan?",
-          "answer": "Bisa. Pembayaran pertama Anda untuk Pro atau Business, bulanan maupun tahunan, disertai garansi uang kembali {days, number} hari: kirim email ke support@qrdx.dev dari alamat email akun Anda dalam {days, number} hari setelah pembayaran, dan kami akan mengembalikan dana sepenuhnya tanpa banyak pertanyaan. Garansi ini berlaku satu kali per pelanggan. Setelah itu, kode Anda tetap berfungsi di paket Gratis."
+          "answer": "Ya. Pembayaran pertama Anda untuk Pro atau Business, bulanan maupun tahunan, disertai jaminan uang kembali {days, number} hari: kirim email ke support@qrdx.dev dari alamat email akun Anda dalam {days, number} hari setelah pembayaran dan kami akan mengembalikan dana sepenuhnya, tanpa pertanyaan. Berlaku satu kali per pelanggan. Setelah itu, kode Anda tetap mengarahkan di paket Gratis, dengan aturan yang sama seperti pembatalan."
         },
         "paymentFails": {
           "question": "Apa yang terjadi jika pembayaran gagal?",
@@ -917,6 +917,43 @@
     "newTag": "Baru",
     "nameIsNew": "{name}, baru"
   },
+  "sections": {
+    "plans": "Paket",
+    "guarantee": "Jaminan",
+    "comparePlans": "Bandingkan paket",
+    "faq": "FAQ",
+    "generator": "Generator",
+    "designs": "Desain",
+    "howTo": "Cara",
+    "format": "Format",
+    "details": "Detail",
+    "related": "Terkait",
+    "moreTools": "Alat lainnya",
+    "tools": "Alat",
+    "directory": "Direktori",
+    "more": "Lainnya",
+    "build": "Bangun",
+    "about": "Tentang",
+    "setup": "Pengaturan",
+    "capabilities": "Kemampuan",
+    "generators": "Generator",
+    "libraries": "Pustaka",
+    "caseStudies": "Studi kasus",
+    "latest": "Terbaru",
+    "ideas": "Ide",
+    "types": "Jenis",
+    "sizing": "Ukuran",
+    "tips": "Tips",
+    "guides": "Panduan",
+    "hostedPages": "Halaman hosting",
+    "promises": "Janji",
+    "scenarios": "Skenario",
+    "moneyBack": "Uang kembali",
+    "exception": "Pengecualian",
+    "howItWorks": "Cara kerja",
+    "examples": "Contoh",
+    "tool": "Alat"
+  },
   "pageCodes": {
     "sampleNote": "Contoh dalam tema bawaan. Setiap kode dapat dipindai, dan tidak ada yang mengarah ke akun sungguhan.",
     "startNote": "Pilih salah satu untuk memulai dari kode tersebut di Playground.",
@@ -982,7 +1019,7 @@
       "unlimited": "Tanpa batas",
       "badgeShown": "Tampil",
       "badgeRemoved": "Dihapus",
-      "plansNote": "Setiap halaman menggunakan salah satu kode dinamis dari paket. Batas hanya mencegah Anda membuat halaman baru. <pricing>Lihat harga</pricing> atau <docs>baca dokumentasi</docs>.",
+      "plansNote": "Setiap halaman menggunakan satu dari kode dinamis dalam paket Anda. Batas paket menghentikan Anda membuat halaman baru. <pricing>Lihat harga</pricing> atau <docs>baca dokumentasi</docs>.",
       "staticLink": "Buka generator kode QR {name}"
     }
   },
@@ -1013,7 +1050,7 @@
       "metaDescription": "Ide kode QR untuk {count, number} industri, dari restoran dan ritel hingga layanan kesehatan dan konstruksi: jenis kode yang dipakai, ukuran cetak, dan teks CTA.",
       "title": "Kode QR per industri",
       "intro1": "Sebuah restoran membutuhkan menu yang bisa diubah pukul 6 sore, lokasi konstruksi membutuhkan dokumen keselamatan di balik papan tahan cuaca, dan museum membutuhkan panduan audio dalam empat bahasa. Kode QR yang tepat bergantung pada kebutuhannya, jadi setiap panduan di bawah ini membahas satu industri: apa yang ditautkan oleh bisnis di bidang tersebut, jenis kode QRdx mana yang cocok, seberapa besar ukuran cetaknya, dan apa yang perlu ditulis di samping kodenya.",
-      "intro2": "Kode statis dari generator tersedia gratis dan tidak memerlukan akun. Kode dinamis dan halaman yang di-hosting bisa diubah setelah dicetak dan menghitung setiap pemindaian, serta tetap berfungsi di semua paket.",
+      "intro2": "Kode statis dari generator gratis dan tidak memerlukan akun. Kode dinamis dan halaman yang di-hosting dapat diubah setelah dicetak, dilengkapi jumlah pemindaian, dan tetap mengarahkan ulang di semua paket.",
       "placementsTitle": "Telusuri per penempatan",
       "placementsDescription": "Kartu nama, kemasan, baliho, struk, dan {count, number} permukaan lainnya, lengkap dengan ukuran untuk masing-masing.",
       "generatorsTitle": "Generator gratis per jenis",
@@ -1026,7 +1063,7 @@
         "staticQuestion": "Sebaiknya bisnis memakai kode QR statis atau dinamis?",
         "staticAnswer": "Gunakan kode statis untuk konten yang tidak pernah berubah, seperti login Wi-Fi, ID pembayaran, atau kartu kontak, karena gratis dan berfungsi tanpa layanan perantara. Gunakan kode dinamis untuk apa pun yang dicetak dalam jumlah besar atau dipakai berbulan-bulan, sehingga Anda bisa memperbaiki tautan yang salah, mengganti tujuan, dan mengukur pemindaian.",
         "cancelQuestion": "Apakah kode QRdx berhenti berfungsi jika saya berhenti berlangganan?",
-        "cancelAnswer": "Tidak. Kode statis tidak pernah kedaluwarsa. Kode dinamis tetap mengarahkan ulang di semua paket, termasuk setelah paket diturunkan, pembayaran gagal, atau langganan dibatalkan, tanpa iklan atau halaman perantara. Batas paket hanya menghentikan Anda membuat kode baru."
+        "cancelAnswer": "Tidak. Kode statis tidak pernah kedaluwarsa. Kode dinamis tetap mengarahkan ulang di semua paket, termasuk setelah penurunan paket, pembayaran yang gagal, atau pembatalan, tanpa iklan atau halaman perantara. Batas paket hanya menghentikan Anda membuat kode baru; mulai {freezeFromDate}, workspace yang beralih ke Gratis dengan jumlah kode melebihi batas paket Gratis tetap memiliki kode yang dapat diedit dan diukur sesuai batas tersebut, sedangkan sisanya tetap mengarahkan ulang tetapi dibekukan."
       }
     },
     "placements": {
@@ -1064,7 +1101,7 @@
       "pageGeneratorLink": "Lihat cara kerjanya",
       "guidesTitle": "Panduan dan alat",
       "typesTitle": "Kode QR mana yang dipakai",
-      "typesDescription": "Kode statis gratis dan tidak memerlukan akun, tetapi tidak dapat diubah setelah dicetak. Kode dinamis dan halaman yang di-hosting dapat diedit kapan saja, menghitung setiap pemindaian, dan tetap berfungsi di semua paket, bahkan jika Anda berhenti berlangganan.",
+      "typesDescription": "Kode statis gratis dan tidak memerlukan akun, tetapi tidak dapat diubah setelah dicetak. Kode dinamis dan halaman yang di-hosting dapat diedit, menghitung pemindaian, dan tetap mengarahkan ulang di semua paket, bahkan jika Anda berhenti berlangganan.",
       "sizingTitle": "Seberapa besar dicetak",
       "sizingCaption": "Ukuran cetak minimum kode QR menurut jarak pemindaian",
       "colWhere": "Lokasi pemindaian",
@@ -2175,7 +2212,7 @@
   },
   "guarantee": {
     "metaTitle": "Jaminan Never-Hostage: Kode QR Anda Tetap Berfungsi",
-    "metaDescription": "QRdx tidak pernah menyandera kode QR: kode dinamis tetap mengalihkan setelah penurunan paket, pembayaran gagal, atau pembatalan. Tanpa penjedaan, tanpa iklan, ekspor penuh.",
+    "metaDescription": "QRdx tidak pernah menyandera kode QR Anda: kode dinamis tetap mengarahkan ulang setelah penurunan paket, pembayaran gagal, atau pembatalan. Tanpa penjedaan, tanpa iklan, ekspor lengkap, serta penjelasan perubahan untuk kode yang melebihi batas Gratis.",
     "crumb": "Jaminan Never-Hostage",
     "title": "Jaminan Never-Hostage",
     "intro1": "Kode QR yang sudah dicetak tidak bisa dicetak ulang saat langganan berakhir. Karena itu di QRdx, kode yang Anda pasang pada kemasan, menu, dan poster tetap berfungsi apa pun yang terjadi pada paket Anda.",
@@ -2187,23 +2224,23 @@
     "scenarios": {
       "cancel": {
         "when": "Anda berhenti",
-        "outcome": "Paket Anda tetap aktif hingga akhir periode yang telah dibayar, lalu akun Anda beralih ke Gratis. Setiap kode QR dinamis tetap mengalihkan dan setiap pemindaian tetap dicatat."
+        "outcome": "Paket Anda tetap aktif hingga akhir periode yang sudah Anda bayar, lalu akun Anda berpindah ke Gratis. Setiap kode QR dinamis tetap mengarahkan ulang. Jika kode aktif Anda lebih banyak daripada yang disertakan paket Gratis untuk workspace Anda, hasilnya bergantung pada kapan paket berbayar Anda berakhir. Sebelum {from, date, long}: setiap kode yang Anda miliki saat itu tetap dapat diedit dan diukur selamanya, bahkan setelah paket berbayar berikutnya berakhir; kode yang dibuat setelah tanggal itu mengikuti batas. Mulai {from, date, long}: sejumlah kode sesuai yang disertakan paket Gratis tetap dapat diedit dan diukur, yaitu kode yang Anda pilih atau, jika tidak ada, yang paling banyak dipindai, dan sisanya dibekukan. Kode yang dibekukan tetap mengarahkan ulang ke tujuan semula, tetapi tidak dapat diubah dan pemindaiannya tidak dicatat (Anda tetap dapat menjeda, melanjutkan, mengarsipkan, mengekspor, dan menghapusnya), sampai Anda upgrade, mengarsipkan hingga sesuai batas, atau memilih kode mana yang dipertahankan. Sebuah kode dapat dipertahankan setelah kode lain dilepas, Anda dapat melepas paling banyak sejumlah kode yang disertakan paket Gratis setiap {cooldown, number} hari, dan kode yang sudah dilepas tidak dapat dipertahankan lagi selama {cooldown, number} hari."
       },
       "failed": {
         "when": "Pembayaran gagal",
-        "outcome": "Sama seperti pembatalan setelah langganan berakhir. Kode tidak pernah dijeda selama masalah penagihan diselesaikan."
+        "outcome": "Sama seperti pembatalan setelah langganan berakhir: fitur berbayar tetap aktif selama {grace, number} hari setelah pembayaran gagal, lalu akun beralih ke Gratis, dengan aturan yang sama untuk kode yang melebihi batas Gratis mulai {from, date, long}. Kode tidak pernah dijeda selagi penagihan diselesaikan, dan pembayaran yang berhasil mengembalikan semuanya."
       },
       "downgrade": {
         "when": "Anda pindah ke paket lebih kecil",
-        "outcome": "Kode yang ada, halaman tujuan{domains, select, yes { dan domain kustom terverifikasi} other {}} tetap berfungsi. Analitik menampilkan riwayat yang disertakan paket baru Anda."
+        "outcome": "Kode yang ada, halaman arahan{domains, select, yes { dan domain kustom terverifikasi} other {}} tetap berfungsi. Analitik menampilkan riwayat yang disertakan paket baru Anda. Beralih ke Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis termasuk dalam kasus pembatalan di atas."
       },
       "limit": {
         "when": "Anda melewati batas",
-        "outcome": "Anda tidak bisa membuat lebih banyak hingga kembali di bawah batas. Anda tetap bisa mengubah tujuan kode yang ada, mengarsipkannya, dan mengekspornya."
+        "outcome": "Anda tidak dapat membuat kode lagi sampai jumlahnya kembali di bawah batas. Anda dapat mengarsipkan, mengekspor, dan mengunduh kode di semua paket. Apakah kode yang melebihi batas tetap dapat diedit dan diukur bergantung pada kapan paket berbayar Anda berakhir, seperti pada kasus pembatalan: sebelum {from, date, long}, semua kode yang Anda miliki saat itu tetap demikian selamanya, bahkan setelah paket berbayar berikutnya berakhir (kode yang dibuat setelah tanggal itu mengikuti batas); mulai {from, date, long}, sejumlah kode sesuai yang disertakan paket Gratis untuk workspace Anda tetap demikian dan sisanya dibekukan sampai Anda upgrade, mengarsipkan hingga sesuai batas, atau memilih kode mana yang dipertahankan. Pratinjau Pro yang berakhir dihitung sama seperti paket berbayar yang berakhir. Sebuah kode dapat dipertahankan setelah kode lain dilepas, Anda dapat melepas paling banyak sejumlah kode yang disertakan paket Gratis setiap {cooldown, number} hari, dan kode yang sudah dilepas tidak dapat dipertahankan lagi selama {cooldown, number} hari."
       },
       "team": {
         "when": "Paket pemilik tim berubah",
-        "outcome": "Kode tim tetap berfungsi dan anggota saat ini tetap ada. Batas tim mengikuti paket terbaik di antara para pemiliknya."
+        "outcome": "Kode tim tetap mengarahkan ulang dan anggota saat ini tetap berada di tim. Batas tim mengikuti paket terbaik di antara pemilik dan anggota penagihannya; jika paket itu berakhir, aturan yang sama untuk kode yang melebihi batas Gratis berlaku mulai {from, date, long}."
       },
       "ended": {
         "when": "Kode yang Anda jadwalkan, jeda, atau batasi telah berakhir",
@@ -2215,10 +2252,10 @@
       }
     },
     "moneyBackTitle": "Jaminan uang kembali",
-    "moneyBack": "Pembayaran pertama Anda untuk Pro atau Business, bulanan maupun tahunan, disertai jaminan uang kembali selama {days, number} hari. Jika paket ini tidak cocok untuk Anda, kirim email ke <mail>{email}</mail> dalam {days, number} hari setelah pembayaran dan kami akan mengembalikan dana Anda sepenuhnya, tanpa pertanyaan. Jaminan ini berlaku satu kali per pelanggan, dan kode Anda tetap berfungsi di paket Gratis setelahnya.",
+    "moneyBack": "Pembayaran pertama Anda untuk Pro atau Business, bulanan maupun tahunan, disertai jaminan uang kembali {days, number} hari. Jika paket tersebut tidak cocok untuk Anda, kirim email ke <mail>{email}</mail> dalam {days, number} hari setelah pembayaran dan kami akan mengembalikan dana Anda sepenuhnya, tanpa pertanyaan. Berlaku satu kali per pelanggan, dan setelahnya kode Anda tetap mengarahkan ulang di paket Gratis, dengan aturan yang sama seperti pembatalan.",
     "moneyBackLink": "Baca kebijakan pengembalian dana",
     "exceptionTitle": "Satu-satunya pengecualian: penyalahgunaan",
-    "exception": "Kami menonaktifkan kode hanya jika melanggar <terms>ketentuan layanan</terms> kami, misalnya mengarah ke phishing atau malware. Itu keputusan keamanan yang diambil setelah laporan atau peninjauan, bukan karena penagihan. Siapa pun dapat <report>melaporkan kode</report>.",
+    "exception": "Kami menonaktifkan kode hanya jika kode tersebut melanggar <terms>ketentuan layanan</terms> kami, misalnya mengarah ke phishing atau malware. Itu adalah keputusan keamanan yang diambil setelah laporan atau peninjauan, bukan keputusan terkait penagihan. Membuat kode secara massal untuk menghindari batas paket juga merupakan penyalahgunaan jaminan ini, dan kode semacam itu dapat dibekukan atau dihapus. Siapa pun dapat <report>melaporkan kode</report>.",
     "questions": "Ada pertanyaan tentang jaminan ini? Kirim email ke <mail>{email}</mail>. Terakhir diperbarui <time>{date, date, long}</time>."
   },
   "enterprise": {
@@ -3072,7 +3109,7 @@
     "freeLink": "Bandingkan semua paket",
     "guaranteeEyebrow": "Jika Anda berhenti membayar",
     "guaranteeTitle": "Kode yang dicetak tetap berfungsi",
-    "guaranteeBody": "Berdasarkan Jaminan Never-Hostage, setiap kode dinamis tetap mengalihkan di semua paket, termasuk setelah downgrade, pembayaran gagal, atau pembatalan. Pemindaian tidak pernah dijeda, dan pemindai tidak pernah melihat iklan atau halaman pendaftaran QRdx. Melewati batas hanya menghentikan Anda membuat kode baru.",
+    "guaranteeBody": "Berdasarkan Jaminan Never-Hostage, setiap kode dinamis tetap dialihkan di semua paket, termasuk setelah penurunan paket, pembayaran yang gagal, atau pembatalan. Pemindaian tidak pernah dijeda, dan pemindai tidak pernah melihat iklan atau halaman pendaftaran QRdx. Melampaui batas hanya menghentikan Anda membuat kode baru; mulai {freezeFromDate}, workspace yang beralih ke Gratis dengan jumlah kode lebih banyak daripada yang disertakan paket Gratis akan tetap memiliki sejumlah kode tersebut yang dapat diedit dan diukur, sedangkan sisanya tetap dialihkan tetapi dibekukan.",
     "guaranteeLink": "Baca jaminannya",
     "openSourceBody": "Pengalihan dan analitiknya bersumber terbuka, sehingga Anda dapat membaca apa yang terjadi pada setiap pemindaian atau menjalankannya di server Anda sendiri.",
     "openSourceLink": "Open source dan self-hosting",
@@ -6849,7 +6886,9 @@
           "failedToConnectIntegration": "Gagal menghubungkan integrasi",
           "nameDisconnectedAndQrdxsAccess": "{name} diputuskan dan akses QRdx dicabut",
           "nameDisconnected": "{name} diputuskan",
-          "failedToDisconnectIntegration": "Gagal memutuskan integrasi"
+          "failedToDisconnectIntegration": "Gagal memutuskan integrasi",
+          "connectNotFinished": "{name} belum selesai terhubung",
+          "connectNotFinishedHint": "Jika {name} menampilkan halamannya sendiri setelah Anda masuk, coba lagi di sini. Saat itu Anda sudah masuk ke {name}, jadi seharusnya langsung diminta memberi akses."
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Kirim respons formulir ke {name}",
@@ -7858,7 +7897,8 @@
           "copyOpensSamePage": "Tautan pendek baru {link}. Tautan ini membuka halaman arahan yang sama.",
           "copyScansFromZero": "Tautan pendek baru {link}. Pemindaian dimulai dari nol.",
           "movedToTrash": "Dipindahkan ke sampah",
-          "codeRestored": "Kode dipulihkan"
+          "codeRestored": "Kode dipulihkan",
+          "frozen": "Dibekukan: tautan, desain, dan pengaturan tidak dapat diubah"
         },
         "codeOptions": {
           "on": "(aktif)",
@@ -7878,7 +7918,11 @@
           "opens": "Membuka",
           "editDesignInPlayground": "Edit desain di Playground",
           "printReadyFile": "PDF atau EPS siap cetak",
-          "shortLinkCopied": "Tautan pendek disalin"
+          "shortLinkCopied": "Tautan pendek disalin",
+          "frozenNote": "Dibekukan: ruang kerja ini menggunakan paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga kode ini tetap dialihkan tetapi tidak dapat diubah dan pemindaiannya tidak dicatat. Menjeda, melanjutkan, mengarsipkan, mengekspor, dan mengunduh tetap dapat dilakukan.",
+          "frozenUpgrade": "Tingkatkan",
+          "frozenChoose": "Pilih kode yang dipertahankan",
+          "howItWorks": "Cara kerjanya"
         },
         "codeQr": {
           "moreFormats": "Lainnya",
@@ -8442,7 +8486,15 @@
           "pausedScansGoToThe": "Dijeda: pemindaian diarahkan ke URL cadangan atau halaman “dijeda” netral",
           "turnedOffByQrdxModeration": "Dinonaktifkan oleh moderasi QRdx. Hubungi dukungan jika ini suatu kesalahan.",
           "held": "Cek keamanan",
-          "heldTitle": "Menunggu pemeriksaan keamanan sebelum aktif. Pertanyaan: {email}"
+          "heldTitle": "Menunggu pemeriksaan keamanan sebelum aktif. Pertanyaan: {email}",
+          "frozen": "Dibekukan",
+          "frozenTitle": "Dibekukan karena melebihi batas paket Gratis: kode tetap dialihkan, tetapi tidak dapat diubah dan pemindaiannya tidak dicatat sampai Anda meningkatkan paket atau memilih kode yang dipertahankan",
+          "expired": "Kedaluwarsa",
+          "expiredTitle": "Kedaluwarsa: tanggal berakhirnya sudah lewat, sehingga pemindaian diarahkan ke URL cadangan atau halaman netral sampai Anda menghapus tanggal tersebut",
+          "scanLimit": "Batas pemindaian tercapai",
+          "scanLimitTitle": "Batas pemindaian tercapai: pemindaian diarahkan ke URL cadangan atau halaman netral sampai Anda menaikkan atau menghapus batasnya",
+          "notStarted": "Belum dimulai",
+          "notStartedTitle": "Belum dimulai: pemindaian menampilkan halaman “kembali lagi nanti” sampai tanggal mulainya"
         },
         "tagDialogs": {
           "color": "Warna",
@@ -8471,8 +8523,44 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, other {# kode dinamis aktif}} · paket {plan}, kode tanpa batas",
-          "archivedNote": "Kode yang diarsipkan tidak dihitung. Kode yang sudah ada tetap berfungsi di semua paket.",
+          "archivedNote": "Kode yang diarsipkan tidak dihitung. Kode yang sudah ada tetap dialihkan di setiap paket.",
           "newCode": "Kode baru"
+        },
+        "frozenNotice": {
+          "title": "{frozen, plural, other {# kode dibekukan}}",
+          "body": "Pada paket Gratis, ruang kerja ini mempertahankan {limit, plural, other {# kode QR dinamis aktif}} yang dapat diubah dan diukur. Sisanya tetap dialihkan, tetapi tidak dapat diubah dan pemindaiannya tidak dicatat sampai Anda meningkatkan paket atau memilih kode yang dipertahankan.",
+          "choose": "Pilih kode yang dipertahankan",
+          "upgrade": "Tingkatkan",
+          "howItWorks": "Cara kerjanya",
+          "exempt": "Batas pembuatan menghitung seluruh {active, number} kode aktif; hanya {counted, number} kode yang dibuat sejak {date} yang dapat dibekukan, dan {always, number} kode yang dibuat sebelumnya selalu dipertahankan.",
+          "askUpgrade": "Minta pemilik ruang kerja atau anggota penagihan untuk meningkatkan paket.",
+          "askChoose": "Pemilik, admin, atau anggota ruang kerja ini dapat memilih kode yang dipertahankan."
+        },
+        "keep": {
+          "allCodes": "Semua kode",
+          "title": "Pilih kode yang dipertahankan",
+          "unlimited": "Paket ruang kerja ini tidak membatasi kode aktif, sehingga tidak ada kode yang dibekukan.",
+          "intro": "Pada paket Gratis, ruang kerja ini mempertahankan {limit, plural, other {# kode QR dinamis aktif}} yang dapat diubah dan diukur, dan {counted, number} kode dihitung dalam batas itu. Centang kode yang ingin dipertahankan; sebuah kode dapat dipertahankan setelah kode lain dilepas, dan sisanya tetap dialihkan tetapi dibekukan. <link>Cara kerjanya</link>",
+          "introReadOnly": "Pada paket Gratis, ruang kerja ini mempertahankan {limit, plural, other {# kode QR dinamis aktif}} yang dapat diubah dan diukur, dan {counted, number} kode dihitung dalam batas itu. Pemilik, admin, atau anggota ruang kerja ini dapat memilih kode yang dipertahankan; sisanya tetap dialihkan tetapi dibekukan. <link>Cara kerjanya</link>",
+          "nothingFrozen": "Tidak ada kode yang dibekukan, jadi tidak ada yang perlu dipilih di sini. Jika suatu saat ruang kerja ini memiliki kode aktif lebih banyak daripada yang boleh dipertahankan pada paket Gratis ({limit, number}), kode dengan pemindaian terbanyak tetap dapat diubah dan diukur, dan Anda dapat memilih kode lain di sini. <link>Cara kerjanya</link>",
+          "chosenOfLimit": "{chosen, number} dari {limit, number} dipertahankan",
+          "viewOnly": "Anda hanya memiliki akses lihat, jadi ini tidak dapat diubah.",
+          "scans": "{formatted} {count, plural, one {pemindaian} other {pemindaian}}",
+          "frozen": "Dibekukan",
+          "saved": "Tersimpan.",
+          "saving": "Menyimpan…",
+          "save": "Simpan",
+          "upgrade": "Upgrade",
+          "pages": "Halaman",
+          "pageOf": "Halaman {page, number} dari {pageCount, number} ({total} kode)",
+          "previous": "Sebelumnya",
+          "next": "Berikutnya",
+          "keepAgainOn": "Dapat dipertahankan lagi pada {date}",
+          "dropFirst": "Semua slot terisi oleh kode di halaman lain. Hapus centang pada kode yang dipertahankan di halamannya untuk melepasnya sebelum mempertahankan kode lain.",
+          "dropsLeft": "Anda dapat melepas {left, plural, =0 {tidak ada lagi kode} other {# kode lagi}} dari set yang dipertahankan sebelum {date}.",
+          "exempt": "Batas pembuatan menghitung semua {active, number} kode aktif ({active, number} dari {limit, number}). Hanya {counted, number} kode yang dibuat sejak {date} yang dapat dibekukan dan ditampilkan di sini; {always, number} kode yang dibuat sebelumnya selalu dipertahankan.",
+          "howItWorks": "Cara kerjanya",
+          "dropsAll": "Anda dapat melepas hingga {limit, number} kode dari set yang dipertahankan dalam {cooldown, number} hari ke depan, dan kode yang dilepas tidak dapat dipertahankan lagi selama {cooldown, number} hari."
         }
       },
       "files": {
@@ -8757,15 +8845,16 @@
             "yourPlanIsUnchangedTry": "Paket Anda tidak berubah. Coba lagi dalam beberapa menit, atau kirim email ke support@qrdx.dev jika masalah ini terus terjadi.",
             "plannamePlan": "Paket {planName}",
             "manageBilling": "Kelola penagihan",
-            "limitsOnlyStopNewThings": "Batas hanya menghentikan pembuatan hal baru. Kode yang sudah Anda miliki tetap berfungsi di setiap paket. <link>Jaminan kami</link>",
+            "limitsOnlyStopNewThings": "Kode yang sudah Anda miliki tetap dialihkan di setiap paket. <link>Jaminan kami</link>",
             "usage": "Penggunaan",
             "limitsAndBillingForName": "Batas dan penagihan untuk {name}.",
             "planUsage": "Paket & penggunaan",
             "countedForName": "Dihitung untuk {name}.",
+            "exemptCodes": "{always, plural, other {# kode yang dibuat sebelum {date} selalu dipertahankan}}; hanya {counted, number} kode yang dibuat sejak itu yang dapat dibekukan.",
             "proPreview": {
               "title": "Pratinjau Pro",
               "endsOn": "Berakhir pada {date}.",
-              "whenItEnds": "Tidak ada yang berhenti berfungsi saat pratinjau berakhir: kode Anda tetap dialihkan, dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Seni AI dan chat AI tetap pada jatah paket Gratis selama pratinjau.",
+              "whenItEnds": "Saat berakhir, kode Anda tetap dialihkan dan hal-hal baru kembali dihitung terhadap batas Gratis. Mulai {freezeFromDate}, jika Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis saat berakhir, hanya sejumlah itu yang tetap dapat diedit dan diukur, dan sisanya dibekukan, seperti saat paket berbayar berakhir. AI art dan AI chat tetap pada jatah paket Gratis selama pratinjau.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
             }
           }
@@ -9478,7 +9567,8 @@
           "continueWithGoogle": "Lanjutkan dengan Google",
           "continueWithGithub": "Lanjutkan dengan GitHub",
           "youllReviewThesePermissionsBefore": "Anda akan meninjau izin ini sebelum apa pun dibagikan.",
-          "continueToSignIn": "Lanjutkan untuk masuk"
+          "continueToSignIn": "Lanjutkan untuk masuk",
+          "otherWaysToSignIn": "Cara lain untuk masuk"
         },
         "oauthConsent": {
           "thisLinkCantBeUsed": "Tautan ini tidak dapat digunakan",
@@ -9923,7 +10013,7 @@
       "askOwner": "{limit, select, dynamicCodes {Arsipkan satu, atau minta pemilik ruang kerja untuk meningkatkan ke {plan}.} landingPages {Hapus satu, atau minta pemilik ruang kerja untuk meningkatkan ke {plan}.} storage {Hapus file yang tidak lagi Anda perlukan, atau minta pemilik ruang kerja untuk meningkatkan ke {plan}.} savedThemes {Hapus satu, atau minta pemilik ruang kerja untuk meningkatkan ke {plan}.} other {Minta pemilik ruang kerja untuk meningkatkan ke {plan}.}}",
       "makeRoom": "{limit, select, dynamicCodes {Arsipkan satu untuk memberi ruang.} landingPages {Hapus satu untuk memberi ruang.} storage {Hapus file yang tidak lagi Anda perlukan untuk memberi ruang.} savedThemes {Hapus satu untuk memberi ruang.} other {}}",
       "resets": "Diatur ulang {date}.",
-      "keeps": "{limit, select, dynamicCodes {Kode yang ada tetap berfungsi.} landingPages {Halaman yang ada tetap aktif.} formResponses {Halaman tetap aktif. Formulir kembali menerima respons setelah pengaturan ulang.} storage {File yang sudah Anda unggah tetap tersedia.} other {}}",
+      "keeps": "{limit, select, dynamicCodes {Kode yang sudah ada tetap dialihkan.} landingPages {Halaman yang sudah ada tetap aktif.} formResponses {Halaman tetap aktif. Formulir kembali menerima respons setelah direset.} storage {File yang Anda unggah tetap tersedia.} other {}}",
       "upgradeButton": "Upgrade ke {plan}",
       "includesBonus": "{plan} mencakup {amount} dan undangan menambahkan {bonus, number}.",
       "invite": "Atau <link>undang teman</link>: saat mereka membuat kode dinamis pertamanya, Anda berdua mendapat tambahan {count, number}."
@@ -10000,6 +10090,7 @@
       "greeting": "Halo {name},",
       "ends": "Pratinjau Pro gratis Anda berakhir pada {date}. Tidak ada biaya yang dikenakan.",
       "after": "Semua yang Anda buat tetap berfungsi: kode dinamis Anda tetap mengalihkan dan halaman Anda tetap aktif. Akun Anda kembali ke paket Gratis, sehingga kode baru, halaman, dan hal lainnya kembali dihitung sesuai batas paket Gratis.",
+      "overLimit": "Jika Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis saat masa pratinjau berakhir, hanya sejumlah itu yang tetap dapat diedit dan diukur (yang Anda pilih, atau jika tidak, yang pemindaiannya paling banyak); sisanya tetap dialihkan tetapi dibekukan hingga Anda meningkatkan paket atau memilih kode mana yang dipertahankan.",
       "keep": "Jika Anda ingin tetap memakai Pro, Anda bisa membelinya sebelum atau sesudah pratinjau berakhir.",
       "button": "Lihat harga Pro",
       "reply": "Jika ada kendala, balas email ini. Setiap balasan dibaca oleh seorang manusia.",
@@ -10044,7 +10135,8 @@
       "scanLimitMin": "Batas pemindaian minimal 1",
       "scanLimitMax": "Batas pemindaian terlalu tinggi",
       "planRequired": "Kata sandi, jadwal, batas pemindaian, dan URL cadangan termasuk dalam Pro.",
-      "endBeforeStart": "Tanggal berakhir harus setelah tanggal mulai"
+      "endBeforeStart": "Tanggal berakhir harus setelah tanggal mulai",
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "marketing": {
       "signIn": "Masuk untuk mengelola kode ini.",
@@ -10062,13 +10154,15 @@
         "pixels": "{plan, select, pro {Piksel pelacakan adalah fitur Pro.} business {Piksel pelacakan adalah fitur Business.} other {Piksel pelacakan tidak tersedia di paket Anda.}} Anda tetap dapat menonaktifkan atau menghapus yang sudah diatur.",
         "conversions": "{plan, select, pro {Pelacakan konversi adalah fitur Pro.} business {Pelacakan konversi adalah fitur Business.} other {Pelacakan konversi tidak tersedia di paket Anda.}} Anda tetap dapat menonaktifkan atau menghapus yang sudah diatur.",
         "preciseLocation": "{plan, select, pro {Lokasi pemindaian yang presisi adalah fitur Pro.} business {Lokasi pemindaian yang presisi adalah fitur Business.} other {Lokasi pemindaian yang presisi tidak tersedia di paket Anda.}} Anda tetap dapat menonaktifkan atau menghapus yang sudah diatur."
-      }
+      },
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "landingPages": {
       "signIn": "Masuk untuk mengelola halaman.",
       "failed": "Terjadi kesalahan.",
       "selectAtLeastOne": "Pilih setidaknya satu halaman",
-      "selectUpTo": "Pilih hingga {max, number} halaman sekaligus"
+      "selectUpTo": "Pilih hingga {max, number} halaman sekaligus",
+      "frozen": "Halaman ini tidak dapat dipublikasikan saat ini: satu-satunya kode yang membukanya dibekukan karena melebihi batas paket Gratis, sehingga apa yang dibukanya juga tidak dapat diubah. Halaman tetap seperti terakhir dipublikasikan. Upgrade workspace, atau pertahankan salah satu kode tersebut (Kode → Pilih kode yang dipertahankan), lalu publikasikan lagi."
     },
     "files": {
       "signIn": "Masuk untuk mengelola file.",
@@ -10077,7 +10171,8 @@
     "qrCodes": {
       "signIn": "Masuk untuk mengelola kode QR dinamis.",
       "failed": "Terjadi kesalahan.",
-      "nothingToUpdate": "Tidak ada yang diperbarui"
+      "nothingToUpdate": "Tidak ada yang diperbarui",
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "customDomains": {
       "signIn": "Masuk untuk mengelola domain khusus.",

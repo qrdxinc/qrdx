@@ -647,7 +647,7 @@ describe("email templates", () => {
         limitLabel="Dynamic QR codes"
         noun="dynamic QR codes"
         planName="Free"
-        reason="Free includes 10 active dynamic codes. Archive one or upgrade to Pro for unlimited codes. Existing codes keep working."
+        reason="Free includes 10 active dynamic codes. Archive one or upgrade to Pro for unlimited codes. Existing codes keep redirecting."
         recipientReason="You get this because you're an owner of Acme on QRdx."
         usageUrl={usageUrl}
         value="10 of 10"
@@ -655,7 +655,7 @@ describe("email templates", () => {
       />,
     );
     assert.match(full.text, /Acme has reached a plan limit/i);
-    assert.match(full.text, /Existing codes keep working/);
+    assert.match(full.text, /Existing codes keep redirecting/);
     assert.doesNotMatch(full.text, /Resets/);
   });
 });

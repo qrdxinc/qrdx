@@ -61,6 +61,7 @@ import { ART_MODEL_LABEL } from "./ai/art-models";
 import { BARCODE_FORMATS } from "./barcode/formats";
 import { BRAND_LOGO_COUNT } from "./brand-logos/catalog.generated";
 import { FREE_DYNAMIC_CODES, FREE_HOSTED_PAGES } from "./free-plan-limits";
+import { FREEZE_EFFECTIVE_DATE_LABEL, KEPT_COOLDOWN_DAYS } from "./freeze/rule";
 import {
   INVITE_BONUS_CODES,
   INVITE_MAX_INVITER_CODES,
@@ -185,6 +186,14 @@ export const PRODUCT_FACTS = {
   switcherMoneyBackDays: SWITCHER_MONEY_BACK_DAYS,
   /** The non-profit discount, as copy writes it: "50" (followed by "%"). */
   nonprofitDiscountPercent: NONPROFIT_DISCOUNT_PERCENT,
+  /**
+   * The day from which a workspace that moves to Free over its code limit
+   * keeps only that many codes editable and measured (lib/freeze/rule.ts):
+   * "15 December 2026", for the guarantee, help and legal pages.
+   */
+  freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
+  /** Days a code that left the kept set can't be kept again: "7". */
+  keptCooldownDays: KEPT_COOLDOWN_DAYS,
   // List prices (lib/pricing.ts) with their currency sign, for compare pages,
   // posts and the plans docs: "Pro ({facts.proMonthlyPrice}/mo or
   // {facts.proYearlyPrice}/yr)". The pricing page and checkout read PRICING.

@@ -3,6 +3,7 @@ import "server-only";
 import type { EeFeature } from "@repo/auth/ee-license";
 import { registerPlanLimits } from "@repo/auth/plan-limits";
 import { hasActiveProPreview } from "@repo/auth/pro-preview";
+import { registerWorkspacePlanChangeListener } from "@repo/auth/workspace-plan-change";
 import { eeOnEveryPlan, type FeatureContext } from "@repo/availability";
 import { MAX_FREE_THEMES } from "@repo/config";
 import { database as db, member } from "@repo/database";
@@ -31,9 +32,12 @@ import { getMyActiveSubscription } from "./subscription";
  * verification. A self-hosted server changes PLAN_LIMITS below; without
  * billing (Polar) every account is on Free.
  *
- * Never-Hostage Guarantee: limits only block creating new things. Existing
+ * Never-Hostage Guarantee: limits block creating new things, and existing
  * dynamic codes keep redirecting on every plan, including after a downgrade,
  * a failed payment or a cancellation; scans are unlimited and never paused.
+ * One bound (lib/freeze): a workspace that moves to Free from the effective
+ * date with more active codes than Free includes keeps only that many
+ * editable and measured; the rest redirect but are frozen.
  *
  * Pro preview (lib/pro-preview.ts): someone who never had a subscription
  * can start 14 days of Pro once, without a card. While it runs, getPlan
@@ -484,3 +488,20 @@ export function getPaidPlanForScope(scope: {
 // (packages/auth/plan-limits.ts). Every server that loads this module hands
 // them over; instrumentation.ts and the auth route load it at start-up.
 registerPlanLimits(getPlanLimits);
+
+// A member change can change a workspace's plan with no billing event: the
+// plan is snapshotted before it, and after it a move from paid to Free is
+// stamped and the frozen codes are brought in line (lib/freeze/billing.ts).
+// Imported late, because lib/freeze reads this module.
+registerWorkspacePlanChangeListener({
+  before: async (organizationId) => {
+    const { freezeSnapshotBeforeMemberChange } = await import(
+      "./freeze/billing"
+    );
+    await freezeSnapshotBeforeMemberChange(organizationId);
+  },
+  after: async (organizationId) => {
+    const { applyFreezeAfterMemberChange } = await import("./freeze/billing");
+    await applyFreezeAfterMemberChange(organizationId);
+  },
+});

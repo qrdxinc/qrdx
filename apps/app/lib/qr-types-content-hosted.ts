@@ -72,7 +72,7 @@ const business = PLAN_LIMITS.business;
 const FREE_PLAN = `Yes, with a free QRdx account. The Free plan includes ${free.landingPages} hosted pages, and each uses one of its ${free.dynamicCodes} dynamic codes. Free pages show a small "Made with QRdx" footer; Pro removes it and the page limit.`;
 
 const GUARANTEE =
-  "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.";
+  "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.";
 
 export const HOSTED_QR_TYPES: readonly HostedQrTypeContent[] = [
   {

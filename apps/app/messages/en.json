@@ -214,7 +214,7 @@
     },
     "proPreview": {
       "start": "Try Pro free for {days, number} days",
-      "note": "No card needed, and nothing is charged when it ends. AI art and AI chat stay at Free's allowance.",
+      "note": "No card needed, and nothing is charged when it ends. From {freezeFromDate}, codes over Free's limit when it ends keep redirecting but are frozen until you upgrade or choose which to keep. AI art and AI chat stay at Free's allowance.",
       "started": "Your Pro preview is on until {date}.",
       "errors": {
         "alreadyUsed": "You've already used your Pro preview.",
@@ -552,7 +552,7 @@
         },
         "guarantee": {
           "question": "Will my QR codes stop working if I stop paying?",
-          "answer": "No. Under our Never-Hostage Guarantee every dynamic code keeps redirecting on every plan, including after a downgrade, a failed payment or a cancellation. Scans are unlimited and never paused, and we never show ads or send your scanners to a QRdx page. Plan limits only stop you creating new things. Static codes don't depend on QRdx at all."
+          "answer": "No. Under our Never-Hostage Guarantee every dynamic code keeps redirecting on every plan, including after a downgrade, a failed payment or a cancellation. Scans are unlimited and never paused, and we never show ads or send your scanners to a QRdx page. Plan limits stop you creating new things; from {freezeFromDate}, a workspace that moves to Free with more codes than Free includes keeps that many editable and measured, and the rest keep redirecting but are frozen. Static codes don't depend on QRdx at all."
         },
         "compare": {
           "question": "How does QRdx compare to QR Tiger, QR Code Monkey, or Flowcode?",
@@ -789,8 +789,8 @@
           "body": "We never pause your codes over billing, show ads or interstitials, or send your scanners through a QRdx page."
         },
         "limits": {
-          "title": "Limits only stop new things",
-          "body": "Going over a limit blocks creating more. Existing codes and pages keep working, and you can still change where your codes point."
+          "title": "Limits stop new things",
+          "body": "Going over a limit blocks creating more. Existing codes and pages keep redirecting. From {freezeFromDate}, a workspace that moves to Free with more codes than Free includes keeps that many editable and measured; the rest are frozen until you upgrade or choose which to keep."
         },
         "export": {
           "title": "Export everything",
@@ -809,11 +809,11 @@
       "items": {
         "cancel": {
           "question": "What happens if I cancel?",
-          "answer": "Nothing breaks. Your plan stays active until the end of the period you paid for, then your account moves to Free. Every dynamic code keeps redirecting and every scan is still counted: that's our Never-Hostage Guarantee. On Free you can't create more than the Free limits allow, and analytics show the last {historyYears, plural, one {year} other {# years}}. Older scans are kept, so they come back if you upgrade again."
+          "answer": "Nothing stops redirecting. Your plan stays active until the end of the period you paid for, then your account moves to Free, and every dynamic code keeps redirecting: that's our Never-Hostage Guarantee. On Free you can't create more than the Free limits allow, and analytics show the last {historyYears, plural, one {year} other {# years}}. Older scans are kept, so they come back if you upgrade again. If you have more active codes than Free includes when your plan ends, from {freezeFromDate} only that many stay editable and measured (the ones you choose, else the most scanned); the rest keep redirecting but are frozen until you upgrade, archive down or choose which to keep."
         },
         "refund": {
           "question": "Can I get my money back?",
-          "answer": "Yes. Your first payment for Pro or Business, monthly or yearly, comes with a {days, number}-day money-back guarantee: email support@qrdx.dev from your account's email address within {days, number} days of paying and we refund it in full, no questions asked. It's once per customer. Your codes keep working afterwards on the Free plan."
+          "answer": "Yes. Your first payment for Pro or Business, monthly or yearly, comes with a {days, number}-day money-back guarantee: email support@qrdx.dev from your account's email address within {days, number} days of paying and we refund it in full, no questions asked. It's once per customer. Your codes keep redirecting afterwards on the Free plan, under the same rules as a cancellation."
         },
         "paymentFails": {
           "question": "What happens if a payment fails?",
@@ -1419,7 +1419,7 @@
       "unlimited": "Unlimited",
       "badgeShown": "Shown",
       "badgeRemoved": "Removed",
-      "plansNote": "Each page uses one of the plan's dynamic codes. Limits only stop you from creating new pages. <pricing>See pricing</pricing> or <docs>read the docs</docs>.",
+      "plansNote": "Each page uses one of the plan's dynamic codes. Limits stop you from creating new pages. <pricing>See pricing</pricing> or <docs>read the docs</docs>.",
       "staticLink": "Open the {name} QR code generator"
     }
   },
@@ -1450,7 +1450,7 @@
       "metaDescription": "QR code ideas for {count, number} industries, from restaurants and retail to healthcare and construction: which code type to use, print sizes and CTA copy.",
       "title": "QR codes by industry",
       "intro1": "A restaurant needs a menu it can edit at 6 pm, a construction site needs safety documents behind a weatherproof sign, and a museum needs audio guides in four languages. The right QR code depends on the job, so each guide below covers one industry: what businesses in it link to, which QRdx code type fits, how big to print, and what to write beside the code.",
-      "intro2": "Static codes from the generators are free and need no account. Dynamic codes and hosted pages can be changed after printing and count every scan, and they keep working on every plan.",
+      "intro2": "Static codes from the generators are free and need no account. Dynamic codes and hosted pages can be changed after printing, with scan counts, and they keep redirecting on every plan.",
       "placementsTitle": "Browse by placement",
       "placementsDescription": "Business cards, packaging, billboards, receipts and {count, number} more surfaces, with sizes for each.",
       "generatorsTitle": "Free generators by type",
@@ -1463,7 +1463,7 @@
         "staticQuestion": "Should a business use static or dynamic QR codes?",
         "staticAnswer": "Use static codes for content that never changes, such as a Wi-Fi login, a payment ID or a contact card, because they are free and work without any service in between. Use dynamic codes for anything printed in volume or kept for months, so you can fix a wrong link, change the destination and measure scans.",
         "cancelQuestion": "Do QRdx codes stop working if I cancel?",
-        "cancelAnswer": "No. Static codes never expire. Dynamic codes keep redirecting on every plan, including after a downgrade, a failed payment or a cancellation, with no ads or interstitial pages. Plan limits only stop you creating new codes."
+        "cancelAnswer": "No. Static codes never expire. Dynamic codes keep redirecting on every plan, including after a downgrade, a failed payment or a cancellation, with no ads or interstitial pages. Plan limits stop you creating new codes; from {freezeFromDate}, a workspace that moves to Free with more codes than Free includes keeps that many editable and measured, and the rest keep redirecting but are frozen."
       }
     },
     "placements": {
@@ -1501,7 +1501,7 @@
       "pageGeneratorLink": "See how it works",
       "guidesTitle": "Guides and tools",
       "typesTitle": "Which QR code to use",
-      "typesDescription": "Static codes are free and need no account, but can't be changed after printing. Dynamic codes and hosted pages can be edited at any time, count every scan, and keep working on every plan, even if you cancel.",
+      "typesDescription": "Static codes are free and need no account, but can't be changed after printing. Dynamic codes and hosted pages can be edited, count scans, and keep redirecting on every plan, even if you cancel.",
       "sizingTitle": "How big to print it",
       "sizingCaption": "Minimum printed QR code size by scanning distance",
       "colWhere": "Where people scan",
@@ -2612,7 +2612,7 @@
   },
   "guarantee": {
     "metaTitle": "Never-Hostage Guarantee: Your QR Codes Keep Working",
-    "metaDescription": "QRdx never holds QR codes hostage: dynamic codes keep redirecting after a downgrade, failed payment or cancellation. No pausing, no ads, full export.",
+    "metaDescription": "QRdx never holds QR codes hostage: dynamic codes keep redirecting after a downgrade, failed payment or cancellation. No pausing, no ads, full export, and what changes for codes over a Free limit.",
     "crumb": "Never-Hostage Guarantee",
     "title": "The Never-Hostage Guarantee",
     "intro1": "A printed QR code can't be reprinted when a subscription ends. So on QRdx, the codes you put on packaging, menus and posters keep working whatever happens to your plan.",
@@ -2624,23 +2624,23 @@
     "scenarios": {
       "cancel": {
         "when": "You cancel",
-        "outcome": "Your plan stays active until the end of the period you paid for, then your account moves to Free. Every dynamic code keeps redirecting and every scan is still recorded."
+        "outcome": "Your plan stays active until the end of the period you paid for, then your account moves to Free. Every dynamic code keeps redirecting. If you have more active codes than Free includes for your workspace, it depends on when your paid plan ended. Before {from, date, long}: every code you had then stays editable and measured for good, even after a later paid plan ends; codes made after that date follow the limit. From {from, date, long}: as many of them as Free includes stay editable and measured, the ones you choose or else the most scanned, and the rest are frozen. A frozen code keeps redirecting to where it pointed, but it can't be changed and its scans aren't recorded (you can still pause, resume, archive, export and delete it), until you upgrade, archive down to the limit or choose which codes to keep. A code can be kept once another is dropped, you can drop at most as many codes as Free includes every {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days."
       },
       "failed": {
         "when": "A payment fails",
-        "outcome": "The same as a cancellation once the subscription lapses. Codes are never paused while billing is sorted out."
+        "outcome": "The same as a cancellation once the subscription lapses: paid features stay on for {grace, number} days after the failed payment, then the account is on Free, with the same rule for codes over the Free limit from {from, date, long}. Codes are never paused while billing is sorted out, and a payment that goes through brings everything back."
       },
       "downgrade": {
         "when": "You move to a smaller plan",
-        "outcome": "Existing codes, landing pages{domains, select, yes { and verified custom domains} other {}} keep working. Analytics show the history your new plan includes."
+        "outcome": "Existing codes, landing pages{domains, select, yes { and verified custom domains} other {}} keep working. Analytics show the history your new plan includes. Moving to Free with more active codes than Free includes is the cancellation case above."
       },
       "limit": {
         "when": "You go over a limit",
-        "outcome": "You can't create more until you're back under it. You can still change where existing codes point, archive them and export them."
+        "outcome": "You can't create more until you're back under it. You can archive, export and download codes on every plan. Whether codes over the limit stay editable and measured depends on when your paid plan ended, as in the cancellation case: before {from, date, long}, all the codes you had then do, for good, even after a later paid plan ends (codes made after that date follow the limit); from {from, date, long}, as many of them as Free includes for your workspace do and the rest are frozen until you upgrade, archive down to the limit or choose which codes to keep. A Pro preview that ends counts the same as a paid plan ending. A code can be kept once another is dropped, you can drop at most as many codes as Free includes every {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days."
       },
       "team": {
         "when": "A team owner's plan changes",
-        "outcome": "Team codes keep working and current members stay. The team's limits follow the best plan among its owners."
+        "outcome": "Team codes keep redirecting and current members stay. The team's limits follow the best plan among its owners and billing members; if that plan ends, the same rule for codes over the Free limit applies from {from, date, long}."
       },
       "ended": {
         "when": "A code you scheduled, paused or capped ends",
@@ -2652,10 +2652,10 @@
       }
     },
     "moneyBackTitle": "Money-back guarantee",
-    "moneyBack": "Your first payment for Pro or Business, monthly or yearly, comes with a {days, number}-day money-back guarantee. If the plan isn't right for you, email <mail>{email}</mail> within {days, number} days of paying and we refund it in full, no questions asked. It's once per customer, and your codes keep working on the Free plan afterwards.",
+    "moneyBack": "Your first payment for Pro or Business, monthly or yearly, comes with a {days, number}-day money-back guarantee. If the plan isn't right for you, email <mail>{email}</mail> within {days, number} days of paying and we refund it in full, no questions asked. It's once per customer, and your codes keep redirecting on the Free plan afterwards, under the same rules as a cancellation.",
     "moneyBackLink": "Read the refund policy",
     "exceptionTitle": "The one exception: abuse",
-    "exception": "We disable a code only when it breaks our <terms>terms of service</terms>, for example by pointing to phishing or malware. That's a safety decision made after a report or a review, never a billing one. Anyone can <report>report a code</report>.",
+    "exception": "We disable a code only when it breaks our <terms>terms of service</terms>, for example by pointing to phishing or malware. That's a safety decision made after a report or a review, never a billing one. Creating codes in bulk to get around plan limits is abuse of this guarantee too, and such codes can be frozen or removed. Anyone can <report>report a code</report>.",
     "questions": "Questions about the guarantee? Email <mail>{email}</mail>. Last updated <time>{date, date, long}</time>."
   },
   "enterprise": {
@@ -3509,7 +3509,7 @@
     "freeLink": "Compare every plan",
     "guaranteeEyebrow": "If you stop paying",
     "guaranteeTitle": "Printed codes keep working",
-    "guaranteeBody": "Under the Never-Hostage Guarantee, every dynamic code keeps redirecting on every plan, including after a downgrade, a failed payment or a cancellation. Scans are never paused, and scanners never see an ad or a QRdx sign-up page. Going over a limit only stops you from creating new codes.",
+    "guaranteeBody": "Under the Never-Hostage Guarantee, every dynamic code keeps redirecting on every plan, including after a downgrade, a failed payment or a cancellation. Scans are never paused, and scanners never see an ad or a QRdx sign-up page. Going over a limit stops you from creating new codes; from {freezeFromDate}, a workspace that moves to Free with more codes than Free includes keeps that many editable and measured, and the rest keep redirecting but are frozen.",
     "guaranteeLink": "Read the guarantee",
     "openSourceBody": "The redirect and the analytics are open source, so you can read what happens on each scan or run them on your own server.",
     "openSourceLink": "Open source and self-hosting",
@@ -8302,7 +8302,8 @@
           "copyOpensSamePage": "New short link {link}. It opens the same landing page.",
           "copyScansFromZero": "New short link {link}. Scans start from zero.",
           "movedToTrash": "Moved to trash",
-          "codeRestored": "Code restored"
+          "codeRestored": "Code restored",
+          "frozen": "Frozen: the link, design and settings can't be changed"
         },
         "codeOptions": {
           "on": "(on)",
@@ -8322,7 +8323,11 @@
           "opens": "Opens",
           "editDesignInPlayground": "Edit design in playground",
           "printReadyFile": "Print-ready PDF or EPS",
-          "shortLinkCopied": "Short link copied"
+          "shortLinkCopied": "Short link copied",
+          "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting but can't be changed and its scans aren't recorded. Pausing, resuming, archiving, exporting and downloading still work.",
+          "frozenUpgrade": "Upgrade",
+          "frozenChoose": "Choose which codes to keep",
+          "howItWorks": "How it works"
         },
         "codeQr": {
           "moreFormats": "More",
@@ -8886,7 +8891,15 @@
           "pausedScansGoToThe": "Paused: scans go to the fallback URL or a neutral 'paused' page",
           "turnedOffByQrdxModeration": "Turned off by QRdx moderation. Contact support if this is a mistake.",
           "held": "Safety check",
-          "heldTitle": "Waiting for a safety check before it goes live. Questions: {email}"
+          "heldTitle": "Waiting for a safety check before it goes live. Questions: {email}",
+          "frozen": "Frozen",
+          "frozenTitle": "Frozen over the Free limit: it keeps redirecting, but it can't be changed and its scans aren't recorded until you upgrade or choose which codes to keep",
+          "expired": "Expired",
+          "expiredTitle": "Expired: its end date has passed, so scans go to the fallback URL or a neutral page until you clear the date",
+          "scanLimit": "Scan limit reached",
+          "scanLimitTitle": "Scan limit reached: scans go to the fallback URL or a neutral page until you raise or clear the cap",
+          "notStarted": "Not started yet",
+          "notStartedTitle": "Not started yet: scans see a \"come back later\" page until its start date"
         },
         "tagDialogs": {
           "color": "Color",
@@ -8915,8 +8928,44 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# active dynamic code} other {# active dynamic codes}} · {plan} plan, unlimited codes",
-          "archivedNote": "Archived codes don't count. Existing codes keep working on every plan.",
+          "archivedNote": "Archived codes don't count. Existing codes keep redirecting on every plan.",
           "newCode": "New code"
+        },
+        "frozenNotice": {
+          "title": "{frozen, plural, one {# code is frozen} other {# codes are frozen}}",
+          "body": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured. The rest keep redirecting, but can't be changed and their scans aren't recorded until you upgrade or choose which codes to keep.",
+          "choose": "Choose which codes to keep",
+          "upgrade": "Upgrade",
+          "howItWorks": "How it works",
+          "exempt": "The creation limit counts all {active, number} active codes; only the {counted, number} made since {date} can be frozen, and the {always, number} made before are always kept.",
+          "askUpgrade": "Ask a workspace owner or billing member to upgrade.",
+          "askChoose": "An owner, admin or member of this workspace can choose which codes to keep."
+        },
+        "keep": {
+          "allCodes": "All codes",
+          "title": "Choose which codes to keep",
+          "unlimited": "This workspace's plan has no limit on active codes, so no code is frozen.",
+          "intro": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. Tick the codes to keep; a code can be kept once another is dropped, and the rest keep redirecting but are frozen. <link>How it works</link>",
+          "introReadOnly": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. An owner, admin or member of this workspace can choose which to keep; the rest keep redirecting but are frozen. <link>How it works</link>",
+          "nothingFrozen": "No code is frozen, so there is nothing to choose here. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes with the most scans stay editable and measured and you can choose others here. <link>How it works</link>",
+          "chosenOfLimit": "{chosen, number} of {limit, number} kept",
+          "viewOnly": "You have view-only access, so this can't be changed.",
+          "scans": "{formatted} {count, plural, one {scan} other {scans}}",
+          "frozen": "Frozen",
+          "saved": "Saved.",
+          "saving": "Saving…",
+          "save": "Save",
+          "upgrade": "Upgrade",
+          "pages": "Pages",
+          "pageOf": "Page {page, number} of {pageCount, number} ({total} codes)",
+          "previous": "Previous",
+          "next": "Next",
+          "keepAgainOn": "Can be kept again on {date}",
+          "dropFirst": "Every slot is taken by codes on other pages. Untick a kept code on its page to drop it before keeping another.",
+          "dropsLeft": "You can drop {left, plural, =0 {no more codes} one {# more code} other {# more codes}} from the kept set before {date}.",
+          "exempt": "The creation limit counts all {active, number} active codes ({active, number} of {limit, number}). Only the {counted, number} made since {date} can be frozen and are listed here; the {always, number} made before are always kept.",
+          "howItWorks": "How it works",
+          "dropsAll": "You can drop up to {limit, number} codes from the kept set in the next {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days."
         }
       },
       "files": {
@@ -9201,15 +9250,16 @@
             "yourPlanIsUnchangedTry": "Your plan is unchanged. Try again in a few minutes, or email support@qrdx.dev if it keeps happening.",
             "plannamePlan": "{planName} plan",
             "manageBilling": "Manage billing",
-            "limitsOnlyStopNewThings": "Limits only stop new things. Codes you already have keep working on every plan. <link>Our guarantee</link>",
+            "limitsOnlyStopNewThings": "Codes you already have keep redirecting on every plan. <link>Our guarantee</link>",
             "usage": "Usage",
             "limitsAndBillingForName": "Limits and billing for {name}.",
             "planUsage": "Plan & usage",
             "countedForName": "Counted for {name}.",
+            "exemptCodes": "{always, plural, one {The # code made before {date} is always kept} other {The # codes made before {date} are always kept}}; only the {counted, number} made since can be frozen.",
             "proPreview": {
               "title": "Pro preview",
               "endsOn": "Ends on {date}.",
-              "whenItEnds": "Nothing stops working when it ends: your codes keep redirecting, and new things count against Free's limits again. AI art and AI chat stay at Free's allowance during the preview.",
+              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable and measured and the rest are frozen, as when a paid plan ends. AI art and AI chat stay at Free's allowance during the preview.",
               "buyToKeep": "To keep Pro after that, buy it here."
             }
           }
@@ -10368,7 +10418,7 @@
       "askOwner": "{limit, select, dynamicCodes {Archive one, or ask a workspace owner to upgrade to {plan}.} landingPages {Delete one, or ask a workspace owner to upgrade to {plan}.} storage {Delete files you no longer need, or ask a workspace owner to upgrade to {plan}.} savedThemes {Delete one, or ask a workspace owner to upgrade to {plan}.} other {Ask a workspace owner to upgrade to {plan}.}}",
       "makeRoom": "{limit, select, dynamicCodes {Archive one to make room.} landingPages {Delete one to make room.} storage {Delete files you no longer need to make room.} savedThemes {Delete one to make room.} other {}}",
       "resets": "Resets {date}.",
-      "keeps": "{limit, select, dynamicCodes {Existing codes keep working.} landingPages {Existing pages stay live.} formResponses {Pages stay live. Forms accept responses again after the reset.} storage {Files you've uploaded stay available.} other {}}",
+      "keeps": "{limit, select, dynamicCodes {Existing codes keep redirecting.} landingPages {Existing pages stay live.} formResponses {Pages stay live. Forms accept responses again after the reset.} storage {Files you've uploaded stay available.} other {}}",
       "upgradeButton": "Upgrade to {plan}",
       "includesBonus": "{plan} includes {amount} and invites added {bonus, number}.",
       "invite": "Or <link>invite a friend</link>: when they make their first dynamic code, you both get {count, number} more."
@@ -10445,6 +10495,7 @@
       "greeting": "Hi {name},",
       "ends": "Your free Pro preview ends on {date}. Nothing is charged.",
       "after": "Nothing you made stops working: your dynamic codes keep redirecting and your pages stay live. Your account goes back to Free, so new codes, pages and other things count against Free's limits again.",
+      "overLimit": "If you have more active codes than Free includes when it ends, only that many stay editable and measured (the ones you choose, else the most scanned); the rest keep redirecting but are frozen until you upgrade or choose which codes to keep.",
       "keep": "If you want to keep Pro, you can buy it before or after the preview ends.",
       "button": "See Pro prices",
       "reply": "If something got in the way, reply to this email. A person reads every reply.",
@@ -10489,7 +10540,8 @@
       "scanLimitMin": "The scan limit must be at least 1",
       "scanLimitMax": "The scan limit is too high",
       "planRequired": "Passwords, schedules, scan limits and fallback URLs are part of Pro.",
-      "endBeforeStart": "The end date must be after the start date"
+      "endBeforeStart": "The end date must be after the start date",
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
     },
     "marketing": {
       "signIn": "Sign in to manage this code.",
@@ -10507,13 +10559,15 @@
         "pixels": "{plan, select, pro {Tracking pixels are a Pro feature.} business {Tracking pixels are a Business feature.} other {Tracking pixels aren't on your plan.}} You can still turn off or remove what's already set up.",
         "conversions": "{plan, select, pro {Conversion tracking is a Pro feature.} business {Conversion tracking is a Business feature.} other {Conversion tracking isn't on your plan.}} You can still turn off or remove what's already set up.",
         "preciseLocation": "{plan, select, pro {Precise scan location is a Pro feature.} business {Precise scan location is a Business feature.} other {Precise scan location isn't on your plan.}} You can still turn off or remove what's already set up."
-      }
+      },
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
     },
     "landingPages": {
       "signIn": "Sign in to manage pages.",
       "failed": "Something went wrong.",
       "selectAtLeastOne": "Select at least one page",
-      "selectUpTo": "Select up to {max, number} pages at a time"
+      "selectUpTo": "Select up to {max, number} pages at a time",
+      "frozen": "This page can't be published right now: the only codes that open it are frozen over the Free limit, so what they open can't change either. It stays as last published. Upgrade the workspace, or keep one of those codes (Codes → Choose which codes to keep), then publish again."
     },
     "files": {
       "signIn": "Sign in to manage files.",
@@ -10522,7 +10576,8 @@
     "qrCodes": {
       "signIn": "Sign in to manage dynamic QR codes.",
       "failed": "Something went wrong.",
-      "nothingToUpdate": "Nothing to update"
+      "nothingToUpdate": "Nothing to update",
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
     },
     "customDomains": {
       "signIn": "Sign in to manage custom domains.",

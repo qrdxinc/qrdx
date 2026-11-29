@@ -500,7 +500,7 @@
     "status": "machine"
   },
   "nav.proPreview.note": {
-    "source": "b541917bb822",
+    "source": "9ee375d2ad08",
     "status": "machine"
   },
   "nav.proPreview.started": {
@@ -1444,7 +1444,7 @@
     "status": "machine"
   },
   "home.faq.items.guarantee.answer": {
-    "source": "966efbfe1372",
+    "source": "594f08a87a1c",
     "status": "machine"
   },
   "home.faq.items.compare.question": {
@@ -2136,11 +2136,11 @@
     "status": "machine"
   },
   "pricing.guarantee.promises.limits.title": {
-    "source": "db5c844f03ae",
+    "source": "fa7551f3305c",
     "status": "machine"
   },
   "pricing.guarantee.promises.limits.body": {
-    "source": "500f9d21e414",
+    "source": "34a98ef1f220",
     "status": "machine"
   },
   "pricing.guarantee.promises.export.title": {
@@ -2176,7 +2176,7 @@
     "status": "machine"
   },
   "pricing.faq.items.cancel.answer": {
-    "source": "808cb0425bdb",
+    "source": "90d2894c6ae2",
     "status": "machine"
   },
   "pricing.faq.items.refund.question": {
@@ -2184,7 +2184,7 @@
     "status": "machine"
   },
   "pricing.faq.items.refund.answer": {
-    "source": "17aedeffc3df",
+    "source": "063deff3ba63",
     "status": "machine"
   },
   "pricing.faq.items.paymentFails.question": {
@@ -2471,6 +2471,146 @@
     "source": "5e8fa69db88d",
     "status": "machine"
   },
+  "sections.plans": {
+    "source": "dfe8b2f0de26",
+    "status": "machine"
+  },
+  "sections.guarantee": {
+    "source": "788b8a0ad50a",
+    "status": "machine"
+  },
+  "sections.comparePlans": {
+    "source": "30d9abfd7c7a",
+    "status": "machine"
+  },
+  "sections.faq": {
+    "source": "dbc468a14b60",
+    "status": "machine"
+  },
+  "sections.generator": {
+    "source": "1ade60abe93f",
+    "status": "machine"
+  },
+  "sections.designs": {
+    "source": "b0c70a73470a",
+    "status": "machine"
+  },
+  "sections.howTo": {
+    "source": "ee0ad3b55573",
+    "status": "machine"
+  },
+  "sections.format": {
+    "source": "2f343666aaa8",
+    "status": "machine"
+  },
+  "sections.details": {
+    "source": "45989de49fb7",
+    "status": "machine"
+  },
+  "sections.related": {
+    "source": "45ca56d179d4",
+    "status": "machine"
+  },
+  "sections.moreTools": {
+    "source": "5918cb537c7d",
+    "status": "machine"
+  },
+  "sections.tools": {
+    "source": "ea93d6a262ec",
+    "status": "machine"
+  },
+  "sections.directory": {
+    "source": "c8f84c3c5378",
+    "status": "machine"
+  },
+  "sections.more": {
+    "source": "d47d7cb0e4f8",
+    "status": "machine"
+  },
+  "sections.build": {
+    "source": "bdd254b65baa",
+    "status": "machine"
+  },
+  "sections.about": {
+    "source": "4efca0d10c5f",
+    "status": "machine"
+  },
+  "sections.setup": {
+    "source": "7013af4c42fe",
+    "status": "machine"
+  },
+  "sections.capabilities": {
+    "source": "9460f16ac9b5",
+    "status": "machine"
+  },
+  "sections.generators": {
+    "source": "7df8642ff17a",
+    "status": "machine"
+  },
+  "sections.libraries": {
+    "source": "62ef6fd92ee1",
+    "status": "machine"
+  },
+  "sections.caseStudies": {
+    "source": "6b1df2ba950c",
+    "status": "machine"
+  },
+  "sections.latest": {
+    "source": "8730d3c2022a",
+    "status": "machine"
+  },
+  "sections.ideas": {
+    "source": "1c403a939dd4",
+    "status": "machine"
+  },
+  "sections.types": {
+    "source": "a5fc918683bf",
+    "status": "machine"
+  },
+  "sections.sizing": {
+    "source": "d6f8131140e3",
+    "status": "machine"
+  },
+  "sections.tips": {
+    "source": "3838a4d8cb8c",
+    "status": "machine"
+  },
+  "sections.guides": {
+    "source": "572cd72feb9a",
+    "status": "machine"
+  },
+  "sections.hostedPages": {
+    "source": "7ad82d962d9e",
+    "status": "machine"
+  },
+  "sections.promises": {
+    "source": "15567ee4817f",
+    "status": "machine"
+  },
+  "sections.scenarios": {
+    "source": "72fa5509b2f9",
+    "status": "machine"
+  },
+  "sections.moneyBack": {
+    "source": "ade02c971fe4",
+    "status": "machine"
+  },
+  "sections.exception": {
+    "source": "b4fe3d529dee",
+    "status": "machine"
+  },
+  "sections.howItWorks": {
+    "source": "9c870aa6e5e9",
+    "status": "machine"
+  },
+  "sections.examples": {
+    "source": "e68ee04dff59",
+    "status": "machine"
+  },
+  "sections.tool": {
+    "source": "2e53bdcd0740",
+    "status": "machine"
+  },
   "pageCodes.sampleNote": {
     "source": "8782e3777191",
     "status": "machine"
@@ -2700,7 +2840,7 @@
     "status": "machine"
   },
   "qrGenerator.hosted.plansNote": {
-    "source": "f1f6a23c8ccf",
+    "source": "3d3d96f0c187",
     "status": "machine"
   },
   "qrGenerator.hosted.staticLink": {
@@ -2800,7 +2940,7 @@
     "status": "machine"
   },
   "seoTopics.industries.intro2": {
-    "source": "9a365c8edefa",
+    "source": "3c4a1b3fed97",
     "status": "machine"
   },
   "seoTopics.industries.placementsTitle": {
@@ -2848,7 +2988,7 @@
     "status": "machine"
   },
   "seoTopics.industries.faq.cancelAnswer": {
-    "source": "828a63a879aa",
+    "source": "72cc3e6a05d4",
     "status": "machine"
   },
   "seoTopics.placements.hubName": {
@@ -2972,7 +3112,7 @@
     "status": "machine"
   },
   "seoTopics.topic.typesDescription": {
-    "source": "0a534dc031a1",
+    "source": "c1892f29de3c",
     "status": "machine"
   },
   "seoTopics.topic.sizingTitle": {
@@ -6572,7 +6712,7 @@
     "status": "machine"
   },
   "guarantee.metaDescription": {
-    "source": "e656e5ea7ca7",
+    "source": "39bd20777faa",
     "status": "machine"
   },
   "guarantee.crumb": {
@@ -6612,7 +6752,7 @@
     "status": "machine"
   },
   "guarantee.scenarios.cancel.outcome": {
-    "source": "960360c04b16",
+    "source": "fc194fda5644",
     "status": "machine"
   },
   "guarantee.scenarios.failed.when": {
@@ -6620,7 +6760,7 @@
     "status": "machine"
   },
   "guarantee.scenarios.failed.outcome": {
-    "source": "18ff1bf49652",
+    "source": "23ea050119e6",
     "status": "machine"
   },
   "guarantee.scenarios.downgrade.when": {
@@ -6628,7 +6768,7 @@
     "status": "machine"
   },
   "guarantee.scenarios.downgrade.outcome": {
-    "source": "f3b5c156d953",
+    "source": "b2b3a0bfb43a",
     "status": "machine"
   },
   "guarantee.scenarios.limit.when": {
@@ -6636,7 +6776,7 @@
     "status": "machine"
   },
   "guarantee.scenarios.limit.outcome": {
-    "source": "994473ba33d5",
+    "source": "8cfde0428df9",
     "status": "machine"
   },
   "guarantee.scenarios.team.when": {
@@ -6644,7 +6784,7 @@
     "status": "machine"
   },
   "guarantee.scenarios.team.outcome": {
-    "source": "3e267df73499",
+    "source": "228eb5e617ae",
     "status": "machine"
   },
   "guarantee.scenarios.ended.when": {
@@ -6668,7 +6808,7 @@
     "status": "machine"
   },
   "guarantee.moneyBack": {
-    "source": "88055c875609",
+    "source": "df44d4486868",
     "status": "machine"
   },
   "guarantee.moneyBackLink": {
@@ -6680,7 +6820,7 @@
     "status": "machine"
   },
   "guarantee.exception": {
-    "source": "7e5556544242",
+    "source": "b8e64666d595",
     "status": "machine"
   },
   "guarantee.questions": {
@@ -9040,7 +9180,7 @@
     "status": "machine"
   },
   "dynamicQrCode.guaranteeBody": {
-    "source": "fef058bf9b44",
+    "source": "e561d9658848",
     "status": "machine"
   },
   "dynamicQrCode.guaranteeLink": {
@@ -21259,6 +21399,14 @@
     "source": "594c3a549835",
     "status": "machine"
   },
+  "app.settings.integrations.integrationDetail.connectNotFinished": {
+    "source": "2e14e28d4796",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectNotFinishedHint": {
+    "source": "483db6e90cb3",
+    "status": "machine"
+  },
   "app.settings.integrations.responseSinkPanel.sendFormResponsesToName": {
     "source": "49952870287b",
     "status": "machine"
@@ -24799,6 +24947,10 @@
     "source": "0724e33fc0c8",
     "status": "machine"
   },
+  "app.dashboard.codes.codeActionsMenu.frozen": {
+    "source": "f2b2b8bbc86a",
+    "status": "machine"
+  },
   "app.dashboard.codes.codeOptions.on": {
     "source": "ad6fe5958276",
     "status": "machine"
@@ -24861,6 +25013,22 @@
   },
   "app.dashboard.codes.codeOverview.shortLinkCopied": {
     "source": "6b62bcc79bd7",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.frozenNote": {
+    "source": "2031db70f79a",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.frozenUpgrade": {
+    "source": "7ec0261b8e8a",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.frozenChoose": {
+    "source": "786d2606cb7d",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.howItWorks": {
+    "source": "9c870aa6e5e9",
     "status": "machine"
   },
   "app.dashboard.codes.codeQr.moreFormats": {
@@ -26871,6 +27039,38 @@
     "source": "81a1c2b2e7eb",
     "status": "machine"
   },
+  "app.dashboard.codes.statusBadge.frozen": {
+    "source": "8fdac69c6fe9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.frozenTitle": {
+    "source": "01a1566ce673",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.expired": {
+    "source": "424a2551d356",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.expiredTitle": {
+    "source": "284c6c816448",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.scanLimit": {
+    "source": "ad410ff446b3",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.scanLimitTitle": {
+    "source": "950593b09300",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.notStarted": {
+    "source": "1bd6c3aa4881",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.notStartedTitle": {
+    "source": "fc0acedd516a",
+    "status": "machine"
+  },
   "app.dashboard.codes.tagDialogs.color": {
     "source": "6b73191a0a4b",
     "status": "machine"
@@ -26968,11 +27168,139 @@
     "status": "machine"
   },
   "app.dashboard.codes.usage.archivedNote": {
-    "source": "6e037017fd54",
+    "source": "256d5f5736c9",
     "status": "machine"
   },
   "app.dashboard.codes.usage.newCode": {
     "source": "3edce074d607",
+    "status": "machine"
+  },
+  "app.dashboard.codes.frozenNotice.title": {
+    "source": "0b682ed4fe63",
+    "status": "machine"
+  },
+  "app.dashboard.codes.frozenNotice.body": {
+    "source": "cc195d57c82c",
+    "status": "machine"
+  },
+  "app.dashboard.codes.frozenNotice.choose": {
+    "source": "786d2606cb7d",
+    "status": "machine"
+  },
+  "app.dashboard.codes.frozenNotice.upgrade": {
+    "source": "7ec0261b8e8a",
+    "status": "machine"
+  },
+  "app.dashboard.codes.frozenNotice.howItWorks": {
+    "source": "9c870aa6e5e9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.frozenNotice.exempt": {
+    "source": "edba7420c0bb",
+    "status": "machine"
+  },
+  "app.dashboard.codes.frozenNotice.askUpgrade": {
+    "source": "367621bce527",
+    "status": "machine"
+  },
+  "app.dashboard.codes.frozenNotice.askChoose": {
+    "source": "ae826be8fe33",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.allCodes": {
+    "source": "2e2b6c46649f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.title": {
+    "source": "786d2606cb7d",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.unlimited": {
+    "source": "ad69d04e7afe",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.intro": {
+    "source": "b2fa47e7d169",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.introReadOnly": {
+    "source": "759c3e794db0",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.nothingFrozen": {
+    "source": "9dc1487f0c4d",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.chosenOfLimit": {
+    "source": "59ca061cd136",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.viewOnly": {
+    "source": "38dce32d0d94",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.scans": {
+    "source": "3eab2a9a3ae9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.frozen": {
+    "source": "8fdac69c6fe9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.saved": {
+    "source": "fca046ccd586",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.saving": {
+    "source": "23e39291d613",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.save": {
+    "source": "1509f561f241",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.upgrade": {
+    "source": "7ec0261b8e8a",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.pages": {
+    "source": "9046da16aea9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.pageOf": {
+    "source": "b248588b4a28",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.previous": {
+    "source": "a57b08a480b8",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.next": {
+    "source": "1ff57a29d7c9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.keepAgainOn": {
+    "source": "766dae1d4cbc",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.dropFirst": {
+    "source": "e2e9ed95073c",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.dropsLeft": {
+    "source": "61b42a0703eb",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.exempt": {
+    "source": "a41d40a0427e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.howItWorks": {
+    "source": "9c870aa6e5e9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.keep.dropsAll": {
+    "source": "beb7f71b14f0",
     "status": "machine"
   },
   "app.dashboard.files.page.fileUploadsArentAvailableYet": {
@@ -27892,7 +28220,7 @@
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.limitsOnlyStopNewThings": {
-    "source": "a17f75ff8395",
+    "source": "0f5e85388991",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.usage": {
@@ -27911,6 +28239,10 @@
     "source": "ca3871625706",
     "status": "machine"
   },
+  "app.dashboard.settings.usage.page.exemptCodes": {
+    "source": "67c32290f741",
+    "status": "machine"
+  },
   "app.dashboard.settings.usage.page.proPreview.title": {
     "source": "f9778a19adfe",
     "status": "machine"
@@ -27920,7 +28252,7 @@
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.whenItEnds": {
-    "source": "1d262533c097",
+    "source": "a475af9c12af",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.buyToKeep": {
@@ -30207,6 +30539,10 @@
     "source": "d398cd0a268e",
     "status": "machine"
   },
+  "app.oauth.authorize.oauthSignIn.otherWaysToSignIn": {
+    "source": "0d5d3051fc2d",
+    "status": "machine"
+  },
   "app.oauth.authorize.oauthConsent.thisLinkCantBeUsed": {
     "source": "9941f422dbe5",
     "status": "machine"
@@ -31568,7 +31904,7 @@
     "status": "machine"
   },
   "emails.limitNotice.keeps": {
-    "source": "8f58b8caf034",
+    "source": "b350021a0f0a",
     "status": "machine"
   },
   "emails.limitNotice.upgradeButton": {
@@ -31811,6 +32147,10 @@
     "source": "48f125cb2930",
     "status": "machine"
   },
+  "emails.proPreviewEnding.overLimit": {
+    "source": "94ccbdbafd29",
+    "status": "machine"
+  },
   "emails.proPreviewEnding.keep": {
     "source": "6fb3c68ee32f",
     "status": "machine"
@@ -31959,6 +32299,10 @@
     "source": "b9dce1ea4651",
     "status": "machine"
   },
+  "codeActions.lifecycle.frozen": {
+    "source": "942f97b4b42c",
+    "status": "machine"
+  },
   "codeActions.marketing.signIn": {
     "source": "4b0dd0c20c78",
     "status": "machine"
@@ -32015,6 +32359,10 @@
     "source": "518f17912e69",
     "status": "machine"
   },
+  "codeActions.marketing.frozen": {
+    "source": "942f97b4b42c",
+    "status": "machine"
+  },
   "codeActions.landingPages.signIn": {
     "source": "97d1e1ea3cd5",
     "status": "machine"
@@ -32029,6 +32377,10 @@
   },
   "codeActions.landingPages.selectUpTo": {
     "source": "ced26be12b02",
+    "status": "machine"
+  },
+  "codeActions.landingPages.frozen": {
+    "source": "32252019f380",
     "status": "machine"
   },
   "codeActions.files.signIn": {
@@ -32049,6 +32401,10 @@
   },
   "codeActions.qrCodes.nothingToUpdate": {
     "source": "aeb531150e91",
+    "status": "machine"
+  },
+  "codeActions.qrCodes.frozen": {
+    "source": "942f97b4b42c",
     "status": "machine"
   },
   "codeActions.customDomains.signIn": {

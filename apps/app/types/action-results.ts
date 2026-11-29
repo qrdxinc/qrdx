@@ -13,6 +13,7 @@ export type QrCodeErrorCode =
   | "FORBIDDEN"
   | "LIMIT_REACHED"
   | "PLAN_REQUIRED"
+  | "CODE_FROZEN"
   | "RATE_LIMITED"
   | "DOMAIN_NOT_VERIFIED"
   | "UNSAFE_DESTINATION"

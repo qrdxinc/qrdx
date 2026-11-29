@@ -11333,9 +11333,9 @@
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.question"
   },
-  "1678c79cd195": {
-    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
-    "text": "Il continue de fonctionner. Avec la Garantie Never-Hostage, les codes et les pages que vous avez déjà continuent de fonctionner après un passage à un plan inférieur, un paiement refusé ou une résiliation, et les scans ne sont jamais suspendus. Les limites du plan vous empêchent seulement d'en créer de nouveaux.",
+  "6f42181b7235": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.",
+    "text": "Il continue de fonctionner. Avec la Garantie Never-Hostage, les codes et les pages que vous avez déjà continuent de rediriger après un passage à une offre inférieure, un échec de paiement ou une résiliation, et les scans ne sont jamais suspendus. Les limites du plan vous empêchent d'en créer de nouveaux ; au-delà de la limite du plan Gratuit, au moins autant de codes que ceux inclus dans le plan Gratuit restent modifiables et mesurés.",
     "status": "machine",
     "context": "hostedTypes.pdf.faqs.3.answer"
   },
@@ -19223,9 +19223,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.question"
   },
-  "6e8359c76c31": {
-    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
-    "text": "Ils continuent de fonctionner. Les codes dynamiques QRdx continuent de rediriger après un passage à une formule inférieure ou une résiliation ; vous ne pouvez simplement pas en créer plus que ce que votre formule autorise.",
+  "f321c12bae78": {
+    "source": "They keep redirecting. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you can't create more than your plan allows, and over a Free limit at least as many codes as Free includes stay editable and measured.",
+    "text": "Ils continuent de rediriger. Les codes dynamiques QRdx continuent de rediriger après un passage à une offre inférieure ou une résiliation ; vous ne pouvez pas en créer plus que ce que votre offre autorise, et au-delà de la limite Gratuit, au moins autant de codes que ceux inclus dans l'offre Gratuit restent modifiables et mesurés.",
     "status": "machine",
     "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
@@ -39466,6 +39466,18 @@
     "text": "QRdx n'enregistre ni votre prompt, ni votre image de référence, ni les images générées ; il se contente de comptabiliser vos crédits. Le prompt, l'image du QR code et toute image de référence sont envoyés via Vercel AI Gateway à GPT Image 2 d'OpenAI pour créer l'illustration, puis le résultat revient directement dans votre navigateur : téléchargez donc celles que vous souhaitez conserver.",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "1678c79cd195": {
+    "source": "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep working after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits only stop you from creating new ones.",
+    "text": "Il continue de fonctionner. Avec la Garantie Never-Hostage, les codes et les pages que vous avez déjà continuent de fonctionner après un passage à un plan inférieur, un paiement refusé ou une résiliation, et les scans ne sont jamais suspendus. Les limites du plan vous empêchent seulement d'en créer de nouveaux.",
+    "status": "machine",
+    "context": "hostedTypes.pdf.faqs.3.answer"
+  },
+  "6e8359c76c31": {
+    "source": "They keep working. QRdx dynamic codes keep redirecting after a downgrade or cancellation; you just can't create more than your plan allows.",
+    "text": "Ils continuent de fonctionner. Les codes dynamiques QRdx continuent de rediriger après un passage à une formule inférieure ou une résiliation ; vous ne pouvez simplement pas en créer plus que ce que votre formule autorise.",
+    "status": "machine",
+    "context": "industries.0.professional.items.real-estate.faqs.2.answer"
   },
   "9758cc9e8333": {
     "source": "Social media and music",

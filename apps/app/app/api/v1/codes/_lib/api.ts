@@ -434,6 +434,8 @@ export function serializeCode(code: QrCodeView) {
     organizationId: code.organizationId,
     // Asks scanners for precise location (lib/scan-location; Pro and Business).
     preciseLocation: code.preciseLocation === true,
+    // Frozen over a Free limit (lib/freeze): PATCH answers CODE_FROZEN.
+    frozen: code.frozen === true,
   };
 }
 

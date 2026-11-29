@@ -214,7 +214,7 @@
     },
     "proPreview": {
       "start": "Teste o Pro grátis por {days, number} dias",
-      "note": "Não precisa de cartão e nada é cobrado quando o teste termina. A arte com IA e o chat com IA continuam no limite do plano Grátis.",
+      "note": "Não precisa de cartão e nada é cobrado quando o período termina. A partir de {freezeFromDate}, os códigos acima do limite do plano Grátis quando ele terminar continuam redirecionando, mas ficam congelados até você fazer upgrade ou escolher quais manter. A arte com IA e o chat com IA continuam com a cota do plano Grátis.",
       "started": "Seu teste do Pro está ativo até {date}.",
       "errors": {
         "alreadyUsed": "Você já usou seu teste do Pro.",
@@ -552,7 +552,7 @@
         },
         "guarantee": {
           "question": "Meus QR codes vão parar de funcionar se eu parar de pagar?",
-          "answer": "Não. Pela nossa Garantia Never-Hostage, todo QR code dinâmico continua redirecionando em qualquer plano, inclusive após um downgrade, um pagamento recusado ou um cancelamento. As leituras são ilimitadas e nunca são pausadas, e nunca mostramos anúncios nem enviamos quem lê o código para uma página do QRdx. Os limites do plano só impedem você de criar coisas novas. Os QR codes estáticos não dependem do QRdx."
+          "answer": "Não. Com a nossa Garantia Never-Hostage, todo QR code dinâmico continua redirecionando em qualquer plano, inclusive depois de uma mudança para um plano inferior, de um pagamento que falhou ou de um cancelamento. As leituras são ilimitadas e nunca são pausadas, e nós nunca mostramos anúncios nem enviamos quem lê seus códigos para uma página da QRdx. Os limites do plano só impedem que você crie coisas novas; a partir de {freezeFromDate}, um espaço de trabalho que passa para o plano Grátis com mais códigos do que o Grátis inclui mantém essa quantidade de códigos editáveis e medidos, e o restante continua redirecionando, mas fica congelado. QR codes estáticos não dependem da QRdx de forma alguma."
         },
         "compare": {
           "question": "Como o QRdx se compara ao QR Tiger, QR Code Monkey ou Flowcode?",
@@ -789,8 +789,8 @@
           "body": "Nunca pausamos seus códigos por causa de cobrança, nem exibimos anúncios ou páginas intermediárias, nem enviamos quem faz a leitura por uma página do QRdx."
         },
         "limits": {
-          "title": "Limites só impedem coisas novas",
-          "body": "Passar de um limite bloqueia a criação de novos itens. Os códigos e páginas existentes continuam funcionando, e você ainda pode mudar para onde seus códigos apontam."
+          "title": "Limites impedem só novas criações",
+          "body": "Ao passar de um limite, você não consegue criar mais itens. Os códigos e as páginas existentes continuam redirecionando. A partir de {freezeFromDate}, um workspace que passar para o plano Grátis com mais códigos do que o Grátis inclui mantém essa quantidade editável e medida; o restante fica congelado até você fazer upgrade ou escolher quais manter."
         },
         "export": {
           "title": "Exporte tudo",
@@ -809,11 +809,11 @@
       "items": {
         "cancel": {
           "question": "O que acontece se eu cancelar?",
-          "answer": "Nada quebra. Seu plano continua ativo até o fim do período que você pagou e, depois, sua conta passa para o Grátis. Todo QR code dinâmico continua redirecionando e toda leitura continua sendo contada: essa é a nossa Garantia Never-Hostage. No Grátis, você não pode criar além do que os limites do plano Grátis permitem, e as análises mostram {historyYears, plural, one {o último ano} other {os últimos # anos}}. As leituras mais antigas são mantidas, então elas voltam se você fizer upgrade de novo."
+          "answer": "Nada deixa de redirecionar. Seu plano continua ativo até o fim do período que você pagou, depois sua conta passa para o plano Grátis e todo QR code dinâmico continua redirecionando: essa é a nossa Garantia Never-Hostage. No Grátis, você não pode criar mais do que os limites do plano permitem, e as análises mostram {historyYears, plural, one {o último ano} other {os últimos # anos}}. As leituras mais antigas ficam guardadas e voltam se você fizer upgrade de novo. Se você tiver mais códigos ativos do que o Grátis inclui quando seu plano terminar, a partir de {freezeFromDate} só essa quantidade continua editável e medida (os que você escolher ou, se não escolher, os mais lidos); os demais continuam redirecionando, mas ficam congelados até você fazer upgrade, arquivar códigos ou escolher quais manter."
         },
         "refund": {
           "question": "Posso pedir meu dinheiro de volta?",
-          "answer": "Sim. Seu primeiro pagamento do Pro ou do Business, mensal ou anual, vem com garantia de reembolso de {days, number} dias: envie um e-mail para support@qrdx.dev usando o e-mail da sua conta em até {days, number} dias após pagar e devolvemos o valor total, sem perguntas. Vale uma vez por cliente. Depois disso, seus códigos continuam funcionando no plano Grátis."
+          "answer": "Sim. O seu primeiro pagamento do Pro ou do Business, mensal ou anual, tem garantia de reembolso de {days, number} dias: envie um e-mail para support@qrdx.dev, usando o e-mail da sua conta, em até {days, number} dias após o pagamento e devolvemos o valor total, sem perguntas. Vale uma vez por cliente. Depois disso, seus códigos continuam redirecionando no plano Grátis, com as mesmas regras de um cancelamento."
         },
         "paymentFails": {
           "question": "O que acontece se um pagamento falhar?",
@@ -917,6 +917,43 @@
     "newTag": "Novo",
     "nameIsNew": "{name}, novo"
   },
+  "sections": {
+    "plans": "Planos",
+    "guarantee": "Garantia",
+    "comparePlans": "Compare planos",
+    "faq": "FAQ",
+    "generator": "Gerador",
+    "designs": "Designs",
+    "howTo": "Como fazer",
+    "format": "Formato",
+    "details": "Detalhes",
+    "related": "Relacionados",
+    "moreTools": "Mais ferramentas",
+    "tools": "Ferramentas",
+    "directory": "Diretório",
+    "more": "Mais",
+    "build": "Criar",
+    "about": "Sobre",
+    "setup": "Configuração",
+    "capabilities": "Recursos",
+    "generators": "Geradores",
+    "libraries": "Bibliotecas",
+    "caseStudies": "Casos de uso",
+    "latest": "Novidades",
+    "ideas": "Ideias",
+    "types": "Tipos",
+    "sizing": "Tamanho",
+    "tips": "Dicas",
+    "guides": "Guias",
+    "hostedPages": "Páginas hospedadas",
+    "promises": "Promessas",
+    "scenarios": "Cenários",
+    "moneyBack": "Reembolso",
+    "exception": "Exceção",
+    "howItWorks": "Como funciona",
+    "examples": "Exemplos",
+    "tool": "Ferramenta"
+  },
   "pageCodes": {
     "sampleNote": "Exemplos nos temas integrados. Todos têm leitura funcional, e nenhum leva a uma conta real.",
     "startNote": "Escolha um para começar a partir dele no Playground.",
@@ -982,7 +1019,7 @@
       "unlimited": "Ilimitado",
       "badgeShown": "Exibido",
       "badgeRemoved": "Removido",
-      "plansNote": "Cada página usa um dos QR codes dinâmicos do plano. Os limites só impedem que você crie novas páginas. <pricing>Veja os preços</pricing> ou <docs>leia a documentação</docs>.",
+      "plansNote": "Cada página usa um dos QR codes dinâmicos do plano. Os limites impedem que você crie novas páginas. <pricing>Veja os preços</pricing> ou <docs>leia a documentação</docs>.",
       "staticLink": "Abrir o gerador de QR code de {name}"
     }
   },
@@ -1013,7 +1050,7 @@
       "metaDescription": "Ideias de QR code para {count, number} setores, de restaurantes e varejo a saúde e construção: qual tipo de código usar, tamanhos de impressão e textos de CTA.",
       "title": "QR codes por setor",
       "intro1": "Um restaurante precisa de um cardápio que possa ser editado às 6 da tarde, uma obra precisa de documentos de segurança atrás de uma placa resistente ao tempo, e um museu precisa de audioguias em quatro idiomas. O QR code certo depende da tarefa, então cada guia abaixo trata de um setor: para onde as empresas dele costumam direcionar, qual tipo de código do QRdx combina, qual tamanho usar na impressão e o que escrever ao lado do código.",
-      "intro2": "Os códigos estáticos dos geradores são grátis e não exigem conta. Os códigos dinâmicos e as páginas hospedadas podem ser alterados depois de impressos e contam cada leitura, e continuam funcionando em todos os planos.",
+      "intro2": "Os códigos estáticos dos geradores são grátis e não exigem conta. Os QR codes dinâmicos e as páginas hospedadas podem ser alterados depois de impressos, com contagem de leituras, e continuam redirecionando em todos os planos.",
       "placementsTitle": "Explore por posicionamento",
       "placementsDescription": "Cartões de visita, embalagens, outdoors, recibos e mais {count, number} superfícies, com tamanhos para cada uma.",
       "generatorsTitle": "Geradores grátis por tipo",
@@ -1026,7 +1063,7 @@
         "staticQuestion": "Uma empresa deve usar QR codes estáticos ou dinâmicos?",
         "staticAnswer": "Use QR codes estáticos para conteúdo que nunca muda, como o login de um Wi-Fi, um ID de pagamento ou um cartão de contato, porque são grátis e funcionam sem nenhum serviço no meio. Use QR codes dinâmicos para tudo o que é impresso em volume ou fica meses em uso, assim você pode corrigir um link errado, trocar o destino e medir as leituras.",
         "cancelQuestion": "Os códigos do QRdx param de funcionar se eu cancelar?",
-        "cancelAnswer": "Não. Os QR codes estáticos nunca expiram. Os QR codes dinâmicos continuam redirecionando em todos os planos, inclusive após um downgrade, um pagamento que falhou ou um cancelamento, sem anúncios nem páginas intermediárias. Os limites do plano só impedem que você crie novos códigos."
+        "cancelAnswer": "Não. Os QR codes estáticos nunca expiram. Os QR codes dinâmicos continuam redirecionando em todos os planos, inclusive após um downgrade, um pagamento recusado ou um cancelamento, sem anúncios nem páginas intermediárias. Os limites do plano impedem a criação de novos códigos; a partir de {freezeFromDate}, um workspace que passar para o plano Grátis com mais códigos do que ele inclui mantém essa quantidade editável e medida, e os demais continuam redirecionando, mas ficam congelados."
       }
     },
     "placements": {
@@ -1064,7 +1101,7 @@
       "pageGeneratorLink": "Veja como funciona",
       "guidesTitle": "Guias e ferramentas",
       "typesTitle": "Qual QR code usar",
-      "typesDescription": "Códigos estáticos são grátis e não exigem conta, mas não podem ser alterados depois de impressos. Códigos dinâmicos e páginas hospedadas podem ser editados a qualquer momento, contam cada leitura e continuam funcionando em todos os planos, mesmo que você cancele.",
+      "typesDescription": "Os QR codes estáticos são grátis e não exigem conta, mas não podem ser alterados depois de impressos. Os QR codes dinâmicos e as páginas hospedadas podem ser editados, contam leituras e continuam redirecionando em todos os planos, mesmo que você cancele.",
       "sizingTitle": "Qual tamanho imprimir",
       "sizingCaption": "Tamanho mínimo de impressão do QR code por distância de leitura",
       "colWhere": "Onde as pessoas leem",
@@ -2175,7 +2212,7 @@
   },
   "guarantee": {
     "metaTitle": "Garantia Never-Hostage: seus QR codes continuam funcionando",
-    "metaDescription": "A QRdx nunca mantém QR codes como reféns: os códigos dinâmicos continuam redirecionando após um downgrade, falha de pagamento ou cancelamento. Sem pausas, sem anúncios, com exportação completa.",
+    "metaDescription": "A QRdx nunca mantém QR codes reféns: os códigos dinâmicos continuam redirecionando após um downgrade, um pagamento que falhou ou um cancelamento. Sem pausa, sem anúncios, com exportação completa, e o que muda para os códigos acima do limite do plano Grátis.",
     "crumb": "Garantia Never-Hostage",
     "title": "A Garantia Never-Hostage",
     "intro1": "Um QR code impresso não pode ser reimpresso quando uma assinatura termina. Por isso, na QRdx, os códigos que você coloca em embalagens, cardápios e cartazes continuam funcionando, aconteça o que acontecer com o seu plano.",
@@ -2187,23 +2224,23 @@
     "scenarios": {
       "cancel": {
         "when": "Você cancela",
-        "outcome": "Seu plano continua ativo até o fim do período que você pagou, e depois sua conta passa para o Grátis. Todo QR code dinâmico continua redirecionando e toda leitura continua sendo registrada."
+        "outcome": "Seu plano continua ativo até o fim do período que você pagou, e depois sua conta passa para o plano Grátis. Todos os QR codes dinâmicos continuam redirecionando. Se você tem mais códigos ativos do que o plano Grátis inclui para o seu workspace, o que acontece depende de quando seu plano pago terminou. Antes de {from, date, long}: todos os códigos que você tinha na época continuam editáveis e com medição para sempre, mesmo depois que um plano pago posterior terminar; os códigos criados depois dessa data seguem o limite. A partir de {from, date, long}: tantos deles quanto o plano Grátis inclui continuam editáveis e com medição, os que você escolher ou, se não escolher, os mais lidos, e os demais ficam congelados. Um código congelado continua redirecionando para o destino original, mas não pode ser alterado e suas leituras não são registradas (você ainda pode pausar, retomar, arquivar, exportar e excluir), até você fazer upgrade, arquivar até chegar ao limite ou escolher quais códigos manter. Um código só pode ser mantido depois que outro for descartado, você pode descartar no máximo tantos códigos quanto o plano Grátis inclui a cada {cooldown, number} dias, e um código descartado não pode ser mantido de novo por {cooldown, number} dias."
       },
       "failed": {
         "when": "Um pagamento falha",
-        "outcome": "O mesmo que um cancelamento, assim que a assinatura vence. Os códigos nunca são pausados enquanto a cobrança é resolvida."
+        "outcome": "O mesmo que no cancelamento, assim que a assinatura vence: os recursos pagos continuam ativos por {grace, number} dias após o pagamento que falhou, e depois a conta passa para o plano Grátis, com a mesma regra para códigos acima do limite do plano Grátis a partir de {from, date, long}. Os códigos nunca são pausados enquanto a cobrança é resolvida, e um pagamento que for aprovado traz tudo de volta."
       },
       "downgrade": {
         "when": "Você muda para um plano menor",
-        "outcome": "Os códigos existentes, as páginas de destino{domains, select, yes { e os domínios personalizados verificados} other {}} continuam funcionando. As análises mostram o histórico incluído no seu novo plano."
+        "outcome": "Os códigos existentes, as páginas de destino{domains, select, yes { e os domínios personalizados verificados} other {}} continuam funcionando. As análises mostram o histórico que o seu novo plano inclui. Mudar para o plano Grátis com mais códigos ativos do que ele inclui é o caso do cancelamento descrito acima."
       },
       "limit": {
         "when": "Você passa de um limite",
-        "outcome": "Você não pode criar mais códigos até voltar para dentro do limite. Mas ainda pode mudar o destino dos códigos existentes, arquivá-los e exportá-los."
+        "outcome": "Você não pode criar mais códigos até voltar a ficar abaixo do limite. Você pode arquivar, exportar e baixar códigos em qualquer plano. Se os códigos acima do limite continuam editáveis e com medição depende de quando seu plano pago terminou, como no caso do cancelamento: antes de {from, date, long}, todos os códigos que você tinha na época continuam, para sempre, mesmo depois que um plano pago posterior terminar (os códigos criados depois dessa data seguem o limite); a partir de {from, date, long}, tantos deles quanto o plano Grátis inclui para o seu workspace continuam, e os demais ficam congelados até você fazer upgrade, arquivar até chegar ao limite ou escolher quais códigos manter. Um período de teste do Pro que termina conta do mesmo jeito que o fim de um plano pago. Um código só pode ser mantido depois que outro for descartado, você pode descartar no máximo tantos códigos quanto o plano Grátis inclui a cada {cooldown, number} dias, e um código descartado não pode ser mantido de novo por {cooldown, number} dias."
       },
       "team": {
         "when": "O plano do dono de uma equipe muda",
-        "outcome": "Os códigos da equipe continuam funcionando e os membros atuais permanecem. Os limites da equipe seguem o melhor plano entre os donos."
+        "outcome": "Os códigos da equipe continuam redirecionando e os membros atuais permanecem. Os limites da equipe seguem o melhor plano entre seus proprietários e membros de cobrança; se esse plano terminar, a mesma regra para códigos acima do limite do plano Grátis vale a partir de {from, date, long}."
       },
       "ended": {
         "when": "Um código que você agendou, pausou ou limitou chega ao fim",
@@ -2215,10 +2252,10 @@
       }
     },
     "moneyBackTitle": "Garantia de reembolso",
-    "moneyBack": "O primeiro pagamento do plano Pro ou Business, mensal ou anual, tem garantia de reembolso de {days, number} dias. Se o plano não for o ideal para você, envie um e-mail para <mail>{email}</mail> até {days, number} dias após o pagamento e devolvemos o valor integral, sem perguntas. A garantia vale uma vez por cliente, e depois disso seus códigos continuam funcionando no plano Grátis.",
+    "moneyBack": "O seu primeiro pagamento do Pro ou do Business, mensal ou anual, tem garantia de reembolso de {days, number} dias. Se o plano não for o ideal para você, envie um e-mail para <mail>{email}</mail> em até {days, number} dias após o pagamento e devolvemos o valor integral, sem perguntas. Vale uma vez por cliente, e depois disso seus códigos continuam redirecionando no plano Grátis, com as mesmas regras de um cancelamento.",
     "moneyBackLink": "Leia a política de reembolso",
     "exceptionTitle": "A única exceção: abuso",
-    "exception": "Só desativamos um código quando ele viola nossos <terms>termos de serviço</terms>, por exemplo ao apontar para phishing ou malware. É uma decisão de segurança, tomada após uma denúncia ou uma análise, nunca por motivo de cobrança. Qualquer pessoa pode <report>denunciar um código</report>.",
+    "exception": "Só desativamos um código quando ele viola nossos <terms>termos de serviço</terms>, por exemplo ao apontar para phishing ou malware. É uma decisão de segurança tomada após uma denúncia ou uma análise, nunca uma decisão de cobrança. Criar códigos em massa para driblar os limites dos planos também é abuso desta garantia, e esses códigos podem ser congelados ou removidos. Qualquer pessoa pode <report>denunciar um código</report>.",
     "questions": "Dúvidas sobre a garantia? Escreva para <mail>{email}</mail>. Última atualização em <time>{date, date, long}</time>."
   },
   "enterprise": {
@@ -3072,7 +3109,7 @@
     "freeLink": "Compare todos os planos",
     "guaranteeEyebrow": "Se você parar de pagar",
     "guaranteeTitle": "Códigos impressos continuam funcionando",
-    "guaranteeBody": "Com a Garantia Never-Hostage, todo QR code dinâmico continua redirecionando em qualquer plano, inclusive depois de um downgrade, de um pagamento que falhou ou de um cancelamento. As leituras nunca são pausadas, e quem lê o código nunca vê um anúncio nem uma página de cadastro do QRdx. Ultrapassar um limite só impede você de criar novos códigos.",
+    "guaranteeBody": "Com a Garantia Never-Hostage, todo QR code dinâmico continua redirecionando em qualquer plano, inclusive após uma mudança para um plano inferior, um pagamento que falhou ou um cancelamento. As leituras nunca são pausadas, e quem lê o código nunca vê um anúncio nem uma página de cadastro do QRdx. Passar de um limite impede a criação de novos códigos; a partir de {freezeFromDate}, um espaço de trabalho que muda para o plano Grátis com mais códigos do que ele inclui mantém essa quantidade de códigos editáveis e medidos, e os demais continuam redirecionando, mas ficam congelados.",
     "guaranteeLink": "Leia a garantia",
     "openSourceBody": "O redirecionamento e as análises são open source, então você pode ler o que acontece em cada leitura ou rodar tudo no seu próprio servidor.",
     "openSourceLink": "Open source e self-hosting",
@@ -6849,7 +6886,9 @@
           "failedToConnectIntegration": "Falha ao conectar a integração",
           "nameDisconnectedAndQrdxsAccess": "{name} desconectado e acesso do QRdx revogado",
           "nameDisconnected": "{name} desconectado",
-          "failedToDisconnectIntegration": "Falha ao desconectar a integração"
+          "failedToDisconnectIntegration": "Falha ao desconectar a integração",
+          "connectNotFinished": "A conexão com {name} não foi concluída",
+          "connectNotFinishedHint": "Se a página própria de {name} apareceu depois do login, tente de novo aqui. Nesse ponto você já está conectado em {name}, então deve ir direto para o pedido de acesso."
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Enviar respostas de formulários para {name}",
@@ -7858,7 +7897,8 @@
           "copyOpensSamePage": "Novo link curto {link}. Ele abre a mesma página de destino.",
           "copyScansFromZero": "Novo link curto {link}. As leituras começam do zero.",
           "movedToTrash": "Movido para a lixeira",
-          "codeRestored": "Código restaurado"
+          "codeRestored": "Código restaurado",
+          "frozen": "Congelado: o link, o design e as configurações não podem ser alterados"
         },
         "codeOptions": {
           "on": "(ativado)",
@@ -7878,7 +7918,11 @@
           "opens": "Abre",
           "editDesignInPlayground": "Editar design no Playground",
           "printReadyFile": "PDF ou EPS pronto para impressão",
-          "shortLinkCopied": "Link curto copiado"
+          "shortLinkCopied": "Link curto copiado",
+          "frozenNote": "Congelado: este workspace está no plano Grátis com mais códigos ativos do que o Grátis inclui, então este código continua redirecionando, mas não pode ser alterado e as leituras dele não são registradas. Pausar, retomar, arquivar, exportar e baixar continuam funcionando.",
+          "frozenUpgrade": "Upgrade",
+          "frozenChoose": "Escolher quais códigos manter",
+          "howItWorks": "Como funciona"
         },
         "codeQr": {
           "moreFormats": "Mais",
@@ -8442,7 +8486,15 @@
           "pausedScansGoToThe": "Pausado: as leituras vão para a URL alternativa ou para uma página neutra de “pausado”",
           "turnedOffByQrdxModeration": "Desativado pela moderação do QRdx. Fale com o suporte se for um engano.",
           "held": "Verificação",
-          "heldTitle": "Aguardando verificação de segurança antes de entrar no ar. Dúvidas: {email}"
+          "heldTitle": "Aguardando verificação de segurança antes de entrar no ar. Dúvidas: {email}",
+          "frozen": "Congelado",
+          "frozenTitle": "Congelado por exceder o limite do Grátis: continua redirecionando, mas não pode ser alterado e as leituras dele não são registradas até você fazer upgrade ou escolher quais códigos manter",
+          "expired": "Expirado",
+          "expiredTitle": "Expirado: a data final já passou, então as leituras vão para a URL alternativa ou para uma página neutra até você limpar a data",
+          "scanLimit": "Limite de leituras atingido",
+          "scanLimitTitle": "Limite de leituras atingido: as leituras vão para a URL alternativa ou para uma página neutra até você aumentar ou remover o limite",
+          "notStarted": "Ainda não começou",
+          "notStartedTitle": "Ainda não começou: quem lê vê uma página “volte mais tarde” até a data de início"
         },
         "tagDialogs": {
           "color": "Cor",
@@ -8471,8 +8523,44 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# QR code dinâmico ativo} other {# QR codes dinâmicos ativos}} · plano {plan}, códigos ilimitados",
-          "archivedNote": "Códigos arquivados não contam. Os códigos existentes continuam funcionando em todos os planos.",
+          "archivedNote": "Códigos arquivados não contam. Os códigos existentes continuam redirecionando em todos os planos.",
           "newCode": "Novo código"
+        },
+        "frozenNotice": {
+          "title": "{frozen, plural, one {# código congelado} other {# códigos congelados}}",
+          "body": "No plano Grátis, este workspace mantém {limit, plural, one {# QR code dinâmico ativo editável e medido} other {# QR codes dinâmicos ativos editáveis e medidos}}. Os demais continuam redirecionando, mas não podem ser alterados e as leituras deles não são registradas até você fazer upgrade ou escolher quais códigos manter.",
+          "choose": "Escolher quais códigos manter",
+          "upgrade": "Upgrade",
+          "howItWorks": "Como funciona",
+          "exempt": "O limite de criação conta todos os {active, number} códigos ativos; só os {counted, number} criados desde {date} podem ser congelados, e os {always, number} criados antes são sempre mantidos.",
+          "askUpgrade": "Peça a um proprietário do workspace ou a um membro de cobrança que faça o upgrade.",
+          "askChoose": "Um proprietário, administrador ou membro deste workspace pode escolher quais códigos manter."
+        },
+        "keep": {
+          "allCodes": "Todos",
+          "title": "Escolher quais códigos manter",
+          "unlimited": "O plano deste workspace não tem limite de códigos ativos, então nenhum código é congelado.",
+          "intro": "No plano Grátis, este workspace mantém {limit, plural, one {# QR code dinâmico ativo editável e medido} other {# QR codes dinâmicos ativos editáveis e medidos}}, e {counted, number} contam para esse limite. Marque os códigos que quer manter; um código só pode ser mantido depois que outro for descartado, e os demais continuam redirecionando, mas ficam congelados. <link>Como funciona</link>",
+          "introReadOnly": "No plano Grátis, este workspace mantém {limit, plural, one {# QR code dinâmico ativo editável e medido} other {# QR codes dinâmicos ativos editáveis e medidos}}, e {counted, number} contam para esse limite. Um proprietário, administrador ou membro deste workspace pode escolher quais manter; os demais continuam redirecionando, mas ficam congelados. <link>Como funciona</link>",
+          "nothingFrozen": "Nenhum código está congelado, então não há nada para escolher aqui. Se este workspace algum dia tiver mais códigos ativos do que pode manter no Grátis ({limit, number}), os códigos com mais leituras continuam editáveis e medidos e você pode escolher outros aqui. <link>Como funciona</link>",
+          "chosenOfLimit": "{chosen, number} de {limit, number} mantidos",
+          "viewOnly": "Você tem acesso somente para visualização, então isso não pode ser alterado.",
+          "scans": "{formatted} {count, plural, one {leitura} other {leituras}}",
+          "frozen": "Congelado",
+          "saved": "Salvo.",
+          "saving": "Salvando…",
+          "save": "Salvar",
+          "upgrade": "Fazer upgrade",
+          "pages": "Páginas",
+          "pageOf": "Página {page, number} de {pageCount, number} ({total} codes)",
+          "previous": "Anterior",
+          "next": "Próxima",
+          "keepAgainOn": "Pode ser mantido de novo em {date}",
+          "dropFirst": "Todas as vagas estão ocupadas por codes de outras páginas. Desmarque um code mantido na página dele para liberá-lo antes de manter outro.",
+          "dropsLeft": "Você pode remover {left, plural, =0 {nenhum code a mais} one {# code a mais} other {# codes a mais}} do conjunto mantido antes de {date}.",
+          "exempt": "O limite de criação conta todos os {active, number} codes ativos ({active, number} de {limit, number}). Só os {counted, number} criados desde {date} podem ser congelados e aparecem aqui; os {always, number} criados antes são sempre mantidos.",
+          "howItWorks": "Como funciona",
+          "dropsAll": "Você pode remover até {limit, number} codes do conjunto mantido nos próximos {cooldown, number} dias, e um code removido não pode ser mantido de novo por {cooldown, number} dias."
         }
       },
       "files": {
@@ -8757,15 +8845,16 @@
             "yourPlanIsUnchangedTry": "Seu plano continua o mesmo. Tente de novo em alguns minutos ou envie um e-mail para support@qrdx.dev se o problema continuar.",
             "plannamePlan": "Plano {planName}",
             "manageBilling": "Gerenciar cobrança",
-            "limitsOnlyStopNewThings": "Os limites só impedem coisas novas. Os códigos que você já tem continuam funcionando em todos os planos. <link>Nossa garantia</link>",
+            "limitsOnlyStopNewThings": "Os codes que você já tem continuam redirecionando em todos os planos. <link>Nossa garantia</link>",
             "usage": "Uso",
             "limitsAndBillingForName": "Limites e cobrança de {name}.",
             "planUsage": "Plano e uso",
             "countedForName": "Contabilizado para {name}.",
+            "exemptCodes": "{always, plural, one {O # code criado antes de {date} é sempre mantido} other {Os # codes criados antes de {date} são sempre mantidos}}; só os {counted, number} criados desde então podem ser congelados.",
             "proPreview": {
               "title": "Prévia do Pro",
               "endsOn": "Termina em {date}.",
-              "whenItEnds": "Nada deixa de funcionar quando ela termina: seus códigos continuam redirecionando, e as novas criações voltam a contar nos limites do plano Grátis. Durante a prévia, a arte com IA e o chat com IA continuam na cota do plano Grátis.",
+              "whenItEnds": "Quando acabar, seus codes continuam redirecionando e as novidades voltam a contar nos limites do plano Grátis. A partir de {freezeFromDate}, se você tiver mais codes ativos do que o plano Grátis inclui quando o período acabar, só essa quantidade continua editável e medida, e o resto fica congelado, como quando um plano pago termina. A arte com IA e o chat com IA ficam no limite do plano Grátis durante a prévia.",
               "buyToKeep": "Para continuar com o Pro depois disso, compre aqui."
             }
           }
@@ -9478,7 +9567,8 @@
           "continueWithGoogle": "Continuar com Google",
           "continueWithGithub": "Continuar com GitHub",
           "youllReviewThesePermissionsBefore": "Você vai revisar estas permissões antes de qualquer compartilhamento.",
-          "continueToSignIn": "Continuar para o login"
+          "continueToSignIn": "Continuar para o login",
+          "otherWaysToSignIn": "Outras formas de entrar"
         },
         "oauthConsent": {
           "thisLinkCantBeUsed": "Não é possível usar este link",
@@ -9923,7 +10013,7 @@
       "askOwner": "{limit, select, dynamicCodes {Arquive um ou peça a um proprietário do workspace para fazer upgrade para o plano {plan}.} landingPages {Exclua uma ou peça a um proprietário do workspace para fazer upgrade para o plano {plan}.} storage {Exclua os arquivos de que você não precisa mais ou peça a um proprietário do workspace para fazer upgrade para o plano {plan}.} savedThemes {Exclua um ou peça a um proprietário do workspace para fazer upgrade para o plano {plan}.} other {Peça a um proprietário do workspace para fazer upgrade para o plano {plan}.}}",
       "makeRoom": "{limit, select, dynamicCodes {Arquive um para liberar espaço.} landingPages {Exclua uma para liberar espaço.} storage {Exclua os arquivos de que você não precisa mais para liberar espaço.} savedThemes {Exclua um para liberar espaço.} other {}}",
       "resets": "Reinicia em {date}.",
-      "keeps": "{limit, select, dynamicCodes {Os QR codes existentes continuam funcionando.} landingPages {As páginas existentes continuam no ar.} formResponses {As páginas continuam no ar. Os formulários voltam a aceitar respostas após o reinício.} storage {Os arquivos que você enviou continuam disponíveis.} other {}}",
+      "keeps": "{limit, select, dynamicCodes {Os códigos existentes continuam redirecionando.} landingPages {As páginas existentes continuam no ar.} formResponses {As páginas continuam no ar. Os formulários voltam a aceitar respostas depois da redefinição.} storage {Os arquivos que você enviou continuam disponíveis.} other {}}",
       "upgradeButton": "Fazer upgrade para {plan}",
       "includesBonus": "{plan} inclui {amount} e os convites adicionaram {bonus, number}.",
       "invite": "Ou <link>convide um amigo</link>: quando ele criar o primeiro QR code dinâmico, vocês dois ganham mais {count, number}."
@@ -10000,6 +10090,7 @@
       "greeting": "Oi, {name},",
       "ends": "Seu período de teste grátis do Pro termina em {date}. Nada será cobrado.",
       "after": "Nada do que você criou deixa de funcionar: seus QR codes dinâmicos continuam redirecionando e suas páginas continuam no ar. Sua conta volta para o plano Grátis, então novos códigos, páginas e outros itens voltam a contar nos limites do Grátis.",
+      "overLimit": "Se você tiver mais códigos ativos do que o plano Grátis inclui quando ele terminar, apenas essa quantidade continua editável e medida (os que você escolher; senão, os com mais leituras). Os demais continuam redirecionando, mas ficam congelados até você fazer upgrade ou escolher quais códigos manter.",
       "keep": "Se quiser continuar com o Pro, você pode assinar antes ou depois do fim do período de teste.",
       "button": "Ver preços do Pro",
       "reply": "Se algo atrapalhou, responda a este e-mail. Uma pessoa lê cada resposta.",
@@ -10044,7 +10135,8 @@
       "scanLimitMin": "O limite de leituras deve ser de pelo menos 1",
       "scanLimitMax": "O limite de leituras é alto demais",
       "planRequired": "Senhas, agendamentos, limites de leituras e URLs de fallback fazem parte do Pro.",
-      "endBeforeStart": "A data de término deve ser depois da data de início"
+      "endBeforeStart": "A data de término deve ser depois da data de início",
+      "frozen": "Este código está congelado: o workspace está no plano Grátis com mais códigos ativos do que o Grátis inclui, então o destino, o design e as opções não podem ser alterados. Faça upgrade do workspace ou escolha este como um dos códigos a manter (Códigos → Escolher quais códigos manter). Pausar, retomar, arquivar, exportar, baixar e excluir continuam funcionando."
     },
     "marketing": {
       "signIn": "Entre para gerenciar este código.",
@@ -10062,13 +10154,15 @@
         "pixels": "{plan, select, pro {Os pixels de rastreamento são um recurso do Pro.} business {Os pixels de rastreamento são um recurso do Business.} other {Os pixels de rastreamento não estão incluídos no seu plano.}} Você ainda pode desativar ou remover o que já foi configurado.",
         "conversions": "{plan, select, pro {O rastreamento de conversões é um recurso do Pro.} business {O rastreamento de conversões é um recurso do Business.} other {O rastreamento de conversões não está incluído no seu plano.}} Você ainda pode desativar ou remover o que já foi configurado.",
         "preciseLocation": "{plan, select, pro {A localização precisa da leitura é um recurso do Pro.} business {A localização precisa da leitura é um recurso do Business.} other {A localização precisa da leitura não está incluída no seu plano.}} Você ainda pode desativar ou remover o que já foi configurado."
-      }
+      },
+      "frozen": "Este código está congelado: o workspace está no plano Grátis com mais códigos ativos do que o Grátis inclui, então o destino, o design e as opções não podem ser alterados. Faça upgrade do workspace ou escolha este como um dos códigos a manter (Códigos → Escolher quais códigos manter). Pausar, retomar, arquivar, exportar, baixar e excluir continuam funcionando."
     },
     "landingPages": {
       "signIn": "Entre para gerenciar as páginas.",
       "failed": "Algo deu errado.",
       "selectAtLeastOne": "Selecione pelo menos uma página",
-      "selectUpTo": "Selecione até {max, number} páginas por vez"
+      "selectUpTo": "Selecione até {max, number} páginas por vez",
+      "frozen": "Esta página não pode ser publicada agora: os únicos códigos que abrem esta página estão congelados por excederem o limite do plano Grátis, então o que eles abrem também não pode mudar. Ela continua como foi publicada pela última vez. Faça upgrade do workspace ou mantenha um desses códigos (Códigos → Escolher quais códigos manter) e publique de novo."
     },
     "files": {
       "signIn": "Entre para gerenciar arquivos.",
@@ -10077,7 +10171,8 @@
     "qrCodes": {
       "signIn": "Entre para gerenciar QR codes dinâmicos.",
       "failed": "Algo deu errado.",
-      "nothingToUpdate": "Nada para atualizar"
+      "nothingToUpdate": "Nada para atualizar",
+      "frozen": "Este código está congelado: o workspace está no plano Grátis com mais códigos ativos do que o Grátis inclui, então o destino, o design e as opções não podem ser alterados. Faça upgrade do workspace ou escolha este como um dos códigos a manter (Códigos → Escolher quais códigos manter). Pausar, retomar, arquivar, exportar, baixar e excluir continuam funcionando."
     },
     "customDomains": {
       "signIn": "Entre para gerenciar domínios personalizados.",
