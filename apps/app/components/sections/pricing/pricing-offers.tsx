@@ -1,6 +1,6 @@
 "use client";
 
-// One line under the plan cards: the money-back guarantee (every
+// One ruled row under the plan cells: the money-back guarantee (every
 // deployment that sells plans; content/legal/refunds.mdx), the longer
 // window for customers moving from another QR code provider (the same
 // policy), and, where it's offered, the non-profit discount with its
@@ -41,7 +41,7 @@ export function PricingOffers({
   return (
     <div
       className={cn(
-        "flex w-full max-w-[80rem] flex-col items-center gap-x-8 gap-y-2.5 px-10 text-sm text-muted-foreground md:flex-row md:flex-wrap md:justify-center",
+        "flex w-full flex-col gap-x-8 gap-y-2 text-sm text-muted-foreground md:flex-row md:flex-wrap",
         className,
       )}
     >
