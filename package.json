@@ -11,6 +11,7 @@
     "typecheck": "turbo typecheck --filter=!@repo/typescript-config",
     "typecheck:app": "cd apps/app && bun x tsc --noEmit",
     "typegen:app": "node scripts/typegen-app.mjs",
+    "ascii:frames": "bun run --filter app ascii:frames",
     "sync:agent-plugin": "node scripts/sync-agent-plugin.mjs",
     "lint:ci": "ultracite check",
     "prepush": "bun run --filter qrdx build:inplace && bun run typecheck && bun run typegen:app && bun run typecheck:app && bun run --filter app i18n:check && bun run lint:ci && bun run --filter @qrdx/cli build && bun run test",

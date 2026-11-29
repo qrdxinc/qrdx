@@ -100,6 +100,7 @@ export class QRCode implements QRCodeInputs {
   readonly backdrop: Prop<"backdrop"> = input();
   readonly halo: Prop<"halo"> = input();
   readonly shadow: Prop<"shadow"> = input();
+  readonly finish: Prop<"finish"> = input();
   readonly frame: Prop<"frame"> = input();
   readonly art: Prop<"art"> = input();
   readonly logo: Prop<"logo"> = input();
@@ -142,6 +143,7 @@ export class QRCode implements QRCodeInputs {
       backdrop: this.backdrop(),
       halo: this.halo(),
       shadow: this.shadow(),
+      finish: this.finish(),
       frame: this.frame(),
       art: this.art(),
       logo: this.logo(),

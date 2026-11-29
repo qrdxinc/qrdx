@@ -28,6 +28,8 @@ import {
   CORNER_EYE_DOT_PATTERNS,
   CORNER_EYE_PATTERNS,
   FRAME_STYLES,
+  MODULE_FINISHES,
+  type ModuleFinish,
 } from "qrdx/types";
 
 export type PatternCategory = "Classic" | "Rounded" | "Decorative" | "Playful";
@@ -415,6 +417,52 @@ export const FRAME_CATALOG: FrameMeta[] = FRAME_STYLES.map((value) => {
     textOnLight: frame?.labelOn === "background",
   };
 });
+
+/** One module finish (qrdx MODULE_FINISHES): how each dot is surfaced. */
+export interface FinishMeta {
+  value: ModuleFinish;
+  label: string;
+  /** What the finish looks like, in a few words */
+  note: string;
+  popularity: number | null;
+  /** Every finish keeps its shades at the scan score's contrast line */
+  scanRisk: "ok";
+}
+
+const FINISHES: Record<ModuleFinish, Omit<FinishMeta, "value" | "scanRisk">> = {
+  flat: { label: "Flat", note: "The dots as they are", popularity: 1 },
+  gloss: {
+    label: "Gloss",
+    note: "A light spot and a darker lower edge on each dot",
+    popularity: 2,
+  },
+  clay: {
+    label: "Clay",
+    note: "A soft pillow with a lighter centre and a drop shadow",
+    popularity: 3,
+  },
+  keycap: {
+    label: "Keycap",
+    note: "A lighter top face raised on a darker base",
+    popularity: 4,
+  },
+  studs: {
+    label: "Studs",
+    note: "A round stud on each dot, like a toy brick",
+    popularity: 5,
+  },
+  blocks: {
+    label: "Blocks",
+    note: "Side faces down and to the right, like stacked blocks",
+    popularity: 6,
+  },
+};
+
+export const FINISH_CATALOG: FinishMeta[] = MODULE_FINISHES.map((value) => ({
+  value,
+  ...FINISHES[value],
+  scanRisk: "ok",
+}));
 
 /** The most popular options of a catalog, in rank order. */
 export function popular<T extends { popularity: number | null }>(

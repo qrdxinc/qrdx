@@ -21,6 +21,8 @@ export type {
   ImagePaint,
   ImagePosition,
   LinearGradient,
+  PaletteMode,
+  PalettePaint,
   RadialGradient,
   SolidColor,
 } from "./color";
@@ -30,6 +32,7 @@ export {
   imagePositionCss,
   isGradient,
   isImagePaint,
+  isPalettePaint,
   normalizeColorConfig,
 } from "./color-helpers";
 export type { Excavation, Modules } from "./common";
@@ -57,8 +60,14 @@ export {
   LOGO_SIZE_DEFAULT,
   LOGO_SIZE_MAX,
   LOGO_SIZE_MIN,
+  MODULE_FINISHES,
   MODULE_SCALE_MAX,
   MODULE_SCALE_MIN,
+  PALETTE_COLORS_MAX,
+  PALETTE_COLORS_MIN,
+  PALETTE_GROUP_MAX,
+  PALETTE_MODES,
+  PALETTE_SEED_MAX,
   QR_ART_MAX_SAMPLE_SIZE,
   QR_ART_MODES,
   QR_ART_VARIANTS,
@@ -114,6 +123,8 @@ export {
   sanitizeFrameText,
 } from "./frame-spec-rules";
 export type { BodyPattern } from "./image-pattern";
+export type { ModuleFinish } from "./module-finish";
+export { PALETTE_PRESETS, type PalettePreset } from "./palettes";
 export type {
   ErrorLevel,
   EyeColorOverride,

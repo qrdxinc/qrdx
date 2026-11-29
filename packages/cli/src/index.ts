@@ -107,7 +107,8 @@ ${BOLD}Generate Options:${RESET}
                         ${DIM}square, rounded, circle, leaf, drop, squircle,${RESET}
                         ${DIM}octagon, flower, heart, plus, dots${RESET}
                         ${DIM}All options: https://qrdx.dev/docs/styles?ref=cli${RESET}
-  --fg                Foreground color — hex or JSON gradient  ${DIM}(default: #000000)${RESET}
+  --finish            Dot finish: flat, gloss, clay, keycap, studs, blocks  ${DIM}(default: flat)${RESET}
+  --fg                Foreground color — hex, JSON gradient or JSON palette  ${DIM}(default: #000000)${RESET}
   --bg                Background color — hex or JSON gradient  ${DIM}(default: #ffffff)${RESET}
   --eye-color         Corner eye color — hex or JSON gradient  ${DIM}(default: matches --fg)${RESET}
   --dot-color         Corner dot color — hex or JSON gradient  ${DIM}(default: matches --fg)${RESET}
@@ -142,6 +143,10 @@ ${BOLD}Gradient Colors:${RESET}
   ${DIM}Linear:  '{"type":"linear","stops":[{"color":"#f00","offset":0},{"color":"#00f","offset":100}],"angle":45}'${RESET}
   ${DIM}Radial:  '{"type":"radial","stops":[{"color":"#f00","offset":0},{"color":"#00f","offset":100}]}'${RESET}
   ${DIM}Angular: '{"type":"angular","stops":[{"color":"#f00","offset":0},{"color":"#00f","offset":100}],"angle":0}'${RESET}
+
+${BOLD}Palette (several colors across the dots, --fg only):${RESET}
+  ${DIM}'{"type":"palette","colors":["#1d4ed8","#b91c1c","#065f46","#6d28d9"],"mode":"groups","seed":0}'${RESET}
+  ${DIM}mode: groups (runs of joined dots), modules (each dot), rows (bands), tones (soft patches)${RESET}
 
 ${BOLD}Global Options:${RESET}
   --help, -h          Show this help message

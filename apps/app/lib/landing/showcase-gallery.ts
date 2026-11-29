@@ -1502,6 +1502,7 @@ const firstColor = (color: ColorConfig | undefined, fallback: string) => {
   if (typeof color === "string") return color;
   if (color.type === "solid") return color.color;
   if (color.type === "image") return color.underlay ?? fallback;
+  if (color.type === "palette") return color.colors[0] ?? fallback;
   return color.stops[0]?.color ?? fallback;
 };
 

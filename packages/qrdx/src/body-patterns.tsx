@@ -289,24 +289,41 @@ function moduleShape(
   }
 }
 
+export interface ShapedBodyOptions {
+  margin: number;
+  pixelSize: number;
+  pattern: ShapedBodyPattern;
+  scale?: number;
+  /** Decorative modules (a circle code's ring): no finders or alignment */
+  plain?: boolean;
+  /**
+   * Draw at exactly `scale` (no decode floor), alignment modules included:
+   * for a module finish's inner layers (module-finish.tsx), which sit
+   * inside the full-size modules drawn under them.
+   */
+  exactScale?: boolean;
+  /**
+   * Draws only the modules this passes (a palette paint draws the body
+   * once per color); every module still shapes its neighbours' joins.
+   */
+  only?: (x: number, y: number) => boolean;
+}
+
 /**
- * Renders the data modules for one of the `SHAPED_BODY_PATTERNS`. `scale`
- * shrinks each module (or, for connected styles, the line width) around its
- * center; alignment patterns keep full-size modules.
+ * Path data of the data modules for one of the `SHAPED_BODY_PATTERNS`:
+ * `shapes` (the modules, unioned under the nonzero rule) and `solid` (the
+ * alignment patterns, full-size squares). `scale` shrinks each module (or,
+ * for connected styles, the line width) around its center.
  */
-export function renderShapedBody(
+export function shapedBodyPaths(
   modules: Modules,
-  options: {
-    margin: number;
-    pixelSize: number;
-    pattern: ShapedBodyPattern;
-    scale?: number;
-    /** Decorative modules (a circle code's ring): no finders or alignment */
-    plain?: boolean;
-  }
-): QRNode[] {
+  options: ShapedBodyOptions
+): { shapes: string[]; solid: string[] } {
   const { margin, pixelSize: cell, pattern } = options;
-  const scale = clampModuleScale(options.scale, pattern);
+  const only = options.only ?? (() => true);
+  const scale = options.exactScale
+    ? (options.scale ?? 1)
+    : clampModuleScale(options.scale, pattern);
   const size = modules.length;
   const isAlignment = options.plain ? () => false : alignmentMask(size);
   const finder = (x: number, y: number) =>
@@ -326,14 +343,15 @@ export function renderShapedBody(
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      if (!dark(x, y)) {
+      if (!(dark(x, y) && only(x, y))) {
         continue;
       }
       const cx = centerOf(x);
       const cy = centerOf(y);
       if (isAlignment(x, y)) {
+        const side = options.exactScale ? cell * scale : cell;
         solid.push(
-          compact`M${cx - cell / 2} ${cy - cell / 2}h${cell}v${cell}h${-cell}z`
+          compact`M${cx - side / 2} ${cy - side / 2}h${side}v${side}h${-side}z`
         );
         continue;
       }
@@ -395,28 +413,49 @@ export function renderShapedBody(
         const y0 = centerOf(y) - cell / 2;
         const x1 = x0 + cell;
         const y1 = y0 + cell;
-        if (dark(x - 1, y) && dark(x, y - 1) && dark(x - 1, y - 1)) {
+        // A fillet belongs to the diagonal module (with a palette, its color)
+        if (
+          dark(x - 1, y) &&
+          dark(x, y - 1) &&
+          dark(x - 1, y - 1) &&
+          only(x - 1, y - 1)
+        ) {
           shapes.push(
             stepped
               ? pixelInsideStep(x0, y0, x1, y1, 0, step)
               : compact`M${x0} ${y0}h${r}A${r} ${r} 0 0 0 ${x0} ${y0 + r}Z`
           );
         }
-        if (dark(x + 1, y) && dark(x, y - 1) && dark(x + 1, y - 1)) {
+        if (
+          dark(x + 1, y) &&
+          dark(x, y - 1) &&
+          dark(x + 1, y - 1) &&
+          only(x + 1, y - 1)
+        ) {
           shapes.push(
             stepped
               ? pixelInsideStep(x0, y0, x1, y1, 1, step)
               : compact`M${x1} ${y0}v${r}A${r} ${r} 0 0 0 ${x1 - r} ${y0}Z`
           );
         }
-        if (dark(x + 1, y) && dark(x, y + 1) && dark(x + 1, y + 1)) {
+        if (
+          dark(x + 1, y) &&
+          dark(x, y + 1) &&
+          dark(x + 1, y + 1) &&
+          only(x + 1, y + 1)
+        ) {
           shapes.push(
             stepped
               ? pixelInsideStep(x0, y0, x1, y1, 2, step)
               : compact`M${x1} ${y1}h${-r}A${r} ${r} 0 0 0 ${x1} ${y1 - r}Z`
           );
         }
-        if (dark(x - 1, y) && dark(x, y + 1) && dark(x - 1, y + 1)) {
+        if (
+          dark(x - 1, y) &&
+          dark(x, y + 1) &&
+          dark(x - 1, y + 1) &&
+          only(x - 1, y + 1)
+        ) {
           shapes.push(
             stepped
               ? pixelInsideStep(x0, y0, x1, y1, 3, step)
@@ -427,6 +466,19 @@ export function renderShapedBody(
     }
   }
 
+  return { shapes, solid };
+}
+
+/**
+ * Renders the data modules for one of the `SHAPED_BODY_PATTERNS`. `scale`
+ * shrinks each module (or, for connected styles, the line width) around its
+ * center; alignment patterns keep full-size modules.
+ */
+export function renderShapedBody(
+  modules: Modules,
+  options: ShapedBodyOptions
+): QRNode[] {
+  const { shapes, solid } = shapedBodyPaths(modules, options);
   const elements: QRNode[] = [];
   if (shapes.length > 0) {
     elements.push(<path d={shapes.join("")} key="modules" />);

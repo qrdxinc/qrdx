@@ -194,6 +194,7 @@ export function getQRData({
   backdrop,
   halo,
   shadow,
+  finish,
 }: QRDataProps): QRDataResult {
   const code = {
     value: `${value}`,
@@ -230,6 +231,7 @@ export function getQRData({
     ...(backdrop && { backdrop }),
     ...(halo && { halo }),
     ...(shadow && { shadow }),
+    ...(finish && finish !== "flat" && { finish }),
     ...(imageSettings && { imageSettings }),
   };
 }

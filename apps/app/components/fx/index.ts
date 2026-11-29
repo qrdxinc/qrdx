@@ -4,13 +4,19 @@
 // biome-ignore-all lint/performance/noBarrelFile: tiny public API for the effects
 
 export { AsciiDivider } from "./ascii-divider";
-export { AsciiField, type AsciiVariant } from "./ascii-field";
+export {
+  AsciiField,
+  type AsciiFieldVariant,
+  type AsciiVariant,
+} from "./ascii-field";
+export { AsciiFrames, type FrameSource } from "./ascii-frames";
 export { AsciiQr } from "./ascii-qr";
 export { Aurora } from "./aurora";
 export { Backdrop } from "./backdrop";
+export type { FrameSet, FrameStill } from "./frames";
 export { Grain } from "./grain";
 export { GridLines } from "./grid-lines";
 export { MeshGradient } from "./mesh-gradient";
-export { QRDX_QR_H, QRDX_QR_M } from "./qr-matrix";
+export { QRDX_QR_H, QRDX_QR_L, QRDX_QR_M } from "./qr-matrix";
 export { RadialHalo } from "./radial-halo";
 export { SpotlightCard } from "./spotlight-card";

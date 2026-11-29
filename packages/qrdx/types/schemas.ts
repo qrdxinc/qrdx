@@ -19,6 +19,8 @@ export {
   imagePaintSchema,
   imagePositionSchema,
   linearGradientSchema,
+  paletteModeSchema,
+  palettePaintSchema,
   radialGradientSchema,
   solidColorSchema,
 } from "./color";
@@ -43,6 +45,7 @@ export {
   getFrameSpecIssues,
 } from "./frame-spec";
 export { bodyPatternSchema } from "./image-pattern";
+export { moduleFinishSchema } from "./module-finish";
 export {
   errorLevelSchema,
   eyeColorOverrideSchema,

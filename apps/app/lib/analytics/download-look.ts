@@ -129,7 +129,8 @@ export function downloadLookProps(
         drawn.moduleScale ||
         drawn.bgRadius ||
         drawn.halo ||
-        drawn.shadow,
+        drawn.shadow ||
+        drawn.finish,
     );
 
   let look: DownloadLook = "plain";

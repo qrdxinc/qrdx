@@ -9,6 +9,7 @@ import ControlSection, {
 } from "@/components/editor/control-section";
 import {
   GradientPicker,
+  QR_BODY_KINDS,
   QR_IMAGE_KINDS,
 } from "@/components/editor/gradient-picker";
 import { storedStyleDefaults } from "@/config/qr";
@@ -18,6 +19,7 @@ import type { DesignSection } from "@/lib/playground-links";
 import type { QRStyle } from "@/types/theme";
 import { ColorPresets } from "./color-presets";
 import { CustomizationSections } from "./customization-sections";
+import { FinishControl } from "./finish-control";
 import { FrameControls, frameName } from "./frame-controls";
 import { frameShapeOf, useFrameShapeNames } from "./frame-shapes";
 import { backgroundPickerFor } from "./halo-rules";
@@ -157,7 +159,7 @@ export function DesignControls({
             value={current.bgColor}
           />
           <GradientPicker
-            kinds={QR_IMAGE_KINDS}
+            kinds={QR_BODY_KINDS}
             label={t("foreground")}
             name="fgColor"
             onChange={(color) => updateStyle("fgColor", color)}
@@ -194,7 +196,11 @@ export function DesignControls({
         summary={patternName(current.bodyPattern)}
         title={t("dots")}
       >
-        <DotPatternControl />
+        <div className="space-y-4">
+          <DotPatternControl />
+          {/* Module finishes (qrdx module-finish.ts): one row under the shape */}
+          <FinishControl />
+        </div>
       </ControlSection>
 
       <ControlSection

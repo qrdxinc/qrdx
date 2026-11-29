@@ -63,6 +63,10 @@ qrdx generate "https://example.com" --body circle --eye rounded --fg "#1a1a2e" -
 qrdx generate "https://example.com" -o gradient.svg \
   --fg '{"type":"linear","stops":[{"color":"#6366f1","offset":0},{"color":"#ec4899","offset":100}],"angle":135}'
 
+# A palette of colors across the dots
+qrdx generate "https://example.com" -o palette.svg --body liquid \
+  --fg '{"type":"palette","colors":["#1d4ed8","#b91c1c","#065f46","#6d28d9"],"mode":"groups"}'
+
 # "Scan for the menu" frame
 qrdx generate "https://example.com/menu" --frame banner-bottom --frame-text "Scan for the menu" -o menu.png
 
@@ -85,7 +89,8 @@ With a frame, `--size` is the code's width and the frame adds to the image. To p
 | `--body` | `square` | Data module [pattern](/docs/features/patterns) |
 | `--eye` | `square` | Corner eye pattern |
 | `--dot` | `square` | Corner eye dot pattern |
-| `--fg`, `--bg` | `#000000`, `#ffffff` | Foreground and background: a hex color or a JSON gradient (`linear`, `radial` or `angular`) |
+| `--finish` | `flat` | How each dot is surfaced: `flat`, `gloss`, `clay`, `keycap`, `studs` or `blocks` (see [Finishes](/docs/features/patterns#finishes)) |
+| `--fg`, `--bg` | `#000000`, `#ffffff` | Foreground and background: a hex color or a JSON gradient (`linear`, `radial` or `angular`); `--fg` also takes a JSON palette (`{"type":"palette","colors":[...],"mode":"groups"}`, 2 to 8 colors, `mode` one of `groups`, `modules`, `rows`, `tones`) |
 | `--eye-color`, `--dot-color` | `--fg` | Corner eye and eye dot colors |
 | `--logo` | | Center logo image URL (use with `--level H`) |
 | `--no-logo` | | Skip the logo prompt in interactive mode |

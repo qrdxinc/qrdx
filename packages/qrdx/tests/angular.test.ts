@@ -135,6 +135,7 @@ describe.skipIf(!existsSync(built))("qrdx/angular", () => {
         "backdrop",
         "halo",
         "shadow",
+        "finish",
         "frame",
         "art",
         "logo",

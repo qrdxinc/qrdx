@@ -87,6 +87,7 @@ const svgProps = {
   backdrop: null,
   halo: null,
   shadow: null,
+  finish: null,
   frameLabelMarkers: flag,
   partMarkers: flag,
 } as const;

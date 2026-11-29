@@ -1,42 +1,86 @@
 import { Button } from "@repo/design-system/components/ui/button";
+import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+import { QRDX_QR_M } from "@/components/fx/qr-matrix";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { playgroundHref } from "@/lib/playground-links";
 import { CtaGate } from "./cta-gate";
+import { RAIL_INSET } from "./frame";
+import { QuietBand } from "./section-strip";
+import { SECTION_LEDE, SECTION_TITLE } from "./type-scale";
+
+/** The sticker's code: a real 25 × 25 code, as one path (fx/qr-matrix.ts). */
+const CODE_SIZE = QRDX_QR_M.length;
+const CODE_PATH = QRDX_QR_M.map((row, y) =>
+  Array.from(row, (cell, x) => (cell === "1" ? `M${x} ${y}h1v1h-1z` : "")).join(
+    "",
+  ),
+).join("");
 
 /**
- * The closing band on marketing pages: no fill of its own, so it sits on the
- * page background inside a thin rounded border; a section-size heading, one
- * sentence, the editor and pricing. Dark theme: white text and a white
- * button; light theme: the same in near-black.
+ * The outer cells' ornament at rest: a printed sticker, a dashed cut line
+ * around a real code, at a backdrop's ink. The animated version (the sticker
+ * peeled onto a surface, then scanned) takes its place through `ornament`.
  */
-export function CTASection() {
+function Sticker({ className }: { className?: string }) {
+  return (
+    <div aria-hidden className={cn("grid place-items-center p-8", className)}>
+      <div className="rounded-[10px] border border-dashed border-foreground/25 p-6 text-foreground/15">
+        <svg
+          viewBox={`0 0 ${CODE_SIZE} ${CODE_SIZE}`}
+          className="size-30"
+          shapeRendering="crispEdges"
+        >
+          <path d={CODE_PATH} fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+interface CTASectionProps {
+  /** What the two outer cells show from lg; the sticker at rest without it. */
+  ornament?: ReactNode;
+}
+
+/**
+ * The closing row on marketing pages, after the quiet band: three ruled
+ * cells rail to rail, no fill and no radius. The middle one holds the
+ * section-size heading, one sentence, the editor and pricing; the outer two
+ * hold the sticker (from lg). The accent is on the action.
+ */
+export function CTASection({ ornament }: CTASectionProps) {
   const t = useTranslations("cta");
+  const sides = ornament ?? <Sticker />;
 
   return (
     <CtaGate>
-      <section id="cta" className="w-full px-10 py-6">
-        <div className="flex flex-col items-center gap-5 rounded-[20px] px-6 py-16 text-center text-neutral-950 ring-1 ring-black/10 ring-inset md:py-20 dark:text-white dark:ring-white/10">
-          <h2 className="max-w-xl text-3xl font-medium tracking-tighter text-balance md:text-4xl">
-            {t("title")}
-          </h2>
-          <p className="max-w-md text-pretty text-neutral-950/60 dark:text-white/60">
-            {t("subtext")}
-          </p>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5">
-            <Button
-              asChild
-              className="border-neutral-950 bg-neutral-950 text-white hover:bg-neutral-950/90 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-white/90"
-            >
-              <LocaleLink href={playgroundHref()}>{t("button")}</LocaleLink>
-            </Button>
-            <Button
-              asChild
-              variant="ghost"
-              className="text-neutral-950 hover:bg-black/5 hover:text-neutral-950 dark:text-white dark:hover:bg-white/10 dark:hover:text-white"
-            >
-              <LocaleLink href="/pricing">{t("secondary")}</LocaleLink>
-            </Button>
+      <section id="cta" aria-labelledby="cta-heading" className="w-full">
+        <QuietBand />
+        <div className="border-y">
+          <div
+            className={cn(
+              RAIL_INSET,
+              "grid gap-px bg-border lg:grid-cols-[1fr_2fr_1fr]",
+            )}
+          >
+            <div className="hidden bg-background lg:block">{sides}</div>
+            <div className="flex flex-col items-center gap-4 bg-background px-6 py-14 text-center md:px-8">
+              <h2 id="cta-heading" className={cn(SECTION_TITLE, "max-w-xl")}>
+                {t("title")}
+              </h2>
+              <p className={cn(SECTION_LEDE, "max-w-[44ch]")}>{t("subtext")}</p>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <Button asChild>
+                  <LocaleLink href={playgroundHref()}>{t("button")}</LocaleLink>
+                </Button>
+                <Button asChild variant="outline">
+                  <LocaleLink href="/pricing">{t("secondary")}</LocaleLink>
+                </Button>
+              </div>
+            </div>
+            <div className="hidden bg-background lg:block">{sides}</div>
           </div>
         </div>
       </section>

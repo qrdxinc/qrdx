@@ -1,7 +1,8 @@
 /*
- * The numbered strip that opens a section (section-strip.tsx). The number is
- * a CSS counter, so sections number themselves in page order; the marketing
- * shell resets it (counter-reset: qsec).
+ * The numbered strip that opens a section, and the quiet band above it
+ * (section-strip.tsx). The number is a CSS counter, so sections number
+ * themselves in page order; the marketing shell resets it (counter-reset:
+ * qsec).
  */
 
 .strip {
@@ -13,32 +14,27 @@
 }
 
 /*
- * A small finder eye centred on the point where the strip's rule crosses
- * each of the page's rails. Both lines are 1px wide, so their centres sit
- * half a pixel in: the eye is placed on that point and pulled back by half
- * its own size.
+ * The marks where the frame's horizontal rules cross its two rails. Both
+ * lines are 1px wide, so their centres sit half a pixel in: a mark is placed
+ * on that point and pulled back by half its own size. The rails stand six
+ * spacing units in (marketing-shell.tsx: left-6, right-6; frame.ts: RAIL).
+ *
+ * A finder eye (a ring with a solid core, like the corner of a code) sits on
+ * each of a strip's two rules. An alignment mark (a ring with a centre dot)
+ * sits on the rule a quiet band follows: the rule between two sections.
  */
-.eye {
+.eye,
+.mark {
   position: absolute;
-  /* Measured from the padding box: half-way into the 1px rule below it. */
-  bottom: -0.5px;
   z-index: 20;
   width: 7px;
   height: 7px;
-  border: 1px solid var(--border);
-  border-radius: 1.5px;
   background: var(--background);
 }
 
-.eyeStart {
-  /* The rails stand six spacing units in (marketing-shell.tsx: left-6, right-6). */
-  left: calc(var(--spacing) * 6 + 0.5px);
-  transform: translate(-50%, 50%);
-}
-
-.eyeEnd {
-  right: calc(var(--spacing) * 6 + 0.5px);
-  transform: translate(50%, 50%);
+.eye {
+  border: 1px solid var(--border);
+  border-radius: 1.5px;
 }
 
 .eye::after {
@@ -47,4 +43,88 @@
   inset: 1.5px;
   border-radius: 0.5px;
   background: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+.mark {
+  border: 1px solid color-mix(in oklab, var(--foreground) 32%, transparent);
+}
+
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+/* Measured from the padding box: half-way into the 1px rule below or above. */
+.eyeStart {
+  left: calc(var(--spacing) * 6 + 0.5px);
+  bottom: -0.5px;
+  transform: translate(-50%, 50%);
+}
+
+.eyeEnd {
+  right: calc(var(--spacing) * 6 + 0.5px);
+  bottom: -0.5px;
+  transform: translate(50%, 50%);
+}
+
+.eyeTopStart {
+  left: calc(var(--spacing) * 6 + 0.5px);
+  top: -0.5px;
+  transform: translate(-50%, -50%);
+}
+
+.eyeTopEnd {
+  right: calc(var(--spacing) * 6 + 0.5px);
+  top: -0.5px;
+  transform: translate(50%, -50%);
+}
+
+.markStart {
+  left: calc(var(--spacing) * 6 + 0.5px);
+  top: -0.5px;
+  transform: translate(-50%, -50%);
+}
+
+.markEnd {
+  right: calc(var(--spacing) * 6 + 0.5px);
+  top: -0.5px;
+  transform: translate(50%, -50%);
+}
+
+/*
+ * The timing line's two halves (section-strip.tsx, TimingLine): a dark
+ * half-module then a light one, repeated from the half's own end, in the
+ * element's colour. The alignment mark in each half stands a fixed number of
+ * modules in from that end, on the same grid; on a narrow screen it falls
+ * outside the half and is clipped.
+ */
+.track,
+.trackEnd {
+  overflow: hidden;
+}
+
+.track {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 calc(var(--spacing) * 1),
+    transparent calc(var(--spacing) * 1) calc(var(--spacing) * 2)
+  );
+}
+
+.trackEnd {
+  background-image: repeating-linear-gradient(
+    to left,
+    currentColor 0 calc(var(--spacing) * 1),
+    transparent calc(var(--spacing) * 1) calc(var(--spacing) * 2)
+  );
+}
+
+.markStartSide {
+  left: calc(var(--spacing) * 72);
+}
+
+.markEndSide {
+  right: calc(var(--spacing) * 72);
 }

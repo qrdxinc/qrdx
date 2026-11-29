@@ -45,6 +45,9 @@ export {
   linearGradientSchema,
   logoOptionsSchema,
   logoShapeSchema,
+  moduleFinishSchema,
+  paletteModeSchema,
+  palettePaintSchema,
   pickableCornerEyeDotPatternSchema,
   pickableCornerEyePatternSchema,
   qrArtImageSchema,
@@ -213,6 +216,24 @@ export {
   type ShadowRisk,
   weakestEyePattern,
 } from "./looks";
+export {
+  BLOCK_DEPTH,
+  FINISH_CONTRAST_MIN,
+  type FinishPaints,
+  type FinishRisk,
+  finishPaints,
+  getFinishRisk,
+} from "./module-finish";
+export {
+  PALETTE_MODULE_SCALE_FLOOR,
+  PALETTE_NONE,
+  paletteColorsOf,
+  paletteIndexMap,
+  paletteMasks,
+  paletteModeOf,
+  paletteModuleScale,
+  paletteShades,
+} from "./palette";
 export {
   partMarker,
   QR_EYE_ATTRIBUTE,

@@ -34,6 +34,7 @@ export function colorStops(color: ColorConfig | undefined, fallback: string) {
   if (!color) return [fallback];
   if (typeof color === "string") return [color];
   if (color.type === "image") return [color.underlay ?? fallback];
+  if (color.type === "palette") return color.colors;
   return color.type === "solid"
     ? [color.color]
     : color.stops.map((stop) => stop.color);

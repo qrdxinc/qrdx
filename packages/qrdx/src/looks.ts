@@ -332,6 +332,10 @@ export function isSeeThroughBackground(bgColor: QRProps["bgColor"]): boolean {
   if (paint.type === "image") {
     return colorAlpha(paint.underlay ?? "transparent") < 1;
   }
+  // A palette background draws as its first color
+  if (paint.type === "palette") {
+    return colorAlpha(paint.colors[0]) < 1;
+  }
   return paint.stops.some((stop) => colorAlpha(stop.color) < 1);
 }
 
@@ -500,7 +504,9 @@ function rimCeiling(bgColor: QRProps["bgColor"]): Lumas | HaloRefusal {
   const colors = (
     paint.type === "solid"
       ? [paint.color]
-      : paint.stops.map((stop) => stop.color)
+      : paint.type === "palette"
+        ? paint.colors.slice(0, 1)
+        : paint.stops.map((stop) => stop.color)
   ).map(readColor);
   const ceiling: Lumas = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY];
   for (const color of colors) {

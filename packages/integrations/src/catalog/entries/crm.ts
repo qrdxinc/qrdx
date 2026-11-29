@@ -187,8 +187,11 @@ export const crm: IntegrationCatalogEntry[] = [
     kind: "connect",
     surface: "integrations",
     categories: ["crm"],
-    // Zoho's logo needs Zoho's approval first; a neutral icon until then.
-    logo: { type: "feature", icon: "Global" },
+    // Zoho CRM's own symbol (from the wordmark on zoho.com/crm), served from
+    // R2 and never committed: Zoho's brand guidelines put its marks under its
+    // approval, which was asked for on 29 Nov 2026; the owner chose to show
+    // it meanwhile (apps/app/tests/repo/hosted-logos.test.ts).
+    logo: { type: "image", src: "/integrations/zoho-crm.svg" },
     plan: "free",
     builtBy: "QRdx",
     website: "https://www.zoho.com/crm/",
