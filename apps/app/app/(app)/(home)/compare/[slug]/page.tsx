@@ -82,7 +82,11 @@ export default async function ComparePage({ params }: PageProps) {
         <Mdx components={getMDXComponents()} />
       </CompareGuide>
       {faqs && faqs.length > 0 && (
-        <FaqList faqs={faqs} title={`${competitor} QR code questions`} />
+        <FaqList
+          faqs={faqs}
+          pattern="ramp"
+          title={`${competitor} QR code questions`}
+        />
       )}
       <CompareMigrate competitor={competitor} slug={slug} />
       <CompareOthers currentSlug={slug} />

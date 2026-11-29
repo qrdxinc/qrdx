@@ -1,8 +1,9 @@
 import { Tick } from "@repo/design-system/components/icons";
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { Minus } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
+import { SectionHeader } from "@/components/sections/section-header";
+import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 import type { CellValue, ComparisonGroup } from "./plan-content";
 
@@ -32,101 +33,98 @@ function Cell({ value }: { value: CellValue }) {
   return <span className="text-sm text-foreground/90">{value}</span>;
 }
 
+/**
+ * Every limit side by side: the strip and heading, then one table ruled by
+ * hairlines, rail to rail, with no box around it.
+ */
 export function ComparisonTable({ groups }: { groups: ComparisonGroup[] }) {
   const t = useTranslations("pricing");
+  const sections = useTranslations("sections");
   // "Free" is translated; "Pro" and "Business" stay in English.
   const planName = (plan: Plan) =>
     plan === "free" ? t("plans.free") : PLAN_NAMES[plan];
   return (
-    <section
-      aria-labelledby="compare-plans"
-      className="flex w-full flex-col items-center px-10 py-16 md:py-20"
-    >
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-2 text-center">
-        <h2
-          id="compare-plans"
-          className="text-2xl font-semibold tracking-tight text-balance md:text-3xl"
-        >
+    <section aria-labelledby="compare-plans" className="flex w-full flex-col">
+      <SectionHeader eyebrow={sections("comparePlans")} pattern="topo">
+        <h2 id="compare-plans" className={cn(SECTION_TITLE, "text-center")}>
           {t("comparison.title")}
         </h2>
-        <p className="text-pretty text-muted-foreground">
+        <p className={cn(SECTION_LEDE, "text-center text-balance")}>
           {t("comparison.description")}
         </p>
-      </div>
+      </SectionHeader>
 
-      <div className="mt-10 w-full max-w-5xl">
-        <p className="mb-3 text-center text-xs text-muted-foreground md:hidden">
-          {t("comparison.scrollHint")}
-        </p>
-        {/* Scrolls sideways on narrow screens; the feature column stays put. */}
-        {/* `relative` keeps the sr-only labels (position: absolute) inside
-            the scroller, so they can't widen the page on phones. */}
-        <Card className="relative gap-0 overflow-x-auto py-0 shadow-xs">
-          <table className="w-full min-w-[600px] border-collapse text-left">
-            <caption className="sr-only">{t("comparison.caption")}</caption>
-            <thead>
-              <tr>
+      <p className="px-10 pt-6 text-center text-xs text-muted-foreground md:hidden">
+        {t("comparison.scrollHint")}
+      </p>
+      {/* Scrolls sideways on narrow screens; the feature column stays put.
+          `relative` keeps the sr-only labels (position: absolute) inside
+          the scroller, so they can't widen the page on phones. */}
+      <div className="relative mx-6 overflow-x-auto">
+        <table className="w-full min-w-[600px] border-collapse text-left">
+          <caption className="sr-only">{t("comparison.caption")}</caption>
+          <thead>
+            <tr>
+              <th
+                className="sticky left-0 z-10 bg-background px-4 py-5 text-sm font-medium text-muted-foreground max-md:w-36"
+                scope="col"
+              >
+                {t("comparison.feature")}
+              </th>
+              {COLUMNS.map((plan) => (
                 <th
-                  className="sticky left-0 z-10 bg-card p-4 text-sm font-medium text-muted-foreground max-md:w-36"
+                  className={cn(
+                    "w-[24%] px-4 py-5 text-sm font-semibold",
+                    plan === "pro" && PRO_COLUMN,
+                  )}
+                  key={plan}
                   scope="col"
                 >
-                  {t("comparison.feature")}
+                  {planName(plan)}
                 </th>
-                {COLUMNS.map((plan) => (
-                  <th
-                    className={cn(
-                      "w-[24%] p-4 text-sm font-semibold",
-                      plan === "pro" && PRO_COLUMN,
-                    )}
-                    key={plan}
-                    scope="col"
-                  >
-                    {planName(plan)}
-                  </th>
-                ))}
+              ))}
+            </tr>
+          </thead>
+          {groups.map((group) => (
+            <tbody key={group.title}>
+              <tr className="border-t">
+                <th
+                  className="px-4 pt-6 pb-2.5 font-mono text-xs text-muted-foreground"
+                  colSpan={COLUMNS.length + 1}
+                  scope="colgroup"
+                >
+                  <span className="sticky left-4">{group.title}</span>
+                </th>
               </tr>
-            </thead>
-            {groups.map((group) => (
-              <tbody key={group.title}>
-                <tr className="border-t bg-muted/50">
+              {group.rows.map((row) => (
+                <tr className="border-t" key={row.feature}>
                   <th
-                    className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted-foreground"
-                    colSpan={COLUMNS.length + 1}
-                    scope="colgroup"
+                    className="sticky left-0 z-10 bg-background p-4 align-top font-normal max-md:w-36"
+                    scope="row"
                   >
-                    <span className="sticky left-4">{group.title}</span>
+                    <span className="block text-sm">{row.feature}</span>
+                    {row.hint && (
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {row.hint}
+                      </span>
+                    )}
                   </th>
-                </tr>
-                {group.rows.map((row) => (
-                  <tr className="border-t" key={row.feature}>
-                    <th
-                      className="sticky left-0 z-10 bg-card p-4 align-top font-normal max-md:w-36"
-                      scope="row"
-                    >
-                      <span className="block text-sm">{row.feature}</span>
-                      {row.hint && (
-                        <span className="mt-0.5 block text-xs text-muted-foreground">
-                          {row.hint}
-                        </span>
+                  {COLUMNS.map((plan) => (
+                    <td
+                      className={cn(
+                        "p-4 align-top",
+                        plan === "pro" && PRO_COLUMN,
                       )}
-                    </th>
-                    {COLUMNS.map((plan) => (
-                      <td
-                        className={cn(
-                          "p-4 align-top",
-                          plan === "pro" && PRO_COLUMN,
-                        )}
-                        key={plan}
-                      >
-                        <Cell value={row.values[plan]} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
-        </Card>
+                      key={plan}
+                    >
+                      <Cell value={row.values[plan]} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
       </div>
     </section>
   );

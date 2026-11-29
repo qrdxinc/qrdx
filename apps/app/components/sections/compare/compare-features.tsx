@@ -1,6 +1,11 @@
 import { Tick } from "@repo/design-system/components/icons";
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
+import { SectionHeader } from "@/components/sections/section-header";
+import {
+  ITEM_TITLE,
+  SECTION_LEDE,
+  SECTION_TITLE,
+} from "@/components/sections/type-scale";
 
 export interface FeatureHighlight {
   title: string;
@@ -12,47 +17,45 @@ interface CompareFeaturesProps {
   highlights: FeatureHighlight[];
 }
 
+/** Where QRdx is the stronger pick: a ruled grid of the highlights, rail to rail. */
 export function CompareFeatures({
   competitor,
   highlights,
 }: CompareFeaturesProps) {
   return (
-    <section className="w-full px-10 py-14 md:py-16">
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-2 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+    <section aria-labelledby="why-qrdx" className="flex w-full flex-col">
+      <SectionHeader eyebrow="Why QRdx" pattern="qr">
+        <h2 className={cn(SECTION_TITLE, "text-center")} id="why-qrdx">
           Why choose QRdx over {competitor}?
         </h2>
-        <p className="text-pretty text-muted-foreground">
+        <p className={cn(SECTION_LEDE, "text-center text-balance")}>
           The areas where QRdx is the stronger pick. The guide below also covers
           where {competitor} is the better choice.
         </p>
-      </div>
+      </SectionHeader>
 
       <ul
         className={cn(
-          "mx-auto mt-10 grid max-w-4xl gap-4",
+          "mx-6 grid gap-px bg-border",
           highlights.length % 2 === 0 && "md:grid-cols-2",
         )}
       >
         {highlights.map((highlight) => (
-          <li key={highlight.title}>
-            <Card className="h-full flex-row items-start gap-4 p-6 shadow-xs">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full border bg-muted/40">
-                <Tick
-                  aria-hidden
-                  className="size-4 text-foreground/80"
-                  strokeWidth={2}
-                />
-              </span>
-              <div className="flex flex-col gap-1.5">
-                <h3 className="font-semibold tracking-tight">
-                  {highlight.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
-                  {highlight.description}
-                </p>
-              </div>
-            </Card>
+          <li
+            className="flex items-start gap-4 bg-background px-4 py-6 md:px-6"
+            key={highlight.title}
+          >
+            <Tick
+              aria-hidden
+              className="mt-0.5 size-5 shrink-0 text-foreground/80"
+              strokeWidth={2}
+            />
+            <div className="flex flex-col gap-1.5">
+              <h3 className={ITEM_TITLE}>{highlight.title}</h3>
+              <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
+                {highlight.description}
+              </p>
+            </div>
           </li>
         ))}
       </ul>
