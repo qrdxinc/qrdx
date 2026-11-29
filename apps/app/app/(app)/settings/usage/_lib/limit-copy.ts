@@ -38,7 +38,7 @@ const WORDS: Record<MeterId, MeterWords> = {
     many: "active dynamic codes",
     short: "codes",
     room: "Archive one",
-    keeps: "Existing codes keep working.",
+    keeps: "Existing codes keep redirecting.",
   },
   landingPages: {
     one: "hosted page",

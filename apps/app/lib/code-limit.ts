@@ -19,7 +19,9 @@ import { getPlanForScope, getPlanLimits, type Plan } from "@/lib/plans";
 // The bonus is extra allowance, not a plan: it adds to a capped plan's
 // number and changes nothing on an unlimited one. Only the owner's own
 // workspace gets it, never a team. Like every limit here it only blocks
-// making new codes: codes made with it keep working if it's ever revoked.
+// making new codes: codes made with it keep redirecting if it's ever
+// revoked, though on Free from the freeze's effective date the ones over
+// the lower limit are then frozen (lib/freeze).
 
 /** A workspace's dynamic-code limit. */
 export interface DynamicCodeLimit {

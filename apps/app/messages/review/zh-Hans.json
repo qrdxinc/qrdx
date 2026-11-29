@@ -499,10 +499,6 @@
     "source": "930072f73e10",
     "status": "machine"
   },
-  "nav.proPreview.note": {
-    "source": "b541917bb822",
-    "status": "machine"
-  },
   "nav.proPreview.started": {
     "source": "4befaaf844e0",
     "status": "machine"
@@ -1443,10 +1439,6 @@
     "source": "fae7c6b28466",
     "status": "machine"
   },
-  "home.faq.items.guarantee.answer": {
-    "source": "966efbfe1372",
-    "status": "machine"
-  },
   "home.faq.items.compare.question": {
     "source": "027604fa4a53",
     "status": "machine"
@@ -2135,14 +2127,6 @@
     "source": "e4dd2160a2c8",
     "status": "machine"
   },
-  "pricing.guarantee.promises.limits.title": {
-    "source": "db5c844f03ae",
-    "status": "machine"
-  },
-  "pricing.guarantee.promises.limits.body": {
-    "source": "500f9d21e414",
-    "status": "machine"
-  },
   "pricing.guarantee.promises.export.title": {
     "source": "7c8743780ca4",
     "status": "machine"
@@ -2175,16 +2159,8 @@
     "source": "91d6a02db01a",
     "status": "machine"
   },
-  "pricing.faq.items.cancel.answer": {
-    "source": "808cb0425bdb",
-    "status": "machine"
-  },
   "pricing.faq.items.refund.question": {
     "source": "895d605d64ef",
-    "status": "machine"
-  },
-  "pricing.faq.items.refund.answer": {
-    "source": "17aedeffc3df",
     "status": "machine"
   },
   "pricing.faq.items.paymentFails.question": {
@@ -2699,10 +2675,6 @@
     "source": "4118fb4fed0e",
     "status": "machine"
   },
-  "qrGenerator.hosted.plansNote": {
-    "source": "f1f6a23c8ccf",
-    "status": "machine"
-  },
   "qrGenerator.hosted.staticLink": {
     "source": "7f6a01ce1046",
     "status": "machine"
@@ -2799,10 +2771,6 @@
     "source": "f3e39c43816c",
     "status": "machine"
   },
-  "seoTopics.industries.intro2": {
-    "source": "9a365c8edefa",
-    "status": "machine"
-  },
   "seoTopics.industries.placementsTitle": {
     "source": "6a02b457ec74",
     "status": "machine"
@@ -2845,10 +2813,6 @@
   },
   "seoTopics.industries.faq.cancelQuestion": {
     "source": "cd95d39ea2dd",
-    "status": "machine"
-  },
-  "seoTopics.industries.faq.cancelAnswer": {
-    "source": "828a63a879aa",
     "status": "machine"
   },
   "seoTopics.placements.hubName": {
@@ -2969,10 +2933,6 @@
   },
   "seoTopics.topic.typesTitle": {
     "source": "34a0c7e096b0",
-    "status": "machine"
-  },
-  "seoTopics.topic.typesDescription": {
-    "source": "0a534dc031a1",
     "status": "machine"
   },
   "seoTopics.topic.sizingTitle": {
@@ -6571,10 +6531,6 @@
     "source": "c2a9f926960a",
     "status": "machine"
   },
-  "guarantee.metaDescription": {
-    "source": "e656e5ea7ca7",
-    "status": "machine"
-  },
   "guarantee.crumb": {
     "source": "cc813935fc0f",
     "status": "machine"
@@ -6611,40 +6567,20 @@
     "source": "614758ba46cb",
     "status": "machine"
   },
-  "guarantee.scenarios.cancel.outcome": {
-    "source": "960360c04b16",
-    "status": "machine"
-  },
   "guarantee.scenarios.failed.when": {
     "source": "3636047e97c3",
-    "status": "machine"
-  },
-  "guarantee.scenarios.failed.outcome": {
-    "source": "18ff1bf49652",
     "status": "machine"
   },
   "guarantee.scenarios.downgrade.when": {
     "source": "efe1122a6b73",
     "status": "machine"
   },
-  "guarantee.scenarios.downgrade.outcome": {
-    "source": "f3b5c156d953",
-    "status": "machine"
-  },
   "guarantee.scenarios.limit.when": {
     "source": "f0e09e8bc205",
     "status": "machine"
   },
-  "guarantee.scenarios.limit.outcome": {
-    "source": "994473ba33d5",
-    "status": "machine"
-  },
   "guarantee.scenarios.team.when": {
     "source": "8cede8302ce9",
-    "status": "machine"
-  },
-  "guarantee.scenarios.team.outcome": {
-    "source": "3e267df73499",
     "status": "machine"
   },
   "guarantee.scenarios.ended.when": {
@@ -6667,20 +6603,12 @@
     "source": "2197d8b81a9b",
     "status": "machine"
   },
-  "guarantee.moneyBack": {
-    "source": "88055c875609",
-    "status": "machine"
-  },
   "guarantee.moneyBackLink": {
     "source": "54bd838dbc15",
     "status": "machine"
   },
   "guarantee.exceptionTitle": {
     "source": "1c9ec99f6cf8",
-    "status": "machine"
-  },
-  "guarantee.exception": {
-    "source": "7e5556544242",
     "status": "machine"
   },
   "guarantee.questions": {
@@ -9037,10 +8965,6 @@
   },
   "dynamicQrCode.guaranteeTitle": {
     "source": "76a42c7626c8",
-    "status": "machine"
-  },
-  "dynamicQrCode.guaranteeBody": {
-    "source": "fef058bf9b44",
     "status": "machine"
   },
   "dynamicQrCode.guaranteeLink": {
@@ -26967,10 +26891,6 @@
     "source": "6257c26c1222",
     "status": "machine"
   },
-  "app.dashboard.codes.usage.archivedNote": {
-    "source": "6e037017fd54",
-    "status": "machine"
-  },
   "app.dashboard.codes.usage.newCode": {
     "source": "3edce074d607",
     "status": "machine"
@@ -27891,10 +27811,6 @@
     "source": "7ea27c63aff1",
     "status": "machine"
   },
-  "app.dashboard.settings.usage.page.limitsOnlyStopNewThings": {
-    "source": "a17f75ff8395",
-    "status": "machine"
-  },
   "app.dashboard.settings.usage.page.usage": {
     "source": "8d59829c1e15",
     "status": "machine"
@@ -27917,10 +27833,6 @@
   },
   "app.dashboard.settings.usage.page.proPreview.endsOn": {
     "source": "138801b49890",
-    "status": "machine"
-  },
-  "app.dashboard.settings.usage.page.proPreview.whenItEnds": {
-    "source": "1d262533c097",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.buyToKeep": {

@@ -28,6 +28,7 @@ import { changedFields } from "@/ee/audit-log/metadata";
 import { recordAuditEvent } from "@/ee/audit-log/record";
 import { contentTypeForDestination } from "@/lib/dynamic-content";
 import { HttpError } from "@/lib/error-response";
+import { assertNotFrozen } from "@/lib/freeze/server";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { screenUrlChange } from "@/lib/safety/destinations";
 import { assertNotModerated } from "@/lib/safety/holds";
@@ -252,6 +253,8 @@ export async function restoreCodeVersion(
   const current = await findLiveCode(scope, codeId);
   // An older version is what the code opened before QRdx switched it off.
   await assertNotModerated(current);
+  // Frozen over a Free limit (lib/freeze): a restore is an edit too.
+  await assertNotFrozen(scope, current);
   const [version] = await db
     .select()
     .from(qrCodeVersion)

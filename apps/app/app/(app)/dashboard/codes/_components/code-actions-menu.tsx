@@ -16,6 +16,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuSub,
@@ -84,6 +85,7 @@ import { type CodeImageFormat, downloadCodeQr } from "./code-qr";
 import { MoveToFolderDialog } from "./folder-dialogs";
 import { MoveToWorkspaceDialog } from "./move-workspace-dialog";
 import { NotesDialog } from "./notes-dialog";
+import { codeMenuState } from "./row-state";
 import { ShareStatsDialog } from "./share-stats-dialog";
 import { TagsDialog } from "./tag-dialogs";
 import { useOpenInPlayground } from "./use-open-in-playground";
@@ -133,7 +135,11 @@ export function CodeActionsMenu({
   const ids = [code.id];
   const archived = code.archivedAt !== null;
   const trashed = Boolean(code.deletedAt);
-  const paused = Boolean(code.pausedAt);
+  // A frozen code (lib/freeze) offers nothing the server refuses: no edit
+  // of its link, design or settings; pause, resume, archive, export and
+  // delete stay (row-state.ts).
+  const menu = codeMenuState(code, canWrite);
+  const { paused } = menu;
 
   const toggleArchived = () =>
     run(() => setQrCodesArchived({ ids, archived: !archived }), {
@@ -215,13 +221,14 @@ export function CodeActionsMenu({
 
   const listItem = isListItem(code) ? code : null;
   // Move and tags need the list's folders and tags; a trashed code has none.
+  const writable: RowAction[] = listItem
+    ? ["edit", "copy", "duplicate", "move", "tags", "archive", "trash"]
+    : ["edit", "copy", "duplicate", "archive", "trash"];
   const available: RowAction[] = trashed
     ? []
     : !canWrite
       ? ["copy"]
-      : listItem
-        ? ["edit", "copy", "duplicate", "move", "tags", "archive", "trash"]
-        : ["edit", "copy", "duplicate", "archive", "trash"];
+      : writable.filter((action) => menu.editable || action !== "edit");
   const handlers: Record<RowAction, () => void> = {
     edit: () => openCodeBuilder({ mode: "edit", code }),
     copy: copyLink,
@@ -402,29 +409,38 @@ export function CodeActionsMenu({
           className="w-60"
           onKeyDown={onMenuKeyDown}
         >
-          <DropdownMenuItem onSelect={handlers.edit}>
-            <Pencil /> {t("editLinkValue")} {keyHint("edit")}
-          </DropdownMenuItem>
+          {menu.frozen && (
+            <DropdownMenuLabel className="text-muted-foreground font-normal">
+              {t("frozen")}
+            </DropdownMenuLabel>
+          )}
+          {menu.editable && (
+            <DropdownMenuItem onSelect={handlers.edit}>
+              <Pencil /> {t("editLinkValue")} {keyHint("edit")}
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onSelect={copyLink}>
             <Link21 /> {t("copyShortLinkValue")} {keyHint("copy")}
           </DropdownMenuItem>
           {showAnalyticsLink && (
-            <>
-              <DropdownMenuItem asChild>
-                <Link href={codeTabHref(workspaceSlug, code.id, "analytics")}>
-                  <ChartNoAxesCombined /> {t("viewAnalytics")}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href={codeTabHref(workspaceSlug, code.id, "settings")}>
-                  <Setting2 /> {t("codeSettings")}
-                </Link>
-              </DropdownMenuItem>
-            </>
+            <DropdownMenuItem asChild>
+              <Link href={codeTabHref(workspaceSlug, code.id, "analytics")}>
+                <ChartNoAxesCombined /> {t("viewAnalytics")}
+              </Link>
+            </DropdownMenuItem>
           )}
-          <DropdownMenuItem onSelect={() => openInPlayground(code)}>
-            <Palette /> {t("editDesignInPlayground")}
-          </DropdownMenuItem>
+          {showAnalyticsLink && menu.editable && (
+            <DropdownMenuItem asChild>
+              <Link href={codeTabHref(workspaceSlug, code.id, "settings")}>
+                <Setting2 /> {t("codeSettings")}
+              </Link>
+            </DropdownMenuItem>
+          )}
+          {menu.editable && (
+            <DropdownMenuItem onSelect={() => openInPlayground(code)}>
+              <Palette /> {t("editDesignInPlayground")}
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem
             onSelect={() => openInPlayground(code, { print: true })}
           >
@@ -503,7 +519,7 @@ export function CodeActionsMenu({
             <Share /> {t("shareAnalytics")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          {listItem && (
+          {menu.pausable && (
             <DropdownMenuItem onSelect={togglePaused}>
               {paused ? (
                 <>

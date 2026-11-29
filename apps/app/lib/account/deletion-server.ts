@@ -2,6 +2,10 @@ import "server-only";
 
 import { ownWorkspaceId } from "@repo/auth/own-workspace-id";
 import { auth } from "@repo/auth/server";
+import {
+  beforeWorkspacePlanChange,
+  notifyWorkspacePlanChange,
+} from "@repo/auth/workspace-plan-change";
 import { SUPPORT_EMAIL } from "@repo/config";
 import {
   barcode,
@@ -435,8 +439,20 @@ export async function executeAccountDeletion({
   // 7. The account. Sessions, linked accounts, memberships, codes (their
   //    short links then show "not found"), pages, scans, tokens and the rest
   //    cascade with the user row; subscriptions have no cascade.
+  // The memberships that go with the user row can end a team's paid plan
+  // (a Pro preview; a subscription is cancelled above): snapshotted before,
+  // re-checked after (lib/freeze/billing.ts).
+  const handedOver = plan.teams.flatMap((team) =>
+    team.action === "hand-over" ? [team.organizationId] : [],
+  );
+  for (const organizationId of handedOver) {
+    await beforeWorkspacePlanChange(organizationId);
+  }
   await db.delete(subscription).where(eq(subscription.userId, userId));
   await db.delete(userTable).where(eq(userTable.id, userId));
+  for (const organizationId of handedOver) {
+    await notifyWorkspacePlanChange(organizationId);
+  }
 
   // 8. Storage and domains, best effort: the account is already gone.
   if (getCustomDomainMode() === "vercel") {

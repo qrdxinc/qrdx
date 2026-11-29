@@ -18,6 +18,7 @@ import {
   SECTION_TITLE,
 } from "@/components/sections/type-scale";
 import type { Messages } from "@/lib/i18n/messages";
+import { PRODUCT_FACTS } from "@/lib/product-facts";
 import en from "@/messages/en.json";
 
 /** "Never-Hostage" is never translated; "Guarantee" is (messages/glossary.json). */
@@ -99,7 +100,9 @@ export function GuaranteeBlock({ className }: { className?: string }) {
                 {t(`promises.${promise.key}.title`)}
               </h3>
               <p className="text-sm leading-relaxed text-pretty text-muted-foreground">
-                {t(`promises.${promise.key}.body`)}
+                {t(`promises.${promise.key}.body`, {
+                  freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+                })}
               </p>
             </div>
           </li>

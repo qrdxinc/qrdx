@@ -3,6 +3,8 @@ import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { after, type NextRequest } from "next/server";
 import { CUSTOM_DOMAIN_HEADER } from "@/app/(app)/dashboard/domains/_lib/hostname";
+import { isFrozenCode } from "@/lib/freeze/read";
+import { resyncAfterFrozenScan } from "@/lib/freeze/server";
 import { scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 // NFC taps: `?nfc` on the short link marks the scan as a tap (lib/nfc/links.ts).
 import { scanSourceOf } from "@/lib/nfc/links";
@@ -118,7 +120,7 @@ async function scanStatusPage(
 export async function resolveShortLink(
   request: NextRequest,
   lookup: ShortLinkLookup,
-  { record }: { record: boolean },
+  { record: wanted }: { record: boolean },
 ): Promise<Response> {
   if ("slug" in lookup && !isValidSlug(lookup.slug)) {
     return scanStatusPage(request, "not-found");
@@ -173,23 +175,45 @@ export async function resolveShortLink(
   const scanId = createScanId();
   // resolveDestination sets `variant`; the scan is recorded after the response.
   const routingContext: RoutingContext = { scanId, now };
+  // A code frozen over a Free limit (lib/freeze) redirects exactly as any
+  // other; only the scan isn't recorded. The read (lib/freeze/read.ts,
+  // "not frozen" on any failure) runs after the response, where the scan
+  // is recorded, so no redirect waits on it; only a code that asks
+  // scanners for their location reads it first, since that step is part of
+  // the response. A frozen row can be stale after a plan change with no
+  // event: the workspace is brought in line after the response, so the
+  // next scan counts.
+  const workspace = {
+    userId: code.userId,
+    organizationId: code.organizationId,
+  };
+  const readFrozen = () => isFrozenCode(code.id).catch(() => false);
   // Precise location (lib/scan-location/server.ts): only codes whose owner
   // turned it on look any further (plan check, step page, cookie); every
   // other scan goes on exactly as before.
-  const askLocation =
-    record &&
+  const mayAskLocation =
+    wanted &&
     lifecycle.action === "allow" &&
     asksPreciseLocation(code.pixels) &&
-    isRecordableVisit(request.headers) &&
+    isRecordableVisit(request.headers);
+  const frozenBefore = mayAskLocation ? await readFrozen() : null;
+  const askLocation =
+    frozenBefore === false &&
     (await canAskPreciseLocation(code).catch((error) => {
       console.error("Precise location check failed:", error);
       return false;
     }));
-  if (record) {
+  if (wanted) {
     const qrCodeId = code.id;
-    // Runs after the response is sent, so scanning never waits on analytics.
-    after(() =>
-      recordScan(qrCodeId, request, {
+    // Runs after the response is sent, so scanning never waits on the
+    // frozen read or on analytics.
+    after(async () => {
+      const frozen = frozenBefore ?? (await readFrozen());
+      if (frozen) {
+        await resyncAfterFrozenScan(workspace);
+        return;
+      }
+      await recordScan(qrCodeId, request, {
         scanId,
         now,
         variant: routingContext.variant,
@@ -197,8 +221,8 @@ export async function resolveShortLink(
         locationAsked: askLocation,
       }).catch((error) => {
         console.error("Failed to record scan:", error);
-      }),
-    );
+      });
+    });
   }
 
   if (lifecycle.action === "gate") {

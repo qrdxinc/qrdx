@@ -26,6 +26,7 @@ import {
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { dynamicCodeLimit } from "@/lib/code-limit";
 import { HttpError } from "@/lib/error-response";
+import { resyncFreeze } from "@/lib/freeze/server";
 import { noteLimitUsage } from "@/lib/limit-notices";
 import { can } from "@/lib/permissions";
 import { assertCan } from "@/lib/permissions-server";
@@ -953,7 +954,10 @@ export async function setCodeTags(
 
 /**
  * Paused codes send visitors to the owner's fallback URL or a neutral
- * "paused" page (lib/redirect/lifecycle.ts). Available on every plan.
+ * "paused" page (lib/redirect/lifecycle.ts). Available on every plan, and
+ * on codes frozen over a Free limit too (lib/freeze): pausing and resuming
+ * change nothing about a code's destination, design or options, and a
+ * printed code must always be resumable.
  */
 export async function setPaused(
   scope: ActiveScope,
@@ -1017,6 +1021,8 @@ export async function setArchived(
       .where(and(codesWhere(scope, ids), isNull(qrCode.archivedAt)))
       .returning(CODE_NAME);
     recordAuditEvent(scope, codeEvents("code.archived", changed));
+    // Archiving down to the limit thaws frozen codes (lib/freeze).
+    if (changed.length > 0) await resyncFreeze(scope);
     return updatedCount(changed);
   }
   const where = and(codesWhere(scope, ids), isNotNull(qrCode.archivedAt));
@@ -1042,6 +1048,7 @@ export async function setArchived(
         .where(inArray(qrCode.id, changedIds)),
   );
   recordAuditEvent(scope, () => codeEventsByIds("code.unarchived", changed));
+  if (changed.length > 0) await resyncFreeze(scope);
   return { updated: changed.length };
 }
 
@@ -1053,6 +1060,8 @@ export async function trashCodes(scope: ActiveScope, ids: string[]) {
     .where(and(codesWhere(scope, ids), deletableWhere(scope)))
     .returning(CODE_NAME);
   recordAuditEvent(scope, codeEvents("code.trashed", rows));
+  // Trashing down to the limit thaws frozen codes (lib/freeze).
+  if (rows.length > 0) await resyncFreeze(scope);
   return { updated: rows.length, skipped: ids.length - rows.length };
 }
 
@@ -1080,6 +1089,7 @@ export async function restoreCodes(scope: ActiveScope, ids: string[]) {
         .where(inArray(qrCode.id, changedIds)),
   );
   recordAuditEvent(scope, () => codeEventsByIds("code.restored", changed));
+  if (changed.length > 0) await resyncFreeze(scope);
   return { updated: changed.length };
 }
 

@@ -25,6 +25,7 @@ import { codeActionText } from "@/lib/code-actions/messages-server";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import { HttpError } from "@/lib/error-response";
 import { isFeatureAvailable } from "@/lib/feature-availability";
+import { assertNotFrozen } from "@/lib/freeze/server";
 import { baseUrl } from "@/lib/metadata";
 import { assertCan } from "@/lib/permissions-server";
 import {
@@ -63,6 +64,7 @@ export type MarketingErrorCode =
   | "VALIDATION_ERROR"
   | "NOT_FOUND"
   | "PLAN_REQUIRED"
+  | "CODE_FROZEN"
   | "RATE_LIMITED"
   | "UNSAFE_DESTINATION"
   | "UNKNOWN_ERROR";
@@ -96,6 +98,7 @@ export interface CodeMarketingSettings {
 const KNOWN_CODES = new Set<string>([
   "NOT_FOUND",
   "PLAN_REQUIRED",
+  "CODE_FROZEN",
   "RATE_LIMITED",
   "UNSAFE_DESTINATION",
 ]);
@@ -215,6 +218,8 @@ const codeColumns = {
   routing: qrCode.routing,
   utm: qrCode.utm,
   pixels: qrCode.pixels,
+  // Frozen over a Free limit (lib/freeze): no setting of it changes.
+  frozenAt: qrCode.frozenAt,
 };
 
 function scopeWhere(scope: ActiveScope): SQL {
@@ -397,6 +402,8 @@ async function saveColumn(
     Pick<typeof qrCode.$inferInsert, "routing" | "utm" | "pixels" | "isActive">
   >,
 ): Promise<CodeMarketingSettings> {
+  // Frozen over a Free limit (lib/freeze): routing, UTM and pixels stay.
+  await assertNotFrozen(scope, row);
   await snapshotCodeVersion(row.id, scope.userId);
   const [updated] = await db
     .update(qrCode)

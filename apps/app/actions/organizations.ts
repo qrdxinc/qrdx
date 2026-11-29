@@ -3,6 +3,10 @@
 import { isOwnWorkspaceOf } from "@repo/auth/own-workspace-id";
 import { auth } from "@repo/auth/server";
 import {
+  beforeWorkspacePlanChange,
+  notifyWorkspacePlanChange,
+} from "@repo/auth/workspace-plan-change";
+import {
   WORKSPACE_SLUG_PATTERN,
   workspaceSlugProblem,
 } from "@repo/auth/workspace-rules";
@@ -716,10 +720,15 @@ export async function leaveTeam(input: {
       return refuse(RATE_LIMITED);
     }
 
+    // The plugin's leave endpoint fires no member hook: the plan is
+    // snapshotted and re-checked here (a paying owner leaving can move the
+    // team to Free; lib/freeze).
+    await beforeWorkspacePlanChange(parsed.data.organizationId);
     await auth.api.leaveOrganization({
       headers: await headers(),
       body: { organizationId: parsed.data.organizationId },
     });
+    await notifyWorkspacePlanChange(parsed.data.organizationId);
 
     revalidateTeam();
     return { ok: true, data: null };

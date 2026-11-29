@@ -44,6 +44,7 @@ import {
 } from "@/lib/dynamic-content";
 import { HttpError } from "@/lib/error-response";
 import { formatCount } from "@/lib/format-count";
+import { assertNotFrozen, resyncFreeze } from "@/lib/freeze/server";
 import { canStillEarnFromInvites } from "@/lib/invites/bonus";
 import { noteDynamicCodesCreated } from "@/lib/invites/qualify";
 import { noteLimitUsage } from "@/lib/limit-notices";
@@ -59,6 +60,7 @@ import {
 } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
+import { type EndedState, endedReason } from "@/lib/redirect/lifecycle";
 import { enforceRateLimits } from "@/lib/request-guards";
 import { signInPath } from "@/lib/safe-redirect";
 import { screenNewCodes, screenUrlChange } from "@/lib/safety/destinations";
@@ -277,11 +279,25 @@ export interface QrCodeView {
    */
   paused?: boolean;
   /**
+   * Not redirecting because of its own options (lib/redirect/lifecycle.ts
+   * endedReason): not started yet, expired, or its scan cap reached. Shown
+   * next to the status, apart from the pause.
+   */
+  ended?: EndedState | null;
+  /**
    * Switched off ("disabled") only while a safety check runs: a new
    * account's address waits for a person (lib/safety/holds.ts), not a
    * moderation decision. Dashboard wording only; never in the REST API.
    */
   heldForReview?: boolean;
+  /**
+   * Frozen over a Free limit (lib/freeze): it keeps redirecting, but its
+   * destination, design and options can't be changed and its scans aren't
+   * recorded, until the workspace upgrades, archives down to the limit or
+   * keeps this code instead of another. Every edit path answers
+   * CODE_FROZEN for it.
+   */
+  frozen?: boolean;
 }
 
 type QrCodeRow = typeof qrCode.$inferSelect;
@@ -322,6 +338,8 @@ export function toCodeView(
     createdBy: row.userId,
     preciseLocation: asksPreciseLocation(row.pixels),
     paused: row.pausedAt !== null,
+    ended: endedReason({ ...row, pausedAt: null }) as EndedState | null,
+    frozen: Boolean(row.frozenAt),
   };
 }
 
@@ -1318,7 +1336,8 @@ async function slugChange(
 }
 
 /**
- * Destination, title and design stay editable on any plan ("codes never die").
+ * Destination, title and design stay editable on any plan, except on a code
+ * frozen over a Free limit (lib/freeze).
  * Moving a code to a custom domain needs Pro; back to the default link never does.
  * Choosing a new back-half needs Pro and changes the link.
  */
@@ -1329,6 +1348,8 @@ export async function updateCode(
 ): Promise<QrCodeView> {
   assertCan(scope, "content.write");
   const current = await findCodeRow(scope, id);
+  // Frozen over a Free limit (lib/freeze): nothing about it changes.
+  await assertNotFrozen(scope, current);
 
   const values: Partial<typeof qrCode.$inferInsert> = {};
   let hold: HoldRequest | null = null;
@@ -1473,6 +1494,8 @@ export async function setCodeArchived(
     scope,
     codeEvents(archived ? "code.archived" : "code.unarchived", [row]),
   );
+  // Archiving down to the limit thaws frozen codes (lib/freeze).
+  if (Number.isFinite(codeLimit)) await resyncFreeze(scope);
   return toOneCodeView(row);
 }
 
@@ -1496,5 +1519,7 @@ export async function deleteCode(
   }
   await db.delete(qrCode).where(and(eq(qrCode.id, id), scopeWhere(scope)));
   recordAuditEvent(scope, codeEvents("code.deleted", [current]));
+  // Deleting down to the limit thaws frozen codes (lib/freeze).
+  if (!current.archivedAt) await resyncFreeze(scope);
   return { id };
 }

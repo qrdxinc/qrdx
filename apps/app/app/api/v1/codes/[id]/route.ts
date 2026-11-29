@@ -46,7 +46,8 @@ const handleGET = withApiQuotaHeaders(
 );
 
 /**
- * Destination, title and style stay editable on every plan; `archived`
+ * Destination, title and style stay editable on every plan, except on a
+ * code frozen over a Free limit (lib/freeze: CODE_FROZEN); `archived`
  * toggles redirects; `kind` switches between a website link and a hosted
  * page (code-kind.ts), before the other fields apply.
  */

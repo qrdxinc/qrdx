@@ -39,6 +39,7 @@ const KNOWN_CODES = new Set<string>([
   "FORBIDDEN",
   "LIMIT_REACHED",
   "PLAN_REQUIRED",
+  "CODE_FROZEN",
   "RATE_LIMITED",
   "DOMAIN_NOT_VERIFIED",
   "UNSAFE_DESTINATION",
@@ -77,7 +78,8 @@ async function failure(
         code: KNOWN_CODES.has(error.code)
           ? (error.code as QrCodeErrorCode)
           : "UNKNOWN_ERROR",
-        message: error.message,
+        // Said in the person's language when it's one of ours (a frozen code).
+        message: ownMessage(ENGLISH, text, error.message),
         // The limit gate's invite line (qr-codes.ts withInviteOffer).
         ...(error.code === "LIMIT_REACHED" && error.data?.invite === true
           ? { invite: true as const }

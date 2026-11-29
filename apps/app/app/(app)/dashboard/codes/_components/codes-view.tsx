@@ -40,6 +40,7 @@ import {
   requireDashboardScope,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { getDomainOptions } from "@/app/(app)/dashboard/domains/_lib/domains";
+import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { loadPage } from "@/lib/paging";
 import { can } from "@/lib/permissions";
@@ -50,6 +51,7 @@ import { CodesHeader } from "./codes-header";
 import { CodesList } from "./codes-list";
 import { CodesToolbar } from "./codes-toolbar";
 import { formatNumber } from "./format";
+import { FrozenNotice } from "./frozen-notice";
 import { ListDisplayProvider } from "./list-display";
 import { NewCodeButton, UsageMeter } from "./usage";
 
@@ -76,9 +78,12 @@ const STATUS_NOTES = {
  */
 export async function CodesView({
   basePath,
+  upgradeHref,
   searchParams,
 }: {
   basePath: string;
+  /** Plan & usage of the same workspace */
+  upgradeHref: string;
   searchParams: Promise<SearchParams>;
 }) {
   const t = await getAppTranslations("app.dashboard.codes.codesView");
@@ -86,14 +91,19 @@ export async function CodesView({
   const scope = await requireDashboardScope();
   const filters = parseCodesFilters(await searchParams);
 
-  const [usage, folders, tags, trashCount, settings] = await Promise.all([
-    getCodeUsage(scope),
-    listFolders(scope),
-    listTags(scope),
-    countTrash(scope),
-    // Row keys follow the shortcuts switch; unread, they stay on (the default).
-    getUserSettings().catch(() => null),
-  ]);
+  const [usage, folders, tags, trashCount, settings, freeze] =
+    await Promise.all([
+      getCodeUsage(scope),
+      listFolders(scope),
+      listTags(scope),
+      countTrash(scope),
+      // Row keys follow the shortcuts switch; unread, they stay on (the default).
+      getUserSettings().catch(() => null),
+      // Frozen codes (lib/freeze) are brought in line before the list reads
+      // them; nothing is read for a paid workspace, and a failure never
+      // fails the list.
+      readFreezeStatus(scope),
+    ]);
 
   // Ids from old links (deleted folder or tag) are dropped, not errors.
   const folder =
@@ -108,7 +118,11 @@ export async function CodesView({
 
   const pageSize = effective.size;
   // Past the last page (an old link, codes deleted since): the last page.
-  const { codes, total, page } = await loadPage(
+  const {
+    codes: loaded,
+    total,
+    page,
+  } = await loadPage(
     effective.page,
     (page) =>
       listCodes(scope, {
@@ -118,6 +132,12 @@ export async function CodesView({
       }),
     pageSize,
   );
+  // A row left frozen on a paid workspace heals where it matters (an edit,
+  // a scan, the webhook); the list never shows it as frozen meanwhile.
+  const codes =
+    usage.plan === "free"
+      ? loaded
+      : loaded.map((code) => ({ ...code, frozen: false }));
   const sparklines = Object.fromEntries(
     await getScanSparklines(codes.map((code) => code.id)),
   );
@@ -158,6 +178,12 @@ export async function CodesView({
             usage={usage}
           />
           <UsageMeter usage={usage} />
+          <FrozenNotice
+            chooseHref={`${basePath}/keep`}
+            freeze={freeze}
+            role={scope.role}
+            upgradeHref={upgradeHref}
+          />
 
           {brandNew ? (
             <Empty>

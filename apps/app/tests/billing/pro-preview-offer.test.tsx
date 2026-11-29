@@ -190,9 +190,12 @@ describe("the email before it ends", () => {
         intl: ENGLISH_EMAIL,
       }),
     );
-    expect(html).toContain("Your QRdx Pro preview ends on December 13, 2026");
+    expect(html).toContain("Your QRdx Pro preview ends on December 20, 2026");
     expect(html).toContain("Nothing is charged.");
     expect(html).toContain("your dynamic codes keep redirecting");
+    // The sample ends after the freeze's effective date, so the preview
+    // app shows the sentence about codes over the limit too.
+    expect(html).toContain("the rest keep redirecting but are frozen");
     expect(html).toContain(
       'href="https://qrdx.dev/pricing?interval=month&amp;from=pro_preview_email"',
     );

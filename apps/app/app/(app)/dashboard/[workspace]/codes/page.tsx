@@ -22,6 +22,7 @@ export default async function CodesPage({
     <CodesView
       basePath={workspaceHref(workspace, "/codes")}
       searchParams={searchParams}
+      upgradeHref={workspaceHref(workspace, "/settings/usage")}
     />
   );
 }

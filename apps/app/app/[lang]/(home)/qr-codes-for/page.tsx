@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
+import { PRODUCT_FACTS } from "@/lib/product-facts";
 import { industries, placements } from "@/lib/seo-content";
 import { localizedCollections } from "@/lib/seo-content/localized";
 import { HubPage } from "./_components/hub-page";
@@ -66,7 +67,9 @@ export default async function IndustriesHubPage() {
         },
         {
           question: t("faq.cancelQuestion"),
-          answer: t("faq.cancelAnswer"),
+          answer: t("faq.cancelAnswer", {
+            freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+          }),
         },
       ]}
     />

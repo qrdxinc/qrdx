@@ -2,6 +2,7 @@
 
 import { SUPPORT_EMAIL } from "@repo/config";
 import { Button } from "@repo/design-system/components/ui/button";
+import { cn } from "@repo/design-system/lib/utils";
 import {
   ArrowSwapHorizontal,
   ExportSquare as ExternalLink,
@@ -9,6 +10,7 @@ import {
   Edit2 as Pencil,
   Printer,
 } from "iconsax-reactjs";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
@@ -22,6 +24,9 @@ import { displayUrl } from "./format";
 import { StatusBadge } from "./status-badge";
 import { useOpenInPlayground } from "./use-open-in-playground";
 
+/** The help page behind "How it works" (apps/docs). */
+const HOW_IT_WORKS_HREF = "/docs/help/account-and-billing/never-hostage";
+
 const STATUS_NOTES = {
   archived:
     'Archived: scans show a "no longer active" page. Restore it from the menu to redirect again.',
@@ -32,28 +37,50 @@ const STATUS_NOTES = {
 /** Title, status and actions of the code page, above its tabs. */
 export function CodeHeader({ code }: { code: QrCodeView }) {
   const t = useTranslations("app.dashboard.codes.codeOverview");
+  const tNotice = useTranslations("app.dashboard.codes.frozenNotice");
   const inWorkspace = useWorkspaceHref();
   // Viewers and billing members read only (lib/permissions.ts).
   const canWrite = useCan("content.write");
+  // Owners and billing members run the plan.
+  const canUpgrade = useCan("billing.manage");
+  // Frozen over a Free limit (lib/freeze): the server refuses every edit,
+  // so the edit buttons give way to the note below and its two ways out.
+  const frozen = code.status === "active" && code.frozen === true;
+  const canEdit = canWrite && !frozen;
   // Website link ⇄ hosted page, same short link (code-kind.ts).
   const [changingType, setChangingType] = useState(false);
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      {/* The edit buttons go under the title on phones; a lone menu button
+          (nothing to edit) stays on the title's line. */}
+      <div
+        className={cn(
+          "flex gap-3",
+          canEdit
+            ? "flex-col sm:flex-row sm:items-start sm:justify-between"
+            : "items-start justify-between",
+        )}
+      >
         <div className="min-w-0 space-y-1">
           <div className="flex min-w-0 items-center gap-2">
             <h1 className="truncate text-xl font-bold md:text-2xl">
               {code.title || displayUrl(code.destinationUrl)}
             </h1>
-            <StatusBadge held={code.heldForReview} status={code.status} />
+            <StatusBadge
+              ended={code.ended}
+              frozen={code.frozen}
+              held={code.heldForReview}
+              paused={code.paused}
+              status={code.status}
+            />
           </div>
           <p className="text-muted-foreground truncate text-sm">
             {displayUrl(code.shortLink)}
           </p>
         </div>
         <div className="flex shrink-0 gap-1">
-          {canWrite && (
+          {canEdit && (
             <Button
               onClick={() => openCodeBuilder({ mode: "edit", code })}
               size="sm"
@@ -62,7 +89,7 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
               {t("editLink")}
             </Button>
           )}
-          {canWrite && (
+          {canEdit && (
             <Button
               onClick={() => setChangingType(true)}
               size="sm"
@@ -79,6 +106,38 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
           />
         </div>
       </div>
+      {frozen && (
+        <div className="bg-muted space-y-3 rounded-md p-3 text-sm">
+          <p>
+            {t("frozenNote")} {!canUpgrade && <>{tNotice("askUpgrade")} </>}
+            {!canWrite && <>{tNotice("askChoose")} </>}
+            <Link
+              className="text-foreground underline underline-offset-4"
+              href={HOW_IT_WORKS_HREF}
+            >
+              {t("howItWorks")}
+            </Link>
+          </p>
+          {(canUpgrade || canWrite) && (
+            <div className="flex flex-wrap gap-2">
+              {canUpgrade && (
+                <Button asChild size="sm" variant="outline">
+                  <Link href={inWorkspace("/settings/usage")}>
+                    {t("frozenUpgrade")}
+                  </Link>
+                </Button>
+              )}
+              {canWrite && (
+                <Button asChild size="sm" variant="outline">
+                  <Link href={inWorkspace("/codes/keep")}>
+                    {t("frozenChoose")}
+                  </Link>
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
       {code.status !== "active" && (
         <p className="bg-muted rounded-md p-3 text-sm">
           {code.status === "disabled" && code.heldForReview
@@ -176,15 +235,17 @@ export function CodeOverview({
               <Printer />
               {t("printReadyFile")}
             </Button>
-            <Button
-              className="w-full"
-              onClick={() => openInPlayground(code)}
-              size="sm"
-              variant="ghost"
-            >
-              <Palette />
-              {t("editDesignInPlayground")}
-            </Button>
+            {!(code.status === "active" && code.frozen) && (
+              <Button
+                className="w-full"
+                onClick={() => openInPlayground(code)}
+                size="sm"
+                variant="ghost"
+              >
+                <Palette />
+                {t("editDesignInPlayground")}
+              </Button>
+            )}
           </>
         )}
       </div>

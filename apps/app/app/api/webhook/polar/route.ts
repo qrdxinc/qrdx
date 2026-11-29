@@ -10,6 +10,10 @@ import { env } from "@/env";
 import { handleAffiliateWebhook } from "@/lib/affiliates/commissions";
 import { trackSubscriptionEvent } from "@/lib/analytics/subscription-events";
 import { sendBillingNotes } from "@/lib/email/billing-notes";
+import {
+  applyFreezeAfterBilling,
+  freezeSnapshotBefore,
+} from "@/lib/freeze/billing";
 
 function safeParseDate(value: string | Date | null | undefined): Date | null {
   if (!value) return null;
@@ -85,6 +89,10 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
       };
 
       const plansBefore = await plansBeforeBillingChange(userId);
+      // The workspaces this person pays for, before the change: a paid plan
+      // that ends here is stamped below and their codes brought in line
+      // (lib/freeze/billing.ts).
+      const freezeBefore = await freezeSnapshotBefore(userId);
       const [stored] = await db
         .insert(subscription)
         .values(subscriptionData)
@@ -130,12 +138,25 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
         });
       await recordPlanChanges(userId, plansBefore);
       // The failed-payment email or the new-customer note, after the
-      // response (lib/email/billing-notes.ts).
+      // response (lib/email/billing-notes.ts). Queued before the freeze
+      // step below, which may fail the delivery on purpose: on Polar's
+      // retry `before` already equals the new state and the note wouldn't
+      // be sent.
       if (stored) sendBillingNotes(before, { id: data.id, ...stored });
 
       // subscription_activated and subscription_canceled, after the response
       // (lib/analytics/subscription-events.ts).
       trackSubscriptionEvent(type, data);
+
+      // Only when this snapshot was saved: an older, redelivered one changes
+      // nothing, so it must not stamp a plan's end either.
+      if (stored) {
+        await applyFreezeAfterBilling(userId, freezeBefore, {
+          endedAt: subscriptionData.endedAt,
+          modifiedAt,
+          pastDueSinceBefore: before?.pastDueSince ?? null,
+        });
+      }
 
       console.log("Processed Polar webhook:", {
         type,

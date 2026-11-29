@@ -39,6 +39,7 @@ export type LandingPageErrorCode =
   | "CONFLICT"
   | "PAYLOAD_TOO_LARGE"
   | "UNSAFE_DESTINATION"
+  | "CODE_FROZEN"
   | "UNKNOWN_ERROR";
 
 export type LandingPageActionResult<T> =
@@ -58,6 +59,7 @@ const KNOWN_CODES = new Set<string>([
   "CONFLICT",
   "PAYLOAD_TOO_LARGE",
   "UNSAFE_DESTINATION",
+  "CODE_FROZEN",
 ]);
 
 const publishLimiter = createRateLimiter({
