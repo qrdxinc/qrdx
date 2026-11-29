@@ -76,7 +76,10 @@ export function AsciiFrames({
     let disposed = false;
     let loading = false;
     let unmount: (() => void) | null = null;
-    const stop = observeVisibility(
+    // Without IntersectionObserver the callback runs before observeVisibility
+    // returns, so `stop` has to exist (as a no-op) by then.
+    let stop: () => void = () => undefined;
+    stop = observeVisibility(
       wrap,
       (near) => {
         if (!near || loading) return;
