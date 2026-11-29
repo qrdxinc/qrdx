@@ -71,6 +71,7 @@ export function SignInPage({
         }
         options={options}
         redirectTo={next}
+        showMark={false}
         Title={Heading}
       />
     </AuthFrame>
