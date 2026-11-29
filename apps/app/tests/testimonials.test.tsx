@@ -124,6 +124,15 @@ describe("the section", () => {
     expect(html).toBe("");
   });
 
+  it("renders nothing in a production build outside Vercel (self-hosted)", async () => {
+    vi.stubEnv("VERCEL_ENV", undefined);
+    vi.stubEnv("NODE_ENV", "production");
+    const { TestimonialsSection } = await import(
+      "@/components/sections/home/testimonials-section"
+    );
+    expect(render(createElement(TestimonialsSection))).toBe("");
+  });
+
   it("in production shows approved posts only, never a draft, even when forced", async () => {
     vi.stubEnv("VERCEL_ENV", "production");
     const { TestimonialsSection } = await import(

@@ -133,6 +133,9 @@ export function HeroEditor() {
     label: t(`logos.${key}`),
   }));
   const [picks, setPicks] = useState<EditorPicks>(START);
+  // The preview is announced only once the visitor drives it: the idle
+  // loop's keystrokes and picks would otherwise be read out one by one.
+  const [touched, setTouched] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   // "running" while the loop may play; "stopped" once the visitor touched it.
   const loop = useRef({
@@ -145,7 +148,12 @@ export function HeroEditor() {
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || prefersReducedMotion()) return;
+    if (!root) return;
+    // No loop under reduced motion, so the preview is the visitor's from the start.
+    if (prefersReducedMotion()) {
+      setTouched(true);
+      return;
+    }
     const state = loop.current;
     const actions = buildTimeline();
     const set: Setter = (next) => setPicks((prev) => ({ ...prev, ...next }));
@@ -174,6 +182,7 @@ export function HeroEditor() {
       if (state.visible && !state.hovered && !document.hidden) step();
     };
     const stop = () => {
+      setTouched(true);
       if (state.stopped) return;
       state.stopped = true;
       clear();
@@ -314,7 +323,7 @@ export function HeroEditor() {
           )}
         >
           <div
-            aria-live="polite"
+            aria-live={touched ? "polite" : "off"}
             className="relative flex aspect-square w-full max-w-64 items-center justify-center [&_svg]:size-full"
           >
             {trimmed ? (

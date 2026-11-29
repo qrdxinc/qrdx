@@ -24,8 +24,15 @@ import { FeatureOrnament } from "./feature-ornament";
 // the real post (spec 9). What shows depends on the build:
 // lib/testimonials.ts keeps the rules and the data; this only draws.
 
-/** Whether this build is the production site (Vercel sets VERCEL_ENV). */
-const isProduction = () => env.VERCEL_ENV === "production";
+/**
+ * Whether this build counts as production: Vercel's production deployment,
+ * or any production build outside Vercel (a self-hosted one has no
+ * VERCEL_ENV). Drafts show only on Vercel's previews and in development.
+ */
+const isProduction = () =>
+  env.VERCEL_ENV === undefined
+    ? process.env.NODE_ENV === "production"
+    : env.VERCEL_ENV === "production";
 
 function NetworkMark({ network }: { network: Testimonial["network"] }) {
   if (network === "x") return <XLogo size={14} />;

@@ -3,9 +3,10 @@
 // named people, each linked to the real post. An entry goes live only once
 // the person has approved it, and the record of that approval lives here.
 //
-// Rules, which tests/testimonials.test.ts enforces:
-// - Production renders only entries with `approved: true` and a `postUrl`,
-//   and the section is absent while fewer than three qualify.
+// Rules, which tests/testimonials.test.tsx enforces:
+// - Production (Vercel's production deployment, or a production build
+//   anywhere else) renders only entries with `approved: true` and a
+//   `postUrl`, and the section is absent while fewer than three qualify.
 // - A draft (`draft: true`) renders only outside production, labelled
 //   "Draft, awaiting approval". The six drafts below were written on 29
 //   November 2026 as starting points to send to each person; each person

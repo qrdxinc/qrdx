@@ -63,13 +63,11 @@ export function ScanScoreDemo() {
   useDemoLoop(
     ref,
     () => {
-      setInk((current) => {
-        const next =
-          INK_KEYS[(INK_KEYS.indexOf(current) + 1) % INK_KEYS.length] ??
-          "black";
-        return next;
-      });
-      signalFeature("scan-score");
+      const next =
+        INK_KEYS[(INK_KEYS.indexOf(ink) + 1) % INK_KEYS.length] ?? "black";
+      setInk(next);
+      // The ornament's scan plays once per round of inks, from black.
+      if (next === "black") signalFeature("scan-score");
       return STEP_MS;
     },
     { delay: STEP_MS },

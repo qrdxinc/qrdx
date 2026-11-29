@@ -167,7 +167,8 @@ function Copy({
 /**
  * A feature as a row of two cells: the words (two fifths from lg) and the
  * demo (three fifths), the ornament under the words. `reverse` puts the
- * demo first from lg; below lg the words always come first.
+ * demo first from lg; below lg the words always come first. Each row is
+ * its own grid, so reordering its cells never moves them into another row.
  */
 function FeatureRow({
   feature,
@@ -179,7 +180,7 @@ function FeatureRow({
   reverse?: boolean;
 }) {
   return (
-    <>
+    <div className="grid gap-px bg-border lg:grid-cols-5">
       <div
         className={cn(
           cellClass,
@@ -195,7 +196,7 @@ function FeatureRow({
         <FeatureOrnament name={feature.ornament} className="mt-auto pt-8" />
       </div>
       <div className={cn(cellClass, "flex flex-col lg:col-span-3")}>{demo}</div>
-    </>
+    </div>
   );
 }
 
@@ -212,8 +213,8 @@ function FeatureTile({ feature }: { feature: Feature }) {
   );
 }
 
-/** The ruled grid of a section's cells, rail to rail, under the header's rule. */
-const ROWS = cn(RAIL_INSET, "grid gap-px bg-border lg:grid-cols-5");
+/** A section's rows, rail to rail, under the header's rule, a hairline apart. */
+const ROWS = cn(RAIL_INSET, "grid gap-px bg-border");
 
 /** Keep it working: the dynamic code, printed once, its link edited after. */
 export function KeepWorkingSection() {
@@ -298,6 +299,7 @@ export function BuildSection() {
           feature={DEVELOPERS}
           demo={
             <DeveloperTabs
+              label={t("developers.tabs.label")}
               labels={{
                 api: t("developers.tabs.api"),
                 mcp: t("developers.tabs.mcp"),

@@ -31,18 +31,19 @@ const waits: Record<number, number> = {
   [STEP_THEME + 1]: 1400,
 };
 
+// The page's two looks, in the site's own greys and its one accent.
 const THEMES = {
-  paper: {
-    page: "bg-[#f7f5ef] text-[#1c1a17]",
-    muted: "bg-[#1c1a17]/10",
-    button: "bg-[#1c1a17] text-[#f7f5ef]",
-    map: "bg-[#e6e2d6]",
+  light: {
+    page: "bg-white text-neutral-900",
+    muted: "bg-neutral-900/10",
+    button: "bg-neutral-900 text-white",
+    map: "bg-neutral-100",
   },
-  ink: {
-    page: "bg-[#101418] text-[#f2f4f6]",
-    muted: "bg-[#f2f4f6]/15",
-    button: "bg-[#155dfc] text-white",
-    map: "bg-[#1b232c]",
+  dark: {
+    page: "bg-neutral-900 text-neutral-50",
+    muted: "bg-neutral-50/15",
+    button: "bg-primary text-primary-foreground",
+    map: "bg-neutral-800",
   },
 } as const;
 
@@ -54,27 +55,23 @@ const THEMES = {
 export function HostedPageDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<number>(BLOCKS.length);
-  const [ink, setInk] = useState(false);
+  const [dark, setDark] = useState(false);
 
   useDemoLoop(
     ref,
     () => {
-      setStep((current) => {
-        const next = (current + 1) % STEPS;
-        if (next === STEP_THEME) {
-          setInk((value) => !value);
-          signalFeature("hosted-page");
-        }
-        if (next === 0) signalFeature("hosted-page");
-        return next;
-      });
-      return waits[(step + 1) % STEPS] ?? BLOCK_MS;
+      const next = (step + 1) % STEPS;
+      setStep(next);
+      if (next === STEP_THEME) setDark(!dark);
+      if (next === STEP_THEME || next === 0) signalFeature("hosted-page");
+      return waits[next] ?? BLOCK_MS;
     },
-    { delay: 800 },
+    // The finished page shows first, for as long as it stands on the loop.
+    { delay: waits[BLOCKS.length] },
   );
 
   const shown = step === 0 ? 0 : Math.min(BLOCKS.length, step);
-  const theme = ink ? THEMES.ink : THEMES.paper;
+  const theme = dark ? THEMES.dark : THEMES.light;
   const block = (index: number, className: string) =>
     cn(
       "transition-[opacity,transform] duration-200 motion-reduce:transition-none",
@@ -148,7 +145,7 @@ export function HostedPageDemo() {
       </div>
       <ControlBar className="justify-between">
         <Readout>hosted page · {CANONICAL_HOST}/p/…</Readout>
-        <Readout>{ink ? "theme · ink" : "theme · paper"}</Readout>
+        <Readout>{dark ? "theme · dark" : "theme · light"}</Readout>
       </ControlBar>
     </div>
   );

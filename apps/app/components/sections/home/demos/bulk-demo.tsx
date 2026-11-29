@@ -52,14 +52,13 @@ export function BulkDemo() {
   useDemoLoop(
     ref,
     () => {
-      setStep((current) => {
-        const next = (current + 1) % STEPS;
-        if (next === STEP_ZIP) signalFeature("bulk");
-        return next;
-      });
-      return waitFor((step + 1) % STEPS);
+      const next = (step + 1) % STEPS;
+      setStep(next);
+      if (next === STEP_ZIP) signalFeature("bulk");
+      return waitFor(next);
     },
-    { delay: 600 },
+    // The finished grid shows first, for as long as it holds on the loop.
+    { delay: waits[STEP_ZIP] },
   );
 
   const fileIn = step >= STEP_FILE;
@@ -69,13 +68,14 @@ export function BulkDemo() {
 
   return (
     <div ref={ref} className="flex h-full flex-col">
-      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-4 px-5 sm:gap-8 sm:px-8">
+      {/* On phones the file sits above its codes; side by side from sm. */}
+      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-5 pt-8 sm:flex-row sm:gap-8 sm:px-8 sm:pt-0">
         <ExampleTag />
         {/* The file: a name and the rows, each lit as it is read. */}
         <div
           aria-hidden="true"
           className={cn(
-            "flex w-36 shrink-0 flex-col gap-1.5 rounded-lg border bg-background p-2.5 shadow-xs transition-[opacity,transform] duration-200 motion-reduce:transition-none sm:w-44",
+            "flex w-44 shrink-0 flex-col gap-1.5 rounded-lg border bg-background p-2.5 shadow-xs transition-[opacity,transform] duration-200 motion-reduce:transition-none",
             EASE_CLASS,
             fileIn ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
           )}
@@ -106,19 +106,19 @@ export function BulkDemo() {
         </div>
         <span
           aria-hidden="true"
-          className="h-px w-5 shrink-0 bg-foreground/25 sm:w-8"
+          className="hidden h-px w-8 shrink-0 bg-foreground/25 sm:block"
         />
-        {/* The codes: a 3 × 2 grid that fills in row order. */}
+        {/* The codes fill in row order: one row of six on phones, 3 × 2 from sm. */}
         <div
           role="img"
           aria-label={`${ROWS.length} QR codes made from the file's rows`}
-          className="grid shrink-0 grid-cols-3 gap-1.5 sm:gap-2"
+          className="grid shrink-0 grid-cols-6 gap-1.5 sm:grid-cols-3 sm:gap-2"
         >
           {CODES.map((code, index) => (
             <div
               key={code.value}
               className={cn(
-                "size-12 rounded-md bg-white p-1 ring-1 ring-black/5 transition-[opacity,transform] duration-150 motion-reduce:transition-none sm:size-14 [&_svg]:size-full",
+                "size-10 rounded-md bg-white p-1 ring-1 ring-black/5 transition-[opacity,transform] duration-150 motion-reduce:transition-none sm:size-14 [&_svg]:size-full",
                 EASE_CLASS,
                 index < codesDrawn
                   ? "scale-100 opacity-100"

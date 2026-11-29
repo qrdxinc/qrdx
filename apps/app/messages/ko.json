@@ -469,6 +469,12 @@
       "eyebrow": "기능",
       "title": "QR 코드에 필요한 모든 것",
       "description": "디자인하고, 스캔이 되는지 확인하고, 알맞은 크기로 인쇄하고, 최신 상태로 유지하세요. 각 기능을 여기서 바로 체험해 보세요.",
+      "design": {
+        "eyebrow": "디자인",
+        "title": "모든 디테일을 디자인하세요",
+        "description": "본체 패턴 {bodyPatterns, number}개, 눈 모양 {eyeShapes, number}개, 프레임 {frames, number}개를 단색이나 그라데이션으로 쓸 수 있어요. Playground와 qrdx React 라이브러리는 같은 렌더러로 그려요.",
+        "link": "Playground 열기"
+      },
       "scanScore": {
         "eyebrow": "스캔 점수",
         "title": "인쇄 전에 스캔 여부를 확인하세요",

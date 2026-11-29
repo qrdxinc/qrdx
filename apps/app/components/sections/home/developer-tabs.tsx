@@ -1,28 +1,29 @@
 "use client";
 
-import { cn } from "@repo/design-system/lib/utils";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { SegmentedControl } from "@/components/mockups/segmented-control";
 
 // The developers block: the image API demo and the MCP conversation as two
-// tabs over one panel (spec 7.9). Both panels come rendered from the
-// server; this only switches between them.
+// panels behind one switch (spec 7.9). Both panels come rendered from the
+// server; this only shows one of them.
 
-type Tab = "api" | "mcp";
+type Panel = "api" | "mcp";
 
 export function DeveloperTabs({
+  label,
   labels,
   api,
   mcp,
   captions,
 }: {
-  labels: Record<Tab, string>;
-  captions: Record<Tab, string>;
+  /** What the switch picks between, for screen readers. */
+  label: string;
+  labels: Record<Panel, string>;
+  captions: Record<Panel, string>;
   api: ReactNode;
   mcp: ReactNode;
 }) {
-  const [tab, setTab] = useState<Tab>("api");
-  const id = useId();
+  const [panel, setPanel] = useState<Panel>("api");
   const options = [
     { value: "api" as const, label: labels.api },
     { value: "mcp" as const, label: labels.mcp },
@@ -31,30 +32,20 @@ export function DeveloperTabs({
     <div className="flex h-full flex-col">
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b px-4">
         <SegmentedControl
-          label="Developer tools"
+          label={label}
           options={options}
-          value={tab}
-          onChange={setTab}
+          value={panel}
+          onChange={setPanel}
           size="sm"
         />
         <span className="hidden truncate font-mono text-[11px] text-muted-foreground sm:inline">
-          {captions[tab]}
+          {captions[panel]}
         </span>
       </div>
-      <div
-        id={`${id}-api`}
-        role="tabpanel"
-        hidden={tab !== "api"}
-        className={cn("min-h-0 flex-1", tab === "api" && "flex flex-col")}
-      >
+      <div hidden={panel !== "api"} className="flex min-h-0 flex-1 flex-col">
         {api}
       </div>
-      <div
-        id={`${id}-mcp`}
-        role="tabpanel"
-        hidden={tab !== "mcp"}
-        className={cn("min-h-0 flex-1 p-4", tab === "mcp" && "block")}
-      >
+      <div hidden={panel !== "mcp"} className="min-h-0 flex-1 p-4">
         {mcp}
       </div>
     </div>

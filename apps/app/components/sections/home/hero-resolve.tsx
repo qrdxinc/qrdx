@@ -2,6 +2,7 @@
 
 import { cn } from "@repo/design-system/lib/utils";
 import { AsciiFrames } from "@/components/fx/ascii-frames";
+import type { FrameSet } from "@/components/fx/frames";
 import { FRAME_LABEL } from "@/components/sections/type-scale";
 import wideStill from "@/generated/ascii/hero-resolve.still";
 import narrowStill from "@/generated/ascii/hero-resolve-narrow.still";
@@ -9,11 +10,15 @@ import narrowStill from "@/generated/ascii/hero-resolve-narrow.still";
 // The hero's one texture: a real code for /m/hero resolving out of a quiet
 // scatter (generated/ascii/hero-resolve, spec 6.1), drawn as a band under
 // the editor block, so the animation and the editor's real preview never
-// share a spot. The field's top rows run on under the block's bottom edge,
-// so the code resolves out from beneath the editor, 16 px under its rule.
+// share a spot. The band is a window on the set: it starts a row above the
+// code, so the code resolves a row under the editor's rule, whole and
+// scannable, and it ends two rows under it. The scatter fades out toward
+// the rails, so the code is what the band shows.
 
-/** Rows of the wide set that sit behind the editor block. */
-const HIDDEN_ROWS = 6;
+/** The wide set's first row in the band (the code starts on row 3). */
+export const FIRST_ROW = 2;
+/** The wide set's rows the band shows: the code's 25, one above, two under. */
+export const VISIBLE_ROWS = 28;
 
 /**
  * The code in the set is 25 modules square (tests/home/hero-resolve.test.ts
@@ -21,13 +26,35 @@ const HIDDEN_ROWS = 6;
  */
 export const HERO_CODE_SIZE = 25;
 
+/**
+ * The set, turned so it starts on its still frame, the resolved code: the
+ * server draws that frame, so the canvas takes over on the same picture and
+ * the loop goes on from there (hold, back out, resolve again) instead of
+ * jumping to the scatter when the page loads. Every frame is stored whole,
+ * so turning the list is safe.
+ */
+export function startOnStill(set: FrameSet): FrameSet {
+  const turn = <T,>(list: readonly T[]) => [
+    ...list.slice(set.still),
+    ...list.slice(0, set.still),
+  ];
+  return {
+    ...set,
+    frames: turn(set.frames),
+    dur: set.dur ? turn(set.dur) : undefined,
+    still: 0,
+  };
+}
+
 const loadWide = () =>
-  import("@/generated/ascii/hero-resolve").then((m) => m.default);
+  import("@/generated/ascii/hero-resolve").then((m) => startOnStill(m.default));
 const loadNarrow = () =>
-  import("@/generated/ascii/hero-resolve-narrow").then((m) => m.default);
+  import("@/generated/ascii/hero-resolve-narrow").then((m) =>
+    startOnStill(m.default),
+  );
 
 export function HeroResolve({ className }: { className?: string }) {
-  const wideHeight = (wideStill.rows - HIDDEN_ROWS) * wideStill.cellH;
+  const wideHeight = VISIBLE_ROWS * wideStill.cellH;
   const narrowHeight = narrowStill.rows * narrowStill.cellH;
   return (
     <div
@@ -35,14 +62,14 @@ export function HeroResolve({ className }: { className?: string }) {
       data-hero-resolve=""
       className={cn("relative mx-6 overflow-hidden", className)}
     >
-      {/* From md: the wide set, its first rows under the editor. */}
+      {/* From md: the wide set, through the band's window. */}
       <div
-        className="relative hidden w-full md:block"
+        className="relative hidden w-full [mask-image:linear-gradient(to_right,transparent,black_22%,black_78%,transparent)] md:block"
         style={{ height: wideHeight }}
       >
         <div
           className="absolute left-1/2 -translate-x-1/2"
-          style={{ top: -HIDDEN_ROWS * wideStill.cellH }}
+          style={{ top: -FIRST_ROW * wideStill.cellH }}
         >
           <AsciiFrames source={loadWide} still={wideStill} />
         </div>

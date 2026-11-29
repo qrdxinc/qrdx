@@ -97,14 +97,15 @@ export function AnalyticsDemo() {
   useDemoLoop(
     ref,
     () => {
-      setLanded((count) => {
-        if (count + 1 > SCANS_PER_REDRAW) {
-          setDraw((n) => n + 1);
-          return 0;
-        }
-        return count + 1;
-      });
-      signalFeature("analytics");
+      // After five scans the line redraws from the start, and the ornament
+      // beside the demo plays its own five scans again.
+      if (landed >= SCANS_PER_REDRAW) {
+        setLanded(0);
+        setDraw((n) => n + 1);
+        signalFeature("analytics");
+      } else {
+        setLanded(landed + 1);
+      }
       return SCAN_MS;
     },
     { delay: SCAN_MS },
