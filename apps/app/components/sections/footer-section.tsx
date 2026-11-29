@@ -24,8 +24,9 @@ import {
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowUp2 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { useAvailability } from "@/components/availability-provider";
+import { AsciiDivider } from "@/components/fx/ascii-divider";
 import { GithubStarCount } from "@/components/github-stars";
 import { LocaleLink, useLocalizeHref } from "@/components/i18n/locale-link";
 import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
@@ -35,6 +36,7 @@ import {
   type FooterLink,
 } from "@/config/navigation";
 import { LANDING_PATH } from "@/lib/home-path";
+import { QuietBand } from "./section-strip";
 
 /** Which license covers which folder: the app is AGPL-3.0 (LICENSING.md). */
 const LICENSING_URL = `${GITHUB_REPO_URL}/blob/main/LICENSING.md`;
@@ -59,7 +61,7 @@ function LegalMenu({ links }: { links: FooterLink[] }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <li>
+    <div className="inline-flex">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           className={cn(
@@ -105,11 +107,21 @@ function LegalMenu({ links }: { links: FooterLink[] }) {
           </li>
         ))}
       </ul>
-    </li>
+    </div>
   );
 }
 
-export function FooterSection() {
+interface FooterSectionProps {
+  /** The line above the legal row; the timing pattern at rest without it. */
+  line?: ReactNode;
+}
+
+/**
+ * The footer, after the quiet band: the logo row, the link columns, a
+ * timing line rail to rail, then the legal row. Four rows of the frame, no
+ * fill.
+ */
+export function FooterSection({ line }: FooterSectionProps) {
   const t = useTranslations("footer");
   const github = useTranslations("nav.github");
   const text = useLinkText();
@@ -118,9 +130,10 @@ export function FooterSection() {
   const { showsPath } = useAvailability();
 
   return (
-    <footer id="footer" className="w-full border-t">
-      <div className="flex flex-col gap-12 px-10 pt-14 pb-12">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <footer id="footer" className="w-full">
+      <QuietBand />
+      <div className="border-t">
+        <div className="flex min-h-16 flex-col justify-center gap-4 border-b px-10 py-4 sm:flex-row sm:items-center sm:justify-between sm:py-0">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
             {/* The home page (English only) at its /home address. */}
             <LocaleLink
@@ -173,7 +186,7 @@ export function FooterSection() {
           </div>
         </div>
 
-        <nav aria-label={t("navLabel")}>
+        <nav aria-label={t("navLabel")} className="px-10 py-14">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.key} className="flex flex-col gap-4">
@@ -194,50 +207,50 @@ export function FooterSection() {
                         </LocaleLink>
                       </li>
                     ))}
-                  {column.key === "company" && (
-                    // The affiliate terms only where the program runs.
-                    <LegalMenu
-                      links={FOOTER_LEGAL.filter((link) =>
-                        showsPath(link.href),
-                      )}
-                    />
-                  )}
                 </ul>
               </div>
             ))}
           </div>
         </nav>
-      </div>
 
-      <div className="flex flex-col gap-3 border-t px-10 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <p className="text-sm text-muted-foreground">
-            {t("copyright", { year })}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {t.rich("license", {
-              link: (chunks) => (
-                <a
-                  className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                  href={LICENSING_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {chunks}
-                </a>
-              ),
-            })}
-          </p>
-          <CookieSettingsButton />
+        <div className="border-t">
+          {line ?? <AsciiDivider className="h-6" />}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <LocaleSwitcher />
-          <a
-            href={CANONICAL_ORIGIN}
-            className="w-fit font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {CANONICAL_HOST}
-          </a>
+
+        <div className="flex min-h-12 flex-col gap-3 px-10 py-3 sm:flex-row sm:items-center sm:justify-between sm:py-0">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p className="text-sm text-muted-foreground">
+              {t("copyright", { year })}
+            </p>
+            {/* The affiliate terms only where the program runs. */}
+            <LegalMenu
+              links={FOOTER_LEGAL.filter((link) => showsPath(link.href))}
+            />
+            <p className="text-sm text-muted-foreground">
+              {t.rich("license", {
+                link: (chunks) => (
+                  <a
+                    className="underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                    href={LICENSING_URL}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+            <CookieSettingsButton />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <LocaleSwitcher />
+            <a
+              href={CANONICAL_ORIGIN}
+              className="w-fit font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {CANONICAL_HOST}
+            </a>
+          </div>
         </div>
       </div>
     </footer>
