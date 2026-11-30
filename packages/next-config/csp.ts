@@ -89,6 +89,12 @@ export const SOURCES = {
     "https://maps.google.com",
     "https://www.google.com",
   ],
+  /**
+   * Cal.com's booking embed behind the marketing site's Book a demo buttons:
+   * its embed.js (loaded only when a visitor clicks) and the booking window
+   * it frames. The site sends no data to it until then.
+   */
+  calEmbed: "https://app.cal.com",
   /** PostHog's heatmap viewer may frame QRdx pages */
   posthogApp: "https://us.posthog.com",
   /** Vercel's toolbar, on preview deployments only */
@@ -173,6 +179,7 @@ export function appCspDirectives(
     umamiScript,
     ...SOURCES.featurebaseAssets,
     SOURCES.turnstile,
+    SOURCES.calEmbed,
     ...vercel,
   ];
   const script = nonce
@@ -220,6 +227,7 @@ export function appCspDirectives(
       SOURCES.r2Api,
       ...SOURCES.embeds,
       SOURCES.turnstile,
+      SOURCES.calEmbed,
       "https://*.featurebase.app",
       ...vercel,
     ]),
