@@ -1,12 +1,10 @@
 // Pages that moved (lib/moved-pages.ts) answer a permanent redirect from
 // next.config.ts, on QRdx's own hosts only: a custom domain's short link with
 // the same path is never taken over. Flam's story moved from the blog to
-// /customers/flam after it had been live there.
-import { existsSync } from "node:fs";
+// /customers/flam after it had been live there; both are the marketing
+// site's pages now.
 import { createRequire } from "node:module";
-import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { CUSTOMERS, customerStoryHref } from "@/lib/customers";
 import { MOVED_PAGES } from "@/lib/moved-pages";
 
 // Next's own copy of the matcher it applies to next.config.ts (no types).
@@ -21,8 +19,6 @@ const { pathToRegexp } = createRequire(import.meta.url)(
 };
 const matches = (source: string, value: string) =>
   pathToRegexp(source, [], { strict: true }).test(value);
-
-const APP = join(import.meta.dirname, "../..");
 
 interface Redirect {
   source: string;
@@ -92,28 +88,6 @@ describe("next.config.ts redirects for moved pages", () => {
       "/blog",
     ]) {
       expect(matches(rule?.source ?? "", other), other).toBe(false);
-    }
-  });
-});
-
-describe("moved pages", () => {
-  it("leave nothing behind at the old URL", () => {
-    for (const page of MOVED_PAGES) {
-      const blog = /^\/blog\/([^/]+)$/.exec(page.source)?.[1];
-      if (blog) {
-        expect(existsSync(join(APP, "content/blog", `${blog}.mdx`))).toBe(
-          false,
-        );
-      }
-    }
-  });
-
-  it("land on a published customer story when they go to /customers", () => {
-    const stories = CUSTOMERS.filter((c) => c.published).map(customerStoryHref);
-    for (const page of MOVED_PAGES) {
-      if (page.destination.startsWith("/customers/")) {
-        expect(stories).toContain(page.destination);
-      }
     }
   });
 });

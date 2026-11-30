@@ -177,20 +177,16 @@ describe("localeParams", () => {
 });
 
 describe("routes with a fixed param list", () => {
-  it("are all found, the generator, topic, blog, customer and catalogue routes among them", () => {
+  it("are all found, the generator, topic and catalogue routes among them", () => {
     for (const file of [
       "[lang]/(home)/qr-code-generator/[type]/page.tsx",
       "[lang]/(home)/barcode-generator/[format]/page.tsx",
       "[lang]/(home)/qr-codes-for/[slug]/page.tsx",
       "[lang]/(home)/qr-codes-on/[slug]/page.tsx",
-      "(app)/(home)/blog/[slug]/page.tsx",
-      "(app)/(home)/customers/[slug]/page.tsx",
-      "(app)/(home)/compare/[slug]/page.tsx",
       "[lang]/(home)/integrations/[slug]/page.tsx",
       "(app)/(home)/legal/[[...slug]]/page.tsx",
       "(app)/templates/[type]/page.tsx",
       "(app)/templates/[type]/[template]/page.tsx",
-      "(app)/(home)/blog/category/[slug]/opengraph-image.tsx",
       "(app)/(home)/community/[type]/(gallery)/opengraph-image.tsx",
       "og/legal/[...slug]/route.tsx",
       "[lang]/layout.tsx",
@@ -225,8 +221,6 @@ describe("routes with a fixed param list", () => {
       expect.arrayContaining([
         "[lang]/(home)/pricing/opengraph-image.tsx",
         "[lang]/(home)/qr-code-generator/[type]/opengraph-image.tsx",
-        "(app)/(home)/blog/[slug]/opengraph-image.tsx",
-        "(app)/(home)/customers/[slug]/opengraph-image.tsx",
         "og/legal/[...slug]/route.tsx",
         "sample-codes/[file]/route.ts",
         "gallery/[file]/route.ts",
@@ -276,7 +270,7 @@ describe("routes with a fixed param list", () => {
   });
 });
 
-describe("fumadocs sources (legal, blog, compare, OG)", () => {
+describe("fumadocs sources (legal, OG)", () => {
   // Those routes call notFound() when source.getPage() finds nothing; their
   // modules load MDX, so this checks the loader they use directly.
   it("find no page for an unknown path or a prototype name", () => {
@@ -298,20 +292,6 @@ describe("fumadocs sources (legal, blog, compare, OG)", () => {
       ["guide", "nope"],
     ]) {
       expect(source.getPage(slugs), slugs.join("/")).toBeUndefined();
-    }
-  });
-});
-
-describe("blog categories", () => {
-  it("are own keys of the list only", async () => {
-    const { isCategorySlug, SLUG_TO_CATEGORY } = await import(
-      "@/lib/blog-constants"
-    );
-    for (const slug of Object.keys(SLUG_TO_CATEGORY)) {
-      expect(isCategorySlug(slug), slug).toBe(true);
-    }
-    for (const slug of ["nope", "constructor", "__proto__", "toString"]) {
-      expect(isCategorySlug(slug), slug).toBe(false);
     }
   });
 });

@@ -5,7 +5,7 @@
 // (tests/lib/self-hosted-routing.test.ts). The guard: the rules never take
 // over one of this app's own paths, and proxy.ts sends the zone key on
 // exactly the proxied requests.
-import { existsSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import path from "node:path";
 import { LOCALE_INFO, TRANSLATED_LOCALES } from "@repo/i18n/config";
 import { docsZoneRewrites } from "@repo/i18n/docs";
@@ -134,11 +134,6 @@ const SITE_ENTRIES: SitePath[] = SITE_GROUP_NAMES.flatMap((group) => [
 ]);
 const entryPath = (entry: SitePath) =>
   typeof entry === "string" ? entry : entry.path;
-
-const BLOG_DIR = path.resolve(
-  import.meta.dirname,
-  "../../app/(app)/(home)/blog",
-);
 
 interface ProxySession {
   lookups: number;
@@ -850,13 +845,6 @@ describe("the groups and this app's own paths", () => {
       for (const pathname of ["/admin", "/admin/growth", "/admin/blog"]) {
         expect(match(pathname), `${rule.source} vs ${pathname}`).toBe(false);
       }
-    }
-  });
-
-  it("keeps this app's blog pages, for qrdx.dev while the blog group is off", () => {
-    // The change that removes the blog from this app deletes this check.
-    for (const file of ["page.tsx", "[slug]/page.tsx", "rss.xml/route.ts"]) {
-      expect(existsSync(path.join(BLOG_DIR, file)), file).toBe(true);
     }
   });
 });
