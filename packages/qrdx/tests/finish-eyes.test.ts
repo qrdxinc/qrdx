@@ -375,6 +375,9 @@ const READER = fileURLToPath(
   new URL("./support/halo-reads.mjs", import.meta.url)
 );
 
+/** Renders per reader child. */
+const BATCH = 48;
+
 describe("finished eyes drawn sharp, read by jsQR and ZXing", () => {
   const sizes = [4, 6, 9, 14] as const;
   const pairs: [CornerEyePattern, CornerEyeDotPattern][] = [
@@ -409,11 +412,18 @@ describe("finished eyes drawn sharp, read by jsQR and ZXing", () => {
           sizes.map((modulePx) => ({ svg, page: "#ffffff", modulePx }))
         );
       });
-      const reads = childReads<[boolean, boolean][]>(READER, {
-        value: VALUE,
-        modules: symbolSize(VALUE, "M") + 8,
-        jobs,
-      });
+      // A child per few dozen renders: a whole finish in one child took
+      // longer than its time limit on a loaded machine
+      const reads: [boolean, boolean][] = [];
+      for (let start = 0; start < jobs.length; start += BATCH) {
+        reads.push(
+          ...childReads<[boolean, boolean][]>(READER, {
+            value: VALUE,
+            modules: symbolSize(VALUE, "M") + 8,
+            jobs: jobs.slice(start, start + BATCH),
+          })
+        );
+      }
       const lost: string[] = [];
       let at = 0;
       for (const [frame, centre] of pairs) {
@@ -433,6 +443,6 @@ describe("finished eyes drawn sharp, read by jsQR and ZXing", () => {
       }
       expect(lost).toEqual([]);
     },
-    180_000
+    600_000
   );
 });
