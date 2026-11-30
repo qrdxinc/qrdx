@@ -8,13 +8,13 @@ The copy and settings for the add-on's store listing (Google Cloud console → G
 
 > QRdx – QR Code Generator
 
-**Short description** (200 characters at most; this is 159):
+**Short description** (200 characters at most; this is 163):
 
-> Add styled QR codes to Docs, Slides and Sheets: links, text, Wi-Fi, email, phone and SMS. Fill a column with =IMAGE() codes in Sheets. Free, no account needed.
+> Add styled QR codes to Docs™, Slides™ and Sheets™: links, text, Wi-Fi, email, phone and SMS. Fill a column with =IMAGE() codes in Sheets™. Free, no account needed.
 
 **Detailed description:**
 
-> Make a QR code without leaving your document. Open QRdx from the side panel in Google Docs, Slides or Sheets, choose what the code does, pick a style and a size, and insert it.
+> Make a QR code without leaving your document. Open QRdx from the side panel in Google Docs™, Slides™ or Sheets™, choose what the code does, pick a style and a size, and insert it.
 >
 > What a code can do:
 > - Open a link
@@ -25,13 +25,13 @@ The copy and settings for the add-on's store listing (Google Cloud console → G
 > - Start a text message (SMS) with the message filled in
 >
 > Where it goes:
-> - Docs: at your cursor
-> - Slides: in the middle of the current slide
-> - Sheets: in the selected cell
+> - Docs™: at your cursor
+> - Slides™: in the middle of the current slide
+> - Sheets™: in the selected cell
 >
-> The code is saved in your file as an image, at 1, 1.5 or 2 inches, sharp enough to print. It gets alt text, and a link code in Docs or Slides is also a clickable link. Preview shows the code in the side panel first, so you can scan it with your phone before you insert it.
+> The code is saved in your file as an image, at 1, 1.5 or 2 inches, sharp enough to print. It gets alt text, and a link code in Docs™ or Slides™ is also a clickable link. Preview shows the code in the side panel first, so you can scan it with your phone before you insert it.
 >
-> For a list in Sheets, select a column of links or text and QRdx fills the next column with =IMAGE() formulas, one code per row, sized to fit. Those codes follow their cells: edit a link and its code changes. Sheets loads them from QRdx's image API rather than saving them in the file, so the first time it may ask you to click Allow access.
+> For a list in Sheets™, select a column of links or text and QRdx fills the next column with =IMAGE() formulas, one code per row, sized to fit. Those codes follow their cells: edit a link and its code changes. Sheets™ loads them from QRdx's image API rather than saving them in the file, so the first time it may ask you to click Allow access.
 >
 > Six styles: Classic (round dots), Plain squares, Blue, Slate, Green and Coffee. Each is dark on light and checked to scan.
 >
@@ -40,6 +40,8 @@ The copy and settings for the add-on's store listing (Google Cloud console → G
 > Need to change the link after printing, or count scans? Make a dynamic code at qrdx.dev.
 >
 > QRdx is an open-source QR code platform. The add-on's code is MIT-licensed: github.com/qrdxinc/qrdx/tree/main/plugins/google-workspace
+>
+> Google Docs™, Google Sheets™ and Google Slides™ are trademarks of Google LLC.
 
 **Category:** the closest the console offers, such as Productivity or Utilities.
 
