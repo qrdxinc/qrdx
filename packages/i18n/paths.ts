@@ -179,7 +179,7 @@ export function splitLocale(pathname: string): {
   const locale = localeFromSegment(match?.[1]);
   // "/en/scan" too: the route an English page prerenders as, which is what
   // usePathname() says while it does, before the browser's "/scan". English
-  // only pages prerender under /en as well ("/en" is the home page).
+  // only pages prerender under /en as well.
   if (match && locale) {
     const path = match[2] ?? "/";
     if (isLocalizedPath(path)) return { locale, path };

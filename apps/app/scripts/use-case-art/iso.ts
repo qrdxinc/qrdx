@@ -1,6 +1,5 @@
 // Isometric helpers for the use-case illustrations: the same camera as the
-// home hero (components/sections/home/hero-scene-geometry.ts), with an origin
-// and scale per scene. World units: x runs right-down, y runs left-down, z up.
+// home page's hero scene, with an origin and scale per scene. World units: x runs right-down, y runs left-down, z up.
 // The faces that show are the top, the +x face (right) and the +y face (left).
 
 export type V3 = readonly [number, number, number];

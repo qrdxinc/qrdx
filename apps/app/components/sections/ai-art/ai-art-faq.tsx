@@ -11,8 +11,8 @@ import { faqItems } from "./faq-items";
  * Native <details> (one open at a time, by `name`) keeps every answer in the
  * server-rendered HTML; a closed Radix accordion panel has no content, so
  * crawlers saw the questions without their answers. The rows are the home
- * page's (components/sections/faq-section.tsx): hairlines, no cards, with
- * the 0.2s open and close where the browser can animate ::details-content.
+ * page's: hairlines, no cards, with the 0.2s open and close where the
+ * browser can animate ::details-content.
  */
 export async function AIArtFAQ({
   allowances,

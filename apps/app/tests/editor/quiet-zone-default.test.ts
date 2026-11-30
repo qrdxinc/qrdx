@@ -69,9 +69,6 @@ const { communityLook } = await import("@/components/editor/community-sheet");
 const { themeChoices, themeLook } = await import(
   "@/components/code-builder/builder-style"
 );
-const { heroLook, HERO_FRAMES, HERO_STYLES } = await import(
-  "@/components/sections/home/hero-looks"
-);
 const { applyPlaygroundParams } = await import("@/lib/playground-apply");
 const { parsePlaygroundParams } = await import("@/lib/playground-links");
 const { decodeStyleParam, encodeStyleParam } = await import(
@@ -180,19 +177,6 @@ describe("a new design", () => {
       "utf8",
     );
     expect(file).toBe(drawn);
-  });
-
-  it("starts there on the home page's editor too, in every look", () => {
-    for (const style of Object.keys(HERO_STYLES)) {
-      for (const frame of Object.keys(HERO_FRAMES)) {
-        expect(
-          heroLook(
-            style as keyof typeof HERO_STYLES,
-            frame as keyof typeof HERO_FRAMES,
-          ).margin,
-        ).toBe(NEW_DESIGN_MARGIN);
-      }
-    }
   });
 
   it("keeps the engine's own default at 0, for laid-out components", () => {

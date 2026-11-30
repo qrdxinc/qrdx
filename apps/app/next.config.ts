@@ -557,24 +557,6 @@ let nextConfig: NextConfig = {
         // The site's groups of pages, when SITE_ORIGIN is set (above): ahead
         // of this app's own copies of those pages too.
         ...siteZone,
-        // The home page at /home too (lib/home-path.ts): the logo links
-        // there, and unlike / it never sends a signed-in visitor to the
-        // dashboard (proxy.ts). Canonical stays /. The home page is English
-        // only: /<language>/home redirects here (englishOnlyRedirects).
-        // After the site's rules: while its home group is on, the site
-        // serves /home and / instead. Only with a site: without one,
-        // proxy.ts sends /home to the playground before any rewrite.
-        ...(env.SITE_ORIGIN
-          ? [
-              {
-                source: "/home",
-                has: [
-                  { type: "host" as const, value: `(?:${PLATFORM_HOSTS})` },
-                ],
-                destination: "/en",
-              },
-            ]
-          : []),
         // Community profiles live at /community/@handle; a folder named
         // @handle would be a parallel route slot, so they render from
         // app/(app)/(home)/community/u/[handle].

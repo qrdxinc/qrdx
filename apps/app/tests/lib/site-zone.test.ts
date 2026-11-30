@@ -1504,9 +1504,8 @@ describe("next.config.ts", () => {
     expect(rules.filter((rule) => onSite(rule.destination))).toHaveLength(
       expected,
     );
-    // And /home's rewrite to this app's home page, which only a deployment
-    // with the site keeps: without one, proxy.ts opens the playground.
-    expect(rules.length - (await beforeFiles(off)).length).toBe(expected + 1);
+    // And nothing else: this app has no home page for /home to fall back to.
+    expect(rules.length - (await beforeFiles(off)).length).toBe(expected);
   });
 
   it("answers agents' Markdown for / and /pricing ahead of every site rule", async () => {
@@ -1810,12 +1809,17 @@ describe("next.config.ts", () => {
       }
     });
 
-    it("keeps the home page here while the group is off: /home is this app's /en", async () => {
+    it("has no home page here while the group is off: / and /home go nowhere", async () => {
       // `all` names the blog alone.
-      expect(await siteTarget(all, "https://qrdx.dev/")).toBeNull();
-      const atHome = await resolve(all, "https://qrdx.dev/home");
-      expect(getRedirectUrl(atHome)).toBeNull();
-      expect(getRewrittenUrl(atHome)).toBe("https://qrdx.dev/en");
+      for (const pathname of ["/", "/home"]) {
+        expect(
+          await siteTarget(all, `https://qrdx.dev${pathname}`),
+          pathname,
+        ).toBeNull();
+        const response = await resolve(all, `https://qrdx.dev${pathname}`);
+        expect(getRedirectUrl(response), pathname).toBeNull();
+        expect(getRewrittenUrl(response), pathname).toBeNull();
+      }
     });
 
     it("has no rule for / or /home without the site: proxy.ts opens the playground", async () => {
@@ -1829,16 +1833,11 @@ describe("next.config.ts", () => {
       ).toBeNull();
     });
 
-    it("never redirects /home, and lists the site's rule ahead of this app's", async () => {
+    it("never redirects /home, and rewrites it to the site alone", async () => {
       const rules = await beforeFiles(home);
-      const site = rules.findIndex(
-        (rule) => rule.source === "/home" && onSite(rule.destination),
-      );
-      const core = rules.findIndex(
-        (rule) => rule.source === "/home" && rule.destination === "/en",
-      );
-      expect(site).toBeGreaterThan(-1);
-      expect(core).toBeGreaterThan(site);
+      const atHome = rules.filter((rule) => rule.source === "/home");
+      expect(atHome).toHaveLength(1);
+      expect(onSite(atHome[0]?.destination ?? "")).toBe(true);
       const response = await resolve(home, "https://qrdx.dev/home");
       expect(response.status).not.toBe(307);
       expect(response.status).not.toBe(308);
@@ -1920,8 +1919,8 @@ describe("next.config.ts", () => {
       "site",
       "site",
     ]);
-    // The zones' rules, and /home's rewrite (only with the site).
-    expect(rules.length - (await beforeFiles(off)).length).toBe(docsCount + 6);
+    // The zones' rules, nothing else.
+    expect(rules.length - (await beforeFiles(off)).length).toBe(docsCount + 5);
     expect(await siteTarget(all, "https://qrdx.dev/blog/x")).toBe(
       `${ORIGIN}/blog/x`,
     );

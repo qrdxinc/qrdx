@@ -4,9 +4,9 @@ import { env } from "@/env";
 // Whether the home page shows "QRdx in numbers", for QRdx's other
 // deployments (@repo/next-config/home-numbers): the back-office console's
 // numbers page can't see this build's QRDX_HOME_NUMBERS. Read from the value
-// next.config.ts inlined when the app was built, as the home page reads it,
-// so the two always agree; it changes with the next deploy, and CDNs may
-// keep it for an hour.
+// next.config.ts inlined when the app was built, as /admin/numbers reads it
+// (lib/home-numbers/flag.ts), so the two always agree; it changes with the
+// next deploy, and CDNs may keep it for an hour.
 
 export const dynamic = "force-static";
 
