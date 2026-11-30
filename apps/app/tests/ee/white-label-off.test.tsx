@@ -338,15 +338,20 @@ describe("the page editor", () => {
           onChange={() => {}}
           value={{ ...DEFAULT_PAGE_SETTINGS, customCss: CSS }}
         />
-        <BrandingSection badge={false} whiteLabel={allowed} />
+        <BrandingSection
+          badge={false}
+          grandfathered={false}
+          whiteLabel={allowed}
+        />
       </AvailabilityProvider>,
     );
 
   it("shows no white-label or custom CSS where the server doesn't offer them", () => {
     const html = editor(["whiteLabel"], false);
     expect(html).toContain("Show in search engines");
-    expect(html).toContain("No QRdx footer (Pro)");
-    expect(html).not.toMatch(/Custom CSS|White-label|Business/);
+    // The footer is a plan limit, not an ee feature: its line stays.
+    expect(html).toContain("No QRdx footer (Business)");
+    expect(html).not.toMatch(/Custom CSS|White-label/);
   });
 
   it("shows them, on or locked by the plan, where it does", () => {

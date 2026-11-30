@@ -8,44 +8,54 @@ import { BrandingRow } from "./branding-row";
 
 /**
  * What QRdx branding the page carries on the current plan, with upgrade CTAs.
- * White-label (Business) is ee/white-label: its line and button show only
- * where the server offers it.
+ * The "Made with QRdx" footer shows on Free and Pro; Business removes it,
+ * and Pro subscriptions from before that keep their pages without it
+ * (`grandfathered`, lib/plans.ts getHostedPageFooter). White-label
+ * (Business) is ee/white-label: its line and button show only where the
+ * server offers it.
  */
 export function BrandingSection({
   badge,
+  grandfathered,
   whiteLabel,
 }: {
   badge: boolean;
+  grandfathered: boolean;
   whiteLabel: boolean;
 }) {
   const openUpgradeDialog = useGetProDialogStore(
     (state) => state.openUpgradeDialog,
   );
 
+  let hint = "Your page has no QRdx footer.";
+  if (badge) {
+    hint =
+      'Free and Pro pages show a small "Made with QRdx" link at the bottom.';
+  } else if (grandfathered) {
+    hint =
+      "Kept on your Pro plan: your subscription started before this became part of Business.";
+  }
+
   return (
     <section className="space-y-3 rounded-lg border p-4">
       <h3 className="text-sm font-medium">Branding</h3>
       <ul className="space-y-2.5">
         <BrandingRow
-          hint={
-            badge
-              ? 'Free pages show a small "Made with QRdx" link at the bottom.'
-              : "Your page has no QRdx footer."
-          }
-          label="No QRdx footer (Pro)"
+          hint={hint}
+          label="No QRdx footer (Business)"
           on={!badge}
         />
         <WhiteLabelRow on={whiteLabel} />
       </ul>
       {badge ? (
         <Button
-          onClick={() => openUpgradeDialog("pro")}
+          onClick={() => openUpgradeDialog("business")}
           size="sm"
           type="button"
           variant="outline"
         >
           <Gem />
-          Remove the footer with Pro
+          Remove the footer with Business
         </Button>
       ) : (
         !whiteLabel && <WhiteLabelUpgrade />

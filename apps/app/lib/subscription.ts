@@ -16,6 +16,7 @@ import {
   gt,
   gte,
   inArray,
+  lt,
   notInArray,
   or,
 } from "drizzle-orm";
@@ -92,6 +93,31 @@ export async function getMyActiveSubscription(
     .orderBy(desc(subscription.createdAt))
     .limit(1);
   return sub[0] ?? null;
+}
+
+/**
+ * Whether one of `userIds` holds an entitled subscription that Polar created
+ * before `before`: Pro's footer-free hosted pages for subscriptions bought
+ * while Pro promised them (lib/plans.ts getHostedPageFooter,
+ * lib/pro-footer-cutoff.ts).
+ */
+export async function holdsSubscriptionCreatedBefore(
+  userIds: readonly string[],
+  before: Date,
+): Promise<boolean> {
+  if (userIds.length === 0) return false;
+  const [row] = await db
+    .select({ id: subscription.id })
+    .from(subscription)
+    .where(
+      and(
+        inArray(subscription.userId, [...userIds]),
+        entitledSubscription(),
+        lt(subscription.createdAt, before),
+      ),
+    )
+    .limit(1);
+  return Boolean(row);
 }
 
 /** The free-tier check for `requestsUsed`, with or without a subscription. */

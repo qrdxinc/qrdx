@@ -34,9 +34,11 @@ export function buildUpgradeHighlights(
     ],
     business: [
       "Everything in Pro",
-      ...(options.whiteLabel === false
-        ? []
-        : ["White-label pages with custom CSS"]),
+      // White-label pages carry no QRdx branding, the footer included;
+      // without the licence Business still drops the footer (lib/plans.ts).
+      options.whiteLabel === false
+        ? "Hosted pages without the QRdx footer"
+        : "White-label pages with custom CSS",
       domains
         ? "25 custom domains and unlimited team members"
         : "Unlimited team members",
