@@ -303,6 +303,8 @@ describe("while the marketing site serves pages without a sitemap of their own",
     "integrations",
     "templates",
     "home",
+    "customers",
+    "bots",
   ];
 
   it("has no sitemap of the site's for them", () => {
@@ -323,7 +325,13 @@ describe("while the marketing site serves pages without a sitemap of their own",
           !url.endsWith(CUSTOM_DOMAIN_PAGE) && !url.endsWith(TRACKING_PAGE),
       ),
     ).toEqual(before);
-    for (const path of ["/pricing", "/integrations", "/security", "/"]) {
+    for (const path of [
+      "/pricing",
+      "/integrations",
+      "/security",
+      "/",
+      "/customers",
+    ]) {
       expect(after, path).toContain(new URL(path, after[0]).toString());
     }
   });
@@ -468,5 +476,52 @@ describe("the site's press kit", () => {
       },
     ]);
     expect(await llmsTxt()).toMatch(/- \[Press kit\]\([^)]*\/press\): /);
+  });
+});
+
+// The agents group (/llms.txt, /index.md, /pricing.md and
+// /sitemap-site.xml): while the site serves it, robots.txt names the site's
+// /sitemap-site.xml, the pages no other site sitemap lists. This app's
+// sitemap keeps every page it lists until it lists only its own.
+describe("while the marketing site serves the agents group", () => {
+  beforeEach(() => {
+    zone.blog = false;
+    zone.groups = new Set();
+  });
+
+  it("robots.txt names the site's sitemap of its other pages", () => {
+    expect(SITE_SITEMAPS.agents).toBe("/sitemap-site.xml");
+    zone.groups = new Set(["agents"]);
+    expect(sitemaps().map((url) => new URL(url).pathname)).toEqual([
+      "/sitemap.xml",
+      "/community/sitemap.xml",
+      "/sitemap-site.xml",
+    ]);
+  });
+
+  it("robots.txt doesn't name it while agents is off, whatever else is on", () => {
+    zone.groups = new Set([
+      "blog",
+      "compare",
+      "industries",
+      "placements",
+      "generators",
+      "barcodes",
+      "products",
+      "pricing",
+      "home",
+      "press",
+      "customers",
+      "bots",
+    ]);
+    expect(sitemaps().map((url) => new URL(url).pathname)).not.toContain(
+      "/sitemap-site.xml",
+    );
+  });
+
+  it("the sitemap still lists the same pages", async () => {
+    const before = (await sitemap()).map((entry) => entry.url);
+    zone.groups = new Set(["agents"]);
+    expect((await sitemap()).map((entry) => entry.url)).toEqual(before);
   });
 });
