@@ -5,9 +5,7 @@
 // so a value outside its range draws as the nearest one that scans.
 import type {
   BodyPattern,
-  CornerEyeDotPattern,
   CornerEyePattern,
-  EyePosition,
   QRCodeShape,
   QRHalo,
   QRProps,
@@ -35,9 +33,6 @@ import {
   SHADOW_OPACITY_MAX,
   SHADOW_OPACITY_MIN,
   SHADOW_OPACITY_PLAIN,
-  WITHDRAWN_CORNER_EYE_DOT_PATTERNS,
-  WITHDRAWN_CORNER_EYE_PATTERNS,
-  withdrawnFallback,
 } from "../types/constants";
 import {
   DEFAULT_BGCOLOR,
@@ -45,6 +40,7 @@ import {
   DEFAULT_MARGIN,
   DEFAULT_SIZE,
 } from "./constants";
+import { DEFAULT_EYE, type EyeShapeProps, eyeShapeOf } from "./eye-shapes";
 import { capImageSettings } from "./logo-budget";
 import { isShapedCode } from "./qr-shape";
 import { getStylePairRisk, type StylePairRisk } from "./scan-risk";
@@ -53,37 +49,8 @@ import { resolveErrorLevel } from "./utils";
 import { oklchToRgb, rgbToOklch } from "./utils/oklab";
 import { parseColor, type RGBAColor } from "./utils/parse-color";
 
-type EyeShapeProps = Pick<
-  QRProps,
-  "cornerEyePattern" | "cornerEyeDotPattern" | "eyeShapes"
->;
-
-/** QRCodeSVG's defaults: gear eyes with circle centres. */
-const DEFAULT_EYE: CornerEyePattern = "gear";
-const DEFAULT_DOT: CornerEyeDotPattern = "circle";
-
-/**
- * The frame (`outer`) and centre (`inner`) drawn at one eye: its own
- * shapes from `eyeShapes`, else the code's `cornerEyePattern` and
- * `cornerEyeDotPattern` (QRCodeSVG's defaults when neither is set).
- */
-export function eyeShapeOf(
-  props: EyeShapeProps,
-  position: EyePosition
-): { outer: CornerEyePattern; inner: CornerEyeDotPattern } {
-  const own = props.eyeShapes?.[position];
-  // A shape withdrawn before release draws as the one it maps to
-  return {
-    outer: withdrawnFallback(
-      WITHDRAWN_CORNER_EYE_PATTERNS,
-      own?.outer ?? props.cornerEyePattern ?? DEFAULT_EYE
-    ),
-    inner: withdrawnFallback(
-      WITHDRAWN_CORNER_EYE_DOT_PATTERNS,
-      own?.inner ?? props.cornerEyeDotPattern ?? DEFAULT_DOT
-    ),
-  };
-}
+// Where each eye's shapes resolve (a leaf module the finish reads too)
+export { eyeShapeOf } from "./eye-shapes";
 
 /** Eye frames from the most to the least fragile, for the eye-shape check. */
 const EYE_FRAGILITY: readonly CornerEyePattern[] = ["curly", "circle"];

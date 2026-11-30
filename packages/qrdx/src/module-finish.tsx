@@ -17,20 +17,32 @@
 // than the shadow look's largest shift. tests/catalog-finish.test.ts
 // decodes every finish with a spread of body patterns and colours at 4, 6
 // and 9 px per module through the camera model and in sharp renders, with
-// jsQR and ZXing. The finder eyes stay flat: an inset highlight on a ring
-// narrows its light gap, which the finder's 1:1:3:1:1 check needs.
-import type { BodyPattern, ColorConfig, Modules, QRProps } from "../types";
+// jsQR and ZXing. The finder eyes take the finish inside their own
+// outlines (eye-finish.tsx), and with a few eye pairs the finish isn't
+// drawn at all (FLAT_FINISH_EYE_PAIRS, below).
+import type {
+  BodyPattern,
+  ColorConfig,
+  CornerEyeDotPattern,
+  CornerEyePattern,
+  Modules,
+  QRProps,
+} from "../types";
 import { normalizeColorConfig } from "../types/color-helpers";
-import { WITHDRAWN_BODY_PATTERNS, withdrawnFallback } from "../types/constants";
+import {
+  EYE_POSITIONS,
+  WITHDRAWN_BODY_PATTERNS,
+  withdrawnFallback,
+} from "../types/constants";
 import type { ModuleFinish } from "../types/module-finish";
 import {
   alignmentMask,
   clampModuleScale,
   isShapedBodyPattern,
-  MODULE_SCALE_FLOOR,
   shapedBodyPaths,
 } from "./body-patterns";
 import { DEFAULT_BGCOLOR, DEFAULT_FGCOLOR } from "./constants";
+import { type EyeShapeProps, eyeShapeOf } from "./eye-shapes";
 import type { QRNode } from "./jsx/runtime";
 import { getSolidColor } from "./utils/color";
 import { compact, fmt } from "./utils/fmt";
@@ -507,13 +519,6 @@ export const GLOSS_LIFT = 0.17;
 export const CLAY_SHADOW: Point = [0.12, 0.15];
 /** Size of a clay module's lighter centre, relative to the module. */
 export const CLAY_CENTRE = 0.6;
-/** A keycap's base shrinks to this for the gap between keys. */
-const KEYCAP_BASE = 0.9;
-/**
- * Only shapes whose decode floor leaves this much room shrink: a thin shape
- * drawn at its floor (pacman, 0.9) lost a light-on-dark read at 4 px.
- */
-const KEYCAP_ROOM = 0.1;
 /** Size and lift of a keycap's top face, relative to its base. */
 export const KEYCAP_TOP = 0.58;
 export const KEYCAP_LIFT = 0.06;
@@ -575,23 +580,23 @@ function finishLayers(
           footprint: false,
         },
       ];
-    case "keycap": {
-      // A darker base plate under a lighter top face, as with clay
-      const floor = MODULE_SCALE_FLOOR[pattern] ?? 1;
-      const key =
-        floor <= KEYCAP_BASE - KEYCAP_ROOM
-          ? clampModuleScale(Math.min(base, KEYCAP_BASE), pattern)
-          : base;
+    case "keycap":
+      // A darker base plate under a lighter top face, as with clay. The
+      // plate is the module at full size, a palette colour's overlaps
+      // included: shrunk to 0.9 for a gap between keys, the light lines
+      // between neighbouring keys made rings decoders took for finder
+      // patterns, and jsQR and ZXing missed reads of marginal eye pairs
+      // (circle and message frames, palettes) that the flat code makes
+      // (tests/catalog-finish-eyes-keycap.test.ts, 1 Dec 2026)
       return [
-        { d: body(key, false), fill: fills.dark, footprint: true },
+        { d: top(), fill: fills.dark, footprint: true },
         {
-          d: body(key * KEYCAP_TOP, true),
+          d: body(base * KEYCAP_TOP, true),
           fill: fills.light,
-          shift: [0, -KEYCAP_LIFT * key],
+          shift: [0, -KEYCAP_LIFT * base],
           footprint: false,
         },
       ];
-    }
     case "studs":
       return [
         { d: top(), footprint: true },
@@ -723,15 +728,65 @@ export function renderFinishedBody(
   };
 }
 
+// ── Eye pairs ──────────────────────────────────────────────────────────────
+
+/**
+ * Eye pairs (a frame with a centre, at any of the three eyes) a finish
+ * isn't drawn with: the dots and the eyes stay flat, so the code reads as
+ * it does flat. The cushion frame with the rounded-triangle centre reads
+ * flat in jsQR at 4 px per module with little to spare (ZXing misses it
+ * there flat too), and keycap's and studs' texture on the dots tipped
+ * jsQR's finder search: keycap made a false finder beside an eye, studs
+ * moved the module size jsQR measures on the rings. Neither had a drawing
+ * that read it, and flat dots under studded eyes missed it too
+ * (tests/catalog-finish-eyes-*.test.ts, 1 Dec 2026). With every other
+ * pair, every finish reads wherever the flat code reads.
+ */
+export const FLAT_FINISH_EYE_PAIRS: Record<
+  Exclude<ModuleFinish, "flat">,
+  readonly (readonly [CornerEyePattern, CornerEyeDotPattern])[]
+> = {
+  gloss: [],
+  clay: [],
+  keycap: [["cushion", "rounded-triangle"]],
+  studs: [["cushion", "rounded-triangle"]],
+  blocks: [],
+};
+
+/**
+ * The first eye of the code (its frame and centre, per-eye shapes
+ * included) that `finish` isn't drawn with (FLAT_FINISH_EYE_PAIRS), or
+ * null when the finish is drawn with all three.
+ */
+export function finishEyePair(
+  finish: ModuleFinish | undefined,
+  eyes: EyeShapeProps
+): { outer: CornerEyePattern; inner: CornerEyeDotPattern } | null {
+  if (!finish || finish === "flat") {
+    return null;
+  }
+  const pairs = FLAT_FINISH_EYE_PAIRS[finish];
+  for (const position of EYE_POSITIONS) {
+    const eye = eyeShapeOf(eyes, position);
+    if (pairs.some(([outer, inner]) => eye.outer === outer && eye.inner === inner)) {
+      return eye;
+    }
+  }
+  return null;
+}
+
 // ── Risk ───────────────────────────────────────────────────────────────────
 
 export interface FinishRisk {
   /**
    * "picture": the finish isn't drawn, the modules are a picture.
+   * "eyes": the finish isn't drawn with one of the code's eye pairs
+   * (FLAT_FINISH_EYE_PAIRS): with it, the finish cost reads the flat code
+   * makes.
    * "contrast": the finish isn't visible, the dots' colour is already at or
    * past the contrast line, so no shade of it would be readable.
    */
-  reason: "picture" | "contrast";
+  reason: "picture" | "eyes" | "contrast";
   message: string;
   fix: string;
 }
@@ -742,11 +797,13 @@ export interface FinishRisk {
  * (every background colour, every gradient stop). Shades are fitted to that
  * line (finishPaints), so a finish never costs a readable colour its
  * contrast; a colour that is already past the line gets no shade, and the
- * finish shows nothing. Art modes draw their own body and ignore the
- * finish, which is no risk.
+ * finish shows nothing. A finish isn't drawn either with an eye pair it
+ * cost reads with (FLAT_FINISH_EYE_PAIRS; pass the code's eye shapes). Art
+ * modes draw their own body and ignore the finish, which is no risk.
  */
 export function getFinishRisk(
-  props: Pick<QRProps, "finish" | "fgColor" | "bgColor" | "art">
+  props: Pick<QRProps, "finish" | "fgColor" | "bgColor" | "art"> &
+    EyeShapeProps
 ): FinishRisk | null {
   if (!props.finish || props.finish === "flat" || props.art) {
     return null;
@@ -757,6 +814,14 @@ export function getFinishRisk(
       reason: "picture",
       message: `The ${props.finish} finish isn't drawn on a picture fill: its shades would hide the picture`,
       fix: "Use a colour or a gradient for the dots, or the flat finish",
+    };
+  }
+  const eye = finishEyePair(props.finish, props);
+  if (eye) {
+    return {
+      reason: "eyes",
+      message: `The ${props.finish} finish isn't drawn with ${eye.outer} eye frames and ${eye.inner} centres: with them, scanners missed reads the flat code makes`,
+      fix: "Pick another eye frame or centre to see the finish",
     };
   }
   const backgrounds = backgroundsOf(props.bgColor);
