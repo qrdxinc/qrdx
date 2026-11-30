@@ -207,6 +207,23 @@ const CONNECTED: Partial<Record<ShapedBodyPattern, ConnectedStyle>> = {
   },
 };
 
+/**
+ * How a connected pattern joins its modules (null for the others): along
+ * rows, along columns, and the line's width as a share of the module.
+ */
+export function connectedLine(
+  pattern: BodyPattern
+): { horizontal: boolean; vertical: boolean; thickness: number } | null {
+  const style = CONNECTED[pattern as ShapedBodyPattern];
+  return style
+    ? {
+        horizontal: style.horizontal,
+        vertical: style.vertical,
+        thickness: style.thickness,
+      }
+    : null;
+}
+
 /** Outline of one module drawn on its own, centered on (cx, cy). */
 function moduleShape(
   pattern: ShapedBodyPattern,
@@ -302,6 +319,12 @@ export interface ShapedBodyOptions {
    * once per color); every module still shapes its neighbours' joins.
    */
   only?: (x: number, y: number) => boolean;
+  /**
+   * With `only`, the order each module's color is drawn in (palette-body.ts):
+   * a fillet between two colors goes whole to the one drawn first, so the
+   * one drawn over it shows no seam.
+   */
+  order?: (x: number, y: number) => number;
 }
 
 /**
@@ -381,8 +404,24 @@ export function shapedBodyPaths(
         ) as [number, number, number, number];
         shapes.push(roundedRectPath(cx - h, cy - h, 2 * h, 2 * h, radii));
       }
-      // Bridges to the next module when lines are thinner than a module
-      if (2 * h < cell) {
+      // Bridges to the next module when lines are thinner than a module;
+      // with a palette each module bridges half way, both ways, so two
+      // colors meet on the cell edge
+      if (2 * h < cell && options.only) {
+        const half = cell / 2;
+        if (east) {
+          shapes.push(roundedRectPath(cx, cy - h, half, 2 * h));
+        }
+        if (west) {
+          shapes.push(roundedRectPath(cx - half, cy - h, half, 2 * h));
+        }
+        if (south) {
+          shapes.push(roundedRectPath(cx - h, cy, 2 * h, half));
+        }
+        if (north) {
+          shapes.push(roundedRectPath(cx - h, cy - half, 2 * h, half));
+        }
+      } else if (2 * h < cell) {
         if (east) {
           shapes.push(roundedRectPath(cx, cy - h, cell, 2 * h));
         }
@@ -394,9 +433,18 @@ export function shapedBodyPaths(
   }
 
   // Smooth inside corners: a light module whose two neighbours and the
-  // diagonal between them are dark gets a small concave fillet.
+  // diagonal between them are dark gets a small concave fillet. With a
+  // palette it touches two modules that may differ in color: each half (cut
+  // along the diagonal) takes the color of the module it touches, or the
+  // whole fillet goes to the color drawn first, under the other half.
   if (style?.fillets && scale === 1) {
     const r = cell * 0.3;
+    const mid = r * (1 - Math.SQRT1_2);
+    const palette = options.only !== undefined;
+    const order = options.order ?? (() => 0);
+    /** Whether only the half touching (ax, ay) is this color's (the other's drawn first). */
+    const halfOf = (ax: number, ay: number, bx: number, by: number) =>
+      only(ax, ay) && !only(bx, by) && order(bx, by) < order(ax, ay);
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
         if (dark(x, y) || finder(x, y)) {
@@ -406,46 +454,88 @@ export function shapedBodyPaths(
         const y0 = centerOf(y) - cell / 2;
         const x1 = x0 + cell;
         const y1 = y0 + cell;
-        // A fillet belongs to the diagonal module (with a palette, its color)
-        if (
-          dark(x - 1, y) &&
-          dark(x, y - 1) &&
-          dark(x - 1, y - 1) &&
-          only(x - 1, y - 1)
-        ) {
-          shapes.push(
-            compact`M${x0} ${y0}h${r}A${r} ${r} 0 0 0 ${x0} ${y0 + r}Z`
-          );
-        }
-        if (
-          dark(x + 1, y) &&
-          dark(x, y - 1) &&
-          dark(x + 1, y - 1) &&
-          only(x + 1, y - 1)
-        ) {
-          shapes.push(
-            compact`M${x1} ${y0}v${r}A${r} ${r} 0 0 0 ${x1 - r} ${y0}Z`
-          );
-        }
-        if (
-          dark(x + 1, y) &&
-          dark(x, y + 1) &&
-          dark(x + 1, y + 1) &&
-          only(x + 1, y + 1)
-        ) {
-          shapes.push(
-            compact`M${x1} ${y1}h${-r}A${r} ${r} 0 0 0 ${x1} ${y1 - r}Z`
-          );
-        }
-        if (
-          dark(x - 1, y) &&
-          dark(x, y + 1) &&
-          dark(x - 1, y + 1) &&
-          only(x - 1, y + 1)
-        ) {
-          shapes.push(
-            compact`M${x0} ${y1}v${-r}A${r} ${r} 0 0 0 ${x0 + r} ${y1}Z`
-          );
+        // Each corner: the corner point, its two neighbours (one across
+        // the vertical edge, one across the horizontal), the directions
+        // into the cell, and the fillet as drawn without a palette
+        const corners: [
+          number,
+          number,
+          [number, number],
+          [number, number],
+          [number, number],
+          number,
+          number,
+          string,
+        ][] = [
+          [
+            x0,
+            y0,
+            [x - 1, y],
+            [x, y - 1],
+            [x - 1, y - 1],
+            1,
+            1,
+            compact`M${x0} ${y0}h${r}A${r} ${r} 0 0 0 ${x0} ${y0 + r}Z`,
+          ],
+          [
+            x1,
+            y0,
+            [x + 1, y],
+            [x, y - 1],
+            [x + 1, y - 1],
+            -1,
+            1,
+            compact`M${x1} ${y0}v${r}A${r} ${r} 0 0 0 ${x1 - r} ${y0}Z`,
+          ],
+          [
+            x1,
+            y1,
+            [x + 1, y],
+            [x, y + 1],
+            [x + 1, y + 1],
+            -1,
+            -1,
+            compact`M${x1} ${y1}h${-r}A${r} ${r} 0 0 0 ${x1} ${y1 - r}Z`,
+          ],
+          [
+            x0,
+            y1,
+            [x - 1, y],
+            [x, y + 1],
+            [x - 1, y + 1],
+            1,
+            -1,
+            compact`M${x0} ${y1}v${-r}A${r} ${r} 0 0 0 ${x0 + r} ${y1}Z`,
+          ],
+        ];
+        for (const [px, py, side, end, diagonal, sx, sy, whole] of corners) {
+          if (!(dark(...side) && dark(...end) && dark(...diagonal))) {
+            continue;
+          }
+          if (!palette) {
+            shapes.push(whole);
+            continue;
+          }
+          // The fillet's edge along the side neighbour runs down (or up)
+          // from the corner, along the end neighbour across; the arc's
+          // middle is `mid` in from the corner on both axes
+          const mx = px + sx * mid;
+          const my = py + sy * mid;
+          const onSide = only(...side);
+          const onEnd = only(...end);
+          if (onSide && onEnd) {
+            shapes.push(whole);
+          } else if (halfOf(...side, ...end)) {
+            shapes.push(
+              compact`M${px} ${py}L${mx} ${my}A${r} ${r} 0 0 ${sx * sy > 0 ? 0 : 1} ${px} ${py + sy * r}Z`
+            );
+          } else if (halfOf(...end, ...side)) {
+            shapes.push(
+              compact`M${px} ${py}H${px + sx * r}A${r} ${r} 0 0 ${sx * sy > 0 ? 0 : 1} ${mx} ${my}Z`
+            );
+          } else if (onSide || onEnd) {
+            shapes.push(whole);
+          }
         }
       }
     }

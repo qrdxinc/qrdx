@@ -305,7 +305,7 @@ function rotated(points: Point[], cx: number, cy: number, degrees: number) {
  * generateDataCircles draws them as elements with transforms; a finish needs
  * them as path data to merge), centred on (cx, cy), `unit` wide.
  */
-function originalModulePath(
+export function originalModulePath(
   pattern: BodyPattern,
   cx: number,
   cy: number,
