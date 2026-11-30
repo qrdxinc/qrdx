@@ -103,7 +103,9 @@ type DrawnFinish = Exclude<ModuleFinish, "flat">;
  * (tests/catalog-finish-eyes-*.test.ts and tests/finish-eyes.test.ts' sharp
  * renders, 30 Nov 2026). Mostly centres with a
  * sharp corner (diya-reverse, message-reverse, rounded-triangle) and round
- * or pointed frames (circle, message). Keycap keeps every eye flat.
+ * or pointed frames (circle, message). Keycap keeps every eye flat; blocks
+ * keeps the default eyes (gear frame, circle centre) flat: finished, they
+ * cost reads under the blocks shadow (tests/shadow-blocks.test.ts).
  */
 export const FLAT_EYE_FRAMES: Record<DrawnFinish, readonly CornerEyePattern[]> =
   {
@@ -113,7 +115,7 @@ export const FLAT_EYE_FRAMES: Record<DrawnFinish, readonly CornerEyePattern[]> =
     // eye shape after another, square frames included
     keycap: CORNER_EYE_PATTERNS,
     studs: [],
-    blocks: [],
+    blocks: ["gear"],
   };
 export const FLAT_EYE_CENTRES: Record<
   DrawnFinish,
@@ -123,7 +125,7 @@ export const FLAT_EYE_CENTRES: Record<
   clay: ["diya-reverse", "message-reverse"],
   keycap: CORNER_EYE_DOT_PATTERNS,
   studs: ["diya-reverse"],
-  blocks: ["hexagon", "cushion"],
+  blocks: ["hexagon", "cushion", "circle"],
 };
 
 /**
