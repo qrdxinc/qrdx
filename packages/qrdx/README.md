@@ -365,7 +365,7 @@ See every option drawn live at [qrdx.dev/docs/styles](https://qrdx.dev/docs/styl
 
 **Corner eye dot** (`cornerEyeDotPattern`, default `circle`): <!-- catalogue:CORNER_EYE_DOT_PATTERNS -->`square`, `rounded`, `circle`, `message`, `message-reverse`, `diya`, `diya-reverse`, `rounded-triangle`, `leaf`, `drop`, `plus`, `cross-rounded`, `hexagon`, `octagon`, `flower`, `heart`, `squircle`, `dots`, `extra-rounded`, `leaf-reverse`, `drop-reverse`, `cushion`<!-- /catalogue -->
 
-**Finish** (`finish`, default `flat`): <!-- catalogue:MODULE_FINISHES -->`flat`, `gloss`, `clay`, `keycap`, `studs`, `blocks`<!-- /catalogue --> — how each data module and the finder eyes are surfaced, in shades of their colours over any body pattern; every finish reads wherever the flat look reads (eye shapes it can't read on stay flat)
+**Finish** (`finish`, default `flat`): <!-- catalogue:MODULE_FINISHES -->`flat`, `gloss`, `clay`, `keycap`, `studs`, `blocks`<!-- /catalogue --> — how each data module and the finder eyes are surfaced, in shades of their colours over any body pattern; every finish reads wherever the flat look reads (eye shapes it can't read on stay flat, and keycap and studs aren't drawn with the cushion frame and rounded-triangle centre together)
 
 The same lists are exported as `BODY_PATTERN`, `CORNER_EYE_PATTERNS` and `CORNER_EYE_DOT_PATTERNS`. `liquid` and `classy` join neighbouring modules into one outline; `leaf`, `drop` and `petal` eyes turn to face their corner of the code. Alignment patterns are always drawn as solid squares. Every value is tested to decode with jsQR through a phone-camera model next to every other value (and was checked with ZXing and in sharp renders); `square` and `rounded` eyes scan most reliably and `circle` eyes may be missed by some apps. A few body × eye pairs are weak together (`WEAK_BODY_EYES`), and `getStylePairRisk(props)` returns the warning `getScanScore` shows.
 
@@ -375,7 +375,7 @@ The same lists are exported as `BODY_PATTERN`, `CORNER_EYE_PATTERNS` and `CORNER
 | --- | --- |
 | `eyeColors` | Per-eye `{ outer, inner }` colors (or gradients) for `topLeft`, `topRight`, `bottomLeft`; each overrides `eyeColor` / `dotColor` |
 | `moduleScale` | 0.5–1 (default 1): smaller modules for a spaced look; each pattern stops at the smallest size that still scans (`MODULE_SCALE_FLOOR`) |
-| `finish` | `flat` (default), `gloss`, `clay`, `keycap`, `studs` or `blocks`: how each data module and the eyes are surfaced, drawn in shades of its colour that keep the scan score's contrast line (`getFinishRisk` says when none is visible) |
+| `finish` | `flat` (default), `gloss`, `clay`, `keycap`, `studs` or `blocks`: how each data module and the eyes are surfaced, drawn in shades of its colour that keep the scan score's contrast line (`getFinishRisk` says when none is drawn or visible) |
 | `autoLevel` | Raise `level` to H when a logo covers more than 7% of the code (off by default) |
 | `exactLevel` | Encode at exactly the level the code is drawn at (off by default). Without it the encoder raises `level` to Q or H whenever the data still fits the same version; a Swiss QR-bill must be M, so set it there. Every renderer, the logo budget, the scan score and the print layout use the same symbol |
 | `eyeShapes` | Per-eye `{ outer, inner }` shapes (an eye frame and an eye center) for `topLeft`, `topRight`, `bottomLeft`; each overrides `cornerEyePattern` / `cornerEyeDotPattern`. The scan score judges each eye on its own (`getEyeStyleRisk`, `weakestEyePattern`) |
