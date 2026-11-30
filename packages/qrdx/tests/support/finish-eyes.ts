@@ -12,11 +12,11 @@
 // and FLAT_EYE_CENTRES in src/eye-finish.tsx); they're read here too.
 //
 // Against the code drawn entirely flat, gloss, clay and blocks miss
-// nothing. Keycap and studs, on the dots, miss a few reads of marginal pairs
-// (a sharp-cornered centre in a round or pointed frame, the cushion frame's
-// rounded-triangle centre) with the eyes flat or finished alike: dot finish
-// misses that predate the eye finish (module finishes went live 29 Nov
-// 2026). They're pinned exactly in DOT_FINISH_MISSES: each is a miss with
+// nothing. Keycap (which keeps the eyes flat) and studs, on the dots, miss
+// a few reads of marginal pairs (a sharp-cornered centre in a round or
+// pointed frame, the cushion frame's rounded-triangle centre) with flat
+// eyes: dot finish misses that predate the eye finish (module finishes went
+// live 29 Nov 2026). They're pinned exactly in DOT_FINISH_MISSES: each is a miss with
 // flat eyes too (the eye bar above proves it), a new miss fails the test,
 // and so does one that goes away until it's taken off the list.
 
@@ -254,6 +254,7 @@ export const DOT_FINISH_MISSES: Record<DrawnFinish, readonly string[]> = {
     "circle frame, diya centre, plain dots: ZXing@4",
     "circle frame, square centre, a palette: jsQR@6",
     "circle frame, diya centre, a palette: jsQR@6",
+    "diya frame, heart centre, a palette: jsQR@6",
     "message frame, square centre, plain dots: ZXing@4",
     "message frame, message-reverse centre, plain dots: ZXing@4",
     "message frame, diya centre, plain dots: ZXing@4",
@@ -264,4 +265,5 @@ export const DOT_FINISH_MISSES: Record<DrawnFinish, readonly string[]> = {
   blocks: [],
 };
 
-export { CORNER_EYE_PATTERNS as EYE_FRAMES };
+/** Every eye frame the catalogue offers. */
+export const EYE_FRAMES = CORNER_EYE_PATTERNS;

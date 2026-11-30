@@ -50,7 +50,6 @@ import {
   STUD_RIM,
   STUD_RIM_SHIFT,
 } from "./module-finish";
-import { insidePolygons } from "./qr-outline";
 import { circlePath } from "./shapes";
 import { getSolidColor } from "./utils/color";
 import { fmt } from "./utils/fmt";
@@ -99,17 +98,19 @@ type DrawnFinish = Exclude<ModuleFinish, "flat">;
 
 /**
  * Eye frames and centres that stay flat under a finish, per finish: with
- * them finished, decoders missed reads that the same code reads with flat
- * eyes (tests/catalog-finish-eyes-*.test.ts, 30 Nov 2026). The
- * diya-reverse and message-reverse centres in message frames (ZXing at 6 px
- * per module), the cushion frame's rounded-triangle centre (keycap) and a
- * heart centre in brand colors (gloss, jsQR at 9 px).
+ * them finished, decoders missed reads (jsQR or ZXing through the camera
+ * model) that the same code reads with flat eyes
+ * (tests/catalog-finish-eyes-*.test.ts, 30 Nov 2026). Mostly centres with a
+ * sharp corner (diya-reverse, message-reverse, rounded-triangle) and round
+ * or pointed frames (circle, message). Keycap keeps every eye flat.
  */
 export const FLAT_EYE_FRAMES: Record<DrawnFinish, readonly CornerEyePattern[]> =
   {
     gloss: ["message"],
-    clay: [],
-    keycap: [],
+    clay: ["circle"],
+    // Every eye: keycap's darker plate and lighter top lost reads with one
+    // eye shape after another, square frames included
+    keycap: CORNER_EYE_PATTERNS,
     studs: [],
     blocks: [],
   };
@@ -117,11 +118,11 @@ export const FLAT_EYE_CENTRES: Record<
   DrawnFinish,
   readonly CornerEyeDotPattern[]
 > = {
-  gloss: ["diya-reverse", "message-reverse", "heart"],
+  gloss: ["diya-reverse", "message-reverse", "rounded-triangle", "heart"],
   clay: ["diya-reverse", "message-reverse"],
-  keycap: ["diya-reverse", "message-reverse", "rounded-triangle"],
+  keycap: CORNER_EYE_DOT_PATTERNS,
   studs: ["diya-reverse"],
-  blocks: [],
+  blocks: ["hexagon"],
 };
 
 /**
@@ -403,33 +404,61 @@ function bounds(path: Segment[], tolerance: number) {
   };
 }
 
-/** Distance from (x, y) to the nearest edge of `polygons`. */
-function edgeDistance(polygons: Point[][], x: number, y: number): number {
-  let best = Number.POSITIVE_INFINITY;
+/**
+ * Whether (x, y) is inside `polygons` under the nonzero rule (a centre's
+ * pieces overlap and union; a frame's hole runs the other way round).
+ */
+function inside(polygons: Point[][], x: number, y: number): boolean {
+  let winding = 0;
   for (const polygon of polygons) {
     for (let i = 0; i < polygon.length; i++) {
       const [ax, ay] = polygon[i] as Point;
       const [bx, by] = polygon[(i + 1) % polygon.length] as Point;
-      const dx = bx - ax;
-      const dy = by - ay;
-      const length = dx * dx + dy * dy;
-      const t =
-        length === 0
-          ? 0
-          : Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / length));
-      best = Math.min(best, Math.hypot(ax + t * dx - x, ay + t * dy - y));
+      const side = (bx - ax) * (y - ay) - (x - ax) * (by - ay);
+      if (ay <= y && by > y && side > 0) {
+        winding++;
+      } else if (ay > y && by <= y && side < 0) {
+        winding--;
+      }
     }
   }
-  return best;
+  return winding !== 0;
+}
+
+/**
+ * Whether (x, y) lies inside `polygons` with `room` around it: it and the
+ * points `room` away in 16 directions are inside (the distance to the
+ * outline, measured so overlapping pieces of a centre count as one shape).
+ */
+function insideWithRoom(
+  polygons: Point[][],
+  x: number,
+  y: number,
+  room: number
+): boolean {
+  if (!inside(polygons, x, y)) {
+    return false;
+  }
+  for (let k = 0; k < 16; k++) {
+    const angle = (k * Math.PI) / 8;
+    if (
+      !inside(polygons, x + room * Math.cos(angle), y + room * Math.sin(angle))
+    ) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /** Whether every point of `inner` lies inside `outer`, `room` from its edges. */
-function fitsInside(outer: Point[][], inner: Point[][], room: number): boolean {
+function fitsInside(
+  outer: Point[][],
+  inner: Point[][],
+  room: number,
+  tolerance = 0
+): boolean {
   return inner.every((polygon) =>
-    polygon.every(
-      ([x, y]) =>
-        insidePolygons(outer, x, y) && edgeDistance(outer, x, y) >= room
-    )
+    polygon.every(([x, y]) => insideWithRoom(outer, x, y, room - tolerance))
   );
 }
 
@@ -513,7 +542,41 @@ function insetShape(
   const fits = fitsInside(
     geometry.polygons,
     flattenSegments(shape, tolerance),
-    room
+    room,
+    tolerance
+  );
+  return fits ? segmentsPath(shape) : null;
+}
+
+/**
+ * A band inside a frame that follows its hole: between the hole grown by
+ * `near` and by `far`, moved by (dx, dy). Null when it doesn't sit inside
+ * the frame, `room` from its edges (a frame's outer outline can have teeth
+ * or points its hole doesn't).
+ */
+function holeBand(
+  geometry: EyePartGeometry,
+  near: number,
+  far: number,
+  dx: number,
+  dy: number,
+  room: number
+): string | null {
+  const { segments, tolerance } = geometry;
+  const ring = ringOf(segments, tolerance);
+  if (!ring) {
+    return null;
+  }
+  const { path, box } = ring.inner;
+  const shape = transformed(
+    [...reversed(grown(path, box, far)), ...grown(path, box, near)],
+    translate(dx, dy)
+  );
+  const fits = fitsInside(
+    geometry.polygons,
+    flattenSegments(shape, tolerance),
+    room,
+    tolerance
   );
   return fits ? segmentsPath(shape) : null;
 }
@@ -597,10 +660,8 @@ function studSpots(geometry: EyePartGeometry): Point[] {
       }
     }
   }
-  return spots.filter(
-    ([x, y]) =>
-      insidePolygons(polygons, x, y) &&
-      edgeDistance(polygons, x, y) >= STUD_ROOM * m
+  return spots.filter(([x, y]) =>
+    insideWithRoom(polygons, x, y, STUD_ROOM * m)
   );
 }
 
@@ -634,11 +695,36 @@ function eyeLayers(
    * part is too thin for that
    */
   const highlight = (share: number, lift: number) => {
-    const inset = Math.max((size * (1 - share)) / 2, room);
-    for (const raise of [lift, lift / 2, 0]) {
-      const shape = insetShape(geometry, inset, 0, -raise * size, room);
-      if (shape) {
-        return shape;
+    // Thinner (a frame) or smaller (a centre) until it fits, down to half;
+    // a frame's band along the middle of the ring, else along its hole
+    const most = size - 2 * room - 2 * geometry.tolerance;
+    for (const scale of [1, 0.8, 0.65, 0.5]) {
+      const thickness = Math.min(share * scale * size, most);
+      if (thickness <= 0) {
+        return null;
+      }
+      const middle = (size - thickness) / 2;
+      const nears =
+        geometry.part === "frame"
+          ? [middle, room + geometry.tolerance]
+          : [middle];
+      for (const raise of [lift, lift / 2, 0]) {
+        for (const near of nears) {
+          const shape =
+            geometry.part === "frame"
+              ? holeBand(
+                  geometry,
+                  near,
+                  near + thickness,
+                  0,
+                  -raise * size,
+                  room
+                )
+              : insetShape(geometry, near, 0, -raise * size, room);
+          if (shape) {
+            return shape;
+          }
+        }
       }
     }
     return null;
@@ -684,15 +770,19 @@ function eyeLayers(
       // The side faces: the part in the side shade, under a top face that
       // stops the blocks' depth short of the bottom and right edges and a
       // hair short of the top and left, so the sides show below and right
+      // (moved less, down to not at all, where the part's outline has teeth
+      // or points a moved face would cross)
       const depth = BLOCK_DEPTH * m;
       const gap = EDGE_ROOM * m;
-      const shift = -(depth - gap) / 2;
-      return all([
-        { fill: fills.side },
-        {
-          d: insetShape(geometry, (depth + gap) / 2, shift, shift, gap / 2),
-        },
-      ]);
+      let face: string | null = null;
+      for (const reach of [1, 0.5, 0]) {
+        const shift = (-(depth - gap) / 2) * reach;
+        face = insetShape(geometry, (depth + gap) / 2, shift, shift, gap / 2);
+        if (face) {
+          break;
+        }
+      }
+      return all([{ fill: fills.side }, { d: face }]);
     }
     default:
       return null;
