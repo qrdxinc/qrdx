@@ -346,6 +346,19 @@ export const SHADOW_OPACITY_PLAIN = 0.4;
  */
 export const SHADOW_INK_SHARE = 0.4;
 export const SHADOW_INK_SHARE_DARK = 0.2;
+/**
+ * Under the blocks finish the side faces already reach BLOCK_DEPTH (0.2)
+ * of a module into the gaps, so a shadow there is drawn closer and
+ * lighter, at every opacity: shifted at most SHADOW_BLOCKS_OFFSET_MAX on
+ * each axis, its sliver within SHADOW_BLOCKS_INK_SHARE of the contrast
+ * (SHADOW_BLOCKS_INK_SHARE_DARK where the background is darker than the
+ * dots). Measured on every body shape, sharp and through the camera
+ * model, jsQR and ZXing (tests/shadow-blocks.test.ts); circle-mixed,
+ * pacman and star dots take no shadow under blocks.
+ */
+export const SHADOW_BLOCKS_OFFSET_MAX = 0.15;
+export const SHADOW_BLOCKS_INK_SHARE = 0.2;
+export const SHADOW_BLOCKS_INK_SHARE_DARK = 0.1;
 
 /**
  * Where an eye's gradient runs (`eyeGradient`): "corner" sweeps each eye on

@@ -54,6 +54,7 @@ import {
   PALETTE_SEED_MAX,
   paletteModeSchema,
   qrShapeSchema,
+  SHADOW_BLOCKS_OFFSET_MAX,
   SHADOW_OFFSET_MAX,
   SHADOW_OPACITY_MAX,
   SHADOW_OPACITY_MIN,
@@ -345,7 +346,7 @@ const shadowSchema = z
   })
   .strict()
   .describe(
-    "A copy of the dark modules and eyes drawn under them, shifted a fraction of a module: see-through at a low opacity, a second ink at full opacity (a two-color print laid slightly out of register)",
+    `A copy of the dark modules and eyes drawn under them, shifted a fraction of a module: see-through at a low opacity, a second ink at full opacity (a two-color print laid slightly out of register). Under the blocks finish it is drawn closer and lighter so the code still scans: at most ${SHADOW_BLOCKS_OFFSET_MAX} modules away and as light as the rule there needs at any opacity, and not at all with circle-mixed or star dots`,
   );
 
 /** The logo's layout, in the engine's ranges. */

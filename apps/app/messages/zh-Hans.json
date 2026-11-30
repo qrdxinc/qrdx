@@ -5171,8 +5171,7 @@
         "softShadow": "柔和阴影",
         "offsetPrint": "错位印刷",
         "drawnAt": "为确保二维码仍可扫描，已按 {opacity} 绘制，而非 {picked}。若要使用 {picked}，请选择更浅的油墨：",
-        "useLighterInk": "使用 {color}，最接近所选的油墨",
-        "blocksFinish": "方块质感下不绘制阴影：方块的侧面已延伸到圆点之间的空隙中，再叠加一份偏移的副本，严格的解码器会读取不到。请选择其他质感来显示阴影。"
+        "useLighterInk": "使用 {color}，最接近所选的油墨"
       }
     },
     "customTextarea": {

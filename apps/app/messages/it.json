@@ -5171,8 +5171,7 @@
         "softShadow": "Ombra morbida",
         "offsetPrint": "Stampa sfalsata",
         "drawnAt": "Disegnata a {opacity} invece di {picked} così il codice si scansiona comunque. Per {picked}, scegli un inchiostro più chiaro:",
-        "useLighterInk": "Usa {color}, l’inchiostro più vicino disegnato come scelto",
-        "blocksFinish": "Con la finitura a blocchi l’ombra non viene disegnata: le facce laterali dei blocchi arrivano già negli spazi tra i punti e una copia spostata sopra di esse non viene riconosciuta dai decodificatori rigorosi. Scegli un’altra finitura per mostrarla."
+        "useLighterInk": "Usa {color}, l’inchiostro più vicino disegnato come scelto"
       }
     },
     "customTextarea": {

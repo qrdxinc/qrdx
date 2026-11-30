@@ -5171,8 +5171,7 @@
         "softShadow": "Ombre douce",
         "offsetPrint": "Impression décalée",
         "drawnAt": "Dessinée à {opacity} au lieu de {picked} pour que le code reste scannable. Pour {picked}, choisissez une encre plus claire :",
-        "useLighterInk": "Utiliser {color}, l’encre la plus proche dessinée telle que choisie",
-        "blocksFinish": "Aucune ombre n’est dessinée sous la finition blocs : les faces latérales des blocs atteignent déjà les espaces entre les points, et une copie décalée dessus échappe aux décodeurs stricts. Choisissez une autre finition pour l’afficher."
+        "useLighterInk": "Utiliser {color}, l’encre la plus proche dessinée telle que choisie"
       }
     },
     "customTextarea": {

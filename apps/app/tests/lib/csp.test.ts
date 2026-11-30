@@ -107,6 +107,20 @@ describe("app policy (prerendered pages)", () => {
     ]);
   });
 
+  it("lets the site's Book a demo buttons load Cal.com's booking window, and nothing else of Cal.com's", () => {
+    for (const options of [PROD, { ...PROD, preview: true }]) {
+      const policy = appCsp(options);
+      expect(directive(policy, "script-src")).toContain("https://app.cal.com");
+      expect(directive(policy, "frame-src")).toContain("https://app.cal.com");
+      expect(directive(policy, "connect-src")).not.toContain(
+        "https://app.cal.com",
+      );
+      for (const name of ["script-src", "frame-src", "connect-src"]) {
+        expect(directive(policy, name)).not.toContain("https://*.cal.com");
+      }
+    }
+  });
+
   it("uses a custom Umami script host when configured", () => {
     const custom = appCsp({
       ...PROD,

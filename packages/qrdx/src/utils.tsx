@@ -1691,6 +1691,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     dotColor,
     eyeColors,
     finish,
+    bodyPattern,
   });
   const darkShapes = (eyeFillRule: "evenodd" | "nonzero") => (
     <>

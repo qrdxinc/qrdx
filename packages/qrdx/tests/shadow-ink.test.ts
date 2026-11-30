@@ -113,26 +113,23 @@ describe("the ink with a palette body and with each finish", () => {
   const spectrum = PALETTE_PRESETS.find((item) => item.id === "spectrum")
     ?.colors as readonly string[];
   const palette = { type: "palette" as const, colors: [...spectrum] };
-  // Blocks take no shadow at all (the refusal below)
+  // Blocks have a rule of their own (tests/shadow-blocks.test.ts)
   const finishes = MODULE_FINISHES.filter(
     (finish) => finish !== "flat" && finish !== "blocks"
   );
 
-  it("draws no copy under the blocks finish, at any opacity, and says why", () => {
-    const code = { ...WHITE_ON_BLACK, finish: "blocks" as const };
-    for (const shadow of [{ opacity: 0.3 }, { opacity: 1, color: EDGE_INK }]) {
-      expect(resolveShadow(shadow, code)).toBeNull();
-      expect(getShadowRisk({ ...code, shadow })?.reason).toBe("blocks");
-      expect(
-        renderSvg({ value: VALUE, size: 256, finish: "blocks", shadow })
-      ).not.toContain('data-qrdx-look="shadow"');
+  it("keeps the plain rule under every finish but blocks", () => {
+    for (const finish of finishes) {
+      const code = { ...WHITE_ON_BLACK, finish };
+      expect(getShadowRisk({ ...code, shadow: {} })).toBeNull();
+      expect(resolveShadow({ opacity: 1, color: EDGE_INK }, code)).toEqual(
+        resolveShadow({ opacity: 1, color: EDGE_INK }, WHITE_ON_BLACK)
+      );
     }
-    // Measured 30 Nov 2026 on square, rounded, stitch and pixel: at the
-    // 0.3 shift even the default shadow (black at 30%) and an ink at 0.2
-    // of the contrast miss jsQR in sharp 14 px renders under blocks
+    // Under blocks the copy is closer and lighter: shadow-blocks.test.ts
     expect(
-      getShadowRisk({ ...WHITE_ON_BLACK, finish: "gloss", shadow: {} })
-    ).toBeNull();
+      resolveShadow({}, { ...WHITE_ON_BLACK, finish: "blocks" })
+    ).not.toEqual(resolveShadow({}, WHITE_ON_BLACK));
   });
 
   it("reads a palette's lightest color as a dot color and lowers the ink for it", () => {

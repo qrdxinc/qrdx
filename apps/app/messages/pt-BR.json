@@ -5171,8 +5171,7 @@
         "softShadow": "Sombra suave",
         "offsetPrint": "Impressão deslocada",
         "drawnAt": "Desenhada com {opacity} em vez de {picked} para que o código continue sendo lido. Para {picked}, escolha uma tinta mais clara:",
-        "useLighterInk": "Usar {color}, a tinta mais próxima desenhada como escolhida",
-        "blocksFinish": "Não é desenhada sombra no acabamento em blocos: as faces laterais dos blocos já chegam aos espaços entre os pontos, e uma cópia deslocada sobre elas passa despercebida por leitores rigorosos. Escolha outro acabamento para exibi-la."
+        "useLighterInk": "Usar {color}, a tinta mais próxima desenhada como escolhida"
       }
     },
     "customTextarea": {
