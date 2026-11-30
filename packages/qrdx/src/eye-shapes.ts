@@ -20,7 +20,7 @@ export type EyeShapeProps = Pick<
 
 /** QRCodeSVG's defaults: gear eyes with circle centres. */
 export const DEFAULT_EYE: CornerEyePattern = "gear";
-export const DEFAULT_DOT: CornerEyeDotPattern = "circle";
+const DEFAULT_DOT: CornerEyeDotPattern = "circle";
 
 /**
  * The frame (`outer`) and centre (`inner`) drawn at one eye: its own
