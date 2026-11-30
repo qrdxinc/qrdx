@@ -2,7 +2,7 @@
 // story renders at /customers/<id>, and an unpublished customer's story has
 // no page, no static params and no Open Graph image. Two customers here,
 // Flam (published) and Acme (not), with stories built like the real
-// content/customers files (lib/content-source.ts filters them the same way;
+// content/customers files (lib/marketing-content-source.ts filters them the same way;
 // tests/lib/customers.test.ts checks that wiring).
 import { describe, expect, it, vi } from "vitest";
 import type { Customer } from "@/lib/customers";
@@ -34,7 +34,7 @@ vi.mock("@/lib/customers", async (importOriginal) => {
   };
 });
 
-vi.mock("@/lib/content-source", async () => {
+vi.mock("@/lib/marketing-content-source", async () => {
   const { loader } = await import("fumadocs-core/source");
   const { isPublishedCustomerStory } = await import("@/lib/customers");
   const story = (id: string, title: string) => ({

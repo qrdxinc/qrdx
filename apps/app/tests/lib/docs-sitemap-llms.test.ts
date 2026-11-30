@@ -12,17 +12,10 @@ const zone = vi.hoisted(() => ({
 vi.mock("@/lib/docs-zone-manifest", () => ({
   docsZoneManifest: async () => zone.manifest,
 }));
-// No MDX here: the other collections are empty.
+// No MDX here: the collections are empty.
 vi.mock("@/lib/content-source", () => {
   const empty = { getPages: () => [], pageTree: { children: [] } };
-  return {
-    blogAuthorsSource: empty,
-    blogSource: empty,
-    changelogSource: empty,
-    compareSource: empty,
-    customersSource: empty,
-    legalSource: empty,
-  };
+  return { changelogSource: empty, legalSource: empty };
 });
 vi.mock("@/lib/npm-version", () => ({ getPublishedVersion: async () => null }));
 
@@ -66,7 +59,7 @@ describe("without a docs site", () => {
     expect(text).toContain("(https://qrdx.dev/docs/developers/mcp)");
     expect(text).toContain("(https://qrdx.dev/llms-full.txt)");
     expect(text).not.toMatch(/http:\/\/localhost:3000\/(?:docs|llms-full)/);
-    expect(text).toContain("(http://localhost:3000/pricing)");
+    expect(text).toContain("(http://localhost:3000/playground)");
   });
 });
 

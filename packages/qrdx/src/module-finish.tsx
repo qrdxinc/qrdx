@@ -60,6 +60,9 @@ const toLinear = (channel: number) => {
   return c <= 0.039_28 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 };
 
+/** The grey level (0 to 255) a camera reads for an opaque colour. */
+const luma = ({ r, g, b }: RGBAColor) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
 /** WCAG relative luminance of an opaque colour. */
 const luminance = ({ r, g, b }: RGBAColor) =>
   0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
@@ -104,7 +107,8 @@ const FIT_STEPS = 16;
 function fitShade(
   color: string,
   delta: number,
-  backgrounds: RGBAColor[]
+  backgrounds: RGBAColor[],
+  lumaRange = Number.POSITIVE_INFINITY
 ): string {
   const parsed = parseColor(color);
   if (!parsed) {
@@ -112,9 +116,14 @@ function fitShade(
   }
   const lch = rgbToOklch(parsed);
   const at = (l: number) => oklchToRgb({ ...lch, l });
-  const readable = (rgb: RGBAColor) =>
-    contrastWith(flatten({ ...rgb, a: parsed.a }, WHITE), backgrounds) >=
-    FINISH_CONTRAST_MIN;
+  const own = luma(flatten(parsed, WHITE));
+  const readable = (rgb: RGBAColor) => {
+    const shown = flatten({ ...rgb, a: parsed.a }, WHITE);
+    return (
+      contrastWith(shown, backgrounds) >= FINISH_CONTRAST_MIN &&
+      Math.abs(luma(shown) - own) <= lumaRange
+    );
+  };
   const target = Math.min(1, Math.max(0, lch.l + delta));
   if (readable(at(target))) {
     return withAlpha(at(target), parsed.a);
@@ -217,12 +226,14 @@ export interface FinishPaints {
 /**
  * The paints a finish draws `fgColor` with on `bgColor`, or null when no
  * finish is drawn: `finish` is flat or unset, or the modules are filled
- * with a picture.
+ * with a picture. With `lumaRange`, every shade also stays within that many
+ * grey levels (0 to 255) of the colour (the finder eyes, eye-finish.tsx).
  */
 export function finishPaints(
   finish: ModuleFinish | undefined,
   fgColor: ColorConfig | undefined,
-  bgColor: ColorConfig | undefined
+  bgColor: ColorConfig | undefined,
+  lumaRange?: number
 ): FinishPaints | null {
   if (!finish || finish === "flat") {
     return null;
@@ -230,7 +241,7 @@ export function finishPaints(
   const fg = normalizeColorConfig(fgColor, DEFAULT_FGCOLOR);
   const backgrounds = backgroundsOf(bgColor);
   const shade = (delta: number) => (color: string) =>
-    fitShade(color, delta, backgrounds);
+    fitShade(color, delta, backgrounds, lumaRange);
   const light = shadePaint(fg, shade(LIGHT_STEP));
   const dark = shadePaint(fg, shade(-DARK_STEP));
   const sideStep = lightnessOf(fg) < SIDE_FLIP ? SIDE_STEP : -SIDE_STEP;
@@ -294,7 +305,7 @@ function rotated(points: Point[], cx: number, cy: number, degrees: number) {
  * generateDataCircles draws them as elements with transforms; a finish needs
  * them as path data to merge), centred on (cx, cy), `unit` wide.
  */
-function originalModulePath(
+export function originalModulePath(
   pattern: BodyPattern,
   cx: number,
   cy: number,
@@ -376,6 +387,8 @@ interface BodyGeometry {
   plain: boolean;
   /** Draws only the modules this passes (a palette: one colour at a time) */
   only?: (x: number, y: number) => boolean;
+  /** With `only`, each module's colour's drawing order (palette-body.ts) */
+  order?: (x: number, y: number) => number;
 }
 
 /** Every dark data module's centre, in output units, with its cell. */
@@ -427,6 +440,7 @@ function bodyPath(
       scale,
       plain,
       only: geometry.only,
+      order: geometry.order,
       exactScale: exact,
     });
     return shapes.join("") + solid.join("");
@@ -485,14 +499,14 @@ interface Layer {
 }
 
 /** How far a gloss module's darker lower edge shows, in modules. */
-const GLOSS_EDGE = 0.08;
+export const GLOSS_EDGE = 0.08;
 /** Size and lift of the gloss spot, relative to the module. */
-const GLOSS_SPOT = 0.42;
-const GLOSS_LIFT = 0.17;
+export const GLOSS_SPOT = 0.42;
+export const GLOSS_LIFT = 0.17;
 /** A clay module's drop shadow shift, in modules. */
-const CLAY_SHADOW: Point = [0.12, 0.15];
+export const CLAY_SHADOW: Point = [0.12, 0.15];
 /** Size of a clay module's lighter centre, relative to the module. */
-const CLAY_CENTRE = 0.6;
+export const CLAY_CENTRE = 0.6;
 /** A keycap's base shrinks to this for the gap between keys. */
 const KEYCAP_BASE = 0.9;
 /**
@@ -501,29 +515,32 @@ const KEYCAP_BASE = 0.9;
  */
 const KEYCAP_ROOM = 0.1;
 /** Size and lift of a keycap's top face, relative to its base. */
-const KEYCAP_TOP = 0.58;
-const KEYCAP_LIFT = 0.06;
+export const KEYCAP_TOP = 0.58;
+export const KEYCAP_LIFT = 0.06;
 /** A stud's radius and its rim's radius, in modules, and the rim's shift. */
-const STUD_RADIUS = 0.2;
-const STUD_RIM = 0.24;
-const STUD_RIM_SHIFT: Point = [0.03, 0.04];
-const STUD_LIFT = 0.02;
+export const STUD_RADIUS = 0.2;
+export const STUD_RIM = 0.24;
+export const STUD_RIM_SHIFT: Point = [0.03, 0.04];
+export const STUD_LIFT = 0.02;
 /** How far a block's side faces reach down and right, in modules. */
 export const BLOCK_DEPTH = 0.2;
 /** Copies of the top face that sweep out the side faces. */
-const BLOCK_STEPS = 3;
+export const BLOCK_STEPS = 3;
 
 function finishLayers(
   finish: ModuleFinish,
   modules: Modules,
   geometry: BodyGeometry,
   moduleScale: number | undefined,
-  fills: FinishFills
+  fills: FinishFills,
+  overlap = ""
 ): Layer[] {
   const { pattern } = geometry;
   const base = clampModuleScale(moduleScale, pattern);
   const body = (scale: number, exact: boolean) =>
     bodyPath(modules, geometry, scale, exact);
+  // The base layer at full size, with a palette colour's overlaps
+  const top = () => body(base, false) + overlap;
   switch (finish) {
     case "gloss":
       return [
@@ -533,7 +550,7 @@ function finishLayers(
           shift: [0, GLOSS_EDGE],
           footprint: false,
         },
-        { d: body(base, false), footprint: true },
+        { d: top(), footprint: true },
         {
           d: body(base * GLOSS_SPOT, true),
           fill: fills.light,
@@ -551,7 +568,7 @@ function finishLayers(
           shift: CLAY_SHADOW,
           footprint: true,
         },
-        { d: body(base, false), fill: fills.dark, footprint: true },
+        { d: top(), fill: fills.dark, footprint: true },
         {
           d: body(base * CLAY_CENTRE, true),
           fill: fills.light,
@@ -577,7 +594,7 @@ function finishLayers(
     }
     case "studs":
       return [
-        { d: body(base, false), footprint: true },
+        { d: top(), footprint: true },
         {
           d: studPath(
             modules,
@@ -619,7 +636,7 @@ function finishLayers(
       }
       return [
         { d: sweep.join(""), fill: fills.side, footprint: true },
-        { d: body(base, false), footprint: true },
+        { d: top(), footprint: true },
       ];
     }
     default:
@@ -654,6 +671,13 @@ export function renderFinishedBody(
     fills: FinishFills;
     /** Draws only the modules this passes (a palette: one colour at a time) */
     only?: (x: number, y: number) => boolean;
+    /** With `only`, each module's colour's drawing order */
+    order?: (x: number, y: number) => number;
+    /**
+     * With `only`, where this colour reaches under the next one
+     * (palette-body.ts), added to the base layer
+     */
+    overlap?: string;
   }
 ): FinishedBody {
   const geometry: BodyGeometry = {
@@ -662,6 +686,7 @@ export function renderFinishedBody(
     pattern: withdrawnFallback(WITHDRAWN_BODY_PATTERNS, options.pattern),
     plain: options.plain ?? false,
     ...(options.only && { only: options.only }),
+    ...(options.order && { order: options.order }),
   };
   const cell = options.pixelSize;
   const layers = finishLayers(
@@ -669,7 +694,8 @@ export function renderFinishedBody(
     modules,
     geometry,
     options.scale,
-    options.fills
+    options.fills,
+    options.overlap
   ).filter((layer) => layer.d !== "");
   const translate = (shift: Point | undefined) =>
     shift && (shift[0] !== 0 || shift[1] !== 0)

@@ -431,7 +431,7 @@ export function buildQrProps(
     body: BodyPattern;
     eye: CornerEyePattern;
     dot: CornerEyeDotPattern;
-    /** How each dot is surfaced (qrdx MODULE_FINISHES); flat is left out */
+    /** How the dots and eyes are surfaced (qrdx MODULE_FINISHES); flat is left out */
     finish?: ModuleFinish;
     fg: ColorConfig;
     bg: ColorConfig;

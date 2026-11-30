@@ -16,6 +16,7 @@ import {
   bingUrls,
   changedUrls,
   checkSitemapSamples,
+  FALLBACK_SITEMAPS,
   forBing,
   googleAssertion,
   IMPORTANT_PATHS,
@@ -37,6 +38,7 @@ import {
   priorityUrls,
   resendDay,
   rotate,
+  SITE_SITEMAP_URL,
   SITEMAP_SAMPLE_SIZE,
   SITEMAP_URL,
   sampleUrls,
@@ -787,8 +789,12 @@ describe("loadSitemaps (stubbed fetch)", () => {
     );
   });
 
-  it("falls back to /sitemap.xml when robots.txt fails, can't be read or lists none", async () => {
+  it("falls back to /sitemap.xml and /sitemap-site.xml when robots.txt fails, can't be read or lists none", async () => {
     captureOutput();
+    expect(FALLBACK_SITEMAPS).toEqual([
+      "https://qrdx.dev/sitemap.xml",
+      "https://qrdx.dev/sitemap-site.xml",
+    ]);
     const answers: Answer[] = [
       new Response("Server error", { status: 500 }),
       new TypeError("fetch failed"),
@@ -796,7 +802,65 @@ describe("loadSitemaps (stubbed fetch)", () => {
     ];
     for (const answer of answers) {
       stubFetch(() => answer);
-      expect(await listSitemaps()).toEqual([SITEMAP_URL]);
+      expect(await listSitemaps()).toEqual([SITEMAP_URL, SITE_SITEMAP_URL]);
+    }
+  });
+
+  // The main app's sitemap lists only its own pages (apps/app/app/sitemap.ts);
+  // the home page, /pricing, /tools, /guarantee and the marketing site's other
+  // pages are in its /sitemap-site.xml, which robots.txt names while the
+  // site serves the `agents` group.
+  it("finds every important page once the main app's sitemap lists only its own", async () => {
+    captureOutput();
+    const site = [
+      "/",
+      "/pricing",
+      "/guarantee",
+      "/qr-code-api",
+      "/dynamic-qr-code",
+      "/open-source-qr-code-generator",
+      "/custom-domain-qr-codes",
+      "/qr-code-tracking",
+      "/tools",
+      "/tools/bulk",
+      "/tools/print-size",
+      "/tools/scan-checker",
+    ];
+    const sitemaps: Record<string, string> = {
+      "/sitemap.xml": urlset("/playground", "/ai", "/ai/art", "/mcp", "/scan"),
+      "/community/sitemap.xml": urlset("/community/@someone"),
+      "/sitemap-site.xml": urlset(...site),
+      "/blog/sitemap.xml": urlset("/blog"),
+      "/compare/sitemap.xml": urlset("/compare"),
+      "/qr-codes-for/sitemap.xml": urlset("/qr-codes-for"),
+      "/qr-codes-on/sitemap.xml": urlset("/qr-codes-on"),
+      "/qr-code-generator/sitemap.xml": urlset(
+        "/qr-code-generator",
+        ...TOP_GENERATORS.map((type) => `/qr-code-generator/${type}`),
+      ),
+      "/barcode-generator/sitemap.xml": urlset("/barcode-generator"),
+    };
+    stubFetch((url) => {
+      if (url.pathname === "/robots.txt") {
+        return new Response(
+          Object.keys(sitemaps)
+            .map((path) => `Sitemap: https://qrdx.dev${path}`)
+            .join("\n"),
+        );
+      }
+      const body = sitemaps[url.pathname];
+      return body
+        ? new Response(body)
+        : new Response("Not found", { status: 404 });
+    });
+    const { entries, bySitemap } = await loadSitemaps();
+    const all = entries.map((entry: { url: string }) => entry.url);
+    expect(inSitemap(IMPORTANT_PATHS, all).dropped).toEqual([]);
+    const fromSite = bySitemap.find(
+      (list: { sitemap: string }) => list.sitemap === SITE_SITEMAP_URL,
+    );
+    for (const path of ["/pricing", "/tools", "/guarantee"]) {
+      expect(fromSite?.urls, path).toContain(`https://qrdx.dev${path}`);
     }
   });
 

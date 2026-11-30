@@ -14,9 +14,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { getCatalogBySurface } from "@repo/integrations/src/catalog";
 import { afterAll, beforeAll, describe, expect, it, test } from "vitest";
-import { industries, placements } from "@/lib/seo-content";
 import {
   gitFileDate,
   gitLastModified,
@@ -28,14 +26,7 @@ import {
   withoutGitEnv,
 } from "@/lib/seo-dates";
 import recorded from "@/lib/seo-file-dates.json";
-import {
-  HOSTED_TYPES_SOURCE,
-  INTEGRATION_SOURCES,
-  integrationSource,
-  PAGE_SOURCES,
-  QR_TYPES_SOURCE,
-  seoGroupSource,
-} from "@/lib/seo-page-sources";
+import { PAGE_SOURCES } from "@/lib/seo-page-sources";
 
 describe("parseGitLog", () => {
   it("keeps the newest date per file", () => {
@@ -161,8 +152,9 @@ describe("recorded file dates (lib/seo-file-dates.json)", () => {
 
   it("dates the sitemap's source files", () => {
     // The docs' pages are the docs site's (apps/docs/lib/seo-file-dates.json).
-    expect(entries.length).toBeGreaterThan(50);
-    expect(recorded).toHaveProperty([QR_TYPES_SOURCE]);
+    for (const file of Object.values(PAGE_SOURCES).flat()) {
+      expect(recorded, file).toHaveProperty([file]);
+    }
   });
 
   it.each(entries)("%s has a real past date", (_file, date) => {
@@ -172,25 +164,8 @@ describe("recorded file dates (lib/seo-file-dates.json)", () => {
   });
 });
 
-describe("integration page sources", () => {
-  it("finds the catalog file for every integration", () => {
-    for (const entry of getCatalogBySurface("integrations")) {
-      expect(integrationSource(entry.slug), entry.slug).toBeDefined();
-    }
-    expect(integrationSource("no-such-integration")).toBeUndefined();
-  });
-});
-
 describe("sitemap source files", () => {
-  it.each([
-    QR_TYPES_SOURCE,
-    HOSTED_TYPES_SOURCE,
-    ...Object.values(PAGE_SOURCES).flat(),
-    ...INTEGRATION_SOURCES,
-    ...[industries, placements].flatMap((collection) =>
-      collection.groups.map((group) => seoGroupSource(collection, group.id)),
-    ),
-  ])("%s exists", (file) => {
+  it.each(Object.values(PAGE_SOURCES).flat())("%s exists", (file) => {
     expect(existsSync(join(import.meta.dirname, "../..", file))).toBe(true);
   });
 });

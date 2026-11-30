@@ -135,10 +135,11 @@ describe("page editor Free/Pro line", () => {
   });
 
   it("matches what the line says on this deployment", () => {
-    // The sentence: Free shows the footer and caps pages; Pro removes both
-    // and takes bigger files.
+    // The sentence: Free caps pages; Pro removes the cap and takes bigger
+    // files. It doesn't mention the "Made with QRdx" footer: Pro keeps it
+    // (removing it is Business's).
     expect(free.landingPageBadge).toBe(true);
-    expect(pro.landingPageBadge).toBe(false);
+    expect(pro.landingPageBadge).toBe(true);
     expect(Number.isFinite(free.landingPages)).toBe(true);
     expect(Number.isFinite(pro.landingPages)).toBe(false);
     expect(pro.maxFileBytes).toBeGreaterThan(free.maxFileBytes);
@@ -157,13 +158,6 @@ describe("page editor Free/Pro line", () => {
   });
 
   it("isn't shown where Pro doesn't do what it says", () => {
-    expect(
-      pagePlanLine(
-        "free",
-        { free: { ...free, landingPageBadge: false }, pro },
-        canBuy,
-      ),
-    ).toBeNull();
     expect(
       pagePlanLine("free", { free, pro: { ...pro, landingPages: 20 } }, canBuy),
     ).toBeNull();

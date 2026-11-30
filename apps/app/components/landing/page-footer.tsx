@@ -2,7 +2,8 @@ import { ScanBarcode as QrCode } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 
 /**
- * Hosted page footer: the plan's "Made with QRdx" badge (Free) and the
+ * Hosted page footer: the plan's "Made with QRdx" badge (Free and Pro;
+ * lib/plans.ts getHostedPageFooter) and the
  * "Report abuse" link every public page carries (white-label pages too).
  * QRdx's words, in the scanner's language on /p (lib/i18n/scan-pages.ts),
  * marked with their own `lang`: the page around them is the owner's.

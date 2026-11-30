@@ -1,6 +1,6 @@
 import { ogSize, renderPageOgImage } from "@repo/design-system/og/brand";
 import { notFound } from "next/navigation";
-import { compareSource } from "@/lib/content-source";
+import { compareSource } from "@/lib/marketing-content-source";
 import { onDemandParams } from "@/lib/static-params";
 
 export const alt = "QRdx compared with another QR code tool";

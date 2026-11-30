@@ -5627,7 +5627,7 @@
         "studs": "Studs",
         "blocks": "Blocks",
         "notVisibleHere": "Not visible here",
-        "shadesOfTheDotColor": "Shades of the dot color give each dot a shiny, soft, raised or stacked look. Every finish scans wherever the flat dots do."
+        "shadesOfTheDotColor": "Shades of each color give the dots and the eyes a shiny, soft, raised or stacked look. Every finish scans wherever the flat look does; eyes a finish can't read on stay flat."
       },
       "sidePanel": {
         "closeTitle": "Close {title}"
@@ -9347,7 +9347,7 @@
         },
         "planLine": {
           "upload": "Files up to {free} on Free, {pro} on Pro.",
-          "published": "On Free you get {pages, plural, one {# page} other {# pages}}, files up to {free} and a “Made with QRdx” footer. Pro removes the footer and the page limit, and takes files up to {pro}.",
+          "published": "On Free you get {pages, plural, one {# page} other {# pages}} and files up to {free}. Pro removes the page limit and takes files up to {pro}.",
           "seePro": "See Pro"
         }
       },

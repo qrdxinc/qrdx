@@ -8803,7 +8803,6 @@
         },
         "planLine": {
           "upload": "File hingga {free} di paket Gratis, {pro} di paket Pro.",
-          "published": "Di paket Gratis Anda mendapatkan {pages, plural, other {# halaman}}, file hingga {free}, dan footer “Made with QRdx”. Pro menghapus footer dan batas halaman, serta mendukung file hingga {pro}.",
           "seePro": "Lihat Pro"
         }
       },

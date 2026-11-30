@@ -13,9 +13,9 @@ import {
   SECTION_LEDE,
   SECTION_TITLE,
 } from "@/components/sections/type-scale";
-import { compareSource } from "@/lib/content-source";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
+import { compareSource } from "@/lib/marketing-content-source";
 import { baseUrl } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -105,8 +105,13 @@ export interface PageEditorProps {
   } | null;
   savedThemes: SavedThemePalette[];
   canUseCustomCss: boolean;
-  /** badge: "Made with QRdx" footer (Free); whiteLabel: Business (ee/white-label) */
-  branding: { badge: boolean; whiteLabel: boolean };
+  /**
+   * badge: "Made with QRdx" footer (Free and Pro); grandfathered: no footer
+   * only because a Pro subscription from before it moved to Business keeps
+   * it off (lib/plans.ts getHostedPageFooter); whiteLabel: Business
+   * (ee/white-label)
+   */
+  branding: { badge: boolean; grandfathered: boolean; whiteLabel: boolean };
   storageEnabled: boolean;
   /**
    * Viewers and billing members (lib/permissions.ts): the published page
@@ -1175,6 +1180,7 @@ export function PageEditor({
               />
               <BrandingSection
                 badge={branding.badge}
+                grandfathered={branding.grandfathered}
                 whiteLabel={branding.whiteLabel}
               />
             </TabsContent>

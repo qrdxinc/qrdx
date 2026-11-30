@@ -23,7 +23,7 @@ const MADE_WITH_QRDX_REF = "made-with-qrdx";
 const PAGE_TYPES: ReadonlySet<string> = new Set(PAGE_TYPE_IDS);
 
 /**
- * Where a Free hosted page's "Made with QRdx" badge leads: the template
+ * Where a hosted page's "Made with QRdx" badge (Free and Pro) leads: the template
  * gallery, narrowed to the page's own type (its section's hash), so a
  * scanner who wants a page like it sees how to make one. The `ref` tag
  * marks the visit as the badge's. The gallery is English only

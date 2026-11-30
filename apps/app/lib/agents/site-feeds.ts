@@ -1,8 +1,8 @@
-// What llms.txt lists of the marketing site's own pages, read from what the
+// What llms.txt listed of the marketing site's own pages, read from what the
 // site publishes for everyone: the blog's RSS feed (each post's title, link
-// and one-line description) and the comparisons' sitemap. Pure:
-// lib/agents/llms-content.ts fetches them, and keeps this app's own copy of
-// the posts and comparisons when the site can't be read.
+// and one-line description) and the comparisons' sitemap. Pure. Nothing
+// reads it since llms.txt lists only this app's pages (lib/agents/
+// llms-txt.ts); it goes with the blog and comparisons.
 import type { LlmsLink } from "./llms-txt";
 
 const XML_ENTITIES: Record<string, string> = {

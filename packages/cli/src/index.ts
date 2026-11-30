@@ -107,7 +107,7 @@ ${BOLD}Generate Options:${RESET}
                         ${DIM}square, rounded, circle, leaf, drop, squircle,${RESET}
                         ${DIM}octagon, flower, heart, plus, dots${RESET}
                         ${DIM}All options: https://qrdx.dev/docs/styles?ref=cli${RESET}
-  --finish            Dot finish: flat, gloss, clay, keycap, studs, blocks  ${DIM}(default: flat)${RESET}
+  --finish            Dot and eye finish: flat, gloss, clay, keycap, studs, blocks  ${DIM}(default: flat)${RESET}
   --fg                Foreground color — hex, JSON gradient or JSON palette  ${DIM}(default: #000000)${RESET}
   --bg                Background color — hex or JSON gradient  ${DIM}(default: #ffffff)${RESET}
   --eye-color         Corner eye color — hex or JSON gradient  ${DIM}(default: matches --fg)${RESET}

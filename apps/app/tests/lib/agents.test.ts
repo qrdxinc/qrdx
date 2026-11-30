@@ -1,7 +1,8 @@
 // Agent-facing surfaces (lib/agents): robots.txt rules, the llms.txt
-// structure, the discovery documents (MCP Server Card, AI Catalog, RFC 9727
-// API catalog) and the Markdown that marketing pages turn into. The docs'
-// Markdown is the docs site's (apps/docs/tests/lib/llm-markdown.test.ts).
+// structure (this app's own, as a self-hosted copy serves it), the discovery
+// documents (MCP Server Card, AI Catalog, RFC 9727 API catalog) and the
+// Markdown that pages turn into. The docs' Markdown is the docs site's
+// (apps/docs/tests/lib/llm-markdown.test.ts).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { DISCORD_INVITE_URL } from "@repo/config";
@@ -15,7 +16,8 @@ import {
   LLMS_SECTIONS,
   type LlmsTxtInput,
 } from "@/lib/agents/llms-txt";
-import { mcpMarkdown, pricingMarkdown } from "@/lib/agents/markdown-pages";
+import { mcpMarkdown } from "@/lib/agents/markdown-pages";
+import { pricingMarkdown } from "@/lib/agents/pricing-markdown";
 import { AI_CRAWLERS, DISALLOW } from "@/lib/agents/robots-rules";
 import {
   aiCatalog,
@@ -28,8 +30,6 @@ import { MCP_PUBLIC_URL } from "@/lib/mcp-clients";
 import { PLAN_LIMITS } from "@/lib/plans";
 import { formatPrice, PRICING } from "@/lib/pricing";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
-import { QR_TYPES } from "@/lib/qr-types-content";
-import { HOSTED_QR_TYPES, hostedTypePath } from "@/lib/qr-types-content-hosted";
 
 const LOCAL = new URL("http://localhost:3000");
 const SELF_HOSTED = new URL("https://qr.example.com");
@@ -89,9 +89,8 @@ describe("robots.txt", () => {
 
 const fixture = (overrides: Partial<LlmsTxtInput> = {}): LlmsTxtInput => ({
   origin: LOCAL,
-  offered: {},
+  offers: () => true,
   showsPath: () => true,
-  limits: PLAN_LIMITS,
   docs: [
     {
       title: "",
@@ -106,12 +105,6 @@ const fixture = (overrides: Partial<LlmsTxtInput> = {}): LlmsTxtInput => ({
       pages: [{ title: "Custom domains", url: "/docs/custom-domains" }],
     },
   ],
-  blog: [{ title: "A post", url: "/blog/a-post" }],
-  customers: [{ title: "A customer story", url: "/customers/acme" }],
-  compare: [{ title: "QRdx vs X", url: "/compare/x" }],
-  legal: [{ title: "Privacy Policy", url: "/legal/privacy-policy" }],
-  integrations: [{ title: "Slack", url: "/integrations/slack" }],
-  plugins: [{ title: "Chrome", url: "/plugins/chrome" }],
   npm: {
     library: { name: "qrdx", repo: "0.0.47", published: "0.0.47" },
     cli: { name: "@qrdx/cli", repo: "0.0.5", published: "0.0.5" },
@@ -119,15 +112,48 @@ const fixture = (overrides: Partial<LlmsTxtInput> = {}): LlmsTxtInput => ({
   ...overrides,
 });
 
+/**
+ * The marketing pages, which qrdx.dev serves from the marketing site (its
+ * own llms.txt lists them): this app's llms.txt links none of them.
+ */
+const MARKETING_PATHS = [
+  "/pricing",
+  "/pricing.md",
+  "/guarantee",
+  "/enterprise",
+  "/security",
+  "/blog",
+  "/compare",
+  "/customers",
+  "/press",
+  "/tools",
+  "/qr-code-generator",
+  "/barcode-generator",
+  "/qr-codes-for",
+  "/qr-codes-on",
+  "/qr-code-api",
+  "/dynamic-qr-code",
+  "/open-source-qr-code-generator",
+  "/custom-domain-qr-codes",
+  "/qr-code-tracking",
+  "/integrations",
+  "/plugins",
+  "/templates",
+  "/changelogs",
+  "/slack",
+  "/telegram",
+  "/discord",
+  "/legal",
+];
+
 describe("llms.txt", () => {
   const text = buildLlmsTxt(fixture());
 
   it("follows the llmstxt.org layout", () => {
     const lines = text.split("\n");
     expect(lines[0]).toBe("# QRdx");
-    // The positioning line first (owner decision, 25 Nov 2026).
     expect(lines[2]).toMatch(
-      /^> QRdx \(qrdx\.dev\): free QR codes, and dynamic codes that keep working whatever happens to your plan\. /,
+      /^> QRdx is an open-source QR code platform; this is its app at localhost:3000\. /,
     );
     expect(text.match(/^# /gm)).toHaveLength(1);
     const headings = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
@@ -145,15 +171,18 @@ describe("llms.txt", () => {
       "https://api.qrdx.dev/",
       "https://github.com/qrdxinc/qrdx",
       DISCORD_INVITE_URL,
-      // The scan study is on qrdx.dev whatever the deployment.
-      "https://qrdx.dev/blog/qr-code-scan-study",
     ];
     const targets = linkTargets(text);
-    expect(targets.length).toBeGreaterThan(QR_TYPES.length);
     for (const target of targets) {
       expect(allowed.some((prefix) => target.startsWith(prefix))).toBe(true);
     }
     for (const path of [
+      "/playground",
+      "/scan",
+      "/ai",
+      "/ai/art",
+      "/community",
+      "/mcp",
       "/openapi.json",
       "/docs/developers/ai-agents",
       "/docs/developers/mcp",
@@ -163,13 +192,8 @@ describe("llms.txt", () => {
       "/docs/getting-started",
       "/docs/developers/shadcn",
       "/.well-known/ai-catalog.json",
-      "/pricing.md",
-      "/legal/privacy-policy",
       "/docs/help",
       "/llms-full.txt",
-      "/blog/a-post",
-      "/customers",
-      "/customers/acme",
     ]) {
       expect(targets).toContain(`${LOCAL.origin}${path}`);
     }
@@ -177,6 +201,38 @@ describe("llms.txt", () => {
     expect(targets).toContain(
       imageApiUrl(LOCAL, { data: "https://qrdx.dev", format: "svg" }),
     );
+  });
+
+  it("links no marketing page, plan or price", () => {
+    const paths = linkTargets(text)
+      .filter((target) => target.startsWith(LOCAL.origin))
+      .map((target) => new URL(target).pathname);
+    expect(paths).not.toContain("/");
+    for (const page of MARKETING_PATHS) {
+      expect(
+        paths.filter((path) => path === page || path.startsWith(`${page}/`)),
+        page,
+      ).toEqual([]);
+    }
+    for (const plan of ["pro", "business"] as const) {
+      expect(text).not.toContain(
+        formatPrice(PRICING[plan].month.amounts.USD, "USD"),
+      );
+    }
+    expect(text).not.toMatch(/Never-Hostage|When to choose something else/);
+  });
+
+  it("describes the deployment it's on", () => {
+    const selfHostedText = buildLlmsTxt(fixture({ origin: SELF_HOSTED }));
+    expect(selfHostedText).toContain("this is its app at qr.example.com.");
+    expect(selfHostedText).toContain(
+      "Dynamic QR codes open a short link on qr.example.com,",
+    );
+    for (const path of ["/playground", "/mcp", "/scan", "/openapi.json"]) {
+      expect(linkTargets(selfHostedText)).toContain(
+        `${SELF_HOSTED.origin}${path}`,
+      );
+    }
   });
 
   it("gives the shadcn install by @qrdx name and by URL", () => {
@@ -190,110 +246,28 @@ describe("llms.txt", () => {
     expect(text).toContain(
       `${PRODUCT_FACTS.bodyPatterns} body patterns, ${PRODUCT_FACTS.eyeShapes} corner-eye shapes and ${PRODUCT_FACTS.eyeCentres} eye centers, ${PRODUCT_FACTS.frames} frames`,
     );
-    expect(text).toContain(`${QR_TYPES.length} content types`);
+    expect(text).toContain(`in ${PRODUCT_FACTS.barcodeFormats} formats`);
     const source = readFileSync(
       path.resolve(import.meta.dirname, "../../lib/agents/llms-txt.ts"),
       "utf8",
     );
     expect(source).not.toMatch(
-      /\b\d+\s+(?:body patterns|corner-eye|eye cent(?:er|re)s|frames|content types|industries|placements|styled codes)/,
+      /\b\d+\s+(?:body patterns|corner-eye|eye cent(?:er|re)s|frames|content types|formats|requests a minute)/,
     );
   });
 
-  it("states the free API, the MCP answer and the free plan as quotable facts", () => {
+  it("states the image API and the MCP answer as quotable facts", () => {
     expect(text).toContain(
       `at up to ${PRODUCT_FACTS.imageApiPerMinute} requests a minute per IP address`,
     );
-    expect(text).toContain(
-      `A free account adds ${PLAN_LIMITS.free.dynamicCodes} dynamic codes and ${PLAN_LIMITS.free.landingPages} hosted pages`,
-    );
     expect(text).toContain("Can Claude or ChatGPT make a QR code that scans?");
-    expect(text).toContain("- When to choose something else:");
-  });
-
-  it("lists every post with its one-line answer, and every comparison, under Guides and research", () => {
-    const guides = text.slice(
-      text.indexOf("## Guides and research"),
-      text.indexOf("## Developers"),
-    );
-    const listed = buildLlmsTxt(
-      fixture({
-        blog: [
-          {
-            title: "What stops a QR code from scanning?",
-            url: "/blog/qr-code-scan-study",
-            description: "How big a logo can be, measured.",
-          },
-        ],
-      }),
-    );
-    expect(listed).toContain(
-      `- [What stops a QR code from scanning?](${LOCAL.origin}/blog/qr-code-scan-study): How big a logo can be, measured.`,
-    );
-    expect(guides).toContain(`](${LOCAL.origin}/blog)`);
-    expect(guides).toContain(`- [A post](${LOCAL.origin}/blog/a-post)`);
-    expect(guides).toContain(`](${LOCAL.origin}/compare)`);
-    expect(guides).toContain(`- [QRdx vs X](${LOCAL.origin}/compare/x)`);
-    // Not repeated under Optional.
-    const optional = text.slice(text.indexOf("## Optional"));
-    expect(optional).not.toContain("/blog");
-    expect(optional).not.toContain("/compare");
-  });
-
-  it("states the scan study's six findings as key facts, linking the study on qrdx.dev", () => {
-    const facts = text.slice(text.indexOf("Key facts:"), text.indexOf("\n## "));
-    expect(facts).toContain(
-      "[scan study](https://qrdx.dev/blog/qr-code-scan-study) of 12,108 images",
-    );
-    for (const lead of [
-      "Logo: at error correction level H, a centred logo up to 39% of the code's width",
-      "Contrast: ZXing-C++ and zbar read 98% or more",
-      "Light on dark: jsQR and ZXing-C++ read inverted codes almost every time",
-      "Quiet zone: printed straight onto a dark or busy surface",
-      "Size: 2 camera pixels per module was enough on a clean image",
-      "Damage: JPEG compression made almost no difference",
-    ]) {
-      expect(facts).toContain(`  - ${lead}`);
-    }
-    // A self-hosted deployment links the same study.
-    expect(buildLlmsTxt(fixture({ origin: SELF_HOSTED }))).toContain(
-      "(https://qrdx.dev/blog/qr-code-scan-study)",
-    );
-  });
-
-  it("lists every generator page, the hosted ones too, from the catalogues", () => {
-    const tools = text.slice(
-      text.indexOf("## Playground and tools"),
-      text.indexOf("## Developers"),
-    );
-    const generators = [
-      ...QR_TYPES.map((type) => `/qr-code-generator/${type.type}`),
-      ...HOSTED_QR_TYPES.map((type) => hostedTypePath(type.slug)),
-    ];
-    expect(HOSTED_QR_TYPES.length).toBeGreaterThan(0);
-    for (const generator of generators) {
-      expect(tools).toContain(`](${LOCAL.origin}${generator})`);
-    }
-    for (const type of HOSTED_QR_TYPES) {
-      expect(tools).toContain(
-        `- [${type.title}](${LOCAL.origin}${hostedTypePath(type.slug)}): ${type.summary}`,
-      );
-    }
-  });
-
-  it("leaves out hosted generators this deployment hides", () => {
-    const pdf = hostedTypePath("pdf");
-    const withoutFiles = buildLlmsTxt(fixture({ showsPath: (p) => p !== pdf }));
-    expect(withoutFiles).not.toContain(`${LOCAL.origin}${pdf})`);
-    expect(withoutFiles).toContain(
-      `${LOCAL.origin}${hostedTypePath("business-card")})`,
-    );
   });
 
   it("leaves out what this deployment can't offer", () => {
+    const off = new Set(["customDomains", "aiArt", "aiThemes", "conversions"]);
     const limited = buildLlmsTxt(
       fixture({
-        offered: { customDomains: false, aiArt: false, aiThemes: false },
+        offers: (feature) => !off.has(feature),
         showsPath: (p) => !p.startsWith("/docs/custom-domains"),
       }),
     );
@@ -301,79 +275,12 @@ describe("llms.txt", () => {
     expect(limited).not.toContain("/ai/art");
     expect(limited).not.toContain(`${LOCAL.origin}/ai)`);
     expect(limited).not.toMatch(/AI art/);
-  });
-
-  it("lists the site's custom domain page only while the site serves it", () => {
-    const page = `${LOCAL.origin}/custom-domain-qr-codes)`;
-    // This app has no page there: without the site it's never listed.
-    expect(text).not.toContain(page);
-    const served = buildLlmsTxt(fixture({ customDomainPage: true }));
-    const product = served.slice(
-      served.indexOf("## Product"),
-      served.indexOf("## Playground and tools"),
-    );
-    expect(product).toContain(
-      `- [QR codes on your own domain](${page}: Dynamic QR codes whose short links use a domain you own, like go.yourbrand.com/menu, connected with a CNAME record (an A record for a root domain, plus a TXT record when ownership has to be confirmed) and served over HTTPS. Custom domains per plan: ${PLAN_LIMITS.pro.customDomains} on Pro (${formatPrice(PRICING.pro.month.amounts.USD, "USD")} a month), ${PLAN_LIMITS.business.customDomains} on Business (${formatPrice(PRICING.business.month.amounts.USD, "USD")} a month)`,
-    );
-    // Nor where custom domains can't be added.
-    for (const limited of [
-      fixture({ customDomainPage: true, offered: { customDomains: false } }),
-      fixture({
-        customDomainPage: true,
-        showsPath: (p) => p !== "/custom-domain-qr-codes",
-      }),
-    ]) {
-      expect(buildLlmsTxt(limited)).not.toContain(page);
-    }
-  });
-
-  it("lists the site's scan tracking page only while the site serves it", () => {
-    const page = `${LOCAL.origin}/qr-code-tracking)`;
-    expect(text).not.toContain(page);
-    const served = buildLlmsTxt(fixture({ trackingPage: true }));
-    const product = served.slice(
-      served.indexOf("## Product"),
-      served.indexOf("## Playground and tools"),
-    );
-    const usd = (plan: "pro" | "business") =>
-      formatPrice(PRICING[plan].month.amounts.USD, "USD");
-    expect(PLAN_LIMITS.free.analyticsRetentionDays).toBe(365);
-    expect(product).toContain(
-      `- [QR code scan tracking](${page}: How a dynamic code counts its scans: the time, place, device, browser and referrer of each, without cookies or stored IP addresses, with bots left out and a CSV export on every plan. Scan history is 1 year on Free and unlimited on Pro (${usd("pro")} a month), which adds email alerts, precise location, tracking pixels and UTM tags; conversion tracking on Business (${usd("business")} a month)`,
-    );
-    // Only what this deployment offers.
-    const limited = buildLlmsTxt(
-      fixture({
-        trackingPage: true,
-        offered: { emailAlerts: false, conversions: false },
-      }),
-    );
-    expect(limited).toContain(
-      "which adds precise location, tracking pixels and UTM tags\n",
-    );
-    expect(limited).not.toMatch(/conversion tracking on Business/);
-  });
-
-  it("lists the site's press kit only while the site serves it", () => {
-    const page = `${LOCAL.origin}/press)`;
-    expect(text).not.toContain(page);
-    const served = buildLlmsTxt(fixture({ pressPage: true }));
-    const optional = served.slice(served.indexOf("## Optional"));
-    expect(optional).toContain(
-      `- [Press kit](${page}: Descriptions of QRdx in three lengths, a fact sheet, the logo as SVG and PNG, and who to contact`,
-    );
-  });
-
-  it("lists the site's app download generator only while the site serves it", () => {
-    const page = `${LOCAL.origin}/qr-code-generator/app-download)`;
-    // This app has no such hosted type.
-    expect(HOSTED_QR_TYPES.map((type) => type.slug)).not.toContain(
-      "app-download",
-    );
-    expect(text).not.toContain(page);
-    const served = buildLlmsTxt(fixture({ appDownloadGenerator: true }));
-    expect(served).toContain(
-      `- [App Store and Google Play QR Code Generator](${page}: One code for an app: a free hosted App download page shows iPhones the App Store button first and Android phones Google Play; on Pro (${formatPrice(PRICING.pro.month.amounts.USD, "USD")} a month) a smart app link skips the page and opens the right store directly`,
+    expect(limited).toContain("): Scan analytics, retargeting pixels\n");
+    // All of them are there where they're offered.
+    expect(text).toMatch(/custom domains/i);
+    expect(text).toContain(`${LOCAL.origin}/ai/art)`);
+    expect(text).toContain(
+      "): Scan analytics, retargeting pixels and conversion tracking\n",
     );
   });
 
@@ -381,7 +288,7 @@ describe("llms.txt", () => {
     const docs = text.slice(text.indexOf("## Docs"), text.indexOf("## Help"));
     const help = text.slice(
       text.indexOf("## Help center"),
-      text.indexOf("## Pricing"),
+      text.indexOf("## Optional"),
     );
     expect(docs).toContain("/docs/custom-domains");
     expect(docs).not.toContain("/docs/help");
@@ -424,8 +331,8 @@ describe("llms.txt", () => {
     }
     expect(docsElsewhere).toContain("https://qrdx.dev/docs/developers/mcp.md");
     // Everything else stays on the deployment.
-    for (const path of ["/pricing", "/pricing.md", "/legal/privacy-policy"]) {
-      expect(targets).toContain(`${SELF_HOSTED.origin}${path}`);
+    for (const path of ["/playground", "/mcp", "/mcp.md", "/openapi.json"]) {
+      expect(docsElsewhere).toContain(`${SELF_HOSTED.origin}${path}`);
     }
   });
 });
@@ -493,7 +400,7 @@ describe("discovery documents", () => {
   });
 });
 
-describe("Markdown versions of marketing pages", () => {
+describe("Markdown versions of pages", () => {
   it("renders pricing from the plan data", () => {
     const text = pricingMarkdown({
       origin: LOCAL,

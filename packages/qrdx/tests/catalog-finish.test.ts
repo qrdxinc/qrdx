@@ -434,8 +434,11 @@ describe("finishes with the other looks", () => {
   });
 
   it("the decorative modules of a shaped code take the finish too", () => {
-    const flat = renderSvg({ ...base, shape: "circle" });
-    const studs = renderSvg({ ...base, shape: "circle", finish: "studs" });
+    const marked = { ...base, shape: "circle", partMarkers: true } as const;
+    const body = (svg: string) =>
+      /<g[^>]*data-qrdx-part="body"[^>]*>([\s\S]*?)<\/g>/.exec(svg)?.[1] ?? "";
+    const flat = body(renderSvg(marked));
+    const studs = body(renderSvg({ ...marked, finish: "studs" }));
     // Three layers for the code's modules and three for the decoration
     expect((studs.match(/<path/g) ?? []).length).toBe(
       (flat.match(/<path/g) ?? []).length + 6
@@ -497,8 +500,9 @@ describe("finishes export as plain paths and stay light", () => {
       for (const finish of FINISHES) {
         const svg = renderSvg({ value, size: 512, bodyPattern, finish });
         const elements = (svg.match(/<(path|rect|circle)\b/g) ?? []).length;
-        // Background, up to 4 layers, 3 eyes and 3 centres
-        expect(elements, `${finish} ${bodyPattern}`).toBeLessThanOrEqual(11);
+        // Background, up to 4 layers, then 3 eye frames and 3 centres in
+        // up to 3 layers each (the finish covers the eyes)
+        expect(elements, `${finish} ${bodyPattern}`).toBeLessThanOrEqual(23);
         // Blocks sweep the body three times under it, nothing sweeps more
         expect(svg.length, `${finish} ${bodyPattern}`).toBeLessThanOrEqual(
           4.5 * flat.length

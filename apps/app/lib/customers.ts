@@ -20,7 +20,7 @@ export interface Customer {
    * The switch for this customer. While it's false the company is nowhere
    * on the site: no story page, no card on /customers, no link on the home
    * page, nothing in the sitemap, llms.txt or Open Graph images
-   * (lib/content-source.ts drops the story). Set it to true once the
+   * (lib/marketing-content-source.ts drops the story). Set it to true once the
    * company has approved its story.
    */
   published: boolean;

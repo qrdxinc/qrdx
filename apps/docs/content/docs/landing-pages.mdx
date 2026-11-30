@@ -6,7 +6,7 @@ description: Build a mobile page for a QR code from blocks, with no website need
 A hosted landing page is a mobile page that QRdx serves for you at `https://qrdx.dev/p/<slug>` (or on your [custom domain](/docs/custom-domains)). Every page comes with a [dynamic QR code](/docs/dynamic-qr-codes), so you can keep editing the page after the code is printed and see every scan. Use one when the code has nothing to point at yet, or when a phone-sized page beats your website: a menu, a contact card, a link list, an event, a product's details.
 
 <Callout type="info" title="Plans">
-  Free includes {facts.freeHostedPages} hosted pages with a "Made with QRdx" footer. Pro removes the footer and the limit; Business adds white-label pages and custom CSS. Each page also uses one of your plan's dynamic codes. See [Plans and limits](/docs/plans-and-limits).
+  Free includes {facts.freeHostedPages} hosted pages with a "Made with QRdx" footer. Pro removes the limit and keeps the footer; Business removes the footer and adds white-label pages and custom CSS. Each page also uses one of your plan's dynamic codes. See [Plans and limits](/docs/plans-and-limits).
 </Callout>
 
 In a hurry? The short task pages: [Create a mobile page](/docs/help/pages-and-forms/create-a-page) and [Change what a printed code opens](/docs/help/dynamic-codes/change-the-type).
@@ -134,9 +134,11 @@ Password protection, start and end dates, scan limits and pausing from [code con
 | | Free | Pro | Business |
 | --- | --- | --- | --- |
 | Hosted pages | {facts.freeHostedPages} | Unlimited | Unlimited |
-| "Made with QRdx" footer | Shown | Removed | Removed |
+| "Made with QRdx" footer | Shown | Shown (see below) | Removed |
 | White-label (your logo as the browser icon, no QRdx branding) | No | No | Yes |
 | Custom CSS | No | No | Yes |
+
+Pro subscriptions that started before removing the footer became a Business feature keep their pages without it.
 
 White-label and custom CSS are under the QRdx commercial license. A self-hosted QRdx server needs a license key that QRdx issues with an enterprise agreement (`QRDX_EE_LICENSE`) to turn them on; see [Self-hosting](/docs/self-hosting#optional-services). Without one, every page shows QRdx's default branding and no custom CSS, and keeps working.
 

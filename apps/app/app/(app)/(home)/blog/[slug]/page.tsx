@@ -17,7 +17,7 @@ import {
   SECTION_TITLE,
 } from "@/components/sections/type-scale";
 import { type ResolvedAuthor, resolveAuthors } from "@/lib/blog-authors";
-import { blogSource } from "@/lib/content-source";
+import { blogSource } from "@/lib/marketing-content-source";
 import { brandedTitle, seoOverride } from "@/lib/seo-overrides";
 import { buildTimeParams } from "@/lib/static-params";
 import { getMDXComponents } from "@/mdx-components";

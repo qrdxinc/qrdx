@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CompetitorLogo } from "@/components/sections/compare/competitor-logo";
 import { SectionHeader } from "@/components/sections/section-header";
 import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
-import { compareSource } from "@/lib/content-source";
+import { compareSource } from "@/lib/marketing-content-source";
 import { baseUrl } from "@/lib/metadata";
 import { PLAN_LIMITS } from "@/lib/plans";
 import { formatPrice, PRICING } from "@/lib/pricing";

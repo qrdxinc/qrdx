@@ -2,7 +2,7 @@ import type { InferPageType } from "fumadocs-core/source";
 import type { Metadata } from "next";
 import { resolveAuthors } from "@/lib/blog-authors";
 import { SLUG_TO_CATEGORY } from "@/lib/blog-constants";
-import { blogSource } from "@/lib/content-source";
+import { blogSource } from "@/lib/marketing-content-source";
 import { baseUrl } from "@/lib/metadata";
 
 export type BlogPage = InferPageType<typeof blogSource>;

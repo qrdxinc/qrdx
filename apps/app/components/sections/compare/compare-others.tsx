@@ -5,7 +5,7 @@ import { SectionHeader } from "@/components/sections/section-header";
 import { ruledGridClass } from "@/components/sections/tools/cards";
 import { SECTION_LEDE, SECTION_TITLE } from "@/components/sections/type-scale";
 import { pickCompareSiblings } from "@/lib/compare-siblings";
-import { compareSource } from "@/lib/content-source";
+import { compareSource } from "@/lib/marketing-content-source";
 
 /** Six cells fill two rows of three (or three of two) with no orphans. */
 const SHOWN = 6;
