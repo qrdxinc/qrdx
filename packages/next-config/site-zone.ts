@@ -76,7 +76,7 @@ export const SITE_GROUPS = {
   ],
   /** /enterprise and its contact form (which posts to this app's API). */
   enterprise: ["/enterprise"],
-  /** /pricing (/pricing.md, its Markdown copy, stays here). */
+  /** /pricing (/pricing.md, its Markdown copy, is in `agents`). */
   pricing: ["/pricing"],
   /**
    * The integrations directory and each integration's page, with their
@@ -102,9 +102,10 @@ export const SITE_GROUPS = {
    * The home page, at / and at /home (where the logo links), those two
    * paths exactly. Everything else at the root stays here: the default
    * Open Graph and Twitter images every page without its own uses, the
-   * icons, the manifest, robots.txt, the sitemap and /index.md (the home
-   * page's Markdown). The proxy still sends a signed-in visitor on / to
-   * the dashboard before anything reaches the site; /home never redirects.
+   * icons, the manifest, robots.txt and the sitemap (/index.md, the home
+   * page's Markdown, is in `agents`). The proxy still sends a signed-in
+   * visitor on / to the dashboard before anything reaches the site; /home
+   * never redirects.
    */
   home: [{ path: "/" }, { path: "/home" }],
   /**
@@ -157,6 +158,34 @@ export const SITE_GROUPS = {
    * names it.
    */
   press: ["/press"],
+  /**
+   * The customer stories: /customers, each story's page and their Open
+   * Graph images. Opt-in (SITE_OPT_IN_GROUPS), so it changes nothing until
+   * SITE_ZONE_GROUPS names it; off, this app serves its own pages there.
+   */
+  customers: ["/customers"],
+  /**
+   * The chat bots' pages: /slack, /telegram and /discord, with their Open
+   * Graph images. Adding a bot to a workspace stays in this app's settings.
+   * Opt-in (SITE_OPT_IN_GROUPS), like customers.
+   */
+  bots: ["/slack", "/telegram", "/discord"],
+  /**
+   * The files for agents and search engines that describe the marketing
+   * pages: /llms.txt and /index.md (the same text), /pricing.md, and the
+   * site's sitemap of the pages no other site sitemap lists
+   * (/sitemap-site.xml, SITE_SITEMAPS). Each path alone. While it's on,
+   * next.config.ts also sends agents that ask for Markdown on / and
+   * /pricing straight to the site's /index.md and /pricing.md. Opt-in
+   * (SITE_OPT_IN_GROUPS), like customers; off, this app answers all four
+   * (/sitemap-site.xml is a 404 without the site).
+   */
+  agents: [
+    { path: "/llms.txt" },
+    { path: "/index.md" },
+    { path: "/pricing.md" },
+    { path: "/sitemap-site.xml" },
+  ],
 } as const satisfies Record<string, readonly SitePath[]>;
 
 export type SiteGroup = keyof typeof SITE_GROUPS;
@@ -176,6 +205,11 @@ export const SITE_SITEMAPS: Partial<Record<SiteGroup, string>> = {
   placements: "/qr-codes-on/sitemap.xml",
   generators: "/qr-code-generator/sitemap.xml",
   barcodes: "/barcode-generator/sitemap.xml",
+  /**
+   * The site's pages that no sitemap above lists. This app's sitemap keeps
+   * listing those pages too, at the same URLs, until it lists only its own.
+   */
+  agents: "/sitemap-site.xml",
 };
 
 /** Every group, in the order their rewrites are listed. */
@@ -193,6 +227,9 @@ export const SITE_OPT_IN_GROUPS: readonly SiteGroup[] = [
   "generators-i18n",
   "barcodes-i18n",
   "press",
+  "customers",
+  "bots",
+  "agents",
 ];
 
 /**
@@ -395,8 +432,9 @@ function wildPattern({ literal }: PathSegment): string {
  * A `{ path }` entry's rewrite source and destination path: each wildcard
  * segment becomes a named parameter (:p1, :p2, …) with its pattern, and the
  * destination passes it on as it came. Segments are lower-case letters,
- * digits and hyphens (tests/lib/site-zone.test.ts), so nothing needs
- * escaping.
+ * digits and hyphens, and a literal one may have dots (/llms.txt)
+ * (tests/lib/site-zone.test.ts): path-to-regexp reads none of them as
+ * syntax, so nothing needs escaping.
  */
 function pathRule(path: string): { source: string; destination: string } {
   let count = 0;

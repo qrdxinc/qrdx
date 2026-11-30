@@ -354,8 +354,8 @@ describe("links to the docs", () => {
     expect(await render("/playground")).toContain("data-next-link");
     // The (app) layout's pages, linked from one of its own (a link from
     // app/[lang] into them is a plain <a>: below).
-    await onPage("/customers", async () => {
-      expect(await render("/customers/acme")).toContain("data-next-link");
+    await onPage("/community", async () => {
+      expect(await render("/community/acme")).toContain("data-next-link");
       // A docs page's Markdown is a file, not a page of either app.
       expect(await render("/docs/dynamic-qr-codes.md")).toContain(
         "data-next-link",
@@ -397,6 +397,11 @@ describe("links to the site's pages", () => {
       "/",
       "/?ref=x",
       "/home",
+      // The customer stories and the bots' pages (opt-in groups): this
+      // app serves them until their groups are on.
+      "/customers",
+      "/customers/flam",
+      "/slack",
     ]) {
       expect(await render(href, { prefetch: false })).toBe(
         `<a href="${href}">x</a>`,
@@ -406,9 +411,10 @@ describe("links to the site's pages", () => {
 
   it("leave neighbouring pages to next/link", async () => {
     // Pages of the (app) layout, linked from one of its own.
-    await onPage("/customers", async () => {
-      expect(await render("/customers")).toContain("data-next-link");
+    await onPage("/community", async () => {
+      expect(await render("/community")).toContain("data-next-link");
       expect(await render("/blogx")).toContain("data-next-link");
+      expect(await render("/customersx")).toContain("data-next-link");
       // The home group is / and /home exactly.
       expect(await render("/homepage")).toContain("data-next-link");
       expect(await render("/home/x")).toContain("data-next-link");

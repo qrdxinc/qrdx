@@ -335,6 +335,15 @@ export const config = {
     "/:prefix([iI][nN][tT][eE][gG][rR][aA][tT][iI][oO][nN][sS])/:path*",
     "/:prefix([tT][eE][mM][pP][lL][aA][tT][eE][sS])/:path*",
     "/:prefix([pP][rR][eE][sS][sS])/:path*",
+    "/:prefix([cC][uU][sS][tT][oO][mM][eE][rR][sS])/:path*",
+    "/:prefix([sS][lL][aA][cC][kK])/:path*",
+    "/:prefix([tT][eE][lL][eE][gG][rR][aA][mM])/:path*",
+    "/:prefix([dD][iI][sS][cC][oO][rR][dD])/:path*",
+    // The agents group's files: each path alone, as the site serves them.
+    "/:prefix([lL][lL][mM][sS]\\.[tT][xX][tT])",
+    "/:prefix([iI][nN][dD][eE][xX]\\.[mM][dD])",
+    "/:prefix([pP][rR][iI][cC][iI][nN][gG]\\.[mM][dD])",
+    "/:prefix([sS][iI][tT][eE][mM][aA][pP]-[sS][iI][tT][eE]\\.[xX][mM][lL])",
     "/:prefix([sS][iI][tT][eE]-[sS][tT][aA][tT][iI][cC])/:path*",
     // The generators in the other languages (generators-i18n): each
     // translated language's segment, then /qr-code-generator. Off, next.config

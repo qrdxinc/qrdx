@@ -70,6 +70,63 @@ const CONSOLE_KEY = "test-console-key-0123456789abcdef0123456789abcdef";
 const DOCS = "https://docs.qrdx.dev";
 const HOSTS = "(?:qrdx\\.dev|localhost)";
 
+/**
+ * SITE_ZONE_GROUPS on qrdx.dev on 30 Nov 2026, as its pages showed it (each
+ * of these groups was served by the site; the variable itself wasn't read).
+ * The opt-in customers, bots and agents groups must change nothing on
+ * qrdx.dev until the owner adds them to it.
+ */
+const PRODUCTION_GROUPS = [
+  "blog",
+  "compare",
+  "industries",
+  "placements",
+  "generators",
+  "barcodes",
+  "products",
+  "tools",
+  "pricing",
+  "trust",
+  "plugins",
+  "legal",
+  "changelog",
+  "enterprise",
+  "integrations",
+  "templates",
+  "home",
+  "generators-i18n",
+  "barcodes-i18n",
+  "press",
+].join(",");
+
+/** The groups added on 30 Nov 2026, opt-in. */
+const NEW_GROUPS = ["customers", "bots", "agents"] as const;
+
+/** URLs of the new groups, each on its own page or file. */
+const NEW_GROUP_URLS = [
+  "/customers",
+  "/customers/flam",
+  "/customers/flam/opengraph-image-1a2b3c",
+  "/customers/opengraph-image-1a2b3c",
+  "/slack",
+  "/slack/opengraph-image-1a2b3c",
+  "/telegram",
+  "/telegram/twitter-image-1a2b3c",
+  "/discord",
+  "/llms.txt",
+  "/index.md",
+  "/pricing.md",
+  "/sitemap-site.xml",
+];
+
+/** The agents group's files, which the site's key has to ride on too. */
+const AGENT_FILES = [
+  "/llms.txt",
+  "/index.md",
+  "/pricing.md",
+  "/sitemap-site.xml",
+];
+
 /** The site's pages, as this app still serves them for deployments without a site. */
 /** Every group's prefixes and paths, in list order. */
 const SITE_ENTRIES: SitePath[] = SITE_GROUP_NAMES.flatMap((group) => [
@@ -228,6 +285,19 @@ describe("siteZoneRewrites", () => {
       // press, when it's on.
       "/press",
       "/press/:path+",
+      // customers, bots and agents, when they're on: agents' files alone.
+      "/customers",
+      "/customers/:path+",
+      "/slack",
+      "/slack/:path+",
+      "/telegram",
+      "/telegram/:path+",
+      "/discord",
+      "/discord/:path+",
+      "/llms.txt",
+      "/index.md",
+      "/pricing.md",
+      "/sitemap-site.xml",
       "/site-static/:path*",
     ]);
     // A path's parameters go on as they came, without their patterns.
@@ -268,13 +338,17 @@ describe("siteZoneRewrites", () => {
       "/home/x",
       "/homepage",
       "/home.md",
-      "/index.md",
+      "/index.md/x",
+      "/llms-full.txt",
+      "/llms.mdx",
+      "/mcp.md",
       "/opengraph-image",
       "/opengraph-image-1a2b3c",
       "/twitter-image-1a2b3c",
       "/favicon.ico",
       "/robots.txt",
       "/sitemap.xml",
+      "/sitemap-site.xml/x",
       "/dashboard",
       "/playground",
       "/q/x",
@@ -366,7 +440,10 @@ describe("SITE_ZONE_GROUPS", () => {
     expect(byDefault).not.toContain("generators-i18n");
     expect(byDefault).not.toContain("barcodes-i18n");
     expect(byDefault).not.toContain("press");
-    expect(byDefault.length).toBe(SITE_GROUP_NAMES.length - 3);
+    expect(byDefault).not.toContain("customers");
+    expect(byDefault).not.toContain("bots");
+    expect(byDefault).not.toContain("agents");
+    expect(byDefault.length).toBe(SITE_GROUP_NAMES.length - 6);
     for (const value of [undefined, "", "  "]) {
       expect(parseSiteZoneGroups(value), String(value)).toEqual(byDefault);
       expect(siteZoneGroups(value), String(value)).toEqual(byDefault);
@@ -378,11 +455,22 @@ describe("SITE_ZONE_GROUPS", () => {
       "generators-i18n",
       "barcodes-i18n",
       "press",
+      "customers",
+      "bots",
+      "agents",
     ]);
     expect(parseSiteZoneGroups("generators-i18n")).toEqual(["generators-i18n"]);
     expect(parseSiteZoneGroups("barcodes-i18n")).toEqual(["barcodes-i18n"]);
     // The press kit (25 Nov 2026): off until production names it.
     expect(parseSiteZoneGroups("blog,press")).toEqual(["blog", "press"]);
+    // The customer stories, the bots' pages and the agents' files (30 Nov
+    // 2026): off until production names them.
+    expect(parseSiteZoneGroups("agents,bots,customers,home")).toEqual([
+      "home",
+      "customers",
+      "bots",
+      "agents",
+    ]);
     expect(parseSiteZoneGroups(`${SITE_GROUP_NAMES.join(",")}`)?.length).toBe(
       SITE_GROUP_NAMES.length,
     );
@@ -449,6 +537,22 @@ describe("site paths", () => {
     ["/press", "press"],
     ["/press/opengraph-image-1abc", "press"],
     ["/Press", "press"],
+    ["/customers", "customers"],
+    ["/customers/flam", "customers"],
+    ["/customers/flam/opengraph-image-1abc", "customers"],
+    ["/Customers/Flam", "customers"],
+    ["/slack", "bots"],
+    ["/slack/opengraph-image-1abc", "bots"],
+    ["/telegram", "bots"],
+    ["/telegram/twitter-image-1abc", "bots"],
+    ["/discord", "bots"],
+    ["/Discord", "bots"],
+    ["/llms.txt", "agents"],
+    ["/index.md", "agents"],
+    ["/pricing.md", "agents"],
+    ["/sitemap-site.xml", "agents"],
+    ["/LLMS.TXT", "agents"],
+    ["/Index.md", "agents"],
     ["/enterprise", "enterprise"],
     ["/pricing", "pricing"],
     ["/pricing/x", "pricing"],
@@ -480,7 +584,7 @@ describe("site paths", () => {
     "/homepage",
     "/home.md",
     "/HOME/x",
-    "/index.md",
+    "/index.md/x",
     "/opengraph-image",
     "/opengraph-image-1a2b3c",
     "/twitter-image",
@@ -497,16 +601,22 @@ describe("site paths", () => {
     "/web-app-manifest-192x192.png",
     "/robots.txt",
     "/sitemap.xml",
-    "/llms.txt",
+    "/sitemap-site.xml/x",
+    "/llms.txt/x",
+    "/llms-full.txt",
+    "/llms.mdx",
+    "/mcp.md",
     "/en",
     "/es",
     "/es/home",
     "/blogx",
     "/blog.md",
     "/blo",
-    "/customers",
-    "/customers/flam",
-    "/pricing.md",
+    "/customersx",
+    "/es/customers",
+    "/slackx",
+    "/affiliates",
+    "/pricing.md/x",
     "/pricingx",
     "/changelog/new-editor.png",
     "/integrations/slack/link",
@@ -541,6 +651,14 @@ describe("site paths", () => {
       "/#features",
       "/home",
       "/home?ref=logo",
+      "/customers",
+      "/customers/flam",
+      "/slack",
+      "/telegram?ref=x",
+      "/discord#install",
+      "/llms.txt",
+      "/index.md",
+      "/pricing.md",
     ]) {
       expect(isSitePagePath(href), href).toBe(true);
     }
@@ -551,14 +669,15 @@ describe("site paths", () => {
       "/home/x",
       "/homepage",
       "/home.md",
-      "/index.md",
+      "/llms-full.txt",
       "/opengraph-image",
       "/favicon.ico",
       "https://qrdx.dev/",
       "//qrdx.dev/",
       "/blogx",
       "/blog.md",
-      "/customers",
+      "/customersx",
+      "/affiliates",
       "/templates/wifi",
       "/integrations/slack/link",
       "/docs",
@@ -606,6 +725,13 @@ describe("lowerCasedSitePrefix (proxy.ts)", () => {
     ],
     ["/HOME", "/home"],
     ["/Home", "/home"],
+    ["/CUSTOMERS/Flam", "/customers/Flam"],
+    ["/Slack", "/slack"],
+    ["/TELEGRAM/opengraph-image-1a", "/telegram/opengraph-image-1a"],
+    ["/LLMS.TXT", "/llms.txt"],
+    ["/Index.md", "/index.md"],
+    ["/Pricing.MD", "/pricing.md"],
+    ["/Sitemap-Site.xml", "/sitemap-site.xml"],
   ])("sends %s to %s", (pathname, expected) => {
     expect(lowerCasedSitePrefix(pathname)).toBe(expected);
   });
@@ -615,7 +741,9 @@ describe("lowerCasedSitePrefix (proxy.ts)", () => {
     "/HOME/x",
     "/Homepage",
     "/HOME.md",
-    "/Index.md",
+    "/Index.md/x",
+    "/LLMS-FULL.TXT",
+    "/Affiliates",
     "/OpenGraph-Image",
     "/blog",
     "/blog/X",
@@ -644,9 +772,10 @@ describe("the groups and this app's own paths", () => {
       } else {
         // The root alone, or a literal first segment (proxy.ts's matcher
         // lists it), then literals, `*`, or literals ending in `*`: never
-        // a wildcard first, which would reach this app's every page.
+        // a wildcard first, which would reach this app's every page. A
+        // literal may have dots (/llms.txt); a wildcard's text may not.
         expect(entry.path, entry.path).toMatch(
-          /^\/(?:[a-z0-9-]+(?:\/(?:[a-z0-9-]+\*?|\*))*)?$/,
+          /^\/(?:[a-z0-9-]+(?:\.[a-z0-9-]+)*(?:\/(?:[a-z0-9-]+(?:\.[a-z0-9-]+)*|[a-z0-9-]+\*|\*))*)?$/,
         );
       }
     }
@@ -1199,13 +1328,17 @@ describe("next.config.ts", () => {
         : [route.replace(/\[(?:\.\.\.)?[^\]]+\]/g, "x")];
 
     const TRANSLATED_GROUPS = Object.keys(SITE_TRANSLATED_GROUPS);
-    /** The manifest's pages (not the translated groups' or the images). */
+    /**
+     * The manifest's pages (not the translated groups', the images, or the
+     * agents group's files: /es/llms.txt was never anything but a 404, and
+     * stays one, below).
+     */
     const MANIFEST = SITE_GROUP_NAMES.filter(
       (group) => !TRANSLATED_GROUPS.includes(group),
     ).flatMap((group) =>
       (SITE_GROUPS[group] as readonly SitePath[])
         .map(entryPath)
-        .filter((entry) => !entry.includes("-image"))
+        .filter((entry) => !(entry.includes("-image") || entry.includes(".")))
         .map((entry) => entry.replaceAll("*", "x")),
     );
     /** This app's copies of the site's pages, and its English-only pages. */
@@ -1242,6 +1375,12 @@ describe("next.config.ts", () => {
         "/custom-domain-qr-codes",
         "/qr-code-tracking",
         "/press",
+        "/customers",
+        "/customers/x",
+        "/slack",
+        "/telegram",
+        "/discord",
+        "/affiliates",
         "/legal",
         "/legal/x",
         "/pricing",
@@ -1413,6 +1552,234 @@ describe("next.config.ts", () => {
         null,
       );
     }
+  });
+
+  // The customer stories, the bots' pages and the agents' files (30 Nov
+  // 2026): opt-in groups, so production's SITE_ZONE_GROUPS (and none at
+  // all) leaves every one of their URLs to this app until the owner names
+  // them.
+  describe("the customers, bots and agents groups", () => {
+    /** Production's groups on 30 Nov 2026. */
+    let today: NextConfig;
+    /** Production's groups with the three new ones. */
+    let switched: NextConfig;
+    /** The agents group without the home and pricing groups. */
+    let agentsAlone: NextConfig;
+
+    beforeAll(async () => {
+      today = await loadConfig({
+        SITE_ORIGIN: ORIGIN,
+        SITE_ZONE_KEY: KEY,
+        SITE_ZONE_GROUPS: PRODUCTION_GROUPS,
+      });
+      switched = await loadConfig({
+        SITE_ORIGIN: ORIGIN,
+        SITE_ZONE_KEY: KEY,
+        SITE_ZONE_GROUPS: `${PRODUCTION_GROUPS},${NEW_GROUPS.join(",")}`,
+      });
+      agentsAlone = await loadConfig({
+        SITE_ORIGIN: ORIGIN,
+        SITE_ZONE_KEY: KEY,
+        SITE_ZONE_GROUPS: "blog,agents",
+      });
+    }, 120_000);
+
+    it("are off with production's value and with none", () => {
+      expect(siteZoneGroups(PRODUCTION_GROUPS)).toHaveLength(20);
+      for (const value of [PRODUCTION_GROUPS, undefined, ""]) {
+        for (const group of NEW_GROUPS) {
+          expect(siteZoneGroups(value), `${value}: ${group}`).not.toContain(
+            group,
+          );
+        }
+      }
+      expect(siteZoneGroups(`${PRODUCTION_GROUPS},customers`)).toContain(
+        "customers",
+      );
+    });
+
+    it("add no rule to the site with production's value or with none", async () => {
+      const newSources = siteZoneRewrites(ORIGIN, {
+        hosts: HOSTS,
+        groups: [...NEW_GROUPS],
+      })
+        .map((rule) => rule.source)
+        .filter((source) => source !== "/site-static/:path*");
+      expect(newSources.length).toBeGreaterThan(0);
+      for (const nextConfig of [today, on]) {
+        const siteRules = (await beforeFiles(nextConfig)).filter((rule) =>
+          onSite(rule.destination),
+        );
+        expect(siteRules.length).toBeGreaterThan(0);
+        for (const rule of siteRules) {
+          expect(newSources, rule.source).not.toContain(rule.source);
+        }
+      }
+      // Production's value gives exactly the rules of its 20 groups.
+      expect(
+        (await beforeFiles(today))
+          .filter((rule) => onSite(rule.destination))
+          .map((rule) => rule.source),
+      ).toEqual(
+        siteZoneRewrites(ORIGIN, {
+          hosts: HOSTS,
+          groups: siteZoneGroups(PRODUCTION_GROUPS),
+        }).map((rule) => rule.source),
+      );
+    });
+
+    it.each(NEW_GROUP_URLS)(
+      "leaves %s to this app with production's value and with none",
+      async (pathname) => {
+        for (const nextConfig of [today, on, off]) {
+          const response = await resolve(
+            nextConfig,
+            `https://qrdx.dev${pathname}`,
+          );
+          expect(getRedirectUrl(response)).toBeNull();
+          const target = getRewrittenUrl(response);
+          expect(target === null || !onSite(target), target ?? "").toBe(true);
+        }
+      },
+    );
+
+    it.each(NEW_GROUP_URLS)(
+      "sends %s to the site once SITE_ZONE_GROUPS names its group",
+      async (pathname) => {
+        for (const nextConfig of [switched, every]) {
+          expect(
+            await siteTarget(nextConfig, `https://qrdx.dev${pathname}?x=1`),
+          ).toBe(`${ORIGIN}${pathname}?x=1`);
+        }
+      },
+    );
+
+    it("keeps agents' Markdown for / and /pricing this app's with production's value and with none", async () => {
+      for (const nextConfig of [today, on, off]) {
+        for (const [page, markdown] of [
+          ["/", "/index.md"],
+          ["/pricing", "/pricing.md"],
+        ]) {
+          expect(
+            getRewrittenUrl(
+              await resolve(nextConfig, `https://qrdx.dev${page}`, {
+                accept: "text/markdown",
+              }),
+            ),
+            page,
+          ).toBe(`https://qrdx.dev${markdown}`);
+        }
+      }
+    });
+
+    it("sends agents' Markdown for / and /pricing straight to the site's files while agents is on", async () => {
+      for (const nextConfig of [switched, every]) {
+        for (const [page, markdown] of [
+          ["/", "/index.md"],
+          ["/pricing", "/pricing.md"],
+        ]) {
+          for (const accept of [
+            "text/markdown",
+            "text/html, text/markdown;q=0.9",
+          ]) {
+            expect(
+              await siteTarget(nextConfig, `https://qrdx.dev${page}`, {
+                accept,
+              }),
+              `${page} ${accept}`,
+            ).toBe(`${ORIGIN}${markdown}`);
+          }
+          // Browsers still get the page.
+          expect(
+            await siteTarget(nextConfig, `https://qrdx.dev${page}`, {
+              accept: "text/html",
+            }),
+            page,
+          ).toBe(`${ORIGIN}${page}`);
+          // Never on a customer's domain.
+          expect(
+            await siteTarget(nextConfig, `https://links.customer.com${page}`, {
+              accept: "text/markdown",
+            }),
+          ).toBeNull();
+        }
+        // Each Markdown rule comes ahead of the site's rule for its page.
+        const rules = await beforeFiles(nextConfig);
+        for (const [page, markdown] of [
+          ["/", "/index.md"],
+          ["/pricing", "/pricing.md"],
+        ]) {
+          const toMarkdown = rules.findIndex(
+            (rule) =>
+              rule.source === page &&
+              rule.destination === `${ORIGIN}${markdown}`,
+          );
+          const toPage = rules.findIndex(
+            (rule) =>
+              rule.source === page && rule.destination === `${ORIGIN}${page}`,
+          );
+          expect(toMarkdown, page).toBeGreaterThan(-1);
+          expect(toPage, page).toBeGreaterThan(toMarkdown);
+        }
+      }
+    });
+
+    it("leaves / and /pricing's Markdown to this app while their own groups are off", async () => {
+      // proxy.ts gives the site its key on / and /pricing only while the
+      // home and pricing groups are on, so the site gets those requests
+      // only then; its files themselves follow the agents group.
+      for (const [page, markdown] of [
+        ["/", "/index.md"],
+        ["/pricing", "/pricing.md"],
+      ]) {
+        expect(
+          getRewrittenUrl(
+            await resolve(agentsAlone, `https://qrdx.dev${page}`, {
+              accept: "text/markdown",
+            }),
+          ),
+          page,
+        ).toBe(`https://qrdx.dev${markdown}`);
+        expect(
+          await siteTarget(agentsAlone, `https://qrdx.dev${markdown}`),
+        ).toBe(`${ORIGIN}${markdown}`);
+      }
+    });
+
+    it("leaves the agents' files' translated URLs as they were: 404s, never the site", async () => {
+      for (const nextConfig of [today, switched, every, off]) {
+        for (const file of AGENT_FILES) {
+          const url = `https://qrdx.dev/es${file}`;
+          const response = await resolve(nextConfig, url);
+          expect(getRedirectUrl(response), url).toBeNull();
+          expect(await siteTarget(nextConfig, url), url).toBeNull();
+        }
+      }
+    });
+
+    it.each([
+      "/customers",
+      "/customers/flam",
+      "/slack",
+      "/telegram",
+      "/discord",
+      "/affiliates",
+    ])(
+      "sends %s's translated URLs to the English page, as every English-only page's",
+      async (page) => {
+        for (const nextConfig of [today, switched, off]) {
+          for (const locale of TRANSLATED_LOCALES) {
+            const url = `https://qrdx.dev/${LOCALE_INFO[locale].segment}${page}?ref=x`;
+            const response = await resolve(nextConfig, url);
+            expect(response.status, url).toBe(308);
+            expect(getRedirectUrl(response), url).toBe(
+              `https://qrdx.dev${page}?ref=x`,
+            );
+          }
+        }
+      },
+      30_000,
+    );
   });
 
   describe("the home group", () => {
@@ -1615,6 +1982,14 @@ describe("next.config.ts", () => {
       "/Zh-Hans/qr-code-generator/vcard",
       "/ES/barcode-generator/ean-13",
       "/es/Barcode-Generator",
+      "/Customers/flam",
+      "/SLACK",
+      "/Telegram/opengraph-image-1a",
+      "/discord",
+      "/LLMS.TXT",
+      "/Index.md",
+      "/pricing.MD",
+      "/Sitemap-Site.xml",
     ];
 
     it.each(CASINGS)(
@@ -1681,14 +2056,22 @@ describe("next.config.ts", () => {
         "/HOME/x",
         "/Homepage",
         "/HOME.md",
-        "/Index.md",
+        "/Index.md/x",
+        "/LLMS-FULL.TXT",
+        "/Llms.mdx",
+        "/Mcp.md",
+        "/Sitemap-Site.xmlx",
+        "/Customersx",
+        "/Slackx",
+        "/Affiliates",
+        "/ES/Customers",
         "/OpenGraph-Image-1a2b3c",
         "/Twitter-Image",
         "/Favicon.ico",
         "/BLOGX",
         "/Blog.md",
         "/x/blog",
-        "/Pricing.md",
+        "/Pricing.md/x",
         "/TEMPLATES/url",
         "/Templates/OpenGraph-Image/x",
         "/INTEGRATIONS/slack/link",
@@ -2195,5 +2578,130 @@ describe("proxy.ts", () => {
         );
       }
     });
+  });
+
+  // The customer stories, the bots' pages and the agents' files (30 Nov
+  // 2026): the site gets its key on them while their groups are on, and
+  // nothing changes with production's SITE_ZONE_GROUPS or with none.
+  describe("the customers, bots and agents groups", () => {
+    type Proxy = (request: NextRequest) => Promise<Response>;
+    /** Production's groups on 30 Nov 2026. */
+    let today: Proxy;
+    /** Production's groups with the three new ones. */
+    let switched: Proxy;
+    /** The agents group without the home and pricing groups. */
+    let agentsAlone: Proxy;
+    /** Whether Next runs proxy.ts on `pathname`, as `next build` reads its matcher. */
+    let proxyMatches: (pathname: string) => boolean;
+
+    beforeAll(async () => {
+      today = await loadProxy({
+        SITE_ORIGIN: ORIGIN,
+        SITE_ZONE_KEY: KEY,
+        SITE_ZONE_GROUPS: PRODUCTION_GROUPS,
+      });
+      agentsAlone = await loadProxy({
+        SITE_ORIGIN: ORIGIN,
+        SITE_ZONE_KEY: KEY,
+        SITE_ZONE_GROUPS: "blog,agents",
+      });
+      switched = await loadProxy({
+        SITE_ORIGIN: ORIGIN,
+        SITE_ZONE_KEY: KEY,
+        SITE_ZONE_GROUPS: `${PRODUCTION_GROUPS},${NEW_GROUPS.join(",")}`,
+      });
+      const { config } = await import("@/proxy");
+      const matcher = getMiddlewareRouteMatcher(
+        getMiddlewareMatchers(config.matcher, { basePath: "" } as never),
+      );
+      const req = { headers: { host: "qrdx.dev" } } as never;
+      proxyMatches = (pathname) => matcher(pathname, req, {});
+    });
+
+    /** The site key the proxy passes on for `url`, a forged one sent along. */
+    const keyFor = async (
+      proxy: Proxy,
+      url: string,
+      headers: Record<string, string> = {},
+    ) =>
+      forwarded(
+        await proxy(request(url, { [SITE_KEY_HEADER]: "forged", ...headers })),
+      )(SITE_KEY_HEADER);
+
+    it.each(AGENT_FILES)(
+      "runs on %s (Next's own matcher) and gives the site its key there while agents is on",
+      async (file) => {
+        for (const casing of [file, file.toUpperCase()]) {
+          expect(proxyMatches(casing), casing).toBe(true);
+        }
+        // The matcher's dot is a dot, not any character.
+        expect(proxyMatches(file.replace(".", "x"))).toBe(false);
+        expect(await keyFor(switched, `https://qrdx.dev${file}`)).toBe(KEY);
+        expect(await keyFor(agentsAlone, `https://qrdx.dev${file}`)).toBe(KEY);
+        // Its own path alone: nothing under it, nothing next to it.
+        for (const other of [`${file}/x`, `${file}x`]) {
+          expect(await keyFor(switched, `https://qrdx.dev${other}`)).toBe(
+            undefined,
+          );
+        }
+      },
+    );
+
+    it.each(NEW_GROUP_URLS)(
+      "gives the site its key on %s only once SITE_ZONE_GROUPS names its group",
+      async (pathname) => {
+        expect(proxyMatches(pathname), pathname).toBe(true);
+        expect(await keyFor(switched, `https://qrdx.dev${pathname}`)).toBe(KEY);
+        expect(await keyFor(every, `https://qrdx.dev${pathname}`)).toBe(KEY);
+        // Production's value, none at all, no site: this app's own page,
+        // with the forged key dropped.
+        for (const proxy of [today, on, off]) {
+          expect(await keyFor(proxy, `https://qrdx.dev${pathname}`)).toBe(
+            undefined,
+          );
+        }
+        // Never on a customer's domain.
+        expect(
+          await keyFor(switched, `https://links.customer.com${pathname}`),
+        ).toBe(undefined);
+      },
+    );
+
+    it("gives the site its key on / and /pricing for agents' Markdown, as next.config.ts sends them", async () => {
+      const markdown = { accept: "text/markdown" };
+      // Their own groups are on in production, so their requests are the
+      // site's whatever the Accept header says.
+      for (const page of ["/", "/pricing"]) {
+        expect(
+          await keyFor(switched, `https://qrdx.dev${page}`, markdown),
+          page,
+        ).toBe(KEY);
+        // The agents group alone: next.config.ts leaves them to this app.
+        expect(
+          await keyFor(agentsAlone, `https://qrdx.dev${page}`, markdown),
+          page,
+        ).toBe(undefined);
+      }
+    });
+
+    it.each([
+      ["/LLMS.TXT", "/llms.txt"],
+      ["/Index.md", "/index.md"],
+      ["/Pricing.MD", "/pricing.md"],
+      ["/Sitemap-Site.XML", "/sitemap-site.xml"],
+      ["/Customers/flam?ref=x", "/customers/flam?ref=x"],
+      ["/SLACK", "/slack"],
+    ])(
+      "sends %s to %s with a 308 in every mode (it was a 404)",
+      async (path, target) => {
+        for (const proxy of [today, switched, on, off]) {
+          const response = await proxy(request(`https://qrdx.dev${path}`));
+          expect(response.status).toBe(308);
+          expect(response.headers.get("location")).toBe(
+            `https://qrdx.dev${target}`,
+          );
+        }
+      },
+    );
   });
 });
