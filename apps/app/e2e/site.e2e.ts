@@ -1,13 +1,21 @@
-// Public smoke test of qrdx.dev against the running dev server, signed out
-// and driven over the Chrome DevTools Protocol (no Playwright):
+// Public smoke test of the app against the running dev server, signed out
+// and driven over the Chrome DevTools Protocol (no Playwright). The
+// marketing pages are the marketing site's: a server without it
+// (SITE_ORIGIN unset: a self-hosted copy, or local development) sends them
+// to qrdx.dev, so this suite checks that, and the app's own pages:
 //
-//   routes  every internal link on the home page (rendered in Chrome, so
-//           client-side links count), every URL in /sitemap.xml and every
-//           link on a sample of pages returns 200 or an expected redirect;
-//           one page per route template loads in Chrome without console
-//           errors or exceptions
+//   selfhost  without the site, / and /home open the playground (an agent
+//           asking for Markdown still gets /index.md), every marketing
+//           group's pages redirect to the same path on qrdx.dev (307, query
+//           kept), the legal pages, /llms.txt and /index.md stay here, and
+//           a customer's domain gets none of it (skipped with the site)
+//   routes  every internal link on the home page (the playground without
+//           the site; rendered in Chrome, so client-side links count), every
+//           URL in /sitemap.xml and every link on a sample of pages returns
+//           200 or an expected redirect; one page per route template loads
+//           in Chrome without console errors or exceptions
 //   seo     robots.txt, sitemap.xml, llms.txt, llms-full.txt, docs markdown,
-//           RSS, Open Graph images and web app manifests
+//           RSS (with the site), Open Graph images and web app manifests
 //   image   GET /api/v1/qr returns scannable SVG and PNG and a valid EPS, and
 //           named 400s for bad parameters (also through api.qrdx.dev)
 //   mcp     the MCP endpoint initializes over POST, lists and calls its
@@ -21,7 +29,7 @@
 //           URLs (/es/pricing) to theirs
 //
 //   bun run --filter app test:e2e:site           (E2E_BASE_URL defaults to :3000)
-//   E2E_SUITES=image,mcp bun run --filter app test:e2e:site
+//   E2E_SUITES=selfhost,image,mcp bun run --filter app test:e2e:site
 //
 // The docs come from the docs site (apps/docs) when the server has
 // DOCS_ZONE_URL set; without it, the docs checks check that the docs URLs
@@ -45,6 +53,10 @@ import {
 } from "@repo/i18n/paths";
 import { REVIEW } from "@repo/i18n/review";
 import {
+  isSiteOnlyPagePath,
+  SITE_GROUP_NAMES,
+  SITE_GROUPS,
+  type SitePath,
   siteTranslatedPaths,
   siteZoneGroups,
 } from "@repo/next-config/site-zone";
@@ -260,15 +272,136 @@ function servesDocs(): Promise<boolean> {
   return docsServed;
 }
 
-/** A docs URL on a server without the docs: a 307 to it on qrdx.dev. */
+/**
+ * A docs URL on a server without the docs, or a marketing page on one
+ * without the site: a 307 to it on qrdx.dev.
+ */
 async function redirectsToQrdx(path: string): Promise<[boolean, string]> {
   const response = await get(path);
   await response.body?.cancel();
   const location = response.headers.get("location") ?? "";
   return [
     response.status === 307 && location === `https://qrdx.dev${path}`,
-    `no docs site: ${response.status} → ${location || "nowhere"}`,
+    `read on qrdx.dev: ${response.status} → ${location || "nowhere"}`,
   ];
+}
+
+// ── the marketing site ─────────────────────────────────────────────────────
+
+let siteless: Promise<boolean> | undefined;
+
+/**
+ * Whether this server has no marketing site (SITE_ORIGIN unset): its pages
+ * then redirect to the same paths on qrdx.dev (siteOriginRedirects in
+ * @repo/next-config/site-zone), as /pricing shows.
+ */
+function withoutSite(): Promise<boolean> {
+  siteless ??= get("/pricing").then(async (response) => {
+    await response.body?.cancel();
+    return (
+      response.status === 307 &&
+      response.headers.get("location") === "https://qrdx.dev/pricing"
+    );
+  });
+  return siteless;
+}
+
+// ── selfhost ───────────────────────────────────────────────────────────────
+
+/** The groups a server without the site keeps, or (home) hands to proxy.ts. */
+const KEPT_GROUPS = ["home", "legal"];
+/** The agents' files it keeps: its own description of itself. */
+const KEPT_FILES = ["/llms.txt", "/index.md"];
+
+/** A URL path at a group's SitePath, its wildcard segments filled in. */
+const sampleOf = (entry: SitePath) =>
+  typeof entry === "string"
+    ? entry
+    : entry.path
+        .split("/")
+        .map((segment) => {
+          if (segment === "*") return "x";
+          return segment.endsWith("*")
+            ? `${segment.slice(0, -1)}-1a2b3c`
+            : segment;
+        })
+        .join("/");
+
+async function testSelfHost() {
+  if (!(await withoutSite())) {
+    skip(
+      "selfhost",
+      "marketing pages read on qrdx.dev",
+      "this server has the marketing site (SITE_ORIGIN)",
+    );
+    return;
+  }
+
+  for (const path of ["/", "/?ref=e2e", "/home"]) {
+    await check("selfhost", `${path} opens the playground`, async () => {
+      const response = await get(path);
+      await response.body?.cancel();
+      const location = response.headers.get("location") ?? "";
+      return [
+        response.status === 307 &&
+          new URL(location, url("/")).pathname === "/playground",
+        `${response.status} → ${location || "nowhere"}`,
+      ];
+    });
+  }
+
+  await check("selfhost", "/ in Markdown is this app's /index.md", async () => {
+    const response = await get("/", { headers: { accept: "text/markdown" } });
+    const text = await response.text();
+    return [
+      response.status === 200 &&
+        (response.headers.get("content-type") ?? "").includes("markdown") &&
+        text.startsWith("# "),
+      `${response.status} ${response.headers.get("content-type")}`,
+    ];
+  });
+
+  // Every group's pages but the kept ones, query kept.
+  const elsewhere = SITE_GROUP_NAMES.filter(
+    (group) => !KEPT_GROUPS.includes(group),
+  ).flatMap((group) =>
+    (SITE_GROUPS[group] as readonly SitePath[])
+      .map(sampleOf)
+      .filter((path) => !KEPT_FILES.includes(path))
+      .map((path) => ({ group, path: `${path}?from=e2e` })),
+  );
+  await pool(elsewhere, HTTP_CONCURRENCY, async ({ group, path }) => {
+    await check("selfhost", `${path} (${group}) is read on qrdx.dev`, () =>
+      redirectsToQrdx(path),
+    );
+  });
+
+  for (const path of ["/legal/privacy-policy", ...KEPT_FILES]) {
+    await check("selfhost", `${path} stays here`, async () => {
+      const response = await get(path);
+      await response.body?.cancel();
+      return [response.status === 200, String(response.status)];
+    });
+  }
+
+  // A Host header of our own only reaches a local server (requestWithHost
+  // calls a deployed server's real subdomain instead).
+  if (BASE.protocol === "https:") {
+    skip("selfhost", "a customer's domain", "needs a local server");
+    return;
+  }
+  await check(
+    "selfhost",
+    "a customer's domain keeps its own /pricing (a short link there)",
+    async () => {
+      const response = await requestWithHost("/pricing", "links.example.com");
+      const location = String(response.headers.location ?? "");
+      return [
+        !location.startsWith("https://qrdx.dev/"),
+        `${response.status}${location ? ` → ${location}` : ""}`,
+      ];
+    },
+  );
 }
 
 // ── routes ─────────────────────────────────────────────────────────────────
@@ -309,6 +442,12 @@ const EXPECTED_REDIRECTS: {
     to: /^https:\/\/qrdx\.dev\/(?:[a-z]{2}(?:-[a-z]+)?\/)?docs(?:[/.#?]|$)/,
     status: [307],
     why: "without a docs site (DOCS_ZONE_URL unset) the docs are read on qrdx.dev",
+  },
+  {
+    from: /^\/(?:home)?$/,
+    to: /^\/playground$/,
+    status: [307],
+    why: "without the marketing site there's no home page: / and /home open the playground (proxy.ts)",
   },
   {
     from: /^\/api\/integrations\/telegram\/open$/,
@@ -369,6 +508,15 @@ async function checkRoute({ path, inSitemap }: RouteCheck) {
           false,
           `${response.status} → ${targetPath} (sitemaps must list final URLs)`,
         ];
+      }
+      // Without the marketing site, its pages are read on qrdx.dev, at the
+      // same path (siteOriginRedirects).
+      if (
+        isSiteOnlyPagePath(path) &&
+        response.status === 307 &&
+        targetPath === `https://qrdx.dev${path}`
+      ) {
+        return [true, `${response.status} → ${targetPath}`];
       }
       const rule = EXPECTED_REDIRECTS.find((r) =>
         r.from.test(path.split("?")[0] as string),
@@ -498,14 +646,17 @@ async function testRoutes(page: Page) {
   await page.cdp.send("Log.enable");
 
   const fromSitemap = await sitemapPaths();
+  // This app's own pages: the playground, the community, /mcp, /scan, the
+  // legal pages and the rest (the docs too, with a docs site).
   record(
     "routes",
     "sitemap lists URLs",
-    fromSitemap.length > 50,
+    fromSitemap.length > 10,
     `${fromSitemap.length} URLs`,
   );
 
-  // The home page as a browser renders it, client-side links included.
+  // The home page as a browser renders it (the playground without the
+  // site), client-side links included.
   watch.reset();
   await page.goto(url("/"), { wait: 3000 });
   const homeLinks: string[] = await page.evaluate(PAGE_LINKS);
@@ -589,6 +740,14 @@ async function testSeo() {
     const sitemap = text.match(/^sitemap: (\S+)$/im)?.[1];
     if (!sitemap?.match(/^https?:\/\/[^/]+\/sitemap\.xml$/))
       problems.push(`sitemap line: ${sitemap ?? "missing"}`);
+    // Without the site, this app's own sitemaps alone (none of the site's).
+    if (await withoutSite()) {
+      for (const [, url] of text.matchAll(/^sitemap: (\S+)$/gim)) {
+        const path = new URL(url as string).pathname;
+        if (!["/sitemap.xml", "/community/sitemap.xml"].includes(path))
+          problems.push(`names ${path}`);
+      }
+    }
     return [problems.length === 0, problems.join(", ") || undefined];
   });
 
@@ -623,6 +782,15 @@ async function testSeo() {
     }
     for (const path of ["/", "/pricing", "/blog", "/customers"]) {
       if (paths.has(path)) problems.push(`lists ${path}`);
+    }
+    // Without the site: nothing it sends to qrdx.dev, and the legal pages,
+    // which it keeps.
+    if (await withoutSite()) {
+      for (const path of paths) {
+        if (isSiteOnlyPagePath(path)) problems.push(`lists ${path}`);
+      }
+      if (![...paths].some((path) => path.startsWith("/legal/")))
+        problems.push("no legal page");
     }
     return [
       problems.length === 0,
@@ -694,6 +862,7 @@ async function testSeo() {
   }
 
   await check("seo", "blog RSS", async () => {
+    if (await withoutSite()) return redirectsToQrdx("/blog/rss.xml");
     const response = await get("/blog/rss.xml");
     const xml = await response.text();
     const items = xml.match(/<item>/g)?.length ?? 0;
@@ -717,7 +886,11 @@ async function testSeo() {
   const customerStory = (await sitemapPaths()).find((p) =>
     /^\/customers\/[^/]+$/.test(p),
   );
-  const ogPages = ["/", "/pricing", "/plugins"];
+  // Without the site, this app's own pages (the marketing pages are on
+  // qrdx.dev).
+  const ogPages = (await withoutSite())
+    ? ["/playground", "/mcp", "/community"]
+    : ["/", "/pricing", "/plugins"];
   if (await servesDocs()) ogPages.push("/docs/dynamic-qr-codes");
   if (blogPost) ogPages.push(blogPost);
   if (customerStory) ogPages.push(customerStory, "/customers");
@@ -1322,6 +1495,11 @@ async function testLegal() {
       if (path.startsWith("/docs/") && !(await servesDocs())) {
         return redirectsToQrdx(path);
       }
+      // Without the site, its pages (the blog, the customer stories) are
+      // read on qrdx.dev, which answers the 404.
+      if (isSiteOnlyPagePath(path) && (await withoutSite())) {
+        return redirectsToQrdx(path);
+      }
       const response = await get(path);
       const html = await response.text();
       return [
@@ -1417,6 +1595,9 @@ async function testI18n(page: Page) {
   // the site can serve in every language redirect with a 307 while their
   // group is off; while it's on (named in SITE_ZONE_GROUPS with SITE_ORIGIN
   // set for this run as for the server), those URLs are the site's pages.
+  // Without the site they go to qrdx.dev as they are (siteOriginRedirects),
+  // where the site translates them.
+  const siteless = await withoutSite();
   const siteTranslated = siteTranslatedPaths(
     process.env.SITE_ORIGIN,
     siteZoneGroups(process.env.SITE_ZONE_GROUPS),
@@ -1425,11 +1606,17 @@ async function testI18n(page: Page) {
     ...samples([
       ...ENGLISH_ONLY_PATHS.filter((path) => !siteTranslated.includes(path)),
       ...ENGLISH_ONLY_OUTSIDE_PATHS,
-    ]).map((path) => ({
-      from: path === "/" ? "/es" : `/es${path}?from=e2e`,
-      to: path === "/" ? "/" : `${path}?from=e2e`,
-      status: isSiteTranslatedPath(path) ? 307 : 308,
-    })),
+    ]).map((path) => {
+      const from = path === "/" ? "/es" : `/es${path}?from=e2e`;
+      if (siteless && isSiteTranslatedPath(path)) {
+        return { from, to: `https://qrdx.dev${from}`, status: 307 };
+      }
+      return {
+        from,
+        to: path === "/" ? "/" : `${path}?from=e2e`,
+        status: isSiteTranslatedPath(path) ? 307 : 308,
+      };
+    }),
     { from: "/ja/home", to: "/home", status: 308 },
   ];
   await pool(englishOnly, HTTP_CONCURRENCY, async ({ from, to, status }) => {
@@ -1481,6 +1668,7 @@ async function main() {
   }
 
   const suites: [string, () => Promise<void>][] = [
+    ["selfhost", testSelfHost],
     ["seo", testSeo],
     ["image", testImageApi],
     ["mcp", testMcp],

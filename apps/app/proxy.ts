@@ -99,8 +99,8 @@ function toConsole(
 
 // The marketing site serves groups of public pages (the blog first) once
 // SITE_ORIGIN is set: next.config.ts proxies them there, on QRdx's own hosts
-// only (@repo/next-config/site-zone). Unset, those pages are this app's own
-// and nothing below changes.
+// only (@repo/next-config/site-zone). Unset, next.config.ts sends them to
+// qrdx.dev, and the home page here opens the playground (toPlayground).
 const SITE_ON = Boolean(env.SITE_ORIGIN);
 const SITE_GROUPS_ON = siteZoneGroups(env.SITE_ZONE_GROUPS);
 
@@ -109,6 +109,27 @@ const forSite = (request: NextRequest) =>
   SITE_ON &&
   isSitePath(request.nextUrl.pathname, SITE_GROUPS_ON) &&
   onPlatformHost(request.headers.get("host"));
+
+/**
+ * An Accept header that lists text/markdown, read as next.config.ts reads
+ * it (MARKDOWN_ACCEPT there): an agent asking for the home page's Markdown,
+ * which next.config.ts rewrites to /index.md after this runs.
+ */
+const MARKDOWN_ACCEPT = /^(?:.*[,\s])?text\/markdown(?:[;,\s].*)?$/;
+
+/** Whether the request asks for Markdown (MARKDOWN_ACCEPT). */
+const asksForMarkdown = (request: NextRequest) =>
+  MARKDOWN_ACCEPT.test(request.headers.get("accept") ?? "");
+
+/**
+ * Without the site (a self-hosted copy) there's no home page: / and /home
+ * open the playground (owner decision, 30 Nov 2026), and next.config.ts
+ * sends the other marketing pages to qrdx.dev. Here rather than there: a
+ * signed-in visitor on / goes to their dashboard first, and a config
+ * redirect would run before that check.
+ */
+const toPlayground = (request: NextRequest) =>
+  NextResponse.redirect(new URL("/playground", request.url));
 
 /** A country as the geo headers name it: two capital letters, not "XX" (unknown). */
 const COUNTRY_CODE = /^(?!XX$)[A-Z]{2}$/;
@@ -237,7 +258,15 @@ export default async function proxy(request: NextRequest) {
         return NextResponse.redirect(new URL("/dashboard", request.url));
       }
     }
+    // No site: the playground. An agent asking for Markdown still gets this
+    // app's /index.md.
+    if (!(SITE_ON || asksForMarkdown(request))) return toPlayground(request);
     return next(request);
+  }
+  // Without the site, the home page's other address (the logo's) opens the
+  // playground too, signed in or not.
+  if (!SITE_ON && request.nextUrl.pathname === "/home") {
+    return toPlayground(request);
   }
   // The catch-all matcher also reaches here on hosts that aren't custom domains.
   const appPath = APP_PATHS.test(request.nextUrl.pathname);

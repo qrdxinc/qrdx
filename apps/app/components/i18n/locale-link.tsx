@@ -47,8 +47,9 @@ function anchorProps({
  * has none (a redirect), and a link from one app into the other must load
  * the page in full. The site's pages (the blog, @repo/next-config/site-zone)
  * too: the marketing site serves them behind the same URLs once SITE_ORIGIN
- * is set, and this app does until then, so a full page load is right in
- * both modes and next/link never tries to load the other app's page here.
+ * is set, and qrdx.dev does when this deployment has none (a redirect; the
+ * legal pages stay here), so a full page load is right in both modes and
+ * next/link never tries to load the other app's page here.
  *
  * So do links between this app's two root layouts, app/[lang] (the
  * translated and English-only pages) and app/(app) (sign-in, the dashboard,

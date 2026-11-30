@@ -29,6 +29,7 @@ import { useTranslations } from "next-intl";
 import { markSignOutIntent } from "@/app/(app)/(auth)/sign-out/_lib/intent";
 import { useAdminHref } from "@/components/admin-href";
 import { hasAdminRole } from "@/components/app-shell/nav-config";
+import { useAvailability } from "@/components/availability-provider";
 import {
   LocaleLink as Link,
   useLocalizeHref,
@@ -76,6 +77,8 @@ export function UserProfileDropdown({
   const { openAuthDialog } = useAuthStore();
   const router = useRouter();
   const { subscriptionStatus } = useSubscription();
+  // "Upgrade to Pro" only where the plans are sold and /pricing is here.
+  const { showsPricing } = useAvailability();
   // /admin, or the console at its own address (another host: a plain link).
   const adminHref = useAdminHref();
   const isPro = plan
@@ -197,13 +200,13 @@ export function UserProfileDropdown({
                   <Card /> {t("manageBilling")}
                 </a>
               </DropdownMenuItem>
-            ) : (
+            ) : showsPricing ? (
               <DropdownMenuItem asChild>
                 <Link href={pricingHref("account_menu")}>
                   <Crown1 /> {t("upgradeToPro")}
                 </Link>
               </DropdownMenuItem>
-            ))}
+            ) : null)}
           {hasAdminRole(session.user.role) && (
             <DropdownMenuItem asChild>
               {adminHref.startsWith("/") ? (

@@ -200,6 +200,8 @@ export function CodeOptionPlanNote({
   plans: CodeOptionPlans;
 }) {
   const t = useTranslations("app.dashboard.codes.codeOptions");
+  // "Compare plans" only where the plans are sold and /pricing is here.
+  const { showsPricing } = useAvailability();
   const access = plans.options[option];
   if (!access.requiredPlan) return <>{t("includedInEveryPlan")}</>;
   return (
@@ -207,14 +209,15 @@ export function CodeOptionPlanNote({
       {t.rich("availableOnPlansThisWorkspace", {
         plans: formatPlanList(access.plans),
         value: PLAN_NAMES[plans.plan],
-        link: (chunks) => (
-          <Link
-            className="underline underline-offset-4"
-            href={pricingHref("code_options")}
-          >
-            {chunks}
-          </Link>
-        ),
+        link: (chunks) =>
+          showsPricing ? (
+            <Link
+              className="underline underline-offset-4"
+              href={pricingHref("code_options")}
+            >
+              {chunks}
+            </Link>
+          ) : null,
       })}
     </>
   );

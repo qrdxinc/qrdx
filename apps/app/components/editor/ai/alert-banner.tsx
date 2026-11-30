@@ -7,6 +7,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { useAvailability } from "@/components/availability-provider";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { pricingHref } from "@/lib/checkout-surface";
 import { useSubscription } from "@/lib/hooks/use-subscription";
@@ -18,6 +19,8 @@ export function AlertBanner() {
   const { data: session } = authClient.useSession();
   const isLoggedIn = !!session?.user.id;
   const { subscriptionStatus, isPending } = useSubscription();
+  // "Upgrade" only where the plans are sold and /pricing is here.
+  const { showsPricing } = useAvailability();
 
   const isPro = subscriptionStatus?.isSubscribed ?? false;
   const freeProMessagesLeft = subscriptionStatus?.requestsRemaining ?? 0;
@@ -76,15 +79,17 @@ export function AlertBanner() {
           {getBannerContent()}
         </p>
         <div className="ml-auto flex items-center gap-1">
-          <Link href={pricingHref("ai_chat")}>
-            <Button
-              variant="link"
-              size="sm"
-              className="h-fit @2xl/alert-banner:text-sm"
-            >
-              {t("upgrade")}
-            </Button>
-          </Link>
+          {showsPricing && (
+            <Link href={pricingHref("ai_chat")}>
+              <Button
+                variant="link"
+                size="sm"
+                className="h-fit @2xl/alert-banner:text-sm"
+              >
+                {t("upgrade")}
+              </Button>
+            </Link>
+          )}
 
           <Button
             variant="ghost"

@@ -6,6 +6,7 @@ import { QRDX_QR_M } from "@/components/fx/qr-matrix";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { playgroundHref } from "@/lib/playground-links";
 import { CtaGate } from "./cta-gate";
+import { CtaPricingLink } from "./cta-pricing-link";
 import { RAIL_INSET } from "./frame";
 import { QuietBand } from "./section-strip";
 import { SECTION_LEDE, SECTION_TITLE } from "./type-scale";
@@ -47,7 +48,8 @@ interface CTASectionProps {
 /**
  * The closing row on marketing pages, after the quiet band: three ruled
  * cells rail to rail, no fill and no radius. The middle one holds the
- * section-size heading, one sentence, the editor and pricing; the outer two
+ * section-size heading, one sentence, the editor and pricing (where the
+ * plans are sold here: CtaPricingLink); the outer two
  * hold the sticker (from lg). The accent is on the action.
  */
 export function CTASection({ ornament }: CTASectionProps) {
@@ -75,9 +77,7 @@ export function CTASection({ ornament }: CTASectionProps) {
                 <Button asChild>
                   <LocaleLink href={playgroundHref()}>{t("button")}</LocaleLink>
                 </Button>
-                <Button asChild variant="outline">
-                  <LocaleLink href="/pricing">{t("secondary")}</LocaleLink>
-                </Button>
+                <CtaPricingLink>{t("secondary")}</CtaPricingLink>
               </div>
             </div>
             <div className="hidden bg-background lg:block">{sides}</div>

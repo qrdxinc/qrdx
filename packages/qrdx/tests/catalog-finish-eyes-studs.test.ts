@@ -1,12 +1,11 @@
 // The studs finish on the finder eyes (src/eye-finish.tsx): every eye frame
 // with every eye centre, on plain dots and on a palette, and every frame
 // and centre in more colours, read by jsQR and ZXing through the camera
-// model. Finishing the eyes may not lose a read the same code makes with
-// flat eyes; the misses the dot finish has against an all-flat code are
-// pinned exactly (support/finish-eyes.ts has the bar and the reasons).
+// model. The finished code may not lose a read the same code makes drawn
+// flat, nor one it makes with flat eyes (support/finish-eyes.ts has the
+// bar).
 import { describe, expect, it } from "vitest";
 import {
-  DOT_FINISH_MISSES,
   EYE_FRAMES,
   eyeConditionReadsLost,
   eyeReadsLost,
@@ -18,11 +17,7 @@ describe("studs on every eye frame and centre", () => {
     async (frame) => {
       const { lostToEyes, lostToFinish } = await eyeReadsLost("studs", frame);
       expect(lostToEyes, "reads lost to studs on the eyes").toEqual([]);
-      expect(lostToFinish, "the dot finish's misses").toEqual(
-        DOT_FINISH_MISSES.studs.filter((miss) =>
-          miss.startsWith(`${frame} frame,`)
-        )
-      );
+      expect(lostToFinish, "reads lost to studs").toEqual([]);
     },
     300_000
   );

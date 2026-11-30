@@ -35,15 +35,18 @@ const TOASTER = {
 
 export function Provider({
   availability,
+  sitePages,
   children,
 }: {
   availability: PublicAvailability;
+  /** Whether the marketing site's pages are served here (SITE_ORIGIN set). */
+  sitePages: boolean;
   children: ReactNode;
 }) {
   // next-themes' inline theme script needs the CSP nonce on nonce routes.
   const nonce = useCspNonce();
   return (
-    <AvailabilityProvider value={availability}>
+    <AvailabilityProvider value={availability} sitePages={sitePages}>
       <DesignSystemProvider nonce={nonce} toaster={TOASTER}>
         <NuqsAdapter>
           <QueryProvider>

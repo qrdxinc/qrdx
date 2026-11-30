@@ -71,7 +71,9 @@ function useIsNewFinishRow(): boolean {
  * a tile shows the current design's dots with that finish. The engine
  * keeps every finish scannable (its shades stop at the scan score's
  * contrast line), so no tile is blocked: a design whose dots are too light
- * for any shade gets the engine's note as the tile's hint.
+ * for any shade gets the engine's note as the tile's hint, and one whose
+ * eyes a finish isn't drawn with (qrdx FLAT_FINISH_EYE_PAIRS) says so under
+ * the row.
  */
 export function FinishControl() {
   const t = useTranslations("editor.controlSections.finishControl");
@@ -79,15 +81,6 @@ export function FinishControl() {
   const selected: ModuleFinish = style.finish ?? "flat";
   const fgColor = getSolidColor(style.fgColor, "#000000");
   const isNew = useIsNewFinishRow();
-  const riskOf = (finish: ModuleFinish) => {
-    const risk = getFinishRisk({
-      finish,
-      fgColor: style.fgColor,
-      bgColor: style.bgColor,
-    });
-    return risk ? `${risk.message}. ${risk.fix}.` : null;
-  };
-  const currentRisk = riskOf(selected);
   const names: Record<ModuleFinish, string> = {
     flat: t("flat"),
     gloss: t("gloss"),
@@ -96,6 +89,26 @@ export function FinishControl() {
     studs: t("studs"),
     blocks: t("blocks"),
   };
+  const finishRisk = (finish: ModuleFinish) =>
+    getFinishRisk({
+      finish,
+      fgColor: style.fgColor,
+      bgColor: style.bgColor,
+      cornerEyePattern: style.cornerEyePattern,
+      cornerEyeDotPattern: style.cornerEyeDotPattern,
+      eyeShapes: style.eyeShapes,
+    });
+  const riskOf = (finish: ModuleFinish) => {
+    const risk = finishRisk(finish);
+    if (!risk) {
+      return null;
+    }
+    return risk.reason === "eyes"
+      ? t("notDrawnWithTheseEyes", { finish: names[finish] })
+      : `${risk.message}. ${risk.fix}.`;
+  };
+  const currentRisk = riskOf(selected);
+  const notDrawnWithEyes = finishRisk(selected)?.reason === "eyes";
 
   return (
     <div>
@@ -143,7 +156,9 @@ export function FinishControl() {
         ))}
       </OptionGrid>
       <p className="text-muted-foreground mt-2 text-xs text-pretty">
-        {t("shadesOfTheDotColor")}
+        {notDrawnWithEyes
+          ? t("notDrawnWithTheseEyes", { finish: names[selected] })
+          : t("shadesOfTheDotColor")}
       </p>
     </div>
   );

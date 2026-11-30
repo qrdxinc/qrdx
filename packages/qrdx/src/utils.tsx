@@ -58,6 +58,7 @@ import { capImageSettings } from "./logo-budget";
 import { clampBgRadius, eyeShapeOf, resolveHalo, resolveShadow } from "./looks";
 import {
   type FinishFills,
+  finishEyePair,
   finishPaints,
   renderFinishedBody,
 } from "./module-finish";
@@ -1342,9 +1343,14 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
       : null;
 
   // A module finish (module-finish.tsx) draws the body in layers of shades
-  // of the dots' colour; without one (or on a picture fill, or in an art
-  // mode, which draws its own body) the body is drawn flat, as always.
-  const paints = artLayer ? null : finishPaints(finish, fgColor, bgColor);
+  // of the dots' colour; without one (or on a picture fill, in an art mode,
+  // which draws its own body, or with an eye pair the finish cost reads
+  // with) the body is drawn flat, as always.
+  const paints =
+    artLayer ||
+    finishEyePair(finish, { cornerEyePattern, cornerEyeDotPattern, eyeShapes })
+      ? null
+      : finishPaints(finish, fgColor, bgColor);
   const finished = paints && finish && finish !== "flat" ? finish : null;
 
   // Generate data circles with selected pattern

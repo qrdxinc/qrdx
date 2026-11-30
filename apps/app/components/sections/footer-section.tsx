@@ -125,7 +125,8 @@ export function FooterSection({ line }: FooterSectionProps) {
   const github = useTranslations("nav.github");
   const text = useLinkText();
   const year = String(new Date().getFullYear());
-  // No links to pages for features this deployment can't offer.
+  // No links to pages for features this deployment can't offer, nor to the
+  // marketing site's pages where it has none.
   const { showsPath } = useAvailability();
 
   return (
@@ -187,15 +188,18 @@ export function FooterSection({ line }: FooterSectionProps) {
 
         <nav aria-label={t("navLabel")} className="px-10 py-14">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
-            {FOOTER_COLUMNS.map((column) => (
-              <div key={column.key} className="flex flex-col gap-4">
-                <h2 className="text-sm font-medium text-foreground">
-                  {t(`columns.${column.key}`)}
-                </h2>
-                <ul className="flex flex-col gap-2.5">
-                  {column.links
-                    .filter((link) => showsPath(link.href))
-                    .map((link) => (
+            {FOOTER_COLUMNS.map((column) => {
+              const links = column.links.filter((link) => showsPath(link.href));
+              // A column left with no link (without the marketing site,
+              // the comparisons) drops out.
+              if (links.length === 0) return null;
+              return (
+                <div key={column.key} className="flex flex-col gap-4">
+                  <h2 className="text-sm font-medium text-foreground">
+                    {t(`columns.${column.key}`)}
+                  </h2>
+                  <ul className="flex flex-col gap-2.5">
+                    {links.map((link) => (
                       <li key={link.href}>
                         <LocaleLink
                           href={link.href}
@@ -206,9 +210,10 @@ export function FooterSection({ line }: FooterSectionProps) {
                         </LocaleLink>
                       </li>
                     ))}
-                </ul>
-              </div>
-            ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </nav>
 

@@ -27,6 +27,7 @@ import { PreciseLocationsCard } from "@/app/(app)/dashboard/codes/[id]/_componen
 import { PageSection } from "@/components/app-shell/page-section";
 import { SheetsExport } from "@/components/data-connections/sheets-export";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { isPricingLinked } from "@/lib/checkout-availability";
 import { pricingHref } from "@/lib/checkout-surface";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import type { Translator } from "@/lib/i18n/translator";
@@ -234,7 +235,8 @@ export async function AnalyticsTab({
           <SheetsExport codeId={code.id} />
         </div>
       </div>
-      {lockedRanges && (
+      {/* An offer of the plans that keep more: only where they're sold. */}
+      {lockedRanges && isPricingLinked() && (
         <p className="text-muted-foreground -mt-3 text-xs">
           {t.rich("yourPlanKeepsValueValue2", {
             value: retentionText(retentionDays, t),
