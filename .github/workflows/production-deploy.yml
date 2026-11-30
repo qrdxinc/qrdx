@@ -28,6 +28,13 @@ name: Production deploy
 #    (notify-search-engines.yml).
 # The builds themselves go through .github/actions/vercel-production-build.
 #
+# "Rebuild" (a box on "Run workflow") builds main again for the app, the
+# site and the console even when nothing moved, so a change to a Vercel
+# environment variable (SITE_ZONE_GROUPS, say) reaches production: Vercel
+# reads them at build time, and its dashboard asks for a fresh sign-in
+# check before it redeploys. A rebuild of the commit already live posts
+# nothing to Discord.
+#
 # Needs the secret VERCEL_TOKEN and the repository variables VERCEL_ORG_ID,
 # APP_VERCEL_PROJECT_ID, SITE_VERCEL_PROJECT_ID and CONSOLE_VERCEL_PROJECT_ID
 # (each project's Settings → General). The repository is public, so these
@@ -38,6 +45,11 @@ on:
     # India). GitHub can start a scheduled run some minutes late.
     - cron: "17 */6 * * *"
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Build again even when nothing moved (after a Vercel environment variable change)
+        type: boolean
+        default: false
 
 # One run at a time: a run that starts while another deploys waits for it.
 concurrency:
@@ -68,6 +80,8 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ vars.APP_VERCEL_PROJECT_ID }}
+      # "true" only when "Run workflow" was started with the box ticked.
+      REBUILD: ${{ inputs.rebuild == true }}
     steps:
       # main whatever branch "Run workflow" was started from. Full history:
       # the changes since the deployed commit decide whether to build.
@@ -103,7 +117,10 @@ jobs:
             jq -r '.targets.production.meta.githubCommitSha // empty')"
           echo "sha=$sha" >>"$GITHUB_OUTPUT"
           echo "live=$live" >>"$GITHUB_OUTPUT"
-          if [ "$live" = "$sha" ]; then
+          if [ "$live" = "$sha" ] && [ "$REBUILD" = "true" ]; then
+            reason="Rebuild: qrdx.dev serves main (${sha:0:9}) and builds it again with its current environment variables."
+            action="deploy"
+          elif [ "$live" = "$sha" ]; then
             reason="qrdx.dev already serves main (${sha:0:9})."
             action="none"
           else
@@ -188,6 +205,7 @@ jobs:
       VERCEL_PROJECT_ID: ${{ vars[matrix.project-variable] }}
       PROJECT_VARIABLE: ${{ matrix.project-variable }}
       LABEL: ${{ matrix.label }}
+      REBUILD: ${{ inputs.rebuild == true }}
     steps:
       # Only this repository's build action. qrdxinc/cloud is private and
       # never checked out here: Vercel reads it through its GitHub app.
@@ -230,7 +248,10 @@ jobs:
             echo "sha=$sha"
             echo "repo-id=$(jq -r .link.repoId <<<"$project")"
           } >>"$GITHUB_OUTPUT"
-          if [ "$live" = "$sha" ]; then
+          if [ "$live" = "$sha" ] && [ "$REBUILD" = "true" ]; then
+            echo "action=deploy" >>"$GITHUB_OUTPUT"
+            echo "Rebuild: $LABEL serves cloud's main (${sha:0:9}) and builds it again with its current environment variables." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$live" = "$sha" ]; then
             echo "action=none" >>"$GITHUB_OUTPUT"
             echo "Nothing to deploy: $LABEL already serves cloud's main (${sha:0:9})." | tee -a "$GITHUB_STEP_SUMMARY"
           else
@@ -263,7 +284,8 @@ jobs:
   discord:
     name: Discord
     needs: app
-    if: needs.app.outputs.deployed == 'true'
+    # A new release only: a rebuild of the commit already live has none.
+    if: needs.app.outputs.deployed == 'true' && needs.app.outputs.live != needs.app.outputs.sha
     uses: ./.github/workflows/discord-notify.yml
     with:
       before: ${{ needs.app.outputs.live }}
