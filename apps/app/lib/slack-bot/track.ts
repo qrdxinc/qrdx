@@ -6,6 +6,7 @@ import {
   enforceCreateRateLimit,
   MAX_TITLE_LENGTH,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { isPricingLinked } from "@/lib/checkout-availability";
 import { HttpError } from "@/lib/error-response";
 import { isUserBanned } from "@/lib/oauth";
 import { can } from "@/lib/permissions";
@@ -149,7 +150,12 @@ export async function createTrackedCode(input: {
     }
     if (error instanceof HttpError) {
       if (error.status === 402) {
-        return fail("plan_limit", error.message, absoluteUrl("/pricing"));
+        // "See plans" only where they're sold and /pricing is here.
+        return fail(
+          "plan_limit",
+          error.message,
+          isPricingLinked() ? absoluteUrl("/pricing") : undefined,
+        );
       }
       if (error.status === 429) {
         return fail(

@@ -6,7 +6,9 @@
 // and checks copy, undo/redo and the type picker's search. "landing hand-offs"
 // reads the home page's server HTML for its generator links, then clicks
 // examples on the home and generator pages and checks the playground
-// opens with their type, design and sample content.
+// opens with their type, design and sample content. Those pages are the
+// marketing site's: on a server without it (SITE_ORIGIN unset), / opens the
+// playground, and the suite is skipped.
 //
 //   bun run --filter app test:e2e            (E2E_BASE_URL defaults to :3000)
 //   E2E_SUITES="side panels" runs one suite; "languages" opens the playground
@@ -2426,6 +2428,17 @@ const fieldValue = (page: Page, label: string) =>
   ) as Promise<string | null>;
 
 async function testLandingHandoffs(page: Page) {
+  // No marketing site here (a self-hosted copy, or local development without
+  // SITE_ORIGIN): / opens the playground and the generator pages are read on
+  // qrdx.dev, so there's no page to hand off from.
+  const home = await fetch(`${BASE_URL}/`, { redirect: "manual" });
+  await home.body?.cancel();
+  if (home.status >= 300 && home.status < 400) {
+    console.log(
+      `  - landing hand-offs — skipped: no home page on this server (${home.status} → ${home.headers.get("location")})`,
+    );
+    return;
+  }
   const fresh = () =>
     page.evaluate(
       `() => { localStorage.removeItem("editor-storage"); return true; }`,

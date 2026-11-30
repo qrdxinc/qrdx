@@ -43,6 +43,8 @@ const state = vi.hoisted(() => {
     oauth: {} as Record<string, unknown>,
     postResult: { ok: true } as Record<string, unknown>,
     confirmed: true,
+    /** Plans are sold here and /pricing is this deployment's (isPricingLinked). */
+    pricingLinked: true,
   };
 });
 
@@ -73,6 +75,10 @@ vi.mock("next/server", async (importOriginal) => ({
   },
 }));
 vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
+vi.mock("@/lib/checkout-availability", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/checkout-availability")>()),
+  isPricingLinked: () => state.pricingLinked,
+}));
 vi.mock("@repo/rate-limit", () => ({
   slidingWindow: () => ({}),
   fixedWindow: () => ({}),
@@ -668,6 +674,35 @@ describe("/qr", () => {
       const button = posted?.body.blocks[1].elements[0];
       expect(button.text.text).toBe("See plans");
       expect(new URL(button.url).pathname).toBe("/pricing");
+    });
+
+    it("leaves the plans out where they aren't sold, or /pricing is qrdx.dev's", async () => {
+      seedInstall();
+      seedLink();
+      state.plan = "free";
+      state.pricingLinked = false;
+      try {
+        const { getPlanLimits } = await import("@/lib/plans");
+        const limit = getPlanLimits("free").dynamicCodes;
+        fakeDb.seed(
+          "qrCode",
+          Array.from({ length: limit }, (_, index) => ({
+            id: `c_${index}`,
+            userId: "u_ana",
+            organizationId: ORG,
+            slug: `slug${index}`,
+            destinationUrl: "https://shop.example",
+          })),
+        );
+        await commands.POST(slash("track https://shop.example/menu"));
+        await flush();
+        const [posted] = responses();
+        expect(posted?.body.response_type).toBe("ephemeral");
+        expect(posted?.body.text).toMatch(/active dynamic QR codes/);
+        expect(JSON.stringify(posted?.body)).not.toContain("/pricing");
+      } finally {
+        state.pricingLinked = true;
+      }
     });
   });
 });

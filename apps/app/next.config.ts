@@ -41,6 +41,7 @@ import {
 import { platformHostsPattern } from "@repo/next-config/platform-hosts";
 import {
   SITE_ASSET_PREFIX,
+  siteOriginRedirects,
   siteTranslatedPaths,
   siteZoneGroups,
   siteZoneRewrites,
@@ -166,14 +167,23 @@ const adminConsole = adminConsoleRedirects(
 
 // The marketing site at SITE_ORIGIN serves groups of public pages (the blog
 // first) and its build assets (@repo/next-config/site-zone), on QRdx's own
-// hosts only; SITE_ZONE_GROUPS picks the groups. Unset, there are no rules
-// and this app serves its own pages. The site's responses carry their own
-// Cache-Control: nothing here adds any.
+// hosts only; SITE_ZONE_GROUPS picks the groups. The site's responses carry
+// their own Cache-Control: nothing here adds any.
 const siteGroupsOn = siteZoneGroups(env.SITE_ZONE_GROUPS);
 const siteZone = siteZoneRewrites(env.SITE_ORIGIN, {
   hosts: `(?:${PLATFORM_HOSTS})`,
   groups: siteGroupsOn,
 });
+// No site here (a self-hosted copy): the marketing pages are read on
+// qrdx.dev, at the same paths, with a 307. Not the legal pages, /llms.txt or
+// /index.md, which this app keeps, nor / and /home, which proxy.ts sends to
+// the playground (after its signed-in check).
+const siteElsewhere = env.SITE_ORIGIN
+  ? []
+  : siteOriginRedirects(CANONICAL_ORIGIN, {
+      // QRdx's own hosts: on a custom domain those paths are short links.
+      has: [{ type: "host", value: `(?:${PLATFORM_HOSTS})` }],
+    });
 // The English-only pages whose translated URLs the site serves (its
 // generators-i18n and barcodes-i18n groups, owner decision 23 Nov 2026):
 // their redirects to the English page are left out, so
@@ -505,6 +515,11 @@ let nextConfig: NextConfig = {
       })),
       // English has one address: /en/pricing → /pricing (packages/i18n/routing.ts).
       ...englishRedirects(`(?:${PLATFORM_HOSTS})`),
+      // No site here: the marketing pages are on qrdx.dev (siteElsewhere,
+      // above). Ahead of the English-only rules, so the generators'
+      // translated URLs go there as they are; /es/pricing goes to /pricing
+      // below, then there.
+      ...siteElsewhere,
       // The marketing pages are English only: /es/pricing → /pricing, /es →
       // /, /es/home → /home, query kept (308; the generator pages the site
       // can translate get a 307: packages/i18n/routing.ts).
@@ -547,12 +562,19 @@ let nextConfig: NextConfig = {
         // dashboard (proxy.ts). Canonical stays /. The home page is English
         // only: /<language>/home redirects here (englishOnlyRedirects).
         // After the site's rules: while its home group is on, the site
-        // serves /home and / instead.
-        {
-          source: "/home",
-          has: [{ type: "host", value: `(?:${PLATFORM_HOSTS})` }],
-          destination: "/en",
-        },
+        // serves /home and / instead. Only with a site: without one,
+        // proxy.ts sends /home to the playground before any rewrite.
+        ...(env.SITE_ORIGIN
+          ? [
+              {
+                source: "/home",
+                has: [
+                  { type: "host" as const, value: `(?:${PLATFORM_HOSTS})` },
+                ],
+                destination: "/en",
+              },
+            ]
+          : []),
         // Community profiles live at /community/@handle; a folder named
         // @handle would be a parallel route slot, so they render from
         // app/(app)/(home)/community/u/[handle].

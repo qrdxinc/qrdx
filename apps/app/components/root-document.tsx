@@ -9,6 +9,7 @@ import { AdminHrefProvider } from "@/components/admin-href";
 import { ConsentEarlyScript } from "@/components/consent/consent-early-script";
 import { RootIntlProvider } from "@/components/i18n/root-intl-provider";
 import { ThemeScript } from "@/components/theme-script";
+import { env } from "@/env";
 import { adminHomeHref } from "@/lib/admin-console/admin-home";
 import { fonts } from "@/lib/fonts";
 import { getPublicAvailability } from "@/lib/integration-availability";
@@ -56,8 +57,11 @@ export async function RootDocument({
           timeZone="UTC"
         >
           {/* PostHog and Featurebase load from the consent manager in Provider, after consent. */}
-          {/* Features, pages and integrations this deployment can't offer (ids only). */}
-          <Provider availability={getPublicAvailability()}>
+          {/* Features, pages and integrations this deployment can't offer (ids only), and whether it has the marketing site (without it, the menus leave its pages out). */}
+          <Provider
+            availability={getPublicAvailability()}
+            sitePages={Boolean(env.SITE_ORIGIN)}
+          >
             {/* The user menu's Admin link: /admin, or the console's address. */}
             <AdminHrefProvider value={adminHomeHref()}>
               {children}

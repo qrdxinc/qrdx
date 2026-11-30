@@ -1604,16 +1604,20 @@ try {
     ) === "viewer",
   );
 
-  console.log("docs and pricing");
+  console.log("docs and the plans' data");
   await goto(`${BASE}/docs/help/teams/single-sign-on`, { wait: 3000 });
   check("Docs page renders", (await text()).includes("Verify your domain"));
   await shot("19-docs-sso");
-  await goto(`${BASE}/pricing`, { wait: 3000 });
+  // The pricing page is the marketing site's (a server without it sends
+  // /pricing to qrdx.dev): it reads this app's published availability to
+  // show the single sign-on row.
+  const published = (await (
+    await fetch(`${BASE}/zone/availability.json`)
+  ).json()) as { available?: string[] };
   check(
-    "Pricing lists single sign-on",
-    (await text()).includes("Single sign-on"),
+    "The published availability the pricing page reads offers single sign-on",
+    published.available?.includes("sso") === true,
   );
-  await shot("20-pricing");
 } catch (error) {
   failures++;
   console.error("✗ stopped:", error);

@@ -26,6 +26,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useAvailability } from "@/components/availability-provider";
 import { GRADE_COLORS, useGradeLabels } from "@/components/editor/scan-score";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type {
@@ -638,6 +639,8 @@ export function SaveTemplateCard({
 }) {
   const t = useTranslations("editor.ai.agentParts");
   const designs = useDesigns();
+  // "Upgrade" only where the plans are sold and /pricing is here.
+  const { showsPricing } = useAvailability();
   const editorStyles = useQREditorStore((state) => state.themeState.styles);
   const editorValue = useQREditorStore((state) => state.value);
   const design = part.input?.design_id
@@ -714,14 +717,16 @@ export function SaveTemplateCard({
             <span className="text-muted-foreground text-xs">
               {automaticReason ?? (output && !output.ok ? output.message : "")}
             </span>
-            <Button
-              asChild
-              className="h-7 shrink-0 shadow-none"
-              size="sm"
-              variant="outline"
-            >
-              <Link href={pricingHref("ai_chat")}>{t("upgrade")}</Link>
-            </Button>
+            {showsPricing && (
+              <Button
+                asChild
+                className="h-7 shrink-0 shadow-none"
+                size="sm"
+                variant="outline"
+              >
+                <Link href={pricingHref("ai_chat")}>{t("upgrade")}</Link>
+              </Button>
+            )}
           </>
         ) : output && !output.ok ? (
           <span className="text-muted-foreground text-xs">

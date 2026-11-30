@@ -1,9 +1,11 @@
 // The site zone: QRdx's marketing pages, a separate Next.js app that serves
 // some of qrdx.dev's public pages at their URLs. The main app proxies them
-// there once SITE_ORIGIN is set; unset (self-hosting, and qrdx.dev until the
-// cutover), nothing changes and the main app serves its own pages. Both apps
-// import this one list. Pure: next.config.ts, proxy.ts, client components
-// and tests import it.
+// there once SITE_ORIGIN is set. Unset (a self-hosted copy), it sends them to
+// the same paths on qrdx.dev instead (siteOriginRedirects), except the pages
+// it keeps: the legal pages, its own /llms.txt and /index.md, and the home
+// page, which proxy.ts turns into the playground. Both apps import this one
+// list. Pure: next.config.ts, proxy.ts, client components and tests import
+// it.
 //
 // The pages move in groups (the blog first; comparisons, SEO pages and the
 // home page later), so the list is a map of group → path prefixes. A group
@@ -103,7 +105,8 @@ export const SITE_GROUPS = {
    * icons, the manifest, robots.txt and the sitemap (/index.md, the home
    * page's Markdown, is in `agents`). The proxy still sends a signed-in
    * visitor on / to the dashboard before anything reaches the site; /home
-   * never redirects.
+   * never redirects. Without the site, the proxy opens the playground at
+   * both.
    */
   home: [{ path: "/" }, { path: "/home" }],
   /**
@@ -479,8 +482,8 @@ function rulesFor(entry: SitePath): { source: string; destination: string }[] {
  * The main app's beforeFiles rewrites that send the groups' pages and the
  * site's build assets to the site at `origin` (its origin is used, so a
  * stray path or query can't end up in the destinations). None while
- * `origin` is unset or empty, or no group is on: the main app keeps serving
- * its own pages.
+ * `origin` is unset or empty (siteOriginRedirects covers those pages then),
+ * or no group is on: the main app keeps serving its own pages.
  *
  * A prefix fills whole segments, so /blogx never matches, and the rules
  * carry no cache or policy of their own: the zone's responses do.
@@ -506,6 +509,68 @@ export function siteZoneRewrites(
     destination: `${zone}${destination}`,
     has,
   }));
+}
+
+/**
+ * The groups a deployment without the site (SITE_ORIGIN unset: a
+ * self-hosted copy) doesn't send to qrdx.dev. The home page: proxy.ts opens
+ * the playground at / and /home instead (owner decision, 30 Nov 2026),
+ * after its signed-in check, which a next.config redirect would run ahead
+ * of. The legal pages: this app keeps serving them (owner decision, 30 Nov
+ * 2026: it links to them everywhere).
+ */
+const KEPT_WITHOUT_SITE: readonly SiteGroup[] = ["home", "legal"];
+
+/**
+ * Paths of the other groups such a deployment keeps answering itself:
+ * /llms.txt and /index.md, its own description of what it runs. The site's
+ * /pricing.md and /sitemap-site.xml go to qrdx.dev with the rest.
+ */
+const PATHS_KEPT_WITHOUT_SITE: readonly string[] = ["/llms.txt", "/index.md"];
+
+/** The SitePaths a deployment without the site sends to qrdx.dev, in list order. */
+function entriesElsewhere(): SitePath[] {
+  return SITE_GROUP_NAMES.filter((group) => !KEPT_WITHOUT_SITE.includes(group))
+    .flatMap((group) => SITE_GROUPS[group] as readonly SitePath[])
+    .filter(
+      (entry) =>
+        typeof entry === "string" ||
+        !PATHS_KEPT_WITHOUT_SITE.includes(entry.path)
+    );
+}
+
+/** A next.config redirect that only applies where `has` says. */
+export interface SiteRedirect {
+  source: string;
+  destination: string;
+  permanent: false;
+  has: SiteRewrite["has"];
+}
+
+/**
+ * The main app's redirects when it has no site (SITE_ORIGIN unset): every
+ * page siteZoneRewrites would proxy goes to the same path at `origin`
+ * (qrdx.dev), keeping its query, the translated generators' URLs included
+ * (the site answers them in their language there). Temporary (307), like
+ * the docs' (@repo/i18n/docs docsOriginRedirects), so a deployment that
+ * later gets a site serves them itself. Only where `has` says: on a
+ * customer's domain these paths are short links. Not the pages it keeps
+ * (KEPT_WITHOUT_SITE, PATHS_KEPT_WITHOUT_SITE), nor the site's build assets,
+ * which only the site's pages load.
+ */
+export function siteOriginRedirects(
+  origin: string,
+  { has }: { has: SiteRewrite["has"] }
+): SiteRedirect[] {
+  const target = new URL(origin).origin;
+  return entriesElsewhere()
+    .flatMap(rulesFor)
+    .map(({ source, destination }) => ({
+      source,
+      destination: `${target}${destination}`,
+      permanent: false,
+      has,
+    }));
 }
 
 /**
@@ -570,13 +635,26 @@ export function isSitePath(
  * Whether `href` is a page the site serves: a group's page (/blog, /blog/…,
  * /templates), with any query or hash. External and relative hrefs never
  * are. Links into the site must be plain <a> elements (a full page load):
- * next/link would try to load the site's page in this app. Both apps serve
- * these URLs, so that holds with SITE_ORIGIN set or not.
+ * next/link would try to load the site's page in this app. That holds with
+ * SITE_ORIGIN set or not: unset, most of them redirect to qrdx.dev
+ * (siteOriginRedirects).
  */
 export function isSitePagePath(href: string): boolean {
   if (!href.startsWith("/") || href.startsWith("//")) return false;
   const path = href.split(/[?#]/, 1)[0] ?? href;
   return siteGroup(path) !== null;
+}
+
+/**
+ * Whether a deployment without the site sends `href` to qrdx.dev
+ * (siteOriginRedirects): a site page (isSitePagePath) that it doesn't keep,
+ * with any query or hash. Its menus leave these links out (owner decision,
+ * 30 Nov 2026); the legal pages stay. External and relative hrefs never are.
+ */
+export function isSiteOnlyPagePath(href: string): boolean {
+  if (!isSitePagePath(href)) return false;
+  const path = href.split(/[?#]/, 1)[0] ?? href;
+  return entriesElsewhere().some((entry) => covers(entry, path));
 }
 
 /**

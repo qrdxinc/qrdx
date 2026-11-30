@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { CheckoutOpen } from "@/app/(app)/settings/usage/_lib/meters";
+import { env } from "@/env";
 import { isBillingConfigured } from "@/lib/polar";
 import { BILLING_INTERVALS, type PaidPlan, PRICING } from "@/lib/pricing";
 
@@ -17,4 +18,15 @@ export function getCheckoutOpen(): CheckoutOpen {
       Boolean(PRICING[plan][interval].productId),
     );
   return { pro: open("pro"), business: open("business") };
+}
+
+/**
+ * Whether upgrade links to /pricing belong here: plans are sold (Polar is
+ * configured) and /pricing is this deployment's page (the marketing site
+ * serves it once SITE_ORIGIN is set). Without the site, /pricing redirects
+ * to qrdx.dev, whose plans aren't sold here, so the links are left out
+ * (useAvailability().showsPricing in client components).
+ */
+export function isPricingLinked(): boolean {
+  return isBillingConfigured && Boolean(env.SITE_ORIGIN);
 }

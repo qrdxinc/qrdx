@@ -57,7 +57,9 @@ export function GetProDialog({
   const t = useTranslations("nav.getProDialog");
   // Headline features; nothing this deployment can't offer (custom domains,
   // and the ee/ features without a licence key).
-  const { has } = useAvailability();
+  // The plans page and the guarantee only where the plans are sold and
+  // /pricing is here (not qrdx.dev's, on a self-hosted copy).
+  const { has, showsPricing } = useAvailability();
   const features = buildUpgradeHighlights({
     customDomains: has("customDomains"),
     whiteLabel: has("whiteLabel"),
@@ -151,26 +153,28 @@ export function GetProDialog({
               })}
             </div>
 
-            <p className="flex items-start gap-2 px-6 text-sm text-muted-foreground">
-              <ShieldTick
-                aria-hidden
-                className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400"
-                variant="Bold"
-              />
-              <span>
-                {t.rich("staticQrCodesStayFree", {
-                  link: (chunks) => (
-                    <Link
-                      className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-                      href="/guarantee"
-                      onNavigate={onClose}
-                    >
-                      {chunks}
-                    </Link>
-                  ),
-                })}
-              </span>
-            </p>
+            {showsPricing && (
+              <p className="flex items-start gap-2 px-6 text-sm text-muted-foreground">
+                <ShieldTick
+                  aria-hidden
+                  className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400"
+                  variant="Bold"
+                />
+                <span>
+                  {t.rich("staticQrCodesStayFree", {
+                    link: (chunks) => (
+                      <Link
+                        className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+                        href="/guarantee"
+                        onNavigate={onClose}
+                      >
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                </span>
+              </p>
+            )}
 
             <ResponsiveDialogFooter className="bg-muted/30 relative flex-col border-t p-6 sm:flex-col">
               {/* Signed in on Free, and their purchase lifts the plan:
@@ -195,21 +199,23 @@ export function GetProDialog({
                   {t("ownerUpgrades", { plan: PLAN_NAMES[plan] })}
                 </p>
               )}
-              <Button
-                asChild
-                className="grow"
-                variant={checkout ? "ghost" : "default"}
-              >
-                <Link
-                  href={pricingHref("get_pro_dialog")}
-                  onClick={() =>
-                    track("pricing_opened", { surface: "get_pro_dialog" })
-                  }
-                  onNavigate={onClose}
+              {showsPricing && (
+                <Button
+                  asChild
+                  className="grow"
+                  variant={checkout ? "ghost" : "default"}
                 >
-                  {t("comparePlansAndPrices")}
-                </Link>
-              </Button>
+                  <Link
+                    href={pricingHref("get_pro_dialog")}
+                    onClick={() =>
+                      track("pricing_opened", { surface: "get_pro_dialog" })
+                    }
+                    onNavigate={onClose}
+                  >
+                    {t("comparePlansAndPrices")}
+                  </Link>
+                </Button>
+              )}
               <Button variant="ghost" onClick={onClose}>
                 {t("maybeLater")}
               </Button>

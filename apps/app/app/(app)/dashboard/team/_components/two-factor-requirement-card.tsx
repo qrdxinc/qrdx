@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useState, useTransition } from "react";
 import { PageSection } from "@/components/app-shell/page-section";
+import { useAvailability } from "@/components/availability-provider";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { pricingHref } from "@/lib/checkout-surface";
@@ -65,6 +66,7 @@ export function TwoFactorRequirementCard({
   const t = useTranslations("app.dashboard.team.twoFactorRequirementCard");
   const router = useRouter();
   const { withConfirmation } = useConfirmation();
+  const { showsPricing } = useAvailability();
   const [pending, startTransition] = useTransition();
   // The switch shows the change while it's saved; once the page has
   // refreshed (or anything else changed it), the server's value again.
@@ -115,10 +117,19 @@ export function TwoFactorRequirementCard({
       <>
         {stored
           ? t("itsOffWhileThisWorkspace", { planName })
-          : t("requiringTwoStepVerificationComes", { planName })}{" "}
-        <Link className={`py-3 ${LINK}`} href={pricingHref("team_two_factor")}>
-          {t("seePlans")}
-        </Link>
+          : t("requiringTwoStepVerificationComes", { planName })}
+        {/* Only where the plans are sold and /pricing is here. */}
+        {showsPricing && (
+          <>
+            {" "}
+            <Link
+              className={`py-3 ${LINK}`}
+              href={pricingHref("team_two_factor")}
+            >
+              {t("seePlans")}
+            </Link>
+          </>
+        )}
       </>
     );
   } else if (!canChange) {

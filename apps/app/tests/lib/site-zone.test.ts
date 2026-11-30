@@ -1,10 +1,10 @@
 // The site zone (@repo/next-config/site-zone): with SITE_ORIGIN set, this
 // app proxies groups of its public pages (the blog first) and the site's
-// build assets to the marketing site, on QRdx's own hosts; unset
-// (self-hosting, and qrdx.dev until the cutover), nothing changes. The
-// guard: the rules never take over one of this app's own paths, the pages
-// are still here for deployments without a site, and proxy.ts sends the
-// zone key on exactly the proxied requests.
+// build assets to the marketing site, on QRdx's own hosts; unset (a
+// self-hosted copy), those pages are read on qrdx.dev instead
+// (tests/lib/self-hosted-routing.test.ts). The guard: the rules never take
+// over one of this app's own paths, and proxy.ts sends the zone key on
+// exactly the proxied requests.
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { LOCALE_INFO, TRANSLATED_LOCALES } from "@repo/i18n/config";
@@ -853,7 +853,7 @@ describe("the groups and this app's own paths", () => {
     }
   });
 
-  it("keeps this app's blog pages, for deployments without a site", () => {
+  it("keeps this app's blog pages, for qrdx.dev while the blog group is off", () => {
     // The change that removes the blog from this app deletes this check.
     for (const file of ["page.tsx", "[slug]/page.tsx", "rss.xml/route.ts"]) {
       expect(existsSync(path.join(BLOG_DIR, file)), file).toBe(true);
@@ -1435,12 +1435,15 @@ describe("next.config.ts", () => {
             );
             const to = getRedirectUrl(response);
             // Permanent, but a 307 for a page the site can translate
-            // (routing.ts englishOnlyRedirects).
+            // (routing.ts englishOnlyRedirects). Without the site, such a
+            // page goes to qrdx.dev as it is, where the site translates it
+            // (siteOriginRedirects).
             const status = group ? 307 : 308;
-            if (
-              response.status !== status ||
-              to !== `https://qrdx.dev${page}?from=audit`
-            ) {
+            const expected =
+              group && name === "without the site"
+                ? `https://qrdx.dev${url}`
+                : `https://qrdx.dev${page}?from=audit`;
+            if (response.status !== status || to !== expected) {
               wrong.push(`${url}: ${response.status} ${to ?? ""}`);
             }
           }
@@ -1455,9 +1458,15 @@ describe("next.config.ts", () => {
     "sends nothing to the site while it's unset: %s",
     async (pathname) => {
       expect(await siteTarget(off, `https://qrdx.dev${pathname}`)).toBeNull();
+      // The site's pages are read on qrdx.dev then (siteOriginRedirects);
+      // its build assets aren't anyone's (only its pages load them).
       expect(
         getRedirectUrl(await resolve(off, `https://qrdx.dev${pathname}`)),
-      ).toBeNull();
+      ).toBe(
+        pathname.startsWith(SITE_ASSET_PREFIX)
+          ? null
+          : `https://qrdx.dev${pathname}`,
+      );
     },
   );
 
@@ -1495,7 +1504,9 @@ describe("next.config.ts", () => {
     expect(rules.filter((rule) => onSite(rule.destination))).toHaveLength(
       expected,
     );
-    expect(rules.length - (await beforeFiles(off)).length).toBe(expected);
+    // And /home's rewrite to this app's home page, which only a deployment
+    // with the site keeps: without one, proxy.ts opens the playground.
+    expect(rules.length - (await beforeFiles(off)).length).toBe(expected + 1);
   });
 
   it("answers agents' Markdown for / and /pricing ahead of every site rule", async () => {
@@ -1631,7 +1642,9 @@ describe("next.config.ts", () => {
     it.each(NEW_GROUP_URLS)(
       "leaves %s to this app with production's value and with none",
       async (pathname) => {
-        for (const nextConfig of [today, on, off]) {
+        // With the site. Without it they're read on qrdx.dev, the agents'
+        // own files apart (siteOriginRedirects).
+        for (const nextConfig of [today, on]) {
           const response = await resolve(
             nextConfig,
             `https://qrdx.dev${pathname}`,
@@ -1655,7 +1668,7 @@ describe("next.config.ts", () => {
     );
 
     it("keeps agents' Markdown for / and /pricing this app's with production's value and with none", async () => {
-      for (const nextConfig of [today, on, off]) {
+      for (const nextConfig of [today, on]) {
         for (const [page, markdown] of [
           ["/", "/index.md"],
           ["/pricing", "/pricing.md"],
@@ -1798,13 +1811,22 @@ describe("next.config.ts", () => {
     });
 
     it("keeps the home page here while the group is off: /home is this app's /en", async () => {
-      // `all` names the blog alone; `off` has no site.
-      for (const nextConfig of [off, all]) {
-        expect(await siteTarget(nextConfig, "https://qrdx.dev/")).toBeNull();
-        const atHome = await resolve(nextConfig, "https://qrdx.dev/home");
-        expect(getRedirectUrl(atHome)).toBeNull();
-        expect(getRewrittenUrl(atHome)).toBe("https://qrdx.dev/en");
+      // `all` names the blog alone.
+      expect(await siteTarget(all, "https://qrdx.dev/")).toBeNull();
+      const atHome = await resolve(all, "https://qrdx.dev/home");
+      expect(getRedirectUrl(atHome)).toBeNull();
+      expect(getRewrittenUrl(atHome)).toBe("https://qrdx.dev/en");
+    });
+
+    it("has no rule for / or /home without the site: proxy.ts opens the playground", async () => {
+      for (const pathname of ["/", "/home"]) {
+        const response = await resolve(off, `https://qrdx.dev${pathname}`);
+        expect(getRedirectUrl(response), pathname).toBeNull();
+        expect(await siteTarget(off, `https://qrdx.dev${pathname}`)).toBeNull();
       }
+      expect(
+        getRewrittenUrl(await resolve(off, "https://qrdx.dev/home")),
+      ).toBeNull();
     });
 
     it("never redirects /home, and lists the site's rule ahead of this app's", async () => {
@@ -1898,7 +1920,8 @@ describe("next.config.ts", () => {
       "site",
       "site",
     ]);
-    expect(rules.length - (await beforeFiles(off)).length).toBe(docsCount + 5);
+    // The zones' rules, and /home's rewrite (only with the site).
+    expect(rules.length - (await beforeFiles(off)).length).toBe(docsCount + 6);
     expect(await siteTarget(all, "https://qrdx.dev/blog/x")).toBe(
       `${ORIGIN}/blog/x`,
     );
@@ -2538,14 +2561,21 @@ describe("proxy.ts", () => {
     });
 
     it("leaves / and /home to this app while the group is off", async () => {
-      for (const proxy of [both, off]) {
-        for (const pathname of ["/", "/home"]) {
-          const response = await proxy(request(`https://qrdx.dev${pathname}`));
-          expect(response.status, pathname).toBe(200);
-          expect(forwarded(response)(SITE_KEY_HEADER), pathname).toBe(
-            undefined,
-          );
-        }
+      for (const pathname of ["/", "/home"]) {
+        const response = await both(request(`https://qrdx.dev${pathname}`));
+        expect(response.status, pathname).toBe(200);
+        expect(forwarded(response)(SITE_KEY_HEADER), pathname).toBe(undefined);
+      }
+    });
+
+    it("opens the playground at / and /home without the site", async () => {
+      for (const pathname of ["/", "/home"]) {
+        const response = await off(request(`https://qrdx.dev${pathname}`));
+        expect(response.status, pathname).toBe(307);
+        expect(response.headers.get("location"), pathname).toBe(
+          "https://qrdx.dev/playground",
+        );
+        expect(forwarded(response)(SITE_KEY_HEADER), pathname).toBe(undefined);
       }
     });
 
