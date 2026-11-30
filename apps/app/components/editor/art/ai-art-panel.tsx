@@ -32,6 +32,7 @@ import {
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useAvailability } from "@/components/availability-provider";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { useDynamicLinkStore } from "@/components/editor/dynamic-link-toggle";
@@ -677,8 +678,13 @@ function CreditsLine({
   const short =
     typeof credits?.remaining === "number" && credits.remaining < variations;
   const { target, offer: upgrade, waiting } = useArtUpgrade(credits, short);
+  // The plans only where they're sold and /pricing is here.
+  const { showsPricing } = useAvailability();
   const className = "text-muted-foreground text-xs text-pretty";
   if (!signedIn) {
+    if (!showsPricing) {
+      return <p className={className}>{t("signInToGenerate")}</p>;
+    }
     return (
       <p className={className}>
         {t.rich("signInToGenerateEvery", {

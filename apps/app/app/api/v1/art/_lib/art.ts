@@ -14,6 +14,7 @@ import {
 } from "@/components/sections/ai-art/config";
 import { assertArtConfigured } from "@/lib/ai/art";
 import { runArt } from "@/lib/ai/art-run";
+import { isPricingLinked } from "@/lib/checkout-availability";
 import { HttpError } from "@/lib/error-response";
 import { baseUrl } from "@/lib/metadata";
 import type { ActiveScope } from "@/lib/scope";
@@ -151,7 +152,8 @@ export async function runApiArt(
         "AI_ART_CREDITS_EXHAUSTED",
         error.message,
         undefined,
-        `${baseUrl.origin}/pricing`,
+        // The plans, where they're sold and /pricing is this deployment's.
+        isPricingLinked() ? `${baseUrl.origin}/pricing` : undefined,
         error.data as Record<string, unknown> | undefined,
       );
     }

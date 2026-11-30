@@ -25,6 +25,7 @@ import { ownerScanEmailsOn } from "@/app/(app)/dashboard/_components/home/pro-mo
 import { AsciiField, Aurora, Backdrop } from "@/components/fx";
 import { PRESSABLE } from "@/components/mockups/motion";
 import { SoundCue } from "@/components/sound/sound-cue";
+import { isPricingLinked } from "@/lib/checkout-availability";
 import { pricingHref } from "@/lib/checkout-surface";
 import { isPathAvailable } from "@/lib/feature-availability";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
@@ -216,6 +217,7 @@ export default async function SuccessPage({
                 signIn: t("signIn"),
               }}
               signInHref={signInPath(here)}
+              pricing={isPricingLinked()}
             />
           </div>
         </div>
@@ -341,6 +343,7 @@ function OutcomeActions({
   kind,
   labels,
   signInHref,
+  pricing,
 }: {
   kind: CheckoutOutcome["kind"];
   labels: Record<
@@ -352,6 +355,8 @@ function OutcomeActions({
     string
   >;
   signInHref: string;
+  /** Whether "Back to pricing" shows (isPricingLinked). */
+  pricing: boolean;
 }) {
   const dashboard = (
     <Button asChild variant={kind === "active" ? "default" : "outline"}>
@@ -393,18 +398,22 @@ function OutcomeActions({
             {/* Route handler that redirects to the billing portal. */}
             <a href="/settings/portal">{labels.manageSubscription}</a>
           </Button>
-          <Button asChild variant="outline">
-            <a href={pricingHref("success_page")}>{labels.backToPricing}</a>
-          </Button>
+          {pricing && (
+            <Button asChild variant="outline">
+              <a href={pricingHref("success_page")}>{labels.backToPricing}</a>
+            </Button>
+          )}
         </>
       );
     default:
       return (
         <>
-          <Button asChild>
-            {/* The pricing page is the marketing site's: a full page load. */}
-            <a href={pricingHref("success_page")}>{labels.backToPricing}</a>
-          </Button>
+          {pricing && (
+            <Button asChild>
+              {/* The pricing page is the marketing site's: a full page load. */}
+              <a href={pricingHref("success_page")}>{labels.backToPricing}</a>
+            </Button>
+          )}
           {dashboard}
         </>
       );

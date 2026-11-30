@@ -193,6 +193,8 @@ export function HeaderNav({ className }: { className?: string }) {
   const names = useTranslations("footer.links");
   const menus = useHeaderMenus();
   const localize = useLocalizeHref();
+  // Pricing is the marketing site's page: none without it (a self-hosted copy).
+  const { showsPath } = useAvailability();
   // Hrefs are localized, so match the current page by its localized URL.
   const pathname = usePathname() ?? "/";
   const pricingHref = localize(HEADER_PRICING.href);
@@ -279,20 +281,22 @@ export function HeaderNav({ className }: { className?: string }) {
             <MenuLinks links={menuLinks(menu)} />
           </NavigationMenuItem>
         ))}
-        <NavigationMenuItem>
-          <NavigationMenuLink
-            asChild
-            active={onPricing}
-            className={cn(styles.trigger, "flex-row items-center")}
-          >
-            <Link
-              href={pricingHref}
-              aria-current={onPricing ? "page" : undefined}
+        {showsPath(HEADER_PRICING.href) && (
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              asChild
+              active={onPricing}
+              className={cn(styles.trigger, "flex-row items-center")}
             >
-              {names(HEADER_PRICING.key)}
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
+              <Link
+                href={pricingHref}
+                aria-current={onPricing ? "page" : undefined}
+              >
+                {names(HEADER_PRICING.key)}
+              </Link>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+        )}
       </NavigationMenuList>
     </NavigationMenu>
   );

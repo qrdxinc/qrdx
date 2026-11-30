@@ -8,7 +8,8 @@
 //     /dashboard/<workspace>/settings/sso is not found;
 //   - the Team page's remove dialog doesn't warn that someone in a verified
 //     SSO domain rejoins;
-//   - /pricing and /pricing.md have no single sign-on row or line;
+//   - the availability the pricing page reads (/zone/availability.json; the
+//     page and /pricing.md are the marketing site's) has single sign-on off;
 //   - the help page is out of the docs sidebar, sitemap.xml and llms.txt.
 // SSO_OFF_E2E_EXPECT=on runs the same checks against a licensed server and
 // expects the opposite, so none of them passes by accident.
@@ -295,17 +296,17 @@ try {
   await shot("settings-sso");
 
   // ---- pricing ----
-  console.log("Pricing");
-  await goto(`${BASE}/pricing`, { wait: 2500 });
-  const pricingText = await text();
+  // The pricing page and /pricing.md are the marketing site's (a server
+  // without it sends both to qrdx.dev): they read this app's published
+  // availability to leave the single sign-on row out.
+  console.log("Pricing data");
+  const published = (await (
+    await fetch(`${BASE}/zone/availability.json`)
+  ).json()) as { available?: string[]; unavailable?: string[] };
   expectOff(
-    "/pricing: no single sign-on row or plan-card line",
-    !/single sign-on/i.test(pricingText),
-  );
-  const pricingMd = await (await fetch(`${BASE}/pricing.md`)).text();
-  expectOff(
-    "/pricing.md: no single sign-on",
-    !/single sign-on/i.test(pricingMd),
+    "/zone/availability.json: single sign-on unavailable, for the pricing page",
+    published.unavailable?.includes("sso") === true &&
+      published.available?.includes("sso") !== true,
   );
 
   // ---- docs ----

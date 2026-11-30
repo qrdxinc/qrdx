@@ -3,9 +3,12 @@
 // to the English page with the query kept (308; 307 for the generator pages
 // the site can serve in every language), on QRdx's own hosts only, the
 // English-only pages outside app/[lang] too; the English URLs still render
-// the pages under app/[lang]; the
+// the pages under app/[lang] while this app has them (on qrdx.dev, for a
+// group the site doesn't serve); the
 // playground, /ai, /ai/art, /mcp and (until the owner decides) the scanner
-// stay translated. The home page cases
+// stay translated. Without the site (a self-hosted copy) the English pages
+// are on qrdx.dev (tests/lib/site-zone.test.ts), and the generators'
+// translated URLs go straight there. The home page cases
 // are in tests/lib/home-redirect.test.ts and home-rewrite.test.ts.
 
 import type { NextConfig } from "next";
@@ -16,22 +19,49 @@ import {
 } from "next/experimental/testing/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
+/** The app's config with these site variables set (or, undefined, unset). */
+async function loadConfig(
+  site: Record<string, string | undefined>,
+): Promise<NextConfig> {
+  for (const [name, value] of Object.entries(site)) {
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  }
+  process.env.CSP_DEV = "1";
+  vi.resetModules();
+  // createMDX() rewrites .source/*.ts in the background; the routes don't
+  // depend on MDX (tests/lib/csp.test.ts explains the race).
+  vi.doMock("fumadocs-mdx/next", () => ({
+    createMDX: () => (config: unknown) => config,
+  }));
+  return (await import("@/next.config")).default as unknown as NextConfig;
+}
+
+const SITE = {
+  SITE_ORIGIN: "https://qrdx-site.vercel.app",
+  SITE_ZONE_KEY: "test-site-key-0123456789abcdef0123456789abcdef",
+};
+
 describe("next.config.ts, English-only marketing pages", () => {
+  const saved = { ...process.env };
   let nextConfig: NextConfig;
+  /** No site: a self-hosted copy. */
+  let selfHosted: NextConfig;
 
   beforeAll(async () => {
-    process.env.CSP_DEV = "1";
-    vi.resetModules();
-    // createMDX() rewrites .source/*.ts in the background; the routes don't
-    // depend on MDX (tests/lib/csp.test.ts explains the race).
-    vi.doMock("fumadocs-mdx/next", () => ({
-      createMDX: () => (config: unknown) => config,
-    }));
-    nextConfig = (await import("@/next.config"))
-      .default as unknown as NextConfig;
+    selfHosted = await loadConfig({
+      SITE_ORIGIN: undefined,
+      SITE_ZONE_KEY: undefined,
+      SITE_ZONE_GROUPS: undefined,
+    });
+    // qrdx.dev with the site, none of whose groups covers these pages (the
+    // press kit's alone): this app's own pages answer, as they do for a
+    // group the site doesn't serve.
+    nextConfig = await loadConfig({ ...SITE, SITE_ZONE_GROUPS: "press" });
   }, 120_000);
 
   afterAll(() => {
+    process.env = saved;
     vi.doUnmock("fumadocs-mdx/next");
   });
 
@@ -182,8 +212,60 @@ describe("next.config.ts, English-only marketing pages", () => {
   });
 
   it("keeps /en/... a permanent redirect to the English URL", async () => {
-    const response = await respond("https://qrdx.dev/en/pricing?x=1");
-    expect(response.status).toBe(308);
-    expect(getRedirectUrl(response)).toBe("https://qrdx.dev/pricing?x=1");
+    for (const config of [nextConfig, selfHosted]) {
+      const response = await unstable_getResponseFromNextConfig({
+        url: "https://qrdx.dev/en/pricing?x=1",
+        nextConfig: config,
+      });
+      expect(response.status).toBe(308);
+      expect(getRedirectUrl(response)).toBe("https://qrdx.dev/pricing?x=1");
+    }
+  });
+
+  describe("without the site (a self-hosted copy)", () => {
+    const respondHere = (url: string) =>
+      unstable_getResponseFromNextConfig({ url, nextConfig: selfHosted });
+
+    // The tests' app URL is localhost: the self-hosted copy's own host.
+    it.each([
+      ["/es/pricing?x=1", "/pricing?x=1"],
+      ["/ja/blog", "/blog"],
+      ["/it/legal/privacy-policy", "/legal/privacy-policy"],
+      ["/es", "/"],
+      ["/es/home", "/home"],
+    ])(
+      "still sends %s to the English URL first, permanently",
+      async (path, english) => {
+        const response = await respondHere(`http://localhost:3000${path}`);
+        expect(response.status).toBe(308);
+        expect(getRedirectUrl(response)).toBe(
+          `http://localhost:3000${english}`,
+        );
+      },
+    );
+
+    it.each([
+      "/ja/qr-code-generator",
+      "/ja/qr-code-generator/wifi?x=1",
+      "/fr/barcode-generator/ean-13",
+    ])(
+      "sends the generator page %s to qrdx.dev as it is, where the site translates it",
+      async (path) => {
+        const response = await respondHere(`http://localhost:3000${path}`);
+        expect(response.status).toBe(307);
+        expect(getRedirectUrl(response)).toBe(`https://qrdx.dev${path}`);
+      },
+    );
+
+    it("leaves a customer's domain alone", async () => {
+      for (const url of [
+        "https://go.example.com/es/pricing",
+        "https://go.example.com/ja/qr-code-generator/wifi?x=1",
+        "https://go.example.com/pricing",
+      ]) {
+        const response = await respondHere(url);
+        expect(getRedirectUrl(response), url).toBeNull();
+      }
+    });
   });
 });

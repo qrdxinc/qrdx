@@ -7,6 +7,7 @@
 // tools and its other pages no group sitemap lists. llms.txt describes this
 // app and never asks the site for anything.
 import {
+  isSiteOnlyPagePath,
   SITE_GROUP_NAMES,
   SITE_SITEMAPS,
   type SiteGroup,
@@ -107,6 +108,9 @@ describe("the sitemap", () => {
       expect(listed, path).toContain(path);
     }
     expect(listed.filter((path) => !isAppPage(path))).toEqual([]);
+    // Nothing a deployment without the site sends to qrdx.dev
+    // (siteOriginRedirects): the legal pages stay here.
+    expect(listed.filter(isSiteOnlyPagePath)).toEqual([]);
     // Not the home page, pricing or any other marketing page.
     for (const path of ["/", "/pricing", "/tools", "/blog", "/customers"]) {
       expect(listed, path).not.toContain(path);

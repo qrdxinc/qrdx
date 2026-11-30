@@ -5,6 +5,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import { Diamonds } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
+import { useAvailability } from "@/components/availability-provider";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { pricingHref } from "@/lib/checkout-surface";
 import { useSubscription } from "@/lib/hooks/use-subscription";
@@ -14,9 +15,11 @@ interface GetProCTAProps extends React.ComponentProps<typeof Button> {}
 export function GetProCTA({ className, ...props }: GetProCTAProps) {
   const t = useTranslations("nav.getProCta");
   const { subscriptionStatus, isPending } = useSubscription();
+  // Only where the plans are sold and /pricing is here.
+  const { showsPricing } = useAvailability();
   const isPro = subscriptionStatus?.isSubscribed ?? false;
 
-  if (isPending || isPro) {
+  if (isPending || isPro || !showsPricing) {
     return null;
   }
 

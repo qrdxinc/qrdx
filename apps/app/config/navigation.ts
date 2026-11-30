@@ -50,7 +50,9 @@ import { SCAN_STUDY_URL } from "@/lib/scan-study";
 // leads to a page). Names live in messages footer.links (the docs' product
 // links read them too), the header's one-line promises in nav.items. Links
 // to features a deployment can't offer drop out where they render
-// (useAvailability().showsPath).
+// (useAvailability().showsPath), and so do links to the marketing site's
+// pages on a deployment without it (a self-hosted copy), qrdx.dev's own
+// links to them included; a menu or column left empty drops out with them.
 
 /** A destination's name, the same in every menu. */
 export type LinkKey = keyof Messages["footer"]["links"];
