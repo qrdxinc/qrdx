@@ -387,6 +387,8 @@ interface BodyGeometry {
   plain: boolean;
   /** Draws only the modules this passes (a palette: one colour at a time) */
   only?: (x: number, y: number) => boolean;
+  /** With `only`, each module's colour's drawing order (palette-body.ts) */
+  order?: (x: number, y: number) => number;
 }
 
 /** Every dark data module's centre, in output units, with its cell. */
@@ -438,6 +440,7 @@ function bodyPath(
       scale,
       plain,
       only: geometry.only,
+      order: geometry.order,
       exactScale: exact,
     });
     return shapes.join("") + solid.join("");
@@ -529,12 +532,15 @@ function finishLayers(
   modules: Modules,
   geometry: BodyGeometry,
   moduleScale: number | undefined,
-  fills: FinishFills
+  fills: FinishFills,
+  overlap = ""
 ): Layer[] {
   const { pattern } = geometry;
   const base = clampModuleScale(moduleScale, pattern);
   const body = (scale: number, exact: boolean) =>
     bodyPath(modules, geometry, scale, exact);
+  // The base layer at full size, with a palette colour's overlaps
+  const top = () => body(base, false) + overlap;
   switch (finish) {
     case "gloss":
       return [
@@ -544,7 +550,7 @@ function finishLayers(
           shift: [0, GLOSS_EDGE],
           footprint: false,
         },
-        { d: body(base, false), footprint: true },
+        { d: top(), footprint: true },
         {
           d: body(base * GLOSS_SPOT, true),
           fill: fills.light,
@@ -562,7 +568,7 @@ function finishLayers(
           shift: CLAY_SHADOW,
           footprint: true,
         },
-        { d: body(base, false), fill: fills.dark, footprint: true },
+        { d: top(), fill: fills.dark, footprint: true },
         {
           d: body(base * CLAY_CENTRE, true),
           fill: fills.light,
@@ -588,7 +594,7 @@ function finishLayers(
     }
     case "studs":
       return [
-        { d: body(base, false), footprint: true },
+        { d: top(), footprint: true },
         {
           d: studPath(
             modules,
@@ -630,7 +636,7 @@ function finishLayers(
       }
       return [
         { d: sweep.join(""), fill: fills.side, footprint: true },
-        { d: body(base, false), footprint: true },
+        { d: top(), footprint: true },
       ];
     }
     default:
@@ -665,6 +671,13 @@ export function renderFinishedBody(
     fills: FinishFills;
     /** Draws only the modules this passes (a palette: one colour at a time) */
     only?: (x: number, y: number) => boolean;
+    /** With `only`, each module's colour's drawing order */
+    order?: (x: number, y: number) => number;
+    /**
+     * With `only`, where this colour reaches under the next one
+     * (palette-body.ts), added to the base layer
+     */
+    overlap?: string;
   }
 ): FinishedBody {
   const geometry: BodyGeometry = {
@@ -673,6 +686,7 @@ export function renderFinishedBody(
     pattern: withdrawnFallback(WITHDRAWN_BODY_PATTERNS, options.pattern),
     plain: options.plain ?? false,
     ...(options.only && { only: options.only }),
+    ...(options.order && { order: options.order }),
   };
   const cell = options.pixelSize;
   const layers = finishLayers(
@@ -680,7 +694,8 @@ export function renderFinishedBody(
     modules,
     geometry,
     options.scale,
-    options.fills
+    options.fills,
+    options.overlap
   ).filter((layer) => layer.d !== "");
   const translate = (shift: Point | undefined) =>
     shift && (shift[0] !== 0 || shift[1] !== 0)

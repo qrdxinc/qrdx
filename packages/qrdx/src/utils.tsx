@@ -66,6 +66,7 @@ import {
   paletteIndexMap,
   paletteModuleScale,
 } from "./palette";
+import { paletteBodyPaths } from "./palette-body";
 import { partMarker, type QRPart, type QRPartEye } from "./part-markers";
 import { getLayoutMargin, shapeBackground, shapeDecoration } from "./qr-shape";
 import { hashString } from "./shapes";
@@ -874,6 +875,12 @@ function generatePaletteFinishedBody(
 ): QRNode[] {
   const size = modules.length;
   const map = paletteIndexMap(modules, paint, { plain: options.plain });
+  const order = (x: number, y: number) => map[y * size + x] as number;
+  // Where two colors meet, the one drawn first reaches under the other
+  // (palette-body.ts), on the base layer
+  const flat = new Map(
+    paletteBodyPaths(modules, paint, options).map((path) => [path.index, path])
+  );
   return paletteColorsOf(paint).flatMap((color, index) => {
     if (!map.includes(index)) {
       return [];
@@ -889,8 +896,15 @@ function generatePaletteFinishedBody(
         }
       : null;
     const shapes = fills
-      ? renderFinishedBody(modules, { ...options, finish, fills, only }).layers
-      : generateDataCircles(modules, { ...options, only });
+      ? renderFinishedBody(modules, {
+          ...options,
+          finish,
+          fills,
+          only,
+          order,
+          overlap: flat.get(index)?.overlap,
+        }).layers
+      : [<path d={flat.get(index)?.d} key="flat" />];
     if (shapes.length === 0) {
       return [];
     }
@@ -925,30 +939,21 @@ function generatePaletteBody(
     plain?: boolean;
   }
 ): QRNode[] {
-  const size = modules.length;
-  const map = paletteIndexMap(modules, paint, { plain: options.plain });
-  return paletteColorsOf(paint).flatMap((color, index) => {
-    if (!map.includes(index)) {
-      return [];
-    }
-    const shapes = generateDataCircles(modules, {
-      ...options,
-      only: (x, y) => map[y * size + x] === index,
-    });
-    if (shapes.length === 0) {
-      return [];
-    }
+  return paletteBodyPaths(modules, paint, {
+    ...options,
+    pattern: options.pattern ?? "circle",
+  }).map(({ index, color, d }) => {
     const { color: fill, opacity } = splitAlpha(color);
-    return [
+    return (
       <g
         data-qrdx-palette={index}
         fill={fill}
         fillOpacity={opacity}
         key={`palette-${index}`}
       >
-        {shapes}
-      </g>,
-    ];
+        <path d={d} />
+      </g>
+    );
   });
 }
 

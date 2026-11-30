@@ -53,7 +53,6 @@ function contactHalf(
   pattern: BodyPattern,
   scale: number,
   alignment: boolean,
-  joined: boolean,
   dx: number
 ): number {
   if (alignment) {
@@ -62,7 +61,8 @@ function contactHalf(
   const line = connectedLine(pattern);
   if (line) {
     const along = dx === 0 ? line.vertical : line.horizontal;
-    return along && joined ? (line.thickness * scale) / 2 : 0;
+    // Both modules are dark, so a connected style joins them
+    return along ? (line.thickness * scale) / 2 : 0;
   }
   if (scale < 1) {
     return 0;
@@ -120,8 +120,8 @@ function overlaps(
         }
         const half =
           Math.min(
-            contactHalf(pattern, scale, isAlignment(x, y), true, dx),
-            contactHalf(pattern, scale, isAlignment(x + dx, y + dy), true, dx)
+            contactHalf(pattern, scale, isAlignment(x, y), dx),
+            contactHalf(pattern, scale, isAlignment(x + dx, y + dy), dx)
           ) * cell;
         if (half <= 0) {
           continue;
@@ -240,14 +240,11 @@ export function paletteCanvasOverlaps(
         if (next === PALETTE_NONE || next <= index) {
           continue;
         }
-        const left =
-          dx > 0 ? x + 1 : dx < 0 ? x - PALETTE_OVERLAP : x;
+        const left = dx > 0 ? x + 1 : dx < 0 ? x - PALETTE_OVERLAP : x;
         const top = dy > 0 ? y + 1 : dy < 0 ? y - PALETTE_OVERLAP : y;
         const w = dx === 0 ? 1 : PALETTE_OVERLAP;
         const h = dy === 0 ? 1 : PALETTE_OVERLAP;
-        parts.push(
-          `M${left + offset} ${top + offset}h${w}v${h}h${-w}z`
-        );
+        parts.push(`M${left + offset} ${top + offset}h${w}v${h}h${-w}z`);
       }
     }
   }
