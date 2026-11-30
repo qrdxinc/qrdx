@@ -5,23 +5,19 @@
 // palette, read by jsQR and ZXing through the camera model at 4, 6 and 9 px
 // per module.
 //
-// The bar: finishing the eyes loses no read. Each miss is checked against
-// the same code with its eyes drawn flat (as every finished code drew them
-// before 30 Nov 2026), and the finished eyes must read everything that
-// does. Eye shapes a finish lost reads on stay flat under it (FLAT_EYE_FRAMES
-// and FLAT_EYE_CENTRES in src/eye-finish.tsx); they're read here too.
-//
-// Against the code drawn entirely flat, gloss, clay and blocks miss
-// nothing. Keycap (which keeps the eyes flat) and studs, on the dots, miss
-// a few reads of marginal pairs (a sharp-cornered centre in a round or
-// pointed frame, the cushion frame's rounded-triangle centre) with flat
-// eyes: dot finish misses that predate the eye finish (module finishes went
-// live 29 Nov 2026). They're pinned exactly in DOT_FINISH_MISSES: each is a miss with
-// flat eyes too (the eye bar above proves it), a new miss fails the test,
-// and so does one that goes away until it's taken off the list.
+// The bar: a finish loses no read. With every finish, eye frame and eye
+// centre, on plain dots and on a palette, the finished code reads
+// everything the same code drawn entirely flat reads, with no list of
+// exceptions; and finishing the eyes loses nothing against the same code
+// with its eyes drawn flat (as every finished code drew them before 30 Nov
+// 2026). Eye shapes a finish lost reads on stay flat under it
+// (FLAT_EYE_FRAMES and FLAT_EYE_CENTRES in src/eye-finish.tsx), and with
+// the eye pairs in FLAT_FINISH_EYE_PAIRS (src/module-finish.tsx) the finish
+// isn't drawn at all; they're read here too.
 
 import { DEFAULT_MARGIN } from "../../src/constants";
 import { FLAT_EYE_CENTRES, FLAT_EYE_FRAMES } from "../../src/eye-finish";
+import { FLAT_FINISH_EYE_PAIRS } from "../../src/module-finish";
 import type { ModuleFinish, QRProps } from "../../types";
 import { CORNER_EYE_DOT_PATTERNS } from "../../types/corner-dot";
 import { CORNER_EYE_PATTERNS } from "../../types/corner-eye";
@@ -144,6 +140,28 @@ export function withFlatEyes<T>(finish: DrawnFinish, draw: () => T): T {
   }
 }
 
+/**
+ * Runs `draw` with `finish` drawn with every eye pair, those it isn't drawn
+ * with (FLAT_FINISH_EYE_PAIRS) included: what the renderer drew before 1
+ * Dec 2026.
+ */
+export function withFinishOnEveryPair<T>(
+  finish: DrawnFinish,
+  draw: () => T
+): T {
+  const pairs = FLAT_FINISH_EYE_PAIRS as Record<
+    DrawnFinish,
+    (typeof FLAT_FINISH_EYE_PAIRS)[DrawnFinish]
+  >;
+  const own = pairs[finish];
+  pairs[finish] = [];
+  try {
+    return draw();
+  } finally {
+    pairs[finish] = own;
+  }
+}
+
 export const eyeStyle = (
   frame: Frame,
   centre: Centre,
@@ -161,10 +179,10 @@ export const eyeStyle = (
 
 /**
  * One frame with every centre, plain and on a palette: `lostToEyes`, the
- * reads the finished eyes miss that the same code with flat eyes makes
- * (must be none), and `lostToFinish`, every read the finished code misses
- * that the flat code makes ("<frame> frame, <centre> centre, <look>:
- * jsQR@4"), to compare with DOT_FINISH_MISSES.
+ * reads the finished eyes miss that the same code with flat eyes makes,
+ * and `lostToFinish`, every read the finished code misses that the flat
+ * code makes ("<frame> frame, <centre> centre, <look>: jsQR@4"). Both must
+ * be empty.
  */
 export async function eyeReadsLost(
   finish: DrawnFinish,
@@ -238,32 +256,6 @@ export async function eyeConditionReadsLost(
   }
   return lost;
 }
-
-/**
- * Reads the dot finish misses against the code drawn all flat, measured 30
- * Nov 2026 (see the header): each is a miss with flat eyes too.
- */
-export const DOT_FINISH_MISSES: Record<DrawnFinish, readonly string[]> = {
-  gloss: [],
-  clay: [],
-  keycap: [
-    "gear frame, square centre, a palette: jsQR@6",
-    "gear frame, diya centre, a palette: jsQR@6",
-    "circle frame, square centre, plain dots: ZXing@4",
-    "circle frame, message-reverse centre, plain dots: ZXing@4",
-    "circle frame, diya centre, plain dots: ZXing@4",
-    "circle frame, square centre, a palette: jsQR@6",
-    "circle frame, diya centre, a palette: jsQR@6",
-    "diya frame, heart centre, a palette: jsQR@6",
-    "message frame, square centre, plain dots: ZXing@4",
-    "message frame, message-reverse centre, plain dots: ZXing@4",
-    "message frame, diya centre, plain dots: ZXing@4",
-    "cushion frame, rounded-triangle centre, plain dots: jsQR@4",
-    "cushion frame, rounded-triangle centre, a palette: jsQR@4",
-  ],
-  studs: ["cushion frame, rounded-triangle centre, plain dots: jsQR@4"],
-  blocks: [],
-};
 
 /** Every eye frame the catalogue offers. */
 export const EYE_FRAMES = CORNER_EYE_PATTERNS;

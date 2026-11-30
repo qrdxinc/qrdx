@@ -15,6 +15,11 @@ import {
   finishedEyeShape,
   renderFinishedEye,
 } from "../src/eye-finish";
+import {
+  FLAT_FINISH_EYE_PAIRS,
+  finishEyePair,
+  getFinishRisk,
+} from "../src/module-finish";
 import { parseColor } from "../src/utils/parse-color";
 import { parseSvgMarkup, type SvgNode } from "../src/utils/svg-geometry";
 import type { ModuleFinish, QRProps } from "../types";
@@ -29,7 +34,13 @@ import type { CornerEyePattern } from "../types/corner-eye";
 import { MODULE_FINISHES } from "../types/module-finish";
 import { VALUE } from "./support/catalog";
 import { childReads } from "./support/child-reads";
-import { withFlatEyes } from "./support/finish-eyes";
+import {
+  cameraReads,
+  EYE_LOOKS,
+  eyeStyle,
+  withFinishOnEveryPair,
+  withFlatEyes,
+} from "./support/finish-eyes";
 import { renderSvg, symbolSize } from "./support/qr";
 import { rasterizeSvg } from "./support/raster";
 
@@ -299,6 +310,76 @@ describe("eyes that stay flat", () => {
     };
     expect(sameEyes({ fgColor: picture }, "gloss")).toBe(true);
   });
+});
+
+describe("eye pairs a finish isn't drawn with", () => {
+  const PAIRS = FINISHES.flatMap((finish) =>
+    FLAT_FINISH_EYE_PAIRS[finish].map(
+      ([frame, centre]) => [finish, frame, centre] as const
+    )
+  );
+
+  it("are only the cushion frame with the rounded-triangle centre, under keycap and studs", () => {
+    expect(PAIRS).toEqual([
+      ["keycap", "cushion", "rounded-triangle"],
+      ["studs", "cushion", "rounded-triangle"],
+    ]);
+  });
+
+  it.each(PAIRS)(
+    "%s with the %s frame and %s centre: drawn exactly as flat, and the risk says why",
+    (finish, frame, centre) => {
+      const pair = { cornerEyePattern: frame, cornerEyeDotPattern: centre };
+      for (const look of EYE_LOOKS) {
+        const props = { ...base, ...look.props, ...pair };
+        expect(renderSvg({ ...props, finish }), look.name).toBe(
+          renderSvg(props)
+        );
+      }
+      // One eye with the pair is enough
+      const oneEye = {
+        ...base,
+        eyeShapes: { bottomLeft: { outer: frame, inner: centre } },
+      };
+      expect(renderSvg({ ...oneEye, finish })).toBe(renderSvg(oneEye));
+      expect(finishEyePair(finish, oneEye)).toEqual({
+        outer: frame,
+        inner: centre,
+      });
+      const risk = getFinishRisk({ finish, ...pair });
+      expect(risk?.reason).toBe("eyes");
+      expect(risk?.message).toContain(
+        `${finish} finish isn't drawn with ${frame} eye frames and ${centre} centres`
+      );
+      expect(getFinishRisk({ finish, ...oneEye })?.reason).toBe("eyes");
+      // The frame or the centre on its own keeps the finish
+      for (const one of [
+        { cornerEyePattern: frame },
+        { cornerEyeDotPattern: centre },
+      ]) {
+        expect(getFinishRisk({ finish, ...one })).toBeNull();
+        expect(renderSvg({ ...base, ...one, finish })).not.toBe(
+          renderSvg({ ...base, ...one })
+        );
+      }
+    }
+  );
+
+  it.each(PAIRS)(
+    "%s with the %s frame and %s centre still needs it: drawn anyway, it loses a read",
+    async (finish, frame, centre) => {
+      const look = EYE_LOOKS[0]?.props ?? {};
+      const props = eyeStyle(frame, centre, look, finish);
+      const flat = await cameraReads(eyeStyle(frame, centre, look));
+      const drawn = await cameraReads(
+        props,
+        undefined,
+        withFinishOnEveryPair(finish, () => renderSvg(props))
+      );
+      expect([...flat].filter((read) => !drawn.has(read))).not.toEqual([]);
+    },
+    120_000
+  );
 });
 
 describe("no eye layer reaches the finder's light gaps", () => {

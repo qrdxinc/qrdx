@@ -554,6 +554,24 @@ describe("finish: scan score", () => {
       const check = pale.checks.find((item) => item.id === "finish");
       expect(check?.passed).toBe(true);
       expect(check?.message).toMatch(/gloss finish isn't visible/);
+      // An eye pair the finish isn't drawn with: it reads as flat and
+      // scores the same, with a warning that says why
+      const eyes = {
+        value: VALUE,
+        size: 256,
+        margin: 4,
+        cornerEyePattern: "cushion",
+        cornerEyeDotPattern: "rounded-triangle",
+      } as const;
+      const flatEyes = await getScanScore(eyes);
+      const keycap = await getScanScore({ ...eyes, finish: "keycap" });
+      const eyeCheck = keycap.checks.find((item) => item.id === "finish");
+      expect(eyeCheck?.passed).toBe(true);
+      expect(eyeCheck?.severity).toBe("warning");
+      expect(eyeCheck?.message).toMatch(
+        /keycap finish isn't drawn with cushion eye frames and rounded-triangle centres/
+      );
+      expect(keycap.score).toBe(flatEyes.score);
     } finally {
       uninstall();
     }
