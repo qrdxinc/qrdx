@@ -108,6 +108,7 @@ export const PLUGINS: PluginInfo[] = [
     kind: "Raycast extension",
     platforms: ["Raycast for macOS", "Raycast AI"],
     store: "Raycast Store",
+    storeUrl: "https://www.raycast.com/ritesh_bucha/qrdx-raycast",
     installUrl: `${REPO}/tree/main/plugins/raycast`,
     sourceUrl: `${REPO}/tree/main/plugins/raycast`,
     shots: [
@@ -159,6 +160,8 @@ export const PLUGINS: PluginInfo[] = [
     kind: "Add-on for Docs, Sheets and Slides",
     platforms: ["Google Docs", "Google Sheets", "Google Slides", "On the web"],
     store: "Google Workspace Marketplace",
+    storeUrl:
+      "https://workspace.google.com/marketplace/app/qrdx_%E2%80%93_qr_code_generator/645635853844",
     installUrl: `${REPO}/tree/main/plugins/google-workspace`,
     sourceUrl: `${REPO}/tree/main/plugins/google-workspace`,
     // Real screenshots come from a test deployment (plugins/google-workspace/
