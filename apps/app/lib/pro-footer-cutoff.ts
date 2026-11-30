@@ -14,10 +14,10 @@
  * it on shows the footer.
  *
  * Set it in the release pull request to the moment the new copy is live
- * everywhere it's read: the core release to main and the marketing site's
- * deploy (qrdxinc/cloud apps/site serves /pricing and the compare pages),
- * whichever comes later. Later is the safe side: it only keeps the footer
- * off for a few more new subscribers. Earlier would put the footer on pages
- * of people who subscribed while the old promise was still on the site.
+ * everywhere it's read: the release to main and the marketing site's
+ * deploy, whichever comes later. Later is the safe side: it only keeps the
+ * footer off for a few more new subscribers. Earlier would put the footer
+ * on pages of people who subscribed while the old promise was still on the
+ * site.
  */
 export const PRO_FOOTER_CUTOFF = new Date("2026-12-07T00:00:00.000Z");
