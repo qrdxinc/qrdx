@@ -8803,7 +8803,6 @@
         },
         "planLine": {
           "upload": "파일은 무료 플랜에서 최대 {free}, Pro에서 최대 {pro}까지 올릴 수 있어요.",
-          "published": "무료 플랜에서는 {pages, plural, one {# 페이지} other {# 페이지}}, 최대 {free} 파일, 그리고 “Made with QRdx” 푸터가 제공됩니다. Pro는 푸터와 페이지 제한을 없애고, 최대 {pro}까지의 파일을 지원합니다.",
           "seePro": "Pro 보기"
         }
       },

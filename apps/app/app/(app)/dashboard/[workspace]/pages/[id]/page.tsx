@@ -24,7 +24,11 @@ import {
 } from "@/lib/landing/template-samples";
 import { getTemplate } from "@/lib/landing/templates";
 import { can } from "@/lib/permissions";
-import { getPlanForScope, getPlanLimits } from "@/lib/plans";
+import {
+  getHostedPageFooter,
+  getPlanForScope,
+  getPlanLimits,
+} from "@/lib/plans";
 import { isStorageConfigured } from "@/lib/storage/r2";
 
 export const metadata: Metadata = {
@@ -51,6 +55,9 @@ export default async function EditLandingPage({
   // White-label and custom CSS: Business, and the licence key on a
   // self-hosted server (ee/white-label).
   const branding = hostedPageBranding(limits);
+  // The "Made with QRdx" footer: Free and Pro, except Pro subscriptions
+  // from before it moved to Business.
+  const footer = await getHostedPageFooter(scope, plan);
   const code =
     page.codes.find((item) => item.status === "active" && !item.inTrash) ??
     page.codes.find((item) => !item.inTrash) ??
@@ -70,7 +77,8 @@ export default async function EditLandingPage({
   const editor = (
     <PageEditor
       branding={{
-        badge: limits.landingPageBadge,
+        badge: footer.badge,
+        grandfathered: footer.grandfathered,
         whiteLabel: branding.whiteLabel,
       }}
       canUseCustomCss={branding.customCss}

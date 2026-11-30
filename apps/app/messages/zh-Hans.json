@@ -8803,7 +8803,6 @@
         },
         "planLine": {
           "upload": "免费版文件最大 {free}，Pro 最大 {pro}。",
-          "published": "免费版可创建 {pages, plural, other {# 个页面}}，文件最大 {free}，页面底部带有“Made with QRdx”标识。Pro 去掉底部标识和页面数量限制，文件最大可达 {pro}。",
           "seePro": "查看 Pro"
         }
       },

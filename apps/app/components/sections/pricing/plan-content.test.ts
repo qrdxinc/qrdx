@@ -69,7 +69,8 @@ const LIMITS: PlanLimitsByPlan = {
     ...base,
     dynamicCodes: UNLIMITED,
     landingPages: UNLIMITED,
-    landingPageBadge: false,
+    // Pro keeps the "Made with QRdx" footer since 30 Nov 2026.
+    landingPageBadge: true,
     storageBytes: 5 * GB,
     maxFileBytes: 100 * MB,
     analyticsRetentionDays: UNLIMITED,
@@ -186,7 +187,7 @@ describe("buildComparison", () => {
     });
     assert.deepEqual(findRow("Hosted landing pages"), {
       free: '3, with "Made with QRdx" footer',
-      pro: "Unlimited, no footer",
+      pro: 'Unlimited, with "Made with QRdx" footer',
       business: "Unlimited, white-label + custom CSS",
     });
     assert.deepEqual(findRow("File storage"), {
@@ -437,9 +438,10 @@ describe("features this deployment can't offer", () => {
       assert.ok(features({}).includes(feature), feature);
       assert.ok(!features(off).includes(feature), feature);
     }
+    // Without white-label, Business still has no footer.
     assert.deepEqual(pages(off), {
       ...pages({}),
-      business: pages({})?.pro,
+      business: "Unlimited, no footer",
     });
     const on = buildHighlights(LIMITS);
     const without = buildHighlights(LIMITS, off);
@@ -460,6 +462,7 @@ describe("features this deployment can't offer", () => {
     ).flat();
     assert.ok(dialog.every((line) => !/white-label|conversion/i.test(line)));
     assert.ok(dialog.includes("Webhooks"));
+    assert.ok(dialog.includes("Hosted pages without the QRdx footer"));
     assert.deepEqual(
       buildUpgradeHighlights({ whiteLabel: true, conversions: true }),
       buildUpgradeHighlights(),

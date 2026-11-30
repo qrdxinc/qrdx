@@ -21,8 +21,12 @@ import {
   PRO_TEAM_MEMBERS,
 } from "./plan-allowances";
 import { type Plan, planForProductId } from "./pricing";
+import { PRO_FOOTER_CUTOFF } from "./pro-footer-cutoff";
 import { SCAN_HISTORY_DAYS } from "./scan-history";
-import { getMyActiveSubscription } from "./subscription";
+import {
+  getMyActiveSubscription,
+  holdsSubscriptionCreatedBefore,
+} from "./subscription";
 
 /**
  * Plans and their limits — the single source of truth for feature gating
@@ -60,7 +64,11 @@ export interface PlanLimits {
   dynamicCodes: number;
   /** Hosted landing pages per scope */
   landingPages: number;
-  /** Hosted pages show a "Made with QRdx" footer */
+  /**
+   * Hosted pages show a "Made with QRdx" footer. Pro subscriptions created
+   * before lib/pro-footer-cutoff.ts's cutoff don't, though Pro has it:
+   * getHostedPageFooter is what pages and the editor read.
+   */
   landingPageBadge: boolean;
   /** No QRdx branding on hosted pages */
   whiteLabel: boolean;
@@ -216,7 +224,10 @@ export const PLAN_LIMITS: Record<Plan, PlanLimits> = {
   pro: {
     dynamicCodes: UNLIMITED,
     landingPages: UNLIMITED,
-    landingPageBadge: false,
+    // The footer stays on Pro since 30 Nov 2026 (owner decision); removing
+    // it is Business's. Older Pro subscriptions keep footer-free pages
+    // (getHostedPageFooter, lib/pro-footer-cutoff.ts).
+    landingPageBadge: true,
     whiteLabel: false,
     customCss: false,
     storageBytes: FILE_STORAGE_BYTES.pro,
@@ -481,6 +492,43 @@ export function getPaidPlanForScope(scope: {
   return scope.organizationId
     ? getPaidOwnerPlanForOrganization(scope.organizationId)
     : getPaidPlan(scope.userId);
+}
+
+export interface HostedPageFooter {
+  /** Hosted pages show the "Made with QRdx" footer */
+  badge: boolean;
+  /**
+   * No footer only because a Pro subscription from before the footer moved
+   * to Business keeps it off (lib/pro-footer-cutoff.ts)
+   */
+  grandfathered: boolean;
+}
+
+/**
+ * Whether hosted pages in `scope`, on `plan` (getPlanForScope), show the
+ * "Made with QRdx" footer: the plan's limits (Free and Pro show it,
+ * Business and a self-hosted licence's white-label don't), except on Pro
+ * when whoever pays for the scope holds a subscription created before
+ * PRO_FOOTER_CUTOFF. For a workspace that's any of its owners and billing
+ * members (payersOf, the members whose plan it gets). A Pro preview has no
+ * subscription, so its pages show the footer.
+ */
+export async function getHostedPageFooter(
+  scope: { userId: string; organizationId: string | null },
+  plan: Plan,
+): Promise<HostedPageFooter> {
+  if (!getPlanLimits(plan).landingPageBadge) {
+    return { badge: false, grandfathered: false };
+  }
+  if (plan !== "pro") return { badge: true, grandfathered: false };
+  const payers = scope.organizationId
+    ? await payersOf(scope.organizationId)
+    : [scope.userId];
+  const grandfathered = await holdsSubscriptionCreatedBefore(
+    payers,
+    PRO_FOOTER_CUTOFF,
+  );
+  return { badge: !grandfathered, grandfathered };
 }
 
 // packages/auth decides who may create more workspaces, seats, workspace SSO

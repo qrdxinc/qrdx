@@ -11,7 +11,12 @@ import { hostedPageBranding } from "@/ee/white-label/access";
 import { parseLandingPageContent } from "@/lib/landing/blocks";
 import { withoutSampleLinks } from "@/lib/landing/samples";
 import { isUnpublishedTemplate } from "@/lib/landing/template-samples";
-import { getPlanForScope, getPlanLimits, type Plan } from "@/lib/plans";
+import {
+  getHostedPageFooter,
+  getPlanForScope,
+  getPlanLimits,
+  type Plan,
+} from "@/lib/plans";
 import { type RedirectCode, redirectCodeColumns } from "@/lib/redirect/code";
 import { isValidSlug } from "@/lib/short-links";
 import { slugWhere } from "@/lib/slug-claims";
@@ -37,7 +42,10 @@ export interface PublicPage {
   settings: PageSettings;
   plan: Plan;
   branding: {
-    /** "Made with QRdx" footer (Free) */
+    /**
+     * "Made with QRdx" footer: Free and Pro, but not Pro subscriptions
+     * from before it moved to Business (lib/plans.ts getHostedPageFooter)
+     */
     badge: boolean;
     /**
      * No QRdx branding at all, and custom CSS applied: Business, and the
@@ -130,11 +138,10 @@ export const loadPublicPage = cache(
     // A template's sample links (example.com, a profile link with no
     // profile) never reach visitors, published or not: they'd lead nowhere.
     const content = withoutSampleLinks(parsed.data);
-    const plan = await getPlanForScope({
-      userId: pageUserId,
-      organizationId: pageOrganizationId,
-    });
+    const scope = { userId: pageUserId, organizationId: pageOrganizationId };
+    const plan = await getPlanForScope(scope);
     const limits = getPlanLimits(plan);
+    const footer = await getHostedPageFooter(scope, plan);
 
     return {
       code,
@@ -150,7 +157,7 @@ export const loadPublicPage = cache(
       settings: getPageSettings(content),
       plan,
       branding: {
-        badge: limits.landingPageBadge,
+        badge: footer.badge,
         ...hostedPageBranding(limits),
       },
     };
