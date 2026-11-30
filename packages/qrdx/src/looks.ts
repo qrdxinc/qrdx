@@ -677,8 +677,8 @@ export function resolveHalo(
 // gaps, so the rule is tighter there and holds at every opacity: the copy
 // is shifted at most SHADOW_BLOCKS_OFFSET_MAX and its sliver stays within
 // SHADOW_BLOCKS_INK_SHARE of the contrast (SHADOW_BLOCKS_INK_SHARE_DARK on
-// a dark background), the default shadow included. Two dot shapes take no
-// shadow there, and neither does a code whose paints can't be read.
+// a dark background), the default shadow included. Three dot shapes take
+// no shadow there, and neither does a code whose paints can't be read.
 
 /** The paints the shadow rule reads a code's colors from, its finish and dots. */
 type ShadowCode = Pick<
@@ -693,14 +693,18 @@ type ShadowCode = Pick<
 >;
 
 /**
- * The dot shapes that take no shadow under the blocks finish. Both already
- * read with little to spare there (each misses a sharp jsQR render with no
- * shadow at all), and a copy as faint as 5% grey, 0.1 of a module away,
- * cost another read (measured 30 Nov 2026: circle-mixed at 6 px, star at
- * 20 px). Every other body takes the blocks rule (tests/shadow-blocks.test.ts).
+ * The dot shapes that take no shadow under the blocks finish: there they
+ * read with little to spare, and a faint copy costs a sharp jsQR read
+ * (measured 30 Nov 2026). circle-mixed and star already miss one with no
+ * shadow at all, and a 5% to 10% grey copy 0.1 to 0.15 of a module away
+ * cost another (circle-mixed at 6 px, star at 20 px); pacman lost a 20 px
+ * read to the rule's own ink 0.1 of a module up and left, and a 9 px one to
+ * a 5% grey copy at 0.3. Every other body takes the blocks rule
+ * (tests/shadow-blocks.test.ts).
  */
 export const BLOCKS_SHADOWLESS_BODIES: ReadonlySet<BodyPattern> = new Set([
   "circle-mixed",
+  "pacman",
   "star",
 ]);
 
@@ -713,8 +717,7 @@ const BLOCKS_SHARES: InkShares = [
 ];
 
 /** True where the code is drawn with the blocks finish, the tighter rule. */
-const underBlocks = (code: ShadowCode | undefined) =>
-  code?.finish === "blocks";
+const underBlocks = (code: ShadowCode | undefined) => code?.finish === "blocks";
 
 /**
  * The opaque colors of a paint (one, or every gradient stop), or null for
@@ -798,8 +801,7 @@ function inkBounds(
   for (const light of lights) {
     for (const dark of darks) {
       for (const decoder of [0, 1] as const) {
-        const share =
-          light[decoder] >= dark[decoder] ? shares[0] : shares[1];
+        const share = light[decoder] >= dark[decoder] ? shares[0] : shares[1];
         room[decoder] = Math.min(
           room[decoder],
           share * Math.abs(light[decoder] - dark[decoder])
@@ -1046,9 +1048,9 @@ export function resolveShadow(
   let opacity = picked;
   if (blocks) {
     const bounds = inkBounds(blocks, BLOCKS_SHARES);
-    opacity = bounds
-      ? Math.min(picked, roomCeiling(inkOf(shadow), bounds))
-      : picked;
+    const ceiling = bounds ? roomCeiling(inkOf(shadow), bounds) : picked;
+    // An ink at the edge is drawn as picked, not a rounding error below it
+    opacity = ceiling >= picked - LUMA_SLACK ? picked : ceiling;
   } else if (code && picked > SHADOW_OPACITY_PLAIN) {
     opacity = Math.min(picked, inkCeiling(inkOf(shadow), code));
   }

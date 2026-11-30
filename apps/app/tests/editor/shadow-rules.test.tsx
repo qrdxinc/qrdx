@@ -5,7 +5,11 @@
 // picked, with the closest ink that would print as picked, and offers the
 // two looks (a soft shadow, an offset print) in one tap.
 import { fitShadowInk } from "qrdx";
-import { SHADOW_OPACITY_PLAIN } from "qrdx/types";
+import {
+  SHADOW_BLOCKS_INK_SHARE,
+  SHADOW_BLOCKS_OFFSET_MAX,
+  SHADOW_OPACITY_PLAIN,
+} from "qrdx/types";
 import { describe, expect, it, vi } from "vitest";
 import {
   SHADOW_PRESETS,
@@ -115,19 +119,71 @@ describe("the Shadow control", () => {
     expect(plain).not.toContain("Drawn at");
   });
 
-  it("says a shadow won't scan under the blocks finish, and keeps the switch usable", () => {
+  it("under the blocks finish, says the shadow is drawn closer and lighter", () => {
+    const blocks = style({
+      finish: "blocks",
+      shadow: { ...SHADOW_PRESETS.soft },
+    });
+    // Black at 30%, 0.2 away: drawn at 20%, 0.15 away
+    expect(shadowDrawnAt(blocks)).toMatchObject({
+      opacity: expect.closeTo(SHADOW_BLOCKS_INK_SHARE, 6),
+      shift: { dx: SHADOW_BLOCKS_OFFSET_MAX, dy: SHADOW_BLOCKS_OFFSET_MAX },
+    });
+    expect(shadowSummary(blocks.shadow, "Off", blocks)).toBe("20%");
     const html = render({
       finish: "blocks",
+      shadow: { ...SHADOW_PRESETS.soft },
+    });
+    expect(html).toContain(
+      "Under the blocks finish a shadow is drawn at most 15% away",
+    );
+    expect(html).toContain("Drawn at 20% instead of 30%");
+    expect(html).toContain("Offset print");
+    expect(html).not.toContain("Won&#x27;t scan here");
+    // Only the shift moved: no opacity line
+    const close = render({
+      finish: "blocks",
+      shadow: { color: "#cccccc", opacity: 1, dx: 0.3, dy: 0.3 },
+    });
+    expect(close).toContain("at most 15% away");
+    expect(close).not.toContain("Drawn at");
+    // Within its range nothing is said
+    const asPicked = render({
+      finish: "blocks",
+      shadow: { color: "#cccccc", opacity: 1, dx: 0.1, dy: 0.1 },
+    });
+    expect(asPicked).not.toContain("at most 15% away");
+    expect(asPicked).not.toContain("Drawn at");
+  });
+
+  it("says why no shadow is drawn with star or circle-mixed dots under blocks, and keeps the switch usable", () => {
+    const html = render({
+      finish: "blocks",
+      bodyPattern: "star",
       shadow: { opacity: 1, color: "#5cd6ff" },
     });
     expect(html).toContain("Won&#x27;t scan here");
-    expect(html).toContain("blocks finish");
+    expect(html).toContain("with these dots under the blocks finish");
     expect(html).not.toContain("Offset print");
     expect(html).toContain('aria-checked="true"');
-    const off = render({ finish: "blocks" });
-    expect(off).toContain("disabled");
-    expect(render({ finish: "gloss", shadow: { opacity: 0.3 } })).toContain(
-      "Offset print",
+    // The switch's own attribute (its classes name `disabled:` states too)
+    const off = render({ finish: "blocks", bodyPattern: "circle-mixed" });
+    expect(off).toMatch(/role="switch"[^>]* disabled=""/);
+    const seeThrough = render({
+      finish: "blocks",
+      bgColor: "transparent",
+      shadow: {},
+    });
+    expect(seeThrough).toContain("on a picture or a see-through color");
+    expect(
+      render({
+        finish: "gloss",
+        bodyPattern: "star",
+        shadow: { opacity: 0.3 },
+      }),
+    ).toContain("Offset print");
+    expect(render({ finish: "blocks" })).not.toMatch(
+      /role="switch"[^>]* disabled=""/,
     );
   });
 

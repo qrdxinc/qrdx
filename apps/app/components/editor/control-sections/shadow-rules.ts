@@ -56,7 +56,7 @@ export function shadowDrawnAt(style: Partial<QRStyle>): {
 } | null {
   if (style.shadow === undefined) return null;
   const risk = getShadowRisk({ shadow: style.shadow, ...codeOf(style) });
-  if (!risk || risk.reason !== "adjusted") return null;
+  if (risk?.reason !== "adjusted") return null;
   return {
     opacity: risk.opacity,
     ink: risk.ink,

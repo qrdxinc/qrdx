@@ -353,8 +353,8 @@ export const SHADOW_INK_SHARE_DARK = 0.2;
  * each axis, its sliver within SHADOW_BLOCKS_INK_SHARE of the contrast
  * (SHADOW_BLOCKS_INK_SHARE_DARK where the background is darker than the
  * dots). Measured on every body shape, sharp and through the camera
- * model, jsQR and ZXing (tests/shadow-blocks.test.ts); circle-mixed and
- * star dots take no shadow under blocks.
+ * model, jsQR and ZXing (tests/shadow-blocks.test.ts); circle-mixed,
+ * pacman and star dots take no shadow under blocks.
  */
 export const SHADOW_BLOCKS_OFFSET_MAX = 0.15;
 export const SHADOW_BLOCKS_INK_SHARE = 0.2;

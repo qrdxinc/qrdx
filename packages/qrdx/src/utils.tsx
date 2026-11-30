@@ -1693,7 +1693,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     finish,
     bodyPattern,
   });
-  const darkShapes =(eyeFillRule: "evenodd" | "nonzero") => (
+  const darkShapes = (eyeFillRule: "evenodd" | "nonzero") => (
     <>
       {artLayer ? null : (finishedBody?.silhouette ?? dataCircles)}
       {finishedDecoration?.silhouette ?? decorationShapes}
