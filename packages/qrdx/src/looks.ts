@@ -4,6 +4,7 @@
 // scan score and editors share: each option's defaults and caps live here,
 // so a value outside its range draws as the nearest one that scans.
 import type {
+  BodyPattern,
   CornerEyeDotPattern,
   CornerEyePattern,
   EyePosition,
@@ -22,6 +23,9 @@ import {
   HALO_WIDTH_DEFAULT,
   HALO_WIDTH_MAX,
   HALO_WIDTH_MIN,
+  SHADOW_BLOCKS_INK_SHARE,
+  SHADOW_BLOCKS_INK_SHARE_DARK,
+  SHADOW_BLOCKS_OFFSET_MAX,
   SHADOW_COLOR_DEFAULT,
   SHADOW_INK_SHARE,
   SHADOW_INK_SHARE_DARK,
@@ -668,20 +672,52 @@ export function resolveHalo(
 // and a dark one is drawn more see-through, never below the plain range.
 // Where a paint can't be read (a picture, a see-through color) the plain
 // range is all that is drawn.
+//
+// Under the blocks finish the side faces already reach into the light
+// gaps, so the rule is tighter there and holds at every opacity: the copy
+// is shifted at most SHADOW_BLOCKS_OFFSET_MAX and its sliver stays within
+// SHADOW_BLOCKS_INK_SHARE of the contrast (SHADOW_BLOCKS_INK_SHARE_DARK on
+// a dark background), the default shadow included. Three dot shapes take
+// no shadow there, and neither does a code whose paints can't be read.
 
-/** The paints the shadow rule reads a code's colors from, and its finish. */
+/** The paints the shadow rule reads a code's colors from, its finish and dots. */
 type ShadowCode = Pick<
   QRProps,
-  "bgColor" | "fgColor" | "eyeColor" | "dotColor" | "eyeColors" | "finish"
+  | "bgColor"
+  | "fgColor"
+  | "eyeColor"
+  | "dotColor"
+  | "eyeColors"
+  | "finish"
+  | "bodyPattern"
 >;
 
 /**
- * The finish no shadow is drawn under: the blocks' side faces already
- * reach into the light gaps, and a copy shifted on top of them (at any
- * opacity, the default included) misses jsQR in sharp 14 px renders on
- * every body, measured 30 Nov 2026 (tests/shadow-ink.test.ts).
+ * The dot shapes that take no shadow under the blocks finish: there they
+ * read with little to spare, and a faint copy costs a sharp jsQR read
+ * (measured 30 Nov 2026). circle-mixed and star already miss one with no
+ * shadow at all, and a 5% to 10% grey copy 0.1 to 0.15 of a module away
+ * cost another (circle-mixed at 6 px, star at 20 px); pacman lost a 20 px
+ * read to the rule's own ink 0.1 of a module up and left, and a 9 px one to
+ * a 5% grey copy at 0.3. Every other body takes the blocks rule
+ * (tests/shadow-blocks.test.ts).
  */
-const SHADOWLESS_FINISH = "blocks";
+export const BLOCKS_SHADOWLESS_BODIES: ReadonlySet<BodyPattern> = new Set([
+  "circle-mixed",
+  "pacman",
+  "star",
+]);
+
+/** The ink shares the rule allows: on a light background, and on a dark one. */
+type InkShares = readonly [light: number, dark: number];
+const PLAIN_SHARES: InkShares = [SHADOW_INK_SHARE, SHADOW_INK_SHARE_DARK];
+const BLOCKS_SHARES: InkShares = [
+  SHADOW_BLOCKS_INK_SHARE,
+  SHADOW_BLOCKS_INK_SHARE_DARK,
+];
+
+/** True where the code is drawn with the blocks finish, the tighter rule. */
+const underBlocks = (code: ShadowCode | undefined) => code?.finish === "blocks";
 
 /**
  * The opaque colors of a paint (one, or every gradient stop), or null for
@@ -747,11 +783,15 @@ function inkOf(shadow: QRShadow): RGBAColor {
 /**
  * How far from the background, to each decoder, a sliver of ink may read
  * on this code: the ink share of the smallest contrast between a
- * background color and a dark color (SHADOW_INK_SHARE where the
- * background is the lighter of the two, SHADOW_INK_SHARE_DARK where the
- * modules are the light ones). Null where a paint can't be read.
+ * background color and a dark color (`shares[0]`, SHADOW_INK_SHARE, where
+ * the background is the lighter of the two, `shares[1]`,
+ * SHADOW_INK_SHARE_DARK, where the modules are the light ones). Null where
+ * a paint can't be read.
  */
-function inkBounds(code: ShadowCode): { lights: Lumas[]; room: Lumas } | null {
+function inkBounds(
+  code: ShadowCode,
+  shares: InkShares = PLAIN_SHARES
+): { lights: Lumas[]; room: Lumas } | null {
   const lights = opaqueColors(code.bgColor, DEFAULT_BGCOLOR)?.map(decoderLumas);
   const darks = darkColors(code)?.map(decoderLumas);
   if (!(lights && darks)) {
@@ -761,10 +801,7 @@ function inkBounds(code: ShadowCode): { lights: Lumas[]; room: Lumas } | null {
   for (const light of lights) {
     for (const dark of darks) {
       for (const decoder of [0, 1] as const) {
-        const share =
-          light[decoder] >= dark[decoder]
-            ? SHADOW_INK_SHARE
-            : SHADOW_INK_SHARE_DARK;
+        const share = light[decoder] >= dark[decoder] ? shares[0] : shares[1];
         room[decoder] = Math.min(
           room[decoder],
           share * Math.abs(light[decoder] - dark[decoder])
@@ -776,16 +813,13 @@ function inkBounds(code: ShadowCode): { lights: Lumas[]; room: Lumas } | null {
 }
 
 /**
- * The highest opacity the rule draws `ink` at on this code, never below
- * SHADOW_OPACITY_PLAIN: the sliver (the ink over the background at that
- * opacity) stays within the room every decoder has. The plain range alone
- * where a paint can't be read.
+ * The highest opacity at which `ink`'s sliver (the ink over the background
+ * at that opacity) stays within the room every decoder has in `bounds`.
  */
-function inkCeiling(ink: RGBAColor, code: ShadowCode): number {
-  const bounds = inkBounds(code);
-  if (!bounds) {
-    return SHADOW_OPACITY_PLAIN;
-  }
+function roomCeiling(
+  ink: RGBAColor,
+  bounds: { lights: Lumas[]; room: Lumas }
+): number {
   const lumas = decoderLumas(ink);
   let ceiling = SHADOW_OPACITY_MAX;
   for (const light of bounds.lights) {
@@ -796,7 +830,20 @@ function inkCeiling(ink: RGBAColor, code: ShadowCode): number {
       }
     }
   }
-  return Math.max(SHADOW_OPACITY_PLAIN, Math.min(SHADOW_OPACITY_MAX, ceiling));
+  return Math.min(SHADOW_OPACITY_MAX, ceiling);
+}
+
+/**
+ * The highest opacity the rule draws `ink` at on this code, never below
+ * SHADOW_OPACITY_PLAIN: the sliver stays within the room every decoder
+ * has. The plain range alone where a paint can't be read.
+ */
+function inkCeiling(ink: RGBAColor, code: ShadowCode): number {
+  const bounds = inkBounds(code);
+  if (!bounds) {
+    return SHADOW_OPACITY_PLAIN;
+  }
+  return Math.max(SHADOW_OPACITY_PLAIN, roomCeiling(ink, bounds));
 }
 
 /** The shadow's opacity as picked, in range (the default when unset). */
@@ -812,9 +859,11 @@ function pickedOpacity(shadow: QRShadow): number {
 /**
  * The closest color to `color` that the rule draws at `opacity` on this
  * code (its hue kept, its lightness moved toward the background), or null:
- * no ink reads at that opacity here (a paint can't be read, or the
- * background's colors leave no common room), or `opacity` is in the plain
- * range, where every color is drawn as picked.
+ * no ink reads at that opacity here (a paint can't be read, the
+ * background's colors leave no common room, or the code takes no shadow),
+ * or `opacity` is in the plain range, where every color is drawn as
+ * picked (except under the blocks finish, whose rule holds at every
+ * opacity).
  */
 export function fitShadowInk(
   color: string | undefined,
@@ -822,10 +871,11 @@ export function fitShadowInk(
   code: ShadowCode
 ): string | null {
   const picked = pickedOpacity({ opacity });
-  if (picked <= SHADOW_OPACITY_PLAIN) {
+  const blocks = underBlocks(code);
+  if (blocks ? blocksRefusal(code) : picked <= SHADOW_OPACITY_PLAIN) {
     return null;
   }
-  const bounds = inkBounds(code);
+  const bounds = inkBounds(code, blocks ? BLOCKS_SHARES : PLAIN_SHARES);
   if (!bounds) {
     return null;
   }
@@ -848,12 +898,17 @@ export function fitShadowInk(
 }
 
 export interface ShadowAdjustment {
-  /** The copy is drawn more see-through than picked */
+  /** The copy is drawn more see-through than picked, or closer */
   reason: "adjusted";
   /** The opacity the copy is drawn at */
   opacity: number;
   /** The closest ink that would be drawn at the picked opacity, if any */
   ink: string | null;
+  /**
+   * The shift the copy is drawn at, where the blocks finish brought it
+   * closer than picked (SHADOW_BLOCKS_OFFSET_MAX); unset otherwise
+   */
+  shift?: { dx: number; dy: number };
   message: string;
   fix: string;
 }
@@ -861,6 +916,12 @@ export interface ShadowAdjustment {
 export interface ShadowRefusal {
   /** Which part of the design refuses a shadow */
   reason: "blocks";
+  /**
+   * Why the blocks finish takes none here: the dot shape
+   * (BLOCKS_SHADOWLESS_BODIES), or colors the rule can't read (a picture,
+   * a see-through color)
+   */
+  cause: "dots" | "colors";
   message: string;
   fix: string;
 }
@@ -869,6 +930,34 @@ export interface ShadowRefusal {
 export type ShadowRisk = ShadowAdjustment | ShadowRefusal;
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
+
+/**
+ * Why no shadow is drawn on this code under the blocks finish, or null
+ * where the blocks rule draws one (and for any other finish).
+ */
+function blocksRefusal(code: ShadowCode): ShadowRefusal | null {
+  if (!underBlocks(code)) {
+    return null;
+  }
+  if (code.bodyPattern && BLOCKS_SHADOWLESS_BODIES.has(code.bodyPattern)) {
+    return {
+      reason: "blocks",
+      cause: "dots",
+      message: `A shadow isn't drawn with ${code.bodyPattern} dots under the blocks finish: they already read with little to spare there, and even a faint copy is missed by strict decoders`,
+      fix: "Pick another dot shape or finish to show the shadow, or turn the shadow off",
+    };
+  }
+  if (!inkBounds(code, BLOCKS_SHARES)) {
+    return {
+      reason: "blocks",
+      cause: "colors",
+      message:
+        "A shadow isn't drawn under the blocks finish on a picture or a see-through color: the rule that keeps it scannable there reads the code's colors",
+      fix: "Use solid colors or gradients for the background and the dots, or another finish",
+    };
+  }
+  return null;
+}
 
 /**
  * How a shadow's opacity was moved on this code, or null when it is drawn
@@ -880,61 +969,91 @@ const percent = (share: number) => `${Math.round(share * 100)}%`;
 export function getShadowRisk(
   props: Pick<QRProps, "shadow"> & ShadowCode
 ): ShadowRisk | null {
-  if (props.shadow && props.finish === SHADOWLESS_FINISH) {
-    return {
-      reason: "blocks",
-      message:
-        "A shadow isn't drawn under the blocks finish: the blocks' side faces already reach into the gaps between the dots, and a copy shifted on top of them is missed by strict decoders on screens and in sharp prints",
-      fix: "Pick another finish to show the shadow, or turn the shadow off",
-    };
+  const refusal = props.shadow ? blocksRefusal(props) : null;
+  if (refusal) {
+    return refusal;
   }
   const drawn = resolveShadow(props.shadow, props);
   if (!(props.shadow && drawn)) {
     return null;
   }
   const picked = pickedOpacity(props.shadow);
-  if (drawn.opacity >= picked - LUMA_SLACK) {
+  const lowered = drawn.opacity < picked - LUMA_SLACK;
+  const asked = { dx: shiftOf(props.shadow.dx), dy: shiftOf(props.shadow.dy) };
+  const closer = drawn.dx !== asked.dx || drawn.dy !== asked.dy;
+  if (!(lowered || closer)) {
     return null;
   }
-  const ink = fitShadowInk(props.shadow.color, picked, props);
+  const ink = lowered ? fitShadowInk(props.shadow.color, picked, props) : null;
+  const blocks = underBlocks(props);
+  const how = [
+    lowered && `at ${percent(drawn.opacity)} instead of ${percent(picked)}`,
+    closer &&
+      `at most ${SHADOW_BLOCKS_OFFSET_MAX} of a module away instead of ${Math.max(Math.abs(asked.dx), Math.abs(asked.dy))}`,
+  ].filter(Boolean);
+  const why = blocks
+    ? "the blocks' side faces already reach into the gaps between the dots, so a shadow there stays close and light"
+    : "an ink this dark would cover the light dots next to the dark ones";
+  let fix = "Pick another finish to have the shadow drawn as picked";
+  if (lowered) {
+    const lighter = ink
+      ? `pick a lighter ink, such as ${ink}`
+      : "pick a lighter ink";
+    fix = `To have it drawn at ${percent(picked)}, ${lighter}`;
+  }
   return {
     reason: "adjusted",
     opacity: drawn.opacity,
     ink,
-    message: `Shadow drawn at ${percent(drawn.opacity)} instead of ${percent(picked)} so the code still scans: an ink this dark would cover the light dots next to the dark ones`,
-    fix: ink
-      ? `To have it drawn at ${percent(picked)}, pick a lighter ink, such as ${ink}`
-      : `To have it drawn at ${percent(picked)}, pick a lighter ink`,
+    ...(closer && { shift: { dx: drawn.dx, dy: drawn.dy } }),
+    message: `Shadow drawn ${how.join(" and ")} so the code still scans: ${why}`,
+    fix,
   };
 }
 
+/** A shift as picked, in range (the default when unset). */
+const shiftOf = (value: number | undefined) =>
+  clamp(value, SHADOW_OFFSET_DEFAULT, -SHADOW_OFFSET_MAX, SHADOW_OFFSET_MAX);
+
 /**
  * A shadow with its defaults filled in and its shift and opacity in range;
- * null without one, when it wouldn't move (dx and dy both 0), or under
- * the blocks finish, which takes no shadow (getShadowRisk says so). With
- * `code`, the opacity is the one drawn on that code: as picked up to
- * SHADOW_OPACITY_PLAIN, and above it as opaque as the ink rule allows
- * (getShadowRisk says how far it was moved).
+ * null without one, or when it wouldn't move (dx and dy both 0). With
+ * `code`, it is the shadow drawn on that code: up to SHADOW_OPACITY_PLAIN
+ * as picked, and above it as opaque as the ink rule allows; under the
+ * blocks finish shifted at most SHADOW_BLOCKS_OFFSET_MAX and as opaque as
+ * the blocks rule allows at any opacity, or null where that finish takes
+ * no shadow (getShadowRisk says how it was moved, or why there is none).
  */
 export function resolveShadow(
   shadow: QRShadow | undefined,
   code?: ShadowCode
 ): { color: string; opacity: number; dx: number; dy: number } | null {
-  if (!shadow || code?.finish === SHADOWLESS_FINISH) {
+  if (!shadow) {
     return null;
   }
-  const shift = (value: number | undefined) =>
-    clamp(value, SHADOW_OFFSET_DEFAULT, -SHADOW_OFFSET_MAX, SHADOW_OFFSET_MAX);
-  const dx = shift(shadow.dx);
-  const dy = shift(shadow.dy);
+  const blocks = code && underBlocks(code) ? code : null;
+  if (blocks && blocksRefusal(blocks)) {
+    return null;
+  }
+  const near = (value: number) =>
+    blocks
+      ? clamp(value, 0, -SHADOW_BLOCKS_OFFSET_MAX, SHADOW_BLOCKS_OFFSET_MAX)
+      : value;
+  const dx = near(shiftOf(shadow.dx));
+  const dy = near(shiftOf(shadow.dy));
   if (dx === 0 && dy === 0) {
     return null;
   }
   const picked = pickedOpacity(shadow);
-  const opacity =
-    code && picked > SHADOW_OPACITY_PLAIN
-      ? Math.min(picked, inkCeiling(inkOf(shadow), code))
-      : picked;
+  let opacity = picked;
+  if (blocks) {
+    const bounds = inkBounds(blocks, BLOCKS_SHARES);
+    const ceiling = bounds ? roomCeiling(inkOf(shadow), bounds) : picked;
+    // An ink at the edge is drawn as picked, not a rounding error below it
+    opacity = ceiling >= picked - LUMA_SLACK ? picked : ceiling;
+  } else if (code && picked > SHADOW_OPACITY_PLAIN) {
+    opacity = Math.min(picked, inkCeiling(inkOf(shadow), code));
+  }
   return {
     color: shadow.color || SHADOW_COLOR_DEFAULT,
     opacity,

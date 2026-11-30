@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { getSolidColor, resolveShadow } from "qrdx";
 import {
   type QRShadow,
+  SHADOW_BLOCKS_OFFSET_MAX,
   SHADOW_COLOR_DEFAULT,
   SHADOW_OFFSET_DEFAULT,
   SHADOW_OFFSET_MAX,
@@ -57,15 +58,22 @@ export function shadowValues(shadow: QRShadow): {
 
 /**
  * The collapsed section's summary: the opacity the engine draws (on
- * `code`'s colors, where a dark ink is drawn lower than picked), or `off`
- * when it draws nothing (no shadow, or a shift of 0 both ways).
+ * `code`'s colors, finish and dots, where a dark ink is drawn lower than
+ * picked), or `off` when it draws nothing (no shadow, a shift of 0 both
+ * ways, or a code the blocks finish draws none on).
  */
 export function shadowSummary(
   shadow: QRShadow | undefined,
   off: string,
   code?: Pick<
     QRStyle,
-    "bgColor" | "fgColor" | "eyeColor" | "dotColor" | "eyeColors"
+    | "bgColor"
+    | "fgColor"
+    | "eyeColor"
+    | "dotColor"
+    | "eyeColors"
+    | "finish"
+    | "bodyPattern"
   >,
 ): string {
   const drawn = resolveShadow(shadow, code);
@@ -180,15 +188,18 @@ export function ShadowControl({
   const t = useTranslations("editor.controlSections.shadowSection");
   const tiles = useTranslations("editor.controlSections.optionTiles");
   const switchId = useId();
-  // Why the engine draws no shadow here (the blocks finish takes none)
+  // Why the engine draws no shadow here (under blocks, with these dots or colors)
   const refusal = shadowRefusal(style);
   const shadow = style.shadow && !refusal ? shadowValues(style.shadow) : null;
   const on = shadow !== null;
   const set = (change: NonNullable<QRStyle["shadow"]>) =>
     onChange({ ...style.shadow, ...change });
   const preset = shadowPresetOf(style.shadow);
-  // The opacity drawn where the engine lowered a dark ink, and a lighter one
+  // The opacity drawn where the engine lowered a dark ink, and a lighter
+  // one; under blocks, whether it drew the copy closer than picked
   const drawn = on ? shadowDrawnAt(style) : null;
+  const lowered =
+    drawn !== null && shadow !== null && drawn.opacity < shadow.opacity;
   const presets: { id: ShadowPreset; label: string }[] = [
     { id: "soft", label: t("softShadow") },
     { id: "print", label: t("offsetPrint") },
@@ -211,7 +222,9 @@ export function ShadowControl({
       {refusal ? (
         <p className="text-xs text-pretty">
           <span className="font-medium">{tiles("wontScanHere")}</span>{" "}
-          <span className="text-muted-foreground">{t("blocksFinish")}</span>
+          <span className="text-muted-foreground">
+            {t(refusal.cause === "dots" ? "blocksDots" : "blocksColors")}
+          </span>
         </p>
       ) : (
         <p className="text-muted-foreground text-xs text-pretty">
@@ -264,7 +277,17 @@ export function ShadowControl({
               }
               value={shadow.color}
             />
-            {drawn && (
+            {drawn?.shift && (
+              <p
+                className="text-muted-foreground text-xs text-pretty"
+                data-shadow-shift={SHADOW_BLOCKS_OFFSET_MAX}
+              >
+                {t("blocksCloser", {
+                  max: `${percent(SHADOW_BLOCKS_OFFSET_MAX)}%`,
+                })}
+              </p>
+            )}
+            {drawn && lowered && (
               <p
                 className="flex flex-wrap items-center gap-2 text-xs"
                 data-shadow-drawn={drawn.opacity}
