@@ -13,8 +13,6 @@ import {
   type TranslationMemory,
 } from "@/lib/i18n/content";
 import { CONTENT_SOURCES, contentEnglish } from "@/lib/i18n/content-sources";
-import { topicForDeployment } from "@/lib/seo-content/availability";
-import { INDUSTRY_GROUPS } from "@/lib/seo-content/industries";
 
 const sample = {
   slug: "cafes",
@@ -145,18 +143,19 @@ describe("the content sources", () => {
   it("have unique namespaces and plenty of copy", () => {
     const namespaces = CONTENT_SOURCES.map((source) => source.namespace);
     expect(new Set(namespaces).size).toBe(namespaces.length);
-    expect(strings.length).toBeGreaterThan(1000);
+    expect(strings.length).toBeGreaterThan(200);
     for (const { english } of strings) expect(isCopy(english)).toBe(true);
   });
 
-  it("include the wording a deployment without custom domains renders", () => {
-    const english = new Set(strings.map((entry) => entry.english));
-    for (const group of INDUSTRY_GROUPS) {
-      for (const topic of group.items) {
-        const stripped = topicForDeployment(topic, { customDomains: false });
-        for (const tip of stripped.tips) expect(english).toContain(tip);
-      }
-    }
+  it("are this app's own pages only, none of the marketing pages'", () => {
+    // The app's navigation, the editor's type picker, /mcp and /ai/art. The
+    // marketing site translates its own pages' copy.
+    expect(CONTENT_SOURCES.map((source) => source.namespace)).toEqual([
+      "appNav",
+      "contentTypes",
+      "mcp",
+      "aiArt",
+    ]);
   });
 });
 

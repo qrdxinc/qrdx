@@ -610,15 +610,19 @@ async function testSeo() {
       problems.push(`origins: ${[...origins].join(", ")}`);
     if (new Set(locs).size !== locs.length) problems.push("duplicate URLs");
     const paths = new Set(locs.map((loc) => new URL(loc).pathname));
+    // This app's own pages only (app/sitemap.ts); the marketing pages are in
+    // the marketing site's sitemaps.
     for (const path of [
-      "/",
       "/playground",
-      "/pricing",
+      "/mcp",
+      "/scan",
+      "/community",
       ...((await servesDocs()) ? ["/docs"] : []),
-      "/blog",
-      "/customers",
     ]) {
       if (!paths.has(path)) problems.push(`missing ${path}`);
+    }
+    for (const path of ["/", "/pricing", "/blog", "/customers"]) {
+      if (paths.has(path)) problems.push(`lists ${path}`);
     }
     return [
       problems.length === 0,

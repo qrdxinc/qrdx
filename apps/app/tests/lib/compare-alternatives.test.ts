@@ -7,7 +7,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/content-source", () => ({
+vi.mock("@/lib/marketing-content-source", () => ({
   compareSource: { getPage: () => null },
 }));
 
@@ -194,7 +194,7 @@ describe("copy around the lists", () => {
   });
 
   it("doesn't offer a Canva app that isn't in Canva's marketplace", () => {
-    // app/[lang]/(home)/plugins/plugin-data.ts has no storeUrl for Canva.
+    // lib/plugins.ts has no storeUrl for Canva.
     expect(read("canva-qr.mdx")).not.toMatch(/Canva app|Apps Marketplace/i);
   });
 });

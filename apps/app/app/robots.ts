@@ -15,8 +15,10 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: DISALLOW,
     })),
-    // The marketing site's own sitemaps, for the groups whose pages it
-    // lists itself (app/sitemap.ts leaves them out then).
+    // This app's own pages (app/sitemap.ts), then the marketing site's
+    // sitemaps for the groups it serves here: its pages are listed there
+    // only (/sitemap-site.xml, in `agents`, has the ones no group sitemap
+    // lists).
     sitemap: [
       new URL("/sitemap.xml", baseUrl).toString(),
       // The community's item pages and profiles

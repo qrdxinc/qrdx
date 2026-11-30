@@ -5,7 +5,7 @@ import { BlogList } from "@/components/sections/blog/blog-list";
 import { BlogPrinted } from "@/components/sections/blog/blog-printed";
 import { ContentHero } from "@/components/sections/blog/content-hero";
 import { isCategorySlug, SLUG_TO_CATEGORY } from "@/lib/blog-constants";
-import { blogCategoriesSource } from "@/lib/content-source";
+import { blogCategoriesSource } from "@/lib/marketing-content-source";
 import { createMetadata } from "@/lib/metadata";
 import { buildTimeParams } from "@/lib/static-params";
 import {

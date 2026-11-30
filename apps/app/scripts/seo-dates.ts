@@ -10,15 +10,8 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import path from "node:path";
-import { industries, placements } from "@/lib/seo-content";
 import { gitLastModified, withoutGitEnv } from "@/lib/seo-dates";
-import {
-  HOSTED_TYPES_SOURCE,
-  INTEGRATION_SOURCES,
-  PAGE_SOURCES,
-  QR_TYPES_SOURCE,
-  seoGroupSource,
-} from "@/lib/seo-page-sources";
+import { PAGE_SOURCES } from "@/lib/seo-page-sources";
 
 const app = path.resolve(import.meta.dirname, "..");
 const out = path.join(app, "lib/seo-file-dates.json");
@@ -38,23 +31,14 @@ if (git(["rev-parse", "--is-shallow-repository"]) !== "false") {
 }
 
 /**
- * English MDX pages in the content folders the sitemap reads git dates for.
+ * English MDX pages in the content folder the sitemap reads git dates for.
  * The docs' are the docs site's (`bun run --filter docs seo:dates`).
  */
-const content = git(["ls-files", "content/legal", "content/compare"])
+const content = git(["ls-files", "content/legal"])
   .split("\n")
   .filter((file) => file.endsWith(".mdx"));
 
-const listed = [
-  QR_TYPES_SOURCE,
-  HOSTED_TYPES_SOURCE,
-  ...Object.values(PAGE_SOURCES).flat(),
-  ...[industries, placements].flatMap((collection) =>
-    collection.groups.map((group) => seoGroupSource(collection, group.id)),
-  ),
-  ...INTEGRATION_SOURCES,
-  ...content,
-];
+const listed = [...Object.values(PAGE_SOURCES).flat(), ...content];
 
 // A file can hold the copy of more than one page.
 const files = [...new Set(listed)];

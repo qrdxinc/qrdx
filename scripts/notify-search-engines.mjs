@@ -29,11 +29,13 @@
 //       the Google service account see the property and when Google last
 //       read each sitemap
 //
-// "The sitemap" is every sitemap robots.txt lists: the main app's
-// /sitemap.xml and the marketing site's own (/qr-code-generator/sitemap.xml
-// and the rest, for the groups it serves; apps/app/app/robots.ts), read as
-// one list. A sitemap that can't be read is a warning, and its pages aren't
-// sent that run.
+// "The sitemap" is every sitemap robots.txt lists, read as one list: the
+// main app's /sitemap.xml (its own pages and the docs) and the marketing
+// site's own, for the groups it serves (apps/app/app/robots.ts):
+// /sitemap-site.xml (the home page, /pricing, /tools, /guarantee and its
+// other pages no group sitemap lists), /qr-code-generator/sitemap.xml and the
+// rest. A sitemap that can't be read is a warning, and its pages aren't sent
+// that run.
 //
 // Bing's URL API takes about 100 URLs a day, so what it gets is chosen
 // (bingUrls): the priority pages first (IMPORTANT_PATHS, every blog post
@@ -57,8 +59,15 @@ import { parseArgs } from "node:util";
 export const SITE = "https://qrdx.dev";
 /** Lists the sitemaps; read first. */
 export const ROBOTS_URL = `${SITE}/robots.txt`;
-/** The main app's sitemap: the one read when robots.txt can't be. */
+/** The main app's sitemap: its own pages and the docs. */
 export const SITEMAP_URL = `${SITE}/sitemap.xml`;
+/**
+ * The marketing site's sitemap of the pages no group sitemap lists: the home
+ * page, /pricing, /tools, /guarantee and most of IMPORTANT_PATHS.
+ */
+export const SITE_SITEMAP_URL = `${SITE}/sitemap-site.xml`;
+/** What's read when robots.txt can't say: those two. */
+export const FALLBACK_SITEMAPS = [SITEMAP_URL, SITE_SITEMAP_URL];
 
 /**
  * The IndexNow key. apps/app/public/<key>.txt serves it, which proves the
@@ -539,27 +548,28 @@ async function request(url, init = {}) {
   };
 }
 
-/** The sitemaps robots.txt lists, or /sitemap.xml alone when it can't say. */
+/** The sitemaps robots.txt lists, or FALLBACK_SITEMAPS when it can't say. */
 export async function listSitemaps() {
+  const fallback = FALLBACK_SITEMAPS.join(" and ");
   let robots;
   try {
     robots = await request(ROBOTS_URL);
   } catch (error) {
     warn(
-      `Couldn't read ${ROBOTS_URL} (${error.message}); reading ${SITEMAP_URL} only.`
+      `Couldn't read ${ROBOTS_URL} (${error.message}); reading ${fallback} only.`
     );
-    return [SITEMAP_URL];
+    return [...FALLBACK_SITEMAPS];
   }
   if (!robots.ok) {
     warn(
-      `${ROBOTS_URL} answered HTTP ${robots.status}; reading ${SITEMAP_URL} only.`
+      `${ROBOTS_URL} answered HTTP ${robots.status}; reading ${fallback} only.`
     );
-    return [SITEMAP_URL];
+    return [...FALLBACK_SITEMAPS];
   }
   const listed = parseRobotsSitemaps(robots.text);
   if (listed.length === 0) {
-    warn(`${ROBOTS_URL} lists no sitemaps; reading ${SITEMAP_URL} only.`);
-    return [SITEMAP_URL];
+    warn(`${ROBOTS_URL} lists no sitemaps; reading ${fallback} only.`);
+    return [...FALLBACK_SITEMAPS];
   }
   return listed;
 }
@@ -1009,7 +1019,7 @@ const FAILURES_SHOWN = 5;
  * doesn't answer 200, or an engine rejects its key or the site.
  */
 export async function checkSetup(results) {
-  let sitemaps = [SITEMAP_URL];
+  let sitemaps = [...FALLBACK_SITEMAPS];
   let pages = false;
   let sampled = false;
   try {

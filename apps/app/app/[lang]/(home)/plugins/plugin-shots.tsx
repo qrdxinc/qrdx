@@ -3,9 +3,9 @@
 import { cn } from "@repo/design-system/lib/utils";
 import Image from "next/image";
 import { useState } from "react";
-import type { PluginShot } from "./plugin-data";
+import type { PluginShot } from "@/lib/plugins";
 
-// A plugin's real screenshots (./plugin-data.ts): one at a time, with
+// A plugin's real screenshots (lib/plugins.ts): one at a time, with
 // thumbnails to switch when there are more. They all share one grid cell at
 // the height of the widest, a narrower one centred, so switching never moves
 // the page; each keeps its width and height, so nothing shifts as it loads.
