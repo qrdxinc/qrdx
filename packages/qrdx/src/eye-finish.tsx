@@ -100,7 +100,8 @@ type DrawnFinish = Exclude<ModuleFinish, "flat">;
  * Eye frames and centres that stay flat under a finish, per finish: with
  * them finished, decoders missed reads (jsQR or ZXing through the camera
  * model) that the same code reads with flat eyes
- * (tests/catalog-finish-eyes-*.test.ts, 30 Nov 2026). Mostly centres with a
+ * (tests/catalog-finish-eyes-*.test.ts and tests/finish-eyes.test.ts' sharp
+ * renders, 30 Nov 2026). Mostly centres with a
  * sharp corner (diya-reverse, message-reverse, rounded-triangle) and round
  * or pointed frames (circle, message). Keycap keeps every eye flat.
  */
@@ -122,7 +123,7 @@ export const FLAT_EYE_CENTRES: Record<
   clay: ["diya-reverse", "message-reverse"],
   keycap: CORNER_EYE_DOT_PATTERNS,
   studs: ["diya-reverse"],
-  blocks: ["hexagon"],
+  blocks: ["hexagon", "cushion"],
 };
 
 /**

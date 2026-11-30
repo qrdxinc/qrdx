@@ -3,6 +3,7 @@
 // what stays flat, and that no layer reaches the finder's light gaps. The
 // decode bar (every finish × every eye frame × every centre) is in
 // tests/catalog-finish-eyes-*.test.ts.
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { generateCornerDotPath } from "../src/corner-dot";
 import { generateCornerSquarePath } from "../src/corner-eye";
@@ -23,8 +24,12 @@ import {
   RETIRED_CORNER_EYE_DOT_PATTERNS,
   RETIRED_CORNER_EYE_PATTERNS,
 } from "../types/constants";
+import type { CornerEyeDotPattern } from "../types/corner-dot";
+import type { CornerEyePattern } from "../types/corner-eye";
 import { MODULE_FINISHES } from "../types/module-finish";
 import { VALUE } from "./support/catalog";
+import { childReads } from "./support/child-reads";
+import { withFlatEyes } from "./support/finish-eyes";
 import { renderSvg, symbolSize } from "./support/qr";
 import { rasterizeSvg } from "./support/raster";
 
@@ -362,5 +367,72 @@ describe("no eye layer reaches the finder's light gaps", () => {
         });
       }
     }
+  );
+});
+
+/** jsQR and ZXing reads of codes drawn sharp by resvg, in one child. */
+const READER = fileURLToPath(
+  new URL("./support/halo-reads.mjs", import.meta.url)
+);
+
+describe("finished eyes drawn sharp, read by jsQR and ZXing", () => {
+  const sizes = [4, 6, 9, 14] as const;
+  const pairs: [CornerEyePattern, CornerEyeDotPattern][] = [
+    ...CORNER_EYE_PATTERNS.map(
+      (frame): [CornerEyePattern, CornerEyeDotPattern] => [frame, "square"]
+    ),
+    ...CORNER_EYE_DOT_PATTERNS.filter((centre) => centre !== "square").map(
+      (centre): [CornerEyePattern, CornerEyeDotPattern] => ["square", centre]
+    ),
+  ];
+
+  it.each(ON_EYES)(
+    "%s loses no sharp read the flat eyes make",
+    (finish) => {
+      const props = (frame: CornerEyePattern, centre: CornerEyeDotPattern) => ({
+        value: VALUE,
+        size: 256,
+        level: "M" as const,
+        margin: 4,
+        bodyPattern: "square" as const,
+        fgColor: "#1d4ed8",
+        cornerEyePattern: frame,
+        cornerEyeDotPattern: centre,
+        finish,
+      });
+      const jobs = pairs.flatMap(([frame, centre]) => {
+        const finished = renderSvg(props(frame, centre));
+        const flatEyes = withFlatEyes(finish, () =>
+          renderSvg(props(frame, centre))
+        );
+        return [flatEyes, finished].flatMap((svg) =>
+          sizes.map((modulePx) => ({ svg, page: "#ffffff", modulePx }))
+        );
+      });
+      const reads = childReads<[boolean, boolean][]>(READER, {
+        value: VALUE,
+        modules: symbolSize(VALUE, "M") + 8,
+        jobs,
+      });
+      const lost: string[] = [];
+      let at = 0;
+      for (const [frame, centre] of pairs) {
+        const flat = reads.slice(at, at + sizes.length);
+        const now = reads.slice(at + sizes.length, at + 2 * sizes.length);
+        at += 2 * sizes.length;
+        for (const [i, modulePx] of sizes.entries()) {
+          const [jsqrFlat, zxingFlat] = flat[i] ?? [];
+          const [jsqrNow, zxingNow] = now[i] ?? [];
+          if (jsqrFlat && !jsqrNow) {
+            lost.push(`${frame} frame, ${centre} centre: jsQR@${modulePx}`);
+          }
+          if (zxingFlat && !zxingNow) {
+            lost.push(`${frame} frame, ${centre} centre: ZXing@${modulePx}`);
+          }
+        }
+      }
+      expect(lost).toEqual([]);
+    },
+    180_000
   );
 });
