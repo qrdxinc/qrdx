@@ -485,14 +485,14 @@ interface Layer {
 }
 
 /** How far a gloss module's darker lower edge shows, in modules. */
-const GLOSS_EDGE = 0.08;
+export const GLOSS_EDGE = 0.08;
 /** Size and lift of the gloss spot, relative to the module. */
-const GLOSS_SPOT = 0.42;
-const GLOSS_LIFT = 0.17;
+export const GLOSS_SPOT = 0.42;
+export const GLOSS_LIFT = 0.17;
 /** A clay module's drop shadow shift, in modules. */
-const CLAY_SHADOW: Point = [0.12, 0.15];
+export const CLAY_SHADOW: Point = [0.12, 0.15];
 /** Size of a clay module's lighter centre, relative to the module. */
-const CLAY_CENTRE = 0.6;
+export const CLAY_CENTRE = 0.6;
 /** A keycap's base shrinks to this for the gap between keys. */
 const KEYCAP_BASE = 0.9;
 /**
@@ -501,17 +501,17 @@ const KEYCAP_BASE = 0.9;
  */
 const KEYCAP_ROOM = 0.1;
 /** Size and lift of a keycap's top face, relative to its base. */
-const KEYCAP_TOP = 0.58;
-const KEYCAP_LIFT = 0.06;
+export const KEYCAP_TOP = 0.58;
+export const KEYCAP_LIFT = 0.06;
 /** A stud's radius and its rim's radius, in modules, and the rim's shift. */
-const STUD_RADIUS = 0.2;
-const STUD_RIM = 0.24;
-const STUD_RIM_SHIFT: Point = [0.03, 0.04];
-const STUD_LIFT = 0.02;
+export const STUD_RADIUS = 0.2;
+export const STUD_RIM = 0.24;
+export const STUD_RIM_SHIFT: Point = [0.03, 0.04];
+export const STUD_LIFT = 0.02;
 /** How far a block's side faces reach down and right, in modules. */
 export const BLOCK_DEPTH = 0.2;
 /** Copies of the top face that sweep out the side faces. */
-const BLOCK_STEPS = 3;
+export const BLOCK_STEPS = 3;
 
 function finishLayers(
   finish: ModuleFinish,
