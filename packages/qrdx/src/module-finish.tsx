@@ -768,7 +768,9 @@ export function finishEyePair(
   const pairs = FLAT_FINISH_EYE_PAIRS[finish];
   for (const position of EYE_POSITIONS) {
     const eye = eyeShapeOf(eyes, position);
-    if (pairs.some(([outer, inner]) => eye.outer === outer && eye.inner === inner)) {
+    if (
+      pairs.some(([outer, inner]) => eye.outer === outer && eye.inner === inner)
+    ) {
       return eye;
     }
   }
@@ -802,8 +804,7 @@ export interface FinishRisk {
  * modes draw their own body and ignore the finish, which is no risk.
  */
 export function getFinishRisk(
-  props: Pick<QRProps, "finish" | "fgColor" | "bgColor" | "art"> &
-    EyeShapeProps
+  props: Pick<QRProps, "finish" | "fgColor" | "bgColor" | "art"> & EyeShapeProps
 ): FinishRisk | null {
   if (!props.finish || props.finish === "flat" || props.art) {
     return null;
