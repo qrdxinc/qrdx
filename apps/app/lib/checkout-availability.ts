@@ -8,8 +8,8 @@ import { BILLING_INTERVALS, type PaidPlan, PRICING } from "@/lib/pricing";
 /**
  * Paid plans checkout can sell on this deployment right now: Polar is
  * configured and the plan has a product for at least one billing period.
- * The pricing page shows "Coming soon" for the others (pricing-section.tsx),
- * so in-app upgrade buttons leave them out too.
+ * The pricing page (the marketing site's) shows "Coming soon" for the
+ * others, so in-app upgrade buttons leave them out too.
  */
 export function getCheckoutOpen(): CheckoutOpen {
   const open = (plan: PaidPlan) =>

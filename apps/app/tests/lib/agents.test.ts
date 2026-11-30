@@ -17,7 +17,6 @@ import {
   type LlmsTxtInput,
 } from "@/lib/agents/llms-txt";
 import { mcpMarkdown } from "@/lib/agents/markdown-pages";
-import { pricingMarkdown } from "@/lib/agents/pricing-markdown";
 import { AI_CRAWLERS, DISALLOW } from "@/lib/agents/robots-rules";
 import {
   aiCatalog,
@@ -27,7 +26,6 @@ import {
   serverCard,
 } from "@/lib/agents/well-known";
 import { MCP_PUBLIC_URL } from "@/lib/mcp-clients";
-import { PLAN_LIMITS } from "@/lib/plans";
 import { formatPrice, PRICING } from "@/lib/pricing";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
 
@@ -401,21 +399,6 @@ describe("discovery documents", () => {
 });
 
 describe("Markdown versions of pages", () => {
-  it("renders pricing from the plan data", () => {
-    const text = pricingMarkdown({
-      origin: LOCAL,
-      limits: PLAN_LIMITS,
-      offered: {},
-      faqs: [{ question: "Q?", answer: "{facts.frames} frames." }],
-    });
-    expect(text).toMatch(/^# QRdx pricing\n/);
-    for (const heading of ["### Free", "### Pro", "### Business"]) {
-      expect(text).toContain(heading);
-    }
-    expect(text).toContain("| Feature | Free | Pro | Business |");
-    expect(text).toContain(`${PRODUCT_FACTS.frames} frames.`);
-  });
-
   it("renders the MCP page with every tool and install path", () => {
     const text = mcpMarkdown(LOCAL);
     expect(text).toContain(`\`${MCP_PUBLIC_URL}\``);

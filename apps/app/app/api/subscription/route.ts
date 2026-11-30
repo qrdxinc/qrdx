@@ -17,8 +17,8 @@ import type { SubscriptionSummary } from "@/types/subscription";
 // The signed-in visitor's subscription: the AI request allowance
 // (lib/hooks/use-subscription.ts) and their own plan, which /pricing reads in
 // the browser where the page has no plan of its own (the marketing site's
-// copy; components/sections/pricing-section.tsx), plus the currency checkout
-// would charge them (the in-app upgrade buttons, components/billing). Only
+// plan cards), plus the currency checkout would charge them (the in-app
+// upgrade buttons, components/billing). Only
 // this app's own pages call it (a same-origin fetch), so another site's page
 // is refused, and no cache keeps an answer. The subscription is read once for
 // both. `plan` is the paid plan only: during a Pro preview (lib/pro-preview.ts)
