@@ -415,7 +415,7 @@ const lookFieldsOf = ({ hex, num }: Builders) => ({
   finish: z
     .enum(MODULE_FINISHES)
     .describe(
-      "How each dot is surfaced: flat (the default), gloss, clay, keycap, studs or blocks, drawn in shades of the dot color",
+      "How the dots and eyes are surfaced: flat (the default), gloss, clay, keycap, studs or blocks, drawn in shades of their colors",
     ),
 });
 
