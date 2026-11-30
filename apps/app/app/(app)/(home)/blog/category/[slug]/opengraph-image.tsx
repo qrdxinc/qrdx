@@ -1,7 +1,7 @@
 import { ogSize, renderPageOgImage } from "@repo/design-system/og/brand";
 import { notFound } from "next/navigation";
 import { isCategorySlug, SLUG_TO_CATEGORY } from "@/lib/blog-constants";
-import { blogCategoriesSource } from "@/lib/content-source";
+import { blogCategoriesSource } from "@/lib/marketing-content-source";
 import { onDemandParams } from "@/lib/static-params";
 import { getPublishedPosts } from "../../_lib/posts";
 

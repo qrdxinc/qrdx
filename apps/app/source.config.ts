@@ -16,7 +16,8 @@ import { remarkNpmStatus } from "./lib/remark-npm-status";
 import { remarkProductFacts } from "./lib/remark-product-facts";
 import { gitFileDate } from "./lib/seo-dates";
 
-// The site's MDX collections (lib/content-source.ts). The docs are the docs
+// The site's MDX collections (lib/content-source.ts for the legal pages and
+// the changelog, lib/marketing-content-source.ts for the rest). The docs are the docs
 // site's (apps/docs/source.config.ts).
 // `.transform(fillFactsDeep)`: frontmatter strings can quote product counts as
 // `{facts.bodyPatterns}` (lib/product-facts.ts), filled in at build time.
@@ -204,7 +205,7 @@ export const blog = defineDocs({
 // Customer stories, served at /customers/<customer id>. One file per company
 // in lib/customers.ts, named after its id (content/customers/flam.mdx). The
 // customer's `published` switch there is the only thing that puts a story
-// on the site (lib/content-source.ts).
+// on the site (lib/marketing-content-source.ts).
 export const customers = defineDocs({
   dir: "content/customers",
   docs: {

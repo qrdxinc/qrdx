@@ -63,9 +63,7 @@ export const SITE_GROUPS = {
   tools: ["/tools"],
   /**
    * The product pages. /custom-domain-qr-codes and /qr-code-tracking are
-   * the site's alone: this app has no page there (a 404 without the site),
-   * so its sitemap and llms.txt list them only while the site serves this
-   * group.
+   * the site's alone: this app has no page there (a 404 without the site).
    */
   products: [
     "/dynamic-qr-code",
@@ -152,8 +150,7 @@ export const SITE_GROUPS = {
   ],
   /**
    * The press kit: /press and its Open Graph image. The site's alone: this
-   * app has no page there (a 404 without the site), so its sitemap and
-   * llms.txt list it only while the site serves this group. Opt-in
+   * app has no page there (a 404 without the site). Opt-in
    * (SITE_OPT_IN_GROUPS), so it changes nothing until SITE_ZONE_GROUPS
    * names it.
    */
@@ -191,12 +188,10 @@ export const SITE_GROUPS = {
 export type SiteGroup = keyof typeof SITE_GROUPS;
 
 /**
- * The site's own sitemaps, for the groups whose pages it lists itself (it
- * decides which of them exist: posts, comparisons, topics, generator and
- * barcode types). While the site serves one of these groups, the main
- * app's sitemap leaves its pages out and robots.txt names this one. Every
- * other group's pages stay in the main app's sitemap, at the same URLs,
- * whichever app serves them.
+ * The site's own sitemaps (it decides which of its pages exist: posts,
+ * comparisons, topics, generator and barcode types). The main app's sitemap
+ * lists only the main app's pages; robots.txt names each of these while the
+ * site serves its group.
  */
 export const SITE_SITEMAPS: Partial<Record<SiteGroup, string>> = {
   blog: "/blog/sitemap.xml",
@@ -206,8 +201,8 @@ export const SITE_SITEMAPS: Partial<Record<SiteGroup, string>> = {
   generators: "/qr-code-generator/sitemap.xml",
   barcodes: "/barcode-generator/sitemap.xml",
   /**
-   * The site's pages that no sitemap above lists. This app's sitemap keeps
-   * listing those pages too, at the same URLs, until it lists only its own.
+   * The site's pages that no sitemap above lists: the home page, pricing,
+   * the tools, the product pages and the rest of the groups without one.
    */
   agents: "/sitemap-site.xml",
 };

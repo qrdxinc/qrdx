@@ -1,7 +1,7 @@
 import { ogSize, renderArticleOgImage } from "@repo/design-system/og/brand";
 import { notFound } from "next/navigation";
 import { resolveAuthors } from "@/lib/blog-authors";
-import { blogSource } from "@/lib/content-source";
+import { blogSource } from "@/lib/marketing-content-source";
 import { onDemandParams } from "@/lib/static-params";
 
 export const alt = "QRdx Blog";

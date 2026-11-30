@@ -1,6 +1,6 @@
 import type { InferPageType } from "fumadocs-core/source";
-import { customersSource } from "@/lib/content-source";
 import { type Customer, getPublishedCustomers } from "@/lib/customers";
+import { customersSource } from "@/lib/marketing-content-source";
 
 export type CustomerStoryPage = InferPageType<typeof customersSource>;
 

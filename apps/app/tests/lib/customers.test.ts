@@ -75,11 +75,11 @@ describe("customers", () => {
     expect(isPublishedCustomerStory("flam-branded-qr-codes.mdx")).toBe(false);
   });
 
-  it("is the only filter the section needs: only lib/content-source.ts reads the customers collection", () => {
-    expect(readersOf("customers")).toEqual(["lib/content-source.ts"]);
-    expect(readFileSync(join(APP, "lib/content-source.ts"), "utf8")).toContain(
-      "isPublishedCustomerStory(story.info.path)",
-    );
+  it("is the only filter the section needs: only lib/marketing-content-source.ts reads the customers collection", () => {
+    expect(readersOf("customers")).toEqual(["lib/marketing-content-source.ts"]);
+    expect(
+      readFileSync(join(APP, "lib/marketing-content-source.ts"), "utf8"),
+    ).toContain("isPublishedCustomerStory(story.info.path)");
   });
 });
 
@@ -96,10 +96,10 @@ describe("the blog", () => {
     }
   });
 
-  it("reads its collection unfiltered, and only lib/content-source.ts reads it", () => {
-    expect(readersOf("blog")).toEqual(["lib/content-source.ts"]);
-    expect(readFileSync(join(APP, "lib/content-source.ts"), "utf8")).toMatch(
-      /baseUrl: "\/blog",\s*source: blog\.toFumadocsSource\(\),/,
-    );
+  it("reads its collection unfiltered, and only lib/marketing-content-source.ts reads it", () => {
+    expect(readersOf("blog")).toEqual(["lib/marketing-content-source.ts"]);
+    expect(
+      readFileSync(join(APP, "lib/marketing-content-source.ts"), "utf8"),
+    ).toMatch(/baseUrl: "\/blog",\s*source: blog\.toFumadocsSource\(\),/);
   });
 });

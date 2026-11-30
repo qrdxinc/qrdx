@@ -40,7 +40,6 @@ import {
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { type ComponentType, type ReactNode, useState } from "react";
-import { PLUGINS } from "@/app/[lang]/(home)/plugins/plugin-data";
 import {
   currentBuilderRequest,
   openPlaygroundBuilder,
@@ -59,6 +58,7 @@ import { useKeyboardShortcutsModal } from "@/components/keyboard-shortcuts-trigg
 import { TooltipWrapper } from "@/components/tooltip-wrapper";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { useUserSettings } from "@/lib/hooks/use-user-settings";
+import { PLUGINS } from "@/lib/plugins";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
 

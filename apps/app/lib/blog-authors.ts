@@ -1,4 +1,4 @@
-import { blogAuthorsSource } from "@/lib/content-source";
+import { blogAuthorsSource } from "@/lib/marketing-content-source";
 
 export interface ResolvedAuthor {
   id: string;

@@ -27,7 +27,7 @@ import { INTEGRATION_RULES } from "@/lib/i18n/content-rules";
 import { localizeContent } from "@/lib/i18n/content-server";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
-import { PLUGINS, type PluginInfo, REQUEST_PLUGIN_URL } from "./plugin-data";
+import { PLUGINS, type PluginInfo, REQUEST_PLUGIN_URL } from "@/lib/plugins";
 import { PluginShots } from "./plugin-shots";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,7 +58,7 @@ type Translate = Awaited<ReturnType<typeof getTranslations<"plugins">>>;
 
 /**
  * Which plugins install from their store and which from source, from
- * plugin-data.ts, so the answer can't go stale when a listing goes live.
+ * lib/plugins.ts, so the answer can't go stale when a listing goes live.
  */
 function storeFaq(
   shown: Plugin[],

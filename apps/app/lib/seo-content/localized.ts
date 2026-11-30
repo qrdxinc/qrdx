@@ -14,7 +14,7 @@ import type { SeoGroup } from "./types";
 /**
  * Groups as this deployment renders them: no tips, FAQs or recommendations
  * selling what it can't offer (./availability.ts). Filtered in English, so
- * the translations (lib/i18n/content-sources.ts lists both variants) apply.
+ * the translations (the memory, lib/i18n/content.ts, has both variants) apply.
  */
 function forDeployment(groups: SeoGroup[]): SeoGroup[] {
   const customDomains = isFeatureAvailable("customDomains");

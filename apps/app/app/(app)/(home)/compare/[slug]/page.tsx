@@ -9,7 +9,7 @@ import { CompareMigrate } from "@/components/sections/compare/compare-migrate";
 import { CompareOthers } from "@/components/sections/compare/compare-others";
 import { CompareTable } from "@/components/sections/compare/compare-table";
 import { FaqList } from "@/components/sections/tools/faq-list";
-import { compareSource } from "@/lib/content-source";
+import { compareSource } from "@/lib/marketing-content-source";
 import { createMetadata } from "@/lib/metadata";
 import { getLatestVersion, getNpmLag } from "@/lib/npm-version";
 import { brandedTitle } from "@/lib/seo-overrides";
