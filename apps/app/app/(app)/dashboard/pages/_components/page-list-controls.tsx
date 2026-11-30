@@ -132,7 +132,7 @@ export function PageUsageMeter({ usage }: { usage: PageUsage }) {
     <CapMeter
       limit={usage.limit}
       meterId="landingPages"
-      note={`Free pages show a small "Made with QRdx" footer. Existing pages keep working on every plan.`}
+      note={`Free and Pro pages show a small "Made with QRdx" footer; Business removes it. Existing pages keep working on every plan.`}
       plan={usage.plan}
       surface="pages_meter"
       used={usage.used}

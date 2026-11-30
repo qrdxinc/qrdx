@@ -8803,7 +8803,6 @@
         },
         "planLine": {
           "upload": "Dateien bis {free} im Kostenlos-Plan, bis {pro} mit Pro.",
-          "published": "Im Kostenlos-Plan hast du {pages, plural, one {# Seite} other {# Seiten}}, Dateien bis {free} und einen Footer „Made with QRdx“. Pro entfernt den Footer und das Seitenlimit und erlaubt Dateien bis {pro}.",
           "seePro": "Pro ansehen"
         }
       },

@@ -8803,7 +8803,6 @@
         },
         "planLine": {
           "upload": "ファイルサイズの上限は、フリーが {free}、Pro が {pro} です。",
-          "published": "フリーでは {pages, plural, other {# ページ}}まで作成でき、ファイルは {free} までで、「Made with QRdx」のフッターが表示されます。Pro ではフッターとページ数の上限がなくなり、ファイルは {pro} まで使えます。",
           "seePro": "Proを見る"
         }
       },

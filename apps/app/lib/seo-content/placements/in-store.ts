@@ -93,7 +93,7 @@ export const inStore: SeoGroup = {
         {
           question: "Is the menu QR code generator free?",
           answer:
-            'Yes, with a free QRdx account: a menu page is one of the hosted pages the Free plan includes. Pro removes the page limit and the small "Made with QRdx" footer. If you cancel a paid plan, the menu and its code keep working.',
+            'Yes, with a free QRdx account: a menu page is one of the hosted pages the Free plan includes. Pro removes the page limit, and Business also removes the small "Made with QRdx" footer. If you cancel a paid plan, the menu and its code keep working.',
         },
       ],
       related: ["restaurants", "bars", "coffee-shops", "hotels"],

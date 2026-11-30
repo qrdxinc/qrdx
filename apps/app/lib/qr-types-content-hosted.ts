@@ -69,7 +69,7 @@ const free = PLAN_LIMITS.free;
 const pro = PLAN_LIMITS.pro;
 const business = PLAN_LIMITS.business;
 
-const FREE_PLAN = `Yes, with a free QRdx account. The Free plan includes ${free.landingPages} hosted pages, and each uses one of its ${free.dynamicCodes} dynamic codes. Free pages show a small "Made with QRdx" footer; Pro removes it and the page limit.`;
+const FREE_PLAN = `Yes, with a free QRdx account. The Free plan includes ${free.landingPages} hosted pages, and each uses one of its ${free.dynamicCodes} dynamic codes. Free and Pro pages show a small "Made with QRdx" footer: Pro removes the page limit, and Business removes the footer.`;
 
 const GUARANTEE =
   "It keeps working. Under the Never-Hostage Guarantee, codes and pages you already have keep redirecting after a downgrade, a failed payment or a cancellation, and scans are never paused. Plan limits stop you from creating new ones; over a Free limit, at least as many codes as Free includes stay editable and measured.";

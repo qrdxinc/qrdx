@@ -8803,7 +8803,6 @@
         },
         "planLine": {
           "upload": "Fichiers jusqu’à {free} avec Gratuit, {pro} avec Pro.",
-          "published": "Avec Gratuit, vous disposez de {pages, plural, one {# page} other {# pages}}, de fichiers jusqu’à {free} et d’un pied de page « Made with QRdx ». Pro supprime le pied de page et la limite de pages, et accepte les fichiers jusqu’à {pro}.",
           "seePro": "Voir Pro"
         }
       },

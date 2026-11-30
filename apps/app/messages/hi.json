@@ -8803,7 +8803,6 @@
         },
         "planLine": {
           "upload": "फ़्री में {free} तक की फ़ाइलें, Pro में {pro} तक।",
-          "published": "फ़्री में आपको {pages, plural, one {# पेज} other {# पेज}}, {free} तक की फ़ाइलें और “Made with QRdx” फ़ूटर मिलता है। Pro में फ़ूटर और पेज की सीमा नहीं रहती, और {pro} तक की फ़ाइलें चल जाती हैं।",
           "seePro": "Pro देखें"
         }
       },
