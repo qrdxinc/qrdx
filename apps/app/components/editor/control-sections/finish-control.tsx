@@ -66,8 +66,8 @@ function useIsNewFinishRow(): boolean {
 }
 
 /**
- * How each dot is surfaced (qrdx `finish`): flat, or one of the finishes
- * drawn in shades of the dot colour. One compact row under the dot shape;
+ * How the dots and eyes are surfaced (qrdx `finish`): flat, or one of the
+ * finishes drawn in shades of their colours. One compact row under the dot shape;
  * a tile shows the current design's dots with that finish. The engine
  * keeps every finish scannable (its shades stop at the scan score's
  * contrast line), so no tile is blocked: a design whose dots are too light

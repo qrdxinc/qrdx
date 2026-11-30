@@ -40,7 +40,7 @@ qrdx generate <data> [options]
 | `--body` | | `square` | Body dot pattern |
 | `--eye` | | `square` | Corner eye pattern |
 | `--dot` | | `square` | Corner dot pattern |
-| `--finish` | | `flat` | How each dot is surfaced: `flat`, `gloss`, `clay`, `keycap`, `studs` or `blocks` |
+| `--finish` | | `flat` | How the dots and eyes are surfaced: `flat`, `gloss`, `clay`, `keycap`, `studs` or `blocks` |
 | `--fg` | | `#000000` | Foreground color (hex or JSON gradient) |
 | `--bg` | | `#ffffff` | Background color (hex or JSON gradient) |
 | `--eye-color` | | matches `--fg` | Corner eye color (hex or JSON gradient) |
