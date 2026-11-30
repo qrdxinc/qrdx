@@ -5627,7 +5627,7 @@
         "studs": "Studs",
         "blocks": "Blocks",
         "notVisibleHere": "Not visible here",
-        "shadesOfTheDotColor": "Shades of the dot color give each dot a shiny, soft, raised or stacked look. Every finish scans wherever the flat dots do."
+        "shadesOfTheDotColor": "Shades of each color give the dots and the eyes a shiny, soft, raised or stacked look. Every finish scans wherever the flat look does; eyes a finish can't read on stay flat."
       },
       "sidePanel": {
         "closeTitle": "Close {title}"

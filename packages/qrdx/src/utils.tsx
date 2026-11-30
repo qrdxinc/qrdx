@@ -46,6 +46,11 @@ import {
 } from "./constants";
 import { generateCornerDotPath } from "./corner-dot";
 import { generateCornerSquarePath } from "./corner-eye";
+import {
+  eyeFinishPaints,
+  finishedEyeShape,
+  renderFinishedEye,
+} from "./eye-finish";
 import { isFrameActive, wrapWithFrame } from "./frame";
 import { cloneElement, type QRNode } from "./jsx/runtime";
 import { LOGO_PLATE_INSET, LOGO_ROUNDED_RADIUS, renderLogo } from "./logo";
@@ -61,6 +66,7 @@ import {
   paletteIndexMap,
   paletteModuleScale,
 } from "./palette";
+import { paletteBodyPaths } from "./palette-body";
 import { partMarker, type QRPart, type QRPartEye } from "./part-markers";
 import { getLayoutMargin, shapeBackground, shapeDecoration } from "./qr-shape";
 import { hashString } from "./shapes";
@@ -869,6 +875,12 @@ function generatePaletteFinishedBody(
 ): QRNode[] {
   const size = modules.length;
   const map = paletteIndexMap(modules, paint, { plain: options.plain });
+  const order = (x: number, y: number) => map[y * size + x] as number;
+  // Where two colors meet, the one drawn first reaches under the other
+  // (palette-body.ts), on the base layer
+  const flat = new Map(
+    paletteBodyPaths(modules, paint, options).map((path) => [path.index, path])
+  );
   return paletteColorsOf(paint).flatMap((color, index) => {
     if (!map.includes(index)) {
       return [];
@@ -884,8 +896,15 @@ function generatePaletteFinishedBody(
         }
       : null;
     const shapes = fills
-      ? renderFinishedBody(modules, { ...options, finish, fills, only }).layers
-      : generateDataCircles(modules, { ...options, only });
+      ? renderFinishedBody(modules, {
+          ...options,
+          finish,
+          fills,
+          only,
+          order,
+          overlap: flat.get(index)?.overlap,
+        }).layers
+      : [<path d={flat.get(index)?.d} key="flat" />];
     if (shapes.length === 0) {
       return [];
     }
@@ -920,30 +939,21 @@ function generatePaletteBody(
     plain?: boolean;
   }
 ): QRNode[] {
-  const size = modules.length;
-  const map = paletteIndexMap(modules, paint, { plain: options.plain });
-  return paletteColorsOf(paint).flatMap((color, index) => {
-    if (!map.includes(index)) {
-      return [];
-    }
-    const shapes = generateDataCircles(modules, {
-      ...options,
-      only: (x, y) => map[y * size + x] === index,
-    });
-    if (shapes.length === 0) {
-      return [];
-    }
+  return paletteBodyPaths(modules, paint, {
+    ...options,
+    pattern: options.pattern ?? "circle",
+  }).map(({ index, color, d }) => {
     const { color: fill, opacity } = splitAlpha(color);
-    return [
+    return (
       <g
         data-qrdx-palette={index}
         fill={fill}
         fillOpacity={opacity}
         key={`palette-${index}`}
       >
-        {shapes}
-      </g>,
-    ];
+        <path d={d} />
+      </g>
+    );
   });
 }
 
@@ -1679,6 +1689,137 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     "bottom-left"
   );
 
+  // Each eye frame as drawn flat, drawn the same in both layouts below
+  const eyeFramePath = (d: string, x: number, y: number) => (
+    <path
+      d={d}
+      fillRule="evenodd"
+      transform={compact`rotate(0,${x + cornerSize / 2},${y + cornerSize / 2})`}
+    />
+  );
+  const topLeftEyePath = eyeFramePath(topLeftEye, topLeftX, topLeftY);
+  const topRightEyePath = eyeFramePath(topRightEye, topRightX, topRightY);
+  const bottomLeftEyePath = eyeFramePath(
+    bottomLeftEye,
+    bottomLeftX,
+    bottomLeftY
+  );
+
+  // The finish covers the eyes too (eye-finish.tsx): each frame and centre
+  // in layers of shades of its own color, whenever it is drawn on the dots.
+  // Eye shapes it doesn't read on stay flat, as does everything without one.
+  const eyeFinishDefs: ({ id: string; element: QRNode } | null)[] = [];
+  const finishEyePart = (
+    part: "frame" | "centre",
+    base: QRNode,
+    position: EyePosition,
+    corner: {
+      x: number;
+      y: number;
+      type: "top-left" | "top-right" | "bottom-left";
+      id: string;
+    }
+  ): QRNode | QRNode[] => {
+    const shapes = eyeShapeOf(eyeShapeProps, position);
+    const drawn =
+      finished &&
+      (part === "frame"
+        ? finishedEyeShape(finished, "frame", shapes.outer)
+        : finishedEyeShape(finished, "centre", shapes.inner));
+    const color =
+      (part === "frame" ? outerColor(position) : innerColor(position)) ??
+      fgSolid;
+    const partPaints =
+      finished && drawn ? eyeFinishPaints(finished, color, bgColor) : null;
+    if (!(finished && partPaints)) {
+      return base;
+    }
+    const kind = part === "frame" ? "square" : "dot";
+    const shadeDef = (paint: ColorConfig, shade: string) =>
+      cornerGradient(
+        paint,
+        corner.x,
+        corner.y,
+        corner.type,
+        `corners-${kind}-${shade}-${corner.id}`
+      );
+    const lightDef = sided ? null : shadeDef(partPaints.light, "light");
+    const darkDef = sided ? null : shadeDef(partPaints.dark, "dark");
+    const sideDef = sided ? shadeDef(partPaints.side, "side") : null;
+    const layers = renderFinishedEye({
+      part,
+      base,
+      finish: finished,
+      fills: {
+        light: getFillProps(partPaints.light, lightDef?.id ?? null, fgSolid),
+        dark: getFillProps(partPaints.dark, darkDef?.id ?? null, fgSolid),
+        side: getFillProps(partPaints.side, sideDef?.id ?? null, fgSolid),
+        shadow: getFillProps(partPaints.shadow, null, fgSolid),
+      },
+      module: pixelSize,
+      key: `eye-${part}-${corner.id}`,
+    });
+    if (!layers) {
+      return base;
+    }
+    eyeFinishDefs.push(lightDef, darkDef, sideDef);
+    return layers;
+  };
+  const topLeftCorner = {
+    x: topLeftX,
+    y: topLeftY,
+    type: "top-left",
+    id: "0-0",
+  } as const;
+  const topRightCorner = {
+    x: topRightX,
+    y: topRightY,
+    type: "top-right",
+    id: "1-0",
+  } as const;
+  const bottomLeftCorner = {
+    x: bottomLeftX,
+    y: bottomLeftY,
+    type: "bottom-left",
+    id: "0-1",
+  } as const;
+  const topLeftFrame = finishEyePart(
+    "frame",
+    topLeftEyePath,
+    "topLeft",
+    topLeftCorner
+  );
+  const topLeftCentre = finishEyePart(
+    "centre",
+    topLeftDot,
+    "topLeft",
+    topLeftCorner
+  );
+  const topRightFrame = finishEyePart(
+    "frame",
+    topRightEyePath,
+    "topRight",
+    topRightCorner
+  );
+  const topRightCentre = finishEyePart(
+    "centre",
+    topRightDot,
+    "topRight",
+    topRightCorner
+  );
+  const bottomLeftFrame = finishEyePart(
+    "frame",
+    bottomLeftEyePath,
+    "bottomLeft",
+    bottomLeftCorner
+  );
+  const bottomLeftCentre = finishEyePart(
+    "centre",
+    bottomLeftDot,
+    "bottomLeft",
+    bottomLeftCorner
+  );
+
   // The halo and the shadow (looks.ts): the dark shapes drawn once more
   // under themselves. Art modes draw their own body, so only the eyes (and
   // a shaped code's decoration) get them there. Neither carries a part
@@ -1757,6 +1898,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
           finishLightDef,
           finishDarkDef,
           finishSideDef,
+          ...eyeFinishDefs,
         ])}
       </defs>
 
@@ -1772,44 +1914,32 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
 
       {/* Top-left corner square */}
       <g {...topLeftEyeFillValue} {...part("eye-outer", "top-left")}>
-        <path
-          d={topLeftEye}
-          fillRule="evenodd"
-          transform={compact`rotate(0,${topLeftX + cornerSize / 2},${topLeftY + cornerSize / 2})`}
-        />
+        {topLeftFrame}
       </g>
 
       {/* Top-left corner dot */}
       <g {...topLeftDotFillValue} {...part("eye-centre", "top-left")}>
-        {topLeftDot}
+        {topLeftCentre}
       </g>
 
       {/* Top-right corner square */}
       <g {...topRightEyeFillValue} {...part("eye-outer", "top-right")}>
-        <path
-          d={topRightEye}
-          fillRule="evenodd"
-          transform={compact`rotate(0,${topRightX + cornerSize / 2},${topRightY + cornerSize / 2})`}
-        />
+        {topRightFrame}
       </g>
 
       {/* Top-right corner dot */}
       <g {...topRightDotFillValue} {...part("eye-centre", "top-right")}>
-        {topRightDot}
+        {topRightCentre}
       </g>
 
       {/* Bottom-left corner square */}
       <g {...bottomLeftEyeFillValue} {...part("eye-outer", "bottom-left")}>
-        <path
-          d={bottomLeftEye}
-          fillRule="evenodd"
-          transform={compact`rotate(0,${bottomLeftX + cornerSize / 2},${bottomLeftY + cornerSize / 2})`}
-        />
+        {bottomLeftFrame}
       </g>
 
       {/* Bottom-left corner dot */}
       <g {...bottomLeftDotFillValue} {...part("eye-centre", "bottom-left")}>
-        {bottomLeftDot}
+        {bottomLeftCentre}
       </g>
 
       {image}
@@ -1861,6 +1991,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
             finishLightDef,
             finishDarkDef,
             finishSideDef,
+            ...eyeFinishDefs,
           ])}
         </defs>
 
@@ -1877,44 +2008,32 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
 
           {/* Top-left corner square */}
           <g {...topLeftEyeFillValue} {...part("eye-outer", "top-left")}>
-            <path
-              d={topLeftEye}
-              fillRule="evenodd"
-              transform={compact`rotate(0,${topLeftX + cornerSize / 2},${topLeftY + cornerSize / 2})`}
-            />
+            {topLeftFrame}
           </g>
 
           {/* Top-left corner dot */}
           <g {...topLeftDotFillValue} {...part("eye-centre", "top-left")}>
-            {topLeftDot}
+            {topLeftCentre}
           </g>
 
           {/* Top-right corner square */}
           <g {...topRightEyeFillValue} {...part("eye-outer", "top-right")}>
-            <path
-              d={topRightEye}
-              fillRule="evenodd"
-              transform={compact`rotate(0,${topRightX + cornerSize / 2},${topRightY + cornerSize / 2})`}
-            />
+            {topRightFrame}
           </g>
 
           {/* Top-right corner dot */}
           <g {...topRightDotFillValue} {...part("eye-centre", "top-right")}>
-            {topRightDot}
+            {topRightCentre}
           </g>
 
           {/* Bottom-left corner square */}
           <g {...bottomLeftEyeFillValue} {...part("eye-outer", "bottom-left")}>
-            <path
-              d={bottomLeftEye}
-              fillRule="evenodd"
-              transform={compact`rotate(0,${bottomLeftX + cornerSize / 2},${bottomLeftY + cornerSize / 2})`}
-            />
+            {bottomLeftFrame}
           </g>
 
           {/* Bottom-left corner dot */}
           <g {...bottomLeftDotFillValue} {...part("eye-centre", "bottom-left")}>
-            {bottomLeftDot}
+            {bottomLeftCentre}
           </g>
 
           {image}

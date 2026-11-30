@@ -454,7 +454,7 @@ export const apiStyleFields = {
   finish: moduleFinishSchema
     .optional()
     .describe(
-      "How each dot is surfaced: flat (default), gloss, clay, keycap, studs or blocks, drawn in shades of the dots' color. A picture fill stays flat",
+      "How the dots and eyes are surfaced: flat (default), gloss, clay, keycap, studs or blocks, drawn in shades of their colors. A picture fill stays flat",
     ),
   showLogo: z
     .boolean()

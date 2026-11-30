@@ -34,7 +34,13 @@ import { drawFrameOnCanvas, getFrameLayout, isFrameActive } from "./frame";
 import { logoImageBox, traceLogoShape } from "./logo";
 import { capImageSettings } from "./logo-budget";
 import { clampBgRadius } from "./looks";
-import { finderModules, paletteColorsOf, paletteMasks } from "./palette";
+import {
+  finderModules,
+  paletteColorsOf,
+  paletteIndexMap,
+  paletteMasks,
+} from "./palette";
+import { paletteCanvasOverlaps } from "./palette-body";
 import { getLayoutMargin, shapeBackground, shapeDecoration } from "./qr-shape";
 import { encodeSymbol } from "./symbol";
 import {
@@ -198,21 +204,37 @@ export function QRCodeCanvas(props: QRPropsCanvas): ReactQRElement {
       // A palette paints the dots a color at a time (palette.ts), the eyes
       // in its first color; the finders are left to the first pass
       const palette = isPalettePaint(fgColor) ? fgColor : null;
-      const passes: [Modules, number, string][] = palette
+      // (each color reaching under the next where they meet, so no seam
+      // shows between them: palette-body.ts)
+      const overlapsOf = (grid: Modules, plain: boolean, offset: number) => {
+        if (!palette) {
+          return () => "";
+        }
+        const map = paletteIndexMap(grid, palette, { plain });
+        return (mask: Modules, index: number) =>
+          paletteCanvasOverlaps(mask, map, index, offset);
+      };
+      const bodyOverlaps = overlapsOf(cells, false, layoutMargin);
+      const ringOverlaps = decoration
+        ? overlapsOf(decoration, true, 0)
+        : () => "";
+      const passes: [Modules, number, string, string][] = palette
         ? [
             ...paletteMasks(cells, palette).map(
-              (mask, index): [Modules, number, string] => [
+              (mask, index): [Modules, number, string, string] => [
                 mask,
                 layoutMargin,
                 paletteColorsOf(palette)[index] as string,
+                bodyOverlaps(mask, index),
               ]
             ),
             ...(decoration
               ? paletteMasks(decoration, palette, { plain: true }).map(
-                  (mask, index): [Modules, number, string] => [
+                  (mask, index): [Modules, number, string, string] => [
                     mask,
                     0,
                     paletteColorsOf(palette)[index] as string,
+                    ringOverlaps(mask, index),
                   ]
                 )
               : []),
@@ -220,25 +242,27 @@ export function QRCodeCanvas(props: QRPropsCanvas): ReactQRElement {
               finderModules(cells),
               layoutMargin,
               paletteColorsOf(palette)[0] as string,
+              "",
             ],
           ]
         : [
-            [cells, layoutMargin, getSolidColor(fgColor, DEFAULT_FGCOLOR)],
+            [cells, layoutMargin, getSolidColor(fgColor, DEFAULT_FGCOLOR), ""],
             ...(decoration
               ? [
-                  [decoration, 0, getSolidColor(fgColor, DEFAULT_FGCOLOR)] as [
-                    Modules,
-                    number,
-                    string,
-                  ],
+                  [
+                    decoration,
+                    0,
+                    getSolidColor(fgColor, DEFAULT_FGCOLOR),
+                    "",
+                  ] as [Modules, number, string, string],
                 ]
               : []),
           ];
-      for (const [grid, offset, color] of passes) {
+      for (const [grid, offset, color, overlap] of passes) {
         ctx.fillStyle = color;
         if (SUPPORTS_PATH2D) {
           // $FlowFixMe: Path2D c'tor doesn't support args yet.
-          ctx.fill(new Path2D(generatePath(grid, offset)));
+          ctx.fill(new Path2D(generatePath(grid, offset) + overlap));
         } else {
           grid.forEach((row, rdx) => {
             row.forEach((cell, cdx) => {
