@@ -46,7 +46,11 @@ import {
 } from "./constants";
 import { generateCornerDotPath } from "./corner-dot";
 import { generateCornerSquarePath } from "./corner-eye";
-import { finishedEyeShape, renderFinishedEye } from "./eye-finish";
+import {
+  eyeFinishPaints,
+  finishedEyeShape,
+  renderFinishedEye,
+} from "./eye-finish";
 import { isFrameActive, wrapWithFrame } from "./frame";
 import { cloneElement, type QRNode } from "./jsx/runtime";
 import { LOGO_PLATE_INSET, LOGO_ROUNDED_RADIUS, renderLogo } from "./logo";
@@ -1710,7 +1714,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
       type: "top-left" | "top-right" | "bottom-left";
       id: string;
     }
-  ): { content: QRNode | QRNode[]; footprint: QRNode[] } => {
+  ): QRNode | QRNode[] => {
     const shapes = eyeShapeOf(eyeShapeProps, position);
     const drawn =
       finished &&
@@ -1721,9 +1725,9 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
       (part === "frame" ? outerColor(position) : innerColor(position)) ??
       fgSolid;
     const partPaints =
-      finished && drawn ? finishPaints(finished, color, bgColor) : null;
+      finished && drawn ? eyeFinishPaints(finished, color, bgColor) : null;
     if (!(finished && partPaints)) {
-      return { content: base, footprint: [] };
+      return base;
     }
     const kind = part === "frame" ? "square" : "dot";
     const shadeDef = (paint: ColorConfig, shade: string) =>
@@ -1737,8 +1741,7 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
     const lightDef = sided ? null : shadeDef(partPaints.light, "light");
     const darkDef = sided ? null : shadeDef(partPaints.dark, "dark");
     const sideDef = sided ? shadeDef(partPaints.side, "side") : null;
-    eyeFinishDefs.push(lightDef, darkDef, sideDef);
-    const eye = renderFinishedEye({
+    const layers = renderFinishedEye({
       part,
       base,
       finish: finished,
@@ -1748,12 +1751,14 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
         side: getFillProps(partPaints.side, sideDef?.id ?? null, fgSolid),
         shadow: getFillProps(partPaints.shadow, null, fgSolid),
       },
-      cx: corner.x + cornerSize / 2,
-      cy: corner.y + cornerSize / 2,
       module: pixelSize,
       key: `eye-${part}-${corner.id}`,
     });
-    return { content: eye.layers, footprint: eye.footprint };
+    if (!layers) {
+      return base;
+    }
+    eyeFinishDefs.push(lightDef, darkDef, sideDef);
+    return layers;
   };
   const topLeftCorner = {
     x: topLeftX,
@@ -1829,17 +1834,11 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
       {artLayer ? null : (finishedBody?.silhouette ?? dataCircles)}
       {finishedDecoration?.silhouette ?? decorationShapes}
       <path d={topLeftEye} fillRule={eyeFillRule} />
-      {topLeftFrame.footprint}
       {topLeftDot}
-      {topLeftCentre.footprint}
       <path d={topRightEye} fillRule={eyeFillRule} />
-      {topRightFrame.footprint}
       {topRightDot}
-      {topRightCentre.footprint}
       <path d={bottomLeftEye} fillRule={eyeFillRule} />
-      {bottomLeftFrame.footprint}
       {bottomLeftDot}
-      {bottomLeftCentre.footprint}
     </>
   );
   let haloLayer: QRNode | null = null;
@@ -1910,32 +1909,32 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
 
       {/* Top-left corner square */}
       <g {...topLeftEyeFillValue} {...part("eye-outer", "top-left")}>
-        {topLeftFrame.content}
+        {topLeftFrame}
       </g>
 
       {/* Top-left corner dot */}
       <g {...topLeftDotFillValue} {...part("eye-centre", "top-left")}>
-        {topLeftCentre.content}
+        {topLeftCentre}
       </g>
 
       {/* Top-right corner square */}
       <g {...topRightEyeFillValue} {...part("eye-outer", "top-right")}>
-        {topRightFrame.content}
+        {topRightFrame}
       </g>
 
       {/* Top-right corner dot */}
       <g {...topRightDotFillValue} {...part("eye-centre", "top-right")}>
-        {topRightCentre.content}
+        {topRightCentre}
       </g>
 
       {/* Bottom-left corner square */}
       <g {...bottomLeftEyeFillValue} {...part("eye-outer", "bottom-left")}>
-        {bottomLeftFrame.content}
+        {bottomLeftFrame}
       </g>
 
       {/* Bottom-left corner dot */}
       <g {...bottomLeftDotFillValue} {...part("eye-centre", "bottom-left")}>
-        {bottomLeftCentre.content}
+        {bottomLeftCentre}
       </g>
 
       {image}
@@ -2004,32 +2003,32 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
 
           {/* Top-left corner square */}
           <g {...topLeftEyeFillValue} {...part("eye-outer", "top-left")}>
-            {topLeftFrame.content}
+            {topLeftFrame}
           </g>
 
           {/* Top-left corner dot */}
           <g {...topLeftDotFillValue} {...part("eye-centre", "top-left")}>
-            {topLeftCentre.content}
+            {topLeftCentre}
           </g>
 
           {/* Top-right corner square */}
           <g {...topRightEyeFillValue} {...part("eye-outer", "top-right")}>
-            {topRightFrame.content}
+            {topRightFrame}
           </g>
 
           {/* Top-right corner dot */}
           <g {...topRightDotFillValue} {...part("eye-centre", "top-right")}>
-            {topRightCentre.content}
+            {topRightCentre}
           </g>
 
           {/* Bottom-left corner square */}
           <g {...bottomLeftEyeFillValue} {...part("eye-outer", "bottom-left")}>
-            {bottomLeftFrame.content}
+            {bottomLeftFrame}
           </g>
 
           {/* Bottom-left corner dot */}
           <g {...bottomLeftDotFillValue} {...part("eye-centre", "bottom-left")}>
-            {bottomLeftCentre.content}
+            {bottomLeftCentre}
           </g>
 
           {image}

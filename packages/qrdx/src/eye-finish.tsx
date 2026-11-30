@@ -1,27 +1,30 @@
 /** @jsxImportSource ./jsx */
 /** biome-ignore-all lint/style/noMagicNumbers: finish geometry */
 // The module finish on the finder eyes: `finish` covers each eye frame and
-// centre as well as the dots, in shades of the eye's own colours
-// (finishPaints on eyeColor, dotColor or the per-eye colours). The layers
-// follow the dots' recipes (module-finish.tsx), fitted to the part:
+// centre as well as the dots, in shades of the eye's own colors
+// (finishPaints on eyeColor, dotColor or the per-eye colors). The layers
+// follow the dots' recipes (module-finish.tsx), with one difference: every
+// layer stays inside the part's own outline. Where a dot's depth reaches
+// past its edge (gloss's lower edge, clay's drop shadow, the blocks' side
+// faces), an eye part shows it inside: the part is drawn in the darker (or
+// side) shade under a face set in from its edges and moved up (and left,
+// for blocks), so the depth shows along its lower (and right) edges. Clay's
+// drop shadow is left out. So the finder's light gaps and its separator are
+// exactly as wide as flat, which its 1:1:3:1:1 runs need: decoders missed
+// marginal eye pairs when the eyes reached into them.
 //
-// - offsets that stand for depth (gloss's lower edge, clay's drop shadow,
-//   the blocks' side faces) move the whole part by the same fraction of a
-//   module as a dot, so the light falls the same way on the dots and eyes;
-// - a highlight (gloss's spot, clay's centre, a keycap's top) is the frame's
-//   band drawn thinner along the middle of the ring, or the centre scaled
-//   down around its middle, sized like a dot's against the part;
-// - studs sit one module apart along the middle of the ring, and on the
-//   centre's 3 × 3 cells.
+// - a highlight (gloss's spot, clay's centre, a keycap's top) is the
+//   frame's band drawn thinner along its middle, or the centre scaled down
+//   around its middle, sized and lifted like a dot's against the part;
+// - studs sit one module apart along the middle of the band, and on the
+//   centre's 3 × 3 cells, where they have room.
 //
-// A highlight or a stud is only drawn where it fits inside the part with
-// room to spare (checked on the part's own outline), so no shade lands on
-// the light gaps the finder's 1:1:3:1:1 runs need. The part itself, drawn
-// flat at full size, stays the base layer. Eye shapes a finish doesn't read
-// on stay flat under it (finishedEyeShape); retired shapes stay flat too.
-// tests/catalog-finish-eyes-*.test.ts reads every finish with every eye
-// frame and centre.
+// Each layer is checked against the part's outline; a shape a layer
+// doesn't fit inside is drawn flat, as are the shapes listed below and
+// retired ones. tests/catalog-finish-eyes-*.test.ts reads every finish
+// with every eye frame and centre.
 
+import type { ColorConfig } from "../types";
 import {
   CORNER_EYE_DOT_PATTERNS,
   CORNER_EYE_PATTERNS,
@@ -29,15 +32,15 @@ import {
 import type { CornerEyeDotPattern } from "../types/corner-dot";
 import type { CornerEyePattern } from "../types/corner-eye";
 import type { ModuleFinish } from "../types/module-finish";
+import { DEFAULT_BGCOLOR } from "./constants";
 import type { QRNode } from "./jsx/runtime";
 import {
   BLOCK_DEPTH,
-  BLOCK_STEPS,
   CLAY_CENTRE,
-  CLAY_SHADOW,
   type FinishFill,
   type FinishFills,
-  GLOSS_EDGE,
+  type FinishPaints,
+  finishPaints,
   GLOSS_LIFT,
   GLOSS_SPOT,
   KEYCAP_LIFT,
@@ -49,7 +52,9 @@ import {
 } from "./module-finish";
 import { insidePolygons } from "./qr-outline";
 import { circlePath } from "./shapes";
+import { getSolidColor } from "./utils/color";
 import { fmt } from "./utils/fmt";
+import { parseColor } from "./utils/parse-color";
 import { flattenSegments, type Point } from "./utils/polygon-clip";
 import {
   applyMatrix,
@@ -65,16 +70,44 @@ import {
 
 // ── Which shapes take a finish ─────────────────────────────────────────────
 
+/**
+ * How far apart (grey levels, 0 to 255) the shades on an eye part may be.
+ * Decoders threshold each small block of the image on its own and treat a
+ * block whose levels span less than about 24 as one tone; a ring or centre
+ * in tones further apart (a grey rim with a white band, a darker base with
+ * a lighter middle) was split into dark and light there, and its finder
+ * lost reads. A finish with a darker and a lighter shade keeps each within
+ * half of this of the color, one with a single shade within all of it.
+ */
+export const EYE_LUMA_RANGE = 20;
+
+/** Finishes that draw both a darker and a lighter shade on an eye part. */
+const TWO_SHADES: readonly DrawnFinish[] = ["clay", "keycap", "studs"];
+
+/**
+ * Room, in modules, between a layer drawn over the part and the part's
+ * edge. A layer that shares the edge's pixels antialiases them a second
+ * time and grows the eye by a fraction of a pixel, which marginal eye
+ * pairs lost reads to: highlights keep a quarter module (a pixel at 4 px
+ * per module), the blocks' top face a hair (its side shade differs enough
+ * from the face that its reads held).
+ */
+const HIGHLIGHT_ROOM = 0.25;
+const EDGE_ROOM = 0.03;
+
 type DrawnFinish = Exclude<ModuleFinish, "flat">;
 
 /**
- * Eye frames and centres that stay flat under a finish, per finish: the
- * finish lost a read on them in the eye catalogue tests. Empty lists: every
- * offered shape reads with every finish.
+ * Eye frames and centres that stay flat under a finish, per finish: with
+ * them finished, decoders missed reads that the same code reads with flat
+ * eyes (tests/catalog-finish-eyes-*.test.ts, 30 Nov 2026). The
+ * diya-reverse and message-reverse centres in message frames (ZXing at 6 px
+ * per module), the cushion frame's rounded-triangle centre (keycap) and a
+ * heart centre in brand colors (gloss, jsQR at 9 px).
  */
 export const FLAT_EYE_FRAMES: Record<DrawnFinish, readonly CornerEyePattern[]> =
   {
-    gloss: [],
+    gloss: ["message"],
     clay: [],
     keycap: [],
     studs: [],
@@ -84,10 +117,10 @@ export const FLAT_EYE_CENTRES: Record<
   DrawnFinish,
   readonly CornerEyeDotPattern[]
 > = {
-  gloss: [],
-  clay: [],
-  keycap: [],
-  studs: [],
+  gloss: ["diya-reverse", "message-reverse", "heart"],
+  clay: ["diya-reverse", "message-reverse"],
+  keycap: ["diya-reverse", "message-reverse", "rounded-triangle"],
+  studs: ["diya-reverse"],
   blocks: [],
 };
 
@@ -120,6 +153,43 @@ export function finishedEyeShape(
   return (
     (CORNER_EYE_DOT_PATTERNS as readonly string[]).includes(shape) &&
     !(FLAT_EYE_CENTRES[finish] as readonly string[]).includes(shape)
+  );
+}
+
+/** The grey level (0 to 255) of a color as it shows over white paper. */
+function lumaOf(color: string): number | null {
+  const parsed = parseColor(color);
+  if (!parsed) {
+    return null;
+  }
+  const over = (channel: number) => channel * parsed.a + 255 * (1 - parsed.a);
+  return (
+    0.2126 * over(parsed.r) + 0.7152 * over(parsed.g) + 0.0722 * over(parsed.b)
+  );
+}
+
+/**
+ * The shades `finish` draws an eye part of `color` in on `bgColor`
+ * (EYE_LUMA_RANGE apart at most), or null when the part stays flat:
+ * no finish is drawn (finishPaints), or the eye is lighter than the
+ * background. Light eyes on a dark code lost reads with any shading inside
+ * them, at every size, so they stay flat.
+ */
+export function eyeFinishPaints(
+  finish: DrawnFinish,
+  color: ColorConfig,
+  bgColor: ColorConfig | undefined
+): FinishPaints | null {
+  const eye = lumaOf(getSolidColor(color, "#000000"));
+  const background = lumaOf(getSolidColor(bgColor, DEFAULT_BGCOLOR));
+  if (eye === null || background === null || eye >= background) {
+    return null;
+  }
+  return finishPaints(
+    finish,
+    color,
+    bgColor,
+    TWO_SHADES.includes(finish) ? EYE_LUMA_RANGE / 2 : EYE_LUMA_RANGE
   );
 }
 
@@ -311,20 +381,26 @@ const scaleAbout = (cx: number, cy: number, sx: number, sy = sx): Matrix => [
   cy * (1 - sy),
 ];
 
-function bounds(path: Segment[]) {
+/** The box around a path's flattened outline, and its middle. */
+function bounds(path: Segment[], tolerance: number) {
   let x0 = Number.POSITIVE_INFINITY;
   let y0 = Number.POSITIVE_INFINITY;
   let x1 = Number.NEGATIVE_INFINITY;
   let y1 = Number.NEGATIVE_INFINITY;
-  for (const segment of path) {
-    if (segment.op !== "Z") {
-      x0 = Math.min(x0, segment.x);
-      y0 = Math.min(y0, segment.y);
-      x1 = Math.max(x1, segment.x);
-      y1 = Math.max(y1, segment.y);
+  for (const polygon of flattenSegments(path, tolerance)) {
+    for (const [x, y] of polygon) {
+      x0 = Math.min(x0, x);
+      y0 = Math.min(y0, y);
+      x1 = Math.max(x1, x);
+      y1 = Math.max(y1, y);
     }
   }
-  return { width: x1 - x0, height: y1 - y0 };
+  return {
+    width: x1 - x0,
+    height: y1 - y0,
+    midX: (x0 + x1) / 2,
+    midY: (y0 + y1) / 2,
+  };
 }
 
 /** Distance from (x, y) to the nearest edge of `polygons`. */
@@ -360,88 +436,98 @@ function fitsInside(outer: Point[][], inner: Point[][], room: number): boolean {
 // ── The part's shapes ──────────────────────────────────────────────────────
 
 interface EyePartGeometry {
+  part: "frame" | "centre";
   /** The part's outline, every subpath oriented for the nonzero rule */
   segments: Segment[];
   /** The outline flattened, for the fit checks */
   polygons: Point[][];
-  /** The eye's centre */
-  cx: number;
-  cy: number;
   /** One module, in output units */
   m: number;
   /** Flattening tolerance */
   tolerance: number;
 }
 
+type Box = ReturnType<typeof bounds>;
+
 /**
  * A frame's ring: the outer outline clockwise, the hole counter-clockwise,
- * so copies of it union under the nonzero rule. Null when the outline isn't
+ * so its copies union under the nonzero rule. Null when the outline isn't
  * one ring (every offered frame is).
  */
-function ringOf(geometry: EyePartGeometry) {
-  const paths = subpaths(geometry.segments);
+function ringOf(segments: Segment[], tolerance: number) {
+  const paths = subpaths(segments);
   if (paths.length !== 2) {
     return null;
   }
   const [outer, inner] = paths
-    .map((path) => ({ path, ...bounds(path) }))
-    .sort((a, b) => b.width * b.height - a.width * a.height) as [
-    { path: Segment[]; width: number; height: number },
-    { path: Segment[]; width: number; height: number },
-  ];
+    .map((path) => ({ path, box: bounds(path, tolerance) }))
+    .sort(
+      (a, b) => b.box.width * b.box.height - a.box.width * a.box.height
+    ) as [{ path: Segment[]; box: Box }, { path: Segment[]; box: Box }];
   return {
-    outer: { ...outer, path: oriented(outer.path, true, geometry.tolerance) },
-    inner: { ...inner, path: oriented(inner.path, false, geometry.tolerance) },
+    outer: { ...outer, path: oriented(outer.path, true, tolerance) },
+    inner: { ...inner, path: oriented(inner.path, false, tolerance) },
   };
 }
 
+/** `path` scaled around the middle of `box` so each side moves by `grow`. */
+function grown(path: Segment[], box: Box, grow: number): Segment[] {
+  return transformed(
+    path,
+    scaleAbout(
+      box.midX,
+      box.midY,
+      (box.width + 2 * grow) / box.width,
+      (box.height + 2 * grow) / box.height
+    )
+  );
+}
+
 /**
- * The ring drawn `thickness` as thick, along the middle of its band, and
- * lifted `lift` modules: the outer outline scaled in and the hole scaled
- * out around the eye's centre, each by the band's width.
+ * The part drawn `inset` in from its edges and moved by (dx, dy): a frame's
+ * outer outline scaled in and its hole scaled out, a centre scaled in, each
+ * around its own middle. Null when the result doesn't sit inside the part.
  */
-function ringBand(
+function insetShape(
   geometry: EyePartGeometry,
-  thickness: number,
-  lift: number
-): Segment[] | null {
-  const ring = ringOf(geometry);
-  if (!ring) {
-    return null;
+  inset: number,
+  dx: number,
+  dy: number,
+  room: number
+): string | null {
+  const { segments, tolerance } = geometry;
+  let shape: Segment[];
+  if (geometry.part === "frame") {
+    const ring = ringOf(segments, tolerance);
+    if (!ring) {
+      return null;
+    }
+    shape = [
+      ...grown(ring.outer.path, ring.outer.box, -inset),
+      ...grown(ring.inner.path, ring.inner.box, inset),
+    ];
+  } else {
+    shape = grown(segments, bounds(segments, tolerance), -inset);
   }
-  const { cx, cy, m } = geometry;
-  const { outer, inner } = ring;
-  const barX = (outer.width - inner.width) / 2;
-  const barY = (outer.height - inner.height) / 2;
-  const insetX = (barX * (1 - thickness)) / 2;
-  const insetY = (barY * (1 - thickness)) / 2;
-  const shift = translate(0, -lift * m);
-  return [
-    ...transformed(
-      outer.path,
-      multiply(
-        shift,
-        scaleAbout(
-          cx,
-          cy,
-          (outer.width - 2 * insetX) / outer.width,
-          (outer.height - 2 * insetY) / outer.height
-        )
-      )
-    ),
-    ...transformed(
-      inner.path,
-      multiply(
-        shift,
-        scaleAbout(
-          cx,
-          cy,
-          (inner.width + 2 * insetX) / inner.width,
-          (inner.height + 2 * insetY) / inner.height
-        )
-      )
-    ),
-  ];
+  shape = transformed(shape, translate(dx, dy));
+  const fits = fitsInside(
+    geometry.polygons,
+    flattenSegments(shape, tolerance),
+    room
+  );
+  return fits ? segmentsPath(shape) : null;
+}
+
+/** The width of a frame's band (or a centre's size), for its highlight. */
+function partSize(geometry: EyePartGeometry): number {
+  const { segments, tolerance } = geometry;
+  if (geometry.part === "frame") {
+    const ring = ringOf(segments, tolerance);
+    return ring
+      ? (ring.outer.box.height - ring.inner.box.height) / 2
+      : geometry.m;
+  }
+  return bounds(segments, tolerance).height;
 }
 
 /** Points `step` apart (roughly) along a closed polygon, from its top-left. */
@@ -474,43 +560,48 @@ function alongPolygon(polygon: Point[], step: number): Point[] {
     }
     const a = ring[edge] as Point;
     const b = ring[(edge + 1) % ring.length] as Point;
-    const t =
-      (lengths[edge] ?? 0) > 0 ? (target - walked) / (lengths[edge] ?? 1) : 0;
+    const length = lengths[edge] ?? 0;
+    const t = length > 0 ? (target - walked) / length : 0;
     points.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
   }
   return points;
 }
 
-/** Where studs go on a frame: a module apart along the middle of its band. */
-function frameStuds(geometry: EyePartGeometry): Point[] {
-  const ring = ringOf(geometry);
-  if (!ring) {
-    return [];
-  }
-  const { cx, cy, m, tolerance } = geometry;
-  const { outer, inner } = ring;
-  const middle = transformed(
-    outer.path,
-    scaleAbout(
-      cx,
-      cy,
-      (outer.width + inner.width) / 2 / outer.width,
-      (outer.height + inner.height) / 2 / outer.height
-    )
-  );
-  const polygon = flattenSegments(middle, tolerance)[0];
-  return polygon ? alongPolygon(polygon, m) : [];
-}
+/** Clearance a stud needs from the part's edges: its rim and the rim's shift. */
+const STUD_ROOM = STUD_RIM + Math.hypot(STUD_RIM_SHIFT[0], STUD_RIM_SHIFT[1]);
 
-/** Where studs go on a centre: its 3 × 3 cells. */
-function centreStuds({ cx, cy, m }: EyePartGeometry): Point[] {
-  const points: Point[] = [];
-  for (const dy of [-1, 0, 1]) {
-    for (const dx of [-1, 0, 1]) {
-      points.push([cx + dx * m, cy + dy * m]);
+/**
+ * Where studs go: a module apart along the middle of a frame's band, or on
+ * a centre's 3 × 3 cells; only those with room for the stud and its rim.
+ */
+function studSpots(geometry: EyePartGeometry): Point[] {
+  const { segments, polygons, m, tolerance } = geometry;
+  let spots: Point[] = [];
+  if (geometry.part === "frame") {
+    const ring = ringOf(segments, tolerance);
+    if (ring) {
+      const { outer, inner } = ring;
+      const middle = grown(
+        outer.path,
+        outer.box,
+        -(outer.box.height - inner.box.height) / 4
+      );
+      const polygon = flattenSegments(middle, tolerance)[0];
+      spots = polygon ? alongPolygon(polygon, m) : [];
+    }
+  } else {
+    const { midX, midY } = bounds(segments, tolerance);
+    for (const dy of [-1, 0, 1]) {
+      for (const dx of [-1, 0, 1]) {
+        spots.push([midX + dx * m, midY + dy * m]);
+      }
     }
   }
-  return points;
+  return spots.filter(
+    ([x, y]) =>
+      insidePolygons(polygons, x, y) &&
+      edgeDistance(polygons, x, y) >= STUD_ROOM * m
+  );
 }
 
 // ── Layers ─────────────────────────────────────────────────────────────────
@@ -519,191 +610,143 @@ interface Layer {
   /** Unset: the part as drawn flat */
   d?: string;
   fill?: FinishFill;
-  /** Part of the dark footprint (the halo and the shadow look copy it) */
-  footprint: boolean;
-}
-
-/** Clearance a stud needs from the part's edges: its rim and the rim's shift. */
-const STUD_ROOM = STUD_RIM + Math.hypot(STUD_RIM_SHIFT[0], STUD_RIM_SHIFT[1]);
-
-function eyeLayers(
-  finish: DrawnFinish,
-  part: "frame" | "centre",
-  geometry: EyePartGeometry,
-  fills: FinishFills
-): Layer[] {
-  const { segments, polygons, cx, cy, m, tolerance } = geometry;
-  /** The part moved by (dx, dy) modules */
-  const moved = (dx: number, dy: number) =>
-    segmentsPath(transformed(segments, translate(dx * m, dy * m)));
-  /**
-   * The highlight: the band `size` as thick (a frame) or the centre `size`
-   * as large, lifted `lift` of the part's own size; null when it doesn't
-   * fit inside the part.
-   */
-  const highlight = (size: number, lift: number): string | null => {
-    const shape =
-      part === "frame"
-        ? ringBand(geometry, size, lift)
-        : transformed(
-            segments,
-            multiply(translate(0, -lift * 3 * m), scaleAbout(cx, cy, size))
-          );
-    if (!shape) {
-      return null;
-    }
-    const fits = fitsInside(
-      polygons,
-      flattenSegments(shape, tolerance),
-      tolerance
-    );
-    return fits ? segmentsPath(shape) : null;
-  };
-  const studs = (radius: number, dx: number, dy: number) => {
-    const spots = (part === "frame" ? frameStuds : centreStuds)(
-      geometry
-    ).filter(
-      ([x, y]) =>
-        insidePolygons(polygons, x, y) &&
-        edgeDistance(polygons, x, y) >= STUD_ROOM * m
-    );
-    return spots
-      .map(([x, y]) => circlePath(x + dx * m, y + dy * m, radius * m))
-      .join("");
-  };
-  const optional = (layer: Omit<Layer, "d"> & { d: string | null }): Layer[] =>
-    layer.d ? [{ ...layer, d: layer.d }] : [];
-
-  switch (finish) {
-    case "gloss":
-      return [
-        { d: moved(0, GLOSS_EDGE), fill: fills.dark, footprint: false },
-        { footprint: true },
-        ...optional({
-          d: highlight(GLOSS_SPOT, GLOSS_LIFT),
-          fill: fills.light,
-          footprint: false,
-        }),
-      ];
-    case "clay":
-      return [
-        {
-          d: moved(CLAY_SHADOW[0], CLAY_SHADOW[1]),
-          fill: fills.shadow,
-          footprint: true,
-        },
-        { fill: fills.dark, footprint: true },
-        ...optional({
-          d: highlight(CLAY_CENTRE, 0),
-          fill: fills.light,
-          footprint: false,
-        }),
-      ];
-    case "keycap":
-      return [
-        { fill: fills.dark, footprint: true },
-        ...optional({
-          d: highlight(KEYCAP_TOP, KEYCAP_LIFT),
-          fill: fills.light,
-          footprint: false,
-        }),
-      ];
-    case "studs":
-      return [
-        { footprint: true },
-        ...optional({
-          d: studs(STUD_RIM, STUD_RIM_SHIFT[0], STUD_RIM_SHIFT[1]),
-          fill: fills.dark,
-          footprint: false,
-        }),
-        ...optional({
-          d: studs(STUD_RADIUS, 0, -STUD_LIFT),
-          fill: fills.light,
-          footprint: false,
-        }),
-      ];
-    case "blocks": {
-      // The side faces: the part swept down and right, back to front
-      const sweep: string[] = [];
-      for (let step = BLOCK_STEPS; step >= 1; step--) {
-        const shift = (BLOCK_DEPTH * step) / BLOCK_STEPS;
-        sweep.push(moved(shift, shift));
-      }
-      return [
-        { d: sweep.join(""), fill: fills.side, footprint: true },
-        { footprint: true },
-      ];
-    }
-    default:
-      return [{ footprint: true }];
-  }
-}
-
-export interface FinishedEye {
-  /** The layers to draw in the part's group, in place of the flat part */
-  layers: QRNode[];
-  /**
-   * The footprint the finish adds around the part (side faces, a drop
-   * shadow), unfilled, for the halo and the shadow look, which draw the
-   * part itself as before
-   */
-  footprint: QRNode[];
 }
 
 /**
- * An eye frame or centre with a finish: `base` (the part as drawn flat) in
- * the part's colour, which it takes from its group, plus the finish's
- * layers in `fills` around and inside it. `module` is one module in output
- * units, (cx, cy) the eye's centre.
+ * The finish's layers on one eye part, every one inside the part's own
+ * outline: the part's depth is drawn as a darker (or, for blocks, side)
+ * shade under a face inset from its edges, instead of reaching past them
+ * as a dot's does, so the finder's light gaps stay exactly as wide as
+ * flat. Null when a layer doesn't fit this shape: the part is drawn flat.
+ */
+function eyeLayers(
+  finish: DrawnFinish,
+  geometry: EyePartGeometry,
+  fills: FinishFills
+): Layer[] | null {
+  const { m } = geometry;
+  const size = partSize(geometry);
+  const room = HIGHLIGHT_ROOM * m;
+  /**
+   * A highlight `share` of the part's size (a frame's band, a centre's
+   * height), lifted `lift` of it, as a dot's is, but kept HIGHLIGHT_ROOM
+   * from every edge: smaller, and lifted less (or not at all), where the
+   * part is too thin for that
+   */
+  const highlight = (share: number, lift: number) => {
+    const inset = Math.max((size * (1 - share)) / 2, room);
+    for (const raise of [lift, lift / 2, 0]) {
+      const shape = insetShape(geometry, inset, 0, -raise * size, room);
+      if (shape) {
+        return shape;
+      }
+    }
+    return null;
+  };
+  const studs = (radius: number, dx: number, dy: number) =>
+    studSpots(geometry)
+      .map(([x, y]) => circlePath(x + dx * m, y + dy * m, radius * m))
+      .join("");
+  const all = (
+    layers: (Omit<Layer, "d"> & { d?: string | null })[]
+  ): Layer[] | null =>
+    layers.some((layer) => layer.d === null) ? null : (layers as Layer[]);
+
+  switch (finish) {
+    case "gloss":
+      // The spot only: a dot's darker lower edge would sit on the part's
+      // edge (see HIGHLIGHT_ROOM)
+      return all([
+        {},
+        { d: highlight(GLOSS_SPOT, GLOSS_LIFT), fill: fills.light },
+      ]);
+    case "clay":
+      return all([
+        { fill: fills.dark },
+        { d: highlight(CLAY_CENTRE, 0), fill: fills.light },
+      ]);
+    case "keycap":
+      return all([
+        { fill: fills.dark },
+        { d: highlight(KEYCAP_TOP, KEYCAP_LIFT), fill: fills.light },
+      ]);
+    case "studs": {
+      const rims = studs(STUD_RIM, STUD_RIM_SHIFT[0], STUD_RIM_SHIFT[1]);
+      return rims
+        ? [
+            {},
+            { d: rims, fill: fills.dark },
+            { d: studs(STUD_RADIUS, 0, -STUD_LIFT), fill: fills.light },
+          ]
+        : null;
+    }
+    case "blocks": {
+      // The side faces: the part in the side shade, under a top face that
+      // stops the blocks' depth short of the bottom and right edges and a
+      // hair short of the top and left, so the sides show below and right
+      const depth = BLOCK_DEPTH * m;
+      const gap = EDGE_ROOM * m;
+      const shift = -(depth - gap) / 2;
+      return all([
+        { fill: fills.side },
+        {
+          d: insetShape(geometry, (depth + gap) / 2, shift, shift, gap / 2),
+        },
+      ]);
+    }
+    default:
+      return null;
+  }
+}
+
+/**
+ * An eye frame or centre with a finish: the finish's layers, drawn in the
+ * part's group in place of `base` (the part as drawn flat, which a layer
+ * with no fill of its own takes the part's color from). `module` is one
+ * module in output units. Null when the finish doesn't fit this shape:
+ * the part is drawn flat.
  */
 export function renderFinishedEye(options: {
   part: "frame" | "centre";
   base: QRNode;
   finish: DrawnFinish;
   fills: FinishFills;
-  cx: number;
-  cy: number;
   module: number;
   key: string;
-}): FinishedEye {
-  const { part, base, finish, fills, cx, cy, key } = options;
+}): QRNode[] | null {
+  const { part, base, finish, fills, key } = options;
   const m = options.module;
-  const tolerance = m / 40;
+  const tolerance = m / 100;
   const raw = nodeSegments(base);
-  // A frame's ring is re-oriented for the nonzero rule; a centre already
-  // unions its pieces under it, as it is drawn
-  const ring =
-    part === "frame"
-      ? ringOf({ segments: raw, polygons: [], cx, cy, m, tolerance })
-      : null;
+  // A frame's ring is turned for the nonzero rule; a centre already unions
+  // its pieces under it, as it is drawn
+  const ring = part === "frame" ? ringOf(raw, tolerance) : null;
+  if (part === "frame" && !ring) {
+    return null;
+  }
   const segments = ring ? [...ring.outer.path, ...ring.inner.path] : raw;
-  const geometry: EyePartGeometry = {
-    segments,
-    polygons: flattenSegments(segments, tolerance),
-    cx,
-    cy,
-    m,
-    tolerance,
-  };
-  const layers = eyeLayers(finish, part, geometry, fills);
-  return {
-    layers: layers.map((layer, index) => {
-      const id = `${key}-${finish}-${index}`;
-      return layer.d === undefined ? (
-        <g key={id} {...layer.fill}>
-          {base}
-        </g>
-      ) : (
-        <path d={layer.d} key={id} {...layer.fill} />
-      );
-    }),
-    footprint: layers
-      .filter(
-        (layer): layer is Layer & { d: string } =>
-          layer.footprint && layer.d !== undefined
-      )
-      .map((layer, index) => (
-        <path d={layer.d} key={`${key}-${finish}-footprint-${index}`} />
-      )),
-  };
+  const layers = eyeLayers(
+    finish,
+    {
+      part,
+      segments,
+      polygons: flattenSegments(segments, tolerance),
+      m,
+      tolerance,
+    },
+    fills
+  );
+  if (!layers) {
+    return null;
+  }
+  return layers.map((layer, index) => {
+    const id = `${key}-${finish}-${index}`;
+    return layer.d === undefined ? (
+      <g key={id} {...layer.fill}>
+        {base}
+      </g>
+    ) : (
+      <path d={layer.d} key={id} {...layer.fill} />
+    );
+  });
 }

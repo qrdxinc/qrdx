@@ -60,6 +60,9 @@ const toLinear = (channel: number) => {
   return c <= 0.039_28 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 };
 
+/** The grey level (0 to 255) a camera reads for an opaque colour. */
+const luma = ({ r, g, b }: RGBAColor) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
 /** WCAG relative luminance of an opaque colour. */
 const luminance = ({ r, g, b }: RGBAColor) =>
   0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
@@ -104,7 +107,8 @@ const FIT_STEPS = 16;
 function fitShade(
   color: string,
   delta: number,
-  backgrounds: RGBAColor[]
+  backgrounds: RGBAColor[],
+  lumaRange = Number.POSITIVE_INFINITY
 ): string {
   const parsed = parseColor(color);
   if (!parsed) {
@@ -112,9 +116,14 @@ function fitShade(
   }
   const lch = rgbToOklch(parsed);
   const at = (l: number) => oklchToRgb({ ...lch, l });
-  const readable = (rgb: RGBAColor) =>
-    contrastWith(flatten({ ...rgb, a: parsed.a }, WHITE), backgrounds) >=
-    FINISH_CONTRAST_MIN;
+  const own = luma(flatten(parsed, WHITE));
+  const readable = (rgb: RGBAColor) => {
+    const shown = flatten({ ...rgb, a: parsed.a }, WHITE);
+    return (
+      contrastWith(shown, backgrounds) >= FINISH_CONTRAST_MIN &&
+      Math.abs(luma(shown) - own) <= lumaRange
+    );
+  };
   const target = Math.min(1, Math.max(0, lch.l + delta));
   if (readable(at(target))) {
     return withAlpha(at(target), parsed.a);
@@ -217,12 +226,14 @@ export interface FinishPaints {
 /**
  * The paints a finish draws `fgColor` with on `bgColor`, or null when no
  * finish is drawn: `finish` is flat or unset, or the modules are filled
- * with a picture.
+ * with a picture. With `lumaRange`, every shade also stays within that many
+ * grey levels (0 to 255) of the colour (the finder eyes, eye-finish.tsx).
  */
 export function finishPaints(
   finish: ModuleFinish | undefined,
   fgColor: ColorConfig | undefined,
-  bgColor: ColorConfig | undefined
+  bgColor: ColorConfig | undefined,
+  lumaRange?: number
 ): FinishPaints | null {
   if (!finish || finish === "flat") {
     return null;
@@ -230,7 +241,7 @@ export function finishPaints(
   const fg = normalizeColorConfig(fgColor, DEFAULT_FGCOLOR);
   const backgrounds = backgroundsOf(bgColor);
   const shade = (delta: number) => (color: string) =>
-    fitShade(color, delta, backgrounds);
+    fitShade(color, delta, backgrounds, lumaRange);
   const light = shadePaint(fg, shade(LIGHT_STEP));
   const dark = shadePaint(fg, shade(-DARK_STEP));
   const sideStep = lightnessOf(fg) < SIDE_FLIP ? SIDE_STEP : -SIDE_STEP;
