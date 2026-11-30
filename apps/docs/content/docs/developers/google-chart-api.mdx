@@ -92,6 +92,8 @@ Fill the formula down the column. The image shrinks to fit its cell, so make the
 
 Sheets loads these images through Google's own servers, so a sheet with hundreds of codes can run into the per-IP limit below, and each cell's text travels in the image's address. For a long list, make the files once with the [bulk generator](/tools/bulk) or the [CLI](/docs/developers/cli)'s `qrdx batch`.
 
+To skip the formula, the [QRdx add-on for Google Sheets](https://workspace.google.com/marketplace/app/qrdx_%E2%80%93_qr_code_generator/645635853844) does it for you: select a column of links or text, and it fills the next column with these `=IMAGE()` codes, one per row.
+
 ## If something goes wrong
 
 ### `400` with `"param": "size"`
