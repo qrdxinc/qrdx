@@ -5682,7 +5682,9 @@
         "offsetPrint": "Offset print",
         "drawnAt": "Drawn at {opacity} instead of {picked} so the code still scans. For {picked}, pick a lighter ink:",
         "useLighterInk": "Use {color}, the closest ink drawn as picked",
-        "blocksFinish": "A shadow isn't drawn under the blocks finish: the blocks' side faces already reach into the gaps between dots, and a shifted copy on them is missed by strict decoders. Pick another finish to show it."
+        "blocksCloser": "Under the blocks finish a shadow is drawn at most {max} away, so the code still scans.",
+        "blocksDots": "A shadow isn't drawn with these dots under the blocks finish: they already read with little to spare there, and even a faint copy is missed by strict decoders. Pick another dot shape or finish to show it.",
+        "blocksColors": "A shadow isn't drawn under the blocks finish on a picture or a see-through color: the rule that keeps it scannable there reads the code's colors. Use solid colors or gradients to show it."
       }
     },
     "customTextarea": {

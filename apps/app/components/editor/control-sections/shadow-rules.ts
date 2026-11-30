@@ -3,8 +3,10 @@
 // the copy is an ink, drawn as opaque as its lightness allows on this
 // code's colors, so a dark ink is drawn more see-through than picked. The
 // Shadow section shows the opacity drawn next to the one picked, with the
-// closest ink that would print as picked. No dot or eye shape decides it,
-// so no shape picker blocks for it, and a shadow is never refused.
+// closest ink that would print as picked. Under the blocks finish the
+// rule is tighter at every opacity and the copy stays close
+// (SHADOW_BLOCKS_OFFSET_MAX); there, circle-mixed and star dots and colors
+// the rule can't read take no shadow, and the section says why.
 import { getShadowRisk, resolveShadow, type ShadowRefusal } from "qrdx";
 import type { QRShadow } from "qrdx/types";
 import type { QRStyle } from "@/types/theme";
@@ -17,11 +19,13 @@ const codeOf = (style: Partial<QRStyle>) => ({
   dotColor: style.dotColor,
   eyeColors: style.eyeColors,
   finish: style.finish,
+  bodyPattern: style.bodyPattern,
 });
 
 /**
- * Why no shadow is drawn on `style` (the blocks finish takes none), or
- * null: with one switched on, or the one the switch would turn on.
+ * Why no shadow is drawn on `style` (under the blocks finish, with dots or
+ * colors that take none there), or null: with one switched on, or the one
+ * the switch would turn on.
  */
 export function shadowRefusal(style: Partial<QRStyle>): ShadowRefusal | null {
   const risk = getShadowRisk({ shadow: style.shadow ?? {}, ...codeOf(style) });
@@ -40,18 +44,24 @@ export function shadowDrawnOpacity(
 }
 
 /**
- * How the engine moved the shadow's opacity on `style`, or null when it
- * is drawn as picked: the opacity drawn, and the closest ink that would
- * be drawn at the picked opacity (null when none would).
+ * How the engine moved the shadow on `style`, or null when it is drawn as
+ * picked: the opacity drawn, the closest ink that would be drawn at the
+ * picked opacity (null when none would), and `shift` where the blocks
+ * finish drew it closer than picked.
  */
-export function shadowDrawnAt(
-  style: Partial<QRStyle>,
-): { opacity: number; ink: string | null } | null {
+export function shadowDrawnAt(style: Partial<QRStyle>): {
+  opacity: number;
+  ink: string | null;
+  shift?: { dx: number; dy: number };
+} | null {
   if (style.shadow === undefined) return null;
   const risk = getShadowRisk({ shadow: style.shadow, ...codeOf(style) });
-  return risk && risk.reason === "adjusted"
-    ? { opacity: risk.opacity, ink: risk.ink }
-    : null;
+  if (!risk || risk.reason !== "adjusted") return null;
+  return {
+    opacity: risk.opacity,
+    ink: risk.ink,
+    ...(risk.shift && { shift: risk.shift }),
+  };
 }
 
 /** The two looks the Shadow section offers in one tap. */

@@ -5171,8 +5171,7 @@
         "softShadow": "Weicher Schatten",
         "offsetPrint": "Versetzter Druck",
         "drawnAt": "Gezeichnet mit {opacity} statt {picked}, damit sich der Code weiterhin scannen lässt. Wähle für {picked} eine hellere Farbe:",
-        "useLighterInk": "{color} verwenden, die nächste Farbe, die wie gewählt gezeichnet wird",
-        "blocksFinish": "Beim Finish „Blöcke“ wird kein Schatten gezeichnet: Die Seitenflächen der Blöcke reichen bereits in die Lücken zwischen den Punkten, und eine versetzte Kopie darauf wird von strengen Decodern nicht erkannt. Wähle ein anderes Finish, um ihn anzuzeigen."
+        "useLighterInk": "{color} verwenden, die nächste Farbe, die wie gewählt gezeichnet wird"
       }
     },
     "customTextarea": {

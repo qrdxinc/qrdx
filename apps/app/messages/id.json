@@ -5171,8 +5171,7 @@
         "softShadow": "Bayangan lembut",
         "offsetPrint": "Cetak offset",
         "drawnAt": "Digambar pada {opacity} alih-alih {picked} agar kode tetap dapat dipindai. Untuk {picked}, pilih tinta yang lebih terang:",
-        "useLighterInk": "Gunakan {color}, tinta terdekat yang digambar sesuai pilihan",
-        "blocksFinish": "Bayangan tidak digambar di bawah hasil akhir blok: sisi samping blok sudah masuk ke celah antar titik, dan salinan yang bergeser di atasnya terlewat oleh dekoder yang ketat. Pilih hasil akhir lain untuk menampilkannya."
+        "useLighterInk": "Gunakan {color}, tinta terdekat yang digambar sesuai pilihan"
       }
     },
     "customTextarea": {
