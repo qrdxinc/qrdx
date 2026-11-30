@@ -1,4 +1,4 @@
-// The tools, integrations and compare pages in the marketing frame
+// The tools and compare pages in the marketing frame
 // (DECISIONS 14, 16 and 18 of the 29 Nov redesign): a section's heading is
 // left-aligned and carries no generic texture behind it, and the tool
 // pages' hero, ToolHero, is plain.
@@ -13,10 +13,6 @@ const FILES = [
   "app/[lang]/(home)/tools/bulk/page.tsx",
   "app/[lang]/(home)/tools/scan-checker/page.tsx",
   "app/[lang]/(home)/tools/print-size/page.tsx",
-  "app/[lang]/(home)/integrations/page.tsx",
-  "app/[lang]/(home)/integrations/[slug]/page.tsx",
-  "app/[lang]/(home)/integrations/components/integrations-hero.tsx",
-  "app/[lang]/(home)/integrations/components/integrations-more.tsx",
   "app/[lang]/(home)/compare/page.tsx",
   "app/(app)/(home)/compare/[slug]/page.tsx",
   "components/sections/compare/compare-alternatives.tsx",
@@ -30,7 +26,7 @@ const FILES = [
 ];
 const read = (file: string) => readFileSync(path.join(APP, file), "utf8");
 
-describe("the tools, integrations and compare pages", () => {
+describe("the tools and compare pages", () => {
   it.each(FILES)("%s draws no generic texture", (file) => {
     const source = read(file);
     expect(source).not.toMatch(

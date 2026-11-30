@@ -200,7 +200,6 @@ describe("next.config.ts, English-only marketing pages", () => {
       "https://qrdx.dev/qr-code-generator/wifi?x=1",
       "/en/qr-code-generator/wifi",
     ],
-    ["https://qrdx.dev/integrations/zapier", "/en/integrations/zapier"],
     ["https://qrdx.dev/tools/scan-checker", "/en/tools/scan-checker"],
     ["https://qrdx.dev/", "/en"],
     ["https://qrdx.dev/home", "/en"],
@@ -219,6 +218,22 @@ describe("next.config.ts, English-only marketing pages", () => {
       });
       expect(response.status).toBe(308);
       expect(getRedirectUrl(response)).toBe("https://qrdx.dev/pricing?x=1");
+    }
+  });
+
+  it("has no English page of its own for the directories and trust pages: they're the site's", async () => {
+    for (const url of [
+      "https://qrdx.dev/integrations",
+      "https://qrdx.dev/integrations/zapier",
+      "https://qrdx.dev/templates",
+      "https://qrdx.dev/plugins",
+      "https://qrdx.dev/enterprise",
+      "https://qrdx.dev/security",
+      "https://qrdx.dev/guarantee",
+    ]) {
+      const response = await respond(url);
+      expect(getRedirectUrl(response), url).toBeNull();
+      expect(getRewrittenUrl(response), url).toBeNull();
     }
   });
 

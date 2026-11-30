@@ -18,7 +18,6 @@ import {
   type QRProps,
 } from "qrdx/types";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { CHAT_MOCK_CODE } from "@/components/sections/chat-bots/mock-code";
 import { HOME_CODES } from "@/components/sections/home/demos/codes";
 import {
   SHOWCASE_PLACEMENTS,
@@ -128,9 +127,5 @@ describe("marketing codes scan", () => {
 
   it.each(Object.entries(HOME_CODES))("home: %s", async (name, props) => {
     await expectScans(name, props);
-  });
-
-  it("chat bots: the code the bot mockups draw", async () => {
-    await expectScans("chat bots", CHAT_MOCK_CODE);
   });
 });

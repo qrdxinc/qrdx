@@ -118,9 +118,6 @@ describe("locales", () => {
 const MARKETING = [
   "/",
   "/pricing",
-  "/guarantee",
-  "/enterprise",
-  "/security",
   "/tools",
   "/tools/bulk",
   "/tools/print-size",
@@ -133,10 +130,6 @@ const MARKETING = [
   "/qr-codes-for/[slug]",
   "/qr-codes-on",
   "/qr-codes-on/[slug]",
-  "/templates",
-  "/integrations",
-  "/integrations/[slug]",
-  "/plugins",
   "/qr-code-api",
   "/dynamic-qr-code",
   "/open-source-qr-code-generator",
@@ -174,12 +167,7 @@ describe("paths", () => {
     expect(localizePath("/playground", "en")).toBe("/playground");
     // The marketing pages are English only, the home page too: one URL in
     // every language, so no link leads to a redirect.
-    for (const path of [
-      "/",
-      "/pricing",
-      "/qr-code-generator/wifi",
-      "/integrations/zapier",
-    ]) {
+    for (const path of ["/", "/pricing", "/qr-code-generator/wifi"]) {
       expect(localizePath(path, "ja"), path).toBe(path);
       expect(isEnglishOnlyPath(path), path).toBe(true);
     }
@@ -188,6 +176,11 @@ describe("paths", () => {
     for (const path of ["/playground/abc", "/q/abc", "/p/abc", "/m/abc"]) {
       expect(localizePath(path, "ja")).toBe(path);
     }
+    // So do the site's pages this app no longer has (englishOnlyOutside).
+    expect(localizePath("/integrations/zapier", "ja")).toBe(
+      "/integrations/zapier",
+    );
+    expect(isEnglishOnlyPath("/integrations/zapier")).toBe(false);
   });
 
   it("never prefix docs pages: the docs are English only", () => {

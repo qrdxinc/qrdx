@@ -7,7 +7,6 @@
 // renders on request, and a 404 for any param that isn't in the list.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { getIntegrationCatalog } from "@repo/integrations/src/catalog";
 import { loader } from "fumadocs-core/source";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -25,8 +24,6 @@ import * as templateTypePage from "@/app/(app)/templates/[type]/page";
 import { BARCODE_FORMAT_PAGES } from "@/app/[lang]/(home)/barcode-generator/[format]/content";
 import * as barcodeImage from "@/app/[lang]/(home)/barcode-generator/[format]/opengraph-image";
 import * as barcodePage from "@/app/[lang]/(home)/barcode-generator/[format]/page";
-import * as integrationImage from "@/app/[lang]/(home)/integrations/[slug]/opengraph-image";
-import * as integrationPage from "@/app/[lang]/(home)/integrations/[slug]/page";
 import * as typeImage from "@/app/[lang]/(home)/qr-code-generator/[type]/opengraph-image";
 import * as typePage from "@/app/[lang]/(home)/qr-code-generator/[type]/page";
 import * as industryImage from "@/app/[lang]/(home)/qr-codes-for/[slug]/opengraph-image";
@@ -93,11 +90,6 @@ const QR_ROUTES: [string, ParamsRoute, Record<string, string>[]][] = [
     placements.items.map((item) => ({ slug: item.slug })),
   ],
   [
-    "/integrations/[slug]",
-    integrationPage,
-    getIntegrationCatalog().map((entry) => ({ slug: entry.slug })),
-  ],
-  [
     "/barcode-generator/[format]",
     barcodePage,
     BARCODE_FORMAT_PAGES.map((page) => ({ format: page.slug })),
@@ -114,7 +106,6 @@ const QR_IMAGES: [string, ParamsRoute][] = [
   ["/qr-code-generator/[type]", typeImage],
   ["/qr-codes-for/[slug]", industryImage],
   ["/qr-codes-on/[slug]", placementImage],
-  ["/integrations/[slug]", integrationImage],
   ["/barcode-generator/[format]", barcodeImage],
 ];
 
@@ -186,7 +177,6 @@ describe("routes with a fixed param list", () => {
       "(app)/(home)/blog/[slug]/page.tsx",
       "(app)/(home)/customers/[slug]/page.tsx",
       "(app)/(home)/compare/[slug]/page.tsx",
-      "[lang]/(home)/integrations/[slug]/page.tsx",
       "(app)/(home)/legal/[[...slug]]/page.tsx",
       "(app)/templates/[type]/page.tsx",
       "(app)/templates/[type]/[template]/page.tsx",
@@ -263,9 +253,6 @@ describe("routes with a fixed param list", () => {
         () => placementPage.default({ params: params(value) } as never),
         () =>
           placementPage.generateMetadata({ params: params(value) } as never),
-        // Its generateMetadata returns {} for an unknown slug; the page 404s.
-        () => integrationPage.default({ params: params(value) } as never),
-        () => integrationImage.default({ params: params(value) } as never),
         () => templateTypePage.default({ params: params(value) } as never),
         () => barcodePage.default({ params: params(value) } as never),
         () => barcodePage.generateMetadata({ params: params(value) } as never),
