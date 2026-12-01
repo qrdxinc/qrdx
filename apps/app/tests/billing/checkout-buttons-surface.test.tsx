@@ -219,12 +219,6 @@ describe("the main buttons and links name their own surface", () => {
   ])("%s: %s", (file, needle) => {
     expect(read(file)).toContain(needle);
   });
-
-  it("the pricing cards default to pricing_page and pass ?from= on", () => {
-    const cards = read("components/sections/pricing-section.tsx");
-    expect(cards).toContain('surface: pageSurface = "pricing_page"');
-    expect(cards).toContain("SURFACE_PARAM");
-  });
 });
 
 describe("pricing_opened and upgrade_clicked", () => {
@@ -268,9 +262,8 @@ describe("pricing_opened and upgrade_clicked", () => {
       )
       .map((file) => relative(APP, file))
       .sort();
-    expect(senders).toEqual([
-      "components/billing/checkout-buttons.tsx",
-      "components/sections/pricing-section.tsx",
-    ]);
+    // The pricing page's plan cards, which sent it too, are the marketing
+    // site's now.
+    expect(senders).toEqual(["components/billing/checkout-buttons.tsx"]);
   });
 });

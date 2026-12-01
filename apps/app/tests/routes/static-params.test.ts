@@ -190,7 +190,6 @@ describe("routes with a fixed param list", () => {
       "(app)/(home)/community/[type]/(gallery)/opengraph-image.tsx",
       "og/legal/[...slug]/route.tsx",
       "[lang]/layout.tsx",
-      "[lang]/(home)/pricing/opengraph-image.tsx",
     ]) {
       expect(ROUTES).toContain(file);
     }
@@ -219,7 +218,6 @@ describe("routes with a fixed param list", () => {
   it("include the OG images, Markdown copies and engine-drawn images", () => {
     expect(ON_DEMAND).toEqual(
       expect.arrayContaining([
-        "[lang]/(home)/pricing/opengraph-image.tsx",
         "[lang]/(home)/qr-code-generator/[type]/opengraph-image.tsx",
         "og/legal/[...slug]/route.tsx",
         "sample-codes/[file]/route.ts",
