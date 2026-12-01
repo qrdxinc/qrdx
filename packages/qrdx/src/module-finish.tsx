@@ -519,13 +519,15 @@ function darkCells(
 /**
  * The whole body as one path: every dark module in `pattern` at `scale`
  * (clamped to the pattern's decode floor unless `exact`), alignment
- * patterns as squares (full size unless `exact`).
+ * patterns as squares (full size unless `exact`), or without them when
+ * `withAlignment` is false.
  */
 function bodyPath(
   modules: Modules,
   geometry: BodyGeometry,
   scale: number,
-  exact: boolean
+  exact: boolean,
+  withAlignment = true
 ): string {
   const { margin, pixelSize: cell, pattern, plain } = geometry;
   if (isShapedBodyPattern(pattern)) {
@@ -539,11 +541,14 @@ function bodyPath(
       order: geometry.order,
       exactScale: exact,
     });
-    return shapes.join("") + solid.join("");
+    return shapes.join("") + (withAlignment ? solid.join("") : "");
   }
   const unit = cell * (exact ? scale : clampModuleScale(scale, pattern));
   const parts: string[] = [];
   for (const { x, y, cx, cy, alignment } of darkCells(modules, geometry)) {
+    if (alignment && !withAlignment) {
+      continue;
+    }
     if (alignment) {
       const side = exact ? unit : cell;
       parts.push(rect(cx - side / 2, cy - side / 2, side, side));
@@ -630,11 +635,20 @@ function finishLayers(
     bodyPath(modules, geometry, scale, exact);
   // The base layer at full size, with a palette colour's overlaps
   const top = () => body(base, false) + overlap;
+  // A layer that reaches into the light gaps (gloss's lower edge, clay's
+  // drop shadow, the blocks' side faces) leaves the alignment patterns out:
+  // like a finder eye, an alignment pattern is found by the runs across its
+  // rings, and with depth drawn into its light ring jsQR took a spot in the
+  // data for it and missed sharp renders from 14 px per module on light on
+  // dark and from 24 px with star, stitch, hexagon and other dots
+  // (tests/catalog-finish-large.test.ts, 1 Dec 2026)
+  const gaps = (margin = geometry.margin) =>
+    bodyPath(modules, { ...geometry, margin }, base, false, false);
   switch (finish) {
     case "gloss":
       return [
         {
-          d: body(base, false),
+          d: gaps(),
           fill: fills.dark,
           shift: [0, GLOSS_EDGE],
           footprint: false,
@@ -652,7 +666,7 @@ function finishLayers(
       // module reads as dark as the flat one
       return [
         {
-          d: body(base, false),
+          d: gaps(),
           fill: fills.shadow,
           shift: CLAY_SHADOW,
           footprint: true,
@@ -714,14 +728,7 @@ function finishLayers(
       const sweep: string[] = [];
       for (let step = BLOCK_STEPS; step >= 1; step--) {
         const shift = (BLOCK_DEPTH * step) / BLOCK_STEPS;
-        sweep.push(
-          bodyPath(
-            modules,
-            { ...geometry, margin: geometry.margin + shift },
-            base,
-            false
-          )
-        );
+        sweep.push(gaps(geometry.margin + shift));
       }
       return [
         { d: sweep.join(""), fill: fills.side, footprint: true },
