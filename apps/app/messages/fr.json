@@ -8803,6 +8803,7 @@
         },
         "planLine": {
           "upload": "Fichiers jusqu’à {free} avec Gratuit, {pro} avec Pro.",
+          "published": "Avec le plan Gratuit, vous disposez de {pages, plural, one {# page} other {# pages}} et de fichiers jusqu’à {free}. Pro supprime la limite de pages et accepte des fichiers jusqu’à {pro}.",
           "seePro": "Voir Pro"
         }
       },

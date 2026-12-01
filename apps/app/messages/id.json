@@ -8803,6 +8803,7 @@
         },
         "planLine": {
           "upload": "File hingga {free} di paket Gratis, {pro} di paket Pro.",
+          "published": "Di paket Gratis Anda mendapatkan {pages, plural, other {# halaman}} dan file hingga {free}. Pro menghapus batas halaman dan mendukung file hingga {pro}.",
           "seePro": "Lihat Pro"
         }
       },
