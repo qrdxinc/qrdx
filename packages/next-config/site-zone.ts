@@ -231,8 +231,8 @@ export const SITE_OPT_IN_GROUPS: readonly SiteGroup[] = [
 ];
 
 /**
- * The English-only pages of this app (route paths, as in
- * @repo/i18n/localized-paths.json `englishOnly`) whose translated URLs a
+ * The English-only pages (route paths, as in @repo/i18n/localized-paths.json
+ * `englishOnly` or `englishOnlyOutside`) whose translated URLs a
  * group serves: while it's on, next.config.ts doesn't redirect them to the
  * English page (siteTranslatedPaths). Together, the paths are
  * @repo/i18n/paths SITE_TRANSLATED_PATHS (tests/lib/site-zone.test.ts).

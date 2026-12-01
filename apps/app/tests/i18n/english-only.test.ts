@@ -195,12 +195,7 @@ describe("next.config.ts, English-only marketing pages", () => {
   });
 
   it.each([
-    [
-      "https://qrdx.dev/qr-code-generator/wifi?x=1",
-      "/en/qr-code-generator/wifi",
-    ],
     ["https://qrdx.dev/integrations/zapier", "/en/integrations/zapier"],
-    ["https://qrdx.dev/tools/scan-checker", "/en/tools/scan-checker"],
     ["https://qrdx.dev/playground", "/en/playground"],
   ])("still renders the English page at %s", async (url, path) => {
     const response = await respond(url);
@@ -208,8 +203,13 @@ describe("next.config.ts, English-only marketing pages", () => {
     expect(new URL(getRewrittenUrl(response) ?? "").pathname).toBe(path);
   });
 
-  it("has no English page of its own for /pricing: it's the site's", async () => {
-    const response = await respond("https://qrdx.dev/pricing");
+  it.each([
+    "https://qrdx.dev/pricing",
+    "https://qrdx.dev/qr-code-generator/wifi?x=1",
+    "https://qrdx.dev/tools/scan-checker",
+    "https://qrdx.dev/qr-codes-for/restaurants",
+  ])("has no English page of its own at %s: it's the site's", async (url) => {
+    const response = await respond(url);
     expect(getRedirectUrl(response)).toBeNull();
     expect(getRewrittenUrl(response)).toBeNull();
   });

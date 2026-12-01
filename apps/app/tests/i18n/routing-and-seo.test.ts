@@ -119,25 +119,10 @@ const MARKETING = [
   "/guarantee",
   "/enterprise",
   "/security",
-  "/tools",
-  "/tools/bulk",
-  "/tools/print-size",
-  "/tools/scan-checker",
-  "/barcode-generator",
-  "/barcode-generator/[format]",
-  "/qr-code-generator",
-  "/qr-code-generator/[type]",
-  "/qr-codes-for",
-  "/qr-codes-for/[slug]",
-  "/qr-codes-on",
-  "/qr-codes-on/[slug]",
   "/templates",
   "/integrations",
   "/integrations/[slug]",
   "/plugins",
-  "/qr-code-api",
-  "/dynamic-qr-code",
-  "/open-source-qr-code-generator",
 ];
 
 describe("paths", () => {
@@ -172,11 +157,7 @@ describe("paths", () => {
     // The marketing pages are English only, the home page too: one URL in
     // every language, so no link leads to a redirect.
     const outside = ENGLISH_ONLY_OUTSIDE_PATHS.map(routeMatcher);
-    for (const path of [
-      "/",
-      "/qr-code-generator/wifi",
-      "/integrations/zapier",
-    ]) {
+    for (const path of ["/", "/integrations/zapier"]) {
       expect(localizePath(path, "ja"), path).toBe(path);
       expect(
         isEnglishOnlyPath(path) || outside.some((matches) => matches(path)),
@@ -184,8 +165,10 @@ describe("paths", () => {
       ).toBe(true);
     }
     // So are the site's pages this app no longer has (englishOnlyOutside).
-    expect(localizePath("/pricing", "ja")).toBe("/pricing");
-    expect(isEnglishOnlyPath("/pricing")).toBe(false);
+    for (const path of ["/pricing", "/qr-code-generator/wifi", "/tools/bulk"]) {
+      expect(localizePath(path, "ja"), path).toBe(path);
+      expect(isEnglishOnlyPath(path), path).toBe(false);
+    }
     // The playground's shared theme links and short links keep one URL in
     // every language.
     for (const path of ["/playground/abc", "/q/abc", "/p/abc", "/m/abc"]) {
@@ -246,12 +229,11 @@ describe("paths", () => {
     // Not the home page, which the site serves, not this app: no page here
     // prerenders as /en, and /en redirects to /.
     expect(splitLocale("/en")).toEqual({ locale: "en", path: "/en" });
-    // What an English page prerenders as (usePathname() says
-    // /en/qr-code-generator/wifi there): the same English path as the
-    // browser's, for translated and English-only pages alike.
+    // Not a generator page, which the site serves, not this app: no page
+    // here prerenders as /en/qr-code-generator/wifi.
     expect(splitLocale("/en/qr-code-generator/wifi")).toEqual({
       locale: "en",
-      path: "/qr-code-generator/wifi",
+      path: "/en/qr-code-generator/wifi",
     });
     expect(splitLocale("/en/playground")).toEqual({
       locale: "en",
@@ -430,18 +412,20 @@ describe("English-only marketing pages, in either review state", () => {
 // The QR code generators in every language (owner decision, 23 Nov 2026),
 // and the barcode generators the same way: the site zone serves them at
 // /<lang>/qr-code-generator/... and /<lang>/barcode-generator/..., and their
-// machine translations are indexed, unlike every other page's. This app's
-// own copies stay English only (above).
+// machine translations are indexed, unlike every other page's. This app has
+// no copies of them.
 describe("generator pages the site serves in every language", () => {
-  it("are English-only pages here, listed once", () => {
+  it("are English-only pages, listed once", () => {
     expect([...SITE_TRANSLATED_PATHS]).toEqual([
       "/qr-code-generator",
       "/qr-code-generator/[type]",
       "/barcode-generator",
       "/barcode-generator/[format]",
     ]);
+    // This app has no copies of them any more (englishOnlyOutside).
     for (const path of SITE_TRANSLATED_PATHS) {
-      expect(ENGLISH_ONLY_PATHS, path).toContain(path);
+      expect(ENGLISH_ONLY_OUTSIDE_PATHS, path).toContain(path);
+      expect(ENGLISH_ONLY_PATHS, path).not.toContain(path);
       expect(LOCALIZED_PATHS, path).not.toContain(path);
     }
     expect(isSiteTranslatedPath("/qr-code-generator")).toBe(true);
@@ -534,8 +518,8 @@ describe("next.config.ts routing", () => {
     );
     // Dynamic routes are one rule each, in next.config.ts syntax.
     expect(englishRewrites()).toContainEqual({
-      source: "/qr-code-generator/:type([^/.]+)",
-      destination: "/en/qr-code-generator/:type",
+      source: "/integrations/:slug([^/.]+)",
+      destination: "/en/integrations/:slug",
     });
     for (const rule of englishRewrites()) {
       expect(
@@ -562,10 +546,12 @@ describe("next.config.ts routing", () => {
     expect(any("/docs/a/b")).toBe(true);
     expect(any("/docsx")).toBe(false);
     expect(routeMatcher("/pricing")("/pricing/x")).toBe(false);
-    // Generator pages are English only; links to them keep that URL.
+    // Generator pages are English only (the site's now); links to them keep
+    // that URL.
     expect(isLocalizedPath("/qr-code-generator/wifi")).toBe(false);
-    expect(isEnglishOnlyPath("/qr-code-generator/wifi")).toBe(true);
-    expect(isEnglishOnlyPath("/qr-code-generator/wifi/x")).toBe(false);
+    expect(localizeHref("/qr-code-generator/wifi", "ja")).toBe(
+      "/qr-code-generator/wifi",
+    );
     expect(localizeHref("/qr-codes-on/menus#sizing", "ja")).toBe(
       "/qr-codes-on/menus#sizing",
     );

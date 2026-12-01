@@ -1,12 +1,13 @@
 // The sample codes on the generator, industry and placement pages
-// (lib/landing/page-codes): every page has its own, they fit the page, they
-// vary across the site, they hold obvious samples and they open the
-// playground with their exact design. The scan-*.test.ts suites check that
-// each one scans.
+// (lib/landing/page-codes, which this app's /sample-codes route draws for the
+// site's pages): every generator page has its own, they fit the page, they
+// vary across the site, they hold obvious samples and their design travels
+// to the playground exactly. The scan-*.test.ts suites check that each one
+// scans. The industries and placements themselves are the site's copy now,
+// so the site checks that each of them has its codes.
 import { OFFICIAL_FRAMES } from "qrdx";
 import { FRAME_TEXT_MAX_LENGTH } from "qrdx/types";
 import { describe, expect, it } from "vitest";
-import { codePlaygroundHref } from "@/components/sections/page-codes/code-tiles";
 import { OFFICIAL_FRAME_RESOLVER } from "@/lib/community/catalog";
 import {
   ALL_PAGE_CODES,
@@ -25,13 +26,12 @@ import {
 } from "@/lib/landing/page-codes";
 import { getTemplate } from "@/lib/landing/templates";
 import { parsePlaygroundParams } from "@/lib/playground-links";
-import { decodeStyleParam } from "@/lib/playground-style";
+import { decodeStyleParam, playgroundDesignHref } from "@/lib/playground-style";
 import {
   QR_TYPE_GROUPS,
   QR_TYPE_SLUGS,
   QR_TYPES,
 } from "@/lib/qr-types-content";
-import { industries, placements, type SeoCollection } from "@/lib/seo-content";
 
 /** File page types need file storage, which a deployment may not have. */
 const FILE_PAGES = ["pdf", "mp3", "images", "video"];
@@ -40,6 +40,19 @@ const SITE_PAGES = ["/", "/playground", "/pricing", "/templates"];
 
 const presets = (codes: readonly PageCode[]) =>
   codes.map((code) => code.preset);
+
+/**
+ * The playground with this code's design and type, as the site's code tiles
+ * link it: QRdx's generic sample for the type, never the code's content.
+ */
+const designHref = (code: PageCode) =>
+  playgroundDesignHref({
+    type: code.type,
+    sample: true,
+    preset: code.preset,
+    design: code.frame === undefined ? undefined : codeStyles(code),
+    officialFrames: OFFICIAL_FRAME_RESOLVER,
+  });
 
 /** Every frame label a code sets. */
 function labelsOf(code: PageCode): string[] {
@@ -68,14 +81,8 @@ function expectSiteUrl(id: string, url: URL) {
 }
 
 describe("page codes", () => {
-  it("cover every generator, industry and placement page, four each", () => {
+  it("cover every generator page, and give each page four", () => {
     expect(Object.keys(TYPE_CODES).sort()).toEqual([...QR_TYPE_SLUGS].sort());
-    expect(Object.keys(INDUSTRY_CODES).sort()).toEqual(
-      industries.items.map((item) => item.slug).sort(),
-    );
-    expect(Object.keys(PLACEMENT_CODES).sort()).toEqual(
-      placements.items.map((item) => item.slug).sort(),
-    );
     for (const codes of [
       ...Object.values(TYPE_CODES),
       ...Object.values(INDUSTRY_CODES),
@@ -117,26 +124,9 @@ describe("page codes", () => {
     }
   });
 
-  it("never repeat a theme within a group of industry or placement pages", () => {
-    const byCollection: [SeoCollection, Record<string, PageCode[]>][] = [
-      [industries, INDUSTRY_CODES],
-      [placements, PLACEMENT_CODES],
-    ];
-    for (const [collection, codes] of byCollection) {
-      for (const group of collection.groups) {
-        const used = group.items.flatMap((item) =>
-          presets(codes[item.slug] ?? []),
-        );
-        expect(new Set(used).size, group.id).toBe(used.length);
-      }
-    }
-  });
-
-  it("look different from the pages next to them", () => {
+  it("look different from the generator pages next to them", () => {
     const sequences: PageCode[][][] = [
       QR_TYPES.map((item) => TYPE_CODES[item.type]),
-      industries.items.map((item) => INDUSTRY_CODES[item.slug] ?? []),
-      placements.items.map((item) => PLACEMENT_CODES[item.slug] ?? []),
     ];
     for (const pages of sequences) {
       for (let index = 1; index < pages.length; index++) {
@@ -237,7 +227,7 @@ describe("page codes", () => {
 
   it("open the playground with their own design and type, never their content", () => {
     for (const code of ALL_PAGE_CODES) {
-      const href = codePlaygroundHref(code);
+      const href = designHref(code);
       const url = new URL(href, "https://qrdx.dev");
       expect(url.pathname, code.id).toBe("/playground");
       expect(url.hash, code.id).toBe("");
@@ -274,25 +264,17 @@ describe("page codes", () => {
 });
 
 describe("hub rows", () => {
-  it("show one code per group, in group order", () => {
+  it("show one code per generator group, in group order", () => {
     expect(
       GENERATOR_HUB_TYPES.map(
         (type) => QR_TYPES.find((item) => item.type === type)?.group,
       ),
     ).toEqual(QR_TYPE_GROUPS.map((group) => group.id));
-    const groupsOf = (collection: SeoCollection, slugs: string[]) =>
-      slugs.map((slug) => collection.groupOf(slug)?.id);
-    expect(groupsOf(industries, INDUSTRY_HUB_SLUGS)).toEqual(
-      industries.groups.map((group) => group.id),
-    );
-    expect(groupsOf(placements, PLACEMENT_HUB_SLUGS)).toEqual(
-      placements.groups.map((group) => group.id),
-    );
   });
 
-  it("link the print size calculator to placements that exist", () => {
+  it("link the print size calculator to placements with codes", () => {
     for (const slug of PRINT_SIZE_SLUGS) {
-      expect(placements.get(slug), slug).toBeDefined();
+      expect(PLACEMENT_CODES[slug], slug).toBeDefined();
     }
   });
 

@@ -1,13 +1,29 @@
 import type { ContentType } from "@/types/qr-content";
-import type { HostedTypeSlug } from "./qr-types-content-hosted";
 import { LINK_QR_TYPES } from "./qr-types-content-links";
 
 /**
- * Copy for the /qr-code-generator/[type] pages. One entry per content type the
- * editor supports. Payload descriptions must match what
- * utils/qr-content-encoder.ts (plus the page-level fixes in
- * components/sections/tools/type-generator.tsx) actually produces.
+ * Copy for the /qr-code-generator/[type] pages, which the site serves (it
+ * compiles this file; lib/landing/showcase-gallery reads it here). One entry
+ * per content type the editor supports. Payload descriptions must match what
+ * utils/qr-content-encoder.ts (plus the page-level fixes in the site's type
+ * generator) actually produces.
  */
+
+/**
+ * The /qr-code-generator/<slug> pages whose code opens a hosted page instead
+ * of holding the content (their copy is the site's): what `hosted` names.
+ */
+export type HostedTypeSlug =
+  | "pdf"
+  | "business-card"
+  // Added 2026-11-22 (pages)
+  | "guest-wifi"
+  | "location"
+  | "resume"
+  | "invitation"
+  | "contact-form"
+  | "lost-and-found"
+  | "message";
 
 export type QrTypeGroup =
   | "social"

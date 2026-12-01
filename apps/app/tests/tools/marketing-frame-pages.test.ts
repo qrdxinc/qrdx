@@ -1,7 +1,7 @@
-// The tools and integrations pages in the marketing frame
-// (DECISIONS 14, 16 and 18 of the 29 Nov redesign): a section's heading is
-// left-aligned and carries no generic texture behind it, and the tool
-// pages' hero, ToolHero, is plain.
+// The integrations pages in the marketing frame (DECISIONS 14, 16 and 18 of
+// the 29 Nov redesign): a section's heading is left-aligned and carries no
+// generic texture behind it. (The tool and compare pages were checked here
+// too; they're the site's now.)
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -9,10 +9,6 @@ import { describe, expect, it } from "vitest";
 
 const APP = path.resolve(__dirname, "../..");
 const FILES = [
-  "app/[lang]/(home)/tools/page.tsx",
-  "app/[lang]/(home)/tools/bulk/page.tsx",
-  "app/[lang]/(home)/tools/scan-checker/page.tsx",
-  "app/[lang]/(home)/tools/print-size/page.tsx",
   "app/[lang]/(home)/integrations/page.tsx",
   "app/[lang]/(home)/integrations/[slug]/page.tsx",
   "app/[lang]/(home)/integrations/components/integrations-hero.tsx",
@@ -21,7 +17,7 @@ const FILES = [
 ];
 const read = (file: string) => readFileSync(path.join(APP, file), "utf8");
 
-describe("the tools and integrations pages", () => {
+describe("the integrations pages", () => {
   it.each(FILES)("%s draws no generic texture", (file) => {
     const source = read(file);
     expect(source).not.toMatch(

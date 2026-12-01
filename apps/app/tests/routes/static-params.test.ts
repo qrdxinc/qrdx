@@ -22,28 +22,13 @@ vi.mock(
 );
 
 import * as templateTypePage from "@/app/(app)/templates/[type]/page";
-import { BARCODE_FORMAT_PAGES } from "@/app/[lang]/(home)/barcode-generator/[format]/content";
-import * as barcodeImage from "@/app/[lang]/(home)/barcode-generator/[format]/opengraph-image";
-import * as barcodePage from "@/app/[lang]/(home)/barcode-generator/[format]/page";
 import * as integrationImage from "@/app/[lang]/(home)/integrations/[slug]/opengraph-image";
 import * as integrationPage from "@/app/[lang]/(home)/integrations/[slug]/page";
-import * as typeImage from "@/app/[lang]/(home)/qr-code-generator/[type]/opengraph-image";
-import * as typePage from "@/app/[lang]/(home)/qr-code-generator/[type]/page";
-import * as industryImage from "@/app/[lang]/(home)/qr-codes-for/[slug]/opengraph-image";
-import * as industryPage from "@/app/[lang]/(home)/qr-codes-for/[slug]/page";
-import * as placementImage from "@/app/[lang]/(home)/qr-codes-on/[slug]/opengraph-image";
-import * as placementPage from "@/app/[lang]/(home)/qr-codes-on/[slug]/page";
 import { localeParams } from "@/lib/i18n/static-params";
 import { listTemplates } from "@/lib/landing/templates";
-import { QR_TYPE_SLUGS } from "@/lib/qr-types-content";
-import { HOSTED_TYPE_SLUGS } from "@/lib/qr-types-content-hosted";
-import { industries, placements } from "@/lib/seo-content";
 import { buildTimeParams, prerenderScope } from "@/lib/static-params";
 
 const APP = join(import.meta.dirname, "../../app");
-
-/** Static content types, then the codes that open a hosted page (PDF, business card). */
-const TYPE_SLUGS = [...QR_TYPE_SLUGS, ...HOSTED_TYPE_SLUGS];
 
 /** Every route file under app/ that exports generateStaticParams. */
 function routesWithStaticParams(dir = APP, out: string[] = []): string[] {
@@ -81,26 +66,10 @@ interface ParamsRoute {
 // A page under [lang] lists its own segment; Next pairs it with each [lang]
 // the root layout lists (English only, localeParams).
 const QR_ROUTES: [string, ParamsRoute, Record<string, string>[]][] = [
-  ["/qr-code-generator/[type]", typePage, TYPE_SLUGS.map((type) => ({ type }))],
-  [
-    "/qr-codes-for/[slug]",
-    industryPage,
-    industries.items.map((item) => ({ slug: item.slug })),
-  ],
-  [
-    "/qr-codes-on/[slug]",
-    placementPage,
-    placements.items.map((item) => ({ slug: item.slug })),
-  ],
   [
     "/integrations/[slug]",
     integrationPage,
     getIntegrationCatalog().map((entry) => ({ slug: entry.slug })),
-  ],
-  [
-    "/barcode-generator/[format]",
-    barcodePage,
-    BARCODE_FORMAT_PAGES.map((page) => ({ format: page.slug })),
   ],
   [
     "/templates/[type]",
@@ -111,11 +80,7 @@ const QR_ROUTES: [string, ParamsRoute, Record<string, string>[]][] = [
 
 /** Their OG images: none at build, each rendered on its first request. */
 const QR_IMAGES: [string, ParamsRoute][] = [
-  ["/qr-code-generator/[type]", typeImage],
-  ["/qr-codes-for/[slug]", industryImage],
-  ["/qr-codes-on/[slug]", placementImage],
   ["/integrations/[slug]", integrationImage],
-  ["/barcode-generator/[format]", barcodeImage],
 ];
 
 /** What notFound() throws (its digest), so a test can tell it from a crash. */
@@ -177,12 +142,8 @@ describe("localeParams", () => {
 });
 
 describe("routes with a fixed param list", () => {
-  it("are all found, the generator, topic and catalogue routes among them", () => {
+  it("are all found, the catalogue routes among them", () => {
     for (const file of [
-      "[lang]/(home)/qr-code-generator/[type]/page.tsx",
-      "[lang]/(home)/barcode-generator/[format]/page.tsx",
-      "[lang]/(home)/qr-codes-for/[slug]/page.tsx",
-      "[lang]/(home)/qr-codes-on/[slug]/page.tsx",
       "[lang]/(home)/integrations/[slug]/page.tsx",
       "(app)/(home)/legal/[[...slug]]/page.tsx",
       "(app)/templates/[type]/page.tsx",
@@ -218,7 +179,6 @@ describe("routes with a fixed param list", () => {
   it("include the OG images, Markdown copies and engine-drawn images", () => {
     expect(ON_DEMAND).toEqual(
       expect.arrayContaining([
-        "[lang]/(home)/qr-code-generator/[type]/opengraph-image.tsx",
         "og/legal/[...slug]/route.tsx",
         "sample-codes/[file]/route.ts",
         "gallery/[file]/route.ts",
@@ -245,22 +205,13 @@ describe("routes with a fixed param list", () => {
 
   it("answer 404 for a param that isn't in the list", async () => {
     const params = (value: string) =>
-      Promise.resolve({ type: value, slug: value, format: value });
+      Promise.resolve({ type: value, slug: value });
     for (const value of ["not-a-type", "constructor", "__proto__"]) {
       for (const render of [
-        () => typePage.default({ params: params(value) } as never),
-        () => typePage.generateMetadata({ params: params(value) } as never),
-        () => industryPage.default({ params: params(value) } as never),
-        () => industryPage.generateMetadata({ params: params(value) } as never),
-        () => placementPage.default({ params: params(value) } as never),
-        () =>
-          placementPage.generateMetadata({ params: params(value) } as never),
         // Its generateMetadata returns {} for an unknown slug; the page 404s.
         () => integrationPage.default({ params: params(value) } as never),
         () => integrationImage.default({ params: params(value) } as never),
         () => templateTypePage.default({ params: params(value) } as never),
-        () => barcodePage.default({ params: params(value) } as never),
-        () => barcodePage.generateMetadata({ params: params(value) } as never),
       ]) {
         expect(await notFoundDigest(render), value).toMatch(/;404$/);
       }

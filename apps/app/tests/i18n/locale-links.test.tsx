@@ -510,7 +510,8 @@ describe("links across this app's two root layouts", () => {
       });
     const lang = routes(join(ROOT, "app/[lang]"));
     const app = routes(join(ROOT, "app/(app)"));
-    expect(lang.length).toBeGreaterThan(20);
+    // The translated pages at least: /ai, /ai/art, /mcp, /scan, /playground.
+    expect(lang.length).toBeGreaterThanOrEqual(5);
     expect(app.length).toBeGreaterThan(50);
     for (const route of lang) {
       expect(isLangRootPath(route), `app/[lang] ${route}`).toBe(true);
