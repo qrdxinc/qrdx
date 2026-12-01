@@ -21,8 +21,7 @@ const missingJsPDF = (error: unknown) =>
 //   unless the import() is awaited inside a try or has a .catch() of its
 //   own: qrdx 0.0.66 to 0.0.68 returned the bare import() from the try, and
 //   every esbuild bundle without jspdf failed (tests/jspdf-import.test.ts).
-// - Vite and Rollup resolve an optional peer dependency that isn't
-//   installed to a module that throws when it loads.
+// - Vite builds either way (checked with Vite 7, web and SSR builds).
 // The legacy build, for webpack 4, leaves this import() to the browser
 // instead (tsup.config.ts).
 function importJsPDF(): Promise<JsPDFModule> {
