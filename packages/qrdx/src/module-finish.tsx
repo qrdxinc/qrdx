@@ -524,17 +524,22 @@ function darkCells(
 }
 
 /**
+ * Which modules a body path draws: all of them, the data modules only, or
+ * the alignment patterns only (full-size squares, as flat).
+ */
+type BodyPart = "all" | "data" | "alignment";
+
+/**
  * The whole body as one path: every dark module in `pattern` at `scale`
  * (clamped to the pattern's decode floor unless `exact`), alignment
- * patterns as squares (full size unless `exact`), or without them when
- * `withAlignment` is false.
+ * patterns as squares (full size unless `exact`); or only one `part`.
  */
 function bodyPath(
   modules: Modules,
   geometry: BodyGeometry,
   scale: number,
   exact: boolean,
-  withAlignment = true
+  part: BodyPart = "all"
 ): string {
   const { margin, pixelSize: cell, pattern, plain } = geometry;
   if (isShapedBodyPattern(pattern)) {
@@ -548,12 +553,15 @@ function bodyPath(
       order: geometry.order,
       exactScale: exact,
     });
-    return shapes.join("") + (withAlignment ? solid.join("") : "");
+    return (
+      (part === "alignment" ? "" : shapes.join("")) +
+      (part === "data" ? "" : solid.join(""))
+    );
   }
   const unit = cell * (exact ? scale : clampModuleScale(scale, pattern));
   const parts: string[] = [];
   for (const { x, y, cx, cy, alignment } of darkCells(modules, geometry)) {
-    if (alignment && !withAlignment) {
+    if (alignment ? part === "data" : part === "alignment") {
       continue;
     }
     if (alignment) {
@@ -566,7 +574,10 @@ function bodyPath(
   return parts.join("");
 }
 
-/** One circle per dark module, `r` modules wide, shifted by (dx, dy) modules. */
+/**
+ * One circle per dark data module, `r` modules wide, shifted by (dx, dy)
+ * modules.
+ */
 function studPath(
   modules: Modules,
   geometry: BodyGeometry,
@@ -576,6 +587,7 @@ function studPath(
 ): string {
   const cell = geometry.pixelSize;
   return darkCells(modules, geometry)
+    .filter(({ alignment }) => !alignment)
     .map(({ cx, cy }) => circle(cx + dx * cell, cy + dy * cell, r * cell))
     .join("");
 }
@@ -638,19 +650,30 @@ function finishLayers(
 ): Layer[] {
   const { pattern } = geometry;
   const base = clampModuleScale(moduleScale, pattern);
-  const body = (scale: number, exact: boolean) =>
-    bodyPath(modules, geometry, scale, exact);
-  // The base layer at full size, with a palette colour's overlaps
-  const top = () => body(base, false) + overlap;
-  // A layer that reaches into the light gaps (gloss's lower edge, clay's
-  // drop shadow, the blocks' side faces) leaves the alignment patterns out:
-  // like a finder eye, an alignment pattern is found by the runs across its
-  // rings, and with depth drawn into its light ring jsQR took a spot in the
-  // data for it and missed sharp renders from 14 px per module on light on
-  // dark and from 24 px with star, stitch, hexagon and other dots
+  // Every layer but the base leaves the alignment patterns out, and they
+  // are drawn flat, in the module colour: like a finder eye, an alignment
+  // pattern is found by the runs across its rings, and with depth drawn
+  // into its light ring, or a lighter middle in each of its modules, jsQR
+  // took a spot in the data for it and missed sharp renders from 14 px per
+  // module (blocks, light on dark) and from 24 px (blocks with star, stitch
+  // and other dots; clay and keycap in mid-tones)
   // (tests/catalog-finish-large.test.ts, 1 Dec 2026)
+  const body = (scale: number, exact: boolean) =>
+    bodyPath(modules, geometry, scale, exact, "data");
+  // The base layer at full size, alignment patterns included, with a
+  // palette colour's overlaps
+  const top = () => bodyPath(modules, geometry, base, false) + overlap;
+  // The data modules at full size, for a base drawn in a shade (clay,
+  // keycap), and the alignment patterns flat over it
+  const shadedTop = () => body(base, false) + overlap;
+  const alignment: Layer = {
+    d: bodyPath(modules, geometry, base, false, "alignment"),
+    footprint: true,
+  };
+  // A layer that reaches into the light gaps: gloss's lower edge, clay's
+  // drop shadow, the blocks' side faces
   const gaps = (margin = geometry.margin) =>
-    bodyPath(modules, { ...geometry, margin }, base, false, false);
+    bodyPath(modules, { ...geometry, margin }, base, false, "data");
   switch (finish) {
     case "gloss":
       return [
@@ -678,7 +701,8 @@ function finishLayers(
           shift: CLAY_SHADOW,
           footprint: true,
         },
-        { d: top(), fill: fills.dark, footprint: true },
+        { d: shadedTop(), fill: fills.dark, footprint: true },
+        alignment,
         {
           d: body(base * CLAY_CENTRE, true),
           fill: fills.light,
@@ -694,7 +718,8 @@ function finishLayers(
       // (circle and message frames, palettes) that the flat code makes
       // (tests/catalog-finish-eyes-keycap.test.ts, 1 Dec 2026)
       return [
-        { d: top(), fill: fills.dark, footprint: true },
+        { d: shadedTop(), fill: fills.dark, footprint: true },
+        alignment,
         {
           d: body(base * KEYCAP_TOP, true),
           fill: fills.light,
@@ -743,7 +768,7 @@ function finishLayers(
       ];
     }
     default:
-      return [{ d: body(base, false), footprint: true }];
+      return [{ d: top(), footprint: true }];
   }
 }
 
