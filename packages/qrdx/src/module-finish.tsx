@@ -14,12 +14,17 @@
 // there at full size, so a dark module keeps its mean darkness; lighter
 // layers sit inside it and darker layers (a lower edge, a drop shadow, the
 // side faces) reach only a fraction of a module into the light gaps, less
-// than the shadow look's largest shift. tests/catalog-finish.test.ts
-// decodes every finish with a spread of body patterns and colours at 4, 6
-// and 9 px per module through the camera model and in sharp renders, with
-// jsQR and ZXing. The finder eyes take the finish inside their own
-// outlines (eye-finish.tsx), and with a few eye pairs the finish isn't
-// drawn at all (FLAT_FINISH_EYE_PAIRS, below).
+// than the shadow look's largest shift. The shades on a dot stay within
+// FINISH_LUMA_RANGE grey levels of each other, so decoders see one tone
+// there however large the image, and the alignment patterns take no layer
+// that reaches into the gaps. tests/catalog-finish.test.ts decodes every
+// finish with a spread of body patterns and colours at 4, 6 and 9 px per
+// module through the camera model and in sharp renders, with jsQR and
+// ZXing, and tests/catalog-finish-large.test.ts in sharp renders at 14 to
+// 42 px per module. The finder eyes take the finish inside their own
+// outlines (eye-finish.tsx), and with a few eye pairs and body patterns
+// the finish isn't drawn at all (FLAT_FINISH_EYE_PAIRS, FLAT_FINISH_BODIES,
+// below).
 import type {
   BodyPattern,
   ColorConfig,
@@ -91,12 +96,12 @@ const greyDistance = (a: RGBAColor, b: RGBAColor) =>
  * module was wider than the few blocks they average over: gloss, clay,
  * keycap and studs lost reads of codes the flat body reads, from 24 px per
  * module (35 px in black; 14 px and ZXing at 9 px with dark brown dots) in
- * sharp renders (tests/catalog-finish-large.test.ts, 1 Dec 2026). Gloss's
- * spot stays within this of the colour; clay's, keycap's and studs' darker
- * and lighter shades within this of each other (insideShades). A shade
- * drawn only in the light gaps (gloss's lower edge, clay's drop shadow,
- * the blocks' side faces) keeps its full step. The finder eyes keep to the
- * same line (eye-finish.tsx EYE_LUMA_RANGE).
+ * sharp renders (tests/catalog-finish-large.test.ts, 1 Dec 2026). The
+ * darker and lighter shades of gloss, clay, keycap and studs stay within
+ * this of each other (insideShades; gloss's lower edge is drawn just below
+ * the dot, touching it). Clay's drop shadow and the blocks' side faces,
+ * drawn only in the light gaps, keep their full step. The finder eyes keep
+ * to the same line (eye-finish.tsx EYE_LUMA_RANGE).
  */
 export const FINISH_LUMA_RANGE = 20;
 
