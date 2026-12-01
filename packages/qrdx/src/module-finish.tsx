@@ -744,11 +744,12 @@ function finishLayers(
   // module (blocks, light on dark) and from 24 px (blocks with star, stitch
   // and other dots; clay and keycap in mid-tones)
   // (tests/catalog-finish-large.test.ts, 1 Dec 2026). Under blocks it is
-  // moved down and right by half the depth, with side faces of that depth
-  // on its outside only (alignmentSidePath): left where it was, it sat a
-  // tenth of a module off the dots around it, whose depth moves them, and
-  // the camera model lost a read at 6 px per module with a centre logo
-  // (tests/catalog-finish.test.ts)
+  // moved down and right by a quarter of the depth, with side faces that
+  // deep on its outside only (alignmentSidePath): left where it was, off
+  // the dots around it, whose depth moves them, the camera model lost a
+  // read at 6 px per module with a centre logo (tests/catalog-finish.test.ts);
+  // moved by half the depth, jsQR missed large renders of circle,
+  // circle-mixed and star dots at 42 px per module
   const body = (scale: number, exact: boolean) =>
     bodyPath(modules, geometry, scale, exact, "data");
   // The base layer at full size, alignment patterns included, with a
@@ -855,9 +856,9 @@ function finishLayers(
         const shift = (BLOCK_DEPTH * step) / BLOCK_STEPS;
         sweep.push(gaps(geometry.margin + shift));
       }
-      // The alignment patterns: flat, half as deep and moved down and
-      // right by that much, with the dots' depth (alignmentSidePath)
-      const lift = BLOCK_DEPTH / 2;
+      // The alignment patterns: flat, moved down and right by a quarter of
+      // the depth, with side faces that deep (alignmentSidePath)
+      const lift = BLOCK_DEPTH / 4;
       return [
         {
           d:
