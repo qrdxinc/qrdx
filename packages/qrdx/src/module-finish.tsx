@@ -75,6 +75,45 @@ const toLinear = (channel: number) => {
 /** The grey level (0 to 255) a camera reads for an opaque colour. */
 const luma = ({ r, g, b }: RGBAColor) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
+/** The grey level ZXing reads for it (its weights differ from jsQR's). */
+const zxingLuma = ({ r, g, b }: RGBAColor) => 0.299 * r + 0.587 * g + 0.114 * b;
+
+/** How many grey levels apart two opaque colours read, by either decoder. */
+const greyDistance = (a: RGBAColor, b: RGBAColor) =>
+  Math.max(Math.abs(luma(a) - luma(b)), Math.abs(zxingLuma(a) - zxingLuma(b)));
+
+/**
+ * How far apart (grey levels, 0 to 255) the shades drawn inside a dot may
+ * be. jsQR and ZXing threshold each 8 × 8 pixel block of the image against
+ * the blocks around it and treat a block whose levels span 24 or less as
+ * one tone. A lighter layer further from the colour than that, deep in a
+ * run of dark modules, set a threshold of its own and read as light once a
+ * module was wider than the few blocks they average over: gloss, clay,
+ * keycap and studs lost reads of codes the flat body reads, from 24 px per
+ * module (35 px in black; 14 px and ZXing at 9 px with dark brown dots) in
+ * sharp renders (tests/catalog-finish-large.test.ts, 1 Dec 2026). A finish
+ * with a darker and a lighter shade inside the dot keeps each within half
+ * of this of the colour, one with a single shade within all of it; a shade
+ * drawn only in the light gaps (gloss's lower edge, clay's drop shadow,
+ * the blocks' side faces) keeps its full step. The finder eyes keep to the
+ * same line (eye-finish.tsx EYE_LUMA_RANGE).
+ */
+export const FINISH_LUMA_RANGE = 20;
+
+/** The grey levels a finish's shades inside the dot keep to (see above). */
+function insideRange(finish: ModuleFinish): number | undefined {
+  switch (finish) {
+    case "gloss":
+      return FINISH_LUMA_RANGE;
+    case "clay":
+    case "keycap":
+    case "studs":
+      return FINISH_LUMA_RANGE / 2;
+    default:
+      return;
+  }
+}
+
 /** WCAG relative luminance of an opaque colour. */
 const luminance = ({ r, g, b }: RGBAColor) =>
   0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
@@ -128,12 +167,12 @@ function fitShade(
   }
   const lch = rgbToOklch(parsed);
   const at = (l: number) => oklchToRgb({ ...lch, l });
-  const own = luma(flatten(parsed, WHITE));
+  const own = flatten(parsed, WHITE);
   const readable = (rgb: RGBAColor) => {
     const shown = flatten({ ...rgb, a: parsed.a }, WHITE);
     return (
       contrastWith(shown, backgrounds) >= FINISH_CONTRAST_MIN &&
-      Math.abs(luma(shown) - own) <= lumaRange
+      greyDistance(shown, own) <= lumaRange
     );
   };
   const target = Math.min(1, Math.max(0, lch.l + delta));
@@ -239,7 +278,8 @@ export interface FinishPaints {
  * The paints a finish draws `fgColor` with on `bgColor`, or null when no
  * finish is drawn: `finish` is flat or unset, or the modules are filled
  * with a picture. With `lumaRange`, every shade also stays within that many
- * grey levels (0 to 255) of the colour (the finder eyes, eye-finish.tsx).
+ * grey levels (0 to 255) of the colour (the finder eyes, eye-finish.tsx);
+ * without it, the shades drawn inside the dots do (FINISH_LUMA_RANGE).
  */
 export function finishPaints(
   finish: ModuleFinish | undefined,
@@ -252,12 +292,18 @@ export function finishPaints(
   }
   const fg = normalizeColorConfig(fgColor, DEFAULT_FGCOLOR);
   const backgrounds = backgroundsOf(bgColor);
-  const shade = (delta: number) => (color: string) =>
-    fitShade(color, delta, backgrounds, lumaRange);
-  const light = shadePaint(fg, shade(LIGHT_STEP));
-  const dark = shadePaint(fg, shade(-DARK_STEP));
+  const shade = (delta: number, range: number | undefined) => (color: string) =>
+    fitShade(color, delta, backgrounds, range);
+  // Without a range (the dots), only the shades drawn inside a module keep
+  // to FINISH_LUMA_RANGE: gloss's lower edge reaches only into the gaps
+  const inside = lumaRange ?? insideRange(finish);
+  const light = shadePaint(fg, shade(LIGHT_STEP, inside));
+  const dark = shadePaint(
+    fg,
+    shade(-DARK_STEP, lumaRange ?? (finish === "gloss" ? undefined : inside))
+  );
   const sideStep = lightnessOf(fg) < SIDE_FLIP ? SIDE_STEP : -SIDE_STEP;
-  const side = shadePaint(fg, shade(sideStep));
+  const side = shadePaint(fg, shade(sideStep, lumaRange));
   if (!(light && dark && side)) {
     return null;
   }
