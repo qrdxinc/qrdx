@@ -205,8 +205,10 @@ describe("finish rules for large images", () => {
   });
 
   it("draws the alignment patterns flat under every finish", () => {
-    // VALUE at M is version 3: one alignment pattern, centred on module 22
-    const modulePx = 10;
+    // VALUE at M is version 3: one alignment pattern, centred on module 22.
+    // At 20 px per module blocks' quarter-depth move is a whole pixel, so
+    // the pattern's pixels are still only the dots' colour and the paper
+    const modulePx = 20;
     for (const finish of FINISHES) {
       for (const fgColor of ["#000000", "#7c3aed"]) {
         const svg = renderSvg({
@@ -224,8 +226,8 @@ describe("finish rules for large images", () => {
           Number.parseInt(fgColor.slice(i, i + 2), 16)
         ) as [number, number, number];
         const off: string[] = [];
-        const from = (MARGIN + 20) * modulePx + 1;
-        const to = (MARGIN + 25) * modulePx - 1;
+        const from = (MARGIN + 20) * modulePx + 2;
+        const to = (MARGIN + 25) * modulePx - 2;
         for (let y = from; y < to; y++) {
           for (let x = from; x < to; x++) {
             const i = (y * image.width + x) * 4;
