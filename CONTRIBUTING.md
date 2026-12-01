@@ -142,8 +142,6 @@ The extension takes `qrdx` from npm, as the Store's own build does, so a change 
 
 The Store builds the extension with npm, so the folder keeps a `package-lock.json` beside `package.json`. npm can't run inside this repository, so after changing one of the extension's dependencies, rewrite the lockfile from the root with `bun run raycast:lock` (it resolves the extension in a temporary folder). `apps/app/tests/repo/raycast-lock.test.ts` fails while the two disagree.
 
-`jspdf` is one of the extension's dev dependencies only for that build. From 0.0.66, `qrdx` loads it with an `import()` in a form esbuild (which `ray build` runs) won't leave unresolved, so an npm install without `jspdf` fails to build; the bun workspace hides this, since `jspdf` is installed at the root. The extension makes no PDFs and its bundle doesn't include `jspdf`. Drop the dependency once a `qrdx` release loads `jspdf` in a form esbuild accepts.
-
 Store screenshots go in `plugins/raycast/metadata/` (2000 × 1250 PNG, up to six; Raycast's Window Capture can save them there). `bun run raycast:publish` from the root opens or updates the pull request to `raycast/extensions`. Two files in the folder are for this repository only: `turbo.json` (its build) and `LICENSE` (each `plugins/*` folder keeps its own; `raycast/extensions` doesn't accept one, since its MIT license covers every extension). After each publish, delete both from the Raycast pull request's branch.
 
 ## Checks before you open a pull request
