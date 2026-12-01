@@ -10,8 +10,8 @@ export const uniqodeIntegration: IntegrationDefinition = {
   description:
     "Import your Uniqode dynamic codes and point them at their new QRdx codes",
   logos: {
-    light: "/compare/uniqode.svg",
-    dark: "/compare/uniqode.svg",
+    light: "/integrations/uniqode.svg",
+    dark: "/integrations/uniqode.svg",
   },
   category: ["marketing"],
   type: "api_key",
