@@ -68,7 +68,7 @@ If anything in the plan fails, stop here and send the failure back; the code may
 OAuth verification checks that the privacy policy, on the same domain as the home page and linked from it, says how the app accesses, uses, stores or shares Google user data, and that the home page describes the app. Two changes on qrdx.dev, each a pull request of its own:
 
 1. **Privacy policy:** add a section like the draft below to `apps/app/content/legal/privacy-policy.mdx` (under "API, CLI and MCP server" or as its own heading), with a line in its Changes list. Review the wording yourself; it goes live as written.
-2. **Home page:** add the add-on to qrdx.dev/plugins (`apps/app/lib/plugins.ts`), saying it's in review until the listing is live, and use that page as the consent screen's home page if the reviewer asks for one about the add-on.
+2. **Home page:** add the add-on to qrdx.dev/plugins, saying it's in review until the listing is live. That page is the marketing site's, which keeps its own list of plugins outside this repository (`apps/app/lib/plugins.ts` here only feeds the editor's **More** menu). Then use that page as the consent screen's home page if the reviewer asks for one about the add-on.
 
 Draft privacy section:
 
