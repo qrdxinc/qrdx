@@ -260,8 +260,11 @@ export interface FinishPaints {
   shadow: string;
 }
 
-/** Finishes that draw a darker and a lighter shade inside the dot. */
-const TWO_INSIDE: readonly ModuleFinish[] = ["clay", "keycap", "studs"];
+/**
+ * Finishes that draw a darker and a lighter shade on the dot: gloss's lower
+ * edge sits just outside it but touches it, so it counts.
+ */
+const TWO_INSIDE: readonly ModuleFinish[] = ["gloss", "clay", "keycap", "studs"];
 
 /** How many grey levels from `color` a shade of it shows, over white. */
 function shadeDistance(shade: string, color: string): number {
@@ -336,8 +339,7 @@ export function finishPaints(
     light = shadePaint(fg, (color) => pair(color).light);
     dark = shadePaint(fg, (color) => pair(color).dark);
   } else {
-    // Gloss's spot is inside the dot, its lower edge only in the gaps
-    light = shadePaint(fg, shade(LIGHT_STEP, lumaRange ?? FINISH_LUMA_RANGE));
+    light = shadePaint(fg, shade(LIGHT_STEP, lumaRange));
     dark = shadePaint(fg, shade(-DARK_STEP, lumaRange));
   }
   const sideStep = lightnessOf(fg) < SIDE_FLIP ? SIDE_STEP : -SIDE_STEP;
