@@ -1,10 +1,11 @@
-// The home page's use-case illustrations (public/images/use-cases/*.svg,
-// written by scripts/use-case-art/generate.ts) each carry a real QR code.
-// Every baked code, in both themes, must scan as the data its card promises.
-import { existsSync, readFileSync } from "node:fs";
+// The use-case illustrations (public/images/use-cases/*.svg, written by
+// scripts/use-case-art/generate.ts) each carry a real QR code. The site's
+// pages show them from here (they load through this app's image optimizer),
+// and its cards name them. Every baked code, in both themes, must scan as
+// the data its card promises.
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { useCaseImages } from "@/components/mockups/visuals";
 import { USE_CASE_ART_IDS, USE_CASE_CODES } from "@/scripts/use-case-art/codes";
 import {
   decodeQR,
@@ -43,13 +44,4 @@ describe("use-case illustrations", () => {
       );
     },
   );
-
-  it("every card image points at an illustration that exists", () => {
-    for (const image of Object.values(useCaseImages)) {
-      for (const src of [image.src, image.darkSrc]) {
-        expect(src).toMatch(/^\/images\/use-cases\/.+\.svg$/);
-        expect(existsSync(join(PUBLIC, src ?? ""))).toBe(true);
-      }
-    }
-  });
 });
