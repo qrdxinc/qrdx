@@ -999,6 +999,33 @@ export function finishDrawnOn(
   return !FLAT_FINISH_BODIES[finish].includes(body);
 }
 
+// ── Palettes ───────────────────────────────────────────────────────────────
+
+/**
+ * True unless `fgColor` is a palette a finish isn't drawn on: one with a
+ * colour lighter than FINISH_DARK_GREY_MAX, or with colours more than
+ * FINISH_LUMA_RANGE grey levels apart. Neighbouring dots of two colours
+ * further apart than that are already two tones to a decoder, and a
+ * finish's shades on top of them set jsQR's thresholds off in large sharp
+ * images: a palette of navy tones (greys 22 to 78) missed with gloss, clay
+ * and blocks at 42 px per module, and black dots among dark violet and
+ * indigo ones (greys 0 to 31) with gloss and studs at 35, while dark slate
+ * tones (greys 22 to 40) read every render (tests/catalog-finish-large.test.ts,
+ * 1 Dec 2026). The code is then drawn flat, dots and eyes.
+ */
+export function finishDrawnOnPaint(fgColor: ColorConfig | undefined): boolean {
+  const normalized = normalizeColorConfig(fgColor, DEFAULT_FGCOLOR);
+  if (normalized.type !== "palette") {
+    return true;
+  }
+  const greys = normalized.colors.map(greyOf);
+  const lightest = Math.max(...greys);
+  return (
+    lightest <= FINISH_DARK_GREY_MAX &&
+    lightest - Math.min(...greys) <= FINISH_LUMA_RANGE
+  );
+}
+
 // ── Risk ───────────────────────────────────────────────────────────────────
 
 export interface FinishRisk {
@@ -1009,10 +1036,12 @@ export interface FinishRisk {
    * makes.
    * "body": the finish isn't drawn on this body pattern
    * (FLAT_FINISH_BODIES), for the same reason.
+   * "palette": the finish isn't drawn on this palette (finishDrawnOnPaint),
+   * for the same reason.
    * "contrast": the finish isn't visible, the dots' colour is already at or
    * past the contrast line, so no shade of it would be readable.
    */
-  reason: "picture" | "eyes" | "body" | "contrast";
+  reason: "picture" | "eyes" | "body" | "palette" | "contrast";
   message: string;
   fix: string;
 }
@@ -1025,9 +1054,9 @@ export interface FinishRisk {
  * contrast; a colour that is already past the line gets no shade, and the
  * finish shows nothing. A finish isn't drawn either with an eye pair it
  * cost reads with (FLAT_FINISH_EYE_PAIRS; pass the code's eye shapes) or
- * on a body pattern it cost reads on (FLAT_FINISH_BODIES; pass
- * `bodyPattern`). Art modes draw their own body and ignore the finish,
- * which is no risk.
+ * on a body pattern or a palette it cost reads on (FLAT_FINISH_BODIES,
+ * finishDrawnOnPaint; pass `bodyPattern`). Art modes draw their own body
+ * and ignore the finish, which is no risk.
  */
 export function getFinishRisk(
   props: Pick<
@@ -1064,6 +1093,13 @@ export function getFinishRisk(
       reason: "body",
       message: `The ${props.finish} finish isn't drawn on ${body} dots: with them, scanners missed reads of large images that the flat code makes`,
       fix: "Pick another dot shape to see the finish",
+    };
+  }
+  if (!finishDrawnOnPaint(props.fgColor)) {
+    return {
+      reason: "palette",
+      message: `The ${props.finish} finish isn't drawn on this palette: with colours this light or this far apart, scanners missed reads of large images that the flat code makes`,
+      fix: "Use dark palette colours close to each other, or one colour, to see the finish",
     };
   }
   const backgrounds = backgroundsOf(props.bgColor);

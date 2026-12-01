@@ -72,8 +72,9 @@ function useIsNewFinishRow(): boolean {
  * keeps every finish scannable (its shades stop at the scan score's
  * contrast line), so no tile is blocked: a design whose dots are too light
  * for any shade gets the engine's note as the tile's hint, and one whose
- * eyes or dot shape a finish isn't drawn with (qrdx FLAT_FINISH_EYE_PAIRS,
- * FLAT_FINISH_BODIES) says so under the row.
+ * eyes, dot shape or palette a finish isn't drawn with (qrdx
+ * FLAT_FINISH_EYE_PAIRS, FLAT_FINISH_BODIES, finishDrawnOnPaint) says so
+ * under the row.
  */
 export function FinishControl() {
   const t = useTranslations("editor.controlSections.finishControl");
@@ -107,13 +108,19 @@ export function FinishControl() {
     if (risk.reason === "eyes") {
       return t("notDrawnWithTheseEyes", { finish: names[finish] });
     }
-    return risk.reason === "body"
-      ? t("notDrawnOnTheseDots", { finish: names[finish] })
+    if (risk.reason === "body") {
+      return t("notDrawnOnTheseDots", { finish: names[finish] });
+    }
+    return risk.reason === "palette"
+      ? t("notDrawnOnThisPalette", { finish: names[finish] })
       : `${risk.message}. ${risk.fix}.`;
   };
   const currentRisk = riskOf(selected);
   const notDrawnReason = finishRisk(selected)?.reason;
-  const notDrawn = notDrawnReason === "eyes" || notDrawnReason === "body";
+  const notDrawn =
+    notDrawnReason === "eyes" ||
+    notDrawnReason === "body" ||
+    notDrawnReason === "palette";
 
   return (
     <div>
