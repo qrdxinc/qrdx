@@ -18,7 +18,6 @@ import {
   type QRProps,
 } from "qrdx/types";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { CHAT_MOCK_CODE } from "@/components/sections/chat-bots/mock-code";
 import {
   SHOWCASE_PLACEMENTS,
   SHOWCASE_STYLE_NAMES,
@@ -123,9 +122,5 @@ describe("marketing codes scan", () => {
 
   it.each(SHOWCASE_STYLE_NAMES)("the %s style", async (name) => {
     await expectScans(name, await styleProps(name));
-  });
-
-  it("chat bots: the code the bot mockups draw", async () => {
-    await expectScans("chat bots", CHAT_MOCK_CODE);
   });
 });

@@ -92,7 +92,6 @@ export const AI_ART_STUDIO_NAMESPACES = [
  */
 export const APP_NAMESPACES = [
   ...CHROME_NAMESPACES,
-  "templateDemo",
   // Includes the code builder, which the create menu opens on every page.
   ...EDITOR_NAMESPACES,
   // The app's frame: sidebar, workspace switcher, command menu.

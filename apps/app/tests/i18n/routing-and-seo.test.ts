@@ -115,15 +115,7 @@ describe("locales", () => {
  * yet: each language's scanner is its own installed app, scoped to
  * /<lang>/scan (lib/scanner-app.ts), so the owner decides that one apart.
  */
-const MARKETING = [
-  "/guarantee",
-  "/enterprise",
-  "/security",
-  "/templates",
-  "/integrations",
-  "/integrations/[slug]",
-  "/plugins",
-];
+const MARKETING: readonly string[] = [];
 
 describe("paths", () => {
   it("translate the playground, AI, MCP and scanner pages only", () => {
@@ -157,7 +149,7 @@ describe("paths", () => {
     // The marketing pages are English only, the home page too: one URL in
     // every language, so no link leads to a redirect.
     const outside = ENGLISH_ONLY_OUTSIDE_PATHS.map(routeMatcher);
-    for (const path of ["/", "/integrations/zapier"]) {
+    for (const path of ["/"]) {
       expect(localizePath(path, "ja"), path).toBe(path);
       expect(
         isEnglishOnlyPath(path) || outside.some((matches) => matches(path)),
@@ -174,6 +166,11 @@ describe("paths", () => {
     for (const path of ["/playground/abc", "/q/abc", "/p/abc", "/m/abc"]) {
       expect(localizePath(path, "ja")).toBe(path);
     }
+    // So do the site's pages this app no longer has (englishOnlyOutside).
+    expect(localizePath("/integrations/zapier", "ja")).toBe(
+      "/integrations/zapier",
+    );
+    expect(isEnglishOnlyPath("/integrations/zapier")).toBe(false);
   });
 
   it("never prefix docs pages: the docs are English only", () => {

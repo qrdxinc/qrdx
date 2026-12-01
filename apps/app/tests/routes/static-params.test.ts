@@ -7,7 +7,6 @@
 // renders on request, and a 404 for any param that isn't in the list.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { getIntegrationCatalog } from "@repo/integrations/src/catalog";
 import { loader } from "fumadocs-core/source";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -22,8 +21,6 @@ vi.mock(
 );
 
 import * as templateTypePage from "@/app/(app)/templates/[type]/page";
-import * as integrationImage from "@/app/[lang]/(home)/integrations/[slug]/opengraph-image";
-import * as integrationPage from "@/app/[lang]/(home)/integrations/[slug]/page";
 import { localeParams } from "@/lib/i18n/static-params";
 import { listTemplates } from "@/lib/landing/templates";
 import { buildTimeParams, prerenderScope } from "@/lib/static-params";
@@ -67,11 +64,6 @@ interface ParamsRoute {
 // the root layout lists (English only, localeParams).
 const QR_ROUTES: [string, ParamsRoute, Record<string, string>[]][] = [
   [
-    "/integrations/[slug]",
-    integrationPage,
-    getIntegrationCatalog().map((entry) => ({ slug: entry.slug })),
-  ],
-  [
     "/templates/[type]",
     templateTypePage,
     listTemplates().map((template) => ({ type: template.type })),
@@ -80,7 +72,6 @@ const QR_ROUTES: [string, ParamsRoute, Record<string, string>[]][] = [
 
 /** Their OG images: none at build, each rendered on its first request. */
 const QR_IMAGES: [string, ParamsRoute][] = [
-  ["/integrations/[slug]", integrationImage],
 ];
 
 /** What notFound() throws (its digest), so a test can tell it from a crash. */
@@ -144,7 +135,6 @@ describe("localeParams", () => {
 describe("routes with a fixed param list", () => {
   it("are all found, the catalogue routes among them", () => {
     for (const file of [
-      "[lang]/(home)/integrations/[slug]/page.tsx",
       "(app)/(home)/legal/[[...slug]]/page.tsx",
       "(app)/templates/[type]/page.tsx",
       "(app)/templates/[type]/[template]/page.tsx",
@@ -208,9 +198,6 @@ describe("routes with a fixed param list", () => {
       Promise.resolve({ type: value, slug: value });
     for (const value of ["not-a-type", "constructor", "__proto__"]) {
       for (const render of [
-        // Its generateMetadata returns {} for an unknown slug; the page 404s.
-        () => integrationPage.default({ params: params(value) } as never),
-        () => integrationImage.default({ params: params(value) } as never),
         () => templateTypePage.default({ params: params(value) } as never),
       ]) {
         expect(await notFoundDigest(render), value).toMatch(/;404$/);

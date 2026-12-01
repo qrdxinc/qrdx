@@ -166,8 +166,9 @@ export const SITE_GROUPS = {
   customers: ["/customers"],
   /**
    * The chat bots' pages: /slack, /telegram and /discord, with their Open
-   * Graph images. Adding a bot to a workspace stays in this app's settings.
-   * Opt-in (SITE_OPT_IN_GROUPS), like customers.
+   * Graph images. The site's alone: this app has no page there (a 404
+   * without the site). Adding a bot to a workspace stays in this app's
+   * settings. Opt-in (SITE_OPT_IN_GROUPS), like customers.
    */
   bots: ["/slack", "/telegram", "/discord"],
   /**

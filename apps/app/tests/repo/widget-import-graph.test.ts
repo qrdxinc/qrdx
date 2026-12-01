@@ -1,7 +1,7 @@
 // The public widgets are pure client code: the generators' parts (the
-// editor's content forms and the barcode generator), the enterprise form, the
-// bulk tool and the home page's MCP terminal. The marketing site, a separate
-// app served on the same origin
+// editor's content forms and the barcode generator), the bulk tool and the
+// home page's MCP terminal. The marketing site, a separate app served on the
+// same origin
 // (qrdx.dev), renders them, and it can neither call this app's server
 // actions nor reach its database; the widgets call same-origin routes
 // instead (lib/widget-routes). The small modules the marketing pages read
@@ -37,8 +37,6 @@ const WIDGETS = {
   // /barcode-generator and /barcode-generator/<format>, inside the site's
   // own "Save to dashboard" wrapper (the dashboard renders it too)
   BarcodeGenerator: "components/sections/tools/barcode-generator.tsx",
-  // /enterprise
-  EnterpriseContactForm: "app/[lang]/(home)/enterprise/contact-form.tsx",
   // /tools/bulk
   BulkGenerator: "components/sections/tools/bulk-generator.tsx",
   // The home page's feature rows
@@ -322,9 +320,6 @@ describe("public widgets are pure client code", () => {
     ]) {
       expect(walks.BarcodeGenerator.files, file).toContain(file);
     }
-    expect(walks.EnterpriseContactForm.files).toContain(
-      "lib/widget-routes/client.ts",
-    );
     for (const file of [
       "lib/hooks/use-themes.ts",
       "lib/widget-routes/client.ts",
