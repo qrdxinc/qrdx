@@ -269,7 +269,12 @@ export interface FinishPaints {
  * Finishes that draw a darker and a lighter shade on the dot: gloss's lower
  * edge sits just outside it but touches it, so it counts.
  */
-const TWO_INSIDE: readonly ModuleFinish[] = ["gloss", "clay", "keycap", "studs"];
+const TWO_INSIDE: readonly ModuleFinish[] = [
+  "gloss",
+  "clay",
+  "keycap",
+  "studs",
+];
 
 /** How many grey levels from `color` a shade of it shows, over white. */
 function shadeDistance(shade: string, color: string): number {
@@ -335,12 +340,7 @@ function insideShades(
   );
   const lightDistance = shadeDistance(light, color);
   if (lightDistance < half) {
-    dark = fitShade(
-      color,
-      -DARK_STEP,
-      backgrounds,
-      range - lightDistance
-    );
+    dark = fitShade(color, -DARK_STEP, backgrounds, range - lightDistance);
   }
   return { light, dark };
 }
@@ -373,11 +373,7 @@ export function finishPaints(
     const pair = (color: string) => {
       let shades = pairs.get(color);
       if (!shades) {
-        shades = insideShades(
-          color,
-          backgrounds,
-          insideRange(finish, color)
-        );
+        shades = insideShades(color, backgrounds, insideRange(finish, color));
         pairs.set(color, shades);
       }
       return shades;

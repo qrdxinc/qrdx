@@ -20,7 +20,7 @@
 // colours) is described in the 0.0.69 changelog. Nothing here may be
 // loosened: a finish that loses a read is redesigned or not drawn there.
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, it as test } from "vitest";
 import {
   FINISH_LUMA_RANGE,
   FLAT_FINISH_BODIES,
@@ -92,8 +92,7 @@ interface Read {
 function readBody(bodyPattern: QRProps["bodyPattern"]) {
   const looks: (ModuleFinish | undefined)[] = [undefined, ...FINISHES];
   const labels: string[] = [];
-  const jobs: { svg: string; width: number; pad: number; value: string }[] =
-    [];
+  const jobs: { svg: string; width: number; pad: number; value: string }[] = [];
   for (const finish of looks) {
     for (const condition of CONDITIONS) {
       const svg = renderSvg({
@@ -122,7 +121,7 @@ function readBody(bodyPattern: QRProps["bodyPattern"]) {
 }
 
 describe.each(BODY_PATTERN)("%s body, large sharp renders", (bodyPattern) => {
-  it("every finish reads wherever the flat body reads", () => {
+  test("every finish reads wherever the flat body reads", () => {
     const reads = readBody(bodyPattern);
     const lost: string[] = [];
     for (const [label, read] of reads) {
@@ -254,12 +253,12 @@ describe("finish rules for large images", () => {
     expect(FLAT_FINISH_BODIES.clay).toEqual(["leaf", "stitch"]);
     expect(FLAT_FINISH_BODIES.keycap).toEqual(["leaf"]);
     const flat = renderSvg({ value: VALUE, bodyPattern: "leaf" });
-    expect(renderSvg({ value: VALUE, bodyPattern: "leaf", finish: "clay" })).toBe(
-      flat
-    );
     expect(
-      getFinishRisk({ finish: "clay", bodyPattern: "leaf" })?.reason
-    ).toBe("body");
+      renderSvg({ value: VALUE, bodyPattern: "leaf", finish: "clay" })
+    ).toBe(flat);
+    expect(getFinishRisk({ finish: "clay", bodyPattern: "leaf" })?.reason).toBe(
+      "body"
+    );
     expect(
       getFinishRisk({ finish: "keycap", bodyPattern: "stitch" })
     ).toBeNull();
@@ -275,9 +274,9 @@ describe("finish rules for large images", () => {
     expect(finishDrawnOnPaint(navy)).toBe(false);
     expect(finishDrawnOnPaint(slate)).toBe(true);
     expect(finishDrawnOnPaint("#7c3aed")).toBe(true);
-    expect(
-      renderSvg({ value: VALUE, fgColor: navy, finish: "gloss" })
-    ).toBe(renderSvg({ value: VALUE, fgColor: navy }));
+    expect(renderSvg({ value: VALUE, fgColor: navy, finish: "gloss" })).toBe(
+      renderSvg({ value: VALUE, fgColor: navy })
+    );
     expect(getFinishRisk({ finish: "gloss", fgColor: navy })?.reason).toBe(
       "palette"
     );
