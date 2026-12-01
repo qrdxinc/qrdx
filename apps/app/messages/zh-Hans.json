@@ -6907,6 +6907,7 @@
         },
         "planLine": {
           "upload": "免费版文件最大 {free}，Pro 最大 {pro}。",
+          "published": "免费版可使用 {pages, plural, other {# 个页面}}，文件大小上限为 {free}。Pro 不限页面数量，文件大小上限为 {pro}。",
           "seePro": "查看 Pro"
         }
       },

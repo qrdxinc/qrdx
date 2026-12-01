@@ -6907,6 +6907,7 @@
         },
         "planLine": {
           "upload": "Arquivos de até {free} no Grátis, {pro} no Pro.",
+          "published": "No plano Grátis você tem {pages, plural, one {# página} other {# páginas}} e arquivos de até {free}. O Pro remove o limite de páginas e aceita arquivos de até {pro}.",
           "seePro": "Ver o Pro"
         }
       },

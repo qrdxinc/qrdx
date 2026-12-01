@@ -6907,6 +6907,7 @@
         },
         "planLine": {
           "upload": "ファイルサイズの上限は、フリーが {free}、Pro が {pro} です。",
+          "published": "フリープランでは、{pages, plural, other {# ページ}}を作成でき、ファイルは{free}まで利用できます。Proではページ数の上限がなくなり、{pro}までのファイルを利用できます。",
           "seePro": "Proを見る"
         }
       },

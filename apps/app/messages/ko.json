@@ -6907,6 +6907,7 @@
         },
         "planLine": {
           "upload": "파일은 무료 플랜에서 최대 {free}, Pro에서 최대 {pro}까지 올릴 수 있어요.",
+          "published": "무료 플랜에서는 {pages, plural, one {페이지 #개} other {페이지 #개}}와 {free} 이하 파일을 쓸 수 있어요. Pro에서는 페이지 제한이 없어지고 {pro}까지의 파일을 올릴 수 있어요.",
           "seePro": "Pro 보기"
         }
       },
