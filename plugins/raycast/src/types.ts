@@ -1,9 +1,9 @@
-import type { BodyPattern, CornerEyeDotPattern, CornerEyePattern, ErrorLevel } from "qrdx";
+import type { BodyPattern, CornerEyeDotPattern, CornerEyePattern, ErrorLevel, ModuleFinish } from "qrdx";
 import {
   BODY_PATTERN,
   CORNER_EYE_DOT_PATTERNS,
   DEFAULT_FRAME_TEXT,
-  getTemplate,
+  MODULE_FINISHES,
   CORNER_EYE_PATTERNS as QRDX_CORNER_EYE_PATTERNS,
 } from "qrdx";
 import type { FrameChoice } from "./frames";
@@ -12,6 +12,8 @@ export interface Settings {
   bodyPattern: BodyPattern;
   cornerEyePattern: CornerEyePattern;
   cornerEyeDotPattern: CornerEyeDotPattern;
+  /** How each dark module is surfaced; flat draws it plain */
+  finish: ModuleFinish;
   fgColor: string;
   bgColor: string;
   eyeColor: string;
@@ -25,12 +27,6 @@ export interface Settings {
   frameColor: string;
   /** Hex label color; "" uses the frame's own */
   frameTextColor: string;
-  /**
-   * A decorative template, on codes saved before frames replaced templates.
-   * It's still drawn, so those codes look as they did, but nothing offers
-   * templates any more, and choosing a frame replaces it.
-   */
-  templateId?: string;
   logo: string;
   size: string;
   margin: string;
@@ -40,6 +36,7 @@ export const DEFAULT_SETTINGS: Settings = {
   bodyPattern: "square",
   cornerEyePattern: "square",
   cornerEyeDotPattern: "square",
+  finish: "flat",
   fgColor: "#000000",
   bgColor: "#ffffff",
   eyeColor: "",
@@ -72,6 +69,14 @@ export const CORNER_DOT_PATTERNS: CornerEyeDotPattern[] = startWith<CornerEyeDot
   CORNER_EYE_DOT_PATTERNS
 );
 
+/** The finishes qrdx draws, flat (the plain look) first. */
+export const FINISHES: ModuleFinish[] = startWith<ModuleFinish>("flat", MODULE_FINISHES);
+
+/** `value` when it's a finish qrdx draws, else undefined. */
+export function finishOf(value: unknown): ModuleFinish | undefined {
+  return (FINISHES as unknown[]).includes(value) ? (value as ModuleFinish) : undefined;
+}
+
 /** Whether an eye frame's name is also an eye centre (`circle`, `leaf`, …). */
 export function isCornerDotPattern(name: string): name is CornerEyeDotPattern {
   return (CORNER_DOT_PATTERNS as string[]).includes(name);
@@ -83,11 +88,6 @@ export const ERROR_LEVELS: { value: ErrorLevel; label: string }[] = [
   { value: "Q", label: "Q — Quartile (25%)" },
   { value: "H", label: "H — High (30%)" },
 ];
-
-/** A saved code's template by its name in qrdx ("StandardBox" → "Standard Box"). */
-export function templateName(id: string): string {
-  return getTemplate(id)?.name ?? id;
-}
 
 export function toLabel(val: string): string {
   if (!val) return "None";

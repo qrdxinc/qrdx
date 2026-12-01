@@ -1,5 +1,11 @@
 # QRdx Changelog
 
+## [Finishes, stitch and pixel] - {PR_MERGE_DATE}
+
+- **Finish:** Generate QR has a Finish setting that surfaces each dot in shades of its own color: gloss, clay, keycap, studs or blocks, or flat as before. Saved codes keep theirs, and Raycast AI picks one when you ask for a glossy, soft, raised, studded or 3D code.
+- **Two new body patterns:** stitch, a bold cross-stitch, and pixel, joined dots with stepped corners. Both are in the body pattern picker and in Raycast AI's list.
+- Uses `qrdx` 0.0.68.
+
 ## [Initial Version] - {PR_MERGE_DATE}
 
 - **Generate QR:** make a QR code from a URL, an email address, a phone number or any text. Pick the body pattern, eye frame, eye center and call-to-action frame from previews (⌘1 to ⌘4), and set the foreground, background, eye and center colors, the frame's label and colors, error correction, a logo, the size and the quiet zone. The patterns and frames are the ones the `qrdx` library offers.
