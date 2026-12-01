@@ -29,10 +29,13 @@ export function mergeMessages<T extends Catalog>(
   return out as T;
 }
 
+/** Path segments that would reach Object.prototype instead of a catalog key. */
+const UNSAFE_KEYS = ["__proto__", "constructor", "prototype"];
+
 /**
  * The parts of a catalog client components read, by dotted path
  * ("editor.scanScore"), so the browser gets only those, not every page's
- * copy.
+ * copy. A path with an unsafe segment is skipped.
  */
 export function pickMessages(
   messages: Catalog,
@@ -41,15 +44,20 @@ export function pickMessages(
   const out: Catalog = {};
   for (const path of paths) {
     const keys = path.split(".");
+    if (keys.some((key) => UNSAFE_KEYS.includes(key))) continue;
     let source: unknown = messages;
     for (const key of keys) source = isObject(source) ? source[key] : undefined;
     if (source === undefined) continue;
     let target = out;
+    // The checks below repeat the one above where the writes happen, so code
+    // scanning sees each assigned key checked.
     for (const key of keys.slice(0, -1)) {
+      if (UNSAFE_KEYS.includes(key)) break;
       if (!isObject(target[key])) target[key] = {};
       target = target[key] as Catalog;
     }
-    target[keys.at(-1) as string] = source;
+    const last = keys.at(-1) as string;
+    if (!UNSAFE_KEYS.includes(last)) target[last] = source;
   }
   return out;
 }

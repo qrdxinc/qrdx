@@ -1454,9 +1454,13 @@ async function testLegal() {
     await check("legal", `/legal/${slug}`, async () => {
       const response = await get(`/legal/${slug}`);
       const html = await response.text();
+      // Tags stripped, then any stray "<" (a real one in the heading is
+      // "&lt;", decoded after), so no tag can survive a nested strip.
       const h1 = decodeEntities(
-        html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "") ??
-          "",
+        html
+          .match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+          ?.replace(/<[^>]+>/g, "")
+          .replace(/</g, "") ?? "",
       );
       return [
         response.status === 200 &&
