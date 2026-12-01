@@ -38,6 +38,7 @@ import { CODE_LANGS } from "@/lib/playground-links";
 import { logoIconDataUrl } from "@/lib/qr-design/logo";
 import { editorCodeProps } from "@/lib/qr-design/props";
 import { type ThemeStyles, themeStylePropsSchema } from "@/types/theme";
+import { SIX_SAMPLES } from "../support/swiss-qr-bill-samples";
 
 const qrdx = join(import.meta.dirname, "../../../../packages/qrdx");
 
@@ -152,6 +153,32 @@ const DESIGNS = {
     cornerEyeDotPattern: "flower",
   },
   retiredShapes: { cornerEyePattern: "curly", cornerEyeDotPattern: "star" },
+  // What qrdx 0.0.68 added: palettes, finishes, the stitch and pixel
+  // bodies and the shadow as a second ink (the offset print)
+  palette: {
+    fgColor: {
+      type: "palette",
+      colors: ["#1d4ed8", "#b91c1c", "#047857"],
+      mode: "groups",
+      seed: 3,
+    },
+    bodyPattern: "liquid",
+    finish: "gloss",
+    margin: 2,
+  },
+  stitch: { bodyPattern: "stitch", fgColor: "#7c2d12", finish: "clay" },
+  pixel: { bodyPattern: "pixel", finish: "keycap", margin: 2 },
+  offsetPrint: {
+    bodyPattern: "rounded",
+    finish: "studs",
+    shadow: { color: "#06b6d4", opacity: 1, dx: 0.2, dy: 0.15 },
+    margin: 2,
+  },
+  blocks: {
+    bodyPattern: "square",
+    finish: "blocks",
+    shadow: { color: "#ec4899", opacity: 0.8, dx: 0.3, dy: 0.3 },
+  },
 } satisfies Record<string, ThemeStyles>;
 
 const LOGO_DATA_URL =
@@ -217,6 +244,9 @@ const TRICKY_VALUE = [
   'BEGIN:VCARD\r\nFN:Ana "A" & B <x> {{y}} $',
   "{z} `q` \\ 's @if\nEND:VCARD",
 ].join("");
+
+/** A Swiss QR-bill (SIX's sample 1), which the editor encodes at exactly M. */
+const SWISS_BILL = SIX_SAMPLES.nr1;
 
 const input = (style: ThemeStyles, value = URL_VALUE): SnippetInput => ({
   style,
@@ -484,6 +514,25 @@ describe("the Frameworks tab", () => {
     }
   });
 
+  it("encodes a Swiss QR-bill at exactly its level, as the editor does", () => {
+    const bill = input(DESIGNS.plain, SWISS_BILL);
+    expect(editorCodeProps(DESIGNS.plain, SWISS_BILL)).toMatchObject({
+      exactLevel: true,
+    });
+    expect(jsxSnippet(bill).code).toMatch(/^ {6}exactLevel$/m);
+    expect(vueSnippet(bill).code).toMatch(/^ {4}exact-level$/m);
+    expect(angularSnippet(bill).code).toContain('[exactLevel]="true"');
+    expect(webComponentSnippet(bill).code).toMatch(/^ {2}exact-level$/m);
+    expect(vanillaSnippet(bill).code).toContain("exactLevel: true,");
+    for (const framework of FRAMEWORKS) {
+      if (framework === "shadcn") continue;
+      expect(
+        frameworkSnippet(framework, input(DESIGNS.plain)).code,
+        framework,
+      ).not.toMatch(/exact-?level/i);
+    }
+  });
+
   it("uses fixtures the editor itself would accept", () => {
     const all = {
       ...DESIGNS,
@@ -512,6 +561,10 @@ describe.each(
     [`${name} (link)`, style, URL_VALUE] as const,
     ...(name === "plain" || name === "logoLayout"
       ? [[`${name} (vCard)`, style, TRICKY_VALUE] as const]
+      : []),
+    // Encoded at exactly its level (exactLevel)
+    ...(name === "plain"
+      ? [[`${name} (Swiss QR-bill)`, style, SWISS_BILL] as const]
       : []),
   ]),
 )("%s", (_name, style, value) => {

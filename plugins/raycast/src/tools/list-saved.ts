@@ -1,16 +1,14 @@
 import { getFrameText } from "qrdx";
 import { buildFrame, frameName } from "../frames";
 import { loadSavedQRs } from "../storage";
-import { type Settings, templateName, toLabel } from "../types";
+import { type Settings, toLabel } from "../types";
 
-/** A saved code's frame and its label, or the template it was saved with. */
+/** A saved code's frame and its label. */
 function frameParts(settings: Settings): string[] {
   const frame = buildFrame(settings);
-  if (frame) {
-    const label = getFrameText(frame);
-    return [`Frame: ${frameName(frame.style)}${label ? ` ("${label}")` : ""}`];
-  }
-  return settings.templateId ? [`Template: ${templateName(settings.templateId)}`] : [];
+  if (!frame) return [];
+  const label = getFrameText(frame);
+  return [`Frame: ${frameName(frame.style)}${label ? ` ("${label}")` : ""}`];
 }
 
 /**
@@ -45,6 +43,7 @@ export default async function listSaved(input: Input): Promise<string> {
       `**${q.name}**`,
       `URL: ${q.url}`,
       `Body: ${toLabel(q.settings.bodyPattern)}`,
+      ...(q.settings.finish === "flat" ? [] : [`Finish: ${toLabel(q.settings.finish)}`]),
       ...frameParts(q.settings),
       ...(q.settings.fgColor === "#000000" ? [] : [`Color: ${q.settings.fgColor}`]),
       `Saved: ${new Date(q.savedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`,

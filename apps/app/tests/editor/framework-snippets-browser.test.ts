@@ -22,6 +22,7 @@ import {
 } from "@/components/editor/action-bar/code-snippets";
 import { editorCodeProps } from "@/lib/qr-design/props";
 import type { ThemeStyles } from "@/types/theme";
+import { SIX_SAMPLES } from "../support/swiss-qr-bill-samples";
 
 const dist = join(import.meta.dirname, "../../../../packages/qrdx/dist");
 const CDN = `https://cdn.jsdelivr.net/npm/qrdx@${QRDX_NPM_VERSION}/dist/`;
@@ -114,6 +115,27 @@ const DESIGNS = {
     logoOptions: { size: 0.2, padding: 1, shape: "circle", plate: "#ffffff" },
   },
   heart: { shape: "heart", fgColor: "#be123c" },
+  // What qrdx 0.0.68 added: palettes, finishes, the stitch and pixel
+  // bodies and the shadow as a second ink (the offset print)
+  palette: {
+    fgColor: {
+      type: "palette",
+      colors: ["#1d4ed8", "#b91c1c", "#047857"],
+      mode: "rows",
+      seed: 3,
+    },
+    bodyPattern: "liquid",
+    finish: "gloss",
+    margin: 2,
+  },
+  stitch: { bodyPattern: "stitch", fgColor: "#7c2d12", finish: "clay" },
+  pixel: { bodyPattern: "pixel", finish: "keycap", margin: 2 },
+  offsetPrint: {
+    bodyPattern: "rounded",
+    finish: "studs",
+    shadow: { color: "#06b6d4", opacity: 1, dx: 0.2, dy: 0.15 },
+    margin: 2,
+  },
 } satisfies Record<string, ThemeStyles>;
 
 const VALUES = {
@@ -122,6 +144,8 @@ const VALUES = {
     'BEGIN:VCARD\r\nFN:Ana "A" & B <x> {{y}} $',
     "{z} `q` \\ 's\nEND:VCARD",
   ].join(""),
+  // Encoded at exactly its level (exactLevel, the exact-level attribute)
+  swissBill: SIX_SAMPLES.nr1,
 };
 
 const input = (style: ThemeStyles, value: string): SnippetInput => ({

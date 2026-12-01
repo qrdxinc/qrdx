@@ -980,6 +980,8 @@ export async function runGenerate(
       body,
       eye,
       dot,
+      // Never asked for: only --finish sets it (flat when left out)
+      finish: flags.finish,
       fg,
       bg,
       eyeColor,
