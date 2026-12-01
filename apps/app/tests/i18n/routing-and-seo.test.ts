@@ -110,13 +110,6 @@ describe("locales", () => {
   });
 });
 
-/**
- * The marketing pages the owner made English only (17 Nov 2026). Not /scan
- * yet: each language's scanner is its own installed app, scoped to
- * /<lang>/scan (lib/scanner-app.ts), so the owner decides that one apart.
- */
-const MARKETING: readonly string[] = [];
-
 describe("paths", () => {
   it("translate the playground, AI, MCP and scanner pages only", () => {
     expect([...LOCALIZED_PATHS].sort()).toEqual([
@@ -126,7 +119,11 @@ describe("paths", () => {
       "/playground",
       "/scan",
     ]);
-    expect([...ENGLISH_ONLY_PATHS].sort()).toEqual([...MARKETING].sort());
+    // The marketing pages the owner made English only (17 Nov 2026) are the
+    // site's now (englishOnlyOutside): none is left under app/[lang]. Not
+    // /scan yet: each language's scanner is its own installed app, scoped to
+    // /<lang>/scan (lib/scanner-app.ts), so the owner decides that one apart.
+    expect(ENGLISH_ONLY_PATHS).toEqual([]);
     for (const path of LOCALIZED_PATHS) {
       expect(isEnglishOnlyPath(path), path).toBe(false);
     }
@@ -147,30 +144,28 @@ describe("paths", () => {
     expect(localizePath("/mcp", "zh-Hans")).toBe("/zh-hans/mcp");
     expect(localizePath("/playground", "en")).toBe("/playground");
     // The marketing pages are English only, the home page too: one URL in
-    // every language, so no link leads to a redirect.
+    // every language, so no link leads to a redirect. They're the site's
+    // pages now, none of them this app's (englishOnlyOutside).
     const outside = ENGLISH_ONLY_OUTSIDE_PATHS.map(routeMatcher);
-    for (const path of ["/"]) {
-      expect(localizePath(path, "ja"), path).toBe(path);
-      expect(
-        isEnglishOnlyPath(path) || outside.some((matches) => matches(path)),
-        path,
-      ).toBe(true);
-    }
-    // So are the site's pages this app no longer has (englishOnlyOutside).
-    for (const path of ["/pricing", "/qr-code-generator/wifi", "/tools/bulk"]) {
+    for (const path of [
+      "/",
+      "/pricing",
+      "/qr-code-generator/wifi",
+      "/tools/bulk",
+      "/integrations/zapier",
+    ]) {
       expect(localizePath(path, "ja"), path).toBe(path);
       expect(isEnglishOnlyPath(path), path).toBe(false);
+      expect(
+        outside.some((matches) => matches(path)),
+        path,
+      ).toBe(true);
     }
     // The playground's shared theme links and short links keep one URL in
     // every language.
     for (const path of ["/playground/abc", "/q/abc", "/p/abc", "/m/abc"]) {
       expect(localizePath(path, "ja")).toBe(path);
     }
-    // So do the site's pages this app no longer has (englishOnlyOutside).
-    expect(localizePath("/integrations/zapier", "ja")).toBe(
-      "/integrations/zapier",
-    );
-    expect(isEnglishOnlyPath("/integrations/zapier")).toBe(false);
   });
 
   it("never prefix docs pages: the docs are English only", () => {
@@ -513,11 +508,8 @@ describe("next.config.ts routing", () => {
         };
       }),
     );
-    // Dynamic routes are one rule each, in next.config.ts syntax.
-    expect(englishRewrites()).toContainEqual({
-      source: "/integrations/:slug([^/.]+)",
-      destination: "/en/integrations/:slug",
-    });
+    // Every rule is a translated page's: no English-only page is left under
+    // app/[lang]. (How a dynamic segment is written: the next test.)
     for (const rule of englishRewrites()) {
       expect(
         matches(rule.source, "/integrations/slack/link"),

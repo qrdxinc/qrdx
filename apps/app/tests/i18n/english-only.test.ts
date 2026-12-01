@@ -194,13 +194,14 @@ describe("next.config.ts, English-only marketing pages", () => {
     expect(getRewrittenUrl(response)).toBeNull();
   });
 
-  it.each([
-    ["https://qrdx.dev/playground", "/en/playground"],
-  ])("still renders the English page at %s", async (url, path) => {
-    const response = await respond(url);
-    expect(getRedirectUrl(response)).toBeNull();
-    expect(new URL(getRewrittenUrl(response) ?? "").pathname).toBe(path);
-  });
+  it.each([["https://qrdx.dev/playground", "/en/playground"]])(
+    "still renders the English page at %s",
+    async (url, path) => {
+      const response = await respond(url);
+      expect(getRedirectUrl(response)).toBeNull();
+      expect(new URL(getRewrittenUrl(response) ?? "").pathname).toBe(path);
+    },
+  );
 
   it.each([
     "https://qrdx.dev/pricing",

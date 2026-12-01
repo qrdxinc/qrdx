@@ -70,10 +70,6 @@ const QR_ROUTES: [string, ParamsRoute, Record<string, string>[]][] = [
   ],
 ];
 
-/** Their OG images: none at build, each rendered on its first request. */
-const QR_IMAGES: [string, ParamsRoute][] = [
-];
-
 /** What notFound() throws (its digest), so a test can tell it from a crash. */
 async function notFoundDigest(render: () => Promise<unknown>) {
   try {
@@ -188,14 +184,8 @@ describe("routes with a fixed param list", () => {
     },
   );
 
-  it.each(QR_IMAGES)("%s's OG image: none at build", (_name, route) => {
-    vi.stubEnv("NODE_ENV", "production");
-    expect(route.generateStaticParams()).toEqual([]);
-  });
-
   it("answer 404 for a param that isn't in the list", async () => {
-    const params = (value: string) =>
-      Promise.resolve({ type: value, slug: value });
+    const params = (value: string) => Promise.resolve({ type: value });
     for (const value of ["not-a-type", "constructor", "__proto__"]) {
       for (const render of [
         () => templateTypePage.default({ params: params(value) } as never),

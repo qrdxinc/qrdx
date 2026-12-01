@@ -8,9 +8,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const APP = path.resolve(__dirname, "../..");
-const FILES = [
-  "components/sections/tools/faq-list.tsx",
-];
+const FILES = ["components/sections/tools/faq-list.tsx"];
 const read = (file: string) => readFileSync(path.join(APP, file), "utf8");
 
 describe("the FAQ list", () => {
@@ -20,13 +18,6 @@ describe("the FAQ list", () => {
       /pattern=["{]?"?(topo|rain|halo|ramp|noise|wave)/,
     );
     expect(source).not.toMatch(/<(AsciiField|MeshGradient|GridLines)\b/);
-  });
-
-  // The FAQ list forwards its own optional `pattern`; the rest pass none.
-  const USERS = FILES.filter((file) => !file.endsWith("faq-list.tsx"));
-
-  it.each(USERS)("%s passes no texture at all", (file) => {
-    expect(read(file)).not.toMatch(/\bpattern=/);
   });
 
   it.each(FILES)("%s left-aligns its section headings", (file) => {
