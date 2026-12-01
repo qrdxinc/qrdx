@@ -11,16 +11,13 @@ import jsonSchema from "fumadocs-mdx/plugins/json-schema";
 import lastModified from "fumadocs-mdx/plugins/last-modified";
 import type { ElementContent } from "hast";
 import { z } from "zod";
-import { fillFactsDeep } from "./lib/product-facts";
 import { remarkNpmStatus } from "./lib/remark-npm-status";
 import { remarkProductFacts } from "./lib/remark-product-facts";
 import { gitFileDate } from "./lib/seo-dates";
 
-// The site's MDX collections (lib/content-source.ts for the legal pages and
-// the changelog, lib/marketing-content-source.ts for the rest). The docs are the docs
-// site's (apps/docs/source.config.ts).
-// `.transform(fillFactsDeep)`: frontmatter strings can quote product counts as
-// `{facts.bodyPatterns}` (lib/product-facts.ts), filled in at build time.
+// The app's MDX collections, read through lib/content-source.ts: the legal
+// pages and the changelog. The docs are the docs site's
+// (apps/docs/source.config.ts).
 export const legal = defineDocs({
   dir: "content/legal",
   docs: {
@@ -79,147 +76,6 @@ export const changelog = defineDocs({
        */
       announce: z.boolean().optional(),
     }),
-  },
-});
-
-export const compare = defineDocs({
-  dir: "content/compare",
-  docs: {
-    schema: frontmatterSchema
-      .extend({
-        competitor: z.string(),
-        competitorUrl: z.string(),
-        /** Full URL to competitor logo (SVG or PNG); a neutral icon is shown when omitted */
-        competitorLogo: z.url().optional(),
-        /** "generator" = hosted QR tools, "library" = developer packages */
-        category: z.enum(["generator", "library"]).default("generator"),
-        tagline: z.string(),
-        seoTitle: z.string().optional(),
-        seoDescription: z.string().optional(),
-        /** Competitor pages the facts on this page were checked against */
-        sources: z.array(z.url()).default([]),
-        /** ISO date the competitor facts were last checked */
-        lastVerified: z.string().optional(),
-        qrdxPlan: z.string().default("Free · Open Source"),
-        competitorPlan: z.string().default("Paid"),
-        tableRows: z.array(
-          z.object({
-            feature: z.string(),
-            tooltip: z.string().optional(),
-            /** `{ npmVersion: qrdx }` shows the version npm installs today */
-            qrdx: z.union([
-              z.string(),
-              z.boolean(),
-              z.object({ npmVersion: z.enum(["qrdx", "@qrdx/cli"]) }),
-            ]),
-            competitor: z.union([z.string(), z.boolean()]),
-          }),
-        ),
-        featureHighlights: z.array(
-          z.object({
-            title: z.string(),
-            description: z.string(),
-          }),
-        ),
-        /**
-         * "<competitor> alternatives", shown under the hero. QRdx's own row
-         * comes from lib/plans.ts and lib/pricing.ts, so it isn't listed;
-         * every tool here has a comparison page of its own.
-         */
-        alternatives: z
-          .object({
-            heading: z.string(),
-            intro: z.string(),
-            qrdxBestFor: z.string(),
-            tools: z
-              .array(
-                z.object({
-                  name: z.string(),
-                  /** Its comparison page, /compare/<slug> */
-                  slug: z.string(),
-                  bestFor: z.string(),
-                  freeTier: z.string(),
-                  paidFrom: z.string(),
-                  /** The vendor page the free tier and price came from */
-                  source: z.url(),
-                  /** ISO date that page was checked */
-                  lastVerified: z.string(),
-                }),
-              )
-              .min(3)
-              .max(5),
-          })
-          .optional(),
-        /** Questions answered on the page, with FAQPage markup */
-        faqs: z
-          .array(z.object({ question: z.string(), answer: z.string() }))
-          .optional(),
-      })
-      .transform(fillFactsDeep),
-  },
-});
-
-export const blogCategories = defineDocs({
-  dir: "content/blog-categories",
-  docs: {
-    schema: frontmatterSchema,
-  },
-});
-
-export const blogAuthors = defineDocs({
-  dir: "content/blog-authors",
-  docs: {
-    schema: frontmatterSchema.extend({
-      role: z.string(),
-      avatar: z.string(),
-      twitter: z.string().optional(),
-      linkedin: z.string().optional(),
-      github: z.string().optional(),
-    }),
-  },
-});
-
-export const blog = defineDocs({
-  dir: "content/blog",
-  docs: {
-    schema: frontmatterSchema
-      .extend({
-        date: z.string(),
-        /** Last substantive update (YYYY-MM-DD) */
-        updated: z.string().optional(),
-        author: z.array(z.string()),
-        category: z
-          .enum(["Company News", "Engineering", "Education", "Changelog"])
-          .default("Company News"),
-        tags: z.array(z.string()).optional(),
-        /** Absolute URL or site-relative path (e.g. /blog/<slug>/hero.webp) */
-        image: z.string(),
-        imageAlt: z.string().optional(),
-        related: z.array(z.string()).optional(),
-        published: z.boolean().default(false),
-      })
-      .transform(fillFactsDeep),
-  },
-});
-
-// Customer stories, served at /customers/<customer id>. One file per company
-// in lib/customers.ts, named after its id (content/customers/flam.mdx). The
-// customer's `published` switch there is the only thing that puts a story
-// on the site (lib/marketing-content-source.ts).
-export const customers = defineDocs({
-  dir: "content/customers",
-  docs: {
-    schema: frontmatterSchema
-      .extend({
-        date: z.string(),
-        /** Last substantive update (YYYY-MM-DD) */
-        updated: z.string().optional(),
-        tags: z.array(z.string()).optional(),
-        /** A site path (e.g. /customers/<id>/cover.svg) */
-        image: z.string(),
-        imageAlt: z.string().optional(),
-      })
-      .transform(fillFactsDeep),
   },
 });
 

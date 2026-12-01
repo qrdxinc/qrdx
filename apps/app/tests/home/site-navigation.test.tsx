@@ -4,11 +4,13 @@
 //    mobile menu and the footer, so visitors learn one word for it. Checked
 //    on the config and on the rendered header and footer.
 // 2. No dead links: every internal link leads to a page of this app (with a
-//    real slug for the dynamic routes) or a page of the docs.
+//    real slug for the dynamic routes), a page of the docs, or a group whose
+//    pages only the marketing site has now.
 
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, relative, resolve, sep } from "node:path";
+import { isSitePath, type SiteGroup } from "@repo/next-config/site-zone";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
@@ -201,13 +203,16 @@ const DYNAMIC: Record<string, (params: string[]) => boolean> = {
     placements.items.some((item) => item.slug === slug),
   "/qr-code-generator/[type]": ([type]) =>
     [...QR_TYPE_SLUGS, ...HOSTED_TYPE_SLUGS].some((slug) => slug === type),
-  "/compare/[slug]": ([slug = ""]) => fileIn("compare", slug),
-  // The footer's guides: posts this app has too, so a self-hosted server
-  // serves them as well (the scan study is linked by its qrdx.dev address).
-  "/blog/[slug]": ([slug = ""]) => fileIn("blog", slug),
   "/legal/[[...slug]]": (slug) =>
     slug.length === 0 || fileIn("legal", slug.join("/")),
 };
+
+/**
+ * Groups whose pages left this app for the marketing site: qrdx.dev serves
+ * them from the site, and a copy without it sends them there
+ * (siteOriginRedirects). There's no copy here to check a slug against.
+ */
+const SITE_ONLY: readonly SiteGroup[] = ["blog", "compare", "customers"];
 
 /** The dynamic params `path` fills in `segments`, or null if it doesn't fit. */
 function match(segments: string[], path: string[]): string[] | null {
@@ -235,6 +240,7 @@ function resolves(href: string): string | true {
       ? true
       : `no docs page for ${href}`;
   }
+  if (isSitePath(path, SITE_ONLY)) return true;
   const parts = path.split("/").filter(Boolean);
   for (const route of appRoutes()) {
     const params = match(route.segments, parts);

@@ -140,7 +140,6 @@ const MARKETING = [
   "/qr-code-api",
   "/dynamic-qr-code",
   "/open-source-qr-code-generator",
-  "/compare",
 ];
 
 describe("paths", () => {

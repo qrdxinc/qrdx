@@ -5,8 +5,8 @@ The Next.js app behind [qrdx.dev](https://qrdx.dev): the marketing pages, the pl
 | Path | What's there |
 | --- | --- |
 | `app/(app)/playground` | The editor at [qrdx.dev/playground](https://qrdx.dev/playground) |
-| `app/(app)/(home)` | Marketing pages, tools, the community and the blog |
-| `content` | The blog, comparisons, customer stories, legal pages and changelog (Fumadocs MDX) |
+| `app/(app)/(home)` | Marketing pages, tools and the community |
+| `content` | The legal pages and changelog (Fumadocs MDX) |
 | `app/(app)/dashboard`, `app/(app)/settings` | The signed-in app: codes, pages, analytics, workspaces |
 | `app/api` | API routes, served as `api.qrdx.dev/v1` and `mcp.qrdx.dev/mcp` |
 | `app/q`, `app/(app)/p` | Dynamic code redirects and hosted pages |

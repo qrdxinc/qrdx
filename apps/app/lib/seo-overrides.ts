@@ -3,9 +3,8 @@
 // sidebar). The override changes only the search snippet and the social
 // card text, not what readers see. Keyed by URL path.
 //
-// Comparison pages have `seoTitle` and `seoDescription` in their frontmatter;
-// edit those instead. tests/lib/seo-metadata.test.ts checks every entry
-// points at a real page and fits the limits below.
+// tests/lib/seo-metadata.test.ts checks every entry points at a real page
+// and fits the limits below.
 import type { Metadata } from "next";
 
 /** Longer titles are cut off in results. */
@@ -47,12 +46,6 @@ export const SEO_OVERRIDES: Readonly<Record<string, SeoOverride>> = {
   "/docs/developers/build-an-integration": {
     description:
       "Create an OAuth app, connect people's QRdx accounts with OAuth 2.0 and PKCE, call the REST API for them and get listed in the integrations directory.",
-  },
-
-  "/blog/best-free-qr-code-generators-2026": {
-    title: "Best Free QR Code Generators in 2026: No Signup or Watermark",
-    description:
-      "The best free QR code generators in 2026, compared on scan limits, watermarks and signup. See which tools really offer unlimited free QR codes.",
   },
 
   "/legal/dpa": {
