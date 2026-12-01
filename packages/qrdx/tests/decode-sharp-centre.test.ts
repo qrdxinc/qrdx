@@ -178,6 +178,30 @@ describe("WEAK_SHARP_DOT_EYES matches the decoder", () => {
     });
   }
 
+  // The solid bodies were listed as safe for these eyes until a version 5
+  // value missed with each (1 Dec 2026): they warn now
+  const LONG =
+    "https://qrdx.dev/q/Ab3dE9x?utm_source=print&utm_medium=poster&utm_campaign=winter-2026";
+  const NO_LONGER_SAFE: [CornerEyePattern, BodyPattern][] = [
+    ["rounded", "square"],
+    ["petal", "square"],
+    ["leaf-reverse", "liquid"],
+  ];
+  for (const [eye, body] of NO_LONGER_SAFE) {
+    it(`${body} body, ${eye} eyes, circle centre: a longer value misses and warns`, () => {
+      expect(
+        sharpFailures(body, eye, "circle", [4, 6, 9], [LONG]).length
+      ).toBeGreaterThan(0);
+      expect(
+        getStylePairRisk({
+          bodyPattern: body,
+          cornerEyePattern: eye,
+          cornerEyeDotPattern: "circle",
+        })?.kind
+      ).toBe("sharp-dot-eye");
+    });
+  }
+
   // Bodies listed as safe read every render and get no warning
   for (const [pair, bodies] of Object.entries(SHARP_DOT_EYE_SAFE_BODIES)) {
     const eye = pair.split("/")[1] as CornerEyePattern;

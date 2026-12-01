@@ -58,6 +58,8 @@ import { capImageSettings } from "./logo-budget";
 import { clampBgRadius, eyeShapeOf, resolveHalo, resolveShadow } from "./looks";
 import {
   type FinishFills,
+  finishDrawnOn,
+  finishDrawnOnPaint,
   finishEyePair,
   finishPaints,
   renderFinishedBody,
@@ -882,7 +884,12 @@ function generatePaletteFinishedBody(
   const flat = new Map(
     paletteBodyPaths(modules, paint, options).map((path) => [path.index, path])
   );
-  return paletteColorsOf(paint).flatMap((color, index) => {
+  // Every color's layers in the light gaps (gloss's lower edge, clay's drop
+  // shadow, the blocks' side faces) go under every color's dots: drawn
+  // with their own color, one color's depth landed on the dots of a color
+  // drawn before it, and jsQR lost large sharp renders there
+  const under: QRNode[] = [];
+  const over = paletteColorsOf(paint).flatMap((color, index) => {
     if (!map.includes(index)) {
       return [];
     }
@@ -896,7 +903,7 @@ function generatePaletteFinishedBody(
           shadow: getFillProps(paints.shadow, null, DEFAULT_FGCOLOR),
         }
       : null;
-    const shapes = fills
+    const finished = fills
       ? renderFinishedBody(modules, {
           ...options,
           finish,
@@ -904,7 +911,15 @@ function generatePaletteFinishedBody(
           only,
           order,
           overlap: flat.get(index)?.overlap,
-        }).layers
+        })
+      : null;
+    if (finished && finished.under.length > 0) {
+      under.push(
+        <g key={`palette-${finish}-under-${index}`}>{finished.under}</g>
+      );
+    }
+    const shapes = finished
+      ? finished.over
       : [<path d={flat.get(index)?.d} key="flat" />];
     if (shapes.length === 0) {
       return [];
@@ -921,6 +936,7 @@ function generatePaletteFinishedBody(
       </g>,
     ];
   });
+  return [...under, ...over];
 }
 
 /**
@@ -1344,11 +1360,17 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
 
   // A module finish (module-finish.tsx) draws the body in layers of shades
   // of the dots' colour; without one (or on a picture fill, in an art mode,
-  // which draws its own body, or with an eye pair the finish cost reads
-  // with) the body is drawn flat, as always.
+  // which draws its own body, or with an eye pair, a body pattern or a
+  // palette the finish cost reads with) the body is drawn flat, as always.
   const paints =
     artLayer ||
-    finishEyePair(finish, { cornerEyePattern, cornerEyeDotPattern, eyeShapes })
+    finishEyePair(finish, {
+      cornerEyePattern,
+      cornerEyeDotPattern,
+      eyeShapes,
+    }) ||
+    !finishDrawnOn(finish, bodyPattern) ||
+    !finishDrawnOnPaint(fgColor)
       ? null
       : finishPaints(finish, fgColor, bgColor);
   const finished = paints && finish && finish !== "flat" ? finish : null;

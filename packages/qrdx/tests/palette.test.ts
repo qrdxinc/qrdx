@@ -469,22 +469,36 @@ describe("a palette body in the SVG", () => {
 // ── With a module finish ───────────────────────────────────────────────────
 
 describe("a palette with a module finish", () => {
-  const props: QRProps = { ...BASE, fgColor: palette(), finish: "gloss" };
+  // A finish is drawn on a palette of dark colors close in grey
+  // (module-finish.tsx finishDrawnOnPaint): navy and slate shades
+  const DARK = ["#0f172a", "#1e293b", "#111827", "#172554"];
+  const props: QRProps = {
+    ...BASE,
+    fgColor: palette({ colors: [...DARK] }),
+    finish: "gloss",
+  };
+
+  it("isn't drawn on a palette of mid-tones: the code stays flat", () => {
+    const midTones = { ...BASE, fgColor: palette() };
+    expect(renderSvg({ ...midTones, finish: "gloss" })).toBe(
+      renderSvg(midTones)
+    );
+  });
 
   it("draws each color's modules in that color's own shades, the footprint unchanged", () => {
     const svg = renderSvg(props);
     expect(svg).toBe(renderSvg(props));
     const groups =
       svg.match(/<g data-qrdx-palette="\d"[^>]*>[\s\S]*?<\/g>/g) ?? [];
-    expect(groups).toHaveLength(FOUR.length);
+    expect(groups).toHaveLength(DARK.length);
     const highlights = groups.map(
       (group) => group.match(/<path[^>]*fill="(#[0-9a-f]{6})"/)?.[1]
     );
     // A highlight per color, each a lighter shade of its own color
-    expect(new Set(highlights).size).toBe(FOUR.length);
+    expect(new Set(highlights).size).toBe(DARK.length);
     for (const [index, light] of highlights.entries()) {
-      expect(light, FOUR[index]).toBeDefined();
-      expect(light).not.toBe(FOUR[index]);
+      expect(light, DARK[index]).toBeDefined();
+      expect(light).not.toBe(DARK[index]);
       expect(
         getContrastRatio(light as string, "#ffffff")
       ).toBeGreaterThanOrEqual(4.5);

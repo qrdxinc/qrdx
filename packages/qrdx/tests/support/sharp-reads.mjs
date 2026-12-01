@@ -37,12 +37,12 @@ for (const { svg, width, pad, value } of jobs) {
   const w = rendered.width + 2 * pad;
   const h = rendered.height + 2 * pad;
   const data = new Uint8ClampedArray(w * h * 4).fill(255);
+  // `pixels` copies the whole image on every read: read it once (a copy a
+  // row took a 1,600 px render past 16 GB)
+  const pixels = rendered.pixels;
   for (let y = 0; y < rendered.height; y++) {
     data.set(
-      rendered.pixels.subarray(
-        y * rendered.width * 4,
-        (y + 1) * rendered.width * 4
-      ),
+      pixels.subarray(y * rendered.width * 4, (y + 1) * rendered.width * 4),
       ((y + pad) * w + pad) * 4
     );
   }

@@ -472,7 +472,9 @@ describe("generate command", () => {
       cleanups.push(explicit);
       runCli([...base, "--finish", "flat", "-o", explicit]);
       expect(readFileSync(explicit, "utf-8")).toBe(flatSvg);
-    });
+      // Seven CLI runs: about a second each on a busy CI runner, past
+      // vitest's 5 s default (timed out on PR #1002)
+    }, 60_000);
 
     it("--dot flag is accepted", () => {
       const out = tmp("flag-dot.svg");

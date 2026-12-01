@@ -783,16 +783,6 @@
   },
   "tools": {
     "bulk": {
-      "demo": {
-        "example": "Example",
-        "file": "tables.csv",
-        "rows": "{count, plural, one {# row} other {# rows}}",
-        "waiting": "Drop a CSV",
-        "landed": "Reading the file",
-        "reading": "Row {row, number} of {count, number}",
-        "done": "{count, number} codes · zip",
-        "label": "An example: a CSV of {count, number} links becomes {count, number} QR codes, one for each row."
-      },
       "generator": {
         "errorTooMuch": "Too much data for one QR code",
         "errorFailed": "Could not generate",
@@ -3633,7 +3623,9 @@
         "blocks": "Blocks",
         "notVisibleHere": "Not visible here",
         "notDrawnWithTheseEyes": "{finish} isn't drawn with these eyes: with this eye frame and centre together, scanners missed reads the flat look makes, so the code stays flat. Pick another frame or centre to see it.",
-        "shadesOfTheDotColor": "Shades of each color give the dots and the eyes a shiny, soft, raised or stacked look. Every finish scans wherever the flat look does; eyes a finish can't read on stay flat."
+        "notDrawnOnTheseDots": "{finish} isn't drawn on these dots: with this dot shape, scanners missed reads of large images that the flat look makes, so the code stays flat. Pick another dot shape to see it.",
+        "notDrawnOnThisPalette": "{finish} isn't drawn on this palette: with colors this light or this far apart, scanners missed reads of large images that the flat look makes, so the code stays flat. Use dark colors close to each other, or one color, to see it.",
+        "shadesOfTheDotColor": "Shades of each color give the dots and the eyes a shiny, soft, raised or stacked look. Every finish scans wherever the flat look does; eyes and dot shapes a finish can't read on stay flat."
       },
       "sidePanel": {
         "closeTitle": "Close {title}"

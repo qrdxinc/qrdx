@@ -1662,7 +1662,9 @@ const looks: Record<string, ThemePreset> = {
       dotColor: "#292524",
       bodyPattern: "classy-rounded",
       cornerEyePattern: "cushion",
-      cornerEyeDotPattern: "circle",
+      // A circle centre in cushion eyes misses strict decoders in sharp
+      // renders (qrdx SHARP_DOT_EYE_SAFE_BODIES, rechecked 1 Dec 2026)
+      cornerEyeDotPattern: "rounded",
       level: "H",
       margin: 4,
       showLogo: true,
