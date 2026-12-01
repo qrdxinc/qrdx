@@ -26,13 +26,10 @@ export function buildQRProps(url: string, s: Settings): QRRenderProps {
   };
   if (s.eyeColor?.trim()) props.eyeColor = s.eyeColor.trim();
   if (s.dotColor?.trim()) props.dotColor = s.dotColor.trim();
+  // Flat is the plain look, so it's left out
+  if (s.finish && s.finish !== "flat") props.finish = s.finish;
   const frame = buildFrame(s);
-  if (frame) {
-    props.frame = frame;
-  } else if (s.templateId?.trim()) {
-    // A code saved with a template before frames replaced them.
-    props.templateId = s.templateId.trim();
-  }
+  if (frame) props.frame = frame;
   if (s.logo?.trim()) {
     props.imageSettings = {
       src: s.logo.trim(),

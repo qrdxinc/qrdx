@@ -8,7 +8,7 @@ Styled codes are drawn on your Mac and need no account. The dynamic-code command
 
 ### Styled codes, no account
 
-- **Generate QR:** enter a URL, an email address, a phone number or any text. Pick the body pattern, eye frame, eye center and call-to-action frame from previews, then set the colors, the frame's label (such as "Scan me"), a logo, the size and the quiet zone. Copy the code as PNG or SVG, save either to your Downloads folder, or save its settings to Saved QR Codes.
+- **Generate QR:** enter a URL, an email address, a phone number or any text. Pick the body pattern, eye frame, eye center and call-to-action frame from previews, then set the finish (flat, gloss, clay, keycap, studs or blocks), the colors, the frame's label (such as "Scan me"), a logo, the size and the quiet zone. Copy the code as PNG or SVG, save either to your Downloads folder, or save its settings to Saved QR Codes.
 - **Saved QR Codes:** browse the codes you saved, with a preview and the settings of the selected one beside the list. Edit, export or delete them. They're kept in Raycast's local storage.
 - **Generate QR with AI:** describe the code you want and Raycast AI fills in the settings. If the description doesn't say what to encode, you can enter it yourself. This command needs access to Raycast AI; Generate QR makes the same codes without it.
 

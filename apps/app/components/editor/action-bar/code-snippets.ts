@@ -37,6 +37,7 @@ import {
   CORNER_EYE_DOT_PATTERNS,
   CORNER_EYE_PATTERNS,
   type ColorConfig,
+  isPalettePaint,
   type LinearGradient,
   normalizeColorConfig,
   type RadialGradient,
@@ -185,7 +186,7 @@ export const SAMPLE_VALUE = "https://example.com";
  * components draw with the editor's own engine, so what they draw is the
  * design. The CDN links pin it.
  */
-export const QRDX_NPM_VERSION = "0.0.60";
+export const QRDX_NPM_VERSION = "0.0.68";
 export const QRDX_INSTALL = "npm install qrdx";
 const QRDX_CDN = `https://cdn.jsdelivr.net/npm/qrdx@${QRDX_NPM_VERSION}/dist`;
 /** qrdx/vanilla as one ES module, for pages without a bundler. */
@@ -320,7 +321,12 @@ function noteArt(style: ThemeStyles, notes: Notes) {
   if (style.art) notes.add(LEFT_OUT.art);
 }
 
-/** Engine options newer than npm qrdx 0.0.46, the image API and MCP. */
+/**
+ * The engine options the shadcn item and the CLI can't express. The CLI
+ * parses --finish, but @qrdx/cli 0.0.21's `generate` draws the dots flat
+ * (only `batch` draws it), so the finish stays noted until a release that
+ * draws it.
+ */
 function noteEngineOptions(style: ThemeStyles, value: string, notes: Notes) {
   const options = styleEngineOptions(style, value);
   if (options.eyeColors) notes.add(LEFT_OUT.eyeColors);
@@ -440,10 +446,10 @@ type PublishedPaint =
   | RadialGradient;
 
 /**
- * `color` as the published packages, the image API and MCP take it: they
- * have no angular gradient or palette yet (drawn in its first color), and
- * an image fill is an upload a snippet never carries (drawn in its
- * underlay, or `fallback`). All three are noted.
+ * `color` as MCP's design_qr takes it, and the image API and the CLI where
+ * they don't take the paint as it is: no angular gradient or palette
+ * (drawn in its first color), and an image fill is an upload a snippet
+ * never carries (drawn in its underlay, or `fallback`). All three are noted.
  */
 function publishedNormalized(
   color: ColorConfig,
@@ -612,6 +618,22 @@ function imagePaint(
   notes: Notes,
 ): { flat: string } | { style: ColorConfig } | undefined {
   if (color === undefined) return undefined;
+  // `style` takes a palette (on fgColor it draws as one; elsewhere the engine
+  // draws its first color, as the editor does). One with a color the API
+  // doesn't take is drawn in its first color, noted below.
+  if (isPalettePaint(color)) {
+    const colors = color.colors.map((value) => value.trim());
+    if (colors.every(isSafeColor)) {
+      return {
+        style: {
+          type: "palette",
+          colors,
+          ...(color.mode !== undefined && { mode: color.mode }),
+          ...(color.seed !== undefined && { seed: color.seed }),
+        },
+      };
+    }
+  }
   const paint = publishedNormalized(color, notes);
   const solid = (value: string) => {
     const trimmed = value.trim();
@@ -1096,9 +1118,17 @@ const SHELL_SAFE = /^[A-Za-z0-9_@%+=:,./-]+$/;
 const shellArg = (value: string) =>
   SHELL_SAFE.test(value) ? value : singleQuote(value);
 
-/** --fg and friends take a CSS color or a gradient as JSON. */
+/**
+ * --fg and friends take a CSS color, or a gradient (angular too) or a
+ * palette as JSON (@qrdx/cli 0.0.21); on any flag but --fg a palette draws
+ * as its first color, as in the editor.
+ */
 function cliColor(color: ColorConfig, notes: Notes): string {
-  const paint = publishedNormalized(color, notes);
+  const own = normalizeColorConfig(color);
+  const paint =
+    own.type === "angular" || own.type === "palette"
+      ? own
+      : publishedNormalized(color, notes);
   return shellArg(paint.type === "solid" ? paint.color : JSON.stringify(paint));
 }
 
@@ -1141,11 +1171,15 @@ export function cliSnippet(input: SnippetInput): Snippet {
     }
   }
 
+  // The eyes of a palette take its first color
+  const eyes = isPalettePaint(fg)
+    ? (fg.colors[0] ?? ENGINE_DEFAULTS.fgColor)
+    : fg;
   const colorFlags = [
     `--fg ${cliColor(fg, notes)}`,
     `--bg ${cliColor(style.bgColor ?? ENGINE_DEFAULTS.bgColor, notes)}`,
-    `--eye-color ${cliColor(style.eyeColor ?? fg, notes)}`,
-    `--dot-color ${cliColor(style.dotColor ?? fg, notes)}`,
+    `--eye-color ${cliColor(style.eyeColor ?? eyes, notes)}`,
+    `--dot-color ${cliColor(style.dotColor ?? eyes, notes)}`,
   ];
 
   const otherFlags = [
@@ -1216,9 +1250,6 @@ function libraryProps(
 ): Record<string, LibraryValue> {
   // Image fills and a traced silhouette are uploads: noted, never carried.
   const style = snippetStyle(input.style, notes);
-  // exactLevel (qrdx 0.0.62) isn't passed: npm QRDX_NPM_VERSION doesn't
-  // know it, and the encoder never raises the level of a Swiss QR-bill
-  // (74 bytes or more), so the symbol is the same without it.
   const engine = styleEngineOptions(style, payloadOf(input.value));
   const props: Record<string, LibraryValue> = {
     value: payloadOf(input.value),
@@ -1246,6 +1277,8 @@ function libraryProps(
   if (engine.shadow) props.shadow = engine.shadow;
   if (engine.finish) props.finish = engine.finish;
   if (style.level) props.level = style.level;
+  // A Swiss QR-bill is encoded at exactly its level (qrdx 0.0.62)
+  if (engine.exactLevel) props.exactLevel = true;
   // The default quiet zone is 0, as in the editor.
   if (style.margin) props.margin = style.margin;
   if (style.frame && hasFrame(style)) props.frame = style.frame;
@@ -1533,6 +1566,7 @@ const ELEMENT_ATTRIBUTES: Record<string, "string" | "number" | "boolean"> = {
   margin: "number",
   moduleScale: "number",
   autoLevel: "boolean",
+  exactLevel: "boolean",
   shape: "string",
   eyeGradient: "string",
   bgRadius: "number",

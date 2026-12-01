@@ -454,6 +454,26 @@ describe("generate command", () => {
       expect(exitCode).toBe(0);
     });
 
+    it("--finish draws the finish", () => {
+      const flat = tmp("flag-finish-flat.svg");
+      cleanups.push(flat);
+      const base = ["generate", "https://qrdx.dev", "--body", "rounded"];
+      expect(runCli([...base, "-o", flat]).exitCode).toBe(0);
+      const flatSvg = readFileSync(flat, "utf-8");
+      for (const finish of ["gloss", "clay", "keycap", "studs", "blocks"]) {
+        const out = tmp(`flag-finish-${finish}.svg`);
+        cleanups.push(out);
+        const { exitCode } = runCli([...base, "--finish", finish, "-o", out]);
+        expect(exitCode, finish).toBe(0);
+        // A finish adds its shades: the file is no longer the flat one
+        expect(readFileSync(out, "utf-8"), finish).not.toBe(flatSvg);
+      }
+      const explicit = tmp("flag-finish-explicit-flat.svg");
+      cleanups.push(explicit);
+      runCli([...base, "--finish", "flat", "-o", explicit]);
+      expect(readFileSync(explicit, "utf-8")).toBe(flatSvg);
+    });
+
     it("--dot flag is accepted", () => {
       const out = tmp("flag-dot.svg");
       cleanups.push(out);

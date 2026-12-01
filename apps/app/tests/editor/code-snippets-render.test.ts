@@ -93,6 +93,31 @@ const DESIGNS = {
     logoOptions: { size: 0.2, padding: 1, shape: "circle", plate: "#ffffff" },
   },
   circle: { shape: "circle", bodyPattern: "rounded", margin: 4 },
+  // What qrdx 0.0.68 added: palettes, finishes, the stitch and pixel
+  // bodies and the shadow as a second ink (the offset print)
+  palette: {
+    fgColor: {
+      type: "palette",
+      colors: ["#1d4ed8", "#b91c1c", "#047857"],
+      mode: "groups",
+      seed: 3,
+    },
+    bodyPattern: "liquid",
+    finish: "gloss",
+    margin: 2,
+  },
+  // Flat: under clay, gloss, keycap or studs jsQR misses sharp renders of
+  // many bodies from about 24 px per module (ZXing reads them), so this
+  // render, 22 px per module with stitch's thinner modules, stays flat
+  stitch: { bodyPattern: "stitch", fgColor: "#7c2d12" },
+  clay: { bodyPattern: "circle", finish: "clay" },
+  pixel: { bodyPattern: "pixel", finish: "keycap", margin: 2 },
+  offsetPrint: {
+    bodyPattern: "rounded",
+    finish: "studs",
+    shadow: { color: "#06b6d4", opacity: 1, dx: 0.2, dy: 0.15 },
+    margin: 2,
+  },
 } as const;
 
 describe("Get code image URLs", () => {
