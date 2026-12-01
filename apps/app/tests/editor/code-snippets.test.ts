@@ -1131,3 +1131,51 @@ describe("the looks around the shapes", () => {
     expect(omitted).toEqual([]);
   });
 });
+
+// ── What qrdx 0.0.68 added: finishes, the stitch and pixel bodies and the
+// shadow as a second ink (palettes: tests/paint/palette.test.ts) ──────────
+describe("what qrdx 0.0.68 added", () => {
+  const added: ThemeStyles = {
+    ...plain,
+    bodyPattern: "stitch",
+    finish: "keycap",
+    shadow: { color: "#06b6d4", opacity: 1, dx: 0.2, dy: 0.15 },
+  };
+
+  it("goes into every tab that takes it", () => {
+    const rest = restSnippet(urlInput(added));
+    expect(createCodeSchema.safeParse(restBody(rest.code)).success).toBe(true);
+    expect(restBody(rest.code).style).toEqual(added);
+    expect(rest.omitted).toEqual([]);
+
+    const image = imageSnippet(urlInput({ ...added, bodyPattern: "pixel" }));
+    imageQuery(image.url);
+    expect(new URL(image.url).searchParams.get("body")).toBe("pixel");
+    expect(styleOf(image.url)).toMatchObject({
+      finish: "keycap",
+      shadow: added.shadow,
+    });
+    expect(image.omitted).toEqual([]);
+
+    const { args, omitted } = mcpArgs(urlInput(added));
+    expect(args.style).toMatchObject({
+      bodyPattern: "stitch",
+      finish: "keycap",
+      shadow: added.shadow,
+    });
+    expect(omitted).toEqual([]);
+
+    const react = reactSnippet(urlInput(added));
+    expect(react.code).toContain('bodyPattern="stitch"');
+    expect(react.code).toContain('finish="keycap"');
+    expect(react.code).toContain("opacity: 1");
+    expect(react.omitted).toEqual([]);
+  });
+
+  it("is noted by the shadcn item, whose props have no finish", () => {
+    const { code, omitted } = shadcnSnippet(urlInput(added));
+    expect(code).toContain('bodyPattern="stitch"');
+    expect(code).not.toContain("finish");
+    expect(omitted).toContain(LEFT_OUT.finish);
+  });
+});
