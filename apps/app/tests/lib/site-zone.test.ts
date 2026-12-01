@@ -1509,35 +1509,30 @@ describe("next.config.ts", () => {
     expect(rules.length - (await beforeFiles(off)).length).toBe(expected + 1);
   });
 
-  it("answers agents' Markdown for / and /pricing ahead of every site rule", async () => {
+  it("answers agents' Markdown for / ahead of every site rule, and has none of its own for /pricing", async () => {
     for (const nextConfig of [on, all]) {
       const rules = await beforeFiles(nextConfig);
       const firstSite = rules.findIndex((rule) => onSite(rule.destination));
       expect(firstSite).toBeGreaterThan(-1);
-      for (const [source, destination] of [
-        ["/", "/index.md"],
-        ["/pricing", "/pricing.md"],
-      ]) {
-        const at = rules.findIndex(
-          (rule) => rule.source === source && rule.destination === destination,
-        );
-        expect(at, source).toBeGreaterThan(-1);
-        expect(at, source).toBeLessThan(firstSite);
-      }
+      const at = rules.findIndex(
+        (rule) => rule.source === "/" && rule.destination === "/index.md",
+      );
+      expect(at).toBeGreaterThan(-1);
+      expect(at).toBeLessThan(firstSite);
+      // /pricing.md is the site's alone (its agents group, off here).
+      expect(
+        rules.filter((rule) => rule.destination.endsWith("/pricing.md")),
+      ).toEqual([]);
     }
-    // With every group on, /pricing's page is the site's, but an agent
-    // asking for Markdown still gets this app's; so does / with the home
-    // group on (alone or with every other group).
-    expect(
-      getRewrittenUrl(
-        await resolve(on, "https://qrdx.dev/pricing", {
-          accept: "text/markdown",
-        }),
-      ),
-    ).toBe("https://qrdx.dev/pricing.md");
-    expect(
-      await siteTarget(on, "https://qrdx.dev/pricing", { accept: "text/html" }),
-    ).toBe(`${ORIGIN}/pricing`);
+    // With every group on but agents, /pricing's page is the site's, and an
+    // agent asking for Markdown gets that page too; / still gets this app's
+    // Markdown with the home group on (alone or with every other group).
+    for (const accept of ["text/markdown", "text/html"]) {
+      expect(
+        await siteTarget(on, "https://qrdx.dev/pricing", { accept }),
+        accept,
+      ).toBe(`${ORIGIN}/pricing`);
+    }
     for (const nextConfig of [on, home]) {
       expect(
         getRewrittenUrl(
@@ -1667,21 +1662,21 @@ describe("next.config.ts", () => {
       },
     );
 
-    it("keeps agents' Markdown for / and /pricing this app's with production's value and with none", async () => {
+    it("keeps agents' Markdown for / this app's with production's value and with none, and gives them /pricing's page", async () => {
       for (const nextConfig of [today, on]) {
-        for (const [page, markdown] of [
-          ["/", "/index.md"],
-          ["/pricing", "/pricing.md"],
-        ]) {
-          expect(
-            getRewrittenUrl(
-              await resolve(nextConfig, `https://qrdx.dev${page}`, {
-                accept: "text/markdown",
-              }),
-            ),
-            page,
-          ).toBe(`https://qrdx.dev${markdown}`);
-        }
+        expect(
+          getRewrittenUrl(
+            await resolve(nextConfig, "https://qrdx.dev/", {
+              accept: "text/markdown",
+            }),
+          ),
+        ).toBe("https://qrdx.dev/index.md");
+        // /pricing.md is the site's alone, and its agents group is off.
+        expect(
+          await siteTarget(nextConfig, "https://qrdx.dev/pricing", {
+            accept: "text/markdown",
+          }),
+        ).toBe(`${ORIGIN}/pricing`);
       }
     });
 
@@ -1737,22 +1732,42 @@ describe("next.config.ts", () => {
       }
     });
 
-    it("leaves / and /pricing's Markdown to this app while their own groups are off", async () => {
+    it("links /pricing to its Markdown only while the site answers it", async () => {
+      const linked = async (nextConfig: NextConfig) =>
+        ((await nextConfig.headers?.()) ?? []).some(
+          (rule) =>
+            rule.source === "/pricing" &&
+            rule.headers.some(
+              ({ key, value }) =>
+                key === "Link" && value.includes("</pricing.md>"),
+            ),
+        );
+      expect(await linked(switched)).toBe(true);
+      for (const nextConfig of [today, agentsAlone, on, off]) {
+        expect(await linked(nextConfig)).toBe(false);
+      }
+    });
+
+    it("leaves /'s Markdown to this app while the home group is off, and /pricing to nobody while its group is", async () => {
       // proxy.ts gives the site its key on / and /pricing only while the
       // home and pricing groups are on, so the site gets those requests
       // only then; its files themselves follow the agents group.
-      for (const [page, markdown] of [
-        ["/", "/index.md"],
-        ["/pricing", "/pricing.md"],
-      ]) {
-        expect(
-          getRewrittenUrl(
-            await resolve(agentsAlone, `https://qrdx.dev${page}`, {
-              accept: "text/markdown",
-            }),
-          ),
-          page,
-        ).toBe(`https://qrdx.dev${markdown}`);
+      expect(
+        getRewrittenUrl(
+          await resolve(agentsAlone, "https://qrdx.dev/", {
+            accept: "text/markdown",
+          }),
+        ),
+      ).toBe("https://qrdx.dev/index.md");
+      // This app has no pricing page or Markdown of its own any more.
+      expect(
+        getRewrittenUrl(
+          await resolve(agentsAlone, "https://qrdx.dev/pricing", {
+            accept: "text/markdown",
+          }),
+        ),
+      ).toBeNull();
+      for (const markdown of ["/index.md", "/pricing.md"]) {
         expect(
           await siteTarget(agentsAlone, `https://qrdx.dev${markdown}`),
         ).toBe(`${ORIGIN}${markdown}`);

@@ -4,11 +4,14 @@
 //    mobile menu and the footer, so visitors learn one word for it. Checked
 //    on the config and on the rendered header and footer.
 // 2. No dead links: every internal link leads to a page of this app (with a
-//    real slug for the dynamic routes) or a page of the docs.
+//    real slug for the dynamic routes), a page of the docs, or a page only
+//    the marketing site has (qrdx.dev serves it from there; a copy without
+//    the site leaves it out of its menus or sends it to qrdx.dev).
 
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, relative, resolve, sep } from "node:path";
+import { isSiteOnlyPagePath } from "@repo/next-config/site-zone";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
@@ -236,14 +239,18 @@ function resolves(href: string): string | true {
       : `no docs page for ${href}`;
   }
   const parts = path.split("/").filter(Boolean);
+  let routed = false;
   for (const route of appRoutes()) {
     const params = match(route.segments, parts);
     if (!params) continue;
+    routed = true;
     if (params.length === 0) return true;
     const check = DYNAMIC[route.pattern];
     if (!check) return `${href} lands on ${route.pattern}: add a check for it`;
     if (check(params)) return true;
   }
+  // A page this app no longer has (/pricing): the site's.
+  if (!routed && isSiteOnlyPagePath(path)) return true;
   return `no page for ${href}`;
 }
 

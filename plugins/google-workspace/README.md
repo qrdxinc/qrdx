@@ -1,6 +1,6 @@
 # QRdx for Google Docs, Sheets and Slides
 
-A Google Workspace add-on that puts styled QR codes into Docs, Sheets and Slides. One Apps Script project covers all three. It isn't on the Google Workspace Marketplace yet; [PUBLISHING.md](PUBLISHING.md) lists the steps to get it there, and [listing.md](listing.md) has the listing copy.
+A Google Workspace add-on that puts styled QR codes into Docs, Sheets and Slides. One Apps Script project covers all three. It's on the Google Workspace Marketplace (listed since 30 November 2026): [install it there](https://workspace.google.com/marketplace/app/qrdx_%E2%80%93_qr_code_generator/645635853844). [PUBLISHING.md](PUBLISHING.md) has the publishing steps, and [listing.md](listing.md) has the listing copy.
 
 - **Content:** a link, plain text, a Wi-Fi network, an email, a phone call or a text message (SMS). The add-on builds the same payloads as QRdx's MCP server and editor, so a Wi-Fi code joins the network and an email code opens a filled-in message.
 - **Look:** six styles drawn by QRdx's [image API](https://qrdx.dev/docs/developers/image-api) (Classic, Plain squares, Blue, Slate, Green, Coffee), all dark on light, each checked to decode with zbar. Three sizes: 1, 1.5 and 2 inches.

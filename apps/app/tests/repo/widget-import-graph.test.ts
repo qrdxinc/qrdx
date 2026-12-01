@@ -1,6 +1,5 @@
-// The public widgets are pure client code: the generators, the pricing cards
-// and their dialogs, the enterprise form, the bulk tool and the home page's
-// MCP terminal. The marketing site, a separate app served on the same origin
+// The public widgets are pure client code: the generators, the enterprise
+// form, the bulk tool and the home page's MCP terminal. The marketing site, a separate app served on the same origin
 // (qrdx.dev), renders them, and it can neither call this app's server
 // actions nor reach its database; the widgets call same-origin routes
 // instead (lib/widget-routes). The small modules the marketing pages read
@@ -33,8 +32,6 @@ const WIDGETS = {
   TypeGenerator: "components/sections/tools/type-generator.tsx",
   // /barcode-generator and /barcode-generator/<format>
   PublicBarcodeGenerator: "components/sections/tools/save-barcode.tsx",
-  // /pricing: the plan cards, checkout, and the invoice and non-profit dialogs
-  PricingSection: "components/sections/pricing-section.tsx",
   // /enterprise
   EnterpriseContactForm: "app/[lang]/(home)/enterprise/contact-form.tsx",
   // /tools/bulk
@@ -322,17 +319,6 @@ describe("public widgets are pure client code", () => {
       "lib/widget-routes/client.ts",
     ]) {
       expect(walks.PublicBarcodeGenerator.files, file).toContain(file);
-    }
-    // /pricing: checkout, the two dialogs and the plan, through fetch.
-    for (const file of [
-      "components/sections/pricing/invoice-request-dialog.tsx",
-      "components/sections/pricing/nonprofit-request-dialog.tsx",
-      "components/sections/pricing/pricing-offers.tsx",
-      "lib/hooks/use-subscription.ts",
-      "lib/widget-routes/client.ts",
-      "types/action-results.ts",
-    ]) {
-      expect(walks.PricingSection.files, file).toContain(file);
     }
     expect(walks.EnterpriseContactForm.files).toContain(
       "lib/widget-routes/client.ts",

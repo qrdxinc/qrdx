@@ -3,7 +3,6 @@
   "paths": ["/scan", "/mcp", "/ai", "/ai/art", "/playground"],
   "englishOnly": [
     "/",
-    "/pricing",
     "/guarantee",
     "/enterprise",
     "/security",
@@ -51,6 +50,7 @@
     "/slack",
     "/telegram",
     "/discord",
-    "/affiliates"
+    "/affiliates",
+    "/pricing"
   ]
 }
