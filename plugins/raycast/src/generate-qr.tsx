@@ -16,8 +16,8 @@ import {
   CORNER_EYE_PATTERNS,
   DEFAULT_SETTINGS,
   ERROR_LEVELS,
+  FINISHES,
   type Settings,
-  templateName,
   toLabel,
 } from "./types";
 
@@ -27,14 +27,6 @@ import {
  */
 export const SAVE_PNG_SHORTCUT: Keyboard.Shortcut = { modifiers: ["cmd", "shift"], key: "s" };
 export const SAVE_SVG_SHORTCUT: Keyboard.Shortcut = { modifiers: ["cmd", "opt"], key: "s" };
-
-/** A code's frame, or the template of a code saved before frames, as text. */
-function frameSummary(settings: Settings): { title: string; text: string } {
-  if (!settings.frame && settings.templateId) {
-    return { title: "Template", text: templateName(settings.templateId) };
-  }
-  return { title: "Frame", text: frameName(settings.frame) };
-}
 
 // ─── Pattern Grid Picker ──────────────────────────────────────────────────────
 
@@ -115,7 +107,6 @@ function SaveQRForm({
   existingName?: string;
 }) {
   const { pop } = useNavigation();
-  const frame = frameSummary(settings);
 
   async function handleSubmit({ name }: { name: string }) {
     if (!name.trim()) {
@@ -166,7 +157,8 @@ function SaveQRForm({
       />
       <Form.Description text={url} title="Data" />
       <Form.Description text={toLabel(settings.bodyPattern)} title="Body" />
-      <Form.Description text={frame.text} title={frame.title} />
+      {settings.finish === "flat" ? null : <Form.Description text={toLabel(settings.finish)} title="Finish" />}
+      <Form.Description text={frameName(settings.frame)} title="Frame" />
     </Form>
   );
 }
@@ -289,13 +281,8 @@ export function QRForm({
     setSettings((s) => ({ ...s, [key]: val }));
   }
 
-  // A frame replaces the template of a code saved before frames.
   function setFrame(frame: FrameChoice) {
-    setSettings(({ templateId, ...s }) => ({
-      ...s,
-      frame,
-      ...(frame || !templateId ? {} : { templateId }),
-    }));
+    set("frame", frame);
   }
 
   const frameColors = frameDefaultColors(settings.frame);
@@ -431,6 +418,18 @@ export function QRForm({
       </Form.Dropdown>
 
       <Form.Dropdown
+        id="finish"
+        info="How each dot is surfaced: flat, or a glossy, soft, raised, studded or block look, in shades of its own color."
+        onChange={(v) => set("finish", v as Settings["finish"])}
+        title="Finish"
+        value={settings.finish}
+      >
+        {FINISHES.map((f) => (
+          <Form.Dropdown.Item key={f} title={toLabel(f)} value={f} />
+        ))}
+      </Form.Dropdown>
+
+      <Form.Dropdown
         id="frame"
         info="A call-to-action frame around the code. Press ⌘4 for a full visual picker."
         onChange={(v) => setFrame(v as FrameChoice)}
@@ -475,12 +474,6 @@ export function QRForm({
             value={settings.frameTextColor}
           />
         </>
-      ) : null}
-      {!settings.frame && settings.templateId ? (
-        <Form.Description
-          text={`${templateName(settings.templateId)}. This code was saved with a template, before frames replaced them. Choose a frame to replace it.`}
-          title="Template"
-        />
       ) : null}
 
       <Form.Separator />

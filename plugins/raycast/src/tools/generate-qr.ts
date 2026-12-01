@@ -5,7 +5,7 @@ import type { Tool } from "@raycast/api";
 import { FRAME_TEXT_MAX_LENGTH } from "qrdx";
 import { describeFrames, type FrameChoice, frameName, frameTextLength, IMPLIED_FRAME, resolveFrame } from "../frames";
 import { buildPNGBuffer, buildQRProps, withLogoData } from "../qr-engine";
-import { DEFAULT_SETTINGS, type Settings } from "../types";
+import { DEFAULT_SETTINGS, finishOf, type Settings } from "../types";
 
 /**
  * Generate a QR code PNG for a URL or text with optional style settings.
@@ -17,7 +17,7 @@ interface Input {
   url: string;
   /**
    * Shape of the individual QR data modules.
-   * Options: square | circle | circle-large | diamond | circle-mixed | pacman | rounded | small-square | vertical-line | horizontal-line | liquid | liquid-horizontal | liquid-vertical | classy | classy-rounded | leaf | plus | hexagon | star | heart | random-dots | mosaic | octagon
+   * Options: square | circle | circle-large | diamond | circle-mixed | pacman | rounded | small-square | vertical-line | horizontal-line | liquid | liquid-horizontal | liquid-vertical | classy | classy-rounded | leaf | plus | hexagon | star | heart | random-dots | mosaic | octagon | stitch | pixel
    */
   bodyPattern?: Settings["bodyPattern"];
   /**
@@ -30,6 +30,14 @@ interface Input {
    * Options: square | rounded | circle | message | message-reverse | diya | diya-reverse | rounded-triangle | leaf | drop | plus | cross-rounded | hexagon | octagon | flower | heart | squircle | dots | extra-rounded | leaf-reverse | drop-reverse | cushion
    */
   cornerEyeDotPattern?: Settings["cornerEyeDotPattern"];
+  /**
+   * How each dark module is surfaced, in shades of its own color. Leave it
+   * out for flat, the plain look.
+   * Options: flat | gloss | clay | keycap | studs | blocks
+   * gloss = a glossy highlight, clay = soft and puffy, keycap = raised keys,
+   * studs = a round stud on each dot, blocks = stacked 3D blocks.
+   */
+  finish?: Settings["finish"];
   /** Hex foreground color for the QR modules, e.g. "#000000". */
   fgColor?: string;
   /** Hex background color, e.g. "#ffffff". Transparent backgrounds are not supported. */
@@ -92,6 +100,7 @@ export const confirmation: Tool.Confirmation<Input> = (input) => {
       { name: "URL", value: input.url },
       ...(input.bodyPattern ? [{ name: "Body Pattern", value: input.bodyPattern }] : []),
       ...(input.cornerEyePattern ? [{ name: "Corner Eye", value: input.cornerEyePattern }] : []),
+      ...(finishOf(input.finish) ? [{ name: "Finish", value: String(input.finish) }] : []),
       ...(input.fgColor ? [{ name: "Foreground Color", value: input.fgColor }] : []),
       ...(input.bgColor ? [{ name: "Background Color", value: input.bgColor }] : []),
       ...(frame ? [{ name: "Frame", value: frameName(frame) }] : []),
@@ -111,6 +120,7 @@ export default async function generateQR(input: Input): Promise<string> {
     ...(input.bodyPattern ? { bodyPattern: input.bodyPattern } : {}),
     ...(input.cornerEyePattern ? { cornerEyePattern: input.cornerEyePattern } : {}),
     ...(input.cornerEyeDotPattern ? { cornerEyeDotPattern: input.cornerEyeDotPattern } : {}),
+    ...(finishOf(input.finish) ? { finish: finishOf(input.finish) } : {}),
     ...(input.fgColor ? { fgColor: input.fgColor } : {}),
     ...(input.bgColor ? { bgColor: input.bgColor } : {}),
     frame,

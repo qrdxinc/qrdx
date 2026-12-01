@@ -139,7 +139,7 @@
   "dependencies": {
     "@raycast/api": "^2.13.1",
     "@raycast/utils": "^2.3.3",
-    "qrdx": "^0.0.60",
+    "qrdx": "^0.0.68",
     "react": "19.3.1"
   },
   "devDependencies": {
@@ -147,6 +147,7 @@
     "@types/node": "26.6.5",
     "@types/react": "19.3.0",
     "eslint": "^10.15.0",
+    "jspdf": "^4.2.1",
     "prettier": "^3.10.1",
     "typescript": "^5.4.5"
   },

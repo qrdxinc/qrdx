@@ -80,6 +80,55 @@ export interface FrameSettings {
   frameTextColor?: string;
 }
 
+/**
+ * The frame each of qrdx's templates became when qrdx 0.0.64 turned them
+ * into frames ("default" drew no artwork). `takesCodeColor`: the template's
+ * artwork took the code's dark color, which the frame takes as its color.
+ */
+export const TEMPLATE_FRAMES: Readonly<Record<string, { style: BuiltInFrameStyle; takesCodeColor: boolean }>> = {
+  Arrow: { style: "arrow", takesCodeColor: true },
+  StandardBox: { style: "standard-box", takesCodeColor: true },
+  SquareBorder: { style: "square-border", takesCodeColor: true },
+  StrikedBox: { style: "striked-box", takesCodeColor: false },
+  Halloween: { style: "pumpkin", takesCodeColor: false },
+  DotRing: { style: "dot-ring", takesCodeColor: true },
+  // Dot Ring's earlier id
+  FlamQR: { style: "dot-ring", takesCodeColor: true },
+};
+
+/** A color setting's solid color: itself, or a JSON gradient's first stop. */
+function solidColor(color: string | undefined): string {
+  const value = color?.trim() ?? "";
+  if (!value.startsWith("{")) return value;
+  try {
+    const first = (JSON.parse(value) as { stops?: { color?: unknown }[] }).stops?.[0]?.color;
+    return typeof first === "string" ? first : "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Settings saved before frames replaced templates can name a template
+ * (`templateId`). They're read as the frame it became, which draws the same
+ * artwork, in the code's dark color where the template's artwork took it; a
+ * code with a frame of its own keeps that frame. `templateId` goes either
+ * way. What's stored changes only when the code is saved again.
+ */
+export function withTemplateAsFrame<T extends FrameSettings & { fgColor?: string }>(
+  settings: T & { templateId?: unknown }
+): T {
+  if (!("templateId" in settings)) return settings;
+  const { templateId, ...rest } = settings;
+  const became =
+    !rest.frame && typeof templateId === "string" && Object.hasOwn(TEMPLATE_FRAMES, templateId)
+      ? TEMPLATE_FRAMES[templateId]
+      : undefined;
+  if (!became) return rest as T;
+  const color = became.takesCodeColor && !rest.frameColor?.trim() ? solidColor(rest.fgColor) : "";
+  return { ...rest, frame: became.style, ...(color ? { frameColor: color } : {}) } as T;
+}
+
 /** The frame qrdx draws for these settings, or undefined for none. */
 export function buildFrame(settings: FrameSettings): QRFrame | undefined {
   const style = resolveFrame(settings.frame);
