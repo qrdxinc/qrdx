@@ -91,28 +91,14 @@ const greyDistance = (a: RGBAColor, b: RGBAColor) =>
  * module was wider than the few blocks they average over: gloss, clay,
  * keycap and studs lost reads of codes the flat body reads, from 24 px per
  * module (35 px in black; 14 px and ZXing at 9 px with dark brown dots) in
- * sharp renders (tests/catalog-finish-large.test.ts, 1 Dec 2026). A finish
- * with a darker and a lighter shade inside the dot keeps each within half
- * of this of the colour, one with a single shade within all of it; a shade
+ * sharp renders (tests/catalog-finish-large.test.ts, 1 Dec 2026). Gloss's
+ * spot stays within this of the colour; clay's, keycap's and studs' darker
+ * and lighter shades within this of each other (insideShades). A shade
  * drawn only in the light gaps (gloss's lower edge, clay's drop shadow,
  * the blocks' side faces) keeps its full step. The finder eyes keep to the
  * same line (eye-finish.tsx EYE_LUMA_RANGE).
  */
 export const FINISH_LUMA_RANGE = 20;
-
-/** The grey levels a finish's shades inside the dot keep to (see above). */
-function insideRange(finish: ModuleFinish): number | undefined {
-  switch (finish) {
-    case "gloss":
-      return FINISH_LUMA_RANGE;
-    case "clay":
-    case "keycap":
-    case "studs":
-      return FINISH_LUMA_RANGE / 2;
-    default:
-      return;
-  }
-}
 
 /** WCAG relative luminance of an opaque colour. */
 const luminance = ({ r, g, b }: RGBAColor) =>
@@ -274,6 +260,46 @@ export interface FinishPaints {
   shadow: string;
 }
 
+/** Finishes that draw a darker and a lighter shade inside the dot. */
+const TWO_INSIDE: readonly ModuleFinish[] = ["clay", "keycap", "studs"];
+
+/** How many grey levels from `color` a shade of it shows, over white. */
+function shadeDistance(shade: string, color: string): number {
+  const a = parseColor(shade);
+  const b = parseColor(color);
+  return a && b ? greyDistance(flatten(a, WHITE), flatten(b, WHITE)) : 0;
+}
+
+/**
+ * The darker and lighter shades of `color` drawn inside a dot, within
+ * FINISH_LUMA_RANGE of each other: half of it each, and what one can't use
+ * goes to the other (black can't darken, so its highlight takes all of it;
+ * white can't lighten).
+ */
+function insideShades(
+  color: string,
+  backgrounds: RGBAColor[]
+): { light: string; dark: string } {
+  const half = FINISH_LUMA_RANGE / 2;
+  let dark = fitShade(color, -DARK_STEP, backgrounds, half);
+  const light = fitShade(
+    color,
+    LIGHT_STEP,
+    backgrounds,
+    FINISH_LUMA_RANGE - shadeDistance(dark, color)
+  );
+  const lightDistance = shadeDistance(light, color);
+  if (lightDistance < half) {
+    dark = fitShade(
+      color,
+      -DARK_STEP,
+      backgrounds,
+      FINISH_LUMA_RANGE - lightDistance
+    );
+  }
+  return { light, dark };
+}
+
 /**
  * The paints a finish draws `fgColor` with on `bgColor`, or null when no
  * finish is drawn: `finish` is flat or unset, or the modules are filled
@@ -294,14 +320,26 @@ export function finishPaints(
   const backgrounds = backgroundsOf(bgColor);
   const shade = (delta: number, range: number | undefined) => (color: string) =>
     fitShade(color, delta, backgrounds, range);
-  // Without a range (the dots), only the shades drawn inside a module keep
-  // to FINISH_LUMA_RANGE: gloss's lower edge reaches only into the gaps
-  const inside = lumaRange ?? insideRange(finish);
-  const light = shadePaint(fg, shade(LIGHT_STEP, inside));
-  const dark = shadePaint(
-    fg,
-    shade(-DARK_STEP, lumaRange ?? (finish === "gloss" ? undefined : inside))
-  );
+  let light: ColorConfig | null;
+  let dark: ColorConfig | null;
+  if (lumaRange === undefined && TWO_INSIDE.includes(finish)) {
+    // The dots: both shades inside, within FINISH_LUMA_RANGE of each other
+    const pairs = new Map<string, { light: string; dark: string }>();
+    const pair = (color: string) => {
+      let shades = pairs.get(color);
+      if (!shades) {
+        shades = insideShades(color, backgrounds);
+        pairs.set(color, shades);
+      }
+      return shades;
+    };
+    light = shadePaint(fg, (color) => pair(color).light);
+    dark = shadePaint(fg, (color) => pair(color).dark);
+  } else {
+    // Gloss's spot is inside the dot, its lower edge only in the gaps
+    light = shadePaint(fg, shade(LIGHT_STEP, lumaRange ?? FINISH_LUMA_RANGE));
+    dark = shadePaint(fg, shade(-DARK_STEP, lumaRange));
+  }
   const sideStep = lightnessOf(fg) < SIDE_FLIP ? SIDE_STEP : -SIDE_STEP;
   const side = shadePaint(fg, shade(sideStep, lumaRange));
   if (!(light && dark && side)) {
