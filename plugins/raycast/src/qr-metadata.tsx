@@ -3,7 +3,7 @@ import type { QRProps } from "qrdx";
 import { getFrameText } from "qrdx";
 import { frameName } from "./frames";
 import type { QRRenderProps } from "./qr-engine";
-import { templateName, toLabel } from "./types";
+import { toLabel } from "./types";
 
 const HEX_COLOR = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i;
 
@@ -56,6 +56,9 @@ export function QRMetadata({
       <Metadata.Label text={toLabel(qrProps.bodyPattern ?? "square")} title="Body" />
       <Metadata.Label text={toLabel(qrProps.cornerEyePattern ?? "square")} title="Corner Eye" />
       <Metadata.Label text={toLabel(qrProps.cornerEyeDotPattern ?? "square")} title="Corner Dot" />
+      {qrProps.finish && qrProps.finish !== "flat" ? (
+        <Metadata.Label text={toLabel(qrProps.finish)} title="Finish" />
+      ) : null}
       <Metadata.Separator />
       {frame ? (
         <>
@@ -64,9 +67,6 @@ export function QRMetadata({
           {frame.color ? color("Frame Color", frame.color) : null}
           {frame.textColor ? color("Label Color", frame.textColor) : null}
         </>
-      ) : qrProps.templateId ? (
-        // A code saved with a template, before frames
-        <Metadata.Label text={templateName(qrProps.templateId)} title="Template" />
       ) : (
         <Metadata.Label text={frameName(undefined)} title="Frame" />
       )}
