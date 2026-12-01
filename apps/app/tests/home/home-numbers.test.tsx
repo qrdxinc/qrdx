@@ -1,7 +1,10 @@
-// "QRdx in numbers" on the home page: off unless QRDX_HOME_NUMBERS=1, and
-// even then rendered only from real counts. A failed read, or counts that
-// are all zero, render nothing: never zeros or stand-ins. The database
-// query itself is tests/lib/home-numbers-query.test.ts.
+// "QRdx in numbers": off unless QRDX_HOME_NUMBERS=1, and even then shown
+// only from real counts. A failed read, or counts that are all zero, give
+// nothing: never zeros or stand-ins. The marketing site's home page shows
+// its own copy of the section; here it's what /admin/numbers previews (and
+// the console's numbers page compiles). The database query itself is
+// tests/lib/home-numbers-query.test.ts, the published switch
+// tests/routes/zone-home-numbers.test.ts.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -9,7 +12,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HomeNumberCounts } from "@/lib/home-numbers/stats";
 
 const state = vi.hoisted(() => ({
-  sectionImports: 0,
   cacheOptions: null as null | { revalidate?: number; tags?: string[] },
   cachedFn: null as null | (() => Promise<unknown>),
 }));
@@ -31,17 +33,10 @@ vi.mock("next/cache", () => ({
     return fn;
   },
 }));
-vi.mock(
-  "@/components/sections/home/numbers/numbers-section",
-  async (importOriginal) => {
-    state.sectionImports += 1;
-    return importOriginal();
-  },
+const { NumbersSection } = await import(
+  "@/components/sections/home/numbers/numbers-section"
 );
-
-const { HomeNumbers } = await import(
-  "@/components/sections/home/numbers/home-numbers"
-);
+const { homeNumbersOnHomePage } = await import("@/lib/home-numbers/flag");
 const { getHomeNumbers, HOME_NUMBERS_REVALIDATE } = await import(
   "@/lib/home-numbers/load"
 );
@@ -89,66 +84,38 @@ describe("the switch", () => {
     ["0", "0"],
     ["true", "true"],
     ["yes", "yes"],
-  ])(
-    "%s keeps the section off: no query, no import, nothing rendered",
-    async (_name, value) => {
-      vi.stubEnv(FLAG, value);
-      queryHomeNumberCounts.mockResolvedValue(COUNTS);
-      expect(await HomeNumbers()).toBeNull();
-      expect(queryHomeNumberCounts).not.toHaveBeenCalled();
-      expect(state.sectionImports).toBe(0);
-    },
-  );
+  ])("%s keeps the section off", (_name, value) => {
+    vi.stubEnv(FLAG, value);
+    expect(homeNumbersOnHomePage()).toBe(false);
+  });
 
-  // The bundler can only drop the section (client code included) from the
-  // home page when the import sits in a branch the build turns into dead
-  // code: an inline comparison of the build-time define, never a call.
-  it("is only imported inside the build-time branch of the gate", () => {
-    const docs = path.resolve(__dirname, "../..");
-    const read = (file: string) => readFileSync(path.join(docs, file), "utf8");
-    const gate = read("components/sections/home/numbers/home-numbers.tsx");
-    const home = read("app/[lang]/(home)/page.tsx");
-    const config = read("next.config.ts");
+  it("1 turns it on", () => {
+    vi.stubEnv(FLAG, "1");
+    expect(homeNumbersOnHomePage()).toBe(true);
+  });
 
-    const branch = gate.match(
-      /if \(process\.env\.QRDX_HOME_NUMBERS === "1"\) \{([\s\S]*?)\n {2}\}/,
-    )?.[1];
-    expect(branch).toContain('await import("./numbers-section")');
-    expect(gate.split('import("./numbers-section")')).toHaveLength(2);
-    expect(gate).not.toMatch(/from\s+["']\.\/numbers-(section|tabs)["']/);
-    expect(home).toContain(
-      'from "@/components/sections/home/numbers/home-numbers"',
+  // Decided where the app is built: defined for server code only (never
+  // `compiler.define` or `env`), so client code never sees it.
+  it("is a build-time value of server code", () => {
+    const config = readFileSync(
+      path.resolve(__dirname, "../../next.config.ts"),
+      "utf8",
     );
-    expect(home).not.toMatch(/numbers-(section|tabs)/);
-    // Defined for server code only (never `compiler.define` or `env`).
     expect(config).toMatch(
       /defineServer: \{[^}]*"process\.env\.QRDX_HOME_NUMBERS": process\.env\.QRDX_HOME_NUMBERS \?\? ""/,
     );
     expect(config).not.toMatch(/\benv: \{[^}]*QRDX_HOME_NUMBERS/);
-  });
-
-  it("1 shows it, from the real counts", async () => {
-    vi.stubEnv(FLAG, "1");
-    queryHomeNumberCounts.mockResolvedValue(COUNTS);
-    const element = await HomeNumbers();
-    expect(element).not.toBeNull();
-    expect(state.sectionImports).toBe(1);
-    const html = renderToStaticMarkup(element);
-    expect(html).toContain("QRdx in numbers");
-    expect(html).toContain("Dynamic QR codes created");
-    expect(html).toContain("4.32M+");
   });
 });
 
 describe("when the counts can't be shown", () => {
   beforeEach(() => vi.stubEnv(FLAG, "1"));
 
-  it("a failed query renders nothing and is logged", async () => {
+  it("a failed query gives nothing and is logged", async () => {
     queryHomeNumberCounts.mockRejectedValue(
       new Error("canceling statement due to statement timeout"),
     );
     expect(await getHomeNumbers()).toBeNull();
-    expect(await HomeNumbers()).toBeNull();
     expect(errors).toHaveBeenCalled();
   });
 
@@ -158,10 +125,9 @@ describe("when the counts can't be shown", () => {
     await expect(state.cachedFn?.()).rejects.toThrow("database down");
   });
 
-  it("all-zero counts render nothing (never zeros)", async () => {
+  it("all-zero counts give nothing (never zeros)", async () => {
     queryHomeNumberCounts.mockResolvedValue(ZERO);
     expect(await getHomeNumbers()).toBeNull();
-    expect(await HomeNumbers()).toBeNull();
   });
 
   it("a zero count is left out, the rest still show", async () => {
@@ -177,7 +143,7 @@ describe("when the counts can't be shown", () => {
   it("a build without a database skips the query", async () => {
     vi.stubEnv("QRDX_BUILD_WITHOUT_DATABASE", "1");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    expect(await HomeNumbers()).toBeNull();
+    expect(await getHomeNumbers()).toBeNull();
     expect(queryHomeNumberCounts).not.toHaveBeenCalled();
     warn.mockRestore();
   });
@@ -198,11 +164,8 @@ describe("the section", () => {
   const numbers = buildHomeNumbers(COUNTS, "2026-11-10T00:00:00.000Z");
   if (!numbers) throw new Error("expected numbers");
 
-  async function render() {
-    vi.stubEnv(FLAG, "1");
-    queryHomeNumberCounts.mockResolvedValue(COUNTS);
-    return renderToStaticMarkup(await HomeNumbers());
-  }
+  const render = () =>
+    renderToStaticMarkup(<NumbersSection numbers={numbers} />);
 
   it("labels say exactly what is counted, with the window", () => {
     expect(
@@ -219,8 +182,15 @@ describe("the section", () => {
     ]);
   });
 
-  it("is a vertical tab list with one selected tab and its panel", async () => {
-    const html = await render();
+  it("renders the real counts", () => {
+    const html = render();
+    expect(html).toContain("QRdx in numbers");
+    expect(html).toContain("Dynamic QR codes created");
+    expect(html).toContain("4.32M+");
+  });
+
+  it("is a vertical tab list with one selected tab and its panel", () => {
+    const html = render();
     expect(html).toContain('role="tablist"');
     expect(html).toContain('aria-orientation="vertical"');
     expect(html).toContain('aria-labelledby="home-numbers-heading"');
@@ -233,8 +203,8 @@ describe("the section", () => {
     expect(html).toContain(`role="tabpanel" aria-labelledby="${firstTab}"`);
   });
 
-  it("gives screen readers the final values, never in-between ones", async () => {
-    const html = await render();
+  it("gives screen readers the final values, never in-between ones", () => {
+    const html = render();
     for (const item of numbers.items) {
       expect(html).toContain(
         `<span class="sr-only">${item.count.spoken}</span>`,
@@ -248,8 +218,8 @@ describe("the section", () => {
     );
   });
 
-  it("shows no pause control until the browser allows motion", async () => {
-    const html = await render();
+  it("shows no pause control until the browser allows motion", () => {
+    const html = render();
     expect(html).not.toContain("Pause the numbers");
   });
 });

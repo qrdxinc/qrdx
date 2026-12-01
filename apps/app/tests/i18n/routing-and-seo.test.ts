@@ -116,7 +116,6 @@ describe("locales", () => {
  * /<lang>/scan (lib/scanner-app.ts), so the owner decides that one apart.
  */
 const MARKETING = [
-  "/",
   "/pricing",
   "/guarantee",
   "/enterprise",
@@ -173,6 +172,7 @@ describe("paths", () => {
     expect(localizePath("/playground", "en")).toBe("/playground");
     // The marketing pages are English only, the home page too: one URL in
     // every language, so no link leads to a redirect.
+    const outside = ENGLISH_ONLY_OUTSIDE_PATHS.map(routeMatcher);
     for (const path of [
       "/",
       "/pricing",
@@ -180,7 +180,10 @@ describe("paths", () => {
       "/integrations/zapier",
     ]) {
       expect(localizePath(path, "ja"), path).toBe(path);
-      expect(isEnglishOnlyPath(path), path).toBe(true);
+      expect(
+        isEnglishOnlyPath(path) || outside.some((matches) => matches(path)),
+        path,
+      ).toBe(true);
     }
     // The playground's shared theme links and short links keep one URL in
     // every language.
@@ -246,7 +249,9 @@ describe("paths", () => {
       locale: "en",
       path: "/pricing",
     });
-    expect(splitLocale("/en")).toEqual({ locale: "en", path: "/" });
+    // Not the home page, which the site serves, not this app: no page here
+    // prerenders as /en, and /en redirects to /.
+    expect(splitLocale("/en")).toEqual({ locale: "en", path: "/en" });
     expect(splitLocale("/en/qr-code-generator/wifi")).toEqual({
       locale: "en",
       path: "/qr-code-generator/wifi",

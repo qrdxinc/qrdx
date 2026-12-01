@@ -202,8 +202,6 @@ describe("next.config.ts, English-only marketing pages", () => {
     ],
     ["https://qrdx.dev/integrations/zapier", "/en/integrations/zapier"],
     ["https://qrdx.dev/tools/scan-checker", "/en/tools/scan-checker"],
-    ["https://qrdx.dev/", "/en"],
-    ["https://qrdx.dev/home", "/en"],
     ["https://qrdx.dev/playground", "/en/playground"],
   ])("still renders the English page at %s", async (url, path) => {
     const response = await respond(url);

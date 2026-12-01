@@ -1,9 +1,11 @@
-// The home page also answers at /home (next.config.ts): the logo links there,
-// and it never sends a signed-in visitor to the dashboard
-// (tests/lib/home-redirect.test.ts covers the redirect at /). The home page
-// is English only: /<language> redirects to / and /<language>/home to /home.
-// Without the marketing site (a self-hosted copy) there's no home page:
-// proxy.ts sends / and /home to the playground, so /home has no rewrite.
+// The marketing site serves the home page at / and at /home (its home group,
+// tests/lib/site-zone.test.ts): the logo links to /home, which never sends a
+// signed-in visitor to the dashboard (tests/lib/home-redirect.test.ts covers
+// the redirect at /). This app has no home page of its own, so neither
+// address is rewritten here: with the site's home group off they're this
+// app's 404, and without the site (a self-hosted copy) proxy.ts sends both
+// to the playground. The home page is English only: /<language> redirects
+// to / and /<language>/home to /home.
 
 import { LOCALE_INFO, TRANSLATED_LOCALES } from "@repo/i18n/config";
 import type { NextConfig } from "next";
@@ -47,11 +49,11 @@ describe("next.config.ts", () => {
   const saved = { ...process.env };
   /** No site: a self-hosted copy. */
   let nextConfig: NextConfig;
-  /** qrdx.dev with the site's home group off: this app's home page. */
-  let homeHere: NextConfig;
+  /** qrdx.dev with the site's home group off. */
+  let siteHomeOff: NextConfig;
 
   beforeAll(async () => {
-    homeHere = await loadConfig("https://qrdx-site.vercel.app", "blog");
+    siteHomeOff = await loadConfig("https://qrdx-site.vercel.app", "blog");
     nextConfig = await loadConfig(undefined);
   }, 120_000);
 
@@ -63,20 +65,26 @@ describe("next.config.ts", () => {
   const respond = (url: string) =>
     unstable_getResponseFromNextConfig({ url, nextConfig });
 
-  it("rewrites /home to the home page while this app has it", async () => {
-    const response = await unstable_getResponseFromNextConfig({
-      url: "https://qrdx.dev/home",
-      nextConfig: homeHere,
-    });
-    expect(getRedirectUrl(response)).toBeNull();
-    expect(new URL(getRewrittenUrl(response) ?? "").pathname).toBe("/en");
-  });
+  it.each(["/", "/home"])(
+    "rewrites %s nowhere with the site's home group off: this app has no home page",
+    async (path) => {
+      const response = await unstable_getResponseFromNextConfig({
+        url: `https://qrdx.dev${path}`,
+        nextConfig: siteHomeOff,
+      });
+      expect(getRedirectUrl(response)).toBeNull();
+      expect(getRewrittenUrl(response)).toBeNull();
+    },
+  );
 
-  it("has no /home rule without the site: the proxy opens the playground", async () => {
-    const response = await respond("https://qrdx.dev/home");
-    expect(getRedirectUrl(response)).toBeNull();
-    expect(getRewrittenUrl(response)).toBeNull();
-  });
+  it.each(["/", "/home"])(
+    "has no %s rule without the site: the proxy opens the playground",
+    async (path) => {
+      const response = await respond(`https://qrdx.dev${path}`);
+      expect(getRedirectUrl(response)).toBeNull();
+      expect(getRewrittenUrl(response)).toBeNull();
+    },
+  );
 
   it.each([
     "text/markdown",
@@ -85,7 +93,7 @@ describe("next.config.ts", () => {
   ])(
     "answers an agent asking for / in Markdown with /index.md, with the site or without: %s",
     async (accept) => {
-      for (const config of [nextConfig, homeHere]) {
+      for (const config of [nextConfig, siteHomeOff]) {
         const response = await unstable_getResponseFromNextConfig({
           url: "https://qrdx.dev/",
           nextConfig: config,

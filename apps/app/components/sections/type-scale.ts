@@ -1,7 +1,6 @@
-// One type scale for every marketing page, taken from the home page
-// (components/sections/hero-section.tsx and the sections under
-// components/sections/home): a page has one title, each section opens with
-// the same heading and lede, and the items inside use the same small title.
+// One type scale for every marketing page, taken from the home page: a
+// page has one title, each section opens with the same heading and lede,
+// and the items inside use the same small title.
 // The pages compose these with their own alignment (text-center, text-left).
 // The frame's distances are next door in frame.ts.
 
