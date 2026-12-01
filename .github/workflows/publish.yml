@@ -59,7 +59,10 @@ jobs:
     # Manual runs publish only from main too.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The engine's decode suites (every body, eye and finish through the
+    # decoders) run here before a publish and take well over 20 minutes on a
+    # hosted runner; at 20 the job was cancelled mid-test and nothing published.
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
