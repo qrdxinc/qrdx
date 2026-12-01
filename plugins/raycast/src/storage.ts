@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { LocalStorage } from "@raycast/api";
+import { withTemplateAsFrame } from "./frames";
 import { cacheDir, codeSVG, drawPNG } from "./preview-files";
 import { buildQRProps, type QRRenderProps, withLogoData } from "./qr-engine";
 import { DEFAULT_SETTINGS, type Settings } from "./types";
@@ -105,12 +106,12 @@ async function readList(): Promise<SavedQR[]> {
 }
 
 export async function loadSavedQRs(): Promise<SavedQR[]> {
-  // Codes saved before frames have no frame settings: they're read with the
-  // defaults (no frame) and keep their template, which still draws. What's
+  // Codes saved before frames or finishes are read with the defaults (no
+  // frame, flat), and a template one names as the frame it became. What's
   // stored changes only when the code itself is saved again.
   return (await readList()).map((saved) => ({
     ...saved,
-    settings: { ...DEFAULT_SETTINGS, ...saved.settings },
+    settings: withTemplateAsFrame({ ...DEFAULT_SETTINGS, ...saved.settings }),
   }));
 }
 

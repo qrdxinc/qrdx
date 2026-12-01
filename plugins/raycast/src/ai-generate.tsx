@@ -6,7 +6,7 @@ import { capFrameText, describeFrames, IMPLIED_FRAME, resolveFrame } from "./fra
 import { QREditor, QRPreview } from "./generate-qr";
 import { buildQRProps } from "./qr-engine";
 import type { Settings } from "./types";
-import { BODY_PATTERNS, CORNER_DOT_PATTERNS, CORNER_EYE_PATTERNS, DEFAULT_SETTINGS } from "./types";
+import { BODY_PATTERNS, CORNER_DOT_PATTERNS, CORNER_EYE_PATTERNS, DEFAULT_SETTINGS, FINISHES, finishOf } from "./types";
 
 // ─── AI prompt ───────────────────────────────────────────────────────────────
 
@@ -24,6 +24,7 @@ JSON schema (all fields optional except "url"):
   "bodyPattern": string,     // shape of each module: ${options(BODY_PATTERNS)}
   "cornerEyePattern": string,// outer corner shape: ${options(CORNER_EYE_PATTERNS)}
   "cornerEyeDotPattern": string, // inner corner dot: ${options(CORNER_DOT_PATTERNS)}
+  "finish": string,          // surface of each module, in shades of its color: ${options(FINISHES)}
   "fgColor": string,         // hex foreground color, e.g. "#000000"
   "bgColor": string,         // hex background color, e.g. "#ffffff"
   "eyeColor": string,        // optional hex override for corner eye outlines
@@ -42,6 +43,7 @@ Rules:
 - For colors, convert descriptive names to hex (e.g. "blue" → "#0000ff", "red" → "#e00000")
 - If the description implies a "cool" or "modern" look, use circle or rounded patterns
 - If the description says "classic" or "standard", use square patterns
+- Leave "finish" out unless the description asks for a surface: "glossy" or "shiny" → gloss, "soft" or "puffy" → clay, "raised" or "keys" → keycap, "studded" → studs, "3D" or "blocks" → blocks
 - If the description asks for a label or a call to action ("Scan me", "Scan for the menu") but names no frame, use "${IMPLIED_FRAME}"
 
 Return ONLY the JSON object.`;
@@ -89,6 +91,7 @@ function mergeSettings(base: Settings, ai: Partial<Settings> & { url?: string })
           cornerEyeDotPattern: ai.cornerEyeDotPattern as Settings["cornerEyeDotPattern"],
         }
       : {}),
+    ...(finishOf(ai.finish) ? { finish: finishOf(ai.finish) } : {}),
     ...(ai.fgColor ? { fgColor: ai.fgColor } : {}),
     ...(ai.bgColor ? { bgColor: ai.bgColor } : {}),
     ...(ai.eyeColor ? { eyeColor: ai.eyeColor } : {}),
