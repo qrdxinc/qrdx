@@ -926,6 +926,22 @@ describe("cliSnippet", () => {
     const fg = JSON.parse(flags.get("--fg") as string);
     expect(colorConfigSchema.safeParse(fg).success).toBe(true);
     expect(fg).toEqual(gradient.fgColor);
+    // Angular ones too (@qrdx/cli takes them)
+    const angular: ThemeStyles["eyeColor"] = {
+      type: "angular",
+      angle: 30,
+      stops: [
+        { color: "#0f172a", offset: 0 },
+        { color: "#7c3aed", offset: 100 },
+      ],
+    };
+    const swept = cliSnippet(urlInput({ ...plain, eyeColor: angular }));
+    const eye = JSON.parse(
+      cliFlags(shellWords(swept.code)).get("--eye-color") as string,
+    );
+    expect(colorConfigSchema.safeParse(eye).success).toBe(true);
+    expect(eye).toEqual(angular);
+    expect(swept.omitted).toEqual([]);
   });
 
   it("passes built-in frames and the logo, and leaves out uploads", () => {
@@ -1170,6 +1186,18 @@ describe("what qrdx 0.0.68 added", () => {
     expect(react.code).toContain('finish="keycap"');
     expect(react.code).toContain("opacity: 1");
     expect(react.omitted).toEqual([]);
+  });
+
+  it("goes to the CLI as --body; the finish is noted", () => {
+    const { code, omitted } = cliSnippet(urlInput(added));
+    const flags = cliFlags(shellWords(code));
+    for (const flag of flags.keys()) {
+      expect(cliOptions().has(flag), flag).toBe(true);
+    }
+    expect(flags.get("--body")).toBe("stitch");
+    // @qrdx/cli 0.0.21's generate parses --finish but draws the dots flat
+    expect(flags.has("--finish")).toBe(false);
+    expect(omitted).toEqual([LEFT_OUT.finish, LEFT_OUT.shadow]);
   });
 
   it("is noted by the shadcn item, whose props have no finish", () => {

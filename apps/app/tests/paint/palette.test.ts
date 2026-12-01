@@ -245,12 +245,17 @@ describe("where a palette travels", () => {
     expect(unsafe.omitted).toContain(note);
     expect(unsafe.url).not.toContain("palette");
     expect(unsafe.url).toContain("fg=1d4ed8");
+    // The CLI's --fg takes it as JSON (@qrdx/cli 0.0.21), and the eyes
+    // take its first color
+    const cli = cliSnippet(input);
+    expect(cli.omitted).not.toContain(note);
+    expect(cli.code).toContain(`--fg '${JSON.stringify(styles.fgColor)}'`);
+    expect(cli.code).toContain("--eye-color '#1d4ed8'");
     // design_qr has no palette
-    for (const snippet of [mcpSnippet(input), cliSnippet(input)]) {
-      expect(snippet.omitted).toContain(note);
-      expect(snippet.code.toLowerCase()).toContain("1d4ed8");
-      expect(snippet.code).not.toContain("palette");
-    }
+    const mcp = mcpSnippet(input);
+    expect(mcp.omitted).toContain(note);
+    expect(mcp.code.toLowerCase()).toContain("1d4ed8");
+    expect(mcp.code).not.toContain("palette");
     // The React snippet hands the palette to the component as it is
     const react = jsxSnippet(input, "react");
     expect(react.code).toContain('type: "palette"');

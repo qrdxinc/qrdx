@@ -321,7 +321,12 @@ function noteArt(style: ThemeStyles, notes: Notes) {
   if (style.art) notes.add(LEFT_OUT.art);
 }
 
-/** Engine options newer than npm qrdx 0.0.46, the image API and MCP. */
+/**
+ * The engine options the shadcn item and the CLI can't express. The CLI
+ * parses --finish, but @qrdx/cli 0.0.21's `generate` draws the dots flat
+ * (only `batch` draws it), so the finish stays noted until a release that
+ * draws it.
+ */
 function noteEngineOptions(style: ThemeStyles, value: string, notes: Notes) {
   const options = styleEngineOptions(style, value);
   if (options.eyeColors) notes.add(LEFT_OUT.eyeColors);
@@ -1113,9 +1118,17 @@ const SHELL_SAFE = /^[A-Za-z0-9_@%+=:,./-]+$/;
 const shellArg = (value: string) =>
   SHELL_SAFE.test(value) ? value : singleQuote(value);
 
-/** --fg and friends take a CSS color or a gradient as JSON. */
+/**
+ * --fg and friends take a CSS color, or a gradient (angular too) or a
+ * palette as JSON (@qrdx/cli 0.0.21); on any flag but --fg a palette draws
+ * as its first color, as in the editor.
+ */
 function cliColor(color: ColorConfig, notes: Notes): string {
-  const paint = publishedNormalized(color, notes);
+  const own = normalizeColorConfig(color);
+  const paint =
+    own.type === "angular" || own.type === "palette"
+      ? own
+      : publishedNormalized(color, notes);
   return shellArg(paint.type === "solid" ? paint.color : JSON.stringify(paint));
 }
 
@@ -1158,11 +1171,15 @@ export function cliSnippet(input: SnippetInput): Snippet {
     }
   }
 
+  // The eyes of a palette take its first color
+  const eyes = isPalettePaint(fg)
+    ? (fg.colors[0] ?? ENGINE_DEFAULTS.fgColor)
+    : fg;
   const colorFlags = [
     `--fg ${cliColor(fg, notes)}`,
     `--bg ${cliColor(style.bgColor ?? ENGINE_DEFAULTS.bgColor, notes)}`,
-    `--eye-color ${cliColor(style.eyeColor ?? fg, notes)}`,
-    `--dot-color ${cliColor(style.dotColor ?? fg, notes)}`,
+    `--eye-color ${cliColor(style.eyeColor ?? eyes, notes)}`,
+    `--dot-color ${cliColor(style.dotColor ?? eyes, notes)}`,
   ];
 
   const otherFlags = [
