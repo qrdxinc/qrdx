@@ -31,7 +31,8 @@ export function mergeMessages<T extends Catalog>(
 
 /**
  * The parts of a catalog client components read, by dotted path
- * ("home.editor"), so the browser gets only those, not every page's copy.
+ * ("editor.scanScore"), so the browser gets only those, not every page's
+ * copy.
  */
 export function pickMessages(
   messages: Catalog,

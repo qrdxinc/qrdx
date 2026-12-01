@@ -1,5 +1,5 @@
 // Search metadata that lives outside page files: the overrides in
-// lib/seo-overrides.ts, the comparison pages' seoTitle/seoDescription, the
+// lib/seo-overrides.ts, the site-wide title and description, the
 // Organization node and the per-page Open Graph images. Titles and
 // descriptions over the limits get cut off in results; an override for a page
 // that moved silently stops applying; a page whose metadata sets the default
@@ -9,8 +9,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { loader, type VirtualFile } from "fumadocs-core/source";
 import { describe, expect, it } from "vitest";
-import { createMetadata } from "@/lib/metadata";
-import { fillFacts } from "@/lib/product-facts";
+import { createMetadata, siteDescription, siteTitle } from "@/lib/metadata";
 import {
   brandedTitle,
   MAX_DESCRIPTION,
@@ -52,9 +51,9 @@ function docsUrls(): Set<string> {
 
 function pageExists(url: string, docs: Set<string>): boolean {
   if (url.startsWith("/docs")) return docs.has(url);
-  const match = /^\/(blog|legal)\/([^/]+)$/.exec(url);
-  if (!match) return false;
-  return existsSync(join(CONTENT, match[1] as string, `${match[2]}.mdx`));
+  const slug = /^\/legal\/([^/]+)$/.exec(url)?.[1];
+  if (!slug) return false;
+  return existsSync(join(CONTENT, "legal", `${slug}.mdx`));
 }
 
 /** The string a title resolves to (the root template adds " | QRdx"). */
@@ -116,29 +115,11 @@ describe("brandedTitle", () => {
   });
 });
 
-describe("comparison pages", () => {
-  const files = readdirSync(join(CONTENT, "compare")).filter((file) =>
-    file.endsWith(".mdx"),
-  );
-  // Measured as rendered: `{facts.proMonthlyPrice}` shows as "$5".
-  const field = (text: string, name: string) => {
-    const value = new RegExp(`^${name}:\\s*"?(.*?)"?\\s*$`, "m").exec(
-      text,
-    )?.[1];
-    return value === undefined ? undefined : fillFacts(value);
-  };
-
-  it.each(files)("%s has a short seoTitle and seoDescription", (file) => {
-    const text = readFileSync(join(CONTENT, "compare", file), "utf8");
-    const title = field(text, "seoTitle");
-    const description = field(text, "seoDescription");
-    expect(title, "seoTitle").toBeTruthy();
-    expect(description, "seoDescription").toBeTruthy();
-    // Shown as-is: "QRdx vs …" names the brand, so no suffix is added.
-    expect(rendered(brandedTitle(title as string)).length).toBeLessThan(
-      MAX_TITLE + 1,
-    );
-    expect((description as string).length).toBeLessThan(MAX_DESCRIPTION + 1);
+describe("the site-wide search snippet", () => {
+  it("puts the brand first and fits the limits", () => {
+    expect(siteTitle.startsWith("QRdx: ")).toBe(true);
+    expect(siteTitle.length).toBeLessThan(MAX_TITLE + 1);
+    expect(siteDescription.length).toBeLessThan(MAX_DESCRIPTION + 1);
   });
 });
 
@@ -191,14 +172,9 @@ describe("Organization schema", () => {
       creator: "@bucha_ritesh",
     });
     // The GitHub username is bucharitesh; x.com/bucharitesh doesn't exist.
-    for (const file of [
-      "lib/root-metadata.ts",
-      "content/blog-authors/ritesh-bucha.mdx",
-    ]) {
-      expect(readFileSync(join(APP, file), "utf8")).not.toMatch(
-        /@bucharitesh\b|x\.com\/bucharitesh|twitter: bucharitesh/,
-      );
-    }
+    expect(readFileSync(join(APP, "lib/root-metadata.ts"), "utf8")).not.toMatch(
+      /@bucharitesh\b|x\.com\/bucharitesh|twitter: bucharitesh/,
+    );
   });
 
   it("isn't in the root layout, which also wraps white-label hosted pages", () => {

@@ -148,13 +148,15 @@ describe("the content sources", () => {
   });
 
   it("are this app's own pages only, none of the marketing pages'", () => {
-    // The app's navigation, the editor's type picker, /mcp and /ai/art. The
-    // marketing site translates its own pages' copy.
+    // The app's navigation, the editor's type picker, /mcp, /ai/art and the
+    // page types' names in the app's search. The marketing site translates
+    // its own pages' copy.
     expect(CONTENT_SOURCES.map((source) => source.namespace)).toEqual([
       "appNav",
       "contentTypes",
       "mcp",
       "aiArt",
+      "pageTypes",
     ]);
   });
 });

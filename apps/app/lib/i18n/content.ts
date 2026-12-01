@@ -1,12 +1,13 @@
 // Translations of copy that lives in TypeScript data rather than in JSX: the
-// generator and SEO landing pages (lib/qr-types-content.ts, lib/seo-content)
-// and other page data. The English stays in those files, as the source.
+// app's menus, the content types' names and other page data (the site
+// translates its generator pages' data the same way). The English stays in
+// those files, as the source.
 //
 // These translations are a translation memory: messages/content/<locale>.json
 // maps the hash of each English string to its translation, with the English
 // beside it for reviewers. Lookup by the English itself (not by where it
 // sits) survives reordering, and the variants a deployment's settings make
-// (lib/seo-content/availability.ts drops sentences about custom domains).
+// (a line about a feature it doesn't offer, left out).
 // When the English changes, its hash does too: that string shows in English
 // until it's translated again, so a stale translation never states an
 // outdated fact.

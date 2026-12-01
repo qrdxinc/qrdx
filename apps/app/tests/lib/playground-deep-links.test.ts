@@ -102,7 +102,8 @@ describe("Markdown links into the playground", () => {
     );
 
   it("finds the links (the pattern still matches the content)", () => {
-    expect(links.length).toBeGreaterThan(40);
+    // 26 on 1 Dec 2026: the changelog's and the docs'.
+    expect(links.length).toBeGreaterThan(20);
   });
 
   it("carries only parameters the playground reads, with valid values", () => {

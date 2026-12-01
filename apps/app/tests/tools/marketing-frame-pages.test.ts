@@ -1,49 +1,23 @@
-// The tools, integrations and compare pages in the marketing frame
-// (DECISIONS 14, 16 and 18 of the 29 Nov redesign): a section's heading is
-// left-aligned and carries no generic texture behind it, and the tool
-// pages' hero, ToolHero, is plain.
+// The marketing frame's FAQ list (DECISIONS 14, 16 and 18 of the 29 Nov
+// redesign): a section's heading is left-aligned and carries no generic
+// texture behind it. (The tools, compare and integrations pages were checked
+// here too; they're the site's now.)
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const APP = path.resolve(__dirname, "../..");
-const FILES = [
-  "app/[lang]/(home)/tools/page.tsx",
-  "app/[lang]/(home)/tools/bulk/page.tsx",
-  "app/[lang]/(home)/tools/scan-checker/page.tsx",
-  "app/[lang]/(home)/tools/print-size/page.tsx",
-  "app/[lang]/(home)/integrations/page.tsx",
-  "app/[lang]/(home)/integrations/[slug]/page.tsx",
-  "app/[lang]/(home)/integrations/components/integrations-hero.tsx",
-  "app/[lang]/(home)/integrations/components/integrations-more.tsx",
-  "app/[lang]/(home)/compare/page.tsx",
-  "app/(app)/(home)/compare/[slug]/page.tsx",
-  "components/sections/compare/compare-alternatives.tsx",
-  "components/sections/compare/compare-features.tsx",
-  "components/sections/compare/compare-guide.tsx",
-  "components/sections/compare/compare-hero.tsx",
-  "components/sections/compare/compare-migrate.tsx",
-  "components/sections/compare/compare-others.tsx",
-  "components/sections/compare/compare-table.tsx",
-  "components/sections/tools/faq-list.tsx",
-];
+const FILES = ["components/sections/tools/faq-list.tsx"];
 const read = (file: string) => readFileSync(path.join(APP, file), "utf8");
 
-describe("the tools, integrations and compare pages", () => {
+describe("the FAQ list", () => {
   it.each(FILES)("%s draws no generic texture", (file) => {
     const source = read(file);
     expect(source).not.toMatch(
       /pattern=["{]?"?(topo|rain|halo|ramp|noise|wave)/,
     );
     expect(source).not.toMatch(/<(AsciiField|MeshGradient|GridLines)\b/);
-  });
-
-  // The FAQ list forwards its own optional `pattern`; the rest pass none.
-  const USERS = FILES.filter((file) => !file.endsWith("faq-list.tsx"));
-
-  it.each(USERS)("%s passes no texture at all", (file) => {
-    expect(read(file)).not.toMatch(/\bpattern=/);
   });
 
   it.each(FILES)("%s left-aligns its section headings", (file) => {

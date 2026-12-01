@@ -4,10 +4,10 @@
 // localizeContent().
 //
 // Only the copy of this app's own pages: the app's navigation, the editor,
-// /mcp and /ai/art. The marketing pages' copy (the generators, the landing
-// pages, barcodes, templates, integrations, plugins) is the marketing site's
-// to translate; its existing translations stay in the memory until they're
-// taken out with those pages.
+// /mcp, /ai/art and the page types' names the app's search shows. The
+// marketing pages' copy (the generators, the landing pages, barcodes,
+// templates, integrations, plugins) is the marketing site's to translate,
+// in its own memories.
 
 import {
   ALLOWANCES as ART_ALLOWANCES,
@@ -22,6 +22,7 @@ import {
   MCP_TOOLS,
 } from "@/app/[lang]/(home)/mcp/content";
 import { faqItems as artFaqItems } from "@/components/sections/ai-art/faq-items";
+import { listTemplates } from "@/lib/landing/templates";
 import { mcpMoreClients, mcpServerUrl } from "@/lib/mcp-clients";
 import { baseUrl } from "@/lib/metadata";
 import { type ContentRules, contentStrings } from "./content";
@@ -85,6 +86,17 @@ export const CONTENT_SOURCES: readonly ContentSource[] = [
       vectorSteps: ART_VECTOR_STEPS,
       faqs: artFaqItems(ART_ALLOWANCES),
     }),
+  },
+  // The workspace search (components/app-shell/search-actions.ts) names a
+  // hosted page's type, e.g. "Menu", through localizeContent().
+  {
+    namespace: "pageTypes",
+    surface:
+      "the names of the hosted page types (1 to 3 words, like 'Menu' or 'Coupon'), shown next to each page in the signed-in app's search",
+    data: () =>
+      Object.fromEntries(
+        listTemplates().map((template) => [template.type, template.label]),
+      ),
   },
 ];
 

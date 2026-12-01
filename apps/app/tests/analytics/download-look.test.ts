@@ -301,10 +301,10 @@ describe("downloadLookProps: privacy", () => {
     expect(JSON.stringify(props)).not.toMatch(/#|data:|Scan me|AAAA/);
   });
 
-  it("is sent with every playground, type tool and saved code download", () => {
+  // The type tool's widget is the site's copy now, which sends it the same way.
+  it("is sent with every playground and saved code download", () => {
     for (const [file, calls] of [
       ["components/editor/action-bar/download-dialog.tsx", 1],
-      ["components/sections/tools/type-generator.tsx", 1],
       ["app/(app)/dashboard/codes/_components/code-qr.tsx", 1],
     ] as const) {
       const source = readFileSync(join(root, file), "utf8");

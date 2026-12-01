@@ -4,8 +4,8 @@ import type { HomeNumbers } from "@/lib/home-numbers/stats";
 import { NumbersTabs } from "./numbers-tabs";
 
 // "QRdx in numbers": real counts from the database (lib/home-numbers),
-// shown on the home page only when QRDX_HOME_NUMBERS=1 (home-numbers.tsx)
-// and previewed by admins at /admin/numbers.
+// previewed by admins at /admin/numbers. The marketing site's home page
+// shows its own copy only when QRDX_HOME_NUMBERS=1 (/zone/home-numbers.json).
 
 export const HOME_NUMBERS_HEADING_ID = "home-numbers-heading";
 

@@ -21,12 +21,11 @@ interface FaqListProps {
 }
 
 /**
- * The questions of a marketing page, the way the home page shows its own
- * (components/sections/faq-section.tsx): the strip and the left-aligned
- * heading, then two ruled cells rail to rail, the figure and the support
- * line on the left and the questions as rows divided by hairlines on the
- * right. Native <details> (one open at a time, by `name`) keeps every
- * answer in the server-rendered HTML.
+ * The questions of a marketing page, the way the home page shows its own:
+ * the strip and the left-aligned heading, then two ruled cells rail to
+ * rail, the figure and the support line on the left and the questions as
+ * rows divided by hairlines on the right. Native <details> (one open at a
+ * time, by `name`) keeps every answer in the server-rendered HTML.
  */
 export function FaqList({ title, faqs, pattern }: FaqListProps) {
   const t = useTranslations("common");

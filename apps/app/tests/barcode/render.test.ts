@@ -325,20 +325,18 @@ describe("bwip-js stays on /barcode-generator", () => {
         'from "@/components/sections/tools/barcode-generator"',
       ),
     );
-    // The public page (through save-barcode.tsx) and the dashboard's editor.
-    expect(users.sort()).toEqual(
-      [
-        path.join(
-          "app",
-          "(app)",
-          "dashboard",
-          "barcodes",
-          "_components",
-          "barcode-editor.tsx",
-        ),
-        path.join("components", "sections", "tools", "save-barcode.tsx"),
-      ].sort(),
-    );
+    // The dashboard's editor here; the public pages are the site's, which
+    // renders it through its own "Save to dashboard" wrapper.
+    expect(users).toEqual([
+      path.join(
+        "app",
+        "(app)",
+        "dashboard",
+        "barcodes",
+        "_components",
+        "barcode-editor.tsx",
+      ),
+    ]);
   });
 
   it("and the server draws with the Node build, in one server-only module", () => {

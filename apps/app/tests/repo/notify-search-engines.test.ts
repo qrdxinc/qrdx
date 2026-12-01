@@ -8,8 +8,7 @@ import { join } from "node:path";
 import { LOCALE_INFO, TRANSLATED_LOCALES } from "@repo/i18n/config";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TYPE_SEGMENTS } from "@/lib/community/types";
-import { QR_TYPE_SLUGS } from "@/lib/qr-types-content";
-import { HOSTED_TYPE_SLUGS } from "@/lib/qr-types-content-hosted";
+import { QR_TYPE_SLUGS, QR_TYPES } from "@/lib/qr-types-content";
 import {
   BING_BACKLOG_STEP,
   backlogUrls,
@@ -395,10 +394,11 @@ describe("priority pages", () => {
   it("name about 80 answer pages, each once, and real generator types", () => {
     expect(new Set(IMPORTANT_PATHS).size).toBe(IMPORTANT_PATHS.length);
     expect(TOP_GENERATORS).toHaveLength(30);
-    // The marketing site's own hosted type has no copy here.
+    // The hosted types are the ones the static types point to (`hosted`);
+    // the marketing site's own hosted type has no copy here.
     const types = new Set<string>([
       ...QR_TYPE_SLUGS,
-      ...HOSTED_TYPE_SLUGS,
+      ...QR_TYPES.flatMap((type) => type.hosted ?? []),
       "app-download",
     ]);
     for (const type of TOP_GENERATORS) expect(types, type).toContain(type);

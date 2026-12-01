@@ -199,7 +199,7 @@ export const plugins: IntegrationCatalogEntry[] = [
     surface: "plugins",
     canonicalPath: "/plugins#canva",
     categories: ["plugins"],
-    logo: { type: "image", src: "/compare/canva-qr.svg" },
+    logo: { type: "image", src: "/integrations/canva-qr.svg" },
     plan: "no-account",
     builtBy: "QRdx",
     website: "https://www.canva.com",
