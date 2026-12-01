@@ -228,10 +228,12 @@ export const env = validateTogether(() =>
 
       // The marketing site (a separate app, @repo/next-config/site-zone),
       // e.g. https://qrdx-site.vercel.app: when set, next.config.ts proxies
-      // its groups of public pages (the blog first) and its /site-static
-      // assets there. Decided at build time (next.config.ts inlines it into
-      // server code), like the rewrites. Unset, this app serves its own
-      // pages. An origin only: https, or http on localhost for development.
+      // its groups of public pages (qrdx.dev's marketing pages) and its
+      // /site-static assets there. Decided at build time (next.config.ts
+      // inlines it into server code), like the rewrites. Unset
+      // (self-hosting), those pages redirect to qrdx.dev and / opens the
+      // playground: this app has no marketing pages of its own. An origin
+      // only: https, or http on localhost for development.
       SITE_ORIGIN: z
         .url()
         .refine(isSiteOrigin, {

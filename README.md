@@ -158,7 +158,7 @@ cp apps/app/.env.example .env    # set BETTER_AUTH_SECRET and a sign-in method
 docker compose up -d --build
 ```
 
-Read the [self-hosting guide](https://qrdx.dev/docs/self-hosting) before you run it in production. A self-hosted instance doesn't serve the docs: its docs links go to the same pages on qrdx.dev.
+Read the [self-hosting guide](https://qrdx.dev/docs/self-hosting) before you run it in production. A self-hosted instance doesn't serve the docs: its docs links go to the same pages on qrdx.dev. It has no marketing pages either: `/` opens the playground, and the addresses of pricing, the blog and qrdx.dev's other marketing pages redirect to the same pages on qrdx.dev.
 
 ## Open core
 
