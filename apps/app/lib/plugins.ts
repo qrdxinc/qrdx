@@ -1,10 +1,9 @@
 // What the plugins add to their catalog entries (packages/integrations/src/
 // catalog/entries/plugins.ts): what kind of plugin it is, where it runs, where
-// to install it and what it looks like. The /plugins page and the editor's
-// More menu read it. A plugin with a `storeUrl` installs from its store; the
-// others install from source until they're listed. A plugin with no real
-// screenshots yet has none, and its section has no screenshot column: never a
-// mockup.
+// to install it and what it looks like. The editor's More menu reads it; the
+// site keeps its own copy for /plugins. A plugin with a `storeUrl` installs
+// from its store; the others install from source until they're listed. A
+// plugin with no real screenshots yet has none: never a mockup.
 
 import { GITHUB_REPO_URL } from "@repo/config";
 import { CHROME_WEB_STORE_URL } from "@repo/integrations/src/catalog/entries/plugins";

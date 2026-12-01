@@ -6,8 +6,6 @@ import {
   listNames,
   sourcesHint,
 } from "@/lib/availability-copy";
-import { industries, placements } from "@/lib/seo-content";
-import { topicForDeployment } from "@/lib/seo-content/availability";
 
 const shortener = (name: string) => ({
   name,
@@ -69,44 +67,5 @@ describe("sourcesHint", () => {
     );
     expect(sourcesHint(["Cal.com"])).toBe("Pick from Cal.com");
     expect(sourcesHint([])).toBeNull();
-  });
-});
-
-describe("industry and placement pages without custom domains", () => {
-  const mentions =
-    /\bcustom domains?\b|\bown domain\b|\bon your domain\b|\bdomain you own\b/i;
-  const topics = [...industries.items, ...placements.items];
-
-  it("keep everything where custom domains can be added", () => {
-    for (const topic of topics) {
-      expect(topicForDeployment(topic, { customDomains: true })).toBe(topic);
-    }
-  });
-
-  it("never sell them in tips, FAQs, use cases or recommendations", () => {
-    for (const topic of topics) {
-      const shown = topicForDeployment(topic, { customDomains: false });
-      const text = [
-        ...shown.tips,
-        ...shown.faqs.flatMap((faq) => [faq.question, faq.answer]),
-        ...shown.useCases.flatMap((u) => [u.title, u.description]),
-        ...shown.recommended.flatMap((r) => [
-          r.why,
-          "label" in r ? r.label : "",
-        ]),
-      ];
-      for (const line of text) expect(line, topic.slug).not.toMatch(mentions);
-      expect(shown.metaDescription, topic.slug).not.toMatch(/custom domain/i);
-    }
-  });
-
-  it("keep the rest of a sentence list when one sentence mentions them", () => {
-    const topic = industries.items.find((item) => item.slug === "real-estate");
-    if (!topic) throw new Error("real-estate topic is missing");
-    const shown = topicForDeployment(topic, { customDomains: false });
-    expect(shown.recommended.length).toBe(topic.recommended.length);
-    expect(shown.recommended.map((r) => r.why).join(" ")).toContain(
-      "Repoint the same rider",
-    );
   });
 });

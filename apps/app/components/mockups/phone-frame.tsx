@@ -8,8 +8,8 @@ interface PhoneFrameProps {
 
 /**
  * Modern phone bezel (9:19.5) that scales with its width. The screen fills
- * below a status-bar strip, so pass content that covers the area, e.g. a
- * MockupImage with `className="h-full object-cover object-top"`.
+ * below a status-bar strip, so pass content that covers the area, e.g. an
+ * image with `className="h-full object-cover object-top"`.
  */
 export function PhoneFrame({ children, className }: PhoneFrameProps) {
   return (

@@ -4,8 +4,8 @@ import { CommunityWall } from "@/components/showcase/community-wall";
 import { createMetadata } from "@/lib/metadata";
 
 // The "Made with QRdx" wall: real codes QRdx made with sample content, in
-// every theme, art style and content type. The home page's wall leads here
-// (components/showcase/wall-heading.tsx, WALL_PATH).
+// every theme, art style and content type. The marketing site's home wall
+// leads here.
 
 export const metadata: Metadata = createMetadata({
   title: "Made with QRdx: QR code design examples",

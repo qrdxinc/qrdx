@@ -108,8 +108,8 @@
       }
     },
     {
-      // Installed by the submit_sitemap workflow; eslint comes with @raycast/eslint-config.
-      "includes": [".github/scripts/**", "plugins/raycast/eslint.config.js"],
+      // eslint comes with @raycast/eslint-config.
+      "includes": ["plugins/raycast/eslint.config.js"],
       "linter": {
         "rules": { "correctness": { "noUndeclaredDependencies": "off" } }
       }

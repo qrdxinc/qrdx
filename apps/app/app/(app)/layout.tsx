@@ -18,8 +18,6 @@ const SHARED_CLIENT_MESSAGES = [
   "scanChecker",
   // components/sections/tools/barcode-generator.tsx, in the dashboard.
   "barcodeTool",
-  // components/landing/demo/demo-qr-button.tsx, on the template demo pages.
-  "templateDemo",
   // components/community and its likes, on the community pages.
   "community",
   "editor.hooks.useCommunityThemes",

@@ -26,9 +26,6 @@ import {
   MOBILE_ROWS,
   mobileGroups,
 } from "@/config/navigation";
-import { QR_TYPE_SLUGS } from "@/lib/qr-types-content";
-import { HOSTED_TYPE_SLUGS } from "@/lib/qr-types-content-hosted";
-import { industries, placements } from "@/lib/seo-content";
 import en from "@/messages/en.json";
 
 // jsdom is installed for the browser-environment suites but ships no types;
@@ -198,16 +195,6 @@ const fileIn = (dir: string, slug: string) =>
 
 /** The values each dynamic route this chrome links into really has. */
 const DYNAMIC: Record<string, (params: string[]) => boolean> = {
-  "/qr-codes-for/[slug]": ([slug]) =>
-    industries.items.some((item) => item.slug === slug),
-  "/qr-codes-on/[slug]": ([slug]) =>
-    placements.items.some((item) => item.slug === slug),
-  "/qr-code-generator/[type]": ([type]) =>
-    [...QR_TYPE_SLUGS, ...HOSTED_TYPE_SLUGS].some((slug) => slug === type),
-  "/compare/[slug]": ([slug = ""]) => fileIn("compare", slug),
-  // The footer's guides: posts this app has too, so a self-hosted server
-  // serves them as well (the scan study is linked by its qrdx.dev address).
-  "/blog/[slug]": ([slug = ""]) => fileIn("blog", slug),
   "/legal/[[...slug]]": (slug) =>
     slug.length === 0 || fileIn("legal", slug.join("/")),
 };
@@ -282,7 +269,7 @@ describe("every chrome link leads to a page", () => {
   });
 
   it("catches a dead link", () => {
-    expect(resolves("/qr-codes-for/not-an-industry")).not.toBe(true);
+    expect(resolves("/legal/not-a-page")).not.toBe(true);
     expect(resolves("/docs/not-a-page")).not.toBe(true);
     expect(resolves("/about")).not.toBe(true);
   });

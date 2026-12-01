@@ -15,8 +15,8 @@ const STATUS: Record<
 };
 
 /**
- * The /enterprise contact form (app/[lang]/(home)/enterprise/contact-form.tsx)
- * for pages that can't call this app's server actions. The form's fields
+ * The /enterprise contact form, which the site serves and which can't call
+ * this app's server actions. The form's fields
  * come as a JSON object of strings and go to submitEnterpriseRequest as the
  * form data it reads: the honeypot, per-IP limits (this request's address),
  * Turnstile and validation are the action's.

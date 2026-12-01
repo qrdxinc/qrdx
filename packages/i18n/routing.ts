@@ -6,10 +6,11 @@
 //
 // The marketing pages under app/[lang] that are English only (paths.ts
 // ENGLISH_ONLY_PATHS) keep their English rewrites, and their translated URLs
-// redirect to the English page (englishOnlyRedirects), except the pages the
-// site zone serves in every language while its group for them is on. So do
-// the English-only pages outside app/[lang] (ENGLISH_ONLY_OUTSIDE_PATHS: the
-// blog, the comparisons' pages and the rest), which have no rewrites.
+// redirect to the English page (englishOnlyRedirects). So do the English-only
+// pages outside app/[lang] (ENGLISH_ONLY_OUTSIDE_PATHS: the blog, the
+// comparisons' pages and the rest), which have no rewrites. In both lists,
+// except the pages the site zone serves in every language while its group
+// for them is on.
 //
 // next.config.ts imports this module (and docs.ts) from the package itself:
 // Next compiles the config with the app's tsconfig paths, and a file in a
@@ -103,13 +104,20 @@ const TRANSLATED_SEGMENT = `:locale(${TRANSLATED_LOCALES.map(
  * site zone serves the generator pages in every language while its group
  * for them is on (paths.ts SITE_TRANSLATED_PATHS, owner decision, 23 Nov
  * 2026), so /es/qr-code-generator/wifi goes on to the site's rewrite
- * instead. Each must be one of ENGLISH_ONLY_PATHS, written the same way.
+ * instead. Each must be one of ENGLISH_ONLY_PATHS or
+ * ENGLISH_ONLY_OUTSIDE_PATHS, written the same way.
  */
 export function englishOnlyRedirects(
   platformHosts: string,
   { except = [] }: { except?: readonly string[] } = {}
 ) {
-  const unknown = except.filter((path) => !ENGLISH_ONLY_PATHS.includes(path));
+  const unknown = except.filter(
+    (path) =>
+      !(
+        ENGLISH_ONLY_PATHS.includes(path) ||
+        ENGLISH_ONLY_OUTSIDE_PATHS.includes(path)
+      )
+  );
   if (unknown.length > 0) {
     throw new Error(
       `englishOnlyRedirects: not English-only pages: ${unknown.join(", ")}`
@@ -117,9 +125,9 @@ export function englishOnlyRedirects(
   }
   const has = [{ type: "host" as const, value: platformHosts }];
   const redirected = [
-    ...ENGLISH_ONLY_PATHS.filter((path) => !except.includes(path)),
+    ...ENGLISH_ONLY_PATHS,
     ...ENGLISH_ONLY_OUTSIDE_PATHS,
-  ];
+  ].filter((path) => !except.includes(path));
   const pages = redirected.map((path) => {
     const source = rewriteSource(path);
     return {

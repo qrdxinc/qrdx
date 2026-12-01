@@ -88,19 +88,18 @@ export const ENGLISH_ONLY_OUTSIDE_PATHS: readonly string[] =
   localized.englishOnlyOutside;
 
 /**
- * English-only pages here that the site zone serves in every language, at
+ * English-only pages that the site zone serves in every language, at
  * /<segment><path> (owner decision, 23 Nov 2026: the QR code generators,
  * for search traffic in other languages, and the barcode generators, the
- * same way). This app's own copies of them
- * stay English only. While the site's group for them is on
+ * same way). While the site's group for them is on
  * (@repo/next-config/site-zone SITE_TRANSLATED_GROUPS), next.config.ts
  * stops redirecting their translated URLs to English (routing.ts
  * englishOnlyRedirects `except`) and proxies them to the site, which
  * renders them with localizeSitePath() links and indexes them (review.ts
  * INDEXED_MACHINE_PATHS, which the site narrows: the QR code generators
  * each language searches for, and a short list of the barcode generators,
- * owner decisions of 25 and 26 Nov 2026). Written like
- * ENGLISH_ONLY_PATHS, each one of them.
+ * owner decisions of 25 and 26 Nov 2026). Each is one of ENGLISH_ONLY_PATHS
+ * or ENGLISH_ONLY_OUTSIDE_PATHS, written the same way.
  */
 export const SITE_TRANSLATED_PATHS: readonly string[] =
   localized.siteTranslated;
@@ -179,7 +178,7 @@ export function splitLocale(pathname: string): {
   const locale = localeFromSegment(match?.[1]);
   // "/en/scan" too: the route an English page prerenders as, which is what
   // usePathname() says while it does, before the browser's "/scan". English
-  // only pages prerender under /en as well ("/en" is the home page).
+  // only pages prerender under /en as well.
   if (match && locale) {
     const path = match[2] ?? "/";
     if (isLocalizedPath(path)) return { locale, path };

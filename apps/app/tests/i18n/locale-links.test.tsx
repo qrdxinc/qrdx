@@ -7,11 +7,11 @@
 //    the day it does, menus and dialogs included): no next/link or
 //    next/navigation useRouter except through LocaleLink/useLocaleRouter,
 //    and no plain <a href="/…"> or location change to a translated page.
-// 2. The shared chrome and the home page's sections, rendered in Hindi: no
-//    href to a page that exists in Hindi without the /hi prefix, and none
-//    with the prefix to a page that's English only (the marketing pages,
-//    since 17 Nov 2026), which would only redirect back. This catches hrefs
-//    built from data, which the source rules can't see.
+// 2. The shared chrome, rendered in Hindi: no href to a page that exists in
+//    Hindi without the /hi prefix, and none with the prefix to a page that's
+//    English only (the marketing pages, since 17 Nov 2026), which would only
+//    redirect back. This catches hrefs built from data, which the source
+//    rules can't see.
 //
 // A crawl of a production build found these bugs; a build-output scan was
 // the alternative, but CI doesn't build the app (Vercel does) and closed
@@ -20,9 +20,11 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import {
+  ENGLISH_ONLY_OUTSIDE_PATHS,
   isEnglishOnlyPath,
   isLocalizedPath,
   localizeHref,
+  routeMatcher,
 } from "@repo/i18n/paths";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
@@ -196,6 +198,8 @@ function unprefixed(html: string): string[] {
   });
 }
 
+const OUTSIDE = ENGLISH_ONLY_OUTSIDE_PATHS.map(routeMatcher);
+
 /**
  * Every href in `html` to an English-only page with the /hi prefix, the home
  * page (/hi, /hi/home) included: each would redirect to the English URL.
@@ -206,7 +210,11 @@ function redirecting(html: string): string[] {
     const rest = /^\/hi(\/.*)?$/.exec(path);
     if (!rest) return false;
     const english = rest[1] ?? "/";
-    return english === "/home" || isEnglishOnlyPath(english);
+    return (
+      english === "/home" ||
+      isEnglishOnlyPath(english) ||
+      OUTSIDE.some((matches) => matches(english))
+    );
   });
 }
 
@@ -219,12 +227,11 @@ const renderHindi = (node: ReactNode) =>
     </QueryClientProvider>,
   );
 
-describe("translated chrome and home sections, rendered in Hindi", () => {
+describe("translated chrome, rendered in Hindi", () => {
   // Each section and links it must render as given (the owner's report and
-  // the crawl of /hi: sample codes open /playground?type=…&sample=1, the
-  // wall's generator pages, the use-case cards' tools). The marketing pages
-  // are English only, so their links stay unprefixed; the logo goes to the
-  // English home page's /home address.
+  // the crawl of /hi). The marketing pages are English only, so their links
+  // stay unprefixed; the logo goes to the English home page's /home
+  // address. The home page's sections are the marketing site's.
   it.each([
     [
       "navbar",
@@ -253,46 +260,6 @@ describe("translated chrome and home sections, rendered in Hindi", () => {
           <m.CTASection />
         )),
       [],
-    ],
-    [
-      "hero",
-      () =>
-        import("@/components/sections/hero-section").then((m) => (
-          <m.HeroSection />
-        )),
-      ["/hi/playground", "/hi/playground?type=url&open=dynamic"],
-    ],
-    [
-      "feature rows",
-      () =>
-        import("@/components/sections/home/feature-rows-section").then((m) => (
-          <m.FeatureRowsSection />
-        )),
-      ["/tools/bulk"],
-    ],
-    [
-      "gallery wall",
-      () =>
-        import("@/components/sections/home/gallery-section").then((m) => (
-          <m.GallerySection />
-        )),
-      [
-        "/hi/playground?type=wifi&sample=1",
-        "/qr-code-generator/wifi",
-        "/hi/playground?tab=art",
-      ],
-    ],
-    [
-      "use cases",
-      () =>
-        import("@/components/sections/home/use-cases-section").then((m) => (
-          <m.UseCasesSection />
-        )),
-      [
-        "/hi/playground?type=vcard&sample=1&style=",
-        "/tools/print-size",
-        "/tools/bulk",
-      ],
     ],
   ] as const)(
     "%s keeps /hi where the page has it",
@@ -543,7 +510,8 @@ describe("links across this app's two root layouts", () => {
       });
     const lang = routes(join(ROOT, "app/[lang]"));
     const app = routes(join(ROOT, "app/(app)"));
-    expect(lang.length).toBeGreaterThan(20);
+    // The translated pages at least: /ai, /ai/art, /mcp, /scan, /playground.
+    expect(lang.length).toBeGreaterThanOrEqual(5);
     expect(app.length).toBeGreaterThan(50);
     for (const route of lang) {
       expect(isLangRootPath(route), `app/[lang] ${route}`).toBe(true);

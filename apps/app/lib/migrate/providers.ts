@@ -191,7 +191,7 @@ export const API_PROVIDERS: Record<ApiProviderId, ApiProvider> = {
     integration: "uniqode",
     connect: "api_key",
     website: "https://www.uniqode.com",
-    logo: "/compare/uniqode.svg",
+    logo: "/integrations/uniqode.svg",
     // Uniqode's own short domains (its API's `domain` field).
     sharedDomains: ["qrcodes.pro", "qr.tapnscan.me"],
     capabilities: {
@@ -216,7 +216,7 @@ export const FILE_PROVIDERS: Record<FileProviderId, FileProvider> = {
     kind: "file",
     name: "QR Code Generator PRO",
     website: "https://www.qr-code-generator.com",
-    logo: "/compare/qr-code-generator-pro.png",
+    logo: "/integrations/qr-code-generator-pro.png",
     export: "none",
     exportSteps: [
       "QR Code Generator PRO doesn't document an export of your code list. Make a spreadsheet with one row per code: Name, Short URL and Destination URL (copy them from the code details in your dashboard).",
@@ -235,7 +235,7 @@ export const FILE_PROVIDERS: Record<FileProviderId, FileProvider> = {
     kind: "file",
     name: "Uniqode",
     website: "https://www.uniqode.com",
-    logo: "/compare/uniqode.svg",
+    logo: "/integrations/uniqode.svg",
     export: "documented",
     exportSteps: [
       "In Uniqode, open QR Codes → Dynamic, select all codes, open the ⋯ menu and choose Export.",
@@ -254,7 +254,7 @@ export const FILE_PROVIDERS: Record<FileProviderId, FileProvider> = {
     kind: "file",
     name: "Flowcode",
     website: "https://www.flowcode.com",
-    logo: "/compare/flowcode.svg",
+    logo: "/integrations/flowcode.svg",
     export: "documented",
     exportSteps: [
       "Flowcode only exports codes that are in a folder, so move your codes into folders first.",
@@ -273,7 +273,7 @@ export const FILE_PROVIDERS: Record<FileProviderId, FileProvider> = {
     kind: "file",
     name: "QR TIGER",
     website: "https://www.qrcode-tiger.com",
-    logo: "/compare/qr-tiger.svg",
+    logo: "/integrations/qr-tiger.svg",
     export: "documented",
     exportSteps: [
       "In QR TIGER, open the My Account menu, pick a QR category (for example URL) and click Download QR List.",
@@ -292,7 +292,7 @@ export const FILE_PROVIDERS: Record<FileProviderId, FileProvider> = {
     kind: "file",
     name: "ME-QR",
     website: "https://me-qr.com",
-    logo: "/compare/me-qr.svg",
+    logo: "/integrations/me-qr.svg",
     export: "none",
     exportSteps: [
       "ME-QR doesn't offer an export of your code list. Make a spreadsheet with Name, QR link and Destination URL for each code from your ME-QR account.",
@@ -310,7 +310,7 @@ export const FILE_PROVIDERS: Record<FileProviderId, FileProvider> = {
     kind: "file",
     name: "TinyURL",
     website: "https://tinyurl.com",
-    logo: "/compare/tinyurl.png",
+    logo: "/integrations/tinyurl.png",
     export: "unverified",
     exportSteps: [
       "TinyURL lists CSV export as a paid-plan feature. Export your links as CSV from your TinyURL dashboard.",
@@ -328,7 +328,7 @@ export const FILE_PROVIDERS: Record<FileProviderId, FileProvider> = {
     kind: "file",
     name: "Hovercode",
     website: "https://hovercode.com",
-    logo: "/compare/hovercode.svg",
+    logo: "/integrations/hovercode.svg",
     export: "unverified",
     exportSteps: [
       "Hovercode lists CSV exports on its Business plans. Export your codes as CSV from Hovercode.",
@@ -346,7 +346,7 @@ export const FILE_PROVIDERS: Record<FileProviderId, FileProvider> = {
     kind: "file",
     name: "Scanova",
     website: "https://scanova.io",
-    logo: "/compare/scanova.svg",
+    logo: "/integrations/scanova.svg",
     export: "unverified",
     exportSteps: [
       "Export your codes as CSV from Scanova (it emails a download link that works for 24 hours).",

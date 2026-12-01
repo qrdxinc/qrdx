@@ -2,9 +2,8 @@ import { type InferPageType, loader } from "fumadocs-core/source";
 import { changelog, legal } from "@/.source/server";
 
 // The app's MDX content (source.config.ts): the legal pages and the
-// changelog, which the dashboard's "What's new" reads. The marketing pages'
-// collections (the blog, comparisons and customer stories) are in
-// lib/marketing-content-source.ts. The docs are the docs site's (apps/docs).
+// changelog, which the dashboard's "What's new" reads. The docs are the docs
+// site's (apps/docs).
 
 export const legalSource = loader({
   baseUrl: "/legal",

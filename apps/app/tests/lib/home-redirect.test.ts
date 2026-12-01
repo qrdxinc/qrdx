@@ -20,13 +20,14 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { isHomePath, isLandingPath, LANDING_PATH } from "@/lib/home-path";
 
 describe("isHomePath", () => {
-  // "/en" is the route the home page prerenders as (and redirects to /).
-  it.each(["/", "/en"])("is the home page: %s", (path) => {
+  it.each(["/"])("is the home page: %s", (path) => {
     expect(isHomePath(path)).toBe(true);
   });
 
   it.each([
-    // The languages' roots redirect to / before anything reads them.
+    // The languages' roots, English's /en included, redirect to / before
+    // anything reads them.
+    "/en",
     "/es",
     "/es/",
     "/pt-br",

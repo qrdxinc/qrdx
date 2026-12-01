@@ -1,37 +1,8 @@
 // Content that loads as it nears the screen (components/infinite/deferred):
 // one request for every chunk asked for at once, results kept for the
-// session, and every chunk of the /templates gallery and the /community
-// wall loaded exactly once.
+// session, and every chunk of the /community wall loaded exactly once.
 import { describe, expect, it, vi } from "vitest";
-
-vi.mock(
-  "next-intl/server",
-  async () => (await import("../support/intl")).intlServer,
-);
-// next/font only works inside Next's compiler.
-vi.mock("next/font/google", () => {
-  const font = (options: { variable: string }) => ({
-    className: "",
-    variable: `font-var${options.variable}`,
-    style: { fontFamily: "" },
-  });
-  return {
-    Bricolage_Grotesque: font,
-    Cormorant_Garamond: font,
-    DM_Sans: font,
-    Fraunces: font,
-    Instrument_Serif: font,
-    Space_Grotesk: font,
-  };
-});
-
-import {
-  EAGER_CARDS,
-  parseChunkKey,
-} from "@/app/[lang]/(home)/templates/_lib/gallery";
-import { loadTemplateCards } from "@/app/[lang]/(home)/templates/actions";
 import { createChunkLoader } from "@/components/infinite/deferred";
-import { listTemplateDemos } from "@/lib/landing/demo";
 import {
   COMMUNITY_WALL,
   chunkRows,
@@ -75,44 +46,6 @@ describe("createChunkLoader", () => {
     });
     await expect(broken.load("a")).rejects.toThrow("offline");
     expect(broken.cached("a")).toBeUndefined();
-  });
-});
-
-describe("/templates cards", () => {
-  const demos = listTemplateDemos();
-  const types = [...new Set(demos.map((demo) => demo.template.type))];
-
-  it("load every template once: the first screen's on the server, the rest by chunk", async () => {
-    // The page's chunks: the first section from EAGER_CARDS on, the others
-    // from their first card.
-    let left = EAGER_CARDS;
-    const keys = types.flatMap((type) => {
-      const count = demos.filter((demo) => demo.template.type === type).length;
-      const drawn = Math.min(left, count);
-      left -= drawn;
-      return drawn < count ? [`${type}:${drawn}`] : [];
-    });
-    const chunks = await loadTemplateCards("en", keys);
-    expect(Object.keys(chunks).sort()).toEqual([...keys].sort());
-    const loaded = keys.reduce((sum, key) => {
-      const chunk = parseChunkKey(key);
-      if (!chunk) throw new Error(key);
-      return (
-        sum +
-        demos.filter((demo) => demo.template.type === chunk.type).length -
-        chunk.offset
-      );
-    }, 0);
-    expect(loaded + EAGER_CARDS).toBe(demos.length);
-  });
-
-  it("leave out keys and languages that name nothing", async () => {
-    expect(
-      await loadTemplateCards("en", ["nope:0", "links:99", "LINKS:0", "x"]),
-    ).toEqual({});
-    expect(await loadTemplateCards("xx", [`${types[0]}:0`])).toEqual({});
-    expect(parseChunkKey("menu:3")).toEqual({ type: "menu", offset: 3 });
-    expect(parseChunkKey("menu:-1")).toBeNull();
   });
 });
 

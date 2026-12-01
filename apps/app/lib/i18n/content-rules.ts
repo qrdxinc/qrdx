@@ -8,26 +8,6 @@ import { mainNav, settingsNav } from "@/components/app-shell/nav-config";
 import { CONTENT_CATEGORIES, CONTENT_TYPES_METADATA } from "@/types/qr-content";
 import type { ContentRules } from "./content";
 
-/** lib/qr-types-content.ts: the payload format and example are what the code encodes. */
-export const QR_TYPE_RULES: ContentRules = {
-  skip: ["format", "example", "hosted"],
-};
-
-/** lib/qr-types-content-hosted: the demo template and static type are ids. */
-export const HOSTED_TYPE_RULES: ContentRules = {
-  skip: ["demo", "staticType"],
-};
-
-/** lib/landing/page-codes: only the tile label is copy; frames carry the drawn call to action. */
-export const PAGE_CODE_RULES: ContentRules = {
-  skip: ["preset", "frame", "sample"],
-};
-
-/** lib/barcode formats and files: symbology and file-type names stay as they are. */
-export const BARCODE_CONTENT_RULES: ContentRules = {
-  skip: ["label", "mime", "example", "detectorFormats"],
-};
-
 /** Page templates: names and descriptions only; demo blocks are sample pages. */
 export const TEMPLATE_RULES: ContentRules = {
   skip: ["blocks", "theme", "template"],

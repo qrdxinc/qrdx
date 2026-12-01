@@ -10,9 +10,12 @@
 // The pages move in groups (the blog first; comparisons, SEO pages and the
 // home page later), so the list is a map of group → path prefixes. A group
 // is on while SITE_ORIGIN is set and SITE_ZONE_GROUPS is unset or names it,
-// so traffic moves one group at a time with an environment change and a
-// redeploy, and moves back the same way. An opt-in group
-// (SITE_OPT_IN_GROUPS) is on only while SITE_ZONE_GROUPS names it.
+// so traffic moved one group at a time with an environment change and a
+// redeploy. An opt-in group (SITE_OPT_IN_GROUPS) is on only while
+// SITE_ZONE_GROUPS names it. Since the marketing pages left this repository
+// (1 Dec 2026), this app keeps none of them but the legal pages, /llms.txt
+// and /index.md, so with SITE_ORIGIN set any other group that's off is a 404
+// here.
 //
 // Unlike the console, these pages are public: no session check, and the
 // main app adds no cache rules of its own, so the zone's own Cache-Control
@@ -63,10 +66,7 @@ export const SITE_GROUPS = {
   changelog: ["/changelogs"],
   /** The free tools: /tools and its tools (bulk, print size, scan checker). */
   tools: ["/tools"],
-  /**
-   * The product pages. /custom-domain-qr-codes and /qr-code-tracking are
-   * the site's alone: this app has no page there (a 404 without the site).
-   */
+  /** The product pages. */
   products: [
     "/dynamic-qr-code",
     "/qr-code-api",
@@ -152,22 +152,19 @@ export const SITE_GROUPS = {
     "/hi/barcode-generator",
   ],
   /**
-   * The press kit: /press and its Open Graph image. The site's alone: this
-   * app has no page there (a 404 without the site). Opt-in
-   * (SITE_OPT_IN_GROUPS), so it changes nothing until SITE_ZONE_GROUPS
-   * names it.
+   * The press kit: /press and its Open Graph image. Opt-in
+   * (SITE_OPT_IN_GROUPS): on only while SITE_ZONE_GROUPS names it.
    */
   press: ["/press"],
   /**
    * The customer stories: /customers, each story's page and their Open
-   * Graph images. Opt-in (SITE_OPT_IN_GROUPS), so it changes nothing until
-   * SITE_ZONE_GROUPS names it; off, this app serves its own pages there.
+   * Graph images. Opt-in (SITE_OPT_IN_GROUPS), like press.
    */
   customers: ["/customers"],
   /**
    * The chat bots' pages: /slack, /telegram and /discord, with their Open
-   * Graph images. Adding a bot to a workspace stays in this app's settings.
-   * Opt-in (SITE_OPT_IN_GROUPS), like customers.
+   * Graph images. Adding a bot to a workspace stays in this app's
+   * settings. Opt-in (SITE_OPT_IN_GROUPS), like press.
    */
   bots: ["/slack", "/telegram", "/discord"],
   /**
@@ -177,8 +174,9 @@ export const SITE_GROUPS = {
    * (/sitemap-site.xml, SITE_SITEMAPS). Each path alone. While it's on,
    * next.config.ts also sends agents that ask for Markdown on / and
    * /pricing straight to the site's /index.md and /pricing.md. Opt-in
-   * (SITE_OPT_IN_GROUPS), like customers; off, this app answers all four
-   * (/sitemap-site.xml is a 404 without the site).
+   * (SITE_OPT_IN_GROUPS), like press. Off with SITE_ORIGIN set, this app
+   * answers /llms.txt and /index.md itself, and /pricing.md and
+   * /sitemap-site.xml are 404s.
    */
   agents: [
     { path: "/llms.txt" },
@@ -231,8 +229,8 @@ export const SITE_OPT_IN_GROUPS: readonly SiteGroup[] = [
 ];
 
 /**
- * The English-only pages of this app (route paths, as in
- * @repo/i18n/localized-paths.json `englishOnly`) whose translated URLs a
+ * The English-only pages (route paths, as in @repo/i18n/localized-paths.json
+ * `englishOnly` or `englishOnlyOutside`) whose translated URLs a
  * group serves: while it's on, next.config.ts doesn't redirect them to the
  * English page (siteTranslatedPaths). Together, the paths are
  * @repo/i18n/paths SITE_TRANSLATED_PATHS (tests/lib/site-zone.test.ts).

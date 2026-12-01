@@ -879,21 +879,12 @@ async function testSeo() {
     return [problems.length === 0, problems.join(", ") || `${items} items`];
   });
 
-  // Open Graph images as pages declare them, plus the root routes.
-  const blogPost = (await sitemapPaths()).find((p) =>
-    /^\/blog\/(?!category\/|author)[^/]+$/.test(p),
-  );
-  const customerStory = (await sitemapPaths()).find((p) =>
-    /^\/customers\/[^/]+$/.test(p),
-  );
-  // Without the site, this app's own pages (the marketing pages are on
-  // qrdx.dev).
+  // Open Graph images as pages declare them, plus the root routes. Without
+  // the site, this app's own pages (the marketing pages are on qrdx.dev).
   const ogPages = (await withoutSite())
     ? ["/playground", "/mcp", "/community"]
     : ["/", "/pricing", "/plugins"];
   if (await servesDocs()) ogPages.push("/docs/dynamic-qr-codes");
-  if (blogPost) ogPages.push(blogPost);
-  if (customerStory) ogPages.push(customerStory, "/customers");
   for (const pagePath of ogPages) {
     await check("seo", `og:image ${pagePath}`, async () => {
       const html = await (await get(pagePath)).text();
@@ -1588,15 +1579,14 @@ async function testI18n(page: Page) {
       `${response.status} ${response.headers.get("location")}`,
     ];
   });
-  // The marketing pages are English only: their old translated URLs
-  // redirect to the English page, query kept, permanently (308), as do the
-  // English-only pages outside app/[lang] (the blog, the comparisons' pages,
-  // the legal pages): /es/blog → /blog, never a 404. The generator pages
-  // the site can serve in every language redirect with a 307 while their
-  // group is off; while it's on (named in SITE_ZONE_GROUPS with SITE_ORIGIN
-  // set for this run as for the server), those URLs are the site's pages.
-  // Without the site they go to qrdx.dev as they are (siteOriginRedirects),
-  // where the site translates them.
+  // The marketing pages and the legal pages are English only (none is under
+  // app/[lang] any more): their old translated URLs redirect to the English
+  // page, query kept, permanently (308): /es/blog → /blog, never a 404. The
+  // generator pages the site can serve in every language redirect with a 307
+  // while their group is off; while it's on (named in SITE_ZONE_GROUPS with
+  // SITE_ORIGIN set for this run as for the server), those URLs are the
+  // site's pages. Without the site they go to qrdx.dev as they are
+  // (siteOriginRedirects), where the site translates them.
   const siteless = await withoutSite();
   const siteTranslated = siteTranslatedPaths(
     process.env.SITE_ORIGIN,

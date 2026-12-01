@@ -357,9 +357,12 @@ describe("next.config.ts", () => {
       },
     );
 
-    it("keeps /home this app's home page while the home group is off", async () => {
-      const response = await resolve(blogOnly, "https://qrdx.dev/home");
-      expect(getRewrittenUrl(response)).toBe("https://qrdx.dev/en");
+    it("redirects / and /home nowhere while the home group is off: this app has no home page", async () => {
+      for (const path of ["/", "/home"]) {
+        const response = await resolve(blogOnly, `https://qrdx.dev${path}`);
+        expect(getRedirectUrl(response), path).toBeNull();
+        expect(getRewrittenUrl(response), path).toBeNull();
+      }
     });
   });
 });
