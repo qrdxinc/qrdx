@@ -14,12 +14,17 @@
 // there at full size, so a dark module keeps its mean darkness; lighter
 // layers sit inside it and darker layers (a lower edge, a drop shadow, the
 // side faces) reach only a fraction of a module into the light gaps, less
-// than the shadow look's largest shift. tests/catalog-finish.test.ts
-// decodes every finish with a spread of body patterns and colours at 4, 6
-// and 9 px per module through the camera model and in sharp renders, with
-// jsQR and ZXing. The finder eyes take the finish inside their own
-// outlines (eye-finish.tsx), and with a few eye pairs the finish isn't
-// drawn at all (FLAT_FINISH_EYE_PAIRS, below).
+// than the shadow look's largest shift. The shades on a dot stay within
+// FINISH_LUMA_RANGE grey levels of each other, so decoders see one tone
+// there however large the image, and the alignment patterns take no layer
+// that reaches into the gaps. tests/catalog-finish.test.ts decodes every
+// finish with a spread of body patterns and colours at 4, 6 and 9 px per
+// module through the camera model and in sharp renders, with jsQR and
+// ZXing, and tests/catalog-finish-large.test.ts in sharp renders at 14 to
+// 42 px per module. The finder eyes take the finish inside their own
+// outlines (eye-finish.tsx), and with a few eye pairs and body patterns
+// the finish isn't drawn at all (FLAT_FINISH_EYE_PAIRS, FLAT_FINISH_BODIES,
+// below).
 import type {
   BodyPattern,
   ColorConfig,
@@ -75,6 +80,31 @@ const toLinear = (channel: number) => {
 /** The grey level (0 to 255) a camera reads for an opaque colour. */
 const luma = ({ r, g, b }: RGBAColor) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
+/** The grey level ZXing reads for it (its weights differ from jsQR's). */
+const zxingLuma = ({ r, g, b }: RGBAColor) => 0.299 * r + 0.587 * g + 0.114 * b;
+
+/** How many grey levels apart two opaque colours read, by either decoder. */
+const greyDistance = (a: RGBAColor, b: RGBAColor) =>
+  Math.max(Math.abs(luma(a) - luma(b)), Math.abs(zxingLuma(a) - zxingLuma(b)));
+
+/**
+ * How far apart (grey levels, 0 to 255) the shades drawn inside a dot may
+ * be. jsQR and ZXing threshold each 8 × 8 pixel block of the image against
+ * the blocks around it and treat a block whose levels span 24 or less as
+ * one tone. A lighter layer further from the colour than that, deep in a
+ * run of dark modules, set a threshold of its own and read as light once a
+ * module was wider than the few blocks they average over: gloss, clay,
+ * keycap and studs lost reads of codes the flat body reads, from 24 px per
+ * module (35 px in black; 14 px and ZXing at 9 px with dark brown dots) in
+ * sharp renders (tests/catalog-finish-large.test.ts, 1 Dec 2026). The
+ * darker and lighter shades of gloss, clay, keycap and studs stay within
+ * this of each other (insideShades; gloss's lower edge is drawn just below
+ * the dot, touching it). Clay's drop shadow and the blocks' side faces,
+ * drawn only in the light gaps, keep their full step. The finder eyes keep
+ * to the same line (eye-finish.tsx EYE_LUMA_RANGE).
+ */
+export const FINISH_LUMA_RANGE = 20;
+
 /** WCAG relative luminance of an opaque colour. */
 const luminance = ({ r, g, b }: RGBAColor) =>
   0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
@@ -128,12 +158,12 @@ function fitShade(
   }
   const lch = rgbToOklch(parsed);
   const at = (l: number) => oklchToRgb({ ...lch, l });
-  const own = luma(flatten(parsed, WHITE));
+  const own = flatten(parsed, WHITE);
   const readable = (rgb: RGBAColor) => {
     const shown = flatten({ ...rgb, a: parsed.a }, WHITE);
     return (
       contrastWith(shown, backgrounds) >= FINISH_CONTRAST_MIN &&
-      Math.abs(luma(shown) - own) <= lumaRange
+      greyDistance(shown, own) <= lumaRange
     );
   };
   const target = Math.min(1, Math.max(0, lch.l + delta));
@@ -236,10 +266,91 @@ export interface FinishPaints {
 }
 
 /**
+ * Finishes that draw a darker and a lighter shade on the dot: gloss's lower
+ * edge sits just outside it but touches it, so it counts.
+ */
+const TWO_INSIDE: readonly ModuleFinish[] = [
+  "gloss",
+  "clay",
+  "keycap",
+  "studs",
+];
+
+/** How many grey levels from `color` a shade of it shows, over white. */
+function shadeDistance(shade: string, color: string): number {
+  const a = parseColor(shade);
+  const b = parseColor(color);
+  return a && b ? greyDistance(flatten(a, WHITE), flatten(b, WHITE)) : 0;
+}
+
+/**
+ * Grey level (either decoder's) above which clay's and keycap's shades keep
+ * to FINISH_LUMA_RANGE_LIGHT instead. Their lighter middle covers 60% of
+ * the dot, on a dot drawn in the darker shade: in large sharp images jsQR
+ * gives a block of it, next to a mostly dark block with a sliver of light
+ * at a dot's edge, half its own level as a threshold, and in a dot this
+ * light that low threshold spreads through the dark modules around it,
+ * which then read as light. Greys up to 45 read every sharp render at 24
+ * to 48 px per module with 20 levels; from 55 up, clay and keycap missed
+ * more renders the lighter the dots (1 in 200 at 55, 18 at 85), and
+ * within 8 levels only the stitch, which doesn't take clay, still missed
+ * (tests/catalog-finish-large.test.ts, 1 Dec 2026). Gloss's spot and the
+ * studs, under half the dot, read with 20 levels at every grey.
+ */
+const FINISH_DARK_GREY_MAX = 45;
+/** The shade range of clay and keycap on dots lighter than that. */
+const FINISH_LUMA_RANGE_LIGHT = 8;
+
+/** The grey level a colour shows over white, the higher of the decoders'. */
+function greyOf(color: string): number {
+  const parsed = parseColor(color);
+  if (!parsed) {
+    return 0;
+  }
+  const shown = flatten(parsed, WHITE);
+  return Math.max(luma(shown), zxingLuma(shown));
+}
+
+/** The grey levels `finish`'s shades on a dot of `color` keep to. */
+function insideRange(finish: ModuleFinish, color: string): number {
+  return (finish === "clay" || finish === "keycap") &&
+    greyOf(color) > FINISH_DARK_GREY_MAX
+    ? FINISH_LUMA_RANGE_LIGHT
+    : FINISH_LUMA_RANGE;
+}
+
+/**
+ * The darker and lighter shades of `color` drawn inside a dot, within
+ * `range` grey levels of each other: half of it each, and what one can't
+ * use goes to the other (black can't darken, so its highlight takes all
+ * of it; white can't lighten).
+ */
+function insideShades(
+  color: string,
+  backgrounds: RGBAColor[],
+  range: number
+): { light: string; dark: string } {
+  const half = range / 2;
+  let dark = fitShade(color, -DARK_STEP, backgrounds, half);
+  const light = fitShade(
+    color,
+    LIGHT_STEP,
+    backgrounds,
+    range - shadeDistance(dark, color)
+  );
+  const lightDistance = shadeDistance(light, color);
+  if (lightDistance < half) {
+    dark = fitShade(color, -DARK_STEP, backgrounds, range - lightDistance);
+  }
+  return { light, dark };
+}
+
+/**
  * The paints a finish draws `fgColor` with on `bgColor`, or null when no
  * finish is drawn: `finish` is flat or unset, or the modules are filled
  * with a picture. With `lumaRange`, every shade also stays within that many
- * grey levels (0 to 255) of the colour (the finder eyes, eye-finish.tsx).
+ * grey levels (0 to 255) of the colour (the finder eyes, eye-finish.tsx);
+ * without it, the shades drawn inside the dots do (FINISH_LUMA_RANGE).
  */
 export function finishPaints(
   finish: ModuleFinish | undefined,
@@ -252,12 +363,29 @@ export function finishPaints(
   }
   const fg = normalizeColorConfig(fgColor, DEFAULT_FGCOLOR);
   const backgrounds = backgroundsOf(bgColor);
-  const shade = (delta: number) => (color: string) =>
-    fitShade(color, delta, backgrounds, lumaRange);
-  const light = shadePaint(fg, shade(LIGHT_STEP));
-  const dark = shadePaint(fg, shade(-DARK_STEP));
+  const shade = (delta: number, range: number | undefined) => (color: string) =>
+    fitShade(color, delta, backgrounds, range);
+  let light: ColorConfig | null;
+  let dark: ColorConfig | null;
+  if (lumaRange === undefined && TWO_INSIDE.includes(finish)) {
+    // The dots: both shades inside, within FINISH_LUMA_RANGE of each other
+    const pairs = new Map<string, { light: string; dark: string }>();
+    const pair = (color: string) => {
+      let shades = pairs.get(color);
+      if (!shades) {
+        shades = insideShades(color, backgrounds, insideRange(finish, color));
+        pairs.set(color, shades);
+      }
+      return shades;
+    };
+    light = shadePaint(fg, (color) => pair(color).light);
+    dark = shadePaint(fg, (color) => pair(color).dark);
+  } else {
+    light = shadePaint(fg, shade(LIGHT_STEP, lumaRange));
+    dark = shadePaint(fg, shade(-DARK_STEP, lumaRange));
+  }
   const sideStep = lightnessOf(fg) < SIDE_FLIP ? SIDE_STEP : -SIDE_STEP;
-  const side = shadePaint(fg, shade(sideStep));
+  const side = shadePaint(fg, shade(sideStep, lumaRange));
   if (!(light && dark && side)) {
     return null;
   }
@@ -433,15 +561,22 @@ function darkCells(
 }
 
 /**
+ * Which modules a body path draws: all of them, the data modules only, or
+ * the alignment patterns only (full-size squares, as flat).
+ */
+type BodyPart = "all" | "data" | "alignment";
+
+/**
  * The whole body as one path: every dark module in `pattern` at `scale`
  * (clamped to the pattern's decode floor unless `exact`), alignment
- * patterns as squares (full size unless `exact`).
+ * patterns as squares (full size unless `exact`); or only one `part`.
  */
 function bodyPath(
   modules: Modules,
   geometry: BodyGeometry,
   scale: number,
-  exact: boolean
+  exact: boolean,
+  part: BodyPart = "all"
 ): string {
   const { margin, pixelSize: cell, pattern, plain } = geometry;
   if (isShapedBodyPattern(pattern)) {
@@ -455,11 +590,17 @@ function bodyPath(
       order: geometry.order,
       exactScale: exact,
     });
-    return shapes.join("") + solid.join("");
+    return (
+      (part === "alignment" ? "" : shapes.join("")) +
+      (part === "data" ? "" : solid.join(""))
+    );
   }
   const unit = cell * (exact ? scale : clampModuleScale(scale, pattern));
   const parts: string[] = [];
   for (const { x, y, cx, cy, alignment } of darkCells(modules, geometry)) {
+    if (alignment ? part === "data" : part === "alignment") {
+      continue;
+    }
     if (alignment) {
       const side = exact ? unit : cell;
       parts.push(rect(cx - side / 2, cy - side / 2, side, side));
@@ -470,7 +611,57 @@ function bodyPath(
   return parts.join("");
 }
 
-/** One circle per dark module, `r` modules wide, shifted by (dx, dy) modules. */
+/**
+ * The blocks' side faces of each alignment pattern, drawn on its outside
+ * only: the 5 × 5 pattern swept `depth` modules down and right, less the
+ * pattern itself, so its rings stay flat.
+ */
+function alignmentSidePath(
+  modules: Modules,
+  geometry: BodyGeometry,
+  depth: number
+): string {
+  if (geometry.plain) {
+    return "";
+  }
+  const size = modules.length;
+  const isAlignment = alignmentMask(size);
+  const { margin, pixelSize: cell } = geometry;
+  const w = 5 * cell;
+  const d = depth * cell;
+  const parts: string[] = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      // The pattern's top-left module, drawn in this colour
+      if (
+        !isAlignment(x, y) ||
+        isAlignment(x - 1, y) ||
+        isAlignment(x, y - 1) ||
+        (geometry.only && !geometry.only(x, y))
+      ) {
+        continue;
+      }
+      const x0 = (x + margin) * cell;
+      const y0 = (y + margin) * cell;
+      parts.push(
+        polygon([
+          [x0 + w, y0],
+          [x0 + w + d, y0 + d],
+          [x0 + w + d, y0 + w + d],
+          [x0 + d, y0 + w + d],
+          [x0, y0 + w],
+          [x0 + w, y0 + w],
+        ])
+      );
+    }
+  }
+  return parts.join("");
+}
+
+/**
+ * One circle per dark data module, `r` modules wide, shifted by (dx, dy)
+ * modules.
+ */
 function studPath(
   modules: Modules,
   geometry: BodyGeometry,
@@ -480,6 +671,7 @@ function studPath(
 ): string {
   const cell = geometry.pixelSize;
   return darkCells(modules, geometry)
+    .filter(({ alignment }) => !alignment)
     .map(({ cx, cy }) => circle(cx + dx * cell, cy + dy * cell, r * cell))
     .join("");
 }
@@ -508,6 +700,8 @@ interface Layer {
   shift?: Point;
   /** Part of the dark footprint (the halo and the shadow look copy it) */
   footprint: boolean;
+  /** Drawn in the light gaps, under every colour's dots (a palette) */
+  gap?: boolean;
 }
 
 /** How far a gloss module's darker lower edge shows, in modules. */
@@ -542,18 +736,45 @@ function finishLayers(
 ): Layer[] {
   const { pattern } = geometry;
   const base = clampModuleScale(moduleScale, pattern);
+  // Every layer but the base leaves the alignment patterns out, and they
+  // are drawn flat, in the module colour: like a finder eye, an alignment
+  // pattern is found by the runs across its rings, and with depth drawn
+  // into its light ring, or a lighter middle in each of its modules, jsQR
+  // took a spot in the data for it and missed sharp renders from 14 px per
+  // module (blocks, light on dark) and from 24 px (blocks with star, stitch
+  // and other dots; clay and keycap in mid-tones)
+  // (tests/catalog-finish-large.test.ts, 1 Dec 2026). Under blocks it is
+  // moved down and right by a quarter of the depth, with side faces that
+  // deep on its outside only (alignmentSidePath): left where it was, off
+  // the dots around it, whose depth moves them, the camera model lost a
+  // read at 6 px per module with a centre logo (tests/catalog-finish.test.ts);
+  // moved by half the depth, jsQR missed large renders of circle,
+  // circle-mixed and star dots at 42 px per module
   const body = (scale: number, exact: boolean) =>
-    bodyPath(modules, geometry, scale, exact);
-  // The base layer at full size, with a palette colour's overlaps
-  const top = () => body(base, false) + overlap;
+    bodyPath(modules, geometry, scale, exact, "data");
+  // The base layer at full size, alignment patterns included, with a
+  // palette colour's overlaps
+  const top = () => bodyPath(modules, geometry, base, false) + overlap;
+  // The data modules at full size, for a base drawn in a shade (clay,
+  // keycap), and the alignment patterns flat over it
+  const shadedTop = () => body(base, false) + overlap;
+  const alignment: Layer = {
+    d: bodyPath(modules, geometry, base, false, "alignment"),
+    footprint: true,
+  };
+  // A layer that reaches into the light gaps: gloss's lower edge, clay's
+  // drop shadow, the blocks' side faces
+  const gaps = (margin = geometry.margin) =>
+    bodyPath(modules, { ...geometry, margin }, base, false, "data");
   switch (finish) {
     case "gloss":
       return [
         {
-          d: body(base, false),
+          d: gaps(),
           fill: fills.dark,
           shift: [0, GLOSS_EDGE],
           footprint: false,
+          gap: true,
         },
         { d: top(), footprint: true },
         {
@@ -568,12 +789,14 @@ function finishLayers(
       // module reads as dark as the flat one
       return [
         {
-          d: body(base, false),
+          d: gaps(),
           fill: fills.shadow,
           shift: CLAY_SHADOW,
           footprint: true,
+          gap: true,
         },
-        { d: top(), fill: fills.dark, footprint: true },
+        { d: shadedTop(), fill: fills.dark, footprint: true },
+        alignment,
         {
           d: body(base * CLAY_CENTRE, true),
           fill: fills.light,
@@ -589,7 +812,8 @@ function finishLayers(
       // (circle and message frames, palettes) that the flat code makes
       // (tests/catalog-finish-eyes-keycap.test.ts, 1 Dec 2026)
       return [
-        { d: top(), fill: fills.dark, footprint: true },
+        { d: shadedTop(), fill: fills.dark, footprint: true },
+        alignment,
         {
           d: body(base * KEYCAP_TOP, true),
           fill: fills.light,
@@ -630,28 +854,44 @@ function finishLayers(
       const sweep: string[] = [];
       for (let step = BLOCK_STEPS; step >= 1; step--) {
         const shift = (BLOCK_DEPTH * step) / BLOCK_STEPS;
-        sweep.push(
-          bodyPath(
-            modules,
-            { ...geometry, margin: geometry.margin + shift },
-            base,
-            false
-          )
-        );
+        sweep.push(gaps(geometry.margin + shift));
       }
+      // The alignment patterns: flat, moved down and right by a quarter of
+      // the depth, with side faces that deep (alignmentSidePath)
+      const lift = BLOCK_DEPTH / 4;
       return [
-        { d: sweep.join(""), fill: fills.side, footprint: true },
-        { d: top(), footprint: true },
+        {
+          d:
+            sweep.join("") +
+            alignmentSidePath(
+              modules,
+              { ...geometry, margin: geometry.margin + lift },
+              lift
+            ),
+          fill: fills.side,
+          footprint: true,
+          gap: true,
+        },
+        { d: shadedTop(), footprint: true },
+        { ...alignment, shift: [lift, lift] },
       ];
     }
     default:
-      return [{ d: body(base, false), footprint: true }];
+      return [{ d: top(), footprint: true }];
   }
 }
 
 export interface FinishedBody {
   /** The layers to draw where the flat body was, inside the body's fill group */
   layers: QRNode[];
+  /**
+   * `layers` split in two: the ones drawn in the light gaps (gloss's lower
+   * edge, clay's drop shadow, the blocks' side faces), which carry their
+   * own fill, and the rest. A palette draws every colour's `under` before
+   * any colour's `over`, so no colour's depth lands on another's dots.
+   */
+  under: QRNode[];
+  over: QRNode[];
   /** The dark footprint, unfilled, for the halo and the shadow look */
   silhouette: QRNode[];
 }
@@ -707,15 +947,18 @@ export function renderFinishedBody(
       ? compact`translate(${shift[0] * cell},${shift[1] * cell})`
       : undefined;
   const key = options.plain ? "decoration" : "body";
+  const nodes = layers.map((layer, index) => (
+    <path
+      d={layer.d}
+      key={`${key}-${options.finish}-${index}`}
+      transform={translate(layer.shift)}
+      {...layer.fill}
+    />
+  ));
   return {
-    layers: layers.map((layer, index) => (
-      <path
-        d={layer.d}
-        key={`${key}-${options.finish}-${index}`}
-        transform={translate(layer.shift)}
-        {...layer.fill}
-      />
-    )),
+    layers: nodes,
+    under: nodes.filter((_node, index) => layers[index]?.gap),
+    over: nodes.filter((_node, index) => !layers[index]?.gap),
     silhouette: layers
       .filter((layer) => layer.footprint)
       .map((layer, index) => (
@@ -777,6 +1020,79 @@ export function finishEyePair(
   return null;
 }
 
+// ── Body patterns ──────────────────────────────────────────────────────────
+
+/**
+ * Body patterns a finish isn't drawn on: the dots and the eyes stay flat,
+ * so the code reads as it does flat. Leaf dots meet at their rounded
+ * corners with slivers of light between them, and stitches cross with
+ * slivers between their strokes; in large sharp images (35 px per module
+ * and up) clay's lighter middle, and keycap's on leaf, set jsQR's
+ * thresholds off there (see FINISH_DARK_GREY_MAX): on leaf with every
+ * colour lighter than black, on stitch with mid-tones even with the
+ * shades 8 grey levels apart (tests/catalog-finish-large.test.ts, 1 Dec
+ * 2026). With the shades that large images need, clay lost a camera read
+ * of light small-square dots on a dark background at 4 px per module, and
+ * blocks one of light diamond dots with the alignment pattern drawn flat
+ * (tests/catalog-finish.test.ts).
+ */
+export const FLAT_FINISH_BODIES: Record<
+  Exclude<ModuleFinish, "flat">,
+  readonly BodyPattern[]
+> = {
+  gloss: [],
+  clay: ["leaf", "stitch", "small-square"],
+  keycap: ["leaf"],
+  studs: [],
+  blocks: ["diamond"],
+};
+
+/**
+ * True when `finish` is drawn on dots of `bodyPattern` (the default
+ * circle when unset; a retired pattern as the one it draws as), false
+ * when it isn't drawn there (FLAT_FINISH_BODIES) or there is no finish.
+ */
+export function finishDrawnOn(
+  finish: ModuleFinish | undefined,
+  bodyPattern: BodyPattern | undefined
+): boolean {
+  if (!finish || finish === "flat") {
+    return false;
+  }
+  const body = withdrawnFallback(
+    WITHDRAWN_BODY_PATTERNS,
+    bodyPattern ?? "circle"
+  );
+  return !FLAT_FINISH_BODIES[finish].includes(body);
+}
+
+// ── Palettes ───────────────────────────────────────────────────────────────
+
+/**
+ * True unless `fgColor` is a palette a finish isn't drawn on: one with a
+ * colour lighter than FINISH_DARK_GREY_MAX, or with colours more than
+ * FINISH_LUMA_RANGE grey levels apart. Neighbouring dots of two colours
+ * further apart than that are already two tones to a decoder, and a
+ * finish's shades on top of them set jsQR's thresholds off in large sharp
+ * images: a palette of navy tones (greys 22 to 78) missed with gloss, clay
+ * and blocks at 42 px per module, and black dots among dark violet and
+ * indigo ones (greys 0 to 31) with gloss and studs at 35, while dark slate
+ * tones (greys 22 to 40) read every render (tests/catalog-finish-large.test.ts,
+ * 1 Dec 2026). The code is then drawn flat, dots and eyes.
+ */
+export function finishDrawnOnPaint(fgColor: ColorConfig | undefined): boolean {
+  const normalized = normalizeColorConfig(fgColor, DEFAULT_FGCOLOR);
+  if (normalized.type !== "palette") {
+    return true;
+  }
+  const greys = normalized.colors.map(greyOf);
+  const lightest = Math.max(...greys);
+  return (
+    lightest <= FINISH_DARK_GREY_MAX &&
+    lightest - Math.min(...greys) <= FINISH_LUMA_RANGE
+  );
+}
+
 // ── Risk ───────────────────────────────────────────────────────────────────
 
 export interface FinishRisk {
@@ -785,10 +1101,14 @@ export interface FinishRisk {
    * "eyes": the finish isn't drawn with one of the code's eye pairs
    * (FLAT_FINISH_EYE_PAIRS): with it, the finish cost reads the flat code
    * makes.
+   * "body": the finish isn't drawn on this body pattern
+   * (FLAT_FINISH_BODIES), for the same reason.
+   * "palette": the finish isn't drawn on this palette (finishDrawnOnPaint),
+   * for the same reason.
    * "contrast": the finish isn't visible, the dots' colour is already at or
    * past the contrast line, so no shade of it would be readable.
    */
-  reason: "picture" | "eyes" | "contrast";
+  reason: "picture" | "eyes" | "body" | "palette" | "contrast";
   message: string;
   fix: string;
 }
@@ -800,11 +1120,17 @@ export interface FinishRisk {
  * line (finishPaints), so a finish never costs a readable colour its
  * contrast; a colour that is already past the line gets no shade, and the
  * finish shows nothing. A finish isn't drawn either with an eye pair it
- * cost reads with (FLAT_FINISH_EYE_PAIRS; pass the code's eye shapes). Art
- * modes draw their own body and ignore the finish, which is no risk.
+ * cost reads with (FLAT_FINISH_EYE_PAIRS; pass the code's eye shapes) or
+ * on a body pattern or a palette it cost reads on (FLAT_FINISH_BODIES,
+ * finishDrawnOnPaint; pass `bodyPattern`). Art modes draw their own body
+ * and ignore the finish, which is no risk.
  */
 export function getFinishRisk(
-  props: Pick<QRProps, "finish" | "fgColor" | "bgColor" | "art"> & EyeShapeProps
+  props: Pick<
+    QRProps,
+    "finish" | "fgColor" | "bgColor" | "art" | "bodyPattern"
+  > &
+    EyeShapeProps
 ): FinishRisk | null {
   if (!props.finish || props.finish === "flat" || props.art) {
     return null;
@@ -823,6 +1149,24 @@ export function getFinishRisk(
       reason: "eyes",
       message: `The ${props.finish} finish isn't drawn with ${eye.outer} eye frames and ${eye.inner} centres: with them, scanners missed reads the flat code makes`,
       fix: "Pick another eye frame or centre to see the finish",
+    };
+  }
+  if (!finishDrawnOn(props.finish, props.bodyPattern)) {
+    const body = withdrawnFallback(
+      WITHDRAWN_BODY_PATTERNS,
+      props.bodyPattern ?? "circle"
+    );
+    return {
+      reason: "body",
+      message: `The ${props.finish} finish isn't drawn on ${body} dots: with them, scanners missed reads of large images that the flat code makes`,
+      fix: "Pick another dot shape to see the finish",
+    };
+  }
+  if (!finishDrawnOnPaint(props.fgColor)) {
+    return {
+      reason: "palette",
+      message: `The ${props.finish} finish isn't drawn on this palette: with colours this light or this far apart, scanners missed reads of large images that the flat code makes`,
+      fix: "Use dark palette colours close to each other, or one colour, to see the finish",
     };
   }
   const backgrounds = backgroundsOf(props.bgColor);

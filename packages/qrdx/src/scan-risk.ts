@@ -68,7 +68,8 @@ export const WEAK_DOTS: readonly CornerEyeDotPattern[] = [
 // while zbar reads every one. The circle is a little short along the
 // diagonal, so the finder's 1:1:3:1:1 cross-check fails inside rings with
 // square corners; round rings (gear, circle, octagon) are unaffected.
-// Measured on 3 values × 4–28 px per module (tests/decode-sharp-centre.test.ts).
+// Measured on 3 values × 4–28 px per module (tests/decode-sharp-centre.test.ts),
+// and on 1 Dec 2026 with a version 5 value and up to 48 px.
 // One decoder only, so these warn in the scan score; picking them is not
 // blocked and no default changes until a phone check confirms it.
 
@@ -99,17 +100,22 @@ const SOLID_BODIES = ["square", "liquid", "classy", "classy-rounded"] as const;
 
 /**
  * Bodies that read every sharp render of a weak pair above, keyed
- * "centre/eye". Pairs not listed fail with every body.
+ * "centre/eye". Pairs not listed fail with every body. Rechecked on 1 Dec
+ * 2026 with resvg renders of three values, a version 5 one among them, at
+ * 4 to 48 px per module: the solid bodies missed jsQR reads of the longer
+ * value at 4 to 9 px (leaf-reverse eyes up to 48 px) with rounded, pointy,
+ * leaf-reverse, cushion and petal eyes, and classy at 4 to 6 px with
+ * extra-rounded, message and drop eyes; heart with squircle eyes missed at
+ * 24 and 48 px, horizontal-line with shield eyes at 9 to 35 px and leaf
+ * with message eyes at 48 px. Those were taken out, so the scan score
+ * warns for them too.
  */
 export const SHARP_DOT_EYE_SAFE_BODIES: Partial<
   Record<`${CornerEyeDotPattern}/${CornerEyePattern}`, readonly BodyPattern[]>
 > = {
-  "circle/rounded": SOLID_BODIES,
-  "circle/extra-rounded": SOLID_BODIES,
-  "circle/message": [...SOLID_BODIES, "leaf"],
-  "circle/pointy": SOLID_BODIES,
-  "circle/leaf-reverse": SOLID_BODIES,
-  "circle/drop": SOLID_BODIES,
+  "circle/extra-rounded": ["square"],
+  "circle/message": ["square", "liquid"],
+  "circle/drop": ["square", "liquid"],
   "circle/bevel": [...SOLID_BODIES, "leaf"],
   "circle/squircle": [
     ...SOLID_BODIES,
@@ -119,13 +125,10 @@ export const SHARP_DOT_EYE_SAFE_BODIES: Partial<
     "rounded",
     "horizontal-line",
     "leaf",
-    "heart",
     "mosaic",
     "octagon",
   ],
-  "circle/cushion": SOLID_BODIES,
-  "circle/shield": [...SOLID_BODIES, "rounded", "horizontal-line", "leaf"],
-  "circle/petal": SOLID_BODIES,
+  "circle/shield": [...SOLID_BODIES, "rounded", "leaf"],
 };
 
 /** True when this centre, eye and body fail strict decoders in sharp renders. */

@@ -936,9 +936,10 @@ function shadowCheck(props: QRProps): ScanCheck | null {
 
 /**
  * A finish the engine doesn't draw or can't make visible on this code
- * (module-finish.ts getFinishRisk): a picture fill, or a colour already at
- * the contrast line. The code reads as it does flat, so the check passes
- * and says why the finish isn't showing; nothing is scored.
+ * (module-finish.ts getFinishRisk): a picture fill, an eye pair or a body
+ * pattern it isn't drawn with, or a colour already at the contrast line.
+ * The code reads as it does flat, so the check passes and says why the
+ * finish isn't showing; nothing is scored.
  */
 function finishCheck(props: QRProps): ScanCheck | null {
   const risk = getFinishRisk(props);
