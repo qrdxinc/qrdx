@@ -372,6 +372,7 @@
     "home": "Home",
     "tools": "Strumenti",
     "faq": "FAQ",
+    "faqElse": "Altro? Scrivici a <link>{email}</link>",
     "newTag": "Novità",
     "nameIsNew": "{name}, novità"
   },
@@ -3221,7 +3222,10 @@
         "studs": "Borchie",
         "blocks": "Blocchi",
         "notVisibleHere": "Non visibile qui",
-        "shadesOfTheDotColor": "Le sfumature del colore dei punti danno a ogni punto un aspetto lucido, morbido, in rilievo o impilato. Ogni finitura si scansiona ovunque si scansionino i punti piatti."
+        "notDrawnWithTheseEyes": "{finish} non viene disegnato con questi occhi: con questa cornice e questo centro dell’occhio insieme, gli scanner potrebbero non leggere il codice a causa dell’aspetto piatto, quindi il codice resta piatto. Scegli un’altra cornice o un altro centro per vederlo.",
+        "notDrawnOnTheseDots": "{finish} non viene disegnato su questi punti: con questa forma dei punti, gli scanner potrebbero non leggere le immagini grandi a causa dell’aspetto piatto, quindi il codice resta piatto. Scegli un’altra forma dei punti per vederlo.",
+        "notDrawnOnThisPalette": "{finish} non viene disegnato su questa palette: con colori così chiari o così distanti tra loro, gli scanner potrebbero non leggere le immagini grandi a causa dell’aspetto piatto, quindi il codice resta piatto. Usa colori scuri e vicini tra loro, oppure un solo colore, per vederlo.",
+        "shadesOfTheDotColor": "Le sfumature di ogni colore danno ai punti e agli occhi un aspetto lucido, morbido, in rilievo o a strati. Ogni finitura si scansiona ovunque si scansioni l’aspetto piatto; gli occhi e le forme dei punti su cui una finitura non può essere letta restano piatti."
       },
       "sidePanel": {
         "closeTitle": "Chiudi {title}"
@@ -3275,7 +3279,10 @@
         "softShadow": "Ombra morbida",
         "offsetPrint": "Stampa sfalsata",
         "drawnAt": "Disegnata a {opacity} invece di {picked} così il codice si scansiona comunque. Per {picked}, scegli un inchiostro più chiaro:",
-        "useLighterInk": "Usa {color}, l’inchiostro più vicino disegnato come scelto"
+        "useLighterInk": "Usa {color}, l’inchiostro più vicino disegnato come scelto",
+        "blocksCloser": "Con la finitura a blocchi l’ombra viene disegnata al massimo a {max} di distanza, così il codice si scansiona comunque.",
+        "blocksDots": "Con la finitura a blocchi l’ombra non viene disegnata con questi punti: lì sono già letti con poco margine e anche una copia tenue viene mancata dai decoder più rigidi. Scegli un’altra forma dei punti o un’altra finitura per mostrarla.",
+        "blocksColors": "Con la finitura a blocchi l’ombra non viene disegnata su un’immagine o su un colore trasparente: la regola che la mantiene scansionabile lì legge i colori del codice. Usa colori pieni o sfumature per mostrarla."
       }
     },
     "customTextarea": {
@@ -4311,6 +4318,21 @@
       "tooMany": "Troppe ricerche. Attendi un attimo.",
       "signInAgain": "Accedi di nuovo per cercare.",
       "notWorking": "La ricerca non funziona al momento."
+    }
+  },
+  "contentPages": {
+    "legal": {
+      "label": "Note legali",
+      "lastUpdated": "Ultimo aggiornamento"
+    },
+    "notFound": {
+      "label": "Non trovata",
+      "title": "Questa pagina non è stata trovata",
+      "lede": "Il link potrebbe essere errato o la pagina spostata. Fai la scansione del codice. Oppure scegli qui sotto come tornare indietro.",
+      "scanHint": "Dai, scansionalo",
+      "home": "Vai alla home",
+      "playground": "Apri il Playground",
+      "docs": "Documenti"
     }
   },
   "app": {

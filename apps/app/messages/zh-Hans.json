@@ -372,6 +372,7 @@
     "home": "首页",
     "tools": "工具",
     "faq": "常见问题",
+    "faqElse": "还有其他问题？请发送邮件至 <link>{email}</link>",
     "newTag": "新",
     "nameIsNew": "{name}，新"
   },
@@ -3221,7 +3222,10 @@
         "studs": "凸点",
         "blocks": "方块",
         "notVisibleHere": "此处不可见",
-        "shadesOfTheDotColor": "以圆点颜色的不同深浅，让每个圆点呈现光亮、柔和、凸起或堆叠的外观。所有质感在平面圆点能扫描的地方同样可以扫描。"
+        "notDrawnWithTheseEyes": "{finish} 不会绘制在这组码眼上：这种外框和中心搭配后，扫描器会漏读平面样式本可读取的内容，所以二维码保持平面。换一个外框或中心即可看到效果。",
+        "notDrawnOnTheseDots": "{finish} 不会绘制在这些点上：使用这种点形时，扫描器会在大尺寸图像上漏读平面样式本可读取的内容，所以二维码保持平面。换一种点形即可看到效果。",
+        "notDrawnOnThisPalette": "{finish} 不会绘制在这组配色上：颜色过浅或相差过大时，扫描器会在大尺寸图像上漏读平面样式本可读取的内容，所以二维码保持平面。使用彼此接近的深色或单一颜色即可看到效果。",
+        "shadesOfTheDotColor": "每种颜色的深浅变化会让点和码眼呈现光泽、柔和、凸起或堆叠的质感。凡是平面样式能扫描的地方，每种质感都能扫描；某种质感无法读取的码眼和点形会保持平面。"
       },
       "sidePanel": {
         "closeTitle": "关闭{title}"
@@ -3275,7 +3279,10 @@
         "softShadow": "柔和阴影",
         "offsetPrint": "错位印刷",
         "drawnAt": "为确保二维码仍可扫描，已按 {opacity} 绘制，而非 {picked}。若要使用 {picked}，请选择更浅的油墨：",
-        "useLighterInk": "使用 {color}，最接近所选的油墨"
+        "useLighterInk": "使用 {color}，最接近所选的油墨",
+        "blocksCloser": "在方块质感下，阴影最多绘制在 {max} 以内的距离，这样二维码仍可扫描。",
+        "blocksDots": "在方块质感下，这些点不会绘制阴影：它们在该质感下的可读余量本就很小，即使是淡淡的副本，严格的解码器也会漏读。换一种点形或质感即可显示阴影。",
+        "blocksColors": "在图片或透明颜色上，方块质感下不会绘制阴影：保证可扫描性的规则需要读取二维码的颜色。使用纯色或渐变色即可显示阴影。"
       }
     },
     "customTextarea": {
@@ -4311,6 +4318,21 @@
       "tooMany": "搜索次数过多，请稍候。",
       "signInAgain": "请重新登录后再搜索。",
       "notWorking": "搜索暂时无法使用。"
+    }
+  },
+  "contentPages": {
+    "legal": {
+      "label": "法律信息",
+      "lastUpdated": "最后更新"
+    },
+    "notFound": {
+      "label": "未找到",
+      "title": "找不到此页面",
+      "lede": "链接可能已失效，或页面已被移动。扫描这个二维码，或在下方选择返回的路径。",
+      "scanHint": "来，扫一下",
+      "home": "返回首页",
+      "playground": "打开 Playground",
+      "docs": "文档"
     }
   },
   "app": {

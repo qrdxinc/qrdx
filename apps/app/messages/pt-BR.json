@@ -372,6 +372,7 @@
     "home": "Início",
     "tools": "Ferramentas",
     "faq": "FAQ",
+    "faqElse": "Outra dúvida? Mande um e-mail para <link>{email}</link>",
     "newTag": "Novo",
     "nameIsNew": "{name}, novo"
   },
@@ -3221,7 +3222,10 @@
         "studs": "Pinos",
         "blocks": "Blocos",
         "notVisibleHere": "Não visível aqui",
-        "shadesOfTheDotColor": "Tons da cor dos pontos dão a cada ponto um visual brilhante, macio, em relevo ou empilhado. Todo acabamento é lido onde os pontos planos também são."
+        "notDrawnWithTheseEyes": "{finish} não é desenhado com estes olhos: com essa moldura e esse centro juntos, os leitores deixam de reconhecer o que o visual plano permite ler, então o código continua plano. Escolha outra moldura ou outro centro para ver o efeito.",
+        "notDrawnOnTheseDots": "{finish} não é desenhado nestes pontos: com esse formato de ponto, os leitores deixam de reconhecer imagens grandes que o visual plano permite ler, então o código continua plano. Escolha outro formato de ponto para ver o efeito.",
+        "notDrawnOnThisPalette": "{finish} não é desenhado nesta paleta: com cores tão claras ou tão distantes entre si, os leitores deixam de reconhecer imagens grandes que o visual plano permite ler, então o código continua plano. Use cores escuras e próximas entre si, ou uma cor só, para ver o efeito.",
+        "shadesOfTheDotColor": "Os tons de cada cor dão aos pontos e aos olhos um visual brilhante, suave, em relevo ou empilhado. Todo acabamento tem leitura onde o visual plano tem; olhos e formatos de ponto em que um acabamento não pode ser lido continuam planos."
       },
       "sidePanel": {
         "closeTitle": "Fechar {title}"
@@ -3275,7 +3279,10 @@
         "softShadow": "Sombra suave",
         "offsetPrint": "Impressão deslocada",
         "drawnAt": "Desenhada com {opacity} em vez de {picked} para que o código continue sendo lido. Para {picked}, escolha uma tinta mais clara:",
-        "useLighterInk": "Usar {color}, a tinta mais próxima desenhada como escolhida"
+        "useLighterInk": "Usar {color}, a tinta mais próxima desenhada como escolhida",
+        "blocksCloser": "No acabamento em blocos, a sombra é desenhada a no máximo {max} de distância, para que o código continue sendo lido.",
+        "blocksDots": "A sombra não é desenhada com estes pontos no acabamento em blocos: eles já têm pouca margem de leitura nesse acabamento, e até uma cópia fraca passa despercebida por decodificadores rigorosos. Escolha outro formato de ponto ou outro acabamento para mostrá-la.",
+        "blocksColors": "A sombra não é desenhada no acabamento em blocos sobre uma imagem ou uma cor transparente: a regra que mantém o código legível nesse caso usa as cores do código. Use cores sólidas ou gradientes para mostrá-la."
       }
     },
     "customTextarea": {
@@ -4311,6 +4318,21 @@
       "tooMany": "Muitas buscas. Aguarde um instante.",
       "signInAgain": "Entre de novo para buscar.",
       "notWorking": "A busca não está funcionando agora."
+    }
+  },
+  "contentPages": {
+    "legal": {
+      "label": "Legal",
+      "lastUpdated": "Última atualização"
+    },
+    "notFound": {
+      "label": "Não encontrada",
+      "title": "Não encontramos esta página",
+      "lede": "O link pode estar quebrado ou a página mudou de lugar. Faça a leitura do código. Ou escolha abaixo um caminho de volta.",
+      "scanHint": "Vai, faça a leitura",
+      "home": "Ir para o início",
+      "playground": "Abrir o Playground",
+      "docs": "Docs"
     }
   },
   "app": {

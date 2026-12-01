@@ -372,6 +372,7 @@
     "home": "Startseite",
     "tools": "Tools",
     "faq": "FAQ",
+    "faqElse": "Noch Fragen? Schreib an <link>{email}</link>",
     "newTag": "Neu",
     "nameIsNew": "{name}, neu"
   },
@@ -3221,7 +3222,10 @@
         "studs": "Noppen",
         "blocks": "Blöcke",
         "notVisibleHere": "Hier nicht sichtbar",
-        "shadesOfTheDotColor": "Farbtöne der Punktfarbe geben jedem Punkt einen glänzenden, weichen, erhabenen oder gestapelten Look. Jedes Finish lässt sich überall scannen, wo auch flache Punkte funktionieren."
+        "notDrawnWithTheseEyes": "{finish} wird mit diesen Augen nicht gezeichnet: Bei dieser Kombination aus Augenrahmen und Augenmitte verfehlen Scanner schon beim flachen Look einzelne Lesungen, deshalb bleibt der Code flach. Wähle einen anderen Rahmen oder eine andere Mitte, um es zu sehen.",
+        "notDrawnOnTheseDots": "{finish} wird auf diesen Punkten nicht gezeichnet: Bei dieser Punktform verfehlen Scanner bei großen Bildern schon im flachen Look einzelne Lesungen, deshalb bleibt der Code flach. Wähle eine andere Punktform, um es zu sehen.",
+        "notDrawnOnThisPalette": "{finish} wird auf dieser Palette nicht gezeichnet: Bei so hellen oder so weit auseinanderliegenden Farben verfehlen Scanner bei großen Bildern schon im flachen Look einzelne Lesungen, deshalb bleibt der Code flach. Nutze dunkle Farben, die nah beieinanderliegen, oder nur eine Farbe, um es zu sehen.",
+        "shadesOfTheDotColor": "Farbtöne jeder Farbe geben den Punkten und den Augen einen glänzenden, weichen, erhabenen oder gestapelten Look. Jedes Finish lässt sich überall scannen, wo auch der flache Look scannt; Augen und Punktformen, auf denen ein Finish nicht lesbar ist, bleiben flach."
       },
       "sidePanel": {
         "closeTitle": "{title} schließen"
@@ -3275,7 +3279,10 @@
         "softShadow": "Weicher Schatten",
         "offsetPrint": "Versetzter Druck",
         "drawnAt": "Gezeichnet mit {opacity} statt {picked}, damit sich der Code weiterhin scannen lässt. Wähle für {picked} eine hellere Farbe:",
-        "useLighterInk": "{color} verwenden, die nächste Farbe, die wie gewählt gezeichnet wird"
+        "useLighterInk": "{color} verwenden, die nächste Farbe, die wie gewählt gezeichnet wird",
+        "blocksCloser": "Beim Finish Blöcke wird ein Schatten höchstens {max} weit entfernt gezeichnet, damit der Code weiterhin scannt.",
+        "blocksDots": "Mit diesen Punkten wird beim Finish Blöcke kein Schatten gezeichnet: Sie sind dort ohnehin nur knapp lesbar, und selbst eine blasse Kopie wird von strengen Decodern nicht erkannt. Wähle eine andere Punktform oder ein anderes Finish, um ihn anzuzeigen.",
+        "blocksColors": "Beim Finish Blöcke wird auf einem Bild oder einer durchsichtigen Farbe kein Schatten gezeichnet: Die Regel, die den Code dort scannbar hält, liest die Farben des Codes. Nutze deckende Farben oder Verläufe, um ihn anzuzeigen."
       }
     },
     "customTextarea": {
@@ -4311,6 +4318,21 @@
       "tooMany": "Zu viele Suchanfragen. Warte kurz.",
       "signInAgain": "Melde dich erneut an, um zu suchen.",
       "notWorking": "Die Suche funktioniert gerade nicht."
+    }
+  },
+  "contentPages": {
+    "legal": {
+      "label": "Rechtliches",
+      "lastUpdated": "Zuletzt aktualisiert"
+    },
+    "notFound": {
+      "label": "Nicht gefunden",
+      "title": "Diese Seite wurde nicht gefunden",
+      "lede": "Vielleicht ist der Link defekt oder die Seite umgezogen. Scanne den Code. Oder such dir unten einen Weg zurück.",
+      "scanHint": "Los, scann ihn",
+      "home": "Zur Startseite",
+      "playground": "Playground öffnen",
+      "docs": "Doku"
     }
   },
   "app": {
