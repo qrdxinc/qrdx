@@ -250,8 +250,9 @@ describe("finish rules for large images", () => {
   });
 
   it("isn't drawn on the body patterns and palettes it cost reads on, and says why", () => {
-    expect(FLAT_FINISH_BODIES.clay).toEqual(["leaf", "stitch"]);
+    expect(FLAT_FINISH_BODIES.clay).toEqual(["leaf", "stitch", "small-square"]);
     expect(FLAT_FINISH_BODIES.keycap).toEqual(["leaf"]);
+    expect(FLAT_FINISH_BODIES.blocks).toEqual(["diamond"]);
     const flat = renderSvg({ value: VALUE, bodyPattern: "leaf" });
     expect(
       renderSvg({ value: VALUE, bodyPattern: "leaf", finish: "clay" })

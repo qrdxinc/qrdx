@@ -612,6 +612,53 @@ function bodyPath(
 }
 
 /**
+ * The blocks' side faces of each alignment pattern, drawn on its outside
+ * only: the 5 × 5 pattern swept `depth` modules down and right, less the
+ * pattern itself, so its rings stay flat.
+ */
+function alignmentSidePath(
+  modules: Modules,
+  geometry: BodyGeometry,
+  depth: number
+): string {
+  if (geometry.plain) {
+    return "";
+  }
+  const size = modules.length;
+  const isAlignment = alignmentMask(size);
+  const { margin, pixelSize: cell } = geometry;
+  const w = 5 * cell;
+  const d = depth * cell;
+  const parts: string[] = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      // The pattern's top-left module, drawn in this colour
+      if (
+        !isAlignment(x, y) ||
+        isAlignment(x - 1, y) ||
+        isAlignment(x, y - 1) ||
+        (geometry.only && !geometry.only(x, y))
+      ) {
+        continue;
+      }
+      const x0 = (x + margin) * cell;
+      const y0 = (y + margin) * cell;
+      parts.push(
+        polygon([
+          [x0 + w, y0],
+          [x0 + w + d, y0 + d],
+          [x0 + w + d, y0 + w + d],
+          [x0 + d, y0 + w + d],
+          [x0, y0 + w],
+          [x0 + w, y0 + w],
+        ])
+      );
+    }
+  }
+  return parts.join("");
+}
+
+/**
  * One circle per dark data module, `r` modules wide, shifted by (dx, dy)
  * modules.
  */
@@ -696,7 +743,12 @@ function finishLayers(
   // took a spot in the data for it and missed sharp renders from 14 px per
   // module (blocks, light on dark) and from 24 px (blocks with star, stitch
   // and other dots; clay and keycap in mid-tones)
-  // (tests/catalog-finish-large.test.ts, 1 Dec 2026)
+  // (tests/catalog-finish-large.test.ts, 1 Dec 2026). Under blocks it is
+  // moved down and right by half the depth, with side faces of that depth
+  // on its outside only (alignmentSidePath): left where it was, it sat a
+  // tenth of a module off the dots around it, whose depth moves them, and
+  // the camera model lost a read at 6 px per module with a centre logo
+  // (tests/catalog-finish.test.ts)
   const body = (scale: number, exact: boolean) =>
     bodyPath(modules, geometry, scale, exact, "data");
   // The base layer at full size, alignment patterns included, with a
@@ -803,9 +855,24 @@ function finishLayers(
         const shift = (BLOCK_DEPTH * step) / BLOCK_STEPS;
         sweep.push(gaps(geometry.margin + shift));
       }
+      // The alignment patterns: flat, half as deep and moved down and
+      // right by that much, with the dots' depth (alignmentSidePath)
+      const lift = BLOCK_DEPTH / 2;
       return [
-        { d: sweep.join(""), fill: fills.side, footprint: true, gap: true },
-        { d: top(), footprint: true },
+        {
+          d:
+            sweep.join("") +
+            alignmentSidePath(
+              modules,
+              { ...geometry, margin: geometry.margin + lift },
+              lift
+            ),
+          fill: fills.side,
+          footprint: true,
+          gap: true,
+        },
+        { d: shadedTop(), footprint: true },
+        { ...alignment, shift: [lift, lift] },
       ];
     }
     default:
@@ -963,17 +1030,20 @@ export function finishEyePair(
  * thresholds off there (see FINISH_DARK_GREY_MAX): on leaf with every
  * colour lighter than black, on stitch with mid-tones even with the
  * shades 8 grey levels apart (tests/catalog-finish-large.test.ts, 1 Dec
- * 2026).
+ * 2026). With the shades that large images need, clay lost a camera read
+ * of light small-square dots on a dark background at 4 px per module, and
+ * blocks one of light diamond dots with the alignment pattern drawn flat
+ * (tests/catalog-finish.test.ts).
  */
 export const FLAT_FINISH_BODIES: Record<
   Exclude<ModuleFinish, "flat">,
   readonly BodyPattern[]
 > = {
   gloss: [],
-  clay: ["leaf", "stitch"],
+  clay: ["leaf", "stitch", "small-square"],
   keycap: ["leaf"],
   studs: [],
-  blocks: [],
+  blocks: ["diamond"],
 };
 
 /**
