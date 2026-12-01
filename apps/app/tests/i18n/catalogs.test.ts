@@ -171,9 +171,9 @@ describe("loading", () => {
   });
 
   it("sends client components only the parts they read", () => {
-    expect(pickMessages(en, ["cta", "home.editor"])).toEqual({
+    expect(pickMessages(en, ["cta", "editor.scanScore"])).toEqual({
       cta: en.cta,
-      home: { editor: en.home.editor },
+      editor: { scanScore: en.editor.scanScore },
     });
   });
 });
@@ -191,9 +191,6 @@ describe.each(TRANSLATED_LOCALES)("the %s catalog", (locale) => {
     ? read<ReviewFile>(`review/${locale}.json`)
     : {};
   const messages = flatten(catalog);
-  const glossary = read<{
-    fixed: Record<string, Record<string, string>>;
-  }>("glossary.json");
 
   test("has the same arguments, tags and numbers as English", () => {
     const report = checkLocale({
@@ -207,15 +204,14 @@ describe.each(TRANSLATED_LOCALES)("the %s catalog", (locale) => {
     expect(LOCALE_INFO[locale].review).toBe(REVIEW[locale]);
   });
 
-  test("translates the Free plan's name and keeps Pro and Business", () => {
-    const free = glossary.fixed["Free (the plan name)"]?.[locale];
-    if (free && messages.has("pricing.plans.free")) {
-      expect(messages.get("pricing.plans.free")).toBe(free);
-    }
-    expect(messages.get("pricing.tiers.pro.cta") ?? "Pro").toContain("Pro");
-    expect(messages.get("pricing.tiers.business.cta") ?? "Business").toContain(
-      "Business",
-    );
+  test("keeps the plan names Pro and Business", () => {
+    expect(
+      messages.get("app.shell.appSidebar.upgradeToPro") ?? "Pro",
+    ).toContain("Pro");
+    expect(
+      messages.get("app.dashboard.files.filesManager.upgradeToBusiness") ??
+        "Business",
+    ).toContain("Business");
   });
 
   test("keeps product and brand names", () => {
@@ -233,9 +229,9 @@ describe.each(TRANSLATED_LOCALES)("the %s catalog", (locale) => {
     const t = createTranslator({
       locale,
       messages: mergeMessages(en, catalog),
-      namespace: "pricing",
+      namespace: "nav.checkoutButtons",
     });
-    expect(t("cards.switchTo", { plan: "Pro" })).toContain("Pro");
+    expect(t("switchTo", { plan: "Pro" })).toContain("Pro");
     expect(formatPrice(5, "USD", locale)).toMatch(/\$|US/);
     expect(formatPrice(1499, "INR", locale)).toContain("₹");
   });

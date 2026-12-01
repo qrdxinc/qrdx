@@ -34,7 +34,6 @@ describe("the Pro preview's copy", () => {
       expect(at(key), key).toMatch(/frozen/);
     }
     expect(at("emails.proPreviewEnding.overLimit")).toMatch(/frozen/);
-    expect(at("guarantee.scenarios.limit.outcome")).toMatch(/Pro preview/);
   });
 
   it("is said in the help pages too", () => {
@@ -73,13 +72,7 @@ describe("the keep page", () => {
     );
   });
 
-  it("the guarantee says the same about the bound", () => {
-    for (const key of [
-      "guarantee.scenarios.cancel.outcome",
-      "guarantee.scenarios.limit.outcome",
-    ]) {
-      expect(at(key), key).toMatch(/drop at most/);
-    }
+  it("the help page on the guarantee says the same about the bound", () => {
     expect(docs("help/account-and-billing/never-hostage.mdx")).toMatch(
       /drop at most/,
     );
