@@ -999,6 +999,10 @@
     "source": "dbc468a14b60",
     "status": "machine"
   },
+  "common.faqElse": {
+    "source": "0a12d91ad913",
+    "status": "machine"
+  },
   "common.newTag": {
     "source": "18fdd549b2ed",
     "status": "machine"
@@ -10291,8 +10295,20 @@
     "source": "19ddaa84c422",
     "status": "machine"
   },
+  "editor.controlSections.finishControl.notDrawnWithTheseEyes": {
+    "source": "030136df8946",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.notDrawnOnTheseDots": {
+    "source": "01307530414c",
+    "status": "machine"
+  },
+  "editor.controlSections.finishControl.notDrawnOnThisPalette": {
+    "source": "9932e10772ae",
+    "status": "machine"
+  },
   "editor.controlSections.finishControl.shadesOfTheDotColor": {
-    "source": "e33c9c52ae47",
+    "source": "2eae5d2c67ba",
     "status": "machine"
   },
   "editor.controlSections.sidePanel.closeTitle": {
@@ -10469,6 +10485,18 @@
   },
   "editor.controlSections.shadowSection.useLighterInk": {
     "source": "5622a2dbeba9",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.blocksCloser": {
+    "source": "f6f52c0145f6",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.blocksDots": {
+    "source": "fdc3a0d10178",
+    "status": "machine"
+  },
+  "editor.controlSections.shadowSection.blocksColors": {
+    "source": "97a9abc39d52",
     "status": "machine"
   },
   "editor.customTextarea.thePastedContentWouldExceed": {
@@ -13629,6 +13657,42 @@
   },
   "communityActions.search.notWorking": {
     "source": "448c8bfa0ef1",
+    "status": "machine"
+  },
+  "contentPages.legal.label": {
+    "source": "4787eaf7c938",
+    "status": "machine"
+  },
+  "contentPages.legal.lastUpdated": {
+    "source": "382ac5f308f7",
+    "status": "machine"
+  },
+  "contentPages.notFound.label": {
+    "source": "e3ebaa16dd9d",
+    "status": "machine"
+  },
+  "contentPages.notFound.title": {
+    "source": "79e2c16e3a29",
+    "status": "machine"
+  },
+  "contentPages.notFound.lede": {
+    "source": "374b015f4188",
+    "status": "machine"
+  },
+  "contentPages.notFound.scanHint": {
+    "source": "9bbd07dba8b4",
+    "status": "machine"
+  },
+  "contentPages.notFound.home": {
+    "source": "a0aac9145249",
+    "status": "machine"
+  },
+  "contentPages.notFound.playground": {
+    "source": "e29e52c48e42",
+    "status": "machine"
+  },
+  "contentPages.notFound.docs": {
+    "source": "7af023c43013",
     "status": "machine"
   },
   "app.settings.general.language.title": {

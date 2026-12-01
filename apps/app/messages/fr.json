@@ -372,6 +372,7 @@
     "home": "Accueil",
     "tools": "Outils",
     "faq": "FAQ",
+    "faqElse": "Autre question ? Écrivez à <link>{email}</link>",
     "newTag": "Nouveau",
     "nameIsNew": "{name}, nouveau"
   },
@@ -3221,7 +3222,10 @@
         "studs": "Plots",
         "blocks": "Blocs",
         "notVisibleHere": "Non visible ici",
-        "shadesOfTheDotColor": "Les nuances de la couleur des points donnent à chaque point un aspect brillant, doux, en relief ou empilé. Chaque finition se scanne partout où les points plats se scannent."
+        "notDrawnWithTheseEyes": "La finition {finish} n’est pas dessinée avec ces yeux : avec ce cadre et ce centre d’œil ensemble, les scanners manqueraient des lectures que le rendu plat réussit, donc le code reste plat. Choisissez un autre cadre ou un autre centre pour la voir.",
+        "notDrawnOnTheseDots": "La finition {finish} n’est pas dessinée sur ces points : avec cette forme de points, les scanners manqueraient des lectures de grandes images que le rendu plat réussit, donc le code reste plat. Choisissez une autre forme de points pour la voir.",
+        "notDrawnOnThisPalette": "La finition {finish} n’est pas dessinée sur cette palette : avec des couleurs aussi claires ou aussi éloignées, les scanners manqueraient des lectures de grandes images que le rendu plat réussit, donc le code reste plat. Utilisez des couleurs sombres proches les unes des autres, ou une seule couleur, pour la voir.",
+        "shadesOfTheDotColor": "Les nuances de chaque couleur donnent aux points et aux yeux un aspect brillant, doux, en relief ou empilé. Chaque finition se scanne partout où le rendu plat le fait ; les yeux et les formes de points sur lesquels une finition ne peut pas être lue restent plats."
       },
       "sidePanel": {
         "closeTitle": "Fermer {title}"
@@ -3275,7 +3279,10 @@
         "softShadow": "Ombre douce",
         "offsetPrint": "Impression décalée",
         "drawnAt": "Dessinée à {opacity} au lieu de {picked} pour que le code reste scannable. Pour {picked}, choisissez une encre plus claire :",
-        "useLighterInk": "Utiliser {color}, l’encre la plus proche dessinée telle que choisie"
+        "useLighterInk": "Utiliser {color}, l’encre la plus proche dessinée telle que choisie",
+        "blocksCloser": "Avec la finition blocs, une ombre est dessinée à {max} au maximum, pour que le code se scanne toujours.",
+        "blocksDots": "Une ombre n’est pas dessinée avec ces points sous la finition blocs : ils y sont déjà lus de justesse, et même une copie légère est manquée par les décodeurs stricts. Choisissez une autre forme de points ou une autre finition pour l’afficher.",
+        "blocksColors": "Une ombre n’est pas dessinée sous la finition blocs sur une image ou une couleur transparente : la règle qui permet de la scanner y lit les couleurs du code. Utilisez des couleurs unies ou des dégradés pour l’afficher."
       }
     },
     "customTextarea": {
@@ -4311,6 +4318,21 @@
       "tooMany": "Trop de recherches. Patientez un instant.",
       "signInAgain": "Reconnectez-vous pour rechercher.",
       "notWorking": "La recherche ne fonctionne pas pour le moment."
+    }
+  },
+  "contentPages": {
+    "legal": {
+      "label": "Mentions légales",
+      "lastUpdated": "Dernière mise à jour"
+    },
+    "notFound": {
+      "label": "Introuvable",
+      "title": "Cette page est introuvable",
+      "lede": "Le lien est peut-être rompu ou la page a été déplacée. Scannez le code. Ou choisissez un chemin de retour ci-dessous.",
+      "scanHint": "Allez, scannez-le",
+      "home": "Accueil",
+      "playground": "Ouvrir le Playground",
+      "docs": "Documentation"
     }
   },
   "app": {

@@ -373,7 +373,7 @@ describe("reactSnippet", () => {
   });
 
   it("is written for the qrdx on npm", () => {
-    expect(QRDX_NPM_VERSION).toBe("0.0.68");
+    expect(QRDX_NPM_VERSION).toBe("0.0.69");
   });
 });
 
@@ -1188,16 +1188,19 @@ describe("what qrdx 0.0.68 added", () => {
     expect(react.omitted).toEqual([]);
   });
 
-  it("goes to the CLI as --body; the finish is noted", () => {
+  it("goes to the CLI as --body and --finish", () => {
     const { code, omitted } = cliSnippet(urlInput(added));
     const flags = cliFlags(shellWords(code));
     for (const flag of flags.keys()) {
       expect(cliOptions().has(flag), flag).toBe(true);
     }
     expect(flags.get("--body")).toBe("stitch");
-    // @qrdx/cli 0.0.21's generate parses --finish but draws the dots flat
-    expect(flags.has("--finish")).toBe(false);
-    expect(omitted).toEqual([LEFT_OUT.finish, LEFT_OUT.shadow]);
+    // @qrdx/cli 0.0.22's generate draws it (0.0.21 drew the dots flat)
+    expect(flags.get("--finish")).toBe("keycap");
+    expect(omitted).toEqual([LEFT_OUT.shadow]);
+    // Flat is the CLI's own default, so it isn't passed
+    const flat = cliSnippet(urlInput({ ...added, finish: "flat" }));
+    expect(cliFlags(shellWords(flat.code)).has("--finish")).toBe(false);
   });
 
   it("is noted by the shadcn item, whose props have no finish", () => {

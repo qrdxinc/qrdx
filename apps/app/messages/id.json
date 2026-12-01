@@ -372,6 +372,7 @@
     "home": "Beranda",
     "tools": "Alat",
     "faq": "FAQ",
+    "faqElse": "Ada pertanyaan lain? Kirim email ke <link>{email}</link>",
     "newTag": "Baru",
     "nameIsNew": "{name}, baru"
   },
@@ -3221,7 +3222,10 @@
         "studs": "Stud",
         "blocks": "Blok",
         "notVisibleHere": "Tidak terlihat di sini",
-        "shadesOfTheDotColor": "Gradasi warna titik memberi setiap titik tampilan mengilap, lembut, timbul, atau bertumpuk. Setiap hasil akhir tetap dapat dipindai di tempat yang sama dengan titik datar."
+        "notDrawnWithTheseEyes": "{finish} tidak digambar dengan mata ini: pada kombinasi bingkai mata dan pusat mata ini, pemindai gagal membaca tampilan datar yang dihasilkan, sehingga kode tetap datar. Pilih bingkai atau pusat mata lain untuk melihatnya.",
+        "notDrawnOnTheseDots": "{finish} tidak digambar pada titik ini: dengan bentuk titik ini, pemindai gagal membaca gambar besar yang dihasilkan tampilan datar, sehingga kode tetap datar. Pilih bentuk titik lain untuk melihatnya.",
+        "notDrawnOnThisPalette": "{finish} tidak digambar pada palet ini: dengan warna yang terlalu terang atau terlalu berjauhan, pemindai gagal membaca gambar besar yang dihasilkan tampilan datar, sehingga kode tetap datar. Gunakan warna gelap yang saling berdekatan, atau satu warna, untuk melihatnya.",
+        "shadesOfTheDotColor": "Gradasi dari setiap warna memberi titik dan mata tampilan mengilap, lembut, timbul, atau bertumpuk. Setiap finishing bisa dipindai di mana pun tampilan datar bisa; mata dan bentuk titik yang tidak bisa dibaca oleh suatu finishing tetap datar."
       },
       "sidePanel": {
         "closeTitle": "Tutup {title}"
@@ -3275,7 +3279,10 @@
         "softShadow": "Bayangan lembut",
         "offsetPrint": "Cetak offset",
         "drawnAt": "Digambar pada {opacity} alih-alih {picked} agar kode tetap dapat dipindai. Untuk {picked}, pilih tinta yang lebih terang:",
-        "useLighterInk": "Gunakan {color}, tinta terdekat yang digambar sesuai pilihan"
+        "useLighterInk": "Gunakan {color}, tinta terdekat yang digambar sesuai pilihan",
+        "blocksCloser": "Pada finishing blocks, bayangan digambar paling jauh {max} agar kode tetap bisa dipindai.",
+        "blocksDots": "Bayangan tidak digambar dengan titik ini pada finishing blocks: titik tersebut sudah nyaris tidak punya ruang toleransi untuk dibaca, dan bahkan salinan samar pun gagal dibaca oleh dekoder yang ketat. Pilih bentuk titik atau finishing lain untuk menampilkannya.",
+        "blocksColors": "Bayangan tidak digambar pada finishing blocks di atas gambar atau warna transparan: aturan yang menjaga kode tetap bisa dipindai di sana membaca warna kode. Gunakan warna solid atau gradasi untuk menampilkannya."
       }
     },
     "customTextarea": {
@@ -4311,6 +4318,21 @@
       "tooMany": "Terlalu banyak pencarian. Tunggu sebentar.",
       "signInAgain": "Masuk lagi untuk mencari.",
       "notWorking": "Pencarian sedang tidak berfungsi."
+    }
+  },
+  "contentPages": {
+    "legal": {
+      "label": "Legal",
+      "lastUpdated": "Diperbarui"
+    },
+    "notFound": {
+      "label": "Tidak ditemukan",
+      "title": "Halaman ini tidak dapat ditemukan",
+      "lede": "Tautan mungkin rusak atau halamannya sudah dipindahkan. Pindai kodenya. Atau pilih jalan kembali di bawah.",
+      "scanHint": "Ayo, pindai",
+      "home": "Ke beranda",
+      "playground": "Buka Playground",
+      "docs": "Dokumen"
     }
   },
   "app": {
