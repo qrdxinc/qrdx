@@ -74,9 +74,9 @@ export const TEAM_SIZE_LABELS: Record<TeamSize, string> = {
 };
 
 /**
- * What Enterprise adds over Business, in English, for llms.txt and
- * /pricing.md. The page and the pricing card say the same from
- * messages/en.json (pricing.enterprise.adds).
+ * What Enterprise adds over Business, in English, for the marketing site's
+ * llms.txt and /pricing.md. Its pages say the same from messages/en.json
+ * (pricing.enterprise.adds).
  */
 export const ENTERPRISE_ADDS = [
   "A yearly contract with your company, paid by invoice",

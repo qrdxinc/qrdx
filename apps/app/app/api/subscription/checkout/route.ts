@@ -16,8 +16,8 @@ const STATUS: Record<
 };
 
 /**
- * The pricing page's paid plan buttons (components/sections/pricing-section.tsx)
- * for pages that can't call this app's server actions. Runs createCheckout:
+ * The pricing page's paid plan buttons (the marketing site's page, which
+ * can't call this app's server actions). Runs createCheckout:
  * the session, its rate limit, the one-subscription rule, the visitor's IP
  * and the currency of their country (this request's own geo headers) are
  * the action's. The body is { plan, interval, surface }: `surface` (the

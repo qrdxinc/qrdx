@@ -195,7 +195,6 @@ describe("next.config.ts, English-only marketing pages", () => {
   });
 
   it.each([
-    ["https://qrdx.dev/pricing", "/en/pricing"],
     [
       "https://qrdx.dev/qr-code-generator/wifi?x=1",
       "/en/qr-code-generator/wifi",
@@ -209,6 +208,12 @@ describe("next.config.ts, English-only marketing pages", () => {
     const response = await respond(url);
     expect(getRedirectUrl(response)).toBeNull();
     expect(new URL(getRewrittenUrl(response) ?? "").pathname).toBe(path);
+  });
+
+  it("has no English page of its own for /pricing: it's the site's", async () => {
+    const response = await respond("https://qrdx.dev/pricing");
+    expect(getRedirectUrl(response)).toBeNull();
+    expect(getRewrittenUrl(response)).toBeNull();
   });
 
   it("keeps /en/... a permanent redirect to the English URL", async () => {

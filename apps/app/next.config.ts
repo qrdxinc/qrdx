@@ -96,11 +96,17 @@ const MARKDOWN_REQUEST = {
 
 /**
  * The pages answered in Markdown for MARKDOWN_REQUEST (before any zone),
- * each with the site group that serves the page's HTML.
+ * each with the site group that serves the page's HTML, and whether this
+ * app has the Markdown too (app/index.md). /pricing.md is the site's alone.
  */
 const MARKDOWN_PAGES = [
-  { source: "/", destination: "/index.md", group: "home" },
-  { source: "/pricing", destination: "/pricing.md", group: "pricing" },
+  { source: "/", destination: "/index.md", group: "home", here: true },
+  {
+    source: "/pricing",
+    destination: "/pricing.md",
+    group: "pricing",
+    here: false,
+  },
 ] as const;
 
 // The docs site (apps/docs) at DOCS_ZONE_URL serves the docs: their
@@ -195,18 +201,20 @@ const siteTranslated = siteTranslatedPaths(env.SITE_ORIGIN, siteGroupsOn);
 // or /pricing.md, at its own address, so nothing depends on whether Next
 // would apply the site's /index.md rule to this app's / → /index.md. Only
 // while the page's own group is on as well: proxy.ts sends the site's key
-// on / and /pricing then, and only then. Otherwise this app answers.
+// on / and /pricing then, and only then. Otherwise this app answers for /,
+// and /pricing has no Markdown: agents get the page.
 const siteMarkdownOrigin =
   env.SITE_ORIGIN && siteGroupsOn.includes("agents")
     ? new URL(env.SITE_ORIGIN).origin
     : null;
-const markdownPages = MARKDOWN_PAGES.map(({ source, destination, group }) => ({
-  source,
-  destination:
-    siteMarkdownOrigin && siteGroupsOn.includes(group)
-      ? `${siteMarkdownOrigin}${destination}`
-      : destination,
-}));
+const markdownPages = MARKDOWN_PAGES.flatMap(
+  ({ source, destination, group, here }) => {
+    if (siteMarkdownOrigin && siteGroupsOn.includes(group)) {
+      return [{ source, destination: `${siteMarkdownOrigin}${destination}` }];
+    }
+    return here ? [{ source, destination }] : [];
+  },
+);
 if (siteZone.length > 0 && !env.SITE_ZONE_KEY) {
   console.warn(
     "⚠ SITE_ORIGIN is set but SITE_ZONE_KEY isn't: the site can't tell requests that came through this app. Set the same SITE_ZONE_KEY on both.",
@@ -437,7 +445,13 @@ let nextConfig: NextConfig = {
             '</index.md>; rel="alternate"; type="text/markdown"',
           ],
         },
-        ...["/pricing", "/mcp"].map((path) => ({
+        // /pricing.md only while the site answers it (markdownPages).
+        ...[
+          ...(markdownPages.some(({ source }) => source === "/pricing")
+            ? ["/pricing"]
+            : []),
+          "/mcp",
+        ].map((path) => ({
           path,
           links: [`<${path}.md>; rel="alternate"; type="text/markdown"`],
         })),
@@ -551,8 +565,8 @@ let nextConfig: NextConfig = {
         // home page and pricing. Browsers never send text/markdown, so they
         // keep getting HTML. Ahead of the site's rules, so agents get the
         // Markdown whichever zone serves those pages' HTML: this app's
-        // (app/index.md, app/pricing.md), or the site's while its agents
-        // group is on (markdownPages, above).
+        // (app/index.md), or the site's while its agents group is on
+        // (markdownPages, above; /pricing.md only the site has).
         ...markdownPages.map((rule) => ({ ...rule, ...MARKDOWN_REQUEST })),
         // The site's groups of pages, when SITE_ORIGIN is set (above): ahead
         // of this app's own copies of those pages too.

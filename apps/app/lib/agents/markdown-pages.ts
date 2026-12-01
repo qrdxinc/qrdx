@@ -1,6 +1,5 @@
 // /mcp as Markdown for agents (/mcp.md), built from the same data as the
-// page, so it can't say something else. /pricing.md is the pricing page's
-// (lib/agents/pricing-markdown.ts).
+// page, so it can't say something else. /pricing.md is the marketing site's.
 import {
   MCP_FAQS,
   MCP_INTRO,
@@ -18,13 +17,13 @@ import {
 import { fillFacts } from "@/lib/product-facts";
 import { mcpServerCardUrl } from "./hosts";
 
-export interface Faq {
+interface Faq {
   question: string;
   answer: unknown;
 }
 
 /** The questions with a text answer, as Markdown headings and paragraphs. */
-export const faqSection = (faqs: Faq[]) =>
+const faqSection = (faqs: Faq[]) =>
   faqs
     .filter(
       (faq): faq is { question: string; answer: string } =>
