@@ -15,6 +15,7 @@ import {
   FRAME_TEXT_MAX_LENGTH,
 } from "qrdx";
 import { describe, expect, it } from "vitest";
+import { TEMPLATE_FRAMES as APP_TEMPLATE_FRAMES } from "@/lib/qr-design/legacy-template";
 import {
   buildFrame,
   capFrameText,
@@ -27,7 +28,6 @@ import {
   TEMPLATE_FRAMES,
   withTemplateAsFrame,
 } from "../../../../plugins/raycast/src/frames";
-import { TEMPLATE_FRAMES as APP_TEMPLATE_FRAMES } from "@/lib/qr-design/legacy-template";
 
 const plugin = join(import.meta.dirname, "../../../../plugins/raycast");
 const read = (path: string) => readFileSync(join(plugin, path), "utf8");

@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { LocalStorage } from "@raycast/api";
-import { cacheDir, codeSVG, drawPNG } from "./preview-files";
 import { withTemplateAsFrame } from "./frames";
+import { cacheDir, codeSVG, drawPNG } from "./preview-files";
 import { buildQRProps, type QRRenderProps, withLogoData } from "./qr-engine";
 import { DEFAULT_SETTINGS, type Settings } from "./types";
 

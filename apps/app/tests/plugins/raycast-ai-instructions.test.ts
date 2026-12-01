@@ -51,16 +51,22 @@ describe("Raycast AI instructions", () => {
     ["Supported corner eye patterns", pinned.CORNER_EYE_PATTERNS],
     ["Supported corner dot patterns", pinned.CORNER_EYE_DOT_PATTERNS],
     ["Supported finishes", pinned.MODULE_FINISHES],
-  ])("%s: every id the pinned qrdx draws, and only those", (label, catalogue) => {
-    expect([...listed(label)].sort()).toEqual([...catalogue].sort());
-  });
+  ])(
+    "%s: every id the pinned qrdx draws, and only those",
+    (label, catalogue) => {
+      expect([...listed(label)].sort()).toEqual([...catalogue].sort());
+    },
+  );
 
   it.each([
     ["bodyPattern", pinned.BODY_PATTERN],
     ["cornerEyePattern", pinned.CORNER_EYE_PATTERNS],
     ["cornerEyeDotPattern", pinned.CORNER_EYE_DOT_PATTERNS],
     ["finish", pinned.MODULE_FINISHES],
-  ])("the AI tool offers every %s the pinned qrdx draws", (field, catalogue) => {
-    expect([...toolOptions(field)].sort()).toEqual([...catalogue].sort());
-  });
+  ])(
+    "the AI tool offers every %s the pinned qrdx draws",
+    (field, catalogue) => {
+      expect([...toolOptions(field)].sort()).toEqual([...catalogue].sort());
+    },
+  );
 });
