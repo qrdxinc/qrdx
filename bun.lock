@@ -678,7 +678,7 @@
       "dependencies": {
         "@raycast/api": "^2.13.1",
         "@raycast/utils": "^2.3.3",
-        "qrdx": "^0.0.68",
+        "qrdx": "^0.0.69",
         "react": "19.3.1",
       },
       "devDependencies": {
@@ -686,7 +686,6 @@
         "@types/node": "26.6.5",
         "@types/react": "19.3.0",
         "eslint": "^10.15.0",
-        "jspdf": "^4.2.1",
         "prettier": "^3.10.1",
         "typescript": "^5.4.5",
       },
@@ -5438,7 +5437,7 @@
 
     "qrdx-raycast/eslint": ["eslint@10.15.0", "", { "dependencies": { "@eslint-community/eslint-utils": "^4.8.0", "@eslint-community/regexpp": "^4.12.2", "@eslint/config-array": "^0.23.6", "@eslint/config-helpers": "^0.7.0", "@eslint/core": "^1.2.1", "@eslint/plugin-kit": "^0.7.3", "@humanfs/node": "^0.16.8", "@humanwhocodes/module-importer": "^1.0.1", "@humanwhocodes/retry": "^0.4.2", "@types/estree": "^1.0.6", "ajv": "^6.14.0", "cross-spawn": "^7.0.6", "debug": "^4.3.2", "escape-string-regexp": "^4.0.0", "eslint-scope": "^9.1.2", "eslint-visitor-keys": "^5.0.1", "espree": "^11.2.0", "esquery": "^1.7.0", "esutils": "^2.0.2", "fast-deep-equal": "^3.1.3", "file-entry-cache": "11.1.5 || >11.1.6 <12", "find-up": "^5.0.0", "glob-parent": "^6.0.2", "ignore": "^5.2.0", "imurmurhash": "^0.1.4", "is-glob": "^4.0.0", "json-stable-stringify-without-jsonify": "^1.0.1", "minimatch": "^11.0.5", "natural-compare": "^1.4.0", "optionator": "^0.9.3" }, "peerDependencies": { "jiti": "*" }, "optionalPeers": ["jiti"], "bin": { "eslint": "bin/eslint.js" } }, "sha512-+5Wg4p+ze3sG1WErYgUO/3H1IQIfFBymVUA0Fo/XTeBOLS6UQIUekpSJ8sdRkn7O7wjh84b55w/roqavH2aScg=="],
 
-    "qrdx-raycast/qrdx": ["qrdx@0.0.68", "", { "dependencies": { "csstype": "^3.2.3", "jsqr": "^1.4.0", "zod": "^4.6.7" }, "peerDependencies": { "@angular/core": ">=20.0.0", "@resvg/resvg-js": "^2.6.2", "jspdf": "^2.5.0 || ^3.0.0 || ^4.0.0", "preact": ">=10.0.0", "react": ">=16.8.0", "sharp": ">=0.34.0", "solid-js": "^1.8.0", "vue": ">=3.3.0" }, "optionalPeers": ["@angular/core", "@resvg/resvg-js", "jspdf", "preact", "react", "sharp", "solid-js", "vue"] }, "sha512-oqfL1/MmtZIBsrMHfqwIbfIGAjGRcyVpxpS/opYD+unAKB01mBKrj7Wp1TDDJxy+dOUcbqBJdBGy3ca4DL+XwA=="],
+    "qrdx-raycast/qrdx": ["qrdx@0.0.69", "", { "dependencies": { "csstype": "^3.2.3", "jsqr": "^1.4.0", "zod": "^4.6.7" }, "peerDependencies": { "@angular/core": ">=20.0.0", "@resvg/resvg-js": "^2.6.2", "jspdf": "^2.5.0 || ^3.0.0 || ^4.0.0", "preact": ">=10.0.0", "react": ">=16.8.0", "sharp": ">=0.34.0", "solid-js": "^1.8.0", "vue": ">=3.3.0" }, "optionalPeers": ["@angular/core", "@resvg/resvg-js", "jspdf", "preact", "react", "sharp", "solid-js", "vue"] }, "sha512-G4GyjXeFejIwcH3v9+BVA9eBk1vFXfUXJ3BrL5TYIETerc23nCKIdDO6CUFWDxgRwhxA0BIv9Aa6TyErFrMrHg=="],
 
     "qrdx-raycast/typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
