@@ -323,15 +323,19 @@ function noteArt(style: ThemeStyles, notes: Notes) {
 
 /**
  * The engine options the shadcn item and the CLI can't express. The CLI
- * parses --finish, but @qrdx/cli 0.0.21's `generate` draws the dots flat
- * (only `batch` draws it), so the finish stays noted until a release that
- * draws it.
+ * takes the finish (--finish, drawn by `generate` from @qrdx/cli 0.0.22),
+ * so it passes `takesFinish`.
  */
-function noteEngineOptions(style: ThemeStyles, value: string, notes: Notes) {
+function noteEngineOptions(
+  style: ThemeStyles,
+  value: string,
+  notes: Notes,
+  takesFinish = false,
+) {
   const options = styleEngineOptions(style, value);
   if (options.eyeColors) notes.add(LEFT_OUT.eyeColors);
   if (options.moduleScale !== undefined) notes.add(LEFT_OUT.moduleScale);
-  if (options.finish) notes.add(LEFT_OUT.finish);
+  if (options.finish && !takesFinish) notes.add(LEFT_OUT.finish);
   const logo = logoOf(style).kind !== "none";
   if (logo && options.autoLevel) notes.add(LEFT_OUT.autoLevel);
   if (logo && options.logoOptions) notes.add(LEFT_OUT.logoOptions);
@@ -1170,6 +1174,8 @@ export function cliSnippet(input: SnippetInput): Snippet {
       );
     }
   }
+  const { finish } = styleEngineOptions(style, payloadOf(input.value));
+  if (finish) shapeFlags.push(`--finish ${finish}`);
 
   // The eyes of a palette take its first color
   const eyes = isPalettePaint(fg)
@@ -1219,7 +1225,7 @@ export function cliSnippet(input: SnippetInput): Snippet {
   else frameFlags.push("--no-logo");
   if (logo.kind === "uploaded") notes.add(LEFT_OUT.uploadedLogo);
   noteArt(style, notes);
-  noteEngineOptions(style, payloadOf(input.value), notes);
+  noteEngineOptions(style, payloadOf(input.value), notes, true);
 
   const lines = [
     `npx @qrdx/cli generate ${shellArg(payloadOf(input.value))} -o qr.svg`,
