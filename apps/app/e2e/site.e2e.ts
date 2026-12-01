@@ -1432,6 +1432,22 @@ const decodeEntities = (html: string) =>
     .replaceAll("&amp;", "&");
 
 /**
+ * The text of some markup with every tag left out, read character by
+ * character: a regex strip can leave a tag behind when tags nest
+ * ("<scr<b>ipt>"), and code scanning flags it.
+ */
+const textOutsideTags = (markup: string) => {
+  let text = "";
+  let inTag = false;
+  for (const char of markup) {
+    if (char === "<") inTag = true;
+    else if (char === ">") inTag = false;
+    else if (!inTag) text += char;
+  }
+  return text;
+};
+
+/**
  * Legal pages about a feature the server may not run (lib/feature-availability
  * answers 404 for them): the feature's own public page says whether it's on.
  */
@@ -1454,13 +1470,8 @@ async function testLegal() {
     await check("legal", `/legal/${slug}`, async () => {
       const response = await get(`/legal/${slug}`);
       const html = await response.text();
-      // Tags stripped, then any stray "<" (a real one in the heading is
-      // "&lt;", decoded after), so no tag can survive a nested strip.
       const h1 = decodeEntities(
-        html
-          .match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]
-          ?.replace(/<[^>]+>/g, "")
-          .replace(/</g, "") ?? "",
+        textOutsideTags(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ""),
       );
       return [
         response.status === 200 &&
