@@ -58,6 +58,7 @@ import { capImageSettings } from "./logo-budget";
 import { clampBgRadius, eyeShapeOf, resolveHalo, resolveShadow } from "./looks";
 import {
   type FinishFills,
+  finishDrawnOn,
   finishEyePair,
   finishPaints,
   renderFinishedBody,
@@ -1344,11 +1345,16 @@ export function createQRCodeTree(props: QRSVGOptions): QRNode {
 
   // A module finish (module-finish.tsx) draws the body in layers of shades
   // of the dots' colour; without one (or on a picture fill, in an art mode,
-  // which draws its own body, or with an eye pair the finish cost reads
-  // with) the body is drawn flat, as always.
+  // which draws its own body, or with an eye pair or a body pattern the
+  // finish cost reads with) the body is drawn flat, as always.
   const paints =
     artLayer ||
-    finishEyePair(finish, { cornerEyePattern, cornerEyeDotPattern, eyeShapes })
+    finishEyePair(finish, {
+      cornerEyePattern,
+      cornerEyeDotPattern,
+      eyeShapes,
+    }) ||
+    !finishDrawnOn(finish, bodyPattern)
       ? null
       : finishPaints(finish, fgColor, bgColor);
   const finished = paints && finish && finish !== "flat" ? finish : null;

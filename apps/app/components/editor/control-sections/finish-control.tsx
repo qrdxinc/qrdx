@@ -72,8 +72,8 @@ function useIsNewFinishRow(): boolean {
  * keeps every finish scannable (its shades stop at the scan score's
  * contrast line), so no tile is blocked: a design whose dots are too light
  * for any shade gets the engine's note as the tile's hint, and one whose
- * eyes a finish isn't drawn with (qrdx FLAT_FINISH_EYE_PAIRS) says so under
- * the row.
+ * eyes or dot shape a finish isn't drawn with (qrdx FLAT_FINISH_EYE_PAIRS,
+ * FLAT_FINISH_BODIES) says so under the row.
  */
 export function FinishControl() {
   const t = useTranslations("editor.controlSections.finishControl");
@@ -94,6 +94,7 @@ export function FinishControl() {
       finish,
       fgColor: style.fgColor,
       bgColor: style.bgColor,
+      bodyPattern: style.bodyPattern,
       cornerEyePattern: style.cornerEyePattern,
       cornerEyeDotPattern: style.cornerEyeDotPattern,
       eyeShapes: style.eyeShapes,
@@ -103,12 +104,16 @@ export function FinishControl() {
     if (!risk) {
       return null;
     }
-    return risk.reason === "eyes"
-      ? t("notDrawnWithTheseEyes", { finish: names[finish] })
+    if (risk.reason === "eyes") {
+      return t("notDrawnWithTheseEyes", { finish: names[finish] });
+    }
+    return risk.reason === "body"
+      ? t("notDrawnOnTheseDots", { finish: names[finish] })
       : `${risk.message}. ${risk.fix}.`;
   };
   const currentRisk = riskOf(selected);
-  const notDrawnWithEyes = finishRisk(selected)?.reason === "eyes";
+  const notDrawnReason = finishRisk(selected)?.reason;
+  const notDrawn = notDrawnReason === "eyes" || notDrawnReason === "body";
 
   return (
     <div>
@@ -156,9 +161,7 @@ export function FinishControl() {
         ))}
       </OptionGrid>
       <p className="text-muted-foreground mt-2 text-xs text-pretty">
-        {notDrawnWithEyes
-          ? t("notDrawnWithTheseEyes", { finish: names[selected] })
-          : t("shadesOfTheDotColor")}
+        {notDrawn && currentRisk ? currentRisk : t("shadesOfTheDotColor")}
       </p>
     </div>
   );

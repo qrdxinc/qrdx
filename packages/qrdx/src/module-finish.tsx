@@ -870,6 +870,51 @@ export function finishEyePair(
   return null;
 }
 
+// ── Body patterns ──────────────────────────────────────────────────────────
+
+/**
+ * Body patterns a finish isn't drawn on: the dots and the eyes stay flat,
+ * so the code reads as it does flat. Leaf dots meet at their rounded
+ * corners with slivers of light between them, and in large sharp images
+ * (35 px per module and up) clay's lighter centre and keycap's lighter top
+ * set jsQR's thresholds off there: a block of the lighter shade next to a
+ * mostly dark block with a sliver in it takes half its own level as its
+ * threshold, and that low threshold spreads through every dark module
+ * around it, which then read as light. It happened with every colour
+ * lighter than black, on every value measured, and took shades within 8
+ * grey levels of each other (no finish left to see) to stop
+ * (tests/catalog-finish-large.test.ts, 1 Dec 2026).
+ */
+export const FLAT_FINISH_BODIES: Record<
+  Exclude<ModuleFinish, "flat">,
+  readonly BodyPattern[]
+> = {
+  gloss: [],
+  clay: ["leaf"],
+  keycap: ["leaf"],
+  studs: [],
+  blocks: [],
+};
+
+/**
+ * True when `finish` is drawn on dots of `bodyPattern` (the default
+ * circle when unset; a retired pattern as the one it draws as), false
+ * when it isn't drawn there (FLAT_FINISH_BODIES) or there is no finish.
+ */
+export function finishDrawnOn(
+  finish: ModuleFinish | undefined,
+  bodyPattern: BodyPattern | undefined
+): boolean {
+  if (!finish || finish === "flat") {
+    return false;
+  }
+  const body = withdrawnFallback(
+    WITHDRAWN_BODY_PATTERNS,
+    bodyPattern ?? "circle"
+  );
+  return !FLAT_FINISH_BODIES[finish].includes(body);
+}
+
 // ── Risk ───────────────────────────────────────────────────────────────────
 
 export interface FinishRisk {
@@ -878,10 +923,12 @@ export interface FinishRisk {
    * "eyes": the finish isn't drawn with one of the code's eye pairs
    * (FLAT_FINISH_EYE_PAIRS): with it, the finish cost reads the flat code
    * makes.
+   * "body": the finish isn't drawn on this body pattern
+   * (FLAT_FINISH_BODIES), for the same reason.
    * "contrast": the finish isn't visible, the dots' colour is already at or
    * past the contrast line, so no shade of it would be readable.
    */
-  reason: "picture" | "eyes" | "contrast";
+  reason: "picture" | "eyes" | "body" | "contrast";
   message: string;
   fix: string;
 }
@@ -893,11 +940,17 @@ export interface FinishRisk {
  * line (finishPaints), so a finish never costs a readable colour its
  * contrast; a colour that is already past the line gets no shade, and the
  * finish shows nothing. A finish isn't drawn either with an eye pair it
- * cost reads with (FLAT_FINISH_EYE_PAIRS; pass the code's eye shapes). Art
- * modes draw their own body and ignore the finish, which is no risk.
+ * cost reads with (FLAT_FINISH_EYE_PAIRS; pass the code's eye shapes) or
+ * on a body pattern it cost reads on (FLAT_FINISH_BODIES; pass
+ * `bodyPattern`). Art modes draw their own body and ignore the finish,
+ * which is no risk.
  */
 export function getFinishRisk(
-  props: Pick<QRProps, "finish" | "fgColor" | "bgColor" | "art"> & EyeShapeProps
+  props: Pick<
+    QRProps,
+    "finish" | "fgColor" | "bgColor" | "art" | "bodyPattern"
+  > &
+    EyeShapeProps
 ): FinishRisk | null {
   if (!props.finish || props.finish === "flat" || props.art) {
     return null;
@@ -916,6 +969,17 @@ export function getFinishRisk(
       reason: "eyes",
       message: `The ${props.finish} finish isn't drawn with ${eye.outer} eye frames and ${eye.inner} centres: with them, scanners missed reads the flat code makes`,
       fix: "Pick another eye frame or centre to see the finish",
+    };
+  }
+  if (!finishDrawnOn(props.finish, props.bodyPattern)) {
+    const body = withdrawnFallback(
+      WITHDRAWN_BODY_PATTERNS,
+      props.bodyPattern ?? "circle"
+    );
+    return {
+      reason: "body",
+      message: `The ${props.finish} finish isn't drawn on ${body} dots: with them, scanners missed reads of large images that the flat code makes`,
+      fix: "Pick another dot shape to see the finish",
     };
   }
   const backgrounds = backgroundsOf(props.bgColor);
