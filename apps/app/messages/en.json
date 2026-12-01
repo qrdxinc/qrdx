@@ -783,16 +783,6 @@
   },
   "tools": {
     "bulk": {
-      "demo": {
-        "example": "Example",
-        "file": "tables.csv",
-        "rows": "{count, plural, one {# row} other {# rows}}",
-        "waiting": "Drop a CSV",
-        "landed": "Reading the file",
-        "reading": "Row {row, number} of {count, number}",
-        "done": "{count, number} codes · zip",
-        "label": "An example: a CSV of {count, number} links becomes {count, number} QR codes, one for each row."
-      },
       "generator": {
         "errorTooMuch": "Too much data for one QR code",
         "errorFailed": "Could not generate",
