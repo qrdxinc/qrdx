@@ -1106,8 +1106,9 @@ describe("next.config.ts", () => {
     it("names the English-only pages it translates, as @repo/i18n lists them", () => {
       const named = Object.values(SITE_TRANSLATED_GROUPS).flat();
       expect([...named].sort()).toEqual([...SITE_TRANSLATED_PATHS].sort());
+      // The site's alone now: this app has no copies (englishOnlyOutside).
       for (const path of named) {
-        expect(ENGLISH_ONLY_PATHS, path).toContain(path);
+        expect(ENGLISH_ONLY_OUTSIDE_PATHS, path).toContain(path);
       }
       expect(isSiteTranslatedPath("/qr-code-generator/wifi")).toBe(true);
       expect(isSiteTranslatedPath("/barcode-generator/ean-13")).toBe(true);

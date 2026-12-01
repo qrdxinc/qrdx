@@ -196,12 +196,7 @@ describe("next.config.ts, English-only marketing pages", () => {
 
   it.each([
     ["https://qrdx.dev/pricing", "/en/pricing"],
-    [
-      "https://qrdx.dev/qr-code-generator/wifi?x=1",
-      "/en/qr-code-generator/wifi",
-    ],
     ["https://qrdx.dev/integrations/zapier", "/en/integrations/zapier"],
-    ["https://qrdx.dev/tools/scan-checker", "/en/tools/scan-checker"],
     ["https://qrdx.dev/", "/en"],
     ["https://qrdx.dev/home", "/en"],
     ["https://qrdx.dev/playground", "/en/playground"],
@@ -209,6 +204,16 @@ describe("next.config.ts, English-only marketing pages", () => {
     const response = await respond(url);
     expect(getRedirectUrl(response)).toBeNull();
     expect(new URL(getRewrittenUrl(response) ?? "").pathname).toBe(path);
+  });
+
+  it.each([
+    "https://qrdx.dev/qr-code-generator/wifi?x=1",
+    "https://qrdx.dev/tools/scan-checker",
+    "https://qrdx.dev/qr-codes-for/restaurants",
+  ])("has no English page of its own at %s: it's the site's", async (url) => {
+    const response = await respond(url);
+    expect(getRedirectUrl(response)).toBeNull();
+    expect(getRewrittenUrl(response)).toBeNull();
   });
 
   it("keeps /en/... a permanent redirect to the English URL", async () => {

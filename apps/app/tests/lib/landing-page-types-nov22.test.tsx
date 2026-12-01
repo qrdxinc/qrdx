@@ -13,7 +13,6 @@ import {
   getTemplate,
   listTemplates,
 } from "@/lib/landing/templates";
-import { PAGE_TYPES } from "@/lib/seo-content/page-types";
 import { DEFAULT_LANDING_THEME, type LandingBlock } from "@/types/landing";
 import { renderIntl } from "../support/intl";
 
@@ -82,12 +81,11 @@ const textOf = (html: string) =>
     .replace(/\s+/g, " ");
 
 describe("the 22 Nov page types", () => {
-  it("are in the picker and the SEO list, each with its own icon", () => {
+  it("are in the picker, each with its own icon", () => {
     const templates = listTemplates();
     for (const type of NEW_TYPES) {
       expect(getTemplate(type), type).toBeDefined();
       expect(PAGE_TYPE_IDS as readonly string[], type).toContain(type);
-      expect(PAGE_TYPES, type).toHaveProperty(type);
     }
     const icons = templates.map((template) => template.icon);
     expect(new Set(icons).size).toBe(icons.length);

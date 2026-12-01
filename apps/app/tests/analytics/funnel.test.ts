@@ -94,7 +94,6 @@ describe("editor_opened", () => {
   it("is sent by every editor surface", () => {
     for (const [file, surface] of [
       ["components/editor.tsx", "playground"],
-      ["components/sections/tools/type-generator.tsx", "type_tool"],
       ["components/sections/tools/barcode-generator.tsx", "barcode"],
       ["components/sections/ai-art/ai-art-studio.tsx", "ai_art"],
       ["components/sections/tools/bulk-generator.tsx", "bulk_tool"],
