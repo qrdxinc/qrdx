@@ -372,6 +372,7 @@
     "home": "Inicio",
     "tools": "Herramientas",
     "faq": "FAQ",
+    "faqElse": "¿Algo más? Escribe a <link>{email}</link>",
     "newTag": "Nuevo",
     "nameIsNew": "{name}, nuevo"
   },
@@ -3221,7 +3222,10 @@
         "studs": "Tachuelas",
         "blocks": "Bloques",
         "notVisibleHere": "No se ve aquí",
-        "shadesOfTheDotColor": "Los tonos del color de los puntos dan a cada punto un aspecto brillante, suave, en relieve o apilado. Todos los acabados se escanean donde se escanean los puntos planos."
+        "notDrawnWithTheseEyes": "{finish} no se dibuja con estos ojos: con este marco y este centro de ojo juntos, los escáneres fallan lecturas que el aspecto plano sí consigue, así que el código se queda plano. Elige otro marco u otro centro para verlo.",
+        "notDrawnOnTheseDots": "{finish} no se dibuja en estos puntos: con esta forma de punto, los escáneres fallan lecturas de imágenes grandes que el aspecto plano sí consigue, así que el código se queda plano. Elige otra forma de punto para verlo.",
+        "notDrawnOnThisPalette": "{finish} no se dibuja en esta paleta: con colores tan claros o tan distantes entre sí, los escáneres fallan lecturas de imágenes grandes que el aspecto plano sí consigue, así que el código se queda plano. Usa colores oscuros y cercanos entre sí, o un solo color, para verlo.",
+        "shadesOfTheDotColor": "Los tonos de cada color dan a los puntos y a los ojos un aspecto brillante, suave, en relieve o apilado. Cada acabado se escanea donde lo hace el aspecto plano; los ojos y las formas de punto en los que un acabado no se puede leer se quedan planos."
       },
       "sidePanel": {
         "closeTitle": "Cerrar {title}"
@@ -3275,7 +3279,10 @@
         "softShadow": "Sombra suave",
         "offsetPrint": "Impresión desplazada",
         "drawnAt": "Se dibuja a {opacity} en lugar de {picked} para que el código se siga escaneando. Para {picked}, elige una tinta más clara:",
-        "useLighterInk": "Usar {color}, la tinta más cercana que se dibuja tal como se eligió"
+        "useLighterInk": "Usar {color}, la tinta más cercana que se dibuja tal como se eligió",
+        "blocksCloser": "Con el acabado de bloques, la sombra se dibuja como máximo a {max} de distancia, para que el código se siga escaneando.",
+        "blocksDots": "No se dibuja sombra con estos puntos bajo el acabado de bloques: ahí ya se leen con poco margen, y hasta una copia tenue se escapa a los decodificadores estrictos. Elige otra forma de punto u otro acabado para mostrarla.",
+        "blocksColors": "No se dibuja sombra bajo el acabado de bloques sobre una imagen o un color transparente: la regla que mantiene el código escaneable ahí lee los colores del código. Usa colores sólidos o degradados para mostrarla."
       }
     },
     "customTextarea": {
@@ -4311,6 +4318,21 @@
       "tooMany": "Demasiadas búsquedas. Espera un momento.",
       "signInAgain": "Inicia sesión de nuevo para buscar.",
       "notWorking": "La búsqueda no funciona en este momento."
+    }
+  },
+  "contentPages": {
+    "legal": {
+      "label": "Legal",
+      "lastUpdated": "Última actualización"
+    },
+    "notFound": {
+      "label": "No encontrada",
+      "title": "No se encontró esta página",
+      "lede": "Puede que el enlace esté roto o que la página se haya movido. Escanea el código. O elige abajo cómo volver.",
+      "scanHint": "Anda, escanéalo",
+      "home": "Ir al inicio",
+      "playground": "Abrir el Playground",
+      "docs": "Docs"
     }
   },
   "app": {
