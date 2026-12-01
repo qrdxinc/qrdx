@@ -279,22 +279,59 @@ function shadeDistance(shade: string, color: string): number {
 }
 
 /**
+ * Grey level (either decoder's) above which clay's and keycap's shades keep
+ * to FINISH_LUMA_RANGE_LIGHT instead. Their lighter middle covers 60% of
+ * the dot, on a dot drawn in the darker shade: in large sharp images jsQR
+ * gives a block of it, next to a mostly dark block with a sliver of light
+ * at a dot's edge, half its own level as a threshold, and in a dot this
+ * light that low threshold spreads through the dark modules around it,
+ * which then read as light. Greys up to 45 read every sharp render at 24
+ * to 48 px per module with 20 levels; from 55 up, clay and keycap missed
+ * more renders the lighter the dots (1 in 200 at 55, 18 at 85), and
+ * within 8 levels only the stitch, which doesn't take clay, still missed
+ * (tests/catalog-finish-large.test.ts, 1 Dec 2026). Gloss's spot and the
+ * studs, under half the dot, read with 20 levels at every grey.
+ */
+const FINISH_DARK_GREY_MAX = 45;
+/** The shade range of clay and keycap on dots lighter than that. */
+const FINISH_LUMA_RANGE_LIGHT = 8;
+
+/** The grey level a colour shows over white, the higher of the decoders'. */
+function greyOf(color: string): number {
+  const parsed = parseColor(color);
+  if (!parsed) {
+    return 0;
+  }
+  const shown = flatten(parsed, WHITE);
+  return Math.max(luma(shown), zxingLuma(shown));
+}
+
+/** The grey levels `finish`'s shades on a dot of `color` keep to. */
+function insideRange(finish: ModuleFinish, color: string): number {
+  return (finish === "clay" || finish === "keycap") &&
+    greyOf(color) > FINISH_DARK_GREY_MAX
+    ? FINISH_LUMA_RANGE_LIGHT
+    : FINISH_LUMA_RANGE;
+}
+
+/**
  * The darker and lighter shades of `color` drawn inside a dot, within
- * FINISH_LUMA_RANGE of each other: half of it each, and what one can't use
- * goes to the other (black can't darken, so its highlight takes all of it;
- * white can't lighten).
+ * `range` grey levels of each other: half of it each, and what one can't
+ * use goes to the other (black can't darken, so its highlight takes all
+ * of it; white can't lighten).
  */
 function insideShades(
   color: string,
-  backgrounds: RGBAColor[]
+  backgrounds: RGBAColor[],
+  range: number
 ): { light: string; dark: string } {
-  const half = FINISH_LUMA_RANGE / 2;
+  const half = range / 2;
   let dark = fitShade(color, -DARK_STEP, backgrounds, half);
   const light = fitShade(
     color,
     LIGHT_STEP,
     backgrounds,
-    FINISH_LUMA_RANGE - shadeDistance(dark, color)
+    range - shadeDistance(dark, color)
   );
   const lightDistance = shadeDistance(light, color);
   if (lightDistance < half) {
@@ -302,7 +339,7 @@ function insideShades(
       color,
       -DARK_STEP,
       backgrounds,
-      FINISH_LUMA_RANGE - lightDistance
+      range - lightDistance
     );
   }
   return { light, dark };
@@ -336,7 +373,11 @@ export function finishPaints(
     const pair = (color: string) => {
       let shades = pairs.get(color);
       if (!shades) {
-        shades = insideShades(color, backgrounds);
+        shades = insideShades(
+          color,
+          backgrounds,
+          insideRange(finish, color)
+        );
         pairs.set(color, shades);
       }
       return shades;
@@ -616,6 +657,8 @@ interface Layer {
   shift?: Point;
   /** Part of the dark footprint (the halo and the shadow look copy it) */
   footprint: boolean;
+  /** Drawn in the light gaps, under every colour's dots (a palette) */
+  gap?: boolean;
 }
 
 /** How far a gloss module's darker lower edge shows, in modules. */
@@ -682,6 +725,7 @@ function finishLayers(
           fill: fills.dark,
           shift: [0, GLOSS_EDGE],
           footprint: false,
+          gap: true,
         },
         { d: top(), footprint: true },
         {
@@ -700,6 +744,7 @@ function finishLayers(
           fill: fills.shadow,
           shift: CLAY_SHADOW,
           footprint: true,
+          gap: true,
         },
         { d: shadedTop(), fill: fills.dark, footprint: true },
         alignment,
@@ -763,7 +808,7 @@ function finishLayers(
         sweep.push(gaps(geometry.margin + shift));
       }
       return [
-        { d: sweep.join(""), fill: fills.side, footprint: true },
+        { d: sweep.join(""), fill: fills.side, footprint: true, gap: true },
         { d: top(), footprint: true },
       ];
     }
@@ -775,6 +820,14 @@ function finishLayers(
 export interface FinishedBody {
   /** The layers to draw where the flat body was, inside the body's fill group */
   layers: QRNode[];
+  /**
+   * `layers` split in two: the ones drawn in the light gaps (gloss's lower
+   * edge, clay's drop shadow, the blocks' side faces), which carry their
+   * own fill, and the rest. A palette draws every colour's `under` before
+   * any colour's `over`, so no colour's depth lands on another's dots.
+   */
+  under: QRNode[];
+  over: QRNode[];
   /** The dark footprint, unfilled, for the halo and the shadow look */
   silhouette: QRNode[];
 }
@@ -830,15 +883,18 @@ export function renderFinishedBody(
       ? compact`translate(${shift[0] * cell},${shift[1] * cell})`
       : undefined;
   const key = options.plain ? "decoration" : "body";
+  const nodes = layers.map((layer, index) => (
+    <path
+      d={layer.d}
+      key={`${key}-${options.finish}-${index}`}
+      transform={translate(layer.shift)}
+      {...layer.fill}
+    />
+  ));
   return {
-    layers: layers.map((layer, index) => (
-      <path
-        d={layer.d}
-        key={`${key}-${options.finish}-${index}`}
-        transform={translate(layer.shift)}
-        {...layer.fill}
-      />
-    )),
+    layers: nodes,
+    under: nodes.filter((_node, index) => layers[index]?.gap),
+    over: nodes.filter((_node, index) => !layers[index]?.gap),
     silhouette: layers
       .filter((layer) => layer.footprint)
       .map((layer, index) => (
@@ -905,22 +961,20 @@ export function finishEyePair(
 /**
  * Body patterns a finish isn't drawn on: the dots and the eyes stay flat,
  * so the code reads as it does flat. Leaf dots meet at their rounded
- * corners with slivers of light between them, and in large sharp images
- * (35 px per module and up) clay's lighter centre and keycap's lighter top
- * set jsQR's thresholds off there: a block of the lighter shade next to a
- * mostly dark block with a sliver in it takes half its own level as its
- * threshold, and that low threshold spreads through every dark module
- * around it, which then read as light. It happened with every colour
- * lighter than black, on every value measured, and took shades within 8
- * grey levels of each other (no finish left to see) to stop
- * (tests/catalog-finish-large.test.ts, 1 Dec 2026).
+ * corners with slivers of light between them, and stitches cross with
+ * slivers between their strokes; in large sharp images (35 px per module
+ * and up) clay's lighter middle, and keycap's on leaf, set jsQR's
+ * thresholds off there (see FINISH_DARK_GREY_MAX): on leaf with every
+ * colour lighter than black, on stitch with mid-tones even with the
+ * shades 8 grey levels apart (tests/catalog-finish-large.test.ts, 1 Dec
+ * 2026).
  */
 export const FLAT_FINISH_BODIES: Record<
   Exclude<ModuleFinish, "flat">,
   readonly BodyPattern[]
 > = {
   gloss: [],
-  clay: ["leaf"],
+  clay: ["leaf", "stitch"],
   keycap: ["leaf"],
   studs: [],
   blocks: [],
