@@ -17,7 +17,7 @@ const missingJsPDF = (error: unknown) =>
 //   turns async functions into generators (for older browsers) moves an
 //   awaited import() out of its try, so the import() has a function of its
 //   own that isn't async, where the try stays put.
-// - esbuild (tsup, Vite's dependency scan, Raycast's build) fails the build
+// - esbuild (and tools built on it, such as Raycast's build) fails the build
 //   unless the import() is awaited inside a try or has a .catch() of its
 //   own: qrdx 0.0.66 to 0.0.68 returned the bare import() from the try, and
 //   every esbuild bundle without jspdf failed (tests/jspdf-import.test.ts).
