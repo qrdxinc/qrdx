@@ -221,7 +221,7 @@ describe("where a palette travels", () => {
     }
   });
 
-  it("is noted and drawn in its first color by the Get code snippets", () => {
+  it("goes into the Get code snippets that take it, and is noted elsewhere", () => {
     const input: SnippetInput = {
       style: styles,
       value: "https://example.com",
@@ -229,11 +229,24 @@ describe("where a palette travels", () => {
       content: { type: "url", url: "https://example.com" },
     };
     const note = "Palettes (drawn in their first color)";
-    for (const snippet of [
-      imageSnippet(input),
-      mcpSnippet(input),
-      cliSnippet(input),
-    ]) {
+    // The image API's `style` takes it as it is
+    const image = imageSnippet(input);
+    expect(image.omitted).not.toContain(note);
+    const style = new URL(image.url).searchParams.get("style");
+    expect(JSON.parse(style ?? "{}").fgColor).toEqual(styles.fgColor);
+    // One with a color the API refuses is drawn in its first color
+    const unsafe = imageSnippet({
+      ...input,
+      style: {
+        ...styles,
+        fgColor: palette({ colors: ["#1d4ed8", "url(https://x/y.svg)"] }),
+      },
+    });
+    expect(unsafe.omitted).toContain(note);
+    expect(unsafe.url).not.toContain("palette");
+    expect(unsafe.url).toContain("fg=1d4ed8");
+    // design_qr has no palette
+    for (const snippet of [mcpSnippet(input), cliSnippet(input)]) {
       expect(snippet.omitted).toContain(note);
       expect(snippet.code.toLowerCase()).toContain("1d4ed8");
       expect(snippet.code).not.toContain("palette");
