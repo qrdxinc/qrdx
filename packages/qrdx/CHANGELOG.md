@@ -2,7 +2,7 @@
 
 Release notes for earlier versions are at [qrdx.dev/changelog](https://qrdx.dev/changelog).
 
-## Unreleased
+## 0.0.68: finishes, palettes, stitch and pixel, the offset print
 
 ### The finish covers the eyes; a palette without seams
 
