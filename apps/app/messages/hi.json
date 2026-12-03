@@ -4051,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "लिमिट पूरी हो गई"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {डायनेमिक QR कोड} landingPages {लैंडिंग पेज} formResponses {इस महीने के फ़ॉर्म रिस्पॉन्स} storage {फ़ाइल स्टोरेज} teamSeats {टीम सीट} customDomains {कस्टम डोमेन} savedThemes {सेव की गई थीम} oauthApps {OAuth ऐप} aiArt {इस महीने की AI आर्ट इमेज} other {इस महीने के AI थीम अनुरोध}}",
+      "sharedThemes": "साझा की गई थीम",
+      "value": "{limit} में से {used}",
+      "valueUnlimited": "{used} · अनलिमिटेड",
+      "notOnPlan": "{plan} में नहीं",
+      "usedNotOnPlan": "{used} · {plan} में नहीं",
+      "resets": "{date} को रीसेट",
+      "status": "{level, select, full {सीमा पूरी हो गई} other {लगभग भर गया}}",
+      "statusSentence": "{level, select, full {सीमा पूरी हो गई।} other {लगभग भर गया।}}",
+      "upgradeTo": "{plan} में अपग्रेड करें",
+      "thisWorkspace": "यह वर्कस्पेस",
+      "notes": {
+        "archivedCodes": "आर्काइव किए कोड गिने नहीं जाते।",
+        "perFile": "प्रति फ़ाइल {size} तक।",
+        "seats": "सदस्य और लंबित आमंत्रण।",
+        "seatsPending": "{members, plural, one {# सदस्य} other {# सदस्य}}, {pending, plural, other {# लंबित}}।",
+        "countedForYou": "सिर्फ़ आपके लिए गिना गया, टीम का नहीं।",
+        "sharedByWorkspace": "इस वर्कस्पेस में सभी के बीच साझा।",
+        "aiThemesFree": "फ़्री का कोटा हर महीने की 1 तारीख़ को (UTC) फिर से भर जाता है।"
+      },
+      "renewal": {
+        "canceled": "रद्द कर दिया गया है। यह इस अवधि के अंत तक चालू रहेगा।",
+        "ends": "{date} को खत्म होगा। उसके बाद भी आपके कोड काम करते रहेंगे।",
+        "paymentFailed": "आपका पिछला भुगतान नहीं हो पाया। Manage billing में जाकर अपना कार्ड अपडेट करें।",
+        "paymentFailedUntil": "आपका पिछला भुगतान नहीं हो पाया। {plan} {date} तक चालू रहेगा। Manage billing में जाकर अपना कार्ड अपडेट करें।",
+        "active": "चालू",
+        "trialEnds": "ट्रायल {date} को खत्म होगा",
+        "renews": "{interval, select, year {{date} को रिन्यू होगा · सालाना बिलिंग} month {{date} को रिन्यू होगा · मासिक बिलिंग} other {{date} को रिन्यू होगा}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# सक्रिय डायनेमिक QR कोड} other {# सक्रिय डायनेमिक QR कोड}}} landingPages {{count, plural, one {# होस्टेड पेज} other {# होस्टेड पेज}}} formResponses {{count, plural, one {# फ़ॉर्म रिस्पॉन्स} other {# फ़ॉर्म रिस्पॉन्स}}} teamSeats {{count, plural, one {# सीट} other {# सीट}}} customDomains {{count, plural, one {# कस्टम डोमेन} other {# कस्टम डोमेन}}} savedThemes {{count, plural, one {# सेव की गई थीम} other {# सेव की गई थीम}}} oauthApps {{count, plural, one {# OAuth ऐप} other {# OAuth ऐप}}} aiArt {{count, plural, one {# AI आर्ट इमेज} other {# AI आर्ट इमेज}}} other {{count, plural, one {# AI थीम अनुरोध} other {# AI थीम अनुरोध}}}}",
+        "storageAmount": "{size} फ़ाइल स्टोरेज",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# सक्रिय डायनेमिक QR कोड बाकी} other {# सक्रिय डायनेमिक QR कोड बाकी}}} landingPages {{count, plural, one {# होस्टेड पेज बाकी} other {# होस्टेड पेज बाकी}}} formResponses {{count, plural, one {# फ़ॉर्म रिस्पॉन्स बाकी} other {# फ़ॉर्म रिस्पॉन्स बाकी}}} teamSeats {{count, plural, one {# सीट बाकी} other {# सीट बाकी}}} customDomains {{count, plural, one {# कस्टम डोमेन बाकी} other {# कस्टम डोमेन बाकी}}} savedThemes {{count, plural, one {# सेव की गई थीम बाकी} other {# सेव की गई थीम बाकी}}} oauthApps {{count, plural, one {# OAuth ऐप बाकी} other {# OAuth ऐप बाकी}}} aiArt {{count, plural, one {# AI आर्ट इमेज बाकी} other {# AI आर्ट इमेज बाकी}}} other {{count, plural, one {# AI थीम अनुरोध बाकी} other {# AI थीम अनुरोध बाकी}}}}",
+        "storageLeft": "{size} बाकी",
+        "left": "{monthly, select, yes {{plan} में इस महीने {left}।} other {{plan} में {left}।}}",
+        "resets": "{date} को रीसेट होगा।",
+        "includes": "{monthly, select, yes {{plan} में हर महीने {amount} शामिल हैं।} other {{plan} में {amount} शामिल हैं।}}",
+        "includesBonus": "{plan} में {amount} शामिल हैं, और इनवाइट से {bonus, number} और जुड़े हैं।",
+        "liftUnlimited": "{meter, select, dynamicCodes {असीमित कोड} landingPages {असीमित पेज} formResponses {असीमित रिस्पॉन्स} storage {असीमित स्टोरेज} teamSeats {असीमित सीट} customDomains {असीमित डोमेन} savedThemes {असीमित थीम} oauthApps {असीमित ऐप} aiArt {असीमित इमेज} other {असीमित रिक्वेस्ट}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# कोड} other {# कोड}}} landingPages {{count, plural, one {# पेज} other {# पेज}}} formResponses {{count, plural, one {हर महीने # रिस्पॉन्स} other {हर महीने # रिस्पॉन्स}}} teamSeats {{count, plural, one {# सीट} other {# सीट}}} customDomains {{count, plural, one {# डोमेन} other {# डोमेन}}} savedThemes {{count, plural, one {# थीम} other {# थीम}}} oauthApps {{count, plural, one {# ऐप} other {# ऐप}}} aiArt {{count, plural, one {हर महीने # इमेज} other {हर महीने # इमेज}}} other {{count, plural, one {हर महीने # रिक्वेस्ट} other {हर महीने # रिक्वेस्ट}}}}",
+        "liftShared": "{lift}, वर्कस्पेस में साझा",
+        "upgrade": "{meter, select, dynamicCodes {एक को आर्काइव करें या {lift} के लिए {plan} में अपग्रेड करें।} landingPages {एक को डिलीट करें या {lift} के लिए {plan} में अपग्रेड करें।} storage {जो फ़ाइलें अब ज़रूरी नहीं हैं उन्हें डिलीट करें या {lift} के लिए {plan} में अपग्रेड करें।} teamSeats {किसी पेंडिंग इनवाइट को रद्द करें या {lift} के लिए {plan} में अपग्रेड करें।} customDomains {एक को हटाएँ या {lift} के लिए {plan} में अपग्रेड करें।} savedThemes {एक को डिलीट करें या {lift} के लिए {plan} में अपग्रेड करें।} oauthApps {एक को डिलीट करें या {lift} के लिए {plan} में अपग्रेड करें।} other {{lift} के लिए {plan} में अपग्रेड करें।}}",
+        "askOwner": "{meter, select, dynamicCodes {एक को आर्काइव करें, या वर्कस्पेस के ओनर से {plan} में अपग्रेड करने को कहें।} landingPages {एक को डिलीट करें, या वर्कस्पेस के ओनर से {plan} में अपग्रेड करने को कहें।} storage {जो फ़ाइलें अब ज़रूरी नहीं हैं उन्हें डिलीट करें, या वर्कस्पेस के ओनर से {plan} में अपग्रेड करने को कहें।} teamSeats {किसी पेंडिंग इनवाइट को रद्द करें, या वर्कस्पेस के ओनर से {plan} में अपग्रेड करने को कहें।} customDomains {एक को हटाएँ, या वर्कस्पेस के ओनर से {plan} में अपग्रेड करने को कहें।} savedThemes {एक को डिलीट करें, या वर्कस्पेस के ओनर से {plan} में अपग्रेड करने को कहें।} oauthApps {एक को डिलीट करें, या वर्कस्पेस के ओनर से {plan} में अपग्रेड करने को कहें।} other {वर्कस्पेस के ओनर से {plan} में अपग्रेड करने को कहें।}}",
+        "makeRoom": "{meter, select, dynamicCodes {जगह बनाने के लिए एक को आर्काइव करें।} landingPages {जगह बनाने के लिए एक को डिलीट करें।} storage {जगह बनाने के लिए जो फ़ाइलें अब ज़रूरी नहीं हैं उन्हें डिलीट करें।} teamSeats {जगह बनाने के लिए किसी पेंडिंग इनवाइट को रद्द करें।} customDomains {जगह बनाने के लिए एक को हटाएँ।} savedThemes {जगह बनाने के लिए एक को डिलीट करें।} oauthApps {जगह बनाने के लिए एक को डिलीट करें।} other {}}",
+        "keeps": "{meter, select, dynamicCodes {मौजूदा कोड रीडायरेक्ट करते रहेंगे।} landingPages {मौजूदा पेज लाइव रहेंगे।} formResponses {पेज लाइव रहेंगे। रीसेट के बाद फ़ॉर्म में फिर से रिस्पॉन्स आने लगेंगे।} storage {अपलोड की गई फ़ाइलें उपलब्ध रहेंगी।} customDomains {कनेक्ट किए गए डोमेन काम करते रहेंगे।} other {}}"
+      }
     }
   },
   "community": {
@@ -4420,6 +4468,12 @@
         "page": {
           "preferences": "पसंद",
           "manageYourGeneralPreferencesAnd": "अपनी सामान्य पसंद और सेटिंग मैनेज करें"
+        },
+        "soundSetting": {
+          "title": "साउंड",
+          "description": "ज़रूरी पलों के लिए साउंड संकेत",
+          "label": "साउंड",
+          "detail": "कॉपी, डाउनलोड, सेव, पेमेंट, एरर और Playground में बदलाव के लिए हल्के साउंड संकेत। यह इसी ब्राउज़र में सेव रहता है।"
         }
       },
       "account": {
@@ -5170,7 +5224,18 @@
           "loadMorePages": "और पेज लोड करें",
           "loadingPages": "पेज लोड हो रहे हैं…",
           "tryAgain": "फिर कोशिश करें",
-          "couldntLoadMorePages": "और पेज लोड नहीं हो सके। फिर कोशिश करें।"
+          "couldntLoadMorePages": "और पेज लोड नहीं हो सके। फिर कोशिश करें।",
+          "list": "लिस्ट",
+          "pickAList": "लिस्ट चुनें",
+          "profiles": "प्रोफ़ाइल",
+          "newResponsesCreateOrUpdateProfile": "नए रिस्पॉन्स ईमेल के आधार पर प्रोफ़ाइल बनाते या अपडेट करते हैं। सिर्फ़ वही मैप किए गए सवाल भेजे जाते हैं जिनका जवाब दिया गया हो।",
+          "listDoubleOptIn": "{name} (डबल ऑप्ट-इन)",
+          "listSingleOptIn": "{name} (सिंगल ऑप्ट-इन)",
+          "noKlaviyoLists": "इस Klaviyo अकाउंट में अभी कोई लिस्ट नहीं है। Klaviyo में एक लिस्ट बनाएँ, फिर यहाँ आकर उसे चुनें।",
+          "klaviyoListHelp": "जो लोग सहमति वाला चेकबॉक्स टिक करते हैं, उन्हें इस लिस्ट में सब्सक्राइब किया जाता है। Klaviyo पहले उनसे ईमेल से पुष्टि करवाए या नहीं, यह लिस्ट की अपनी ऑप्ट-इन सेटिंग तय करती है। जिन फ़ॉर्म में सहमति वाला चेकबॉक्स मैप नहीं है, वे प्रोफ़ाइल बनाते या अपडेट करते हैं और किसी को सब्सक्राइब नहीं करते। जिन लोगों ने अनसब्सक्राइब किया है, उन्हें दोबारा कभी सब्सक्राइब नहीं किया जाता।",
+          "klaviyoCustomPropertyHelp": "कस्टम प्रॉपर्टी के रूप में भेजे गए सवाल का नाम उसका लेबल होता है, इसलिए बाद में सवाल का नाम बदलने पर Klaviyo में नई प्रॉपर्टी बन जाती है। जो फ़ोन नंबर अंतरराष्ट्रीय फ़ॉर्मैट (+ और कंट्री कोड) में नहीं है, वह भी कस्टम प्रॉपर्टी के रूप में रखा जाता है।",
+          "couldntLoadKlaviyoLists": "आपकी Klaviyo लिस्ट लोड नहीं हो सकीं।",
+          "klaviyoListMissing": "QRdx को आपके Klaviyo अकाउंट में वह लिस्ट नहीं मिल रही जिसका उपयोग यह सिंक करता है। हो सकता है उसे Klaviyo में डिलीट कर दिया गया हो: कोई दूसरी लिस्ट चुनें, फिर सेव करें।"
         },
         "segmentPanel": {
           "title": "Segment पर भेजें",
@@ -6856,6 +6921,10 @@
           "exempt": "बनाने की सीमा में सभी {active, number} सक्रिय कोड गिने जाते हैं ({limit, number} में से {active, number})। सिर्फ़ {date} के बाद बने {counted, number} कोड फ़्रीज़ हो सकते हैं और यहाँ दिखते हैं; उससे पहले बने {always, number} कोड हमेशा रखे जाते हैं।",
           "howItWorks": "यह कैसे काम करता है",
           "dropsAll": "आप अगले {cooldown, number} दिनों में रखे गए कोड में से अधिकतम {limit, number} कोड हटा सकते हैं, और हटाया गया कोड {cooldown, number} दिनों तक दोबारा नहीं रखा जा सकता।"
+        },
+        "useOrganizeAction": {
+          "upgrade": "अपग्रेड करें",
+          "undo": "पूर्ववत करें"
         }
       },
       "files": {
@@ -7027,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, one {# सैंपल अभी भी पेज पर है।} other {# सैंपल अभी भी पेज पर हैं।}} विज़िटर को सैंपल लिंक कभी नहीं दिखते, लेकिन सैंपल टेक्स्ट और फ़ोटो दिखते हैं।",
           "editPage": "पेज एडिट करें",
           "shortLinkCopied": "शॉर्ट लिंक कॉपी हुआ",
-          "couldntCopyTheLink": "लिंक कॉपी नहीं हो सका"
+          "couldntCopyTheLink": "लिंक कॉपी नहीं हो सका",
+          "meterNote": "फ़्री और Pro पेजों के नीचे एक छोटा \"Made with QRdx\" फ़ुटर दिखता है; Business में यह हट जाता है। मौजूदा पेज हर प्लान पर चलते रहते हैं।"
         },
         "pagesSelection": {
           "countSelected": "{count, number} चुने गए",
@@ -7055,6 +7125,22 @@
           "upload": "फ़्री में {free} तक की फ़ाइलें, Pro में {pro} तक।",
           "published": "फ़्री प्लान में आपको {pages, plural, one {# पेज} other {# पेज}} और {free} तक की फ़ाइलें मिलती हैं। Pro में पेज की सीमा हट जाती है और {pro} तक की फ़ाइलें चलती हैं।",
           "seePro": "Pro देखें"
+        },
+        "brandingSection": {
+          "title": "ब्रांडिंग",
+          "footerLabel": "QRdx फ़ुटर नहीं (Business)",
+          "footerHintOff": "आपके पेज पर QRdx फ़ुटर नहीं है।",
+          "footerHintBadge": "फ़्री और Pro पेजों के नीचे एक छोटा \"Made with QRdx\" लिंक दिखता है।",
+          "footerHintKept": "आपके Pro प्लान पर बना हुआ है: आपकी सब्सक्रिप्शन तब शुरू हुई थी जब यह Business का हिस्सा नहीं था।",
+          "removeFooter": "Business से फ़ुटर हटाएँ"
+        },
+        "whiteLabel": {
+          "label": "व्हाइट-लेबल (Business)",
+          "hint": "आपका लोगो ब्राउज़र आइकन और शेयर नाम के रूप में दिखता है; कहीं भी QRdx ब्रांडिंग नहीं। एक न्यूट्रल Report abuse लिंक हमेशा रहता है।",
+          "upgrade": "Business के साथ व्हाइट-लेबल",
+          "cssLabel": "कस्टम CSS",
+          "cssHelp": "स्टाइल सिर्फ़ आपके पेज के अंदर लागू होते हैं। ब्लॉक चुनने के लिए <code>{pattern}</code> इस्तेमाल करें (जैसे <code>{example}</code>)। CSS से इमेज, फ़ॉन्ट और दूसरी फ़ाइलें लोड नहीं हो सकतीं।",
+          "cssUpgrade": "कस्टम CSS के लिए Business में अपग्रेड करें"
         }
       },
       "settings": {
@@ -7151,7 +7237,10 @@
               "endsOn": "{date} को समाप्त होगा।",
               "whenItEnds": "खत्म होने पर आपके कोड रीडायरेक्ट होते रहेंगे और नई चीज़ें फिर से फ़्री की सीमाओं में गिनी जाएँगी। {freezeFromDate} से, अगर खत्म होने पर आपके पास फ़्री में शामिल कोड से ज़्यादा सक्रिय कोड हैं, तो उतने ही कोड एडिट और मापे जा सकेंगे और बाकी फ़्रीज़ हो जाएँगे, जैसा किसी पेड प्लान के खत्म होने पर होता है। प्रीव्यू के दौरान AI आर्ट और AI चैट फ़्री की सीमा में ही रहते हैं।",
               "buyToKeep": "इसके बाद भी Pro रखने के लिए इसे यहाँ से खरीदें।"
-            }
+            },
+            "teamPlan": "इस वर्कस्पेस का प्लान किसी ओनर या बिलिंग मेंबर की सब्सक्रिप्शन से आता है।",
+            "askToUpgrade": "अपग्रेड के लिए वर्कस्पेस ओनर या बिलिंग मेंबर से कहें।",
+            "staticFree": "आपके स्टैटिक QR कोड फ़्री हैं और कभी एक्सपायर नहीं होते।"
           }
         },
         "webhooks": {
@@ -7670,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}। {status}{more}। प्लान और उपयोग",
-        "labelUsed": "{label} इस्तेमाल हुआ"
+        "labelUsed": "{label} इस्तेमाल हुआ",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# और लिमिट} other {# और लिमिट}}"
       },
       "mobileNav": {
         "navigation": "नेविगेशन",
@@ -7770,7 +7861,9 @@
         "teamMembers": "टीम सदस्य",
         "settings": "सेटिंग्स",
         "switchWorkspaceNowName": "वर्कस्पेस बदलें (अभी {name})",
-        "moreWorkspacesArePartOf": "और वर्कस्पेस {pro} और {business} में शामिल हैं।"
+        "moreWorkspacesArePartOf": "और वर्कस्पेस {pro} और {business} में शामिल हैं।",
+        "planName": "{planName} प्लान",
+        "workspace": "वर्कस्पेस"
       }
     },
     "invite": {

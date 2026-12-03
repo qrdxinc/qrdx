@@ -8,6 +8,7 @@
 export const SINK_PROVIDERS = [
   "google-sheets",
   "hubspot",
+  "klaviyo",
   "mailchimp",
   "pipedrive",
   "segment",
@@ -40,6 +41,7 @@ export const SINK_STREAMS: Record<SinkProviderSlug, readonly SinkStreamSlot[]> =
   {
     "google-sheets": [{ stream: "scans", key: "sync" }],
     hubspot: [{ stream: "responses", key: "sync" }],
+    klaviyo: [{ stream: "responses", key: "sync" }],
     mailchimp: [{ stream: "responses", key: "sync" }],
     pipedrive: [{ stream: "responses", key: "sync" }],
     segment: [

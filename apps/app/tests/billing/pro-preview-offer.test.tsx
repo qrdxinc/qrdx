@@ -13,6 +13,7 @@ import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import en from "@/messages/en.json";
 import { renderIntl } from "../support/intl";
+import { EN_METERS } from "../support/meter-intl";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: () => {}, push: () => {} }),
@@ -71,9 +72,9 @@ describe("the limit card", () => {
     level: "full" as const,
     value: "10 of 10",
     status: "Limit reached",
+    statusSentence: "Limit reached.",
     reason: "Free includes 10 active dynamic codes.",
     upgrade: {
-      label: plan === "pro" ? "Upgrade to Pro" : "Upgrade to Business",
       href: "/pricing",
       plan,
     },
@@ -165,6 +166,7 @@ describe("AI art during a Pro preview", () => {
         checkoutOpen: { pro: true, business: true },
         cap: cap as never,
       },
+      EN_METERS,
     );
     expect(words?.reason).toContain(
       `Free includes ${AI_ART_PER_MONTH.free} AI art images a month.`,

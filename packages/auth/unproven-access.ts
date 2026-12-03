@@ -82,6 +82,7 @@ const TRUSTED_DEVICE_PREFIX = "trust-device-";
 export const DATA_OUT_PROVIDERS = [
   "google-sheets",
   "hubspot",
+  "klaviyo",
   "mailchimp",
   "pipedrive",
   "segment",

@@ -1,7 +1,7 @@
 /**
  * Server-side helpers for content sources (Stripe, Cal.com, Calendly,
  * Shopify, YouTube, Spotify) and data-out sinks (Google Sheets, Slack,
- * HubSpot, Mailchimp, Pipedrive, Zoho CRM): build a client from a stored
+ * HubSpot, Klaviyo, Mailchimp, Pipedrive, Zoho CRM): build a client from a stored
  * integration, verify pasted keys, read account details after OAuth, revoke
  * on disconnect.
  */
@@ -18,6 +18,7 @@ import {
 } from "../integrations/calendly/client";
 import { revokeGoogleToken } from "../integrations/google-sheets/client";
 import { revokeHubSpotToken } from "../integrations/hubspot/client";
+import { revokeKlaviyoToken } from "../integrations/klaviyo/client";
 import { getMailchimpMetadata } from "../integrations/mailchimp/client";
 import {
   parsePipedriveApiDomain,
@@ -310,6 +311,10 @@ export async function fetchDataAccountMetadata(
           typeof hubId === "number" || typeof hubId === "string" ? hubId : null,
       };
     }
+    case "klaviyo":
+      // Reading the account's name needs a scope QRdx doesn't ask for
+      // (accounts:read), so the connection is just "Klaviyo".
+      return { name: "Klaviyo" };
     case "mailchimp": {
       const meta = await getMailchimpMetadata(accessToken);
       return { name: meta.accountname ?? "Mailchimp", dc: meta.dc };
@@ -364,6 +369,7 @@ export const DATA_REVOCABLE_PROVIDERS = [
   "calendly",
   "google-sheets",
   "hubspot",
+  "klaviyo",
   "pipedrive",
   "slack",
   "zoho-crm",
@@ -395,6 +401,12 @@ export async function revokeDataProviderToken(
     case "hubspot":
       if (!(client && tokens.refreshToken)) return false;
       await revokeHubSpotToken({ token: tokens.refreshToken, ...client });
+      return true;
+    case "klaviyo":
+      // Klaviyo's revoke takes only the refresh token, which ends the access
+      // tokens made from it too
+      if (!(client && tokens.refreshToken)) return false;
+      await revokeKlaviyoToken({ token: tokens.refreshToken, ...client });
       return true;
     case "pipedrive":
       // Only the refresh token uninstalls the app in Pipedrive

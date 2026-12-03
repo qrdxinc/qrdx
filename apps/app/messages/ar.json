@@ -4051,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "تم بلوغ الحد"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {رموز QR الديناميكية} landingPages {الصفحات المستضافة} formResponses {ردود النماذج هذا الشهر} storage {مساحة تخزين الملفات} teamSeats {مقاعد الفريق} customDomains {النطاقات المخصصة} savedThemes {السمات المحفوظة} oauthApps {تطبيقات OAuth} aiArt {صور فنية بالذكاء الاصطناعي هذا الشهر} other {طلبات السمات بالذكاء الاصطناعي هذا الشهر}}",
+      "sharedThemes": "السمات المشتركة",
+      "value": "{used} من {limit}",
+      "valueUnlimited": "{used} · غير محدود",
+      "notOnPlan": "غير متاح في {plan}",
+      "usedNotOnPlan": "{used} · غير متاح في {plan}",
+      "resets": "يُعاد التعيين: {date}",
+      "status": "{level, select, full {تم بلوغ الحد} other {شبه ممتلئ}}",
+      "statusSentence": "{level, select, full {تم بلوغ الحد.} other {شبه ممتلئ.}}",
+      "upgradeTo": "الترقية إلى {plan}",
+      "thisWorkspace": "مساحة العمل هذه",
+      "notes": {
+        "archivedCodes": "الرموز المؤرشفة لا تُحتسب.",
+        "perFile": "حتى {size} لكل ملف.",
+        "seats": "الأعضاء والدعوات المعلّقة.",
+        "seatsPending": "{members, plural, one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}}، {pending, plural, other {# قيد الانتظار}}.",
+        "countedForYou": "تُحتسب لك أنت، وليس للفريق.",
+        "sharedByWorkspace": "مشتركة بين جميع أعضاء مساحة العمل هذه.",
+        "aiThemesFree": "تتجدد حصة خطة مجاني في اليوم 1 من كل شهر (UTC)."
+      },
+      "renewal": {
+        "canceled": "أُلغي الاشتراك. يبقى نشطًا حتى نهاية هذه الفترة.",
+        "ends": "ينتهي في {date}. تواصل رموزك عملها بعد ذلك.",
+        "paymentFailed": "لم تنجح عملية الدفع الأخيرة. حدّث بطاقتك ضمن «إدارة الفوترة».",
+        "paymentFailedUntil": "لم تنجح عملية الدفع الأخيرة. تبقى خطة {plan} مفعّلة حتى {date}. حدّث بطاقتك ضمن «إدارة الفوترة».",
+        "active": "نشط",
+        "trialEnds": "تنتهي الفترة التجريبية في {date}",
+        "renews": "{interval, select, year {يتجدد في {date} · فوترة سنوية} month {يتجدد في {date} · فوترة شهرية} other {يتجدد في {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {رمز QR ديناميكي نشط واحد} two {رمزا QR ديناميكيان نشطان} few {# رموز QR ديناميكية نشطة} many {# رمز QR ديناميكي نشط} other {# رمز QR ديناميكي نشط}}} landingPages {{count, plural, one {صفحة مستضافة واحدة} two {صفحتان مستضافتان} few {# صفحات مستضافة} many {# صفحة مستضافة} other {# صفحة مستضافة}}} formResponses {{count, plural, one {رد واحد على النموذج} two {ردان على النموذج} few {# ردود على النموذج} many {# ردًا على النموذج} other {# رد على النموذج}}} teamSeats {{count, plural, one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}} customDomains {{count, plural, one {نطاق مخصص واحد} two {نطاقان مخصصان} few {# نطاقات مخصصة} many {# نطاقًا مخصصًا} other {# نطاق مخصص}}} savedThemes {{count, plural, one {سمة محفوظة واحدة} two {سمتان محفوظتان} few {# سمات محفوظة} many {# سمة محفوظة} other {# سمة محفوظة}}} oauthApps {{count, plural, one {تطبيق OAuth واحد} two {تطبيقا OAuth} few {# تطبيقات OAuth} many {# تطبيقًا من OAuth} other {# تطبيق OAuth}}} aiArt {{count, plural, one {صورة فنية واحدة بالذكاء الاصطناعي} two {صورتان فنيتان بالذكاء الاصطناعي} few {# صور فنية بالذكاء الاصطناعي} many {# صورة فنية بالذكاء الاصطناعي} other {# صورة فنية بالذكاء الاصطناعي}}} other {{count, plural, one {طلب واحد لسمة بالذكاء الاصطناعي} two {طلبان لسمة بالذكاء الاصطناعي} few {# طلبات لسمات بالذكاء الاصطناعي} many {# طلبًا لسمات بالذكاء الاصطناعي} other {# طلب لسمات بالذكاء الاصطناعي}}}}",
+        "storageAmount": "{size} من مساحة تخزين الملفات",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {رمز QR ديناميكي نشط واحد متبقٍ} two {رمزا QR ديناميكيان نشطان متبقيان} few {# رموز QR ديناميكية نشطة متبقية} many {# رمز QR ديناميكي نشط متبقٍ} other {# رمز QR ديناميكي نشط متبقٍ}}} landingPages {{count, plural, one {صفحة مستضافة واحدة متبقية} two {صفحتان مستضافتان متبقيتان} few {# صفحات مستضافة متبقية} many {# صفحة مستضافة متبقية} other {# صفحة مستضافة متبقية}}} formResponses {{count, plural, one {رد واحد متبقٍ على النموذج} two {ردان متبقيان على النموذج} few {# ردود متبقية على النموذج} many {# ردًا متبقيًا على النموذج} other {# رد متبقٍ على النموذج}}} teamSeats {{count, plural, one {مقعد واحد متبقٍ} two {مقعدان متبقيان} few {# مقاعد متبقية} many {# مقعدًا متبقيًا} other {# مقعد متبقٍ}}} customDomains {{count, plural, one {نطاق مخصص واحد متبقٍ} two {نطاقان مخصصان متبقيان} few {# نطاقات مخصصة متبقية} many {# نطاقًا مخصصًا متبقيًا} other {# نطاق مخصص متبقٍ}}} savedThemes {{count, plural, one {سمة محفوظة واحدة متبقية} two {سمتان محفوظتان متبقيتان} few {# سمات محفوظة متبقية} many {# سمة محفوظة متبقية} other {# سمة محفوظة متبقية}}} oauthApps {{count, plural, one {تطبيق OAuth واحد متبقٍ} two {تطبيقا OAuth متبقيان} few {# تطبيقات OAuth متبقية} many {# تطبيقًا من OAuth متبقيًا} other {# تطبيق OAuth متبقٍ}}} aiArt {{count, plural, one {صورة فنية واحدة متبقية بالذكاء الاصطناعي} two {صورتان فنيتان متبقيتان بالذكاء الاصطناعي} few {# صور فنية متبقية بالذكاء الاصطناعي} many {# صورة فنية متبقية بالذكاء الاصطناعي} other {# صورة فنية متبقية بالذكاء الاصطناعي}}} other {{count, plural, one {طلب واحد متبقٍ لسمة بالذكاء الاصطناعي} two {طلبان متبقيان لسمة بالذكاء الاصطناعي} few {# طلبات متبقية لسمات بالذكاء الاصطناعي} many {# طلبًا متبقيًا لسمات بالذكاء الاصطناعي} other {# طلب متبقٍ لسمات بالذكاء الاصطناعي}}}}",
+        "storageLeft": "{size} متبقٍ",
+        "left": "{monthly, select, yes {{left} هذا الشهر ضمن خطة {plan}.} other {{left} ضمن خطة {plan}.}}",
+        "resets": "يُعاد التعيين {date}.",
+        "includes": "{monthly, select, yes {تشمل خطة {plan} {amount} شهريًا.} other {تشمل خطة {plan} {amount}.}}",
+        "includesBonus": "تشمل خطة {plan} {amount}، وأضافت الدعوات {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {رموز غير محدودة} landingPages {صفحات غير محدودة} formResponses {ردود غير محدودة} storage {مساحة تخزين غير محدودة} teamSeats {مقاعد غير محدودة} customDomains {نطاقات غير محدودة} savedThemes {سمات غير محدودة} oauthApps {تطبيقات غير محدودة} aiArt {صور غير محدودة} other {طلبات غير محدودة}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# رمز} two {# رمز} few {# رموز} many {# رمزًا} other {# رمز}}} landingPages {{count, plural, one {# صفحة} two {# صفحة} few {# صفحات} many {# صفحة} other {# صفحة}}} formResponses {{count, plural, one {# رد شهريًا} two {# رد شهريًا} few {# ردود شهريًا} many {# ردًا شهريًا} other {# رد شهريًا}}} teamSeats {{count, plural, one {# مقعد} two {# مقعد} few {# مقاعد} many {# مقعدًا} other {# مقعد}}} customDomains {{count, plural, one {# نطاق} two {# نطاق} few {# نطاقات} many {# نطاقًا} other {# نطاق}}} savedThemes {{count, plural, one {# سمة} two {# سمة} few {# سمات} many {# سمة} other {# سمة}}} oauthApps {{count, plural, one {# تطبيق} two {# تطبيق} few {# تطبيقات} many {# تطبيقًا} other {# تطبيق}}} aiArt {{count, plural, one {# صورة شهريًا} two {# صورة شهريًا} few {# صور شهريًا} many {# صورة شهريًا} other {# صورة شهريًا}}} other {{count, plural, one {# طلب شهريًا} two {# طلب شهريًا} few {# طلبات شهريًا} many {# طلبًا شهريًا} other {# طلب شهريًا}}}}",
+        "liftShared": "{lift}، مشتركة ضمن مساحة العمل",
+        "upgrade": "{meter, select, dynamicCodes {أرشِف أحدها أو قم بالترقية إلى {plan} للحصول على {lift}.} landingPages {احذف إحداها أو قم بالترقية إلى {plan} للحصول على {lift}.} storage {احذف الملفات التي لم تعد بحاجة إليها أو قم بالترقية إلى {plan} للحصول على {lift}.} teamSeats {ألغِ دعوة معلّقة أو قم بالترقية إلى {plan} للحصول على {lift}.} customDomains {أزل أحدها أو قم بالترقية إلى {plan} للحصول على {lift}.} savedThemes {احذف إحداها أو قم بالترقية إلى {plan} للحصول على {lift}.} oauthApps {احذف أحدها أو قم بالترقية إلى {plan} للحصول على {lift}.} other {قم بالترقية إلى {plan} للحصول على {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {أرشِف أحدها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} landingPages {احذف إحداها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} storage {احذف الملفات التي لم تعد بحاجة إليها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} teamSeats {ألغِ دعوة معلّقة، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} customDomains {أزل أحدها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} savedThemes {احذف إحداها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} oauthApps {احذف أحدها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} other {اطلب من مالك مساحة العمل الترقية إلى {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {أرشِف أحدها لتوفير مساحة.} landingPages {احذف إحداها لتوفير مساحة.} storage {احذف الملفات التي لم تعد بحاجة إليها لتوفير مساحة.} teamSeats {ألغِ دعوة معلّقة لتوفير مقعد.} customDomains {أزل أحدها لتوفير مساحة.} savedThemes {احذف إحداها لتوفير مساحة.} oauthApps {احذف أحدها لتوفير مساحة.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {تستمر الرموز الحالية في إعادة التوجيه.} landingPages {تبقى الصفحات الحالية متاحة.} formResponses {تبقى الصفحات متاحة. تعود النماذج إلى قبول الردود بعد إعادة التعيين.} storage {تبقى الملفات التي رفعتها متاحة.} customDomains {تواصل النطاقات المتصلة العمل.} other {}}"
+      }
     }
   },
   "community": {
@@ -4420,6 +4468,12 @@
         "page": {
           "preferences": "التفضيلات",
           "manageYourGeneralPreferencesAnd": "إدارة تفضيلاتك وإعداداتك العامة"
+        },
+        "soundSetting": {
+          "title": "الأصوات",
+          "description": "إشارات صوتية للحظات المهمة",
+          "label": "الأصوات",
+          "detail": "إشارات هادئة عند النسخ والتنزيل والحفظ والدفع والأخطاء وتعديلات Playground. يتم الحفظ في هذا المتصفح."
         }
       },
       "account": {
@@ -5170,7 +5224,18 @@
           "loadMorePages": "تحميل مزيد من الصفحات",
           "loadingPages": "جارٍ تحميل الصفحات…",
           "tryAgain": "حاول مرة أخرى",
-          "couldntLoadMorePages": "تعذّر تحميل مزيد من الصفحات. حاول مرة أخرى."
+          "couldntLoadMorePages": "تعذّر تحميل مزيد من الصفحات. حاول مرة أخرى.",
+          "list": "القائمة",
+          "pickAList": "اختر قائمة",
+          "profiles": "الملفات الشخصية",
+          "newResponsesCreateOrUpdateProfile": "تنشئ الردود الجديدة ملفًا شخصيًا أو تحدّثه حسب البريد الإلكتروني. لا تُرسل إلا الأسئلة المُجاب عنها والمربوطة بحقول.",
+          "listDoubleOptIn": "{name} (تأكيد مزدوج للاشتراك)",
+          "listSingleOptIn": "{name} (تأكيد فردي للاشتراك)",
+          "noKlaviyoLists": "لا توجد قوائم في حساب Klaviyo هذا بعد. أنشئ قائمة في Klaviyo ثم عد لاختيارها.",
+          "klaviyoListHelp": "يُشترك في هذه القائمة كل من يحدد خانة الموافقة، ويقرر إعداد الاشتراك الخاص بالقائمة ما إذا كان Klaviyo سيطلب منهم أولًا التأكيد عبر البريد الإلكتروني. النماذج التي لم تُربط فيها خانة موافقة تنشئ الملفات الشخصية أو تحدّثها ولا تشترك أحدًا. ولا يُعاد اشتراك من ألغوا اشتراكهم أبدًا.",
+          "klaviyoCustomPropertyHelp": "يُسمّى السؤال المُرسل كخاصية مخصصة بحسب تسميته، لذا فإعادة تسمية السؤال لاحقًا تنشئ خاصية جديدة في Klaviyo. ويُحفظ أيضًا كخاصية مخصصة رقم الهاتف الذي ليس بالصيغة الدولية (علامة + ثم رمز الدولة).",
+          "couldntLoadKlaviyoLists": "تعذّر تحميل قوائم Klaviyo الخاصة بك.",
+          "klaviyoListMissing": "لا يستطيع QRdx العثور على القائمة التي تستخدمها هذه المزامنة في حسابك على Klaviyo. ربما حُذفت في Klaviyo، فاختر قائمة أخرى ثم احفظ."
         },
         "segmentPanel": {
           "title": "الإرسال إلى Segment",
@@ -6856,6 +6921,10 @@
           "exempt": "يحتسب حدّ الإنشاء جميع الرموز النشطة وعددها {active, number} ({active, number} من {limit, number}). لا يمكن تجميد سوى الرموز التي عددها {counted, number} والتي أُنشئت منذ {date}، وهي المدرجة هنا؛ أما الرموز التي عددها {always, number} والتي أُنشئت قبل ذلك فيُحتفظ بها دائمًا.",
           "howItWorks": "كيف يعمل",
           "dropsAll": "يمكنك إسقاط ما يصل إلى {limit, number} من الرموز من المجموعة المحتفَظ بها خلال الأيام {cooldown, number} القادمة، ولا يمكن الاحتفاظ بالرمز المُسقَط مجددًا قبل مرور {cooldown, number} يومًا."
+        },
+        "useOrganizeAction": {
+          "upgrade": "ترقية",
+          "undo": "تراجع"
         }
       },
       "files": {
@@ -7027,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, one {لا يزال # نموذج على الصفحة.} other {لا تزال # نماذج على الصفحة.}} لا يرى الزوار روابط النماذج أبدًا، لكنهم يرون نصوص النماذج وصورها.",
           "editPage": "تحرير الصفحة",
           "shortLinkCopied": "تم نسخ الرابط القصير",
-          "couldntCopyTheLink": "تعذّر نسخ الرابط"
+          "couldntCopyTheLink": "تعذّر نسخ الرابط",
+          "meterNote": "تعرض الصفحات في خطتي مجاني وPro تذييلًا صغيرًا بعبارة \"Made with QRdx\"، وتزيله خطة Business. تظل الصفحات الحالية تعمل على كل الخطط."
         },
         "pagesSelection": {
           "countSelected": "تم تحديد {count, number}",
@@ -7055,6 +7125,22 @@
           "upload": "الملفات حتى {free} في الخطة المجانية، وحتى {pro} في Pro.",
           "published": "في الخطة المجانية تحصل على {pages, plural, zero {# صفحة} one {صفحة واحدة} two {صفحتين} few {# صفحات} many {# صفحة} other {# صفحة}} وملفات حتى {free}. تزيل Pro حد الصفحات وتتيح ملفات حتى {pro}.",
           "seePro": "عرض Pro"
+        },
+        "brandingSection": {
+          "title": "العلامة التجارية",
+          "footerLabel": "بلا تذييل QRdx (Business)",
+          "footerHintOff": "لا يوجد تذييل QRdx في صفحتك.",
+          "footerHintBadge": "تعرض الصفحات في خطتي مجاني وPro رابطًا صغيرًا \"Made with QRdx\" في أسفلها.",
+          "footerHintKept": "محتفظ به في خطة Pro الخاصة بك: بدأ اشتراكك قبل أن تصبح هذه الميزة ضمن Business.",
+          "removeFooter": "إزالة التذييل مع Business"
+        },
+        "whiteLabel": {
+          "label": "العلامة البيضاء (Business)",
+          "hint": "شعارك كأيقونة للمتصفح واسم للمشاركة، دون أي علامة QRdx في أي مكان. يبقى دائمًا رابط محايد للإبلاغ عن إساءة.",
+          "upgrade": "العلامة البيضاء مع Business",
+          "cssLabel": "CSS مخصص",
+          "cssHelp": "تنطبق الأنماط داخل صفحتك فقط. استهدف الكتل باستخدام <code>{pattern}</code> (مثال: <code>{example}</code>). لا يمكن تحميل الصور والخطوط وغيرها من الملفات من CSS.",
+          "cssUpgrade": "الترقية إلى Business لاستخدام CSS مخصص"
         }
       },
       "settings": {
@@ -7151,7 +7237,10 @@
               "endsOn": "تنتهي في {date}.",
               "whenItEnds": "عند انتهائها، تستمر رموزك في إعادة التوجيه، وتُحتسب العناصر الجديدة مجددًا ضمن حدود الخطة المجانية. اعتبارًا من {freezeFromDate}، إذا كان لديك عند انتهائها رموز نشطة أكثر مما تتضمنه الخطة المجانية، فيبقى هذا العدد فقط قابلًا للتعديل والقياس ويصبح الباقي مجمّدًا، كما يحدث عند انتهاء خطة مدفوعة. يبقى الفن بالذكاء الاصطناعي والدردشة بالذكاء الاصطناعي ضمن حصة الخطة المجانية خلال المعاينة.",
               "buyToKeep": "للاحتفاظ بـ Pro بعد ذلك، اشتره من هنا."
-            }
+            },
+            "teamPlan": "تأتي خطة مساحة العمل هذه من اشتراك مالك أو عضو مسؤول عن الفوترة.",
+            "askToUpgrade": "اطلب من مالك مساحة العمل أو العضو المسؤول عن الفوترة إجراء الترقية.",
+            "staticFree": "رموز QR الثابتة مجانية ولا تنتهي صلاحيتها."
           }
         },
         "webhooks": {
@@ -7670,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. الخطة والاستخدام",
-        "labelUsed": "تم استخدام {label}"
+        "labelUsed": "تم استخدام {label}",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# حد إضافي} two {حدان إضافيان} few {# حدود إضافية} many {# حدًا إضافيًا} other {# حد إضافي}}"
       },
       "mobileNav": {
         "navigation": "التنقل",
@@ -7770,7 +7861,9 @@
         "teamMembers": "أعضاء الفريق",
         "settings": "الإعدادات",
         "switchWorkspaceNowName": "تبديل مساحة العمل (الحالية: {name})",
-        "moreWorkspacesArePartOf": "المزيد من مساحات العمل متوفر ضمن {pro} و{business}."
+        "moreWorkspacesArePartOf": "المزيد من مساحات العمل متوفر ضمن {pro} و{business}.",
+        "planName": "خطة {planName}",
+        "workspace": "مساحة العمل"
       }
     },
     "invite": {

@@ -48,6 +48,8 @@ const ENV = {
   NOTION_CLIENT_SECRET: "ntn-secret",
   ZOHO_CLIENT_ID: "zoho-id",
   ZOHO_CLIENT_SECRET: "zoho-secret",
+  KLAVIYO_CLIENT_ID: "kl-id",
+  KLAVIYO_CLIENT_SECRET: "kl-secret",
 };
 const getConfig = (slug: string) => getIntegrationConfigWithEnv(slug, ENV);
 
@@ -289,6 +291,113 @@ describe("token servers per region (Zoho's data centres)", () => {
       .refreshAccessToken("r")
       .catch((e: unknown) => e)) as Error;
     expect(error.message).toBe("Token refresh failed: 200 - no access token");
+  });
+});
+
+// https://developers.klaviyo.com/en/docs/set_up_oauth
+describe("Klaviyo OAuth (PKCE, Basic auth)", () => {
+  const klaviyo = () => getConfig("klaviyo");
+  const basic = `Basic ${Buffer.from("kl-id:kl-secret").toString("base64")}`;
+
+  it("authorizes on klaviyo.com with an S256 challenge and space-separated scopes", () => {
+    const url = new URL(
+      createOAuthHandler(klaviyo()).generateAuthUrl("verifier", "st8")
+    );
+    expect(url.origin + url.pathname).toBe(
+      "https://www.klaviyo.com/oauth/authorize"
+    );
+    expect(url.searchParams.get("response_type")).toBe("code");
+    expect(url.searchParams.get("client_id")).toBe("kl-id");
+    expect(url.searchParams.get("state")).toBe("st8");
+    expect(url.searchParams.get("code_challenge_method")).toBe("S256");
+    expect(url.searchParams.get("code_challenge")).toMatch(
+      /^[A-Za-z0-9_-]{43}$/
+    );
+    expect(url.searchParams.get("scope")).toBe(
+      "profiles:read profiles:write lists:read lists:write subscriptions:write"
+    );
+    expect(url.searchParams.get("redirect_uri")).toBe(
+      "http://localhost:3000/api/integrations/klaviyo/callback"
+    );
+  });
+
+  it("exchanges the code with the verifier, the app's credentials as Basic auth only", async () => {
+    const { calls } = mockFetch(
+      json({
+        access_token: "kl-access",
+        token_type: "Bearer",
+        expires_in: 3600,
+        refresh_token: "kl-refresh",
+        scope:
+          "lists:read lists:write profiles:read profiles:write subscriptions:write",
+      })
+    );
+    const tokens = await createOAuthHandler(klaviyo()).exchangeCodeForTokens(
+      "code1",
+      "ver1"
+    );
+    expect(tokens.refresh_token).toBe("kl-refresh");
+    expect(calls[0]?.url).toBe("https://a.klaviyo.com/oauth/token");
+    expect(calls[0]?.headers.authorization).toBe(basic);
+    expect(calls[0]?.headers["content-type"]).toBe(
+      "application/x-www-form-urlencoded"
+    );
+    expect(Object.fromEntries(new URLSearchParams(calls[0]?.body))).toEqual({
+      grant_type: "authorization_code",
+      code: "code1",
+      code_verifier: "ver1",
+      redirect_uri: "http://localhost:3000/api/integrations/klaviyo/callback",
+    });
+  });
+
+  it("refreshes with Basic auth and stores the new tokens, encrypted", async () => {
+    db.row = {
+      id: "int_1",
+      provider: "klaviyo",
+      accessToken: encryptApiKey("old-access"),
+      refreshToken: encryptApiKey("kl-refresh"),
+      metadata: null,
+    };
+    const { calls } = mockFetch(
+      json({
+        access_token: "kl-new",
+        token_type: "Bearer",
+        expires_in: 3600,
+        refresh_token: "kl-refresh-2",
+      })
+    );
+    await expect(refreshIntegrationToken("int_1", getConfig)).resolves.toBe(
+      "kl-new"
+    );
+    expect(calls[0]?.url).toBe("https://a.klaviyo.com/oauth/token");
+    expect(calls[0]?.headers.authorization).toBe(basic);
+    expect(Object.fromEntries(new URLSearchParams(calls[0]?.body))).toEqual({
+      grant_type: "refresh_token",
+      refresh_token: "kl-refresh",
+    });
+    const update = db.updates[0] ?? {};
+    expect(decryptApiKey(update.accessToken as string)).toBe("kl-new");
+    expect(decryptApiKey(update.refreshToken as string)).toBe("kl-refresh-2");
+    expect(update.status).toBe("active");
+  });
+
+  it("marks the connection for reconnecting when Klaviyo refuses the refresh (invalid_grant)", async () => {
+    db.row = {
+      id: "int_1",
+      provider: "klaviyo",
+      accessToken: encryptApiKey("old-access"),
+      refreshToken: encryptApiKey("kl-refresh-secret"),
+      metadata: null,
+    };
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    mockFetch(json({ error: "invalid_grant" }, 400));
+    const error = (await refreshIntegrationToken("int_1", getConfig).catch(
+      (e: unknown) => e
+    )) as Error;
+    expect(error).toBeInstanceOf(Error);
+    expect(error.message).not.toContain("kl-refresh-secret");
+    expect(error.message).not.toContain("kl-secret");
+    expect(db.updates).toEqual([expect.objectContaining({ status: "error" })]);
   });
 });
 

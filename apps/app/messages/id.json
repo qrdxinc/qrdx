@@ -4051,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "Batas tercapai"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Kode QR dinamis} landingPages {Halaman landing} formResponses {Respons formulir bulan ini} storage {Penyimpanan file} teamSeats {Kursi tim} customDomains {Domain kustom} savedThemes {Tema tersimpan} oauthApps {Aplikasi OAuth} aiArt {Gambar seni AI bulan ini} other {Permintaan tema AI bulan ini}}",
+      "sharedThemes": "Tema bersama",
+      "value": "{used} dari {limit}",
+      "valueUnlimited": "{used} · Tanpa batas",
+      "notOnPlan": "Tidak ada di {plan}",
+      "usedNotOnPlan": "{used} · Tidak ada di {plan}",
+      "resets": "Direset {date}",
+      "status": "{level, select, full {Batas tercapai} other {Hampir penuh}}",
+      "statusSentence": "{level, select, full {Batas tercapai.} other {Hampir penuh.}}",
+      "upgradeTo": "Upgrade ke {plan}",
+      "thisWorkspace": "Workspace ini",
+      "notes": {
+        "archivedCodes": "Kode yang diarsipkan tidak dihitung.",
+        "perFile": "Maks. {size} per file.",
+        "seats": "Anggota ditambah undangan yang tertunda.",
+        "seatsPending": "{members, plural, one {# anggota} other {# anggota}}, {pending, plural, other {# tertunda}}.",
+        "countedForYou": "Dihitung untuk Anda, bukan tim.",
+        "sharedByWorkspace": "Dibagikan ke semua orang di workspace ini.",
+        "aiThemesFree": "Jatah Gratis diisi ulang setiap tanggal 1 tiap bulan (UTC)."
+      },
+      "renewal": {
+        "canceled": "Dibatalkan. Tetap aktif sampai akhir periode ini.",
+        "ends": "Berakhir pada {date}. Kode Anda tetap berfungsi setelah itu.",
+        "paymentFailed": "Pembayaran terakhir Anda tidak berhasil. Perbarui kartu Anda di Kelola penagihan.",
+        "paymentFailedUntil": "Pembayaran terakhir Anda tidak berhasil. {plan} tetap aktif sampai {date}. Perbarui kartu Anda di Kelola penagihan.",
+        "active": "Aktif",
+        "trialEnds": "Uji coba berakhir pada {date}",
+        "renews": "{interval, select, year {Diperpanjang pada {date} · ditagih setiap tahun} month {Diperpanjang pada {date} · ditagih setiap bulan} other {Diperpanjang pada {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# kode QR dinamis aktif} other {# kode QR dinamis aktif}}} landingPages {{count, plural, one {# halaman yang di-hosting} other {# halaman yang di-hosting}}} formResponses {{count, plural, one {# respons formulir} other {# respons formulir}}} teamSeats {{count, plural, one {# kursi} other {# kursi}}} customDomains {{count, plural, one {# domain kustom} other {# domain kustom}}} savedThemes {{count, plural, one {# tema tersimpan} other {# tema tersimpan}}} oauthApps {{count, plural, one {# aplikasi OAuth} other {# aplikasi OAuth}}} aiArt {{count, plural, one {# gambar seni AI} other {# gambar seni AI}}} other {{count, plural, one {# permintaan tema AI} other {# permintaan tema AI}}}}",
+        "storageAmount": "{size} penyimpanan file",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# kode QR dinamis aktif tersisa} other {# kode QR dinamis aktif tersisa}}} landingPages {{count, plural, one {# halaman yang di-hosting tersisa} other {# halaman yang di-hosting tersisa}}} formResponses {{count, plural, one {# respons formulir tersisa} other {# respons formulir tersisa}}} teamSeats {{count, plural, one {# kursi tersisa} other {# kursi tersisa}}} customDomains {{count, plural, one {# domain kustom tersisa} other {# domain kustom tersisa}}} savedThemes {{count, plural, one {# tema tersimpan tersisa} other {# tema tersimpan tersisa}}} oauthApps {{count, plural, one {# aplikasi OAuth tersisa} other {# aplikasi OAuth tersisa}}} aiArt {{count, plural, one {# gambar seni AI tersisa} other {# gambar seni AI tersisa}}} other {{count, plural, one {# permintaan tema AI tersisa} other {# permintaan tema AI tersisa}}}}",
+        "storageLeft": "{size} tersisa",
+        "left": "{monthly, select, yes {{left} bulan ini di {plan}.} other {{left} di {plan}.}}",
+        "resets": "Direset {date}.",
+        "includes": "{monthly, select, yes {{plan} mencakup {amount} per bulan.} other {{plan} mencakup {amount}.}}",
+        "includesBonus": "{plan} mencakup {amount} dan undangan menambahkan {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {kode tanpa batas} landingPages {halaman tanpa batas} formResponses {respons tanpa batas} storage {penyimpanan tanpa batas} teamSeats {kursi tanpa batas} customDomains {domain tanpa batas} savedThemes {tema tanpa batas} oauthApps {aplikasi tanpa batas} aiArt {gambar tanpa batas} other {permintaan tanpa batas}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, other {# kode}}} landingPages {{count, plural, other {# halaman}}} formResponses {{count, plural, other {# respons per bulan}}} teamSeats {{count, plural, other {# kursi}}} customDomains {{count, plural, other {# domain}}} savedThemes {{count, plural, other {# tema}}} oauthApps {{count, plural, other {# aplikasi}}} aiArt {{count, plural, other {# gambar per bulan}}} other {{count, plural, other {# permintaan per bulan}}}}",
+        "liftShared": "{lift}, dibagi untuk seluruh workspace",
+        "upgrade": "{meter, select, dynamicCodes {Arsipkan satu atau upgrade ke {plan} untuk {lift}.} landingPages {Hapus satu atau upgrade ke {plan} untuk {lift}.} storage {Hapus file yang tidak Anda perlukan lagi atau upgrade ke {plan} untuk {lift}.} teamSeats {Batalkan undangan yang tertunda atau upgrade ke {plan} untuk {lift}.} customDomains {Hapus satu atau upgrade ke {plan} untuk {lift}.} savedThemes {Hapus satu atau upgrade ke {plan} untuk {lift}.} oauthApps {Hapus satu atau upgrade ke {plan} untuk {lift}.} other {Upgrade ke {plan} untuk {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Arsipkan satu, atau minta pemilik workspace untuk upgrade ke {plan}.} landingPages {Hapus satu, atau minta pemilik workspace untuk upgrade ke {plan}.} storage {Hapus file yang tidak Anda perlukan lagi, atau minta pemilik workspace untuk upgrade ke {plan}.} teamSeats {Batalkan undangan yang tertunda, atau minta pemilik workspace untuk upgrade ke {plan}.} customDomains {Hapus satu, atau minta pemilik workspace untuk upgrade ke {plan}.} savedThemes {Hapus satu, atau minta pemilik workspace untuk upgrade ke {plan}.} oauthApps {Hapus satu, atau minta pemilik workspace untuk upgrade ke {plan}.} other {Minta pemilik workspace untuk upgrade ke {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Arsipkan satu untuk memberi ruang.} landingPages {Hapus satu untuk memberi ruang.} storage {Hapus file yang tidak Anda perlukan lagi untuk memberi ruang.} teamSeats {Batalkan undangan yang tertunda untuk memberi ruang.} customDomains {Hapus satu untuk memberi ruang.} savedThemes {Hapus satu untuk memberi ruang.} oauthApps {Hapus satu untuk memberi ruang.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Kode yang ada tetap dialihkan.} landingPages {Halaman yang ada tetap aktif.} formResponses {Halaman tetap aktif. Formulir menerima respons lagi setelah reset.} storage {File yang telah Anda unggah tetap tersedia.} customDomains {Domain yang terhubung tetap berfungsi.} other {}}"
+      }
     }
   },
   "community": {
@@ -4420,6 +4468,12 @@
         "page": {
           "preferences": "Preferensi",
           "manageYourGeneralPreferencesAnd": "Kelola preferensi dan pengaturan umum Anda"
+        },
+        "soundSetting": {
+          "title": "Suara",
+          "description": "Isyarat suara untuk momen penting",
+          "label": "Suara",
+          "detail": "Isyarat suara yang halus untuk penyalinan, pengunduhan, penyimpanan, pembayaran, error, dan pengeditan di Playground. Disimpan di browser ini."
         }
       },
       "account": {
@@ -5170,7 +5224,18 @@
           "loadMorePages": "Muat halaman lainnya",
           "loadingPages": "Memuat halaman…",
           "tryAgain": "Coba lagi",
-          "couldntLoadMorePages": "Tidak dapat memuat halaman lainnya. Coba lagi."
+          "couldntLoadMorePages": "Tidak dapat memuat halaman lainnya. Coba lagi.",
+          "list": "Daftar",
+          "pickAList": "Pilih daftar",
+          "profiles": "profil",
+          "newResponsesCreateOrUpdateProfile": "Respons baru membuat atau memperbarui profil berdasarkan email. Hanya pertanyaan yang dijawab dan sudah dipetakan yang dikirim.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "Akun Klaviyo ini belum memiliki daftar. Buat satu di Klaviyo, lalu kembali ke sini untuk memilihnya.",
+          "klaviyoListHelp": "Orang yang mencentang kotak persetujuan akan berlangganan daftar ini, dan pengaturan opt-in daftar itu sendiri menentukan apakah Klaviyo lebih dulu meminta mereka mengonfirmasi lewat email. Formulir tanpa kotak persetujuan yang dipetakan membuat atau memperbarui profil dan tidak berlangganankan siapa pun. Orang yang telah berhenti berlangganan tidak akan pernah berlangganan kembali.",
+          "klaviyoCustomPropertyHelp": "Pertanyaan yang dikirim sebagai properti kustom diberi nama sesuai labelnya, jadi mengganti nama pertanyaan nanti akan membuat properti baru di Klaviyo. Nomor telepon yang tidak dalam format internasional (tanda + dan kode negara) juga disimpan sebagai properti kustom.",
+          "couldntLoadKlaviyoLists": "Tidak dapat memuat daftar Klaviyo Anda.",
+          "klaviyoListMissing": "QRdx tidak dapat menemukan daftar yang digunakan sinkronisasi ini di akun Klaviyo Anda. Daftar tersebut mungkin telah dihapus di Klaviyo: pilih daftar lain, lalu simpan."
         },
         "segmentPanel": {
           "title": "Kirim ke Segment",
@@ -6856,6 +6921,10 @@
           "exempt": "Batas pembuatan menghitung semua {active, number} kode aktif ({active, number} dari {limit, number}). Hanya {counted, number} kode yang dibuat sejak {date} yang dapat dibekukan dan ditampilkan di sini; {always, number} kode yang dibuat sebelumnya selalu dipertahankan.",
           "howItWorks": "Cara kerjanya",
           "dropsAll": "Anda dapat melepas hingga {limit, number} kode dari set yang dipertahankan dalam {cooldown, number} hari ke depan, dan kode yang dilepas tidak dapat dipertahankan lagi selama {cooldown, number} hari."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Upgrade",
+          "undo": "Urungkan"
         }
       },
       "files": {
@@ -7027,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, other {# contoh masih ada di halaman.}} Pengunjung tidak akan melihat tautan contoh, tetapi mereka melihat teks dan foto contoh.",
           "editPage": "Edit halaman",
           "shortLinkCopied": "Tautan singkat disalin",
-          "couldntCopyTheLink": "Tidak dapat menyalin tautan"
+          "couldntCopyTheLink": "Tidak dapat menyalin tautan",
+          "meterNote": "Halaman Gratis dan Pro menampilkan footer kecil \"Made with QRdx\"; Business menghapusnya. Halaman yang sudah ada tetap berfungsi di semua paket."
         },
         "pagesSelection": {
           "countSelected": "{count, number} dipilih",
@@ -7055,6 +7125,22 @@
           "upload": "File hingga {free} di paket Gratis, {pro} di paket Pro.",
           "published": "Di paket Gratis Anda mendapatkan {pages, plural, other {# halaman}} dan file hingga {free}. Pro menghapus batas halaman dan mendukung file hingga {pro}.",
           "seePro": "Lihat Pro"
+        },
+        "brandingSection": {
+          "title": "Branding",
+          "footerLabel": "Tanpa footer QRdx (Business)",
+          "footerHintOff": "Halaman Anda tidak memiliki footer QRdx.",
+          "footerHintBadge": "Halaman Gratis dan Pro menampilkan tautan kecil \"Made with QRdx\" di bagian bawah.",
+          "footerHintKept": "Dipertahankan di paket Pro Anda: langganan Anda dimulai sebelum fitur ini menjadi bagian dari Business.",
+          "removeFooter": "Hapus footer dengan Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Logo Anda sebagai ikon browser dan nama saat dibagikan; tanpa branding QRdx di mana pun. Tautan Laporkan penyalahgunaan yang netral akan selalu ada.",
+          "upgrade": "White-label dengan Business",
+          "cssLabel": "CSS kustom",
+          "cssHelp": "Gaya hanya berlaku di dalam halaman Anda. Targetkan blok dengan <code>{pattern}</code> (mis. <code>{example}</code>). Gambar, font, dan file lain tidak dapat dimuat dari CSS.",
+          "cssUpgrade": "Upgrade ke Business untuk CSS kustom"
         }
       },
       "settings": {
@@ -7151,7 +7237,10 @@
               "endsOn": "Berakhir pada {date}.",
               "whenItEnds": "Saat berakhir, kode Anda tetap dialihkan dan hal-hal baru kembali dihitung terhadap batas Gratis. Mulai {freezeFromDate}, jika Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis saat berakhir, hanya sejumlah itu yang tetap dapat diedit dan diukur, dan sisanya dibekukan, seperti saat paket berbayar berakhir. AI art dan AI chat tetap pada jatah paket Gratis selama pratinjau.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
-            }
+            },
+            "teamPlan": "Paket workspace ini berasal dari langganan pemilik atau anggota penagihan.",
+            "askToUpgrade": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade.",
+            "staticFree": "Kode QR statis Anda gratis dan tidak pernah kedaluwarsa."
           }
         },
         "webhooks": {
@@ -7670,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Paket & penggunaan",
-        "labelUsed": "{label} terpakai"
+        "labelUsed": "{label} terpakai",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, other {# batas lainnya}}"
       },
       "mobileNav": {
         "navigation": "Navigasi",
@@ -7770,7 +7861,9 @@
         "teamMembers": "Anggota tim",
         "settings": "Pengaturan",
         "switchWorkspaceNowName": "Ganti workspace (saat ini {name})",
-        "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}."
+        "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}.",
+        "planName": "Paket {planName}",
+        "workspace": "Ruang kerja"
       }
     },
     "invite": {

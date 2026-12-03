@@ -4051,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "已達上限"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {動態 QR 碼} landingPages {登陸頁面} formResponses {本月表單回覆} storage {檔案儲存空間} teamSeats {團隊席位} customDomains {自訂網域} savedThemes {已儲存的主題} oauthApps {OAuth 應用程式} aiArt {本月 AI 藝術圖像} other {本月 AI 主題請求}}",
+      "sharedThemes": "共享主題",
+      "value": "{used} / {limit}",
+      "valueUnlimited": "{used} · 無限制",
+      "notOnPlan": "{plan} 不提供",
+      "usedNotOnPlan": "{used} · {plan} 不提供",
+      "resets": "{date} 重設",
+      "status": "{level, select, full {已達上限} other {即將額滿}}",
+      "statusSentence": "{level, select, full {已達上限。} other {即將額滿。}}",
+      "upgradeTo": "升級至 {plan}",
+      "thisWorkspace": "此工作區",
+      "notes": {
+        "archivedCodes": "已封存的 QR 碼不計入。",
+        "perFile": "每個檔案最大 {size}。",
+        "seats": "成員加上待處理的邀請。",
+        "seatsPending": "{members, plural, one {# 位成員} other {# 位成員}}、{pending, plural, other {# 位待處理}}。",
+        "countedForYou": "以您個人計算，不計入團隊。",
+        "sharedByWorkspace": "此工作區的所有人共用。",
+        "aiThemesFree": "免費版的額度會在每月 1 日（UTC）重新補滿。"
+      },
+      "renewal": {
+        "canceled": "已取消。將持續有效至本期結束。",
+        "ends": "於 {date} 結束。之後您的 QR 碼仍可正常使用。",
+        "paymentFailed": "您上一次付款未成功。請在「管理帳單」下更新您的付款卡。",
+        "paymentFailedUntil": "您上一次付款未成功。{plan} 會持續啟用至 {date}。請在「管理帳單」下更新您的付款卡。",
+        "active": "啟用中",
+        "trialEnds": "試用期於 {date} 結束",
+        "renews": "{interval, select, year {於 {date} 續訂 · 按年計費} month {於 {date} 續訂 · 按月計費} other {於 {date} 續訂}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}}} landingPages {{count, plural, one {# 個託管頁面} other {# 個託管頁面}}} formResponses {{count, plural, one {# 則表單回覆} other {# 則表單回覆}}} teamSeats {{count, plural, one {# 個席位} other {# 個席位}}} customDomains {{count, plural, one {# 個自訂網域} other {# 個自訂網域}}} savedThemes {{count, plural, one {# 個已儲存的主題} other {# 個已儲存的主題}}} oauthApps {{count, plural, one {# 個 OAuth 應用程式} other {# 個 OAuth 應用程式}}} aiArt {{count, plural, one {# 張 AI 藝術圖像} other {# 張 AI 藝術圖像}}} other {{count, plural, one {# 次 AI 主題請求} other {# 次 AI 主題請求}}}}",
+        "storageAmount": "{size} 檔案儲存空間",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {剩餘 # 個啟用中的動態 QR 碼} other {剩餘 # 個啟用中的動態 QR 碼}}} landingPages {{count, plural, one {剩餘 # 個託管頁面} other {剩餘 # 個託管頁面}}} formResponses {{count, plural, one {剩餘 # 則表單回覆} other {剩餘 # 則表單回覆}}} teamSeats {{count, plural, one {剩餘 # 個席位} other {剩餘 # 個席位}}} customDomains {{count, plural, one {剩餘 # 個自訂網域} other {剩餘 # 個自訂網域}}} savedThemes {{count, plural, one {剩餘 # 個已儲存的主題} other {剩餘 # 個已儲存的主題}}} oauthApps {{count, plural, one {剩餘 # 個 OAuth 應用程式} other {剩餘 # 個 OAuth 應用程式}}} aiArt {{count, plural, one {剩餘 # 張 AI 藝術圖像} other {剩餘 # 張 AI 藝術圖像}}} other {{count, plural, one {剩餘 # 次 AI 主題請求} other {剩餘 # 次 AI 主題請求}}}}",
+        "storageLeft": "剩餘 {size}",
+        "left": "{monthly, select, yes {{plan}：本月{left}。} other {{plan}：{left}。}}",
+        "resets": "將於 {date} 重設。",
+        "includes": "{monthly, select, yes {{plan} 每月包含 {amount}。} other {{plan} 包含 {amount}。}}",
+        "includesBonus": "{plan} 包含 {amount}，另有邀請增加的 {bonus, number}。",
+        "liftUnlimited": "{meter, select, dynamicCodes {不限數量的 QR 碼} landingPages {不限數量的頁面} formResponses {不限數量的回覆} storage {不限的儲存空間} teamSeats {不限數量的席位} customDomains {不限數量的網域} savedThemes {不限數量的主題} oauthApps {不限數量的應用程式} aiArt {不限數量的圖片} other {不限數量的請求}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# 個 QR 碼} other {# 個 QR 碼}}} landingPages {{count, plural, one {# 個頁面} other {# 個頁面}}} formResponses {{count, plural, one {每月 # 則回覆} other {每月 # 則回覆}}} teamSeats {{count, plural, one {# 個席位} other {# 個席位}}} customDomains {{count, plural, one {# 個網域} other {# 個網域}}} savedThemes {{count, plural, one {# 個主題} other {# 個主題}}} oauthApps {{count, plural, one {# 個應用程式} other {# 個應用程式}}} aiArt {{count, plural, one {每月 # 張圖片} other {每月 # 張圖片}}} other {{count, plural, one {每月 # 次請求} other {每月 # 次請求}}}}",
+        "liftShared": "{lift}，由工作區共用",
+        "upgrade": "{meter, select, dynamicCodes {封存一個，或升級至 {plan} 以獲得{lift}。} landingPages {刪除一個，或升級至 {plan} 以獲得{lift}。} storage {刪除不再需要的檔案，或升級至 {plan} 以獲得{lift}。} teamSeats {撤銷一則待處理的邀請，或升級至 {plan} 以獲得{lift}。} customDomains {移除一個，或升級至 {plan} 以獲得{lift}。} savedThemes {刪除一個，或升級至 {plan} 以獲得{lift}。} oauthApps {刪除一個，或升級至 {plan} 以獲得{lift}。} other {升級至 {plan} 以獲得{lift}。}}",
+        "askOwner": "{meter, select, dynamicCodes {封存一個，或請工作區擁有者升級至 {plan}。} landingPages {刪除一個，或請工作區擁有者升級至 {plan}。} storage {刪除不再需要的檔案，或請工作區擁有者升級至 {plan}。} teamSeats {撤銷一則待處理的邀請，或請工作區擁有者升級至 {plan}。} customDomains {移除一個，或請工作區擁有者升級至 {plan}。} savedThemes {刪除一個，或請工作區擁有者升級至 {plan}。} oauthApps {刪除一個，或請工作區擁有者升級至 {plan}。} other {請工作區擁有者升級至 {plan}。}}",
+        "makeRoom": "{meter, select, dynamicCodes {封存一個以騰出空間。} landingPages {刪除一個以騰出空間。} storage {刪除不再需要的檔案以騰出空間。} teamSeats {撤銷一則待處理的邀請以騰出空間。} customDomains {移除一個以騰出空間。} savedThemes {刪除一個以騰出空間。} oauthApps {刪除一個以騰出空間。} other {}}",
+        "keeps": "{meter, select, dynamicCodes {現有的 QR 碼會持續重新導向。} landingPages {現有的頁面會維持上線。} formResponses {頁面會維持上線。重設後，表單會再次接受回覆。} storage {你已上傳的檔案仍可使用。} customDomains {已連結的網域會持續運作。} other {}}"
+      }
     }
   },
   "community": {
@@ -4420,6 +4468,12 @@
         "page": {
           "preferences": "偏好設定",
           "manageYourGeneralPreferencesAnd": "管理您的一般偏好設定"
+        },
+        "soundSetting": {
+          "title": "音效",
+          "description": "重要時刻的音效提示",
+          "label": "音效",
+          "detail": "在複製、下載、儲存、付款、發生錯誤及 Playground 編輯時播放輕柔的提示音。僅儲存在這個瀏覽器中。"
         }
       },
       "account": {
@@ -5170,7 +5224,18 @@
           "loadMorePages": "載入更多頁面",
           "loadingPages": "正在載入頁面…",
           "tryAgain": "再試一次",
-          "couldntLoadMorePages": "無法載入更多頁面。請再試一次。"
+          "couldntLoadMorePages": "無法載入更多頁面。請再試一次。",
+          "list": "清單",
+          "pickAList": "選擇清單",
+          "profiles": "個人檔案",
+          "newResponsesCreateOrUpdateProfile": "新的回覆會依電子郵件地址建立或更新個人檔案。只會傳送已作答且已對應的問題。",
+          "listDoubleOptIn": "{name}（雙重確認訂閱）",
+          "listSingleOptIn": "{name}（單次確認訂閱）",
+          "noKlaviyoLists": "此 Klaviyo 帳號尚未建立任何清單。請先在 Klaviyo 建立清單，再回來選擇。",
+          "klaviyoListHelp": "勾選同意核取方塊的人會訂閱此清單，而清單本身的訂閱確認設定，會決定 Klaviyo 是否先請他們透過電子郵件確認。未對應同意核取方塊的表單只會建立或更新個人檔案，不會讓任何人訂閱。已取消訂閱的人不會被重新訂閱。",
+          "klaviyoCustomPropertyHelp": "以自訂屬性傳送的問題會以其標籤命名，因此之後重新命名問題，會在 Klaviyo 中建立新的屬性。不是國際格式（+ 加國碼）的電話號碼，也會保留為自訂屬性。",
+          "couldntLoadKlaviyoLists": "無法載入你的 Klaviyo 清單。",
+          "klaviyoListMissing": "QRdx 在你的 Klaviyo 帳號中找不到此同步所使用的名單。該名單可能已在 Klaviyo 中被刪除：請選擇其他名單，然後儲存。"
         },
         "segmentPanel": {
           "title": "傳送到 Segment",
@@ -6856,6 +6921,10 @@
           "exempt": "建立數量上限會計入全部 {active, number} 個啟用中的 QR 碼（{active, number} / {limit, number}）。只有自 {date} 起建立的 {counted, number} 個可以被凍結並列在這裡；之前建立的 {always, number} 個一律保留。",
           "howItWorks": "運作方式",
           "dropsAll": "在接下來 {cooldown, number} 天內，你最多可以從已保留的 QR 碼中移除 {limit, number} 個，被移除的 QR 碼在 {cooldown, number} 天內無法再次保留。"
+        },
+        "useOrganizeAction": {
+          "upgrade": "升級",
+          "undo": "復原"
         }
       },
       "files": {
@@ -7027,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, one {頁面上仍有 # 個範例。} other {頁面上仍有 # 個範例。}}訪客不會看到範例連結，但會看到範例文字和相片。",
           "editPage": "編輯頁面",
           "shortLinkCopied": "已複製短連結",
-          "couldntCopyTheLink": "無法複製連結"
+          "couldntCopyTheLink": "無法複製連結",
+          "meterNote": "免費版和 Pro 的頁面會在底部顯示小小的「Made with QRdx」標記；Business 可以移除。現有頁面在所有方案中都能照常運作。"
         },
         "pagesSelection": {
           "countSelected": "已選取 {count, number} 項",
@@ -7055,6 +7125,22 @@
           "upload": "免費版的檔案上限為 {free}，Pro 為 {pro}。",
           "published": "免費版可建立 {pages, plural, other {# 個頁面}}，檔案上限為 {free}。Pro 沒有頁面數量限制，檔案上限為 {pro}。",
           "seePro": "查看 Pro"
+        },
+        "brandingSection": {
+          "title": "品牌",
+          "footerLabel": "不顯示 QRdx 頁尾（Business）",
+          "footerHintOff": "你的頁面沒有 QRdx 頁尾。",
+          "footerHintBadge": "免費版和 Pro 的頁面底部會顯示小小的「Made with QRdx」連結。",
+          "footerHintKept": "已在你的 Pro 方案中保留：你的訂閱早於此功能納入 Business 之前開始。",
+          "removeFooter": "升級 Business 移除頁尾"
+        },
+        "whiteLabel": {
+          "label": "白標（Business）",
+          "hint": "以你的標誌作為瀏覽器圖示和分享名稱，不顯示任何 QRdx 品牌。中性的「檢舉濫用」連結一律保留。",
+          "upgrade": "以 Business 使用白標",
+          "cssLabel": "自訂 CSS",
+          "cssHelp": "樣式只會套用在你的頁面內。可用 <code>{pattern}</code> 指定區塊（例如 <code>{example}</code>）。無法從 CSS 載入圖片、字型及其他檔案。",
+          "cssUpgrade": "升級至 Business 使用自訂 CSS"
         }
       },
       "settings": {
@@ -7151,7 +7237,10 @@
               "endsOn": "結束於 {date}。",
               "whenItEnds": "預覽結束後，你的 QR 碼仍會持續轉址，新增內容會再次計入免費版的上限。從 {freezeFromDate} 起，若預覽結束時你的啟用中 QR 碼多於免費版所含數量，只有該數量內的 QR 碼可繼續編輯與統計，其餘會被凍結，就和付費方案結束時一樣。預覽期間，AI 繪圖與 AI 對話的額度維持免費版額度。",
               "buyToKeep": "想在之後繼續使用 Pro，請在這裡購買。"
-            }
+            },
+            "teamPlan": "此工作區的方案來自擁有者或帳務成員的訂閱。",
+            "askToUpgrade": "請工作區擁有者或帳務成員進行升級。",
+            "staticFree": "你的靜態 QR 碼免費，且永不過期。"
           }
         },
         "webhooks": {
@@ -7670,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}。{status}{more}。方案與用量",
-        "labelUsed": "已使用{label}"
+        "labelUsed": "已使用{label}",
+        "line": "{label}：{value}",
+        "moreLimits": "{count, plural, other {另外還有 # 項限制}}"
       },
       "mobileNav": {
         "navigation": "導覽",
@@ -7770,7 +7861,9 @@
         "teamMembers": "團隊成員",
         "settings": "設定",
         "switchWorkspaceNowName": "切換工作區（目前為 {name}）",
-        "moreWorkspacesArePartOf": "更多工作區包含在 {pro} 與 {business} 方案中。"
+        "moreWorkspacesArePartOf": "更多工作區包含在 {pro} 與 {business} 方案中。",
+        "planName": "{planName} 方案",
+        "workspace": "工作區"
       }
     },
     "invite": {

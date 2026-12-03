@@ -4051,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "한도에 도달했어요"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {동적 QR 코드} landingPages {랜딩 페이지} formResponses {이번 달 양식 응답} storage {파일 저장 공간} teamSeats {팀 좌석} customDomains {커스텀 도메인} savedThemes {저장된 테마} oauthApps {OAuth 앱} aiArt {이번 달 AI 아트 이미지} other {이번 달 AI 테마 요청}}",
+      "sharedThemes": "공유된 테마",
+      "value": "{used} / {limit}",
+      "valueUnlimited": "{used} · 무제한",
+      "notOnPlan": "{plan}에서 사용 불가",
+      "usedNotOnPlan": "{used} · {plan}에서 사용 불가",
+      "resets": "{date} 초기화",
+      "status": "{level, select, full {한도 도달} other {거의 가득 참}}",
+      "statusSentence": "{level, select, full {한도에 도달했어요.} other {거의 가득 찼어요.}}",
+      "upgradeTo": "{plan}(으)로 업그레이드",
+      "thisWorkspace": "이 워크스페이스",
+      "notes": {
+        "archivedCodes": "보관된 코드는 포함되지 않아요.",
+        "perFile": "파일당 최대 {size}까지 가능해요.",
+        "seats": "멤버와 대기 중인 초대를 합산해요.",
+        "seatsPending": "멤버 {members, plural, other {#명}}, 대기 중 {pending, plural, other {#명}}.",
+        "countedForYou": "팀이 아닌 회원님 기준으로 집계돼요.",
+        "sharedByWorkspace": "이 워크스페이스의 모든 사용자가 함께 사용해요.",
+        "aiThemesFree": "무료 플랜의 사용량은 매월 1일(UTC)에 다시 채워져요."
+      },
+      "renewal": {
+        "canceled": "해지되었어요. 이번 기간이 끝날 때까지는 계속 사용할 수 있어요.",
+        "ends": "{date}에 종료돼요. 이후에도 코드는 계속 작동해요.",
+        "paymentFailed": "마지막 결제가 완료되지 않았어요. 결제 관리에서 카드를 업데이트해 주세요.",
+        "paymentFailedUntil": "마지막 결제가 완료되지 않았어요. {plan} 플랜은 {date}까지 유지돼요. 결제 관리에서 카드를 업데이트해 주세요.",
+        "active": "활성",
+        "trialEnds": "체험 종료일: {date}",
+        "renews": "{interval, select, year {{date}에 갱신 · 연 결제} month {{date}에 갱신 · 월 결제} other {{date}에 갱신}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {활성 동적 QR 코드 {count, plural, other {#개}}} landingPages {호스팅 페이지 {count, plural, other {#개}}} formResponses {양식 응답 {count, plural, other {#건}}} teamSeats {좌석 {count, plural, other {#개}}} customDomains {커스텀 도메인 {count, plural, other {#개}}} savedThemes {저장된 테마 {count, plural, other {#개}}} oauthApps {OAuth 앱 {count, plural, other {#개}}} aiArt {AI 아트 이미지 {count, plural, other {#개}}} other {AI 테마 요청 {count, plural, other {#건}}}}",
+        "storageAmount": "파일 저장 공간 {size}",
+        "amountLeft": "{meter, select, dynamicCodes {활성 동적 QR 코드 {count, plural, other {#개}} 남음} landingPages {호스팅 페이지 {count, plural, other {#개}} 남음} formResponses {양식 응답 {count, plural, other {#건}} 남음} teamSeats {좌석 {count, plural, other {#개}} 남음} customDomains {커스텀 도메인 {count, plural, other {#개}} 남음} savedThemes {저장된 테마 {count, plural, other {#개}} 남음} oauthApps {OAuth 앱 {count, plural, other {#개}} 남음} aiArt {AI 아트 이미지 {count, plural, other {#개}} 남음} other {AI 테마 요청 {count, plural, other {#건}} 남음}}",
+        "storageLeft": "{size} 남음",
+        "left": "{monthly, select, yes {{plan}에서 이번 달 {left}.} other {{plan}에서 {left}.}}",
+        "resets": "{date}에 초기화돼요.",
+        "includes": "{monthly, select, yes {{plan} 플랜에는 매월 {amount}이(가) 포함돼요.} other {{plan} 플랜에는 {amount}이(가) 포함돼요.}}",
+        "includesBonus": "{plan} 플랜에는 {amount}이(가) 포함되며, 초대로 {bonus, number}이(가) 추가되었어요.",
+        "liftUnlimited": "{meter, select, dynamicCodes {무제한 코드} landingPages {무제한 페이지} formResponses {무제한 응답} storage {무제한 저장 공간} teamSeats {무제한 좌석} customDomains {무제한 도메인} savedThemes {무제한 테마} oauthApps {무제한 앱} aiArt {무제한 이미지} other {무제한 요청}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {코드 #개} other {코드 #개}}} landingPages {{count, plural, one {페이지 #개} other {페이지 #개}}} formResponses {{count, plural, one {월 응답 #개} other {월 응답 #개}}} teamSeats {{count, plural, one {좌석 #개} other {좌석 #개}}} customDomains {{count, plural, one {도메인 #개} other {도메인 #개}}} savedThemes {{count, plural, one {테마 #개} other {테마 #개}}} oauthApps {{count, plural, one {앱 #개} other {앱 #개}}} aiArt {{count, plural, one {월 이미지 #개} other {월 이미지 #개}}} other {{count, plural, one {월 요청 #건} other {월 요청 #건}}}}",
+        "liftShared": "{lift}, 워크스페이스에서 공유해요",
+        "upgrade": "{meter, select, dynamicCodes {코드 하나를 보관하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} landingPages {페이지 하나를 삭제하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} storage {필요 없는 파일을 삭제하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} teamSeats {대기 중인 초대를 취소하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} customDomains {도메인 하나를 제거하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} savedThemes {테마 하나를 삭제하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} oauthApps {앱 하나를 삭제하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} other {{plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.}}",
+        "askOwner": "{meter, select, dynamicCodes {코드 하나를 보관하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} landingPages {페이지 하나를 삭제하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} storage {필요 없는 파일을 삭제하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} teamSeats {대기 중인 초대를 취소하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} customDomains {도메인 하나를 제거하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} savedThemes {테마 하나를 삭제하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} oauthApps {앱 하나를 삭제하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} other {워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.}}",
+        "makeRoom": "{meter, select, dynamicCodes {코드 하나를 보관해 여유 공간을 만드세요.} landingPages {페이지 하나를 삭제해 여유 공간을 만드세요.} storage {필요 없는 파일을 삭제해 여유 공간을 만드세요.} teamSeats {대기 중인 초대를 취소해 여유 공간을 만드세요.} customDomains {도메인 하나를 제거해 여유 공간을 만드세요.} savedThemes {테마 하나를 삭제해 여유 공간을 만드세요.} oauthApps {앱 하나를 삭제해 여유 공간을 만드세요.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {기존 코드는 계속 리디렉션돼요.} landingPages {기존 페이지는 계속 공개돼요.} formResponses {페이지는 계속 공개돼요. 초기화된 후에는 양식에서 다시 응답을 받아요.} storage {업로드한 파일은 계속 사용할 수 있어요.} customDomains {연결된 도메인은 계속 작동해요.} other {}}"
+      }
     }
   },
   "community": {
@@ -4420,6 +4468,12 @@
         "page": {
           "preferences": "환경설정",
           "manageYourGeneralPreferencesAnd": "일반 환경설정과 설정을 관리해요"
+        },
+        "soundSetting": {
+          "title": "소리",
+          "description": "중요한 순간을 알려주는 소리 알림",
+          "label": "소리",
+          "detail": "복사, 다운로드, 저장, 결제, 오류, Playground 편집 때 은은한 소리로 알려줘요. 이 브라우저에 저장돼요."
         }
       },
       "account": {
@@ -5170,7 +5224,18 @@
           "loadMorePages": "페이지 더 불러오기",
           "loadingPages": "페이지 불러오는 중…",
           "tryAgain": "다시 시도",
-          "couldntLoadMorePages": "페이지를 더 불러오지 못했어요. 다시 시도해 주세요."
+          "couldntLoadMorePages": "페이지를 더 불러오지 못했어요. 다시 시도해 주세요.",
+          "list": "목록",
+          "pickAList": "목록 선택",
+          "profiles": "프로필",
+          "newResponsesCreateOrUpdateProfile": "새 응답은 이메일을 기준으로 프로필을 만들거나 업데이트해요. 답변이 있고 매핑된 질문만 전송돼요.",
+          "listDoubleOptIn": "{name} (더블 옵트인)",
+          "listSingleOptIn": "{name} (싱글 옵트인)",
+          "noKlaviyoLists": "이 Klaviyo 계정에는 아직 목록이 없어요. Klaviyo에서 목록을 만든 뒤 다시 돌아와 선택해 주세요.",
+          "klaviyoListHelp": "동의 체크박스를 선택한 사용자는 이 목록에 구독돼요. Klaviyo가 먼저 이메일로 확인을 요청할지는 목록 자체의 옵트인 설정에 따라 결정돼요. 동의 체크박스가 매핑되지 않은 폼은 프로필만 만들거나 업데이트하며 아무도 구독시키지 않아요. 구독을 취소한 사용자는 다시 구독되지 않아요.",
+          "klaviyoCustomPropertyHelp": "사용자 지정 속성으로 전송되는 질문은 레이블 이름을 그대로 사용해요. 따라서 나중에 질문 이름을 바꾸면 Klaviyo에 새 속성이 만들어져요. 국제 형식(+와 국가 번호)이 아닌 전화번호도 사용자 지정 속성으로 저장돼요.",
+          "couldntLoadKlaviyoLists": "Klaviyo 목록을 불러오지 못했어요.",
+          "klaviyoListMissing": "QRdx가 이 동기화에 사용하는 목록을 Klaviyo 계정에서 찾을 수 없어요. Klaviyo에서 삭제되었을 수 있으니 다른 목록을 선택한 다음 저장해 주세요."
         },
         "segmentPanel": {
           "title": "Segment로 보내기",
@@ -6856,6 +6921,10 @@
           "exempt": "생성 한도는 활성 코드 {active, number}개 전체를 기준으로 계산해요({limit, number}개 중 {active, number}개). {date} 이후에 만든 {counted, number}개만 동결될 수 있어 여기에 표시되며, 그 전에 만든 {always, number}개는 항상 유지돼요.",
           "howItWorks": "작동 방식",
           "dropsAll": "앞으로 {cooldown, number}일 동안 유지 중인 코드를 최대 {limit, number}개까지 제외할 수 있고, 제외한 코드는 {cooldown, number}일 동안 다시 유지할 수 없어요."
+        },
+        "useOrganizeAction": {
+          "upgrade": "업그레이드",
+          "undo": "실행 취소"
         }
       },
       "files": {
@@ -7027,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, one {샘플 #개가 아직 페이지에 남아 있어요.} other {샘플 #개가 아직 페이지에 남아 있어요.}} 방문자에게 샘플 링크는 보이지 않지만, 샘플 텍스트와 사진은 보여요.",
           "editPage": "페이지 편집",
           "shortLinkCopied": "짧은 링크를 복사했어요",
-          "couldntCopyTheLink": "링크를 복사하지 못했어요"
+          "couldntCopyTheLink": "링크를 복사하지 못했어요",
+          "meterNote": "무료 및 Pro 페이지에는 작은 \"Made with QRdx\" 푸터가 표시되며, Business에서는 제거할 수 있어요. 기존 페이지는 모든 플랜에서 계속 작동해요."
         },
         "pagesSelection": {
           "countSelected": "{count, number}개 선택됨",
@@ -7055,6 +7125,22 @@
           "upload": "파일은 무료 플랜에서 최대 {free}, Pro에서 최대 {pro}까지 올릴 수 있어요.",
           "published": "무료 플랜에서는 {pages, plural, one {페이지 #개} other {페이지 #개}}와 {free} 이하 파일을 쓸 수 있어요. Pro에서는 페이지 제한이 없어지고 {pro}까지의 파일을 올릴 수 있어요.",
           "seePro": "Pro 보기"
+        },
+        "brandingSection": {
+          "title": "브랜딩",
+          "footerLabel": "QRdx 푸터 제거 (Business)",
+          "footerHintOff": "페이지에 QRdx 푸터가 없어요.",
+          "footerHintBadge": "무료 및 Pro 페이지 하단에는 작은 \"Made with QRdx\" 링크가 표시돼요.",
+          "footerHintKept": "Pro 플랜에서 유지돼요. 이 기능이 Business에 포함되기 전에 구독을 시작하셨어요.",
+          "removeFooter": "Business로 푸터 제거하기"
+        },
+        "whiteLabel": {
+          "label": "화이트 라벨 (Business)",
+          "hint": "브라우저 아이콘과 공유 이름으로 내 로고를 사용하고, QRdx 브랜딩은 어디에도 표시되지 않아요. 중립적인 악용 신고 링크는 항상 유지돼요.",
+          "upgrade": "Business로 화이트 라벨 적용",
+          "cssLabel": "사용자 지정 CSS",
+          "cssHelp": "스타일은 페이지 안에서만 적용돼요. <code>{pattern}</code>으로 블록을 지정할 수 있어요(예: <code>{example}</code>). 이미지, 글꼴 등 다른 파일은 CSS에서 불러올 수 없어요.",
+          "cssUpgrade": "사용자 지정 CSS는 Business로 업그레이드"
         }
       },
       "settings": {
@@ -7151,7 +7237,10 @@
               "endsOn": "{date}에 종료돼요.",
               "whenItEnds": "종료되면 기존 코드는 계속 리디렉션되고, 새로 만드는 항목은 다시 무료 요금제 한도에 포함돼요. {freezeFromDate}부터는 종료 시점에 활성 코드가 무료 요금제 포함량보다 많으면 그 수만큼만 편집과 측정이 가능하고 나머지는 동결돼요. 유료 요금제가 끝날 때와 같아요. 미리 체험하는 동안 AI 아트와 AI 채팅은 무료 요금제 제공량으로 유지돼요.",
               "buyToKeep": "이후에도 Pro를 계속 사용하려면 여기에서 구매하세요."
-            }
+            },
+            "teamPlan": "이 워크스페이스의 플랜은 소유자 또는 결제 멤버의 구독을 따라요.",
+            "askToUpgrade": "워크스페이스 소유자나 결제 멤버에게 업그레이드를 요청하세요.",
+            "staticFree": "정적 QR 코드는 무료이며 만료되지 않아요."
           }
         },
         "webhooks": {
@@ -7670,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. 요금제 및 사용량",
-        "labelUsed": "{label} 사용됨"
+        "labelUsed": "{label} 사용됨",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, other {한도 #개 더 보기}}"
       },
       "mobileNav": {
         "navigation": "내비게이션",
@@ -7770,7 +7861,9 @@
         "teamMembers": "팀 멤버",
         "settings": "설정",
         "switchWorkspaceNowName": "워크스페이스 전환 (현재 {name})",
-        "moreWorkspacesArePartOf": "워크스페이스 추가는 {pro}와 {business}에서 사용할 수 있어요."
+        "moreWorkspacesArePartOf": "워크스페이스 추가는 {pro}와 {business}에서 사용할 수 있어요.",
+        "planName": "{planName} 플랜",
+        "workspace": "워크스페이스"
       }
     },
     "invite": {

@@ -11,6 +11,8 @@ import {
   type SubscriptionSummary,
   upgradeAction,
 } from "@/app/(app)/settings/usage/_lib/meters";
+import { PLAN_NAMES } from "@/lib/pricing";
+import { EN_METERS } from "../support/meter-intl";
 
 const meter = (overrides: Partial<Meter>): Meter => ({
   id: "dynamicCodes",
@@ -43,10 +45,12 @@ describe("meterPercent", () => {
 
 describe("meterValue", () => {
   it("shows used of limit, with thousands separators", () => {
-    expect(meterValue(meter({ used: 3, limit: 10 }), "free")).toBe("3 of 10");
-    expect(meterValue(meter({ used: 1200, limit: 10_000 }), "pro")).toBe(
-      "1,200 of 10,000",
+    expect(meterValue(meter({ used: 3, limit: 10 }), "free", EN_METERS)).toBe(
+      "3 of 10",
     );
+    expect(
+      meterValue(meter({ used: 1200, limit: 10_000 }), "pro", EN_METERS),
+    ).toBe("1,200 of 10,000");
   });
 
   it("formats storage in bytes", () => {
@@ -58,19 +62,20 @@ describe("meterValue", () => {
           limit: 50 * 1024 * 1024,
         }),
         "free",
+        EN_METERS,
       ),
     ).toBe("1.5 MB of 50 MB");
   });
 
   it("says unlimited, or that the plan doesn't include it", () => {
-    expect(meterValue(meter({ used: 26, limit: null }), "business")).toBe(
-      "26 · Unlimited",
-    );
-    expect(meterValue(meter({ used: 0, limit: 0 }), "free")).toBe(
+    expect(
+      meterValue(meter({ used: 26, limit: null }), "business", EN_METERS),
+    ).toBe("26 · Unlimited");
+    expect(meterValue(meter({ used: 0, limit: 0 }), "free", EN_METERS)).toBe(
       "Not on Free",
     );
     // Kept after a downgrade: still counted, still honest.
-    expect(meterValue(meter({ used: 2, limit: 0 }), "free")).toBe(
+    expect(meterValue(meter({ used: 2, limit: 0 }), "free", EN_METERS)).toBe(
       "2 · Not on Free",
     );
   });
@@ -78,9 +83,11 @@ describe("meterValue", () => {
 
 describe("resetLine", () => {
   it("names the reset day in UTC, or nothing", () => {
-    expect(resetLine("2026-12-01T00:00:00.000Z")).toBe("Resets Dec 1");
-    expect(resetLine(undefined)).toBeNull();
-    expect(resetLine("not a date")).toBeNull();
+    expect(resetLine("2026-12-01T00:00:00.000Z", EN_METERS)).toBe(
+      "Resets Dec 1",
+    );
+    expect(resetLine(undefined, EN_METERS)).toBeNull();
+    expect(resetLine("not a date", EN_METERS)).toBeNull();
   });
 });
 
@@ -95,37 +102,40 @@ describe("renewalLine", () => {
   };
 
   it("gives the renewal date and billing interval", () => {
-    expect(renewalLine(base)).toBe(
+    expect(renewalLine(base, EN_METERS)).toBe(
       "Renews on December 2, 2026 · billed monthly",
     );
-    expect(renewalLine({ ...base, interval: "year" })).toBe(
+    expect(renewalLine({ ...base, interval: "year" }, EN_METERS)).toBe(
       "Renews on December 2, 2026 · billed yearly",
     );
   });
 
   it("says when a canceled plan ends, and that codes keep working", () => {
-    expect(renewalLine({ ...base, cancelAtPeriodEnd: true })).toBe(
+    expect(renewalLine({ ...base, cancelAtPeriodEnd: true }, EN_METERS)).toBe(
       "Ends on December 2, 2026. Your codes keep working after that.",
     );
-    expect(renewalLine({ ...base, endsAt: "2026-11-20T00:00:00.000Z" })).toBe(
-      "Ends on November 20, 2026. Your codes keep working after that.",
-    );
+    expect(
+      renewalLine({ ...base, endsAt: "2026-11-20T00:00:00.000Z" }, EN_METERS),
+    ).toBe("Ends on November 20, 2026. Your codes keep working after that.");
   });
 
   it("says a failed payment's plan stays on until its grace ends", () => {
     expect(
-      renewalLine({
-        ...base,
-        status: "past_due",
-        graceEndsAt: "2026-12-09T10:00:00.000Z",
-      }),
+      renewalLine(
+        {
+          ...base,
+          status: "past_due",
+          graceEndsAt: "2026-12-09T10:00:00.000Z",
+        },
+        EN_METERS,
+      ),
     ).toBe(
       "Your last payment didn't go through. Pro stays on until December 9, 2026. Update your card under Manage billing.",
     );
   });
 
   it("names a trial's end", () => {
-    expect(renewalLine({ ...base, status: "trialing" })).toBe(
+    expect(renewalLine({ ...base, status: "trialing" }, EN_METERS)).toBe(
       "Trial ends on December 2, 2026",
     );
   });
@@ -134,16 +144,23 @@ describe("renewalLine", () => {
 describe("upgradeAction", () => {
   it("points Free and Pro to pricing, and stops at Business", () => {
     expect(upgradeAction("free", true)).toEqual({
-      label: "Upgrade to Pro",
       href: "/pricing",
       plan: "pro",
     });
     expect(upgradeAction("pro", true)).toEqual({
-      label: "Upgrade to Business",
       href: "/pricing",
       plan: "business",
     });
     expect(upgradeAction("business", true)).toBeNull();
+  });
+
+  it("names the plan on its button", () => {
+    expect(EN_METERS.t("upgradeTo", { plan: PLAN_NAMES.pro })).toBe(
+      "Upgrade to Pro",
+    );
+    expect(EN_METERS.t("upgradeTo", { plan: PLAN_NAMES.business })).toBe(
+      "Upgrade to Business",
+    );
   });
 
   it("offers nothing to team members who can't change the plan", () => {

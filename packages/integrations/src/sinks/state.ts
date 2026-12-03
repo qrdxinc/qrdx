@@ -52,7 +52,10 @@ export const ONE_BY_ONE_BATCH_SIZE = 10;
 
 /** Items to read per run for this provider's stream. */
 export function syncBatchSize(provider: SinkProviderSlug): number {
-  return provider === "pipedrive" ? ONE_BY_ONE_BATCH_SIZE : SYNC_BATCH_SIZE;
+  // Pipedrive and Klaviyo take one person per request
+  return provider === "pipedrive" || provider === "klaviyo"
+    ? ONE_BY_ONE_BATCH_SIZE
+    : SYNC_BATCH_SIZE;
 }
 
 /** 1 min, 4 min, 16 min, ~1 h, ~4 h, ~17 h, then 24 h (±10% jitter). */

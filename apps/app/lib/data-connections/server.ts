@@ -321,13 +321,17 @@ const DATA_OAUTH_PROVIDERS = new Set([
   "google-sheets",
   "slack",
   "hubspot",
+  "klaviyo",
   "mailchimp",
   "pipedrive",
   "zoho-crm",
 ]);
 
-/** Their account details are all in the token response: no call to make. */
-const METADATA_FROM_TOKEN = new Set(["pipedrive", "zoho-crm"]);
+/**
+ * Their account details are all in the token response, or there are none to
+ * read (Klaviyo's would need a scope QRdx doesn't ask for): no call to make.
+ */
+const METADATA_FROM_TOKEN = new Set(["klaviyo", "pipedrive", "zoho-crm"]);
 
 /**
  * Runs right after the token exchange, before the row is saved. Slack: the

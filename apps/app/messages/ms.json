@@ -4051,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "Had dicapai"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Kod QR dinamik} landingPages {Halaman pendaratan} formResponses {Respons borang bulan ini} storage {Storan fail} teamSeats {Kerusi pasukan} customDomains {Domain tersuai} savedThemes {Tema tersimpan} oauthApps {Apl OAuth} aiArt {Imej seni AI bulan ini} other {Permintaan tema AI bulan ini}}",
+      "sharedThemes": "Tema dikongsi",
+      "value": "{used} daripada {limit}",
+      "valueUnlimited": "{used} · Tanpa had",
+      "notOnPlan": "Tiada dalam {plan}",
+      "usedNotOnPlan": "{used} · Tiada dalam {plan}",
+      "resets": "Set semula {date}",
+      "status": "{level, select, full {Had dicapai} other {Hampir penuh}}",
+      "statusSentence": "{level, select, full {Had dicapai.} other {Hampir penuh.}}",
+      "upgradeTo": "Naik taraf ke {plan}",
+      "thisWorkspace": "Ruang kerja ini",
+      "notes": {
+        "archivedCodes": "Kod yang diarkibkan tidak dikira.",
+        "perFile": "Sehingga {size} setiap fail.",
+        "seats": "Ahli serta jemputan yang belum diterima.",
+        "seatsPending": "{members, plural, other {# ahli}}, {pending, plural, other {# belum selesai}}.",
+        "countedForYou": "Dikira untuk anda, bukan pasukan.",
+        "sharedByWorkspace": "Dikongsi oleh semua orang dalam ruang kerja ini.",
+        "aiThemesFree": "Peruntukan Percuma diisi semula pada 1 setiap bulan (UTC)."
+      },
+      "renewal": {
+        "canceled": "Dibatalkan. Ia kekal aktif sehingga akhir tempoh ini.",
+        "ends": "Tamat pada {date}. Kod anda terus berfungsi selepas itu.",
+        "paymentFailed": "Pembayaran terakhir anda tidak berjaya. Kemas kini kad anda di bawah Urus pengebilan.",
+        "paymentFailedUntil": "Pembayaran terakhir anda tidak berjaya. {plan} kekal aktif sehingga {date}. Kemas kini kad anda di bawah Urus pengebilan.",
+        "active": "Aktif",
+        "trialEnds": "Percubaan tamat pada {date}",
+        "renews": "{interval, select, year {Diperbaharui pada {date} · dibilkan setiap tahun} month {Diperbaharui pada {date} · dibilkan setiap bulan} other {Diperbaharui pada {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, other {# kod QR dinamik aktif}}} landingPages {{count, plural, other {# halaman dihoskan}}} formResponses {{count, plural, other {# respons borang}}} teamSeats {{count, plural, other {# kerusi}}} customDomains {{count, plural, other {# domain tersuai}}} savedThemes {{count, plural, other {# tema tersimpan}}} oauthApps {{count, plural, other {# apl OAuth}}} aiArt {{count, plural, other {# imej seni AI}}} other {{count, plural, other {# permintaan tema AI}}}}",
+        "storageAmount": "{size} storan fail",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, other {# kod QR dinamik aktif berbaki}}} landingPages {{count, plural, other {# halaman dihoskan berbaki}}} formResponses {{count, plural, other {# respons borang berbaki}}} teamSeats {{count, plural, other {# kerusi berbaki}}} customDomains {{count, plural, other {# domain tersuai berbaki}}} savedThemes {{count, plural, other {# tema tersimpan berbaki}}} oauthApps {{count, plural, other {# apl OAuth berbaki}}} aiArt {{count, plural, other {# imej seni AI berbaki}}} other {{count, plural, other {# permintaan tema AI berbaki}}}}",
+        "storageLeft": "{size} berbaki",
+        "left": "{monthly, select, yes {{left} bulan ini dalam {plan}.} other {{left} dalam {plan}.}}",
+        "resets": "Set semula {date}.",
+        "includes": "{monthly, select, yes {{plan} termasuk {amount} sebulan.} other {{plan} termasuk {amount}.}}",
+        "includesBonus": "{plan} termasuk {amount} dan {bonus, number} tambahan melalui jemputan.",
+        "liftUnlimited": "{meter, select, dynamicCodes {kod tanpa had} landingPages {halaman tanpa had} formResponses {respons tanpa had} storage {storan tanpa had} teamSeats {tempat tanpa had} customDomains {domain tanpa had} savedThemes {tema tanpa had} oauthApps {apl tanpa had} aiArt {imej tanpa had} other {permintaan tanpa had}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# kod} other {# kod}}} landingPages {{count, plural, one {# halaman} other {# halaman}}} formResponses {{count, plural, one {# respons sebulan} other {# respons sebulan}}} teamSeats {{count, plural, one {# tempat} other {# tempat}}} customDomains {{count, plural, one {# domain} other {# domain}}} savedThemes {{count, plural, one {# tema} other {# tema}}} oauthApps {{count, plural, one {# apl} other {# apl}}} aiArt {{count, plural, one {# imej sebulan} other {# imej sebulan}}} other {{count, plural, one {# permintaan sebulan} other {# permintaan sebulan}}}}",
+        "liftShared": "{lift}, dikongsi oleh ruang kerja",
+        "upgrade": "{meter, select, dynamicCodes {Arkibkan satu atau naik taraf ke {plan} untuk {lift}.} landingPages {Padam satu atau naik taraf ke {plan} untuk {lift}.} storage {Padam fail yang anda tidak perlukan lagi atau naik taraf ke {plan} untuk {lift}.} teamSeats {Batalkan jemputan yang belum diterima atau naik taraf ke {plan} untuk {lift}.} customDomains {Alih keluar satu atau naik taraf ke {plan} untuk {lift}.} savedThemes {Padam satu atau naik taraf ke {plan} untuk {lift}.} oauthApps {Padam satu atau naik taraf ke {plan} untuk {lift}.} other {Naik taraf ke {plan} untuk {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Arkibkan satu, atau minta pemilik ruang kerja menaik taraf ke {plan}.} landingPages {Padam satu, atau minta pemilik ruang kerja menaik taraf ke {plan}.} storage {Padam fail yang anda tidak perlukan lagi, atau minta pemilik ruang kerja menaik taraf ke {plan}.} teamSeats {Batalkan jemputan yang belum diterima, atau minta pemilik ruang kerja menaik taraf ke {plan}.} customDomains {Alih keluar satu, atau minta pemilik ruang kerja menaik taraf ke {plan}.} savedThemes {Padam satu, atau minta pemilik ruang kerja menaik taraf ke {plan}.} oauthApps {Padam satu, atau minta pemilik ruang kerja menaik taraf ke {plan}.} other {Minta pemilik ruang kerja menaik taraf ke {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Arkibkan satu untuk mewujudkan ruang.} landingPages {Padam satu untuk mewujudkan ruang.} storage {Padam fail yang anda tidak perlukan lagi untuk mewujudkan ruang.} teamSeats {Batalkan jemputan yang belum diterima untuk mewujudkan ruang.} customDomains {Alih keluar satu untuk mewujudkan ruang.} savedThemes {Padam satu untuk mewujudkan ruang.} oauthApps {Padam satu untuk mewujudkan ruang.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Kod sedia ada terus mengubah hala.} landingPages {Halaman sedia ada kekal aktif.} formResponses {Halaman kekal aktif. Borang menerima respons semula selepas penetapan semula.} storage {Fail yang anda muat naik kekal tersedia.} customDomains {Domain yang disambungkan terus berfungsi.} other {}}"
+      }
     }
   },
   "community": {
@@ -4420,6 +4468,12 @@
         "page": {
           "preferences": "Keutamaan",
           "manageYourGeneralPreferencesAnd": "Urus keutamaan dan tetapan am anda"
+        },
+        "soundSetting": {
+          "title": "Bunyi",
+          "description": "Isyarat bunyi untuk detik penting",
+          "label": "Bunyi",
+          "detail": "Isyarat bunyi yang perlahan untuk salinan, muat turun, simpanan, pembayaran, ralat dan suntingan playground. Disimpan dalam pelayar ini."
         }
       },
       "account": {
@@ -5170,7 +5224,18 @@
           "loadMorePages": "Muatkan lagi halaman",
           "loadingPages": "Memuatkan halaman…",
           "tryAgain": "Cuba lagi",
-          "couldntLoadMorePages": "Tidak dapat memuatkan lagi halaman. Cuba lagi."
+          "couldntLoadMorePages": "Tidak dapat memuatkan lagi halaman. Cuba lagi.",
+          "list": "Senarai",
+          "pickAList": "Pilih senarai",
+          "profiles": "profil",
+          "newResponsesCreateOrUpdateProfile": "Respons baharu mencipta atau mengemas kini profil mengikut e-mel. Hanya soalan yang dijawab dan dipetakan akan dihantar.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "Akaun Klaviyo ini belum mempunyai sebarang senarai. Cipta satu dalam Klaviyo, kemudian kembali ke sini untuk memilihnya.",
+          "klaviyoListHelp": "Orang yang menandai kotak semak persetujuan akan dilanggan pada senarai ini, dan tetapan opt-in senarai itu sendiri menentukan sama ada Klaviyo terlebih dahulu meminta mereka mengesahkan melalui e-mel. Borang tanpa kotak semak persetujuan yang dipetakan mencipta atau mengemas kini profil dan tidak melanggankan sesiapa. Orang yang telah berhenti melanggan tidak akan dilanggan semula.",
+          "klaviyoCustomPropertyHelp": "Soalan yang dihantar sebagai sifat tersuai dinamakan mengikut labelnya, jadi menamakan semula soalan itu kemudian akan memulakan sifat baharu dalam Klaviyo. Nombor telefon yang bukan dalam format antarabangsa (tanda + dan kod negara) juga disimpan sebagai sifat tersuai.",
+          "couldntLoadKlaviyoLists": "Tidak dapat memuatkan senarai Klaviyo anda.",
+          "klaviyoListMissing": "QRdx tidak dapat menemui senarai yang digunakan oleh penyegerakan ini dalam akaun Klaviyo anda. Senarai itu mungkin telah dipadam dalam Klaviyo: pilih senarai lain, kemudian simpan."
         },
         "segmentPanel": {
           "title": "Hantar ke Segment",
@@ -6856,6 +6921,10 @@
           "exempt": "Had penciptaan mengira semua {active, number} kod aktif ({active, number} daripada {limit, number}). Hanya {counted, number} kod yang dibuat sejak {date} boleh dibekukan dan disenaraikan di sini; {always, number} kod yang dibuat sebelum itu sentiasa dikekalkan.",
           "howItWorks": "Cara ia berfungsi",
           "dropsAll": "Anda boleh menggugurkan sehingga {limit, number} kod daripada set yang dikekalkan dalam tempoh {cooldown, number} hari akan datang, dan kod yang digugurkan tidak boleh dikekalkan semula selama {cooldown, number} hari."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Naik taraf",
+          "undo": "Buat asal"
         }
       },
       "files": {
@@ -7027,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, one {# contoh masih berada pada halaman.} other {# contoh masih berada pada halaman.}} Pelawat tidak akan melihat pautan contoh, tetapi mereka melihat teks dan foto contoh.",
           "editPage": "Edit halaman",
           "shortLinkCopied": "Pautan pendek disalin",
-          "couldntCopyTheLink": "Tidak dapat menyalin pautan"
+          "couldntCopyTheLink": "Tidak dapat menyalin pautan",
+          "meterNote": "Halaman Percuma dan Pro memaparkan pengaki kecil \"Made with QRdx\"; Business membuangnya. Halaman sedia ada terus berfungsi pada setiap pelan."
         },
         "pagesSelection": {
           "countSelected": "{count, number} dipilih",
@@ -7055,6 +7125,22 @@
           "upload": "Fail sehingga {free} pada Percuma, {pro} pada Pro.",
           "published": "Pada pelan Percuma, anda mendapat {pages, plural, other {# halaman}} dan fail sehingga {free}. Pro menghapuskan had halaman dan menerima fail sehingga {pro}.",
           "seePro": "Lihat Pro"
+        },
+        "brandingSection": {
+          "title": "Penjenamaan",
+          "footerLabel": "Tiada pengaki QRdx (Business)",
+          "footerHintOff": "Halaman anda tiada pengaki QRdx.",
+          "footerHintBadge": "Halaman Percuma dan Pro memaparkan pautan kecil \"Made with QRdx\" di bahagian bawah.",
+          "footerHintKept": "Dikekalkan pada pelan Pro anda: langganan anda bermula sebelum ciri ini menjadi sebahagian daripada Business.",
+          "removeFooter": "Buang pengaki dengan Business"
+        },
+        "whiteLabel": {
+          "label": "Label putih (Business)",
+          "hint": "Logo anda sebagai ikon pelayar dan nama perkongsian; tiada penjenamaan QRdx di mana-mana. Pautan Report abuse yang neutral sentiasa kekal.",
+          "upgrade": "Label putih dengan Business",
+          "cssLabel": "CSS tersuai",
+          "cssHelp": "Gaya hanya digunakan di dalam halaman anda. Sasarkan blok dengan <code>{pattern}</code> (cth. <code>{example}</code>). Imej, fon dan fail lain tidak boleh dimuatkan daripada CSS.",
+          "cssUpgrade": "Naik taraf ke Business untuk CSS tersuai"
         }
       },
       "settings": {
@@ -7151,7 +7237,10 @@
               "endsOn": "Tamat pada {date}.",
               "whenItEnds": "Apabila tamat, kod anda terus mengubah hala dan perkara baharu dikira semula dalam had Percuma. Mulai {freezeFromDate}, jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma apabila ia tamat, hanya sebanyak itu kekal boleh disunting dan diukur manakala selebihnya dibekukan, seperti apabila pelan berbayar tamat. Seni AI dan sembang AI kekal pada kuota Percuma semasa pratonton.",
               "buyToKeep": "Untuk terus menggunakan Pro selepas itu, beli di sini."
-            }
+            },
+            "teamPlan": "Pelan ruang kerja ini datang daripada langganan pemilik atau ahli pengebilan.",
+            "askToUpgrade": "Minta pemilik ruang kerja atau ahli pengebilan untuk naik taraf.",
+            "staticFree": "Kod statik anda percuma dan tidak pernah tamat tempoh."
           }
         },
         "webhooks": {
@@ -7670,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Pelan & penggunaan",
-        "labelUsed": "{label} digunakan"
+        "labelUsed": "{label} digunakan",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, other {# had lagi}}"
       },
       "mobileNav": {
         "navigation": "Navigasi",
@@ -7770,7 +7861,9 @@
         "teamMembers": "Ahli pasukan",
         "settings": "Tetapan",
         "switchWorkspaceNowName": "Tukar ruang kerja (kini {name})",
-        "moreWorkspacesArePartOf": "Lebih banyak ruang kerja disertakan dalam {pro} dan {business}."
+        "moreWorkspacesArePartOf": "Lebih banyak ruang kerja disertakan dalam {pro} dan {business}.",
+        "planName": "Pelan {planName}",
+        "workspace": "Ruang kerja"
       }
     },
     "invite": {
