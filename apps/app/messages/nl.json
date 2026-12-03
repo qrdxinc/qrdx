@@ -4030,6 +4030,54 @@
     },
     "limitDialog": {
       "limitReached": "Limiet bereikt"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Dynamische QR-codes} landingPages {Landingspagina’s} formResponses {Formulierreacties deze maand} storage {Bestandsopslag} teamSeats {Teamplekken} customDomains {Eigen domeinen} savedThemes {Opgeslagen thema’s} oauthApps {OAuth-apps} aiArt {AI-afbeeldingen deze maand} other {AI-themaverzoeken deze maand}}",
+      "sharedThemes": "Gedeelde thema’s",
+      "value": "{used} van {limit}",
+      "valueUnlimited": "{used} · Onbeperkt",
+      "notOnPlan": "Niet in {plan}",
+      "usedNotOnPlan": "{used} · Niet in {plan}",
+      "resets": "Reset {date}",
+      "status": "{level, select, full {Limiet bereikt} other {Bijna vol}}",
+      "statusSentence": "{level, select, full {Limiet bereikt.} other {Bijna vol.}}",
+      "upgradeTo": "Upgrade naar {plan}",
+      "thisWorkspace": "Deze workspace",
+      "notes": {
+        "archivedCodes": "Gearchiveerde codes tellen niet mee.",
+        "perFile": "Maximaal {size} per bestand.",
+        "seats": "Leden plus openstaande uitnodigingen.",
+        "seatsPending": "{members, plural, one {# lid} other {# leden}}, {pending, plural, other {# in afwachting}}.",
+        "countedForYou": "Voor jou geteld, niet voor het team.",
+        "sharedByWorkspace": "Gedeeld door iedereen in deze workspace.",
+        "aiThemesFree": "Het tegoed van Gratis wordt op de 1e van elke maand (UTC) aangevuld."
+      },
+      "renewal": {
+        "canceled": "Opgezegd. Het blijft actief tot het einde van deze periode.",
+        "ends": "Eindigt op {date}. Je codes blijven daarna werken.",
+        "paymentFailed": "Je laatste betaling is niet gelukt. Werk je kaart bij onder Facturering beheren.",
+        "paymentFailedUntil": "Je laatste betaling is niet gelukt. {plan} blijft actief tot {date}. Werk je kaart bij onder Facturering beheren.",
+        "active": "Actief",
+        "trialEnds": "Proefperiode eindigt op {date}",
+        "renews": "{interval, select, year {Verlengt op {date} · jaarlijks gefactureerd} month {Verlengt op {date} · maandelijks gefactureerd} other {Verlengt op {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# actieve dynamische code} other {# actieve dynamische codes}}} landingPages {{count, plural, one {# gehoste pagina} other {# gehoste pagina’s}}} formResponses {{count, plural, one {# formulierreactie} other {# formulierreacties}}} teamSeats {{count, plural, one {# plek} other {# plekken}}} customDomains {{count, plural, one {# eigen domein} other {# eigen domeinen}}} savedThemes {{count, plural, one {# opgeslagen thema} other {# opgeslagen thema’s}}} oauthApps {{count, plural, one {# OAuth-app} other {# OAuth-apps}}} aiArt {{count, plural, one {# AI-afbeelding} other {# AI-afbeeldingen}}} other {{count, plural, one {# AI-themaverzoek} other {# AI-themaverzoeken}}}}",
+        "storageAmount": "{size} bestandsopslag",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# actieve dynamische code over} other {# actieve dynamische codes over}}} landingPages {{count, plural, one {# gehoste pagina over} other {# gehoste pagina’s over}}} formResponses {{count, plural, one {# formulierreactie over} other {# formulierreacties over}}} teamSeats {{count, plural, one {# plek over} other {# plekken over}}} customDomains {{count, plural, one {# eigen domein over} other {# eigen domeinen over}}} savedThemes {{count, plural, one {# opgeslagen thema over} other {# opgeslagen thema’s over}}} oauthApps {{count, plural, one {# OAuth-app over} other {# OAuth-apps over}}} aiArt {{count, plural, one {# AI-afbeelding over} other {# AI-afbeeldingen over}}} other {{count, plural, one {# AI-themaverzoek over} other {# AI-themaverzoeken over}}}}",
+        "storageLeft": "{size} over",
+        "left": "{monthly, select, yes {{left} deze maand met {plan}.} other {{left} met {plan}.}}",
+        "resets": "Reset op {date}.",
+        "includes": "{monthly, select, yes {{plan} bevat {amount} per maand.} other {{plan} bevat {amount}.}}",
+        "includesBonus": "{plan} bevat {amount} en door uitnodigingen zijn er {bonus, number} bijgekomen.",
+        "liftUnlimited": "{meter, select, dynamicCodes {onbeperkte codes} landingPages {onbeperkte pagina’s} formResponses {onbeperkte reacties} storage {onbeperkte opslag} teamSeats {onbeperkte plekken} customDomains {onbeperkte domeinen} savedThemes {onbeperkte thema’s} oauthApps {onbeperkte apps} aiArt {onbeperkte afbeeldingen} other {onbeperkte verzoeken}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# code} other {# codes}}} landingPages {{count, plural, one {# pagina} other {# pagina’s}}} formResponses {{count, plural, one {# reactie per maand} other {# reacties per maand}}} teamSeats {{count, plural, one {# plek} other {# plekken}}} customDomains {{count, plural, one {# domein} other {# domeinen}}} savedThemes {{count, plural, one {# thema} other {# thema’s}}} oauthApps {{count, plural, one {# app} other {# apps}}} aiArt {{count, plural, one {# afbeelding per maand} other {# afbeeldingen per maand}}} other {{count, plural, one {# verzoek per maand} other {# verzoeken per maand}}}}",
+        "liftShared": "{lift}, gedeeld door de workspace",
+        "upgrade": "{meter, select, dynamicCodes {Archiveer er een of upgrade naar {plan} voor {lift}.} landingPages {Verwijder er een of upgrade naar {plan} voor {lift}.} storage {Verwijder bestanden die je niet meer nodig hebt of upgrade naar {plan} voor {lift}.} teamSeats {Trek een openstaande uitnodiging in of upgrade naar {plan} voor {lift}.} customDomains {Verwijder er een of upgrade naar {plan} voor {lift}.} savedThemes {Verwijder er een of upgrade naar {plan} voor {lift}.} oauthApps {Verwijder er een of upgrade naar {plan} voor {lift}.} other {Upgrade naar {plan} voor {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Archiveer er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} landingPages {Verwijder er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} storage {Verwijder bestanden die je niet meer nodig hebt, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} teamSeats {Trek een openstaande uitnodiging in, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} customDomains {Verwijder er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} savedThemes {Verwijder er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} oauthApps {Verwijder er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} other {Vraag een eigenaar van de workspace om te upgraden naar {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Archiveer er een om ruimte te maken.} landingPages {Verwijder er een om ruimte te maken.} storage {Verwijder bestanden die je niet meer nodig hebt om ruimte te maken.} teamSeats {Trek een openstaande uitnodiging in om ruimte te maken.} customDomains {Verwijder er een om ruimte te maken.} savedThemes {Verwijder er een om ruimte te maken.} oauthApps {Verwijder er een om ruimte te maken.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Bestaande codes blijven doorsturen.} landingPages {Bestaande pagina’s blijven live.} formResponses {Pagina’s blijven live. Formulieren accepteren na de reset weer reacties.} storage {Bestanden die je hebt geüpload blijven beschikbaar.} customDomains {Gekoppelde domeinen blijven werken.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4447,12 @@
         "page": {
           "preferences": "Voorkeuren",
           "manageYourGeneralPreferencesAnd": "Beheer je algemene voorkeuren en instellingen"
+        },
+        "soundSetting": {
+          "title": "Geluiden",
+          "description": "Geluidssignalen voor belangrijke momenten",
+          "label": "Geluiden",
+          "detail": "Subtiele signalen bij kopiëren, downloads, opslaan, betalingen, fouten en wijzigingen in de Playground. Opgeslagen in deze browser."
         }
       },
       "account": {
@@ -6741,6 +6795,10 @@
           "exempt": "De aanmaaklimiet telt alle {active, number} actieve codes ({active, number} van {limit, number}). Alleen de {counted, number} codes die sinds {date} zijn gemaakt kunnen worden bevroren en staan hier; de {always, number} codes van daarvoor blijven altijd behouden.",
           "howItWorks": "Hoe het werkt",
           "dropsAll": "Je kunt in de komende {cooldown, number} dagen maximaal {limit, number} codes uit de behouden set halen, en een losgelaten code kan {cooldown, number} dagen lang niet opnieuw worden behouden."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Upgraden",
+          "undo": "Ongedaan maken"
         }
       },
       "files": {
@@ -6912,7 +6970,8 @@
           "samplesStillOnPage": "{count, plural, one {# voorbeeld staat nog op de pagina.} other {# voorbeelden staan nog op de pagina.}} Bezoekers zien nooit voorbeeldlinks, maar wel voorbeeldtekst en foto’s.",
           "editPage": "Pagina bewerken",
           "shortLinkCopied": "Korte link gekopieerd",
-          "couldntCopyTheLink": "Link kopiëren mislukt"
+          "couldntCopyTheLink": "Link kopiëren mislukt",
+          "meterNote": "Gratis pagina’s en Pro-pagina’s tonen een kleine voettekst “Made with QRdx”; met Business verdwijnt die. Bestaande pagina’s blijven werken op elk abonnement."
         },
         "pagesSelection": {
           "countSelected": "{count, number} geselecteerd",
@@ -6940,6 +6999,22 @@
           "upload": "Bestanden tot {free} op Gratis, {pro} op Pro.",
           "published": "Op Gratis krijg je {pages, plural, one {# pagina} other {# pagina’s}} en bestanden tot {free}. Pro heft de paginalimiet op en accepteert bestanden tot {pro}.",
           "seePro": "Bekijk Pro"
+        },
+        "brandingSection": {
+          "title": "Branding",
+          "footerLabel": "Geen QRdx-voettekst (Business)",
+          "footerHintOff": "Je pagina heeft geen QRdx-voettekst.",
+          "footerHintBadge": "Gratis pagina’s en Pro-pagina’s tonen onderaan een kleine link “Made with QRdx”.",
+          "footerHintKept": "Behouden op je Pro-abonnement: je abonnement is gestart voordat dit onderdeel werd van Business.",
+          "removeFooter": "Verwijder de voettekst met Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Je logo als browsericoon en deelnaam; nergens QRdx-branding. Een neutrale link om misbruik te melden blijft altijd staan.",
+          "upgrade": "White-label met Business",
+          "cssLabel": "Eigen CSS",
+          "cssHelp": "Stijlen werken alleen binnen je pagina. Richt je op blokken met <code>{pattern}</code> (bijv. <code>{example}</code>). Afbeeldingen, lettertypen en andere bestanden kunnen niet vanuit CSS worden geladen.",
+          "cssUpgrade": "Upgrade naar Business voor eigen CSS"
         }
       },
       "settings": {
@@ -7036,7 +7111,10 @@
               "endsOn": "Eindigt op {date}.",
               "whenItEnds": "Als de preview eindigt, blijven je codes doorsturen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Als je vanaf {freezeFromDate} bij het einde meer actieve codes hebt dan Gratis bevat, blijven alleen zoveel codes bewerkbaar en gemeten en worden de rest bevroren, zoals wanneer een betaald abonnement eindigt. AI-kunst en AI-chat blijven tijdens de preview op het tegoed van Gratis.",
               "buyToKeep": "Wil je Pro daarna houden? Koop het hier."
-            }
+            },
+            "teamPlan": "Het abonnement van deze workspace komt van het abonnement van een eigenaar of factureringslid.",
+            "askToUpgrade": "Vraag een eigenaar of factureringslid van de workspace om te upgraden.",
+            "staticFree": "Je statische QR-codes zijn gratis en verlopen nooit."
           }
         },
         "webhooks": {
@@ -7555,7 +7633,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Abonnement en gebruik",
-        "labelUsed": "{label} gebruikt"
+        "labelUsed": "{label} gebruikt",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# andere limiet} other {# andere limieten}}"
       },
       "mobileNav": {
         "navigation": "Navigatie",
@@ -7655,7 +7735,9 @@
         "teamMembers": "Teamleden",
         "settings": "Instellingen",
         "switchWorkspaceNowName": "Van workspace wisselen (nu {name})",
-        "moreWorkspacesArePartOf": "Meer workspaces horen bij {pro} en {business}."
+        "moreWorkspacesArePartOf": "Meer workspaces horen bij {pro} en {business}.",
+        "planName": "{planName}-abonnement",
+        "workspace": "Werkruimte"
       }
     },
     "invite": {

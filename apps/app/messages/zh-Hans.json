@@ -4030,6 +4030,54 @@
     },
     "limitDialog": {
       "limitReached": "已达到上限"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {动态二维码} landingPages {落地页} formResponses {本月表单回复} storage {文件存储} teamSeats {团队席位} customDomains {自定义域名} savedThemes {已保存的主题} oauthApps {OAuth 应用} aiArt {本月 AI 艺术图片} other {本月 AI 主题请求}}",
+      "sharedThemes": "共享主题",
+      "value": "{used} / {limit}",
+      "valueUnlimited": "{used} · 不限",
+      "notOnPlan": "{plan} 不含此项",
+      "usedNotOnPlan": "{used} · {plan} 不含此项",
+      "resets": "{date}重置",
+      "status": "{level, select, full {已达上限} other {即将用完}}",
+      "statusSentence": "{level, select, full {已达上限。} other {即将用完。}}",
+      "upgradeTo": "升级到 {plan}",
+      "thisWorkspace": "当前工作区",
+      "notes": {
+        "archivedCodes": "已归档的二维码不计入。",
+        "perFile": "每个文件最大 {size}。",
+        "seats": "包括成员和待处理的邀请。",
+        "seatsPending": "{members, plural, other {# 名成员}}，{pending, plural, other {# 个待处理}}。",
+        "countedForYou": "仅计入你个人，不计入团队。",
+        "sharedByWorkspace": "由此工作区的所有人共用。",
+        "aiThemesFree": "免费版的额度会在每月 1 日（UTC）重新补满。"
+      },
+      "renewal": {
+        "canceled": "已取消。订阅将在本周期结束前保持有效。",
+        "ends": "将于 {date} 结束。之后你的二维码仍可正常使用。",
+        "paymentFailed": "上次付款未成功。请在“管理账单”中更新你的银行卡。",
+        "paymentFailedUntil": "上次付款未成功。{plan} 将保持开通至 {date}。请在“管理账单”中更新你的银行卡。",
+        "active": "有效",
+        "trialEnds": "试用期将于 {date} 结束",
+        "renews": "{interval, select, year {将于 {date} 续订 · 按年计费} month {将于 {date} 续订 · 按月计费} other {将于 {date} 续订}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, other {# 个有效的动态二维码}}} landingPages {{count, plural, other {# 个托管页面}}} formResponses {{count, plural, other {# 条表单回复}}} teamSeats {{count, plural, other {# 个席位}}} customDomains {{count, plural, other {# 个自定义域名}}} savedThemes {{count, plural, other {# 个已保存的主题}}} oauthApps {{count, plural, other {# 个 OAuth 应用}}} aiArt {{count, plural, other {# 张 AI 艺术图片}}} other {{count, plural, other {# 次 AI 主题请求}}}}",
+        "storageAmount": "{size} 文件存储空间",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, other {还可创建 # 个有效的动态二维码}}} landingPages {{count, plural, other {还可创建 # 个托管页面}}} formResponses {{count, plural, other {还可接收 # 条表单回复}}} teamSeats {{count, plural, other {还剩 # 个席位}}} customDomains {{count, plural, other {还可添加 # 个自定义域名}}} savedThemes {{count, plural, other {还可保存 # 个主题}}} oauthApps {{count, plural, other {还可创建 # 个 OAuth 应用}}} aiArt {{count, plural, other {还可生成 # 张 AI 艺术图片}}} other {{count, plural, other {还可发起 # 次 AI 主题请求}}}}",
+        "storageLeft": "剩余 {size}",
+        "left": "{monthly, select, yes {{plan} 本月{left}。} other {{plan} {left}。}}",
+        "resets": "{date}重置。",
+        "includes": "{monthly, select, yes {{plan}每月包含{amount}。} other {{plan}包含{amount}。}}",
+        "includesBonus": "{plan}包含{amount}，邀请另外增加了{bonus, number}。",
+        "liftUnlimited": "{meter, select, dynamicCodes {不限数量的二维码} landingPages {不限数量的页面} formResponses {不限数量的回复} storage {无限存储空间} teamSeats {不限数量的席位} customDomains {不限数量的域名} savedThemes {不限数量的主题} oauthApps {不限数量的应用} aiArt {不限数量的图片} other {不限数量的请求}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {#个二维码} other {#个二维码}}} landingPages {{count, plural, one {#个页面} other {#个页面}}} formResponses {{count, plural, one {每月#条回复} other {每月#条回复}}} teamSeats {{count, plural, one {#个席位} other {#个席位}}} customDomains {{count, plural, one {#个域名} other {#个域名}}} savedThemes {{count, plural, one {#个主题} other {#个主题}}} oauthApps {{count, plural, one {#个应用} other {#个应用}}} aiArt {{count, plural, one {每月#张图片} other {每月#张图片}}} other {{count, plural, one {每月#次请求} other {每月#次请求}}}}",
+        "liftShared": "{lift}，由工作区共享",
+        "upgrade": "{meter, select, dynamicCodes {归档一个，或升级到{plan}以获得{lift}。} landingPages {删除一个，或升级到{plan}以获得{lift}。} storage {删除不再需要的文件，或升级到{plan}以获得{lift}。} teamSeats {撤销一个待处理的邀请，或升级到{plan}以获得{lift}。} customDomains {移除一个，或升级到{plan}以获得{lift}。} savedThemes {删除一个，或升级到{plan}以获得{lift}。} oauthApps {删除一个，或升级到{plan}以获得{lift}。} other {升级到{plan}以获得{lift}。}}",
+        "askOwner": "{meter, select, dynamicCodes {归档一个，或请工作区所有者升级到{plan}。} landingPages {删除一个，或请工作区所有者升级到{plan}。} storage {删除不再需要的文件，或请工作区所有者升级到{plan}。} teamSeats {撤销一个待处理的邀请，或请工作区所有者升级到{plan}。} customDomains {移除一个，或请工作区所有者升级到{plan}。} savedThemes {删除一个，或请工作区所有者升级到{plan}。} oauthApps {删除一个，或请工作区所有者升级到{plan}。} other {请工作区所有者升级到{plan}。}}",
+        "makeRoom": "{meter, select, dynamicCodes {归档一个以腾出空间。} landingPages {删除一个以腾出空间。} storage {删除不再需要的文件以腾出空间。} teamSeats {撤销一个待处理的邀请以腾出空间。} customDomains {移除一个以腾出空间。} savedThemes {删除一个以腾出空间。} oauthApps {删除一个以腾出空间。} other {}}",
+        "keeps": "{meter, select, dynamicCodes {现有二维码将继续跳转。} landingPages {现有页面保持在线。} formResponses {页面保持在线。重置后，表单将重新接收回复。} storage {你已上传的文件仍可使用。} customDomains {已连接的域名继续可用。} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4447,12 @@
         "page": {
           "preferences": "偏好设置",
           "manageYourGeneralPreferencesAnd": "管理你的常规偏好和设置"
+        },
+        "soundSetting": {
+          "title": "提示音",
+          "description": "重要时刻的声音提示",
+          "label": "提示音",
+          "detail": "为复制、下载、保存、付款、错误和 Playground 编辑提供轻柔的提示音。保存在此浏览器中。"
         }
       },
       "account": {
@@ -6741,6 +6795,10 @@
           "exempt": "创建上限统计所有 {active, number} 个有效二维码（{active, number} / {limit, number}）。只有自 {date} 起创建的 {counted, number} 个可被冻结，并列在此处；在此之前创建的 {always, number} 个始终保留。",
           "howItWorks": "运作方式",
           "dropsAll": "在接下来的 {cooldown, number} 天内，你最多可以从已保留的二维码中移除 {limit, number} 个，被移除的二维码在 {cooldown, number} 天内无法再次保留。"
+        },
+        "useOrganizeAction": {
+          "upgrade": "升级",
+          "undo": "撤销"
         }
       },
       "files": {
@@ -6912,7 +6970,8 @@
           "samplesStillOnPage": "{count, plural, one {页面上仍有 # 个示例。} other {页面上仍有 # 个示例。}}访客看不到示例链接，但会看到示例文字和照片。",
           "editPage": "编辑页面",
           "shortLinkCopied": "短链接已复制",
-          "couldntCopyTheLink": "无法复制链接"
+          "couldntCopyTheLink": "无法复制链接",
+          "meterNote": "免费版和 Pro 的页面会显示小型的“Made with QRdx”页脚；Business 可将其移除。现有页面在所有方案下都能继续使用。"
         },
         "pagesSelection": {
           "countSelected": "已选择 {count, number} 项",
@@ -6940,6 +6999,22 @@
           "upload": "免费版文件最大 {free}，Pro 最大 {pro}。",
           "published": "免费版可使用 {pages, plural, other {# 个页面}}，文件大小上限为 {free}。Pro 不限页面数量，文件大小上限为 {pro}。",
           "seePro": "查看 Pro"
+        },
+        "brandingSection": {
+          "title": "品牌",
+          "footerLabel": "无 QRdx 页脚（Business）",
+          "footerHintOff": "你的页面没有 QRdx 页脚。",
+          "footerHintBadge": "免费版和 Pro 的页面底部会显示一个小型的“Made with QRdx”链接。",
+          "footerHintKept": "已在你的 Pro 方案中保留：你的订阅开始于此功能划入 Business 之前。",
+          "removeFooter": "通过 Business 移除页脚"
+        },
+        "whiteLabel": {
+          "label": "白标（Business）",
+          "hint": "将你的标志用作浏览器图标和分享名称；任何位置都不显示 QRdx 品牌。始终保留一个中性的“举报滥用”链接。",
+          "upgrade": "通过 Business 使用白标",
+          "cssLabel": "自定义 CSS",
+          "cssHelp": "样式仅作用于你的页面内部。使用 <code>{pattern}</code>（例如 <code>{example}</code>）定位区块。无法从 CSS 加载图片、字体和其他文件。",
+          "cssUpgrade": "升级到 Business 以使用自定义 CSS"
         }
       },
       "settings": {
@@ -7036,7 +7111,10 @@
               "endsOn": "结束于 {date}。",
               "whenItEnds": "到期后，你的二维码会继续跳转，新建内容将重新按免费版的限额计算。自 {freezeFromDate} 起，如果到期时你的有效二维码数量超过免费版所含数量，则只有该数量内的二维码仍可编辑并统计扫描数据，其余将被冻结，与付费套餐结束时相同。预览期间，AI 绘画和 AI 对话仍按免费版的额度。",
               "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。"
-            }
+            },
+            "teamPlan": "此工作区的方案取决于所有者或账单成员的订阅。",
+            "askToUpgrade": "请让工作区所有者或账单成员进行升级。",
+            "staticFree": "你的静态二维码免费，且永不过期。"
           }
         },
         "webhooks": {
@@ -7555,7 +7633,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}。{status}{more}。套餐与用量",
-        "labelUsed": "{label}已使用"
+        "labelUsed": "{label}已使用",
+        "line": "{label}：{value}",
+        "moreLimits": "{count, plural, one {另有 # 项限制} other {另有 # 项限制}}"
       },
       "mobileNav": {
         "navigation": "导航",
@@ -7655,7 +7735,9 @@
         "teamMembers": "团队成员",
         "settings": "设置",
         "switchWorkspaceNowName": "切换工作区（当前为 {name}）",
-        "moreWorkspacesArePartOf": "更多工作区包含在 {pro} 和 {business} 中。"
+        "moreWorkspacesArePartOf": "更多工作区包含在 {pro} 和 {business} 中。",
+        "planName": "{planName} 方案",
+        "workspace": "工作区"
       }
     },
     "invite": {

@@ -2,11 +2,13 @@
 
 import { track } from "@repo/analytics";
 import { Button } from "@repo/design-system/components/ui/button";
+import { useTranslations } from "next-intl";
 import type { ComponentProps } from "react";
 import type { UpgradeAction } from "@/app/(app)/settings/usage/_lib/meters";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { type KnownCheckoutSurface, withSurface } from "@/lib/checkout-surface";
+import { PLAN_NAMES } from "@/lib/pricing";
 
 /**
  * An upgrade link from a limit (limitCopy's `upgrade`) to the pricing page,
@@ -28,6 +30,7 @@ export function UpgradeButton({
   onNavigate?: () => void;
   checkout?: boolean;
 } & Omit<ComponentProps<typeof Button>, "asChild" | "children">) {
+  const t = useTranslations("limits.meters");
   const link = (
     <Button asChild className={className} size="sm" {...props}>
       <Link
@@ -37,7 +40,7 @@ export function UpgradeButton({
           onNavigate?.();
         }}
       >
-        {upgrade.label}
+        {t("upgradeTo", { plan: PLAN_NAMES[upgrade.plan] })}
       </Link>
     </Button>
   );

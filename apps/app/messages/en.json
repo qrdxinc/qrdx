@@ -4430,6 +4430,54 @@
     },
     "limitDialog": {
       "limitReached": "Limit reached"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Dynamic QR codes} landingPages {Landing pages} formResponses {Form responses this month} storage {File storage} teamSeats {Team seats} customDomains {Custom domains} savedThemes {Saved themes} oauthApps {OAuth apps} aiArt {AI art images this month} other {AI theme requests this month}}",
+      "sharedThemes": "Shared themes",
+      "value": "{used} of {limit}",
+      "valueUnlimited": "{used} · Unlimited",
+      "notOnPlan": "Not on {plan}",
+      "usedNotOnPlan": "{used} · Not on {plan}",
+      "resets": "Resets {date}",
+      "status": "{level, select, full {Limit reached} other {Almost full}}",
+      "statusSentence": "{level, select, full {Limit reached.} other {Almost full.}}",
+      "upgradeTo": "Upgrade to {plan}",
+      "thisWorkspace": "This workspace",
+      "notes": {
+        "archivedCodes": "Archived codes don't count.",
+        "perFile": "Up to {size} per file.",
+        "seats": "Members plus pending invitations.",
+        "seatsPending": "{members, plural, one {# member} other {# members}}, {pending, plural, other {# pending}}.",
+        "countedForYou": "Counted for you, not the team.",
+        "sharedByWorkspace": "Shared by everyone in this workspace.",
+        "aiThemesFree": "Free's allowance refills on the 1st of each month (UTC)."
+      },
+      "renewal": {
+        "canceled": "Canceled. It stays active until the end of this period.",
+        "ends": "Ends on {date}. Your codes keep working after that.",
+        "paymentFailed": "Your last payment didn't go through. Update your card under Manage billing.",
+        "paymentFailedUntil": "Your last payment didn't go through. {plan} stays on until {date}. Update your card under Manage billing.",
+        "active": "Active",
+        "trialEnds": "Trial ends on {date}",
+        "renews": "{interval, select, year {Renews on {date} · billed yearly} month {Renews on {date} · billed monthly} other {Renews on {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# active dynamic code} other {# active dynamic codes}}} landingPages {{count, plural, one {# hosted page} other {# hosted pages}}} formResponses {{count, plural, one {# form response} other {# form responses}}} teamSeats {{count, plural, one {# seat} other {# seats}}} customDomains {{count, plural, one {# custom domain} other {# custom domains}}} savedThemes {{count, plural, one {# saved theme} other {# saved themes}}} oauthApps {{count, plural, one {# OAuth app} other {# OAuth apps}}} aiArt {{count, plural, one {# AI art image} other {# AI art images}}} other {{count, plural, one {# AI theme request} other {# AI theme requests}}}}",
+        "storageAmount": "{size} of file storage",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# active dynamic code left} other {# active dynamic codes left}}} landingPages {{count, plural, one {# hosted page left} other {# hosted pages left}}} formResponses {{count, plural, one {# form response left} other {# form responses left}}} teamSeats {{count, plural, one {# seat left} other {# seats left}}} customDomains {{count, plural, one {# custom domain left} other {# custom domains left}}} savedThemes {{count, plural, one {# saved theme left} other {# saved themes left}}} oauthApps {{count, plural, one {# OAuth app left} other {# OAuth apps left}}} aiArt {{count, plural, one {# AI art image left} other {# AI art images left}}} other {{count, plural, one {# AI theme request left} other {# AI theme requests left}}}}",
+        "storageLeft": "{size} left",
+        "left": "{monthly, select, yes {{left} this month on {plan}.} other {{left} on {plan}.}}",
+        "resets": "Resets {date}.",
+        "includes": "{monthly, select, yes {{plan} includes {amount} a month.} other {{plan} includes {amount}.}}",
+        "includesBonus": "{plan} includes {amount} and invites added {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {unlimited codes} landingPages {unlimited pages} formResponses {unlimited responses} storage {unlimited storage} teamSeats {unlimited seats} customDomains {unlimited domains} savedThemes {unlimited themes} oauthApps {unlimited apps} aiArt {unlimited images} other {unlimited requests}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# code} other {# codes}}} landingPages {{count, plural, one {# page} other {# pages}}} formResponses {{count, plural, one {# response a month} other {# responses a month}}} teamSeats {{count, plural, one {# seat} other {# seats}}} customDomains {{count, plural, one {# domain} other {# domains}}} savedThemes {{count, plural, one {# theme} other {# themes}}} oauthApps {{count, plural, one {# app} other {# apps}}} aiArt {{count, plural, one {# image a month} other {# images a month}}} other {{count, plural, one {# request a month} other {# requests a month}}}}",
+        "liftShared": "{lift}, shared by the workspace",
+        "upgrade": "{meter, select, dynamicCodes {Archive one or upgrade to {plan} for {lift}.} landingPages {Delete one or upgrade to {plan} for {lift}.} storage {Delete files you no longer need or upgrade to {plan} for {lift}.} teamSeats {Revoke a pending invitation or upgrade to {plan} for {lift}.} customDomains {Remove one or upgrade to {plan} for {lift}.} savedThemes {Delete one or upgrade to {plan} for {lift}.} oauthApps {Delete one or upgrade to {plan} for {lift}.} other {Upgrade to {plan} for {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Archive one, or ask a workspace owner to upgrade to {plan}.} landingPages {Delete one, or ask a workspace owner to upgrade to {plan}.} storage {Delete files you no longer need, or ask a workspace owner to upgrade to {plan}.} teamSeats {Revoke a pending invitation, or ask a workspace owner to upgrade to {plan}.} customDomains {Remove one, or ask a workspace owner to upgrade to {plan}.} savedThemes {Delete one, or ask a workspace owner to upgrade to {plan}.} oauthApps {Delete one, or ask a workspace owner to upgrade to {plan}.} other {Ask a workspace owner to upgrade to {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Archive one to make room.} landingPages {Delete one to make room.} storage {Delete files you no longer need to make room.} teamSeats {Revoke a pending invitation to make room.} customDomains {Remove one to make room.} savedThemes {Delete one to make room.} oauthApps {Delete one to make room.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Existing codes keep redirecting.} landingPages {Existing pages stay live.} formResponses {Pages stay live. Forms accept responses again after the reset.} storage {Files you've uploaded stay available.} customDomains {Connected domains keep working.} other {}}"
+      }
     }
   },
   "community": {
@@ -4799,6 +4847,12 @@
         "page": {
           "preferences": "Preferences",
           "manageYourGeneralPreferencesAnd": "Manage your general preferences and settings"
+        },
+        "soundSetting": {
+          "title": "Sounds",
+          "description": "Sound cues for important moments",
+          "label": "Sounds",
+          "detail": "Quiet cues for copies, downloads, saves, payments, errors and playground edits. Saved in this browser."
         }
       },
       "account": {
@@ -7141,6 +7195,10 @@
           "exempt": "The creation limit counts all {active, number} active codes ({active, number} of {limit, number}). Only the {counted, number} made since {date} can be frozen and are listed here; the {always, number} made before are always kept.",
           "howItWorks": "How it works",
           "dropsAll": "You can drop up to {limit, number} codes from the kept set in the next {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Upgrade",
+          "undo": "Undo"
         }
       },
       "files": {
@@ -7312,7 +7370,8 @@
           "samplesStillOnPage": "{count, plural, one {# sample is still on the page.} other {# samples are still on the page.}} Visitors never see sample links, but they do see sample text and photos.",
           "editPage": "Edit page",
           "shortLinkCopied": "Short link copied",
-          "couldntCopyTheLink": "Couldn't copy the link"
+          "couldntCopyTheLink": "Couldn't copy the link",
+          "meterNote": "Free and Pro pages show a small \"Made with QRdx\" footer; Business removes it. Existing pages keep working on every plan."
         },
         "pagesSelection": {
           "countSelected": "{count, number} selected",
@@ -7340,6 +7399,22 @@
           "upload": "Files up to {free} on Free, {pro} on Pro.",
           "published": "On Free you get {pages, plural, one {# page} other {# pages}} and files up to {free}. Pro removes the page limit and takes files up to {pro}.",
           "seePro": "See Pro"
+        },
+        "brandingSection": {
+          "title": "Branding",
+          "footerLabel": "No QRdx footer (Business)",
+          "footerHintOff": "Your page has no QRdx footer.",
+          "footerHintBadge": "Free and Pro pages show a small \"Made with QRdx\" link at the bottom.",
+          "footerHintKept": "Kept on your Pro plan: your subscription started before this became part of Business.",
+          "removeFooter": "Remove the footer with Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Your logo as the browser icon and share name; no QRdx branding anywhere. A neutral Report abuse link always stays.",
+          "upgrade": "White-label with Business",
+          "cssLabel": "Custom CSS",
+          "cssHelp": "Styles apply only inside your page. Target blocks with <code>{pattern}</code> (e.g. <code>{example}</code>). Images, fonts and other files can't be loaded from CSS.",
+          "cssUpgrade": "Upgrade to Business for custom CSS"
         }
       },
       "settings": {
@@ -7436,7 +7511,10 @@
               "endsOn": "Ends on {date}.",
               "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable and measured and the rest are frozen, as when a paid plan ends. AI art and AI chat stay at Free's allowance during the preview.",
               "buyToKeep": "To keep Pro after that, buy it here."
-            }
+            },
+            "teamPlan": "This workspace's plan comes from the subscription of an owner or billing member.",
+            "askToUpgrade": "Ask a workspace owner or billing member to upgrade.",
+            "staticFree": "Your static codes are free and never expire."
           }
         },
         "webhooks": {
@@ -7955,7 +8033,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Plan & usage",
-        "labelUsed": "{label} used"
+        "labelUsed": "{label} used",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# more limit} other {# more limits}}"
       },
       "mobileNav": {
         "navigation": "Navigation",
@@ -8055,7 +8135,9 @@
         "teamMembers": "Team members",
         "settings": "Settings",
         "switchWorkspaceNowName": "Switch workspace (now {name})",
-        "moreWorkspacesArePartOf": "More workspaces are part of {pro} and {business}."
+        "moreWorkspacesArePartOf": "More workspaces are part of {pro} and {business}.",
+        "planName": "{planName} plan",
+        "workspace": "Workspace"
       }
     },
     "invite": {

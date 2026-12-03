@@ -4030,6 +4030,54 @@
     },
     "limitDialog": {
       "limitReached": "Limite raggiunto"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {QR code dinamici} landingPages {Pagine ospitate} formResponses {Risposte ai moduli questo mese} storage {Spazio file} teamSeats {Posti del team} customDomains {Domini personalizzati} savedThemes {Temi salvati} oauthApps {App OAuth} aiArt {Immagini d’arte AI questo mese} other {Richieste di temi AI questo mese}}",
+      "sharedThemes": "Temi condivisi",
+      "value": "{used} di {limit}",
+      "valueUnlimited": "{used} · Illimitato",
+      "notOnPlan": "Non in {plan}",
+      "usedNotOnPlan": "{used} · Non in {plan}",
+      "resets": "Si azzera il {date}",
+      "status": "{level, select, full {Limite raggiunto} other {Quasi al limite}}",
+      "statusSentence": "{level, select, full {Limite raggiunto.} other {Quasi al limite.}}",
+      "upgradeTo": "Passa a {plan}",
+      "thisWorkspace": "Questo workspace",
+      "notes": {
+        "archivedCodes": "I codici archiviati non contano.",
+        "perFile": "Fino a {size} per file.",
+        "seats": "Membri più inviti in sospeso.",
+        "seatsPending": "{members, plural, one {# membro} other {# membri}}, {pending, plural, other {# in sospeso}}.",
+        "countedForYou": "Conteggiato per te, non per il team.",
+        "sharedByWorkspace": "Condiviso da tutti in questo workspace.",
+        "aiThemesFree": "La quota del piano Gratuito si ricarica il 1° di ogni mese (UTC)."
+      },
+      "renewal": {
+        "canceled": "Annullato. Resta attivo fino alla fine di questo periodo.",
+        "ends": "Termina il {date}. Dopo i tuoi codici continueranno a funzionare.",
+        "paymentFailed": "L’ultimo pagamento non è andato a buon fine. Aggiorna la carta in Gestisci fatturazione.",
+        "paymentFailedUntil": "L’ultimo pagamento non è andato a buon fine. {plan} resta attivo fino al {date}. Aggiorna la carta in Gestisci fatturazione.",
+        "active": "Attivo",
+        "trialEnds": "La prova termina il {date}",
+        "renews": "{interval, select, year {Si rinnova il {date} · fatturazione annuale} month {Si rinnova il {date} · fatturazione mensile} other {Si rinnova il {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# QR code dinamico attivo} other {# QR code dinamici attivi}}} landingPages {{count, plural, one {# pagina ospitata} other {# pagine ospitate}}} formResponses {{count, plural, one {# risposta al modulo} other {# risposte al modulo}}} teamSeats {{count, plural, one {# posto} other {# posti}}} customDomains {{count, plural, one {# dominio personalizzato} other {# domini personalizzati}}} savedThemes {{count, plural, one {# tema salvato} other {# temi salvati}}} oauthApps {{count, plural, one {# app OAuth} other {# app OAuth}}} aiArt {{count, plural, one {# immagine d’arte AI} other {# immagini d’arte AI}}} other {{count, plural, one {# richiesta di tema AI} other {# richieste di temi AI}}}}",
+        "storageAmount": "{size} di spazio file",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# QR code dinamico attivo rimasto} other {# QR code dinamici attivi rimasti}}} landingPages {{count, plural, one {# pagina ospitata rimasta} other {# pagine ospitate rimaste}}} formResponses {{count, plural, one {# risposta al modulo rimasta} other {# risposte al modulo rimaste}}} teamSeats {{count, plural, one {# posto rimasto} other {# posti rimasti}}} customDomains {{count, plural, one {# dominio personalizzato rimasto} other {# domini personalizzati rimasti}}} savedThemes {{count, plural, one {# tema salvato rimasto} other {# temi salvati rimasti}}} oauthApps {{count, plural, one {# app OAuth rimasta} other {# app OAuth rimaste}}} aiArt {{count, plural, one {# immagine d’arte AI rimasta} other {# immagini d’arte AI rimaste}}} other {{count, plural, one {# richiesta di tema AI rimasta} other {# richieste di temi AI rimaste}}}}",
+        "storageLeft": "{size} rimasti",
+        "left": "{monthly, select, yes {{left} questo mese con {plan}.} other {{left} con {plan}.}}",
+        "resets": "Si azzera il {date}.",
+        "includes": "{monthly, select, yes {{plan} include {amount} al mese.} other {{plan} include {amount}.}}",
+        "includesBonus": "{plan} include {amount} e {bonus, number} aggiunti con gli inviti.",
+        "liftUnlimited": "{meter, select, dynamicCodes {codici illimitati} landingPages {pagine illimitate} formResponses {risposte illimitate} storage {spazio di archiviazione illimitato} teamSeats {posti illimitati} customDomains {domini illimitati} savedThemes {temi illimitati} oauthApps {app illimitate} aiArt {immagini illimitate} other {richieste illimitate}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# codice} other {# codici}}} landingPages {{count, plural, one {# pagina} other {# pagine}}} formResponses {{count, plural, one {# risposta al mese} other {# risposte al mese}}} teamSeats {{count, plural, one {# posto} other {# posti}}} customDomains {{count, plural, one {# dominio} other {# domini}}} savedThemes {{count, plural, one {# tema} other {# temi}}} oauthApps {{count, plural, one {# app} other {# app}}} aiArt {{count, plural, one {# immagine al mese} other {# immagini al mese}}} other {{count, plural, one {# richiesta al mese} other {# richieste al mese}}}}",
+        "liftShared": "{lift}, in comune a tutto il workspace",
+        "upgrade": "{meter, select, dynamicCodes {Archivia un codice o passa a {plan} per avere {lift}.} landingPages {Elimina una pagina o passa a {plan} per avere {lift}.} storage {Elimina i file che non ti servono più o passa a {plan} per avere {lift}.} teamSeats {Revoca un invito in sospeso o passa a {plan} per avere {lift}.} customDomains {Rimuovi un dominio o passa a {plan} per avere {lift}.} savedThemes {Elimina un tema o passa a {plan} per avere {lift}.} oauthApps {Elimina un’app o passa a {plan} per avere {lift}.} other {Passa a {plan} per avere {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Archivia un codice oppure chiedi a un proprietario del workspace di passare a {plan}.} landingPages {Elimina una pagina oppure chiedi a un proprietario del workspace di passare a {plan}.} storage {Elimina i file che non ti servono più oppure chiedi a un proprietario del workspace di passare a {plan}.} teamSeats {Revoca un invito in sospeso oppure chiedi a un proprietario del workspace di passare a {plan}.} customDomains {Rimuovi un dominio oppure chiedi a un proprietario del workspace di passare a {plan}.} savedThemes {Elimina un tema oppure chiedi a un proprietario del workspace di passare a {plan}.} oauthApps {Elimina un’app oppure chiedi a un proprietario del workspace di passare a {plan}.} other {Chiedi a un proprietario del workspace di passare a {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Archivia un codice per fare spazio.} landingPages {Elimina una pagina per fare spazio.} storage {Elimina i file che non ti servono più per fare spazio.} teamSeats {Revoca un invito in sospeso per fare spazio.} customDomains {Rimuovi un dominio per fare spazio.} savedThemes {Elimina un tema per fare spazio.} oauthApps {Elimina un’app per fare spazio.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {I codici esistenti continuano a reindirizzare.} landingPages {Le pagine esistenti restano online.} formResponses {Le pagine restano online. I moduli accettano di nuovo risposte dopo l’azzeramento.} storage {I file che hai caricato restano disponibili.} customDomains {I domini collegati continuano a funzionare.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4447,12 @@
         "page": {
           "preferences": "Preferenze",
           "manageYourGeneralPreferencesAnd": "Gestisci le tue preferenze e impostazioni generali"
+        },
+        "soundSetting": {
+          "title": "Suoni",
+          "description": "Segnali sonori per i momenti importanti",
+          "label": "Suoni",
+          "detail": "Segnali discreti per copie, download, salvataggi, pagamenti, errori e modifiche nel Playground. Salvato in questo browser."
         }
       },
       "account": {
@@ -6741,6 +6795,10 @@
           "exempt": "Il limite di creazione conta tutti i {active, number} codici attivi ({active, number} su {limit, number}). Solo i {counted, number} creati dal {date} possono essere congelati e sono elencati qui; i {always, number} creati prima restano sempre mantenuti.",
           "howItWorks": "Come funziona",
           "dropsAll": "Nei prossimi {cooldown, number} giorni puoi rimuovere fino a {limit, number} codici dall’insieme dei codici mantenuti, e un codice rimosso non può essere mantenuto di nuovo per {cooldown, number} giorni."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Passa a un piano superiore",
+          "undo": "Annulla"
         }
       },
       "files": {
@@ -6912,7 +6970,8 @@
           "samplesStillOnPage": "{count, plural, one {# esempio è ancora presente nella pagina.} other {# esempi sono ancora presenti nella pagina.}} I visitatori non vedono mai i link di esempio, ma vedono i testi e le foto di esempio.",
           "editPage": "Modifica pagina",
           "shortLinkCopied": "Link breve copiato",
-          "couldntCopyTheLink": "Impossibile copiare il link"
+          "couldntCopyTheLink": "Impossibile copiare il link",
+          "meterNote": "Le pagine Gratuito e Pro mostrano un piccolo footer \"Made with QRdx\"; Business lo rimuove. Le pagine esistenti continuano a funzionare su ogni piano."
         },
         "pagesSelection": {
           "countSelected": "{count, number} selezionati",
@@ -6940,6 +6999,22 @@
           "upload": "File fino a {free} con il piano Gratuito, fino a {pro} con Pro.",
           "published": "Con il piano Gratuito hai {pages, plural, one {# pagina} other {# pagine}} e file fino a {free}. Pro elimina il limite di pagine e accetta file fino a {pro}.",
           "seePro": "Scopri Pro"
+        },
+        "brandingSection": {
+          "title": "Branding",
+          "footerLabel": "Senza footer QRdx (Business)",
+          "footerHintOff": "La tua pagina non ha il footer QRdx.",
+          "footerHintBadge": "Le pagine Gratuito e Pro mostrano in fondo un piccolo link \"Made with QRdx\".",
+          "footerHintKept": "Mantenuto sul tuo piano Pro: il tuo abbonamento è iniziato prima che questa opzione diventasse parte di Business.",
+          "removeFooter": "Rimuovi il footer con Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Il tuo logo come icona del browser e nome di condivisione; nessun branding QRdx da nessuna parte. Resta sempre un link neutro per segnalare abusi.",
+          "upgrade": "White-label con Business",
+          "cssLabel": "CSS personalizzato",
+          "cssHelp": "Gli stili si applicano solo all’interno della tua pagina. Seleziona i blocchi con <code>{pattern}</code> (ad es. <code>{example}</code>). Immagini, font e altri file non possono essere caricati dal CSS.",
+          "cssUpgrade": "Passa a Business per il CSS personalizzato"
         }
       },
       "settings": {
@@ -7036,7 +7111,10 @@
               "endsOn": "Termina il {date}.",
               "whenItEnds": "Quando termina, i tuoi codici continuano a reindirizzare e le novità tornano a rientrare nei limiti del piano Gratuito. Dal {freezeFromDate}, se hai più codici attivi di quelli inclusi nel piano Gratuito alla fine dell’anteprima, solo quel numero resta modificabile e misurato e gli altri vengono congelati, come quando termina un piano a pagamento. Durante l’anteprima, arte IA e chat IA restano ai limiti del piano Gratuito.",
               "buyToKeep": "Per mantenere Pro dopo questa data, acquistalo qui."
-            }
+            },
+            "teamPlan": "Il piano di questo workspace deriva dall’abbonamento di un proprietario o di un membro con accesso alla fatturazione.",
+            "askToUpgrade": "Chiedi a un proprietario del workspace o a un membro con accesso alla fatturazione di passare a un piano superiore.",
+            "staticFree": "I tuoi QR code statici sono gratuiti e non scadono mai."
           }
         },
         "webhooks": {
@@ -7555,7 +7633,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Piano e utilizzo",
-        "labelUsed": "{label} usati"
+        "labelUsed": "{label} usati",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# limite in più} other {# limiti in più}}"
       },
       "mobileNav": {
         "navigation": "Navigazione",
@@ -7655,7 +7735,9 @@
         "teamMembers": "Membri del team",
         "settings": "Impostazioni",
         "switchWorkspaceNowName": "Cambia workspace (ora {name})",
-        "moreWorkspacesArePartOf": "Altri workspace sono inclusi in {pro} e {business}."
+        "moreWorkspacesArePartOf": "Altri workspace sono inclusi in {pro} e {business}.",
+        "planName": "Piano {planName}",
+        "workspace": "Workspace"
       }
     },
     "invite": {

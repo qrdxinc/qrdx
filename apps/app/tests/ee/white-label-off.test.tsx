@@ -358,6 +358,9 @@ describe("the page editor", () => {
     const business = editor([], true);
     expect(business).toContain("Custom CSS");
     expect(business).toContain("White-label (Business)");
+    expect(business).toContain(
+      "Target blocks with <code>.lp-block-&lt;type&gt;</code> (e.g. <code>.lp-block-links</code>). Images",
+    );
     expect(business).not.toContain("Upgrade to Business for custom CSS");
     const pro = editor([], false);
     expect(pro).toContain("Upgrade to Business for custom CSS");

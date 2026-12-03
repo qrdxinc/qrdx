@@ -2,14 +2,15 @@ import { Progress } from "@repo/design-system/components/ui/progress";
 import { cn } from "@repo/design-system/lib/utils";
 import { use } from "react";
 import { UpgradeButton } from "@/components/limits/upgrade-button";
-import { formatBytes } from "@/lib/files/types";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 import { type LimitContext, limitCopy } from "../_lib/limit-copy";
+import { getMeterIntl } from "../_lib/meter-intl";
 import {
   type Meter,
   type MeterCaps,
   type MeterResult,
+  meterAmount,
   meterLevel,
   meterPercent,
   meterValue,
@@ -28,6 +29,7 @@ function MeterRow({
   context: UsageContext;
 }) {
   const t = use(getAppTranslations("app.settings.usage.usageMeters"));
+  const intl = use(getMeterIntl());
   if ("failed" in meter) {
     return (
       <li className="space-y-1 py-4">
@@ -47,10 +49,14 @@ function MeterRow({
   const level = meterLevel(meter);
   const capped = level === "ok" || level === "near" || level === "full";
   // At 90% or more: the same words as the app's limit cards, and the upgrade.
-  const copy = limitCopy(meter, { ...context, cap: context.caps[meter.id] });
+  const copy = limitCopy(
+    meter,
+    { ...context, cap: context.caps[meter.id] },
+    intl,
+  );
   const details = [
     copy?.status ?? null,
-    copy ? null : resetLine(meter.resetsAt),
+    copy ? null : resetLine(meter.resetsAt, intl),
     meter.note ?? null,
   ].filter(Boolean);
 
@@ -65,7 +71,7 @@ function MeterRow({
             copy && "text-primary",
           )}
         >
-          {meterValue(meter, context.plan)}
+          {meterValue(meter, context.plan, intl)}
         </span>
       </div>
       {capped && (
@@ -107,14 +113,10 @@ function MeterRow({
   );
 }
 
-const unlimitedCount = (meter: Meter) =>
-  meter.unit === "bytes"
-    ? formatBytes(meter.used)
-    : meter.used.toLocaleString("en-US");
-
 /** What the plan doesn't cap: counts only, no bars. */
 function UnlimitedRow({ meters, plan }: { meters: Meter[]; plan: Plan }) {
   const t = use(getAppTranslations("app.settings.usage.usageMeters"));
+  const { locale } = use(getMeterIntl());
   return (
     <li className="space-y-2 py-4">
       <span className="text-sm font-medium">
@@ -130,7 +132,7 @@ function UnlimitedRow({ meters, plan }: { meters: Meter[]; plan: Plan }) {
               {meter.label}
             </span>
             <span className="shrink-0 tabular-nums">
-              {unlimitedCount(meter)}
+              {meterAmount(meter, meter.used, locale)}
             </span>
           </li>
         ))}

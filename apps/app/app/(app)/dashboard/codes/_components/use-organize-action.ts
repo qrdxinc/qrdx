@@ -2,6 +2,7 @@
 
 import { toast } from "@repo/design-system";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useCallback, useTransition } from "react";
 import type { OrganizeResult } from "@/app/(app)/dashboard/codes/_lib/organize";
 import { useShowLimit } from "@/components/limits/limit-dialog";
@@ -25,6 +26,7 @@ const resolve = <T>(message: Message<T> | undefined, data: T) =>
 
 /** Runs an organize action with error toasts, upgrade prompts and a refresh. */
 export function useOrganizeAction() {
+  const t = useTranslations("app.dashboard.codes.useOrganizeAction");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const openGetProDialog = useGetProDialogStore(
@@ -54,7 +56,7 @@ export function useOrganizeAction() {
             toast.error(
               result.error.message,
               upgrade
-                ? { action: { label: "Upgrade", onClick: openGetProDialog } }
+                ? { action: { label: t("upgrade"), onClick: openGetProDialog } }
                 : undefined,
             );
             done(null);
@@ -68,7 +70,7 @@ export function useOrganizeAction() {
               ...(description && { description }),
               ...(undo && {
                 action: {
-                  label: "Undo",
+                  label: t("undo"),
                   onClick: () => {
                     undo().then(() => router.refresh());
                   },
@@ -81,7 +83,7 @@ export function useOrganizeAction() {
           done(result.data);
         });
       }),
-    [openGetProDialog, router, showLimit],
+    [openGetProDialog, router, showLimit, t],
   );
 
   return { run, isPending };

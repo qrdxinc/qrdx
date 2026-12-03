@@ -90,7 +90,7 @@ export function OrgSwitcher({
 
   if (!shell) return null;
   const active: ShellWorkspace = shell.workspace;
-  const meta = planName ? `${planName} plan` : "Workspace";
+  const meta = planName ? t("planName", { planName }) : t("workspace");
 
   const follow = () => {
     setOpen(false);
