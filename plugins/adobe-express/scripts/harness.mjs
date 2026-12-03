@@ -11,7 +11,7 @@
 import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
-import { dirname, extname, join, normalize } from "node:path";
+import { dirname, extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
@@ -65,7 +65,8 @@ if (!process.argv.includes("--build")) {
     const file = normalize(
       join(out, pathname === "/" ? "index.html" : pathname)
     );
-    if (!file.startsWith(out)) {
+    // Only files inside the build folder
+    if (!file.startsWith(out + sep)) {
       response.writeHead(403).end();
       return;
     }
