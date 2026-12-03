@@ -6,6 +6,7 @@ import {
   providerWriteLimiter,
   resolveShortLinkClient,
 } from "@/lib/connected-accounts/server";
+import { saidJson } from "@/lib/integrations-api-text";
 
 type RouteContext = { params: Promise<{ provider: string }> };
 
@@ -39,7 +40,7 @@ export async function GET(request: Request, context: RouteContext) {
     domainId: searchParams.get("domainId") || undefined,
   });
   if (!query.success) {
-    return NextResponse.json({ error: "Invalid query" }, { status: 400 });
+    return await saidJson(400, undefined, "invalidRequest");
   }
 
   try {
@@ -81,10 +82,7 @@ export async function POST(request: Request, context: RouteContext) {
         (item) => item.id === domainId,
       );
       if (!match) {
-        return NextResponse.json(
-          { error: "That domain isn't in your account" },
-          { status: 400 },
-        );
+        return await saidJson(400, undefined, "domainNotInAccount");
       }
       domain = { id: match.id, hostname: match.hostname };
     }

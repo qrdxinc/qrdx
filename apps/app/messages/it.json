@@ -2304,7 +2304,8 @@
         "searchLinks": "Cerca link…",
         "failedToConnectDub": "Connessione a Dub non riuscita",
         "dubLinkCreated": "Link Dub creato",
-        "failedToCreateDubLink": "Creazione del link Dub non riuscita"
+        "failedToCreateDubLink": "Creazione del link Dub non riuscita",
+        "couldntLoadLinks": "Impossibile caricare i tuoi link Dub. Riprova."
       },
       "emailForm": {
         "recipientEmail": "Email del destinatario *",
@@ -2351,7 +2352,8 @@
         "search": "Cerca",
         "loadMore": "Carica altro",
         "searchDriveFilesAndFolders": "Cerca file e cartelle su Drive",
-        "failedToConnectGoogleDrive": "Impossibile collegare Google Drive"
+        "failedToConnectGoogleDrive": "Impossibile collegare Google Drive",
+        "couldntLoadFiles": "Impossibile caricare i tuoi file di Google Drive. Riprova."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Caricamento…",
         "uploadFailed": "Caricamento fallito."
+      },
+      "requestErrors": {
+        "network": "Impossibile raggiungere QRdx. Controlla la connessione e riprova.",
+        "unknown": "Qualcosa è andato storto. Riprova."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Le persone che spuntano la casella del consenso vengono iscritte a questa lista, e l’impostazione di opt-in della lista stessa decide se Klaviyo chiede prima di confermare via email. I moduli senza una casella del consenso mappata creano o aggiornano i profili e non iscrivono nessuno. Chi si è disiscritto non viene mai reiscritto.",
           "klaviyoCustomPropertyHelp": "Una domanda inviata come proprietà personalizzata prende il nome dalla sua etichetta, quindi rinominare la domanda in seguito crea una nuova proprietà in Klaviyo. Anche un numero di telefono che non è in formato internazionale (un + e il prefisso del paese) viene conservato come proprietà personalizzata.",
           "couldntLoadKlaviyoLists": "Impossibile caricare le tue liste Klaviyo.",
-          "klaviyoListMissing": "QRdx non riesce a trovare nel tuo account Klaviyo la lista usata da questa sincronizzazione. Potrebbe essere stata eliminata in Klaviyo: scegli un’altra lista, poi salva."
+          "klaviyoListMissing": "QRdx non riesce a trovare nel tuo account Klaviyo la lista usata da questa sincronizzazione. Potrebbe essere stata eliminata in Klaviyo: scegli un’altra lista, poi salva.",
+          "couldntLoad": "Impossibile caricare queste impostazioni. Riprova.",
+          "couldntLoadAudiences": "Impossibile caricare le tue audience di Mailchimp."
         },
         "segmentPanel": {
           "title": "Invia a Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "Incolla l’URL di un webhook in entrata di Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Incolla l’URL di un webhook di Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Sei disconnesso. Accedi e riprova.",
+    "rateLimited": "Troppe richieste. Aspetta un momento, poi riprova.",
+    "tooLarge": "La richiesta è troppo grande.",
+    "invalidRequest": "QRdx non è riuscito a leggere la richiesta. Ricarica la pagina e riprova.",
+    "unknown": "Qualcosa è andato storto. Riprova.",
+    "unknownIntegration": "QRdx non ha nessuna integrazione con questo nome.",
+    "notConfigured": "{name} non è configurato su questo server.",
+    "devDisabled": "Le chiamate agli strumenti collegati sono disattivate fuori dalla produzione. Imposta {variable} per provarle, oppure apri la pagina con {mock} per i dati di esempio.",
+    "confirmFirst": "Conferma prima che sei tu, poi riprova.",
+    "connectFailed": "Impossibile avviare il collegamento di {name}. Riprova.",
+    "statusFailed": "Impossibile controllare la connessione. Riprova.",
+    "disconnectFailed": "Impossibile scollegare {name}. Riprova.",
+    "notConnected": "{name} non è collegato.",
+    "reconnect": "Ricollega {name} in Impostazioni → Integrazioni.",
+    "connectFirst": "Collega prima l’account.",
+    "reconnectFirst": "Ricollega prima l’account.",
+    "notContentSource": "Questa integrazione non importa contenuti.",
+    "notShortLink": "Questa integrazione non crea link brevi.",
+    "notFilePicker": "Questa integrazione non seleziona file.",
+    "notResponseSink": "Questa integrazione non accetta risposte dei moduli.",
+    "notDataOut": "QRdx non invia dati a questa integrazione.",
+    "noOptions": "Questa integrazione non ha opzioni qui.",
+    "noTestEvent": "Questa integrazione non ha un evento di test.",
+    "bulkExportShopify": "L’esportazione in blocco è disponibile per Shopify.",
+    "unknownContentType": "QRdx non riconosce questo tipo di contenuto.",
+    "codeNotFound": "Codice non trovato.",
+    "exportFirst": "Esporta prima le scansioni in un foglio.",
+    "otherWorkspace": "Questo foglio appartiene a un altro workspace. Passa a quel workspace oppure esporta di nuovo qui.",
+    "pickAudience": "Scegli un pubblico.",
+    "pickAudienceAgain": "Questo pubblico non può essere usato. Sceglilo di nuovo.",
+    "pickList": "Scegli una lista.",
+    "eventNames": "Dai a ogni evento un nome di massimo {max, number} caratteri.",
+    "syncNotOn": "La sincronizzazione non è attiva.",
+    "domainNotInAccount": "Quel dominio non è nel tuo account.",
+    "dubLinkRequired": "Scegli prima un link Dub.",
+    "dubLinkInvalid": "Controlla i dettagli del link e riprova.",
+    "dubLinksFailed": "Impossibile caricare i tuoi link Dub. Riprova.",
+    "dubCreateFailed": "Impossibile creare il link Dub. Riprova.",
+    "dubUpdateFailed": "Impossibile aggiornare il link Dub. Riprova.",
+    "dubArchiveFailed": "Impossibile archiviare il link Dub. Riprova.",
+    "dubAnalyticsFailed": "Impossibile caricare da Dub le statistiche del link. Riprova.",
+    "driveFilesFailed": "Impossibile caricare i tuoi file di Google Drive. Riprova.",
+    "provider": {
+      "unauthorized": "{name} ha rifiutato le credenziali salvate. Riconnetti l’account.",
+      "forbidden": "{name} non consente questa azione per il tuo account o piano.",
+      "not_found": "{name} non ha trovato quell’elemento.",
+      "conflict": "{name} ha segnalato un conflitto.",
+      "rate_limited": "{name} sta limitando le richieste. Riprova tra un minuto.",
+      "upgrade_required": "Per questo {name} richiede un piano a pagamento.",
+      "bad_request": "{name} ha rifiutato la richiesta.",
+      "server": "{name} ha avuto un errore del server. Riprova più tardi.",
+      "network": "Impossibile raggiungere {name}. Controlla la connessione e riprova."
     }
   },
   "codeBuilder": {

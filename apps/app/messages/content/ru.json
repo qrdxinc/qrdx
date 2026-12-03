@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "Создавайте или обновляйте профиль в Klaviyo для каждого ответа из форм на ваших размещённых страницах и подписывайте на список тех, кто дал согласие",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "Профили сопоставляются по адресу электронной почты: без дублей",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "Подписка только при отмеченном флажке согласия; действует собственная настройка подтверждения подписки в списке",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "Никогда не подписывает повторно тех, кто отписался",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "Любой вопрос как пользовательское свойство с названием по его подписи",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "Ответы из форм в профили",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "Каждый новый ответ создаёт профиль или обновляет профиль с тем же адресом электронной почты, используя сопоставленные вами вопросы. Тех, кто отметил флажок согласия, также подписывают на выбранный вами список.",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "Добавляйте или обновляйте участников аудитории Mailchimp по ответам из форм, с тегами и согласием",
@@ -3676,12 +3718,6 @@
     "text": "Согласие: подписка только при отмеченном флажке, иначе двойное подтверждение",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "Никогда не подписывает повторно тех, кто отписался",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",

@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "إنشاء ملف تعريف في Klaviyo أو تحديثه لكل استجابة نموذج على صفحاتك المستضافة، واشتراك من يوافقون في قائمة",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "مطابقة ملفات التعريف حسب البريد الإلكتروني: دون ملفات مكررة",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "لا يتم الاشتراك إلا عند تحديد خانة الموافقة؛ ويسري إعداد الاشتراك الخاص بالقائمة",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "لا يعيد اشتراك من ألغوا اشتراكهم أبداً",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "أي سؤال كخاصية مخصصة، تحمل اسم تسميته",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "استجابات النماذج إلى ملفات التعريف",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "تنشئ كل استجابة جديدة ملف تعريف، أو تحدّث ملف التعريف الذي له البريد الإلكتروني نفسه، بالأسئلة التي تربطها. ويُشترك أيضًا في القائمة التي تختارها من يحدّدون خانة الموافقة.",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "أضف أعضاء إلى جمهور Mailchimp أو حدّثهم من ردود النماذج، مع العلامات والموافقة",
@@ -3676,12 +3718,6 @@
     "text": "الموافقة: لا يتم الاشتراك إلا عند تحديد مربع الاختيار، وإلا فبتأكيد مزدوج",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "لا يعيد اشتراك من ألغوا اشتراكهم أبداً",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",

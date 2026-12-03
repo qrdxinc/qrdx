@@ -1,14 +1,11 @@
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { z } from "zod";
-import {
-  dataErrorResponse,
-  jsonError,
-  requireUser,
-} from "@/lib/data-connections/http";
+import { dataErrorResponse, requireUser } from "@/lib/data-connections/http";
 import {
   exportResponsesToSheet,
   exportScansToSheet,
 } from "@/lib/data-connections/settings";
+import { saidJson } from "@/lib/integrations-api-text";
 import { parseWithSchema, readJsonBody } from "@/lib/request-guards";
 import { getActiveScope } from "@/lib/scope";
 
@@ -38,7 +35,7 @@ export async function POST(request: Request) {
     const body = parseWithSchema(bodySchema, await readJsonBody(request, 4096));
     const scope = await getActiveScope(request.headers);
     if (scope.userId !== user.userId) {
-      return jsonError(401, "UNAUTHORIZED", "Unauthorized");
+      return await saidJson(401, "UNAUTHORIZED", "signedOut");
     }
     if (body.kind === "scans") {
       const result = await exportScansToSheet(scope, body.codeId);

@@ -4,11 +4,7 @@ import {
   connectLimiter,
   providerReadLimiter,
 } from "@/lib/connected-accounts/server";
-import {
-  dataErrorResponse,
-  jsonError,
-  requireUser,
-} from "@/lib/data-connections/http";
+import { dataErrorResponse, requireUser } from "@/lib/data-connections/http";
 import {
   getSinkView,
   retrySync,
@@ -17,6 +13,7 @@ import {
   sendSegmentTest,
   setSheetSync,
 } from "@/lib/data-connections/settings";
+import { saidJson } from "@/lib/integrations-api-text";
 import { parseWithSchema, readJsonBody } from "@/lib/request-guards";
 import { getActiveScope } from "@/lib/scope";
 
@@ -95,7 +92,7 @@ const actionSchema = z.discriminatedUnion("action", [
 async function guard(provider: string, write: boolean) {
   if (!SINKS.has(provider)) {
     return {
-      response: jsonError(404, "NOT_FOUND", "Not a data-out integration."),
+      response: await saidJson(404, "NOT_FOUND", "notDataOut"),
     };
   }
   return requireUser(
@@ -112,8 +109,7 @@ export async function GET(request: Request, context: RouteContext) {
   try {
     const scope = await getActiveScope(request.headers);
     const view = await getSinkView(scope, provider);
-    if (!view)
-      return jsonError(404, "NOT_CONNECTED", "Connect the account first.");
+    if (!view) return await saidJson(404, "NOT_CONNECTED", "connectFirst");
     return Response.json(view, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return dataErrorResponse(error, {
@@ -173,7 +169,7 @@ export async function POST(request: Request, context: RouteContext) {
     );
     if (body.action === "test") {
       if (provider !== "segment") {
-        return jsonError(400, "VALIDATION_ERROR", "No test event here.");
+        return await saidJson(400, "VALIDATION_ERROR", "noTestEvent");
       }
       await sendSegmentTest(user.userId, body.region);
       return Response.json({ sent: true });

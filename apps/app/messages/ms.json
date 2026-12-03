@@ -2304,7 +2304,8 @@
         "searchLinks": "Cari pautan…",
         "failedToConnectDub": "Gagal menyambung Dub",
         "dubLinkCreated": "Pautan Dub dicipta",
-        "failedToCreateDubLink": "Gagal mencipta pautan Dub"
+        "failedToCreateDubLink": "Gagal mencipta pautan Dub",
+        "couldntLoadLinks": "Tidak dapat memuatkan pautan Dub anda. Cuba lagi."
       },
       "emailForm": {
         "recipientEmail": "E-mel penerima *",
@@ -2351,7 +2352,8 @@
         "search": "Cari",
         "loadMore": "Muat lagi",
         "searchDriveFilesAndFolders": "Cari fail dan folder Drive",
-        "failedToConnectGoogleDrive": "Gagal menyambung Google Drive"
+        "failedToConnectGoogleDrive": "Gagal menyambung Google Drive",
+        "couldntLoadFiles": "Tidak dapat memuatkan fail Google Drive anda. Cuba lagi."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Memuat naik…",
         "uploadFailed": "Muat naik gagal."
+      },
+      "requestErrors": {
+        "network": "Tidak dapat menghubungi QRdx. Semak sambungan anda dan cuba lagi.",
+        "unknown": "Sesuatu telah berlaku. Cuba lagi."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Orang yang menandai kotak semak persetujuan akan dilanggan pada senarai ini, dan tetapan opt-in senarai itu sendiri menentukan sama ada Klaviyo terlebih dahulu meminta mereka mengesahkan melalui e-mel. Borang tanpa kotak semak persetujuan yang dipetakan mencipta atau mengemas kini profil dan tidak melanggankan sesiapa. Orang yang telah berhenti melanggan tidak akan dilanggan semula.",
           "klaviyoCustomPropertyHelp": "Soalan yang dihantar sebagai sifat tersuai dinamakan mengikut labelnya, jadi menamakan semula soalan itu kemudian akan memulakan sifat baharu dalam Klaviyo. Nombor telefon yang bukan dalam format antarabangsa (tanda + dan kod negara) juga disimpan sebagai sifat tersuai.",
           "couldntLoadKlaviyoLists": "Tidak dapat memuatkan senarai Klaviyo anda.",
-          "klaviyoListMissing": "QRdx tidak dapat menemui senarai yang digunakan oleh penyegerakan ini dalam akaun Klaviyo anda. Senarai itu mungkin telah dipadam dalam Klaviyo: pilih senarai lain, kemudian simpan."
+          "klaviyoListMissing": "QRdx tidak dapat menemui senarai yang digunakan oleh penyegerakan ini dalam akaun Klaviyo anda. Senarai itu mungkin telah dipadam dalam Klaviyo: pilih senarai lain, kemudian simpan.",
+          "couldntLoad": "Tidak dapat memuatkan tetapan ini. Cuba lagi.",
+          "couldntLoadAudiences": "Tidak dapat memuatkan audiens Mailchimp anda."
         },
         "segmentPanel": {
           "title": "Hantar ke Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "Tampal URL webhook masuk Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Tampal URL webhook Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Anda telah log keluar. Log masuk dan cuba lagi.",
+    "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar, kemudian cuba lagi.",
+    "tooLarge": "Permintaan itu terlalu besar.",
+    "invalidRequest": "QRdx tidak dapat membaca permintaan itu. Muat semula halaman dan cuba lagi.",
+    "unknown": "Sesuatu telah berlaku. Cuba lagi.",
+    "unknownIntegration": "QRdx tidak mempunyai integrasi dengan nama itu.",
+    "notConfigured": "{name} belum disediakan pada pelayan ini.",
+    "devDisabled": "Panggilan ke alat yang disambungkan dimatikan di luar pengeluaran. Tetapkan {variable} untuk mencubanya, atau buka halaman dengan {mock} untuk data sampel.",
+    "confirmFirst": "Sahkan identiti anda dahulu, kemudian cuba lagi.",
+    "connectFailed": "Tidak dapat memulakan penyambungan {name}. Cuba lagi.",
+    "statusFailed": "Tidak dapat menyemak sambungan. Cuba lagi.",
+    "disconnectFailed": "Tidak dapat memutuskan sambungan {name}. Cuba lagi.",
+    "notConnected": "{name} belum disambungkan.",
+    "reconnect": "Sambung semula {name} di Tetapan → Integrasi.",
+    "connectFirst": "Sambungkan akaun dahulu.",
+    "reconnectFirst": "Sambung semula akaun dahulu.",
+    "notContentSource": "Integrasi itu tidak membawa masuk kandungan.",
+    "notShortLink": "Integrasi itu tidak membuat pautan pendek.",
+    "notFilePicker": "Integrasi itu tidak memilih fail.",
+    "notResponseSink": "Integrasi itu tidak menerima maklum balas borang.",
+    "notDataOut": "QRdx tidak menghantar data kepada integrasi itu.",
+    "noOptions": "Integrasi itu tiada pilihan di sini.",
+    "noTestEvent": "Integrasi itu tiada acara ujian.",
+    "bulkExportShopify": "Eksport pukal tersedia untuk Shopify.",
+    "unknownContentType": "QRdx tidak mengenali jenis kandungan itu.",
+    "codeNotFound": "Kod itu tidak ditemui.",
+    "exportFirst": "Eksport imbasan ke helaian dahulu.",
+    "otherWorkspace": "Helaian itu milik ruang kerja lain. Tukar ke ruang kerja itu, atau eksport semula di sini.",
+    "pickAudience": "Pilih khalayak.",
+    "pickAudienceAgain": "Khalayak itu tidak boleh digunakan. Pilih semula.",
+    "pickList": "Pilih senarai.",
+    "eventNames": "Beri setiap acara nama sehingga {max, number} aksara.",
+    "syncNotOn": "Penyegerakan tidak aktif.",
+    "domainNotInAccount": "Domain itu tiada dalam akaun anda.",
+    "dubLinkRequired": "Pilih pautan Dub dahulu.",
+    "dubLinkInvalid": "Semak butiran pautan dan cuba lagi.",
+    "dubLinksFailed": "Tidak dapat memuatkan pautan Dub anda. Cuba lagi.",
+    "dubCreateFailed": "Tidak dapat mencipta pautan Dub. Cuba lagi.",
+    "dubUpdateFailed": "Tidak dapat mengemas kini pautan Dub. Cuba lagi.",
+    "dubArchiveFailed": "Tidak dapat mengarkibkan pautan Dub. Cuba lagi.",
+    "dubAnalyticsFailed": "Tidak dapat memuatkan analitik pautan daripada Dub. Cuba lagi.",
+    "driveFilesFailed": "Tidak dapat memuatkan fail Google Drive anda. Cuba lagi.",
+    "provider": {
+      "unauthorized": "{name} menolak kelayakan yang disimpan. Sambung semula akaun.",
+      "forbidden": "{name} tidak membenarkan ini untuk akaun atau pelan anda.",
+      "not_found": "{name} tidak menemui item itu.",
+      "conflict": "{name} melaporkan satu konflik.",
+      "rate_limited": "{name} menghadkan kadar permintaan. Cuba lagi dalam seminit.",
+      "upgrade_required": "{name} memerlukan pelan berbayar untuk ini.",
+      "bad_request": "{name} menolak permintaan itu.",
+      "server": "{name} mengalami ralat pelayan. Cuba lagi nanti.",
+      "network": "{name} tidak dapat dihubungi. Semak sambungan anda dan cuba lagi."
     }
   },
   "codeBuilder": {

@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "आपके होस्टेड पेज पर हर फ़ॉर्म रिस्पॉन्स के लिए Klaviyo प्रोफ़ाइल बनाएँ या अपडेट करें, और सहमति देने वाले लोगों को एक लिस्ट में सब्सक्राइब करें",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "प्रोफ़ाइल ईमेल से मैच होती हैं: डुप्लिकेट प्रोफ़ाइल नहीं बनतीं",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "सब्सक्राइब सिर्फ़ तभी होता है जब सहमति वाला चेकबॉक्स टिक किया गया हो; लिस्ट की अपनी opt-in सेटिंग लागू रहती है",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "अनसब्सक्राइब कर चुके लोगों को दोबारा सब्सक्राइब नहीं करता",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "कोई भी सवाल कस्टम प्रॉपर्टी के रूप में, उसके लेबल के नाम से",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "फ़ॉर्म रिस्पॉन्स से प्रोफ़ाइल",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "हर नया रिस्पॉन्स आपके मैप किए सवालों के साथ एक प्रोफ़ाइल बनाता है, या उसी ईमेल वाली प्रोफ़ाइल को अपडेट करता है। सहमति वाला चेकबॉक्स टिक करने वाले लोग आपकी चुनी हुई लिस्ट में सब्सक्राइब भी हो जाते हैं।",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "फ़ॉर्म रिस्पॉन्स से Mailchimp ऑडियंस के सदस्य जोड़ें या अपडेट करें, टैग और सहमति के साथ",
@@ -3676,12 +3718,6 @@
     "text": "सहमति: चेकबॉक्स टिक होने पर ही सब्सक्राइब, वरना double opt-in",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "अनसब्सक्राइब कर चुके लोगों को दोबारा सब्सक्राइब नहीं करता",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",

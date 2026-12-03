@@ -25,6 +25,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { env } from "@/env";
 import { HttpError } from "@/lib/error-response";
+import { apiText, saidJson, sayError } from "@/lib/integrations-api-text";
 import { enforceRateLimits } from "@/lib/request-guards";
 
 initializeIntegrations();
@@ -75,12 +76,6 @@ type Resolved<T> =
   | { ok: true; userId: string; client: T; connection: Integration }
   | { ok: false; response: Response };
 
-const notConnected = (name: string) =>
-  NextResponse.json(
-    { error: `${name} isn't connected`, code: "not_connected" },
-    { status: 404 },
-  );
-
 async function resolveConnection(
   provider: string,
   limiter: typeof providerReadLimiter,
@@ -92,10 +87,7 @@ async function resolveConnection(
   if (!definition) {
     return {
       ok: false,
-      response: NextResponse.json(
-        { error: "Unknown integration" },
-        { status: 404 },
-      ),
+      response: await saidJson(404, undefined, "unknownIntegration"),
     };
   }
 
@@ -103,7 +95,7 @@ async function resolveConnection(
   if (!userId) {
     return {
       ok: false,
-      response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
+      response: await saidJson(401, undefined, "signedOut"),
     };
   }
 
@@ -115,9 +107,12 @@ async function resolveConnection(
     if (error instanceof HttpError) {
       return {
         ok: false,
-        response: NextResponse.json(
-          { error: error.message, code: "rate_limited" },
-          { status: 429, headers: error.headers },
+        response: await saidJson(
+          429,
+          "rate_limited",
+          "rateLimited",
+          undefined,
+          error.headers,
         ),
       };
     }
@@ -125,22 +120,20 @@ async function resolveConnection(
   }
 
   const connection = await getConnection(userId, provider);
+  const name = definition.name;
   if (!connection) {
-    return { ok: false, response: notConnected(definition.name) };
+    return {
+      ok: false,
+      response: await saidJson(404, "not_connected", "notConnected", { name }),
+    };
   }
   if (connection.status !== "active") {
     return {
       ok: false,
-      response: NextResponse.json(
-        {
-          error: `Reconnect ${definition.name} in Settings → Integrations.`,
-          code: "reconnect",
-        },
-        { status: 409 },
-      ),
+      response: await saidJson(409, "reconnect", "reconnect", { name }),
     };
   }
-  return { ok: true, userId, connection, name: definition.name };
+  return { ok: true, userId, connection, name };
 }
 
 export async function resolveShortLinkClient(
@@ -150,10 +143,7 @@ export async function resolveShortLinkClient(
   if (!isShortLinkProvider(provider)) {
     return {
       ok: false,
-      response: NextResponse.json(
-        { error: "Not a short-link integration" },
-        { status: 404 },
-      ),
+      response: await saidJson(404, undefined, "notShortLink"),
     };
   }
   const resolved = await resolveConnection(provider, limiter);
@@ -175,10 +165,7 @@ export async function resolveFilePickerClient(
   if (!isFilePickerProvider(provider)) {
     return {
       ok: false,
-      response: NextResponse.json(
-        { error: "Not a file picker integration" },
-        { status: 404 },
-      ),
+      response: await saidJson(404, undefined, "notFilePicker"),
     };
   }
   const resolved = await resolveConnection(provider, limiter);
@@ -243,7 +230,7 @@ export async function providerErrorResponse(
         () => undefined,
       );
       return NextResponse.json(
-        { error: error.message, code: "reconnect" },
+        { error: sayError(await apiText(), error), code: "reconnect" },
         { status: 409 },
       );
     }
@@ -258,7 +245,7 @@ export async function providerErrorResponse(
               ? 400
               : 502;
     return NextResponse.json(
-      { error: error.message, code: error.code },
+      { error: sayError(await apiText(), error), code: error.code },
       {
         status,
         headers:
@@ -275,7 +262,7 @@ export async function providerErrorResponse(
     error instanceof Error ? error.message : "unknown error",
   );
   return NextResponse.json(
-    { error: "Something went wrong. Try again." },
+    { error: (await apiText())("unknown") },
     { status: 500 },
   );
 }

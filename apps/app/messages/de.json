@@ -2304,7 +2304,8 @@
         "searchLinks": "Links suchen…",
         "failedToConnectDub": "Dub konnte nicht verbunden werden",
         "dubLinkCreated": "Dub-Link erstellt",
-        "failedToCreateDubLink": "Dub-Link konnte nicht erstellt werden"
+        "failedToCreateDubLink": "Dub-Link konnte nicht erstellt werden",
+        "couldntLoadLinks": "Deine Dub-Links konnten nicht geladen werden. Versuch es noch einmal."
       },
       "emailForm": {
         "recipientEmail": "E-Mail des Empfängers *",
@@ -2351,7 +2352,8 @@
         "search": "Suchen",
         "loadMore": "Mehr laden",
         "searchDriveFilesAndFolders": "Drive-Dateien und -Ordner durchsuchen",
-        "failedToConnectGoogleDrive": "Google Drive konnte nicht verbunden werden"
+        "failedToConnectGoogleDrive": "Google Drive konnte nicht verbunden werden",
+        "couldntLoadFiles": "Deine Google-Drive-Dateien konnten nicht geladen werden. Versuch es noch einmal."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Wird hochgeladen…",
         "uploadFailed": "Upload fehlgeschlagen."
+      },
+      "requestErrors": {
+        "network": "QRdx ist nicht erreichbar. Prüfe deine Verbindung und versuch es noch einmal.",
+        "unknown": "Etwas ist schiefgelaufen. Versuch es noch einmal."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Personen, die das Einwilligungs-Kontrollkästchen anhaken, werden für diese Liste angemeldet. Die Opt-in-Einstellung der Liste selbst entscheidet, ob Klaviyo sie zuerst per E-Mail um eine Bestätigung bittet. Formulare ohne zugeordnetes Einwilligungs-Kontrollkästchen erstellen oder aktualisieren Profile und melden niemanden an. Personen, die sich abgemeldet haben, werden nie erneut angemeldet.",
           "klaviyoCustomPropertyHelp": "Eine Frage, die als benutzerdefinierte Eigenschaft gesendet wird, trägt den Namen ihres Labels. Wenn du die Frage später umbenennst, entsteht in Klaviyo daher eine neue Eigenschaft. Eine Telefonnummer, die nicht im internationalen Format vorliegt (ein + und die Ländervorwahl), wird ebenfalls als benutzerdefinierte Eigenschaft gespeichert.",
           "couldntLoadKlaviyoLists": "Deine Klaviyo-Listen konnten nicht geladen werden.",
-          "klaviyoListMissing": "QRdx kann die Liste, die diese Synchronisierung verwendet, in deinem Klaviyo-Konto nicht finden. Möglicherweise wurde sie in Klaviyo gelöscht: Wähle eine andere Liste aus und speichere dann."
+          "klaviyoListMissing": "QRdx kann die Liste, die diese Synchronisierung verwendet, in deinem Klaviyo-Konto nicht finden. Möglicherweise wurde sie in Klaviyo gelöscht: Wähle eine andere Liste aus und speichere dann.",
+          "couldntLoad": "Einstellungen konnten nicht geladen werden. Versuch es erneut.",
+          "couldntLoadAudiences": "Deine Mailchimp-Zielgruppen konnten nicht geladen werden."
         },
         "segmentPanel": {
           "title": "An Segment senden",
@@ -9147,6 +9155,61 @@
         "notSlack": "Füge eine eingehende Slack-Webhook-URL ein (https://hooks.slack.com/services/…).",
         "notDiscord": "Füge eine Discord-Webhook-URL ein (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Du bist abgemeldet. Melde dich an und versuche es erneut.",
+    "rateLimited": "Zu viele Anfragen. Warte einen Moment und versuche es dann erneut.",
+    "tooLarge": "Diese Anfrage ist zu groß.",
+    "invalidRequest": "QRdx konnte diese Anfrage nicht lesen. Lade die Seite neu und versuche es erneut.",
+    "unknown": "Etwas ist schiefgelaufen. Versuche es erneut.",
+    "unknownIntegration": "QRdx hat keine Integration mit diesem Namen.",
+    "notConfigured": "{name} ist auf diesem Server nicht eingerichtet.",
+    "devDisabled": "Aufrufe an verbundene Tools sind außerhalb der Produktion deaktiviert. Setze {variable}, um sie auszuprobieren, oder öffne die Seite mit {mock} für Beispieldaten.",
+    "confirmFirst": "Bestätige zuerst, dass du es bist, und versuche es dann erneut.",
+    "connectFailed": "Die Verbindung mit {name} konnte nicht gestartet werden. Versuche es erneut.",
+    "statusFailed": "Die Verbindung konnte nicht geprüft werden. Versuche es erneut.",
+    "disconnectFailed": "{name} konnte nicht getrennt werden. Versuche es erneut.",
+    "notConnected": "{name} ist nicht verbunden.",
+    "reconnect": "Verbinde {name} neu unter Einstellungen → Integrationen.",
+    "connectFirst": "Verbinde zuerst das Konto.",
+    "reconnectFirst": "Verbinde das Konto zuerst neu.",
+    "notContentSource": "Diese Integration importiert keine Inhalte.",
+    "notShortLink": "Diese Integration erstellt keine Kurzlinks.",
+    "notFilePicker": "Diese Integration wählt keine Dateien aus.",
+    "notResponseSink": "Diese Integration nimmt keine Formularantworten entgegen.",
+    "notDataOut": "QRdx sendet keine Daten an diese Integration.",
+    "noOptions": "Diese Integration hat hier keine Optionen.",
+    "noTestEvent": "Diese Integration hat kein Testereignis.",
+    "bulkExportShopify": "Der Massenexport ist für Shopify verfügbar.",
+    "unknownContentType": "QRdx kennt diesen Inhaltstyp nicht.",
+    "codeNotFound": "Dieser Code wurde nicht gefunden.",
+    "exportFirst": "Exportiere zuerst Scans in eine Tabelle.",
+    "otherWorkspace": "Diese Tabelle gehört zu einem anderen Workspace. Wechsle dorthin oder exportiere hier erneut.",
+    "pickAudience": "Wähle eine Zielgruppe aus.",
+    "pickAudienceAgain": "Diese Zielgruppe kann nicht verwendet werden. Wähle sie erneut aus.",
+    "pickList": "Wähle eine Liste aus.",
+    "eventNames": "Gib jedem Event einen Namen mit bis zu {max, number} Zeichen.",
+    "syncNotOn": "Die Synchronisierung ist nicht aktiv.",
+    "domainNotInAccount": "Diese Domain gehört nicht zu deinem Konto.",
+    "dubLinkRequired": "Wähle zuerst einen Dub-Link aus.",
+    "dubLinkInvalid": "Prüfe die Angaben zum Link und versuche es erneut.",
+    "dubLinksFailed": "Deine Dub-Links konnten nicht geladen werden. Versuche es erneut.",
+    "dubCreateFailed": "Der Dub-Link konnte nicht erstellt werden. Versuche es erneut.",
+    "dubUpdateFailed": "Der Dub-Link konnte nicht aktualisiert werden. Versuche es erneut.",
+    "dubArchiveFailed": "Der Dub-Link konnte nicht archiviert werden. Versuche es erneut.",
+    "dubAnalyticsFailed": "Die Analytics des Links konnten nicht von Dub geladen werden. Versuche es erneut.",
+    "driveFilesFailed": "Deine Google-Drive-Dateien konnten nicht geladen werden. Versuche es erneut.",
+    "provider": {
+      "unauthorized": "{name} hat die gespeicherten Zugangsdaten abgelehnt. Verbinde das Konto erneut.",
+      "forbidden": "{name} erlaubt das für dein Konto oder deinen Tarif nicht.",
+      "not_found": "{name} hat dieses Element nicht gefunden.",
+      "conflict": "{name} hat einen Konflikt gemeldet.",
+      "rate_limited": "{name} begrenzt gerade die Anfragen. Versuche es in einer Minute erneut.",
+      "upgrade_required": "Dafür braucht {name} einen kostenpflichtigen Tarif.",
+      "bad_request": "{name} hat die Anfrage abgelehnt.",
+      "server": "Bei {name} ist ein Serverfehler aufgetreten. Versuche es später erneut.",
+      "network": "{name} ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
     }
   },
   "codeBuilder": {

@@ -18,6 +18,7 @@ import {
   createIntegrationAuthUrl,
   isOAuthConfigured,
 } from "@/lib/integration-oauth";
+import { apiText, saidJson } from "@/lib/integrations-api-text";
 import { enforceRateLimits } from "@/lib/request-guards";
 
 // Initialize integrations on module load
@@ -39,7 +40,7 @@ export async function GET(request: Request, context: RouteContext) {
     });
 
     if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return await saidJson(401, undefined, "signedOut");
     }
 
     // Check if integration exists in registry
@@ -47,31 +48,21 @@ export async function GET(request: Request, context: RouteContext) {
     const integrationDef = registry.get(provider);
 
     if (!integrationDef) {
-      return NextResponse.json(
-        { error: `Unknown integration: ${provider}` },
-        { status: 404 },
-      );
+      return await saidJson(404, undefined, "unknownIntegration");
     }
 
     // If action is "connect", initiate OAuth flow
     if (action === "connect") {
       if (!isOAuthConfigured(provider)) {
-        return NextResponse.json(
-          { error: `${integrationDef.name} is not configured on this server` },
-          { status: 503 },
-        );
+        return await saidJson(503, undefined, "notConfigured", {
+          name: integrationDef.name,
+        });
       }
 
       // A tool QRdx sends data to asks "Confirm it's you" first
       // (lib/data-connections/connect-confirmation.ts).
       if (await connectConfirmationNeeded(provider, session.user.id)) {
-        return NextResponse.json(
-          {
-            error: "Confirm it's you first, then try again.",
-            code: "CONFIRMATION_REQUIRED",
-          },
-          { status: 403 },
-        );
+        return await saidJson(403, "CONFIRMATION_REQUIRED", "confirmFirst");
       }
 
       try {
@@ -83,9 +74,12 @@ export async function GET(request: Request, context: RouteContext) {
         ]);
       } catch (error) {
         if (error instanceof HttpError) {
-          return NextResponse.json(
-            { error: error.message },
-            { status: 429, headers: error.headers },
+          return await saidJson(
+            429,
+            undefined,
+            "rateLimited",
+            undefined,
+            error.headers,
           );
         }
         throw error;
@@ -99,10 +93,9 @@ export async function GET(request: Request, context: RouteContext) {
         return NextResponse.json({ url: authUrl });
       } catch (error) {
         console.error(`Failed to initiate OAuth for ${provider}:`, error);
-        return NextResponse.json(
-          { error: `Failed to initiate ${integrationDef.name} connection` },
-          { status: 500 },
-        );
+        return await saidJson(500, undefined, "connectFailed", {
+          name: integrationDef.name,
+        });
       }
     }
 
@@ -126,10 +119,7 @@ export async function GET(request: Request, context: RouteContext) {
     });
   } catch (error) {
     console.error(`Error fetching ${provider} integration:`, error);
-    return NextResponse.json(
-      { error: "Failed to fetch integration status" },
-      { status: 500 },
-    );
+    return await saidJson(500, undefined, "statusFailed");
   }
 }
 
@@ -143,7 +133,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
     });
 
     if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return await saidJson(401, undefined, "signedOut");
     }
 
     // Check if integration exists in registry
@@ -151,10 +141,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
     const integrationDef = registry.get(provider);
 
     if (!integrationDef) {
-      return NextResponse.json(
-        { error: `Unknown integration: ${provider}` },
-        { status: 404 },
-      );
+      return await saidJson(404, undefined, "unknownIntegration");
     }
 
     // Revoke at the provider where its API allows it, then delete the row
@@ -173,7 +160,11 @@ export async function DELETE(_request: Request, context: RouteContext) {
   } catch (error) {
     console.error(`Error disconnecting ${provider}:`, error);
     return NextResponse.json(
-      { message: `Failed to disconnect ${provider}` },
+      {
+        message: (await apiText())("disconnectFailed", {
+          name: getIntegrationRegistry().get(provider)?.name ?? provider,
+        }),
+      },
       { status: 500 },
     );
   }

@@ -2304,7 +2304,8 @@
         "searchLinks": "Rechercher des liens…",
         "failedToConnectDub": "Échec de la connexion à Dub",
         "dubLinkCreated": "Lien Dub créé",
-        "failedToCreateDubLink": "Échec de la création du lien Dub"
+        "failedToCreateDubLink": "Échec de la création du lien Dub",
+        "couldntLoadLinks": "Impossible de charger vos liens Dub. Réessayez."
       },
       "emailForm": {
         "recipientEmail": "E-mail du destinataire *",
@@ -2351,7 +2352,8 @@
         "search": "Rechercher",
         "loadMore": "Voir plus",
         "searchDriveFilesAndFolders": "Rechercher des fichiers et dossiers Drive",
-        "failedToConnectGoogleDrive": "Échec de la connexion à Google Drive"
+        "failedToConnectGoogleDrive": "Échec de la connexion à Google Drive",
+        "couldntLoadFiles": "Impossible de charger vos fichiers Google Drive. Réessayez."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Importation…",
         "uploadFailed": "Échec de l’importation."
+      },
+      "requestErrors": {
+        "network": "Impossible de joindre QRdx. Vérifiez votre connexion et réessayez.",
+        "unknown": "Une erreur s’est produite. Réessayez."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Les personnes qui cochent la case de consentement sont abonnées à cette liste, et c’est le paramètre d’opt-in propre à la liste qui détermine si Klaviyo leur demande d’abord de confirmer par e-mail. Les formulaires sans case de consentement mappée créent ou mettent à jour des profils sans abonner personne. Les personnes qui se sont désabonnées ne sont jamais réabonnées.",
           "klaviyoCustomPropertyHelp": "Une question envoyée comme propriété personnalisée porte le nom de son libellé : renommer la question par la suite crée donc une nouvelle propriété dans Klaviyo. Un numéro de téléphone qui n’est pas au format international (un + suivi de l’indicatif du pays) est lui aussi conservé comme propriété personnalisée.",
           "couldntLoadKlaviyoLists": "Impossible de charger vos listes Klaviyo.",
-          "klaviyoListMissing": "QRdx ne trouve pas, dans votre compte Klaviyo, la liste utilisée par cette synchronisation. Elle a peut-être été supprimée dans Klaviyo : choisissez une autre liste, puis enregistrez."
+          "klaviyoListMissing": "QRdx ne trouve pas, dans votre compte Klaviyo, la liste utilisée par cette synchronisation. Elle a peut-être été supprimée dans Klaviyo : choisissez une autre liste, puis enregistrez.",
+          "couldntLoad": "Impossible de charger ces paramètres. Réessayez.",
+          "couldntLoadAudiences": "Impossible de charger vos audiences Mailchimp."
         },
         "segmentPanel": {
           "title": "Envoyer à Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "Collez une URL de webhook entrant Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Collez une URL de webhook Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Vous êtes déconnecté. Connectez-vous, puis réessayez.",
+    "rateLimited": "Trop de requêtes. Patientez un instant, puis réessayez.",
+    "tooLarge": "Cette requête est trop volumineuse.",
+    "invalidRequest": "QRdx n’a pas pu lire cette requête. Rechargez la page, puis réessayez.",
+    "unknown": "Une erreur s’est produite. Réessayez.",
+    "unknownIntegration": "QRdx n’a aucune intégration portant ce nom.",
+    "notConfigured": "{name} n’est pas configuré sur ce serveur.",
+    "devDisabled": "Les appels aux outils connectés sont désactivés hors production. Définissez {variable} pour les essayer, ou ouvrez la page avec {mock} pour obtenir des données d’exemple.",
+    "confirmFirst": "Confirmez d’abord votre identité, puis réessayez.",
+    "connectFailed": "Impossible de lancer la connexion de {name}. Réessayez.",
+    "statusFailed": "Impossible de vérifier la connexion. Réessayez.",
+    "disconnectFailed": "Impossible de déconnecter {name}. Réessayez.",
+    "notConnected": "{name} n’est pas connecté.",
+    "reconnect": "Reconnectez {name} dans Paramètres → Intégrations.",
+    "connectFirst": "Connectez d’abord le compte.",
+    "reconnectFirst": "Reconnectez d’abord le compte.",
+    "notContentSource": "Cette intégration n’importe pas de contenu.",
+    "notShortLink": "Cette intégration ne crée pas de liens courts.",
+    "notFilePicker": "Cette intégration ne permet pas de choisir des fichiers.",
+    "notResponseSink": "Cette intégration ne reçoit pas de réponses de formulaire.",
+    "notDataOut": "QRdx n’envoie pas de données à cette intégration.",
+    "noOptions": "Cette intégration n’a aucune option ici.",
+    "noTestEvent": "Cette intégration n’a pas d’événement de test.",
+    "bulkExportShopify": "L’export en masse est disponible pour Shopify.",
+    "unknownContentType": "QRdx ne reconnaît pas ce type de contenu.",
+    "codeNotFound": "Ce code est introuvable.",
+    "exportFirst": "Exportez d’abord les scans vers une feuille.",
+    "otherWorkspace": "Cette feuille appartient à un autre espace de travail. Basculez vers celui-ci, ou exportez à nouveau ici.",
+    "pickAudience": "Choisissez une audience.",
+    "pickAudienceAgain": "Cette audience est inutilisable. Choisissez-la à nouveau.",
+    "pickList": "Choisissez une liste.",
+    "eventNames": "Donnez à chaque événement un nom de {max, number} caractères maximum.",
+    "syncNotOn": "La synchronisation est désactivée.",
+    "domainNotInAccount": "Ce domaine n’est pas dans votre compte.",
+    "dubLinkRequired": "Choisissez d’abord un lien Dub.",
+    "dubLinkInvalid": "Vérifiez les détails du lien et réessayez.",
+    "dubLinksFailed": "Impossible de charger vos liens Dub. Réessayez.",
+    "dubCreateFailed": "Impossible de créer le lien Dub. Réessayez.",
+    "dubUpdateFailed": "Impossible de mettre à jour le lien Dub. Réessayez.",
+    "dubArchiveFailed": "Impossible d’archiver le lien Dub. Réessayez.",
+    "dubAnalyticsFailed": "Impossible de charger les statistiques du lien depuis Dub. Réessayez.",
+    "driveFilesFailed": "Impossible de charger vos fichiers Google Drive. Réessayez.",
+    "provider": {
+      "unauthorized": "{name} a rejeté les identifiants enregistrés. Reconnectez le compte.",
+      "forbidden": "{name} n’autorise pas cette action pour votre compte ou votre offre.",
+      "not_found": "{name} n’a pas trouvé cet élément.",
+      "conflict": "{name} a signalé un conflit.",
+      "rate_limited": "{name} limite le nombre de requêtes. Réessayez dans une minute.",
+      "upgrade_required": "{name} exige une offre payante pour cela.",
+      "bad_request": "{name} a rejeté la requête.",
+      "server": "{name} a rencontré une erreur serveur. Réessayez plus tard.",
+      "network": "Impossible de joindre {name}. Vérifiez votre connexion et réessayez."
     }
   },
   "codeBuilder": {

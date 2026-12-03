@@ -2304,7 +2304,8 @@
         "searchLinks": "Bağlantı ara…",
         "failedToConnectDub": "Dub bağlanamadı",
         "dubLinkCreated": "Dub bağlantısı oluşturuldu",
-        "failedToCreateDubLink": "Dub bağlantısı oluşturulamadı"
+        "failedToCreateDubLink": "Dub bağlantısı oluşturulamadı",
+        "couldntLoadLinks": "Dub bağlantılarınız yüklenemedi. Lütfen tekrar deneyin."
       },
       "emailForm": {
         "recipientEmail": "Alıcı e-posta *",
@@ -2351,7 +2352,8 @@
         "search": "Ara",
         "loadMore": "Daha fazla yükle",
         "searchDriveFilesAndFolders": "Drive dosyalarında ve klasörlerinde ara",
-        "failedToConnectGoogleDrive": "Google Drive bağlanamadı"
+        "failedToConnectGoogleDrive": "Google Drive bağlanamadı",
+        "couldntLoadFiles": "Google Drive dosyalarınız yüklenemedi. Lütfen tekrar deneyin."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Yükleniyor…",
         "uploadFailed": "Yükleme başarısız oldu."
+      },
+      "requestErrors": {
+        "network": "QRdx’e ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+        "unknown": "Bir şeyler ters gitti. Tekrar deneyin."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Onay kutusunu işaretleyenler bu listeye abone olur; Klaviyo’nun önce e-postayla onay isteyip istemeyeceğine ise listenin kendi kayıt onayı ayarı karar verir. Onay kutusu eşlenmemiş formlar profil oluşturur veya günceller, kimseyi abone yapmaz. Abonelikten çıkan kişiler asla yeniden abone edilmez.",
           "klaviyoCustomPropertyHelp": "Özel özellik olarak gönderilen bir sorunun adı etiketiyle belirlenir; bu yüzden soruyu sonradan yeniden adlandırırsanız Klaviyo’da yeni bir özellik oluşur. Uluslararası biçimde olmayan (+ ve ülke koduyla başlamayan) bir telefon numarası da özel özellik olarak saklanır.",
           "couldntLoadKlaviyoLists": "Klaviyo listeleriniz yüklenemedi.",
-          "klaviyoListMissing": "QRdx, bu eşitlemin kullandığı listeyi Klaviyo hesabınızda bulamıyor. Klaviyo’da silinmiş olabilir: başka bir liste seçin, ardından kaydedin."
+          "klaviyoListMissing": "QRdx, bu eşitlemin kullandığı listeyi Klaviyo hesabınızda bulamıyor. Klaviyo’da silinmiş olabilir: başka bir liste seçin, ardından kaydedin.",
+          "couldntLoad": "Bu ayarlar yüklenemedi. Lütfen tekrar deneyin.",
+          "couldntLoadAudiences": "Mailchimp kitleleriniz yüklenemedi."
         },
         "segmentPanel": {
           "title": "Segment’e gönder",
@@ -9147,6 +9155,61 @@
         "notSlack": "Bir Slack gelen webhook URL’si yapıştırın (https://hooks.slack.com/services/…).",
         "notDiscord": "Bir Discord webhook URL’si yapıştırın (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Oturumunuz kapalı. Giriş yapıp tekrar deneyin.",
+    "rateLimited": "Çok fazla istek gönderildi. Biraz bekleyip tekrar deneyin.",
+    "tooLarge": "Bu istek çok büyük.",
+    "invalidRequest": "QRdx bu isteği okuyamadı. Sayfayı yenileyip tekrar deneyin.",
+    "unknown": "Bir sorun oluştu. Tekrar deneyin.",
+    "unknownIntegration": "QRdx’te bu adda bir entegrasyon yok.",
+    "notConfigured": "{name} bu sunucuda kurulu değil.",
+    "devDisabled": "Bağlı araçlara yapılan çağrılar üretim dışında kapalıdır. Denemek için {variable} ayarlayın veya örnek veriler için sayfayı {mock} ile açın.",
+    "confirmFirst": "Önce kimliğinizi doğrulayın, sonra tekrar deneyin.",
+    "connectFailed": "{name} bağlantısı başlatılamadı. Tekrar deneyin.",
+    "statusFailed": "Bağlantı kontrol edilemedi. Tekrar deneyin.",
+    "disconnectFailed": "{name} bağlantısı kesilemedi. Tekrar deneyin.",
+    "notConnected": "{name} bağlı değil.",
+    "reconnect": "{name} hesabını Ayarlar → Entegrasyonlar bölümünden yeniden bağlayın.",
+    "connectFirst": "Önce hesabı bağlayın.",
+    "reconnectFirst": "Önce hesabı yeniden bağlayın.",
+    "notContentSource": "Bu entegrasyon içerik getirmez.",
+    "notShortLink": "Bu entegrasyon kısa bağlantı oluşturmaz.",
+    "notFilePicker": "Bu entegrasyonla dosya seçilemez.",
+    "notResponseSink": "Bu entegrasyon form yanıtlarını kabul etmez.",
+    "notDataOut": "QRdx bu entegrasyona veri göndermez.",
+    "noOptions": "Bu entegrasyonun burada seçeneği yok.",
+    "noTestEvent": "Bu entegrasyonun test olayı yok.",
+    "bulkExportShopify": "Toplu dışa aktarma Shopify için kullanılabilir.",
+    "unknownContentType": "QRdx bu içerik türünü tanımıyor.",
+    "codeNotFound": "Bu kod bulunamadı.",
+    "exportFirst": "Önce taramaları bir sayfaya aktarın.",
+    "otherWorkspace": "Bu e-tablo başka bir çalışma alanına ait. O çalışma alanına geçin veya burada yeniden dışa aktarın.",
+    "pickAudience": "Bir hhedef kitle seçin.",
+    "pickAudienceAgain": "Bu hedef kitle kullanılamıyor. Yeniden seçin.",
+    "pickList": "Bir liste seçin.",
+    "eventNames": "Her etkinliğe en fazla {max, number} karakterden oluşan bir ad verin.",
+    "syncNotOn": "Eşitleme açık değil.",
+    "domainNotInAccount": "Bu alan adı hesabınızda yok.",
+    "dubLinkRequired": "Önce bir Dub bağlantısı seçin.",
+    "dubLinkInvalid": "Bağlantının ayrıntılarını kontrol edip tekrar deneyin.",
+    "dubLinksFailed": "Dub bağlantılarınız yüklenemedi. Tekrar deneyin.",
+    "dubCreateFailed": "Dub bağlantısı oluşturulamadı. Tekrar deneyin.",
+    "dubUpdateFailed": "Dub bağlantısı güncellenemedi. Tekrar deneyin.",
+    "dubArchiveFailed": "Dub bağlantısı arşivlenemedi. Tekrar deneyin.",
+    "dubAnalyticsFailed": "Bağlantının analitiği Dub’dan yüklenemedi. Tekrar deneyin.",
+    "driveFilesFailed": "Google Drive dosyalarınız yüklenemedi. Tekrar deneyin.",
+    "provider": {
+      "unauthorized": "{name} kayıtlı kimlik bilgilerini reddetti. Hesabı yeniden bağlayın.",
+      "forbidden": "{name}, hesabınız veya planınız için buna izin vermiyor.",
+      "not_found": "{name} bu öğeyi bulamadı.",
+      "conflict": "{name} bir çakışma bildirdi.",
+      "rate_limited": "{name} istekleri sınırlıyor. Bir dakika sonra tekrar deneyin.",
+      "upgrade_required": "{name} için ücretli bir plan gerekiyor.",
+      "bad_request": "{name} isteği reddetti.",
+      "server": "{name} sunucu hatası verdi. Daha sonra tekrar deneyin.",
+      "network": "{name} servisine ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin."
     }
   },
   "codeBuilder": {

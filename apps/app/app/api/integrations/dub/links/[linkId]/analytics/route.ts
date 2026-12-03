@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDubClient, getDubIntegration } from "@/lib/integrations";
+import { apiText, saidJson } from "@/lib/integrations-api-text";
 
 const analyticsQuerySchema = z.object({
   event: z.enum(["clicks", "leads", "sales"]).default("clicks"),
@@ -22,24 +23,18 @@ export async function GET(request: Request, context: RouteContext) {
     const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return await saidJson(401, undefined, "signedOut");
     }
 
     const integration = await getDubIntegration(session.user.id);
 
     if (integration?.status !== "active") {
-      return NextResponse.json(
-        { error: "Dub integration not connected" },
-        { status: 404 },
-      );
+      return await saidJson(404, undefined, "notConnected", { name: "Dub" });
     }
 
     const { linkId } = await context.params;
     if (!linkId || linkId.length > 200) {
-      return NextResponse.json(
-        { error: "Dub link ID is required" },
-        { status: 400 },
-      );
+      return await saidJson(400, undefined, "dubLinkRequired");
     }
 
     const { searchParams } = new URL(request.url);
@@ -53,7 +48,7 @@ export async function GET(request: Request, context: RouteContext) {
     if (!validation.success) {
       return NextResponse.json(
         {
-          error: "Invalid analytics query",
+          error: (await apiText())("invalidRequest"),
           details: validation.error.issues,
         },
         { status: 400 },
@@ -69,9 +64,6 @@ export async function GET(request: Request, context: RouteContext) {
     return NextResponse.json({ analytics, meta: validation.data });
   } catch (error) {
     console.error("Error fetching Dub analytics:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch Dub analytics" },
-      { status: 500 },
-    );
+    return await saidJson(500, undefined, "dubAnalyticsFailed");
   }
 }

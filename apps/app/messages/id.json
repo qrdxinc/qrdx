@@ -2304,7 +2304,8 @@
         "searchLinks": "Cari tautan…",
         "failedToConnectDub": "Gagal menghubungkan Dub",
         "dubLinkCreated": "Tautan Dub dibuat",
-        "failedToCreateDubLink": "Gagal membuat tautan Dub"
+        "failedToCreateDubLink": "Gagal membuat tautan Dub",
+        "couldntLoadLinks": "Tidak dapat memuat tautan Dub Anda. Coba lagi."
       },
       "emailForm": {
         "recipientEmail": "Email penerima *",
@@ -2351,7 +2352,8 @@
         "search": "Cari",
         "loadMore": "Muat lagi",
         "searchDriveFilesAndFolders": "Cari file dan folder Drive",
-        "failedToConnectGoogleDrive": "Gagal menghubungkan Google Drive"
+        "failedToConnectGoogleDrive": "Gagal menghubungkan Google Drive",
+        "couldntLoadFiles": "Tidak dapat memuat file Google Drive Anda. Coba lagi."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Mengunggah…",
         "uploadFailed": "Gagal mengunggah."
+      },
+      "requestErrors": {
+        "network": "Tidak dapat terhubung ke QRdx. Periksa koneksi Anda lalu coba lagi.",
+        "unknown": "Terjadi kesalahan. Coba lagi."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Orang yang mencentang kotak persetujuan akan berlangganan daftar ini, dan pengaturan opt-in daftar itu sendiri menentukan apakah Klaviyo lebih dulu meminta mereka mengonfirmasi lewat email. Formulir tanpa kotak persetujuan yang dipetakan membuat atau memperbarui profil dan tidak berlangganankan siapa pun. Orang yang telah berhenti berlangganan tidak akan pernah berlangganan kembali.",
           "klaviyoCustomPropertyHelp": "Pertanyaan yang dikirim sebagai properti kustom diberi nama sesuai labelnya, jadi mengganti nama pertanyaan nanti akan membuat properti baru di Klaviyo. Nomor telepon yang tidak dalam format internasional (tanda + dan kode negara) juga disimpan sebagai properti kustom.",
           "couldntLoadKlaviyoLists": "Tidak dapat memuat daftar Klaviyo Anda.",
-          "klaviyoListMissing": "QRdx tidak dapat menemukan daftar yang digunakan sinkronisasi ini di akun Klaviyo Anda. Daftar tersebut mungkin telah dihapus di Klaviyo: pilih daftar lain, lalu simpan."
+          "klaviyoListMissing": "QRdx tidak dapat menemukan daftar yang digunakan sinkronisasi ini di akun Klaviyo Anda. Daftar tersebut mungkin telah dihapus di Klaviyo: pilih daftar lain, lalu simpan.",
+          "couldntLoad": "Tidak dapat memuat pengaturan ini. Coba lagi.",
+          "couldntLoadAudiences": "Tidak dapat memuat audiens Mailchimp Anda."
         },
         "segmentPanel": {
           "title": "Kirim ke Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "Tempel URL webhook masuk Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Tempel URL webhook Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Anda telah keluar. Masuk lalu coba lagi.",
+    "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.",
+    "tooLarge": "Permintaan itu terlalu besar.",
+    "invalidRequest": "QRdx tidak dapat membaca permintaan itu. Muat ulang halaman lalu coba lagi.",
+    "unknown": "Terjadi kesalahan. Coba lagi.",
+    "unknownIntegration": "QRdx tidak memiliki integrasi dengan nama itu.",
+    "notConfigured": "{name} belum disiapkan di server ini.",
+    "devDisabled": "Panggilan ke alat terhubung dinonaktifkan di luar produksi. Atur {variable} untuk mencobanya, atau buka halaman dengan {mock} untuk data contoh.",
+    "confirmFirst": "Konfirmasi dulu bahwa ini Anda, lalu coba lagi.",
+    "connectFailed": "Tidak dapat memulai penghubungan {name}. Coba lagi.",
+    "statusFailed": "Tidak dapat memeriksa koneksi. Coba lagi.",
+    "disconnectFailed": "Tidak dapat memutuskan {name}. Coba lagi.",
+    "notConnected": "{name} belum terhubung.",
+    "reconnect": "Hubungkan ulang {name} di Pengaturan → Integrasi.",
+    "connectFirst": "Hubungkan akun terlebih dahulu.",
+    "reconnectFirst": "Hubungkan ulang akun terlebih dahulu.",
+    "notContentSource": "Integrasi itu tidak mengambil konten.",
+    "notShortLink": "Integrasi itu tidak membuat tautan pendek.",
+    "notFilePicker": "Integrasi itu tidak memilih file.",
+    "notResponseSink": "Integrasi itu tidak menerima respons formulir.",
+    "notDataOut": "QRdx tidak mengirim data ke integrasi itu.",
+    "noOptions": "Integrasi itu tidak memiliki opsi di sini.",
+    "noTestEvent": "Integrasi itu tidak memiliki peristiwa uji.",
+    "bulkExportShopify": "Ekspor massal tersedia untuk Shopify.",
+    "unknownContentType": "QRdx tidak mengenali jenis konten itu.",
+    "codeNotFound": "Kode itu tidak ditemukan.",
+    "exportFirst": "Ekspor pemindaian ke spreadsheet terlebih dahulu.",
+    "otherWorkspace": "Spreadsheet itu milik ruang kerja lain. Beralihlah ke ruang kerja tersebut, atau ekspor lagi di sini.",
+    "pickAudience": "Pilih audiens.",
+    "pickAudienceAgain": "Audiens itu tidak dapat digunakan. Pilih lagi.",
+    "pickList": "Pilih sebuah daftar.",
+    "eventNames": "Beri setiap acara nama hingga {max, number} karakter.",
+    "syncNotOn": "Sinkronisasi belum aktif.",
+    "domainNotInAccount": "Domain itu tidak ada di akun Anda.",
+    "dubLinkRequired": "Pilih tautan Dub terlebih dahulu.",
+    "dubLinkInvalid": "Periksa detail tautan lalu coba lagi.",
+    "dubLinksFailed": "Tautan Dub Anda tidak dapat dimuat. Coba lagi.",
+    "dubCreateFailed": "Tautan Dub tidak dapat dibuat. Coba lagi.",
+    "dubUpdateFailed": "Tautan Dub tidak dapat diperbarui. Coba lagi.",
+    "dubArchiveFailed": "Tautan Dub tidak dapat diarsipkan. Coba lagi.",
+    "dubAnalyticsFailed": "Analitik tautan dari Dub tidak dapat dimuat. Coba lagi.",
+    "driveFilesFailed": "File Google Drive Anda tidak dapat dimuat. Coba lagi.",
+    "provider": {
+      "unauthorized": "{name} menolak kredensial yang tersimpan. Hubungkan kembali akunnya.",
+      "forbidden": "{name} tidak mengizinkan hal ini untuk akun atau paket Anda.",
+      "not_found": "{name} tidak menemukan item tersebut.",
+      "conflict": "{name} melaporkan adanya konflik.",
+      "rate_limited": "{name} membatasi jumlah permintaan. Coba lagi satu menit lagi.",
+      "upgrade_required": "{name} memerlukan paket berbayar untuk ini.",
+      "bad_request": "{name} menolak permintaan tersebut.",
+      "server": "{name} mengalami galat server. Coba lagi nanti.",
+      "network": "{name} tidak dapat dijangkau. Periksa koneksi Anda lalu coba lagi."
     }
   },
   "codeBuilder": {

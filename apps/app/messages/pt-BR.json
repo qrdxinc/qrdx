@@ -2304,7 +2304,8 @@
         "searchLinks": "Buscar links…",
         "failedToConnectDub": "Falha ao conectar o Dub",
         "dubLinkCreated": "Link Dub criado",
-        "failedToCreateDubLink": "Falha ao criar o link Dub"
+        "failedToCreateDubLink": "Falha ao criar o link Dub",
+        "couldntLoadLinks": "Não foi possível carregar seus links do Dub. Tente de novo."
       },
       "emailForm": {
         "recipientEmail": "E-mail do destinatário *",
@@ -2351,7 +2352,8 @@
         "search": "Buscar",
         "loadMore": "Carregar mais",
         "searchDriveFilesAndFolders": "Buscar arquivos e pastas do Drive",
-        "failedToConnectGoogleDrive": "Falha ao conectar o Google Drive"
+        "failedToConnectGoogleDrive": "Falha ao conectar o Google Drive",
+        "couldntLoadFiles": "Não foi possível carregar seus arquivos do Google Drive. Tente de novo."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Enviando…",
         "uploadFailed": "Falha no envio."
+      },
+      "requestErrors": {
+        "network": "Não foi possível conectar ao QRdx. Verifique sua conexão e tente de novo.",
+        "unknown": "Algo deu errado. Tente de novo."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Quem marca a caixa de consentimento é inscrito nesta lista, e a configuração de opt-in da própria lista define se o Klaviyo pede antes uma confirmação por e-mail. Formulários sem caixa de consentimento mapeada criam ou atualizam perfis e não inscrevem ninguém. Quem cancelou a inscrição nunca é inscrito de novo.",
           "klaviyoCustomPropertyHelp": "Uma pergunta enviada como propriedade personalizada recebe o nome do seu rótulo, então renomear a pergunta depois cria uma nova propriedade no Klaviyo. Um número de telefone que não esteja no formato internacional (um + e o código do país) também é mantido como propriedade personalizada.",
           "couldntLoadKlaviyoLists": "Não foi possível carregar suas listas do Klaviyo.",
-          "klaviyoListMissing": "O QRdx não encontra, na sua conta do Klaviyo, a lista que essa sincronização usa. Ela pode ter sido excluída no Klaviyo: escolha outra lista e depois salve."
+          "klaviyoListMissing": "O QRdx não encontra, na sua conta do Klaviyo, a lista que essa sincronização usa. Ela pode ter sido excluída no Klaviyo: escolha outra lista e depois salve.",
+          "couldntLoad": "Não foi possível carregar essas configurações. Tente de novo.",
+          "couldntLoadAudiences": "Não foi possível carregar seus públicos do Mailchimp."
         },
         "segmentPanel": {
           "title": "Enviar para o Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "Cole a URL de um webhook de entrada do Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Cole a URL de um webhook do Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Você saiu da conta. Entre de novo e tente outra vez.",
+    "rateLimited": "Muitas solicitações. Aguarde um instante e tente de novo.",
+    "tooLarge": "Essa solicitação é grande demais.",
+    "invalidRequest": "O QRdx não conseguiu ler essa solicitação. Recarregue a página e tente de novo.",
+    "unknown": "Algo deu errado. Tente de novo.",
+    "unknownIntegration": "O QRdx não tem nenhuma integração com esse nome.",
+    "notConfigured": "{name} não está configurado neste servidor.",
+    "devDisabled": "As chamadas às ferramentas conectadas ficam desativadas fora de produção. Defina {variable} para testá-las ou abra a página com {mock} para ver dados de exemplo.",
+    "confirmFirst": "Confirme primeiro que é você e tente de novo.",
+    "connectFailed": "Não foi possível iniciar a conexão com {name}. Tente de novo.",
+    "statusFailed": "Não foi possível verificar a conexão. Tente de novo.",
+    "disconnectFailed": "Não foi possível desconectar {name}. Tente de novo.",
+    "notConnected": "{name} não está conectado.",
+    "reconnect": "Reconecte {name} em Configurações → Integrações.",
+    "connectFirst": "Conecte a conta primeiro.",
+    "reconnectFirst": "Reconecte a conta primeiro.",
+    "notContentSource": "Essa integração não traz conteúdo.",
+    "notShortLink": "Essa integração não cria links curtos.",
+    "notFilePicker": "Essa integração não seleciona arquivos.",
+    "notResponseSink": "Essa integração não recebe respostas de formulário.",
+    "notDataOut": "O QRdx não envia dados para essa integração.",
+    "noOptions": "Essa integração não tem opções aqui.",
+    "noTestEvent": "Essa integração não tem evento de teste.",
+    "bulkExportShopify": "A exportação em massa está disponível para Shopify.",
+    "unknownContentType": "O QRdx não reconhece esse tipo de conteúdo.",
+    "codeNotFound": "Esse código não foi encontrado.",
+    "exportFirst": "Exporte as leituras para uma planilha primeiro.",
+    "otherWorkspace": "Essa planilha pertence a outro workspace. Mude para ele ou exporte de novo aqui.",
+    "pickAudience": "Escolha um público.",
+    "pickAudienceAgain": "Esse público não pode ser usado. Escolha de novo.",
+    "pickList": "Escolha uma lista.",
+    "eventNames": "Dê a cada evento um nome de até {max, number} caracteres.",
+    "syncNotOn": "A sincronização não está ativada.",
+    "domainNotInAccount": "Esse domínio não está na sua conta.",
+    "dubLinkRequired": "Escolha antes um link do Dub.",
+    "dubLinkInvalid": "Confira os dados do link e tente de novo.",
+    "dubLinksFailed": "Não foi possível carregar seus links do Dub. Tente de novo.",
+    "dubCreateFailed": "Não foi possível criar o link do Dub. Tente de novo.",
+    "dubUpdateFailed": "Não foi possível atualizar o link do Dub. Tente de novo.",
+    "dubArchiveFailed": "Não foi possível arquivar o link do Dub. Tente de novo.",
+    "dubAnalyticsFailed": "Não foi possível carregar as análises do link no Dub. Tente de novo.",
+    "driveFilesFailed": "Não foi possível carregar seus arquivos do Google Drive. Tente de novo.",
+    "provider": {
+      "unauthorized": "{name} recusou as credenciais salvas. Reconecte a conta.",
+      "forbidden": "{name} não permite isso para sua conta ou seu plano.",
+      "not_found": "{name} não encontrou esse item.",
+      "conflict": "{name} informou um conflito.",
+      "rate_limited": "{name} está limitando as solicitações. Tente de novo em um minuto.",
+      "upgrade_required": "{name} exige um plano pago para isso.",
+      "bad_request": "{name} recusou a solicitação.",
+      "server": "{name} teve um erro no servidor. Tente de novo mais tarde.",
+      "network": "Não foi possível acessar {name}. Verifique sua conexão e tente de novo."
     }
   },
   "codeBuilder": {

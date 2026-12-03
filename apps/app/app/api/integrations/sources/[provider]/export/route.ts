@@ -1,10 +1,7 @@
 import { providerWriteLimiter } from "@/lib/connected-accounts/server";
-import {
-  dataErrorResponse,
-  jsonError,
-  requireUser,
-} from "@/lib/data-connections/http";
+import { dataErrorResponse, requireUser } from "@/lib/data-connections/http";
 import { listSourceItems } from "@/lib/data-connections/server";
+import { saidJson } from "@/lib/integrations-api-text";
 
 type RouteContext = { params: Promise<{ provider: string }> };
 
@@ -25,7 +22,7 @@ function csvCell(value: string): string {
 export async function GET(_request: Request, context: RouteContext) {
   const { provider } = await context.params;
   if (provider !== "shopify") {
-    return jsonError(404, "NOT_FOUND", "Bulk export is available for Shopify.");
+    return await saidJson(404, "NOT_FOUND", "bulkExportShopify");
   }
   const user = await requireUser(
     providerWriteLimiter,

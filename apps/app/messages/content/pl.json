@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "Twórz lub aktualizuj profil w Klaviyo dla każdej odpowiedzi z formularza na Twoich hostowanych stronach i zapisuj na listę osoby, które wyrażą zgodę",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "Profile dopasowywane po adresie e-mail: bez duplikatów",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "Zapis tylko po zaznaczeniu pola zgody; obowiązuje własne ustawienie opt-in listy",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "Nigdy nie subskrybuje ponownie osób, które się wypisały",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "Dowolne pytanie jako właściwość niestandardowa, nazwana jak jego etykieta",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "Odpowiedzi z formularzy do profili",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "Każda nowa odpowiedź tworzy profil albo aktualizuje profil z tym samym adresem e-mail, uwzględniając wybrane przez Ciebie pytania. Osoby, które zaznaczą pole zgody, są też zapisywane na wybraną przez Ciebie listę.",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "Dodawaj lub aktualizuj odbiorców w audience Mailchimp na podstawie odpowiedzi z formularzy, z tagami i zgodą",
@@ -3676,12 +3718,6 @@
     "text": "Zgoda: subskrypcja tylko po zaznaczeniu pola, w przeciwnym razie double opt-in",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "Nigdy nie subskrybuje ponownie osób, które się wypisały",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",

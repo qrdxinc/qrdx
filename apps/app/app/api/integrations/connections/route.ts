@@ -10,6 +10,7 @@ import { getSessionUserId } from "@/lib/connected-accounts/server";
 import { getIntegrationAvailability } from "@/lib/integration-availability";
 import { isVisible, setupNeeded } from "@/lib/integration-availability-rules";
 import { isIntegrationConfigured } from "@/lib/integration-oauth";
+import { saidJson } from "@/lib/integrations-api-text";
 
 const PROVIDERS = [...SHORT_LINK_PROVIDERS, ...FILE_PICKER_PROVIDERS];
 
@@ -22,7 +23,7 @@ const PROVIDERS = [...SHORT_LINK_PROVIDERS, ...FILE_PICKER_PROVIDERS];
 export async function GET() {
   const userId = await getSessionUserId();
   if (!userId) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return await saidJson(401, undefined, "signedOut");
   }
 
   const rows = await db

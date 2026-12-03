@@ -33,6 +33,7 @@ import { toast } from "sonner";
 import { LoadMore } from "@/components/load-more";
 import { apiFetch } from "@/lib/api-fetch";
 import { useCursorList } from "@/lib/hooks/use-cursor-list";
+import { withPageLocale } from "@/lib/i18n/page-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import type { CursorPage } from "@/lib/keyset-cursor";
 import { soundEvent } from "@/lib/sound/emit";
@@ -169,6 +170,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
         });
         const response = await apiFetch(
           `/api/integrations/dub/links/${encodeURIComponent(link.id)}/analytics?${params}`,
+          { headers: withPageLocale() },
         );
 
         if (!response.ok) {

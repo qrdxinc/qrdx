@@ -41,6 +41,7 @@ import {
 import { apiFetch } from "@/lib/api-fetch";
 import { useDubIntegration } from "@/lib/hooks/use-dub-integration";
 import { useIntegrationAvailability } from "@/lib/hooks/use-integration-availability";
+import { withPageLocale } from "@/lib/i18n/page-locale";
 import { isHiddenIn, needsSetupIn } from "@/lib/integration-availability-view";
 import type { DubshFormData } from "@/lib/validations/qr-content";
 import { dubshSchema } from "@/lib/validations/qr-content";
@@ -138,11 +139,13 @@ export function DubshForm() {
     setIsConnecting(true);
 
     try {
-      const response = await apiFetch("/api/integrations/dub?action=connect");
+      const response = await apiFetch("/api/integrations/dub?action=connect", {
+        headers: withPageLocale(),
+      });
 
       if (!response.ok) {
         const body = await response.json().catch(() => null);
-        throw new Error(body?.error ?? "Failed to start Dub connection");
+        throw new Error(body?.error ?? t("failedToConnectDub"));
       }
 
       const data = await response.json();
@@ -151,7 +154,7 @@ export function DubshForm() {
         return;
       }
 
-      throw new Error("Dub did not return an authorization URL");
+      throw new Error(t("failedToConnectDub"));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("failedToConnectDub"));
       setIsConnecting(false);
@@ -177,7 +180,9 @@ export function DubshForm() {
       toast.success(t("dubLinkCreated"));
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : t("failedToCreateDubLink"),
+        err instanceof Error && err.message
+          ? err.message
+          : t("failedToCreateDubLink"),
       );
     }
   };
@@ -271,10 +276,10 @@ export function DubshForm() {
 
   return (
     <div className="space-y-3">
-      {error && (
+      {error !== null && (
         <Alert variant="destructive">
           <InfoCircle />
-          <AlertDescription>{error}</AlertDescription>
+          <AlertDescription>{error || t("couldntLoadLinks")}</AlertDescription>
         </Alert>
       )}
 

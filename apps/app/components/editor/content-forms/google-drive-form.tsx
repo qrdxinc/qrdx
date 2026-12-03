@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { apiFetch } from "@/lib/api-fetch";
 import { useGoogleDriveIntegration } from "@/lib/hooks/use-google-drive-integration";
 import { useIntegrationAvailability } from "@/lib/hooks/use-integration-availability";
+import { withPageLocale } from "@/lib/i18n/page-locale";
 import { isHiddenIn, needsSetupIn } from "@/lib/integration-availability-view";
 import type { GoogleDriveFormData } from "@/lib/validations/qr-content";
 import { googleDriveSchema } from "@/lib/validations/qr-content";
@@ -99,13 +100,12 @@ export function GoogleDriveForm() {
     try {
       const response = await apiFetch(
         "/api/integrations/google-drive?action=connect",
+        { headers: withPageLocale() },
       );
 
       if (!response.ok) {
         const body = await response.json().catch(() => null);
-        throw new Error(
-          body?.error ?? "Failed to start Google Drive connection",
-        );
+        throw new Error(body?.error ?? t("failedToConnectGoogleDrive"));
       }
 
       const data = await response.json();
@@ -114,7 +114,7 @@ export function GoogleDriveForm() {
         return;
       }
 
-      throw new Error("Google Drive did not return an authorization URL");
+      throw new Error(t("failedToConnectGoogleDrive"));
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : t("failedToConnectGoogleDrive"),
@@ -207,7 +207,11 @@ export function GoogleDriveForm() {
             </Button>
           </div>
 
-          {error && <p className="text-destructive text-xs">{error}</p>}
+          {error !== null && (
+            <p className="text-destructive text-xs">
+              {error || t("couldntLoadFiles")}
+            </p>
+          )}
 
           <div className="max-h-64 space-y-1 overflow-y-auto">
             {isLoading && files.length === 0 ? (

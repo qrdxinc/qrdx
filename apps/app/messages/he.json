@@ -2304,7 +2304,8 @@
         "searchLinks": "חיפוש קישורים…",
         "failedToConnectDub": "החיבור ל-Dub נכשל",
         "dubLinkCreated": "קישור Dub נוצר",
-        "failedToCreateDubLink": "יצירת קישור Dub נכשלה"
+        "failedToCreateDubLink": "יצירת קישור Dub נכשלה",
+        "couldntLoadLinks": "לא ניתן לטעון את קישורי Dub שלך. נסה שוב."
       },
       "emailForm": {
         "recipientEmail": "אימייל הנמען *",
@@ -2351,7 +2352,8 @@
         "search": "חיפוש",
         "loadMore": "טעינת עוד",
         "searchDriveFilesAndFolders": "חיפוש קבצים ותיקיות ב-Drive",
-        "failedToConnectGoogleDrive": "החיבור ל-Google Drive נכשל"
+        "failedToConnectGoogleDrive": "החיבור ל-Google Drive נכשל",
+        "couldntLoadFiles": "לא ניתן לטעון את הקבצים שלך מ-Google Drive. נסה שוב."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "מעלה…",
         "uploadFailed": "ההעלאה נכשלה."
+      },
+      "requestErrors": {
+        "network": "לא ניתן להתחבר ל-QRdx. בדוק את החיבור ונסה שוב.",
+        "unknown": "משהו השתבש. נסה שוב."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "אנשים שמסמנים את תיבת ההסכמה נרשמים לרשימה הזו, והגדרת ההרשמה של הרשימה עצמה קובעת אם Klaviyo יבקש מהם קודם לאשר באימייל. טפסים ללא תיבת הסכמה ממופה יוצרים או מעדכנים פרופילים ולא רושמים אף אחד. אנשים שביטלו את ההרשמה לא יירשמו מחדש לעולם.",
           "klaviyoCustomPropertyHelp": "שאלה שנשלחת כמאפיין מותאם אישית מקבלת את שמה לפי התווית שלה, ולכן שינוי שם השאלה בהמשך יוצר מאפיין חדש ב-Klaviyo. גם מספר טלפון שאינו בפורמט בינלאומי (+ וקידומת המדינה) נשמר כמאפיין מותאם אישית.",
           "couldntLoadKlaviyoLists": "לא ניתן לטעון את רשימות Klaviyo שלך.",
-          "klaviyoListMissing": "QRdx לא מוצא את הרשימה שהסנכרון הזה משתמש בה בחשבון Klaviyo שלך. ייתכן שהיא נמחקה ב-Klaviyo: יש לבחור רשימה אחרת ואז לשמור."
+          "klaviyoListMissing": "QRdx לא מוצא את הרשימה שהסנכרון הזה משתמש בה בחשבון Klaviyo שלך. ייתכן שהיא נמחקה ב-Klaviyo: יש לבחור רשימה אחרת ואז לשמור.",
+          "couldntLoad": "לא ניתן לטעון את ההגדרות האלה. נסה שוב.",
+          "couldntLoadAudiences": "לא ניתן לטעון את הקהלים שלך ב-Mailchimp."
         },
         "segmentPanel": {
           "title": "שליחה ל-Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "יש להדביק כתובת URL של Webhook נכנס של Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "יש להדביק כתובת URL של Webhook של Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "יצאת מהחשבון. יש להתחבר ולנסות שוב.",
+    "rateLimited": "יותר מדי בקשות. יש להמתין רגע ולנסות שוב.",
+    "tooLarge": "הבקשה גדולה מדי.",
+    "invalidRequest": "QRdx לא הצליח לקרוא את הבקשה. יש לרענן את הדף ולנסות שוב.",
+    "unknown": "משהו השתבש. יש לנסות שוב.",
+    "unknownIntegration": "ב-QRdx אין אינטגרציה בשם הזה.",
+    "notConfigured": "{name} לא הוגדר בשרת הזה.",
+    "devDisabled": "קריאות לכלים מחוברים כבויות מחוץ לסביבת ייצור. יש להגדיר את {variable} כדי לנסות אותן, או לפתוח את הדף עם {mock} לנתוני דוגמה.",
+    "confirmFirst": "יש לאשר קודם שזה אתה ואז לנסות שוב.",
+    "connectFailed": "לא ניתן היה להתחיל לחבר את {name}. יש לנסות שוב.",
+    "statusFailed": "לא ניתן היה לבדוק את החיבור. יש לנסות שוב.",
+    "disconnectFailed": "לא ניתן היה לנתק את {name}. יש לנסות שוב.",
+    "notConnected": "{name} לא מחובר.",
+    "reconnect": "יש לחבר מחדש את {name} בהגדרות ← אינטגרציות.",
+    "connectFirst": "יש לחבר קודם את החשבון.",
+    "reconnectFirst": "יש לחבר מחדש קודם את החשבון.",
+    "notContentSource": "האינטגרציה הזו לא מביאה תוכן.",
+    "notShortLink": "האינטגרציה הזו לא יוצרת קישורים קצרים.",
+    "notFilePicker": "האינטגרציה הזו לא בוחרת קבצים.",
+    "notResponseSink": "האינטגרציה הזו לא מקבלת תגובות לטפסים.",
+    "notDataOut": "QRdx לא שולח נתונים לאינטגרציה הזו.",
+    "noOptions": "לאינטגרציה הזו אין אפשרויות כאן.",
+    "noTestEvent": "לאינטגרציה הזו אין אירוע בדיקה.",
+    "bulkExportShopify": "ייצוא בכמות גדולה זמין ל-Shopify.",
+    "unknownContentType": "QRdx לא מכיר את סוג התוכן הזה.",
+    "codeNotFound": "הקוד לא נמצא.",
+    "exportFirst": "יש לייצא קודם סריקות לגיליון.",
+    "otherWorkspace": "הגיליון הזה שייך לסביבת עבודה אחרת. יש לעבור אליה, או לייצא שוב כאן.",
+    "pickAudience": "יש לבחור קהל.",
+    "pickAudienceAgain": "אי אפשר להשתמש בקהל הזה. יש לבחור אותו שוב.",
+    "pickList": "יש לבחור רשימה.",
+    "eventNames": "יש לתת לכל אירוע שם באורך של עד {max, number} תווים.",
+    "syncNotOn": "הסנכרון אינו פעיל.",
+    "domainNotInAccount": "הדומיין הזה אינו בחשבון שלך.",
+    "dubLinkRequired": "יש לבחור קישור Dub קודם.",
+    "dubLinkInvalid": "יש לבדוק את פרטי הקישור ולנסות שוב.",
+    "dubLinksFailed": "לא ניתן לטעון את קישורי Dub שלך. יש לנסות שוב.",
+    "dubCreateFailed": "לא ניתן ליצור את קישור Dub. יש לנסות שוב.",
+    "dubUpdateFailed": "לא ניתן לעדכן את קישור Dub. יש לנסות שוב.",
+    "dubArchiveFailed": "לא ניתן להעביר את קישור Dub לארכיון. יש לנסות שוב.",
+    "dubAnalyticsFailed": "לא ניתן לטעון מ-Dub את נתוני הניתוח של הקישור. יש לנסות שוב.",
+    "driveFilesFailed": "לא ניתן לטעון את קובצי Google Drive שלך. יש לנסות שוב.",
+    "provider": {
+      "unauthorized": "{name} דחה את פרטי הגישה השמורים. יש לחבר את החשבון מחדש.",
+      "forbidden": "{name} אינו מתיר זאת עבור החשבון או התוכנית שלך.",
+      "not_found": "{name} לא מצא את הפריט הזה.",
+      "conflict": "{name} דיווח על התנגשות.",
+      "rate_limited": "{name} מגביל את קצב הבקשות. יש לנסות שוב בעוד דקה.",
+      "upgrade_required": "{name} דורש תוכנית בתשלום לפעולה הזו.",
+      "bad_request": "{name} דחה את הבקשה.",
+      "server": "אירעה שגיאת שרת ב-{name}. יש לנסות שוב מאוחר יותר.",
+      "network": "לא ניתן להתחבר אל {name}. יש לבדוק את החיבור ולנסות שוב."
     }
   },
   "codeBuilder": {

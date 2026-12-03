@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDubClient, getDubIntegration } from "@/lib/integrations";
+import { apiText, saidJson } from "@/lib/integrations-api-text";
 
 const MAX_PAGE_SIZE = 100;
 
@@ -45,7 +46,7 @@ async function getActiveDubClient() {
 
   if (!session?.user?.id) {
     return {
-      error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
+      error: await saidJson(401, undefined, "signedOut"),
     };
   }
 
@@ -53,10 +54,7 @@ async function getActiveDubClient() {
 
   if (integration?.status !== "active") {
     return {
-      error: NextResponse.json(
-        { error: "Dub integration not connected" },
-        { status: 404 },
-      ),
+      error: await saidJson(404, undefined, "notConnected", { name: "Dub" }),
     };
   }
 
@@ -103,10 +101,7 @@ export async function GET(request: Request) {
     });
   } catch (error) {
     console.error("Error fetching Dub links:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch Dub links" },
-      { status: 500 },
-    );
+    return await saidJson(500, undefined, "dubLinksFailed");
   }
 }
 
@@ -120,7 +115,10 @@ export async function POST(request: Request) {
 
     if (!validation.success) {
       return NextResponse.json(
-        { error: "Invalid Dub link payload", details: validation.error.issues },
+        {
+          error: (await apiText())("dubLinkInvalid"),
+          details: validation.error.issues,
+        },
         { status: 400 },
       );
     }
@@ -129,10 +127,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ link }, { status: 201 });
   } catch (error) {
     console.error("Error creating Dub link:", error);
-    return NextResponse.json(
-      { error: "Failed to create Dub link" },
-      { status: 500 },
-    );
+    return await saidJson(500, undefined, "dubCreateFailed");
   }
 }
 
@@ -146,7 +141,10 @@ export async function PATCH(request: Request) {
 
     if (!validation.success) {
       return NextResponse.json(
-        { error: "Invalid Dub link payload", details: validation.error.issues },
+        {
+          error: (await apiText())("dubLinkInvalid"),
+          details: validation.error.issues,
+        },
         { status: 400 },
       );
     }
@@ -156,10 +154,7 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ link });
   } catch (error) {
     console.error("Error updating Dub link:", error);
-    return NextResponse.json(
-      { error: "Failed to update Dub link" },
-      { status: 500 },
-    );
+    return await saidJson(500, undefined, "dubUpdateFailed");
   }
 }
 
@@ -172,10 +167,7 @@ export async function DELETE(request: Request) {
     const linkId = linkIdSchema.safeParse(searchParams.get("linkId")).data;
 
     if (!linkId) {
-      return NextResponse.json(
-        { error: "Dub link ID is required" },
-        { status: 400 },
-      );
+      return await saidJson(400, undefined, "dubLinkRequired");
     }
 
     const link = await clientResult.dubClient.updateLink(linkId, {
@@ -184,9 +176,6 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ link });
   } catch (error) {
     console.error("Error archiving Dub link:", error);
-    return NextResponse.json(
-      { error: "Failed to archive Dub link" },
-      { status: 500 },
-    );
+    return await saidJson(500, undefined, "dubArchiveFailed");
   }
 }

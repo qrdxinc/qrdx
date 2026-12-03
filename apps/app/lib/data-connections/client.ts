@@ -9,6 +9,7 @@ import type {
 import type { SegmentRegion } from "@repo/integrations/src/integrations/segment/settings";
 import type { FormMapping } from "@repo/integrations/src/sinks/mapping";
 import { workspaceRequestHeaders } from "@/components/workspace-provider";
+import { requestErrorText, withPageLocale } from "@/lib/i18n/page-locale";
 import type { CursorPage } from "@/lib/keyset-cursor";
 import type { ScopedFormPage } from "./data";
 import {
@@ -50,17 +51,19 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(url, {
       ...init,
-      headers: { ...workspaceRequestHeaders(), ...init?.headers },
+      // The server words its errors in the page's language
+      headers: withPageLocale({
+        ...workspaceRequestHeaders(),
+        ...init?.headers,
+      }),
     });
   } catch {
-    throw new DataConnectionError(
-      "Couldn't reach QRdx. Check your connection and try again.",
-    );
+    throw new DataConnectionError(requestErrorText("network"));
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
     throw new DataConnectionError(
-      body?.error ?? body?.message ?? "Something went wrong. Try again.",
+      body?.error ?? body?.message ?? requestErrorText("unknown"),
       body?.code ?? (response.status === 401 ? "UNAUTHORIZED" : undefined),
     );
   }
