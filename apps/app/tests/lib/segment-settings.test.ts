@@ -2,7 +2,8 @@
 // names, each stream's switch (a stream's state is only written when its
 // switch changes, and turning it off writes only the switch; the worker owns
 // the rest), the test event, "Retry now" for one stream, and the panel's
-// view, which never holds the write key.
+// view, which never holds the write key. Also when saving a form-response
+// sink (HubSpot here) runs it.
 // The database is a fake that records each statement's values; fetch is
 // faked too.
 
@@ -93,6 +94,7 @@ vi.mock("@/lib/data-connections/sync", () => ({
 }));
 
 const {
+  saveResponseSink,
   saveSegmentSink,
   sendSegmentTest,
   retrySync,
@@ -210,6 +212,10 @@ describe("saving Segment's settings", () => {
       });
       expect(stream.cursor?.at).toBeTruthy();
     }
+    // Run once with the save, as "Retry now" does
+    expect(state.runs).toEqual([
+      { integrationIds: ["int_1"], budgetMs: 10_000 },
+    ]);
   });
 
   it("leaves running streams to the worker when only names change", async () => {
@@ -219,6 +225,7 @@ describe("saving Segment's settings", () => {
     };
     await saveSegmentSink(SCOPE, INPUT);
     expect(lastWrite().states).toEqual({});
+    expect(state.runs).toEqual([]);
   });
 
   it("pauses only the stream turned off, writing only its switch", async () => {
@@ -234,6 +241,7 @@ describe("saving Segment's settings", () => {
     // the cursor and totals it writes
     expect(lastWrite().states).toEqual({});
     expect(switchedOff()).toEqual(["scansSync"]);
+    expect(state.runs).toEqual([]);
   });
 
   it("turns Sheets' one stream off the same way", async () => {
@@ -263,6 +271,10 @@ describe("saving Segment's settings", () => {
       attempts: 0,
       cursor: failed.cursor,
     });
+    // What waited while it was stopped goes out with the save
+    expect(state.runs).toEqual([
+      { integrationIds: ["int_1"], budgetMs: 10_000 },
+    ]);
   });
 
   it.each(["", "   ", "x".repeat(201), "Two\nlines"])(
@@ -274,6 +286,37 @@ describe("saving Segment's settings", () => {
       expect(state.writes).toEqual([]);
     },
   );
+});
+
+describe("saving a form-response sink", () => {
+  const SINK = { enabled: true, pageIds: null, forms: {} };
+
+  it('runs a stream saved out of "Stopped", so what waited goes out now', async () => {
+    state.metadata = {
+      sync: {
+        ...initialSyncState("org_1"),
+        status: "failed",
+        attempts: 1,
+        lastError: "the request was rejected (HTTP 400)",
+      },
+    };
+    await saveResponseSink(SCOPE, "hubspot", SINK);
+    expect(lastWrite().states.sync).toMatchObject({
+      status: "idle",
+      attempts: 0,
+      lastError: null,
+    });
+    expect(state.runs).toEqual([
+      { integrationIds: ["int_1"], budgetMs: 10_000 },
+    ]);
+  });
+
+  it("leaves a running stream to the worker, and runs nothing when it's turned off", async () => {
+    state.metadata = { sync: { ...initialSyncState("org_1"), status: "ok" } };
+    await saveResponseSink(SCOPE, "hubspot", SINK);
+    await saveResponseSink(SCOPE, "hubspot", { ...SINK, enabled: false });
+    expect(state.runs).toEqual([]);
+  });
 });
 
 describe("the test event", () => {

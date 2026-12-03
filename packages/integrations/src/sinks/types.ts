@@ -123,6 +123,14 @@ export interface SyncState {
   status: SyncStatus;
   /** Safe text: provider + code, never tokens or personal data */
   lastError: string | null;
+  /**
+   * The failure's code when `lastError` is the generic wording for it (no
+   * provider detail), so the dashboard can say it in the reader's language:
+   * a SyncErrorCode, or another code older or newer code wrote.
+   */
+  lastErrorCode?: string | null;
+  /** The HTTP status that goes with `lastErrorCode`, if any */
+  lastErrorStatus?: number | null;
   lastAttemptAt: string | null;
   lastSuccessAt: string | null;
   /** Totals since the stream was turned on */

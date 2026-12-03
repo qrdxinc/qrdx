@@ -330,6 +330,18 @@ export async function saveResponseSink(
     scope.organizationId,
   );
   await patchSettings(connection.id, metadata, patch, sync ? { sync } : {});
+  // Turned on, or saved out of "Stopped" (a list picked again, a field
+  // fixed): what waited goes out now, like "Retry now", so the panel shows
+  // how it went instead of waiting for the next response or the worker.
+  if (sync && sync !== OFF) await runSavedStreams(connection.id);
+}
+
+/** Runs a connection's streams after a save turned one on (never throws). */
+function runSavedStreams(integrationId: string) {
+  return runIntegrationSyncs({
+    integrationIds: [integrationId],
+    budgetMs: 10_000,
+  });
 }
 
 /**
@@ -396,6 +408,9 @@ export async function saveSegmentSink(
     { region: input.region, scanEvent, responseEvent },
     states,
   );
+  if (Object.values(states).some((state) => state !== OFF)) {
+    await runSavedStreams(connection.id);
+  }
 }
 
 /**
