@@ -1142,6 +1142,13 @@
           "invalid": "无效的值"
         },
         "checkAnswer": "请再检查一下这个答案。"
+      },
+      "consent": {
+        "cookiesOnThisPage": "此页面上的 Cookie",
+        "theOwnerOfThisPage": "此页面的所有者使用 {tools} 来统计访问量并投放广告。只有在您接受后，这些工具才会设置 Cookie。",
+        "decline": "拒绝",
+        "accept": "接受",
+        "cookieSettings": "Cookie 设置"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "来，扫一下",
       "home": "返回首页",
       "playground": "打开 Playground",
-      "docs": "文档"
+      "docs": "文档",
+      "pageTitle": "页面未找到"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "取消",
           "productionServer": "生产服务器",
           "creating": "创建中…",
-          "createKey": "创建密钥"
+          "createKey": "创建密钥",
+          "accessOptions": {
+            "full": {
+              "label": "完全访问",
+              "help": "创建和修改二维码、钩子及转换。"
+            },
+            "read": {
+              "label": "只读",
+              "help": "读取二维码、扫描记录、主题和你的个人资料。"
+            },
+            "custom": {
+              "label": "自定义",
+              "help": "自行选择权限范围。"
+            }
+          },
+          "expiryDays": "{days, plural, one {# 天} other {# 天}}",
+          "expiryOneYear": "1 年",
+          "checkTheForm": "请检查表单。"
         },
         "developersView": {
           "oauthApps": "OAuth 应用",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · 显示 UTC",
           "utcShowLocal": "UTC · 显示 {local}"
+        },
+        "charts": {
+          "scans": "扫描"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "新标签：{value}。",
             "auto": "自动",
             "rowsWithProblemsAreSkipped": "有问题的行将被跳过。",
-            "sentImportChunkSizeAt": "每次发送 {IMPORT_CHUNK_SIZE}，可随时暂停和继续。"
+            "sentImportChunkSizeAt": "每次发送 {IMPORT_CHUNK_SIZE}，可随时暂停和继续。",
+            "fields": {
+              "destination": "目标网址",
+              "title": "标题",
+              "folder": "文件夹",
+              "tags": "标签",
+              "slug": "短链后缀"
+            }
           },
           "issues": {
             "destinationMissing": "缺少目标网址",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "未命名{typeLabel}"
         },
         "codeTabsNav": {
-          "codeSections": "二维码分区"
+          "codeSections": "二维码分区",
+          "tabs": {
+            "overview": "概览",
+            "analytics": "分析",
+            "settings": "设置"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label}已更改",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "暂无更改。编辑此二维码后，之前的设置会显示在这里。",
           "actorChangedOn": "<strong>{actor}</strong> <muted>修改于 {changeWhen}</muted>",
           "showingTheLatestShownOf": "显示最近 {SHOWN, number} 个版本，共 {total, number} 个。每个二维码最多保留 100 个版本。",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "类型",
+            "destinationUrl": "目标地址",
+            "title": "标题",
+            "style": "二维码样式",
+            "domainId": "短链接域名",
+            "startsAt": "开始日期",
+            "expiresAt": "到期日期",
+            "scanLimit": "扫描次数上限",
+            "fallbackUrl": "备用 URL",
+            "hasPassword": "密码",
+            "routing": "跳转规则",
+            "utm": "UTM 参数",
+            "pixels": "跟踪像素"
+          },
+          "empty": {
+            "title": "无标题",
+            "domainId": "默认短链接",
+            "scanLimit": "无限制",
+            "none": "无"
+          }
         },
         "historyRestoreButton": {
           "restore": "恢复",
@@ -5953,7 +6014,11 @@
           "cancel": "取消",
           "theShortLinkChangesWith": "短链接会随域名变化，因此之后请重新下载二维码。",
           "restoring": "正在恢复...",
-          "restoreVersion": "恢复此版本"
+          "restoreVersion": "恢复此版本",
+          "versionRestored": "已恢复版本",
+          "nothingToRestore": "没有可恢复的内容",
+          "restoredList": "已恢复：{list}。",
+          "keptAsIs": "保持不变：{list}（密码不会保存在历史记录中；部分设置需要付费方案或已验证的域名）。"
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} 是此二维码还是网站链接时保存下来的设置，托管页面不使用。如果通过“更改类型”切换回去，将重新生效。} other {{names} 是此二维码还是网站链接时保存下来的设置，托管页面不使用。如果通过“更改类型”切换回去，将重新生效。}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "已暂停：扫描将跳转到你的备用 URL 或一个中性页面。",
           "liveAndPasswordProtected": "已上线，并受密码保护。",
           "liveEveryScanGoesThrough": "已上线：每次扫描都会正常通过。",
-          "reachedItsLimitOfValue": "已达到 {value} 次扫描的上限。"
+          "reachedItsLimitOfValue": "已达到 {value} 次扫描的上限。",
+          "status": {
+            "live": "生效中",
+            "paused": "已暂停",
+            "scheduled": "已计划",
+            "ended": "已结束",
+            "scanLimit": "已达扫描上限"
+          },
+          "startsOn": "<when></when>开始。在此之前，扫描会显示“尚未生效”页面。",
+          "endedOn": "<when></when>结束。",
+          "enterAValidDate": "请输入有效的日期和时间",
+          "scanLimitWholeNumber": "扫描次数上限必须是大于 0 的整数",
+          "starts": "开始",
+          "ends": "结束"
         },
         "lifecyclePanel": {
           "accessSchedule": "访问与时间安排"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "追踪像素（{value}）包含在 {value2} 中。",
           "saving": "正在保存…",
           "save": "保存",
-          "trackingSettingsSaved": "追踪设置已保存"
+          "trackingSettingsSaved": "追踪设置已保存",
+          "providerIds": {
+            "ga4": "Google Analytics 4 衡量 ID",
+            "gtm": "Google Tag Manager 容器 ID",
+            "meta": "Meta（Facebook）像素 ID",
+            "tiktok": "TikTok 像素 ID",
+            "linkedin": "LinkedIn Insight Tag 合作伙伴 ID"
+          },
+          "providerHints": {
+            "gtm": "仅在页面通过你的自定义域名打开时加载。"
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "查看你的二维码在哪里被扫描，精确到约 100 米，数据来自自愿共享位置的扫描者。默认关闭；其他扫描者仍按 IP 记录国家和城市。<link>了解详情</link>",
@@ -6082,7 +6170,12 @@
           "location": "位置",
           "openInOpenstreetmap": "在 OpenStreetMap 中打开",
           "showFewer": "收起",
-          "showAllLength": "显示全部 {length} 项"
+          "showAllLength": "显示全部 {length} 项",
+          "columns": {
+            "count": "扫描次数",
+            "accuracy": "精度",
+            "last": "最近扫描"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "升级到 {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "路由规则已保存",
           "labelEnterTheAreasCenter": "{label}：请以“纬度，经度”的格式输入区域中心点，例如 40.7128, -74.0060。",
           "labelTheRadiusMustBe": "{label}：半径必须介于 100 米和 500 公里之间。",
-          "aBTest": "A/B 测试"
+          "aBTest": "A/B 测试",
+          "deviceNames": {
+            "mobile": "手机",
+            "tablet": "平板",
+            "desktop": "桌面设备",
+            "other": "其他"
+          },
+          "conditionNames": {
+            "device": "设备",
+            "os": "操作系统",
+            "country": "国家/地区",
+            "region": "地区",
+            "language": "语言",
+            "schedule": "时段",
+            "dates": "日期范围",
+            "scans": "扫描次数",
+            "geofence": "区域"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "智能应用链接（App Store / Google Play）",
+              "country": "国家/地区",
+              "language": "访客语言",
+              "businessHours": "营业时间",
+              "dateRange": "日期范围（推广活动）",
+              "firstScans": "最初几次扫描",
+              "geofence": "位于区域内（地理围栏）",
+              "abSplit": "A/B 分流",
+              "empty": "空规则"
+            },
+            "ruleNames": {
+              "appStore": "iPhone 和 iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "按国家或地区",
+              "byLanguage": "按语言",
+              "businessHours": "营业时间",
+              "campaignDates": "活动日期",
+              "firstScans": "前 {count, number} 次扫描",
+              "insideTheArea": "区域内",
+              "abTest": "A/B 测试"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "为每次扫描添加标记，以便用于 Google Analytics 和其他工具。参数会添加到每次扫描所打开的网址中（在智能路由之后），除非该网址已包含这些参数。<link>了解更多</link>",
@@ -6279,7 +6413,44 @@
           "options": "选项",
           "openingOneCreatesTheCode": "打开任意一项会先创建二维码。",
           "tryAgain": "重试",
-          "accessSchedule": "访问与排期"
+          "accessSchedule": "访问与排期",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "为扫描添加分析标记",
+              "summary": "UTM 参数会为每次扫描添加标记，便于 Google Analytics 等工具统计。"
+            },
+            "routing": {
+              "label": "路由",
+              "blurb": "按设备、国家或地区、时间",
+              "summary": "智能路由会按设备、国家或地区、语言或时间分配每次扫描的去向。"
+            },
+            "ab": {
+              "label": "A/B 测试",
+              "blurb": "在多个网址间分流扫描",
+              "summary": "A/B 测试会将扫描分流到两个或更多目标地址。"
+            },
+            "password": {
+              "label": "密码",
+              "blurb": "要求输入密码",
+              "summary": "设置密码后，访问者输入密码前无法看到目标内容。"
+            },
+            "schedule": {
+              "label": "计划",
+              "blurb": "开始和结束日期",
+              "summary": "计划会在你选定的日期自动启用和停用二维码。"
+            },
+            "pixels": {
+              "label": "像素",
+              "blurb": "加载广告像素",
+              "summary": "跟踪像素会在页面上加载你的分析和广告标签。"
+            },
+            "conversions": {
+              "label": "转化",
+              "blurb": "将销售归因到扫描",
+              "summary": "转化跟踪可将您网站上的销售归因到扫描。"
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "等待安全检查。新账户中指向某些类型地址（如短链接服务、IP 地址或仿冒域名）的链接，在上线前会由专人检查，因此在此之前该二维码处于停用状态。请暂时不要打印。如有疑问：{email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "删除 {name}",
           "on": "（开启）",
           "searchCodes": "搜索二维码",
-          "searchTitleLinkNotesOr": "搜索标题、链接、备注或标签"
+          "searchTitleLinkNotesOr": "搜索标题、链接、备注或标签",
+          "sorts": {
+            "newest": "最新优先",
+            "oldest": "最早优先",
+            "scans": "扫描最多",
+            "recent": "最近扫描",
+            "title": "标题 A–Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "暂无动态二维码",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "正在加载文件…",
           "tryAgain": "重试",
           "couldntLoadMoreFiles": "无法加载更多文件，请重试。",
-          "allFilesShown": "已显示全部文件。"
+          "allFilesShown": "已显示全部文件。",
+          "blockedFilesArentServed": "被屏蔽的文件不会在任何地方提供访问。它们要么未通过我们的上传检查，要么在被举报后已被移除。您可以删除这些文件以释放空间。"
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "通过 Business 使用白标",
           "cssLabel": "自定义 CSS",
           "cssHelp": "样式仅作用于你的页面内部。使用 <code>{pattern}</code>（例如 <code>{example}</code>）定位区块。无法从 CSS 加载图片、字体和其他文件。",
-          "cssUpgrade": "升级到 Business 以使用自定义 CSS"
+          "cssUpgrade": "升级到 Business 以使用自定义 CSS",
+          "cssErrors": {
+            "tooLong": "自定义 CSS 最多可包含 {max, number} 个字符",
+            "lessThan": "不允许使用字符 <",
+            "backslash": "不允许使用反斜杠转义",
+            "url": "不允许使用 url()：自定义 CSS 无法加载文件",
+            "imageSet": "不允许使用 image-set()",
+            "src": "不允许使用 src()",
+            "expression": "不允许使用 expression()",
+            "javascript": "不允许使用 javascript:",
+            "vbscript": "不允许使用 vbscript:",
+            "behavior": "不允许使用 behavior",
+            "mozBinding": "不允许使用 -moz-binding",
+            "unterminatedString": "字符串未结束",
+            "emptySelector": "选择器为空",
+            "nestedSelector": "不支持嵌套选择器 (&)",
+            "siblingStart": "选择器“{selector}”不能以 ~ 或 + 开头",
+            "missingBrace": "缺少 '}'",
+            "nestedRules": "不支持嵌套规则",
+            "invalidDeclaration": "无效的声明“{declaration}”",
+            "unexpectedBrace": "意外的 '}'",
+            "invalidAtRule": "无效的 at-rule",
+            "atRuleNotAllowed": "不允许使用 @{name}",
+            "invalidKeyframesName": "无效的 @keyframes 名称",
+            "expectedSelector": "应为选择器，后面紧跟 '{'",
+            "invalidKeyframeSelector": "无效的关键帧选择器“{selector}”"
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "还有 {more, number} 项",
+          "cancel": "取消",
+          "qrCode": "二维码",
+          "viewLive": "查看线上页面",
+          "putOnNfc": "写入 NFC",
+          "noQrCodeLinksTo": "目前还没有二维码指向此页面",
+          "publishedVVersion": "已发布 · v{version}",
+          "youHaveViewOnlyAccess": "你只有查看权限，因此无法在此编辑此页面。",
+          "whenYouPublishScansOf": "发布后，扫描 <span>{codeLabel}</span> 将打开此页面，已印刷的二维码保持不变。在此之前，扫描仍会打开{opensNow}。",
+          "youHaveUnpublishedChangesFrom": "此浏览器中有 {value} 的未发布更改。",
+          "restore": "恢复",
+          "discard": "放弃",
+          "thisPageWasPublishedFrom": "此页面已在其他地方发布。请重新加载，以基于最新版本继续编辑。",
+          "reload": "重新加载",
+          "blocks": "区块",
+          "design": "设计",
+          "settings": "设置",
+          "visitorsNeverSeeSampleLinks": "访客不会看到示例链接，但会看到示例文字和照片。请替换为你自己的内容，或将其删除。",
+          "removeAllSamples": "删除所有示例",
+          "thisPageStartsWithSample": "此页面一开始带有模板中的示例文字、数字和照片。分享二维码之前，请替换为你自己的内容。",
+          "thisPageIsEmptyAdd": "此页面为空。请添加第一个区块。",
+          "sample": "示例",
+          "sampleReplaceOrRemove": "示例：请替换或删除",
+          "thisBlockTypeIsNo": "此区块类型已不再提供。请将其删除后再发布。",
+          "livePreviewTapABlock": "实时预览 · 点按区块即可编辑",
+          "publishWithSamplesFromThe": "要连同模板中的示例一起发布吗？",
+          "visitorsWontSeeSampleLinks": "访客不会看到示例链接，但会看到示例文字和照片。",
+          "keepEditing": "继续编辑",
+          "publishAnyway": "仍然发布",
+          "removeSamplesAndPublish": "移除示例并发布",
+          "allPages": "所有页面",
+          "backToTheCode": "返回二维码",
+          "pageTitle": "页面标题",
+          "untitledTypelabel": "未命名{typeLabel}",
+          "publishS": "发布（⌘S）",
+          "dragToReorder": "拖动以重新排序",
+          "moveUp": "上移",
+          "moveDown": "下移",
+          "showBlock": "显示区块",
+          "hideBlock": "隐藏区块",
+          "hiddenOnThePage": "在页面上已隐藏",
+          "hide": "隐藏",
+          "duplicateBlock": "复制区块",
+          "removeBlock": "移除区块",
+          "notPublishedYet": "尚未发布",
+          "unpublishedChanges": "有未发布的更改",
+          "publishing": "正在发布...",
+          "publish": "发布",
+          "edit": "编辑",
+          "preview": "预览",
+          "undo": "撤销",
+          "someAreInBlocksYouve": "部分示例位于你已修改的区块中，请自行编辑。",
+          "scansOfThisCodeNow": "现在扫描此二维码将打开该页面。",
+          "scansNowOpenTheUpdated": "现在扫描将打开更新后的页面。",
+          "createAQrCodeFor": "为此页面创建二维码以便分享。",
+          "samplesRemovedFixTheRemaining": "示例已移除。请先修复其余问题再发布",
+          "published": "已发布",
+          "samplesOnPage": "{count, plural, other {此页面上仍有 # 个模板示例。}}",
+          "samplesStillOnPage": "{count, plural, other {页面上还有 # 个示例内容。}}",
+          "sampleKinds": {
+            "link": "示例链接：{text}",
+            "photo": "示例照片：{text}",
+            "text": "示例文字：{text}"
+          },
+          "sampleWithLink": "{line}（{link}）",
+          "blockRemoved": "已移除区块",
+          "samplesRemoved": "已移除示例",
+          "unpublishedDetail": {
+            "switching": "发布前，扫描后仍会打开{opensNow}。",
+            "notReady": "发布前，扫描后会显示“此页面尚未准备好”。",
+            "firstPublish": "发布后，您的内容才会显示在此页面上。",
+            "lastPublished": "发布前，扫描后会打开上次发布的版本。",
+            "keptInBrowser": "发布前，您的更改会保留在此浏览器中。"
+          },
+          "opensNow": {
+            "currentPage": "当前页面",
+            "currentPageTitled": "当前页面（{title}）",
+            "notFoundPage": "“未找到”页面"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "已保存的主题",
+          "useTheColorsOfYour": "在此使用您二维码主题的颜色。请先在编辑器中<link>保存主题</link>。",
+          "presets": "预设",
+          "colors": "颜色",
+          "matchColors": "匹配颜色",
+          "someTextMayBeHard": "部分文字可能不易阅读（对比度 {value}:1）。请试试“匹配颜色”。",
+          "style": "样式",
+          "background": "背景",
+          "logo": "标志",
+          "deriveTextAndCardColors": "根据背景色和强调色生成文字和卡片颜色",
+          "font": "字体",
+          "headingFont": "标题字体",
+          "cornerRadius": "圆角",
+          "buttons": "按钮",
+          "spacing": "间距",
+          "type": "类型",
+          "shape": "形状",
+          "from": "起始",
+          "to": "结束",
+          "angle": "角度",
+          "imageLink": "图片链接",
+          "darken": "变暗",
+          "texture": "纹理",
+          "logoImage": "Logo 图片",
+          "sameAsText": "与文字相同",
+          "pill": "胶囊形",
+          "square": "方形",
+          "compact": "紧凑",
+          "normal": "标准",
+          "relaxed": "宽松",
+          "solid": "纯色",
+          "gradient": "渐变",
+          "image": "图片",
+          "linear": "线性",
+          "glowFromTheTop": "顶部光晕",
+          "none": "无",
+          "grain": "颗粒",
+          "dots": "圆点",
+          "grid": "网格",
+          "colorFields": {
+            "background": "背景",
+            "foreground": "文字",
+            "primary": "强调色",
+            "primaryForeground": "强调色上的文字",
+            "muted": "卡片",
+            "mutedForeground": "次要文字"
+          },
+          "fonts": {
+            "system": "系统",
+            "rounded": "圆体",
+            "humanist": "人文体",
+            "serif": "衬线体",
+            "mono": "等宽体"
+          },
+          "presetNames": {
+            "classic": "经典",
+            "midnight": "午夜",
+            "sand": "沙色",
+            "forest": "森林",
+            "berry": "浆果",
+            "ocean": "海洋",
+            "graphite": "石墨",
+            "sunset": "日落"
+          }
+        },
+        "fields": {
+          "removeImage": "移除图片",
+          "altText": "替代文字",
+          "moveUp": "上移",
+          "moveDown": "下移",
+          "remove": "移除"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "尚未上线。",
+          "unpublishedChanges": "有未发布的更改",
+          "publishing": "正在发布...",
+          "publish": "发布"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "不发布就离开吗？",
+          "yourChangesArentLiveYet": "你的更改尚未上线：扫描后打开的仍是上次发布的页面。更改会保留在此浏览器中，你回来后可以再发布。",
+          "leave": "离开",
+          "keepEditing": "继续编辑"
+        },
+        "pageSettingsEditor": {
+          "description": "描述",
+          "shareImage": "分享图片",
+          "showInSearchEngines": "在搜索引擎中显示"
+        },
+        "addBlockMenu": {
+          "addBlock": "添加区块",
+          "noBlocksFound": "未找到区块。",
+          "searchBlocks": "搜索区块"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "地址和地图",
+              "description": "你的地址，可通过 Google Maps、Apple Maps 或 Waze 导航"
+            },
+            "apps": {
+              "label": "应用下载",
+              "description": "App Store、Google Play 和网页链接；优先显示访客所用的应用商店"
+            },
+            "audio": {
+              "label": "音频",
+              "description": "音乐、播客或语音留言，支持播放列表"
+            },
+            "button": {
+              "label": "按钮",
+              "description": "一个醒目的行动号召"
+            },
+            "contact": {
+              "label": "联系人名片",
+              "description": "姓名、电话、邮箱和“保存联系人”按钮（vCard）"
+            },
+            "coupon": {
+              "label": "优惠券",
+              "description": "带条形码的折扣码，含有效期和使用条款"
+            },
+            "details": {
+              "label": "详情",
+              "description": "标签和对应的值，以列表或方块网格显示"
+            },
+            "divider": {
+              "label": "分隔线",
+              "description": "分隔各部分的一条线"
+            },
+            "event": {
+              "label": "活动",
+              "description": "日期、时间、地点和添加到日历的链接"
+            },
+            "file-download": {
+              "label": "下载",
+              "description": "访客可保存的文件：PDF、图片、音频、视频"
+            },
+            "form": {
+              "label": "表单",
+              "description": "问题、评分、NPS 和联系方式，回复会发送到你的收件箱"
+            },
+            "gallery": {
+              "label": "图库",
+              "description": "点击可全屏查看的照片网格"
+            },
+            "header": {
+              "label": "个人资料头部",
+              "description": "照片或标志、名称和简短简介"
+            },
+            "hours": {
+              "label": "营业时间",
+              "description": "每周营业时间，带“营业中”标记"
+            },
+            "image": {
+              "label": "图片",
+              "description": "一张照片、海报或横幅"
+            },
+            "links": {
+              "label": "链接列表",
+              "description": "一组按钮，链接到你的网站、商店和社交账号"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "网络名称和密码，附复制按钮"
+            },
+            "menu": {
+              "label": "菜单",
+              "description": "按分区展示菜品或产品，含价格、照片和过敏原"
+            },
+            "payment": {
+              "label": "付款链接",
+              "description": "PayPal、Venmo、银行信息等。付款在各应用内完成"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "可阅读或下载的菜单、宣传册或手册"
+            },
+            "product": {
+              "label": "产品详情",
+              "description": "配料、过敏原、营养成分、认证和保养说明，附 GTIN"
+            },
+            "review-links": {
+              "label": "评价链接",
+              "description": "Google 等评价按钮，向所有访客显示"
+            },
+            "socials": {
+              "label": "社交图标",
+              "description": "以图标形式展示 Instagram、TikTok、LinkedIn 等"
+            },
+            "spacer": {
+              "label": "间距",
+              "description": "区块之间的空白"
+            },
+            "text": {
+              "label": "文本",
+              "description": "一个标题和一段正文"
+            },
+            "timeline": {
+              "label": "时间线",
+              "description": "按顺序列出条目：工作和学校经历、一天的日程、里程碑"
+            },
+            "video-embed": {
+              "label": "视频",
+              "description": "YouTube、Vimeo 或 Loom 视频"
+            },
+            "video-file": {
+              "label": "视频文件",
+              "description": "你上传的 MP4 或 WebM 视频"
+            },
+            "page-settings": {
+              "label": "页面设置",
+              "description": "分享预览、搜索收录和自定义 CSS"
+            }
+          },
+          "categories": {
+            "content": "内容",
+            "links": "链接与社交",
+            "media": "媒体",
+            "contact": "联系方式与位置",
+            "forms": "表单",
+            "commerce": "菜单与商务",
+            "layout": "布局"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "客户门户",
             "openThePortal": "打开门户",
             "portalLinkCopied": "已复制门户链接"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "客户品牌",
+            "seePlans": "查看套餐",
+            "noClientBranding": "无客户品牌",
+            "newClientBrand": "新建客户品牌…",
+            "deleteNameEveryPageThat": "删除 {name}？所有显示该品牌的页面都会恢复为默认样式。",
+            "cancel": "取消",
+            "delete": "删除",
+            "linkAddress": "链接地址",
+            "qrdxsAddress": "QRdx 的地址",
+            "verifyADomainInSettings": "请先在<link>设置 → 域名</link>中验证域名，即可用该域名提供此页面。",
+            "editName": "编辑 {name}",
+            "deleteName": "删除 {name}",
+            "showAClientsNameLogo": "显示客户的名称、标志和颜色，而不是 QRdx。页面不带 QRdx 标记。",
+            "showAClientsNameLogo2": "显示客户的名称、标志和颜色，而不是 QRdx。底部保留一行小字“Made with QRdx”。"
+          },
+          "brandFields": {
+            "logo": "标志",
+            "imageUrl": "图片 URL",
+            "remove": "移除",
+            "use": "使用",
+            "squareWorksBest": "建议使用正方形。",
+            "accentColor": "强调色",
+            "usedSparinglyTheChartAnd": "仅少量使用：图表和徽标图块。留空则保持单色。",
+            "cancel": "取消",
+            "logoImageUrl": "徽标图片 URL",
+            "pickTheAccentColor": "选择强调色",
+            "none": "无",
+            "noAccentColor": "无强调色",
+            "change": "更换",
+            "upload": "上传",
+            "uploadsAreCroppedToA": "上传的图片会裁剪为正方形。"
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "还没有文件夹。请在“二维码”中创建一个，把客户的二维码放进去，然后在此处共享。",
+            "folders": "文件夹",
+            "remove": "移除",
+            "cancel": "取消",
+            "saveFolders": "保存文件夹",
+            "removeEmailTheyLoseAccess": "移除 {email}？对方将立即失去访问权限。",
+            "clientsEmail": "客户邮箱",
+            "nameOptional": "姓名（选填）",
+            "foldersTheySee": "可见的文件夹",
+            "onlyTheFoldersYouTick": "仅限您勾选的文件夹。子文件夹不包含在内，除非您也勾选。",
+            "inviteClient": "邀请客户",
+            "clients": "客户",
+            "noClientsYetInviteOne": "还没有客户。请在上方邀请。",
+            "removeEmail": "移除 {email}",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "客户或公司名称",
+            "joinedAcceptedat": "{acceptedAt} 加入",
+            "invited": "已邀请",
+            "seesValue": "可查看 {value}",
+            "noFoldersSharedTheySee": "尚未共享任何文件夹：对方看到的是空门户。",
+            "valueSeesTheChangeOn": "{value} 将在下次打开页面时看到此更改。",
+            "emailCanNoLongerOpen": "{email} 无法再打开该门户。",
+            "weEmailedEmailThePortal": "我们已将门户链接发送至 {email}。",
+            "emailIsntSetUpOn": "此服务器未设置电子邮件：请自行将门户链接发送给对方。",
+            "foldersUpdated": "文件夹已更新",
+            "clientRemoved": "客户已移除",
+            "invitationSent": "邀请已发送",
+            "clientAdded": "客户已添加"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "强调色 {accent}",
+            "noAccentColor": "无强调色",
+            "portalBrandingSaved": "门户品牌设置已保存"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "保存包含您的徽标和颜色的主题",
         "inviteATeammate": "邀请一位团队成员",
         "connectACustomDomain": "连接自定义域名"
+      },
+      "helpLinks": {
+        "docs": "文档",
+        "help": "帮助中心",
+        "changelog": "更新动态",
+        "support": "联系支持"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "此加入链接已失效",
         "youreAlreadyAMemberOf": "你已经是 {name} 的成员。",
         "youreAlreadyIn": "你已经加入",
-        "joinName": "加入 {name}"
+        "joinName": "加入 {name}",
+        "goToDashboard": "前往控制台"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "用您自己的域名提供短链接。",
         "teamTitle": "邀请团队成员",
         "teamBody": "与团队成员共享二维码、页面和已保存的主题。"
+      }
+    },
+    "pageTitles": {
+      "dashboard": "控制台",
+      "workspaceSettings": "工作区设置",
+      "customDomains": "自定义域名",
+      "planAndUsage": "套餐与用量",
+      "team": "团队",
+      "webhooks": "Webhook",
+      "webhookDeliveries": "Webhook 投递记录",
+      "apiKeysAndApps": "API 密钥与应用",
+      "newOauthApp": "新建 OAuth 应用",
+      "oauthApp": "OAuth 应用",
+      "home": "首页",
+      "files": "文件",
+      "barcodes": "条形码",
+      "barcode": "条形码",
+      "chooseCodesToKeep": "选择要保留的二维码",
+      "qrCode": "二维码",
+      "useWithNfc": "配合 NFC 使用",
+      "changeType": "更改类型",
+      "importCodes": "从 CSV 导入二维码",
+      "pages": "页面",
+      "editPage": "编辑页面",
+      "formResponses": "表单回复",
+      "themes": "主题",
+      "analytics": "数据分析",
+      "settings": "设置",
+      "authorizedApps": "已授权应用",
+      "inviteFriends": "邀请好友",
+      "affiliateProgram": "联盟计划",
+      "profileAndSecurity": "个人资料与安全",
+      "notifications": "通知",
+      "joinWorkspace": "加入工作区",
+      "teamInvitation": "团队邀请",
+      "authorizeApp": "授权应用",
+      "dynamicQrCodes": "动态二维码",
+      "clientPortal": "客户门户"
+    },
+    "publicStats": {
+      "qrdxHome": "QRdx 首页",
+      "scanReport": "扫描报告",
+      "publicScanAnalytics": "公开扫描分析",
+      "dateRange": "日期范围",
+      "allTime": "全部时间",
+      "rangeDays": "{days, plural, other {# 天}}",
+      "scansAllTime": "扫描次数（全部时间）",
+      "scansLastDays": "扫描次数（最近 {days, plural, other {# 天}}）",
+      "uniqueVisitors": "独立访客",
+      "since": "自 {since, date, medium} 起",
+      "lastDays": "最近 {days, plural, other {# 天}}",
+      "scansOverTime": "扫描趋势",
+      "scansPerSince": {
+        "day": "每日扫描次数，自 {since, date, medium} 起（UTC）",
+        "week": "每周扫描次数，自 {since, date, medium} 起（UTC）",
+        "month": "每月扫描次数，自 {since, date, medium} 起（UTC）"
+      },
+      "scansPerDayLastDays": "每日扫描次数，最近 {days, plural, other {# 天}}（UTC）",
+      "unknown": "未知",
+      "noScansInThisPeriod": "此期间没有扫描",
+      "topCountries": "热门国家和地区",
+      "devices": {
+        "mobile": "手机",
+        "tablet": "平板",
+        "desktop": "桌面设备",
+        "other": "其他"
+      },
+      "devicesTitle": "设备",
+      "directScan": "直接扫描",
+      "referrers": "来源网站",
+      "eachVisitorCountsOnce": "每位访客每天只计一次。二维码创建于 {created, date, medium}。",
+      "madeWithQrdx": "由 <link>QRdx</link> 制作",
+      "page": {
+        "tooManyRequests": "请求过多",
+        "thisPageWasOpenedALot": "此页面在短时间内被大量打开。请一分钟后再试。",
+        "notFound": "未找到",
+        "scanAnalytics": "{name}：扫描分析"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "升级到 {value}",
       "upgrade": "升级"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "扫描器",
+      "title": "在线扫描二维码和条形码",
+      "description": "使用摄像头或图片，在链接打开之前先看看它会跳转到哪里。",
+      "footer": "免费 · 无需安装应用 · 无需注册"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "用一句提示词设计二维码",
+      "description": "说明二维码要打开什么、希望是什么样式。AI 会检查扫描评分，并不断修复设计，直到评分达到“优秀”。",
+      "footer": "免费账户每月包含 {limit, number} 次 AI 请求"
+    },
+    "aiArt": {
+      "label": "AI 艺术",
+      "title": "可扫描的 AI 二维码艺术",
+      "description": "用 {model} 把链接变成艺术作品：{count, number} 种风格，每一种都经过扫描检查。",
+      "footer": "免费账户每月可生成 {count, number} 个"
+    },
+    "qrArt": {
+      "label": "二维码艺术",
+      "title": "用你的 Logo 或照片制作二维码艺术",
+      "description": "在 Playground 中把 Logo 或照片融入可扫描的矢量二维码。可导出 SVG、PDF 或 EPS。"
+    },
+    "mcp": {
+      "label": "MCP 服务器",
+      "title": "在 Claude、ChatGPT 和 Cursor 中生成二维码",
+      "description": "免费的 MCP 服务器，可生成带样式的二维码、Wi-Fi、vCard 等。",
+      "footer": "免费 · 开源 · 无需账户或 API 密钥"
+    },
+    "playground": {
+      "label": "设计器",
+      "title": "设计专属二维码",
+      "description": "Logo、颜色、渐变、图案样式和边框。可下载 PNG、SVG、PDF、EPS 或 TIFF。"
     }
   }
 }

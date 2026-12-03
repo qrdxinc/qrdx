@@ -1142,6 +1142,13 @@
           "invalid": "無效的值"
         },
         "checkAnswer": "這個答案需要再檢查一下。"
+      },
+      "consent": {
+        "cookiesOnThisPage": "此頁面上的 Cookie",
+        "theOwnerOfThisPage": "此頁面的擁有者使用 {tools} 來統計訪客數與投放廣告。只有在你接受後，這些工具才會設定 Cookie。",
+        "decline": "拒絕",
+        "accept": "接受",
+        "cookieSettings": "Cookie 設定"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "來吧，掃描看看",
       "home": "回首頁",
       "playground": "開啟 Playground",
-      "docs": "文件"
+      "docs": "文件",
+      "pageTitle": "找不到頁面"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "取消",
           "productionServer": "正式環境伺服器",
           "creating": "建立中…",
-          "createKey": "建立金鑰"
+          "createKey": "建立金鑰",
+          "accessOptions": {
+            "full": {
+              "label": "完整權限",
+              "help": "可建立及變更 QR 碼、Webhook 與轉換。"
+            },
+            "read": {
+              "label": "唯讀",
+              "help": "可讀取 QR 碼、掃描記錄、主題與你的個人資料。"
+            },
+            "custom": {
+              "label": "自訂",
+              "help": "自行選擇權限範圍。"
+            }
+          },
+          "expiryDays": "{days, plural, one {# 天} other {# 天}}",
+          "expiryOneYear": "1 年",
+          "checkTheForm": "請檢查表單。"
         },
         "developersView": {
           "oauthApps": "OAuth 應用程式",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · 顯示 UTC",
           "utcShowLocal": "UTC · 顯示 {local}"
+        },
+        "charts": {
+          "scans": "掃描次數"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "新標籤：{value}。",
             "auto": "自動",
             "rowsWithProblemsAreSkipped": "有問題的列會被略過。",
-            "sentImportChunkSizeAt": "每次傳送 {IMPORT_CHUNK_SIZE} 筆，可以暫停和繼續。"
+            "sentImportChunkSizeAt": "每次傳送 {IMPORT_CHUNK_SIZE} 筆，可以暫停和繼續。",
+            "fields": {
+              "destination": "目的地網址",
+              "title": "標題",
+              "folder": "資料夾",
+              "tags": "標籤",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "缺少目標網址",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "未命名的 {typeLabel}"
         },
         "codeTabsNav": {
-          "codeSections": "QR 碼區段"
+          "codeSections": "QR 碼區段",
+          "tabs": {
+            "overview": "總覽",
+            "analytics": "分析",
+            "settings": "設定"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} 已變更",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "尚無變更。編輯此 QR 碼後，先前的設定會顯示在這裡。",
           "actorChangedOn": "<strong>{actor}</strong> <muted>於 {changeWhen} 變更</muted>",
           "showingTheLatestShownOf": "顯示最新的 {SHOWN, number} 個版本，共 {total, number} 個版本。每個 QR 碼最多保留 100 個版本。",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "類型",
+            "destinationUrl": "目的地",
+            "title": "標題",
+            "style": "QR 碼設計",
+            "domainId": "短連結網域",
+            "startsAt": "開始日期",
+            "expiresAt": "到期日期",
+            "scanLimit": "掃描上限",
+            "fallbackUrl": "備用網址",
+            "hasPassword": "密碼",
+            "routing": "導向規則",
+            "utm": "UTM 參數",
+            "pixels": "追蹤像素"
+          },
+          "empty": {
+            "title": "無標題",
+            "domainId": "預設短連結",
+            "scanLimit": "無上限",
+            "none": "無"
+          }
         },
         "historyRestoreButton": {
           "restore": "還原",
@@ -5953,7 +6014,11 @@
           "cancel": "取消",
           "theShortLinkChangesWith": "短連結會隨網域而改變，因此之後請重新下載 QR 碼。",
           "restoring": "還原中...",
-          "restoreVersion": "還原此版本"
+          "restoreVersion": "還原此版本",
+          "versionRestored": "已還原版本",
+          "nothingToRestore": "沒有可還原的內容",
+          "restoredList": "已還原：{list}。",
+          "keptAsIs": "維持原樣：{list}（密碼不會儲存在歷史紀錄中；部分設定需要付費方案或已驗證的網域）。"
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, other {{names} 是此 QR 碼還是網站連結時留下的設定。託管頁面不會使用。若用「變更類型」切換回來，就能再次生效。}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "已暫停：掃描會前往你的備用網址或中性頁面。",
           "liveAndPasswordProtected": "運作中，並受密碼保護。",
           "liveEveryScanGoesThrough": "運作中：每次掃描都會正常通過。",
-          "reachedItsLimitOfValue": "已達 {value} 次掃描的上限。"
+          "reachedItsLimitOfValue": "已達 {value} 次掃描的上限。",
+          "status": {
+            "live": "運作中",
+            "paused": "已暫停",
+            "scheduled": "已排程",
+            "ended": "已結束",
+            "scanLimit": "已達掃描上限"
+          },
+          "startsOn": "開始時間：<when></when>。在此之前，掃描會顯示「尚未啟用」頁面。",
+          "endedOn": "結束時間：<when></when>。",
+          "enterAValidDate": "請輸入有效的日期與時間",
+          "scanLimitWholeNumber": "掃描上限必須是大於 0 的整數",
+          "starts": "開始",
+          "ends": "結束"
         },
         "lifecyclePanel": {
           "accessSchedule": "存取與排程"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "追蹤像素（{value}）包含在 {value2} 中。",
           "saving": "儲存中…",
           "save": "儲存",
-          "trackingSettingsSaved": "追蹤設定已儲存"
+          "trackingSettingsSaved": "追蹤設定已儲存",
+          "providerIds": {
+            "ga4": "Google Analytics 4 評估 ID",
+            "gtm": "Google Tag Manager 容器 ID",
+            "meta": "Meta (Facebook) 像素 ID",
+            "tiktok": "TikTok 像素 ID",
+            "linkedin": "LinkedIn Insight Tag 合作夥伴 ID"
+          },
+          "providerHints": {
+            "gtm": "僅在頁面於您的自訂網域上開啟時載入。"
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "查看你的 QR 碼在哪裡被掃描，精確到約 100 公尺，資料來自選擇分享位置的掃描者。預設為關閉；其他人則維持以 IP 判斷的國家和城市。<link>運作方式</link>",
@@ -6082,7 +6170,12 @@
           "location": "位置",
           "openInOpenstreetmap": "在 OpenStreetMap 中開啟",
           "showFewer": "顯示較少",
-          "showAllLength": "顯示全部 {length} 筆"
+          "showAllLength": "顯示全部 {length} 筆",
+          "columns": {
+            "count": "掃描次數",
+            "accuracy": "精確度",
+            "last": "最近掃描"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "升級至 {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "路由規則已儲存",
           "labelEnterTheAreasCenter": "{label}：請以「緯度, 經度」的格式輸入區域中心點，例如 40.7128, -74.0060。",
           "labelTheRadiusMustBe": "{label}：半徑必須介於 100 公尺至 500 公里之間。",
-          "aBTest": "A/B 測試"
+          "aBTest": "A/B 測試",
+          "deviceNames": {
+            "mobile": "手機",
+            "tablet": "平板",
+            "desktop": "桌機",
+            "other": "其他"
+          },
+          "conditionNames": {
+            "device": "裝置",
+            "os": "作業系統",
+            "country": "國家",
+            "region": "地區",
+            "language": "語言",
+            "schedule": "時段",
+            "dates": "日期範圍",
+            "scans": "掃描次數",
+            "geofence": "區域"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "智慧應用程式連結 (App Store / Google Play)",
+              "country": "國家",
+              "language": "訪客語言",
+              "businessHours": "營業時間",
+              "dateRange": "日期範圍（活動）",
+              "firstScans": "最初幾次掃描",
+              "geofence": "位於區域內（地理圍欄）",
+              "abSplit": "A/B 分流",
+              "empty": "空白規則"
+            },
+            "ruleNames": {
+              "appStore": "iPhone 與 iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "依國家／地區",
+              "byLanguage": "依語言",
+              "businessHours": "營業時間",
+              "campaignDates": "活動期間",
+              "firstScans": "前 {count, number} 次掃描",
+              "insideTheArea": "區域內",
+              "abTest": "A/B 測試"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "為每次掃描加上標記，供 Google Analytics 及其他工具使用。除非網址已包含這些參數，否則每次掃描開啟的網址（在智慧路由之後）都會加上這些參數。<link>瞭解更多</link>",
@@ -6279,7 +6413,44 @@
           "options": "選項",
           "openingOneCreatesTheCode": "開啟任一項目時，會先建立 QR 碼。",
           "tryAgain": "再試一次",
-          "accessSchedule": "存取與排程"
+          "accessSchedule": "存取與排程",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "標記掃描以利分析",
+              "summary": "UTM 參數會為每次掃描加上標記，供 Google Analytics 與其他工具使用。"
+            },
+            "routing": {
+              "label": "路由",
+              "blurb": "依裝置、國家／地區、時間",
+              "summary": "智慧路由會依裝置、國家／地區、語言或時間導向每次掃描。"
+            },
+            "ab": {
+              "label": "A/B 測試",
+              "blurb": "將掃描分流至不同網址",
+              "summary": "A/B 測試會將掃描分流至兩個或更多目的地。"
+            },
+            "password": {
+              "label": "密碼",
+              "blurb": "要求輸入密碼",
+              "summary": "設定密碼後，訪客輸入密碼前無法看到目的地。"
+            },
+            "schedule": {
+              "label": "排程",
+              "blurb": "開始與結束日期",
+              "summary": "排程會在您選擇的日期啟用與停用此 QR 碼。"
+            },
+            "pixels": {
+              "label": "像素",
+              "blurb": "載入廣告像素",
+              "summary": "追蹤像素會在頁面上載入您的分析與廣告標籤。"
+            },
+            "conversions": {
+              "label": "轉換",
+              "blurb": "將銷售歸因於掃描",
+              "summary": "轉換追蹤會將您網站上的銷售歸因於掃描。"
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "正在等待安全檢查。新帳號中指向某些類型網址的連結，例如縮網址、IP 位址或外觀相似的網域，會先由人工審查才會上線，因此在此之前這個 QR 碼不會生效。請先不要列印。如有疑問：{email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "刪除 {name}",
           "on": "（已開啟）",
           "searchCodes": "搜尋 QR 碼",
-          "searchTitleLinkNotesOr": "搜尋標題、連結、備註或標籤"
+          "searchTitleLinkNotesOr": "搜尋標題、連結、備註或標籤",
+          "sorts": {
+            "newest": "最新優先",
+            "oldest": "最舊優先",
+            "scans": "掃描次數最多",
+            "recent": "最近掃描",
+            "title": "標題 A–Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "尚無動態 QR 碼",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "正在載入檔案…",
           "tryAgain": "再試一次",
           "couldntLoadMoreFiles": "無法載入更多檔案，請再試一次。",
-          "allFilesShown": "已顯示所有檔案。"
+          "allFilesShown": "已顯示所有檔案。",
+          "blockedFilesArentServed": "遭封鎖的檔案不會在任何地方提供存取。這些檔案可能未通過我們的上傳檢查，或在收到檢舉後被移除。您可以刪除它們以釋出空間。"
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "以 Business 使用白標",
           "cssLabel": "自訂 CSS",
           "cssHelp": "樣式只會套用在你的頁面內。可用 <code>{pattern}</code> 指定區塊（例如 <code>{example}</code>）。無法從 CSS 載入圖片、字型及其他檔案。",
-          "cssUpgrade": "升級至 Business 使用自訂 CSS"
+          "cssUpgrade": "升級至 Business 使用自訂 CSS",
+          "cssErrors": {
+            "tooLong": "自訂 CSS 最多可達 {max, number} 個字元",
+            "lessThan": "不允許使用字元 <",
+            "backslash": "不允許使用反斜線跳脫",
+            "url": "不允許使用 url()：自訂 CSS 無法載入檔案",
+            "imageSet": "不允許使用 image-set()",
+            "src": "不允許使用 src()",
+            "expression": "不允許使用 expression()",
+            "javascript": "不允許使用 javascript:",
+            "vbscript": "不允許使用 vbscript:",
+            "behavior": "不允許使用 behavior",
+            "mozBinding": "不允許使用 -moz-binding",
+            "unterminatedString": "字串未結束",
+            "emptySelector": "選擇器為空",
+            "nestedSelector": "不支援巢狀選擇器（&）",
+            "siblingStart": "選擇器「{selector}」不能以 ~ 或 + 開頭",
+            "missingBrace": "缺少「'}'」",
+            "nestedRules": "不支援巢狀規則",
+            "invalidDeclaration": "宣告「{declaration}」無效",
+            "unexpectedBrace": "未預期的「'}'」",
+            "invalidAtRule": "無效的 at-rule",
+            "atRuleNotAllowed": "不允許使用 @{name}",
+            "invalidKeyframesName": "@keyframes 名稱無效",
+            "expectedSelector": "預期應為選擇器，後面接「'{'」",
+            "invalidKeyframeSelector": "無效的關鍵影格選擇器「{selector}」"
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "還有 {more, number} 項",
+          "cancel": "取消",
+          "qrCode": "QR 碼",
+          "viewLive": "檢視線上版",
+          "putOnNfc": "寫入 NFC",
+          "noQrCodeLinksTo": "目前還沒有 QR 碼連結到此頁面",
+          "publishedVVersion": "已發布 · v{version}",
+          "youHaveViewOnlyAccess": "你只有檢視權限，因此無法在此編輯這個頁面。",
+          "whenYouPublishScansOf": "發布後，掃描 <span>{codeLabel}</span> 會開啟此頁面，已印出的 QR 碼維持不變。在此之前，掃描仍會開啟 {opensNow}。",
+          "youHaveUnpublishedChangesFrom": "此瀏覽器中有一份 {value} 的未發布變更。",
+          "restore": "還原",
+          "discard": "捨棄",
+          "thisPageWasPublishedFrom": "此頁面已從其他地方發布。請重新載入，以從最新版本繼續。",
+          "reload": "重新載入",
+          "blocks": "區塊",
+          "design": "設計",
+          "settings": "設定",
+          "visitorsNeverSeeSampleLinks": "訪客不會看到範例連結，但會看到範例文字和相片。請換成你自己的內容，或將它們移除。",
+          "removeAllSamples": "移除所有範例",
+          "thisPageStartsWithSample": "此頁面一開始會帶有範本中的範例文字、數字和相片。分享 QR 碼之前，請先換成你自己的內容。",
+          "thisPageIsEmptyAdd": "此頁面是空的。新增你的第一個區塊吧。",
+          "sample": "範例",
+          "sampleReplaceOrRemove": "範例：請取代或移除",
+          "thisBlockTypeIsNo": "此區塊類型已不再提供。請先移除才能發布。",
+          "livePreviewTapABlock": "即時預覽 · 點選區塊即可編輯",
+          "publishWithSamplesFromThe": "要連同範本的範例一起發布嗎？",
+          "visitorsWontSeeSampleLinks": "訪客不會看到範例連結，但會看到範例文字和相片。",
+          "keepEditing": "繼續編輯",
+          "publishAnyway": "仍要發佈",
+          "removeSamplesAndPublish": "移除範例並發佈",
+          "allPages": "所有頁面",
+          "backToTheCode": "返回 QR 碼",
+          "pageTitle": "頁面標題",
+          "untitledTypelabel": "未命名的{typeLabel}",
+          "publishS": "發佈（⌘S）",
+          "dragToReorder": "拖曳以重新排序",
+          "moveUp": "上移",
+          "moveDown": "下移",
+          "showBlock": "顯示區塊",
+          "hideBlock": "隱藏區塊",
+          "hiddenOnThePage": "頁面上已隱藏",
+          "hide": "隱藏",
+          "duplicateBlock": "複製區塊",
+          "removeBlock": "移除區塊",
+          "notPublishedYet": "尚未發佈",
+          "unpublishedChanges": "有未發佈的變更",
+          "publishing": "發佈中...",
+          "publish": "發佈",
+          "edit": "編輯",
+          "preview": "預覽",
+          "undo": "復原",
+          "someAreInBlocksYouve": "其中有些位於你已修改過的區塊：請自行編輯。",
+          "scansOfThisCodeNow": "現在掃描此 QR 碼會開啟這個頁面。",
+          "scansNowOpenTheUpdated": "現在掃描會開啟更新後的頁面。",
+          "createAQrCodeFor": "為此頁面建立 QR 碼即可分享。",
+          "samplesRemovedFixTheRemaining": "已移除範例。發佈前請先修正其餘問題",
+          "published": "已發佈",
+          "samplesOnPage": "{count, plural, one {此頁面上仍有 # 個來自範本的範例。} other {此頁面上仍有 # 個來自範本的範例。}}",
+          "samplesStillOnPage": "{count, plural, other {這 # 個範例仍在頁面上。}}",
+          "sampleKinds": {
+            "link": "範例連結：{text}",
+            "photo": "範例相片：{text}",
+            "text": "範例文字：{text}"
+          },
+          "sampleWithLink": "{line}（{link}）",
+          "blockRemoved": "已移除區塊",
+          "samplesRemoved": "已移除範例",
+          "unpublishedDetail": {
+            "switching": "在你發佈之前，掃描仍會開啟{opensNow}。",
+            "notReady": "在你發佈之前，掃描會顯示「此頁面尚未準備好」。",
+            "firstPublish": "發佈後，你的內容才會出現在此頁面。",
+            "lastPublished": "在你發佈之前，掃描會開啟上次發佈的版本。",
+            "keptInBrowser": "在你發佈之前，你的變更會保留在此瀏覽器中。"
+          },
+          "opensNow": {
+            "currentPage": "目前的頁面",
+            "currentPageTitled": "目前的頁面（{title}）",
+            "notFoundPage": "「找不到頁面」的頁面"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "已儲存的主題",
+          "useTheColorsOfYour": "在這裡使用你的 QR 主題色彩。請先在編輯器中<link>儲存主題</link>。",
+          "presets": "預設樣式",
+          "colors": "色彩",
+          "matchColors": "配合色彩",
+          "someTextMayBeHard": "部分文字可能不易閱讀（對比度 {value}:1）。請試試「配合色彩」。",
+          "style": "樣式",
+          "background": "背景",
+          "logo": "標誌",
+          "deriveTextAndCardColors": "根據背景與強調色推算文字和卡片色彩",
+          "font": "字型",
+          "headingFont": "標題字型",
+          "cornerRadius": "圓角",
+          "buttons": "按鈕",
+          "spacing": "間距",
+          "type": "類型",
+          "shape": "形狀",
+          "from": "起始",
+          "to": "結束",
+          "angle": "角度",
+          "imageLink": "圖片連結",
+          "darken": "加深",
+          "texture": "紋理",
+          "logoImage": "標誌圖片",
+          "sameAsText": "與文字相同",
+          "pill": "膠囊形",
+          "square": "方形",
+          "compact": "緊湊",
+          "normal": "標準",
+          "relaxed": "寬鬆",
+          "solid": "純色",
+          "gradient": "漸層",
+          "image": "圖片",
+          "linear": "線性",
+          "glowFromTheTop": "頂部光暈",
+          "none": "無",
+          "grain": "顆粒",
+          "dots": "圓點",
+          "grid": "格線",
+          "colorFields": {
+            "background": "背景",
+            "foreground": "文字",
+            "primary": "強調色",
+            "primaryForeground": "強調色上的文字",
+            "muted": "卡片",
+            "mutedForeground": "次要文字"
+          },
+          "fonts": {
+            "system": "系統",
+            "rounded": "圓體",
+            "humanist": "人文體",
+            "serif": "襯線體",
+            "mono": "等寬字體"
+          },
+          "presetNames": {
+            "classic": "經典",
+            "midnight": "午夜",
+            "sand": "沙丘",
+            "forest": "森林",
+            "berry": "莓果",
+            "ocean": "海洋",
+            "graphite": "石墨",
+            "sunset": "日落"
+          }
+        },
+        "fields": {
+          "removeImage": "移除圖片",
+          "altText": "替代文字",
+          "moveUp": "上移",
+          "moveDown": "下移",
+          "remove": "移除"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "尚未上線。",
+          "unpublishedChanges": "尚未發佈的變更",
+          "publishing": "發佈中...",
+          "publish": "發佈"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "要不發佈就離開嗎？",
+          "yourChangesArentLiveYet": "你的變更尚未上線：掃描後開啟的仍是上次發佈的頁面。變更會保留在這個瀏覽器中，下次回來時可以再發佈。",
+          "leave": "離開",
+          "keepEditing": "繼續編輯"
+        },
+        "pageSettingsEditor": {
+          "description": "說明",
+          "shareImage": "分享圖片",
+          "showInSearchEngines": "顯示於搜尋引擎"
+        },
+        "addBlockMenu": {
+          "addBlock": "新增區塊",
+          "noBlocksFound": "找不到區塊。",
+          "searchBlocks": "搜尋區塊"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "地址與地圖",
+              "description": "你的地址，並提供 Google Maps、Apple Maps 或 Waze 的路線導航"
+            },
+            "apps": {
+              "label": "App 下載",
+              "description": "App Store、Google Play 與網頁連結；訪客所用的商店會排在最前面"
+            },
+            "audio": {
+              "label": "音訊",
+              "description": "音樂、Podcast 或語音訊息，可附播放清單"
+            },
+            "button": {
+              "label": "按鈕",
+              "description": "一個醒目的行動呼籲"
+            },
+            "contact": {
+              "label": "聯絡人名片",
+              "description": "姓名、電話、電子郵件，以及「儲存聯絡人」按鈕（vCard）"
+            },
+            "coupon": {
+              "label": "優惠券",
+              "description": "附條碼、有效日期與條款的折扣碼"
+            },
+            "details": {
+              "label": "詳細資料",
+              "description": "標籤與數值，以清單或磚塊格狀呈現"
+            },
+            "divider": {
+              "label": "分隔線",
+              "description": "區段之間的一條線"
+            },
+            "event": {
+              "label": "活動",
+              "description": "日期、時間、地點與加入行事曆連結"
+            },
+            "file-download": {
+              "label": "下載",
+              "description": "可供使用者儲存的檔案：PDF、圖片、音訊、影片"
+            },
+            "form": {
+              "label": "表單",
+              "description": "問題、評分、NPS 與聯絡資料；回覆會寄到你的收件匣"
+            },
+            "gallery": {
+              "label": "相簿",
+              "description": "以格狀呈現的照片，點開可全螢幕檢視"
+            },
+            "header": {
+              "label": "個人檔案標頭",
+              "description": "相片或標誌、名稱與簡短自我介紹"
+            },
+            "hours": {
+              "label": "營業時間",
+              "description": "每週營業時間，附「營業中」標章"
+            },
+            "image": {
+              "label": "圖片",
+              "description": "相片、海報或橫幅"
+            },
+            "links": {
+              "label": "連結清單",
+              "description": "一排按鈕，連到你的網站、商店與社群"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "網路名稱與密碼，附複製按鈕"
+            },
+            "menu": {
+              "label": "菜單",
+              "description": "依類別列出餐點或商品，附價格、照片與過敏原"
+            },
+            "payment": {
+              "label": "付款連結",
+              "description": "PayPal、Venmo、銀行帳戶資料等。付款在各應用程式中完成"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "可閱讀或下載的菜單、簡介或說明書"
+            },
+            "product": {
+              "label": "商品詳情",
+              "description": "成分、過敏原、營養標示、認證與保養方式，並附 GTIN"
+            },
+            "review-links": {
+              "label": "評論連結",
+              "description": "Google 與其他評論按鈕，顯示給每位訪客"
+            },
+            "socials": {
+              "label": "社群圖示",
+              "description": "以圖示呈現 Instagram、TikTok、LinkedIn 等"
+            },
+            "spacer": {
+              "label": "間距",
+              "description": "區塊之間的空白"
+            },
+            "text": {
+              "label": "文字",
+              "description": "一個標題與一段文字"
+            },
+            "timeline": {
+              "label": "時間軸",
+              "description": "依序排列的項目：工作與學歷、一天的行程、重要里程碑"
+            },
+            "video-embed": {
+              "label": "影片",
+              "description": "YouTube、Vimeo 或 Loom 影片"
+            },
+            "video-file": {
+              "label": "影片檔案",
+              "description": "你上傳的 MP4 或 WebM 影片"
+            },
+            "page-settings": {
+              "label": "頁面設定",
+              "description": "分享預覽、搜尋引擎索引與自訂 CSS"
+            }
+          },
+          "categories": {
+            "content": "內容",
+            "links": "連結與社群",
+            "media": "媒體",
+            "contact": "聯絡方式與地點",
+            "forms": "表單",
+            "commerce": "菜單與商務",
+            "layout": "版面配置"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "客戶入口",
             "openThePortal": "開啟入口",
             "portalLinkCopied": "已複製入口連結"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "客戶品牌",
+            "seePlans": "查看方案",
+            "noClientBranding": "無客戶品牌",
+            "newClientBrand": "新增客戶品牌…",
+            "deleteNameEveryPageThat": "要刪除 {name} 嗎？所有顯示它的頁面都會恢復為預設樣式。",
+            "cancel": "取消",
+            "delete": "刪除",
+            "linkAddress": "連結網址",
+            "qrdxsAddress": "QRdx 的網址",
+            "verifyADomainInSettings": "請先在<link>設定 → 網域</link>驗證網域，才能用它來提供此頁面。",
+            "editName": "編輯 {name}",
+            "deleteName": "刪除 {name}",
+            "showAClientsNameLogo": "顯示客戶的名稱、標誌和色彩，取代 QRdx。頁面不會帶有 QRdx 標記。",
+            "showAClientsNameLogo2": "顯示客戶的名稱、標誌和色彩，取代 QRdx。底部會保留一行小小的「Made with QRdx」。"
+          },
+          "brandFields": {
+            "logo": "標誌",
+            "imageUrl": "圖片網址",
+            "remove": "移除",
+            "use": "使用",
+            "squareWorksBest": "建議使用正方形。",
+            "accentColor": "強調色",
+            "usedSparinglyTheChartAnd": "僅少量使用：圖表與標誌圖塊。留空則維持單色。",
+            "cancel": "取消",
+            "logoImageUrl": "標誌圖片網址",
+            "pickTheAccentColor": "選擇強調色",
+            "none": "無",
+            "noAccentColor": "無強調色",
+            "change": "更換",
+            "upload": "上傳",
+            "uploadsAreCroppedToA": "上傳的圖片會裁切成正方形。"
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "目前還沒有資料夾。請先在「QR 碼」中建立資料夾，將客戶的 QR 碼放進去，再回到這裡分享。",
+            "folders": "資料夾",
+            "remove": "移除",
+            "cancel": "取消",
+            "saveFolders": "儲存資料夾",
+            "removeEmailTheyLoseAccess": "要移除 {email} 嗎？對方會立即失去存取權。",
+            "clientsEmail": "客戶的電子郵件",
+            "nameOptional": "名稱（選填）",
+            "foldersTheySee": "可查看的資料夾",
+            "onlyTheFoldersYouTick": "僅限您勾選的資料夾。子資料夾若未一併勾選，則不包含在內。",
+            "inviteClient": "邀請客戶",
+            "clients": "客戶",
+            "noClientsYetInviteOne": "目前還沒有客戶。請在上方邀請。",
+            "removeEmail": "移除 {email}",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "客戶或公司名稱",
+            "joinedAcceptedat": "加入於 {acceptedAt}",
+            "invited": "已邀請",
+            "seesValue": "可看到 {value}",
+            "noFoldersSharedTheySee": "尚未分享任何資料夾：對方只會看到空白的入口網站。",
+            "valueSeesTheChangeOn": "{value} 會在下次載入頁面時看到這項變更。",
+            "emailCanNoLongerOpen": "{email} 已無法再開啟入口網站。",
+            "weEmailedEmailThePortal": "我們已將入口網站連結寄給 {email}。",
+            "emailIsntSetUpOn": "此伺服器尚未設定電子郵件：請自行將入口網站連結傳給對方。",
+            "foldersUpdated": "資料夾已更新",
+            "clientRemoved": "客戶已移除",
+            "invitationSent": "邀請已寄出",
+            "clientAdded": "客戶已新增"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "強調色 {accent}",
+            "noAccentColor": "無強調色",
+            "portalBrandingSaved": "入口網站品牌設定已儲存"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "儲存包含您的標誌與色彩的主題",
         "inviteATeammate": "邀請團隊成員",
         "connectACustomDomain": "連結自訂網域"
+      },
+      "helpLinks": {
+        "docs": "文件",
+        "help": "說明中心",
+        "changelog": "最新消息",
+        "support": "聯絡支援團隊"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "此加入連結已失效",
         "youreAlreadyAMemberOf": "你已經是 {name} 的成員。",
         "youreAlreadyIn": "你已加入",
-        "joinName": "加入 {name}"
+        "joinName": "加入 {name}",
+        "goToDashboard": "前往儀表板"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "使用你自己的網域提供短連結。",
         "teamTitle": "邀請你的團隊",
         "teamBody": "與團隊成員共用 QR 碼、頁面和已儲存的主題。"
+      }
+    },
+    "pageTitles": {
+      "dashboard": "儀表板",
+      "workspaceSettings": "工作區設定",
+      "customDomains": "自訂網域",
+      "planAndUsage": "方案與用量",
+      "team": "團隊",
+      "webhooks": "Webhook",
+      "webhookDeliveries": "Webhook 傳送紀錄",
+      "apiKeysAndApps": "API 金鑰與應用程式",
+      "newOauthApp": "新增 OAuth 應用程式",
+      "oauthApp": "OAuth 應用程式",
+      "home": "首頁",
+      "files": "檔案",
+      "barcodes": "條碼",
+      "barcode": "條碼",
+      "chooseCodesToKeep": "選擇要保留的 QR 碼",
+      "qrCode": "QR 碼",
+      "useWithNfc": "搭配 NFC 使用",
+      "changeType": "變更類型",
+      "importCodes": "從 CSV 匯入 QR 碼",
+      "pages": "頁面",
+      "editPage": "編輯頁面",
+      "formResponses": "表單回覆",
+      "themes": "主題",
+      "analytics": "分析",
+      "settings": "設定",
+      "authorizedApps": "已授權的應用程式",
+      "inviteFriends": "邀請朋友",
+      "affiliateProgram": "推廣計畫",
+      "profileAndSecurity": "個人資料與安全性",
+      "notifications": "通知",
+      "joinWorkspace": "加入工作區",
+      "teamInvitation": "團隊邀請",
+      "authorizeApp": "授權應用程式",
+      "dynamicQrCodes": "動態 QR 碼",
+      "clientPortal": "客戶入口"
+    },
+    "publicStats": {
+      "qrdxHome": "QRdx 首頁",
+      "scanReport": "掃描報告",
+      "publicScanAnalytics": "公開掃描分析",
+      "dateRange": "日期範圍",
+      "allTime": "全部時間",
+      "rangeDays": "{days, plural, one {# 天} other {# 天}}",
+      "scansAllTime": "掃描次數（全部時間）",
+      "scansLastDays": "掃描次數（最近 {days, plural, one {# 天} other {# 天}}）",
+      "uniqueVisitors": "不重複訪客",
+      "since": "自 {since, date, medium} 起",
+      "lastDays": "最近 {days, plural, one {# 天} other {# 天}}",
+      "scansOverTime": "掃描次數趨勢",
+      "scansPerSince": {
+        "day": "每日掃描次數，自 {since, date, medium} 起（UTC）",
+        "week": "每週掃描次數，自 {since, date, medium} 起（UTC）",
+        "month": "每月掃描次數，自 {since, date, medium} 起（UTC）"
+      },
+      "scansPerDayLastDays": "每日掃描次數，最近 {days, plural, other {# 天}}（UTC）",
+      "unknown": "未知",
+      "noScansInThisPeriod": "此期間沒有掃描",
+      "topCountries": "熱門國家／地區",
+      "devices": {
+        "mobile": "手機",
+        "tablet": "平板",
+        "desktop": "桌機",
+        "other": "其他"
+      },
+      "devicesTitle": "裝置",
+      "directScan": "直接掃描",
+      "referrers": "參照來源",
+      "eachVisitorCountsOnce": "每位訪客每天只計算一次。QR 碼建立於 {created, date, medium}。",
+      "madeWithQrdx": "由 <link>QRdx</link> 製作",
+      "page": {
+        "tooManyRequests": "請求過多",
+        "thisPageWasOpenedALot": "此頁面在短時間內被開啟太多次，請於一分鐘後再試。",
+        "notFound": "找不到頁面",
+        "scanAnalytics": "{name}：掃描分析"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "升級至 {value}",
       "upgrade": "升級"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "掃描器",
+      "title": "線上掃描 QR 碼與條碼",
+      "description": "使用相機或圖片，在開啟前先看連結會前往哪裡。",
+      "footer": "免費 · 無需安裝應用程式 · 無需註冊"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "用一段提示詞設計 QR 碼",
+      "description": "說明 QR 碼要開啟什麼、外觀要什麼樣子。AI 會檢查掃描分數，並修正設計，直到達到「優異」。",
+      "footer": "免費帳號每月包含 {limit, number} 次 AI 請求"
+    },
+    "aiArt": {
+      "label": "AI 藝術",
+      "title": "可掃描的 AI QR 碼藝術",
+      "description": "用 {model} 把連結變成藝術作品：共 {count, number} 種風格，每一種都經過掃描檢查。",
+      "footer": "免費帳號每月可用 {count, number} 次"
+    },
+    "qrArt": {
+      "label": "QR 藝術",
+      "title": "用標誌或照片製作 QR 碼藝術",
+      "description": "在 Playground 中將標誌或照片融入可掃描的向量 QR 碼。可匯出 SVG、PDF 或 EPS。"
+    },
+    "mcp": {
+      "label": "MCP 伺服器",
+      "title": "在 Claude、ChatGPT 和 Cursor 中產生 QR 碼",
+      "description": "免費的 MCP 伺服器，可產生風格化 QR 碼、Wi-Fi、vCard 等。",
+      "footer": "免費 · 開放原始碼 · 無需帳號或 API 金鑰"
+    },
+    "playground": {
+      "label": "設計器",
+      "title": "設計專屬 QR 碼",
+      "description": "標誌、顏色、漸層、圖點樣式與邊框。可下載 PNG、SVG、PDF、EPS 或 TIFF。"
     }
   }
 }

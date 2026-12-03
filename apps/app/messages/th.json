@@ -1142,6 +1142,13 @@
           "invalid": "ค่าไม่ถูกต้อง"
         },
         "checkAnswer": "โปรดตรวจสอบคำตอบนี้อีกครั้ง"
+      },
+      "consent": {
+        "cookiesOnThisPage": "คุกกี้ในหน้านี้",
+        "theOwnerOfThisPage": "เจ้าของหน้านี้ใช้ {tools} เพื่อวัดจำนวนผู้เข้าชมและใช้ในการโฆษณา เครื่องมือเหล่านี้จะตั้งค่าคุกกี้ก็ต่อเมื่อคุณยอมรับเท่านั้น",
+        "decline": "ปฏิเสธ",
+        "accept": "ยอมรับ",
+        "cookieSettings": "การตั้งค่าคุกกี้"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "ลองสแกนดูสิ",
       "home": "กลับหน้าแรก",
       "playground": "เปิด Playground",
-      "docs": "เอกสาร"
+      "docs": "เอกสาร",
+      "pageTitle": "ไม่พบหน้านี้"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "ยกเลิก",
           "productionServer": "เซิร์ฟเวอร์โปรดักชัน",
           "creating": "กำลังสร้าง…",
-          "createKey": "สร้างคีย์"
+          "createKey": "สร้างคีย์",
+          "accessOptions": {
+            "full": {
+              "label": "เข้าถึงทั้งหมด",
+              "help": "สร้างและแก้ไขโค้ด ฮุก และConversion"
+            },
+            "read": {
+              "label": "อ่านอย่างเดียว",
+              "help": "อ่านโค้ด การสแกน ธีม และโปรไฟล์ของคุณ"
+            },
+            "custom": {
+              "label": "กำหนดเอง",
+              "help": "เลือกสิทธิ์การเข้าถึงด้วยตัวเอง"
+            }
+          },
+          "expiryDays": "{days, plural, one {# วัน} other {# วัน}}",
+          "expiryOneYear": "1 ปี",
+          "checkTheForm": "โปรดตรวจสอบแบบฟอร์ม"
         },
         "developersView": {
           "oauthApps": "แอป OAuth",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · แสดงเป็น UTC",
           "utcShowLocal": "UTC · แสดงเป็น {local}"
+        },
+        "charts": {
+          "scans": "การสแกน"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "แท็กใหม่: {value}",
             "auto": "อัตโนมัติ",
             "rowsWithProblemsAreSkipped": "แถวที่มีปัญหาจะถูกข้าม",
-            "sentImportChunkSizeAt": "ส่งครั้งละ {IMPORT_CHUNK_SIZE} รายการ และคุณสามารถหยุดชั่วคราวแล้วดำเนินการต่อได้"
+            "sentImportChunkSizeAt": "ส่งครั้งละ {IMPORT_CHUNK_SIZE} รายการ และคุณสามารถหยุดชั่วคราวแล้วดำเนินการต่อได้",
+            "fields": {
+              "destination": "URL ปลายทาง",
+              "title": "ชื่อ",
+              "folder": "โฟลเดอร์",
+              "tags": "แท็ก",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "ไม่มี URL ปลายทาง",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "{typeLabel} ไม่มีชื่อ"
         },
         "codeTabsNav": {
-          "codeSections": "ส่วนของโค้ด"
+          "codeSections": "ส่วนของโค้ด",
+          "tabs": {
+            "overview": "ภาพรวม",
+            "analytics": "การวิเคราะห์",
+            "settings": "การตั้งค่า"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} มีการเปลี่ยนแปลง",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "ยังไม่มีการเปลี่ยนแปลง เมื่อคุณแก้ไขโค้ดนี้ การตั้งค่าก่อนหน้าจะแสดงที่นี่",
           "actorChangedOn": "<strong>{actor}</strong> <muted>เปลี่ยนเมื่อ {changeWhen}</muted>",
           "showingTheLatestShownOf": "แสดงเวอร์ชันล่าสุด {SHOWN, number} จาก {total, number} เวอร์ชัน เก็บไว้สูงสุด 100 เวอร์ชันต่อโค้ด",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "ประเภท",
+            "destinationUrl": "ปลายทาง",
+            "title": "ชื่อ",
+            "style": "ดีไซน์ QR",
+            "domainId": "โดเมนของลิงก์สั้น",
+            "startsAt": "วันที่เริ่มต้น",
+            "expiresAt": "วันหมดอายุ",
+            "scanLimit": "ขีดจำกัดการสแกน",
+            "fallbackUrl": "URL สำรอง",
+            "hasPassword": "รหัสผ่าน",
+            "routing": "กฎการเปลี่ยนเส้นทาง",
+            "utm": "พารามิเตอร์ UTM",
+            "pixels": "พิกเซลติดตาม"
+          },
+          "empty": {
+            "title": "ไม่มีชื่อ",
+            "domainId": "ลิงก์สั้นเริ่มต้น",
+            "scanLimit": "ไม่จำกัด",
+            "none": "ไม่มี"
+          }
         },
         "historyRestoreButton": {
           "restore": "กู้คืน",
@@ -5953,7 +6014,11 @@
           "cancel": "ยกเลิก",
           "theShortLinkChangesWith": " ลิงก์สั้นจะเปลี่ยนไปตามโดเมน ดังนั้นโปรดดาวน์โหลด QR Code อีกครั้งหลังจากนั้น",
           "restoring": "กำลังกู้คืน...",
-          "restoreVersion": "กู้คืนเวอร์ชัน"
+          "restoreVersion": "กู้คืนเวอร์ชัน",
+          "versionRestored": "กู้คืนเวอร์ชันแล้ว",
+          "nothingToRestore": "ไม่มีรายการที่ต้องกู้คืน",
+          "restoredList": "กู้คืนแล้ว: {list}",
+          "keptAsIs": "คงไว้ตามเดิม: {list} (ระบบไม่เก็บรหัสผ่านไว้ในประวัติ และบางการตั้งค่าต้องใช้แพ็กเกจแบบชำระเงินหรือโดเมนที่ยืนยันแล้ว)"
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} ถูกบันทึกไว้จากตอนที่ QR Code นี้เป็นลิงก์เว็บไซต์ หน้าเว็บที่โฮสต์ไม่ได้ใช้ค่านี้ และจะกลับมาใช้ได้อีกหากสลับกลับด้วยเปลี่ยนประเภท} other {{names} ถูกบันทึกไว้จากตอนที่ QR Code นี้เป็นลิงก์เว็บไซต์ หน้าเว็บที่โฮสต์ไม่ได้ใช้ค่าเหล่านี้ และจะกลับมาใช้ได้อีกหากสลับกลับด้วยเปลี่ยนประเภท}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "หยุดชั่วคราว: การสแกนจะไปยัง Fallback URL ของคุณหรือหน้าเว็บกลางๆ",
           "liveAndPasswordProtected": "ใช้งานอยู่และป้องกันด้วยรหัสผ่าน",
           "liveEveryScanGoesThrough": "ใช้งานอยู่: สแกนได้ทุกครั้ง",
-          "reachedItsLimitOfValue": "ถึงขีดจำกัด {value} ครั้งแล้ว"
+          "reachedItsLimitOfValue": "ถึงขีดจำกัด {value} ครั้งแล้ว",
+          "status": {
+            "live": "ใช้งานอยู่",
+            "paused": "หยุดชั่วคราว",
+            "scheduled": "ตั้งเวลาไว้",
+            "ended": "สิ้นสุดแล้ว",
+            "scanLimit": "ครบขีดจำกัดการสแกน"
+          },
+          "startsOn": "เริ่ม <when></when> ก่อนถึงเวลานั้น การสแกนจะแสดงหน้า \"ยังไม่เปิดใช้งาน\"",
+          "endedOn": "สิ้นสุด <when></when>",
+          "enterAValidDate": "กรอกวันที่และเวลาที่ถูกต้อง",
+          "scanLimitWholeNumber": "ขีดจำกัดการสแกนต้องเป็นจำนวนเต็มที่มากกว่า 0",
+          "starts": "เริ่ม",
+          "ends": "สิ้นสุด"
         },
         "lifecyclePanel": {
           "accessSchedule": "การเข้าถึงและกำหนดเวลา"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "พิกเซลติดตาม ({value}) เป็นส่วนหนึ่งของ {value2}",
           "saving": "กำลังบันทึก…",
           "save": "บันทึก",
-          "trackingSettingsSaved": "บันทึกการตั้งค่าการติดตามแล้ว"
+          "trackingSettingsSaved": "บันทึกการตั้งค่าการติดตามแล้ว",
+          "providerIds": {
+            "ga4": "Measurement ID ของ Google Analytics 4",
+            "gtm": "Container ID ของ Google Tag Manager",
+            "meta": "Pixel ID ของ Meta (Facebook)",
+            "tiktok": "Pixel ID ของ TikTok",
+            "linkedin": "Partner ID ของ LinkedIn Insight Tag"
+          },
+          "providerHints": {
+            "gtm": "โหลดเฉพาะเมื่อหน้าเว็บเปิดบนโดเมนที่กำหนดเองของคุณโดเมนใดโดเมนหนึ่ง"
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "ดูว่า QR Code ของคุณถูกสแกนที่ใด ในระยะประมาณ 100 เมตร จากผู้สแกนที่เลือกแชร์ตำแหน่ง ปิดไว้เป็นค่าเริ่มต้น ส่วนคนอื่นยังคงใช้ประเทศและเมืองจาก IP <link>ทำงานอย่างไร</link>",
@@ -6082,7 +6170,12 @@
           "location": "ตำแหน่ง",
           "openInOpenstreetmap": "เปิดใน OpenStreetMap",
           "showFewer": "แสดงน้อยลง",
-          "showAllLength": "แสดงทั้งหมด {length}"
+          "showAllLength": "แสดงทั้งหมด {length}",
+          "columns": {
+            "count": "การสแกน",
+            "accuracy": "ความแม่นยำ",
+            "last": "สแกนล่าสุด"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "อัปเกรดเป็น {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "บันทึกกฎการกำหนดเส้นทางแล้ว",
           "labelEnterTheAreasCenter": "{label}: ใส่จุดศูนย์กลางของพื้นที่เป็นละติจูด, ลองจิจูด เช่น 40.7128, -74.0060",
           "labelTheRadiusMustBe": "{label}: รัศมีต้องอยู่ระหว่าง 100 ม. ถึง 500 กม.",
-          "aBTest": "การทดสอบ A/B"
+          "aBTest": "การทดสอบ A/B",
+          "deviceNames": {
+            "mobile": "โทรศัพท์",
+            "tablet": "แท็บเล็ต",
+            "desktop": "เดสก์ท็อป",
+            "other": "อื่น ๆ"
+          },
+          "conditionNames": {
+            "device": "อุปกรณ์",
+            "os": "ระบบปฏิบัติการ",
+            "country": "ประเทศ",
+            "region": "ภูมิภาค",
+            "language": "ภาษา",
+            "schedule": "ช่วงเวลาของวัน",
+            "dates": "ช่วงวันที่",
+            "scans": "จำนวนการสแกน",
+            "geofence": "พื้นที่"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "ลิงก์แอปอัจฉริยะ (App Store / Google Play)",
+              "country": "ประเทศ",
+              "language": "ภาษาของผู้เยี่ยมชม",
+              "businessHours": "เวลาทำการ",
+              "dateRange": "ช่วงวันที่ (แคมเปญ)",
+              "firstScans": "การสแกนครั้งแรก",
+              "geofence": "อยู่ภายในพื้นที่ (geofence)",
+              "abSplit": "แบ่งทราฟฟิก A/B",
+              "empty": "กฎเปล่า"
+            },
+            "ruleNames": {
+              "appStore": "iPhone และ iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "ตามประเทศ",
+              "byLanguage": "ตามภาษา",
+              "businessHours": "เวลาทำการ",
+              "campaignDates": "ช่วงวันที่แคมเปญ",
+              "firstScans": "การสแกน {count, number} ครั้งแรก",
+              "insideTheArea": "ภายในพื้นที่",
+              "abTest": "A/B test"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "แท็กทุกการสแกนสำหรับ Google Analytics และเครื่องมืออื่นๆ พารามิเตอร์จะถูกเพิ่มต่อท้าย URL ที่แต่ละการสแกนเปิด (หลัง Smart routing) เว้นแต่ URL นั้นมีอยู่แล้ว <link>ดูข้อมูลเพิ่มเติม</link>",
@@ -6279,7 +6413,44 @@
           "options": "ตัวเลือก",
           "openingOneCreatesTheCode": "การเปิดรายการใดรายการหนึ่งจะสร้างโค้ดก่อน",
           "tryAgain": "ลองอีกครั้ง",
-          "accessSchedule": "การเข้าถึงและกำหนดเวลา"
+          "accessSchedule": "การเข้าถึงและกำหนดเวลา",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "ติดแท็กการสแกนเพื่อการวิเคราะห์",
+              "summary": "พารามิเตอร์ UTM ติดแท็กให้ทุกการสแกนสำหรับ Google Analytics และเครื่องมืออื่น ๆ"
+            },
+            "routing": {
+              "label": "การกำหนดเส้นทาง",
+              "blurb": "ตามอุปกรณ์ ประเทศ เวลา",
+              "summary": "การกำหนดเส้นทางอัจฉริยะจะส่งแต่ละการสแกนตามอุปกรณ์ ประเทศ ภาษา หรือเวลา"
+            },
+            "ab": {
+              "label": "A/B test",
+              "blurb": "แบ่งการสแกนไปหลาย URL",
+              "summary": "A/B test จะแบ่งการสแกนไปยังปลายทางตั้งแต่สองแห่งขึ้นไป"
+            },
+            "password": {
+              "label": "รหัสผ่าน",
+              "blurb": "ขอรหัสผ่าน",
+              "summary": "รหัสผ่านช่วยให้ปลายทางเป็นส่วนตัวจนกว่าผู้เข้าชมจะป้อนรหัส"
+            },
+            "schedule": {
+              "label": "กำหนดเวลา",
+              "blurb": "วันเริ่มและวันสิ้นสุด",
+              "summary": "การกำหนดเวลาจะเปิดและปิด QR Code ตามวันที่ที่คุณเลือก"
+            },
+            "pixels": {
+              "label": "พิกเซล",
+              "blurb": "โหลดพิกเซลโฆษณาของคุณ",
+              "summary": "พิกเซลติดตามจะโหลดแท็กการวิเคราะห์และแท็กโฆษณาของคุณบนหน้าเว็บ"
+            },
+            "conversions": {
+              "label": "Conversion",
+              "blurb": "ระบุยอดขายที่มาจากการสแกน",
+              "summary": "การติดตามConversion จะระบุว่ายอดขายบนเว็บไซต์ของคุณมาจากการสแกนใด"
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "กำลังรอการตรวจสอบความปลอดภัย ลิงก์จากบัญชีใหม่ที่ไปยังที่อยู่บางประเภท เช่น ตัวย่อลิงก์ ที่อยู่ IP หรือโดเมนที่เลียนแบบ จะได้รับการตรวจสอบโดยเจ้าหน้าที่ก่อนเผยแพร่ โค้ดนี้จึงปิดอยู่จนกว่าจะตรวจเสร็จ อย่าเพิ่งพิมพ์ หากมีข้อสงสัย: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "ลบ {name}",
           "on": "(เปิด)",
           "searchCodes": "ค้นหาโค้ด",
-          "searchTitleLinkNotesOr": "ค้นหาชื่อ ลิงก์ โน้ต หรือแท็ก"
+          "searchTitleLinkNotesOr": "ค้นหาชื่อ ลิงก์ โน้ต หรือแท็ก",
+          "sorts": {
+            "newest": "ใหม่สุดก่อน",
+            "oldest": "เก่าสุดก่อน",
+            "scans": "สแกนมากที่สุด",
+            "recent": "สแกนล่าสุด",
+            "title": "ชื่อ ก–ฮ"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "ยังไม่มี QR Code แบบไดนามิก",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "กำลังโหลดไฟล์…",
           "tryAgain": "ลองอีกครั้ง",
           "couldntLoadMoreFiles": "โหลดไฟล์เพิ่มเติมไม่ได้ ลองอีกครั้ง",
-          "allFilesShown": "นี่คือไฟล์ทั้งหมดแล้ว"
+          "allFilesShown": "นี่คือไฟล์ทั้งหมดแล้ว",
+          "blockedFilesArentServed": "ไฟล์ที่ถูกบล็อกจะไม่ถูกให้บริการที่ใดเลย ไฟล์เหล่านี้ไม่ผ่านการตรวจสอบตอนอัปโหลด หรือถูกลบออกหลังมีการรายงาน คุณสามารถลบไฟล์เหล่านี้เพื่อคืนพื้นที่ได้"
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "White-label ด้วยแพลน Business",
           "cssLabel": "CSS แบบกำหนดเอง",
           "cssHelp": "สไตล์จะมีผลเฉพาะภายในหน้าเว็บของคุณ กำหนดเป้าหมายบล็อกด้วย <code>{pattern}</code> (เช่น <code>{example}</code>) ไม่สามารถโหลดรูปภาพ ฟอนต์ และไฟล์อื่น ๆ จาก CSS ได้",
-          "cssUpgrade": "อัปเกรดเป็น Business เพื่อใช้ CSS แบบกำหนดเอง"
+          "cssUpgrade": "อัปเกรดเป็น Business เพื่อใช้ CSS แบบกำหนดเอง",
+          "cssErrors": {
+            "tooLong": "CSS ที่กำหนดเองมีได้สูงสุด {max, number} ตัวอักษร",
+            "lessThan": "ไม่อนุญาตให้ใช้อักขระ <",
+            "backslash": "ไม่อนุญาตให้ใช้ Backslash escape",
+            "url": "ไม่อนุญาตให้ใช้ url() เพราะ CSS ที่กำหนดเองโหลดไฟล์ไม่ได้",
+            "imageSet": "ไม่อนุญาตให้ใช้ image-set()",
+            "src": "ไม่อนุญาตให้ใช้ src()",
+            "expression": "ไม่อนุญาตให้ใช้ expression()",
+            "javascript": "ไม่อนุญาตให้ใช้ javascript:",
+            "vbscript": "ไม่อนุญาตให้ใช้ vbscript:",
+            "behavior": "ไม่อนุญาตให้ใช้ behavior",
+            "mozBinding": "ไม่อนุญาตให้ใช้ -moz-binding",
+            "unterminatedString": "สตริงไม่มีตัวปิด",
+            "emptySelector": "Selector ว่างเปล่า",
+            "nestedSelector": "ไม่รองรับ Selector ซ้อน (&)",
+            "siblingStart": "Selector \"{selector}\" ขึ้นต้นด้วย ~ หรือ + ไม่ได้",
+            "missingBrace": "ขาด '}'",
+            "nestedRules": "ไม่รองรับกฎที่ซ้อนกัน",
+            "invalidDeclaration": "Declaration \"{declaration}\" ไม่ถูกต้อง",
+            "unexpectedBrace": "พบ '}' ที่ไม่คาดคิด",
+            "invalidAtRule": "At-rule ไม่ถูกต้อง",
+            "atRuleNotAllowed": "ไม่อนุญาตให้ใช้ @{name}",
+            "invalidKeyframesName": "ชื่อ @keyframes ไม่ถูกต้อง",
+            "expectedSelector": "ต้องมี selector ตามด้วย '{'",
+            "invalidKeyframeSelector": "keyframe selector \"{selector}\" ไม่ถูกต้อง"
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "และอีก {more, number} รายการ",
+          "cancel": "ยกเลิก",
+          "qrCode": "QR Code",
+          "viewLive": "ดูหน้าจริง",
+          "putOnNfc": "เขียนลง NFC",
+          "noQrCodeLinksTo": "ยังไม่มี QR Code ที่ลิงก์ไปยังหน้านี้",
+          "publishedVVersion": "เผยแพร่แล้ว · v{version}",
+          "youHaveViewOnlyAccess": "คุณมีสิทธิ์ดูเท่านั้น จึงแก้ไขหน้านี้ที่นี่ไม่ได้",
+          "whenYouPublishScansOf": "เมื่อคุณเผยแพร่ การสแกน <span>{codeLabel}</span> จะเปิดหน้านี้ โค้ดที่พิมพ์ไว้ยังเหมือนเดิม จนกว่าจะถึงตอนนั้น การสแกนจะยังเปิด {opensNow}",
+          "youHaveUnpublishedChangesFrom": "คุณมีการเปลี่ยนแปลงที่ยังไม่ได้เผยแพร่จาก {value} ในเบราว์เซอร์นี้",
+          "restore": "กู้คืน",
+          "discard": "ทิ้ง",
+          "thisPageWasPublishedFrom": "หน้านี้ถูกเผยแพร่จากที่อื่น โหลดซ้ำเพื่อทำงานต่อจากเวอร์ชันล่าสุด",
+          "reload": "โหลดซ้ำ",
+          "blocks": "บล็อก",
+          "design": "ดีไซน์",
+          "settings": "การตั้งค่า",
+          "visitorsNeverSeeSampleLinks": "ผู้เข้าชมจะไม่เห็นลิงก์ตัวอย่าง แต่จะเห็นข้อความและรูปภาพตัวอย่าง แทนที่ด้วยของคุณเอง หรือลบออก",
+          "removeAllSamples": "ลบตัวอย่างทั้งหมด",
+          "thisPageStartsWithSample": "หน้านี้เริ่มต้นด้วยข้อความ ตัวเลข และรูปภาพตัวอย่างจากเทมเพลต แทนที่ด้วยของคุณเองก่อนแชร์โค้ด",
+          "thisPageIsEmptyAdd": "หน้านี้ยังว่างเปล่า เพิ่มบล็อกแรกของคุณ",
+          "sample": "ตัวอย่าง",
+          "sampleReplaceOrRemove": "ตัวอย่าง: แทนที่หรือลบ",
+          "thisBlockTypeIsNo": "บล็อกประเภทนี้ไม่มีให้ใช้อีกแล้ว ลบออกเพื่อเผยแพร่",
+          "livePreviewTapABlock": "ตัวอย่างสด · แตะบล็อกเพื่อแก้ไข",
+          "publishWithSamplesFromThe": "เผยแพร่พร้อมตัวอย่างจากเทมเพลตหรือไม่",
+          "visitorsWontSeeSampleLinks": "ผู้เข้าชมจะไม่เห็นลิงก์ตัวอย่าง แต่จะเห็นข้อความและรูปภาพตัวอย่าง",
+          "keepEditing": "แก้ไขต่อ",
+          "publishAnyway": "เผยแพร่ต่อไป",
+          "removeSamplesAndPublish": "ลบตัวอย่างแล้วเผยแพร่",
+          "allPages": "หน้าทั้งหมด",
+          "backToTheCode": "กลับไปที่ QR Code",
+          "pageTitle": "ชื่อหน้า",
+          "untitledTypelabel": "{typeLabel} ที่ไม่มีชื่อ",
+          "publishS": "เผยแพร่ (⌘S)",
+          "dragToReorder": "ลากเพื่อจัดลำดับใหม่",
+          "moveUp": "เลื่อนขึ้น",
+          "moveDown": "เลื่อนลง",
+          "showBlock": "แสดงบล็อก",
+          "hideBlock": "ซ่อนบล็อก",
+          "hiddenOnThePage": "ซ่อนอยู่บนหน้าเว็บ",
+          "hide": "ซ่อน",
+          "duplicateBlock": "ทำสำเนาบล็อก",
+          "removeBlock": "ลบบล็อก",
+          "notPublishedYet": "ยังไม่เผยแพร่",
+          "unpublishedChanges": "มีการเปลี่ยนแปลงที่ยังไม่เผยแพร่",
+          "publishing": "กำลังเผยแพร่...",
+          "publish": "เผยแพร่",
+          "edit": "แก้ไข",
+          "preview": "ดูตัวอย่าง",
+          "undo": "เลิกทำ",
+          "someAreInBlocksYouve": "บางรายการอยู่ในบล็อกที่คุณแก้ไขไว้ โปรดแก้ไขเอง",
+          "scansOfThisCodeNow": "การสแกน QR Code นี้จะเปิดหน้าเว็บนี้แล้ว",
+          "scansNowOpenTheUpdated": "การสแกนจะเปิดหน้าเว็บที่อัปเดตแล้ว",
+          "createAQrCodeFor": "สร้าง QR Code สำหรับหน้านี้เพื่อแชร์",
+          "samplesRemovedFixTheRemaining": "ลบตัวอย่างแล้ว โปรดแก้ไขปัญหาที่เหลือก่อนเผยแพร่",
+          "published": "เผยแพร่แล้ว",
+          "samplesOnPage": "{count, plural, one {ยังมีตัวอย่างจากเทมเพลต # รายการอยู่ในหน้านี้} other {ยังมีตัวอย่างจากเทมเพลต # รายการอยู่ในหน้านี้}}",
+          "samplesStillOnPage": "{count, plural, one {ตัวอย่างนี้ยังอยู่บนหน้า} other {ตัวอย่างทั้ง # รายการนี้ยังอยู่บนหน้า}}",
+          "sampleKinds": {
+            "link": "ลิงก์ตัวอย่าง: {text}",
+            "photo": "รูปตัวอย่าง: {text}",
+            "text": "ข้อความตัวอย่าง: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "ลบบล็อกแล้ว",
+          "samplesRemoved": "ลบตัวอย่างแล้ว",
+          "unpublishedDetail": {
+            "switching": "การสแกนจะยังเปิด{opensNow}จนกว่าคุณจะเผยแพร่",
+            "notReady": "จนกว่าคุณจะเผยแพร่ การสแกนจะแสดง “หน้านี้ยังไม่พร้อมใช้งาน”",
+            "firstPublish": "เผยแพร่เพื่อนำเนื้อหาของคุณขึ้นบนหน้านี้",
+            "lastPublished": "การสแกนจะเปิดเวอร์ชันที่เผยแพร่ล่าสุดจนกว่าคุณจะเผยแพร่",
+            "keptInBrowser": "การเปลี่ยนแปลงของคุณจะถูกเก็บไว้ในเบราว์เซอร์นี้จนกว่าคุณจะเผยแพร่"
+          },
+          "opensNow": {
+            "currentPage": "หน้าปัจจุบัน",
+            "currentPageTitled": "หน้าปัจจุบัน ({title})",
+            "notFoundPage": "หน้า “ไม่พบหน้า”"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "ธีมที่บันทึกไว้",
+          "useTheColorsOfYour": "ใช้สีจากธีม QR ของคุณที่นี่ โดยต้อง<link>บันทึกธีม</link>ในตัวแก้ไขก่อน",
+          "presets": "ค่าที่ตั้งไว้",
+          "colors": "สี",
+          "matchColors": "จับคู่สี",
+          "someTextMayBeHard": "ข้อความบางส่วนอาจอ่านยาก (คอนทราสต์ {value}:1) ลองใช้ “จับคู่สี”",
+          "style": "สไตล์",
+          "background": "พื้นหลัง",
+          "logo": "โลโก้",
+          "deriveTextAndCardColors": "สร้างสีข้อความและสีการ์ดจากสีพื้นหลังและสีเน้น",
+          "font": "ฟอนต์",
+          "headingFont": "ฟอนต์หัวข้อ",
+          "cornerRadius": "ความโค้งของมุม",
+          "buttons": "ปุ่ม",
+          "spacing": "ระยะห่าง",
+          "type": "ประเภท",
+          "shape": "รูปทรง",
+          "from": "จาก",
+          "to": "ถึง",
+          "angle": "มุม",
+          "imageLink": "ลิงก์รูปภาพ",
+          "darken": "ทำให้เข้มขึ้น",
+          "texture": "พื้นผิว",
+          "logoImage": "รูปโลโก้",
+          "sameAsText": "เหมือนข้อความ",
+          "pill": "แคปซูล",
+          "square": "สี่เหลี่ยม",
+          "compact": "กะทัดรัด",
+          "normal": "ปกติ",
+          "relaxed": "โปร่ง",
+          "solid": "สีทึบ",
+          "gradient": "ไล่สี",
+          "image": "รูปภาพ",
+          "linear": "เชิงเส้น",
+          "glowFromTheTop": "แสงเรืองจากด้านบน",
+          "none": "ไม่มี",
+          "grain": "เกรน",
+          "dots": "จุด",
+          "grid": "ตาราง",
+          "colorFields": {
+            "background": "พื้นหลัง",
+            "foreground": "ข้อความ",
+            "primary": "สีเน้น",
+            "primaryForeground": "ข้อความบนสีเน้น",
+            "muted": "การ์ด",
+            "mutedForeground": "ข้อความรอง"
+          },
+          "fonts": {
+            "system": "ระบบ",
+            "rounded": "โค้งมน",
+            "humanist": "ฮิวแมนิสต์",
+            "serif": "มีเชิง",
+            "mono": "โมโนสเปซ"
+          },
+          "presetNames": {
+            "classic": "คลาสสิก",
+            "midnight": "เที่ยงคืน",
+            "sand": "ทราย",
+            "forest": "ป่าไม้",
+            "berry": "เบอร์รี",
+            "ocean": "มหาสมุทร",
+            "graphite": "แกรไฟต์",
+            "sunset": "พระอาทิตย์ตก"
+          }
+        },
+        "fields": {
+          "removeImage": "ลบรูปภาพ",
+          "altText": "ข้อความแทนรูป",
+          "moveUp": "เลื่อนขึ้น",
+          "moveDown": "เลื่อนลง",
+          "remove": "ลบ"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "ยังไม่เผยแพร่",
+          "unpublishedChanges": "การเปลี่ยนแปลงที่ยังไม่เผยแพร่",
+          "publishing": "กำลังเผยแพร่...",
+          "publish": "เผยแพร่"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "ออกโดยไม่เผยแพร่หรือไม่",
+          "yourChangesArentLiveYet": "การเปลี่ยนแปลงของคุณยังไม่เผยแพร่ ผู้ที่สแกนจะยังเห็นหน้าเว็บตามที่เผยแพร่ครั้งล่าสุด การเปลี่ยนแปลงจะถูกเก็บไว้ในเบราว์เซอร์นี้ คุณจึงเผยแพร่ได้เมื่อกลับมา",
+          "leave": "ออกจากหน้า",
+          "keepEditing": "แก้ไขต่อ"
+        },
+        "pageSettingsEditor": {
+          "description": "คำอธิบาย",
+          "shareImage": "รูปภาพสำหรับแชร์",
+          "showInSearchEngines": "แสดงในเครื่องมือค้นหา"
+        },
+        "addBlockMenu": {
+          "addBlock": "เพิ่มบล็อก",
+          "noBlocksFound": "ไม่พบบล็อก",
+          "searchBlocks": "ค้นหาบล็อก"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "ที่อยู่และแผนที่",
+              "description": "ที่อยู่ของคุณพร้อมเส้นทางใน Google Maps, Apple Maps หรือ Waze"
+            },
+            "apps": {
+              "label": "ดาวน์โหลดแอป",
+              "description": "ลิงก์ App Store, Google Play และเว็บ โดยร้านค้าของผู้เข้าชมจะแสดงเป็นอันดับแรก"
+            },
+            "audio": {
+              "label": "เสียง",
+              "description": "เพลง พอดแคสต์ หรือข้อความเสียง พร้อมเพลย์ลิสต์"
+            },
+            "button": {
+              "label": "ปุ่ม",
+              "description": "ปุ่มกระตุ้นการตัดสินใจที่โดดเด่น 1 ปุ่ม"
+            },
+            "contact": {
+              "label": "นามบัตรติดต่อ",
+              "description": "ชื่อ เบอร์โทร อีเมล และปุ่มบันทึกผู้ติดต่อ (vCard)"
+            },
+            "coupon": {
+              "label": "คูปอง",
+              "description": "รหัสส่วนลดพร้อมบาร์โค้ด วันที่ใช้ได้ และเงื่อนไข"
+            },
+            "details": {
+              "label": "รายละเอียด",
+              "description": "ป้ายชื่อและค่า แสดงเป็นรายการหรือตารางไทล์"
+            },
+            "divider": {
+              "label": "เส้นคั่น",
+              "description": "เส้นคั่นระหว่างส่วนต่าง ๆ"
+            },
+            "event": {
+              "label": "อีเวนต์",
+              "description": "วันที่ เวลา สถานที่ และลิงก์เพิ่มลงในปฏิทิน"
+            },
+            "file-download": {
+              "label": "ดาวน์โหลด",
+              "description": "ไฟล์ที่ผู้คนบันทึกได้ เช่น PDF รูปภาพ เสียง วิดีโอ"
+            },
+            "form": {
+              "label": "แบบฟอร์ม",
+              "description": "คำถาม การให้คะแนน NPS และข้อมูลติดต่อ คำตอบจะส่งไปยังกล่องจดหมายของคุณ"
+            },
+            "gallery": {
+              "label": "แกลเลอรี",
+              "description": "กริดรูปภาพที่เปิดแบบเต็มหน้าจอ"
+            },
+            "header": {
+              "label": "ส่วนหัวโปรไฟล์",
+              "description": "รูปภาพหรือโลโก้ ชื่อ และคำแนะนำตัวสั้น ๆ"
+            },
+            "hours": {
+              "label": "เวลาทำการ",
+              "description": "เวลาทำการรายสัปดาห์พร้อมป้าย เปิดอยู่ตอนนี้"
+            },
+            "image": {
+              "label": "รูปภาพ",
+              "description": "รูปถ่าย โปสเตอร์ หรือแบนเนอร์"
+            },
+            "links": {
+              "label": "รายการลิงก์",
+              "description": "ปุ่มเรียงกันที่ไปยังเว็บไซต์ ร้านค้า และโซเชียลของคุณ"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "ชื่อเครือข่ายและรหัสผ่านพร้อมปุ่มคัดลอก"
+            },
+            "menu": {
+              "label": "เมนู",
+              "description": "หมวดอาหารหรือสินค้าพร้อมราคา รูปภาพ และสารก่อภูมิแพ้"
+            },
+            "payment": {
+              "label": "ลิงก์ชำระเงิน",
+              "description": "PayPal, Venmo, ข้อมูลบัญชีธนาคาร และอื่น ๆ การชำระเงินทำในแต่ละแอป"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "เมนู โบรชัวร์ หรือคู่มือสำหรับอ่านหรือดาวน์โหลด"
+            },
+            "product": {
+              "label": "รายละเอียดสินค้า",
+              "description": "ส่วนประกอบ สารก่อภูมิแพ้ โภชนาการ ใบรับรอง และวิธีดูแลรักษา พร้อม GTIN"
+            },
+            "review-links": {
+              "label": "ลิงก์รีวิว",
+              "description": "ปุ่มรีวิวของ Google และอื่น ๆ แสดงให้ผู้เข้าชมทุกคนเห็น"
+            },
+            "socials": {
+              "label": "ไอคอนโซเชียล",
+              "description": "Instagram, TikTok, LinkedIn และอื่น ๆ ในรูปแบบไอคอน"
+            },
+            "spacer": {
+              "label": "ช่องว่าง",
+              "description": "พื้นที่ว่างระหว่างบล็อก"
+            },
+            "text": {
+              "label": "ข้อความ",
+              "description": "หัวข้อและย่อหน้าหนึ่งย่อหน้า"
+            },
+            "timeline": {
+              "label": "ไทม์ไลน์",
+              "description": "รายการเรียงตามลำดับ เช่น งานและสถานศึกษา ตารางเวลาของวัน หรือเหตุการณ์สำคัญ"
+            },
+            "video-embed": {
+              "label": "วิดีโอ",
+              "description": "วิดีโอจาก YouTube, Vimeo หรือ Loom"
+            },
+            "video-file": {
+              "label": "ไฟล์วิดีโอ",
+              "description": "วิดีโอ MP4 หรือ WebM ที่คุณอัปโหลด"
+            },
+            "page-settings": {
+              "label": "การตั้งค่าหน้า",
+              "description": "ตัวอย่างเมื่อแชร์ การจัดทำดัชนีในเครื่องมือค้นหา และ CSS แบบกำหนดเอง"
+            }
+          },
+          "categories": {
+            "content": "เนื้อหา",
+            "links": "ลิงก์และโซเชียล",
+            "media": "สื่อ",
+            "contact": "ติดต่อและสถานที่",
+            "forms": "แบบฟอร์ม",
+            "commerce": "เมนูและการค้า",
+            "layout": "เลย์เอาต์"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "พอร์ทัลลูกค้า",
             "openThePortal": "เปิดพอร์ทัล",
             "portalLinkCopied": "คัดลอกลิงก์พอร์ทัลแล้ว"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "แบรนด์ของลูกค้า",
+            "seePlans": "ดูแพ็กเกจ",
+            "noClientBranding": "ไม่มีแบรนด์ของลูกค้า",
+            "newClientBrand": "แบรนด์ลูกค้าใหม่…",
+            "deleteNameEveryPageThat": "ลบ {name} หรือไม่ ทุกหน้าที่แสดงแบรนด์นี้จะกลับเป็นแบบเรียบ",
+            "cancel": "ยกเลิก",
+            "delete": "ลบ",
+            "linkAddress": "ที่อยู่ลิงก์",
+            "qrdxsAddress": "ที่อยู่ของ QRdx",
+            "verifyADomainInSettings": "ยืนยันโดเมนใน <link>การตั้งค่า → โดเมน</link> เพื่อให้หน้านี้ใช้โดเมนนั้น",
+            "editName": "แก้ไข {name}",
+            "deleteName": "ลบ {name}",
+            "showAClientsNameLogo": "แสดงชื่อ โลโก้ และสีของลูกค้าแทน QRdx หน้านี้จะไม่มีเครื่องหมายของ QRdx",
+            "showAClientsNameLogo2": "แสดงชื่อ โลโก้ และสีของลูกค้าแทน QRdx โดยจะมีข้อความ \"Made with QRdx\" ขนาดเล็กอยู่ด้านล่าง"
+          },
+          "brandFields": {
+            "logo": "โลโก้",
+            "imageUrl": "URL ของรูปภาพ",
+            "remove": "ลบ",
+            "use": "ใช้",
+            "squareWorksBest": "แนะนำให้ใช้ภาพสี่เหลี่ยมจัตุรัส",
+            "accentColor": "สีเน้น",
+            "usedSparinglyTheChartAnd": "ใช้เพียงเล็กน้อย เช่น กราฟและไทล์โลโก้ หากเว้นว่างไว้จะเป็นโทนขาวดำ",
+            "cancel": "ยกเลิก",
+            "logoImageUrl": "URL รูปภาพโลโก้",
+            "pickTheAccentColor": "เลือกสีเน้น",
+            "none": "ไม่มี",
+            "noAccentColor": "ไม่มีสีเน้น",
+            "change": "เปลี่ยน",
+            "upload": "อัปโหลด",
+            "uploadsAreCroppedToA": "ระบบจะครอบตัดภาพที่อัปโหลดเป็นสี่เหลี่ยมจัตุรัส"
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "ยังไม่มีโฟลเดอร์ สร้างโฟลเดอร์ในหน้า Codes ใส่ QR Code ของลูกค้าลงไป แล้วแชร์ที่นี่",
+            "folders": "โฟลเดอร์",
+            "remove": "ลบ",
+            "cancel": "ยกเลิก",
+            "saveFolders": "บันทึกโฟลเดอร์",
+            "removeEmailTheyLoseAccess": "ลบ {email} หรือไม่ ผู้ใช้นี้จะเสียสิทธิ์เข้าถึงทันที",
+            "clientsEmail": "อีเมลของลูกค้า",
+            "nameOptional": "ชื่อ (ไม่บังคับ)",
+            "foldersTheySee": "โฟลเดอร์ที่เห็นได้",
+            "onlyTheFoldersYouTick": "เฉพาะโฟลเดอร์ที่คุณเลือกเท่านั้น โฟลเดอร์ย่อยจะไม่รวมอยู่ด้วย เว้นแต่คุณเลือกด้วย",
+            "inviteClient": "เชิญลูกค้า",
+            "clients": "ลูกค้า",
+            "noClientsYetInviteOne": "ยังไม่มีลูกค้า เชิญได้ด้านบน",
+            "removeEmail": "ลบ {email}",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "ชื่อลูกค้าหรือบริษัท",
+            "joinedAcceptedat": "เข้าร่วมเมื่อ {acceptedAt}",
+            "invited": "เชิญแล้ว",
+            "seesValue": "เห็น {value}",
+            "noFoldersSharedTheySee": "ยังไม่ได้แชร์โฟลเดอร์ใด ๆ ลูกค้าจะเห็นพอร์ทัลว่างเปล่า",
+            "valueSeesTheChangeOn": "{value} จะเห็นการเปลี่ยนแปลงในหน้าถัดไป",
+            "emailCanNoLongerOpen": "{email} ไม่สามารถเปิดพอร์ทัลได้อีกต่อไป",
+            "weEmailedEmailThePortal": "เราส่งลิงก์พอร์ทัลไปที่ {email} แล้ว",
+            "emailIsntSetUpOn": "เซิร์ฟเวอร์นี้ยังไม่ได้ตั้งค่าอีเมล โปรดส่งลิงก์พอร์ทัลให้ลูกค้าด้วยตนเอง",
+            "foldersUpdated": "อัปเดตโฟลเดอร์แล้ว",
+            "clientRemoved": "ลบลูกค้าแล้ว",
+            "invitationSent": "ส่งคำเชิญแล้ว",
+            "clientAdded": "เพิ่มลูกค้าแล้ว"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "สีเน้น {accent}",
+            "noAccentColor": "ไม่มีสีเน้น",
+            "portalBrandingSaved": "บันทึกแบรนด์ของพอร์ทัลแล้ว"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "บันทึกธีมที่มีโลโก้และสีของคุณ",
         "inviteATeammate": "เชิญเพื่อนร่วมทีม",
         "connectACustomDomain": "เชื่อมต่อโดเมนของคุณเอง"
+      },
+      "helpLinks": {
+        "docs": "เอกสาร",
+        "help": "ศูนย์ช่วยเหลือ",
+        "changelog": "มีอะไรใหม่",
+        "support": "ติดต่อฝ่ายสนับสนุน"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "ลิงก์เข้าร่วมนี้ใช้งานไม่ได้แล้ว",
         "youreAlreadyAMemberOf": "คุณเป็นสมาชิกของ {name} อยู่แล้ว",
         "youreAlreadyIn": "คุณอยู่ในนี้แล้ว",
-        "joinName": "เข้าร่วม {name}"
+        "joinName": "เข้าร่วม {name}",
+        "goToDashboard": "ไปที่แดชบอร์ด"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "ใช้โดเมนของคุณเองสำหรับลิงก์แบบสั้น",
         "teamTitle": "เชิญทีมของคุณ",
         "teamBody": "แชร์ QR Code หน้าเว็บ และธีมที่บันทึกไว้กับเพื่อนร่วมทีม"
+      }
+    },
+    "pageTitles": {
+      "dashboard": "แดชบอร์ด",
+      "workspaceSettings": "การตั้งค่าเวิร์กสเปซ",
+      "customDomains": "โดเมนที่กำหนดเอง",
+      "planAndUsage": "แพ็กเกจและการใช้งาน",
+      "team": "ทีม",
+      "webhooks": "Webhooks",
+      "webhookDeliveries": "การส่ง Webhook",
+      "apiKeysAndApps": "API key และแอป",
+      "newOauthApp": "แอป OAuth ใหม่",
+      "oauthApp": "แอป OAuth",
+      "home": "หน้าแรก",
+      "files": "ไฟล์",
+      "barcodes": "บาร์โค้ด",
+      "barcode": "บาร์โค้ด",
+      "chooseCodesToKeep": "เลือกโค้ดที่ต้องการเก็บไว้",
+      "qrCode": "QR Code",
+      "useWithNfc": "ใช้งานกับ NFC",
+      "changeType": "เปลี่ยนประเภท",
+      "importCodes": "นำเข้า QR Code จาก CSV",
+      "pages": "หน้าเว็บ",
+      "editPage": "แก้ไขหน้าเว็บ",
+      "formResponses": "คำตอบแบบฟอร์ม",
+      "themes": "ธีม",
+      "analytics": "การวิเคราะห์",
+      "settings": "การตั้งค่า",
+      "authorizedApps": "แอปที่ได้รับอนุญาต",
+      "inviteFriends": "ชวนเพื่อน",
+      "affiliateProgram": "โปรแกรมพันธมิตร",
+      "profileAndSecurity": "โปรไฟล์และความปลอดภัย",
+      "notifications": "การแจ้งเตือน",
+      "joinWorkspace": "เข้าร่วมเวิร์กสเปซ",
+      "teamInvitation": "คำเชิญเข้าทีม",
+      "authorizeApp": "อนุญาตแอป",
+      "dynamicQrCodes": "QR Code แบบไดนามิก",
+      "clientPortal": "พอร์ทัลลูกค้า"
+    },
+    "publicStats": {
+      "qrdxHome": "หน้าแรก QRdx",
+      "scanReport": "รายงานการสแกน",
+      "publicScanAnalytics": "การวิเคราะห์การสแกนสาธารณะ",
+      "dateRange": "ช่วงวันที่",
+      "allTime": "ตลอดเวลา",
+      "rangeDays": "{days, plural, one {# วัน} other {# วัน}}",
+      "scansAllTime": "การสแกนตลอดเวลา",
+      "scansLastDays": "การสแกนใน {days, plural, one {# วัน} other {# วัน}} ที่ผ่านมา",
+      "uniqueVisitors": "ผู้เข้าชมที่ไม่ซ้ำกัน",
+      "since": "ตั้งแต่ {since, date, medium}",
+      "lastDays": "{days, plural, one {# วัน} other {# วัน}} ที่ผ่านมา",
+      "scansOverTime": "การสแกนตามช่วงเวลา",
+      "scansPerSince": {
+        "day": "การสแกนต่อวัน ตั้งแต่ {since, date, medium} (UTC)",
+        "week": "การสแกนต่อสัปดาห์ ตั้งแต่ {since, date, medium} (UTC)",
+        "month": "การสแกนต่อเดือน ตั้งแต่ {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "การสแกนต่อวัน {days, plural, one {# วัน} other {# วัน}}ที่ผ่านมา (UTC)",
+      "unknown": "ไม่ทราบ",
+      "noScansInThisPeriod": "ไม่มีการสแกนในช่วงเวลานี้",
+      "topCountries": "ประเทศยอดนิยม",
+      "devices": {
+        "mobile": "มือถือ",
+        "tablet": "แท็บเล็ต",
+        "desktop": "เดสก์ท็อป",
+        "other": "อื่น ๆ"
+      },
+      "devicesTitle": "อุปกรณ์",
+      "directScan": "สแกนโดยตรง",
+      "referrers": "แหล่งที่มา",
+      "eachVisitorCountsOnce": "ผู้เข้าชมแต่ละคนนับเพียงครั้งเดียวต่อวัน สร้างโค้ดเมื่อ {created, date, medium}",
+      "madeWithQrdx": "สร้างด้วย <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "มีคำขอมากเกินไป",
+        "thisPageWasOpenedALot": "หน้านี้ถูกเปิดหลายครั้งในเวลาสั้น ๆ ลองอีกครั้งในอีก 1 นาที",
+        "notFound": "ไม่พบหน้านี้",
+        "scanAnalytics": "{name}: สถิติการสแกน"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "อัปเกรดเป็น {value}",
       "upgrade": "อัปเกรด"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "สแกนเนอร์",
+      "title": "สแกน QR Code และบาร์โค้ดออนไลน์",
+      "description": "ใช้กล้องหรือรูปภาพ และดูว่าลิงก์จะไปที่ไหนก่อนเปิด",
+      "footer": "ฟรี · ไม่ต้องมีแอป · ไม่ต้องสมัครสมาชิก"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "ออกแบบ QR Code จากพรอมต์",
+      "description": "บอกว่า QR Code ควรเปิดอะไรและควรมีหน้าตาแบบไหน AI จะตรวจคะแนนการสแกนและปรับแก้ดีไซน์จนได้ระดับ Great",
+      "footer": "บัญชีฟรีมีคำขอ AI {limit, number} ครั้งต่อเดือน"
+    },
+    "aiArt": {
+      "label": "ศิลปะ AI",
+      "title": "QR Code ศิลปะ AI ที่สแกนได้",
+      "description": "เปลี่ยนลิงก์ให้เป็นงานศิลป์ที่สร้างด้วย {model} มี {count, number} สไตล์ และทุกสไตล์ผ่านการตรวจว่าสแกนได้",
+      "footer": "บัญชีฟรีใช้ได้ {count, number} ครั้งต่อเดือน"
+    },
+    "qrArt": {
+      "label": "QR art",
+      "title": "QR Code ศิลปะจากโลโก้หรือรูปถ่ายของคุณ",
+      "description": "ผสมโลโก้หรือรูปถ่ายเข้ากับ QR Code แบบเวกเตอร์ที่สแกนได้ใน Playground ส่งออกเป็น SVG, PDF หรือ EPS"
+    },
+    "mcp": {
+      "label": "เซิร์ฟเวอร์ MCP",
+      "title": "สร้าง QR Code จาก Claude, ChatGPT และ Cursor",
+      "description": "เซิร์ฟเวอร์ MCP ฟรีสำหรับสร้าง QR Code แบบตกแต่ง, Wi-Fi, vCard และอื่น ๆ",
+      "footer": "ฟรี · โอเพนซอร์ส · ไม่ต้องมีบัญชีหรือ API key"
+    },
+    "playground": {
+      "label": "ดีไซเนอร์",
+      "title": "ออกแบบ QR Code ของคุณเอง",
+      "description": "โลโก้ สี ไล่สี ลายจุด และกรอบ ดาวน์โหลดเป็น PNG, SVG, PDF, EPS หรือ TIFF"
     }
   }
 }

@@ -1142,6 +1142,13 @@
           "invalid": "올바르지 않은 값이에요"
         },
         "checkAnswer": "이 답변을 다시 확인해 주세요."
+      },
+      "consent": {
+        "cookiesOnThisPage": "이 페이지의 쿠키",
+        "theOwnerOfThisPage": "이 페이지의 소유자는 방문 측정과 광고를 위해 {tools}을(를) 사용해요. 동의하시는 경우에만 쿠키가 설정돼요.",
+        "decline": "거부",
+        "accept": "동의",
+        "cookieSettings": "쿠키 설정"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "어서 스캔해 보세요",
       "home": "홈으로 가기",
       "playground": "Playground 열기",
-      "docs": "문서"
+      "docs": "문서",
+      "pageTitle": "페이지를 찾을 수 없어요"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "취소",
           "productionServer": "프로덕션 서버",
           "creating": "만드는 중…",
-          "createKey": "키 만들기"
+          "createKey": "키 만들기",
+          "accessOptions": {
+            "full": {
+              "label": "전체 권한",
+              "help": "코드, 훅, 전환을 만들고 변경할 수 있어요."
+            },
+            "read": {
+              "label": "읽기 전용",
+              "help": "코드, 스캔, 테마, 내 프로필을 읽을 수 있어요."
+            },
+            "custom": {
+              "label": "사용자 지정",
+              "help": "스코프를 직접 선택해요."
+            }
+          },
+          "expiryDays": "{days, plural, one {#일} other {#일}}",
+          "expiryOneYear": "1년",
+          "checkTheForm": "양식을 확인해 주세요."
         },
         "developersView": {
           "oauthApps": "OAuth 앱",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · UTC로 보기",
           "utcShowLocal": "UTC · {local}로 보기"
+        },
+        "charts": {
+          "scans": "스캔"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "새 태그: {value}.",
             "auto": "자동",
             "rowsWithProblemsAreSkipped": "문제가 있는 행은 건너뛰어요.",
-            "sentImportChunkSizeAt": "한 번에 {IMPORT_CHUNK_SIZE}개씩 보내며, 일시 중지했다가 다시 시작할 수 있어요."
+            "sentImportChunkSizeAt": "한 번에 {IMPORT_CHUNK_SIZE}개씩 보내며, 일시 중지했다가 다시 시작할 수 있어요.",
+            "fields": {
+              "destination": "대상 URL",
+              "title": "제목",
+              "folder": "폴더",
+              "tags": "태그",
+              "slug": "슬러그"
+            }
           },
           "issues": {
             "destinationMissing": "연결 URL이 없어요",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "제목 없는 {typeLabel}"
         },
         "codeTabsNav": {
-          "codeSections": "코드 섹션"
+          "codeSections": "코드 섹션",
+          "tabs": {
+            "overview": "개요",
+            "analytics": "분석",
+            "settings": "설정"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} 변경됨",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "아직 변경 내역이 없어요. 이 코드를 수정하면 이전 설정이 여기에 표시돼요.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>{changeWhen}에 변경</muted>",
           "showingTheLatestShownOf": "전체 {total, number}개 버전 중 최근 {SHOWN, number}개를 표시하고 있어요. 코드당 최대 100개까지 보관돼요.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "유형",
+            "destinationUrl": "연결 주소",
+            "title": "제목",
+            "style": "QR 디자인",
+            "domainId": "짧은 링크 도메인",
+            "startsAt": "시작일",
+            "expiresAt": "만료일",
+            "scanLimit": "스캔 한도",
+            "fallbackUrl": "대체 URL",
+            "hasPassword": "비밀번호",
+            "routing": "라우팅 규칙",
+            "utm": "UTM 파라미터",
+            "pixels": "추적 픽셀"
+          },
+          "empty": {
+            "title": "제목 없음",
+            "domainId": "기본 짧은 링크",
+            "scanLimit": "제한 없음",
+            "none": "없음"
+          }
         },
         "historyRestoreButton": {
           "restore": "복원",
@@ -5953,7 +6014,11 @@
           "cancel": "취소",
           "theShortLinkChangesWith": " 짧은 링크는 도메인에 따라 바뀌므로 복원한 후 QR 코드를 다시 다운로드하세요.",
           "restoring": "복원 중...",
-          "restoreVersion": "버전 복원"
+          "restoreVersion": "버전 복원",
+          "versionRestored": "버전을 복원했어요",
+          "nothingToRestore": "복원할 항목이 없어요",
+          "restoredList": "복원됨: {list}.",
+          "keptAsIs": "그대로 유지됨: {list} (비밀번호는 기록에 저장되지 않으며, 일부 설정은 유료 플랜이나 인증된 도메인이 필요해요)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names}은(는) 이 코드가 웹사이트 링크였을 때 저장된 설정이에요. 호스팅 페이지에서는 사용하지 않아요. 유형 변경으로 다시 전환하면 다시 작동해요.} other {{names}은(는) 이 코드가 웹사이트 링크였을 때 저장된 설정이에요. 호스팅 페이지에서는 사용하지 않아요. 유형 변경으로 다시 전환하면 다시 작동해요.}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "일시 중지됨: 스캔하면 대체 URL 또는 중립적인 페이지로 이동해요.",
           "liveAndPasswordProtected": "활성 상태이며 비밀번호로 보호돼요.",
           "liveEveryScanGoesThrough": "활성 상태: 모든 스캔이 연결돼요.",
-          "reachedItsLimitOfValue": "스캔 한도 {value}회에 도달했어요."
+          "reachedItsLimitOfValue": "스캔 한도 {value}회에 도달했어요.",
+          "status": {
+            "live": "활성",
+            "paused": "일시중지",
+            "scheduled": "예약됨",
+            "ended": "종료됨",
+            "scanLimit": "스캔 한도 도달"
+          },
+          "startsOn": "<when></when>에 시작해요. 그 전까지는 스캔하면 \"아직 활성화되지 않음\" 페이지가 표시돼요.",
+          "endedOn": "<when></when>에 종료됨",
+          "enterAValidDate": "올바른 날짜와 시간을 입력하세요",
+          "scanLimitWholeNumber": "스캔 한도는 0보다 큰 정수여야 해요",
+          "starts": "시작",
+          "ends": "종료"
         },
         "lifecyclePanel": {
           "accessSchedule": "접근 및 일정"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "추적 픽셀({value})은 {value2}에 포함돼 있어요.",
           "saving": "저장 중…",
           "save": "저장",
-          "trackingSettingsSaved": "추적 설정을 저장했어요"
+          "trackingSettingsSaved": "추적 설정을 저장했어요",
+          "providerIds": {
+            "ga4": "Google Analytics 4 측정 ID",
+            "gtm": "Google Tag Manager 컨테이너 ID",
+            "meta": "Meta(Facebook) 픽셀 ID",
+            "tiktok": "TikTok 픽셀 ID",
+            "linkedin": "LinkedIn Insight Tag 파트너 ID"
+          },
+          "providerHints": {
+            "gtm": "페이지가 사용자 지정 도메인 중 하나에서 열릴 때만 로드돼요."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "코드를 스캔한 위치를 최대 약 100m 단위까지 확인할 수 있어요. 위치 공유를 선택한 스캔한 사람에게서만 가져오며, 기본값은 꺼짐이에요. 그 외의 경우에는 IP 기반 국가와 도시가 그대로 표시돼요. <link>작동 방식</link>",
@@ -6082,7 +6170,12 @@
           "location": "위치",
           "openInOpenstreetmap": "OpenStreetMap에서 열기",
           "showFewer": "간단히 보기",
-          "showAllLength": "{length}개 모두 보기"
+          "showAllLength": "{length}개 모두 보기",
+          "columns": {
+            "count": "스캔 수",
+            "accuracy": "정확도",
+            "last": "마지막 스캔"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "{value}로 업그레이드",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "라우팅 규칙을 저장했어요",
           "labelEnterTheAreasCenter": "{label}: 지역의 중심을 40.7128, -74.0060처럼 위도, 경도 형식으로 입력해 주세요.",
           "labelTheRadiusMustBe": "{label}: 반경은 100m에서 500km 사이여야 해요.",
-          "aBTest": "A/B 테스트"
+          "aBTest": "A/B 테스트",
+          "deviceNames": {
+            "mobile": "휴대폰",
+            "tablet": "태블릿",
+            "desktop": "데스크톱",
+            "other": "기타"
+          },
+          "conditionNames": {
+            "device": "기기",
+            "os": "운영 체제",
+            "country": "국가",
+            "region": "지역",
+            "language": "언어",
+            "schedule": "시간대",
+            "dates": "기간",
+            "scans": "스캔 횟수",
+            "geofence": "영역"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "스마트 앱 링크(App Store / Google Play)",
+              "country": "국가",
+              "language": "방문자 언어",
+              "businessHours": "영업시간",
+              "dateRange": "기간(캠페인)",
+              "firstScans": "첫 스캔",
+              "geofence": "영역 안(지오펜스)",
+              "abSplit": "A/B 분할",
+              "empty": "빈 규칙"
+            },
+            "ruleNames": {
+              "appStore": "iPhone 및 iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "국가별",
+              "byLanguage": "언어별",
+              "businessHours": "영업 시간",
+              "campaignDates": "캠페인 기간",
+              "firstScans": "처음 {count, number}회 스캔",
+              "insideTheArea": "지역 내부",
+              "abTest": "A/B 테스트"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "모든 스캔에 태그를 지정해 Google Analytics 등 다른 도구에서 확인하세요. URL에 이미 있는 경우가 아니라면, 스캔할 때마다 열리는 URL(스마트 라우팅 이후)에 파라미터가 추가돼요. <link>자세히 알아보기</link>",
@@ -6279,7 +6413,44 @@
           "options": "옵션",
           "openingOneCreatesTheCode": "하나를 열면 코드가 먼저 만들어져요.",
           "tryAgain": "다시 시도",
-          "accessSchedule": "액세스 및 일정"
+          "accessSchedule": "액세스 및 일정",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "분석을 위한 스캔 태그",
+              "summary": "UTM 매개변수는 모든 스캔에 태그를 지정해 Google Analytics 등의 도구에서 활용할 수 있게 해요."
+            },
+            "routing": {
+              "label": "라우팅",
+              "blurb": "기기, 국가, 시간별",
+              "summary": "스마트 라우팅은 기기, 국가, 언어 또는 시간에 따라 각 스캔을 보내 줘요."
+            },
+            "ab": {
+              "label": "A/B 테스트",
+              "blurb": "스캔을 여러 URL로 분할",
+              "summary": "A/B 테스트는 스캔을 둘 이상의 목적지로 나눠요."
+            },
+            "password": {
+              "label": "비밀번호",
+              "blurb": "비밀번호 요청",
+              "summary": "비밀번호를 설정하면 방문자가 입력하기 전까지 목적지가 비공개로 유지돼요."
+            },
+            "schedule": {
+              "label": "일정",
+              "blurb": "시작일과 종료일",
+              "summary": "일정을 설정하면 선택한 날짜에 코드가 켜지고 꺼져요."
+            },
+            "pixels": {
+              "label": "픽셀",
+              "blurb": "광고 픽셀 불러오기",
+              "summary": "추적 픽셀은 분석 및 광고 태그를 페이지에 불러와요."
+            },
+            "conversions": {
+              "label": "전환",
+              "blurb": "스캔으로 발생한 매출 확인",
+              "summary": "전환 추적은 웹사이트에서 발생한 매출을 스캔에 연결해 줘요."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "안전 점검 대기 중입니다. 신규 계정에서 URL 단축 서비스, IP 주소, 비슷하게 만든 도메인 같은 일부 유형의 주소로 연결되는 링크는 공개되기 전에 담당자가 확인합니다. 그때까지 이 코드는 꺼져 있습니다. 아직 인쇄하지 마세요. 문의: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "{name} 삭제",
           "on": "(켜짐)",
           "searchCodes": "코드 검색",
-          "searchTitleLinkNotesOr": "제목, 링크, 메모, 태그 검색"
+          "searchTitleLinkNotesOr": "제목, 링크, 메모, 태그 검색",
+          "sorts": {
+            "newest": "최신순",
+            "oldest": "오래된순",
+            "scans": "스캔 많은순",
+            "recent": "최근 스캔순",
+            "title": "제목 가나다순"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "아직 동적 QR 코드가 없어요",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "파일 불러오는 중…",
           "tryAgain": "다시 시도",
           "couldntLoadMoreFiles": "파일을 더 불러오지 못했어요. 다시 시도해 주세요.",
-          "allFilesShown": "모든 파일을 불러왔어요."
+          "allFilesShown": "모든 파일을 불러왔어요.",
+          "blockedFilesArentServed": "차단된 파일은 어디에서도 제공되지 않아요. 업로드 검사를 통과하지 못했거나 신고 접수 후 삭제된 파일이에요. 삭제하면 공간을 확보할 수 있어요."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "Business로 화이트 라벨 적용",
           "cssLabel": "사용자 지정 CSS",
           "cssHelp": "스타일은 페이지 안에서만 적용돼요. <code>{pattern}</code>으로 블록을 지정할 수 있어요(예: <code>{example}</code>). 이미지, 글꼴 등 다른 파일은 CSS에서 불러올 수 없어요.",
-          "cssUpgrade": "사용자 지정 CSS는 Business로 업그레이드"
+          "cssUpgrade": "사용자 지정 CSS는 Business로 업그레이드",
+          "cssErrors": {
+            "tooLong": "사용자 지정 CSS는 최대 {max, number}자까지 입력할 수 있어요",
+            "lessThan": "< 문자는 사용할 수 없어요",
+            "backslash": "백슬래시 이스케이프는 사용할 수 없어요",
+            "url": "url()은 사용할 수 없어요. 사용자 지정 CSS는 파일을 불러올 수 없어요",
+            "imageSet": "image-set()은 사용할 수 없어요",
+            "src": "src()는 사용할 수 없어요",
+            "expression": "expression()은 사용할 수 없어요",
+            "javascript": "javascript:는 사용할 수 없어요",
+            "vbscript": "vbscript:는 사용할 수 없어요",
+            "behavior": "behavior는 사용할 수 없어요",
+            "mozBinding": "-moz-binding은 사용할 수 없어요",
+            "unterminatedString": "문자열이 닫히지 않았어요",
+            "emptySelector": "선택자가 비어 있어요",
+            "nestedSelector": "중첩 선택자(&)는 지원하지 않아요",
+            "siblingStart": "선택자 \"{selector}\"은(는) ~ 또는 +로 시작할 수 없어요",
+            "missingBrace": "'}'가 없어요",
+            "nestedRules": "중첩 규칙은 지원하지 않아요",
+            "invalidDeclaration": "잘못된 선언 \"{declaration}\"",
+            "unexpectedBrace": "예기치 않은 '}'예요",
+            "invalidAtRule": "잘못된 at-rule이에요",
+            "atRuleNotAllowed": "@{name}은(는) 사용할 수 없어요",
+            "invalidKeyframesName": "잘못된 @keyframes 이름이에요",
+            "expectedSelector": "선택자와 '{'가 필요해요",
+            "invalidKeyframeSelector": "잘못된 키프레임 선택자 \"{selector}\""
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "외 {more, number}개",
+          "cancel": "취소",
+          "qrCode": "QR 코드",
+          "viewLive": "라이브 보기",
+          "putOnNfc": "NFC에 넣기",
+          "noQrCodeLinksTo": "이 페이지로 연결되는 QR 코드가 아직 없어요",
+          "publishedVVersion": "게시됨 · v{version}",
+          "youHaveViewOnlyAccess": "보기 전용 권한이라 여기서는 이 페이지를 편집할 수 없어요.",
+          "whenYouPublishScansOf": "게시하면 <span>{codeLabel}</span>의 스캔 시 이 페이지가 열립니다. 인쇄된 코드는 그대로예요. 그때까지는 스캔하면 계속 {opensNow}이(가) 열립니다.",
+          "youHaveUnpublishedChangesFrom": "이 브라우저에 {value}부터 게시되지 않은 변경 사항이 있어요.",
+          "restore": "복원",
+          "discard": "삭제",
+          "thisPageWasPublishedFrom": "이 페이지는 다른 곳에서 게시되었어요. 최신 버전에서 계속하려면 새로고침하세요.",
+          "reload": "새로고침",
+          "blocks": "블록",
+          "design": "디자인",
+          "settings": "설정",
+          "visitorsNeverSeeSampleLinks": "방문자에게 샘플 링크는 표시되지 않지만 샘플 텍스트와 사진은 표시돼요. 직접 만든 내용으로 바꾸거나 삭제하세요.",
+          "removeAllSamples": "샘플 모두 삭제",
+          "thisPageStartsWithSample": "이 페이지에는 템플릿의 샘플 텍스트, 숫자, 사진이 들어 있어요. 코드를 공유하기 전에 직접 만든 내용으로 바꾸세요.",
+          "thisPageIsEmptyAdd": "이 페이지가 비어 있어요. 첫 번째 블록을 추가하세요.",
+          "sample": "샘플",
+          "sampleReplaceOrRemove": "샘플: 바꾸거나 삭제하세요",
+          "thisBlockTypeIsNo": "이 블록 유형은 더 이상 사용할 수 없어요. 게시하려면 삭제하세요.",
+          "livePreviewTapABlock": "라이브 미리보기 · 블록을 탭하면 편집해요",
+          "publishWithSamplesFromThe": "템플릿의 샘플을 포함해 게시할까요?",
+          "visitorsWontSeeSampleLinks": "방문자에게 샘플 링크는 표시되지 않지만 샘플 텍스트와 사진은 표시돼요.",
+          "keepEditing": "계속 편집",
+          "publishAnyway": "그대로 게시",
+          "removeSamplesAndPublish": "샘플 삭제 후 게시",
+          "allPages": "모든 페이지",
+          "backToTheCode": "코드로 돌아가기",
+          "pageTitle": "페이지 제목",
+          "untitledTypelabel": "제목 없는 {typeLabel}",
+          "publishS": "게시 (⌘S)",
+          "dragToReorder": "드래그하여 순서 변경",
+          "moveUp": "위로 이동",
+          "moveDown": "아래로 이동",
+          "showBlock": "블록 표시",
+          "hideBlock": "블록 숨기기",
+          "hiddenOnThePage": "페이지에서 숨김",
+          "hide": "숨기기",
+          "duplicateBlock": "블록 복제",
+          "removeBlock": "블록 삭제",
+          "notPublishedYet": "아직 게시되지 않았어요",
+          "unpublishedChanges": "게시되지 않은 변경 사항",
+          "publishing": "게시 중...",
+          "publish": "게시",
+          "edit": "편집",
+          "preview": "미리보기",
+          "undo": "실행 취소",
+          "someAreInBlocksYouve": "직접 변경한 블록에 일부가 남아 있어요. 해당 블록은 직접 수정해 주세요.",
+          "scansOfThisCodeNow": "이제 이 코드를 스캔하면 페이지가 열려요.",
+          "scansNowOpenTheUpdated": "이제 스캔하면 업데이트된 페이지가 열려요.",
+          "createAQrCodeFor": "이 페이지를 공유하려면 QR 코드를 만드세요.",
+          "samplesRemovedFixTheRemaining": "샘플을 삭제했어요. 게시하기 전에 남은 문제를 해결해 주세요",
+          "published": "게시됨",
+          "samplesOnPage": "{count, plural, one {템플릿의 샘플 #개가 아직 이 페이지에 남아 있어요.} other {템플릿의 샘플 #개가 아직 이 페이지에 남아 있어요.}}",
+          "samplesStillOnPage": "{count, plural, one {이 샘플이 아직 페이지에 있어요.} other {샘플 #개가 아직 페이지에 있어요.}}",
+          "sampleKinds": {
+            "link": "샘플 링크: {text}",
+            "photo": "샘플 사진: {text}",
+            "text": "샘플 텍스트: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "블록을 삭제했어요",
+          "samplesRemoved": "샘플을 삭제했어요",
+          "unpublishedDetail": {
+            "switching": "게시하기 전까지 스캔하면 계속 {opensNow}이(가) 열려요.",
+            "notReady": "게시하기 전까지 스캔하면 “이 페이지는 아직 준비되지 않았어요”가 표시돼요.",
+            "firstPublish": "게시하면 내 콘텐츠가 이 페이지에 표시돼요.",
+            "lastPublished": "게시하기 전까지 스캔하면 마지막으로 게시한 버전이 열려요.",
+            "keptInBrowser": "게시하기 전까지 변경 내용은 이 브라우저에 보관돼요."
+          },
+          "opensNow": {
+            "currentPage": "현재 페이지",
+            "currentPageTitled": "현재 페이지({title})",
+            "notFoundPage": "“찾을 수 없음” 페이지"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "저장한 테마",
+          "useTheColorsOfYour": "여기에서 내 QR 테마의 색상을 사용해 보세요. 먼저 에디터에서 <link>테마를 저장</link>해 주세요.",
+          "presets": "프리셋",
+          "colors": "색상",
+          "matchColors": "색상 맞추기",
+          "someTextMayBeHard": "일부 텍스트는 읽기 어려울 수 있어요(대비 {value}:1). “색상 맞추기”를 사용해 보세요.",
+          "style": "스타일",
+          "background": "배경",
+          "logo": "로고",
+          "deriveTextAndCardColors": "배경과 강조 색상에서 텍스트와 카드 색상을 자동으로 정해요",
+          "font": "글꼴",
+          "headingFont": "제목 글꼴",
+          "cornerRadius": "모서리 둥글기",
+          "buttons": "버튼",
+          "spacing": "간격",
+          "type": "유형",
+          "shape": "모양",
+          "from": "시작",
+          "to": "끝",
+          "angle": "각도",
+          "imageLink": "이미지 링크",
+          "darken": "어둡게",
+          "texture": "질감",
+          "logoImage": "로고 이미지",
+          "sameAsText": "텍스트와 동일",
+          "pill": "알약형",
+          "square": "사각형",
+          "compact": "좁게",
+          "normal": "보통",
+          "relaxed": "넓게",
+          "solid": "단색",
+          "gradient": "그라데이션",
+          "image": "이미지",
+          "linear": "선형",
+          "glowFromTheTop": "위쪽에서 비치는 빛",
+          "none": "없음",
+          "grain": "그레인",
+          "dots": "점",
+          "grid": "격자",
+          "colorFields": {
+            "background": "배경",
+            "foreground": "텍스트",
+            "primary": "강조색",
+            "primaryForeground": "강조색 위 텍스트",
+            "muted": "카드",
+            "mutedForeground": "보조 텍스트"
+          },
+          "fonts": {
+            "system": "시스템",
+            "rounded": "둥근꼴",
+            "humanist": "휴머니스트",
+            "serif": "세리프",
+            "mono": "고정폭"
+          },
+          "presetNames": {
+            "classic": "클래식",
+            "midnight": "미드나이트",
+            "sand": "샌드",
+            "forest": "포레스트",
+            "berry": "베리",
+            "ocean": "오션",
+            "graphite": "그래파이트",
+            "sunset": "선셋"
+          }
+        },
+        "fields": {
+          "removeImage": "이미지 삭제",
+          "altText": "대체 텍스트",
+          "moveUp": "위로 이동",
+          "moveDown": "아래로 이동",
+          "remove": "삭제"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "아직 게시되지 않았어요.",
+          "unpublishedChanges": "게시되지 않은 변경 사항",
+          "publishing": "게시하는 중...",
+          "publish": "게시"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "게시하지 않고 나갈까요?",
+          "yourChangesArentLiveYet": "변경 사항이 아직 반영되지 않았어요. 스캔하면 마지막으로 게시된 페이지가 계속 열립니다. 변경 사항은 이 브라우저에 저장되어 있으니 나중에 돌아와서 게시할 수 있어요.",
+          "leave": "나가기",
+          "keepEditing": "계속 편집"
+        },
+        "pageSettingsEditor": {
+          "description": "설명",
+          "shareImage": "공유 이미지",
+          "showInSearchEngines": "검색 엔진에 표시"
+        },
+        "addBlockMenu": {
+          "addBlock": "블록 추가",
+          "noBlocksFound": "블록을 찾을 수 없어요.",
+          "searchBlocks": "블록 검색"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "주소 및 지도",
+              "description": "Google Maps, Apple Maps 또는 Waze에서 길찾기를 지원하는 주소"
+            },
+            "apps": {
+              "label": "앱 다운로드",
+              "description": "App Store, Google Play 및 웹 링크이며 방문자의 스토어가 먼저 표시돼요"
+            },
+            "audio": {
+              "label": "오디오",
+              "description": "재생 목록이 있는 음악, 팟캐스트 또는 음성 메시지"
+            },
+            "button": {
+              "label": "버튼",
+              "description": "눈에 띄는 행동 유도 버튼 하나"
+            },
+            "contact": {
+              "label": "연락처 카드",
+              "description": "이름, 전화번호, 이메일과 연락처 저장 버튼(vCard)"
+            },
+            "coupon": {
+              "label": "쿠폰",
+              "description": "바코드, 유효 기간, 이용 약관이 포함된 할인 코드"
+            },
+            "details": {
+              "label": "상세 정보",
+              "description": "목록 또는 타일 격자 형태의 라벨과 값"
+            },
+            "divider": {
+              "label": "구분선",
+              "description": "섹션 사이의 선"
+            },
+            "event": {
+              "label": "이벤트",
+              "description": "날짜, 시간, 장소 및 캘린더 추가 링크"
+            },
+            "file-download": {
+              "label": "다운로드",
+              "description": "방문자가 저장할 수 있는 파일: PDF, 이미지, 오디오, 동영상"
+            },
+            "form": {
+              "label": "양식",
+              "description": "질문, 평점, NPS, 연락처를 받을 수 있고 응답은 받은 편지함으로 전달돼요"
+            },
+            "gallery": {
+              "label": "갤러리",
+              "description": "누르면 전체 화면으로 열리는 사진 그리드"
+            },
+            "header": {
+              "label": "프로필 헤더",
+              "description": "사진 또는 로고, 이름, 짧은 소개"
+            },
+            "hours": {
+              "label": "영업시간",
+              "description": "주간 영업시간과 영업 중 배지"
+            },
+            "image": {
+              "label": "이미지",
+              "description": "사진, 포스터 또는 배너"
+            },
+            "links": {
+              "label": "링크 목록",
+              "description": "사이트, 쇼핑몰, SNS로 연결되는 버튼 모음"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "네트워크 이름과 비밀번호, 복사 버튼"
+            },
+            "menu": {
+              "label": "메뉴",
+              "description": "가격, 사진, 알레르기 유발 성분이 포함된 요리 또는 제품 섹션"
+            },
+            "payment": {
+              "label": "결제 링크",
+              "description": "PayPal, Venmo, 계좌 정보 등을 추가해요. 결제는 각 앱에서 이루어져요"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "읽거나 다운로드할 수 있는 메뉴판, 브로슈어, 설명서"
+            },
+            "product": {
+              "label": "제품 상세 정보",
+              "description": "성분, 알레르기 유발 성분, 영양 정보, 인증, 관리 방법과 GTIN"
+            },
+            "review-links": {
+              "label": "리뷰 링크",
+              "description": "Google 및 기타 리뷰 버튼으로, 모든 방문자에게 표시돼요"
+            },
+            "socials": {
+              "label": "소셜 아이콘",
+              "description": "Instagram, TikTok, LinkedIn 등을 아이콘으로 표시해요"
+            },
+            "spacer": {
+              "label": "여백",
+              "description": "블록 사이의 빈 공간"
+            },
+            "text": {
+              "label": "텍스트",
+              "description": "제목과 본문 한 단락"
+            },
+            "timeline": {
+              "label": "타임라인",
+              "description": "항목을 순서대로 보여줘요: 경력과 학력, 하루 일정, 주요 이정표"
+            },
+            "video-embed": {
+              "label": "동영상",
+              "description": "YouTube, Vimeo 또는 Loom 동영상"
+            },
+            "video-file": {
+              "label": "동영상 파일",
+              "description": "직접 업로드하는 MP4 또는 WebM 동영상"
+            },
+            "page-settings": {
+              "label": "페이지 설정",
+              "description": "공유 미리보기, 검색 색인, 사용자 지정 CSS"
+            }
+          },
+          "categories": {
+            "content": "콘텐츠",
+            "links": "링크 및 소셜",
+            "media": "미디어",
+            "contact": "연락처 및 위치",
+            "forms": "양식",
+            "commerce": "메뉴 및 커머스",
+            "layout": "레이아웃"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "클라이언트 포털",
             "openThePortal": "포털 열기",
             "portalLinkCopied": "포털 링크를 복사했어요"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "클라이언트 브랜딩",
+            "seePlans": "요금제 보기",
+            "noClientBranding": "클라이언트 브랜딩 없음",
+            "newClientBrand": "새 클라이언트 브랜드…",
+            "deleteNameEveryPageThat": "{name}을(를) 삭제할까요? 이 브랜드를 표시하던 모든 페이지는 기본 상태로 돌아가요.",
+            "cancel": "취소",
+            "delete": "삭제",
+            "linkAddress": "링크 주소",
+            "qrdxsAddress": "QRdx 주소",
+            "verifyADomainInSettings": "이 페이지를 도메인에서 제공하려면 <link>설정 → 도메인</link>에서 도메인을 인증하세요.",
+            "editName": "{name} 편집",
+            "deleteName": "{name} 삭제",
+            "showAClientsNameLogo": "QRdx 대신 클라이언트의 이름, 로고, 색상을 표시해요. 페이지에 QRdx 표시가 나타나지 않아요.",
+            "showAClientsNameLogo2": "QRdx 대신 클라이언트의 이름, 로고, 색상을 표시해요. 하단에 작은 \"Made with QRdx\"는 그대로 남아요."
+          },
+          "brandFields": {
+            "logo": "로고",
+            "imageUrl": "이미지 URL",
+            "remove": "제거",
+            "use": "사용",
+            "squareWorksBest": "정사각형이 가장 좋아요.",
+            "accentColor": "강조 색상",
+            "usedSparinglyTheChartAnd": "차트와 로고 타일에만 제한적으로 사용돼요. 비워 두면 흑백으로 유지돼요.",
+            "cancel": "취소",
+            "logoImageUrl": "로고 이미지 URL",
+            "pickTheAccentColor": "강조 색상 선택",
+            "none": "없음",
+            "noAccentColor": "강조 색상 없음",
+            "change": "변경",
+            "upload": "업로드",
+            "uploadsAreCroppedToA": "업로드한 이미지는 정사각형으로 잘려요."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "아직 폴더가 없어요. 코드에서 폴더를 만들고 클라이언트의 코드를 넣은 다음 여기서 공유하세요.",
+            "folders": "폴더",
+            "remove": "제거",
+            "cancel": "취소",
+            "saveFolders": "폴더 저장",
+            "removeEmailTheyLoseAccess": "{email}을(를) 제거할까요? 즉시 접근 권한을 잃어요.",
+            "clientsEmail": "클라이언트 이메일",
+            "nameOptional": "이름(선택)",
+            "foldersTheySee": "볼 수 있는 폴더",
+            "onlyTheFoldersYouTick": "선택한 폴더만 볼 수 있어요. 하위 폴더는 함께 선택해야 포함돼요.",
+            "inviteClient": "클라이언트 초대",
+            "clients": "클라이언트",
+            "noClientsYetInviteOne": "아직 클라이언트가 없어요. 위에서 초대하세요.",
+            "removeEmail": "{email} 제거",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "클라이언트 또는 회사 이름",
+            "joinedAcceptedat": "{acceptedAt}에 참여",
+            "invited": "초대함",
+            "seesValue": "{value} 표시",
+            "noFoldersSharedTheySee": "공유된 폴더가 없어요. 빈 포털이 표시돼요.",
+            "valueSeesTheChangeOn": "{value}에게는 다음 페이지부터 변경 사항이 보여요.",
+            "emailCanNoLongerOpen": "{email}은(는) 더 이상 포털을 열 수 없어요.",
+            "weEmailedEmailThePortal": "{email}(으)로 포털 링크를 이메일로 보냈어요.",
+            "emailIsntSetUpOn": "이 서버에는 이메일이 설정되어 있지 않아요. 포털 링크를 직접 전달해 주세요.",
+            "foldersUpdated": "폴더를 업데이트했어요",
+            "clientRemoved": "클라이언트를 삭제했어요",
+            "invitationSent": "초대를 보냈어요",
+            "clientAdded": "클라이언트를 추가했어요"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "강조색 {accent}",
+            "noAccentColor": "강조색 없음",
+            "portalBrandingSaved": "포털 브랜딩을 저장했어요"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "로고와 색상으로 테마 저장하기",
         "inviteATeammate": "팀원 초대하기",
         "connectACustomDomain": "사용자 지정 도메인 연결하기"
+      },
+      "helpLinks": {
+        "docs": "문서",
+        "help": "도움말 센터",
+        "changelog": "새로운 소식",
+        "support": "지원팀에 문의"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "이 참여 링크는 더 이상 작동하지 않아요",
         "youreAlreadyAMemberOf": "이미 {name}의 멤버예요.",
         "youreAlreadyIn": "이미 가입되어 있어요",
-        "joinName": "{name} 참여하기"
+        "joinName": "{name} 참여하기",
+        "goToDashboard": "대시보드로 이동"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "내 도메인으로 짧은 링크를 제공해 보세요.",
         "teamTitle": "팀원 초대하기",
         "teamBody": "코드, 페이지, 저장한 테마를 팀원과 공유해 보세요."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "대시보드",
+      "workspaceSettings": "워크스페이스 설정",
+      "customDomains": "커스텀 도메인",
+      "planAndUsage": "플랜 및 사용량",
+      "team": "팀",
+      "webhooks": "웹훅",
+      "webhookDeliveries": "웹훅 전송 내역",
+      "apiKeysAndApps": "API 키 및 앱",
+      "newOauthApp": "새 OAuth 앱",
+      "oauthApp": "OAuth 앱",
+      "home": "홈",
+      "files": "파일",
+      "barcodes": "바코드",
+      "barcode": "바코드",
+      "chooseCodesToKeep": "유지할 코드 선택",
+      "qrCode": "QR 코드",
+      "useWithNfc": "NFC와 함께 사용",
+      "changeType": "유형 변경",
+      "importCodes": "CSV에서 QR 코드 가져오기",
+      "pages": "페이지",
+      "editPage": "페이지 편집",
+      "formResponses": "양식 응답",
+      "themes": "테마",
+      "analytics": "분석",
+      "settings": "설정",
+      "authorizedApps": "승인된 앱",
+      "inviteFriends": "친구 초대",
+      "affiliateProgram": "제휴 프로그램",
+      "profileAndSecurity": "프로필 및 보안",
+      "notifications": "알림",
+      "joinWorkspace": "워크스페이스 참여",
+      "teamInvitation": "팀 초대",
+      "authorizeApp": "앱 승인",
+      "dynamicQrCodes": "동적 QR 코드",
+      "clientPortal": "클라이언트 포털"
+    },
+    "publicStats": {
+      "qrdxHome": "QRdx 홈",
+      "scanReport": "스캔 리포트",
+      "publicScanAnalytics": "공개 스캔 분석",
+      "dateRange": "기간",
+      "allTime": "전체 기간",
+      "rangeDays": "{days, plural, one {#일} other {#일}}",
+      "scansAllTime": "스캔, 전체 기간",
+      "scansLastDays": "스캔, 최근 {days, plural, one {#일} other {#일}}",
+      "uniqueVisitors": "고유 방문자",
+      "since": "{since, date, medium}부터",
+      "lastDays": "최근 {days, plural, one {#일} other {#일}}",
+      "scansOverTime": "기간별 스캔",
+      "scansPerSince": {
+        "day": "일별 스캔, {since, date, medium}부터 (UTC)",
+        "week": "주별 스캔, {since, date, medium}부터 (UTC)",
+        "month": "월별 스캔, {since, date, medium}부터 (UTC)"
+      },
+      "scansPerDayLastDays": "일별 스캔 수, 최근 {days, plural, one {#일} other {#일}} (UTC)",
+      "unknown": "알 수 없음",
+      "noScansInThisPeriod": "이 기간에는 스캔이 없어요",
+      "topCountries": "상위 국가",
+      "devices": {
+        "mobile": "모바일",
+        "tablet": "태블릿",
+        "desktop": "데스크톱",
+        "other": "기타"
+      },
+      "devicesTitle": "기기",
+      "directScan": "직접 스캔",
+      "referrers": "유입 경로",
+      "eachVisitorCountsOnce": "방문자는 하루에 한 번만 집계돼요. 코드 생성일: {created, date, medium}.",
+      "madeWithQrdx": "<link>QRdx</link>로 제작",
+      "page": {
+        "tooManyRequests": "요청이 너무 많아요",
+        "thisPageWasOpenedALot": "짧은 시간에 이 페이지가 너무 많이 열렸어요. 1분 후에 다시 시도해 주세요.",
+        "notFound": "찾을 수 없음",
+        "scanAnalytics": "{name}: 스캔 분석"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "{value}로 업그레이드",
       "upgrade": "업그레이드"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "스캐너",
+      "title": "QR 코드와 바코드를 온라인으로 스캔하세요",
+      "description": "카메라나 이미지를 사용하고, 링크가 열리기 전에 어디로 연결되는지 확인하세요.",
+      "footer": "무료 · 앱 없음 · 가입 없음"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "프롬프트로 QR 코드를 디자인하세요",
+      "description": "코드가 무엇을 열어야 하는지, 어떤 모습이어야 하는지 말해 주세요. AI가 스캔 점수를 확인하고 Great가 될 때까지 디자인을 보정해요.",
+      "footer": "무료 계정은 한 달에 AI 요청 {limit, number}회를 포함해요"
+    },
+    "aiArt": {
+      "label": "AI 아트",
+      "title": "스캔되는 AI QR 코드 아트",
+      "description": "링크를 {model}로 만든 아트로 바꿔 보세요. {count, number}가지 스타일이며, 모두 스캔되는지 확인해요.",
+      "footer": "무료 계정은 한 달에 {count, number}회 이용할 수 있어요"
+    },
+    "qrArt": {
+      "label": "QR 아트",
+      "title": "로고나 사진으로 만드는 QR 코드 아트",
+      "description": "Playground에서 로고나 사진을 스캔되는 벡터 QR 코드에 녹여 보세요. SVG, PDF, EPS로 내보낼 수 있어요."
+    },
+    "mcp": {
+      "label": "MCP 서버",
+      "title": "Claude, ChatGPT, Cursor에서 QR 코드 만들기",
+      "description": "스타일 QR 코드, Wi-Fi, vCard 등을 위한 무료 MCP 서버예요.",
+      "footer": "무료 · 오픈 소스 · 계정이나 API 키 없음"
+    },
+    "playground": {
+      "label": "디자이너",
+      "title": "나만의 QR 코드 디자인",
+      "description": "로고, 색상, 그라디언트, 점 패턴, 프레임을 지원해요. PNG, SVG, PDF, EPS, TIFF로 다운로드하세요."
     }
   }
 }

@@ -1142,6 +1142,13 @@
           "invalid": "Недійсне значення"
         },
         "checkAnswer": "Перевірте цю відповідь ще раз."
+      },
+      "consent": {
+        "cookiesOnThisPage": "Файли cookie на сторінці",
+        "theOwnerOfThisPage": "Власник цієї сторінки використовує {tools} для вимірювання відвідувань і для реклами. Вони встановлюють файли cookie, лише якщо ви погодитеся.",
+        "decline": "Відхилити",
+        "accept": "Прийняти",
+        "cookieSettings": "Налаштування cookie"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "Ну ж бо, скануйте",
       "home": "На головну",
       "playground": "Відкрити Playground",
-      "docs": "Документація"
+      "docs": "Документація",
+      "pageTitle": "Сторінку не знайдено"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "Скасувати",
           "productionServer": "Робочий сервер",
           "creating": "Створення…",
-          "createKey": "Створити ключ"
+          "createKey": "Створити ключ",
+          "accessOptions": {
+            "full": {
+              "label": "Повний доступ",
+              "help": "Створюйте й змінюйте коди, вебхуки та конверсії."
+            },
+            "read": {
+              "label": "Лише читання",
+              "help": "Читайте коди, сканування, теми та свій профіль."
+            },
+            "custom": {
+              "label": "Власний",
+              "help": "Оберіть дозволи самостійно."
+            }
+          },
+          "expiryDays": "{days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+          "expiryOneYear": "1 рік",
+          "checkTheForm": "Перевірте форму."
         },
         "developersView": {
           "oauthApps": "Застосунки OAuth",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · показати UTC",
           "utcShowLocal": "UTC · показати {local}"
+        },
+        "charts": {
+          "scans": "Сканування"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "Нові теги: {value}.",
             "auto": "авто",
             "rowsWithProblemsAreSkipped": "Рядки з помилками пропускаються.",
-            "sentImportChunkSizeAt": "Надсилається по {IMPORT_CHUNK_SIZE} за раз; можна призупинити й продовжити."
+            "sentImportChunkSizeAt": "Надсилається по {IMPORT_CHUNK_SIZE} за раз; можна призупинити й продовжити.",
+            "fields": {
+              "destination": "Цільовий URL",
+              "title": "Назва",
+              "folder": "Тека",
+              "tags": "Теги",
+              "slug": "Слаг"
+            }
           },
           "issues": {
             "destinationMissing": "Не вказано адресу призначення",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "{typeLabel} без назви"
         },
         "codeTabsNav": {
-          "codeSections": "Розділи коду"
+          "codeSections": "Розділи коду",
+          "tabs": {
+            "overview": "Огляд",
+            "analytics": "Аналітика",
+            "settings": "Налаштування"
+          }
         },
         "historyPanel": {
           "labelChanged": "Змінено: {label}",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "Змін поки немає. Коли ви відредагуєте цей код, тут з’являться його попередні налаштування.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>зміни від {changeWhen}</muted>",
           "showingTheLatestShownOf": "Показано останні {SHOWN, number} з {total, number} версій. Для кожного коду зберігається до 100.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "Тип",
+            "destinationUrl": "Призначення",
+            "title": "Назва",
+            "style": "Дизайн QR",
+            "domainId": "Домен короткого посилання",
+            "startsAt": "Дата початку",
+            "expiresAt": "Дата завершення",
+            "scanLimit": "Ліміт сканувань",
+            "fallbackUrl": "Резервний URL",
+            "hasPassword": "Пароль",
+            "routing": "Правила маршрутизації",
+            "utm": "Параметри UTM",
+            "pixels": "Пікселі відстеження"
+          },
+          "empty": {
+            "title": "без назви",
+            "domainId": "стандартне коротке посилання",
+            "scanLimit": "без ліміту",
+            "none": "немає"
+          }
         },
         "historyRestoreButton": {
           "restore": "Відновити",
@@ -5953,7 +6014,11 @@
           "cancel": "Скасувати",
           "theShortLinkChangesWith": " Коротке посилання змінюється разом із доменом, тому згодом завантажте QR-код ще раз.",
           "restoring": "Відновлення...",
-          "restoreVersion": "Відновити версію"
+          "restoreVersion": "Відновити версію",
+          "versionRestored": "Версію відновлено",
+          "nothingToRestore": "Нічого відновлювати",
+          "restoredList": "Відновлено: {list}.",
+          "keptAsIs": "Без змін: {list} (паролі ніколи не зберігаються в історії; деякі налаштування потребують платного тарифу або підтвердженого домену)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} збережено з часів, коли цей код був посиланням на вебсайт. Розміщені сторінки його не використовують. Воно знову працюватиме, якщо ви повернетеся через «Змінити тип».} few {{names} збережено з часів, коли цей код був посиланням на вебсайт. Розміщені сторінки їх не використовують. Вони знову працюватимуть, якщо ви повернетеся через «Змінити тип».} many {{names} збережено з часів, коли цей код був посиланням на вебсайт. Розміщені сторінки їх не використовують. Вони знову працюватимуть, якщо ви повернетеся через «Змінити тип».} other {{names} збережено з часів, коли цей код був посиланням на вебсайт. Розміщені сторінки їх не використовують. Вони знову працюватимуть, якщо ви повернетеся через «Змінити тип».}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "Призупинено: сканування ведуть на вашу резервну URL-адресу або нейтральну сторінку.",
           "liveAndPasswordProtected": "Активний і захищений паролем.",
           "liveEveryScanGoesThrough": "Активний: кожне сканування проходить.",
-          "reachedItsLimitOfValue": "Досягнуто ліміт: {value} сканувань."
+          "reachedItsLimitOfValue": "Досягнуто ліміт: {value} сканувань.",
+          "status": {
+            "live": "Активний",
+            "paused": "На паузі",
+            "scheduled": "Заплановано",
+            "ended": "Завершено",
+            "scanLimit": "Ліміт сканувань вичерпано"
+          },
+          "startsOn": "Починається <when></when>. До цього часу сканування показує сторінку «ще не активний».",
+          "endedOn": "Завершилося <when></when>.",
+          "enterAValidDate": "Введіть дійсну дату й час",
+          "scanLimitWholeNumber": "Ліміт сканувань має бути цілим числом, більшим за 0",
+          "starts": "Початок",
+          "ends": "Завершення"
         },
         "lifecyclePanel": {
           "accessSchedule": "Доступ і розклад"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "Пікселі відстеження ({value}) входять до {value2}.",
           "saving": "Збереження…",
           "save": "Зберегти",
-          "trackingSettingsSaved": "Налаштування відстеження збережено"
+          "trackingSettingsSaved": "Налаштування відстеження збережено",
+          "providerIds": {
+            "ga4": "Measurement ID Google Analytics 4",
+            "gtm": "ID контейнера Google Tag Manager",
+            "meta": "ID пікселя Meta (Facebook)",
+            "tiktok": "ID пікселя TikTok",
+            "linkedin": "Partner ID LinkedIn Insight Tag"
+          },
+          "providerHints": {
+            "gtm": "Завантажується лише тоді, коли сторінка відкривається на одному з ваших власних доменів."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "Дивіться, де сканують ваш код, з точністю приблизно до 100 м, якщо сканувальники вирішать поділитися розташуванням. За замовчуванням вимкнено; для решти зберігаються країна та місто за IP-адресою. <link>Як це працює</link>",
@@ -6082,7 +6170,12 @@
           "location": "Локація",
           "openInOpenstreetmap": "Відкрити в OpenStreetMap",
           "showFewer": "Показати менше",
-          "showAllLength": "Показати всі: {length}"
+          "showAllLength": "Показати всі: {length}",
+          "columns": {
+            "count": "Сканувань",
+            "accuracy": "Точність",
+            "last": "Останнє сканування"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "Перейти на {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "Правила маршрутизації збережено",
           "labelEnterTheAreasCenter": "{label}: введіть центр зони як широту й довготу, наприклад 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: радіус має бути від 100 м до 500 км.",
-          "aBTest": "A/B-тест"
+          "aBTest": "A/B-тест",
+          "deviceNames": {
+            "mobile": "Телефон",
+            "tablet": "Планшет",
+            "desktop": "Комп’ютер",
+            "other": "Інше"
+          },
+          "conditionNames": {
+            "device": "Пристрій",
+            "os": "Операційна система",
+            "country": "Країна",
+            "region": "Регіон",
+            "language": "Мова",
+            "schedule": "Час доби",
+            "dates": "Діапазон дат",
+            "scans": "К-сть сканувань",
+            "geofence": "Зона"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "Розумне посилання на застосунок (App Store / Google Play)",
+              "country": "Країна",
+              "language": "Мова відвідувача",
+              "businessHours": "Робочі години",
+              "dateRange": "Діапазон дат (кампанія)",
+              "firstScans": "Перші сканування",
+              "geofence": "У межах зони (геозона)",
+              "abSplit": "A/B-розподіл",
+              "empty": "Порожнє правило"
+            },
+            "ruleNames": {
+              "appStore": "iPhone та iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "За країною",
+              "byLanguage": "За мовою",
+              "businessHours": "Робочі години",
+              "campaignDates": "Дати кампанії",
+              "firstScans": "Перші {count, number} сканувань",
+              "insideTheArea": "Усередині зони",
+              "abTest": "A/B тест"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "Позначайте кожне сканування для Google Analytics та інших інструментів. Параметри додаються до URL, який відкриває кожне сканування (після розумної маршрутизації), якщо їх там ще немає. <link>Докладніше</link>",
@@ -6279,7 +6413,44 @@
           "options": "Параметри",
           "openingOneCreatesTheCode": "Спочатку відкриття створить код.",
           "tryAgain": "Спробувати ще",
-          "accessSchedule": "Доступ і розклад"
+          "accessSchedule": "Доступ і розклад",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "Позначайте сканування для аналітики",
+              "summary": "UTM-параметри позначають кожне сканування для Google Analytics та інших інструментів."
+            },
+            "routing": {
+              "label": "Маршрутизація",
+              "blurb": "За пристроєм, країною, часом",
+              "summary": "Розумна маршрутизація спрямовує кожне сканування залежно від пристрою, країни, мови або часу."
+            },
+            "ab": {
+              "label": "A/B тест",
+              "blurb": "Розділіть сканування між URL",
+              "summary": "A/B тести розподіляють сканування між двома або більше адресами призначення."
+            },
+            "password": {
+              "label": "Пароль",
+              "blurb": "Запитувати пароль",
+              "summary": "Пароль приховує адресу призначення, доки відвідувач його не введе."
+            },
+            "schedule": {
+              "label": "Розклад",
+              "blurb": "Дати початку й завершення",
+              "summary": "Розклад вмикає й вимикає код у вибрані вами дати."
+            },
+            "pixels": {
+              "label": "Пікселі",
+              "blurb": "Завантажуйте рекламні пікселі",
+              "summary": "Пікселі відстеження завантажують на сторінці вашу аналітику та рекламні теги."
+            },
+            "conversions": {
+              "label": "Конверсії",
+              "blurb": "Прив’язуйте продажі до сканувань",
+              "summary": "Відстеження конверсій пов’язує продажі на вашому сайті зі скануваннями."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "Очікує перевірки безпеки. Посилання з нових облікових записів на деякі типи адрес, як-от скорочувачі URL, IP-адреси або домени-двійники, перевіряє людина, перш ніж вони запрацюють, тому цей код поки вимкнено. Не друкуйте його. Питання: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "Видалити {name}",
           "on": "(увімк.)",
           "searchCodes": "Пошук кодів",
-          "searchTitleLinkNotesOr": "Пошук за назвою, посиланням, нотатками чи тегами"
+          "searchTitleLinkNotesOr": "Пошук за назвою, посиланням, нотатками чи тегами",
+          "sorts": {
+            "newest": "Спочатку нові",
+            "oldest": "Спочатку старі",
+            "scans": "За скануваннями",
+            "recent": "Нещодавно скановані",
+            "title": "Назва А–Я"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "Динамічних QR-кодів ще немає",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "Завантаження файлів…",
           "tryAgain": "Спробувати ще раз",
           "couldntLoadMoreFiles": "Не вдалося завантажити більше файлів. Спробуйте ще раз.",
-          "allFilesShown": "Це всі файли."
+          "allFilesShown": "Це всі файли.",
+          "blockedFilesArentServed": "Заблоковані файли ніде не відображаються. Вони не пройшли перевірки під час завантаження або були видалені після скарги. Ви можете видалити їх, щоб звільнити місце."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "White-label з Business",
           "cssLabel": "Власний CSS",
           "cssHelp": "Стилі діють лише всередині вашої сторінки. Вибирайте блоки за допомогою <code>{pattern}</code> (наприклад, <code>{example}</code>). Зображення, шрифти й інші файли не можна завантажувати через CSS.",
-          "cssUpgrade": "Перейдіть на Business для власного CSS"
+          "cssUpgrade": "Перейдіть на Business для власного CSS",
+          "cssErrors": {
+            "tooLong": "Користувацький CSS може містити до {max, number} символів",
+            "lessThan": "Символ < не дозволено",
+            "backslash": "Екранування зворотною скісною рискою не дозволено",
+            "url": "url() не дозволено: користувацький CSS не може завантажувати файли",
+            "imageSet": "image-set() не дозволено",
+            "src": "src() не дозволено",
+            "expression": "expression() не дозволено",
+            "javascript": "javascript: не дозволено",
+            "vbscript": "vbscript: не дозволено",
+            "behavior": "behavior не дозволено",
+            "mozBinding": "-moz-binding не дозволено",
+            "unterminatedString": "Незавершений рядок",
+            "emptySelector": "Порожній селектор",
+            "nestedSelector": "Вкладені селектори (&) не підтримуються",
+            "siblingStart": "Селектор «{selector}» не може починатися з ~ або +",
+            "missingBrace": "Бракує '}'",
+            "nestedRules": "Вкладені правила не підтримуються",
+            "invalidDeclaration": "Недійсне оголошення «{declaration}»",
+            "unexpectedBrace": "Неочікувана '}'",
+            "invalidAtRule": "Недійсне at-правило",
+            "atRuleNotAllowed": "@{name} не дозволено",
+            "invalidKeyframesName": "Недійсна назва @keyframes",
+            "expectedSelector": "Очікувався селектор, після якого йде «'{'»",
+            "invalidKeyframeSelector": "Недійсний селектор ключових кадрів «{selector}»"
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "і ще {more, number}",
+          "cancel": "Скасувати",
+          "qrCode": "QR-код",
+          "viewLive": "Переглянути",
+          "putOnNfc": "Записати на NFC",
+          "noQrCodeLinksTo": "Жоден QR-код ще не веде на цю сторінку",
+          "publishedVVersion": "Опубліковано · v{version}",
+          "youHaveViewOnlyAccess": "У вас доступ лише для перегляду, тому тут цю сторінку не можна редагувати.",
+          "whenYouPublishScansOf": "Після публікації сканування <span>{codeLabel}</span> відкриватиме цю сторінку. Надрукований код залишиться тим самим. До того часу сканування й далі відкриває {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "У цьому браузері є неопубліковані зміни від {value}.",
+          "restore": "Відновити",
+          "discard": "Відхилити",
+          "thisPageWasPublishedFrom": "Цю сторінку опубліковано з іншого місця. Перезавантажте, щоб продовжити з останньої версії.",
+          "reload": "Перезавантажити",
+          "blocks": "Блоки",
+          "design": "Дизайн",
+          "settings": "Налаштування",
+          "visitorsNeverSeeSampleLinks": "Відвідувачі ніколи не бачать приклади посилань, але бачать приклади тексту й фото. Замініть їх своїми або видаліть.",
+          "removeAllSamples": "Видалити всі приклади",
+          "thisPageStartsWithSample": "Ця сторінка починається з прикладів тексту, чисел і фото з її шаблону. Замініть їх своїми, перш ніж поділитися кодом.",
+          "thisPageIsEmptyAdd": "Ця сторінка порожня. Додайте перший блок.",
+          "sample": "Приклад",
+          "sampleReplaceOrRemove": "Приклад: замініть або видаліть",
+          "thisBlockTypeIsNo": "Цей тип блоку більше недоступний. Видаліть його, щоб опублікувати.",
+          "livePreviewTapABlock": "Попередній перегляд · торкніться блоку, щоб редагувати",
+          "publishWithSamplesFromThe": "Опублікувати з прикладами із шаблону?",
+          "visitorsWontSeeSampleLinks": "Відвідувачі не побачать приклади посилань, але побачать приклади тексту й фото.",
+          "keepEditing": "Продовжити редагування",
+          "publishAnyway": "Усе одно опублікувати",
+          "removeSamplesAndPublish": "Видалити зразки й опублікувати",
+          "allPages": "Усі сторінки",
+          "backToTheCode": "Назад до коду",
+          "pageTitle": "Назва сторінки",
+          "untitledTypelabel": "Без назви: {typeLabel}",
+          "publishS": "Опублікувати (⌘S)",
+          "dragToReorder": "Перетягніть, щоб змінити порядок",
+          "moveUp": "Вгору",
+          "moveDown": "Вниз",
+          "showBlock": "Показати блок",
+          "hideBlock": "Приховати блок",
+          "hiddenOnThePage": "Приховано на сторінці",
+          "hide": "Приховати",
+          "duplicateBlock": "Дублювати блок",
+          "removeBlock": "Видалити блок",
+          "notPublishedYet": "Ще не опубліковано",
+          "unpublishedChanges": "Неопубліковані зміни",
+          "publishing": "Публікація...",
+          "publish": "Опублікувати",
+          "edit": "Редагувати",
+          "preview": "Перегляд",
+          "undo": "Скасувати",
+          "someAreInBlocksYouve": "Деякі з них у блоках, які ви змінили: відредагуйте їх самостійно.",
+          "scansOfThisCodeNow": "Сканування цього коду тепер відкриває сторінку.",
+          "scansNowOpenTheUpdated": "Сканування тепер відкриває оновлену сторінку.",
+          "createAQrCodeFor": "Створіть QR-код для цієї сторінки, щоб поділитися нею.",
+          "samplesRemovedFixTheRemaining": "Зразки видалено. Виправте решту проблем перед публікацією",
+          "published": "Опубліковано",
+          "samplesOnPage": "{count, plural, one {# зразок із шаблону досі на цій сторінці.} few {# зразки із шаблону досі на цій сторінці.} many {# зразків із шаблону досі на цій сторінці.} other {# зразка із шаблону досі на цій сторінці.}}",
+          "samplesStillOnPage": "{count, plural, one {Цей зразок досі на сторінці.} few {Ці # зразки досі на сторінці.} many {Ці # зразків досі на сторінці.} other {Ці # зразка досі на сторінці.}}",
+          "sampleKinds": {
+            "link": "Зразок посилання: {text}",
+            "photo": "Зразок фото: {text}",
+            "text": "Зразок тексту: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "Блок вилучено",
+          "samplesRemoved": "Зразки вилучено",
+          "unpublishedDetail": {
+            "switching": "Сканування й надалі відкриватимуть {opensNow}, доки ви не опублікуєте.",
+            "notReady": "Доки ви не опублікуєте, сканування показуватиме «Цю сторінку ще не готово».",
+            "firstPublish": "Опублікуйте, щоб додати свій вміст на цю сторінку.",
+            "lastPublished": "Доки ви не опублікуєте, сканування відкриватиме останню опубліковану версію.",
+            "keptInBrowser": "Ваші зміни зберігаються в цьому браузері, доки ви не опублікуєте."
+          },
+          "opensNow": {
+            "currentPage": "поточну сторінку",
+            "currentPageTitled": "поточну сторінку ({title})",
+            "notFoundPage": "сторінку «не знайдено»"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "Збережені теми",
+          "useTheColorsOfYour": "Використайте тут кольори ваших тем QR-кодів. Спершу <link>збережіть тему</link> в редакторі.",
+          "presets": "Шаблони",
+          "colors": "Кольори",
+          "matchColors": "Підібрати кольори",
+          "someTextMayBeHard": "Частину тексту може бути важко прочитати (контраст {value}:1). Спробуйте «Підібрати кольори».",
+          "style": "Стиль",
+          "background": "Тло",
+          "logo": "Логотип",
+          "deriveTextAndCardColors": "Визначати кольори тексту й карток за тлом та акцентним кольором",
+          "font": "Шрифт",
+          "headingFont": "Шрифт заголовків",
+          "cornerRadius": "Радіус кутів",
+          "buttons": "Кнопки",
+          "spacing": "Відступи",
+          "type": "Тип",
+          "shape": "Форма",
+          "from": "Від",
+          "to": "До",
+          "angle": "Кут",
+          "imageLink": "Посилання",
+          "darken": "Затемнити",
+          "texture": "Текстура",
+          "logoImage": "Логотип",
+          "sameAsText": "Як текст",
+          "pill": "Таблетка",
+          "square": "Квадрат",
+          "compact": "Компактно",
+          "normal": "Звичайно",
+          "relaxed": "Вільно",
+          "solid": "Суцільний",
+          "gradient": "Градієнт",
+          "image": "Зображення",
+          "linear": "Лінійний",
+          "glowFromTheTop": "Сяйво згори",
+          "none": "Немає",
+          "grain": "Зерно",
+          "dots": "Крапки",
+          "grid": "Сітка",
+          "colorFields": {
+            "background": "Тло",
+            "foreground": "Текст",
+            "primary": "Акцент",
+            "primaryForeground": "Текст на акценті",
+            "muted": "Картки",
+            "mutedForeground": "Другорядний текст"
+          },
+          "fonts": {
+            "system": "Системний",
+            "rounded": "Заокруглений",
+            "humanist": "Гуманістичний",
+            "serif": "З засічками",
+            "mono": "Моноширинний"
+          },
+          "presetNames": {
+            "classic": "Класика",
+            "midnight": "Північ",
+            "sand": "Пісок",
+            "forest": "Ліс",
+            "berry": "Ягода",
+            "ocean": "Океан",
+            "graphite": "Графіт",
+            "sunset": "Захід сонця"
+          }
+        },
+        "fields": {
+          "removeImage": "Видалити зображення",
+          "altText": "Альт. текст",
+          "moveUp": "Вгору",
+          "moveDown": "Вниз",
+          "remove": "Видалити"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "Ще не опубліковано.",
+          "unpublishedChanges": "Неопубліковані зміни",
+          "publishing": "Публікуємо...",
+          "publish": "Опублікувати"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "Вийти без публікації?",
+          "yourChangesArentLiveYet": "Ваші зміни ще не опубліковано: під час сканування сторінка відкривається в тому вигляді, в якому її було опубліковано востаннє. Зміни збережено в цьому браузері, тож ви зможете опублікувати їх, коли повернетесь.",
+          "leave": "Піти",
+          "keepEditing": "Продовжити"
+        },
+        "pageSettingsEditor": {
+          "description": "Опис",
+          "shareImage": "Зображення для поширення",
+          "showInSearchEngines": "Показувати в пошукових системах"
+        },
+        "addBlockMenu": {
+          "addBlock": "Додати блок",
+          "noBlocksFound": "Блоків не знайдено.",
+          "searchBlocks": "Пошук блоків"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "Адреса й мапа",
+              "description": "Ваша адреса з маршрутом у Google Maps, Apple Maps або Waze"
+            },
+            "apps": {
+              "label": "Завантаження застосунку",
+              "description": "App Store, Google Play і вебпосилання; спершу показується магазин відвідувача"
+            },
+            "audio": {
+              "label": "Аудіо",
+              "description": "Музика, подкаст або голосове повідомлення, з плейлистом"
+            },
+            "button": {
+              "label": "Кнопка",
+              "description": "Один помітний заклик до дії"
+            },
+            "contact": {
+              "label": "Контактна картка",
+              "description": "Ім’я, телефони, електронні адреси та кнопка «Зберегти контакт» (vCard)"
+            },
+            "coupon": {
+              "label": "Купон",
+              "description": "Код знижки зі штрихкодом, термінами дії та умовами"
+            },
+            "details": {
+              "label": "Подробиці",
+              "description": "Назви та значення у вигляді списку або сітки плиток"
+            },
+            "divider": {
+              "label": "Роздільник",
+              "description": "Лінія між розділами"
+            },
+            "event": {
+              "label": "Подія",
+              "description": "Дата, час, місце проведення та посилання для додавання в календар"
+            },
+            "file-download": {
+              "label": "Завантаження",
+              "description": "Файли, які можна зберегти: PDF, зображення, аудіо, відео"
+            },
+            "form": {
+              "label": "Форма",
+              "description": "Запитання, оцінки, NPS і контактні дані; відповіді надходять на вашу пошту"
+            },
+            "gallery": {
+              "label": "Галерея",
+              "description": "Сітка фото, які відкриваються на весь екран"
+            },
+            "header": {
+              "label": "Шапка профілю",
+              "description": "Фото або логотип, ім’я та короткий опис"
+            },
+            "hours": {
+              "label": "Години роботи",
+              "description": "Тижневий розклад із позначкою «Зараз відчинено»"
+            },
+            "image": {
+              "label": "Зображення",
+              "description": "Фото, постер або банер"
+            },
+            "links": {
+              "label": "Список посилань",
+              "description": "Набір кнопок для ваших сайтів, магазину та соцмереж"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "Назва мережі та пароль із кнопками копіювання"
+            },
+            "menu": {
+              "label": "Меню",
+              "description": "Розділи страв або товарів із цінами, фото та алергенами"
+            },
+            "payment": {
+              "label": "Посилання на оплату",
+              "description": "PayPal, Venmo, банківські реквізити тощо. Оплата відбувається в кожному застосунку"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "Меню, брошура чи посібник для читання або завантаження"
+            },
+            "product": {
+              "label": "Дані про товар",
+              "description": "Склад, алергени, харчова цінність, сертифікати та догляд, із кодом GTIN"
+            },
+            "review-links": {
+              "label": "Посилання на відгуки",
+              "description": "Кнопки Google та інших сервісів відгуків, видимі кожному відвідувачу"
+            },
+            "socials": {
+              "label": "Значки соцмереж",
+              "description": "Instagram, TikTok, LinkedIn та інші у вигляді значків"
+            },
+            "spacer": {
+              "label": "Відступ",
+              "description": "Порожній простір між блоками"
+            },
+            "text": {
+              "label": "Текст",
+              "description": "Заголовок і абзац"
+            },
+            "timeline": {
+              "label": "Хронологія",
+              "description": "Записи по порядку: робота й навчання, розклад дня, важливі події"
+            },
+            "video-embed": {
+              "label": "Відео",
+              "description": "Відео з YouTube, Vimeo або Loom"
+            },
+            "video-file": {
+              "label": "Відеофайл",
+              "description": "Відео MP4 або WebM, яке ви завантажуєте"
+            },
+            "page-settings": {
+              "label": "Налаштування сторінки",
+              "description": "Попередній перегляд для поширення, індексація пошуком і власний CSS"
+            }
+          },
+          "categories": {
+            "content": "Вміст",
+            "links": "Посилання й соцмережі",
+            "media": "Медіа",
+            "contact": "Контакти й місцезнаходження",
+            "forms": "Форми",
+            "commerce": "Меню й торгівля",
+            "layout": "Макет"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "Клієнтський портал",
             "openThePortal": "Відкрити портал",
             "portalLinkCopied": "Посилання на портал скопійовано"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "Брендинг клієнта",
+            "seePlans": "Дивитися плани",
+            "noClientBranding": "Без брендингу клієнта",
+            "newClientBrand": "Новий бренд клієнта…",
+            "deleteNameEveryPageThat": "Видалити {name}? Усі сторінки, що його показують, повернуться до звичайного вигляду.",
+            "cancel": "Скасувати",
+            "delete": "Видалити",
+            "linkAddress": "Адреса посилання",
+            "qrdxsAddress": "Адреса QRdx",
+            "verifyADomainInSettings": "Підтвердьте домен у розділі <link>Налаштування → Домени</link>, щоб відкривати цю сторінку на ньому.",
+            "editName": "Редагувати {name}",
+            "deleteName": "Видалити {name}",
+            "showAClientsNameLogo": "Показувати ім’я, логотип і колір клієнта замість QRdx. На сторінці немає позначки QRdx.",
+            "showAClientsNameLogo2": "Показувати ім’я, логотип і колір клієнта замість QRdx. Унизу залишається невеликий напис «Made with QRdx»."
+          },
+          "brandFields": {
+            "logo": "Логотип",
+            "imageUrl": "URL зображення",
+            "remove": "Вилучити",
+            "use": "Обрати",
+            "squareWorksBest": "Найкраще — квадрат.",
+            "accentColor": "Акцентний колір",
+            "usedSparinglyTheChartAnd": "Використовується помірно: у діаграмі та плитці логотипа. Залиште порожнім, щоб зберегти монохромний вигляд.",
+            "cancel": "Скасувати",
+            "logoImageUrl": "URL логотипа",
+            "pickTheAccentColor": "Оберіть акцентний колір",
+            "none": "Немає",
+            "noAccentColor": "Без акцентного кольору",
+            "change": "Змінити",
+            "upload": "Завантажити",
+            "uploadsAreCroppedToA": "Завантажені зображення обрізаються до квадрата."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "Папок ще немає. Створіть її в розділі «Коди», додайте до неї коди клієнта, а потім поділіться нею тут.",
+            "folders": "Папки",
+            "remove": "Вилучити",
+            "cancel": "Скасувати",
+            "saveFolders": "Зберегти папки",
+            "removeEmailTheyLoseAccess": "Вилучити {email}? Доступ буде втрачено одразу.",
+            "clientsEmail": "Email клієнта",
+            "nameOptional": "Ім’я (необов’язково)",
+            "foldersTheySee": "Папки для перегляду",
+            "onlyTheFoldersYouTick": "Лише ті папки, які ви позначите. Вкладені папки не включаються, доки ви не позначите і їх.",
+            "inviteClient": "Запросити клієнта",
+            "clients": "Клієнти",
+            "noClientsYetInviteOne": "Клієнтів ще немає. Запросіть першого вище.",
+            "removeEmail": "Вилучити {email}",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "Ім’я клієнта або компанії",
+            "joinedAcceptedat": "Приєднався(-лася): {acceptedAt}",
+            "invited": "Запрошено",
+            "seesValue": "Бачить {value}",
+            "noFoldersSharedTheySee": "Жодної папки не надано: клієнт побачить порожній портал.",
+            "valueSeesTheChangeOn": "{value} побачить зміну на наступній сторінці.",
+            "emailCanNoLongerOpen": "{email} більше не може відкрити портал.",
+            "weEmailedEmailThePortal": "Ми надіслали {email} посилання на портал.",
+            "emailIsntSetUpOn": "Електронну пошту на цьому сервері не налаштовано: надішліть клієнту посилання на портал самостійно.",
+            "foldersUpdated": "Папки оновлено",
+            "clientRemoved": "Клієнта видалено",
+            "invitationSent": "Запрошення надіслано",
+            "clientAdded": "Клієнта додано"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "Акцент {accent}",
+            "noAccentColor": "Без акцентного кольору",
+            "portalBrandingSaved": "Брендинг порталу збережено"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "Створіть тему зі своїм логотипом і кольорами",
         "inviteATeammate": "Запросіть колегу",
         "connectACustomDomain": "Підключіть власний домен"
+      },
+      "helpLinks": {
+        "docs": "Документація",
+        "help": "Довідковий центр",
+        "changelog": "Що нового",
+        "support": "Звернутися до підтримки"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "Це посилання для приєднання більше не працює",
         "youreAlreadyAMemberOf": "Ви вже учасник {name}.",
         "youreAlreadyIn": "Ви вже тут",
-        "joinName": "Приєднатися до {name}"
+        "joinName": "Приєднатися до {name}",
+        "goToDashboard": "До панелі керування"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "Використовуйте короткі посилання зі свого домену.",
         "teamTitle": "Запросіть свою команду",
         "teamBody": "Діліться кодами, сторінками та збереженими темами з колегами."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "Панель керування",
+      "workspaceSettings": "Налаштування робочого простору",
+      "customDomains": "Власні домени",
+      "planAndUsage": "Тариф і використання",
+      "team": "Команда",
+      "webhooks": "Вебхуки",
+      "webhookDeliveries": "Доставки вебхуків",
+      "apiKeysAndApps": "Ключі API та застосунки",
+      "newOauthApp": "Новий застосунок OAuth",
+      "oauthApp": "Застосунок OAuth",
+      "home": "Головна",
+      "files": "Файли",
+      "barcodes": "Штрихкоди",
+      "barcode": "Штрихкод",
+      "chooseCodesToKeep": "Виберіть, які коди залишити",
+      "qrCode": "QR-код",
+      "useWithNfc": "Використання з NFC",
+      "changeType": "Змінити тип",
+      "importCodes": "Імпорт QR-кодів із CSV",
+      "pages": "Сторінки",
+      "editPage": "Редагувати сторінку",
+      "formResponses": "Відповіді на форму",
+      "themes": "Теми",
+      "analytics": "Аналітика",
+      "settings": "Налаштування",
+      "authorizedApps": "Авторизовані застосунки",
+      "inviteFriends": "Запросити друзів",
+      "affiliateProgram": "Партнерська програма",
+      "profileAndSecurity": "Профіль і безпека",
+      "notifications": "Сповіщення",
+      "joinWorkspace": "Приєднатися до простору",
+      "teamInvitation": "Запрошення до команди",
+      "authorizeApp": "Авторизувати застосунок",
+      "dynamicQrCodes": "Динамічні QR-коди",
+      "clientPortal": "Клієнтський портал"
+    },
+    "publicStats": {
+      "qrdxHome": "Головна QRdx",
+      "scanReport": "Звіт про сканування",
+      "publicScanAnalytics": "Публічна аналітика сканувань",
+      "dateRange": "Період",
+      "allTime": "Весь час",
+      "rangeDays": "{days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+      "scansAllTime": "Сканування за весь час",
+      "scansLastDays": "Сканування за {days, plural, one {останній # день} few {останні # дні} many {останні # днів} other {останні # дня}}",
+      "uniqueVisitors": "Унікальні відвідувачі",
+      "since": "Починаючи з {since, date, medium}",
+      "lastDays": "{days, plural, one {Останній # день} few {Останні # дні} many {Останні # днів} other {Останні # дня}}",
+      "scansOverTime": "Динаміка сканувань",
+      "scansPerSince": {
+        "day": "Сканування за день, починаючи з {since, date, medium} (UTC)",
+        "week": "Сканування за тиждень, починаючи з {since, date, medium} (UTC)",
+        "month": "Сканування за місяць, починаючи з {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "Сканувань на день за останні {days, plural, one {# день} few {# дні} many {# днів} other {# дня}} (UTC)",
+      "unknown": "Невідомо",
+      "noScansInThisPeriod": "Немає сканувань за цей період",
+      "topCountries": "Найпопулярніші країни",
+      "devices": {
+        "mobile": "Мобільні",
+        "tablet": "Планшети",
+        "desktop": "Комп’ютери",
+        "other": "Інші"
+      },
+      "devicesTitle": "Пристрої",
+      "directScan": "Пряме сканування",
+      "referrers": "Джерела переходів",
+      "eachVisitorCountsOnce": "Кожен відвідувач враховується раз на день. Код створено {created, date, medium}.",
+      "madeWithQrdx": "Створено за допомогою <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "Забагато запитів",
+        "thisPageWasOpenedALot": "Цю сторінку відкривали надто часто за короткий час. Спробуйте ще раз за хвилину.",
+        "notFound": "Не знайдено",
+        "scanAnalytics": "{name}: аналітика сканувань"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "Перейти на {value}",
       "upgrade": "Покращити"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "Сканер",
+      "title": "Скануйте QR-коди та штрихкоди онлайн",
+      "description": "Скористайтеся камерою або зображенням і дізнайтеся, куди веде посилання, ще до його відкриття.",
+      "footer": "Безкоштовно · Без застосунку · Без реєстрації"
+    },
+    "ai": {
+      "label": "ШІ",
+      "title": "Створіть дизайн QR-коду за запитом",
+      "description": "Опишіть, що має відкривати код і як він має виглядати. ШІ перевіряє оцінку сканування й виправляє дизайн, доки вона не стане «Чудово».",
+      "footer": "Безкоштовні акаунти включають {limit, number} запитів до ШІ на місяць"
+    },
+    "aiArt": {
+      "label": "ШІ-арт",
+      "title": "QR-код як ШІ-арт, що скануються",
+      "description": "Перетворіть посилання на арт, створений за допомогою {model}: {count, number} стилів, кожен перевірено на сканування.",
+      "footer": "Безкоштовні акаунти отримують {count, number} на місяць"
+    },
+    "qrArt": {
+      "label": "QR-арт",
+      "title": "QR-арт із вашого логотипа або фото",
+      "description": "Поєднайте логотип або фото зі скануваним векторним QR-кодом у Playground. Експортуйте в SVG, PDF або EPS."
+    },
+    "mcp": {
+      "label": "Сервер MCP",
+      "title": "QR-коди з Claude, ChatGPT і Cursor",
+      "description": "Безкоштовний сервер MCP для стилізованих QR-кодів, Wi-Fi, vCard та іншого.",
+      "footer": "Безкоштовно · Відкритий код · Без акаунта й ключа API"
+    },
+    "playground": {
+      "label": "Дизайнер",
+      "title": "Створіть власний QR-код",
+      "description": "Логотип, кольори, градієнти, візерунки точок і рамки. Завантажуйте PNG, SVG, PDF, EPS або TIFF."
     }
   }
 }

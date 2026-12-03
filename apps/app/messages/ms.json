@@ -1142,6 +1142,13 @@
           "invalid": "Nilai tidak sah"
         },
         "checkAnswer": "Jawapan ini perlu disemak semula."
+      },
+      "consent": {
+        "cookiesOnThisPage": "Kuki pada halaman ini",
+        "theOwnerOfThisPage": "Pemilik halaman ini menggunakan {tools} untuk mengukur lawatan dan untuk pengiklanan. Alat ini hanya menetapkan kuki jika anda bersetuju.",
+        "decline": "Tolak",
+        "accept": "Terima",
+        "cookieSettings": "Tetapan kuki"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "Cubalah, imbas",
       "home": "Ke laman utama",
       "playground": "Buka Playground",
-      "docs": "Dokumen"
+      "docs": "Dokumen",
+      "pageTitle": "Halaman tidak ditemui"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "Batal",
           "productionServer": "Pelayan pengeluaran",
           "creating": "Mencipta…",
-          "createKey": "Cipta kunci"
+          "createKey": "Cipta kunci",
+          "accessOptions": {
+            "full": {
+              "label": "Akses penuh",
+              "help": "Cipta dan ubah kod, hook dan penukaran."
+            },
+            "read": {
+              "label": "Baca sahaja",
+              "help": "Baca kod, imbasan, tema dan profil anda."
+            },
+            "custom": {
+              "label": "Tersuai",
+              "help": "Pilih skop sendiri."
+            }
+          },
+          "expiryDays": "{days, plural, one {# hari} other {# hari}}",
+          "expiryOneYear": "1 tahun",
+          "checkTheForm": "Semak borang."
         },
         "developersView": {
           "oauthApps": "Apl OAuth",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · papar UTC",
           "utcShowLocal": "UTC · papar {local}"
+        },
+        "charts": {
+          "scans": "Imbasan"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "Tag baharu: {value}.",
             "auto": "auto",
             "rowsWithProblemsAreSkipped": "Baris yang bermasalah dilangkau.",
-            "sentImportChunkSizeAt": "Dihantar {IMPORT_CHUNK_SIZE} pada satu masa; anda boleh jeda dan sambung semula."
+            "sentImportChunkSizeAt": "Dihantar {IMPORT_CHUNK_SIZE} pada satu masa; anda boleh jeda dan sambung semula.",
+            "fields": {
+              "destination": "URL destinasi",
+              "title": "Tajuk",
+              "folder": "Folder",
+              "tags": "Tag",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "URL destinasi tiada",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "{typeLabel} tanpa tajuk"
         },
         "codeTabsNav": {
-          "codeSections": "Bahagian kod"
+          "codeSections": "Bahagian kod",
+          "tabs": {
+            "overview": "Gambaran",
+            "analytics": "Analitik",
+            "settings": "Tetapan"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} diubah",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "Belum ada perubahan. Apabila anda menyunting kod ini, tetapan terdahulunya akan dipaparkan di sini.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>membuat perubahan pada {changeWhen}</muted>",
           "showingTheLatestShownOf": "Memaparkan {SHOWN, number} versi terkini daripada {total, number} versi. Sehingga 100 versi disimpan bagi setiap kod.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "Jenis",
+            "destinationUrl": "Destinasi",
+            "title": "Tajuk",
+            "style": "Reka bentuk QR",
+            "domainId": "Domain pautan pendek",
+            "startsAt": "Tarikh mula",
+            "expiresAt": "Tarikh tamat",
+            "scanLimit": "Had imbasan",
+            "fallbackUrl": "URL sandaran",
+            "hasPassword": "Kata laluan",
+            "routing": "Peraturan penghalaan",
+            "utm": "Parameter UTM",
+            "pixels": "Piksel penjejakan"
+          },
+          "empty": {
+            "title": "tiada tajuk",
+            "domainId": "pautan pendek lalai",
+            "scanLimit": "tiada had",
+            "none": "tiada"
+          }
         },
         "historyRestoreButton": {
           "restore": "Pulihkan",
@@ -5953,7 +6014,11 @@
           "cancel": "Batal",
           "theShortLinkChangesWith": " Pautan pendek berubah mengikut domain, jadi muat turun kod QR sekali lagi selepas itu.",
           "restoring": "Memulihkan...",
-          "restoreVersion": "Pulihkan versi"
+          "restoreVersion": "Pulihkan versi",
+          "versionRestored": "Versi dipulihkan",
+          "nothingToRestore": "Tiada apa untuk dipulihkan",
+          "restoredList": "Dipulihkan: {list}.",
+          "keptAsIs": "Dikekalkan seperti sedia ada: {list} (kata laluan tidak pernah disimpan dalam sejarah; sesetengah tetapan memerlukan pelan berbayar atau domain yang disahkan)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} disimpan sejak kod ini masih berupa pautan laman web. Halaman dihoskan tidak menggunakannya. Ia berfungsi semula jika anda bertukar kembali dengan Tukar jenis.} other {{names} disimpan sejak kod ini masih berupa pautan laman web. Halaman dihoskan tidak menggunakannya. Ia berfungsi semula jika anda bertukar kembali dengan Tukar jenis.}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "Dijeda: imbasan dihala ke URL sandaran anda atau halaman neutral.",
           "liveAndPasswordProtected": "Aktif dan dilindungi kata laluan.",
           "liveEveryScanGoesThrough": "Aktif: setiap imbasan diteruskan.",
-          "reachedItsLimitOfValue": "Telah mencapai had {value} imbasan."
+          "reachedItsLimitOfValue": "Telah mencapai had {value} imbasan.",
+          "status": {
+            "live": "Aktif",
+            "paused": "Dijeda",
+            "scheduled": "Dijadualkan",
+            "ended": "Tamat",
+            "scanLimit": "Had imbasan dicapai"
+          },
+          "startsOn": "Bermula <when></when>. Sehingga itu, imbasan memaparkan halaman \"belum aktif\".",
+          "endedOn": "Tamat <when></when>.",
+          "enterAValidDate": "Masukkan tarikh dan masa yang sah",
+          "scanLimitWholeNumber": "Had imbasan mestilah nombor bulat lebih daripada 0",
+          "starts": "Bermula",
+          "ends": "Tamat"
         },
         "lifecyclePanel": {
           "accessSchedule": "Akses & jadual"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "Piksel penjejakan ({value}) adalah sebahagian daripada {value2}.",
           "saving": "Menyimpan…",
           "save": "Simpan",
-          "trackingSettingsSaved": "Tetapan penjejakan disimpan"
+          "trackingSettingsSaved": "Tetapan penjejakan disimpan",
+          "providerIds": {
+            "ga4": "ID pengukuran Google Analytics 4",
+            "gtm": "ID bekas Google Tag Manager",
+            "meta": "ID piksel Meta (Facebook)",
+            "tiktok": "ID piksel TikTok",
+            "linkedin": "ID rakan kongsi LinkedIn Insight Tag"
+          },
+          "providerHints": {
+            "gtm": "Dimuatkan hanya apabila halaman dibuka pada salah satu domain tersuai anda."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "Lihat di mana kod anda diimbas, sehingga lebih kurang 100 m, daripada pengimbas yang memilih untuk berkongsinya. Dimatikan secara lalai; yang lain kekal menggunakan negara dan bandar berdasarkan IP. <link>Cara ia berfungsi</link>",
@@ -6082,7 +6170,12 @@
           "location": "Lokasi",
           "openInOpenstreetmap": "Buka dalam OpenStreetMap",
           "showFewer": "Tunjuk lebih sedikit",
-          "showAllLength": "Tunjuk semua {length}"
+          "showAllLength": "Tunjuk semua {length}",
+          "columns": {
+            "count": "Imbasan",
+            "accuracy": "Ketepatan",
+            "last": "Imbasan terakhir"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "Naik taraf ke {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "Peraturan penghalaan disimpan",
           "labelEnterTheAreasCenter": "{label}: masukkan pusat kawasan sebagai latitud, longitud, seperti 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: jejari mestilah antara 100 m dengan 500 km.",
-          "aBTest": "Ujian A/B"
+          "aBTest": "Ujian A/B",
+          "deviceNames": {
+            "mobile": "Telefon",
+            "tablet": "Tablet",
+            "desktop": "Desktop",
+            "other": "Lain-lain"
+          },
+          "conditionNames": {
+            "device": "Peranti",
+            "os": "Sistem pengendalian",
+            "country": "Negara",
+            "region": "Wilayah",
+            "language": "Bahasa",
+            "schedule": "Waktu dalam hari",
+            "dates": "Julat tarikh",
+            "scans": "Bilangan imbasan",
+            "geofence": "Kawasan"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "Pautan apl pintar (App Store / Google Play)",
+              "country": "Negara",
+              "language": "Bahasa pelawat",
+              "businessHours": "Waktu perniagaan",
+              "dateRange": "Julat tarikh (kempen)",
+              "firstScans": "Imbasan pertama",
+              "geofence": "Di dalam kawasan (geofence)",
+              "abSplit": "Pecahan A/B",
+              "empty": "Peraturan kosong"
+            },
+            "ruleNames": {
+              "appStore": "iPhone & iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "Mengikut negara",
+              "byLanguage": "Mengikut bahasa",
+              "businessHours": "Waktu perniagaan",
+              "campaignDates": "Tarikh kempen",
+              "firstScans": "{count, number} imbasan pertama",
+              "insideTheArea": "Di dalam kawasan",
+              "abTest": "Ujian A/B"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "Tandakan setiap imbasan untuk Google Analytics dan alat lain. Parameter ditambah pada URL yang dibuka oleh setiap imbasan (selepas penghalaan pintar) kecuali URL itu sudah mempunyainya. <link>Ketahui lebih lanjut</link>",
@@ -6279,7 +6413,44 @@
           "options": "Pilihan",
           "openingOneCreatesTheCode": "Membuka satu akan mencipta kod itu dahulu.",
           "tryAgain": "Cuba lagi",
-          "accessSchedule": "Akses & jadual"
+          "accessSchedule": "Akses & jadual",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "Tag imbasan untuk analitik",
+              "summary": "Parameter UTM menanda setiap imbasan untuk Google Analytics dan alat lain."
+            },
+            "routing": {
+              "label": "Penghalaan",
+              "blurb": "Ikut peranti, negara, masa",
+              "summary": "Penghalaan pintar menghantar setiap imbasan mengikut peranti, negara, bahasa atau masa."
+            },
+            "ab": {
+              "label": "Ujian A/B",
+              "blurb": "Bahagi imbasan ke URL",
+              "summary": "Ujian A/B membahagikan imbasan antara dua destinasi atau lebih."
+            },
+            "password": {
+              "label": "Kata laluan",
+              "blurb": "Minta kata laluan",
+              "summary": "Kata laluan memastikan destinasi kekal peribadi sehingga pelawat memasukkannya."
+            },
+            "schedule": {
+              "label": "Jadual",
+              "blurb": "Tarikh mula dan tamat",
+              "summary": "Jadual menghidupkan dan mematikan kod pada tarikh yang anda pilih."
+            },
+            "pixels": {
+              "label": "Piksel",
+              "blurb": "Muatkan piksel iklan anda",
+              "summary": "Piksel penjejakan memuatkan tag analitik dan iklan anda pada halaman."
+            },
+            "conversions": {
+              "label": "Penukaran",
+              "blurb": "Kaitkan jualan dengan imbasan",
+              "summary": "Penjejakan penukaran mengaitkan jualan di tapak web anda dengan imbasan."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "Menunggu semakan keselamatan. Pautan daripada akaun baharu ke sesetengah jenis alamat, seperti pemendek URL, alamat IP atau domain serupa, disemak oleh seorang manusia sebelum disiarkan, jadi kod ini dimatikan sehingga itu. Jangan cetak lagi. Pertanyaan: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "Padam {name}",
           "on": "(aktif)",
           "searchCodes": "Cari kod",
-          "searchTitleLinkNotesOr": "Cari tajuk, pautan, nota atau teg"
+          "searchTitleLinkNotesOr": "Cari tajuk, pautan, nota atau teg",
+          "sorts": {
+            "newest": "Terbaharu dahulu",
+            "oldest": "Terlama dahulu",
+            "scans": "Imbasan terbanyak",
+            "recent": "Baru diimbas",
+            "title": "Tajuk A–Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "Belum ada kod QR dinamik",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "Memuatkan fail…",
           "tryAgain": "Cuba lagi",
           "couldntLoadMoreFiles": "Tidak dapat memuatkan lagi fail. Cuba lagi.",
-          "allFilesShown": "Itulah semua fail."
+          "allFilesShown": "Itulah semua fail.",
+          "blockedFilesArentServed": "Fail yang disekat tidak dihidangkan di mana-mana. Fail ini sama ada gagal dalam semakan muat naik kami atau dialih keluar selepas laporan. Anda boleh memadamkannya untuk mengosongkan ruang."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "Label putih dengan Business",
           "cssLabel": "CSS tersuai",
           "cssHelp": "Gaya hanya digunakan di dalam halaman anda. Sasarkan blok dengan <code>{pattern}</code> (cth. <code>{example}</code>). Imej, fon dan fail lain tidak boleh dimuatkan daripada CSS.",
-          "cssUpgrade": "Naik taraf ke Business untuk CSS tersuai"
+          "cssUpgrade": "Naik taraf ke Business untuk CSS tersuai",
+          "cssErrors": {
+            "tooLong": "CSS tersuai boleh mencapai {max, number} aksara",
+            "lessThan": "Aksara < tidak dibenarkan",
+            "backslash": "Escape garis condong terbalik tidak dibenarkan",
+            "url": "url() tidak dibenarkan: CSS tersuai tidak boleh memuatkan fail",
+            "imageSet": "image-set() tidak dibenarkan",
+            "src": "src() tidak dibenarkan",
+            "expression": "expression() tidak dibenarkan",
+            "javascript": "javascript: tidak dibenarkan",
+            "vbscript": "vbscript: tidak dibenarkan",
+            "behavior": "behavior tidak dibenarkan",
+            "mozBinding": "-moz-binding tidak dibenarkan",
+            "unterminatedString": "Rentetan tidak ditamatkan",
+            "emptySelector": "Pemilih kosong",
+            "nestedSelector": "Pemilih bersarang (&) tidak disokong",
+            "siblingStart": "Pemilih \"{selector}\" tidak boleh bermula dengan ~ atau +",
+            "missingBrace": "'}' tiada",
+            "nestedRules": "Peraturan bersarang tidak disokong",
+            "invalidDeclaration": "Perisytiharan \"{declaration}\" tidak sah",
+            "unexpectedBrace": "'}' tidak dijangka",
+            "invalidAtRule": "At-rule tidak sah",
+            "atRuleNotAllowed": "@{name} tidak dibenarkan",
+            "invalidKeyframesName": "Nama @keyframes tidak sah",
+            "expectedSelector": "Pemilih dijangka diikuti dengan '{'",
+            "invalidKeyframeSelector": "Pemilih keyframe \"{selector}\" tidak sah"
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "dan {more, number} lagi",
+          "cancel": "Batal",
+          "qrCode": "Kod QR",
+          "viewLive": "Lihat langsung",
+          "putOnNfc": "Letak pada NFC",
+          "noQrCodeLinksTo": "Belum ada kod QR yang dipautkan ke halaman ini",
+          "publishedVVersion": "Diterbitkan · v{version}",
+          "youHaveViewOnlyAccess": "Anda hanya mempunyai akses lihat sahaja, jadi halaman ini tidak boleh disunting di sini.",
+          "whenYouPublishScansOf": "Apabila anda menerbitkan, imbasan <span>{codeLabel}</span> akan membuka halaman ini. Kod yang dicetak kekal sama. Sehingga itu, imbasan masih membuka {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "Anda mempunyai perubahan yang belum diterbitkan daripada {value} dalam pelayar ini.",
+          "restore": "Pulihkan",
+          "discard": "Buang",
+          "thisPageWasPublishedFrom": "Halaman ini telah diterbitkan dari tempat lain. Muat semula untuk menyambung daripada versi terkini.",
+          "reload": "Muat semula",
+          "blocks": "Blok",
+          "design": "Reka bentuk",
+          "settings": "Tetapan",
+          "visitorsNeverSeeSampleLinks": "Pelawat tidak akan melihat pautan contoh, tetapi mereka akan melihat teks dan foto contoh. Gantikan dengan kandungan anda sendiri, atau alih keluarnya.",
+          "removeAllSamples": "Alih keluar semua contoh",
+          "thisPageStartsWithSample": "Halaman ini bermula dengan teks, nombor dan foto contoh daripada templatnya. Gantikan dengan kandungan anda sendiri sebelum anda berkongsi kod ini.",
+          "thisPageIsEmptyAdd": "Halaman ini kosong. Tambah blok pertama anda.",
+          "sample": "Contoh",
+          "sampleReplaceOrRemove": "Contoh: gantikan atau alih keluar",
+          "thisBlockTypeIsNo": "Jenis blok ini tidak lagi tersedia. Alih keluarnya untuk menerbitkan.",
+          "livePreviewTapABlock": "Pratonton langsung · ketik blok untuk menyuntingnya",
+          "publishWithSamplesFromThe": "Terbitkan dengan contoh daripada templat?",
+          "visitorsWontSeeSampleLinks": "Pelawat tidak akan melihat pautan contoh, tetapi mereka akan melihat teks dan foto contoh.",
+          "keepEditing": "Teruskan menyunting",
+          "publishAnyway": "Terbitkan juga",
+          "removeSamplesAndPublish": "Alih keluar sampel dan terbitkan",
+          "allPages": "Semua halaman",
+          "backToTheCode": "Kembali ke kod",
+          "pageTitle": "Tajuk halaman",
+          "untitledTypelabel": "{typeLabel} tanpa tajuk",
+          "publishS": "Terbitkan (⌘S)",
+          "dragToReorder": "Seret untuk susun semula",
+          "moveUp": "Alih ke atas",
+          "moveDown": "Alih ke bawah",
+          "showBlock": "Papar blok",
+          "hideBlock": "Sembunyikan blok",
+          "hiddenOnThePage": "Disembunyikan pada halaman",
+          "hide": "Sembunyi",
+          "duplicateBlock": "Gandakan blok",
+          "removeBlock": "Alih keluar blok",
+          "notPublishedYet": "Belum diterbitkan",
+          "unpublishedChanges": "Perubahan belum diterbitkan",
+          "publishing": "Menerbitkan...",
+          "publish": "Terbitkan",
+          "edit": "Edit",
+          "preview": "Pratonton",
+          "undo": "Buat asal",
+          "someAreInBlocksYouve": "Sebahagiannya berada dalam blok yang telah anda ubah: edit sendiri blok tersebut.",
+          "scansOfThisCodeNow": "Imbasan kod ini kini membuka halaman tersebut.",
+          "scansNowOpenTheUpdated": "Imbasan kini membuka halaman yang dikemas kini.",
+          "createAQrCodeFor": "Cipta kod QR untuk halaman ini bagi berkongsinya.",
+          "samplesRemovedFixTheRemaining": "Sampel dialih keluar. Selesaikan isu yang tinggal sebelum menerbitkan",
+          "published": "Diterbitkan",
+          "samplesOnPage": "{count, plural, other {# sampel daripada templat masih terdapat pada halaman ini.}}",
+          "samplesStillOnPage": "{count, plural, one {Sampel ini masih berada pada halaman.} other {# sampel ini masih berada pada halaman.}}",
+          "sampleKinds": {
+            "link": "Pautan sampel: {text}",
+            "photo": "Foto sampel: {text}",
+            "text": "Teks sampel: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "Blok dialih keluar",
+          "samplesRemoved": "Sampel dialih keluar",
+          "unpublishedDetail": {
+            "switching": "Imbasan masih membuka {opensNow} sehingga anda menerbitkan.",
+            "notReady": "Sehingga anda menerbitkan, imbasan memaparkan “Halaman ini belum sedia”.",
+            "firstPublish": "Terbitkan untuk meletakkan kandungan anda pada halaman ini.",
+            "lastPublished": "Imbasan membuka versi terakhir yang diterbitkan sehingga anda menerbitkan.",
+            "keptInBrowser": "Perubahan anda disimpan dalam pelayar ini sehingga anda menerbitkan."
+          },
+          "opensNow": {
+            "currentPage": "halaman semasa",
+            "currentPageTitled": "halaman semasa ({title})",
+            "notFoundPage": "halaman “tidak ditemui”"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "Tema disimpan",
+          "useTheColorsOfYour": "Gunakan warna tema QR anda di sini. <link>Simpan tema</link> dalam editor dahulu.",
+          "presets": "Pratetap",
+          "colors": "Warna",
+          "matchColors": "Padankan warna",
+          "someTextMayBeHard": "Sesetengah teks mungkin sukar dibaca (kontras {value}:1). Cuba “Padankan warna”.",
+          "style": "Gaya",
+          "background": "Latar belakang",
+          "logo": "Logo",
+          "deriveTextAndCardColors": "Terbitkan warna teks dan kad daripada latar belakang dan warna aksen",
+          "font": "Fon",
+          "headingFont": "Fon tajuk",
+          "cornerRadius": "Jejari sudut",
+          "buttons": "Butang",
+          "spacing": "Jarak",
+          "type": "Jenis",
+          "shape": "Bentuk",
+          "from": "Dari",
+          "to": "Hingga",
+          "angle": "Sudut",
+          "imageLink": "Pautan imej",
+          "darken": "Gelapkan",
+          "texture": "Tekstur",
+          "logoImage": "Imej logo",
+          "sameAsText": "Sama seperti teks",
+          "pill": "Kapsul",
+          "square": "Segi empat",
+          "compact": "Padat",
+          "normal": "Biasa",
+          "relaxed": "Longgar",
+          "solid": "Pepejal",
+          "gradient": "Kecerunan",
+          "image": "Imej",
+          "linear": "Linear",
+          "glowFromTheTop": "Sinaran dari atas",
+          "none": "Tiada",
+          "grain": "Butiran",
+          "dots": "Titik",
+          "grid": "Grid",
+          "colorFields": {
+            "background": "Latar belakang",
+            "foreground": "Teks",
+            "primary": "Aksen",
+            "primaryForeground": "Teks pada aksen",
+            "muted": "Kad",
+            "mutedForeground": "Teks sekunder"
+          },
+          "fonts": {
+            "system": "Sistem",
+            "rounded": "Bulat",
+            "humanist": "Humanis",
+            "serif": "Serif",
+            "mono": "Monospace"
+          },
+          "presetNames": {
+            "classic": "Klasik",
+            "midnight": "Tengah malam",
+            "sand": "Pasir",
+            "forest": "Hutan",
+            "berry": "Beri",
+            "ocean": "Lautan",
+            "graphite": "Grafit",
+            "sunset": "Senja"
+          }
+        },
+        "fields": {
+          "removeImage": "Alih keluar imej",
+          "altText": "Teks alt",
+          "moveUp": "Alih ke atas",
+          "moveDown": "Alih ke bawah",
+          "remove": "Alih keluar"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "Belum disiarkan.",
+          "unpublishedChanges": "Perubahan belum diterbitkan",
+          "publishing": "Menerbitkan...",
+          "publish": "Terbitkan"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "Keluar tanpa menerbitkan?",
+          "yourChangesArentLiveYet": "Perubahan anda belum disiarkan: imbasan masih membuka halaman seperti yang diterbitkan kali terakhir. Perubahan ini kekal disimpan dalam pelayar ini, jadi anda boleh menerbitkannya apabila kembali nanti.",
+          "leave": "Keluar",
+          "keepEditing": "Teruskan menyunting"
+        },
+        "pageSettingsEditor": {
+          "description": "Penerangan",
+          "shareImage": "Imej perkongsian",
+          "showInSearchEngines": "Papar dalam enjin carian"
+        },
+        "addBlockMenu": {
+          "addBlock": "Tambah blok",
+          "noBlocksFound": "Tiada blok ditemui.",
+          "searchBlocks": "Cari blok"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "Alamat & peta",
+              "description": "Alamat anda beserta arah di Google Maps, Apple Maps atau Waze"
+            },
+            "apps": {
+              "label": "Muat turun apl",
+              "description": "Pautan App Store, Google Play dan web; kedai pelawat dipaparkan dahulu"
+            },
+            "audio": {
+              "label": "Audio",
+              "description": "Muzik, podcast atau mesej suara, dengan senarai main"
+            },
+            "button": {
+              "label": "Butang",
+              "description": "Satu seruan tindakan yang menonjol"
+            },
+            "contact": {
+              "label": "Kad kenalan",
+              "description": "Nama, nombor telefon, e-mel dan butang Simpan kenalan (vCard)"
+            },
+            "coupon": {
+              "label": "Kupon",
+              "description": "Kod diskaun dengan kod bar, tarikh sah laku dan terma"
+            },
+            "details": {
+              "label": "Butiran",
+              "description": "Label dan nilai, dalam bentuk senarai atau grid jubin"
+            },
+            "divider": {
+              "label": "Pembahagi",
+              "description": "Garisan antara bahagian"
+            },
+            "event": {
+              "label": "Acara",
+              "description": "Tarikh, masa, tempat dan pautan tambah ke kalendar"
+            },
+            "file-download": {
+              "label": "Muat turun",
+              "description": "Fail yang boleh disimpan orang ramai: PDF, imej, audio, video"
+            },
+            "form": {
+              "label": "Borang",
+              "description": "Soalan, penilaian, NPS dan butiran hubungan; maklum balas dihantar ke peti masuk anda"
+            },
+            "gallery": {
+              "label": "Galeri",
+              "description": "Grid foto yang dibuka dalam skrin penuh"
+            },
+            "header": {
+              "label": "Pengepala profil",
+              "description": "Foto atau logo, nama dan bio ringkas"
+            },
+            "hours": {
+              "label": "Waktu operasi",
+              "description": "Waktu mingguan dengan lencana Buka sekarang"
+            },
+            "image": {
+              "label": "Imej",
+              "description": "Foto, poster atau sepanduk"
+            },
+            "links": {
+              "label": "Senarai pautan",
+              "description": "Susunan butang ke tapak, kedai dan media sosial anda"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "Nama rangkaian dan kata laluan dengan butang salin"
+            },
+            "menu": {
+              "label": "Menu",
+              "description": "Bahagian hidangan atau produk dengan harga, foto dan alergen"
+            },
+            "payment": {
+              "label": "Pautan pembayaran",
+              "description": "PayPal, Venmo, butiran bank dan banyak lagi. Pembayaran dibuat dalam setiap aplikasi"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "Menu, brosur atau manual untuk dibaca atau dimuat turun"
+            },
+            "product": {
+              "label": "Butiran produk",
+              "description": "Ramuan, alergen, pemakanan, pensijilan dan penjagaan, beserta GTIN"
+            },
+            "review-links": {
+              "label": "Pautan ulasan",
+              "description": "Google dan butang ulasan lain, dipaparkan kepada setiap pelawat"
+            },
+            "socials": {
+              "label": "Ikon sosial",
+              "description": "Instagram, TikTok, LinkedIn dan banyak lagi sebagai ikon"
+            },
+            "spacer": {
+              "label": "Ruang kosong",
+              "description": "Ruang kosong antara blok"
+            },
+            "text": {
+              "label": "Teks",
+              "description": "Tajuk dan satu perenggan"
+            },
+            "timeline": {
+              "label": "Garis masa",
+              "description": "Entri mengikut urutan: pekerjaan dan sekolah, jadual harian, pencapaian penting"
+            },
+            "video-embed": {
+              "label": "Video",
+              "description": "Video YouTube, Vimeo atau Loom"
+            },
+            "video-file": {
+              "label": "Fail video",
+              "description": "Video MP4 atau WebM yang anda muat naik"
+            },
+            "page-settings": {
+              "label": "Tetapan halaman",
+              "description": "Pratonton perkongsian, pengindeksan carian dan CSS tersuai"
+            }
+          },
+          "categories": {
+            "content": "Kandungan",
+            "links": "Pautan & sosial",
+            "media": "Media",
+            "contact": "Hubungan & lokasi",
+            "forms": "Borang",
+            "commerce": "Menu & perdagangan",
+            "layout": "Susun atur"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "Portal klien",
             "openThePortal": "Buka portal",
             "portalLinkCopied": "Pautan portal disalin"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "Penjenamaan pelanggan",
+            "seePlans": "Lihat pelan",
+            "noClientBranding": "Tiada penjenamaan pelanggan",
+            "newClientBrand": "Jenama pelanggan baharu…",
+            "deleteNameEveryPageThat": "Padam {name}? Setiap halaman yang memaparkannya akan kembali kepada paparan biasa.",
+            "cancel": "Batal",
+            "delete": "Padam",
+            "linkAddress": "Alamat pautan",
+            "qrdxsAddress": "Alamat QRdx",
+            "verifyADomainInSettings": "Sahkan domain dalam <link>Tetapan → Domain</link> untuk menyajikan halaman ini padanya.",
+            "editName": "Edit {name}",
+            "deleteName": "Padam {name}",
+            "showAClientsNameLogo": "Paparkan nama, logo dan warna pelanggan sebagai ganti QRdx. Halaman ini tidak memaparkan tanda QRdx.",
+            "showAClientsNameLogo2": "Paparkan nama, logo dan warna pelanggan sebagai ganti QRdx. Tulisan kecil \"Made with QRdx\" kekal di bahagian bawah."
+          },
+          "brandFields": {
+            "logo": "Logo",
+            "imageUrl": "URL imej",
+            "remove": "Alih keluar",
+            "use": "Guna",
+            "squareWorksBest": "Segi empat sama paling sesuai.",
+            "accentColor": "Warna aksen",
+            "usedSparinglyTheChartAnd": "Digunakan secara sederhana: carta dan jubin logo. Biarkan kosong untuk kekal monokrom.",
+            "cancel": "Batal",
+            "logoImageUrl": "URL imej logo",
+            "pickTheAccentColor": "Pilih warna aksen",
+            "none": "Tiada",
+            "noAccentColor": "Tiada warna aksen",
+            "change": "Tukar",
+            "upload": "Muat naik",
+            "uploadsAreCroppedToA": "Muat naik dipangkas kepada segi empat sama."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "Belum ada folder. Buat satu dalam Kod, letakkan kod pelanggan di dalamnya, kemudian kongsikan di sini.",
+            "folders": "Folder",
+            "remove": "Alih keluar",
+            "cancel": "Batal",
+            "saveFolders": "Simpan folder",
+            "removeEmailTheyLoseAccess": "Alih keluar {email}? Akses mereka akan ditarik balik serta-merta.",
+            "clientsEmail": "E-mel pelanggan",
+            "nameOptional": "Nama (pilihan)",
+            "foldersTheySee": "Folder yang mereka lihat",
+            "onlyTheFoldersYouTick": "Hanya folder yang anda tandakan. Subfolder tidak termasuk melainkan anda menandakannya juga.",
+            "inviteClient": "Jemput pelanggan",
+            "clients": "Pelanggan",
+            "noClientsYetInviteOne": "Belum ada pelanggan. Jemput seorang di atas.",
+            "removeEmail": "Alih keluar {email}",
+            "nameClientCom": "nama@pelanggan.com",
+            "clientOrCompanyName": "Nama pelanggan atau syarikat",
+            "joinedAcceptedat": "Menyertai {acceptedAt}",
+            "invited": "Dijemput",
+            "seesValue": "Melihat {value}",
+            "noFoldersSharedTheySee": "Tiada folder dikongsi: mereka melihat portal kosong.",
+            "valueSeesTheChangeOn": "{value} akan melihat perubahan pada halaman seterusnya.",
+            "emailCanNoLongerOpen": "{email} tidak lagi boleh membuka portal.",
+            "weEmailedEmailThePortal": "Kami telah mengemel pautan portal kepada {email}.",
+            "emailIsntSetUpOn": "E-mel tidak disediakan pada pelayan ini: hantar sendiri pautan portal kepada mereka.",
+            "foldersUpdated": "Folder dikemas kini",
+            "clientRemoved": "Klien dialih keluar",
+            "invitationSent": "Jemputan dihantar",
+            "clientAdded": "Klien ditambah"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "Aksen {accent}",
+            "noAccentColor": "Tiada warna aksen",
+            "portalBrandingSaved": "Penjenamaan portal disimpan"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "Simpan tema dengan logo dan warna anda",
         "inviteATeammate": "Jemput rakan sepasukan",
         "connectACustomDomain": "Sambung domain tersuai"
+      },
+      "helpLinks": {
+        "docs": "Dokumen",
+        "help": "Pusat bantuan",
+        "changelog": "Perkara baharu",
+        "support": "Hubungi sokongan"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "Pautan sertai ini sudah tidak berfungsi",
         "youreAlreadyAMemberOf": "Anda sudah menjadi ahli {name}.",
         "youreAlreadyIn": "Anda sudah menyertai",
-        "joinName": "Sertai {name}"
+        "joinName": "Sertai {name}",
+        "goToDashboard": "Pergi ke papan pemuka"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "Sediakan pautan pendek anda daripada domain anda sendiri.",
         "teamTitle": "Jemput pasukan anda",
         "teamBody": "Kongsi kod, halaman dan tema tersimpan dengan rakan sepasukan."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "Papan pemuka",
+      "workspaceSettings": "Tetapan ruang kerja",
+      "customDomains": "Domain tersuai",
+      "planAndUsage": "Pelan & penggunaan",
+      "team": "Pasukan",
+      "webhooks": "Webhook",
+      "webhookDeliveries": "Penghantaran webhook",
+      "apiKeysAndApps": "Kunci API & apl",
+      "newOauthApp": "Apl OAuth baharu",
+      "oauthApp": "Apl OAuth",
+      "home": "Laman utama",
+      "files": "Fail",
+      "barcodes": "Kod bar",
+      "barcode": "Kod bar",
+      "chooseCodesToKeep": "Pilih kod yang ingin disimpan",
+      "qrCode": "Kod QR",
+      "useWithNfc": "Guna dengan NFC",
+      "changeType": "Tukar jenis",
+      "importCodes": "Import kod QR daripada CSV",
+      "pages": "Halaman",
+      "editPage": "Sunting halaman",
+      "formResponses": "Maklum balas borang",
+      "themes": "Tema",
+      "analytics": "Analitik",
+      "settings": "Tetapan",
+      "authorizedApps": "Apl dibenarkan",
+      "inviteFriends": "Jemput rakan",
+      "affiliateProgram": "Program afiliasi",
+      "profileAndSecurity": "Profil & keselamatan",
+      "notifications": "Pemberitahuan",
+      "joinWorkspace": "Sertai ruang kerja",
+      "teamInvitation": "Jemputan pasukan",
+      "authorizeApp": "Benarkan apl",
+      "dynamicQrCodes": "Kod QR dinamik",
+      "clientPortal": "Portal pelanggan"
+    },
+    "publicStats": {
+      "qrdxHome": "Laman utama QRdx",
+      "scanReport": "Laporan imbasan",
+      "publicScanAnalytics": "Analitik imbasan awam",
+      "dateRange": "Julat tarikh",
+      "allTime": "Sepanjang masa",
+      "rangeDays": "{days, plural, one {# hari} other {# hari}}",
+      "scansAllTime": "Imbasan, sepanjang masa",
+      "scansLastDays": "Imbasan, {days, plural, one {# hari} other {# hari}} lalu",
+      "uniqueVisitors": "Pelawat unik",
+      "since": "Sejak {since, date, medium}",
+      "lastDays": "{days, plural, one {# hari} other {# hari}} lalu",
+      "scansOverTime": "Imbasan dari semasa ke semasa",
+      "scansPerSince": {
+        "day": "Imbasan setiap hari, sejak {since, date, medium} (UTC)",
+        "week": "Imbasan setiap minggu, sejak {since, date, medium} (UTC)",
+        "month": "Imbasan setiap bulan, sejak {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "Imbasan sehari, {days, plural, one {# hari} other {# hari}} lepas (UTC)",
+      "unknown": "Tidak diketahui",
+      "noScansInThisPeriod": "Tiada imbasan dalam tempoh ini",
+      "topCountries": "Negara teratas",
+      "devices": {
+        "mobile": "Mudah alih",
+        "tablet": "Tablet",
+        "desktop": "Desktop",
+        "other": "Lain-lain"
+      },
+      "devicesTitle": "Peranti",
+      "directScan": "Imbasan terus",
+      "referrers": "Perujuk",
+      "eachVisitorCountsOnce": "Setiap pelawat dikira sekali sehari. Kod dibuat pada {created, date, medium}.",
+      "madeWithQrdx": "Dibuat dengan <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "Terlalu banyak permintaan",
+        "thisPageWasOpenedALot": "Halaman ini dibuka terlalu kerap dalam masa singkat. Cuba lagi dalam seminit.",
+        "notFound": "Tidak ditemui",
+        "scanAnalytics": "{name}: analitik imbasan"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "Naik taraf ke {value}",
       "upgrade": "Naik taraf"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "Pengimbas",
+      "title": "Imbas kod QR dan kod bar dalam talian",
+      "description": "Gunakan kamera atau imej, dan lihat ke mana pautan menuju sebelum ia dibuka.",
+      "footer": "Percuma · Tanpa apl · Tanpa pendaftaran"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "Reka kod QR daripada gesaan",
+      "description": "Nyatakan apa yang kod itu patut buka dan rupa yang anda mahu. AI menyemak skor imbasan dan membaiki reka bentuk sehingga mencapai tahap Great.",
+      "footer": "Akaun percuma termasuk {limit, number} permintaan AI sebulan"
+    },
+    "aiArt": {
+      "label": "Seni AI",
+      "title": "Seni kod QR AI yang boleh diimbas",
+      "description": "Ubah pautan menjadi seni yang dihasilkan dengan {model}: {count, number} gaya, setiap satu disemak supaya boleh diimbas.",
+      "footer": "Akaun percuma mendapat {count, number} sebulan"
+    },
+    "qrArt": {
+      "label": "Seni QR",
+      "title": "Seni kod QR daripada logo atau foto anda",
+      "description": "Adun logo atau foto ke dalam kod QR vektor yang boleh diimbas dalam Playground. Eksport SVG, PDF atau EPS."
+    },
+    "mcp": {
+      "label": "Pelayan MCP",
+      "title": "Kod QR daripada Claude, ChatGPT dan Cursor",
+      "description": "Pelayan MCP percuma untuk kod QR bergaya, Wi-Fi, vCard dan banyak lagi.",
+      "footer": "Percuma · Sumber terbuka · Tanpa akaun atau kunci API"
+    },
+    "playground": {
+      "label": "Pereka",
+      "title": "Reka kod QR tersuai",
+      "description": "Logo, warna, gradien, corak titik dan bingkai. Muat turun PNG, SVG, PDF, EPS atau TIFF."
     }
   }
 }
