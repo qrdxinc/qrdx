@@ -56,7 +56,7 @@ export function AIArtComingSoon() {
         {samples.map((preset) => (
           <li key={preset.id}>
             <Badge
-              className="gap-1.5 bg-background py-1 pl-1 font-normal text-muted-foreground"
+              className="gap-1.5 bg-background py-1 ps-1 font-normal text-muted-foreground"
               variant="outline"
             >
               <img

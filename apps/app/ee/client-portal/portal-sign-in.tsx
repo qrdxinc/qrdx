@@ -58,7 +58,7 @@ export function PortalSignOut({ label = "Sign out" }: { label?: string }) {
       type="button"
       variant="ghost"
     >
-      <Logout aria-hidden />
+      <Logout className="rtl:-scale-x-100" aria-hidden />
       {label}
     </Button>
   );

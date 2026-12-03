@@ -66,7 +66,7 @@ export default async function AdminThemesPage({
             <TableRow>
               <TableHead>Name</TableHead>
               <TableHead>Owner</TableHead>
-              <TableHead className="text-right">Likes</TableHead>
+              <TableHead className="text-end">Likes</TableHead>
               <TableHead>Created</TableHead>
               <TableHead>Published</TableHead>
               <TableHead />
@@ -86,14 +86,14 @@ export default async function AdminThemesPage({
                     {row.ownerEmail}
                   </Link>
                 </TableCell>
-                <TableCell className="text-right tabular-nums">
+                <TableCell className="text-end tabular-nums">
                   {row.communityThemeId
                     ? formatNumber(row.likeCount ?? 0)
                     : "—"}
                 </TableCell>
                 <TableCell>{formatDate(row.createdAt)}</TableCell>
                 <TableCell>{formatDate(row.publishedAt)}</TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   {row.communityThemeId && (
                     <RemoveThemeButton
                       communityThemeId={row.communityThemeId}

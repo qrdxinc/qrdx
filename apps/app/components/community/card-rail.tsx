@@ -35,8 +35,10 @@ export function CardRail({
   const measure = useCallback(() => {
     const rail = ref.current;
     if (!rail) return;
-    const before = rail.scrollLeft > 4;
-    const after = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4;
+    // Right to left, scrollLeft runs from 0 down to negative numbers.
+    const scrolled = Math.abs(rail.scrollLeft);
+    const before = scrolled > 4;
+    const after = scrolled + rail.clientWidth < rail.scrollWidth - 4;
     setMore((current) =>
       current.before === before && current.after === after
         ? current
@@ -57,8 +59,9 @@ export function CardRail({
     const rail = ref.current;
     if (!rail) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const forward = getComputedStyle(rail).direction === "rtl" ? -1 : 1;
     rail.scrollBy({
-      left: direction * rail.clientWidth * 0.8,
+      left: direction * forward * rail.clientWidth * 0.8,
       behavior: still ? "auto" : "smooth",
     });
   };
@@ -108,14 +111,14 @@ function RailButton({
       className={cn(
         // Centred on the designs' boxes (the row's top 80%), over the edge.
         "bg-background/95 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-[38%] z-20 hidden size-9 -translate-y-1/2 place-items-center rounded-full border shadow-sm transition-opacity duration-200 outline-none focus-visible:ring-[3px] md:grid",
-        side === "start" ? "-left-2" : "-right-2",
+        side === "start" ? "-inset-s-2" : "-inset-e-2",
         shown ? "opacity-100" : "pointer-events-none opacity-0",
       )}
       onClick={onClick}
       tabIndex={shown ? 0 : -1}
       type="button"
     >
-      <Icon aria-hidden className="size-4" />
+      <Icon aria-hidden className="size-4 rtl:-scale-x-100" />
     </button>
   );
 }

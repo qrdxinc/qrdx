@@ -103,7 +103,7 @@ export function ComparePicker({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {selected.map((option) => (
-        <Badge className="gap-1 pr-1" key={option.id} variant="secondary">
+        <Badge className="gap-1 pe-1" key={option.id} variant="secondary">
           <span className="max-w-48 truncate">{option.label}</span>
           <Button
             aria-label={t("stopComparingValue", { value: option.label })}

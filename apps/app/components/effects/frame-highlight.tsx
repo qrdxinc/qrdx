@@ -15,10 +15,10 @@ export function FrameHighlight({
           {children}
         </span>
         <span className="border-primary/60! bg-primary/15 group-hover:bg-primary/20 z dark:border-primary/40! absolute inset-0 h-full border border-dashed px-1.5">
-          <Corner className="fill-primary dark:fill-primary/70 absolute top-[-2px] left-[-2px]" />
-          <Corner className="fill-primary dark:fill-primary/70 absolute top-[-2px] right-[-2px]" />
-          <Corner className="fill-primary dark:fill-primary/70 absolute bottom-[-2px] left-[-2px]" />
-          <Corner className="fill-primary dark:fill-primary/70 absolute right-[-2px] bottom-[-2px]" />
+          <Corner className="fill-primary dark:fill-primary/70 absolute top-[-2px] inset-s-[-2px]" />
+          <Corner className="fill-primary dark:fill-primary/70 absolute top-[-2px] inset-e-[-2px]" />
+          <Corner className="fill-primary dark:fill-primary/70 absolute bottom-[-2px] inset-s-[-2px]" />
+          <Corner className="fill-primary dark:fill-primary/70 absolute inset-e-[-2px] bottom-[-2px]" />
         </span>
       </span>{" "}
     </>

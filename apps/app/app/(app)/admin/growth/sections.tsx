@@ -435,7 +435,7 @@ export async function SearchConsole({
     return (
       <div className="text-muted-foreground space-y-2 py-2 text-sm">
         <p>Not set up. To show Search Console here:</p>
-        <ol className="list-decimal space-y-1 pl-5">
+        <ol className="list-decimal space-y-1 ps-5">
           <li>
             In Google Cloud, create a JSON key for a service account (IAM →
             Service accounts → Keys).

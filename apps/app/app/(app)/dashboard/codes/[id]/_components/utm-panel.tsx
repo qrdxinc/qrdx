@@ -283,7 +283,7 @@ function UtmEditor({
             />
           )}
         </div>
-        <div className="ml-auto flex flex-wrap justify-end gap-2">
+        <div className="ms-auto flex flex-wrap justify-end gap-2">
           {settings.utm && (
             <Button
               disabled={isPending}

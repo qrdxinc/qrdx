@@ -60,7 +60,7 @@ export default async function PortalCodePage({ params, searchParams }: Props) {
         className="text-muted-foreground hover:text-foreground -mb-2 flex w-fit items-center gap-1 text-sm transition-colors"
         href={portalPath(portal.slug)}
       >
-        <ArrowLeft2 aria-hidden className="size-4" />
+        <ArrowLeft2 aria-hidden className="size-4 rtl:-scale-x-100" />
         {code.folderName}
       </Link>
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

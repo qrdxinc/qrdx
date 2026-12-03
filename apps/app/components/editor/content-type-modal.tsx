@@ -35,6 +35,7 @@ import { TYPE_MARK_LIFT, TypeMark } from "@/components/editor/type-mark";
 import { InfoHint } from "@/components/help/info-hint";
 import { useContentText } from "@/components/i18n/content-text";
 import { useLocalizeHref } from "@/components/i18n/locale-link";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 import { offeredPageTypes } from "@/lib/landing/file-page-types";
 import type { BlockIcon } from "@/lib/landing/registry";
 import { soundEvent } from "@/lib/sound/emit";
@@ -489,7 +490,7 @@ export function ContentTypeModal({
       return;
     }
     event.preventDefault();
-    const next = findNextTile(tiles(), from, event.key);
+    const next = findNextTile(tiles(), from, readingArrow(event.key, from));
     if (next) {
       next.focus();
       next.scrollIntoView({ block: "nearest" });
@@ -523,7 +524,7 @@ export function ContentTypeModal({
       <button
         aria-current={isCurrent ? "true" : undefined}
         className={cn(
-          "group flex w-full min-w-0 items-center gap-3 rounded-xl p-2 text-left transition-colors outline-none sm:p-2.5",
+          "group flex w-full min-w-0 items-center gap-3 rounded-xl p-2 text-start transition-colors outline-none sm:p-2.5",
           "hover:bg-foreground/5",
           "focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
           isCurrent && "bg-foreground/5",
@@ -557,7 +558,7 @@ export function ContentTypeModal({
           </span>
         </span>
         {item.kind === "page" ? (
-          <ArrowRight className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
         ) : highlighted ? (
           <Kbd className="hidden shrink-0 sm:inline-flex">↵</Kbd>
         ) : null}
@@ -628,14 +629,14 @@ export function ContentTypeModal({
                   {t("whatShouldHappenWhenSomeone")}
                 </ResponsiveDialogDescription>
               </div>
-              <DialogCloseButton className="-mt-1 -mr-1 hidden sm:inline-flex" />
+              <DialogCloseButton className="-mt-1 -me-1 hidden sm:inline-flex" />
             </div>
 
             <div className="relative mt-3 sm:mt-4">
-              <SearchNormal1 className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+              <SearchNormal1 className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2" />
               <Input
                 aria-label={t("searchQrCodeTypes")}
-                className="h-10 pr-24 pl-9"
+                className="h-10 pe-24 ps-9"
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={handleSearchKeyDown}
                 placeholder={t("searchWiFiMenuGpay")}
@@ -644,7 +645,7 @@ export function ContentTypeModal({
                 value={query}
               />
               {tokens.length > 0 && results.length > 0 && (
-                <span className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 items-center gap-1 text-xs sm:flex">
+                <span className="text-muted-foreground pointer-events-none absolute top-1/2 inset-e-3 hidden -translate-y-1/2 items-center gap-1 text-xs sm:flex">
                   <Kbd>↵</Kbd> {t("toPick")}
                 </span>
               )}
@@ -653,7 +654,7 @@ export function ContentTypeModal({
             {!tokens.length && (
               <nav
                 aria-label={t("categories")}
-                className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] sm:hidden"
+                className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] sm:hidden"
               >
                 {sections.map((section) => (
                   <Button
@@ -676,7 +677,7 @@ export function ContentTypeModal({
           <div className="flex min-h-0 flex-1">
             <nav
               aria-label={t("categories")}
-              className="hidden w-56 shrink-0 flex-col gap-1 overflow-y-auto border-r p-3 sm:flex"
+              className="hidden w-56 shrink-0 flex-col gap-1 overflow-y-auto border-e p-3 sm:flex"
             >
               {sections.map((section) => {
                 const isActive = !tokens.length && activeSection === section.id;
@@ -694,7 +695,7 @@ export function ContentTypeModal({
                     variant="ghost"
                   >
                     <section.Icon className="size-4" />
-                    <span className="flex-1 truncate text-left">
+                    <span className="flex-1 truncate text-start">
                       {tc(section.label)}
                     </span>
                     <span className="text-muted-foreground/70 text-xs tabular-nums">
@@ -751,7 +752,7 @@ export function ContentTypeModal({
                 <div className="space-y-8">
                   {recentItems.length > 0 && (
                     <div className="mb-6 flex items-center gap-2 overflow-x-auto [scrollbar-width:none]">
-                      <span className="text-muted-foreground mr-1 flex shrink-0 items-center gap-1.5 text-xs">
+                      <span className="text-muted-foreground me-1 flex shrink-0 items-center gap-1.5 text-xs">
                         <Clock className="size-3.5" />
                         {t("recent")}
                       </span>

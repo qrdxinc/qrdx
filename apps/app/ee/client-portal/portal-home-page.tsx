@@ -118,7 +118,7 @@ export default async function PortalHomePage({ params }: Props) {
                         </p>
                       )}
                     </div>
-                    <div className="shrink-0 text-right">
+                    <div className="shrink-0 text-end">
                       <p className="text-sm font-medium tabular-nums">
                         {formatNumber(code.scanCount)}
                         <span className="text-muted-foreground font-normal">
@@ -134,7 +134,7 @@ export default async function PortalHomePage({ params }: Props) {
                     </div>
                     <ArrowRight2
                       aria-hidden
-                      className="text-muted-foreground size-4 shrink-0"
+                      className="text-muted-foreground size-4 shrink-0 rtl:-scale-x-100"
                     />
                   </Link>
                 ))}

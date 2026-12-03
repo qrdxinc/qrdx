@@ -123,6 +123,7 @@ export function WeeklyDigestEmail({
               href: code.url,
               value: count(code.scans),
             }))}
+            intl={intl}
             valueHeading={t("weeklyDigest.scans")}
           />
         </>
@@ -137,6 +138,7 @@ export function WeeklyDigestEmail({
               label: countryName(row.country, locale),
               value: count(row.scans),
             }))}
+            intl={intl}
             valueHeading={t("weeklyDigest.scans")}
           />
         </>

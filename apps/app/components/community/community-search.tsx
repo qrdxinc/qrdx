@@ -21,14 +21,14 @@ export function CommunitySearch({
       <form action="/community/all" className="relative" method="get">
         <SearchNormal1
           aria-hidden
-          className="text-muted-foreground pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2"
+          className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3.5 size-4 -translate-y-1/2"
         />
         <Input
           aria-label={t("label")}
           autoComplete="off"
           // A narrow phone fits the hint at a size smaller than what's typed
           // (16px, so iOS doesn't zoom), and a long one ends in "…"
-          className="h-10 rounded-full pl-10 text-ellipsis placeholder:text-sm"
+          className="h-10 rounded-full ps-10 text-ellipsis placeholder:text-sm"
           defaultValue={defaultValue}
           enterKeyHint="search"
           key={defaultValue}

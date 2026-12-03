@@ -66,7 +66,7 @@ export function ExampleForm({ type, Form }: ExampleFormProps) {
             </>
           ) : (
             <Button
-              className="ml-auto h-7 px-2 text-xs"
+              className="ms-auto h-7 px-2 text-xs"
               onClick={() =>
                 fill({ type, ...CONTENT_EXAMPLES[type] } as QRContentConfig)
               }

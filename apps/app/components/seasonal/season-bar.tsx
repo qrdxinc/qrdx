@@ -42,7 +42,7 @@ function Cta({
       <ArrowRight
         size={14}
         aria-hidden
-        className="transition-transform duration-200 group-hover:translate-x-0.5"
+        className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
       />
     </PresetLink>
   );

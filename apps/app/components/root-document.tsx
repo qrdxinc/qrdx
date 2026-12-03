@@ -1,4 +1,5 @@
 import "@/styles/styles.css";
+import { DirectionProvider } from "@repo/design-system/components/direction";
 import { cn } from "@repo/design-system/lib/utils";
 import { LOCALE_INFO, type Locale } from "@repo/i18n/config";
 import { CHROME_NAMESPACES, pickMessages } from "@repo/i18n/messages";
@@ -38,10 +39,11 @@ export async function RootDocument({
 }) {
   const locale = given ?? (await getLocale());
   const messages = await getMessages({ locale });
+  const { dir } = LOCALE_INFO[locale];
   return (
     <html
       className={cn(fonts)}
-      dir={LOCALE_INFO[locale].dir}
+      dir={dir}
       lang={locale}
       suppressHydrationWarning
     >
@@ -56,17 +58,20 @@ export async function RootDocument({
           messages={pickMessages(messages, [...CHROME_NAMESPACES, ...extra])}
           timeZone="UTC"
         >
-          {/* PostHog and Featurebase load from the consent manager in Provider, after consent. */}
-          {/* Features, pages and integrations this deployment can't offer (ids only), and whether it has the marketing site (without it, the menus leave its pages out). */}
-          <Provider
-            availability={getPublicAvailability()}
-            sitePages={Boolean(env.SITE_ORIGIN)}
-          >
-            {/* The user menu's Admin link: /admin, or the console's address. */}
-            <AdminHrefProvider value={adminHomeHref()}>
-              {children}
-            </AdminHrefProvider>
-          </Provider>
+          {/* Radix primitives read the direction from context, not from <html dir>. */}
+          <DirectionProvider dir={dir}>
+            {/* PostHog and Featurebase load from the consent manager in Provider, after consent. */}
+            {/* Features, pages and integrations this deployment can't offer (ids only), and whether it has the marketing site (without it, the menus leave its pages out). */}
+            <Provider
+              availability={getPublicAvailability()}
+              sitePages={Boolean(env.SITE_ORIGIN)}
+            >
+              {/* The user menu's Admin link: /admin, or the console's address. */}
+              <AdminHrefProvider value={adminHomeHref()}>
+                {children}
+              </AdminHrefProvider>
+            </Provider>
+          </DirectionProvider>
         </RootIntlProvider>
       </body>
     </html>

@@ -101,7 +101,7 @@ function MethodRow({
         </div>
       </div>
       {actions && (
-        <div className="flex flex-wrap gap-2 pl-12 sm:shrink-0 sm:justify-end sm:pl-0">
+        <div className="flex flex-wrap gap-2 ps-12 sm:shrink-0 sm:justify-end sm:ps-0">
           {actions}
         </div>
       )}
@@ -393,18 +393,18 @@ export function TwoFactorSettings({
             title={t("passkeys")}
           />
           {passkeys.length === 0 ? (
-            <p className="text-muted-foreground -mt-1 pb-4 text-xs sm:pl-[3.25rem]">
+            <p className="text-muted-foreground -mt-1 pb-4 text-xs sm:ps-[3.25rem]">
               {t("noPasskeysYet")}
             </p>
           ) : (
-            <ul className="mb-4 divide-y rounded-lg border sm:ml-[3.25rem]">
+            <ul className="mb-4 divide-y rounded-lg border sm:ms-[3.25rem]">
               {passkeys.map((passkey) => {
                 const details = [passkey.added, passkey.provider].filter(
                   Boolean,
                 );
                 return (
                   <li
-                    className="flex items-center gap-3 py-2.5 pr-2 pl-4"
+                    className="flex items-center gap-3 py-2.5 pe-2 ps-4"
                     key={passkey.id}
                   >
                     <div className="min-w-0 flex-1">

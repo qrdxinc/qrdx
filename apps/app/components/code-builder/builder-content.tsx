@@ -315,7 +315,7 @@ export function DynamicTypePicker({
           const meta = contentTypeMeta(type);
           return (
             <button
-              className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-center gap-3 rounded-lg border p-2.5 text-left transition-colors outline-none focus-visible:ring-[3px]"
+              className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-center gap-3 rounded-lg border p-2.5 text-start transition-colors outline-none focus-visible:ring-[3px]"
               key={type}
               onClick={() => onPick(type)}
               type="button"

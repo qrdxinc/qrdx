@@ -86,7 +86,7 @@ export function BatchOrganize({
             </SelectItem>
             {nodes.map((node) => (
               <SelectItem key={node.id} value={node.id}>
-                <span style={{ paddingLeft: `${node.depth * 0.75}rem` }}>
+                <span style={{ paddingInlineStart: `${node.depth * 0.75}rem` }}>
                   {node.name}
                 </span>
               </SelectItem>

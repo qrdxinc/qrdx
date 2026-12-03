@@ -339,7 +339,7 @@ export default async function PagesPage({
                           <TableHead className="hidden md:table-cell">
                             {t("type")}
                           </TableHead>
-                          <TableHead className="text-right">
+                          <TableHead className="text-end">
                             {t("scans")}
                           </TableHead>
                           <TableHead className="hidden sm:table-cell">
@@ -382,13 +382,13 @@ export default async function PagesPage({
                             <TableCell className="text-muted-foreground hidden md:table-cell">
                               {row.template?.label ?? row.page.type}
                             </TableCell>
-                            <TableCell className="text-right tabular-nums">
+                            <TableCell className="text-end tabular-nums">
                               {formatNumber(row.scans)}
                             </TableCell>
                             <TableCell className="text-muted-foreground hidden whitespace-nowrap sm:table-cell">
                               {formatDate(row.page.updatedAt)}
                             </TableCell>
-                            <TableCell className="text-right">
+                            <TableCell className="text-end">
                               <PageActions
                                 canDelete={row.canDelete}
                                 page={row.page}

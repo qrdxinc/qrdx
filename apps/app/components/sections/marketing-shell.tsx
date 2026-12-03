@@ -25,8 +25,8 @@ export function MarketingShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative mx-auto w-full max-w-7xl border-x [counter-reset:qsec]">
       <JsonLd data={organizationSchema} />
-      <div className="absolute top-0 left-6 z-10 block h-full w-px border-l border-border" />
-      <div className="absolute top-0 right-6 z-10 block h-full w-px border-r border-border" />
+      <div className="absolute top-0 inset-s-6 z-10 block h-full w-px border-s border-border" />
+      <div className="absolute top-0 inset-e-6 z-10 block h-full w-px border-e border-border" />
       <SeasonalLayer />
       <Navbar />
       {children}

@@ -196,7 +196,7 @@ function QuickStyles() {
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-medium">{t("startFromAStyle")}</h3>
         <Button
-          className="text-muted-foreground hover:text-foreground -mr-2 h-7 gap-1 px-2 text-xs"
+          className="text-muted-foreground hover:text-foreground -me-2 h-7 gap-1 px-2 text-xs"
           onClick={() => setGalleryOpen(true)}
           size="sm"
           type="button"

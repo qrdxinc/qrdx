@@ -1,3 +1,4 @@
+import { isLocale, LOCALE_INFO } from "@repo/i18n/config";
 import type { CSSProperties, ReactNode } from "react";
 import {
   Body,
@@ -11,7 +12,7 @@ import {
 } from "react-email";
 import type { EmailIntl } from "../intl";
 import { baseUrl } from "../origin";
-import { EMAIL_LINE, EMAIL_MUTED, EMAIL_TEXT } from "./layout";
+import { EMAIL_LINE, EMAIL_MUTED, EMAIL_TEXT, emailDir } from "./layout";
 
 // The frame of a note a person on the team writes (personal-note.tsx, sent
 // from the console): it should read like a short letter from them, so no logo,
@@ -86,7 +87,7 @@ export function PersonalLayout({
 }: PersonalLayoutProps) {
   const { t } = intl;
   return (
-    <Html lang={lang}>
+    <Html dir={isLocale(lang) ? LOCALE_INFO[lang].dir : undefined} lang={lang}>
       <Head>
         <meta content="light" name="color-scheme" />
         <meta content="light" name="supported-color-schemes" />
@@ -96,7 +97,11 @@ export function PersonalLayout({
         <Container style={styles.container}>
           {children}
           <Hr style={styles.hr} />
-          <div lang={intl.locale}>
+          {/* dir only right to left: the note itself is in its writer's language. */}
+          <div
+            dir={emailDir(intl) === "rtl" ? "rtl" : undefined}
+            lang={intl.locale}
+          >
             <Text style={styles.footerText}>
               {recipient
                 ? t.rich("personal.meantFor", {

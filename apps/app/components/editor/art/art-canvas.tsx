@@ -349,7 +349,7 @@ export function ArtCanvas() {
           </Button>
         ) : (
           <Button onClick={back} size="sm" variant="ghost">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("backToCode")}
           </Button>
         )}

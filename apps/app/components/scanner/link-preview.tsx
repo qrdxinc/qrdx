@@ -246,7 +246,7 @@ export function LinkPreview({
               count: redirects,
             })}
           </summary>
-          <ol className="mt-2 flex list-decimal flex-col gap-1 pl-5">
+          <ol className="mt-2 flex list-decimal flex-col gap-1 ps-5">
             {result.hops.map((hop) => (
               <li className="font-mono text-xs break-all" key={hop.url}>
                 {hop.url}
@@ -292,7 +292,7 @@ export function LinkPreview({
           </button>
         )}
         <Link
-          className="text-muted-foreground ml-auto inline-flex items-center gap-1 self-center text-sm underline-offset-4 hover:underline"
+          className="text-muted-foreground ms-auto inline-flex items-center gap-1 self-center text-sm underline-offset-4 hover:underline"
           href={reportHref}
         >
           <Flag className="size-3.5" />

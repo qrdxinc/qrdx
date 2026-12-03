@@ -675,7 +675,7 @@ export function ResultCard({
           <p className="text-muted-foreground text-xs">{formatLabel(format)}</p>
         </div>
         {actions && (
-          <div className="ml-auto flex shrink-0 items-center gap-1">
+          <div className="ms-auto flex shrink-0 items-center gap-1">
             {actions({ value, format })}
           </div>
         )}

@@ -93,20 +93,22 @@ export function AppearanceForm() {
                   isSelected && "bg-muted ring-2 ring-primary",
                 )}
               >
-                {/* Selected indicator */}
+                {/* Selected indicator, above the drawing (which is transformed
+                    right to left) */}
                 {isSelected && (
-                  <div className="absolute right-1.5 top-1.5 flex h-5 w-5 sm:right-3 sm:top-3 items-center justify-center rounded-full bg-primary">
+                  <div className="absolute inset-e-1.5 top-1.5 z-10 flex h-5 w-5 sm:inset-e-3 sm:top-3 items-center justify-center rounded-full bg-primary">
                     <Tick className="h-3 w-3 text-primary-foreground" />
                   </div>
                 )}
 
-                {/* Theme preview */}
-                <div className="aspect-video border border-border bg-muted">
+                {/* Theme preview: a drawing of the app, sidebar first, so it
+                    mirrors right to left like the app */}
+                <div className="aspect-video border border-border bg-muted rtl:-scale-x-100">
                   <Icon />
                 </div>
 
                 {/* Theme info */}
-                <div className="flex flex-col items-start gap-1 text-left">
+                <div className="flex flex-col items-start gap-1 text-start">
                   <Label
                     className={cn(
                       "cursor-pointer font-medium",

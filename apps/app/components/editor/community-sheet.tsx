@@ -614,7 +614,7 @@ function CommunitySheetBody({
   return (
     <>
       <div className="flex shrink-0 flex-col gap-2.5 border-b px-4 pt-3 pb-3">
-        <div className="flex items-center justify-between gap-2 pr-8">
+        <div className="flex items-center justify-between gap-2 pe-8">
           <SheetTitle className="truncate text-base leading-7">
             {t("communityThemes")}
           </SheetTitle>
@@ -641,11 +641,11 @@ function CommunitySheetBody({
         <div className="relative">
           <SearchNormal1
             aria-hidden
-            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+            className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2"
           />
           <Input
             aria-label={t("searchCommunityThemes")}
-            className="pl-9"
+            className="ps-9"
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("searchThemes")}
             ref={searchRef}
@@ -861,7 +861,7 @@ function ThemeCard({
         aria-label={t("applyName", { name: theme.name })}
         aria-pressed={current}
         className={cn(
-          "group flex w-full min-w-0 flex-col gap-1.5 rounded-xl p-1.5 text-left transition-colors outline-none",
+          "group flex w-full min-w-0 flex-col gap-1.5 rounded-xl p-1.5 text-start transition-colors outline-none",
           "hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
           current && "bg-accent/60",
         )}
@@ -876,7 +876,7 @@ function ThemeCard({
         >
           <LazyDesign rootRef={rootRef} style={theme.styles} />
           {current && (
-            <span className="bg-foreground text-background absolute top-1 right-1 grid size-4 place-items-center rounded-full shadow-sm">
+            <span className="bg-foreground text-background absolute top-1 inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
               <Tick className="size-2.5" />
             </span>
           )}
@@ -905,7 +905,7 @@ function ThemeCard({
             }
             aria-pressed={liked}
             className={cn(
-              "-mr-1 flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] tabular-nums transition-colors",
+              "-me-1 flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] tabular-nums transition-colors",
               liked
                 ? "text-foreground"
                 : "text-muted-foreground hover:bg-accent hover:text-foreground",

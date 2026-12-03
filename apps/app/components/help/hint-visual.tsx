@@ -252,7 +252,7 @@ function DestinationSwap() {
         </Tile>
         <Caption>Printed once</Caption>
       </Column>
-      <ArrowRight className="text-muted-foreground size-4 shrink-0" />
+      <ArrowRight className="text-muted-foreground size-4 shrink-0 rtl:-scale-x-100" />
       <div className="flex min-w-0 flex-col items-start gap-1.5">
         <Caption>Opens</Caption>
         <Cycle
@@ -669,7 +669,7 @@ function ScanGrades() {
               className={cn("size-1.5 shrink-0 rounded-full", grade.color)}
             />
             <span className="font-medium">{grade.label}</span>
-            <span className="text-muted-foreground ml-auto tabular-nums">
+            <span className="text-muted-foreground ms-auto tabular-nums">
               {grade.range}
             </span>
           </li>
@@ -849,7 +849,7 @@ function ShareStyle() {
         <span className="bg-background text-muted-foreground rounded-full border px-2 py-0.5 text-[10px] leading-4 whitespace-nowrap">
           Style
         </span>
-        <ArrowRight className="text-muted-foreground size-4" />
+        <ArrowRight className="text-muted-foreground size-4 rtl:-scale-x-100" />
       </div>
       <Column>
         <Tile>
@@ -873,12 +873,12 @@ function AiPrompt() {
   return (
     <Stage className="gap-3">
       <div className="flex max-w-[7.5rem] flex-col items-start gap-1.5">
-        <span className="bg-background rounded-2xl rounded-br-sm border px-2.5 py-1.5 text-[11px] leading-4 shadow-xs">
+        <span className="bg-background rounded-2xl rounded-ee-sm border px-2.5 py-1.5 text-[11px] leading-4 shadow-xs">
           Cozy autumn café
         </span>
         <Caption>Your prompt</Caption>
       </div>
-      <ArrowRight className="text-muted-foreground size-4 shrink-0" />
+      <ArrowRight className="text-muted-foreground size-4 shrink-0 rtl:-scale-x-100" />
       <Column>
         <Tile className="bg-[#fbf3e6]">
           <QRCode
@@ -1029,7 +1029,7 @@ function WebhookPayload() {
         </span>
         <Caption>Scan</Caption>
       </div>
-      <ArrowRight className="text-muted-foreground size-4 shrink-0" />
+      <ArrowRight className="text-muted-foreground size-4 shrink-0 rtl:-scale-x-100" />
       <pre className="bg-background min-w-0 rounded-lg border px-2.5 py-2 font-mono text-[9.5px] leading-[1.55] shadow-xs">
         <span className="text-muted-foreground">POST</span> your-app.com/hook
         {"\n{\n  "}
@@ -1053,7 +1053,7 @@ function UtmUrl() {
       <div className="bg-background rounded-lg border px-3 py-2 font-mono text-[10.5px] leading-[1.65] shadow-xs">
         <p>yourcafe.com/menu</p>
         {params.map(([name, value], index) => (
-          <p className="pl-3" key={name}>
+          <p className="ps-3" key={name}>
             <span className="text-muted-foreground">{index ? "&" : "?"}</span>
             <span className="bg-foreground/[0.07] rounded-[3px] px-0.5">
               {name}={value}

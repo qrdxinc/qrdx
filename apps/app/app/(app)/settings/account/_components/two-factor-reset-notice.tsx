@@ -63,7 +63,7 @@ export function TwoFactorResetNotice({
           </p>
         </div>
       </div>
-      <div className="flex pl-12 sm:shrink-0 sm:pl-0">
+      <div className="flex ps-12 sm:shrink-0 sm:ps-0">
         <Button
           className="h-10 sm:h-8"
           disabled={busy}

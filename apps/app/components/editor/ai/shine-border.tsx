@@ -115,7 +115,7 @@ export function ShineBorder({
       />
       {sweep && (
         <span className="absolute inset-0 overflow-hidden rounded-[inherit]">
-          <span className="qx-sweep absolute inset-y-0 left-0 w-1/4 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent)] dark:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent)]" />
+          <span className="qx-sweep absolute inset-y-0 inset-s-0 w-1/4 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent)] dark:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent)]" />
         </span>
       )}
     </span>

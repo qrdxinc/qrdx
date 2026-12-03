@@ -283,10 +283,10 @@ export function LogoSourceControls({
           variant="outline"
         >
           <Category />
-          <span className="min-w-0 flex-1 truncate text-left">
+          <span className="min-w-0 flex-1 truncate text-start">
             {brandButtonLabel}
           </span>
-          <ArrowRight2 className="text-muted-foreground" />
+          <ArrowRight2 className="text-muted-foreground rtl:-scale-x-100" />
         </Button>
       </div>
 

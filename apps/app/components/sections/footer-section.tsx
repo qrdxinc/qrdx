@@ -135,7 +135,7 @@ export function FooterSection({ line }: FooterSectionProps) {
       <div className="border-t">
         <div className="flex min-h-16 flex-col justify-center gap-4 border-b px-10 py-4 sm:flex-row sm:items-center sm:justify-between sm:py-0">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-            {/* The home page (English only) at its /home address. */}
+            {/* The home page (English only). */}
             <LocaleLink
               href={LANDING_PATH}
               className="flex w-fit items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
@@ -145,7 +145,7 @@ export function FooterSection({ line }: FooterSectionProps) {
             </LocaleLink>
             <p className="text-sm text-muted-foreground">{t("description")}</p>
           </div>
-          <div className="-ml-2 flex items-center gap-1 sm:ml-0">
+          <div className="-ms-2 flex items-center gap-1 sm:ms-0">
             <a
               href={GITHUB_REPO_URL}
               target="_blank"

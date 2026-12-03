@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../components/loaders/loaders.css";
+@import "./rtl.css";
 
 @source "../**/*.{ts,tsx}";
 

@@ -202,7 +202,7 @@ export default function CustomTextarea({
     <div className="relative isolate">
       <EditorContent editor={editor} aria-disabled={disabled} />
       {shouldShowCount && (
-        <div className="absolute right-3 bottom-2 z-10 flex text-xs hover:opacity-0">
+        <div className="absolute inset-e-3 bottom-2 z-10 flex text-xs hover:opacity-0">
           <span
             className={cn(
               "bg-background/10 pointer-events-none rounded-full px-0.5 backdrop-blur-xs",

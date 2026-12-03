@@ -57,7 +57,7 @@ export function UpgradeRow({
     >
       <Crown1 aria-hidden className="size-4 shrink-0" />
       {!collapsed && (
-        <span className="flex-1 truncate text-left">{t("upgrade")}</span>
+        <span className="flex-1 truncate text-start">{t("upgrade")}</span>
       )}
     </LocaleLink>
   );

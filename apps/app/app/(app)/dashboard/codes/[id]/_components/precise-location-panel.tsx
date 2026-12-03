@@ -99,7 +99,7 @@ function PreciseLocationEditor({
         </PlanLock>
       )}
 
-      <ul className="text-muted-foreground list-disc space-y-1 pl-5 text-xs">
+      <ul className="text-muted-foreground list-disc space-y-1 ps-5 text-xs">
         <li>{t("locationsAreRoundedToAbout")}</li>
         <li>
           {t("sharedPointsAndTheShare")}

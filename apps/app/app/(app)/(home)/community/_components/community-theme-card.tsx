@@ -85,7 +85,7 @@ export function CommunityThemeCard({
           styles={theme.styles}
         />
         {theme.tags.length > 0 && (
-          <div className="pointer-events-none absolute top-2 left-2 flex items-center gap-1">
+          <div className="pointer-events-none absolute top-2 inset-s-2 flex items-center gap-1">
             {theme.tags.slice(0, 2).map((tag) => (
               <Badge
                 className="border-0 bg-background/85 px-1.5 py-0 text-[10px] text-foreground shadow-sm backdrop-blur-sm"
@@ -103,7 +103,7 @@ export function CommunityThemeCard({
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-2 py-2.5 pr-2.5 pl-4">
+      <div className="flex items-center justify-between gap-2 py-2.5 pe-2.5 ps-4">
         <div className="flex min-w-0 items-center gap-2">
           <Avatar className="size-5 shrink-0">
             <AvatarImage

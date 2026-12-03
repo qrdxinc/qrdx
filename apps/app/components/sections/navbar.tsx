@@ -100,8 +100,7 @@ export function Navbar() {
       />
       <div className="relative h-full px-10">
         <div className="relative grid h-full grid-cols-[1fr_auto] items-center gap-3 lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
-          {/* The home page's /home address, which a signed-in visitor can
-              open too (/ sends them to the dashboard). English only. */}
+          {/* The home page, the same for signed-in visitors. English only. */}
           <LocaleLink
             href={LANDING_PATH}
             onClick={close}
@@ -124,7 +123,7 @@ export function Navbar() {
               aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
               aria-expanded={menuOpen}
               aria-controls={menuId}
-              className="-mr-1.5 grid size-9 place-items-center rounded-full text-foreground/70 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              className="-me-1.5 grid size-9 place-items-center rounded-full text-foreground/70 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
             >
               {menuOpen ? (
                 <Close aria-hidden className="size-5" />

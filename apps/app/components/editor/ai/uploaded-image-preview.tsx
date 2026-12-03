@@ -56,7 +56,7 @@ export function UploadedImagePreview({
               size="icon"
               aria-label={t("removeImage")}
               className={cn(
-                "absolute top-1 right-1 size-4 rounded-full transition-all",
+                "absolute top-1 inset-e-1 size-4 rounded-full transition-all",
               )}
               onClick={handleImageRemove}
             >

@@ -155,7 +155,7 @@ function Changes({ metadata }: { metadata: Record<string, unknown> }) {
     <div className="space-y-2">
       {fields.length > 0 && (
         <div className="overflow-x-auto rounded-md border">
-          <table className="w-full text-left text-xs">
+          <table className="w-full text-start text-xs">
             <thead className="bg-muted/50">
               <tr>
                 <th className="px-3 py-1.5 font-medium">Field</th>
@@ -228,7 +228,7 @@ function EventRow({
           <span className="min-w-0">
             <Sentence event={event} />
             {event.category && (
-              <Badge className="ml-2 align-middle" variant="outline">
+              <Badge className="ms-2 align-middle" variant="outline">
                 {AUDIT_CATEGORY_LABELS[event.category]}
               </Badge>
             )}
@@ -396,7 +396,7 @@ export function AuditLogView({
             Clear filters
           </Button>
         )}
-        <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
+        <div className="flex w-full items-center gap-2 sm:ms-auto sm:w-auto">
           {navigating && <ModuleWave aria-hidden className="size-4" />}
           <Button
             asChild

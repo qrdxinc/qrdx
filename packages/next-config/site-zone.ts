@@ -103,9 +103,8 @@ export const SITE_GROUPS = {
    * paths exactly. Everything else at the root stays here: the default
    * Open Graph and Twitter images every page without its own uses, the
    * icons, the manifest, robots.txt and the sitemap (/index.md, the home
-   * page's Markdown, is in `agents`). The proxy still sends a signed-in
-   * visitor on / to the dashboard before anything reaches the site; /home
-   * never redirects. Without the site, the proxy opens the playground at
+   * page's Markdown, is in `agents`). Both are the same page for everyone,
+   * signed in or not. Without the site, the proxy opens the playground at
    * both.
    */
   home: [{ path: "/" }, { path: "/home" }],

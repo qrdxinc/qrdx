@@ -220,15 +220,15 @@ export function BrandLogoGallery({
                   : t("brandsFromSimpleIconsEach")}
               </ResponsiveDialogDescription>
             </div>
-            <DialogCloseButton className="-mt-1 -mr-1 hidden sm:inline-flex" />
+            <DialogCloseButton className="-mt-1 -me-1 hidden sm:inline-flex" />
           </div>
 
           <div className="space-y-3 border-b px-4 pb-3 sm:px-5">
             <div className="relative">
-              <SearchNormal1 className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+              <SearchNormal1 className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2" />
               <Input
                 aria-label={t("searchBrands")}
-                className="h-10 pl-9"
+                className="h-10 ps-9"
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("searchSpotifyPaypalGoogleMaps")}
                 type="search"
@@ -441,7 +441,7 @@ function BrandTile({
         {entry.title}
       </span>
       {selected && (
-        <span className="bg-primary text-primary-foreground absolute -top-1 -right-1 grid size-4 place-items-center rounded-full shadow-sm">
+        <span className="bg-primary text-primary-foreground absolute -top-1 -inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
           <Tick className="size-3" />
         </span>
       )}

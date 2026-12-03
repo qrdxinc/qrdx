@@ -28,7 +28,8 @@ export function AIAnnouncement() {
           {t("upgrade")}
         </span>
 
-        <ArrowRight className="text-muted-foreground group-hover:text-foreground size-4 -rotate-45 transition-all group-hover:rotate-0" />
+        {/* Points up and forward, then forward on hover; mirrored right to left. */}
+        <ArrowRight className="text-muted-foreground group-hover:text-foreground size-4 -rotate-45 transition-all group-hover:rotate-0 rtl:-scale-x-100 rtl:rotate-45 rtl:group-hover:rotate-0" />
       </Link>
     </div>
   );

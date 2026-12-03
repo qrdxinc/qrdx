@@ -234,7 +234,7 @@ export function EyeControls({
         <button
           aria-controls={customId}
           aria-expanded={custom}
-          className="hover:bg-foreground/5 focus-visible:ring-ring/40 -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-xs font-medium outline-none focus-visible:ring-[3px]"
+          className="hover:bg-foreground/5 focus-visible:ring-ring/40 -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-2 rounded-lg px-2 py-2 text-start text-xs font-medium outline-none focus-visible:ring-[3px]"
           onClick={() => setCustom((open) => !open)}
           type="button"
         >

@@ -53,7 +53,7 @@ export function InviteCard({ link }: { link: string }) {
       </div>
       {/* Text that wraps rather than a field, so nothing is cut off on a phone;
           a hairline marks it, not a box inside the panel. */}
-      <p className="border-foreground/15 border-l-2 pl-3 text-sm text-pretty break-words select-all">
+      <p className="border-foreground/15 border-s-2 ps-3 text-sm text-pretty break-words select-all">
         <span className="sr-only">{t("messageLabel")} </span>
         {message}
       </p>
@@ -82,7 +82,7 @@ export function InviteCard({ link }: { link: string }) {
           <Link href="/settings/invite">{t("howItWorks")}</Link>
         </Button>
         <Button
-          className="text-muted-foreground ml-auto"
+          className="text-muted-foreground ms-auto"
           onClick={() => {
             setHidden(true);
             spotlights.markSeen("home-invite");

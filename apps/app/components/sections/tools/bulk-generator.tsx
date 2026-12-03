@@ -679,7 +679,7 @@ export function BulkGenerator({
                 })}
               </p>
               <Button
-                className="-ml-2 h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+                className="-ms-2 h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
                 onClick={() => void generate(MAX_SIGNED_OUT_ROWS)}
                 size="sm"
                 variant="ghost"

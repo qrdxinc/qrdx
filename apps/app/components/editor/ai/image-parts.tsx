@@ -590,7 +590,7 @@ function NotGreat({
   return (
     <div className="space-y-2">
       {why.length > 0 && (
-        <ul className="text-muted-foreground list-disc space-y-0.5 pl-4 text-xs leading-5">
+        <ul className="text-muted-foreground list-disc space-y-0.5 ps-4 text-xs leading-5">
           {why.map((check) => (
             <li key={check.id}>
               {check.message}

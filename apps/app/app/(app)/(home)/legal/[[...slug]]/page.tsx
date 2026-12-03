@@ -67,7 +67,7 @@ export default async function LegalPage(
           </ul>
         </nav>
 
-        <article className="min-w-0 lg:border-l">
+        <article className="min-w-0 lg:border-s">
           <header className="flex flex-col gap-4 border-b px-4 pt-8 pb-8 md:px-8 md:pt-14">
             <h1 className={cn(PAGE_TITLE, "text-secondary-foreground")}>
               {page.data.title}

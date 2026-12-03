@@ -4,6 +4,7 @@ import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import { EYE_POSITIONS, type EyePosition } from "qrdx/types";
 import { type KeyboardEvent, type ReactNode, useId, useRef } from "react";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 
 /**
  * The tab a key moves to from tab `index` (the arrows wrap, Home and End
@@ -49,7 +50,10 @@ export function EyeTabs({
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (event: KeyboardEvent, index: number) => {
-    const next = eyeTabMove(event.key, index);
+    const next = eyeTabMove(
+      readingArrow(event.key, event.currentTarget),
+      index,
+    );
     if (next === null) return;
     event.preventDefault();
     onChange(EYE_POSITIONS[next]);
@@ -86,7 +90,7 @@ export function EyeTabs({
           >
             {t(`positions.${eye}`)}
             {marked(eye) && (
-              <span aria-hidden className="ml-1 opacity-70">
+              <span aria-hidden className="ms-1 opacity-70">
                 •
               </span>
             )}

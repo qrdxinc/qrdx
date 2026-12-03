@@ -179,7 +179,7 @@ export function LogoPresets({
               ) : null}
             </span>
             {selected && (
-              <span className="bg-primary text-primary-foreground absolute -top-1 -right-1 grid size-4 place-items-center rounded-full shadow-sm">
+              <span className="bg-primary text-primary-foreground absolute -top-1 -inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
                 <Tick className="size-3" />
               </span>
             )}

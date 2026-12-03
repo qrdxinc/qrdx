@@ -23,6 +23,17 @@
   --fd-layout-width: 100vw;
 }
 
+/* Pages in Arabic: Noto Sans Arabic (lib/fonts.ts) for the Arabic letters,
+   after Mona Sans, which keeps Latin letters and digits. next/font's
+   --font-mona-sans also names Mona Sans's metric-matched fallback, a local
+   Arial that has Arabic letters and so would be used before any face after
+   it. The stack is spelled out here instead: keep it in step with Mona Sans
+   in lib/fonts.ts. :root:lang(ar) outranks next/font's class on <html>. */
+:root:lang(ar),
+:lang(ar) {
+  --font-mona-sans: "Mona Sans", var(--font-arabic), "Mona Sans Fallback";
+}
+
 /*
  * Light docs on the site's own surfaces. Fumadocs' neutral light theme is a
  * grey #f5f5f5 page with #f1f1f1 cards and #737373 muted text (4.2:1 on its
