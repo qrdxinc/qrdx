@@ -1,6 +1,7 @@
 // The code as vector shapes Adobe Express can draw: the SVG qrdx renders,
 // flattened into filled paths in the code's own pixel coordinates, one path
-// per run of shapes that share a solid color. Adobe Express's document API
+// per color (per run of shapes that share one, when colors are layered over
+// each other, so the paint order holds). Adobe Express's document API
 // makes a path from SVG path data (`editor.createPath`) and fills it with a
 // solid color only (no gradients, images, text, clips, masks or filters), so
 // anything else in the SVG makes `svgToVector` refuse, and the add-on inserts
@@ -21,13 +22,16 @@ export interface Rect {
   height: number;
 }
 
-export type FillRuleName = "nonzero" | "evenodd";
+type FillRuleName = "nonzero" | "evenodd";
 
 export interface VectorLayer {
-  /** Absolute SVG path data (M, L, C and Z only) */
+  /**
+   * Absolute SVG path data (M, L, C and Z only), to fill with the nonzero
+   * rule: every contour is wound so that the nonzero rule paints exactly
+   * what the SVG painted, whatever fill rule each shape had there.
+   */
   d: string;
   color: RGBA;
-  fillRule: FillRuleName;
   /** The tight bounds of the drawn shape, in the code's coordinates */
   bounds: Rect;
 }
@@ -147,7 +151,7 @@ function parseMarkup(markup: string): Element {
   }
   if (stack.length !== 1) refuse("effect", "unclosed element");
   const [svg, ...rest] = root.children;
-  if (!svg || svg.name !== "svg" || rest.length > 0) {
+  if (svg?.name !== "svg" || rest.length > 0) {
     refuse("effect", "not a single <svg> element");
   }
   return svg as Element;
@@ -185,7 +189,10 @@ function length(value: string | undefined, fallback: number): number {
 }
 
 function numberList(text: string): number[] {
-  const parts = text.trim().split(/[\s,]+/).filter(Boolean);
+  const parts = text
+    .trim()
+    .split(/[\s,]+/)
+    .filter(Boolean);
   return parts.map((part) => {
     if (!NUMBER.test(part)) refuse("effect", `number "${part}"`);
     return Number(part);
@@ -217,7 +224,14 @@ function parseTransform(value: string | undefined): Matrix {
       const sin = Math.sin(a);
       const cx = args[1] ?? 0;
       const cy = args[2] ?? 0;
-      step = [cos, sin, -sin, cos, cx - cos * cx + sin * cy, cy - sin * cx - cos * cy];
+      step = [
+        cos,
+        sin,
+        -sin,
+        cos,
+        cx - cos * cx + sin * cy,
+        cy - sin * cx - cos * cy,
+      ];
     } else if (name === "skewX" && args.length === 1) {
       step = [1, 0, Math.tan((args[0] as number) * DEG), 1, 0, 0];
     } else if (name === "skewY" && args.length === 1) {
@@ -329,10 +343,30 @@ function ellipseSegments(cx: number, cy: number, rx: number, ry: number) {
   const ky = ry * KAPPA;
   const segments: Segment[] = [
     { kind: "M", to: [cx + rx, cy] },
-    { kind: "C", c1: [cx + rx, cy + ky], c2: [cx + kx, cy + ry], to: [cx, cy + ry] },
-    { kind: "C", c1: [cx - kx, cy + ry], c2: [cx - rx, cy + ky], to: [cx - rx, cy] },
-    { kind: "C", c1: [cx - rx, cy - ky], c2: [cx - kx, cy - ry], to: [cx, cy - ry] },
-    { kind: "C", c1: [cx + kx, cy - ry], c2: [cx + rx, cy - ky], to: [cx + rx, cy] },
+    {
+      kind: "C",
+      c1: [cx + rx, cy + ky],
+      c2: [cx + kx, cy + ry],
+      to: [cx, cy + ry],
+    },
+    {
+      kind: "C",
+      c1: [cx - kx, cy + ry],
+      c2: [cx - rx, cy + ky],
+      to: [cx - rx, cy],
+    },
+    {
+      kind: "C",
+      c1: [cx - rx, cy - ky],
+      c2: [cx - kx, cy - ry],
+      to: [cx, cy - ry],
+    },
+    {
+      kind: "C",
+      c1: [cx + kx, cy - ry],
+      c2: [cx + rx, cy - ky],
+      to: [cx + rx, cy],
+    },
     { kind: "Z" },
   ];
   return segments;
@@ -364,11 +398,26 @@ function rectSegments(
   return [
     { kind: "M", to: [x + rx, y] },
     { kind: "L", to: [right - rx, y] },
-    { kind: "C", c1: [right - rx + kx, y], c2: [right, y + ry - ky], to: [right, y + ry] },
+    {
+      kind: "C",
+      c1: [right - rx + kx, y],
+      c2: [right, y + ry - ky],
+      to: [right, y + ry],
+    },
     { kind: "L", to: [right, bottom - ry] },
-    { kind: "C", c1: [right, bottom - ry + ky], c2: [right - rx + kx, bottom], to: [right - rx, bottom] },
+    {
+      kind: "C",
+      c1: [right, bottom - ry + ky],
+      c2: [right - rx + kx, bottom],
+      to: [right - rx, bottom],
+    },
     { kind: "L", to: [x + rx, bottom] },
-    { kind: "C", c1: [x + rx - kx, bottom], c2: [x, bottom - ry + ky], to: [x, bottom - ry] },
+    {
+      kind: "C",
+      c1: [x + rx - kx, bottom],
+      c2: [x, bottom - ry + ky],
+      to: [x, bottom - ry],
+    },
     { kind: "L", to: [x, y + ry] },
     { kind: "C", c1: [x, y + ry - ky], c2: [x + rx - kx, y], to: [x + rx, y] },
     { kind: "Z" },
@@ -491,6 +540,12 @@ function pathSegments(d: string): Segment[] {
   let lastCubic: Point | null = null;
   let lastQuad: Point | null = null;
   let command = "";
+  /** A coordinate pair, relative to the current point when `relative` */
+  const readPoint = (relative: boolean): Point => {
+    const x = readNumber();
+    const y = readNumber();
+    return relative ? [current[0] + x, current[1] + y] : [x, y];
+  };
   skip();
   if (i < d.length && !/[Mm]/.test(d[i] as string)) {
     refuse("effect", "path data that doesn't start with M");
@@ -512,22 +567,17 @@ function pathSegments(d: string): Segment[] {
       refuse("effect", "numbers after Z");
     }
     const relative = command === command.toLowerCase();
-    const base = (): Point => (relative ? current : [0, 0]);
-    const readPoint = (): Point => {
-      const [bx, by] = base();
-      return [bx + readNumber(), by + readNumber()];
-    };
     let nextCubic: Point | null = null;
     let nextQuad: Point | null = null;
     switch (command.toUpperCase()) {
       case "M": {
-        current = readPoint();
+        current = readPoint(relative);
         start = current;
         segments.push({ kind: "M", to: current });
         break;
       }
       case "L": {
-        current = readPoint();
+        current = readPoint(relative);
         segments.push({ kind: "L", to: current });
         break;
       }
@@ -542,9 +592,9 @@ function pathSegments(d: string): Segment[] {
         break;
       }
       case "C": {
-        const c1 = readPoint();
-        const c2 = readPoint();
-        const to = readPoint();
+        const c1 = readPoint(relative);
+        const c2 = readPoint(relative);
+        const to = readPoint(relative);
         segments.push({ kind: "C", c1, c2, to });
         nextCubic = c2;
         current = to;
@@ -554,8 +604,8 @@ function pathSegments(d: string): Segment[] {
         const c1: Point = lastCubic
           ? [2 * current[0] - lastCubic[0], 2 * current[1] - lastCubic[1]]
           : current;
-        const c2 = readPoint();
-        const to = readPoint();
+        const c2 = readPoint(relative);
+        const to = readPoint(relative);
         segments.push({ kind: "C", c1, c2, to });
         nextCubic = c2;
         current = to;
@@ -565,18 +615,21 @@ function pathSegments(d: string): Segment[] {
       case "T": {
         const q: Point =
           command.toUpperCase() === "Q"
-            ? readPoint()
+            ? readPoint(relative)
             : lastQuad
               ? [2 * current[0] - lastQuad[0], 2 * current[1] - lastQuad[1]]
               : current;
-        const to = readPoint();
+        const to = readPoint(relative);
         segments.push({
           kind: "C",
           c1: [
             current[0] + (2 / 3) * (q[0] - current[0]),
             current[1] + (2 / 3) * (q[1] - current[1]),
           ],
-          c2: [to[0] + (2 / 3) * (q[0] - to[0]), to[1] + (2 / 3) * (q[1] - to[1])],
+          c2: [
+            to[0] + (2 / 3) * (q[0] - to[0]),
+            to[1] + (2 / 3) * (q[1] - to[1]),
+          ],
           to,
         });
         nextQuad = q;
@@ -589,8 +642,10 @@ function pathSegments(d: string): Segment[] {
         const rotation = readNumber();
         const large = readFlag();
         const sweep = readFlag();
-        const to = readPoint();
-        segments.push(...arcSegments(current, rx, ry, rotation, large, sweep, to));
+        const to = readPoint(relative);
+        segments.push(
+          ...arcSegments(current, rx, ry, rotation, large, sweep, to)
+        );
         current = to;
         break;
       }
@@ -639,7 +694,12 @@ function transformSegments(segments: Segment[], m: Matrix): Segment[] {
 }
 
 /** Where a cubic's derivative is 0 along one axis, for t strictly inside (0, 1). */
-function cubicExtrema(p0: number, p1: number, p2: number, p3: number): number[] {
+function cubicExtrema(
+  p0: number,
+  p1: number,
+  p2: number,
+  p3: number
+): number[] {
   const a = -p0 + 3 * p1 - 3 * p2 + p3;
   const b = 2 * (p0 - 2 * p1 + p2);
   const c = p1 - p0;
@@ -658,7 +718,9 @@ function cubicExtrema(p0: number, p1: number, p2: number, p3: number): number[] 
 
 function cubicAt(p0: number, p1: number, p2: number, p3: number, t: number) {
   const u = 1 - t;
-  return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
+  return (
+    u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3
+  );
 }
 
 function segmentBounds(segments: Segment[]): Rect | null {
@@ -688,10 +750,22 @@ function segmentBounds(segments: Segment[]): Rect | null {
     add(current);
     add(segment.to);
     if (segment.kind === "C") {
-      const xs = [current[0], segment.c1[0], segment.c2[0], segment.to[0]] as const;
-      const ys = [current[1], segment.c1[1], segment.c2[1], segment.to[1]] as const;
-      for (const t of cubicExtrema(...xs)) add([cubicAt(...xs, t), cubicAt(...ys, t)]);
-      for (const t of cubicExtrema(...ys)) add([cubicAt(...xs, t), cubicAt(...ys, t)]);
+      const xs = [
+        current[0],
+        segment.c1[0],
+        segment.c2[0],
+        segment.to[0],
+      ] as const;
+      const ys = [
+        current[1],
+        segment.c1[1],
+        segment.c2[1],
+        segment.to[1],
+      ] as const;
+      for (const t of cubicExtrema(...xs))
+        add([cubicAt(...xs, t), cubicAt(...ys, t)]);
+      for (const t of cubicExtrema(...ys))
+        add([cubicAt(...xs, t), cubicAt(...ys, t)]);
     }
     current = segment.to;
   }
@@ -713,12 +787,16 @@ function pathData(segments: Segment[]): string {
       parts.push(
         `C${fmt(segment.c1[0])} ${fmt(segment.c1[1])} ${fmt(segment.c2[0])} ${fmt(segment.c2[1])} ${fmt(segment.to[0])} ${fmt(segment.to[1])}`
       );
-    } else parts.push(`${segment.kind}${fmt(segment.to[0])} ${fmt(segment.to[1])}`);
+    } else
+      parts.push(`${segment.kind}${fmt(segment.to[0])} ${fmt(segment.to[1])}`);
   }
   return parts.join("");
 }
 
 // ── The walk ───────────────────────────────────────────────────────────────
+
+/** How far (px) a shape may reach past the box it's drawn in before the add-on refuses. */
+const OVERFLOW_TOLERANCE = 0.5;
 
 interface Paint {
   matrix: Matrix;
@@ -743,7 +821,15 @@ const NON_RENDERING = new Set([
   "marker",
 ]);
 
-const SHAPES = new Set(["rect", "circle", "ellipse", "path", "polygon", "polyline", "line"]);
+const SHAPES = new Set([
+  "rect",
+  "circle",
+  "ellipse",
+  "path",
+  "polygon",
+  "polyline",
+  "line",
+]);
 
 /** Attributes that change nothing about a filled shape without a stroke. */
 const INERT_ATTRIBUTES = new Set([
@@ -780,7 +866,14 @@ const GEOMETRY: Record<string, readonly string[]> = {
   line: ["x1", "y1", "x2", "y2"],
 };
 
-const REFERENCES = ["clip-path", "mask", "filter", "marker-start", "marker-mid", "marker-end"];
+const REFERENCES = [
+  "clip-path",
+  "mask",
+  "filter",
+  "marker-start",
+  "marker-mid",
+  "marker-end",
+];
 
 interface Collected {
   segments: Segment[];
@@ -846,15 +939,19 @@ function shapeSegments(element: Element): Segment[] {
       const w = length(a.width, 0);
       const h = length(a.height, 0);
       if (w <= 0 || h <= 0) return [];
-      const rxAttr = a.rx === undefined || a.rx === "auto" ? undefined : length(a.rx, 0);
-      const ryAttr = a.ry === undefined || a.ry === "auto" ? undefined : length(a.ry, 0);
+      const rxAttr =
+        a.rx === undefined || a.rx === "auto" ? undefined : length(a.rx, 0);
+      const ryAttr =
+        a.ry === undefined || a.ry === "auto" ? undefined : length(a.ry, 0);
       const rx = rxAttr ?? ryAttr ?? 0;
       const ry = ryAttr ?? rxAttr ?? 0;
       return rectSegments(length(a.x, 0), length(a.y, 0), w, h, rx, ry);
     }
     case "circle": {
       const r = length(a.r, 0);
-      return r > 0 ? ellipseSegments(length(a.cx, 0), length(a.cy, 0), r, r) : [];
+      return r > 0
+        ? ellipseSegments(length(a.cx, 0), length(a.cy, 0), r, r)
+        : [];
     }
     case "ellipse": {
       const rx = length(a.rx, 0);
@@ -887,8 +984,9 @@ function walk(
   if (name === "text" || name === "tspan" || name === "textPath") {
     refuse("text", `<${name}>`);
   }
-  if (name === "svg") refuse("effect", "a nested <svg>");
-  if (name !== "g" && !SHAPES.has(name)) refuse("effect", `<${name}>`);
+  if (name !== "g" && name !== "svg" && !SHAPES.has(name)) {
+    refuse("effect", `<${name}>`);
+  }
   if (element.hasText) refuse("text", `text inside <${name}>`);
   checkAttributes(element);
   if (element.attrs.display?.trim() === "none") return;
@@ -915,6 +1013,10 @@ function walk(
     for (const child of element.children) walk(child, next, ids, out);
     return;
   }
+  if (name === "svg") {
+    walkNestedSvg(element, next, ids, out);
+    return;
+  }
   if (element.children.length > 0) refuse("effect", `children of <${name}>`);
   const stroke = next.stroke.trim();
   if (stroke !== "none" && stroke !== "transparent") {
@@ -931,9 +1033,226 @@ function walk(
   });
 }
 
-function sameColor(a: RGBA, b: RGBA): boolean {
+/**
+ * The transform from an `<svg>`'s viewBox to its own viewport (`width` ×
+ * `height` at 0,0); refuses a viewBox that would stretch the drawing.
+ */
+function viewBoxMatrix(svg: Element, width: number, height: number): Matrix {
+  if (!svg.attrs.viewBox) return IDENTITY;
+  const viewBox = numberList(svg.attrs.viewBox);
+  const [minX, minY, vbWidth, vbHeight] = viewBox as [
+    number,
+    number,
+    number,
+    number,
+  ];
+  if (viewBox.length !== 4 || vbWidth <= 0 || vbHeight <= 0) {
+    refuse("effect", `viewBox="${svg.attrs.viewBox}"`);
+  }
+  const sx = width / vbWidth;
+  const sy = height / vbHeight;
+  if (
+    Math.abs(sx - sy) > 1e-6 &&
+    svg.attrs.preserveAspectRatio?.trim() !== "none"
+  ) {
+    refuse("effect", "a viewBox with another aspect ratio");
+  }
+  return [sx, 0, 0, sy, -minX * sx, -minY * sy];
+}
+
+/**
+ * An `<svg>` inside the code's (qrdx puts the code in one inside a frame):
+ * its shapes, which must stay inside its viewport, since an inner `<svg>`
+ * clips what it draws to it.
+ */
+function walkNestedSvg(
+  svg: Element,
+  paint: Paint,
+  ids: Map<string, string>,
+  out: Collected[]
+) {
+  const [a, b, c, d] = paint.matrix;
+  if (b !== 0 || c !== 0 || a <= 0 || d <= 0) {
+    refuse("effect", "a rotated or flipped nested <svg>");
+  }
+  const x = length(svg.attrs.x, 0);
+  const y = length(svg.attrs.y, 0);
+  const width = length(svg.attrs.width, Number.NaN);
+  const height = length(svg.attrs.height, Number.NaN);
+  if (!(width > 0 && height > 0))
+    refuse("effect", "a nested <svg> without a size");
+  const matrix = multiply(
+    multiply(paint.matrix, [1, 0, 0, 1, x, y]),
+    viewBoxMatrix(svg, width, height)
+  );
+  const [left, top] = apply(paint.matrix, x, y);
+  const [right, bottom] = apply(paint.matrix, x + width, y + height);
+  const inner: Collected[] = [];
+  for (const child of svg.children) {
+    walk(child, { ...paint, matrix }, ids, inner);
+  }
+  for (const shape of inner) {
+    const bounds = segmentBounds(shape.segments);
+    if (
+      bounds &&
+      (bounds.x < left - OVERFLOW_TOLERANCE ||
+        bounds.y < top - OVERFLOW_TOLERANCE ||
+        bounds.x + bounds.width > right + OVERFLOW_TOLERANCE ||
+        bounds.y + bounds.height > bottom + OVERFLOW_TOLERANCE)
+    ) {
+      refuse("effect", "a shape outside its nested <svg>");
+    }
+    out.push(shape);
+  }
+}
+
+// ── Winding ────────────────────────────────────────────────────────────────
+// Adobe Express fills a path with one rule, and a color's shapes come from
+// SVG shapes with either rule. Each shape is rewound so the nonzero rule
+// paints what its own rule did, with every filled area wound the same way
+// (positive), so shapes of one color can share a path: where they overlap,
+// their windings add up instead of cancelling out.
+
+type Edge =
+  | { kind: "L"; to: Point }
+  | { kind: "C"; c1: Point; c2: Point; to: Point };
+
+interface Contour {
+  start: Point;
+  edges: Edge[];
+}
+
+function samePoint(a: Point, b: Point): boolean {
+  return Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9;
+}
+
+/** The contours of a shape (a filled contour is closed whether or not it ends in Z). */
+function contoursOf(segments: Segment[]): Contour[] {
+  const contours: Contour[] = [];
+  let current: Contour | null = null;
+  let lastStart: Point = [0, 0];
+  for (const segment of segments) {
+    if (segment.kind === "M") {
+      current = { start: segment.to, edges: [] };
+      lastStart = segment.to;
+      contours.push(current);
+    } else if (segment.kind === "Z") {
+      current = null;
+    } else {
+      if (!current) {
+        // Drawing on after Z starts a new contour where the last one began.
+        current = { start: lastStart, edges: [] };
+        contours.push(current);
+      }
+      current.edges.push(segment);
+    }
+  }
+  return contours.filter((contour) => contour.edges.length > 0);
+}
+
+/** The contour as points along it, its curves sampled. */
+function polygonOf(contour: Contour): Point[] {
+  const points: Point[] = [contour.start];
+  let from = contour.start;
+  for (const edge of contour.edges) {
+    if (edge.kind === "C") {
+      for (const t of [0.25, 0.5, 0.75]) {
+        points.push([
+          cubicAt(from[0], edge.c1[0], edge.c2[0], edge.to[0], t),
+          cubicAt(from[1], edge.c1[1], edge.c2[1], edge.to[1], t),
+        ]);
+      }
+    }
+    points.push(edge.to);
+    from = edge.to;
+  }
+  return points;
+}
+
+function signedArea(polygon: Point[]): number {
+  let sum = 0;
+  for (let k = 0; k < polygon.length; k++) {
+    const [x1, y1] = polygon[k] as Point;
+    const [x2, y2] = polygon[(k + 1) % polygon.length] as Point;
+    sum += x1 * y2 - x2 * y1;
+  }
+  return sum / 2;
+}
+
+function inside(point: Point, polygon: Point[]): boolean {
+  const [px, py] = point;
+  let crossings = false;
+  for (let k = 0, j = polygon.length - 1; k < polygon.length; j = k++) {
+    const [xk, yk] = polygon[k] as Point;
+    const [xj, yj] = polygon[j] as Point;
+    if (yk > py !== yj > py && px < ((xj - xk) * (py - yk)) / (yj - yk) + xk) {
+      crossings = !crossings;
+    }
+  }
+  return crossings;
+}
+
+function reverseContour(contour: Contour): Contour {
+  const edges: Edge[] = [...contour.edges];
+  const end = (edges.at(-1) as Edge).to;
+  if (!samePoint(end, contour.start))
+    edges.push({ kind: "L", to: contour.start });
+  const reversed: Edge[] = [];
+  for (let k = edges.length - 1; k >= 0; k--) {
+    const edge = edges[k] as Edge;
+    const from = k === 0 ? contour.start : (edges[k - 1] as Edge).to;
+    reversed.push(
+      edge.kind === "L"
+        ? { kind: "L", to: from }
+        : { kind: "C", c1: edge.c2, c2: edge.c1, to: from }
+    );
+  }
+  return { start: contour.start, edges: reversed };
+}
+
+/**
+ * The shape's contours, wound for the nonzero rule. An even-odd shape's
+ * contours alternate direction by how deep each sits inside the others (a
+ * hole winds against its outline), which paints the same as even-odd for
+ * contours that don't cross each other, as qrdx's never do; the tests and
+ * the panel's own check (compare.ts) hold every drawing to that.
+ */
+function windShape(shape: Collected): Contour[] {
+  const contours = contoursOf(shape.segments);
+  const polygons = contours.map(polygonOf);
+  const areas = polygons.map(signedArea);
+  if (shape.fillRule === "evenodd") {
+    return contours.map((contour, k) => {
+      const polygon = polygons[k] as Point[];
+      const [ax, ay] = polygon[0] as Point;
+      const [bx, by] = polygon[1] as Point;
+      const probe: Point = [(ax + bx) / 2, (ay + by) / 2];
+      let depth = 0;
+      for (let j = 0; j < polygons.length; j++) {
+        if (j !== k && inside(probe, polygons[j] as Point[])) depth++;
+      }
+      const positive = (areas[k] as number) >= 0;
+      return positive === (depth % 2 === 0) ? contour : reverseContour(contour);
+    });
+  }
+  const total = areas.reduce((sum, area) => sum + area, 0);
+  return total < 0 ? contours.map(reverseContour) : contours;
+}
+
+function contourSegments(contours: Contour[]): Segment[] {
+  return contours.flatMap((contour): Segment[] => [
+    { kind: "M", to: contour.start },
+    ...contour.edges,
+    { kind: "Z" },
+  ]);
+}
+
+function overlaps(a: Rect, b: Rect): boolean {
   return (
-    a.red === b.red && a.green === b.green && a.blue === b.blue && a.alpha === b.alpha
+    a.x < b.x + b.width &&
+    b.x < a.x + a.width &&
+    a.y < b.y + b.height &&
+    b.y < a.y + a.height
   );
 }
 
@@ -948,13 +1267,19 @@ function union(a: Rect, b: Rect): Rect {
   };
 }
 
-/** How far (px) a shape may reach past the code's box before the add-on refuses. */
-const OVERFLOW_TOLERANCE = 0.5;
+function sameColor(a: RGBA, b: RGBA): boolean {
+  return (
+    a.red === b.red &&
+    a.green === b.green &&
+    a.blue === b.blue &&
+    a.alpha === b.alpha
+  );
+}
 
 /**
  * The code's SVG markup (as qrdx's `toSVGString` writes it) as filled vector
- * layers, or why it can't be one. Consecutive shapes with the same opaque
- * color and fill rule become one layer, so the paint order is kept exactly.
+ * layers, or why it can't be one: one layer per opaque color, as long as
+ * that keeps what shows where shapes of different colors overlap.
  */
 export function svgToVector(markup: string): VectorResult {
   try {
@@ -966,22 +1291,10 @@ export function svgToVector(markup: string): VectorResult {
       }
     }
     const viewBox = svg.attrs.viewBox ? numberList(svg.attrs.viewBox) : null;
-    if (viewBox && (viewBox.length !== 4 || (viewBox[2] as number) <= 0 || (viewBox[3] as number) <= 0)) {
-      refuse("effect", `viewBox="${svg.attrs.viewBox}"`);
-    }
-    const width = length(svg.attrs.width, viewBox ? (viewBox[2] as number) : 0);
-    const height = length(svg.attrs.height, viewBox ? (viewBox[3] as number) : 0);
-    if (width <= 0 || height <= 0) refuse("effect", "a code without a size");
-    let root: Matrix = IDENTITY;
-    if (viewBox) {
-      const [minX, minY, vbWidth, vbHeight] = viewBox as [number, number, number, number];
-      const sx = width / vbWidth;
-      const sy = height / vbHeight;
-      if (Math.abs(sx - sy) > 1e-6 && svg.attrs.preserveAspectRatio?.trim() !== "none") {
-        refuse("effect", "a viewBox with another aspect ratio");
-      }
-      root = [sx, 0, 0, sy, -minX * sx, -minY * sy];
-    }
+    const width = length(svg.attrs.width, viewBox?.[2] ?? 0);
+    const height = length(svg.attrs.height, viewBox?.[3] ?? 0);
+    if (!(width > 0 && height > 0)) refuse("effect", "a code without a size");
+    const root = viewBoxMatrix(svg, width, height);
     const ids = new Map<string, string>();
     collectIds(svg, ids);
     const collected: Collected[] = [];
@@ -993,43 +1306,47 @@ export function svgToVector(markup: string): VectorResult {
     };
     for (const child of svg.children) walk(child, paint, ids, collected);
 
-    const layers: VectorLayer[] = [];
-    let run: { segments: Segment[]; color: RGBA; fillRule: FillRuleName } | null = null;
-    const flush = () => {
-      if (!run) return;
-      const bounds = segmentBounds(run.segments);
-      if (bounds) {
-        if (
-          bounds.x < -OVERFLOW_TOLERANCE ||
-          bounds.y < -OVERFLOW_TOLERANCE ||
-          bounds.x + bounds.width > width + OVERFLOW_TOLERANCE ||
-          bounds.y + bounds.height > height + OVERFLOW_TOLERANCE
-        ) {
-          refuse("effect", "a shape outside the code's box");
-        }
-        layers.push({
-          d: pathData(run.segments),
-          color: run.color,
-          fillRule: run.fillRule,
-          bounds,
-        });
-      }
-      run = null;
-    };
+    // Each shape joins the latest path of its color unless a shape of
+    // another color painted since then overlaps it (moving it under that
+    // shape would change what shows), so a code with colored eyes still
+    // gets one path per color.
+    const runs: { segments: Segment[]; color: RGBA; bounds: Rect }[] = [];
     for (const shape of collected) {
-      const joinable =
-        run !== null &&
-        shape.color.alpha === 1 &&
-        sameColor(run.color, shape.color) &&
-        run.fillRule === shape.fillRule;
-      if (joinable && run) {
-        run.segments.push(...shape.segments);
+      const segments = contourSegments(windShape(shape));
+      const bounds = segmentBounds(segments);
+      if (!bounds) continue;
+      let target: (typeof runs)[number] | undefined;
+      // A translucent shape stays on its own: shapes sharing a path are
+      // painted once where they overlap, where the SVG painted twice.
+      if (shape.color.alpha === 1) {
+        for (let k = runs.length - 1; k >= 0; k--) {
+          const run = runs[k] as (typeof runs)[number];
+          if (run.color.alpha === 1 && sameColor(run.color, shape.color)) {
+            target = run;
+            break;
+          }
+          if (overlaps(run.bounds, bounds)) break;
+        }
+      }
+      if (target) {
+        target.segments.push(...segments);
+        target.bounds = union(target.bounds, bounds);
       } else {
-        flush();
-        run = { segments: [...shape.segments], color: shape.color, fillRule: shape.fillRule };
+        runs.push({ segments, color: shape.color, bounds });
       }
     }
-    flush();
+    const layers: VectorLayer[] = runs.map((run) => {
+      const { bounds } = run;
+      if (
+        bounds.x < -OVERFLOW_TOLERANCE ||
+        bounds.y < -OVERFLOW_TOLERANCE ||
+        bounds.x + bounds.width > width + OVERFLOW_TOLERANCE ||
+        bounds.y + bounds.height > height + OVERFLOW_TOLERANCE
+      ) {
+        refuse("effect", "a shape outside the code's box");
+      }
+      return { d: pathData(run.segments), color: run.color, bounds };
+    });
     if (layers.length === 0) refuse("effect", "nothing to draw");
     return { ok: true, art: { width, height, layers } };
   } catch (error) {
@@ -1049,10 +1366,25 @@ export function cssColor(color: RGBA): string {
 /** The layers as an SVG again: what Adobe Express will draw, for tests and the panel's check. */
 export function vectorToSvg(art: VectorArt): string {
   const paths = art.layers
-    .map(
-      (layer) =>
-        `<path d="${layer.d}" fill="${cssColor(layer.color)}" fill-rule="${layer.fillRule}"/>`
-    )
+    .map((layer) => `<path d="${layer.d}" fill="${cssColor(layer.color)}"/>`)
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${art.width}" height="${art.height}" viewBox="0 0 ${art.width} ${art.height}">${paths}</svg>`;
+}
+
+/** The width and height on an SVG's root element, or null without both. */
+export function svgSize(
+  markup: string
+): { width: number; height: number } | null {
+  const root = /<svg\b[^>]*>/.exec(markup)?.[0];
+  if (!root) return null;
+  const read = (name: string) => {
+    const match = new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`).exec(root);
+    const value = match
+      ? Number((match[1] as string).replace(/px$/i, ""))
+      : Number.NaN;
+    return Number.isFinite(value) && value > 0 ? value : null;
+  };
+  const width = read("width");
+  const height = read("height");
+  return width && height ? { width, height } : null;
 }

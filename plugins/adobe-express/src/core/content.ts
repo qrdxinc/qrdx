@@ -178,8 +178,7 @@ function wifiPayload(fields: ContentFields): Payload {
   // A password's spaces count, so it isn't trimmed.
   const password = fields.password ?? "";
   const security =
-    WIFI_SECURITY.find((option) => option.id === fields.security)?.id ??
-    "WPA";
+    WIFI_SECURITY.find((option) => option.id === fields.security)?.id ?? "WPA";
   const found = wifiProblem(security, ssid, password);
   if (found) return found;
   const parts = [`T:${security}`, `S:${escapeWifi(ssid)}`];
@@ -269,7 +268,9 @@ const CONTACT_LABELS: Record<keyof typeof CONTACT_TEXT_LIMITS, string> = {
 /** The checked contact card, or the first field's problem. */
 export function readContact(
   fields: ContentFields
-): { ok: true; card: ContactCard } | { ok: false; field: ContentField; message: string } {
+):
+  | { ok: true; card: ContactCard }
+  | { ok: false; field: ContentField; message: string } {
   const card: ContactCard = {};
   for (const [name, max] of Object.entries(CONTACT_TEXT_LIMITS) as [
     keyof typeof CONTACT_TEXT_LIMITS,
@@ -446,7 +447,12 @@ const BUILDERS: Record<ContentType, (fields: ContentFields) => Payload> = {
 };
 
 /** The most bytes a code holds at each error correction level (version 40, byte mode). */
-export const MAX_BYTES_BY_LEVEL = { L: 2953, M: 2331, Q: 1663, H: 1273 } as const;
+export const MAX_BYTES_BY_LEVEL = {
+  L: 2953,
+  M: 2331,
+  Q: 1663,
+  H: 1273,
+} as const;
 
 export type ErrorLevelLetter = keyof typeof MAX_BYTES_BY_LEVEL;
 

@@ -6,10 +6,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "start": "ccweb-add-on-scripts start --use \"node scripts/build.mjs\" --analytics off",
-    "package": "ccweb-add-on-scripts package --use \"node scripts/build.mjs\" --analytics off",
+    "start": "ccweb-add-on-scripts start --use ./scripts/build.mjs --analytics off",
+    "package": "ccweb-add-on-scripts package --use ./scripts/build.mjs --analytics off",
     "harness": "node scripts/harness.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/sandbox/tsconfig.json",
     "test": "vitest run"
   },
   "engines": {

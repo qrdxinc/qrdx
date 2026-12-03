@@ -109,10 +109,15 @@ function engineOptions(style: ThemeStyle): Partial<QRCodeProps> {
   };
 }
 
-/** `<QRCode>`'s props for `value` in a saved design, as the editor's preview draws it. */
+/**
+ * `<QRCode>`'s props for `value` in a saved design, as the editor's preview
+ * draws it. `defaultLogo` is the logo a design that shows one without its
+ * own gets: QRdx's, from qrdx.dev unless the caller has a copy.
+ */
 export function themeProps(
   value: string,
-  style: ThemeStyle | null | undefined
+  style: ThemeStyle | null | undefined,
+  defaultLogo: string = QRDX_LOGO
 ): QRCodeProps {
   const s = style ?? {};
   return {
@@ -129,7 +134,7 @@ export function themeProps(
     margin: s.margin,
     frame: s.frame,
     hideLogo: !s.showLogo,
-    logo: s.customLogo ?? QRDX_LOGO,
+    logo: s.customLogo ?? defaultLogo,
     ...engineOptions(s),
   };
 }
