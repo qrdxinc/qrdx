@@ -1,7 +1,7 @@
 ---
 title: Cookie Policy
 description: Every cookie and browser storage item QRdx uses, what it is for, how long it lasts, and how to change your choices.
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-04
 ---
 
 import { CookieSettingsButton } from "@repo/analytics/consent/cookie-settings-button";
@@ -39,7 +39,7 @@ On your first visit to qrdx.dev we ask which optional categories you allow. Noth
 | --- | --- | --- | --- | --- |
 | `better-auth.session_token` (named `__Secure-better-auth.session_token` over HTTPS) | QRdx | Keeps you signed in | 7 days, renewed while you use QRdx | Necessary |
 | `better-auth.state` | QRdx | Protects signing in with Google or GitHub against forged requests | 5 minutes | Necessary |
-| `better-auth.last_used_login_method` | QRdx | Remembers whether you last signed in with Google or GitHub | 30 days | Necessary |
+| `better-auth.last_used_login_method` | QRdx | Remembers how you last signed in (Google, GitHub, an email code, a passkey or single sign-on), so the sign-in page can point to it | 30 days | Necessary |
 | `better-auth.two_factor` (named `__Secure-better-auth.two_factor` over HTTPS) | QRdx | Holds a sign-in that's waiting for its second step (passkey, authenticator code or backup code) | 10 minutes | Necessary |
 | `better-auth.trust_device` (named `__Secure-better-auth.trust_device` over HTTPS) | QRdx | Remembers that you chose "Don't ask again on this device", so this browser skips the second step | 30 days | Necessary |
 | `better-auth.better-auth-passkey` (named `__Secure-better-auth.better-auth-passkey` over HTTPS) | QRdx | Holds the one-time challenge while you use or add a passkey | 5 minutes | Necessary |
@@ -104,4 +104,4 @@ Related pages: [Privacy Policy](/legal/privacy-policy), [Subprocessors](/legal/s
 
 ---
 
-**Changes:** 30 November 2026. Added the cookies Cal.com sets inside the booking window of the **Book a demo** buttons. 18 November 2026. The `qrdx_analytics` cookie's examples now include imports and custom domains. 11 November 2026. Added the `qrdx_loc` cookie for hosted pages of codes that ask for precise location. 1 November 2026. First version, listing every cookie and storage item in the current app. Added Umami (no cookies), the `qrdx_analytics` cookie and the `qrdx:analytics-auth` item.
+**Changes:** 4 December 2026. `better-auth.last_used_login_method` also remembers sign-ins with an email code, a passkey or single sign-on, not only Google or GitHub. 30 November 2026. Added the cookies Cal.com sets inside the booking window of the **Book a demo** buttons. 18 November 2026. The `qrdx_analytics` cookie's examples now include imports and custom domains. 11 November 2026. Added the `qrdx_loc` cookie for hosted pages of codes that ask for precise location. 1 November 2026. First version, listing every cookie and storage item in the current app. Added Umami (no cookies), the `qrdx_analytics` cookie and the `qrdx:analytics-auth` item.
