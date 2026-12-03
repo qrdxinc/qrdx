@@ -3916,7 +3916,28 @@
         "lastTry": "Laatste poging",
         "tryAttemptsOf8": " (poging {attempts, number} van 8)",
         "justNow": "zojuist",
-        "inAMoment": "zo meteen"
+        "inAMoment": "zo meteen",
+        "never": "nooit",
+        "status": {
+          "idle": "Wacht op nieuwe gegevens",
+          "ok": "Gesynchroniseerd",
+          "retrying": "Opnieuw proberen",
+          "failed": "Gestopt",
+          "failedAfterTries": "Gestopt na {count, number} mislukte pogingen",
+          "paused": "Uit"
+        },
+        "errors": {
+          "unauthorized": "de verbinding is geweigerd; koppel het account opnieuw",
+          "forbidden": "het account staat dit niet toe",
+          "not_found": "de bestemming bestaat niet meer",
+          "rate_limited": "limiet bereikt",
+          "server": "er is een fout opgetreden bij de dienst",
+          "network": "de dienst was niet bereikbaar",
+          "bad_request": "het verzoek is geweigerd",
+          "conflict": "conflict",
+          "upgrade_required": "vereist een betaald plan",
+          "unexpected": "onverwachte fout"
+        }
       },
       "cloudFileButton": {
         "fromName": "Van {name}",
@@ -4951,7 +4972,8 @@
           "connectWithYourLabel": "Verbind met je {label}",
           "save": "Opslaan",
           "connect": "Verbinden",
-          "nameConnected": "{name} verbonden"
+          "nameConnected": "{name} verbonden",
+          "couldntConnect": "Verbinden mislukt. Probeer het opnieuw."
         },
         "connectedAccountPanel": {
           "account": "Account:",
@@ -4976,7 +4998,9 @@
           "restricted": "Beperkt",
           "defaultDomainSaved": "Standaarddomein opgeslagen",
           "linkCopied": "Link gekopieerd",
-          "couldntCopySelectTheLink": "Kopiëren mislukt. Selecteer de link en kopieer hem zelf."
+          "couldntCopySelectTheLink": "Kopiëren mislukt. Selecteer de link en kopieer hem zelf.",
+          "couldntLoadDomains": "Domeinen laden mislukt",
+          "couldntSaveDomain": "Het domein opslaan is mislukt."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Een nieuwe spreadsheet met elke scan van de codes in de workspace (oudste eerst, tot 50.000): tijd, code, land, stad, apparaat, besturingssysteem, browser, verwijzer en taal. Voor één code gebruik je Exporteren op de pagina van de code; voor formulierreacties op het scherm Reacties van de pagina.",
@@ -5035,7 +5059,9 @@
           "loadMoreLinks": "Meer links laden",
           "loadingLinks": "Links laden…",
           "tryAgain": "Probeer opnieuw",
-          "thatsEveryLink": "Dat zijn alle links."
+          "thatsEveryLink": "Dat zijn alle links.",
+          "archiveTitle": "{link} archiveren?",
+          "archiveBody": "De link verdwijnt uit deze lijst. Dub bewaart de link en je kunt hem daar weer uit het archief halen."
         },
         "integrationDetail": {
           "connected": "Verbonden",
@@ -5068,7 +5094,38 @@
           "nameDisconnected": "{name} is losgekoppeld",
           "failedToDisconnectIntegration": "Integratie loskoppelen is mislukt",
           "connectNotFinished": "Verbinden met {name} is niet afgerond",
-          "connectNotFinishedHint": "Als {name} na het inloggen een eigen pagina toonde, probeer het dan hier opnieuw. Je bent dan al ingelogd bij {name}, dus je zou direct om toegang moeten worden gevraagd."
+          "connectNotFinishedHint": "Als {name} na het inloggen een eigen pagina toonde, probeer het dan hier opnieuw. Je bent dan al ingelogd bij {name}, dus je zou direct om toegang moeten worden gevraagd.",
+          "disconnectTitle": "{name} loskoppelen?",
+          "disconnectBody": "QRdx verwijdert deze koppeling en de bijbehorende instellingen en stopt met het gebruik van {name}. Waar {name} dat ondersteunt, wordt de toegang van QRdx daar ook ingetrokken.",
+          "cancel": "Annuleren",
+          "connectErrors": {
+            "unauthorized": "Je moet ingelogd zijn om integraties te koppelen",
+            "no_code": "Autorisatiecode niet ontvangen",
+            "missing_verifier": "Beveiligingscontrole mislukt",
+            "token_exchange_failed": "Autorisatiecode uitwisselen mislukt",
+            "unexpected_error": "Er is een onverwachte fout opgetreden",
+            "plan_required": "Slack-meldingen maken deel uit van het Business-abonnement.",
+            "two_factor_required": "Deze workspace vereist verificatie in twee stappen. Schakel die in via Instellingen, onder Profiel en beveiliging, en probeer het daarna opnieuw.",
+            "confirmation_required": "Bevestig eerst dat jij het bent: probeer het hier opnieuw, dan vraagt QRdx om bevestiging voordat je naar {name} wordt gestuurd.",
+            "limit_reached": "Die workspace heeft al {count, number} Slack- of Discord-kanalen.",
+            "not_configured": "{name} kan op dit moment niet worden gekoppeld.",
+            "dev_disabled": "Aanroepen naar gekoppelde tools staan uit buiten productie.",
+            "provider_rejected": "{name} heeft de koppeling niet afgerond. Probeer het opnieuw.",
+            "rate_limited": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+            "slack_bot_cancelled": "De bot is niet aan Slack toegevoegd.",
+            "slack_bot_failed": "Slack heeft het toevoegen van de bot niet afgerond. Probeer het opnieuw.",
+            "slack_bot_enterprise": "Voeg de bot toe aan één Slack-workspace tegelijk, niet aan een hele Enterprise Grid-organisatie.",
+            "slack_bot_unavailable": "De QRdx-bot is nog niet beschikbaar."
+          },
+          "howTo": {
+            "keyCreate": "Maak de sleutel aan in {name} (link hierboven).",
+            "keyPaste": "Plak hem hier. QRdx controleert hem bij {name} en slaat hem versleuteld op.",
+            "keyPasteFormat": "Plak hem hier. QRdx controleert het formaat en slaat hem versleuteld op. {name} accepteert elke sleutel, dus stuur na het koppelen een testgebeurtenis.",
+            "keyDisconnect": "Je kunt op elk moment loskoppelen. Verwijder de sleutel ook in {name} als je hem niet meer gebruikt.",
+            "oauthStart": "Klik op {button} om veilig in te loggen bij {name}.",
+            "oauthApprove": "Keur de toegang goed waar QRdx om vraagt. Tokens worden versleuteld opgeslagen.",
+            "oauthReturn": "Je komt hier verbonden terug en je kunt de verbinding op elk moment verbreken."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Formulierreacties naar {name} sturen",
@@ -5171,7 +5228,24 @@
           "apiKey": "API-sleutel",
           "save": "Opslaan",
           "connect": "Verbinden",
-          "nameConnected": "{name} verbonden"
+          "nameConnected": "{name} verbonden",
+          "couldntConnect": "Verbinden mislukt. Probeer het opnieuw.”",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Geef de sleutel de naam “QRdx”. Zet Payment Links op Read en laat al het andere op None.",
+              "three": "Maak de sleutel aan en plak hem hier (rk_live_… of rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Geef de sleutel de naam “QRdx” en kies een vervaldatum (of geen). Kopieer de sleutel; hij wordt maar één keer getoond."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Maak een versie met de scope read_products, publiceer die en installeer de app daarna in deze winkel.",
+              "three": "Plak het winkeldomein en de client ID en het secret van de app (Dev Dashboard → je app → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Klaar om te kiezen",
@@ -5181,7 +5255,10 @@
           "nothingToPickYet": "Nog niets om te kiezen.",
           "andMoreInThePicker": "En meer in de kiezer.",
           "theCsvHasOneRow": "De CSV bevat één rij per actief product (maximaal 1.000) in het formaat van de importfunctie: bestemming, titel, map en tags. Importeer het bestand om voor elk product een dynamische QR-code te maken.",
-          "openTitle": "{title} openen"
+          "openTitle": "{title} openen",
+          "whereEditor": "Dashboard → New code (in het URL-type van de editor vind je dit onder Use a link from…)",
+          "whereCalcom": "het Cal.com-type in de editor",
+          "couldntLoad": "Laden mislukt."
         },
         "page": {
           "integrations": "Integraties",
@@ -5198,11 +5275,49 @@
           "noIntegrationsMatchSearch": "Geen integraties gevonden voor “{search}”.",
           "clearSearch": "Zoekopdracht wissen",
           "searchIntegrations": "Integraties zoeken",
-          "openToDisconnectIt": "Open om de koppeling te verbreken."
+          "openToDisconnectIt": "Open om de koppeling te verbreken.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Meldingen via Slack, Discord en e-mail",
+              "description": "Scanmijlpalen, formulierreacties en codewijzigingen, plus een wekelijks overzicht."
+            },
+            "webhooks": {
+              "title": "Webhooks, Zapier, Make en n8n",
+              "description": "Stuur scans, formulierreacties en codewijzigingen naar je eigen tools."
+            },
+            "pixels": {
+              "title": "Trackingpixels",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok en LinkedIn op gehoste pagina’s.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok en LinkedIn op gehoste pagina’s."
+            },
+            "domains": {
+              "title": "Eigen domeinen",
+              "description": "Laat de korte links van je dynamische QR-codes via je eigen domein lopen."
+            },
+            "assistants": {
+              "title": "AI-assistenten",
+              "description": "Maak QR-codes vanuit Claude, ChatGPT, Cursor en meer via MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Integraties",
           "connectThirdPartyServicesTo": "Koppel externe diensten om je QR-codes te verbeteren"
+        },
+        "categories": {
+          "analytics": "Analytics",
+          "storage": "Opslag",
+          "assets": "Assets",
+          "marketing": "Marketing",
+          "crm": "CRM",
+          "communication": "Communicatie"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "Handmatige URL",
+          "shortLinkProvider": "Korte links",
+          "qrContentSource": "QR-bron",
+          "assetPicker": "Bestandskiezer",
+          "eventSink": "Data-export"
         }
       },
       "notifications": {
@@ -8881,14 +8996,16 @@
       "pickDomain": "Kies een domein.",
       "connectFirst": "Koppel eerst het account.",
       "domainNotFound": "Dat domein staat niet in je account.",
-      "domainNotSaved": "Kan het domein niet opslaan. Probeer het opnieuw."
+      "domainNotSaved": "Kan het domein niet opslaan. Probeer het opnieuw.",
+      "noApiKeys": "Deze integratie gebruikt geen API-sleutels."
     },
     "slackBot": {
       "unavailable": "De QRdx-bot voor Slack is hier niet beschikbaar.",
       "signedOut": "Log in om dit te wijzigen.",
       "notAvailableYet": "Dit is nog niet beschikbaar.",
       "rateLimited": "Te veel pogingen. Wacht een minuut.",
-      "failed": "Er ging iets mis. Probeer het opnieuw."
+      "failed": "Er ging iets mis. Probeer het opnieuw.",
+      "nothingToUnlink": "Er is niets om los te koppelen."
     },
     "oauthApps": {
       "signedOut": "Log in om OAuth-apps te beheren.",

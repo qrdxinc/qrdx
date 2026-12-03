@@ -3916,7 +3916,28 @@
         "lastTry": "ลองครั้งล่าสุด",
         "tryAttemptsOf8": " (ครั้งที่ {attempts, number} จาก 8)",
         "justNow": "เมื่อสักครู่",
-        "inAMoment": "อีกสักครู่"
+        "inAMoment": "อีกสักครู่",
+        "never": "ไม่เคย",
+        "status": {
+          "idle": "รอข้อมูลใหม่",
+          "ok": "ซิงก์แล้ว",
+          "retrying": "กำลังลองใหม่",
+          "failed": "หยุดแล้ว",
+          "failedAfterTries": "หยุดหลังจากลองไม่สำเร็จ {count, number} ครั้ง",
+          "paused": "ปิด"
+        },
+        "errors": {
+          "unauthorized": "การเชื่อมต่อถูกปฏิเสธ โปรดเชื่อมต่อบัญชีอีกครั้ง",
+          "forbidden": "บัญชีไม่อนุญาตให้ทำสิ่งนี้",
+          "not_found": "ปลายทางไม่มีอยู่แล้ว",
+          "rate_limited": "ถูกจำกัดอัตราการเรียก",
+          "server": "บริการเกิดข้อผิดพลาด",
+          "network": "ไม่สามารถเชื่อมต่อบริการได้",
+          "bad_request": "คำขอถูกปฏิเสธ",
+          "conflict": "ขัดแย้งกัน",
+          "upgrade_required": "ต้องใช้แพ็กเกจแบบชำระเงิน",
+          "unexpected": "ข้อผิดพลาดที่ไม่คาดคิด"
+        }
       },
       "cloudFileButton": {
         "fromName": "จาก {name}",
@@ -4951,7 +4972,8 @@
           "connectWithYourLabel": "เชื่อมต่อด้วย {label} ของคุณ",
           "save": "บันทึก",
           "connect": "เชื่อมต่อ",
-          "nameConnected": "เชื่อมต่อ {name} แล้ว"
+          "nameConnected": "เชื่อมต่อ {name} แล้ว",
+          "couldntConnect": "เชื่อมต่อไม่ได้ โปรดลองอีกครั้ง"
         },
         "connectedAccountPanel": {
           "account": "บัญชี:",
@@ -4976,7 +4998,9 @@
           "restricted": "จำกัดการเข้าถึง",
           "defaultDomainSaved": "บันทึกโดเมนเริ่มต้นแล้ว",
           "linkCopied": "คัดลอกลิงก์แล้ว",
-          "couldntCopySelectTheLink": "คัดลอกไม่สำเร็จ ให้เลือกลิงก์แล้วคัดลอกด้วยตนเอง"
+          "couldntCopySelectTheLink": "คัดลอกไม่สำเร็จ ให้เลือกลิงก์แล้วคัดลอกด้วยตนเอง",
+          "couldntLoadDomains": "โหลดโดเมนไม่ได้",
+          "couldntSaveDomain": "บันทึกโดเมนไม่ได้"
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "สเปรดชีตใหม่ที่รวมการสแกนทั้งหมดของ QR Code ในเวิร์กสเปซ (เรียงจากเก่าสุด สูงสุด 50,000 รายการ) ประกอบด้วย เวลา, โค้ด, ประเทศ, เมือง, อุปกรณ์, OS, เบราว์เซอร์, referrer และภาษา หากต้องการส่งออกเฉพาะ QR Code เดียว ให้ใช้ส่งออกในหน้าของโค้ดนั้น ส่วนคำตอบจากฟอร์มให้ใช้ในหน้าคำตอบของหน้าเว็บนั้น",
@@ -5035,7 +5059,9 @@
           "loadMoreLinks": "โหลดลิงก์เพิ่มเติม",
           "loadingLinks": "กำลังโหลดลิงก์…",
           "tryAgain": "ลองอีกครั้ง",
-          "thatsEveryLink": "นี่คือลิงก์ทั้งหมดแล้ว"
+          "thatsEveryLink": "นี่คือลิงก์ทั้งหมดแล้ว",
+          "archiveTitle": "เก็บถาวร {link} หรือไม่",
+          "archiveBody": "ลิงก์นี้จะหายไปจากรายการนี้ Dub ยังคงเก็บลิงก์ไว้ และคุณยกเลิกการเก็บถาวรได้ที่นั่น"
         },
         "integrationDetail": {
           "connected": "เชื่อมต่อแล้ว",
@@ -5068,7 +5094,38 @@
           "nameDisconnected": "ยกเลิกการเชื่อมต่อ {name} แล้ว",
           "failedToDisconnectIntegration": "ยกเลิกการเชื่อมต่ออินทิเกรชันไม่สำเร็จ",
           "connectNotFinished": "เชื่อมต่อ {name} ไม่เสร็จสมบูรณ์",
-          "connectNotFinishedHint": "หาก {name} แสดงหน้าของตัวเองหลังจากคุณลงชื่อเข้าใช้ ให้ลองอีกครั้งที่นี่ เพราะตอนนั้นคุณลงชื่อเข้าใช้ {name} แล้ว จึงควรข้ามไปที่ขั้นตอนขอสิทธิ์เข้าถึงได้เลย"
+          "connectNotFinishedHint": "หาก {name} แสดงหน้าของตัวเองหลังจากคุณลงชื่อเข้าใช้ ให้ลองอีกครั้งที่นี่ เพราะตอนนั้นคุณลงชื่อเข้าใช้ {name} แล้ว จึงควรข้ามไปที่ขั้นตอนขอสิทธิ์เข้าถึงได้เลย",
+          "disconnectTitle": "ยกเลิกการเชื่อมต่อ {name} หรือไม่",
+          "disconnectBody": "QRdx จะลบการเชื่อมต่อนี้และการตั้งค่าที่บันทึกไว้ร่วมกัน และหยุดใช้ {name} หาก {name} รองรับ การเข้าถึงของ QRdx ก็จะถูกเพิกถอนที่นั่นด้วย",
+          "cancel": "ยกเลิก",
+          "connectErrors": {
+            "unauthorized": "ต้องเข้าสู่ระบบก่อนจึงจะเชื่อมต่อการเชื่อมต่อกับระบบอื่นได้",
+            "no_code": "ไม่ได้รับรหัสการให้สิทธิ์",
+            "missing_verifier": "การตรวจสอบความปลอดภัยไม่สำเร็จ",
+            "token_exchange_failed": "แลกรหัสการให้สิทธิ์ไม่สำเร็จ",
+            "unexpected_error": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+            "plan_required": "การแจ้งเตือนผ่าน Slack เป็นส่วนหนึ่งของแพ็กเกจ Business",
+            "two_factor_required": "เวิร์กสเปซนี้ต้องใช้การยืนยันตัวตนสองขั้นตอน เปิดใช้ได้ที่การตั้งค่า ในส่วนโปรไฟล์และความปลอดภัย แล้วลองอีกครั้ง",
+            "confirmation_required": "โปรดยืนยันตัวตนก่อน ลองอีกครั้งที่นี่ แล้ว QRdx จะถามก่อนพาคุณไปยัง {name}",
+            "limit_reached": "เวิร์กสเปซนั้นมีช่อง Slack หรือ Discord ครบ {count, number} ช่องแล้ว",
+            "not_configured": "ตอนนี้ยังเชื่อมต่อ {name} ไม่ได้",
+            "dev_disabled": "การเรียกใช้เครื่องมือที่เชื่อมต่อถูกปิดไว้นอกสภาพแวดล้อมการใช้งานจริง",
+            "provider_rejected": "{name} ไม่ได้ทำการเชื่อมต่อให้เสร็จ โปรดลองอีกครั้ง",
+            "rate_limited": "ลองหลายครั้งเกินไป รอสักครู่แล้วลองอีกครั้ง",
+            "slack_bot_cancelled": "ไม่ได้เพิ่มบอตลงใน Slack",
+            "slack_bot_failed": "Slack ไม่ได้เพิ่มบอตจนเสร็จ โปรดลองอีกครั้ง",
+            "slack_bot_enterprise": "เพิ่มบอตทีละเวิร์กสเปซ Slack ไม่ใช่เพิ่มทั้งองค์กร Enterprise Grid",
+            "slack_bot_unavailable": "บอต QRdx ยังไม่พร้อมใช้งาน"
+          },
+          "howTo": {
+            "keyCreate": "สร้างคีย์ใน {name} (ลิงก์ด้านบน)",
+            "keyPaste": "วางคีย์ที่นี่ QRdx จะตรวจสอบกับ {name} และจัดเก็บแบบเข้ารหัส",
+            "keyPasteFormat": "วางคีย์ที่นี่ QRdx จะตรวจสอบรูปแบบและจัดเก็บแบบเข้ารหัส {name} รับคีย์ใดก็ได้ จึงควรส่งเหตุการณ์ทดสอบหลังเชื่อมต่อ",
+            "keyDisconnect": "ยกเลิกการเชื่อมต่อได้ทุกเมื่อ และหากไม่ใช้คีย์แล้ว ให้ลบคีย์ใน {name} ด้วย",
+            "oauthStart": "คลิก {button} เพื่อเริ่มการลงชื่อเข้าใช้ที่ปลอดภัยกับ {name}",
+            "oauthApprove": "อนุมัติสิทธิ์การเข้าถึงที่ QRdx ขอ โทเค็นจะถูกจัดเก็บแบบเข้ารหัส",
+            "oauthReturn": "คุณจะกลับมาที่นี่พร้อมการเชื่อมต่อ และยกเลิกการเชื่อมต่อได้ทุกเมื่อ"
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "ส่งคำตอบจากฟอร์มไปยัง {name}",
@@ -5171,7 +5228,24 @@
           "apiKey": "API key",
           "save": "บันทึก",
           "connect": "เชื่อมต่อ",
-          "nameConnected": "เชื่อมต่อ {name} แล้ว"
+          "nameConnected": "เชื่อมต่อ {name} แล้ว",
+          "couldntConnect": "เชื่อมต่อไม่ได้ ลองอีกครั้ง",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key",
+              "two": "ตั้งชื่อว่า “QRdx” ตั้งค่า Payment Links เป็น Read และปล่อยส่วนอื่นทั้งหมดเป็น None",
+              "three": "สร้างคีย์แล้ววางที่นี่ (rk_live_… หรือ rk_test_…)"
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add",
+              "two": "ตั้งชื่อว่า “QRdx” แล้วเลือกวันหมดอายุ (หรือไม่ตั้งก็ได้) คัดลอกคีย์ไว้ เพราะจะแสดงเพียงครั้งเดียว"
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app",
+              "two": "สร้างเวอร์ชันที่มี scope read_products เผยแพร่ แล้วติดตั้งลงในร้านค้านี้",
+              "three": "วางโดเมนของร้านค้า รวมถึง client ID และ secret ของแอป (Dev Dashboard → แอปของคุณ → Settings)"
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "พร้อมให้เลือก",
@@ -5181,7 +5255,10 @@
           "nothingToPickYet": "ยังไม่มีรายการให้เลือก",
           "andMoreInThePicker": "และอีกมากมายในตัวเลือก",
           "theCsvHasOneRow": "ไฟล์ CSV มีหนึ่งแถวต่อสินค้าที่ใช้งานอยู่หนึ่งรายการ (สูงสุด 1,000 รายการ) ในรูปแบบของตัวนำเข้า ได้แก่ปลายทาง ชื่อ โฟลเดอร์ และแท็ก นำเข้าเพื่อสร้าง QR Code แบบไดนามิกสำหรับสินค้าแต่ละรายการ",
-          "openTitle": "เปิด {title}"
+          "openTitle": "เปิด {title}",
+          "whereEditor": "แดชบอร์ด → New code (ในประเภท URL ของตัวแก้ไข จะอยู่ใต้ Use a link from…)",
+          "whereCalcom": "ประเภท Cal.com ในตัวแก้ไข",
+          "couldntLoad": "โหลดไม่ได้"
         },
         "page": {
           "integrations": "การเชื่อมต่อ",
@@ -5198,11 +5275,49 @@
           "noIntegrationsMatchSearch": "ไม่พบการเชื่อมต่อที่ตรงกับ “{search}”",
           "clearSearch": "ล้างการค้นหา",
           "searchIntegrations": "ค้นหาการเชื่อมต่อ",
-          "openToDisconnectIt": "เปิดเพื่อยกเลิกการเชื่อมต่อ"
+          "openToDisconnectIt": "เปิดเพื่อยกเลิกการเชื่อมต่อ",
+          "shortcuts": {
+            "alerts": {
+              "title": "การแจ้งเตือนผ่าน Slack, Discord และอีเมล",
+              "description": "ความคืบหน้าของจำนวนการสแกน คำตอบจากแบบฟอร์ม และการเปลี่ยนแปลงของโค้ด พร้อมสรุปรายสัปดาห์"
+            },
+            "webhooks": {
+              "title": "Webhook, Zapier, Make และ n8n",
+              "description": "ส่งข้อมูลการสแกน คำตอบจากแบบฟอร์ม และการเปลี่ยนแปลงของโค้ดไปยังเครื่องมือของคุณเอง"
+            },
+            "pixels": {
+              "title": "พิกเซลติดตามผล",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok และ LinkedIn บนหน้าเว็บที่โฮสต์",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok และ LinkedIn บนหน้าเว็บที่โฮสต์"
+            },
+            "domains": {
+              "title": "โดเมนที่กำหนดเอง",
+              "description": "ให้ลิงก์สั้นของ QR Code แบบไดนามิกใช้โดเมนของคุณเอง"
+            },
+            "assistants": {
+              "title": "ผู้ช่วย AI",
+              "description": "สร้าง QR Code จาก Claude, ChatGPT, Cursor และอื่นๆ ผ่าน MCP"
+            }
+          }
         },
         "loading": {
           "integrations": "การเชื่อมต่อ",
           "connectThirdPartyServicesTo": "เชื่อมต่อบริการของบุคคลที่สามเพื่อเพิ่มประสิทธิภาพให้ QR Code ของคุณ"
+        },
+        "categories": {
+          "analytics": "การวิเคราะห์",
+          "storage": "พื้นที่จัดเก็บ",
+          "assets": "แอสเซต",
+          "marketing": "การตลาด",
+          "crm": "CRM",
+          "communication": "การสื่อสาร"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL แบบกรอกเอง",
+          "shortLinkProvider": "ลิงก์สั้น",
+          "qrContentSource": "แหล่งที่มา QR",
+          "assetPicker": "ตัวเลือกไฟล์",
+          "eventSink": "ส่งข้อมูลออก"
         }
       },
       "notifications": {
@@ -8881,14 +8996,16 @@
       "pickDomain": "เลือกโดเมน",
       "connectFirst": "เชื่อมต่อบัญชีก่อน",
       "domainNotFound": "โดเมนนี้ไม่อยู่ในบัญชีของคุณ",
-      "domainNotSaved": "บันทึกโดเมนไม่ได้ ลองอีกครั้ง"
+      "domainNotSaved": "บันทึกโดเมนไม่ได้ ลองอีกครั้ง",
+      "noApiKeys": "การเชื่อมต่อนี้ไม่ใช้ API key"
     },
     "slackBot": {
       "unavailable": "บอท QRdx สำหรับ Slack ยังใช้งานที่นี่ไม่ได้",
       "signedOut": "เข้าสู่ระบบเพื่อเปลี่ยนการตั้งค่านี้",
       "notAvailableYet": "ยังไม่พร้อมให้ใช้งาน",
       "rateLimited": "ลองหลายครั้งเกินไป รอสักครู่",
-      "failed": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+      "failed": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
+      "nothingToUnlink": "ไม่มีรายการที่ต้องยกเลิกการเชื่อมโยง"
     },
     "oauthApps": {
       "signedOut": "ลงชื่อเข้าใช้เพื่อจัดการแอป OAuth",

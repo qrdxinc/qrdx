@@ -144,7 +144,7 @@ export async function connectWithApiKeyAction(
     isDataOutKeyProvider(input.data.provider);
   // Only offered for the ones that do: English, as it was.
   if (!(definition?.apiKey && takesKeys)) {
-    return { ok: false, error: "This integration doesn't use API keys." };
+    return { ok: false, error: (await text())("noApiKeys") };
   }
   if (!isIntegrationConfigured(input.data.provider)) {
     return {

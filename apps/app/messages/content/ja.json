@@ -1601,197 +1601,17 @@
     "status": "machine",
     "context": "qrTypes.groups.shopping.title"
   },
-  "b904a7715560": {
-    "source": "Social media",
-    "text": "ソーシャルメディア",
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP（Model Context Protocol）は、AIアシスタントが外部のツールを使えるようにするオープンスタンダードです。QRdxを一度接続すれば、普通の言葉でQRコードを頼むだけで、チャット上に画像が返ってきます。",
     "status": "machine",
-    "context": "templates.social.label"
-  },
-  "68896b93fe71": {
-    "source": "Can I change the link after printing?",
-    "text": "印刷後にリンクを変更できますか？",
-    "status": "machine",
-    "context": "qrTypes.types.url.faqs.1.question"
-  },
-  "1d393b0081b6": {
-    "source": "PDF",
-    "text": "PDF",
-    "status": "machine",
-    "context": "templates.pdf.label"
-  },
-  "9378a2b19253": {
-    "source": "Guest Wi-Fi page",
-    "text": "ゲストWi-Fiページ",
-    "status": "machine",
-    "context": "hostedTypes.guest-wifi.compare.hostedLabel"
-  },
-  "af4ea02852eb": {
-    "source": "Invitation",
-    "text": "招待状",
-    "status": "machine",
-    "context": "hostedTypes.invitation.name"
-  },
-  "2520a0ba5663": {
-    "source": "Contact form",
-    "text": "お問い合わせフォーム",
-    "status": "machine",
-    "context": "hostedTypes.contact-form.compare.hostedLabel"
-  },
-  "2f77668a9dfb": {
-    "source": "Message",
-    "text": "メッセージ",
-    "status": "machine",
-    "context": "hostedTypes.message.name"
-  },
-  "7853854e464f": {
-    "source": "Business card",
-    "text": "名刺",
-    "status": "machine",
-    "context": "industries.0.professional.items.law-firms.distances.0.label"
-  },
-  "e81c3f054ee7": {
-    "source": "Property listing",
-    "text": "物件情報ページ",
-    "status": "machine",
-    "context": "pageTypes.real-estate.name"
-  },
-  "19bd8b6f6a13": {
-    "source": "Text to join",
-    "text": "SMSで参加",
-    "status": "machine",
-    "context": "pageCodes.type-sms-1.label"
-  },
-  "7af36c508516": {
-    "source": "Playlist",
-    "text": "プレイリスト",
-    "status": "machine",
-    "context": "pageCodes.type-spotify-1.label"
-  },
-  "4e1f49a9c8ae": {
-    "source": "Event",
-    "text": "イベント",
-    "status": "machine",
-    "context": "templates.event.label"
-  },
-  "99af6606ff9d": {
-    "source": "Menu",
-    "text": "メニュー",
-    "status": "machine",
-    "context": "pageCodes.for-food-trucks-3.label"
-  },
-  "f2e46531202a": {
-    "source": "Appointments",
-    "text": "診察予約",
-    "status": "machine",
-    "context": "pageCodes.for-healthcare-2.label"
-  },
-  "56b934fcd244": {
-    "source": "Contact card",
-    "text": "連絡先カード",
-    "status": "machine",
-    "context": "pageCodes.for-law-firms-1.label"
-  },
-  "bae62bc38cdf": {
-    "source": "Link list",
-    "text": "リンク集",
-    "status": "machine",
-    "context": "templates.links.label"
-  },
-  "c56217ae2eb3": {
-    "source": "vCard Plus",
-    "text": "vCard Plus",
-    "status": "machine",
-    "context": "templates.vcard.label"
-  },
-  "50953f52a4ff": {
-    "source": "Resume / CV",
-    "text": "履歴書 / CV",
-    "status": "machine",
-    "context": "templates.resume.label"
-  },
-  "152428da2871": {
-    "source": "Coupon",
-    "text": "クーポン",
-    "status": "machine",
-    "context": "templates.coupon.label"
-  },
-  "27c1551f4d14": {
-    "source": "App download",
-    "text": "アプリのダウンロード",
-    "status": "machine",
-    "context": "templates.apps.label"
-  },
-  "ba1d6162230f": {
-    "source": "Feedback & forms",
-    "text": "フィードバック・フォーム",
-    "status": "machine",
-    "context": "templates.feedback.label"
-  },
-  "fb9ef894175c": {
-    "source": "Product",
-    "text": "製品",
-    "status": "machine",
-    "context": "templates.product.label"
-  },
-  "f786ebba937c": {
-    "source": "Payments & tips",
-    "text": "支払い・チップ",
-    "status": "machine",
-    "context": "templates.payment.label"
-  },
-  "773f831296bc": {
-    "source": "Pet ID tag",
-    "text": "ペットの迷子札",
-    "status": "machine",
-    "context": "templates.pet.label"
-  },
-  "f0389a23660a": {
-    "source": "Medical ID",
-    "text": "医療ID",
-    "status": "machine",
-    "context": "templates.medical.label"
-  },
-  "930d77cd70a4": {
-    "source": "Lost & found tag",
-    "text": "落とし物タグ",
-    "status": "machine",
-    "context": "templates.asset-tag.label"
-  },
-  "be7e2f201293": {
-    "source": "Images",
-    "text": "画像",
-    "status": "machine",
-    "context": "templates.images.label"
-  },
-  "c730a09a1c2f": {
-    "source": "MP3 / Audio",
-    "text": "MP3 / 音声",
-    "status": "machine",
-    "context": "templates.mp3.label"
-  },
-  "d534be829e32": {
-    "source": "Video",
-    "text": "動画",
-    "status": "machine",
-    "context": "templates.video.label"
-  },
-  "f8af257eb7bb": {
-    "source": "Custom page",
-    "text": "カスタムページ",
-    "status": "machine",
-    "context": "templates.custom.label"
+    "context": "mcp.intro"
   },
   "297a1a709219": {
     "source": "Add the server",
     "text": "サーバーを追加する",
     "status": "machine",
     "context": "integrations.entries.claude-code.steps.0.title"
-  },
-  "66077a227143": {
-    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
-    "text": "MCP（Model Context Protocol）は、AIアシスタントが外部のツールを使えるようにするオープンスタンダードです。QRdxを一度接続すれば、普通の言葉でQRコードを頼むだけで、チャット上に画像が返ってきます。",
-    "status": "machine",
-    "context": "mcp.intro"
   },
   "a6f01d2a53d1": {
     "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
@@ -2027,6 +1847,12 @@
     "status": "machine",
     "context": "mcp.tools.9.description"
   },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "連絡先カード",
+    "status": "machine",
+    "context": "pageCodes.for-law-firms-1.label"
+  },
   "35a90e148646": {
     "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
     "text": "vCard 3.0形式の連絡先です。名前、組織、役職、電話番号、メール、ウェブサイト、住所、メモを含められます。",
@@ -2243,6 +2069,12 @@
     "status": "machine",
     "context": "mcp.prompts.1.prompt"
   },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "名刺",
+    "status": "machine",
+    "context": "industries.0.professional.items.law-firms.distances.0.label"
+  },
   "14c717ad3527": {
     "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
     "text": "Example Inc のCTO、Ada Lovelace さんの連絡先QRコードを、+1 555 0100、ada@example.com で、ブランドカラーのブルー #155dfc で作ってください。",
@@ -2308,6 +2140,12 @@
     "text": "件名を Store feedback として、feedback@example.com 宛てのメールを開くQRコードを作成してください。",
     "status": "machine",
     "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "SMSで参加",
+    "status": "machine",
+    "context": "pageCodes.type-sms-1.label"
   },
   "1e4711d8bfd5": {
     "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
@@ -2765,6 +2603,12 @@
     "status": "machine",
     "context": "aiArt.faqs.2.answer"
   },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "印刷後にリンクを変更できますか？",
+    "status": "machine",
+    "context": "qrTypes.types.url.faqs.1.question"
+  },
   "e31813ec0367": {
     "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
     "text": "いいえ。内容はアートワークの一部なので、AIアートのコードは静的です。あとから編集できるリンク先やスキャン解析が必要な場合は、ダッシュボードで動的QRコードを作成し、その短縮リンクをAIアートコードの内容として使ってください。",
@@ -2866,5 +2710,1103 @@
     "text": "QRdxは、プロンプト、参照画像、生成された画像を保存せず、クレジットの消費数だけを記録します。プロンプト、QRコード画像、参照画像は、アートワークを作成するためにVercel AI Gateway経由でOpenAIのGPT Image 2に送信され、結果はそのままブラウザに返されます。残したい画像はダウンロードしてください。",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "リンク集",
+    "status": "machine",
+    "context": "templates.links.label"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "ソーシャルメディア",
+    "status": "machine",
+    "context": "templates.social.label"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "templates.vcard.label"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "履歴書 / CV",
+    "status": "machine",
+    "context": "templates.resume.label"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "メニュー",
+    "status": "machine",
+    "context": "pageCodes.for-food-trucks-3.label"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "ゲストWi-Fiページ",
+    "status": "machine",
+    "context": "hostedTypes.guest-wifi.compare.hostedLabel"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "クーポン",
+    "status": "machine",
+    "context": "templates.coupon.label"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "イベント",
+    "status": "machine",
+    "context": "templates.event.label"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "招待状",
+    "status": "machine",
+    "context": "hostedTypes.invitation.name"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "アプリのダウンロード",
+    "status": "machine",
+    "context": "templates.apps.label"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "フィードバック・フォーム",
+    "status": "machine",
+    "context": "templates.feedback.label"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "お問い合わせフォーム",
+    "status": "machine",
+    "context": "hostedTypes.contact-form.compare.hostedLabel"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "製品",
+    "status": "machine",
+    "context": "templates.product.label"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "診察予約",
+    "status": "machine",
+    "context": "pageCodes.for-healthcare-2.label"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "支払い・チップ",
+    "status": "machine",
+    "context": "templates.payment.label"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "物件情報ページ",
+    "status": "machine",
+    "context": "pageTypes.real-estate.name"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "ペットの迷子札",
+    "status": "machine",
+    "context": "templates.pet.label"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "医療ID",
+    "status": "machine",
+    "context": "templates.medical.label"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "落とし物タグ",
+    "status": "machine",
+    "context": "templates.asset-tag.label"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "templates.pdf.label"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "画像",
+    "status": "machine",
+    "context": "templates.images.label"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / 音声",
+    "status": "machine",
+    "context": "templates.mp3.label"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "動画",
+    "status": "machine",
+    "context": "templates.video.label"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "プレイリスト",
+    "status": "machine",
+    "context": "pageCodes.type-spotify-1.label"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "メッセージ",
+    "status": "machine",
+    "context": "hostedTypes.message.name"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "カスタムページ",
+    "status": "machine",
+    "context": "templates.custom.label"
+  },
+  "194f4665bbfd": {
+    "source": "Create or pick Dub short links and track their clicks",
+    "text": "Dubの短縮リンクを作成または選択し、クリック数を追跡します",
+    "status": "machine",
+    "context": "integrations.dub.description"
+  },
+  "d6d4b5e38a7a": {
+    "source": "Create short links",
+    "text": "短縮リンクを作成",
+    "status": "machine",
+    "context": "integrations.dub.features.0"
+  },
+  "e23c29515912": {
+    "source": "Track link analytics",
+    "text": "リンク分析を追跡",
+    "status": "machine",
+    "context": "integrations.dub.features.1"
+  },
+  "e4351f23dd28": {
+    "source": "Custom domains",
+    "text": "カスタムドメイン",
+    "status": "machine",
+    "context": "integrations.dub.features.2"
+  },
+  "5f9c606c986f": {
+    "source": "QR code generation",
+    "text": "QRコード生成",
+    "status": "machine",
+    "context": "integrations.dub.features.3"
+  },
+  "64a2e3f4c9b2": {
+    "source": "Link expiration",
+    "text": "リンクの有効期限",
+    "status": "machine",
+    "context": "integrations.dub.features.4"
+  },
+  "907db10e72cf": {
+    "source": "Create or select short links",
+    "text": "短縮リンクを作成または選択",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.label"
+  },
+  "e7ca48472050": {
+    "source": "Create new Dub links or select existing links for QR codes.",
+    "text": "QRコード用に、Dubの新しいリンクを作成するか、既存のリンクを選択します。",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.description"
+  },
+  "9f9b27d6c2aa": {
+    "source": "Manual Dub URL",
+    "text": "手動でDub URLを入力",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.label"
+  },
+  "f4e6abe1426f": {
+    "source": "Accept a Dub short link without connecting an account.",
+    "text": "アカウントを連携せずに、Dubの短縮リンクを受け付けます。",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.description"
+  },
+  "ccef93016805": {
+    "source": "Import images and logos from Google Drive for your QR codes",
+    "text": "QRコードに使う画像やロゴをGoogle Driveからインポートします",
+    "status": "machine",
+    "context": "integrations.google-drive.description"
+  },
+  "a4fee120fef6": {
+    "source": "Browse your Drive files",
+    "text": "Driveのファイルを閲覧",
+    "status": "machine",
+    "context": "integrations.google-drive.features.0"
+  },
+  "54e468c3854c": {
+    "source": "Import images for QR codes",
+    "text": "QRコード用の画像をインポート",
+    "status": "machine",
+    "context": "integrations.google-drive.features.1"
+  },
+  "884cfdf82cea": {
+    "source": "Search for files",
+    "text": "ファイルを検索",
+    "status": "machine",
+    "context": "integrations.google-drive.features.2"
+  },
+  "e639569ef5a5": {
+    "source": "Preview thumbnails",
+    "text": "サムネイルをプレビュー",
+    "status": "machine",
+    "context": "integrations.google-drive.features.3"
+  },
+  "8a2382428813": {
+    "source": "Create QR codes for Drive files",
+    "text": "DriveファイルのQRコードを作成",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.label"
+  },
+  "8370bc4cda2a": {
+    "source": "Select Google Drive files or folders and turn their share links into QR codes.",
+    "text": "Google Driveのファイルまたはフォルダを選択し、その共有リンクをQRコードにします。",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.description"
+  },
+  "da10407b5286": {
+    "source": "Import Drive images",
+    "text": "Driveの画像をインポート",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.label"
+  },
+  "59c5a97f949a": {
+    "source": "Browse images from Google Drive for QR code assets.",
+    "text": "QRコードの素材として使う画像をGoogle Driveから選べます。",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.description"
+  },
+  "0e3009e878bc": {
+    "source": "Manual Drive URL",
+    "text": "手動でDrive URLを入力",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.label"
+  },
+  "b9ebefe72289": {
+    "source": "Accept a Google Drive file or folder URL without connecting an account.",
+    "text": "アカウントを連携せずに、Google Driveのファイルまたはフォルダ のURLを受け付けます。",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.description"
+  },
+  "558b615970fc": {
+    "source": "Shorten links with your Bitly account, on bit.ly or your branded domain",
+    "text": "Bitlyアカウントでリンクを短縮します。bit.lyでもブランドドメインでも利用できます",
+    "status": "machine",
+    "context": "integrations.bitly.description"
+  },
+  "76cb47909be2": {
+    "source": "Create Bitly links from the QR editor",
+    "text": "QRエディタからBitlyリンクを作成",
+    "status": "machine",
+    "context": "integrations.bitly.features.0"
+  },
+  "886d1f44eacb": {
+    "source": "Pick an existing Bitly link",
+    "text": "既存のBitlyリンクを選択",
+    "status": "machine",
+    "context": "integrations.bitly.features.1"
+  },
+  "eaed48c5cd33": {
+    "source": "Branded short domains",
+    "text": "ブランド短縮ドメイン",
+    "status": "machine",
+    "context": "integrations.bitly.features.2"
+  },
+  "4f4764d59ad7": {
+    "source": "Groups and domains in settings",
+    "text": "設定でグループとドメインを管理",
+    "status": "machine",
+    "context": "integrations.bitly.features.3"
+  },
+  "a61211e73ddd": {
+    "source": "Shorten with Bitly",
+    "text": "Bitlyで短縮",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.label"
+  },
+  "5823fbbc9e9f": {
+    "source": "Create a Bitly link for a QR code's URL, or reuse one you already have.",
+    "text": "QRコードのURL用にBitlyリンクを作成するか、すでにお持ちのリンクを再利用します。",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.description"
+  },
+  "d79095eb5bde": {
+    "source": "Generic access token",
+    "text": "汎用アクセストークン",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.label"
+  },
+  "4c59ab11b26a": {
+    "source": "In Bitly, open Settings → Developer settings → API, enter your password and copy the generated access token.",
+    "text": "Bitlyで Settings → Developer settings → API を開き、パスワードを入力して、生成されたアクセストークンをコピーしてください。",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.helpText"
+  },
+  "974443dce3c9": {
+    "source": "Shorten links with your Rebrandly account on your branded domains",
+    "text": "Rebrandlyアカウントを使って、ブランドドメインでリンクを短縮します",
+    "status": "machine",
+    "context": "integrations.rebrandly.description"
+  },
+  "8af214abc025": {
+    "source": "Create Rebrandly links from the QR editor",
+    "text": "QRエディタからRebrandlyリンクを作成します",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.0"
+  },
+  "81dd350b1c83": {
+    "source": "Pick an existing Rebrandly link",
+    "text": "既存のRebrandlyリンクを選択",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.1"
+  },
+  "4d7d6b2e37f2": {
+    "source": "Branded domains and custom slashtags",
+    "text": "ブランドドメインとカスタムスラッシュタグ",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.2"
+  },
+  "b42c91f25a6d": {
+    "source": "Shorten with Rebrandly",
+    "text": "Rebrandlyで短縮",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.label"
+  },
+  "832975c094d8": {
+    "source": "Create a branded Rebrandly link for a QR code's URL, or reuse one you already have.",
+    "text": "QRコードのURL用にブランドのRebrandlyリンクを作成するか、すでにお持ちのリンクを再利用します。",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.description"
+  },
+  "16f0ee47f993": {
+    "source": "API key",
+    "text": "APIキー",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.label"
+  },
+  "140c5c95aa84": {
+    "source": "In Rebrandly, open Account → API keys, click New API key and copy it.",
+    "text": "Rebrandlyで Account → API keys を開き、New API key をクリックしてコピーします。",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.helpText"
+  },
+  "695ca06f886b": {
+    "source": "Shorten links with your Short.io account on your own domain",
+    "text": "Short.ioアカウントを使って、お持ちのドメインでリンクを短縮します",
+    "status": "machine",
+    "context": "integrations.short-io.description"
+  },
+  "cc73bfe6fde3": {
+    "source": "Create Short.io links from the QR editor",
+    "text": "QRエディタからShort.ioリンクを作成します",
+    "status": "machine",
+    "context": "integrations.short-io.features.0"
+  },
+  "c1dcc6b84209": {
+    "source": "Pick an existing Short.io link",
+    "text": "既存のShort.ioリンクを選択",
+    "status": "machine",
+    "context": "integrations.short-io.features.1"
+  },
+  "002ffed78d23": {
+    "source": "Choose which of your domains new links use",
+    "text": "新しいリンクに使うドメインを選択できます",
+    "status": "machine",
+    "context": "integrations.short-io.features.2"
+  },
+  "a705830be6d5": {
+    "source": "Shorten with Short.io",
+    "text": "Short.ioで短縮",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.label"
+  },
+  "52d9a8cf62b1": {
+    "source": "Create a Short.io link on your domain for a QR code's URL, or reuse one you already have.",
+    "text": "QRコードのURL用に、お持ちのドメインでShort.ioリンクを作成するか、すでにお持ちのリンクを再利用します。",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.description"
+  },
+  "b2b13b4fb132": {
+    "source": "Secret API key",
+    "text": "シークレットAPIキー",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.label"
+  },
+  "009d591c9489": {
+    "source": "In Short.io, open Integrations & API → API, click Create API key, keep it a secret (private) key and copy it.",
+    "text": "Short.ioで Integrations & API → API を開き、Create API key をクリックします。キーは秘密(プライベート)のままにして、コピーしてください。",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.helpText"
+  },
+  "f1413247c1a0": {
+    "source": "Import your Uniqode dynamic codes and point them at their new QRdx codes",
+    "text": "Uniqodeの動的コードをインポートし、新しいQRdxのコードに転送先を切り替えます",
+    "status": "machine",
+    "context": "integrations.uniqode.description"
+  },
+  "a435f8a0b371": {
+    "source": "Import dynamic website codes from Codes → Import",
+    "text": "Codes → Import から動的なウェブサイトコードをインポートします",
+    "status": "machine",
+    "context": "integrations.uniqode.features.0"
+  },
+  "f58565b30149": {
+    "source": "Point old Uniqode codes at their new QRdx codes, with undo",
+    "text": "古いUniqodeのコードを新しいQRdxのコードへ向け直せます。元に戻すことも可能です",
+    "status": "machine",
+    "context": "integrations.uniqode.features.1"
+  },
+  "018e77bfcc34": {
+    "source": "In Uniqode, open API in the left sidebar and copy your API key. Uniqode's API comes with the Core plan and above, for Owners and Admins.",
+    "text": "Uniqodeで左サイドバーの API を開き、APIキーをコピーします。UniqodeのAPIはCoreプラン以上で、OwnerとAdminの方がご利用いただけます。",
+    "status": "machine",
+    "context": "integrations.uniqode.apiKey.helpText"
+  },
+  "bce852d540ed": {
+    "source": "Pick a Dropbox file or folder and encode its shared link",
+    "text": "Dropboxのファイルまたはフォルダを選び、その共有リンクをエンコードします",
+    "status": "machine",
+    "context": "integrations.dropbox.description"
+  },
+  "6a82f408d69a": {
+    "source": "Browse folders and search your Dropbox",
+    "text": "フォルダの参照とDropbox内の検索",
+    "status": "machine",
+    "context": "integrations.dropbox.features.0"
+  },
+  "115aa2cab849": {
+    "source": "Creates a shared link, or reuses the existing one",
+    "text": "共有リンクを作成するか、既存のリンクを再利用します",
+    "status": "machine",
+    "context": "integrations.dropbox.features.1"
+  },
+  "1e1b1b8e85c2": {
+    "source": "Direct file links for PDF, audio and download blocks",
+    "text": "PDF、音声、ダウンロードブロック向けのファイル直接リンク",
+    "status": "machine",
+    "context": "integrations.dropbox.features.2"
+  },
+  "166ce420fb22": {
+    "source": "Pick from Dropbox",
+    "text": "Dropboxから選択",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.label"
+  },
+  "5814b0a609d1": {
+    "source": "Browse or search Dropbox, then use the file's shared link as the QR code's URL or a page's file.",
+    "text": "Dropboxを参照または検索し、ファイルの共有リンクをQRコードのURLやページのファイルとして使用します。",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.description"
+  },
+  "c11f80465260": {
+    "source": "Pick a OneDrive or SharePoint file and encode a view-only sharing link",
+    "text": "OneDriveまたはSharePointのファイルを選び、閲覧専用の共有リンクをエンコードします",
+    "status": "machine",
+    "context": "integrations.onedrive.description"
+  },
+  "e01a26f921cd": {
+    "source": "Personal OneDrive and OneDrive for Business",
+    "text": "個人用OneDriveとOneDrive for Business",
+    "status": "machine",
+    "context": "integrations.onedrive.features.0"
+  },
+  "392d94c0bb32": {
+    "source": "Creates a view-only “Anyone with the link” link",
+    "text": "閲覧専用の「リンクを知っている全員」リンクを作成します",
+    "status": "machine",
+    "context": "integrations.onedrive.features.1"
+  },
+  "a4b9da214de6": {
+    "source": "Falls back to an organization link when your admin requires it",
+    "text": "管理者が必要とする場合は組織内リンクに切り替わります",
+    "status": "machine",
+    "context": "integrations.onedrive.features.2"
+  },
+  "de836523383b": {
+    "source": "Pick from OneDrive",
+    "text": "OneDriveから選択",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.label"
+  },
+  "e7ccb690d381": {
+    "source": "Browse or search OneDrive, then use a view-only sharing link as the QR code's URL.",
+    "text": "OneDriveを閲覧または検索し、表示専用の共有リンクをQRコードのURLとして使用します。",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.description"
+  },
+  "0f4bedd4db46": {
+    "source": "Pick a Notion page you shared with QRdx and encode its public link",
+    "text": "QRdxと共有したNotionのページを選び、その公開リンクをエンコードします",
+    "status": "machine",
+    "context": "integrations.notion.description"
+  },
+  "2a527ddd31ac": {
+    "source": "Search pages you shared with QRdx",
+    "text": "QRdxと共有したページを検索",
+    "status": "machine",
+    "context": "integrations.notion.features.0"
+  },
+  "e816509dea93": {
+    "source": "Uses the page's “Publish to web” link",
+    "text": "ページの「Publish to web」リンクを使用",
+    "status": "machine",
+    "context": "integrations.notion.features.1"
+  },
+  "570c462b8e97": {
+    "source": "Tells you when a page isn't published yet",
+    "text": "ページが未公開の場合はお知らせします",
+    "status": "machine",
+    "context": "integrations.notion.features.2"
+  },
+  "06486e914ac9": {
+    "source": "Pick a Notion page",
+    "text": "Notionのページを選択",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.label"
+  },
+  "65816e094589": {
+    "source": "Search the pages you shared with QRdx and use the page's public link as the QR code's URL.",
+    "text": "QRdxと共有したページを検索し、そのページの公開リンクをQRコードのURLとして使用します。",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.description"
+  },
+  "f107ed658249": {
+    "source": "Turn your Stripe Payment Links into QR codes in one click",
+    "text": "StripeのPayment LinksをワンクリックでQRコードに変換します",
+    "status": "machine",
+    "context": "integrations.stripe.description"
+  },
+  "c1a40558b4e7": {
+    "source": "Active Payment Links with name, amount and currency",
+    "text": "有効なPayment Linksを名前・金額・通貨とともに表示",
+    "status": "machine",
+    "context": "integrations.stripe.features.0"
+  },
+  "8dc79eaeba20": {
+    "source": "Read-only restricted key (Payment Links: Read)",
+    "text": "読み取り専用の制限付きキー(Payment Links: Read)",
+    "status": "machine",
+    "context": "integrations.stripe.features.1"
+  },
+  "077536610739": {
+    "source": "Test-mode keys are labeled",
+    "text": "テストモードのキーにはラベルを表示",
+    "status": "machine",
+    "context": "integrations.stripe.features.2"
+  },
+  "82798ab5d757": {
+    "source": "Pick a payment link",
+    "text": "Payment Linkを選択",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.label"
+  },
+  "05d3fe2a7a96": {
+    "source": "List your active Payment Links with their price and make a QR code that opens checkout.",
+    "text": "有効なPayment Linksを価格とともに一覧表示し、チェックアウトを開くQRコードを作成します。",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.description"
+  },
+  "222329e63b52": {
+    "source": "Restricted API key",
+    "text": "制限付きAPIキー",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.label"
+  },
+  "ea9ae44e99fd": {
+    "source": "Create a restricted key with Payment Links set to Read and every other permission set to None.",
+    "text": "Payment LinksをReadに設定し、その他のすべての権限をNoneに設定した制限付きキーを作成してください。",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.helpText"
+  },
+  "b5274d51a714": {
+    "source": "Pick a Cal.com event type and make a booking QR code",
+    "text": "Cal.comのイベントタイプを選び、予約用QRコードを作成します",
+    "status": "machine",
+    "context": "integrations.calcom.description"
+  },
+  "fb758ef8364f": {
+    "source": "Event types with their length",
+    "text": "イベントタイプを所要時間とともに表示",
+    "status": "machine",
+    "context": "integrations.calcom.features.0"
+  },
+  "2c6ce26282d9": {
+    "source": "Booking page URLs, ready to encode",
+    "text": "エンコードできる状態の予約ページURL",
+    "status": "machine",
+    "context": "integrations.calcom.features.1"
+  },
+  "d88e6d61f9be": {
+    "source": "Hidden event types are skipped",
+    "text": "非表示のイベントタイプは除外されます",
+    "status": "machine",
+    "context": "integrations.calcom.features.2"
+  },
+  "1ea8d211d94d": {
+    "source": "Pick an event type",
+    "text": "イベントタイプを選択",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.label"
+  },
+  "45ab4168e878": {
+    "source": "List your event types and encode the booking page, so a scan opens your calendar.",
+    "text": "イベントタイプを一覧表示して予約ページをエンコードします。スキャンするとカレンダーが開きます。",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.description"
+  },
+  "eff7f8a10ceb": {
+    "source": "In Cal.com, open Settings → Developer → API keys, create a key and copy it (it is shown once).",
+    "text": "Cal.comで Settings → Developer → API keys を開き、キーを作成してコピーしてください(表示されるのは1回だけです)。",
+    "status": "machine",
+    "context": "integrations.calcom.apiKey.helpText"
+  },
+  "dd7f1cae1c74": {
+    "source": "Pick a Calendly event type and make a scheduling QR code",
+    "text": "Calendlyのイベントタイプを選び、日程調整用QRコードを作成します",
+    "status": "machine",
+    "context": "integrations.calendly.description"
+  },
+  "297b1faf29d1": {
+    "source": "Active event types with their length",
+    "text": "有効なイベントタイプを所要時間とともに表示",
+    "status": "machine",
+    "context": "integrations.calendly.features.0"
+  },
+  "4f2c5299dfc9": {
+    "source": "Scheduling URLs, ready to encode",
+    "text": "エンコードできる状態の日程調整URL",
+    "status": "machine",
+    "context": "integrations.calendly.features.1"
+  },
+  "b74d0c5b3a47": {
+    "source": "Read-only access (users:read, event_types:read)",
+    "text": "読み取り専用アクセス(users:read、event_types:read)",
+    "status": "machine",
+    "context": "integrations.calendly.features.2"
+  },
+  "d5b5e1a8917b": {
+    "source": "List your active event types and encode the scheduling link, so a scan opens your booking page.",
+    "text": "有効なイベントタイプを一覧表示して日程調整リンクをエンコードします。スキャンすると予約ページが開きます。",
+    "status": "machine",
+    "context": "integrations.calendly.capabilities.0.description"
+  },
+  "843d62c9066a": {
+    "source": "Make QR codes for your Shopify products, one or all at once",
+    "text": "Shopifyの商品のQRコードを、1つずつでも一括でも作成できます",
+    "status": "machine",
+    "context": "integrations.shopify.description"
+  },
+  "9ab61d2f6225": {
+    "source": "Active products with image and price",
+    "text": "画像と価格付きの有効な商品",
+    "status": "machine",
+    "context": "integrations.shopify.features.0"
+  },
+  "4fd7e56d736e": {
+    "source": "Online Store product URLs (your primary domain)",
+    "text": "オンラインストアの商品URL（プライマリドメイン）",
+    "status": "machine",
+    "context": "integrations.shopify.features.1"
+  },
+  "d10ebb3cd3f9": {
+    "source": "Bulk: download a CSV for the QR code importer",
+    "text": "一括処理：QRコードインポーター用のCSVをダウンロード",
+    "status": "machine",
+    "context": "integrations.shopify.features.2"
+  },
+  "f5c8cc8860bf": {
+    "source": "Pick a product",
+    "text": "商品を選択",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.label"
+  },
+  "6149ac0d3915": {
+    "source": "Search your active products with their image and price, and encode the product's page on your store.",
+    "text": "有効な商品を画像と価格付きで検索し、ストア上の商品ページをエンコードします。",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.description"
+  },
+  "93c45a353a02": {
+    "source": "Admin API access token",
+    "text": "Admin APIアクセストークン",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.label"
+  },
+  "abbfafaf7c6f": {
+    "source": "Create an app with the read_products scope for your store, install it, then paste your store domain and its credentials.",
+    "text": "ストアにread_productsスコープを持つアプリを作成してインストールし、ストアのドメインとその認証情報を貼り付けてください。",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.helpText"
+  },
+  "b9d85af6537d": {
+    "source": "Paste any YouTube link: videos, Shorts, playlists and channels are cleaned up with a preview",
+    "text": "YouTubeのリンクを貼り付けるだけ。動画、Shorts、プレイリスト、チャンネルのリンクを整理し、プレビューを表示します",
+    "status": "machine",
+    "context": "integrations.youtube.description"
+  },
+  "658c2aa177d5": {
+    "source": "youtu.be, Shorts, live, embed and YouTube Music links",
+    "text": "youtu.be、Shorts、ライブ、埋め込み、YouTube Musicのリンク",
+    "status": "machine",
+    "context": "integrations.youtube.features.0"
+  },
+  "986669b66c56": {
+    "source": "Keeps timestamps and playlists, drops tracking parameters",
+    "text": "タイムスタンプとプレイリストは保持し、トラッキングパラメータは削除します",
+    "status": "machine",
+    "context": "integrations.youtube.features.1"
+  },
+  "a6aa68a0dea2": {
+    "source": "Title and thumbnail preview",
+    "text": "タイトルとサムネイルのプレビュー",
+    "status": "machine",
+    "context": "integrations.youtube.features.2"
+  },
+  "aba6e03b42a7": {
+    "source": "Smart YouTube links",
+    "text": "スマートYouTubeリンク",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.label"
+  },
+  "b4eb5e305d45": {
+    "source": "Recognizes youtu.be, Shorts, live, embed, music.youtube.com and timestamp links, removes tracking and previews the title and thumbnail.",
+    "text": "youtu.be、Shorts、ライブ、埋め込み、music.youtube.com、タイムスタンプ付きのリンクを認識し、トラッキングを削除して、タイトルとサムネイルをプレビューします。",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.description"
+  },
+  "0fc5c92ab780": {
+    "source": "Your channel's videos",
+    "text": "チャンネルの動画",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.label"
+  },
+  "59f080ad0df8": {
+    "source": "Name your channel and pick one of its latest uploads (when this server has a YouTube Data API key).",
+    "text": "チャンネル名を入力して、最新のアップロード動画から1本を選択します（このサーバーにYouTube Data APIキーがある場合）。",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.description"
+  },
+  "ca7fb30bd0b9": {
+    "source": "Paste any Spotify link or URI: songs, albums, artists, playlists and podcasts get a clean link and preview",
+    "text": "SpotifyのリンクまたはURIを貼り付けるだけ。曲、アルバム、アーティスト、プレイリスト、ポッドキャストのクリーンなリンクとプレビューを作成します",
+    "status": "machine",
+    "context": "integrations.spotify.description"
+  },
+  "4101ad3eabbe": {
+    "source": "Songs, albums, artists, playlists, podcasts and audiobooks",
+    "text": "曲、アルバム、アーティスト、プレイリスト、ポッドキャスト、オーディオブック",
+    "status": "machine",
+    "context": "integrations.spotify.features.0"
+  },
+  "63f3c79f915a": {
+    "source": "open.spotify.com, /intl-xx/ and embed links, spotify: URIs",
+    "text": "open.spotify.com、/intl-xx/、埋め込みリンク、spotify: URI",
+    "status": "machine",
+    "context": "integrations.spotify.features.1"
+  },
+  "7dd5d80a2922": {
+    "source": "Title and cover preview",
+    "text": "タイトルとカバーのプレビュー",
+    "status": "machine",
+    "context": "integrations.spotify.features.2"
+  },
+  "5a71016d62ab": {
+    "source": "Smart Spotify links",
+    "text": "スマートSpotifyリンク",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.label"
+  },
+  "cecb90f269c0": {
+    "source": "Recognizes open.spotify.com links (also /intl-xx/ and embeds) and spotify: URIs, removes tracking and previews the title and cover.",
+    "text": "open.spotify.comのリンク（/intl-xx/や埋め込みを含む）とspotify: URIを認識し、トラッキングを削除して、タイトルとカバーをプレビューします。",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.description"
+  },
+  "73f91221eb2f": {
+    "source": "Your playlists",
+    "text": "自分のプレイリスト",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.label"
+  },
+  "ed878c236184": {
+    "source": "Paste your profile link and pick one of your public playlists (when this server has Spotify app credentials).",
+    "text": "プロフィールのリンクを貼り付けて、公開プレイリストから1つを選択します（このサーバーにSpotifyアプリの認証情報がある場合）。",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.description"
+  },
+  "9e2658346a1c": {
+    "source": "Export scans and form responses to a new Google Sheet, and keep scans in sync",
+    "text": "スキャンとフォームの回答を新しいGoogleスプレッドシートにエクスポートし、スキャンを同期し続けます",
+    "status": "machine",
+    "context": "integrations.google-sheets.description"
+  },
+  "a15a10d7ab74": {
+    "source": "New spreadsheet per export, owned by your Google account",
+    "text": "エクスポートごとに新しいスプレッドシートを作成し、所有者はお使いのGoogleアカウントです",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.0"
+  },
+  "a877008123ea": {
+    "source": "Keep in sync: new scans appended in batches, never one call per scan",
+    "text": "同期を維持：新しいスキャンはバッチでまとめて追加され、スキャン1件ごとの呼び出しは行いません",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.1"
+  },
+  "2b1950268c62": {
+    "source": "Retries with backoff and no duplicate rows",
+    "text": "バックオフ付きで再試行し、行の重複もありません",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.2"
+  },
+  "74e42c4b89f6": {
+    "source": "Scans to a sheet",
+    "text": "スキャンをシートへ",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.label"
+  },
+  "7dd8192e4a96": {
+    "source": "Export the scans of one code or all codes to a new sheet (time, code, country, city, device, OS, browser, referrer, language), then optionally append new scans in batches.",
+    "text": "1つのコード、またはすべてのコードのスキャン（時刻、コード、国、市区町村、デバイス、OS、ブラウザ、参照元、言語）を新しいシートにエクスポートし、必要に応じて新しいスキャンをまとめて追記できます。",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.description"
+  },
+  "fd2b0b5e9e3f": {
+    "source": "Form responses to a sheet",
+    "text": "フォームの回答をシートへ",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.label"
+  },
+  "3ebb9a9e188f": {
+    "source": "Export a hosted page's form responses to a new sheet, one column per question.",
+    "text": "ホスト型ページのフォームの回答を、質問ごとに1列で新しいシートにエクスポートします。",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.description"
+  },
+  "1447f1c70ea0": {
+    "source": "Add QRdx to a Slack channel and get scan milestones, form responses and code changes there",
+    "text": "QRdxをSlackチャンネルに追加すると、スキャンのマイルストーン、フォームの回答、コードの変更がそこに届きます",
+    "status": "machine",
+    "context": "integrations.slack.description"
+  },
+  "0915e26fdb6b": {
+    "source": "Add to Slack instead of pasting a webhook URL",
+    "text": "Webhook URLを貼り付ける代わりにSlackに追加できます",
+    "status": "machine",
+    "context": "integrations.slack.features.0"
+  },
+  "437c2c2b49e6": {
+    "source": "Same alerts as pasted webhooks: milestones, form responses, code changes",
+    "text": "貼り付けたWebhookと同じ通知：マイルストーン、フォームの回答、コードの変更",
+    "status": "machine",
+    "context": "integrations.slack.features.1"
+  },
+  "30bdc84f2f12": {
+    "source": "Only the incoming-webhook permission",
+    "text": "Incoming Webhookの権限のみ",
+    "status": "machine",
+    "context": "integrations.slack.features.2"
+  },
+  "7f0f2f7e6498": {
+    "source": "Alerts in a channel",
+    "text": "チャンネルへの通知",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.label"
+  },
+  "a9578ed5fac8": {
+    "source": "Pick a channel in Slack; QRdx posts the alerts you choose in Settings → Notifications.",
+    "text": "Slackでチャンネルを選ぶと、設定 → 通知で選んだ通知をQRdxが投稿します。",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.description"
+  },
+  "5b95d38caf47": {
+    "source": "Create or update a HubSpot contact for every form response on your hosted pages",
+    "text": "ホスト型ページのフォームの回答ごとに、HubSpotのコンタクトを作成または更新します",
+    "status": "machine",
+    "context": "integrations.hubspot.description"
+  },
+  "9d7de62b0c76": {
+    "source": "Upsert by email: no duplicate contacts",
+    "text": "メールアドレスでアップサート：コンタクトの重複なし",
+    "status": "machine",
+    "context": "integrations.hubspot.features.0"
+  },
+  "fea5e9e30891": {
+    "source": "Field mapping with suggested defaults",
+    "text": "推奨のデフォルト付きフィールドマッピング",
+    "status": "machine",
+    "context": "integrations.hubspot.features.1"
+  },
+  "f4887bf57cf9": {
+    "source": "Batched, retried with backoff, last sync shown in settings",
+    "text": "バッチ送信、バックオフ付き再試行、最終同期は設定に表示",
+    "status": "machine",
+    "context": "integrations.hubspot.features.2"
+  },
+  "9b4766015f1c": {
+    "source": "Form responses to contacts",
+    "text": "フォームの回答をコンタクトへ",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.label"
+  },
+  "42d4f580c05f": {
+    "source": "Each new response upserts a contact by email, with the fields you map (email, name and phone are suggested).",
+    "text": "新しい回答ごとに、マッピングしたフィールド（メールアドレス、名前、電話番号を推奨）でメールアドレスをキーにコンタクトをアップサートします。",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.description"
+  },
+  "e02ca336c947": {
+    "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
+    "text": "フォームの回答から、タグと同意情報付きでMailchimpのオーディエンスメンバーを追加または更新します",
+    "status": "machine",
+    "context": "integrations.mailchimp.description"
+  },
+  "163146953adc": {
+    "source": "Pick the audience and tags",
+    "text": "オーディエンスとタグを選択",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.0"
+  },
+  "5a40c6a1a741": {
+    "source": "Consent: subscribed only with a ticked checkbox, otherwise double opt-in",
+    "text": "同意：チェックボックスにチェックがある場合のみ購読、それ以外はダブルオプトイン",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "配信停止した人を再購読させることはありません",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "3869c32ab373": {
+    "source": "Form responses to an audience",
+    "text": "フォームの回答をオーディエンスへ",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.label"
+  },
+  "7a3ed58a319a": {
+    "source": "Each new response adds or updates a member of the audience you choose, with your tags. Only answered, mapped questions are sent, and a consent checkbox decides who is subscribed.",
+    "text": "新しい回答ごとに、選んだオーディエンスのメンバーをタグ付きで追加または更新します。回答済みでマッピングした質問のみが送信され、同意チェックボックスによって購読者が決まります。",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.description"
+  },
+  "c6423c5e3ad5": {
+    "source": "Create or update a Pipedrive person for every form response on your hosted pages, and optionally a lead for each one",
+    "text": "ホスト型ページのフォームの回答ごとに、Pipedriveの人物を作成または更新し、必要に応じてリードも作成します",
+    "status": "machine",
+    "context": "integrations.pipedrive.description"
+  },
+  "b09e551b85f9": {
+    "source": "Persons found by email: no duplicate persons",
+    "text": "メールアドレスで人物を検索：人物の重複なし",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.0"
+  },
+  "3e5b3a129ddc": {
+    "source": "Optional lead for every response, never created twice on a retry",
+    "text": "回答ごとにリードを任意で作成、再試行しても二重に作成されません",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.1"
+  },
+  "5d304dafaecf": {
+    "source": "Form responses to persons and leads",
+    "text": "フォームの回答を人物とリードへ",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.label"
+  },
+  "dd1e0836da0a": {
+    "source": "Each new response creates or updates a person found by email, with the fields you map (email, name and phone are suggested), and can add a lead linked to that person.",
+    "text": "新しい回答ごとに、マッピングしたフィールド（メールアドレス、名前、電話番号を推奨）でメールアドレスから見つけた人物を作成または更新し、その人物に紐づくリードを追加できます。",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.description"
+  },
+  "dc0e471c87b1": {
+    "source": "Send every scan and form response to a Segment source as a Track event",
+    "text": "すべてのスキャンとフォームの回答を、TrackイベントとしてSegmentのソースに送信します",
+    "status": "machine",
+    "context": "integrations.segment.description"
+  },
+  "3eece667d746": {
+    "source": "Event names you choose, for scans and for form responses",
+    "text": "スキャンとフォーム回答に対して、任意のイベント名を設定できます",
+    "status": "machine",
+    "context": "integrations.segment.features.0"
+  },
+  "af59acf39457": {
+    "source": "US or EU workspaces",
+    "text": "US/EUワークスペースに対応",
+    "status": "machine",
+    "context": "integrations.segment.features.1"
+  },
+  "8881f363ce73": {
+    "source": "Batched and retried with backoff, a stable messageId on every event, last sync shown in settings",
+    "text": "バッチ送信とバックオフ付き再試行に対応し、すべてのイベントに固定のmessageIdを付与します。最終同期は設定に表示されます",
+    "status": "machine",
+    "context": "integrations.segment.features.2"
+  },
+  "d78547ee720f": {
+    "source": "Scans as Track events",
+    "text": "Trackイベントとしてのスキャン",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.label"
+  },
+  "d0f37bdc94f6": {
+    "source": "Each scan of the workspace's codes becomes a Track call with the code, country, region, city, device, OS, browser, referrer, language, A/B variant and whether it was a QR scan or an NFC tap.",
+    "text": "ワークスペースのコードがスキャンされるたびに、コード、国、地域、市区町村、デバイス、OS、ブラウザ、リファラー、言語、A/Bバリアント、QRスキャンかNFCタップかを含むTrack呼び出しが送信されます。",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.description"
+  },
+  "6c59444d2d84": {
+    "source": "Form responses as Track events",
+    "text": "Trackイベントとしてのフォーム回答",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.label"
+  },
+  "96a031b68a34": {
+    "source": "Each form response on the workspace's hosted pages becomes a Track call with the page, the form and every answered question.",
+    "text": "ワークスペースのホスト型ページでフォーム回答が送信されるたびに、ページ、フォーム、回答済みのすべての質問を含むTrack呼び出しが送信されます。",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.description"
+  },
+  "4fea45c10657": {
+    "source": "Write key",
+    "text": "書き込みキー",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.label"
+  },
+  "8747e0eb3671": {
+    "source": "In Segment, add an HTTP API source, open its Settings → API Keys and copy the write key.",
+    "text": "Segmentで HTTP API ソースを追加し、Settings → API Keys を開いて書き込みキーをコピーします。",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.helpText"
+  },
+  "c969db0a9b79": {
+    "source": "Create or update a Zoho CRM lead for every form response on your hosted pages",
+    "text": "ホスト型ページのフォーム回答ごとに、Zoho CRMのリードを作成または更新します",
+    "status": "machine",
+    "context": "integrations.zoho-crm.description"
+  },
+  "5aacfd50ebe7": {
+    "source": "Leads matched by email: no duplicate leads",
+    "text": "リードはメールアドレスで照合され、リードの重複は発生しません",
+    "status": "machine",
+    "context": "integrations.zoho-crm.features.0"
+  },
+  "77dca23eee27": {
+    "source": "Form responses to leads",
+    "text": "フォーム回答をリードに連携",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.label"
+  },
+  "a71d2453fe7d": {
+    "source": "Each new response creates a lead, or updates the lead with the same email, with the fields you map (email, name and phone are suggested).",
+    "text": "新しい回答が届くたびに、マッピングしたフィールド（メールアドレス、氏名、電話番号を推奨）でリードを作成するか、同じメールアドレスのリードを更新します。",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.description"
   }
 }

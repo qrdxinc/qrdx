@@ -3916,7 +3916,28 @@
         "lastTry": "Lần thử gần nhất",
         "tryAttemptsOf8": " (lần thử {attempts, number}/8)",
         "justNow": "vừa xong",
-        "inAMoment": "trong giây lát"
+        "inAMoment": "trong giây lát",
+        "never": "chưa bao giờ",
+        "status": {
+          "idle": "Đang chờ dữ liệu mới",
+          "ok": "Đã đồng bộ",
+          "retrying": "Đang thử lại",
+          "failed": "Đã dừng",
+          "failedAfterTries": "Đã dừng sau {count, number} lần thử thất bại",
+          "paused": "Tắt"
+        },
+        "errors": {
+          "unauthorized": "kết nối đã bị từ chối; hãy kết nối lại tài khoản",
+          "forbidden": "tài khoản không cho phép thao tác này",
+          "not_found": "đích đến không còn tồn tại",
+          "rate_limited": "bị giới hạn tần suất",
+          "server": "dịch vụ gặp lỗi",
+          "network": "không thể kết nối đến dịch vụ",
+          "bad_request": "yêu cầu đã bị từ chối",
+          "conflict": "xung đột",
+          "upgrade_required": "cần gói trả phí",
+          "unexpected": "lỗi không mong muốn"
+        }
       },
       "cloudFileButton": {
         "fromName": "Từ {name}",
@@ -4951,7 +4972,8 @@
           "connectWithYourLabel": "Kết nối bằng {label} của bạn",
           "save": "Lưu",
           "connect": "Kết nối",
-          "nameConnected": "Đã kết nối {name}"
+          "nameConnected": "Đã kết nối {name}",
+          "couldntConnect": "Không thể kết nối. Hãy thử lại."
         },
         "connectedAccountPanel": {
           "account": "Tài khoản:",
@@ -4976,7 +4998,9 @@
           "restricted": "Bị hạn chế",
           "defaultDomainSaved": "Đã lưu tên miền mặc định",
           "linkCopied": "Đã sao chép liên kết",
-          "couldntCopySelectTheLink": "Không thể sao chép. Hãy chọn liên kết và sao chép thủ công."
+          "couldntCopySelectTheLink": "Không thể sao chép. Hãy chọn liên kết và sao chép thủ công.",
+          "couldntLoadDomains": "Không thể tải tên miền",
+          "couldntSaveDomain": "Không thể lưu tên miền."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Một bảng tính mới chứa mọi lượt quét các mã của không gian làm việc (cũ nhất trước, tối đa 50,000): thời gian, mã, quốc gia, thành phố, thiết bị, hệ điều hành, trình duyệt, nguồn giới thiệu và ngôn ngữ. Với một mã, hãy dùng Xuất trên trang của mã đó; với phản hồi biểu mẫu, hãy dùng trên màn hình Phản hồi của trang.",
@@ -5035,7 +5059,9 @@
           "loadMoreLinks": "Tải thêm liên kết",
           "loadingLinks": "Đang tải liên kết…",
           "tryAgain": "Thử lại",
-          "thatsEveryLink": "Đó là tất cả liên kết."
+          "thatsEveryLink": "Đó là tất cả liên kết.",
+          "archiveTitle": "Lưu trữ {link}?",
+          "archiveBody": "Liên kết sẽ biến mất khỏi danh sách này. Dub vẫn giữ liên kết và bạn có thể bỏ lưu trữ tại đó."
         },
         "integrationDetail": {
           "connected": "Đã kết nối",
@@ -5068,7 +5094,38 @@
           "nameDisconnected": "Đã ngắt kết nối {name}",
           "failedToDisconnectIntegration": "Không thể ngắt kết nối tích hợp",
           "connectNotFinished": "{name} chưa kết nối xong",
-          "connectNotFinishedHint": "Nếu {name} hiển thị trang riêng sau khi bạn đăng nhập, hãy thử lại tại đây. Lúc đó bạn đã đăng nhập vào {name}, nên bước tiếp theo sẽ là yêu cầu cấp quyền truy cập."
+          "connectNotFinishedHint": "Nếu {name} hiển thị trang riêng sau khi bạn đăng nhập, hãy thử lại tại đây. Lúc đó bạn đã đăng nhập vào {name}, nên bước tiếp theo sẽ là yêu cầu cấp quyền truy cập.",
+          "disconnectTitle": "Ngắt kết nối {name}?",
+          "disconnectBody": "QRdx sẽ xóa kết nối này cùng các cài đặt đã lưu kèm theo và ngừng sử dụng {name}. Nếu {name} hỗ trợ, quyền truy cập của QRdx cũng sẽ bị thu hồi tại đó.",
+          "cancel": "Hủy",
+          "connectErrors": {
+            "unauthorized": "Bạn cần đăng nhập để kết nối tích hợp",
+            "no_code": "Chưa nhận được mã ủy quyền",
+            "missing_verifier": "Xác minh bảo mật không thành công",
+            "token_exchange_failed": "Không thể đổi mã ủy quyền",
+            "unexpected_error": "Đã xảy ra lỗi không mong muốn",
+            "plan_required": "Cảnh báo Slack nằm trong gói Business.",
+            "two_factor_required": "Không gian làm việc này yêu cầu xác minh hai bước. Hãy bật tính năng này trong Cài đặt, mục Hồ sơ và bảo mật, rồi thử lại.",
+            "confirmation_required": "Trước tiên hãy xác nhận đó là bạn: thử lại tại đây và QRdx sẽ hỏi trước khi chuyển bạn đến {name}.",
+            "limit_reached": "Không gian làm việc đó đã có {count, number} kênh Slack hoặc Discord.",
+            "not_configured": "Hiện chưa thể kết nối {name}.",
+            "dev_disabled": "Các lệnh gọi đến công cụ đã kết nối bị tắt ngoài môi trường production.",
+            "provider_rejected": "{name} chưa hoàn tất kết nối. Hãy thử lại.",
+            "rate_limited": "Bạn đã thử quá nhiều lần. Hãy đợi một phút rồi thử lại.",
+            "slack_bot_cancelled": "Bot chưa được thêm vào Slack.",
+            "slack_bot_failed": "Slack chưa hoàn tất việc thêm bot. Hãy thử lại.",
+            "slack_bot_enterprise": "Hãy thêm bot vào từng không gian làm việc Slack một, không thêm vào cả tổ chức Enterprise Grid.",
+            "slack_bot_unavailable": "Bot QRdx hiện chưa khả dụng."
+          },
+          "howTo": {
+            "keyCreate": "Tạo khóa trong {name} (liên kết ở trên).",
+            "keyPaste": "Dán khóa vào đây. QRdx sẽ kiểm tra khóa với {name} và lưu trữ ở dạng mã hóa.",
+            "keyPasteFormat": "Dán khóa vào đây. QRdx sẽ kiểm tra định dạng của khóa và lưu trữ ở dạng mã hóa. {name} chấp nhận mọi khóa, vì vậy hãy gửi một sự kiện thử sau khi kết nối.",
+            "keyDisconnect": "Bạn có thể ngắt kết nối bất cứ lúc nào; nếu không dùng nữa, hãy xóa cả khóa trong {name}.",
+            "oauthStart": "Nhấp {button} để bắt đầu đăng nhập an toàn với {name}.",
+            "oauthApprove": "Hãy chấp thuận quyền truy cập mà QRdx yêu cầu. Token được lưu trữ ở dạng mã hóa.",
+            "oauthReturn": "Bạn sẽ quay lại đây với trạng thái đã kết nối và có thể ngắt kết nối bất cứ lúc nào."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Gửi phản hồi biểu mẫu đến {name}",
@@ -5171,7 +5228,24 @@
           "apiKey": "API key",
           "save": "Lưu",
           "connect": "Kết nối",
-          "nameConnected": "Đã kết nối {name}"
+          "nameConnected": "Đã kết nối {name}",
+          "couldntConnect": "Không thể kết nối. Hãy thử lại.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Đặt tên là “QRdx”. Đặt Payment Links ở mức Read và để mọi mục khác ở mức None.",
+              "three": "Tạo khóa rồi dán vào đây (rk_live_… hoặc rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Đặt tên là “QRdx” và chọn thời hạn (hoặc không đặt). Hãy sao chép khóa, khóa chỉ hiển thị một lần."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Tạo một phiên bản với phạm vi read_products, phát hành rồi cài đặt vào cửa hàng này.",
+              "three": "Dán tên miền cửa hàng cùng client ID và secret của ứng dụng (Dev Dashboard → ứng dụng của bạn → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Sẵn sàng để chọn",
@@ -5181,7 +5255,10 @@
           "nothingToPickYet": "Chưa có gì để chọn.",
           "andMoreInThePicker": "Và nhiều hơn nữa trong trình chọn.",
           "theCsvHasOneRow": "CSV có một dòng cho mỗi sản phẩm đang hoạt động (tối đa 1,000) theo định dạng của trình nhập: đích đến, tiêu đề, thư mục và thẻ. Hãy nhập tệp này để tạo một mã QR động cho từng sản phẩm.",
-          "openTitle": "Mở {title}"
+          "openTitle": "Mở {title}",
+          "whereEditor": "Bảng điều khiển → New code (trong loại URL của trình chỉnh sửa, mục này nằm ở Use a link from…)",
+          "whereCalcom": "loại Cal.com trong trình chỉnh sửa",
+          "couldntLoad": "Không thể tải."
         },
         "page": {
           "integrations": "Tích hợp",
@@ -5198,11 +5275,49 @@
           "noIntegrationsMatchSearch": "Không có tích hợp nào khớp với “{search}”.",
           "clearSearch": "Xóa tìm kiếm",
           "searchIntegrations": "Tìm tích hợp",
-          "openToDisconnectIt": "Mở để ngắt kết nối."
+          "openToDisconnectIt": "Mở để ngắt kết nối.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Cảnh báo qua Slack, Discord và email",
+              "description": "Các mốc lượt quét, phản hồi biểu mẫu và thay đổi của mã, kèm bản tổng hợp hằng tuần."
+            },
+            "webhooks": {
+              "title": "Webhook, Zapier, Make và n8n",
+              "description": "Gửi lượt quét, phản hồi biểu mẫu và thay đổi của mã đến các công cụ của riêng bạn."
+            },
+            "pixels": {
+              "title": "Pixel theo dõi",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok và LinkedIn trên các trang được lưu trữ.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok và LinkedIn trên các trang được lưu trữ."
+            },
+            "domains": {
+              "title": "Tên miền tùy chỉnh",
+              "description": "Phân phối liên kết ngắn của các mã QR động từ tên miền của riêng bạn."
+            },
+            "assistants": {
+              "title": "Trợ lý AI",
+              "description": "Tạo mã QR từ Claude, ChatGPT, Cursor và nhiều công cụ khác qua MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Tích hợp",
           "connectThirdPartyServicesTo": "Kết nối các dịch vụ bên thứ ba để nâng cao mã QR của bạn"
+        },
+        "categories": {
+          "analytics": "Phân tích",
+          "storage": "Lưu trữ",
+          "assets": "Tài nguyên",
+          "marketing": "Tiếp thị",
+          "crm": "CRM",
+          "communication": "Giao tiếp"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL thủ công",
+          "shortLinkProvider": "Liên kết rút gọn",
+          "qrContentSource": "Nguồn mã QR",
+          "assetPicker": "Chọn tài nguyên",
+          "eventSink": "Xuất dữ liệu"
         }
       },
       "notifications": {
@@ -8881,14 +8996,16 @@
       "pickDomain": "Hãy chọn một tên miền.",
       "connectFirst": "Hãy kết nối tài khoản trước.",
       "domainNotFound": "Tên miền đó không có trong tài khoản của bạn.",
-      "domainNotSaved": "Không thể lưu tên miền. Hãy thử lại."
+      "domainNotSaved": "Không thể lưu tên miền. Hãy thử lại.",
+      "noApiKeys": "Tích hợp này không dùng khóa API."
     },
     "slackBot": {
       "unavailable": "Bot QRdx cho Slack không khả dụng ở đây.",
       "signedOut": "Đăng nhập để thay đổi mục này.",
       "notAvailableYet": "Tính năng này chưa khả dụng.",
       "rateLimited": "Bạn thử quá nhiều lần. Hãy đợi một phút.",
-      "failed": "Đã xảy ra lỗi. Vui lòng thử lại."
+      "failed": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "nothingToUnlink": "Không có gì để hủy liên kết."
     },
     "oauthApps": {
       "signedOut": "Đăng nhập để quản lý ứng dụng OAuth.",

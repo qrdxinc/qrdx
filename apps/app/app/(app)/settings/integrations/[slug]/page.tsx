@@ -20,6 +20,7 @@ import {
   settingsListing,
   setupNeeded,
 } from "@/lib/integration-availability-rules";
+import { localizeIntegration } from "@/lib/integration-copy-server";
 import {
   isIntegrationConfigured,
   isOAuthConfigured,
@@ -52,10 +53,10 @@ export default async function IntegrationPage({
 
   if (!session) redirect("/");
 
-  const registry = getIntegrationRegistry();
-  const integration = registry.get(slug);
-
-  if (!integration) notFound();
+  const registered = getIntegrationRegistry().get(slug);
+  if (!registered) notFound();
+  // Its description, features and capabilities in the reader's language
+  const integration = await localizeIntegration(registered);
 
   // Production and preview: an integration that needs setup doesn't exist
   // for users, unless they connected it before it was hidden: then this page

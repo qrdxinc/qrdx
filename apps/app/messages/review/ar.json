@@ -12427,6 +12427,74 @@
     "source": "453a67d71370",
     "status": "machine"
   },
+  "editor.connections.syncStatus.never": {
+    "source": "6497e4b3d7be",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.status.idle": {
+    "source": "561fdf8b1c0e",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.status.ok": {
+    "source": "5701958c098a",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.status.retrying": {
+    "source": "f8fe6f863109",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.status.failed": {
+    "source": "1a4f630ac1b6",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.status.failedAfterTries": {
+    "source": "8d60e02f4125",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.status.paused": {
+    "source": "ca7981b46ecf",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.unauthorized": {
+    "source": "0d63d4219cf4",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.forbidden": {
+    "source": "c996f4b318b1",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.not_found": {
+    "source": "dd47ddb9ff01",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.rate_limited": {
+    "source": "d292012eb376",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.server": {
+    "source": "172a9be7c40a",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.network": {
+    "source": "9880cc5454da",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.bad_request": {
+    "source": "b5289a35d4a0",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.conflict": {
+    "source": "fa9e1d22205a",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.upgrade_required": {
+    "source": "2fabedb928a0",
+    "status": "machine"
+  },
+  "editor.connections.syncStatus.errors.unexpected": {
+    "source": "5e3176197f53",
+    "status": "machine"
+  },
   "editor.connections.cloudFileButton.fromName": {
     "source": "2f4ab5d74ae4",
     "status": "machine"
@@ -15739,6 +15807,10 @@
     "source": "2dca9f542da4",
     "status": "machine"
   },
+  "app.settings.integrations.apiKeyConnect.couldntConnect": {
+    "source": "ef266b5a491d",
+    "status": "machine"
+  },
   "app.settings.integrations.connectedAccountPanel.account": {
     "source": "23cc97b03f58",
     "status": "machine"
@@ -15829,6 +15901,14 @@
   },
   "app.settings.integrations.connectedAccountPanel.couldntCopySelectTheLink": {
     "source": "708c4d5ff40b",
+    "status": "machine"
+  },
+  "app.settings.integrations.connectedAccountPanel.couldntLoadDomains": {
+    "source": "5cb8b08909f5",
+    "status": "machine"
+  },
+  "app.settings.integrations.connectedAccountPanel.couldntSaveDomain": {
+    "source": "e0521e5d52b9",
     "status": "machine"
   },
   "app.settings.integrations.dataConnectionPanel.aNewSpreadsheetWithEvery": {
@@ -16051,6 +16131,14 @@
     "source": "464714814ef3",
     "status": "machine"
   },
+  "app.settings.integrations.dubManagement.archiveTitle": {
+    "source": "f849fde1759b",
+    "status": "machine"
+  },
+  "app.settings.integrations.dubManagement.archiveBody": {
+    "source": "6392a37bcf2e",
+    "status": "machine"
+  },
   "app.settings.integrations.integrationDetail.connected": {
     "source": "22965568d22a",
     "status": "machine"
@@ -16173,6 +16261,114 @@
   },
   "app.settings.integrations.integrationDetail.connectNotFinishedHint": {
     "source": "483db6e90cb3",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.disconnectTitle": {
+    "source": "1fa7a806237b",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.disconnectBody": {
+    "source": "7501dd9ef6a2",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.cancel": {
+    "source": "19766ed6ccb2",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.unauthorized": {
+    "source": "e00fabe188d2",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.no_code": {
+    "source": "ae90871894d2",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.missing_verifier": {
+    "source": "5cdc651864ec",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.token_exchange_failed": {
+    "source": "c74112295c44",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.unexpected_error": {
+    "source": "6615bf1c8fdd",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.plan_required": {
+    "source": "199ea4caa0b8",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.two_factor_required": {
+    "source": "71161b1a3914",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.confirmation_required": {
+    "source": "bdba06f0be04",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.limit_reached": {
+    "source": "63682673acb3",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.not_configured": {
+    "source": "1f4cb8bd5a16",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.dev_disabled": {
+    "source": "86d73c8a72c5",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.provider_rejected": {
+    "source": "fb7eb9c2a928",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.rate_limited": {
+    "source": "6ebe0a5b5845",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.slack_bot_cancelled": {
+    "source": "d5f243799058",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.slack_bot_failed": {
+    "source": "b09c6b6c14e5",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.slack_bot_enterprise": {
+    "source": "47b2a429efd3",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.connectErrors.slack_bot_unavailable": {
+    "source": "c258c6f7bf47",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.howTo.keyCreate": {
+    "source": "9d9fe07100c1",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.howTo.keyPaste": {
+    "source": "a68fe7920b4e",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.howTo.keyPasteFormat": {
+    "source": "7d16cc51375d",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.howTo.keyDisconnect": {
+    "source": "59e81a45287a",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.howTo.oauthStart": {
+    "source": "02f106d1c498",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.howTo.oauthApprove": {
+    "source": "c6914aeccbee",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationDetail.howTo.oauthReturn": {
+    "source": "5010ab2b1bc9",
     "status": "machine"
   },
   "app.settings.integrations.responseSinkPanel.sendFormResponsesToName": {
@@ -16555,6 +16751,42 @@
     "source": "2dca9f542da4",
     "status": "machine"
   },
+  "app.settings.integrations.sourceKeyForm.couldntConnect": {
+    "source": "ef266b5a491d",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourceKeyForm.steps.stripe.one": {
+    "source": "c3df90015abd",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourceKeyForm.steps.stripe.two": {
+    "source": "bea2d7de1ff0",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourceKeyForm.steps.stripe.three": {
+    "source": "cc4a46028276",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourceKeyForm.steps.calcom.one": {
+    "source": "5319bcf10167",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourceKeyForm.steps.calcom.two": {
+    "source": "91f7de2b77f3",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourceKeyForm.steps.shopify.one": {
+    "source": "9f569ec8ba0e",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourceKeyForm.steps.shopify.two": {
+    "source": "47ec1ee78573",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourceKeyForm.steps.shopify.three": {
+    "source": "c291619912ed",
+    "status": "machine"
+  },
   "app.settings.integrations.sourcePreview.readyToPick": {
     "source": "eb8661fbd6c6",
     "status": "machine"
@@ -16585,6 +16817,18 @@
   },
   "app.settings.integrations.sourcePreview.openTitle": {
     "source": "7944e5ee09b9",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourcePreview.whereEditor": {
+    "source": "fa5b0d3ceef9",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourcePreview.whereCalcom": {
+    "source": "5dd3f04c4913",
+    "status": "machine"
+  },
+  "app.settings.integrations.sourcePreview.couldntLoad": {
+    "source": "a050175f094b",
     "status": "machine"
   },
   "app.settings.integrations.page.integrations": {
@@ -16631,12 +16875,100 @@
     "source": "a456ed0774bc",
     "status": "machine"
   },
+  "app.settings.integrations.integrationsClient.shortcuts.alerts.title": {
+    "source": "ca9908845aa9",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.alerts.description": {
+    "source": "7cafaa98c73a",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.webhooks.title": {
+    "source": "5547343aa1c2",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.webhooks.description": {
+    "source": "e49dbf935e7e",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.pixels.title": {
+    "source": "50e6d33f524b",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.pixels.description": {
+    "source": "1c220c63a448",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.pixels.descriptionWithoutTagManager": {
+    "source": "a0a599fc7bd8",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.domains.title": {
+    "source": "e4351f23dd28",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.domains.description": {
+    "source": "04fb1498d1e4",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.assistants.title": {
+    "source": "5475efeafe96",
+    "status": "machine"
+  },
+  "app.settings.integrations.integrationsClient.shortcuts.assistants.description": {
+    "source": "508340722811",
+    "status": "machine"
+  },
   "app.settings.integrations.loading.integrations": {
     "source": "090512d93fcc",
     "status": "machine"
   },
   "app.settings.integrations.loading.connectThirdPartyServicesTo": {
     "source": "1d1068914615",
+    "status": "machine"
+  },
+  "app.settings.integrations.categories.analytics": {
+    "source": "94c116ee118a",
+    "status": "machine"
+  },
+  "app.settings.integrations.categories.storage": {
+    "source": "a69c4dece144",
+    "status": "machine"
+  },
+  "app.settings.integrations.categories.assets": {
+    "source": "bd12731d7bc9",
+    "status": "machine"
+  },
+  "app.settings.integrations.categories.marketing": {
+    "source": "f5904cf7a123",
+    "status": "machine"
+  },
+  "app.settings.integrations.categories.crm": {
+    "source": "130f70ae5b44",
+    "status": "machine"
+  },
+  "app.settings.integrations.categories.communication": {
+    "source": "3981a2b9c1ef",
+    "status": "machine"
+  },
+  "app.settings.integrations.capabilityKinds.manualUrlParser": {
+    "source": "c677cd3ca8a0",
+    "status": "machine"
+  },
+  "app.settings.integrations.capabilityKinds.shortLinkProvider": {
+    "source": "247d1e01bcff",
+    "status": "machine"
+  },
+  "app.settings.integrations.capabilityKinds.qrContentSource": {
+    "source": "0d58a1267a4c",
+    "status": "machine"
+  },
+  "app.settings.integrations.capabilityKinds.assetPicker": {
+    "source": "3a3f18c71c1a",
+    "status": "machine"
+  },
+  "app.settings.integrations.capabilityKinds.eventSink": {
+    "source": "8aed7be94052",
     "status": "machine"
   },
   "app.settings.notifications.workspaceNotifications.emailToEmail": {
@@ -28883,6 +29215,10 @@
     "source": "c7f08aa3513a",
     "status": "machine"
   },
+  "settingsActions.connectedAccounts.noApiKeys": {
+    "source": "e6dd692c4a1a",
+    "status": "machine"
+  },
   "settingsActions.slackBot.unavailable": {
     "source": "a3a7e3dd36ad",
     "status": "machine"
@@ -28901,6 +29237,10 @@
   },
   "settingsActions.slackBot.failed": {
     "source": "3ccd9d6586ef",
+    "status": "machine"
+  },
+  "settingsActions.slackBot.nothingToUnlink": {
+    "source": "3a11fcec47c8",
     "status": "machine"
   },
   "settingsActions.oauthApps.signedOut": {

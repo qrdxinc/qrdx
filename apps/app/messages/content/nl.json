@@ -2866,5 +2866,947 @@
     "text": "Eigen pagina",
     "status": "machine",
     "context": "pageTypes.custom"
+  },
+  "194f4665bbfd": {
+    "source": "Create or pick Dub short links and track their clicks",
+    "text": "Maak Dub-short links aan of kies ze, en volg hun klikken",
+    "status": "machine",
+    "context": "integrations.dub.description"
+  },
+  "d6d4b5e38a7a": {
+    "source": "Create short links",
+    "text": "Short links maken",
+    "status": "machine",
+    "context": "integrations.dub.features.0"
+  },
+  "e23c29515912": {
+    "source": "Track link analytics",
+    "text": "Linkanalyse bijhouden",
+    "status": "machine",
+    "context": "integrations.dub.features.1"
+  },
+  "e4351f23dd28": {
+    "source": "Custom domains",
+    "text": "Eigen domeinen",
+    "status": "machine",
+    "context": "integrations.dub.features.2"
+  },
+  "5f9c606c986f": {
+    "source": "QR code generation",
+    "text": "QR-codes genereren",
+    "status": "machine",
+    "context": "integrations.dub.features.3"
+  },
+  "64a2e3f4c9b2": {
+    "source": "Link expiration",
+    "text": "Vervaldatum voor links",
+    "status": "machine",
+    "context": "integrations.dub.features.4"
+  },
+  "907db10e72cf": {
+    "source": "Create or select short links",
+    "text": "Short links maken of kiezen",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.label"
+  },
+  "e7ca48472050": {
+    "source": "Create new Dub links or select existing links for QR codes.",
+    "text": "Maak nieuwe Dub-links aan of kies bestaande links voor QR-codes.",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.description"
+  },
+  "9f9b27d6c2aa": {
+    "source": "Manual Dub URL",
+    "text": "Handmatige Dub-URL",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.label"
+  },
+  "f4e6abe1426f": {
+    "source": "Accept a Dub short link without connecting an account.",
+    "text": "Accepteer een Dub-short link zonder een account te koppelen.",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.description"
+  },
+  "ccef93016805": {
+    "source": "Import images and logos from Google Drive for your QR codes",
+    "text": "Importeer afbeeldingen en logo's uit Google Drive voor je QR-codes",
+    "status": "machine",
+    "context": "integrations.google-drive.description"
+  },
+  "a4fee120fef6": {
+    "source": "Browse your Drive files",
+    "text": "Door je Drive-bestanden bladeren",
+    "status": "machine",
+    "context": "integrations.google-drive.features.0"
+  },
+  "54e468c3854c": {
+    "source": "Import images for QR codes",
+    "text": "Afbeeldingen importeren voor QR-codes",
+    "status": "machine",
+    "context": "integrations.google-drive.features.1"
+  },
+  "884cfdf82cea": {
+    "source": "Search for files",
+    "text": "Bestanden zoeken",
+    "status": "machine",
+    "context": "integrations.google-drive.features.2"
+  },
+  "e639569ef5a5": {
+    "source": "Preview thumbnails",
+    "text": "Miniaturen bekijken",
+    "status": "machine",
+    "context": "integrations.google-drive.features.3"
+  },
+  "8a2382428813": {
+    "source": "Create QR codes for Drive files",
+    "text": "QR-codes maken voor Drive-bestanden",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.label"
+  },
+  "8370bc4cda2a": {
+    "source": "Select Google Drive files or folders and turn their share links into QR codes.",
+    "text": "Selecteer Google Drive-bestanden of -mappen en zet hun deellinks om in QR-codes.",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.description"
+  },
+  "da10407b5286": {
+    "source": "Import Drive images",
+    "text": "Drive-afbeeldingen importeren",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.label"
+  },
+  "59c5a97f949a": {
+    "source": "Browse images from Google Drive for QR code assets.",
+    "text": "Blader door afbeeldingen uit Google Drive voor je QR-code-elementen.",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.description"
+  },
+  "0e3009e878bc": {
+    "source": "Manual Drive URL",
+    "text": "Handmatige Drive-URL",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.label"
+  },
+  "b9ebefe72289": {
+    "source": "Accept a Google Drive file or folder URL without connecting an account.",
+    "text": "Accepteer de URL van een Google Drive-bestand of -map zonder een account te koppelen.",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.description"
+  },
+  "558b615970fc": {
+    "source": "Shorten links with your Bitly account, on bit.ly or your branded domain",
+    "text": "Verkort links met je Bitly-account, op bit.ly of je eigen domein",
+    "status": "machine",
+    "context": "integrations.bitly.description"
+  },
+  "76cb47909be2": {
+    "source": "Create Bitly links from the QR editor",
+    "text": "Bitly-links maken vanuit de QR-editor",
+    "status": "machine",
+    "context": "integrations.bitly.features.0"
+  },
+  "886d1f44eacb": {
+    "source": "Pick an existing Bitly link",
+    "text": "Een bestaande Bitly-link kiezen",
+    "status": "machine",
+    "context": "integrations.bitly.features.1"
+  },
+  "eaed48c5cd33": {
+    "source": "Branded short domains",
+    "text": "Eigen korte domeinen",
+    "status": "machine",
+    "context": "integrations.bitly.features.2"
+  },
+  "4f4764d59ad7": {
+    "source": "Groups and domains in settings",
+    "text": "Groepen en domeinen in instellingen",
+    "status": "machine",
+    "context": "integrations.bitly.features.3"
+  },
+  "a61211e73ddd": {
+    "source": "Shorten with Bitly",
+    "text": "Verkorten met Bitly",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.label"
+  },
+  "5823fbbc9e9f": {
+    "source": "Create a Bitly link for a QR code's URL, or reuse one you already have.",
+    "text": "Maak een Bitly-link voor de URL van een QR-code, of hergebruik een link die je al hebt.",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.description"
+  },
+  "d79095eb5bde": {
+    "source": "Generic access token",
+    "text": "Generic access token",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.label"
+  },
+  "4c59ab11b26a": {
+    "source": "In Bitly, open Settings → Developer settings → API, enter your password and copy the generated access token.",
+    "text": "Ga in Bitly naar Settings → Developer settings → API, voer je wachtwoord in en kopieer de gegenereerde access token.",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.helpText"
+  },
+  "974443dce3c9": {
+    "source": "Shorten links with your Rebrandly account on your branded domains",
+    "text": "Verkort links met je Rebrandly-account op je eigen merkdomeinen",
+    "status": "machine",
+    "context": "integrations.rebrandly.description"
+  },
+  "8af214abc025": {
+    "source": "Create Rebrandly links from the QR editor",
+    "text": "Maak Rebrandly-links aan vanuit de QR-editor",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.0"
+  },
+  "81dd350b1c83": {
+    "source": "Pick an existing Rebrandly link",
+    "text": "Kies een bestaande Rebrandly-link",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.1"
+  },
+  "4d7d6b2e37f2": {
+    "source": "Branded domains and custom slashtags",
+    "text": "Merkdomeinen en eigen slashtags",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.2"
+  },
+  "b42c91f25a6d": {
+    "source": "Shorten with Rebrandly",
+    "text": "Verkorten met Rebrandly",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.label"
+  },
+  "832975c094d8": {
+    "source": "Create a branded Rebrandly link for a QR code's URL, or reuse one you already have.",
+    "text": "Maak een Rebrandly-link met je eigen merk voor de URL van een QR-code, of hergebruik een link die je al hebt.",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.description"
+  },
+  "16f0ee47f993": {
+    "source": "API key",
+    "text": "API-sleutel",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.label"
+  },
+  "140c5c95aa84": {
+    "source": "In Rebrandly, open Account → API keys, click New API key and copy it.",
+    "text": "Open in Rebrandly Account → API keys, klik op New API key en kopieer de sleutel.",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.helpText"
+  },
+  "695ca06f886b": {
+    "source": "Shorten links with your Short.io account on your own domain",
+    "text": "Verkort links met je Short.io-account op je eigen domein",
+    "status": "machine",
+    "context": "integrations.short-io.description"
+  },
+  "cc73bfe6fde3": {
+    "source": "Create Short.io links from the QR editor",
+    "text": "Maak Short.io-links aan vanuit de QR-editor",
+    "status": "machine",
+    "context": "integrations.short-io.features.0"
+  },
+  "c1dcc6b84209": {
+    "source": "Pick an existing Short.io link",
+    "text": "Kies een bestaande Short.io-link",
+    "status": "machine",
+    "context": "integrations.short-io.features.1"
+  },
+  "002ffed78d23": {
+    "source": "Choose which of your domains new links use",
+    "text": "Kies welk van je domeinen nieuwe links gebruiken",
+    "status": "machine",
+    "context": "integrations.short-io.features.2"
+  },
+  "a705830be6d5": {
+    "source": "Shorten with Short.io",
+    "text": "Verkorten met Short.io",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.label"
+  },
+  "52d9a8cf62b1": {
+    "source": "Create a Short.io link on your domain for a QR code's URL, or reuse one you already have.",
+    "text": "Maak een Short.io-link op je domein voor de URL van een QR-code, of hergebruik een link die je al hebt.",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.description"
+  },
+  "b2b13b4fb132": {
+    "source": "Secret API key",
+    "text": "Geheime API-sleutel",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.label"
+  },
+  "009d591c9489": {
+    "source": "In Short.io, open Integrations & API → API, click Create API key, keep it a secret (private) key and copy it.",
+    "text": "Open in Short.io Integrations & API → API, klik op Create API key, laat het een geheime (private) sleutel blijven en kopieer de sleutel.",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.helpText"
+  },
+  "f1413247c1a0": {
+    "source": "Import your Uniqode dynamic codes and point them at their new QRdx codes",
+    "text": "Importeer je dynamische Uniqode-codes en laat ze verwijzen naar hun nieuwe QRdx-codes",
+    "status": "machine",
+    "context": "integrations.uniqode.description"
+  },
+  "a435f8a0b371": {
+    "source": "Import dynamic website codes from Codes → Import",
+    "text": "Importeer dynamische websitecodes via Codes → Import",
+    "status": "machine",
+    "context": "integrations.uniqode.features.0"
+  },
+  "f58565b30149": {
+    "source": "Point old Uniqode codes at their new QRdx codes, with undo",
+    "text": "Laat oude Uniqode-codes verwijzen naar hun nieuwe QRdx-codes, met ongedaan maken",
+    "status": "machine",
+    "context": "integrations.uniqode.features.1"
+  },
+  "018e77bfcc34": {
+    "source": "In Uniqode, open API in the left sidebar and copy your API key. Uniqode's API comes with the Core plan and above, for Owners and Admins.",
+    "text": "Open in Uniqode API in de linkerzijbalk en kopieer je API-sleutel. De API van Uniqode zit in het Core-abonnement en hoger, voor Owners en Admins.",
+    "status": "machine",
+    "context": "integrations.uniqode.apiKey.helpText"
+  },
+  "bce852d540ed": {
+    "source": "Pick a Dropbox file or folder and encode its shared link",
+    "text": "Kies een Dropbox-bestand of -map en codeer de gedeelde link",
+    "status": "machine",
+    "context": "integrations.dropbox.description"
+  },
+  "6a82f408d69a": {
+    "source": "Browse folders and search your Dropbox",
+    "text": "Blader door mappen en zoek in je Dropbox",
+    "status": "machine",
+    "context": "integrations.dropbox.features.0"
+  },
+  "115aa2cab849": {
+    "source": "Creates a shared link, or reuses the existing one",
+    "text": "Maakt een gedeelde link aan of gebruikt de bestaande opnieuw",
+    "status": "machine",
+    "context": "integrations.dropbox.features.1"
+  },
+  "1e1b1b8e85c2": {
+    "source": "Direct file links for PDF, audio and download blocks",
+    "text": "Directe bestandslinks voor PDF-, audio- en downloadblokken",
+    "status": "machine",
+    "context": "integrations.dropbox.features.2"
+  },
+  "166ce420fb22": {
+    "source": "Pick from Dropbox",
+    "text": "Kiezen uit Dropbox",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.label"
+  },
+  "5814b0a609d1": {
+    "source": "Browse or search Dropbox, then use the file's shared link as the QR code's URL or a page's file.",
+    "text": "Blader door Dropbox of zoek erin en gebruik de gedeelde link van het bestand als URL van de QR-code of als bestand van een pagina.",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.description"
+  },
+  "c11f80465260": {
+    "source": "Pick a OneDrive or SharePoint file and encode a view-only sharing link",
+    "text": "Kies een OneDrive- of SharePoint-bestand en codeer een deellink om alleen te bekijken",
+    "status": "machine",
+    "context": "integrations.onedrive.description"
+  },
+  "e01a26f921cd": {
+    "source": "Personal OneDrive and OneDrive for Business",
+    "text": "Persoonlijke OneDrive en OneDrive for Business",
+    "status": "machine",
+    "context": "integrations.onedrive.features.0"
+  },
+  "392d94c0bb32": {
+    "source": "Creates a view-only “Anyone with the link” link",
+    "text": "Maakt een “Anyone with the link”-link aan om alleen te bekijken",
+    "status": "machine",
+    "context": "integrations.onedrive.features.1"
+  },
+  "a4b9da214de6": {
+    "source": "Falls back to an organization link when your admin requires it",
+    "text": "Valt terug op een organisatielink als je beheerder dat vereist",
+    "status": "machine",
+    "context": "integrations.onedrive.features.2"
+  },
+  "de836523383b": {
+    "source": "Pick from OneDrive",
+    "text": "Kies uit OneDrive",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.label"
+  },
+  "e7ccb690d381": {
+    "source": "Browse or search OneDrive, then use a view-only sharing link as the QR code's URL.",
+    "text": "Blader of zoek in OneDrive en gebruik een deellink met alleen-lezen toegang als URL van de QR-code.",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.description"
+  },
+  "0f4bedd4db46": {
+    "source": "Pick a Notion page you shared with QRdx and encode its public link",
+    "text": "Kies een Notion-pagina die je met QRdx hebt gedeeld en codeer de openbare link",
+    "status": "machine",
+    "context": "integrations.notion.description"
+  },
+  "2a527ddd31ac": {
+    "source": "Search pages you shared with QRdx",
+    "text": "Zoek pagina's die je met QRdx hebt gedeeld",
+    "status": "machine",
+    "context": "integrations.notion.features.0"
+  },
+  "e816509dea93": {
+    "source": "Uses the page's “Publish to web” link",
+    "text": "Gebruikt de link van “Publish to web” van de pagina",
+    "status": "machine",
+    "context": "integrations.notion.features.1"
+  },
+  "570c462b8e97": {
+    "source": "Tells you when a page isn't published yet",
+    "text": "Laat weten als een pagina nog niet is gepubliceerd",
+    "status": "machine",
+    "context": "integrations.notion.features.2"
+  },
+  "06486e914ac9": {
+    "source": "Pick a Notion page",
+    "text": "Kies een Notion-pagina",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.label"
+  },
+  "65816e094589": {
+    "source": "Search the pages you shared with QRdx and use the page's public link as the QR code's URL.",
+    "text": "Zoek in de pagina's die je met QRdx hebt gedeeld en gebruik de openbare link van de pagina als URL van de QR-code.",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.description"
+  },
+  "f107ed658249": {
+    "source": "Turn your Stripe Payment Links into QR codes in one click",
+    "text": "Maak met één klik QR-codes van je Stripe Payment Links",
+    "status": "machine",
+    "context": "integrations.stripe.description"
+  },
+  "c1a40558b4e7": {
+    "source": "Active Payment Links with name, amount and currency",
+    "text": "Actieve Payment Links met naam, bedrag en valuta",
+    "status": "machine",
+    "context": "integrations.stripe.features.0"
+  },
+  "8dc79eaeba20": {
+    "source": "Read-only restricted key (Payment Links: Read)",
+    "text": "Beperkte sleutel, alleen-lezen (Payment Links: Read)",
+    "status": "machine",
+    "context": "integrations.stripe.features.1"
+  },
+  "077536610739": {
+    "source": "Test-mode keys are labeled",
+    "text": "Sleutels in testmodus krijgen een label",
+    "status": "machine",
+    "context": "integrations.stripe.features.2"
+  },
+  "82798ab5d757": {
+    "source": "Pick a payment link",
+    "text": "Kies een betaallink",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.label"
+  },
+  "05d3fe2a7a96": {
+    "source": "List your active Payment Links with their price and make a QR code that opens checkout.",
+    "text": "Toon je actieve Payment Links met hun prijs en maak een QR-code die de checkout opent.",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.description"
+  },
+  "222329e63b52": {
+    "source": "Restricted API key",
+    "text": "Beperkte API-sleutel",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.label"
+  },
+  "ea9ae44e99fd": {
+    "source": "Create a restricted key with Payment Links set to Read and every other permission set to None.",
+    "text": "Maak een beperkte sleutel aan met Payment Links op Read en alle andere rechten op None.",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.helpText"
+  },
+  "b5274d51a714": {
+    "source": "Pick a Cal.com event type and make a booking QR code",
+    "text": "Kies een Cal.com-gebeurtenistype en maak een QR-code voor boekingen",
+    "status": "machine",
+    "context": "integrations.calcom.description"
+  },
+  "fb758ef8364f": {
+    "source": "Event types with their length",
+    "text": "Gebeurtenistypes met hun duur",
+    "status": "machine",
+    "context": "integrations.calcom.features.0"
+  },
+  "2c6ce26282d9": {
+    "source": "Booking page URLs, ready to encode",
+    "text": "URL's van boekingspagina's, klaar om te coderen",
+    "status": "machine",
+    "context": "integrations.calcom.features.1"
+  },
+  "d88e6d61f9be": {
+    "source": "Hidden event types are skipped",
+    "text": "Verborgen gebeurtenistypes worden overgeslagen",
+    "status": "machine",
+    "context": "integrations.calcom.features.2"
+  },
+  "1ea8d211d94d": {
+    "source": "Pick an event type",
+    "text": "Kies een gebeurtenistype",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.label"
+  },
+  "45ab4168e878": {
+    "source": "List your event types and encode the booking page, so a scan opens your calendar.",
+    "text": "Toon je gebeurtenistypes en codeer de boekingspagina, zodat een scan je agenda opent.",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.description"
+  },
+  "eff7f8a10ceb": {
+    "source": "In Cal.com, open Settings → Developer → API keys, create a key and copy it (it is shown once).",
+    "text": "Ga in Cal.com naar Settings → Developer → API keys, maak een sleutel aan en kopieer die (hij wordt maar één keer getoond).",
+    "status": "machine",
+    "context": "integrations.calcom.apiKey.helpText"
+  },
+  "dd7f1cae1c74": {
+    "source": "Pick a Calendly event type and make a scheduling QR code",
+    "text": "Kies een Calendly-gebeurtenistype en maak een QR-code om afspraken in te plannen",
+    "status": "machine",
+    "context": "integrations.calendly.description"
+  },
+  "297b1faf29d1": {
+    "source": "Active event types with their length",
+    "text": "Actieve gebeurtenistypes met hun duur",
+    "status": "machine",
+    "context": "integrations.calendly.features.0"
+  },
+  "4f2c5299dfc9": {
+    "source": "Scheduling URLs, ready to encode",
+    "text": "Planning-URL's, klaar om te coderen",
+    "status": "machine",
+    "context": "integrations.calendly.features.1"
+  },
+  "b74d0c5b3a47": {
+    "source": "Read-only access (users:read, event_types:read)",
+    "text": "Alleen-lezen toegang (users:read, event_types:read)",
+    "status": "machine",
+    "context": "integrations.calendly.features.2"
+  },
+  "d5b5e1a8917b": {
+    "source": "List your active event types and encode the scheduling link, so a scan opens your booking page.",
+    "text": "Toon je actieve gebeurtenistypes en codeer de planningslink, zodat een scan je boekingspagina opent.",
+    "status": "machine",
+    "context": "integrations.calendly.capabilities.0.description"
+  },
+  "843d62c9066a": {
+    "source": "Make QR codes for your Shopify products, one or all at once",
+    "text": "Maak QR-codes voor je Shopify-producten, één voor één of allemaal tegelijk",
+    "status": "machine",
+    "context": "integrations.shopify.description"
+  },
+  "9ab61d2f6225": {
+    "source": "Active products with image and price",
+    "text": "Actieve producten met afbeelding en prijs",
+    "status": "machine",
+    "context": "integrations.shopify.features.0"
+  },
+  "4fd7e56d736e": {
+    "source": "Online Store product URLs (your primary domain)",
+    "text": "Productlinks van de Online Store (je primaire domein)",
+    "status": "machine",
+    "context": "integrations.shopify.features.1"
+  },
+  "d10ebb3cd3f9": {
+    "source": "Bulk: download a CSV for the QR code importer",
+    "text": "Bulk: download een CSV voor de QR-code-importer",
+    "status": "machine",
+    "context": "integrations.shopify.features.2"
+  },
+  "f5c8cc8860bf": {
+    "source": "Pick a product",
+    "text": "Kies een product",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.label"
+  },
+  "6149ac0d3915": {
+    "source": "Search your active products with their image and price, and encode the product's page on your store.",
+    "text": "Zoek in je actieve producten met afbeelding en prijs en codeer de productpagina in je winkel.",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.description"
+  },
+  "93c45a353a02": {
+    "source": "Admin API access token",
+    "text": "Admin API-toegangstoken",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.label"
+  },
+  "abbfafaf7c6f": {
+    "source": "Create an app with the read_products scope for your store, install it, then paste your store domain and its credentials.",
+    "text": "Maak voor je winkel een app aan met de scope read_products, installeer die en plak daarna je winkeldomein en de bijbehorende inloggegevens.",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.helpText"
+  },
+  "b9d85af6537d": {
+    "source": "Paste any YouTube link: videos, Shorts, playlists and channels are cleaned up with a preview",
+    "text": "Plak een YouTube-link: video's, Shorts, afspeellijsten en kanalen worden opgeschoond en krijgen een voorbeeld",
+    "status": "machine",
+    "context": "integrations.youtube.description"
+  },
+  "658c2aa177d5": {
+    "source": "youtu.be, Shorts, live, embed and YouTube Music links",
+    "text": "youtu.be-, Shorts-, live-, embed- en YouTube Music-links",
+    "status": "machine",
+    "context": "integrations.youtube.features.0"
+  },
+  "986669b66c56": {
+    "source": "Keeps timestamps and playlists, drops tracking parameters",
+    "text": "Behoudt tijdstempels en afspeellijsten, verwijdert trackingparameters",
+    "status": "machine",
+    "context": "integrations.youtube.features.1"
+  },
+  "a6aa68a0dea2": {
+    "source": "Title and thumbnail preview",
+    "text": "Voorbeeld van titel en thumbnail",
+    "status": "machine",
+    "context": "integrations.youtube.features.2"
+  },
+  "aba6e03b42a7": {
+    "source": "Smart YouTube links",
+    "text": "Slimme YouTube-links",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.label"
+  },
+  "b4eb5e305d45": {
+    "source": "Recognizes youtu.be, Shorts, live, embed, music.youtube.com and timestamp links, removes tracking and previews the title and thumbnail.",
+    "text": "Herkent youtu.be-, Shorts-, live-, embed-, music.youtube.com- en tijdstempellinks, verwijdert tracking en toont een voorbeeld van de titel en thumbnail.",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.description"
+  },
+  "0fc5c92ab780": {
+    "source": "Your channel's videos",
+    "text": "Video's van je kanaal",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.label"
+  },
+  "59f080ad0df8": {
+    "source": "Name your channel and pick one of its latest uploads (when this server has a YouTube Data API key).",
+    "text": "Geef de naam van je kanaal op en kies een van de nieuwste uploads (als deze server een YouTube Data API-sleutel heeft).",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.description"
+  },
+  "ca7fb30bd0b9": {
+    "source": "Paste any Spotify link or URI: songs, albums, artists, playlists and podcasts get a clean link and preview",
+    "text": "Plak een Spotify-link of URI: nummers, albums, artiesten, afspeellijsten en podcasts krijgen een nette link en een voorbeeld",
+    "status": "machine",
+    "context": "integrations.spotify.description"
+  },
+  "4101ad3eabbe": {
+    "source": "Songs, albums, artists, playlists, podcasts and audiobooks",
+    "text": "Nummers, albums, artiesten, afspeellijsten, podcasts en luisterboeken",
+    "status": "machine",
+    "context": "integrations.spotify.features.0"
+  },
+  "63f3c79f915a": {
+    "source": "open.spotify.com, /intl-xx/ and embed links, spotify: URIs",
+    "text": "open.spotify.com-, /intl-xx/- en embed-links, spotify: URI's",
+    "status": "machine",
+    "context": "integrations.spotify.features.1"
+  },
+  "7dd5d80a2922": {
+    "source": "Title and cover preview",
+    "text": "Voorbeeld van titel en cover",
+    "status": "machine",
+    "context": "integrations.spotify.features.2"
+  },
+  "5a71016d62ab": {
+    "source": "Smart Spotify links",
+    "text": "Slimme Spotify-links",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.label"
+  },
+  "cecb90f269c0": {
+    "source": "Recognizes open.spotify.com links (also /intl-xx/ and embeds) and spotify: URIs, removes tracking and previews the title and cover.",
+    "text": "Herkent open.spotify.com-links (ook /intl-xx/ en embeds) en spotify: URI's, verwijdert tracking en toont een voorbeeld van de titel en cover.",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.description"
+  },
+  "73f91221eb2f": {
+    "source": "Your playlists",
+    "text": "Je afspeellijsten",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.label"
+  },
+  "ed878c236184": {
+    "source": "Paste your profile link and pick one of your public playlists (when this server has Spotify app credentials).",
+    "text": "Plak de link naar je profiel en kies een van je openbare afspeellijsten (als deze server Spotify-appgegevens heeft).",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.description"
+  },
+  "9e2658346a1c": {
+    "source": "Export scans and form responses to a new Google Sheet, and keep scans in sync",
+    "text": "Exporteer scans en formulierreacties naar een nieuwe Google Sheet en houd scans gesynchroniseerd",
+    "status": "machine",
+    "context": "integrations.google-sheets.description"
+  },
+  "a15a10d7ab74": {
+    "source": "New spreadsheet per export, owned by your Google account",
+    "text": "Nieuwe spreadsheet per export, eigendom van je Google-account",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.0"
+  },
+  "a877008123ea": {
+    "source": "Keep in sync: new scans appended in batches, never one call per scan",
+    "text": "Gesynchroniseerd houden: nieuwe scans worden in batches toegevoegd, nooit één aanroep per scan",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.1"
+  },
+  "2b1950268c62": {
+    "source": "Retries with backoff and no duplicate rows",
+    "text": "Nieuwe pogingen met backoff en geen dubbele rijen",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.2"
+  },
+  "74e42c4b89f6": {
+    "source": "Scans to a sheet",
+    "text": "Scans naar een sheet",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.label"
+  },
+  "7dd8192e4a96": {
+    "source": "Export the scans of one code or all codes to a new sheet (time, code, country, city, device, OS, browser, referrer, language), then optionally append new scans in batches.",
+    "text": "Exporteer de scans van één code of van alle codes naar een nieuwe sheet (tijd, code, land, stad, apparaat, besturingssysteem, browser, verwijzer, taal) en voeg daarna eventueel nieuwe scans in batches toe.",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.description"
+  },
+  "fd2b0b5e9e3f": {
+    "source": "Form responses to a sheet",
+    "text": "Formulierreacties naar een sheet",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.label"
+  },
+  "3ebb9a9e188f": {
+    "source": "Export a hosted page's form responses to a new sheet, one column per question.",
+    "text": "Exporteer de formulierreacties van een gehoste pagina naar een nieuwe sheet, met één kolom per vraag.",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.description"
+  },
+  "1447f1c70ea0": {
+    "source": "Add QRdx to a Slack channel and get scan milestones, form responses and code changes there",
+    "text": "Voeg QRdx toe aan een Slack-kanaal en ontvang daar scanmijlpalen, formulierreacties en codewijzigingen",
+    "status": "machine",
+    "context": "integrations.slack.description"
+  },
+  "0915e26fdb6b": {
+    "source": "Add to Slack instead of pasting a webhook URL",
+    "text": "Toevoegen aan Slack in plaats van een webhook-URL te plakken",
+    "status": "machine",
+    "context": "integrations.slack.features.0"
+  },
+  "437c2c2b49e6": {
+    "source": "Same alerts as pasted webhooks: milestones, form responses, code changes",
+    "text": "Dezelfde meldingen als geplakte webhooks: mijlpalen, formulierreacties, codewijzigingen",
+    "status": "machine",
+    "context": "integrations.slack.features.1"
+  },
+  "30bdc84f2f12": {
+    "source": "Only the incoming-webhook permission",
+    "text": "Alleen de incoming-webhook-machtiging",
+    "status": "machine",
+    "context": "integrations.slack.features.2"
+  },
+  "7f0f2f7e6498": {
+    "source": "Alerts in a channel",
+    "text": "Meldingen in een kanaal",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.label"
+  },
+  "a9578ed5fac8": {
+    "source": "Pick a channel in Slack; QRdx posts the alerts you choose in Settings → Notifications.",
+    "text": "Kies een kanaal in Slack; QRdx plaatst de meldingen die je kiest in Settings → Notifications.",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.description"
+  },
+  "5b95d38caf47": {
+    "source": "Create or update a HubSpot contact for every form response on your hosted pages",
+    "text": "Maak of werk een HubSpot-contact bij voor elke formulierreactie op je gehoste pagina's",
+    "status": "machine",
+    "context": "integrations.hubspot.description"
+  },
+  "9d7de62b0c76": {
+    "source": "Upsert by email: no duplicate contacts",
+    "text": "Upsert op e-mailadres: geen dubbele contacten",
+    "status": "machine",
+    "context": "integrations.hubspot.features.0"
+  },
+  "fea5e9e30891": {
+    "source": "Field mapping with suggested defaults",
+    "text": "Veldtoewijzing met voorgestelde standaardwaarden",
+    "status": "machine",
+    "context": "integrations.hubspot.features.1"
+  },
+  "f4887bf57cf9": {
+    "source": "Batched, retried with backoff, last sync shown in settings",
+    "text": "In batches, opnieuw geprobeerd met backoff, laatste sync zichtbaar in de instellingen",
+    "status": "machine",
+    "context": "integrations.hubspot.features.2"
+  },
+  "9b4766015f1c": {
+    "source": "Form responses to contacts",
+    "text": "Formulierreacties naar contacten",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.label"
+  },
+  "42d4f580c05f": {
+    "source": "Each new response upserts a contact by email, with the fields you map (email, name and phone are suggested).",
+    "text": "Elke nieuwe reactie voert een upsert van een contact uit op e-mailadres, met de velden die je toewijst (e-mail, naam en telefoon worden voorgesteld).",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.description"
+  },
+  "e02ca336c947": {
+    "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
+    "text": "Voeg Mailchimp-audiencontacten toe of werk ze bij vanuit formulierreacties, met tags en toestemming",
+    "status": "machine",
+    "context": "integrations.mailchimp.description"
+  },
+  "163146953adc": {
+    "source": "Pick the audience and tags",
+    "text": "Kies de audience en tags",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.0"
+  },
+  "5a40c6a1a741": {
+    "source": "Consent: subscribed only with a ticked checkbox, otherwise double opt-in",
+    "text": "Toestemming: alleen aangemeld met een aangevinkt selectievakje, anders double opt-in",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "Meldt mensen die zich hebben afgemeld nooit opnieuw aan",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "3869c32ab373": {
+    "source": "Form responses to an audience",
+    "text": "Formulierreacties naar een audience",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.label"
+  },
+  "7a3ed58a319a": {
+    "source": "Each new response adds or updates a member of the audience you choose, with your tags. Only answered, mapped questions are sent, and a consent checkbox decides who is subscribed.",
+    "text": "Elke nieuwe reactie voegt een contact toe aan of werkt een contact bij in de audience die je kiest, met jouw tags. Alleen beantwoorde, toegewezen vragen worden verstuurd en een selectievakje voor toestemming bepaalt wie wordt aangemeld.",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.description"
+  },
+  "c6423c5e3ad5": {
+    "source": "Create or update a Pipedrive person for every form response on your hosted pages, and optionally a lead for each one",
+    "text": "Maak of werk een Pipedrive-persoon bij voor elke formulierreactie op je gehoste pagina's, en op wens ook een lead voor elke reactie",
+    "status": "machine",
+    "context": "integrations.pipedrive.description"
+  },
+  "b09e551b85f9": {
+    "source": "Persons found by email: no duplicate persons",
+    "text": "Personen gevonden via e-mailadres: geen dubbele personen",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.0"
+  },
+  "3e5b3a129ddc": {
+    "source": "Optional lead for every response, never created twice on a retry",
+    "text": "Optionele lead voor elke reactie, bij een nieuwe poging nooit twee keer aangemaakt",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.1"
+  },
+  "5d304dafaecf": {
+    "source": "Form responses to persons and leads",
+    "text": "Formulierreacties naar personen en leads",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.label"
+  },
+  "dd1e0836da0a": {
+    "source": "Each new response creates or updates a person found by email, with the fields you map (email, name and phone are suggested), and can add a lead linked to that person.",
+    "text": "Elke nieuwe reactie maakt een persoon aan of werkt die bij, gevonden via e-mailadres, met de velden die je toewijst (e-mail, naam en telefoon worden voorgesteld), en kan een lead toevoegen die aan die persoon is gekoppeld.",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.description"
+  },
+  "dc0e471c87b1": {
+    "source": "Send every scan and form response to a Segment source as a Track event",
+    "text": "Stuur elke scan en formulierreactie als Track-event naar een Segment-source",
+    "status": "machine",
+    "context": "integrations.segment.description"
+  },
+  "3eece667d746": {
+    "source": "Event names you choose, for scans and for form responses",
+    "text": "Zelf gekozen eventnamen, voor scans en voor formulierreacties",
+    "status": "machine",
+    "context": "integrations.segment.features.0"
+  },
+  "af59acf39457": {
+    "source": "US or EU workspaces",
+    "text": "Workspaces in de VS of de EU",
+    "status": "machine",
+    "context": "integrations.segment.features.1"
+  },
+  "8881f363ce73": {
+    "source": "Batched and retried with backoff, a stable messageId on every event, last sync shown in settings",
+    "text": "In batches verstuurd en opnieuw geprobeerd met backoff, een stabiele messageId bij elk event, laatste synchronisatie zichtbaar in de instellingen",
+    "status": "machine",
+    "context": "integrations.segment.features.2"
+  },
+  "d78547ee720f": {
+    "source": "Scans as Track events",
+    "text": "Scans als Track-events",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.label"
+  },
+  "d0f37bdc94f6": {
+    "source": "Each scan of the workspace's codes becomes a Track call with the code, country, region, city, device, OS, browser, referrer, language, A/B variant and whether it was a QR scan or an NFC tap.",
+    "text": "Elke scan van de codes in de workspace wordt een Track-call met de code, het land, de regio, de stad, het apparaat, het besturingssysteem, de browser, de referrer, de taal, de A/B-variant en of het een QR-scan of een NFC-tik was.",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.description"
+  },
+  "6c59444d2d84": {
+    "source": "Form responses as Track events",
+    "text": "Formulierreacties als Track-events",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.label"
+  },
+  "96a031b68a34": {
+    "source": "Each form response on the workspace's hosted pages becomes a Track call with the page, the form and every answered question.",
+    "text": "Elke formulierreactie op de gehoste pagina's van de workspace wordt een Track-call met de pagina, het formulier en elke beantwoorde vraag.",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.description"
+  },
+  "4fea45c10657": {
+    "source": "Write key",
+    "text": "Write key",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.label"
+  },
+  "8747e0eb3671": {
+    "source": "In Segment, add an HTTP API source, open its Settings → API Keys and copy the write key.",
+    "text": "Voeg in Segment een HTTP API-bron toe, open de Settings → API Keys ervan en kopieer de write key.",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.helpText"
+  },
+  "c969db0a9b79": {
+    "source": "Create or update a Zoho CRM lead for every form response on your hosted pages",
+    "text": "Maak of werk een Zoho CRM-lead bij voor elke formulierreactie op je gehoste pagina's",
+    "status": "machine",
+    "context": "integrations.zoho-crm.description"
+  },
+  "5aacfd50ebe7": {
+    "source": "Leads matched by email: no duplicate leads",
+    "text": "Leads worden op e-mailadres gekoppeld: geen dubbele leads",
+    "status": "machine",
+    "context": "integrations.zoho-crm.features.0"
+  },
+  "77dca23eee27": {
+    "source": "Form responses to leads",
+    "text": "Formulierreacties naar leads",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.label"
+  },
+  "a71d2453fe7d": {
+    "source": "Each new response creates a lead, or updates the lead with the same email, with the fields you map (email, name and phone are suggested).",
+    "text": "Elke nieuwe reactie maakt een lead aan, of werkt de lead met hetzelfde e-mailadres bij, met de velden die je koppelt (e-mail, naam en telefoonnummer worden voorgesteld).",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.description"
   }
 }

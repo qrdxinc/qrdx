@@ -15,14 +15,9 @@ import {
   loadSourcePage,
 } from "@/lib/data-connections/client";
 
-const WHERE: Record<string, string> = {
-  stripe:
-    "Dashboard → New code (in the editor's URL type, it's under Use a link from…)",
-  calendly:
-    "Dashboard → New code (in the editor's URL type, it's under Use a link from…)",
-  shopify:
-    "Dashboard → New code (in the editor's URL type, it's under Use a link from…)",
-  calcom: "the Cal.com type in the editor",
+/** Where the picker is, by slug (sourcePreview messages); the editor's URL type otherwise. */
+const WHERE: Record<string, "whereCalcom"> = {
+  calcom: "whereCalcom",
 };
 
 /** What the picker will offer, plus Shopify's bulk CSV. */
@@ -31,6 +26,7 @@ export function SourcePreview({ slug, name }: { slug: string; name: string }) {
   const inWorkspace = useWorkspaceHref();
   const [items, setItems] = useState<SourceItem[] | null>(null);
   const [more, setMore] = useState(false);
+  /** Why the items didn't load; "" when the error had no words of its own */
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -43,9 +39,7 @@ export function SourcePreview({ slug, name }: { slug: string; name: string }) {
       })
       .catch((err) => {
         if (cancelled) return;
-        setError(
-          err instanceof DataConnectionError ? err.message : "Couldn't load.",
-        );
+        setError(err instanceof DataConnectionError ? err.message : "");
         setItems([]);
       });
     return () => {
@@ -61,7 +55,7 @@ export function SourcePreview({ slug, name }: { slug: string; name: string }) {
           <p className="text-muted-foreground text-sm text-pretty">
             {t.rich("chooseFromYourAccountName", {
               name,
-              value: WHERE[slug],
+              value: t(WHERE[slug] ?? "whereEditor"),
               span: (chunks) => (
                 <span className="text-foreground">{chunks}</span>
               ),
@@ -94,9 +88,9 @@ export function SourcePreview({ slug, name }: { slug: string; name: string }) {
         <div className="flex justify-center p-6">
           <ModuleWave aria-hidden className="size-5 text-muted-foreground" />
         </div>
-      ) : error ? (
+      ) : error !== null ? (
         <p className="rounded-md bg-muted p-3 text-muted-foreground text-sm text-pretty">
-          {error}
+          {error || t("couldntLoad")}
         </p>
       ) : items.length === 0 ? (
         <p className="text-muted-foreground text-sm">{t("nothingToPickYet")}</p>

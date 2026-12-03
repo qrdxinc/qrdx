@@ -3916,7 +3916,28 @@
         "lastTry": "आखिरी कोशिश",
         "tryAttemptsOf8": " (कोशिश {attempts, number}/8)",
         "justNow": "अभी-अभी",
-        "inAMoment": "कुछ ही पल में"
+        "inAMoment": "कुछ ही पल में",
+        "never": "कभी नहीं",
+        "status": {
+          "idle": "नए डेटा का इंतज़ार",
+          "ok": "सिंक है",
+          "retrying": "फिर कोशिश जारी",
+          "failed": "रुका हुआ",
+          "failedAfterTries": "{count, number} बार असफल होने के बाद रुका",
+          "paused": "बंद"
+        },
+        "errors": {
+          "unauthorized": "कनेक्शन अस्वीकार हो गया; अकाउंट दोबारा कनेक्ट करें",
+          "forbidden": "अकाउंट इसकी अनुमति नहीं देता",
+          "not_found": "डेस्टिनेशन अब मौजूद नहीं है",
+          "rate_limited": "रेट लिमिट लग गई",
+          "server": "सर्विस में एरर आया",
+          "network": "सर्विस तक पहुँच नहीं हो सकी",
+          "bad_request": "रिक्वेस्ट अस्वीकार हो गई",
+          "conflict": "टकराव",
+          "upgrade_required": "पेड प्लान चाहिए",
+          "unexpected": "अनपेक्षित एरर"
+        }
       },
       "cloudFileButton": {
         "fromName": "{name} से",
@@ -4951,7 +4972,8 @@
           "connectWithYourLabel": "अपने {label} से कनेक्ट करें",
           "save": "सेव करें",
           "connect": "कनेक्ट करें",
-          "nameConnected": "{name} कनेक्ट हो गया"
+          "nameConnected": "{name} कनेक्ट हो गया",
+          "couldntConnect": "कनेक्ट नहीं हो सका। फिर से कोशिश करें।"
         },
         "connectedAccountPanel": {
           "account": "अकाउंट:",
@@ -4976,7 +4998,9 @@
           "restricted": "प्रतिबंधित",
           "defaultDomainSaved": "डिफ़ॉल्ट डोमेन सेव हो गया",
           "linkCopied": "लिंक कॉपी हो गया",
-          "couldntCopySelectTheLink": "कॉपी नहीं हो सका। लिंक चुनकर खुद कॉपी करें।"
+          "couldntCopySelectTheLink": "कॉपी नहीं हो सका। लिंक चुनकर खुद कॉपी करें।",
+          "couldntLoadDomains": "डोमेन लोड नहीं हो सके",
+          "couldntSaveDomain": "डोमेन सेव नहीं हो सका।"
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "वर्कस्पेस के कोड के हर स्कैन की एक नई स्प्रेडशीट (सबसे पुराना पहले, 50,000 तक): समय, कोड, देश, शहर, डिवाइस, OS, ब्राउज़र, रेफ़रर और भाषा। किसी एक कोड के लिए उसके पेज पर Export इस्तेमाल करें; फ़ॉर्म के जवाबों के लिए पेज की Responses स्क्रीन पर।",
@@ -5035,7 +5059,9 @@
           "loadMoreLinks": "और लिंक लोड करें",
           "loadingLinks": "लिंक लोड हो रहे हैं…",
           "tryAgain": "फिर कोशिश करें",
-          "thatsEveryLink": "बस, इतने ही लिंक हैं।"
+          "thatsEveryLink": "बस, इतने ही लिंक हैं।",
+          "archiveTitle": "{link} आर्काइव करें?",
+          "archiveBody": "यह इस सूची से हट जाएगा। Dub लिंक को रखता है, और आप उसे वहां से अनआर्काइव कर सकते हैं।"
         },
         "integrationDetail": {
           "connected": "कनेक्टेड",
@@ -5068,7 +5094,38 @@
           "nameDisconnected": "{name} डिस्कनेक्ट हो गया",
           "failedToDisconnectIntegration": "इंटीग्रेशन डिस्कनेक्ट नहीं हो सका",
           "connectNotFinished": "{name} का कनेक्शन पूरा नहीं हुआ",
-          "connectNotFinishedHint": "अगर साइन इन करने के बाद {name} ने अपना पेज दिखाया, तो यहाँ दोबारा कोशिश करें। तब तक आप {name} में साइन इन हो चुके होते हैं, इसलिए यह सीधे एक्सेस माँगने पर जाना चाहिए।"
+          "connectNotFinishedHint": "अगर साइन इन करने के बाद {name} ने अपना पेज दिखाया, तो यहाँ दोबारा कोशिश करें। तब तक आप {name} में साइन इन हो चुके होते हैं, इसलिए यह सीधे एक्सेस माँगने पर जाना चाहिए।",
+          "disconnectTitle": "{name} डिस्कनेक्ट करें?",
+          "disconnectBody": "QRdx इस कनेक्शन और इसके साथ सेव की गई सेटिंग्स को हटा देता है, और {name} का इस्तेमाल बंद कर देता है। जहां {name} इसे सपोर्ट करता है, वहां QRdx का एक्सेस भी रद्द कर दिया जाता है।",
+          "cancel": "रद्द करें",
+          "connectErrors": {
+            "unauthorized": "इंटीग्रेशन कनेक्ट करने के लिए आपको लॉग इन होना चाहिए",
+            "no_code": "ऑथराइज़ेशन कोड नहीं मिला",
+            "missing_verifier": "सिक्योरिटी वेरिफ़िकेशन विफल रहा",
+            "token_exchange_failed": "ऑथराइज़ेशन कोड एक्सचेंज नहीं हो सका",
+            "unexpected_error": "कोई अनपेक्षित त्रुटि हुई",
+            "plan_required": "Slack अलर्ट Business प्लान का हिस्सा हैं।",
+            "two_factor_required": "इस वर्कस्पेस के लिए टू-स्टेप वेरिफ़िकेशन ज़रूरी है। इसे सेटिंग्स में प्रोफ़ाइल और सिक्योरिटी के अंतर्गत चालू करें, फिर दोबारा कोशिश करें।",
+            "confirmation_required": "पहले पुष्टि करें कि यह आप ही हैं: यहां फिर से कोशिश करें, और {name} पर भेजने से पहले QRdx आपसे पूछेगा।",
+            "limit_reached": "उस वर्कस्पेस में पहले से {count, number} Slack या Discord चैनल हैं।",
+            "not_configured": "{name} अभी कनेक्ट नहीं किया जा सकता।",
+            "dev_disabled": "प्रोडक्शन के बाहर कनेक्टेड टूल्स को कॉल बंद रहते हैं।",
+            "provider_rejected": "{name} ने कनेक्शन पूरा नहीं किया। फिर से कोशिश करें।",
+            "rate_limited": "बहुत ज़्यादा कोशिशें हो गईं। एक मिनट रुकें और फिर से कोशिश करें।",
+            "slack_bot_cancelled": "बॉट Slack में नहीं जोड़ा गया।",
+            "slack_bot_failed": "Slack ने बॉट जोड़ना पूरा नहीं किया। फिर से कोशिश करें।",
+            "slack_bot_enterprise": "बॉट को एक बार में एक Slack वर्कस्पेस में जोड़ें, पूरे Enterprise Grid संगठन में नहीं।",
+            "slack_bot_unavailable": "QRdx बॉट अभी उपलब्ध नहीं है।"
+          },
+          "howTo": {
+            "keyCreate": "{name} में की बनाएं (ऊपर दिया गया लिंक)।",
+            "keyPaste": "इसे यहां पेस्ट करें। QRdx इसे {name} से जांचता है और एन्क्रिप्ट करके स्टोर करता है।",
+            "keyPasteFormat": "इसे यहां पेस्ट करें। QRdx इसका फ़ॉर्मैट जांचता है और एन्क्रिप्ट करके स्टोर करता है। {name} कोई भी की स्वीकार कर लेता है, इसलिए कनेक्ट होने के बाद एक टेस्ट इवेंट भेजें।",
+            "keyDisconnect": "कभी भी डिस्कनेक्ट करें; अगर आप की का इस्तेमाल नहीं करते, तो उसे {name} में भी डिलीट कर दें।",
+            "oauthStart": "{name} के साथ सुरक्षित साइन-इन शुरू करने के लिए {button} पर क्लिक करें।",
+            "oauthApprove": "QRdx जो एक्सेस मांगता है, उसे मंज़ूर करें। टोकन एन्क्रिप्ट करके रखे जाते हैं।",
+            "oauthReturn": "आप कनेक्ट होकर यहीं वापस आ जाते हैं, और जब चाहें डिस्कनेक्ट कर सकते हैं।"
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "फ़ॉर्म के जवाब {name} को भेजें",
@@ -5171,7 +5228,24 @@
           "apiKey": "API key",
           "save": "सेव करें",
           "connect": "कनेक्ट करें",
-          "nameConnected": "{name} कनेक्ट हो गया"
+          "nameConnected": "{name} कनेक्ट हो गया",
+          "couldntConnect": "कनेक्ट नहीं हो सका। फिर कोशिश करें।",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key।",
+              "two": "इसका नाम “QRdx” रखें। Payment Links को Read पर सेट करें; बाकी सब None पर रहने दें।",
+              "three": "की बनाएं और उसे यहां पेस्ट करें (rk_live_… या rk_test_…)।"
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add।",
+              "two": "इसका नाम “QRdx” रखें और एक्सपायरी चुनें (या कोई नहीं)। की कॉपी कर लें; यह सिर्फ़ एक बार दिखती है।"
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app।",
+              "two": "read_products स्कोप वाला एक वर्शन बनाएं, उसे रिलीज़ करें, फिर इस स्टोर पर इंस्टॉल करें।",
+              "three": "स्टोर का डोमेन और ऐप की क्लाइंट ID व सीक्रेट पेस्ट करें (Dev Dashboard → आपका ऐप → Settings)।"
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "चुनने के लिए तैयार",
@@ -5181,7 +5255,10 @@
           "nothingToPickYet": "अभी चुनने के लिए कुछ नहीं है।",
           "andMoreInThePicker": "और भी विकल्प पिकर में हैं।",
           "theCsvHasOneRow": "CSV में हर एक्टिव प्रोडक्ट (1,000 तक) की एक पंक्ति होती है, इम्पोर्टर के फ़ॉर्मैट में: डेस्टिनेशन, टाइटल, फ़ोल्डर और टैग। इसे इम्पोर्ट करके हर प्रोडक्ट के लिए डायनेमिक QR कोड बनाएँ।",
-          "openTitle": "{title} खोलें"
+          "openTitle": "{title} खोलें",
+          "whereEditor": "डैशबोर्ड → New code (एडिटर के URL टाइप में यह Use a link from… के नीचे है)",
+          "whereCalcom": "एडिटर में Cal.com टाइप",
+          "couldntLoad": "लोड नहीं हो सका।"
         },
         "page": {
           "integrations": "इंटीग्रेशन",
@@ -5198,11 +5275,49 @@
           "noIntegrationsMatchSearch": "“{search}” से मेल खाता कोई इंटीग्रेशन नहीं मिला।",
           "clearSearch": "सर्च हटाएँ",
           "searchIntegrations": "इंटीग्रेशन खोजें",
-          "openToDisconnectIt": "डिस्कनेक्ट करने के लिए खोलें।"
+          "openToDisconnectIt": "डिस्कनेक्ट करने के लिए खोलें।",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack, Discord और ईमेल अलर्ट",
+              "description": "स्कैन मील के पत्थर, फ़ॉर्म के जवाब और कोड में बदलाव, साथ में साप्ताहिक डाइजेस्ट।"
+            },
+            "webhooks": {
+              "title": "Webhooks, Zapier, Make और n8n",
+              "description": "स्कैन, फ़ॉर्म के जवाब और कोड में बदलाव अपने टूल्स में भेजें।"
+            },
+            "pixels": {
+              "title": "ट्रैकिंग पिक्सल",
+              "description": "होस्टेड पेज पर Google Analytics, Tag Manager, Meta, TikTok और LinkedIn।",
+              "descriptionWithoutTagManager": "होस्टेड पेज पर Google Analytics, Meta, TikTok और LinkedIn।"
+            },
+            "domains": {
+              "title": "कस्टम डोमेन",
+              "description": "अपने डायनेमिक कोड के शॉर्ट लिंक अपने डोमेन से चलाएं।"
+            },
+            "assistants": {
+              "title": "AI असिस्टेंट",
+              "description": "MCP के ज़रिए Claude, ChatGPT, Cursor और अन्य से QR कोड बनाएं।"
+            }
+          }
         },
         "loading": {
           "integrations": "इंटीग्रेशन",
           "connectThirdPartyServicesTo": "अपने QR कोड को बेहतर बनाने के लिए थर्ड-पार्टी सर्विस कनेक्ट करें"
+        },
+        "categories": {
+          "analytics": "एनालिटिक्स",
+          "storage": "स्टोरेज",
+          "assets": "एसेट्स",
+          "marketing": "मार्केटिंग",
+          "crm": "CRM",
+          "communication": "कम्युनिकेशन"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "मैनुअल URL",
+          "shortLinkProvider": "शॉर्ट लिंक",
+          "qrContentSource": "QR सोर्स",
+          "assetPicker": "एसेट पिकर",
+          "eventSink": "डेटा आउट"
         }
       },
       "notifications": {
@@ -8881,14 +8996,16 @@
       "pickDomain": "एक डोमेन चुनें।",
       "connectFirst": "पहले अकाउंट कनेक्ट करें।",
       "domainNotFound": "यह डोमेन आपके अकाउंट में नहीं है।",
-      "domainNotSaved": "डोमेन सेव नहीं हो सका। फिर कोशिश करें।"
+      "domainNotSaved": "डोमेन सेव नहीं हो सका। फिर कोशिश करें।",
+      "noApiKeys": "यह integration API keys इस्तेमाल नहीं करता।"
     },
     "slackBot": {
       "unavailable": "Slack के लिए QRdx बॉट यहाँ उपलब्ध नहीं है।",
       "signedOut": "इसे बदलने के लिए साइन इन करें।",
       "notAvailableYet": "यह अभी उपलब्ध नहीं है।",
       "rateLimited": "बहुत ज़्यादा कोशिशें। एक मिनट रुकें।",
-      "failed": "कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।"
+      "failed": "कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।",
+      "nothingToUnlink": "अनलिंक करने के लिए कुछ नहीं है।"
     },
     "oauthApps": {
       "signedOut": "OAuth ऐप्स मैनेज करने के लिए साइन इन करें।",

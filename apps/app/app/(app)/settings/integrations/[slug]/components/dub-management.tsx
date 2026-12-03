@@ -5,6 +5,15 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@repo/design-system/components/ui/alert";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@repo/design-system/components/ui/alert-dialog";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
@@ -102,6 +111,8 @@ export function DubManagement({ metadata }: DubManagementProps) {
   const [isAnalyticsLoading, setIsAnalyticsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [editingLinkId, setEditingLinkId] = React.useState<string | null>(null);
+  /** The link the archive dialog asks about */
+  const [archiving, setArchiving] = React.useState<DubLink | null>(null);
   const [editUrl, setEditUrl] = React.useState("");
 
   // The first page comes from fetchLinks; later ones load as the list
@@ -162,7 +173,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
 
         if (!response.ok) {
           const data = await response.json().catch(() => null);
-          throw new Error(data?.error || "Failed to load Dub analytics");
+          throw new Error(data?.error || t("dubAnalyticsAreUnavailableFor"));
         }
 
         const data = await response.json();
@@ -191,10 +202,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
   };
 
   const handleArchive = async (link: DubLink) => {
-    if (!confirm(`Archive ${link.domain}/${link.key}?`)) {
-      return;
-    }
-
+    setArchiving(null);
     const response = await apiFetch(
       `/api/integrations/dub/links?linkId=${encodeURIComponent(link.id)}`,
       { method: "DELETE" },
@@ -249,6 +257,32 @@ export function DubManagement({ metadata }: DubManagementProps) {
 
   return (
     <div className="rounded-xl border bg-card p-6 space-y-4">
+      {/* In the page's language, unlike the browser's own confirm() */}
+      <AlertDialog
+        onOpenChange={(open) => !open && setArchiving(null)}
+        open={archiving !== null}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {archiving &&
+                t("archiveTitle", {
+                  link: `${archiving.domain}/${archiving.key}`,
+                })}
+            </AlertDialogTitle>
+            <AlertDialogDescription>{t("archiveBody")}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+            <Button
+              onClick={() => archiving && handleArchive(archiving)}
+              variant="destructive"
+            >
+              {t("archive")}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <h2 className="text-base font-semibold">{t("dubLinks")}</h2>
@@ -400,7 +434,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
                       type="button"
                       variant="outline"
                       size="sm"
-                      onClick={() => handleArchive(link)}
+                      onClick={() => setArchiving(link)}
                     >
                       <Trash className="me-1.5 size-3.5" />
                       {t("archive")}

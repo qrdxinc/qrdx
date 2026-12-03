@@ -21,23 +21,12 @@ import { connectDataSourceAction } from "../../data-connection-actions";
 const linkClass =
   "inline-flex items-center gap-1 font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground";
 
-/** Key settings to pick in the provider, shown above the form. */
-const KEY_STEPS: Record<string, string[]> = {
-  stripe: [
-    "Stripe Dashboard → Developers → API keys → Create restricted key.",
-    "Name it “QRdx”. Set Payment Links to Read; leave everything else at None.",
-    "Create the key and paste it here (rk_live_… or rk_test_…).",
-  ],
-  calcom: [
-    "Cal.com → Settings → Developer → API keys → Add.",
-    "Name it “QRdx” and pick an expiry (or none). Copy the key; it's shown once.",
-  ],
-  shopify: [
-    "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
-    "Create a version with the read_products scope, release it, then install it on this store.",
-    "Paste the store domain and the app's client ID and secret (Dev Dashboard → your app → Settings).",
-  ],
-};
+/** Key settings to pick in the provider, shown above the form (sourceKeyForm.steps). */
+const KEY_STEPS = {
+  stripe: ["steps.stripe.one", "steps.stripe.two", "steps.stripe.three"],
+  calcom: ["steps.calcom.one", "steps.calcom.two"],
+  shopify: ["steps.shopify.one", "steps.shopify.two", "steps.shopify.three"],
+} as const;
 
 interface SourceKeyFormProps {
   slug: "stripe" | "calcom" | "shopify";
@@ -99,7 +88,7 @@ export function SourceKeyForm({
         setError(result.error);
       }
     } catch {
-      setError("Couldn't connect. Try again.");
+      setError(t("couldntConnect"));
     } finally {
       setPending(false);
     }
@@ -114,8 +103,8 @@ export function SourceKeyForm({
             : t("connectName", { name })}
         </h2>
         <ol className="list-decimal space-y-1 ps-5 text-muted-foreground text-sm text-pretty">
-          {KEY_STEPS[slug]?.map((step) => (
-            <li key={step}>{step}</li>
+          {KEY_STEPS[slug].map((step) => (
+            <li key={step}>{t(step)}</li>
           ))}
         </ol>
         {apiKey?.helpUrl && (

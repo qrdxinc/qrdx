@@ -3916,7 +3916,28 @@
         "lastTry": "마지막 시도",
         "tryAttemptsOf8": " (시도 {attempts, number}/8회)",
         "justNow": "방금",
-        "inAMoment": "잠시 후"
+        "inAMoment": "잠시 후",
+        "never": "없음",
+        "status": {
+          "idle": "새 데이터 대기 중",
+          "ok": "동기화됨",
+          "retrying": "재시도 중",
+          "failed": "중지됨",
+          "failedAfterTries": "{count, number}회 시도 실패 후 중지됨",
+          "paused": "꺼짐"
+        },
+        "errors": {
+          "unauthorized": "연결이 거부되었어요. 계정을 다시 연결해 주세요",
+          "forbidden": "계정에서 이 작업을 허용하지 않아요",
+          "not_found": "대상이 더 이상 존재하지 않아요",
+          "rate_limited": "요청 한도 초과",
+          "server": "서비스에 오류가 발생했어요",
+          "network": "서비스에 연결할 수 없었어요",
+          "bad_request": "요청이 거부되었어요",
+          "conflict": "충돌",
+          "upgrade_required": "유료 플랜이 필요해요",
+          "unexpected": "예기치 않은 오류"
+        }
       },
       "cloudFileButton": {
         "fromName": "{name}에서 가져오기",
@@ -4951,7 +4972,8 @@
           "connectWithYourLabel": "{label}(으)로 연결",
           "save": "저장",
           "connect": "연결",
-          "nameConnected": "{name} 연결됨"
+          "nameConnected": "{name} 연결됨",
+          "couldntConnect": "연결하지 못했어요. 다시 시도해 주세요."
         },
         "connectedAccountPanel": {
           "account": "계정:",
@@ -4976,7 +4998,9 @@
           "restricted": "제한됨",
           "defaultDomainSaved": "기본 도메인을 저장했어요",
           "linkCopied": "링크를 복사했어요",
-          "couldntCopySelectTheLink": "복사하지 못했어요. 링크를 선택해서 직접 복사하세요."
+          "couldntCopySelectTheLink": "복사하지 못했어요. 링크를 선택해서 직접 복사하세요.",
+          "couldntLoadDomains": "도메인을 불러오지 못했어요",
+          "couldntSaveDomain": "도메인을 저장하지 못했어요."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "워크스페이스 코드의 모든 스캔(오래된 순, 최대 50,000건)이 담긴 새 스프레드시트예요: 시간, 코드, 국가, 도시, 기기, OS, 브라우저, 리퍼러, 언어. 코드 하나만 내보내려면 해당 코드 페이지에서 내보내기를 사용하고, 양식 응답은 페이지의 응답 화면에서 사용하세요.",
@@ -5035,7 +5059,9 @@
           "loadMoreLinks": "링크 더 불러오기",
           "loadingLinks": "링크 불러오는 중…",
           "tryAgain": "다시 시도",
-          "thatsEveryLink": "모든 링크를 불러왔어요."
+          "thatsEveryLink": "모든 링크를 불러왔어요.",
+          "archiveTitle": "{link}을(를) 보관할까요?",
+          "archiveBody": "이 목록에서는 사라지지만 Dub에는 링크가 그대로 남아 있어요. 보관 취소는 Dub에서 할 수 있어요."
         },
         "integrationDetail": {
           "connected": "연결됨",
@@ -5068,7 +5094,38 @@
           "nameDisconnected": "{name} 연결을 해제했어요",
           "failedToDisconnectIntegration": "통합 연결 해제에 실패했어요",
           "connectNotFinished": "{name} 연결이 완료되지 않았어요",
-          "connectNotFinishedHint": "{name}에서 로그인한 뒤 자체 페이지가 표시됐다면 여기서 다시 시도해 보세요. 그 시점에는 이미 {name}에 로그인된 상태라서 바로 접근 권한 요청 화면으로 넘어가요."
+          "connectNotFinishedHint": "{name}에서 로그인한 뒤 자체 페이지가 표시됐다면 여기서 다시 시도해 보세요. 그 시점에는 이미 {name}에 로그인된 상태라서 바로 접근 권한 요청 화면으로 넘어가요.",
+          "disconnectTitle": "{name} 연결을 해제할까요?",
+          "disconnectBody": "QRdx는 이 연결과 함께 저장된 설정을 삭제하고 {name} 사용을 중단해요. {name}에서 지원하는 경우 QRdx의 접근 권한도 그쪽에서 취소돼요.",
+          "cancel": "취소",
+          "connectErrors": {
+            "unauthorized": "통합을 연결하려면 로그인해야 해요",
+            "no_code": "인증 코드를 받지 못했어요",
+            "missing_verifier": "보안 확인에 실패했어요",
+            "token_exchange_failed": "인증 코드를 교환하지 못했어요",
+            "unexpected_error": "예기치 않은 오류가 발생했어요",
+            "plan_required": "Slack 알림은 Business 플랜에서 사용할 수 있어요.",
+            "two_factor_required": "이 워크스페이스는 2단계 인증이 필요해요. 설정의 프로필 및 보안에서 켠 다음 다시 시도해 주세요.",
+            "confirmation_required": "먼저 본인 확인이 필요해요. 여기서 다시 시도하면 {name}(으)로 이동하기 전에 QRdx가 확인을 요청해요.",
+            "limit_reached": "해당 워크스페이스에는 이미 Slack 또는 Discord 채널이 {count, number}개 있어요.",
+            "not_configured": "지금은 {name}을(를) 연결할 수 없어요.",
+            "dev_disabled": "연결된 도구 호출은 프로덕션 환경 외에는 꺼져 있어요.",
+            "provider_rejected": "{name}에서 연결을 완료하지 못했어요. 다시 시도해 주세요.",
+            "rate_limited": "시도 횟수가 너무 많아요. 1분 후에 다시 시도해 주세요.",
+            "slack_bot_cancelled": "봇이 Slack에 추가되지 않았어요.",
+            "slack_bot_failed": "Slack에서 봇 추가를 완료하지 못했어요. 다시 시도해 주세요.",
+            "slack_bot_enterprise": "봇은 Enterprise Grid 조직 전체가 아니라 Slack 워크스페이스 하나씩 추가해 주세요.",
+            "slack_bot_unavailable": "QRdx 봇은 아직 사용할 수 없어요."
+          },
+          "howTo": {
+            "keyCreate": "{name}에서 키를 만드세요(위의 링크).",
+            "keyPaste": "여기에 붙여넣으세요. QRdx가 {name}에서 키를 확인하고 암호화해 저장해요.",
+            "keyPasteFormat": "여기에 붙여넣으세요. QRdx가 키 형식을 확인하고 암호화해 저장해요. {name}은(는) 어떤 키든 받아들이므로 연결 후 테스트 이벤트를 보내 보세요.",
+            "keyDisconnect": "언제든 연결을 해제할 수 있어요. 더 이상 사용하지 않는다면 {name}에서도 키를 삭제하세요.",
+            "oauthStart": "{button}을(를) 클릭해 {name}에 안전하게 로그인하세요.",
+            "oauthApprove": "QRdx가 요청하는 접근 권한을 승인해 주세요. 토큰은 암호화되어 저장돼요.",
+            "oauthReturn": "연결된 상태로 이 화면에 돌아오며, 언제든 연결을 해제할 수 있어요."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "폼 응답을 {name}(으)로 보내기",
@@ -5171,7 +5228,24 @@
           "apiKey": "API 키",
           "save": "저장",
           "connect": "연결",
-          "nameConnected": "{name} 연결됨"
+          "nameConnected": "{name} 연결됨",
+          "couldntConnect": "연결하지 못했어요. 다시 시도해 주세요.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe 대시보드 → Developers → API keys → Create restricted key를 차례로 선택하세요.",
+              "two": "이름을 “QRdx”로 지정하세요. Payment Links는 Read로 설정하고, 나머지는 모두 None으로 두세요.",
+              "three": "키를 만든 뒤 여기에 붙여넣으세요(rk_live_… 또는 rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add를 차례로 선택하세요.",
+              "two": "이름을 “QRdx”로 지정하고 만료 기간을 선택하세요(없음도 가능). 키는 한 번만 표시되니 꼭 복사해 두세요."
+            },
+            "shopify": {
+              "one": "Shopify 관리자 → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app을 차례로 선택하세요.",
+              "two": "read_products 범위를 가진 버전을 만들고 릴리스한 다음, 이 스토어에 설치하세요.",
+              "three": "스토어 도메인과 앱의 클라이언트 ID, 시크릿을 붙여넣으세요(Dev Dashboard → 내 앱 → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "선택 준비 완료",
@@ -5181,7 +5255,10 @@
           "nothingToPickYet": "아직 선택할 항목이 없어요.",
           "andMoreInThePicker": "선택기에서 더 많은 항목을 볼 수 있어요.",
           "theCsvHasOneRow": "CSV에는 활성 상품마다 한 행씩(최대 1,000개) 가져오기 도구의 형식인 대상, 제목, 폴더, 태그가 담겨 있어요. 이 파일을 가져오면 상품마다 동적 QR 코드를 만들 수 있어요.",
-          "openTitle": "{title} 열기"
+          "openTitle": "{title} 열기",
+          "whereEditor": "대시보드 → 새 코드(에디터의 URL 유형에서는 Use a link from… 아래에 있어요)",
+          "whereCalcom": "에디터의 Cal.com 유형",
+          "couldntLoad": "불러오지 못했어요."
         },
         "page": {
           "integrations": "연동",
@@ -5198,11 +5275,49 @@
           "noIntegrationsMatchSearch": "“{search}”와(과) 일치하는 연동이 없어요.",
           "clearSearch": "검색 지우기",
           "searchIntegrations": "연동 검색",
-          "openToDisconnectIt": "열어서 연결을 해제하세요."
+          "openToDisconnectIt": "열어서 연결을 해제하세요.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack, Discord, 이메일 알림",
+              "description": "스캔 마일스톤, 양식 응답, 코드 변경 사항을 알려 드리며 주간 요약도 보내 드려요."
+            },
+            "webhooks": {
+              "title": "웹훅, Zapier, Make, n8n",
+              "description": "스캔, 양식 응답, 코드 변경 사항을 사용 중인 도구로 보내요."
+            },
+            "pixels": {
+              "title": "추적 픽셀",
+              "description": "호스팅 페이지에서 Google Analytics, Tag Manager, Meta, TikTok, LinkedIn을 사용해요.",
+              "descriptionWithoutTagManager": "호스팅 페이지에서 Google Analytics, Meta, TikTok, LinkedIn을 사용해요."
+            },
+            "domains": {
+              "title": "사용자 지정 도메인",
+              "description": "동적 QR 코드의 단축 링크를 내 도메인으로 제공해요."
+            },
+            "assistants": {
+              "title": "AI 어시스턴트",
+              "description": "MCP로 Claude, ChatGPT, Cursor 등에서 QR 코드를 만들어요."
+            }
+          }
         },
         "loading": {
           "integrations": "연동",
           "connectThirdPartyServicesTo": "외부 서비스를 연결해 QR 코드를 더욱 강화하세요"
+        },
+        "categories": {
+          "analytics": "분석",
+          "storage": "스토리지",
+          "assets": "에셋",
+          "marketing": "마케팅",
+          "crm": "CRM",
+          "communication": "커뮤니케이션"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "수동 URL",
+          "shortLinkProvider": "단축 링크",
+          "qrContentSource": "QR 소스",
+          "assetPicker": "에셋 선택기",
+          "eventSink": "데이터 내보내기"
         }
       },
       "notifications": {
@@ -8881,14 +8996,16 @@
       "pickDomain": "도메인을 선택해 주세요.",
       "connectFirst": "먼저 계정을 연결해 주세요.",
       "domainNotFound": "이 도메인은 계정에 없어요.",
-      "domainNotSaved": "도메인을 저장하지 못했어요. 다시 시도해 주세요."
+      "domainNotSaved": "도메인을 저장하지 못했어요. 다시 시도해 주세요.",
+      "noApiKeys": "이 연동은 API 키를 사용하지 않아요."
     },
     "slackBot": {
       "unavailable": "Slack용 QRdx 봇은 여기서 사용할 수 없습니다.",
       "signedOut": "변경하려면 로그인해 주세요.",
       "notAvailableYet": "아직 사용할 수 없어요.",
       "rateLimited": "시도 횟수가 너무 많아요. 1분 후에 다시 해 주세요.",
-      "failed": "문제가 발생했어요. 다시 시도해 주세요."
+      "failed": "문제가 발생했어요. 다시 시도해 주세요.",
+      "nothingToUnlink": "연결을 해제할 항목이 없어요."
     },
     "oauthApps": {
       "signedOut": "OAuth 앱을 관리하려면 로그인하세요.",

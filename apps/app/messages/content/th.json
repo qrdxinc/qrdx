@@ -2866,5 +2866,947 @@
     "text": "หน้าที่กำหนดเอง",
     "status": "machine",
     "context": "pageTypes.custom"
+  },
+  "194f4665bbfd": {
+    "source": "Create or pick Dub short links and track their clicks",
+    "text": "สร้างหรือเลือก short link ของ Dub และติดตามจำนวนคลิก",
+    "status": "machine",
+    "context": "integrations.dub.description"
+  },
+  "d6d4b5e38a7a": {
+    "source": "Create short links",
+    "text": "สร้าง short link",
+    "status": "machine",
+    "context": "integrations.dub.features.0"
+  },
+  "e23c29515912": {
+    "source": "Track link analytics",
+    "text": "ติดตามสถิติของลิงก์",
+    "status": "machine",
+    "context": "integrations.dub.features.1"
+  },
+  "e4351f23dd28": {
+    "source": "Custom domains",
+    "text": "โดเมนที่กำหนดเอง",
+    "status": "machine",
+    "context": "integrations.dub.features.2"
+  },
+  "5f9c606c986f": {
+    "source": "QR code generation",
+    "text": "สร้าง QR Code",
+    "status": "machine",
+    "context": "integrations.dub.features.3"
+  },
+  "64a2e3f4c9b2": {
+    "source": "Link expiration",
+    "text": "วันหมดอายุของลิงก์",
+    "status": "machine",
+    "context": "integrations.dub.features.4"
+  },
+  "907db10e72cf": {
+    "source": "Create or select short links",
+    "text": "สร้างหรือเลือก short link",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.label"
+  },
+  "e7ca48472050": {
+    "source": "Create new Dub links or select existing links for QR codes.",
+    "text": "สร้างลิงก์ Dub ใหม่ หรือเลือกลิงก์ที่มีอยู่เพื่อนำไปใช้กับ QR Code",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.description"
+  },
+  "9f9b27d6c2aa": {
+    "source": "Manual Dub URL",
+    "text": "URL Dub แบบกรอกเอง",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.label"
+  },
+  "f4e6abe1426f": {
+    "source": "Accept a Dub short link without connecting an account.",
+    "text": "รับ short link ของ Dub โดยไม่ต้องเชื่อมต่อบัญชี",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.description"
+  },
+  "ccef93016805": {
+    "source": "Import images and logos from Google Drive for your QR codes",
+    "text": "นำเข้ารูปภาพและโลโก้จาก Google Drive มาใช้กับ QR Code ของคุณ",
+    "status": "machine",
+    "context": "integrations.google-drive.description"
+  },
+  "a4fee120fef6": {
+    "source": "Browse your Drive files",
+    "text": "เรียกดูไฟล์ใน Drive ของคุณ",
+    "status": "machine",
+    "context": "integrations.google-drive.features.0"
+  },
+  "54e468c3854c": {
+    "source": "Import images for QR codes",
+    "text": "นำเข้ารูปภาพสำหรับ QR Code",
+    "status": "machine",
+    "context": "integrations.google-drive.features.1"
+  },
+  "884cfdf82cea": {
+    "source": "Search for files",
+    "text": "ค้นหาไฟล์",
+    "status": "machine",
+    "context": "integrations.google-drive.features.2"
+  },
+  "e639569ef5a5": {
+    "source": "Preview thumbnails",
+    "text": "ดูตัวอย่างภาพขนาดย่อ",
+    "status": "machine",
+    "context": "integrations.google-drive.features.3"
+  },
+  "8a2382428813": {
+    "source": "Create QR codes for Drive files",
+    "text": "สร้าง QR Code สำหรับไฟล์ใน Drive",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.label"
+  },
+  "8370bc4cda2a": {
+    "source": "Select Google Drive files or folders and turn their share links into QR codes.",
+    "text": "เลือกไฟล์หรือโฟลเดอร์ใน Google Drive แล้วเปลี่ยนลิงก์แชร์ให้เป็น QR Code",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.description"
+  },
+  "da10407b5286": {
+    "source": "Import Drive images",
+    "text": "นำเข้ารูปภาพจาก Drive",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.label"
+  },
+  "59c5a97f949a": {
+    "source": "Browse images from Google Drive for QR code assets.",
+    "text": "เรียกดูรูปภาพจาก Google Drive เพื่อใช้เป็นองค์ประกอบของ QR Code",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.description"
+  },
+  "0e3009e878bc": {
+    "source": "Manual Drive URL",
+    "text": "URL Drive แบบกรอกเอง",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.label"
+  },
+  "b9ebefe72289": {
+    "source": "Accept a Google Drive file or folder URL without connecting an account.",
+    "text": "รับ URL ของไฟล์หรือโฟลเดอร์ใน Google Drive โดยไม่ต้องเชื่อมต่อบัญชี",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.description"
+  },
+  "558b615970fc": {
+    "source": "Shorten links with your Bitly account, on bit.ly or your branded domain",
+    "text": "ย่อลิงก์ด้วยบัญชี Bitly ของคุณ ผ่าน bit.ly หรือโดเมนแบรนด์ของคุณเอง",
+    "status": "machine",
+    "context": "integrations.bitly.description"
+  },
+  "76cb47909be2": {
+    "source": "Create Bitly links from the QR editor",
+    "text": "สร้างลิงก์ Bitly จากตัวแก้ไข QR",
+    "status": "machine",
+    "context": "integrations.bitly.features.0"
+  },
+  "886d1f44eacb": {
+    "source": "Pick an existing Bitly link",
+    "text": "เลือกลิงก์ Bitly ที่มีอยู่",
+    "status": "machine",
+    "context": "integrations.bitly.features.1"
+  },
+  "eaed48c5cd33": {
+    "source": "Branded short domains",
+    "text": "โดเมนย่อลิงก์แบรนด์ของคุณ",
+    "status": "machine",
+    "context": "integrations.bitly.features.2"
+  },
+  "4f4764d59ad7": {
+    "source": "Groups and domains in settings",
+    "text": "กลุ่มและโดเมนในการตั้งค่า",
+    "status": "machine",
+    "context": "integrations.bitly.features.3"
+  },
+  "a61211e73ddd": {
+    "source": "Shorten with Bitly",
+    "text": "ย่อลิงก์ด้วย Bitly",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.label"
+  },
+  "5823fbbc9e9f": {
+    "source": "Create a Bitly link for a QR code's URL, or reuse one you already have.",
+    "text": "สร้างลิงก์ Bitly สำหรับ URL ของ QR Code หรือใช้ลิงก์ที่คุณมีอยู่แล้ว",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.description"
+  },
+  "d79095eb5bde": {
+    "source": "Generic access token",
+    "text": "Generic access token",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.label"
+  },
+  "4c59ab11b26a": {
+    "source": "In Bitly, open Settings → Developer settings → API, enter your password and copy the generated access token.",
+    "text": "ใน Bitly ให้เปิด Settings → Developer settings → API ใส่รหัสผ่านของคุณ แล้วคัดลอก access token ที่สร้างขึ้น",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.helpText"
+  },
+  "974443dce3c9": {
+    "source": "Shorten links with your Rebrandly account on your branded domains",
+    "text": "ย่อลิงก์ด้วยบัญชี Rebrandly ของคุณบนโดเมนแบรนด์ของคุณ",
+    "status": "machine",
+    "context": "integrations.rebrandly.description"
+  },
+  "8af214abc025": {
+    "source": "Create Rebrandly links from the QR editor",
+    "text": "สร้างลิงก์ Rebrandly จากตัวแก้ไข QR",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.0"
+  },
+  "81dd350b1c83": {
+    "source": "Pick an existing Rebrandly link",
+    "text": "เลือกลิงก์ Rebrandly ที่มีอยู่",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.1"
+  },
+  "4d7d6b2e37f2": {
+    "source": "Branded domains and custom slashtags",
+    "text": "โดเมนแบรนด์และ slashtag แบบกำหนดเอง",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.2"
+  },
+  "b42c91f25a6d": {
+    "source": "Shorten with Rebrandly",
+    "text": "ย่อลิงก์ด้วย Rebrandly",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.label"
+  },
+  "832975c094d8": {
+    "source": "Create a branded Rebrandly link for a QR code's URL, or reuse one you already have.",
+    "text": "สร้างลิงก์ Rebrandly แบบแบรนด์สำหรับ URL ของ QR Code หรือใช้ลิงก์ที่คุณมีอยู่แล้วซ้ำ",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.description"
+  },
+  "16f0ee47f993": {
+    "source": "API key",
+    "text": "API key",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.label"
+  },
+  "140c5c95aa84": {
+    "source": "In Rebrandly, open Account → API keys, click New API key and copy it.",
+    "text": "ใน Rebrandly ให้เปิด Account → API keys คลิก New API key แล้วคัดลอกคีย์",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.helpText"
+  },
+  "695ca06f886b": {
+    "source": "Shorten links with your Short.io account on your own domain",
+    "text": "ย่อลิงก์ด้วยบัญชี Short.io ของคุณบนโดเมนของคุณเอง",
+    "status": "machine",
+    "context": "integrations.short-io.description"
+  },
+  "cc73bfe6fde3": {
+    "source": "Create Short.io links from the QR editor",
+    "text": "สร้างลิงก์ Short.io จากตัวแก้ไข QR",
+    "status": "machine",
+    "context": "integrations.short-io.features.0"
+  },
+  "c1dcc6b84209": {
+    "source": "Pick an existing Short.io link",
+    "text": "เลือกลิงก์ Short.io ที่มีอยู่",
+    "status": "machine",
+    "context": "integrations.short-io.features.1"
+  },
+  "002ffed78d23": {
+    "source": "Choose which of your domains new links use",
+    "text": "เลือกโดเมนที่ลิงก์ใหม่จะใช้",
+    "status": "machine",
+    "context": "integrations.short-io.features.2"
+  },
+  "a705830be6d5": {
+    "source": "Shorten with Short.io",
+    "text": "ย่อลิงก์ด้วย Short.io",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.label"
+  },
+  "52d9a8cf62b1": {
+    "source": "Create a Short.io link on your domain for a QR code's URL, or reuse one you already have.",
+    "text": "สร้างลิงก์ Short.io บนโดเมนของคุณสำหรับ URL ของ QR Code หรือใช้ลิงก์ที่คุณมีอยู่แล้วซ้ำ",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.description"
+  },
+  "b2b13b4fb132": {
+    "source": "Secret API key",
+    "text": "Secret API key",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.label"
+  },
+  "009d591c9489": {
+    "source": "In Short.io, open Integrations & API → API, click Create API key, keep it a secret (private) key and copy it.",
+    "text": "ใน Short.io ให้เปิด Integrations & API → API คลิก Create API key โดยเลือกเป็นคีย์แบบ secret (ส่วนตัว) แล้วคัดลอกคีย์",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.helpText"
+  },
+  "f1413247c1a0": {
+    "source": "Import your Uniqode dynamic codes and point them at their new QRdx codes",
+    "text": "นำเข้า QR Code แบบไดนามิกจาก Uniqode และชี้ไปยัง QR Code ใหม่ใน QRdx",
+    "status": "machine",
+    "context": "integrations.uniqode.description"
+  },
+  "a435f8a0b371": {
+    "source": "Import dynamic website codes from Codes → Import",
+    "text": "นำเข้า QR Code แบบไดนามิกสำหรับเว็บไซต์จาก Codes → Import",
+    "status": "machine",
+    "context": "integrations.uniqode.features.0"
+  },
+  "f58565b30149": {
+    "source": "Point old Uniqode codes at their new QRdx codes, with undo",
+    "text": "ชี้ QR Code เก่าของ Uniqode ไปยัง QR Code ใหม่ใน QRdx พร้อมเลิกทำได้",
+    "status": "machine",
+    "context": "integrations.uniqode.features.1"
+  },
+  "018e77bfcc34": {
+    "source": "In Uniqode, open API in the left sidebar and copy your API key. Uniqode's API comes with the Core plan and above, for Owners and Admins.",
+    "text": "ใน Uniqode ให้เปิด API ในแถบด้านซ้ายแล้วคัดลอก API key ของคุณ API ของ Uniqode มีให้ในแผน Core ขึ้นไป สำหรับ Owners และ Admins",
+    "status": "machine",
+    "context": "integrations.uniqode.apiKey.helpText"
+  },
+  "bce852d540ed": {
+    "source": "Pick a Dropbox file or folder and encode its shared link",
+    "text": "เลือกไฟล์หรือโฟลเดอร์จาก Dropbox แล้วเข้ารหัสลิงก์ที่แชร์ของไฟล์หรือโฟลเดอร์นั้น",
+    "status": "machine",
+    "context": "integrations.dropbox.description"
+  },
+  "6a82f408d69a": {
+    "source": "Browse folders and search your Dropbox",
+    "text": "เรียกดูโฟลเดอร์และค้นหาใน Dropbox ของคุณ",
+    "status": "machine",
+    "context": "integrations.dropbox.features.0"
+  },
+  "115aa2cab849": {
+    "source": "Creates a shared link, or reuses the existing one",
+    "text": "สร้างลิงก์ที่แชร์ หรือใช้ลิงก์ที่มีอยู่แล้วซ้ำ",
+    "status": "machine",
+    "context": "integrations.dropbox.features.1"
+  },
+  "1e1b1b8e85c2": {
+    "source": "Direct file links for PDF, audio and download blocks",
+    "text": "ลิงก์ไฟล์โดยตรงสำหรับบล็อก PDF เสียง และดาวน์โหลด",
+    "status": "machine",
+    "context": "integrations.dropbox.features.2"
+  },
+  "166ce420fb22": {
+    "source": "Pick from Dropbox",
+    "text": "เลือกจาก Dropbox",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.label"
+  },
+  "5814b0a609d1": {
+    "source": "Browse or search Dropbox, then use the file's shared link as the QR code's URL or a page's file.",
+    "text": "เรียกดูหรือค้นหาใน Dropbox แล้วใช้ลิงก์ที่แชร์ของไฟล์เป็น URL ของ QR Code หรือเป็นไฟล์ของหน้าเว็บ",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.description"
+  },
+  "c11f80465260": {
+    "source": "Pick a OneDrive or SharePoint file and encode a view-only sharing link",
+    "text": "เลือกไฟล์จาก OneDrive หรือ SharePoint แล้วเข้ารหัสลิงก์แชร์แบบดูอย่างเดียว",
+    "status": "machine",
+    "context": "integrations.onedrive.description"
+  },
+  "e01a26f921cd": {
+    "source": "Personal OneDrive and OneDrive for Business",
+    "text": "OneDrive ส่วนบุคคลและ OneDrive for Business",
+    "status": "machine",
+    "context": "integrations.onedrive.features.0"
+  },
+  "392d94c0bb32": {
+    "source": "Creates a view-only “Anyone with the link” link",
+    "text": "สร้างลิงก์ “Anyone with the link” แบบดูอย่างเดียว",
+    "status": "machine",
+    "context": "integrations.onedrive.features.1"
+  },
+  "a4b9da214de6": {
+    "source": "Falls back to an organization link when your admin requires it",
+    "text": "ใช้ลิงก์ขององค์กรแทนเมื่อผู้ดูแลระบบของคุณกำหนดให้ใช้",
+    "status": "machine",
+    "context": "integrations.onedrive.features.2"
+  },
+  "de836523383b": {
+    "source": "Pick from OneDrive",
+    "text": "เลือกจาก OneDrive",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.label"
+  },
+  "e7ccb690d381": {
+    "source": "Browse or search OneDrive, then use a view-only sharing link as the QR code's URL.",
+    "text": "เรียกดูหรือค้นหาใน OneDrive แล้วใช้ลิงก์แชร์แบบดูอย่างเดียวเป็น URL ของ QR Code",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.description"
+  },
+  "0f4bedd4db46": {
+    "source": "Pick a Notion page you shared with QRdx and encode its public link",
+    "text": "เลือกหน้า Notion ที่คุณแชร์ให้ QRdx แล้วเข้ารหัสลิงก์สาธารณะของหน้านั้น",
+    "status": "machine",
+    "context": "integrations.notion.description"
+  },
+  "2a527ddd31ac": {
+    "source": "Search pages you shared with QRdx",
+    "text": "ค้นหาหน้าที่คุณแชร์ให้ QRdx",
+    "status": "machine",
+    "context": "integrations.notion.features.0"
+  },
+  "e816509dea93": {
+    "source": "Uses the page's “Publish to web” link",
+    "text": "ใช้ลิงก์ “Publish to web” ของหน้า",
+    "status": "machine",
+    "context": "integrations.notion.features.1"
+  },
+  "570c462b8e97": {
+    "source": "Tells you when a page isn't published yet",
+    "text": "แจ้งให้ทราบเมื่อหน้ายังไม่ได้เผยแพร่",
+    "status": "machine",
+    "context": "integrations.notion.features.2"
+  },
+  "06486e914ac9": {
+    "source": "Pick a Notion page",
+    "text": "เลือกหน้า Notion",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.label"
+  },
+  "65816e094589": {
+    "source": "Search the pages you shared with QRdx and use the page's public link as the QR code's URL.",
+    "text": "ค้นหาหน้าที่คุณแชร์ให้ QRdx แล้วใช้ลิงก์สาธารณะของหน้านั้นเป็น URL ของ QR Code",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.description"
+  },
+  "f107ed658249": {
+    "source": "Turn your Stripe Payment Links into QR codes in one click",
+    "text": "เปลี่ยน Stripe Payment Links ของคุณให้เป็น QR Code ได้ในคลิกเดียว",
+    "status": "machine",
+    "context": "integrations.stripe.description"
+  },
+  "c1a40558b4e7": {
+    "source": "Active Payment Links with name, amount and currency",
+    "text": "Payment Links ที่ใช้งานอยู่ พร้อมชื่อ จำนวนเงิน และสกุลเงิน",
+    "status": "machine",
+    "context": "integrations.stripe.features.0"
+  },
+  "8dc79eaeba20": {
+    "source": "Read-only restricted key (Payment Links: Read)",
+    "text": "Restricted key แบบอ่านอย่างเดียว (Payment Links: Read)",
+    "status": "machine",
+    "context": "integrations.stripe.features.1"
+  },
+  "077536610739": {
+    "source": "Test-mode keys are labeled",
+    "text": "ระบุป้ายกำกับคีย์โหมดทดสอบ",
+    "status": "machine",
+    "context": "integrations.stripe.features.2"
+  },
+  "82798ab5d757": {
+    "source": "Pick a payment link",
+    "text": "เลือก Payment Link",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.label"
+  },
+  "05d3fe2a7a96": {
+    "source": "List your active Payment Links with their price and make a QR code that opens checkout.",
+    "text": "แสดงรายการ Payment Links ที่ใช้งานอยู่พร้อมราคา แล้วสร้าง QR Code ที่เปิดหน้าชำระเงิน",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.description"
+  },
+  "222329e63b52": {
+    "source": "Restricted API key",
+    "text": "Restricted API key",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.label"
+  },
+  "ea9ae44e99fd": {
+    "source": "Create a restricted key with Payment Links set to Read and every other permission set to None.",
+    "text": "สร้าง restricted key โดยตั้งค่า Payment Links เป็น Read และตั้งสิทธิ์อื่นทั้งหมดเป็น None",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.helpText"
+  },
+  "b5274d51a714": {
+    "source": "Pick a Cal.com event type and make a booking QR code",
+    "text": "เลือกประเภทกิจกรรมของ Cal.com แล้วสร้าง QR Code สำหรับการจอง",
+    "status": "machine",
+    "context": "integrations.calcom.description"
+  },
+  "fb758ef8364f": {
+    "source": "Event types with their length",
+    "text": "ประเภทกิจกรรมพร้อมระยะเวลา",
+    "status": "machine",
+    "context": "integrations.calcom.features.0"
+  },
+  "2c6ce26282d9": {
+    "source": "Booking page URLs, ready to encode",
+    "text": "URL หน้าจอง พร้อมเข้ารหัส",
+    "status": "machine",
+    "context": "integrations.calcom.features.1"
+  },
+  "d88e6d61f9be": {
+    "source": "Hidden event types are skipped",
+    "text": "ข้ามประเภทกิจกรรมที่ซ่อนอยู่",
+    "status": "machine",
+    "context": "integrations.calcom.features.2"
+  },
+  "1ea8d211d94d": {
+    "source": "Pick an event type",
+    "text": "เลือกประเภทกิจกรรม",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.label"
+  },
+  "45ab4168e878": {
+    "source": "List your event types and encode the booking page, so a scan opens your calendar.",
+    "text": "แสดงรายการประเภทกิจกรรมของคุณและเข้ารหัสหน้าจอง เมื่อสแกนแล้วจะเปิดปฏิทินของคุณ",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.description"
+  },
+  "eff7f8a10ceb": {
+    "source": "In Cal.com, open Settings → Developer → API keys, create a key and copy it (it is shown once).",
+    "text": "ใน Cal.com ให้เปิด Settings → Developer → API keys สร้างคีย์แล้วคัดลอกไว้ (คีย์จะแสดงเพียงครั้งเดียว)",
+    "status": "machine",
+    "context": "integrations.calcom.apiKey.helpText"
+  },
+  "dd7f1cae1c74": {
+    "source": "Pick a Calendly event type and make a scheduling QR code",
+    "text": "เลือกประเภทกิจกรรมของ Calendly แล้วสร้าง QR Code สำหรับการนัดหมาย",
+    "status": "machine",
+    "context": "integrations.calendly.description"
+  },
+  "297b1faf29d1": {
+    "source": "Active event types with their length",
+    "text": "ประเภทกิจกรรมที่ใช้งานอยู่พร้อมระยะเวลา",
+    "status": "machine",
+    "context": "integrations.calendly.features.0"
+  },
+  "4f2c5299dfc9": {
+    "source": "Scheduling URLs, ready to encode",
+    "text": "URL สำหรับนัดหมาย พร้อมเข้ารหัส",
+    "status": "machine",
+    "context": "integrations.calendly.features.1"
+  },
+  "b74d0c5b3a47": {
+    "source": "Read-only access (users:read, event_types:read)",
+    "text": "สิทธิ์เข้าถึงแบบอ่านอย่างเดียว (users:read, event_types:read)",
+    "status": "machine",
+    "context": "integrations.calendly.features.2"
+  },
+  "d5b5e1a8917b": {
+    "source": "List your active event types and encode the scheduling link, so a scan opens your booking page.",
+    "text": "แสดงรายการประเภทกิจกรรมที่ใช้งานอยู่และเข้ารหัสลิงก์นัดหมาย เมื่อสแกนแล้วจะเปิดหน้าจองของคุณ",
+    "status": "machine",
+    "context": "integrations.calendly.capabilities.0.description"
+  },
+  "843d62c9066a": {
+    "source": "Make QR codes for your Shopify products, one or all at once",
+    "text": "สร้าง QR Code สำหรับสินค้า Shopify ของคุณ ทีละรายการหรือทั้งหมดพร้อมกัน",
+    "status": "machine",
+    "context": "integrations.shopify.description"
+  },
+  "9ab61d2f6225": {
+    "source": "Active products with image and price",
+    "text": "สินค้าที่เปิดขายพร้อมรูปภาพและราคา",
+    "status": "machine",
+    "context": "integrations.shopify.features.0"
+  },
+  "4fd7e56d736e": {
+    "source": "Online Store product URLs (your primary domain)",
+    "text": "URL สินค้าของ Online Store (โดเมนหลักของคุณ)",
+    "status": "machine",
+    "context": "integrations.shopify.features.1"
+  },
+  "d10ebb3cd3f9": {
+    "source": "Bulk: download a CSV for the QR code importer",
+    "text": "จำนวนมาก: ดาวน์โหลดไฟล์ CSV สำหรับตัวนำเข้า QR Code",
+    "status": "machine",
+    "context": "integrations.shopify.features.2"
+  },
+  "f5c8cc8860bf": {
+    "source": "Pick a product",
+    "text": "เลือกสินค้า",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.label"
+  },
+  "6149ac0d3915": {
+    "source": "Search your active products with their image and price, and encode the product's page on your store.",
+    "text": "ค้นหาสินค้าที่เปิดขายพร้อมรูปภาพและราคา แล้วเข้ารหัสหน้าสินค้านั้นบนร้านค้าของคุณ",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.description"
+  },
+  "93c45a353a02": {
+    "source": "Admin API access token",
+    "text": "Admin API access token",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.label"
+  },
+  "abbfafaf7c6f": {
+    "source": "Create an app with the read_products scope for your store, install it, then paste your store domain and its credentials.",
+    "text": "สร้างแอปที่มีสิทธิ์ read_products สำหรับร้านค้าของคุณ ติดตั้งแอป จากนั้นวางโดเมนร้านค้าและข้อมูลรับรองของแอป",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.helpText"
+  },
+  "b9d85af6537d": {
+    "source": "Paste any YouTube link: videos, Shorts, playlists and channels are cleaned up with a preview",
+    "text": "วางลิงก์ YouTube ใดก็ได้ วิดีโอ Shorts เพลย์ลิสต์ และช่องจะถูกจัดลิงก์ให้สะอาดพร้อมตัวอย่าง",
+    "status": "machine",
+    "context": "integrations.youtube.description"
+  },
+  "658c2aa177d5": {
+    "source": "youtu.be, Shorts, live, embed and YouTube Music links",
+    "text": "ลิงก์ youtu.be, Shorts, live, embed และ YouTube Music",
+    "status": "machine",
+    "context": "integrations.youtube.features.0"
+  },
+  "986669b66c56": {
+    "source": "Keeps timestamps and playlists, drops tracking parameters",
+    "text": "คงเวลาที่ระบุและเพลย์ลิสต์ไว้ และตัดพารามิเตอร์ติดตามออก",
+    "status": "machine",
+    "context": "integrations.youtube.features.1"
+  },
+  "a6aa68a0dea2": {
+    "source": "Title and thumbnail preview",
+    "text": "ตัวอย่างชื่อและภาพขนาดย่อ",
+    "status": "machine",
+    "context": "integrations.youtube.features.2"
+  },
+  "aba6e03b42a7": {
+    "source": "Smart YouTube links",
+    "text": "ลิงก์ YouTube อัจฉริยะ",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.label"
+  },
+  "b4eb5e305d45": {
+    "source": "Recognizes youtu.be, Shorts, live, embed, music.youtube.com and timestamp links, removes tracking and previews the title and thumbnail.",
+    "text": "รู้จักลิงก์ youtu.be, Shorts, live, embed, music.youtube.com และลิงก์ที่ระบุเวลา ตัดการติดตามออก และแสดงตัวอย่างชื่อกับภาพขนาดย่อ",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.description"
+  },
+  "0fc5c92ab780": {
+    "source": "Your channel's videos",
+    "text": "วิดีโอของช่องคุณ",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.label"
+  },
+  "59f080ad0df8": {
+    "source": "Name your channel and pick one of its latest uploads (when this server has a YouTube Data API key).",
+    "text": "ใส่ชื่อช่องของคุณแล้วเลือกหนึ่งในวิดีโอที่อัปโหลดล่าสุด (เมื่อเซิร์ฟเวอร์นี้มี YouTube Data API key)",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.description"
+  },
+  "ca7fb30bd0b9": {
+    "source": "Paste any Spotify link or URI: songs, albums, artists, playlists and podcasts get a clean link and preview",
+    "text": "วางลิงก์หรือ URI ของ Spotify ใดก็ได้ เพลง อัลบั้ม ศิลปิน เพลย์ลิสต์ และพอดแคสต์จะได้ลิงก์ที่สะอาดพร้อมตัวอย่าง",
+    "status": "machine",
+    "context": "integrations.spotify.description"
+  },
+  "4101ad3eabbe": {
+    "source": "Songs, albums, artists, playlists, podcasts and audiobooks",
+    "text": "เพลง อัลบั้ม ศิลปิน เพลย์ลิสต์ พอดแคสต์ และหนังสือเสียง",
+    "status": "machine",
+    "context": "integrations.spotify.features.0"
+  },
+  "63f3c79f915a": {
+    "source": "open.spotify.com, /intl-xx/ and embed links, spotify: URIs",
+    "text": "ลิงก์ open.spotify.com, /intl-xx/ และ embed รวมถึง URI แบบ spotify:",
+    "status": "machine",
+    "context": "integrations.spotify.features.1"
+  },
+  "7dd5d80a2922": {
+    "source": "Title and cover preview",
+    "text": "ตัวอย่างชื่อและปก",
+    "status": "machine",
+    "context": "integrations.spotify.features.2"
+  },
+  "5a71016d62ab": {
+    "source": "Smart Spotify links",
+    "text": "ลิงก์ Spotify อัจฉริยะ",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.label"
+  },
+  "cecb90f269c0": {
+    "source": "Recognizes open.spotify.com links (also /intl-xx/ and embeds) and spotify: URIs, removes tracking and previews the title and cover.",
+    "text": "รู้จักลิงก์ open.spotify.com (รวมถึง /intl-xx/ และ embed) และ URI แบบ spotify: ตัดการติดตามออก และแสดงตัวอย่างชื่อกับปก",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.description"
+  },
+  "73f91221eb2f": {
+    "source": "Your playlists",
+    "text": "เพลย์ลิสต์ของคุณ",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.label"
+  },
+  "ed878c236184": {
+    "source": "Paste your profile link and pick one of your public playlists (when this server has Spotify app credentials).",
+    "text": "วางลิงก์โปรไฟล์ของคุณแล้วเลือกหนึ่งในเพลย์ลิสต์สาธารณะ (เมื่อเซิร์ฟเวอร์นี้มีข้อมูลรับรองแอป Spotify)",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.description"
+  },
+  "9e2658346a1c": {
+    "source": "Export scans and form responses to a new Google Sheet, and keep scans in sync",
+    "text": "ส่งออกข้อมูลการสแกนและคำตอบแบบฟอร์มไปยัง Google Sheet ใหม่ และซิงค์ข้อมูลการสแกนอย่างต่อเนื่อง",
+    "status": "machine",
+    "context": "integrations.google-sheets.description"
+  },
+  "a15a10d7ab74": {
+    "source": "New spreadsheet per export, owned by your Google account",
+    "text": "สเปรดชีตใหม่ในทุกการส่งออก เป็นของบัญชี Google ของคุณ",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.0"
+  },
+  "a877008123ea": {
+    "source": "Keep in sync: new scans appended in batches, never one call per scan",
+    "text": "ซิงค์ต่อเนื่อง: การสแกนใหม่จะถูกเพิ่มเป็นชุด ไม่เรียกหนึ่งครั้งต่อหนึ่งการสแกน",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.1"
+  },
+  "2b1950268c62": {
+    "source": "Retries with backoff and no duplicate rows",
+    "text": "ลองใหม่แบบ backoff และไม่มีแถวซ้ำ",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.2"
+  },
+  "74e42c4b89f6": {
+    "source": "Scans to a sheet",
+    "text": "ส่งการสแกนไปยังชีต",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.label"
+  },
+  "7dd8192e4a96": {
+    "source": "Export the scans of one code or all codes to a new sheet (time, code, country, city, device, OS, browser, referrer, language), then optionally append new scans in batches.",
+    "text": "ส่งออกการสแกนของโค้ดเดียวหรือทุกโค้ดไปยังชีตใหม่ (เวลา โค้ด ประเทศ เมือง อุปกรณ์ OS เบราว์เซอร์ เว็บไซต์ต้นทาง ภาษา) จากนั้นเลือกเพิ่มการสแกนใหม่เป็นชุดได้",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.description"
+  },
+  "fd2b0b5e9e3f": {
+    "source": "Form responses to a sheet",
+    "text": "ส่งคำตอบฟอร์มไปยังชีต",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.label"
+  },
+  "3ebb9a9e188f": {
+    "source": "Export a hosted page's form responses to a new sheet, one column per question.",
+    "text": "ส่งออกคำตอบจากฟอร์มของหน้าเว็บที่โฮสต์ไปยังชีตใหม่ โดยแต่ละคำถามเป็นหนึ่งคอลัมน์",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.description"
+  },
+  "1447f1c70ea0": {
+    "source": "Add QRdx to a Slack channel and get scan milestones, form responses and code changes there",
+    "text": "เพิ่ม QRdx ลงในแชนเนล Slack เพื่อรับเหตุการณ์สำคัญของการสแกน คำตอบจากฟอร์ม และการเปลี่ยนแปลงของโค้ดที่นั่น",
+    "status": "machine",
+    "context": "integrations.slack.description"
+  },
+  "0915e26fdb6b": {
+    "source": "Add to Slack instead of pasting a webhook URL",
+    "text": "เพิ่มลงใน Slack แทนการวาง URL ของ webhook",
+    "status": "machine",
+    "context": "integrations.slack.features.0"
+  },
+  "437c2c2b49e6": {
+    "source": "Same alerts as pasted webhooks: milestones, form responses, code changes",
+    "text": "การแจ้งเตือนเหมือนกับ webhook ที่วางเอง ได้แก่ เหตุการณ์สำคัญ คำตอบจากฟอร์ม และการเปลี่ยนแปลงของโค้ด",
+    "status": "machine",
+    "context": "integrations.slack.features.1"
+  },
+  "30bdc84f2f12": {
+    "source": "Only the incoming-webhook permission",
+    "text": "ใช้สิทธิ์ incoming webhook เท่านั้น",
+    "status": "machine",
+    "context": "integrations.slack.features.2"
+  },
+  "7f0f2f7e6498": {
+    "source": "Alerts in a channel",
+    "text": "การแจ้งเตือนในแชนเนล",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.label"
+  },
+  "a9578ed5fac8": {
+    "source": "Pick a channel in Slack; QRdx posts the alerts you choose in Settings → Notifications.",
+    "text": "เลือกแชนเนลใน Slack แล้ว QRdx จะโพสต์การแจ้งเตือนที่คุณเลือกไว้ใน Settings → Notifications",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.description"
+  },
+  "5b95d38caf47": {
+    "source": "Create or update a HubSpot contact for every form response on your hosted pages",
+    "text": "สร้างหรืออัปเดตรายชื่อติดต่อใน HubSpot สำหรับทุกคำตอบจากฟอร์มบนหน้าเว็บที่โฮสต์ของคุณ",
+    "status": "machine",
+    "context": "integrations.hubspot.description"
+  },
+  "9d7de62b0c76": {
+    "source": "Upsert by email: no duplicate contacts",
+    "text": "Upsert ด้วยอีเมล ไม่มีรายชื่อซ้ำ",
+    "status": "machine",
+    "context": "integrations.hubspot.features.0"
+  },
+  "fea5e9e30891": {
+    "source": "Field mapping with suggested defaults",
+    "text": "จับคู่ฟิลด์พร้อมค่าเริ่มต้นที่แนะนำ",
+    "status": "machine",
+    "context": "integrations.hubspot.features.1"
+  },
+  "f4887bf57cf9": {
+    "source": "Batched, retried with backoff, last sync shown in settings",
+    "text": "ส่งเป็นชุด ลองใหม่ด้วย backoff และแสดงการซิงค์ล่าสุดในการตั้งค่า",
+    "status": "machine",
+    "context": "integrations.hubspot.features.2"
+  },
+  "9b4766015f1c": {
+    "source": "Form responses to contacts",
+    "text": "คำตอบฟอร์มเป็นรายชื่อติดต่อ",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.label"
+  },
+  "42d4f580c05f": {
+    "source": "Each new response upserts a contact by email, with the fields you map (email, name and phone are suggested).",
+    "text": "ทุกคำตอบใหม่จะ upsert รายชื่อติดต่อด้วยอีเมล พร้อมฟิลด์ที่คุณจับคู่ไว้ (แนะนำอีเมล ชื่อ และเบอร์โทร)",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.description"
+  },
+  "e02ca336c947": {
+    "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
+    "text": "เพิ่มหรืออัปเดตสมาชิกใน audience ของ Mailchimp จากคำตอบในฟอร์ม พร้อมแท็กและการยินยอม",
+    "status": "machine",
+    "context": "integrations.mailchimp.description"
+  },
+  "163146953adc": {
+    "source": "Pick the audience and tags",
+    "text": "เลือก audience และแท็ก",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.0"
+  },
+  "5a40c6a1a741": {
+    "source": "Consent: subscribed only with a ticked checkbox, otherwise double opt-in",
+    "text": "การยินยอม: สมัครรับข้อมูลเฉพาะเมื่อติ๊กช่องทำเครื่องหมาย นอกนั้นใช้ double opt-in",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "ไม่สมัครรับข้อมูลซ้ำให้คนที่ยกเลิกการสมัครไปแล้ว",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "3869c32ab373": {
+    "source": "Form responses to an audience",
+    "text": "คำตอบฟอร์มไปยัง audience",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.label"
+  },
+  "7a3ed58a319a": {
+    "source": "Each new response adds or updates a member of the audience you choose, with your tags. Only answered, mapped questions are sent, and a consent checkbox decides who is subscribed.",
+    "text": "ทุกคำตอบใหม่จะเพิ่มหรืออัปเดตสมาชิกใน audience ที่คุณเลือก พร้อมแท็กของคุณ ระบบจะส่งเฉพาะคำถามที่มีคำตอบและจับคู่ไว้ และช่องทำเครื่องหมายยินยอมจะเป็นตัวกำหนดว่าใครได้รับการสมัครรับข้อมูล",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.description"
+  },
+  "c6423c5e3ad5": {
+    "source": "Create or update a Pipedrive person for every form response on your hosted pages, and optionally a lead for each one",
+    "text": "สร้างหรืออัปเดต person ใน Pipedrive สำหรับทุกคำตอบจากฟอร์มบนหน้าเว็บที่โฮสต์ของคุณ และเลือกสร้าง lead ให้แต่ละคำตอบได้",
+    "status": "machine",
+    "context": "integrations.pipedrive.description"
+  },
+  "b09e551b85f9": {
+    "source": "Persons found by email: no duplicate persons",
+    "text": "ค้นหา person ด้วยอีเมล ไม่มี person ซ้ำ",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.0"
+  },
+  "3e5b3a129ddc": {
+    "source": "Optional lead for every response, never created twice on a retry",
+    "text": "เลือกสร้าง lead ให้ทุกคำตอบได้ และจะไม่สร้างซ้ำเมื่อลองใหม่",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.1"
+  },
+  "5d304dafaecf": {
+    "source": "Form responses to persons and leads",
+    "text": "คำตอบฟอร์มเป็น person และ lead",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.label"
+  },
+  "dd1e0836da0a": {
+    "source": "Each new response creates or updates a person found by email, with the fields you map (email, name and phone are suggested), and can add a lead linked to that person.",
+    "text": "ทุกคำตอบใหม่จะสร้างหรืออัปเดต person ที่พบจากอีเมล พร้อมฟิลด์ที่คุณจับคู่ไว้ (แนะนำอีเมล ชื่อ และเบอร์โทร) และเพิ่ม lead ที่เชื่อมกับ person นั้นได้",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.description"
+  },
+  "dc0e471c87b1": {
+    "source": "Send every scan and form response to a Segment source as a Track event",
+    "text": "ส่งทุกการสแกนและคำตอบจากฟอร์มไปยัง source ของ Segment เป็นเหตุการณ์ Track",
+    "status": "machine",
+    "context": "integrations.segment.description"
+  },
+  "3eece667d746": {
+    "source": "Event names you choose, for scans and for form responses",
+    "text": "ชื่ออีเวนต์ที่คุณเลือกเอง สำหรับการสแกนและการตอบแบบฟอร์ม",
+    "status": "machine",
+    "context": "integrations.segment.features.0"
+  },
+  "af59acf39457": {
+    "source": "US or EU workspaces",
+    "text": "เวิร์กสเปซ US หรือ EU",
+    "status": "machine",
+    "context": "integrations.segment.features.1"
+  },
+  "8881f363ce73": {
+    "source": "Batched and retried with backoff, a stable messageId on every event, last sync shown in settings",
+    "text": "ส่งเป็นชุดและลองส่งซ้ำแบบ backoff มี messageId คงที่ในทุกอีเวนต์ และแสดงการซิงก์ล่าสุดในการตั้งค่า",
+    "status": "machine",
+    "context": "integrations.segment.features.2"
+  },
+  "d78547ee720f": {
+    "source": "Scans as Track events",
+    "text": "การสแกนเป็นอีเวนต์ Track",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.label"
+  },
+  "d0f37bdc94f6": {
+    "source": "Each scan of the workspace's codes becomes a Track call with the code, country, region, city, device, OS, browser, referrer, language, A/B variant and whether it was a QR scan or an NFC tap.",
+    "text": "การสแกนแต่ละครั้งของโค้ดในเวิร์กสเปซจะกลายเป็นการเรียก Track พร้อมโค้ด ประเทศ ภูมิภาค เมือง อุปกรณ์ OS เบราว์เซอร์ referrer ภาษา ตัวแปร A/B และระบุว่าเป็นการสแกน QR หรือการแตะ NFC",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.description"
+  },
+  "6c59444d2d84": {
+    "source": "Form responses as Track events",
+    "text": "การตอบแบบฟอร์มเป็นอีเวนต์ Track",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.label"
+  },
+  "96a031b68a34": {
+    "source": "Each form response on the workspace's hosted pages becomes a Track call with the page, the form and every answered question.",
+    "text": "การตอบแบบฟอร์มแต่ละครั้งบนหน้าเว็บที่โฮสต์ของเวิร์กสเปซจะกลายเป็นการเรียก Track พร้อมหน้าเว็บ แบบฟอร์ม และทุกคำถามที่ตอบ",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.description"
+  },
+  "4fea45c10657": {
+    "source": "Write key",
+    "text": "Write key",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.label"
+  },
+  "8747e0eb3671": {
+    "source": "In Segment, add an HTTP API source, open its Settings → API Keys and copy the write key.",
+    "text": "ใน Segment ให้เพิ่มแหล่งข้อมูล HTTP API แล้วเปิด Settings → API Keys ของแหล่งนั้นและคัดลอก write key",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.helpText"
+  },
+  "c969db0a9b79": {
+    "source": "Create or update a Zoho CRM lead for every form response on your hosted pages",
+    "text": "สร้างหรืออัปเดตลีดใน Zoho CRM ทุกครั้งที่มีการตอบแบบฟอร์มบนหน้าเว็บที่โฮสต์ของคุณ",
+    "status": "machine",
+    "context": "integrations.zoho-crm.description"
+  },
+  "5aacfd50ebe7": {
+    "source": "Leads matched by email: no duplicate leads",
+    "text": "จับคู่ลีดด้วยอีเมล จึงไม่มีลีดซ้ำ",
+    "status": "machine",
+    "context": "integrations.zoho-crm.features.0"
+  },
+  "77dca23eee27": {
+    "source": "Form responses to leads",
+    "text": "การตอบแบบฟอร์มเป็นลีด",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.label"
+  },
+  "a71d2453fe7d": {
+    "source": "Each new response creates a lead, or updates the lead with the same email, with the fields you map (email, name and phone are suggested).",
+    "text": "การตอบใหม่แต่ละครั้งจะสร้างลีด หรืออัปเดตลีดที่ใช้อีเมลเดียวกัน ด้วยฟิลด์ที่คุณแมป (แนะนำอีเมล ชื่อ และเบอร์โทร)",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.description"
   }
 }

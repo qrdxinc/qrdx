@@ -3916,7 +3916,28 @@
         "lastTry": "Остання спроба",
         "tryAttemptsOf8": " (спроба {attempts, number} із 8)",
         "justNow": "щойно",
-        "inAMoment": "за мить"
+        "inAMoment": "за мить",
+        "never": "ніколи",
+        "status": {
+          "idle": "Очікування нових даних",
+          "ok": "Синхронізовано",
+          "retrying": "Повтор",
+          "failed": "Зупинено",
+          "failedAfterTries": "Зупинено після {count, number} невдалих спроб",
+          "paused": "Вимк."
+        },
+        "errors": {
+          "unauthorized": "підключення відхилено; підключіть обліковий запис повторно",
+          "forbidden": "обліковий запис цього не дозволяє",
+          "not_found": "місця призначення більше не існує",
+          "rate_limited": "перевищено ліміт запитів",
+          "server": "у сервісі сталася помилка",
+          "network": "не вдалося зв’язатися із сервісом",
+          "bad_request": "запит відхилено",
+          "conflict": "конфлікт",
+          "upgrade_required": "потрібен платний план",
+          "unexpected": "неочікувана помилка"
+        }
       },
       "cloudFileButton": {
         "fromName": "Із {name}",
@@ -4951,7 +4972,8 @@
           "connectWithYourLabel": "Підключіться через {label}",
           "save": "Зберегти",
           "connect": "Підключити",
-          "nameConnected": "{name} підключено"
+          "nameConnected": "{name} підключено",
+          "couldntConnect": "Не вдалося підключити. Спробуйте ще раз."
         },
         "connectedAccountPanel": {
           "account": "Акаунт:",
@@ -4976,7 +4998,9 @@
           "restricted": "З обмеженим доступом",
           "defaultDomainSaved": "Домен за промовчанням збережено",
           "linkCopied": "Посилання скопійовано",
-          "couldntCopySelectTheLink": "Не вдалося скопіювати. Виділіть посилання й скопіюйте його вручну."
+          "couldntCopySelectTheLink": "Не вдалося скопіювати. Виділіть посилання й скопіюйте його вручну.",
+          "couldntLoadDomains": "Не вдалося завантажити домени",
+          "couldntSaveDomain": "Не вдалося зберегти домен."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Нова таблиця з кожним скануванням кодів робочого простору (від найстаріших, до 50 000): час, код, країна, місто, пристрій, ОС, браузер, джерело переходу та мова. Для одного коду скористайтеся експортом на сторінці коду, для відповідей форми — на екрані відповідей сторінки.",
@@ -5035,7 +5059,9 @@
           "loadMoreLinks": "Більше посилань",
           "loadingLinks": "Завантаження посилань…",
           "tryAgain": "Спробувати ще раз",
-          "thatsEveryLink": "Це всі посилання."
+          "thatsEveryLink": "Це всі посилання.",
+          "archiveTitle": "Архівувати {link}?",
+          "archiveBody": "Він зникне з цього списку. Dub зберігає посилання, і ви можете розархівувати його там."
         },
         "integrationDetail": {
           "connected": "Підключено",
@@ -5068,7 +5094,38 @@
           "nameDisconnected": "{name} відключено",
           "failedToDisconnectIntegration": "Не вдалося відключити інтеграцію",
           "connectNotFinished": "{name}: підключення не завершено",
-          "connectNotFinishedHint": "Якщо після входу {name} показав власну сторінку, спробуйте ще раз тут. До того часу ви вже увійшли в {name}, тож одразу відобразиться запит на доступ."
+          "connectNotFinishedHint": "Якщо після входу {name} показав власну сторінку, спробуйте ще раз тут. До того часу ви вже увійшли в {name}, тож одразу відобразиться запит на доступ.",
+          "disconnectTitle": "Відключити {name}?",
+          "disconnectBody": "QRdx видаляє це підключення та збережені з ним налаштування й припиняє використовувати {name}. Якщо {name} це підтримує, доступ QRdx там також буде скасовано.",
+          "cancel": "Скасувати",
+          "connectErrors": {
+            "unauthorized": "Щоб підключати інтеграції, потрібно увійти в обліковий запис",
+            "no_code": "Код авторизації не отримано",
+            "missing_verifier": "Перевірку безпеки не пройдено",
+            "token_exchange_failed": "Не вдалося обміняти код авторизації",
+            "unexpected_error": "Сталася неочікувана помилка",
+            "plan_required": "Сповіщення Slack доступні в плані Business.",
+            "two_factor_required": "Цей робочий простір вимагає двоетапної перевірки. Увімкніть її в налаштуваннях, у розділі «Профіль і безпека», і спробуйте ще раз.",
+            "confirmation_required": "Спершу підтвердьте, що це ви: спробуйте ще раз тут, і QRdx запитає підтвердження перед переходом до {name}.",
+            "limit_reached": "У цьому робочому просторі вже є {count, number} каналів Slack або Discord.",
+            "not_configured": "Зараз неможливо підключити {name}.",
+            "dev_disabled": "Виклики підключених інструментів вимкнено поза продакшеном.",
+            "provider_rejected": "{name} не завершив підключення. Спробуйте ще раз.",
+            "rate_limited": "Забагато спроб. Зачекайте хвилину й спробуйте ще раз.",
+            "slack_bot_cancelled": "Бота не додано до Slack.",
+            "slack_bot_failed": "Slack не завершив додавання бота. Спробуйте ще раз.",
+            "slack_bot_enterprise": "Додавайте бота до одного робочого простору Slack за раз, а не до всієї організації Enterprise Grid.",
+            "slack_bot_unavailable": "Бот QRdx поки що недоступний."
+          },
+          "howTo": {
+            "keyCreate": "Створіть ключ у {name} (посилання вище).",
+            "keyPaste": "Вставте його тут. QRdx перевірить його через {name} і збереже в зашифрованому вигляді.",
+            "keyPasteFormat": "Вставте його тут. QRdx перевірить його формат і збереже в зашифрованому вигляді. {name} приймає будь-який ключ, тому після підключення надішліть тестову подію.",
+            "keyDisconnect": "Ви можете відключити інтеграцію будь-коли; якщо ключ вам більше не потрібен, також видаліть його в {name}.",
+            "oauthStart": "Натисніть {button}, щоб розпочати безпечний вхід через {name}.",
+            "oauthApprove": "Підтвердьте доступ, який запитує QRdx. Токени зберігаються в зашифрованому вигляді.",
+            "oauthReturn": "Ви повертаєтеся сюди вже з підключенням і можете відключити його будь-коли."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Надсилати відповіді форм до {name}",
@@ -5171,7 +5228,24 @@
           "apiKey": "Ключ API",
           "save": "Зберегти",
           "connect": "Підключити",
-          "nameConnected": "{name} підключено"
+          "nameConnected": "{name} підключено",
+          "couldntConnect": "Не вдалося підключити. Спробуйте ще раз.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Назвіть його «QRdx». Для Payment Links встановіть Read, для решти залиште None.",
+              "three": "Створіть ключ і вставте його сюди (rk_live_… або rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Назвіть його «QRdx» і виберіть термін дії (або без терміну). Скопіюйте ключ: його показано лише раз."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Створіть версію з областю доступу read_products, опублікуйте її, а потім установіть її в цей магазин.",
+              "three": "Вставте домен магазину, а також client ID і secret застосунку (Dev Dashboard → ваш застосунок → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Готово до вибору",
@@ -5181,7 +5255,10 @@
           "nothingToPickYet": "Поки нічого вибирати.",
           "andMoreInThePicker": "І ще більше у вибірнику.",
           "theCsvHasOneRow": "CSV містить один рядок на кожен активний товар (до 1000) у форматі імпортера: призначення, назва, папка й теги. Імпортуйте його, щоб створити динамічний QR-код для кожного товару.",
-          "openTitle": "Відкрити {title}"
+          "openTitle": "Відкрити {title}",
+          "whereEditor": "Панель керування → Новий код (у редакторі для типу URL це в розділі «Використати посилання з…»)",
+          "whereCalcom": "тип Cal.com у редакторі",
+          "couldntLoad": "Не вдалося завантажити."
         },
         "page": {
           "integrations": "Інтеграції",
@@ -5198,11 +5275,49 @@
           "noIntegrationsMatchSearch": "Немає інтеграцій за запитом «{search}».",
           "clearSearch": "Очистити пошук",
           "searchIntegrations": "Пошук інтеграцій",
-          "openToDisconnectIt": "Відкрийте, щоб від’єднати."
+          "openToDisconnectIt": "Відкрийте, щоб від’єднати.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Сповіщення в Slack, Discord і на пошту",
+              "description": "Досягнення за скануваннями, відповіді форм і зміни кодів, а також щотижневий дайджест."
+            },
+            "webhooks": {
+              "title": "Webhooks, Zapier, Make і n8n",
+              "description": "Надсилайте сканування, відповіді форм і зміни кодів у власні інструменти."
+            },
+            "pixels": {
+              "title": "Пікселі відстеження",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok і LinkedIn на розміщених сторінках.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok і LinkedIn на розміщених сторінках."
+            },
+            "domains": {
+              "title": "Власні домени",
+              "description": "Віддавайте короткі посилання ваших динамічних QR-кодів зі свого домену."
+            },
+            "assistants": {
+              "title": "ШІ-асистенти",
+              "description": "Створюйте QR-коди з Claude, ChatGPT, Cursor та інших через MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Інтеграції",
           "connectThirdPartyServicesTo": "Підключайте сторонні сервіси, щоб розширити можливості ваших QR-кодів"
+        },
+        "categories": {
+          "analytics": "Аналітика",
+          "storage": "Сховище",
+          "assets": "Ресурси",
+          "marketing": "Маркетинг",
+          "crm": "CRM",
+          "communication": "Комунікація"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL вручну",
+          "shortLinkProvider": "Короткі посилання",
+          "qrContentSource": "Джерело QR",
+          "assetPicker": "Вибір ресурсів",
+          "eventSink": "Вивід даних"
         }
       },
       "notifications": {
@@ -8881,14 +8996,16 @@
       "pickDomain": "Виберіть домен.",
       "connectFirst": "Спершу підключіть акаунт.",
       "domainNotFound": "Цього домену немає у вашому акаунті.",
-      "domainNotSaved": "Не вдалося зберегти домен. Спробуйте ще раз."
+      "domainNotSaved": "Не вдалося зберегти домен. Спробуйте ще раз.",
+      "noApiKeys": "Ця інтеграція не використовує API-ключі."
     },
     "slackBot": {
       "unavailable": "Бот QRdx для Slack тут недоступний.",
       "signedOut": "Увійдіть, щоб це змінити.",
       "notAvailableYet": "Це поки що недоступно.",
       "rateLimited": "Забагато спроб. Зачекайте хвилину.",
-      "failed": "Щось пішло не так. Спробуйте ще раз."
+      "failed": "Щось пішло не так. Спробуйте ще раз.",
+      "nothingToUnlink": "Немає чого відв’язувати."
     },
     "oauthApps": {
       "signedOut": "Увійдіть, щоб керувати OAuth-застосунками.",

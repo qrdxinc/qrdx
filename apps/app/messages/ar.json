@@ -3916,7 +3916,28 @@
         "lastTry": "آخر محاولة",
         "tryAttemptsOf8": " (المحاولة {attempts, number} من 8)",
         "justNow": "الآن",
-        "inAMoment": "بعد لحظات"
+        "inAMoment": "بعد لحظات",
+        "never": "أبدًا",
+        "status": {
+          "idle": "في انتظار بيانات جديدة",
+          "ok": "متزامن",
+          "retrying": "إعادة المحاولة",
+          "failed": "متوقف",
+          "failedAfterTries": "توقف بعد {count, number} محاولات فاشلة",
+          "paused": "متوقف مؤقتًا"
+        },
+        "errors": {
+          "unauthorized": "تم رفض الاتصال؛ أعد ربط الحساب",
+          "forbidden": "الحساب لا يسمح بذلك",
+          "not_found": "الوجهة لم تعد موجودة",
+          "rate_limited": "تم تقييد معدل الطلبات",
+          "server": "حدث خطأ في الخدمة",
+          "network": "تعذر الوصول إلى الخدمة",
+          "bad_request": "تم رفض الطلب",
+          "conflict": "تعارض",
+          "upgrade_required": "يتطلب خطة مدفوعة",
+          "unexpected": "خطأ غير متوقع"
+        }
       },
       "cloudFileButton": {
         "fromName": "من {name}",
@@ -4951,7 +4972,8 @@
           "connectWithYourLabel": "الاتصال باستخدام {label}",
           "save": "حفظ",
           "connect": "اتصال",
-          "nameConnected": "تم الاتصال بـ {name}"
+          "nameConnected": "تم الاتصال بـ {name}",
+          "couldntConnect": "تعذّر الاتصال. حاول مرة أخرى."
         },
         "connectedAccountPanel": {
           "account": "الحساب:",
@@ -4976,7 +4998,9 @@
           "restricted": "مقيّد",
           "defaultDomainSaved": "تم حفظ النطاق الافتراضي",
           "linkCopied": "تم نسخ الرابط",
-          "couldntCopySelectTheLink": "تعذّر النسخ. حدد الرابط وانسخه يدويًا."
+          "couldntCopySelectTheLink": "تعذّر النسخ. حدد الرابط وانسخه يدويًا.",
+          "couldntLoadDomains": "تعذّر تحميل النطاقات",
+          "couldntSaveDomain": "تعذّر حفظ النطاق."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "جدول بيانات جديد يضم كل عمليات مسح رموز مساحة العمل (الأقدم أولًا، حتى 50,000): الوقت والرمز والبلد والمدينة والجهاز ونظام التشغيل والمتصفح والمُحيل واللغة. لتصدير رمز واحد، استخدم «تصدير» في صفحة الرمز، ولتصدير ردود النماذج، استخدمه في شاشة الردود الخاصة بالصفحة.",
@@ -5035,7 +5059,9 @@
           "loadMoreLinks": "تحميل المزيد من الروابط",
           "loadingLinks": "جارٍ تحميل الروابط…",
           "tryAgain": "حاول مرة أخرى",
-          "thatsEveryLink": "هذه كل الروابط."
+          "thatsEveryLink": "هذه كل الروابط.",
+          "archiveTitle": "أرشفة {link}؟",
+          "archiveBody": "سيختفي من هذه القائمة. يحتفظ Dub بالرابط، ويمكنك إلغاء أرشفته هناك."
         },
         "integrationDetail": {
           "connected": "متصل",
@@ -5068,7 +5094,38 @@
           "nameDisconnected": "تم فصل {name}",
           "failedToDisconnectIntegration": "تعذّر فصل التكامل",
           "connectNotFinished": "لم يكتمل ربط {name}",
-          "connectNotFinishedHint": "إذا عرض {name} صفحته الخاصة بعد تسجيل دخولك، فحاول مرة أخرى من هنا. ستكون قد سجّلت الدخول إلى {name} حينها، لذا ينبغي أن ينتقل مباشرة إلى طلب الإذن بالوصول."
+          "connectNotFinishedHint": "إذا عرض {name} صفحته الخاصة بعد تسجيل دخولك، فحاول مرة أخرى من هنا. ستكون قد سجّلت الدخول إلى {name} حينها، لذا ينبغي أن ينتقل مباشرة إلى طلب الإذن بالوصول.",
+          "disconnectTitle": "فصل {name}؟",
+          "disconnectBody": "سيحذف QRdx هذا الاتصال والإعدادات المحفوظة معه، ويتوقف عن استخدام {name}. وإن كان {name} يدعم ذلك، يُلغى وصول QRdx هناك أيضًا.",
+          "cancel": "إلغاء",
+          "connectErrors": {
+            "unauthorized": "يجب تسجيل الدخول لربط التكاملات",
+            "no_code": "لم يتم استلام رمز التفويض",
+            "missing_verifier": "فشل التحقق الأمني",
+            "token_exchange_failed": "فشل استبدال رمز التفويض",
+            "unexpected_error": "حدث خطأ غير متوقع",
+            "plan_required": "تنبيهات Slack جزء من خطة Business.",
+            "two_factor_required": "تتطلب مساحة العمل هذه التحقق بخطوتين. فعّل هذا الخيار في الإعدادات ضمن الملف الشخصي والأمان، ثم حاول مرة أخرى.",
+            "confirmation_required": "أكّد هويتك أولًا: حاول مرة أخرى من هنا، وسيطلب QRdx التأكيد قبل نقلك إلى {name}.",
+            "limit_reached": "تضم مساحة العمل هذه بالفعل {count, number} من قنوات Slack أو Discord.",
+            "not_configured": "لا يمكن ربط {name} حاليًا.",
+            "dev_disabled": "الاتصال بالأدوات المرتبطة متوقف خارج بيئة الإنتاج.",
+            "provider_rejected": "لم يكمل {name} عملية الربط. حاول مرة أخرى.",
+            "rate_limited": "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.",
+            "slack_bot_cancelled": "لم تتم إضافة البوت إلى Slack.",
+            "slack_bot_failed": "لم يكمل Slack إضافة البوت. حاول مرة أخرى.",
+            "slack_bot_enterprise": "أضف البوت إلى مساحة عمل Slack واحدة في كل مرة، وليس إلى مؤسسة Enterprise Grid بأكملها.",
+            "slack_bot_unavailable": "بوت QRdx غير متاح بعد."
+          },
+          "howTo": {
+            "keyCreate": "أنشئ المفتاح في {name} (الرابط أعلاه).",
+            "keyPaste": "الصقه هنا. يتحقق QRdx منه مع {name} ويخزّنه مشفّرًا.",
+            "keyPasteFormat": "الصقه هنا. يتحقق QRdx من صيغته ويخزّنه مشفّرًا. يقبل {name} أي مفتاح، لذا أرسل حدثًا تجريبيًا بعد الربط.",
+            "keyDisconnect": "يمكنك فصل الاتصال في أي وقت؛ واحذف المفتاح في {name} أيضًا إن لم تعد تستخدمه.",
+            "oauthStart": "انقر {button} لبدء تسجيل دخول آمن مع {name}.",
+            "oauthApprove": "وافق على الصلاحيات التي يطلبها QRdx. يتم تخزين الرموز المميزة مشفّرة.",
+            "oauthReturn": "ستعود إلى هنا وقد تم الربط، ويمكنك فصله في أي وقت."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "إرسال ردود النماذج إلى {name}",
@@ -5171,7 +5228,24 @@
           "apiKey": "مفتاح API",
           "save": "حفظ",
           "connect": "ربط",
-          "nameConnected": "تم ربط {name}"
+          "nameConnected": "تم ربط {name}",
+          "couldntConnect": "تعذّر الاتصال. حاول مرة أخرى.",
+          "steps": {
+            "stripe": {
+              "one": "لوحة تحكم Stripe ← Developers ← API keys ← Create restricted key.",
+              "two": "سمِّه «QRdx». اضبط Payment Links على Read واترك كل شيء آخر على None.",
+              "three": "أنشئ المفتاح والصقه هنا (rk_live_… أو rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com ← Settings ← Developer ← API keys ← Add.",
+              "two": "سمِّه «QRdx» واختر تاريخ انتهاء (أو بدونه). انسخ المفتاح، فهو يظهر مرة واحدة فقط."
+            },
+            "shopify": {
+              "one": "لوحة إدارة Shopify ← Settings ← Apps ← Develop apps ← Build apps in Dev Dashboard ← Create app.",
+              "two": "أنشئ إصدارًا بنطاق الصلاحية read_products، وانشره، ثم ثبّته على هذا المتجر.",
+              "three": "الصق نطاق المتجر ومعرّف العميل والسر الخاصين بالتطبيق (Dev Dashboard ← تطبيقك ← Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "جاهز للاختيار",
@@ -5181,7 +5255,10 @@
           "nothingToPickYet": "لا يوجد شيء للاختيار بعد.",
           "andMoreInThePicker": "والمزيد في أداة الاختيار.",
           "theCsvHasOneRow": "يحتوي ملف CSV على صف واحد لكل منتج نشط (حتى 1,000) بتنسيق أداة الاستيراد: الوجهة والعنوان والمجلد والوسوم. استورده لإنشاء رمز ديناميكي لكل منتج.",
-          "openTitle": "فتح {title}"
+          "openTitle": "فتح {title}",
+          "whereEditor": "لوحة التحكم ← رمز جديد (في نوع الرابط URL داخل المحرر، تجده ضمن Use a link from…)",
+          "whereCalcom": "نوع Cal.com في المحرر",
+          "couldntLoad": "تعذّر التحميل."
         },
         "page": {
           "integrations": "التكاملات",
@@ -5198,11 +5275,49 @@
           "noIntegrationsMatchSearch": "لا توجد عمليات تكامل تطابق “{search}”.",
           "clearSearch": "مسح البحث",
           "searchIntegrations": "البحث في عمليات التكامل",
-          "openToDisconnectIt": "افتحه لفصل الربط."
+          "openToDisconnectIt": "افتحه لفصل الربط.",
+          "shortcuts": {
+            "alerts": {
+              "title": "تنبيهات Slack وDiscord والبريد الإلكتروني",
+              "description": "محطات المسح واستجابات النماذج وتغييرات الرموز، مع ملخص أسبوعي."
+            },
+            "webhooks": {
+              "title": "Webhooks وZapier وMake وn8n",
+              "description": "أرسل عمليات المسح واستجابات النماذج وتغييرات الرموز إلى أدواتك الخاصة."
+            },
+            "pixels": {
+              "title": "بكسلات التتبع",
+              "description": "Google Analytics وTag Manager وMeta وTikTok وLinkedIn على الصفحات المستضافة.",
+              "descriptionWithoutTagManager": "Google Analytics وMeta وTikTok وLinkedIn على الصفحات المستضافة."
+            },
+            "domains": {
+              "title": "نطاقات مخصصة",
+              "description": "قدّم الروابط القصيرة لرموزك الديناميكية من نطاقك الخاص."
+            },
+            "assistants": {
+              "title": "مساعدو الذكاء الاصطناعي",
+              "description": "أنشئ رموز QR من Claude وChatGPT وCursor وغيرها عبر MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "عمليات التكامل",
           "connectThirdPartyServicesTo": "اربط خدمات خارجية لتحسين رموز QR الخاصة بك"
+        },
+        "categories": {
+          "analytics": "التحليلات",
+          "storage": "التخزين",
+          "assets": "الأصول",
+          "marketing": "التسويق",
+          "crm": "CRM",
+          "communication": "التواصل"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "رابط يدوي",
+          "shortLinkProvider": "روابط مختصرة",
+          "qrContentSource": "مصدر رمز QR",
+          "assetPicker": "اختيار الأصول",
+          "eventSink": "تصدير البيانات"
         }
       },
       "notifications": {
@@ -8881,14 +8996,16 @@
       "pickDomain": "اختر نطاقًا.",
       "connectFirst": "اربط الحساب أولًا.",
       "domainNotFound": "هذا النطاق غير موجود في حسابك.",
-      "domainNotSaved": "تعذّر حفظ النطاق. حاول مرة أخرى."
+      "domainNotSaved": "تعذّر حفظ النطاق. حاول مرة أخرى.",
+      "noApiKeys": "هذا التكامل لا يستخدم مفاتيح API."
     },
     "slackBot": {
       "unavailable": "روبوت QRdx لـ Slack غير متاح هنا.",
       "signedOut": "سجّل الدخول لتغيير هذا.",
       "notAvailableYet": "هذه الميزة غير متاحة بعد.",
       "rateLimited": "محاولات كثيرة جدًا. انتظر دقيقة.",
-      "failed": "حدث خطأ ما. حاول مرة أخرى."
+      "failed": "حدث خطأ ما. حاول مرة أخرى.",
+      "nothingToUnlink": "لا يوجد ما يمكن إلغاء ربطه."
     },
     "oauthApps": {
       "signedOut": "سجّل الدخول لإدارة تطبيقات OAuth.",
