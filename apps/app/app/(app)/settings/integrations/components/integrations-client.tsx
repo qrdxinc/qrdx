@@ -33,7 +33,10 @@ export type IntegrationWithStatus = IntegrationDefinition & {
   noLongerAvailable?: boolean;
 };
 
-/** Built-in integrations are set up where they live in the app. */
+/**
+ * Built-in integrations are set up where they live in the app. Their title
+ * and description: integrationsClient.shortcuts.<id>.
+ */
 const SHORTCUTS: {
   /** Its title and description in messages (integrationsClient.shortcuts) */
   key: "alerts" | "webhooks" | "pixels" | "domains" | "assistants";

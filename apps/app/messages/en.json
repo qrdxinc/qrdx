@@ -5340,7 +5340,24 @@
           "cancel": "Cancel",
           "productionServer": "Production server",
           "creating": "Creating…",
-          "createKey": "Create key"
+          "createKey": "Create key",
+          "accessOptions": {
+            "full": {
+              "label": "Full access",
+              "help": "Create and change codes, hooks and conversions."
+            },
+            "read": {
+              "label": "Read only",
+              "help": "Read codes, scans, themes and your profile."
+            },
+            "custom": {
+              "label": "Custom",
+              "help": "Choose the scopes yourself."
+            }
+          },
+          "expiryDays": "{days, plural, one {# day} other {# days}}",
+          "expiryOneYear": "1 year",
+          "checkTheForm": "Check the form."
         },
         "developersView": {
           "oauthApps": "OAuth apps",
@@ -8709,6 +8726,12 @@
         "saveAThemeWithYour": "Save a theme with your logo and colors",
         "inviteATeammate": "Invite a teammate",
         "connectACustomDomain": "Connect a custom domain"
+      },
+      "helpLinks": {
+        "docs": "Docs",
+        "help": "Help center",
+        "changelog": "What's new",
+        "support": "Contact support"
       }
     },
     "workspaces": {
