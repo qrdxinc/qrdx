@@ -1,0 +1,32 @@
+import {
+  DEFAULT_LOCALE,
+  type Locale,
+  localeFromSegment,
+} from "@repo/i18n/config";
+
+/**
+ * Languages whose script the Open Graph cards' font can't draw. The cards
+ * use Geist (packages/design-system/og/fonts), which has Latin and Cyrillic
+ * only, so these keep the English card instead of rows of empty boxes:
+ * Japanese, Korean and Chinese (kana, Hangul, Han), Hindi (Devanagari),
+ * Arabic, Hebrew and Thai. tests/i18n/og-locale.test.ts checks the others'
+ * card text stays in scripts Geist has.
+ */
+export const OG_ENGLISH_LOCALES: ReadonlySet<Locale> = new Set<Locale>([
+  "ja",
+  "ko",
+  "zh-Hans",
+  "zh-Hant",
+  "hi",
+  "ar",
+  "he",
+  "th",
+]);
+
+/** The language of a [lang] page's Open Graph card text. */
+export async function ogTextLocale(
+  params: Promise<{ lang: string }>,
+): Promise<Locale> {
+  const locale = localeFromSegment((await params).lang) ?? DEFAULT_LOCALE;
+  return OG_ENGLISH_LOCALES.has(locale) ? DEFAULT_LOCALE : locale;
+}

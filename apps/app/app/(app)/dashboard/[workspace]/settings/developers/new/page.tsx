@@ -11,10 +11,13 @@ import { getOAuthAppsOverview } from "@/lib/oauth-apps/service";
 import { isStorageConfigured } from "@/lib/storage/r2";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "New OAuth app",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("newOauthApp"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function NewOAuthAppPage({
   params,

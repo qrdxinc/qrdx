@@ -1142,6 +1142,13 @@
           "invalid": "Недопустимое значение"
         },
         "checkAnswer": "Этот ответ нужно проверить."
+      },
+      "consent": {
+        "cookiesOnThisPage": "Cookie на этой странице",
+        "theOwnerOfThisPage": "Владелец этой страницы использует {tools} для измерения посещений и для рекламы. Эти сервисы устанавливают cookie, только если вы согласитесь.",
+        "decline": "Отклонить",
+        "accept": "Принять",
+        "cookieSettings": "Настройки cookie"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "Давайте, отсканируйте",
       "home": "На главную",
       "playground": "Открыть Playground",
-      "docs": "Документация"
+      "docs": "Документация",
+      "pageTitle": "Страница не найдена"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "Отмена",
           "productionServer": "Рабочий сервер",
           "creating": "Создание…",
-          "createKey": "Создать ключ"
+          "createKey": "Создать ключ",
+          "accessOptions": {
+            "full": {
+              "label": "Полный доступ",
+              "help": "Создание и изменение кодов, хуков и конверсий."
+            },
+            "read": {
+              "label": "Только чтение",
+              "help": "Чтение кодов, сканирований, тем и вашего профиля."
+            },
+            "custom": {
+              "label": "Свой набор",
+              "help": "Выберите права доступа самостоятельно."
+            }
+          },
+          "expiryDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+          "expiryOneYear": "1 год",
+          "checkTheForm": "Проверьте форму."
         },
         "developersView": {
           "oauthApps": "Приложения OAuth",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · показать UTC",
           "utcShowLocal": "UTC · показать {local}"
+        },
+        "charts": {
+          "scans": "Сканирования"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "Новые теги: {value}.",
             "auto": "авто",
             "rowsWithProblemsAreSkipped": "Строки с ошибками пропускаются.",
-            "sentImportChunkSizeAt": "Отправка по {IMPORT_CHUNK_SIZE} за раз; можно приостановить и продолжить."
+            "sentImportChunkSizeAt": "Отправка по {IMPORT_CHUNK_SIZE} за раз; можно приостановить и продолжить.",
+            "fields": {
+              "destination": "URL назначения",
+              "title": "Название",
+              "folder": "Папка",
+              "tags": "Теги",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "Не указан URL назначения",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "Без названия: {typeLabel}"
         },
         "codeTabsNav": {
-          "codeSections": "Разделы кода"
+          "codeSections": "Разделы кода",
+          "tabs": {
+            "overview": "Обзор",
+            "analytics": "Аналитика",
+            "settings": "Настройки"
+          }
         },
         "historyPanel": {
           "labelChanged": "Изменено: {label}",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "Изменений пока нет. Когда вы измените этот код, здесь появятся его прежние настройки.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>изменения от {changeWhen}</muted>",
           "showingTheLatestShownOf": "Показаны последние {SHOWN, number} из {total, number} версий. Для каждого кода хранится до 100.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "Тип",
+            "destinationUrl": "Назначение",
+            "title": "Название",
+            "style": "Дизайн QR",
+            "domainId": "Домен короткой ссылки",
+            "startsAt": "Дата начала",
+            "expiresAt": "Дата окончания",
+            "scanLimit": "Лимит сканирований",
+            "fallbackUrl": "Резервный URL",
+            "hasPassword": "Пароль",
+            "routing": "Правила маршрутизации",
+            "utm": "Параметры UTM",
+            "pixels": "Пиксели отслеживания"
+          },
+          "empty": {
+            "title": "без названия",
+            "domainId": "короткая ссылка по умолчанию",
+            "scanLimit": "без лимита",
+            "none": "нет"
+          }
         },
         "historyRestoreButton": {
           "restore": "Восстановить",
@@ -5953,7 +6014,11 @@
           "cancel": "Отмена",
           "theShortLinkChangesWith": " Короткая ссылка меняется вместе с доменом, поэтому после этого скачайте QR-код заново.",
           "restoring": "Восстановление...",
-          "restoreVersion": "Восстановить версию"
+          "restoreVersion": "Восстановить версию",
+          "versionRestored": "Версия восстановлена",
+          "nothingToRestore": "Нечего восстанавливать",
+          "restoredList": "Восстановлено: {list}.",
+          "keptAsIs": "Оставлено без изменений: {list} (пароли никогда не хранятся в истории; для некоторых настроек нужен платный тариф или подтверждённый домен)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {Параметр {names} сохранён с тех пор, когда этот код был ссылкой на сайт. Размещённые страницы его не используют. Он снова заработает, если вернуться назад через «Изменить тип».} few {Параметры {names} сохранены с тех пор, когда этот код был ссылкой на сайт. Размещённые страницы их не используют. Они снова заработают, если вернуться назад через «Изменить тип».} many {Параметры {names} сохранены с тех пор, когда этот код был ссылкой на сайт. Размещённые страницы их не используют. Они снова заработают, если вернуться назад через «Изменить тип».} other {Параметры {names} сохранены с тех пор, когда этот код был ссылкой на сайт. Размещённые страницы их не используют. Они снова заработают, если вернуться назад через «Изменить тип».}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "Приостановлен: посетители попадают на резервный URL или нейтральную страницу.",
           "liveAndPasswordProtected": "Работает, защищён паролем.",
           "liveEveryScanGoesThrough": "Работает: проходит каждое сканирование.",
-          "reachedItsLimitOfValue": "Достигнут лимит: {value} сканирований."
+          "reachedItsLimitOfValue": "Достигнут лимит: {value} сканирований.",
+          "status": {
+            "live": "Активен",
+            "paused": "На паузе",
+            "scheduled": "Запланирован",
+            "ended": "Завершён",
+            "scanLimit": "Лимит достигнут"
+          },
+          "startsOn": "Начало: <when></when>. До этого момента при сканировании показывается страница «ещё не активен».",
+          "endedOn": "Завершён <when></when>.",
+          "enterAValidDate": "Введите корректные дату и время",
+          "scanLimitWholeNumber": "Лимит сканирований должен быть целым числом больше 0",
+          "starts": "Начало",
+          "ends": "Конец"
         },
         "lifecyclePanel": {
           "accessSchedule": "Доступ и расписание"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "Пиксели отслеживания ({value}) входят в тариф {value2}.",
           "saving": "Сохранение…",
           "save": "Сохранить",
-          "trackingSettingsSaved": "Настройки отслеживания сохранены"
+          "trackingSettingsSaved": "Настройки отслеживания сохранены",
+          "providerIds": {
+            "ga4": "Идентификатор измерения Google Analytics 4",
+            "gtm": "ID контейнера Google Tag Manager",
+            "meta": "ID пикселя Meta (Facebook)",
+            "tiktok": "ID пикселя TikTok",
+            "linkedin": "ID партнёра LinkedIn Insight Tag"
+          },
+          "providerHints": {
+            "gtm": "Загружается, только если страница открыта на одном из ваших собственных доменов."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "Узнайте, где сканируют ваш код, с точностью до 100 м, если сканирующие согласны поделиться местоположением. По умолчанию выключено; для остальных сохраняются страна и город по IP-адресу. <link>Как это работает</link>",
@@ -6082,7 +6170,12 @@
           "location": "Место",
           "openInOpenstreetmap": "Открыть в OpenStreetMap",
           "showFewer": "Показать меньше",
-          "showAllLength": "Показать все ({length})"
+          "showAllLength": "Показать все ({length})",
+          "columns": {
+            "count": "Сканир.",
+            "accuracy": "Точность",
+            "last": "Посл. сканирование"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "Перейти на {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "Правила маршрутизации сохранены",
           "labelEnterTheAreasCenter": "{label}: укажите центр области как широту и долготу, например 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: радиус должен быть от 100 м до 500 км.",
-          "aBTest": "A/B-тест"
+          "aBTest": "A/B-тест",
+          "deviceNames": {
+            "mobile": "Телефон",
+            "tablet": "Планшет",
+            "desktop": "Компьютер",
+            "other": "Другое"
+          },
+          "conditionNames": {
+            "device": "Устройство",
+            "os": "Операц. система",
+            "country": "Страна",
+            "region": "Регион",
+            "language": "Язык",
+            "schedule": "Время суток",
+            "dates": "Период дат",
+            "scans": "Число сканирований",
+            "geofence": "Область"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "Умная ссылка на приложение (App Store / Google Play)",
+              "country": "Страна",
+              "language": "Язык посетителя",
+              "businessHours": "Рабочие часы",
+              "dateRange": "Период дат (кампания)",
+              "firstScans": "Первые сканирования",
+              "geofence": "Внутри области (геозона)",
+              "abSplit": "A/B-разделение",
+              "empty": "Пустое правило"
+            },
+            "ruleNames": {
+              "appStore": "iPhone и iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "По стране",
+              "byLanguage": "По языку",
+              "businessHours": "Рабочие часы",
+              "campaignDates": "Даты кампании",
+              "firstScans": "Первые {count, number} сканирований",
+              "insideTheArea": "Внутри зоны",
+              "abTest": "A/B-тест"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "Помечайте каждое сканирование для Google Analytics и других инструментов. Параметры добавляются к URL, который открывает каждое сканирование (после умной маршрутизации), если их там ещё нет. <link>Подробнее</link>",
@@ -6279,7 +6413,44 @@
           "options": "Параметры",
           "openingOneCreatesTheCode": "При открытии сначала создаётся код.",
           "tryAgain": "Повторить",
-          "accessSchedule": "Доступ и расписание"
+          "accessSchedule": "Доступ и расписание",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "Метки для аналитики",
+              "summary": "UTM-параметры помечают каждое сканирование для Google Analytics и других инструментов."
+            },
+            "routing": {
+              "label": "Маршрутизация",
+              "blurb": "По устройству, стране, времени",
+              "summary": "Умная маршрутизация направляет каждое сканирование по устройству, стране, языку или времени."
+            },
+            "ab": {
+              "label": "A/B-тест",
+              "blurb": "Разделение между URL",
+              "summary": "A/B-тесты распределяют сканирования между двумя или более адресами назначения."
+            },
+            "password": {
+              "label": "Пароль",
+              "blurb": "Запрашивать пароль",
+              "summary": "Пароль скрывает адрес назначения, пока посетитель его не введёт."
+            },
+            "schedule": {
+              "label": "Расписание",
+              "blurb": "Даты начала и конца",
+              "summary": "Расписание включает и выключает код в выбранные вами даты."
+            },
+            "pixels": {
+              "label": "Пиксели",
+              "blurb": "Подключите рекламные пиксели",
+              "summary": "Пиксели отслеживания загружают на странице ваши теги аналитики и рекламы."
+            },
+            "conversions": {
+              "label": "Конверсии",
+              "blurb": "Привязка продаж к сканированиям",
+              "summary": "Отслеживание конверсий связывает продажи на вашем сайте со сканированиями."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "Ожидает проверки безопасности. Ссылки из новых аккаунтов на некоторые типы адресов, например сокращатели ссылок, IP-адреса или домены-двойники, проверяет человек до публикации, поэтому этот код пока отключён. Пока не печатайте его. Вопросы: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "Удалить: {name}",
           "on": "(вкл.)",
           "searchCodes": "Поиск кодов",
-          "searchTitleLinkNotesOr": "Поиск по названию, ссылке, заметкам или тегам"
+          "searchTitleLinkNotesOr": "Поиск по названию, ссылке, заметкам или тегам",
+          "sorts": {
+            "newest": "Сначала новые",
+            "oldest": "Сначала старые",
+            "scans": "Больше сканирований",
+            "recent": "Недавно сканированные",
+            "title": "Название А–Я"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "Динамических QR-кодов пока нет",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "Загрузка файлов…",
           "tryAgain": "Повторить",
           "couldntLoadMoreFiles": "Не удалось загрузить другие файлы. Повторите попытку.",
-          "allFilesShown": "Это все файлы."
+          "allFilesShown": "Это все файлы.",
+          "blockedFilesArentServed": "Заблокированные файлы нигде не отдаются. Они не прошли наши проверки при загрузке или были удалены после жалобы. Вы можете удалить их, чтобы освободить место."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "White-label с тарифом Business",
           "cssLabel": "Свой CSS",
           "cssHelp": "Стили действуют только внутри вашей страницы. Выбирайте блоки с помощью <code>{pattern}</code> (например, <code>{example}</code>). Изображения, шрифты и другие файлы из CSS загрузить нельзя.",
-          "cssUpgrade": "Перейдите на Business для своего CSS"
+          "cssUpgrade": "Перейдите на Business для своего CSS",
+          "cssErrors": {
+            "tooLong": "Пользовательский CSS может содержать до {max, number} символов",
+            "lessThan": "Символ < не разрешён",
+            "backslash": "Экранирование обратным слэшем не разрешено",
+            "url": "url() не разрешён: пользовательский CSS не может загружать файлы",
+            "imageSet": "image-set() не разрешён",
+            "src": "src() не разрешён",
+            "expression": "expression() не разрешён",
+            "javascript": "javascript: не разрешён",
+            "vbscript": "vbscript: не разрешён",
+            "behavior": "behavior не разрешён",
+            "mozBinding": "-moz-binding не разрешён",
+            "unterminatedString": "Незавершённая строка",
+            "emptySelector": "Пустой селектор",
+            "nestedSelector": "Вложенные селекторы (&) не поддерживаются",
+            "siblingStart": "Селектор «{selector}» не может начинаться с ~ или +",
+            "missingBrace": "Не хватает «'}'»",
+            "nestedRules": "Вложенные правила не поддерживаются",
+            "invalidDeclaration": "Недопустимое объявление «{declaration}»",
+            "unexpectedBrace": "Лишняя «'}'»",
+            "invalidAtRule": "Недопустимое at-правило",
+            "atRuleNotAllowed": "@{name} не разрешено",
+            "invalidKeyframesName": "Недопустимое имя @keyframes",
+            "expectedSelector": "Ожидался селектор, а затем «'{'»",
+            "invalidKeyframeSelector": "Недопустимый селектор ключевого кадра «{selector}»"
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "и ещё {more, number}",
+          "cancel": "Отмена",
+          "qrCode": "QR-код",
+          "viewLive": "Открыть",
+          "putOnNfc": "Записать на NFC",
+          "noQrCodeLinksTo": "Ни один QR-код пока не ведёт на эту страницу",
+          "publishedVVersion": "Опубликовано · v{version}",
+          "youHaveViewOnlyAccess": "У вас доступ только для просмотра, поэтому редактировать эту страницу здесь нельзя.",
+          "whenYouPublishScansOf": "Когда вы опубликуете страницу, сканирование <span>{codeLabel}</span> будет открывать её. Напечатанный код не изменится. До этого сканирование по-прежнему открывает {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "В этом браузере есть неопубликованные изменения от {value}.",
+          "restore": "Вернуть",
+          "discard": "Отбросить",
+          "thisPageWasPublishedFrom": "Эта страница была опубликована из другого места. Обновите её, чтобы продолжить с последней версии.",
+          "reload": "Обновить",
+          "blocks": "Блоки",
+          "design": "Дизайн",
+          "settings": "Настройки",
+          "visitorsNeverSeeSampleLinks": "Посетители никогда не видят примеры ссылок, но видят примеры текста и фото. Замените их своими или удалите.",
+          "removeAllSamples": "Удалить все примеры",
+          "thisPageStartsWithSample": "Эта страница начинается с примеров текста, цифр и фото из шаблона. Замените их своими, прежде чем делиться кодом.",
+          "thisPageIsEmptyAdd": "Эта страница пуста. Добавьте первый блок.",
+          "sample": "Пример",
+          "sampleReplaceOrRemove": "Пример: замените или удалите",
+          "thisBlockTypeIsNo": "Этот тип блока больше недоступен. Удалите его, чтобы опубликовать.",
+          "livePreviewTapABlock": "Предпросмотр · нажмите на блок, чтобы изменить его",
+          "publishWithSamplesFromThe": "Опубликовать с примерами из шаблона?",
+          "visitorsWontSeeSampleLinks": "Посетители не увидят примеры ссылок, но увидят примеры текста и фото.",
+          "keepEditing": "Продолжить правку",
+          "publishAnyway": "Всё равно опубликовать",
+          "removeSamplesAndPublish": "Удалить примеры и опубликовать",
+          "allPages": "Все страницы",
+          "backToTheCode": "Назад к коду",
+          "pageTitle": "Название страницы",
+          "untitledTypelabel": "Без названия: {typeLabel}",
+          "publishS": "Опубликовать (⌘S)",
+          "dragToReorder": "Перетащите, чтобы изменить порядок",
+          "moveUp": "Вверх",
+          "moveDown": "Вниз",
+          "showBlock": "Показать блок",
+          "hideBlock": "Скрыть блок",
+          "hiddenOnThePage": "Скрыт на странице",
+          "hide": "Скрыть",
+          "duplicateBlock": "Дублировать блок",
+          "removeBlock": "Удалить блок",
+          "notPublishedYet": "Ещё не опубликована",
+          "unpublishedChanges": "Неопубликованные изменения",
+          "publishing": "Публикация...",
+          "publish": "Опубликовать",
+          "edit": "Изменить",
+          "preview": "Просмотр",
+          "undo": "Отменить",
+          "someAreInBlocksYouve": "Некоторые из них находятся в блоках, которые вы изменили: отредактируйте их сами.",
+          "scansOfThisCodeNow": "Теперь сканирование этого кода открывает страницу.",
+          "scansNowOpenTheUpdated": "Теперь сканирование открывает обновлённую страницу.",
+          "createAQrCodeFor": "Создайте QR-код для этой страницы, чтобы ею поделиться.",
+          "samplesRemovedFixTheRemaining": "Примеры удалены. Исправьте оставшиеся проблемы перед публикацией",
+          "published": "Опубликована",
+          "samplesOnPage": "{count, plural, one {# пример из шаблона всё ещё на этой странице.} few {# примера из шаблона всё ещё на этой странице.} many {# примеров из шаблона всё ещё на этой странице.} other {# примера из шаблона всё ещё на этой странице.}}",
+          "samplesStillOnPage": "{count, plural, one {Этот пример всё ещё на странице.} few {Эти # примера всё ещё на странице.} many {Эти # примеров всё ещё на странице.} other {Эти # примера всё ещё на странице.}}",
+          "sampleKinds": {
+            "link": "Пример ссылки: {text}",
+            "photo": "Пример фото: {text}",
+            "text": "Пример текста: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "Блок удалён",
+          "samplesRemoved": "Примеры удалены",
+          "unpublishedDetail": {
+            "switching": "Пока вы не опубликуете, при сканировании по-прежнему открывается {opensNow}.",
+            "notReady": "Пока вы не опубликуете, при сканировании показывается «Эта страница ещё не готова».",
+            "firstPublish": "Опубликуйте, чтобы разместить ваш контент на этой странице.",
+            "lastPublished": "Пока вы не опубликуете, при сканировании открывается последняя опубликованная версия.",
+            "keptInBrowser": "Ваши изменения хранятся в этом браузере, пока вы не опубликуете."
+          },
+          "opensNow": {
+            "currentPage": "текущая страница",
+            "currentPageTitled": "текущая страница ({title})",
+            "notFoundPage": "страница «не найдено»"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "Сохранённые темы",
+          "useTheColorsOfYour": "Используйте здесь цвета ваших тем QR. Сначала <link>сохраните тему</link> в редакторе.",
+          "presets": "Шаблоны",
+          "colors": "Цвета",
+          "matchColors": "Подобрать цвета",
+          "someTextMayBeHard": "Часть текста может плохо читаться (контраст {value}:1). Попробуйте «Подобрать цвета».",
+          "style": "Стиль",
+          "background": "Фон",
+          "logo": "Логотип",
+          "deriveTextAndCardColors": "Вывести цвета текста и карточек из фона и акцентного цвета",
+          "font": "Шрифт",
+          "headingFont": "Шрифт заголовков",
+          "cornerRadius": "Радиус углов",
+          "buttons": "Кнопки",
+          "spacing": "Отступы",
+          "type": "Тип",
+          "shape": "Форма",
+          "from": "От",
+          "to": "До",
+          "angle": "Угол",
+          "imageLink": "Ссылка",
+          "darken": "Затемнение",
+          "texture": "Текстура",
+          "logoImage": "Логотип",
+          "sameAsText": "Как у текста",
+          "pill": "Таблетка",
+          "square": "Квадрат",
+          "compact": "Компактно",
+          "normal": "Обычно",
+          "relaxed": "Свободно",
+          "solid": "Сплошной",
+          "gradient": "Градиент",
+          "image": "Картинка",
+          "linear": "Линейный",
+          "glowFromTheTop": "Свечение сверху",
+          "none": "Нет",
+          "grain": "Зерно",
+          "dots": "Точки",
+          "grid": "Сетка",
+          "colorFields": {
+            "background": "Фон",
+            "foreground": "Текст",
+            "primary": "Акцент",
+            "primaryForeground": "Текст на акценте",
+            "muted": "Карточки",
+            "mutedForeground": "Доп. текст"
+          },
+          "fonts": {
+            "system": "Системный",
+            "rounded": "Скруглённый",
+            "humanist": "Гуманистический",
+            "serif": "С засечками",
+            "mono": "Моноширинный"
+          },
+          "presetNames": {
+            "classic": "Классика",
+            "midnight": "Полночь",
+            "sand": "Песок",
+            "forest": "Лес",
+            "berry": "Ягода",
+            "ocean": "Океан",
+            "graphite": "Графит",
+            "sunset": "Закат"
+          }
+        },
+        "fields": {
+          "removeImage": "Удалить картинку",
+          "altText": "Альт. текст",
+          "moveUp": "Выше",
+          "moveDown": "Ниже",
+          "remove": "Удалить"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "Ещё не опубликовано.",
+          "unpublishedChanges": "Неопубликованные изменения",
+          "publishing": "Публикация...",
+          "publish": "Опубликовать"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "Выйти без публикации?",
+          "yourChangesArentLiveYet": "Ваши изменения ещё не опубликованы: при сканировании по-прежнему открывается последняя опубликованная версия страницы. Изменения сохранены в этом браузере, поэтому вы сможете опубликовать их, когда вернётесь.",
+          "leave": "Уйти",
+          "keepEditing": "Продолжить"
+        },
+        "pageSettingsEditor": {
+          "description": "Описание",
+          "shareImage": "Картинка для шеринга",
+          "showInSearchEngines": "Показывать в поисковиках"
+        },
+        "addBlockMenu": {
+          "addBlock": "Добавить блок",
+          "noBlocksFound": "Блоки не найдены.",
+          "searchBlocks": "Поиск блоков"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "Адрес и карта",
+              "description": "Ваш адрес с маршрутом в Google Maps, Apple Maps или Waze"
+            },
+            "apps": {
+              "label": "Загрузка приложения",
+              "description": "Ссылки на App Store, Google Play и сайт; магазин посетителя показывается первым"
+            },
+            "audio": {
+              "label": "Аудио",
+              "description": "Музыка, подкаст или голосовое сообщение, с плейлистом"
+            },
+            "button": {
+              "label": "Кнопка",
+              "description": "Один заметный призыв к действию"
+            },
+            "contact": {
+              "label": "Визитка",
+              "description": "Имя, телефоны, адреса эл. почты и кнопка «Сохранить контакт» (vCard)"
+            },
+            "coupon": {
+              "label": "Купон",
+              "description": "Код скидки со штрихкодом, сроком действия и условиями"
+            },
+            "details": {
+              "label": "Сведения",
+              "description": "Названия и значения в виде списка или сетки плиток"
+            },
+            "divider": {
+              "label": "Разделитель",
+              "description": "Линия между разделами"
+            },
+            "event": {
+              "label": "Событие",
+              "description": "Дата, время, место и ссылки для добавления в календарь"
+            },
+            "file-download": {
+              "label": "Загрузки",
+              "description": "Файлы, которые можно скачать: PDF, изображения, аудио, видео"
+            },
+            "form": {
+              "label": "Форма",
+              "description": "Вопросы, оценки, NPS и контактные данные; ответы приходят на вашу почту"
+            },
+            "gallery": {
+              "label": "Галерея",
+              "description": "Сетка фотографий, которые открываются на весь экран"
+            },
+            "header": {
+              "label": "Шапка профиля",
+              "description": "Фото или логотип, имя и короткая биография"
+            },
+            "hours": {
+              "label": "Часы работы",
+              "description": "Часы работы по дням недели с отметкой «Открыто сейчас»"
+            },
+            "image": {
+              "label": "Изображение",
+              "description": "Фото, постер или баннер"
+            },
+            "links": {
+              "label": "Список ссылок",
+              "description": "Набор кнопок со ссылками на ваши сайты, магазин и соцсети"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "Название сети и пароль с кнопками копирования"
+            },
+            "menu": {
+              "label": "Меню",
+              "description": "Разделы блюд или товаров с ценами, фото и аллергенами"
+            },
+            "payment": {
+              "label": "Ссылки для оплаты",
+              "description": "PayPal, Venmo, банковские реквизиты и другое. Оплата проходит в каждом приложении"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "Меню, брошюра или инструкция для чтения или загрузки"
+            },
+            "product": {
+              "label": "О товаре",
+              "description": "Состав, аллергены, пищевая ценность, сертификаты и уход, с кодом GTIN"
+            },
+            "review-links": {
+              "label": "Ссылки на отзывы",
+              "description": "Кнопки Google и других сервисов отзывов, видны каждому посетителю"
+            },
+            "socials": {
+              "label": "Значки соцсетей",
+              "description": "Instagram, TikTok, LinkedIn и другие в виде значков"
+            },
+            "spacer": {
+              "label": "Отступ",
+              "description": "Пустое место между блоками"
+            },
+            "text": {
+              "label": "Текст",
+              "description": "Заголовок и абзац"
+            },
+            "timeline": {
+              "label": "Хронология",
+              "description": "Записи по порядку: работа и учёба, расписание дня, важные события"
+            },
+            "video-embed": {
+              "label": "Видео",
+              "description": "Видео с YouTube, Vimeo или Loom"
+            },
+            "video-file": {
+              "label": "Видеофайл",
+              "description": "Видео в формате MP4 или WebM, которое вы загружаете"
+            },
+            "page-settings": {
+              "label": "Настройки страницы",
+              "description": "Превью при отправке, индексация поиском и свой CSS"
+            }
+          },
+          "categories": {
+            "content": "Контент",
+            "links": "Ссылки и соцсети",
+            "media": "Медиа",
+            "contact": "Контакты и адрес",
+            "forms": "Формы",
+            "commerce": "Меню и торговля",
+            "layout": "Макет"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "Клиентский портал",
             "openThePortal": "Открыть портал",
             "portalLinkCopied": "Ссылка скопирована"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "Бренд клиента",
+            "seePlans": "Смотреть тарифы",
+            "noClientBranding": "Без бренда клиента",
+            "newClientBrand": "Новый бренд клиента…",
+            "deleteNameEveryPageThat": "Удалить «{name}»? Все страницы, где он показан, вернутся к обычному виду.",
+            "cancel": "Отмена",
+            "delete": "Удалить",
+            "linkAddress": "Адрес ссылки",
+            "qrdxsAddress": "Адрес QRdx",
+            "verifyADomainInSettings": "Подтвердите домен в разделе <link>«Настройки → Домены»</link>, чтобы открывать эту страницу на нём.",
+            "editName": "Изменить «{name}»",
+            "deleteName": "Удалить «{name}»",
+            "showAClientsNameLogo": "Показывать имя, логотип и цвет клиента вместо QRdx. На странице нет отметки QRdx.",
+            "showAClientsNameLogo2": "Показывать имя, логотип и цвет клиента вместо QRdx. Внизу остаётся небольшая надпись «Made with QRdx»."
+          },
+          "brandFields": {
+            "logo": "Логотип",
+            "imageUrl": "URL изображения",
+            "remove": "Удалить",
+            "use": "Выбрать",
+            "squareWorksBest": "Лучше всего квадратное.",
+            "accentColor": "Акцентный цвет",
+            "usedSparinglyTheChartAnd": "Используется умеренно: в графике и плитке логотипа. Оставьте пустым, чтобы сохранить монохромный вид.",
+            "cancel": "Отмена",
+            "logoImageUrl": "URL логотипа",
+            "pickTheAccentColor": "Выберите акцентный цвет",
+            "none": "Нет",
+            "noAccentColor": "Без акцентного цвета",
+            "change": "Изменить",
+            "upload": "Загрузить",
+            "uploadsAreCroppedToA": "Загруженное обрезается до квадрата."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "Папок пока нет. Создайте папку в разделе «Коды», добавьте в неё коды клиента и откройте к ней доступ здесь.",
+            "folders": "Папки",
+            "remove": "Удалить",
+            "cancel": "Отмена",
+            "saveFolders": "Сохранить папки",
+            "removeEmailTheyLoseAccess": "Удалить {email}? Доступ будет закрыт сразу же.",
+            "clientsEmail": "Email клиента",
+            "nameOptional": "Имя (необязательно)",
+            "foldersTheySee": "Доступные папки",
+            "onlyTheFoldersYouTick": "Только отмеченные вами папки. Вложенные папки не включаются, пока вы не отметите и их.",
+            "inviteClient": "Пригласить клиента",
+            "clients": "Клиенты",
+            "noClientsYetInviteOne": "Клиентов пока нет. Пригласите первого выше.",
+            "removeEmail": "Удалить {email}",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "Имя клиента или компании",
+            "joinedAcceptedat": "Присоединился: {acceptedAt}",
+            "invited": "Приглашён",
+            "seesValue": "Видит: {value}",
+            "noFoldersSharedTheySee": "Папки не открыты: клиент увидит пустой портал.",
+            "valueSeesTheChangeOn": "{value} увидит изменение на следующей странице.",
+            "emailCanNoLongerOpen": "{email} больше не может открыть портал.",
+            "weEmailedEmailThePortal": "Мы отправили {email} ссылку на портал.",
+            "emailIsntSetUpOn": "На этом сервере не настроена электронная почта: отправьте ссылку на портал самостоятельно.",
+            "foldersUpdated": "Папки обновлены",
+            "clientRemoved": "Клиент удалён",
+            "invitationSent": "Приглашение отправлено",
+            "clientAdded": "Клиент добавлен"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "Акцент {accent}",
+            "noAccentColor": "Без акцентного цвета",
+            "portalBrandingSaved": "Брендинг портала сохранён"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "Сохраните тему с вашим логотипом и цветами",
         "inviteATeammate": "Пригласите коллегу",
         "connectACustomDomain": "Подключите свой домен"
+      },
+      "helpLinks": {
+        "docs": "Документация",
+        "help": "Справочный центр",
+        "changelog": "Что нового",
+        "support": "Связаться с поддержкой"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "Эта ссылка-приглашение больше не работает",
         "youreAlreadyAMemberOf": "Вы уже участник «{name}».",
         "youreAlreadyIn": "Вы уже внутри",
-        "joinName": "Войти в «{name}»"
+        "joinName": "Войти в «{name}»",
+        "goToDashboard": "Перейти в панель управления"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "Используйте для коротких ссылок собственный домен.",
         "teamTitle": "Пригласите команду",
         "teamBody": "Делитесь кодами, страницами и сохранёнными темами с коллегами."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "Панель управления",
+      "workspaceSettings": "Настройки рабочего пространства",
+      "customDomains": "Свои домены",
+      "planAndUsage": "Тариф и использование",
+      "team": "Команда",
+      "webhooks": "Вебхуки",
+      "webhookDeliveries": "Доставки вебхуков",
+      "apiKeysAndApps": "API-ключи и приложения",
+      "newOauthApp": "Новое приложение OAuth",
+      "oauthApp": "Приложение OAuth",
+      "home": "Главная",
+      "files": "Файлы",
+      "barcodes": "Штрихкоды",
+      "barcode": "Штрихкод",
+      "chooseCodesToKeep": "Выберите коды, которые оставить",
+      "qrCode": "QR-код",
+      "useWithNfc": "Использовать с NFC",
+      "changeType": "Сменить тип",
+      "importCodes": "Импорт QR-кодов из CSV",
+      "pages": "Страницы",
+      "editPage": "Правка страницы",
+      "formResponses": "Ответы на форму",
+      "themes": "Темы",
+      "analytics": "Аналитика",
+      "settings": "Настройки",
+      "authorizedApps": "Доступ приложений",
+      "inviteFriends": "Пригласить друзей",
+      "affiliateProgram": "Партнёрская программа",
+      "profileAndSecurity": "Профиль и безопасность",
+      "notifications": "Уведомления",
+      "joinWorkspace": "Вступить в рабочее пространство",
+      "teamInvitation": "Приглашение в команду",
+      "authorizeApp": "Разрешить доступ",
+      "dynamicQrCodes": "Динамические QR-коды",
+      "clientPortal": "Портал клиента"
+    },
+    "publicStats": {
+      "qrdxHome": "Главная QRdx",
+      "scanReport": "Отчёт о сканированиях",
+      "publicScanAnalytics": "Открытая аналитика сканирований",
+      "dateRange": "Период",
+      "allTime": "За всё время",
+      "rangeDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+      "scansAllTime": "Сканирования за всё время",
+      "scansLastDays": "Сканирования за последние {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+      "uniqueVisitors": "Уникальные посетители",
+      "since": "С {since, date, medium}",
+      "lastDays": "Последние {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+      "scansOverTime": "Сканирования по времени",
+      "scansPerSince": {
+        "day": "Сканирования по дням, начиная с {since, date, medium} (UTC)",
+        "week": "Сканирования по неделям, начиная с {since, date, medium} (UTC)",
+        "month": "Сканирования по месяцам, начиная с {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "Сканирований в день за последние {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} (UTC)",
+      "unknown": "Неизвестно",
+      "noScansInThisPeriod": "Нет сканирований за этот период",
+      "topCountries": "Топ стран",
+      "devices": {
+        "mobile": "Телефон",
+        "tablet": "Планшет",
+        "desktop": "Компьютер",
+        "other": "Другое"
+      },
+      "devicesTitle": "Устройства",
+      "directScan": "Прямое",
+      "referrers": "Источники",
+      "eachVisitorCountsOnce": "Каждый посетитель учитывается один раз в день. Код создан {created, date, medium}.",
+      "madeWithQrdx": "Создано в <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "Слишком много запросов",
+        "thisPageWasOpenedALot": "Эту страницу слишком много раз открывали за короткое время. Повторите попытку через минуту.",
+        "notFound": "Не найдено",
+        "scanAnalytics": "{name}: аналитика сканирований"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "Перейти на {value}",
       "upgrade": "Улучшить"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "Сканер",
+      "title": "Сканирование QR-кодов и штрихкодов онлайн",
+      "description": "Используйте камеру или изображение и посмотрите, куда ведёт ссылка, до её открытия.",
+      "footer": "Бесплатно · Без приложения · Без регистрации"
+    },
+    "ai": {
+      "label": "ИИ",
+      "title": "Создайте дизайн QR-кода по запросу",
+      "description": "Опишите, что должен открывать код и как он должен выглядеть. ИИ проверяет оценку сканирования и исправляет дизайн, пока она не станет «Отлично».",
+      "footer": "Бесплатные аккаунты: запросов к ИИ в месяц — {limit, number}"
+    },
+    "aiArt": {
+      "label": "ИИ-арт",
+      "title": "Сканируемый QR-код как ИИ-арт",
+      "description": "Превратите ссылку в арт, созданный с помощью {model}. Стилей: {count, number}, каждый проверен на сканирование.",
+      "footer": "Бесплатные аккаунты: {count, number} в месяц"
+    },
+    "qrArt": {
+      "label": "QR-арт",
+      "title": "QR-арт из вашего логотипа или фото",
+      "description": "Вплетите логотип или фото в сканируемый векторный QR-код в Playground. Экспорт в SVG, PDF или EPS."
+    },
+    "mcp": {
+      "label": "MCP-сервер",
+      "title": "QR-коды из Claude, ChatGPT и Cursor",
+      "description": "Бесплатный MCP-сервер для QR-кодов со стилями, Wi-Fi, vCard и не только.",
+      "footer": "Бесплатно · Открытый код · Без аккаунта и ключа API"
+    },
+    "playground": {
+      "label": "Дизайнер",
+      "title": "Дизайн собственного QR-кода",
+      "description": "Логотип, цвета, градиенты, узоры точек и рамки. Скачивайте PNG, SVG, PDF, EPS или TIFF."
     }
   }
 }

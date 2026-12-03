@@ -1142,6 +1142,13 @@
           "invalid": "ערך לא תקין"
         },
         "checkAnswer": "כדאי לעיין שוב בתשובה הזו."
+      },
+      "consent": {
+        "cookiesOnThisPage": "עוגיות בדף זה",
+        "theOwnerOfThisPage": "הבעלים של דף זה משתמש ב-{tools} למדידת ביקורים ולפרסום. הכלים האלה מגדירים עוגיות רק אם תאשר.",
+        "decline": "לדחות",
+        "accept": "לאשר",
+        "cookieSettings": "הגדרות עוגיות"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "קדימה, לסרוק אותו",
       "home": "לדף הבית",
       "playground": "לפתוח את Playground",
-      "docs": "מסמכים"
+      "docs": "מסמכים",
+      "pageTitle": "הדף לא נמצא"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "ביטול",
           "productionServer": "שרת production",
           "creating": "יוצר…",
-          "createKey": "יצירת מפתח"
+          "createKey": "יצירת מפתח",
+          "accessOptions": {
+            "full": {
+              "label": "גישה מלאה",
+              "help": "יצירה ועריכה של קודים, הוקים והמרות."
+            },
+            "read": {
+              "label": "קריאה בלבד",
+              "help": "קריאת קודים, סריקות, ערכות נושא והפרופיל שלך."
+            },
+            "custom": {
+              "label": "מותאם אישית",
+              "help": "בחירת ההרשאות בעצמך."
+            }
+          },
+          "expiryDays": "{days, plural, one {יום #} other {# ימים}}",
+          "expiryOneYear": "שנה 1",
+          "checkTheForm": "יש לבדוק את הטופס."
         },
         "developersView": {
           "oauthApps": "אפליקציות OAuth",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · הצגת UTC",
           "utcShowLocal": "UTC · הצגת {local}"
+        },
+        "charts": {
+          "scans": "סריקות"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "תגיות חדשות: {value}.",
             "auto": "אוטומטי",
             "rowsWithProblemsAreSkipped": "שורות עם בעיות מדולגות.",
-            "sentImportChunkSizeAt": "הקודים נשלחים {IMPORT_CHUNK_SIZE} בכל פעם, ואפשר להשהות ולהמשיך."
+            "sentImportChunkSizeAt": "הקודים נשלחים {IMPORT_CHUNK_SIZE} בכל פעם, ואפשר להשהות ולהמשיך.",
+            "fields": {
+              "destination": "כתובת יעד",
+              "title": "כותרת",
+              "folder": "תיקייה",
+              "tags": "תגיות",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "כתובת היעד חסרה",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "{typeLabel} ללא שם"
         },
         "codeTabsNav": {
-          "codeSections": "אזורי הקוד"
+          "codeSections": "אזורי הקוד",
+          "tabs": {
+            "overview": "סקירה",
+            "analytics": "אנליטיקה",
+            "settings": "הגדרות"
+          }
         },
         "historyPanel": {
           "labelChanged": "שינוי: {label}",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "אין שינויים עדיין. כשתערוך את הקוד הזה, ההגדרות הקודמות שלו יופיעו כאן.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>ביצע שינוי ב-{changeWhen}</muted>",
           "showingTheLatestShownOf": "מוצגות {SHOWN, number} הגרסאות האחרונות מתוך {total, number}. לכל קוד נשמרות עד 100 גרסאות.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "סוג",
+            "destinationUrl": "יעד",
+            "title": "כותרת",
+            "style": "עיצוב QR",
+            "domainId": "דומיין לקישור קצר",
+            "startsAt": "תאריך התחלה",
+            "expiresAt": "תאריך תפוגה",
+            "scanLimit": "מגבלת סריקות",
+            "fallbackUrl": "כתובת גיבוי",
+            "hasPassword": "סיסמה",
+            "routing": "כללי ניתוב",
+            "utm": "פרמטרי UTM",
+            "pixels": "פיקסלי מעקב"
+          },
+          "empty": {
+            "title": "ללא כותרת",
+            "domainId": "קישור קצר ברירת מחדל",
+            "scanLimit": "ללא מגבלה",
+            "none": "אין"
+          }
         },
         "historyRestoreButton": {
           "restore": "שחזור",
@@ -5953,7 +6014,11 @@
           "cancel": "ביטול",
           "theShortLinkChangesWith": " הקישור הקצר משתנה יחד עם הדומיין, לכן יש להוריד שוב את קוד ה-QR לאחר מכן.",
           "restoring": "משחזר...",
-          "restoreVersion": "שחזור גרסה"
+          "restoreVersion": "שחזור גרסה",
+          "versionRestored": "הגרסה שוחזרה",
+          "nothingToRestore": "אין מה לשחזר",
+          "restoredList": "שוחזרו: {list}.",
+          "keptAsIs": "נשארו ללא שינוי: {list} (סיסמאות אינן נשמרות בהיסטוריה; חלק מההגדרות דורשות תוכנית בתשלום או דומיין מאומת)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} נשמר מהתקופה שבה הקוד הזה היה קישור לאתר. דפים מתארחים אינם משתמשים בו. הוא יפעל שוב אם תחזור אחורה באמצעות “שינוי סוג”.} other {{names} נשמרו מהתקופה שבה הקוד הזה היה קישור לאתר. דפים מתארחים אינם משתמשים בהם. הם יפעלו שוב אם תחזור אחורה באמצעות “שינוי סוג”.}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "מושהה: סריקות מופנות לכתובת הגיבוי שלך או לדף ניטרלי.",
           "liveAndPasswordProtected": "פעיל ומוגן בסיסמה.",
           "liveEveryScanGoesThrough": "פעיל: כל סריקה עוברת.",
-          "reachedItsLimitOfValue": "הגיע למגבלה של {value} סריקות."
+          "reachedItsLimitOfValue": "הגיע למגבלה של {value} סריקות.",
+          "status": {
+            "live": "פעיל",
+            "paused": "מושהה",
+            "scheduled": "מתוזמן",
+            "ended": "הסתיים",
+            "scanLimit": "הגעת למגבלת הסריקות"
+          },
+          "startsOn": "מתחיל ב-<when></when>. עד אז סריקה תציג דף \"עדיין לא פעיל\".",
+          "endedOn": "הסתיים ב-<when></when>.",
+          "enterAValidDate": "יש להזין תאריך ושעה תקינים",
+          "scanLimitWholeNumber": "מגבלת הסריקות חייבת להיות מספר שלם הגדול מ-0",
+          "starts": "התחלה",
+          "ends": "מסתיים"
         },
         "lifecyclePanel": {
           "accessSchedule": "גישה ותזמון"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "פיקסלי מעקב ({value}) כלולים ב-{value2}.",
           "saving": "שומר…",
           "save": "שמירה",
-          "trackingSettingsSaved": "הגדרות המעקב נשמרו"
+          "trackingSettingsSaved": "הגדרות המעקב נשמרו",
+          "providerIds": {
+            "ga4": "מזהה מדידה של Google Analytics 4",
+            "gtm": "מזהה מכל של Google Tag Manager",
+            "meta": "מזהה פיקסל של Meta (Facebook)",
+            "tiktok": "מזהה פיקסל של TikTok",
+            "linkedin": "מזהה שותף של LinkedIn Insight Tag"
+          },
+          "providerHints": {
+            "gtm": "נטען רק כשהדף נפתח באחד מהדומיינים המותאמים אישית שלך."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "אפשר לראות היכן הקוד שלך נסרק, עד דיוק של כ-100 מטר, מסורקים שבחרו לשתף את המיקום. כבוי כברירת מחדל; לשאר הסורקים נשמרים המדינה והעיר לפי כתובת IP. <link>איך זה עובד</link>",
@@ -6082,7 +6170,12 @@
           "location": "מיקום",
           "openInOpenstreetmap": "פתיחה ב-OpenStreetMap",
           "showFewer": "הצגת פחות",
-          "showAllLength": "הצגת כל {length}"
+          "showAllLength": "הצגת כל {length}",
+          "columns": {
+            "count": "סריקות",
+            "accuracy": "דיוק",
+            "last": "סריקה אחרונה"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "שדרוג ל-{value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "כללי הניתוב נשמרו",
           "labelEnterTheAreasCenter": "{label}: יש להזין את מרכז האזור כקו רוחב, קו אורך, למשל 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: הרדיוס חייב להיות בין 100 מ’ ל-500 ק\"מ.",
-          "aBTest": "בדיקת A/B"
+          "aBTest": "בדיקת A/B",
+          "deviceNames": {
+            "mobile": "טלפון",
+            "tablet": "טאבלט",
+            "desktop": "מחשב",
+            "other": "אחר"
+          },
+          "conditionNames": {
+            "device": "מכשיר",
+            "os": "מערכת הפעלה",
+            "country": "מדינה",
+            "region": "אזור",
+            "language": "שפה",
+            "schedule": "שעות ביום",
+            "dates": "טווח תאריכים",
+            "scans": "מספר סריקות",
+            "geofence": "אזור גאוגרפי"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "קישור חכם לאפליקציה (App Store / Google Play)",
+              "country": "מדינה",
+              "language": "שפת המבקר",
+              "businessHours": "שעות פעילות",
+              "dateRange": "טווח תאריכים (קמפיין)",
+              "firstScans": "הסריקות הראשונות",
+              "geofence": "בתוך אזור (geofence)",
+              "abSplit": "פיצול A/B",
+              "empty": "כלל ריק"
+            },
+            "ruleNames": {
+              "appStore": "iPhone ו-iPad ← App Store",
+              "googlePlay": "Android ← Google Play",
+              "byCountry": "לפי מדינה",
+              "byLanguage": "לפי שפה",
+              "businessHours": "שעות פעילות",
+              "campaignDates": "תאריכי קמפיין",
+              "firstScans": "{count, number} הסריקות הראשונות",
+              "insideTheArea": "בתוך האזור",
+              "abTest": "בדיקת A/B"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "תייג כל סריקה עבור Google Analytics וכלים אחרים. הפרמטרים מתווספים לכתובת שכל סריקה פותחת (אחרי ניתוב חכם), אלא אם הם כבר קיימים בכתובת. <link>מידע נוסף</link>",
@@ -6279,7 +6413,44 @@
           "options": "אפשרויות",
           "openingOneCreatesTheCode": "פתיחה של אחת מהן תיצור את הקוד קודם.",
           "tryAgain": "לנסות שוב",
-          "accessSchedule": "גישה ותזמון"
+          "accessSchedule": "גישה ותזמון",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "תיוג סריקות לצורכי אנליטיקה",
+              "summary": "פרמטרי UTM מתייגים כל סריקה עבור Google Analytics וכלים אחרים."
+            },
+            "routing": {
+              "label": "ניתוב",
+              "blurb": "לפי מכשיר, מדינה, שעה",
+              "summary": "ניתוב חכם מפנה כל סריקה לפי מכשיר, מדינה, שפה או שעה."
+            },
+            "ab": {
+              "label": "בדיקת A/B",
+              "blurb": "פיצול סריקות בין כתובות URL",
+              "summary": "בדיקות A/B מפצלות סריקות בין שני יעדים או יותר."
+            },
+            "password": {
+              "label": "סיסמה",
+              "blurb": "בקשת סיסמה",
+              "summary": "סיסמה שומרת על פרטיות היעד עד שהמבקר מזין אותה."
+            },
+            "schedule": {
+              "label": "תזמון",
+              "blurb": "תאריכי התחלה וסיום",
+              "summary": "תזמון מפעיל ומכבה את הקוד בתאריכים שתבחר."
+            },
+            "pixels": {
+              "label": "פיקסלים",
+              "blurb": "טעינת פיקסלים לפרסום",
+              "summary": "פיקסלי מעקב טוענים בדף את תגי האנליטיקה והפרסום שלך."
+            },
+            "conversions": {
+              "label": "המרות",
+              "blurb": "ייחוס מכירות לסריקות",
+              "summary": "מעקב המרות מייחס מכירות באתר שלך לסריקות."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "ממתין לבדיקת בטיחות. קישורים מחשבונות חדשים לסוגי כתובות מסוימים, כמו מקצרי כתובות, כתובות IP או דומיינים מחקים, נבדקים על ידי אדם לפני שהם עולים לאוויר, ולכן הקוד הזה כבוי עד אז. אל תדפיס אותו עדיין. שאלות: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "מחיקת {name}",
           "on": "(פעיל)",
           "searchCodes": "חיפוש קודים",
-          "searchTitleLinkNotesOr": "חיפוש לפי כותרת, קישור, הערות או תגיות"
+          "searchTitleLinkNotesOr": "חיפוש לפי כותרת, קישור, הערות או תגיות",
+          "sorts": {
+            "newest": "החדשים ראשונים",
+            "oldest": "הישנים ראשונים",
+            "scans": "הכי הרבה סריקות",
+            "recent": "נסרקו לאחרונה",
+            "title": "כותרת א׳–ת׳"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "עדיין אין קודי QR דינמיים",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "טוען קבצים…",
           "tryAgain": "לנסות שוב",
           "couldntLoadMoreFiles": "לא ניתן היה לטעון קבצים נוספים. נסו שוב.",
-          "allFilesShown": "אלה כל הקבצים."
+          "allFilesShown": "אלה כל הקבצים.",
+          "blockedFilesArentServed": "קבצים חסומים אינם מוגשים באף מקום. הם נכשלו בבדיקות ההעלאה שלנו או הוסרו בעקבות דיווח. אפשר למחוק אותם כדי לפנות מקום."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "White-label עם Business",
           "cssLabel": "CSS מותאם אישית",
           "cssHelp": "הסגנונות חלים רק בתוך הדף שלך. אפשר לכוון לבלוקים באמצעות <code>{pattern}</code> (למשל <code>{example}</code>). לא ניתן לטעון מ-CSS תמונות, גופנים וקבצים אחרים.",
-          "cssUpgrade": "שדרוג ל-Business עבור CSS מותאם אישית"
+          "cssUpgrade": "שדרוג ל-Business עבור CSS מותאם אישית",
+          "cssErrors": {
+            "tooLong": "CSS מותאם אישית יכול להכיל עד {max, number} תווים",
+            "lessThan": "התו < אינו מותר",
+            "backslash": "תווי בריחה עם לוכסן הפוך אינם מותרים",
+            "url": "url() אינו מותר: CSS מותאם אישית אינו יכול לטעון קבצים",
+            "imageSet": "image-set() אינו מותר",
+            "src": "src() אינו מותר",
+            "expression": "expression() אינו מותר",
+            "javascript": "javascript: אינו מותר",
+            "vbscript": "vbscript: אינו מותר",
+            "behavior": "behavior אינו מותר",
+            "mozBinding": "-moz-binding אינו מותר",
+            "unterminatedString": "מחרוזת לא סגורה",
+            "emptySelector": "סלקטור ריק",
+            "nestedSelector": "סלקטורים מקוננים (&) אינם נתמכים",
+            "siblingStart": "הסלקטור \"{selector}\" לא יכול להתחיל ב-~ או ב-+",
+            "missingBrace": "חסר '}'",
+            "nestedRules": "כללים מקוננים אינם נתמכים",
+            "invalidDeclaration": "הצהרה לא תקינה \"{declaration}\"",
+            "unexpectedBrace": "'}' לא צפוי",
+            "invalidAtRule": "at-rule לא תקין",
+            "atRuleNotAllowed": "@{name} אינו מותר",
+            "invalidKeyframesName": "שם @keyframes לא תקין",
+            "expectedSelector": "צפוי סלקטור ואחריו '{'",
+            "invalidKeyframeSelector": "סלקטור פריימים לא תקין \"{selector}\""
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "ועוד {more, number}",
+          "cancel": "ביטול",
+          "qrCode": "קוד QR",
+          "viewLive": "צפייה בדף החי",
+          "putOnNfc": "הוספה ל-NFC",
+          "noQrCodeLinksTo": "עדיין אין קוד QR שמוביל לדף הזה",
+          "publishedVVersion": "פורסם · גרסה {version}",
+          "youHaveViewOnlyAccess": "יש לך הרשאת צפייה בלבד, ולכן אי אפשר לערוך כאן את הדף הזה.",
+          "whenYouPublishScansOf": "לאחר הפרסום, סריקות של <span>{codeLabel}</span> יפתחו את הדף הזה. הקוד המודפס נשאר זהה. עד אז, סריקות ימשיכו לפתוח את {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "יש לך שינויים שלא פורסמו מ-{value} בדפדפן הזה.",
+          "restore": "שחזור",
+          "discard": "השלכה",
+          "thisPageWasPublishedFrom": "הדף הזה פורסם ממקום אחר. יש לרענן כדי להמשיך מהגרסה האחרונה.",
+          "reload": "רענון",
+          "blocks": "בלוקים",
+          "design": "עיצוב",
+          "settings": "הגדרות",
+          "visitorsNeverSeeSampleLinks": "המבקרים אף פעם לא רואים קישורי דוגמה, אבל הם כן רואים טקסט ותמונות לדוגמה. אפשר להחליף אותם בשלך או להסיר אותם.",
+          "removeAllSamples": "הסרת כל הדוגמאות",
+          "thisPageStartsWithSample": "הדף הזה מתחיל עם טקסט, מספרים ותמונות לדוגמה מהתבנית שלו. יש להחליף אותם בתוכן שלך לפני שמשתפים את הקוד.",
+          "thisPageIsEmptyAdd": "הדף הזה ריק. אפשר להוסיף את הבלוק הראשון.",
+          "sample": "דוגמה",
+          "sampleReplaceOrRemove": "דוגמה: להחליף או להסיר",
+          "thisBlockTypeIsNo": "סוג הבלוק הזה כבר לא זמין. יש להסיר אותו כדי לפרסם.",
+          "livePreviewTapABlock": "תצוגה מקדימה חיה · יש להקיש על בלוק כדי לערוך אותו",
+          "publishWithSamplesFromThe": "לפרסם עם דוגמאות מהתבנית?",
+          "visitorsWontSeeSampleLinks": "המבקרים לא יראו קישורי דוגמה, אבל הם כן יראו טקסט ותמונות לדוגמה.",
+          "keepEditing": "להמשיך לערוך",
+          "publishAnyway": "לפרסם בכל זאת",
+          "removeSamplesAndPublish": "הסרת הדוגמאות ופרסום",
+          "allPages": "כל הדפים",
+          "backToTheCode": "חזרה לקוד",
+          "pageTitle": "כותרת הדף",
+          "untitledTypelabel": "{typeLabel} ללא שם",
+          "publishS": "פרסום (⌘S)",
+          "dragToReorder": "גרירה לשינוי הסדר",
+          "moveUp": "הזזה למעלה",
+          "moveDown": "הזזה למטה",
+          "showBlock": "הצגת בלוק",
+          "hideBlock": "הסתרת בלוק",
+          "hiddenOnThePage": "מוסתר בדף",
+          "hide": "הסתרה",
+          "duplicateBlock": "שכפול בלוק",
+          "removeBlock": "הסרת בלוק",
+          "notPublishedYet": "טרם פורסם",
+          "unpublishedChanges": "שינויים שלא פורסמו",
+          "publishing": "מפרסם...",
+          "publish": "פרסום",
+          "edit": "עריכה",
+          "preview": "תצוגה מקדימה",
+          "undo": "ביטול",
+          "someAreInBlocksYouve": "חלקן בבלוקים ששינית: ערוך אותם בעצמך.",
+          "scansOfThisCodeNow": "סריקות של הקוד הזה פותחות עכשיו את הדף.",
+          "scansNowOpenTheUpdated": "סריקות פותחות עכשיו את הדף המעודכן.",
+          "createAQrCodeFor": "צור קוד QR לדף הזה כדי לשתף אותו.",
+          "samplesRemovedFixTheRemaining": "הדוגמאות הוסרו. תקן את הבעיות שנותרו לפני הפרסום",
+          "published": "פורסם",
+          "samplesOnPage": "{count, plural, one {עדיין יש בדף הזה # דוגמה מהתבנית.} other {עדיין יש בדף הזה # דוגמאות מהתבנית.}}",
+          "samplesStillOnPage": "{count, plural, one {הדוגמה הזו עדיין בדף.} other {# הדוגמאות האלה עדיין בדף.}}",
+          "sampleKinds": {
+            "link": "קישור לדוגמה: {text}",
+            "photo": "תמונה לדוגמה: {text}",
+            "text": "טקסט לדוגמה: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "הבלוק הוסר",
+          "samplesRemoved": "הדוגמאות הוסרו",
+          "unpublishedDetail": {
+            "switching": "סריקות ימשיכו לפתוח {opensNow} עד הפרסום.",
+            "notReady": "עד הפרסום, סריקות יציגו את ההודעה “הדף עדיין לא מוכן”.",
+            "firstPublish": "יש לפרסם כדי להציג את התוכן שלך בדף הזה.",
+            "lastPublished": "סריקות יפתחו את הגרסה האחרונה שפורסמה עד הפרסום.",
+            "keptInBrowser": "השינויים שלך נשמרים בדפדפן הזה עד הפרסום."
+          },
+          "opensNow": {
+            "currentPage": "הדף הנוכחי",
+            "currentPageTitled": "הדף הנוכחי ({title})",
+            "notFoundPage": "דף “לא נמצא”"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "ערכות נושא שמורות",
+          "useTheColorsOfYour": "אפשר להשתמש כאן בצבעים של ערכות הנושא של קודי ה-QR שלך. קודם <link>שמור ערכת נושא</link> בעורך.",
+          "presets": "הגדרות מוכנות",
+          "colors": "צבעים",
+          "matchColors": "התאמת צבעים",
+          "someTextMayBeHard": "ייתכן שחלק מהטקסט קשה לקריאה (ניגודיות {value}:1). נסה “התאמת צבעים”.",
+          "style": "סגנון",
+          "background": "רקע",
+          "logo": "לוגו",
+          "deriveTextAndCardColors": "גזירת צבעי הטקסט והכרטיס מהרקע וצבע ההדגשה",
+          "font": "גופן",
+          "headingFont": "גופן כותרות",
+          "cornerRadius": "עיגול פינות",
+          "buttons": "כפתורים",
+          "spacing": "ריווח",
+          "type": "סוג",
+          "shape": "צורה",
+          "from": "מ־",
+          "to": "עד",
+          "angle": "זווית",
+          "imageLink": "קישור לתמונה",
+          "darken": "הכהיה",
+          "texture": "מרקם",
+          "logoImage": "תמונת לוגו",
+          "sameAsText": "זהה לטקסט",
+          "pill": "קפסולה",
+          "square": "ריבוע",
+          "compact": "קומפקטי",
+          "normal": "רגיל",
+          "relaxed": "מרווח",
+          "solid": "אחיד",
+          "gradient": "גרדיאנט",
+          "image": "תמונה",
+          "linear": "לינארי",
+          "glowFromTheTop": "זוהר מלמעלה",
+          "none": "ללא",
+          "grain": "גרגר",
+          "dots": "נקודות",
+          "grid": "רשת",
+          "colorFields": {
+            "background": "רקע",
+            "foreground": "טקסט",
+            "primary": "צבע מבטא",
+            "primaryForeground": "טקסט על צבע מבטא",
+            "muted": "כרטיסים",
+            "mutedForeground": "טקסט משני"
+          },
+          "fonts": {
+            "system": "מערכת",
+            "rounded": "מעוגל",
+            "humanist": "הומניסטי",
+            "serif": "סריף",
+            "mono": "מונוספייס"
+          },
+          "presetNames": {
+            "classic": "קלאסי",
+            "midnight": "חצות",
+            "sand": "חול",
+            "forest": "יער",
+            "berry": "פירות יער",
+            "ocean": "אוקיינוס",
+            "graphite": "גרפיט",
+            "sunset": "שקיעה"
+          }
+        },
+        "fields": {
+          "removeImage": "הסרת תמונה",
+          "altText": "טקסט חלופי",
+          "moveUp": "הזזה למעלה",
+          "moveDown": "הזזה למטה",
+          "remove": "הסרה"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "עדיין לא באוויר.",
+          "unpublishedChanges": "שינויים שלא פורסמו",
+          "publishing": "מפרסם...",
+          "publish": "פרסום"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "לצאת בלי לפרסם?",
+          "yourChangesArentLiveYet": "השינויים שלך עדיין לא פעילים: סריקה ממשיכה לפתוח את הדף כפי שפורסם לאחרונה. השינויים נשמרים בדפדפן הזה, כך שאפשר לפרסם אותם כשתחזור.",
+          "leave": "לעזוב",
+          "keepEditing": "להמשיך לערוך"
+        },
+        "pageSettingsEditor": {
+          "description": "תיאור",
+          "shareImage": "תמונה לשיתוף",
+          "showInSearchEngines": "להציג במנועי חיפוש"
+        },
+        "addBlockMenu": {
+          "addBlock": "הוספת בלוק",
+          "noBlocksFound": "לא נמצאו בלוקים.",
+          "searchBlocks": "חיפוש בלוקים"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "כתובת ומפה",
+              "description": "הכתובת שלך עם הוראות הגעה ב-Google Maps, ב-Apple Maps או ב-Waze"
+            },
+            "apps": {
+              "label": "הורדת אפליקציה",
+              "description": "קישורים ל-App Store, ל-Google Play ולאתר; החנות של המבקר מופיעה ראשונה"
+            },
+            "audio": {
+              "label": "אודיו",
+              "description": "מוזיקה, פודקאסט או הודעה קולית, עם רשימת השמעה"
+            },
+            "button": {
+              "label": "כפתור",
+              "description": "קריאה אחת בולטת לפעולה"
+            },
+            "contact": {
+              "label": "כרטיס איש קשר",
+              "description": "שם, טלפונים, כתובות אימייל וכפתור לשמירת איש קשר (vCard)"
+            },
+            "coupon": {
+              "label": "קופון",
+              "description": "קוד הנחה עם ברקוד, תאריכי תוקף ותנאים"
+            },
+            "details": {
+              "label": "פרטים",
+              "description": "תוויות וערכים, כרשימה או כרשת של אריחים"
+            },
+            "divider": {
+              "label": "מפריד",
+              "description": "קו בין אזורים"
+            },
+            "event": {
+              "label": "אירוע",
+              "description": "תאריך, שעה, מקום וקישורים להוספה ליומן"
+            },
+            "file-download": {
+              "label": "הורדות",
+              "description": "קבצים שאפשר לשמור: קובצי PDF, תמונות, אודיו, וידאו"
+            },
+            "form": {
+              "label": "טופס",
+              "description": "שאלות, דירוגים, NPS ופרטי קשר; התשובות מגיעות לתיבת הדואר שלך"
+            },
+            "gallery": {
+              "label": "גלריה",
+              "description": "רשת תמונות שנפתחות במסך מלא"
+            },
+            "header": {
+              "label": "כותרת פרופיל",
+              "description": "תמונה או לוגו, שם וביו קצר"
+            },
+            "hours": {
+              "label": "שעות פתיחה",
+              "description": "שעות שבועיות עם תג ״פתוח עכשיו״"
+            },
+            "image": {
+              "label": "תמונה",
+              "description": "תמונה, פוסטר או באנר"
+            },
+            "links": {
+              "label": "רשימת קישורים",
+              "description": "טור כפתורים לאתרים, לחנות וליחידות הרשתות החברתיות שלך"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "שם הרשת והסיסמה עם כפתורי העתקה"
+            },
+            "menu": {
+              "label": "תפריט",
+              "description": "מקטעים של מנות או מוצרים עם מחירים, תמונות ואלרגנים"
+            },
+            "payment": {
+              "label": "קישורי תשלום",
+              "description": "PayPal, Venmo, פרטי בנק ועוד. התשלומים מתבצעים בכל אפליקציה"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "תפריט, חוברת או מדריך לקריאה או להורדה"
+            },
+            "product": {
+              "label": "פרטי מוצר",
+              "description": "מרכיבים, אלרגנים, ערכים תזונתיים, תעודות והוראות טיפול, עם ה-GTIN"
+            },
+            "review-links": {
+              "label": "קישורי ביקורות",
+              "description": "כפתורי Google וכפתורי ביקורות אחרים, מוצגים לכל מבקר"
+            },
+            "socials": {
+              "label": "אייקוני רשתות",
+              "description": "Instagram, TikTok, LinkedIn ועוד כאייקונים"
+            },
+            "spacer": {
+              "label": "רווח",
+              "description": "מרווח ריק בין בלוקים"
+            },
+            "text": {
+              "label": "טקסט",
+              "description": "כותרת ופסקה"
+            },
+            "timeline": {
+              "label": "ציר זמן",
+              "description": "רשומות לפי סדר: מקומות עבודה ולימודים, לוח זמנים של יום, אבני דרך"
+            },
+            "video-embed": {
+              "label": "וידאו",
+              "description": "סרטון מ-YouTube,‏ Vimeo או Loom"
+            },
+            "video-file": {
+              "label": "קובץ וידאו",
+              "description": "סרטון MP4 או WebM שמעלים"
+            },
+            "page-settings": {
+              "label": "הגדרות הדף",
+              "description": "תצוגה מקדימה לשיתוף, אינדוקס בחיפוש ו-CSS מותאם"
+            }
+          },
+          "categories": {
+            "content": "תוכן",
+            "links": "קישורים ורשתות חברתיות",
+            "media": "מדיה",
+            "contact": "יצירת קשר ומיקום",
+            "forms": "טפסים",
+            "commerce": "תפריטים ומסחר",
+            "layout": "פריסה"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "פורטל לקוחות",
             "openThePortal": "פתיחת הפורטל",
             "portalLinkCopied": "קישור הפורטל הועתק"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "מיתוג לקוח",
+            "seePlans": "לצפייה בתוכניות",
+            "noClientBranding": "ללא מיתוג לקוח",
+            "newClientBrand": "מותג לקוח חדש…",
+            "deleteNameEveryPageThat": "למחוק את {name}? כל דף שמציג אותו יחזור להיות פשוט.",
+            "cancel": "ביטול",
+            "delete": "מחיקה",
+            "linkAddress": "כתובת הקישור",
+            "qrdxsAddress": "הכתובת של QRdx",
+            "verifyADomainInSettings": "אפשר לאמת דומיין ב<link>הגדרות ← דומיינים</link> כדי להציג בו את הדף הזה.",
+            "editName": "עריכת {name}",
+            "deleteName": "מחיקת {name}",
+            "showAClientsNameLogo": "הצגת השם, הלוגו והצבע של לקוח במקום QRdx. בדף אין סימן של QRdx.",
+            "showAClientsNameLogo2": "הצגת השם, הלוגו והצבע של לקוח במקום QRdx. בתחתית הדף נשאר הכיתוב הקטן \"Made with QRdx\"."
+          },
+          "brandFields": {
+            "logo": "לוגו",
+            "imageUrl": "כתובת תמונה",
+            "remove": "הסרה",
+            "use": "שימוש",
+            "squareWorksBest": "ריבועית עובד הכי טוב.",
+            "accentColor": "צבע הדגשה",
+            "usedSparinglyTheChartAnd": "בשימוש מצומצם: בתרשים ובאריח הלוגו. השאר ריק כדי להישאר במונוכרום.",
+            "cancel": "ביטול",
+            "logoImageUrl": "כתובת תמונת הלוגו",
+            "pickTheAccentColor": "בחירת צבע הדגשה",
+            "none": "ללא",
+            "noAccentColor": "ללא צבע הדגשה",
+            "change": "שינוי",
+            "upload": "העלאה",
+            "uploadsAreCroppedToA": "תמונות שמועלות נחתכות לריבוע."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "אין עדיין תיקיות. צור תיקייה בקודים, הוסף אליה את הקודים של הלקוח ואז שתף אותה כאן.",
+            "folders": "תיקיות",
+            "remove": "הסרה",
+            "cancel": "ביטול",
+            "saveFolders": "שמירת תיקיות",
+            "removeEmailTheyLoseAccess": "להסיר את {email}? הגישה תיחסם מיד.",
+            "clientsEmail": "אימייל הלקוח",
+            "nameOptional": "שם (לא חובה)",
+            "foldersTheySee": "תיקיות שהלקוח רואה",
+            "onlyTheFoldersYouTick": "רק התיקיות שסימנת. תיקיות משנה לא נכללות אלא אם סימנת אותן גם.",
+            "inviteClient": "הזמנת לקוח",
+            "clients": "לקוחות",
+            "noClientsYetInviteOne": "אין עדיין לקוחות. הזמן לקוח למעלה.",
+            "removeEmail": "הסרת {email}",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "שם הלקוח או החברה",
+            "joinedAcceptedat": "הצטרף ב-{acceptedAt}",
+            "invited": "הוזמן",
+            "seesValue": "רואה {value}",
+            "noFoldersSharedTheySee": "לא שותפו תיקיות: הלקוח יראה פורטל ריק.",
+            "valueSeesTheChangeOn": "{value} יראה את השינוי בדף הבא שלו.",
+            "emailCanNoLongerOpen": "{email} כבר לא יכול לפתוח את הפורטל.",
+            "weEmailedEmailThePortal": "שלחנו ל-{email} את קישור הפורטל.",
+            "emailIsntSetUpOn": "האימייל לא מוגדר בשרת הזה: שלח להם את קישור הפורטל בעצמך.",
+            "foldersUpdated": "התיקיות עודכנו",
+            "clientRemoved": "הלקוח הוסר",
+            "invitationSent": "ההזמנה נשלחה",
+            "clientAdded": "הלקוח נוסף"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "צבע הדגשה {accent}",
+            "noAccentColor": "ללא צבע הדגשה",
+            "portalBrandingSaved": "עיצוב הפורטל נשמר"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "שמירת ערכת נושא עם הלוגו והצבעים שלך",
         "inviteATeammate": "הזמנת חבר צוות",
         "connectACustomDomain": "חיבור דומיין מותאם אישית"
+      },
+      "helpLinks": {
+        "docs": "תיעוד",
+        "help": "מרכז העזרה",
+        "changelog": "מה חדש",
+        "support": "יצירת קשר עם התמיכה"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "קישור ההצטרפות הזה כבר לא תקף",
         "youreAlreadyAMemberOf": "אתה כבר חבר ב-{name}.",
         "youreAlreadyIn": "אתה כבר בפנים",
-        "joinName": "הצטרפות ל-{name}"
+        "joinName": "הצטרפות ל-{name}",
+        "goToDashboard": "מעבר ללוח הבקרה"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "הצגת הקישורים הקצרים שלך מהדומיין שלך.",
         "teamTitle": "הזמנת הצוות",
         "teamBody": "שיתוף קודים, דפים וערכות נושא שמורות עם חברי הצוות."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "לוח בקרה",
+      "workspaceSettings": "הגדרות סביבת העבודה",
+      "customDomains": "דומיינים מותאמים",
+      "planAndUsage": "תוכנית ושימוש",
+      "team": "צוות",
+      "webhooks": "Webhooks",
+      "webhookDeliveries": "משלוחי Webhook",
+      "apiKeysAndApps": "מפתחות API ואפליקציות",
+      "newOauthApp": "אפליקציית OAuth חדשה",
+      "oauthApp": "אפליקציית OAuth",
+      "home": "בית",
+      "files": "קבצים",
+      "barcodes": "ברקודים",
+      "barcode": "ברקוד",
+      "chooseCodesToKeep": "בחירת הקודים לשמירה",
+      "qrCode": "קוד QR",
+      "useWithNfc": "שימוש עם NFC",
+      "changeType": "שינוי סוג",
+      "importCodes": "ייבוא קודי QR מ-CSV",
+      "pages": "דפים",
+      "editPage": "עריכת דף",
+      "formResponses": "תשובות לטופס",
+      "themes": "ערכות נושא",
+      "analytics": "ניתוחים",
+      "settings": "הגדרות",
+      "authorizedApps": "אפליקציות מורשות",
+      "inviteFriends": "הזמנת חברים",
+      "affiliateProgram": "תוכנית שותפים",
+      "profileAndSecurity": "פרופיל ואבטחה",
+      "notifications": "התראות",
+      "joinWorkspace": "הצטרפות לסביבת עבודה",
+      "teamInvitation": "הזמנה לצוות",
+      "authorizeApp": "אישור אפליקציה",
+      "dynamicQrCodes": "קודי QR דינמיים",
+      "clientPortal": "פורטל לקוחות"
+    },
+    "publicStats": {
+      "qrdxHome": "דף הבית של QRdx",
+      "scanReport": "דוח סריקות",
+      "publicScanAnalytics": "ניתוח סריקות ציבורי",
+      "dateRange": "טווח תאריכים",
+      "allTime": "כל הזמן",
+      "rangeDays": "{days, plural, one {יום #} other {# ימים}}",
+      "scansAllTime": "סריקות, כל הזמן",
+      "scansLastDays": "סריקות, {days, plural, one {היום האחרון} other {# הימים האחרונים}}",
+      "uniqueVisitors": "מבקרים ייחודיים",
+      "since": "מאז {since, date, medium}",
+      "lastDays": "{days, plural, one {היום האחרון} other {# הימים האחרונים}}",
+      "scansOverTime": "סריקות לאורך זמן",
+      "scansPerSince": {
+        "day": "סריקות ליום, מאז {since, date, medium} (UTC)",
+        "week": "סריקות לשבוע, מאז {since, date, medium} (UTC)",
+        "month": "סריקות לחודש, מאז {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "סריקות ליום, {days, plural, one {היום האחרון} other {# הימים האחרונים}} (UTC)",
+      "unknown": "לא ידוע",
+      "noScansInThisPeriod": "אין סריקות בתקופה זו",
+      "topCountries": "המדינות המובילות",
+      "devices": {
+        "mobile": "נייד",
+        "tablet": "טאבלט",
+        "desktop": "מחשב",
+        "other": "אחר"
+      },
+      "devicesTitle": "מכשירים",
+      "directScan": "סריקה ישירה",
+      "referrers": "מפנים",
+      "eachVisitorCountsOnce": "כל מבקר נספר פעם אחת ביום. הקוד נוצר ב-{created, date, medium}.",
+      "madeWithQrdx": "נוצר באמצעות <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "יותר מדי בקשות",
+        "thisPageWasOpenedALot": "הדף הזה נפתח פעמים רבות בזמן קצר. נסה שוב בעוד דקה.",
+        "notFound": "לא נמצא",
+        "scanAnalytics": "{name}: ניתוח סריקות"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "שדרוג ל-{value}",
       "upgrade": "שדרוג"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "סורק",
+      "title": "סריקת קודי QR וברקודים אונליין",
+      "description": "אפשר להשתמש במצלמה או בתמונה, ולראות לאן הקישור מוביל לפני שהוא נפתח.",
+      "footer": "חינמי · ללא אפליקציה · ללא הרשמה"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "עיצוב קוד QR מתוך הנחיה",
+      "description": "כותבים מה הקוד צריך לפתוח ואיך הוא צריך להיראות. ה-AI בודק את ציון הסריקה ומתקן את העיצוב עד שהוא מגיע ל-Great.",
+      "footer": "חשבונות חינמיים כוללים {limit, number} בקשות AI בחודש"
+    },
+    "aiArt": {
+      "label": "אמנות AI",
+      "title": "אמנות קוד QR ב-AI שניתן לסרוק",
+      "description": "הפיכת קישור ליצירת אמנות שנוצרה עם {model}: {count, number} סגנונות, וכל אחד נבדק לסריקה.",
+      "footer": "חשבונות חינמיים מקבלים {count, number} בחודש"
+    },
+    "qrArt": {
+      "label": "אמנות QR",
+      "title": "אמנות קוד QR מהלוגו או מתמונה שלך",
+      "description": "שילוב לוגו או תמונה בקוד QR וקטורי שניתן לסרוק, ב-Playground. ייצוא ל-SVG, PDF או EPS."
+    },
+    "mcp": {
+      "label": "שרת MCP",
+      "title": "קודי QR מ-Claude, ChatGPT ו-Cursor",
+      "description": "שרת MCP חינמי לקודי QR מעוצבים, Wi-Fi, vCard ועוד.",
+      "footer": "חינמי · קוד פתוח · ללא חשבון או מפתח API"
+    },
+    "playground": {
+      "label": "מעצב",
+      "title": "עיצוב קוד QR מותאם אישית",
+      "description": "לוגו, צבעים, גרדיאנטים, דוגמאות נקודות ומסגרות. הורדה ב-PNG, SVG, PDF, EPS או TIFF."
     }
   }
 }

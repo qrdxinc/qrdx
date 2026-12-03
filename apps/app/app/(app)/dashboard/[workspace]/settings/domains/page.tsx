@@ -26,10 +26,13 @@ import { PLAN_LIMITS } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
 
-export const metadata: Metadata = {
-  title: "Custom domains",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("customDomains"),
+    robots: { index: false, follow: false },
+  };
+}
 
 const DOCS_HREF = "/docs/custom-domains";
 

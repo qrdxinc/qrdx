@@ -22,10 +22,13 @@ import { baseUrl } from "@/lib/metadata";
 import { ndefUrlBytes, nfcLink } from "@/lib/nfc/links";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "Use with NFC",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("useWithNfc"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /**
  * Write a dynamic code's NFC link to a tag or card (Web NFC on Android, an

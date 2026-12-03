@@ -1,8 +1,10 @@
 // Custom CSS on hosted pages (ee/white-label): scoped to the page, nothing
 // that loads files or escapes the <style> tag.
 import assert from "node:assert/strict";
+import { createTranslator } from "next-intl";
 import { describe, it } from "vitest";
-import { scopeCustomCss } from "@/ee/white-label/custom-css";
+import { CUSTOM_CSS_ERRORS, scopeCustomCss } from "@/ee/white-label/custom-css";
+import en from "@/messages/en.json";
 
 const scoped = (css: string) => {
   const result = scopeCustomCss(css, "#p");
@@ -85,5 +87,53 @@ describe("scopeCustomCss", () => {
 
   it("accepts empty input", () => {
     assert.equal(scoped("   "), "");
+  });
+
+  it("says every refusal in the catalog's words too, the same in English", () => {
+    const t = createTranslator({
+      locale: "en",
+      messages: en,
+      namespace: "app.dashboard.pages.whiteLabel.cssErrors",
+    });
+    const inputs = [
+      "</style>",
+      "a { b\\61ckground: red }",
+      "a { background: url(x) }",
+      'a { background: image-set("x.png" 1x) }',
+      "a { b: src(x) }",
+      "a { width: expression(1) }",
+      "a { x: javascript:1 }",
+      "a { x: vbscript:1 }",
+      "a { behavior: x }",
+      "a { -moz-binding: x }",
+      'a { content: "x }',
+      ", a { color: red }",
+      "a { & b { color: red } }",
+      "& footer { display: none }",
+      "~ footer { display: none }",
+      "a { color: red",
+      "a { color: red } }",
+      "@ { }",
+      "@layer x { a { color: red } }",
+      "@keyframes 1x { from { opacity: 0 } }",
+      "color: red;",
+      "a { color }",
+      "@keyframes pop { middle { opacity: 0 } }",
+      " ".repeat(10_001),
+    ];
+    const codes = new Set<string>();
+    for (const input of inputs) {
+      const result = scopeCustomCss(input, "#p");
+      assert.equal(result.ok, false, `expected "${input}" to be rejected`);
+      if (result.ok) continue;
+      codes.add(result.code);
+      const say = t as unknown as (
+        key: string,
+        values: Record<string, string | number>,
+      ) => string;
+      assert.equal(say(result.code, result.values), result.error);
+    }
+    // Every message is reached, so none of them drifts unchecked.
+    assert.deepEqual([...codes].sort(), Object.keys(CUSTOM_CSS_ERRORS).sort());
   });
 });

@@ -122,8 +122,8 @@ const NOT_SITE_SEGMENT =
  * instead. Each must be one of ENGLISH_ONLY_PATHS or
  * ENGLISH_ONLY_OUTSIDE_PATHS, written the same way. Only in the languages
  * the site serves them in (paths.ts SITE_LOCALES): in a language it doesn't
- * serve yet, those pages still redirect to English (307), so
- * /ar/qr-code-generator never reaches a site that has no Arabic.
+ * serve yet, those pages still redirect to English (307), so a new
+ * language's generator URLs never reach a site that has no copy of them.
  */
 export function englishOnlyRedirects(
   platformHosts: string,

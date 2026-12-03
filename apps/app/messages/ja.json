@@ -1142,6 +1142,13 @@
           "invalid": "無効な値です"
         },
         "checkAnswer": "この回答はもう一度ご確認ください。"
+      },
+      "consent": {
+        "cookiesOnThisPage": "このページのCookie",
+        "theOwnerOfThisPage": "このページの所有者は、訪問数の計測と広告のために{tools}を使用しています。これらは、同意した場合にのみCookieを設定します。",
+        "decline": "拒否",
+        "accept": "同意する",
+        "cookieSettings": "Cookie設定"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "さあ、スキャンしてみましょう",
       "home": "ホームへ戻る",
       "playground": "Playgroundを開く",
-      "docs": "ドキュメント"
+      "docs": "ドキュメント",
+      "pageTitle": "ページが見つかりません"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "キャンセル",
           "productionServer": "本番サーバー",
           "creating": "作成中…",
-          "createKey": "キーを作成"
+          "createKey": "キーを作成",
+          "accessOptions": {
+            "full": {
+              "label": "フルアクセス",
+              "help": "コード、フック、コンバージョンの作成と変更ができます。"
+            },
+            "read": {
+              "label": "読み取り専用",
+              "help": "コード、スキャン、テーマ、プロフィールを読み取れます。"
+            },
+            "custom": {
+              "label": "カスタム",
+              "help": "スコープを自分で選択します。"
+            }
+          },
+          "expiryDays": "{days, plural, one {# 日} other {# 日}}",
+          "expiryOneYear": "1年",
+          "checkTheForm": "フォームを確認してください。"
         },
         "developersView": {
           "oauthApps": "OAuthアプリ",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current}・UTCで表示",
           "utcShowLocal": "UTC・{local}で表示"
+        },
+        "charts": {
+          "scans": "スキャン"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "新規タグ：{value}。",
             "auto": "自動",
             "rowsWithProblemsAreSkipped": "問題のある行はスキップされます。",
-            "sentImportChunkSizeAt": "{IMPORT_CHUNK_SIZE}件ずつ送信します。一時停止や再開もできます。"
+            "sentImportChunkSizeAt": "{IMPORT_CHUNK_SIZE}件ずつ送信します。一時停止や再開もできます。",
+            "fields": {
+              "destination": "リンク先URL",
+              "title": "タイトル",
+              "folder": "フォルダ",
+              "tags": "タグ",
+              "slug": "スラッグ"
+            }
           },
           "issues": {
             "destinationMissing": "リンク先URLが指定されていません",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "無題の{typeLabel}"
         },
         "codeTabsNav": {
-          "codeSections": "コードのセクション"
+          "codeSections": "コードのセクション",
+          "tabs": {
+            "overview": "概要",
+            "analytics": "アナリティクス",
+            "settings": "設定"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label}を変更",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "まだ変更はありません。このコードを編集すると、以前の設定がここに表示されます。",
           "actorChangedOn": "<strong>{actor}</strong> <muted>{changeWhen}に変更</muted>",
           "showingTheLatestShownOf": "{total, number}件中、最新の{SHOWN, number}件のバージョンを表示しています。コードごとに最大100件まで保存されます。",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "種類",
+            "destinationUrl": "リンク先",
+            "title": "タイトル",
+            "style": "QRデザイン",
+            "domainId": "短縮リンクのドメイン",
+            "startsAt": "開始日",
+            "expiresAt": "有効期限",
+            "scanLimit": "スキャン上限",
+            "fallbackUrl": "フォールバックURL",
+            "hasPassword": "パスワード",
+            "routing": "ルーティングルール",
+            "utm": "UTMパラメータ",
+            "pixels": "トラッキングピクセル"
+          },
+          "empty": {
+            "title": "タイトルなし",
+            "domainId": "デフォルトの短縮リンク",
+            "scanLimit": "上限なし",
+            "none": "なし"
+          }
         },
         "historyRestoreButton": {
           "restore": "復元",
@@ -5953,7 +6014,11 @@
           "cancel": "キャンセル",
           "theShortLinkChangesWith": "短縮リンクはドメインに合わせて変わるため、その後でQRコードをもう一度ダウンロードしてください。",
           "restoring": "復元中...",
-          "restoreVersion": "バージョンを復元"
+          "restoreVersion": "バージョンを復元",
+          "versionRestored": "バージョンを復元しました",
+          "nothingToRestore": "復元する項目はありません",
+          "restoredList": "復元した項目：{list}。",
+          "keptAsIs": "そのままにした項目：{list}（パスワードは履歴に保存されません。一部の設定には有料プランまたは認証済みドメインが必要です）。"
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names}は、このコードがウェブサイトのリンクだったときの設定として保存されています。ホスト型ページでは使われません。「タイプを変更」で元に戻すと、再び有効になります。} other {{names}は、このコードがウェブサイトのリンクだったときの設定として保存されています。ホスト型ページでは使われません。「タイプを変更」で元に戻すと、再び有効になります。}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "一時停止中：スキャンはフォールバックURLまたは中立的なページに移動します。",
           "liveAndPasswordProtected": "公開中・パスワード保護あり",
           "liveEveryScanGoesThrough": "公開中：すべてのスキャンが有効です。",
-          "reachedItsLimitOfValue": "{value}回のスキャン上限に達しました。"
+          "reachedItsLimitOfValue": "{value}回のスキャン上限に達しました。",
+          "status": {
+            "live": "公開中",
+            "paused": "一時停止中",
+            "scheduled": "予約済み",
+            "ended": "終了",
+            "scanLimit": "スキャン上限に到達"
+          },
+          "startsOn": "<when></when>に開始します。それまでのスキャンでは「まだ有効ではありません」というページが表示されます。",
+          "endedOn": "<when></when>に終了しました。",
+          "enterAValidDate": "有効な日時を入力してください",
+          "scanLimitWholeNumber": "スキャン上限は0より大きい整数で指定してください",
+          "starts": "開始",
+          "ends": "終了"
         },
         "lifecyclePanel": {
           "accessSchedule": "アクセスとスケジュール"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "トラッキングピクセル（{value}）は{value2}に含まれています。",
           "saving": "保存中…",
           "save": "保存",
-          "trackingSettingsSaved": "トラッキング設定を保存しました"
+          "trackingSettingsSaved": "トラッキング設定を保存しました",
+          "providerIds": {
+            "ga4": "Google Analytics 4の測定ID",
+            "gtm": "Google Tag ManagerのコンテナID",
+            "meta": "Meta（Facebook）ピクセルID",
+            "tiktok": "TikTokピクセルID",
+            "linkedin": "LinkedIn Insight TagのパートナーID"
+          },
+          "providerHints": {
+            "gtm": "ページがカスタムドメインのいずれかで開かれた場合にのみ読み込まれます。"
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "位置情報の共有を選んだスキャン者に限り、コードがスキャンされた場所を約100 m単位まで確認できます。初期設定ではオフです。それ以外の方については、これまでどおりIPアドレスに基づく国と市区町村が記録されます。<link>仕組みを見る</link>",
@@ -6082,7 +6170,12 @@
           "location": "位置",
           "openInOpenstreetmap": "OpenStreetMapで開く",
           "showFewer": "表示を減らす",
-          "showAllLength": "{length}件をすべて表示"
+          "showAllLength": "{length}件をすべて表示",
+          "columns": {
+            "count": "スキャン数",
+            "accuracy": "精度",
+            "last": "最終スキャン"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "{value}にアップグレード",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "ルーティングルールを保存しました",
           "labelEnterTheAreasCenter": "{label}:エリアの中心を「緯度, 経度」の形式で入力してください(例:40.7128, -74.0060)。",
           "labelTheRadiusMustBe": "{label}:半径は100 m～500 kmの範囲で指定してください。",
-          "aBTest": "A/Bテスト"
+          "aBTest": "A/Bテスト",
+          "deviceNames": {
+            "mobile": "スマートフォン",
+            "tablet": "タブレット",
+            "desktop": "デスクトップ",
+            "other": "その他"
+          },
+          "conditionNames": {
+            "device": "デバイス",
+            "os": "オペレーティングシステム",
+            "country": "国",
+            "region": "地域",
+            "language": "言語",
+            "schedule": "時間帯",
+            "dates": "期間",
+            "scans": "スキャン回数",
+            "geofence": "エリア"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "スマートアプリリンク（App Store / Google Play）",
+              "country": "国",
+              "language": "訪問者の言語",
+              "businessHours": "営業時間",
+              "dateRange": "期間（キャンペーン）",
+              "firstScans": "最初のスキャン",
+              "geofence": "エリア内（ジオフェンス）",
+              "abSplit": "A/B分割",
+              "empty": "空のルール"
+            },
+            "ruleNames": {
+              "appStore": "iPhone・iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "国別",
+              "byLanguage": "言語別",
+              "businessHours": "営業時間",
+              "campaignDates": "キャンペーン期間",
+              "firstScans": "最初の{count, number}回のスキャン",
+              "insideTheArea": "エリア内",
+              "abTest": "A/Bテスト"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "すべてのスキャンにGoogleアナリティクスなどのツール用のタグを付けます。パラメーターは、URLにまだ含まれていない場合に限り、各スキャンで開くURLに(スマートルーティングの後で)追加されます。<link>詳しく見る</link>",
@@ -6279,7 +6413,44 @@
           "options": "オプション",
           "openingOneCreatesTheCode": "開くと、先にコードが作成されます。",
           "tryAgain": "再試行",
-          "accessSchedule": "アクセスとスケジュール"
+          "accessSchedule": "アクセスとスケジュール",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "スキャンにタグを付けて分析",
+              "summary": "UTMパラメータで、すべてのスキャンにGoogle Analyticsなどのツール向けのタグを付けられます。"
+            },
+            "routing": {
+              "label": "ルーティング",
+              "blurb": "デバイス・国・時間別",
+              "summary": "スマートルーティングは、デバイス、国、言語、時間に応じてスキャンの転送先を振り分けます。"
+            },
+            "ab": {
+              "label": "A/Bテスト",
+              "blurb": "スキャンを複数のURLに分割",
+              "summary": "A/Bテストでは、スキャンを2つ以上の転送先に分割します。"
+            },
+            "password": {
+              "label": "パスワード",
+              "blurb": "パスワードを要求",
+              "summary": "パスワードを設定すると、訪問者が入力するまで転送先は非公開になります。"
+            },
+            "schedule": {
+              "label": "スケジュール",
+              "blurb": "開始日と終了日",
+              "summary": "スケジュールを設定すると、選んだ日付にコードが有効・無効に切り替わります。"
+            },
+            "pixels": {
+              "label": "ピクセル",
+              "blurb": "広告ピクセルを読み込み",
+              "summary": "トラッキングピクセルは、分析用タグや広告タグをページに読み込みます。"
+            },
+            "conversions": {
+              "label": "コンバージョン",
+              "blurb": "売上をスキャンに紐づけます",
+              "summary": "コンバージョン追跡は、ウェブサイト上の売上をスキャンに紐づけます。"
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "安全確認の待機中です。新規アカウントによる、URL短縮サービス、IPアドレス、紛らわしいドメインなど一部の種類のアドレスへのリンクは、公開前に担当者が確認します。そのため、確認が完了するまでこのコードは無効です。まだ印刷しないでください。お問い合わせ: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "{name}を削除",
           "on": "（オン）",
           "searchCodes": "コードを検索",
-          "searchTitleLinkNotesOr": "タイトル、リンク、メモ、タグを検索"
+          "searchTitleLinkNotesOr": "タイトル、リンク、メモ、タグを検索",
+          "sorts": {
+            "newest": "新しい順",
+            "oldest": "古い順",
+            "scans": "スキャン数順",
+            "recent": "最近スキャンした順",
+            "title": "タイトル順（A～Z）"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "動的QRコードはまだありません",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "ファイルを読み込み中…",
           "tryAgain": "再試行",
           "couldntLoadMoreFiles": "その他のファイルを読み込めませんでした。もう一度お試しください。",
-          "allFilesShown": "ファイルはすべて表示されています。"
+          "allFilesShown": "ファイルはすべて表示されています。",
+          "blockedFilesArentServed": "ブロックされたファイルはどこにも配信されません。アップロード時のチェックに通らなかったか、報告を受けて削除されたファイルです。削除すると容量を空けられます。"
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "Businessでホワイトラベル化",
           "cssLabel": "カスタムCSS",
           "cssHelp": "スタイルはページ内にのみ適用されます。<code>{pattern}</code>でブロックを指定できます（例：<code>{example}</code>）。画像、フォント、その他のファイルはCSSから読み込めません。",
-          "cssUpgrade": "カスタムCSSはBusinessで利用できます"
+          "cssUpgrade": "カスタムCSSはBusinessで利用できます",
+          "cssErrors": {
+            "tooLong": "カスタムCSSは{max, number}文字まで入力できます",
+            "lessThan": "「<」は使用できません",
+            "backslash": "バックスラッシュによるエスケープは使用できません",
+            "url": "url()は使用できません。カスタムCSSではファイルを読み込めません",
+            "imageSet": "image-set()は使用できません",
+            "src": "src()は使用できません",
+            "expression": "expression()は使用できません",
+            "javascript": "javascript:は使用できません",
+            "vbscript": "vbscript:は使用できません",
+            "behavior": "behaviorは使用できません",
+            "mozBinding": "-moz-bindingは使用できません",
+            "unterminatedString": "文字列が閉じられていません",
+            "emptySelector": "セレクタが空です",
+            "nestedSelector": "ネストされたセレクタ（&）はサポートされていません",
+            "siblingStart": "セレクタ「{selector}」の先頭に~や+は使用できません",
+            "missingBrace": "「'}'」がありません",
+            "nestedRules": "ネストされたルールはサポートされていません",
+            "invalidDeclaration": "無効な宣言「{declaration}」です",
+            "unexpectedBrace": "予期しない「'}'」があります",
+            "invalidAtRule": "無効なat-ruleです",
+            "atRuleNotAllowed": "@{name}は使用できません",
+            "invalidKeyframesName": "@keyframesの名前が無効です",
+            "expectedSelector": "セレクターの後に '{' が必要です",
+            "invalidKeyframeSelector": "キーフレームのセレクター \"{selector}\" は無効です"
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "ほか{more, number}件",
+          "cancel": "キャンセル",
+          "qrCode": "QRコード",
+          "viewLive": "公開ページを表示",
+          "putOnNfc": "NFCに書き込む",
+          "noQrCodeLinksTo": "このページにリンクしているQRコードはまだありません",
+          "publishedVVersion": "公開済み · v{version}",
+          "youHaveViewOnlyAccess": "閲覧のみの権限のため、ここではこのページを編集できません。",
+          "whenYouPublishScansOf": "公開すると、<span>{codeLabel}</span> のスキャンでこのページが開きます。印刷済みのコードは変わりません。それまでは、スキャンすると引き続き {opensNow} が開きます。",
+          "youHaveUnpublishedChangesFrom": "このブラウザーに、{value} からの未公開の変更があります。",
+          "restore": "復元",
+          "discard": "破棄",
+          "thisPageWasPublishedFrom": "このページは別の場所から公開されました。再読み込みして最新バージョンから続けてください。",
+          "reload": "再読み込み",
+          "blocks": "ブロック",
+          "design": "デザイン",
+          "settings": "設定",
+          "visitorsNeverSeeSampleLinks": "サンプルのリンクは訪問者には表示されませんが、サンプルのテキストと写真は表示されます。ご自身のものに置き換えるか、削除してください。",
+          "removeAllSamples": "サンプルをすべて削除",
+          "thisPageStartsWithSample": "このページには、テンプレートのサンプルのテキスト、数字、写真が入っています。コードを共有する前に、ご自身のものに置き換えてください。",
+          "thisPageIsEmptyAdd": "このページは空です。最初のブロックを追加してください。",
+          "sample": "サンプル",
+          "sampleReplaceOrRemove": "サンプル：置き換えるか削除してください",
+          "thisBlockTypeIsNo": "このブロックタイプは利用できなくなりました。公開するには削除してください。",
+          "livePreviewTapABlock": "ライブプレビュー · ブロックをタップして編集",
+          "publishWithSamplesFromThe": "テンプレートのサンプルを含めて公開しますか？",
+          "visitorsWontSeeSampleLinks": "サンプルのリンクは訪問者には表示されませんが、サンプルのテキストと写真は表示されます。",
+          "keepEditing": "編集を続ける",
+          "publishAnyway": "このまま公開",
+          "removeSamplesAndPublish": "サンプルを削除して公開",
+          "allPages": "すべてのページ",
+          "backToTheCode": "コードに戻る",
+          "pageTitle": "ページタイトル",
+          "untitledTypelabel": "無題の{typeLabel}",
+          "publishS": "公開 (⌘S)",
+          "dragToReorder": "ドラッグして並べ替え",
+          "moveUp": "上へ移動",
+          "moveDown": "下へ移動",
+          "showBlock": "ブロックを表示",
+          "hideBlock": "ブロックを非表示",
+          "hiddenOnThePage": "ページ上で非表示",
+          "hide": "非表示",
+          "duplicateBlock": "ブロックを複製",
+          "removeBlock": "ブロックを削除",
+          "notPublishedYet": "未公開",
+          "unpublishedChanges": "未公開の変更あり",
+          "publishing": "公開中...",
+          "publish": "公開",
+          "edit": "編集",
+          "preview": "プレビュー",
+          "undo": "元に戻す",
+          "someAreInBlocksYouve": "一部は変更済みのブロックにあります。それらはご自身で編集してください。",
+          "scansOfThisCodeNow": "このコードをスキャンすると、このページが開くようになりました。",
+          "scansNowOpenTheUpdated": "スキャンすると、更新後のページが開きます。",
+          "createAQrCodeFor": "このページを共有するには、QRコードを作成してください。",
+          "samplesRemovedFixTheRemaining": "サンプルを削除しました。公開する前に残りの問題を修正してください",
+          "published": "公開済み",
+          "samplesOnPage": "{count, plural, other {テンプレートのサンプルが#件、このページに残っています。}}",
+          "samplesStillOnPage": "{count, plural, other {サンプルが # 件、ページに残っています。}}",
+          "sampleKinds": {
+            "link": "サンプルリンク：{text}",
+            "photo": "サンプル写真：{text}",
+            "text": "サンプルテキスト：{text}"
+          },
+          "sampleWithLink": "{line}（{link}）",
+          "blockRemoved": "ブロックを削除しました",
+          "samplesRemoved": "サンプルを削除しました",
+          "unpublishedDetail": {
+            "switching": "公開するまで、スキャンすると引き続き{opensNow}が開きます。",
+            "notReady": "公開するまで、スキャンすると「このページはまだ準備できていません」と表示されます。",
+            "firstPublish": "公開すると、コンテンツがこのページに反映されます。",
+            "lastPublished": "公開するまで、スキャンすると最後に公開したバージョンが開きます。",
+            "keptInBrowser": "公開するまで、変更内容はこのブラウザに保存されます。"
+          },
+          "opensNow": {
+            "currentPage": "現在のページ",
+            "currentPageTitled": "現在のページ（{title}）",
+            "notFoundPage": "「見つかりません」ページ"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "保存したテーマ",
+          "useTheColorsOfYour": "QRテーマの色をここで使えます。先にエディタで<link>テーマを保存</link>してください。",
+          "presets": "プリセット",
+          "colors": "色",
+          "matchColors": "色を合わせる",
+          "someTextMayBeHard": "一部の文字が読みにくい可能性があります（コントラスト比 {value}:1）。「色を合わせる」をお試しください。",
+          "style": "スタイル",
+          "background": "背景",
+          "logo": "ロゴ",
+          "deriveTextAndCardColors": "背景とアクセントから文字色とカードの色を作成する",
+          "font": "フォント",
+          "headingFont": "見出しフォント",
+          "cornerRadius": "角の丸み",
+          "buttons": "ボタン",
+          "spacing": "余白",
+          "type": "タイプ",
+          "shape": "形状",
+          "from": "開始",
+          "to": "終了",
+          "angle": "角度",
+          "imageLink": "画像リンク",
+          "darken": "暗くする",
+          "texture": "テクスチャ",
+          "logoImage": "ロゴ画像",
+          "sameAsText": "テキストと同じ",
+          "pill": "丸型",
+          "square": "四角",
+          "compact": "コンパクト",
+          "normal": "標準",
+          "relaxed": "ゆったり",
+          "solid": "単色",
+          "gradient": "グラデーション",
+          "image": "画像",
+          "linear": "線形",
+          "glowFromTheTop": "上からの光",
+          "none": "なし",
+          "grain": "粒状",
+          "dots": "ドット",
+          "grid": "グリッド",
+          "colorFields": {
+            "background": "背景",
+            "foreground": "テキスト",
+            "primary": "アクセント",
+            "primaryForeground": "アクセント上の文字",
+            "muted": "カード",
+            "mutedForeground": "補助テキスト"
+          },
+          "fonts": {
+            "system": "システム",
+            "rounded": "丸ゴシック",
+            "humanist": "ヒューマニスト",
+            "serif": "セリフ",
+            "mono": "等幅"
+          },
+          "presetNames": {
+            "classic": "クラシック",
+            "midnight": "ミッドナイト",
+            "sand": "サンド",
+            "forest": "フォレスト",
+            "berry": "ベリー",
+            "ocean": "オーシャン",
+            "graphite": "グラファイト",
+            "sunset": "サンセット"
+          }
+        },
+        "fields": {
+          "removeImage": "画像を削除",
+          "altText": "代替テキスト",
+          "moveUp": "上へ移動",
+          "moveDown": "下へ移動",
+          "remove": "削除"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "まだ公開されていません。",
+          "unpublishedChanges": "未公開の変更があります",
+          "publishing": "公開中...",
+          "publish": "公開"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "公開せずに移動しますか？",
+          "yourChangesArentLiveYet": "変更はまだ公開されていません。スキャンすると、最後に公開した状態のページが開きます。変更内容はこのブラウザに保存されているため、次回戻ってきたときに公開できます。",
+          "leave": "離れる",
+          "keepEditing": "編集を続ける"
+        },
+        "pageSettingsEditor": {
+          "description": "説明",
+          "shareImage": "共有画像",
+          "showInSearchEngines": "検索エンジンに表示する"
+        },
+        "addBlockMenu": {
+          "addBlock": "ブロックを追加",
+          "noBlocksFound": "ブロックが見つかりません。",
+          "searchBlocks": "ブロックを検索"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "住所と地図",
+              "description": "Google マップ、Apple マップ、Waze で道順を表示できる住所"
+            },
+            "apps": {
+              "label": "アプリのダウンロード",
+              "description": "App Store、Google Play、Web のリンク。訪問者が使うストアが先頭に表示されます"
+            },
+            "audio": {
+              "label": "音声",
+              "description": "音楽、ポッドキャスト、ボイスメッセージをプレイリスト付きで掲載"
+            },
+            "button": {
+              "label": "ボタン",
+              "description": "目立つ行動喚起を1つ配置"
+            },
+            "contact": {
+              "label": "連絡先カード",
+              "description": "名前、電話番号、メールアドレス、連絡先を保存ボタン（vCard）"
+            },
+            "coupon": {
+              "label": "クーポン",
+              "description": "バーコード、有効期間、利用条件付きの割引コード"
+            },
+            "details": {
+              "label": "詳細",
+              "description": "ラベルと値を、リストまたはタイル状のグリッドで表示"
+            },
+            "divider": {
+              "label": "区切り線",
+              "description": "セクション間に入れる線"
+            },
+            "event": {
+              "label": "イベント",
+              "description": "日付、時間、会場、カレンダーに追加するリンク"
+            },
+            "file-download": {
+              "label": "ダウンロード",
+              "description": "保存できるファイル：PDF、画像、音声、動画"
+            },
+            "form": {
+              "label": "フォーム",
+              "description": "質問、評価、NPS、連絡先を集められます。回答は受信トレイに届きます"
+            },
+            "gallery": {
+              "label": "ギャラリー",
+              "description": "タップするとフルスクリーンで開く写真のグリッド"
+            },
+            "header": {
+              "label": "プロフィールヘッダー",
+              "description": "写真またはロゴ、名前、短い自己紹介"
+            },
+            "hours": {
+              "label": "営業時間",
+              "description": "「営業中」バッジ付きの週間営業時間"
+            },
+            "image": {
+              "label": "画像",
+              "description": "写真、ポスター、バナー"
+            },
+            "links": {
+              "label": "リンク一覧",
+              "description": "サイトやショップ、SNSへのボタンを並べて表示"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "ネットワーク名とパスワード（コピーボタン付き）"
+            },
+            "menu": {
+              "label": "メニュー",
+              "description": "料理や商品をセクションごとに掲載。価格、写真、アレルゲンも表示できます"
+            },
+            "payment": {
+              "label": "支払いリンク",
+              "description": "PayPal、Venmo、銀行口座情報など。お支払いは各アプリで行われます"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "メニュー、パンフレット、マニュアルの閲覧とダウンロード"
+            },
+            "product": {
+              "label": "商品詳細",
+              "description": "原材料、アレルゲン、栄養成分、認証、お手入れ方法をGTINとともに掲載"
+            },
+            "review-links": {
+              "label": "レビューリンク",
+              "description": "Googleなどのレビューボタンを、すべての訪問者に表示します"
+            },
+            "socials": {
+              "label": "SNSアイコン",
+              "description": "Instagram、TikTok、LinkedInなどをアイコンで表示"
+            },
+            "spacer": {
+              "label": "スペーサー",
+              "description": "ブロック間の空白スペース"
+            },
+            "text": {
+              "label": "テキスト",
+              "description": "見出しと段落"
+            },
+            "timeline": {
+              "label": "タイムライン",
+              "description": "職歴や学歴、1日のスケジュール、節目などを順番に並べるエントリーです"
+            },
+            "video-embed": {
+              "label": "動画",
+              "description": "YouTube、Vimeo、Loomの動画"
+            },
+            "video-file": {
+              "label": "動画ファイル",
+              "description": "アップロードしたMP4またはWebMの動画です"
+            },
+            "page-settings": {
+              "label": "ページ設定",
+              "description": "共有プレビュー、検索インデックス、カスタムCSS"
+            }
+          },
+          "categories": {
+            "content": "コンテンツ",
+            "links": "リンクとSNS",
+            "media": "メディア",
+            "contact": "連絡先と場所",
+            "forms": "フォーム",
+            "commerce": "メニューと販売",
+            "layout": "レイアウト"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "クライアントポータル",
             "openThePortal": "ポータルを開く",
             "portalLinkCopied": "ポータルのリンクをコピーしました"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "クライアントブランド",
+            "seePlans": "プランを見る",
+            "noClientBranding": "クライアントブランドなし",
+            "newClientBrand": "新規クライアントブランド…",
+            "deleteNameEveryPageThat": "{name}を削除しますか？ このブランドを表示しているすべてのページは標準の表示に戻ります。",
+            "cancel": "キャンセル",
+            "delete": "削除",
+            "linkAddress": "リンクのアドレス",
+            "qrdxsAddress": "QRdxのアドレス",
+            "verifyADomainInSettings": "このページを独自ドメインで配信するには、<link>設定 → ドメイン</link>でドメインを認証してください。",
+            "editName": "{name}を編集",
+            "deleteName": "{name}を削除",
+            "showAClientsNameLogo": "QRdxの代わりにクライアントの名前、ロゴ、色を表示します。ページにQRdxのマークは表示されません。",
+            "showAClientsNameLogo2": "QRdxの代わりにクライアントの名前、ロゴ、色を表示します。下部には小さく「Made with QRdx」が残ります。"
+          },
+          "brandFields": {
+            "logo": "ロゴ",
+            "imageUrl": "画像URL",
+            "remove": "削除",
+            "use": "使用",
+            "squareWorksBest": "正方形が最適です。",
+            "accentColor": "アクセントカラー",
+            "usedSparinglyTheChartAnd": "使用は控えめで、グラフとロゴタイルのみに使われます。空欄にするとモノクロのままです。",
+            "cancel": "キャンセル",
+            "logoImageUrl": "ロゴ画像のURL",
+            "pickTheAccentColor": "アクセントカラーを選択",
+            "none": "なし",
+            "noAccentColor": "アクセントカラーなし",
+            "change": "変更",
+            "upload": "アップロード",
+            "uploadsAreCroppedToA": "アップロードした画像は正方形にトリミングされます。"
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "フォルダーはまだありません。コードでフォルダーを作成し、クライアントのコードを入れてから、ここで共有してください。",
+            "folders": "フォルダー",
+            "remove": "削除",
+            "cancel": "キャンセル",
+            "saveFolders": "フォルダーを保存",
+            "removeEmailTheyLoseAccess": "{email}を削除しますか？ アクセス権はすぐに失われます。",
+            "clientsEmail": "クライアントのメールアドレス",
+            "nameOptional": "名前（任意）",
+            "foldersTheySee": "表示するフォルダー",
+            "onlyTheFoldersYouTick": "チェックを入れたフォルダーのみです。サブフォルダーは、チェックを入れない限り含まれません。",
+            "inviteClient": "クライアントを招待",
+            "clients": "クライアント",
+            "noClientsYetInviteOne": "クライアントはまだいません。上から招待してください。",
+            "removeEmail": "{email}を削除",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "クライアント名または会社名",
+            "joinedAcceptedat": "{acceptedAt}に参加",
+            "invited": "招待済み",
+            "seesValue": "表示:{value}",
+            "noFoldersSharedTheySee": "共有しているフォルダがないため、空のポータルが表示されます。",
+            "valueSeesTheChangeOn": "{value}には次のページ表示時に変更が反映されます。",
+            "emailCanNoLongerOpen": "{email}はポータルを開けなくなりました。",
+            "weEmailedEmailThePortal": "{email}にポータルのリンクをメールで送信しました。",
+            "emailIsntSetUpOn": "このサーバーではメールが設定されていません。ポータルのリンクはご自身でお送りください。",
+            "foldersUpdated": "フォルダを更新しました",
+            "clientRemoved": "クライアントを削除しました",
+            "invitationSent": "招待を送信しました",
+            "clientAdded": "クライアントを追加しました"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "アクセント {accent}",
+            "noAccentColor": "アクセントカラーなし",
+            "portalBrandingSaved": "ポータルのブランディングを保存しました"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "ロゴと色を設定したテーマを保存",
         "inviteATeammate": "チームメンバーを招待",
         "connectACustomDomain": "カスタムドメインを接続"
+      },
+      "helpLinks": {
+        "docs": "ドキュメント",
+        "help": "ヘルプセンター",
+        "changelog": "新着情報",
+        "support": "サポートに連絡"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "この参加リンクは使用できなくなりました",
         "youreAlreadyAMemberOf": "すでに{name}のメンバーです。",
         "youreAlreadyIn": "すでに参加済みです",
-        "joinName": "{name}に参加"
+        "joinName": "{name}に参加",
+        "goToDashboard": "ダッシュボードへ移動"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "短縮リンクを独自ドメインで配信できます。",
         "teamTitle": "チームを招待",
         "teamBody": "コード、ページ、保存したテーマをチームメンバーと共有できます。"
+      }
+    },
+    "pageTitles": {
+      "dashboard": "ダッシュボード",
+      "workspaceSettings": "ワークスペース設定",
+      "customDomains": "カスタムドメイン",
+      "planAndUsage": "プランと使用状況",
+      "team": "チーム",
+      "webhooks": "Webhook",
+      "webhookDeliveries": "Webhookの配信履歴",
+      "apiKeysAndApps": "APIキーとアプリ",
+      "newOauthApp": "新規OAuthアプリ",
+      "oauthApp": "OAuthアプリ",
+      "home": "ホーム",
+      "files": "ファイル",
+      "barcodes": "バーコード",
+      "barcode": "バーコード",
+      "chooseCodesToKeep": "残すコードを選択",
+      "qrCode": "QRコード",
+      "useWithNfc": "NFCで使う",
+      "changeType": "タイプを変更",
+      "importCodes": "CSVからQRコードをインポート",
+      "pages": "ページ",
+      "editPage": "ページを編集",
+      "formResponses": "フォームの回答",
+      "themes": "テーマ",
+      "analytics": "アナリティクス",
+      "settings": "設定",
+      "authorizedApps": "認可済みアプリ",
+      "inviteFriends": "友達を招待",
+      "affiliateProgram": "アフィリエイトプログラム",
+      "profileAndSecurity": "プロフィールとセキュリティ",
+      "notifications": "通知",
+      "joinWorkspace": "ワークスペースに参加",
+      "teamInvitation": "チームへの招待",
+      "authorizeApp": "アプリを認可",
+      "dynamicQrCodes": "動的QRコード",
+      "clientPortal": "クライアントポータル"
+    },
+    "publicStats": {
+      "qrdxHome": "QRdxホーム",
+      "scanReport": "スキャンレポート",
+      "publicScanAnalytics": "公開スキャン分析",
+      "dateRange": "期間",
+      "allTime": "全期間",
+      "rangeDays": "{days, plural, one {# 日間} other {# 日間}}",
+      "scansAllTime": "スキャン数(全期間)",
+      "scansLastDays": "スキャン数(過去{days, plural, one {# 日間} other {# 日間}})",
+      "uniqueVisitors": "ユニークビジター",
+      "since": "{since, date, medium}以降",
+      "lastDays": "過去{days, plural, one {# 日間} other {# 日間}}",
+      "scansOverTime": "スキャン数の推移",
+      "scansPerSince": {
+        "day": "1日あたりのスキャン数({since, date, medium}以降、UTC)",
+        "week": "1週間あたりのスキャン数({since, date, medium}以降、UTC)",
+        "month": "1か月あたりのスキャン数({since, date, medium}以降、UTC)"
+      },
+      "scansPerDayLastDays": "1日あたりのスキャン数、過去{days, plural, one {# 日間} other {# 日間}}（UTC）",
+      "unknown": "不明",
+      "noScansInThisPeriod": "この期間のスキャンはありません",
+      "topCountries": "上位の国",
+      "devices": {
+        "mobile": "モバイル",
+        "tablet": "タブレット",
+        "desktop": "デスクトップ",
+        "other": "その他"
+      },
+      "devicesTitle": "デバイス",
+      "directScan": "直接スキャン",
+      "referrers": "参照元",
+      "eachVisitorCountsOnce": "訪問者は1日につき1回とカウントされます。コードの作成日：{created, date, medium}。",
+      "madeWithQrdx": "<link>QRdx</link>で作成",
+      "page": {
+        "tooManyRequests": "リクエストが多すぎます",
+        "thisPageWasOpenedALot": "このページは短時間に何度も開かれました。1分後にもう一度お試しください。",
+        "notFound": "見つかりません",
+        "scanAnalytics": "{name}：スキャン分析"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "{value}にアップグレード",
       "upgrade": "アップグレード"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "スキャナー",
+      "title": "QRコードとバーコードをオンラインでスキャン",
+      "description": "カメラまたは画像を使って、リンクを開く前に移動先を確認できます。",
+      "footer": "無料 · アプリ不要 · 登録不要"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "プロンプトからQRコードをデザイン",
+      "description": "コードで何を開きたいか、どんな見た目にしたいかを伝えてください。AIがスキャンスコアを確認し、「Great」になるまでデザインを修正します。",
+      "footer": "フリーアカウントでは月に{limit, number}件のAIリクエストが含まれます"
+    },
+    "aiArt": {
+      "label": "AIアート",
+      "title": "スキャンできるAI QRコードアート",
+      "description": "リンクを{model}で作るアートに変えられます。スタイルは{count, number}種類で、どれもスキャンできるか確認済みです。",
+      "footer": "フリーアカウントでは月に{count, number}回"
+    },
+    "qrArt": {
+      "label": "QRアート",
+      "title": "ロゴや写真から作るQRコードアート",
+      "description": "Playgroundで、ロゴや写真をスキャンできるベクターQRコードに溶け込ませます。SVG、PDF、EPSで書き出せます。"
+    },
+    "mcp": {
+      "label": "MCPサーバー",
+      "title": "Claude、ChatGPT、CursorからQRコードを作成",
+      "description": "スタイル付きQRコード、Wi-Fi、vCardなどに対応した無料のMCPサーバーです。",
+      "footer": "無料 · オープンソース · アカウントもAPIキーも不要"
+    },
+    "playground": {
+      "label": "デザイナー",
+      "title": "オリジナルQRコードをデザイン",
+      "description": "ロゴ、色、グラデーション、ドットパターン、フレームに対応。PNG、SVG、PDF、EPS、TIFFでダウンロードできます。"
     }
   }
 }

@@ -23,6 +23,9 @@ const SHARED_CLIENT_MESSAGES = [
   "editor.hooks.useCommunityThemes",
   // components/limits: plan limit notices.
   "limits",
+  // The scans chart's series name (dashboard/codes/_components/scans-chart),
+  // on /stats/<token> and in the client portal.
+  "app.dashboard.analytics.charts",
   // Words shared across pages: breadcrumbs, the "New" pill
   // (components/new-tag.tsx), the design and create calls to action.
   "common",

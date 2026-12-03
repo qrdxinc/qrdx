@@ -2,9 +2,9 @@ import {
   inactiveOptions,
   listLabels,
 } from "@/app/(app)/dashboard/codes/_lib/code-kind-shared";
-import { CODE_OPTION_COPY } from "@/app/(app)/dashboard/codes/_lib/code-options";
+import { codeOptionCopy } from "@/app/(app)/dashboard/codes/_lib/code-options";
 import { isFeatureAvailable } from "@/lib/feature-availability";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import type { MarketingSettingsPromise } from "./routing-panel";
 
 /**
@@ -28,7 +28,14 @@ export async function InactiveSettingsNotice({
     { conversions: isFeatureAvailable("conversions") },
   );
   if (inactive.length === 0) return null;
-  const names = listLabels(inactive.map((id) => CODE_OPTION_COPY[id].label));
+  const [optionText, locale] = await Promise.all([
+    getAppTranslations("app.dashboard.codes.codeOptions"),
+    getAppLocale(),
+  ]);
+  const names = listLabels(
+    inactive.map((id) => codeOptionCopy(optionText, id).label),
+    locale,
+  );
   return (
     <p className="bg-muted rounded-md p-3 text-sm">
       {t(kind === "page" ? "savedFromLink" : "savedFromPage", {

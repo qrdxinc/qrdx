@@ -8,7 +8,6 @@ import {
   EmptyTitle,
 } from "@repo/design-system/components/ui/empty";
 import { DocumentUpload as FileUp } from "iconsax-reactjs";
-import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { getUserSettings } from "@/actions/user-settings";
@@ -54,11 +53,6 @@ import { formatNumber } from "./format";
 import { FrozenNotice } from "./frozen-notice";
 import { ListDisplayProvider } from "./list-display";
 import { NewCodeButton, UsageMeter } from "./usage";
-
-export const codesMetadata: Metadata = {
-  title: "Dynamic QR codes",
-  robots: { index: false, follow: false },
-};
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

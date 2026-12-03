@@ -1142,6 +1142,13 @@
           "invalid": "Geçersiz değer"
         },
         "checkAnswer": "Bu yanıta bir kez daha bakmanız gerekiyor."
+      },
+      "consent": {
+        "cookiesOnThisPage": "Bu sayfadaki çerezler",
+        "theOwnerOfThisPage": "Bu sayfanın sahibi, ziyaretleri ölçmek ve reklam amacıyla {tools} kullanıyor. Bunlar yalnızca kabul ederseniz çerez yerleştirir.",
+        "decline": "Reddet",
+        "accept": "Kabul et",
+        "cookieSettings": "Çerez ayarları"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "Hadi, tarayın",
       "home": "Ana sayfa",
       "playground": "Playground’u açın",
-      "docs": "Dokümanlar"
+      "docs": "Dokümanlar",
+      "pageTitle": "Sayfa bulunamadı"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "İptal",
           "productionServer": "Üretim sunucusu",
           "creating": "Oluşturuluyor…",
-          "createKey": "Anahtar oluştur"
+          "createKey": "Anahtar oluştur",
+          "accessOptions": {
+            "full": {
+              "label": "Tam erişim",
+              "help": "Kod, hook ve dönüşümleri oluşturun ve değiştirin."
+            },
+            "read": {
+              "label": "Salt okunur",
+              "help": "Kodları, taramaları, temaları ve profilinizi okuyun."
+            },
+            "custom": {
+              "label": "Özel",
+              "help": "Kapsamları kendiniz seçin."
+            }
+          },
+          "expiryDays": "{days, plural, one {# gün} other {# gün}}",
+          "expiryOneYear": "1 yıl",
+          "checkTheForm": "Formu kontrol edin."
         },
         "developersView": {
           "oauthApps": "OAuth uygulamaları",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · UTC göster",
           "utcShowLocal": "UTC · {local} göster"
+        },
+        "charts": {
+          "scans": "Taramalar"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "Yeni etiketler: {value}.",
             "auto": "otomatik",
             "rowsWithProblemsAreSkipped": "Sorunlu satırlar atlanır.",
-            "sentImportChunkSizeAt": "{IMPORT_CHUNK_SIZE}’er satır gönderilir; duraklatıp devam edebilirsiniz."
+            "sentImportChunkSizeAt": "{IMPORT_CHUNK_SIZE}’er satır gönderilir; duraklatıp devam edebilirsiniz.",
+            "fields": {
+              "destination": "Hedef URL",
+              "title": "Başlık",
+              "folder": "Klasör",
+              "tags": "Etiketler",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "Hedef URL eksik",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "Başlıksız {typeLabel}"
         },
         "codeTabsNav": {
-          "codeSections": "Kod bölümleri"
+          "codeSections": "Kod bölümleri",
+          "tabs": {
+            "overview": "Genel bakış",
+            "analytics": "Analizler",
+            "settings": "Ayarlar"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} değiştirildi",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "Henüz değişiklik yok. Bu kodu düzenlediğinizde önceki ayarları burada görünür.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>{changeWhen} tarihinde değiştirdi</muted>",
           "showingTheLatestShownOf": "Son {SHOWN, number} sürüm gösteriliyor, toplam {total, number} sürüm. Kod başına en fazla 100 sürüm tutulur.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "Tür",
+            "destinationUrl": "Hedef",
+            "title": "Başlık",
+            "style": "QR tasarımı",
+            "domainId": "Kısa bağlantı alan adı",
+            "startsAt": "Başlama tarihi",
+            "expiresAt": "Bitiş tarihi",
+            "scanLimit": "Tarama sınırı",
+            "fallbackUrl": "Yedek URL",
+            "hasPassword": "Şifre",
+            "routing": "Yönlendirme kuralı",
+            "utm": "UTM parametreleri",
+            "pixels": "Takip pikselleri"
+          },
+          "empty": {
+            "title": "başlık yok",
+            "domainId": "varsayılan kısa bağlantı",
+            "scanLimit": "sınır yok",
+            "none": "yok"
+          }
         },
         "historyRestoreButton": {
           "restore": "Geri yükle",
@@ -5953,7 +6014,11 @@
           "cancel": "İptal",
           "theShortLinkChangesWith": " Kısa bağlantı alan adıyla birlikte değişir, bu yüzden sonrasında QR kodu yeniden indirin.",
           "restoring": "Geri yükleniyor...",
-          "restoreVersion": "Sürümü geri yükle"
+          "restoreVersion": "Sürümü geri yükle",
+          "versionRestored": "Sürüm geri yüklendi",
+          "nothingToRestore": "Geri yüklenecek bir şey yok",
+          "restoredList": "Geri yüklenenler: {list}.",
+          "keptAsIs": "Olduğu gibi bırakılanlar: {list} (şifreler geçmişte asla saklanmaz; bazı ayarlar ücretli bir plan veya doğrulanmış bir alan adı gerektirir)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names}, bu kod bir web sitesi bağlantısıyken kaydedilmişti. Barındırılan sayfalar bunu kullanmaz. Tür değiştir ile geri dönerseniz yeniden çalışır.} other {{names}, bu kod bir web sitesi bağlantısıyken kaydedilmişti. Barındırılan sayfalar bunları kullanmaz. Tür değiştir ile geri dönerseniz yeniden çalışırlar.}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "Duraklatıldı: taramalar yedek URL’nize veya tarafsız bir sayfaya gider.",
           "liveAndPasswordProtected": "Yayında ve parola korumalı.",
           "liveEveryScanGoesThrough": "Yayında: her tarama geçer.",
-          "reachedItsLimitOfValue": "{value} tarama limitine ulaşıldı."
+          "reachedItsLimitOfValue": "{value} tarama limitine ulaşıldı.",
+          "status": {
+            "live": "Yayında",
+            "paused": "Durduruldu",
+            "scheduled": "Planlandı",
+            "ended": "Sona erdi",
+            "scanLimit": "Tarama sınırına ulaşıldı"
+          },
+          "startsOn": "Başlangıç: <when></when>. O zamana kadar taramalar “henüz etkin değil” sayfasını gösterir.",
+          "endedOn": "Sona erdi: <when></when>.",
+          "enterAValidDate": "Geçerli bir tarih ve saat girin",
+          "scanLimitWholeNumber": "Tarama sınırı 0’dan büyük bir tam sayı olmalıdır",
+          "starts": "Başlangıç",
+          "ends": "Bitiş"
         },
         "lifecyclePanel": {
           "accessSchedule": "Erişim ve zamanlama"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "Takip pikselleri ({value}), {value2} kapsamındadır.",
           "saving": "Kaydediliyor…",
           "save": "Kaydet",
-          "trackingSettingsSaved": "Takip ayarları kaydedildi"
+          "trackingSettingsSaved": "Takip ayarları kaydedildi",
+          "providerIds": {
+            "ga4": "Google Analytics 4 ölçüm kimliği",
+            "gtm": "Google Tag Manager kapsayıcı kimliği",
+            "meta": "Meta (Facebook) piksel kimliği",
+            "tiktok": "TikTok piksel kimliği",
+            "linkedin": "LinkedIn Insight Tag iş ortağı kimliği"
+          },
+          "providerHints": {
+            "gtm": "Yalnızca sayfa özel alan adlarınızdan birinde açıldığında yüklenir."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "Kodunuzun nerede tarandığını, paylaşmayı seçen tarayıcılardan yaklaşık 100 m hassasiyetle görün. Varsayılan olarak kapalıdır; diğer herkes için IP tabanlı ülke ve şehir bilgisi korunur. <link>Nasıl çalışır</link>",
@@ -6082,7 +6170,12 @@
           "location": "Konum",
           "openInOpenstreetmap": "OpenStreetMap’te aç",
           "showFewer": "Daha az göster",
-          "showAllLength": "Tümünü göster ({length})"
+          "showAllLength": "Tümünü göster ({length})",
+          "columns": {
+            "count": "Tarama",
+            "accuracy": "Doğruluk",
+            "last": "Son tarama"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "{value} planına yükseltin",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "Yönlendirme kuralları kaydedildi",
           "labelEnterTheAreasCenter": "{label}: alanın merkezini enlem, boylam olarak girin, örneğin 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: yarıçap 100 m ile 500 km arasında olmalıdır.",
-          "aBTest": "A/B testi"
+          "aBTest": "A/B testi",
+          "deviceNames": {
+            "mobile": "Telefon",
+            "tablet": "Tablet",
+            "desktop": "Masaüstü",
+            "other": "Diğer"
+          },
+          "conditionNames": {
+            "device": "Cihaz",
+            "os": "İşletim sistemi",
+            "country": "Ülke",
+            "region": "Bölge",
+            "language": "Dil",
+            "schedule": "Günün saati",
+            "dates": "Tarih aralığı",
+            "scans": "Tarama sayısı",
+            "geofence": "Alan"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "Akıllı uygulama bağlantısı (App Store / Google Play)",
+              "country": "Ülke",
+              "language": "Ziyaretçi dili",
+              "businessHours": "Çalışma saatleri",
+              "dateRange": "Tarih aralığı (kampanya)",
+              "firstScans": "İlk taramalar",
+              "geofence": "Bir alanın içinde (coğrafi sınır)",
+              "abSplit": "A/B bölme",
+              "empty": "Boş kural"
+            },
+            "ruleNames": {
+              "appStore": "iPhone ve iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "Ülkeye göre",
+              "byLanguage": "Dile göre",
+              "businessHours": "Mesai saatleri",
+              "campaignDates": "Kampanya tarihleri",
+              "firstScans": "İlk {count, number} tarama",
+              "insideTheArea": "Alanın içinde",
+              "abTest": "A/B testi"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "Google Analytics ve diğer araçlar için her taramayı etiketleyin. Parametreler, URL’de zaten yoksa her taramanın açtığı URL’ye (akıllı yönlendirmeden sonra) eklenir. <link>Daha fazla bilgi</link>",
@@ -6279,7 +6413,44 @@
           "options": "Seçenekler",
           "openingOneCreatesTheCode": "Birini açmak önce kodu oluşturur.",
           "tryAgain": "Tekrar deneyin",
-          "accessSchedule": "Erişim ve zamanlama"
+          "accessSchedule": "Erişim ve zamanlama",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "Taramaları analiz için etiketleyin",
+              "summary": "UTM parametreleri, her taramayı Google Analytics ve diğer araçlar için etiketler."
+            },
+            "routing": {
+              "label": "Yönlendirme",
+              "blurb": "Cihaza, ülkeye, zamana göre",
+              "summary": "Akıllı yönlendirme, her taramayı cihaza, ülkeye, dile veya zamana göre yönlendirir."
+            },
+            "ab": {
+              "label": "A/B testi",
+              "blurb": "Taramaları URL’ler arasında bölün",
+              "summary": "A/B testleri, taramaları iki veya daha fazla hedef arasında böler."
+            },
+            "password": {
+              "label": "Parola",
+              "blurb": "Parola isteyin",
+              "summary": "Parola, bir ziyaretçi girene kadar hedefi gizli tutar."
+            },
+            "schedule": {
+              "label": "Zamanlama",
+              "blurb": "Başlangıç ve bitiş tarihleri",
+              "summary": "Zamanlama, kodu seçtiğiniz tarihlerde açar ve kapatır."
+            },
+            "pixels": {
+              "label": "Pikseller",
+              "blurb": "Reklam piksellerinizi yükleyin",
+              "summary": "Takip pikselleri, analiz ve reklam etiketlerinizi sayfada yükler."
+            },
+            "conversions": {
+              "label": "Dönüşümler",
+              "blurb": "Satışları taramalara bağlayın",
+              "summary": "Dönüşüm takibi, web sitenizdeki satışları taramalara atfeder."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "Güvenlik kontrolü bekleniyor. Yeni hesaplardan gelen ve URL kısaltıcılar, IP adresleri veya benzer görünümlü alan adları gibi bazı adres türlerine giden bağlantılar yayına girmeden önce bir kişi tarafından kontrol edilir; bu nedenle bu kod o zamana kadar kapalıdır. Henüz yazdırmayın. Sorularınız için: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "{name} öğesini sil",
           "on": "(açık)",
           "searchCodes": "Kod ara",
-          "searchTitleLinkNotesOr": "Başlık, bağlantı, not veya etiket ara"
+          "searchTitleLinkNotesOr": "Başlık, bağlantı, not veya etiket ara",
+          "sorts": {
+            "newest": "Önce en yeni",
+            "oldest": "Önce en eski",
+            "scans": "En çok tarama",
+            "recent": "Son taranan",
+            "title": "Başlık A–Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "Henüz dinamik QR kod yok",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "Dosyalar yükleniyor…",
           "tryAgain": "Tekrar deneyin",
           "couldntLoadMoreFiles": "Daha fazla dosya yüklenemedi. Tekrar deneyin.",
-          "allFilesShown": "Tüm dosyalar bu kadar."
+          "allFilesShown": "Tüm dosyalar bu kadar.",
+          "blockedFilesArentServed": "Engellenen dosyalar hiçbir yerde sunulmaz. Yükleme kontrollerimizden geçemediler ya da bir bildirim üzerine kaldırıldılar. Alanı boşaltmak için bunları silebilirsiniz."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "Business ile beyaz etiket",
           "cssLabel": "Özel CSS",
           "cssHelp": "Stiller yalnızca sayfanızın içinde geçerlidir. Blokları <code>{pattern}</code> ile hedefleyin (ör. <code>{example}</code>). Görseller, yazı tipleri ve diğer dosyalar CSS üzerinden yüklenemez.",
-          "cssUpgrade": "Özel CSS için Business’a yükseltin"
+          "cssUpgrade": "Özel CSS için Business’a yükseltin",
+          "cssErrors": {
+            "tooLong": "Özel CSS en fazla {max, number} karakter olabilir",
+            "lessThan": "< karakterine izin verilmiyor",
+            "backslash": "Ters eğik çizgi kaçışlarına izin verilmiyor",
+            "url": "url() kullanılamaz: özel CSS dosya yükleyemez",
+            "imageSet": "image-set() kullanılamaz",
+            "src": "src() kullanılamaz",
+            "expression": "expression() kullanılamaz",
+            "javascript": "javascript: kullanılamaz",
+            "vbscript": "vbscript: kullanılamaz",
+            "behavior": "behavior kullanılamaz",
+            "mozBinding": "-moz-binding kullanılamaz",
+            "unterminatedString": "Kapatılmamış dize",
+            "emptySelector": "Boş seçici",
+            "nestedSelector": "İç içe seçiciler (&) desteklenmiyor",
+            "siblingStart": "\"{selector}\" seçicisi ~ veya + ile başlayamaz",
+            "missingBrace": "Eksik '}'",
+            "nestedRules": "İç içe kurallar desteklenmiyor",
+            "invalidDeclaration": "Geçersiz bildirim \"{declaration}\"",
+            "unexpectedBrace": "Beklenmeyen '}'",
+            "invalidAtRule": "Geçersiz at-kuralı",
+            "atRuleNotAllowed": "@{name} kullanılamaz",
+            "invalidKeyframesName": "Geçersiz @keyframes adı",
+            "expectedSelector": "Bir seçici ve ardından '{' bekleniyordu",
+            "invalidKeyframeSelector": "Geçersiz keyframe seçicisi \"{selector}\""
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "ve {more, number} tane daha",
+          "cancel": "İptal",
+          "qrCode": "QR kod",
+          "viewLive": "Canlı görüntüle",
+          "putOnNfc": "NFC’ye ekle",
+          "noQrCodeLinksTo": "Henüz bu sayfaya bağlanan bir QR kod yok",
+          "publishedVVersion": "Yayında · v{version}",
+          "youHaveViewOnlyAccess": "Yalnızca görüntüleme erişiminiz var, bu nedenle bu sayfa burada düzenlenemez.",
+          "whenYouPublishScansOf": "Yayınladığınızda <span>{codeLabel}</span> koduna yapılan taramalar bu sayfayı açar. Basılı kod aynı kalır. O zamana kadar taramalar {opensNow} sayfasını açmaya devam eder.",
+          "youHaveUnpublishedChangesFrom": "Bu tarayıcıda {value} tarihinden kalma yayınlanmamış değişiklikleriniz var.",
+          "restore": "Geri yükle",
+          "discard": "Vazgeç",
+          "thisPageWasPublishedFrom": "Bu sayfa başka bir yerden yayınlandı. En son sürümden devam etmek için yeniden yükleyin.",
+          "reload": "Yeniden yükle",
+          "blocks": "Bloklar",
+          "design": "Tasarım",
+          "settings": "Ayarlar",
+          "visitorsNeverSeeSampleLinks": "Ziyaretçiler örnek bağlantıları hiç görmez, ancak örnek metinleri ve fotoğrafları görür. Bunları kendi içeriğinizle değiştirin ya da kaldırın.",
+          "removeAllSamples": "Tüm örnekleri kaldır",
+          "thisPageStartsWithSample": "Bu sayfa, şablonundan gelen örnek metin, sayı ve fotoğraflarla başlar. Kodu paylaşmadan önce bunları kendi içeriğinizle değiştirin.",
+          "thisPageIsEmptyAdd": "Bu sayfa boş. İlk bloğunuzu ekleyin.",
+          "sample": "Örnek",
+          "sampleReplaceOrRemove": "Örnek: değiştirin veya kaldırın",
+          "thisBlockTypeIsNo": "Bu blok türü artık kullanılamıyor. Yayınlamak için kaldırın.",
+          "livePreviewTapABlock": "Canlı önizleme · düzenlemek için bir bloğa dokunun",
+          "publishWithSamplesFromThe": "Şablondaki örneklerle yayınlansın mı?",
+          "visitorsWontSeeSampleLinks": "Ziyaretçiler örnek bağlantıları görmez, ancak örnek metinleri ve fotoğrafları görür.",
+          "keepEditing": "Düzenlemeye devam et",
+          "publishAnyway": "Yine de yayınla",
+          "removeSamplesAndPublish": "Örnekleri kaldır ve yayınla",
+          "allPages": "Tüm sayfalar",
+          "backToTheCode": "Koda geri dön",
+          "pageTitle": "Sayfa başlığı",
+          "untitledTypelabel": "Başlıksız {typeLabel}",
+          "publishS": "Yayınla (⌘S)",
+          "dragToReorder": "Sıralamak için sürükleyin",
+          "moveUp": "Yukarı taşı",
+          "moveDown": "Aşağı taşı",
+          "showBlock": "Bloğu göster",
+          "hideBlock": "Bloğu gizle",
+          "hiddenOnThePage": "Sayfada gizli",
+          "hide": "Gizle",
+          "duplicateBlock": "Bloğu çoğalt",
+          "removeBlock": "Bloğu kaldır",
+          "notPublishedYet": "Henüz yayınlanmadı",
+          "unpublishedChanges": "Yayınlanmamış değişiklikler",
+          "publishing": "Yayınlanıyor...",
+          "publish": "Yayınla",
+          "edit": "Düzenle",
+          "preview": "Önizleme",
+          "undo": "Geri al",
+          "someAreInBlocksYouve": "Bazıları değiştirdiğiniz bloklarda: bunları kendiniz düzenleyin.",
+          "scansOfThisCodeNow": "Bu kodun taramaları artık sayfayı açar.",
+          "scansNowOpenTheUpdated": "Taramalar artık güncellenmiş sayfayı açar.",
+          "createAQrCodeFor": "Bu sayfayı paylaşmak için bir QR kod oluşturun.",
+          "samplesRemovedFixTheRemaining": "Örnekler kaldırıldı. Yayınlamadan önce kalan sorunları düzeltin",
+          "published": "Yayınlandı",
+          "samplesOnPage": "{count, plural, one {Şablondaki # örnek hâlâ bu sayfada.} other {Şablondaki # örnek hâlâ bu sayfada.}}",
+          "samplesStillOnPage": "{count, plural, one {Bu örnek hâlâ sayfada.} other {Bu # örnek hâlâ sayfada.}}",
+          "sampleKinds": {
+            "link": "Örnek bağlantı: {text}",
+            "photo": "Örnek fotoğraf: {text}",
+            "text": "Örnek metin: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "Blok kaldırıldı",
+          "samplesRemoved": "Örnekler kaldırıldı",
+          "unpublishedDetail": {
+            "switching": "Siz yayımlayana kadar taramalar {opensNow} açmaya devam eder.",
+            "notReady": "Siz yayımlayana kadar taramalar “Bu sayfa henüz hazır değil” mesajını gösterir.",
+            "firstPublish": "İçeriğinizi bu sayfaya eklemek için yayımlayın.",
+            "lastPublished": "Siz yayımlayana kadar taramalar son yayımlanan sürümü açar.",
+            "keptInBrowser": "Siz yayımlayana kadar değişiklikleriniz bu tarayıcıda saklanır."
+          },
+          "opensNow": {
+            "currentPage": "mevcut sayfa",
+            "currentPageTitled": "mevcut sayfa ({title})",
+            "notFoundPage": "“bulunamadı” sayfası"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "Kayıtlı temalar",
+          "useTheColorsOfYour": "QR temalarınızın renklerini burada kullanın. Önce düzenleyicide <link>bir tema kaydedin</link>.",
+          "presets": "Hazır ayarlar",
+          "colors": "Renkler",
+          "matchColors": "Renkleri eşle",
+          "someTextMayBeHard": "Bazı metinlerin okunması zor olabilir (kontrast {value}:1). “Renkleri eşle” seçeneğini deneyin.",
+          "style": "Stil",
+          "background": "Arka plan",
+          "logo": "Logo",
+          "deriveTextAndCardColors": "Metin ve kart renklerini arka plandan ve vurgu renginden türet",
+          "font": "Yazı tipi",
+          "headingFont": "Başlık yazı tipi",
+          "cornerRadius": "Köşe yarıçapı",
+          "buttons": "Düğmeler",
+          "spacing": "Boşluk",
+          "type": "Tür",
+          "shape": "Şekil",
+          "from": "Başlangıç",
+          "to": "Bitiş",
+          "angle": "Açı",
+          "imageLink": "Görsel bağlantısı",
+          "darken": "Karart",
+          "texture": "Doku",
+          "logoImage": "Logo görseli",
+          "sameAsText": "Metinle aynı",
+          "pill": "Hap",
+          "square": "Kare",
+          "compact": "Sıkı",
+          "normal": "Normal",
+          "relaxed": "Ferah",
+          "solid": "Düz",
+          "gradient": "Gradyan",
+          "image": "Görsel",
+          "linear": "Doğrusal",
+          "glowFromTheTop": "Üstten parıltı",
+          "none": "Yok",
+          "grain": "Tanecik",
+          "dots": "Noktalar",
+          "grid": "Izgara",
+          "colorFields": {
+            "background": "Arka plan",
+            "foreground": "Metin",
+            "primary": "Vurgu",
+            "primaryForeground": "Vurgu üzeri metin",
+            "muted": "Kartlar",
+            "mutedForeground": "İkincil metin"
+          },
+          "fonts": {
+            "system": "Sistem",
+            "rounded": "Yuvarlak",
+            "humanist": "Hümanist",
+            "serif": "Serif",
+            "mono": "Tek aralıklı"
+          },
+          "presetNames": {
+            "classic": "Klasik",
+            "midnight": "Gece yarısı",
+            "sand": "Kum",
+            "forest": "Orman",
+            "berry": "Yaban mersini",
+            "ocean": "Okyanus",
+            "graphite": "Grafit",
+            "sunset": "Gün batımı"
+          }
+        },
+        "fields": {
+          "removeImage": "Görseli kaldır",
+          "altText": "Alternatif metin",
+          "moveUp": "Yukarı taşı",
+          "moveDown": "Aşağı taşı",
+          "remove": "Kaldır"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "Henüz yayında değil.",
+          "unpublishedChanges": "Yayınlanmamış değişiklikler",
+          "publishing": "Yayınlanıyor...",
+          "publish": "Yayınla"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "Yayınlamadan çıkılsın mı?",
+          "yourChangesArentLiveYet": "Değişiklikleriniz henüz yayında değil: taramalar sayfayı en son yayımlandığı haliyle açmaya devam eder. Değişiklikler bu tarayıcıda kayıtlı kalır, geri geldiğinizde yayımlayabilirsiniz.",
+          "leave": "Ayrıl",
+          "keepEditing": "Düzenlemeye devam et"
+        },
+        "pageSettingsEditor": {
+          "description": "Açıklama",
+          "shareImage": "Paylaşım görseli",
+          "showInSearchEngines": "Arama motorlarında göster"
+        },
+        "addBlockMenu": {
+          "addBlock": "Blok ekle",
+          "noBlocksFound": "Blok bulunamadı.",
+          "searchBlocks": "Blok ara"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "Adres ve harita",
+              "description": "Adresiniz; Google Maps, Apple Maps veya Waze ile yol tarifi seçenekleriyle"
+            },
+            "apps": {
+              "label": "Uygulama indirme",
+              "description": "App Store, Google Play ve web bağlantıları; ziyaretçinin mağazası en başta gelir"
+            },
+            "audio": {
+              "label": "Ses",
+              "description": "Müzik, podcast veya sesli mesaj, çalma listesiyle birlikte"
+            },
+            "button": {
+              "label": "Düğme",
+              "description": "Öne çıkan tek bir eylem çağrısı"
+            },
+            "contact": {
+              "label": "Kartvizit",
+              "description": "Ad, telefonlar, e-postalar ve Kişiyi kaydet düğmesi (vCard)"
+            },
+            "coupon": {
+              "label": "Kupon",
+              "description": "Barkodlu indirim kodu, geçerlilik tarihleri ve koşullar"
+            },
+            "details": {
+              "label": "Ayrıntılar",
+              "description": "Etiketler ve değerler; liste veya kutucuk ızgarası olarak"
+            },
+            "divider": {
+              "label": "Ayırıcı",
+              "description": "Bölümler arasında bir çizgi"
+            },
+            "event": {
+              "label": "Etkinlik",
+              "description": "Tarih, saat, mekân ve takvime ekleme bağlantıları"
+            },
+            "file-download": {
+              "label": "İndirmeler",
+              "description": "İnsanların kaydedebileceği dosyalar: PDF, görsel, ses, video"
+            },
+            "form": {
+              "label": "Form",
+              "description": "Sorular, puanlamalar, NPS ve iletişim bilgileri; yanıtlar gelen kutunuza düşer"
+            },
+            "gallery": {
+              "label": "Galeri",
+              "description": "Tam ekran açılan fotoğraf ızgarası"
+            },
+            "header": {
+              "label": "Profil başlığı",
+              "description": "Fotoğraf veya logo, ad ve kısa bir biyografi"
+            },
+            "hours": {
+              "label": "Çalışma saatleri",
+              "description": "Haftalık saatler ve Şu an açık rozeti"
+            },
+            "image": {
+              "label": "Görsel",
+              "description": "Fotoğraf, afiş veya banner"
+            },
+            "links": {
+              "label": "Bağlantı listesi",
+              "description": "Sitelerinize, mağazanıza ve sosyal hesaplarınıza giden düğmeler"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "Kopyalama düğmeli ağ adı ve parola"
+            },
+            "menu": {
+              "label": "Menü",
+              "description": "Fiyat, fotoğraf ve alerjen bilgili yemek veya ürün bölümleri"
+            },
+            "payment": {
+              "label": "Ödeme bağlantıları",
+              "description": "PayPal, Venmo, banka bilgileri ve daha fazlası. Ödemeler her uygulamada yapılır"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "Okunacak veya indirilecek menü, broşür ya da kılavuz"
+            },
+            "product": {
+              "label": "Ürün ayrıntıları",
+              "description": "İçindekiler, alerjenler, besin değerleri, sertifikalar ve bakım bilgileri, GTIN ile birlikte"
+            },
+            "review-links": {
+              "label": "Yorum bağlantıları",
+              "description": "Google ve diğer yorum düğmeleri, her ziyaretçiye gösterilir"
+            },
+            "socials": {
+              "label": "Sosyal medya simgeleri",
+              "description": "Instagram, TikTok, LinkedIn ve daha fazlası simge olarak"
+            },
+            "spacer": {
+              "label": "Boşluk",
+              "description": "Bloklar arasında boş alan"
+            },
+            "text": {
+              "label": "Metin",
+              "description": "Bir başlık ve bir paragraf"
+            },
+            "timeline": {
+              "label": "Zaman çizelgesi",
+              "description": "Girdiler sırayla: işler ve okullar, bir günün programı, kilometre taşları"
+            },
+            "video-embed": {
+              "label": "Video",
+              "description": "YouTube, Vimeo veya Loom videosu"
+            },
+            "video-file": {
+              "label": "Video dosyası",
+              "description": "Yüklediğiniz bir MP4 veya WebM videosu"
+            },
+            "page-settings": {
+              "label": "Sayfa ayarları",
+              "description": "Paylaşım önizlemesi, arama dizinleme ve özel CSS"
+            }
+          },
+          "categories": {
+            "content": "İçerik",
+            "links": "Bağlantılar ve sosyal",
+            "media": "Medya",
+            "contact": "İletişim ve konum",
+            "forms": "Formlar",
+            "commerce": "Menüler ve ticaret",
+            "layout": "Düzen"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "Müşteri portalı",
             "openThePortal": "Portalı aç",
             "portalLinkCopied": "Portal bağlantısı kopyalandı"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "Müşteri markası",
+            "seePlans": "Planları gör",
+            "noClientBranding": "Müşteri markası yok",
+            "newClientBrand": "Yeni müşteri markası…",
+            "deleteNameEveryPageThat": "{name} silinsin mi? Onu gösteren tüm sayfalar sade görünüme döner.",
+            "cancel": "İptal",
+            "delete": "Sil",
+            "linkAddress": "Bağlantı adresi",
+            "qrdxsAddress": "QRdx adresi",
+            "verifyADomainInSettings": "Bu sayfayı kendi alan adınızda yayınlamak için <link>Ayarlar → Alan adları</link> bölümünden bir alan adını doğrulayın.",
+            "editName": "{name} düzenle",
+            "deleteName": "{name} sil",
+            "showAClientsNameLogo": "QRdx yerine bir müşterinin adını, logosunu ve rengini gösterin. Sayfada QRdx işareti bulunmaz.",
+            "showAClientsNameLogo2": "QRdx yerine bir müşterinin adını, logosunu ve rengini gösterin. Altta küçük bir \"Made with QRdx\" yazısı kalır."
+          },
+          "brandFields": {
+            "logo": "Logo",
+            "imageUrl": "Görsel URL’si",
+            "remove": "Kaldır",
+            "use": "Kullan",
+            "squareWorksBest": "Kare en iyi sonucu verir.",
+            "accentColor": "Vurgu rengi",
+            "usedSparinglyTheChartAnd": "Az kullanılır: grafikte ve logo kutucuğunda. Tek renkli kalması için boş bırakın.",
+            "cancel": "İptal",
+            "logoImageUrl": "Logo görseli URL’si",
+            "pickTheAccentColor": "Vurgu rengini seçin",
+            "none": "Yok",
+            "noAccentColor": "Vurgu rengi yok",
+            "change": "Değiştir",
+            "upload": "Yükle",
+            "uploadsAreCroppedToA": "Yüklenen görseller kare olarak kırpılır."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "Henüz klasör yok. Kodlar bölümünde bir klasör oluşturun, müşterinin kodlarını içine koyun, ardından burada paylaşın.",
+            "folders": "Klasörler",
+            "remove": "Kaldır",
+            "cancel": "İptal",
+            "saveFolders": "Klasörleri kaydet",
+            "removeEmailTheyLoseAccess": "{email} kaldırılsın mı? Erişimi hemen kaybeder.",
+            "clientsEmail": "Müşterinin e-postası",
+            "nameOptional": "Ad (isteğe bağlı)",
+            "foldersTheySee": "Görecekleri klasörler",
+            "onlyTheFoldersYouTick": "Yalnızca işaretlediğiniz klasörler. Alt klasörler, onları da işaretlemediğiniz sürece dahil değildir.",
+            "inviteClient": "Müşteri davet et",
+            "clients": "Müşteriler",
+            "noClientsYetInviteOne": "Henüz müşteri yok. Yukarıdan davet edin.",
+            "removeEmail": "{email} kaldır",
+            "nameClientCom": "ad@musteri.com",
+            "clientOrCompanyName": "Müşteri veya şirket adı",
+            "joinedAcceptedat": "Katılma: {acceptedAt}",
+            "invited": "Davet edildi",
+            "seesValue": "Görür: {value}",
+            "noFoldersSharedTheySee": "Hiçbir klasör paylaşılmadı: boş bir portal görürler.",
+            "valueSeesTheChangeOn": "{value}, değişikliği bir sonraki sayfasında görür.",
+            "emailCanNoLongerOpen": "{email} artık portalı açamaz.",
+            "weEmailedEmailThePortal": "{email} adresine portal bağlantısını e-postayla gönderdik.",
+            "emailIsntSetUpOn": "Bu sunucuda e-posta ayarlanmamış: portal bağlantısını kendiniz gönderin.",
+            "foldersUpdated": "Klasörler güncellendi",
+            "clientRemoved": "Müşteri kaldırıldı",
+            "invitationSent": "Davet gönderildi",
+            "clientAdded": "Müşteri eklendi"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "Vurgu {accent}",
+            "noAccentColor": "Vurgu rengi yok",
+            "portalBrandingSaved": "Portal markası kaydedildi"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "Logonuz ve renklerinizle bir tema kaydedin",
         "inviteATeammate": "Ekip arkadaşı davet edin",
         "connectACustomDomain": "Özel alan adı bağlayın"
+      },
+      "helpLinks": {
+        "docs": "Belgeler",
+        "help": "Yardım merkezi",
+        "changelog": "Yenilikler",
+        "support": "Destekle iletişime geçin"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "Bu katılım bağlantısı artık çalışmıyor",
         "youreAlreadyAMemberOf": "Zaten {name} üyesisiniz.",
         "youreAlreadyIn": "Zaten içeridesiniz",
-        "joinName": "{name} çalışma alanına katıl"
+        "joinName": "{name} çalışma alanına katıl",
+        "goToDashboard": "Panele git"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "Kısa bağlantılarınızı kendi alan adınızdan yayınlayın.",
         "teamTitle": "Ekibinizi davet edin",
         "teamBody": "Kodları, sayfaları ve kayıtlı temaları ekip arkadaşlarınızla paylaşın."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "Panel",
+      "workspaceSettings": "Çalışma alanı ayarları",
+      "customDomains": "Özel alan adları",
+      "planAndUsage": "Plan ve kullanım",
+      "team": "Ekip",
+      "webhooks": "Webhook’lar",
+      "webhookDeliveries": "Webhook teslimatları",
+      "apiKeysAndApps": "API anahtarları ve uygulamalar",
+      "newOauthApp": "Yeni OAuth uygulaması",
+      "oauthApp": "OAuth uygulaması",
+      "home": "Ana sayfa",
+      "files": "Dosyalar",
+      "barcodes": "Barkodlar",
+      "barcode": "Barkod",
+      "chooseCodesToKeep": "Saklanacak kodları seçin",
+      "qrCode": "QR kod",
+      "useWithNfc": "NFC ile kullanın",
+      "changeType": "Türü değiştirin",
+      "importCodes": "QR kodları CSV’den içe aktarın",
+      "pages": "Sayfalar",
+      "editPage": "Sayfa düzenle",
+      "formResponses": "Form yanıtları",
+      "themes": "Temalar",
+      "analytics": "Analitik",
+      "settings": "Ayarlar",
+      "authorizedApps": "Yetkili uygulamalar",
+      "inviteFriends": "Arkadaş davet et",
+      "affiliateProgram": "Ortaklık programı",
+      "profileAndSecurity": "Profil ve güvenlik",
+      "notifications": "Bildirimler",
+      "joinWorkspace": "Çalışma alanına katılın",
+      "teamInvitation": "Ekip daveti",
+      "authorizeApp": "Uygulama yetkisi",
+      "dynamicQrCodes": "Dinamik QR kodlar",
+      "clientPortal": "Müşteri portalı"
+    },
+    "publicStats": {
+      "qrdxHome": "QRdx ana sayfa",
+      "scanReport": "Tarama raporu",
+      "publicScanAnalytics": "Herkese açık tarama analizi",
+      "dateRange": "Tarih aralığı",
+      "allTime": "Tüm zamanlar",
+      "rangeDays": "{days, plural, one {# gün} other {# gün}}",
+      "scansAllTime": "Taramalar, tüm zamanlar",
+      "scansLastDays": "Taramalar, son {days, plural, one {# gün} other {# gün}}",
+      "uniqueVisitors": "Tekil ziyaretçiler",
+      "since": "{since, date, medium} tarihinden beri",
+      "lastDays": "Son {days, plural, one {# gün} other {# gün}}",
+      "scansOverTime": "Zaman içinde taramalar",
+      "scansPerSince": {
+        "day": "Günlük tarama sayısı, {since, date, medium} tarihinden itibaren (UTC)",
+        "week": "Haftalık tarama sayısı, {since, date, medium} tarihinden itibaren (UTC)",
+        "month": "Aylık tarama sayısı, {since, date, medium} tarihinden itibaren (UTC)"
+      },
+      "scansPerDayLastDays": "Günlük tarama sayısı, son {days, plural, one {# gün} other {# gün}} (UTC)",
+      "unknown": "Bilinmiyor",
+      "noScansInThisPeriod": "Bu dönemde tarama yok",
+      "topCountries": "En çok taranan ülkeler",
+      "devices": {
+        "mobile": "Mobil",
+        "tablet": "Tablet",
+        "desktop": "Masaüstü",
+        "other": "Diğer"
+      },
+      "devicesTitle": "Cihazlar",
+      "directScan": "Doğrudan tarama",
+      "referrers": "Yönlendirenler",
+      "eachVisitorCountsOnce": "Her ziyaretçi günde bir kez sayılır. Kod oluşturulma tarihi: {created, date, medium}.",
+      "madeWithQrdx": "<link>QRdx</link> ile yapıldı",
+      "page": {
+        "tooManyRequests": "Çok fazla istek",
+        "thisPageWasOpenedALot": "Bu sayfa kısa sürede çok fazla açıldı. Bir dakika sonra tekrar deneyin.",
+        "notFound": "Bulunamadı",
+        "scanAnalytics": "{name}: tarama analitiği"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "{value} planına geçin",
       "upgrade": "Yükselt"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "Tarayıcı",
+      "title": "QR kodları ve barkodları çevrimiçi tarayın",
+      "description": "Kameranızı veya bir görseli kullanın ve bir bağlantı açılmadan önce nereye gittiğini görün.",
+      "footer": "Ücretsiz · Uygulama yok · Kayıt yok"
+    },
+    "ai": {
+      "label": "Yapay zekâ",
+      "title": "Bir istemle QR kod tasarlayın",
+      "description": "Kodun neyi açması gerektiğini ve nasıl görünmesi gerektiğini yazın. Yapay zekâ tarama puanını kontrol eder ve puan Harika olana kadar tasarımı onarır.",
+      "footer": "Ücretsiz hesaplara ayda {limit, number} yapay zekâ isteği dahildir"
+    },
+    "aiArt": {
+      "label": "YZ sanatı",
+      "title": "Taranabilir yapay zekâ QR kod sanatı",
+      "description": "Bir bağlantıyı {model} ile üretilmiş sanata dönüştürün: {count, number} stil, her biri taranabilirlik için kontrol edilir.",
+      "footer": "Ücretsiz hesaplar ayda {count, number} alır"
+    },
+    "qrArt": {
+      "label": "QR sanatı",
+      "title": "Logonuzdan veya bir fotoğraftan QR kod sanatı",
+      "description": "Playground içinde bir logoyu veya fotoğrafı taranabilir bir vektör QR kodla birleştirin. SVG, PDF veya EPS olarak dışa aktarın."
+    },
+    "mcp": {
+      "label": "MCP sunucusu",
+      "title": "Claude, ChatGPT ve Cursor ile QR kodlar",
+      "description": "Stilli QR kodlar, Wi-Fi, vCard ve daha fazlası için ücretsiz bir MCP sunucusu.",
+      "footer": "Ücretsiz · Açık kaynak · Hesap veya API anahtarı yok"
+    },
+    "playground": {
+      "label": "Tasarımcı",
+      "title": "Özel bir QR kod tasarlayın",
+      "description": "Logo, renkler, gradyanlar, nokta desenleri ve çerçeveler. PNG, SVG, PDF, EPS veya TIFF olarak indirin."
     }
   }
 }

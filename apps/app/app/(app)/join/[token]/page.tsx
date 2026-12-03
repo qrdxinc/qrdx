@@ -74,11 +74,13 @@ function JoinCard({
   );
 }
 
-const dashboardButton = (
-  <Button asChild variant="outline">
-    <Link href="/dashboard">Go to dashboard</Link>
-  </Button>
-);
+function DashboardButton({ label }: { label: string }) {
+  return (
+    <Button asChild variant="outline">
+      <Link href="/dashboard">{label}</Link>
+    </Button>
+  );
+}
 
 export default async function JoinPage({
   params,
@@ -94,7 +96,7 @@ export default async function JoinPage({
         description={t("checkThatYouCopiedThe")}
         title={t("thisJoinLinkIsntComplete")}
       >
-        {dashboardButton}
+        <DashboardButton label={t("goToDashboard")} />
       </JoinCard>
     );
   }
@@ -131,7 +133,7 @@ export default async function JoinPage({
         }
         title={t("thisJoinLinkCantBe")}
       >
-        {dashboardButton}
+        <DashboardButton label={t("goToDashboard")} />
       </JoinCard>
     );
   }
@@ -142,7 +144,7 @@ export default async function JoinPage({
         description={t("itWasResetOrTurned")}
         title={t("thisJoinLinkDoesntWork")}
       >
-        {dashboardButton}
+        <DashboardButton label={t("goToDashboard")} />
       </JoinCard>
     );
   }

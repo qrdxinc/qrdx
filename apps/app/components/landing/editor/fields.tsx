@@ -24,6 +24,7 @@ import {
   Add as Plus,
   Trash as Trash2,
 } from "iconsax-reactjs";
+import { useTranslations } from "next-intl";
 import { type ReactNode, useId } from "react";
 
 // Controlled form fields for landing block editors (any block executor may
@@ -334,6 +335,7 @@ export function ImageField({
   onChange: (value: ImageValue | undefined) => void;
   hint?: ReactNode;
 }) {
+  const t = useTranslations("app.dashboard.pages.fields");
   const urlId = useId();
   const altId = useId();
   const url = value?.url ?? "";
@@ -372,7 +374,7 @@ export function ImageField({
           />
           {value && (
             <Button
-              aria-label="Remove image"
+              aria-label={t("removeImage")}
               onClick={() => onChange(undefined)}
               size="icon"
               type="button"
@@ -387,7 +389,7 @@ export function ImageField({
         <FieldRow
           hint="Describe the image for people using screen readers."
           htmlFor={altId}
-          label="Alt text"
+          label={t("altText")}
         >
           <Input
             id={altId}
@@ -421,6 +423,7 @@ export function ListEditor<T extends { id: string }>({
   addLabel?: string;
   max?: number;
 }) {
+  const t = useTranslations("app.dashboard.pages.fields");
   const move = (from: number, to: number) => {
     const next = [...items];
     const [item] = next.splice(from, 1);
@@ -440,7 +443,7 @@ export function ListEditor<T extends { id: string }>({
               {itemLabel(item, index)}
             </span>
             <Button
-              aria-label="Move up"
+              aria-label={t("moveUp")}
               className="size-7"
               disabled={index === 0}
               onClick={() => move(index, index - 1)}
@@ -451,7 +454,7 @@ export function ListEditor<T extends { id: string }>({
               <ArrowUp />
             </Button>
             <Button
-              aria-label="Move down"
+              aria-label={t("moveDown")}
               className="size-7"
               disabled={index === items.length - 1}
               onClick={() => move(index, index + 1)}
@@ -462,7 +465,7 @@ export function ListEditor<T extends { id: string }>({
               <ArrowDown />
             </Button>
             <Button
-              aria-label="Remove"
+              aria-label={t("remove")}
               className="size-7"
               onClick={() => onChange(items.filter((_, i) => i !== index))}
               size="icon"

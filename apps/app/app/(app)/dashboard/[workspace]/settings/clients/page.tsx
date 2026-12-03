@@ -1,6 +1,6 @@
 import ClientPortalSettingsPage from "@/ee/client-portal/settings-page";
 
-export { metadata } from "@/ee/client-portal/settings-page";
+export { generateMetadata } from "@/ee/client-portal/settings-page";
 
 /**
  * Settings → Client portal (ee/client-portal, QRdx commercial licence). On

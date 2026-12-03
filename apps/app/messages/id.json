@@ -1142,6 +1142,13 @@
           "invalid": "Nilai tidak valid"
         },
         "checkAnswer": "Jawaban ini perlu diperiksa lagi."
+      },
+      "consent": {
+        "cookiesOnThisPage": "Cookie di halaman ini",
+        "theOwnerOfThisPage": "Pemilik halaman ini menggunakan {tools} untuk mengukur kunjungan dan untuk iklan. Layanan ini hanya menyimpan cookie jika Anda menyetujuinya.",
+        "decline": "Tolak",
+        "accept": "Setuju",
+        "cookieSettings": "Pengaturan cookie"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "Ayo, pindai",
       "home": "Ke beranda",
       "playground": "Buka Playground",
-      "docs": "Dokumen"
+      "docs": "Dokumen",
+      "pageTitle": "Halaman tidak ditemukan"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "Batal",
           "productionServer": "Server produksi",
           "creating": "Membuat…",
-          "createKey": "Buat kunci"
+          "createKey": "Buat kunci",
+          "accessOptions": {
+            "full": {
+              "label": "Akses penuh",
+              "help": "Membuat dan mengubah kode, hook, dan konversi."
+            },
+            "read": {
+              "label": "Hanya baca",
+              "help": "Membaca kode, pemindaian, tema, dan profil Anda."
+            },
+            "custom": {
+              "label": "Kustom",
+              "help": "Pilih sendiri cakupan aksesnya."
+            }
+          },
+          "expiryDays": "{days, plural, other {# hari}}",
+          "expiryOneYear": "1 tahun",
+          "checkTheForm": "Periksa formulir."
         },
         "developersView": {
           "oauthApps": "Aplikasi OAuth",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · tampilkan UTC",
           "utcShowLocal": "UTC · tampilkan {local}"
+        },
+        "charts": {
+          "scans": "Pemindaian"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "Tag baru: {value}.",
             "auto": "otomatis",
             "rowsWithProblemsAreSkipped": "Baris bermasalah dilewati.",
-            "sentImportChunkSizeAt": "Dikirim {IMPORT_CHUNK_SIZE} sekaligus; Anda dapat menjeda dan melanjutkan."
+            "sentImportChunkSizeAt": "Dikirim {IMPORT_CHUNK_SIZE} sekaligus; Anda dapat menjeda dan melanjutkan.",
+            "fields": {
+              "destination": "URL tujuan",
+              "title": "Judul",
+              "folder": "Folder",
+              "tags": "Tag",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "URL tujuan belum diisi",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "{typeLabel} tanpa judul"
         },
         "codeTabsNav": {
-          "codeSections": "Bagian kode"
+          "codeSections": "Bagian kode",
+          "tabs": {
+            "overview": "Ringkasan",
+            "analytics": "Analitik",
+            "settings": "Pengaturan"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} diubah",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "Belum ada perubahan. Saat Anda mengedit kode ini, pengaturan sebelumnya akan muncul di sini.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>mengubah pada {changeWhen}</muted>",
           "showingTheLatestShownOf": "Menampilkan {SHOWN, number} dari {total, number} versi terbaru. Hingga 100 versi disimpan per kode.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "Jenis",
+            "destinationUrl": "Tujuan",
+            "title": "Judul",
+            "style": "Desain QR",
+            "domainId": "Domain tautan pendek",
+            "startsAt": "Tanggal mulai",
+            "expiresAt": "Kedaluwarsa",
+            "scanLimit": "Batas pemindaian",
+            "fallbackUrl": "URL cadangan",
+            "hasPassword": "Kata sandi",
+            "routing": "Aturan pengalihan",
+            "utm": "Parameter UTM",
+            "pixels": "Piksel pelacakan"
+          },
+          "empty": {
+            "title": "tanpa judul",
+            "domainId": "tautan pendek default",
+            "scanLimit": "tanpa batas",
+            "none": "tidak ada"
+          }
         },
         "historyRestoreButton": {
           "restore": "Pulihkan",
@@ -5953,7 +6014,11 @@
           "cancel": "Batal",
           "theShortLinkChangesWith": " Tautan pendek berubah mengikuti domain, jadi unduh kembali kode QR setelahnya.",
           "restoring": "Memulihkan...",
-          "restoreVersion": "Pulihkan versi"
+          "restoreVersion": "Pulihkan versi",
+          "versionRestored": "Versi dipulihkan",
+          "nothingToRestore": "Tidak ada yang dipulihkan",
+          "restoredList": "Dipulihkan: {list}.",
+          "keptAsIs": "Dibiarkan apa adanya: {list} (kata sandi tidak pernah disimpan di riwayat; beberapa pengaturan memerlukan paket berbayar atau domain terverifikasi)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, other {{names} tersimpan dari saat kode ini masih berupa tautan situs web. Halaman yang di-hosting tidak menggunakannya. Pengaturan ini berfungsi lagi jika Anda beralih kembali dengan Ubah jenis.}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "Dijeda: pemindaian diarahkan ke URL cadangan Anda atau halaman netral.",
           "liveAndPasswordProtected": "Aktif dan dilindungi kata sandi.",
           "liveEveryScanGoesThrough": "Aktif: setiap pemindaian diteruskan.",
-          "reachedItsLimitOfValue": "Mencapai batas {value} pemindaian."
+          "reachedItsLimitOfValue": "Mencapai batas {value} pemindaian.",
+          "status": {
+            "live": "Aktif",
+            "paused": "Dijeda",
+            "scheduled": "Terjadwal",
+            "ended": "Berakhir",
+            "scanLimit": "Batas pemindaian tercapai"
+          },
+          "startsOn": "Mulai <when></when>. Hingga saat itu, pemindaian akan menampilkan halaman \"belum aktif\".",
+          "endedOn": "Berakhir <when></when>.",
+          "enterAValidDate": "Masukkan tanggal dan waktu yang valid",
+          "scanLimitWholeNumber": "Batas pemindaian harus berupa bilangan bulat di atas 0",
+          "starts": "Mulai",
+          "ends": "Berakhir"
         },
         "lifecyclePanel": {
           "accessSchedule": "Akses & jadwal"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "Piksel pelacakan ({value}) termasuk dalam {value2}.",
           "saving": "Menyimpan…",
           "save": "Simpan",
-          "trackingSettingsSaved": "Pengaturan pelacakan disimpan"
+          "trackingSettingsSaved": "Pengaturan pelacakan disimpan",
+          "providerIds": {
+            "ga4": "ID pengukuran Google Analytics 4",
+            "gtm": "ID kontainer Google Tag Manager",
+            "meta": "ID piksel Meta (Facebook)",
+            "tiktok": "ID piksel TikTok",
+            "linkedin": "ID partner LinkedIn Insight Tag"
+          },
+          "providerHints": {
+            "gtm": "Hanya dimuat saat halaman dibuka di salah satu domain kustom Anda."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "Lihat lokasi pemindaian kode Anda hingga sekitar 100 m, dari pemindai yang memilih untuk membagikannya. Nonaktif secara default; yang lain tetap memakai negara dan kota berbasis IP. <link>Cara kerjanya</link>",
@@ -6082,7 +6170,12 @@
           "location": "Lokasi",
           "openInOpenstreetmap": "Buka di OpenStreetMap",
           "showFewer": "Tampilkan lebih sedikit",
-          "showAllLength": "Tampilkan semua {length}"
+          "showAllLength": "Tampilkan semua {length}",
+          "columns": {
+            "count": "Pemindaian",
+            "accuracy": "Akurasi",
+            "last": "Pemindaian terakhir"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "Upgrade ke {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "Aturan perutean disimpan",
           "labelEnterTheAreasCenter": "{label}: masukkan titik pusat area sebagai lintang, bujur, seperti 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: radius harus antara 100 m dan 500 km.",
-          "aBTest": "Uji A/B"
+          "aBTest": "Uji A/B",
+          "deviceNames": {
+            "mobile": "Ponsel",
+            "tablet": "Tablet",
+            "desktop": "Desktop",
+            "other": "Lainnya"
+          },
+          "conditionNames": {
+            "device": "Perangkat",
+            "os": "Sistem operasi",
+            "country": "Negara",
+            "region": "Wilayah",
+            "language": "Bahasa",
+            "schedule": "Waktu dalam sehari",
+            "dates": "Rentang tanggal",
+            "scans": "Jumlah pemindaian",
+            "geofence": "Area"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "Tautan aplikasi pintar (App Store / Google Play)",
+              "country": "Negara",
+              "language": "Bahasa pengunjung",
+              "businessHours": "Jam kerja",
+              "dateRange": "Rentang tanggal (kampanye)",
+              "firstScans": "Pemindaian pertama",
+              "geofence": "Di dalam area (geofence)",
+              "abSplit": "Pembagian A/B",
+              "empty": "Aturan kosong"
+            },
+            "ruleNames": {
+              "appStore": "iPhone & iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "Menurut negara",
+              "byLanguage": "Menurut bahasa",
+              "businessHours": "Jam kerja",
+              "campaignDates": "Tanggal kampanye",
+              "firstScans": "{count, number} pemindaian pertama",
+              "insideTheArea": "Di dalam area",
+              "abTest": "Uji A/B"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "Beri tag pada setiap pemindaian untuk Google Analytics dan alat lainnya. Parameter ditambahkan ke URL yang dibuka setiap pemindaian (setelah perutean cerdas) kecuali URL tersebut sudah memilikinya. <link>Pelajari selengkapnya</link>",
@@ -6279,7 +6413,44 @@
           "options": "Opsi",
           "openingOneCreatesTheCode": "Membuka salah satunya akan membuat kodenya terlebih dahulu.",
           "tryAgain": "Coba lagi",
-          "accessSchedule": "Akses & jadwal"
+          "accessSchedule": "Akses & jadwal",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "Beri tag pemindaian untuk analitik",
+              "summary": "Parameter UTM memberi tag pada setiap pemindaian untuk Google Analytics dan alat lainnya."
+            },
+            "routing": {
+              "label": "Perutean",
+              "blurb": "Menurut perangkat, negara, waktu",
+              "summary": "Perutean cerdas mengarahkan setiap pemindaian berdasarkan perangkat, negara, bahasa, atau waktu."
+            },
+            "ab": {
+              "label": "Uji A/B",
+              "blurb": "Bagi pemindaian ke beberapa URL",
+              "summary": "Uji A/B membagi pemindaian ke dua tujuan atau lebih."
+            },
+            "password": {
+              "label": "Kata sandi",
+              "blurb": "Minta kata sandi",
+              "summary": "Kata sandi menjaga tujuan tetap privat sampai pengunjung memasukkannya."
+            },
+            "schedule": {
+              "label": "Jadwal",
+              "blurb": "Tanggal mulai dan akhir",
+              "summary": "Jadwal mengaktifkan dan menonaktifkan kode pada tanggal yang Anda pilih."
+            },
+            "pixels": {
+              "label": "Piksel",
+              "blurb": "Muat piksel iklan Anda",
+              "summary": "Piksel pelacakan memuat tag analitik dan iklan Anda di halaman."
+            },
+            "conversions": {
+              "label": "Konversi",
+              "blurb": "Kaitkan penjualan ke pemindaian",
+              "summary": "Pelacakan konversi mengaitkan penjualan di situs web Anda dengan pemindaian."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "Menunggu pemeriksaan keamanan. Tautan dari akun baru ke beberapa jenis alamat, seperti pemendek URL, alamat IP, atau domain yang menyerupai domain lain, diperiksa oleh seseorang sebelum aktif, sehingga kode ini nonaktif sampai saat itu. Jangan dicetak dulu. Pertanyaan: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "Hapus {name}",
           "on": "(aktif)",
           "searchCodes": "Cari kode",
-          "searchTitleLinkNotesOr": "Cari judul, tautan, catatan, atau tag"
+          "searchTitleLinkNotesOr": "Cari judul, tautan, catatan, atau tag",
+          "sorts": {
+            "newest": "Terbaru dulu",
+            "oldest": "Terlama dulu",
+            "scans": "Pemindaian terbanyak",
+            "recent": "Baru dipindai",
+            "title": "Judul A–Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "Belum ada kode QR dinamis",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "Memuat file…",
           "tryAgain": "Coba lagi",
           "couldntLoadMoreFiles": "Tidak dapat memuat file lainnya. Coba lagi.",
-          "allFilesShown": "Itulah semua file."
+          "allFilesShown": "Itulah semua file.",
+          "blockedFilesArentServed": "File yang diblokir tidak ditampilkan di mana pun. File ini gagal dalam pemeriksaan unggahan kami atau dihapus setelah ada laporan. Anda dapat menghapusnya untuk mengosongkan ruang."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "White-label dengan Business",
           "cssLabel": "CSS kustom",
           "cssHelp": "Gaya hanya berlaku di dalam halaman Anda. Targetkan blok dengan <code>{pattern}</code> (mis. <code>{example}</code>). Gambar, font, dan file lain tidak dapat dimuat dari CSS.",
-          "cssUpgrade": "Upgrade ke Business untuk CSS kustom"
+          "cssUpgrade": "Upgrade ke Business untuk CSS kustom",
+          "cssErrors": {
+            "tooLong": "CSS kustom dapat berisi hingga {max, number} karakter",
+            "lessThan": "Karakter < tidak diizinkan",
+            "backslash": "Escape garis miring terbalik tidak diizinkan",
+            "url": "url() tidak diizinkan: CSS kustom tidak dapat memuat file",
+            "imageSet": "image-set() tidak diizinkan",
+            "src": "src() tidak diizinkan",
+            "expression": "expression() tidak diizinkan",
+            "javascript": "javascript: tidak diizinkan",
+            "vbscript": "vbscript: tidak diizinkan",
+            "behavior": "behavior tidak diizinkan",
+            "mozBinding": "-moz-binding tidak diizinkan",
+            "unterminatedString": "String tidak ditutup",
+            "emptySelector": "Selektor kosong",
+            "nestedSelector": "Selektor bersarang (&) tidak didukung",
+            "siblingStart": "Selektor \"{selector}\" tidak boleh diawali dengan ~ atau +",
+            "missingBrace": "'}' tidak ditemukan",
+            "nestedRules": "Aturan bersarang tidak didukung",
+            "invalidDeclaration": "Deklarasi \"{declaration}\" tidak valid",
+            "unexpectedBrace": "'}' tidak terduga",
+            "invalidAtRule": "At-rule tidak valid",
+            "atRuleNotAllowed": "@{name} tidak diizinkan",
+            "invalidKeyframesName": "Nama @keyframes tidak valid",
+            "expectedSelector": "Diharapkan selektor yang diikuti '{'",
+            "invalidKeyframeSelector": "Selektor keyframe \"{selector}\" tidak valid"
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "dan {more, number} lainnya",
+          "cancel": "Batal",
+          "qrCode": "Kode QR",
+          "viewLive": "Lihat langsung",
+          "putOnNfc": "Pasang di NFC",
+          "noQrCodeLinksTo": "Belum ada kode QR yang menaut ke halaman ini",
+          "publishedVVersion": "Dipublikasikan · v{version}",
+          "youHaveViewOnlyAccess": "Anda hanya memiliki akses lihat, jadi halaman ini tidak dapat diedit di sini.",
+          "whenYouPublishScansOf": "Saat Anda memublikasikan, pemindaian <span>{codeLabel}</span> akan membuka halaman ini. Kode yang dicetak tetap sama. Sampai saat itu, pemindaian masih membuka {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "Anda memiliki perubahan yang belum dipublikasikan dari {value} di browser ini.",
+          "restore": "Pulihkan",
+          "discard": "Buang",
+          "thisPageWasPublishedFrom": "Halaman ini dipublikasikan dari tempat lain. Muat ulang untuk melanjutkan dari versi terbaru.",
+          "reload": "Muat ulang",
+          "blocks": "Blok",
+          "design": "Desain",
+          "settings": "Pengaturan",
+          "visitorsNeverSeeSampleLinks": "Pengunjung tidak pernah melihat tautan contoh, tetapi mereka melihat teks dan foto contoh. Ganti dengan milik Anda sendiri, atau hapus.",
+          "removeAllSamples": "Hapus semua contoh",
+          "thisPageStartsWithSample": "Halaman ini diawali dengan teks, angka, dan foto contoh dari templatnya. Ganti dengan milik Anda sendiri sebelum membagikan kode.",
+          "thisPageIsEmptyAdd": "Halaman ini kosong. Tambahkan blok pertama Anda.",
+          "sample": "Contoh",
+          "sampleReplaceOrRemove": "Contoh: ganti atau hapus",
+          "thisBlockTypeIsNo": "Jenis blok ini tidak lagi tersedia. Hapus untuk memublikasikan.",
+          "livePreviewTapABlock": "Pratinjau langsung · ketuk blok untuk mengeditnya",
+          "publishWithSamplesFromThe": "Publikasikan dengan contoh dari templat?",
+          "visitorsWontSeeSampleLinks": "Pengunjung tidak akan melihat tautan contoh, tetapi mereka akan melihat teks dan foto contoh.",
+          "keepEditing": "Lanjut mengedit",
+          "publishAnyway": "Tetap terbitkan",
+          "removeSamplesAndPublish": "Hapus contoh dan terbitkan",
+          "allPages": "Semua halaman",
+          "backToTheCode": "Kembali ke kode",
+          "pageTitle": "Judul halaman",
+          "untitledTypelabel": "{typeLabel} tanpa judul",
+          "publishS": "Terbitkan (⌘S)",
+          "dragToReorder": "Seret untuk urutkan",
+          "moveUp": "Naikkan",
+          "moveDown": "Turunkan",
+          "showBlock": "Tampilkan blok",
+          "hideBlock": "Sembunyikan blok",
+          "hiddenOnThePage": "Disembunyikan di halaman",
+          "hide": "Sembunyi",
+          "duplicateBlock": "Duplikat blok",
+          "removeBlock": "Hapus blok",
+          "notPublishedYet": "Belum diterbitkan",
+          "unpublishedChanges": "Perubahan belum diterbitkan",
+          "publishing": "Menerbitkan...",
+          "publish": "Terbitkan",
+          "edit": "Edit",
+          "preview": "Pratinjau",
+          "undo": "Urungkan",
+          "someAreInBlocksYouve": "Sebagian ada di blok yang telah Anda ubah: edit sendiri blok tersebut.",
+          "scansOfThisCodeNow": "Pemindaian kode ini sekarang membuka halaman.",
+          "scansNowOpenTheUpdated": "Pemindaian kini membuka halaman yang diperbarui.",
+          "createAQrCodeFor": "Buat kode QR untuk halaman ini agar bisa dibagikan.",
+          "samplesRemovedFixTheRemaining": "Contoh dihapus. Perbaiki masalah yang tersisa sebelum menerbitkan",
+          "published": "Diterbitkan",
+          "samplesOnPage": "{count, plural, other {# contoh dari templat masih ada di halaman ini.}}",
+          "samplesStillOnPage": "{count, plural, other {Contoh ini masih ada di halaman.}}",
+          "sampleKinds": {
+            "link": "Contoh tautan: {text}",
+            "photo": "Contoh foto: {text}",
+            "text": "Contoh teks: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "Blok dihapus",
+          "samplesRemoved": "Contoh dihapus",
+          "unpublishedDetail": {
+            "switching": "Pemindaian masih membuka {opensNow} sampai Anda memublikasikan.",
+            "notReady": "Sebelum Anda memublikasikan, pemindaian menampilkan “Halaman ini belum siap”.",
+            "firstPublish": "Publikasikan untuk menampilkan konten Anda di halaman ini.",
+            "lastPublished": "Pemindaian membuka versi yang terakhir dipublikasikan sampai Anda memublikasikan.",
+            "keptInBrowser": "Perubahan Anda disimpan di browser ini sampai Anda memublikasikan."
+          },
+          "opensNow": {
+            "currentPage": "halaman saat ini",
+            "currentPageTitled": "halaman saat ini ({title})",
+            "notFoundPage": "halaman “tidak ditemukan”"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "Tema tersimpan",
+          "useTheColorsOfYour": "Gunakan warna dari tema QR Anda di sini. <link>Simpan tema</link> di editor terlebih dahulu.",
+          "presets": "Preset",
+          "colors": "Warna",
+          "matchColors": "Samakan warna",
+          "someTextMayBeHard": "Sebagian teks mungkin sulit dibaca (kontras {value}:1). Coba “Samakan warna”.",
+          "style": "Gaya",
+          "background": "Latar belakang",
+          "logo": "Logo",
+          "deriveTextAndCardColors": "Turunkan warna teks dan kartu dari latar belakang dan aksen",
+          "font": "Font",
+          "headingFont": "Font judul",
+          "cornerRadius": "Radius sudut",
+          "buttons": "Tombol",
+          "spacing": "Jarak",
+          "type": "Jenis",
+          "shape": "Bentuk",
+          "from": "Dari",
+          "to": "Ke",
+          "angle": "Sudut",
+          "imageLink": "Tautan gambar",
+          "darken": "Gelapkan",
+          "texture": "Tekstur",
+          "logoImage": "Gambar logo",
+          "sameAsText": "Sama dengan teks",
+          "pill": "Kapsul",
+          "square": "Persegi",
+          "compact": "Ringkas",
+          "normal": "Normal",
+          "relaxed": "Lega",
+          "solid": "Solid",
+          "gradient": "Gradien",
+          "image": "Gambar",
+          "linear": "Linear",
+          "glowFromTheTop": "Cahaya dari atas",
+          "none": "Tidak ada",
+          "grain": "Butiran",
+          "dots": "Titik",
+          "grid": "Kisi",
+          "colorFields": {
+            "background": "Latar belakang",
+            "foreground": "Teks",
+            "primary": "Aksen",
+            "primaryForeground": "Teks pada aksen",
+            "muted": "Kartu",
+            "mutedForeground": "Teks sekunder"
+          },
+          "fonts": {
+            "system": "Sistem",
+            "rounded": "Membulat",
+            "humanist": "Humanis",
+            "serif": "Serif",
+            "mono": "Monospace"
+          },
+          "presetNames": {
+            "classic": "Klasik",
+            "midnight": "Tengah malam",
+            "sand": "Pasir",
+            "forest": "Hutan",
+            "berry": "Beri",
+            "ocean": "Samudra",
+            "graphite": "Grafit",
+            "sunset": "Senja"
+          }
+        },
+        "fields": {
+          "removeImage": "Hapus gambar",
+          "altText": "Teks alt",
+          "moveUp": "Naikkan",
+          "moveDown": "Turunkan",
+          "remove": "Hapus"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "Belum tayang.",
+          "unpublishedChanges": "Perubahan belum dipublikasikan",
+          "publishing": "Memublikasikan...",
+          "publish": "Publikasikan"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "Keluar tanpa memublikasikan?",
+          "yourChangesArentLiveYet": "Perubahan Anda belum tayang: pemindaian tetap membuka halaman seperti terakhir kali dipublikasikan. Perubahan tetap tersimpan di browser ini, sehingga Anda dapat memublikasikannya saat kembali.",
+          "leave": "Keluar",
+          "keepEditing": "Lanjut mengedit"
+        },
+        "pageSettingsEditor": {
+          "description": "Deskripsi",
+          "shareImage": "Gambar berbagi",
+          "showInSearchEngines": "Tampilkan di mesin pencari"
+        },
+        "addBlockMenu": {
+          "addBlock": "Tambah blok",
+          "noBlocksFound": "Blok tidak ditemukan.",
+          "searchBlocks": "Cari blok"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "Alamat & peta",
+              "description": "Alamat Anda dengan petunjuk arah di Google Maps, Apple Maps, atau Waze"
+            },
+            "apps": {
+              "label": "Unduh aplikasi",
+              "description": "Tautan App Store, Google Play, dan web; toko milik pengunjung ditampilkan lebih dulu"
+            },
+            "audio": {
+              "label": "Audio",
+              "description": "Musik, podcast, atau pesan suara, dengan daftar putar"
+            },
+            "button": {
+              "label": "Tombol",
+              "description": "Satu ajakan bertindak yang menonjol"
+            },
+            "contact": {
+              "label": "Kartu kontak",
+              "description": "Nama, nomor telepon, email, dan tombol Simpan kontak (vCard)"
+            },
+            "coupon": {
+              "label": "Kupon",
+              "description": "Kode diskon dengan barcode, tanggal berlaku, dan ketentuan"
+            },
+            "details": {
+              "label": "Detail",
+              "description": "Label dan nilai, sebagai daftar atau kisi kartu"
+            },
+            "divider": {
+              "label": "Pemisah",
+              "description": "Garis di antara bagian"
+            },
+            "event": {
+              "label": "Acara",
+              "description": "Tanggal, waktu, lokasi, dan tautan tambahkan ke kalender"
+            },
+            "file-download": {
+              "label": "Unduhan",
+              "description": "File yang dapat disimpan orang: PDF, gambar, audio, video"
+            },
+            "form": {
+              "label": "Formulir",
+              "description": "Pertanyaan, penilaian, NPS, dan detail kontak; tanggapan masuk ke kotak masuk Anda"
+            },
+            "gallery": {
+              "label": "Galeri",
+              "description": "Kisi foto yang terbuka layar penuh"
+            },
+            "header": {
+              "label": "Header profil",
+              "description": "Foto atau logo, nama, dan bio singkat"
+            },
+            "hours": {
+              "label": "Jam buka",
+              "description": "Jam mingguan dengan lencana Buka sekarang"
+            },
+            "image": {
+              "label": "Gambar",
+              "description": "Foto, poster, atau banner"
+            },
+            "links": {
+              "label": "Daftar tautan",
+              "description": "Tumpukan tombol ke situs, toko, dan media sosial Anda"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "Nama jaringan dan kata sandi dengan tombol salin"
+            },
+            "menu": {
+              "label": "Menu",
+              "description": "Bagian hidangan atau produk dengan harga, foto, dan alergen"
+            },
+            "payment": {
+              "label": "Tautan pembayaran",
+              "description": "PayPal, Venmo, detail bank, dan lainnya. Pembayaran dilakukan di setiap aplikasi"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "Menu, brosur, atau panduan untuk dibaca atau diunduh"
+            },
+            "product": {
+              "label": "Detail produk",
+              "description": "Bahan, alergen, nutrisi, sertifikasi, dan perawatan, beserta GTIN"
+            },
+            "review-links": {
+              "label": "Tautan ulasan",
+              "description": "Google dan tombol ulasan lainnya, ditampilkan kepada setiap pengunjung"
+            },
+            "socials": {
+              "label": "Ikon sosial",
+              "description": "Instagram, TikTok, LinkedIn, dan lainnya sebagai ikon"
+            },
+            "spacer": {
+              "label": "Spasi",
+              "description": "Ruang kosong di antara blok"
+            },
+            "text": {
+              "label": "Teks",
+              "description": "Judul dan satu paragraf"
+            },
+            "timeline": {
+              "label": "Linimasa",
+              "description": "Entri berurutan: pekerjaan dan sekolah, jadwal harian, pencapaian"
+            },
+            "video-embed": {
+              "label": "Video",
+              "description": "Video YouTube, Vimeo, atau Loom"
+            },
+            "video-file": {
+              "label": "File video",
+              "description": "Video MP4 atau WebM yang Anda unggah"
+            },
+            "page-settings": {
+              "label": "Pengaturan halaman",
+              "description": "Pratinjau berbagi, pengindeksan pencarian, dan CSS kustom"
+            }
+          },
+          "categories": {
+            "content": "Konten",
+            "links": "Tautan & sosial",
+            "media": "Media",
+            "contact": "Kontak & lokasi",
+            "forms": "Formulir",
+            "commerce": "Menu & perdagangan",
+            "layout": "Tata letak"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "Portal klien",
             "openThePortal": "Buka portal",
             "portalLinkCopied": "Tautan portal disalin"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "Branding klien",
+            "seePlans": "Lihat paket",
+            "noClientBranding": "Tanpa branding klien",
+            "newClientBrand": "Merek klien baru…",
+            "deleteNameEveryPageThat": "Hapus {name}? Semua halaman yang menampilkannya akan kembali polos.",
+            "cancel": "Batal",
+            "delete": "Hapus",
+            "linkAddress": "Alamat tautan",
+            "qrdxsAddress": "Alamat QRdx",
+            "verifyADomainInSettings": "Verifikasi domain di <link>Pengaturan → Domain</link> untuk menayangkan halaman ini di domain tersebut.",
+            "editName": "Edit {name}",
+            "deleteName": "Hapus {name}",
+            "showAClientsNameLogo": "Tampilkan nama, logo, dan warna klien sebagai pengganti QRdx. Halaman tidak memuat tanda QRdx.",
+            "showAClientsNameLogo2": "Tampilkan nama, logo, dan warna klien sebagai pengganti QRdx. Tulisan kecil \"Made with QRdx\" tetap ada di bagian bawah."
+          },
+          "brandFields": {
+            "logo": "Logo",
+            "imageUrl": "URL gambar",
+            "remove": "Hapus",
+            "use": "Gunakan",
+            "squareWorksBest": "Paling pas berbentuk persegi.",
+            "accentColor": "Warna aksen",
+            "usedSparinglyTheChartAnd": "Dipakai secukupnya: pada grafik dan ubin logo. Kosongkan agar tetap monokrom.",
+            "cancel": "Batal",
+            "logoImageUrl": "URL gambar logo",
+            "pickTheAccentColor": "Pilih warna aksen",
+            "none": "Tidak ada",
+            "noAccentColor": "Tanpa warna aksen",
+            "change": "Ubah",
+            "upload": "Unggah",
+            "uploadsAreCroppedToA": "Unggahan dipotong menjadi persegi."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "Belum ada folder. Buat satu di Codes, masukkan kode klien ke dalamnya, lalu bagikan di sini.",
+            "folders": "Folder",
+            "remove": "Hapus",
+            "cancel": "Batal",
+            "saveFolders": "Simpan folder",
+            "removeEmailTheyLoseAccess": "Hapus {email}? Akses mereka langsung dicabut.",
+            "clientsEmail": "Email klien",
+            "nameOptional": "Nama (opsional)",
+            "foldersTheySee": "Folder yang terlihat",
+            "onlyTheFoldersYouTick": "Hanya folder yang Anda centang. Subfolder tidak disertakan kecuali Anda mencentangnya juga.",
+            "inviteClient": "Undang klien",
+            "clients": "Klien",
+            "noClientsYetInviteOne": "Belum ada klien. Undang satu di atas.",
+            "removeEmail": "Hapus {email}",
+            "nameClientCom": "nama@klien.com",
+            "clientOrCompanyName": "Nama klien atau perusahaan",
+            "joinedAcceptedat": "Bergabung {acceptedAt}",
+            "invited": "Diundang",
+            "seesValue": "Melihat {value}",
+            "noFoldersSharedTheySee": "Tidak ada folder yang dibagikan: mereka melihat portal kosong.",
+            "valueSeesTheChangeOn": "{value} akan melihat perubahan pada halaman berikutnya.",
+            "emailCanNoLongerOpen": "{email} tidak dapat lagi membuka portal.",
+            "weEmailedEmailThePortal": "Kami telah mengirim tautan portal ke {email}.",
+            "emailIsntSetUpOn": "Email belum disiapkan di server ini: kirimkan sendiri tautan portal kepada mereka.",
+            "foldersUpdated": "Folder diperbarui",
+            "clientRemoved": "Klien dihapus",
+            "invitationSent": "Undangan terkirim",
+            "clientAdded": "Klien ditambahkan"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "Aksen {accent}",
+            "noAccentColor": "Tanpa warna aksen",
+            "portalBrandingSaved": "Branding portal disimpan"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "Simpan tema dengan logo dan warna Anda",
         "inviteATeammate": "Undang anggota tim",
         "connectACustomDomain": "Hubungkan domain khusus"
+      },
+      "helpLinks": {
+        "docs": "Dokumen",
+        "help": "Pusat bantuan",
+        "changelog": "Yang baru",
+        "support": "Hubungi dukungan"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "Tautan gabung ini sudah tidak berfungsi",
         "youreAlreadyAMemberOf": "Anda sudah menjadi anggota {name}.",
         "youreAlreadyIn": "Anda sudah bergabung",
-        "joinName": "Gabung ke {name}"
+        "joinName": "Gabung ke {name}",
+        "goToDashboard": "Buka dasbor"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "Sajikan tautan pendek Anda dari domain Anda sendiri.",
         "teamTitle": "Undang tim Anda",
         "teamBody": "Bagikan kode, halaman, dan tema tersimpan dengan rekan tim."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "Dasbor",
+      "workspaceSettings": "Pengaturan workspace",
+      "customDomains": "Domain kustom",
+      "planAndUsage": "Paket & penggunaan",
+      "team": "Tim",
+      "webhooks": "Webhook",
+      "webhookDeliveries": "Pengiriman webhook",
+      "apiKeysAndApps": "Kunci API & aplikasi",
+      "newOauthApp": "Aplikasi OAuth baru",
+      "oauthApp": "Aplikasi OAuth",
+      "home": "Beranda",
+      "files": "File",
+      "barcodes": "Barcode",
+      "barcode": "Barcode",
+      "chooseCodesToKeep": "Pilih kode yang dipertahankan",
+      "qrCode": "Kode QR",
+      "useWithNfc": "Gunakan dengan NFC",
+      "changeType": "Ubah jenis",
+      "importCodes": "Impor kode QR dari CSV",
+      "pages": "Halaman",
+      "editPage": "Edit halaman",
+      "formResponses": "Respons formulir",
+      "themes": "Tema",
+      "analytics": "Analitik",
+      "settings": "Pengaturan",
+      "authorizedApps": "Aplikasi berizin",
+      "inviteFriends": "Undang teman",
+      "affiliateProgram": "Program afiliasi",
+      "profileAndSecurity": "Profil & keamanan",
+      "notifications": "Notifikasi",
+      "joinWorkspace": "Gabung ke workspace",
+      "teamInvitation": "Undangan tim",
+      "authorizeApp": "Otorisasi aplikasi",
+      "dynamicQrCodes": "Kode QR dinamis",
+      "clientPortal": "Portal klien"
+    },
+    "publicStats": {
+      "qrdxHome": "Beranda QRdx",
+      "scanReport": "Laporan pemindaian",
+      "publicScanAnalytics": "Analitik pemindaian publik",
+      "dateRange": "Rentang tanggal",
+      "allTime": "Sepanjang waktu",
+      "rangeDays": "{days, plural, other {# hari}}",
+      "scansAllTime": "Pemindaian, sepanjang waktu",
+      "scansLastDays": "Pemindaian, {days, plural, other {# hari}} terakhir",
+      "uniqueVisitors": "Pengunjung unik",
+      "since": "Sejak {since, date, medium}",
+      "lastDays": "{days, plural, other {# hari}} terakhir",
+      "scansOverTime": "Pemindaian dari waktu ke waktu",
+      "scansPerSince": {
+        "day": "Pemindaian per hari, sejak {since, date, medium} (UTC)",
+        "week": "Pemindaian per minggu, sejak {since, date, medium} (UTC)",
+        "month": "Pemindaian per bulan, sejak {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "Pemindaian per hari, {days, plural, other {# hari}} terakhir (UTC)",
+      "unknown": "Tidak diketahui",
+      "noScansInThisPeriod": "Tidak ada pemindaian pada periode ini",
+      "topCountries": "Negara teratas",
+      "devices": {
+        "mobile": "Seluler",
+        "tablet": "Tablet",
+        "desktop": "Desktop",
+        "other": "Lainnya"
+      },
+      "devicesTitle": "Perangkat",
+      "directScan": "Pemindaian langsung",
+      "referrers": "Perujuk",
+      "eachVisitorCountsOnce": "Setiap pengunjung dihitung sekali per hari. Kode dibuat pada {created, date, medium}.",
+      "madeWithQrdx": "Dibuat dengan <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "Terlalu banyak permintaan",
+        "thisPageWasOpenedALot": "Halaman ini dibuka terlalu sering dalam waktu singkat. Coba lagi dalam semenit.",
+        "notFound": "Tidak ditemukan",
+        "scanAnalytics": "{name}: analitik pemindaian"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "Upgrade ke {value}",
       "upgrade": "Upgrade"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "Pemindai",
+      "title": "Pindai kode QR dan barcode online",
+      "description": "Gunakan kamera atau gambar, dan lihat tujuan tautan sebelum dibuka.",
+      "footer": "Gratis · Tanpa aplikasi · Tanpa daftar"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "Rancang kode QR dari sebuah prompt",
+      "description": "Sebutkan apa yang harus dibuka oleh kode dan seperti apa tampilannya. AI memeriksa skor pemindaian dan memperbaiki desainnya hingga mencapai Great.",
+      "footer": "Akun Gratis mencakup {limit, number} permintaan AI per bulan"
+    },
+    "aiArt": {
+      "label": "Seni AI",
+      "title": "Seni kode QR AI yang dapat dipindai",
+      "description": "Ubah tautan menjadi karya seni buatan {model}: {count, number} gaya, masing-masing diperiksa agar bisa dipindai.",
+      "footer": "Akun Gratis mendapat {count, number} per bulan"
+    },
+    "qrArt": {
+      "label": "Seni QR",
+      "title": "Seni kode QR dari logo atau foto Anda",
+      "description": "Padukan logo atau foto ke dalam kode QR vektor yang dapat dipindai di Playground. Ekspor SVG, PDF, atau EPS."
+    },
+    "mcp": {
+      "label": "Server MCP",
+      "title": "Kode QR dari Claude, ChatGPT, dan Cursor",
+      "description": "Server MCP gratis untuk kode QR bergaya, Wi-Fi, vCard, dan lainnya.",
+      "footer": "Gratis · Open source · Tanpa akun atau kunci API"
+    },
+    "playground": {
+      "label": "Desainer",
+      "title": "Rancang kode QR kustom",
+      "description": "Logo, warna, gradien, pola titik, dan bingkai. Unduh PNG, SVG, PDF, EPS, atau TIFF."
     }
   }
 }

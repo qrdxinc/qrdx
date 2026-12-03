@@ -3,6 +3,7 @@ import "server-only";
 import { database as db, qrCode } from "@repo/database";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import {
   hasPixels,
   type PixelConfig,
@@ -139,6 +140,9 @@ export async function Pixels({
   /** Served on the owner's custom domain (isCustomDomainRequest) */
   customDomain: boolean;
 }) {
+  // The visitor's language, as the rest of the hosted page's own words
+  // (app/(app)/p/[slug]/page.tsx sets it from Accept-Language).
+  const t = await getTranslations("scanPages.hosted.consent");
   const requestHeaders = await headers();
   // Same-origin: custom domains pass /api/events through (host-routing.ts).
   const endpoint = "/api/events";
@@ -183,11 +187,10 @@ export async function Pixels({
             suppressHydrationWarning
           >
             <h2 className="text-sm font-semibold" id="qrdx-consent-title">
-              Cookies on this page
+              {t("cookiesOnThisPage")}
             </h2>
             <p className="mt-1 text-sm text-neutral-600">
-              The owner of this page uses {names.join(", ")} to measure visits
-              and for advertising. These set cookies only if you accept.
+              {t("theOwnerOfThisPage", { tools: names.join(", ") })}
             </p>
             <div className="mt-3 flex gap-2">
               <button
@@ -195,14 +198,14 @@ export async function Pixels({
                 data-qrdx-consent="denied"
                 type="button"
               >
-                Decline
+                {t("decline")}
               </button>
               <button
                 className={`${buttonClass} bg-neutral-900 text-white`}
                 data-qrdx-consent="granted"
                 type="button"
               >
-                Accept
+                {t("accept")}
               </button>
             </div>
           </section>
@@ -213,7 +216,7 @@ export async function Pixels({
             suppressHydrationWarning
             type="button"
           >
-            Cookie settings
+            {t("cookieSettings")}
           </button>
           <script
             // biome-ignore lint/security/noDangerouslySetInnerHtml: static script, JSON-escaped data

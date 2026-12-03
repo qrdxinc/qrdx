@@ -23,10 +23,13 @@ import { can } from "@/lib/permissions";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "QR code",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("qrCode"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /**
  * One dynamic code: Overview (the code, scans at a glance, options),

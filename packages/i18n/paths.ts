@@ -108,13 +108,15 @@ export const SITE_TRANSLATED_PATHS: readonly string[] =
 const SITE_TRANSLATED_MATCHERS = SITE_TRANSLATED_PATHS.map(routeMatcher);
 
 /**
- * The languages the site zone serves SITE_TRANSLATED_PATHS in: the ten it
- * has its own translations of (the private site's messages/<locale>.json).
- * A language added to config.ts later (Arabic, Turkish and the others of
- * 3 Dec 2026) isn't here until the site translates its generator pages
+ * The languages the site zone serves SITE_TRANSLATED_PATHS in: the ones it
+ * has its own translations of (the private site's messages/<locale>.json),
+ * since 4 Dec 2026 every language of config.ts. A language added to
+ * config.ts later isn't here until the site translates its generator pages
  * into it: until then those URLs redirect to the English page in that
  * language (routing.ts englishOnlyRedirects), whether the site's groups
- * are on or not, and localizeSitePath leaves them in English.
+ * are on or not, and localizeSitePath leaves them in English. Add it here,
+ * and to the site-zone groups in packages/next-config/site-zone.ts, only
+ * once the live site serves it.
  */
 export const SITE_LOCALES: readonly TranslatedLocale[] = [
   "es",
@@ -127,6 +129,17 @@ export const SITE_LOCALES: readonly TranslatedLocale[] = [
   "zh-Hans",
   "id",
   "hi",
+  "ar",
+  "tr",
+  "ru",
+  "nl",
+  "pl",
+  "vi",
+  "th",
+  "zh-Hant",
+  "uk",
+  "ms",
+  "he",
 ];
 
 /** Whether the site zone serves its translated pages in `locale`. */

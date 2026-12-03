@@ -21,6 +21,7 @@ import { useWhatsNew } from "./whats-new";
  */
 export function HelpMenu() {
   const t = useTranslations("app.shell.helpMenu");
+  const links = useTranslations("app.shell.helpLinks");
   const whatsNew = useWhatsNew();
   const unread = whatsNew?.unread ?? 0;
 
@@ -47,11 +48,11 @@ export function HelpMenu() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
-        {HELP_LINKS.map(({ id, href, label, icon: LinkIcon }) =>
+        {HELP_LINKS.map(({ id, href, icon: LinkIcon }) =>
           id === "changelog" && whatsNew ? (
             <DropdownMenuItem key={id} onSelect={whatsNew.openPanel}>
               <LinkIcon aria-hidden />
-              <span className="flex-1">{label}</span>
+              <span className="flex-1">{links(id)}</span>
               {unread > 0 && (
                 <span className="text-primary text-xs font-medium tabular-nums">
                   {unreadLabel(unread)}
@@ -62,7 +63,7 @@ export function HelpMenu() {
             <DropdownMenuItem asChild key={id}>
               <Link href={href}>
                 <LinkIcon aria-hidden />
-                {label}
+                {links(id)}
               </Link>
             </DropdownMenuItem>
           ),

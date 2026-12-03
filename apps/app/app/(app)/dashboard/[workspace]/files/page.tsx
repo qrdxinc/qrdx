@@ -21,10 +21,13 @@ import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { isOwnWorkspaceScope } from "@/lib/own-workspace";
 import { can } from "@/lib/permissions";
 
-export const metadata: Metadata = {
-  title: "Files",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("files"),
+    robots: { index: false, follow: false },
+  };
+}
 
 const DOCS_HREF = "/docs/files";
 

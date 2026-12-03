@@ -144,6 +144,7 @@ function HitItems({
 export function CommandMenu({ docsSearch }: { docsSearch: boolean }) {
   const tc = useContentText();
   const t = useTranslations("app.shell.commandMenu");
+  const links = useTranslations("app.shell.helpLinks");
   const router = useRouter();
   const create = useCreate();
   const { showsPath } = useAvailability();
@@ -442,9 +443,9 @@ export function CommandMenu({ docsSearch }: { docsSearch: boolean }) {
                     key={link.id}
                     keywords={link.keywords}
                     onSelect={() => go(link.href)}
-                    value={link.label}
+                    value={links(link.id)}
                   >
-                    <Row icon={link.icon}>{link.label}</Row>
+                    <Row icon={link.icon}>{links(link.id)}</Row>
                   </CommandItem>
                 ))}
               </CommandGroup>

@@ -1142,6 +1142,13 @@
           "invalid": "قيمة غير صالحة"
         },
         "checkAnswer": "تحتاج هذه الإجابة إلى مراجعة."
+      },
+      "consent": {
+        "cookiesOnThisPage": "ملفات تعريف الارتباط في هذه الصفحة",
+        "theOwnerOfThisPage": "يستخدم مالك هذه الصفحة {tools} لقياس الزيارات وللإعلانات. لا تضبط هذه الأدوات ملفات تعريف الارتباط إلا إذا وافقت.",
+        "decline": "رفض",
+        "accept": "قبول",
+        "cookieSettings": "إعدادات الكوكيز"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "هيا، امسحه",
       "home": "الصفحة الرئيسية",
       "playground": "افتح Playground",
-      "docs": "التوثيق"
+      "docs": "التوثيق",
+      "pageTitle": "الصفحة غير موجودة"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "إلغاء",
           "productionServer": "خادم الإنتاج",
           "creating": "جارٍ الإنشاء…",
-          "createKey": "إنشاء مفتاح"
+          "createKey": "إنشاء مفتاح",
+          "accessOptions": {
+            "full": {
+              "label": "وصول كامل",
+              "help": "إنشاء الرموز والخطافات والتحويلات وتعديلها."
+            },
+            "read": {
+              "label": "للقراءة فقط",
+              "help": "قراءة الرموز وعمليات المسح والسمات وملفك الشخصي."
+            },
+            "custom": {
+              "label": "مخصص",
+              "help": "اختر النطاقات بنفسك."
+            }
+          },
+          "expiryDays": "{days, plural, one {# يوم} two {# يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+          "expiryOneYear": "1 سنة",
+          "checkTheForm": "تحقق من النموذج."
         },
         "developersView": {
           "oauthApps": "تطبيقات OAuth",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · عرض UTC",
           "utcShowLocal": "UTC · عرض {local}"
+        },
+        "charts": {
+          "scans": "عمليات المسح"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "وسوم جديدة: {value}.",
             "auto": "تلقائي",
             "rowsWithProblemsAreSkipped": "يتم تخطي الصفوف التي بها مشكلات.",
-            "sentImportChunkSizeAt": "يُرسل {IMPORT_CHUNK_SIZE} في كل دفعة، ويمكنك الإيقاف المؤقت والاستئناف."
+            "sentImportChunkSizeAt": "يُرسل {IMPORT_CHUNK_SIZE} في كل دفعة، ويمكنك الإيقاف المؤقت والاستئناف.",
+            "fields": {
+              "destination": "رابط الوجهة",
+              "title": "العنوان",
+              "folder": "المجلد",
+              "tags": "الوسوم",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "عنوان URL للوجهة مفقود",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "{typeLabel} بلا عنوان"
         },
         "codeTabsNav": {
-          "codeSections": "أقسام الرمز"
+          "codeSections": "أقسام الرمز",
+          "tabs": {
+            "overview": "نظرة عامة",
+            "analytics": "التحليلات",
+            "settings": "الإعدادات"
+          }
         },
         "historyPanel": {
           "labelChanged": "تم تغيير {label}",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "لا توجد تغييرات بعد. عند تعديل هذا الرمز، ستظهر إعداداته السابقة هنا.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>أجرى تغييرًا في {changeWhen}</muted>",
           "showingTheLatestShownOf": "عرض أحدث {SHOWN, number} من أصل {total, number} إصدارًا. يُحتفظ بما يصل إلى 100 إصدار لكل رمز.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "النوع",
+            "destinationUrl": "الوجهة",
+            "title": "العنوان",
+            "style": "تصميم QR",
+            "domainId": "نطاق الرابط القصير",
+            "startsAt": "تاريخ البدء",
+            "expiresAt": "تاريخ الانتهاء",
+            "scanLimit": "حد المسح",
+            "fallbackUrl": "رابط بديل",
+            "hasPassword": "كلمة المرور",
+            "routing": "قواعد التوجيه",
+            "utm": "معلمات UTM",
+            "pixels": "بكسلات التتبع"
+          },
+          "empty": {
+            "title": "بلا عنوان",
+            "domainId": "الرابط القصير الافتراضي",
+            "scanLimit": "بلا حد",
+            "none": "لا شيء"
+          }
         },
         "historyRestoreButton": {
           "restore": "استعادة",
@@ -5953,7 +6014,11 @@
           "cancel": "إلغاء",
           "theShortLinkChangesWith": " يتغير الرابط القصير مع النطاق، لذا نزّل رمز QR مرة أخرى بعد ذلك.",
           "restoring": "جارٍ الاستعادة...",
-          "restoreVersion": "استعادة النسخة"
+          "restoreVersion": "استعادة النسخة",
+          "versionRestored": "تمت استعادة النسخة",
+          "nothingToRestore": "لا شيء لاستعادته",
+          "restoredList": "تمت الاستعادة: {list}.",
+          "keptAsIs": "بقيت كما هي: {list} (لا تُخزَّن كلمات المرور في السجل أبدًا، وبعض الإعدادات تتطلب خطة مدفوعة أو نطاقًا موثقًا)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} محفوظ من الوقت الذي كان فيه هذا الرمز رابط موقع. لا تستخدمه الصفحات المستضافة. يعمل مجددًا إذا عدت عبر «تغيير النوع».} other {{names} محفوظة من الوقت الذي كان فيه هذا الرمز رابط موقع. لا تستخدمها الصفحات المستضافة. تعمل مجددًا إذا عدت عبر «تغيير النوع».}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "متوقف مؤقتًا: ينتقل المسح إلى رابط الاحتياط أو إلى صفحة محايدة.",
           "liveAndPasswordProtected": "نشط ومحمي بكلمة مرور.",
           "liveEveryScanGoesThrough": "نشط: كل عملية مسح تمر.",
-          "reachedItsLimitOfValue": "بلغ حده البالغ {value} من عمليات المسح."
+          "reachedItsLimitOfValue": "بلغ حده البالغ {value} من عمليات المسح.",
+          "status": {
+            "live": "نشط",
+            "paused": "متوقف مؤقتًا",
+            "scheduled": "مجدول",
+            "ended": "منتهٍ",
+            "scanLimit": "بلغ حد المسح"
+          },
+          "startsOn": "يبدأ <when></when>. وحتى ذلك الحين تعرض عمليات المسح صفحة «غير نشط بعد».",
+          "endedOn": "انتهى <when></when>.",
+          "enterAValidDate": "أدخل تاريخًا ووقتًا صحيحين",
+          "scanLimitWholeNumber": "يجب أن يكون حد المسح عددًا صحيحًا أكبر من 0",
+          "starts": "يبدأ",
+          "ends": "ينتهي"
         },
         "lifecyclePanel": {
           "accessSchedule": "الوصول والجدولة"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "بكسلات التتبع ({value}) جزء من {value2}.",
           "saving": "جارٍ الحفظ…",
           "save": "حفظ",
-          "trackingSettingsSaved": "تم حفظ إعدادات التتبع"
+          "trackingSettingsSaved": "تم حفظ إعدادات التتبع",
+          "providerIds": {
+            "ga4": "معرّف القياس في Google Analytics 4",
+            "gtm": "معرّف حاوية Google Tag Manager",
+            "meta": "معرّف بكسل Meta (Facebook)",
+            "tiktok": "معرّف بكسل TikTok",
+            "linkedin": "معرّف الشريك في LinkedIn Insight Tag"
+          },
+          "providerHints": {
+            "gtm": "يُحمَّل فقط عند فتح الصفحة على أحد نطاقاتك المخصصة."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "اعرف أين يُمسح رمزك ضوئيًا بدقة تصل إلى نحو 100 م، من الماسحين الذين يختارون مشاركة موقعهم. متوقف افتراضيًا؛ أما بقية الماسحين فيبقى موقعهم بالدولة والمدينة بحسب عنوان IP. <link>كيف يعمل</link>",
@@ -6082,7 +6170,12 @@
           "location": "الموقع",
           "openInOpenstreetmap": "فتح في OpenStreetMap",
           "showFewer": "عرض أقل",
-          "showAllLength": "عرض الكل ({length})"
+          "showAllLength": "عرض الكل ({length})",
+          "columns": {
+            "count": "عمليات المسح",
+            "accuracy": "الدقة",
+            "last": "آخر مسح"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "الترقية إلى {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "تم حفظ قواعد التوجيه",
           "labelEnterTheAreasCenter": "{label}: أدخل مركز المنطقة بصيغة خط العرض، خط الطول، مثل 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: يجب أن يكون نصف القطر بين 100 م و500 كم.",
-          "aBTest": "اختبار A/B"
+          "aBTest": "اختبار A/B",
+          "deviceNames": {
+            "mobile": "هاتف",
+            "tablet": "جهاز لوحي",
+            "desktop": "حاسوب مكتبي",
+            "other": "أخرى"
+          },
+          "conditionNames": {
+            "device": "الجهاز",
+            "os": "نظام التشغيل",
+            "country": "الدولة",
+            "region": "المنطقة",
+            "language": "اللغة",
+            "schedule": "وقت اليوم",
+            "dates": "نطاق التاريخ",
+            "scans": "عدد عمليات المسح",
+            "geofence": "النطاق الجغرافي"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "رابط تطبيق ذكي (App Store / Google Play)",
+              "country": "الدولة",
+              "language": "لغة الزائر",
+              "businessHours": "ساعات العمل",
+              "dateRange": "نطاق التاريخ (حملة)",
+              "firstScans": "أولى عمليات المسح",
+              "geofence": "داخل نطاق جغرافي (geofence)",
+              "abSplit": "تقسيم A/B",
+              "empty": "قاعدة فارغة"
+            },
+            "ruleNames": {
+              "appStore": "iPhone وiPad ← App Store",
+              "googlePlay": "Android ← Google Play",
+              "byCountry": "حسب البلد",
+              "byLanguage": "حسب اللغة",
+              "businessHours": "ساعات العمل",
+              "campaignDates": "تواريخ الحملة",
+              "firstScans": "أول {count, number} عمليات مسح",
+              "insideTheArea": "داخل المنطقة",
+              "abTest": "اختبار A/B"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "أضف وسمًا لكل مسح من أجل Google Analytics وأدوات أخرى. تُضاف المعلمات إلى الرابط الذي يفتحه كل مسح (بعد التوجيه الذكي) ما لم يكن الرابط يحتوي عليها بالفعل. <link>اعرف المزيد</link>",
@@ -6279,7 +6413,44 @@
           "options": "الخيارات",
           "openingOneCreatesTheCode": "فتح أحدها ينشئ الرمز أولًا.",
           "tryAgain": "أعد المحاولة",
-          "accessSchedule": "الوصول والجدولة"
+          "accessSchedule": "الوصول والجدولة",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "وسم عمليات المسح للتحليلات",
+              "summary": "تضيف معلمات UTM وسمًا إلى كل عملية مسح لصالح Google Analytics وأدوات أخرى."
+            },
+            "routing": {
+              "label": "التوجيه",
+              "blurb": "حسب الجهاز والبلد والوقت",
+              "summary": "يوجّه التوجيه الذكي كل عملية مسح بحسب الجهاز أو البلد أو اللغة أو الوقت."
+            },
+            "ab": {
+              "label": "اختبار A/B",
+              "blurb": "تقسيم عمليات المسح بين عدة روابط",
+              "summary": "تقسّم اختبارات A/B عمليات المسح بين وجهتين أو أكثر."
+            },
+            "password": {
+              "label": "كلمة المرور",
+              "blurb": "طلب كلمة مرور",
+              "summary": "تُبقي كلمة المرور الوجهة خاصة إلى أن يدخلها الزائر."
+            },
+            "schedule": {
+              "label": "الجدولة",
+              "blurb": "تاريخا البدء والانتهاء",
+              "summary": "تشغّل الجدولة الرمز وتوقفه في التواريخ التي تحددها."
+            },
+            "pixels": {
+              "label": "البكسلات",
+              "blurb": "تحميل بكسلات الإعلانات",
+              "summary": "تحمّل بكسلات التتبع وسوم التحليلات والإعلانات في الصفحة."
+            },
+            "conversions": {
+              "label": "التحويلات",
+              "blurb": "نسب المبيعات إلى عمليات المسح",
+              "summary": "يربط تتبع التحويلات المبيعات في موقعك الإلكتروني بعمليات المسح."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "بانتظار فحص الأمان. الروابط الصادرة عن الحسابات الجديدة إلى بعض أنواع العناوين، مثل مختصرات الروابط أو عناوين IP أو النطاقات المشابهة لغيرها، يراجعها شخص قبل تفعيلها، لذلك هذا الرمز متوقف إلى ذلك الحين. لا تطبعه الآن. للاستفسار: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "حذف {name}",
           "on": "(مفعّل)",
           "searchCodes": "بحث في الرموز",
-          "searchTitleLinkNotesOr": "ابحث في العنوان أو الرابط أو الملاحظات أو الوسوم"
+          "searchTitleLinkNotesOr": "ابحث في العنوان أو الرابط أو الملاحظات أو الوسوم",
+          "sorts": {
+            "newest": "الأحدث أولًا",
+            "oldest": "الأقدم أولًا",
+            "scans": "الأكثر مسحًا",
+            "recent": "تم مسحه مؤخرًا",
+            "title": "العنوان من A إلى Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "لا توجد رموز QR ديناميكية بعد",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "جارٍ تحميل الملفات…",
           "tryAgain": "أعد المحاولة",
           "couldntLoadMoreFiles": "تعذّر تحميل المزيد من الملفات. أعد المحاولة.",
-          "allFilesShown": "هذه كل الملفات."
+          "allFilesShown": "هذه كل الملفات.",
+          "blockedFilesArentServed": "لا يتم تقديم الملفات المحظورة في أي مكان. فهي إما لم تجتز فحوصات الرفع لدينا أو أُزيلت بعد بلاغ. يمكنك حذفها لتحرير المساحة."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "العلامة البيضاء مع Business",
           "cssLabel": "CSS مخصص",
           "cssHelp": "تنطبق الأنماط داخل صفحتك فقط. استهدف الكتل باستخدام <code>{pattern}</code> (مثال: <code>{example}</code>). لا يمكن تحميل الصور والخطوط وغيرها من الملفات من CSS.",
-          "cssUpgrade": "الترقية إلى Business لاستخدام CSS مخصص"
+          "cssUpgrade": "الترقية إلى Business لاستخدام CSS مخصص",
+          "cssErrors": {
+            "tooLong": "يمكن أن يصل طول CSS المخصص إلى {max, number} حرفًا",
+            "lessThan": "الحرف < غير مسموح به",
+            "backslash": "محارف الهروب بالشرطة المائلة العكسية غير مسموح بها",
+            "url": "url() غير مسموح به: لا يمكن لـ CSS المخصص تحميل الملفات",
+            "imageSet": "image-set() غير مسموح به",
+            "src": "src() غير مسموح به",
+            "expression": "expression() غير مسموح به",
+            "javascript": "javascript: غير مسموح به",
+            "vbscript": "vbscript: غير مسموح به",
+            "behavior": "behavior غير مسموح به",
+            "mozBinding": "-moz-binding غير مسموح به",
+            "unterminatedString": "سلسلة نصية غير منتهية",
+            "emptySelector": "محدد فارغ",
+            "nestedSelector": "المحددات المتداخلة (&) غير مدعومة",
+            "siblingStart": "لا يمكن أن يبدأ المحدد \"{selector}\" بالرمز ~ أو +",
+            "missingBrace": "الرمز '}' مفقود",
+            "nestedRules": "القواعد المتداخلة غير مدعومة",
+            "invalidDeclaration": "تصريح غير صالح \"{declaration}\"",
+            "unexpectedBrace": "رمز '}' غير متوقع",
+            "invalidAtRule": "قاعدة at-rule غير صالحة",
+            "atRuleNotAllowed": "@{name} غير مسموح به",
+            "invalidKeyframesName": "اسم @keyframes غير صالح",
+            "expectedSelector": "كان المتوقع محدِّدًا يليه '{'",
+            "invalidKeyframeSelector": "محدد إطار مفتاحي غير صالح \"{selector}\""
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "و{more, number} أخرى",
+          "cancel": "إلغاء",
+          "qrCode": "رمز QR",
+          "viewLive": "عرض الصفحة",
+          "putOnNfc": "وضع على NFC",
+          "noQrCodeLinksTo": "لا يوجد رمز QR مرتبط بهذه الصفحة بعد",
+          "publishedVVersion": "منشور · الإصدار v{version}",
+          "youHaveViewOnlyAccess": "لديك صلاحية العرض فقط، لذا لا يمكن تعديل هذه الصفحة هنا.",
+          "whenYouPublishScansOf": "عند النشر، يفتح مسح <span>{codeLabel}</span> هذه الصفحة. يبقى الرمز المطبوع كما هو. وإلى ذلك الحين، يستمر المسح في فتح {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "لديك تغييرات غير منشورة من {value} في هذا المتصفح.",
+          "restore": "استعادة",
+          "discard": "تجاهل",
+          "thisPageWasPublishedFrom": "تم نشر هذه الصفحة من مكان آخر. أعد التحميل للمتابعة من أحدث إصدار.",
+          "reload": "إعادة التحميل",
+          "blocks": "الكتل",
+          "design": "التصميم",
+          "settings": "الإعدادات",
+          "visitorsNeverSeeSampleLinks": "لا يرى الزوار الروابط النموذجية، لكنهم يرون النصوص والصور النموذجية. استبدلها بمحتواك الخاص أو احذفها.",
+          "removeAllSamples": "إزالة جميع النماذج",
+          "thisPageStartsWithSample": "تبدأ هذه الصفحة بنصوص وأرقام وصور نموذجية من قالبها. استبدلها بمحتواك الخاص قبل مشاركة الرمز.",
+          "thisPageIsEmptyAdd": "هذه الصفحة فارغة. أضف أول كتلة.",
+          "sample": "نموذج",
+          "sampleReplaceOrRemove": "نموذج: استبدله أو احذفه",
+          "thisBlockTypeIsNo": "نوع هذه الكتلة لم يعد متاحًا. أزلها لتتمكن من النشر.",
+          "livePreviewTapABlock": "معاينة مباشرة · انقر على كتلة لتعديلها",
+          "publishWithSamplesFromThe": "هل تريد النشر مع نماذج من القالب؟",
+          "visitorsWontSeeSampleLinks": "لن يرى الزوار الروابط النموذجية، لكنهم سيرون النصوص والصور النموذجية.",
+          "keepEditing": "متابعة التعديل",
+          "publishAnyway": "النشر على أي حال",
+          "removeSamplesAndPublish": "إزالة العيّنات والنشر",
+          "allPages": "كل الصفحات",
+          "backToTheCode": "العودة إلى الرمز",
+          "pageTitle": "عنوان الصفحة",
+          "untitledTypelabel": "{typeLabel} بدون عنوان",
+          "publishS": "نشر (⌘S)",
+          "dragToReorder": "اسحب لإعادة الترتيب",
+          "moveUp": "نقل لأعلى",
+          "moveDown": "نقل لأسفل",
+          "showBlock": "إظهار الكتلة",
+          "hideBlock": "إخفاء الكتلة",
+          "hiddenOnThePage": "مخفية في الصفحة",
+          "hide": "إخفاء",
+          "duplicateBlock": "تكرار الكتلة",
+          "removeBlock": "إزالة الكتلة",
+          "notPublishedYet": "لم تُنشر بعد",
+          "unpublishedChanges": "تغييرات غير منشورة",
+          "publishing": "جارٍ النشر...",
+          "publish": "نشر",
+          "edit": "تعديل",
+          "preview": "معاينة",
+          "undo": "تراجع",
+          "someAreInBlocksYouve": "بعضها في كتل غيّرتها: عدّلها بنفسك.",
+          "scansOfThisCodeNow": "تفتح عمليات مسح هذا الرمز الصفحة الآن.",
+          "scansNowOpenTheUpdated": "تفتح عمليات المسح الآن الصفحة المحدّثة.",
+          "createAQrCodeFor": "أنشئ رمز QR لهذه الصفحة لمشاركتها.",
+          "samplesRemovedFixTheRemaining": "أُزيلت العيّنات. أصلح المشكلات المتبقية قبل النشر",
+          "published": "منشورة",
+          "samplesOnPage": "{count, plural, one {ما زالت # عيّنة من القالب في هذه الصفحة.} two {ما زالت # عيّنتان من القالب في هذه الصفحة.} few {ما زالت # عيّنات من القالب في هذه الصفحة.} many {ما زالت # عيّنة من القالب في هذه الصفحة.} other {ما زالت # عيّنة من القالب في هذه الصفحة.}}",
+          "samplesStillOnPage": "{count, plural, zero {لا توجد عينات على الصفحة.} one {هذه العينة لا تزال على الصفحة.} two {هاتان العينتان لا تزالان على الصفحة.} few {هذه العينات الـ # لا تزال على الصفحة.} many {هذه العينات الـ # لا تزال على الصفحة.} other {هذه العينات الـ # لا تزال على الصفحة.}}",
+          "sampleKinds": {
+            "link": "رابط تجريبي: {text}",
+            "photo": "صورة تجريبية: {text}",
+            "text": "نص تجريبي: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "تمت إزالة الكتلة",
+          "samplesRemoved": "تمت إزالة العينات",
+          "unpublishedDetail": {
+            "switching": "سيظل مسح الرمز يفتح {opensNow} إلى أن تنشر.",
+            "notReady": "إلى أن تنشر، سيعرض المسح رسالة «هذه الصفحة غير جاهزة بعد».",
+            "firstPublish": "انشر لإظهار المحتوى على هذه الصفحة.",
+            "lastPublished": "يفتح المسح آخر نسخة منشورة إلى أن تنشر.",
+            "keptInBrowser": "تبقى تغييراتك محفوظة في هذا المتصفح إلى أن تنشر."
+          },
+          "opensNow": {
+            "currentPage": "الصفحة الحالية",
+            "currentPageTitled": "الصفحة الحالية ({title})",
+            "notFoundPage": "صفحة «غير موجود»"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "السمات المحفوظة",
+          "useTheColorsOfYour": "استخدم هنا ألوان سمات QR الخاصة بك. <link>احفظ سمة</link> في المحرر أولًا.",
+          "presets": "قوالب جاهزة",
+          "colors": "الألوان",
+          "matchColors": "مطابقة الألوان",
+          "someTextMayBeHard": "قد يصعب قراءة بعض النصوص (التباين {value}:1). جرّب «مطابقة الألوان».",
+          "style": "النمط",
+          "background": "الخلفية",
+          "logo": "الشعار",
+          "deriveTextAndCardColors": "اشتقاق ألوان النص والبطاقة من الخلفية واللون المميز",
+          "font": "الخط",
+          "headingFont": "خط العناوين",
+          "cornerRadius": "استدارة الزوايا",
+          "buttons": "الأزرار",
+          "spacing": "التباعد",
+          "type": "النوع",
+          "shape": "الشكل",
+          "from": "من",
+          "to": "إلى",
+          "angle": "الزاوية",
+          "imageLink": "رابط الصورة",
+          "darken": "تعتيم",
+          "texture": "الملمس",
+          "logoImage": "صورة الشعار",
+          "sameAsText": "مثل النص",
+          "pill": "كبسولة",
+          "square": "مربع",
+          "compact": "مضغوط",
+          "normal": "عادي",
+          "relaxed": "مريح",
+          "solid": "لون ثابت",
+          "gradient": "تدرّج",
+          "image": "صورة",
+          "linear": "خطي",
+          "glowFromTheTop": "توهج من الأعلى",
+          "none": "بدون",
+          "grain": "حبيبات",
+          "dots": "نقاط",
+          "grid": "شبكة",
+          "colorFields": {
+            "background": "الخلفية",
+            "foreground": "النص",
+            "primary": "لون التمييز",
+            "primaryForeground": "النص على التمييز",
+            "muted": "البطاقات",
+            "mutedForeground": "النص الثانوي"
+          },
+          "fonts": {
+            "system": "النظام",
+            "rounded": "مستدير",
+            "humanist": "إنساني",
+            "serif": "بخطوط زخرفية",
+            "mono": "أحادي المسافة"
+          },
+          "presetNames": {
+            "classic": "كلاسيكي",
+            "midnight": "منتصف الليل",
+            "sand": "رملي",
+            "forest": "غابة",
+            "berry": "توت",
+            "ocean": "محيط",
+            "graphite": "جرافيت",
+            "sunset": "غروب"
+          }
+        },
+        "fields": {
+          "removeImage": "إزالة الصورة",
+          "altText": "النص البديل",
+          "moveUp": "نقل لأعلى",
+          "moveDown": "نقل لأسفل",
+          "remove": "إزالة"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "لم تُنشر بعد.",
+          "unpublishedChanges": "تغييرات غير منشورة",
+          "publishing": "جارٍ النشر...",
+          "publish": "نشر"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "المغادرة دون نشر؟",
+          "yourChangesArentLiveYet": "تغييراتك لم تُنشر بعد: سيستمر المسح في فتح الصفحة كما نُشرت آخر مرة. تبقى التغييرات محفوظة في هذا المتصفح، لذا يمكنك نشرها عند عودتك.",
+          "leave": "مغادرة",
+          "keepEditing": "متابعة التحرير"
+        },
+        "pageSettingsEditor": {
+          "description": "الوصف",
+          "shareImage": "صورة المشاركة",
+          "showInSearchEngines": "الظهور في محركات البحث"
+        },
+        "addBlockMenu": {
+          "addBlock": "إضافة كتلة",
+          "noBlocksFound": "لم يتم العثور على كتل.",
+          "searchBlocks": "البحث في الكتل"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "العنوان والخريطة",
+              "description": "عنوانك مع الاتجاهات في Google Maps أو Apple Maps أو Waze"
+            },
+            "apps": {
+              "label": "تنزيل التطبيق",
+              "description": "روابط App Store وGoogle Play والويب؛ ويظهر متجر الزائر أولاً"
+            },
+            "audio": {
+              "label": "صوت",
+              "description": "موسيقى أو بودكاست أو رسالة صوتية، مع قائمة تشغيل"
+            },
+            "button": {
+              "label": "زر",
+              "description": "دعوة واحدة بارزة لاتخاذ إجراء"
+            },
+            "contact": {
+              "label": "بطاقة اتصال",
+              "description": "الاسم وأرقام الهاتف والبريد الإلكتروني وزر حفظ جهة الاتصال (vCard)"
+            },
+            "coupon": {
+              "label": "قسيمة",
+              "description": "رمز خصم مع باركود وتواريخ الصلاحية والشروط"
+            },
+            "details": {
+              "label": "التفاصيل",
+              "description": "تسميات وقيم، على شكل قائمة أو شبكة من البطاقات"
+            },
+            "divider": {
+              "label": "فاصل",
+              "description": "خط بين الأقسام"
+            },
+            "event": {
+              "label": "فعالية",
+              "description": "التاريخ والوقت والمكان وروابط الإضافة إلى التقويم"
+            },
+            "file-download": {
+              "label": "التنزيلات",
+              "description": "ملفات يمكن للزوار حفظها: PDF وصور وملفات صوتية وفيديو"
+            },
+            "form": {
+              "label": "نموذج",
+              "description": "أسئلة وتقييمات وNPS وبيانات اتصال، وتصل الردود إلى بريدك الوارد"
+            },
+            "gallery": {
+              "label": "معرض",
+              "description": "شبكة من الصور تُفتح بملء الشاشة"
+            },
+            "header": {
+              "label": "رأس الملف الشخصي",
+              "description": "صورة أو شعار واسم ونبذة قصيرة"
+            },
+            "hours": {
+              "label": "ساعات العمل",
+              "description": "ساعات أسبوعية مع شارة «مفتوح الآن»"
+            },
+            "image": {
+              "label": "صورة",
+              "description": "صورة أو ملصق أو لافتة"
+            },
+            "links": {
+              "label": "قائمة روابط",
+              "description": "مجموعة أزرار تقود إلى مواقعك ومتجرك وحساباتك الاجتماعية"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "اسم الشبكة وكلمة المرور مع أزرار للنسخ"
+            },
+            "menu": {
+              "label": "القائمة",
+              "description": "أقسام من الأطباق أو المنتجات مع الأسعار والصور ومسببات الحساسية"
+            },
+            "payment": {
+              "label": "روابط الدفع",
+              "description": "PayPal وVenmo والبيانات المصرفية وغيرها. تتم المدفوعات في كل تطبيق"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "قائمة طعام أو كتيّب أو دليل للقراءة أو التنزيل"
+            },
+            "product": {
+              "label": "تفاصيل المنتج",
+              "description": "المكونات ومسببات الحساسية والقيم الغذائية والشهادات وإرشادات العناية، مع رقم GTIN"
+            },
+            "review-links": {
+              "label": "روابط التقييم",
+              "description": "أزرار Google وغيرها للتقييم، تظهر لكل زائر"
+            },
+            "socials": {
+              "label": "أيقونات التواصل",
+              "description": "Instagram وTikTok وLinkedIn وغيرها على شكل أيقونات"
+            },
+            "spacer": {
+              "label": "فاصل",
+              "description": "مسافة فارغة بين الكتل"
+            },
+            "text": {
+              "label": "نص",
+              "description": "عنوان وفقرة"
+            },
+            "timeline": {
+              "label": "الخط الزمني",
+              "description": "إدخالات مرتبة زمنيًا: وظائف ومدارس، أو جدول يوم، أو محطات مهمة"
+            },
+            "video-embed": {
+              "label": "فيديو",
+              "description": "فيديو من YouTube أو Vimeo أو Loom"
+            },
+            "video-file": {
+              "label": "ملف فيديو",
+              "description": "فيديو بصيغة MP4 أو WebM تقوم برفعه"
+            },
+            "page-settings": {
+              "label": "إعدادات الصفحة",
+              "description": "معاينة المشاركة، وفهرسة البحث، وCSS مخصص"
+            }
+          },
+          "categories": {
+            "content": "المحتوى",
+            "links": "الروابط والتواصل الاجتماعي",
+            "media": "الوسائط",
+            "contact": "جهات الاتصال والموقع",
+            "forms": "النماذج",
+            "commerce": "القوائم والتجارة",
+            "layout": "التخطيط"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "بوابة العملاء",
             "openThePortal": "فتح البوابة",
             "portalLinkCopied": "تم نسخ رابط البوابة"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "هوية العميل",
+            "seePlans": "عرض الخطط",
+            "noClientBranding": "بدون هوية عميل",
+            "newClientBrand": "هوية عميل جديدة…",
+            "deleteNameEveryPageThat": "حذف {name}؟ ستعود كل صفحة تعرضه إلى الشكل العادي.",
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "linkAddress": "عنوان الرابط",
+            "qrdxsAddress": "عنوان QRdx",
+            "verifyADomainInSettings": "تحقق من نطاق في <link>الإعدادات ← النطاقات</link> لعرض هذه الصفحة عليه.",
+            "editName": "تعديل {name}",
+            "deleteName": "حذف {name}",
+            "showAClientsNameLogo": "اعرض اسم العميل وشعاره ولونه بدلًا من QRdx. لا تحمل الصفحة أي علامة لـ QRdx.",
+            "showAClientsNameLogo2": "اعرض اسم العميل وشعاره ولونه بدلًا من QRdx. تبقى عبارة صغيرة «Made with QRdx» في أسفل الصفحة."
+          },
+          "brandFields": {
+            "logo": "الشعار",
+            "imageUrl": "رابط الصورة",
+            "remove": "إزالة",
+            "use": "استخدام",
+            "squareWorksBest": "الصورة المربعة هي الأنسب.",
+            "accentColor": "لون التمييز",
+            "usedSparinglyTheChartAnd": "يُستخدم باعتدال: في المخطط وبلاطة الشعار. اتركه فارغًا للبقاء بالأحادي اللون.",
+            "cancel": "إلغاء",
+            "logoImageUrl": "رابط صورة الشعار",
+            "pickTheAccentColor": "اختيار لون التمييز",
+            "none": "بدون",
+            "noAccentColor": "بلا لون تمييز",
+            "change": "تغيير",
+            "upload": "رفع",
+            "uploadsAreCroppedToA": "تُقتطع الصور المرفوعة إلى شكل مربع."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "لا توجد مجلدات بعد. أنشئ مجلدًا في الرموز، وضع فيه رموز العميل، ثم شاركه هنا.",
+            "folders": "المجلدات",
+            "remove": "إزالة",
+            "cancel": "إلغاء",
+            "saveFolders": "حفظ المجلدات",
+            "removeEmailTheyLoseAccess": "هل تريد إزالة {email}؟ سيفقد الوصول فورًا.",
+            "clientsEmail": "البريد الإلكتروني للعميل",
+            "nameOptional": "الاسم (اختياري)",
+            "foldersTheySee": "المجلدات التي يراها",
+            "onlyTheFoldersYouTick": "المجلدات التي تحددها فقط. لا تُشمل المجلدات الفرعية ما لم تحددها أيضًا.",
+            "inviteClient": "دعوة عميل",
+            "clients": "العملاء",
+            "noClientsYetInviteOne": "لا يوجد عملاء بعد. ادعُ عميلًا من الأعلى.",
+            "removeEmail": "إزالة {email}",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "اسم العميل أو الشركة",
+            "joinedAcceptedat": "انضم {acceptedAt}",
+            "invited": "تمت الدعوة",
+            "seesValue": "يرى {value}",
+            "noFoldersSharedTheySee": "لم تتم مشاركة أي مجلدات: سيرى العميل بوابة فارغة.",
+            "valueSeesTheChangeOn": "سيرى {value} التغيير في صفحته التالية.",
+            "emailCanNoLongerOpen": "لم يعد بإمكان {email} فتح البوابة.",
+            "weEmailedEmailThePortal": "أرسلنا رابط البوابة إلى {email} بالبريد الإلكتروني.",
+            "emailIsntSetUpOn": "البريد الإلكتروني غير مُعدّ على هذا الخادم: أرسل رابط البوابة إليهم بنفسك.",
+            "foldersUpdated": "تم تحديث المجلدات",
+            "clientRemoved": "تمت إزالة العميل",
+            "invitationSent": "تم إرسال الدعوة",
+            "clientAdded": "تمت إضافة العميل"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "اللون المميز {accent}",
+            "noAccentColor": "بدون لون مميز",
+            "portalBrandingSaved": "تم حفظ هوية البوابة"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "حفظ سمة بشعارك وألوانك",
         "inviteATeammate": "دعوة زميل",
         "connectACustomDomain": "ربط نطاق مخصص"
+      },
+      "helpLinks": {
+        "docs": "الوثائق",
+        "help": "مركز المساعدة",
+        "changelog": "ما الجديد",
+        "support": "التواصل مع الدعم"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "رابط الانضمام هذا لم يعد صالحاً",
         "youreAlreadyAMemberOf": "أنت عضو بالفعل في {name}.",
         "youreAlreadyIn": "أنت منضم بالفعل",
-        "joinName": "الانضمام إلى {name}"
+        "joinName": "الانضمام إلى {name}",
+        "goToDashboard": "الانتقال إلى لوحة التحكم"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "قدّم روابطك القصيرة من نطاقك الخاص.",
         "teamTitle": "دعوة فريقك",
         "teamBody": "شارك الرموز والصفحات والسمات المحفوظة مع أعضاء فريقك."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "لوحة التحكم",
+      "workspaceSettings": "إعدادات مساحة العمل",
+      "customDomains": "النطاقات المخصصة",
+      "planAndUsage": "الخطة والاستخدام",
+      "team": "الفريق",
+      "webhooks": "Webhooks",
+      "webhookDeliveries": "عمليات تسليم Webhook",
+      "apiKeysAndApps": "مفاتيح API والتطبيقات",
+      "newOauthApp": "تطبيق OAuth جديد",
+      "oauthApp": "تطبيق OAuth",
+      "home": "الرئيسية",
+      "files": "الملفات",
+      "barcodes": "الباركودات",
+      "barcode": "باركود",
+      "chooseCodesToKeep": "اختر الرموز التي ستحتفظ بها",
+      "qrCode": "رمز QR",
+      "useWithNfc": "استخدام مع NFC",
+      "changeType": "تغيير النوع",
+      "importCodes": "استيراد رموز QR من CSV",
+      "pages": "الصفحات",
+      "editPage": "تعديل الصفحة",
+      "formResponses": "ردود النماذج",
+      "themes": "السمات",
+      "analytics": "التحليلات",
+      "settings": "الإعدادات",
+      "authorizedApps": "التطبيقات المصرّح لها",
+      "inviteFriends": "دعوة الأصدقاء",
+      "affiliateProgram": "برنامج التسويق بالعمولة",
+      "profileAndSecurity": "الملف الشخصي والأمان",
+      "notifications": "الإشعارات",
+      "joinWorkspace": "الانضمام إلى مساحة عمل",
+      "teamInvitation": "دعوة إلى الفريق",
+      "authorizeApp": "تفويض التطبيق",
+      "dynamicQrCodes": "رموز QR ديناميكية",
+      "clientPortal": "بوابة العميل"
+    },
+    "publicStats": {
+      "qrdxHome": "QRdx الرئيسية",
+      "scanReport": "تقرير المسح",
+      "publicScanAnalytics": "تحليلات المسح العامة",
+      "dateRange": "الفترة الزمنية",
+      "allTime": "كل الفترات",
+      "rangeDays": "{days, plural, one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "scansAllTime": "إجمالي عمليات المسح",
+      "scansLastDays": "عمليات المسح، آخر {days, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
+      "uniqueVisitors": "الزوار الفريدون",
+      "since": "منذ {since, date, medium}",
+      "lastDays": "آخر {days, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
+      "scansOverTime": "عمليات المسح عبر الزمن",
+      "scansPerSince": {
+        "day": "عمليات المسح يوميًا، منذ {since, date, medium} (UTC)",
+        "week": "عمليات المسح أسبوعيًا، منذ {since, date, medium} (UTC)",
+        "month": "عمليات المسح شهريًا، منذ {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "عمليات المسح يوميًا، آخر {days, plural, zero {# يوم} one {يوم #} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} (UTC)",
+      "unknown": "غير معروف",
+      "noScansInThisPeriod": "لا توجد عمليات مسح في هذه الفترة",
+      "topCountries": "أكثر الدول",
+      "devices": {
+        "mobile": "جوال",
+        "tablet": "لوحي",
+        "desktop": "حاسوب",
+        "other": "أخرى"
+      },
+      "devicesTitle": "الأجهزة",
+      "directScan": "مسح مباشر",
+      "referrers": "المصادر",
+      "eachVisitorCountsOnce": "يُحتسب كل زائر مرة واحدة في اليوم. تاريخ إنشاء الرمز: {created, date, medium}.",
+      "madeWithQrdx": "صُنع باستخدام <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "طلبات كثيرة جدًا",
+        "thisPageWasOpenedALot": "فُتحت هذه الصفحة مرات كثيرة خلال وقت قصير. حاول مرة أخرى بعد دقيقة.",
+        "notFound": "غير موجود",
+        "scanAnalytics": "{name}: تحليلات المسح"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "الترقية إلى {value}",
       "upgrade": "ترقية"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "الماسح",
+      "title": "امسح رموز QR والباركود عبر الإنترنت",
+      "description": "استخدم الكاميرا أو صورة، واعرف وجهة الرابط قبل فتحه.",
+      "footer": "مجاني · بلا تطبيق · بلا تسجيل"
+    },
+    "ai": {
+      "label": "الذكاء الاصطناعي",
+      "title": "صمّم رمز QR من وصف نصي",
+      "description": "اكتب ما الذي يجب أن يفتحه الرمز وكيف يجب أن يبدو. يتحقق الذكاء الاصطناعي من درجة المسح ويصلح التصميم حتى تصبح «ممتازة».",
+      "footer": "تتضمن الحسابات المجانية {limit, number} طلب ذكاء اصطناعي شهريًا"
+    },
+    "aiArt": {
+      "label": "فن بالذكاء الاصطناعي",
+      "title": "فن رموز QR قابل للمسح بالذكاء الاصطناعي",
+      "description": "حوّل رابطًا إلى فن مصنوع بواسطة {model}: {count, number} أنماط، وقد جرى التحقق من إمكانية مسح كل منها.",
+      "footer": "تحصل الحسابات المجانية على {count, number} شهريًا"
+    },
+    "qrArt": {
+      "label": "فن QR",
+      "title": "فن رمز QR من شعارك أو صورة",
+      "description": "ادمج شعارًا أو صورة في رمز QR متجهي قابل للمسح داخل Playground. صدّر بصيغة SVG أو PDF أو EPS."
+    },
+    "mcp": {
+      "label": "خادم MCP",
+      "title": "رموز QR من Claude وChatGPT وCursor",
+      "description": "خادم MCP مجاني لرموز QR المنسّقة وWi-Fi وvCard وغيرها.",
+      "footer": "مجاني · مفتوح المصدر · بلا حساب أو مفتاح API"
+    },
+    "playground": {
+      "label": "المصمّم",
+      "title": "صمّم رمز QR مخصصًا",
+      "description": "شعار وألوان وتدرجات وأنماط نقاط وإطارات. نزّل بصيغة PNG أو SVG أو PDF أو EPS أو TIFF."
     }
   }
 }

@@ -133,6 +133,7 @@ export function SlugField({
   action?: ReactNode;
 }) {
   const t = useTranslations("app.dashboard.codes.slugField");
+  const locale = useLocale();
   const describedBy = "code-slug-status";
   // Plans with custom back-halves (lib/plans.ts), when the page knows them.
   const slugPlans = useKnownCodeOptionPlans()?.upgrades.customSlugs ?? [];
@@ -215,7 +216,7 @@ export function SlugField({
           : !allowed
             ? slugPlans.length > 0
               ? t("chooseYourOwnLinkLike", {
-                  slugPlans: formatPlanList(slugPlans),
+                  slugPlans: formatPlanList(slugPlans, locale),
                 })
               : t("chooseYourOwnLinkLike2")
             : status.state === "blocked" || status.state === "unknown"

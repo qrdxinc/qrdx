@@ -62,9 +62,9 @@ import {
   useSlugCheck,
 } from "@/app/(app)/dashboard/codes/_components/slug-field";
 import {
-  CODE_OPTION_COPY,
   type CodeKind,
   type CodeOptionId,
+  codeOptionCopy,
   codeOptionsFor,
 } from "@/app/(app)/dashboard/codes/_lib/code-options";
 import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
@@ -221,6 +221,7 @@ export default function CodeBuilderModal({
   onChoosePageType: (type: string, style: QRStyle | null) => void;
 }) {
   const t = useTranslations("codeBuilder.codeBuilderModal");
+  const optionText = useTranslations("app.dashboard.codes.codeOptions");
   // The held-code and switched-off wording the Dynamic toggle uses.
   const heldT = useTranslations("editor.dynamicLinkToggle");
   // The builder's data comes with messages in this page's language
@@ -1355,7 +1356,7 @@ export default function CodeBuilderModal({
           {t("back")}
         </Button>
         <span className="text-sm font-medium">
-          {CODE_OPTION_COPY[optionPanel].label}
+          {codeOptionCopy(optionText, optionPanel).label}
         </span>
       </div>
       {plans && (
@@ -1612,7 +1613,7 @@ export default function CodeBuilderModal({
         open={open}
         title={
           optionPanel
-            ? `${title} · ${CODE_OPTION_COPY[optionPanel].label}`
+            ? `${title} · ${codeOptionCopy(optionText, optionPanel).label}`
             : title
         }
         top={

@@ -41,10 +41,13 @@ import { PLAN_NAMES } from "@/lib/pricing";
 import { getCurrentUser, logError } from "@/lib/shared";
 import { getJoinLink, JoinLinksUnavailableError } from "@/lib/workspace-join";
 
-export const metadata: Metadata = {
-  title: "Team",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("team"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /**
  * The join link, or "unavailable" until its table exists (or when it can't

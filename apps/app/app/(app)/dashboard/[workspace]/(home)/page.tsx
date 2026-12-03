@@ -5,17 +5,20 @@ import { getHomeData } from "@/app/(app)/dashboard/_components/home/home-data";
 import { HomeView } from "@/app/(app)/dashboard/_components/home/home-view";
 import { getHomeProMoments } from "@/app/(app)/dashboard/_components/home/pro-moments";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { getAppLocale } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import {
   CURRENCY_COOKIE,
   currencyForRegion,
   resolveRegion,
 } from "@/lib/region";
 
-export const metadata: Metadata = {
-  title: "Home",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("home"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /**
  * A workspace's Home: counts and the newest codes. The (home) route group

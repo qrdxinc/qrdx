@@ -20,6 +20,7 @@ import {
 } from "@/ee/client-portal/portal";
 import { PortalGate, portalMetadata } from "@/ee/client-portal/portal-gate";
 import { PortalShell } from "@/ee/client-portal/portal-shell";
+import { pinRequestLocale } from "@/lib/i18n/request-locale";
 import { parsePublicStatsRange } from "@/lib/public-stats-shared";
 
 // One code in a client portal (agency tools; ee/ under the QRdx commercial
@@ -38,6 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PortalCodePage({ params, searchParams }: Props) {
+  // The portal's pages are in English for now, the shared report body
+  // (../stats) and its scan-source card included.
+  pinRequestLocale("en");
   const [{ workspace, id }, query] = await Promise.all([params, searchParams]);
   const portal = await findPortal(workspace);
   if (!portal) notFound();

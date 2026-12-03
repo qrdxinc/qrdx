@@ -35,12 +35,20 @@ export function usePreviewCss(
   css: string,
 ): PreviewCss {
   const offered = useAvailability().has("whiteLabel");
+  const t = useTranslations("app.dashboard.pages.whiteLabel.cssErrors");
   return useMemo(() => {
     if (!(offered && css.trim())) return { css: null, error: null };
     const result = scopeCustomCss(css);
-    if (!result.ok) return { css: null, error: result.error };
+    if (!result.ok) {
+      // Each code's message takes the values its refusal carries.
+      const say = t as unknown as (
+        key: string,
+        values: Record<string, string | number>,
+      ) => string;
+      return { css: null, error: say(result.code, result.values) };
+    }
     return { css: canUseCustomCss ? result.css : null, error: null };
-  }, [offered, canUseCustomCss, css]);
+  }, [offered, canUseCustomCss, css, t]);
 }
 
 /** The Branding section's white-label line. */

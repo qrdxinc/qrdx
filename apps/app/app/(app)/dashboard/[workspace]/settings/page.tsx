@@ -19,10 +19,13 @@ import { WorkspaceLogoField } from "@/components/workspaces/workspace-logo-field
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { can, forbiddenMessage } from "@/lib/permissions";
 
-export const metadata: Metadata = {
-  title: "Workspace settings",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("workspaceSettings"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /** The open workspace's name, URL and logo, and leaving or deleting it. */
 export default async function WorkspaceSettingsPage() {

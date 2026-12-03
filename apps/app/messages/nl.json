@@ -1142,6 +1142,13 @@
           "invalid": "Ongeldige waarde"
         },
         "checkAnswer": "Dit antwoord moet je nog nakijken."
+      },
+      "consent": {
+        "cookiesOnThisPage": "Cookies op deze pagina",
+        "theOwnerOfThisPage": "De eigenaar van deze pagina gebruikt {tools} om bezoeken te meten en voor advertenties. Deze plaatsen alleen cookies als je accepteert.",
+        "decline": "Weigeren",
+        "accept": "Accepteren",
+        "cookieSettings": "Cookie-instellingen"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "Toe maar, scan hem",
       "home": "Naar home",
       "playground": "Open de Playground",
-      "docs": "Docs"
+      "docs": "Docs",
+      "pageTitle": "Pagina niet gevonden"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "Annuleren",
           "productionServer": "Productieserver",
           "creating": "Aanmaken…",
-          "createKey": "Sleutel aanmaken"
+          "createKey": "Sleutel aanmaken",
+          "accessOptions": {
+            "full": {
+              "label": "Volledige toegang",
+              "help": "Maak en wijzig codes, hooks en conversies."
+            },
+            "read": {
+              "label": "Alleen lezen",
+              "help": "Lees codes, scans, thema’s en je profiel."
+            },
+            "custom": {
+              "label": "Aangepast",
+              "help": "Kies zelf de scopes."
+            }
+          },
+          "expiryDays": "{days, plural, one {# dag} other {# dagen}}",
+          "expiryOneYear": "1 jaar",
+          "checkTheForm": "Controleer het formulier."
         },
         "developersView": {
           "oauthApps": "OAuth-apps",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · toon UTC",
           "utcShowLocal": "UTC · toon {local}"
+        },
+        "charts": {
+          "scans": "Scans"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "Nieuwe tags: {value}.",
             "auto": "auto",
             "rowsWithProblemsAreSkipped": "Rijen met problemen worden overgeslagen.",
-            "sentImportChunkSizeAt": "Er worden er {IMPORT_CHUNK_SIZE} tegelijk verstuurd; je kunt pauzeren en hervatten."
+            "sentImportChunkSizeAt": "Er worden er {IMPORT_CHUNK_SIZE} tegelijk verstuurd; je kunt pauzeren en hervatten.",
+            "fields": {
+              "destination": "Bestemmings-URL",
+              "title": "Titel",
+              "folder": "Map",
+              "tags": "Tags",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "Bestemmings-URL ontbreekt",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "{typeLabel} zonder titel"
         },
         "codeTabsNav": {
-          "codeSections": "Codesecties"
+          "codeSections": "Codesecties",
+          "tabs": {
+            "overview": "Overzicht",
+            "analytics": "Analytics",
+            "settings": "Instellingen"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} gewijzigd",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "Nog geen wijzigingen. Als je deze code bewerkt, verschijnen de eerdere instellingen hier.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>wijzigde op {changeWhen}</muted>",
           "showingTheLatestShownOf": "De laatste {SHOWN, number} van {total, number} versies worden getoond. Per code worden er maximaal 100 bewaard.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "Type",
+            "destinationUrl": "Bestemming",
+            "title": "Titel",
+            "style": "QR-ontwerp",
+            "domainId": "Domein korte link",
+            "startsAt": "Startdatum",
+            "expiresAt": "Einddatum",
+            "scanLimit": "Scanlimiet",
+            "fallbackUrl": "Terugval-URL",
+            "hasPassword": "Wachtwoord",
+            "routing": "Routeringsregels",
+            "utm": "UTM-parameters",
+            "pixels": "Trackingpixels"
+          },
+          "empty": {
+            "title": "geen titel",
+            "domainId": "standaard korte link",
+            "scanLimit": "geen limiet",
+            "none": "geen"
+          }
         },
         "historyRestoreButton": {
           "restore": "Herstellen",
@@ -5953,7 +6014,11 @@
           "cancel": "Annuleren",
           "theShortLinkChangesWith": " De korte link verandert mee met het domein, dus download de QR-code daarna opnieuw.",
           "restoring": "Herstellen...",
-          "restoreVersion": "Versie herstellen"
+          "restoreVersion": "Versie herstellen",
+          "versionRestored": "Versie hersteld",
+          "nothingToRestore": "Niets te herstellen",
+          "restoredList": "Hersteld: {list}.",
+          "keptAsIs": "Ongewijzigd gelaten: {list} (wachtwoorden worden nooit in de geschiedenis opgeslagen; sommige instellingen vereisen een betaald abonnement of een geverifieerd domein)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} is bewaard van toen deze code nog een websitelink was. Gehoste pagina’s gebruiken dit niet. Het werkt weer als je terugschakelt met Type wijzigen.} other {{names} zijn bewaard van toen deze code nog een websitelink was. Gehoste pagina’s gebruiken ze niet. Ze werken weer als je terugschakelt met Type wijzigen.}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "Gepauzeerd: scans gaan naar je fallback-URL of een neutrale pagina.",
           "liveAndPasswordProtected": "Actief en met wachtwoord beveiligd.",
           "liveEveryScanGoesThrough": "Actief: elke scan komt door.",
-          "reachedItsLimitOfValue": "Limiet van {value} scans bereikt."
+          "reachedItsLimitOfValue": "Limiet van {value} scans bereikt.",
+          "status": {
+            "live": "Live",
+            "paused": "Gepauzeerd",
+            "scheduled": "Gepland",
+            "ended": "Afgelopen",
+            "scanLimit": "Scanlimiet bereikt"
+          },
+          "startsOn": "Start <when></when>. Tot die tijd tonen scans een pagina met “nog niet actief”.",
+          "endedOn": "Afgelopen <when></when>.",
+          "enterAValidDate": "Voer een geldige datum en tijd in",
+          "scanLimitWholeNumber": "De scanlimiet moet een geheel getal boven 0 zijn",
+          "starts": "Start",
+          "ends": "Eindigt"
         },
         "lifecyclePanel": {
           "accessSchedule": "Toegang & planning"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "Trackingpixels ({value}) maken deel uit van {value2}.",
           "saving": "Opslaan…",
           "save": "Opslaan",
-          "trackingSettingsSaved": "Trackinginstellingen opgeslagen"
+          "trackingSettingsSaved": "Trackinginstellingen opgeslagen",
+          "providerIds": {
+            "ga4": "Google Analytics 4-meet-ID",
+            "gtm": "Google Tag Manager-container-ID",
+            "meta": "Meta (Facebook) pixel-ID",
+            "tiktok": "TikTok pixel-ID",
+            "linkedin": "LinkedIn Insight Tag partner-ID"
+          },
+          "providerHints": {
+            "gtm": "Wordt alleen geladen als de pagina opent op een van je eigen domeinen."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "Zie waar je code wordt gescand, tot op ongeveer 100 m nauwkeurig, van scanners die ervoor kiezen om dit te delen. Standaard uit; voor alle anderen blijven land en stad op basis van het IP-adres. <link>Hoe het werkt</link>",
@@ -6082,7 +6170,12 @@
           "location": "Locatie",
           "openInOpenstreetmap": "Openen in OpenStreetMap",
           "showFewer": "Minder tonen",
-          "showAllLength": "Alle {length} tonen"
+          "showAllLength": "Alle {length} tonen",
+          "columns": {
+            "count": "Scans",
+            "accuracy": "Nauwkeurigheid",
+            "last": "Laatste scan"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "Upgrade naar {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "Routeringsregels opgeslagen",
           "labelEnterTheAreasCenter": "{label}: voer het middelpunt van het gebied in als breedtegraad, lengtegraad, zoals 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: de straal moet tussen 100 m en 500 km liggen.",
-          "aBTest": "A/B-test"
+          "aBTest": "A/B-test",
+          "deviceNames": {
+            "mobile": "Telefoon",
+            "tablet": "Tablet",
+            "desktop": "Desktop",
+            "other": "Overig"
+          },
+          "conditionNames": {
+            "device": "Apparaat",
+            "os": "Besturingssysteem",
+            "country": "Land",
+            "region": "Regio",
+            "language": "Taal",
+            "schedule": "Tijdstip",
+            "dates": "Periode",
+            "scans": "Aantal scans",
+            "geofence": "Gebied"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "Slimme applink (App Store / Google Play)",
+              "country": "Land",
+              "language": "Taal van bezoeker",
+              "businessHours": "Openingstijden",
+              "dateRange": "Periode (campagne)",
+              "firstScans": "Eerste scans",
+              "geofence": "Binnen een gebied (geofence)",
+              "abSplit": "A/B-verdeling",
+              "empty": "Lege regel"
+            },
+            "ruleNames": {
+              "appStore": "iPhone & iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "Per land",
+              "byLanguage": "Per taal",
+              "businessHours": "Openingstijden",
+              "campaignDates": "Campagneperiode",
+              "firstScans": "Eerste {count, number} scans",
+              "insideTheArea": "Binnen het gebied",
+              "abTest": "A/B-test"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "Tag elke scan voor Google Analytics en andere tools. Parameters worden toegevoegd aan de URL die elke scan opent (na slimme routering), tenzij de URL ze al heeft. <link>Meer informatie</link>",
@@ -6279,7 +6413,44 @@
           "options": "Opties",
           "openingOneCreatesTheCode": "Als je er een opent, wordt eerst de code aangemaakt.",
           "tryAgain": "Opnieuw proberen",
-          "accessSchedule": "Toegang en planning"
+          "accessSchedule": "Toegang en planning",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "Tag scans voor analytics",
+              "summary": "UTM-parameters taggen elke scan voor Google Analytics en andere tools."
+            },
+            "routing": {
+              "label": "Routing",
+              "blurb": "Op apparaat, land, tijd",
+              "summary": "Slimme routing stuurt elke scan door op basis van apparaat, land, taal of tijd."
+            },
+            "ab": {
+              "label": "A/B-test",
+              "blurb": "Verdeel scans over URL’s",
+              "summary": "Met A/B-tests verdeel je scans over twee of meer bestemmingen."
+            },
+            "password": {
+              "label": "Wachtwoord",
+              "blurb": "Vraag om een wachtwoord",
+              "summary": "Met een wachtwoord blijft de bestemming privé tot een bezoeker het invoert."
+            },
+            "schedule": {
+              "label": "Planning",
+              "blurb": "Start- en einddatum",
+              "summary": "Met een planning zet je de code aan en uit op de datums die je kiest."
+            },
+            "pixels": {
+              "label": "Pixels",
+              "blurb": "Laad je advertentiepixels",
+              "summary": "Trackingpixels laden je analytics- en advertentietags op de pagina."
+            },
+            "conversions": {
+              "label": "Conversies",
+              "blurb": "Wijs verkopen toe aan scans",
+              "summary": "Met conversietracking koppel je verkopen op je website aan scans."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "Wacht op een veiligheidscontrole. Links van nieuwe accounts naar bepaalde soorten adressen, zoals URL-verkorters, IP-adressen of domeinen die op andere lijken, worden door een persoon gecontroleerd voordat ze live gaan. Daarom staat deze code tot die tijd uit. Print hem nog niet. Vragen: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "{name} verwijderen",
           "on": "(aan)",
           "searchCodes": "Codes zoeken",
-          "searchTitleLinkNotesOr": "Zoek op titel, link, notities of tags"
+          "searchTitleLinkNotesOr": "Zoek op titel, link, notities of tags",
+          "sorts": {
+            "newest": "Nieuwste eerst",
+            "oldest": "Oudste eerst",
+            "scans": "Meeste scans",
+            "recent": "Recent gescand",
+            "title": "Titel A–Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "Nog geen dynamische QR-codes",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "Bestanden laden…",
           "tryAgain": "Opnieuw proberen",
           "couldntLoadMoreFiles": "Meer bestanden laden is niet gelukt. Probeer het opnieuw.",
-          "allFilesShown": "Dat zijn alle bestanden."
+          "allFilesShown": "Dat zijn alle bestanden.",
+          "blockedFilesArentServed": "Geblokkeerde bestanden worden nergens getoond. Ze zijn afgekeurd bij onze uploadcontroles of verwijderd na een melding. Je kunt ze verwijderen om ruimte vrij te maken."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "White-label met Business",
           "cssLabel": "Eigen CSS",
           "cssHelp": "Stijlen werken alleen binnen je pagina. Richt je op blokken met <code>{pattern}</code> (bijv. <code>{example}</code>). Afbeeldingen, lettertypen en andere bestanden kunnen niet vanuit CSS worden geladen.",
-          "cssUpgrade": "Upgrade naar Business voor eigen CSS"
+          "cssUpgrade": "Upgrade naar Business voor eigen CSS",
+          "cssErrors": {
+            "tooLong": "Aangepaste CSS mag maximaal {max, number} tekens bevatten",
+            "lessThan": "Het teken < is niet toegestaan",
+            "backslash": "Backslash-escapes zijn niet toegestaan",
+            "url": "url() is niet toegestaan: aangepaste CSS kan geen bestanden laden",
+            "imageSet": "image-set() is niet toegestaan",
+            "src": "src() is niet toegestaan",
+            "expression": "expression() is niet toegestaan",
+            "javascript": "javascript: is niet toegestaan",
+            "vbscript": "vbscript: is niet toegestaan",
+            "behavior": "behavior is niet toegestaan",
+            "mozBinding": "-moz-binding is niet toegestaan",
+            "unterminatedString": "Niet afgesloten string",
+            "emptySelector": "Lege selector",
+            "nestedSelector": "Geneste selectors (&) worden niet ondersteund",
+            "siblingStart": "Selector \"{selector}\" mag niet beginnen met ~ of +",
+            "missingBrace": "Ontbrekende '}'",
+            "nestedRules": "Geneste regels worden niet ondersteund",
+            "invalidDeclaration": "Ongeldige declaratie \"{declaration}\"",
+            "unexpectedBrace": "Onverwachte '}'",
+            "invalidAtRule": "Ongeldige at-rule",
+            "atRuleNotAllowed": "@{name} is niet toegestaan",
+            "invalidKeyframesName": "Ongeldige @keyframes-naam",
+            "expectedSelector": "Een selector gevolgd door '{' verwacht",
+            "invalidKeyframeSelector": "Ongeldige keyframe-selector \"{selector}\""
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "en nog {more, number}",
+          "cancel": "Annuleren",
+          "qrCode": "QR-code",
+          "viewLive": "Live bekijken",
+          "putOnNfc": "Op NFC zetten",
+          "noQrCodeLinksTo": "Er verwijst nog geen QR-code naar deze pagina",
+          "publishedVVersion": "Gepubliceerd · v{version}",
+          "youHaveViewOnlyAccess": "Je hebt alleen leesrechten, dus je kunt deze pagina hier niet bewerken.",
+          "whenYouPublishScansOf": "Zodra je publiceert, openen scans van <span>{codeLabel}</span> deze pagina. De afgedrukte code blijft hetzelfde. Tot die tijd openen scans nog {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "Je hebt niet-gepubliceerde wijzigingen van {value} in deze browser.",
+          "restore": "Herstellen",
+          "discard": "Verwerpen",
+          "thisPageWasPublishedFrom": "Deze pagina is ergens anders gepubliceerd. Laad opnieuw om verder te gaan vanaf de nieuwste versie.",
+          "reload": "Opnieuw laden",
+          "blocks": "Blokken",
+          "design": "Ontwerp",
+          "settings": "Instellingen",
+          "visitorsNeverSeeSampleLinks": "Bezoekers zien nooit voorbeeldlinks, maar wel voorbeeldtekst en -foto’s. Vervang ze door je eigen inhoud of verwijder ze.",
+          "removeAllSamples": "Alle voorbeelden verwijderen",
+          "thisPageStartsWithSample": "Deze pagina begint met voorbeeldtekst, -cijfers en -foto’s uit de sjabloon. Vervang ze door je eigen inhoud voordat je de code deelt.",
+          "thisPageIsEmptyAdd": "Deze pagina is leeg. Voeg je eerste blok toe.",
+          "sample": "Voorbeeld",
+          "sampleReplaceOrRemove": "Voorbeeld: vervangen of verwijderen",
+          "thisBlockTypeIsNo": "Dit bloktype is niet meer beschikbaar. Verwijder het om te publiceren.",
+          "livePreviewTapABlock": "Livevoorbeeld · tik op een blok om het te bewerken",
+          "publishWithSamplesFromThe": "Publiceren met voorbeelden uit de sjabloon?",
+          "visitorsWontSeeSampleLinks": "Bezoekers zien geen voorbeeldlinks, maar wel voorbeeldtekst en -foto’s.",
+          "keepEditing": "Verder bewerken",
+          "publishAnyway": "Toch publiceren",
+          "removeSamplesAndPublish": "Voorbeelden verwijderen en publiceren",
+          "allPages": "Alle pagina’s",
+          "backToTheCode": "Terug naar de code",
+          "pageTitle": "Paginatitel",
+          "untitledTypelabel": "Naamloos {typeLabel}",
+          "publishS": "Publiceren (⌘S)",
+          "dragToReorder": "Sleep om te herordenen",
+          "moveUp": "Omhoog",
+          "moveDown": "Omlaag",
+          "showBlock": "Blok tonen",
+          "hideBlock": "Blok verbergen",
+          "hiddenOnThePage": "Verborgen op de pagina",
+          "hide": "Verberg",
+          "duplicateBlock": "Blok dupliceren",
+          "removeBlock": "Blok verwijderen",
+          "notPublishedYet": "Nog niet gepubliceerd",
+          "unpublishedChanges": "Niet-gepubliceerde wijzigingen",
+          "publishing": "Publiceren...",
+          "publish": "Publiceren",
+          "edit": "Bewerken",
+          "preview": "Voorbeeld",
+          "undo": "Ongedaan maken",
+          "someAreInBlocksYouve": "Sommige staan in blokken die je hebt gewijzigd: pas die zelf aan.",
+          "scansOfThisCodeNow": "Scans van deze code openen nu de pagina.",
+          "scansNowOpenTheUpdated": "Scans openen nu de bijgewerkte pagina.",
+          "createAQrCodeFor": "Maak een QR-code voor deze pagina om hem te delen.",
+          "samplesRemovedFixTheRemaining": "Voorbeelden verwijderd. Los de overige problemen op voordat je publiceert",
+          "published": "Gepubliceerd",
+          "samplesOnPage": "{count, plural, one {# voorbeeld uit de template staat nog op deze pagina.} other {# voorbeelden uit de template staan nog op deze pagina.}}",
+          "samplesStillOnPage": "{count, plural, one {Dit voorbeeld staat nog op de pagina.} other {Deze # voorbeelden staan nog op de pagina.}}",
+          "sampleKinds": {
+            "link": "Voorbeeldlink: {text}",
+            "photo": "Voorbeeldfoto: {text}",
+            "text": "Voorbeeldtekst: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "Blok verwijderd",
+          "samplesRemoved": "Voorbeelden verwijderd",
+          "unpublishedDetail": {
+            "switching": "Scans openen nog {opensNow} totdat je publiceert.",
+            "notReady": "Totdat je publiceert, tonen scans “Deze pagina is nog niet klaar”.",
+            "firstPublish": "Publiceer om je content op deze pagina te zetten.",
+            "lastPublished": "Scans openen de laatst gepubliceerde versie totdat je publiceert.",
+            "keptInBrowser": "Je wijzigingen blijven in deze browser bewaard totdat je publiceert."
+          },
+          "opensNow": {
+            "currentPage": "de huidige pagina",
+            "currentPageTitled": "de huidige pagina ({title})",
+            "notFoundPage": "een “niet gevonden”-pagina"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "Opgeslagen thema’s",
+          "useTheColorsOfYour": "Gebruik hier de kleuren van je QR-thema’s. <link>Sla eerst een thema op</link> in de editor.",
+          "presets": "Voorinstellingen",
+          "colors": "Kleuren",
+          "matchColors": "Kleuren afstemmen",
+          "someTextMayBeHard": "Sommige tekst is mogelijk moeilijk te lezen (contrast {value}:1). Probeer “Kleuren afstemmen”.",
+          "style": "Stijl",
+          "background": "Achtergrond",
+          "logo": "Logo",
+          "deriveTextAndCardColors": "Leid tekst- en kaartkleuren af van de achtergrond en accentkleur",
+          "font": "Lettertype",
+          "headingFont": "Kopfont",
+          "cornerRadius": "Hoekafronding",
+          "buttons": "Knoppen",
+          "spacing": "Ruimte",
+          "type": "Type",
+          "shape": "Vorm",
+          "from": "Van",
+          "to": "Naar",
+          "angle": "Hoek",
+          "imageLink": "Afbeeldingslink",
+          "darken": "Donkerder",
+          "texture": "Textuur",
+          "logoImage": "Logo-afbeelding",
+          "sameAsText": "Zelfde als tekst",
+          "pill": "Pil",
+          "square": "Vierkant",
+          "compact": "Compact",
+          "normal": "Normaal",
+          "relaxed": "Ruim",
+          "solid": "Effen",
+          "gradient": "Verloop",
+          "image": "Afbeelding",
+          "linear": "Lineair",
+          "glowFromTheTop": "Gloed vanaf boven",
+          "none": "Geen",
+          "grain": "Korrel",
+          "dots": "Stippen",
+          "grid": "Raster",
+          "colorFields": {
+            "background": "Achtergrond",
+            "foreground": "Tekst",
+            "primary": "Accent",
+            "primaryForeground": "Tekst op accent",
+            "muted": "Kaarten",
+            "mutedForeground": "Secundaire tekst"
+          },
+          "fonts": {
+            "system": "Systeem",
+            "rounded": "Afgerond",
+            "humanist": "Humanistisch",
+            "serif": "Serif",
+            "mono": "Monospace"
+          },
+          "presetNames": {
+            "classic": "Klassiek",
+            "midnight": "Middernacht",
+            "sand": "Zand",
+            "forest": "Bos",
+            "berry": "Bes",
+            "ocean": "Oceaan",
+            "graphite": "Grafiet",
+            "sunset": "Zonsondergang"
+          }
+        },
+        "fields": {
+          "removeImage": "Afbeelding verwijderen",
+          "altText": "Alt-tekst",
+          "moveUp": "Omhoog",
+          "moveDown": "Omlaag",
+          "remove": "Verwijderen"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "Nog niet live.",
+          "unpublishedChanges": "Niet-gepubliceerde wijzigingen",
+          "publishing": "Publiceren...",
+          "publish": "Publiceren"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "Weggaan zonder te publiceren?",
+          "yourChangesArentLiveYet": "Je wijzigingen staan nog niet live: scans openen de pagina nog zoals die voor het laatst is gepubliceerd. Ze blijven bewaard in deze browser, dus je kunt ze publiceren als je terugkomt.",
+          "leave": "Verlaten",
+          "keepEditing": "Verder bewerken"
+        },
+        "pageSettingsEditor": {
+          "description": "Beschrijving",
+          "shareImage": "Afbeelding delen",
+          "showInSearchEngines": "Tonen in zoekmachines"
+        },
+        "addBlockMenu": {
+          "addBlock": "Blok toevoegen",
+          "noBlocksFound": "Geen blokken gevonden.",
+          "searchBlocks": "Blokken zoeken"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "Adres & kaart",
+              "description": "Je adres met routebeschrijving in Google Maps, Apple Maps of Waze"
+            },
+            "apps": {
+              "label": "App-download",
+              "description": "App Store, Google Play en weblinks; de store van de bezoeker staat bovenaan"
+            },
+            "audio": {
+              "label": "Audio",
+              "description": "Muziek, een podcast of een spraakbericht, met een afspeellijst"
+            },
+            "button": {
+              "label": "Knop",
+              "description": "Één opvallende call-to-action"
+            },
+            "contact": {
+              "label": "Contactkaart",
+              "description": "Naam, telefoonnummers, e-mailadressen en een knop Contact opslaan (vCard)"
+            },
+            "coupon": {
+              "label": "Coupon",
+              "description": "Een kortingscode met barcode, geldigheidsdata en voorwaarden"
+            },
+            "details": {
+              "label": "Details",
+              "description": "Labels en waarden, als lijst of als raster van tegels"
+            },
+            "divider": {
+              "label": "Scheidingslijn",
+              "description": "Een lijn tussen secties"
+            },
+            "event": {
+              "label": "Evenement",
+              "description": "Datum, tijd, locatie en links om aan de agenda toe te voegen"
+            },
+            "file-download": {
+              "label": "Downloads",
+              "description": "Bestanden die mensen kunnen opslaan: PDF's, afbeeldingen, audio, video"
+            },
+            "form": {
+              "label": "Formulier",
+              "description": "Vragen, beoordelingen, NPS en contactgegevens; reacties komen in je inbox"
+            },
+            "gallery": {
+              "label": "Galerij",
+              "description": "Een raster met foto’s die op volledig scherm openen"
+            },
+            "header": {
+              "label": "Profielkop",
+              "description": "Foto of logo, naam en een korte bio"
+            },
+            "hours": {
+              "label": "Openingstijden",
+              "description": "Wekelijkse tijden met een badge Nu open"
+            },
+            "image": {
+              "label": "Afbeelding",
+              "description": "Een foto, poster of banner"
+            },
+            "links": {
+              "label": "Linklijst",
+              "description": "Een reeks knoppen naar je sites, winkel en socials"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "Netwerknaam en wachtwoord met kopieerknoppen"
+            },
+            "menu": {
+              "label": "Menu",
+              "description": "Secties met gerechten of producten met prijzen, foto’s en allergenen"
+            },
+            "payment": {
+              "label": "Betaallinks",
+              "description": "PayPal, Venmo, bankgegevens en meer. Betalingen verlopen in elke app"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "Een menu, brochure of handleiding om te lezen of te downloaden"
+            },
+            "product": {
+              "label": "Productdetails",
+              "description": "Ingrediënten, allergenen, voedingswaarde, certificeringen en onderhoud, met de GTIN"
+            },
+            "review-links": {
+              "label": "Reviewlinks",
+              "description": "Google- en andere reviewknoppen, zichtbaar voor elke bezoeker"
+            },
+            "socials": {
+              "label": "Social-iconen",
+              "description": "Instagram, TikTok, LinkedIn en meer als iconen"
+            },
+            "spacer": {
+              "label": "Witruimte",
+              "description": "Lege ruimte tussen blokken"
+            },
+            "text": {
+              "label": "Tekst",
+              "description": "Een kop en een alinea"
+            },
+            "timeline": {
+              "label": "Tijdlijn",
+              "description": "Items op volgorde: banen en opleidingen, een dagschema, mijlpalen"
+            },
+            "video-embed": {
+              "label": "Video",
+              "description": "Een YouTube-, Vimeo- of Loom-video"
+            },
+            "video-file": {
+              "label": "Videobestand",
+              "description": "Een MP4- of WebM-video die je uploadt"
+            },
+            "page-settings": {
+              "label": "Pagina-instellingen",
+              "description": "Deelvoorbeeld, zoekindexering en eigen CSS"
+            }
+          },
+          "categories": {
+            "content": "Inhoud",
+            "links": "Links en social",
+            "media": "Media",
+            "contact": "Contact en locatie",
+            "forms": "Formulieren",
+            "commerce": "Menu’s en commerce",
+            "layout": "Opmaak"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "Klantenportaal",
             "openThePortal": "Portaal openen",
             "portalLinkCopied": "Portaallink gekopieerd"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "Klantbranding",
+            "seePlans": "Bekijk abonnementen",
+            "noClientBranding": "Geen klantbranding",
+            "newClientBrand": "Nieuw klantmerk…",
+            "deleteNameEveryPageThat": "{name} verwijderen? Elke pagina die dit toont, wordt weer neutraal.",
+            "cancel": "Annuleren",
+            "delete": "Verwijderen",
+            "linkAddress": "Linkadres",
+            "qrdxsAddress": "Adres van QRdx",
+            "verifyADomainInSettings": "Verifieer een domein in <link>Instellingen → Domeinen</link> om deze pagina erop te tonen.",
+            "editName": "{name} bewerken",
+            "deleteName": "{name} verwijderen",
+            "showAClientsNameLogo": "Toon de naam, het logo en de kleur van een klant in plaats van QRdx. De pagina bevat geen QRdx-vermelding.",
+            "showAClientsNameLogo2": "Toon de naam, het logo en de kleur van een klant in plaats van QRdx. Onderaan blijft een kleine tekst “Made with QRdx” staan."
+          },
+          "brandFields": {
+            "logo": "Logo",
+            "imageUrl": "Afbeeldings-URL",
+            "remove": "Verwijderen",
+            "use": "Gebruiken",
+            "squareWorksBest": "Vierkant werkt het best.",
+            "accentColor": "Accentkleur",
+            "usedSparinglyTheChartAnd": "Spaarzaam gebruikt: de grafiek en de logotegel. Laat leeg om monochroom te blijven.",
+            "cancel": "Annuleren",
+            "logoImageUrl": "URL van logoafbeelding",
+            "pickTheAccentColor": "Kies de accentkleur",
+            "none": "Geen",
+            "noAccentColor": "Geen accentkleur",
+            "change": "Wijzigen",
+            "upload": "Uploaden",
+            "uploadsAreCroppedToA": "Uploads worden bijgesneden tot een vierkant."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "Nog geen mappen. Maak er een in Codes, zet de codes van de klant erin en deel de map hier.",
+            "folders": "Mappen",
+            "remove": "Verwijderen",
+            "cancel": "Annuleren",
+            "saveFolders": "Mappen opslaan",
+            "removeEmailTheyLoseAccess": "{email} verwijderen? Deze persoon verliest meteen de toegang.",
+            "clientsEmail": "E-mailadres klant",
+            "nameOptional": "Naam (optioneel)",
+            "foldersTheySee": "Mappen die ze zien",
+            "onlyTheFoldersYouTick": "Alleen de mappen die je aanvinkt. Submappen zijn niet inbegrepen, tenzij je die ook aanvinkt.",
+            "inviteClient": "Klant uitnodigen",
+            "clients": "Klanten",
+            "noClientsYetInviteOne": "Nog geen klanten. Nodig hierboven een klant uit.",
+            "removeEmail": "{email} verwijderen",
+            "nameClientCom": "naam@klant.com",
+            "clientOrCompanyName": "Naam van klant of bedrijf",
+            "joinedAcceptedat": "Lid sinds {acceptedAt}",
+            "invited": "Uitgenodigd",
+            "seesValue": "Ziet {value}",
+            "noFoldersSharedTheySee": "Geen mappen gedeeld: ze zien een leeg portaal.",
+            "valueSeesTheChangeOn": "{value} ziet de wijziging op de volgende pagina.",
+            "emailCanNoLongerOpen": "{email} kan het portaal niet meer openen.",
+            "weEmailedEmailThePortal": "We hebben {email} de portaallink gemaild.",
+            "emailIsntSetUpOn": "E-mail is niet ingesteld op deze server: stuur ze de portaallink zelf.",
+            "foldersUpdated": "Mappen bijgewerkt",
+            "clientRemoved": "Klant verwijderd",
+            "invitationSent": "Uitnodiging verzonden",
+            "clientAdded": "Klant toegevoegd"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "Accent {accent}",
+            "noAccentColor": "Geen accentkleur",
+            "portalBrandingSaved": "Portaalbranding opgeslagen"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "Sla een thema op met je logo en kleuren",
         "inviteATeammate": "Nodig een teamgenoot uit",
         "connectACustomDomain": "Koppel een eigen domein"
+      },
+      "helpLinks": {
+        "docs": "Docs",
+        "help": "Helpcentrum",
+        "changelog": "Wat is er nieuw",
+        "support": "Contact met support"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "Deze deelnamelink werkt niet meer",
         "youreAlreadyAMemberOf": "Je bent al lid van {name}.",
         "youreAlreadyIn": "Je bent er al in",
-        "joinName": "Word lid van {name}"
+        "joinName": "Word lid van {name}",
+        "goToDashboard": "Naar dashboard"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "Gebruik je eigen domein voor je korte links.",
         "teamTitle": "Nodig je team uit",
         "teamBody": "Deel codes, pagina’s en opgeslagen thema’s met teamgenoten."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "Dashboard",
+      "workspaceSettings": "Workspace-instellingen",
+      "customDomains": "Eigen domeinen",
+      "planAndUsage": "Abonnement en gebruik",
+      "team": "Team",
+      "webhooks": "Webhooks",
+      "webhookDeliveries": "Webhook-leveringen",
+      "apiKeysAndApps": "API-sleutels en apps",
+      "newOauthApp": "Nieuwe OAuth-app",
+      "oauthApp": "OAuth-app",
+      "home": "Home",
+      "files": "Bestanden",
+      "barcodes": "Barcodes",
+      "barcode": "Barcode",
+      "chooseCodesToKeep": "Kies welke codes je bewaart",
+      "qrCode": "QR-code",
+      "useWithNfc": "Gebruiken met NFC",
+      "changeType": "Type wijzigen",
+      "importCodes": "QR-codes importeren uit CSV",
+      "pages": "Pagina’s",
+      "editPage": "Pagina bewerken",
+      "formResponses": "Formulierreacties",
+      "themes": "Thema’s",
+      "analytics": "Analyses",
+      "settings": "Instellingen",
+      "authorizedApps": "Geautoriseerde apps",
+      "inviteFriends": "Vrienden uitnodigen",
+      "affiliateProgram": "Partnerprogramma",
+      "profileAndSecurity": "Profiel en beveiliging",
+      "notifications": "Meldingen",
+      "joinWorkspace": "Deelnemen aan een werkruimte",
+      "teamInvitation": "Teamuitnodiging",
+      "authorizeApp": "App autoriseren",
+      "dynamicQrCodes": "Dynamische QR-codes",
+      "clientPortal": "Klantenportaal"
+    },
+    "publicStats": {
+      "qrdxHome": "QRdx-startpagina",
+      "scanReport": "Scanrapport",
+      "publicScanAnalytics": "Openbare scananalyses",
+      "dateRange": "Periode",
+      "allTime": "Altijd",
+      "rangeDays": "{days, plural, one {# dag} other {# dagen}}",
+      "scansAllTime": "Scans, altijd",
+      "scansLastDays": "Scans, laatste {days, plural, one {# dag} other {# dagen}}",
+      "uniqueVisitors": "Unieke bezoekers",
+      "since": "Sinds {since, date, medium}",
+      "lastDays": "Laatste {days, plural, one {# dag} other {# dagen}}",
+      "scansOverTime": "Scans in de tijd",
+      "scansPerSince": {
+        "day": "Scans per dag, sinds {since, date, medium} (UTC)",
+        "week": "Scans per week, sinds {since, date, medium} (UTC)",
+        "month": "Scans per maand, sinds {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "Scans per dag, laatste {days, plural, one {# dag} other {# dagen}} (UTC)",
+      "unknown": "Onbekend",
+      "noScansInThisPeriod": "Geen scans in deze periode",
+      "topCountries": "Topland­en",
+      "devices": {
+        "mobile": "Mobiel",
+        "tablet": "Tablet",
+        "desktop": "Desktop",
+        "other": "Overig"
+      },
+      "devicesTitle": "Apparaten",
+      "directScan": "Directe scan",
+      "referrers": "Verwijzers",
+      "eachVisitorCountsOnce": "Elke bezoeker telt één keer per dag. Code gemaakt op {created, date, medium}.",
+      "madeWithQrdx": "Gemaakt met <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "Te veel verzoeken",
+        "thisPageWasOpenedALot": "Deze pagina is in korte tijd vaak geopend. Probeer het over een minuut opnieuw.",
+        "notFound": "Niet gevonden",
+        "scanAnalytics": "{name}: scananalyse"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "Upgrade naar {value}",
       "upgrade": "Upgraden"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "Scanner",
+      "title": "Scan QR-codes en barcodes online",
+      "description": "Gebruik je camera of een afbeelding en zie waar een link naartoe gaat voordat hij opent.",
+      "footer": "Gratis · Geen app · Geen account nodig"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "Ontwerp een QR-code met een prompt",
+      "description": "Zeg wat de code moet openen en hoe hij eruit moet zien. De AI controleert de scanscore en past het ontwerp aan tot het Great is.",
+      "footer": "Gratis accounts bevatten {limit, number} AI-verzoeken per maand"
+    },
+    "aiArt": {
+      "label": "AI-kunst",
+      "title": "Scanbare AI-kunst met QR-code",
+      "description": "Maak van een link kunst met {model}: {count, number} stijlen, stuk voor stuk gecontroleerd op scanbaarheid.",
+      "footer": "Gratis accounts krijgen er {count, number} per maand"
+    },
+    "qrArt": {
+      "label": "QR-kunst",
+      "title": "QR-codekunst van je logo of een foto",
+      "description": "Verwerk een logo of foto in een scanbare vector-QR-code in de Playground. Exporteer als SVG, PDF of EPS."
+    },
+    "mcp": {
+      "label": "MCP server",
+      "title": "QR-codes vanuit Claude, ChatGPT en Cursor",
+      "description": "Een gratis MCP server voor QR-codes in je eigen stijl, Wi-Fi, vCard en meer.",
+      "footer": "Gratis · Open source · Geen account of API-sleutel"
+    },
+    "playground": {
+      "label": "Ontwerper",
+      "title": "Ontwerp je eigen QR-code",
+      "description": "Logo, kleuren, verlopen, puntpatronen en kaders. Download als PNG, SVG, PDF, EPS of TIFF."
     }
   }
 }

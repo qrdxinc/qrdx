@@ -285,7 +285,7 @@ Open an issue first, so two people don't start the same language. A new language
 4. `apps/app/messages/glossary.json` (optional): the language's fixed terms under `fixed`, such as the Free plan's name, and its tone under `register`.
 5. Two copies of the language list that run without the package: `LOCALES` in `apps/native/scripts/messages.mjs` (the scanner app's catalogs) and `TRANSLATED_SEGMENTS` in `scripts/notify-search-engines.mjs`. Tests fail until both match the config.
 
-The QR code and barcode generators the marketing site serves in other languages stay English in a new language until the site has translations for it: their translated URLs (`/nl/qr-code-generator`) redirect to the English page until the language is added to `SITE_LOCALES` in `packages/i18n/paths.ts`, which happens with the site's own change.
+The QR code and barcode generators the marketing site serves in other languages stay English in a new language until the site has translations for it: their translated URLs (`/nl/qr-code-generator`) redirect to the English page until the language is added to `SITE_LOCALES` in `packages/i18n/paths.ts` and to the site's groups in `packages/next-config/site-zone.ts`. Add it there only once the live site serves the language.
 
 Routes, the language menu, `<html lang>` and `<html dir>`, page metadata and the sitemap read the config, so nothing else needs editing. A right-to-left language (`dir: "rtl"`) mirrors by itself, emails included (see "Right to left" below). A script that Mona Sans doesn't cover needs a face: Arabic's is in `apps/app/lib/fonts.ts`, with a `:lang(ar)` line in `apps/app/styles/styles.css` that puts it in the stack only on Arabic pages. Hebrew uses the system's face.
 

@@ -39,14 +39,6 @@ export const IMPORT_FIELDS = [
 ] as const;
 export type ImportField = (typeof IMPORT_FIELDS)[number];
 
-export const IMPORT_FIELD_LABELS: Record<ImportField, string> = {
-  destination: "Destination URL",
-  title: "Title",
-  folder: "Folder",
-  tags: "Tags",
-  slug: "Slug",
-};
-
 const ALIASES: Record<ImportField, RegExp> = {
   destination:
     /^(destination|destination[ _-]?url|url|link|long[ _-]?url|target|redirect)$/i,

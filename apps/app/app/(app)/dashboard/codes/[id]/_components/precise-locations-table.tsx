@@ -22,14 +22,11 @@ export interface PreciseLocationRow {
 
 type SortKey = "count" | "accuracy" | "last";
 
-const COLUMNS: { key: SortKey; label: string; className: string }[] = [
-  { key: "count", label: "Scans", className: "text-end" },
-  {
-    key: "accuracy",
-    label: "Accuracy",
-    className: "hidden text-end sm:table-cell",
-  },
-  { key: "last", label: "Last scan", className: "text-end" },
+// Labels: preciseLocationsTable.columns.<key> in messages/en.json.
+const COLUMNS: { key: SortKey; className: string }[] = [
+  { key: "count", className: "text-end" },
+  { key: "accuracy", className: "hidden text-end sm:table-cell" },
+  { key: "last", className: "text-end" },
 ];
 
 const PAGE = 10;
@@ -108,7 +105,7 @@ export function PreciseLocationsTable({
                       onClick={() => toggle(column.key)}
                       type="button"
                     >
-                      {column.label}
+                      {t(`columns.${column.key}`)}
                       <Arrow
                         aria-hidden="true"
                         className={cn("size-3", !active && "opacity-0")}
