@@ -8,8 +8,8 @@ import { AISendButton } from "@/components/editor/ai/ai-send-button";
 import { AlertBanner } from "@/components/editor/ai/alert-banner";
 import { EnhancePromptButton } from "@/components/editor/ai/enhance-prompt-button";
 import { ImageUploader } from "@/components/editor/ai/image-uploader";
-import { COMPOSER_PLACEHOLDERS } from "@/components/editor/ai/prompt-suggestions";
 import { ShineBorder } from "@/components/editor/ai/shine-border";
+import { useComposerPlaceholders } from "@/components/editor/ai/use-composer-placeholders";
 import ThemePresetSelect from "@/components/editor/qr-preset-select";
 import { useAIChatForm } from "@/lib/hooks/use-ai-chat-form";
 import { useAIEnhancePrompt } from "@/lib/hooks/use-ai-enhance-prompt";
@@ -27,6 +27,7 @@ export function AIChatForm({
   onCancelThemeGeneration: () => void;
 }) {
   const t = useTranslations("ai.chat.aiChatForm");
+  const placeholders = useComposerPlaceholders();
   const {
     editorContentDraft,
     handleContentChange,
@@ -130,7 +131,7 @@ export function AIChatForm({
           textareaKey={editorContentDraft ? "with-draft" : "no-draft"}
           externalEditorContent={enhancedPromptAsJsonContent}
           isStreamingContent={isEnhancingPrompt}
-          placeholders={COMPOSER_PLACEHOLDERS}
+          placeholders={placeholders}
         />
 
         <div className="flex items-center justify-between gap-2">

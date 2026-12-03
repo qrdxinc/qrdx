@@ -85,7 +85,18 @@
       "ko": "무료",
       "zh-Hans": "免费版",
       "id": "Gratis",
-      "hi": "फ़्री"
+      "hi": "फ़्री",
+      "ar": "مجاني",
+      "tr": "Ücretsiz",
+      "ru": "Бесплатный",
+      "nl": "Gratis",
+      "pl": "Darmowy",
+      "vi": "Miễn phí",
+      "th": "ฟรี",
+      "zh-Hant": "免費版",
+      "uk": "Безкоштовний",
+      "ms": "Percuma",
+      "he": "חינמי"
     },
     "Never-Hostage Guarantee": {
       "es": "Garantía Never-Hostage",
@@ -97,7 +108,18 @@
       "ko": "Never-Hostage 보장",
       "zh-Hans": "Never-Hostage 保障",
       "id": "Jaminan Never-Hostage",
-      "hi": "Never-Hostage गारंटी"
+      "hi": "Never-Hostage गारंटी",
+      "ar": "ضمان Never-Hostage",
+      "tr": "Never-Hostage Garantisi",
+      "ru": "Гарантия Never-Hostage",
+      "nl": "Never-Hostage-garantie",
+      "pl": "Gwarancja Never-Hostage",
+      "vi": "Cam kết Never-Hostage",
+      "th": "การรับประกัน Never-Hostage",
+      "zh-Hant": "Never-Hostage 保障",
+      "uk": "Гарантія Never-Hostage",
+      "ms": "Jaminan Never-Hostage",
+      "he": "התחייבות Never-Hostage"
     },
     "dynamic QR code": {
       "es": "código QR dinámico",
@@ -109,7 +131,18 @@
       "ko": "동적 QR 코드",
       "zh-Hans": "动态二维码",
       "id": "kode QR dinamis",
-      "hi": "डायनेमिक QR कोड"
+      "hi": "डायनेमिक QR कोड",
+      "ar": "رمز QR ديناميكي",
+      "tr": "dinamik QR kod",
+      "ru": "динамический QR-код",
+      "nl": "dynamische QR-code",
+      "pl": "dynamiczny kod QR",
+      "vi": "mã QR động",
+      "th": "QR Code แบบไดนามิก",
+      "zh-Hant": "動態 QR 碼",
+      "uk": "динамічний QR-код",
+      "ms": "kod QR dinamik",
+      "he": "קוד QR דינמי"
     },
     "static QR code": {
       "es": "código QR estático",
@@ -121,7 +154,18 @@
       "ko": "정적 QR 코드",
       "zh-Hans": "静态二维码",
       "id": "kode QR statis",
-      "hi": "स्टैटिक QR कोड"
+      "hi": "स्टैटिक QR कोड",
+      "ar": "رمز QR ثابت",
+      "tr": "statik QR kod",
+      "ru": "статический QR-код",
+      "nl": "statische QR-code",
+      "pl": "statyczny kod QR",
+      "vi": "mã QR tĩnh",
+      "th": "QR Code แบบคงที่",
+      "zh-Hant": "靜態 QR 碼",
+      "uk": "статичний QR-код",
+      "ms": "kod QR statik",
+      "he": "קוד QR סטטי"
     },
     "hosted page": {
       "es": "página alojada",
@@ -133,7 +177,18 @@
       "ko": "호스팅 페이지",
       "zh-Hans": "托管页面",
       "id": "halaman yang di-hosting",
-      "hi": "होस्टेड पेज"
+      "hi": "होस्टेड पेज",
+      "ar": "صفحة مستضافة",
+      "tr": "barındırılan sayfa",
+      "ru": "размещённая страница",
+      "nl": "gehoste pagina",
+      "pl": "hostowana strona",
+      "vi": "trang được lưu trữ",
+      "th": "หน้าเว็บที่โฮสต์",
+      "zh-Hant": "託管頁面",
+      "uk": "розміщена сторінка",
+      "ms": "halaman dihoskan",
+      "he": "דף מתארח"
     },
     "dashboard": {
       "es": "panel",
@@ -145,7 +200,18 @@
       "ko": "대시보드",
       "zh-Hans": "控制台",
       "id": "dasbor",
-      "hi": "डैशबोर्ड"
+      "hi": "डैशबोर्ड",
+      "ar": "لوحة التحكم",
+      "tr": "panel",
+      "ru": "панель управления",
+      "nl": "dashboard",
+      "pl": "panel",
+      "vi": "bảng điều khiển",
+      "th": "แดชบอร์ด",
+      "zh-Hant": "儀表板",
+      "uk": "панель керування",
+      "ms": "papan pemuka",
+      "he": "לוח בקרה"
     },
     "scan": {
       "es": "escaneo",
@@ -157,7 +223,18 @@
       "ko": "스캔",
       "zh-Hans": "扫描",
       "id": "pemindaian",
-      "hi": "स्कैन"
+      "hi": "स्कैन",
+      "ar": "مسح",
+      "tr": "tarama",
+      "ru": "сканирование",
+      "nl": "scan",
+      "pl": "skan",
+      "vi": "lượt quét",
+      "th": "การสแกน",
+      "zh-Hant": "掃描",
+      "uk": "сканування",
+      "ms": "imbasan",
+      "he": "סריקה"
     },
     "bookmark (keeping a community item to find it again; never translate it as save or saved)": {
       "es": "marcador",
@@ -169,7 +246,18 @@
       "ko": "북마크",
       "zh-Hans": "收藏",
       "id": "bookmark",
-      "hi": "बुकमार्क"
+      "hi": "बुकमार्क",
+      "ar": "إشارة مرجعية",
+      "tr": "yer işareti",
+      "ru": "закладка",
+      "nl": "bladwijzer",
+      "pl": "zakładka",
+      "vi": "dấu trang",
+      "th": "บุ๊กมาร์ก",
+      "zh-Hant": "收藏",
+      "uk": "закладка",
+      "ms": "penanda halaman",
+      "he": "סימנייה"
     },
     "QR code": {
       "hi": "QR कोड"
@@ -184,7 +272,18 @@
       "ko": "동결",
       "zh-Hans": "冻结",
       "id": "dibekukan",
-      "hi": "फ़्रीज़"
+      "hi": "फ़्रीज़",
+      "ar": "مجمّد",
+      "tr": "dondurulmuş",
+      "ru": "заморожен",
+      "nl": "bevroren",
+      "pl": "zamrożony",
+      "vi": "bị đóng băng",
+      "th": "ถูกแช่แข็ง",
+      "zh-Hant": "凍結",
+      "uk": "заморожений",
+      "ms": "dibekukan",
+      "he": "מוקפא"
     }
   },
   "register": {
@@ -197,7 +296,18 @@
     "ko": "Polite 합니다/해요 style consistent within a string; 해요체 for UI labels and buttons.",
     "zh-Hans": "Simplified Chinese for mainland China and Singapore. Full-width punctuation. Call a QR code 二维码.",
     "id": "Standard Indonesian, friendly \"Anda\".",
-    "hi": "Simple, everyday Hindi in Devanagari. Keep common English tech words (link, app, download) in English or their usual Hindi transliteration where Indians would. A QR code is always QR कोड in a Hindi sentence (QR codes too), never QR code; names and labels quoted in English keep it as they are (QR Code Monkey, Swiss QR Code, the Edit QR code button, Make QR code)."
+    "hi": "Simple, everyday Hindi in Devanagari. Keep common English tech words (link, app, download) in English or their usual Hindi transliteration where Indians would. A QR code is always QR कोड in a Hindi sentence (QR codes too), never QR code; names and labels quoted in English keep it as they are (QR Code Monkey, Swiss QR Code, the Edit QR code button, Make QR code).",
+    "ar": "Modern Standard Arabic, clear and neutral, addressing the reader directly (masculine as the generic default; prefer neutral phrasings and verbal nouns for buttons and labels). Arabic punctuation (، ؛ ؟). Numbers stay in Western digits exactly as the English writes them. The page is right-to-left: keep Latin product names, placeholders and tags as they are.",
+    "tr": "Standard Turkish, polite \"siz\" forms, friendly. Keep buttons short. Respect Turkish case rules for i/İ and ı/I.",
+    "ru": "Standard Russian, polite \"вы\" (lowercase). Russian quotation marks «…». Keep buttons short: imperative or infinitive verbs as Russian software uses them.",
+    "nl": "Standard Dutch, informal \"je\" as in Dutch software marketing. Keep buttons short.",
+    "pl": "Standard Polish, informal second person (ty forms) as Polish software marketing uses it. Polish quotation marks „…”. Keep buttons short.",
+    "vi": "Standard Vietnamese, friendly and polite, addressing the reader as \"bạn\". Full diacritics always.",
+    "th": "Standard Thai, polite and friendly, with no ครับ/ค่ะ particles in UI labels or buttons. Keep common tech words (QR Code, link, app) in English where Thai software does. No spaces between Thai words; a space only between phrases or sentences as Thai writes them.",
+    "zh-Hant": "Traditional Chinese for Taiwan (also read in Hong Kong), using Taiwanese vocabulary (程式, 網站, 檔案, 設定, 帳號, 登入, 下載). Full-width punctuation and 「」 quotation marks. Call a QR code QR 碼. Never Simplified characters or mainland terms (二维码, 账号, 设置, 视频).",
+    "uk": "Standard Ukrainian, polite \"ви\" (lowercase). Ukrainian quotation marks «…». Never Russian words or spellings. Keep buttons short.",
+    "ms": "Standard Malaysian Malay (Bahasa Melayu, not Indonesian), friendly \"anda\". Malaysian vocabulary (kod, muat turun, tetapan, akaun, imbas, kata laluan), never Indonesian (unduh, pengaturan, akun, pindai, kata sandi).",
+    "he": "Modern Hebrew without niqqud, clear and neutral, addressing the reader in the masculine as the generic default; prefer infinitives for buttons and labels. The page is right-to-left: keep Latin product names, placeholders and tags as they are."
   },
   "rules": [
     "Translate meaning, not words. Natural marketing copy a native speaker would write, but no new claims: never add a feature, number, promise or adjective the English doesn't make.",

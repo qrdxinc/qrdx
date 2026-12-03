@@ -1,0 +1,2870 @@
+{
+  "3a78695388b3": {
+    "source": "Home",
+    "text": "Главная",
+    "status": "machine",
+    "context": "appNav.main.main.items.0.label"
+  },
+  "e0d1d308a679": {
+    "source": "Codes",
+    "text": "Коды",
+    "status": "machine",
+    "context": "appNav.main.main.items.1.label"
+  },
+  "78cc9c75d90e": {
+    "source": "Pages & forms",
+    "text": "Страницы и формы",
+    "status": "machine",
+    "context": "appNav.main.main.items.2.label"
+  },
+  "94c116ee118a": {
+    "source": "Analytics",
+    "text": "Аналитика",
+    "status": "machine",
+    "context": "appNav.main.main.items.3.label"
+  },
+  "eb409b2f71a8": {
+    "source": "Barcodes",
+    "text": "Штрихкоды",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
+  "dc20b3d5d2cd": {
+    "source": "Library",
+    "text": "Библиотека",
+    "status": "machine",
+    "context": "appNav.main.library.label"
+  },
+  "abc7e9892806": {
+    "source": "Files",
+    "text": "Файлы",
+    "status": "machine",
+    "context": "appNav.main.library.items.0.label"
+  },
+  "43ae3265b99f": {
+    "source": "Themes",
+    "text": "Темы",
+    "status": "machine",
+    "context": "appNav.main.library.items.1.label"
+  },
+  "87bb59ba2f92": {
+    "source": "Workspace",
+    "text": "Рабочее пространство",
+    "status": "machine",
+    "context": "appNav.settings.workspace.label"
+  },
+  "c910d474dcd7": {
+    "source": "General",
+    "text": "Общие",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.0.label"
+  },
+  "9556e350ef76": {
+    "source": "Plan & usage",
+    "text": "Тариф и использование",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.1.label"
+  },
+  "5985039f106d": {
+    "source": "Team",
+    "text": "Команда",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.2.label"
+  },
+  "a26687bd738a": {
+    "source": "Client portal",
+    "text": "Клиентский портал",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.3.label"
+  },
+  "dc273117482b": {
+    "source": "Connections",
+    "text": "Подключения",
+    "status": "machine",
+    "context": "appNav.settings.connections.label"
+  },
+  "ced67718ea0f": {
+    "source": "Domains",
+    "text": "Домены",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.0.label"
+  },
+  "3bc44ac28dcd": {
+    "source": "Single sign-on",
+    "text": "Единый вход",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.1.label"
+  },
+  "45808d75bf89": {
+    "source": "Webhooks",
+    "text": "Вебхуки",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.2.label"
+  },
+  "1238cef73b97": {
+    "source": "API keys & apps",
+    "text": "API-ключи и приложения",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.3.label"
+  },
+  "e4d36f9a4e22": {
+    "source": "Audit log",
+    "text": "Журнал аудита",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.4.label"
+  },
+  "7e1b0d5641f2": {
+    "source": "Account",
+    "text": "Аккаунт",
+    "status": "machine",
+    "context": "appNav.settings.account.label"
+  },
+  "07877769c55c": {
+    "source": "Profile & security",
+    "text": "Профиль и безопасность",
+    "status": "machine",
+    "context": "appNav.settings.account.items.0.label"
+  },
+  "66962f72a088": {
+    "source": "Preferences",
+    "text": "Настройки",
+    "status": "machine",
+    "context": "appNav.settings.account.items.1.label"
+  },
+  "788011833a5a": {
+    "source": "Notifications",
+    "text": "Уведомления",
+    "status": "machine",
+    "context": "appNav.settings.account.items.2.label"
+  },
+  "090512d93fcc": {
+    "source": "Integrations",
+    "text": "Интеграции",
+    "status": "machine",
+    "context": "appNav.settings.account.items.3.label"
+  },
+  "c3ecd1b4dd0e": {
+    "source": "Authorized apps",
+    "text": "Авторизованные приложения",
+    "status": "machine",
+    "context": "appNav.settings.account.items.4.label"
+  },
+  "59afe47d9d37": {
+    "source": "Rewards",
+    "text": "Награды",
+    "status": "machine",
+    "context": "appNav.settings.rewards.label"
+  },
+  "2614b42d8452": {
+    "source": "Invite friends",
+    "text": "Пригласить друзей",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.0.label"
+  },
+  "ce78cb6655b7": {
+    "source": "Affiliate program",
+    "text": "Партнёрская программа",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.1.label"
+  },
+  "67b696468610": {
+    "source": "Dashboard",
+    "text": "Панель управления",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.title"
+  },
+  "64a7994c6feb": {
+    "source": "codes",
+    "text": "коды",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.1.area"
+  },
+  "bfa062de040f": {
+    "source": "pages",
+    "text": "страницы",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.2.area"
+  },
+  "cde0fb0dec14": {
+    "source": "settings",
+    "text": "настройки",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.area"
+  },
+  "74a883a037bc": {
+    "source": "Settings",
+    "text": "Настройки",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.label"
+  },
+  "2e2b6c46649f": {
+    "source": "All codes",
+    "text": "Все коды",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.0.item.label"
+  },
+  "2cff9baabf56": {
+    "source": "Import",
+    "text": "Импорт",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.2.item.label"
+  },
+  "903542125c00": {
+    "source": "All pages",
+    "text": "Все страницы",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.pages.rows.0.item.label"
+  },
+  "8e9184c3b766": {
+    "source": "Start from a template",
+    "text": "Начать с шаблона",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.label"
+  },
+  "c4d7f1f792df": {
+    "source": "page-templates",
+    "text": "page-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.action"
+  },
+  "632a00fb54a6": {
+    "source": "Page templates",
+    "text": "Шаблоны страниц",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.label"
+  },
+  "2ee3a5483bd4": {
+    "source": "form-templates",
+    "text": "form-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.action"
+  },
+  "6ad7f7c0e2e4": {
+    "source": "Form templates",
+    "text": "Шаблоны форм",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.label"
+  },
+  "e7a241debad5": {
+    "source": "URL",
+    "text": "URL",
+    "status": "machine",
+    "context": "contentTypes.list.url.label"
+  },
+  "4473afd14cb9": {
+    "source": "Open any website or web page",
+    "text": "Открыть любой сайт или веб-страницу",
+    "status": "machine",
+    "context": "contentTypes.list.url.description"
+  },
+  "7b5cb3c7f705": {
+    "source": "Plain Text",
+    "text": "Простой текст",
+    "status": "machine",
+    "context": "contentTypes.list.text.label"
+  },
+  "b4e85fdf01c5": {
+    "source": "Show a short note or message",
+    "text": "Показать короткую заметку или сообщение",
+    "status": "machine",
+    "context": "contentTypes.list.text.description"
+  },
+  "969ccbd3cf63": {
+    "source": "Email",
+    "text": "Эл. почта",
+    "status": "machine",
+    "context": "contentTypes.list.email.label"
+  },
+  "41c3b7d764f3": {
+    "source": "Draft an email with a subject and body",
+    "text": "Составить письмо с темой и текстом",
+    "status": "machine",
+    "context": "contentTypes.list.email.description"
+  },
+  "63dceb8800b2": {
+    "source": "Phone",
+    "text": "Телефон",
+    "status": "machine",
+    "context": "contentTypes.list.phone.label"
+  },
+  "bbf50884e10f": {
+    "source": "Call a number with one tap",
+    "text": "Позвонить на номер одним касанием",
+    "status": "machine",
+    "context": "contentTypes.list.phone.description"
+  },
+  "40b601a10ca5": {
+    "source": "SMS",
+    "text": "SMS",
+    "status": "machine",
+    "context": "contentTypes.list.sms.label"
+  },
+  "8129c6e42c2a": {
+    "source": "Open a pre-filled text message",
+    "text": "Открыть готовое SMS-сообщение",
+    "status": "machine",
+    "context": "contentTypes.list.sms.description"
+  },
+  "6a40edf1fc87": {
+    "source": "WhatsApp",
+    "text": "WhatsApp",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.label"
+  },
+  "cc39c085735c": {
+    "source": "Start a WhatsApp chat with a message",
+    "text": "Начать чат в WhatsApp с сообщением",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.description"
+  },
+  "10df5f541da7": {
+    "source": "WiFi",
+    "text": "Wi-Fi",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.label"
+  },
+  "0c3e491ad9b7": {
+    "source": "Join a Wi-Fi network without typing",
+    "text": "Подключиться к сети Wi-Fi без ввода пароля",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.description"
+  },
+  "2b5c3d26721a": {
+    "source": "Contact",
+    "text": "Контакт",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.label"
+  },
+  "5ee17deb4ffb": {
+    "source": "Save your contact card to a phone",
+    "text": "Сохранить вашу визитку в телефон",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.description"
+  },
+  "15b61974b270": {
+    "source": "Location",
+    "text": "Место",
+    "status": "machine",
+    "context": "contentTypes.list.maps.label"
+  },
+  "63bd51938ca9": {
+    "source": "Open a place or directions in Maps",
+    "text": "Открыть место или маршрут в картах",
+    "status": "machine",
+    "context": "contentTypes.list.maps.description"
+  },
+  "d41f5b4977ee": {
+    "source": "Facebook",
+    "text": "Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.label"
+  },
+  "8a06e5f8ef9d": {
+    "source": "Open a Facebook page or profile",
+    "text": "Открыть страницу или профиль в Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.description"
+  },
+  "bad57ef7837c": {
+    "source": "Instagram",
+    "text": "Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.label"
+  },
+  "7af66c4bc9d9": {
+    "source": "Open an Instagram profile",
+    "text": "Открыть профиль в Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.description"
+  },
+  "eb0050f72303": {
+    "source": "Reddit",
+    "text": "Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.label"
+  },
+  "73d9e832dc15": {
+    "source": "Open a subreddit or Reddit profile",
+    "text": "Открыть сабреддит или профиль на Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.description"
+  },
+  "1bb6fcfbf136": {
+    "source": "TikTok",
+    "text": "TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.label"
+  },
+  "cd29fe404136": {
+    "source": "Open a TikTok profile",
+    "text": "Открыть профиль в TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.description"
+  },
+  "3a409cda219d": {
+    "source": "Twitter / X",
+    "text": "Twitter / X",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.label"
+  },
+  "65e335f23f7f": {
+    "source": "Open an X (Twitter) profile",
+    "text": "Открыть профиль в X (Twitter)",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.description"
+  },
+  "dd84425b72da": {
+    "source": "LinkedIn",
+    "text": "LinkedIn",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.label"
+  },
+  "a95b9305d767": {
+    "source": "Open a LinkedIn profile or company page",
+    "text": "Открыть профиль или страницу компании в LinkedIn",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.description"
+  },
+  "fb7accfff8c6": {
+    "source": "YouTube",
+    "text": "YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.label"
+  },
+  "81dfe5941ed0": {
+    "source": "Open a YouTube channel or video",
+    "text": "Открыть канал или видео на YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.description"
+  },
+  "78dfd4d79bda": {
+    "source": "Pinterest",
+    "text": "Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.label"
+  },
+  "dfd9caf97fa7": {
+    "source": "Open a Pinterest profile",
+    "text": "Открыть профиль в Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.description"
+  },
+  "4eb2ce09b54c": {
+    "source": "Snapchat",
+    "text": "Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.label"
+  },
+  "b5ce116c6f18": {
+    "source": "Add you as a friend on Snapchat",
+    "text": "Добавить вас в друзья в Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.description"
+  },
+  "3e42e385075b": {
+    "source": "Threads",
+    "text": "Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.label"
+  },
+  "0a672d38b9af": {
+    "source": "Open a Threads profile",
+    "text": "Открыть профиль в Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.description"
+  },
+  "9c26139ca220": {
+    "source": "UPI Payment",
+    "text": "Платёж UPI",
+    "status": "machine",
+    "context": "contentTypes.list.upi.label"
+  },
+  "16def4a4f56e": {
+    "source": "Get paid from any UPI app in India",
+    "text": "Получать оплату из любого приложения UPI в Индии",
+    "status": "machine",
+    "context": "contentTypes.list.upi.description"
+  },
+  "ab8a4f6bb84d": {
+    "source": "PayPal",
+    "text": "PayPal",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.label"
+  },
+  "edbafd65d55b": {
+    "source": "Get paid with a PayPal.me link",
+    "text": "Получать оплату по ссылке PayPal.me",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.description"
+  },
+  "338c536466d8": {
+    "source": "Google Review",
+    "text": "Отзыв Google",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.label"
+  },
+  "436c48b655f2": {
+    "source": "Ask customers for a Google review",
+    "text": "Попросить клиентов оставить отзыв в Google",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.description"
+  },
+  "a1593ecc5a13": {
+    "source": "Venmo",
+    "text": "Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.label"
+  },
+  "4b6f2fb13a28": {
+    "source": "Request money on Venmo",
+    "text": "Запросить деньги в Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.description"
+  },
+  "7005c0064bda": {
+    "source": "Spotify",
+    "text": "Spotify",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.label"
+  },
+  "c6a63235a8dc": {
+    "source": "Play a song, album, playlist or podcast",
+    "text": "Воспроизвести песню, альбом, плейлист или подкаст",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.description"
+  },
+  "b4056df6691f": {
+    "source": "Bitcoin",
+    "text": "Bitcoin",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.label"
+  },
+  "e67cd215efb8": {
+    "source": "Receive Bitcoin to your wallet",
+    "text": "Получать Bitcoin на ваш кошелёк",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.description"
+  },
+  "a13bebeb57e1": {
+    "source": "Ethereum",
+    "text": "Ethereum",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.label"
+  },
+  "6c0ebe263a4f": {
+    "source": "Receive ETH to your wallet",
+    "text": "Получать ETH на ваш кошелёк",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.description"
+  },
+  "d9bc2c875a30": {
+    "source": "Etsy",
+    "text": "Etsy",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.label"
+  },
+  "bb8ed82e85a8": {
+    "source": "Open your Etsy shop",
+    "text": "Открыть ваш магазин на Etsy",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.description"
+  },
+  "34af43e8f247": {
+    "source": "Dub",
+    "text": "Dub",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.label"
+  },
+  "a5a865ee3833": {
+    "source": "Use a Dub short link with its analytics",
+    "text": "Короткая ссылка Dub с её аналитикой",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.description"
+  },
+  "915ef4bad59a": {
+    "source": "Google Drive",
+    "text": "Google Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.label"
+  },
+  "e61168c0f91d": {
+    "source": "Share a Drive file or folder",
+    "text": "Поделиться файлом или папкой Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.description"
+  },
+  "4cecc708584f": {
+    "source": "Attendance",
+    "text": "Посещаемость",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.label"
+  },
+  "67f5f288d26a": {
+    "source": "Check people in with a Google Form",
+    "text": "Отмечать присутствие через Google Form",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.description"
+  },
+  "49d2dc07acd9": {
+    "source": "Amazon",
+    "text": "Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.label"
+  },
+  "d3d1f53cf2cc": {
+    "source": "Open an Amazon product page",
+    "text": "Открыть страницу товара на Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.description"
+  },
+  "820763ae11ab": {
+    "source": "Flipkart",
+    "text": "Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.label"
+  },
+  "e7ec6e993e01": {
+    "source": "Open a Flipkart product page",
+    "text": "Открыть страницу товара на Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.description"
+  },
+  "68e3373a7f76": {
+    "source": "Cal.com",
+    "text": "Cal.com",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.label"
+  },
+  "69b2a1089f85": {
+    "source": "Let people book a meeting with you",
+    "text": "Дать возможность записаться к вам на встречу",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.description"
+  },
+  "fa7d3d951464": {
+    "source": "Pix",
+    "text": "Pix",
+    "status": "machine",
+    "context": "contentTypes.list.pix.label"
+  },
+  "7b46ff8a9488": {
+    "source": "Get paid by Pix from any Brazilian bank",
+    "text": "Получать оплату через Pix в любом банке Бразилии",
+    "status": "machine",
+    "context": "contentTypes.list.pix.description"
+  },
+  "2810ba148058": {
+    "source": "SEPA transfer",
+    "text": "Перевод SEPA",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.label"
+  },
+  "ede69d3649f9": {
+    "source": "Fill in a euro bank transfer (EPC)",
+    "text": "Заполнить банковский перевод в евро (EPC)",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.description"
+  },
+  "5c5af06729d3": {
+    "source": "PayNow",
+    "text": "PayNow",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.label"
+  },
+  "ce2ba3ad6a51": {
+    "source": "Get paid by PayNow in Singapore",
+    "text": "Получать оплату через PayNow в Сингапуре",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.description"
+  },
+  "a29179a6b7b9": {
+    "source": "PromptPay",
+    "text": "PromptPay",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.label"
+  },
+  "8bc2d937b480": {
+    "source": "Get paid by PromptPay in Thailand",
+    "text": "Получать оплату через PromptPay в Таиланде",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.description"
+  },
+  "d3f03ab05542": {
+    "source": "VietQR",
+    "text": "VietQR",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.label"
+  },
+  "95b3d658ac81": {
+    "source": "Get a bank transfer in Vietnam",
+    "text": "Получить банковский перевод во Вьетнаме",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.description"
+  },
+  "2105f7da1289": {
+    "source": "Cash App",
+    "text": "Cash App",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.label"
+  },
+  "5c2bdc3e7601": {
+    "source": "Get paid to your $Cashtag",
+    "text": "Получать оплату на ваш $Cashtag",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.description"
+  },
+  "dd53271a2e06": {
+    "source": "Revolut",
+    "text": "Revolut",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.label"
+  },
+  "5a94648461c3": {
+    "source": "Get paid with a revolut.me link",
+    "text": "Получать оплату по ссылке revolut.me",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.description"
+  },
+  "acdd1e734125": {
+    "source": "Telegram",
+    "text": "Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.label"
+  },
+  "31d202640cdc": {
+    "source": "Open a Telegram chat, channel or group",
+    "text": "Открыть чат, канал или группу в Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.description"
+  },
+  "1e9806e4227b": {
+    "source": "Signal",
+    "text": "Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.label"
+  },
+  "bd7c9436de24": {
+    "source": "Start a Signal chat",
+    "text": "Начать чат в Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.description"
+  },
+  "053bc65874ad": {
+    "source": "Discord",
+    "text": "Discord",
+    "status": "machine",
+    "context": "contentTypes.list.discord.label"
+  },
+  "b78506790d9a": {
+    "source": "Invite people to your Discord server",
+    "text": "Пригласить людей на ваш сервер Discord",
+    "status": "machine",
+    "context": "contentTypes.list.discord.description"
+  },
+  "81a0d84c9895": {
+    "source": "LINE",
+    "text": "LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.label"
+  },
+  "29209cbe493e": {
+    "source": "Add you as a friend on LINE",
+    "text": "Добавить вас в друзья в LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.description"
+  },
+  "4ed485c71401": {
+    "source": "Bluesky",
+    "text": "Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.label"
+  },
+  "6de0af21d365": {
+    "source": "Open a Bluesky profile",
+    "text": "Открыть профиль в Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.description"
+  },
+  "a53bdbbb43f0": {
+    "source": "Mastodon",
+    "text": "Mastodon",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.label"
+  },
+  "eda359459199": {
+    "source": "Open a Mastodon or fediverse profile",
+    "text": "Открыть профиль в Mastodon или федиверсе",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.description"
+  },
+  "a731a58c4cf3": {
+    "source": "Twitch",
+    "text": "Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.label"
+  },
+  "dd82e14a5114": {
+    "source": "Open a Twitch channel",
+    "text": "Открыть канал на Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.description"
+  },
+  "8506b11e2d83": {
+    "source": "SoundCloud",
+    "text": "SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.label"
+  },
+  "e51e2f69221b": {
+    "source": "Play a SoundCloud profile or track",
+    "text": "Слушать профиль или трек на SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.description"
+  },
+  "509c517ede79": {
+    "source": "Zoom",
+    "text": "Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.label"
+  },
+  "0632cec7498a": {
+    "source": "Join a Zoom meeting",
+    "text": "Войти в конференцию Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.description"
+  },
+  "78aeb390abbc": {
+    "source": "Google Meet",
+    "text": "Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.label"
+  },
+  "8370d59ec070": {
+    "source": "Join a Google Meet call",
+    "text": "Присоединиться к звонку Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.description"
+  },
+  "302415affc9a": {
+    "source": "Waze",
+    "text": "Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.label"
+  },
+  "8bc07b3a7635": {
+    "source": "Get directions in Waze",
+    "text": "Построить маршрут в Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.description"
+  },
+  "eaa4e0ba3c89": {
+    "source": "Litecoin",
+    "text": "Litecoin",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.label"
+  },
+  "449a6e9adfab": {
+    "source": "Receive Litecoin to your wallet",
+    "text": "Получать Litecoin на свой кошелёк",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.description"
+  },
+  "bbc8f6fd09a9": {
+    "source": "Dogecoin",
+    "text": "Dogecoin",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.label"
+  },
+  "89da96767f06": {
+    "source": "Receive Dogecoin to your wallet",
+    "text": "Получать Dogecoin на свой кошелёк",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.description"
+  },
+  "8a9851255d67": {
+    "source": "Bitcoin Cash",
+    "text": "Bitcoin Cash",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.label"
+  },
+  "5dc3583c4af4": {
+    "source": "Receive Bitcoin Cash to your wallet",
+    "text": "Получать Bitcoin Cash на свой кошелёк",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.description"
+  },
+  "be4b0c384393": {
+    "source": "Solana",
+    "text": "Solana",
+    "status": "machine",
+    "context": "contentTypes.list.solana.label"
+  },
+  "5ac584ff8360": {
+    "source": "Receive SOL with Solana Pay",
+    "text": "Получать SOL через Solana Pay",
+    "status": "machine",
+    "context": "contentTypes.list.solana.description"
+  },
+  "089fe32a5314": {
+    "source": "Monero",
+    "text": "Monero",
+    "status": "machine",
+    "context": "contentTypes.list.monero.label"
+  },
+  "4e9dcf898cac": {
+    "source": "Receive Monero to your wallet",
+    "text": "Получать Monero на свой кошелёк",
+    "status": "machine",
+    "context": "contentTypes.list.monero.description"
+  },
+  "ca7e3d788516": {
+    "source": "MeCard",
+    "text": "MeCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.label"
+  },
+  "2b3ec917f669": {
+    "source": "Share a contact in a smaller code than a vCard",
+    "text": "Поделиться контактом в коде меньше, чем vCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.description"
+  },
+  "839a66ffef0c": {
+    "source": "Swiss QR-bill",
+    "text": "Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.label"
+  },
+  "5acf23932a9e": {
+    "source": "Make the payment code of a Swiss QR-bill",
+    "text": "Создать платёжный код для Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.description"
+  },
+  "f05f7394225e": {
+    "source": "QR Platba",
+    "text": "QR Platba",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.label"
+  },
+  "96af451632f6": {
+    "source": "Get paid by bank transfer in Czechia",
+    "text": "Получать банковские переводы в Чехии",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.description"
+  },
+  "1e73623015d3": {
+    "source": "Swish",
+    "text": "Swish",
+    "status": "machine",
+    "context": "contentTypes.list.swish.label"
+  },
+  "6d33f419943b": {
+    "source": "Get paid with Swish in Sweden",
+    "text": "Получать оплату через Swish в Швеции",
+    "status": "machine",
+    "context": "contentTypes.list.swish.description"
+  },
+  "1bb63743f5df": {
+    "source": "KHQR",
+    "text": "KHQR",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.label"
+  },
+  "110ded7f4f22": {
+    "source": "Get paid to a Bakong account in Cambodia",
+    "text": "Получайте платежи на счёт Bakong в Камбодже",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.description"
+  },
+  "41e68f2cdb38": {
+    "source": "Lightning",
+    "text": "Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.label"
+  },
+  "b053883a1717": {
+    "source": "Get paid in bitcoin over Lightning",
+    "text": "Платежи в биткоинах через Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.description"
+  },
+  "631ff8768671": {
+    "source": "XRP",
+    "text": "XRP",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.label"
+  },
+  "67b5cf5e6a50": {
+    "source": "Receive XRP to your wallet",
+    "text": "Получайте XRP на свой кошелёк",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.description"
+  },
+  "27df28946736": {
+    "source": "Cardano",
+    "text": "Cardano",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.label"
+  },
+  "958894402906": {
+    "source": "Receive ADA to your wallet",
+    "text": "Получайте ADA на свой кошелёк",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.description"
+  },
+  "ffafee3c0575": {
+    "source": "Tron",
+    "text": "Tron",
+    "status": "machine",
+    "context": "contentTypes.list.tron.label"
+  },
+  "6b6329dbda8d": {
+    "source": "Share your Tron address for TRX or USDT",
+    "text": "Поделитесь адресом Tron для TRX или USDT",
+    "status": "machine",
+    "context": "contentTypes.list.tron.description"
+  },
+  "1a4219fe5e60": {
+    "source": "TON",
+    "text": "TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.label"
+  },
+  "3d455c78ae36": {
+    "source": "Receive TON or USDT on TON",
+    "text": "Получайте TON или USDT в сети TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.description"
+  },
+  "9651c62eb76d": {
+    "source": "Stellar",
+    "text": "Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.label"
+  },
+  "001774bb1ca3": {
+    "source": "Receive XLM or USDC on Stellar",
+    "text": "Получайте XLM или USDC в сети Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.description"
+  },
+  "9a523eddafc6": {
+    "source": "Messenger",
+    "text": "Messenger",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.label"
+  },
+  "8bc2e9451ce0": {
+    "source": "Start a Messenger chat with you",
+    "text": "Начните с вами чат в Messenger",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.description"
+  },
+  "2db2c27ad99b": {
+    "source": "Viber",
+    "text": "Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.label"
+  },
+  "127559d99e2e": {
+    "source": "Open a Viber business chat or community",
+    "text": "Откройте бизнес-чат или сообщество в Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.description"
+  },
+  "216924fd2e69": {
+    "source": "KakaoTalk",
+    "text": "KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.label"
+  },
+  "b39f1ec3ccd1": {
+    "source": "Open a KakaoTalk open chat or channel",
+    "text": "Откройте открытый чат или канал в KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.description"
+  },
+  "8f9500d52394": {
+    "source": "Zalo",
+    "text": "Zalo",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.label"
+  },
+  "4847482adcf9": {
+    "source": "Open a Zalo Official Account or group",
+    "text": "Откройте Official Account или группу в Zalo",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.description"
+  },
+  "465047c17854": {
+    "source": "FaceTime",
+    "text": "FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.label"
+  },
+  "4f153691a034": {
+    "source": "Start a FaceTime call",
+    "text": "Начните звонок в FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.description"
+  },
+  "a7b52b269a23": {
+    "source": "Microsoft Teams",
+    "text": "Microsoft Teams",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.label"
+  },
+  "3d13b14cfef7": {
+    "source": "Join a Teams meeting or start a chat",
+    "text": "Присоединитесь к встрече в Teams или начните чат",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.description"
+  },
+  "382c1b2987d4": {
+    "source": "Webex",
+    "text": "Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.label"
+  },
+  "651115a0e158": {
+    "source": "Join a Webex meeting",
+    "text": "Присоединитесь к встрече в Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.description"
+  },
+  "f7b8dd5ece88": {
+    "source": "Calendly",
+    "text": "Calendly",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.label"
+  },
+  "b51ffd6c5b56": {
+    "source": "Let people book time with you",
+    "text": "Пусть люди записываются к вам на время",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.description"
+  },
+  "343856a7c4d7": {
+    "source": "Google Classroom",
+    "text": "Google Classroom",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.label"
+  },
+  "a0b88730be29": {
+    "source": "Invite students to a class",
+    "text": "Пригласить учеников в класс",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.description"
+  },
+  "7f607b65bde0": {
+    "source": "VK",
+    "text": "VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.label"
+  },
+  "4eb6770af4f6": {
+    "source": "Open a VK profile, page or group",
+    "text": "Открыть профиль, страницу или группу VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.description"
+  },
+  "5b16689ed91a": {
+    "source": "Weibo",
+    "text": "Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.label"
+  },
+  "5f9443faa00a": {
+    "source": "Open a Weibo profile",
+    "text": "Открыть профиль Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.description"
+  },
+  "3ce8b7c75edc": {
+    "source": "Tumblr",
+    "text": "Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.label"
+  },
+  "4e5c671bbb96": {
+    "source": "Open a Tumblr blog",
+    "text": "Открыть блог Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.description"
+  },
+  "8e588cd18774": {
+    "source": "Medium",
+    "text": "Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.label"
+  },
+  "34700bc18214": {
+    "source": "Open a Medium profile or story",
+    "text": "Открыть профиль или статью Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.description"
+  },
+  "8c339ec81c3e": {
+    "source": "Substack",
+    "text": "Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.label"
+  },
+  "5c84a14e63b0": {
+    "source": "Open a Substack newsletter",
+    "text": "Открыть рассылку Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.description"
+  },
+  "f911e414cf6b": {
+    "source": "GitHub",
+    "text": "GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.label"
+  },
+  "d61a83c4cae9": {
+    "source": "Open a GitHub profile or repository",
+    "text": "Открыть профиль или репозиторий GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.description"
+  },
+  "ad21424a84d7": {
+    "source": "Behance",
+    "text": "Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.label"
+  },
+  "6246bf5d9570": {
+    "source": "Open a Behance portfolio",
+    "text": "Открыть портфолио Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.description"
+  },
+  "61bce589e672": {
+    "source": "Dribbble",
+    "text": "Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.label"
+  },
+  "ee0902dedd27": {
+    "source": "Open a Dribbble portfolio",
+    "text": "Открыть портфолио Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.description"
+  },
+  "2339a2623267": {
+    "source": "Linktree",
+    "text": "Linktree",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.label"
+  },
+  "c36a62ec05ac": {
+    "source": "Open your Linktree page",
+    "text": "Открыть вашу страницу Linktree",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.description"
+  },
+  "eec736f63bbb": {
+    "source": "Patreon",
+    "text": "Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.label"
+  },
+  "d990a359dba9": {
+    "source": "Open a Patreon creator page",
+    "text": "Открыть страницу автора на Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.description"
+  },
+  "76c38e42cf40": {
+    "source": "Ko-fi",
+    "text": "Ko-fi",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.label"
+  },
+  "03f20f7907bc": {
+    "source": "Get tips on your Ko-fi page",
+    "text": "Получать чаевые на странице Ko-fi",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.description"
+  },
+  "50a0dd1c115d": {
+    "source": "Buy Me a Coffee",
+    "text": "Buy Me a Coffee",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.label"
+  },
+  "cb2d6fb0e8f2": {
+    "source": "Get tips on your Buy Me a Coffee page",
+    "text": "Получать чаевые на странице Buy Me a Coffee",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.description"
+  },
+  "3b00b32d64af": {
+    "source": "Apple Music",
+    "text": "Apple Music",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.label"
+  },
+  "d12f244b2b95": {
+    "source": "Play a song, album or playlist",
+    "text": "Воспроизвести песню, альбом или плейлист",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.description"
+  },
+  "6921a7cac539": {
+    "source": "YouTube Music",
+    "text": "YouTube Music",
+    "status": "machine",
+    "context": "contentTypes.list.youtube-music.label"
+  },
+  "40dd3b330ddf": {
+    "source": "Apple Podcasts",
+    "text": "Apple Podcasts",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.label"
+  },
+  "37ad409c6b53": {
+    "source": "Open a podcast or episode",
+    "text": "Открыть подкаст или выпуск",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.description"
+  },
+  "2faf9cfdecef": {
+    "source": "Amazon Music",
+    "text": "Amazon Music",
+    "status": "machine",
+    "context": "contentTypes.list.amazon-music.label"
+  },
+  "4997d093758b": {
+    "source": "Deezer",
+    "text": "Deezer",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.label"
+  },
+  "01bec391e74c": {
+    "source": "Play a track, album or playlist",
+    "text": "Воспроизвести трек, альбом или плейлист",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.description"
+  },
+  "0f622ac0d050": {
+    "source": "TIDAL",
+    "text": "TIDAL",
+    "status": "machine",
+    "context": "contentTypes.list.tidal.label"
+  },
+  "088f5f25925f": {
+    "source": "Bandcamp",
+    "text": "Bandcamp",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.label"
+  },
+  "892c3420832c": {
+    "source": "Open an artist, album or track",
+    "text": "Открыть исполнителя, альбом или трек",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.description"
+  },
+  "507e98c562e1": {
+    "source": "Google Docs",
+    "text": "Google Docs",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.label"
+  },
+  "5be83e1c47ff": {
+    "source": "Open a shared Google Doc",
+    "text": "Открыть общий Google Doc",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.description"
+  },
+  "f109802a741f": {
+    "source": "Google Sheets",
+    "text": "Google Sheets",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.label"
+  },
+  "2be210d8ffba": {
+    "source": "Open a shared spreadsheet",
+    "text": "Открыть общую таблицу",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.description"
+  },
+  "6da41d861102": {
+    "source": "Google Slides",
+    "text": "Google Slides",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.label"
+  },
+  "bfcf6a4e1f4f": {
+    "source": "Open a shared presentation",
+    "text": "Открыть общую презентацию",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.description"
+  },
+  "805259086913": {
+    "source": "Google Forms",
+    "text": "Google Forms",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.label"
+  },
+  "f151e09bdf83": {
+    "source": "Open a Google Form",
+    "text": "Открыть Google Form",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.description"
+  },
+  "7645f2073fc8": {
+    "source": "Microsoft Forms",
+    "text": "Microsoft Forms",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.label"
+  },
+  "715275c8faa6": {
+    "source": "Open a Microsoft Form",
+    "text": "Открыть Microsoft Form",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.description"
+  },
+  "73bcfe98830b": {
+    "source": "Notion",
+    "text": "Notion",
+    "status": "machine",
+    "context": "contentTypes.list.notion.label"
+  },
+  "66b41a05a1ff": {
+    "source": "Open a public Notion page",
+    "text": "Открыть публичную страницу Notion",
+    "status": "machine",
+    "context": "contentTypes.list.notion.description"
+  },
+  "2f73335c712c": {
+    "source": "Canva",
+    "text": "Canva",
+    "status": "machine",
+    "context": "contentTypes.list.canva.label"
+  },
+  "9b7356ae852d": {
+    "source": "Open a shared Canva design",
+    "text": "Открыть общий дизайн Canva",
+    "status": "machine",
+    "context": "contentTypes.list.canva.description"
+  },
+  "c4424d160bca": {
+    "source": "App Store",
+    "text": "App Store",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.label"
+  },
+  "ea863e47112e": {
+    "source": "Open an iPhone app's App Store page",
+    "text": "Открыть страницу приложения для iPhone в App Store",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.description"
+  },
+  "027b1684683a": {
+    "source": "Google Play",
+    "text": "Google Play",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.label"
+  },
+  "4e12b2035297": {
+    "source": "Open an Android app's Google Play page",
+    "text": "Открыть страницу приложения для Android в Google Play",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.description"
+  },
+  "d384fa236a1f": {
+    "source": "Tripadvisor",
+    "text": "Tripadvisor",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.label"
+  },
+  "5251ecd50939": {
+    "source": "Open your Tripadvisor listing",
+    "text": "Открыть вашу страницу на Tripadvisor",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.description"
+  },
+  "26abcb97dbdd": {
+    "source": "Trustpilot",
+    "text": "Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.label"
+  },
+  "cc1c9c901110": {
+    "source": "Ask customers for a Trustpilot review",
+    "text": "Попросить клиентов оставить отзыв на Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.description"
+  },
+  "893919d40bac": {
+    "source": "Yelp",
+    "text": "Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.label"
+  },
+  "6c9fe4ad62aa": {
+    "source": "Open your Yelp business page",
+    "text": "Откройте страницу вашего бизнеса на Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.description"
+  },
+  "1d927621f532": {
+    "source": "Airbnb",
+    "text": "Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.label"
+  },
+  "a33bb31179a5": {
+    "source": "Open an Airbnb listing or experience",
+    "text": "Откройте объявление или впечатление на Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.description"
+  },
+  "14bb3cc7d001": {
+    "source": "Booking.com",
+    "text": "Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.label"
+  },
+  "4ffbeae0492e": {
+    "source": "Open your Booking.com property page",
+    "text": "Откройте страницу вашего объекта на Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.description"
+  },
+  "f74c0be05e82": {
+    "source": "Calendar event",
+    "text": "Событие календаря",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.label"
+  },
+  "391b4900f8cd": {
+    "source": "Add an event to the scanner's calendar",
+    "text": "Добавьте событие в календарь того, кто сканирует",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.description"
+  },
+  "76327dec9ae3": {
+    "source": "Popular",
+    "text": "Популярные",
+    "status": "machine",
+    "context": "contentTypes.groups.popular.label"
+  },
+  "b307203708c8": {
+    "source": "Links & files",
+    "text": "Ссылки и файлы",
+    "status": "machine",
+    "context": "contentTypes.groups.links.label"
+  },
+  "9c4e1630ebb0": {
+    "source": "Contact & connect",
+    "text": "Контакты и связь",
+    "status": "machine",
+    "context": "contentTypes.groups.connect.label"
+  },
+  "7a781ff80909": {
+    "source": "Social & media",
+    "text": "Соцсети и медиа",
+    "status": "machine",
+    "context": "contentTypes.groups.social.label"
+  },
+  "b61fa44e6c70": {
+    "source": "Music & podcasts",
+    "text": "Музыка и подкасты",
+    "status": "machine",
+    "context": "contentTypes.groups.music.label"
+  },
+  "76f68a75f01e": {
+    "source": "Business",
+    "text": "Бизнес",
+    "status": "machine",
+    "context": "contentTypes.groups.business.label"
+  },
+  "632e1c583941": {
+    "source": "Payments",
+    "text": "Платежи",
+    "status": "machine",
+    "context": "contentTypes.groups.payments.label"
+  },
+  "df12b8f89b61": {
+    "source": "Crypto",
+    "text": "Крипто",
+    "status": "machine",
+    "context": "contentTypes.groups.crypto.label"
+  },
+  "b5b68f9d45ff": {
+    "source": "Shopping",
+    "text": "Покупки",
+    "status": "machine",
+    "context": "contentTypes.groups.shopping.label"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) — открытый стандарт, который позволяет ИИ-ассистентам пользоваться внешними инструментами. Подключите QRdx один раз, попросите QR-код обычными словами и получите изображение прямо в чате.",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "297a1a709219": {
+    "source": "Add the server",
+    "text": "Добавьте сервер",
+    "status": "machine",
+    "context": "mcp.steps.0.title"
+  },
+  "a6f01d2a53d1": {
+    "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
+    "text": "Одна команда или несколько строк конфигурации в Claude, Cursor, VS Code или любом другом приложении с поддержкой MCP. Без аккаунта и API-ключа.",
+    "status": "machine",
+    "context": "mcp.steps.0.body"
+  },
+  "d1fb89b70dcf": {
+    "source": "Ask your assistant",
+    "text": "Попросите ассистента",
+    "status": "machine",
+    "context": "mcp.steps.1.title"
+  },
+  "2daffec00b4d": {
+    "source": "In plain words: the link or details to encode, colors and shape. It picks the right QRdx tool.",
+    "text": "Обычными словами: ссылка или данные для кодирования, цвета и форма. Ассистент сам выберет нужный инструмент QRdx.",
+    "status": "machine",
+    "context": "mcp.steps.1.body"
+  },
+  "bdd0db52b187": {
+    "source": "Get a QR code back",
+    "text": "Получите QR-код",
+    "status": "machine",
+    "context": "mcp.steps.2.title"
+  },
+  "12cf56c91b9e": {
+    "source": "A PNG image in the chat, plus SVG, PNG, WebP, TIFF and EPS links ready for Markdown, HTML or print. Apps that support MCP Apps also show the code as a card you can save or open in the editor.",
+    "text": "Изображение PNG в чате, а также ссылки на SVG, PNG, WebP, TIFF и EPS, готовые для Markdown, HTML или печати. Приложения с поддержкой MCP Apps также показывают код в виде карточки, которую можно сохранить или открыть в редакторе.",
+    "status": "machine",
+    "context": "mcp.steps.2.body"
+  },
+  "113e5d053802": {
+    "source": "Design a QR code",
+    "text": "Создать дизайн QR-кода",
+    "status": "machine",
+    "context": "mcp.tools.0.title"
+  },
+  "f58610704fe0": {
+    "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
+    "text": "Любой тип содержимого (ссылка, Wi-Fi, контакт, платёж, соцсети и другое) в стиле, который выберет ваш ассистент: цвета и градиенты, формы, рамка с текстом или рамка из сообщества, обводка, значок логотипа. Можно начать со встроенной темы или элемента сообщества. Проверяет содержимое так же, как редактор, оценивает сканирование и исправляет стиль, пока оценка не станет «Отлично». Возвращает оценку, список изменений, JSON стиля, ссылку на Playground, PNG и SVG.",
+    "status": "machine",
+    "context": "mcp.tools.0.description"
+  },
+  "2a34be3a488d": {
+    "source": "List design options",
+    "text": "Список вариантов дизайна",
+    "status": "machine",
+    "context": "mcp.tools.1.title"
+  },
+  "256903128f5e": {
+    "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
+    "text": "Все значения, которые принимает design_qr: типы содержимого и их поля, формы, рамки, обводки, значки логотипа, встроенные темы, уровни коррекции ошибок и ограничения.",
+    "status": "machine",
+    "context": "mcp.tools.1.description"
+  },
+  "b594fd5e0499": {
+    "source": "Generate a QR code",
+    "text": "Создать QR-код",
+    "status": "machine",
+    "context": "mcp.tools.2.title"
+  },
+  "2ba0fda106c0": {
+    "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
+    "text": "Создаёт код и возвращает изображение PNG, а также публичные ссылки на изображения SVG, PNG, WebP, TIFF и EPS, готовые для Markdown, HTML или печати. Принимает параметры Image API: цвета или градиенты, формы тела, глаз и точек, коррекцию ошибок, поля, обводку, рамку и значок логотипа, либо целый стиль из design_qr. Укажите include_svg, чтобы получить разметку SVG.",
+    "status": "machine",
+    "context": "mcp.tools.2.description"
+  },
+  "9eb7c5a18750": {
+    "source": "Create a dynamic code",
+    "text": "Создать динамический код",
+    "status": "machine",
+    "context": "mcp.tools.3.title"
+  },
+  "08fc1b093feb": {
+    "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
+    "text": "Динамический QR-код в вашем рабочем пространстве QRdx: он содержит короткую ссылку, поэтому место, куда он ведёт, можно изменить после печати, а его сканирования подсчитываются. Возвращает короткую ссылку, код в формате PNG и ссылку на него в вашей панели управления. При первом использовании приложение попросит вас войти в QRdx; действуют лимиты тарифа, как и в панели управления.",
+    "status": "machine",
+    "context": "mcp.tools.3.description"
+  },
+  "cdc1d6d9d4f0": {
+    "source": "Change where a code goes",
+    "text": "Изменить, куда ведёт код",
+    "status": "machine",
+    "context": "mcp.tools.4.title"
+  },
+  "0661b43aeabf": {
+    "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
+    "text": "Направляет один из ваших динамических кодов на новый адрес. Напечатанный код остаётся прежним. Новый адрес проверяется так же, как адрес нового кода.",
+    "status": "machine",
+    "context": "mcp.tools.4.description"
+  },
+  "23eba5aaddf4": {
+    "source": "Scan stats",
+    "text": "Сканирования",
+    "status": "machine",
+    "context": "mcp.tools.5.title"
+  },
+  "4ef922d54917": {
+    "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
+    "text": "Сканирования и уникальные посетители одного из ваших динамических кодов за период, который хранит ваш тариф, а также основные страны, устройства и сканирования по дням. Никаких отдельных сканирований и точных местоположений.",
+    "status": "machine",
+    "context": "mcp.tools.5.description"
+  },
+  "43fadb385cd8": {
+    "source": "List your codes",
+    "text": "Список ваших кодов",
+    "status": "machine",
+    "context": "mcp.tools.6.title"
+  },
+  "9e95ef71da11": {
+    "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
+    "text": "Ваши динамические коды с короткими ссылками, адресами назначения, статусом и числом сканирований, чтобы найти нужный по названию или ссылке.",
+    "status": "machine",
+    "context": "mcp.tools.6.description"
+  },
+  "a409f201afc9": {
+    "source": "Search the community",
+    "text": "Поиск в сообществе",
+    "status": "machine",
+    "context": "mcp.tools.7.title"
+  },
+  "6834f5cf57aa": {
+    "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
+    "text": "Находит рамки и темы сообщества, бесплатные по лицензии CC0, по словам, типу или тегу. Тексты элементов пишут участники; они возвращаются сокращёнными и без ссылок.",
+    "status": "machine",
+    "context": "mcp.tools.7.description"
+  },
+  "0d8ddc6bc961": {
+    "source": "Get a community item",
+    "text": "Элемент сообщества",
+    "status": "machine",
+    "context": "mcp.tools.8.title"
+  },
+  "c2e6ca9f32b5": {
+    "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
+    "text": "Одна рамка или тема со стилем, который она применяет, готовая для передачи в design_qr или generate_qr_code.",
+    "status": "machine",
+    "context": "mcp.tools.8.description"
+  },
+  "530ba26b1f95": {
+    "source": "Save as a theme",
+    "text": "Сохранить как тему",
+    "status": "machine",
+    "context": "mcp.tools.9.title"
+  },
+  "6fc17acdab37": {
+    "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
+    "text": "Сохраняет дизайн как тему в вашем рабочем пространстве в рамках лимита сохранённых тем вашего тарифа. Появляется в списке, когда у подключения есть API-ключ QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.9.description"
+  },
+  "5059cb851dc2": {
+    "source": "Generate a barcode",
+    "text": "Создать штрихкод",
+    "status": "machine",
+    "context": "mcp.tools.10.title"
+  },
+  "1a476b884740": {
+    "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
+    "text": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode или DotCode. Проверяет значение (контрольные цифры, длину, символы) и возвращает PNG, а также публичные ссылки на изображения SVG, PNG, PDF и других форматов.",
+    "status": "machine",
+    "context": "mcp.tools.10.description"
+  },
+  "acd8dc296352": {
+    "source": "Save a barcode",
+    "text": "Сохранить штрихкод",
+    "status": "machine",
+    "context": "mcp.tools.11.title"
+  },
+  "09892b7b00fa": {
+    "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
+    "text": "Сохраняет штрихкод в разделе «Штрихкоды» вашего рабочего пространства, чтобы потом изменить и скачать его. Появляется в списке, когда у подключения есть API-ключ QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.11.description"
+  },
+  "4c95ba85d6f1": {
+    "source": "Generate AI art",
+    "text": "Сгенерировать ИИ-арт",
+    "status": "machine",
+    "context": "mcp.tools.12.title"
+  },
+  "fe114ac9b6bc": {
+    "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
+    "text": "Вписывает QR-код в ИИ-иллюстрацию по вашему описанию, сцене или фото и проверяет, что он сканируется. Каждое изображение расходует одно из ежемесячных ИИ-изображений вашего рабочего пространства и создаётся до минуты. Появляется в списке, когда у подключения есть API-ключ QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.12.description"
+  },
+  "3c1004b71f0f": {
+    "source": "Search the docs",
+    "text": "Поиск по документации",
+    "status": "machine",
+    "context": "mcp.tools.13.title"
+  },
+  "82ae342a90f8": {
+    "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
+    "text": "Находит страницы документации QRdx по вопросу: как работает функция, конечные точки и поля API, лимиты и тарифы, библиотека React. Возвращает заголовки, ссылки и подходящие фрагменты, самые релевантные первыми.",
+    "status": "machine",
+    "context": "mcp.tools.13.description"
+  },
+  "13be09937478": {
+    "source": "Read a docs page",
+    "text": "Страница документации",
+    "status": "machine",
+    "context": "mcp.tools.14.title"
+  },
+  "24dd1fdfc3d8": {
+    "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
+    "text": "Одна страница документации в формате Markdown по пути, который вернул search_docs, или по её URL. Длинные страницы обрезаются со ссылкой на остальное.",
+    "status": "machine",
+    "context": "mcp.tools.14.description"
+  },
+  "abb9f9118ecf": {
+    "source": "List styles",
+    "text": "Список стилей",
+    "status": "machine",
+    "context": "mcp.tools.15.title"
+  },
+  "acfb22e8eaac": {
+    "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
+    "text": "Узоры тела, формы внешней рамки и точки глаз в углах, встроенные рамки, уровни коррекции ошибок, значения по умолчанию и ограничения.",
+    "status": "machine",
+    "context": "mcp.tools.15.description"
+  },
+  "3cdaca1849c0": {
+    "source": "Wi-Fi network",
+    "text": "Сеть Wi-Fi",
+    "status": "machine",
+    "context": "mcp.tools.16.title"
+  },
+  "13d7414fe8cb": {
+    "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
+    "text": "Данные WIFI: (WPA, WEP или открытая сеть, при необходимости скрытая) с экранированными специальными символами.",
+    "status": "machine",
+    "context": "mcp.tools.16.description"
+  },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "Карточка контакта",
+    "status": "machine",
+    "context": "mcp.tools.17.title"
+  },
+  "35a90e148646": {
+    "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
+    "text": "Контакт vCard 3.0: имя, организация, должность, телефоны, электронная почта, сайт, адрес и заметка.",
+    "status": "machine",
+    "context": "mcp.tools.17.description"
+  },
+  "e22e80134ee4": {
+    "source": "Contact card (MeCard)",
+    "text": "Карточка контакта (MeCard)",
+    "status": "machine",
+    "context": "mcp.tools.18.title"
+  },
+  "5ec08b9f5893": {
+    "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
+    "text": "Контакт MeCard: те же основные данные, что и в vCard, но в меньшем числе символов, поэтому код получается компактнее.",
+    "status": "machine",
+    "context": "mcp.tools.18.description"
+  },
+  "61964d1b5f82": {
+    "source": "A mailto: link with optional cc, bcc, subject and body.",
+    "text": "Ссылка mailto: с необязательными полями копии, скрытой копии, темы и текста письма.",
+    "status": "machine",
+    "context": "mcp.tools.19.description"
+  },
+  "ca47049e488a": {
+    "source": "Text message",
+    "text": "SMS-сообщение",
+    "status": "machine",
+    "context": "mcp.tools.20.title"
+  },
+  "32f3122a67d4": {
+    "source": "An sms: link with an optional message, or the older SMSTO: form.",
+    "text": "Ссылка sms: с необязательным текстом сообщения или более старая форма SMSTO:.",
+    "status": "machine",
+    "context": "mcp.tools.20.description"
+  },
+  "e023432b1848": {
+    "source": "Map location",
+    "text": "Точка на карте",
+    "status": "machine",
+    "context": "mcp.tools.21.title"
+  },
+  "22a6188ed915": {
+    "source": "A geo: location from latitude and longitude.",
+    "text": "Местоположение geo: по широте и долготе.",
+    "status": "machine",
+    "context": "mcp.tools.21.description"
+  },
+  "7048f38b33f1": {
+    "source": "Payment",
+    "text": "Платёж",
+    "status": "machine",
+    "context": "mcp.tools.22.title"
+  },
+  "e9eb33d195b5": {
+    "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
+    "text": "Платёжный код Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR или KHQR либо запрос Lightning, XRP, Cardano, Tron, TON или Stellar, проверенный так же, как формы в Playground.",
+    "status": "machine",
+    "context": "mcp.tools.22.description"
+  },
+  "f963ece25fc7": {
+    "source": "Can Claude make a QR code?",
+    "text": "Может ли Claude создать QR-код?",
+    "status": "machine",
+    "context": "mcp.faqs.0.question"
+  },
+  "e405a7b49b69": {
+    "source": "Yes, with the QRdx MCP server connected. A language model can't work out a QR code's pattern in its head, so a code it draws on its own rarely scans. Connected to QRdx, Claude calls a tool that renders a real, standard code and shows it in the chat. Add the server URL as a custom connector in Claude, or run the claude mcp add command in Claude Code; ChatGPT, Cursor and VS Code connect the same way.",
+    "text": "Да, если подключён MCP-сервер QRdx. Языковая модель не может «в уме» рассчитать узор QR-кода, поэтому код, нарисованный ею самостоятельно, редко сканируется. После подключения к QRdx Claude вызывает инструмент, который создаёт настоящий стандартный код и показывает его в чате. Добавьте URL сервера как пользовательский коннектор в Claude или выполните команду claude mcp add в Claude Code; ChatGPT, Cursor и VS Code подключаются так же.",
+    "status": "machine",
+    "context": "mcp.faqs.0.answer"
+  },
+  "5e42c847e755": {
+    "source": "Is the QRdx MCP server free?",
+    "text": "MCP-сервер QRdx бесплатный?",
+    "status": "machine",
+    "context": "mcp.faqs.1.question"
+  },
+  "7bcee6d22cb6": {
+    "source": "Yes. It's free and open source, and designing, rendering and checking codes needs no account. Those codes are static, so they never expire and have no scan limits. Dynamic codes live in a QRdx account, so making one asks you to sign in (or sign up) first; the plan's limits apply as in the dashboard.",
+    "text": "Да. Он бесплатный и с открытым исходным кодом, а для создания, отрисовки и проверки кодов аккаунт не нужен. Такие коды статические, поэтому они не истекают и не имеют лимитов на сканирование. Динамические QR-коды хранятся в аккаунте QRdx, поэтому для их создания сначала нужно войти (или зарегистрироваться); лимиты тарифа действуют так же, как в панели управления.",
+    "status": "machine",
+    "context": "mcp.faqs.1.answer"
+  },
+  "770c0287a6f5": {
+    "source": "Does it need an API key?",
+    "text": "Нужен ли API-ключ?",
+    "status": "machine",
+    "context": "mcp.faqs.2.question"
+  },
+  "7c864a0e3853": {
+    "source": "No, for designing and rendering codes and browsing the community: the QRdx MCP server is public and free, and it keeps no session state. The dynamic-code tools need you signed in to QRdx instead, which your app asks for the first time you use one. Saving a design to your themes (save_template), saving a barcode (save_barcode), making AI art (generate_ai_art) and using a logo you uploaded need a QRdx API key, sent as Authorization: Bearer qrdx_… in your app's settings for the server. Your app sees those three tools once the key is set.",
+    "text": "Нет, если вы создаёте и отрисовываете коды и просматриваете сообщество: MCP-сервер QRdx открыт и бесплатен, и он не хранит состояние сессии. Инструментам для динамических кодов вместо этого нужен вход в QRdx, о котором приложение попросит при первом использовании. Сохранение дизайна в ваши темы (save_template), сохранение штрихкода (save_barcode), создание ИИ-арта (generate_ai_art) и использование загруженного вами логотипа требуют API-ключ QRdx, который передаётся как Authorization: Bearer qrdx_… в настройках сервера в вашем приложении. Эти три инструмента появятся в приложении, когда ключ будет задан.",
+    "status": "machine",
+    "context": "mcp.faqs.2.answer"
+  },
+  "d13545262ca7": {
+    "source": "Which AI tools does it work with?",
+    "text": "С какими ИИ-инструментами это работает?",
+    "status": "machine",
+    "context": "mcp.faqs.3.question"
+  },
+  "21d38422b406": {
+    "source": "Any MCP app that supports remote servers over Streamable HTTP, such as Claude, ChatGPT (as a custom MCP server, where your plan allows it), Claude Code, Cursor, VS Code, Devin Desktop (formerly Windsurf), Gemini CLI and Codex. Apps that only run local stdio servers can connect through the mcp-remote bridge.",
+    "text": "С любым MCP-приложением, которое поддерживает удалённые серверы по Streamable HTTP, например Claude, ChatGPT (как пользовательский MCP-сервер, если это позволяет ваш тариф), Claude Code, Cursor, VS Code, Devin Desktop (прежнее название — Windsurf), Gemini CLI и Codex. Приложения, которые запускают только локальные stdio-серверы, можно подключить через мост mcp-remote.",
+    "status": "machine",
+    "context": "mcp.faqs.3.answer"
+  },
+  "7b6f0071dd58": {
+    "source": "Can it add logos or gradients?",
+    "text": "Можно добавить логотипы или градиенты?",
+    "status": "machine",
+    "context": "mcp.faqs.4.question"
+  },
+  "9aae8c31adb9": {
+    "source": "Yes. Linear and radial gradients, frames and borders work without a key, and so do the quick logo icons (Wi-Fi, link, phone and others). A logo you uploaded to QRdx works by its file id with your API key. QRdx never fetches a logo from a web address. Logo QR and Image QR art are made in the playground.",
+    "text": "Да. Линейные и радиальные градиенты, рамки и границы работают без ключа, как и быстрые значки для логотипа (Wi-Fi, ссылка, телефон и другие). Логотип, загруженный в QRdx, работает по идентификатору файла с вашим ключом API. QRdx никогда не загружает логотип по веб-адресу. Logo QR и Image QR создаются в Playground.",
+    "status": "machine",
+    "context": "mcp.faqs.4.answer"
+  },
+  "eb8611405036": {
+    "source": "Can it create dynamic QR codes?",
+    "text": "Можно создавать динамические QR-коды?",
+    "status": "machine",
+    "context": "mcp.faqs.5.question"
+  },
+  "a5537dfea3ae": {
+    "source": "Yes, once you sign in. create_dynamic_code makes a dynamic code in your QRdx workspace: the code holds a short link, so you can point it somewhere else later (update_code_destination) and see how often it's scanned (get_code_stats). The first time, your app asks you to sign in to QRdx, where new accounts sign up too.",
+    "text": "Да, после входа в аккаунт. create_dynamic_code создаёт динамический QR-код в вашем рабочем пространстве QRdx: код содержит короткую ссылку, поэтому позже вы можете направить его в другое место (update_code_destination) и смотреть, как часто его сканируют (get_code_stats). В первый раз приложение предложит войти в QRdx, где можно и зарегистрировать новый аккаунт.",
+    "status": "machine",
+    "context": "mcp.faqs.5.answer"
+  },
+  "4522fedddff3": {
+    "source": "Does the code show up in the chat?",
+    "text": "Появляется ли код в чате?",
+    "status": "machine",
+    "context": "mcp.faqs.6.question"
+  },
+  "6524470caca3": {
+    "source": "design_qr and generate_qr_code return the code as a PNG image, so apps that display images show it in the chat. Apps that support MCP Apps also show a QR card: the code, what it encodes (for Wi-Fi, the network name, never the password), its size or scan score, an Open in editor button, and PNG and SVG buttons where the app can save or open them. Apps without MCP Apps get the same text and image as before.",
+    "text": "design_qr и generate_qr_code возвращают код как изображение PNG, поэтому приложения, которые показывают изображения, выводят его в чате. Приложения с поддержкой MCP Apps также показывают карточку QR: сам код, что в нём закодировано (для Wi-Fi это название сети, но никогда не пароль), его размер или оценку сканирования, кнопку «Открыть в редакторе», а также кнопки PNG и SVG там, где приложение может сохранить или открыть файлы. Приложения без MCP Apps показывают тот же текст и изображение, что и раньше.",
+    "status": "machine",
+    "context": "mcp.faqs.6.answer"
+  },
+  "3862376c7e81": {
+    "source": "Does QRdx store the codes I generate?",
+    "text": "Хранит ли QRdx созданные мной коды?",
+    "status": "machine",
+    "context": "mcp.faqs.7.question"
+  },
+  "ad02f2790a7a": {
+    "source": "Not the static ones. The tools render images, format text and read the public community. Only these write anything: create_dynamic_code and update_code_destination (the dynamic code you ask for, in your workspace), and save_template and save_barcode (the theme or barcode you ask them to save, in the API key's workspace). generate_ai_art uses one of the workspace's monthly AI art images but keeps neither the image nor a photo you send. The image URLs the tools return contain the encoded data, so don't share them if the data is private, such as a Wi-Fi password.",
+    "text": "Статические — нет. Инструменты создают изображения, форматируют текст и читают публичное сообщество. Записывают данные только эти: create_dynamic_code и update_code_destination (динамический код, который вы просите создать, в вашем рабочем пространстве), а также save_template и save_barcode (тема или штрихкод, которые вы просите сохранить, в рабочем пространстве ключа API). generate_ai_art расходует одно из ежемесячных ИИ-изображений рабочего пространства, но не сохраняет ни изображение, ни отправленное вами фото. URL изображений, которые возвращают инструменты, содержат закодированные данные, поэтому не делитесь ими, если данные конфиденциальны, например пароль от Wi-Fi.",
+    "status": "machine",
+    "context": "mcp.faqs.7.answer"
+  },
+  "6b3231c3660f": {
+    "source": "Are there limits?",
+    "text": "Есть ли ограничения?",
+    "status": "machine",
+    "context": "mcp.faqs.8.question"
+  },
+  "b0fa61113848": {
+    "source": "Requests are limited to 120 per minute per IP address, and design_qr to 20. Calls with an API key also count toward the workspace's daily API quota. Very long data may not fit in a QR code; the tool then returns an error suggesting a lower error correction level.",
+    "text": "Запросы ограничены 120 в минуту на один IP-адрес, а design_qr — 20. Вызовы с ключом API также учитываются в суточной квоте API рабочего пространства. Очень длинные данные могут не поместиться в QR-код; тогда инструмент вернёт ошибку с советом выбрать более низкий уровень коррекции ошибок.",
+    "status": "machine",
+    "context": "mcp.faqs.8.answer"
+  },
+  "af62099de2cc": {
+    "source": "Is it in the MCP Registry?",
+    "text": "Есть ли он в реестре MCP Registry?",
+    "status": "machine",
+    "context": "mcp.faqs.9.question"
+  },
+  "4b3b30987c1e": {
+    "source": "Yes. The hosted server is listed in the official MCP Registry as dev.qrdx/qrdx, so apps and directories that read the registry can find it there.",
+    "text": "Да. Размещённый сервер указан в официальном реестре MCP Registry как dev.qrdx/qrdx, поэтому приложения и каталоги, которые читают реестр, могут найти его там.",
+    "status": "machine",
+    "context": "mcp.faqs.9.answer"
+  },
+  "1e72db2bad7f": {
+    "source": "Can I run it myself?",
+    "text": "Можно запустить его самостоятельно?",
+    "status": "machine",
+    "context": "mcp.faqs.10.question"
+  },
+  "fc6bc91ce6c8": {
+    "source": "Yes. The MCP server is part of the QRdx web app, so a self-hosted instance serves it at /api/mcp on your own domain.",
+    "text": "Да. MCP-сервер входит в веб-приложение QRdx, поэтому собственный экземпляр отдаёт его по адресу /api/mcp на вашем домене.",
+    "status": "machine",
+    "context": "mcp.faqs.10.answer"
+  },
+  "d3bd7b817298": {
+    "source": "Café menu",
+    "text": "Меню кафе",
+    "status": "machine",
+    "context": "mcp.prompts.0.title"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "Сделай QR-код для https://example.com/menu в чёрно-золотых цветах, #c9a227 на #111111, со скруглёнными модулями, для столиков нашего кафе.",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "9403a894c895": {
+    "source": "Guest Wi-Fi card",
+    "text": "Карточка гостевого Wi-Fi",
+    "status": "machine",
+    "context": "mcp.prompts.1.title"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "Создай QR-код Wi-Fi для сети Guest с паролем WPA welcome-2026, чтобы распечатать на карточке для нашей стойки регистрации.",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "Визитка",
+    "status": "machine",
+    "context": "mcp.prompts.2.title"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "Сделай QR-код контакта для Ada Lovelace, CTO в Example Inc, +1 555 0100, ada@example.com, в нашем фирменном синем цвете #155dfc.",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "4e2819c3e439": {
+    "source": "Event check-in",
+    "text": "Регистрация на событии",
+    "status": "machine",
+    "context": "mcp.prompts.3.title"
+  },
+  "cd30c4ce2a7d": {
+    "source": "Create a QR code for https://example.com/checkin/conf-2026 with high error correction, so it still scans from a printed badge.",
+    "text": "Создай QR-код для https://example.com/checkin/conf-2026 с высоким уровнем коррекции ошибок, чтобы он сканировался даже с напечатанного бейджа.",
+    "status": "machine",
+    "context": "mcp.prompts.3.prompt"
+  },
+  "cc475a7c15c1": {
+    "source": "Codes from a list",
+    "text": "Коды из списка",
+    "status": "machine",
+    "context": "mcp.prompts.4.title"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "Сделай QR-код для каждой из этих ссылок и дай мне таблицу Markdown с изображением для каждой: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "4c6d2f3b44e4": {
+    "source": "Print-ready file",
+    "text": "Файл для печати",
+    "status": "machine",
+    "context": "mcp.prompts.5.title"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "Создай QR-код 1024 px для https://example.com с полями в 4 модуля и дай мне ссылку на векторный EPS для нашей типографии.",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "0ff027f52480": {
+    "source": "Shop location",
+    "text": "Адрес магазина",
+    "status": "machine",
+    "context": "mcp.prompts.6.title"
+  },
+  "a8cb0d112138": {
+    "source": "Make a QR code that opens our shop at 51.5007, -0.1246 in a maps app, with circle-shaped modules.",
+    "text": "Сделай QR-код, который открывает наш магазин по координатам 51.5007, -0.1246 в приложении карт, с круглыми модулями.",
+    "status": "machine",
+    "context": "mcp.prompts.6.prompt"
+  },
+  "7438a38351be": {
+    "source": "Feedback by email",
+    "text": "Отзывы по электронной почте",
+    "status": "machine",
+    "context": "mcp.prompts.7.title"
+  },
+  "5bb6c263d3b6": {
+    "source": "Create a QR code that opens an email to feedback@example.com with the subject Store feedback.",
+    "text": "Создай QR-код, который открывает письмо на feedback@example.com с темой Store feedback.",
+    "status": "machine",
+    "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "SMS для вступления",
+    "status": "machine",
+    "context": "mcp.prompts.8.title"
+  },
+  "1e4711d8bfd5": {
+    "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
+    "text": "Сделай QR-код, который открывает SMS на номер +1 555 0199 с текстом JOIN, для плаката нашего клуба лояльности.",
+    "status": "machine",
+    "context": "mcp.prompts.8.prompt"
+  },
+  "ae6c9328fcb4": {
+    "source": "Remote server in settings.json",
+    "text": "Удалённый сервер в settings.json",
+    "status": "machine",
+    "context": "mcp.clients.zed.hint"
+  },
+  "9203022b8dbf": {
+    "source": "Open Zed's settings (zed: open settings) and add the snippet, or use Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "text": "Откройте настройки Zed (zed: open settings) и добавьте фрагмент либо выберите Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.0"
+  },
+  "93032b5ab96c": {
+    "source": "Zed connects to the server. No sign-in is needed, so you can skip any authentication prompt.",
+    "text": "Zed подключится к серверу. Вход не нужен, поэтому запрос на аутентификацию можно пропустить.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.1"
+  },
+  "157d133a8249": {
+    "source": "Ask the agent panel for a QR code.",
+    "text": "Попросите панель агента создать QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.2"
+  },
+  "4a7648ff2c41": {
+    "source": "Streamable HTTP in MCP settings",
+    "text": "Streamable HTTP в настройках MCP",
+    "status": "machine",
+    "context": "mcp.clients.cline.hint"
+  },
+  "f887071cb1cd": {
+    "source": "In Cline, open MCP Servers → Configure and edit cline_mcp_settings.json.",
+    "text": "В Cline откройте MCP Servers → Configure и отредактируйте cline_mcp_settings.json.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.0"
+  },
+  "6674c33a4916": {
+    "source": "Add the snippet. Keep \"type\": \"streamableHttp\"; without it Cline uses the older SSE transport.",
+    "text": "Добавьте фрагмент. Оставьте \"type\": \"streamableHttp\": без него Cline использует более старый транспорт SSE.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.1"
+  },
+  "03dde272420a": {
+    "source": "Save, check qrdx shows as connected, then ask for a QR code.",
+    "text": "Сохраните, убедитесь, что qrdx отображается как подключённый, и попросите создать QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.2"
+  },
+  "cd5da2a73b94": {
+    "source": "mcpServers in config.yaml",
+    "text": "mcpServers в config.yaml",
+    "status": "machine",
+    "context": "mcp.clients.continue.hint"
+  },
+  "5766f7c476ca": {
+    "source": "Open Continue's config.yaml.",
+    "text": "Откройте config.yaml в Continue.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.0"
+  },
+  "a413c9942d7e": {
+    "source": "Add the snippet under mcpServers.",
+    "text": "Добавьте фрагмент в раздел mcpServers.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.1"
+  },
+  "067dfb5c254e": {
+    "source": "Use agent mode and ask for a QR code.",
+    "text": "Включите режим агента и попросите создать QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.2"
+  },
+  "98f8d2567754": {
+    "source": "One command or settings.json",
+    "text": "Одна команда или settings.json",
+    "status": "machine",
+    "context": "mcp.clients.gemini.hint"
+  },
+  "589559cff493": {
+    "source": "Run the command. Add -s user to make it available in every project.",
+    "text": "Выполните команду. Добавьте -s user, чтобы сервер был доступен в каждом проекте.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.0"
+  },
+  "2ef547c45092": {
+    "source": "Or add the httpUrl entry to ~/.gemini/settings.json yourself.",
+    "text": "Или добавьте запись httpUrl в ~/.gemini/settings.json самостоятельно.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.1"
+  },
+  "591f7c0e5ffe": {
+    "source": "Start gemini, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "Запустите gemini, выполните /mcp, чтобы проверить qrdx, и попросите создать QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.2"
+  },
+  "2e45e98474a1": {
+    "source": "url in ~/.codex/config.toml",
+    "text": "url в ~/.codex/config.toml",
+    "status": "machine",
+    "context": "mcp.clients.codex.hint"
+  },
+  "af029ff9947e": {
+    "source": "Open ~/.codex/config.toml (or .codex/config.toml in a trusted project).",
+    "text": "Откройте ~/.codex/config.toml (или .codex/config.toml в доверенном проекте).",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.0"
+  },
+  "2d75d99ff4f9": {
+    "source": "Add the snippet.",
+    "text": "Добавьте фрагмент.",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.1"
+  },
+  "4593f420fdf3": {
+    "source": "Start codex, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "Запустите codex, выполните /mcp, чтобы проверить qrdx, и попросите создать QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.2"
+  },
+  "cd81b12cb268": {
+    "source": "One-click install link",
+    "text": "Ссылка для установки в один клик",
+    "status": "machine",
+    "context": "mcp.clients.goose.hint"
+  },
+  "0c04fabc3ddf": {
+    "source": "Add to Goose",
+    "text": "Добавить в Goose",
+    "status": "machine",
+    "context": "mcp.clients.goose.install.label"
+  },
+  "684461b27df1": {
+    "source": "Click Add to Goose and allow the browser to open Goose Desktop.",
+    "text": "Нажмите Add to Goose и разрешите браузеру открыть Goose Desktop.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.0"
+  },
+  "c4e5dd8d3298": {
+    "source": "Confirm the QRdx extension.",
+    "text": "Подтвердите расширение QRdx.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.1"
+  },
+  "5d3c928c989c": {
+    "source": "Ask Goose for a QR code.",
+    "text": "Попросите Goose создать QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.2"
+  },
+  "c21f4084fbe9": {
+    "source": "Add to LM Studio",
+    "text": "Добавить в LM Studio",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.install.label"
+  },
+  "2ccd0e5766ef": {
+    "source": "Click Add to LM Studio and confirm the install, or add the snippet to mcp.json from the Program tab.",
+    "text": "Нажмите «Add to LM Studio» и подтвердите установку или добавьте сниппет в mcp.json на вкладке Program.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.0"
+  },
+  "4a61db18dba8": {
+    "source": "Turn the qrdx tools on in a chat.",
+    "text": "Включите инструменты qrdx в чате.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.1"
+  },
+  "77d0b777d55e": {
+    "source": "Ask for a QR code with a model that supports tool calls.",
+    "text": "Попросите QR-код у модели, которая поддерживает вызов инструментов.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.2"
+  },
+  "11539a50e9e4": {
+    "source": "Install Server command",
+    "text": "Команда Install Server",
+    "status": "machine",
+    "context": "mcp.clients.raycast.hint"
+  },
+  "fc45cebe4bbb": {
+    "source": "Open Raycast and run the Install Server command from the MCP extension.",
+    "text": "Откройте Raycast и выполните команду Install Server из расширения MCP.",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.0"
+  },
+  "19fec242a4a7": {
+    "source": "Paste the snippet. It runs the server through the mcp-remote bridge (needs Node.js).",
+    "text": "Вставьте сниппет. Он запускает сервер через мост mcp-remote (нужен Node.js).",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.1"
+  },
+  "e9a4af05aa73": {
+    "source": "Mention @qrdx in Raycast AI and ask for a QR code.",
+    "text": "Упомяните @qrdx в Raycast AI и попросите QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.2"
+  },
+  "6951788ab6a7": {
+    "source": "URL server in MCP servers",
+    "text": "URL-сервер в MCP servers",
+    "status": "machine",
+    "context": "mcp.clients.warp.hint"
+  },
+  "9d0aeaf8a4ab": {
+    "source": "Open Settings → Agents → MCP servers and click Add, or edit ~/.warp/.mcp.json.",
+    "text": "Откройте Settings → Agents → MCP servers и нажмите Add или отредактируйте ~/.warp/.mcp.json.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.0"
+  },
+  "1e6a8d0aa7e9": {
+    "source": "Paste the snippet and save.",
+    "text": "Вставьте сниппет и сохраните.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.1"
+  },
+  "5fc9738e678d": {
+    "source": "Ask Warp's agent for a QR code.",
+    "text": "Попросите QR-код у агента Warp.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.2"
+  },
+  "04111a42df8e": {
+    "source": "AI Assistant → Model Context Protocol",
+    "text": "AI Assistant → Model Context Protocol",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.hint"
+  },
+  "86e9c0a5b942": {
+    "source": "Open Settings → Tools → AI Assistant → Model Context Protocol (MCP) and add a server.",
+    "text": "Откройте Settings → Tools → AI Assistant → Model Context Protocol (MCP) и добавьте сервер.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.0"
+  },
+  "28fc7f3ec9d2": {
+    "source": "Paste the JSON and choose global or project level.",
+    "text": "Вставьте JSON и выберите глобальный уровень или уровень проекта.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.1"
+  },
+  "521135357e12": {
+    "source": "Ask AI Assistant for a QR code.",
+    "text": "Попросите QR-код у AI Assistant.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.2"
+  },
+  "6f03f82e1503": {
+    "source": "Local connector via mcp-remote",
+    "text": "Локальный коннектор через mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.hint"
+  },
+  "7be7b68ae307": {
+    "source": "In Perplexity for Mac, open Settings → Connectors and add a custom connector.",
+    "text": "В Perplexity для Mac откройте Settings → Connectors и добавьте пользовательский коннектор.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.0"
+  },
+  "891fbdaf137f": {
+    "source": "Use the command from the snippet (npx -y mcp-remote with the server URL). It needs Node.js.",
+    "text": "Используйте команду из сниппета (npx -y mcp-remote с URL сервера). Нужен Node.js.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.1"
+  },
+  "e5eecde3b6cf": {
+    "source": "Turn the connector on and ask for a QR code.",
+    "text": "Включите коннектор и попросите QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.2"
+  },
+  "8d1a3156faa2": {
+    "source": "Custom MCP connector",
+    "text": "Пользовательский коннектор MCP",
+    "status": "machine",
+    "context": "mcp.clients.lechat.hint"
+  },
+  "7d2ba89c629f": {
+    "source": "In Le Chat, open Connectors, click Add Connector and choose Custom MCP Connector. An admin may need to do this.",
+    "text": "В Le Chat откройте Connectors, нажмите Add Connector и выберите Custom MCP Connector. Возможно, это должен сделать администратор.",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.0"
+  },
+  "f4b953995cd8": {
+    "source": "Name it qrdx and paste the server URL: https://mcp.qrdx.dev/mcp",
+    "text": "Назовите его qrdx и вставьте URL сервера: https://mcp.qrdx.dev/mcp",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.1"
+  },
+  "8782a861466a": {
+    "source": "Click Connect (no sign-in needed), then ask for a QR code.",
+    "text": "Нажмите Connect (входить в аккаунт не нужно), затем попросите QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.2"
+  },
+  "549cc95c3458": {
+    "source": "Microsoft: add an MCP tool",
+    "text": "Microsoft: добавьте инструмент MCP",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.hint"
+  },
+  "1c9bd6939c99": {
+    "source": "In your agent, open Tools → Add a tool → New tool → Model Context Protocol.",
+    "text": "В своём агенте откройте Tools → Add a tool → New tool → Model Context Protocol.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.0"
+  },
+  "73a9f238419a": {
+    "source": "Enter the server URL https://mcp.qrdx.dev/mcp and choose no authentication.",
+    "text": "Введите URL сервера https://mcp.qrdx.dev/mcp и выберите вариант без аутентификации.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.1"
+  },
+  "504afdacb2ea": {
+    "source": "Create the tool, add it to the agent and ask for a QR code.",
+    "text": "Создайте инструмент, добавьте его агенту и попросите QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.2"
+  },
+  "e6612136c80c": {
+    "source": "Remote URL (HTTP) or mcp-remote",
+    "text": "Удалённый URL (HTTP) или mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.any.hint"
+  },
+  "b40e5c916a1f": {
+    "source": "Add a remote MCP server with the URL https://mcp.qrdx.dev/mcp (Streamable HTTP, no authentication).",
+    "text": "Добавьте удалённый MCP-сервер с URL https://mcp.qrdx.dev/mcp (Streamable HTTP, без аутентификации).",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.0"
+  },
+  "1f727fee05ca": {
+    "source": "Apps that only run local servers can use the snippet: it bridges the URL with mcp-remote (needs Node.js).",
+    "text": "Приложения, которые запускают только локальные серверы, могут использовать этот фрагмент: он подключает URL через mcp-remote (нужен Node.js).",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.1"
+  },
+  "6c5017cfad67": {
+    "source": "Restart the app's MCP servers and ask for a QR code.",
+    "text": "Перезапустите MCP-серверы в приложении и попросите создать QR-код.",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.2"
+  },
+  "c0c38a0a0639": {
+    "source": "A plain QR code",
+    "text": "Обычный QR-код",
+    "status": "machine",
+    "context": "aiArt.steps.0.title"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx рисует вашу ссылку в виде чёрно-белого QR-кода с наивысшим уровнем коррекции ошибок (H) и широкой свободной зоной. К нему можно добавить изображение-образец, например логотип или палитру.",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "39b9e234841f": {
+    "source": "Repainted by OpenAI",
+    "text": "Перерисовка в OpenAI",
+    "status": "machine",
+    "context": "aiArt.steps.1.title"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "GPT Image 2 от OpenAI перерисовывает код как вашу сцену, сохраняя сетку модулей, угловые глазки и свободную зону. Параметр «Видимость QR» задаёт, насколько сильно модель отдаёт предпочтение коду.",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "8bb385cce50f": {
+    "source": "Verified to scan",
+    "text": "Проверка сканирования",
+    "status": "machine",
+    "context": "aiArt.steps.2.title"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx декодирует каждое изображение на сервере. Если версия модели не сканируется, QRdx усиливает её угловые глазки, рамку и модули лишь настолько, насколько нужно, и только в крайнем случае перерисовывает её как Image QR. Всё, что не прошло проверку, не выдаётся и не оплачивается.",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
+  },
+  "f9b252148659": {
+    "source": "Upload a logo or photo",
+    "text": "Загрузите логотип или фото",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.title"
+  },
+  "237703ec4f8a": {
+    "source": "Open Art in the playground and pick Logo QR or Image QR. The picture is sampled in your browser.",
+    "text": "Откройте «Арт» в Playground и выберите Logo QR или Image QR. Изображение обрабатывается в вашем браузере.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.description"
+  },
+  "63c12d2b7c47": {
+    "source": "Tune the blend",
+    "text": "Настройте сочетание",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.title"
+  },
+  "426d60cad609": {
+    "source": "Set how strongly the picture shows, then style the code: patterns, eyes, colors and frames.",
+    "text": "Задайте, насколько сильно проявляется изображение, затем оформите код: узоры, глазки, цвета и рамки.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.description"
+  },
+  "439b2dca099f": {
+    "source": "Export as vector",
+    "text": "Экспорт в векторе",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.title"
+  },
+  "821019a182d1": {
+    "source": "Download SVG, PDF or EPS that stays sharp at any print size, and test it with a phone camera.",
+    "text": "Скачайте SVG, PDF или EPS, которые остаются чёткими при любом размере печати, и проверьте код камерой телефона.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.description"
+  },
+  "75553b2b8482": {
+    "source": "Will the QR art actually scan?",
+    "text": "Будет ли QR-арт сканироваться?",
+    "status": "machine",
+    "context": "aiArt.faqs.0.question"
+  },
+  "447883ded94b": {
+    "source": "Every image you receive has been decoded back to your exact content on our server, both as it is and through a simulated phone camera (smaller, blurred and lower in contrast). The model starts from a QR code with the highest error correction level (H) and is told to keep its grid. If its image doesn't pass, QRdx strengthens the corner eyes, the border and then the modules of that image only as far as it takes to scan, and redraws it as an Image QR code only as a last resort. An image that still fails isn't delivered and uses no credit. Your browser then scores each variation and picks the best. Still test the final image with a phone camera before printing it.",
+    "text": "Каждое полученное вами изображение на нашем сервере декодируется обратно в ваше точное содержимое: и как есть, и через имитацию камеры телефона (меньше, размытее и с меньшей контрастностью). Модель исходит из QR-кода с наивысшим уровнем коррекции ошибок (H), и ей велено сохранить его сетку. Если изображение не проходит проверку, QRdx усиливает угловые глазки, рамку, а затем модули этого изображения лишь настолько, насколько нужно для сканирования, и только в крайнем случае перерисовывает его как Image QR. Изображение, которое всё равно не проходит, не выдаётся и не расходует кредит. Затем ваш браузер оценивает каждый вариант и выбирает лучший. Всё равно проверьте итоговое изображение камерой телефона перед печатью.",
+    "status": "machine",
+    "context": "aiArt.faqs.0.answer"
+  },
+  "6d178c8df156": {
+    "source": "How many images can I make?",
+    "text": "Сколько изображений можно создать?",
+    "status": "machine",
+    "context": "aiArt.faqs.1.question"
+  },
+  "8ff8809a8fda": {
+    "source": "Each delivered image uses one AI art credit; the print-size download is free. Free accounts get 3 credits a month, Pro 30 and Business 150, shared by everyone in the team. Credits reset on the first of each month (UTC), and there is also a safety limit of 25 images per person per day. If a generation fails or doesn't pass the scan check, no credit is used.",
+    "text": "Каждое выданное изображение расходует один кредит ИИ-арта; скачивание в размере для печати бесплатно. Бесплатные аккаунты получают 3 кредита в месяц, Pro — 30, Business — 150, они общие для всех в команде. Кредиты обновляются первого числа каждого месяца (UTC), а ещё действует защитный лимит: 25 изображений на человека в день. Если генерация не удалась или не прошла проверку сканирования, кредит не расходуется.",
+    "status": "machine",
+    "context": "aiArt.faqs.1.answer"
+  },
+  "d35bfd4806ed": {
+    "source": "Do I need an account?",
+    "text": "Нужен ли аккаунт?",
+    "status": "machine",
+    "context": "aiArt.faqs.2.question"
+  },
+  "62fd234e6010": {
+    "source": "Yes. Each image is a paid call to OpenAI's GPT Image 2, so you need to sign in. AI art credits are separate from AI theme generation.",
+    "text": "Да. Каждое изображение — это платный вызов GPT Image 2 от OpenAI, поэтому нужно войти в аккаунт. Кредиты ИИ-арта отделены от генерации тем с помощью ИИ.",
+    "status": "machine",
+    "context": "aiArt.faqs.2.answer"
+  },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "Можно ли изменить ссылку после печати?",
+    "status": "machine",
+    "context": "aiArt.faqs.3.question"
+  },
+  "e31813ec0367": {
+    "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
+    "text": "Нет. Содержимое — часть изображения, поэтому ИИ-арт-коды статические. Если нужен адрес, который можно изменить позже, и аналитика сканирований, создайте динамический QR-код в панели управления и используйте его короткую ссылку как содержимое вашего ИИ-арт-кода.",
+    "status": "machine",
+    "context": "aiArt.faqs.3.answer"
+  },
+  "053d7e10ac84": {
+    "source": "What do QR visibility and creativity do?",
+    "text": "За что отвечают видимость QR и креативность?",
+    "status": "machine",
+    "context": "aiArt.faqs.4.question"
+  },
+  "0de9123d88e2": {
+    "source": "QR visibility sets how strongly the model is asked to favor the code: higher keeps the modules close to black and white, lower lets the scene's light and shadow form them. It also sets how far QRdx may change the image to make it scan. At 50 and below, an image that scans is delivered as it is; otherwise QRdx strengthens the corner eyes and the border, then the modules, only as far as needed. Below 50 it stops sooner rather than cover the scene, so a run can fail (using no credit). Above 50 the code is strengthened even when the image already scans. Creativity sets how freely the model interprets your prompt: lower follows your words closely, higher improvises.",
+    "text": "Видимость QR задаёт, насколько сильно модель должна отдавать предпочтение коду: чем выше значение, тем ближе модули к чёрному и белому, чем ниже — тем больше их формируют свет и тень сцены. Она же определяет, насколько сильно QRdx может изменять изображение, чтобы оно сканировалось. При значении 50 и ниже изображение, которое сканируется, выдаётся как есть; иначе QRdx усиливает угловые глазки и рамку, затем модули, лишь настолько, насколько нужно. Ниже 50 он останавливается раньше, чем закроет сцену, поэтому запуск может завершиться неудачей (кредит не расходуется). Выше 50 код усиливается, даже если изображение уже сканируется. Креативность задаёт, насколько свободно модель трактует ваш запрос: при низком значении она близко следует вашим словам, при высоком — импровизирует.",
+    "status": "machine",
+    "context": "aiArt.faqs.4.answer"
+  },
+  "8351fb42f6a7": {
+    "source": "What are variations?",
+    "text": "Что такое варианты?",
+    "status": "machine",
+    "context": "aiArt.faqs.5.question"
+  },
+  "ebde72c4d152": {
+    "source": "Each run makes 1 to 4 variations, each its own image and credit. GPT Image 2 doesn't take a seed, so the same prompt and settings give a different image every time: download the ones you want to keep.",
+    "text": "Каждый запуск создаёт от 1 до 4 вариантов, каждый — отдельное изображение и отдельный кредит. GPT Image 2 не принимает seed, поэтому один и тот же запрос с теми же настройками каждый раз даёт разное изображение: скачивайте те, что хотите сохранить.",
+    "status": "machine",
+    "context": "aiArt.faqs.5.answer"
+  },
+  "ef1d0068e74b": {
+    "source": "What does the reference image do?",
+    "text": "Для чего нужно изображение-образец?",
+    "status": "machine",
+    "context": "aiArt.faqs.6.question"
+  },
+  "2c1c1f108888": {
+    "source": "It's sent to the model next to the QR code, so its colors, shapes or logo can carry over into the artwork. It's resized to 512 pixels in your browser first. Only images you upload are accepted, never links.",
+    "text": "Оно отправляется модели вместе с QR-кодом, поэтому его цвета, формы или логотип могут перейти в изображение. Сначала оно уменьшается до 512 пикселей в вашем браузере. Принимаются только загруженные вами изображения, но не ссылки.",
+    "status": "machine",
+    "context": "aiArt.faqs.6.answer"
+  },
+  "8051a47a6ba4": {
+    "source": "Can I print it large?",
+    "text": "Можно ли печатать в большом размере?",
+    "status": "machine",
+    "context": "aiArt.faqs.7.question"
+  },
+  "27ddba8236f9": {
+    "source": "Images are 1024 × 1024 pixels, about 8.7 cm (3.4 in) at 300 dpi. The print-size download is 2048 × 2048 pixels, resampled in your browser and checked to scan again before it saves, for about 17 cm (6.8 in) at 300 dpi. It doesn't add detail. For any size, the vector Logo QR and Image QR modes in the playground export SVG, PDF and EPS.",
+    "text": "Изображения имеют размер 1024 × 1024 пикселей, это около 8,7 см (3,4 дюйма) при 300 dpi. Файл для печати — 2048 × 2048 пикселей: он масштабируется в вашем браузере и перед сохранением снова проверяется на сканирование, это около 17 см (6,8 дюйма) при 300 dpi. Деталей он не добавляет. Для любого размера векторные режимы Logo QR и Image QR в Playground экспортируют SVG, PDF и EPS.",
+    "status": "machine",
+    "context": "aiArt.faqs.7.answer"
+  },
+  "14e4b16a8891": {
+    "source": "What can I encode?",
+    "text": "Что можно закодировать?",
+    "status": "machine",
+    "context": "aiArt.faqs.8.question"
+  },
+  "7834fde94ef7": {
+    "source": "Any link or text up to 300 characters. Shorter content produces fewer, larger modules, which gives cleaner artwork and more reliable scans.",
+    "text": "Любую ссылку или текст длиной до 300 символов. Чем короче содержимое, тем меньше и крупнее модули, а это даёт более чистое изображение и более надёжное сканирование.",
+    "status": "machine",
+    "context": "aiArt.faqs.8.answer"
+  },
+  "2411f5b0953c": {
+    "source": "Which AI model is used?",
+    "text": "Какая ИИ-модель используется?",
+    "status": "machine",
+    "context": "aiArt.faqs.9.question"
+  },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 от OpenAI через Vercel AI Gateway, с 171 готовым стилем. QRdx рисует на сервере простой чёрно-белый QR-код, модель перерисовывает его как вашу сцену, а собственная проверка сканирования в QRdx убеждается, что результат считывается, усиливая код лишь настолько, насколько нужно. В режимах сцены и фото сначала создаётся изображение (по вашему описанию или из вашего фото), а код так же рисуется в его центре.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
+  "944a8f8415b3": {
+    "source": "Can I make AI art with the API or an AI assistant?",
+    "text": "Можно ли создавать ИИ-арт через API или ИИ-ассистента?",
+    "status": "machine",
+    "context": "aiArt.faqs.10.question"
+  },
+  "6ceb6cca7bce": {
+    "source": "Yes. With a QRdx API key, the REST API (POST /v1/art) and the MCP server's generate_ai_art tool make the same scan-checked images, on your workspace's monthly credits. They can also encode a dynamic code by its id, so the link stays editable. The AI art API page in the developer docs has the details.",
+    "text": "Да. С ключом QRdx API REST API (POST /v1/art) и инструмент generate_ai_art сервера MCP создают такие же изображения с проверкой сканирования за счёт ежемесячных кредитов вашего рабочего пространства. Они также могут кодировать динамический QR-код по его id, поэтому ссылку можно будет менять. Подробности есть на странице AI art API в документации для разработчиков.",
+    "status": "machine",
+    "context": "aiArt.faqs.10.answer"
+  },
+  "d054c5dbcf04": {
+    "source": "Does QRdx store my prompt or image?",
+    "text": "Хранит ли QRdx мой запрос или изображение?",
+    "status": "machine",
+    "context": "aiArt.faqs.11.question"
+  },
+  "c39a25bf842f": {
+    "source": "QRdx doesn't save your prompt, reference image or the generated images; it only counts your credits. The prompt, the QR code image and any reference image are sent through Vercel AI Gateway to OpenAI's GPT Image 2 to create the artwork, and the result comes straight back to your browser, so download the ones you want to keep.",
+    "text": "QRdx не сохраняет ваш запрос, референсное изображение и сгенерированные изображения, а только учитывает ваши кредиты. Запрос, изображение QR-кода и любое референсное изображение отправляются через Vercel AI Gateway в GPT Image 2 от OpenAI для создания изображения, а результат сразу возвращается в ваш браузер, поэтому скачайте те изображения, которые хотите сохранить.",
+    "status": "machine",
+    "context": "aiArt.faqs.11.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "Список ссылок",
+    "status": "machine",
+    "context": "pageTypes.links"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "Соцсети",
+    "status": "machine",
+    "context": "pageTypes.social"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "pageTypes.vcard"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "Резюме / CV",
+    "status": "machine",
+    "context": "pageTypes.resume"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "Меню",
+    "status": "machine",
+    "context": "pageTypes.menu"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "Wi-Fi для гостей",
+    "status": "machine",
+    "context": "pageTypes.wifi"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "Купон",
+    "status": "machine",
+    "context": "pageTypes.coupon"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "Событие",
+    "status": "machine",
+    "context": "pageTypes.event"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "Приглашение",
+    "status": "machine",
+    "context": "pageTypes.invitation"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "Скачивание",
+    "status": "machine",
+    "context": "pageTypes.apps"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "Отзывы и формы",
+    "status": "machine",
+    "context": "pageTypes.feedback"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "Форма контакта",
+    "status": "machine",
+    "context": "pageTypes.form"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "Товар",
+    "status": "machine",
+    "context": "pageTypes.product"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "Запись на приём",
+    "status": "machine",
+    "context": "pageTypes.booking"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "Платежи и чаевые",
+    "status": "machine",
+    "context": "pageTypes.payment"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "Объявление",
+    "status": "machine",
+    "context": "pageTypes.real-estate"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "Жетон питомца",
+    "status": "machine",
+    "context": "pageTypes.pet"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "Медкарта",
+    "status": "machine",
+    "context": "pageTypes.medical"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "Бюро находок",
+    "status": "machine",
+    "context": "pageTypes.asset-tag"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "pageTypes.pdf"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "Изображения",
+    "status": "machine",
+    "context": "pageTypes.images"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / Аудио",
+    "status": "machine",
+    "context": "pageTypes.mp3"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "Видео",
+    "status": "machine",
+    "context": "pageTypes.video"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "Плейлист",
+    "status": "machine",
+    "context": "pageTypes.playlist"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "Сообщение",
+    "status": "machine",
+    "context": "pageTypes.message"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "Своя страница",
+    "status": "machine",
+    "context": "pageTypes.custom"
+  }
+}

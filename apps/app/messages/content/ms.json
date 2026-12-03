@@ -1,0 +1,2870 @@
+{
+  "3a78695388b3": {
+    "source": "Home",
+    "text": "Laman utama",
+    "status": "machine",
+    "context": "appNav.main.main.items.0.label"
+  },
+  "e0d1d308a679": {
+    "source": "Codes",
+    "text": "Kod",
+    "status": "machine",
+    "context": "appNav.main.main.items.1.label"
+  },
+  "78cc9c75d90e": {
+    "source": "Pages & forms",
+    "text": "Halaman & borang",
+    "status": "machine",
+    "context": "appNav.main.main.items.2.label"
+  },
+  "94c116ee118a": {
+    "source": "Analytics",
+    "text": "Analitik",
+    "status": "machine",
+    "context": "appNav.main.main.items.3.label"
+  },
+  "eb409b2f71a8": {
+    "source": "Barcodes",
+    "text": "Kod bar",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
+  "dc20b3d5d2cd": {
+    "source": "Library",
+    "text": "Pustaka",
+    "status": "machine",
+    "context": "appNav.main.library.label"
+  },
+  "abc7e9892806": {
+    "source": "Files",
+    "text": "Fail",
+    "status": "machine",
+    "context": "appNav.main.library.items.0.label"
+  },
+  "43ae3265b99f": {
+    "source": "Themes",
+    "text": "Tema",
+    "status": "machine",
+    "context": "appNav.main.library.items.1.label"
+  },
+  "87bb59ba2f92": {
+    "source": "Workspace",
+    "text": "Ruang kerja",
+    "status": "machine",
+    "context": "appNav.settings.workspace.label"
+  },
+  "c910d474dcd7": {
+    "source": "General",
+    "text": "Umum",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.0.label"
+  },
+  "9556e350ef76": {
+    "source": "Plan & usage",
+    "text": "Pelan & penggunaan",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.1.label"
+  },
+  "5985039f106d": {
+    "source": "Team",
+    "text": "Pasukan",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.2.label"
+  },
+  "a26687bd738a": {
+    "source": "Client portal",
+    "text": "Portal pelanggan",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.3.label"
+  },
+  "dc273117482b": {
+    "source": "Connections",
+    "text": "Sambungan",
+    "status": "machine",
+    "context": "appNav.settings.connections.label"
+  },
+  "ced67718ea0f": {
+    "source": "Domains",
+    "text": "Domain",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.0.label"
+  },
+  "3bc44ac28dcd": {
+    "source": "Single sign-on",
+    "text": "Log masuk tunggal",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.1.label"
+  },
+  "45808d75bf89": {
+    "source": "Webhooks",
+    "text": "Webhook",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.2.label"
+  },
+  "1238cef73b97": {
+    "source": "API keys & apps",
+    "text": "Kunci API & apl",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.3.label"
+  },
+  "e4d36f9a4e22": {
+    "source": "Audit log",
+    "text": "Log audit",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.4.label"
+  },
+  "7e1b0d5641f2": {
+    "source": "Account",
+    "text": "Akaun",
+    "status": "machine",
+    "context": "appNav.settings.account.label"
+  },
+  "07877769c55c": {
+    "source": "Profile & security",
+    "text": "Profil & keselamatan",
+    "status": "machine",
+    "context": "appNav.settings.account.items.0.label"
+  },
+  "66962f72a088": {
+    "source": "Preferences",
+    "text": "Keutamaan",
+    "status": "machine",
+    "context": "appNav.settings.account.items.1.label"
+  },
+  "788011833a5a": {
+    "source": "Notifications",
+    "text": "Pemberitahuan",
+    "status": "machine",
+    "context": "appNav.settings.account.items.2.label"
+  },
+  "090512d93fcc": {
+    "source": "Integrations",
+    "text": "Integrasi",
+    "status": "machine",
+    "context": "appNav.settings.account.items.3.label"
+  },
+  "c3ecd1b4dd0e": {
+    "source": "Authorized apps",
+    "text": "Apl dibenarkan",
+    "status": "machine",
+    "context": "appNav.settings.account.items.4.label"
+  },
+  "59afe47d9d37": {
+    "source": "Rewards",
+    "text": "Ganjaran",
+    "status": "machine",
+    "context": "appNav.settings.rewards.label"
+  },
+  "2614b42d8452": {
+    "source": "Invite friends",
+    "text": "Jemput rakan",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.0.label"
+  },
+  "ce78cb6655b7": {
+    "source": "Affiliate program",
+    "text": "Program affiliate",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.1.label"
+  },
+  "67b696468610": {
+    "source": "Dashboard",
+    "text": "Papan pemuka",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.title"
+  },
+  "64a7994c6feb": {
+    "source": "codes",
+    "text": "kod",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.1.area"
+  },
+  "bfa062de040f": {
+    "source": "pages",
+    "text": "halaman",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.2.area"
+  },
+  "cde0fb0dec14": {
+    "source": "settings",
+    "text": "tetapan",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.area"
+  },
+  "74a883a037bc": {
+    "source": "Settings",
+    "text": "Tetapan",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.label"
+  },
+  "2e2b6c46649f": {
+    "source": "All codes",
+    "text": "Semua kod",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.0.item.label"
+  },
+  "2cff9baabf56": {
+    "source": "Import",
+    "text": "Import",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.2.item.label"
+  },
+  "903542125c00": {
+    "source": "All pages",
+    "text": "Semua halaman",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.pages.rows.0.item.label"
+  },
+  "8e9184c3b766": {
+    "source": "Start from a template",
+    "text": "Mulakan dengan templat",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.label"
+  },
+  "c4d7f1f792df": {
+    "source": "page-templates",
+    "text": "page-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.action"
+  },
+  "632a00fb54a6": {
+    "source": "Page templates",
+    "text": "Templat halaman",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.label"
+  },
+  "2ee3a5483bd4": {
+    "source": "form-templates",
+    "text": "form-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.action"
+  },
+  "6ad7f7c0e2e4": {
+    "source": "Form templates",
+    "text": "Templat borang",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.label"
+  },
+  "e7a241debad5": {
+    "source": "URL",
+    "text": "URL",
+    "status": "machine",
+    "context": "contentTypes.list.url.label"
+  },
+  "4473afd14cb9": {
+    "source": "Open any website or web page",
+    "text": "Buka mana-mana laman web",
+    "status": "machine",
+    "context": "contentTypes.list.url.description"
+  },
+  "7b5cb3c7f705": {
+    "source": "Plain Text",
+    "text": "Teks Biasa",
+    "status": "machine",
+    "context": "contentTypes.list.text.label"
+  },
+  "b4e85fdf01c5": {
+    "source": "Show a short note or message",
+    "text": "Papar nota atau mesej ringkas",
+    "status": "machine",
+    "context": "contentTypes.list.text.description"
+  },
+  "969ccbd3cf63": {
+    "source": "Email",
+    "text": "E-mel",
+    "status": "machine",
+    "context": "contentTypes.list.email.label"
+  },
+  "41c3b7d764f3": {
+    "source": "Draft an email with a subject and body",
+    "text": "Draf e-mel dengan subjek dan kandungan",
+    "status": "machine",
+    "context": "contentTypes.list.email.description"
+  },
+  "63dceb8800b2": {
+    "source": "Phone",
+    "text": "Telefon",
+    "status": "machine",
+    "context": "contentTypes.list.phone.label"
+  },
+  "bbf50884e10f": {
+    "source": "Call a number with one tap",
+    "text": "Panggil nombor dengan satu ketikan",
+    "status": "machine",
+    "context": "contentTypes.list.phone.description"
+  },
+  "40b601a10ca5": {
+    "source": "SMS",
+    "text": "SMS",
+    "status": "machine",
+    "context": "contentTypes.list.sms.label"
+  },
+  "8129c6e42c2a": {
+    "source": "Open a pre-filled text message",
+    "text": "Buka mesej teks yang telah diisi",
+    "status": "machine",
+    "context": "contentTypes.list.sms.description"
+  },
+  "6a40edf1fc87": {
+    "source": "WhatsApp",
+    "text": "WhatsApp",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.label"
+  },
+  "cc39c085735c": {
+    "source": "Start a WhatsApp chat with a message",
+    "text": "Mulakan sembang WhatsApp dengan mesej",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.description"
+  },
+  "10df5f541da7": {
+    "source": "WiFi",
+    "text": "Wi-Fi",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.label"
+  },
+  "0c3e491ad9b7": {
+    "source": "Join a Wi-Fi network without typing",
+    "text": "Sambung ke rangkaian Wi-Fi tanpa menaip",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.description"
+  },
+  "2b5c3d26721a": {
+    "source": "Contact",
+    "text": "Kenalan",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.label"
+  },
+  "5ee17deb4ffb": {
+    "source": "Save your contact card to a phone",
+    "text": "Simpan kad kenalan anda ke telefon",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.description"
+  },
+  "15b61974b270": {
+    "source": "Location",
+    "text": "Lokasi",
+    "status": "machine",
+    "context": "contentTypes.list.maps.label"
+  },
+  "63bd51938ca9": {
+    "source": "Open a place or directions in Maps",
+    "text": "Buka tempat atau arah di Maps",
+    "status": "machine",
+    "context": "contentTypes.list.maps.description"
+  },
+  "d41f5b4977ee": {
+    "source": "Facebook",
+    "text": "Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.label"
+  },
+  "8a06e5f8ef9d": {
+    "source": "Open a Facebook page or profile",
+    "text": "Buka halaman atau profil Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.description"
+  },
+  "bad57ef7837c": {
+    "source": "Instagram",
+    "text": "Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.label"
+  },
+  "7af66c4bc9d9": {
+    "source": "Open an Instagram profile",
+    "text": "Buka profil Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.description"
+  },
+  "eb0050f72303": {
+    "source": "Reddit",
+    "text": "Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.label"
+  },
+  "73d9e832dc15": {
+    "source": "Open a subreddit or Reddit profile",
+    "text": "Buka subreddit atau profil Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.description"
+  },
+  "1bb6fcfbf136": {
+    "source": "TikTok",
+    "text": "TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.label"
+  },
+  "cd29fe404136": {
+    "source": "Open a TikTok profile",
+    "text": "Buka profil TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.description"
+  },
+  "3a409cda219d": {
+    "source": "Twitter / X",
+    "text": "Twitter / X",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.label"
+  },
+  "65e335f23f7f": {
+    "source": "Open an X (Twitter) profile",
+    "text": "Buka profil X (Twitter)",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.description"
+  },
+  "dd84425b72da": {
+    "source": "LinkedIn",
+    "text": "LinkedIn",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.label"
+  },
+  "a95b9305d767": {
+    "source": "Open a LinkedIn profile or company page",
+    "text": "Buka profil LinkedIn atau halaman syarikat",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.description"
+  },
+  "fb7accfff8c6": {
+    "source": "YouTube",
+    "text": "YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.label"
+  },
+  "81dfe5941ed0": {
+    "source": "Open a YouTube channel or video",
+    "text": "Buka saluran atau video YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.description"
+  },
+  "78dfd4d79bda": {
+    "source": "Pinterest",
+    "text": "Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.label"
+  },
+  "dfd9caf97fa7": {
+    "source": "Open a Pinterest profile",
+    "text": "Buka profil Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.description"
+  },
+  "4eb2ce09b54c": {
+    "source": "Snapchat",
+    "text": "Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.label"
+  },
+  "b5ce116c6f18": {
+    "source": "Add you as a friend on Snapchat",
+    "text": "Tambah anda sebagai rakan di Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.description"
+  },
+  "3e42e385075b": {
+    "source": "Threads",
+    "text": "Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.label"
+  },
+  "0a672d38b9af": {
+    "source": "Open a Threads profile",
+    "text": "Buka profil Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.description"
+  },
+  "9c26139ca220": {
+    "source": "UPI Payment",
+    "text": "Pembayaran UPI",
+    "status": "machine",
+    "context": "contentTypes.list.upi.label"
+  },
+  "16def4a4f56e": {
+    "source": "Get paid from any UPI app in India",
+    "text": "Terima bayaran daripada mana-mana apl UPI di India",
+    "status": "machine",
+    "context": "contentTypes.list.upi.description"
+  },
+  "ab8a4f6bb84d": {
+    "source": "PayPal",
+    "text": "PayPal",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.label"
+  },
+  "edbafd65d55b": {
+    "source": "Get paid with a PayPal.me link",
+    "text": "Terima bayaran dengan pautan PayPal.me",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.description"
+  },
+  "338c536466d8": {
+    "source": "Google Review",
+    "text": "Ulasan Google",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.label"
+  },
+  "436c48b655f2": {
+    "source": "Ask customers for a Google review",
+    "text": "Minta ulasan Google daripada pelanggan",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.description"
+  },
+  "a1593ecc5a13": {
+    "source": "Venmo",
+    "text": "Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.label"
+  },
+  "4b6f2fb13a28": {
+    "source": "Request money on Venmo",
+    "text": "Minta wang di Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.description"
+  },
+  "7005c0064bda": {
+    "source": "Spotify",
+    "text": "Spotify",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.label"
+  },
+  "c6a63235a8dc": {
+    "source": "Play a song, album, playlist or podcast",
+    "text": "Mainkan lagu, album, senarai main atau podcast",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.description"
+  },
+  "b4056df6691f": {
+    "source": "Bitcoin",
+    "text": "Bitcoin",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.label"
+  },
+  "e67cd215efb8": {
+    "source": "Receive Bitcoin to your wallet",
+    "text": "Terima Bitcoin ke dompet anda",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.description"
+  },
+  "a13bebeb57e1": {
+    "source": "Ethereum",
+    "text": "Ethereum",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.label"
+  },
+  "6c0ebe263a4f": {
+    "source": "Receive ETH to your wallet",
+    "text": "Terima ETH ke dompet anda",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.description"
+  },
+  "d9bc2c875a30": {
+    "source": "Etsy",
+    "text": "Etsy",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.label"
+  },
+  "bb8ed82e85a8": {
+    "source": "Open your Etsy shop",
+    "text": "Buka kedai Etsy anda",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.description"
+  },
+  "34af43e8f247": {
+    "source": "Dub",
+    "text": "Dub",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.label"
+  },
+  "a5a865ee3833": {
+    "source": "Use a Dub short link with its analytics",
+    "text": "Guna pautan pendek Dub beserta analitiknya",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.description"
+  },
+  "915ef4bad59a": {
+    "source": "Google Drive",
+    "text": "Google Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.label"
+  },
+  "e61168c0f91d": {
+    "source": "Share a Drive file or folder",
+    "text": "Kongsi fail atau folder Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.description"
+  },
+  "4cecc708584f": {
+    "source": "Attendance",
+    "text": "Kehadiran",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.label"
+  },
+  "67f5f288d26a": {
+    "source": "Check people in with a Google Form",
+    "text": "Daftarkan kehadiran dengan Google Form",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.description"
+  },
+  "49d2dc07acd9": {
+    "source": "Amazon",
+    "text": "Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.label"
+  },
+  "d3d1f53cf2cc": {
+    "source": "Open an Amazon product page",
+    "text": "Buka halaman produk Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.description"
+  },
+  "820763ae11ab": {
+    "source": "Flipkart",
+    "text": "Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.label"
+  },
+  "e7ec6e993e01": {
+    "source": "Open a Flipkart product page",
+    "text": "Buka halaman produk Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.description"
+  },
+  "68e3373a7f76": {
+    "source": "Cal.com",
+    "text": "Cal.com",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.label"
+  },
+  "69b2a1089f85": {
+    "source": "Let people book a meeting with you",
+    "text": "Benarkan orang menempah mesyuarat dengan anda",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.description"
+  },
+  "fa7d3d951464": {
+    "source": "Pix",
+    "text": "Pix",
+    "status": "machine",
+    "context": "contentTypes.list.pix.label"
+  },
+  "7b46ff8a9488": {
+    "source": "Get paid by Pix from any Brazilian bank",
+    "text": "Terima bayaran melalui Pix dari mana-mana bank Brazil",
+    "status": "machine",
+    "context": "contentTypes.list.pix.description"
+  },
+  "2810ba148058": {
+    "source": "SEPA transfer",
+    "text": "Pindahan SEPA",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.label"
+  },
+  "ede69d3649f9": {
+    "source": "Fill in a euro bank transfer (EPC)",
+    "text": "Isi pindahan bank euro (EPC)",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.description"
+  },
+  "5c5af06729d3": {
+    "source": "PayNow",
+    "text": "PayNow",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.label"
+  },
+  "ce2ba3ad6a51": {
+    "source": "Get paid by PayNow in Singapore",
+    "text": "Terima bayaran melalui PayNow di Singapura",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.description"
+  },
+  "a29179a6b7b9": {
+    "source": "PromptPay",
+    "text": "PromptPay",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.label"
+  },
+  "8bc2d937b480": {
+    "source": "Get paid by PromptPay in Thailand",
+    "text": "Terima bayaran melalui PromptPay di Thailand",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.description"
+  },
+  "d3f03ab05542": {
+    "source": "VietQR",
+    "text": "VietQR",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.label"
+  },
+  "95b3d658ac81": {
+    "source": "Get a bank transfer in Vietnam",
+    "text": "Terima pindahan bank di Vietnam",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.description"
+  },
+  "2105f7da1289": {
+    "source": "Cash App",
+    "text": "Cash App",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.label"
+  },
+  "5c2bdc3e7601": {
+    "source": "Get paid to your $Cashtag",
+    "text": "Terima bayaran ke $Cashtag anda",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.description"
+  },
+  "dd53271a2e06": {
+    "source": "Revolut",
+    "text": "Revolut",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.label"
+  },
+  "5a94648461c3": {
+    "source": "Get paid with a revolut.me link",
+    "text": "Terima bayaran dengan pautan revolut.me",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.description"
+  },
+  "acdd1e734125": {
+    "source": "Telegram",
+    "text": "Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.label"
+  },
+  "31d202640cdc": {
+    "source": "Open a Telegram chat, channel or group",
+    "text": "Buka sembang, saluran atau kumpulan Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.description"
+  },
+  "1e9806e4227b": {
+    "source": "Signal",
+    "text": "Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.label"
+  },
+  "bd7c9436de24": {
+    "source": "Start a Signal chat",
+    "text": "Mulakan sembang Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.description"
+  },
+  "053bc65874ad": {
+    "source": "Discord",
+    "text": "Discord",
+    "status": "machine",
+    "context": "contentTypes.list.discord.label"
+  },
+  "b78506790d9a": {
+    "source": "Invite people to your Discord server",
+    "text": "Jemput orang ke pelayan Discord anda",
+    "status": "machine",
+    "context": "contentTypes.list.discord.description"
+  },
+  "81a0d84c9895": {
+    "source": "LINE",
+    "text": "LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.label"
+  },
+  "29209cbe493e": {
+    "source": "Add you as a friend on LINE",
+    "text": "Tambah anda sebagai rakan di LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.description"
+  },
+  "4ed485c71401": {
+    "source": "Bluesky",
+    "text": "Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.label"
+  },
+  "6de0af21d365": {
+    "source": "Open a Bluesky profile",
+    "text": "Buka profil Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.description"
+  },
+  "a53bdbbb43f0": {
+    "source": "Mastodon",
+    "text": "Mastodon",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.label"
+  },
+  "eda359459199": {
+    "source": "Open a Mastodon or fediverse profile",
+    "text": "Buka profil Mastodon atau fediverse",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.description"
+  },
+  "a731a58c4cf3": {
+    "source": "Twitch",
+    "text": "Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.label"
+  },
+  "dd82e14a5114": {
+    "source": "Open a Twitch channel",
+    "text": "Buka saluran Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.description"
+  },
+  "8506b11e2d83": {
+    "source": "SoundCloud",
+    "text": "SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.label"
+  },
+  "e51e2f69221b": {
+    "source": "Play a SoundCloud profile or track",
+    "text": "Mainkan profil atau lagu SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.description"
+  },
+  "509c517ede79": {
+    "source": "Zoom",
+    "text": "Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.label"
+  },
+  "0632cec7498a": {
+    "source": "Join a Zoom meeting",
+    "text": "Sertai mesyuarat Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.description"
+  },
+  "78aeb390abbc": {
+    "source": "Google Meet",
+    "text": "Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.label"
+  },
+  "8370d59ec070": {
+    "source": "Join a Google Meet call",
+    "text": "Sertai panggilan Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.description"
+  },
+  "302415affc9a": {
+    "source": "Waze",
+    "text": "Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.label"
+  },
+  "8bc07b3a7635": {
+    "source": "Get directions in Waze",
+    "text": "Dapatkan arah di Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.description"
+  },
+  "eaa4e0ba3c89": {
+    "source": "Litecoin",
+    "text": "Litecoin",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.label"
+  },
+  "449a6e9adfab": {
+    "source": "Receive Litecoin to your wallet",
+    "text": "Terima Litecoin ke dompet anda",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.description"
+  },
+  "bbc8f6fd09a9": {
+    "source": "Dogecoin",
+    "text": "Dogecoin",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.label"
+  },
+  "89da96767f06": {
+    "source": "Receive Dogecoin to your wallet",
+    "text": "Terima Dogecoin ke dompet anda",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.description"
+  },
+  "8a9851255d67": {
+    "source": "Bitcoin Cash",
+    "text": "Bitcoin Cash",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.label"
+  },
+  "5dc3583c4af4": {
+    "source": "Receive Bitcoin Cash to your wallet",
+    "text": "Terima Bitcoin Cash ke dompet anda",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.description"
+  },
+  "be4b0c384393": {
+    "source": "Solana",
+    "text": "Solana",
+    "status": "machine",
+    "context": "contentTypes.list.solana.label"
+  },
+  "5ac584ff8360": {
+    "source": "Receive SOL with Solana Pay",
+    "text": "Terima SOL dengan Solana Pay",
+    "status": "machine",
+    "context": "contentTypes.list.solana.description"
+  },
+  "089fe32a5314": {
+    "source": "Monero",
+    "text": "Monero",
+    "status": "machine",
+    "context": "contentTypes.list.monero.label"
+  },
+  "4e9dcf898cac": {
+    "source": "Receive Monero to your wallet",
+    "text": "Terima Monero ke dompet anda",
+    "status": "machine",
+    "context": "contentTypes.list.monero.description"
+  },
+  "ca7e3d788516": {
+    "source": "MeCard",
+    "text": "MeCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.label"
+  },
+  "2b3ec917f669": {
+    "source": "Share a contact in a smaller code than a vCard",
+    "text": "Kongsi kenalan dalam kod yang lebih kecil daripada vCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.description"
+  },
+  "839a66ffef0c": {
+    "source": "Swiss QR-bill",
+    "text": "Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.label"
+  },
+  "5acf23932a9e": {
+    "source": "Make the payment code of a Swiss QR-bill",
+    "text": "Hasilkan kod pembayaran bagi Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.description"
+  },
+  "f05f7394225e": {
+    "source": "QR Platba",
+    "text": "QR Platba",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.label"
+  },
+  "96af451632f6": {
+    "source": "Get paid by bank transfer in Czechia",
+    "text": "Terima bayaran melalui pindahan bank di Czechia",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.description"
+  },
+  "1e73623015d3": {
+    "source": "Swish",
+    "text": "Swish",
+    "status": "machine",
+    "context": "contentTypes.list.swish.label"
+  },
+  "6d33f419943b": {
+    "source": "Get paid with Swish in Sweden",
+    "text": "Terima bayaran dengan Swish di Sweden",
+    "status": "machine",
+    "context": "contentTypes.list.swish.description"
+  },
+  "1bb63743f5df": {
+    "source": "KHQR",
+    "text": "KHQR",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.label"
+  },
+  "110ded7f4f22": {
+    "source": "Get paid to a Bakong account in Cambodia",
+    "text": "Terima bayaran ke akaun Bakong di Kemboja",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.description"
+  },
+  "41e68f2cdb38": {
+    "source": "Lightning",
+    "text": "Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.label"
+  },
+  "b053883a1717": {
+    "source": "Get paid in bitcoin over Lightning",
+    "text": "Terima bayaran bitcoin melalui Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.description"
+  },
+  "631ff8768671": {
+    "source": "XRP",
+    "text": "XRP",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.label"
+  },
+  "67b5cf5e6a50": {
+    "source": "Receive XRP to your wallet",
+    "text": "Terima XRP ke dompet anda",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.description"
+  },
+  "27df28946736": {
+    "source": "Cardano",
+    "text": "Cardano",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.label"
+  },
+  "958894402906": {
+    "source": "Receive ADA to your wallet",
+    "text": "Terima ADA ke dompet anda",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.description"
+  },
+  "ffafee3c0575": {
+    "source": "Tron",
+    "text": "Tron",
+    "status": "machine",
+    "context": "contentTypes.list.tron.label"
+  },
+  "6b6329dbda8d": {
+    "source": "Share your Tron address for TRX or USDT",
+    "text": "Kongsi alamat Tron anda untuk TRX atau USDT",
+    "status": "machine",
+    "context": "contentTypes.list.tron.description"
+  },
+  "1a4219fe5e60": {
+    "source": "TON",
+    "text": "TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.label"
+  },
+  "3d455c78ae36": {
+    "source": "Receive TON or USDT on TON",
+    "text": "Terima TON atau USDT di TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.description"
+  },
+  "9651c62eb76d": {
+    "source": "Stellar",
+    "text": "Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.label"
+  },
+  "001774bb1ca3": {
+    "source": "Receive XLM or USDC on Stellar",
+    "text": "Terima XLM atau USDC di Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.description"
+  },
+  "9a523eddafc6": {
+    "source": "Messenger",
+    "text": "Messenger",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.label"
+  },
+  "8bc2e9451ce0": {
+    "source": "Start a Messenger chat with you",
+    "text": "Mulakan sembang Messenger dengan anda",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.description"
+  },
+  "2db2c27ad99b": {
+    "source": "Viber",
+    "text": "Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.label"
+  },
+  "127559d99e2e": {
+    "source": "Open a Viber business chat or community",
+    "text": "Buka sembang perniagaan atau komuniti Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.description"
+  },
+  "216924fd2e69": {
+    "source": "KakaoTalk",
+    "text": "KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.label"
+  },
+  "b39f1ec3ccd1": {
+    "source": "Open a KakaoTalk open chat or channel",
+    "text": "Buka sembang terbuka atau saluran KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.description"
+  },
+  "8f9500d52394": {
+    "source": "Zalo",
+    "text": "Zalo",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.label"
+  },
+  "4847482adcf9": {
+    "source": "Open a Zalo Official Account or group",
+    "text": "Buka Zalo Official Account atau kumpulan",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.description"
+  },
+  "465047c17854": {
+    "source": "FaceTime",
+    "text": "FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.label"
+  },
+  "4f153691a034": {
+    "source": "Start a FaceTime call",
+    "text": "Mulakan panggilan FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.description"
+  },
+  "a7b52b269a23": {
+    "source": "Microsoft Teams",
+    "text": "Microsoft Teams",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.label"
+  },
+  "3d13b14cfef7": {
+    "source": "Join a Teams meeting or start a chat",
+    "text": "Sertai mesyuarat Teams atau mulakan sembang",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.description"
+  },
+  "382c1b2987d4": {
+    "source": "Webex",
+    "text": "Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.label"
+  },
+  "651115a0e158": {
+    "source": "Join a Webex meeting",
+    "text": "Sertai mesyuarat Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.description"
+  },
+  "f7b8dd5ece88": {
+    "source": "Calendly",
+    "text": "Calendly",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.label"
+  },
+  "b51ffd6c5b56": {
+    "source": "Let people book time with you",
+    "text": "Benarkan orang menempah masa dengan anda",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.description"
+  },
+  "343856a7c4d7": {
+    "source": "Google Classroom",
+    "text": "Google Classroom",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.label"
+  },
+  "a0b88730be29": {
+    "source": "Invite students to a class",
+    "text": "Jemput pelajar ke kelas",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.description"
+  },
+  "7f607b65bde0": {
+    "source": "VK",
+    "text": "VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.label"
+  },
+  "4eb6770af4f6": {
+    "source": "Open a VK profile, page or group",
+    "text": "Buka profil, halaman atau kumpulan VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.description"
+  },
+  "5b16689ed91a": {
+    "source": "Weibo",
+    "text": "Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.label"
+  },
+  "5f9443faa00a": {
+    "source": "Open a Weibo profile",
+    "text": "Buka profil Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.description"
+  },
+  "3ce8b7c75edc": {
+    "source": "Tumblr",
+    "text": "Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.label"
+  },
+  "4e5c671bbb96": {
+    "source": "Open a Tumblr blog",
+    "text": "Buka blog Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.description"
+  },
+  "8e588cd18774": {
+    "source": "Medium",
+    "text": "Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.label"
+  },
+  "34700bc18214": {
+    "source": "Open a Medium profile or story",
+    "text": "Buka profil atau cerita Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.description"
+  },
+  "8c339ec81c3e": {
+    "source": "Substack",
+    "text": "Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.label"
+  },
+  "5c84a14e63b0": {
+    "source": "Open a Substack newsletter",
+    "text": "Buka surat berita Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.description"
+  },
+  "f911e414cf6b": {
+    "source": "GitHub",
+    "text": "GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.label"
+  },
+  "d61a83c4cae9": {
+    "source": "Open a GitHub profile or repository",
+    "text": "Buka profil atau repositori GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.description"
+  },
+  "ad21424a84d7": {
+    "source": "Behance",
+    "text": "Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.label"
+  },
+  "6246bf5d9570": {
+    "source": "Open a Behance portfolio",
+    "text": "Buka portfolio Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.description"
+  },
+  "61bce589e672": {
+    "source": "Dribbble",
+    "text": "Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.label"
+  },
+  "ee0902dedd27": {
+    "source": "Open a Dribbble portfolio",
+    "text": "Buka portfolio Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.description"
+  },
+  "2339a2623267": {
+    "source": "Linktree",
+    "text": "Linktree",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.label"
+  },
+  "c36a62ec05ac": {
+    "source": "Open your Linktree page",
+    "text": "Buka halaman Linktree anda",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.description"
+  },
+  "eec736f63bbb": {
+    "source": "Patreon",
+    "text": "Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.label"
+  },
+  "d990a359dba9": {
+    "source": "Open a Patreon creator page",
+    "text": "Buka halaman pencipta Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.description"
+  },
+  "76c38e42cf40": {
+    "source": "Ko-fi",
+    "text": "Ko-fi",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.label"
+  },
+  "03f20f7907bc": {
+    "source": "Get tips on your Ko-fi page",
+    "text": "Terima tip di halaman Ko-fi anda",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.description"
+  },
+  "50a0dd1c115d": {
+    "source": "Buy Me a Coffee",
+    "text": "Buy Me a Coffee",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.label"
+  },
+  "cb2d6fb0e8f2": {
+    "source": "Get tips on your Buy Me a Coffee page",
+    "text": "Terima tip di halaman Buy Me a Coffee anda",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.description"
+  },
+  "3b00b32d64af": {
+    "source": "Apple Music",
+    "text": "Apple Music",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.label"
+  },
+  "d12f244b2b95": {
+    "source": "Play a song, album or playlist",
+    "text": "Mainkan lagu, album atau senarai main",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.description"
+  },
+  "6921a7cac539": {
+    "source": "YouTube Music",
+    "text": "YouTube Music",
+    "status": "machine",
+    "context": "contentTypes.list.youtube-music.label"
+  },
+  "40dd3b330ddf": {
+    "source": "Apple Podcasts",
+    "text": "Apple Podcasts",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.label"
+  },
+  "37ad409c6b53": {
+    "source": "Open a podcast or episode",
+    "text": "Buka podcast atau episod",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.description"
+  },
+  "2faf9cfdecef": {
+    "source": "Amazon Music",
+    "text": "Amazon Music",
+    "status": "machine",
+    "context": "contentTypes.list.amazon-music.label"
+  },
+  "4997d093758b": {
+    "source": "Deezer",
+    "text": "Deezer",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.label"
+  },
+  "01bec391e74c": {
+    "source": "Play a track, album or playlist",
+    "text": "Mainkan lagu, album atau senarai main",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.description"
+  },
+  "0f622ac0d050": {
+    "source": "TIDAL",
+    "text": "TIDAL",
+    "status": "machine",
+    "context": "contentTypes.list.tidal.label"
+  },
+  "088f5f25925f": {
+    "source": "Bandcamp",
+    "text": "Bandcamp",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.label"
+  },
+  "892c3420832c": {
+    "source": "Open an artist, album or track",
+    "text": "Buka artis, album atau lagu",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.description"
+  },
+  "507e98c562e1": {
+    "source": "Google Docs",
+    "text": "Google Docs",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.label"
+  },
+  "5be83e1c47ff": {
+    "source": "Open a shared Google Doc",
+    "text": "Buka Google Doc yang dikongsi",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.description"
+  },
+  "f109802a741f": {
+    "source": "Google Sheets",
+    "text": "Google Sheets",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.label"
+  },
+  "2be210d8ffba": {
+    "source": "Open a shared spreadsheet",
+    "text": "Buka hamparan yang dikongsi",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.description"
+  },
+  "6da41d861102": {
+    "source": "Google Slides",
+    "text": "Google Slides",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.label"
+  },
+  "bfcf6a4e1f4f": {
+    "source": "Open a shared presentation",
+    "text": "Buka pembentangan yang dikongsi",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.description"
+  },
+  "805259086913": {
+    "source": "Google Forms",
+    "text": "Google Forms",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.label"
+  },
+  "f151e09bdf83": {
+    "source": "Open a Google Form",
+    "text": "Buka Google Form",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.description"
+  },
+  "7645f2073fc8": {
+    "source": "Microsoft Forms",
+    "text": "Microsoft Forms",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.label"
+  },
+  "715275c8faa6": {
+    "source": "Open a Microsoft Form",
+    "text": "Buka Microsoft Form",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.description"
+  },
+  "73bcfe98830b": {
+    "source": "Notion",
+    "text": "Notion",
+    "status": "machine",
+    "context": "contentTypes.list.notion.label"
+  },
+  "66b41a05a1ff": {
+    "source": "Open a public Notion page",
+    "text": "Buka halaman Notion awam",
+    "status": "machine",
+    "context": "contentTypes.list.notion.description"
+  },
+  "2f73335c712c": {
+    "source": "Canva",
+    "text": "Canva",
+    "status": "machine",
+    "context": "contentTypes.list.canva.label"
+  },
+  "9b7356ae852d": {
+    "source": "Open a shared Canva design",
+    "text": "Buka reka bentuk Canva yang dikongsi",
+    "status": "machine",
+    "context": "contentTypes.list.canva.description"
+  },
+  "c4424d160bca": {
+    "source": "App Store",
+    "text": "App Store",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.label"
+  },
+  "ea863e47112e": {
+    "source": "Open an iPhone app's App Store page",
+    "text": "Buka halaman App Store bagi apl iPhone",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.description"
+  },
+  "027b1684683a": {
+    "source": "Google Play",
+    "text": "Google Play",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.label"
+  },
+  "4e12b2035297": {
+    "source": "Open an Android app's Google Play page",
+    "text": "Buka halaman Google Play bagi apl Android",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.description"
+  },
+  "d384fa236a1f": {
+    "source": "Tripadvisor",
+    "text": "Tripadvisor",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.label"
+  },
+  "5251ecd50939": {
+    "source": "Open your Tripadvisor listing",
+    "text": "Buka penyenaraian Tripadvisor anda",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.description"
+  },
+  "26abcb97dbdd": {
+    "source": "Trustpilot",
+    "text": "Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.label"
+  },
+  "cc1c9c901110": {
+    "source": "Ask customers for a Trustpilot review",
+    "text": "Minta pelanggan beri ulasan Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.description"
+  },
+  "893919d40bac": {
+    "source": "Yelp",
+    "text": "Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.label"
+  },
+  "6c9fe4ad62aa": {
+    "source": "Open your Yelp business page",
+    "text": "Buka halaman perniagaan Yelp anda",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.description"
+  },
+  "1d927621f532": {
+    "source": "Airbnb",
+    "text": "Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.label"
+  },
+  "a33bb31179a5": {
+    "source": "Open an Airbnb listing or experience",
+    "text": "Buka penyenaraian atau pengalaman Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.description"
+  },
+  "14bb3cc7d001": {
+    "source": "Booking.com",
+    "text": "Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.label"
+  },
+  "4ffbeae0492e": {
+    "source": "Open your Booking.com property page",
+    "text": "Buka halaman hartanah Booking.com anda",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.description"
+  },
+  "f74c0be05e82": {
+    "source": "Calendar event",
+    "text": "Acara kalendar",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.label"
+  },
+  "391b4900f8cd": {
+    "source": "Add an event to the scanner's calendar",
+    "text": "Tambah acara ke kalendar pengimbas",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.description"
+  },
+  "76327dec9ae3": {
+    "source": "Popular",
+    "text": "Popular",
+    "status": "machine",
+    "context": "contentTypes.groups.popular.label"
+  },
+  "b307203708c8": {
+    "source": "Links & files",
+    "text": "Pautan & fail",
+    "status": "machine",
+    "context": "contentTypes.groups.links.label"
+  },
+  "9c4e1630ebb0": {
+    "source": "Contact & connect",
+    "text": "Hubungi & berhubung",
+    "status": "machine",
+    "context": "contentTypes.groups.connect.label"
+  },
+  "7a781ff80909": {
+    "source": "Social & media",
+    "text": "Sosial & media",
+    "status": "machine",
+    "context": "contentTypes.groups.social.label"
+  },
+  "b61fa44e6c70": {
+    "source": "Music & podcasts",
+    "text": "Muzik & podcast",
+    "status": "machine",
+    "context": "contentTypes.groups.music.label"
+  },
+  "76f68a75f01e": {
+    "source": "Business",
+    "text": "Perniagaan",
+    "status": "machine",
+    "context": "contentTypes.groups.business.label"
+  },
+  "632e1c583941": {
+    "source": "Payments",
+    "text": "Pembayaran",
+    "status": "machine",
+    "context": "contentTypes.groups.payments.label"
+  },
+  "df12b8f89b61": {
+    "source": "Crypto",
+    "text": "Kripto",
+    "status": "machine",
+    "context": "contentTypes.groups.crypto.label"
+  },
+  "b5b68f9d45ff": {
+    "source": "Shopping",
+    "text": "Membeli-belah",
+    "status": "machine",
+    "context": "contentTypes.groups.shopping.label"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) ialah standard terbuka yang membolehkan pembantu AI menggunakan alat luar. Sambungkan QRdx sekali, minta kod QR dengan perkataan biasa, dan terima imejnya dalam sembang.",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "297a1a709219": {
+    "source": "Add the server",
+    "text": "Tambah pelayan",
+    "status": "machine",
+    "context": "mcp.steps.0.title"
+  },
+  "a6f01d2a53d1": {
+    "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
+    "text": "Satu arahan atau beberapa baris konfigurasi dalam Claude, Cursor, VS Code atau mana-mana apl MCP lain. Tiada akaun atau kunci API.",
+    "status": "machine",
+    "context": "mcp.steps.0.body"
+  },
+  "d1fb89b70dcf": {
+    "source": "Ask your assistant",
+    "text": "Minta pembantu anda",
+    "status": "machine",
+    "context": "mcp.steps.1.title"
+  },
+  "2daffec00b4d": {
+    "source": "In plain words: the link or details to encode, colors and shape. It picks the right QRdx tool.",
+    "text": "Dengan perkataan biasa: pautan atau butiran untuk dikodkan, warna dan bentuk. Ia memilih alat QRdx yang sesuai.",
+    "status": "machine",
+    "context": "mcp.steps.1.body"
+  },
+  "bdd0db52b187": {
+    "source": "Get a QR code back",
+    "text": "Terima kod QR",
+    "status": "machine",
+    "context": "mcp.steps.2.title"
+  },
+  "12cf56c91b9e": {
+    "source": "A PNG image in the chat, plus SVG, PNG, WebP, TIFF and EPS links ready for Markdown, HTML or print. Apps that support MCP Apps also show the code as a card you can save or open in the editor.",
+    "text": "Imej PNG dalam sembang, serta pautan SVG, PNG, WebP, TIFF dan EPS yang sedia untuk Markdown, HTML atau cetakan. Apl yang menyokong MCP Apps turut memaparkan kod itu sebagai kad yang boleh anda simpan atau buka dalam editor.",
+    "status": "machine",
+    "context": "mcp.steps.2.body"
+  },
+  "113e5d053802": {
+    "source": "Design a QR code",
+    "text": "Reka bentuk kod QR",
+    "status": "machine",
+    "context": "mcp.tools.0.title"
+  },
+  "f58610704fe0": {
+    "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
+    "text": "Mana-mana jenis kandungan (pautan, Wi-Fi, kenalan, pembayaran, media sosial dan banyak lagi) dengan gaya yang dipilih oleh pembantu anda: warna dan kecerunan, bentuk, bingkai beserta teksnya atau bingkai komuniti, sempadan, ikon logo. Boleh bermula daripada tema terbina dalam atau item komuniti. Mengesahkan kandungan seperti editor, menyemak skor imbasan dan membetulkan gaya sehingga mencapai Great. Memulangkan skor, perubahan yang dibuat, JSON gaya, pautan Playground, PNG dan SVG.",
+    "status": "machine",
+    "context": "mcp.tools.0.description"
+  },
+  "2a34be3a488d": {
+    "source": "List design options",
+    "text": "Senaraikan pilihan reka bentuk",
+    "status": "machine",
+    "context": "mcp.tools.1.title"
+  },
+  "256903128f5e": {
+    "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
+    "text": "Setiap nilai yang diterima design_qr: jenis kandungan beserta medannya, bentuk, bingkai, sempadan, ikon logo, tema terbina dalam, tahap pembetulan ralat dan had.",
+    "status": "machine",
+    "context": "mcp.tools.1.description"
+  },
+  "b594fd5e0499": {
+    "source": "Generate a QR code",
+    "text": "Jana kod QR",
+    "status": "machine",
+    "context": "mcp.tools.2.title"
+  },
+  "2ba0fda106c0": {
+    "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
+    "text": "Menjana kod dan memulangkan imej PNG serta URL imej SVG, PNG, WebP, TIFF dan EPS awam yang sedia untuk Markdown, HTML atau cetakan. Menerima pilihan Image API: warna atau kecerunan, bentuk badan, mata dan titik, pembetulan ralat, jidar, sempadan, bingkai dan ikon logo, atau keseluruhan gaya daripada design_qr. Tetapkan include_svg untuk mendapatkan markup SVG.",
+    "status": "machine",
+    "context": "mcp.tools.2.description"
+  },
+  "9eb7c5a18750": {
+    "source": "Create a dynamic code",
+    "text": "Cipta kod dinamik",
+    "status": "machine",
+    "context": "mcp.tools.3.title"
+  },
+  "08fc1b093feb": {
+    "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
+    "text": "Kod QR dinamik dalam ruang kerja QRdx anda: ia menyimpan pautan pendek, jadi destinasinya boleh diubah selepas dicetak, dan imbasannya dikira. Memulangkan pautan pendek, kod sebagai PNG dan pautan ke kod itu dalam papan pemuka anda. Apl anda akan meminta anda log masuk ke QRdx kali pertama; had pelan terpakai seperti dalam papan pemuka.",
+    "status": "machine",
+    "context": "mcp.tools.3.description"
+  },
+  "cdc1d6d9d4f0": {
+    "source": "Change where a code goes",
+    "text": "Tukar destinasi kod",
+    "status": "machine",
+    "context": "mcp.tools.4.title"
+  },
+  "0661b43aeabf": {
+    "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
+    "text": "Mengarahkan salah satu kod dinamik anda ke alamat baharu. Kod yang dicetak kekal sama. Alamat baharu disemak seperti alamat kod baharu.",
+    "status": "machine",
+    "context": "mcp.tools.4.description"
+  },
+  "23eba5aaddf4": {
+    "source": "Scan stats",
+    "text": "Statistik imbasan",
+    "status": "machine",
+    "context": "mcp.tools.5.title"
+  },
+  "4ef922d54917": {
+    "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
+    "text": "Imbasan dan pelawat unik untuk salah satu kod dinamik anda dalam julat yang disimpan oleh pelan anda, beserta negara, peranti dan imbasan sehari teratas. Tidak pernah memaparkan imbasan tunggal atau lokasi tepat.",
+    "status": "machine",
+    "context": "mcp.tools.5.description"
+  },
+  "43fadb385cd8": {
+    "source": "List your codes",
+    "text": "Senaraikan kod anda",
+    "status": "machine",
+    "context": "mcp.tools.6.title"
+  },
+  "9e95ef71da11": {
+    "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
+    "text": "Kod dinamik anda beserta pautan pendek, destinasi, status dan bilangan imbasan, untuk mencari satu kod mengikut nama atau pautan.",
+    "status": "machine",
+    "context": "mcp.tools.6.description"
+  },
+  "a409f201afc9": {
+    "source": "Search the community",
+    "text": "Cari dalam komuniti",
+    "status": "machine",
+    "context": "mcp.tools.7.title"
+  },
+  "6834f5cf57aa": {
+    "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
+    "text": "Mencari bingkai dan tema komuniti, percuma di bawah CC0, mengikut kata, jenis atau teg. Teks item ditulis oleh ahli dan dipulangkan secara ringkas, tanpa pautan.",
+    "status": "machine",
+    "context": "mcp.tools.7.description"
+  },
+  "0d8ddc6bc961": {
+    "source": "Get a community item",
+    "text": "Dapatkan item komuniti",
+    "status": "machine",
+    "context": "mcp.tools.8.title"
+  },
+  "c2e6ca9f32b5": {
+    "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
+    "text": "Satu bingkai atau tema beserta gaya yang diterapkannya, sedia untuk diserahkan kepada design_qr atau generate_qr_code.",
+    "status": "machine",
+    "context": "mcp.tools.8.description"
+  },
+  "530ba26b1f95": {
+    "source": "Save as a theme",
+    "text": "Simpan sebagai tema",
+    "status": "machine",
+    "context": "mcp.tools.9.title"
+  },
+  "6fc17acdab37": {
+    "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
+    "text": "Menyimpan reka bentuk sebagai tema dalam ruang kerja anda, dalam had tema tersimpan bagi pelan anda. Disenaraikan setelah sambungan mempunyai kunci API QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.9.description"
+  },
+  "5059cb851dc2": {
+    "source": "Generate a barcode",
+    "text": "Jana kod bar",
+    "status": "machine",
+    "context": "mcp.tools.10.title"
+  },
+  "1a476b884740": {
+    "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
+    "text": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode atau DotCode. Menyemak nilai (digit semak, panjang, aksara) dan memulangkan PNG serta URL imej SVG, PNG, PDF dan lain-lain yang awam.",
+    "status": "machine",
+    "context": "mcp.tools.10.description"
+  },
+  "acd8dc296352": {
+    "source": "Save a barcode",
+    "text": "Simpan kod bar",
+    "status": "machine",
+    "context": "mcp.tools.11.title"
+  },
+  "09892b7b00fa": {
+    "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
+    "text": "Menyimpan kod bar dalam Kod Bar ruang kerja anda untuk diedit dan dimuat turun kemudian. Disenaraikan setelah sambungan mempunyai kunci API QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.11.description"
+  },
+  "4c95ba85d6f1": {
+    "source": "Generate AI art",
+    "text": "Jana seni AI",
+    "status": "machine",
+    "context": "mcp.tools.12.title"
+  },
+  "fe114ac9b6bc": {
+    "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
+    "text": "Melukis kod QR menjadi karya seni AI daripada huraian anda, sesuatu pemandangan atau foto anda, dan menyemak bahawa kod itu boleh diimbas. Setiap imej menggunakan satu daripada imej seni AI bulanan ruang kerja anda dan mengambil masa sehingga seminit. Disenaraikan setelah sambungan mempunyai kunci API QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.12.description"
+  },
+  "3c1004b71f0f": {
+    "source": "Search the docs",
+    "text": "Cari dalam dokumentasi",
+    "status": "machine",
+    "context": "mcp.tools.13.title"
+  },
+  "82ae342a90f8": {
+    "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
+    "text": "Mencari halaman dokumentasi QRdx untuk sesuatu soalan: cara sesuatu ciri berfungsi, titik akhir dan medan API, had dan pelan, pustaka React. Memulangkan tajuk, pautan dan petikan yang sepadan, yang terbaik dahulu.",
+    "status": "machine",
+    "context": "mcp.tools.13.description"
+  },
+  "13be09937478": {
+    "source": "Read a docs page",
+    "text": "Baca halaman dokumentasi",
+    "status": "machine",
+    "context": "mcp.tools.14.title"
+  },
+  "24dd1fdfc3d8": {
+    "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
+    "text": "Satu halaman dokumentasi sebagai Markdown, mengikut laluan yang dipulangkan oleh search_docs atau URL halaman itu. Halaman panjang dipotong dengan pautan ke bahagian selebihnya.",
+    "status": "machine",
+    "context": "mcp.tools.14.description"
+  },
+  "abb9f9118ecf": {
+    "source": "List styles",
+    "text": "Senarai gaya",
+    "status": "machine",
+    "context": "mcp.tools.15.title"
+  },
+  "acfb22e8eaac": {
+    "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
+    "text": "Corak badan, bentuk mata sudut dan titik mata, bingkai terbina dalam, tahap pembetulan ralat, nilai lalai dan had.",
+    "status": "machine",
+    "context": "mcp.tools.15.description"
+  },
+  "3cdaca1849c0": {
+    "source": "Wi-Fi network",
+    "text": "Rangkaian Wi-Fi",
+    "status": "machine",
+    "context": "mcp.tools.16.title"
+  },
+  "13d7414fe8cb": {
+    "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
+    "text": "Muatan WIFI: (WPA, WEP atau terbuka, boleh jadi tersembunyi) dengan aksara khas yang dilepaskan.",
+    "status": "machine",
+    "context": "mcp.tools.16.description"
+  },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "Kad kenalan",
+    "status": "machine",
+    "context": "mcp.tools.17.title"
+  },
+  "35a90e148646": {
+    "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
+    "text": "Kenalan vCard 3.0: nama, organisasi, jawatan, nombor telefon, e-mel, laman web, alamat dan nota.",
+    "status": "machine",
+    "context": "mcp.tools.17.description"
+  },
+  "e22e80134ee4": {
+    "source": "Contact card (MeCard)",
+    "text": "Kad kenalan (MeCard)",
+    "status": "machine",
+    "context": "mcp.tools.18.title"
+  },
+  "5ec08b9f5893": {
+    "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
+    "text": "Kenalan MeCard: asas yang sama seperti vCard dengan lebih sedikit aksara, jadi kod lebih kecil.",
+    "status": "machine",
+    "context": "mcp.tools.18.description"
+  },
+  "61964d1b5f82": {
+    "source": "A mailto: link with optional cc, bcc, subject and body.",
+    "text": "Pautan mailto: dengan cc, bcc, subjek dan kandungan yang pilihan.",
+    "status": "machine",
+    "context": "mcp.tools.19.description"
+  },
+  "ca47049e488a": {
+    "source": "Text message",
+    "text": "Mesej teks",
+    "status": "machine",
+    "context": "mcp.tools.20.title"
+  },
+  "32f3122a67d4": {
+    "source": "An sms: link with an optional message, or the older SMSTO: form.",
+    "text": "Pautan sms: dengan mesej pilihan, atau bentuk SMSTO: yang lebih lama.",
+    "status": "machine",
+    "context": "mcp.tools.20.description"
+  },
+  "e023432b1848": {
+    "source": "Map location",
+    "text": "Lokasi peta",
+    "status": "machine",
+    "context": "mcp.tools.21.title"
+  },
+  "22a6188ed915": {
+    "source": "A geo: location from latitude and longitude.",
+    "text": "Lokasi geo: daripada latitud dan longitud.",
+    "status": "machine",
+    "context": "mcp.tools.21.description"
+  },
+  "7048f38b33f1": {
+    "source": "Payment",
+    "text": "Pembayaran",
+    "status": "machine",
+    "context": "mcp.tools.22.title"
+  },
+  "e9eb33d195b5": {
+    "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
+    "text": "Kod pembayaran Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR atau KHQR, atau permintaan Lightning, XRP, Cardano, Tron, TON atau Stellar, disemak seperti borang Playground.",
+    "status": "machine",
+    "context": "mcp.tools.22.description"
+  },
+  "f963ece25fc7": {
+    "source": "Can Claude make a QR code?",
+    "text": "Bolehkah Claude membuat kod QR?",
+    "status": "machine",
+    "context": "mcp.faqs.0.question"
+  },
+  "e405a7b49b69": {
+    "source": "Yes, with the QRdx MCP server connected. A language model can't work out a QR code's pattern in its head, so a code it draws on its own rarely scans. Connected to QRdx, Claude calls a tool that renders a real, standard code and shows it in the chat. Add the server URL as a custom connector in Claude, or run the claude mcp add command in Claude Code; ChatGPT, Cursor and VS Code connect the same way.",
+    "text": "Ya, dengan pelayan MCP QRdx disambungkan. Model bahasa tidak dapat mengira corak kod QR dalam kepalanya, jadi kod yang dilukisnya sendiri jarang dapat diimbas. Apabila disambungkan kepada QRdx, Claude memanggil alat yang menjana kod standard yang sebenar dan memaparkannya dalam sembang. Tambahkan URL pelayan sebagai penyambung tersuai dalam Claude, atau jalankan arahan claude mcp add dalam Claude Code; ChatGPT, Cursor dan VS Code disambungkan dengan cara yang sama.",
+    "status": "machine",
+    "context": "mcp.faqs.0.answer"
+  },
+  "5e42c847e755": {
+    "source": "Is the QRdx MCP server free?",
+    "text": "Adakah pelayan MCP QRdx percuma?",
+    "status": "machine",
+    "context": "mcp.faqs.1.question"
+  },
+  "7bcee6d22cb6": {
+    "source": "Yes. It's free and open source, and designing, rendering and checking codes needs no account. Those codes are static, so they never expire and have no scan limits. Dynamic codes live in a QRdx account, so making one asks you to sign in (or sign up) first; the plan's limits apply as in the dashboard.",
+    "text": "Ya. Ia percuma dan sumber terbuka, dan mereka bentuk, menjana serta menyemak kod tidak memerlukan akaun. Kod tersebut statik, jadi tidak pernah tamat tempoh dan tiada had imbasan. Kod dinamik wujud dalam akaun QRdx, jadi untuk membuatnya anda diminta log masuk (atau mendaftar) dahulu; had pelan dikenakan seperti dalam papan pemuka.",
+    "status": "machine",
+    "context": "mcp.faqs.1.answer"
+  },
+  "770c0287a6f5": {
+    "source": "Does it need an API key?",
+    "text": "Adakah ia memerlukan kunci API?",
+    "status": "machine",
+    "context": "mcp.faqs.2.question"
+  },
+  "7c864a0e3853": {
+    "source": "No, for designing and rendering codes and browsing the community: the QRdx MCP server is public and free, and it keeps no session state. The dynamic-code tools need you signed in to QRdx instead, which your app asks for the first time you use one. Saving a design to your themes (save_template), saving a barcode (save_barcode), making AI art (generate_ai_art) and using a logo you uploaded need a QRdx API key, sent as Authorization: Bearer qrdx_… in your app's settings for the server. Your app sees those three tools once the key is set.",
+    "text": "Tidak, untuk mereka bentuk dan menjana kod serta melayari komuniti: pelayan MCP QRdx adalah awam dan percuma, dan ia tidak menyimpan keadaan sesi. Alat kod dinamik pula memerlukan anda log masuk ke QRdx, yang diminta oleh aplikasi anda kali pertama anda menggunakannya. Menyimpan reka bentuk ke tema anda (save_template), menyimpan kod bar (save_barcode), menjana seni AI (generate_ai_art) dan menggunakan logo yang anda muat naik memerlukan kunci API QRdx, dihantar sebagai Authorization: Bearer qrdx_… dalam tetapan aplikasi anda untuk pelayan itu. Aplikasi anda akan melihat ketiga-tiga alat itu setelah kunci ditetapkan.",
+    "status": "machine",
+    "context": "mcp.faqs.2.answer"
+  },
+  "d13545262ca7": {
+    "source": "Which AI tools does it work with?",
+    "text": "Dengan alat AI yang mana ia berfungsi?",
+    "status": "machine",
+    "context": "mcp.faqs.3.question"
+  },
+  "21d38422b406": {
+    "source": "Any MCP app that supports remote servers over Streamable HTTP, such as Claude, ChatGPT (as a custom MCP server, where your plan allows it), Claude Code, Cursor, VS Code, Devin Desktop (formerly Windsurf), Gemini CLI and Codex. Apps that only run local stdio servers can connect through the mcp-remote bridge.",
+    "text": "Mana-mana aplikasi MCP yang menyokong pelayan jauh melalui Streamable HTTP, seperti Claude, ChatGPT (sebagai pelayan MCP tersuai, jika pelan anda membenarkannya), Claude Code, Cursor, VS Code, Devin Desktop (dahulunya Windsurf), Gemini CLI dan Codex. Aplikasi yang hanya menjalankan pelayan stdio tempatan boleh bersambung melalui jambatan mcp-remote.",
+    "status": "machine",
+    "context": "mcp.faqs.3.answer"
+  },
+  "7b6f0071dd58": {
+    "source": "Can it add logos or gradients?",
+    "text": "Bolehkah ia menambah logo atau kecerunan?",
+    "status": "machine",
+    "context": "mcp.faqs.4.question"
+  },
+  "9aae8c31adb9": {
+    "source": "Yes. Linear and radial gradients, frames and borders work without a key, and so do the quick logo icons (Wi-Fi, link, phone and others). A logo you uploaded to QRdx works by its file id with your API key. QRdx never fetches a logo from a web address. Logo QR and Image QR art are made in the playground.",
+    "text": "Boleh. Kecerunan linear dan jejari, bingkai dan sempadan berfungsi tanpa kunci, begitu juga ikon logo pantas (Wi-Fi, pautan, telefon dan lain-lain). Logo yang anda muat naik ke QRdx berfungsi melalui id failnya dengan kunci API anda. QRdx tidak pernah mengambil logo daripada alamat web. Seni Logo QR dan Image QR dibuat dalam Playground.",
+    "status": "machine",
+    "context": "mcp.faqs.4.answer"
+  },
+  "eb8611405036": {
+    "source": "Can it create dynamic QR codes?",
+    "text": "Bolehkah ia mencipta kod QR dinamik?",
+    "status": "machine",
+    "context": "mcp.faqs.5.question"
+  },
+  "a5537dfea3ae": {
+    "source": "Yes, once you sign in. create_dynamic_code makes a dynamic code in your QRdx workspace: the code holds a short link, so you can point it somewhere else later (update_code_destination) and see how often it's scanned (get_code_stats). The first time, your app asks you to sign in to QRdx, where new accounts sign up too.",
+    "text": "Boleh, setelah anda log masuk. create_dynamic_code membuat kod dinamik dalam ruang kerja QRdx anda: kod itu mengandungi pautan pendek, jadi anda boleh mengarahkannya ke tempat lain kemudian (update_code_destination) dan melihat kekerapan ia diimbas (get_code_stats). Pada kali pertama, aplikasi anda akan meminta anda log masuk ke QRdx, tempat akaun baharu juga boleh didaftarkan.",
+    "status": "machine",
+    "context": "mcp.faqs.5.answer"
+  },
+  "4522fedddff3": {
+    "source": "Does the code show up in the chat?",
+    "text": "Adakah kod itu dipaparkan dalam sembang?",
+    "status": "machine",
+    "context": "mcp.faqs.6.question"
+  },
+  "6524470caca3": {
+    "source": "design_qr and generate_qr_code return the code as a PNG image, so apps that display images show it in the chat. Apps that support MCP Apps also show a QR card: the code, what it encodes (for Wi-Fi, the network name, never the password), its size or scan score, an Open in editor button, and PNG and SVG buttons where the app can save or open them. Apps without MCP Apps get the same text and image as before.",
+    "text": "design_qr dan generate_qr_code memulangkan kod sebagai imej PNG, jadi aplikasi yang memaparkan imej akan menunjukkannya dalam sembang. Aplikasi yang menyokong MCP Apps turut menunjukkan kad QR: kod itu, apa yang dikodkannya (untuk Wi-Fi, nama rangkaian, tidak sekali-kali kata laluan), saiz atau skor imbasannya, butang Open in editor, serta butang PNG dan SVG jika aplikasi boleh menyimpan atau membukanya. Aplikasi tanpa MCP Apps mendapat teks dan imej yang sama seperti sebelum ini.",
+    "status": "machine",
+    "context": "mcp.faqs.6.answer"
+  },
+  "3862376c7e81": {
+    "source": "Does QRdx store the codes I generate?",
+    "text": "Adakah QRdx menyimpan kod yang saya jana?",
+    "status": "machine",
+    "context": "mcp.faqs.7.question"
+  },
+  "ad02f2790a7a": {
+    "source": "Not the static ones. The tools render images, format text and read the public community. Only these write anything: create_dynamic_code and update_code_destination (the dynamic code you ask for, in your workspace), and save_template and save_barcode (the theme or barcode you ask them to save, in the API key's workspace). generate_ai_art uses one of the workspace's monthly AI art images but keeps neither the image nor a photo you send. The image URLs the tools return contain the encoded data, so don't share them if the data is private, such as a Wi-Fi password.",
+    "text": "Tidak bagi kod statik. Alat ini memaparkan imej, memformat teks dan membaca komuniti awam. Hanya alat berikut yang menulis sesuatu: create_dynamic_code dan update_code_destination (kod dinamik yang anda minta, dalam ruang kerja anda), serta save_template dan save_barcode (tema atau kod bar yang anda minta untuk disimpan, dalam ruang kerja kunci API). generate_ai_art menggunakan satu daripada imej seni AI bulanan ruang kerja tetapi tidak menyimpan imej mahupun foto yang anda hantar. URL imej yang dipulangkan oleh alat ini mengandungi data yang dikodkan, jadi jangan kongsikannya jika data itu peribadi, seperti kata laluan Wi-Fi.",
+    "status": "machine",
+    "context": "mcp.faqs.7.answer"
+  },
+  "6b3231c3660f": {
+    "source": "Are there limits?",
+    "text": "Adakah terdapat had?",
+    "status": "machine",
+    "context": "mcp.faqs.8.question"
+  },
+  "b0fa61113848": {
+    "source": "Requests are limited to 120 per minute per IP address, and design_qr to 20. Calls with an API key also count toward the workspace's daily API quota. Very long data may not fit in a QR code; the tool then returns an error suggesting a lower error correction level.",
+    "text": "Permintaan dihadkan kepada 120 seminit bagi setiap alamat IP, dan design_qr kepada 20. Panggilan dengan kunci API juga dikira dalam kuota API harian ruang kerja. Data yang terlalu panjang mungkin tidak muat dalam kod QR; alat ini kemudian memulangkan ralat yang mencadangkan tahap pembetulan ralat yang lebih rendah.",
+    "status": "machine",
+    "context": "mcp.faqs.8.answer"
+  },
+  "af62099de2cc": {
+    "source": "Is it in the MCP Registry?",
+    "text": "Adakah ia ada dalam MCP Registry?",
+    "status": "machine",
+    "context": "mcp.faqs.9.question"
+  },
+  "4b3b30987c1e": {
+    "source": "Yes. The hosted server is listed in the official MCP Registry as dev.qrdx/qrdx, so apps and directories that read the registry can find it there.",
+    "text": "Ya. Pelayan yang dihoskan disenaraikan dalam MCP Registry rasmi sebagai dev.qrdx/qrdx, jadi aplikasi dan direktori yang membaca registry itu boleh menemuinya di sana.",
+    "status": "machine",
+    "context": "mcp.faqs.9.answer"
+  },
+  "1e72db2bad7f": {
+    "source": "Can I run it myself?",
+    "text": "Bolehkah saya menjalankannya sendiri?",
+    "status": "machine",
+    "context": "mcp.faqs.10.question"
+  },
+  "fc6bc91ce6c8": {
+    "source": "Yes. The MCP server is part of the QRdx web app, so a self-hosted instance serves it at /api/mcp on your own domain.",
+    "text": "Boleh. Pelayan MCP ialah sebahagian daripada aplikasi web QRdx, jadi tika yang dihoskan sendiri menyediakannya di /api/mcp pada domain anda sendiri.",
+    "status": "machine",
+    "context": "mcp.faqs.10.answer"
+  },
+  "d3bd7b817298": {
+    "source": "Café menu",
+    "text": "Menu kafe",
+    "status": "machine",
+    "context": "mcp.prompts.0.title"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "Buat kod QR untuk https://example.com/menu dalam warna hitam dan emas, #c9a227 pada #111111, dengan modul bulat, untuk meja kafe kami.",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "9403a894c895": {
+    "source": "Guest Wi-Fi card",
+    "text": "Kad Wi-Fi tetamu",
+    "status": "machine",
+    "context": "mcp.prompts.1.title"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "Cipta kod QR Wi-Fi untuk rangkaian Guest dengan kata laluan WPA welcome-2026, sedia dicetak pada kad untuk kaunter penyambut tetamu kami.",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "Kad perniagaan",
+    "status": "machine",
+    "context": "mcp.prompts.2.title"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "Buat kod QR kenalan untuk Ada Lovelace, CTO di Example Inc, +1 555 0100, ada@example.com, dalam warna biru jenama kami #155dfc.",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "4e2819c3e439": {
+    "source": "Event check-in",
+    "text": "Daftar masuk acara",
+    "status": "machine",
+    "context": "mcp.prompts.3.title"
+  },
+  "cd30c4ce2a7d": {
+    "source": "Create a QR code for https://example.com/checkin/conf-2026 with high error correction, so it still scans from a printed badge.",
+    "text": "Cipta kod QR untuk https://example.com/checkin/conf-2026 dengan pembetulan ralat tinggi, supaya ia masih boleh diimbas daripada lencana bercetak.",
+    "status": "machine",
+    "context": "mcp.prompts.3.prompt"
+  },
+  "cc475a7c15c1": {
+    "source": "Codes from a list",
+    "text": "Kod daripada senarai",
+    "status": "machine",
+    "context": "mcp.prompts.4.title"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "Buat kod QR untuk setiap pautan ini dan berikan saya jadual Markdown dengan imej bagi setiap satu: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "4c6d2f3b44e4": {
+    "source": "Print-ready file",
+    "text": "Fail sedia cetak",
+    "status": "machine",
+    "context": "mcp.prompts.5.title"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "Jana kod QR 1024 px untuk https://example.com dengan margin 4 modul dan berikan saya pautan EPS vektor untuk pencetak kami.",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "0ff027f52480": {
+    "source": "Shop location",
+    "text": "Lokasi kedai",
+    "status": "machine",
+    "context": "mcp.prompts.6.title"
+  },
+  "a8cb0d112138": {
+    "source": "Make a QR code that opens our shop at 51.5007, -0.1246 in a maps app, with circle-shaped modules.",
+    "text": "Buat kod QR yang membuka kedai kami di 51.5007, -0.1246 dalam aplikasi peta, dengan modul berbentuk bulatan.",
+    "status": "machine",
+    "context": "mcp.prompts.6.prompt"
+  },
+  "7438a38351be": {
+    "source": "Feedback by email",
+    "text": "Maklum balas melalui e-mel",
+    "status": "machine",
+    "context": "mcp.prompts.7.title"
+  },
+  "5bb6c263d3b6": {
+    "source": "Create a QR code that opens an email to feedback@example.com with the subject Store feedback.",
+    "text": "Buat kod QR yang membuka e-mel kepada feedback@example.com dengan subjek Store feedback.",
+    "status": "machine",
+    "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "Teks untuk sertai",
+    "status": "machine",
+    "context": "mcp.prompts.8.title"
+  },
+  "1e4711d8bfd5": {
+    "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
+    "text": "Buat kod QR yang membuka mesej teks kepada +1 555 0199 dengan mesej JOIN, untuk poster kelab kesetiaan kami.",
+    "status": "machine",
+    "context": "mcp.prompts.8.prompt"
+  },
+  "ae6c9328fcb4": {
+    "source": "Remote server in settings.json",
+    "text": "Pelayan jauh dalam settings.json",
+    "status": "machine",
+    "context": "mcp.clients.zed.hint"
+  },
+  "9203022b8dbf": {
+    "source": "Open Zed's settings (zed: open settings) and add the snippet, or use Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "text": "Buka tetapan Zed (zed: open settings) dan tambah coretan, atau gunakan Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.0"
+  },
+  "93032b5ab96c": {
+    "source": "Zed connects to the server. No sign-in is needed, so you can skip any authentication prompt.",
+    "text": "Zed akan bersambung ke pelayan. Log masuk tidak diperlukan, jadi anda boleh langkau sebarang gesaan pengesahan.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.1"
+  },
+  "157d133a8249": {
+    "source": "Ask the agent panel for a QR code.",
+    "text": "Minta kod QR daripada panel ejen.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.2"
+  },
+  "4a7648ff2c41": {
+    "source": "Streamable HTTP in MCP settings",
+    "text": "Streamable HTTP dalam tetapan MCP",
+    "status": "machine",
+    "context": "mcp.clients.cline.hint"
+  },
+  "f887071cb1cd": {
+    "source": "In Cline, open MCP Servers → Configure and edit cline_mcp_settings.json.",
+    "text": "Dalam Cline, buka MCP Servers → Configure dan edit cline_mcp_settings.json.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.0"
+  },
+  "6674c33a4916": {
+    "source": "Add the snippet. Keep \"type\": \"streamableHttp\"; without it Cline uses the older SSE transport.",
+    "text": "Tambah coretan. Kekalkan \"type\": \"streamableHttp\"; tanpanya Cline menggunakan pengangkutan SSE yang lebih lama.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.1"
+  },
+  "03dde272420a": {
+    "source": "Save, check qrdx shows as connected, then ask for a QR code.",
+    "text": "Simpan, semak qrdx dipaparkan sebagai bersambung, kemudian minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.2"
+  },
+  "cd5da2a73b94": {
+    "source": "mcpServers in config.yaml",
+    "text": "mcpServers dalam config.yaml",
+    "status": "machine",
+    "context": "mcp.clients.continue.hint"
+  },
+  "5766f7c476ca": {
+    "source": "Open Continue's config.yaml.",
+    "text": "Buka config.yaml Continue.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.0"
+  },
+  "a413c9942d7e": {
+    "source": "Add the snippet under mcpServers.",
+    "text": "Tambah coretan di bawah mcpServers.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.1"
+  },
+  "067dfb5c254e": {
+    "source": "Use agent mode and ask for a QR code.",
+    "text": "Gunakan mod ejen dan minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.2"
+  },
+  "98f8d2567754": {
+    "source": "One command or settings.json",
+    "text": "Satu arahan atau settings.json",
+    "status": "machine",
+    "context": "mcp.clients.gemini.hint"
+  },
+  "589559cff493": {
+    "source": "Run the command. Add -s user to make it available in every project.",
+    "text": "Jalankan arahan tersebut. Tambah -s user untuk menjadikannya tersedia dalam setiap projek.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.0"
+  },
+  "2ef547c45092": {
+    "source": "Or add the httpUrl entry to ~/.gemini/settings.json yourself.",
+    "text": "Atau tambah sendiri entri httpUrl ke ~/.gemini/settings.json.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.1"
+  },
+  "591f7c0e5ffe": {
+    "source": "Start gemini, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "Mulakan gemini, jalankan /mcp untuk menyemak qrdx, kemudian minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.2"
+  },
+  "2e45e98474a1": {
+    "source": "url in ~/.codex/config.toml",
+    "text": "url dalam ~/.codex/config.toml",
+    "status": "machine",
+    "context": "mcp.clients.codex.hint"
+  },
+  "af029ff9947e": {
+    "source": "Open ~/.codex/config.toml (or .codex/config.toml in a trusted project).",
+    "text": "Buka ~/.codex/config.toml (atau .codex/config.toml dalam projek yang dipercayai).",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.0"
+  },
+  "2d75d99ff4f9": {
+    "source": "Add the snippet.",
+    "text": "Tambah coretan.",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.1"
+  },
+  "4593f420fdf3": {
+    "source": "Start codex, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "Mulakan codex, jalankan /mcp untuk menyemak qrdx, kemudian minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.2"
+  },
+  "cd81b12cb268": {
+    "source": "One-click install link",
+    "text": "Pautan pemasangan satu klik",
+    "status": "machine",
+    "context": "mcp.clients.goose.hint"
+  },
+  "0c04fabc3ddf": {
+    "source": "Add to Goose",
+    "text": "Tambah ke Goose",
+    "status": "machine",
+    "context": "mcp.clients.goose.install.label"
+  },
+  "684461b27df1": {
+    "source": "Click Add to Goose and allow the browser to open Goose Desktop.",
+    "text": "Klik Add to Goose dan benarkan pelayar membuka Goose Desktop.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.0"
+  },
+  "c4e5dd8d3298": {
+    "source": "Confirm the QRdx extension.",
+    "text": "Sahkan sambungan QRdx.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.1"
+  },
+  "5d3c928c989c": {
+    "source": "Ask Goose for a QR code.",
+    "text": "Minta kod QR daripada Goose.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.2"
+  },
+  "c21f4084fbe9": {
+    "source": "Add to LM Studio",
+    "text": "Tambah ke LM Studio",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.install.label"
+  },
+  "2ccd0e5766ef": {
+    "source": "Click Add to LM Studio and confirm the install, or add the snippet to mcp.json from the Program tab.",
+    "text": "Klik Add to LM Studio dan sahkan pemasangan, atau tambahkan coretan ke mcp.json daripada tab Program.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.0"
+  },
+  "4a61db18dba8": {
+    "source": "Turn the qrdx tools on in a chat.",
+    "text": "Hidupkan alat qrdx dalam sembang.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.1"
+  },
+  "77d0b777d55e": {
+    "source": "Ask for a QR code with a model that supports tool calls.",
+    "text": "Minta kod QR menggunakan model yang menyokong panggilan alat.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.2"
+  },
+  "11539a50e9e4": {
+    "source": "Install Server command",
+    "text": "Arahan Install Server",
+    "status": "machine",
+    "context": "mcp.clients.raycast.hint"
+  },
+  "fc45cebe4bbb": {
+    "source": "Open Raycast and run the Install Server command from the MCP extension.",
+    "text": "Buka Raycast dan jalankan arahan Install Server daripada sambungan MCP.",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.0"
+  },
+  "19fec242a4a7": {
+    "source": "Paste the snippet. It runs the server through the mcp-remote bridge (needs Node.js).",
+    "text": "Tampal coretan tersebut. Ia menjalankan pelayan melalui jambatan mcp-remote (memerlukan Node.js).",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.1"
+  },
+  "e9a4af05aa73": {
+    "source": "Mention @qrdx in Raycast AI and ask for a QR code.",
+    "text": "Sebut @qrdx dalam Raycast AI dan minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.2"
+  },
+  "6951788ab6a7": {
+    "source": "URL server in MCP servers",
+    "text": "Pelayan URL dalam MCP servers",
+    "status": "machine",
+    "context": "mcp.clients.warp.hint"
+  },
+  "9d0aeaf8a4ab": {
+    "source": "Open Settings → Agents → MCP servers and click Add, or edit ~/.warp/.mcp.json.",
+    "text": "Buka Settings → Agents → MCP servers dan klik Add, atau edit ~/.warp/.mcp.json.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.0"
+  },
+  "1e6a8d0aa7e9": {
+    "source": "Paste the snippet and save.",
+    "text": "Tampal coretan dan simpan.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.1"
+  },
+  "5fc9738e678d": {
+    "source": "Ask Warp's agent for a QR code.",
+    "text": "Minta ejen Warp untuk kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.2"
+  },
+  "04111a42df8e": {
+    "source": "AI Assistant → Model Context Protocol",
+    "text": "AI Assistant → Model Context Protocol",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.hint"
+  },
+  "86e9c0a5b942": {
+    "source": "Open Settings → Tools → AI Assistant → Model Context Protocol (MCP) and add a server.",
+    "text": "Buka Settings → Tools → AI Assistant → Model Context Protocol (MCP) dan tambah pelayan.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.0"
+  },
+  "28fc7f3ec9d2": {
+    "source": "Paste the JSON and choose global or project level.",
+    "text": "Tampal JSON dan pilih peringkat global atau projek.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.1"
+  },
+  "521135357e12": {
+    "source": "Ask AI Assistant for a QR code.",
+    "text": "Minta AI Assistant untuk kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.2"
+  },
+  "6f03f82e1503": {
+    "source": "Local connector via mcp-remote",
+    "text": "Penyambung setempat melalui mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.hint"
+  },
+  "7be7b68ae307": {
+    "source": "In Perplexity for Mac, open Settings → Connectors and add a custom connector.",
+    "text": "Dalam Perplexity untuk Mac, buka Settings → Connectors dan tambah penyambung tersuai.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.0"
+  },
+  "891fbdaf137f": {
+    "source": "Use the command from the snippet (npx -y mcp-remote with the server URL). It needs Node.js.",
+    "text": "Gunakan arahan daripada coretan (npx -y mcp-remote dengan URL pelayan). Ia memerlukan Node.js.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.1"
+  },
+  "e5eecde3b6cf": {
+    "source": "Turn the connector on and ask for a QR code.",
+    "text": "Hidupkan penyambung dan minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.2"
+  },
+  "8d1a3156faa2": {
+    "source": "Custom MCP connector",
+    "text": "Penyambung MCP tersuai",
+    "status": "machine",
+    "context": "mcp.clients.lechat.hint"
+  },
+  "7d2ba89c629f": {
+    "source": "In Le Chat, open Connectors, click Add Connector and choose Custom MCP Connector. An admin may need to do this.",
+    "text": "Dalam Le Chat, buka Connectors, klik Add Connector dan pilih Custom MCP Connector. Anda mungkin perlu meminta pentadbir melakukannya.",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.0"
+  },
+  "f4b953995cd8": {
+    "source": "Name it qrdx and paste the server URL: https://mcp.qrdx.dev/mcp",
+    "text": "Namakannya qrdx dan tampal URL pelayan: https://mcp.qrdx.dev/mcp",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.1"
+  },
+  "8782a861466a": {
+    "source": "Click Connect (no sign-in needed), then ask for a QR code.",
+    "text": "Klik Connect (tidak perlu log masuk), kemudian minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.2"
+  },
+  "549cc95c3458": {
+    "source": "Microsoft: add an MCP tool",
+    "text": "Microsoft: tambah alat MCP",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.hint"
+  },
+  "1c9bd6939c99": {
+    "source": "In your agent, open Tools → Add a tool → New tool → Model Context Protocol.",
+    "text": "Dalam ejen anda, buka Tools → Add a tool → New tool → Model Context Protocol.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.0"
+  },
+  "73a9f238419a": {
+    "source": "Enter the server URL https://mcp.qrdx.dev/mcp and choose no authentication.",
+    "text": "Masukkan URL pelayan https://mcp.qrdx.dev/mcp dan pilih tanpa pengesahan.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.1"
+  },
+  "504afdacb2ea": {
+    "source": "Create the tool, add it to the agent and ask for a QR code.",
+    "text": "Cipta alat tersebut, tambahkan pada ejen dan minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.2"
+  },
+  "e6612136c80c": {
+    "source": "Remote URL (HTTP) or mcp-remote",
+    "text": "URL jauh (HTTP) atau mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.any.hint"
+  },
+  "b40e5c916a1f": {
+    "source": "Add a remote MCP server with the URL https://mcp.qrdx.dev/mcp (Streamable HTTP, no authentication).",
+    "text": "Tambahkan pelayan MCP jauh dengan URL https://mcp.qrdx.dev/mcp (Streamable HTTP, tanpa pengesahan).",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.0"
+  },
+  "1f727fee05ca": {
+    "source": "Apps that only run local servers can use the snippet: it bridges the URL with mcp-remote (needs Node.js).",
+    "text": "Aplikasi yang hanya menjalankan pelayan setempat boleh menggunakan coretan kod ini: ia menghubungkan URL melalui mcp-remote (memerlukan Node.js).",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.1"
+  },
+  "6c5017cfad67": {
+    "source": "Restart the app's MCP servers and ask for a QR code.",
+    "text": "Mulakan semula pelayan MCP aplikasi itu dan minta kod QR.",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.2"
+  },
+  "c0c38a0a0639": {
+    "source": "A plain QR code",
+    "text": "Kod QR biasa",
+    "status": "machine",
+    "context": "aiArt.steps.0.title"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx melukis pautan anda sebagai kod QR hitam putih dengan pembetulan ralat tertinggi (H) dan zon senyap yang luas. Imej rujukan pilihan, seperti logo atau palet warna, disertakan bersama.",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "39b9e234841f": {
+    "source": "Repainted by OpenAI",
+    "text": "Dilukis semula oleh OpenAI",
+    "status": "machine",
+    "context": "aiArt.steps.1.title"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "GPT Image 2 daripada OpenAI melukis semula kod itu sebagai babak pilihan anda, dengan arahan untuk mengekalkan grid modul, mata sudut dan zon senyap. Keterlihatan QR menentukan setakat mana ia mengutamakan kod.",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "8bb385cce50f": {
+    "source": "Verified to scan",
+    "text": "Disahkan boleh diimbas",
+    "status": "machine",
+    "context": "aiArt.steps.2.title"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx menyahkod setiap imej pada pelayan. Jika versi daripada model tidak dapat diimbas, QRdx menguatkan mata sudut, sempadan dan modulnya hanya setakat yang perlu, dan melukisnya semula sebagai Image QR hanya sebagai jalan terakhir. Imej yang gagal tidak dihantar dan tidak dikenakan bayaran.",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
+  },
+  "f9b252148659": {
+    "source": "Upload a logo or photo",
+    "text": "Muat naik logo atau foto",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.title"
+  },
+  "237703ec4f8a": {
+    "source": "Open Art in the playground and pick Logo QR or Image QR. The picture is sampled in your browser.",
+    "text": "Buka Art dalam Playground dan pilih Logo QR atau Image QR. Gambar itu disampel dalam pelayar anda.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.description"
+  },
+  "63c12d2b7c47": {
+    "source": "Tune the blend",
+    "text": "Laraskan adunan",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.title"
+  },
+  "426d60cad609": {
+    "source": "Set how strongly the picture shows, then style the code: patterns, eyes, colors and frames.",
+    "text": "Tetapkan setakat mana gambar kelihatan, kemudian gayakan kod: corak, mata, warna dan bingkai.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.description"
+  },
+  "439b2dca099f": {
+    "source": "Export as vector",
+    "text": "Eksport sebagai vektor",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.title"
+  },
+  "821019a182d1": {
+    "source": "Download SVG, PDF or EPS that stays sharp at any print size, and test it with a phone camera.",
+    "text": "Muat turun SVG, PDF atau EPS yang kekal tajam pada mana-mana saiz cetakan, dan ujinya dengan kamera telefon.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.description"
+  },
+  "75553b2b8482": {
+    "source": "Will the QR art actually scan?",
+    "text": "Adakah seni QR ini benar-benar boleh diimbas?",
+    "status": "machine",
+    "context": "aiArt.faqs.0.question"
+  },
+  "447883ded94b": {
+    "source": "Every image you receive has been decoded back to your exact content on our server, both as it is and through a simulated phone camera (smaller, blurred and lower in contrast). The model starts from a QR code with the highest error correction level (H) and is told to keep its grid. If its image doesn't pass, QRdx strengthens the corner eyes, the border and then the modules of that image only as far as it takes to scan, and redraws it as an Image QR code only as a last resort. An image that still fails isn't delivered and uses no credit. Your browser then scores each variation and picks the best. Still test the final image with a phone camera before printing it.",
+    "text": "Setiap imej yang anda terima telah dinyahkod semula kepada kandungan tepat anda pada pelayan kami, sama ada seperti asal mahupun melalui kamera telefon simulasi (lebih kecil, kabur dan kontras lebih rendah). Model bermula daripada kod QR dengan tahap pembetulan ralat tertinggi (H) dan diarahkan untuk mengekalkan gridnya. Jika imejnya tidak lulus, QRdx menguatkan mata sudut, sempadan dan kemudian modul imej itu hanya setakat yang perlu untuk diimbas, dan melukisnya semula sebagai kod Image QR hanya sebagai jalan terakhir. Imej yang masih gagal tidak dihantar dan tidak menggunakan kredit. Pelayar anda kemudian menilai setiap variasi dan memilih yang terbaik. Tetap uji imej akhir dengan kamera telefon sebelum mencetaknya.",
+    "status": "machine",
+    "context": "aiArt.faqs.0.answer"
+  },
+  "6d178c8df156": {
+    "source": "How many images can I make?",
+    "text": "Berapa banyak imej yang boleh saya hasilkan?",
+    "status": "machine",
+    "context": "aiArt.faqs.1.question"
+  },
+  "8ff8809a8fda": {
+    "source": "Each delivered image uses one AI art credit; the print-size download is free. Free accounts get 3 credits a month, Pro 30 and Business 150, shared by everyone in the team. Credits reset on the first of each month (UTC), and there is also a safety limit of 25 images per person per day. If a generation fails or doesn't pass the scan check, no credit is used.",
+    "text": "Setiap imej yang dihantar menggunakan satu kredit seni AI; muat turun saiz cetakan adalah percuma. Akaun Percuma mendapat 3 kredit sebulan, Pro 30 dan Business 150, dikongsi oleh semua orang dalam pasukan. Kredit ditetapkan semula pada hari pertama setiap bulan (UTC), dan terdapat juga had keselamatan sebanyak 25 imej bagi setiap orang sehari. Jika penjanaan gagal atau tidak lulus semakan imbasan, tiada kredit digunakan.",
+    "status": "machine",
+    "context": "aiArt.faqs.1.answer"
+  },
+  "d35bfd4806ed": {
+    "source": "Do I need an account?",
+    "text": "Perlukah saya akaun?",
+    "status": "machine",
+    "context": "aiArt.faqs.2.question"
+  },
+  "62fd234e6010": {
+    "source": "Yes. Each image is a paid call to OpenAI's GPT Image 2, so you need to sign in. AI art credits are separate from AI theme generation.",
+    "text": "Ya. Setiap imej ialah panggilan berbayar kepada GPT Image 2 daripada OpenAI, jadi anda perlu log masuk. Kredit seni AI adalah berasingan daripada penjanaan tema AI.",
+    "status": "machine",
+    "context": "aiArt.faqs.2.answer"
+  },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "Bolehkah saya menukar pautan selepas mencetak?",
+    "status": "machine",
+    "context": "aiArt.faqs.3.question"
+  },
+  "e31813ec0367": {
+    "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
+    "text": "Tidak. Kandungan menjadi sebahagian daripada karya seni, maka kod seni AI adalah statik. Untuk destinasi yang boleh disunting kemudian, dengan analitik imbasan, cipta kod QR dinamik dalam papan pemuka anda dan gunakan pautan pendeknya sebagai kandungan kod seni AI anda.",
+    "status": "machine",
+    "context": "aiArt.faqs.3.answer"
+  },
+  "053d7e10ac84": {
+    "source": "What do QR visibility and creativity do?",
+    "text": "Apakah fungsi keterlihatan QR dan kreativiti?",
+    "status": "machine",
+    "context": "aiArt.faqs.4.question"
+  },
+  "0de9123d88e2": {
+    "source": "QR visibility sets how strongly the model is asked to favor the code: higher keeps the modules close to black and white, lower lets the scene's light and shadow form them. It also sets how far QRdx may change the image to make it scan. At 50 and below, an image that scans is delivered as it is; otherwise QRdx strengthens the corner eyes and the border, then the modules, only as far as needed. Below 50 it stops sooner rather than cover the scene, so a run can fail (using no credit). Above 50 the code is strengthened even when the image already scans. Creativity sets how freely the model interprets your prompt: lower follows your words closely, higher improvises.",
+    "text": "Keterlihatan QR menentukan setakat mana model diminta mengutamakan kod: lebih tinggi mengekalkan modul hampir hitam dan putih, lebih rendah membiarkan cahaya dan bayang babak membentuknya. Ia juga menentukan setakat mana QRdx boleh mengubah imej supaya dapat diimbas. Pada 50 dan ke bawah, imej yang boleh diimbas dihantar seperti asal; jika tidak, QRdx menguatkan mata sudut dan sempadan, kemudian modul, hanya setakat yang perlu. Di bawah 50, ia berhenti lebih awal daripada menutup babak, jadi proses boleh gagal (tanpa menggunakan kredit). Di atas 50, kod dikuatkan walaupun imej sudah boleh diimbas. Kreativiti menentukan sebebas mana model mentafsir gesaan anda: lebih rendah mengikut kata-kata anda dengan rapi, lebih tinggi lebih berimprovisasi.",
+    "status": "machine",
+    "context": "aiArt.faqs.4.answer"
+  },
+  "8351fb42f6a7": {
+    "source": "What are variations?",
+    "text": "Apakah itu variasi?",
+    "status": "machine",
+    "context": "aiArt.faqs.5.question"
+  },
+  "ebde72c4d152": {
+    "source": "Each run makes 1 to 4 variations, each its own image and credit. GPT Image 2 doesn't take a seed, so the same prompt and settings give a different image every time: download the ones you want to keep.",
+    "text": "Setiap larian menghasilkan 1 hingga 4 variasi, masing-masing imej dan kredit tersendiri. GPT Image 2 tidak menerima seed, jadi gesaan dan tetapan yang sama menghasilkan imej yang berbeza setiap kali: muat turun imej yang ingin anda simpan.",
+    "status": "machine",
+    "context": "aiArt.faqs.5.answer"
+  },
+  "ef1d0068e74b": {
+    "source": "What does the reference image do?",
+    "text": "Apakah fungsi imej rujukan?",
+    "status": "machine",
+    "context": "aiArt.faqs.6.question"
+  },
+  "2c1c1f108888": {
+    "source": "It's sent to the model next to the QR code, so its colors, shapes or logo can carry over into the artwork. It's resized to 512 pixels in your browser first. Only images you upload are accepted, never links.",
+    "text": "Ia dihantar kepada model bersama kod QR, supaya warna, bentuk atau logonya boleh dibawa ke dalam karya seni. Ia diubah saiz kepada 512 piksel dalam pelayar anda terlebih dahulu. Hanya imej yang anda muat naik diterima, bukan pautan.",
+    "status": "machine",
+    "context": "aiArt.faqs.6.answer"
+  },
+  "8051a47a6ba4": {
+    "source": "Can I print it large?",
+    "text": "Bolehkah saya cetak besar?",
+    "status": "machine",
+    "context": "aiArt.faqs.7.question"
+  },
+  "27ddba8236f9": {
+    "source": "Images are 1024 × 1024 pixels, about 8.7 cm (3.4 in) at 300 dpi. The print-size download is 2048 × 2048 pixels, resampled in your browser and checked to scan again before it saves, for about 17 cm (6.8 in) at 300 dpi. It doesn't add detail. For any size, the vector Logo QR and Image QR modes in the playground export SVG, PDF and EPS.",
+    "text": "Imej berukuran 1024 × 1024 piksel, kira-kira 8.7 cm (3.4 in) pada 300 dpi. Muat turun saiz cetakan ialah 2048 × 2048 piksel, disampel semula dalam pelayar anda dan disemak semula boleh diimbas sebelum disimpan, untuk kira-kira 17 cm (6.8 in) pada 300 dpi. Ia tidak menambah perincian. Untuk sebarang saiz, mod Logo QR dan Image QR vektor dalam Playground mengeksport SVG, PDF dan EPS.",
+    "status": "machine",
+    "context": "aiArt.faqs.7.answer"
+  },
+  "14e4b16a8891": {
+    "source": "What can I encode?",
+    "text": "Apa yang boleh dikodkan?",
+    "status": "machine",
+    "context": "aiArt.faqs.8.question"
+  },
+  "7834fde94ef7": {
+    "source": "Any link or text up to 300 characters. Shorter content produces fewer, larger modules, which gives cleaner artwork and more reliable scans.",
+    "text": "Mana-mana pautan atau teks sehingga 300 aksara. Kandungan yang lebih pendek menghasilkan modul yang lebih sedikit dan lebih besar, yang memberikan karya seni yang lebih bersih dan imbasan yang lebih dipercayai.",
+    "status": "machine",
+    "context": "aiArt.faqs.8.answer"
+  },
+  "2411f5b0953c": {
+    "source": "Which AI model is used?",
+    "text": "Model AI yang manakah digunakan?",
+    "status": "machine",
+    "context": "aiArt.faqs.9.question"
+  },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 daripada OpenAI, melalui Vercel AI Gateway, dengan 171 pratetap gaya. QRdx melukis kod QR hitam putih biasa pada pelayan, model itu melukisnya semula sebagai babak pilihan anda, dan semakan imbasan QRdx sendiri memastikan hasilnya boleh dinyahkod, dengan hanya memperkuat kod setakat yang perlu. Dalam mod babak dan foto, gambar didahulukan (satu yang dihasilkan daripada penerangan anda, atau foto anda) dan kod dilukis di bahagian tengahnya dengan cara yang sama.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
+  "944a8f8415b3": {
+    "source": "Can I make AI art with the API or an AI assistant?",
+    "text": "Bolehkah saya menghasilkan seni AI dengan API atau pembantu AI?",
+    "status": "machine",
+    "context": "aiArt.faqs.10.question"
+  },
+  "6ceb6cca7bce": {
+    "source": "Yes. With a QRdx API key, the REST API (POST /v1/art) and the MCP server's generate_ai_art tool make the same scan-checked images, on your workspace's monthly credits. They can also encode a dynamic code by its id, so the link stays editable. The AI art API page in the developer docs has the details.",
+    "text": "Boleh. Dengan kunci API QRdx, REST API (POST /v1/art) dan alat generate_ai_art pada pelayan MCP menghasilkan imej yang sama dan telah disemak imbasannya, menggunakan kredit bulanan ruang kerja anda. Kedua-duanya juga boleh mengekod kod dinamik mengikut id-nya, jadi pautan kekal boleh disunting. Halaman API seni AI dalam dokumen pembangun mempunyai butiran lanjut.",
+    "status": "machine",
+    "context": "aiArt.faqs.10.answer"
+  },
+  "d054c5dbcf04": {
+    "source": "Does QRdx store my prompt or image?",
+    "text": "Adakah QRdx menyimpan gesaan atau imej saya?",
+    "status": "machine",
+    "context": "aiArt.faqs.11.question"
+  },
+  "c39a25bf842f": {
+    "source": "QRdx doesn't save your prompt, reference image or the generated images; it only counts your credits. The prompt, the QR code image and any reference image are sent through Vercel AI Gateway to OpenAI's GPT Image 2 to create the artwork, and the result comes straight back to your browser, so download the ones you want to keep.",
+    "text": "QRdx tidak menyimpan gesaan, imej rujukan atau imej yang dijana anda; ia hanya mengira kredit anda. Gesaan, imej kod QR dan sebarang imej rujukan dihantar melalui Vercel AI Gateway kepada GPT Image 2 daripada OpenAI untuk mencipta karya seni itu, dan hasilnya terus dihantar kembali ke pelayar anda, jadi muat turun imej yang ingin anda simpan.",
+    "status": "machine",
+    "context": "aiArt.faqs.11.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "Senarai pautan",
+    "status": "machine",
+    "context": "pageTypes.links"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "Media sosial",
+    "status": "machine",
+    "context": "pageTypes.social"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "pageTypes.vcard"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "Resume / CV",
+    "status": "machine",
+    "context": "pageTypes.resume"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "Menu",
+    "status": "machine",
+    "context": "pageTypes.menu"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "Halaman Wi-Fi tetamu",
+    "status": "machine",
+    "context": "pageTypes.wifi"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "Kupon",
+    "status": "machine",
+    "context": "pageTypes.coupon"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "Acara",
+    "status": "machine",
+    "context": "pageTypes.event"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "Jemputan",
+    "status": "machine",
+    "context": "pageTypes.invitation"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "Muat turun apl",
+    "status": "machine",
+    "context": "pageTypes.apps"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "Maklum balas & borang",
+    "status": "machine",
+    "context": "pageTypes.feedback"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "Borang hubungan",
+    "status": "machine",
+    "context": "pageTypes.form"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "Produk",
+    "status": "machine",
+    "context": "pageTypes.product"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "Temu janji",
+    "status": "machine",
+    "context": "pageTypes.booking"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "Bayaran & tip",
+    "status": "machine",
+    "context": "pageTypes.payment"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "Penyenaraian hartanah",
+    "status": "machine",
+    "context": "pageTypes.real-estate"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "Tag ID haiwan",
+    "status": "machine",
+    "context": "pageTypes.pet"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "ID perubatan",
+    "status": "machine",
+    "context": "pageTypes.medical"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "Tag barang hilang",
+    "status": "machine",
+    "context": "pageTypes.asset-tag"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "pageTypes.pdf"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "Imej",
+    "status": "machine",
+    "context": "pageTypes.images"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / Audio",
+    "status": "machine",
+    "context": "pageTypes.mp3"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "Video",
+    "status": "machine",
+    "context": "pageTypes.video"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "Senarai main",
+    "status": "machine",
+    "context": "pageTypes.playlist"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "Mesej",
+    "status": "machine",
+    "context": "pageTypes.message"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "Halaman tersuai",
+    "status": "machine",
+    "context": "pageTypes.custom"
+  }
+}

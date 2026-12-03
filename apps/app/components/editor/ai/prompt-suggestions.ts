@@ -188,13 +188,3 @@ export const MODE_DESCRIPTIONS = {
   remix: "Take a preset and push it somewhere new.",
   tweak: "Adjust the design you have right now.",
 } as const;
-
-export const COMPOSER_PLACEHOLDERS = [
-  "A minimalist black and white theme…",
-  "Wi-Fi for Cafe Guest with a Free Wi-Fi frame…",
-  "My contact card in navy with a frame…",
-  "Retro arcade with pixel dots…",
-  "Our café: warm browns, rounded eyes…",
-  "Neon cyan on black for a night club…",
-  "Match the colors of my logo…",
-];

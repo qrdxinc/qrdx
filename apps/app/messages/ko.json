@@ -1891,7 +1891,16 @@
         "toSend": "전송",
         "newLine": "줄바꿈",
         "startANewChat": "새 채팅 시작",
-        "generate": "생성"
+        "generate": "생성",
+        "placeholders": {
+          "minimalist": "미니멀한 흑백 테마…",
+          "wifi": "Free Wi-Fi 프레임이 있는 Cafe Guest용 Wi-Fi…",
+          "contactCard": "프레임이 있는 네이비 색상의 내 연락처 카드…",
+          "retroArcade": "픽셀 점이 있는 레트로 아케이드…",
+          "cafe": "우리 카페: 따뜻한 갈색, 둥근 눈 모양…",
+          "neonClub": "나이트클럽을 위한 검정 바탕의 네온 시안…",
+          "logoColors": "내 로고의 색상과 맞춰 주세요…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "이 메시지는 더 이상 사용할 수 없는 것 같아요.",

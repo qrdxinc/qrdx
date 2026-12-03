@@ -24,7 +24,7 @@ import {
   TRANSLATED_LOCALES,
   type TranslatedLocale,
 } from "./config";
-import { routeMatcher } from "./paths";
+import { isSiteLocale, routeMatcher } from "./paths";
 
 export type { ReviewState } from "./config";
 
@@ -72,7 +72,8 @@ export function isPublished(
   review: ReviewTable = REVIEW
 ): boolean {
   if (locale === DEFAULT_LOCALE) return true;
-  if (isIndexedWhenMachine(path)) return true;
+  // The generator pages, in the languages the site zone serves them in.
+  if (isIndexedWhenMachine(path) && isSiteLocale(locale)) return true;
   const state = review[locale];
   if (state === "reviewed") return true;
   if (state === "machine") return false;

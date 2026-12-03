@@ -13,8 +13,10 @@ import {
   ENGLISH_ONLY_OUTSIDE_PATHS,
   ENGLISH_ONLY_PATHS,
   isEnglishOnlyPath,
+  isSiteLocale,
   isSiteTranslatedPath,
   routeMatcher,
+  SITE_LOCALES,
   SITE_TRANSLATED_PATHS,
 } from "@repo/i18n/paths";
 import {
@@ -267,13 +269,13 @@ describe("siteZoneRewrites", () => {
       "/templates/:p1(twitter-image[^/.]*)",
       "/",
       "/home",
-      // generators-i18n, when it's on: every translated language.
-      ...TRANSLATED_LOCALES.flatMap((locale) => [
+      // generators-i18n, when it's on: every language the site serves.
+      ...SITE_LOCALES.flatMap((locale) => [
         `/${LOCALE_INFO[locale].segment}/qr-code-generator`,
         `/${LOCALE_INFO[locale].segment}/qr-code-generator/:path+`,
       ]),
       // barcodes-i18n, the same way.
-      ...TRANSLATED_LOCALES.flatMap((locale) => [
+      ...SITE_LOCALES.flatMap((locale) => [
         `/${LOCALE_INFO[locale].segment}/barcode-generator`,
         `/${LOCALE_INFO[locale].segment}/barcode-generator/:path+`,
       ]),
@@ -1071,13 +1073,20 @@ describe("next.config.ts", () => {
       "/ja/qr-code-generator/wifi/opengraph-image-1a2b3c",
     ];
 
-    it("covers every translated language's generator pages, and nothing else", () => {
+    it("covers the generator pages of every language the site serves, and nothing else", () => {
       expect(SITE_GROUPS["generators-i18n"]).toEqual(
-        TRANSLATED_LOCALES.map(
+        SITE_LOCALES.map(
           (locale) => `/${LOCALE_INFO[locale].segment}/qr-code-generator`,
         ),
       );
-      for (const locale of TRANSLATED_LOCALES) {
+      // A language the site has no translations of yet stays out.
+      for (const locale of TRANSLATED_LOCALES.filter((l) => !isSiteLocale(l))) {
+        const segment = LOCALE_INFO[locale].segment;
+        expect(siteGroup(`/${segment}/qr-code-generator/wifi`), segment).toBe(
+          null,
+        );
+      }
+      for (const locale of SITE_LOCALES) {
         const segment = LOCALE_INFO[locale].segment;
         for (const path of ["/qr-code-generator", "/qr-code-generator/wifi"]) {
           expect(siteGroup(`/${segment}${path}`), segment).toBe(
@@ -1145,6 +1154,27 @@ describe("next.config.ts", () => {
       );
     });
 
+    it.each([
+      "/ar/qr-code-generator",
+      "/zh-hant/qr-code-generator/wifi?utm_source=x",
+      "/he/barcode-generator/ean-13",
+      "/tr/barcode-generator",
+    ])(
+      "sends %s, a language the site doesn't serve yet, to English even while the groups are on",
+      async (url) => {
+        for (const nextConfig of [off, on, all, home, every, production]) {
+          expect(await siteTarget(nextConfig, `https://qrdx.dev${url}`)).toBe(
+            null,
+          );
+          const response = await resolve(nextConfig, `https://qrdx.dev${url}`);
+          expect(response.status, url).toBe(307);
+          expect(getRedirectUrl(response), url).toBe(
+            `https://qrdx.dev${url.replace(/^\/[^/]+/, "")}`,
+          );
+        }
+      },
+    );
+
     it("keeps every other English-only page's redirect, and English as it was", async () => {
       // As production has it (the barcode generators' group off): the
       // English-only page's redirect is permanent; the barcode generator's,
@@ -1204,13 +1234,17 @@ describe("next.config.ts", () => {
       "/ja/barcode-generator/ean-13/opengraph-image-1a2b3c",
     ];
 
-    it("covers every translated language's barcode pages, and nothing else", () => {
+    it("covers the barcode pages of every language the site serves, and nothing else", () => {
       expect(SITE_GROUPS["barcodes-i18n"]).toEqual(
-        TRANSLATED_LOCALES.map(
+        SITE_LOCALES.map(
           (locale) => `/${LOCALE_INFO[locale].segment}/barcode-generator`,
         ),
       );
-      for (const locale of TRANSLATED_LOCALES) {
+      for (const locale of TRANSLATED_LOCALES.filter((l) => !isSiteLocale(l))) {
+        const segment = LOCALE_INFO[locale].segment;
+        expect(siteGroup(`/${segment}/barcode-generator`), segment).toBe(null);
+      }
+      for (const locale of SITE_LOCALES) {
         const segment = LOCALE_INFO[locale].segment;
         for (const path of ["/barcode-generator", "/barcode-generator/upc-a"]) {
           expect(siteGroup(`/${segment}${path}`), segment).toBe(
@@ -1408,7 +1442,9 @@ describe("next.config.ts", () => {
           for (const locale of TRANSLATED_LOCALES) {
             const segment = LOCALE_INFO[locale].segment;
             const url = `/${segment}${page === "/" ? "" : page}?from=audit`;
-            if (group && groups.includes(group)) {
+            // The site translates its pages only in SITE_LOCALES.
+            const onSite = group && isSiteLocale(locale);
+            if (onSite && groups.includes(group)) {
               const target = await siteTarget(
                 nextConfig,
                 `https://qrdx.dev${url}`,
@@ -1429,7 +1465,7 @@ describe("next.config.ts", () => {
             // (siteOriginRedirects).
             const status = group ? 307 : 308;
             const expected =
-              group && name === "without the site"
+              onSite && name === "without the site"
                 ? `https://qrdx.dev${url}`
                 : `https://qrdx.dev${page}?from=audit`;
             if (response.status !== status || to !== expected) {

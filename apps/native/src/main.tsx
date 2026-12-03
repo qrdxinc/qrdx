@@ -2,7 +2,7 @@ import "./styles.css";
 import { prepareZXingModule } from "barcode-detector/ponyfill";
 import { createRoot } from "react-dom/client";
 import { IntlProvider } from "use-intl";
-import { negotiateLocale } from "@/lib/i18n/accept-language";
+import { localeDirection, negotiateLocale } from "@/lib/i18n/accept-language";
 import { App } from "./app";
 import { installPlatformBridges } from "./native/platform";
 
@@ -28,6 +28,7 @@ dark.addEventListener("change", applyTheme);
 // The device's languages, matched the way the website matches browsers.
 const locale = negotiateLocale(navigator.languages.join(","));
 document.documentElement.lang = locale;
+document.documentElement.dir = localeDirection(locale);
 const messages = await import(`./generated/messages/${locale}.json`);
 
 const root = document.getElementById("root");
