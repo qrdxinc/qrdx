@@ -7735,7 +7735,9 @@
         "teamMembers": "팀 멤버",
         "settings": "설정",
         "switchWorkspaceNowName": "워크스페이스 전환 (현재 {name})",
-        "moreWorkspacesArePartOf": "워크스페이스 추가는 {pro}와 {business}에서 사용할 수 있어요."
+        "moreWorkspacesArePartOf": "워크스페이스 추가는 {pro}와 {business}에서 사용할 수 있어요.",
+        "planName": "{planName} 플랜",
+        "workspace": "워크스페이스"
       }
     },
     "invite": {

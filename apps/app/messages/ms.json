@@ -7735,7 +7735,9 @@
         "teamMembers": "Ahli pasukan",
         "settings": "Tetapan",
         "switchWorkspaceNowName": "Tukar ruang kerja (kini {name})",
-        "moreWorkspacesArePartOf": "Lebih banyak ruang kerja disertakan dalam {pro} dan {business}."
+        "moreWorkspacesArePartOf": "Lebih banyak ruang kerja disertakan dalam {pro} dan {business}.",
+        "planName": "Pelan {planName}",
+        "workspace": "Ruang kerja"
       }
     },
     "invite": {

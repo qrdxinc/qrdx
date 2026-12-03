@@ -25311,6 +25311,14 @@
     "source": "81002cada166",
     "status": "machine"
   },
+  "app.workspaces.orgSwitcher.planName": {
+    "source": "1a11bff07a71",
+    "status": "machine"
+  },
+  "app.workspaces.orgSwitcher.workspace": {
+    "source": "87bb59ba2f92",
+    "status": "machine"
+  },
   "app.invite.page.signInToContinue": {
     "source": "607a80121c65",
     "status": "machine"

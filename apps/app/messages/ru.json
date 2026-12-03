@@ -7735,7 +7735,9 @@
         "teamMembers": "Участники команды",
         "settings": "Настройки",
         "switchWorkspaceNowName": "Сменить пространство (сейчас {name})",
-        "moreWorkspacesArePartOf": "Дополнительные рабочие пространства входят в {pro} и {business}."
+        "moreWorkspacesArePartOf": "Дополнительные рабочие пространства входят в {pro} и {business}.",
+        "planName": "Тариф {planName}",
+        "workspace": "Рабочее пространство"
       }
     },
     "invite": {

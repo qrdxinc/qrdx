@@ -7735,7 +7735,9 @@
         "teamMembers": "チームメンバー",
         "settings": "設定",
         "switchWorkspaceNowName": "ワークスペースを切り替え（現在：{name}）",
-        "moreWorkspacesArePartOf": "複数のワークスペースは{pro}と{business}でご利用いただけます。"
+        "moreWorkspacesArePartOf": "複数のワークスペースは{pro}と{business}でご利用いただけます。",
+        "planName": "{planName}プラン",
+        "workspace": "ワークスペース"
       }
     },
     "invite": {

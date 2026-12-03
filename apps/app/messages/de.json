@@ -4038,7 +4038,7 @@
       "valueUnlimited": "{used} · Unbegrenzt",
       "notOnPlan": "Nicht in {plan}",
       "usedNotOnPlan": "{used} · Nicht in {plan}",
-      "resets": "Zurück am {date}",
+      "resets": "Wird am {date} zurückgesetzt",
       "status": "{level, select, full {Limit erreicht} other {Fast voll}}",
       "statusSentence": "{level, select, full {Limit erreicht.} other {Fast voll.}}",
       "upgradeTo": "Auf {plan} upgraden",
@@ -4067,7 +4067,7 @@
         "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# aktiver dynamischer QR-Code übrig} other {# aktive dynamische QR-Codes übrig}}} landingPages {{count, plural, one {# gehostete Seite übrig} other {# gehostete Seiten übrig}}} formResponses {{count, plural, one {# Formularantwort übrig} other {# Formularantworten übrig}}} teamSeats {{count, plural, one {# Platz übrig} other {# Plätze übrig}}} customDomains {{count, plural, one {# eigene Domain übrig} other {# eigene Domains übrig}}} savedThemes {{count, plural, one {# gespeichertes Design übrig} other {# gespeicherte Designs übrig}}} oauthApps {{count, plural, one {# OAuth-App übrig} other {# OAuth-Apps übrig}}} aiArt {{count, plural, one {# KI-Bild übrig} other {# KI-Bilder übrig}}} other {{count, plural, one {# KI-Design-Anfrage übrig} other {# KI-Design-Anfragen übrig}}}}",
         "storageLeft": "{size} übrig",
         "left": "{monthly, select, yes {{left} in diesem Monat mit {plan}.} other {{left} mit {plan}.}}",
-        "resets": "Reset: {date}.",
+        "resets": "Wird am {date} zurückgesetzt.",
         "includes": "{monthly, select, yes {{plan} enthält {amount} pro Monat.} other {{plan} enthält {amount}.}}",
         "includesBonus": "{plan} enthält {amount}. Durch Einladungen kamen {bonus, number} dazu.",
         "liftUnlimited": "{meter, select, dynamicCodes {unbegrenzt viele Codes} landingPages {unbegrenzt viele Seiten} formResponses {unbegrenzt viele Antworten} storage {unbegrenzten Speicher} teamSeats {unbegrenzt viele Plätze} customDomains {unbegrenzt viele Domains} savedThemes {unbegrenzt viele Designs} oauthApps {unbegrenzt viele Apps} aiArt {unbegrenzt viele Bilder} other {unbegrenzt viele Anfragen}}",
@@ -7735,7 +7735,9 @@
         "teamMembers": "Teammitglieder",
         "settings": "Einstellungen",
         "switchWorkspaceNowName": "Workspace wechseln (aktuell {name})",
-        "moreWorkspacesArePartOf": "Weitere Workspaces sind Teil von {pro} und {business}."
+        "moreWorkspacesArePartOf": "Weitere Workspaces sind Teil von {pro} und {business}.",
+        "planName": "{planName}-Plan",
+        "workspace": "Workspace"
       }
     },
     "invite": {

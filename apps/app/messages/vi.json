@@ -7735,7 +7735,9 @@
         "teamMembers": "Thành viên nhóm",
         "settings": "Cài đặt",
         "switchWorkspaceNowName": "Chuyển không gian làm việc (hiện là {name})",
-        "moreWorkspacesArePartOf": "Nhiều không gian làm việc hơn nằm trong {pro} và {business}."
+        "moreWorkspacesArePartOf": "Nhiều không gian làm việc hơn nằm trong {pro} và {business}.",
+        "planName": "Gói {planName}",
+        "workspace": "Không gian làm việc"
       }
     },
     "invite": {

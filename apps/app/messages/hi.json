@@ -7735,7 +7735,9 @@
         "teamMembers": "टीम सदस्य",
         "settings": "सेटिंग्स",
         "switchWorkspaceNowName": "वर्कस्पेस बदलें (अभी {name})",
-        "moreWorkspacesArePartOf": "और वर्कस्पेस {pro} और {business} में शामिल हैं।"
+        "moreWorkspacesArePartOf": "और वर्कस्पेस {pro} और {business} में शामिल हैं।",
+        "planName": "{planName} प्लान",
+        "workspace": "वर्कस्पेस"
       }
     },
     "invite": {

@@ -7735,7 +7735,9 @@
         "teamMembers": "สมาชิกทีม",
         "settings": "การตั้งค่า",
         "switchWorkspaceNowName": "สลับเวิร์กสเปซ (ตอนนี้คือ {name})",
-        "moreWorkspacesArePartOf": "เวิร์กสเปซเพิ่มเติมรวมอยู่ในแพลน {pro} และ {business}"
+        "moreWorkspacesArePartOf": "เวิร์กสเปซเพิ่มเติมรวมอยู่ในแพลน {pro} และ {business}",
+        "planName": "แพ็กเกจ {planName}",
+        "workspace": "เวิร์กสเปซ"
       }
     },
     "invite": {

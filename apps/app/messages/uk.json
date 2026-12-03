@@ -7735,7 +7735,9 @@
         "teamMembers": "Учасники команди",
         "settings": "Налаштування",
         "switchWorkspaceNowName": "Змінити робочий простір (зараз {name})",
-        "moreWorkspacesArePartOf": "Додаткові робочі простори входять до {pro} і {business}."
+        "moreWorkspacesArePartOf": "Додаткові робочі простори входять до {pro} і {business}.",
+        "planName": "План {planName}",
+        "workspace": "Робочий простір"
       }
     },
     "invite": {

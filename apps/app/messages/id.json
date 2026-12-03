@@ -7735,7 +7735,9 @@
         "teamMembers": "Anggota tim",
         "settings": "Pengaturan",
         "switchWorkspaceNowName": "Ganti workspace (saat ini {name})",
-        "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}."
+        "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}.",
+        "planName": "Paket {planName}",
+        "workspace": "Ruang kerja"
       }
     },
     "invite": {

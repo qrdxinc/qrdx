@@ -7735,7 +7735,9 @@
         "teamMembers": "Teamleden",
         "settings": "Instellingen",
         "switchWorkspaceNowName": "Van workspace wisselen (nu {name})",
-        "moreWorkspacesArePartOf": "Meer workspaces horen bij {pro} en {business}."
+        "moreWorkspacesArePartOf": "Meer workspaces horen bij {pro} en {business}.",
+        "planName": "{planName}-abonnement",
+        "workspace": "Werkruimte"
       }
     },
     "invite": {

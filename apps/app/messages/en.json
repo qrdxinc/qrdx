@@ -8135,7 +8135,9 @@
         "teamMembers": "Team members",
         "settings": "Settings",
         "switchWorkspaceNowName": "Switch workspace (now {name})",
-        "moreWorkspacesArePartOf": "More workspaces are part of {pro} and {business}."
+        "moreWorkspacesArePartOf": "More workspaces are part of {pro} and {business}.",
+        "planName": "{planName} plan",
+        "workspace": "Workspace"
       }
     },
     "invite": {

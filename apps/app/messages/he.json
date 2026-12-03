@@ -7735,7 +7735,9 @@
         "teamMembers": "חברי צוות",
         "settings": "הגדרות",
         "switchWorkspaceNowName": "החלפת סביבת עבודה (כעת {name})",
-        "moreWorkspacesArePartOf": "סביבות עבודה נוספות כלולות ב-{pro} וב-{business}."
+        "moreWorkspacesArePartOf": "סביבות עבודה נוספות כלולות ב-{pro} וב-{business}.",
+        "planName": "תוכנית {planName}",
+        "workspace": "סביבת עבודה"
       }
     },
     "invite": {

@@ -7735,7 +7735,9 @@
         "teamMembers": "團隊成員",
         "settings": "設定",
         "switchWorkspaceNowName": "切換工作區（目前為 {name}）",
-        "moreWorkspacesArePartOf": "更多工作區包含在 {pro} 與 {business} 方案中。"
+        "moreWorkspacesArePartOf": "更多工作區包含在 {pro} 與 {business} 方案中。",
+        "planName": "{planName} 方案",
+        "workspace": "工作區"
       }
     },
     "invite": {

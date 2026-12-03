@@ -7735,7 +7735,9 @@
         "teamMembers": "أعضاء الفريق",
         "settings": "الإعدادات",
         "switchWorkspaceNowName": "تبديل مساحة العمل (الحالية: {name})",
-        "moreWorkspacesArePartOf": "المزيد من مساحات العمل متوفر ضمن {pro} و{business}."
+        "moreWorkspacesArePartOf": "المزيد من مساحات العمل متوفر ضمن {pro} و{business}.",
+        "planName": "خطة {planName}",
+        "workspace": "مساحة العمل"
       }
     },
     "invite": {

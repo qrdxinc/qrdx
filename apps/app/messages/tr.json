@@ -7735,7 +7735,9 @@
         "teamMembers": "Ekip üyeleri",
         "settings": "Ayarlar",
         "switchWorkspaceNowName": "Çalışma alanını değiştir (şu an {name})",
-        "moreWorkspacesArePartOf": "Daha fazla çalışma alanı {pro} ve {business} planlarına dahildir."
+        "moreWorkspacesArePartOf": "Daha fazla çalışma alanı {pro} ve {business} planlarına dahildir.",
+        "planName": "{planName} planı",
+        "workspace": "Çalışma alanı"
       }
     },
     "invite": {

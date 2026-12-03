@@ -7735,7 +7735,9 @@
         "teamMembers": "Membros da equipe",
         "settings": "Configurações",
         "switchWorkspaceNowName": "Trocar de workspace (agora {name})",
-        "moreWorkspacesArePartOf": "Mais workspaces fazem parte dos planos {pro} e {business}."
+        "moreWorkspacesArePartOf": "Mais workspaces fazem parte dos planos {pro} e {business}.",
+        "planName": "Plano {planName}",
+        "workspace": "Workspace"
       }
     },
     "invite": {
