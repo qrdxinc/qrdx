@@ -65,7 +65,7 @@ export function ApiKeyConnect({
         setError(result.error);
       }
     } catch {
-      setError("Couldn't connect. Try again.");
+      setError(t("couldntConnect"));
     } finally {
       setPending(false);
     }

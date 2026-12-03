@@ -24,6 +24,7 @@ import {
   limitResponse,
 } from "./limit-request";
 import { usePlanLimits } from "./plan-limits-provider";
+import { useMeterIntl } from "./use-meter-intl";
 
 interface LimitDialogState {
   request: LimitRequest | null;
@@ -89,6 +90,7 @@ export function useShowLimit() {
 /** The limit card in a dialog; the app shell renders one. */
 export function LimitDialogHost() {
   const t = useTranslations("limits.limitDialog");
+  const intl = useMeterIntl();
   const limits = usePlanLimits();
   const request = useLimitDialogStore((state) => state.request);
   const open = useLimitDialogStore((state) => state.open);
@@ -96,15 +98,20 @@ export function LimitDialogHost() {
   const mountHost = useLimitDialogStore((state) => state.mountHost);
   useEffect(() => mountHost(), [mountHost]);
 
-  const meter = request && limits ? limitRequestMeter(request, limits) : null;
+  const meter =
+    request && limits ? limitRequestMeter(request, limits, intl.t) : null;
   const copy =
     meter && limits
-      ? limitCopy(meter, {
-          plan: limits.plan,
-          canUpgrade: limits.canUpgrade,
-          checkoutOpen: limits.checkoutOpen,
-          cap: limits.caps[meter.id],
-        })
+      ? limitCopy(
+          meter,
+          {
+            plan: limits.plan,
+            canUpgrade: limits.canUpgrade,
+            checkoutOpen: limits.checkoutOpen,
+            cap: limits.caps[meter.id],
+          },
+          intl,
+        )
       : null;
 
   return (

@@ -989,6 +989,7 @@ describe("a production-like deployment", () => {
         "discord-bot",
         "google-tag-manager",
         "hubspot",
+        "klaviyo",
         "mailchimp",
         "notion",
         "onedrive",

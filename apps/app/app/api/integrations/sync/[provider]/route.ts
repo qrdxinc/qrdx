@@ -4,11 +4,7 @@ import {
   connectLimiter,
   providerReadLimiter,
 } from "@/lib/connected-accounts/server";
-import {
-  dataErrorResponse,
-  jsonError,
-  requireUser,
-} from "@/lib/data-connections/http";
+import { dataErrorResponse, requireUser } from "@/lib/data-connections/http";
 import {
   getSinkView,
   retrySync,
@@ -17,6 +13,7 @@ import {
   sendSegmentTest,
   setSheetSync,
 } from "@/lib/data-connections/settings";
+import { saidJson } from "@/lib/integrations-api-text";
 import { parseWithSchema, readJsonBody } from "@/lib/request-guards";
 import { getActiveScope } from "@/lib/scope";
 
@@ -28,6 +25,7 @@ type RouteContext = { params: Promise<{ provider: string }> };
 const SINKS = new Set([
   "google-sheets",
   "hubspot",
+  "klaviyo",
   "mailchimp",
   "pipedrive",
   "segment",
@@ -59,6 +57,11 @@ const responseSinkSchema = z.object({
   tags: z.array(z.string().trim().min(1).max(100)).max(10).optional(),
   withoutConsent: z.enum(["pending", "skip"]).optional(),
   createLead: z.boolean().optional(),
+  /** Klaviyo's list id, like "Y6nRLr" */
+  listId: z
+    .string()
+    .regex(/^[A-Za-z0-9]{1,32}$/)
+    .optional(),
 });
 
 const segmentStream = z.object({
@@ -89,7 +92,7 @@ const actionSchema = z.discriminatedUnion("action", [
 async function guard(provider: string, write: boolean) {
   if (!SINKS.has(provider)) {
     return {
-      response: jsonError(404, "NOT_FOUND", "Not a data-out integration."),
+      response: await saidJson(404, "NOT_FOUND", "notDataOut"),
     };
   }
   return requireUser(
@@ -106,8 +109,7 @@ export async function GET(request: Request, context: RouteContext) {
   try {
     const scope = await getActiveScope(request.headers);
     const view = await getSinkView(scope, provider);
-    if (!view)
-      return jsonError(404, "NOT_CONNECTED", "Connect the account first.");
+    if (!view) return await saidJson(404, "NOT_CONNECTED", "connectFirst");
     return Response.json(view, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return dataErrorResponse(error, {
@@ -133,7 +135,12 @@ export async function PUT(request: Request, context: RouteContext) {
     } else {
       await saveResponseSink(
         scope,
-        provider as "hubspot" | "mailchimp" | "pipedrive" | "zoho-crm",
+        provider as
+          | "hubspot"
+          | "klaviyo"
+          | "mailchimp"
+          | "pipedrive"
+          | "zoho-crm",
         parseWithSchema(responseSinkSchema, body),
       );
     }
@@ -162,7 +169,7 @@ export async function POST(request: Request, context: RouteContext) {
     );
     if (body.action === "test") {
       if (provider !== "segment") {
-        return jsonError(400, "VALIDATION_ERROR", "No test event here.");
+        return await saidJson(400, "VALIDATION_ERROR", "noTestEvent");
       }
       await sendSegmentTest(user.userId, body.region);
       return Response.json({ sent: true });

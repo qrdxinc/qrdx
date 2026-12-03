@@ -30,6 +30,7 @@ import {
   limitResponse,
 } from "@/components/limits/limit-request";
 import { PLAN_LIMITS } from "@/lib/plans";
+import { EN_METERS } from "../support/meter-intl";
 
 const MB = 1024 * 1024;
 const OPEN: CheckoutOpen = { pro: true, business: true };
@@ -37,7 +38,7 @@ const CLOSED: CheckoutOpen = { pro: false, business: false };
 
 const meter = (id: MeterId, used: number, limit: number | null): Meter => ({
   id,
-  label: meterLabel(id),
+  label: meterLabel(id, EN_METERS.t),
   used,
   limit,
   unit: id === "storage" ? "bytes" : "count",
@@ -79,13 +80,22 @@ describe("the 90% boundary", () => {
       limitCopy(
         meter("dynamicCodes", 500, null),
         context("pro", "dynamicCodes"),
+        EN_METERS,
       ),
     ).toBeNull();
     expect(
-      limitCopy(meter("customDomains", 0, 0), context("free", "customDomains")),
+      limitCopy(
+        meter("customDomains", 0, 0),
+        context("free", "customDomains"),
+        EN_METERS,
+      ),
     ).toBeNull();
     expect(
-      limitCopy(meter("dynamicCodes", 8, 10), context("free", "dynamicCodes")),
+      limitCopy(
+        meter("dynamicCodes", 8, 10),
+        context("free", "dynamicCodes"),
+        EN_METERS,
+      ),
     ).toBeNull();
   });
 });
@@ -167,7 +177,6 @@ describe("resolveMeterCaps", () => {
 describe("upgrades respect who can buy and what checkout sells", () => {
   it("offers the next plan to owners while checkout sells it", () => {
     expect(upgradeTo("pro", true, OPEN)).toEqual({
-      label: "Upgrade to Pro",
       href: "/pricing",
       plan: "pro",
     });
@@ -194,24 +203,31 @@ describe("limitCopy", () => {
     const copy = limitCopy(
       meter("dynamicCodes", 10, 10),
       context("free", "dynamicCodes"),
+      EN_METERS,
     );
     expect(copy).toMatchObject({
       level: "full",
       value: "10 of 10",
       status: "Limit reached",
+      statusSentence: "Limit reached.",
       reason:
         "Free includes 10 active dynamic codes. Archive one or upgrade to Pro for unlimited codes. Existing codes keep redirecting.",
-      upgrade: { label: "Upgrade to Pro", plan: "pro" },
+      upgrade: { href: "/pricing", plan: "pro" },
       blocked: true,
     });
   });
 
   it("Free at 9 of 10: how many are left", () => {
     expect(
-      limitCopy(meter("dynamicCodes", 9, 10), context("free", "dynamicCodes")),
+      limitCopy(
+        meter("dynamicCodes", 9, 10),
+        context("free", "dynamicCodes"),
+        EN_METERS,
+      ),
     ).toMatchObject({
       level: "near",
       status: "Almost full",
+      statusSentence: "Almost full.",
       reason: "1 active dynamic code left on Free.",
       blocked: false,
     });
@@ -221,6 +237,7 @@ describe("limitCopy", () => {
     const copy = limitCopy(
       meter("dynamicCodes", 10, 10),
       context("free", "dynamicCodes", { canUpgrade: false }),
+      EN_METERS,
     );
     expect(copy?.upgrade).toBeNull();
     expect(copy?.reason).toBe(
@@ -232,6 +249,7 @@ describe("limitCopy", () => {
     const copy = limitCopy(
       meter("dynamicCodes", 10, 10),
       context("free", "dynamicCodes", { checkoutOpen: CLOSED }),
+      EN_METERS,
     );
     expect(copy?.upgrade).toBeNull();
     expect(copy?.reason).toBe(
@@ -241,7 +259,11 @@ describe("limitCopy", () => {
 
   it("Pro's full team: Business for unlimited seats", () => {
     expect(
-      limitCopy(meter("teamSeats", 3, 3), context("pro", "teamSeats"))?.reason,
+      limitCopy(
+        meter("teamSeats", 3, 3),
+        context("pro", "teamSeats"),
+        EN_METERS,
+      )?.reason,
     ).toBe(
       "Pro includes 3 seats. Revoke a pending invitation or upgrade to Business for unlimited seats.",
     );
@@ -251,6 +273,7 @@ describe("limitCopy", () => {
     const copy = limitCopy(
       meter("customDomains", 25, 25),
       context("business", "customDomains"),
+      EN_METERS,
     );
     expect(copy?.upgrade).toBeNull();
     expect(copy?.reason).toBe(
@@ -263,38 +286,50 @@ describe("limitCopy", () => {
       ...meter("formResponses", 50, 50),
       resetsAt: "2026-12-01T00:00:00.000Z",
     };
-    expect(limitCopy(responses, context("free", "formResponses"))?.reason).toBe(
+    expect(
+      limitCopy(responses, context("free", "formResponses"), EN_METERS)?.reason,
+    ).toBe(
       "Free includes 50 form responses a month. Upgrade to Pro for 1,000 responses a month. Resets Dec 1. Pages stay live. Forms accept responses again after the reset.",
     );
     const art = {
       ...meter("aiArt", 140, 150),
       resetsAt: "2026-12-01T00:00:00.000Z",
     };
-    expect(limitCopy(art, context("business", "aiArt"))?.reason).toBe(
-      "10 AI art images left this month on Business. Resets Dec 1.",
-    );
+    expect(
+      limitCopy(art, context("business", "aiArt"), EN_METERS)?.reason,
+    ).toBe("10 AI art images left this month on Business. Resets Dec 1.");
   });
 
   it("storage reads in bytes", () => {
     expect(
-      limitCopy(meter("storage", 46 * MB, 50 * MB), context("free", "storage"))
-        ?.reason,
+      limitCopy(
+        meter("storage", 46 * MB, 50 * MB),
+        context("free", "storage"),
+        EN_METERS,
+      )?.reason,
     ).toBe("4 MB left on Free.");
     expect(
-      limitCopy(meter("storage", 50 * MB, 50 * MB), context("free", "storage"))
-        ?.reason,
+      limitCopy(
+        meter("storage", 50 * MB, 50 * MB),
+        context("free", "storage"),
+        EN_METERS,
+      )?.reason,
     ).toBe(
       "Free includes 50 MB of file storage. Delete files you no longer need or upgrade to Pro for 5 GB. Files you've uploaded stay available.",
     );
   });
 
   it("AI theme requests are the person's own: they may upgrade in any workspace", () => {
-    const copy = limitCopy(meter("aiThemes", 5, 5), {
-      plan: "pro",
-      canUpgrade: false,
-      checkoutOpen: OPEN,
-      cap: { limit: 5, lift: { plan: "pro", limit: null } },
-    });
+    const copy = limitCopy(
+      meter("aiThemes", 5, 5),
+      {
+        plan: "pro",
+        canUpgrade: false,
+        checkoutOpen: OPEN,
+        cap: { limit: 5, lift: { plan: "pro", limit: null } },
+      },
+      EN_METERS,
+    );
     expect(copy?.upgrade?.plan).toBe("pro");
   });
 });
@@ -311,28 +346,34 @@ describe("pooled AI art", () => {
       resetsAt: "2026-12-01T00:00:00.000Z",
     };
     expect(
-      limitCopy(art, {
-        plan: "pro",
-        canUpgrade: true,
-        checkoutOpen: OPEN,
-        cap: caps("pro", true).aiArt,
-      })?.reason,
+      limitCopy(
+        art,
+        {
+          plan: "pro",
+          canUpgrade: true,
+          checkoutOpen: OPEN,
+          cap: caps("pro", true).aiArt,
+        },
+        EN_METERS,
+      )?.reason,
     ).toBe(
       "Pro includes 30 AI art images a month. Upgrade to Business for 150 images a month, shared by the workspace. Resets Dec 1.",
     );
   });
 
   it("says whose allowance it is", () => {
-    expect(aiArtNote({ pooled: true, isTeam: true })).toBe(
+    expect(aiArtNote({ pooled: true, isTeam: true }, EN_METERS.t)).toBe(
       "Shared by everyone in this workspace.",
     );
-    expect(aiArtNote({ pooled: true, isTeam: false })).toBe(
+    expect(aiArtNote({ pooled: true, isTeam: false }, EN_METERS.t)).toBe(
       "Shared by everyone in this workspace.",
     );
-    expect(aiArtNote({ pooled: false, isTeam: true })).toBe(
+    expect(aiArtNote({ pooled: false, isTeam: true }, EN_METERS.t)).toBe(
       "Counted for you, not the team.",
     );
-    expect(aiArtNote({ pooled: false, isTeam: false })).toBeUndefined();
+    expect(
+      aiArtNote({ pooled: false, isTeam: false }, EN_METERS.t),
+    ).toBeUndefined();
   });
 
   it("only Business pools it, and the pooled cap has nothing above it", () => {
@@ -366,7 +407,9 @@ describe("what a LIMIT_REACHED answer shows", () => {
   const freeShell = { caps: caps("free"), isTeam: false };
 
   it("a card at the cap, counting from the cap when the count is unknown", () => {
-    expect(limitRequestMeter({ meterId: "dynamicCodes" }, freeShell)).toEqual({
+    expect(
+      limitRequestMeter({ meterId: "dynamicCodes" }, freeShell, EN_METERS.t),
+    ).toEqual({
       id: "dynamicCodes",
       label: "Dynamic QR codes",
       used: 10,
@@ -374,12 +417,17 @@ describe("what a LIMIT_REACHED answer shows", () => {
       unit: "count",
     });
     expect(
-      limitRequestMeter({ meterId: "dynamicCodes", used: 12 }, freeShell)?.used,
+      limitRequestMeter(
+        { meterId: "dynamicCodes", used: 12 },
+        freeShell,
+        EN_METERS.t,
+      )?.used,
     ).toBe(12);
     expect(
       limitRequestMeter(
         { meterId: "savedThemes" },
         { caps: caps("pro", true), isTeam: true },
+        EN_METERS.t,
       ),
     ).toBeNull();
   });
@@ -389,10 +437,11 @@ describe("what a LIMIT_REACHED answer shows", () => {
       limitRequestMeter(
         { meterId: "dynamicCodes" },
         { caps: caps("pro"), isTeam: false },
+        EN_METERS.t,
       ),
     ).toBeNull();
     expect(
-      limitRequestMeter({ meterId: "customDomains" }, freeShell),
+      limitRequestMeter({ meterId: "customDomains" }, freeShell, EN_METERS.t),
     ).toBeNull();
   });
 
@@ -421,7 +470,9 @@ describe("what a LIMIT_REACHED answer shows", () => {
   });
 
   it("labels a team's themes as shared", () => {
-    expect(meterLabel("savedThemes", { isTeam: true })).toBe("Shared themes");
-    expect(meterLabel("savedThemes")).toBe("Saved themes");
+    expect(meterLabel("savedThemes", EN_METERS.t, { isTeam: true })).toBe(
+      "Shared themes",
+    );
+    expect(meterLabel("savedThemes", EN_METERS.t)).toBe("Saved themes");
   });
 });

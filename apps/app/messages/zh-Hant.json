@@ -2304,7 +2304,8 @@
         "searchLinks": "搜尋連結…",
         "failedToConnectDub": "無法連結 Dub",
         "dubLinkCreated": "已建立 Dub 連結",
-        "failedToCreateDubLink": "無法建立 Dub 連結"
+        "failedToCreateDubLink": "無法建立 Dub 連結",
+        "couldntLoadLinks": "無法載入您的 Dub 連結。請再試一次。"
       },
       "emailForm": {
         "recipientEmail": "收件者電子郵件 *",
@@ -2351,7 +2352,8 @@
         "search": "搜尋",
         "loadMore": "載入更多",
         "searchDriveFilesAndFolders": "搜尋 Drive 檔案和資料夾",
-        "failedToConnectGoogleDrive": "無法連結 Google Drive"
+        "failedToConnectGoogleDrive": "無法連結 Google Drive",
+        "couldntLoadFiles": "無法載入您的 Google Drive 檔案。請再試一次。"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3916,7 +3918,28 @@
         "lastTry": "上次嘗試",
         "tryAttemptsOf8": "（第 {attempts, number} 次嘗試，共 8 次）",
         "justNow": "剛剛",
-        "inAMoment": "稍後"
+        "inAMoment": "稍後",
+        "never": "從未",
+        "status": {
+          "idle": "等待新資料",
+          "ok": "已同步",
+          "retrying": "重試中",
+          "failed": "已停止",
+          "failedAfterTries": "失敗 {count, number} 次後已停止",
+          "paused": "已關閉"
+        },
+        "errors": {
+          "unauthorized": "連線遭拒絕，請重新連結帳號",
+          "forbidden": "此帳號不允許這項操作",
+          "not_found": "目的地已不存在",
+          "rate_limited": "已達速率限制",
+          "server": "服務發生錯誤",
+          "network": "無法連線到服務",
+          "bad_request": "請求遭拒絕",
+          "conflict": "發生衝突",
+          "upgrade_required": "需要付費方案",
+          "unexpected": "未預期的錯誤"
+        }
       },
       "cloudFileButton": {
         "fromName": "從 {name} 選取",
@@ -3985,6 +4008,10 @@
       "uploadButton": {
         "uploading": "上傳中…",
         "uploadFailed": "上傳失敗。"
+      },
+      "requestErrors": {
+        "network": "無法連線至 QRdx。請檢查網路連線後再試一次。",
+        "unknown": "發生錯誤。請再試一次。"
       }
     }
   },
@@ -4030,6 +4057,54 @@
     },
     "limitDialog": {
       "limitReached": "已達上限"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {動態 QR 碼} landingPages {登陸頁面} formResponses {本月表單回覆} storage {檔案儲存空間} teamSeats {團隊席位} customDomains {自訂網域} savedThemes {已儲存的主題} oauthApps {OAuth 應用程式} aiArt {本月 AI 藝術圖像} other {本月 AI 主題請求}}",
+      "sharedThemes": "共享主題",
+      "value": "{used} / {limit}",
+      "valueUnlimited": "{used} · 無限制",
+      "notOnPlan": "{plan} 不提供",
+      "usedNotOnPlan": "{used} · {plan} 不提供",
+      "resets": "{date} 重設",
+      "status": "{level, select, full {已達上限} other {即將額滿}}",
+      "statusSentence": "{level, select, full {已達上限。} other {即將額滿。}}",
+      "upgradeTo": "升級至 {plan}",
+      "thisWorkspace": "此工作區",
+      "notes": {
+        "archivedCodes": "已封存的 QR 碼不計入。",
+        "perFile": "每個檔案最大 {size}。",
+        "seats": "成員加上待處理的邀請。",
+        "seatsPending": "{members, plural, one {# 位成員} other {# 位成員}}、{pending, plural, other {# 位待處理}}。",
+        "countedForYou": "以您個人計算，不計入團隊。",
+        "sharedByWorkspace": "此工作區的所有人共用。",
+        "aiThemesFree": "免費版的額度會在每月 1 日（UTC）重新補滿。"
+      },
+      "renewal": {
+        "canceled": "已取消。將持續有效至本期結束。",
+        "ends": "於 {date} 結束。之後您的 QR 碼仍可正常使用。",
+        "paymentFailed": "您上一次付款未成功。請在「管理帳單」下更新您的付款卡。",
+        "paymentFailedUntil": "您上一次付款未成功。{plan} 會持續啟用至 {date}。請在「管理帳單」下更新您的付款卡。",
+        "active": "啟用中",
+        "trialEnds": "試用期於 {date} 結束",
+        "renews": "{interval, select, year {於 {date} 續訂 · 按年計費} month {於 {date} 續訂 · 按月計費} other {於 {date} 續訂}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}}} landingPages {{count, plural, one {# 個託管頁面} other {# 個託管頁面}}} formResponses {{count, plural, one {# 則表單回覆} other {# 則表單回覆}}} teamSeats {{count, plural, one {# 個席位} other {# 個席位}}} customDomains {{count, plural, one {# 個自訂網域} other {# 個自訂網域}}} savedThemes {{count, plural, one {# 個已儲存的主題} other {# 個已儲存的主題}}} oauthApps {{count, plural, one {# 個 OAuth 應用程式} other {# 個 OAuth 應用程式}}} aiArt {{count, plural, one {# 張 AI 藝術圖像} other {# 張 AI 藝術圖像}}} other {{count, plural, one {# 次 AI 主題請求} other {# 次 AI 主題請求}}}}",
+        "storageAmount": "{size} 檔案儲存空間",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {剩餘 # 個啟用中的動態 QR 碼} other {剩餘 # 個啟用中的動態 QR 碼}}} landingPages {{count, plural, one {剩餘 # 個託管頁面} other {剩餘 # 個託管頁面}}} formResponses {{count, plural, one {剩餘 # 則表單回覆} other {剩餘 # 則表單回覆}}} teamSeats {{count, plural, one {剩餘 # 個席位} other {剩餘 # 個席位}}} customDomains {{count, plural, one {剩餘 # 個自訂網域} other {剩餘 # 個自訂網域}}} savedThemes {{count, plural, one {剩餘 # 個已儲存的主題} other {剩餘 # 個已儲存的主題}}} oauthApps {{count, plural, one {剩餘 # 個 OAuth 應用程式} other {剩餘 # 個 OAuth 應用程式}}} aiArt {{count, plural, one {剩餘 # 張 AI 藝術圖像} other {剩餘 # 張 AI 藝術圖像}}} other {{count, plural, one {剩餘 # 次 AI 主題請求} other {剩餘 # 次 AI 主題請求}}}}",
+        "storageLeft": "剩餘 {size}",
+        "left": "{monthly, select, yes {{plan}：本月{left}。} other {{plan}：{left}。}}",
+        "resets": "將於 {date} 重設。",
+        "includes": "{monthly, select, yes {{plan} 每月包含 {amount}。} other {{plan} 包含 {amount}。}}",
+        "includesBonus": "{plan} 包含 {amount}，另有邀請增加的 {bonus, number}。",
+        "liftUnlimited": "{meter, select, dynamicCodes {不限數量的 QR 碼} landingPages {不限數量的頁面} formResponses {不限數量的回覆} storage {不限的儲存空間} teamSeats {不限數量的席位} customDomains {不限數量的網域} savedThemes {不限數量的主題} oauthApps {不限數量的應用程式} aiArt {不限數量的圖片} other {不限數量的請求}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# 個 QR 碼} other {# 個 QR 碼}}} landingPages {{count, plural, one {# 個頁面} other {# 個頁面}}} formResponses {{count, plural, one {每月 # 則回覆} other {每月 # 則回覆}}} teamSeats {{count, plural, one {# 個席位} other {# 個席位}}} customDomains {{count, plural, one {# 個網域} other {# 個網域}}} savedThemes {{count, plural, one {# 個主題} other {# 個主題}}} oauthApps {{count, plural, one {# 個應用程式} other {# 個應用程式}}} aiArt {{count, plural, one {每月 # 張圖片} other {每月 # 張圖片}}} other {{count, plural, one {每月 # 次請求} other {每月 # 次請求}}}}",
+        "liftShared": "{lift}，由工作區共用",
+        "upgrade": "{meter, select, dynamicCodes {封存一個，或升級至 {plan} 以獲得{lift}。} landingPages {刪除一個，或升級至 {plan} 以獲得{lift}。} storage {刪除不再需要的檔案，或升級至 {plan} 以獲得{lift}。} teamSeats {撤銷一則待處理的邀請，或升級至 {plan} 以獲得{lift}。} customDomains {移除一個，或升級至 {plan} 以獲得{lift}。} savedThemes {刪除一個，或升級至 {plan} 以獲得{lift}。} oauthApps {刪除一個，或升級至 {plan} 以獲得{lift}。} other {升級至 {plan} 以獲得{lift}。}}",
+        "askOwner": "{meter, select, dynamicCodes {封存一個，或請工作區擁有者升級至 {plan}。} landingPages {刪除一個，或請工作區擁有者升級至 {plan}。} storage {刪除不再需要的檔案，或請工作區擁有者升級至 {plan}。} teamSeats {撤銷一則待處理的邀請，或請工作區擁有者升級至 {plan}。} customDomains {移除一個，或請工作區擁有者升級至 {plan}。} savedThemes {刪除一個，或請工作區擁有者升級至 {plan}。} oauthApps {刪除一個，或請工作區擁有者升級至 {plan}。} other {請工作區擁有者升級至 {plan}。}}",
+        "makeRoom": "{meter, select, dynamicCodes {封存一個以騰出空間。} landingPages {刪除一個以騰出空間。} storage {刪除不再需要的檔案以騰出空間。} teamSeats {撤銷一則待處理的邀請以騰出空間。} customDomains {移除一個以騰出空間。} savedThemes {刪除一個以騰出空間。} oauthApps {刪除一個以騰出空間。} other {}}",
+        "keeps": "{meter, select, dynamicCodes {現有的 QR 碼會持續重新導向。} landingPages {現有的頁面會維持上線。} formResponses {頁面會維持上線。重設後，表單會再次接受回覆。} storage {你已上傳的檔案仍可使用。} customDomains {已連結的網域會持續運作。} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4474,12 @@
         "page": {
           "preferences": "偏好設定",
           "manageYourGeneralPreferencesAnd": "管理您的一般偏好設定"
+        },
+        "soundSetting": {
+          "title": "音效",
+          "description": "重要時刻的音效提示",
+          "label": "音效",
+          "detail": "在複製、下載、儲存、付款、發生錯誤及 Playground 編輯時播放輕柔的提示音。僅儲存在這個瀏覽器中。"
         }
       },
       "account": {
@@ -4951,7 +5032,8 @@
           "connectWithYourLabel": "使用您的{label}連結",
           "save": "儲存",
           "connect": "連結",
-          "nameConnected": "{name} 已連結"
+          "nameConnected": "{name} 已連結",
+          "couldntConnect": "無法連線，請再試一次。"
         },
         "connectedAccountPanel": {
           "account": "帳號：",
@@ -4976,7 +5058,9 @@
           "restricted": "受限",
           "defaultDomainSaved": "已儲存預設網域",
           "linkCopied": "已複製連結",
-          "couldntCopySelectTheLink": "無法複製。請改為選取連結後再手動複製。"
+          "couldntCopySelectTheLink": "無法複製。請改為選取連結後再手動複製。",
+          "couldntLoadDomains": "無法載入網域",
+          "couldntSaveDomain": "無法儲存網域。"
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "一份新的試算表，內含工作區所有 QR 碼的每一次掃描（由舊到新，最多 50,000 筆）：時間、QR 碼、國家或地區、城市、裝置、作業系統、瀏覽器、參照來源和語言。若只要匯出單一 QR 碼，請在該 QR 碼頁面使用「匯出」；若要匯出表單回應，請在該頁面的「回應」畫面操作。",
@@ -5035,7 +5119,9 @@
           "loadMoreLinks": "載入更多連結",
           "loadingLinks": "正在載入連結…",
           "tryAgain": "再試一次",
-          "thatsEveryLink": "已顯示所有連結。"
+          "thatsEveryLink": "已顯示所有連結。",
+          "archiveTitle": "要封存 {link} 嗎？",
+          "archiveBody": "它會從此清單中移除。Dub 會保留該連結，您可以在 Dub 中取消封存。"
         },
         "integrationDetail": {
           "connected": "已連線",
@@ -5068,7 +5154,38 @@
           "nameDisconnected": "已中斷與 {name} 的連結",
           "failedToDisconnectIntegration": "無法中斷整合服務的連結",
           "connectNotFinished": "{name} 尚未完成連結",
-          "connectNotFinishedHint": "如果你登入後 {name} 顯示了自己的頁面，請在這裡再試一次。屆時你已登入 {name}，應該會直接進入授權存取的步驟。"
+          "connectNotFinishedHint": "如果你登入後 {name} 顯示了自己的頁面，請在這裡再試一次。屆時你已登入 {name}，應該會直接進入授權存取的步驟。",
+          "disconnectTitle": "要中斷與 {name} 的連線嗎？",
+          "disconnectBody": "QRdx 會刪除這個連線及隨之儲存的設定，並停止使用 {name}。若 {name} 支援，QRdx 在該處的存取權限也會一併撤銷。",
+          "cancel": "取消",
+          "connectErrors": {
+            "unauthorized": "必須先登入才能連接整合",
+            "no_code": "未收到授權碼",
+            "missing_verifier": "安全驗證失敗",
+            "token_exchange_failed": "無法交換授權碼",
+            "unexpected_error": "發生未預期的錯誤",
+            "plan_required": "Slack 通知屬於 Business 方案。",
+            "two_factor_required": "此工作區要求兩步驟驗證。請先在「設定」的「個人資料與安全性」中開啟，然後再試一次。",
+            "confirmation_required": "請先確認是您本人：在此再試一次，QRdx 會先詢問，再將您導向 {name}。",
+            "limit_reached": "該工作區已有 {count, number} 個 Slack 或 Discord 頻道。",
+            "not_configured": "目前無法連接 {name}。",
+            "dev_disabled": "在正式環境以外，對已連接工具的呼叫會關閉。",
+            "provider_rejected": "{name} 未完成連線，請再試一次。",
+            "rate_limited": "嘗試次數過多，請等一分鐘後再試。",
+            "slack_bot_cancelled": "機器人未加入 Slack。",
+            "slack_bot_failed": "Slack 未完成機器人的加入，請再試一次。",
+            "slack_bot_enterprise": "請一次將機器人加入一個 Slack 工作區，而不是整個 Enterprise Grid 組織。",
+            "slack_bot_unavailable": "QRdx 機器人目前尚無法使用。"
+          },
+          "howTo": {
+            "keyCreate": "在 {name} 建立金鑰（連結見上方）。",
+            "keyPaste": "貼到這裡，QRdx 會向 {name} 驗證金鑰，並以加密方式儲存。",
+            "keyPasteFormat": "貼到這裡，QRdx 會檢查金鑰格式，並以加密方式儲存。{name} 接受任何金鑰，因此連接後請傳送一個測試事件。",
+            "keyDisconnect": "您隨時可以中斷連線；若不再使用，也請一併刪除 {name} 中的金鑰。",
+            "oauthStart": "點擊 {button}，開始以 {name} 進行安全登入。",
+            "oauthApprove": "請核准 QRdx 要求的存取權限。權杖會加密儲存。",
+            "oauthReturn": "你會回到這裡並顯示已連結，隨時都可以中斷連結。"
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "將表單回覆傳送到 {name}",
@@ -5113,7 +5230,20 @@
           "loadMorePages": "載入更多頁面",
           "loadingPages": "正在載入頁面…",
           "tryAgain": "再試一次",
-          "couldntLoadMorePages": "無法載入更多頁面。請再試一次。"
+          "couldntLoadMorePages": "無法載入更多頁面。請再試一次。",
+          "list": "清單",
+          "pickAList": "選擇清單",
+          "profiles": "個人檔案",
+          "newResponsesCreateOrUpdateProfile": "新的回覆會依電子郵件地址建立或更新個人檔案。只會傳送已作答且已對應的問題。",
+          "listDoubleOptIn": "{name}（雙重確認訂閱）",
+          "listSingleOptIn": "{name}（單次確認訂閱）",
+          "noKlaviyoLists": "此 Klaviyo 帳號尚未建立任何清單。請先在 Klaviyo 建立清單，再回來選擇。",
+          "klaviyoListHelp": "勾選同意核取方塊的人會訂閱此清單，而清單本身的訂閱確認設定，會決定 Klaviyo 是否先請他們透過電子郵件確認。未對應同意核取方塊的表單只會建立或更新個人檔案，不會讓任何人訂閱。已取消訂閱的人不會被重新訂閱。",
+          "klaviyoCustomPropertyHelp": "以自訂屬性傳送的問題會以其標籤命名，因此之後重新命名問題，會在 Klaviyo 中建立新的屬性。不是國際格式（+ 加國碼）的電話號碼，也會保留為自訂屬性。",
+          "couldntLoadKlaviyoLists": "無法載入你的 Klaviyo 清單。",
+          "klaviyoListMissing": "QRdx 在你的 Klaviyo 帳號中找不到此同步所使用的名單。該名單可能已在 Klaviyo 中被刪除：請選擇其他名單，然後儲存。",
+          "couldntLoad": "無法載入這些設定，請再試一次。",
+          "couldntLoadAudiences": "無法載入你的 Mailchimp 受眾。"
         },
         "segmentPanel": {
           "title": "傳送到 Segment",
@@ -5171,7 +5301,24 @@
           "apiKey": "API 金鑰",
           "save": "儲存",
           "connect": "連線",
-          "nameConnected": "{name} 已連線"
+          "nameConnected": "{name} 已連線",
+          "couldntConnect": "無法連結，請再試一次。",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key。",
+              "two": "命名為「QRdx」。將 Payment Links 設為 Read，其他項目維持 None。",
+              "three": "建立金鑰後貼到這裡（rk_live_… 或 rk_test_…）。"
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add。",
+              "two": "命名為「QRdx」並選擇到期日（或不設定）。請複製金鑰，它只會顯示一次。"
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app。",
+              "two": "建立具備 read_products 範圍的版本並發布，然後安裝到這間商店。",
+              "three": "貼上商店網域，以及應用程式的 client ID 和 secret（Dev Dashboard → 你的應用程式 → Settings）。"
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "可供選取",
@@ -5181,7 +5328,10 @@
           "nothingToPickYet": "目前沒有可選取的項目。",
           "andMoreInThePicker": "選取器中還有更多。",
           "theCsvHasOneRow": "CSV 檔每個上架中的商品一列（最多 1,000 列），採用匯入工具的格式：目的地、標題、資料夾和標籤。匯入後即可為每個商品建立動態 QR 碼。",
-          "openTitle": "開啟 {title}"
+          "openTitle": "開啟 {title}",
+          "whereEditor": "儀表板 → 新增 QR 碼（在編輯器的網址類型中，位於「Use a link from…」下）",
+          "whereCalcom": "編輯器中的 Cal.com 類型",
+          "couldntLoad": "無法載入。"
         },
         "page": {
           "integrations": "整合",
@@ -5198,11 +5348,52 @@
           "noIntegrationsMatchSearch": "找不到符合「{search}」的整合。",
           "clearSearch": "清除搜尋",
           "searchIntegrations": "搜尋整合",
-          "openToDisconnectIt": "開啟即可中斷連結。"
+          "openToDisconnectIt": "開啟即可中斷連結。",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack、Discord 與電子郵件通知",
+              "description": "掃描里程碑、表單回覆和 QR 碼變更，另有每週摘要。"
+            },
+            "webhooks": {
+              "title": "Webhook、Zapier、Make 與 n8n",
+              "description": "將掃描、表單回覆和 QR 碼變更傳送到你自己的工具。"
+            },
+            "pixels": {
+              "title": "追蹤像素",
+              "description": "在託管頁面使用 Google Analytics、Tag Manager、Meta、TikTok 和 LinkedIn。",
+              "descriptionWithoutTagManager": "在託管頁面使用 Google Analytics、Meta、TikTok 和 LinkedIn。"
+            },
+            "domains": {
+              "title": "自訂網域",
+              "description": "用你自己的網域提供動態 QR 碼的短連結。"
+            },
+            "assistants": {
+              "title": "AI 助理",
+              "description": "透過 MCP，在 Claude、ChatGPT、Cursor 等工具中製作 QR 碼。"
+            }
+          }
         },
         "loading": {
           "integrations": "整合",
           "connectThirdPartyServicesTo": "連接第三方服務，強化您的 QR 碼"
+        },
+        "categories": {
+          "analytics": "分析",
+          "storage": "儲存空間",
+          "assets": "素材",
+          "marketing": "行銷",
+          "crm": "CRM",
+          "communication": "通訊"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "手動輸入網址",
+          "shortLinkProvider": "短網址",
+          "qrContentSource": "QR 碼來源",
+          "assetPicker": "素材選取器",
+          "eventSink": "資料輸出"
+        },
+        "availability": {
+          "noLongerAvailable": "已不再提供"
         }
       },
       "notifications": {
@@ -6741,6 +6932,10 @@
           "exempt": "建立數量上限會計入全部 {active, number} 個啟用中的 QR 碼（{active, number} / {limit, number}）。只有自 {date} 起建立的 {counted, number} 個可以被凍結並列在這裡；之前建立的 {always, number} 個一律保留。",
           "howItWorks": "運作方式",
           "dropsAll": "在接下來 {cooldown, number} 天內，你最多可以從已保留的 QR 碼中移除 {limit, number} 個，被移除的 QR 碼在 {cooldown, number} 天內無法再次保留。"
+        },
+        "useOrganizeAction": {
+          "upgrade": "升級",
+          "undo": "復原"
         }
       },
       "files": {
@@ -6912,7 +7107,8 @@
           "samplesStillOnPage": "{count, plural, one {頁面上仍有 # 個範例。} other {頁面上仍有 # 個範例。}}訪客不會看到範例連結，但會看到範例文字和相片。",
           "editPage": "編輯頁面",
           "shortLinkCopied": "已複製短連結",
-          "couldntCopyTheLink": "無法複製連結"
+          "couldntCopyTheLink": "無法複製連結",
+          "meterNote": "免費版和 Pro 的頁面會在底部顯示小小的「Made with QRdx」標記；Business 可以移除。現有頁面在所有方案中都能照常運作。"
         },
         "pagesSelection": {
           "countSelected": "已選取 {count, number} 項",
@@ -6940,6 +7136,22 @@
           "upload": "免費版的檔案上限為 {free}，Pro 為 {pro}。",
           "published": "免費版可建立 {pages, plural, other {# 個頁面}}，檔案上限為 {free}。Pro 沒有頁面數量限制，檔案上限為 {pro}。",
           "seePro": "查看 Pro"
+        },
+        "brandingSection": {
+          "title": "品牌",
+          "footerLabel": "不顯示 QRdx 頁尾（Business）",
+          "footerHintOff": "你的頁面沒有 QRdx 頁尾。",
+          "footerHintBadge": "免費版和 Pro 的頁面底部會顯示小小的「Made with QRdx」連結。",
+          "footerHintKept": "已在你的 Pro 方案中保留：你的訂閱早於此功能納入 Business 之前開始。",
+          "removeFooter": "升級 Business 移除頁尾"
+        },
+        "whiteLabel": {
+          "label": "白標（Business）",
+          "hint": "以你的標誌作為瀏覽器圖示和分享名稱，不顯示任何 QRdx 品牌。中性的「檢舉濫用」連結一律保留。",
+          "upgrade": "以 Business 使用白標",
+          "cssLabel": "自訂 CSS",
+          "cssHelp": "樣式只會套用在你的頁面內。可用 <code>{pattern}</code> 指定區塊（例如 <code>{example}</code>）。無法從 CSS 載入圖片、字型及其他檔案。",
+          "cssUpgrade": "升級至 Business 使用自訂 CSS"
         }
       },
       "settings": {
@@ -7036,7 +7248,10 @@
               "endsOn": "結束於 {date}。",
               "whenItEnds": "預覽結束後，你的 QR 碼仍會持續轉址，新增內容會再次計入免費版的上限。從 {freezeFromDate} 起，若預覽結束時你的啟用中 QR 碼多於免費版所含數量，只有該數量內的 QR 碼可繼續編輯與統計，其餘會被凍結，就和付費方案結束時一樣。預覽期間，AI 繪圖與 AI 對話的額度維持免費版額度。",
               "buyToKeep": "想在之後繼續使用 Pro，請在這裡購買。"
-            }
+            },
+            "teamPlan": "此工作區的方案來自擁有者或帳務成員的訂閱。",
+            "askToUpgrade": "請工作區擁有者或帳務成員進行升級。",
+            "staticFree": "你的靜態 QR 碼免費，且永不過期。"
           }
         },
         "webhooks": {
@@ -7555,7 +7770,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}。{status}{more}。方案與用量",
-        "labelUsed": "已使用{label}"
+        "labelUsed": "已使用{label}",
+        "line": "{label}：{value}",
+        "moreLimits": "{count, plural, other {另外還有 # 項限制}}"
       },
       "mobileNav": {
         "navigation": "導覽",
@@ -7655,7 +7872,9 @@
         "teamMembers": "團隊成員",
         "settings": "設定",
         "switchWorkspaceNowName": "切換工作區（目前為 {name}）",
-        "moreWorkspacesArePartOf": "更多工作區包含在 {pro} 與 {business} 方案中。"
+        "moreWorkspacesArePartOf": "更多工作區包含在 {pro} 與 {business} 方案中。",
+        "planName": "{planName} 方案",
+        "workspace": "工作區"
       }
     },
     "invite": {
@@ -8881,14 +9100,16 @@
       "pickDomain": "請選擇網域。",
       "connectFirst": "請先連結帳號。",
       "domainNotFound": "你的帳號中沒有該網域。",
-      "domainNotSaved": "無法儲存網域，請再試一次。"
+      "domainNotSaved": "無法儲存網域，請再試一次。",
+      "noApiKeys": "此整合不使用 API 金鑰。"
     },
     "slackBot": {
       "unavailable": "此處無法使用 Slack 的 QRdx 機器人。",
       "signedOut": "請登入以變更此項目。",
       "notAvailableYet": "此功能尚未開放。",
       "rateLimited": "嘗試次數過多，請稍候一分鐘。",
-      "failed": "發生錯誤，請再試一次。"
+      "failed": "發生錯誤，請再試一次。",
+      "nothingToUnlink": "沒有可取消連結的項目。"
     },
     "oauthApps": {
       "signedOut": "請登入以管理 OAuth 應用程式。",
@@ -8937,6 +9158,61 @@
         "notSlack": "請貼上 Slack 的 Incoming Webhook 網址（https://hooks.slack.com/services/…）。",
         "notDiscord": "請貼上 Discord 的 Webhook 網址（https://discord.com/api/webhooks/…）。"
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "你已登出。請重新登入後再試一次。",
+    "rateLimited": "請求次數過多。請稍候片刻後再試一次。",
+    "tooLarge": "該請求過大。",
+    "invalidRequest": "QRdx 無法讀取該請求。請重新載入頁面後再試一次。",
+    "unknown": "發生錯誤。請再試一次。",
+    "unknownIntegration": "QRdx 沒有該名稱的整合。",
+    "notConfigured": "此伺服器尚未設定 {name}。",
+    "devDisabled": "在非正式環境中，與已連結工具的呼叫處於關閉狀態。請設定 {variable} 以進行測試，或以 {mock} 開啟頁面來使用範例資料。",
+    "confirmFirst": "請先確認是你本人，然後再試一次。",
+    "connectFailed": "無法開始連結 {name}。請再試一次。",
+    "statusFailed": "無法檢查連線狀態。請再試一次。",
+    "disconnectFailed": "無法中斷 {name} 的連結。請再試一次。",
+    "notConnected": "尚未連結 {name}。",
+    "reconnect": "請前往「設定 → 整合」重新連結 {name}。",
+    "connectFirst": "請先連結帳號。",
+    "reconnectFirst": "請先重新連結帳號。",
+    "notContentSource": "該整合不會匯入內容。",
+    "notShortLink": "該整合不會建立短連結。",
+    "notFilePicker": "該整合無法選取檔案。",
+    "notResponseSink": "該整合不接收表單回應。",
+    "notDataOut": "QRdx 不會向該整合傳送資料。",
+    "noOptions": "該整合在此沒有可用選項。",
+    "noTestEvent": "該整合沒有測試事件。",
+    "bulkExportShopify": "Shopify 可使用批次匯出。",
+    "unknownContentType": "QRdx 無法辨識該內容類型。",
+    "codeNotFound": "找不到該 QR 碼。",
+    "exportFirst": "請先將掃描紀錄匯出到試算表。",
+    "otherWorkspace": "該試算表屬於另一個工作區。請切換到該工作區，或在這裡重新匯出。",
+    "pickAudience": "請選擇受眾。",
+    "pickAudienceAgain": "無法使用該受眾。請重新選擇。",
+    "pickList": "請選擇一個清單。",
+    "eventNames": "每個事件的名稱最多可輸入 {max, number} 個字元。",
+    "syncNotOn": "同步功能尚未開啟。",
+    "domainNotInAccount": "該網域不在你的帳號中。",
+    "dubLinkRequired": "請先選擇一個 Dub 連結。",
+    "dubLinkInvalid": "請檢查連結的詳細資料，然後再試一次。",
+    "dubLinksFailed": "無法載入你的 Dub 連結，請再試一次。",
+    "dubCreateFailed": "無法建立 Dub 連結，請再試一次。",
+    "dubUpdateFailed": "無法更新 Dub 連結，請再試一次。",
+    "dubArchiveFailed": "無法封存 Dub 連結，請再試一次。",
+    "dubAnalyticsFailed": "無法從 Dub 載入該連結的分析資料，請再試一次。",
+    "driveFilesFailed": "無法載入你的 Google Drive 檔案，請再試一次。",
+    "provider": {
+      "unauthorized": "{name} 拒絕了已儲存的憑證，請重新連結帳號。",
+      "forbidden": "{name} 不允許你的帳號或方案執行此操作。",
+      "not_found": "{name} 找不到該項目。",
+      "conflict": "{name} 回報發生衝突。",
+      "rate_limited": "{name} 正在限制請求頻率，請於一分鐘後再試一次。",
+      "upgrade_required": "{name} 需要付費方案才能執行此操作。",
+      "bad_request": "{name} 拒絕了此請求。",
+      "server": "{name} 發生伺服器錯誤，請稍後再試。",
+      "network": "無法連線到 {name}，請檢查你的網路連線後再試一次。"
     }
   },
   "codeBuilder": {

@@ -1,0 +1,4 @@
+# Adobe's CLI packages dist/ (ignored at the root) into dist.zip
+dist.zip
+# scripts/harness.mjs builds the local test page here
+harness-dist/

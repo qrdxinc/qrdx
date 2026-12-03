@@ -2304,7 +2304,8 @@
         "searchLinks": "Links zoeken…",
         "failedToConnectDub": "Dub koppelen mislukt",
         "dubLinkCreated": "Dub-link gemaakt",
-        "failedToCreateDubLink": "Dub-link maken mislukt"
+        "failedToCreateDubLink": "Dub-link maken mislukt",
+        "couldntLoadLinks": "Je Dub-links konden niet worden geladen. Probeer het opnieuw."
       },
       "emailForm": {
         "recipientEmail": "E-mailadres ontvanger *",
@@ -2351,7 +2352,8 @@
         "search": "Zoeken",
         "loadMore": "Meer laden",
         "searchDriveFilesAndFolders": "Zoek in Drive-bestanden en -mappen",
-        "failedToConnectGoogleDrive": "Google Drive koppelen is mislukt"
+        "failedToConnectGoogleDrive": "Google Drive koppelen is mislukt",
+        "couldntLoadFiles": "Je Google Drive-bestanden konden niet worden geladen. Probeer het opnieuw."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3916,7 +3918,28 @@
         "lastTry": "Laatste poging",
         "tryAttemptsOf8": " (poging {attempts, number} van 8)",
         "justNow": "zojuist",
-        "inAMoment": "zo meteen"
+        "inAMoment": "zo meteen",
+        "never": "nooit",
+        "status": {
+          "idle": "Wacht op nieuwe gegevens",
+          "ok": "Gesynchroniseerd",
+          "retrying": "Opnieuw proberen",
+          "failed": "Gestopt",
+          "failedAfterTries": "Gestopt na {count, number} mislukte pogingen",
+          "paused": "Uit"
+        },
+        "errors": {
+          "unauthorized": "de verbinding is geweigerd; koppel het account opnieuw",
+          "forbidden": "het account staat dit niet toe",
+          "not_found": "de bestemming bestaat niet meer",
+          "rate_limited": "limiet bereikt",
+          "server": "er is een fout opgetreden bij de dienst",
+          "network": "de dienst was niet bereikbaar",
+          "bad_request": "het verzoek is geweigerd",
+          "conflict": "conflict",
+          "upgrade_required": "vereist een betaald plan",
+          "unexpected": "onverwachte fout"
+        }
       },
       "cloudFileButton": {
         "fromName": "Van {name}",
@@ -3985,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Uploaden…",
         "uploadFailed": "Uploaden mislukt."
+      },
+      "requestErrors": {
+        "network": "QRdx is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+        "unknown": "Er ging iets mis. Probeer het opnieuw."
       }
     }
   },
@@ -4030,6 +4057,54 @@
     },
     "limitDialog": {
       "limitReached": "Limiet bereikt"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Dynamische QR-codes} landingPages {Landingspagina’s} formResponses {Formulierreacties deze maand} storage {Bestandsopslag} teamSeats {Teamplekken} customDomains {Eigen domeinen} savedThemes {Opgeslagen thema’s} oauthApps {OAuth-apps} aiArt {AI-afbeeldingen deze maand} other {AI-themaverzoeken deze maand}}",
+      "sharedThemes": "Gedeelde thema’s",
+      "value": "{used} van {limit}",
+      "valueUnlimited": "{used} · Onbeperkt",
+      "notOnPlan": "Niet in {plan}",
+      "usedNotOnPlan": "{used} · Niet in {plan}",
+      "resets": "Reset {date}",
+      "status": "{level, select, full {Limiet bereikt} other {Bijna vol}}",
+      "statusSentence": "{level, select, full {Limiet bereikt.} other {Bijna vol.}}",
+      "upgradeTo": "Upgrade naar {plan}",
+      "thisWorkspace": "Deze workspace",
+      "notes": {
+        "archivedCodes": "Gearchiveerde codes tellen niet mee.",
+        "perFile": "Maximaal {size} per bestand.",
+        "seats": "Leden plus openstaande uitnodigingen.",
+        "seatsPending": "{members, plural, one {# lid} other {# leden}}, {pending, plural, other {# in afwachting}}.",
+        "countedForYou": "Voor jou geteld, niet voor het team.",
+        "sharedByWorkspace": "Gedeeld door iedereen in deze workspace.",
+        "aiThemesFree": "Het tegoed van Gratis wordt op de 1e van elke maand (UTC) aangevuld."
+      },
+      "renewal": {
+        "canceled": "Opgezegd. Het blijft actief tot het einde van deze periode.",
+        "ends": "Eindigt op {date}. Je codes blijven daarna werken.",
+        "paymentFailed": "Je laatste betaling is niet gelukt. Werk je kaart bij onder Facturering beheren.",
+        "paymentFailedUntil": "Je laatste betaling is niet gelukt. {plan} blijft actief tot {date}. Werk je kaart bij onder Facturering beheren.",
+        "active": "Actief",
+        "trialEnds": "Proefperiode eindigt op {date}",
+        "renews": "{interval, select, year {Verlengt op {date} · jaarlijks gefactureerd} month {Verlengt op {date} · maandelijks gefactureerd} other {Verlengt op {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# actieve dynamische code} other {# actieve dynamische codes}}} landingPages {{count, plural, one {# gehoste pagina} other {# gehoste pagina’s}}} formResponses {{count, plural, one {# formulierreactie} other {# formulierreacties}}} teamSeats {{count, plural, one {# plek} other {# plekken}}} customDomains {{count, plural, one {# eigen domein} other {# eigen domeinen}}} savedThemes {{count, plural, one {# opgeslagen thema} other {# opgeslagen thema’s}}} oauthApps {{count, plural, one {# OAuth-app} other {# OAuth-apps}}} aiArt {{count, plural, one {# AI-afbeelding} other {# AI-afbeeldingen}}} other {{count, plural, one {# AI-themaverzoek} other {# AI-themaverzoeken}}}}",
+        "storageAmount": "{size} bestandsopslag",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# actieve dynamische code over} other {# actieve dynamische codes over}}} landingPages {{count, plural, one {# gehoste pagina over} other {# gehoste pagina’s over}}} formResponses {{count, plural, one {# formulierreactie over} other {# formulierreacties over}}} teamSeats {{count, plural, one {# plek over} other {# plekken over}}} customDomains {{count, plural, one {# eigen domein over} other {# eigen domeinen over}}} savedThemes {{count, plural, one {# opgeslagen thema over} other {# opgeslagen thema’s over}}} oauthApps {{count, plural, one {# OAuth-app over} other {# OAuth-apps over}}} aiArt {{count, plural, one {# AI-afbeelding over} other {# AI-afbeeldingen over}}} other {{count, plural, one {# AI-themaverzoek over} other {# AI-themaverzoeken over}}}}",
+        "storageLeft": "{size} over",
+        "left": "{monthly, select, yes {{left} deze maand met {plan}.} other {{left} met {plan}.}}",
+        "resets": "Reset op {date}.",
+        "includes": "{monthly, select, yes {{plan} bevat {amount} per maand.} other {{plan} bevat {amount}.}}",
+        "includesBonus": "{plan} bevat {amount} en door uitnodigingen zijn er {bonus, number} bijgekomen.",
+        "liftUnlimited": "{meter, select, dynamicCodes {onbeperkte codes} landingPages {onbeperkte pagina’s} formResponses {onbeperkte reacties} storage {onbeperkte opslag} teamSeats {onbeperkte plekken} customDomains {onbeperkte domeinen} savedThemes {onbeperkte thema’s} oauthApps {onbeperkte apps} aiArt {onbeperkte afbeeldingen} other {onbeperkte verzoeken}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# code} other {# codes}}} landingPages {{count, plural, one {# pagina} other {# pagina’s}}} formResponses {{count, plural, one {# reactie per maand} other {# reacties per maand}}} teamSeats {{count, plural, one {# plek} other {# plekken}}} customDomains {{count, plural, one {# domein} other {# domeinen}}} savedThemes {{count, plural, one {# thema} other {# thema’s}}} oauthApps {{count, plural, one {# app} other {# apps}}} aiArt {{count, plural, one {# afbeelding per maand} other {# afbeeldingen per maand}}} other {{count, plural, one {# verzoek per maand} other {# verzoeken per maand}}}}",
+        "liftShared": "{lift}, gedeeld door de workspace",
+        "upgrade": "{meter, select, dynamicCodes {Archiveer er een of upgrade naar {plan} voor {lift}.} landingPages {Verwijder er een of upgrade naar {plan} voor {lift}.} storage {Verwijder bestanden die je niet meer nodig hebt of upgrade naar {plan} voor {lift}.} teamSeats {Trek een openstaande uitnodiging in of upgrade naar {plan} voor {lift}.} customDomains {Verwijder er een of upgrade naar {plan} voor {lift}.} savedThemes {Verwijder er een of upgrade naar {plan} voor {lift}.} oauthApps {Verwijder er een of upgrade naar {plan} voor {lift}.} other {Upgrade naar {plan} voor {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Archiveer er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} landingPages {Verwijder er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} storage {Verwijder bestanden die je niet meer nodig hebt, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} teamSeats {Trek een openstaande uitnodiging in, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} customDomains {Verwijder er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} savedThemes {Verwijder er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} oauthApps {Verwijder er een, of vraag een eigenaar van de workspace om te upgraden naar {plan}.} other {Vraag een eigenaar van de workspace om te upgraden naar {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Archiveer er een om ruimte te maken.} landingPages {Verwijder er een om ruimte te maken.} storage {Verwijder bestanden die je niet meer nodig hebt om ruimte te maken.} teamSeats {Trek een openstaande uitnodiging in om ruimte te maken.} customDomains {Verwijder er een om ruimte te maken.} savedThemes {Verwijder er een om ruimte te maken.} oauthApps {Verwijder er een om ruimte te maken.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Bestaande codes blijven doorsturen.} landingPages {Bestaande pagina’s blijven live.} formResponses {Pagina’s blijven live. Formulieren accepteren na de reset weer reacties.} storage {Bestanden die je hebt geüpload blijven beschikbaar.} customDomains {Gekoppelde domeinen blijven werken.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4474,12 @@
         "page": {
           "preferences": "Voorkeuren",
           "manageYourGeneralPreferencesAnd": "Beheer je algemene voorkeuren en instellingen"
+        },
+        "soundSetting": {
+          "title": "Geluiden",
+          "description": "Geluidssignalen voor belangrijke momenten",
+          "label": "Geluiden",
+          "detail": "Subtiele signalen bij kopiëren, downloads, opslaan, betalingen, fouten en wijzigingen in de Playground. Opgeslagen in deze browser."
         }
       },
       "account": {
@@ -4951,7 +5032,8 @@
           "connectWithYourLabel": "Verbind met je {label}",
           "save": "Opslaan",
           "connect": "Verbinden",
-          "nameConnected": "{name} verbonden"
+          "nameConnected": "{name} verbonden",
+          "couldntConnect": "Verbinden mislukt. Probeer het opnieuw."
         },
         "connectedAccountPanel": {
           "account": "Account:",
@@ -4976,7 +5058,9 @@
           "restricted": "Beperkt",
           "defaultDomainSaved": "Standaarddomein opgeslagen",
           "linkCopied": "Link gekopieerd",
-          "couldntCopySelectTheLink": "Kopiëren mislukt. Selecteer de link en kopieer hem zelf."
+          "couldntCopySelectTheLink": "Kopiëren mislukt. Selecteer de link en kopieer hem zelf.",
+          "couldntLoadDomains": "Domeinen laden mislukt",
+          "couldntSaveDomain": "Het domein opslaan is mislukt."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Een nieuwe spreadsheet met elke scan van de codes in de workspace (oudste eerst, tot 50.000): tijd, code, land, stad, apparaat, besturingssysteem, browser, verwijzer en taal. Voor één code gebruik je Exporteren op de pagina van de code; voor formulierreacties op het scherm Reacties van de pagina.",
@@ -5035,7 +5119,9 @@
           "loadMoreLinks": "Meer links laden",
           "loadingLinks": "Links laden…",
           "tryAgain": "Probeer opnieuw",
-          "thatsEveryLink": "Dat zijn alle links."
+          "thatsEveryLink": "Dat zijn alle links.",
+          "archiveTitle": "{link} archiveren?",
+          "archiveBody": "De link verdwijnt uit deze lijst. Dub bewaart de link en je kunt hem daar weer uit het archief halen."
         },
         "integrationDetail": {
           "connected": "Verbonden",
@@ -5068,7 +5154,38 @@
           "nameDisconnected": "{name} is losgekoppeld",
           "failedToDisconnectIntegration": "Integratie loskoppelen is mislukt",
           "connectNotFinished": "Verbinden met {name} is niet afgerond",
-          "connectNotFinishedHint": "Als {name} na het inloggen een eigen pagina toonde, probeer het dan hier opnieuw. Je bent dan al ingelogd bij {name}, dus je zou direct om toegang moeten worden gevraagd."
+          "connectNotFinishedHint": "Als {name} na het inloggen een eigen pagina toonde, probeer het dan hier opnieuw. Je bent dan al ingelogd bij {name}, dus je zou direct om toegang moeten worden gevraagd.",
+          "disconnectTitle": "{name} loskoppelen?",
+          "disconnectBody": "QRdx verwijdert deze koppeling en de bijbehorende instellingen en stopt met het gebruik van {name}. Waar {name} dat ondersteunt, wordt de toegang van QRdx daar ook ingetrokken.",
+          "cancel": "Annuleren",
+          "connectErrors": {
+            "unauthorized": "Je moet ingelogd zijn om integraties te koppelen",
+            "no_code": "Autorisatiecode niet ontvangen",
+            "missing_verifier": "Beveiligingscontrole mislukt",
+            "token_exchange_failed": "Autorisatiecode uitwisselen mislukt",
+            "unexpected_error": "Er is een onverwachte fout opgetreden",
+            "plan_required": "Slack-meldingen maken deel uit van het Business-abonnement.",
+            "two_factor_required": "Deze workspace vereist verificatie in twee stappen. Schakel die in via Instellingen, onder Profiel en beveiliging, en probeer het daarna opnieuw.",
+            "confirmation_required": "Bevestig eerst dat jij het bent: probeer het hier opnieuw, dan vraagt QRdx om bevestiging voordat je naar {name} wordt gestuurd.",
+            "limit_reached": "Die workspace heeft al {count, number} Slack- of Discord-kanalen.",
+            "not_configured": "{name} kan op dit moment niet worden gekoppeld.",
+            "dev_disabled": "Aanroepen naar gekoppelde tools staan uit buiten productie.",
+            "provider_rejected": "{name} heeft de koppeling niet afgerond. Probeer het opnieuw.",
+            "rate_limited": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+            "slack_bot_cancelled": "De bot is niet aan Slack toegevoegd.",
+            "slack_bot_failed": "Slack heeft het toevoegen van de bot niet afgerond. Probeer het opnieuw.",
+            "slack_bot_enterprise": "Voeg de bot toe aan één Slack-workspace tegelijk, niet aan een hele Enterprise Grid-organisatie.",
+            "slack_bot_unavailable": "De QRdx-bot is nog niet beschikbaar."
+          },
+          "howTo": {
+            "keyCreate": "Maak de sleutel aan in {name} (link hierboven).",
+            "keyPaste": "Plak hem hier. QRdx controleert hem bij {name} en slaat hem versleuteld op.",
+            "keyPasteFormat": "Plak hem hier. QRdx controleert het formaat en slaat hem versleuteld op. {name} accepteert elke sleutel, dus stuur na het koppelen een testgebeurtenis.",
+            "keyDisconnect": "Je kunt op elk moment loskoppelen. Verwijder de sleutel ook in {name} als je hem niet meer gebruikt.",
+            "oauthStart": "Klik op {button} om veilig in te loggen bij {name}.",
+            "oauthApprove": "Keur de toegang goed waar QRdx om vraagt. Tokens worden versleuteld opgeslagen.",
+            "oauthReturn": "Je komt hier verbonden terug en je kunt de verbinding op elk moment verbreken."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Formulierreacties naar {name} sturen",
@@ -5113,7 +5230,20 @@
           "loadMorePages": "Meer pagina’s laden",
           "loadingPages": "Pagina’s laden…",
           "tryAgain": "Probeer opnieuw",
-          "couldntLoadMorePages": "Kon geen extra pagina’s laden. Probeer het opnieuw."
+          "couldntLoadMorePages": "Kon geen extra pagina’s laden. Probeer het opnieuw.",
+          "list": "Lijst",
+          "pickAList": "Kies een lijst",
+          "profiles": "profielen",
+          "newResponsesCreateOrUpdateProfile": "Nieuwe reacties maken of werken een profiel bij op basis van het e-mailadres. Alleen beantwoorde, gekoppelde vragen worden verstuurd.",
+          "listDoubleOptIn": "{name} (dubbele opt-in)",
+          "listSingleOptIn": "{name} (enkele opt-in)",
+          "noKlaviyoLists": "Dit Klaviyo-account heeft nog geen lijsten. Maak er een aan in Klaviyo en kom daarna terug om hem te kiezen.",
+          "klaviyoListHelp": "Mensen die het toestemmingsvakje aanvinken, worden op deze lijst ingeschreven. De opt-in-instelling van de lijst zelf bepaalt of Klaviyo hen eerst om bevestiging per e-mail vraagt. Formulieren zonder gekoppeld toestemmingsvakje maken profielen aan of werken ze bij en schrijven niemand in. Mensen die zich hebben uitgeschreven, worden nooit opnieuw ingeschreven.",
+          "klaviyoCustomPropertyHelp": "Een vraag die als aangepaste eigenschap wordt verstuurd, krijgt de naam van het label. Als je de vraag later hernoemt, ontstaat dus een nieuwe eigenschap in Klaviyo. Een telefoonnummer dat niet in internationaal formaat staat (een + en de landcode) wordt ook als aangepaste eigenschap bewaard.",
+          "couldntLoadKlaviyoLists": "Je Klaviyo-lijsten konden niet worden geladen.",
+          "klaviyoListMissing": "QRdx kan de lijst die deze synchronisatie gebruikt niet vinden in je Klaviyo-account. Misschien is die verwijderd in Klaviyo: kies een andere lijst en sla daarna op.",
+          "couldntLoad": "Deze instellingen konden niet worden geladen. Probeer het opnieuw.",
+          "couldntLoadAudiences": "Je Mailchimp-doelgroepen konden niet worden geladen."
         },
         "segmentPanel": {
           "title": "Naar Segment sturen",
@@ -5171,7 +5301,24 @@
           "apiKey": "API-sleutel",
           "save": "Opslaan",
           "connect": "Verbinden",
-          "nameConnected": "{name} verbonden"
+          "nameConnected": "{name} verbonden",
+          "couldntConnect": "Verbinden mislukt. Probeer het opnieuw.”",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Geef de sleutel de naam “QRdx”. Zet Payment Links op Read en laat al het andere op None.",
+              "three": "Maak de sleutel aan en plak hem hier (rk_live_… of rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Geef de sleutel de naam “QRdx” en kies een vervaldatum (of geen). Kopieer de sleutel; hij wordt maar één keer getoond."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Maak een versie met de scope read_products, publiceer die en installeer de app daarna in deze winkel.",
+              "three": "Plak het winkeldomein en de client ID en het secret van de app (Dev Dashboard → je app → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Klaar om te kiezen",
@@ -5181,7 +5328,10 @@
           "nothingToPickYet": "Nog niets om te kiezen.",
           "andMoreInThePicker": "En meer in de kiezer.",
           "theCsvHasOneRow": "De CSV bevat één rij per actief product (maximaal 1.000) in het formaat van de importfunctie: bestemming, titel, map en tags. Importeer het bestand om voor elk product een dynamische QR-code te maken.",
-          "openTitle": "{title} openen"
+          "openTitle": "{title} openen",
+          "whereEditor": "Dashboard → New code (in het URL-type van de editor vind je dit onder Use a link from…)",
+          "whereCalcom": "het Cal.com-type in de editor",
+          "couldntLoad": "Laden mislukt."
         },
         "page": {
           "integrations": "Integraties",
@@ -5198,11 +5348,52 @@
           "noIntegrationsMatchSearch": "Geen integraties gevonden voor “{search}”.",
           "clearSearch": "Zoekopdracht wissen",
           "searchIntegrations": "Integraties zoeken",
-          "openToDisconnectIt": "Open om de koppeling te verbreken."
+          "openToDisconnectIt": "Open om de koppeling te verbreken.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Meldingen via Slack, Discord en e-mail",
+              "description": "Scanmijlpalen, formulierreacties en codewijzigingen, plus een wekelijks overzicht."
+            },
+            "webhooks": {
+              "title": "Webhooks, Zapier, Make en n8n",
+              "description": "Stuur scans, formulierreacties en codewijzigingen naar je eigen tools."
+            },
+            "pixels": {
+              "title": "Trackingpixels",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok en LinkedIn op gehoste pagina’s.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok en LinkedIn op gehoste pagina’s."
+            },
+            "domains": {
+              "title": "Eigen domeinen",
+              "description": "Laat de korte links van je dynamische QR-codes via je eigen domein lopen."
+            },
+            "assistants": {
+              "title": "AI-assistenten",
+              "description": "Maak QR-codes vanuit Claude, ChatGPT, Cursor en meer via MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Integraties",
           "connectThirdPartyServicesTo": "Koppel externe diensten om je QR-codes te verbeteren"
+        },
+        "categories": {
+          "analytics": "Analytics",
+          "storage": "Opslag",
+          "assets": "Assets",
+          "marketing": "Marketing",
+          "crm": "CRM",
+          "communication": "Communicatie"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "Handmatige URL",
+          "shortLinkProvider": "Korte links",
+          "qrContentSource": "QR-bron",
+          "assetPicker": "Bestandskiezer",
+          "eventSink": "Data-export"
+        },
+        "availability": {
+          "noLongerAvailable": "Niet meer beschikbaar"
         }
       },
       "notifications": {
@@ -6741,6 +6932,10 @@
           "exempt": "De aanmaaklimiet telt alle {active, number} actieve codes ({active, number} van {limit, number}). Alleen de {counted, number} codes die sinds {date} zijn gemaakt kunnen worden bevroren en staan hier; de {always, number} codes van daarvoor blijven altijd behouden.",
           "howItWorks": "Hoe het werkt",
           "dropsAll": "Je kunt in de komende {cooldown, number} dagen maximaal {limit, number} codes uit de behouden set halen, en een losgelaten code kan {cooldown, number} dagen lang niet opnieuw worden behouden."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Upgraden",
+          "undo": "Ongedaan maken"
         }
       },
       "files": {
@@ -6912,7 +7107,8 @@
           "samplesStillOnPage": "{count, plural, one {# voorbeeld staat nog op de pagina.} other {# voorbeelden staan nog op de pagina.}} Bezoekers zien nooit voorbeeldlinks, maar wel voorbeeldtekst en foto’s.",
           "editPage": "Pagina bewerken",
           "shortLinkCopied": "Korte link gekopieerd",
-          "couldntCopyTheLink": "Link kopiëren mislukt"
+          "couldntCopyTheLink": "Link kopiëren mislukt",
+          "meterNote": "Gratis pagina’s en Pro-pagina’s tonen een kleine voettekst “Made with QRdx”; met Business verdwijnt die. Bestaande pagina’s blijven werken op elk abonnement."
         },
         "pagesSelection": {
           "countSelected": "{count, number} geselecteerd",
@@ -6940,6 +7136,22 @@
           "upload": "Bestanden tot {free} op Gratis, {pro} op Pro.",
           "published": "Op Gratis krijg je {pages, plural, one {# pagina} other {# pagina’s}} en bestanden tot {free}. Pro heft de paginalimiet op en accepteert bestanden tot {pro}.",
           "seePro": "Bekijk Pro"
+        },
+        "brandingSection": {
+          "title": "Branding",
+          "footerLabel": "Geen QRdx-voettekst (Business)",
+          "footerHintOff": "Je pagina heeft geen QRdx-voettekst.",
+          "footerHintBadge": "Gratis pagina’s en Pro-pagina’s tonen onderaan een kleine link “Made with QRdx”.",
+          "footerHintKept": "Behouden op je Pro-abonnement: je abonnement is gestart voordat dit onderdeel werd van Business.",
+          "removeFooter": "Verwijder de voettekst met Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Je logo als browsericoon en deelnaam; nergens QRdx-branding. Een neutrale link om misbruik te melden blijft altijd staan.",
+          "upgrade": "White-label met Business",
+          "cssLabel": "Eigen CSS",
+          "cssHelp": "Stijlen werken alleen binnen je pagina. Richt je op blokken met <code>{pattern}</code> (bijv. <code>{example}</code>). Afbeeldingen, lettertypen en andere bestanden kunnen niet vanuit CSS worden geladen.",
+          "cssUpgrade": "Upgrade naar Business voor eigen CSS"
         }
       },
       "settings": {
@@ -7036,7 +7248,10 @@
               "endsOn": "Eindigt op {date}.",
               "whenItEnds": "Als de preview eindigt, blijven je codes doorsturen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Als je vanaf {freezeFromDate} bij het einde meer actieve codes hebt dan Gratis bevat, blijven alleen zoveel codes bewerkbaar en gemeten en worden de rest bevroren, zoals wanneer een betaald abonnement eindigt. AI-kunst en AI-chat blijven tijdens de preview op het tegoed van Gratis.",
               "buyToKeep": "Wil je Pro daarna houden? Koop het hier."
-            }
+            },
+            "teamPlan": "Het abonnement van deze workspace komt van het abonnement van een eigenaar of factureringslid.",
+            "askToUpgrade": "Vraag een eigenaar of factureringslid van de workspace om te upgraden.",
+            "staticFree": "Je statische QR-codes zijn gratis en verlopen nooit."
           }
         },
         "webhooks": {
@@ -7555,7 +7770,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Abonnement en gebruik",
-        "labelUsed": "{label} gebruikt"
+        "labelUsed": "{label} gebruikt",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# andere limiet} other {# andere limieten}}"
       },
       "mobileNav": {
         "navigation": "Navigatie",
@@ -7655,7 +7872,9 @@
         "teamMembers": "Teamleden",
         "settings": "Instellingen",
         "switchWorkspaceNowName": "Van workspace wisselen (nu {name})",
-        "moreWorkspacesArePartOf": "Meer workspaces horen bij {pro} en {business}."
+        "moreWorkspacesArePartOf": "Meer workspaces horen bij {pro} en {business}.",
+        "planName": "{planName}-abonnement",
+        "workspace": "Werkruimte"
       }
     },
     "invite": {
@@ -8881,14 +9100,16 @@
       "pickDomain": "Kies een domein.",
       "connectFirst": "Koppel eerst het account.",
       "domainNotFound": "Dat domein staat niet in je account.",
-      "domainNotSaved": "Kan het domein niet opslaan. Probeer het opnieuw."
+      "domainNotSaved": "Kan het domein niet opslaan. Probeer het opnieuw.",
+      "noApiKeys": "Deze integratie gebruikt geen API-sleutels."
     },
     "slackBot": {
       "unavailable": "De QRdx-bot voor Slack is hier niet beschikbaar.",
       "signedOut": "Log in om dit te wijzigen.",
       "notAvailableYet": "Dit is nog niet beschikbaar.",
       "rateLimited": "Te veel pogingen. Wacht een minuut.",
-      "failed": "Er ging iets mis. Probeer het opnieuw."
+      "failed": "Er ging iets mis. Probeer het opnieuw.",
+      "nothingToUnlink": "Er is niets om los te koppelen."
     },
     "oauthApps": {
       "signedOut": "Log in om OAuth-apps te beheren.",
@@ -8937,6 +9158,61 @@
         "notSlack": "Plak een inkomende Slack-webhook-URL (https://hooks.slack.com/services/…).",
         "notDiscord": "Plak een Discord-webhook-URL (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Je bent uitgelogd. Log in en probeer het opnieuw.",
+    "rateLimited": "Te veel verzoeken. Wacht even en probeer het dan opnieuw.",
+    "tooLarge": "Dat verzoek is te groot.",
+    "invalidRequest": "QRdx kon dat verzoek niet lezen. Laad de pagina opnieuw en probeer het nog eens.",
+    "unknown": "Er ging iets mis. Probeer het opnieuw.",
+    "unknownIntegration": "QRdx heeft geen integratie met die naam.",
+    "notConfigured": "{name} is niet ingesteld op deze server.",
+    "devDisabled": "Aanroepen naar gekoppelde tools staan uit buiten productie. Stel {variable} in om ze te proberen, of open de pagina met {mock} voor voorbeeldgegevens.",
+    "confirmFirst": "Bevestig eerst dat jij het bent en probeer het dan opnieuw.",
+    "connectFailed": "Koppelen van {name} starten is niet gelukt. Probeer het opnieuw.",
+    "statusFailed": "Controleren van de koppeling is niet gelukt. Probeer het opnieuw.",
+    "disconnectFailed": "{name} loskoppelen is niet gelukt. Probeer het opnieuw.",
+    "notConnected": "{name} is niet gekoppeld.",
+    "reconnect": "Koppel {name} opnieuw via Instellingen → Integraties.",
+    "connectFirst": "Koppel eerst het account.",
+    "reconnectFirst": "Koppel het account eerst opnieuw.",
+    "notContentSource": "Die integratie haalt geen content binnen.",
+    "notShortLink": "Die integratie maakt geen korte links.",
+    "notFilePicker": "Die integratie kan geen bestanden kiezen.",
+    "notResponseSink": "Die integratie neemt geen formulierreacties aan.",
+    "notDataOut": "QRdx stuurt geen gegevens naar die integratie.",
+    "noOptions": "Die integratie heeft hier geen opties.",
+    "noTestEvent": "Die integratie heeft geen testgebeurtenis.",
+    "bulkExportShopify": "Bulkexport is beschikbaar voor Shopify.",
+    "unknownContentType": "QRdx kent dat contenttype niet.",
+    "codeNotFound": "Die code is niet gevonden.",
+    "exportFirst": "Exporteer eerst scans naar een spreadsheet.",
+    "otherWorkspace": "Die spreadsheet hoort bij een andere workspace. Schakel daarnaartoe over of exporteer hier opnieuw.",
+    "pickAudience": "Kies een doelgroep.",
+    "pickAudienceAgain": "Die doelgroep kan niet worden gebruikt. Kies hem opnieuw.",
+    "pickList": "Kies een lijst.",
+    "eventNames": "Geef elk event een naam van maximaal {max, number} tekens.",
+    "syncNotOn": "De synchronisatie staat niet aan.",
+    "domainNotInAccount": "Dat domein staat niet in je account.",
+    "dubLinkRequired": "Kies eerst een Dub-link.",
+    "dubLinkInvalid": "Controleer de gegevens van de link en probeer het opnieuw.",
+    "dubLinksFailed": "Je Dub-links konden niet worden geladen. Probeer het opnieuw.",
+    "dubCreateFailed": "De Dub-link kon niet worden aangemaakt. Probeer het opnieuw.",
+    "dubUpdateFailed": "De Dub-link kon niet worden bijgewerkt. Probeer het opnieuw.",
+    "dubArchiveFailed": "De Dub-link kon niet worden gearchiveerd. Probeer het opnieuw.",
+    "dubAnalyticsFailed": "De analyse van de link kon niet van Dub worden geladen. Probeer het opnieuw.",
+    "driveFilesFailed": "Je Google Drive-bestanden konden niet worden geladen. Probeer het opnieuw.",
+    "provider": {
+      "unauthorized": "{name} heeft de opgeslagen inloggegevens geweigerd. Verbind het account opnieuw.",
+      "forbidden": "{name} staat dit niet toe voor je account of abonnement.",
+      "not_found": "{name} kon dat item niet vinden.",
+      "conflict": "{name} meldde een conflict.",
+      "rate_limited": "{name} beperkt het aantal verzoeken. Probeer het over een minuut opnieuw.",
+      "upgrade_required": "Hiervoor heeft {name} een betaald abonnement nodig.",
+      "bad_request": "{name} heeft het verzoek geweigerd.",
+      "server": "{name} had een serverfout. Probeer het later opnieuw.",
+      "network": "{name} was niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
     }
   },
   "codeBuilder": {

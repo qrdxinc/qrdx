@@ -2304,7 +2304,8 @@
         "searchLinks": "링크 검색…",
         "failedToConnectDub": "Dub를 연결하지 못했어요",
         "dubLinkCreated": "Dub 링크를 만들었어요",
-        "failedToCreateDubLink": "Dub 링크를 만들지 못했어요"
+        "failedToCreateDubLink": "Dub 링크를 만들지 못했어요",
+        "couldntLoadLinks": "Dub 링크를 불러오지 못했어요. 다시 시도해 주세요."
       },
       "emailForm": {
         "recipientEmail": "받는 사람 이메일 *",
@@ -2351,7 +2352,8 @@
         "search": "검색",
         "loadMore": "더 보기",
         "searchDriveFilesAndFolders": "Drive 파일 및 폴더 검색",
-        "failedToConnectGoogleDrive": "Google Drive 연결에 실패했어요"
+        "failedToConnectGoogleDrive": "Google Drive 연결에 실패했어요",
+        "couldntLoadFiles": "Google Drive 파일을 불러오지 못했어요. 다시 시도해 주세요."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3916,7 +3918,28 @@
         "lastTry": "마지막 시도",
         "tryAttemptsOf8": " (시도 {attempts, number}/8회)",
         "justNow": "방금",
-        "inAMoment": "잠시 후"
+        "inAMoment": "잠시 후",
+        "never": "없음",
+        "status": {
+          "idle": "새 데이터 대기 중",
+          "ok": "동기화됨",
+          "retrying": "재시도 중",
+          "failed": "중지됨",
+          "failedAfterTries": "{count, number}회 시도 실패 후 중지됨",
+          "paused": "꺼짐"
+        },
+        "errors": {
+          "unauthorized": "연결이 거부되었어요. 계정을 다시 연결해 주세요",
+          "forbidden": "계정에서 이 작업을 허용하지 않아요",
+          "not_found": "대상이 더 이상 존재하지 않아요",
+          "rate_limited": "요청 한도 초과",
+          "server": "서비스에 오류가 발생했어요",
+          "network": "서비스에 연결할 수 없었어요",
+          "bad_request": "요청이 거부되었어요",
+          "conflict": "충돌",
+          "upgrade_required": "유료 플랜이 필요해요",
+          "unexpected": "예기치 않은 오류"
+        }
       },
       "cloudFileButton": {
         "fromName": "{name}에서 가져오기",
@@ -3985,6 +4008,10 @@
       "uploadButton": {
         "uploading": "업로드 중…",
         "uploadFailed": "업로드하지 못했어요."
+      },
+      "requestErrors": {
+        "network": "QRdx에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+        "unknown": "문제가 발생했어요. 다시 시도해 주세요."
       }
     }
   },
@@ -4030,6 +4057,54 @@
     },
     "limitDialog": {
       "limitReached": "한도에 도달했어요"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {동적 QR 코드} landingPages {랜딩 페이지} formResponses {이번 달 양식 응답} storage {파일 저장 공간} teamSeats {팀 좌석} customDomains {커스텀 도메인} savedThemes {저장된 테마} oauthApps {OAuth 앱} aiArt {이번 달 AI 아트 이미지} other {이번 달 AI 테마 요청}}",
+      "sharedThemes": "공유된 테마",
+      "value": "{used} / {limit}",
+      "valueUnlimited": "{used} · 무제한",
+      "notOnPlan": "{plan}에서 사용 불가",
+      "usedNotOnPlan": "{used} · {plan}에서 사용 불가",
+      "resets": "{date} 초기화",
+      "status": "{level, select, full {한도 도달} other {거의 가득 참}}",
+      "statusSentence": "{level, select, full {한도에 도달했어요.} other {거의 가득 찼어요.}}",
+      "upgradeTo": "{plan}(으)로 업그레이드",
+      "thisWorkspace": "이 워크스페이스",
+      "notes": {
+        "archivedCodes": "보관된 코드는 포함되지 않아요.",
+        "perFile": "파일당 최대 {size}까지 가능해요.",
+        "seats": "멤버와 대기 중인 초대를 합산해요.",
+        "seatsPending": "멤버 {members, plural, other {#명}}, 대기 중 {pending, plural, other {#명}}.",
+        "countedForYou": "팀이 아닌 회원님 기준으로 집계돼요.",
+        "sharedByWorkspace": "이 워크스페이스의 모든 사용자가 함께 사용해요.",
+        "aiThemesFree": "무료 플랜의 사용량은 매월 1일(UTC)에 다시 채워져요."
+      },
+      "renewal": {
+        "canceled": "해지되었어요. 이번 기간이 끝날 때까지는 계속 사용할 수 있어요.",
+        "ends": "{date}에 종료돼요. 이후에도 코드는 계속 작동해요.",
+        "paymentFailed": "마지막 결제가 완료되지 않았어요. 결제 관리에서 카드를 업데이트해 주세요.",
+        "paymentFailedUntil": "마지막 결제가 완료되지 않았어요. {plan} 플랜은 {date}까지 유지돼요. 결제 관리에서 카드를 업데이트해 주세요.",
+        "active": "활성",
+        "trialEnds": "체험 종료일: {date}",
+        "renews": "{interval, select, year {{date}에 갱신 · 연 결제} month {{date}에 갱신 · 월 결제} other {{date}에 갱신}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {활성 동적 QR 코드 {count, plural, other {#개}}} landingPages {호스팅 페이지 {count, plural, other {#개}}} formResponses {양식 응답 {count, plural, other {#건}}} teamSeats {좌석 {count, plural, other {#개}}} customDomains {커스텀 도메인 {count, plural, other {#개}}} savedThemes {저장된 테마 {count, plural, other {#개}}} oauthApps {OAuth 앱 {count, plural, other {#개}}} aiArt {AI 아트 이미지 {count, plural, other {#개}}} other {AI 테마 요청 {count, plural, other {#건}}}}",
+        "storageAmount": "파일 저장 공간 {size}",
+        "amountLeft": "{meter, select, dynamicCodes {활성 동적 QR 코드 {count, plural, other {#개}} 남음} landingPages {호스팅 페이지 {count, plural, other {#개}} 남음} formResponses {양식 응답 {count, plural, other {#건}} 남음} teamSeats {좌석 {count, plural, other {#개}} 남음} customDomains {커스텀 도메인 {count, plural, other {#개}} 남음} savedThemes {저장된 테마 {count, plural, other {#개}} 남음} oauthApps {OAuth 앱 {count, plural, other {#개}} 남음} aiArt {AI 아트 이미지 {count, plural, other {#개}} 남음} other {AI 테마 요청 {count, plural, other {#건}} 남음}}",
+        "storageLeft": "{size} 남음",
+        "left": "{monthly, select, yes {{plan}에서 이번 달 {left}.} other {{plan}에서 {left}.}}",
+        "resets": "{date}에 초기화돼요.",
+        "includes": "{monthly, select, yes {{plan} 플랜에는 매월 {amount}이(가) 포함돼요.} other {{plan} 플랜에는 {amount}이(가) 포함돼요.}}",
+        "includesBonus": "{plan} 플랜에는 {amount}이(가) 포함되며, 초대로 {bonus, number}이(가) 추가되었어요.",
+        "liftUnlimited": "{meter, select, dynamicCodes {무제한 코드} landingPages {무제한 페이지} formResponses {무제한 응답} storage {무제한 저장 공간} teamSeats {무제한 좌석} customDomains {무제한 도메인} savedThemes {무제한 테마} oauthApps {무제한 앱} aiArt {무제한 이미지} other {무제한 요청}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {코드 #개} other {코드 #개}}} landingPages {{count, plural, one {페이지 #개} other {페이지 #개}}} formResponses {{count, plural, one {월 응답 #개} other {월 응답 #개}}} teamSeats {{count, plural, one {좌석 #개} other {좌석 #개}}} customDomains {{count, plural, one {도메인 #개} other {도메인 #개}}} savedThemes {{count, plural, one {테마 #개} other {테마 #개}}} oauthApps {{count, plural, one {앱 #개} other {앱 #개}}} aiArt {{count, plural, one {월 이미지 #개} other {월 이미지 #개}}} other {{count, plural, one {월 요청 #건} other {월 요청 #건}}}}",
+        "liftShared": "{lift}, 워크스페이스에서 공유해요",
+        "upgrade": "{meter, select, dynamicCodes {코드 하나를 보관하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} landingPages {페이지 하나를 삭제하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} storage {필요 없는 파일을 삭제하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} teamSeats {대기 중인 초대를 취소하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} customDomains {도메인 하나를 제거하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} savedThemes {테마 하나를 삭제하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} oauthApps {앱 하나를 삭제하거나 {plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.} other {{plan} 플랜으로 업그레이드해 {lift}을(를) 이용해 보세요.}}",
+        "askOwner": "{meter, select, dynamicCodes {코드 하나를 보관하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} landingPages {페이지 하나를 삭제하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} storage {필요 없는 파일을 삭제하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} teamSeats {대기 중인 초대를 취소하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} customDomains {도메인 하나를 제거하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} savedThemes {테마 하나를 삭제하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} oauthApps {앱 하나를 삭제하거나 워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.} other {워크스페이스 소유자에게 {plan} 플랜으로 업그레이드를 요청하세요.}}",
+        "makeRoom": "{meter, select, dynamicCodes {코드 하나를 보관해 여유 공간을 만드세요.} landingPages {페이지 하나를 삭제해 여유 공간을 만드세요.} storage {필요 없는 파일을 삭제해 여유 공간을 만드세요.} teamSeats {대기 중인 초대를 취소해 여유 공간을 만드세요.} customDomains {도메인 하나를 제거해 여유 공간을 만드세요.} savedThemes {테마 하나를 삭제해 여유 공간을 만드세요.} oauthApps {앱 하나를 삭제해 여유 공간을 만드세요.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {기존 코드는 계속 리디렉션돼요.} landingPages {기존 페이지는 계속 공개돼요.} formResponses {페이지는 계속 공개돼요. 초기화된 후에는 양식에서 다시 응답을 받아요.} storage {업로드한 파일은 계속 사용할 수 있어요.} customDomains {연결된 도메인은 계속 작동해요.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4474,12 @@
         "page": {
           "preferences": "환경설정",
           "manageYourGeneralPreferencesAnd": "일반 환경설정과 설정을 관리해요"
+        },
+        "soundSetting": {
+          "title": "소리",
+          "description": "중요한 순간을 알려주는 소리 알림",
+          "label": "소리",
+          "detail": "복사, 다운로드, 저장, 결제, 오류, Playground 편집 때 은은한 소리로 알려줘요. 이 브라우저에 저장돼요."
         }
       },
       "account": {
@@ -4951,7 +5032,8 @@
           "connectWithYourLabel": "{label}(으)로 연결",
           "save": "저장",
           "connect": "연결",
-          "nameConnected": "{name} 연결됨"
+          "nameConnected": "{name} 연결됨",
+          "couldntConnect": "연결하지 못했어요. 다시 시도해 주세요."
         },
         "connectedAccountPanel": {
           "account": "계정:",
@@ -4976,7 +5058,9 @@
           "restricted": "제한됨",
           "defaultDomainSaved": "기본 도메인을 저장했어요",
           "linkCopied": "링크를 복사했어요",
-          "couldntCopySelectTheLink": "복사하지 못했어요. 링크를 선택해서 직접 복사하세요."
+          "couldntCopySelectTheLink": "복사하지 못했어요. 링크를 선택해서 직접 복사하세요.",
+          "couldntLoadDomains": "도메인을 불러오지 못했어요",
+          "couldntSaveDomain": "도메인을 저장하지 못했어요."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "워크스페이스 코드의 모든 스캔(오래된 순, 최대 50,000건)이 담긴 새 스프레드시트예요: 시간, 코드, 국가, 도시, 기기, OS, 브라우저, 리퍼러, 언어. 코드 하나만 내보내려면 해당 코드 페이지에서 내보내기를 사용하고, 양식 응답은 페이지의 응답 화면에서 사용하세요.",
@@ -5035,7 +5119,9 @@
           "loadMoreLinks": "링크 더 불러오기",
           "loadingLinks": "링크 불러오는 중…",
           "tryAgain": "다시 시도",
-          "thatsEveryLink": "모든 링크를 불러왔어요."
+          "thatsEveryLink": "모든 링크를 불러왔어요.",
+          "archiveTitle": "{link}을(를) 보관할까요?",
+          "archiveBody": "이 목록에서는 사라지지만 Dub에는 링크가 그대로 남아 있어요. 보관 취소는 Dub에서 할 수 있어요."
         },
         "integrationDetail": {
           "connected": "연결됨",
@@ -5068,7 +5154,38 @@
           "nameDisconnected": "{name} 연결을 해제했어요",
           "failedToDisconnectIntegration": "통합 연결 해제에 실패했어요",
           "connectNotFinished": "{name} 연결이 완료되지 않았어요",
-          "connectNotFinishedHint": "{name}에서 로그인한 뒤 자체 페이지가 표시됐다면 여기서 다시 시도해 보세요. 그 시점에는 이미 {name}에 로그인된 상태라서 바로 접근 권한 요청 화면으로 넘어가요."
+          "connectNotFinishedHint": "{name}에서 로그인한 뒤 자체 페이지가 표시됐다면 여기서 다시 시도해 보세요. 그 시점에는 이미 {name}에 로그인된 상태라서 바로 접근 권한 요청 화면으로 넘어가요.",
+          "disconnectTitle": "{name} 연결을 해제할까요?",
+          "disconnectBody": "QRdx는 이 연결과 함께 저장된 설정을 삭제하고 {name} 사용을 중단해요. {name}에서 지원하는 경우 QRdx의 접근 권한도 그쪽에서 취소돼요.",
+          "cancel": "취소",
+          "connectErrors": {
+            "unauthorized": "통합을 연결하려면 로그인해야 해요",
+            "no_code": "인증 코드를 받지 못했어요",
+            "missing_verifier": "보안 확인에 실패했어요",
+            "token_exchange_failed": "인증 코드를 교환하지 못했어요",
+            "unexpected_error": "예기치 않은 오류가 발생했어요",
+            "plan_required": "Slack 알림은 Business 플랜에서 사용할 수 있어요.",
+            "two_factor_required": "이 워크스페이스는 2단계 인증이 필요해요. 설정의 프로필 및 보안에서 켠 다음 다시 시도해 주세요.",
+            "confirmation_required": "먼저 본인 확인이 필요해요. 여기서 다시 시도하면 {name}(으)로 이동하기 전에 QRdx가 확인을 요청해요.",
+            "limit_reached": "해당 워크스페이스에는 이미 Slack 또는 Discord 채널이 {count, number}개 있어요.",
+            "not_configured": "지금은 {name}을(를) 연결할 수 없어요.",
+            "dev_disabled": "연결된 도구 호출은 프로덕션 환경 외에는 꺼져 있어요.",
+            "provider_rejected": "{name}에서 연결을 완료하지 못했어요. 다시 시도해 주세요.",
+            "rate_limited": "시도 횟수가 너무 많아요. 1분 후에 다시 시도해 주세요.",
+            "slack_bot_cancelled": "봇이 Slack에 추가되지 않았어요.",
+            "slack_bot_failed": "Slack에서 봇 추가를 완료하지 못했어요. 다시 시도해 주세요.",
+            "slack_bot_enterprise": "봇은 Enterprise Grid 조직 전체가 아니라 Slack 워크스페이스 하나씩 추가해 주세요.",
+            "slack_bot_unavailable": "QRdx 봇은 아직 사용할 수 없어요."
+          },
+          "howTo": {
+            "keyCreate": "{name}에서 키를 만드세요(위의 링크).",
+            "keyPaste": "여기에 붙여넣으세요. QRdx가 {name}에서 키를 확인하고 암호화해 저장해요.",
+            "keyPasteFormat": "여기에 붙여넣으세요. QRdx가 키 형식을 확인하고 암호화해 저장해요. {name}은(는) 어떤 키든 받아들이므로 연결 후 테스트 이벤트를 보내 보세요.",
+            "keyDisconnect": "언제든 연결을 해제할 수 있어요. 더 이상 사용하지 않는다면 {name}에서도 키를 삭제하세요.",
+            "oauthStart": "{button}을(를) 클릭해 {name}에 안전하게 로그인하세요.",
+            "oauthApprove": "QRdx가 요청하는 접근 권한을 승인해 주세요. 토큰은 암호화되어 저장돼요.",
+            "oauthReturn": "연결된 상태로 이 화면에 돌아오며, 언제든 연결을 해제할 수 있어요."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "폼 응답을 {name}(으)로 보내기",
@@ -5113,7 +5230,20 @@
           "loadMorePages": "페이지 더 불러오기",
           "loadingPages": "페이지 불러오는 중…",
           "tryAgain": "다시 시도",
-          "couldntLoadMorePages": "페이지를 더 불러오지 못했어요. 다시 시도해 주세요."
+          "couldntLoadMorePages": "페이지를 더 불러오지 못했어요. 다시 시도해 주세요.",
+          "list": "목록",
+          "pickAList": "목록 선택",
+          "profiles": "프로필",
+          "newResponsesCreateOrUpdateProfile": "새 응답은 이메일을 기준으로 프로필을 만들거나 업데이트해요. 답변이 있고 매핑된 질문만 전송돼요.",
+          "listDoubleOptIn": "{name} (더블 옵트인)",
+          "listSingleOptIn": "{name} (싱글 옵트인)",
+          "noKlaviyoLists": "이 Klaviyo 계정에는 아직 목록이 없어요. Klaviyo에서 목록을 만든 뒤 다시 돌아와 선택해 주세요.",
+          "klaviyoListHelp": "동의 체크박스를 선택한 사용자는 이 목록에 구독돼요. Klaviyo가 먼저 이메일로 확인을 요청할지는 목록 자체의 옵트인 설정에 따라 결정돼요. 동의 체크박스가 매핑되지 않은 폼은 프로필만 만들거나 업데이트하며 아무도 구독시키지 않아요. 구독을 취소한 사용자는 다시 구독되지 않아요.",
+          "klaviyoCustomPropertyHelp": "사용자 지정 속성으로 전송되는 질문은 레이블 이름을 그대로 사용해요. 따라서 나중에 질문 이름을 바꾸면 Klaviyo에 새 속성이 만들어져요. 국제 형식(+와 국가 번호)이 아닌 전화번호도 사용자 지정 속성으로 저장돼요.",
+          "couldntLoadKlaviyoLists": "Klaviyo 목록을 불러오지 못했어요.",
+          "klaviyoListMissing": "QRdx가 이 동기화에 사용하는 목록을 Klaviyo 계정에서 찾을 수 없어요. Klaviyo에서 삭제되었을 수 있으니 다른 목록을 선택한 다음 저장해 주세요.",
+          "couldntLoad": "설정을 불러오지 못했어요. 다시 시도해 주세요.",
+          "couldntLoadAudiences": "Mailchimp 오디언스를 불러오지 못했어요."
         },
         "segmentPanel": {
           "title": "Segment로 보내기",
@@ -5171,7 +5301,24 @@
           "apiKey": "API 키",
           "save": "저장",
           "connect": "연결",
-          "nameConnected": "{name} 연결됨"
+          "nameConnected": "{name} 연결됨",
+          "couldntConnect": "연결하지 못했어요. 다시 시도해 주세요.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe 대시보드 → Developers → API keys → Create restricted key를 차례로 선택하세요.",
+              "two": "이름을 “QRdx”로 지정하세요. Payment Links는 Read로 설정하고, 나머지는 모두 None으로 두세요.",
+              "three": "키를 만든 뒤 여기에 붙여넣으세요(rk_live_… 또는 rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add를 차례로 선택하세요.",
+              "two": "이름을 “QRdx”로 지정하고 만료 기간을 선택하세요(없음도 가능). 키는 한 번만 표시되니 꼭 복사해 두세요."
+            },
+            "shopify": {
+              "one": "Shopify 관리자 → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app을 차례로 선택하세요.",
+              "two": "read_products 범위를 가진 버전을 만들고 릴리스한 다음, 이 스토어에 설치하세요.",
+              "three": "스토어 도메인과 앱의 클라이언트 ID, 시크릿을 붙여넣으세요(Dev Dashboard → 내 앱 → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "선택 준비 완료",
@@ -5181,7 +5328,10 @@
           "nothingToPickYet": "아직 선택할 항목이 없어요.",
           "andMoreInThePicker": "선택기에서 더 많은 항목을 볼 수 있어요.",
           "theCsvHasOneRow": "CSV에는 활성 상품마다 한 행씩(최대 1,000개) 가져오기 도구의 형식인 대상, 제목, 폴더, 태그가 담겨 있어요. 이 파일을 가져오면 상품마다 동적 QR 코드를 만들 수 있어요.",
-          "openTitle": "{title} 열기"
+          "openTitle": "{title} 열기",
+          "whereEditor": "대시보드 → 새 코드(에디터의 URL 유형에서는 Use a link from… 아래에 있어요)",
+          "whereCalcom": "에디터의 Cal.com 유형",
+          "couldntLoad": "불러오지 못했어요."
         },
         "page": {
           "integrations": "연동",
@@ -5198,11 +5348,52 @@
           "noIntegrationsMatchSearch": "“{search}”와(과) 일치하는 연동이 없어요.",
           "clearSearch": "검색 지우기",
           "searchIntegrations": "연동 검색",
-          "openToDisconnectIt": "열어서 연결을 해제하세요."
+          "openToDisconnectIt": "열어서 연결을 해제하세요.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack, Discord, 이메일 알림",
+              "description": "스캔 마일스톤, 양식 응답, 코드 변경 사항을 알려 드리며 주간 요약도 보내 드려요."
+            },
+            "webhooks": {
+              "title": "웹훅, Zapier, Make, n8n",
+              "description": "스캔, 양식 응답, 코드 변경 사항을 사용 중인 도구로 보내요."
+            },
+            "pixels": {
+              "title": "추적 픽셀",
+              "description": "호스팅 페이지에서 Google Analytics, Tag Manager, Meta, TikTok, LinkedIn을 사용해요.",
+              "descriptionWithoutTagManager": "호스팅 페이지에서 Google Analytics, Meta, TikTok, LinkedIn을 사용해요."
+            },
+            "domains": {
+              "title": "사용자 지정 도메인",
+              "description": "동적 QR 코드의 단축 링크를 내 도메인으로 제공해요."
+            },
+            "assistants": {
+              "title": "AI 어시스턴트",
+              "description": "MCP로 Claude, ChatGPT, Cursor 등에서 QR 코드를 만들어요."
+            }
+          }
         },
         "loading": {
           "integrations": "연동",
           "connectThirdPartyServicesTo": "외부 서비스를 연결해 QR 코드를 더욱 강화하세요"
+        },
+        "categories": {
+          "analytics": "분석",
+          "storage": "스토리지",
+          "assets": "에셋",
+          "marketing": "마케팅",
+          "crm": "CRM",
+          "communication": "커뮤니케이션"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "수동 URL",
+          "shortLinkProvider": "단축 링크",
+          "qrContentSource": "QR 소스",
+          "assetPicker": "에셋 선택기",
+          "eventSink": "데이터 내보내기"
+        },
+        "availability": {
+          "noLongerAvailable": "더 이상 사용할 수 없어요"
         }
       },
       "notifications": {
@@ -6741,6 +6932,10 @@
           "exempt": "생성 한도는 활성 코드 {active, number}개 전체를 기준으로 계산해요({limit, number}개 중 {active, number}개). {date} 이후에 만든 {counted, number}개만 동결될 수 있어 여기에 표시되며, 그 전에 만든 {always, number}개는 항상 유지돼요.",
           "howItWorks": "작동 방식",
           "dropsAll": "앞으로 {cooldown, number}일 동안 유지 중인 코드를 최대 {limit, number}개까지 제외할 수 있고, 제외한 코드는 {cooldown, number}일 동안 다시 유지할 수 없어요."
+        },
+        "useOrganizeAction": {
+          "upgrade": "업그레이드",
+          "undo": "실행 취소"
         }
       },
       "files": {
@@ -6912,7 +7107,8 @@
           "samplesStillOnPage": "{count, plural, one {샘플 #개가 아직 페이지에 남아 있어요.} other {샘플 #개가 아직 페이지에 남아 있어요.}} 방문자에게 샘플 링크는 보이지 않지만, 샘플 텍스트와 사진은 보여요.",
           "editPage": "페이지 편집",
           "shortLinkCopied": "짧은 링크를 복사했어요",
-          "couldntCopyTheLink": "링크를 복사하지 못했어요"
+          "couldntCopyTheLink": "링크를 복사하지 못했어요",
+          "meterNote": "무료 및 Pro 페이지에는 작은 \"Made with QRdx\" 푸터가 표시되며, Business에서는 제거할 수 있어요. 기존 페이지는 모든 플랜에서 계속 작동해요."
         },
         "pagesSelection": {
           "countSelected": "{count, number}개 선택됨",
@@ -6940,6 +7136,22 @@
           "upload": "파일은 무료 플랜에서 최대 {free}, Pro에서 최대 {pro}까지 올릴 수 있어요.",
           "published": "무료 플랜에서는 {pages, plural, one {페이지 #개} other {페이지 #개}}와 {free} 이하 파일을 쓸 수 있어요. Pro에서는 페이지 제한이 없어지고 {pro}까지의 파일을 올릴 수 있어요.",
           "seePro": "Pro 보기"
+        },
+        "brandingSection": {
+          "title": "브랜딩",
+          "footerLabel": "QRdx 푸터 제거 (Business)",
+          "footerHintOff": "페이지에 QRdx 푸터가 없어요.",
+          "footerHintBadge": "무료 및 Pro 페이지 하단에는 작은 \"Made with QRdx\" 링크가 표시돼요.",
+          "footerHintKept": "Pro 플랜에서 유지돼요. 이 기능이 Business에 포함되기 전에 구독을 시작하셨어요.",
+          "removeFooter": "Business로 푸터 제거하기"
+        },
+        "whiteLabel": {
+          "label": "화이트 라벨 (Business)",
+          "hint": "브라우저 아이콘과 공유 이름으로 내 로고를 사용하고, QRdx 브랜딩은 어디에도 표시되지 않아요. 중립적인 악용 신고 링크는 항상 유지돼요.",
+          "upgrade": "Business로 화이트 라벨 적용",
+          "cssLabel": "사용자 지정 CSS",
+          "cssHelp": "스타일은 페이지 안에서만 적용돼요. <code>{pattern}</code>으로 블록을 지정할 수 있어요(예: <code>{example}</code>). 이미지, 글꼴 등 다른 파일은 CSS에서 불러올 수 없어요.",
+          "cssUpgrade": "사용자 지정 CSS는 Business로 업그레이드"
         }
       },
       "settings": {
@@ -7036,7 +7248,10 @@
               "endsOn": "{date}에 종료돼요.",
               "whenItEnds": "종료되면 기존 코드는 계속 리디렉션되고, 새로 만드는 항목은 다시 무료 요금제 한도에 포함돼요. {freezeFromDate}부터는 종료 시점에 활성 코드가 무료 요금제 포함량보다 많으면 그 수만큼만 편집과 측정이 가능하고 나머지는 동결돼요. 유료 요금제가 끝날 때와 같아요. 미리 체험하는 동안 AI 아트와 AI 채팅은 무료 요금제 제공량으로 유지돼요.",
               "buyToKeep": "이후에도 Pro를 계속 사용하려면 여기에서 구매하세요."
-            }
+            },
+            "teamPlan": "이 워크스페이스의 플랜은 소유자 또는 결제 멤버의 구독을 따라요.",
+            "askToUpgrade": "워크스페이스 소유자나 결제 멤버에게 업그레이드를 요청하세요.",
+            "staticFree": "정적 QR 코드는 무료이며 만료되지 않아요."
           }
         },
         "webhooks": {
@@ -7555,7 +7770,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. 요금제 및 사용량",
-        "labelUsed": "{label} 사용됨"
+        "labelUsed": "{label} 사용됨",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, other {한도 #개 더 보기}}"
       },
       "mobileNav": {
         "navigation": "내비게이션",
@@ -7655,7 +7872,9 @@
         "teamMembers": "팀 멤버",
         "settings": "설정",
         "switchWorkspaceNowName": "워크스페이스 전환 (현재 {name})",
-        "moreWorkspacesArePartOf": "워크스페이스 추가는 {pro}와 {business}에서 사용할 수 있어요."
+        "moreWorkspacesArePartOf": "워크스페이스 추가는 {pro}와 {business}에서 사용할 수 있어요.",
+        "planName": "{planName} 플랜",
+        "workspace": "워크스페이스"
       }
     },
     "invite": {
@@ -8881,14 +9100,16 @@
       "pickDomain": "도메인을 선택해 주세요.",
       "connectFirst": "먼저 계정을 연결해 주세요.",
       "domainNotFound": "이 도메인은 계정에 없어요.",
-      "domainNotSaved": "도메인을 저장하지 못했어요. 다시 시도해 주세요."
+      "domainNotSaved": "도메인을 저장하지 못했어요. 다시 시도해 주세요.",
+      "noApiKeys": "이 연동은 API 키를 사용하지 않아요."
     },
     "slackBot": {
       "unavailable": "Slack용 QRdx 봇은 여기서 사용할 수 없습니다.",
       "signedOut": "변경하려면 로그인해 주세요.",
       "notAvailableYet": "아직 사용할 수 없어요.",
       "rateLimited": "시도 횟수가 너무 많아요. 1분 후에 다시 해 주세요.",
-      "failed": "문제가 발생했어요. 다시 시도해 주세요."
+      "failed": "문제가 발생했어요. 다시 시도해 주세요.",
+      "nothingToUnlink": "연결을 해제할 항목이 없어요."
     },
     "oauthApps": {
       "signedOut": "OAuth 앱을 관리하려면 로그인하세요.",
@@ -8937,6 +9158,61 @@
         "notSlack": "Slack 수신 웹훅 URL(https://hooks.slack.com/services/…)을 붙여넣으세요.",
         "notDiscord": "Discord 웹훅 URL(https://discord.com/api/webhooks/…)을 붙여넣으세요."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "로그아웃되었어요. 로그인한 후 다시 시도해 주세요.",
+    "rateLimited": "요청이 너무 많아요. 잠시 기다렸다가 다시 시도해 주세요.",
+    "tooLarge": "요청 크기가 너무 커요.",
+    "invalidRequest": "QRdx가 요청을 읽지 못했어요. 페이지를 새로고침한 후 다시 시도해 주세요.",
+    "unknown": "문제가 발생했어요. 다시 시도해 주세요.",
+    "unknownIntegration": "QRdx에 해당 이름의 연동이 없어요.",
+    "notConfigured": "이 서버에는 {name}이(가) 설정되어 있지 않아요.",
+    "devDisabled": "연결된 도구 호출은 프로덕션 환경 외에는 꺼져 있어요. 사용해 보려면 {variable}을(를) 설정하거나 {mock}을(를) 붙여 페이지를 열어 샘플 데이터를 확인하세요.",
+    "confirmFirst": "먼저 본인 확인을 한 후 다시 시도해 주세요.",
+    "connectFailed": "{name} 연결을 시작하지 못했어요. 다시 시도해 주세요.",
+    "statusFailed": "연결 상태를 확인하지 못했어요. 다시 시도해 주세요.",
+    "disconnectFailed": "{name} 연결을 해제하지 못했어요. 다시 시도해 주세요.",
+    "notConnected": "{name}이(가) 연결되어 있지 않아요.",
+    "reconnect": "설정 → 연동에서 {name}을(를) 다시 연결해 주세요.",
+    "connectFirst": "먼저 계정을 연결해 주세요.",
+    "reconnectFirst": "먼저 계정을 다시 연결해 주세요.",
+    "notContentSource": "이 연동은 콘텐츠를 가져오지 않아요.",
+    "notShortLink": "이 연동은 단축 링크를 만들지 않아요.",
+    "notFilePicker": "이 연동은 파일을 선택하지 않아요.",
+    "notResponseSink": "이 연동은 폼 응답을 받지 않아요.",
+    "notDataOut": "QRdx는 해당 연동으로 데이터를 보내지 않아요.",
+    "noOptions": "이 연동에는 여기서 쓸 옵션이 없어요.",
+    "noTestEvent": "이 연동에는 테스트 이벤트가 없어요.",
+    "bulkExportShopify": "일괄 내보내기는 Shopify에서 사용할 수 있어요.",
+    "unknownContentType": "QRdx가 알 수 없는 콘텐츠 유형이에요.",
+    "codeNotFound": "해당 코드를 찾을 수 없어요.",
+    "exportFirst": "먼저 스캔을 시트로 내보내 주세요.",
+    "otherWorkspace": "이 시트는 다른 워크스페이스에 속해 있어요. 해당 워크스페이스로 전환하거나 여기서 다시 내보내 주세요.",
+    "pickAudience": "오디언스를 선택해 주세요.",
+    "pickAudienceAgain": "이 오디언스는 사용할 수 없어요. 다시 선택해 주세요.",
+    "pickList": "목록을 선택하세요.",
+    "eventNames": "각 이벤트 이름은 {max, number}자 이내로 입력하세요.",
+    "syncNotOn": "동기화가 켜져 있지 않아요.",
+    "domainNotInAccount": "해당 도메인은 계정에 없어요.",
+    "dubLinkRequired": "먼저 Dub 링크를 선택하세요.",
+    "dubLinkInvalid": "링크 정보를 확인하고 다시 시도하세요.",
+    "dubLinksFailed": "Dub 링크를 불러오지 못했어요. 다시 시도하세요.",
+    "dubCreateFailed": "Dub 링크를 만들지 못했어요. 다시 시도하세요.",
+    "dubUpdateFailed": "Dub 링크를 업데이트하지 못했어요. 다시 시도하세요.",
+    "dubArchiveFailed": "Dub 링크를 보관하지 못했어요. 다시 시도하세요.",
+    "dubAnalyticsFailed": "Dub에서 링크 분석 데이터를 불러오지 못했어요. 다시 시도하세요.",
+    "driveFilesFailed": "Google Drive 파일을 불러오지 못했어요. 다시 시도하세요.",
+    "provider": {
+      "unauthorized": "{name}에서 저장된 인증 정보를 거부했어요. 계정을 다시 연결하세요.",
+      "forbidden": "{name}에서 내 계정이나 요금제로는 이 작업을 허용하지 않아요.",
+      "not_found": "{name}에서 해당 항목을 찾지 못했어요.",
+      "conflict": "{name}에서 충돌이 발생했어요.",
+      "rate_limited": "{name}에서 요청을 제한하고 있어요. 1분 후에 다시 시도하세요.",
+      "upgrade_required": "이 작업에는 {name} 유료 요금제가 필요해요.",
+      "bad_request": "{name}에서 요청을 거부했어요.",
+      "server": "{name}에서 서버 오류가 발생했어요. 나중에 다시 시도하세요.",
+      "network": "{name}에 연결하지 못했어요. 연결 상태를 확인하고 다시 시도하세요."
     }
   },
   "codeBuilder": {

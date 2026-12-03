@@ -1001,10 +1001,12 @@ describe("Pipedrive as a data-out stream", () => {
   it("reads a small batch, since each response is a few requests", () => {
     expect(syncBatchSize("pipedrive")).toBe(ONE_BY_ONE_BATCH_SIZE);
     expect(ONE_BY_ONE_BATCH_SIZE).toBeLessThan(SYNC_BATCH_SIZE);
+    // Klaviyo too: one profile per request
+    const oneByOne = new Set(["pipedrive", "klaviyo"]);
     for (const provider of SINK_PROVIDERS) {
-      if (provider !== "pipedrive") {
-        expect(syncBatchSize(provider)).toBe(SYNC_BATCH_SIZE);
-      }
+      expect(syncBatchSize(provider)).toBe(
+        oneByOne.has(provider) ? ONE_BY_ONE_BATCH_SIZE : SYNC_BATCH_SIZE
+      );
     }
   });
 });

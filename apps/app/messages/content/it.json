@@ -1601,197 +1601,17 @@
     "status": "machine",
     "context": "qrTypes.groups.shopping.title"
   },
-  "b904a7715560": {
-    "source": "Social media",
-    "text": "Social media",
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) è lo standard aperto che permette agli assistenti AI di usare strumenti esterni. Collega QRdx una volta sola, chiedi un QR code con parole semplici e ricevi l'immagine direttamente nella chat.",
     "status": "machine",
-    "context": "templates.social.label"
-  },
-  "68896b93fe71": {
-    "source": "Can I change the link after printing?",
-    "text": "Posso cambiare il link dopo la stampa?",
-    "status": "machine",
-    "context": "qrTypes.types.url.faqs.1.question"
-  },
-  "1d393b0081b6": {
-    "source": "PDF",
-    "text": "PDF",
-    "status": "machine",
-    "context": "templates.pdf.label"
-  },
-  "9378a2b19253": {
-    "source": "Guest Wi-Fi page",
-    "text": "Pagina Wi-Fi ospiti",
-    "status": "machine",
-    "context": "hostedTypes.guest-wifi.compare.hostedLabel"
-  },
-  "af4ea02852eb": {
-    "source": "Invitation",
-    "text": "Invito",
-    "status": "machine",
-    "context": "hostedTypes.invitation.name"
-  },
-  "2520a0ba5663": {
-    "source": "Contact form",
-    "text": "Modulo di contatto",
-    "status": "machine",
-    "context": "hostedTypes.contact-form.compare.hostedLabel"
-  },
-  "2f77668a9dfb": {
-    "source": "Message",
-    "text": "Messaggio",
-    "status": "machine",
-    "context": "hostedTypes.message.name"
-  },
-  "7853854e464f": {
-    "source": "Business card",
-    "text": "Biglietto da visita",
-    "status": "machine",
-    "context": "industries.0.professional.items.law-firms.distances.0.label"
-  },
-  "e81c3f054ee7": {
-    "source": "Property listing",
-    "text": "Scheda immobile",
-    "status": "machine",
-    "context": "pageTypes.real-estate.name"
-  },
-  "19bd8b6f6a13": {
-    "source": "Text to join",
-    "text": "Iscriviti via SMS",
-    "status": "machine",
-    "context": "pageCodes.type-sms-1.label"
-  },
-  "7af36c508516": {
-    "source": "Playlist",
-    "text": "Playlist",
-    "status": "machine",
-    "context": "pageCodes.type-spotify-1.label"
-  },
-  "4e1f49a9c8ae": {
-    "source": "Event",
-    "text": "Evento",
-    "status": "machine",
-    "context": "templates.event.label"
-  },
-  "99af6606ff9d": {
-    "source": "Menu",
-    "text": "Menu",
-    "status": "machine",
-    "context": "pageCodes.for-food-trucks-3.label"
-  },
-  "f2e46531202a": {
-    "source": "Appointments",
-    "text": "Appuntamenti",
-    "status": "machine",
-    "context": "pageCodes.for-healthcare-2.label"
-  },
-  "56b934fcd244": {
-    "source": "Contact card",
-    "text": "Biglietto da visita",
-    "status": "machine",
-    "context": "pageCodes.for-law-firms-1.label"
-  },
-  "bae62bc38cdf": {
-    "source": "Link list",
-    "text": "Elenco link",
-    "status": "machine",
-    "context": "templates.links.label"
-  },
-  "c56217ae2eb3": {
-    "source": "vCard Plus",
-    "text": "vCard Plus",
-    "status": "machine",
-    "context": "templates.vcard.label"
-  },
-  "50953f52a4ff": {
-    "source": "Resume / CV",
-    "text": "Resume / CV",
-    "status": "machine",
-    "context": "templates.resume.label"
-  },
-  "152428da2871": {
-    "source": "Coupon",
-    "text": "Coupon",
-    "status": "machine",
-    "context": "templates.coupon.label"
-  },
-  "27c1551f4d14": {
-    "source": "App download",
-    "text": "Download app",
-    "status": "machine",
-    "context": "templates.apps.label"
-  },
-  "ba1d6162230f": {
-    "source": "Feedback & forms",
-    "text": "Feedback e moduli",
-    "status": "machine",
-    "context": "templates.feedback.label"
-  },
-  "fb9ef894175c": {
-    "source": "Product",
-    "text": "Prodotto",
-    "status": "machine",
-    "context": "templates.product.label"
-  },
-  "f786ebba937c": {
-    "source": "Payments & tips",
-    "text": "Pagamenti e mance",
-    "status": "machine",
-    "context": "templates.payment.label"
-  },
-  "773f831296bc": {
-    "source": "Pet ID tag",
-    "text": "Medaglietta per animali",
-    "status": "machine",
-    "context": "templates.pet.label"
-  },
-  "f0389a23660a": {
-    "source": "Medical ID",
-    "text": "Scheda medica",
-    "status": "machine",
-    "context": "templates.medical.label"
-  },
-  "930d77cd70a4": {
-    "source": "Lost & found tag",
-    "text": "Etichetta smarrimenti",
-    "status": "machine",
-    "context": "templates.asset-tag.label"
-  },
-  "be7e2f201293": {
-    "source": "Images",
-    "text": "Immagini",
-    "status": "machine",
-    "context": "templates.images.label"
-  },
-  "c730a09a1c2f": {
-    "source": "MP3 / Audio",
-    "text": "MP3 / Audio",
-    "status": "machine",
-    "context": "templates.mp3.label"
-  },
-  "d534be829e32": {
-    "source": "Video",
-    "text": "Video",
-    "status": "machine",
-    "context": "templates.video.label"
-  },
-  "f8af257eb7bb": {
-    "source": "Custom page",
-    "text": "Pagina libera",
-    "status": "machine",
-    "context": "templates.custom.label"
+    "context": "mcp.intro"
   },
   "297a1a709219": {
     "source": "Add the server",
     "text": "Aggiungi il server",
     "status": "machine",
     "context": "integrations.entries.claude-code.steps.0.title"
-  },
-  "66077a227143": {
-    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
-    "text": "MCP (Model Context Protocol) è lo standard aperto che permette agli assistenti AI di usare strumenti esterni. Collega QRdx una volta sola, chiedi un QR code con parole semplici e ricevi l'immagine direttamente nella chat.",
-    "status": "machine",
-    "context": "mcp.intro"
   },
   "a6f01d2a53d1": {
     "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
@@ -2027,6 +1847,12 @@
     "status": "machine",
     "context": "mcp.tools.9.description"
   },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "Biglietto da visita",
+    "status": "machine",
+    "context": "pageCodes.for-law-firms-1.label"
+  },
   "35a90e148646": {
     "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
     "text": "Un contatto vCard 3.0: nome, organizzazione, titolo, telefoni, email, sito web, indirizzo e nota.",
@@ -2243,6 +2069,12 @@
     "status": "machine",
     "context": "mcp.prompts.1.prompt"
   },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "Biglietto da visita",
+    "status": "machine",
+    "context": "industries.0.professional.items.law-firms.distances.0.label"
+  },
   "14c717ad3527": {
     "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
     "text": "Crea un QR code di contatto per Ada Lovelace, CTO di Example Inc, +1 555 0100, ada@example.com, nel blu del nostro brand #155dfc.",
@@ -2308,6 +2140,12 @@
     "text": "Crea un QR code che apra un'email a feedback@example.com con l'oggetto Store feedback.",
     "status": "machine",
     "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "Iscriviti via SMS",
+    "status": "machine",
+    "context": "pageCodes.type-sms-1.label"
   },
   "1e4711d8bfd5": {
     "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
@@ -2765,6 +2603,12 @@
     "status": "machine",
     "context": "aiArt.faqs.2.answer"
   },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "Posso cambiare il link dopo la stampa?",
+    "status": "machine",
+    "context": "qrTypes.types.url.faqs.1.question"
+  },
   "e31813ec0367": {
     "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
     "text": "No. Il contenuto fa parte dell'opera, quindi i codici di arte AI sono statici. Per una destinazione che puoi modificare in seguito, con le analisi delle scansioni, crea un QR code dinamico nella tua dashboard e usa il suo link breve come contenuto del tuo codice di arte AI.",
@@ -2866,5 +2710,1139 @@
     "text": "QRdx non salva il tuo prompt, l'immagine di riferimento né le immagini generate: conta soltanto i tuoi crediti. Il prompt, l'immagine del QR code e l'eventuale immagine di riferimento vengono inviati tramite Vercel AI Gateway a GPT Image 2 di OpenAI per creare l'opera, e il risultato torna direttamente al tuo browser, quindi scarica quelle che vuoi conservare.",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "Elenco link",
+    "status": "machine",
+    "context": "templates.links.label"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "Social media",
+    "status": "machine",
+    "context": "templates.social.label"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "templates.vcard.label"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "Resume / CV",
+    "status": "machine",
+    "context": "templates.resume.label"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "Menu",
+    "status": "machine",
+    "context": "pageCodes.for-food-trucks-3.label"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "Pagina Wi-Fi ospiti",
+    "status": "machine",
+    "context": "hostedTypes.guest-wifi.compare.hostedLabel"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "Coupon",
+    "status": "machine",
+    "context": "templates.coupon.label"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "Evento",
+    "status": "machine",
+    "context": "templates.event.label"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "Invito",
+    "status": "machine",
+    "context": "hostedTypes.invitation.name"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "Download app",
+    "status": "machine",
+    "context": "templates.apps.label"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "Feedback e moduli",
+    "status": "machine",
+    "context": "templates.feedback.label"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "Modulo di contatto",
+    "status": "machine",
+    "context": "hostedTypes.contact-form.compare.hostedLabel"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "Prodotto",
+    "status": "machine",
+    "context": "templates.product.label"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "Appuntamenti",
+    "status": "machine",
+    "context": "pageCodes.for-healthcare-2.label"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "Pagamenti e mance",
+    "status": "machine",
+    "context": "templates.payment.label"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "Scheda immobile",
+    "status": "machine",
+    "context": "pageTypes.real-estate.name"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "Medaglietta per animali",
+    "status": "machine",
+    "context": "templates.pet.label"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "Scheda medica",
+    "status": "machine",
+    "context": "templates.medical.label"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "Etichetta smarrimenti",
+    "status": "machine",
+    "context": "templates.asset-tag.label"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "templates.pdf.label"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "Immagini",
+    "status": "machine",
+    "context": "templates.images.label"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / Audio",
+    "status": "machine",
+    "context": "templates.mp3.label"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "Video",
+    "status": "machine",
+    "context": "templates.video.label"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "Playlist",
+    "status": "machine",
+    "context": "pageCodes.type-spotify-1.label"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "Messaggio",
+    "status": "machine",
+    "context": "hostedTypes.message.name"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "Pagina libera",
+    "status": "machine",
+    "context": "templates.custom.label"
+  },
+  "194f4665bbfd": {
+    "source": "Create or pick Dub short links and track their clicks",
+    "text": "Crea o scegli link brevi Dub e tieni traccia dei loro clic",
+    "status": "machine",
+    "context": "integrations.dub.description"
+  },
+  "d6d4b5e38a7a": {
+    "source": "Create short links",
+    "text": "Crea link brevi",
+    "status": "machine",
+    "context": "integrations.dub.features.0"
+  },
+  "e23c29515912": {
+    "source": "Track link analytics",
+    "text": "Monitora le statistiche dei link",
+    "status": "machine",
+    "context": "integrations.dub.features.1"
+  },
+  "e4351f23dd28": {
+    "source": "Custom domains",
+    "text": "Domini personalizzati",
+    "status": "machine",
+    "context": "integrations.dub.features.2"
+  },
+  "5f9c606c986f": {
+    "source": "QR code generation",
+    "text": "Generazione di QR code",
+    "status": "machine",
+    "context": "integrations.dub.features.3"
+  },
+  "64a2e3f4c9b2": {
+    "source": "Link expiration",
+    "text": "Scadenza dei link",
+    "status": "machine",
+    "context": "integrations.dub.features.4"
+  },
+  "907db10e72cf": {
+    "source": "Create or select short links",
+    "text": "Crea o seleziona link brevi",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.label"
+  },
+  "e7ca48472050": {
+    "source": "Create new Dub links or select existing links for QR codes.",
+    "text": "Crea nuovi link Dub o seleziona quelli esistenti per i tuoi QR code.",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.description"
+  },
+  "9f9b27d6c2aa": {
+    "source": "Manual Dub URL",
+    "text": "URL Dub manuale",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.label"
+  },
+  "f4e6abe1426f": {
+    "source": "Accept a Dub short link without connecting an account.",
+    "text": "Accetta un link breve Dub senza collegare un account.",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.description"
+  },
+  "ccef93016805": {
+    "source": "Import images and logos from Google Drive for your QR codes",
+    "text": "Importa immagini e loghi da Google Drive per i tuoi QR code",
+    "status": "machine",
+    "context": "integrations.google-drive.description"
+  },
+  "a4fee120fef6": {
+    "source": "Browse your Drive files",
+    "text": "Sfoglia i file di Drive",
+    "status": "machine",
+    "context": "integrations.google-drive.features.0"
+  },
+  "54e468c3854c": {
+    "source": "Import images for QR codes",
+    "text": "Importa immagini per i QR code",
+    "status": "machine",
+    "context": "integrations.google-drive.features.1"
+  },
+  "884cfdf82cea": {
+    "source": "Search for files",
+    "text": "Cerca tra i file",
+    "status": "machine",
+    "context": "integrations.google-drive.features.2"
+  },
+  "e639569ef5a5": {
+    "source": "Preview thumbnails",
+    "text": "Anteprima delle miniature",
+    "status": "machine",
+    "context": "integrations.google-drive.features.3"
+  },
+  "8a2382428813": {
+    "source": "Create QR codes for Drive files",
+    "text": "Crea QR code per i file di Drive",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.label"
+  },
+  "8370bc4cda2a": {
+    "source": "Select Google Drive files or folders and turn their share links into QR codes.",
+    "text": "Seleziona file o cartelle di Google Drive e trasforma i loro link di condivisione in QR code.",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.description"
+  },
+  "da10407b5286": {
+    "source": "Import Drive images",
+    "text": "Importa immagini da Drive",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.label"
+  },
+  "59c5a97f949a": {
+    "source": "Browse images from Google Drive for QR code assets.",
+    "text": "Sfoglia le immagini di Google Drive da usare nei QR code.",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.description"
+  },
+  "0e3009e878bc": {
+    "source": "Manual Drive URL",
+    "text": "URL Drive manuale",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.label"
+  },
+  "b9ebefe72289": {
+    "source": "Accept a Google Drive file or folder URL without connecting an account.",
+    "text": "Accetta l'URL di un file o di una cartella di Google Drive senza collegare un account.",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.description"
+  },
+  "558b615970fc": {
+    "source": "Shorten links with your Bitly account, on bit.ly or your branded domain",
+    "text": "Accorcia i link con il tuo account Bitly, su bit.ly o sul tuo dominio personalizzato",
+    "status": "machine",
+    "context": "integrations.bitly.description"
+  },
+  "76cb47909be2": {
+    "source": "Create Bitly links from the QR editor",
+    "text": "Crea link Bitly dall'editor dei QR code",
+    "status": "machine",
+    "context": "integrations.bitly.features.0"
+  },
+  "886d1f44eacb": {
+    "source": "Pick an existing Bitly link",
+    "text": "Scegli un link Bitly esistente",
+    "status": "machine",
+    "context": "integrations.bitly.features.1"
+  },
+  "eaed48c5cd33": {
+    "source": "Branded short domains",
+    "text": "Domini brevi personalizzati",
+    "status": "machine",
+    "context": "integrations.bitly.features.2"
+  },
+  "4f4764d59ad7": {
+    "source": "Groups and domains in settings",
+    "text": "Gruppi e domini nelle impostazioni",
+    "status": "machine",
+    "context": "integrations.bitly.features.3"
+  },
+  "a61211e73ddd": {
+    "source": "Shorten with Bitly",
+    "text": "Accorcia con Bitly",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.label"
+  },
+  "5823fbbc9e9f": {
+    "source": "Create a Bitly link for a QR code's URL, or reuse one you already have.",
+    "text": "Crea un link Bitly per l'URL di un QR code, oppure riutilizzane uno che hai già.",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.description"
+  },
+  "d79095eb5bde": {
+    "source": "Generic access token",
+    "text": "Token di accesso generico",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.label"
+  },
+  "4c59ab11b26a": {
+    "source": "In Bitly, open Settings → Developer settings → API, enter your password and copy the generated access token.",
+    "text": "In Bitly, apri Settings → Developer settings → API, inserisci la tua password e copia il token di accesso generato.",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.helpText"
+  },
+  "974443dce3c9": {
+    "source": "Shorten links with your Rebrandly account on your branded domains",
+    "text": "Accorcia i link con il tuo account Rebrandly sui tuoi domini personalizzati",
+    "status": "machine",
+    "context": "integrations.rebrandly.description"
+  },
+  "8af214abc025": {
+    "source": "Create Rebrandly links from the QR editor",
+    "text": "Crea link Rebrandly dall'editor dei QR code",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.0"
+  },
+  "81dd350b1c83": {
+    "source": "Pick an existing Rebrandly link",
+    "text": "Scegli un link Rebrandly esistente",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.1"
+  },
+  "4d7d6b2e37f2": {
+    "source": "Branded domains and custom slashtags",
+    "text": "Domini personalizzati e slashtag su misura",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.2"
+  },
+  "b42c91f25a6d": {
+    "source": "Shorten with Rebrandly",
+    "text": "Accorcia con Rebrandly",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.label"
+  },
+  "832975c094d8": {
+    "source": "Create a branded Rebrandly link for a QR code's URL, or reuse one you already have.",
+    "text": "Crea un link Rebrandly personalizzato per l'URL di un QR code, oppure riutilizzane uno che hai già.",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.description"
+  },
+  "16f0ee47f993": {
+    "source": "API key",
+    "text": "Chiave API",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.label"
+  },
+  "140c5c95aa84": {
+    "source": "In Rebrandly, open Account → API keys, click New API key and copy it.",
+    "text": "In Rebrandly, apri Account → API keys, clicca su New API key e copiala.",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.helpText"
+  },
+  "695ca06f886b": {
+    "source": "Shorten links with your Short.io account on your own domain",
+    "text": "Accorcia i link con il tuo account Short.io sul tuo dominio",
+    "status": "machine",
+    "context": "integrations.short-io.description"
+  },
+  "cc73bfe6fde3": {
+    "source": "Create Short.io links from the QR editor",
+    "text": "Crea link Short.io dall'editor dei QR code",
+    "status": "machine",
+    "context": "integrations.short-io.features.0"
+  },
+  "c1dcc6b84209": {
+    "source": "Pick an existing Short.io link",
+    "text": "Scegli un link Short.io esistente",
+    "status": "machine",
+    "context": "integrations.short-io.features.1"
+  },
+  "002ffed78d23": {
+    "source": "Choose which of your domains new links use",
+    "text": "Scegli quale dei tuoi domini usare per i nuovi link",
+    "status": "machine",
+    "context": "integrations.short-io.features.2"
+  },
+  "a705830be6d5": {
+    "source": "Shorten with Short.io",
+    "text": "Accorcia con Short.io",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.label"
+  },
+  "52d9a8cf62b1": {
+    "source": "Create a Short.io link on your domain for a QR code's URL, or reuse one you already have.",
+    "text": "Crea un link Short.io sul tuo dominio per l'URL di un QR code, oppure riutilizzane uno che hai già.",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.description"
+  },
+  "b2b13b4fb132": {
+    "source": "Secret API key",
+    "text": "Chiave API segreta",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.label"
+  },
+  "009d591c9489": {
+    "source": "In Short.io, open Integrations & API → API, click Create API key, keep it a secret (private) key and copy it.",
+    "text": "In Short.io, apri Integrations & API → API, clicca su Create API key, mantienila una chiave segreta (privata) e copiala.",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.helpText"
+  },
+  "f1413247c1a0": {
+    "source": "Import your Uniqode dynamic codes and point them at their new QRdx codes",
+    "text": "Importa i tuoi codici dinamici Uniqode e puntali ai nuovi codici QRdx",
+    "status": "machine",
+    "context": "integrations.uniqode.description"
+  },
+  "a435f8a0b371": {
+    "source": "Import dynamic website codes from Codes → Import",
+    "text": "Importa i codici dinamici per siti web da Codes → Import",
+    "status": "machine",
+    "context": "integrations.uniqode.features.0"
+  },
+  "f58565b30149": {
+    "source": "Point old Uniqode codes at their new QRdx codes, with undo",
+    "text": "Punta i vecchi codici Uniqode ai nuovi codici QRdx, con possibilità di annullare",
+    "status": "machine",
+    "context": "integrations.uniqode.features.1"
+  },
+  "018e77bfcc34": {
+    "source": "In Uniqode, open API in the left sidebar and copy your API key. Uniqode's API comes with the Core plan and above, for Owners and Admins.",
+    "text": "In Uniqode, apri API nella barra laterale a sinistra e copia la tua chiave API. L'API di Uniqode è inclusa nel piano Core e superiori, per Owner e Admin.",
+    "status": "machine",
+    "context": "integrations.uniqode.apiKey.helpText"
+  },
+  "bce852d540ed": {
+    "source": "Pick a Dropbox file or folder and encode its shared link",
+    "text": "Scegli un file o una cartella di Dropbox e codifica il suo link condiviso",
+    "status": "machine",
+    "context": "integrations.dropbox.description"
+  },
+  "6a82f408d69a": {
+    "source": "Browse folders and search your Dropbox",
+    "text": "Sfoglia le cartelle e cerca nel tuo Dropbox",
+    "status": "machine",
+    "context": "integrations.dropbox.features.0"
+  },
+  "115aa2cab849": {
+    "source": "Creates a shared link, or reuses the existing one",
+    "text": "Crea un link condiviso o riutilizza quello esistente",
+    "status": "machine",
+    "context": "integrations.dropbox.features.1"
+  },
+  "1e1b1b8e85c2": {
+    "source": "Direct file links for PDF, audio and download blocks",
+    "text": "Link diretti ai file per blocchi PDF, audio e download",
+    "status": "machine",
+    "context": "integrations.dropbox.features.2"
+  },
+  "166ce420fb22": {
+    "source": "Pick from Dropbox",
+    "text": "Scegli da Dropbox",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.label"
+  },
+  "5814b0a609d1": {
+    "source": "Browse or search Dropbox, then use the file's shared link as the QR code's URL or a page's file.",
+    "text": "Sfoglia o cerca in Dropbox, poi usa il link condiviso del file come URL del QR code o come file di una pagina.",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.description"
+  },
+  "c11f80465260": {
+    "source": "Pick a OneDrive or SharePoint file and encode a view-only sharing link",
+    "text": "Scegli un file di OneDrive o SharePoint e codifica un link di condivisione in sola visualizzazione",
+    "status": "machine",
+    "context": "integrations.onedrive.description"
+  },
+  "e01a26f921cd": {
+    "source": "Personal OneDrive and OneDrive for Business",
+    "text": "OneDrive personale e OneDrive for Business",
+    "status": "machine",
+    "context": "integrations.onedrive.features.0"
+  },
+  "392d94c0bb32": {
+    "source": "Creates a view-only “Anyone with the link” link",
+    "text": "Crea un link “Anyone with the link” in sola visualizzazione",
+    "status": "machine",
+    "context": "integrations.onedrive.features.1"
+  },
+  "a4b9da214de6": {
+    "source": "Falls back to an organization link when your admin requires it",
+    "text": "Passa a un link per l'organizzazione quando lo richiede il tuo admin",
+    "status": "machine",
+    "context": "integrations.onedrive.features.2"
+  },
+  "de836523383b": {
+    "source": "Pick from OneDrive",
+    "text": "Scegli da OneDrive",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.label"
+  },
+  "e7ccb690d381": {
+    "source": "Browse or search OneDrive, then use a view-only sharing link as the QR code's URL.",
+    "text": "Sfoglia o cerca in OneDrive, poi usa un link di condivisione in sola visualizzazione come URL del QR code.",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.description"
+  },
+  "0f4bedd4db46": {
+    "source": "Pick a Notion page you shared with QRdx and encode its public link",
+    "text": "Scegli una pagina Notion condivisa con QRdx e codifica il suo link pubblico",
+    "status": "machine",
+    "context": "integrations.notion.description"
+  },
+  "2a527ddd31ac": {
+    "source": "Search pages you shared with QRdx",
+    "text": "Cerca le pagine condivise con QRdx",
+    "status": "machine",
+    "context": "integrations.notion.features.0"
+  },
+  "e816509dea93": {
+    "source": "Uses the page's “Publish to web” link",
+    "text": "Usa il link “Publish to web” della pagina",
+    "status": "machine",
+    "context": "integrations.notion.features.1"
+  },
+  "570c462b8e97": {
+    "source": "Tells you when a page isn't published yet",
+    "text": "Ti avvisa quando una pagina non è ancora pubblicata",
+    "status": "machine",
+    "context": "integrations.notion.features.2"
+  },
+  "06486e914ac9": {
+    "source": "Pick a Notion page",
+    "text": "Scegli una pagina Notion",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.label"
+  },
+  "65816e094589": {
+    "source": "Search the pages you shared with QRdx and use the page's public link as the QR code's URL.",
+    "text": "Cerca tra le pagine condivise con QRdx e usa il link pubblico della pagina come URL del QR code.",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.description"
+  },
+  "f107ed658249": {
+    "source": "Turn your Stripe Payment Links into QR codes in one click",
+    "text": "Trasforma i tuoi Payment Links di Stripe in QR code con un clic",
+    "status": "machine",
+    "context": "integrations.stripe.description"
+  },
+  "c1a40558b4e7": {
+    "source": "Active Payment Links with name, amount and currency",
+    "text": "Payment Links attivi con nome, importo e valuta",
+    "status": "machine",
+    "context": "integrations.stripe.features.0"
+  },
+  "8dc79eaeba20": {
+    "source": "Read-only restricted key (Payment Links: Read)",
+    "text": "Chiave con restrizioni in sola lettura (Payment Links: Read)",
+    "status": "machine",
+    "context": "integrations.stripe.features.1"
+  },
+  "077536610739": {
+    "source": "Test-mode keys are labeled",
+    "text": "Le chiavi in modalità test sono etichettate",
+    "status": "machine",
+    "context": "integrations.stripe.features.2"
+  },
+  "82798ab5d757": {
+    "source": "Pick a payment link",
+    "text": "Scegli un Payment Link",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.label"
+  },
+  "05d3fe2a7a96": {
+    "source": "List your active Payment Links with their price and make a QR code that opens checkout.",
+    "text": "Elenca i tuoi Payment Links attivi con il relativo prezzo e crea un QR code che apre il checkout.",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.description"
+  },
+  "222329e63b52": {
+    "source": "Restricted API key",
+    "text": "Chiave API con restrizioni",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.label"
+  },
+  "ea9ae44e99fd": {
+    "source": "Create a restricted key with Payment Links set to Read and every other permission set to None.",
+    "text": "Crea una chiave con restrizioni con Payment Links impostato su Read e tutti gli altri permessi su None.",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.helpText"
+  },
+  "b5274d51a714": {
+    "source": "Pick a Cal.com event type and make a booking QR code",
+    "text": "Scegli un tipo di evento Cal.com e crea un QR code per le prenotazioni",
+    "status": "machine",
+    "context": "integrations.calcom.description"
+  },
+  "fb758ef8364f": {
+    "source": "Event types with their length",
+    "text": "Tipi di evento con la loro durata",
+    "status": "machine",
+    "context": "integrations.calcom.features.0"
+  },
+  "2c6ce26282d9": {
+    "source": "Booking page URLs, ready to encode",
+    "text": "URL delle pagine di prenotazione, pronti da codificare",
+    "status": "machine",
+    "context": "integrations.calcom.features.1"
+  },
+  "d88e6d61f9be": {
+    "source": "Hidden event types are skipped",
+    "text": "I tipi di evento nascosti vengono saltati",
+    "status": "machine",
+    "context": "integrations.calcom.features.2"
+  },
+  "1ea8d211d94d": {
+    "source": "Pick an event type",
+    "text": "Scegli un tipo di evento",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.label"
+  },
+  "45ab4168e878": {
+    "source": "List your event types and encode the booking page, so a scan opens your calendar.",
+    "text": "Elenca i tuoi tipi di evento e codifica la pagina di prenotazione, così una scansione apre il tuo calendario.",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.description"
+  },
+  "eff7f8a10ceb": {
+    "source": "In Cal.com, open Settings → Developer → API keys, create a key and copy it (it is shown once).",
+    "text": "In Cal.com apri Settings → Developer → API keys, crea una chiave e copiala (viene mostrata una sola volta).",
+    "status": "machine",
+    "context": "integrations.calcom.apiKey.helpText"
+  },
+  "dd7f1cae1c74": {
+    "source": "Pick a Calendly event type and make a scheduling QR code",
+    "text": "Scegli un tipo di evento Calendly e crea un QR code per fissare appuntamenti",
+    "status": "machine",
+    "context": "integrations.calendly.description"
+  },
+  "297b1faf29d1": {
+    "source": "Active event types with their length",
+    "text": "Tipi di evento attivi con la loro durata",
+    "status": "machine",
+    "context": "integrations.calendly.features.0"
+  },
+  "4f2c5299dfc9": {
+    "source": "Scheduling URLs, ready to encode",
+    "text": "URL di pianificazione, pronti da codificare",
+    "status": "machine",
+    "context": "integrations.calendly.features.1"
+  },
+  "b74d0c5b3a47": {
+    "source": "Read-only access (users:read, event_types:read)",
+    "text": "Accesso in sola lettura (users:read, event_types:read)",
+    "status": "machine",
+    "context": "integrations.calendly.features.2"
+  },
+  "d5b5e1a8917b": {
+    "source": "List your active event types and encode the scheduling link, so a scan opens your booking page.",
+    "text": "Elenca i tuoi tipi di evento attivi e codifica il link di pianificazione, così una scansione apre la tua pagina di prenotazione.",
+    "status": "machine",
+    "context": "integrations.calendly.capabilities.0.description"
+  },
+  "843d62c9066a": {
+    "source": "Make QR codes for your Shopify products, one or all at once",
+    "text": "Crea QR code per i tuoi prodotti Shopify, uno alla volta o tutti insieme",
+    "status": "machine",
+    "context": "integrations.shopify.description"
+  },
+  "9ab61d2f6225": {
+    "source": "Active products with image and price",
+    "text": "Prodotti attivi con immagine e prezzo",
+    "status": "machine",
+    "context": "integrations.shopify.features.0"
+  },
+  "4fd7e56d736e": {
+    "source": "Online Store product URLs (your primary domain)",
+    "text": "URL dei prodotti di Online Store (il tuo dominio principale)",
+    "status": "machine",
+    "context": "integrations.shopify.features.1"
+  },
+  "d10ebb3cd3f9": {
+    "source": "Bulk: download a CSV for the QR code importer",
+    "text": "In blocco: scarica un CSV per l'importatore di QR code",
+    "status": "machine",
+    "context": "integrations.shopify.features.2"
+  },
+  "f5c8cc8860bf": {
+    "source": "Pick a product",
+    "text": "Scegli un prodotto",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.label"
+  },
+  "6149ac0d3915": {
+    "source": "Search your active products with their image and price, and encode the product's page on your store.",
+    "text": "Cerca tra i tuoi prodotti attivi con immagine e prezzo e codifica la pagina del prodotto nel tuo negozio.",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.description"
+  },
+  "93c45a353a02": {
+    "source": "Admin API access token",
+    "text": "Token di accesso Admin API",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.label"
+  },
+  "abbfafaf7c6f": {
+    "source": "Create an app with the read_products scope for your store, install it, then paste your store domain and its credentials.",
+    "text": "Crea un'app con lo scope read_products per il tuo negozio, installala, poi incolla il dominio del negozio e le sue credenziali.",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.helpText"
+  },
+  "b9d85af6537d": {
+    "source": "Paste any YouTube link: videos, Shorts, playlists and channels are cleaned up with a preview",
+    "text": "Incolla qualsiasi link YouTube: video, Shorts, playlist e canali vengono ripuliti e mostrati con un'anteprima",
+    "status": "machine",
+    "context": "integrations.youtube.description"
+  },
+  "658c2aa177d5": {
+    "source": "youtu.be, Shorts, live, embed and YouTube Music links",
+    "text": "Link youtu.be, Shorts, live, embed e YouTube Music",
+    "status": "machine",
+    "context": "integrations.youtube.features.0"
+  },
+  "986669b66c56": {
+    "source": "Keeps timestamps and playlists, drops tracking parameters",
+    "text": "Mantiene i timestamp e le playlist, elimina i parametri di tracciamento",
+    "status": "machine",
+    "context": "integrations.youtube.features.1"
+  },
+  "a6aa68a0dea2": {
+    "source": "Title and thumbnail preview",
+    "text": "Anteprima di titolo e miniatura",
+    "status": "machine",
+    "context": "integrations.youtube.features.2"
+  },
+  "aba6e03b42a7": {
+    "source": "Smart YouTube links",
+    "text": "Link YouTube intelligenti",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.label"
+  },
+  "b4eb5e305d45": {
+    "source": "Recognizes youtu.be, Shorts, live, embed, music.youtube.com and timestamp links, removes tracking and previews the title and thumbnail.",
+    "text": "Riconosce i link youtu.be, Shorts, live, embed, music.youtube.com e con timestamp, rimuove il tracciamento e mostra l'anteprima di titolo e miniatura.",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.description"
+  },
+  "0fc5c92ab780": {
+    "source": "Your channel's videos",
+    "text": "I video del tuo canale",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.label"
+  },
+  "59f080ad0df8": {
+    "source": "Name your channel and pick one of its latest uploads (when this server has a YouTube Data API key).",
+    "text": "Indica il nome del tuo canale e scegli uno dei suoi ultimi caricamenti (quando questo server ha una chiave YouTube Data API).",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.description"
+  },
+  "ca7fb30bd0b9": {
+    "source": "Paste any Spotify link or URI: songs, albums, artists, playlists and podcasts get a clean link and preview",
+    "text": "Incolla qualsiasi link o URI Spotify: brani, album, artisti, playlist e podcast ottengono un link pulito e un'anteprima",
+    "status": "machine",
+    "context": "integrations.spotify.description"
+  },
+  "4101ad3eabbe": {
+    "source": "Songs, albums, artists, playlists, podcasts and audiobooks",
+    "text": "Brani, album, artisti, playlist, podcast e audiolibri",
+    "status": "machine",
+    "context": "integrations.spotify.features.0"
+  },
+  "63f3c79f915a": {
+    "source": "open.spotify.com, /intl-xx/ and embed links, spotify: URIs",
+    "text": "Link open.spotify.com, /intl-xx/ ed embed, URI spotify:",
+    "status": "machine",
+    "context": "integrations.spotify.features.1"
+  },
+  "7dd5d80a2922": {
+    "source": "Title and cover preview",
+    "text": "Anteprima di titolo e copertina",
+    "status": "machine",
+    "context": "integrations.spotify.features.2"
+  },
+  "5a71016d62ab": {
+    "source": "Smart Spotify links",
+    "text": "Link Spotify intelligenti",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.label"
+  },
+  "cecb90f269c0": {
+    "source": "Recognizes open.spotify.com links (also /intl-xx/ and embeds) and spotify: URIs, removes tracking and previews the title and cover.",
+    "text": "Riconosce i link open.spotify.com (anche /intl-xx/ ed embed) e gli URI spotify:, rimuove il tracciamento e mostra l'anteprima di titolo e copertina.",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.description"
+  },
+  "73f91221eb2f": {
+    "source": "Your playlists",
+    "text": "Le tue playlist",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.label"
+  },
+  "ed878c236184": {
+    "source": "Paste your profile link and pick one of your public playlists (when this server has Spotify app credentials).",
+    "text": "Incolla il link del tuo profilo e scegli una delle tue playlist pubbliche (quando questo server ha le credenziali di un'app Spotify).",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.description"
+  },
+  "9e2658346a1c": {
+    "source": "Export scans and form responses to a new Google Sheet, and keep scans in sync",
+    "text": "Esporta le scansioni e le risposte dei moduli in un nuovo Google Sheet e mantieni le scansioni sincronizzate",
+    "status": "machine",
+    "context": "integrations.google-sheets.description"
+  },
+  "a15a10d7ab74": {
+    "source": "New spreadsheet per export, owned by your Google account",
+    "text": "Un nuovo foglio di calcolo per ogni esportazione, di proprietà del tuo account Google",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.0"
+  },
+  "a877008123ea": {
+    "source": "Keep in sync: new scans appended in batches, never one call per scan",
+    "text": "Sincronizzazione continua: le nuove scansioni vengono aggiunte in blocchi, mai una chiamata per scansione",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.1"
+  },
+  "2b1950268c62": {
+    "source": "Retries with backoff and no duplicate rows",
+    "text": "Nuovi tentativi con backoff e nessuna riga duplicata",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.2"
+  },
+  "74e42c4b89f6": {
+    "source": "Scans to a sheet",
+    "text": "Scansioni in un foglio",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.label"
+  },
+  "7dd8192e4a96": {
+    "source": "Export the scans of one code or all codes to a new sheet (time, code, country, city, device, OS, browser, referrer, language), then optionally append new scans in batches.",
+    "text": "Esporta le scansioni di un codice o di tutti i codici in un nuovo foglio (ora, codice, paese, città, dispositivo, sistema operativo, browser, referrer, lingua), poi aggiungi se vuoi le nuove scansioni in batch.",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.description"
+  },
+  "fd2b0b5e9e3f": {
+    "source": "Form responses to a sheet",
+    "text": "Risposte dei moduli in un foglio",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.label"
+  },
+  "3ebb9a9e188f": {
+    "source": "Export a hosted page's form responses to a new sheet, one column per question.",
+    "text": "Esporta le risposte al modulo di una pagina ospitata in un nuovo foglio, con una colonna per domanda.",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.description"
+  },
+  "1447f1c70ea0": {
+    "source": "Add QRdx to a Slack channel and get scan milestones, form responses and code changes there",
+    "text": "Aggiungi QRdx a un canale Slack e ricevi lì traguardi di scansioni, risposte dei moduli e modifiche ai codici",
+    "status": "machine",
+    "context": "integrations.slack.description"
+  },
+  "0915e26fdb6b": {
+    "source": "Add to Slack instead of pasting a webhook URL",
+    "text": "Aggiungi a Slack invece di incollare l'URL di un webhook",
+    "status": "machine",
+    "context": "integrations.slack.features.0"
+  },
+  "437c2c2b49e6": {
+    "source": "Same alerts as pasted webhooks: milestones, form responses, code changes",
+    "text": "Gli stessi avvisi dei webhook incollati: traguardi, risposte dei moduli, modifiche ai codici",
+    "status": "machine",
+    "context": "integrations.slack.features.1"
+  },
+  "30bdc84f2f12": {
+    "source": "Only the incoming-webhook permission",
+    "text": "Solo il permesso di incoming webhook",
+    "status": "machine",
+    "context": "integrations.slack.features.2"
+  },
+  "7f0f2f7e6498": {
+    "source": "Alerts in a channel",
+    "text": "Avvisi in un canale",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.label"
+  },
+  "a9578ed5fac8": {
+    "source": "Pick a channel in Slack; QRdx posts the alerts you choose in Settings → Notifications.",
+    "text": "Scegli un canale in Slack; QRdx pubblica gli avvisi che selezioni in Settings → Notifications.",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.description"
+  },
+  "5b95d38caf47": {
+    "source": "Create or update a HubSpot contact for every form response on your hosted pages",
+    "text": "Crea o aggiorna un contatto HubSpot per ogni risposta ai moduli delle tue pagine ospitate",
+    "status": "machine",
+    "context": "integrations.hubspot.description"
+  },
+  "9d7de62b0c76": {
+    "source": "Upsert by email: no duplicate contacts",
+    "text": "Upsert tramite email: nessun contatto duplicato",
+    "status": "machine",
+    "context": "integrations.hubspot.features.0"
+  },
+  "fea5e9e30891": {
+    "source": "Field mapping with suggested defaults",
+    "text": "Mappatura dei campi con valori predefiniti suggeriti",
+    "status": "machine",
+    "context": "integrations.hubspot.features.1"
+  },
+  "f4887bf57cf9": {
+    "source": "Batched, retried with backoff, last sync shown in settings",
+    "text": "In batch, con nuovi tentativi e backoff; ultima sincronizzazione nelle impostazioni",
+    "status": "machine",
+    "context": "integrations.hubspot.features.2"
+  },
+  "9b4766015f1c": {
+    "source": "Form responses to contacts",
+    "text": "Risposte dei moduli in contatti",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.label"
+  },
+  "42d4f580c05f": {
+    "source": "Each new response upserts a contact by email, with the fields you map (email, name and phone are suggested).",
+    "text": "Ogni nuova risposta fa l'upsert di un contatto tramite email, con i campi che mappi (email, nome e telefono sono suggeriti).",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.description"
+  },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "Crea o aggiorna un profilo Klaviyo per ogni risposta ai moduli delle tue pagine ospitate e iscrivi a una lista le persone che danno il consenso",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "Profili abbinati tramite email: nessun profilo duplicato",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "Iscrizione solo con la casella di consenso spuntata; vale l'impostazione di opt-in della lista",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "Non reiscrive mai chi si è disiscritto",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "Qualsiasi domanda come proprietà personalizzata, con il nome della sua etichetta",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "Risposte dei moduli nei profili",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "Ogni nuova risposta crea un profilo, o aggiorna quello con la stessa email, con le domande che colleghi. Chi spunta la casella di consenso viene anche iscritto alla lista che scegli.",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
+  "e02ca336c947": {
+    "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
+    "text": "Aggiungi o aggiorna i membri di un'audience Mailchimp dalle risposte dei moduli, con tag e consenso",
+    "status": "machine",
+    "context": "integrations.mailchimp.description"
+  },
+  "163146953adc": {
+    "source": "Pick the audience and tags",
+    "text": "Scegli audience e tag",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.0"
+  },
+  "5a40c6a1a741": {
+    "source": "Consent: subscribed only with a ticked checkbox, otherwise double opt-in",
+    "text": "Consenso: iscritto solo con la casella spuntata, altrimenti double opt-in",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.1"
+  },
+  "3869c32ab373": {
+    "source": "Form responses to an audience",
+    "text": "Risposte dei moduli in un'audience",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.label"
+  },
+  "7a3ed58a319a": {
+    "source": "Each new response adds or updates a member of the audience you choose, with your tags. Only answered, mapped questions are sent, and a consent checkbox decides who is subscribed.",
+    "text": "Ogni nuova risposta aggiunge o aggiorna un membro dell'audience che scegli, con i tuoi tag. Vengono inviate solo le domande con risposta e mappate, e una casella di consenso decide chi viene iscritto.",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.description"
+  },
+  "c6423c5e3ad5": {
+    "source": "Create or update a Pipedrive person for every form response on your hosted pages, and optionally a lead for each one",
+    "text": "Crea o aggiorna una persona Pipedrive per ogni risposta ai moduli delle tue pagine ospitate e, se vuoi, anche un lead per ciascuna",
+    "status": "machine",
+    "context": "integrations.pipedrive.description"
+  },
+  "b09e551b85f9": {
+    "source": "Persons found by email: no duplicate persons",
+    "text": "Persone trovate tramite email: nessuna persona duplicata",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.0"
+  },
+  "3e5b3a129ddc": {
+    "source": "Optional lead for every response, never created twice on a retry",
+    "text": "Lead facoltativo per ogni risposta, mai creato due volte in caso di nuovo tentativo",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.1"
+  },
+  "5d304dafaecf": {
+    "source": "Form responses to persons and leads",
+    "text": "Risposte dei moduli in persone e lead",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.label"
+  },
+  "dd1e0836da0a": {
+    "source": "Each new response creates or updates a person found by email, with the fields you map (email, name and phone are suggested), and can add a lead linked to that person.",
+    "text": "Ogni nuova risposta crea o aggiorna una persona trovata tramite email, con i campi che mappi (email, nome e telefono sono suggeriti), e può aggiungere un lead collegato a quella persona.",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.description"
+  },
+  "dc0e471c87b1": {
+    "source": "Send every scan and form response to a Segment source as a Track event",
+    "text": "Invia ogni scansione e ogni risposta dei moduli a una sorgente Segment come evento Track",
+    "status": "machine",
+    "context": "integrations.segment.description"
+  },
+  "3eece667d746": {
+    "source": "Event names you choose, for scans and for form responses",
+    "text": "Nomi degli eventi a tua scelta, per le scansioni e per le risposte ai moduli",
+    "status": "machine",
+    "context": "integrations.segment.features.0"
+  },
+  "af59acf39457": {
+    "source": "US or EU workspaces",
+    "text": "Workspace US o EU",
+    "status": "machine",
+    "context": "integrations.segment.features.1"
+  },
+  "8881f363ce73": {
+    "source": "Batched and retried with backoff, a stable messageId on every event, last sync shown in settings",
+    "text": "Invii raggruppati e ritentati con backoff, un messageId stabile su ogni evento, ultima sincronizzazione mostrata nelle impostazioni",
+    "status": "machine",
+    "context": "integrations.segment.features.2"
+  },
+  "d78547ee720f": {
+    "source": "Scans as Track events",
+    "text": "Scansioni come eventi Track",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.label"
+  },
+  "d0f37bdc94f6": {
+    "source": "Each scan of the workspace's codes becomes a Track call with the code, country, region, city, device, OS, browser, referrer, language, A/B variant and whether it was a QR scan or an NFC tap.",
+    "text": "Ogni scansione dei codici del workspace diventa una chiamata Track con codice, paese, regione, città, dispositivo, sistema operativo, browser, referrer, lingua, variante A/B e l'indicazione se si tratta di una scansione QR o di un tocco NFC.",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.description"
+  },
+  "6c59444d2d84": {
+    "source": "Form responses as Track events",
+    "text": "Risposte ai moduli come eventi Track",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.label"
+  },
+  "96a031b68a34": {
+    "source": "Each form response on the workspace's hosted pages becomes a Track call with the page, the form and every answered question.",
+    "text": "Ogni risposta a un modulo nelle pagine ospitate del workspace diventa una chiamata Track con la pagina, il modulo e ogni domanda a cui è stata data risposta.",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.description"
+  },
+  "4fea45c10657": {
+    "source": "Write key",
+    "text": "Write key",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.label"
+  },
+  "8747e0eb3671": {
+    "source": "In Segment, add an HTTP API source, open its Settings → API Keys and copy the write key.",
+    "text": "In Segment, aggiungi una sorgente HTTP API, apri Settings → API Keys e copia la write key.",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.helpText"
+  },
+  "c969db0a9b79": {
+    "source": "Create or update a Zoho CRM lead for every form response on your hosted pages",
+    "text": "Crea o aggiorna un lead in Zoho CRM per ogni risposta ai moduli nelle tue pagine ospitate",
+    "status": "machine",
+    "context": "integrations.zoho-crm.description"
+  },
+  "5aacfd50ebe7": {
+    "source": "Leads matched by email: no duplicate leads",
+    "text": "Lead abbinati tramite email: nessun lead duplicato",
+    "status": "machine",
+    "context": "integrations.zoho-crm.features.0"
+  },
+  "77dca23eee27": {
+    "source": "Form responses to leads",
+    "text": "Risposte ai moduli in lead",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.label"
+  },
+  "a71d2453fe7d": {
+    "source": "Each new response creates a lead, or updates the lead with the same email, with the fields you map (email, name and phone are suggested).",
+    "text": "Ogni nuova risposta crea un lead, oppure aggiorna il lead con la stessa email, con i campi che associ (email, nome e telefono sono suggeriti).",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.description"
   }
 }

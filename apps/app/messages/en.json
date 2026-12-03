@@ -2704,7 +2704,8 @@
         "searchLinks": "Search links…",
         "failedToConnectDub": "Failed to connect Dub",
         "dubLinkCreated": "Dub link created",
-        "failedToCreateDubLink": "Failed to create Dub link"
+        "failedToCreateDubLink": "Failed to create Dub link",
+        "couldntLoadLinks": "Couldn't load your Dub links. Try again."
       },
       "emailForm": {
         "recipientEmail": "Recipient email *",
@@ -2751,7 +2752,8 @@
         "search": "Search",
         "loadMore": "Load more",
         "searchDriveFilesAndFolders": "Search Drive files and folders",
-        "failedToConnectGoogleDrive": "Failed to connect Google Drive"
+        "failedToConnectGoogleDrive": "Failed to connect Google Drive",
+        "couldntLoadFiles": "Couldn't load your Google Drive files. Try again."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4316,7 +4318,28 @@
         "lastTry": "Last try",
         "tryAttemptsOf8": " (try {attempts, number} of 8)",
         "justNow": "just now",
-        "inAMoment": "in a moment"
+        "inAMoment": "in a moment",
+        "never": "never",
+        "status": {
+          "idle": "Waiting for new data",
+          "ok": "In sync",
+          "retrying": "Retrying",
+          "failed": "Stopped",
+          "failedAfterTries": "Stopped after {count, number} failed tries",
+          "paused": "Off"
+        },
+        "errors": {
+          "unauthorized": "the connection was rejected; reconnect the account",
+          "forbidden": "the account doesn't allow this",
+          "not_found": "the destination no longer exists",
+          "rate_limited": "rate limited",
+          "server": "the service had an error",
+          "network": "the service couldn't be reached",
+          "bad_request": "the request was rejected",
+          "conflict": "conflict",
+          "upgrade_required": "needs a paid plan",
+          "unexpected": "unexpected error"
+        }
       },
       "cloudFileButton": {
         "fromName": "From {name}",
@@ -4385,6 +4408,10 @@
       "uploadButton": {
         "uploading": "Uploading…",
         "uploadFailed": "Upload failed."
+      },
+      "requestErrors": {
+        "network": "Couldn't reach QRdx. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again."
       }
     }
   },
@@ -4430,6 +4457,54 @@
     },
     "limitDialog": {
       "limitReached": "Limit reached"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Dynamic QR codes} landingPages {Landing pages} formResponses {Form responses this month} storage {File storage} teamSeats {Team seats} customDomains {Custom domains} savedThemes {Saved themes} oauthApps {OAuth apps} aiArt {AI art images this month} other {AI theme requests this month}}",
+      "sharedThemes": "Shared themes",
+      "value": "{used} of {limit}",
+      "valueUnlimited": "{used} · Unlimited",
+      "notOnPlan": "Not on {plan}",
+      "usedNotOnPlan": "{used} · Not on {plan}",
+      "resets": "Resets {date}",
+      "status": "{level, select, full {Limit reached} other {Almost full}}",
+      "statusSentence": "{level, select, full {Limit reached.} other {Almost full.}}",
+      "upgradeTo": "Upgrade to {plan}",
+      "thisWorkspace": "This workspace",
+      "notes": {
+        "archivedCodes": "Archived codes don't count.",
+        "perFile": "Up to {size} per file.",
+        "seats": "Members plus pending invitations.",
+        "seatsPending": "{members, plural, one {# member} other {# members}}, {pending, plural, other {# pending}}.",
+        "countedForYou": "Counted for you, not the team.",
+        "sharedByWorkspace": "Shared by everyone in this workspace.",
+        "aiThemesFree": "Free's allowance refills on the 1st of each month (UTC)."
+      },
+      "renewal": {
+        "canceled": "Canceled. It stays active until the end of this period.",
+        "ends": "Ends on {date}. Your codes keep working after that.",
+        "paymentFailed": "Your last payment didn't go through. Update your card under Manage billing.",
+        "paymentFailedUntil": "Your last payment didn't go through. {plan} stays on until {date}. Update your card under Manage billing.",
+        "active": "Active",
+        "trialEnds": "Trial ends on {date}",
+        "renews": "{interval, select, year {Renews on {date} · billed yearly} month {Renews on {date} · billed monthly} other {Renews on {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# active dynamic code} other {# active dynamic codes}}} landingPages {{count, plural, one {# hosted page} other {# hosted pages}}} formResponses {{count, plural, one {# form response} other {# form responses}}} teamSeats {{count, plural, one {# seat} other {# seats}}} customDomains {{count, plural, one {# custom domain} other {# custom domains}}} savedThemes {{count, plural, one {# saved theme} other {# saved themes}}} oauthApps {{count, plural, one {# OAuth app} other {# OAuth apps}}} aiArt {{count, plural, one {# AI art image} other {# AI art images}}} other {{count, plural, one {# AI theme request} other {# AI theme requests}}}}",
+        "storageAmount": "{size} of file storage",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# active dynamic code left} other {# active dynamic codes left}}} landingPages {{count, plural, one {# hosted page left} other {# hosted pages left}}} formResponses {{count, plural, one {# form response left} other {# form responses left}}} teamSeats {{count, plural, one {# seat left} other {# seats left}}} customDomains {{count, plural, one {# custom domain left} other {# custom domains left}}} savedThemes {{count, plural, one {# saved theme left} other {# saved themes left}}} oauthApps {{count, plural, one {# OAuth app left} other {# OAuth apps left}}} aiArt {{count, plural, one {# AI art image left} other {# AI art images left}}} other {{count, plural, one {# AI theme request left} other {# AI theme requests left}}}}",
+        "storageLeft": "{size} left",
+        "left": "{monthly, select, yes {{left} this month on {plan}.} other {{left} on {plan}.}}",
+        "resets": "Resets {date}.",
+        "includes": "{monthly, select, yes {{plan} includes {amount} a month.} other {{plan} includes {amount}.}}",
+        "includesBonus": "{plan} includes {amount} and invites added {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {unlimited codes} landingPages {unlimited pages} formResponses {unlimited responses} storage {unlimited storage} teamSeats {unlimited seats} customDomains {unlimited domains} savedThemes {unlimited themes} oauthApps {unlimited apps} aiArt {unlimited images} other {unlimited requests}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# code} other {# codes}}} landingPages {{count, plural, one {# page} other {# pages}}} formResponses {{count, plural, one {# response a month} other {# responses a month}}} teamSeats {{count, plural, one {# seat} other {# seats}}} customDomains {{count, plural, one {# domain} other {# domains}}} savedThemes {{count, plural, one {# theme} other {# themes}}} oauthApps {{count, plural, one {# app} other {# apps}}} aiArt {{count, plural, one {# image a month} other {# images a month}}} other {{count, plural, one {# request a month} other {# requests a month}}}}",
+        "liftShared": "{lift}, shared by the workspace",
+        "upgrade": "{meter, select, dynamicCodes {Archive one or upgrade to {plan} for {lift}.} landingPages {Delete one or upgrade to {plan} for {lift}.} storage {Delete files you no longer need or upgrade to {plan} for {lift}.} teamSeats {Revoke a pending invitation or upgrade to {plan} for {lift}.} customDomains {Remove one or upgrade to {plan} for {lift}.} savedThemes {Delete one or upgrade to {plan} for {lift}.} oauthApps {Delete one or upgrade to {plan} for {lift}.} other {Upgrade to {plan} for {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Archive one, or ask a workspace owner to upgrade to {plan}.} landingPages {Delete one, or ask a workspace owner to upgrade to {plan}.} storage {Delete files you no longer need, or ask a workspace owner to upgrade to {plan}.} teamSeats {Revoke a pending invitation, or ask a workspace owner to upgrade to {plan}.} customDomains {Remove one, or ask a workspace owner to upgrade to {plan}.} savedThemes {Delete one, or ask a workspace owner to upgrade to {plan}.} oauthApps {Delete one, or ask a workspace owner to upgrade to {plan}.} other {Ask a workspace owner to upgrade to {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Archive one to make room.} landingPages {Delete one to make room.} storage {Delete files you no longer need to make room.} teamSeats {Revoke a pending invitation to make room.} customDomains {Remove one to make room.} savedThemes {Delete one to make room.} oauthApps {Delete one to make room.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Existing codes keep redirecting.} landingPages {Existing pages stay live.} formResponses {Pages stay live. Forms accept responses again after the reset.} storage {Files you've uploaded stay available.} customDomains {Connected domains keep working.} other {}}"
+      }
     }
   },
   "community": {
@@ -4799,6 +4874,12 @@
         "page": {
           "preferences": "Preferences",
           "manageYourGeneralPreferencesAnd": "Manage your general preferences and settings"
+        },
+        "soundSetting": {
+          "title": "Sounds",
+          "description": "Sound cues for important moments",
+          "label": "Sounds",
+          "detail": "Quiet cues for copies, downloads, saves, payments, errors and playground edits. Saved in this browser."
         }
       },
       "account": {
@@ -5351,7 +5432,8 @@
           "connectWithYourLabel": "Connect with your {label}",
           "save": "Save",
           "connect": "Connect",
-          "nameConnected": "{name} connected"
+          "nameConnected": "{name} connected",
+          "couldntConnect": "Couldn't connect. Try again."
         },
         "connectedAccountPanel": {
           "account": "Account:",
@@ -5376,7 +5458,9 @@
           "restricted": "Restricted",
           "defaultDomainSaved": "Default domain saved",
           "linkCopied": "Link copied",
-          "couldntCopySelectTheLink": "Couldn't copy. Select the link and copy it instead."
+          "couldntCopySelectTheLink": "Couldn't copy. Select the link and copy it instead.",
+          "couldntLoadDomains": "Couldn't load domains",
+          "couldntSaveDomain": "Couldn't save the domain."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "A new spreadsheet with every scan of the workspace's codes (oldest first, up to 50,000): time, code, country, city, device, OS, browser, referrer and language. For one code, use Export on the code's page; for form responses, on the page's Responses screen.",
@@ -5435,7 +5519,9 @@
           "loadMoreLinks": "Load more links",
           "loadingLinks": "Loading links…",
           "tryAgain": "Try again",
-          "thatsEveryLink": "That's every link."
+          "thatsEveryLink": "That's every link.",
+          "archiveTitle": "Archive {link}?",
+          "archiveBody": "It leaves this list. Dub keeps the link, and you can unarchive it there."
         },
         "integrationDetail": {
           "connected": "Connected",
@@ -5468,7 +5554,38 @@
           "nameDisconnected": "{name} disconnected",
           "failedToDisconnectIntegration": "Failed to disconnect integration",
           "connectNotFinished": "{name} didn't finish connecting",
-          "connectNotFinishedHint": "If {name} showed its own page after you signed in, try again here. You're signed in to {name} by then, so it should go straight to asking for access."
+          "connectNotFinishedHint": "If {name} showed its own page after you signed in, try again here. You're signed in to {name} by then, so it should go straight to asking for access.",
+          "disconnectTitle": "Disconnect {name}?",
+          "disconnectBody": "QRdx deletes this connection and the settings saved with it, and stops using {name}. Where {name} supports it, QRdx's access is revoked there too.",
+          "cancel": "Cancel",
+          "connectErrors": {
+            "unauthorized": "You must be logged in to connect integrations",
+            "no_code": "Authorization code not received",
+            "missing_verifier": "Security verification failed",
+            "token_exchange_failed": "Failed to exchange authorization code",
+            "unexpected_error": "An unexpected error occurred",
+            "plan_required": "Slack alerts are part of the Business plan.",
+            "two_factor_required": "This workspace requires two-step verification. Turn it on in Settings, under Profile & security, then try again.",
+            "confirmation_required": "Confirm it's you first: try again here, and QRdx will ask before sending you to {name}.",
+            "limit_reached": "That workspace already has {count, number} Slack or Discord channels.",
+            "not_configured": "{name} can't be connected right now.",
+            "dev_disabled": "Calls to connected tools are off outside production.",
+            "provider_rejected": "{name} didn't finish the connection. Try again.",
+            "rate_limited": "Too many attempts. Wait a minute and try again.",
+            "slack_bot_cancelled": "The bot wasn't added to Slack.",
+            "slack_bot_failed": "Slack didn't finish adding the bot. Try again.",
+            "slack_bot_enterprise": "Add the bot to one Slack workspace at a time, not to a whole Enterprise Grid organization.",
+            "slack_bot_unavailable": "The QRdx bot isn't available yet."
+          },
+          "howTo": {
+            "keyCreate": "Create the key in {name} (link above).",
+            "keyPaste": "Paste it here. QRdx checks it with {name} and stores it encrypted.",
+            "keyPasteFormat": "Paste it here. QRdx checks its format and stores it encrypted. {name} accepts any key, so send a test event once connected.",
+            "keyDisconnect": "Disconnect at any time; delete the key in {name} too if you no longer use it.",
+            "oauthStart": "Click {button} to start a secure sign-in with {name}.",
+            "oauthApprove": "Approve the access QRdx asks for. Tokens are stored encrypted.",
+            "oauthReturn": "You come back here connected, and you can disconnect at any time."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Send form responses to {name}",
@@ -5513,7 +5630,20 @@
           "loadMorePages": "Load more pages",
           "loadingPages": "Loading pages…",
           "tryAgain": "Try again",
-          "couldntLoadMorePages": "Couldn't load more pages. Try again."
+          "couldntLoadMorePages": "Couldn't load more pages. Try again.",
+          "list": "List",
+          "pickAList": "Pick a list",
+          "profiles": "profiles",
+          "newResponsesCreateOrUpdateProfile": "New responses create or update a profile by email. Only answered, mapped questions are sent.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "This Klaviyo account has no lists yet. Create one in Klaviyo, then come back to pick it.",
+          "klaviyoListHelp": "People who tick the consent checkbox are subscribed to this list, and the list's own opt-in setting decides whether Klaviyo first asks them to confirm by email. Forms without a consent checkbox mapped create or update profiles and subscribe nobody. People who unsubscribed are never re-subscribed.",
+          "klaviyoCustomPropertyHelp": "A question sent as a custom property is named by its label, so renaming the question later starts a new property in Klaviyo. A phone number that isn't in international format (a + and the country code) is kept as a custom property too.",
+          "couldntLoadKlaviyoLists": "Couldn't load your Klaviyo lists.",
+          "klaviyoListMissing": "QRdx can't find the list this sync uses in your Klaviyo account. It may have been deleted in Klaviyo: pick another list, then save.",
+          "couldntLoad": "Couldn't load these settings. Try again.",
+          "couldntLoadAudiences": "Couldn't load your Mailchimp audiences."
         },
         "segmentPanel": {
           "title": "Send to Segment",
@@ -5571,7 +5701,24 @@
           "apiKey": "API key",
           "save": "Save",
           "connect": "Connect",
-          "nameConnected": "{name} connected"
+          "nameConnected": "{name} connected",
+          "couldntConnect": "Couldn't connect. Try again.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Name it “QRdx”. Set Payment Links to Read; leave everything else at None.",
+              "three": "Create the key and paste it here (rk_live_… or rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Name it “QRdx” and pick an expiry (or none). Copy the key; it's shown once."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Create a version with the read_products scope, release it, then install it on this store.",
+              "three": "Paste the store domain and the app's client ID and secret (Dev Dashboard → your app → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Ready to pick",
@@ -5581,7 +5728,10 @@
           "nothingToPickYet": "Nothing to pick yet.",
           "andMoreInThePicker": "And more in the picker.",
           "theCsvHasOneRow": "The CSV has one row per active product (up to 1,000) in the importer's format: destination, title, folder and tags. Import it to make a dynamic code for each product.",
-          "openTitle": "Open {title}"
+          "openTitle": "Open {title}",
+          "whereEditor": "Dashboard → New code (in the editor's URL type, it's under Use a link from…)",
+          "whereCalcom": "the Cal.com type in the editor",
+          "couldntLoad": "Couldn't load."
         },
         "page": {
           "integrations": "Integrations",
@@ -5598,11 +5748,52 @@
           "noIntegrationsMatchSearch": "No integrations match “{search}”.",
           "clearSearch": "Clear search",
           "searchIntegrations": "Search integrations",
-          "openToDisconnectIt": "Open to disconnect it."
+          "openToDisconnectIt": "Open to disconnect it.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack, Discord and email alerts",
+              "description": "Scan milestones, form responses and code changes, plus a weekly digest."
+            },
+            "webhooks": {
+              "title": "Webhooks, Zapier, Make and n8n",
+              "description": "Send scans, form responses and code changes to your own tools."
+            },
+            "pixels": {
+              "title": "Tracking pixels",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok and LinkedIn on hosted pages.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok and LinkedIn on hosted pages."
+            },
+            "domains": {
+              "title": "Custom domains",
+              "description": "Serve your dynamic codes' short links from your own domain."
+            },
+            "assistants": {
+              "title": "AI assistants",
+              "description": "Make QR codes from Claude, ChatGPT, Cursor and more over MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Integrations",
           "connectThirdPartyServicesTo": "Connect third-party services to enhance your QR codes"
+        },
+        "categories": {
+          "analytics": "Analytics",
+          "storage": "Storage",
+          "assets": "Assets",
+          "marketing": "Marketing",
+          "crm": "CRM",
+          "communication": "Communication"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "Manual URL",
+          "shortLinkProvider": "Short links",
+          "qrContentSource": "QR source",
+          "assetPicker": "Asset picker",
+          "eventSink": "Data out"
+        },
+        "availability": {
+          "noLongerAvailable": "No longer available"
         }
       },
       "notifications": {
@@ -7141,6 +7332,10 @@
           "exempt": "The creation limit counts all {active, number} active codes ({active, number} of {limit, number}). Only the {counted, number} made since {date} can be frozen and are listed here; the {always, number} made before are always kept.",
           "howItWorks": "How it works",
           "dropsAll": "You can drop up to {limit, number} codes from the kept set in the next {cooldown, number} days, and a dropped code can't be kept again for {cooldown, number} days."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Upgrade",
+          "undo": "Undo"
         }
       },
       "files": {
@@ -7312,7 +7507,8 @@
           "samplesStillOnPage": "{count, plural, one {# sample is still on the page.} other {# samples are still on the page.}} Visitors never see sample links, but they do see sample text and photos.",
           "editPage": "Edit page",
           "shortLinkCopied": "Short link copied",
-          "couldntCopyTheLink": "Couldn't copy the link"
+          "couldntCopyTheLink": "Couldn't copy the link",
+          "meterNote": "Free and Pro pages show a small \"Made with QRdx\" footer; Business removes it. Existing pages keep working on every plan."
         },
         "pagesSelection": {
           "countSelected": "{count, number} selected",
@@ -7340,6 +7536,22 @@
           "upload": "Files up to {free} on Free, {pro} on Pro.",
           "published": "On Free you get {pages, plural, one {# page} other {# pages}} and files up to {free}. Pro removes the page limit and takes files up to {pro}.",
           "seePro": "See Pro"
+        },
+        "brandingSection": {
+          "title": "Branding",
+          "footerLabel": "No QRdx footer (Business)",
+          "footerHintOff": "Your page has no QRdx footer.",
+          "footerHintBadge": "Free and Pro pages show a small \"Made with QRdx\" link at the bottom.",
+          "footerHintKept": "Kept on your Pro plan: your subscription started before this became part of Business.",
+          "removeFooter": "Remove the footer with Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Your logo as the browser icon and share name; no QRdx branding anywhere. A neutral Report abuse link always stays.",
+          "upgrade": "White-label with Business",
+          "cssLabel": "Custom CSS",
+          "cssHelp": "Styles apply only inside your page. Target blocks with <code>{pattern}</code> (e.g. <code>{example}</code>). Images, fonts and other files can't be loaded from CSS.",
+          "cssUpgrade": "Upgrade to Business for custom CSS"
         }
       },
       "settings": {
@@ -7436,7 +7648,10 @@
               "endsOn": "Ends on {date}.",
               "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable and measured and the rest are frozen, as when a paid plan ends. AI art and AI chat stay at Free's allowance during the preview.",
               "buyToKeep": "To keep Pro after that, buy it here."
-            }
+            },
+            "teamPlan": "This workspace's plan comes from the subscription of an owner or billing member.",
+            "askToUpgrade": "Ask a workspace owner or billing member to upgrade.",
+            "staticFree": "Your static codes are free and never expire."
           }
         },
         "webhooks": {
@@ -7955,7 +8170,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Plan & usage",
-        "labelUsed": "{label} used"
+        "labelUsed": "{label} used",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# more limit} other {# more limits}}"
       },
       "mobileNav": {
         "navigation": "Navigation",
@@ -8055,7 +8272,9 @@
         "teamMembers": "Team members",
         "settings": "Settings",
         "switchWorkspaceNowName": "Switch workspace (now {name})",
-        "moreWorkspacesArePartOf": "More workspaces are part of {pro} and {business}."
+        "moreWorkspacesArePartOf": "More workspaces are part of {pro} and {business}.",
+        "planName": "{planName} plan",
+        "workspace": "Workspace"
       }
     },
     "invite": {
@@ -9281,14 +9500,16 @@
       "pickDomain": "Pick a domain.",
       "connectFirst": "Connect the account first.",
       "domainNotFound": "That domain isn't in your account.",
-      "domainNotSaved": "Couldn't save the domain. Try again."
+      "domainNotSaved": "Couldn't save the domain. Try again.",
+      "noApiKeys": "This integration doesn't use API keys."
     },
     "slackBot": {
       "unavailable": "The QRdx bot for Slack isn't available here.",
       "signedOut": "Sign in to change this.",
       "notAvailableYet": "This isn't available yet.",
       "rateLimited": "Too many tries. Wait a minute.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "nothingToUnlink": "Nothing to unlink."
     },
     "oauthApps": {
       "signedOut": "Sign in to manage OAuth apps.",
@@ -9337,6 +9558,61 @@
         "notSlack": "Paste a Slack incoming webhook URL (https://hooks.slack.com/services/…).",
         "notDiscord": "Paste a Discord webhook URL (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "You are signed out. Sign in and try again.",
+    "rateLimited": "Too many requests. Wait a moment, then try again.",
+    "tooLarge": "That request is too large.",
+    "invalidRequest": "QRdx couldn't read that request. Reload the page and try again.",
+    "unknown": "Something went wrong. Try again.",
+    "unknownIntegration": "QRdx has no integration by that name.",
+    "notConfigured": "{name} isn't set up on this server.",
+    "devDisabled": "Calls to connected tools are off outside production. Set {variable} to try them, or open the page with {mock} for sample data.",
+    "confirmFirst": "Confirm it's you first, then try again.",
+    "connectFailed": "Couldn't start connecting {name}. Try again.",
+    "statusFailed": "Couldn't check the connection. Try again.",
+    "disconnectFailed": "Couldn't disconnect {name}. Try again.",
+    "notConnected": "{name} isn't connected.",
+    "reconnect": "Reconnect {name} in Settings → Integrations.",
+    "connectFirst": "Connect the account first.",
+    "reconnectFirst": "Reconnect the account first.",
+    "notContentSource": "That integration doesn't bring in content.",
+    "notShortLink": "That integration doesn't make short links.",
+    "notFilePicker": "That integration doesn't pick files.",
+    "notResponseSink": "That integration doesn't take form responses.",
+    "notDataOut": "QRdx doesn't send data to that integration.",
+    "noOptions": "That integration has no options here.",
+    "noTestEvent": "That integration has no test event.",
+    "bulkExportShopify": "Bulk export is available for Shopify.",
+    "unknownContentType": "QRdx doesn't know that content type.",
+    "codeNotFound": "That code wasn't found.",
+    "exportFirst": "Export scans to a sheet first.",
+    "otherWorkspace": "That sheet belongs to another workspace. Switch to it, or export again here.",
+    "pickAudience": "Pick an audience.",
+    "pickAudienceAgain": "That audience can't be used. Pick it again.",
+    "pickList": "Pick a list.",
+    "eventNames": "Give each event a name of up to {max, number} characters.",
+    "syncNotOn": "The sync isn't on.",
+    "domainNotInAccount": "That domain isn't in your account.",
+    "dubLinkRequired": "Pick a Dub link first.",
+    "dubLinkInvalid": "Check the link's details and try again.",
+    "dubLinksFailed": "Couldn't load your Dub links. Try again.",
+    "dubCreateFailed": "Couldn't create the Dub link. Try again.",
+    "dubUpdateFailed": "Couldn't update the Dub link. Try again.",
+    "dubArchiveFailed": "Couldn't archive the Dub link. Try again.",
+    "dubAnalyticsFailed": "Couldn't load the link's analytics from Dub. Try again.",
+    "driveFilesFailed": "Couldn't load your Google Drive files. Try again.",
+    "provider": {
+      "unauthorized": "{name} rejected the saved credentials. Reconnect the account.",
+      "forbidden": "{name} doesn't allow this for your account or plan.",
+      "not_found": "{name} couldn't find that item.",
+      "conflict": "{name} reported a conflict.",
+      "rate_limited": "{name} is rate limiting requests. Try again in a minute.",
+      "upgrade_required": "{name} needs a paid plan for this.",
+      "bad_request": "{name} rejected the request.",
+      "server": "{name} had a server error. Try again later.",
+      "network": "{name} couldn't be reached. Check your connection and try again."
     }
   },
   "codeBuilder": {

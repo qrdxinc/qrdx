@@ -2866,5 +2866,983 @@
     "text": "自訂頁面",
     "status": "machine",
     "context": "pageTypes.custom"
+  },
+  "194f4665bbfd": {
+    "source": "Create or pick Dub short links and track their clicks",
+    "text": "建立或選用 Dub 短連結，並追蹤點擊數",
+    "status": "machine",
+    "context": "integrations.dub.description"
+  },
+  "d6d4b5e38a7a": {
+    "source": "Create short links",
+    "text": "建立短連結",
+    "status": "machine",
+    "context": "integrations.dub.features.0"
+  },
+  "e23c29515912": {
+    "source": "Track link analytics",
+    "text": "追蹤連結分析",
+    "status": "machine",
+    "context": "integrations.dub.features.1"
+  },
+  "e4351f23dd28": {
+    "source": "Custom domains",
+    "text": "自訂網域",
+    "status": "machine",
+    "context": "integrations.dub.features.2"
+  },
+  "5f9c606c986f": {
+    "source": "QR code generation",
+    "text": "QR 碼產生",
+    "status": "machine",
+    "context": "integrations.dub.features.3"
+  },
+  "64a2e3f4c9b2": {
+    "source": "Link expiration",
+    "text": "連結到期設定",
+    "status": "machine",
+    "context": "integrations.dub.features.4"
+  },
+  "907db10e72cf": {
+    "source": "Create or select short links",
+    "text": "建立或選擇短連結",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.label"
+  },
+  "e7ca48472050": {
+    "source": "Create new Dub links or select existing links for QR codes.",
+    "text": "建立新的 Dub 連結，或選擇現有連結來製作 QR 碼。",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.description"
+  },
+  "9f9b27d6c2aa": {
+    "source": "Manual Dub URL",
+    "text": "手動輸入 Dub 網址",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.label"
+  },
+  "f4e6abe1426f": {
+    "source": "Accept a Dub short link without connecting an account.",
+    "text": "不需連結帳號，即可接受 Dub 短連結。",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.description"
+  },
+  "ccef93016805": {
+    "source": "Import images and logos from Google Drive for your QR codes",
+    "text": "從 Google Drive 匯入圖片和標誌，用於你的 QR 碼",
+    "status": "machine",
+    "context": "integrations.google-drive.description"
+  },
+  "a4fee120fef6": {
+    "source": "Browse your Drive files",
+    "text": "瀏覽你的 Drive 檔案",
+    "status": "machine",
+    "context": "integrations.google-drive.features.0"
+  },
+  "54e468c3854c": {
+    "source": "Import images for QR codes",
+    "text": "匯入圖片用於 QR 碼",
+    "status": "machine",
+    "context": "integrations.google-drive.features.1"
+  },
+  "884cfdf82cea": {
+    "source": "Search for files",
+    "text": "搜尋檔案",
+    "status": "machine",
+    "context": "integrations.google-drive.features.2"
+  },
+  "e639569ef5a5": {
+    "source": "Preview thumbnails",
+    "text": "預覽縮圖",
+    "status": "machine",
+    "context": "integrations.google-drive.features.3"
+  },
+  "8a2382428813": {
+    "source": "Create QR codes for Drive files",
+    "text": "為 Drive 檔案建立 QR 碼",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.label"
+  },
+  "8370bc4cda2a": {
+    "source": "Select Google Drive files or folders and turn their share links into QR codes.",
+    "text": "選取 Google Drive 檔案或資料夾，將其分享連結轉為 QR 碼。",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.description"
+  },
+  "da10407b5286": {
+    "source": "Import Drive images",
+    "text": "匯入 Drive 圖片",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.label"
+  },
+  "59c5a97f949a": {
+    "source": "Browse images from Google Drive for QR code assets.",
+    "text": "瀏覽 Google Drive 中的圖片，作為 QR 碼素材。",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.description"
+  },
+  "0e3009e878bc": {
+    "source": "Manual Drive URL",
+    "text": "手動輸入 Drive 網址",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.label"
+  },
+  "b9ebefe72289": {
+    "source": "Accept a Google Drive file or folder URL without connecting an account.",
+    "text": "不需連結帳號，即可接受 Google Drive 檔案或資料夾網址。",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.description"
+  },
+  "558b615970fc": {
+    "source": "Shorten links with your Bitly account, on bit.ly or your branded domain",
+    "text": "使用你的 Bitly 帳號縮短連結，可用 bit.ly 或你的品牌網域",
+    "status": "machine",
+    "context": "integrations.bitly.description"
+  },
+  "76cb47909be2": {
+    "source": "Create Bitly links from the QR editor",
+    "text": "在 QR 編輯器中建立 Bitly 連結",
+    "status": "machine",
+    "context": "integrations.bitly.features.0"
+  },
+  "886d1f44eacb": {
+    "source": "Pick an existing Bitly link",
+    "text": "選用現有的 Bitly 連結",
+    "status": "machine",
+    "context": "integrations.bitly.features.1"
+  },
+  "eaed48c5cd33": {
+    "source": "Branded short domains",
+    "text": "品牌短網域",
+    "status": "machine",
+    "context": "integrations.bitly.features.2"
+  },
+  "4f4764d59ad7": {
+    "source": "Groups and domains in settings",
+    "text": "在設定中管理群組和網域",
+    "status": "machine",
+    "context": "integrations.bitly.features.3"
+  },
+  "a61211e73ddd": {
+    "source": "Shorten with Bitly",
+    "text": "使用 Bitly 縮短",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.label"
+  },
+  "5823fbbc9e9f": {
+    "source": "Create a Bitly link for a QR code's URL, or reuse one you already have.",
+    "text": "為 QR 碼的網址建立 Bitly 連結，或重複使用你現有的連結。",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.description"
+  },
+  "d79095eb5bde": {
+    "source": "Generic access token",
+    "text": "Generic access token",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.label"
+  },
+  "4c59ab11b26a": {
+    "source": "In Bitly, open Settings → Developer settings → API, enter your password and copy the generated access token.",
+    "text": "在 Bitly 中開啟 Settings → Developer settings → API，輸入密碼後複製產生的 access token。",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.helpText"
+  },
+  "974443dce3c9": {
+    "source": "Shorten links with your Rebrandly account on your branded domains",
+    "text": "使用你的 Rebrandly 帳號，在你的品牌網域上縮短連結",
+    "status": "machine",
+    "context": "integrations.rebrandly.description"
+  },
+  "8af214abc025": {
+    "source": "Create Rebrandly links from the QR editor",
+    "text": "從 QR 編輯器建立 Rebrandly 連結",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.0"
+  },
+  "81dd350b1c83": {
+    "source": "Pick an existing Rebrandly link",
+    "text": "選擇現有的 Rebrandly 連結",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.1"
+  },
+  "4d7d6b2e37f2": {
+    "source": "Branded domains and custom slashtags",
+    "text": "品牌網域與自訂 slashtag",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.2"
+  },
+  "b42c91f25a6d": {
+    "source": "Shorten with Rebrandly",
+    "text": "使用 Rebrandly 縮短",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.label"
+  },
+  "832975c094d8": {
+    "source": "Create a branded Rebrandly link for a QR code's URL, or reuse one you already have.",
+    "text": "為 QR 碼的網址建立品牌化的 Rebrandly 連結，或重複使用你已有的連結。",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.description"
+  },
+  "16f0ee47f993": {
+    "source": "API key",
+    "text": "API 金鑰",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.label"
+  },
+  "140c5c95aa84": {
+    "source": "In Rebrandly, open Account → API keys, click New API key and copy it.",
+    "text": "在 Rebrandly 中開啟 Account → API keys，點擊 New API key 並複製。",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.helpText"
+  },
+  "695ca06f886b": {
+    "source": "Shorten links with your Short.io account on your own domain",
+    "text": "使用你的 Short.io 帳號，在你自己的網域上縮短連結",
+    "status": "machine",
+    "context": "integrations.short-io.description"
+  },
+  "cc73bfe6fde3": {
+    "source": "Create Short.io links from the QR editor",
+    "text": "從 QR 編輯器建立 Short.io 連結",
+    "status": "machine",
+    "context": "integrations.short-io.features.0"
+  },
+  "c1dcc6b84209": {
+    "source": "Pick an existing Short.io link",
+    "text": "選擇現有的 Short.io 連結",
+    "status": "machine",
+    "context": "integrations.short-io.features.1"
+  },
+  "002ffed78d23": {
+    "source": "Choose which of your domains new links use",
+    "text": "選擇新連結要使用你的哪個網域",
+    "status": "machine",
+    "context": "integrations.short-io.features.2"
+  },
+  "a705830be6d5": {
+    "source": "Shorten with Short.io",
+    "text": "使用 Short.io 縮短",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.label"
+  },
+  "52d9a8cf62b1": {
+    "source": "Create a Short.io link on your domain for a QR code's URL, or reuse one you already have.",
+    "text": "在你的網域上為 QR 碼的網址建立 Short.io 連結，或重複使用你已有的連結。",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.description"
+  },
+  "b2b13b4fb132": {
+    "source": "Secret API key",
+    "text": "Secret API 金鑰",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.label"
+  },
+  "009d591c9489": {
+    "source": "In Short.io, open Integrations & API → API, click Create API key, keep it a secret (private) key and copy it.",
+    "text": "在 Short.io 中開啟 Integrations & API → API，點擊 Create API key，保持為 secret（私密）金鑰並複製。",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.helpText"
+  },
+  "f1413247c1a0": {
+    "source": "Import your Uniqode dynamic codes and point them at their new QRdx codes",
+    "text": "匯入你的 Uniqode 動態碼，並將它們指向對應的新 QRdx 碼",
+    "status": "machine",
+    "context": "integrations.uniqode.description"
+  },
+  "a435f8a0b371": {
+    "source": "Import dynamic website codes from Codes → Import",
+    "text": "從 Codes → Import 匯入動態網站碼",
+    "status": "machine",
+    "context": "integrations.uniqode.features.0"
+  },
+  "f58565b30149": {
+    "source": "Point old Uniqode codes at their new QRdx codes, with undo",
+    "text": "將舊的 Uniqode 碼指向對應的新 QRdx 碼，並可復原",
+    "status": "machine",
+    "context": "integrations.uniqode.features.1"
+  },
+  "018e77bfcc34": {
+    "source": "In Uniqode, open API in the left sidebar and copy your API key. Uniqode's API comes with the Core plan and above, for Owners and Admins.",
+    "text": "在 Uniqode 中，開啟左側欄的 API 並複製你的 API 金鑰。Uniqode 的 API 包含在 Core 方案及以上，供 Owner 與 Admin 使用。",
+    "status": "machine",
+    "context": "integrations.uniqode.apiKey.helpText"
+  },
+  "bce852d540ed": {
+    "source": "Pick a Dropbox file or folder and encode its shared link",
+    "text": "選擇 Dropbox 檔案或資料夾，並將其共用連結編碼",
+    "status": "machine",
+    "context": "integrations.dropbox.description"
+  },
+  "6a82f408d69a": {
+    "source": "Browse folders and search your Dropbox",
+    "text": "瀏覽資料夾並搜尋你的 Dropbox",
+    "status": "machine",
+    "context": "integrations.dropbox.features.0"
+  },
+  "115aa2cab849": {
+    "source": "Creates a shared link, or reuses the existing one",
+    "text": "建立共用連結，或重複使用現有的連結",
+    "status": "machine",
+    "context": "integrations.dropbox.features.1"
+  },
+  "1e1b1b8e85c2": {
+    "source": "Direct file links for PDF, audio and download blocks",
+    "text": "提供 PDF、音訊與下載區塊使用的檔案直接連結",
+    "status": "machine",
+    "context": "integrations.dropbox.features.2"
+  },
+  "166ce420fb22": {
+    "source": "Pick from Dropbox",
+    "text": "從 Dropbox 選取",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.label"
+  },
+  "5814b0a609d1": {
+    "source": "Browse or search Dropbox, then use the file's shared link as the QR code's URL or a page's file.",
+    "text": "瀏覽或搜尋 Dropbox，再將檔案的共用連結作為 QR 碼的網址或頁面的檔案。",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.description"
+  },
+  "c11f80465260": {
+    "source": "Pick a OneDrive or SharePoint file and encode a view-only sharing link",
+    "text": "選擇 OneDrive 或 SharePoint 檔案，並將僅供檢視的共用連結編碼",
+    "status": "machine",
+    "context": "integrations.onedrive.description"
+  },
+  "e01a26f921cd": {
+    "source": "Personal OneDrive and OneDrive for Business",
+    "text": "個人版 OneDrive 與 OneDrive for Business",
+    "status": "machine",
+    "context": "integrations.onedrive.features.0"
+  },
+  "392d94c0bb32": {
+    "source": "Creates a view-only “Anyone with the link” link",
+    "text": "建立僅供檢視的「任何人都可透過連結存取」連結",
+    "status": "machine",
+    "context": "integrations.onedrive.features.1"
+  },
+  "a4b9da214de6": {
+    "source": "Falls back to an organization link when your admin requires it",
+    "text": "當管理員有要求時，改用組織內部連結",
+    "status": "machine",
+    "context": "integrations.onedrive.features.2"
+  },
+  "de836523383b": {
+    "source": "Pick from OneDrive",
+    "text": "從 OneDrive 選取",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.label"
+  },
+  "e7ccb690d381": {
+    "source": "Browse or search OneDrive, then use a view-only sharing link as the QR code's URL.",
+    "text": "瀏覽或搜尋 OneDrive，然後使用僅供檢視的分享連結作為 QR 碼的網址。",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.description"
+  },
+  "0f4bedd4db46": {
+    "source": "Pick a Notion page you shared with QRdx and encode its public link",
+    "text": "選取已與 QRdx 分享的 Notion 頁面，並編碼其公開連結",
+    "status": "machine",
+    "context": "integrations.notion.description"
+  },
+  "2a527ddd31ac": {
+    "source": "Search pages you shared with QRdx",
+    "text": "搜尋已與 QRdx 分享的頁面",
+    "status": "machine",
+    "context": "integrations.notion.features.0"
+  },
+  "e816509dea93": {
+    "source": "Uses the page's “Publish to web” link",
+    "text": "使用頁面的「Publish to web」連結",
+    "status": "machine",
+    "context": "integrations.notion.features.1"
+  },
+  "570c462b8e97": {
+    "source": "Tells you when a page isn't published yet",
+    "text": "頁面尚未發佈時會通知你",
+    "status": "machine",
+    "context": "integrations.notion.features.2"
+  },
+  "06486e914ac9": {
+    "source": "Pick a Notion page",
+    "text": "選取 Notion 頁面",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.label"
+  },
+  "65816e094589": {
+    "source": "Search the pages you shared with QRdx and use the page's public link as the QR code's URL.",
+    "text": "搜尋已與 QRdx 分享的頁面，並使用該頁面的公開連結作為 QR 碼的網址。",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.description"
+  },
+  "f107ed658249": {
+    "source": "Turn your Stripe Payment Links into QR codes in one click",
+    "text": "一鍵將 Stripe Payment Links 轉成 QR 碼",
+    "status": "machine",
+    "context": "integrations.stripe.description"
+  },
+  "c1a40558b4e7": {
+    "source": "Active Payment Links with name, amount and currency",
+    "text": "顯示名稱、金額與幣別的有效 Payment Links",
+    "status": "machine",
+    "context": "integrations.stripe.features.0"
+  },
+  "8dc79eaeba20": {
+    "source": "Read-only restricted key (Payment Links: Read)",
+    "text": "唯讀的受限金鑰（Payment Links: Read）",
+    "status": "machine",
+    "context": "integrations.stripe.features.1"
+  },
+  "077536610739": {
+    "source": "Test-mode keys are labeled",
+    "text": "測試模式的金鑰會加上標示",
+    "status": "machine",
+    "context": "integrations.stripe.features.2"
+  },
+  "82798ab5d757": {
+    "source": "Pick a payment link",
+    "text": "選取付款連結",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.label"
+  },
+  "05d3fe2a7a96": {
+    "source": "List your active Payment Links with their price and make a QR code that opens checkout.",
+    "text": "列出你的有效 Payment Links 及其價格，並製作可開啟結帳頁面的 QR 碼。",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.description"
+  },
+  "222329e63b52": {
+    "source": "Restricted API key",
+    "text": "受限 API 金鑰",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.label"
+  },
+  "ea9ae44e99fd": {
+    "source": "Create a restricted key with Payment Links set to Read and every other permission set to None.",
+    "text": "建立一組受限金鑰，將 Payment Links 設為 Read，其餘所有權限設為 None。",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.helpText"
+  },
+  "b5274d51a714": {
+    "source": "Pick a Cal.com event type and make a booking QR code",
+    "text": "選取 Cal.com 活動類型，製作預約 QR 碼",
+    "status": "machine",
+    "context": "integrations.calcom.description"
+  },
+  "fb758ef8364f": {
+    "source": "Event types with their length",
+    "text": "活動類型及其時長",
+    "status": "machine",
+    "context": "integrations.calcom.features.0"
+  },
+  "2c6ce26282d9": {
+    "source": "Booking page URLs, ready to encode",
+    "text": "預約頁面網址，可直接編碼",
+    "status": "machine",
+    "context": "integrations.calcom.features.1"
+  },
+  "d88e6d61f9be": {
+    "source": "Hidden event types are skipped",
+    "text": "會略過隱藏的活動類型",
+    "status": "machine",
+    "context": "integrations.calcom.features.2"
+  },
+  "1ea8d211d94d": {
+    "source": "Pick an event type",
+    "text": "選取活動類型",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.label"
+  },
+  "45ab4168e878": {
+    "source": "List your event types and encode the booking page, so a scan opens your calendar.",
+    "text": "列出你的活動類型並編碼預約頁面，掃描後即可開啟你的行事曆。",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.description"
+  },
+  "eff7f8a10ceb": {
+    "source": "In Cal.com, open Settings → Developer → API keys, create a key and copy it (it is shown once).",
+    "text": "在 Cal.com 中開啟 Settings → Developer → API keys，建立金鑰並複製（只會顯示一次）。",
+    "status": "machine",
+    "context": "integrations.calcom.apiKey.helpText"
+  },
+  "dd7f1cae1c74": {
+    "source": "Pick a Calendly event type and make a scheduling QR code",
+    "text": "選取 Calendly 活動類型，製作排程 QR 碼",
+    "status": "machine",
+    "context": "integrations.calendly.description"
+  },
+  "297b1faf29d1": {
+    "source": "Active event types with their length",
+    "text": "有效的活動類型及其時長",
+    "status": "machine",
+    "context": "integrations.calendly.features.0"
+  },
+  "4f2c5299dfc9": {
+    "source": "Scheduling URLs, ready to encode",
+    "text": "排程網址，可直接編碼",
+    "status": "machine",
+    "context": "integrations.calendly.features.1"
+  },
+  "b74d0c5b3a47": {
+    "source": "Read-only access (users:read, event_types:read)",
+    "text": "唯讀存取權限（users:read、event_types:read）",
+    "status": "machine",
+    "context": "integrations.calendly.features.2"
+  },
+  "d5b5e1a8917b": {
+    "source": "List your active event types and encode the scheduling link, so a scan opens your booking page.",
+    "text": "列出你的有效活動類型並編碼排程連結，掃描後即可開啟你的預約頁面。",
+    "status": "machine",
+    "context": "integrations.calendly.capabilities.0.description"
+  },
+  "843d62c9066a": {
+    "source": "Make QR codes for your Shopify products, one or all at once",
+    "text": "為你的 Shopify 商品製作 QR 碼，可單一或一次全部製作",
+    "status": "machine",
+    "context": "integrations.shopify.description"
+  },
+  "9ab61d2f6225": {
+    "source": "Active products with image and price",
+    "text": "顯示圖片與價格的上架商品",
+    "status": "machine",
+    "context": "integrations.shopify.features.0"
+  },
+  "4fd7e56d736e": {
+    "source": "Online Store product URLs (your primary domain)",
+    "text": "Online Store 商品網址（你的主要網域）",
+    "status": "machine",
+    "context": "integrations.shopify.features.1"
+  },
+  "d10ebb3cd3f9": {
+    "source": "Bulk: download a CSV for the QR code importer",
+    "text": "批次：下載供 QR 碼匯入工具使用的 CSV",
+    "status": "machine",
+    "context": "integrations.shopify.features.2"
+  },
+  "f5c8cc8860bf": {
+    "source": "Pick a product",
+    "text": "選擇商品",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.label"
+  },
+  "6149ac0d3915": {
+    "source": "Search your active products with their image and price, and encode the product's page on your store.",
+    "text": "搜尋你的上架商品，並查看其圖片與價格，再將該商品在你商店中的頁面編碼成 QR 碼。",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.description"
+  },
+  "93c45a353a02": {
+    "source": "Admin API access token",
+    "text": "Admin API 存取權杖",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.label"
+  },
+  "abbfafaf7c6f": {
+    "source": "Create an app with the read_products scope for your store, install it, then paste your store domain and its credentials.",
+    "text": "為你的商店建立一個具有 read_products 權限範圍的應用程式並安裝，然後貼上你的商店網域與其憑證。",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.helpText"
+  },
+  "b9d85af6537d": {
+    "source": "Paste any YouTube link: videos, Shorts, playlists and channels are cleaned up with a preview",
+    "text": "貼上任何 YouTube 連結：影片、Shorts、播放清單與頻道都會經過整理並附上預覽",
+    "status": "machine",
+    "context": "integrations.youtube.description"
+  },
+  "658c2aa177d5": {
+    "source": "youtu.be, Shorts, live, embed and YouTube Music links",
+    "text": "youtu.be、Shorts、直播、嵌入與 YouTube Music 連結",
+    "status": "machine",
+    "context": "integrations.youtube.features.0"
+  },
+  "986669b66c56": {
+    "source": "Keeps timestamps and playlists, drops tracking parameters",
+    "text": "保留時間戳記與播放清單，移除追蹤參數",
+    "status": "machine",
+    "context": "integrations.youtube.features.1"
+  },
+  "a6aa68a0dea2": {
+    "source": "Title and thumbnail preview",
+    "text": "標題與縮圖預覽",
+    "status": "machine",
+    "context": "integrations.youtube.features.2"
+  },
+  "aba6e03b42a7": {
+    "source": "Smart YouTube links",
+    "text": "智慧 YouTube 連結",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.label"
+  },
+  "b4eb5e305d45": {
+    "source": "Recognizes youtu.be, Shorts, live, embed, music.youtube.com and timestamp links, removes tracking and previews the title and thumbnail.",
+    "text": "可辨識 youtu.be、Shorts、直播、嵌入、music.youtube.com 與時間戳記連結，移除追蹤參數，並預覽標題與縮圖。",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.description"
+  },
+  "0fc5c92ab780": {
+    "source": "Your channel's videos",
+    "text": "你頻道的影片",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.label"
+  },
+  "59f080ad0df8": {
+    "source": "Name your channel and pick one of its latest uploads (when this server has a YouTube Data API key).",
+    "text": "輸入你的頻道名稱，並從最新上傳的影片中選擇一支（需此伺服器設有 YouTube Data API 金鑰）。",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.description"
+  },
+  "ca7fb30bd0b9": {
+    "source": "Paste any Spotify link or URI: songs, albums, artists, playlists and podcasts get a clean link and preview",
+    "text": "貼上任何 Spotify 連結或 URI：歌曲、專輯、藝人、播放清單與 Podcast 都會得到簡潔的連結與預覽",
+    "status": "machine",
+    "context": "integrations.spotify.description"
+  },
+  "4101ad3eabbe": {
+    "source": "Songs, albums, artists, playlists, podcasts and audiobooks",
+    "text": "歌曲、專輯、藝人、播放清單、Podcast 與有聲書",
+    "status": "machine",
+    "context": "integrations.spotify.features.0"
+  },
+  "63f3c79f915a": {
+    "source": "open.spotify.com, /intl-xx/ and embed links, spotify: URIs",
+    "text": "open.spotify.com、/intl-xx/ 與嵌入連結，以及 spotify: URI",
+    "status": "machine",
+    "context": "integrations.spotify.features.1"
+  },
+  "7dd5d80a2922": {
+    "source": "Title and cover preview",
+    "text": "標題與封面預覽",
+    "status": "machine",
+    "context": "integrations.spotify.features.2"
+  },
+  "5a71016d62ab": {
+    "source": "Smart Spotify links",
+    "text": "智慧 Spotify 連結",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.label"
+  },
+  "cecb90f269c0": {
+    "source": "Recognizes open.spotify.com links (also /intl-xx/ and embeds) and spotify: URIs, removes tracking and previews the title and cover.",
+    "text": "可辨識 open.spotify.com 連結（含 /intl-xx/ 與嵌入）和 spotify: URI，移除追蹤參數，並預覽標題與封面。",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.description"
+  },
+  "73f91221eb2f": {
+    "source": "Your playlists",
+    "text": "你的播放清單",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.label"
+  },
+  "ed878c236184": {
+    "source": "Paste your profile link and pick one of your public playlists (when this server has Spotify app credentials).",
+    "text": "貼上你的個人檔案連結，並從公開播放清單中選擇一個（需此伺服器設有 Spotify 應用程式憑證）。",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.description"
+  },
+  "9e2658346a1c": {
+    "source": "Export scans and form responses to a new Google Sheet, and keep scans in sync",
+    "text": "將掃描紀錄與表單回覆匯出到新的 Google Sheet，並保持掃描紀錄同步",
+    "status": "machine",
+    "context": "integrations.google-sheets.description"
+  },
+  "a15a10d7ab74": {
+    "source": "New spreadsheet per export, owned by your Google account",
+    "text": "每次匯出都會建立新的試算表，歸你的 Google 帳號所有",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.0"
+  },
+  "a877008123ea": {
+    "source": "Keep in sync: new scans appended in batches, never one call per scan",
+    "text": "保持同步：新的掃描紀錄會分批附加，絕不會每次掃描就呼叫一次",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.1"
+  },
+  "2b1950268c62": {
+    "source": "Retries with backoff and no duplicate rows",
+    "text": "以退避機制重試，且不會產生重複的資料列",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.2"
+  },
+  "74e42c4b89f6": {
+    "source": "Scans to a sheet",
+    "text": "將掃描匯入試算表",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.label"
+  },
+  "7dd8192e4a96": {
+    "source": "Export the scans of one code or all codes to a new sheet (time, code, country, city, device, OS, browser, referrer, language), then optionally append new scans in batches.",
+    "text": "將單一或所有 QR 碼的掃描記錄（時間、QR 碼、國家、城市、裝置、作業系統、瀏覽器、來源網址、語言）匯出到新的試算表，之後也可以選擇分批附加新的掃描記錄。",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.description"
+  },
+  "fd2b0b5e9e3f": {
+    "source": "Form responses to a sheet",
+    "text": "將表單回覆匯入試算表",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.label"
+  },
+  "3ebb9a9e188f": {
+    "source": "Export a hosted page's form responses to a new sheet, one column per question.",
+    "text": "將託管頁面的表單回覆匯出到新的試算表，每個問題一欄。",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.description"
+  },
+  "1447f1c70ea0": {
+    "source": "Add QRdx to a Slack channel and get scan milestones, form responses and code changes there",
+    "text": "將 QRdx 加入 Slack 頻道，即可在該處收到掃描里程碑、表單回覆與 QR 碼異動通知",
+    "status": "machine",
+    "context": "integrations.slack.description"
+  },
+  "0915e26fdb6b": {
+    "source": "Add to Slack instead of pasting a webhook URL",
+    "text": "直接加入 Slack，無須貼上 webhook 網址",
+    "status": "machine",
+    "context": "integrations.slack.features.0"
+  },
+  "437c2c2b49e6": {
+    "source": "Same alerts as pasted webhooks: milestones, form responses, code changes",
+    "text": "與貼上 webhook 相同的通知：里程碑、表單回覆、QR 碼異動",
+    "status": "machine",
+    "context": "integrations.slack.features.1"
+  },
+  "30bdc84f2f12": {
+    "source": "Only the incoming-webhook permission",
+    "text": "僅需 incoming-webhook 權限",
+    "status": "machine",
+    "context": "integrations.slack.features.2"
+  },
+  "7f0f2f7e6498": {
+    "source": "Alerts in a channel",
+    "text": "頻道中的通知",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.label"
+  },
+  "a9578ed5fac8": {
+    "source": "Pick a channel in Slack; QRdx posts the alerts you choose in Settings → Notifications.",
+    "text": "在 Slack 中選擇頻道，QRdx 就會發送你在 Settings → Notifications 中選擇的通知。",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.description"
+  },
+  "5b95d38caf47": {
+    "source": "Create or update a HubSpot contact for every form response on your hosted pages",
+    "text": "為託管頁面上的每筆表單回覆建立或更新 HubSpot 聯絡人",
+    "status": "machine",
+    "context": "integrations.hubspot.description"
+  },
+  "9d7de62b0c76": {
+    "source": "Upsert by email: no duplicate contacts",
+    "text": "依電子郵件 upsert，不會產生重複聯絡人",
+    "status": "machine",
+    "context": "integrations.hubspot.features.0"
+  },
+  "fea5e9e30891": {
+    "source": "Field mapping with suggested defaults",
+    "text": "欄位對應，附建議的預設值",
+    "status": "machine",
+    "context": "integrations.hubspot.features.1"
+  },
+  "f4887bf57cf9": {
+    "source": "Batched, retried with backoff, last sync shown in settings",
+    "text": "批次處理，失敗時退避重試，並在設定中顯示上次同步時間",
+    "status": "machine",
+    "context": "integrations.hubspot.features.2"
+  },
+  "9b4766015f1c": {
+    "source": "Form responses to contacts",
+    "text": "將表單回覆轉為聯絡人",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.label"
+  },
+  "42d4f580c05f": {
+    "source": "Each new response upserts a contact by email, with the fields you map (email, name and phone are suggested).",
+    "text": "每筆新回覆都會依電子郵件 upsert 聯絡人，並帶入你對應的欄位（建議對應電子郵件、姓名與電話）。",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.description"
+  },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "為託管頁面上的每筆表單回應建立或更新 Klaviyo 個人檔案，並將同意訂閱的人加入名單",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "依電子郵件比對個人檔案：不會出現重複的個人檔案",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "僅在勾選同意核取方塊時才會訂閱；名單本身的加入訂閱設定仍然適用",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "絕不會重新訂閱已取消訂閱的人",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "任何問題都可作為自訂屬性，並以其標籤命名",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "將表單回應寫入個人檔案",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "每筆新回應都會建立一個個人檔案，或更新電子郵件相同的個人檔案，並帶入你對應的問題。勾選同意核取方塊的人，也會訂閱你選擇的名單。",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
+  "e02ca336c947": {
+    "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
+    "text": "從表單回覆新增或更新 Mailchimp 受眾成員，並套用標籤與同意設定",
+    "status": "machine",
+    "context": "integrations.mailchimp.description"
+  },
+  "163146953adc": {
+    "source": "Pick the audience and tags",
+    "text": "選擇受眾與標籤",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.0"
+  },
+  "5a40c6a1a741": {
+    "source": "Consent: subscribed only with a ticked checkbox, otherwise double opt-in",
+    "text": "同意：僅在勾選核取方塊時訂閱，否則採用雙重確認訂閱",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.1"
+  },
+  "3869c32ab373": {
+    "source": "Form responses to an audience",
+    "text": "將表單回覆加入受眾",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.label"
+  },
+  "7a3ed58a319a": {
+    "source": "Each new response adds or updates a member of the audience you choose, with your tags. Only answered, mapped questions are sent, and a consent checkbox decides who is subscribed.",
+    "text": "每筆新回覆都會新增或更新你所選受眾中的成員，並套用你的標籤。只會傳送已回答且已對應的問題，並由同意核取方塊決定誰會被訂閱。",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.description"
+  },
+  "c6423c5e3ad5": {
+    "source": "Create or update a Pipedrive person for every form response on your hosted pages, and optionally a lead for each one",
+    "text": "為託管頁面上的每筆表單回覆建立或更新 Pipedrive 聯絡人，並可選擇為每筆回覆建立潛在客戶",
+    "status": "machine",
+    "context": "integrations.pipedrive.description"
+  },
+  "b09e551b85f9": {
+    "source": "Persons found by email: no duplicate persons",
+    "text": "依電子郵件比對聯絡人，不會產生重複聯絡人",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.0"
+  },
+  "3e5b3a129ddc": {
+    "source": "Optional lead for every response, never created twice on a retry",
+    "text": "可選擇為每筆回覆建立潛在客戶，重試時不會重複建立",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.1"
+  },
+  "5d304dafaecf": {
+    "source": "Form responses to persons and leads",
+    "text": "將表單回覆轉為聯絡人與潛在客戶",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.label"
+  },
+  "dd1e0836da0a": {
+    "source": "Each new response creates or updates a person found by email, with the fields you map (email, name and phone are suggested), and can add a lead linked to that person.",
+    "text": "每筆新回覆都會建立或更新依電子郵件比對到的聯絡人，並帶入你對應的欄位（建議對應電子郵件、姓名與電話），也可以新增與該聯絡人連結的潛在客戶。",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.description"
+  },
+  "dc0e471c87b1": {
+    "source": "Send every scan and form response to a Segment source as a Track event",
+    "text": "將每次掃描與每筆表單回覆，以 Track 事件傳送到 Segment 來源",
+    "status": "machine",
+    "context": "integrations.segment.description"
+  },
+  "3eece667d746": {
+    "source": "Event names you choose, for scans and for form responses",
+    "text": "可自訂事件名稱，用於掃描與表單回應",
+    "status": "machine",
+    "context": "integrations.segment.features.0"
+  },
+  "af59acf39457": {
+    "source": "US or EU workspaces",
+    "text": "支援美國或歐盟工作區",
+    "status": "machine",
+    "context": "integrations.segment.features.1"
+  },
+  "8881f363ce73": {
+    "source": "Batched and retried with backoff, a stable messageId on every event, last sync shown in settings",
+    "text": "批次傳送，失敗時以退避機制重試，每個事件都有固定的 messageId，並在設定中顯示上次同步時間",
+    "status": "machine",
+    "context": "integrations.segment.features.2"
+  },
+  "d78547ee720f": {
+    "source": "Scans as Track events",
+    "text": "以 Track 事件記錄掃描",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.label"
+  },
+  "d0f37bdc94f6": {
+    "source": "Each scan of the workspace's codes becomes a Track call with the code, country, region, city, device, OS, browser, referrer, language, A/B variant and whether it was a QR scan or an NFC tap.",
+    "text": "工作區中的 QR 碼每被掃描一次，就會產生一筆 Track 呼叫，內容包含 QR 碼、國家、地區、城市、裝置、作業系統、瀏覽器、來源網址、語言、A/B 版本，以及是 QR 碼掃描還是 NFC 感應。",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.description"
+  },
+  "6c59444d2d84": {
+    "source": "Form responses as Track events",
+    "text": "以 Track 事件記錄表單回應",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.label"
+  },
+  "96a031b68a34": {
+    "source": "Each form response on the workspace's hosted pages becomes a Track call with the page, the form and every answered question.",
+    "text": "工作區託管頁面上的每筆表單回應，都會產生一筆 Track 呼叫，內容包含頁面、表單與所有已回答的問題。",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.description"
+  },
+  "4fea45c10657": {
+    "source": "Write key",
+    "text": "寫入金鑰",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.label"
+  },
+  "8747e0eb3671": {
+    "source": "In Segment, add an HTTP API source, open its Settings → API Keys and copy the write key.",
+    "text": "在 Segment 中新增 HTTP API 來源，開啟其 Settings → API Keys，然後複製寫入金鑰。",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.helpText"
+  },
+  "c969db0a9b79": {
+    "source": "Create or update a Zoho CRM lead for every form response on your hosted pages",
+    "text": "為託管頁面上的每筆表單回應建立或更新 Zoho CRM 潛在客戶",
+    "status": "machine",
+    "context": "integrations.zoho-crm.description"
+  },
+  "5aacfd50ebe7": {
+    "source": "Leads matched by email: no duplicate leads",
+    "text": "以電子郵件比對潛在客戶，不會產生重複資料",
+    "status": "machine",
+    "context": "integrations.zoho-crm.features.0"
+  },
+  "77dca23eee27": {
+    "source": "Form responses to leads",
+    "text": "將表單回應轉為潛在客戶",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.label"
+  },
+  "a71d2453fe7d": {
+    "source": "Each new response creates a lead, or updates the lead with the same email, with the fields you map (email, name and phone are suggested).",
+    "text": "每筆新回應都會建立一位潛在客戶；若已有相同電子郵件的潛在客戶，則會更新該筆資料，並套用您對應的欄位（建議對應電子郵件、姓名和電話）。",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.description"
   }
 }

@@ -16,6 +16,7 @@ import {
   meterPercent,
   meterValue,
 } from "@/app/(app)/settings/usage/_lib/meters";
+import { useMeterIntl } from "@/components/limits/use-meter-intl";
 import type { Plan } from "@/lib/pricing";
 
 /**
@@ -39,13 +40,16 @@ export function LimitNoticeView({
   onNavigate?: () => void;
 }) {
   const t = useTranslations("app.shell.limitNotice");
+  const intl = useMeterIntl();
   const top = meters[0];
   if (!top) return null;
-  const status = meterLevel(top) === "full" ? "Limit reached" : "Almost full";
+  const status = intl.t("status", {
+    level: meterLevel(top) === "full" ? "full" : "near",
+  });
   const others = meters.length - 1;
-  const more =
-    others > 0 ? ` · ${others} more ${others === 1 ? "limit" : "limits"}` : "";
-  const line = `${top.label}: ${meterValue(top, plan)}`;
+  const more = others > 0 ? ` · ${t("moreLimits", { count: others })}` : "";
+  const value = meterValue(top, plan, intl);
+  const line = t("line", { label: top.label, value });
 
   if (collapsed) {
     return (
@@ -77,7 +81,7 @@ export function LimitNoticeView({
       <span className="flex items-baseline justify-between gap-2 text-xs">
         <span className="truncate font-medium">{top.label}</span>
         <span className="text-primary shrink-0 font-medium tabular-nums">
-          {meterValue(top, plan)}
+          {value}
         </span>
       </span>
       <Progress

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { providerReadLimiter } from "@/lib/connected-accounts/server";
 import { dataErrorResponse, requireUser } from "@/lib/data-connections/http";
 import { listSourceItems } from "@/lib/data-connections/server";
+import { saidJson } from "@/lib/integrations-api-text";
 
 type RouteContext = { params: Promise<{ provider: string }> };
 
@@ -25,10 +26,7 @@ export async function GET(request: Request, context: RouteContext) {
   const params = Object.fromEntries(new URL(request.url).searchParams);
   const query = querySchema.safeParse(params);
   if (!query.success) {
-    return NextResponse.json(
-      { error: "Invalid request", code: "VALIDATION_ERROR" },
-      { status: 400 },
-    );
+    return await saidJson(400, "VALIDATION_ERROR", "invalidRequest");
   }
   try {
     const page = await listSourceItems(user.userId, provider, {

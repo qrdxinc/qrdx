@@ -2304,7 +2304,8 @@
         "searchLinks": "Tìm liên kết…",
         "failedToConnectDub": "Không thể kết nối Dub",
         "dubLinkCreated": "Đã tạo liên kết Dub",
-        "failedToCreateDubLink": "Không thể tạo liên kết Dub"
+        "failedToCreateDubLink": "Không thể tạo liên kết Dub",
+        "couldntLoadLinks": "Không thể tải các liên kết Dub của bạn. Vui lòng thử lại."
       },
       "emailForm": {
         "recipientEmail": "Email người nhận *",
@@ -2351,7 +2352,8 @@
         "search": "Tìm kiếm",
         "loadMore": "Tải thêm",
         "searchDriveFilesAndFolders": "Tìm tệp và thư mục trên Drive",
-        "failedToConnectGoogleDrive": "Không thể kết nối Google Drive"
+        "failedToConnectGoogleDrive": "Không thể kết nối Google Drive",
+        "couldntLoadFiles": "Không thể tải các tệp Google Drive của bạn. Vui lòng thử lại."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3916,7 +3918,28 @@
         "lastTry": "Lần thử gần nhất",
         "tryAttemptsOf8": " (lần thử {attempts, number}/8)",
         "justNow": "vừa xong",
-        "inAMoment": "trong giây lát"
+        "inAMoment": "trong giây lát",
+        "never": "chưa bao giờ",
+        "status": {
+          "idle": "Đang chờ dữ liệu mới",
+          "ok": "Đã đồng bộ",
+          "retrying": "Đang thử lại",
+          "failed": "Đã dừng",
+          "failedAfterTries": "Đã dừng sau {count, number} lần thử thất bại",
+          "paused": "Tắt"
+        },
+        "errors": {
+          "unauthorized": "kết nối đã bị từ chối; hãy kết nối lại tài khoản",
+          "forbidden": "tài khoản không cho phép thao tác này",
+          "not_found": "đích đến không còn tồn tại",
+          "rate_limited": "bị giới hạn tần suất",
+          "server": "dịch vụ gặp lỗi",
+          "network": "không thể kết nối đến dịch vụ",
+          "bad_request": "yêu cầu đã bị từ chối",
+          "conflict": "xung đột",
+          "upgrade_required": "cần gói trả phí",
+          "unexpected": "lỗi không mong muốn"
+        }
       },
       "cloudFileButton": {
         "fromName": "Từ {name}",
@@ -3985,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Đang tải lên…",
         "uploadFailed": "Tải lên thất bại."
+      },
+      "requestErrors": {
+        "network": "Không thể kết nối với QRdx. Hãy kiểm tra kết nối của bạn và thử lại.",
+        "unknown": "Đã xảy ra lỗi. Vui lòng thử lại."
       }
     }
   },
@@ -4030,6 +4057,54 @@
     },
     "limitDialog": {
       "limitReached": "Đã đạt giới hạn"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Mã QR động} landingPages {Trang đích} formResponses {Phản hồi biểu mẫu tháng này} storage {Dung lượng lưu trữ tệp} teamSeats {Chỗ ngồi trong nhóm} customDomains {Tên miền tùy chỉnh} savedThemes {Giao diện đã lưu} oauthApps {Ứng dụng OAuth} aiArt {Ảnh nghệ thuật AI tháng này} other {Yêu cầu giao diện AI tháng này}}",
+      "sharedThemes": "Giao diện chia sẻ",
+      "value": "{used}/{limit}",
+      "valueUnlimited": "{used} · Không giới hạn",
+      "notOnPlan": "Không có trong {plan}",
+      "usedNotOnPlan": "{used} · Không có trong {plan}",
+      "resets": "Đặt lại {date}",
+      "status": "{level, select, full {Đã đạt giới hạn} other {Sắp đầy}}",
+      "statusSentence": "{level, select, full {Đã đạt giới hạn.} other {Sắp đầy.}}",
+      "upgradeTo": "Nâng cấp lên {plan}",
+      "thisWorkspace": "Không gian làm việc này",
+      "notes": {
+        "archivedCodes": "Mã đã lưu trữ không được tính.",
+        "perFile": "Tối đa {size} mỗi tệp.",
+        "seats": "Thành viên cộng lời mời đang chờ.",
+        "seatsPending": "{members, plural, other {# thành viên}}, {pending, plural, other {# đang chờ}}.",
+        "countedForYou": "Tính riêng cho bạn, không phải nhóm.",
+        "sharedByWorkspace": "Dùng chung cho mọi người trong không gian làm việc này.",
+        "aiThemesFree": "Hạn mức của gói Miễn phí được làm mới vào ngày 1 hằng tháng (UTC)."
+      },
+      "renewal": {
+        "canceled": "Đã hủy. Gói vẫn hoạt động đến hết chu kỳ này.",
+        "ends": "Kết thúc vào {date}. Sau đó các mã của bạn vẫn hoạt động.",
+        "paymentFailed": "Khoản thanh toán gần nhất của bạn không thành công. Hãy cập nhật thẻ trong mục Quản lý thanh toán.",
+        "paymentFailedUntil": "Khoản thanh toán gần nhất của bạn không thành công. {plan} vẫn được giữ đến {date}. Hãy cập nhật thẻ trong mục Quản lý thanh toán.",
+        "active": "Đang dùng",
+        "trialEnds": "Dùng thử đến {date}",
+        "renews": "{interval, select, year {Gia hạn vào {date} · thanh toán hằng năm} month {Gia hạn vào {date} · thanh toán hằng tháng} other {Gia hạn vào {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, other {# mã QR động đang hoạt động}}} landingPages {{count, plural, other {# trang được lưu trữ}}} formResponses {{count, plural, other {# phản hồi biểu mẫu}}} teamSeats {{count, plural, other {# chỗ ngồi}}} customDomains {{count, plural, other {# tên miền tùy chỉnh}}} savedThemes {{count, plural, other {# giao diện đã lưu}}} oauthApps {{count, plural, other {# ứng dụng OAuth}}} aiArt {{count, plural, other {# ảnh nghệ thuật AI}}} other {{count, plural, other {# yêu cầu giao diện AI}}}}",
+        "storageAmount": "{size} dung lượng lưu trữ tệp",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, other {Còn # mã QR động đang hoạt động}}} landingPages {{count, plural, other {Còn # trang được lưu trữ}}} formResponses {{count, plural, other {Còn # phản hồi biểu mẫu}}} teamSeats {{count, plural, other {Còn # chỗ ngồi}}} customDomains {{count, plural, other {Còn # tên miền tùy chỉnh}}} savedThemes {{count, plural, other {Còn # giao diện đã lưu}}} oauthApps {{count, plural, other {Còn # ứng dụng OAuth}}} aiArt {{count, plural, other {Còn # ảnh nghệ thuật AI}}} other {{count, plural, other {Còn # yêu cầu giao diện AI}}}}",
+        "storageLeft": "Còn {size}",
+        "left": "{monthly, select, yes {{left} trong tháng này với {plan}.} other {{left} với {plan}.}}",
+        "resets": "Đặt lại {date}.",
+        "includes": "{monthly, select, yes {Gói {plan} bao gồm {amount} mỗi tháng.} other {Gói {plan} bao gồm {amount}.}}",
+        "includesBonus": "Gói {plan} bao gồm {amount}, cộng thêm {bonus, number} nhờ lời mời.",
+        "liftUnlimited": "{meter, select, dynamicCodes {không giới hạn mã} landingPages {không giới hạn trang} formResponses {không giới hạn phản hồi} storage {dung lượng lưu trữ không giới hạn} teamSeats {không giới hạn thành viên} customDomains {không giới hạn tên miền} savedThemes {không giới hạn chủ đề} oauthApps {không giới hạn ứng dụng} aiArt {không giới hạn hình ảnh} other {không giới hạn yêu cầu}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# mã} other {# mã}}} landingPages {{count, plural, one {# trang} other {# trang}}} formResponses {{count, plural, one {# phản hồi mỗi tháng} other {# phản hồi mỗi tháng}}} teamSeats {{count, plural, one {# thành viên} other {# thành viên}}} customDomains {{count, plural, one {# tên miền} other {# tên miền}}} savedThemes {{count, plural, one {# chủ đề} other {# chủ đề}}} oauthApps {{count, plural, one {# ứng dụng} other {# ứng dụng}}} aiArt {{count, plural, one {# hình ảnh mỗi tháng} other {# hình ảnh mỗi tháng}}} other {{count, plural, one {# yêu cầu mỗi tháng} other {# yêu cầu mỗi tháng}}}}",
+        "liftShared": "{lift}, dùng chung cho cả không gian làm việc",
+        "upgrade": "{meter, select, dynamicCodes {Lưu trữ một mã hoặc nâng cấp lên {plan} để có {lift}.} landingPages {Xóa một trang hoặc nâng cấp lên {plan} để có {lift}.} storage {Xóa các tệp bạn không cần nữa hoặc nâng cấp lên {plan} để có {lift}.} teamSeats {Thu hồi một lời mời đang chờ hoặc nâng cấp lên {plan} để có {lift}.} customDomains {Gỡ một tên miền hoặc nâng cấp lên {plan} để có {lift}.} savedThemes {Xóa một chủ đề hoặc nâng cấp lên {plan} để có {lift}.} oauthApps {Xóa một ứng dụng hoặc nâng cấp lên {plan} để có {lift}.} other {Nâng cấp lên {plan} để có {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Lưu trữ một mã, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} landingPages {Xóa một trang, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} storage {Xóa các tệp bạn không cần nữa, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} teamSeats {Thu hồi một lời mời đang chờ, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} customDomains {Gỡ một tên miền, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} savedThemes {Xóa một chủ đề, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} oauthApps {Xóa một ứng dụng, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} other {Nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Lưu trữ một mã để có thêm chỗ.} landingPages {Xóa một trang để có thêm chỗ.} storage {Xóa các tệp bạn không cần nữa để có thêm chỗ.} teamSeats {Thu hồi một lời mời đang chờ để có thêm chỗ.} customDomains {Gỡ một tên miền để có thêm chỗ.} savedThemes {Xóa một chủ đề để có thêm chỗ.} oauthApps {Xóa một ứng dụng để có thêm chỗ.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Các mã hiện có vẫn tiếp tục chuyển hướng.} landingPages {Các trang hiện có vẫn hoạt động.} formResponses {Các trang vẫn hoạt động. Biểu mẫu sẽ nhận phản hồi trở lại sau khi đặt lại.} storage {Các tệp bạn đã tải lên vẫn khả dụng.} customDomains {Các tên miền đã kết nối vẫn hoạt động.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4474,12 @@
         "page": {
           "preferences": "Tùy chọn",
           "manageYourGeneralPreferencesAnd": "Quản lý các tùy chọn và cài đặt chung của bạn"
+        },
+        "soundSetting": {
+          "title": "Âm thanh",
+          "description": "Âm báo cho những thời điểm quan trọng",
+          "label": "Âm thanh",
+          "detail": "Âm báo nhẹ nhàng khi sao chép, tải xuống, lưu, thanh toán, gặp lỗi và chỉnh sửa trong Playground. Được lưu trong trình duyệt này."
         }
       },
       "account": {
@@ -4951,7 +5032,8 @@
           "connectWithYourLabel": "Kết nối bằng {label} của bạn",
           "save": "Lưu",
           "connect": "Kết nối",
-          "nameConnected": "Đã kết nối {name}"
+          "nameConnected": "Đã kết nối {name}",
+          "couldntConnect": "Không thể kết nối. Hãy thử lại."
         },
         "connectedAccountPanel": {
           "account": "Tài khoản:",
@@ -4976,7 +5058,9 @@
           "restricted": "Bị hạn chế",
           "defaultDomainSaved": "Đã lưu tên miền mặc định",
           "linkCopied": "Đã sao chép liên kết",
-          "couldntCopySelectTheLink": "Không thể sao chép. Hãy chọn liên kết và sao chép thủ công."
+          "couldntCopySelectTheLink": "Không thể sao chép. Hãy chọn liên kết và sao chép thủ công.",
+          "couldntLoadDomains": "Không thể tải tên miền",
+          "couldntSaveDomain": "Không thể lưu tên miền."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Một bảng tính mới chứa mọi lượt quét các mã của không gian làm việc (cũ nhất trước, tối đa 50,000): thời gian, mã, quốc gia, thành phố, thiết bị, hệ điều hành, trình duyệt, nguồn giới thiệu và ngôn ngữ. Với một mã, hãy dùng Xuất trên trang của mã đó; với phản hồi biểu mẫu, hãy dùng trên màn hình Phản hồi của trang.",
@@ -5035,7 +5119,9 @@
           "loadMoreLinks": "Tải thêm liên kết",
           "loadingLinks": "Đang tải liên kết…",
           "tryAgain": "Thử lại",
-          "thatsEveryLink": "Đó là tất cả liên kết."
+          "thatsEveryLink": "Đó là tất cả liên kết.",
+          "archiveTitle": "Lưu trữ {link}?",
+          "archiveBody": "Liên kết sẽ biến mất khỏi danh sách này. Dub vẫn giữ liên kết và bạn có thể bỏ lưu trữ tại đó."
         },
         "integrationDetail": {
           "connected": "Đã kết nối",
@@ -5068,7 +5154,38 @@
           "nameDisconnected": "Đã ngắt kết nối {name}",
           "failedToDisconnectIntegration": "Không thể ngắt kết nối tích hợp",
           "connectNotFinished": "{name} chưa kết nối xong",
-          "connectNotFinishedHint": "Nếu {name} hiển thị trang riêng sau khi bạn đăng nhập, hãy thử lại tại đây. Lúc đó bạn đã đăng nhập vào {name}, nên bước tiếp theo sẽ là yêu cầu cấp quyền truy cập."
+          "connectNotFinishedHint": "Nếu {name} hiển thị trang riêng sau khi bạn đăng nhập, hãy thử lại tại đây. Lúc đó bạn đã đăng nhập vào {name}, nên bước tiếp theo sẽ là yêu cầu cấp quyền truy cập.",
+          "disconnectTitle": "Ngắt kết nối {name}?",
+          "disconnectBody": "QRdx sẽ xóa kết nối này cùng các cài đặt đã lưu kèm theo và ngừng sử dụng {name}. Nếu {name} hỗ trợ, quyền truy cập của QRdx cũng sẽ bị thu hồi tại đó.",
+          "cancel": "Hủy",
+          "connectErrors": {
+            "unauthorized": "Bạn cần đăng nhập để kết nối tích hợp",
+            "no_code": "Chưa nhận được mã ủy quyền",
+            "missing_verifier": "Xác minh bảo mật không thành công",
+            "token_exchange_failed": "Không thể đổi mã ủy quyền",
+            "unexpected_error": "Đã xảy ra lỗi không mong muốn",
+            "plan_required": "Cảnh báo Slack nằm trong gói Business.",
+            "two_factor_required": "Không gian làm việc này yêu cầu xác minh hai bước. Hãy bật tính năng này trong Cài đặt, mục Hồ sơ và bảo mật, rồi thử lại.",
+            "confirmation_required": "Trước tiên hãy xác nhận đó là bạn: thử lại tại đây và QRdx sẽ hỏi trước khi chuyển bạn đến {name}.",
+            "limit_reached": "Không gian làm việc đó đã có {count, number} kênh Slack hoặc Discord.",
+            "not_configured": "Hiện chưa thể kết nối {name}.",
+            "dev_disabled": "Các lệnh gọi đến công cụ đã kết nối bị tắt ngoài môi trường production.",
+            "provider_rejected": "{name} chưa hoàn tất kết nối. Hãy thử lại.",
+            "rate_limited": "Bạn đã thử quá nhiều lần. Hãy đợi một phút rồi thử lại.",
+            "slack_bot_cancelled": "Bot chưa được thêm vào Slack.",
+            "slack_bot_failed": "Slack chưa hoàn tất việc thêm bot. Hãy thử lại.",
+            "slack_bot_enterprise": "Hãy thêm bot vào từng không gian làm việc Slack một, không thêm vào cả tổ chức Enterprise Grid.",
+            "slack_bot_unavailable": "Bot QRdx hiện chưa khả dụng."
+          },
+          "howTo": {
+            "keyCreate": "Tạo khóa trong {name} (liên kết ở trên).",
+            "keyPaste": "Dán khóa vào đây. QRdx sẽ kiểm tra khóa với {name} và lưu trữ ở dạng mã hóa.",
+            "keyPasteFormat": "Dán khóa vào đây. QRdx sẽ kiểm tra định dạng của khóa và lưu trữ ở dạng mã hóa. {name} chấp nhận mọi khóa, vì vậy hãy gửi một sự kiện thử sau khi kết nối.",
+            "keyDisconnect": "Bạn có thể ngắt kết nối bất cứ lúc nào; nếu không dùng nữa, hãy xóa cả khóa trong {name}.",
+            "oauthStart": "Nhấp {button} để bắt đầu đăng nhập an toàn với {name}.",
+            "oauthApprove": "Hãy chấp thuận quyền truy cập mà QRdx yêu cầu. Token được lưu trữ ở dạng mã hóa.",
+            "oauthReturn": "Bạn sẽ quay lại đây với trạng thái đã kết nối và có thể ngắt kết nối bất cứ lúc nào."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Gửi phản hồi biểu mẫu đến {name}",
@@ -5113,7 +5230,20 @@
           "loadMorePages": "Tải thêm trang",
           "loadingPages": "Đang tải trang…",
           "tryAgain": "Thử lại",
-          "couldntLoadMorePages": "Không thể tải thêm trang. Hãy thử lại."
+          "couldntLoadMorePages": "Không thể tải thêm trang. Hãy thử lại.",
+          "list": "Danh sách",
+          "pickAList": "Chọn danh sách",
+          "profiles": "hồ sơ",
+          "newResponsesCreateOrUpdateProfile": "Các phản hồi mới sẽ tạo hoặc cập nhật hồ sơ theo email. Chỉ những câu hỏi đã được trả lời và đã được ánh xạ mới được gửi đi.",
+          "listDoubleOptIn": "{name} (xác nhận kép)",
+          "listSingleOptIn": "{name} (xác nhận đơn)",
+          "noKlaviyoLists": "Tài khoản Klaviyo này chưa có danh sách nào. Hãy tạo một danh sách trong Klaviyo rồi quay lại đây để chọn.",
+          "klaviyoListHelp": "Những người đánh dấu ô đồng ý sẽ được đăng ký vào danh sách này, và cài đặt xác nhận của chính danh sách đó quyết định việc Klaviyo có yêu cầu họ xác nhận qua email trước hay không. Các biểu mẫu không ánh xạ ô đồng ý sẽ tạo hoặc cập nhật hồ sơ mà không đăng ký ai. Những người đã hủy đăng ký sẽ không bao giờ bị đăng ký lại.",
+          "klaviyoCustomPropertyHelp": "Một câu hỏi được gửi dưới dạng thuộc tính tùy chỉnh sẽ được đặt tên theo nhãn của câu hỏi, vì vậy nếu bạn đổi tên câu hỏi sau này, một thuộc tính mới sẽ được tạo trong Klaviyo. Số điện thoại không ở định dạng quốc tế (dấu + và mã quốc gia) cũng được lưu dưới dạng thuộc tính tùy chỉnh.",
+          "couldntLoadKlaviyoLists": "Không thể tải danh sách Klaviyo của bạn.",
+          "klaviyoListMissing": "QRdx không tìm thấy danh sách mà quá trình đồng bộ này sử dụng trong tài khoản Klaviyo của bạn. Có thể danh sách đã bị xóa trong Klaviyo: hãy chọn một danh sách khác, rồi lưu lại.",
+          "couldntLoad": "Không thể tải các cài đặt này. Vui lòng thử lại.",
+          "couldntLoadAudiences": "Không thể tải danh sách đối tượng Mailchimp của bạn."
         },
         "segmentPanel": {
           "title": "Gửi đến Segment",
@@ -5171,7 +5301,24 @@
           "apiKey": "API key",
           "save": "Lưu",
           "connect": "Kết nối",
-          "nameConnected": "Đã kết nối {name}"
+          "nameConnected": "Đã kết nối {name}",
+          "couldntConnect": "Không thể kết nối. Hãy thử lại.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Đặt tên là “QRdx”. Đặt Payment Links ở mức Read và để mọi mục khác ở mức None.",
+              "three": "Tạo khóa rồi dán vào đây (rk_live_… hoặc rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Đặt tên là “QRdx” và chọn thời hạn (hoặc không đặt). Hãy sao chép khóa, khóa chỉ hiển thị một lần."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Tạo một phiên bản với phạm vi read_products, phát hành rồi cài đặt vào cửa hàng này.",
+              "three": "Dán tên miền cửa hàng cùng client ID và secret của ứng dụng (Dev Dashboard → ứng dụng của bạn → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Sẵn sàng để chọn",
@@ -5181,7 +5328,10 @@
           "nothingToPickYet": "Chưa có gì để chọn.",
           "andMoreInThePicker": "Và nhiều hơn nữa trong trình chọn.",
           "theCsvHasOneRow": "CSV có một dòng cho mỗi sản phẩm đang hoạt động (tối đa 1,000) theo định dạng của trình nhập: đích đến, tiêu đề, thư mục và thẻ. Hãy nhập tệp này để tạo một mã QR động cho từng sản phẩm.",
-          "openTitle": "Mở {title}"
+          "openTitle": "Mở {title}",
+          "whereEditor": "Bảng điều khiển → New code (trong loại URL của trình chỉnh sửa, mục này nằm ở Use a link from…)",
+          "whereCalcom": "loại Cal.com trong trình chỉnh sửa",
+          "couldntLoad": "Không thể tải."
         },
         "page": {
           "integrations": "Tích hợp",
@@ -5198,11 +5348,52 @@
           "noIntegrationsMatchSearch": "Không có tích hợp nào khớp với “{search}”.",
           "clearSearch": "Xóa tìm kiếm",
           "searchIntegrations": "Tìm tích hợp",
-          "openToDisconnectIt": "Mở để ngắt kết nối."
+          "openToDisconnectIt": "Mở để ngắt kết nối.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Cảnh báo qua Slack, Discord và email",
+              "description": "Các mốc lượt quét, phản hồi biểu mẫu và thay đổi của mã, kèm bản tổng hợp hằng tuần."
+            },
+            "webhooks": {
+              "title": "Webhook, Zapier, Make và n8n",
+              "description": "Gửi lượt quét, phản hồi biểu mẫu và thay đổi của mã đến các công cụ của riêng bạn."
+            },
+            "pixels": {
+              "title": "Pixel theo dõi",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok và LinkedIn trên các trang được lưu trữ.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok và LinkedIn trên các trang được lưu trữ."
+            },
+            "domains": {
+              "title": "Tên miền tùy chỉnh",
+              "description": "Phân phối liên kết ngắn của các mã QR động từ tên miền của riêng bạn."
+            },
+            "assistants": {
+              "title": "Trợ lý AI",
+              "description": "Tạo mã QR từ Claude, ChatGPT, Cursor và nhiều công cụ khác qua MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Tích hợp",
           "connectThirdPartyServicesTo": "Kết nối các dịch vụ bên thứ ba để nâng cao mã QR của bạn"
+        },
+        "categories": {
+          "analytics": "Phân tích",
+          "storage": "Lưu trữ",
+          "assets": "Tài nguyên",
+          "marketing": "Tiếp thị",
+          "crm": "CRM",
+          "communication": "Giao tiếp"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL thủ công",
+          "shortLinkProvider": "Liên kết rút gọn",
+          "qrContentSource": "Nguồn mã QR",
+          "assetPicker": "Chọn tài nguyên",
+          "eventSink": "Xuất dữ liệu"
+        },
+        "availability": {
+          "noLongerAvailable": "Không còn khả dụng"
         }
       },
       "notifications": {
@@ -6741,6 +6932,10 @@
           "exempt": "Giới hạn tạo mã tính tất cả {active, number} mã đang hoạt động ({active, number}/{limit, number}). Chỉ {counted, number} mã được tạo từ {date} mới có thể bị đóng băng và được liệt kê ở đây; {always, number} mã tạo trước đó luôn được giữ.",
           "howItWorks": "Cách hoạt động",
           "dropsAll": "Bạn có thể loại bỏ tối đa {limit, number} mã khỏi nhóm mã được giữ trong {cooldown, number} ngày tới, và một mã đã bị loại bỏ không thể được giữ lại trong {cooldown, number} ngày."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Nâng cấp",
+          "undo": "Hoàn tác"
         }
       },
       "files": {
@@ -6912,7 +7107,8 @@
           "samplesStillOnPage": "{count, plural, other {Vẫn còn # mục mẫu trên trang.}} Khách truy cập sẽ không thấy các liên kết mẫu, nhưng sẽ thấy văn bản và ảnh mẫu.",
           "editPage": "Sửa trang",
           "shortLinkCopied": "Đã sao chép liên kết rút gọn",
-          "couldntCopyTheLink": "Không thể sao chép liên kết"
+          "couldntCopyTheLink": "Không thể sao chép liên kết",
+          "meterNote": "Các trang Miễn phí và Pro hiển thị một chân trang nhỏ \"Made with QRdx\"; Business sẽ gỡ bỏ chân trang này. Các trang hiện có vẫn hoạt động trên mọi gói."
         },
         "pagesSelection": {
           "countSelected": "Đã chọn {count, number}",
@@ -6940,6 +7136,22 @@
           "upload": "Tệp tối đa {free} ở gói Miễn phí, {pro} ở gói Pro.",
           "published": "Ở gói Miễn phí, bạn có {pages, plural, other {# trang}} và tệp tối đa {free}. Gói Pro bỏ giới hạn số trang và cho phép tệp tối đa {pro}.",
           "seePro": "Xem Pro"
+        },
+        "brandingSection": {
+          "title": "Thương hiệu",
+          "footerLabel": "Không có chân trang QRdx (Business)",
+          "footerHintOff": "Trang của bạn không có chân trang QRdx.",
+          "footerHintBadge": "Các trang Miễn phí và Pro hiển thị một liên kết nhỏ \"Made with QRdx\" ở cuối trang.",
+          "footerHintKept": "Được giữ lại trên gói Pro của bạn: gói đăng ký của bạn đã bắt đầu trước khi tính năng này thuộc về Business.",
+          "removeFooter": "Gỡ chân trang với Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Logo của bạn làm biểu tượng trình duyệt và tên khi chia sẻ; không có thương hiệu QRdx ở bất cứ đâu. Liên kết Báo cáo vi phạm trung lập luôn được giữ lại.",
+          "upgrade": "White-label với Business",
+          "cssLabel": "CSS tùy chỉnh",
+          "cssHelp": "Kiểu dáng chỉ áp dụng bên trong trang của bạn. Chọn các khối bằng <code>{pattern}</code> (ví dụ: <code>{example}</code>). Không thể tải hình ảnh, phông chữ và các tệp khác từ CSS.",
+          "cssUpgrade": "Nâng cấp lên Business để dùng CSS tùy chỉnh"
         }
       },
       "settings": {
@@ -7036,7 +7248,10 @@
               "endsOn": "Kết thúc vào {date}.",
               "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những thứ mới sẽ lại được tính theo giới hạn của gói Miễn phí. Từ {freezeFromDate}, nếu bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép khi kết thúc, chỉ số mã đó được giữ lại để chỉnh sửa và đo lường, các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc. Trong thời gian dùng thử, AI art và AI chat vẫn ở mức cho phép của gói Miễn phí.",
               "buyToKeep": "Để tiếp tục dùng Pro sau đó, hãy mua tại đây."
-            }
+            },
+            "teamPlan": "Gói của không gian làm việc này lấy từ gói đăng ký của chủ sở hữu hoặc thành viên phụ trách thanh toán.",
+            "askToUpgrade": "Hãy nhờ chủ sở hữu không gian làm việc hoặc thành viên phụ trách thanh toán nâng cấp.",
+            "staticFree": "Các mã tĩnh của bạn miễn phí và không bao giờ hết hạn."
           }
         },
         "webhooks": {
@@ -7555,7 +7770,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Gói & mức sử dụng",
-        "labelUsed": "Đã dùng {label}"
+        "labelUsed": "Đã dùng {label}",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, other {Còn # giới hạn khác}}"
       },
       "mobileNav": {
         "navigation": "Điều hướng",
@@ -7655,7 +7872,9 @@
         "teamMembers": "Thành viên nhóm",
         "settings": "Cài đặt",
         "switchWorkspaceNowName": "Chuyển không gian làm việc (hiện là {name})",
-        "moreWorkspacesArePartOf": "Nhiều không gian làm việc hơn nằm trong {pro} và {business}."
+        "moreWorkspacesArePartOf": "Nhiều không gian làm việc hơn nằm trong {pro} và {business}.",
+        "planName": "Gói {planName}",
+        "workspace": "Không gian làm việc"
       }
     },
     "invite": {
@@ -8881,14 +9100,16 @@
       "pickDomain": "Hãy chọn một tên miền.",
       "connectFirst": "Hãy kết nối tài khoản trước.",
       "domainNotFound": "Tên miền đó không có trong tài khoản của bạn.",
-      "domainNotSaved": "Không thể lưu tên miền. Hãy thử lại."
+      "domainNotSaved": "Không thể lưu tên miền. Hãy thử lại.",
+      "noApiKeys": "Tích hợp này không dùng khóa API."
     },
     "slackBot": {
       "unavailable": "Bot QRdx cho Slack không khả dụng ở đây.",
       "signedOut": "Đăng nhập để thay đổi mục này.",
       "notAvailableYet": "Tính năng này chưa khả dụng.",
       "rateLimited": "Bạn thử quá nhiều lần. Hãy đợi một phút.",
-      "failed": "Đã xảy ra lỗi. Vui lòng thử lại."
+      "failed": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "nothingToUnlink": "Không có gì để hủy liên kết."
     },
     "oauthApps": {
       "signedOut": "Đăng nhập để quản lý ứng dụng OAuth.",
@@ -8937,6 +9158,61 @@
         "notSlack": "Dán URL webhook đến của Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Dán URL webhook của Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Bạn đã đăng xuất. Hãy đăng nhập rồi thử lại.",
+    "rateLimited": "Có quá nhiều yêu cầu. Hãy đợi một lát rồi thử lại.",
+    "tooLarge": "Yêu cầu đó quá lớn.",
+    "invalidRequest": "QRdx không đọc được yêu cầu đó. Hãy tải lại trang rồi thử lại.",
+    "unknown": "Đã xảy ra lỗi. Hãy thử lại.",
+    "unknownIntegration": "QRdx không có tích hợp nào với tên đó.",
+    "notConfigured": "{name} chưa được thiết lập trên máy chủ này.",
+    "devDisabled": "Các lệnh gọi đến công cụ đã kết nối bị tắt ngoài môi trường production. Hãy đặt {variable} để dùng thử, hoặc mở trang với {mock} để xem dữ liệu mẫu.",
+    "confirmFirst": "Hãy xác nhận đó là bạn trước, rồi thử lại.",
+    "connectFailed": "Không thể bắt đầu kết nối {name}. Hãy thử lại.",
+    "statusFailed": "Không thể kiểm tra kết nối. Hãy thử lại.",
+    "disconnectFailed": "Không thể ngắt kết nối {name}. Hãy thử lại.",
+    "notConnected": "{name} chưa được kết nối.",
+    "reconnect": "Hãy kết nối lại {name} trong Cài đặt → Tích hợp.",
+    "connectFirst": "Hãy kết nối tài khoản trước.",
+    "reconnectFirst": "Hãy kết nối lại tài khoản trước.",
+    "notContentSource": "Tích hợp đó không nhập nội dung.",
+    "notShortLink": "Tích hợp đó không tạo liên kết rút gọn.",
+    "notFilePicker": "Tích hợp đó không chọn tệp.",
+    "notResponseSink": "Tích hợp đó không nhận phản hồi biểu mẫu.",
+    "notDataOut": "QRdx không gửi dữ liệu đến tích hợp đó.",
+    "noOptions": "Tích hợp đó không có tùy chọn nào ở đây.",
+    "noTestEvent": "Tích hợp đó không có sự kiện thử nghiệm.",
+    "bulkExportShopify": "Xuất hàng loạt chỉ có cho Shopify.",
+    "unknownContentType": "QRdx không nhận ra loại nội dung đó.",
+    "codeNotFound": "Không tìm thấy mã đó.",
+    "exportFirst": "Hãy xuất lượt quét ra trang tính trước.",
+    "otherWorkspace": "Trang tính đó thuộc về một không gian làm việc khác. Hãy chuyển sang không gian đó, hoặc xuất lại tại đây.",
+    "pickAudience": "Hãy chọn một đối tượng.",
+    "pickAudienceAgain": "Không thể dùng đối tượng đó. Hãy chọn lại.",
+    "pickList": "Hãy chọn một danh sách.",
+    "eventNames": "Đặt cho mỗi sự kiện một tên dài tối đa {max, number} ký tự.",
+    "syncNotOn": "Đồng bộ chưa được bật.",
+    "domainNotInAccount": "Tên miền này không có trong tài khoản của bạn.",
+    "dubLinkRequired": "Hãy chọn một liên kết Dub trước.",
+    "dubLinkInvalid": "Hãy kiểm tra thông tin liên kết rồi thử lại.",
+    "dubLinksFailed": "Không tải được các liên kết Dub của bạn. Hãy thử lại.",
+    "dubCreateFailed": "Không tạo được liên kết Dub. Hãy thử lại.",
+    "dubUpdateFailed": "Không cập nhật được liên kết Dub. Hãy thử lại.",
+    "dubArchiveFailed": "Không lưu trữ được liên kết Dub. Hãy thử lại.",
+    "dubAnalyticsFailed": "Không tải được số liệu phân tích của liên kết từ Dub. Hãy thử lại.",
+    "driveFilesFailed": "Không tải được các tệp Google Drive của bạn. Hãy thử lại.",
+    "provider": {
+      "unauthorized": "{name} đã từ chối thông tin đăng nhập đã lưu. Hãy kết nối lại tài khoản.",
+      "forbidden": "{name} không cho phép thao tác này với tài khoản hoặc gói của bạn.",
+      "not_found": "{name} không tìm thấy mục này.",
+      "conflict": "{name} báo có xung đột.",
+      "rate_limited": "{name} đang giới hạn số yêu cầu. Hãy thử lại sau một phút.",
+      "upgrade_required": "{name} yêu cầu gói trả phí cho thao tác này.",
+      "bad_request": "{name} đã từ chối yêu cầu.",
+      "server": "{name} gặp lỗi máy chủ. Hãy thử lại sau.",
+      "network": "Không kết nối được với {name}. Hãy kiểm tra kết nối mạng rồi thử lại."
     }
   },
   "codeBuilder": {

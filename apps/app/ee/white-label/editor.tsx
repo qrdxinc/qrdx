@@ -4,6 +4,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Textarea } from "@repo/design-system/components/ui/textarea";
 import { Diamonds as Gem, Lock } from "iconsax-reactjs";
+import { useTranslations } from "next-intl";
 import { useId, useMemo } from "react";
 import { useAvailability } from "@/components/availability-provider";
 import { MAX_CUSTOM_CSS_LENGTH } from "@/components/landing/custom-css-limit";
@@ -44,19 +45,15 @@ export function usePreviewCss(
 
 /** The Branding section's white-label line. */
 export function WhiteLabelRow({ on }: { on: boolean }) {
+  const t = useTranslations("app.dashboard.pages.whiteLabel");
   const offered = useAvailability().has("whiteLabel");
   if (!offered) return null;
-  return (
-    <BrandingRow
-      hint="Your logo as the browser icon and share name; no QRdx branding anywhere. A neutral Report abuse link always stays."
-      label="White-label (Business)"
-      on={on}
-    />
-  );
+  return <BrandingRow hint={t("hint")} label={t("label")} on={on} />;
 }
 
 /** The Branding section's upgrade button, for a page without white-label. */
 export function WhiteLabelUpgrade() {
+  const t = useTranslations("app.dashboard.pages.whiteLabel");
   const openUpgradeDialog = useGetProDialogStore(
     (state) => state.openUpgradeDialog,
   );
@@ -70,7 +67,7 @@ export function WhiteLabelUpgrade() {
       variant="outline"
     >
       <Gem />
-      White-label with Business
+      {t("upgrade")}
     </Button>
   );
 }
@@ -85,6 +82,7 @@ export function CustomCssField({
   onChange: (css: string) => void;
   allowed: boolean;
 }) {
+  const t = useTranslations("app.dashboard.pages.whiteLabel");
   const cssId = useId();
   const openUpgradeDialog = useGetProDialogStore(
     (state) => state.openUpgradeDialog,
@@ -96,7 +94,7 @@ export function CustomCssField({
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
         <Label className="text-xs font-medium" htmlFor={cssId}>
-          Custom CSS
+          {t("cssLabel")}
         </Label>
         {!allowed && (
           <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
@@ -116,9 +114,11 @@ export function CustomCssField({
         value={value}
       />
       <p className="text-muted-foreground text-xs">
-        Styles apply only inside your page. Target blocks with{" "}
-        <code>.lp-block-&lt;type&gt;</code> (e.g. <code>.lp-block-links</code>
-        ). Images, fonts and other files can't be loaded from CSS.
+        {t.rich("cssHelp", {
+          pattern: ".lp-block-<type>",
+          example: ".lp-block-links",
+          code: (chunks) => <code>{chunks}</code>,
+        })}
       </p>
       {!allowed && (
         <Button
@@ -128,7 +128,7 @@ export function CustomCssField({
           variant="outline"
         >
           <Gem />
-          Upgrade to Business for custom CSS
+          {t("cssUpgrade")}
         </Button>
       )}
     </div>

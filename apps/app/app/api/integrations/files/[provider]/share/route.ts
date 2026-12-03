@@ -5,6 +5,7 @@ import {
   providerWriteLimiter,
   resolveFilePickerClient,
 } from "@/lib/connected-accounts/server";
+import { saidJson } from "@/lib/integrations-api-text";
 
 type RouteContext = { params: Promise<{ provider: string }> };
 
@@ -27,7 +28,7 @@ export async function POST(request: Request, context: RouteContext) {
 
   const input = shareSchema.safeParse(await request.json().catch(() => null));
   if (!input.success) {
-    return NextResponse.json({ error: "Invalid item" }, { status: 400 });
+    return await saidJson(400, undefined, "invalidRequest");
   }
 
   try {

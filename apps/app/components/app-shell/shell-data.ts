@@ -2,6 +2,7 @@ import "server-only";
 
 import { unstable_rethrow } from "next/navigation";
 import { countUnarchived } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { getMeterIntl } from "@/app/(app)/settings/usage/_lib/meter-intl";
 import {
   attentionMeters,
   type Meter,
@@ -181,11 +182,15 @@ export async function getShellData(): Promise<ShellData | null> {
  */
 export async function getShellLimitWarnings(): Promise<Meter[]> {
   try {
-    const { scope } = await getActiveWorkspace();
+    const [{ scope }, intl] = await Promise.all([
+      getActiveWorkspace(),
+      getMeterIntl(),
+    ]);
     // AI theme requests are the person's own monthly allowance on Free, used
     // in the playground (which says so when it runs out), so they stay on
-    // Plan & usage only.
+    // Plan & usage only. Labelled in the person's language.
     const usage = await getUsageMeters(scope, {
+      intl,
       cappedOnly: true,
       skip: ["aiThemes"],
     });

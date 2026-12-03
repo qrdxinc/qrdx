@@ -14,6 +14,7 @@ import type { ListSelectionApi } from "@/app/(app)/dashboard/_components/list-se
 import type { QrCodeListItem } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import type { KeepableCode } from "@/lib/freeze/server";
 import en from "@/messages/en.json";
+import { EN_METERS } from "../support/meter-intl";
 
 const state = vi.hoisted(() => ({
   answer: { success: true } as
@@ -359,6 +360,7 @@ describe("the at-limit copy (1)", () => {
         checkoutOpen: { pro: true, business: true },
         cap: { limit: 10, lift: { plan: "pro", limit: null } },
       },
+      EN_METERS,
     );
     expect(copy?.reason).toMatch(/Existing codes keep redirecting\.$/);
     expect(copy?.reason).not.toContain("keep working");

@@ -17,7 +17,8 @@ export {
   INTEGRATION_CAPABILITY_LABELS,
 } from "@repo/integration-kit";
 // Content sources (Stripe, Cal.com, Calendly, Shopify, YouTube, Spotify) and
-// data out (Google Sheets, Slack, HubSpot, Mailchimp, Pipedrive, Zoho CRM)
+// data out (Google Sheets, Slack, HubSpot, Klaviyo, Mailchimp, Pipedrive, Zoho
+// CRM)
 export {
   createContentSourceClient,
   DATA_REVOCABLE_PROVIDERS,
@@ -76,6 +77,7 @@ export {
   encryptApiKey,
 } from "./core/encryption";
 export {
+  genericErrorProvider,
   IntegrationApiError,
   type IntegrationErrorCode,
   isIntegrationApiError,
@@ -133,6 +135,7 @@ export {
   GoogleSheetsClient,
 } from "./integrations/google-sheets";
 export { createHubSpotClient, HubSpotClient } from "./integrations/hubspot";
+export { createKlaviyoClient, KlaviyoClient } from "./integrations/klaviyo";
 export {
   createMailchimpClient,
   MailchimpClient,

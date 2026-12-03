@@ -1601,197 +1601,17 @@
     "status": "machine",
     "context": "qrTypes.groups.shopping.title"
   },
-  "b904a7715560": {
-    "source": "Social media",
-    "text": "सोशल मीडिया",
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) एक ओपन स्टैंडर्ड है, जिससे AI असिस्टेंट बाहरी टूल इस्तेमाल कर पाते हैं। QRdx को एक बार कनेक्ट करें, आम भाषा में QR कोड माँगें और इमेज चैट में ही पाएँ।",
     "status": "machine",
-    "context": "templates.social.label"
-  },
-  "68896b93fe71": {
-    "source": "Can I change the link after printing?",
-    "text": "क्या प्रिंट के बाद मैं लिंक बदल सकता/सकती हूँ?",
-    "status": "machine",
-    "context": "qrTypes.types.url.faqs.1.question"
-  },
-  "1d393b0081b6": {
-    "source": "PDF",
-    "text": "PDF",
-    "status": "machine",
-    "context": "templates.pdf.label"
-  },
-  "9378a2b19253": {
-    "source": "Guest Wi-Fi page",
-    "text": "गेस्ट Wi-Fi पेज",
-    "status": "machine",
-    "context": "hostedTypes.guest-wifi.compare.hostedLabel"
-  },
-  "af4ea02852eb": {
-    "source": "Invitation",
-    "text": "इन्विटेशन",
-    "status": "machine",
-    "context": "hostedTypes.invitation.name"
-  },
-  "2520a0ba5663": {
-    "source": "Contact form",
-    "text": "कॉन्टैक्ट फ़ॉर्म",
-    "status": "machine",
-    "context": "hostedTypes.contact-form.compare.hostedLabel"
-  },
-  "2f77668a9dfb": {
-    "source": "Message",
-    "text": "संदेश",
-    "status": "machine",
-    "context": "hostedTypes.message.name"
-  },
-  "7853854e464f": {
-    "source": "Business card",
-    "text": "बिज़नेस कार्ड",
-    "status": "machine",
-    "context": "industries.0.professional.items.law-firms.distances.0.label"
-  },
-  "e81c3f054ee7": {
-    "source": "Property listing",
-    "text": "प्रॉपर्टी लिस्टिंग",
-    "status": "machine",
-    "context": "pageTypes.real-estate.name"
-  },
-  "19bd8b6f6a13": {
-    "source": "Text to join",
-    "text": "जुड़ने के लिए टेक्स्ट करें",
-    "status": "machine",
-    "context": "pageCodes.type-sms-1.label"
-  },
-  "7af36c508516": {
-    "source": "Playlist",
-    "text": "प्लेलिस्ट",
-    "status": "machine",
-    "context": "pageCodes.type-spotify-1.label"
-  },
-  "4e1f49a9c8ae": {
-    "source": "Event",
-    "text": "इवेंट",
-    "status": "machine",
-    "context": "templates.event.label"
-  },
-  "99af6606ff9d": {
-    "source": "Menu",
-    "text": "मेन्यू",
-    "status": "machine",
-    "context": "pageCodes.for-food-trucks-3.label"
-  },
-  "f2e46531202a": {
-    "source": "Appointments",
-    "text": "अपॉइंटमेंट",
-    "status": "machine",
-    "context": "pageCodes.for-healthcare-2.label"
-  },
-  "56b934fcd244": {
-    "source": "Contact card",
-    "text": "कॉन्टैक्ट कार्ड",
-    "status": "machine",
-    "context": "pageCodes.for-law-firms-1.label"
-  },
-  "bae62bc38cdf": {
-    "source": "Link list",
-    "text": "लिंक सूची",
-    "status": "machine",
-    "context": "templates.links.label"
-  },
-  "c56217ae2eb3": {
-    "source": "vCard Plus",
-    "text": "vCard Plus",
-    "status": "machine",
-    "context": "templates.vcard.label"
-  },
-  "50953f52a4ff": {
-    "source": "Resume / CV",
-    "text": "रिज़्यूमे / CV",
-    "status": "machine",
-    "context": "templates.resume.label"
-  },
-  "152428da2871": {
-    "source": "Coupon",
-    "text": "कूपन",
-    "status": "machine",
-    "context": "templates.coupon.label"
-  },
-  "27c1551f4d14": {
-    "source": "App download",
-    "text": "ऐप डाउनलोड",
-    "status": "machine",
-    "context": "templates.apps.label"
-  },
-  "ba1d6162230f": {
-    "source": "Feedback & forms",
-    "text": "फ़ीडबैक और फ़ॉर्म",
-    "status": "machine",
-    "context": "templates.feedback.label"
-  },
-  "fb9ef894175c": {
-    "source": "Product",
-    "text": "प्रोडक्ट",
-    "status": "machine",
-    "context": "templates.product.label"
-  },
-  "f786ebba937c": {
-    "source": "Payments & tips",
-    "text": "पेमेंट और टिप",
-    "status": "machine",
-    "context": "templates.payment.label"
-  },
-  "773f831296bc": {
-    "source": "Pet ID tag",
-    "text": "पेट ID टैग",
-    "status": "machine",
-    "context": "templates.pet.label"
-  },
-  "f0389a23660a": {
-    "source": "Medical ID",
-    "text": "मेडिकल ID",
-    "status": "machine",
-    "context": "templates.medical.label"
-  },
-  "930d77cd70a4": {
-    "source": "Lost & found tag",
-    "text": "खोया-पाया टैग",
-    "status": "machine",
-    "context": "templates.asset-tag.label"
-  },
-  "be7e2f201293": {
-    "source": "Images",
-    "text": "इमेज",
-    "status": "machine",
-    "context": "templates.images.label"
-  },
-  "c730a09a1c2f": {
-    "source": "MP3 / Audio",
-    "text": "MP3 / ऑडियो",
-    "status": "machine",
-    "context": "templates.mp3.label"
-  },
-  "d534be829e32": {
-    "source": "Video",
-    "text": "वीडियो",
-    "status": "machine",
-    "context": "templates.video.label"
-  },
-  "f8af257eb7bb": {
-    "source": "Custom page",
-    "text": "कस्टम पेज",
-    "status": "machine",
-    "context": "templates.custom.label"
+    "context": "mcp.intro"
   },
   "297a1a709219": {
     "source": "Add the server",
     "text": "Server जोड़ें",
     "status": "machine",
     "context": "integrations.entries.claude-code.steps.0.title"
-  },
-  "66077a227143": {
-    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
-    "text": "MCP (Model Context Protocol) एक ओपन स्टैंडर्ड है, जिससे AI असिस्टेंट बाहरी टूल इस्तेमाल कर पाते हैं। QRdx को एक बार कनेक्ट करें, आम भाषा में QR कोड माँगें और इमेज चैट में ही पाएँ।",
-    "status": "machine",
-    "context": "mcp.intro"
   },
   "a6f01d2a53d1": {
     "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
@@ -2027,6 +1847,12 @@
     "status": "machine",
     "context": "mcp.tools.9.description"
   },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "कॉन्टैक्ट कार्ड",
+    "status": "machine",
+    "context": "pageCodes.for-law-firms-1.label"
+  },
   "35a90e148646": {
     "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
     "text": "vCard 3.0 कॉन्टैक्ट: नाम, संगठन, टाइटल, फ़ोन, ईमेल, वेबसाइट, पता और नोट।",
@@ -2243,6 +2069,12 @@
     "status": "machine",
     "context": "mcp.prompts.1.prompt"
   },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "बिज़नेस कार्ड",
+    "status": "machine",
+    "context": "industries.0.professional.items.law-firms.distances.0.label"
+  },
   "14c717ad3527": {
     "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
     "text": "Ada Lovelace के लिए कॉन्टैक्ट QR कोड बनाओ, CTO, Example Inc, +1 555 0100, ada@example.com, हमारे ब्रांड के नीले रंग #155dfc में।",
@@ -2308,6 +2140,12 @@
     "text": "एक QR कोड बनाओ जो feedback@example.com को ईमेल खोले, जिसका विषय Store feedback हो।",
     "status": "machine",
     "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "जुड़ने के लिए टेक्स्ट करें",
+    "status": "machine",
+    "context": "pageCodes.type-sms-1.label"
   },
   "1e4711d8bfd5": {
     "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
@@ -2765,6 +2603,12 @@
     "status": "machine",
     "context": "aiArt.faqs.2.answer"
   },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "क्या प्रिंट के बाद मैं लिंक बदल सकता/सकती हूँ?",
+    "status": "machine",
+    "context": "qrTypes.types.url.faqs.1.question"
+  },
   "e31813ec0367": {
     "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
     "text": "नहीं। कंटेंट आर्टवर्क का हिस्सा होता है, इसलिए AI आर्ट कोड स्टैटिक होते हैं। ऐसी डेस्टिनेशन के लिए जिसे आप बाद में बदल सकें और जिसमें स्कैन एनालिटिक्स हो, अपने डैशबोर्ड में डायनेमिक QR कोड बनाएँ और उसके शॉर्ट लिंक को अपने AI आर्ट कोड के कंटेंट के रूप में इस्तेमाल करें।",
@@ -2866,5 +2710,1139 @@
     "text": "QRdx आपका प्रॉम्प्ट, रेफ़रेंस इमेज या बनाई गई इमेज सेव नहीं करता; वह सिर्फ़ आपके क्रेडिट गिनता है। आर्टवर्क बनाने के लिए प्रॉम्प्ट, QR कोड इमेज और कोई भी रेफ़रेंस इमेज Vercel AI Gateway के ज़रिए OpenAI के GPT Image 2 को भेजी जाती हैं, और नतीजा सीधे आपके ब्राउज़र में लौट आता है, इसलिए जो इमेज रखनी हों उन्हें डाउनलोड कर लें।",
     "status": "machine",
     "context": "aiArt.faqs.10.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "लिंक सूची",
+    "status": "machine",
+    "context": "templates.links.label"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "सोशल मीडिया",
+    "status": "machine",
+    "context": "templates.social.label"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "templates.vcard.label"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "रिज़्यूमे / CV",
+    "status": "machine",
+    "context": "templates.resume.label"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "मेन्यू",
+    "status": "machine",
+    "context": "pageCodes.for-food-trucks-3.label"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "गेस्ट Wi-Fi पेज",
+    "status": "machine",
+    "context": "hostedTypes.guest-wifi.compare.hostedLabel"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "कूपन",
+    "status": "machine",
+    "context": "templates.coupon.label"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "इवेंट",
+    "status": "machine",
+    "context": "templates.event.label"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "इन्विटेशन",
+    "status": "machine",
+    "context": "hostedTypes.invitation.name"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "ऐप डाउनलोड",
+    "status": "machine",
+    "context": "templates.apps.label"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "फ़ीडबैक और फ़ॉर्म",
+    "status": "machine",
+    "context": "templates.feedback.label"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "कॉन्टैक्ट फ़ॉर्म",
+    "status": "machine",
+    "context": "hostedTypes.contact-form.compare.hostedLabel"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "प्रोडक्ट",
+    "status": "machine",
+    "context": "templates.product.label"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "अपॉइंटमेंट",
+    "status": "machine",
+    "context": "pageCodes.for-healthcare-2.label"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "पेमेंट और टिप",
+    "status": "machine",
+    "context": "templates.payment.label"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "प्रॉपर्टी लिस्टिंग",
+    "status": "machine",
+    "context": "pageTypes.real-estate.name"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "पेट ID टैग",
+    "status": "machine",
+    "context": "templates.pet.label"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "मेडिकल ID",
+    "status": "machine",
+    "context": "templates.medical.label"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "खोया-पाया टैग",
+    "status": "machine",
+    "context": "templates.asset-tag.label"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "templates.pdf.label"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "इमेज",
+    "status": "machine",
+    "context": "templates.images.label"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / ऑडियो",
+    "status": "machine",
+    "context": "templates.mp3.label"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "वीडियो",
+    "status": "machine",
+    "context": "templates.video.label"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "प्लेलिस्ट",
+    "status": "machine",
+    "context": "pageCodes.type-spotify-1.label"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "संदेश",
+    "status": "machine",
+    "context": "hostedTypes.message.name"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "कस्टम पेज",
+    "status": "machine",
+    "context": "templates.custom.label"
+  },
+  "194f4665bbfd": {
+    "source": "Create or pick Dub short links and track their clicks",
+    "text": "Dub शॉर्ट लिंक बनाएँ या चुनें और उनके क्लिक ट्रैक करें",
+    "status": "machine",
+    "context": "integrations.dub.description"
+  },
+  "d6d4b5e38a7a": {
+    "source": "Create short links",
+    "text": "शॉर्ट लिंक बनाएँ",
+    "status": "machine",
+    "context": "integrations.dub.features.0"
+  },
+  "e23c29515912": {
+    "source": "Track link analytics",
+    "text": "लिंक एनालिटिक्स ट्रैक करें",
+    "status": "machine",
+    "context": "integrations.dub.features.1"
+  },
+  "e4351f23dd28": {
+    "source": "Custom domains",
+    "text": "कस्टम डोमेन",
+    "status": "machine",
+    "context": "integrations.dub.features.2"
+  },
+  "5f9c606c986f": {
+    "source": "QR code generation",
+    "text": "QR कोड जनरेशन",
+    "status": "machine",
+    "context": "integrations.dub.features.3"
+  },
+  "64a2e3f4c9b2": {
+    "source": "Link expiration",
+    "text": "लिंक की समाप्ति",
+    "status": "machine",
+    "context": "integrations.dub.features.4"
+  },
+  "907db10e72cf": {
+    "source": "Create or select short links",
+    "text": "शॉर्ट लिंक बनाएँ या चुनें",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.label"
+  },
+  "e7ca48472050": {
+    "source": "Create new Dub links or select existing links for QR codes.",
+    "text": "QR कोड के लिए नए Dub लिंक बनाएँ या मौजूदा लिंक चुनें।",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.description"
+  },
+  "9f9b27d6c2aa": {
+    "source": "Manual Dub URL",
+    "text": "मैन्युअल Dub URL",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.label"
+  },
+  "f4e6abe1426f": {
+    "source": "Accept a Dub short link without connecting an account.",
+    "text": "खाता कनेक्ट किए बिना Dub शॉर्ट लिंक स्वीकार करें।",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.description"
+  },
+  "ccef93016805": {
+    "source": "Import images and logos from Google Drive for your QR codes",
+    "text": "अपने QR कोड के लिए Google Drive से इमेज और लोगो इंपोर्ट करें",
+    "status": "machine",
+    "context": "integrations.google-drive.description"
+  },
+  "a4fee120fef6": {
+    "source": "Browse your Drive files",
+    "text": "अपनी Drive फ़ाइलें देखें",
+    "status": "machine",
+    "context": "integrations.google-drive.features.0"
+  },
+  "54e468c3854c": {
+    "source": "Import images for QR codes",
+    "text": "QR कोड के लिए इमेज इंपोर्ट करें",
+    "status": "machine",
+    "context": "integrations.google-drive.features.1"
+  },
+  "884cfdf82cea": {
+    "source": "Search for files",
+    "text": "फ़ाइलें खोजें",
+    "status": "machine",
+    "context": "integrations.google-drive.features.2"
+  },
+  "e639569ef5a5": {
+    "source": "Preview thumbnails",
+    "text": "थंबनेल प्रीव्यू",
+    "status": "machine",
+    "context": "integrations.google-drive.features.3"
+  },
+  "8a2382428813": {
+    "source": "Create QR codes for Drive files",
+    "text": "Drive फ़ाइलों के लिए QR कोड बनाएँ",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.label"
+  },
+  "8370bc4cda2a": {
+    "source": "Select Google Drive files or folders and turn their share links into QR codes.",
+    "text": "Google Drive की फ़ाइलें या फ़ोल्डर चुनें और उनके शेयर लिंक को QR कोड में बदलें।",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.description"
+  },
+  "da10407b5286": {
+    "source": "Import Drive images",
+    "text": "Drive इमेज इंपोर्ट करें",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.label"
+  },
+  "59c5a97f949a": {
+    "source": "Browse images from Google Drive for QR code assets.",
+    "text": "QR कोड की सामग्री के लिए Google Drive से इमेज देखें।",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.description"
+  },
+  "0e3009e878bc": {
+    "source": "Manual Drive URL",
+    "text": "मैन्युअल Drive URL",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.label"
+  },
+  "b9ebefe72289": {
+    "source": "Accept a Google Drive file or folder URL without connecting an account.",
+    "text": "खाता कनेक्ट किए बिना Google Drive फ़ाइल या फ़ोल्डर का URL स्वीकार करें।",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.description"
+  },
+  "558b615970fc": {
+    "source": "Shorten links with your Bitly account, on bit.ly or your branded domain",
+    "text": "अपने Bitly खाते से लिंक छोटे करें, bit.ly पर या अपने ब्रांडेड डोमेन पर",
+    "status": "machine",
+    "context": "integrations.bitly.description"
+  },
+  "76cb47909be2": {
+    "source": "Create Bitly links from the QR editor",
+    "text": "QR एडिटर से Bitly लिंक बनाएँ",
+    "status": "machine",
+    "context": "integrations.bitly.features.0"
+  },
+  "886d1f44eacb": {
+    "source": "Pick an existing Bitly link",
+    "text": "मौजूदा Bitly लिंक चुनें",
+    "status": "machine",
+    "context": "integrations.bitly.features.1"
+  },
+  "eaed48c5cd33": {
+    "source": "Branded short domains",
+    "text": "ब्रांडेड शॉर्ट डोमेन",
+    "status": "machine",
+    "context": "integrations.bitly.features.2"
+  },
+  "4f4764d59ad7": {
+    "source": "Groups and domains in settings",
+    "text": "सेटिंग में ग्रुप और डोमेन",
+    "status": "machine",
+    "context": "integrations.bitly.features.3"
+  },
+  "a61211e73ddd": {
+    "source": "Shorten with Bitly",
+    "text": "Bitly से छोटा करें",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.label"
+  },
+  "5823fbbc9e9f": {
+    "source": "Create a Bitly link for a QR code's URL, or reuse one you already have.",
+    "text": "QR कोड के URL के लिए Bitly लिंक बनाएँ, या अपना पहले से बना लिंक इस्तेमाल करें।",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.description"
+  },
+  "d79095eb5bde": {
+    "source": "Generic access token",
+    "text": "Generic access token",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.label"
+  },
+  "4c59ab11b26a": {
+    "source": "In Bitly, open Settings → Developer settings → API, enter your password and copy the generated access token.",
+    "text": "Bitly में Settings → Developer settings → API खोलें, अपना पासवर्ड डालें और बना हुआ access token कॉपी करें।",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.helpText"
+  },
+  "974443dce3c9": {
+    "source": "Shorten links with your Rebrandly account on your branded domains",
+    "text": "अपने Rebrandly अकाउंट से अपने ब्रांडेड डोमेन पर लिंक छोटे करें",
+    "status": "machine",
+    "context": "integrations.rebrandly.description"
+  },
+  "8af214abc025": {
+    "source": "Create Rebrandly links from the QR editor",
+    "text": "QR एडिटर से Rebrandly लिंक बनाएं",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.0"
+  },
+  "81dd350b1c83": {
+    "source": "Pick an existing Rebrandly link",
+    "text": "पहले से बना Rebrandly लिंक चुनें",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.1"
+  },
+  "4d7d6b2e37f2": {
+    "source": "Branded domains and custom slashtags",
+    "text": "ब्रांडेड डोमेन और कस्टम slashtags",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.2"
+  },
+  "b42c91f25a6d": {
+    "source": "Shorten with Rebrandly",
+    "text": "Rebrandly से छोटा करें",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.label"
+  },
+  "832975c094d8": {
+    "source": "Create a branded Rebrandly link for a QR code's URL, or reuse one you already have.",
+    "text": "QR कोड के URL के लिए ब्रांडेड Rebrandly लिंक बनाएं, या पहले से बना कोई लिंक दोबारा इस्तेमाल करें।",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.description"
+  },
+  "16f0ee47f993": {
+    "source": "API key",
+    "text": "API key",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.label"
+  },
+  "140c5c95aa84": {
+    "source": "In Rebrandly, open Account → API keys, click New API key and copy it.",
+    "text": "Rebrandly में Account → API keys खोलें, New API key पर क्लिक करें और उसे कॉपी करें।",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.helpText"
+  },
+  "695ca06f886b": {
+    "source": "Shorten links with your Short.io account on your own domain",
+    "text": "अपने Short.io अकाउंट से अपने डोमेन पर लिंक छोटे करें",
+    "status": "machine",
+    "context": "integrations.short-io.description"
+  },
+  "cc73bfe6fde3": {
+    "source": "Create Short.io links from the QR editor",
+    "text": "QR एडिटर से Short.io लिंक बनाएं",
+    "status": "machine",
+    "context": "integrations.short-io.features.0"
+  },
+  "c1dcc6b84209": {
+    "source": "Pick an existing Short.io link",
+    "text": "पहले से बना Short.io लिंक चुनें",
+    "status": "machine",
+    "context": "integrations.short-io.features.1"
+  },
+  "002ffed78d23": {
+    "source": "Choose which of your domains new links use",
+    "text": "चुनें कि नए लिंक आपके किस डोमेन पर बनें",
+    "status": "machine",
+    "context": "integrations.short-io.features.2"
+  },
+  "a705830be6d5": {
+    "source": "Shorten with Short.io",
+    "text": "Short.io से छोटा करें",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.label"
+  },
+  "52d9a8cf62b1": {
+    "source": "Create a Short.io link on your domain for a QR code's URL, or reuse one you already have.",
+    "text": "QR कोड के URL के लिए अपने डोमेन पर Short.io लिंक बनाएं, या पहले से बना कोई लिंक दोबारा इस्तेमाल करें।",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.description"
+  },
+  "b2b13b4fb132": {
+    "source": "Secret API key",
+    "text": "Secret API key",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.label"
+  },
+  "009d591c9489": {
+    "source": "In Short.io, open Integrations & API → API, click Create API key, keep it a secret (private) key and copy it.",
+    "text": "Short.io में Integrations & API → API खोलें, Create API key पर क्लिक करें, उसे secret (private) key ही रखें और कॉपी करें।",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.helpText"
+  },
+  "f1413247c1a0": {
+    "source": "Import your Uniqode dynamic codes and point them at their new QRdx codes",
+    "text": "अपने Uniqode डायनेमिक कोड इंपोर्ट करें और उन्हें उनके नए QRdx कोड की ओर पॉइंट करें",
+    "status": "machine",
+    "context": "integrations.uniqode.description"
+  },
+  "a435f8a0b371": {
+    "source": "Import dynamic website codes from Codes → Import",
+    "text": "Codes → Import से डायनेमिक वेबसाइट कोड इंपोर्ट करें",
+    "status": "machine",
+    "context": "integrations.uniqode.features.0"
+  },
+  "f58565b30149": {
+    "source": "Point old Uniqode codes at their new QRdx codes, with undo",
+    "text": "पुराने Uniqode कोड को उनके नए QRdx कोड की ओर पॉइंट करें, अनडू के साथ",
+    "status": "machine",
+    "context": "integrations.uniqode.features.1"
+  },
+  "018e77bfcc34": {
+    "source": "In Uniqode, open API in the left sidebar and copy your API key. Uniqode's API comes with the Core plan and above, for Owners and Admins.",
+    "text": "Uniqode में बाईं साइडबार में API खोलें और अपनी API key कॉपी करें। Uniqode की API Core प्लान और उससे ऊपर के प्लान में मिलती है, Owners और Admins के लिए।",
+    "status": "machine",
+    "context": "integrations.uniqode.apiKey.helpText"
+  },
+  "bce852d540ed": {
+    "source": "Pick a Dropbox file or folder and encode its shared link",
+    "text": "कोई Dropbox फ़ाइल या फ़ोल्डर चुनें और उसका शेयर्ड लिंक एन्कोड करें",
+    "status": "machine",
+    "context": "integrations.dropbox.description"
+  },
+  "6a82f408d69a": {
+    "source": "Browse folders and search your Dropbox",
+    "text": "फ़ोल्डर ब्राउज़ करें और अपना Dropbox खोजें",
+    "status": "machine",
+    "context": "integrations.dropbox.features.0"
+  },
+  "115aa2cab849": {
+    "source": "Creates a shared link, or reuses the existing one",
+    "text": "शेयर्ड लिंक बनाता है, या मौजूदा लिंक दोबारा इस्तेमाल करता है",
+    "status": "machine",
+    "context": "integrations.dropbox.features.1"
+  },
+  "1e1b1b8e85c2": {
+    "source": "Direct file links for PDF, audio and download blocks",
+    "text": "PDF, ऑडियो और डाउनलोड ब्लॉक के लिए सीधे फ़ाइल लिंक",
+    "status": "machine",
+    "context": "integrations.dropbox.features.2"
+  },
+  "166ce420fb22": {
+    "source": "Pick from Dropbox",
+    "text": "Dropbox से चुनें",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.label"
+  },
+  "5814b0a609d1": {
+    "source": "Browse or search Dropbox, then use the file's shared link as the QR code's URL or a page's file.",
+    "text": "Dropbox ब्राउज़ या खोजें, फिर फ़ाइल के शेयर्ड लिंक को QR कोड के URL या किसी पेज की फ़ाइल के तौर पर इस्तेमाल करें।",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.description"
+  },
+  "c11f80465260": {
+    "source": "Pick a OneDrive or SharePoint file and encode a view-only sharing link",
+    "text": "कोई OneDrive या SharePoint फ़ाइल चुनें और सिर्फ़ देखने वाला शेयरिंग लिंक एन्कोड करें",
+    "status": "machine",
+    "context": "integrations.onedrive.description"
+  },
+  "e01a26f921cd": {
+    "source": "Personal OneDrive and OneDrive for Business",
+    "text": "पर्सनल OneDrive और OneDrive for Business",
+    "status": "machine",
+    "context": "integrations.onedrive.features.0"
+  },
+  "392d94c0bb32": {
+    "source": "Creates a view-only “Anyone with the link” link",
+    "text": "सिर्फ़ देखने वाला “Anyone with the link” लिंक बनाता है",
+    "status": "machine",
+    "context": "integrations.onedrive.features.1"
+  },
+  "a4b9da214de6": {
+    "source": "Falls back to an organization link when your admin requires it",
+    "text": "आपके एडमिन की ज़रूरत होने पर ऑर्गनाइज़ेशन लिंक पर चला जाता है",
+    "status": "machine",
+    "context": "integrations.onedrive.features.2"
+  },
+  "de836523383b": {
+    "source": "Pick from OneDrive",
+    "text": "OneDrive से चुनें",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.label"
+  },
+  "e7ccb690d381": {
+    "source": "Browse or search OneDrive, then use a view-only sharing link as the QR code's URL.",
+    "text": "OneDrive में ब्राउज़ या सर्च करें, फिर सिर्फ़ देखने वाले शेयरिंग लिंक को QR कोड के URL के रूप में इस्तेमाल करें।",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.description"
+  },
+  "0f4bedd4db46": {
+    "source": "Pick a Notion page you shared with QRdx and encode its public link",
+    "text": "QRdx के साथ शेयर किया हुआ कोई Notion पेज चुनें और उसके पब्लिक लिंक को एन्कोड करें",
+    "status": "machine",
+    "context": "integrations.notion.description"
+  },
+  "2a527ddd31ac": {
+    "source": "Search pages you shared with QRdx",
+    "text": "QRdx के साथ शेयर किए गए पेज सर्च करें",
+    "status": "machine",
+    "context": "integrations.notion.features.0"
+  },
+  "e816509dea93": {
+    "source": "Uses the page's “Publish to web” link",
+    "text": "पेज के “Publish to web” लिंक का इस्तेमाल करता है",
+    "status": "machine",
+    "context": "integrations.notion.features.1"
+  },
+  "570c462b8e97": {
+    "source": "Tells you when a page isn't published yet",
+    "text": "अगर कोई पेज अभी पब्लिश नहीं हुआ है, तो बता देता है",
+    "status": "machine",
+    "context": "integrations.notion.features.2"
+  },
+  "06486e914ac9": {
+    "source": "Pick a Notion page",
+    "text": "Notion पेज चुनें",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.label"
+  },
+  "65816e094589": {
+    "source": "Search the pages you shared with QRdx and use the page's public link as the QR code's URL.",
+    "text": "QRdx के साथ शेयर किए गए पेज सर्च करें और पेज के पब्लिक लिंक को QR कोड के URL के रूप में इस्तेमाल करें।",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.description"
+  },
+  "f107ed658249": {
+    "source": "Turn your Stripe Payment Links into QR codes in one click",
+    "text": "अपने Stripe Payment Links को एक क्लिक में QR कोड बनाएं",
+    "status": "machine",
+    "context": "integrations.stripe.description"
+  },
+  "c1a40558b4e7": {
+    "source": "Active Payment Links with name, amount and currency",
+    "text": "नाम, रकम और करेंसी के साथ एक्टिव Payment Links",
+    "status": "machine",
+    "context": "integrations.stripe.features.0"
+  },
+  "8dc79eaeba20": {
+    "source": "Read-only restricted key (Payment Links: Read)",
+    "text": "सिर्फ़ पढ़ने वाली restricted key (Payment Links: Read)",
+    "status": "machine",
+    "context": "integrations.stripe.features.1"
+  },
+  "077536610739": {
+    "source": "Test-mode keys are labeled",
+    "text": "टेस्ट-मोड की keys पर लेबल होता है",
+    "status": "machine",
+    "context": "integrations.stripe.features.2"
+  },
+  "82798ab5d757": {
+    "source": "Pick a payment link",
+    "text": "पेमेंट लिंक चुनें",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.label"
+  },
+  "05d3fe2a7a96": {
+    "source": "List your active Payment Links with their price and make a QR code that opens checkout.",
+    "text": "अपने एक्टिव Payment Links को उनकी कीमत के साथ देखें और ऐसा QR कोड बनाएं जो चेकआउट खोले।",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.description"
+  },
+  "222329e63b52": {
+    "source": "Restricted API key",
+    "text": "Restricted API key",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.label"
+  },
+  "ea9ae44e99fd": {
+    "source": "Create a restricted key with Payment Links set to Read and every other permission set to None.",
+    "text": "ऐसी restricted key बनाएं जिसमें Payment Links को Read पर और बाकी हर अनुमति को None पर रखा गया हो।",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.helpText"
+  },
+  "b5274d51a714": {
+    "source": "Pick a Cal.com event type and make a booking QR code",
+    "text": "Cal.com का कोई इवेंट टाइप चुनें और बुकिंग QR कोड बनाएं",
+    "status": "machine",
+    "context": "integrations.calcom.description"
+  },
+  "fb758ef8364f": {
+    "source": "Event types with their length",
+    "text": "अवधि के साथ इवेंट टाइप",
+    "status": "machine",
+    "context": "integrations.calcom.features.0"
+  },
+  "2c6ce26282d9": {
+    "source": "Booking page URLs, ready to encode",
+    "text": "बुकिंग पेज के URL, एन्कोड करने के लिए तैयार",
+    "status": "machine",
+    "context": "integrations.calcom.features.1"
+  },
+  "d88e6d61f9be": {
+    "source": "Hidden event types are skipped",
+    "text": "छिपे हुए इवेंट टाइप छोड़ दिए जाते हैं",
+    "status": "machine",
+    "context": "integrations.calcom.features.2"
+  },
+  "1ea8d211d94d": {
+    "source": "Pick an event type",
+    "text": "इवेंट टाइप चुनें",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.label"
+  },
+  "45ab4168e878": {
+    "source": "List your event types and encode the booking page, so a scan opens your calendar.",
+    "text": "अपने इवेंट टाइप देखें और बुकिंग पेज को एन्कोड करें, ताकि स्कैन करने पर आपका कैलेंडर खुले।",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.description"
+  },
+  "eff7f8a10ceb": {
+    "source": "In Cal.com, open Settings → Developer → API keys, create a key and copy it (it is shown once).",
+    "text": "Cal.com में Settings → Developer → API keys खोलें, एक key बनाएं और उसे कॉपी करें (वह सिर्फ़ एक बार दिखती है)।",
+    "status": "machine",
+    "context": "integrations.calcom.apiKey.helpText"
+  },
+  "dd7f1cae1c74": {
+    "source": "Pick a Calendly event type and make a scheduling QR code",
+    "text": "Calendly का कोई इवेंट टाइप चुनें और शेड्यूलिंग QR कोड बनाएं",
+    "status": "machine",
+    "context": "integrations.calendly.description"
+  },
+  "297b1faf29d1": {
+    "source": "Active event types with their length",
+    "text": "अवधि के साथ एक्टिव इवेंट टाइप",
+    "status": "machine",
+    "context": "integrations.calendly.features.0"
+  },
+  "4f2c5299dfc9": {
+    "source": "Scheduling URLs, ready to encode",
+    "text": "शेड्यूलिंग URL, एन्कोड करने के लिए तैयार",
+    "status": "machine",
+    "context": "integrations.calendly.features.1"
+  },
+  "b74d0c5b3a47": {
+    "source": "Read-only access (users:read, event_types:read)",
+    "text": "सिर्फ़ पढ़ने की एक्सेस (users:read, event_types:read)",
+    "status": "machine",
+    "context": "integrations.calendly.features.2"
+  },
+  "d5b5e1a8917b": {
+    "source": "List your active event types and encode the scheduling link, so a scan opens your booking page.",
+    "text": "अपने एक्टिव इवेंट टाइप देखें और शेड्यूलिंग लिंक को एन्कोड करें, ताकि स्कैन करने पर आपका बुकिंग पेज खुले।",
+    "status": "machine",
+    "context": "integrations.calendly.capabilities.0.description"
+  },
+  "843d62c9066a": {
+    "source": "Make QR codes for your Shopify products, one or all at once",
+    "text": "अपने Shopify प्रोडक्ट के लिए QR कोड बनाएं, एक-एक करके या सब एक साथ",
+    "status": "machine",
+    "context": "integrations.shopify.description"
+  },
+  "9ab61d2f6225": {
+    "source": "Active products with image and price",
+    "text": "इमेज और कीमत के साथ एक्टिव प्रोडक्ट",
+    "status": "machine",
+    "context": "integrations.shopify.features.0"
+  },
+  "4fd7e56d736e": {
+    "source": "Online Store product URLs (your primary domain)",
+    "text": "Online Store प्रोडक्ट URL (आपका प्राइमरी डोमेन)",
+    "status": "machine",
+    "context": "integrations.shopify.features.1"
+  },
+  "d10ebb3cd3f9": {
+    "source": "Bulk: download a CSV for the QR code importer",
+    "text": "बल्क: QR कोड इम्पोर्टर के लिए CSV डाउनलोड करें",
+    "status": "machine",
+    "context": "integrations.shopify.features.2"
+  },
+  "f5c8cc8860bf": {
+    "source": "Pick a product",
+    "text": "प्रोडक्ट चुनें",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.label"
+  },
+  "6149ac0d3915": {
+    "source": "Search your active products with their image and price, and encode the product's page on your store.",
+    "text": "अपने एक्टिव प्रोडक्ट इमेज और कीमत के साथ खोजें, और अपने स्टोर पर उस प्रोडक्ट का पेज एन्कोड करें।",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.description"
+  },
+  "93c45a353a02": {
+    "source": "Admin API access token",
+    "text": "Admin API access token",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.label"
+  },
+  "abbfafaf7c6f": {
+    "source": "Create an app with the read_products scope for your store, install it, then paste your store domain and its credentials.",
+    "text": "अपने स्टोर के लिए read_products स्कोप वाला ऐप बनाएँ, उसे इंस्टॉल करें, फिर अपना स्टोर डोमेन और उसके क्रेडेंशियल पेस्ट करें।",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.helpText"
+  },
+  "b9d85af6537d": {
+    "source": "Paste any YouTube link: videos, Shorts, playlists and channels are cleaned up with a preview",
+    "text": "कोई भी YouTube लिंक पेस्ट करें: वीडियो, Shorts, प्लेलिस्ट और चैनल प्रीव्यू के साथ साफ़ हो जाते हैं",
+    "status": "machine",
+    "context": "integrations.youtube.description"
+  },
+  "658c2aa177d5": {
+    "source": "youtu.be, Shorts, live, embed and YouTube Music links",
+    "text": "youtu.be, Shorts, लाइव, एम्बेड और YouTube Music लिंक",
+    "status": "machine",
+    "context": "integrations.youtube.features.0"
+  },
+  "986669b66c56": {
+    "source": "Keeps timestamps and playlists, drops tracking parameters",
+    "text": "टाइमस्टैम्प और प्लेलिस्ट रखता है, ट्रैकिंग पैरामीटर हटा देता है",
+    "status": "machine",
+    "context": "integrations.youtube.features.1"
+  },
+  "a6aa68a0dea2": {
+    "source": "Title and thumbnail preview",
+    "text": "टाइटल और थंबनेल प्रीव्यू",
+    "status": "machine",
+    "context": "integrations.youtube.features.2"
+  },
+  "aba6e03b42a7": {
+    "source": "Smart YouTube links",
+    "text": "स्मार्ट YouTube लिंक",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.label"
+  },
+  "b4eb5e305d45": {
+    "source": "Recognizes youtu.be, Shorts, live, embed, music.youtube.com and timestamp links, removes tracking and previews the title and thumbnail.",
+    "text": "youtu.be, Shorts, लाइव, एम्बेड, music.youtube.com और टाइमस्टैम्प वाले लिंक पहचानता है, ट्रैकिंग हटाता है और टाइटल व थंबनेल का प्रीव्यू दिखाता है।",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.description"
+  },
+  "0fc5c92ab780": {
+    "source": "Your channel's videos",
+    "text": "आपके चैनल के वीडियो",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.label"
+  },
+  "59f080ad0df8": {
+    "source": "Name your channel and pick one of its latest uploads (when this server has a YouTube Data API key).",
+    "text": "अपने चैनल का नाम डालें और उसके नवीनतम अपलोड में से एक चुनें (जब इस सर्वर के पास YouTube Data API key हो)।",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.description"
+  },
+  "ca7fb30bd0b9": {
+    "source": "Paste any Spotify link or URI: songs, albums, artists, playlists and podcasts get a clean link and preview",
+    "text": "कोई भी Spotify लिंक या URI पेस्ट करें: गाने, एल्बम, आर्टिस्ट, प्लेलिस्ट और पॉडकास्ट को साफ़ लिंक और प्रीव्यू मिलता है",
+    "status": "machine",
+    "context": "integrations.spotify.description"
+  },
+  "4101ad3eabbe": {
+    "source": "Songs, albums, artists, playlists, podcasts and audiobooks",
+    "text": "गाने, एल्बम, आर्टिस्ट, प्लेलिस्ट, पॉडकास्ट और ऑडियोबुक",
+    "status": "machine",
+    "context": "integrations.spotify.features.0"
+  },
+  "63f3c79f915a": {
+    "source": "open.spotify.com, /intl-xx/ and embed links, spotify: URIs",
+    "text": "open.spotify.com, /intl-xx/ और एम्बेड लिंक, spotify: URI",
+    "status": "machine",
+    "context": "integrations.spotify.features.1"
+  },
+  "7dd5d80a2922": {
+    "source": "Title and cover preview",
+    "text": "टाइटल और कवर प्रीव्यू",
+    "status": "machine",
+    "context": "integrations.spotify.features.2"
+  },
+  "5a71016d62ab": {
+    "source": "Smart Spotify links",
+    "text": "स्मार्ट Spotify लिंक",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.label"
+  },
+  "cecb90f269c0": {
+    "source": "Recognizes open.spotify.com links (also /intl-xx/ and embeds) and spotify: URIs, removes tracking and previews the title and cover.",
+    "text": "open.spotify.com लिंक (/intl-xx/ और एम्बेड भी) और spotify: URI पहचानता है, ट्रैकिंग हटाता है और टाइटल व कवर का प्रीव्यू दिखाता है।",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.description"
+  },
+  "73f91221eb2f": {
+    "source": "Your playlists",
+    "text": "आपकी प्लेलिस्ट",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.label"
+  },
+  "ed878c236184": {
+    "source": "Paste your profile link and pick one of your public playlists (when this server has Spotify app credentials).",
+    "text": "अपना प्रोफ़ाइल लिंक पेस्ट करें और अपनी पब्लिक प्लेलिस्ट में से एक चुनें (जब इस सर्वर के पास Spotify ऐप क्रेडेंशियल हों)।",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.description"
+  },
+  "9e2658346a1c": {
+    "source": "Export scans and form responses to a new Google Sheet, and keep scans in sync",
+    "text": "स्कैन और फ़ॉर्म के जवाब नई Google Sheet में एक्सपोर्ट करें, और स्कैन को सिंक में रखें",
+    "status": "machine",
+    "context": "integrations.google-sheets.description"
+  },
+  "a15a10d7ab74": {
+    "source": "New spreadsheet per export, owned by your Google account",
+    "text": "हर एक्सपोर्ट के लिए नई स्प्रेडशीट, जो आपके Google खाते की होती है",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.0"
+  },
+  "a877008123ea": {
+    "source": "Keep in sync: new scans appended in batches, never one call per scan",
+    "text": "सिंक में रखें: नए स्कैन बैच में जुड़ते हैं, हर स्कैन के लिए अलग कॉल कभी नहीं",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.1"
+  },
+  "2b1950268c62": {
+    "source": "Retries with backoff and no duplicate rows",
+    "text": "बैकऑफ़ के साथ दोबारा कोशिश, और डुप्लीकेट पंक्तियाँ नहीं",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.2"
+  },
+  "74e42c4b89f6": {
+    "source": "Scans to a sheet",
+    "text": "स्कैन शीट में",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.label"
+  },
+  "7dd8192e4a96": {
+    "source": "Export the scans of one code or all codes to a new sheet (time, code, country, city, device, OS, browser, referrer, language), then optionally append new scans in batches.",
+    "text": "एक कोड या सभी कोड के स्कैन नई शीट में एक्सपोर्ट करें (समय, कोड, देश, शहर, डिवाइस, OS, ब्राउज़र, रेफ़रर, भाषा), फिर चाहें तो नए स्कैन बैच में जोड़ते रहें।",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.description"
+  },
+  "fd2b0b5e9e3f": {
+    "source": "Form responses to a sheet",
+    "text": "फ़ॉर्म रिस्पॉन्स शीट में",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.label"
+  },
+  "3ebb9a9e188f": {
+    "source": "Export a hosted page's form responses to a new sheet, one column per question.",
+    "text": "किसी होस्टेड पेज के फ़ॉर्म रिस्पॉन्स नई शीट में एक्सपोर्ट करें, हर सवाल के लिए एक कॉलम।",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.description"
+  },
+  "1447f1c70ea0": {
+    "source": "Add QRdx to a Slack channel and get scan milestones, form responses and code changes there",
+    "text": "QRdx को Slack चैनल में जोड़ें और स्कैन माइलस्टोन, फ़ॉर्म रिस्पॉन्स और कोड में बदलाव की जानकारी वहीं पाएँ",
+    "status": "machine",
+    "context": "integrations.slack.description"
+  },
+  "0915e26fdb6b": {
+    "source": "Add to Slack instead of pasting a webhook URL",
+    "text": "webhook URL पेस्ट करने की जगह Slack में जोड़ें",
+    "status": "machine",
+    "context": "integrations.slack.features.0"
+  },
+  "437c2c2b49e6": {
+    "source": "Same alerts as pasted webhooks: milestones, form responses, code changes",
+    "text": "पेस्ट किए गए webhook जैसे ही अलर्ट: माइलस्टोन, फ़ॉर्म रिस्पॉन्स, कोड में बदलाव",
+    "status": "machine",
+    "context": "integrations.slack.features.1"
+  },
+  "30bdc84f2f12": {
+    "source": "Only the incoming-webhook permission",
+    "text": "सिर्फ़ incoming-webhook की अनुमति",
+    "status": "machine",
+    "context": "integrations.slack.features.2"
+  },
+  "7f0f2f7e6498": {
+    "source": "Alerts in a channel",
+    "text": "चैनल में अलर्ट",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.label"
+  },
+  "a9578ed5fac8": {
+    "source": "Pick a channel in Slack; QRdx posts the alerts you choose in Settings → Notifications.",
+    "text": "Slack में एक चैनल चुनें; Settings → Notifications में आप जो अलर्ट चुनते हैं, QRdx वही वहाँ पोस्ट करता है।",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.description"
+  },
+  "5b95d38caf47": {
+    "source": "Create or update a HubSpot contact for every form response on your hosted pages",
+    "text": "अपने होस्टेड पेज पर आए हर फ़ॉर्म रिस्पॉन्स के लिए HubSpot कॉन्टैक्ट बनाएँ या अपडेट करें",
+    "status": "machine",
+    "context": "integrations.hubspot.description"
+  },
+  "9d7de62b0c76": {
+    "source": "Upsert by email: no duplicate contacts",
+    "text": "ईमेल से upsert: कोई डुप्लिकेट कॉन्टैक्ट नहीं",
+    "status": "machine",
+    "context": "integrations.hubspot.features.0"
+  },
+  "fea5e9e30891": {
+    "source": "Field mapping with suggested defaults",
+    "text": "सुझाए गए डिफ़ॉल्ट के साथ फ़ील्ड मैपिंग",
+    "status": "machine",
+    "context": "integrations.hubspot.features.1"
+  },
+  "f4887bf57cf9": {
+    "source": "Batched, retried with backoff, last sync shown in settings",
+    "text": "बैच में भेजा जाता है, backoff के साथ दोबारा कोशिश होती है, आख़िरी सिंक सेटिंग में दिखता है",
+    "status": "machine",
+    "context": "integrations.hubspot.features.2"
+  },
+  "9b4766015f1c": {
+    "source": "Form responses to contacts",
+    "text": "फ़ॉर्म रिस्पॉन्स से कॉन्टैक्ट",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.label"
+  },
+  "42d4f580c05f": {
+    "source": "Each new response upserts a contact by email, with the fields you map (email, name and phone are suggested).",
+    "text": "हर नया रिस्पॉन्स ईमेल के आधार पर कॉन्टैक्ट को upsert करता है, उन फ़ील्ड के साथ जिन्हें आप मैप करते हैं (ईमेल, नाम और फ़ोन सुझाए जाते हैं)।",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.description"
+  },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "आपके होस्टेड पेज पर हर फ़ॉर्म रिस्पॉन्स के लिए Klaviyo प्रोफ़ाइल बनाएँ या अपडेट करें, और सहमति देने वाले लोगों को एक लिस्ट में सब्सक्राइब करें",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "प्रोफ़ाइल ईमेल से मैच होती हैं: डुप्लिकेट प्रोफ़ाइल नहीं बनतीं",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "सब्सक्राइब सिर्फ़ तभी होता है जब सहमति वाला चेकबॉक्स टिक किया गया हो; लिस्ट की अपनी opt-in सेटिंग लागू रहती है",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "अनसब्सक्राइब कर चुके लोगों को दोबारा सब्सक्राइब नहीं करता",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "कोई भी सवाल कस्टम प्रॉपर्टी के रूप में, उसके लेबल के नाम से",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "फ़ॉर्म रिस्पॉन्स से प्रोफ़ाइल",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "हर नया रिस्पॉन्स आपके मैप किए सवालों के साथ एक प्रोफ़ाइल बनाता है, या उसी ईमेल वाली प्रोफ़ाइल को अपडेट करता है। सहमति वाला चेकबॉक्स टिक करने वाले लोग आपकी चुनी हुई लिस्ट में सब्सक्राइब भी हो जाते हैं।",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
+  "e02ca336c947": {
+    "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
+    "text": "फ़ॉर्म रिस्पॉन्स से Mailchimp ऑडियंस के सदस्य जोड़ें या अपडेट करें, टैग और सहमति के साथ",
+    "status": "machine",
+    "context": "integrations.mailchimp.description"
+  },
+  "163146953adc": {
+    "source": "Pick the audience and tags",
+    "text": "ऑडियंस और टैग चुनें",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.0"
+  },
+  "5a40c6a1a741": {
+    "source": "Consent: subscribed only with a ticked checkbox, otherwise double opt-in",
+    "text": "सहमति: चेकबॉक्स टिक होने पर ही सब्सक्राइब, वरना double opt-in",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.1"
+  },
+  "3869c32ab373": {
+    "source": "Form responses to an audience",
+    "text": "फ़ॉर्म रिस्पॉन्स से ऑडियंस",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.label"
+  },
+  "7a3ed58a319a": {
+    "source": "Each new response adds or updates a member of the audience you choose, with your tags. Only answered, mapped questions are sent, and a consent checkbox decides who is subscribed.",
+    "text": "हर नया रिस्पॉन्स आपकी चुनी ऑडियंस के किसी सदस्य को आपके टैग के साथ जोड़ता या अपडेट करता है। सिर्फ़ वही मैप किए गए सवाल भेजे जाते हैं जिनका जवाब दिया गया हो, और सहमति चेकबॉक्स तय करता है कि कौन सब्सक्राइब होगा।",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.description"
+  },
+  "c6423c5e3ad5": {
+    "source": "Create or update a Pipedrive person for every form response on your hosted pages, and optionally a lead for each one",
+    "text": "अपने होस्टेड पेज पर आए हर फ़ॉर्म रिस्पॉन्स के लिए Pipedrive person बनाएँ या अपडेट करें, और चाहें तो हर एक के लिए एक लीड भी",
+    "status": "machine",
+    "context": "integrations.pipedrive.description"
+  },
+  "b09e551b85f9": {
+    "source": "Persons found by email: no duplicate persons",
+    "text": "person ईमेल से ढूँढा जाता है: कोई डुप्लिकेट person नहीं",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.0"
+  },
+  "3e5b3a129ddc": {
+    "source": "Optional lead for every response, never created twice on a retry",
+    "text": "हर रिस्पॉन्स के लिए वैकल्पिक लीड, दोबारा कोशिश होने पर भी दो बार नहीं बनती",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.1"
+  },
+  "5d304dafaecf": {
+    "source": "Form responses to persons and leads",
+    "text": "फ़ॉर्म रिस्पॉन्स से person और लीड",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.label"
+  },
+  "dd1e0836da0a": {
+    "source": "Each new response creates or updates a person found by email, with the fields you map (email, name and phone are suggested), and can add a lead linked to that person.",
+    "text": "हर नया रिस्पॉन्स ईमेल से ढूँढे गए person को बनाता या अपडेट करता है, उन फ़ील्ड के साथ जिन्हें आप मैप करते हैं (ईमेल, नाम और फ़ोन सुझाए जाते हैं), और उस person से जुड़ी एक लीड भी जोड़ सकता है।",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.description"
+  },
+  "dc0e471c87b1": {
+    "source": "Send every scan and form response to a Segment source as a Track event",
+    "text": "हर स्कैन और फ़ॉर्म रिस्पॉन्स को Track event के रूप में Segment source को भेजें",
+    "status": "machine",
+    "context": "integrations.segment.description"
+  },
+  "3eece667d746": {
+    "source": "Event names you choose, for scans and for form responses",
+    "text": "आपके चुने हुए इवेंट नाम, स्कैन और फ़ॉर्म रिस्पॉन्स के लिए",
+    "status": "machine",
+    "context": "integrations.segment.features.0"
+  },
+  "af59acf39457": {
+    "source": "US or EU workspaces",
+    "text": "US या EU वर्कस्पेस",
+    "status": "machine",
+    "context": "integrations.segment.features.1"
+  },
+  "8881f363ce73": {
+    "source": "Batched and retried with backoff, a stable messageId on every event, last sync shown in settings",
+    "text": "बैच में भेजे जाते हैं, बैकऑफ़ के साथ दोबारा कोशिश होती है, हर इवेंट पर स्थिर messageId रहता है, और आख़िरी सिंक सेटिंग्स में दिखता है",
+    "status": "machine",
+    "context": "integrations.segment.features.2"
+  },
+  "d78547ee720f": {
+    "source": "Scans as Track events",
+    "text": "स्कैन, Track इवेंट के रूप में",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.label"
+  },
+  "d0f37bdc94f6": {
+    "source": "Each scan of the workspace's codes becomes a Track call with the code, country, region, city, device, OS, browser, referrer, language, A/B variant and whether it was a QR scan or an NFC tap.",
+    "text": "वर्कस्पेस के कोड का हर स्कैन एक Track कॉल बन जाता है, जिसमें कोड, देश, क्षेत्र, शहर, डिवाइस, OS, ब्राउज़र, रेफ़रर, भाषा, A/B वैरिएंट और यह जानकारी होती है कि वह QR स्कैन था या NFC टैप।",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.description"
+  },
+  "6c59444d2d84": {
+    "source": "Form responses as Track events",
+    "text": "फ़ॉर्म रिस्पॉन्स, Track इवेंट के रूप में",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.label"
+  },
+  "96a031b68a34": {
+    "source": "Each form response on the workspace's hosted pages becomes a Track call with the page, the form and every answered question.",
+    "text": "वर्कस्पेस के होस्टेड पेज पर आया हर फ़ॉर्म रिस्पॉन्स एक Track कॉल बन जाता है, जिसमें पेज, फ़ॉर्म और हर जवाब दिया गया सवाल होता है।",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.description"
+  },
+  "4fea45c10657": {
+    "source": "Write key",
+    "text": "Write key",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.label"
+  },
+  "8747e0eb3671": {
+    "source": "In Segment, add an HTTP API source, open its Settings → API Keys and copy the write key.",
+    "text": "Segment में HTTP API सोर्स जोड़ें, उसकी Settings → API Keys खोलें और write key कॉपी करें।",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.helpText"
+  },
+  "c969db0a9b79": {
+    "source": "Create or update a Zoho CRM lead for every form response on your hosted pages",
+    "text": "आपके होस्टेड पेज पर आए हर फ़ॉर्म रिस्पॉन्स के लिए Zoho CRM में लीड बनाएँ या अपडेट करें",
+    "status": "machine",
+    "context": "integrations.zoho-crm.description"
+  },
+  "5aacfd50ebe7": {
+    "source": "Leads matched by email: no duplicate leads",
+    "text": "लीड ईमेल से मैच होती हैं, इसलिए डुप्लिकेट लीड नहीं बनतीं",
+    "status": "machine",
+    "context": "integrations.zoho-crm.features.0"
+  },
+  "77dca23eee27": {
+    "source": "Form responses to leads",
+    "text": "फ़ॉर्म रिस्पॉन्स से लीड",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.label"
+  },
+  "a71d2453fe7d": {
+    "source": "Each new response creates a lead, or updates the lead with the same email, with the fields you map (email, name and phone are suggested).",
+    "text": "हर नया रिस्पॉन्स आपके मैप किए गए फ़ील्ड के साथ एक लीड बनाता है, या उसी ईमेल वाली लीड को अपडेट करता है (ईमेल, नाम और फ़ोन सुझाए गए हैं)।",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.description"
   }
 }

@@ -7,6 +7,7 @@ import type { MeterId } from "@/app/(app)/settings/usage/_lib/meters";
 import { LimitCard } from "./limit-card";
 import { limitRequestMeter } from "./limit-request";
 import { usePlanLimits } from "./plan-limits-provider";
+import { useMeterIntl } from "./use-meter-intl";
 
 /**
  * The limit card in place, for a cap that's reached where the person is
@@ -26,17 +27,24 @@ export function InlineLimit({
   fallback?: ReactNode;
   className?: string;
 }) {
+  const intl = useMeterIntl();
   const limits = usePlanLimits();
   const meter =
-    limits && meterId ? limitRequestMeter({ meterId, used }, limits) : null;
+    limits && meterId
+      ? limitRequestMeter({ meterId, used }, limits, intl.t)
+      : null;
   const copy =
     meter && limits
-      ? limitCopy(meter, {
-          plan: limits.plan,
-          canUpgrade: limits.canUpgrade,
-          checkoutOpen: limits.checkoutOpen,
-          cap: limits.caps[meter.id],
-        })
+      ? limitCopy(
+          meter,
+          {
+            plan: limits.plan,
+            canUpgrade: limits.canUpgrade,
+            checkoutOpen: limits.checkoutOpen,
+            cap: limits.caps[meter.id],
+          },
+          intl,
+        )
       : null;
   if (!(meter && copy && limits)) return <>{fallback}</>;
   return (

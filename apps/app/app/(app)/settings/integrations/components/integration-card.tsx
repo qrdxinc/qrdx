@@ -1,6 +1,5 @@
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { cn } from "@repo/design-system/lib/utils";
-import { getCapabilityLabel } from "@repo/integration-kit";
 import type {
   IntegrationCapability,
   IntegrationLogoSet,
@@ -14,6 +13,7 @@ import {
   IntegrationLogo,
   logoForIntegration,
 } from "@/components/sections/integrations/integration-logo";
+import { useCapabilityKindLabel } from "./labels";
 
 interface IntegrationCardProps {
   slug: string;
@@ -36,6 +36,7 @@ export function IntegrationCard({
   needsSetup,
 }: IntegrationCardProps) {
   const t = useTranslations("app.settings.integrations.integrationCard");
+  const capabilityKind = useCapabilityKindLabel();
   return (
     <Link
       href={`/settings/integrations/${slug}`}
@@ -80,7 +81,7 @@ export function IntegrationCard({
               variant="outline"
               className="font-normal text-muted-foreground"
             >
-              {getCapabilityLabel(capability.kind)}
+              {capabilityKind(capability.kind)}
             </Badge>
           ))}
         </div>

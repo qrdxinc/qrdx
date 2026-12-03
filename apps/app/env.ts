@@ -85,6 +85,11 @@ export const env = validateTogether(() =>
       SLACK_SIGNING_SECRET: z.string().min(1).optional(),
       HUBSPOT_CLIENT_ID: z.string().min(1).optional(),
       HUBSPOT_CLIENT_SECRET: z.string().min(1).optional(),
+      // Klaviyo: an OAuth app (PKCE) from klaviyo.com/manage-apps
+      // (packages/integrations/src/integrations/klaviyo). Hidden until both
+      // are set.
+      KLAVIYO_CLIENT_ID: z.string().min(1).optional(),
+      KLAVIYO_CLIENT_SECRET: z.string().min(1).optional(),
       PIPEDRIVE_CLIENT_ID: z.string().min(1).optional(),
       PIPEDRIVE_CLIENT_SECRET: z.string().min(1).optional(),
       // Zoho CRM: a Server-based client with the same credentials in every
@@ -306,6 +311,8 @@ export const env = validateTogether(() =>
       SLACK_SIGNING_SECRET: process.env.SLACK_SIGNING_SECRET,
       HUBSPOT_CLIENT_ID: process.env.HUBSPOT_CLIENT_ID,
       HUBSPOT_CLIENT_SECRET: process.env.HUBSPOT_CLIENT_SECRET,
+      KLAVIYO_CLIENT_ID: process.env.KLAVIYO_CLIENT_ID,
+      KLAVIYO_CLIENT_SECRET: process.env.KLAVIYO_CLIENT_SECRET,
       PIPEDRIVE_CLIENT_ID: process.env.PIPEDRIVE_CLIENT_ID,
       PIPEDRIVE_CLIENT_SECRET: process.env.PIPEDRIVE_CLIENT_SECRET,
       ZOHO_CLIENT_ID: process.env.ZOHO_CLIENT_ID,

@@ -2304,7 +2304,8 @@
         "searchLinks": "リンクを検索…",
         "failedToConnectDub": "Dubの連携に失敗しました",
         "dubLinkCreated": "Dubリンクを作成しました",
-        "failedToCreateDubLink": "Dubリンクを作成できませんでした"
+        "failedToCreateDubLink": "Dubリンクを作成できませんでした",
+        "couldntLoadLinks": "Dubのリンクを読み込めませんでした。もう一度お試しください。"
       },
       "emailForm": {
         "recipientEmail": "宛先のメールアドレス *",
@@ -2351,7 +2352,8 @@
         "search": "検索",
         "loadMore": "さらに読み込む",
         "searchDriveFilesAndFolders": "Driveのファイルとフォルダを検索",
-        "failedToConnectGoogleDrive": "Google ドライブに接続できませんでした"
+        "failedToConnectGoogleDrive": "Google ドライブに接続できませんでした",
+        "couldntLoadFiles": "Google Driveのファイルを読み込めませんでした。もう一度お試しください。"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google プレイスID *",
@@ -3916,7 +3918,28 @@
         "lastTry": "最終試行",
         "tryAttemptsOf8": "（{attempts, number}/8回目の試行）",
         "justNow": "たった今",
-        "inAMoment": "まもなく"
+        "inAMoment": "まもなく",
+        "never": "なし",
+        "status": {
+          "idle": "新しいデータを待機中",
+          "ok": "同期済み",
+          "retrying": "再試行中",
+          "failed": "停止中",
+          "failedAfterTries": "{count, number}回失敗したため停止しました",
+          "paused": "オフ"
+        },
+        "errors": {
+          "unauthorized": "接続が拒否されました。アカウントを再接続してください",
+          "forbidden": "アカウントでこの操作は許可されていません",
+          "not_found": "接続先が存在しなくなりました",
+          "rate_limited": "レート制限中",
+          "server": "サービスでエラーが発生しました",
+          "network": "サービスに接続できませんでした",
+          "bad_request": "リクエストが拒否されました",
+          "conflict": "競合",
+          "upgrade_required": "有料プランが必要です",
+          "unexpected": "予期しないエラー"
+        }
       },
       "cloudFileButton": {
         "fromName": "{name}から",
@@ -3985,6 +4008,10 @@
       "uploadButton": {
         "uploading": "アップロード中…",
         "uploadFailed": "アップロードに失敗しました。"
+      },
+      "requestErrors": {
+        "network": "QRdxに接続できませんでした。接続を確認して、もう一度お試しください。",
+        "unknown": "問題が発生しました。もう一度お試しください。"
       }
     }
   },
@@ -4030,6 +4057,54 @@
     },
     "limitDialog": {
       "limitReached": "上限に達しました"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {動的QRコード} landingPages {ランディングページ} formResponses {フォームの回答（今月）} storage {ファイルストレージ} teamSeats {チームシート} customDomains {カスタムドメイン} savedThemes {保存したテーマ} oauthApps {OAuthアプリ} aiArt {AIアート画像（今月）} other {AIテーマのリクエスト（今月）}}",
+      "sharedThemes": "共有テーマ",
+      "value": "{used} / {limit}",
+      "valueUnlimited": "{used} · 無制限",
+      "notOnPlan": "{plan}では利用不可",
+      "usedNotOnPlan": "{used} · {plan}では利用不可",
+      "resets": "{date}にリセット",
+      "status": "{level, select, full {上限に達しました} other {上限間近}}",
+      "statusSentence": "{level, select, full {上限に達しました。} other {上限間近です。}}",
+      "upgradeTo": "{plan}にアップグレード",
+      "thisWorkspace": "このワークスペース",
+      "notes": {
+        "archivedCodes": "アーカイブ済みのコードはカウントされません。",
+        "perFile": "1ファイルあたり最大{size}。",
+        "seats": "メンバーと保留中の招待の合計です。",
+        "seatsPending": "{members, plural, other {メンバー#人}}、{pending, plural, other {保留中#件}}。",
+        "countedForYou": "チームではなく、あなた個人の分としてカウントされます。",
+        "sharedByWorkspace": "このワークスペースの全員で共有します。",
+        "aiThemesFree": "フリープランの利用枠は毎月1日（UTC）に補充されます。"
+      },
+      "renewal": {
+        "canceled": "キャンセル済みです。この期間の終了まで有効です。",
+        "ends": "{date}に終了します。その後もコードは引き続き動作します。",
+        "paymentFailed": "前回のお支払いが完了しませんでした。「請求を管理」でカードを更新してください。",
+        "paymentFailedUntil": "前回のお支払いが完了しませんでした。{plan}は{date}まで有効です。「請求を管理」でカードを更新してください。",
+        "active": "有効",
+        "trialEnds": "トライアルは{date}に終了",
+        "renews": "{interval, select, year {{date}に更新 · 年払い} month {{date}に更新 · 月払い} other {{date}に更新}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, other {有効な動的QRコード#件}}} landingPages {{count, plural, other {ホスト型ページ#件}}} formResponses {{count, plural, other {フォームの回答#件}}} teamSeats {{count, plural, other {#シート}}} customDomains {{count, plural, other {カスタムドメイン#件}}} savedThemes {{count, plural, other {保存したテーマ#件}}} oauthApps {{count, plural, other {OAuthアプリ#件}}} aiArt {{count, plural, other {AIアート画像#枚}}} other {{count, plural, other {AIテーマのリクエスト#件}}}}",
+        "storageAmount": "{size}のファイルストレージ",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, other {有効な動的QRコードの残り#件}}} landingPages {{count, plural, other {ホスト型ページの残り#件}}} formResponses {{count, plural, other {フォームの回答の残り#件}}} teamSeats {{count, plural, other {シートの残り#件}}} customDomains {{count, plural, other {カスタムドメインの残り#件}}} savedThemes {{count, plural, other {保存したテーマの残り#件}}} oauthApps {{count, plural, other {OAuthアプリの残り#件}}} aiArt {{count, plural, other {AIアート画像の残り#枚}}} other {{count, plural, other {AIテーマのリクエストの残り#件}}}}",
+        "storageLeft": "残り{size}",
+        "left": "{monthly, select, yes {{plan}では今月、{left}です。} other {{plan}では{left}です。}}",
+        "resets": "{date}にリセットされます。",
+        "includes": "{monthly, select, yes {{plan}には月に{amount}が含まれています。} other {{plan}には{amount}が含まれています。}}",
+        "includesBonus": "{plan}には{amount}が含まれており、招待により{bonus, number}が追加されました。",
+        "liftUnlimited": "{meter, select, dynamicCodes {無制限のコード} landingPages {無制限のページ} formResponses {無制限の回答} storage {無制限のストレージ} teamSeats {無制限のシート} customDomains {無制限のドメイン} savedThemes {無制限のテーマ} oauthApps {無制限のアプリ} aiArt {無制限の画像} other {無制限のリクエスト}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {コード#件} other {コード#件}}} landingPages {{count, plural, one {ページ#件} other {ページ#件}}} formResponses {{count, plural, one {月に回答#件} other {月に回答#件}}} teamSeats {{count, plural, one {#シート} other {#シート}}} customDomains {{count, plural, one {ドメイン#件} other {ドメイン#件}}} savedThemes {{count, plural, one {テーマ#件} other {テーマ#件}}} oauthApps {{count, plural, one {アプリ#件} other {アプリ#件}}} aiArt {{count, plural, one {月に画像#枚} other {月に画像#枚}}} other {{count, plural, one {月にリクエスト#件} other {月にリクエスト#件}}}}",
+        "liftShared": "{lift}(ワークスペースで共有)",
+        "upgrade": "{meter, select, dynamicCodes {1件をアーカイブするか、{plan}にアップグレードすると{lift}をご利用いただけます。} landingPages {1件を削除するか、{plan}にアップグレードすると{lift}をご利用いただけます。} storage {不要なファイルを削除するか、{plan}にアップグレードすると{lift}をご利用いただけます。} teamSeats {保留中の招待を取り消すか、{plan}にアップグレードすると{lift}をご利用いただけます。} customDomains {1件を削除するか、{plan}にアップグレードすると{lift}をご利用いただけます。} savedThemes {1件を削除するか、{plan}にアップグレードすると{lift}をご利用いただけます。} oauthApps {1件を削除するか、{plan}にアップグレードすると{lift}をご利用いただけます。} other {{plan}にアップグレードすると{lift}をご利用いただけます。}}",
+        "askOwner": "{meter, select, dynamicCodes {1件をアーカイブするか、ワークスペースのオーナーに{plan}へのアップグレードを依頼してください。} landingPages {1件を削除するか、ワークスペースのオーナーに{plan}へのアップグレードを依頼してください。} storage {不要なファイルを削除するか、ワークスペースのオーナーに{plan}へのアップグレードを依頼してください。} teamSeats {保留中の招待を取り消すか、ワークスペースのオーナーに{plan}へのアップグレードを依頼してください。} customDomains {1件を削除するか、ワークスペースのオーナーに{plan}へのアップグレードを依頼してください。} savedThemes {1件を削除するか、ワークスペースのオーナーに{plan}へのアップグレードを依頼してください。} oauthApps {1件を削除するか、ワークスペースのオーナーに{plan}へのアップグレードを依頼してください。} other {ワークスペースのオーナーに{plan}へのアップグレードを依頼してください。}}",
+        "makeRoom": "{meter, select, dynamicCodes {1件をアーカイブして空きを作ってください。} landingPages {1件を削除して空きを作ってください。} storage {不要なファイルを削除して空きを作ってください。} teamSeats {保留中の招待を取り消して空きを作ってください。} customDomains {1件を削除して空きを作ってください。} savedThemes {1件を削除して空きを作ってください。} oauthApps {1件を削除して空きを作ってください。} other {}}",
+        "keeps": "{meter, select, dynamicCodes {既存のコードは引き続きリダイレクトされます。} landingPages {既存のページは公開されたままです。} formResponses {ページは公開されたままです。リセット後にフォームは再び回答を受け付けます。} storage {アップロード済みのファイルは引き続き利用できます。} customDomains {接続済みのドメインは引き続き動作します。} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4474,12 @@
         "page": {
           "preferences": "環境設定",
           "manageYourGeneralPreferencesAnd": "一般的な環境設定と設定内容を管理します"
+        },
+        "soundSetting": {
+          "title": "サウンド",
+          "description": "重要な場面で鳴るサウンドのお知らせ",
+          "label": "サウンド",
+          "detail": "コピー、ダウンロード、保存、支払い、エラー、Playgroundでの編集を控えめな音でお知らせします。この設定はこのブラウザーに保存されます。"
         }
       },
       "account": {
@@ -4951,7 +5032,8 @@
           "connectWithYourLabel": "{label}で連携",
           "save": "保存",
           "connect": "連携",
-          "nameConnected": "{name}を連携しました"
+          "nameConnected": "{name}を連携しました",
+          "couldntConnect": "接続できませんでした。もう一度お試しください。"
         },
         "connectedAccountPanel": {
           "account": "アカウント:",
@@ -4976,7 +5058,9 @@
           "restricted": "制限付き",
           "defaultDomainSaved": "デフォルトドメインを保存しました",
           "linkCopied": "リンクをコピーしました",
-          "couldntCopySelectTheLink": "コピーできませんでした。リンクを選択して、手動でコピーしてください。"
+          "couldntCopySelectTheLink": "コピーできませんでした。リンクを選択して、手動でコピーしてください。",
+          "couldntLoadDomains": "ドメインを読み込めませんでした",
+          "couldntSaveDomain": "ドメインを保存できませんでした。"
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "ワークスペースのコードのすべてのスキャン(古い順、最大50,000件)を含む新しいスプレッドシートです。項目は日時、コード、国、市区町村、デバイス、OS、ブラウザ、参照元、言語です。1つのコードの場合はそのコードのページでエクスポートを、フォームの回答の場合はそのページの回答画面でエクスポートを使用してください。",
@@ -5035,7 +5119,9 @@
           "loadMoreLinks": "さらにリンクを読み込む",
           "loadingLinks": "リンクを読み込み中…",
           "tryAgain": "再試行",
-          "thatsEveryLink": "リンクはすべて表示されています。"
+          "thatsEveryLink": "リンクはすべて表示されています。",
+          "archiveTitle": "{link}をアーカイブしますか？",
+          "archiveBody": "このリストからは表示されなくなります。リンク自体はDubに残り、Dub側でアーカイブを解除できます。"
         },
         "integrationDetail": {
           "connected": "接続済み",
@@ -5068,7 +5154,38 @@
           "nameDisconnected": "{name}の接続を解除しました",
           "failedToDisconnectIntegration": "連携の接続を解除できませんでした",
           "connectNotFinished": "{name}の接続が完了しませんでした",
-          "connectNotFinishedHint": "サインイン後に{name}が独自のページを表示した場合は、ここからもう一度お試しください。その時点で{name}にはサインイン済みなので、そのままアクセス許可の確認に進むはずです。"
+          "connectNotFinishedHint": "サインイン後に{name}が独自のページを表示した場合は、ここからもう一度お試しください。その時点で{name}にはサインイン済みなので、そのままアクセス許可の確認に進むはずです。",
+          "disconnectTitle": "{name}の接続を解除しますか？",
+          "disconnectBody": "QRdxはこの接続と一緒に保存された設定を削除し、{name}の利用を停止します。{name}が対応している場合は、QRdxのアクセス権も{name}側で取り消されます。",
+          "cancel": "キャンセル",
+          "connectErrors": {
+            "unauthorized": "連携を接続するにはログインが必要です",
+            "no_code": "認可コードを受け取れませんでした",
+            "missing_verifier": "セキュリティ検証に失敗しました",
+            "token_exchange_failed": "認可コードの交換に失敗しました",
+            "unexpected_error": "予期しないエラーが発生しました",
+            "plan_required": "Slack通知はBusinessプランに含まれています。",
+            "two_factor_required": "このワークスペースでは2段階認証が必要です。設定の「プロフィールとセキュリティ」で有効にしてから、もう一度お試しください。",
+            "confirmation_required": "まずご本人確認をお願いします。ここでもう一度お試しいただくと、{name}に移動する前にQRdxが確認を行います。",
+            "limit_reached": "そのワークスペースには、すでにSlackまたはDiscordのチャンネルが{count, number}件あります。",
+            "not_configured": "現在、{name}には接続できません。",
+            "dev_disabled": "接続済みツールの呼び出しは、本番環境以外ではオフになっています。",
+            "provider_rejected": "{name}との接続が完了しませんでした。もう一度お試しください。",
+            "rate_limited": "試行回数が多すぎます。1分ほど待ってから、もう一度お試しください。",
+            "slack_bot_cancelled": "ボットはSlackに追加されませんでした。",
+            "slack_bot_failed": "Slackでボットの追加が完了しませんでした。もう一度お試しください。",
+            "slack_bot_enterprise": "ボットはEnterprise Gridの組織全体ではなく、Slackワークスペースごとに1つずつ追加してください。",
+            "slack_bot_unavailable": "QRdxボットはまだ利用できません。"
+          },
+          "howTo": {
+            "keyCreate": "上のリンクから、{name}でキーを作成します。",
+            "keyPaste": "ここに貼り付けてください。QRdxが{name}で確認し、暗号化して保存します。",
+            "keyPasteFormat": "ここに貼り付けてください。QRdxが形式を確認し、暗号化して保存します。{name}はどのキーも受け付けるため、接続後にテストイベントを送信してください。",
+            "keyDisconnect": "接続はいつでも解除できます。使わなくなった場合は、{name}側のキーも削除してください。",
+            "oauthStart": "{button}をクリックして、{name}でのセキュアなサインインを開始します。",
+            "oauthApprove": "QRdxが求めるアクセスを承認してください。トークンは暗号化して保存されます。",
+            "oauthReturn": "承認後はこのページに接続済みの状態で戻ります。接続はいつでも解除できます。"
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "フォームの回答を{name}に送信",
@@ -5113,7 +5230,20 @@
           "loadMorePages": "さらにページを読み込む",
           "loadingPages": "ページを読み込み中…",
           "tryAgain": "再試行",
-          "couldntLoadMorePages": "その他のページを読み込めませんでした。もう一度お試しください。"
+          "couldntLoadMorePages": "その他のページを読み込めませんでした。もう一度お試しください。",
+          "list": "リスト",
+          "pickAList": "リストを選択",
+          "profiles": "プロフィール",
+          "newResponsesCreateOrUpdateProfile": "新しい回答があると、メールアドレスをもとにプロフィールが作成または更新されます。回答済みでマッピングされた質問のみが送信されます。",
+          "listDoubleOptIn": "{name}（ダブルオプトイン）",
+          "listSingleOptIn": "{name}（シングルオプトイン）",
+          "noKlaviyoLists": "この Klaviyo アカウントにはまだリストがありません。Klaviyo でリストを作成してから、ここに戻って選択してください。",
+          "klaviyoListHelp": "同意チェックボックスにチェックを入れた人はこのリストに登録されます。Klaviyo が最初にメールでの確認を求めるかどうかは、リスト自体のオプトイン設定によって決まります。同意チェックボックスがマッピングされていないフォームでは、プロフィールの作成または更新のみが行われ、誰も登録されません。配信を解除した人が再登録されることはありません。",
+          "klaviyoCustomPropertyHelp": "カスタムプロパティとして送信された質問は、そのラベル名で保存されます。そのため、後から質問名を変更すると、Klaviyo に新しいプロパティが作成されます。国際形式（+ と国番号）ではない電話番号も、カスタムプロパティとして保持されます。",
+          "couldntLoadKlaviyoLists": "Klaviyo のリストを読み込めませんでした。",
+          "klaviyoListMissing": "QRdxは、この同期で使用するリストをKlaviyoアカウント内で見つけられません。Klaviyoで削除された可能性があります。別のリストを選択してから保存してください。",
+          "couldntLoad": "これらの設定を読み込めませんでした。もう一度お試しください。",
+          "couldntLoadAudiences": "Mailchimpのオーディエンスを読み込めませんでした。"
         },
         "segmentPanel": {
           "title": "Segmentに送信",
@@ -5171,7 +5301,24 @@
           "apiKey": "APIキー",
           "save": "保存",
           "connect": "接続",
-          "nameConnected": "{name}を接続しました"
+          "nameConnected": "{name}を接続しました",
+          "couldntConnect": "接続できませんでした。もう一度お試しください。",
+          "steps": {
+            "stripe": {
+              "one": "Stripeダッシュボード → 開発者 → APIキー → 制限付きキーを作成。",
+              "two": "名前を「QRdx」にします。Payment Linksは読み取りに設定し、それ以外はすべて「なし」のままにします。",
+              "three": "キーを作成し、ここに貼り付けます（rk_live_… または rk_test_…）。"
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add。",
+              "two": "名前を「QRdx」にして、有効期限を選択します（なしも可）。キーは一度しか表示されないため、コピーしてください。"
+            },
+            "shopify": {
+              "one": "Shopify管理画面 → 設定 → アプリ → アプリを開発 → Dev Dashboardでアプリを作成 → アプリを作成。",
+              "two": "read_productsスコープを指定してバージョンを作成し、リリースしてから、このストアにインストールします。",
+              "three": "ストアのドメインと、アプリのクライアントIDおよびシークレットを貼り付けます（Dev Dashboard → 対象のアプリ → 設定）。"
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "選択できます",
@@ -5181,7 +5328,10 @@
           "nothingToPickYet": "選択できる項目はまだありません。",
           "andMoreInThePicker": "ほかにもピッカーで選べます。",
           "theCsvHasOneRow": "CSVには、有効な商品1件につき1行(最大1,000件)が、インポーターの形式(リンク先、タイトル、フォルダー、タグ)で含まれます。インポートすると、商品ごとに動的QRコードを作成できます。",
-          "openTitle": "{title}を開く"
+          "openTitle": "{title}を開く",
+          "whereEditor": "ダッシュボード → 新規コード（エディタのURLタイプでは「リンクから使用…」の中にあります）",
+          "whereCalcom": "エディタのCal.comタイプ",
+          "couldntLoad": "読み込めませんでした。"
         },
         "page": {
           "integrations": "連携",
@@ -5198,11 +5348,52 @@
           "noIntegrationsMatchSearch": "「{search}」に一致する連携はありません。",
           "clearSearch": "検索をクリア",
           "searchIntegrations": "連携を検索",
-          "openToDisconnectIt": "開いて連携を解除します。"
+          "openToDisconnectIt": "開いて連携を解除します。",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack、Discord、メールのアラート",
+              "description": "スキャン数のマイルストーン、フォームの回答、コードの変更に加え、週間ダイジェストもお届けします。"
+            },
+            "webhooks": {
+              "title": "Webhook、Zapier、Make、n8n",
+              "description": "スキャン、フォームの回答、コードの変更をお使いのツールに送信します。"
+            },
+            "pixels": {
+              "title": "トラッキングピクセル",
+              "description": "ホスト型ページでGoogle Analytics、Tag Manager、Meta、TikTok、LinkedInを利用できます。",
+              "descriptionWithoutTagManager": "ホスト型ページでGoogle Analytics、Meta、TikTok、LinkedInを利用できます。"
+            },
+            "domains": {
+              "title": "カスタムドメイン",
+              "description": "動的QRコードの短縮リンクを、お持ちのドメインから配信します。"
+            },
+            "assistants": {
+              "title": "AIアシスタント",
+              "description": "MCP経由で、Claude、ChatGPT、CursorなどからQRコードを作成できます。"
+            }
+          }
         },
         "loading": {
           "integrations": "連携",
           "connectThirdPartyServicesTo": "外部サービスを連携して、QRコードをさらに活用できます"
+        },
+        "categories": {
+          "analytics": "アナリティクス",
+          "storage": "ストレージ",
+          "assets": "アセット",
+          "marketing": "マーケティング",
+          "crm": "CRM",
+          "communication": "コミュニケーション"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "手動URL",
+          "shortLinkProvider": "短縮リンク",
+          "qrContentSource": "QRのソース",
+          "assetPicker": "アセット選択",
+          "eventSink": "データ出力"
+        },
+        "availability": {
+          "noLongerAvailable": "提供を終了しました"
         }
       },
       "notifications": {
@@ -6741,6 +6932,10 @@
           "exempt": "作成数の上限には、有効なコード{active, number}件すべてが含まれます（{limit, number}件中{active, number}件）。凍結の対象となり、ここに一覧表示されるのは、{date}以降に作成された{counted, number}件のみです。それ以前に作成された{always, number}件は常に保持されます。",
           "howItWorks": "仕組み",
           "dropsAll": "今後{cooldown, number}日間で、保持中のコードから最大{limit, number}件まで外せます。外したコードは{cooldown, number}日間、再び保持できません。"
+        },
+        "useOrganizeAction": {
+          "upgrade": "アップグレード",
+          "undo": "元に戻す"
         }
       },
       "files": {
@@ -6912,7 +7107,8 @@
           "samplesStillOnPage": "{count, plural, other {ページにサンプルが#件残っています。}}サンプルのリンクは訪問者には表示されませんが、サンプルのテキストと写真は表示されます。",
           "editPage": "ページを編集",
           "shortLinkCopied": "短縮リンクをコピーしました",
-          "couldntCopyTheLink": "リンクをコピーできませんでした"
+          "couldntCopyTheLink": "リンクをコピーできませんでした",
+          "meterNote": "フリーとProのページには小さな「Made with QRdx」フッターが表示されます。Businessでは非表示にできます。既存のページはどのプランでも引き続き利用できます。"
         },
         "pagesSelection": {
           "countSelected": "{count, number}件を選択中",
@@ -6940,6 +7136,22 @@
           "upload": "ファイルサイズの上限は、フリーが {free}、Pro が {pro} です。",
           "published": "フリープランでは、{pages, plural, other {# ページ}}を作成でき、ファイルは{free}まで利用できます。Proではページ数の上限がなくなり、{pro}までのファイルを利用できます。",
           "seePro": "Proを見る"
+        },
+        "brandingSection": {
+          "title": "ブランディング",
+          "footerLabel": "QRdxフッターなし（Business）",
+          "footerHintOff": "ページにQRdxフッターは表示されていません。",
+          "footerHintBadge": "フリーとProのページでは、下部に小さな「Made with QRdx」リンクが表示されます。",
+          "footerHintKept": "Proプランのまま維持されています。この機能がBusinessに含まれる前にサブスクリプションを開始されたためです。",
+          "removeFooter": "Businessでフッターを削除"
+        },
+        "whiteLabel": {
+          "label": "ホワイトラベル（Business）",
+          "hint": "ブラウザーのアイコンと共有時の名前にご自身のロゴを使用でき、QRdxのブランド表示は一切なくなります。中立的な「不正を報告」リンクは常に表示されます。",
+          "upgrade": "Businessでホワイトラベル化",
+          "cssLabel": "カスタムCSS",
+          "cssHelp": "スタイルはページ内にのみ適用されます。<code>{pattern}</code>でブロックを指定できます（例：<code>{example}</code>）。画像、フォント、その他のファイルはCSSから読み込めません。",
+          "cssUpgrade": "カスタムCSSはBusinessで利用できます"
         }
       },
       "settings": {
@@ -7036,7 +7248,10 @@
               "endsOn": "{date}に終了します。",
               "whenItEnds": "終了すると、コードはそのままリダイレクトされ続け、新たに作成するものはふたたびフリーの上限に含まれます。{freezeFromDate}以降、終了時に有効なコードの数がフリーに含まれる数を超えている場合は、その数だけが編集と計測の対象として残り、残りは有料プランの終了時と同様に凍結されます。プレビュー期間中、AIアートとAIチャットはフリーの利用枠のままです。",
               "buyToKeep": "その後もProを継続する場合は、こちらからご購入ください。"
-            }
+            },
+            "teamPlan": "このワークスペースのプランは、オーナーまたは請求担当メンバーのサブスクリプションに基づいています。",
+            "askToUpgrade": "ワークスペースのオーナーまたは請求担当メンバーにアップグレードを依頼してください。",
+            "staticFree": "静的QRコードは無料で、有効期限もありません。"
           }
         },
         "webhooks": {
@@ -7555,7 +7770,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}。{status}{more}。プランと使用量",
-        "labelUsed": "{label}の使用量"
+        "labelUsed": "{label}の使用量",
+        "line": "{label}：{value}",
+        "moreLimits": "{count, plural, other {ほか#件の制限}}"
       },
       "mobileNav": {
         "navigation": "ナビゲーション",
@@ -7655,7 +7872,9 @@
         "teamMembers": "チームメンバー",
         "settings": "設定",
         "switchWorkspaceNowName": "ワークスペースを切り替え（現在：{name}）",
-        "moreWorkspacesArePartOf": "複数のワークスペースは{pro}と{business}でご利用いただけます。"
+        "moreWorkspacesArePartOf": "複数のワークスペースは{pro}と{business}でご利用いただけます。",
+        "planName": "{planName}プラン",
+        "workspace": "ワークスペース"
       }
     },
     "invite": {
@@ -8881,14 +9100,16 @@
       "pickDomain": "ドメインを選択してください。",
       "connectFirst": "先にアカウントを連携してください。",
       "domainNotFound": "このドメインはアカウントにありません。",
-      "domainNotSaved": "ドメインを保存できませんでした。もう一度お試しください。"
+      "domainNotSaved": "ドメインを保存できませんでした。もう一度お試しください。",
+      "noApiKeys": "この連携ではAPIキーを使用しません。"
     },
     "slackBot": {
       "unavailable": "Slack 用の QRdx ボットはここでは利用できません。",
       "signedOut": "変更するにはサインインしてください。",
       "notAvailableYet": "この機能はまだ利用できません。",
       "rateLimited": "試行回数が多すぎます。1分ほど待ってください。",
-      "failed": "問題が発生しました。もう一度お試しください。"
+      "failed": "問題が発生しました。もう一度お試しください。",
+      "nothingToUnlink": "連携解除の対象はありません。"
     },
     "oauthApps": {
       "signedOut": "OAuthアプリを管理するにはサインインしてください。",
@@ -8937,6 +9158,61 @@
         "notSlack": "Slack の受信 Webhook のURL（https://hooks.slack.com/services/…）を貼り付けてください。",
         "notDiscord": "Discord の Webhook のURL（https://discord.com/api/webhooks/…）を貼り付けてください。"
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "サインアウトしています。サインインしてからもう一度お試しください。",
+    "rateLimited": "リクエストが多すぎます。しばらく待ってから、もう一度お試しください。",
+    "tooLarge": "リクエストが大きすぎます。",
+    "invalidRequest": "QRdxはこのリクエストを読み取れませんでした。ページを再読み込みして、もう一度お試しください。",
+    "unknown": "問題が発生しました。もう一度お試しください。",
+    "unknownIntegration": "その名前の連携はQRdxにありません。",
+    "notConfigured": "{name}はこのサーバーで設定されていません。",
+    "devDisabled": "接続先ツールの呼び出しは、本番環境以外ではオフになっています。試すには{variable}を設定するか、{mock}を付けてページを開き、サンプルデータを使ってください。",
+    "confirmFirst": "先に本人確認をしてから、もう一度お試しください。",
+    "connectFailed": "{name}の接続を開始できませんでした。もう一度お試しください。",
+    "statusFailed": "接続を確認できませんでした。もう一度お試しください。",
+    "disconnectFailed": "{name}の接続を解除できませんでした。もう一度お試しください。",
+    "notConnected": "{name}は接続されていません。",
+    "reconnect": "設定 → 連携で{name}を再接続してください。",
+    "connectFirst": "先にアカウントを接続してください。",
+    "reconnectFirst": "先にアカウントを再接続してください。",
+    "notContentSource": "この連携ではコンテンツを取り込めません。",
+    "notShortLink": "この連携では短縮リンクを作成できません。",
+    "notFilePicker": "この連携ではファイルを選択できません。",
+    "notResponseSink": "この連携ではフォームの回答を受け取れません。",
+    "notDataOut": "QRdxはこの連携にデータを送信しません。",
+    "noOptions": "この連携には、ここで選べる項目がありません。",
+    "noTestEvent": "この連携にはテストイベントがありません。",
+    "bulkExportShopify": "一括エクスポートはShopifyで利用できます。",
+    "unknownContentType": "QRdxはそのコンテンツタイプを認識できません。",
+    "codeNotFound": "そのコードは見つかりませんでした。",
+    "exportFirst": "先にスキャンをシートにエクスポートしてください。",
+    "otherWorkspace": "そのシートは別のワークスペースのものです。そちらに切り替えるか、ここでもう一度エクスポートしてください。",
+    "pickAudience": "オーディエンスを選択してください。",
+    "pickAudienceAgain": "そのオーディエンスは使用できません。もう一度選択してください。",
+    "pickList": "リストを選択してください。",
+    "eventNames": "各イベントの名前は {max, number} 文字以内で入力してください。",
+    "syncNotOn": "同期はオンになっていません。",
+    "domainNotInAccount": "そのドメインはアカウントにありません。",
+    "dubLinkRequired": "先に Dub のリンクを選択してください。",
+    "dubLinkInvalid": "リンクの詳細を確認して、もう一度お試しください。",
+    "dubLinksFailed": "Dub のリンクを読み込めませんでした。もう一度お試しください。",
+    "dubCreateFailed": "Dub のリンクを作成できませんでした。もう一度お試しください。",
+    "dubUpdateFailed": "Dub のリンクを更新できませんでした。もう一度お試しください。",
+    "dubArchiveFailed": "Dub のリンクをアーカイブできませんでした。もう一度お試しください。",
+    "dubAnalyticsFailed": "Dub からリンクのアナリティクスを読み込めませんでした。もう一度お試しください。",
+    "driveFilesFailed": "Google ドライブのファイルを読み込めませんでした。もう一度お試しください。",
+    "provider": {
+      "unauthorized": "{name} が保存済みの認証情報を拒否しました。アカウントを再接続してください。",
+      "forbidden": "{name} では、お使いのアカウントまたはプランでこの操作は許可されていません。",
+      "not_found": "{name} でその項目が見つかりませんでした。",
+      "conflict": "{name} が競合を報告しました。",
+      "rate_limited": "{name} がリクエストを制限しています。1分ほどしてからもう一度お試しください。",
+      "upgrade_required": "{name} でこの操作を行うには有料プランが必要です。",
+      "bad_request": "{name} がリクエストを拒否しました。",
+      "server": "{name} でサーバーエラーが発生しました。しばらくしてからもう一度お試しください。",
+      "network": "{name} に接続できませんでした。接続状況を確認して、もう一度お試しください。"
     }
   },
   "codeBuilder": {

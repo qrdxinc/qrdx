@@ -220,6 +220,15 @@ export const MOCK_AUDIENCES = [
   { id: "f6g7h8i9j0", name: "Studio events", memberCount: 380 },
 ];
 
+export const MOCK_KLAVIYO_LISTS = [
+  { id: "Y6nRLr", name: "Newsletter", optInProcess: "double_opt_in" },
+  { id: "Xk9pQ2", name: "Open day visitors", optInProcess: "single_opt_in" },
+] as const satisfies ReadonlyArray<{
+  id: string;
+  name: string;
+  optInProcess: "double_opt_in" | "single_opt_in";
+}>;
+
 export const MOCK_MERGE_FIELDS = [
   { tag: "FNAME", name: "First Name", type: "text" },
   { tag: "LNAME", name: "Last Name", type: "text" },

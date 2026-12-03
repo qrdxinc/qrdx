@@ -2304,7 +2304,8 @@
         "searchLinks": "بحث في الروابط…",
         "failedToConnectDub": "تعذّر ربط Dub",
         "dubLinkCreated": "تم إنشاء رابط Dub",
-        "failedToCreateDubLink": "تعذّر إنشاء رابط Dub"
+        "failedToCreateDubLink": "تعذّر إنشاء رابط Dub",
+        "couldntLoadLinks": "تعذّر تحميل روابط Dub الخاصة بك. حاول مرة أخرى."
       },
       "emailForm": {
         "recipientEmail": "البريد الإلكتروني للمستلم *",
@@ -2351,7 +2352,8 @@
         "search": "بحث",
         "loadMore": "عرض المزيد",
         "searchDriveFilesAndFolders": "البحث في ملفات Drive ومجلداته",
-        "failedToConnectGoogleDrive": "تعذّر ربط Google Drive"
+        "failedToConnectGoogleDrive": "تعذّر ربط Google Drive",
+        "couldntLoadFiles": "تعذّر تحميل ملفات Google Drive الخاصة بك. حاول مرة أخرى."
       },
       "googleReviewForm": {
         "googlePlaceId": "معرّف مكان Google *",
@@ -3916,7 +3918,28 @@
         "lastTry": "آخر محاولة",
         "tryAttemptsOf8": " (المحاولة {attempts, number} من 8)",
         "justNow": "الآن",
-        "inAMoment": "بعد لحظات"
+        "inAMoment": "بعد لحظات",
+        "never": "أبدًا",
+        "status": {
+          "idle": "في انتظار بيانات جديدة",
+          "ok": "متزامن",
+          "retrying": "إعادة المحاولة",
+          "failed": "متوقف",
+          "failedAfterTries": "توقف بعد {count, number} محاولات فاشلة",
+          "paused": "متوقف مؤقتًا"
+        },
+        "errors": {
+          "unauthorized": "تم رفض الاتصال؛ أعد ربط الحساب",
+          "forbidden": "الحساب لا يسمح بذلك",
+          "not_found": "الوجهة لم تعد موجودة",
+          "rate_limited": "تم تقييد معدل الطلبات",
+          "server": "حدث خطأ في الخدمة",
+          "network": "تعذر الوصول إلى الخدمة",
+          "bad_request": "تم رفض الطلب",
+          "conflict": "تعارض",
+          "upgrade_required": "يتطلب خطة مدفوعة",
+          "unexpected": "خطأ غير متوقع"
+        }
       },
       "cloudFileButton": {
         "fromName": "من {name}",
@@ -3985,6 +4008,10 @@
       "uploadButton": {
         "uploading": "جارٍ الرفع…",
         "uploadFailed": "تعذّر الرفع."
+      },
+      "requestErrors": {
+        "network": "تعذّر الاتصال بـ QRdx. تحقق من اتصالك وحاول مرة أخرى.",
+        "unknown": "حدث خطأ ما. حاول مرة أخرى."
       }
     }
   },
@@ -4030,6 +4057,54 @@
     },
     "limitDialog": {
       "limitReached": "تم بلوغ الحد"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {رموز QR الديناميكية} landingPages {الصفحات المستضافة} formResponses {ردود النماذج هذا الشهر} storage {مساحة تخزين الملفات} teamSeats {مقاعد الفريق} customDomains {النطاقات المخصصة} savedThemes {السمات المحفوظة} oauthApps {تطبيقات OAuth} aiArt {صور فنية بالذكاء الاصطناعي هذا الشهر} other {طلبات السمات بالذكاء الاصطناعي هذا الشهر}}",
+      "sharedThemes": "السمات المشتركة",
+      "value": "{used} من {limit}",
+      "valueUnlimited": "{used} · غير محدود",
+      "notOnPlan": "غير متاح في {plan}",
+      "usedNotOnPlan": "{used} · غير متاح في {plan}",
+      "resets": "يُعاد التعيين: {date}",
+      "status": "{level, select, full {تم بلوغ الحد} other {شبه ممتلئ}}",
+      "statusSentence": "{level, select, full {تم بلوغ الحد.} other {شبه ممتلئ.}}",
+      "upgradeTo": "الترقية إلى {plan}",
+      "thisWorkspace": "مساحة العمل هذه",
+      "notes": {
+        "archivedCodes": "الرموز المؤرشفة لا تُحتسب.",
+        "perFile": "حتى {size} لكل ملف.",
+        "seats": "الأعضاء والدعوات المعلّقة.",
+        "seatsPending": "{members, plural, one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}}، {pending, plural, other {# قيد الانتظار}}.",
+        "countedForYou": "تُحتسب لك أنت، وليس للفريق.",
+        "sharedByWorkspace": "مشتركة بين جميع أعضاء مساحة العمل هذه.",
+        "aiThemesFree": "تتجدد حصة خطة مجاني في اليوم 1 من كل شهر (UTC)."
+      },
+      "renewal": {
+        "canceled": "أُلغي الاشتراك. يبقى نشطًا حتى نهاية هذه الفترة.",
+        "ends": "ينتهي في {date}. تواصل رموزك عملها بعد ذلك.",
+        "paymentFailed": "لم تنجح عملية الدفع الأخيرة. حدّث بطاقتك ضمن «إدارة الفوترة».",
+        "paymentFailedUntil": "لم تنجح عملية الدفع الأخيرة. تبقى خطة {plan} مفعّلة حتى {date}. حدّث بطاقتك ضمن «إدارة الفوترة».",
+        "active": "نشط",
+        "trialEnds": "تنتهي الفترة التجريبية في {date}",
+        "renews": "{interval, select, year {يتجدد في {date} · فوترة سنوية} month {يتجدد في {date} · فوترة شهرية} other {يتجدد في {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {رمز QR ديناميكي نشط واحد} two {رمزا QR ديناميكيان نشطان} few {# رموز QR ديناميكية نشطة} many {# رمز QR ديناميكي نشط} other {# رمز QR ديناميكي نشط}}} landingPages {{count, plural, one {صفحة مستضافة واحدة} two {صفحتان مستضافتان} few {# صفحات مستضافة} many {# صفحة مستضافة} other {# صفحة مستضافة}}} formResponses {{count, plural, one {رد واحد على النموذج} two {ردان على النموذج} few {# ردود على النموذج} many {# ردًا على النموذج} other {# رد على النموذج}}} teamSeats {{count, plural, one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}} customDomains {{count, plural, one {نطاق مخصص واحد} two {نطاقان مخصصان} few {# نطاقات مخصصة} many {# نطاقًا مخصصًا} other {# نطاق مخصص}}} savedThemes {{count, plural, one {سمة محفوظة واحدة} two {سمتان محفوظتان} few {# سمات محفوظة} many {# سمة محفوظة} other {# سمة محفوظة}}} oauthApps {{count, plural, one {تطبيق OAuth واحد} two {تطبيقا OAuth} few {# تطبيقات OAuth} many {# تطبيقًا من OAuth} other {# تطبيق OAuth}}} aiArt {{count, plural, one {صورة فنية واحدة بالذكاء الاصطناعي} two {صورتان فنيتان بالذكاء الاصطناعي} few {# صور فنية بالذكاء الاصطناعي} many {# صورة فنية بالذكاء الاصطناعي} other {# صورة فنية بالذكاء الاصطناعي}}} other {{count, plural, one {طلب واحد لسمة بالذكاء الاصطناعي} two {طلبان لسمة بالذكاء الاصطناعي} few {# طلبات لسمات بالذكاء الاصطناعي} many {# طلبًا لسمات بالذكاء الاصطناعي} other {# طلب لسمات بالذكاء الاصطناعي}}}}",
+        "storageAmount": "{size} من مساحة تخزين الملفات",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {رمز QR ديناميكي نشط واحد متبقٍ} two {رمزا QR ديناميكيان نشطان متبقيان} few {# رموز QR ديناميكية نشطة متبقية} many {# رمز QR ديناميكي نشط متبقٍ} other {# رمز QR ديناميكي نشط متبقٍ}}} landingPages {{count, plural, one {صفحة مستضافة واحدة متبقية} two {صفحتان مستضافتان متبقيتان} few {# صفحات مستضافة متبقية} many {# صفحة مستضافة متبقية} other {# صفحة مستضافة متبقية}}} formResponses {{count, plural, one {رد واحد متبقٍ على النموذج} two {ردان متبقيان على النموذج} few {# ردود متبقية على النموذج} many {# ردًا متبقيًا على النموذج} other {# رد متبقٍ على النموذج}}} teamSeats {{count, plural, one {مقعد واحد متبقٍ} two {مقعدان متبقيان} few {# مقاعد متبقية} many {# مقعدًا متبقيًا} other {# مقعد متبقٍ}}} customDomains {{count, plural, one {نطاق مخصص واحد متبقٍ} two {نطاقان مخصصان متبقيان} few {# نطاقات مخصصة متبقية} many {# نطاقًا مخصصًا متبقيًا} other {# نطاق مخصص متبقٍ}}} savedThemes {{count, plural, one {سمة محفوظة واحدة متبقية} two {سمتان محفوظتان متبقيتان} few {# سمات محفوظة متبقية} many {# سمة محفوظة متبقية} other {# سمة محفوظة متبقية}}} oauthApps {{count, plural, one {تطبيق OAuth واحد متبقٍ} two {تطبيقا OAuth متبقيان} few {# تطبيقات OAuth متبقية} many {# تطبيقًا من OAuth متبقيًا} other {# تطبيق OAuth متبقٍ}}} aiArt {{count, plural, one {صورة فنية واحدة متبقية بالذكاء الاصطناعي} two {صورتان فنيتان متبقيتان بالذكاء الاصطناعي} few {# صور فنية متبقية بالذكاء الاصطناعي} many {# صورة فنية متبقية بالذكاء الاصطناعي} other {# صورة فنية متبقية بالذكاء الاصطناعي}}} other {{count, plural, one {طلب واحد متبقٍ لسمة بالذكاء الاصطناعي} two {طلبان متبقيان لسمة بالذكاء الاصطناعي} few {# طلبات متبقية لسمات بالذكاء الاصطناعي} many {# طلبًا متبقيًا لسمات بالذكاء الاصطناعي} other {# طلب متبقٍ لسمات بالذكاء الاصطناعي}}}}",
+        "storageLeft": "{size} متبقٍ",
+        "left": "{monthly, select, yes {{left} هذا الشهر ضمن خطة {plan}.} other {{left} ضمن خطة {plan}.}}",
+        "resets": "يُعاد التعيين {date}.",
+        "includes": "{monthly, select, yes {تشمل خطة {plan} {amount} شهريًا.} other {تشمل خطة {plan} {amount}.}}",
+        "includesBonus": "تشمل خطة {plan} {amount}، وأضافت الدعوات {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {رموز غير محدودة} landingPages {صفحات غير محدودة} formResponses {ردود غير محدودة} storage {مساحة تخزين غير محدودة} teamSeats {مقاعد غير محدودة} customDomains {نطاقات غير محدودة} savedThemes {سمات غير محدودة} oauthApps {تطبيقات غير محدودة} aiArt {صور غير محدودة} other {طلبات غير محدودة}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# رمز} two {# رمز} few {# رموز} many {# رمزًا} other {# رمز}}} landingPages {{count, plural, one {# صفحة} two {# صفحة} few {# صفحات} many {# صفحة} other {# صفحة}}} formResponses {{count, plural, one {# رد شهريًا} two {# رد شهريًا} few {# ردود شهريًا} many {# ردًا شهريًا} other {# رد شهريًا}}} teamSeats {{count, plural, one {# مقعد} two {# مقعد} few {# مقاعد} many {# مقعدًا} other {# مقعد}}} customDomains {{count, plural, one {# نطاق} two {# نطاق} few {# نطاقات} many {# نطاقًا} other {# نطاق}}} savedThemes {{count, plural, one {# سمة} two {# سمة} few {# سمات} many {# سمة} other {# سمة}}} oauthApps {{count, plural, one {# تطبيق} two {# تطبيق} few {# تطبيقات} many {# تطبيقًا} other {# تطبيق}}} aiArt {{count, plural, one {# صورة شهريًا} two {# صورة شهريًا} few {# صور شهريًا} many {# صورة شهريًا} other {# صورة شهريًا}}} other {{count, plural, one {# طلب شهريًا} two {# طلب شهريًا} few {# طلبات شهريًا} many {# طلبًا شهريًا} other {# طلب شهريًا}}}}",
+        "liftShared": "{lift}، مشتركة ضمن مساحة العمل",
+        "upgrade": "{meter, select, dynamicCodes {أرشِف أحدها أو قم بالترقية إلى {plan} للحصول على {lift}.} landingPages {احذف إحداها أو قم بالترقية إلى {plan} للحصول على {lift}.} storage {احذف الملفات التي لم تعد بحاجة إليها أو قم بالترقية إلى {plan} للحصول على {lift}.} teamSeats {ألغِ دعوة معلّقة أو قم بالترقية إلى {plan} للحصول على {lift}.} customDomains {أزل أحدها أو قم بالترقية إلى {plan} للحصول على {lift}.} savedThemes {احذف إحداها أو قم بالترقية إلى {plan} للحصول على {lift}.} oauthApps {احذف أحدها أو قم بالترقية إلى {plan} للحصول على {lift}.} other {قم بالترقية إلى {plan} للحصول على {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {أرشِف أحدها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} landingPages {احذف إحداها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} storage {احذف الملفات التي لم تعد بحاجة إليها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} teamSeats {ألغِ دعوة معلّقة، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} customDomains {أزل أحدها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} savedThemes {احذف إحداها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} oauthApps {احذف أحدها، أو اطلب من مالك مساحة العمل الترقية إلى {plan}.} other {اطلب من مالك مساحة العمل الترقية إلى {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {أرشِف أحدها لتوفير مساحة.} landingPages {احذف إحداها لتوفير مساحة.} storage {احذف الملفات التي لم تعد بحاجة إليها لتوفير مساحة.} teamSeats {ألغِ دعوة معلّقة لتوفير مقعد.} customDomains {أزل أحدها لتوفير مساحة.} savedThemes {احذف إحداها لتوفير مساحة.} oauthApps {احذف أحدها لتوفير مساحة.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {تستمر الرموز الحالية في إعادة التوجيه.} landingPages {تبقى الصفحات الحالية متاحة.} formResponses {تبقى الصفحات متاحة. تعود النماذج إلى قبول الردود بعد إعادة التعيين.} storage {تبقى الملفات التي رفعتها متاحة.} customDomains {تواصل النطاقات المتصلة العمل.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4474,12 @@
         "page": {
           "preferences": "التفضيلات",
           "manageYourGeneralPreferencesAnd": "إدارة تفضيلاتك وإعداداتك العامة"
+        },
+        "soundSetting": {
+          "title": "الأصوات",
+          "description": "إشارات صوتية للحظات المهمة",
+          "label": "الأصوات",
+          "detail": "إشارات هادئة عند النسخ والتنزيل والحفظ والدفع والأخطاء وتعديلات Playground. يتم الحفظ في هذا المتصفح."
         }
       },
       "account": {
@@ -4951,7 +5032,8 @@
           "connectWithYourLabel": "الاتصال باستخدام {label}",
           "save": "حفظ",
           "connect": "اتصال",
-          "nameConnected": "تم الاتصال بـ {name}"
+          "nameConnected": "تم الاتصال بـ {name}",
+          "couldntConnect": "تعذّر الاتصال. حاول مرة أخرى."
         },
         "connectedAccountPanel": {
           "account": "الحساب:",
@@ -4976,7 +5058,9 @@
           "restricted": "مقيّد",
           "defaultDomainSaved": "تم حفظ النطاق الافتراضي",
           "linkCopied": "تم نسخ الرابط",
-          "couldntCopySelectTheLink": "تعذّر النسخ. حدد الرابط وانسخه يدويًا."
+          "couldntCopySelectTheLink": "تعذّر النسخ. حدد الرابط وانسخه يدويًا.",
+          "couldntLoadDomains": "تعذّر تحميل النطاقات",
+          "couldntSaveDomain": "تعذّر حفظ النطاق."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "جدول بيانات جديد يضم كل عمليات مسح رموز مساحة العمل (الأقدم أولًا، حتى 50,000): الوقت والرمز والبلد والمدينة والجهاز ونظام التشغيل والمتصفح والمُحيل واللغة. لتصدير رمز واحد، استخدم «تصدير» في صفحة الرمز، ولتصدير ردود النماذج، استخدمه في شاشة الردود الخاصة بالصفحة.",
@@ -5035,7 +5119,9 @@
           "loadMoreLinks": "تحميل المزيد من الروابط",
           "loadingLinks": "جارٍ تحميل الروابط…",
           "tryAgain": "حاول مرة أخرى",
-          "thatsEveryLink": "هذه كل الروابط."
+          "thatsEveryLink": "هذه كل الروابط.",
+          "archiveTitle": "أرشفة {link}؟",
+          "archiveBody": "سيختفي من هذه القائمة. يحتفظ Dub بالرابط، ويمكنك إلغاء أرشفته هناك."
         },
         "integrationDetail": {
           "connected": "متصل",
@@ -5068,7 +5154,38 @@
           "nameDisconnected": "تم فصل {name}",
           "failedToDisconnectIntegration": "تعذّر فصل التكامل",
           "connectNotFinished": "لم يكتمل ربط {name}",
-          "connectNotFinishedHint": "إذا عرض {name} صفحته الخاصة بعد تسجيل دخولك، فحاول مرة أخرى من هنا. ستكون قد سجّلت الدخول إلى {name} حينها، لذا ينبغي أن ينتقل مباشرة إلى طلب الإذن بالوصول."
+          "connectNotFinishedHint": "إذا عرض {name} صفحته الخاصة بعد تسجيل دخولك، فحاول مرة أخرى من هنا. ستكون قد سجّلت الدخول إلى {name} حينها، لذا ينبغي أن ينتقل مباشرة إلى طلب الإذن بالوصول.",
+          "disconnectTitle": "فصل {name}؟",
+          "disconnectBody": "سيحذف QRdx هذا الاتصال والإعدادات المحفوظة معه، ويتوقف عن استخدام {name}. وإن كان {name} يدعم ذلك، يُلغى وصول QRdx هناك أيضًا.",
+          "cancel": "إلغاء",
+          "connectErrors": {
+            "unauthorized": "يجب تسجيل الدخول لربط التكاملات",
+            "no_code": "لم يتم استلام رمز التفويض",
+            "missing_verifier": "فشل التحقق الأمني",
+            "token_exchange_failed": "فشل استبدال رمز التفويض",
+            "unexpected_error": "حدث خطأ غير متوقع",
+            "plan_required": "تنبيهات Slack جزء من خطة Business.",
+            "two_factor_required": "تتطلب مساحة العمل هذه التحقق بخطوتين. فعّل هذا الخيار في الإعدادات ضمن الملف الشخصي والأمان، ثم حاول مرة أخرى.",
+            "confirmation_required": "أكّد هويتك أولًا: حاول مرة أخرى من هنا، وسيطلب QRdx التأكيد قبل نقلك إلى {name}.",
+            "limit_reached": "تضم مساحة العمل هذه بالفعل {count, number} من قنوات Slack أو Discord.",
+            "not_configured": "لا يمكن ربط {name} حاليًا.",
+            "dev_disabled": "الاتصال بالأدوات المرتبطة متوقف خارج بيئة الإنتاج.",
+            "provider_rejected": "لم يكمل {name} عملية الربط. حاول مرة أخرى.",
+            "rate_limited": "محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.",
+            "slack_bot_cancelled": "لم تتم إضافة البوت إلى Slack.",
+            "slack_bot_failed": "لم يكمل Slack إضافة البوت. حاول مرة أخرى.",
+            "slack_bot_enterprise": "أضف البوت إلى مساحة عمل Slack واحدة في كل مرة، وليس إلى مؤسسة Enterprise Grid بأكملها.",
+            "slack_bot_unavailable": "بوت QRdx غير متاح بعد."
+          },
+          "howTo": {
+            "keyCreate": "أنشئ المفتاح في {name} (الرابط أعلاه).",
+            "keyPaste": "الصقه هنا. يتحقق QRdx منه مع {name} ويخزّنه مشفّرًا.",
+            "keyPasteFormat": "الصقه هنا. يتحقق QRdx من صيغته ويخزّنه مشفّرًا. يقبل {name} أي مفتاح، لذا أرسل حدثًا تجريبيًا بعد الربط.",
+            "keyDisconnect": "يمكنك فصل الاتصال في أي وقت؛ واحذف المفتاح في {name} أيضًا إن لم تعد تستخدمه.",
+            "oauthStart": "انقر {button} لبدء تسجيل دخول آمن مع {name}.",
+            "oauthApprove": "وافق على الصلاحيات التي يطلبها QRdx. يتم تخزين الرموز المميزة مشفّرة.",
+            "oauthReturn": "ستعود إلى هنا وقد تم الربط، ويمكنك فصله في أي وقت."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "إرسال ردود النماذج إلى {name}",
@@ -5113,7 +5230,20 @@
           "loadMorePages": "تحميل مزيد من الصفحات",
           "loadingPages": "جارٍ تحميل الصفحات…",
           "tryAgain": "حاول مرة أخرى",
-          "couldntLoadMorePages": "تعذّر تحميل مزيد من الصفحات. حاول مرة أخرى."
+          "couldntLoadMorePages": "تعذّر تحميل مزيد من الصفحات. حاول مرة أخرى.",
+          "list": "القائمة",
+          "pickAList": "اختر قائمة",
+          "profiles": "الملفات الشخصية",
+          "newResponsesCreateOrUpdateProfile": "تنشئ الردود الجديدة ملفًا شخصيًا أو تحدّثه حسب البريد الإلكتروني. لا تُرسل إلا الأسئلة المُجاب عنها والمربوطة بحقول.",
+          "listDoubleOptIn": "{name} (تأكيد مزدوج للاشتراك)",
+          "listSingleOptIn": "{name} (تأكيد فردي للاشتراك)",
+          "noKlaviyoLists": "لا توجد قوائم في حساب Klaviyo هذا بعد. أنشئ قائمة في Klaviyo ثم عد لاختيارها.",
+          "klaviyoListHelp": "يُشترك في هذه القائمة كل من يحدد خانة الموافقة، ويقرر إعداد الاشتراك الخاص بالقائمة ما إذا كان Klaviyo سيطلب منهم أولًا التأكيد عبر البريد الإلكتروني. النماذج التي لم تُربط فيها خانة موافقة تنشئ الملفات الشخصية أو تحدّثها ولا تشترك أحدًا. ولا يُعاد اشتراك من ألغوا اشتراكهم أبدًا.",
+          "klaviyoCustomPropertyHelp": "يُسمّى السؤال المُرسل كخاصية مخصصة بحسب تسميته، لذا فإعادة تسمية السؤال لاحقًا تنشئ خاصية جديدة في Klaviyo. ويُحفظ أيضًا كخاصية مخصصة رقم الهاتف الذي ليس بالصيغة الدولية (علامة + ثم رمز الدولة).",
+          "couldntLoadKlaviyoLists": "تعذّر تحميل قوائم Klaviyo الخاصة بك.",
+          "klaviyoListMissing": "لا يستطيع QRdx العثور على القائمة التي تستخدمها هذه المزامنة في حسابك على Klaviyo. ربما حُذفت في Klaviyo، فاختر قائمة أخرى ثم احفظ.",
+          "couldntLoad": "تعذّر تحميل هذه الإعدادات. حاول مرة أخرى.",
+          "couldntLoadAudiences": "تعذّر تحميل جماهير Mailchimp الخاصة بك."
         },
         "segmentPanel": {
           "title": "الإرسال إلى Segment",
@@ -5171,7 +5301,24 @@
           "apiKey": "مفتاح API",
           "save": "حفظ",
           "connect": "ربط",
-          "nameConnected": "تم ربط {name}"
+          "nameConnected": "تم ربط {name}",
+          "couldntConnect": "تعذّر الاتصال. حاول مرة أخرى.",
+          "steps": {
+            "stripe": {
+              "one": "لوحة تحكم Stripe ← Developers ← API keys ← Create restricted key.",
+              "two": "سمِّه «QRdx». اضبط Payment Links على Read واترك كل شيء آخر على None.",
+              "three": "أنشئ المفتاح والصقه هنا (rk_live_… أو rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com ← Settings ← Developer ← API keys ← Add.",
+              "two": "سمِّه «QRdx» واختر تاريخ انتهاء (أو بدونه). انسخ المفتاح، فهو يظهر مرة واحدة فقط."
+            },
+            "shopify": {
+              "one": "لوحة إدارة Shopify ← Settings ← Apps ← Develop apps ← Build apps in Dev Dashboard ← Create app.",
+              "two": "أنشئ إصدارًا بنطاق الصلاحية read_products، وانشره، ثم ثبّته على هذا المتجر.",
+              "three": "الصق نطاق المتجر ومعرّف العميل والسر الخاصين بالتطبيق (Dev Dashboard ← تطبيقك ← Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "جاهز للاختيار",
@@ -5181,7 +5328,10 @@
           "nothingToPickYet": "لا يوجد شيء للاختيار بعد.",
           "andMoreInThePicker": "والمزيد في أداة الاختيار.",
           "theCsvHasOneRow": "يحتوي ملف CSV على صف واحد لكل منتج نشط (حتى 1,000) بتنسيق أداة الاستيراد: الوجهة والعنوان والمجلد والوسوم. استورده لإنشاء رمز ديناميكي لكل منتج.",
-          "openTitle": "فتح {title}"
+          "openTitle": "فتح {title}",
+          "whereEditor": "لوحة التحكم ← رمز جديد (في نوع الرابط URL داخل المحرر، تجده ضمن Use a link from…)",
+          "whereCalcom": "نوع Cal.com في المحرر",
+          "couldntLoad": "تعذّر التحميل."
         },
         "page": {
           "integrations": "التكاملات",
@@ -5198,11 +5348,52 @@
           "noIntegrationsMatchSearch": "لا توجد عمليات تكامل تطابق “{search}”.",
           "clearSearch": "مسح البحث",
           "searchIntegrations": "البحث في عمليات التكامل",
-          "openToDisconnectIt": "افتحه لفصل الربط."
+          "openToDisconnectIt": "افتحه لفصل الربط.",
+          "shortcuts": {
+            "alerts": {
+              "title": "تنبيهات Slack وDiscord والبريد الإلكتروني",
+              "description": "محطات المسح واستجابات النماذج وتغييرات الرموز، مع ملخص أسبوعي."
+            },
+            "webhooks": {
+              "title": "Webhooks وZapier وMake وn8n",
+              "description": "أرسل عمليات المسح واستجابات النماذج وتغييرات الرموز إلى أدواتك الخاصة."
+            },
+            "pixels": {
+              "title": "بكسلات التتبع",
+              "description": "Google Analytics وTag Manager وMeta وTikTok وLinkedIn على الصفحات المستضافة.",
+              "descriptionWithoutTagManager": "Google Analytics وMeta وTikTok وLinkedIn على الصفحات المستضافة."
+            },
+            "domains": {
+              "title": "نطاقات مخصصة",
+              "description": "قدّم الروابط القصيرة لرموزك الديناميكية من نطاقك الخاص."
+            },
+            "assistants": {
+              "title": "مساعدو الذكاء الاصطناعي",
+              "description": "أنشئ رموز QR من Claude وChatGPT وCursor وغيرها عبر MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "عمليات التكامل",
           "connectThirdPartyServicesTo": "اربط خدمات خارجية لتحسين رموز QR الخاصة بك"
+        },
+        "categories": {
+          "analytics": "التحليلات",
+          "storage": "التخزين",
+          "assets": "الأصول",
+          "marketing": "التسويق",
+          "crm": "CRM",
+          "communication": "التواصل"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "رابط يدوي",
+          "shortLinkProvider": "روابط مختصرة",
+          "qrContentSource": "مصدر رمز QR",
+          "assetPicker": "اختيار الأصول",
+          "eventSink": "تصدير البيانات"
+        },
+        "availability": {
+          "noLongerAvailable": "لم يعد متاحًا"
         }
       },
       "notifications": {
@@ -6741,6 +6932,10 @@
           "exempt": "يحتسب حدّ الإنشاء جميع الرموز النشطة وعددها {active, number} ({active, number} من {limit, number}). لا يمكن تجميد سوى الرموز التي عددها {counted, number} والتي أُنشئت منذ {date}، وهي المدرجة هنا؛ أما الرموز التي عددها {always, number} والتي أُنشئت قبل ذلك فيُحتفظ بها دائمًا.",
           "howItWorks": "كيف يعمل",
           "dropsAll": "يمكنك إسقاط ما يصل إلى {limit, number} من الرموز من المجموعة المحتفَظ بها خلال الأيام {cooldown, number} القادمة، ولا يمكن الاحتفاظ بالرمز المُسقَط مجددًا قبل مرور {cooldown, number} يومًا."
+        },
+        "useOrganizeAction": {
+          "upgrade": "ترقية",
+          "undo": "تراجع"
         }
       },
       "files": {
@@ -6912,7 +7107,8 @@
           "samplesStillOnPage": "{count, plural, one {لا يزال # نموذج على الصفحة.} other {لا تزال # نماذج على الصفحة.}} لا يرى الزوار روابط النماذج أبدًا، لكنهم يرون نصوص النماذج وصورها.",
           "editPage": "تحرير الصفحة",
           "shortLinkCopied": "تم نسخ الرابط القصير",
-          "couldntCopyTheLink": "تعذّر نسخ الرابط"
+          "couldntCopyTheLink": "تعذّر نسخ الرابط",
+          "meterNote": "تعرض الصفحات في خطتي مجاني وPro تذييلًا صغيرًا بعبارة \"Made with QRdx\"، وتزيله خطة Business. تظل الصفحات الحالية تعمل على كل الخطط."
         },
         "pagesSelection": {
           "countSelected": "تم تحديد {count, number}",
@@ -6940,6 +7136,22 @@
           "upload": "الملفات حتى {free} في الخطة المجانية، وحتى {pro} في Pro.",
           "published": "في الخطة المجانية تحصل على {pages, plural, zero {# صفحة} one {صفحة واحدة} two {صفحتين} few {# صفحات} many {# صفحة} other {# صفحة}} وملفات حتى {free}. تزيل Pro حد الصفحات وتتيح ملفات حتى {pro}.",
           "seePro": "عرض Pro"
+        },
+        "brandingSection": {
+          "title": "العلامة التجارية",
+          "footerLabel": "بلا تذييل QRdx (Business)",
+          "footerHintOff": "لا يوجد تذييل QRdx في صفحتك.",
+          "footerHintBadge": "تعرض الصفحات في خطتي مجاني وPro رابطًا صغيرًا \"Made with QRdx\" في أسفلها.",
+          "footerHintKept": "محتفظ به في خطة Pro الخاصة بك: بدأ اشتراكك قبل أن تصبح هذه الميزة ضمن Business.",
+          "removeFooter": "إزالة التذييل مع Business"
+        },
+        "whiteLabel": {
+          "label": "العلامة البيضاء (Business)",
+          "hint": "شعارك كأيقونة للمتصفح واسم للمشاركة، دون أي علامة QRdx في أي مكان. يبقى دائمًا رابط محايد للإبلاغ عن إساءة.",
+          "upgrade": "العلامة البيضاء مع Business",
+          "cssLabel": "CSS مخصص",
+          "cssHelp": "تنطبق الأنماط داخل صفحتك فقط. استهدف الكتل باستخدام <code>{pattern}</code> (مثال: <code>{example}</code>). لا يمكن تحميل الصور والخطوط وغيرها من الملفات من CSS.",
+          "cssUpgrade": "الترقية إلى Business لاستخدام CSS مخصص"
         }
       },
       "settings": {
@@ -7036,7 +7248,10 @@
               "endsOn": "تنتهي في {date}.",
               "whenItEnds": "عند انتهائها، تستمر رموزك في إعادة التوجيه، وتُحتسب العناصر الجديدة مجددًا ضمن حدود الخطة المجانية. اعتبارًا من {freezeFromDate}، إذا كان لديك عند انتهائها رموز نشطة أكثر مما تتضمنه الخطة المجانية، فيبقى هذا العدد فقط قابلًا للتعديل والقياس ويصبح الباقي مجمّدًا، كما يحدث عند انتهاء خطة مدفوعة. يبقى الفن بالذكاء الاصطناعي والدردشة بالذكاء الاصطناعي ضمن حصة الخطة المجانية خلال المعاينة.",
               "buyToKeep": "للاحتفاظ بـ Pro بعد ذلك، اشتره من هنا."
-            }
+            },
+            "teamPlan": "تأتي خطة مساحة العمل هذه من اشتراك مالك أو عضو مسؤول عن الفوترة.",
+            "askToUpgrade": "اطلب من مالك مساحة العمل أو العضو المسؤول عن الفوترة إجراء الترقية.",
+            "staticFree": "رموز QR الثابتة مجانية ولا تنتهي صلاحيتها."
           }
         },
         "webhooks": {
@@ -7555,7 +7770,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. الخطة والاستخدام",
-        "labelUsed": "تم استخدام {label}"
+        "labelUsed": "تم استخدام {label}",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# حد إضافي} two {حدان إضافيان} few {# حدود إضافية} many {# حدًا إضافيًا} other {# حد إضافي}}"
       },
       "mobileNav": {
         "navigation": "التنقل",
@@ -7655,7 +7872,9 @@
         "teamMembers": "أعضاء الفريق",
         "settings": "الإعدادات",
         "switchWorkspaceNowName": "تبديل مساحة العمل (الحالية: {name})",
-        "moreWorkspacesArePartOf": "المزيد من مساحات العمل متوفر ضمن {pro} و{business}."
+        "moreWorkspacesArePartOf": "المزيد من مساحات العمل متوفر ضمن {pro} و{business}.",
+        "planName": "خطة {planName}",
+        "workspace": "مساحة العمل"
       }
     },
     "invite": {
@@ -8881,14 +9100,16 @@
       "pickDomain": "اختر نطاقًا.",
       "connectFirst": "اربط الحساب أولًا.",
       "domainNotFound": "هذا النطاق غير موجود في حسابك.",
-      "domainNotSaved": "تعذّر حفظ النطاق. حاول مرة أخرى."
+      "domainNotSaved": "تعذّر حفظ النطاق. حاول مرة أخرى.",
+      "noApiKeys": "هذا التكامل لا يستخدم مفاتيح API."
     },
     "slackBot": {
       "unavailable": "روبوت QRdx لـ Slack غير متاح هنا.",
       "signedOut": "سجّل الدخول لتغيير هذا.",
       "notAvailableYet": "هذه الميزة غير متاحة بعد.",
       "rateLimited": "محاولات كثيرة جدًا. انتظر دقيقة.",
-      "failed": "حدث خطأ ما. حاول مرة أخرى."
+      "failed": "حدث خطأ ما. حاول مرة أخرى.",
+      "nothingToUnlink": "لا يوجد ما يمكن إلغاء ربطه."
     },
     "oauthApps": {
       "signedOut": "سجّل الدخول لإدارة تطبيقات OAuth.",
@@ -8937,6 +9158,61 @@
         "notSlack": "الصق عنوان URL لـ Webhook الوارد في Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "الصق عنوان URL لـ Webhook في Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "لقد سجّلت الخروج. سجّل الدخول ثم حاول مرة أخرى.",
+    "rateLimited": "عدد الطلبات كبير جدًا. انتظر قليلًا ثم حاول مرة أخرى.",
+    "tooLarge": "هذا الطلب كبير جدًا.",
+    "invalidRequest": "تعذّرت على QRdx قراءة هذا الطلب. أعد تحميل الصفحة وحاول مرة أخرى.",
+    "unknown": "حدث خطأ ما. حاول مرة أخرى.",
+    "unknownIntegration": "لا يوجد في QRdx تكامل بهذا الاسم.",
+    "notConfigured": "لم يتم إعداد {name} على هذا الخادم.",
+    "devDisabled": "الاتصال بالأدوات المرتبطة متوقف خارج بيئة الإنتاج. اضبط {variable} لتجربتها، أو افتح الصفحة باستخدام {mock} للحصول على بيانات تجريبية.",
+    "confirmFirst": "أكّد هويتك أولًا، ثم حاول مرة أخرى.",
+    "connectFailed": "تعذّر بدء ربط {name}. حاول مرة أخرى.",
+    "statusFailed": "تعذّر التحقق من الاتصال. حاول مرة أخرى.",
+    "disconnectFailed": "تعذّر فصل {name}. حاول مرة أخرى.",
+    "notConnected": "{name} غير مرتبط.",
+    "reconnect": "أعد ربط {name} من الإعدادات ← التكاملات.",
+    "connectFirst": "اربط الحساب أولًا.",
+    "reconnectFirst": "أعد ربط الحساب أولًا.",
+    "notContentSource": "هذا التكامل لا يجلب محتوى.",
+    "notShortLink": "هذا التكامل لا ينشئ روابط قصيرة.",
+    "notFilePicker": "هذا التكامل لا يختار الملفات.",
+    "notResponseSink": "هذا التكامل لا يستقبل ردود النماذج.",
+    "notDataOut": "لا يرسل QRdx بيانات إلى هذا التكامل.",
+    "noOptions": "لا توجد خيارات لهذا التكامل هنا.",
+    "noTestEvent": "لا يوجد حدث تجريبي لهذا التكامل.",
+    "bulkExportShopify": "التصدير المجمّع متاح لـ Shopify.",
+    "unknownContentType": "نوع المحتوى هذا غير معروف لدى QRdx.",
+    "codeNotFound": "لم يتم العثور على هذا الرمز.",
+    "exportFirst": "صدّر عمليات المسح إلى جدول بيانات أولًا.",
+    "otherWorkspace": "هذا الجدول ينتمي إلى مساحة عمل أخرى. انتقل إليها، أو صدّر البيانات مرة أخرى هنا.",
+    "pickAudience": "اختر جمهورًا.",
+    "pickAudienceAgain": "لا يمكن استخدام هذا الجمهور. اختره مرة أخرى.",
+    "pickList": "اختر قائمة.",
+    "eventNames": "أعطِ كل حدث اسمًا لا يزيد على {max, number} حرفًا.",
+    "syncNotOn": "المزامنة غير مفعّلة.",
+    "domainNotInAccount": "هذا النطاق غير موجود في حسابك.",
+    "dubLinkRequired": "اختر رابط Dub أولًا.",
+    "dubLinkInvalid": "تحقق من تفاصيل الرابط وأعد المحاولة.",
+    "dubLinksFailed": "تعذّر تحميل روابط Dub الخاصة بك. أعد المحاولة.",
+    "dubCreateFailed": "تعذّر إنشاء رابط Dub. أعد المحاولة.",
+    "dubUpdateFailed": "تعذّر تحديث رابط Dub. أعد المحاولة.",
+    "dubArchiveFailed": "تعذّرت أرشفة رابط Dub. أعد المحاولة.",
+    "dubAnalyticsFailed": "تعذّر تحميل تحليلات الرابط من Dub. أعد المحاولة.",
+    "driveFilesFailed": "تعذّر تحميل ملفاتك من Google Drive. أعد المحاولة.",
+    "provider": {
+      "unauthorized": "رفض {name} بيانات الاعتماد المحفوظة. أعد ربط الحساب.",
+      "forbidden": "لا يسمح {name} بهذا الإجراء لحسابك أو خطتك.",
+      "not_found": "تعذّر على {name} العثور على هذا العنصر.",
+      "conflict": "أبلغ {name} عن وجود تعارض.",
+      "rate_limited": "يحدّ {name} من عدد الطلبات. أعد المحاولة بعد دقيقة.",
+      "upgrade_required": "يتطلب {name} خطة مدفوعة لهذا الإجراء.",
+      "bad_request": "رفض {name} الطلب.",
+      "server": "حدث خطأ في خادم {name}. أعد المحاولة لاحقًا.",
+      "network": "تعذّر الوصول إلى {name}. تحقق من اتصالك وأعد المحاولة."
     }
   },
   "codeBuilder": {

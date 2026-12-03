@@ -2304,7 +2304,8 @@
         "searchLinks": "Cari tautan…",
         "failedToConnectDub": "Gagal menghubungkan Dub",
         "dubLinkCreated": "Tautan Dub dibuat",
-        "failedToCreateDubLink": "Gagal membuat tautan Dub"
+        "failedToCreateDubLink": "Gagal membuat tautan Dub",
+        "couldntLoadLinks": "Tidak dapat memuat tautan Dub Anda. Coba lagi."
       },
       "emailForm": {
         "recipientEmail": "Email penerima *",
@@ -2351,7 +2352,8 @@
         "search": "Cari",
         "loadMore": "Muat lagi",
         "searchDriveFilesAndFolders": "Cari file dan folder Drive",
-        "failedToConnectGoogleDrive": "Gagal menghubungkan Google Drive"
+        "failedToConnectGoogleDrive": "Gagal menghubungkan Google Drive",
+        "couldntLoadFiles": "Tidak dapat memuat file Google Drive Anda. Coba lagi."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3916,7 +3918,28 @@
         "lastTry": "Percobaan terakhir",
         "tryAttemptsOf8": " (percobaan {attempts, number} dari 8)",
         "justNow": "baru saja",
-        "inAMoment": "sebentar lagi"
+        "inAMoment": "sebentar lagi",
+        "never": "belum",
+        "status": {
+          "idle": "Menunggu data baru",
+          "ok": "Tersinkron",
+          "retrying": "Mencoba lagi",
+          "failed": "Berhenti",
+          "failedAfterTries": "Berhenti setelah {count, number} kali gagal",
+          "paused": "Nonaktif"
+        },
+        "errors": {
+          "unauthorized": "koneksi ditolak; hubungkan kembali akun Anda",
+          "forbidden": "akun tidak mengizinkan ini",
+          "not_found": "tujuan sudah tidak ada",
+          "rate_limited": "dibatasi laju",
+          "server": "layanan mengalami error",
+          "network": "layanan tidak dapat dijangkau",
+          "bad_request": "permintaan ditolak",
+          "conflict": "konflik",
+          "upgrade_required": "perlu paket berbayar",
+          "unexpected": "error tak terduga"
+        }
       },
       "cloudFileButton": {
         "fromName": "Dari {name}",
@@ -3985,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Mengunggah…",
         "uploadFailed": "Gagal mengunggah."
+      },
+      "requestErrors": {
+        "network": "Tidak dapat terhubung ke QRdx. Periksa koneksi Anda lalu coba lagi.",
+        "unknown": "Terjadi kesalahan. Coba lagi."
       }
     }
   },
@@ -4030,6 +4057,54 @@
     },
     "limitDialog": {
       "limitReached": "Batas tercapai"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Kode QR dinamis} landingPages {Halaman landing} formResponses {Respons formulir bulan ini} storage {Penyimpanan file} teamSeats {Kursi tim} customDomains {Domain kustom} savedThemes {Tema tersimpan} oauthApps {Aplikasi OAuth} aiArt {Gambar seni AI bulan ini} other {Permintaan tema AI bulan ini}}",
+      "sharedThemes": "Tema bersama",
+      "value": "{used} dari {limit}",
+      "valueUnlimited": "{used} · Tanpa batas",
+      "notOnPlan": "Tidak ada di {plan}",
+      "usedNotOnPlan": "{used} · Tidak ada di {plan}",
+      "resets": "Direset {date}",
+      "status": "{level, select, full {Batas tercapai} other {Hampir penuh}}",
+      "statusSentence": "{level, select, full {Batas tercapai.} other {Hampir penuh.}}",
+      "upgradeTo": "Upgrade ke {plan}",
+      "thisWorkspace": "Workspace ini",
+      "notes": {
+        "archivedCodes": "Kode yang diarsipkan tidak dihitung.",
+        "perFile": "Maks. {size} per file.",
+        "seats": "Anggota ditambah undangan yang tertunda.",
+        "seatsPending": "{members, plural, one {# anggota} other {# anggota}}, {pending, plural, other {# tertunda}}.",
+        "countedForYou": "Dihitung untuk Anda, bukan tim.",
+        "sharedByWorkspace": "Dibagikan ke semua orang di workspace ini.",
+        "aiThemesFree": "Jatah Gratis diisi ulang setiap tanggal 1 tiap bulan (UTC)."
+      },
+      "renewal": {
+        "canceled": "Dibatalkan. Tetap aktif sampai akhir periode ini.",
+        "ends": "Berakhir pada {date}. Kode Anda tetap berfungsi setelah itu.",
+        "paymentFailed": "Pembayaran terakhir Anda tidak berhasil. Perbarui kartu Anda di Kelola penagihan.",
+        "paymentFailedUntil": "Pembayaran terakhir Anda tidak berhasil. {plan} tetap aktif sampai {date}. Perbarui kartu Anda di Kelola penagihan.",
+        "active": "Aktif",
+        "trialEnds": "Uji coba berakhir pada {date}",
+        "renews": "{interval, select, year {Diperpanjang pada {date} · ditagih setiap tahun} month {Diperpanjang pada {date} · ditagih setiap bulan} other {Diperpanjang pada {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# kode QR dinamis aktif} other {# kode QR dinamis aktif}}} landingPages {{count, plural, one {# halaman yang di-hosting} other {# halaman yang di-hosting}}} formResponses {{count, plural, one {# respons formulir} other {# respons formulir}}} teamSeats {{count, plural, one {# kursi} other {# kursi}}} customDomains {{count, plural, one {# domain kustom} other {# domain kustom}}} savedThemes {{count, plural, one {# tema tersimpan} other {# tema tersimpan}}} oauthApps {{count, plural, one {# aplikasi OAuth} other {# aplikasi OAuth}}} aiArt {{count, plural, one {# gambar seni AI} other {# gambar seni AI}}} other {{count, plural, one {# permintaan tema AI} other {# permintaan tema AI}}}}",
+        "storageAmount": "{size} penyimpanan file",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# kode QR dinamis aktif tersisa} other {# kode QR dinamis aktif tersisa}}} landingPages {{count, plural, one {# halaman yang di-hosting tersisa} other {# halaman yang di-hosting tersisa}}} formResponses {{count, plural, one {# respons formulir tersisa} other {# respons formulir tersisa}}} teamSeats {{count, plural, one {# kursi tersisa} other {# kursi tersisa}}} customDomains {{count, plural, one {# domain kustom tersisa} other {# domain kustom tersisa}}} savedThemes {{count, plural, one {# tema tersimpan tersisa} other {# tema tersimpan tersisa}}} oauthApps {{count, plural, one {# aplikasi OAuth tersisa} other {# aplikasi OAuth tersisa}}} aiArt {{count, plural, one {# gambar seni AI tersisa} other {# gambar seni AI tersisa}}} other {{count, plural, one {# permintaan tema AI tersisa} other {# permintaan tema AI tersisa}}}}",
+        "storageLeft": "{size} tersisa",
+        "left": "{monthly, select, yes {{left} bulan ini di {plan}.} other {{left} di {plan}.}}",
+        "resets": "Direset {date}.",
+        "includes": "{monthly, select, yes {{plan} mencakup {amount} per bulan.} other {{plan} mencakup {amount}.}}",
+        "includesBonus": "{plan} mencakup {amount} dan undangan menambahkan {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {kode tanpa batas} landingPages {halaman tanpa batas} formResponses {respons tanpa batas} storage {penyimpanan tanpa batas} teamSeats {kursi tanpa batas} customDomains {domain tanpa batas} savedThemes {tema tanpa batas} oauthApps {aplikasi tanpa batas} aiArt {gambar tanpa batas} other {permintaan tanpa batas}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, other {# kode}}} landingPages {{count, plural, other {# halaman}}} formResponses {{count, plural, other {# respons per bulan}}} teamSeats {{count, plural, other {# kursi}}} customDomains {{count, plural, other {# domain}}} savedThemes {{count, plural, other {# tema}}} oauthApps {{count, plural, other {# aplikasi}}} aiArt {{count, plural, other {# gambar per bulan}}} other {{count, plural, other {# permintaan per bulan}}}}",
+        "liftShared": "{lift}, dibagi untuk seluruh workspace",
+        "upgrade": "{meter, select, dynamicCodes {Arsipkan satu atau upgrade ke {plan} untuk {lift}.} landingPages {Hapus satu atau upgrade ke {plan} untuk {lift}.} storage {Hapus file yang tidak Anda perlukan lagi atau upgrade ke {plan} untuk {lift}.} teamSeats {Batalkan undangan yang tertunda atau upgrade ke {plan} untuk {lift}.} customDomains {Hapus satu atau upgrade ke {plan} untuk {lift}.} savedThemes {Hapus satu atau upgrade ke {plan} untuk {lift}.} oauthApps {Hapus satu atau upgrade ke {plan} untuk {lift}.} other {Upgrade ke {plan} untuk {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Arsipkan satu, atau minta pemilik workspace untuk upgrade ke {plan}.} landingPages {Hapus satu, atau minta pemilik workspace untuk upgrade ke {plan}.} storage {Hapus file yang tidak Anda perlukan lagi, atau minta pemilik workspace untuk upgrade ke {plan}.} teamSeats {Batalkan undangan yang tertunda, atau minta pemilik workspace untuk upgrade ke {plan}.} customDomains {Hapus satu, atau minta pemilik workspace untuk upgrade ke {plan}.} savedThemes {Hapus satu, atau minta pemilik workspace untuk upgrade ke {plan}.} oauthApps {Hapus satu, atau minta pemilik workspace untuk upgrade ke {plan}.} other {Minta pemilik workspace untuk upgrade ke {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Arsipkan satu untuk memberi ruang.} landingPages {Hapus satu untuk memberi ruang.} storage {Hapus file yang tidak Anda perlukan lagi untuk memberi ruang.} teamSeats {Batalkan undangan yang tertunda untuk memberi ruang.} customDomains {Hapus satu untuk memberi ruang.} savedThemes {Hapus satu untuk memberi ruang.} oauthApps {Hapus satu untuk memberi ruang.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Kode yang ada tetap dialihkan.} landingPages {Halaman yang ada tetap aktif.} formResponses {Halaman tetap aktif. Formulir menerima respons lagi setelah reset.} storage {File yang telah Anda unggah tetap tersedia.} customDomains {Domain yang terhubung tetap berfungsi.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4474,12 @@
         "page": {
           "preferences": "Preferensi",
           "manageYourGeneralPreferencesAnd": "Kelola preferensi dan pengaturan umum Anda"
+        },
+        "soundSetting": {
+          "title": "Suara",
+          "description": "Isyarat suara untuk momen penting",
+          "label": "Suara",
+          "detail": "Isyarat suara yang halus untuk penyalinan, pengunduhan, penyimpanan, pembayaran, error, dan pengeditan di Playground. Disimpan di browser ini."
         }
       },
       "account": {
@@ -4951,7 +5032,8 @@
           "connectWithYourLabel": "Hubungkan dengan {label} Anda",
           "save": "Simpan",
           "connect": "Hubungkan",
-          "nameConnected": "{name} terhubung"
+          "nameConnected": "{name} terhubung",
+          "couldntConnect": "Tidak dapat terhubung. Coba lagi."
         },
         "connectedAccountPanel": {
           "account": "Akun:",
@@ -4976,7 +5058,9 @@
           "restricted": "Terbatas",
           "defaultDomainSaved": "Domain default disimpan",
           "linkCopied": "Tautan disalin",
-          "couldntCopySelectTheLink": "Tidak dapat menyalin. Pilih tautannya lalu salin secara manual."
+          "couldntCopySelectTheLink": "Tidak dapat menyalin. Pilih tautannya lalu salin secara manual.",
+          "couldntLoadDomains": "Tidak dapat memuat domain",
+          "couldntSaveDomain": "Tidak dapat menyimpan domain."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Spreadsheet baru berisi setiap pemindaian kode di workspace (terlama lebih dulu, hingga 50.000): waktu, kode, negara, kota, perangkat, OS, browser, perujuk, dan bahasa. Untuk satu kode, gunakan Ekspor di halaman kode tersebut; untuk respons formulir, di layar Respons pada halaman.",
@@ -5035,7 +5119,9 @@
           "loadMoreLinks": "Muat tautan lainnya",
           "loadingLinks": "Memuat tautan…",
           "tryAgain": "Coba lagi",
-          "thatsEveryLink": "Itulah semua tautan."
+          "thatsEveryLink": "Itulah semua tautan.",
+          "archiveTitle": "Arsipkan {link}?",
+          "archiveBody": "Tautan ini akan keluar dari daftar. Dub tetap menyimpan tautannya, dan Anda dapat membatalkan pengarsipannya di sana."
         },
         "integrationDetail": {
           "connected": "Terhubung",
@@ -5068,7 +5154,38 @@
           "nameDisconnected": "{name} diputuskan",
           "failedToDisconnectIntegration": "Gagal memutuskan integrasi",
           "connectNotFinished": "{name} belum selesai terhubung",
-          "connectNotFinishedHint": "Jika {name} menampilkan halamannya sendiri setelah Anda masuk, coba lagi di sini. Saat itu Anda sudah masuk ke {name}, jadi seharusnya langsung diminta memberi akses."
+          "connectNotFinishedHint": "Jika {name} menampilkan halamannya sendiri setelah Anda masuk, coba lagi di sini. Saat itu Anda sudah masuk ke {name}, jadi seharusnya langsung diminta memberi akses.",
+          "disconnectTitle": "Putuskan {name}?",
+          "disconnectBody": "QRdx menghapus koneksi ini beserta pengaturan yang tersimpan bersamanya, dan berhenti menggunakan {name}. Jika {name} mendukungnya, akses QRdx juga dicabut di sana.",
+          "cancel": "Batal",
+          "connectErrors": {
+            "unauthorized": "Anda harus masuk untuk menghubungkan integrasi",
+            "no_code": "Kode otorisasi tidak diterima",
+            "missing_verifier": "Verifikasi keamanan gagal",
+            "token_exchange_failed": "Gagal menukar kode otorisasi",
+            "unexpected_error": "Terjadi kesalahan tak terduga",
+            "plan_required": "Peringatan Slack tersedia di paket Business.",
+            "two_factor_required": "Workspace ini mewajibkan verifikasi dua langkah. Aktifkan di Pengaturan, bagian Profil & keamanan, lalu coba lagi.",
+            "confirmation_required": "Konfirmasi dulu bahwa ini Anda: coba lagi di sini, dan QRdx akan bertanya sebelum mengarahkan Anda ke {name}.",
+            "limit_reached": "Workspace tersebut sudah memiliki {count, number} kanal Slack atau Discord.",
+            "not_configured": "{name} tidak dapat dihubungkan saat ini.",
+            "dev_disabled": "Panggilan ke alat yang terhubung dinonaktifkan di luar produksi.",
+            "provider_rejected": "{name} tidak menyelesaikan koneksi. Coba lagi.",
+            "rate_limited": "Terlalu banyak percobaan. Tunggu semenit lalu coba lagi.",
+            "slack_bot_cancelled": "Bot tidak ditambahkan ke Slack.",
+            "slack_bot_failed": "Slack tidak menyelesaikan penambahan bot. Coba lagi.",
+            "slack_bot_enterprise": "Tambahkan bot ke satu workspace Slack dalam satu waktu, bukan ke seluruh organisasi Enterprise Grid.",
+            "slack_bot_unavailable": "Bot QRdx belum tersedia."
+          },
+          "howTo": {
+            "keyCreate": "Buat kunci di {name} (tautan di atas).",
+            "keyPaste": "Tempel di sini. QRdx memeriksanya dengan {name} dan menyimpannya dalam bentuk terenkripsi.",
+            "keyPasteFormat": "Tempel di sini. QRdx memeriksa formatnya dan menyimpannya dalam bentuk terenkripsi. {name} menerima kunci apa pun, jadi kirim peristiwa uji setelah terhubung.",
+            "keyDisconnect": "Putuskan koneksi kapan saja; hapus juga kunci di {name} jika Anda tidak lagi menggunakannya.",
+            "oauthStart": "Klik {button} untuk memulai proses masuk yang aman dengan {name}.",
+            "oauthApprove": "Setujui akses yang diminta QRdx. Token disimpan dalam bentuk terenkripsi.",
+            "oauthReturn": "Anda akan kembali ke sini dalam keadaan terhubung, dan dapat memutuskan koneksi kapan saja."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Kirim respons formulir ke {name}",
@@ -5113,7 +5230,20 @@
           "loadMorePages": "Muat halaman lainnya",
           "loadingPages": "Memuat halaman…",
           "tryAgain": "Coba lagi",
-          "couldntLoadMorePages": "Tidak dapat memuat halaman lainnya. Coba lagi."
+          "couldntLoadMorePages": "Tidak dapat memuat halaman lainnya. Coba lagi.",
+          "list": "Daftar",
+          "pickAList": "Pilih daftar",
+          "profiles": "profil",
+          "newResponsesCreateOrUpdateProfile": "Respons baru membuat atau memperbarui profil berdasarkan email. Hanya pertanyaan yang dijawab dan sudah dipetakan yang dikirim.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "Akun Klaviyo ini belum memiliki daftar. Buat satu di Klaviyo, lalu kembali ke sini untuk memilihnya.",
+          "klaviyoListHelp": "Orang yang mencentang kotak persetujuan akan berlangganan daftar ini, dan pengaturan opt-in daftar itu sendiri menentukan apakah Klaviyo lebih dulu meminta mereka mengonfirmasi lewat email. Formulir tanpa kotak persetujuan yang dipetakan membuat atau memperbarui profil dan tidak berlangganankan siapa pun. Orang yang telah berhenti berlangganan tidak akan pernah berlangganan kembali.",
+          "klaviyoCustomPropertyHelp": "Pertanyaan yang dikirim sebagai properti kustom diberi nama sesuai labelnya, jadi mengganti nama pertanyaan nanti akan membuat properti baru di Klaviyo. Nomor telepon yang tidak dalam format internasional (tanda + dan kode negara) juga disimpan sebagai properti kustom.",
+          "couldntLoadKlaviyoLists": "Tidak dapat memuat daftar Klaviyo Anda.",
+          "klaviyoListMissing": "QRdx tidak dapat menemukan daftar yang digunakan sinkronisasi ini di akun Klaviyo Anda. Daftar tersebut mungkin telah dihapus di Klaviyo: pilih daftar lain, lalu simpan.",
+          "couldntLoad": "Tidak dapat memuat pengaturan ini. Coba lagi.",
+          "couldntLoadAudiences": "Tidak dapat memuat audiens Mailchimp Anda."
         },
         "segmentPanel": {
           "title": "Kirim ke Segment",
@@ -5171,7 +5301,24 @@
           "apiKey": "Kunci API",
           "save": "Simpan",
           "connect": "Hubungkan",
-          "nameConnected": "{name} terhubung"
+          "nameConnected": "{name} terhubung",
+          "couldntConnect": "Tidak dapat terhubung. Coba lagi.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Beri nama “QRdx”. Setel Payment Links ke Read; biarkan semua yang lain di None.",
+              "three": "Buat kuncinya lalu tempel di sini (rk_live_… atau rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Beri nama “QRdx” dan pilih masa berlaku (atau tanpa masa berlaku). Salin kuncinya; kunci hanya ditampilkan sekali."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Buat versi dengan scope read_products, rilis, lalu instal di toko ini.",
+              "three": "Tempel domain toko serta client ID dan secret aplikasi (Dev Dashboard → aplikasi Anda → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Siap dipilih",
@@ -5181,7 +5328,10 @@
           "nothingToPickYet": "Belum ada yang bisa dipilih.",
           "andMoreInThePicker": "Dan lainnya di pemilih.",
           "theCsvHasOneRow": "CSV berisi satu baris per produk aktif (hingga 1,000) dalam format pengimpor: tujuan, judul, folder, dan tag. Impor untuk membuat kode dinamis bagi setiap produk.",
-          "openTitle": "Buka {title}"
+          "openTitle": "Buka {title}",
+          "whereEditor": "Dasbor → New code (di tipe URL pada editor, ada di bagian Use a link from…)",
+          "whereCalcom": "tipe Cal.com di editor",
+          "couldntLoad": "Tidak dapat dimuat."
         },
         "page": {
           "integrations": "Integrasi",
@@ -5198,11 +5348,52 @@
           "noIntegrationsMatchSearch": "Tidak ada integrasi yang cocok dengan “{search}”.",
           "clearSearch": "Hapus pencarian",
           "searchIntegrations": "Cari integrasi",
-          "openToDisconnectIt": "Buka untuk memutuskan koneksi."
+          "openToDisconnectIt": "Buka untuk memutuskan koneksi.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Notifikasi Slack, Discord, dan email",
+              "description": "Pencapaian pemindaian, respons formulir, dan perubahan kode, plus ringkasan mingguan."
+            },
+            "webhooks": {
+              "title": "Webhook, Zapier, Make, dan n8n",
+              "description": "Kirim data pemindaian, respons formulir, dan perubahan kode ke alat Anda sendiri."
+            },
+            "pixels": {
+              "title": "Piksel pelacakan",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok, dan LinkedIn di halaman yang di-hosting.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok, dan LinkedIn di halaman yang di-hosting."
+            },
+            "domains": {
+              "title": "Domain kustom",
+              "description": "Sajikan tautan pendek kode dinamis Anda dari domain Anda sendiri."
+            },
+            "assistants": {
+              "title": "Asisten AI",
+              "description": "Buat kode QR dari Claude, ChatGPT, Cursor, dan lainnya melalui MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Integrasi",
           "connectThirdPartyServicesTo": "Hubungkan layanan pihak ketiga untuk meningkatkan kode QR Anda"
+        },
+        "categories": {
+          "analytics": "Analitik",
+          "storage": "Penyimpanan",
+          "assets": "Aset",
+          "marketing": "Pemasaran",
+          "crm": "CRM",
+          "communication": "Komunikasi"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL manual",
+          "shortLinkProvider": "Tautan pendek",
+          "qrContentSource": "Sumber QR",
+          "assetPicker": "Pemilih aset",
+          "eventSink": "Data keluar"
+        },
+        "availability": {
+          "noLongerAvailable": "Tidak lagi tersedia"
         }
       },
       "notifications": {
@@ -6741,6 +6932,10 @@
           "exempt": "Batas pembuatan menghitung semua {active, number} kode aktif ({active, number} dari {limit, number}). Hanya {counted, number} kode yang dibuat sejak {date} yang dapat dibekukan dan ditampilkan di sini; {always, number} kode yang dibuat sebelumnya selalu dipertahankan.",
           "howItWorks": "Cara kerjanya",
           "dropsAll": "Anda dapat melepas hingga {limit, number} kode dari set yang dipertahankan dalam {cooldown, number} hari ke depan, dan kode yang dilepas tidak dapat dipertahankan lagi selama {cooldown, number} hari."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Upgrade",
+          "undo": "Urungkan"
         }
       },
       "files": {
@@ -6912,7 +7107,8 @@
           "samplesStillOnPage": "{count, plural, other {# contoh masih ada di halaman.}} Pengunjung tidak akan melihat tautan contoh, tetapi mereka melihat teks dan foto contoh.",
           "editPage": "Edit halaman",
           "shortLinkCopied": "Tautan singkat disalin",
-          "couldntCopyTheLink": "Tidak dapat menyalin tautan"
+          "couldntCopyTheLink": "Tidak dapat menyalin tautan",
+          "meterNote": "Halaman Gratis dan Pro menampilkan footer kecil \"Made with QRdx\"; Business menghapusnya. Halaman yang sudah ada tetap berfungsi di semua paket."
         },
         "pagesSelection": {
           "countSelected": "{count, number} dipilih",
@@ -6940,6 +7136,22 @@
           "upload": "File hingga {free} di paket Gratis, {pro} di paket Pro.",
           "published": "Di paket Gratis Anda mendapatkan {pages, plural, other {# halaman}} dan file hingga {free}. Pro menghapus batas halaman dan mendukung file hingga {pro}.",
           "seePro": "Lihat Pro"
+        },
+        "brandingSection": {
+          "title": "Branding",
+          "footerLabel": "Tanpa footer QRdx (Business)",
+          "footerHintOff": "Halaman Anda tidak memiliki footer QRdx.",
+          "footerHintBadge": "Halaman Gratis dan Pro menampilkan tautan kecil \"Made with QRdx\" di bagian bawah.",
+          "footerHintKept": "Dipertahankan di paket Pro Anda: langganan Anda dimulai sebelum fitur ini menjadi bagian dari Business.",
+          "removeFooter": "Hapus footer dengan Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Logo Anda sebagai ikon browser dan nama saat dibagikan; tanpa branding QRdx di mana pun. Tautan Laporkan penyalahgunaan yang netral akan selalu ada.",
+          "upgrade": "White-label dengan Business",
+          "cssLabel": "CSS kustom",
+          "cssHelp": "Gaya hanya berlaku di dalam halaman Anda. Targetkan blok dengan <code>{pattern}</code> (mis. <code>{example}</code>). Gambar, font, dan file lain tidak dapat dimuat dari CSS.",
+          "cssUpgrade": "Upgrade ke Business untuk CSS kustom"
         }
       },
       "settings": {
@@ -7036,7 +7248,10 @@
               "endsOn": "Berakhir pada {date}.",
               "whenItEnds": "Saat berakhir, kode Anda tetap dialihkan dan hal-hal baru kembali dihitung terhadap batas Gratis. Mulai {freezeFromDate}, jika Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis saat berakhir, hanya sejumlah itu yang tetap dapat diedit dan diukur, dan sisanya dibekukan, seperti saat paket berbayar berakhir. AI art dan AI chat tetap pada jatah paket Gratis selama pratinjau.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
-            }
+            },
+            "teamPlan": "Paket workspace ini berasal dari langganan pemilik atau anggota penagihan.",
+            "askToUpgrade": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade.",
+            "staticFree": "Kode QR statis Anda gratis dan tidak pernah kedaluwarsa."
           }
         },
         "webhooks": {
@@ -7555,7 +7770,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Paket & penggunaan",
-        "labelUsed": "{label} terpakai"
+        "labelUsed": "{label} terpakai",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, other {# batas lainnya}}"
       },
       "mobileNav": {
         "navigation": "Navigasi",
@@ -7655,7 +7872,9 @@
         "teamMembers": "Anggota tim",
         "settings": "Pengaturan",
         "switchWorkspaceNowName": "Ganti workspace (saat ini {name})",
-        "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}."
+        "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}.",
+        "planName": "Paket {planName}",
+        "workspace": "Ruang kerja"
       }
     },
     "invite": {
@@ -8881,14 +9100,16 @@
       "pickDomain": "Pilih domain.",
       "connectFirst": "Hubungkan akun terlebih dahulu.",
       "domainNotFound": "Domain tersebut tidak ada di akun Anda.",
-      "domainNotSaved": "Tidak dapat menyimpan domain. Coba lagi."
+      "domainNotSaved": "Tidak dapat menyimpan domain. Coba lagi.",
+      "noApiKeys": "Integrasi ini tidak menggunakan kunci API."
     },
     "slackBot": {
       "unavailable": "Bot QRdx untuk Slack tidak tersedia di sini.",
       "signedOut": "Masuk untuk mengubah ini.",
       "notAvailableYet": "Ini belum tersedia.",
       "rateLimited": "Terlalu banyak percobaan. Tunggu semenit.",
-      "failed": "Terjadi kesalahan. Silakan coba lagi."
+      "failed": "Terjadi kesalahan. Silakan coba lagi.",
+      "nothingToUnlink": "Tidak ada yang perlu diputuskan."
     },
     "oauthApps": {
       "signedOut": "Masuk untuk mengelola aplikasi OAuth.",
@@ -8937,6 +9158,61 @@
         "notSlack": "Tempel URL webhook masuk Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Tempel URL webhook Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Anda telah keluar. Masuk lalu coba lagi.",
+    "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.",
+    "tooLarge": "Permintaan itu terlalu besar.",
+    "invalidRequest": "QRdx tidak dapat membaca permintaan itu. Muat ulang halaman lalu coba lagi.",
+    "unknown": "Terjadi kesalahan. Coba lagi.",
+    "unknownIntegration": "QRdx tidak memiliki integrasi dengan nama itu.",
+    "notConfigured": "{name} belum disiapkan di server ini.",
+    "devDisabled": "Panggilan ke alat terhubung dinonaktifkan di luar produksi. Atur {variable} untuk mencobanya, atau buka halaman dengan {mock} untuk data contoh.",
+    "confirmFirst": "Konfirmasi dulu bahwa ini Anda, lalu coba lagi.",
+    "connectFailed": "Tidak dapat memulai penghubungan {name}. Coba lagi.",
+    "statusFailed": "Tidak dapat memeriksa koneksi. Coba lagi.",
+    "disconnectFailed": "Tidak dapat memutuskan {name}. Coba lagi.",
+    "notConnected": "{name} belum terhubung.",
+    "reconnect": "Hubungkan ulang {name} di Pengaturan → Integrasi.",
+    "connectFirst": "Hubungkan akun terlebih dahulu.",
+    "reconnectFirst": "Hubungkan ulang akun terlebih dahulu.",
+    "notContentSource": "Integrasi itu tidak mengambil konten.",
+    "notShortLink": "Integrasi itu tidak membuat tautan pendek.",
+    "notFilePicker": "Integrasi itu tidak memilih file.",
+    "notResponseSink": "Integrasi itu tidak menerima respons formulir.",
+    "notDataOut": "QRdx tidak mengirim data ke integrasi itu.",
+    "noOptions": "Integrasi itu tidak memiliki opsi di sini.",
+    "noTestEvent": "Integrasi itu tidak memiliki peristiwa uji.",
+    "bulkExportShopify": "Ekspor massal tersedia untuk Shopify.",
+    "unknownContentType": "QRdx tidak mengenali jenis konten itu.",
+    "codeNotFound": "Kode itu tidak ditemukan.",
+    "exportFirst": "Ekspor pemindaian ke spreadsheet terlebih dahulu.",
+    "otherWorkspace": "Spreadsheet itu milik ruang kerja lain. Beralihlah ke ruang kerja tersebut, atau ekspor lagi di sini.",
+    "pickAudience": "Pilih audiens.",
+    "pickAudienceAgain": "Audiens itu tidak dapat digunakan. Pilih lagi.",
+    "pickList": "Pilih sebuah daftar.",
+    "eventNames": "Beri setiap acara nama hingga {max, number} karakter.",
+    "syncNotOn": "Sinkronisasi belum aktif.",
+    "domainNotInAccount": "Domain itu tidak ada di akun Anda.",
+    "dubLinkRequired": "Pilih tautan Dub terlebih dahulu.",
+    "dubLinkInvalid": "Periksa detail tautan lalu coba lagi.",
+    "dubLinksFailed": "Tautan Dub Anda tidak dapat dimuat. Coba lagi.",
+    "dubCreateFailed": "Tautan Dub tidak dapat dibuat. Coba lagi.",
+    "dubUpdateFailed": "Tautan Dub tidak dapat diperbarui. Coba lagi.",
+    "dubArchiveFailed": "Tautan Dub tidak dapat diarsipkan. Coba lagi.",
+    "dubAnalyticsFailed": "Analitik tautan dari Dub tidak dapat dimuat. Coba lagi.",
+    "driveFilesFailed": "File Google Drive Anda tidak dapat dimuat. Coba lagi.",
+    "provider": {
+      "unauthorized": "{name} menolak kredensial yang tersimpan. Hubungkan kembali akunnya.",
+      "forbidden": "{name} tidak mengizinkan hal ini untuk akun atau paket Anda.",
+      "not_found": "{name} tidak menemukan item tersebut.",
+      "conflict": "{name} melaporkan adanya konflik.",
+      "rate_limited": "{name} membatasi jumlah permintaan. Coba lagi satu menit lagi.",
+      "upgrade_required": "{name} memerlukan paket berbayar untuk ini.",
+      "bad_request": "{name} menolak permintaan tersebut.",
+      "server": "{name} mengalami galat server. Coba lagi nanti.",
+      "network": "{name} tidak dapat dijangkau. Periksa koneksi Anda lalu coba lagi."
     }
   },
   "codeBuilder": {

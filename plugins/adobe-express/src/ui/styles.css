@@ -1,0 +1,423 @@
+/* The Chrome extension's palette (plugins/chrome/public/popup.css): grays and
+   one accent. The theme follows Adobe Express's (data-theme, set from the
+   SDK), not the system's. Spacing follows Adobe's guidelines for the 320px
+   panel: 24px around the content, 16px between elements.
+   https://developer.adobe.com/express/add-ons/docs/guides/build/design/ux-guidelines/visual-elements */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f4f5f7;
+  --hover: #eceef2;
+  --border: #dfe2e8;
+  --text: #0b0d12;
+  --muted: #5b6270;
+  --accent: #0051ff;
+  --accent-hover: #0044d6;
+  --accent-text: #ffffff;
+  --link: #0047e0;
+  --focus: #0051ff;
+  --error: #b42318;
+  --warning: #8a5300;
+  --success: #12733a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121418;
+  --surface: #1b1e25;
+  --hover: #242832;
+  --border: #2d323c;
+  --text: #eef0f4;
+  --muted: #a3aab7;
+  --accent-hover: #2a6bff;
+  --link: #8db0ff;
+  --focus: #8db0ff;
+  --error: #ff8a8a;
+  --warning: #f5bd5b;
+  --success: #6ad796;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    13px / 1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+a {
+  color: var(--link);
+}
+
+.app {
+  display: grid;
+  gap: 24px;
+  padding: 24px 24px 0;
+}
+
+.section {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label,
+.field legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.field legend {
+  margin-bottom: 6px;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+input:not([type="checkbox"], [type="radio"], [type="color"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  min-height: 64px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--error) !important;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+[data-tone="error"] {
+  color: var(--error);
+}
+
+[data-tone="warning"] {
+  color: var(--warning);
+}
+
+[data-tone="success"] {
+  color: var(--success);
+}
+
+.more {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.more summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.more-fields {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  min-height: 216px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.preview img {
+  display: block;
+  max-width: 184px;
+  max-height: 184px;
+  cursor: grab;
+}
+
+.preview-empty {
+  margin: 0;
+  max-width: 220px;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.scan-block {
+  display: grid;
+  gap: 6px;
+}
+
+.scan {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+}
+
+.scan[data-grade="checking"] {
+  color: var(--muted);
+}
+
+.scan[data-grade="great"] span,
+.scan[data-grade="ok"] span {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.scan[data-grade="risky"] span {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.scan[data-grade="fails"] span {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.checks {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+.checks .fix {
+  display: block;
+  color: var(--muted);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.tab {
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tile:hover {
+  background: var(--hover);
+}
+
+.tile:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.tile svg,
+.tile img,
+.thumb-missing {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+}
+
+.thumb-missing {
+  background: var(--surface);
+}
+
+.tile-label {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tile:has(input:checked) .tile-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.color {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.color input {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.button {
+  min-height: 32px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.button.primary:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.button.quiet {
+  min-height: 28px;
+  padding: 3px 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.format {
+  margin: 0;
+  font-size: 12px;
+}
+
+.format[data-format="checking"] {
+  color: var(--muted);
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  margin: 0 -24px;
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.startup-error {
+  margin: 16px;
+  color: var(--error);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible,
+.tile:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

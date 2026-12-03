@@ -19,6 +19,7 @@ import {
   settingsListing,
   setupNeeded,
 } from "@/lib/integration-availability-rules";
+import { localizeIntegrations } from "@/lib/integration-copy-server";
 import { isIntegrationConfigured } from "@/lib/integration-oauth";
 import { SettingsHeader } from "../components/settings-header";
 import {
@@ -143,7 +144,12 @@ export default async function IntegrationsPage() {
         description={t("connectThirdPartyServicesTo")}
       />
       <IntegrationsClient
-        integrations={[...integrationStatuses, ...noLongerAvailable]}
+        integrations={
+          await localizeIntegrations([
+            ...integrationStatuses,
+            ...noLongerAvailable,
+          ])
+        }
         hiddenSlugs={Object.keys(availability.needsSetup).filter(
           (slug) => !isVisible(availability, slug),
         )}

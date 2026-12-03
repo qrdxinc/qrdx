@@ -1,7 +1,6 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: false positive */
 "use client";
 
-import { TWO_FACTOR_REQUIRED_MESSAGE } from "@repo/auth/workspace-two-factor-rules";
 import { Tick } from "@repo/design-system/components/icons";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import {
@@ -9,10 +8,19 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@repo/design-system/components/ui/alert";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@repo/design-system/components/ui/alert-dialog";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Separator } from "@repo/design-system/components/ui/separator";
-import { getCapabilityLabel, hasCapability } from "@repo/integration-kit";
+import { hasCapability } from "@repo/integration-kit";
 import type {
   IntegrationApiKeyConfig,
   IntegrationCapability,
@@ -30,21 +38,20 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useConfirmation } from "@/components/confirm-identity/provider";
-import {
-  NeedsSetupBadge,
-  NeedsSetupNote,
-  NoLongerAvailableBadge,
-} from "@/components/needs-setup";
+import { NeedsSetupBadge, NeedsSetupNote } from "@/components/needs-setup";
+import { NoLongerAvailableBadge } from "@/components/no-longer-available-badge";
 import {
   IntegrationLogo,
   logoForIntegration,
 } from "@/components/sections/integrations/integration-logo";
 import { CONFIRM_RETURN_PARAM } from "@/lib/account/confirmation";
 import { isIntegrationsMock } from "@/lib/connected-accounts/mock";
+import { MAX_CHAT_TARGETS } from "@/lib/events/types";
 import {
   connectIntegrationAction,
   disconnectIntegrationAction,
 } from "../../actions";
+import { useCapabilityKindLabel } from "../../components/labels";
 import { ApiKeyConnect } from "./api-key-connect";
 import {
   rememberConnectStart,
@@ -60,14 +67,34 @@ import {
 import { DubManagement } from "./dub-management";
 import { SlackBotPanel, type SlackBotSettings } from "./slack-bot-panel";
 
-const CATEGORY_LABELS: Record<IntegrationCategory, string> = {
-  analytics: "Analytics",
-  storage: "Storage",
-  assets: "Assets",
-  marketing: "Marketing",
-  crm: "CRM",
-  communication: "Communication",
-};
+/** Connect errors (`?error=`) said with the integration's name. */
+const NAMED_CONNECT_ERRORS = [
+  "confirmation_required",
+  "not_configured",
+  "provider_rejected",
+] as const;
+
+/** Connect errors said as they are. */
+const PLAIN_CONNECT_ERRORS = [
+  "unauthorized",
+  "no_code",
+  "missing_verifier",
+  "token_exchange_failed",
+  "unexpected_error",
+  "plan_required",
+  "two_factor_required",
+  "dev_disabled",
+  "rate_limited",
+  "slack_bot_cancelled",
+  "slack_bot_failed",
+  "slack_bot_enterprise",
+  "slack_bot_unavailable",
+] as const;
+
+const isOneOf = <T extends string>(
+  list: readonly T[],
+  value: string,
+): value is T => (list as readonly string[]).includes(value);
 
 interface IntegrationDetailProps {
   slug: string;
@@ -121,11 +148,14 @@ export function IntegrationDetail({
   slackBot,
 }: IntegrationDetailProps) {
   const t = useTranslations("app.settings.integrations.integrationDetail");
+  const tCategory = useTranslations("app.settings.integrations.categories");
+  const capabilityKind = useCapabilityKindLabel();
   const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { withConfirmation } = useConfirmation();
   const [isLoading, setIsLoading] = useState(false);
+  const [confirmingDisconnect, setConfirmingDisconnect] = useState(false);
   // A sign-in Enable started in this tab came back without connecting
   // (connect-pending.ts): the page says how to try again.
   const [unfinished, setUnfinished] = useState(false);
@@ -151,32 +181,20 @@ export function IntegrationDetail({
       toast.success(t("theQrdxBotIsIn"));
       router.replace(`/settings/integrations/${slug}`);
     } else if (error) {
-      const errorMessages: Record<string, string> = {
-        unauthorized: "You must be logged in to connect integrations",
-        no_code: "Authorization code not received",
-        missing_verifier: "Security verification failed",
-        token_exchange_failed: "Failed to exchange authorization code",
-        unexpected_error: "An unexpected error occurred",
-        plan_required: "Slack alerts are part of the Business plan.",
-        two_factor_required: TWO_FACTOR_REQUIRED_MESSAGE,
-        // "Add to Slack" without a recent "Confirm it's you" (it ran out, or
-        // the address was opened directly): the button asks first.
-        confirmation_required: `Confirm it's you first: try again here, and QRdx will ask before sending you to ${name}.`,
-        limit_reached:
-          "That workspace already has 10 Slack or Discord channels.",
-        not_configured: `${name} can't be connected right now.`,
-        dev_disabled: "Calls to connected tools are off outside production.",
-        provider_rejected: `${name} didn't finish the connection. Try again.`,
-        rate_limited: "Too many attempts. Wait a minute and try again.",
-        slack_bot_cancelled: "The bot wasn't added to Slack.",
-        slack_bot_failed: "Slack didn't finish adding the bot. Try again.",
-        slack_bot_enterprise:
-          "Add the bot to one Slack workspace at a time, not to a whole Enterprise Grid organization.",
-        slack_bot_unavailable: "The QRdx bot isn't available yet.",
+      let message: string;
+      if (isOneOf(NAMED_CONNECT_ERRORS, error)) {
+        message = t(`connectErrors.${error}`, { name });
+      } else if (isOneOf(PLAIN_CONNECT_ERRORS, error)) {
+        message = t(`connectErrors.${error}`);
+      } else if (error === "limit_reached") {
+        message = t("connectErrors.limit_reached", { count: MAX_CHAT_TARGETS });
+      } else if (error === "unsupported_region") {
         // A data centre QRdx doesn't connect to (Zoho's, see data-centres.ts)
-        unsupported_region: t("nameRegionNotSupported", { name }),
-      };
-      toast.error(errorMessages[error] || t("failedToConnectName", { name }));
+        message = t("nameRegionNotSupported", { name });
+      } else {
+        message = t("failedToConnectName", { name });
+      }
+      toast.error(message);
       router.replace(`/settings/integrations/${slug}`);
     }
   }, [searchParams, slug, name, router, t]);
@@ -239,8 +257,7 @@ export function IntegrationDetail({
   };
 
   const handleDisconnect = async () => {
-    if (!confirm(`Are you sure you want to disconnect ${name}?`)) return;
-
+    setConfirmingDisconnect(false);
     setIsLoading(true);
     try {
       // Dev sample (?integrations-mock=unavailable): nothing is stored.
@@ -298,6 +315,29 @@ export function IntegrationDetail({
     }
   };
 
+  // In the page's language, unlike the browser's own confirm().
+  const disconnectDialog = (
+    <AlertDialog
+      onOpenChange={setConfirmingDisconnect}
+      open={confirmingDisconnect}
+    >
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{t("disconnectTitle", { name })}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {t("disconnectBody", { name })}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+          <Button onClick={handleDisconnect} variant="destructive">
+            {t("disconnect")}
+          </Button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+
   const backLink = (
     <Link
       href="/settings/integrations"
@@ -312,6 +352,7 @@ export function IntegrationDetail({
     return (
       <div className="space-y-6">
         {backLink}
+        {disconnectDialog}
         <div className="rounded-xl border bg-card p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-4">
@@ -330,7 +371,7 @@ export function IntegrationDetail({
             <Button
               className="shrink-0"
               disabled={isLoading}
-              onClick={handleDisconnect}
+              onClick={() => setConfirmingDisconnect(true)}
               size="sm"
               variant="outline"
             >
@@ -366,6 +407,7 @@ export function IntegrationDetail({
   return (
     <div className="space-y-6">
       {backLink}
+      {disconnectDialog}
 
       {/* Header card */}
       <div className="rounded-xl border bg-card p-6">
@@ -382,7 +424,7 @@ export function IntegrationDetail({
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {capabilities.map((capability) => (
                   <Badge key={capability.id} variant="secondary">
-                    {getCapabilityLabel(capability.kind)}
+                    {capabilityKind(capability.kind)}
                   </Badge>
                 ))}
               </div>
@@ -407,7 +449,7 @@ export function IntegrationDetail({
                   </Button>
                 )}
                 <Button
-                  onClick={handleDisconnect}
+                  onClick={() => setConfirmingDisconnect(true)}
                   disabled={isLoading}
                   variant={status === "error" ? "destructive" : "outline"}
                   size="sm"
@@ -481,7 +523,7 @@ export function IntegrationDetail({
                     key={cat}
                     className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium"
                   >
-                    {CATEGORY_LABELS[cat]}
+                    {tCategory(cat)}
                   </span>
                 ))}
               </div>
@@ -493,7 +535,7 @@ export function IntegrationDetail({
                 {t("connected")}
               </span>
               <span className="font-medium">
-                {connectedAt.toLocaleDateString(undefined, {
+                {connectedAt.toLocaleDateString(locale, {
                   year: "numeric",
                   month: "short",
                   day: "numeric",
@@ -559,7 +601,7 @@ export function IntegrationDetail({
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-medium">{capability.label}</p>
                   <Badge variant="outline">
-                    {getCapabilityLabel(capability.kind)}
+                    {capabilityKind(capability.kind)}
                   </Badge>
                 </div>
                 <p className="mt-2 text-muted-foreground text-xs leading-relaxed">
@@ -593,16 +635,16 @@ export function IntegrationDetail({
           <ol className="space-y-3">
             {(apiKey && !canOAuth
               ? [
-                  `Create ${apiKey.label === "API key" ? "an" : "a"} ${apiKey.label.toLowerCase()} in ${name} (link above).`,
+                  t("howTo.keyCreate", { name }),
                   apiKey.check === "format"
-                    ? `Paste it here. QRdx checks its format and stores it encrypted. ${name} accepts any key, so send a test event once connected.`
-                    : "Paste it here. QRdx checks it with the provider and stores it encrypted.",
-                  "Disconnect at any time; delete the key in the provider too if you no longer use it.",
+                    ? t("howTo.keyPasteFormat", { name })
+                    : t("howTo.keyPaste", { name }),
+                  t("howTo.keyDisconnect", { name }),
                 ]
               : [
-                  `Click Enable to start a secure sign-in with ${name}.`,
-                  `Approve the access QRdx asks for. Tokens are stored encrypted.`,
-                  "You come back here connected, and you can disconnect at any time.",
+                  t("howTo.oauthStart", { name, button: t("enable") }),
+                  t("howTo.oauthApprove"),
+                  t("howTo.oauthReturn"),
                 ]
             ).map((step, idx) => (
               <li key={idx} className="flex items-start gap-3 text-sm">

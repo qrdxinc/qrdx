@@ -98,6 +98,7 @@ const DATA_OUT = [
   "slack",
   "google-sheets",
   "hubspot",
+  "klaviyo",
   "mailchimp",
   "pipedrive",
   "zoho-crm",

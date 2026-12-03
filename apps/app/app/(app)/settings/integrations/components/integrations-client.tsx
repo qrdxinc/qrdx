@@ -3,7 +3,6 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { cn } from "@repo/design-system/lib/utils";
-import { getCapabilityLabel } from "@repo/integration-kit";
 import type { IntegrationDefinition } from "@repo/integrations";
 import {
   getCatalogEntry,
@@ -13,13 +12,14 @@ import { ArrowRight, SearchNormal1 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { NoLongerAvailableBadge } from "@/components/needs-setup";
+import { NoLongerAvailableBadge } from "@/components/no-longer-available-badge";
 import {
   IntegrationLogo,
   logoForIntegration,
 } from "@/components/sections/integrations/integration-logo";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import { IntegrationCard } from "./integration-card";
+import { useCapabilityKindLabel } from "./labels";
 
 export type IntegrationWithStatus = IntegrationDefinition & {
   isConfigured: boolean;
@@ -35,38 +35,34 @@ export type IntegrationWithStatus = IntegrationDefinition & {
 
 /** Built-in integrations are set up where they live in the app. */
 const SHORTCUTS: {
-  title: string;
-  description: string;
+  /** Its title and description in messages (integrationsClient.shortcuts) */
+  key: "alerts" | "webhooks" | "pixels" | "domains" | "assistants";
   /** The description to use instead while one of the slugs is hidden here. */
-  descriptionWithout?: Record<string, string>;
+  descriptionWithout?: Record<
+    string,
+    "shortcuts.pixels.descriptionWithoutTagManager"
+  >;
   href: string;
   /** `href` is a page of the open workspace (/dashboard/<slug><href>). */
   inWorkspace?: boolean;
   slugs: string[];
 }[] = [
   {
-    title: "Slack, Discord and email alerts",
-    description:
-      "Scan milestones, form responses and code changes, plus a weekly digest.",
+    key: "alerts",
     href: "/settings/notifications",
     slugs: ["slack", "discord", "email-alerts"],
   },
   {
-    title: "Webhooks, Zapier, Make and n8n",
-    description:
-      "Send scans, form responses and code changes to your own tools.",
+    key: "webhooks",
     href: "/settings/webhooks",
     inWorkspace: true,
     slugs: ["webhooks", "zapier", "make", "n8n"],
   },
   {
-    title: "Tracking pixels",
-    description:
-      "Google Analytics, Tag Manager, Meta, TikTok and LinkedIn on hosted pages.",
+    key: "pixels",
     // Without Tag Manager where it can't load (no custom domains here)
     descriptionWithout: {
-      "google-tag-manager":
-        "Google Analytics, Meta, TikTok and LinkedIn on hosted pages.",
+      "google-tag-manager": "shortcuts.pixels.descriptionWithoutTagManager",
     },
     href: "/codes",
     inWorkspace: true,
@@ -79,16 +75,13 @@ const SHORTCUTS: {
     ],
   },
   {
-    title: "Custom domains",
-    description: "Serve your dynamic codes' short links from your own domain.",
+    key: "domains",
     href: "/settings/domains",
     inWorkspace: true,
     slugs: ["custom-domains"],
   },
   {
-    title: "AI assistants",
-    description:
-      "Make QR codes from Claude, ChatGPT, Cursor and more over MCP.",
+    key: "assistants",
     href: "/mcp",
     slugs: ["claude", "chatgpt", "cursor"],
   },
@@ -110,6 +103,7 @@ export function IntegrationsClient({
   hiddenSlugs = [],
 }: IntegrationsClientProps) {
   const t = useTranslations("app.settings.integrations.integrationsClient");
+  const capabilityKind = useCapabilityKindLabel();
   const inWorkspace = useWorkspaceHref();
   const [search, setSearch] = useState("");
 
@@ -125,10 +119,12 @@ export function IntegrationsClient({
     () =>
       SHORTCUTS.map((shortcut) => ({
         ...shortcut,
-        description:
+        title: t(`shortcuts.${shortcut.key}.title`),
+        description: t(
           Object.entries(shortcut.descriptionWithout ?? {}).find(([slug]) =>
             hiddenSlugs.includes(slug),
-          )?.[1] ?? shortcut.description,
+          )?.[1] ?? `shortcuts.${shortcut.key}.description`,
+        ),
         entries: shortcut.slugs
           .filter((slug) => !hiddenSlugs.includes(slug))
           .map((slug) => getCatalogEntry(slug))
@@ -145,7 +141,7 @@ export function IntegrationsClient({
             search,
           ),
       ),
-    [search, hiddenSlugs],
+    [search, hiddenSlugs, t],
   );
 
   const connected = filtered.filter((i) => i.isConnected);
@@ -197,9 +193,7 @@ export function IntegrationsClient({
                     {integration.noLongerAvailable
                       ? t("openToDisconnectIt")
                       : integration.capabilities
-                          .map((capability) =>
-                            getCapabilityLabel(capability.kind),
-                          )
+                          .map((capability) => capabilityKind(capability.kind))
                           .join(", ")}
                   </p>
                 </div>
@@ -252,7 +246,7 @@ export function IntegrationsClient({
           <div className="overflow-hidden rounded-xl border">
             {shortcuts.map((shortcut) => (
               <Link
-                key={shortcut.title}
+                key={shortcut.key}
                 href={
                   shortcut.inWorkspace
                     ? inWorkspace(shortcut.href)

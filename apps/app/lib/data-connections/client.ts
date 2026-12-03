@@ -1,6 +1,7 @@
 "use client";
 
 import type { SinkStream, SourcePage, SyncState } from "@repo/integrations";
+import type { KlaviyoList } from "@repo/integrations/src/integrations/klaviyo/client";
 import type {
   MailchimpAudience,
   MailchimpMergeField,
@@ -8,12 +9,14 @@ import type {
 import type { SegmentRegion } from "@repo/integrations/src/integrations/segment/settings";
 import type { FormMapping } from "@repo/integrations/src/sinks/mapping";
 import { workspaceRequestHeaders } from "@/components/workspace-provider";
+import { requestErrorText, withPageLocale } from "@/lib/i18n/page-locale";
 import type { CursorPage } from "@/lib/keyset-cursor";
 import type { ScopedFormPage } from "./data";
 import {
   isIntegrationsMock,
   MOCK_AUDIENCES,
   MOCK_FORM_PAGES,
+  MOCK_KLAVIYO_LISTS,
   MOCK_MERGE_FIELDS,
   mockSourcePage,
   mockSyncState,
@@ -48,17 +51,19 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(url, {
       ...init,
-      headers: { ...workspaceRequestHeaders(), ...init?.headers },
+      // The server words its errors in the page's language
+      headers: withPageLocale({
+        ...workspaceRequestHeaders(),
+        ...init?.headers,
+      }),
     });
   } catch {
-    throw new DataConnectionError(
-      "Couldn't reach QRdx. Check your connection and try again.",
-    );
+    throw new DataConnectionError(requestErrorText("network"));
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
     throw new DataConnectionError(
-      body?.error ?? body?.message ?? "Something went wrong. Try again.",
+      body?.error ?? body?.message ?? requestErrorText("unknown"),
       body?.code ?? (response.status === 401 ? "UNAUTHORIZED" : undefined),
     );
   }
@@ -255,7 +260,9 @@ function mockView(provider: string): SinkViewData {
             pageIds: ["page_spring"],
             forms: {},
           }
-        : { pageIds: null, forms: {} },
+        : provider === "klaviyo"
+          ? { listId: MOCK_KLAVIYO_LISTS[0].id, pageIds: null, forms: {} }
+          : { pageIds: null, forms: {} },
     pages: MOCK_FORM_PAGES,
     pagesCursor: null,
     selectedPages:
@@ -312,6 +319,8 @@ export async function saveSink(
         audienceId?: string;
         tags?: string[];
         withoutConsent?: "pending" | "skip";
+        createLead?: boolean;
+        listId?: string;
       }
     | SegmentSinkBody,
 ): Promise<SinkViewData> {
@@ -384,6 +393,16 @@ export async function loadMailchimpAudiences(): Promise<MailchimpAudience[]> {
       "/api/integrations/sync/mailchimp/options",
     )
   ).audiences;
+}
+
+/** The Klaviyo account's lists, for the list picker. */
+export async function loadKlaviyoLists(): Promise<KlaviyoList[]> {
+  if (isIntegrationsMock()) return [...MOCK_KLAVIYO_LISTS];
+  return (
+    await request<{ lists: KlaviyoList[] }>(
+      "/api/integrations/sync/klaviyo/options",
+    )
+  ).lists;
 }
 
 export async function loadMailchimpMergeFields(

@@ -1,5 +1,6 @@
 import type { DriveFile } from "@repo/integrations";
 import * as React from "react";
+import { withPageLocale } from "@/lib/i18n/page-locale";
 
 interface UseGoogleDriveIntegrationReturn {
   files: DriveFile[];
@@ -46,7 +47,9 @@ export function useGoogleDriveIntegration(): UseGoogleDriveIntegrationReturn {
         setError(null);
 
         // Plain fetch: a 401 here means "not connected", not "sign the user out"
-        const response = await fetch(getFilesUrl(search, pageToken));
+        const response = await fetch(getFilesUrl(search, pageToken), {
+          headers: withPageLocale(),
+        });
 
         if (response.status === 404 || response.status === 401) {
           setIsConnected(false);
@@ -56,7 +59,13 @@ export function useGoogleDriveIntegration(): UseGoogleDriveIntegrationReturn {
         }
 
         if (!response.ok) {
-          throw new Error("Failed to fetch Google Drive files");
+          const body = await response.json().catch(() => null);
+          // The server's words, in the page's language; "" lets the form say it
+          setError(typeof body?.error === "string" ? body.error : "");
+          setIsConnected(false);
+          setFiles([]);
+          setNextPageToken(undefined);
+          return;
         }
 
         const data = await response.json();
@@ -67,8 +76,9 @@ export function useGoogleDriveIntegration(): UseGoogleDriveIntegrationReturn {
         );
         setNextPageToken(data.nextPageToken);
         setIsConnected(true);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Unknown error");
+      } catch {
+        // The form says it in the page's language
+        setError("");
         setIsConnected(false);
         setFiles([]);
         setNextPageToken(undefined);

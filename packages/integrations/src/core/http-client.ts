@@ -89,6 +89,22 @@ const DEFAULT_MESSAGES: Record<IntegrationErrorCode, string> = {
   network: "couldn't be reached. Check your connection and try again.",
 };
 
+/**
+ * The provider's name when `error` carries the generic wording of its code
+ * ("Bitly is rate limiting requests. Try again in a minute."), so an app can
+ * say it in the reader's language from the code; undefined when the message
+ * is the tool's own (a client's detail, "Zoho CRM: …") or a client's own
+ * sentence, which stay as written.
+ */
+export function genericErrorProvider(
+  error: IntegrationApiError
+): string | undefined {
+  const tail = ` ${DEFAULT_MESSAGES[error.code]}`;
+  if (error.detail || !error.message.endsWith(tail)) return;
+  const name = error.message.slice(0, -tail.length);
+  return name && !name.includes(":") ? name : undefined;
+}
+
 const PROVIDER_WORDED_CODES = new Set<IntegrationErrorCode>([
   "bad_request",
   "forbidden",

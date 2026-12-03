@@ -2304,7 +2304,8 @@
         "searchLinks": "Rechercher des liens…",
         "failedToConnectDub": "Échec de la connexion à Dub",
         "dubLinkCreated": "Lien Dub créé",
-        "failedToCreateDubLink": "Échec de la création du lien Dub"
+        "failedToCreateDubLink": "Échec de la création du lien Dub",
+        "couldntLoadLinks": "Impossible de charger vos liens Dub. Réessayez."
       },
       "emailForm": {
         "recipientEmail": "E-mail du destinataire *",
@@ -2351,7 +2352,8 @@
         "search": "Rechercher",
         "loadMore": "Voir plus",
         "searchDriveFilesAndFolders": "Rechercher des fichiers et dossiers Drive",
-        "failedToConnectGoogleDrive": "Échec de la connexion à Google Drive"
+        "failedToConnectGoogleDrive": "Échec de la connexion à Google Drive",
+        "couldntLoadFiles": "Impossible de charger vos fichiers Google Drive. Réessayez."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3916,7 +3918,28 @@
         "lastTry": "Dernier essai",
         "tryAttemptsOf8": " (essai {attempts, number} sur 8)",
         "justNow": "à l’instant",
-        "inAMoment": "dans un instant"
+        "inAMoment": "dans un instant",
+        "never": "jamais",
+        "status": {
+          "idle": "En attente de nouvelles données",
+          "ok": "Synchronisé",
+          "retrying": "Nouvel essai",
+          "failed": "Arrêté",
+          "failedAfterTries": "Arrêté après {count, number} échecs",
+          "paused": "Désactivé"
+        },
+        "errors": {
+          "unauthorized": "la connexion a été rejetée ; reconnectez le compte",
+          "forbidden": "le compte ne l’autorise pas",
+          "not_found": "la destination n’existe plus",
+          "rate_limited": "limite de requêtes",
+          "server": "le service a rencontré une erreur",
+          "network": "le service est injoignable",
+          "bad_request": "la requête a été rejetée",
+          "conflict": "conflit",
+          "upgrade_required": "nécessite un forfait payant",
+          "unexpected": "erreur inattendue"
+        }
       },
       "cloudFileButton": {
         "fromName": "Depuis {name}",
@@ -3985,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Importation…",
         "uploadFailed": "Échec de l’importation."
+      },
+      "requestErrors": {
+        "network": "Impossible de joindre QRdx. Vérifiez votre connexion et réessayez.",
+        "unknown": "Une erreur s’est produite. Réessayez."
       }
     }
   },
@@ -4030,6 +4057,54 @@
     },
     "limitDialog": {
       "limitReached": "Limite atteinte"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {QR codes dynamiques} landingPages {Pages hébergées} formResponses {Réponses au formulaire ce mois-ci} storage {Stockage de fichiers} teamSeats {Places d’équipe} customDomains {Domaines personnalisés} savedThemes {Thèmes enregistrés} oauthApps {Applications OAuth} aiArt {Images d’art IA ce mois-ci} other {Requêtes de thème IA ce mois-ci}}",
+      "sharedThemes": "Thèmes partagés",
+      "value": "{used} sur {limit}",
+      "valueUnlimited": "{used} · Illimité",
+      "notOnPlan": "Absent de {plan}",
+      "usedNotOnPlan": "{used} · Absent de {plan}",
+      "resets": "Réinit. le {date}",
+      "status": "{level, select, full {Limite atteinte} other {Presque plein}}",
+      "statusSentence": "{level, select, full {Limite atteinte.} other {Presque plein.}}",
+      "upgradeTo": "Passer à {plan}",
+      "thisWorkspace": "Cet espace de travail",
+      "notes": {
+        "archivedCodes": "Les codes archivés ne comptent pas.",
+        "perFile": "Jusqu’à {size} par fichier.",
+        "seats": "Membres et invitations en attente.",
+        "seatsPending": "{members, plural, one {# membre} other {# membres}}, {pending, plural, other {# en attente}}.",
+        "countedForYou": "Compté pour vous, pas pour l’équipe.",
+        "sharedByWorkspace": "Partagé par tous dans cet espace de travail.",
+        "aiThemesFree": "Le quota du plan Gratuit est renouvelé le 1er de chaque mois (UTC)."
+      },
+      "renewal": {
+        "canceled": "Annulé. Il reste actif jusqu’à la fin de cette période.",
+        "ends": "Se termine le {date}. Vos codes continueront de fonctionner ensuite.",
+        "paymentFailed": "Votre dernier paiement n’a pas abouti. Mettez à jour votre carte dans Gérer la facturation.",
+        "paymentFailedUntil": "Votre dernier paiement n’a pas abouti. {plan} reste actif jusqu’au {date}. Mettez à jour votre carte dans Gérer la facturation.",
+        "active": "Actif",
+        "trialEnds": "Fin de l’essai le {date}",
+        "renews": "{interval, select, year {Renouvellement le {date} · facturation annuelle} month {Renouvellement le {date} · facturation mensuelle} other {Renouvellement le {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# QR code dynamique actif} other {# QR codes dynamiques actifs}}} landingPages {{count, plural, one {# page hébergée} other {# pages hébergées}}} formResponses {{count, plural, one {# réponse au formulaire} other {# réponses au formulaire}}} teamSeats {{count, plural, one {# place} other {# places}}} customDomains {{count, plural, one {# domaine personnalisé} other {# domaines personnalisés}}} savedThemes {{count, plural, one {# thème enregistré} other {# thèmes enregistrés}}} oauthApps {{count, plural, one {# application OAuth} other {# applications OAuth}}} aiArt {{count, plural, one {# image d’art IA} other {# images d’art IA}}} other {{count, plural, one {# requête de thème IA} other {# requêtes de thème IA}}}}",
+        "storageAmount": "{size} de stockage de fichiers",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# QR code dynamique actif restant} other {# QR codes dynamiques actifs restants}}} landingPages {{count, plural, one {# page hébergée restante} other {# pages hébergées restantes}}} formResponses {{count, plural, one {# réponse au formulaire restante} other {# réponses au formulaire restantes}}} teamSeats {{count, plural, one {# place restante} other {# places restantes}}} customDomains {{count, plural, one {# domaine personnalisé restant} other {# domaines personnalisés restants}}} savedThemes {{count, plural, one {# thème enregistré restant} other {# thèmes enregistrés restants}}} oauthApps {{count, plural, one {# application OAuth restante} other {# applications OAuth restantes}}} aiArt {{count, plural, one {# image d’art IA restante} other {# images d’art IA restantes}}} other {{count, plural, one {# requête de thème IA restante} other {# requêtes de thème IA restantes}}}}",
+        "storageLeft": "{size} restant",
+        "left": "{monthly, select, yes {{left} ce mois-ci avec {plan}.} other {{left} avec {plan}.}}",
+        "resets": "Réinitialisé le {date}.",
+        "includes": "{monthly, select, yes {{plan} inclut {amount} par mois.} other {{plan} inclut {amount}.}}",
+        "includesBonus": "{plan} inclut {amount} et {bonus, number} ajoutés grâce aux invitations.",
+        "liftUnlimited": "{meter, select, dynamicCodes {codes illimités} landingPages {pages illimitées} formResponses {réponses illimitées} storage {stockage illimité} teamSeats {places illimitées} customDomains {domaines illimités} savedThemes {thèmes illimités} oauthApps {applications illimitées} aiArt {images illimitées} other {requêtes illimitées}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# code} other {# codes}}} landingPages {{count, plural, one {# page} other {# pages}}} formResponses {{count, plural, one {# réponse par mois} other {# réponses par mois}}} teamSeats {{count, plural, one {# place} other {# places}}} customDomains {{count, plural, one {# domaine} other {# domaines}}} savedThemes {{count, plural, one {# thème} other {# thèmes}}} oauthApps {{count, plural, one {# application} other {# applications}}} aiArt {{count, plural, one {# image par mois} other {# images par mois}}} other {{count, plural, one {# requête par mois} other {# requêtes par mois}}}}",
+        "liftShared": "{lift}, pour l’ensemble de l’espace de travail",
+        "upgrade": "{meter, select, dynamicCodes {Archivez-en un ou passez à {plan} pour obtenir {lift}.} landingPages {Supprimez-en une ou passez à {plan} pour obtenir {lift}.} storage {Supprimez les fichiers dont vous n’avez plus besoin ou passez à {plan} pour obtenir {lift}.} teamSeats {Révoquez une invitation en attente ou passez à {plan} pour obtenir {lift}.} customDomains {Retirez-en un ou passez à {plan} pour obtenir {lift}.} savedThemes {Supprimez-en un ou passez à {plan} pour obtenir {lift}.} oauthApps {Supprimez-en une ou passez à {plan} pour obtenir {lift}.} other {Passez à {plan} pour obtenir {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Archivez-en un, ou demandez à un propriétaire de l’espace de travail de passer à {plan}.} landingPages {Supprimez-en une, ou demandez à un propriétaire de l’espace de travail de passer à {plan}.} storage {Supprimez les fichiers dont vous n’avez plus besoin, ou demandez à un propriétaire de l’espace de travail de passer à {plan}.} teamSeats {Révoquez une invitation en attente, ou demandez à un propriétaire de l’espace de travail de passer à {plan}.} customDomains {Retirez-en un, ou demandez à un propriétaire de l’espace de travail de passer à {plan}.} savedThemes {Supprimez-en un, ou demandez à un propriétaire de l’espace de travail de passer à {plan}.} oauthApps {Supprimez-en une, ou demandez à un propriétaire de l’espace de travail de passer à {plan}.} other {Demandez à un propriétaire de l’espace de travail de passer à {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Archivez-en un pour libérer de la place.} landingPages {Supprimez-en une pour libérer de la place.} storage {Supprimez les fichiers dont vous n’avez plus besoin pour libérer de la place.} teamSeats {Révoquez une invitation en attente pour libérer de la place.} customDomains {Retirez-en un pour libérer de la place.} savedThemes {Supprimez-en un pour libérer de la place.} oauthApps {Supprimez-en une pour libérer de la place.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Les codes existants continuent de rediriger.} landingPages {Les pages existantes restent en ligne.} formResponses {Les pages restent en ligne. Les formulaires acceptent de nouveau des réponses après la réinitialisation.} storage {Les fichiers que vous avez importés restent disponibles.} customDomains {Les domaines connectés continuent de fonctionner.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4474,12 @@
         "page": {
           "preferences": "Préférences",
           "manageYourGeneralPreferencesAnd": "Gérez vos préférences et paramètres généraux"
+        },
+        "soundSetting": {
+          "title": "Sons",
+          "description": "Signaux sonores pour les moments importants",
+          "label": "Sons",
+          "detail": "Des signaux discrets pour les copies, téléchargements, enregistrements, paiements, erreurs et modifications dans le Playground. Enregistré dans ce navigateur."
         }
       },
       "account": {
@@ -4951,7 +5032,8 @@
           "connectWithYourLabel": "Connectez-vous avec votre {label}",
           "save": "Enregistrer",
           "connect": "Connecter",
-          "nameConnected": "{name} connecté"
+          "nameConnected": "{name} connecté",
+          "couldntConnect": "Connexion impossible. Réessayez."
         },
         "connectedAccountPanel": {
           "account": "Compte :",
@@ -4976,7 +5058,9 @@
           "restricted": "Restreint",
           "defaultDomainSaved": "Domaine par défaut enregistré",
           "linkCopied": "Lien copié",
-          "couldntCopySelectTheLink": "Copie impossible. Sélectionnez le lien et copiez-le manuellement."
+          "couldntCopySelectTheLink": "Copie impossible. Sélectionnez le lien et copiez-le manuellement.",
+          "couldntLoadDomains": "Impossible de charger les domaines",
+          "couldntSaveDomain": "Impossible d’enregistrer le domaine."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Une nouvelle feuille de calcul avec chaque scan des codes de l’espace de travail (du plus ancien au plus récent, jusqu’à 50 000) : heure, code, pays, ville, appareil, OS, navigateur, référent et langue. Pour un seul code, utilisez Exporter sur la page du code ; pour les réponses d’un formulaire, sur l’écran Réponses de la page.",
@@ -5035,7 +5119,9 @@
           "loadMoreLinks": "Charger plus de liens",
           "loadingLinks": "Chargement des liens…",
           "tryAgain": "Réessayer",
-          "thatsEveryLink": "Vous avez vu tous les liens."
+          "thatsEveryLink": "Vous avez vu tous les liens.",
+          "archiveTitle": "Archiver {link} ?",
+          "archiveBody": "Il quitte cette liste. Dub conserve le lien et vous pouvez le désarchiver depuis Dub."
         },
         "integrationDetail": {
           "connected": "Connecté",
@@ -5068,7 +5154,38 @@
           "nameDisconnected": "{name} déconnecté",
           "failedToDisconnectIntegration": "Échec de la déconnexion de l’intégration",
           "connectNotFinished": "{name} n’a pas terminé la connexion",
-          "connectNotFinishedHint": "Si {name} a affiché sa propre page après votre connexion, réessayez ici. Vous êtes alors déjà connecté à {name}, la demande d’accès devrait donc s’afficher directement."
+          "connectNotFinishedHint": "Si {name} a affiché sa propre page après votre connexion, réessayez ici. Vous êtes alors déjà connecté à {name}, la demande d’accès devrait donc s’afficher directement.",
+          "disconnectTitle": "Déconnecter {name} ?",
+          "disconnectBody": "QRdx supprime cette connexion et les réglages enregistrés avec elle, et cesse d’utiliser {name}. Lorsque {name} le permet, l’accès de QRdx y est également révoqué.",
+          "cancel": "Annuler",
+          "connectErrors": {
+            "unauthorized": "Vous devez être connecté pour connecter des intégrations",
+            "no_code": "Code d’autorisation non reçu",
+            "missing_verifier": "Échec de la vérification de sécurité",
+            "token_exchange_failed": "Échec de l’échange du code d’autorisation",
+            "unexpected_error": "Une erreur inattendue s’est produite",
+            "plan_required": "Les alertes Slack font partie du plan Business.",
+            "two_factor_required": "Cet espace de travail exige la vérification en deux étapes. Activez-la dans Paramètres, sous Profil et sécurité, puis réessayez.",
+            "confirmation_required": "Confirmez d’abord votre identité : réessayez ici, et QRdx vous demandera confirmation avant de vous rediriger vers {name}.",
+            "limit_reached": "Cet espace de travail compte déjà {count, number} canaux Slack ou Discord.",
+            "not_configured": "Impossible de connecter {name} pour le moment.",
+            "dev_disabled": "Les appels vers les outils connectés sont désactivés hors production.",
+            "provider_rejected": "{name} n’a pas terminé la connexion. Réessayez.",
+            "rate_limited": "Trop de tentatives. Patientez une minute puis réessayez.",
+            "slack_bot_cancelled": "Le bot n’a pas été ajouté à Slack.",
+            "slack_bot_failed": "Slack n’a pas terminé l’ajout du bot. Réessayez.",
+            "slack_bot_enterprise": "Ajoutez le bot à un espace de travail Slack à la fois, et non à toute une organisation Enterprise Grid.",
+            "slack_bot_unavailable": "Le bot QRdx n’est pas encore disponible."
+          },
+          "howTo": {
+            "keyCreate": "Créez la clé dans {name} (lien ci-dessus).",
+            "keyPaste": "Collez-la ici. QRdx la vérifie auprès de {name} et la stocke chiffrée.",
+            "keyPasteFormat": "Collez-la ici. QRdx vérifie son format et la stocke chiffrée. {name} accepte n’importe quelle clé : envoyez donc un événement de test une fois la connexion établie.",
+            "keyDisconnect": "Déconnectez-vous à tout moment ; supprimez aussi la clé dans {name} si vous ne l’utilisez plus.",
+            "oauthStart": "Cliquez sur {button} pour lancer une connexion sécurisée avec {name}.",
+            "oauthApprove": "Approuvez l’accès demandé par QRdx. Les jetons sont stockés chiffrés.",
+            "oauthReturn": "Vous revenez ici une fois connecté et vous pouvez vous déconnecter à tout moment."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Envoyer les réponses des formulaires à {name}",
@@ -5113,7 +5230,20 @@
           "loadMorePages": "Charger plus de pages",
           "loadingPages": "Chargement des pages…",
           "tryAgain": "Réessayer",
-          "couldntLoadMorePages": "Impossible de charger plus de pages. Réessayez."
+          "couldntLoadMorePages": "Impossible de charger plus de pages. Réessayez.",
+          "list": "Liste",
+          "pickAList": "Choisir une liste",
+          "profiles": "profils",
+          "newResponsesCreateOrUpdateProfile": "Les nouvelles réponses créent ou mettent à jour un profil à partir de l’e-mail. Seules les questions mappées auxquelles une réponse a été donnée sont envoyées.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (opt-in simple)",
+          "noKlaviyoLists": "Ce compte Klaviyo n’a encore aucune liste. Créez-en une dans Klaviyo, puis revenez la sélectionner.",
+          "klaviyoListHelp": "Les personnes qui cochent la case de consentement sont abonnées à cette liste, et c’est le paramètre d’opt-in propre à la liste qui détermine si Klaviyo leur demande d’abord de confirmer par e-mail. Les formulaires sans case de consentement mappée créent ou mettent à jour des profils sans abonner personne. Les personnes qui se sont désabonnées ne sont jamais réabonnées.",
+          "klaviyoCustomPropertyHelp": "Une question envoyée comme propriété personnalisée porte le nom de son libellé : renommer la question par la suite crée donc une nouvelle propriété dans Klaviyo. Un numéro de téléphone qui n’est pas au format international (un + suivi de l’indicatif du pays) est lui aussi conservé comme propriété personnalisée.",
+          "couldntLoadKlaviyoLists": "Impossible de charger vos listes Klaviyo.",
+          "klaviyoListMissing": "QRdx ne trouve pas, dans votre compte Klaviyo, la liste utilisée par cette synchronisation. Elle a peut-être été supprimée dans Klaviyo : choisissez une autre liste, puis enregistrez.",
+          "couldntLoad": "Impossible de charger ces paramètres. Réessayez.",
+          "couldntLoadAudiences": "Impossible de charger vos audiences Mailchimp."
         },
         "segmentPanel": {
           "title": "Envoyer à Segment",
@@ -5171,7 +5301,24 @@
           "apiKey": "Clé API",
           "save": "Enregistrer",
           "connect": "Connecter",
-          "nameConnected": "{name} connecté"
+          "nameConnected": "{name} connecté",
+          "couldntConnect": "Connexion impossible. Réessayez.",
+          "steps": {
+            "stripe": {
+              "one": "Tableau de bord Stripe → Developers → API keys → Create restricted key.",
+              "two": "Nommez-la « QRdx ». Réglez Payment Links sur Read et laissez tout le reste sur None.",
+              "three": "Créez la clé et collez-la ici (rk_live_… ou rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Nommez-la « QRdx » et choisissez une expiration (ou aucune). Copiez la clé : elle ne s’affiche qu’une fois."
+            },
+            "shopify": {
+              "one": "Admin Shopify → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Créez une version avec le scope read_products, publiez-la, puis installez-la sur cette boutique.",
+              "three": "Collez le domaine de la boutique, ainsi que l’ID client et le secret de l’application (Dev Dashboard → votre application → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Prêt à choisir",
@@ -5181,7 +5328,10 @@
           "nothingToPickYet": "Rien à choisir pour l’instant.",
           "andMoreInThePicker": "Et plus encore dans le sélecteur.",
           "theCsvHasOneRow": "Le CSV contient une ligne par produit actif (jusqu’à 1 000) au format de l’importeur : destination, titre, dossier et tags. Importez-le pour créer un QR code dynamique pour chaque produit.",
-          "openTitle": "Ouvrir {title}"
+          "openTitle": "Ouvrir {title}",
+          "whereEditor": "Tableau de bord → Nouveau code (dans le type URL de l’éditeur, sous Utiliser un lien depuis…)",
+          "whereCalcom": "le type Cal.com dans l’éditeur",
+          "couldntLoad": "Chargement impossible."
         },
         "page": {
           "integrations": "Intégrations",
@@ -5198,11 +5348,52 @@
           "noIntegrationsMatchSearch": "Aucune intégration ne correspond à « {search} ».",
           "clearSearch": "Effacer la recherche",
           "searchIntegrations": "Rechercher une intégration",
-          "openToDisconnectIt": "Ouvrez-la pour la déconnecter."
+          "openToDisconnectIt": "Ouvrez-la pour la déconnecter.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Alertes Slack, Discord et e-mail",
+              "description": "Seuils de scans, réponses aux formulaires et modifications de codes, plus un résumé hebdomadaire."
+            },
+            "webhooks": {
+              "title": "Webhooks, Zapier, Make et n8n",
+              "description": "Envoyez les scans, les réponses aux formulaires et les modifications de codes vers vos propres outils."
+            },
+            "pixels": {
+              "title": "Pixels de suivi",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok et LinkedIn sur les pages hébergées.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok et LinkedIn sur les pages hébergées."
+            },
+            "domains": {
+              "title": "Domaines personnalisés",
+              "description": "Servez les liens courts de vos QR codes dynamiques depuis votre propre domaine."
+            },
+            "assistants": {
+              "title": "Assistants IA",
+              "description": "Créez des QR codes depuis Claude, ChatGPT, Cursor et d’autres via MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Intégrations",
           "connectThirdPartyServicesTo": "Connectez des services tiers pour enrichir vos QR codes"
+        },
+        "categories": {
+          "analytics": "Analytique",
+          "storage": "Stockage",
+          "assets": "Ressources",
+          "marketing": "Marketing",
+          "crm": "CRM",
+          "communication": "Communication"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL manuelle",
+          "shortLinkProvider": "Liens courts",
+          "qrContentSource": "Source de QR",
+          "assetPicker": "Sélecteur d’actifs",
+          "eventSink": "Export de données"
+        },
+        "availability": {
+          "noLongerAvailable": "Plus disponible"
         }
       },
       "notifications": {
@@ -6741,6 +6932,10 @@
           "exempt": "La limite de création compte les {active, number} codes actifs ({active, number} sur {limit, number}). Seuls les {counted, number} créés depuis le {date} peuvent être gelés et figurent ici ; les {always, number} créés avant sont toujours conservés.",
           "howItWorks": "Comment ça marche",
           "dropsAll": "Vous pouvez retirer jusqu’à {limit, number} codes de l’ensemble conservé dans les {cooldown, number} prochains jours, et un code retiré ne peut pas être conservé à nouveau pendant {cooldown, number} jours."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Mettre à niveau",
+          "undo": "Annuler"
         }
       },
       "files": {
@@ -6912,7 +7107,8 @@
           "samplesStillOnPage": "{count, plural, one {# exemple est encore sur la page.} other {# exemples sont encore sur la page.}} Les visiteurs ne voient jamais les liens d’exemple, mais ils voient bien les textes et les photos d’exemple.",
           "editPage": "Modifier la page",
           "shortLinkCopied": "Lien court copié",
-          "couldntCopyTheLink": "Copie du lien impossible"
+          "couldntCopyTheLink": "Copie du lien impossible",
+          "meterNote": "Les pages Gratuit et Pro affichent un petit pied de page « Made with QRdx » ; Business le supprime. Les pages existantes continuent de fonctionner avec tous les forfaits."
         },
         "pagesSelection": {
           "countSelected": "{count, number} sélectionné(s)",
@@ -6940,6 +7136,22 @@
           "upload": "Fichiers jusqu’à {free} avec Gratuit, {pro} avec Pro.",
           "published": "Avec le plan Gratuit, vous disposez de {pages, plural, one {# page} other {# pages}} et de fichiers jusqu’à {free}. Pro supprime la limite de pages et accepte des fichiers jusqu’à {pro}.",
           "seePro": "Voir Pro"
+        },
+        "brandingSection": {
+          "title": "Image de marque",
+          "footerLabel": "Sans pied de page QRdx (Business)",
+          "footerHintOff": "Votre page n’a pas de pied de page QRdx.",
+          "footerHintBadge": "Les pages Gratuit et Pro affichent un petit lien « Made with QRdx » en bas.",
+          "footerHintKept": "Conservé sur votre forfait Pro : votre abonnement a commencé avant que cette option ne fasse partie de Business.",
+          "removeFooter": "Supprimer le pied de page avec Business"
+        },
+        "whiteLabel": {
+          "label": "Marque blanche (Business)",
+          "hint": "Votre logo comme icône du navigateur et nom de partage ; aucune marque QRdx nulle part. Un lien neutre « Signaler un abus » reste toujours présent.",
+          "upgrade": "Marque blanche avec Business",
+          "cssLabel": "CSS personnalisé",
+          "cssHelp": "Les styles s’appliquent uniquement à l’intérieur de votre page. Ciblez les blocs avec <code>{pattern}</code> (p. ex. <code>{example}</code>). Les images, polices et autres fichiers ne peuvent pas être chargés depuis le CSS.",
+          "cssUpgrade": "Passez à Business pour le CSS personnalisé"
         }
       },
       "settings": {
@@ -7036,7 +7248,10 @@
               "endsOn": "Se termine le {date}.",
               "whenItEnds": "À la fin, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du forfait Gratuit. À partir du {freezeFromDate}, si vous avez plus de codes actifs que n’en inclut le forfait Gratuit à la fin, seuls ce nombre de codes restent modifiables et mesurés et les autres sont gelés, comme à la fin d’un forfait payant. L’art IA et le chat IA restent au quota du forfait Gratuit pendant l’aperçu.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici."
-            }
+            },
+            "teamPlan": "Le forfait de cet espace de travail provient de l’abonnement d’un propriétaire ou d’un membre chargé de la facturation.",
+            "askToUpgrade": "Demandez à un propriétaire de l’espace de travail ou à un membre chargé de la facturation de passer à un forfait supérieur.",
+            "staticFree": "Vos QR codes statiques sont gratuits et n’expirent jamais."
           }
         },
         "webhooks": {
@@ -7555,7 +7770,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Offre et utilisation",
-        "labelUsed": "{label} utilisé"
+        "labelUsed": "{label} utilisé",
+        "line": "{label} : {value}",
+        "moreLimits": "{count, plural, one {# autre limite} other {# autres limites}}"
       },
       "mobileNav": {
         "navigation": "Navigation",
@@ -7655,7 +7872,9 @@
         "teamMembers": "Membres de l’équipe",
         "settings": "Paramètres",
         "switchWorkspaceNowName": "Changer d’espace (actuel : {name})",
-        "moreWorkspacesArePartOf": "Les espaces de travail supplémentaires font partie des offres {pro} et {business}."
+        "moreWorkspacesArePartOf": "Les espaces de travail supplémentaires font partie des offres {pro} et {business}.",
+        "planName": "Offre {planName}",
+        "workspace": "Espace de travail"
       }
     },
     "invite": {
@@ -8881,14 +9100,16 @@
       "pickDomain": "Choisissez un domaine.",
       "connectFirst": "Connectez d’abord le compte.",
       "domainNotFound": "Ce domaine n’est pas dans votre compte.",
-      "domainNotSaved": "Impossible d’enregistrer le domaine. Réessayez."
+      "domainNotSaved": "Impossible d’enregistrer le domaine. Réessayez.",
+      "noApiKeys": "Cette intégration n’utilise pas de clés API."
     },
     "slackBot": {
       "unavailable": "Le bot QRdx pour Slack n’est pas disponible ici.",
       "signedOut": "Connectez-vous pour modifier ceci.",
       "notAvailableYet": "Ce n’est pas encore disponible.",
       "rateLimited": "Trop de tentatives. Patientez une minute.",
-      "failed": "Une erreur s’est produite. Veuillez réessayer."
+      "failed": "Une erreur s’est produite. Veuillez réessayer.",
+      "nothingToUnlink": "Aucun lien à supprimer."
     },
     "oauthApps": {
       "signedOut": "Connectez-vous pour gérer les apps OAuth.",
@@ -8937,6 +9158,61 @@
         "notSlack": "Collez une URL de webhook entrant Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Collez une URL de webhook Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Vous êtes déconnecté. Connectez-vous, puis réessayez.",
+    "rateLimited": "Trop de requêtes. Patientez un instant, puis réessayez.",
+    "tooLarge": "Cette requête est trop volumineuse.",
+    "invalidRequest": "QRdx n’a pas pu lire cette requête. Rechargez la page, puis réessayez.",
+    "unknown": "Une erreur s’est produite. Réessayez.",
+    "unknownIntegration": "QRdx n’a aucune intégration portant ce nom.",
+    "notConfigured": "{name} n’est pas configuré sur ce serveur.",
+    "devDisabled": "Les appels aux outils connectés sont désactivés hors production. Définissez {variable} pour les essayer, ou ouvrez la page avec {mock} pour obtenir des données d’exemple.",
+    "confirmFirst": "Confirmez d’abord votre identité, puis réessayez.",
+    "connectFailed": "Impossible de lancer la connexion de {name}. Réessayez.",
+    "statusFailed": "Impossible de vérifier la connexion. Réessayez.",
+    "disconnectFailed": "Impossible de déconnecter {name}. Réessayez.",
+    "notConnected": "{name} n’est pas connecté.",
+    "reconnect": "Reconnectez {name} dans Paramètres → Intégrations.",
+    "connectFirst": "Connectez d’abord le compte.",
+    "reconnectFirst": "Reconnectez d’abord le compte.",
+    "notContentSource": "Cette intégration n’importe pas de contenu.",
+    "notShortLink": "Cette intégration ne crée pas de liens courts.",
+    "notFilePicker": "Cette intégration ne permet pas de choisir des fichiers.",
+    "notResponseSink": "Cette intégration ne reçoit pas de réponses de formulaire.",
+    "notDataOut": "QRdx n’envoie pas de données à cette intégration.",
+    "noOptions": "Cette intégration n’a aucune option ici.",
+    "noTestEvent": "Cette intégration n’a pas d’événement de test.",
+    "bulkExportShopify": "L’export en masse est disponible pour Shopify.",
+    "unknownContentType": "QRdx ne reconnaît pas ce type de contenu.",
+    "codeNotFound": "Ce code est introuvable.",
+    "exportFirst": "Exportez d’abord les scans vers une feuille.",
+    "otherWorkspace": "Cette feuille appartient à un autre espace de travail. Basculez vers celui-ci, ou exportez à nouveau ici.",
+    "pickAudience": "Choisissez une audience.",
+    "pickAudienceAgain": "Cette audience est inutilisable. Choisissez-la à nouveau.",
+    "pickList": "Choisissez une liste.",
+    "eventNames": "Donnez à chaque événement un nom de {max, number} caractères maximum.",
+    "syncNotOn": "La synchronisation est désactivée.",
+    "domainNotInAccount": "Ce domaine n’est pas dans votre compte.",
+    "dubLinkRequired": "Choisissez d’abord un lien Dub.",
+    "dubLinkInvalid": "Vérifiez les détails du lien et réessayez.",
+    "dubLinksFailed": "Impossible de charger vos liens Dub. Réessayez.",
+    "dubCreateFailed": "Impossible de créer le lien Dub. Réessayez.",
+    "dubUpdateFailed": "Impossible de mettre à jour le lien Dub. Réessayez.",
+    "dubArchiveFailed": "Impossible d’archiver le lien Dub. Réessayez.",
+    "dubAnalyticsFailed": "Impossible de charger les statistiques du lien depuis Dub. Réessayez.",
+    "driveFilesFailed": "Impossible de charger vos fichiers Google Drive. Réessayez.",
+    "provider": {
+      "unauthorized": "{name} a rejeté les identifiants enregistrés. Reconnectez le compte.",
+      "forbidden": "{name} n’autorise pas cette action pour votre compte ou votre offre.",
+      "not_found": "{name} n’a pas trouvé cet élément.",
+      "conflict": "{name} a signalé un conflit.",
+      "rate_limited": "{name} limite le nombre de requêtes. Réessayez dans une minute.",
+      "upgrade_required": "{name} exige une offre payante pour cela.",
+      "bad_request": "{name} a rejeté la requête.",
+      "server": "{name} a rencontré une erreur serveur. Réessayez plus tard.",
+      "network": "Impossible de joindre {name}. Vérifiez votre connexion et réessayez."
     }
   },
   "codeBuilder": {

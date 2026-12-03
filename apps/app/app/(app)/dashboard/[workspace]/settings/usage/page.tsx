@@ -11,6 +11,7 @@ import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { PlanActions } from "@/app/(app)/settings/usage/_components/plan-actions";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
+import { getMeterIntl } from "@/app/(app)/settings/usage/_lib/meter-intl";
 import {
   isReadMeter,
   renewalLine,
@@ -26,7 +27,7 @@ import {
   FREEZE_EFFECTIVE_DATE_LABEL,
 } from "@/lib/freeze/rule";
 import { readFreezeStatus } from "@/lib/freeze/server";
-import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
 import { workspaceHref } from "@/lib/workspace-paths";
@@ -45,12 +46,13 @@ export default async function UsagePage({
 }) {
   const t = await getAppTranslations("app.dashboard.settings.usage.page");
   const tPreview = await getAppTranslations("nav.proPreview");
+  const intl = await getMeterIntl();
   const scope = await requireDashboardScope();
   // Codes frozen over a Free limit (lib/freeze) are brought in line first,
   // so the meter and the notice below agree; a failure never fails the page.
   const freeze = await readFreezeStatus(scope);
   const [usage, { workspace }] = await Promise.all([
-    getPlanUsage(scope),
+    getPlanUsage(scope, intl),
     params,
   ]);
 
@@ -81,7 +83,7 @@ export default async function UsagePage({
   });
   const previewEnds =
     previewEndsAt &&
-    new Intl.DateTimeFormat(await getAppLocale(), {
+    new Intl.DateTimeFormat(intl.locale, {
       dateStyle: "long",
       timeZone: "UTC",
     }).format(previewEndsAt);
@@ -113,14 +115,14 @@ export default async function UsagePage({
     : usage.meters;
 
   const planLine = ownPlanApplies
-    ? renewalLine(subscription)
+    ? renewalLine(subscription, intl)
     : previewEnds
       ? t("proPreview.endsOn", { date: previewEnds })
       : usage.workspace.isTeam && usage.plan !== "free"
-        ? "This workspace's plan comes from the subscription of an owner or billing member."
+        ? t("teamPlan")
         : usage.workspace.isTeam && !usage.canChangePlan
-          ? "Ask a workspace owner or billing member to upgrade."
-          : "Your static codes are free and never expire.";
+          ? t("askToUpgrade")
+          : t("staticFree");
 
   return (
     <div className="space-y-6">
@@ -165,7 +167,9 @@ export default async function UsagePage({
               upgrade={
                 upgrade
                   ? {
-                      label: upgrade.label,
+                      label: intl.t("upgradeTo", {
+                        plan: PLAN_NAMES[upgrade.plan],
+                      }),
                       href: upgrade.href,
                       primary: subscription === null,
                     }

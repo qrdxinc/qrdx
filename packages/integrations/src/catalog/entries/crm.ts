@@ -67,6 +67,63 @@ export const crm: IntegrationCatalogEntry[] = [
     related: ["mailchimp", "google-sheets", "webhooks"],
   },
   {
+    slug: "klaviyo",
+    name: "Klaviyo",
+    tagline:
+      "Every form response on your hosted pages creates or updates a Klaviyo profile, and people who consent join your list.",
+    description: [
+      "Connect Klaviyo, pick a list and the pages, and map each form's questions to profile fields. Email, name and phone are suggested for you. A response from an email that already has a profile updates it; any other response creates one. Any other question can go to a custom property, named by the question's label.",
+      "Consent comes first: with a consent checkbox mapped, only people who tick it are sent, and they are subscribed to the list for email marketing; the list's own opt-in setting decides whether Klaviyo asks them to confirm first. Without a consent checkbox, profiles are created or updated and nobody is subscribed. Nobody who unsubscribed, or who can't receive email marketing, is ever subscribed again.",
+      "QRdx asks Klaviyo for profiles, lists and subscriptions only, never changes a list, and sends only questions you map.",
+    ],
+    kind: "connect",
+    surface: "integrations",
+    categories: ["crm"],
+    // No Klaviyo logo is shown or committed yet: a neutral icon meanwhile.
+    logo: { type: "feature", icon: "Sms" },
+    plan: "free",
+    builtBy: "QRdx",
+    website: "https://www.klaviyo.com",
+    primaryAction: {
+      type: "link",
+      label: "Connect Klaviyo",
+      href: "/settings/integrations/klaviyo",
+    },
+    steps: [
+      {
+        title: "Click Enable and log in to Klaviyo",
+        body: "Settings → Integrations → Klaviyo. Allow QRdx access to profiles, lists and subscriptions.",
+      },
+      {
+        title: "Pick the list and pages, then map fields",
+        body: "Check the suggested mapping and the consent checkbox QRdx found on each form, then turn the sync on. A question sent as a custom property is named by its label, so renaming the question later starts a new property in Klaviyo.",
+      },
+      {
+        title: "New responses become profiles",
+        body: "Responses after you turn it on are sent within minutes. Responses without an email are skipped, and so is a profile whose values Klaviyo refuses. A phone number that isn't in international format (+ and country code) is kept as a custom property instead.",
+      },
+    ],
+    capabilities: [
+      {
+        title: "Matched by email",
+        description: "One profile per person, updated by later responses.",
+      },
+      {
+        title: "Consent",
+        description:
+          "Subscribed to your list only with a ticked consent box, never re-subscribed after an unsubscribe.",
+      },
+      {
+        title: "Custom properties",
+        description:
+          "Any question as a custom property, named by its label, besides name, phone, company, title and location.",
+      },
+      DELIVERY,
+    ],
+    keywords: ["email", "newsletter", "list", "profiles", "marketing", "oauth"],
+    related: ["mailchimp", "hubspot", "webhooks"],
+  },
+  {
     slug: "mailchimp",
     name: "Mailchimp",
     tagline:

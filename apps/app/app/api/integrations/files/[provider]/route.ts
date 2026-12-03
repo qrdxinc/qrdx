@@ -4,6 +4,7 @@ import {
   providerErrorResponse,
   resolveFilePickerClient,
 } from "@/lib/connected-accounts/server";
+import { saidJson } from "@/lib/integrations-api-text";
 
 type RouteContext = { params: Promise<{ provider: string }> };
 
@@ -26,7 +27,7 @@ export async function GET(request: Request, context: RouteContext) {
     cursor: searchParams.get("cursor") || undefined,
   });
   if (!query.success) {
-    return NextResponse.json({ error: "Invalid query" }, { status: 400 });
+    return await saidJson(400, undefined, "invalidRequest");
   }
 
   try {

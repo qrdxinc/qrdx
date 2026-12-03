@@ -6,8 +6,10 @@ import type { ReactNode } from "react";
 import { getAppLocale } from "@/lib/i18n/app-locale";
 import { APP_NAV_CONTENT, APP_NAV_RULES } from "@/lib/i18n/content-rules";
 import { loadMessages } from "@/lib/i18n/messages";
+import { carriesRequestErrors } from "@/lib/i18n/page-locale";
 import { ClientContent } from "./client-content";
 import { DocumentLocale } from "./document-locale";
+import { RequestLanguage } from "./request-language";
 
 /**
  * The signed-in app's client components in the person's language
@@ -38,6 +40,7 @@ export async function AppMessages({
       messages={pickMessages(messages, namespaces)}
     >
       <DocumentLocale dir={dir} locale={locale} />
+      {carriesRequestErrors(namespaces) && <RequestLanguage />}
       <DirectionProvider dir={dir}>
         <ClientContent
           data={APP_NAV_CONTENT()}
