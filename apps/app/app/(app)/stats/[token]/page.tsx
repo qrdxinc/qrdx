@@ -1,7 +1,9 @@
+import type { Locale } from "@repo/i18n/config";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { displayUrl } from "@/app/(app)/dashboard/codes/_components/format";
 import {
@@ -48,9 +50,14 @@ const load = cache(async (token: string, range: PublicStatsRange) => {
   return loadPublicStats(token, range, { customDomainId });
 });
 
-/** The reader's language, for everything on the page (getAppLocale too). */
-async function pinReaderLocale() {
-  pinRequestLocale(negotiateLocale((await headers()).get("accept-language")));
+/**
+ * The reader's language, for everything on the page: pinned, so the
+ * components that read getAppLocale() follow it too.
+ */
+async function pinReaderLocale(): Promise<Locale> {
+  return pinRequestLocale(
+    negotiateLocale((await headers()).get("accept-language")),
+  );
 }
 
 const NO_INDEX: Metadata = {
@@ -64,9 +71,14 @@ export async function generateMetadata({
   params,
   searchParams,
 }: Props): Promise<Metadata> {
-  await pinReaderLocale();
+  // The locale itself, not the pin: metadata doesn't rely on the request
+  // cache the pin lives in.
+  const locale = await pinReaderLocale();
   const [{ token }, query] = await Promise.all([params, searchParams]);
-  const t = await getAppTranslations("app.publicStats.page");
+  const t = await getTranslations({
+    locale,
+    namespace: "app.publicStats.page",
+  });
   const stats = await load(token, parsePublicStatsRange(query.range));
   if (!stats) return { title: t("notFound"), ...NO_INDEX };
   const name = stats.code.title?.trim() || displayUrl(stats.code.shortLink);
