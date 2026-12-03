@@ -42,10 +42,10 @@ import { can, forbiddenMessage } from "@/lib/permissions";
 import { getOwnerPlanForOrganization, getPlanLimits } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
 
-export const metadata: Metadata = {
-  title: "Client portal",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return { title: t("clientPortal"), robots: { index: false, follow: false } };
+}
 
 const DOCS_HREF = "/docs/client-portal";
 

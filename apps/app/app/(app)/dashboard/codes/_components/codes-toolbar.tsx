@@ -50,7 +50,6 @@ import { useState, useTransition } from "react";
 import { emptyQrCodeTrash } from "@/actions/bulk-codes";
 import type { TagRow } from "@/app/(app)/dashboard/codes/_lib/organize";
 import {
-  CODE_SORT_LABELS,
   CODE_SORTS,
   type CodeSort,
   type CodesFilters,
@@ -392,7 +391,7 @@ export function CodesToolbar({
               value: filters.sort,
               options: CODE_SORTS.map((sort) => ({
                 value: sort,
-                label: CODE_SORT_LABELS[sort],
+                label: t(`sorts.${sort}`),
               })),
               onChange: (value) => go({ sort: value as CodeSort }),
             }}

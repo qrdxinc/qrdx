@@ -16,7 +16,7 @@ import {
 import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { ArrowLeft, ArrowRotateLeft, Global } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   type FormEvent,
   type ReactNode,
@@ -43,7 +43,7 @@ import {
   listLabels,
   summarizeCarryOver,
 } from "@/app/(app)/dashboard/codes/_lib/code-kind-shared";
-import { CODE_OPTION_COPY } from "@/app/(app)/dashboard/codes/_lib/code-options";
+import { codeOptionCopy } from "@/app/(app)/dashboard/codes/_lib/code-options";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { useAvailability } from "@/components/availability-provider";
 import { InlineLimit } from "@/components/limits/inline-limit";
@@ -78,8 +78,13 @@ function InactiveNote({
   to: "page" | "redirect";
 }) {
   const t = useTranslations("app.dashboard.codes.changeTypeDialog");
+  const optionText = useTranslations("app.dashboard.codes.codeOptions");
+  const locale = useLocale();
   if (options.length === 0) return null;
-  const names = listLabels(options.map((id) => CODE_OPTION_COPY[id].label));
+  const names = listLabels(
+    options.map((id) => codeOptionCopy(optionText, id).label),
+    locale,
+  );
   return (
     <p className="text-muted-foreground text-sm">
       {to === "page"

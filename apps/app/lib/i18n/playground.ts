@@ -29,8 +29,11 @@ export const CODE_BUILDER_NAMESPACES = [
   // The New code dialog previews hosted-page templates (lib/landing/demo.ts).
   "scanPages.hosted",
   // Those previews load the block registry, which brings each block's editor:
-  // the page settings' custom CSS field (ee/white-label/editor.tsx).
+  // the page settings' custom CSS field (ee/white-label/editor.tsx), the
+  // page settings and the fields the block editors share.
   "app.dashboard.pages.whiteLabel",
+  "app.dashboard.pages.pageSettingsEditor",
+  "app.dashboard.pages.fields",
 ] as const;
 
 /** The whole editor: /playground, shared theme links, the dashboard. */

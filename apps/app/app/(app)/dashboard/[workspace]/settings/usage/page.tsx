@@ -32,10 +32,13 @@ import { PLAN_NAMES } from "@/lib/pricing";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "Plan & usage",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("planAndUsage"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function UsagePage({
   params,

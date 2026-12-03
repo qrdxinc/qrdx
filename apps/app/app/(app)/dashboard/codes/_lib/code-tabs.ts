@@ -9,12 +9,6 @@ export const CODE_TABS = ["overview", "analytics", "settings"] as const;
 
 export type CodeTab = (typeof CODE_TABS)[number];
 
-export const CODE_TAB_LABELS: Record<CodeTab, string> = {
-  overview: "Overview",
-  analytics: "Analytics",
-  settings: "Settings",
-};
-
 type Query = Record<string, string | string[] | undefined>;
 
 const first = (value: string | string[] | undefined) =>

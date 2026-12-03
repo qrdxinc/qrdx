@@ -24,18 +24,19 @@ const when = (
   t: Translator<"app.dashboard.codes.historyPanel">,
 ) => t("valueUtc", { value: timeFormat.format(new Date(value)) });
 
-const EMPTY: Partial<Record<VersionField, string>> = {
-  title: "no title",
-  domainId: "default short link",
-  scanLimit: "no limit",
-};
+/** Fields whose empty value has a name of its own (historyPanel.empty). */
+const NAMED_EMPTY = new Set<VersionField>(["title", "domainId", "scanLimit"]);
 
 function value(
   change: VersionChange,
   raw: string | null | undefined,
   t: Translator<"app.dashboard.codes.historyPanel">,
 ): string {
-  if (raw === null || raw === undefined) return EMPTY[change.field] ?? "none";
+  if (raw === null || raw === undefined) {
+    return NAMED_EMPTY.has(change.field)
+      ? t(`empty.${change.field as "title" | "domainId" | "scanLimit"}`)
+      : t("empty.none");
+  }
   if (change.kind === "date") return when(raw, t);
   if (change.kind === "url") return displayUrl(raw);
   return raw;
@@ -44,7 +45,7 @@ function value(
 function ChangeLine({ change }: { change: VersionChange }) {
   const t = use(getAppTranslations("app.dashboard.codes.historyPanel"));
   if (change.kind === "opaque") {
-    return <li>{t("labelChanged", { label: change.label })}</li>;
+    return <li>{t("labelChanged", { label: t(`fields.${change.field}`) })}</li>;
   }
   if (change.field === "hasPassword") {
     return (
@@ -55,7 +56,7 @@ function ChangeLine({ change }: { change: VersionChange }) {
   }
   return (
     <li className="min-w-0">
-      {change.label}:{" "}
+      {t(`fields.${change.field}`)}:{" "}
       <span className="text-muted-foreground break-all line-through decoration-1">
         {value(change, change.from, t)}
       </span>{" "}

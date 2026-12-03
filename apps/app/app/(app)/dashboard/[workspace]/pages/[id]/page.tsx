@@ -31,10 +31,13 @@ import {
 } from "@/lib/plans";
 import { isStorageConfigured } from "@/lib/storage/r2";
 
-export const metadata: Metadata = {
-  title: "Edit page",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("editPage"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function EditLandingPage({
   params,

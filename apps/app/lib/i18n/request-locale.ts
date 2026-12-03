@@ -8,4 +8,19 @@
 import type { Locale } from "@repo/i18n/config";
 import { cache } from "react";
 
-export const requestAppLocale = cache((): { current?: Locale } => ({}));
+export const requestAppLocale = cache(
+  (): { current?: Locale; pinned?: boolean } => ({}),
+);
+
+/**
+ * A public page that decides its own language (/stats/<token> from
+ * Accept-Language, the client portal in English): getAppLocale() returns it
+ * too, so components that read the person's language (getAppTranslations)
+ * match the rest of the page.
+ */
+export function pinRequestLocale(locale: Locale): Locale {
+  const state = requestAppLocale();
+  state.current = locale;
+  state.pinned = true;
+  return locale;
+}

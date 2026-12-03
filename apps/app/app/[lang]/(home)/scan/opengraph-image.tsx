@@ -1,4 +1,6 @@
 import { ogSize, renderPageOgImage } from "@repo/design-system/og/brand";
+import { getTranslations } from "next-intl/server";
+import { ogTextLocale } from "@/lib/i18n/og-locale";
 import { requireLocaleParam } from "@/lib/i18n/static-params";
 import { onDemandParams } from "@/lib/static-params";
 
@@ -16,11 +18,14 @@ export default async function Image({
   params: Promise<{ lang: string }>;
 }) {
   await requireLocaleParam(params);
+  const t = await getTranslations({
+    locale: await ogTextLocale(params),
+    namespace: "ogImages.scan",
+  });
   return renderPageOgImage({
-    label: "Scanner",
-    title: "Scan QR codes and barcodes online",
-    description:
-      "Use your camera or an image, and see where a link goes before it opens.",
-    footer: "Free · No app · No signup",
+    label: t("label"),
+    title: t("title"),
+    description: t("description"),
+    footer: t("footer"),
   });
 }

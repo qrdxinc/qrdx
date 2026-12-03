@@ -3,6 +3,7 @@
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
+import { useTranslations } from "next-intl";
 import { SELECTION_BAR_ATTR } from "@/app/(app)/dashboard/_components/selection-bar";
 
 /**
@@ -29,6 +30,7 @@ export function UnpublishedBar({
   publishing: boolean;
   onPublish: () => void;
 }) {
+  const t = useTranslations("app.dashboard.pages.unpublishedBar");
   return (
     <div
       className={cn(
@@ -40,7 +42,7 @@ export function UnpublishedBar({
     >
       <div className="mx-auto flex w-full max-w-6xl justify-center">
         <section
-          aria-label="Unpublished changes"
+          aria-label={t("unpublishedChanges")}
           className={cn(
             "bg-popover/95 text-popover-foreground supports-backdrop-filter:bg-popover/80 flex w-full max-w-full items-center gap-3 rounded-xl border p-1.5 ps-3.5 shadow-lg backdrop-blur-md sm:w-auto dark:shadow-black/40",
             "transition-[translate,opacity,visibility] duration-200 ease-out motion-reduce:transition-none",
@@ -52,7 +54,7 @@ export function UnpublishedBar({
           inert={!open}
         >
           <p className="min-w-0 flex-1 text-sm" role="status">
-            <span className="font-medium">Not live yet.</span>{" "}
+            <span className="font-medium">{t("notLiveYet")}</span>{" "}
             <span className="text-muted-foreground">{detail}</span>
           </p>
           <Button
@@ -62,7 +64,7 @@ export function UnpublishedBar({
             size="sm"
           >
             {publishing && <ModuleOrbit aria-hidden />}
-            {publishing ? "Publishing..." : "Publish"}
+            {publishing ? t("publishing") : t("publish")}
           </Button>
         </section>
       </div>

@@ -19,9 +19,9 @@ import {
   useOfferedCodeOptions,
 } from "@/app/(app)/dashboard/codes/_components/code-options";
 import {
-  CODE_OPTION_COPY,
   type CodeKind,
   type CodeOptionId,
+  codeOptionCopy,
 } from "@/app/(app)/dashboard/codes/_lib/code-options";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { OPTION_KEYS } from "./shortcuts";
@@ -44,6 +44,7 @@ export function BuilderOptionBar({
   showKeys: boolean;
 }) {
   const t = useTranslations("codeBuilder.builderOptions");
+  const optionText = useTranslations("app.dashboard.codes.codeOptions");
   const offered = useOfferedCodeOptions(kind);
   return (
     <ul
@@ -54,7 +55,7 @@ export function BuilderOptionBar({
     >
       {offered.map((id) => {
         const Icon = OPTION_ICONS[id];
-        const copy = CODE_OPTION_COPY[id];
+        const copy = codeOptionCopy(optionText, id);
         const access = options.plans?.options[id];
         const locked = Boolean(access?.requiredPlan && !access.included);
         const on = Boolean(options.status[id]);
@@ -121,6 +122,7 @@ export function BuilderOptionsOn({
   onSelect: (id: CodeOptionId) => void;
 }) {
   const t = useTranslations("codeBuilder.builderOptions");
+  const optionText = useTranslations("app.dashboard.codes.codeOptions");
   const on = useOfferedCodeOptions(kind).filter((id) => options.status[id]);
   if (on.length === 0) return null;
   return (
@@ -136,7 +138,7 @@ export function BuilderOptionsOn({
             type="button"
           >
             <Icon aria-hidden className="text-muted-foreground size-3" />
-            {CODE_OPTION_COPY[id].label}
+            {codeOptionCopy(optionText, id).label}
           </button>
         );
       })}

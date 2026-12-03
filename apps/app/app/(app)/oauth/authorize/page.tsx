@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { getSignInOptions } from "@/lib/auth/sign-in-options-server";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
 import {
   authorizeParamEntries,
   checkAuthorizeRequest,
@@ -12,10 +13,13 @@ import { mcpSignUpTags } from "@/lib/oauth-apps/mcp-sign-up";
 import { OAuthConsent, OAuthRequestError } from "./oauth-consent";
 import { OAuthSignIn } from "./oauth-sign-in";
 
-export const metadata: Metadata = {
-  title: "Authorize app",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("authorizeApp"),
+    robots: { index: false, follow: false },
+  };
+}
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

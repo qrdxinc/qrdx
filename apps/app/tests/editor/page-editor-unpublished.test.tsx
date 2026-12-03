@@ -5,9 +5,11 @@
 // their PDF uploaded and were never published: people left the editor (or
 // opened the live page) thinking the upload was the last step, and scans
 // kept opening the template.
-import { act } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import en from "@/messages/en.json";
 
 const router = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
@@ -22,6 +24,13 @@ const { UnpublishedBar } = await import(
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
+
+/** `node` inside the English catalog's provider, as the dashboard has it. */
+const withIntl = (node: ReactNode) => (
+  <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+    {node}
+  </NextIntlClientProvider>
+);
 
 const HERE = new URL("https://qrdx.dev/dashboard/acme/pages/p1");
 
@@ -130,7 +139,7 @@ describe("LeaveGuard", () => {
     );
 
   it("asks before a link leaves with unpublished changes, and goes on Leave", () => {
-    act(() => root.render(<LeaveGuard active />));
+    act(() => root.render(withIntl(<LeaveGuard active />)));
     act(() => anchor.click());
     expect(navigations).toBe(0);
     expect(dialogTitle()).toEqual(["Leave without publishing?"]);
@@ -142,7 +151,7 @@ describe("LeaveGuard", () => {
   });
 
   it("stays on Keep editing", () => {
-    act(() => root.render(<LeaveGuard active />));
+    act(() => root.render(withIntl(<LeaveGuard active />)));
     act(() => anchor.click());
     act(() => button("Keep editing")?.click());
     expect(router.push).not.toHaveBeenCalled();
@@ -150,7 +159,7 @@ describe("LeaveGuard", () => {
   });
 
   it("does nothing with nothing to publish", () => {
-    act(() => root.render(<LeaveGuard active={false} />));
+    act(() => root.render(withIntl(<LeaveGuard active={false} />)));
     act(() => anchor.click());
     expect(navigations).toBe(1);
     expect(dialogTitle()).toEqual([]);
@@ -176,12 +185,14 @@ describe("UnpublishedBar", () => {
     const onPublish = vi.fn();
     act(() =>
       root.render(
-        <UnpublishedBar
-          detail="Scans open the last published version until you publish."
-          onPublish={onPublish}
-          open
-          publishing={false}
-        />,
+        withIntl(
+          <UnpublishedBar
+            detail="Scans open the last published version until you publish."
+            onPublish={onPublish}
+            open
+            publishing={false}
+          />,
+        ),
       ),
     );
     // The floating layer the app frame and "Get set up" make room for.
@@ -202,12 +213,14 @@ describe("UnpublishedBar", () => {
   it("is hidden and out of reach with nothing to publish", () => {
     act(() =>
       root.render(
-        <UnpublishedBar
-          detail=""
-          onPublish={() => {}}
-          open={false}
-          publishing={false}
-        />,
+        withIntl(
+          <UnpublishedBar
+            detail=""
+            onPublish={() => {}}
+            open={false}
+            publishing={false}
+          />,
+        ),
       ),
     );
     expect(
@@ -225,7 +238,9 @@ describe("UnpublishedBar", () => {
   it("shows the publish in progress", () => {
     act(() =>
       root.render(
-        <UnpublishedBar detail="" onPublish={() => {}} open publishing />,
+        withIntl(
+          <UnpublishedBar detail="" onPublish={() => {}} open publishing />,
+        ),
       ),
     );
     const publish = container.querySelector("button");

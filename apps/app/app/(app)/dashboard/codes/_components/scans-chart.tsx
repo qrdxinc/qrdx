@@ -5,12 +5,11 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@repo/design-system/components/ui/chart";
+import { useTranslations } from "next-intl";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import type { SeriesInterval } from "@/lib/scan-ranges";
 import type { DailyCount } from "@/lib/scans";
 import { formatBucket, formatBucketSpan } from "./format";
-
-const config = { count: { label: "Scans", color: "var(--primary)" } };
 
 /** Scans per bucket: a day, or a week or month on long ranges. */
 export function ScansChart({
@@ -20,6 +19,8 @@ export function ScansChart({
   data: DailyCount[];
   interval?: SeriesInterval;
 }) {
+  const t = useTranslations("app.dashboard.analytics.charts");
+  const config = { count: { label: t("scans"), color: "var(--primary)" } };
   return (
     <ChartContainer className="h-[220px] w-full" config={config}>
       <AreaChart data={data} margin={{ left: 0, right: 8, top: 8 }}>

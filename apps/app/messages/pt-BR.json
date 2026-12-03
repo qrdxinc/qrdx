@@ -1142,6 +1142,13 @@
           "invalid": "Valor inválido"
         },
         "checkAnswer": "Essa resposta precisa de mais uma olhada."
+      },
+      "consent": {
+        "cookiesOnThisPage": "Cookies nesta página",
+        "theOwnerOfThisPage": "O dono desta página usa {tools} para medir visitas e para publicidade. Esses serviços só definem cookies se você aceitar.",
+        "decline": "Recusar",
+        "accept": "Aceitar",
+        "cookieSettings": "Config. de cookies"
       }
     }
   },
@@ -4416,7 +4423,8 @@
       "scanHint": "Vai, faça a leitura",
       "home": "Ir para o início",
       "playground": "Abrir o Playground",
-      "docs": "Docs"
+      "docs": "Docs",
+      "pageTitle": "Página não encontrada"
     }
   },
   "app": {
@@ -4932,7 +4940,24 @@
           "cancel": "Cancelar",
           "productionServer": "Servidor de produção",
           "creating": "Criando…",
-          "createKey": "Criar chave"
+          "createKey": "Criar chave",
+          "accessOptions": {
+            "full": {
+              "label": "Acesso total",
+              "help": "Crie e altere códigos, hooks e conversões."
+            },
+            "read": {
+              "label": "Somente leitura",
+              "help": "Leia códigos, leituras, temas e seu perfil."
+            },
+            "custom": {
+              "label": "Personalizado",
+              "help": "Escolha os escopos você mesmo."
+            }
+          },
+          "expiryDays": "{days, plural, one {# dia} other {# dias}}",
+          "expiryOneYear": "1 ano",
+          "checkTheForm": "Confira o formulário."
         },
         "developersView": {
           "oauthApps": "Apps OAuth",
@@ -5540,6 +5565,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · mostrar UTC",
           "utcShowLocal": "UTC · mostrar {local}"
+        },
+        "charts": {
+          "scans": "Leituras"
         }
       },
       "barcodes": {
@@ -5797,7 +5825,14 @@
             "newTagsValue": "Novas tags: {value}.",
             "auto": "auto",
             "rowsWithProblemsAreSkipped": "Linhas com problemas são ignoradas.",
-            "sentImportChunkSizeAt": "Enviamos {IMPORT_CHUNK_SIZE} por vez; você pode pausar e retomar."
+            "sentImportChunkSizeAt": "Enviamos {IMPORT_CHUNK_SIZE} por vez; você pode pausar e retomar.",
+            "fields": {
+              "destination": "URL de destino",
+              "title": "Título",
+              "folder": "Pasta",
+              "tags": "Tags",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "Falta a URL de destino",
@@ -5932,7 +5967,12 @@
           "untitledTypelabel": "{typeLabel} sem título"
         },
         "codeTabsNav": {
-          "codeSections": "Seções do código"
+          "codeSections": "Seções do código",
+          "tabs": {
+            "overview": "Visão geral",
+            "analytics": "Análises",
+            "settings": "Configurações"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} alterado",
@@ -5943,7 +5983,28 @@
           "noChangesYetWhenYou": "Nenhuma alteração ainda. Quando você editar este código, as configurações anteriores aparecem aqui.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>alterou em {changeWhen}</muted>",
           "showingTheLatestShownOf": "Mostrando as últimas {SHOWN, number} de {total, number} versões. São mantidas até 100 por código.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "Tipo",
+            "destinationUrl": "Destino",
+            "title": "Título",
+            "style": "Design do QR",
+            "domainId": "Domínio do link curto",
+            "startsAt": "Data de início",
+            "expiresAt": "Data de término",
+            "scanLimit": "Limite de leituras",
+            "fallbackUrl": "URL alternativa",
+            "hasPassword": "Senha",
+            "routing": "Regras de rota",
+            "utm": "Parâmetros UTM",
+            "pixels": "Pixels de rastreio"
+          },
+          "empty": {
+            "title": "sem título",
+            "domainId": "link curto padrão",
+            "scanLimit": "sem limite",
+            "none": "nenhum"
+          }
         },
         "historyRestoreButton": {
           "restore": "Restaurar",
@@ -5953,7 +6014,11 @@
           "cancel": "Cancelar",
           "theShortLinkChangesWith": " O link curto muda junto com o domínio, então baixe o QR code de novo depois.",
           "restoring": "Restaurando...",
-          "restoreVersion": "Restaurar versão"
+          "restoreVersion": "Restaurar versão",
+          "versionRestored": "Versão restaurada",
+          "nothingToRestore": "Nada a restaurar",
+          "restoredList": "Restaurado: {list}.",
+          "keptAsIs": "Mantido como está: {list} (senhas nunca são guardadas no histórico; algumas configurações exigem um plano pago ou um domínio verificado)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} está salvo de quando este código era um link de site. Páginas hospedadas não usam isso. Volta a funcionar se você voltar com Alterar tipo.} other {{names} estão salvos de quando este código era um link de site. Páginas hospedadas não usam isso. Voltam a funcionar se você voltar com Alterar tipo.}}",
@@ -6006,7 +6071,20 @@
           "pausedScansGoToYour": "Pausado: as leituras vão para a sua URL de fallback ou para uma página neutra.",
           "liveAndPasswordProtected": "Ativo e protegido por senha.",
           "liveEveryScanGoesThrough": "Ativo: todas as leituras passam.",
-          "reachedItsLimitOfValue": "Atingiu o limite de {value} leituras."
+          "reachedItsLimitOfValue": "Atingiu o limite de {value} leituras.",
+          "status": {
+            "live": "Ativo",
+            "paused": "Pausado",
+            "scheduled": "Agendado",
+            "ended": "Encerrado",
+            "scanLimit": "Limite de leituras atingido"
+          },
+          "startsOn": "Começa <when></when>. Até lá, as leituras mostram uma página de \"ainda não ativo\".",
+          "endedOn": "Encerrado <when></when>.",
+          "enterAValidDate": "Digite uma data e hora válidas",
+          "scanLimitWholeNumber": "O limite de leituras deve ser um número inteiro maior que 0",
+          "starts": "Início",
+          "ends": "Termina"
         },
         "lifecyclePanel": {
           "accessSchedule": "Acesso e agendamento"
@@ -6044,7 +6122,17 @@
           "trackingPixelsValueArePart": "Os pixels de rastreamento ({value}) fazem parte do {value2}.",
           "saving": "Salvando…",
           "save": "Salvar",
-          "trackingSettingsSaved": "Configurações de rastreamento salvas"
+          "trackingSettingsSaved": "Configurações de rastreamento salvas",
+          "providerIds": {
+            "ga4": "ID de métrica do Google Analytics 4",
+            "gtm": "ID do contêiner do Google Tag Manager",
+            "meta": "ID do pixel da Meta (Facebook)",
+            "tiktok": "ID do pixel do TikTok",
+            "linkedin": "ID de parceiro da LinkedIn Insight Tag"
+          },
+          "providerHints": {
+            "gtm": "Só carrega quando a página abre em um dos seus domínios personalizados."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "Veja onde seu código é lido, com precisão de cerca de 100 m, por quem escolhe compartilhar a localização. Vem desativado por padrão; para as demais pessoas, continuam valendo país e cidade pelo IP. <link>Como funciona</link>",
@@ -6082,7 +6170,12 @@
           "location": "Localização",
           "openInOpenstreetmap": "Abrir no OpenStreetMap",
           "showFewer": "Mostrar menos",
-          "showAllLength": "Mostrar todas ({length})"
+          "showAllLength": "Mostrar todas ({length})",
+          "columns": {
+            "count": "Leituras",
+            "accuracy": "Precisão",
+            "last": "Última leitura"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "Faça upgrade para {value}",
@@ -6169,7 +6262,48 @@
           "routingRulesSaved": "Regras de roteamento salvas",
           "labelEnterTheAreasCenter": "{label}: informe o centro da área como latitude, longitude, por exemplo 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: o raio deve ficar entre 100 m e 500 km.",
-          "aBTest": "Teste A/B"
+          "aBTest": "Teste A/B",
+          "deviceNames": {
+            "mobile": "Celular",
+            "tablet": "Tablet",
+            "desktop": "Desktop",
+            "other": "Outro"
+          },
+          "conditionNames": {
+            "device": "Dispositivo",
+            "os": "Sistema operacional",
+            "country": "País",
+            "region": "Região",
+            "language": "Idioma",
+            "schedule": "Hora do dia",
+            "dates": "Período",
+            "scans": "Nº de leituras",
+            "geofence": "Área"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "Link inteligente de app (App Store / Google Play)",
+              "country": "País",
+              "language": "Idioma do visitante",
+              "businessHours": "Horário comercial",
+              "dateRange": "Período (campanha)",
+              "firstScans": "Primeiras leituras",
+              "geofence": "Dentro de uma área (geofence)",
+              "abSplit": "Divisão A/B",
+              "empty": "Regra vazia"
+            },
+            "ruleNames": {
+              "appStore": "iPhone e iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "Por país",
+              "byLanguage": "Por idioma",
+              "businessHours": "Horário comercial",
+              "campaignDates": "Datas da campanha",
+              "firstScans": "Primeiras {count, number} leituras",
+              "insideTheArea": "Dentro da área",
+              "abTest": "Teste A/B"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "Marque cada leitura para o Google Analytics e outras ferramentas. Os parâmetros são adicionados à URL aberta em cada leitura (depois do roteamento inteligente), a menos que a URL já os tenha. <link>Saiba mais</link>",
@@ -6279,7 +6413,44 @@
           "options": "Opções",
           "openingOneCreatesTheCode": "Abrir uma delas cria o código primeiro.",
           "tryAgain": "Tentar de novo",
-          "accessSchedule": "Acesso e agenda"
+          "accessSchedule": "Acesso e agenda",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "Marque as leituras no analytics",
+              "summary": "Os parâmetros UTM marcam cada leitura para o Google Analytics e outras ferramentas."
+            },
+            "routing": {
+              "label": "Roteamento",
+              "blurb": "Por dispositivo, país, horário",
+              "summary": "O roteamento inteligente envia cada leitura por dispositivo, país, idioma ou horário."
+            },
+            "ab": {
+              "label": "Teste A/B",
+              "blurb": "Divida leituras entre URLs",
+              "summary": "Os testes A/B dividem as leituras entre dois ou mais destinos."
+            },
+            "password": {
+              "label": "Senha",
+              "blurb": "Peça uma senha",
+              "summary": "Uma senha mantém o destino privado até o visitante digitá-la."
+            },
+            "schedule": {
+              "label": "Agendamento",
+              "blurb": "Datas de início e fim",
+              "summary": "Um agendamento liga e desliga o código nas datas que você escolher."
+            },
+            "pixels": {
+              "label": "Pixels",
+              "blurb": "Carregue seus pixels de anúncios",
+              "summary": "Os pixels de rastreamento carregam suas tags de analytics e anúncios na página."
+            },
+            "conversions": {
+              "label": "Conversões",
+              "blurb": "Atribua vendas às leituras",
+              "summary": "O rastreamento de conversões atribui às leituras as vendas feitas no seu site."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "Aguardando verificação de segurança. Links de contas novas para alguns tipos de endereço, como encurtadores de URL, endereços IP ou domínios parecidos com outros, são verificados por uma pessoa antes de entrar no ar, então este código fica desativado até lá. Não o imprima ainda. Dúvidas: {email}",
@@ -6420,7 +6591,14 @@
           "deleteName": "Excluir {name}",
           "on": "(ativo)",
           "searchCodes": "Buscar códigos",
-          "searchTitleLinkNotesOr": "Busque por título, link, notas ou tags"
+          "searchTitleLinkNotesOr": "Busque por título, link, notas ou tags",
+          "sorts": {
+            "newest": "Mais recentes primeiro",
+            "oldest": "Mais antigos primeiro",
+            "scans": "Mais leituras",
+            "recent": "Lidos recentemente",
+            "title": "Título A–Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "Nenhum QR code dinâmico ainda",
@@ -6996,7 +7174,8 @@
           "loadingMoreFiles": "Carregando arquivos…",
           "tryAgain": "Tentar de novo",
           "couldntLoadMoreFiles": "Não foi possível carregar mais arquivos. Tente de novo.",
-          "allFilesShown": "Esses são todos os arquivos."
+          "allFilesShown": "Esses são todos os arquivos.",
+          "blockedFilesArentServed": "Arquivos bloqueados não são exibidos em lugar nenhum. Eles não passaram nas nossas verificações de upload ou foram removidos após uma denúncia. Você pode excluí-los para liberar espaço."
         }
       },
       "loading": {
@@ -7151,7 +7330,338 @@
           "upgrade": "White-label com o Business",
           "cssLabel": "CSS personalizado",
           "cssHelp": "Os estilos valem apenas dentro da sua página. Use <code>{pattern}</code> para escolher blocos (ex.: <code>{example}</code>). Imagens, fontes e outros arquivos não podem ser carregados pelo CSS.",
-          "cssUpgrade": "Faça upgrade para o Business e use CSS"
+          "cssUpgrade": "Faça upgrade para o Business e use CSS",
+          "cssErrors": {
+            "tooLong": "O CSS personalizado pode ter até {max, number} caracteres",
+            "lessThan": "O caractere < não é permitido",
+            "backslash": "Escapes com barra invertida não são permitidos",
+            "url": "url() não é permitido: o CSS personalizado não pode carregar arquivos",
+            "imageSet": "image-set() não é permitido",
+            "src": "src() não é permitido",
+            "expression": "expression() não é permitido",
+            "javascript": "javascript: não é permitido",
+            "vbscript": "vbscript: não é permitido",
+            "behavior": "behavior não é permitido",
+            "mozBinding": "-moz-binding não é permitido",
+            "unterminatedString": "String não finalizada",
+            "emptySelector": "Seletor vazio",
+            "nestedSelector": "Seletores aninhados (&) não são compatíveis",
+            "siblingStart": "O seletor \"{selector}\" não pode começar com ~ ou +",
+            "missingBrace": "Falta '}'",
+            "nestedRules": "Regras aninhadas não são compatíveis",
+            "invalidDeclaration": "Declaração inválida \"{declaration}\"",
+            "unexpectedBrace": "'}' inesperado",
+            "invalidAtRule": "At-rule inválida",
+            "atRuleNotAllowed": "@{name} não é permitido",
+            "invalidKeyframesName": "Nome de @keyframes inválido",
+            "expectedSelector": "Era esperado um seletor seguido de '{'",
+            "invalidKeyframeSelector": "Seletor de keyframe inválido \"{selector}\""
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "e mais {more, number}",
+          "cancel": "Cancelar",
+          "qrCode": "QR code",
+          "viewLive": "Ver ao vivo",
+          "putOnNfc": "Gravar no NFC",
+          "noQrCodeLinksTo": "Nenhum QR code leva a esta página ainda",
+          "publishedVVersion": "Publicada · v{version}",
+          "youHaveViewOnlyAccess": "Você tem acesso somente para visualização, então esta página não pode ser editada aqui.",
+          "whenYouPublishScansOf": "Quando você publicar, as leituras de <span>{codeLabel}</span> abrirão esta página. O código impresso continua o mesmo. Até lá, as leituras continuam abrindo {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "Você tem alterações não publicadas de {value} neste navegador.",
+          "restore": "Restaurar",
+          "discard": "Descartar",
+          "thisPageWasPublishedFrom": "Esta página foi publicada de outro lugar. Recarregue para continuar a partir da versão mais recente.",
+          "reload": "Recarregar",
+          "blocks": "Blocos",
+          "design": "Design",
+          "settings": "Configurações",
+          "visitorsNeverSeeSampleLinks": "Os visitantes nunca veem links de exemplo, mas veem textos e fotos de exemplo. Substitua por os seus ou remova.",
+          "removeAllSamples": "Remover todos os exemplos",
+          "thisPageStartsWithSample": "Esta página começa com textos, números e fotos de exemplo do modelo. Substitua por os seus antes de compartilhar o código.",
+          "thisPageIsEmptyAdd": "Esta página está vazia. Adicione seu primeiro bloco.",
+          "sample": "Exemplo",
+          "sampleReplaceOrRemove": "Exemplo: substitua ou remova",
+          "thisBlockTypeIsNo": "Este tipo de bloco não está mais disponível. Remova-o para publicar.",
+          "livePreviewTapABlock": "Prévia ao vivo · toque em um bloco para editá-lo",
+          "publishWithSamplesFromThe": "Publicar com os exemplos do modelo?",
+          "visitorsWontSeeSampleLinks": "Os visitantes não verão links de exemplo, mas verão textos e fotos de exemplo.",
+          "keepEditing": "Continuar editando",
+          "publishAnyway": "Publicar mesmo assim",
+          "removeSamplesAndPublish": "Remover exemplos e publicar",
+          "allPages": "Todas as páginas",
+          "backToTheCode": "Voltar ao código",
+          "pageTitle": "Título da página",
+          "untitledTypelabel": "{typeLabel} sem título",
+          "publishS": "Publicar (⌘S)",
+          "dragToReorder": "Arraste para reordenar",
+          "moveUp": "Mover para cima",
+          "moveDown": "Mover para baixo",
+          "showBlock": "Mostrar bloco",
+          "hideBlock": "Ocultar bloco",
+          "hiddenOnThePage": "Oculto na página",
+          "hide": "Ocultar",
+          "duplicateBlock": "Duplicar bloco",
+          "removeBlock": "Remover bloco",
+          "notPublishedYet": "Ainda não publicada",
+          "unpublishedChanges": "Alterações não publicadas",
+          "publishing": "Publicando...",
+          "publish": "Publicar",
+          "edit": "Editar",
+          "preview": "Prévia",
+          "undo": "Desfazer",
+          "someAreInBlocksYouve": "Alguns estão em blocos que você alterou: edite esses por conta própria.",
+          "scansOfThisCodeNow": "As leituras deste código agora abrem a página.",
+          "scansNowOpenTheUpdated": "As leituras agora abrem a página atualizada.",
+          "createAQrCodeFor": "Crie um QR code para esta página e compartilhe.",
+          "samplesRemovedFixTheRemaining": "Exemplos removidos. Corrija os problemas restantes antes de publicar",
+          "published": "Publicada",
+          "samplesOnPage": "{count, plural, one {# exemplo do modelo ainda está nesta página.} other {# exemplos do modelo ainda estão nesta página.}}",
+          "samplesStillOnPage": "{count, plural, one {Este exemplo ainda está na página.} other {Estes # exemplos ainda estão na página.}}",
+          "sampleKinds": {
+            "link": "Link de exemplo: {text}",
+            "photo": "Foto de exemplo: {text}",
+            "text": "Texto de exemplo: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "Bloco removido",
+          "samplesRemoved": "Exemplos removidos",
+          "unpublishedDetail": {
+            "switching": "As leituras continuam abrindo {opensNow} até você publicar.",
+            "notReady": "Até você publicar, as leituras mostram “Esta página ainda não está pronta”.",
+            "firstPublish": "Publique para colocar seu conteúdo nesta página.",
+            "lastPublished": "As leituras abrem a última versão publicada até você publicar.",
+            "keptInBrowser": "Suas alterações ficam neste navegador até você publicar."
+          },
+          "opensNow": {
+            "currentPage": "a página atual",
+            "currentPageTitled": "a página atual ({title})",
+            "notFoundPage": "uma página “não encontrada”"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "Temas salvos",
+          "useTheColorsOfYour": "Use aqui as cores dos seus temas de QR. Antes, <link>salve um tema</link> no editor.",
+          "presets": "Modelos",
+          "colors": "Cores",
+          "matchColors": "Combinar cores",
+          "someTextMayBeHard": "Alguns textos podem ficar difíceis de ler (contraste {value}:1). Tente “Combinar cores”.",
+          "style": "Estilo",
+          "background": "Fundo",
+          "logo": "Logo",
+          "deriveTextAndCardColors": "Gerar as cores do texto e do cartão a partir do fundo e do destaque",
+          "font": "Fonte",
+          "headingFont": "Fonte dos títulos",
+          "cornerRadius": "Raio dos cantos",
+          "buttons": "Botões",
+          "spacing": "Espaçamento",
+          "type": "Tipo",
+          "shape": "Forma",
+          "from": "De",
+          "to": "Até",
+          "angle": "Ângulo",
+          "imageLink": "Link da imagem",
+          "darken": "Escurecer",
+          "texture": "Textura",
+          "logoImage": "Imagem do logo",
+          "sameAsText": "Igual ao texto",
+          "pill": "Pílula",
+          "square": "Quadrado",
+          "compact": "Compacto",
+          "normal": "Normal",
+          "relaxed": "Espaçado",
+          "solid": "Sólido",
+          "gradient": "Gradiente",
+          "image": "Imagem",
+          "linear": "Linear",
+          "glowFromTheTop": "Brilho no topo",
+          "none": "Nenhuma",
+          "grain": "Granulado",
+          "dots": "Pontos",
+          "grid": "Grade",
+          "colorFields": {
+            "background": "Fundo",
+            "foreground": "Texto",
+            "primary": "Destaque",
+            "primaryForeground": "Texto no destaque",
+            "muted": "Cartões",
+            "mutedForeground": "Texto secundário"
+          },
+          "fonts": {
+            "system": "Sistema",
+            "rounded": "Arredondada",
+            "humanist": "Humanista",
+            "serif": "Serifada",
+            "mono": "Monoespaçada"
+          },
+          "presetNames": {
+            "classic": "Clássico",
+            "midnight": "Meia-noite",
+            "sand": "Areia",
+            "forest": "Floresta",
+            "berry": "Frutas vermelhas",
+            "ocean": "Oceano",
+            "graphite": "Grafite",
+            "sunset": "Pôr do sol"
+          }
+        },
+        "fields": {
+          "removeImage": "Remover imagem",
+          "altText": "Texto alternativo",
+          "moveUp": "Mover p/ cima",
+          "moveDown": "Mover p/ baixo",
+          "remove": "Remover"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "Ainda não publicada.",
+          "unpublishedChanges": "Alterações não publicadas",
+          "publishing": "Publicando...",
+          "publish": "Publicar"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "Sair sem publicar?",
+          "yourChangesArentLiveYet": "Suas alterações ainda não estão no ar: as leituras continuam abrindo a página como foi publicada pela última vez. Elas ficam salvas neste navegador, então você pode publicá-las quando voltar.",
+          "leave": "Sair",
+          "keepEditing": "Continuar editando"
+        },
+        "pageSettingsEditor": {
+          "description": "Descrição",
+          "shareImage": "Imagem de compartilhamento",
+          "showInSearchEngines": "Mostrar nos buscadores"
+        },
+        "addBlockMenu": {
+          "addBlock": "Adicionar bloco",
+          "noBlocksFound": "Nenhum bloco encontrado.",
+          "searchBlocks": "Buscar blocos"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "Endereço e mapa",
+              "description": "Seu endereço com rotas no Google Maps, Apple Maps ou Waze"
+            },
+            "apps": {
+              "label": "Download do app",
+              "description": "Links da App Store, do Google Play e da web; a loja do visitante aparece primeiro"
+            },
+            "audio": {
+              "label": "Áudio",
+              "description": "Música, podcast ou mensagem de voz, com playlist"
+            },
+            "button": {
+              "label": "Botão",
+              "description": "Uma chamada para ação em destaque"
+            },
+            "contact": {
+              "label": "Cartão de contato",
+              "description": "Nome, telefones, e-mails e um botão Salvar contato (vCard)"
+            },
+            "coupon": {
+              "label": "Cupom",
+              "description": "Um código de desconto com código de barras, datas de validade e termos"
+            },
+            "details": {
+              "label": "Detalhes",
+              "description": "Rótulos e valores, em lista ou em grade de blocos"
+            },
+            "divider": {
+              "label": "Divisor",
+              "description": "Uma linha entre seções"
+            },
+            "event": {
+              "label": "Evento",
+              "description": "Data, horário, local e links para adicionar ao calendário"
+            },
+            "file-download": {
+              "label": "Downloads",
+              "description": "Arquivos que as pessoas podem salvar: PDFs, imagens, áudio, vídeo"
+            },
+            "form": {
+              "label": "Formulário",
+              "description": "Perguntas, avaliações, NPS e dados de contato; as respostas chegam na sua caixa de entrada"
+            },
+            "gallery": {
+              "label": "Galeria",
+              "description": "Uma grade de fotos que abrem em tela cheia"
+            },
+            "header": {
+              "label": "Cabeçalho do perfil",
+              "description": "Foto ou logo, nome e uma bio curta"
+            },
+            "hours": {
+              "label": "Horário de abertura",
+              "description": "Horários da semana com selo de Aberto agora"
+            },
+            "image": {
+              "label": "Imagem",
+              "description": "Uma foto, pôster ou banner"
+            },
+            "links": {
+              "label": "Lista de links",
+              "description": "Uma pilha de botões para seus sites, loja e redes sociais"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "Nome da rede e senha com botões de copiar"
+            },
+            "menu": {
+              "label": "Cardápio",
+              "description": "Seções de pratos ou produtos com preços, fotos e alérgenos"
+            },
+            "payment": {
+              "label": "Links de pagamento",
+              "description": "PayPal, Venmo, dados bancários e mais. Os pagamentos acontecem em cada app"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "Um cardápio, folheto ou manual para ler ou baixar"
+            },
+            "product": {
+              "label": "Detalhes do produto",
+              "description": "Ingredientes, alérgenos, nutrição, certificações e cuidados, com o GTIN"
+            },
+            "review-links": {
+              "label": "Links de avaliação",
+              "description": "Botões do Google e de outros sites de avaliação, exibidos a todos os visitantes"
+            },
+            "socials": {
+              "label": "Ícones sociais",
+              "description": "Instagram, TikTok, LinkedIn e mais em forma de ícones"
+            },
+            "spacer": {
+              "label": "Espaçador",
+              "description": "Espaço vazio entre os blocos"
+            },
+            "text": {
+              "label": "Texto",
+              "description": "Um título e um parágrafo"
+            },
+            "timeline": {
+              "label": "Linha do tempo",
+              "description": "Entradas em ordem: empregos e escolas, a agenda de um dia, marcos"
+            },
+            "video-embed": {
+              "label": "Vídeo",
+              "description": "Um vídeo do YouTube, Vimeo ou Loom"
+            },
+            "video-file": {
+              "label": "Arquivo de vídeo",
+              "description": "Um vídeo MP4 ou WebM que você envia"
+            },
+            "page-settings": {
+              "label": "Config. da página",
+              "description": "Prévia de compartilhamento, indexação em buscadores e CSS personalizado"
+            }
+          },
+          "categories": {
+            "content": "Conteúdo",
+            "links": "Links e redes sociais",
+            "media": "Mídia",
+            "contact": "Contato e localização",
+            "forms": "Formulários",
+            "commerce": "Cardápios e vendas",
+            "layout": "Layout"
+          }
         }
       },
       "settings": {
@@ -7174,6 +7684,74 @@
             "clientPortal": "Portal do cliente",
             "openThePortal": "Abrir o portal",
             "portalLinkCopied": "Link do portal copiado"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "Marca do cliente",
+            "seePlans": "Ver planos",
+            "noClientBranding": "Sem marca do cliente",
+            "newClientBrand": "Nova marca de cliente…",
+            "deleteNameEveryPageThat": "Excluir {name}? Todas as páginas que a exibem voltam ao visual simples.",
+            "cancel": "Cancelar",
+            "delete": "Excluir",
+            "linkAddress": "Endereço do link",
+            "qrdxsAddress": "Endereço do QRdx",
+            "verifyADomainInSettings": "Verifique um domínio em <link>Configurações → Domínios</link> para publicar esta página nele.",
+            "editName": "Editar {name}",
+            "deleteName": "Excluir {name}",
+            "showAClientsNameLogo": "Mostre o nome, o logo e a cor de um cliente no lugar do QRdx. A página não leva a marca QRdx.",
+            "showAClientsNameLogo2": "Mostre o nome, o logo e a cor de um cliente no lugar do QRdx. Um pequeno \"Made with QRdx\" fica no rodapé."
+          },
+          "brandFields": {
+            "logo": "Logo",
+            "imageUrl": "URL da imagem",
+            "remove": "Remover",
+            "use": "Usar",
+            "squareWorksBest": "Quadrada funciona melhor.",
+            "accentColor": "Cor de destaque",
+            "usedSparinglyTheChartAnd": "Usada com moderação: no gráfico e no bloco do logo. Deixe vazio para manter o visual monocromático.",
+            "cancel": "Cancelar",
+            "logoImageUrl": "URL da imagem do logo",
+            "pickTheAccentColor": "Escolher a cor de destaque",
+            "none": "Nenhuma",
+            "noAccentColor": "Sem cor de destaque",
+            "change": "Alterar",
+            "upload": "Enviar",
+            "uploadsAreCroppedToA": "Os uploads são cortados em formato quadrado."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "Nenhuma pasta ainda. Crie uma em Códigos, coloque nela os códigos do cliente e depois compartilhe aqui.",
+            "folders": "Pastas",
+            "remove": "Remover",
+            "cancel": "Cancelar",
+            "saveFolders": "Salvar pastas",
+            "removeEmailTheyLoseAccess": "Remover {email}? A pessoa perde o acesso na hora.",
+            "clientsEmail": "E-mail do cliente",
+            "nameOptional": "Nome (opcional)",
+            "foldersTheySee": "Pastas que ele vê",
+            "onlyTheFoldersYouTick": "Somente as pastas que você marcar. As subpastas não entram, a menos que você marque também.",
+            "inviteClient": "Convidar cliente",
+            "clients": "Clientes",
+            "noClientsYetInviteOne": "Nenhum cliente ainda. Convide um acima.",
+            "removeEmail": "Remover {email}",
+            "nameClientCom": "nome@cliente.com",
+            "clientOrCompanyName": "Nome do cliente ou da empresa",
+            "joinedAcceptedat": "Entrou em {acceptedAt}",
+            "invited": "Convidado",
+            "seesValue": "Vê {value}",
+            "noFoldersSharedTheySee": "Nenhuma pasta compartilhada: o portal aparece vazio para ele.",
+            "valueSeesTheChangeOn": "{value} vê a alteração na próxima página.",
+            "emailCanNoLongerOpen": "{email} não pode mais abrir o portal.",
+            "weEmailedEmailThePortal": "Enviamos o link do portal para {email}.",
+            "emailIsntSetUpOn": "O e-mail não está configurado neste servidor: envie o link do portal você mesmo.",
+            "foldersUpdated": "Pastas atualizadas",
+            "clientRemoved": "Cliente removido",
+            "invitationSent": "Convite enviado",
+            "clientAdded": "Cliente adicionado"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "Destaque {accent}",
+            "noAccentColor": "Sem cor de destaque",
+            "portalBrandingSaved": "Identidade visual do portal salva"
           }
         },
         "developers": {
@@ -7816,6 +8394,12 @@
         "saveAThemeWithYour": "Salve um tema com seu logo e suas cores",
         "inviteATeammate": "Convide um colega de equipe",
         "connectACustomDomain": "Conecte um domínio próprio"
+      },
+      "helpLinks": {
+        "docs": "Docs",
+        "help": "Central de ajuda",
+        "changelog": "Novidades",
+        "support": "Falar com o suporte"
       }
     },
     "workspaces": {
@@ -7956,7 +8540,8 @@
         "thisJoinLinkDoesntWork": "Este link de convite não funciona mais",
         "youreAlreadyAMemberOf": "Você já é membro de {name}.",
         "youreAlreadyIn": "Você já está dentro",
-        "joinName": "Entrar em {name}"
+        "joinName": "Entrar em {name}",
+        "goToDashboard": "Ir para o painel"
       }
     },
     "oauth": {
@@ -8038,6 +8623,83 @@
         "domainBody": "Use seu próprio domínio nos seus links curtos.",
         "teamTitle": "Convide sua equipe",
         "teamBody": "Compartilhe QR codes, páginas e temas salvos com seus colegas."
+      }
+    },
+    "pageTitles": {
+      "dashboard": "Painel",
+      "workspaceSettings": "Configurações do workspace",
+      "customDomains": "Domínios personalizados",
+      "planAndUsage": "Plano e uso",
+      "team": "Equipe",
+      "webhooks": "Webhooks",
+      "webhookDeliveries": "Entregas de webhook",
+      "apiKeysAndApps": "Chaves de API e apps",
+      "newOauthApp": "Novo app OAuth",
+      "oauthApp": "App OAuth",
+      "home": "Início",
+      "files": "Arquivos",
+      "barcodes": "Códigos de barras",
+      "barcode": "Código de barras",
+      "chooseCodesToKeep": "Escolha quais códigos manter",
+      "qrCode": "QR code",
+      "useWithNfc": "Usar com NFC",
+      "changeType": "Alterar tipo",
+      "importCodes": "Importar QR codes de CSV",
+      "pages": "Páginas",
+      "editPage": "Editar página",
+      "formResponses": "Respostas do formulário",
+      "themes": "Temas",
+      "analytics": "Análises",
+      "settings": "Configurações",
+      "authorizedApps": "Apps autorizados",
+      "inviteFriends": "Convidar amigos",
+      "affiliateProgram": "Programa de afiliados",
+      "profileAndSecurity": "Perfil e segurança",
+      "notifications": "Notificações",
+      "joinWorkspace": "Entrar em um workspace",
+      "teamInvitation": "Convite de equipe",
+      "authorizeApp": "Autorizar app",
+      "dynamicQrCodes": "QR codes dinâmicos",
+      "clientPortal": "Portal do cliente"
+    },
+    "publicStats": {
+      "qrdxHome": "Início do QRdx",
+      "scanReport": "Relatório de leituras",
+      "publicScanAnalytics": "Análises públicas de leituras",
+      "dateRange": "Período",
+      "allTime": "Todo o período",
+      "rangeDays": "{days, plural, one {# dia} other {# dias}}",
+      "scansAllTime": "Leituras, todo o período",
+      "scansLastDays": "Leituras, últimos {days, plural, one {# dia} other {# dias}}",
+      "uniqueVisitors": "Visitantes únicos",
+      "since": "Desde {since, date, medium}",
+      "lastDays": "Últimos {days, plural, one {# dia} other {# dias}}",
+      "scansOverTime": "Leituras ao longo do tempo",
+      "scansPerSince": {
+        "day": "Leituras por dia, desde {since, date, medium} (UTC)",
+        "week": "Leituras por semana, desde {since, date, medium} (UTC)",
+        "month": "Leituras por mês, desde {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "Leituras por dia, {days, plural, one {último # dia} other {últimos # dias}} (UTC)",
+      "unknown": "Desconhecido",
+      "noScansInThisPeriod": "Nenhuma leitura neste período",
+      "topCountries": "Principais países",
+      "devices": {
+        "mobile": "Celular",
+        "tablet": "Tablet",
+        "desktop": "Computador",
+        "other": "Outros"
+      },
+      "devicesTitle": "Dispositivos",
+      "directScan": "Leitura direta",
+      "referrers": "Origens",
+      "eachVisitorCountsOnce": "Cada visitante conta uma vez por dia. Código criado em {created, date, medium}.",
+      "madeWithQrdx": "Feito com <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "Muitas requisições",
+        "thisPageWasOpenedALot": "Esta página foi aberta muitas vezes em pouco tempo. Tente de novo em um minuto.",
+        "notFound": "Não encontrado",
+        "scanAnalytics": "{name}: análise de leituras"
       }
     }
   },
@@ -9341,6 +10003,42 @@
     "formBanner": {
       "upgradeToValue": "Faça upgrade para {value}",
       "upgrade": "Fazer upgrade"
+    }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "Leitor",
+      "title": "Leia QR codes e códigos de barras online",
+      "description": "Use a câmera ou uma imagem e veja para onde um link leva antes de abrir.",
+      "footer": "Grátis · Sem app · Sem cadastro"
+    },
+    "ai": {
+      "label": "IA",
+      "title": "Crie um QR code a partir de um prompt",
+      "description": "Diga o que o código deve abrir e como ele deve ser. A IA confere a nota de leitura e corrige o design até ficar Ótima.",
+      "footer": "Contas Grátis incluem {limit, number} solicitações de IA por mês"
+    },
+    "aiArt": {
+      "label": "Arte com IA",
+      "title": "Arte de QR code com IA legível",
+      "description": "Transforme um link em arte feita com {model}: {count, number} estilos, cada um verificado para leitura.",
+      "footer": "Contas Grátis recebem {count, number} por mês"
+    },
+    "qrArt": {
+      "label": "Arte QR",
+      "title": "Arte de QR code com seu logo ou uma foto",
+      "description": "Misture um logo ou uma foto em um QR code vetorial legível no Playground. Exporte em SVG, PDF ou EPS."
+    },
+    "mcp": {
+      "label": "Servidor MCP",
+      "title": "QR codes no Claude, ChatGPT e Cursor",
+      "description": "Um servidor MCP grátis para QR codes estilizados, Wi-Fi, vCard e mais.",
+      "footer": "Grátis · Código aberto · Sem conta nem chave de API"
+    },
+    "playground": {
+      "label": "Designer",
+      "title": "Crie um QR code personalizado",
+      "description": "Logo, cores, gradientes, estilos de pontos e molduras. Baixe em PNG, SVG, PDF, EPS ou TIFF."
     }
   }
 }

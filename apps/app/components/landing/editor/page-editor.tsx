@@ -39,6 +39,7 @@ import {
 } from "iconsax-reactjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   type DragEvent,
   useCallback,
@@ -55,6 +56,7 @@ import { PhoneFrame } from "@/components/mockups/phone-frame";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import { ViewOnlyNotice } from "@/components/workspaces/view-only";
 import { usePreviewCss } from "@/ee/white-label/editor";
+import type { Translator } from "@/lib/i18n/translator";
 import {
   type BlockEditorContext,
   createBlock,
@@ -78,6 +80,7 @@ import {
 } from "../page-settings-block";
 import { LandingRender } from "../render";
 import { AddBlockMenu } from "./add-block-menu";
+import { useBlockCopy } from "./block-copy";
 import { BrandingSection } from "./branding-section";
 import { LeaveGuard } from "./leave-guard";
 import { PagePlanNote } from "./page-plan-line";
@@ -194,22 +197,22 @@ function withCssIssue(
   return issues;
 }
 
-const SAMPLE_KIND_LABELS: Record<SampleItem["kind"], string> = {
-  link: "Sample link",
-  photo: "Sample photo",
-  text: "Sample text",
-};
-
 /** "Sample link: Register your warranty (example.com/warranty)" */
-const sampleLine = (item: SampleItem) =>
-  `${SAMPLE_KIND_LABELS[item.kind]}: ${item.text}${
-    item.link && item.link !== item.text ? ` (${item.link})` : ""
-  }`;
+const sampleLine = (
+  item: SampleItem,
+  t: Translator<"app.dashboard.pages.pageEditor">,
+) => {
+  const line = t(`sampleKinds.${item.kind}`, { text: item.text });
+  return item.link && item.link !== item.text
+    ? t("sampleWithLink", { line, link: item.link })
+    : line;
+};
 
 /** How many sample lines a list shows before "and N more". */
 const SAMPLES_SHOWN = 6;
 
 function SampleList({ items }: { items: SampleItem[] }) {
+  const t = useTranslations("app.dashboard.pages.pageEditor");
   const shown = items.slice(0, SAMPLES_SHOWN);
   const more = items.length - shown.length;
   return (
@@ -217,10 +220,10 @@ function SampleList({ items }: { items: SampleItem[] }) {
       {shown.map((item, index) => (
         // Two samples can read the same ("Photo"); the position keeps them apart.
         <li className="truncate" key={`${item.blockId}-${index}`}>
-          {sampleLine(item)}
+          {sampleLine(item, t)}
         </li>
       ))}
-      {more > 0 && <li>and {more} more</li>}
+      {more > 0 && <li>{t("andMoreMore", { more })}</li>}
     </ul>
   );
 }
@@ -275,6 +278,8 @@ export function PageEditor({
   sampleTexts,
   neverPublished = false,
 }: PageEditorProps) {
+  const t = useTranslations("app.dashboard.pages.pageEditor");
+  const blockCopy = useBlockCopy();
   const inWorkspace = useWorkspaceHref();
   const router = useRouter();
   const openUpgradeDialog = useGetProDialogStore(
@@ -395,8 +400,8 @@ export function PageEditor({
     const before = content.blocks;
     setBlocks((blocks) => blocks.filter((block) => block.id !== id));
     if (selected === id) setSelected(null);
-    toast("Block removed", {
-      action: { label: "Undo", onClick: () => setBlocks(() => before) },
+    toast(t("blockRemoved"), {
+      action: { label: t("undo"), onClick: () => setBlocks(() => before) },
     });
   };
 
@@ -453,9 +458,7 @@ export function PageEditor({
     const left = collectIssues(next).size;
     if (left > 0) {
       setContent(next);
-      toast.error(
-        "Samples removed. Fix the remaining issues before publishing",
-      );
+      toast.error(t("samplesRemovedFixTheRemaining"));
       return null;
     }
     return next;
@@ -468,12 +471,12 @@ export function PageEditor({
     if (selected && !next.blocks.some((block) => block.id === selected)) {
       setSelected(null);
     }
-    toast("Samples removed", {
+    toast(t("samplesRemoved"), {
       description:
         findSamples(next, sampleWords).length > 0
-          ? "Some are in blocks you've changed: edit those yourself."
+          ? t("someAreInBlocksYouve")
           : undefined,
-      action: { label: "Undo", onClick: () => setContent(before) },
+      action: { label: t("undo"), onClick: () => setContent(before) },
     });
   };
 
@@ -512,8 +515,8 @@ export function PageEditor({
           writeDraft(page.id, null);
           setDraft(null);
           track("page_published", { page_type: page.typeLabel });
-          toast.success("Published", {
-            description: "Scans of this code now open the page.",
+          toast.success(t("published"), {
+            description: t("scansOfThisCodeNow"),
           });
           router.push(
             inWorkspace(`/codes/${encodeURIComponent(switchCode.codeId)}`),
@@ -539,10 +542,10 @@ export function PageEditor({
         writeDraft(page.id, null);
         setDraft(null);
         track("page_published", { page_type: page.typeLabel });
-        toast.success("Published", {
+        toast.success(t("published"), {
           description: code
-            ? "Scans now open the updated page."
-            : "Create a QR code for this page to share it.",
+            ? t("scansNowOpenTheUpdated")
+            : t("createAQrCodeFor"),
         });
         router.refresh();
       });
@@ -560,6 +563,7 @@ export function PageEditor({
       switchCode,
       inWorkspace,
       showLimit,
+      t,
     ],
   );
 
@@ -661,7 +665,7 @@ export function PageEditor({
       <Link
         href={inWorkspace(`/codes/${encodeURIComponent(switchCode.codeId)}`)}
       >
-        Cancel
+        {t("cancel")}
       </Link>
     </Button>
   ) : code ? (
@@ -669,29 +673,29 @@ export function PageEditor({
       <Button asChild size="sm" variant="outline">
         <Link href={inWorkspace(`/codes/${encodeURIComponent(code.id)}`)}>
           <QrCode />
-          QR code
+          {t("qrCode")}
         </Link>
       </Button>
       <Button asChild size="sm" variant="outline">
         <a href={code.pageUrl} rel="noopener" target="_blank">
           <ExternalLink />
-          View live
+          {t("viewLive")}
         </a>
       </Button>
       {/* NFC (feat/nfc) */}
       {code.nfcHref && (
-        <Button asChild size="sm" title="Put on NFC" variant="outline">
+        <Button asChild size="sm" title={t("putOnNfc")} variant="outline">
           <Link href={code.nfcHref}>
             <Airdrop />
             {/* Icon only on phones, so Publish stays on the same row. */}
-            <span className="sr-only sm:not-sr-only">Put on NFC</span>
+            <span className="sr-only sm:not-sr-only">{t("putOnNfc")}</span>
           </Link>
         </Button>
       )}
     </>
   ) : (
     <span className="text-muted-foreground text-xs">
-      No QR code links to this page yet
+      {t("noQrCodeLinksTo")}
     </span>
   );
 
@@ -700,26 +704,27 @@ export function PageEditor({
       <div className="space-y-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="flex min-w-0 flex-1 items-center gap-2">
-            <Button asChild size="icon" title="All pages" variant="ghost">
-              <Link aria-label="All pages" href={inWorkspace("/pages")}>
+            <Button asChild size="icon" title={t("allPages")} variant="ghost">
+              <Link aria-label={t("allPages")} href={inWorkspace("/pages")}>
                 <ArrowLeft className="rtl:-scale-x-100" />
               </Link>
             </Button>
             <h1 className="truncate text-base font-semibold">
-              {page.title || `Untitled ${page.typeLabel.toLowerCase()}`}
+              {page.title ||
+                t("untitledTypelabel", {
+                  typeLabel: page.typeLabel.toLowerCase(),
+                })}
             </h1>
             <Badge className="hidden sm:inline-flex" variant="secondary">
               {page.typeLabel}
             </Badge>
             <span className="text-muted-foreground hidden text-xs whitespace-nowrap sm:inline">
-              Published · v{version}
+              {t("publishedVVersion", { version: String(version) })}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">{codeLinks}</div>
         </div>
-        <ViewOnlyNotice>
-          You have view-only access, so this page can't be edited here.
-        </ViewOnlyNotice>
+        <ViewOnlyNotice>{t("youHaveViewOnlyAccess")}</ViewOnlyNotice>
         <PhoneFrame className="mx-auto w-full max-w-[340px]">
           <LandingRender
             content={initialContent}
@@ -752,11 +757,11 @@ export function PageEditor({
             <Button
               asChild
               size="icon"
-              title="Back to the code"
+              title={t("backToTheCode")}
               variant="ghost"
             >
               <Link
-                aria-label="Back to the code"
+                aria-label={t("backToTheCode")}
                 href={inWorkspace(
                   `/codes/${encodeURIComponent(switchCode.codeId)}`,
                 )}
@@ -765,18 +770,20 @@ export function PageEditor({
               </Link>
             </Button>
           ) : (
-            <Button asChild size="icon" title="All pages" variant="ghost">
-              <Link aria-label="All pages" href={inWorkspace("/pages")}>
+            <Button asChild size="icon" title={t("allPages")} variant="ghost">
+              <Link aria-label={t("allPages")} href={inWorkspace("/pages")}>
                 <ArrowLeft className="rtl:-scale-x-100" />
               </Link>
             </Button>
           )}
           <Input
-            aria-label="Page title"
+            aria-label={t("pageTitle")}
             className="h-9 max-w-sm text-base font-semibold"
             maxLength={100}
             onChange={(event) => setTitle(event.target.value)}
-            placeholder={`Untitled ${page.typeLabel.toLowerCase()}`}
+            placeholder={t("untitledTypelabel", {
+              typeLabel: page.typeLabel.toLowerCase(),
+            })}
             value={title}
           />
           <Badge className="hidden sm:inline-flex" variant="secondary">
@@ -787,10 +794,10 @@ export function PageEditor({
             className="text-muted-foreground hidden text-xs whitespace-nowrap sm:inline"
           >
             {switchCode || awaitingFirstPublish
-              ? "Not published yet"
+              ? t("notPublishedYet")
               : dirty
-                ? "Unpublished changes"
-                : `Published · v${version}`}
+                ? t("unpublishedChanges")
+                : t("publishedVVersion", { version: String(version) })}
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -801,10 +808,10 @@ export function PageEditor({
             }
             onClick={requestPublish}
             size="sm"
-            title="Publish (⌘S)"
+            title={t("publishS")}
           >
             {isPublishing && <ModuleOrbit aria-hidden />}
-            {isPublishing ? "Publishing..." : "Publish"}
+            {isPublishing ? t("publishing") : t("publish")}
           </Button>
         </div>
       </div>
@@ -814,17 +821,19 @@ export function PageEditor({
       )}
       {switchCode && (
         <p className="bg-muted rounded-md p-3 text-sm">
-          When you publish, scans of{" "}
-          <span className="font-medium">{switchCode.codeLabel}</span> open this
-          page. The printed code stays the same. Until then, scans still open{" "}
-          {switchCode.opensNow}.
+          {t.rich("whenYouPublishScansOf", {
+            codeLabel: switchCode.codeLabel,
+            opensNow: switchCode.opensNow,
+            span: (chunks) => <span className="font-medium">{chunks}</span>,
+          })}
         </p>
       )}
       {draft && (
         <div className="bg-muted flex flex-col gap-2 rounded-md p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <span>
-            You have unpublished changes from{" "}
-            {new Date(draft.savedAt).toLocaleString()} in this browser.
+            {t("youHaveUnpublishedChangesFrom", {
+              value: new Date(draft.savedAt).toLocaleString(),
+            })}
           </span>
           <div className="flex gap-2">
             <Button
@@ -835,7 +844,7 @@ export function PageEditor({
               }}
               size="sm"
             >
-              Restore
+              {t("restore")}
             </Button>
             <Button
               onClick={() => {
@@ -845,7 +854,7 @@ export function PageEditor({
               size="sm"
               variant="ghost"
             >
-              Discard
+              {t("discard")}
             </Button>
           </div>
         </div>
@@ -855,10 +864,7 @@ export function PageEditor({
           className="bg-destructive/10 text-destructive flex flex-col gap-2 rounded-md p-3 text-sm sm:flex-row sm:items-center sm:justify-between"
           role="alert"
         >
-          <span>
-            This page was published from somewhere else. Reload to continue from
-            the latest version.
-          </span>
+          <span>{t("thisPageWasPublishedFrom")}</span>
           <Button
             onClick={() => {
               writeDraft(page.id, null);
@@ -867,7 +873,7 @@ export function PageEditor({
             size="sm"
             variant="outline"
           >
-            Reload
+            {t("reload")}
           </Button>
         </div>
       )}
@@ -881,7 +887,7 @@ export function PageEditor({
             size="sm"
             variant={view === value ? "secondary" : "ghost"}
           >
-            {value === "edit" ? "Edit" : "Preview"}
+            {value === "edit" ? t("edit") : t("preview")}
           </Button>
         ))}
       </div>
@@ -891,19 +897,19 @@ export function PageEditor({
           <Tabs onValueChange={setTab} value={tab}>
             <TabsList className="w-full sm:w-auto">
               <TabsTrigger value="blocks">
-                Blocks
+                {t("blocks")}
                 {issues.size > 0 &&
                   [...issues.keys()].some((key) => key !== "theme") && (
                     <AlertCircle className="text-destructive size-3.5" />
                   )}
               </TabsTrigger>
               <TabsTrigger value="design">
-                Design
+                {t("design")}
                 {issues.has("theme") && (
                   <AlertCircle className="text-destructive size-3.5" />
                 )}
               </TabsTrigger>
-              <TabsTrigger value="settings">Settings</TabsTrigger>
+              <TabsTrigger value="settings">{t("settings")}</TabsTrigger>
             </TabsList>
 
             <TabsContent className="mt-4 space-y-3" value="blocks">
@@ -917,13 +923,9 @@ export function PageEditor({
                     <AlertCircle className="mt-px size-3.5 shrink-0" />
                     <span>
                       <span className="text-foreground font-medium">
-                        {samples.length === 1
-                          ? "1 sample from the template is still on this page."
-                          : `${samples.length} samples from the template are still on this page.`}
+                        {t("samplesOnPage", { count: samples.length })}
                       </span>{" "}
-                      Visitors never see sample links, but they do see sample
-                      text and photos. Replace them with your own, or remove
-                      them.
+                      {t("visitorsNeverSeeSampleLinks")}
                     </span>
                   </p>
                   <div className="ps-5.5">
@@ -937,7 +939,7 @@ export function PageEditor({
                         variant="outline"
                       >
                         <Trash2 />
-                        Remove all samples
+                        {t("removeAllSamples")}
                       </Button>
                     </div>
                   )}
@@ -948,18 +950,14 @@ export function PageEditor({
                   // numbers may still be samples, even when none is marked.
                   <p className="bg-muted text-muted-foreground flex items-start gap-2 rounded-md p-3 text-xs">
                     <AlertCircle className="mt-px size-3.5 shrink-0" />
-                    <span>
-                      This page starts with sample text, numbers and photos from
-                      its template. Replace them with your own before you share
-                      the code.
-                    </span>
+                    <span>{t("thisPageStartsWithSample")}</span>
                   </p>
                 )
               )}
               <div className="space-y-2" ref={listRef}>
                 {editableBlocks.length === 0 && (
                   <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
-                    This page is empty. Add your first block.
+                    {t("thisPageIsEmptyAdd")}
                   </p>
                 )}
                 {editableBlocks.map((block, index) => {
@@ -996,7 +994,7 @@ export function PageEditor({
                             dragId.current = block.id;
                             event.dataTransfer.effectAllowed = "move";
                           }}
-                          title="Drag to reorder"
+                          title={t("dragToReorder")}
                         >
                           <GripVertical className="size-4" />
                         </span>
@@ -1009,7 +1007,9 @@ export function PageEditor({
                           {Icon && <Icon className="size-4 shrink-0" />}
                           <span className="min-w-0 flex-1">
                             <span className="block text-sm font-medium">
-                              {definition?.label ?? block.type}
+                              {definition
+                                ? blockCopy.label(definition)
+                                : block.type}
                             </span>
                             {summary && (
                               <span className="text-muted-foreground block truncate text-xs">
@@ -1020,10 +1020,10 @@ export function PageEditor({
                           {blockSamples > 0 && (
                             <Badge
                               className="text-muted-foreground shrink-0"
-                              title="Sample: replace or remove"
+                              title={t("sampleReplaceOrRemove")}
                               variant="outline"
                             >
-                              Sample
+                              {t("sample")}
                             </Badge>
                           )}
                           {blockIssues && (
@@ -1037,7 +1037,7 @@ export function PageEditor({
                           />
                         </button>
                         <Button
-                          aria-label="Move up"
+                          aria-label={t("moveUp")}
                           className="size-8"
                           disabled={index === 0}
                           onClick={() => moveBlock(block.id, index - 1)}
@@ -1047,7 +1047,7 @@ export function PageEditor({
                           <ArrowUp />
                         </Button>
                         <Button
-                          aria-label="Move down"
+                          aria-label={t("moveDown")}
                           className="size-8"
                           disabled={index === editableBlocks.length - 1}
                           onClick={() => moveBlock(block.id, index + 1)}
@@ -1058,7 +1058,7 @@ export function PageEditor({
                         </Button>
                         <Button
                           aria-label={
-                            block.hidden ? "Show block" : "Hide block"
+                            block.hidden ? t("showBlock") : t("hideBlock")
                           }
                           className="size-8"
                           onClick={() =>
@@ -1067,13 +1067,15 @@ export function PageEditor({
                             })
                           }
                           size="icon"
-                          title={block.hidden ? "Hidden on the page" : "Hide"}
+                          title={
+                            block.hidden ? t("hiddenOnThePage") : t("hide")
+                          }
                           variant="ghost"
                         >
                           {block.hidden ? <EyeOff /> : <Eye />}
                         </Button>
                         <Button
-                          aria-label="Duplicate block"
+                          aria-label={t("duplicateBlock")}
                           className="hidden size-8 sm:inline-flex"
                           onClick={() => duplicateBlock(block.id)}
                           size="icon"
@@ -1082,7 +1084,7 @@ export function PageEditor({
                           <Copy />
                         </Button>
                         <Button
-                          aria-label="Remove block"
+                          aria-label={t("removeBlock")}
                           className="size-8"
                           onClick={() => removeBlock(block.id)}
                           size="icon"
@@ -1106,7 +1108,7 @@ export function PageEditor({
                           {blockSamples > 0 && (
                             <div className="bg-muted text-muted-foreground space-y-1 rounded-md p-2 text-xs">
                               <p className="text-foreground font-medium">
-                                Sample: replace or remove
+                                {t("sampleReplaceOrRemove")}
                               </p>
                               <SampleList
                                 items={samples.filter(
@@ -1126,8 +1128,7 @@ export function PageEditor({
                             />
                           ) : (
                             <p className="text-muted-foreground text-sm">
-                              This block type is no longer available. Remove it
-                              to publish.
+                              {t("thisBlockTypeIsNo")}
                             </p>
                           )}
                         </div>
@@ -1195,7 +1196,7 @@ export function PageEditor({
               {preview}
             </PhoneFrame>
             <p className="text-muted-foreground text-center text-xs">
-              Live preview · tap a block to edit it
+              {t("livePreviewTapABlock")}
             </p>
           </div>
         </div>
@@ -1207,14 +1208,16 @@ export function PageEditor({
       <UnpublishedBar
         detail={
           switchCode
-            ? `Scans still open ${switchCode.opensNow} until you publish.`
+            ? t("unpublishedDetail.switching", {
+                opensNow: switchCode.opensNow,
+              })
             : awaitingFirstPublish
               ? code
-                ? "Until you publish, scans show “This page isn't ready yet”."
-                : "Publish to put your content on this page."
+                ? t("unpublishedDetail.notReady")
+                : t("unpublishedDetail.firstPublish")
               : code
-                ? "Scans open the last published version until you publish."
-                : "Your changes are kept in this browser until you publish."
+                ? t("unpublishedDetail.lastPublished")
+                : t("unpublishedDetail.keptInBrowser")
         }
         onPublish={requestPublish}
         open={dirty || Boolean(switchCode) || awaitingFirstPublish}
@@ -1227,16 +1230,13 @@ export function PageEditor({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Publish with samples from the template?
+              {t("publishWithSamplesFromThe")}
             </AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="space-y-2 text-sm">
                 <p>
-                  {samples.length === 1
-                    ? "This sample is still on the page."
-                    : `These ${samples.length} samples are still on the page.`}{" "}
-                  Visitors won't see sample links, but they will see sample text
-                  and photos.
+                  {t("samplesStillOnPage", { count: samples.length })}{" "}
+                  {t("visitorsWontSeeSampleLinks")}
                 </p>
                 <SampleList items={samples} />
               </div>
@@ -1245,7 +1245,7 @@ export function PageEditor({
           {/* Three actions don't fit one row of this dialog (the first one
               hung outside it), so they stack: the main action on top. */}
           <AlertDialogFooter className="sm:flex-col-reverse">
-            <AlertDialogCancel>Keep editing</AlertDialogCancel>
+            <AlertDialogCancel>{t("keepEditing")}</AlertDialogCancel>
             <Button
               onClick={() => {
                 setSamplesCheck(false);
@@ -1253,7 +1253,7 @@ export function PageEditor({
               }}
               variant="outline"
             >
-              Publish anyway
+              {t("publishAnyway")}
             </Button>
             <Button
               onClick={() => {
@@ -1264,7 +1264,7 @@ export function PageEditor({
                 publish(next);
               }}
             >
-              Remove samples and publish
+              {t("removeSamplesAndPublish")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

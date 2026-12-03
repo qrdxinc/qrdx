@@ -31,10 +31,10 @@ import {
   getCodeOptions,
 } from "@/app/(app)/dashboard/codes/_lib/code-option-actions";
 import {
-  CODE_OPTION_COPY,
   type CodeKind,
   type CodeOptionId,
   type CodeOptionPlans,
+  codeOptionCopy,
   codeOptionStatus,
   codeOptionsFor,
   formatPlanList,
@@ -88,7 +88,7 @@ function OptionBody({
 }) {
   const t = useTranslations("app.dashboard.codes.codeOptions");
   const OptionIcon = OPTION_ICONS[id];
-  const copy = CODE_OPTION_COPY[id];
+  const copy = codeOptionCopy(t, id);
   const access = plans?.options[id];
   return (
     <>
@@ -200,6 +200,7 @@ export function CodeOptionPlanNote({
   plans: CodeOptionPlans;
 }) {
   const t = useTranslations("app.dashboard.codes.codeOptions");
+  const locale = useLocale();
   // "Compare plans" only where the plans are sold and /pricing is here.
   const { showsPricing } = useAvailability();
   const access = plans.options[option];
@@ -207,7 +208,7 @@ export function CodeOptionPlanNote({
   return (
     <>
       {t.rich("availableOnPlansThisWorkspace", {
-        plans: formatPlanList(access.plans),
+        plans: formatPlanList(access.plans, locale),
         value: PLAN_NAMES[plans.plan],
         link: (chunks) =>
           showsPricing ? (
@@ -246,7 +247,7 @@ export function CodeOptionPanel({
     // No code yet: options on the plan create one first (see the code builder).
     return access.requiredPlan && !access.included ? (
       <PlanLock plan={access.requiredPlan}>
-        {CODE_OPTION_COPY[option].summary}
+        {codeOptionCopy(t, option).summary}
       </PlanLock>
     ) : (
       <PanelFallback />

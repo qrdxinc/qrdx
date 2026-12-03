@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 // Settings → Client portal → Branding: the name, logo and accent clients
 // see instead of QRdx's (agency tools). Empty fields fall back to the
@@ -20,6 +21,9 @@ export function PortalBrandingForm({
   fallback: { name: string; logo: string | null };
   canEdit: boolean;
 }) {
+  const t = useTranslations(
+    "app.dashboard.settings.clients.portalBrandingForm",
+  );
   const [saved, setSaved] = useState<ClientBrand>(
     brand ?? { id: "", name: fallback.name, logo: fallback.logo, accent: null },
   );
@@ -37,7 +41,9 @@ export function PortalBrandingForm({
         <div>
           <p className="font-medium">{saved.name}</p>
           <p className="text-muted-foreground text-xs">
-            {saved.accent ? `Accent ${saved.accent}` : "No accent color"}
+            {saved.accent
+              ? t("accentAccent", { accent: saved.accent })
+              : t("noAccentColor")}
           </p>
         </div>
       </div>
@@ -53,7 +59,7 @@ export function PortalBrandingForm({
       onSaved={(next) => {
         setSaved(next);
         setKey((value) => value + 1);
-        toast.success("Portal branding saved");
+        toast.success(t("portalBrandingSaved"));
       }}
       save={savePortalBrandAction}
       submitLabel="Save branding"

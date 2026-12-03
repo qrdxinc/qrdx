@@ -540,7 +540,11 @@ export function FilesManager({
             loading={list.loading}
             onLoadMore={list.loadMore}
           />
-          {blockedNotice(files)}
+          {files.some((file) => file.status === "blocked") && (
+            <p className="text-muted-foreground text-xs">
+              {t("blockedFilesArentServed")}
+            </p>
+          )}
         </div>
       )}
 
@@ -611,15 +615,5 @@ export function FilesManager({
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  );
-}
-
-function blockedNotice(files: FileRow[]) {
-  if (!files.some((file) => file.status === "blocked")) return null;
-  return (
-    <p className="text-muted-foreground text-xs">
-      Blocked files aren't served anywhere. They either failed our upload checks
-      or were removed after a report. You can delete them to free the space.
-    </p>
   );
 }

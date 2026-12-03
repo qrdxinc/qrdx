@@ -15,9 +15,11 @@ import {
   PopoverTrigger,
 } from "@repo/design-system/components/ui/popover";
 import { Add as Plus } from "iconsax-reactjs";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { BLOCK_CATEGORIES, listBlocks } from "@/lib/landing/blocks";
 import { PAGE_SETTINGS_TYPE } from "../page-settings-block";
+import { useBlockCopy } from "./block-copy";
 
 /** Searchable, categorized list of every registered block type. */
 export function AddBlockMenu({
@@ -27,6 +29,8 @@ export function AddBlockMenu({
   onAdd: (type: string) => void;
   disabled?: boolean;
 }) {
+  const t = useTranslations("app.dashboard.pages.addBlockMenu");
+  const copy = useBlockCopy();
   const [open, setOpen] = useState(false);
   const blocks = listBlocks().filter(
     (block) => block.type !== PAGE_SETTINGS_TYPE,
@@ -37,39 +41,50 @@ export function AddBlockMenu({
       <PopoverTrigger asChild>
         <Button className="w-full" disabled={disabled} variant="outline">
           <Plus />
-          Add block
+          {t("addBlock")}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 p-0">
         <Command>
-          <CommandInput placeholder="Search blocks" />
+          <CommandInput placeholder={t("searchBlocks")} />
           <CommandList className="max-h-96">
-            <CommandEmpty>No blocks found.</CommandEmpty>
+            <CommandEmpty>{t("noBlocksFound")}</CommandEmpty>
             {BLOCK_CATEGORIES.map((category) => {
               const items = blocks.filter(
                 (block) => block.category === category.id,
               );
               if (items.length === 0) return null;
               return (
-                <CommandGroup heading={category.label} key={category.id}>
+                <CommandGroup
+                  heading={copy.category(category)}
+                  key={category.id}
+                >
                   {items.map((block) => {
                     const Icon = block.icon;
                     return (
                       <CommandItem
                         key={block.type}
-                        keywords={[block.description ?? "", category.label]}
+                        keywords={[
+                          copy.description(block) ?? "",
+                          copy.category(category),
+                          // English too, so either finds it.
+                          block.label,
+                          block.description ?? "",
+                        ]}
                         onSelect={() => {
                           onAdd(block.type);
                           setOpen(false);
                         }}
-                        value={block.label}
+                        value={copy.label(block)}
                       >
                         <Icon className="size-4" />
                         <span className="min-w-0">
-                          <span className="block text-sm">{block.label}</span>
+                          <span className="block text-sm">
+                            {copy.label(block)}
+                          </span>
                           {block.description && (
                             <span className="text-muted-foreground block truncate text-xs">
-                              {block.description}
+                              {copy.description(block)}
                             </span>
                           )}
                         </span>

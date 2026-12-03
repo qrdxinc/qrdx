@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 // Settings → Client portal: invite clients by email, choose the folders
 // each one sees, change that later, or remove them (agency tools).
@@ -39,12 +40,14 @@ function FolderChecklist({
   onChange: (ids: string[]) => void;
   disabled?: boolean;
 }) {
+  const t = useTranslations(
+    "app.dashboard.settings.clients.portalClientsManager",
+  );
   const id = useId();
   if (folders.length === 0) {
     return (
       <p className="text-muted-foreground rounded-md border border-dashed p-3 text-sm">
-        No folders yet. Make one in Codes, put the client's codes in it, then
-        share it here.
+        {t("noFoldersYetMakeOne")}
       </p>
     );
   }
@@ -96,6 +99,9 @@ function ClientRow({
   onChange: (client: PortalClientView) => void;
   onRemove: (id: string) => void;
 }) {
+  const t = useTranslations(
+    "app.dashboard.settings.clients.portalClientsManager",
+  );
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [selected, setSelected] = useState(client.folderIds);
@@ -121,8 +127,10 @@ function ClientRow({
       soundEvent("success");
       onChange(result.data);
       setEditing(false);
-      toast.success("Folders updated", {
-        description: `${client.name || client.email} sees the change on their next page.`,
+      toast.success(t("foldersUpdated"), {
+        description: t("valueSeesTheChangeOn", {
+          value: client.name || client.email,
+        }),
       });
     });
   };
@@ -136,8 +144,8 @@ function ClientRow({
         return;
       }
       onRemove(client.id);
-      toast.success("Client removed", {
-        description: `${client.email} can no longer open the portal.`,
+      toast.success(t("clientRemoved"), {
+        description: t("emailCanNoLongerOpen", { email: client.email }),
       });
     });
   };
@@ -152,8 +160,10 @@ function ClientRow({
             </span>
             <Badge variant={client.acceptedAt ? "secondary" : "outline"}>
               {client.acceptedAt
-                ? `Joined ${formatDate(client.acceptedAt)}`
-                : "Invited"}
+                ? t("joinedAcceptedat", {
+                    acceptedAt: formatDate(client.acceptedAt),
+                  })
+                : t("invited")}
             </Badge>
           </div>
           {client.name && (
@@ -163,8 +173,8 @@ function ClientRow({
           )}
           <p className="text-muted-foreground text-xs text-pretty">
             {names.length > 0
-              ? `Sees ${names.join(", ")}`
-              : "No folders shared: they see an empty portal."}
+              ? t("seesValue", { value: names.join(", ") })
+              : t("noFoldersSharedTheySee")}
           </p>
         </div>
         {!(editing || confirming) && (
@@ -180,18 +190,18 @@ function ClientRow({
                 variant="ghost"
               >
                 <Edit2 aria-hidden />
-                Folders
+                {t("folders")}
               </Button>
             )}
             <Button
-              aria-label={`Remove ${client.email}`}
+              aria-label={t("removeEmail", { email: client.email })}
               onClick={() => setConfirming(true)}
               size="sm"
               type="button"
               variant="ghost"
             >
               <UserRemove aria-hidden />
-              Remove
+              {t("remove")}
             </Button>
           </div>
         )}
@@ -212,7 +222,7 @@ function ClientRow({
               type="button"
               variant="ghost"
             >
-              Cancel
+              {t("cancel")}
             </Button>
             <Button
               disabled={isPending || selected.length === 0}
@@ -221,7 +231,7 @@ function ClientRow({
               type="button"
             >
               {isPending && <ModuleOrbit aria-hidden />}
-              Save folders
+              {t("saveFolders")}
             </Button>
           </div>
         </div>
@@ -229,7 +239,7 @@ function ClientRow({
       {confirming && (
         <div className="bg-muted/50 flex flex-wrap items-center justify-between gap-2 rounded-md p-2.5 text-sm">
           <span className="text-pretty">
-            Remove {client.email}? They lose access at once.
+            {t("removeEmailTheyLoseAccess", { email: client.email })}
           </span>
           <span className="flex gap-1">
             <Button
@@ -239,7 +249,7 @@ function ClientRow({
               type="button"
               variant="ghost"
             >
-              Cancel
+              {t("cancel")}
             </Button>
             <Button
               disabled={isPending}
@@ -248,7 +258,7 @@ function ClientRow({
               type="button"
               variant="destructive"
             >
-              Remove
+              {t("remove")}
             </Button>
           </span>
         </div>
@@ -275,6 +285,9 @@ export function PortalClientsManager({
   /** False on a server without the licence: clients can only be removed */
   canEdit?: boolean;
 }) {
+  const t = useTranslations(
+    "app.dashboard.settings.clients.portalClientsManager",
+  );
   const id = useId();
   const [clients, setClients] = useState(initialClients);
   const [email, setEmail] = useState("");
@@ -307,10 +320,10 @@ export function PortalClientsManager({
       setEmail("");
       setName("");
       setSelected([]);
-      toast.success(emailed ? "Invitation sent" : "Client added", {
+      toast.success(emailed ? t("invitationSent") : t("clientAdded"), {
         description: emailed
-          ? `We emailed ${client.email} the portal link.`
-          : "Email isn't set up on this server: send them the portal link yourself.",
+          ? t("weEmailedEmailThePortal", { email: client.email })
+          : t("emailIsntSetUpOn"),
       });
     });
   };
@@ -321,34 +334,34 @@ export function PortalClientsManager({
         <form className="space-y-4" onSubmit={invite}>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor={`${id}-email`}>Client's email</Label>
+              <Label htmlFor={`${id}-email`}>{t("clientsEmail")}</Label>
               <Input
                 autoComplete="off"
                 disabled={isPending}
                 id={`${id}-email`}
                 maxLength={254}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="name@client.com"
+                placeholder={t("nameClientCom")}
                 required
                 type="email"
                 value={email}
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor={`${id}-name`}>Name (optional)</Label>
+              <Label htmlFor={`${id}-name`}>{t("nameOptional")}</Label>
               <Input
                 autoComplete="off"
                 disabled={isPending}
                 id={`${id}-name`}
                 maxLength={80}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="Client or company name"
+                placeholder={t("clientOrCompanyName")}
                 value={name}
               />
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label>Folders they see</Label>
+            <Label>{t("foldersTheySee")}</Label>
             <FolderChecklist
               disabled={isPending}
               folders={folders}
@@ -356,8 +369,7 @@ export function PortalClientsManager({
               selected={selected}
             />
             <p className="text-muted-foreground text-xs">
-              Only the folders you tick. Subfolders aren't included unless you
-              tick them too.
+              {t("onlyTheFoldersYouTick")}
             </p>
           </div>
           {error && (
@@ -371,7 +383,7 @@ export function PortalClientsManager({
               type="submit"
             >
               {isPending && <ModuleOrbit aria-hidden />}
-              Invite client
+              {t("inviteClient")}
             </Button>
           </div>
         </form>
@@ -379,14 +391,14 @@ export function PortalClientsManager({
 
       <div className="space-y-2">
         <h3 className="text-sm font-medium">
-          Clients{" "}
+          {t("clients")}{" "}
           <span className="text-muted-foreground font-normal">
             {clients.length}
           </span>
         </h3>
         {clients.length === 0 ? (
           <p className="text-muted-foreground text-sm">
-            No clients yet. Invite one above.
+            {t("noClientsYetInviteOne")}
           </p>
         ) : (
           <ul className="divide-y">

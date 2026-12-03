@@ -31,39 +31,19 @@ import {
   PlanLock,
 } from "./routing-panel";
 
+// Labels: pixelsPanel.providerIds.<key> in messages/en.json.
 const PROVIDERS: {
   key: PixelProvider;
-  label: string;
   placeholder: string;
-  hint?: string;
+  /** pixelsPanel.providerHints.<key> */
+  hint?: boolean;
 }[] = [
-  {
-    key: "ga4",
-    label: "Google Analytics 4 measurement ID",
-    placeholder: "G-XXXXXXXXXX",
-  },
-  {
-    key: "gtm",
-    label: "Google Tag Manager container ID",
-    placeholder: "GTM-XXXXXXX",
-    // Containers run any script, so they stay off QRdx's own domain.
-    hint: "Loads only when the page opens on one of your custom domains.",
-  },
-  {
-    key: "meta",
-    label: "Meta (Facebook) pixel ID",
-    placeholder: "123456789012345",
-  },
-  {
-    key: "tiktok",
-    label: "TikTok pixel ID",
-    placeholder: "CXXXXXXXXXXXXXXXXXXX",
-  },
-  {
-    key: "linkedin",
-    label: "LinkedIn Insight Tag partner ID",
-    placeholder: "1234567",
-  },
+  { key: "ga4", placeholder: "G-XXXXXXXXXX" },
+  // Containers run any script, so they stay off QRdx's own domain.
+  { key: "gtm", placeholder: "GTM-XXXXXXX", hint: true },
+  { key: "meta", placeholder: "123456789012345" },
+  { key: "tiktok", placeholder: "CXXXXXXXXXXXXXXXXXXX" },
+  { key: "linkedin", placeholder: "1234567" },
 ];
 
 const PROVIDER_NAMES: Record<PixelProvider, string> = {
@@ -192,7 +172,7 @@ function PixelsEditor({
             {providers.map((provider) => (
               <div className="space-y-1" key={provider.key}>
                 <Label htmlFor={`${id}-${provider.key}`}>
-                  {provider.label}
+                  {t(`providerIds.${provider.key}`)}
                 </Label>
                 <Input
                   autoComplete="off"
@@ -210,7 +190,7 @@ function PixelsEditor({
                 />
                 {provider.hint && (
                   <p className="text-muted-foreground text-xs">
-                    {provider.hint}
+                    {t("providerHints.gtm")}
                   </p>
                 )}
               </div>

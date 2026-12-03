@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 // The share dialog's client branding (agency tools, ee/ under the QRdx
 // commercial licence): which client brand a code's shared stats page shows
@@ -48,6 +49,9 @@ export function StatsBrandingSection({
   /** The link changes when the page moves to a custom domain. */
   onShareChange: (share: PublicStatsShare) => void;
 }) {
+  const t = useTranslations(
+    "app.dashboard.settings.clients.statsBrandingSection",
+  );
   const id = useId();
   const href = useWorkspaceHref();
   const [branding, setBranding] = useState<StatsBranding | null>(null);
@@ -122,19 +126,19 @@ export function StatsBrandingSection({
   return (
     <div className="space-y-3 rounded-lg border p-3">
       <div className="space-y-0.5">
-        <Label htmlFor={`${id}-brand`}>Client branding</Label>
+        <Label htmlFor={`${id}-brand`}>{t("clientBranding")}</Label>
         <p className="text-muted-foreground text-xs text-pretty">
           {branding.allowed
             ? branding.whiteLabel
-              ? "Show a client's name, logo and color instead of QRdx. The page carries no QRdx mark."
-              : `Show a client's name, logo and color instead of QRdx. A small "Made with QRdx" stays at the bottom.`
+              ? t("showAClientsNameLogo")
+              : t("showAClientsNameLogo2")
             : `Show a client's name, logo and color on this page with ${branding.brandingPlan ?? "a paid plan"}.`}
         </p>
       </div>
 
       {!branding.allowed ? (
         <Button asChild size="sm" variant="outline">
-          <a href="/pricing">See plans</a>
+          <a href="/pricing">{t("seePlans")}</a>
         </Button>
       ) : editing ? (
         <BrandFields
@@ -168,7 +172,7 @@ export function StatsBrandingSection({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={NONE}>No client branding</SelectItem>
+              <SelectItem value={NONE}>{t("noClientBranding")}</SelectItem>
               {branding.brands.map((brand) => (
                 <SelectItem key={brand.id} value={brand.id}>
                   <span className="flex items-center gap-2">
@@ -185,7 +189,7 @@ export function StatsBrandingSection({
               {branding.canManage && (
                 <>
                   <SelectSeparator />
-                  <SelectItem value={NEW}>New client brand…</SelectItem>
+                  <SelectItem value={NEW}>{t("newClientBrand")}</SelectItem>
                 </>
               )}
             </SelectContent>
@@ -193,7 +197,7 @@ export function StatsBrandingSection({
           {selected && branding.canManage && (
             <>
               <Button
-                aria-label={`Edit ${selected.name}`}
+                aria-label={t("editName", { name: selected.name })}
                 disabled={isPending}
                 onClick={() => setEditing(selected)}
                 size="icon"
@@ -203,7 +207,7 @@ export function StatsBrandingSection({
                 <Edit2 aria-hidden />
               </Button>
               <Button
-                aria-label={`Delete ${selected.name}`}
+                aria-label={t("deleteName", { name: selected.name })}
                 disabled={isPending}
                 onClick={() => setConfirming(selected)}
                 size="icon"
@@ -220,8 +224,7 @@ export function StatsBrandingSection({
       {confirming && (
         <div className="bg-muted/50 flex flex-wrap items-center justify-between gap-2 rounded-md p-2.5 text-sm">
           <span className="text-pretty">
-            Delete {confirming.name}? Every page that shows it goes back to
-            plain.
+            {t("deleteNameEveryPageThat", { name: confirming.name })}
           </span>
           <span className="flex gap-1">
             <Button
@@ -231,7 +234,7 @@ export function StatsBrandingSection({
               type="button"
               variant="ghost"
             >
-              Cancel
+              {t("cancel")}
             </Button>
             <Button
               disabled={isPending}
@@ -240,7 +243,7 @@ export function StatsBrandingSection({
               type="button"
               variant="destructive"
             >
-              Delete
+              {t("delete")}
             </Button>
           </span>
         </div>
@@ -248,7 +251,7 @@ export function StatsBrandingSection({
 
       {branding.whiteLabel && !editing && (
         <div className="space-y-1.5">
-          <Label htmlFor={`${id}-domain`}>Link address</Label>
+          <Label htmlFor={`${id}-domain`}>{t("linkAddress")}</Label>
           {branding.domains.length > 0 ? (
             <Select
               disabled={isPending || !branding.canManage}
@@ -264,7 +267,7 @@ export function StatsBrandingSection({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={QRDX_HOST}>QRdx's address</SelectItem>
+                <SelectItem value={QRDX_HOST}>{t("qrdxsAddress")}</SelectItem>
                 {branding.domains.map((domain) => (
                   <SelectItem key={domain.id} value={domain.id}>
                     {domain.hostname}
@@ -274,14 +277,16 @@ export function StatsBrandingSection({
             </Select>
           ) : (
             <p className="text-muted-foreground text-xs text-pretty">
-              Verify a domain in{" "}
-              <Link
-                className="text-foreground underline-offset-4 hover:underline"
-                href={href("/settings/domains")}
-              >
-                Settings → Domains
-              </Link>{" "}
-              to serve this page on it.
+              {t.rich("verifyADomainInSettings", {
+                link: (chunks) => (
+                  <Link
+                    className="text-foreground underline-offset-4 hover:underline"
+                    href={href("/settings/domains")}
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}
             </p>
           )}
         </div>

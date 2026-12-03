@@ -6,16 +6,20 @@ import { DevelopersView } from "@/app/(app)/settings/developers/_components/deve
 import { requestOrigin } from "@/app/(app)/settings/developers/_lib/origin";
 import { ApiKeysUnavailableError, listApiKeys } from "@/lib/api-keys/service";
 import { apiBaseFor } from "@/lib/api-keys/shared";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { baseUrl } from "@/lib/metadata";
 import { getOAuthAppsOverview } from "@/lib/oauth-apps/service";
 import type { ActiveScope } from "@/lib/scope";
 import { loadWorkspaceSlackLinks } from "@/lib/slack-bot/admin";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "API keys & apps",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("apiKeysAndApps"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /** The workspace's keys; "unavailable" until the api_key table exists. */
 async function loadKeys(scope: ActiveScope): Promise<ApiKeysState> {

@@ -2,7 +2,6 @@ import { cn } from "@repo/design-system/lib/utils";
 import Link from "next/link";
 import { use } from "react";
 import {
-  CODE_TAB_LABELS,
   CODE_TABS,
   type CodeTab,
   codeTabHref,
@@ -39,7 +38,7 @@ export function CodeTabsNav({
                 href={codeTabHref(slug, codeId, tab)}
                 scroll={false}
               >
-                {CODE_TAB_LABELS[tab]}
+                {t(`tabs.${tab}`)}
               </Link>
             </li>
           );

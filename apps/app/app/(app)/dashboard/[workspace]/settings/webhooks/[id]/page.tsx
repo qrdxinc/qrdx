@@ -29,10 +29,13 @@ import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { parsePage } from "@/lib/paging";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "Webhook deliveries",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("webhookDeliveries"),
+    robots: { index: false, follow: false },
+  };
+}
 
 type Props = {
   params: Promise<{ workspace: string; id: string }>;

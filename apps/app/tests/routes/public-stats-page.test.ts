@@ -1,7 +1,9 @@
 // /stats/<token> metadata: never indexed or cached by search engines, never
 // sends its link on as a referrer, and no social preview, found or not.
 // The loader is mocked; nothing touches a database.
+import type { Locale } from "@repo/i18n/config";
 import { describe, expect, it, vi } from "vitest";
+import de from "@/messages/de.json";
 
 const found = vi.hoisted(() => ({
   value: true,
@@ -39,10 +41,32 @@ vi.mock("@/lib/public-stats", () => ({
         }
       : null,
 }));
-// A request on QRdx's own host (custom domains: agency tools).
+// A request on QRdx's own host (custom domains: agency tools), in the
+// reader's language (Accept-Language).
+const reader = vi.hoisted(() => ({ acceptLanguage: "" }));
 vi.mock("next/headers", () => ({
-  headers: async () => new Headers({ host: "qrdx.dev" }),
+  headers: async () =>
+    new Headers({ host: "qrdx.dev", "accept-language": reader.acceptLanguage }),
 }));
+// The page's words in the locale asked for, from the real catalogs.
+vi.mock("next-intl/server", async () => {
+  const { createTranslator } = await import("next-intl");
+  const { loadMessages } = await import("@/lib/i18n/messages");
+  return {
+    getTranslations: async ({
+      locale,
+      namespace,
+    }: {
+      locale: Locale;
+      namespace?: string;
+    }) =>
+      createTranslator({
+        locale,
+        messages: await loadMessages(locale),
+        namespace: namespace as never,
+      }),
+  };
+});
 vi.mock("@repo/rate-limit", () => ({
   slidingWindow: () => ({}),
   createRateLimiter: () => ({ limit: async () => ({ success: true }) }),
@@ -89,6 +113,17 @@ describe("/stats/<token> metadata", () => {
     expect(business.applicationName).toBe("Bloom Cafe");
     expect(JSON.stringify(business)).not.toMatch(/qrdx/i);
     found.brand = null;
+  });
+
+  it("titles the page in the reader's language", async () => {
+    found.value = true;
+    reader.acceptLanguage = "de-DE,de;q=0.9,en;q=0.5";
+    const metadata = await generateMetadata(props);
+    reader.acceptLanguage = "";
+    expect(metadata.title).toBe(
+      de.app.publicStats.page.scanAnalytics.replace("{name}", "Spring menu"),
+    );
+    expect(metadata.title).not.toBe("Spring menu: scan analytics");
   });
 
   it("stays noindex for unknown or switched-off links", async () => {

@@ -26,10 +26,13 @@ import { signInPath } from "@/lib/safe-redirect";
 import { SettingsHeader } from "../components/settings-header";
 import { InviteLinkField } from "./_components/invite-link-field";
 
-export const metadata: Metadata = {
-  title: "Invite friends",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("inviteFriends"),
+    robots: { index: false, follow: false },
+  };
+}
 
 const PAGE = "/settings/invite";
 

@@ -32,25 +32,9 @@ import {
   type OAuthScope,
 } from "@/lib/oauth-scopes";
 
-const ACCESS_OPTIONS: { value: ApiKeyAccess; label: string; help: string }[] = [
-  {
-    value: "full",
-    label: "Full access",
-    help: "Create and change codes, hooks and conversions.",
-  },
-  {
-    value: "read",
-    label: "Read only",
-    help: "Read codes, scans, themes and your profile.",
-  },
-  { value: "custom", label: "Custom", help: "Choose the scopes yourself." },
-];
+/** Each choice's label and help line: createApiKeyForm.accessOptions.<value>. */
+const ACCESS_OPTIONS: readonly ApiKeyAccess[] = ["full", "read", "custom"];
 
-const EXPIRY_LABELS: Record<ApiKeyExpiryDays, string> = {
-  30: "30 days",
-  90: "90 days",
-  365: "1 year",
-};
 const NEVER = "never";
 
 export function CreateApiKeyForm({
@@ -84,7 +68,7 @@ export function CreateApiKeyForm({
     };
     const parsed = apiKeyInputSchema.safeParse(input);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Check the form.");
+      setError(parsed.error.issues[0]?.message ?? t("checkTheForm"));
       return;
     }
     setPending(true);
@@ -122,20 +106,20 @@ export function CreateApiKeyForm({
           {ACCESS_OPTIONS.map((option) => (
             <Label
               className="hover:bg-muted/40 has-[[data-state=checked]]:border-foreground/30 flex cursor-pointer items-start gap-3 rounded-lg border p-3 font-normal"
-              htmlFor={`${id}-${option.value}`}
-              key={option.value}
+              htmlFor={`${id}-${option}`}
+              key={option}
             >
               <RadioGroupItem
                 className="mt-0.5"
-                id={`${id}-${option.value}`}
-                value={option.value}
+                id={`${id}-${option}`}
+                value={option}
               />
               <span className="space-y-0.5">
                 <span className="block text-sm font-medium">
-                  {option.label}
+                  {t(`accessOptions.${option}.label`)}
                 </span>
                 <span className="text-muted-foreground block text-xs">
-                  {option.help}
+                  {t(`accessOptions.${option}.help`)}
                 </span>
               </span>
             </Label>
@@ -182,7 +166,7 @@ export function CreateApiKeyForm({
             <SelectItem value={NEVER}>{t("never")}</SelectItem>
             {API_KEY_EXPIRY_DAYS.map((days) => (
               <SelectItem key={days} value={String(days)}>
-                {EXPIRY_LABELS[days]}
+                {days === 365 ? t("expiryOneYear") : t("expiryDays", { days })}
               </SelectItem>
             ))}
           </SelectContent>
