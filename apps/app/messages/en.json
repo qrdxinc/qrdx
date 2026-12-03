@@ -10404,5 +10404,41 @@
       "upgradeToValue": "Upgrade to {value}",
       "upgrade": "Upgrade"
     }
+  },
+  "ogImages": {
+    "scan": {
+      "label": "Scanner",
+      "title": "Scan QR codes and barcodes online",
+      "description": "Use your camera or an image, and see where a link goes before it opens.",
+      "footer": "Free · No app · No signup"
+    },
+    "ai": {
+      "label": "AI",
+      "title": "Design a QR code from a prompt",
+      "description": "Say what the code should open and how it should look. The AI checks the scan score and repairs the design until it's Great.",
+      "footer": "Free accounts include {limit, number} AI requests a month"
+    },
+    "aiArt": {
+      "label": "AI art",
+      "title": "Scannable AI QR code art",
+      "description": "Turn a link into art made with {model}: {count, number} styles, each one checked to scan.",
+      "footer": "Free accounts get {count, number} a month"
+    },
+    "qrArt": {
+      "label": "QR art",
+      "title": "QR code art from your logo or a photo",
+      "description": "Blend a logo or a photo into a scannable vector QR code in the playground. Export SVG, PDF or EPS."
+    },
+    "mcp": {
+      "label": "MCP server",
+      "title": "QR codes from Claude, ChatGPT and Cursor",
+      "description": "A free MCP server for styled QR codes, Wi-Fi, vCard and more.",
+      "footer": "Free · Open source · No account or API key"
+    },
+    "playground": {
+      "label": "Designer",
+      "title": "Design a custom QR code",
+      "description": "Logo, colors, gradients, dot patterns and frames. Download PNG, SVG, PDF, EPS or TIFF."
+    }
   }
 }

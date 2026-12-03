@@ -1,7 +1,9 @@
 import { ogSize, renderPageOgImage } from "@repo/design-system/og/brand";
+import { getTranslations } from "next-intl/server";
 import { AI_ART_PRESET_COUNT } from "@/components/sections/ai-art/preset-meta";
 import { isArtConfigured } from "@/lib/ai/art";
 import { ART_MODEL_LABEL } from "@/lib/ai/art-models";
+import { ogTextLocale } from "@/lib/i18n/og-locale";
 import { requireLocaleParam } from "@/lib/i18n/static-params";
 import { PLAN_LIMITS } from "@/lib/plans";
 import { onDemandParams } from "@/lib/static-params";
@@ -21,17 +23,23 @@ export default async function Image({
   params: Promise<{ lang: string }>;
 }) {
   await requireLocaleParam(params);
+  const t = await getTranslations({
+    locale: await ogTextLocale(params),
+    namespace: "ogImages",
+  });
   return isArtConfigured
     ? renderPageOgImage({
-        label: "AI art",
-        title: "Scannable AI QR code art",
-        description: `Turn a link into art made with ${ART_MODEL_LABEL}: ${AI_ART_PRESET_COUNT} styles, each one checked to scan.`,
-        footer: `Free accounts get ${PLAN_LIMITS.free.aiArtPerMonth} a month`,
+        label: t("aiArt.label"),
+        title: t("aiArt.title"),
+        description: t("aiArt.description", {
+          model: ART_MODEL_LABEL,
+          count: AI_ART_PRESET_COUNT,
+        }),
+        footer: t("aiArt.footer", { count: PLAN_LIMITS.free.aiArtPerMonth }),
       })
     : renderPageOgImage({
-        label: "QR art",
-        title: "QR code art from your logo or a photo",
-        description:
-          "Blend a logo or a photo into a scannable vector QR code in the playground. Export SVG, PDF or EPS.",
+        label: t("qrArt.label"),
+        title: t("qrArt.title"),
+        description: t("qrArt.description"),
       });
 }
