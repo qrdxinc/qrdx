@@ -6364,7 +6364,9 @@
           "changeWhatThisCodeOpens": "Change what this code opens",
           "pickAStartingPointYou": "Pick a starting point. You can change every block, color and text in the editor.",
           "theShortLinkAndPrinted": "The short link and printed codes stay the same, and scans keep counting here. It opens {opensNow} now.",
-          "untitledTypelabel": "Untitled {typeLabel}"
+          "untitledTypelabel": "Untitled {typeLabel}",
+          "scansNowOpenValue": "Scans now open {value}.",
+          "aPageThatWasDeleted": "a page that was deleted"
         },
         "codeTabsNav": {
           "codeSections": "Code sections",
@@ -7837,7 +7839,8 @@
             "currentPage": "the current page",
             "currentPageTitled": "the current page ({title})",
             "notFoundPage": "a \"not found\" page"
-          }
+          },
+          "pageTypeFallback": "Page"
         },
         "themeControls": {
           "savedThemes": "Saved themes",

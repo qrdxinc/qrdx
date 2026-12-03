@@ -16,7 +16,8 @@ import { hostedPageBranding } from "@/ee/white-label/access";
 import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { HttpError } from "@/lib/error-response";
 import { formatBytes } from "@/lib/files/types";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { pageTypeName } from "@/lib/landing/page-type-name";
 import { type PagePlanLine, pagePlanLine } from "@/lib/landing/plan-line";
 import {
   isUnpublishedTemplate,
@@ -108,6 +109,7 @@ export default async function EditLandingPage({
         title: page.title,
         version: page.version,
         typeLabel: getTemplate(page.type)?.label ?? "Page",
+        typeName: await pageTypeName(page.type, await getAppLocale()),
       }}
       neverPublished={isUnpublishedTemplate(page)}
       sampleTexts={templateSampleTexts(page.type)}
