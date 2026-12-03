@@ -4030,6 +4030,54 @@
     },
     "limitDialog": {
       "limitReached": "Đã đạt giới hạn"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Mã QR động} landingPages {Trang đích} formResponses {Phản hồi biểu mẫu tháng này} storage {Dung lượng lưu trữ tệp} teamSeats {Chỗ ngồi trong nhóm} customDomains {Tên miền tùy chỉnh} savedThemes {Giao diện đã lưu} oauthApps {Ứng dụng OAuth} aiArt {Ảnh nghệ thuật AI tháng này} other {Yêu cầu giao diện AI tháng này}}",
+      "sharedThemes": "Giao diện chia sẻ",
+      "value": "{used}/{limit}",
+      "valueUnlimited": "{used} · Không giới hạn",
+      "notOnPlan": "Không có trong {plan}",
+      "usedNotOnPlan": "{used} · Không có trong {plan}",
+      "resets": "Đặt lại {date}",
+      "status": "{level, select, full {Đã đạt giới hạn} other {Sắp đầy}}",
+      "statusSentence": "{level, select, full {Đã đạt giới hạn.} other {Sắp đầy.}}",
+      "upgradeTo": "Nâng cấp lên {plan}",
+      "thisWorkspace": "Không gian làm việc này",
+      "notes": {
+        "archivedCodes": "Mã đã lưu trữ không được tính.",
+        "perFile": "Tối đa {size} mỗi tệp.",
+        "seats": "Thành viên cộng lời mời đang chờ.",
+        "seatsPending": "{members, plural, other {# thành viên}}, {pending, plural, other {# đang chờ}}.",
+        "countedForYou": "Tính riêng cho bạn, không phải nhóm.",
+        "sharedByWorkspace": "Dùng chung cho mọi người trong không gian làm việc này.",
+        "aiThemesFree": "Hạn mức của gói Miễn phí được làm mới vào ngày 1 hằng tháng (UTC)."
+      },
+      "renewal": {
+        "canceled": "Đã hủy. Gói vẫn hoạt động đến hết chu kỳ này.",
+        "ends": "Kết thúc vào {date}. Sau đó các mã của bạn vẫn hoạt động.",
+        "paymentFailed": "Khoản thanh toán gần nhất của bạn không thành công. Hãy cập nhật thẻ trong mục Quản lý thanh toán.",
+        "paymentFailedUntil": "Khoản thanh toán gần nhất của bạn không thành công. {plan} vẫn được giữ đến {date}. Hãy cập nhật thẻ trong mục Quản lý thanh toán.",
+        "active": "Đang dùng",
+        "trialEnds": "Dùng thử đến {date}",
+        "renews": "{interval, select, year {Gia hạn vào {date} · thanh toán hằng năm} month {Gia hạn vào {date} · thanh toán hằng tháng} other {Gia hạn vào {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, other {# mã QR động đang hoạt động}}} landingPages {{count, plural, other {# trang được lưu trữ}}} formResponses {{count, plural, other {# phản hồi biểu mẫu}}} teamSeats {{count, plural, other {# chỗ ngồi}}} customDomains {{count, plural, other {# tên miền tùy chỉnh}}} savedThemes {{count, plural, other {# giao diện đã lưu}}} oauthApps {{count, plural, other {# ứng dụng OAuth}}} aiArt {{count, plural, other {# ảnh nghệ thuật AI}}} other {{count, plural, other {# yêu cầu giao diện AI}}}}",
+        "storageAmount": "{size} dung lượng lưu trữ tệp",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, other {Còn # mã QR động đang hoạt động}}} landingPages {{count, plural, other {Còn # trang được lưu trữ}}} formResponses {{count, plural, other {Còn # phản hồi biểu mẫu}}} teamSeats {{count, plural, other {Còn # chỗ ngồi}}} customDomains {{count, plural, other {Còn # tên miền tùy chỉnh}}} savedThemes {{count, plural, other {Còn # giao diện đã lưu}}} oauthApps {{count, plural, other {Còn # ứng dụng OAuth}}} aiArt {{count, plural, other {Còn # ảnh nghệ thuật AI}}} other {{count, plural, other {Còn # yêu cầu giao diện AI}}}}",
+        "storageLeft": "Còn {size}",
+        "left": "{monthly, select, yes {{left} trong tháng này với {plan}.} other {{left} với {plan}.}}",
+        "resets": "Đặt lại {date}.",
+        "includes": "{monthly, select, yes {Gói {plan} bao gồm {amount} mỗi tháng.} other {Gói {plan} bao gồm {amount}.}}",
+        "includesBonus": "Gói {plan} bao gồm {amount}, cộng thêm {bonus, number} nhờ lời mời.",
+        "liftUnlimited": "{meter, select, dynamicCodes {không giới hạn mã} landingPages {không giới hạn trang} formResponses {không giới hạn phản hồi} storage {dung lượng lưu trữ không giới hạn} teamSeats {không giới hạn thành viên} customDomains {không giới hạn tên miền} savedThemes {không giới hạn chủ đề} oauthApps {không giới hạn ứng dụng} aiArt {không giới hạn hình ảnh} other {không giới hạn yêu cầu}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# mã} other {# mã}}} landingPages {{count, plural, one {# trang} other {# trang}}} formResponses {{count, plural, one {# phản hồi mỗi tháng} other {# phản hồi mỗi tháng}}} teamSeats {{count, plural, one {# thành viên} other {# thành viên}}} customDomains {{count, plural, one {# tên miền} other {# tên miền}}} savedThemes {{count, plural, one {# chủ đề} other {# chủ đề}}} oauthApps {{count, plural, one {# ứng dụng} other {# ứng dụng}}} aiArt {{count, plural, one {# hình ảnh mỗi tháng} other {# hình ảnh mỗi tháng}}} other {{count, plural, one {# yêu cầu mỗi tháng} other {# yêu cầu mỗi tháng}}}}",
+        "liftShared": "{lift}, dùng chung cho cả không gian làm việc",
+        "upgrade": "{meter, select, dynamicCodes {Lưu trữ một mã hoặc nâng cấp lên {plan} để có {lift}.} landingPages {Xóa một trang hoặc nâng cấp lên {plan} để có {lift}.} storage {Xóa các tệp bạn không cần nữa hoặc nâng cấp lên {plan} để có {lift}.} teamSeats {Thu hồi một lời mời đang chờ hoặc nâng cấp lên {plan} để có {lift}.} customDomains {Gỡ một tên miền hoặc nâng cấp lên {plan} để có {lift}.} savedThemes {Xóa một chủ đề hoặc nâng cấp lên {plan} để có {lift}.} oauthApps {Xóa một ứng dụng hoặc nâng cấp lên {plan} để có {lift}.} other {Nâng cấp lên {plan} để có {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Lưu trữ một mã, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} landingPages {Xóa một trang, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} storage {Xóa các tệp bạn không cần nữa, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} teamSeats {Thu hồi một lời mời đang chờ, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} customDomains {Gỡ một tên miền, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} savedThemes {Xóa một chủ đề, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} oauthApps {Xóa một ứng dụng, hoặc nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.} other {Nhờ chủ sở hữu không gian làm việc nâng cấp lên {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Lưu trữ một mã để có thêm chỗ.} landingPages {Xóa một trang để có thêm chỗ.} storage {Xóa các tệp bạn không cần nữa để có thêm chỗ.} teamSeats {Thu hồi một lời mời đang chờ để có thêm chỗ.} customDomains {Gỡ một tên miền để có thêm chỗ.} savedThemes {Xóa một chủ đề để có thêm chỗ.} oauthApps {Xóa một ứng dụng để có thêm chỗ.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Các mã hiện có vẫn tiếp tục chuyển hướng.} landingPages {Các trang hiện có vẫn hoạt động.} formResponses {Các trang vẫn hoạt động. Biểu mẫu sẽ nhận phản hồi trở lại sau khi đặt lại.} storage {Các tệp bạn đã tải lên vẫn khả dụng.} customDomains {Các tên miền đã kết nối vẫn hoạt động.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4447,12 @@
         "page": {
           "preferences": "Tùy chọn",
           "manageYourGeneralPreferencesAnd": "Quản lý các tùy chọn và cài đặt chung của bạn"
+        },
+        "soundSetting": {
+          "title": "Âm thanh",
+          "description": "Âm báo cho những thời điểm quan trọng",
+          "label": "Âm thanh",
+          "detail": "Âm báo nhẹ nhàng khi sao chép, tải xuống, lưu, thanh toán, gặp lỗi và chỉnh sửa trong Playground. Được lưu trong trình duyệt này."
         }
       },
       "account": {
@@ -6741,6 +6795,10 @@
           "exempt": "Giới hạn tạo mã tính tất cả {active, number} mã đang hoạt động ({active, number}/{limit, number}). Chỉ {counted, number} mã được tạo từ {date} mới có thể bị đóng băng và được liệt kê ở đây; {always, number} mã tạo trước đó luôn được giữ.",
           "howItWorks": "Cách hoạt động",
           "dropsAll": "Bạn có thể loại bỏ tối đa {limit, number} mã khỏi nhóm mã được giữ trong {cooldown, number} ngày tới, và một mã đã bị loại bỏ không thể được giữ lại trong {cooldown, number} ngày."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Nâng cấp",
+          "undo": "Hoàn tác"
         }
       },
       "files": {
@@ -6912,7 +6970,8 @@
           "samplesStillOnPage": "{count, plural, other {Vẫn còn # mục mẫu trên trang.}} Khách truy cập sẽ không thấy các liên kết mẫu, nhưng sẽ thấy văn bản và ảnh mẫu.",
           "editPage": "Sửa trang",
           "shortLinkCopied": "Đã sao chép liên kết rút gọn",
-          "couldntCopyTheLink": "Không thể sao chép liên kết"
+          "couldntCopyTheLink": "Không thể sao chép liên kết",
+          "meterNote": "Các trang Miễn phí và Pro hiển thị một chân trang nhỏ \"Made with QRdx\"; Business sẽ gỡ bỏ chân trang này. Các trang hiện có vẫn hoạt động trên mọi gói."
         },
         "pagesSelection": {
           "countSelected": "Đã chọn {count, number}",
@@ -6940,6 +6999,22 @@
           "upload": "Tệp tối đa {free} ở gói Miễn phí, {pro} ở gói Pro.",
           "published": "Ở gói Miễn phí, bạn có {pages, plural, other {# trang}} và tệp tối đa {free}. Gói Pro bỏ giới hạn số trang và cho phép tệp tối đa {pro}.",
           "seePro": "Xem Pro"
+        },
+        "brandingSection": {
+          "title": "Thương hiệu",
+          "footerLabel": "Không có chân trang QRdx (Business)",
+          "footerHintOff": "Trang của bạn không có chân trang QRdx.",
+          "footerHintBadge": "Các trang Miễn phí và Pro hiển thị một liên kết nhỏ \"Made with QRdx\" ở cuối trang.",
+          "footerHintKept": "Được giữ lại trên gói Pro của bạn: gói đăng ký của bạn đã bắt đầu trước khi tính năng này thuộc về Business.",
+          "removeFooter": "Gỡ chân trang với Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Logo của bạn làm biểu tượng trình duyệt và tên khi chia sẻ; không có thương hiệu QRdx ở bất cứ đâu. Liên kết Báo cáo vi phạm trung lập luôn được giữ lại.",
+          "upgrade": "White-label với Business",
+          "cssLabel": "CSS tùy chỉnh",
+          "cssHelp": "Kiểu dáng chỉ áp dụng bên trong trang của bạn. Chọn các khối bằng <code>{pattern}</code> (ví dụ: <code>{example}</code>). Không thể tải hình ảnh, phông chữ và các tệp khác từ CSS.",
+          "cssUpgrade": "Nâng cấp lên Business để dùng CSS tùy chỉnh"
         }
       },
       "settings": {
@@ -7036,7 +7111,10 @@
               "endsOn": "Kết thúc vào {date}.",
               "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những thứ mới sẽ lại được tính theo giới hạn của gói Miễn phí. Từ {freezeFromDate}, nếu bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép khi kết thúc, chỉ số mã đó được giữ lại để chỉnh sửa và đo lường, các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc. Trong thời gian dùng thử, AI art và AI chat vẫn ở mức cho phép của gói Miễn phí.",
               "buyToKeep": "Để tiếp tục dùng Pro sau đó, hãy mua tại đây."
-            }
+            },
+            "teamPlan": "Gói của không gian làm việc này lấy từ gói đăng ký của chủ sở hữu hoặc thành viên phụ trách thanh toán.",
+            "askToUpgrade": "Hãy nhờ chủ sở hữu không gian làm việc hoặc thành viên phụ trách thanh toán nâng cấp.",
+            "staticFree": "Các mã tĩnh của bạn miễn phí và không bao giờ hết hạn."
           }
         },
         "webhooks": {
@@ -7555,7 +7633,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Gói & mức sử dụng",
-        "labelUsed": "Đã dùng {label}"
+        "labelUsed": "Đã dùng {label}",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, other {Còn # giới hạn khác}}"
       },
       "mobileNav": {
         "navigation": "Điều hướng",

@@ -4030,6 +4030,54 @@
     },
     "limitDialog": {
       "limitReached": "Limit osiągnięty"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Dynamiczne kody QR} landingPages {Strony docelowe} formResponses {Odpowiedzi z formularzy w tym miesiącu} storage {Miejsce na pliki} teamSeats {Miejsca w zespole} customDomains {Własne domeny} savedThemes {Zapisane motywy} oauthApps {Aplikacje OAuth} aiArt {Obrazy AI w tym miesiącu} other {Zapytania o motyw AI w tym miesiącu}}",
+      "sharedThemes": "Udostępnione motywy",
+      "value": "{used} z {limit}",
+      "valueUnlimited": "{used} · Bez limitu",
+      "notOnPlan": "Brak w {plan}",
+      "usedNotOnPlan": "{used} · Brak w {plan}",
+      "resets": "Reset {date}",
+      "status": "{level, select, full {Limit osiągnięty} other {Limit prawie osiągnięty}}",
+      "statusSentence": "{level, select, full {Limit osiągnięty.} other {Limit prawie osiągnięty.}}",
+      "upgradeTo": "Przejdź na {plan}",
+      "thisWorkspace": "Ten obszar roboczy",
+      "notes": {
+        "archivedCodes": "Zarchiwizowane kody nie wliczają się.",
+        "perFile": "Do {size} na plik.",
+        "seats": "Członkowie plus oczekujące zaproszenia.",
+        "seatsPending": "{members, plural, one {# członek} few {# członków} many {# członków} other {# członków}}, {pending, plural, one {# oczekujący} few {# oczekujących} many {# oczekujących} other {# oczekujących}}.",
+        "countedForYou": "Liczone dla Ciebie, nie dla zespołu.",
+        "sharedByWorkspace": "Wspólne dla wszystkich w tym obszarze roboczym.",
+        "aiThemesFree": "Limit planu Darmowy odnawia się 1. dnia każdego miesiąca (UTC)."
+      },
+      "renewal": {
+        "canceled": "Anulowano. Plan pozostaje aktywny do końca tego okresu.",
+        "ends": "Kończy się {date}. Twoje kody działają dalej.",
+        "paymentFailed": "Ostatnia płatność nie przeszła. Zaktualizuj kartę w sekcji Zarządzaj rozliczeniami.",
+        "paymentFailedUntil": "Ostatnia płatność nie przeszła. {plan} pozostaje włączony do {date}. Zaktualizuj kartę w sekcji Zarządzaj rozliczeniami.",
+        "active": "Aktywny",
+        "trialEnds": "Okres próbny do {date}",
+        "renews": "{interval, select, year {Odnawia się {date} · rozliczenie roczne} month {Odnawia się {date} · rozliczenie miesięczne} other {Odnawia się {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# aktywny dynamiczny kod QR} few {# aktywne dynamiczne kody QR} many {# aktywnych dynamicznych kodów QR} other {# aktywnych dynamicznych kodów QR}}} landingPages {{count, plural, one {# hostowana strona} few {# hostowane strony} many {# hostowanych stron} other {# hostowanych stron}}} formResponses {{count, plural, one {# odpowiedź z formularza} few {# odpowiedzi z formularza} many {# odpowiedzi z formularza} other {# odpowiedzi z formularza}}} teamSeats {{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsc}}} customDomains {{count, plural, one {# własna domena} few {# własne domeny} many {# własnych domen} other {# własnych domen}}} savedThemes {{count, plural, one {# zapisany motyw} few {# zapisane motywy} many {# zapisanych motywów} other {# zapisanych motywów}}} oauthApps {{count, plural, one {# aplikacja OAuth} few {# aplikacje OAuth} many {# aplikacji OAuth} other {# aplikacji OAuth}}} aiArt {{count, plural, one {# obraz AI} few {# obrazy AI} many {# obrazów AI} other {# obrazów AI}}} other {{count, plural, one {# zapytanie o motyw AI} few {# zapytania o motyw AI} many {# zapytań o motyw AI} other {# zapytań o motyw AI}}}}",
+        "storageAmount": "{size} miejsca na pliki",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {Pozostało: # aktywny dynamiczny kod QR} few {Pozostało: # aktywne dynamiczne kody QR} many {Pozostało: # aktywnych dynamicznych kodów QR} other {Pozostało: # aktywnych dynamicznych kodów QR}}} landingPages {{count, plural, one {Pozostało: # hostowana strona} few {Pozostało: # hostowane strony} many {Pozostało: # hostowanych stron} other {Pozostało: # hostowanych stron}}} formResponses {{count, plural, one {Pozostało: # odpowiedź z formularza} few {Pozostało: # odpowiedzi z formularza} many {Pozostało: # odpowiedzi z formularza} other {Pozostało: # odpowiedzi z formularza}}} teamSeats {{count, plural, one {Pozostało: # miejsce} few {Pozostało: # miejsca} many {Pozostało: # miejsc} other {Pozostało: # miejsc}}} customDomains {{count, plural, one {Pozostało: # własna domena} few {Pozostało: # własne domeny} many {Pozostało: # własnych domen} other {Pozostało: # własnych domen}}} savedThemes {{count, plural, one {Pozostało: # zapisany motyw} few {Pozostało: # zapisane motywy} many {Pozostało: # zapisanych motywów} other {Pozostało: # zapisanych motywów}}} oauthApps {{count, plural, one {Pozostało: # aplikacja OAuth} few {Pozostało: # aplikacje OAuth} many {Pozostało: # aplikacji OAuth} other {Pozostało: # aplikacji OAuth}}} aiArt {{count, plural, one {Pozostało: # obraz AI} few {Pozostało: # obrazy AI} many {Pozostało: # obrazów AI} other {Pozostało: # obrazów AI}}} other {{count, plural, one {Pozostało: # zapytanie o motyw AI} few {Pozostało: # zapytania o motyw AI} many {Pozostało: # zapytań o motyw AI} other {Pozostało: # zapytań o motyw AI}}}}",
+        "storageLeft": "Pozostało: {size}",
+        "left": "{monthly, select, yes {{left} w tym miesiącu w planie {plan}.} other {{left} w planie {plan}.}}",
+        "resets": "Reset: {date}.",
+        "includes": "{monthly, select, yes {Plan {plan} obejmuje {amount} miesięcznie.} other {Plan {plan} obejmuje {amount}.}}",
+        "includesBonus": "Plan {plan} obejmuje {amount}, a zaproszenia dodały {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {nielimitowane kody} landingPages {nielimitowane strony} formResponses {nielimitowane odpowiedzi} storage {nielimitowaną pamięć} teamSeats {nielimitowane miejsca} customDomains {nielimitowane domeny} savedThemes {nielimitowane motywy} oauthApps {nielimitowane aplikacje} aiArt {nielimitowane obrazy} other {nielimitowane żądania}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# kod} few {# kody} many {# kodów} other {# kodu}}} landingPages {{count, plural, one {# stronę} few {# strony} many {# stron} other {# strony}}} formResponses {{count, plural, one {# odpowiedź miesięcznie} few {# odpowiedzi miesięcznie} many {# odpowiedzi miesięcznie} other {# odpowiedzi miesięcznie}}} teamSeats {{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}} customDomains {{count, plural, one {# domenę} few {# domeny} many {# domen} other {# domeny}}} savedThemes {{count, plural, one {# motyw} few {# motywy} many {# motywów} other {# motywu}}} oauthApps {{count, plural, one {# aplikację} few {# aplikacje} many {# aplikacji} other {# aplikacji}}} aiArt {{count, plural, one {# obraz miesięcznie} few {# obrazy miesięcznie} many {# obrazów miesięcznie} other {# obrazu miesięcznie}}} other {{count, plural, one {# żądanie miesięcznie} few {# żądania miesięcznie} many {# żądań miesięcznie} other {# żądania miesięcznie}}}}",
+        "liftShared": "{lift}, wspólnie dla przestrzeni roboczej",
+        "upgrade": "{meter, select, dynamicCodes {Zarchiwizuj jeden lub przejdź na plan {plan}, aby mieć {lift}.} landingPages {Usuń jedną lub przejdź na plan {plan}, aby mieć {lift}.} storage {Usuń niepotrzebne pliki lub przejdź na plan {plan}, aby mieć {lift}.} teamSeats {Cofnij oczekujące zaproszenie lub przejdź na plan {plan}, aby mieć {lift}.} customDomains {Usuń jedną lub przejdź na plan {plan}, aby mieć {lift}.} savedThemes {Usuń jeden lub przejdź na plan {plan}, aby mieć {lift}.} oauthApps {Usuń jedną lub przejdź na plan {plan}, aby mieć {lift}.} other {Przejdź na plan {plan}, aby mieć {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Zarchiwizuj jeden albo poproś właściciela przestrzeni roboczej o przejście na plan {plan}.} landingPages {Usuń jedną albo poproś właściciela przestrzeni roboczej o przejście na plan {plan}.} storage {Usuń niepotrzebne pliki albo poproś właściciela przestrzeni roboczej o przejście na plan {plan}.} teamSeats {Cofnij oczekujące zaproszenie albo poproś właściciela przestrzeni roboczej o przejście na plan {plan}.} customDomains {Usuń jedną albo poproś właściciela przestrzeni roboczej o przejście na plan {plan}.} savedThemes {Usuń jeden albo poproś właściciela przestrzeni roboczej o przejście na plan {plan}.} oauthApps {Usuń jedną albo poproś właściciela przestrzeni roboczej o przejście na plan {plan}.} other {Poproś właściciela przestrzeni roboczej o przejście na plan {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Zarchiwizuj jeden, aby zrobić miejsce.} landingPages {Usuń jedną, aby zrobić miejsce.} storage {Usuń niepotrzebne pliki, aby zrobić miejsce.} teamSeats {Cofnij oczekujące zaproszenie, aby zrobić miejsce.} customDomains {Usuń jedną, aby zrobić miejsce.} savedThemes {Usuń jeden, aby zrobić miejsce.} oauthApps {Usuń jedną, aby zrobić miejsce.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Istniejące kody nadal przekierowują.} landingPages {Istniejące strony pozostają aktywne.} formResponses {Strony pozostają aktywne. Formularze znowu przyjmują odpowiedzi po resecie.} storage {Przesłane pliki nadal są dostępne.} customDomains {Połączone domeny nadal działają.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4447,12 @@
         "page": {
           "preferences": "Preferencje",
           "manageYourGeneralPreferencesAnd": "Zarządzaj ogólnymi preferencjami i ustawieniami"
+        },
+        "soundSetting": {
+          "title": "Dźwięki",
+          "description": "Dźwięki przy ważnych zdarzeniach",
+          "label": "Dźwięki",
+          "detail": "Ciche sygnały przy kopiowaniu, pobieraniu, zapisywaniu, płatnościach, błędach i edycjach w Playground. Ustawienie zapisane w tej przeglądarce."
         }
       },
       "account": {
@@ -6741,6 +6795,10 @@
           "exempt": "Limit tworzenia obejmuje wszystkie aktywne kody: {active, number} ({active, number} z {limit, number}). Zamrozić można tylko {counted, number} kodów utworzonych od {date} i tylko one są tutaj wyświetlone; {always, number} utworzonych wcześniej jest zawsze zachowanych.",
           "howItWorks": "Jak to działa",
           "dropsAll": "W ciągu najbliższych {cooldown, number} dni możesz zwolnić z zachowanych maksymalnie {limit, number} kodów, a zwolnionego kodu nie można zachować ponownie przez {cooldown, number} dni."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Ulepsz plan",
+          "undo": "Cofnij"
         }
       },
       "files": {
@@ -6912,7 +6970,8 @@
           "samplesStillOnPage": "{count, plural, one {# przykład nadal jest na stronie.} few {# przykłady nadal są na stronie.} many {# przykładów nadal jest na stronie.} other {# przykładu nadal jest na stronie.}} Odwiedzający nigdy nie widzą przykładowych linków, ale widzą przykładowe teksty i zdjęcia.",
           "editPage": "Edytuj stronę",
           "shortLinkCopied": "Krótki link skopiowany",
-          "couldntCopyTheLink": "Nie udało się skopiować linku"
+          "couldntCopyTheLink": "Nie udało się skopiować linku",
+          "meterNote": "Strony w planach Darmowy i Pro mają małą stopkę „Made with QRdx”, a plan Business ją usuwa. Istniejące strony działają w każdym planie."
         },
         "pagesSelection": {
           "countSelected": "Zaznaczono: {count, number}",
@@ -6940,6 +6999,22 @@
           "upload": "Pliki do {free} w planie Darmowy, do {pro} w planie Pro.",
           "published": "W planie Darmowy masz {pages, plural, one {# stronę} few {# strony} many {# stron} other {# strony}} i pliki do {free}. Pro znosi limit stron i pozwala wgrywać pliki do {pro}.",
           "seePro": "Zobacz Pro"
+        },
+        "brandingSection": {
+          "title": "Branding",
+          "footerLabel": "Bez stopki QRdx (Business)",
+          "footerHintOff": "Twoja strona nie ma stopki QRdx.",
+          "footerHintBadge": "Strony w planach Darmowy i Pro mają na dole mały link „Made with QRdx”.",
+          "footerHintKept": "Zachowane w Twoim planie Pro: subskrypcja zaczęła się, zanim ta opcja trafiła do planu Business.",
+          "removeFooter": "Usuń stopkę w planie Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "Twoje logo jako ikona w przeglądarce i nazwa przy udostępnianiu; bez brandingu QRdx w jakimkolwiek miejscu. Neutralny link „Zgłoś nadużycie” zawsze pozostaje.",
+          "upgrade": "White-label w planie Business",
+          "cssLabel": "Własny CSS",
+          "cssHelp": "Style działają tylko wewnątrz Twojej strony. Wskazuj bloki za pomocą <code>{pattern}</code> (np. <code>{example}</code>). Obrazy, czcionki i inne pliki nie mogą być ładowane z CSS.",
+          "cssUpgrade": "Przejdź na Business, by użyć własnego CSS"
         }
       },
       "settings": {
@@ -7036,7 +7111,10 @@
               "endsOn": "Kończy się {date}.",
               "whenItEnds": "Gdy się skończy, Twoje kody nadal będą przekierowywać, a nowe elementy znów będą wliczane do limitów planu Darmowy. Od {freezeFromDate}, jeśli po zakończeniu masz więcej aktywnych kodów, niż obejmuje plan Darmowy, tylko tyle kodów pozostanie edytowalnych i mierzonych, a reszta zostanie zamrożona, tak jak po zakończeniu płatnego planu. Grafika AI i czat AI mają w czasie podglądu limit planu Darmowy.",
               "buyToKeep": "Aby zachować Pro po tym terminie, kup go tutaj."
-            }
+            },
+            "teamPlan": "Plan tego obszaru roboczego pochodzi z subskrypcji właściciela lub członka odpowiedzialnego za płatności.",
+            "askToUpgrade": "Poproś właściciela obszaru roboczego lub członka odpowiedzialnego za płatności o ulepszenie planu.",
+            "staticFree": "Twoje statyczne kody są darmowe i nigdy nie wygasają."
           }
         },
         "webhooks": {
@@ -7555,7 +7633,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Plan i użycie",
-        "labelUsed": "Wykorzystano: {label}"
+        "labelUsed": "Wykorzystano: {label}",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {jeszcze # limit} few {jeszcze # limity} many {jeszcze # limitów} other {jeszcze # limitu}}"
       },
       "mobileNav": {
         "navigation": "Nawigacja",

@@ -12747,6 +12747,166 @@
     "source": "6a1ca519b730",
     "status": "machine"
   },
+  "limits.meters.label": {
+    "source": "e1e3035c78a2",
+    "status": "machine"
+  },
+  "limits.meters.sharedThemes": {
+    "source": "dd4475678bf3",
+    "status": "machine"
+  },
+  "limits.meters.value": {
+    "source": "e191398f9241",
+    "status": "machine"
+  },
+  "limits.meters.valueUnlimited": {
+    "source": "56a0995285a8",
+    "status": "machine"
+  },
+  "limits.meters.notOnPlan": {
+    "source": "ca1d7f5417e3",
+    "status": "machine"
+  },
+  "limits.meters.usedNotOnPlan": {
+    "source": "f197b32dd3ac",
+    "status": "machine"
+  },
+  "limits.meters.resets": {
+    "source": "bf3c02af8965",
+    "status": "machine"
+  },
+  "limits.meters.status": {
+    "source": "c29b567bf031",
+    "status": "machine"
+  },
+  "limits.meters.statusSentence": {
+    "source": "4d4a44c74650",
+    "status": "machine"
+  },
+  "limits.meters.upgradeTo": {
+    "source": "fcc19175c100",
+    "status": "machine"
+  },
+  "limits.meters.thisWorkspace": {
+    "source": "3dd128ad70f4",
+    "status": "machine"
+  },
+  "limits.meters.notes.archivedCodes": {
+    "source": "9aaa4cbfc8f8",
+    "status": "machine"
+  },
+  "limits.meters.notes.perFile": {
+    "source": "c8efac616b62",
+    "status": "machine"
+  },
+  "limits.meters.notes.seats": {
+    "source": "fa38d12e91fe",
+    "status": "machine"
+  },
+  "limits.meters.notes.seatsPending": {
+    "source": "2e748834a86a",
+    "status": "machine"
+  },
+  "limits.meters.notes.countedForYou": {
+    "source": "6f64d196e942",
+    "status": "machine"
+  },
+  "limits.meters.notes.sharedByWorkspace": {
+    "source": "a3d54229ad94",
+    "status": "machine"
+  },
+  "limits.meters.notes.aiThemesFree": {
+    "source": "de949bccb659",
+    "status": "machine"
+  },
+  "limits.meters.renewal.canceled": {
+    "source": "4e20f8128f09",
+    "status": "machine"
+  },
+  "limits.meters.renewal.ends": {
+    "source": "edd500f13adf",
+    "status": "machine"
+  },
+  "limits.meters.renewal.paymentFailed": {
+    "source": "6595410b3bfd",
+    "status": "machine"
+  },
+  "limits.meters.renewal.paymentFailedUntil": {
+    "source": "54ea031f0820",
+    "status": "machine"
+  },
+  "limits.meters.renewal.active": {
+    "source": "92340695899b",
+    "status": "machine"
+  },
+  "limits.meters.renewal.trialEnds": {
+    "source": "75a58d319d7b",
+    "status": "machine"
+  },
+  "limits.meters.renewal.renews": {
+    "source": "ad695859316b",
+    "status": "machine"
+  },
+  "limits.meters.copy.amount": {
+    "source": "91a5c4d23ab2",
+    "status": "machine"
+  },
+  "limits.meters.copy.storageAmount": {
+    "source": "074d13784327",
+    "status": "machine"
+  },
+  "limits.meters.copy.amountLeft": {
+    "source": "b049518bfe46",
+    "status": "machine"
+  },
+  "limits.meters.copy.storageLeft": {
+    "source": "89cc1a0e6ab9",
+    "status": "machine"
+  },
+  "limits.meters.copy.left": {
+    "source": "de17701be560",
+    "status": "machine"
+  },
+  "limits.meters.copy.resets": {
+    "source": "36696bbe0a18",
+    "status": "machine"
+  },
+  "limits.meters.copy.includes": {
+    "source": "3430a872eb70",
+    "status": "machine"
+  },
+  "limits.meters.copy.includesBonus": {
+    "source": "749996af372d",
+    "status": "machine"
+  },
+  "limits.meters.copy.liftUnlimited": {
+    "source": "4ccb28613bae",
+    "status": "machine"
+  },
+  "limits.meters.copy.liftCount": {
+    "source": "95d62442baaf",
+    "status": "machine"
+  },
+  "limits.meters.copy.liftShared": {
+    "source": "d524e0135a87",
+    "status": "machine"
+  },
+  "limits.meters.copy.upgrade": {
+    "source": "b96344509b0e",
+    "status": "machine"
+  },
+  "limits.meters.copy.askOwner": {
+    "source": "a1b77e6d5d53",
+    "status": "machine"
+  },
+  "limits.meters.copy.makeRoom": {
+    "source": "6f5a3b99932f",
+    "status": "machine"
+  },
+  "limits.meters.copy.keeps": {
+    "source": "a44a85998197",
+    "status": "machine"
+  },
   "community.browseLayout.filters": {
     "source": "546ebb8eb993",
     "status": "machine"
@@ -13837,6 +13997,22 @@
   },
   "app.settings.general.page.manageYourGeneralPreferencesAnd": {
     "source": "6d546bab608f",
+    "status": "machine"
+  },
+  "app.settings.general.soundSetting.title": {
+    "source": "6f305c4b1874",
+    "status": "machine"
+  },
+  "app.settings.general.soundSetting.description": {
+    "source": "df7c96fda918",
+    "status": "machine"
+  },
+  "app.settings.general.soundSetting.label": {
+    "source": "6f305c4b1874",
+    "status": "machine"
+  },
+  "app.settings.general.soundSetting.detail": {
+    "source": "d6568ab3c62e",
     "status": "machine"
   },
   "app.settings.account.backupCodes.yourBackupCodesCouldntBe": {
@@ -22071,6 +22247,14 @@
     "source": "beb7f71b14f0",
     "status": "machine"
   },
+  "app.dashboard.codes.useOrganizeAction.upgrade": {
+    "source": "7ec0261b8e8a",
+    "status": "machine"
+  },
+  "app.dashboard.codes.useOrganizeAction.undo": {
+    "source": "a8283ade3185",
+    "status": "machine"
+  },
   "app.dashboard.files.page.fileUploadsArentAvailableYet": {
     "source": "dfb4b9f1e4c1",
     "status": "machine"
@@ -22663,6 +22847,10 @@
     "source": "6bad7bdb27b7",
     "status": "machine"
   },
+  "app.dashboard.pages.pageListControls.meterNote": {
+    "source": "03fc8bc85af4",
+    "status": "machine"
+  },
   "app.dashboard.pages.pagesSelection.countSelected": {
     "source": "1225443244be",
     "status": "machine"
@@ -22745,6 +22933,54 @@
   },
   "app.dashboard.pages.planLine.seePro": {
     "source": "5fb2bb5f2347",
+    "status": "machine"
+  },
+  "app.dashboard.pages.brandingSection.title": {
+    "source": "d417aa16da36",
+    "status": "machine"
+  },
+  "app.dashboard.pages.brandingSection.footerLabel": {
+    "source": "ed8ec06c3a40",
+    "status": "machine"
+  },
+  "app.dashboard.pages.brandingSection.footerHintOff": {
+    "source": "30ec87c5ccb4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.brandingSection.footerHintBadge": {
+    "source": "6251d10d3920",
+    "status": "machine"
+  },
+  "app.dashboard.pages.brandingSection.footerHintKept": {
+    "source": "8a9bf7376b96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.brandingSection.removeFooter": {
+    "source": "b617cc0a6395",
+    "status": "machine"
+  },
+  "app.dashboard.pages.whiteLabel.label": {
+    "source": "2498d285d2f8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.whiteLabel.hint": {
+    "source": "02ee662fa77c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.whiteLabel.upgrade": {
+    "source": "96137029ce24",
+    "status": "machine"
+  },
+  "app.dashboard.pages.whiteLabel.cssLabel": {
+    "source": "9d3b9a0e78ea",
+    "status": "machine"
+  },
+  "app.dashboard.pages.whiteLabel.cssHelp": {
+    "source": "88151835d314",
+    "status": "machine"
+  },
+  "app.dashboard.pages.whiteLabel.cssUpgrade": {
+    "source": "5c0acbda986c",
     "status": "machine"
   },
   "app.dashboard.settings.clients.page.theClientPortalIsntAvailable": {
@@ -23025,6 +23261,18 @@
   },
   "app.dashboard.settings.usage.page.proPreview.buyToKeep": {
     "source": "d7ad7e58346e",
+    "status": "machine"
+  },
+  "app.dashboard.settings.usage.page.teamPlan": {
+    "source": "782aead7acaa",
+    "status": "machine"
+  },
+  "app.dashboard.settings.usage.page.askToUpgrade": {
+    "source": "367621bce527",
+    "status": "machine"
+  },
+  "app.dashboard.settings.usage.page.staticFree": {
+    "source": "0597f9ac7c2c",
     "status": "machine"
   },
   "app.dashboard.settings.webhooks.page.webhooks": {
@@ -24749,6 +24997,14 @@
   },
   "app.shell.limitNotice.labelUsed": {
     "source": "515626cd8fe0",
+    "status": "machine"
+  },
+  "app.shell.limitNotice.line": {
+    "source": "228959acecad",
+    "status": "machine"
+  },
+  "app.shell.limitNotice.moreLimits": {
+    "source": "74a1842782a4",
     "status": "machine"
   },
   "app.shell.mobileNav.navigation": {
