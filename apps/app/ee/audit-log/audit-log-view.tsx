@@ -158,9 +158,9 @@ function Changes({ metadata }: { metadata: Record<string, unknown> }) {
           <table className="w-full text-start text-xs">
             <thead className="bg-muted/50">
               <tr>
-                <th className="px-3 py-1.5 font-medium">Field</th>
-                <th className="px-3 py-1.5 font-medium">Before</th>
-                <th className="px-3 py-1.5 font-medium">After</th>
+                <th className="px-3 py-1.5 text-start font-medium">Field</th>
+                <th className="px-3 py-1.5 text-start font-medium">Before</th>
+                <th className="px-3 py-1.5 text-start font-medium">After</th>
               </tr>
             </thead>
             <tbody>
