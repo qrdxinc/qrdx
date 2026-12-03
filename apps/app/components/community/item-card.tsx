@@ -243,14 +243,14 @@ function KitPicture({
     <>
       {card.page && (
         <div
-          className={cn("absolute top-[9%] inset-s-[47%] w-[40%]", stage.kitPage)}
+          className={cn("absolute top-[9%] left-[47%] w-[40%]", stage.kitPage)}
         >
           <LightPhone className="w-full" content={card.page.content} still />
         </div>
       )}
       <div
         className={cn(
-          "absolute top-[27%] inset-s-[10%] aspect-square w-[42%]",
+          "absolute top-[27%] left-[10%] aspect-square w-[42%]",
           stage.kitLook,
         )}
       >

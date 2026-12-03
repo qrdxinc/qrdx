@@ -99,7 +99,7 @@ export default async function WebhookDeliveriesPage({
     <div className="space-y-6">
       <Button asChild className="-ms-2" size="sm" variant="ghost">
         <Link href={list}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("webhooks")}
         </Link>
       </Button>

@@ -94,7 +94,7 @@ export async function OverviewTab({
           <Button asChild className="-my-1" size="sm" variant="ghost">
             <Link href={codeTabHref(slug, code.id, "analytics")}>
               {t("viewAnalytics")}
-              <ArrowRight />
+              <ArrowRight className="rtl:-scale-x-100" />
             </Link>
           </Button>
         }

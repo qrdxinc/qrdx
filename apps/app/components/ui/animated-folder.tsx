@@ -457,7 +457,7 @@ export function ImageLightbox({
             "opacity 300ms ease-out 150ms, transform 300ms ease-out 150ms",
         }}
       >
-        <ArrowLeft2 className="w-5 h-5" />
+        <ArrowLeft2 className="w-5 h-5 rtl:-scale-x-100" />
       </button>
 
       <button
@@ -487,7 +487,7 @@ export function ImageLightbox({
             "opacity 300ms ease-out 150ms, transform 300ms ease-out 150ms",
         }}
       >
-        <ArrowRight2 className="w-5 h-5" />
+        <ArrowRight2 className="w-5 h-5 rtl:-scale-x-100" />
       </button>
 
       <div

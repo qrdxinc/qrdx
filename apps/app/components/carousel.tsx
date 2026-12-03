@@ -46,7 +46,7 @@ const Carousel = ({ className, children, ...props }: CarouselProps) => {
             className="w-8 h-8 rounded-full bg-transparent cursor-pointer hover:scale-110 transition-all duration-300"
             onClick={() => api?.scrollPrev()}
           >
-            <ArrowLeft2 className="size-4 text-muted-foreground" />
+            <ArrowLeft2 className="size-4 text-muted-foreground rtl:-scale-x-100" />
           </button>
         </div>
       )}
@@ -57,7 +57,7 @@ const Carousel = ({ className, children, ...props }: CarouselProps) => {
             className="w-8 h-8 rounded-full bg-transparent cursor-pointer hover:scale-110 transition-all duration-300"
             onClick={() => api?.scrollNext()}
           >
-            <ArrowRight2 className="size-4 text-muted-foreground" />
+            <ArrowRight2 className="size-4 text-muted-foreground rtl:-scale-x-100" />
           </button>
         </div>
       )}

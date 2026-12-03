@@ -175,7 +175,7 @@ export function WhatsNewModal({
                   size="icon"
                   variant="ghost"
                 >
-                  <ArrowLeft2 aria-hidden className="size-4" />
+                  <ArrowLeft2 aria-hidden className="size-4 rtl:-scale-x-100" />
                 </Button>
                 <span className="text-muted-foreground min-w-12 text-center text-xs tabular-nums">
                   {t("positionOfTotal", {
@@ -191,7 +191,7 @@ export function WhatsNewModal({
                   size="icon"
                   variant="ghost"
                 >
-                  <ArrowRight2 aria-hidden className="size-4" />
+                  <ArrowRight2 aria-hidden className="size-4 rtl:-scale-x-100" />
                 </Button>
               </div>
               <div className="ms-auto flex items-center gap-2">

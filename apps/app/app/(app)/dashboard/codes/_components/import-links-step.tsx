@@ -348,7 +348,7 @@ export function LinksStep({
       <StepLayout
         footer={
           <Button onClick={onBack} size="sm" variant="ghost">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("allProviders")}
           </Button>
         }
@@ -421,7 +421,7 @@ export function LinksStep({
       footer={
         <>
           <Button onClick={onBack} size="sm" variant="ghost">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("allProviders")}
           </Button>
           <div className="flex items-center gap-3">
@@ -433,7 +433,7 @@ export function LinksStep({
               onClick={() => onContinue([...selected.values()])}
             >
               {t("previewImport")}
-              <ArrowRight />
+              <ArrowRight className="rtl:-scale-x-100" />
             </Button>
           </div>
         </>

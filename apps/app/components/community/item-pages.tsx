@@ -59,7 +59,7 @@ export function ItemPages({
           href={href(page - 1)}
           rel="prev"
         >
-          <ArrowLeft2 aria-hidden className="size-3.5" />
+          <ArrowLeft2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
           {t("previous")}
         </Link>
       ) : (
@@ -77,7 +77,7 @@ export function ItemPages({
           rel="next"
         >
           {t("next")}
-          <ArrowRight2 aria-hidden className="size-3.5" />
+          <ArrowRight2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
         </Link>
       ) : (
         <span aria-hidden className={cn(link, "invisible")}>

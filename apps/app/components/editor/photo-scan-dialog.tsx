@@ -56,7 +56,7 @@ export function PhotoScanDialog() {
               onClick={() => setOpen(false)}
             >
               {t("fullScanChecker")}
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 rtl:-scale-x-100" />
             </Link>
           </div>
         </div>

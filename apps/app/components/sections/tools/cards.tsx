@@ -142,7 +142,7 @@ export function LinkCard({
           <span className="min-w-0 text-pretty">{title}</span>
           <ArrowRight
             aria-hidden
-            className="mt-0.5 ms-auto size-3.5 shrink-0 text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
+            className="mt-0.5 ms-auto size-3.5 shrink-0 text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
           />
         </span>
         {description && (
@@ -265,7 +265,7 @@ export function SectionLink({
       {children}
       <ArrowRight
         aria-hidden
-        className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+        className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
       />
     </LocaleLink>
   );

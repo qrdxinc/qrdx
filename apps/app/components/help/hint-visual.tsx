@@ -252,7 +252,7 @@ function DestinationSwap() {
         </Tile>
         <Caption>Printed once</Caption>
       </Column>
-      <ArrowRight className="text-muted-foreground size-4 shrink-0" />
+      <ArrowRight className="text-muted-foreground size-4 shrink-0 rtl:-scale-x-100" />
       <div className="flex min-w-0 flex-col items-start gap-1.5">
         <Caption>Opens</Caption>
         <Cycle
@@ -746,7 +746,7 @@ function DownloadFormats() {
         <Column key={pane.key}>
           <div className="relative size-[104px] overflow-hidden rounded-[10px] bg-white ring-1 ring-black/5">
             <div
-              className="absolute top-0 inset-s-0 origin-top-left"
+              className="absolute top-0 left-0 origin-top-left"
               style={{ ...zoom, transform: reduced ? "scale(1)" : undefined }}
             >
               {pane.vector ? (
@@ -810,8 +810,8 @@ function PrintBleed() {
         </li>
         <li className="flex items-center gap-2">
           <span className="relative size-3 shrink-0">
-            <span className="bg-foreground/60 absolute top-0 inset-s-1.5 h-1.5 w-px" />
-            <span className="bg-foreground/60 absolute top-1.5 inset-s-0 h-px w-1.5" />
+            <span className="bg-foreground/60 absolute top-0 left-1.5 h-1.5 w-px" />
+            <span className="bg-foreground/60 absolute top-1.5 left-0 h-px w-1.5" />
           </span>
           Crop marks
         </li>
@@ -849,7 +849,7 @@ function ShareStyle() {
         <span className="bg-background text-muted-foreground rounded-full border px-2 py-0.5 text-[10px] leading-4 whitespace-nowrap">
           Style
         </span>
-        <ArrowRight className="text-muted-foreground size-4" />
+        <ArrowRight className="text-muted-foreground size-4 rtl:-scale-x-100" />
       </div>
       <Column>
         <Tile>
@@ -878,7 +878,7 @@ function AiPrompt() {
         </span>
         <Caption>Your prompt</Caption>
       </div>
-      <ArrowRight className="text-muted-foreground size-4 shrink-0" />
+      <ArrowRight className="text-muted-foreground size-4 shrink-0 rtl:-scale-x-100" />
       <Column>
         <Tile className="bg-[#fbf3e6]">
           <QRCode
@@ -1029,7 +1029,7 @@ function WebhookPayload() {
         </span>
         <Caption>Scan</Caption>
       </div>
-      <ArrowRight className="text-muted-foreground size-4 shrink-0" />
+      <ArrowRight className="text-muted-foreground size-4 shrink-0 rtl:-scale-x-100" />
       <pre className="bg-background min-w-0 rounded-lg border px-2.5 py-2 font-mono text-[9.5px] leading-[1.55] shadow-xs">
         <span className="text-muted-foreground">POST</span> your-app.com/hook
         {"\n{\n  "}

@@ -65,7 +65,7 @@ function Tile({
       </span>
       <ArrowRight2
         aria-hidden
-        className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
+        className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
       />
     </button>
   );

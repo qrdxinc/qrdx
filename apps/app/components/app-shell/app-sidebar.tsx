@@ -271,7 +271,7 @@ function AreaPanel({
                 onArea(area.back?.href ?? "", event.detail === 0)
               }
             >
-              <ArrowLeft aria-hidden className="size-4 shrink-0" />
+              <ArrowLeft aria-hidden className="size-4 shrink-0 rtl:-scale-x-100" />
             </Link>
           </RailTip>
           {!collapsed && (

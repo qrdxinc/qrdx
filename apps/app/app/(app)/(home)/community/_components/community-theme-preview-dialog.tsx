@@ -170,7 +170,7 @@ export function CommunityThemePreviewDialog({
             className="absolute -inset-s-14 top-1/2 -translate-y-1/2 rounded-full border bg-background/80 p-2 text-foreground shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-background"
             aria-label="Previous theme"
           >
-            <ArrowLeft2 className="size-5" />
+            <ArrowLeft2 className="size-5 rtl:-scale-x-100" />
           </button>
         )}
         {hasNext && (
@@ -180,7 +180,7 @@ export function CommunityThemePreviewDialog({
             className="absolute -inset-e-14 top-1/2 -translate-y-1/2 rounded-full border bg-background/80 p-2 text-foreground shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-background"
             aria-label="Next theme"
           >
-            <ArrowRight2 className="size-5" />
+            <ArrowRight2 className="size-5 rtl:-scale-x-100" />
           </button>
         )}
 
@@ -243,7 +243,7 @@ export function CommunityThemePreviewDialog({
               <div className="me-2 h-4 w-px bg-border" />
               <Button onClick={handleViewDetails} size="sm">
                 Open in Playground
-                <ArrowRight aria-hidden />
+                <ArrowRight className="rtl:-scale-x-100" aria-hidden />
               </Button>
             </div>
           </div>

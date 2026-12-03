@@ -537,7 +537,7 @@ export function NewCodeDialog({
               type="button"
               variant="outline"
             >
-              <ArrowLeft />
+              <ArrowLeft className="rtl:-scale-x-100" />
               {t("back")}
             </Button>
             <Button disabled={isPending} form="new-page-form" type="submit">

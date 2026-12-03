@@ -878,7 +878,7 @@ function MoreClients({
                 aria-label={t("back")}
                 onClick={() => onSelect(null)}
               >
-                <ArrowLeft aria-hidden className="size-4" />
+                <ArrowLeft aria-hidden className="size-4 rtl:-scale-x-100" />
               </Button>
               <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted">
                 <MoreLogo client={detail} />
@@ -903,7 +903,7 @@ function MoreClients({
                       }
                     >
                       {tc(detail.install.label)}
-                      <ArrowRight aria-hidden className="size-4" />
+                      <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
                     </a>
                   </Button>
                 </div>
@@ -1071,7 +1071,7 @@ export function McpPromptGalleryView({
                       rel="noopener noreferrer"
                     >
                       {t("tryIn", { app: tryIn.name })}
-                      <ArrowRight aria-hidden className="size-3.5" />
+                      <ArrowRight aria-hidden className="size-3.5 rtl:-scale-x-100" />
                     </a>
                   </Button>
                 )}

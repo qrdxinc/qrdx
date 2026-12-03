@@ -1351,7 +1351,7 @@ export default function CodeBuilderModal({
           type="button"
           variant="ghost"
         >
-          <ArrowLeft aria-hidden />
+          <ArrowLeft className="rtl:-scale-x-100" aria-hidden />
           {t("back")}
         </Button>
         <span className="text-sm font-medium">
@@ -1419,7 +1419,7 @@ export default function CodeBuilderModal({
           type="button"
           variant="ghost"
         >
-          <ArrowLeft aria-hidden />
+          <ArrowLeft className="rtl:-scale-x-100" aria-hidden />
           {t("back")}
         </Button>
         <div className="-mx-4 border-y">{styleBody}</div>

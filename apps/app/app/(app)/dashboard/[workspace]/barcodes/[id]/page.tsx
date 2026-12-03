@@ -53,7 +53,7 @@ export default async function BarcodePage({
       <div className="space-y-4">
         <Button asChild className="-ms-2" size="sm" variant="ghost">
           <Link href={basePath}>
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("allBarcodes")}
           </Link>
         </Button>

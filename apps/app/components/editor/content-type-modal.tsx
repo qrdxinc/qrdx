@@ -557,7 +557,7 @@ export function ContentTypeModal({
           </span>
         </span>
         {item.kind === "page" ? (
-          <ArrowRight className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
         ) : highlighted ? (
           <Kbd className="hidden shrink-0 sm:inline-flex">↵</Kbd>
         ) : null}

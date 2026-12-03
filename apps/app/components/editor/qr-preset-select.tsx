@@ -162,9 +162,9 @@ const ThemeCycleButton: React.FC<ThemeCycleButtonProps> = ({
           {...props}
         >
           {direction === "prev" ? (
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
           ) : (
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
           )}
         </Button>
       </TooltipTrigger>

@@ -179,7 +179,7 @@ function DynamicArt() {
                     : "translate-y-2 opacity-0",
                 )}
               >
-                <ArrowRight aria-hidden className="size-3" />
+                <ArrowRight aria-hidden className="size-3 rtl:-scale-x-100" />
                 {destination}
               </span>
             ))}

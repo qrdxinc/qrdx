@@ -247,7 +247,7 @@ export function ContentDialogBody({
                 type="button"
                 variant="ghost"
               >
-                <ArrowLeft className="size-4" />
+                <ArrowLeft className="size-4 rtl:-scale-x-100" />
               </Button>
               <TypeIconTile icon={META.get(view)?.icon} type={view} />
               <span className="min-w-0">

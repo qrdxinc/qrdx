@@ -80,7 +80,7 @@ export function ContentField({
         variant="outline"
       >
         {t("openTheContentTab")}
-        <ArrowRight aria-hidden className="size-4" />
+        <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
       </Button>
     </div>
   );

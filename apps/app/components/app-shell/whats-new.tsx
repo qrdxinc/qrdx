@@ -471,7 +471,7 @@ export function WhatsNewPanel({
         <Button asChild className="w-full" variant="outline">
           <Link href="/changelogs" onClick={onNavigate}>
             {t("seeAllUpdates")}
-            <ArrowRight aria-hidden />
+            <ArrowRight className="rtl:-scale-x-100" aria-hidden />
           </Link>
         </Button>
       </div>

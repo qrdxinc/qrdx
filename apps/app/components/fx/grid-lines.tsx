@@ -95,7 +95,7 @@ export function GridLines({
       {spotlight && (
         <div
           ref={spotRef}
-          className="absolute top-0 inset-s-0 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(.32,.72,0,1)] will-change-transform group-data-active/grid:opacity-100 [mask-image:radial-gradient(closest-side,black,transparent)]"
+          className="absolute top-0 left-0 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(.32,.72,0,1)] will-change-transform group-data-active/grid:opacity-100 [mask-image:radial-gradient(closest-side,black,transparent)]"
           style={{
             width: SPOT * 2,
             height: SPOT * 2,

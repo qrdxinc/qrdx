@@ -257,7 +257,7 @@ export function HangingCharacter({
     <>
       <svg
         aria-hidden
-        className="pointer-events-none absolute top-0 inset-s-0 overflow-visible text-foreground/40"
+        className="pointer-events-none absolute top-0 left-0 overflow-visible text-foreground/40"
         width="1"
         height="1"
       >
@@ -275,7 +275,7 @@ export function HangingCharacter({
         type="button"
         aria-label={label}
         className={cn(
-          "pointer-events-auto absolute top-0 inset-s-0 block origin-top select-none",
+          "pointer-events-auto absolute top-0 left-0 block origin-top select-none",
           CHARACTER_BUTTON,
           className,
         )}
@@ -293,7 +293,7 @@ export function HangingCharacter({
             name={sprite}
             width={width}
             height={height}
-            className="absolute bottom-0 inset-s-0"
+            className="absolute bottom-0 left-0"
           />
           {children}
         </span>

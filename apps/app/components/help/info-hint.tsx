@@ -219,7 +219,7 @@ export function HintCard({
             onClick={onNavigate}
           >
             Learn more
-            <ArrowRight className="size-3" />
+            <ArrowRight className="size-3 rtl:-scale-x-100" />
           </Link>
         )}
       </div>

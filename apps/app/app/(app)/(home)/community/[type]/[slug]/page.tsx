@@ -141,7 +141,7 @@ export default async function CommunityItemPage({
                 page={
                   page && (
                     <LightPhone
-                      className="absolute top-[9%] inset-s-[54%] w-[38%]"
+                      className="absolute top-[9%] left-[54%] w-[38%]"
                       content={page.content}
                       still
                     />

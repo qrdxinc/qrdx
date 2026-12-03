@@ -102,7 +102,7 @@ function ControlSection({
                     </span>
                     <ArrowRight2
                       aria-hidden
-                      className="text-muted-foreground size-4 shrink-0"
+                      className="text-muted-foreground size-4 shrink-0 rtl:-scale-x-100"
                     />
                   </button>
                 }

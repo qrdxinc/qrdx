@@ -303,7 +303,7 @@ export function IntegrationDetail({
       href="/settings/integrations"
       className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
     >
-      <ArrowLeft aria-hidden className="size-3.5" />
+      <ArrowLeft aria-hidden className="size-3.5 rtl:-scale-x-100" />
       {t("integrations")}
     </Link>
   );

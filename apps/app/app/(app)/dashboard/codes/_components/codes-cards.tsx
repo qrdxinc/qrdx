@@ -296,7 +296,7 @@ export function CodesCards({
                     <span className="flex min-w-0 flex-1 items-center gap-1 max-sm:hidden">
                       <ArrowRight
                         aria-label={t("opens")}
-                        className="size-3 shrink-0"
+                        className="size-3 shrink-0 rtl:-scale-x-100"
                       />
                       <span className="truncate">
                         {code.kind === "page"

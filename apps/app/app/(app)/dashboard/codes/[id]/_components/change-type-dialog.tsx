@@ -267,7 +267,7 @@ export function ChangeTypeDialog({
       type="button"
       variant="outline"
     >
-      <ArrowLeft />
+      <ArrowLeft className="rtl:-scale-x-100" />
       {t("back")}
     </Button>
   );

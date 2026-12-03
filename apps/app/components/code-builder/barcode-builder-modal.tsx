@@ -292,7 +292,7 @@ export default function BarcodeBuilderModal({
           type="button"
           variant="ghost"
         >
-          <ArrowLeft aria-hidden />
+          <ArrowLeft className="rtl:-scale-x-100" aria-hidden />
           {t("back")}
         </Button>
         <div className="-mx-4 space-y-5 border-y p-4">

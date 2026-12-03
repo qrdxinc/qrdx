@@ -205,7 +205,7 @@ export function IntegrationsClient({
                 </div>
                 <ArrowRight
                   aria-hidden
-                  className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                 />
               </Link>
             ))}
@@ -246,7 +246,7 @@ export function IntegrationsClient({
               className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               {t("allIntegrations")}
-              <ArrowRight aria-hidden className="size-3.5" />
+              <ArrowRight aria-hidden className="size-3.5 rtl:-scale-x-100" />
             </Link>
           </div>
           <div className="overflow-hidden rounded-xl border">
@@ -281,7 +281,7 @@ export function IntegrationsClient({
                 </div>
                 <ArrowRight
                   aria-hidden
-                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                 />
               </Link>
             ))}

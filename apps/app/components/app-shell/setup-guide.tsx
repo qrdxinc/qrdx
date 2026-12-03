@@ -155,7 +155,7 @@ function OpenTask({
         className="text-muted-foreground group-hover:text-foreground flex shrink-0 items-center gap-1 text-xs font-medium transition-colors"
       >
         {action}
-        <ArrowRight2 className="size-3" />
+        <ArrowRight2 className="size-3 rtl:-scale-x-100" />
       </span>
     </>
   );

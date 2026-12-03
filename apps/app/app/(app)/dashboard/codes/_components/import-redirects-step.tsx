@@ -135,7 +135,7 @@ export function RedirectsStep({
       footer={
         <>
           <Button disabled={busy} onClick={onBack} size="sm" variant="ghost">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("summary")}
           </Button>
           <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ export function RedirectsStep({
                     <span className="truncate line-through decoration-foreground/30">
                       {displayLink(item.from)}
                     </span>
-                    <ArrowRight3 aria-hidden className="size-3 shrink-0" />
+                    <ArrowRight3 aria-hidden className="size-3 shrink-0 rtl:-scale-x-100" />
                     <span className="truncate text-foreground">
                       {displayLink(item.to)}
                     </span>

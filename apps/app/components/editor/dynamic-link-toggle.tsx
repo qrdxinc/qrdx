@@ -278,7 +278,7 @@ export function DynamicHeldCard({
       <Button asChild size="sm" variant="outline">
         <Link href={dashboardEntry(`codes/${codeId}`)} onClick={onOpen}>
           {t("openInDashboard")}
-          <ArrowRight />
+          <ArrowRight className="rtl:-scale-x-100" />
         </Link>
       </Button>
     </div>
@@ -763,7 +763,7 @@ export function DynamicLinkToggle() {
             <Button asChild className="-ms-2.5" size="sm" variant="ghost">
               <Link href={dashboardEntry(`codes/${linked.id}`)}>
                 {t("scansSettings")}
-                <ArrowRight />
+                <ArrowRight className="rtl:-scale-x-100" />
               </Link>
             </Button>
           </div>

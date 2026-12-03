@@ -117,7 +117,7 @@ function StripLink({ link, pathname }: { link: HeaderLink; pathname: string }) {
       ) : (
         <ArrowRight
           aria-hidden
-          className="ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover/strip:translate-x-0.5 motion-reduce:transition-none"
+          className="ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover/strip:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover/strip:-translate-x-0.5"
         />
       )}
     </PanelLink>

@@ -154,7 +154,7 @@ export function FileStep({
       footer={
         <>
           <Button onClick={onBack} size="sm" variant="ghost">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("allProviders")}
           </Button>
           <Button
@@ -164,7 +164,7 @@ export function FileStep({
             {links.length > 0
               ? t("previewRows", { count: links.length })
               : t("previewImport")}
-            <ArrowRight />
+            <ArrowRight className="rtl:-scale-x-100" />
           </Button>
         </>
       }

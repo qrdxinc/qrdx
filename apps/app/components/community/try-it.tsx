@@ -41,7 +41,7 @@ export function TryIt({
         <DesignQr
           className={cn(
             "absolute",
-            page ? "top-[16%] bottom-[16%] inset-s-[7%] w-[42%]" : "inset-[11%]",
+            page ? "top-[16%] bottom-[16%] left-[7%] w-[42%]" : "inset-[11%]",
             stage.object,
           )}
           style={style}

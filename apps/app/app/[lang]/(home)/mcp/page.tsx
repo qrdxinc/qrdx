@@ -135,14 +135,14 @@ export default async function McpPage() {
             className="inline-flex items-center gap-1 font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
           >
             {t("docs")}
-            <ArrowRight2 aria-hidden className="size-3.5" />
+            <ArrowRight2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
           </Link>
           <LocaleLink
             href={playgroundHref({ open: "code", lang: "mcp" })}
             className="inline-flex items-center gap-1 font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
           >
             {t("playground")}
-            <ArrowRight2 aria-hidden className="size-3.5" />
+            <ArrowRight2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
           </LocaleLink>
         </div>
       </ToolHero>

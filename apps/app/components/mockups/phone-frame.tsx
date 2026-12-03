@@ -22,15 +22,15 @@ export function PhoneFrame({ children, className }: PhoneFrameProps) {
     >
       <span
         aria-hidden="true"
-        className="absolute top-[17%] -inset-s-[1.5%] h-[5%] w-[1.5%] rounded-s-sm bg-neutral-800 dark:bg-neutral-700"
+        className="absolute top-[17%] -left-[1.5%] h-[5%] w-[1.5%] rounded-l-sm bg-neutral-800 dark:bg-neutral-700"
       />
       <span
         aria-hidden="true"
-        className="absolute top-[24%] -inset-s-[1.5%] h-[8%] w-[1.5%] rounded-s-sm bg-neutral-800 dark:bg-neutral-700"
+        className="absolute top-[24%] -left-[1.5%] h-[8%] w-[1.5%] rounded-l-sm bg-neutral-800 dark:bg-neutral-700"
       />
       <span
         aria-hidden="true"
-        className="absolute top-[22%] -inset-e-[1.5%] h-[11%] w-[1.5%] rounded-e-sm bg-neutral-800 dark:bg-neutral-700"
+        className="absolute top-[22%] -right-[1.5%] h-[11%] w-[1.5%] rounded-r-sm bg-neutral-800 dark:bg-neutral-700"
       />
       <div
         className="relative flex size-full flex-col overflow-hidden bg-background"

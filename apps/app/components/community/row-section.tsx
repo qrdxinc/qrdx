@@ -68,7 +68,7 @@ export function RowSection({
             {t("viewAll")}
             <ArrowRight2
               aria-hidden
-              className="size-3.5 transition-transform duration-200 motion-safe:group-hover/all:translate-x-0.5"
+              className="size-3.5 transition-transform duration-200 motion-safe:group-hover/all:translate-x-0.5 rtl:-scale-x-100 rtl:motion-safe:group-hover/all:-translate-x-0.5"
             />
           </Link>
         )}

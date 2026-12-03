@@ -189,7 +189,7 @@ export function PreviewStep({
       footer={
         <>
           <Button onClick={onBack} size="sm" variant="ghost">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("back")}
           </Button>
           <div className="flex items-center gap-2">

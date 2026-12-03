@@ -700,7 +700,7 @@ export function PageEditor({
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <Button asChild size="icon" title="All pages" variant="ghost">
               <Link aria-label="All pages" href={inWorkspace("/pages")}>
-                <ArrowLeft />
+                <ArrowLeft className="rtl:-scale-x-100" />
               </Link>
             </Button>
             <h1 className="truncate text-base font-semibold">
@@ -759,13 +759,13 @@ export function PageEditor({
                   `/codes/${encodeURIComponent(switchCode.codeId)}`,
                 )}
               >
-                <ArrowLeft />
+                <ArrowLeft className="rtl:-scale-x-100" />
               </Link>
             </Button>
           ) : (
             <Button asChild size="icon" title="All pages" variant="ghost">
               <Link aria-label="All pages" href={inWorkspace("/pages")}>
-                <ArrowLeft />
+                <ArrowLeft className="rtl:-scale-x-100" />
               </Link>
             </Button>
           )}

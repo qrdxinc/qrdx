@@ -55,7 +55,7 @@ export default async function CodeNfcPage({
     <div className="space-y-6">
       <Button asChild className="-ms-2" size="sm" variant="ghost">
         <Link href={codeHref}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("backToCode")}
         </Link>
       </Button>
