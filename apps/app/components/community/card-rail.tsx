@@ -35,8 +35,10 @@ export function CardRail({
   const measure = useCallback(() => {
     const rail = ref.current;
     if (!rail) return;
-    const before = rail.scrollLeft > 4;
-    const after = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4;
+    // Right to left, scrollLeft runs from 0 down to negative numbers.
+    const scrolled = Math.abs(rail.scrollLeft);
+    const before = scrolled > 4;
+    const after = scrolled + rail.clientWidth < rail.scrollWidth - 4;
     setMore((current) =>
       current.before === before && current.after === after
         ? current
@@ -57,8 +59,9 @@ export function CardRail({
     const rail = ref.current;
     if (!rail) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const forward = getComputedStyle(rail).direction === "rtl" ? -1 : 1;
     rail.scrollBy({
-      left: direction * rail.clientWidth * 0.8,
+      left: direction * forward * rail.clientWidth * 0.8,
       behavior: still ? "auto" : "smooth",
     });
   };
@@ -115,7 +118,7 @@ function RailButton({
       tabIndex={shown ? 0 : -1}
       type="button"
     >
-      <Icon aria-hidden className="size-4" />
+      <Icon aria-hidden className="size-4 rtl:-scale-x-100" />
     </button>
   );
 }

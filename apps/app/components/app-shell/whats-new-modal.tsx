@@ -16,6 +16,7 @@ import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { ChangelogPicture } from "@/components/changelog/changelog-picture";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { ChangelogItem } from "@/lib/changelog-feed";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 
 const DAY = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -91,7 +92,11 @@ export function WhatsNewModal({
           if (target.closest("pre, input, textarea, [contenteditable]")) return;
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();
-            step(event.key === "ArrowLeft" ? -1 : 1);
+            step(
+              readingArrow(event.key, event.currentTarget) === "ArrowLeft"
+                ? -1
+                : 1,
+            );
           }
         }}
         showCloseButton={false}
@@ -191,7 +196,10 @@ export function WhatsNewModal({
                   size="icon"
                   variant="ghost"
                 >
-                  <ArrowRight2 aria-hidden className="size-4 rtl:-scale-x-100" />
+                  <ArrowRight2
+                    aria-hidden
+                    className="size-4 rtl:-scale-x-100"
+                  />
                 </Button>
               </div>
               <div className="ms-auto flex items-center gap-2">

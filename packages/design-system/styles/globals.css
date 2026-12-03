@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../components/loaders/loaders.css";
+@import "./rtl.css";
 
 @source "../**/*.{ts,tsx}";
 
@@ -13,8 +14,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+  /* --font-script: a face for letters Mona Sans doesn't have, set per
+     language by the app (Arabic: apps/app/styles/styles.css). Unset, the
+     fallback repeats the next face, so nothing changes. */
+  --font-sans:
+    var(--font-mona-sans), var(--font-script, ui-sans-serif), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display:
+    var(--font-mona-sans), var(--font-script, ui-sans-serif), ui-sans-serif,
+    system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   /* Mona Sans display is wide; -0.05em made bold headings collide. */
   --tracking-tighter: -0.035em;

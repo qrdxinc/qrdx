@@ -50,7 +50,7 @@ export function BuilderOptionBar({
       aria-label={t("options")}
       // Scrolls sideways when the buttons don't fit; the right edge fades
       // so the cut-off button reads as "more", like the catalog's chips.
-      className="flex min-w-0 gap-1.5 overflow-x-auto pe-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] [scrollbar-width:none] max-md:-mx-4 max-md:px-4"
+      className="flex min-w-0 gap-1.5 overflow-x-auto pe-6 [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,black_calc(100%-24px),transparent)] [scrollbar-width:none] max-md:-mx-4 max-md:px-4"
     >
       {offered.map((id) => {
         const Icon = OPTION_ICONS[id];

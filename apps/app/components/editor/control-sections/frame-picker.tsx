@@ -627,7 +627,7 @@ export function FramePicker({
 
         <div
           aria-label={t("filterFrames")}
-          className="no-scrollbar -mx-2.5 flex gap-0.5 overflow-x-auto px-2.5 [mask-image:linear-gradient(to_right,transparent,black_10px,black_calc(100%-16px),transparent)]"
+          className="no-scrollbar -mx-2.5 flex gap-0.5 overflow-x-auto px-2.5 [mask-image:linear-gradient(to_right,transparent,black_10px,black_calc(100%-16px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_10px,black_calc(100%-16px),transparent)]"
           ref={chipsRef}
           role="toolbar"
         >

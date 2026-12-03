@@ -46,7 +46,7 @@ export function UndoRedoButtons({
             soundEvent("forward");
           }}
         >
-          <Back className="size-4 -scale-x-100" />
+          <Back className="size-4 -scale-x-100 rtl:scale-x-100" />
         </Button>
       </TooltipWrapper>
     </div>

@@ -22,13 +22,13 @@ export function HorizontalScrollArea({
     <div className="relative w-full">
       <div
         className={cn(
-          "from-background/75 pointer-events-none absolute inset-e-0 inset-s-0 z-10 h-full bg-linear-to-r to-transparent to-10% opacity-0 transition-opacity",
+          "from-background/75 pointer-events-none absolute inset-e-0 inset-s-0 z-10 h-full bg-linear-to-r to-transparent to-10% opacity-0 transition-opacity rtl:bg-linear-to-l",
           isScrollStart ? "opacity-0" : "opacity-100",
         )}
       />
       <div
         className={cn(
-          "from-background/75 pointer-events-none absolute inset-e-0 inset-s-0 z-10 h-full bg-linear-to-l to-transparent to-10% opacity-0 transition-opacity",
+          "from-background/75 pointer-events-none absolute inset-e-0 inset-s-0 z-10 h-full bg-linear-to-l to-transparent to-10% opacity-0 transition-opacity rtl:bg-linear-to-r",
           isScrollEnd ? "opacity-0" : "opacity-100",
         )}
       />

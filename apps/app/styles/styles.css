@@ -23,6 +23,12 @@
   --fd-layout-width: 100vw;
 }
 
+/* Pages in Arabic: Noto Sans Arabic (lib/fonts.ts) for the Arabic letters,
+   after Mona Sans, which keeps Latin letters and digits. */
+:lang(ar) {
+  --font-script: var(--font-arabic);
+}
+
 /*
  * Light docs on the site's own surfaces. Fumadocs' neutral light theme is a
  * grey #f5f5f5 page with #f1f1f1 cards and #737373 muted text (4.2:1 on its

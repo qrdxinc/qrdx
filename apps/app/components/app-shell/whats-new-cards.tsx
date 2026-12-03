@@ -81,7 +81,7 @@ export function WhatsNewCards({ onNavigate }: { onNavigate?: () => void }) {
               className={cn(
                 "origin-top transition-[translate,scale,opacity] duration-300 ease-out [grid-area:1/1] motion-reduce:transition-none",
                 gone
-                  ? "-translate-x-[110%] opacity-0 duration-200 ease-in"
+                  ? "-translate-x-[110%] opacity-0 duration-200 ease-in rtl:translate-x-[110%]"
                   : DEPTH[depth],
               )}
               key={card.slug}

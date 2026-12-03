@@ -22,6 +22,7 @@ import { emitSound } from "@/components/editor/sound";
 import { seasonalPresetsFirst } from "@/components/seasonal/preset-order";
 import { DEFAULT_QR_LOGO } from "@/lib/constants";
 import { useThemeShuffle } from "@/lib/hooks/use-theme-shuffle";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 import { designQRProps } from "@/lib/qr-design/props";
 import {
   CATEGORY_LABELS,
@@ -342,7 +343,7 @@ export function ThemeGallery({ open, onOpenChange }: ThemeGalleryProps) {
       listRef.current?.querySelectorAll<HTMLElement>("[data-gallery-tile]") ??
         [],
     );
-    const next = nextTile(tiles, from, event.key);
+    const next = nextTile(tiles, from, readingArrow(event.key, from));
     if (next) {
       next.focus();
       next.scrollIntoView({ block: "nearest" });
@@ -414,7 +415,7 @@ export function ThemeGallery({ open, onOpenChange }: ThemeGalleryProps) {
 
             <div
               aria-label={t("categories")}
-              className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] sm:-mx-5 sm:px-5"
+              className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] sm:-mx-5 sm:px-5"
               role="toolbar"
             >
               {(["all", ...CATEGORIES] as const).map((id) => {

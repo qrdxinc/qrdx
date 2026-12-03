@@ -35,6 +35,7 @@ import { TYPE_MARK_LIFT, TypeMark } from "@/components/editor/type-mark";
 import { InfoHint } from "@/components/help/info-hint";
 import { useContentText } from "@/components/i18n/content-text";
 import { useLocalizeHref } from "@/components/i18n/locale-link";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 import { offeredPageTypes } from "@/lib/landing/file-page-types";
 import type { BlockIcon } from "@/lib/landing/registry";
 import { soundEvent } from "@/lib/sound/emit";
@@ -489,7 +490,7 @@ export function ContentTypeModal({
       return;
     }
     event.preventDefault();
-    const next = findNextTile(tiles(), from, event.key);
+    const next = findNextTile(tiles(), from, readingArrow(event.key, from));
     if (next) {
       next.focus();
       next.scrollIntoView({ block: "nearest" });
@@ -653,7 +654,7 @@ export function ContentTypeModal({
             {!tokens.length && (
               <nav
                 aria-label={t("categories")}
-                className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] sm:hidden"
+                className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] sm:hidden"
               >
                 {sections.map((section) => (
                   <Button

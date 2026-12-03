@@ -59,7 +59,7 @@ function DetailsBlock({ id, props, context }: BlockRenderProps<DetailsProps>) {
               key={item.id}
             >
               <dt className={cn(mutedTextClass, "shrink-0")}>{item.label}</dt>
-              <dd className="min-w-0 text-end font-medium break-words">
+              <dd className="min-w-0 text-right font-medium break-words">
                 {item.value}
               </dd>
             </div>

@@ -76,8 +76,10 @@
   outline: 2px solid var(--nav-ring);
   outline-offset: 0;
 }
+/* margin-inline also clears the primitive's physical ml-1 on the end side,
+   so right to left the chevron keeps one gap, on the text's side. */
 .trigger svg {
-  margin-inline-start: 0.25rem;
+  margin-inline: 0.25rem 0;
   width: 0.625rem;
   height: 0.625rem;
   top: 0;

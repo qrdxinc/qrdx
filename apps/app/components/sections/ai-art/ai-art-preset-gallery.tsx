@@ -112,7 +112,7 @@ export function AIArtPresetGallery({
 
       <div
         aria-label={t("styleCategories")}
-        className="-mx-1 flex gap-1 overflow-x-auto px-1 [mask-image:linear-gradient(to_right,transparent,black_8px,black_calc(100%-24px),transparent)] [scrollbar-width:none]"
+        className="-mx-1 flex gap-1 overflow-x-auto px-1 [mask-image:linear-gradient(to_right,transparent,black_8px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_8px,black_calc(100%-24px),transparent)] [scrollbar-width:none]"
         role="toolbar"
       >
         {TABS.map(({ id, label: name }) => {

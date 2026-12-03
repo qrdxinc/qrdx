@@ -145,7 +145,7 @@ function AreaRow({
             <span className="flex-1 truncate">{tc(row.label)}</span>
             <AREA_ROW_ICON
               aria-hidden
-              className="text-muted-foreground/70 size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none"
+              className="text-muted-foreground/70 size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
             />
           </>
         )}
@@ -239,8 +239,9 @@ function AreaPanel({
         open
           ? "relative"
           : "pointer-events-none absolute inset-x-0 top-0 opacity-0",
-        offset < 0 && "-translate-x-full",
-        offset > 0 && "translate-x-full",
+        // Areas before this one wait off the start side, later ones off the end.
+        offset < 0 && "-translate-x-full rtl:translate-x-full",
+        offset > 0 && "translate-x-full rtl:-translate-x-full",
       )}
       data-area-panel={area.id}
       inert={!open}
@@ -271,7 +272,10 @@ function AreaPanel({
                 onArea(area.back?.href ?? "", event.detail === 0)
               }
             >
-              <ArrowLeft aria-hidden className="size-4 shrink-0 rtl:-scale-x-100" />
+              <ArrowLeft
+                aria-hidden
+                className="size-4 shrink-0 rtl:-scale-x-100"
+              />
             </Link>
           </RailTip>
           {!collapsed && (

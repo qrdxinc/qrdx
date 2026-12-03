@@ -741,7 +741,7 @@ export function McpConnectView({
       >
         <div
           ref={scroller}
-          className="relative flex items-center gap-2 overflow-x-auto border-b px-4 py-3 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] md:[mask-image:none]"
+          className="relative flex items-center gap-2 overflow-x-auto border-b px-4 py-3 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] md:[mask-image:none]"
         >
           <TabsList aria-label={t("app")} className="h-auto shrink-0">
             {MCP_CLIENT_IDS.map((id) => (
@@ -903,7 +903,10 @@ function MoreClients({
                       }
                     >
                       {tc(detail.install.label)}
-                      <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
+                      <ArrowRight
+                        aria-hidden
+                        className="size-4 rtl:-scale-x-100"
+                      />
                     </a>
                   </Button>
                 </div>
@@ -1071,7 +1074,10 @@ export function McpPromptGalleryView({
                       rel="noopener noreferrer"
                     >
                       {t("tryIn", { app: tryIn.name })}
-                      <ArrowRight aria-hidden className="size-3.5 rtl:-scale-x-100" />
+                      <ArrowRight
+                        aria-hidden
+                        className="size-3.5 rtl:-scale-x-100"
+                      />
                     </a>
                   </Button>
                 )}

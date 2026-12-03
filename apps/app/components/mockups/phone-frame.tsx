@@ -10,10 +10,13 @@ interface PhoneFrameProps {
  * Modern phone bezel (9:19.5) that scales with its width. The screen fills
  * below a status-bar strip, so pass content that covers the area, e.g. an
  * image with `className="h-full object-cover object-top"`.
+ * Always left to right: the bezel's side buttons are drawn on fixed sides,
+ * and the screen shows hosted pages, which are left to right.
  */
 export function PhoneFrame({ children, className }: PhoneFrameProps) {
   return (
     <div
+      dir="ltr"
       className={cn(
         "relative aspect-[9/19.5] bg-neutral-900 p-[3.5%] shadow-2xl shadow-black/25 ring-1 ring-black/10 dark:bg-neutral-800 dark:ring-white/15",
         className,

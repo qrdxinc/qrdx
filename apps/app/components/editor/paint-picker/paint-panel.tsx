@@ -39,6 +39,7 @@ import {
   useState,
 } from "react";
 import { useEditableStyle } from "@/components/editor/style-scope";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 import {
   type ColorModel,
   channelsOf,
@@ -519,7 +520,7 @@ export function SwatchGrid({
       ArrowDown: 10,
       ArrowUp: -10,
     };
-    const move = moves[event.key];
+    const move = moves[readingArrow(event.key, event.currentTarget)];
     if (move) {
       event.preventDefault();
       buttons[clamp(index + move, 0, buttons.length - 1)]?.focus();

@@ -143,7 +143,7 @@ function FolderItems({
           disabled={current === folder.id}
           key={folder.id}
           onSelect={() => onPick(folder.id)}
-          style={{ paddingLeft: `${0.5 + folder.depth * 0.75}rem` }}
+          style={{ paddingInlineStart: `${0.5 + folder.depth * 0.75}rem` }}
         >
           <Folder2 aria-hidden />
           <span className="truncate">{folder.name}</span>

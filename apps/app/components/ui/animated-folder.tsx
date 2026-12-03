@@ -7,6 +7,7 @@ import { Close } from "@repo/design-system/components/icons";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowLeft2, ArrowRight2, ExportSquare } from "iconsax-reactjs";
 import { useRef, useState } from "react";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 
 interface Project {
   id: string;
@@ -307,8 +308,9 @@ export function ImageLightbox({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
       if (e.key === "Escape") handleClose();
-      if (e.key === "ArrowRight") navigateNext();
-      if (e.key === "ArrowLeft") navigatePrev();
+      const key = readingArrow(e.key, document.documentElement);
+      if (key === "ArrowRight") navigateNext();
+      if (key === "ArrowLeft") navigatePrev();
     };
 
     window.addEventListener("keydown", handleKeyDown);

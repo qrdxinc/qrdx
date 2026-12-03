@@ -70,7 +70,7 @@ export function VideoFacade({
           variant="Bold"
         />
       </span>
-      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pt-8 pb-3 text-start text-sm">
+      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pt-8 pb-3 text-left text-sm">
         {title && <span className="block font-medium">{title}</span>}
         <span className="block text-xs opacity-75">
           {fillText(text.playsFrom, { provider: providerLabel })}

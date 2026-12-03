@@ -99,12 +99,12 @@ function HoursBlock({ props, context }: BlockRenderProps<HoursProps>) {
                 className="border-t border-current/10 first:border-0"
                 key={day}
               >
-                <th className="py-1.5 pe-4 text-start font-normal" scope="row">
+                <th className="py-1.5 pr-4 text-left font-normal" scope="row">
                   {days[index] ?? day}
                 </th>
                 <td
                   className={cn(
-                    "py-1.5 text-end tabular-nums",
+                    "py-1.5 text-right tabular-nums",
                     ranges.length === 0 && mutedTextClass,
                   )}
                 >

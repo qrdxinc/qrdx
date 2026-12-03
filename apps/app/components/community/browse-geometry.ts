@@ -7,7 +7,7 @@
 export const BROWSE_ROOT = "flex min-h-[60vh] w-full";
 
 /** The sidebar, on wide screens (a sheet behind "Filters" below lg). */
-export const BROWSE_ASIDE = "hidden w-60 shrink-0 border-r lg:block";
+export const BROWSE_ASIDE = "hidden w-60 shrink-0 border-e lg:block";
 
 /** The sidebar's rows. */
 export const BROWSE_NAV = "space-y-1 p-3";

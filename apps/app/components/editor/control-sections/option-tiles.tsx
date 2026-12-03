@@ -8,6 +8,7 @@ import { SearchNormal1 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { NewTag } from "@/components/new-tag";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 import { SHAPE_CATEGORIES } from "./shape-catalog";
 import {
   offsetBeyond,
@@ -64,7 +65,12 @@ function onGridKeyDown(event: React.KeyboardEvent<HTMLElement>) {
   const index = tiles.indexOf(document.activeElement as HTMLButtonElement);
   if (index < 0) return;
   const columns = firstRowLength(tiles.map((tile) => tile.offsetTop));
-  const next = gridMove(event.key, index, tiles.length, columns);
+  const next = gridMove(
+    readingArrow(event.key, grid),
+    index,
+    tiles.length,
+    columns,
+  );
   const target = next === null ? undefined : tiles[next];
   if (target) {
     event.preventDefault();
@@ -203,7 +209,10 @@ export function OptionTile({
         // Top-right, beside the check when the tile is selected; the amber
         // dot keeps the top-left.
         <NewTag
-          className={cn("absolute top-2.5 inset-e-2.5", selected && "inset-e-6")}
+          className={cn(
+            "absolute top-2.5 inset-e-2.5",
+            selected && "inset-e-6",
+          )}
         />
       )}
     </button>
@@ -508,7 +517,7 @@ export function ShapePicker<T extends string>({
         <div
           aria-label={t("filterNoun", { noun })}
           // One line that scrolls sideways if the panel is narrow.
-          className="no-scrollbar -mx-2.5 flex gap-0.5 overflow-x-auto px-2.5 [mask-image:linear-gradient(to_right,transparent,black_10px,black_calc(100%-16px),transparent)]"
+          className="no-scrollbar -mx-2.5 flex gap-0.5 overflow-x-auto px-2.5 [mask-image:linear-gradient(to_right,transparent,black_10px,black_calc(100%-16px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_10px,black_calc(100%-16px),transparent)]"
           role="toolbar"
         >
           {[

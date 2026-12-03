@@ -267,7 +267,7 @@ export function MoveToFolderDialog({
       disabled={isPending}
       key={key}
       onClick={onClick}
-      style={{ paddingLeft: `${0.5 + depth * 1}rem` }}
+      style={{ paddingInlineStart: `${0.5 + depth * 1}rem` }}
       type="button"
     >
       {icon}

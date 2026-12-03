@@ -33,7 +33,7 @@ export function ArtLookChips({
         "flex gap-1.5",
         wrap
           ? "flex-wrap"
-          : "-mx-1 overflow-x-auto px-1 py-0.5 [mask-image:linear-gradient(to_right,transparent,black_6px,black_calc(100%-24px),transparent)] [scrollbar-width:none]",
+          : "-mx-1 overflow-x-auto px-1 py-0.5 [mask-image:linear-gradient(to_right,transparent,black_6px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_6px,black_calc(100%-24px),transparent)] [scrollbar-width:none]",
         className,
       )}
       role="toolbar"

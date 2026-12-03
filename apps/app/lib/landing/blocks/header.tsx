@@ -170,7 +170,7 @@ function HeroHeader({
       <div
         className={cn(
           "flex flex-col gap-4 px-6 pt-28 pb-8",
-          centered ? "items-center text-center" : "items-start text-start",
+          centered ? "items-center text-center" : "items-start text-left",
         )}
       >
         <Avatar
@@ -197,7 +197,7 @@ function BannerHeader({
     <header
       className={cn(
         "flex flex-col gap-3",
-        centered ? "items-center text-center" : "items-start text-start",
+        centered ? "items-center text-center" : "items-start text-left",
       )}
     >
       <div className={cn(BLEED, FLUSH_TOP_NESTED, "relative self-stretch")}>
@@ -244,7 +244,7 @@ function SplitHeader({
           src={props.cover.url}
         />
       )}
-      <div className="flex items-center gap-4 text-start">
+      <div className="flex items-center gap-4 text-left">
         <Avatar
           className="size-20 shrink-0 shadow-sm"
           context={context}
@@ -277,7 +277,7 @@ function HeaderBlock({ props, context }: BlockRenderProps<HeaderProps>) {
     <header
       className={cn(
         "flex flex-col gap-3",
-        centered ? "items-center text-center" : "items-start text-start",
+        centered ? "items-center text-center" : "items-start text-left",
       )}
     >
       {props.cover && (

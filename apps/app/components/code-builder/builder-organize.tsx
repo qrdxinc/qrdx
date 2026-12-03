@@ -74,7 +74,7 @@ export function FolderField({
           <SelectItem value={NO_FOLDER}>{t("noFolder")}</SelectItem>
           {flat.map((folder) => (
             <SelectItem key={folder.id} value={folder.id}>
-              <span style={{ paddingLeft: `${folder.depth * 0.75}rem` }}>
+              <span style={{ paddingInlineStart: `${folder.depth * 0.75}rem` }}>
                 {folder.name}
               </span>
             </SelectItem>

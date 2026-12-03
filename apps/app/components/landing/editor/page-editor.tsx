@@ -614,8 +614,10 @@ export function PageEditor({
 
   const preview = (
     // Links don't navigate in the preview; tapping a block selects it.
+    // Left to right, like the hosted page it previews (/p/<slug>).
     <div
       className="absolute inset-0 overflow-y-auto overscroll-contain"
+      dir="ltr"
       onClickCapture={(event) => {
         const target = event.target as HTMLElement;
         if (target.closest("a, button[type='submit'], form")) {

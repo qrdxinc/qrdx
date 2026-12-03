@@ -44,7 +44,7 @@ export function ClosableSuggestedPillActions({
         </Button>
       </div>
 
-      <div className="-mx-4 flex w-[calc(100%+2rem)] snap-x gap-2 overflow-x-auto scroll-px-4 px-4 pt-1 pb-2 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-32px),transparent)] [scrollbar-width:none] [&>*]:snap-start">
+      <div className="-mx-4 flex w-[calc(100%+2rem)] snap-x gap-2 overflow-x-auto scroll-px-4 px-4 pt-1 pb-2 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-32px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_16px,black_calc(100%-32px),transparent)] [scrollbar-width:none] [&>*]:snap-start">
         {Object.entries(PROMPTS).map(([key, { label, prompt, swatch }]) => (
           <PillActionButton
             key={key}

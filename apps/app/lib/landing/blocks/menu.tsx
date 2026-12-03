@@ -89,14 +89,14 @@ function MenuItemRow({ item, currency }: { item: MenuItem; currency: string }) {
           {(price || item.priceNote) && (
             <p
               className={cn(
-                "shrink-0 text-end font-medium tabular-nums",
+                "shrink-0 text-right font-medium tabular-nums",
                 item.soldOut && "line-through opacity-60",
               )}
             >
               {price}
               {item.priceNote && (
                 <span
-                  className={cn(mutedTextClass, "ms-1 text-xs font-normal")}
+                  className={cn(mutedTextClass, "ml-1 text-xs font-normal")}
                 >
                   {item.priceNote}
                 </span>
@@ -231,14 +231,14 @@ function ClassicItemRow({
           {(price || item.priceNote) && (
             <p
               className={cn(
-                "shrink-0 text-end font-medium tabular-nums",
+                "shrink-0 text-right font-medium tabular-nums",
                 item.soldOut && "line-through opacity-60",
               )}
             >
               {price}
               {item.priceNote && (
                 <span
-                  className={cn(mutedTextClass, "ms-1 text-xs font-normal")}
+                  className={cn(mutedTextClass, "ml-1 text-xs font-normal")}
                 >
                   {item.priceNote}
                 </span>

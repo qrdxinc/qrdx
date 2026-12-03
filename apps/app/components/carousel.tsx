@@ -38,9 +38,11 @@ const Carousel = ({ className, children, ...props }: CarouselProps) => {
 
   return (
     <CarouselBase setApi={setApi} {...props}>
-      <CarouselContent className="-ms-2 md:-ms-4">{children}</CarouselContent>
+      {/* Physical, like ui/carousel's own -ml-4 that it replaces (a logical
+          margin wouldn't). Nothing renders this carousel right to left. */}
+      <CarouselContent className="-ml-2 md:-ml-4">{children}</CarouselContent>
       {canScrollPrev && (
-        <div className="absolute flex items-center justify-center inset-s-0 top-1/2 w-10 h-full -translate-y-1/2 from-background to-transparent via-background/50 to-100% bg-linear-to-r">
+        <div className="absolute flex items-center justify-center inset-s-0 top-1/2 w-10 h-full -translate-y-1/2 from-background to-transparent via-background/50 to-100% bg-linear-to-r rtl:bg-linear-to-l">
           <button
             type="button"
             className="w-8 h-8 rounded-full bg-transparent cursor-pointer hover:scale-110 transition-all duration-300"
@@ -51,7 +53,7 @@ const Carousel = ({ className, children, ...props }: CarouselProps) => {
         </div>
       )}
       {canScrollNext && (
-        <div className="absolute flex items-center justify-center inset-e-0 top-1/2 w-10 h-full -translate-y-1/2 from-background to-transparent via-background/50 to-100% bg-linear-to-l">
+        <div className="absolute flex items-center justify-center inset-e-0 top-1/2 w-10 h-full -translate-y-1/2 from-background to-transparent via-background/50 to-100% bg-linear-to-l rtl:bg-linear-to-r">
           <button
             type="button"
             className="w-8 h-8 rounded-full bg-transparent cursor-pointer hover:scale-110 transition-all duration-300"

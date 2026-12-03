@@ -144,7 +144,7 @@ export function CodesHeader({
                         )}
                         href={to(folder.id)}
                         style={{
-                          paddingLeft: `${0.5 + folder.depth * 0.875}rem`,
+                          paddingInlineStart: `${0.5 + folder.depth * 0.875}rem`,
                         }}
                       >
                         <Folder2 aria-hidden />

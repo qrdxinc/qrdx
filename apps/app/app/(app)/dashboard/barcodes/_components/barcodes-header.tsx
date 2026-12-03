@@ -97,7 +97,7 @@ export function BarcodesHeader({
                       <Link
                         href={to(folder.id)}
                         style={{
-                          paddingLeft: `${0.5 + folder.depth * 0.75}rem`,
+                          paddingInlineStart: `${0.5 + folder.depth * 0.75}rem`,
                         }}
                       >
                         <Folder2 aria-hidden />

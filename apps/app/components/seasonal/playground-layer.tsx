@@ -177,7 +177,7 @@ function SeasonChips({
   return (
     <div
       ref={chipsRef}
-      className="pointer-events-auto absolute top-2 inset-s-2 flex max-w-[calc(100%-1rem)] items-center gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] [scrollbar-width:none]"
+      className="pointer-events-auto absolute top-2 inset-s-2 flex max-w-[calc(100%-1rem)] items-center gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,black_calc(100%-24px),transparent)] [scrollbar-width:none]"
     >
       <span className="flex shrink-0 items-center gap-1.5 pe-1 ps-1 text-xs text-muted-foreground">
         {config.icon}
@@ -314,7 +314,7 @@ function CanvasLayers({
           <SeasonChips season={season} chipsRef={chipsRef} />
           {season === "halloween" && (
             <>
-              <SpiderWeb className="absolute top-0 inset-e-0 size-11 -scale-x-100 text-foreground/15" />
+              <SpiderWeb className="absolute top-0 inset-e-0 size-11 -scale-x-100 text-foreground/15 rtl:scale-x-100" />
               <FloatGhost placement={ghostPlacement} size={40} />
               <SittingCat
                 stage={front}
