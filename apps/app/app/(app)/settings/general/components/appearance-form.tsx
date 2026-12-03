@@ -93,9 +93,10 @@ export function AppearanceForm() {
                   isSelected && "bg-muted ring-2 ring-primary",
                 )}
               >
-                {/* Selected indicator */}
+                {/* Selected indicator, above the drawing (which is transformed
+                    right to left) */}
                 {isSelected && (
-                  <div className="absolute inset-e-1.5 top-1.5 flex h-5 w-5 sm:inset-e-3 sm:top-3 items-center justify-center rounded-full bg-primary">
+                  <div className="absolute inset-e-1.5 top-1.5 z-10 flex h-5 w-5 sm:inset-e-3 sm:top-3 items-center justify-center rounded-full bg-primary">
                     <Tick className="h-3 w-3 text-primary-foreground" />
                   </div>
                 )}
