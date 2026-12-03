@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { newItemId } from "@/components/landing/block-kit";
 import { SwitchField, TextField } from "@/components/landing/editor/fields";
@@ -23,36 +24,37 @@ export function AudioEditor({
   onChange,
   context,
 }: BlockEditorProps<AudioBlockProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.audioEditor");
   const set = (patch: Partial<AudioBlockProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional, e.g. New EP"
+        placeholder={t("optionalEGNewEp")}
         value={value.title}
       />
       <TextField
-        label="Description"
+        label={t("description")}
         maxLength={500}
         multiline
         onChange={(description) => set({ description })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         rows={2}
         value={value.description}
       />
       <FileSourceField
         kind="image"
-        label="Cover image"
+        label={t("coverImage")}
         linkPlaceholder="https://example.com/cover.jpg"
         onChange={(cover) => set({ cover })}
         storageEnabled={context.storageEnabled}
         value={value.cover}
       />
       <div className="space-y-1.5">
-        <p className="font-medium text-xs">Tracks</p>
+        <p className="font-medium text-xs">{t("tracks")}</p>
         <SourceListEditor<AudioTrack>
           createItem={(source, file) => ({
             id: newItemId(),
@@ -69,16 +71,16 @@ export function AudioEditor({
           renderItem={(track, update) => (
             <div className="grid gap-3 sm:grid-cols-2">
               <TextField
-                label="Track title"
+                label={t("trackTitle")}
                 maxLength={120}
                 onChange={(title) => update({ title })}
                 value={track.title}
               />
               <TextField
-                label="Artist"
+                label={t("artist")}
                 maxLength={120}
                 onChange={(artist) => update({ artist })}
-                placeholder="Optional"
+                placeholder={t("optional")}
                 value={track.artist}
               />
             </div>
@@ -88,7 +90,7 @@ export function AudioEditor({
       </div>
       <SwitchField
         checked={value.allowDownload}
-        label="Download button"
+        label={t("downloadButton")}
         onChange={(allowDownload) => set({ allowDownload })}
       />
     </div>

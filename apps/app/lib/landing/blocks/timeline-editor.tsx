@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { newItemId } from "@/components/landing/block-kit";
 import { ListEditor, TextField } from "@/components/landing/editor/fields";
@@ -13,19 +14,20 @@ export function TimelineEditor({
   value,
   onChange,
 }: BlockEditorProps<TimelineProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.timelineEditor");
   const set = (patch: Partial<TimelineProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Heading"
+        label={t("heading")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional, e.g. Experience"
+        placeholder={t("optionalEGExperience")}
         value={value.title}
       />
       <ListEditor<TimelineItem>
-        addLabel="Add entry"
+        addLabel={t("addEntry")}
         create={() => ({
           id: newItemId(),
           when: "",
@@ -33,7 +35,7 @@ export function TimelineEditor({
           place: "",
           note: "",
         })}
-        itemLabel={(item, index) => item.title || `Entry ${index + 1}`}
+        itemLabel={(item, index) => item.title || t("entryN", { n: String(index + 1) })}
         items={value.items}
         max={MAX_TIMELINE_ITEMS}
         onChange={(items) => set({ items })}
@@ -41,33 +43,33 @@ export function TimelineEditor({
           <div className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <TextField
-                label="When"
+                label={t("when")}
                 maxLength={40}
                 onChange={(when) => update({ when })}
-                placeholder="2021 – now, or 4:00 pm"
+                placeholder={t("n2021NowOr400")}
                 value={item.when}
               />
               <TextField
-                label="Title"
+                label={t("title")}
                 maxLength={120}
                 onChange={(title) => update({ title })}
-                placeholder="Senior designer, or Ceremony"
+                placeholder={t("seniorDesignerOrCeremony")}
                 value={item.title}
               />
             </div>
             <TextField
-              label="Where"
+              label={t("where")}
               maxLength={120}
               onChange={(place) => update({ place })}
-              placeholder="Optional: a company, a school, a room"
+              placeholder={t("optionalACompanyASchool")}
               value={item.place}
             />
             <TextField
-              label="Note"
+              label={t("note")}
               maxLength={500}
               multiline
               onChange={(note) => update({ note })}
-              placeholder="Optional"
+              placeholder={t("optional")}
               rows={2}
               value={item.note}
             />

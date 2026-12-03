@@ -5,6 +5,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { Copy, Gps as LocateFixed, Add as Plus } from "iconsax-reactjs";
+import { useTranslations } from "next-intl";
 import { useId, useMemo } from "react";
 import { FieldRow, TextField } from "@/components/landing/editor/fields";
 import { WEEKDAYS } from "@/components/landing/opening-hours";
@@ -15,6 +16,7 @@ import type { HoursProps } from "./hours";
 type Day = HoursProps["days"][number];
 
 export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.hoursEditor");
   const set = (patch: Partial<HoursProps>) => onChange({ ...value, ...patch });
   const zoneId = useId();
   const listId = useId();
@@ -29,15 +31,15 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
   return (
     <div className="space-y-4">
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={80}
         onChange={(title) => set({ title })}
         value={value.title}
       />
       <FieldRow
-        hint="Used for the Open now badge. Leave empty to hide it."
+        hint={t("usedForTheOpenNow")}
         htmlFor={zoneId}
-        label="Time zone"
+        label={t("timeZone")}
       >
         <div className="flex gap-2">
           <Input
@@ -45,7 +47,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
             list={listId}
             maxLength={64}
             onChange={(event) => set({ timezone: event.target.value })}
-            placeholder="Europe/Berlin"
+            placeholder={t("europeBerlin")}
             value={value.timezone}
           />
           <Button
@@ -55,12 +57,12 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
               })
             }
             size="sm"
-            title="Use my time zone"
+            title={t("useMyTimeZone")}
             type="button"
             variant="outline"
           >
             <LocateFixed />
-            Mine
+            {t("mine")}
           </Button>
         </div>
         <datalist id={listId}>
@@ -78,7 +80,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
             <div className="space-y-2 rounded-md border p-2.5" key={name}>
               <div className="flex items-center gap-2">
                 <Switch
-                  aria-label={`Open on ${name}`}
+                  aria-label={t("openOnName", { name })}
                   checked={open}
                   onCheckedChange={(checked) =>
                     setDay(index, {
@@ -90,11 +92,15 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
                 />
                 <span className="flex-1 text-sm font-medium">{name}</span>
                 {!open && (
-                  <span className="text-muted-foreground text-xs">Closed</span>
+                  <span className="text-muted-foreground text-xs">
+                    {t("closed")}
+                  </span>
                 )}
                 {index > 0 && (
                   <Button
-                    aria-label={`Copy hours from ${WEEKDAYS[index - 1]}`}
+                    aria-label={t("copyHoursFromValue", {
+                      value: WEEKDAYS[index - 1],
+                    })}
                     className="size-7"
                     onClick={() =>
                       setDay(
@@ -103,7 +109,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
                       )
                     }
                     size="icon"
-                    title="Same as the day before"
+                    title={t("sameAsTheDayBefore")}
                     type="button"
                     variant="ghost"
                   >
@@ -114,7 +120,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
               {day.ranges.map((range, rangeIndex) => (
                 <div className="flex items-center gap-2 ps-10" key={rangeIndex}>
                   <Input
-                    aria-label={`${name} opens`}
+                    aria-label={t("nameOpens", { name })}
                     className="h-8"
                     onChange={(event) =>
                       setDay(index, {
@@ -128,9 +134,11 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
                     type="time"
                     value={range.open}
                   />
-                  <span className="text-muted-foreground text-xs">to</span>
+                  <span className="text-muted-foreground text-xs">
+                    {t("to")}
+                  </span>
                   <Input
-                    aria-label={`${name} closes`}
+                    aria-label={t("nameCloses", { name })}
                     className="h-8"
                     onChange={(event) =>
                       setDay(index, {
@@ -145,7 +153,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
                     value={range.close}
                   />
                   <Button
-                    aria-label="Remove these hours"
+                    aria-label={t("removeTheseHours")}
                     className="size-7"
                     onClick={() =>
                       setDay(index, {
@@ -176,7 +184,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
                   variant="ghost"
                 >
                   <Plus />
-                  Add hours
+                  {t("addHours")}
                 </Button>
               )}
             </div>
@@ -184,10 +192,10 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
         })}
       </div>
       <TextField
-        label="Note"
+        label={t("note")}
         maxLength={200}
         onChange={(note) => set({ note })}
-        placeholder="Optional, e.g. Closed on public holidays"
+        placeholder={t("optionalEGClosedOn")}
         value={value.note}
       />
     </div>

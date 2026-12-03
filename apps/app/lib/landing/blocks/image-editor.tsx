@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import {
   ChoiceField,
@@ -14,34 +15,35 @@ export function ImageEditor({
   value,
   onChange,
 }: BlockEditorProps<ImageBlockProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.imageEditor");
   const set = (patch: Partial<ImageBlockProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <ImageField
-        label="Image"
+        label={t("image")}
         onChange={(image) => set({ image })}
         value={value.image}
       />
       <TextField
-        label="Caption"
+        label={t("caption")}
         maxLength={200}
         onChange={(caption) => set({ caption })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         value={value.caption}
       />
       <UrlField
         allowActions
-        hint="Optional: open a page when the image is tapped."
-        label="Link"
+        hint={t("optionalOpenAPageWhen")}
+        label={t("link")}
         onChange={(link) => set({ link })}
         value={value.link}
       />
       <ChoiceField
-        label="Shape"
+        label={t("shape")}
         onChange={(aspect) => set({ aspect })}
         options={[
-          { value: "auto", label: "Original" },
+          { value: "auto", label: t("original") },
           { value: "square", label: "1:1" },
           { value: "landscape", label: "16:9" },
           { value: "portrait", label: "4:5" },
@@ -50,7 +52,7 @@ export function ImageEditor({
       />
       <SwitchField
         checked={value.rounded}
-        label="Rounded corners"
+        label={t("roundedCorners")}
         onChange={(rounded) => set({ rounded })}
       />
     </div>

@@ -34,6 +34,8 @@ export const CODE_BUILDER_NAMESPACES = [
   "app.dashboard.pages.whiteLabel",
   "app.dashboard.pages.pageSettingsEditor",
   "app.dashboard.pages.fields",
+  // Each block's own editor panel (lib/landing/blocks/*-editor.tsx).
+  "app.dashboard.pages.blockEditors",
 ] as const;
 
 /** The whole editor: /playground, shared theme links, the dashboard. */

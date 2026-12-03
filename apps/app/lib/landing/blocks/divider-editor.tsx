@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { ChoiceField, TextField } from "@/components/landing/editor/fields";
 import type { BlockEditorProps } from "../registry";
@@ -8,24 +9,25 @@ export function DividerEditor({
   value,
   onChange,
 }: BlockEditorProps<DividerProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.dividerEditor");
   return (
     <div className="space-y-4">
       <ChoiceField
-        label="Line"
+        label={t("line")}
         onChange={(style) => onChange({ ...value, style })}
         options={[
-          { value: "solid", label: "Solid" },
-          { value: "dashed", label: "Dashed" },
-          { value: "dotted", label: "Dotted" },
-          { value: "ornament", label: "Ornament" },
+          { value: "solid", label: t("solid") },
+          { value: "dashed", label: t("dashed") },
+          { value: "dotted", label: t("dotted") },
+          { value: "ornament", label: t("ornament") },
         ]}
         value={value.style}
       />
       <TextField
-        label="Label"
+        label={t("label")}
         maxLength={40}
         onChange={(label) => onChange({ ...value, label })}
-        placeholder="Optional, e.g. Follow us"
+        placeholder={t("optionalEGFollowUs")}
         value={value.label}
       />
     </div>
