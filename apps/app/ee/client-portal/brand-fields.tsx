@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 // One brand's name, logo and accent color (agency tools): a client brand
 // for shared stats pages, or the workspace's client-portal branding. The
@@ -117,6 +118,7 @@ export function BrandFields({
   nameLabel?: string;
   disabled?: boolean;
 }) {
+  const t = useTranslations("app.dashboard.settings.clients.brandFields");
   const id = useId();
   const canUpload = useAvailability().has("fileStorage");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -240,7 +242,7 @@ export function BrandFields({
       </div>
 
       <div className="space-y-2">
-        <Label>Logo</Label>
+        <Label>{t("logo")}</Label>
         <div className="flex flex-wrap items-center gap-3">
           <BrandTile
             accent={normalizeAccent(accent)}
@@ -268,7 +270,7 @@ export function BrandFields({
                   variant="outline"
                 >
                   <GalleryEdit aria-hidden />
-                  {shownLogo ? "Change" : "Upload"}
+                  {shownLogo ? t("change") : t("upload")}
                 </Button>
               </>
             )}
@@ -281,7 +283,7 @@ export function BrandFields({
               variant="ghost"
             >
               <Link21 aria-hidden />
-              Image URL
+              {t("imageUrl")}
             </Button>
             {shownLogo && (
               <Button
@@ -292,7 +294,7 @@ export function BrandFields({
                 variant="ghost"
               >
                 <CloseCircle aria-hidden />
-                Remove
+                {t("remove")}
               </Button>
             )}
           </div>
@@ -300,7 +302,7 @@ export function BrandFields({
         {urlOpen && (
           <div className="flex flex-col gap-2 sm:flex-row">
             <Input
-              aria-label="Logo image URL"
+              aria-label={t("logoImageUrl")}
               autoComplete="off"
               disabled={off}
               inputMode="url"
@@ -323,18 +325,18 @@ export function BrandFields({
               type="button"
               variant="outline"
             >
-              Use
+              {t("use")}
             </Button>
           </div>
         )}
         <p className="text-muted-foreground text-xs">
-          Square works best.
-          {canUpload ? " Uploads are cropped to a square." : ""}
+          {t("squareWorksBest")}
+          {canUpload && <> {t("uploadsAreCroppedToA")}</>}
         </p>
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor={`${id}-accent`}>Accent color</Label>
+        <Label htmlFor={`${id}-accent`}>{t("accentColor")}</Label>
         <div className="flex items-center gap-2">
           <span
             className={cn(
@@ -349,7 +351,7 @@ export function BrandFields({
             }
           >
             <input
-              aria-label="Pick the accent color"
+              aria-label={t("pickTheAccentColor")}
               className="absolute inset-0 size-full cursor-pointer opacity-0"
               disabled={off}
               onChange={(event) => {
@@ -374,13 +376,13 @@ export function BrandFields({
               const next = normalizeAccent(event.target.value);
               setAccent(next ?? "");
             }}
-            placeholder="None"
+            placeholder={t("none")}
             spellCheck={false}
             value={accentText}
           />
           {accentText && (
             <Button
-              aria-label="No accent color"
+              aria-label={t("noAccentColor")}
               disabled={off}
               onClick={() => {
                 setAccent("");
@@ -395,8 +397,7 @@ export function BrandFields({
           )}
         </div>
         <p className="text-muted-foreground text-xs">
-          Used sparingly: the chart and the logo tile. Leave it empty to stay
-          monochrome.
+          {t("usedSparinglyTheChartAnd")}
         </p>
       </div>
 
@@ -415,7 +416,7 @@ export function BrandFields({
             type="button"
             variant="ghost"
           >
-            Cancel
+            {t("cancel")}
           </Button>
         )}
         <Button disabled={off} size="sm" type="submit">

@@ -8084,6 +8084,74 @@
             "clientPortal": "Client portal",
             "openThePortal": "Open the portal",
             "portalLinkCopied": "Portal link copied"
+          },
+          "statsBrandingSection": {
+            "clientBranding": "Client branding",
+            "seePlans": "See plans",
+            "noClientBranding": "No client branding",
+            "newClientBrand": "New client brand…",
+            "deleteNameEveryPageThat": "Delete {name}? Every page that shows it goes back to plain.",
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "linkAddress": "Link address",
+            "qrdxsAddress": "QRdx's address",
+            "verifyADomainInSettings": "Verify a domain in <link>Settings → Domains</link> to serve this page on it.",
+            "editName": "Edit {name}",
+            "deleteName": "Delete {name}",
+            "showAClientsNameLogo": "Show a client's name, logo and color instead of QRdx. The page carries no QRdx mark.",
+            "showAClientsNameLogo2": "Show a client's name, logo and color instead of QRdx. A small \"Made with QRdx\" stays at the bottom."
+          },
+          "brandFields": {
+            "logo": "Logo",
+            "imageUrl": "Image URL",
+            "remove": "Remove",
+            "use": "Use",
+            "squareWorksBest": "Square works best.",
+            "accentColor": "Accent color",
+            "usedSparinglyTheChartAnd": "Used sparingly: the chart and the logo tile. Leave it empty to stay monochrome.",
+            "cancel": "Cancel",
+            "logoImageUrl": "Logo image URL",
+            "pickTheAccentColor": "Pick the accent color",
+            "none": "None",
+            "noAccentColor": "No accent color",
+            "change": "Change",
+            "upload": "Upload",
+            "uploadsAreCroppedToA": "Uploads are cropped to a square."
+          },
+          "portalClientsManager": {
+            "noFoldersYetMakeOne": "No folders yet. Make one in Codes, put the client's codes in it, then share it here.",
+            "folders": "Folders",
+            "remove": "Remove",
+            "cancel": "Cancel",
+            "saveFolders": "Save folders",
+            "removeEmailTheyLoseAccess": "Remove {email}? They lose access at once.",
+            "clientsEmail": "Client's email",
+            "nameOptional": "Name (optional)",
+            "foldersTheySee": "Folders they see",
+            "onlyTheFoldersYouTick": "Only the folders you tick. Subfolders aren't included unless you tick them too.",
+            "inviteClient": "Invite client",
+            "clients": "Clients",
+            "noClientsYetInviteOne": "No clients yet. Invite one above.",
+            "removeEmail": "Remove {email}",
+            "nameClientCom": "name@client.com",
+            "clientOrCompanyName": "Client or company name",
+            "joinedAcceptedat": "Joined {acceptedAt}",
+            "invited": "Invited",
+            "seesValue": "Sees {value}",
+            "noFoldersSharedTheySee": "No folders shared: they see an empty portal.",
+            "valueSeesTheChangeOn": "{value} sees the change on their next page.",
+            "emailCanNoLongerOpen": "{email} can no longer open the portal.",
+            "weEmailedEmailThePortal": "We emailed {email} the portal link.",
+            "emailIsntSetUpOn": "Email isn't set up on this server: send them the portal link yourself.",
+            "foldersUpdated": "Folders updated",
+            "clientRemoved": "Client removed",
+            "invitationSent": "Invitation sent",
+            "clientAdded": "Client added"
+          },
+          "portalBrandingForm": {
+            "accentAccent": "Accent {accent}",
+            "noAccentColor": "No accent color",
+            "portalBrandingSaved": "Portal branding saved"
           }
         },
         "developers": {
@@ -8991,7 +9059,8 @@
       "joinWorkspace": "Join a workspace",
       "teamInvitation": "Team invitation",
       "authorizeApp": "Authorize app",
-      "dynamicQrCodes": "Dynamic QR codes"
+      "dynamicQrCodes": "Dynamic QR codes",
+      "clientPortal": "Client portal"
     }
   },
   "workspaceActions": {
