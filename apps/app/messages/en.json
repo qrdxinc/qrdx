@@ -5523,7 +5523,8 @@
           "noKlaviyoLists": "This Klaviyo account has no lists yet. Create one in Klaviyo, then come back to pick it.",
           "klaviyoListHelp": "People who tick the consent checkbox are subscribed to this list, and the list's own opt-in setting decides whether Klaviyo first asks them to confirm by email. Forms without a consent checkbox mapped create or update profiles and subscribe nobody. People who unsubscribed are never re-subscribed.",
           "klaviyoCustomPropertyHelp": "A question sent as a custom property is named by its label, so renaming the question later starts a new property in Klaviyo. A phone number that isn't in international format (a + and the country code) is kept as a custom property too.",
-          "couldntLoadKlaviyoLists": "Couldn't load your Klaviyo lists."
+          "couldntLoadKlaviyoLists": "Couldn't load your Klaviyo lists.",
+          "klaviyoListMissing": "QRdx can't find the list this sync uses in your Klaviyo account. It may have been deleted in Klaviyo: pick another list, then save."
         },
         "segmentPanel": {
           "title": "Send to Segment",

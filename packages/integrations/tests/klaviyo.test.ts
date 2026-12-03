@@ -617,6 +617,169 @@ describe("Klaviyo client", () => {
     );
   });
 
+  describe("a 400 from Bulk Subscribe (Klaviyo's answer for a deleted list, seen live)", () => {
+    const LIST_GONE =
+      "Klaviyo: the list QRdx subscribes people to no longer exists; pick another list, then retry";
+    /** A 400 from Klaviyo whose error objects name the list's id. */
+    const listError = (status: number) =>
+      json(
+        {
+          errors: [
+            {
+              id: "1f3c8f6e-2b7a-4d41-9c55-0d8e4f3a7b21",
+              status,
+              code: "invalid",
+              title: "Invalid input.",
+              detail: `A list with id ${LIST} does not exist.`,
+              source: { parameter: "id" },
+            },
+          ],
+        },
+        status
+      );
+    const quiet = () =>
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+    it("asks Get List, and says the list is gone when it answers 404", async () => {
+      quiet();
+      const { calls } = mockFetch(
+        klaviyoError(400, "invalid", "/data/relationships/list/data/id"),
+        klaviyoError(404, "not_found")
+      );
+      const error = (await rejection(
+        client().subscribeToList(LIST, ["ada@example.com"])
+      )) as IntegrationApiError;
+      expect(describeSyncError(error)).toBe(LIST_GONE);
+      expect(error.code).toBe("not_found");
+      // Needs the person: not retried on its own
+      expect(isRetryableSyncError(error)).toBe(false);
+      expect(calls).toHaveLength(2);
+      const lookup = new URL(calls[1]?.url ?? "");
+      expect(calls[1]?.method).toBe("GET");
+      expect(lookup.origin + lookup.pathname).toBe(`${API}/lists/${LIST}`);
+      expect(lookup.searchParams.get("fields[list]")).toBe("name");
+      expect(calls[1]?.headers.revision).toBe(KLAVIYO_REVISION);
+      expect(calls[1]?.headers.authorization).toBe(`Bearer ${TOKEN}`);
+    });
+
+    it("also when Get List answers 400 about the list's id", async () => {
+      quiet();
+      mockFetch(klaviyoError(400, "invalid"), listError(400));
+      const error = (await rejection(
+        client().subscribeToList(LIST, ["ada@example.com"])
+      )) as IntegrationApiError;
+      expect(describeSyncError(error)).toBe(LIST_GONE);
+    });
+
+    it("also when Get List answers 410", async () => {
+      quiet();
+      mockFetch(klaviyoError(400, "invalid"), klaviyoError(410, "gone"));
+      const error = (await rejection(
+        client().subscribeToList(LIST, ["ada@example.com"])
+      )) as IntegrationApiError;
+      expect(describeSyncError(error)).toBe(LIST_GONE);
+    });
+
+    it("keeps the generic error when the list is still there", async () => {
+      quiet();
+      mockFetch(
+        klaviyoError(400, "invalid", "/data/attributes/profiles"),
+        json({
+          data: {
+            type: "list",
+            id: LIST,
+            attributes: { name: "Newsletter" },
+          },
+        })
+      );
+      const error = (await rejection(
+        client().subscribeToList(LIST, ["ada@example.com"])
+      )) as IntegrationApiError;
+      expect(error.code).toBe("bad_request");
+      expect(error.status).toBe(400);
+      expect(describeSyncError(error)).not.toBe(LIST_GONE);
+    });
+
+    it.each([
+      ["another 400", () => klaviyoError(400, "invalid")],
+      ["a 401", () => klaviyoError(401, "not_authenticated")],
+      ["a 403", () => klaviyoError(403, "permission_denied")],
+      ["a 500", () => klaviyoError(500, "error")],
+      ["a network failure", () => new TypeError("fetch failed")],
+    ])(
+      "keeps the generic error when Get List answers with %s",
+      async (_case, answer) => {
+        quiet();
+        mockFetch(klaviyoError(400, "invalid"), answer());
+        const error = (await rejection(
+          client().subscribeToList(LIST, ["ada@example.com"])
+        )) as IntegrationApiError;
+        expect(error.code).toBe("bad_request");
+        expect(describeSyncError(error)).not.toBe(LIST_GONE);
+      }
+    );
+
+    it("doesn't ask Get List after other refusals", async () => {
+      const { calls } = mockFetch(klaviyoError(403, "permission_denied"));
+      await rejection(client().subscribeToList(LIST, ["ada@example.com"]));
+      expect(calls).toHaveLength(1);
+    });
+
+    it("logs Klaviyo's error objects without emails, numbers, profiles or the token", async () => {
+      const log = quiet();
+      mockFetch(
+        json(
+          {
+            errors: [
+              {
+                id: "67ed6dbb-1f1c-4a8c-a5b6-7ac2d6e6a0f3",
+                status: 400,
+                code: "invalid",
+                title: "Invalid input for ada@example.com.",
+                detail:
+                  "The value ada@example.com +15005550006 is not valid for list Y6nRLr.",
+                source: { pointer: "/data/relationships/list/data/id" },
+                meta: { email: "ada@example.com" },
+              },
+              {
+                status: 400,
+                code: "invalid",
+                title: "Unknown handle @ada",
+                detail: "Profile ADA@Example.COM is not valid.",
+              },
+            ],
+          },
+          400
+        ),
+        json({ data: { type: "list", id: LIST, attributes: {} } })
+      );
+      await rejection(client().subscribeToList(LIST, ["ada@example.com"]));
+      expect(log).toHaveBeenCalledTimes(1);
+      const line = String(log.mock.calls[0]?.[0]);
+      expect(JSON.parse(line)).toEqual({
+        event: "integrations.klaviyo_subscribe_refused",
+        status: 400,
+        errors: [
+          {
+            code: "invalid",
+            title: "Invalid input for [email].",
+            detail: "The value [email] [number] is not valid for list Y6nRLr.",
+            pointer: "/data/relationships/list/data/id",
+          },
+          {
+            code: "invalid",
+            title: "[removed]",
+            detail: "Profile [email] is not valid.",
+            pointer: null,
+          },
+        ],
+      });
+      expect(line).not.toContain("@");
+      expect(line).not.toContain("15005550006");
+      expect(line).not.toContain(TOKEN);
+    });
+  });
+
   it("waits out a short 429 once, as Retry-After says", async () => {
     const { calls } = mockFetch(
       klaviyoError(429, "throttled"),

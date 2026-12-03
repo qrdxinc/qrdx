@@ -5123,7 +5123,8 @@
           "noKlaviyoLists": "Tài khoản Klaviyo này chưa có danh sách nào. Hãy tạo một danh sách trong Klaviyo rồi quay lại đây để chọn.",
           "klaviyoListHelp": "Những người đánh dấu ô đồng ý sẽ được đăng ký vào danh sách này, và cài đặt xác nhận của chính danh sách đó quyết định việc Klaviyo có yêu cầu họ xác nhận qua email trước hay không. Các biểu mẫu không ánh xạ ô đồng ý sẽ tạo hoặc cập nhật hồ sơ mà không đăng ký ai. Những người đã hủy đăng ký sẽ không bao giờ bị đăng ký lại.",
           "klaviyoCustomPropertyHelp": "Một câu hỏi được gửi dưới dạng thuộc tính tùy chỉnh sẽ được đặt tên theo nhãn của câu hỏi, vì vậy nếu bạn đổi tên câu hỏi sau này, một thuộc tính mới sẽ được tạo trong Klaviyo. Số điện thoại không ở định dạng quốc tế (dấu + và mã quốc gia) cũng được lưu dưới dạng thuộc tính tùy chỉnh.",
-          "couldntLoadKlaviyoLists": "Không thể tải danh sách Klaviyo của bạn."
+          "couldntLoadKlaviyoLists": "Không thể tải danh sách Klaviyo của bạn.",
+          "klaviyoListMissing": "QRdx không tìm thấy danh sách mà quá trình đồng bộ này sử dụng trong tài khoản Klaviyo của bạn. Có thể danh sách đã bị xóa trong Klaviyo: hãy chọn một danh sách khác, rồi lưu lại."
         },
         "segmentPanel": {
           "title": "Gửi đến Segment",

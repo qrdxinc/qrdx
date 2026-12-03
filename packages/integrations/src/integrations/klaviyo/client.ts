@@ -403,20 +403,122 @@ export class KlaviyoClient {
         ignoreBody: true,
       });
     } catch (error) {
-      if (isIntegrationApiError(error) && error.status === 404) {
+      if (!isIntegrationApiError(error)) throw error;
+      // Klaviyo answers a list that was deleted, or never existed, with a
+      // 400 rather than a 404 (seen live, 3 Dec). Its body isn't documented,
+      // so it's logged without anything personal, and Get List settles
+      // whether the list is gone.
+      if (error.status === 400) logRefusedSubscribe(error.body, emails);
+      if (
+        error.status === 404 ||
+        (error.status === 400 && (await this.listIsGone(listId)))
+      ) {
         throw new IntegrationApiError({
           provider: PROVIDER.slug,
           status: 404,
           code: "not_found",
           message: error.message,
           body: error.body,
-          detail:
-            "Klaviyo: the list QRdx subscribes people to no longer exists; pick another list, then retry",
+          detail: LIST_GONE,
         });
       }
       throw error;
     }
   }
+
+  /**
+   * True only when Klaviyo says the list doesn't exist: Get List
+   * (GET /api/lists/{id}) answers 404 ("The requested resource doesn't
+   * exist", or 410 for deleted content, per Klaviyo's status code table), or
+   * a 400 whose errors point at the list's id. The reference documents only
+   * "4XX" for Get List, so both shapes count. Anything else (a 200, another
+   * 400, 401/403, a server or network error) is false: the caller keeps its
+   * own error.
+   */
+  private async listIsGone(listId: string): Promise<boolean> {
+    try {
+      await this.request<unknown>(
+        `${API}/lists/${listId}?${new URLSearchParams({ "fields[list]": "name" })}`
+      );
+      return false;
+    } catch (error) {
+      if (!isIntegrationApiError(error)) return false;
+      if (error.status === 404 || error.status === 410) return true;
+      return error.status === 400 && pointsAtList(error.body, listId);
+    }
+  }
+}
+
+const LIST_GONE =
+  "Klaviyo: the list QRdx subscribes people to no longer exists; pick another list, then retry";
+
+/**
+ * A Klaviyo error body with an error about the list's id: its `id` path
+ * parameter, a pointer to an id or a list, or text naming the id.
+ */
+function pointsAtList(body: unknown, listId: string): boolean {
+  const errors = isRecord(body) ? body.errors : undefined;
+  if (!Array.isArray(errors)) return false;
+  return errors.filter(isRecord).some((error) => {
+    const source = isRecord(error.source) ? error.source : {};
+    if (source.parameter === "id") return true;
+    if (
+      typeof source.pointer === "string" &&
+      /\/(id|list)(\/|$)/.test(source.pointer)
+    ) {
+      return true;
+    }
+    return [error.detail, error.title].some(
+      (text) => typeof text === "string" && text.includes(listId)
+    );
+  });
+}
+
+/** Emails and phone-like digit runs, which Klaviyo's text can quote. */
+const EMAIL_TEXT = /[^\s@"'<>(),;:[\]]+@[^\s@"'<>(),;:[\]]*[A-Za-z0-9]/g;
+const NUMBER_TEXT = /\+?\d[\d\s().-]{5,}\d/g;
+
+/**
+ * Klaviyo's own text with anything personal taken out, kept short: the
+ * emails that were sent, anything shaped like an email or a phone number,
+ * and the whole text if an "@" is still left in it.
+ */
+function scrubbed(text: unknown, sent: readonly string[]): string | null {
+  if (typeof text !== "string") return null;
+  let clean = text;
+  for (const email of sent) {
+    if (email) clean = clean.split(email).join("[email]");
+  }
+  clean = clean.replace(EMAIL_TEXT, "[email]").replace(NUMBER_TEXT, "[number]");
+  return clean.includes("@") ? "[removed]" : clean.slice(0, 200);
+}
+
+/**
+ * Logs a 400 from Bulk Subscribe Profiles: each error's code, title, detail
+ * and pointer, with emails and numbers taken out. Never the request, a
+ * profile or a token.
+ */
+function logRefusedSubscribe(body: unknown, sent: readonly string[]): void {
+  const errors = isRecord(body) ? body.errors : undefined;
+  // klaviyoErrors keeps the same entries, in order, with checked codes and
+  // pointers
+  const checked = klaviyoErrors(body);
+  const entries = (Array.isArray(errors) ? errors : [])
+    .filter(isRecord)
+    .slice(0, 5)
+    .map((error, index) => ({
+      code: checked[index]?.code ?? null,
+      title: scrubbed(error.title, sent),
+      detail: scrubbed(error.detail, sent),
+      pointer: checked[index]?.pointer ?? null,
+    }));
+  console.error(
+    JSON.stringify({
+      event: "integrations.klaviyo_subscribe_refused",
+      status: 400,
+      errors: entries,
+    })
+  );
 }
 
 /**

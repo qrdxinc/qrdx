@@ -92,7 +92,12 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
   const [saving, setSaving] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [createLead, setCreateLead] = useState(false);
+  /** Klaviyo's lists; null until they load (or when they didn't) */
   const [klaviyoLists, setKlaviyoLists] = useState<KlaviyoList[] | null>(null);
+  /** Why the lists didn't load; "" when the error had no message */
+  const [klaviyoListsError, setKlaviyoListsError] = useState<string | null>(
+    null,
+  );
   const [listId, setListId] = useState("");
   const isMailchimp = provider === "mailchimp";
   const isKlaviyo = provider === "klaviyo";
@@ -165,18 +170,16 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
     if (isKlaviyo) {
       loadKlaviyoLists()
         .then((lists) => !cancelled && setKlaviyoLists(lists))
-        .catch((err) => {
-          if (cancelled) return;
-          setKlaviyoLists([]);
-          toast.error(
-            err instanceof Error ? err.message : t("couldntLoadKlaviyoLists"),
-          );
-        });
+        .catch(
+          (err) =>
+            !cancelled &&
+            setKlaviyoListsError(err instanceof Error ? err.message : ""),
+        );
     }
     return () => {
       cancelled = true;
     };
-  }, [provider, isMailchimp, isKlaviyo, list.replace, t]);
+  }, [provider, isMailchimp, isKlaviyo, list.replace]);
 
   // Search once typing pauses.
   useEffect(() => {
@@ -324,6 +327,16 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
     noun = t("profiles");
   }
 
+  /**
+   * The saved list isn't among the lists Klaviyo returned (most likely
+   * deleted there): the picker shows its placeholder and says so.
+   */
+  const listMissing =
+    isKlaviyo &&
+    listId !== "" &&
+    klaviyoLists !== null &&
+    !klaviyoLists.some((option) => option.id === listId);
+
   if (!view) {
     return (
       <div className="rounded-xl border bg-card p-6">
@@ -392,7 +405,8 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
       {isKlaviyo && (
         <div className="space-y-2">
           <Label htmlFor={`${id}-list`}>{t("list")}</Label>
-          <Select onValueChange={setListId} value={listId || undefined}>
+          {/* Controlled from the first render: "" shows the placeholder */}
+          <Select onValueChange={setListId} value={listMissing ? "" : listId}>
             <SelectTrigger className="w-full sm:max-w-sm" id={`${id}-list`}>
               <SelectValue placeholder={t("pickAList")} />
             </SelectTrigger>
@@ -408,9 +422,19 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
               ))}
             </SelectContent>
           </Select>
+          {klaviyoListsError !== null && (
+            <p className="text-muted-foreground text-xs text-pretty">
+              {klaviyoListsError || t("couldntLoadKlaviyoLists")}
+            </p>
+          )}
           {klaviyoLists?.length === 0 && (
             <p className="text-muted-foreground text-xs text-pretty">
               {t("noKlaviyoLists")}
+            </p>
+          )}
+          {listMissing && (
+            <p className="text-muted-foreground text-xs text-pretty">
+              {t("klaviyoListMissing")}
             </p>
           )}
           <p className="text-muted-foreground text-xs text-pretty">
@@ -426,10 +450,8 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor={`${id}-audience`}>{t("audience")}</Label>
-            <Select
-              onValueChange={setAudienceId}
-              value={audienceId || undefined}
-            >
+            {/* Controlled from the first render: "" shows the placeholder */}
+            <Select onValueChange={setAudienceId} value={audienceId}>
               <SelectTrigger className="w-full" id={`${id}-audience`}>
                 <SelectValue placeholder={t("pickAnAudience")} />
               </SelectTrigger>

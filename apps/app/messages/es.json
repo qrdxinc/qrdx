@@ -5123,7 +5123,8 @@
           "noKlaviyoLists": "Esta cuenta de Klaviyo aún no tiene listas. Crea una en Klaviyo y vuelve aquí para elegirla.",
           "klaviyoListHelp": "Las personas que marcan la casilla de consentimiento se suscriben a esta lista, y la configuración de confirmación de la propia lista decide si Klaviyo les pide primero que confirmen por correo electrónico. Los formularios sin una casilla de consentimiento asignada crean o actualizan perfiles y no suscriben a nadie. Las personas que se dieron de baja nunca se vuelven a suscribir.",
           "klaviyoCustomPropertyHelp": "Una pregunta enviada como propiedad personalizada se nombra con su etiqueta, así que si después le cambias el nombre a la pregunta, se crea una propiedad nueva en Klaviyo. Un número de teléfono que no está en formato internacional (un + y el código de país) también se guarda como propiedad personalizada.",
-          "couldntLoadKlaviyoLists": "No se pudieron cargar tus listas de Klaviyo."
+          "couldntLoadKlaviyoLists": "No se pudieron cargar tus listas de Klaviyo.",
+          "klaviyoListMissing": "QRdx no encuentra en tu cuenta de Klaviyo la lista que usa esta sincronización. Puede que se haya eliminado en Klaviyo: elige otra lista y guarda los cambios."
         },
         "segmentPanel": {
           "title": "Enviar a Segment",

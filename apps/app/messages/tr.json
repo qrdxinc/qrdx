@@ -5123,7 +5123,8 @@
           "noKlaviyoLists": "Bu Klaviyo hesabında henüz liste yok. Klaviyo’da bir liste oluşturun, ardından seçmek için buraya dönün.",
           "klaviyoListHelp": "Onay kutusunu işaretleyenler bu listeye abone olur; Klaviyo’nun önce e-postayla onay isteyip istemeyeceğine ise listenin kendi kayıt onayı ayarı karar verir. Onay kutusu eşlenmemiş formlar profil oluşturur veya günceller, kimseyi abone yapmaz. Abonelikten çıkan kişiler asla yeniden abone edilmez.",
           "klaviyoCustomPropertyHelp": "Özel özellik olarak gönderilen bir sorunun adı etiketiyle belirlenir; bu yüzden soruyu sonradan yeniden adlandırırsanız Klaviyo’da yeni bir özellik oluşur. Uluslararası biçimde olmayan (+ ve ülke koduyla başlamayan) bir telefon numarası da özel özellik olarak saklanır.",
-          "couldntLoadKlaviyoLists": "Klaviyo listeleriniz yüklenemedi."
+          "couldntLoadKlaviyoLists": "Klaviyo listeleriniz yüklenemedi.",
+          "klaviyoListMissing": "QRdx, bu eşitlemin kullandığı listeyi Klaviyo hesabınızda bulamıyor. Klaviyo’da silinmiş olabilir: başka bir liste seçin, ardından kaydedin."
         },
         "segmentPanel": {
           "title": "Segment’e gönder",

@@ -5123,7 +5123,8 @@
           "noKlaviyoLists": "此 Klaviyo 账户还没有任何列表。请先在 Klaviyo 中创建一个，再回来选择。",
           "klaviyoListHelp": "勾选同意复选框的用户会被订阅到此列表，而 Klaviyo 是否先要求他们通过电子邮件确认，则由该列表自身的订阅确认设置决定。未映射同意复选框的表单只会创建或更新用户档案，不会订阅任何人。已退订的用户不会被重新订阅。",
           "klaviyoCustomPropertyHelp": "以自定义属性发送的问题会以其标签命名，因此之后重命名该问题，会在 Klaviyo 中产生一个新属性。不是国际格式（以 + 和国家/地区区号开头）的电话号码，也会保存为自定义属性。",
-          "couldntLoadKlaviyoLists": "无法加载你的 Klaviyo 列表。"
+          "couldntLoadKlaviyoLists": "无法加载你的 Klaviyo 列表。",
+          "klaviyoListMissing": "QRdx 在你的 Klaviyo 账户中找不到此同步所使用的列表。该列表可能已在 Klaviyo 中被删除：请选择其他列表，然后保存。"
         },
         "segmentPanel": {
           "title": "发送到 Segment",
