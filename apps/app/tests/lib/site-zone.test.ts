@@ -1160,18 +1160,27 @@ describe("next.config.ts", () => {
       "/he/barcode-generator/ean-13",
       "/tr/barcode-generator",
     ])(
-      "sends %s, a language the site doesn't serve yet, to English even while the groups are on",
+      "treats %s, a language added on 3 Dec 2026, as every language the site serves",
       async (url) => {
-        for (const nextConfig of [off, on, all, home, every, production]) {
+        // On: the site answers it.
+        expect(await siteTarget(every, `https://qrdx.dev${url}`)).toBe(
+          `${ORIGIN}${url}`,
+        );
+        expect(
+          getRedirectUrl(await resolve(every, `https://qrdx.dev${url}`)),
+          url,
+        ).toBeNull();
+        // Off: the English page, as for Spanish.
+        for (const nextConfig of [off, on, all, home]) {
           expect(await siteTarget(nextConfig, `https://qrdx.dev${url}`)).toBe(
             null,
           );
-          const response = await resolve(nextConfig, `https://qrdx.dev${url}`);
-          expect(response.status, url).toBe(307);
-          expect(getRedirectUrl(response), url).toBe(
-            `https://qrdx.dev${url.replace(/^\/[^/]+/, "")}`,
-          );
         }
+        const response = await resolve(on, `https://qrdx.dev${url}`);
+        expect(response.status, url).toBe(307);
+        expect(getRedirectUrl(response), url).toBe(
+          `https://qrdx.dev${url.replace(/^\/[^/]+/, "")}`,
+        );
       },
     );
 
@@ -2044,6 +2053,9 @@ describe("next.config.ts", () => {
       "/Zh-Hans/qr-code-generator/vcard",
       "/ES/barcode-generator/ean-13",
       "/es/Barcode-Generator",
+      "/AR/qr-code-generator/wifi",
+      "/Zh-Hant/qr-code-generator",
+      "/HE/barcode-generator/ean-13",
       "/Customers/flam",
       "/SLACK",
       "/Telegram/opengraph-image-1a",

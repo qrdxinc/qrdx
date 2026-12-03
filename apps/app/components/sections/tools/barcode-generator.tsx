@@ -188,11 +188,14 @@ function ColorField({
             onChange={(event) => onChange(event.target.value)}
           />
         </span>
+        {/* A hex code reads left to right in every language; in right to
+            left it lines up at the right, as URL fields do (rtl.css). */}
         <Input
           id={id}
           aria-invalid={!valid}
           autoComplete="off"
-          className="font-mono uppercase"
+          className="font-mono uppercase rtl:text-right"
+          dir="ltr"
           maxLength={7}
           spellCheck={false}
           value={text}
@@ -232,7 +235,12 @@ function RangeField({
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-3">
         <Label id={id}>{label}</Label>
-        <span className="font-mono text-xs text-muted-foreground tabular-nums">
+        {/* "23 mm" keeps its order in right to left; a translated readout
+            takes its own language's direction. */}
+        <span
+          className="font-mono text-xs text-muted-foreground tabular-nums"
+          dir="auto"
+        >
           {readout}
         </span>
       </div>

@@ -447,12 +447,12 @@ describe("generator pages the site serves in every language", () => {
     expect(localizeSitePath("/barcode-generator", "pt-BR")).toBe(
       "/pt-br/barcode-generator",
     );
-    // A language the site doesn't serve these pages in yet: English.
+    // The languages added on 3 Dec 2026, which the site serves since 4 Dec.
     expect(localizeSitePath("/qr-code-generator/wifi", "ar")).toBe(
-      "/qr-code-generator/wifi",
+      "/ar/qr-code-generator/wifi",
     );
     expect(localizeSitePath("/barcode-generator", "zh-Hant")).toBe(
-      "/barcode-generator",
+      "/zh-hant/barcode-generator",
     );
     // Any other page keeps its one URL, and this app's own links don't change.
     expect(localizeSitePath("/pricing", "es")).toBe("/pricing");
@@ -587,27 +587,26 @@ describe("next.config.ts routing", () => {
     const rules = englishOnlyRedirects("(?:qrdx\\.dev)", {
       except: SITE_TRANSLATED_PATHS,
     });
-    // Each excepted page keeps one redirect: for the languages the site
-    // doesn't serve it in yet (SITE_LOCALES).
+    // The site serves every translated language now (SITE_LOCALES), so an
+    // excepted page keeps no redirect in any of them.
     expect(rules).toHaveLength(
-      ENGLISH_ONLY_PATHS.length + ENGLISH_ONLY_OUTSIDE_PATHS.length + 1,
+      englishOnlyRedirects("(?:qrdx\\.dev)").length -
+        SITE_TRANSLATED_PATHS.length,
     );
     const target = (path: string) =>
       rules.find((rule) => matches(rule.source, path))?.destination;
-    expect(target("/es/qr-code-generator")).toBeUndefined();
-    expect(target("/es/qr-code-generator/wifi")).toBeUndefined();
-    expect(target("/ja/barcode-generator/ean-13")).toBeUndefined();
-    expect(target("/ar/qr-code-generator")).toBe("/qr-code-generator");
-    expect(target("/zh-hant/qr-code-generator/wifi")).toBe(
-      "/qr-code-generator/:type",
-    );
-    expect(target("/he/barcode-generator/ean-13")).toBe(
-      "/barcode-generator/:format",
-    );
-    expect(
-      rules.find((rule) => matches(rule.source, "/tr/qr-code-generator"))
-        ?.permanent,
-    ).toBe(false);
+    for (const path of [
+      "/es/qr-code-generator",
+      "/es/qr-code-generator/wifi",
+      "/ja/barcode-generator/ean-13",
+      // The languages added on 3 Dec 2026, which the site serves since 4 Dec.
+      "/ar/qr-code-generator",
+      "/zh-hant/qr-code-generator/wifi",
+      "/he/barcode-generator/ean-13",
+      "/tr/qr-code-generator",
+    ]) {
+      expect(target(path), path).toBeUndefined();
+    }
     // One group's pages alone: the other's still redirect.
     const generatorsOnly = englishOnlyRedirects("(?:qrdx\\.dev)", {
       except: ["/qr-code-generator", "/qr-code-generator/[type]"],

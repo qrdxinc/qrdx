@@ -159,8 +159,83 @@ function physicalClasses(): Set<string> {
   return found;
 }
 
+/**
+ * "<file>": <th> elements whose alignment comes from a variable, with why.
+ * Every other <th> names its own text-start, text-end or text-center: the
+ * browser centres a <th> whose parent's text-align is `start` (the
+ * initial value), so text-start on the table, the logical text-left, no
+ * longer lines its header cells up with the cells below.
+ */
+const TH_ALIGNED_ELSEWHERE: Record<string, string> = {
+  "apps/app/app/(app)/dashboard/codes/[id]/_components/precise-locations-table.tsx":
+    "the sortable headers take text-end from each COLUMNS entry's className",
+};
+
+const TH_ALIGNMENT = /(^|[\s:])text-(start|end|center)(\s|$)/;
+
+/** "<file>:<line>" of each <th> without its own alignment. */
+function unalignedHeaderCells(): string[] {
+  const found: string[] = [];
+  for (const path of FOLDERS.flatMap(sourceFiles)) {
+    if (!path.endsWith(".tsx")) continue;
+    const file = relative(REPO, path);
+    if (isHostedPageCode(file) || file in TH_ALIGNED_ELSEWHERE) continue;
+    const source = readFileSync(path, "utf8");
+    if (!source.includes("<th")) continue;
+    const tree = ts.createSourceFile(
+      file,
+      source,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    const visit = (node: ts.Node) => {
+      if (
+        (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) &&
+        node.tagName.getText(tree) === "th"
+      ) {
+        const className = node.attributes.properties.find(
+          (attribute) =>
+            ts.isJsxAttribute(attribute) &&
+            attribute.name.getText(tree) === "className",
+        );
+        const text: string[] = [];
+        const collect = (child: ts.Node) => {
+          if (
+            ts.isStringLiteral(child) ||
+            ts.isNoSubstitutionTemplateLiteral(child) ||
+            ts.isTemplateHead(child) ||
+            ts.isTemplateMiddle(child) ||
+            ts.isTemplateTail(child)
+          ) {
+            text.push(child.text);
+          }
+          ts.forEachChild(child, collect);
+        };
+        if (className) collect(className);
+        if (!text.some((part) => TH_ALIGNMENT.test(part))) {
+          const { line } = tree.getLineAndCharacterOfPosition(
+            node.getStart(tree),
+          );
+          found.push(`${file}:${line + 1}`);
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(tree);
+  }
+  return found;
+}
+
 describe("right to left: logical utilities", () => {
   const found = physicalClasses();
+
+  it("gives every table header cell its own alignment", () => {
+    expect(
+      unalignedHeaderCells(),
+      "Add text-start (or text-end, text-center) to the <th> itself",
+    ).toEqual([]);
+  });
 
   it("uses no physical left/right utility outside the allowed list", () => {
     const unexpected = [...found].filter((entry) => !(entry in ALLOWED));
