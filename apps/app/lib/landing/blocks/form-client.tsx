@@ -344,7 +344,7 @@ function FieldInput({
             className={cn(mutedTextClass, "flex justify-between gap-4 text-xs")}
           >
             <span>0 · {field.lowLabel}</span>
-            <span className="text-right">10 · {field.highLabel}</span>
+            <span className="text-end">10 · {field.highLabel}</span>
           </div>
         </FieldShell>
       );
@@ -684,7 +684,7 @@ export function FormClient({
           browsers and password managers don't autofill it. */}
       <div
         aria-hidden="true"
-        className="absolute -left-[9999px] h-px w-px overflow-hidden"
+        className="absolute -inset-s-[9999px] h-px w-px overflow-hidden"
       >
         <label>
           {text.honeypot}

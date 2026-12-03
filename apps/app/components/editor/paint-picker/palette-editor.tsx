@@ -114,7 +114,7 @@ export function PaletteSwatches({
       </Button>
       <Button
         aria-label={t("removeTheSelectedColor")}
-        className="ml-auto size-7"
+        className="ms-auto size-7"
         disabled={!canRemove}
         onClick={() => {
           const removed = removePaletteColor(paint, selected);

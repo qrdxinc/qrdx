@@ -155,7 +155,7 @@ export function TagsField({
       <Popover onOpenChange={setOpen} open={open}>
         <PopoverTrigger asChild>
           <button
-            className="border-input focus-visible:ring-ring/50 focus-visible:border-ring flex min-h-9 w-full min-w-0 flex-wrap items-center gap-1 rounded-md border px-2 py-1 text-left text-sm shadow-xs outline-none focus-visible:ring-[3px] disabled:opacity-50 dark:bg-input/30"
+            className="border-input focus-visible:ring-ring/50 focus-visible:border-ring flex min-h-9 w-full min-w-0 flex-wrap items-center gap-1 rounded-md border px-2 py-1 text-start text-sm shadow-xs outline-none focus-visible:ring-[3px] disabled:opacity-50 dark:bg-input/30"
             disabled={disabled || tags === null}
             id="code-builder-tags"
             type="button"

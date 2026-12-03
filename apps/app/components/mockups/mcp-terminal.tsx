@@ -42,7 +42,7 @@ export function McpTerminal({ mcpUrl, className }: McpTerminalProps) {
   return (
     <figure
       className={cn(
-        "min-w-0 overflow-hidden rounded-2xl border bg-card text-left shadow-xs dark:shadow-none",
+        "min-w-0 overflow-hidden rounded-2xl border bg-card text-start shadow-xs dark:shadow-none",
         className,
       )}
     >
@@ -53,17 +53,17 @@ export function McpTerminal({ mcpUrl, className }: McpTerminalProps) {
         <span className="size-2.5 rounded-full bg-foreground/15" />
         <span className="size-2.5 rounded-full bg-foreground/15" />
         <span className="size-2.5 rounded-full bg-foreground/15" />
-        <span className="ml-3 min-w-0 truncate text-xs text-muted-foreground">
+        <span className="ms-3 min-w-0 truncate text-xs text-muted-foreground">
           Your AI assistant
         </span>
-        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-background px-2 py-0.5 text-[11px] text-muted-foreground">
+        <span className="ms-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border bg-background px-2 py-0.5 text-[11px] text-muted-foreground">
           <span className="size-1.5 rounded-full bg-emerald-500" />
           qrdx connected
         </span>
       </div>
 
       <div className="flex flex-col gap-4 p-4 text-sm leading-relaxed sm:p-5">
-        <p className="ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-muted px-3.5 py-2.5 text-foreground text-pretty">
+        <p className="ms-auto max-w-[88%] rounded-2xl rounded-ee-md bg-muted px-3.5 py-2.5 text-foreground text-pretty">
           {PROMPT}
         </p>
 

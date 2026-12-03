@@ -170,7 +170,7 @@ const ThemeTile = React.memo(function ThemeTile({
       >
         <LazyThumb size={80} styles={item.styles} />
         {current && (
-          <span className="bg-foreground text-background absolute top-1 right-1 grid size-4 place-items-center rounded-full shadow-sm">
+          <span className="bg-foreground text-background absolute top-1 inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
             <Tick className="size-2.5" />
           </span>
         )}
@@ -381,16 +381,16 @@ export function ThemeGallery({ open, onOpenChange }: ThemeGalleryProps) {
                 {t("lengthBuiltInLooksEach", { length: ITEMS.length })}
               </ResponsiveDialogDescription>
             </div>
-            <DialogCloseButton className="-mt-1 -mr-1 hidden sm:inline-flex" />
+            <DialogCloseButton className="-mt-1 -me-1 hidden sm:inline-flex" />
           </div>
 
           <div className="space-y-3 border-b px-4 pb-3 sm:px-5">
             <div className="flex items-center gap-2">
               <div className="relative min-w-0 flex-1">
-                <SearchNormal1 className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+                <SearchNormal1 className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2" />
                 <Input
                   aria-label={t("searchThemes")}
-                  className="h-10 pl-9"
+                  className="h-10 ps-9"
                   onChange={(event) => setQuery(event.target.value)}
                   onKeyDown={handleSearchKeyDown}
                   placeholder={t("searchMenuGoldPastelDots")}
@@ -500,7 +500,7 @@ export function ThemeGallery({ open, onOpenChange }: ThemeGalleryProps) {
             <span className="flex items-center gap-1">
               <Kbd>T</Kbd> {t("toShuffle")}
             </span>
-            <span className="ml-auto flex items-center gap-1">
+            <span className="ms-auto flex items-center gap-1">
               {t.rich("escToClose", { kbd: (chunks) => <Kbd>{chunks}</Kbd> })}
             </span>
           </div>

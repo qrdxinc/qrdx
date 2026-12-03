@@ -180,7 +180,7 @@ function ActionRow({
       >
         <ItemIcon aria-hidden className="size-4 shrink-0" />
         {!collapsed && (
-          <span className="truncate text-left">{tc(row.label)}</span>
+          <span className="truncate text-start">{tc(row.label)}</span>
         )}
       </button>
     </RailTip>

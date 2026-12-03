@@ -201,7 +201,7 @@ export function FeatureSpotlight({
           {pending && (
             <span
               aria-hidden
-              className="bg-primary ring-background pointer-events-none absolute -top-0.5 -right-0.5 size-2 rounded-full ring-2"
+              className="bg-primary ring-background pointer-events-none absolute -top-0.5 -inset-e-0.5 size-2 rounded-full ring-2"
             />
           )}
         </span>

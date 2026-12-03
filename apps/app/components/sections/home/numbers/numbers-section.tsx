@@ -20,18 +20,18 @@ const HATCH =
 function FrameMarks() {
   return (
     <div aria-hidden="true" className="pointer-events-none">
-      <span className={cn(HATCH, "-top-6 -left-6 md:-top-8 md:-left-8")} />
-      <span className={cn(HATCH, "-top-6 -right-6 md:-top-8 md:-right-8")} />
+      <span className={cn(HATCH, "-top-6 -inset-s-6 md:-top-8 md:-inset-s-8")} />
+      <span className={cn(HATCH, "-top-6 -inset-e-6 md:-top-8 md:-inset-e-8")} />
       <span
-        className={cn(HATCH, "-bottom-6 -left-6 md:-bottom-8 md:-left-8")}
+        className={cn(HATCH, "-bottom-6 -inset-s-6 md:-bottom-8 md:-inset-s-8")}
       />
       <span
-        className={cn(HATCH, "-right-6 -bottom-6 md:-right-8 md:-bottom-8")}
+        className={cn(HATCH, "-inset-e-6 -bottom-6 md:-inset-e-8 md:-bottom-8")}
       />
-      <span className={cn(DOT, "top-0 left-0")} />
-      <span className={cn(DOT, "top-0 left-full")} />
-      <span className={cn(DOT, "top-full left-0")} />
-      <span className={cn(DOT, "top-full left-full")} />
+      <span className={cn(DOT, "top-0 inset-s-0")} />
+      <span className={cn(DOT, "top-0 inset-s-full")} />
+      <span className={cn(DOT, "top-full inset-s-0")} />
+      <span className={cn(DOT, "top-full inset-s-full")} />
       <span className={cn(DOT, "top-0 left-1/2 hidden @3xl/numbers:block")} />
       <span
         className={cn(DOT, "top-full left-1/2 hidden @3xl/numbers:block")}
@@ -53,7 +53,7 @@ export function NumbersSection({ numbers }: { numbers: HomeNumbers }) {
           items={numbers.items}
           labelledBy={HOME_NUMBERS_HEADING_ID}
           intro={
-            <div className="flex flex-col gap-2 pr-6 @3xl/numbers:pr-10">
+            <div className="flex flex-col gap-2 pe-6 @3xl/numbers:pe-10">
               <h2
                 id={HOME_NUMBERS_HEADING_ID}
                 className="text-3xl font-medium tracking-tighter text-balance @3xl/numbers:text-4xl"

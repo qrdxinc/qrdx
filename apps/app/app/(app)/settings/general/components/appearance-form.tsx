@@ -95,7 +95,7 @@ export function AppearanceForm() {
               >
                 {/* Selected indicator */}
                 {isSelected && (
-                  <div className="absolute right-1.5 top-1.5 flex h-5 w-5 sm:right-3 sm:top-3 items-center justify-center rounded-full bg-primary">
+                  <div className="absolute inset-e-1.5 top-1.5 flex h-5 w-5 sm:inset-e-3 sm:top-3 items-center justify-center rounded-full bg-primary">
                     <Tick className="h-3 w-3 text-primary-foreground" />
                   </div>
                 )}
@@ -106,7 +106,7 @@ export function AppearanceForm() {
                 </div>
 
                 {/* Theme info */}
-                <div className="flex flex-col items-start gap-1 text-left">
+                <div className="flex flex-col items-start gap-1 text-start">
                   <Label
                     className={cn(
                       "cursor-pointer font-medium",

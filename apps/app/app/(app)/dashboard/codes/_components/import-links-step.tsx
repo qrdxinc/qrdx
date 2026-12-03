@@ -444,11 +444,11 @@ export function LinksStep({
           <div className="relative flex-1">
             <SearchNormal1
               aria-hidden
-              className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2"
             />
             <Input
               aria-label={t("searchNameLinks", { name })}
-              className="pl-9"
+              className="ps-9"
               onChange={(event) => setSearch(event.target.value)}
               placeholder={
                 capabilities.search
@@ -517,7 +517,7 @@ export function LinksStep({
                   {t("destination")}
                 </TableHead>
                 {showClicks && (
-                  <TableHead className="hidden w-20 text-right sm:table-cell">
+                  <TableHead className="hidden w-20 text-end sm:table-cell">
                     {t("clicks")}
                   </TableHead>
                 )}
@@ -587,7 +587,7 @@ export function LinksStep({
                         {displayLink(link.destinationUrl)}
                       </TableCell>
                       {showClicks && (
-                        <TableCell className="text-muted-foreground hidden text-right tabular-nums sm:table-cell">
+                        <TableCell className="text-muted-foreground hidden text-end tabular-nums sm:table-cell">
                           {link.clicks === null
                             ? "—"
                             : formatCount(link.clicks)}

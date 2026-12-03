@@ -177,7 +177,7 @@ export async function Pixels({
         <>
           <section
             aria-labelledby="qrdx-consent-title"
-            className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-xl border border-neutral-200 bg-white p-4 text-left text-neutral-900 shadow-lg"
+            className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-xl border border-neutral-200 bg-white p-4 text-start text-neutral-900 shadow-lg"
             hidden
             id="qrdx-consent"
             suppressHydrationWarning
@@ -207,7 +207,7 @@ export async function Pixels({
             </div>
           </section>
           <button
-            className="fixed bottom-2 left-2 z-40 rounded-md bg-white/80 px-2 py-1 text-xs text-neutral-700 underline backdrop-blur"
+            className="fixed bottom-2 inset-s-2 z-40 rounded-md bg-white/80 px-2 py-1 text-xs text-neutral-700 underline backdrop-blur"
             hidden
             id="qrdx-consent-reopen"
             suppressHydrationWarning

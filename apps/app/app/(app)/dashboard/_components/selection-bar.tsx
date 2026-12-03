@@ -306,7 +306,7 @@ export function SelectionBar({
     <div
       className={cn(
         "pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]",
-        "md:left-(--app-sidebar-width,0px) md:px-8 md:pb-[calc(env(safe-area-inset-bottom)+1.5rem)]",
+        "md:inset-s-(--app-sidebar-width,0px) md:px-8 md:pb-[calc(env(safe-area-inset-bottom)+1.5rem)]",
         "transition-[left] duration-200 ease-out motion-reduce:transition-none",
       )}
       {...{ [SELECTION_BAR_ATTR]: open ? "open" : "closed" }}
@@ -394,7 +394,7 @@ export function SelectionBar({
             </DropdownMenu>
           )}
           {shortcuts && (
-            <div className="ml-auto">
+            <div className="ms-auto">
               <ListShortcuts actions={shortcuts} />
             </div>
           )}
@@ -403,7 +403,7 @@ export function SelectionBar({
         {/* The same row, unseen, to measure what fits. */}
         <div
           aria-hidden
-          className="pointer-events-none invisible absolute top-0 left-0 flex w-max items-center gap-1"
+          className="pointer-events-none invisible absolute top-0 inset-s-0 flex w-max items-center gap-1"
           inert
           ref={measureRef}
         >

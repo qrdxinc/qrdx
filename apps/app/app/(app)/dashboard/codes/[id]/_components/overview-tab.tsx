@@ -39,7 +39,7 @@ function Stat({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="min-w-0 space-y-1 px-3 py-2 first:pl-0 last:pr-0">
+    <div className="min-w-0 space-y-1 px-3 py-2 first:ps-0 last:pe-0">
       <p className="text-muted-foreground text-xs">{label}</p>
       <div className="flex items-center gap-2">
         <p className="text-base font-semibold tabular-nums sm:text-lg">

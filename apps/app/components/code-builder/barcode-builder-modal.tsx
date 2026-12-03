@@ -286,7 +286,7 @@ export default function BarcodeBuilderModal({
     main = (
       <div className="space-y-3">
         <Button
-          className="-ml-2"
+          className="-ms-2"
           onClick={() => setDesignOpen(false)}
           size="sm"
           type="button"

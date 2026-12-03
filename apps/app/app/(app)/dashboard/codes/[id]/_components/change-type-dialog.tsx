@@ -100,7 +100,7 @@ function PageRow({
   const t = useTranslations("app.dashboard.codes.changeTypeDialog");
   return (
     <button
-      className="hover:bg-muted/60 focus-visible:ring-ring/50 flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors outline-none focus-visible:ring-[3px]"
+      className="hover:bg-muted/60 focus-visible:ring-ring/50 flex w-full items-center gap-3 rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-[3px]"
       onClick={onClick}
       type="button"
     >

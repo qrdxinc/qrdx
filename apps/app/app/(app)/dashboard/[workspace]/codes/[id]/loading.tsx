@@ -16,7 +16,7 @@ export default function CodeDetailLoading() {
   return (
     <LoadingRegion>
       <div className="space-y-4">
-        <Skeleton className="-ml-2 h-8 w-24" />
+        <Skeleton className="-ms-2 h-8 w-24" />
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 space-y-1">
             <Skeleton className="h-7 w-64 max-w-full md:h-8" />
@@ -75,7 +75,7 @@ export default function CodeDetailLoading() {
             <div className="grid grid-cols-3 divide-x">
               {STATS.map((stat) => (
                 <div
-                  className="min-w-0 space-y-1 px-3 py-2 first:pl-0 last:pr-0"
+                  className="min-w-0 space-y-1 px-3 py-2 first:ps-0 last:pe-0"
                   key={stat}
                 >
                   <Skeleton className="h-4 w-16 max-w-full" />

@@ -158,7 +158,7 @@ export function IntegrationsClient({
       <div className="relative">
         <SearchNormal1
           aria-hidden
-          className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute top-1/2 inset-s-3.5 size-4 -translate-y-1/2 text-muted-foreground"
         />
         <Input
           type="search"
@@ -166,7 +166,7 @@ export function IntegrationsClient({
           aria-label={t("searchIntegrations")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="pl-10"
+          className="ps-10"
         />
       </div>
 

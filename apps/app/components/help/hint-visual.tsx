@@ -669,7 +669,7 @@ function ScanGrades() {
               className={cn("size-1.5 shrink-0 rounded-full", grade.color)}
             />
             <span className="font-medium">{grade.label}</span>
-            <span className="text-muted-foreground ml-auto tabular-nums">
+            <span className="text-muted-foreground ms-auto tabular-nums">
               {grade.range}
             </span>
           </li>
@@ -746,7 +746,7 @@ function DownloadFormats() {
         <Column key={pane.key}>
           <div className="relative size-[104px] overflow-hidden rounded-[10px] bg-white ring-1 ring-black/5">
             <div
-              className="absolute top-0 left-0 origin-top-left"
+              className="absolute top-0 inset-s-0 origin-top-left"
               style={{ ...zoom, transform: reduced ? "scale(1)" : undefined }}
             >
               {pane.vector ? (
@@ -810,8 +810,8 @@ function PrintBleed() {
         </li>
         <li className="flex items-center gap-2">
           <span className="relative size-3 shrink-0">
-            <span className="bg-foreground/60 absolute top-0 left-1.5 h-1.5 w-px" />
-            <span className="bg-foreground/60 absolute top-1.5 left-0 h-px w-1.5" />
+            <span className="bg-foreground/60 absolute top-0 inset-s-1.5 h-1.5 w-px" />
+            <span className="bg-foreground/60 absolute top-1.5 inset-s-0 h-px w-1.5" />
           </span>
           Crop marks
         </li>
@@ -873,7 +873,7 @@ function AiPrompt() {
   return (
     <Stage className="gap-3">
       <div className="flex max-w-[7.5rem] flex-col items-start gap-1.5">
-        <span className="bg-background rounded-2xl rounded-br-sm border px-2.5 py-1.5 text-[11px] leading-4 shadow-xs">
+        <span className="bg-background rounded-2xl rounded-ee-sm border px-2.5 py-1.5 text-[11px] leading-4 shadow-xs">
           Cozy autumn café
         </span>
         <Caption>Your prompt</Caption>
@@ -1053,7 +1053,7 @@ function UtmUrl() {
       <div className="bg-background rounded-lg border px-3 py-2 font-mono text-[10.5px] leading-[1.65] shadow-xs">
         <p>yourcafe.com/menu</p>
         {params.map(([name, value], index) => (
-          <p className="pl-3" key={name}>
+          <p className="ps-3" key={name}>
             <span className="text-muted-foreground">{index ? "&" : "?"}</span>
             <span className="bg-foreground/[0.07] rounded-[3px] px-0.5">
               {name}={value}

@@ -51,7 +51,7 @@ export function TwoFactorRequiredScreen({
           >
             <QrdxLogo className="fill-secondary-foreground size-5" />
           </Link>
-          <div className="ml-auto flex shrink-0 items-center">
+          <div className="ms-auto flex shrink-0 items-center">
             <UserProfileDropdown signedIn />
           </div>
         </div>

@@ -19,7 +19,7 @@ export function Snippet({
   const t = useTranslations("app.settings.developers.snippet");
   return (
     <div className="overflow-hidden rounded-lg border">
-      <div className="bg-muted/40 flex items-center justify-between gap-2 border-b py-1.5 pr-1.5 pl-3">
+      <div className="bg-muted/40 flex items-center justify-between gap-2 border-b py-1.5 pe-1.5 ps-3">
         <p className="text-muted-foreground text-xs font-medium">{label}</p>
         <CopyButton
           className="size-7"

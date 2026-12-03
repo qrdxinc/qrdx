@@ -202,7 +202,7 @@ function DynamicArt() {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <span className="absolute top-0 right-0 flex items-center gap-1 rounded-full border border-[var(--card-border)] bg-background px-2 py-0.5 font-mono text-[11px] tabular-nums text-foreground shadow-xs">
+        <span className="absolute top-0 inset-e-0 flex items-center gap-1 rounded-full border border-[var(--card-border)] bg-background px-2 py-0.5 font-mono text-[11px] tabular-nums text-foreground shadow-xs">
           <Scan aria-hidden className="size-3 text-muted-foreground" />
           {format.number(scans)}
         </span>
@@ -341,7 +341,7 @@ function BulkArt() {
             className="h-1.5 rounded-full bg-foreground/15"
             style={{ width }}
           />
-          <span className="ml-auto size-1.5 rounded-full bg-[var(--accent-dot)]" />
+          <span className="ms-auto size-1.5 rounded-full bg-[var(--accent-dot)]" />
         </span>
       ))}
     </span>
@@ -463,7 +463,7 @@ export default function ProductPanel({
               key={link.href}
               className={cn(
                 styles.card,
-                "relative flex h-[6rem] items-center gap-3 overflow-hidden pl-4",
+                "relative flex h-[6rem] items-center gap-3 overflow-hidden ps-4",
               )}
             >
               <span className="min-w-0 flex-1">
@@ -471,7 +471,7 @@ export default function ProductPanel({
               </span>
               <span
                 aria-hidden
-                className="pointer-events-none flex shrink-0 items-center justify-end pr-4"
+                className="pointer-events-none flex shrink-0 items-center justify-end pe-4"
               >
                 {art(link)}
               </span>

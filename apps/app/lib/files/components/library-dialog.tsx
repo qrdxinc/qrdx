@@ -147,7 +147,7 @@ export function LibraryButton({
                   <button
                     aria-pressed={multiple ? isSelected : undefined}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left text-sm hover:bg-accent",
+                      "flex w-full items-center gap-3 rounded-md border px-3 py-2 text-start text-sm hover:bg-accent",
                       isSelected && "border-primary bg-accent",
                     )}
                     key={file.id}

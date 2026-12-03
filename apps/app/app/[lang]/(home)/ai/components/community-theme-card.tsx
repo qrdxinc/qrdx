@@ -42,7 +42,7 @@ export function CommunityThemeCard({
         <div className="relative isolate flex flex-1 flex-col">
           {/* Light mode swatches */}
           <div className="group relative flex flex-1">
-            <div className="absolute top-2 left-2 z-10 size-6">
+            <div className="absolute top-2 inset-s-2 z-10 size-6">
               <Sun className="size-full opacity-80 drop-shadow-2xl transition-opacity group-hover/preview:opacity-100" />
             </div>
             {swatchDefinitions.map((swatch) => (
@@ -60,7 +60,7 @@ export function CommunityThemeCard({
 
           {/* Dark mode swatches */}
           <div className="group relative flex flex-1">
-            <div className="absolute right-2 bottom-2 z-10 size-6">
+            <div className="absolute inset-e-2 bottom-2 z-10 size-6">
               <Moon className="size-full opacity-80 drop-shadow-2xl transition-opacity group-hover/preview:opacity-100" />
             </div>
             {swatchDefinitions.map((swatch) => (
@@ -100,7 +100,7 @@ export function CommunityThemeCard({
           </p>
         </div>
 
-        <Button variant="ghost" size="icon" className="ml-auto">
+        <Button variant="ghost" size="icon" className="ms-auto">
           <MoreVertical />
         </Button>
       </div>
@@ -120,7 +120,7 @@ export function CommunityThemeCardSkeleton() {
           <Skeleton className="text-muted-foreground h-3 w-1/3 rounded-lg" />
         </div>
 
-        <MoreVertical className="text-muted ml-auto animate-pulse" />
+        <MoreVertical className="text-muted ms-auto animate-pulse" />
       </div>
     </div>
   );

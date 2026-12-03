@@ -116,7 +116,7 @@ export function QuietBand({ fact, className }: QuietBandProps) {
         <span
           className={cn(
             FRAME_LABEL,
-            "absolute inset-y-0 left-10 flex items-center text-foreground/35",
+            "absolute inset-y-0 inset-s-10 flex items-center text-foreground/35",
           )}
         >
           [ {fact} ]
@@ -181,7 +181,7 @@ export function SectionStrip({
           </>
         ) : null}
         <span
-          className="ml-auto flex min-w-0 justify-end overflow-clip"
+          className="ms-auto flex min-w-0 justify-end overflow-clip"
           data-frame="ornament"
         >
           {ornament ?? <TimingPattern />}

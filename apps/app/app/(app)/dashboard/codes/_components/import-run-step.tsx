@@ -406,7 +406,7 @@ export function RunStep({
                 ? t("oldProviderCodesLiveOnItsDomain")
                 : t("providerCodesLiveOnItsDomain", { name })}
             </p>
-            <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <ol className="list-decimal space-y-1 ps-5 text-sm">
               {file.repointSteps.map((step) => (
                 <li key={step}>{step}</li>
               ))}

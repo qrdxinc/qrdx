@@ -111,7 +111,7 @@ export function SwatchCrop({
   return (
     <div
       className={cn(
-        "absolute top-0 left-0 aspect-square [&>svg]:size-full",
+        "absolute top-0 inset-s-0 aspect-square [&>svg]:size-full",
         stage.swatchCode,
         className,
       )}

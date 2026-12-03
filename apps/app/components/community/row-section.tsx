@@ -62,7 +62,7 @@ export function RowSection({
         {href && (
           <Link
             aria-label={`${t("viewAll")}: ${title}`}
-            className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 group/all -mr-1 flex shrink-0 items-center gap-0.5 rounded-md px-1 py-0.5 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px]"
+            className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 group/all -me-1 flex shrink-0 items-center gap-0.5 rounded-md px-1 py-0.5 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px]"
             href={href}
           >
             {t("viewAll")}

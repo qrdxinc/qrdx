@@ -299,7 +299,7 @@ export function PreviewStep({
               preview &&
               (preview.newTags.length > 0 ||
                 preview.existingTags.length > 0) && (
-                <div className="flex flex-wrap gap-1.5 pl-6">
+                <div className="flex flex-wrap gap-1.5 ps-6">
                   {preview.existingTags.map((name) => (
                     <span
                       className="rounded-full border px-2 py-0.5 text-xs"
@@ -368,11 +368,11 @@ export function PreviewStep({
                   </span>
                 )}
               </label>
-              <p className="text-muted-foreground pl-6 text-xs">
+              <p className="text-muted-foreground ps-6 text-xs">
                 {t("eachCodeKeepsItsOld")}
               </p>
               {keeping && branded.length > 0 && (
-                <div className="flex flex-col gap-2 pl-6 sm:flex-row sm:items-center">
+                <div className="flex flex-col gap-2 ps-6 sm:flex-row sm:items-center">
                   <span className="text-sm">{t("linksOn")}</span>
                   <Select
                     onValueChange={(value) =>
@@ -407,7 +407,7 @@ export function PreviewStep({
                 </div>
               )}
               {keeping && preview?.backHalves && (
-                <div className="space-y-2 pl-6">
+                <div className="space-y-2 ps-6">
                   {preview.backHalves.canUse ? (
                     <Note icon={<Info />}>
                       <p>

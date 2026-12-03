@@ -86,7 +86,7 @@ export function EyeTabs({
           >
             {t(`positions.${eye}`)}
             {marked(eye) && (
-              <span aria-hidden className="ml-1 opacity-70">
+              <span aria-hidden className="ms-1 opacity-70">
                 •
               </span>
             )}

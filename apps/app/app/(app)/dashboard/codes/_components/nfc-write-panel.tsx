@@ -55,7 +55,7 @@ export function NfcWritePanel({
         </div>
         <div className="space-y-2">
           <p className="text-sm font-medium">{t("onIphone")}</p>
-          <ol className="text-muted-foreground list-decimal space-y-1.5 pl-5 text-sm marker:tabular-nums">
+          <ol className="text-muted-foreground list-decimal space-y-1.5 ps-5 text-sm marker:tabular-nums">
             {IPHONE_STEPS.map((step) => (
               <li key={step}>{step}</li>
             ))}

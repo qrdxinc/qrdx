@@ -231,7 +231,7 @@ export function MoreMenu({
           <DrawerTrigger asChild>{trigger}</DrawerTrigger>
         </TooltipWrapper>
         <DrawerContent>
-          <DrawerHeader className="px-5 pt-3 pb-1 text-left group-data-[vaul-drawer-direction=bottom]/drawer-content:text-left">
+          <DrawerHeader className="px-5 pt-3 pb-1 text-start group-data-[vaul-drawer-direction=bottom]/drawer-content:text-start">
             <DrawerTitle>{t("more")}</DrawerTitle>
             <DrawerDescription className="sr-only">
               {t("moreThingsToDoWith")}
@@ -286,7 +286,7 @@ export function MoreMenu({
 }
 
 const drawerRowClass =
-  "hover:bg-accent active:bg-accent flex w-full items-start gap-3 rounded-md px-3 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none";
+  "hover:bg-accent active:bg-accent flex w-full items-start gap-3 rounded-md px-3 py-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none";
 
 /**
  * "Make it dynamic…": the code builder over the editor for a URL code

@@ -109,7 +109,7 @@ export function ArtLookWriteButton({
   return (
     <Button
       className={cn(
-        "text-muted-foreground -mr-2 h-7 gap-1.5 text-xs",
+        "text-muted-foreground -me-2 h-7 gap-1.5 text-xs",
         className,
       )}
       disabled={disabled || writing}

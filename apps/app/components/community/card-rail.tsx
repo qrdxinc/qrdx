@@ -108,7 +108,7 @@ function RailButton({
       className={cn(
         // Centred on the designs' boxes (the row's top 80%), over the edge.
         "bg-background/95 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-[38%] z-20 hidden size-9 -translate-y-1/2 place-items-center rounded-full border shadow-sm transition-opacity duration-200 outline-none focus-visible:ring-[3px] md:grid",
-        side === "start" ? "-left-2" : "-right-2",
+        side === "start" ? "-inset-s-2" : "-inset-e-2",
         shown ? "opacity-100" : "pointer-events-none opacity-0",
       )}
       onClick={onClick}

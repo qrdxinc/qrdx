@@ -113,7 +113,7 @@ export function ItemCard({
             // The stage's chip look, matching the type mark across it
             <NewTag
               aria-hidden
-              className={cn(NEW_CHIP, "absolute top-2.5 left-2.5 z-[3]")}
+              className={cn(NEW_CHIP, "absolute top-2.5 inset-s-2.5 z-[3]")}
               data-new-tag=""
             />
           )}
@@ -121,7 +121,7 @@ export function ItemCard({
         {/* Outside the stage, whose layer sits under the card's link, so
             the mark can be hovered for its tooltip */}
         <CardTypeChip
-          className="absolute top-2.5 right-2.5 z-20"
+          className="absolute top-2.5 inset-e-2.5 z-20"
           href={cardHref(card)}
           label={
             card.type === "collection" && card.itemCount !== undefined
@@ -215,7 +215,7 @@ function CardPicture({
       // The top of the page on a phone, rising from the stage's edge.
       return card.page ? (
         <LightPhone
-          className="absolute top-[12%] left-1/4 w-1/2"
+          className="absolute top-[12%] inset-s-1/4 w-1/2"
           content={card.page.content}
         />
       ) : null;
@@ -243,14 +243,14 @@ function KitPicture({
     <>
       {card.page && (
         <div
-          className={cn("absolute top-[9%] left-[47%] w-[40%]", stage.kitPage)}
+          className={cn("absolute top-[9%] inset-s-[47%] w-[40%]", stage.kitPage)}
         >
           <LightPhone className="w-full" content={card.page.content} still />
         </div>
       )}
       <div
         className={cn(
-          "absolute top-[27%] left-[10%] aspect-square w-[42%]",
+          "absolute top-[27%] inset-s-[10%] aspect-square w-[42%]",
           stage.kitLook,
         )}
       >

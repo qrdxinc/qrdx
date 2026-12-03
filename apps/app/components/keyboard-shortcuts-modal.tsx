@@ -147,7 +147,7 @@ export function KeyboardShortcutsModal({
           </DialogDescription>
         </DialogHeader>
 
-        <ScrollArea className="max-h-[calc(85vh-120px)] pr-4">
+        <ScrollArea className="max-h-[calc(85vh-120px)] pe-4">
           <div className="space-y-6">
             {shortcutCategories.map((category) => (
               <div key={category.id} className="space-y-3">

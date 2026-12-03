@@ -76,7 +76,7 @@ function Chip({
       aria-pressed={active}
       className={cn(
         "bg-background hover:border-foreground/30 flex h-8 shrink-0 items-center gap-1.5 rounded-full border text-xs whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
-        preview ? "pr-3 pl-1" : "px-3",
+        preview ? "pe-3 ps-1" : "px-3",
         active && "border-foreground ring-foreground/15 font-medium ring-2",
       )}
       disabled={disabled}

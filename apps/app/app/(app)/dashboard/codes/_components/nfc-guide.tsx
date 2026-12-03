@@ -50,12 +50,12 @@ export function NfcGuide({
               : t("blankNfcTagsStickersCards")}{" "}
             {t("lookForAnNtag213Ntag215")}
           </p>
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-start text-sm">
             <thead>
               <tr className="text-muted-foreground border-b text-xs">
                 <th className="py-1.5 font-normal">{t("chip")}</th>
                 <th className="py-1.5 font-normal">{t("memory")}</th>
-                <th className="py-1.5 text-right font-normal">
+                <th className="py-1.5 text-end font-normal">
                   {t("thisLink")}
                 </th>
               </tr>
@@ -67,7 +67,7 @@ export function NfcGuide({
                   <td className="py-1.5 tabular-nums">
                     {t("bytesBytes", { bytes: tag.bytes })}
                   </td>
-                  <td className="py-1.5 text-right">
+                  <td className="py-1.5 text-end">
                     {tag.bytes >= bytes ? (
                       <span className="text-foreground inline-flex items-center gap-1">
                         <Tick className="size-4" />

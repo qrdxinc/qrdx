@@ -141,7 +141,7 @@ export default async function CommunityItemPage({
                 page={
                   page && (
                     <LightPhone
-                      className="absolute top-[9%] left-[54%] w-[38%]"
+                      className="absolute top-[9%] inset-s-[54%] w-[38%]"
                       content={page.content}
                       still
                     />
@@ -323,7 +323,7 @@ export default async function CommunityItemPage({
           {page && (
             <section className="bg-muted/30 rounded-xl border p-5 text-sm">
               <h2 className="font-semibold">How to use it</h2>
-              <ol className="text-muted-foreground mt-2 list-decimal space-y-1 pl-5">
+              <ol className="text-muted-foreground mt-2 list-decimal space-y-1 ps-5">
                 <li>Select Use {item.type === "kit" ? "kit" : "template"}.</li>
                 <li>
                   {item.type === "kit"
@@ -341,7 +341,7 @@ export default async function CommunityItemPage({
           {isDesign && (
             <section className="bg-muted/30 rounded-xl border p-5 text-sm">
               <h2 className="font-semibold">How to use it</h2>
-              <ol className="text-muted-foreground mt-2 list-decimal space-y-1 pl-5">
+              <ol className="text-muted-foreground mt-2 list-decimal space-y-1 ps-5">
                 <li>Select Use in editor.</li>
                 <li>
                   Enter your content

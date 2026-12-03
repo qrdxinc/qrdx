@@ -179,7 +179,7 @@ export function MediaLinkAssist({
       </div>
       {!isClean && (
         <Button
-          className="h-auto max-w-full justify-start whitespace-normal py-1.5 text-left"
+          className="h-auto max-w-full justify-start whitespace-normal py-1.5 text-start"
           onClick={() => {
             onApply({
               url: parsed.url,

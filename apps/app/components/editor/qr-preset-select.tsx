@@ -396,7 +396,7 @@ const ThemePresetSelect: React.FC<ThemePresetSelectProps> = ({
                       />
                     </div>
                   )}
-                <span className="truncate text-left font-medium capitalize">
+                <span className="truncate text-start font-medium capitalize">
                   {(isShuffleId(currentPreset) &&
                     getPresetLabel(currentPreset)) ||
                     presets[currentPresetName || "default"]?.label ||

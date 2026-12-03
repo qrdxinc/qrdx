@@ -275,7 +275,7 @@ export function GalleryGrid({
             <>
               <button
                 aria-label={text.previous}
-                className="-translate-y-1/2 absolute top-1/2 left-2 flex size-11 items-center justify-center rounded-full bg-black/50 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white"
+                className="-translate-y-1/2 absolute top-1/2 inset-s-2 flex size-11 items-center justify-center rounded-full bg-black/50 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white"
                 onClick={() => step(-1)}
                 type="button"
               >
@@ -283,7 +283,7 @@ export function GalleryGrid({
               </button>
               <button
                 aria-label={text.next}
-                className="-translate-y-1/2 absolute top-1/2 right-2 flex size-11 items-center justify-center rounded-full bg-black/50 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white"
+                className="-translate-y-1/2 absolute top-1/2 inset-e-2 flex size-11 items-center justify-center rounded-full bg-black/50 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white"
                 onClick={() => step(1)}
                 type="button"
               >

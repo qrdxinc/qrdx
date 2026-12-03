@@ -142,7 +142,7 @@ export function WhatsNewModal({
                     </>
                   )}
                 </p>
-                <DialogTitle className="mt-2 pr-8 text-xl leading-snug font-semibold tracking-tight text-balance">
+                <DialogTitle className="mt-2 pe-8 text-xl leading-snug font-semibold tracking-tight text-balance">
                   {shown.title}
                 </DialogTitle>
                 <DialogDescription className="mt-2 text-pretty">
@@ -194,7 +194,7 @@ export function WhatsNewModal({
                   <ArrowRight2 aria-hidden className="size-4" />
                 </Button>
               </div>
-              <div className="ml-auto flex items-center gap-2">
+              <div className="ms-auto flex items-center gap-2">
                 <Button
                   asChild
                   size="sm"
@@ -216,7 +216,7 @@ export function WhatsNewModal({
 
             <DialogClose
               aria-label={t("close")}
-              className="bg-background/85 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-3 right-3 grid size-8 place-items-center rounded-full border shadow-xs outline-none backdrop-blur-sm transition-colors focus-visible:ring-[3px]"
+              className="bg-background/85 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-3 inset-e-3 grid size-8 place-items-center rounded-full border shadow-xs outline-none backdrop-blur-sm transition-colors focus-visible:ring-[3px]"
             >
               <Close aria-hidden className="size-4" />
             </DialogClose>

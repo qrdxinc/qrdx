@@ -241,7 +241,7 @@ export function ContentDialogBody({
             <div className="flex items-center gap-3">
               <Button
                 aria-label={t("backToAllTypes")}
-                className="-ml-2 shrink-0"
+                className="-ms-2 shrink-0"
                 onClick={back}
                 size="icon-sm"
                 type="button"
@@ -300,7 +300,7 @@ function TypeGrid({
         return (
           <button
             className={cn(
-              "flex min-w-0 items-center gap-2.5 rounded-xl p-2 text-left transition-colors outline-none",
+              "flex min-w-0 items-center gap-2.5 rounded-xl p-2 text-start transition-colors outline-none",
               "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
             )}
             key={type}

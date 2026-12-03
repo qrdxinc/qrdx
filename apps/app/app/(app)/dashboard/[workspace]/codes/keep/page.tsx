@@ -78,7 +78,7 @@ export default async function KeepCodesPage({
   return (
     <div className="space-y-6">
       <div className="space-y-4">
-        <Button asChild className="-ml-2" size="sm" variant="ghost">
+        <Button asChild className="-ms-2" size="sm" variant="ghost">
           <Link href={workspaceHref(workspace, "/codes")}>
             <ArrowLeft />
             {t("allCodes")}

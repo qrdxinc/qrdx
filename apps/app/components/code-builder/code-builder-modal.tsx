@@ -1217,7 +1217,7 @@ export default function CodeBuilderModal({
               const Icon = item.icon;
               return (
                 <button
-                  className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg border p-3 text-left transition-colors outline-none focus-visible:ring-[3px]"
+                  className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-[3px]"
                   key={item.type}
                   onClick={() => {
                     setOpen(false);
@@ -1345,7 +1345,7 @@ export default function CodeBuilderModal({
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <Button
-          className="-ml-2"
+          className="-ms-2"
           onClick={closePanel}
           size="sm"
           type="button"
@@ -1413,7 +1413,7 @@ export default function CodeBuilderModal({
     main = (
       <div className="space-y-3">
         <Button
-          className="-ml-2"
+          className="-ms-2"
           onClick={closePanel}
           size="sm"
           type="button"
@@ -1535,7 +1535,7 @@ export default function CodeBuilderModal({
         footerEnd={
           <>
             {nearCap && phase === "form" && usage && plans && (
-              <span className="text-muted-foreground mr-1 text-xs">
+              <span className="text-muted-foreground me-1 text-xs">
                 {t("usedOfLimitActiveCodes", {
                   used: usage.used,
                   limit: usage.limit,

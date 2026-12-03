@@ -158,7 +158,7 @@ export function AudioPlaylist({
                 <button
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "flex min-h-11 w-full items-center gap-3 rounded-(--lp-radius) px-2 py-1.5 text-left text-sm hover:bg-(--lp-bg) focus-visible:outline-2 focus-visible:outline-(--lp-primary)",
+                    "flex min-h-11 w-full items-center gap-3 rounded-(--lp-radius) px-2 py-1.5 text-start text-sm hover:bg-(--lp-bg) focus-visible:outline-2 focus-visible:outline-(--lp-primary)",
                     active && "bg-(--lp-bg) font-medium",
                   )}
                   data-lp-block={blockId}

@@ -251,7 +251,7 @@ export function DesignSteps({
         <StepLine status="running">{t("repairing")}</StepLine>
       )}
       {running && (
-        <li className="pl-7">
+        <li className="ps-7">
           <button
             className="text-muted-foreground hover:text-foreground text-xs underline decoration-current/30 underline-offset-4"
             onClick={() => stop()}
@@ -379,13 +379,13 @@ export function AskUserCard({
         <span>{input.question}</span>
       </p>
       {answered !== null ? (
-        <p className="text-muted-foreground pl-6 text-xs">
+        <p className="text-muted-foreground ps-6 text-xs">
           {t("youAnsweredAnswered", { answered })}
         </p>
       ) : !open ? (
-        <p className="text-muted-foreground pl-6 text-xs">{t("notAnswered")}</p>
+        <p className="text-muted-foreground ps-6 text-xs">{t("notAnswered")}</p>
       ) : (
-        <div className="space-y-2 pl-6">
+        <div className="space-y-2 ps-6">
           <div className="flex flex-wrap gap-1.5">
             {options.map((option) => (
               <Button
@@ -480,7 +480,7 @@ export function Changes({ changes }: { changes: string[] }) {
   return (
     <div className="space-y-1">
       <p className="text-muted-foreground text-xs">{t("changedToGetThere")}</p>
-      <ul className="text-muted-foreground list-disc space-y-0.5 pl-4 text-xs leading-5">
+      <ul className="text-muted-foreground list-disc space-y-0.5 ps-4 text-xs leading-5">
         {shown.map((change) => (
           <li key={change}>{change}</li>
         ))}

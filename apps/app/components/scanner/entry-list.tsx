@@ -57,9 +57,9 @@ export function EntryList({
           summarizeScan(parseScan(entry.value, entry.format)),
         );
         return (
-          <li className="flex items-center gap-1 pr-1" key={entry.id}>
+          <li className="flex items-center gap-1 pe-1" key={entry.id}>
             <button
-              className="hover:bg-muted/50 flex min-w-0 flex-1 items-center gap-3 rounded-l-xl px-3 py-2.5 text-left"
+              className="hover:bg-muted/50 flex min-w-0 flex-1 items-center gap-3 rounded-s-xl px-3 py-2.5 text-start"
               onClick={() => onOpen(entry)}
               type="button"
             >

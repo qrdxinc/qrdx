@@ -77,7 +77,7 @@ export function CodesTable({
       <TableHeader>
         <TableRow>
           {selection && (
-            <TableHead className="w-8 pr-0">
+            <TableHead className="w-8 pe-0">
               <TooltipWrapper
                 kbd={keyboardShortcuts ? [modKey, "A"] : undefined}
                 label={t("selectAllOnThisPage")}
@@ -106,7 +106,7 @@ export function CodesTable({
             </TableHead>
           )}
           {shows("scans") && (
-            <TableHead className="hidden text-right sm:table-cell">
+            <TableHead className="hidden text-end sm:table-cell">
               {t.rich("scans7Days", {
                 span: (chunks) => <span className="font-normal">{chunks}</span>,
               })}
@@ -139,7 +139,7 @@ export function CodesTable({
               {...selection?.rowProps(code.id)}
             >
               {selection && (
-                <TableCell className="w-8 pr-0">
+                <TableCell className="w-8 pe-0">
                   <Checkbox
                     aria-label={t("selectTitle", { title })}
                     {...selection.checkboxProps(code.id)}
@@ -237,7 +237,7 @@ export function CodesTable({
                         width={48}
                       />
                     )}
-                    <span className="min-w-10 text-right tabular-nums">
+                    <span className="min-w-10 text-end tabular-nums">
                       {formatNumber(code.scanCount)}
                     </span>
                   </div>
@@ -257,7 +257,7 @@ export function CodesTable({
                   status={code.status}
                 />
               </TableCell>
-              <TableCell className="text-right">
+              <TableCell className="text-end">
                 <CodeActionsMenu
                   bulkKeys={(selection?.count ?? 0) > 0}
                   code={code}

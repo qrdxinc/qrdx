@@ -924,11 +924,11 @@ export function PageEditor({
                       them.
                     </span>
                   </p>
-                  <div className="pl-5.5">
+                  <div className="ps-5.5">
                     <SampleList items={samples} />
                   </div>
                   {!readOnly && (
-                    <div className="pl-5.5">
+                    <div className="ps-5.5">
                       <Button
                         onClick={removeAllSamples}
                         size="sm"
@@ -1000,7 +1000,7 @@ export function PageEditor({
                         </span>
                         <button
                           aria-expanded={open}
-                          className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1 text-left hover:bg-muted"
+                          className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1 text-start hover:bg-muted"
                           onClick={() => setSelected(open ? null : block.id)}
                           type="button"
                         >

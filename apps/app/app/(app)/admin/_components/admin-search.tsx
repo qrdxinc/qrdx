@@ -15,12 +15,12 @@ export function AdminSearch() {
       <form action="/admin/search" className="relative" method="get">
         <SearchNormal1
           aria-hidden
-          className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+          className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2"
         />
         <Input
           aria-label="Search users, codes, pages, teams and apps"
           autoComplete="off"
-          className="pl-9"
+          className="ps-9"
           defaultValue={current}
           key={current}
           maxLength={200}

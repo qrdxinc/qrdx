@@ -46,7 +46,7 @@ export function IntegrationCard({
       )}
     >
       {/* Status badges */}
-      <div className="absolute top-5 right-5 flex items-center gap-1.5">
+      <div className="absolute top-5 inset-e-5 flex items-center gap-1.5">
         {isConnected && (
           <Badge
             variant="outline"

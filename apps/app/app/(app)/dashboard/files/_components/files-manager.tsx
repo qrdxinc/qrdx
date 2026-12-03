@@ -563,7 +563,7 @@ export function FilesManager({
                       })}{" "}
                     </p>
                     {deleting.pages.length > 0 && (
-                      <ul className="list-disc pl-5">
+                      <ul className="list-disc ps-5">
                         {deleting.pages.slice(0, 5).map((page) => (
                           <li key={page.id}>
                             <Link

@@ -127,7 +127,7 @@ export function LinkSourceMenu({ className }: { className?: string }) {
         <DropdownMenuTrigger asChild>
           <Button
             className={cn(
-              "text-muted-foreground hover:text-foreground data-[state=open]:text-foreground -mr-2 h-7 gap-1 px-2 text-xs",
+              "text-muted-foreground hover:text-foreground data-[state=open]:text-foreground -me-2 h-7 gap-1 px-2 text-xs",
               className,
             )}
             size="sm"

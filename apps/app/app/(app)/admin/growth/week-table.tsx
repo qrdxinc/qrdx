@@ -44,7 +44,7 @@ export function WeekTable({
         <TableRow>
           <TableHead>{firstLabel}</TableHead>
           {columns.map((column) => (
-            <TableHead className="text-right" key={column.id}>
+            <TableHead className="text-end" key={column.id}>
               {column.label}
             </TableHead>
           ))}
@@ -60,7 +60,7 @@ export function WeekTable({
               )}
             </TableCell>
             {columns.map((column) => (
-              <TableCell className="text-right tabular-nums" key={column.id}>
+              <TableCell className="text-end tabular-nums" key={column.id}>
                 {column.cells[i]}
               </TableCell>
             ))}
@@ -72,7 +72,7 @@ export function WeekTable({
           <TableRow>
             <TableCell>{totalLabel}</TableCell>
             {columns.map((column) => (
-              <TableCell className="text-right tabular-nums" key={column.id}>
+              <TableCell className="text-end tabular-nums" key={column.id}>
                 {column.total}
               </TableCell>
             ))}

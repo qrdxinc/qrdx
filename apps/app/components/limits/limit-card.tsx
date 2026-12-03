@@ -128,7 +128,7 @@ export function LimitCard({
           )}
           {onDismiss && (
             <Button
-              className="text-muted-foreground ml-auto"
+              className="text-muted-foreground ms-auto"
               onClick={onDismiss}
               size="sm"
               type="button"

@@ -93,7 +93,7 @@ export default async function AdminCommunityPage({
               <TableHead>Name</TableHead>
               <TableHead>Type</TableHead>
               <TableHead>Creator</TableHead>
-              <TableHead className="text-right">Uses</TableHead>
+              <TableHead className="text-end">Uses</TableHead>
               <TableHead>Published</TableHead>
               <TableHead />
             </TableRow>
@@ -129,11 +129,11 @@ export default async function AdminCommunityPage({
                     row.displayName
                   )}
                 </TableCell>
-                <TableCell className="text-right tabular-nums">
+                <TableCell className="text-end tabular-nums">
                   {formatNumber(row.useCount)}
                 </TableCell>
                 <TableCell>{formatDate(row.publishedAt)}</TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   <RemoveItemButton
                     afterRemove="refresh"
                     itemId={row.id}

@@ -14,7 +14,7 @@ import { useCan } from "@/components/workspace-provider";
 import type { FirstSteps } from "./first-run-rules";
 
 const ROW =
-  "flex min-h-11 w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm";
+  "flex min-h-11 w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start text-sm";
 const OPEN =
   "group hover:bg-muted focus-visible:ring-ring/50 outline-none transition-colors focus-visible:ring-[3px]";
 
@@ -148,7 +148,7 @@ export function FirstStepsCard({
           </p>
         </div>
         <Button
-          className="text-muted-foreground -mt-1 -mr-2"
+          className="text-muted-foreground -mt-1 -me-2"
           onClick={() => {
             setHidden(true);
             spotlights.markSeen("home-first-steps");

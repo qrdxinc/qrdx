@@ -340,7 +340,7 @@ export function DynamicLimitCard({
 // A choice on the panel's surface: nothing at rest, a soft fill on hover,
 // and the picked one a soft fill with a ring.
 const choiceItemClass =
-  "hover:bg-foreground/5 hover:text-foreground data-[state=on]:bg-foreground/5 data-[state=on]:text-foreground data-[state=on]:ring-2 data-[state=on]:ring-foreground/80 h-auto flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-left whitespace-normal";
+  "hover:bg-foreground/5 hover:text-foreground data-[state=on]:bg-foreground/5 data-[state=on]:text-foreground data-[state=on]:ring-2 data-[state=on]:ring-foreground/80 h-auto flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-start whitespace-normal";
 
 /**
  * Static or Dynamic, under a valid website address. Static encodes the
@@ -681,7 +681,7 @@ export function DynamicLinkToggle() {
 
       {userId && !linked && (
         <Button
-          className="text-muted-foreground hover:text-foreground -ml-2 h-7 px-2 text-xs"
+          className="text-muted-foreground hover:text-foreground -ms-2 h-7 px-2 text-xs"
           disabled={isPending}
           onClick={openLinkOptions}
           size="sm"
@@ -694,7 +694,7 @@ export function DynamicLinkToggle() {
 
       {linked && (
         <div className="space-y-3">
-          <div className="bg-background flex h-9 min-w-0 items-center gap-2 rounded-full border pr-1 pl-3.5 shadow-xs">
+          <div className="bg-background flex h-9 min-w-0 items-center gap-2 rounded-full border pe-1 ps-3.5 shadow-xs">
             <code className="min-w-0 flex-1 truncate font-mono text-xs">
               {linked.shortLink.replace(/^https?:\/\//, "")}
             </code>
@@ -760,7 +760,7 @@ export function DynamicLinkToggle() {
                 {t("linkOptions")}
               </Button>
             </div>
-            <Button asChild className="-ml-2.5" size="sm" variant="ghost">
+            <Button asChild className="-ms-2.5" size="sm" variant="ghost">
               <Link href={dashboardEntry(`codes/${linked.id}`)}>
                 {t("scansSettings")}
                 <ArrowRight />

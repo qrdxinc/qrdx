@@ -124,7 +124,7 @@ function ProgressRing({
 }
 
 const ROW =
-  "flex min-h-10 w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm";
+  "flex min-h-10 w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start text-sm";
 
 function OpenTask({
   label,
@@ -426,7 +426,7 @@ export function SetupGuide() {
               // Phones: a round progress button.
               "relative size-11",
               // From md: a pill.
-              "md:h-10 md:w-auto md:gap-2 md:pr-3.5 md:pl-2.5",
+              "md:h-10 md:w-auto md:gap-2 md:pe-3.5 md:ps-2.5",
             )}
             size="icon-lg"
             variant="outline"
@@ -480,7 +480,7 @@ export function SetupGuide() {
           </div>
           <Button
             aria-label={t("collapse")}
-            className="text-muted-foreground -mt-1 -mr-1.5"
+            className="text-muted-foreground -mt-1 -me-1.5"
             onClick={() => setOpen(false)}
             size="icon-sm"
             variant="ghost"

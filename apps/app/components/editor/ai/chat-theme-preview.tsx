@@ -111,7 +111,7 @@ export function ChatThemePreview({
       >
         <div
           className={cn(
-            "group/control hover:bg-background/50 flex h-10 w-full shrink-0 cursor-pointer items-center gap-2 p-1.5 pr-2 transition-colors duration-300 ease-in-out",
+            "group/control hover:bg-background/50 flex h-10 w-full shrink-0 cursor-pointer items-center gap-2 p-1.5 pe-2 transition-colors duration-300 ease-in-out",
             isExpanded ? "border-b" : "border-transparent",
           )}
           onClick={() => setIsExpanded(!isExpanded)}
@@ -155,7 +155,7 @@ export function ChatThemePreview({
             />
           </div>
 
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ms-auto flex items-center gap-1">
             <Button
               variant="ghost"
               className="h-7 gap-1.5 px-2 shadow-none"
@@ -167,7 +167,7 @@ export function ChatThemePreview({
 
             <button
               type="button"
-              className="text-foreground/75 group-hover/control:text-foreground ml-auto transition-colors"
+              className="text-foreground/75 group-hover/control:text-foreground ms-auto transition-colors"
               aria-label={
                 isExpanded ? t("collapseSection") : t("expandSection")
               }

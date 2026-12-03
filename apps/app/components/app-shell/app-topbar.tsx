@@ -112,7 +112,7 @@ export function AppTopBar({
         </span>
         <Breadcrumb slug={slug} />
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 md:gap-2">
+        <div className="ms-auto flex shrink-0 items-center gap-1.5 md:gap-2">
           <CommandMenu docsSearch={docsSearch} />
           <CreateMenu />
           <HelpMenu />

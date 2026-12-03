@@ -167,7 +167,7 @@ export function CommunityThemePreviewDialog({
           <button
             type="button"
             onClick={goToPrev}
-            className="absolute -left-14 top-1/2 -translate-y-1/2 rounded-full border bg-background/80 p-2 text-foreground shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-background"
+            className="absolute -inset-s-14 top-1/2 -translate-y-1/2 rounded-full border bg-background/80 p-2 text-foreground shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-background"
             aria-label="Previous theme"
           >
             <ArrowLeft2 className="size-5" />
@@ -177,7 +177,7 @@ export function CommunityThemePreviewDialog({
           <button
             type="button"
             onClick={goToNext}
-            className="absolute -right-14 top-1/2 -translate-y-1/2 rounded-full border bg-background/80 p-2 text-foreground shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-background"
+            className="absolute -inset-e-14 top-1/2 -translate-y-1/2 rounded-full border bg-background/80 p-2 text-foreground shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-background"
             aria-label="Next theme"
           >
             <ArrowRight2 className="size-5" />
@@ -240,7 +240,7 @@ export function CommunityThemePreviewDialog({
               >
                 <Share className="size-4" />
               </button>
-              <div className="mr-2 h-4 w-px bg-border" />
+              <div className="me-2 h-4 w-px bg-border" />
               <Button onClick={handleViewDetails} size="sm">
                 Open in Playground
                 <ArrowRight aria-hidden />

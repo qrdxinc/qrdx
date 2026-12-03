@@ -118,7 +118,7 @@ export default async function PortalHomePage({ params }: Props) {
                         </p>
                       )}
                     </div>
-                    <div className="shrink-0 text-right">
+                    <div className="shrink-0 text-end">
                       <p className="text-sm font-medium tabular-nums">
                         {formatNumber(code.scanCount)}
                         <span className="text-muted-foreground font-normal">

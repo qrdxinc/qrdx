@@ -240,7 +240,7 @@ export default async function SuccessPage({
         {steps.length > 0 && (
           <ul
             className={cn(
-              "grid w-full gap-4 text-left",
+              "grid w-full gap-4 text-start",
               steps.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
             )}
           >

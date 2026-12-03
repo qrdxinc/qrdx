@@ -90,14 +90,14 @@ function ControlSection({
                   <button
                     aria-expanded={isExpanded}
                     aria-haspopup="dialog"
-                    className="hover:bg-accent/30 group-hover/header:bg-accent/30 focus-visible:bg-accent/40 aria-expanded:bg-accent/40 flex w-full items-center gap-2 px-4 py-3 text-left transition-colors outline-none"
+                    className="hover:bg-accent/30 group-hover/header:bg-accent/30 focus-visible:bg-accent/40 aria-expanded:bg-accent/40 flex w-full items-center gap-2 px-4 py-3 text-start transition-colors outline-none"
                     type="button"
                   >
                     <span className="text-sm font-medium">{title}</span>
                     {badge}
                     {hint && <span aria-hidden className="size-4 shrink-0" />}
                     {showKbd && <Kbd>{kbd}</Kbd>}
-                    <span className="text-muted-foreground ml-auto flex min-w-0 items-center gap-2 truncate text-xs">
+                    <span className="text-muted-foreground ms-auto flex min-w-0 items-center gap-2 truncate text-xs">
                       {summary}
                     </span>
                     <ArrowRight2
@@ -120,7 +120,7 @@ function ControlSection({
               <button
                 aria-controls={contentId}
                 aria-expanded={isExpanded}
-                className="hover:bg-accent/30 group-hover/header:bg-accent/30 focus-visible:bg-accent/40 flex w-full items-center gap-2 px-4 py-3 text-left transition-colors outline-none"
+                className="hover:bg-accent/30 group-hover/header:bg-accent/30 focus-visible:bg-accent/40 flex w-full items-center gap-2 px-4 py-3 text-start transition-colors outline-none"
                 onClick={() => setIsExpanded((prev) => !prev)}
                 type="button"
               >
@@ -130,7 +130,7 @@ function ControlSection({
                 {showKbd && <Kbd>{kbd}</Kbd>}
                 <span
                   className={cn(
-                    "text-muted-foreground ml-auto flex min-w-0 items-center gap-2 truncate text-xs transition-opacity",
+                    "text-muted-foreground ms-auto flex min-w-0 items-center gap-2 truncate text-xs transition-opacity",
                     isExpanded && "opacity-0",
                   )}
                 >
@@ -148,7 +148,7 @@ function ControlSection({
           {hint && (
             // Lies over the header (a button can't hold another button) and
             // lines the (i) up with the spacer after the title.
-            <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center gap-2 px-4">
+            <span className="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center gap-2 px-4">
               <span aria-hidden className="invisible text-sm font-medium">
                 {title}
               </span>

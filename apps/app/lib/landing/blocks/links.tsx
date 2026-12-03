@@ -128,7 +128,7 @@ function LinkGrid({
           <li className={cn(item.featured && "col-span-2")} key={item.id}>
             <a
               className={cn(
-                "group flex h-full flex-col overflow-hidden rounded-(--lp-radius) text-left transition-[filter,transform] hover:brightness-95 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lp-primary)",
+                "group flex h-full flex-col overflow-hidden rounded-(--lp-radius) text-start transition-[filter,transform] hover:brightness-95 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lp-primary)",
                 bare
                   ? "gap-2"
                   : outline
@@ -191,7 +191,7 @@ function LinkRows({ id, props }: { id: string; props: LinksProps }) {
         return (
           <li key={item.id}>
             <a
-              className="group flex min-h-14 items-center gap-3 py-3.5 text-left text-[15px] leading-snug font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lp-primary)"
+              className="group flex min-h-14 items-center gap-3 py-3.5 text-start text-[15px] leading-snug font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lp-primary)"
               {...linkProps(item.url, id, item.id)}
             >
               {item.thumbnail ? (
@@ -277,7 +277,7 @@ function LinksBlock({ id, props, context }: BlockRenderProps<LinksProps>) {
                   {...linkProps(item.url, id, item.id)}
                 >
                   {leading && (
-                    <span className="absolute top-1/2 left-1.5 flex size-10 -translate-y-1/2 items-center justify-center">
+                    <span className="absolute top-1/2 inset-s-1.5 flex size-10 -translate-y-1/2 items-center justify-center">
                       {leading}
                     </span>
                   )}

@@ -143,7 +143,7 @@ function FeatureCard({
             behind start at the top, where their title peeks out. */}
         <div
           className={cn(
-            "flex min-h-9 pr-6",
+            "flex min-h-9 pe-6",
             top ? "items-center" : "items-start",
           )}
         >
@@ -170,7 +170,7 @@ function FeatureCard({
       {onDismiss && (
         <button
           aria-label={dismissLabel}
-          className="text-muted-foreground hover:text-foreground hover:bg-foreground/[0.05] focus-visible:ring-ring/50 absolute top-2 right-2 grid size-6 place-items-center rounded-md outline-none transition-colors focus-visible:ring-[3px]"
+          className="text-muted-foreground hover:text-foreground hover:bg-foreground/[0.05] focus-visible:ring-ring/50 absolute top-2 inset-e-2 grid size-6 place-items-center rounded-md outline-none transition-colors focus-visible:ring-[3px]"
           onClick={onDismiss}
           type="button"
         >

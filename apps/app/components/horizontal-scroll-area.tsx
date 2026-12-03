@@ -22,13 +22,13 @@ export function HorizontalScrollArea({
     <div className="relative w-full">
       <div
         className={cn(
-          "from-background/75 pointer-events-none absolute right-0 left-0 z-10 h-full bg-linear-to-r to-transparent to-10% opacity-0 transition-opacity",
+          "from-background/75 pointer-events-none absolute inset-e-0 inset-s-0 z-10 h-full bg-linear-to-r to-transparent to-10% opacity-0 transition-opacity",
           isScrollStart ? "opacity-0" : "opacity-100",
         )}
       />
       <div
         className={cn(
-          "from-background/75 pointer-events-none absolute right-0 left-0 z-10 h-full bg-linear-to-l to-transparent to-10% opacity-0 transition-opacity",
+          "from-background/75 pointer-events-none absolute inset-e-0 inset-s-0 z-10 h-full bg-linear-to-l to-transparent to-10% opacity-0 transition-opacity",
           isScrollEnd ? "opacity-0" : "opacity-100",
         )}
       />
@@ -40,9 +40,9 @@ export function HorizontalScrollArea({
             className,
           )}
         >
-          <div ref={scrollStartRef} className="absolute inset-y-0 left-px" />
+          <div ref={scrollStartRef} className="absolute inset-y-0 inset-s-px" />
           {children}
-          <div ref={scrollEndRef} className="absolute inset-y-0 right-px" />
+          <div ref={scrollEndRef} className="absolute inset-y-0 inset-e-px" />
         </div>
         <ScrollBar orientation="horizontal" className="h-0" />
       </ScrollArea>

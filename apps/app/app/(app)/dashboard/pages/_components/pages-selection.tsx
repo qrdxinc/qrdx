@@ -312,8 +312,8 @@ export function PageCheckboxCell({
   const selectable = usePagesSelectable();
   if (!selectable) return null;
   return header ? (
-    <TableHead className="w-8 pr-0">{children}</TableHead>
+    <TableHead className="w-8 pe-0">{children}</TableHead>
   ) : (
-    <TableCell className="w-8 pr-0">{children}</TableCell>
+    <TableCell className="w-8 pe-0">{children}</TableCell>
   );
 }

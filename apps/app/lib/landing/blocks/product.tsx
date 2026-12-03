@@ -115,7 +115,7 @@ function ProductBlock({ id, props, context }: BlockRenderProps<ProductProps>) {
               {t("product.nutrition")}
             </LpHeading>
             {props.nutrition.basis && (
-              <p className={cn(mutedTextClass, "text-right text-sm")}>
+              <p className={cn(mutedTextClass, "text-end text-sm")}>
                 {props.nutrition.basis}
               </p>
             )}
@@ -134,14 +134,14 @@ function ProductBlock({ id, props, context }: BlockRenderProps<ProductProps>) {
                 >
                   <th
                     className={cn(
-                      "py-2 text-left font-normal",
-                      row.sub ? cn(mutedTextClass, "pl-4") : "font-medium",
+                      "py-2 text-start font-normal",
+                      row.sub ? cn(mutedTextClass, "ps-4") : "font-medium",
                     )}
                     scope="row"
                   >
                     {row.name}
                   </th>
-                  <td className="py-2 text-right tabular-nums">{row.value}</td>
+                  <td className="py-2 text-end tabular-nums">{row.value}</td>
                 </tr>
               ))}
             </tbody>

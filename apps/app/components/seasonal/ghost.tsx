@@ -134,7 +134,7 @@ export function FloatGhost({
   return (
     <div
       ref={rootRef}
-      className="absolute top-0 left-0"
+      className="absolute top-0 inset-s-0"
       style={{ visibility: "hidden" }}
     >
       <motion.div style={{ x: fleeX, y: fleeY }}>

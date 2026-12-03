@@ -470,7 +470,7 @@ function BarcodeCardItem({
           <Checkbox
             aria-label={t("selectLabel", { label: card.label })}
             className={cn(
-              "bg-background absolute top-3 left-3 z-10 transition-opacity",
+              "bg-background absolute top-3 inset-s-3 z-10 transition-opacity",
               selected || selection.count > 0
                 ? "opacity-100"
                 : "opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100",
@@ -525,7 +525,7 @@ function BarcodeCardItem({
           <DropdownMenuTrigger asChild>
             <Button
               aria-label={t("actionsForLabel", { label: card.label })}
-              className="-mr-1 shrink-0"
+              className="-me-1 shrink-0"
               size="icon-sm"
               variant="ghost"
             >

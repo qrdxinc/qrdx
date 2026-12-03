@@ -145,7 +145,7 @@ export function FooterSection({ line }: FooterSectionProps) {
             </LocaleLink>
             <p className="text-sm text-muted-foreground">{t("description")}</p>
           </div>
-          <div className="-ml-2 flex items-center gap-1 sm:ml-0">
+          <div className="-ms-2 flex items-center gap-1 sm:ms-0">
             <a
               href={GITHUB_REPO_URL}
               target="_blank"

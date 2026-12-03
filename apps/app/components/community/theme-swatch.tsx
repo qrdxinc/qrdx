@@ -51,8 +51,8 @@ export function ThemeSwatch({
         className={cn(
           "absolute z-[1] flex items-center rounded-full bg-white/90 ring-1 ring-black/[0.06] backdrop-blur-sm",
           compact
-            ? "right-1.5 bottom-1.5 gap-0.5 p-0.5"
-            : "right-2.5 bottom-2.5 gap-1 p-1",
+            ? "inset-e-1.5 bottom-1.5 gap-0.5 p-0.5"
+            : "inset-e-2.5 bottom-2.5 gap-1 p-1",
         )}
         data-swatch-colors=""
       >

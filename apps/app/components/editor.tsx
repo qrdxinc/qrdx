@@ -62,7 +62,7 @@ function EditorShell() {
     >
       <div className="h-14 shrink-0 border-b" />
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <div className="order-2 flex min-h-0 flex-1 flex-col gap-3 border-t p-4 md:order-1 md:w-[30%] md:min-w-[22rem] md:flex-none md:border-t-0 md:border-r">
+        <div className="order-2 flex min-h-0 flex-1 flex-col gap-3 border-t p-4 md:order-1 md:w-[30%] md:min-w-[22rem] md:flex-none md:border-t-0 md:border-e">
           <div className="bg-muted/60 h-10 animate-pulse rounded-md" />
           <div className="bg-muted/40 h-12 animate-pulse rounded-xl" />
           <div className="bg-muted/40 h-9 animate-pulse rounded-md" />
@@ -240,7 +240,7 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
                 <div
                   className={cn(
                     "flex h-full flex-col",
-                    communityOpen && "pr-[25rem]",
+                    communityOpen && "pe-[25rem]",
                   )}
                 >
                   <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">

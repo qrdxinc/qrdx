@@ -379,7 +379,7 @@ function NumberField({
         aria-label={label}
         className={cn(
           "h-8 px-1.5 text-center text-xs tabular-nums",
-          suffix && "pr-3.5",
+          suffix && "pe-3.5",
         )}
         inputMode="decimal"
         onBlur={() => setDraft(String(value))}
@@ -399,7 +399,7 @@ function NumberField({
         value={draft}
       />
       {suffix && (
-        <span className="text-muted-foreground pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2 text-[10px]">
+        <span className="text-muted-foreground pointer-events-none absolute top-1/2 inset-e-1.5 -translate-y-1/2 text-[10px]">
           {suffix}
         </span>
       )}
@@ -620,7 +620,7 @@ function SafetyRow({
       </div>
       {message && (
         <div
-          className="bg-muted flex min-h-9 items-center gap-2 rounded-md py-1 pr-1 pl-2 text-xs"
+          className="bg-muted flex min-h-9 items-center gap-2 rounded-md py-1 pe-1 ps-2 text-xs"
           title={safetyDetail(safety) ?? undefined}
         >
           <Warning2 aria-hidden="true" className="size-3.5 shrink-0" />
@@ -640,7 +640,7 @@ function SafetyRow({
               {t("makeItScannable")}
             </Button>
           ) : (
-            <span className="text-muted-foreground shrink-0 pr-1">
+            <span className="text-muted-foreground shrink-0 pe-1">
               {role === "code" ? t("lightenTheBackground") : t("darkenTheCode")}
             </span>
           )}

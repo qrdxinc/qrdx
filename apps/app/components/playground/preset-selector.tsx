@@ -60,7 +60,7 @@ export const PresetSelector: React.FC = () => {
 
               {/* Selection Indicator */}
               {isSelected && (
-                <div className="absolute top-2 right-2 pointer-events-none">
+                <div className="absolute top-2 inset-e-2 pointer-events-none">
                   <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500">
                     <span className="font-bold text-white text-sm">✓</span>
                   </div>

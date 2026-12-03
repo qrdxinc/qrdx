@@ -189,21 +189,21 @@ export function OptionTile({
         </span>
       )}
       {selected && (
-        <span className="bg-primary text-primary-foreground absolute top-1 right-1 grid size-4 place-items-center rounded-full shadow-sm">
+        <span className="bg-primary text-primary-foreground absolute top-1 inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
           <Tick className="size-3" />
         </span>
       )}
       {risk && !blocked && (
         <span
           aria-hidden
-          className="absolute top-2.5 left-2.5 size-1.5 rounded-full bg-amber-500 ring-2 ring-white"
+          className="absolute top-2.5 inset-s-2.5 size-1.5 rounded-full bg-amber-500 ring-2 ring-white"
         />
       )}
       {isNew && !blocked && (
         // Top-right, beside the check when the tile is selected; the amber
         // dot keeps the top-left.
         <NewTag
-          className={cn("absolute top-2.5 right-2.5", selected && "right-6")}
+          className={cn("absolute top-2.5 inset-e-2.5", selected && "inset-e-6")}
         />
       )}
     </button>
@@ -287,21 +287,21 @@ export function CompactTile({
         {children}
       </span>
       {selected && (
-        <span className="bg-primary text-primary-foreground absolute -top-1 -right-1 grid size-4 place-items-center rounded-full shadow-sm">
+        <span className="bg-primary text-primary-foreground absolute -top-1 -inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
           <Tick className="size-3" />
         </span>
       )}
       {risk && (
         <span
           aria-hidden
-          className="ring-background absolute bottom-1 left-1 size-1.5 rounded-full bg-amber-500 ring-2"
+          className="ring-background absolute bottom-1 inset-s-1 size-1.5 rounded-full bg-amber-500 ring-2"
         />
       )}
       {isNew && !blocked && (
         // Hangs off the top-right corner, under the check when selected
         <NewTag
           className={cn(
-            "absolute -top-1.5 -right-1 scale-90",
+            "absolute -top-1.5 -inset-e-1 scale-90",
             selected && "top-3",
           )}
         />
@@ -472,11 +472,11 @@ export function ShapePicker<T extends string>({
           <div className="relative min-w-0 flex-1">
             <SearchNormal1
               aria-hidden
-              className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-3.5 -translate-y-1/2"
             />
             <Input
               aria-label={t("searchNoun", { noun })}
-              className="h-8 pl-8 text-sm"
+              className="h-8 ps-8 text-sm"
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "ArrowDown") {

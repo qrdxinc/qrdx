@@ -40,7 +40,7 @@ export function BreakdownCard({
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute inset-y-0 left-0 rounded-md bg-foreground/[0.07]"
+                    className="absolute inset-y-0 inset-s-0 rounded-md bg-foreground/[0.07]"
                     style={{ width: `${share}%` }}
                   />
                   <span className="relative flex min-w-0 items-center gap-2">

@@ -97,7 +97,7 @@ function Swatch({
         />
         {active && (
           <Check
-            className="absolute top-1 right-1 size-3.5"
+            className="absolute top-1 inset-e-1 size-3.5"
             style={{ color: colors.foreground }}
           />
         )}

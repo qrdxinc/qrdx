@@ -51,7 +51,7 @@ export function MessageActions({
       className={cn(
         "invisible flex gap-1 transition-opacity duration-300 ease-out group-hover/message:visible",
         isUser && "justify-end",
-        isAssistant && "justify-start pl-7.5",
+        isAssistant && "justify-start ps-7.5",
       )}
     >
       {onRetry && (

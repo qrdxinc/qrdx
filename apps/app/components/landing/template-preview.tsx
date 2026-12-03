@@ -38,7 +38,7 @@ export function TemplatePreview({
       )}
       inert
     >
-      <div className="absolute top-0 left-0 origin-top-left" style={SCALED}>
+      <div className="absolute top-0 inset-s-0 origin-top-left" style={SCALED}>
         <LandingRender
           content={content}
           context={{
