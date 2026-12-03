@@ -1,0 +1,2870 @@
+{
+  "3a78695388b3": {
+    "source": "Home",
+    "text": "Trang chủ",
+    "status": "machine",
+    "context": "appNav.main.main.items.0.label"
+  },
+  "e0d1d308a679": {
+    "source": "Codes",
+    "text": "Mã QR",
+    "status": "machine",
+    "context": "appNav.main.main.items.1.label"
+  },
+  "78cc9c75d90e": {
+    "source": "Pages & forms",
+    "text": "Trang & biểu mẫu",
+    "status": "machine",
+    "context": "appNav.main.main.items.2.label"
+  },
+  "94c116ee118a": {
+    "source": "Analytics",
+    "text": "Phân tích",
+    "status": "machine",
+    "context": "appNav.main.main.items.3.label"
+  },
+  "eb409b2f71a8": {
+    "source": "Barcodes",
+    "text": "Mã vạch",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
+  "dc20b3d5d2cd": {
+    "source": "Library",
+    "text": "Thư viện",
+    "status": "machine",
+    "context": "appNav.main.library.label"
+  },
+  "abc7e9892806": {
+    "source": "Files",
+    "text": "Tệp",
+    "status": "machine",
+    "context": "appNav.main.library.items.0.label"
+  },
+  "43ae3265b99f": {
+    "source": "Themes",
+    "text": "Giao diện",
+    "status": "machine",
+    "context": "appNav.main.library.items.1.label"
+  },
+  "87bb59ba2f92": {
+    "source": "Workspace",
+    "text": "Không gian",
+    "status": "machine",
+    "context": "appNav.settings.workspace.label"
+  },
+  "c910d474dcd7": {
+    "source": "General",
+    "text": "Chung",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.0.label"
+  },
+  "9556e350ef76": {
+    "source": "Plan & usage",
+    "text": "Gói & mức dùng",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.1.label"
+  },
+  "5985039f106d": {
+    "source": "Team",
+    "text": "Nhóm",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.2.label"
+  },
+  "a26687bd738a": {
+    "source": "Client portal",
+    "text": "Cổng khách hàng",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.3.label"
+  },
+  "dc273117482b": {
+    "source": "Connections",
+    "text": "Kết nối",
+    "status": "machine",
+    "context": "appNav.settings.connections.label"
+  },
+  "ced67718ea0f": {
+    "source": "Domains",
+    "text": "Tên miền",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.0.label"
+  },
+  "3bc44ac28dcd": {
+    "source": "Single sign-on",
+    "text": "Đăng nhập một lần",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.1.label"
+  },
+  "45808d75bf89": {
+    "source": "Webhooks",
+    "text": "Webhook",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.2.label"
+  },
+  "1238cef73b97": {
+    "source": "API keys & apps",
+    "text": "Khóa API & ứng dụng",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.3.label"
+  },
+  "e4d36f9a4e22": {
+    "source": "Audit log",
+    "text": "Nhật ký kiểm tra",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.4.label"
+  },
+  "7e1b0d5641f2": {
+    "source": "Account",
+    "text": "Tài khoản",
+    "status": "machine",
+    "context": "appNav.settings.account.label"
+  },
+  "07877769c55c": {
+    "source": "Profile & security",
+    "text": "Hồ sơ & bảo mật",
+    "status": "machine",
+    "context": "appNav.settings.account.items.0.label"
+  },
+  "66962f72a088": {
+    "source": "Preferences",
+    "text": "Tùy chọn",
+    "status": "machine",
+    "context": "appNav.settings.account.items.1.label"
+  },
+  "788011833a5a": {
+    "source": "Notifications",
+    "text": "Thông báo",
+    "status": "machine",
+    "context": "appNav.settings.account.items.2.label"
+  },
+  "090512d93fcc": {
+    "source": "Integrations",
+    "text": "Tích hợp",
+    "status": "machine",
+    "context": "appNav.settings.account.items.3.label"
+  },
+  "c3ecd1b4dd0e": {
+    "source": "Authorized apps",
+    "text": "Ứng dụng được cấp quyền",
+    "status": "machine",
+    "context": "appNav.settings.account.items.4.label"
+  },
+  "59afe47d9d37": {
+    "source": "Rewards",
+    "text": "Phần thưởng",
+    "status": "machine",
+    "context": "appNav.settings.rewards.label"
+  },
+  "2614b42d8452": {
+    "source": "Invite friends",
+    "text": "Mời bạn bè",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.0.label"
+  },
+  "ce78cb6655b7": {
+    "source": "Affiliate program",
+    "text": "Chương trình đối tác",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.1.label"
+  },
+  "67b696468610": {
+    "source": "Dashboard",
+    "text": "Bảng điều khiển",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.title"
+  },
+  "64a7994c6feb": {
+    "source": "codes",
+    "text": "mã QR",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.1.area"
+  },
+  "bfa062de040f": {
+    "source": "pages",
+    "text": "trang",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.2.area"
+  },
+  "cde0fb0dec14": {
+    "source": "settings",
+    "text": "cài đặt",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.area"
+  },
+  "74a883a037bc": {
+    "source": "Settings",
+    "text": "Cài đặt",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.label"
+  },
+  "2e2b6c46649f": {
+    "source": "All codes",
+    "text": "Tất cả mã",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.0.item.label"
+  },
+  "2cff9baabf56": {
+    "source": "Import",
+    "text": "Nhập",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.2.item.label"
+  },
+  "903542125c00": {
+    "source": "All pages",
+    "text": "Tất cả trang",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.pages.rows.0.item.label"
+  },
+  "8e9184c3b766": {
+    "source": "Start from a template",
+    "text": "Bắt đầu từ mẫu",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.label"
+  },
+  "c4d7f1f792df": {
+    "source": "page-templates",
+    "text": "page-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.action"
+  },
+  "632a00fb54a6": {
+    "source": "Page templates",
+    "text": "Mẫu trang",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.label"
+  },
+  "2ee3a5483bd4": {
+    "source": "form-templates",
+    "text": "form-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.action"
+  },
+  "6ad7f7c0e2e4": {
+    "source": "Form templates",
+    "text": "Mẫu biểu mẫu",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.label"
+  },
+  "e7a241debad5": {
+    "source": "URL",
+    "text": "URL",
+    "status": "machine",
+    "context": "contentTypes.list.url.label"
+  },
+  "4473afd14cb9": {
+    "source": "Open any website or web page",
+    "text": "Mở bất kỳ trang web nào",
+    "status": "machine",
+    "context": "contentTypes.list.url.description"
+  },
+  "7b5cb3c7f705": {
+    "source": "Plain Text",
+    "text": "Văn bản thuần",
+    "status": "machine",
+    "context": "contentTypes.list.text.label"
+  },
+  "b4e85fdf01c5": {
+    "source": "Show a short note or message",
+    "text": "Hiển thị ghi chú hoặc tin nhắn ngắn",
+    "status": "machine",
+    "context": "contentTypes.list.text.description"
+  },
+  "969ccbd3cf63": {
+    "source": "Email",
+    "text": "Email",
+    "status": "machine",
+    "context": "contentTypes.list.email.label"
+  },
+  "41c3b7d764f3": {
+    "source": "Draft an email with a subject and body",
+    "text": "Soạn sẵn email có tiêu đề và nội dung",
+    "status": "machine",
+    "context": "contentTypes.list.email.description"
+  },
+  "63dceb8800b2": {
+    "source": "Phone",
+    "text": "Điện thoại",
+    "status": "machine",
+    "context": "contentTypes.list.phone.label"
+  },
+  "bbf50884e10f": {
+    "source": "Call a number with one tap",
+    "text": "Gọi một số chỉ với một chạm",
+    "status": "machine",
+    "context": "contentTypes.list.phone.description"
+  },
+  "40b601a10ca5": {
+    "source": "SMS",
+    "text": "SMS",
+    "status": "machine",
+    "context": "contentTypes.list.sms.label"
+  },
+  "8129c6e42c2a": {
+    "source": "Open a pre-filled text message",
+    "text": "Mở tin nhắn văn bản điền sẵn",
+    "status": "machine",
+    "context": "contentTypes.list.sms.description"
+  },
+  "6a40edf1fc87": {
+    "source": "WhatsApp",
+    "text": "WhatsApp",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.label"
+  },
+  "cc39c085735c": {
+    "source": "Start a WhatsApp chat with a message",
+    "text": "Bắt đầu trò chuyện WhatsApp kèm tin nhắn",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.description"
+  },
+  "10df5f541da7": {
+    "source": "WiFi",
+    "text": "Wi-Fi",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.label"
+  },
+  "0c3e491ad9b7": {
+    "source": "Join a Wi-Fi network without typing",
+    "text": "Kết nối mạng Wi-Fi mà không cần nhập",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.description"
+  },
+  "2b5c3d26721a": {
+    "source": "Contact",
+    "text": "Liên hệ",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.label"
+  },
+  "5ee17deb4ffb": {
+    "source": "Save your contact card to a phone",
+    "text": "Lưu danh thiếp của bạn vào điện thoại",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.description"
+  },
+  "15b61974b270": {
+    "source": "Location",
+    "text": "Vị trí",
+    "status": "machine",
+    "context": "contentTypes.list.maps.label"
+  },
+  "63bd51938ca9": {
+    "source": "Open a place or directions in Maps",
+    "text": "Mở địa điểm hoặc chỉ đường trong Maps",
+    "status": "machine",
+    "context": "contentTypes.list.maps.description"
+  },
+  "d41f5b4977ee": {
+    "source": "Facebook",
+    "text": "Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.label"
+  },
+  "8a06e5f8ef9d": {
+    "source": "Open a Facebook page or profile",
+    "text": "Mở trang hoặc hồ sơ Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.description"
+  },
+  "bad57ef7837c": {
+    "source": "Instagram",
+    "text": "Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.label"
+  },
+  "7af66c4bc9d9": {
+    "source": "Open an Instagram profile",
+    "text": "Mở hồ sơ Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.description"
+  },
+  "eb0050f72303": {
+    "source": "Reddit",
+    "text": "Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.label"
+  },
+  "73d9e832dc15": {
+    "source": "Open a subreddit or Reddit profile",
+    "text": "Mở subreddit hoặc hồ sơ Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.description"
+  },
+  "1bb6fcfbf136": {
+    "source": "TikTok",
+    "text": "TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.label"
+  },
+  "cd29fe404136": {
+    "source": "Open a TikTok profile",
+    "text": "Mở hồ sơ TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.description"
+  },
+  "3a409cda219d": {
+    "source": "Twitter / X",
+    "text": "Twitter / X",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.label"
+  },
+  "65e335f23f7f": {
+    "source": "Open an X (Twitter) profile",
+    "text": "Mở hồ sơ X (Twitter)",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.description"
+  },
+  "dd84425b72da": {
+    "source": "LinkedIn",
+    "text": "LinkedIn",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.label"
+  },
+  "a95b9305d767": {
+    "source": "Open a LinkedIn profile or company page",
+    "text": "Mở hồ sơ LinkedIn hoặc trang công ty",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.description"
+  },
+  "fb7accfff8c6": {
+    "source": "YouTube",
+    "text": "YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.label"
+  },
+  "81dfe5941ed0": {
+    "source": "Open a YouTube channel or video",
+    "text": "Mở kênh hoặc video YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.description"
+  },
+  "78dfd4d79bda": {
+    "source": "Pinterest",
+    "text": "Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.label"
+  },
+  "dfd9caf97fa7": {
+    "source": "Open a Pinterest profile",
+    "text": "Mở hồ sơ Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.description"
+  },
+  "4eb2ce09b54c": {
+    "source": "Snapchat",
+    "text": "Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.label"
+  },
+  "b5ce116c6f18": {
+    "source": "Add you as a friend on Snapchat",
+    "text": "Kết bạn với bạn trên Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.description"
+  },
+  "3e42e385075b": {
+    "source": "Threads",
+    "text": "Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.label"
+  },
+  "0a672d38b9af": {
+    "source": "Open a Threads profile",
+    "text": "Mở hồ sơ Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.description"
+  },
+  "9c26139ca220": {
+    "source": "UPI Payment",
+    "text": "Thanh toán UPI",
+    "status": "machine",
+    "context": "contentTypes.list.upi.label"
+  },
+  "16def4a4f56e": {
+    "source": "Get paid from any UPI app in India",
+    "text": "Nhận tiền từ mọi ứng dụng UPI ở Ấn Độ",
+    "status": "machine",
+    "context": "contentTypes.list.upi.description"
+  },
+  "ab8a4f6bb84d": {
+    "source": "PayPal",
+    "text": "PayPal",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.label"
+  },
+  "edbafd65d55b": {
+    "source": "Get paid with a PayPal.me link",
+    "text": "Nhận tiền qua liên kết PayPal.me",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.description"
+  },
+  "338c536466d8": {
+    "source": "Google Review",
+    "text": "Đánh giá Google",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.label"
+  },
+  "436c48b655f2": {
+    "source": "Ask customers for a Google review",
+    "text": "Nhờ khách hàng đánh giá trên Google",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.description"
+  },
+  "a1593ecc5a13": {
+    "source": "Venmo",
+    "text": "Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.label"
+  },
+  "4b6f2fb13a28": {
+    "source": "Request money on Venmo",
+    "text": "Yêu cầu chuyển tiền trên Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.description"
+  },
+  "7005c0064bda": {
+    "source": "Spotify",
+    "text": "Spotify",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.label"
+  },
+  "c6a63235a8dc": {
+    "source": "Play a song, album, playlist or podcast",
+    "text": "Phát bài hát, album, danh sách phát hoặc podcast",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.description"
+  },
+  "b4056df6691f": {
+    "source": "Bitcoin",
+    "text": "Bitcoin",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.label"
+  },
+  "e67cd215efb8": {
+    "source": "Receive Bitcoin to your wallet",
+    "text": "Nhận Bitcoin vào ví của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.description"
+  },
+  "a13bebeb57e1": {
+    "source": "Ethereum",
+    "text": "Ethereum",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.label"
+  },
+  "6c0ebe263a4f": {
+    "source": "Receive ETH to your wallet",
+    "text": "Nhận ETH vào ví của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.description"
+  },
+  "d9bc2c875a30": {
+    "source": "Etsy",
+    "text": "Etsy",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.label"
+  },
+  "bb8ed82e85a8": {
+    "source": "Open your Etsy shop",
+    "text": "Mở cửa hàng Etsy của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.description"
+  },
+  "34af43e8f247": {
+    "source": "Dub",
+    "text": "Dub",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.label"
+  },
+  "a5a865ee3833": {
+    "source": "Use a Dub short link with its analytics",
+    "text": "Dùng liên kết rút gọn Dub kèm số liệu phân tích",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.description"
+  },
+  "915ef4bad59a": {
+    "source": "Google Drive",
+    "text": "Google Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.label"
+  },
+  "e61168c0f91d": {
+    "source": "Share a Drive file or folder",
+    "text": "Chia sẻ tệp hoặc thư mục Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.description"
+  },
+  "4cecc708584f": {
+    "source": "Attendance",
+    "text": "Điểm danh",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.label"
+  },
+  "67f5f288d26a": {
+    "source": "Check people in with a Google Form",
+    "text": "Điểm danh mọi người bằng Google Form",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.description"
+  },
+  "49d2dc07acd9": {
+    "source": "Amazon",
+    "text": "Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.label"
+  },
+  "d3d1f53cf2cc": {
+    "source": "Open an Amazon product page",
+    "text": "Mở trang sản phẩm Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.description"
+  },
+  "820763ae11ab": {
+    "source": "Flipkart",
+    "text": "Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.label"
+  },
+  "e7ec6e993e01": {
+    "source": "Open a Flipkart product page",
+    "text": "Mở trang sản phẩm Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.description"
+  },
+  "68e3373a7f76": {
+    "source": "Cal.com",
+    "text": "Cal.com",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.label"
+  },
+  "69b2a1089f85": {
+    "source": "Let people book a meeting with you",
+    "text": "Cho phép mọi người đặt lịch họp với bạn",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.description"
+  },
+  "fa7d3d951464": {
+    "source": "Pix",
+    "text": "Pix",
+    "status": "machine",
+    "context": "contentTypes.list.pix.label"
+  },
+  "7b46ff8a9488": {
+    "source": "Get paid by Pix from any Brazilian bank",
+    "text": "Nhận tiền qua Pix từ mọi ngân hàng Brazil",
+    "status": "machine",
+    "context": "contentTypes.list.pix.description"
+  },
+  "2810ba148058": {
+    "source": "SEPA transfer",
+    "text": "Chuyển khoản SEPA",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.label"
+  },
+  "ede69d3649f9": {
+    "source": "Fill in a euro bank transfer (EPC)",
+    "text": "Điền sẵn lệnh chuyển khoản euro (EPC)",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.description"
+  },
+  "5c5af06729d3": {
+    "source": "PayNow",
+    "text": "PayNow",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.label"
+  },
+  "ce2ba3ad6a51": {
+    "source": "Get paid by PayNow in Singapore",
+    "text": "Nhận tiền qua PayNow tại Singapore",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.description"
+  },
+  "a29179a6b7b9": {
+    "source": "PromptPay",
+    "text": "PromptPay",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.label"
+  },
+  "8bc2d937b480": {
+    "source": "Get paid by PromptPay in Thailand",
+    "text": "Nhận tiền qua PromptPay tại Thái Lan",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.description"
+  },
+  "d3f03ab05542": {
+    "source": "VietQR",
+    "text": "VietQR",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.label"
+  },
+  "95b3d658ac81": {
+    "source": "Get a bank transfer in Vietnam",
+    "text": "Nhận chuyển khoản ngân hàng tại Việt Nam",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.description"
+  },
+  "2105f7da1289": {
+    "source": "Cash App",
+    "text": "Cash App",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.label"
+  },
+  "5c2bdc3e7601": {
+    "source": "Get paid to your $Cashtag",
+    "text": "Nhận tiền vào $Cashtag của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.description"
+  },
+  "dd53271a2e06": {
+    "source": "Revolut",
+    "text": "Revolut",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.label"
+  },
+  "5a94648461c3": {
+    "source": "Get paid with a revolut.me link",
+    "text": "Nhận tiền bằng liên kết revolut.me",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.description"
+  },
+  "acdd1e734125": {
+    "source": "Telegram",
+    "text": "Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.label"
+  },
+  "31d202640cdc": {
+    "source": "Open a Telegram chat, channel or group",
+    "text": "Mở cuộc trò chuyện, kênh hoặc nhóm Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.description"
+  },
+  "1e9806e4227b": {
+    "source": "Signal",
+    "text": "Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.label"
+  },
+  "bd7c9436de24": {
+    "source": "Start a Signal chat",
+    "text": "Bắt đầu trò chuyện Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.description"
+  },
+  "053bc65874ad": {
+    "source": "Discord",
+    "text": "Discord",
+    "status": "machine",
+    "context": "contentTypes.list.discord.label"
+  },
+  "b78506790d9a": {
+    "source": "Invite people to your Discord server",
+    "text": "Mời mọi người vào máy chủ Discord của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.discord.description"
+  },
+  "81a0d84c9895": {
+    "source": "LINE",
+    "text": "LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.label"
+  },
+  "29209cbe493e": {
+    "source": "Add you as a friend on LINE",
+    "text": "Kết bạn với bạn trên LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.description"
+  },
+  "4ed485c71401": {
+    "source": "Bluesky",
+    "text": "Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.label"
+  },
+  "6de0af21d365": {
+    "source": "Open a Bluesky profile",
+    "text": "Mở hồ sơ Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.description"
+  },
+  "a53bdbbb43f0": {
+    "source": "Mastodon",
+    "text": "Mastodon",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.label"
+  },
+  "eda359459199": {
+    "source": "Open a Mastodon or fediverse profile",
+    "text": "Mở hồ sơ Mastodon hoặc fediverse",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.description"
+  },
+  "a731a58c4cf3": {
+    "source": "Twitch",
+    "text": "Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.label"
+  },
+  "dd82e14a5114": {
+    "source": "Open a Twitch channel",
+    "text": "Mở kênh Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.description"
+  },
+  "8506b11e2d83": {
+    "source": "SoundCloud",
+    "text": "SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.label"
+  },
+  "e51e2f69221b": {
+    "source": "Play a SoundCloud profile or track",
+    "text": "Phát hồ sơ hoặc bản nhạc SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.description"
+  },
+  "509c517ede79": {
+    "source": "Zoom",
+    "text": "Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.label"
+  },
+  "0632cec7498a": {
+    "source": "Join a Zoom meeting",
+    "text": "Tham gia cuộc họp Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.description"
+  },
+  "78aeb390abbc": {
+    "source": "Google Meet",
+    "text": "Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.label"
+  },
+  "8370d59ec070": {
+    "source": "Join a Google Meet call",
+    "text": "Tham gia cuộc gọi Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.description"
+  },
+  "302415affc9a": {
+    "source": "Waze",
+    "text": "Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.label"
+  },
+  "8bc07b3a7635": {
+    "source": "Get directions in Waze",
+    "text": "Xem chỉ đường trong Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.description"
+  },
+  "eaa4e0ba3c89": {
+    "source": "Litecoin",
+    "text": "Litecoin",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.label"
+  },
+  "449a6e9adfab": {
+    "source": "Receive Litecoin to your wallet",
+    "text": "Nhận Litecoin vào ví của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.description"
+  },
+  "bbc8f6fd09a9": {
+    "source": "Dogecoin",
+    "text": "Dogecoin",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.label"
+  },
+  "89da96767f06": {
+    "source": "Receive Dogecoin to your wallet",
+    "text": "Nhận Dogecoin vào ví của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.description"
+  },
+  "8a9851255d67": {
+    "source": "Bitcoin Cash",
+    "text": "Bitcoin Cash",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.label"
+  },
+  "5dc3583c4af4": {
+    "source": "Receive Bitcoin Cash to your wallet",
+    "text": "Nhận Bitcoin Cash vào ví của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.description"
+  },
+  "be4b0c384393": {
+    "source": "Solana",
+    "text": "Solana",
+    "status": "machine",
+    "context": "contentTypes.list.solana.label"
+  },
+  "5ac584ff8360": {
+    "source": "Receive SOL with Solana Pay",
+    "text": "Nhận SOL qua Solana Pay",
+    "status": "machine",
+    "context": "contentTypes.list.solana.description"
+  },
+  "089fe32a5314": {
+    "source": "Monero",
+    "text": "Monero",
+    "status": "machine",
+    "context": "contentTypes.list.monero.label"
+  },
+  "4e9dcf898cac": {
+    "source": "Receive Monero to your wallet",
+    "text": "Nhận Monero vào ví của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.monero.description"
+  },
+  "ca7e3d788516": {
+    "source": "MeCard",
+    "text": "MeCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.label"
+  },
+  "2b3ec917f669": {
+    "source": "Share a contact in a smaller code than a vCard",
+    "text": "Chia sẻ liên hệ bằng mã nhỏ hơn vCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.description"
+  },
+  "839a66ffef0c": {
+    "source": "Swiss QR-bill",
+    "text": "Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.label"
+  },
+  "5acf23932a9e": {
+    "source": "Make the payment code of a Swiss QR-bill",
+    "text": "Tạo mã thanh toán cho Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.description"
+  },
+  "f05f7394225e": {
+    "source": "QR Platba",
+    "text": "QR Platba",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.label"
+  },
+  "96af451632f6": {
+    "source": "Get paid by bank transfer in Czechia",
+    "text": "Nhận tiền chuyển khoản ngân hàng ở Séc",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.description"
+  },
+  "1e73623015d3": {
+    "source": "Swish",
+    "text": "Swish",
+    "status": "machine",
+    "context": "contentTypes.list.swish.label"
+  },
+  "6d33f419943b": {
+    "source": "Get paid with Swish in Sweden",
+    "text": "Nhận tiền qua Swish ở Thụy Điển",
+    "status": "machine",
+    "context": "contentTypes.list.swish.description"
+  },
+  "1bb63743f5df": {
+    "source": "KHQR",
+    "text": "KHQR",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.label"
+  },
+  "110ded7f4f22": {
+    "source": "Get paid to a Bakong account in Cambodia",
+    "text": "Nhận tiền vào tài khoản Bakong ở Campuchia",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.description"
+  },
+  "41e68f2cdb38": {
+    "source": "Lightning",
+    "text": "Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.label"
+  },
+  "b053883a1717": {
+    "source": "Get paid in bitcoin over Lightning",
+    "text": "Nhận bitcoin qua Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.description"
+  },
+  "631ff8768671": {
+    "source": "XRP",
+    "text": "XRP",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.label"
+  },
+  "67b5cf5e6a50": {
+    "source": "Receive XRP to your wallet",
+    "text": "Nhận XRP vào ví của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.description"
+  },
+  "27df28946736": {
+    "source": "Cardano",
+    "text": "Cardano",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.label"
+  },
+  "958894402906": {
+    "source": "Receive ADA to your wallet",
+    "text": "Nhận ADA vào ví của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.description"
+  },
+  "ffafee3c0575": {
+    "source": "Tron",
+    "text": "Tron",
+    "status": "machine",
+    "context": "contentTypes.list.tron.label"
+  },
+  "6b6329dbda8d": {
+    "source": "Share your Tron address for TRX or USDT",
+    "text": "Chia sẻ địa chỉ Tron của bạn để nhận TRX hoặc USDT",
+    "status": "machine",
+    "context": "contentTypes.list.tron.description"
+  },
+  "1a4219fe5e60": {
+    "source": "TON",
+    "text": "TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.label"
+  },
+  "3d455c78ae36": {
+    "source": "Receive TON or USDT on TON",
+    "text": "Nhận TON hoặc USDT trên TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.description"
+  },
+  "9651c62eb76d": {
+    "source": "Stellar",
+    "text": "Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.label"
+  },
+  "001774bb1ca3": {
+    "source": "Receive XLM or USDC on Stellar",
+    "text": "Nhận XLM hoặc USDC trên Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.description"
+  },
+  "9a523eddafc6": {
+    "source": "Messenger",
+    "text": "Messenger",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.label"
+  },
+  "8bc2e9451ce0": {
+    "source": "Start a Messenger chat with you",
+    "text": "Bắt đầu trò chuyện Messenger với bạn",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.description"
+  },
+  "2db2c27ad99b": {
+    "source": "Viber",
+    "text": "Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.label"
+  },
+  "127559d99e2e": {
+    "source": "Open a Viber business chat or community",
+    "text": "Mở trò chuyện doanh nghiệp hoặc cộng đồng Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.description"
+  },
+  "216924fd2e69": {
+    "source": "KakaoTalk",
+    "text": "KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.label"
+  },
+  "b39f1ec3ccd1": {
+    "source": "Open a KakaoTalk open chat or channel",
+    "text": "Mở trò chuyện mở hoặc kênh KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.description"
+  },
+  "8f9500d52394": {
+    "source": "Zalo",
+    "text": "Zalo",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.label"
+  },
+  "4847482adcf9": {
+    "source": "Open a Zalo Official Account or group",
+    "text": "Mở Tài khoản chính thức hoặc nhóm Zalo",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.description"
+  },
+  "465047c17854": {
+    "source": "FaceTime",
+    "text": "FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.label"
+  },
+  "4f153691a034": {
+    "source": "Start a FaceTime call",
+    "text": "Bắt đầu cuộc gọi FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.description"
+  },
+  "a7b52b269a23": {
+    "source": "Microsoft Teams",
+    "text": "Microsoft Teams",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.label"
+  },
+  "3d13b14cfef7": {
+    "source": "Join a Teams meeting or start a chat",
+    "text": "Tham gia cuộc họp Teams hoặc bắt đầu trò chuyện",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.description"
+  },
+  "382c1b2987d4": {
+    "source": "Webex",
+    "text": "Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.label"
+  },
+  "651115a0e158": {
+    "source": "Join a Webex meeting",
+    "text": "Tham gia cuộc họp Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.description"
+  },
+  "f7b8dd5ece88": {
+    "source": "Calendly",
+    "text": "Calendly",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.label"
+  },
+  "b51ffd6c5b56": {
+    "source": "Let people book time with you",
+    "text": "Cho phép mọi người đặt lịch với bạn",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.description"
+  },
+  "343856a7c4d7": {
+    "source": "Google Classroom",
+    "text": "Google Classroom",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.label"
+  },
+  "a0b88730be29": {
+    "source": "Invite students to a class",
+    "text": "Mời học sinh vào một lớp học",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.description"
+  },
+  "7f607b65bde0": {
+    "source": "VK",
+    "text": "VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.label"
+  },
+  "4eb6770af4f6": {
+    "source": "Open a VK profile, page or group",
+    "text": "Mở hồ sơ, trang hoặc nhóm VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.description"
+  },
+  "5b16689ed91a": {
+    "source": "Weibo",
+    "text": "Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.label"
+  },
+  "5f9443faa00a": {
+    "source": "Open a Weibo profile",
+    "text": "Mở hồ sơ Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.description"
+  },
+  "3ce8b7c75edc": {
+    "source": "Tumblr",
+    "text": "Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.label"
+  },
+  "4e5c671bbb96": {
+    "source": "Open a Tumblr blog",
+    "text": "Mở một blog Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.description"
+  },
+  "8e588cd18774": {
+    "source": "Medium",
+    "text": "Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.label"
+  },
+  "34700bc18214": {
+    "source": "Open a Medium profile or story",
+    "text": "Mở hồ sơ hoặc bài viết Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.description"
+  },
+  "8c339ec81c3e": {
+    "source": "Substack",
+    "text": "Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.label"
+  },
+  "5c84a14e63b0": {
+    "source": "Open a Substack newsletter",
+    "text": "Mở bản tin Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.description"
+  },
+  "f911e414cf6b": {
+    "source": "GitHub",
+    "text": "GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.label"
+  },
+  "d61a83c4cae9": {
+    "source": "Open a GitHub profile or repository",
+    "text": "Mở hồ sơ hoặc kho lưu trữ GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.description"
+  },
+  "ad21424a84d7": {
+    "source": "Behance",
+    "text": "Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.label"
+  },
+  "6246bf5d9570": {
+    "source": "Open a Behance portfolio",
+    "text": "Mở hồ sơ năng lực Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.description"
+  },
+  "61bce589e672": {
+    "source": "Dribbble",
+    "text": "Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.label"
+  },
+  "ee0902dedd27": {
+    "source": "Open a Dribbble portfolio",
+    "text": "Mở hồ sơ năng lực Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.description"
+  },
+  "2339a2623267": {
+    "source": "Linktree",
+    "text": "Linktree",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.label"
+  },
+  "c36a62ec05ac": {
+    "source": "Open your Linktree page",
+    "text": "Mở trang Linktree của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.description"
+  },
+  "eec736f63bbb": {
+    "source": "Patreon",
+    "text": "Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.label"
+  },
+  "d990a359dba9": {
+    "source": "Open a Patreon creator page",
+    "text": "Mở trang nhà sáng tạo Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.description"
+  },
+  "76c38e42cf40": {
+    "source": "Ko-fi",
+    "text": "Ko-fi",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.label"
+  },
+  "03f20f7907bc": {
+    "source": "Get tips on your Ko-fi page",
+    "text": "Nhận tiền tip trên trang Ko-fi",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.description"
+  },
+  "50a0dd1c115d": {
+    "source": "Buy Me a Coffee",
+    "text": "Buy Me a Coffee",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.label"
+  },
+  "cb2d6fb0e8f2": {
+    "source": "Get tips on your Buy Me a Coffee page",
+    "text": "Nhận tiền tip trên trang Buy Me a Coffee của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.description"
+  },
+  "3b00b32d64af": {
+    "source": "Apple Music",
+    "text": "Apple Music",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.label"
+  },
+  "d12f244b2b95": {
+    "source": "Play a song, album or playlist",
+    "text": "Phát bài hát, album hoặc danh sách phát",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.description"
+  },
+  "6921a7cac539": {
+    "source": "YouTube Music",
+    "text": "YouTube Music",
+    "status": "machine",
+    "context": "contentTypes.list.youtube-music.label"
+  },
+  "40dd3b330ddf": {
+    "source": "Apple Podcasts",
+    "text": "Apple Podcasts",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.label"
+  },
+  "37ad409c6b53": {
+    "source": "Open a podcast or episode",
+    "text": "Mở một podcast hoặc tập podcast",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.description"
+  },
+  "2faf9cfdecef": {
+    "source": "Amazon Music",
+    "text": "Amazon Music",
+    "status": "machine",
+    "context": "contentTypes.list.amazon-music.label"
+  },
+  "4997d093758b": {
+    "source": "Deezer",
+    "text": "Deezer",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.label"
+  },
+  "01bec391e74c": {
+    "source": "Play a track, album or playlist",
+    "text": "Phát bài hát, album hoặc danh sách phát",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.description"
+  },
+  "0f622ac0d050": {
+    "source": "TIDAL",
+    "text": "TIDAL",
+    "status": "machine",
+    "context": "contentTypes.list.tidal.label"
+  },
+  "088f5f25925f": {
+    "source": "Bandcamp",
+    "text": "Bandcamp",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.label"
+  },
+  "892c3420832c": {
+    "source": "Open an artist, album or track",
+    "text": "Mở nghệ sĩ, album hoặc bài hát",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.description"
+  },
+  "507e98c562e1": {
+    "source": "Google Docs",
+    "text": "Google Docs",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.label"
+  },
+  "5be83e1c47ff": {
+    "source": "Open a shared Google Doc",
+    "text": "Mở một tài liệu Google Docs được chia sẻ",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.description"
+  },
+  "f109802a741f": {
+    "source": "Google Sheets",
+    "text": "Google Sheets",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.label"
+  },
+  "2be210d8ffba": {
+    "source": "Open a shared spreadsheet",
+    "text": "Mở một bảng tính được chia sẻ",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.description"
+  },
+  "6da41d861102": {
+    "source": "Google Slides",
+    "text": "Google Slides",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.label"
+  },
+  "bfcf6a4e1f4f": {
+    "source": "Open a shared presentation",
+    "text": "Mở một bản trình bày được chia sẻ",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.description"
+  },
+  "805259086913": {
+    "source": "Google Forms",
+    "text": "Google Forms",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.label"
+  },
+  "f151e09bdf83": {
+    "source": "Open a Google Form",
+    "text": "Mở một Google Form",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.description"
+  },
+  "7645f2073fc8": {
+    "source": "Microsoft Forms",
+    "text": "Microsoft Forms",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.label"
+  },
+  "715275c8faa6": {
+    "source": "Open a Microsoft Form",
+    "text": "Mở một Microsoft Form",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.description"
+  },
+  "73bcfe98830b": {
+    "source": "Notion",
+    "text": "Notion",
+    "status": "machine",
+    "context": "contentTypes.list.notion.label"
+  },
+  "66b41a05a1ff": {
+    "source": "Open a public Notion page",
+    "text": "Mở một trang Notion công khai",
+    "status": "machine",
+    "context": "contentTypes.list.notion.description"
+  },
+  "2f73335c712c": {
+    "source": "Canva",
+    "text": "Canva",
+    "status": "machine",
+    "context": "contentTypes.list.canva.label"
+  },
+  "9b7356ae852d": {
+    "source": "Open a shared Canva design",
+    "text": "Mở một thiết kế Canva được chia sẻ",
+    "status": "machine",
+    "context": "contentTypes.list.canva.description"
+  },
+  "c4424d160bca": {
+    "source": "App Store",
+    "text": "App Store",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.label"
+  },
+  "ea863e47112e": {
+    "source": "Open an iPhone app's App Store page",
+    "text": "Mở trang App Store của một ứng dụng iPhone",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.description"
+  },
+  "027b1684683a": {
+    "source": "Google Play",
+    "text": "Google Play",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.label"
+  },
+  "4e12b2035297": {
+    "source": "Open an Android app's Google Play page",
+    "text": "Mở trang Google Play của một ứng dụng Android",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.description"
+  },
+  "d384fa236a1f": {
+    "source": "Tripadvisor",
+    "text": "Tripadvisor",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.label"
+  },
+  "5251ecd50939": {
+    "source": "Open your Tripadvisor listing",
+    "text": "Mở trang Tripadvisor của bạn",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.description"
+  },
+  "26abcb97dbdd": {
+    "source": "Trustpilot",
+    "text": "Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.label"
+  },
+  "cc1c9c901110": {
+    "source": "Ask customers for a Trustpilot review",
+    "text": "Mời khách hàng đánh giá trên Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.description"
+  },
+  "893919d40bac": {
+    "source": "Yelp",
+    "text": "Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.label"
+  },
+  "6c9fe4ad62aa": {
+    "source": "Open your Yelp business page",
+    "text": "Mở trang doanh nghiệp của bạn trên Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.description"
+  },
+  "1d927621f532": {
+    "source": "Airbnb",
+    "text": "Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.label"
+  },
+  "a33bb31179a5": {
+    "source": "Open an Airbnb listing or experience",
+    "text": "Mở một chỗ ở hoặc trải nghiệm trên Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.description"
+  },
+  "14bb3cc7d001": {
+    "source": "Booking.com",
+    "text": "Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.label"
+  },
+  "4ffbeae0492e": {
+    "source": "Open your Booking.com property page",
+    "text": "Mở trang chỗ nghỉ của bạn trên Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.description"
+  },
+  "f74c0be05e82": {
+    "source": "Calendar event",
+    "text": "Sự kiện lịch",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.label"
+  },
+  "391b4900f8cd": {
+    "source": "Add an event to the scanner's calendar",
+    "text": "Thêm sự kiện vào lịch của người quét",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.description"
+  },
+  "76327dec9ae3": {
+    "source": "Popular",
+    "text": "Phổ biến",
+    "status": "machine",
+    "context": "contentTypes.groups.popular.label"
+  },
+  "b307203708c8": {
+    "source": "Links & files",
+    "text": "Liên kết & tệp",
+    "status": "machine",
+    "context": "contentTypes.groups.links.label"
+  },
+  "9c4e1630ebb0": {
+    "source": "Contact & connect",
+    "text": "Liên hệ & kết nối",
+    "status": "machine",
+    "context": "contentTypes.groups.connect.label"
+  },
+  "7a781ff80909": {
+    "source": "Social & media",
+    "text": "Mạng xã hội & media",
+    "status": "machine",
+    "context": "contentTypes.groups.social.label"
+  },
+  "b61fa44e6c70": {
+    "source": "Music & podcasts",
+    "text": "Nhạc & podcast",
+    "status": "machine",
+    "context": "contentTypes.groups.music.label"
+  },
+  "76f68a75f01e": {
+    "source": "Business",
+    "text": "Doanh nghiệp",
+    "status": "machine",
+    "context": "contentTypes.groups.business.label"
+  },
+  "632e1c583941": {
+    "source": "Payments",
+    "text": "Thanh toán",
+    "status": "machine",
+    "context": "contentTypes.groups.payments.label"
+  },
+  "df12b8f89b61": {
+    "source": "Crypto",
+    "text": "Tiền mã hóa",
+    "status": "machine",
+    "context": "contentTypes.groups.crypto.label"
+  },
+  "b5b68f9d45ff": {
+    "source": "Shopping",
+    "text": "Mua sắm",
+    "status": "machine",
+    "context": "contentTypes.groups.shopping.label"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) là tiêu chuẩn mở giúp trợ lý AI sử dụng các công cụ bên ngoài. Chỉ cần kết nối QRdx một lần, yêu cầu mã QR bằng lời thường ngày và nhận hình ảnh ngay trong cuộc trò chuyện.",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "297a1a709219": {
+    "source": "Add the server",
+    "text": "Thêm máy chủ",
+    "status": "machine",
+    "context": "mcp.steps.0.title"
+  },
+  "a6f01d2a53d1": {
+    "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
+    "text": "Một câu lệnh hoặc vài dòng cấu hình trong Claude, Cursor, VS Code hay bất kỳ ứng dụng MCP nào khác. Không cần tài khoản hay khóa API.",
+    "status": "machine",
+    "context": "mcp.steps.0.body"
+  },
+  "d1fb89b70dcf": {
+    "source": "Ask your assistant",
+    "text": "Hỏi trợ lý của bạn",
+    "status": "machine",
+    "context": "mcp.steps.1.title"
+  },
+  "2daffec00b4d": {
+    "source": "In plain words: the link or details to encode, colors and shape. It picks the right QRdx tool.",
+    "text": "Bằng lời thường ngày: liên kết hoặc thông tin cần mã hóa, màu sắc và hình dạng. Trợ lý sẽ chọn đúng công cụ QRdx.",
+    "status": "machine",
+    "context": "mcp.steps.1.body"
+  },
+  "bdd0db52b187": {
+    "source": "Get a QR code back",
+    "text": "Nhận lại mã QR",
+    "status": "machine",
+    "context": "mcp.steps.2.title"
+  },
+  "12cf56c91b9e": {
+    "source": "A PNG image in the chat, plus SVG, PNG, WebP, TIFF and EPS links ready for Markdown, HTML or print. Apps that support MCP Apps also show the code as a card you can save or open in the editor.",
+    "text": "Một hình ảnh PNG trong cuộc trò chuyện, cùng các liên kết SVG, PNG, WebP, TIFF và EPS sẵn sàng cho Markdown, HTML hoặc in ấn. Các ứng dụng hỗ trợ MCP Apps còn hiển thị mã dưới dạng thẻ để bạn lưu hoặc mở trong trình chỉnh sửa.",
+    "status": "machine",
+    "context": "mcp.steps.2.body"
+  },
+  "113e5d053802": {
+    "source": "Design a QR code",
+    "text": "Thiết kế mã QR",
+    "status": "machine",
+    "context": "mcp.tools.0.title"
+  },
+  "f58610704fe0": {
+    "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
+    "text": "Mọi loại nội dung (liên kết, Wi-Fi, liên hệ, thanh toán, mạng xã hội và nhiều hơn nữa) với kiểu dáng do trợ lý của bạn chọn: màu sắc và chuyển sắc, hình dạng, khung kèm chữ hoặc khung cộng đồng, viền, biểu tượng logo. Có thể bắt đầu từ một chủ đề có sẵn hoặc một mục cộng đồng. Kiểm tra nội dung như trình chỉnh sửa, đánh giá điểm quét và chỉnh lại kiểu dáng cho đến khi đạt mức Tuyệt vời. Trả về điểm số, những gì đã thay đổi, JSON kiểu dáng, liên kết Playground, ảnh PNG và SVG.",
+    "status": "machine",
+    "context": "mcp.tools.0.description"
+  },
+  "2a34be3a488d": {
+    "source": "List design options",
+    "text": "Liệt kê tùy chọn thiết kế",
+    "status": "machine",
+    "context": "mcp.tools.1.title"
+  },
+  "256903128f5e": {
+    "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
+    "text": "Mọi giá trị design_qr chấp nhận: các loại nội dung và trường của chúng, hình dạng, khung, viền, biểu tượng logo, chủ đề có sẵn, mức sửa lỗi và giới hạn.",
+    "status": "machine",
+    "context": "mcp.tools.1.description"
+  },
+  "b594fd5e0499": {
+    "source": "Generate a QR code",
+    "text": "Tạo mã QR",
+    "status": "machine",
+    "context": "mcp.tools.2.title"
+  },
+  "2ba0fda106c0": {
+    "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
+    "text": "Dựng mã và trả về hình ảnh PNG cùng các URL ảnh công khai SVG, PNG, WebP, TIFF và EPS sẵn sàng cho Markdown, HTML hoặc in ấn. Nhận các tùy chọn của Image API: màu sắc hoặc chuyển sắc, hình dạng thân, mắt và chấm, mức sửa lỗi, lề, viền, khung và biểu tượng logo, hoặc cả một kiểu dáng từ design_qr. Đặt include_svg để nhận mã SVG.",
+    "status": "machine",
+    "context": "mcp.tools.2.description"
+  },
+  "9eb7c5a18750": {
+    "source": "Create a dynamic code",
+    "text": "Tạo mã QR động",
+    "status": "machine",
+    "context": "mcp.tools.3.title"
+  },
+  "08fc1b093feb": {
+    "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
+    "text": "Một mã QR động trong không gian làm việc QRdx của bạn: mã chứa một liên kết ngắn nên nơi mã dẫn đến có thể thay đổi sau khi in, và các lượt quét được ghi lại. Trả về liên kết ngắn, mã dưới dạng PNG và liên kết đến mã trong bảng điều khiển của bạn. Ứng dụng sẽ yêu cầu bạn đăng nhập QRdx lần đầu tiên; giới hạn của gói áp dụng như trong bảng điều khiển.",
+    "status": "machine",
+    "context": "mcp.tools.3.description"
+  },
+  "cdc1d6d9d4f0": {
+    "source": "Change where a code goes",
+    "text": "Đổi nơi mã chuyển đến",
+    "status": "machine",
+    "context": "mcp.tools.4.title"
+  },
+  "0661b43aeabf": {
+    "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
+    "text": "Trỏ một mã QR động của bạn đến địa chỉ mới. Mã đã in vẫn giữ nguyên. Địa chỉ mới được kiểm tra như với một mã mới.",
+    "status": "machine",
+    "context": "mcp.tools.4.description"
+  },
+  "23eba5aaddf4": {
+    "source": "Scan stats",
+    "text": "Số lượt quét",
+    "status": "machine",
+    "context": "mcp.tools.5.title"
+  },
+  "4ef922d54917": {
+    "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
+    "text": "Số lượt quét và số khách truy cập duy nhất của một mã QR động của bạn trong khoảng thời gian mà gói của bạn lưu giữ, kèm các quốc gia, thiết bị hàng đầu và lượt quét mỗi ngày. Không bao giờ có từng lượt quét riêng lẻ hay vị trí chính xác.",
+    "status": "machine",
+    "context": "mcp.tools.5.description"
+  },
+  "43fadb385cd8": {
+    "source": "List your codes",
+    "text": "Liệt kê mã của bạn",
+    "status": "machine",
+    "context": "mcp.tools.6.title"
+  },
+  "9e95ef71da11": {
+    "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
+    "text": "Các mã QR động của bạn cùng liên kết ngắn, đích đến, trạng thái và số lượt quét, để tìm một mã theo tên hoặc liên kết.",
+    "status": "machine",
+    "context": "mcp.tools.6.description"
+  },
+  "a409f201afc9": {
+    "source": "Search the community",
+    "text": "Tìm trong cộng đồng",
+    "status": "machine",
+    "context": "mcp.tools.7.title"
+  },
+  "6834f5cf57aa": {
+    "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
+    "text": "Tìm các khung và chủ đề của cộng đồng, miễn phí theo CC0, theo từ khóa, loại hoặc thẻ. Nội dung của mục do thành viên viết và được trả về ngắn gọn, không có liên kết.",
+    "status": "machine",
+    "context": "mcp.tools.7.description"
+  },
+  "0d8ddc6bc961": {
+    "source": "Get a community item",
+    "text": "Lấy mục cộng đồng",
+    "status": "machine",
+    "context": "mcp.tools.8.title"
+  },
+  "c2e6ca9f32b5": {
+    "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
+    "text": "Một khung hoặc chủ đề cùng kiểu dáng mà nó áp dụng, sẵn sàng truyền cho design_qr hoặc generate_qr_code.",
+    "status": "machine",
+    "context": "mcp.tools.8.description"
+  },
+  "530ba26b1f95": {
+    "source": "Save as a theme",
+    "text": "Lưu thành chủ đề",
+    "status": "machine",
+    "context": "mcp.tools.9.title"
+  },
+  "6fc17acdab37": {
+    "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
+    "text": "Lưu một thiết kế thành chủ đề trong không gian làm việc của bạn, trong giới hạn chủ đề đã lưu của gói. Chỉ hiển thị khi kết nối có khóa API QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.9.description"
+  },
+  "5059cb851dc2": {
+    "source": "Generate a barcode",
+    "text": "Tạo mã vạch",
+    "status": "machine",
+    "context": "mcp.tools.10.title"
+  },
+  "1a476b884740": {
+    "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
+    "text": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode hoặc DotCode. Kiểm tra giá trị (chữ số kiểm tra, độ dài, ký tự) và trả về ảnh PNG cùng các URL ảnh công khai SVG, PNG, PDF và các định dạng khác.",
+    "status": "machine",
+    "context": "mcp.tools.10.description"
+  },
+  "acd8dc296352": {
+    "source": "Save a barcode",
+    "text": "Lưu mã vạch",
+    "status": "machine",
+    "context": "mcp.tools.11.title"
+  },
+  "09892b7b00fa": {
+    "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
+    "text": "Lưu mã vạch vào mục Mã vạch trong không gian làm việc của bạn để chỉnh sửa và tải xuống sau. Chỉ hiển thị khi kết nối có khóa API QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.11.description"
+  },
+  "4c95ba85d6f1": {
+    "source": "Generate AI art",
+    "text": "Tạo ảnh nghệ thuật AI",
+    "status": "machine",
+    "context": "mcp.tools.12.title"
+  },
+  "fe114ac9b6bc": {
+    "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
+    "text": "Vẽ mã QR thành ảnh nghệ thuật AI dựa trên mô tả, một khung cảnh hoặc ảnh của bạn, rồi kiểm tra xem mã có quét được không. Mỗi ảnh dùng một trong số ảnh nghệ thuật AI hằng tháng của không gian làm việc và mất tối đa một phút. Chỉ hiển thị khi kết nối có khóa API QRdx.",
+    "status": "machine",
+    "context": "mcp.tools.12.description"
+  },
+  "3c1004b71f0f": {
+    "source": "Search the docs",
+    "text": "Tìm trong tài liệu",
+    "status": "machine",
+    "context": "mcp.tools.13.title"
+  },
+  "82ae342a90f8": {
+    "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
+    "text": "Tìm các trang tài liệu QRdx cho câu hỏi của bạn: một tính năng hoạt động ra sao, các endpoint và trường của API, giới hạn và gói, thư viện React. Trả về tiêu đề, liên kết và đoạn trích phù hợp, kết quả tốt nhất xếp đầu.",
+    "status": "machine",
+    "context": "mcp.tools.13.description"
+  },
+  "13be09937478": {
+    "source": "Read a docs page",
+    "text": "Đọc trang tài liệu",
+    "status": "machine",
+    "context": "mcp.tools.14.title"
+  },
+  "24dd1fdfc3d8": {
+    "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
+    "text": "Một trang tài liệu dưới dạng Markdown, theo đường dẫn mà search_docs trả về hoặc URL của trang. Trang dài sẽ được cắt bớt, kèm liên kết đến phần còn lại.",
+    "status": "machine",
+    "context": "mcp.tools.14.description"
+  },
+  "abb9f9118ecf": {
+    "source": "List styles",
+    "text": "Liệt kê kiểu dáng",
+    "status": "machine",
+    "context": "mcp.tools.15.title"
+  },
+  "acfb22e8eaac": {
+    "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
+    "text": "Họa tiết thân mã, hình dạng mắt góc và chấm mắt, khung có sẵn, mức sửa lỗi, giá trị mặc định và giới hạn.",
+    "status": "machine",
+    "context": "mcp.tools.15.description"
+  },
+  "3cdaca1849c0": {
+    "source": "Wi-Fi network",
+    "text": "Mạng Wi-Fi",
+    "status": "machine",
+    "context": "mcp.tools.16.title"
+  },
+  "13d7414fe8cb": {
+    "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
+    "text": "Dữ liệu WIFI: (WPA, WEP hoặc mở, có thể ẩn) với các ký tự đặc biệt được thoát.",
+    "status": "machine",
+    "context": "mcp.tools.16.description"
+  },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "Danh thiếp",
+    "status": "machine",
+    "context": "mcp.tools.17.title"
+  },
+  "35a90e148646": {
+    "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
+    "text": "Một liên hệ vCard 3.0: tên, tổ chức, chức danh, số điện thoại, email, website, địa chỉ và ghi chú.",
+    "status": "machine",
+    "context": "mcp.tools.17.description"
+  },
+  "e22e80134ee4": {
+    "source": "Contact card (MeCard)",
+    "text": "Danh thiếp (MeCard)",
+    "status": "machine",
+    "context": "mcp.tools.18.title"
+  },
+  "5ec08b9f5893": {
+    "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
+    "text": "Một liên hệ MeCard: các thông tin cơ bản như vCard nhưng ít ký tự hơn, nên mã nhỏ gọn hơn.",
+    "status": "machine",
+    "context": "mcp.tools.18.description"
+  },
+  "61964d1b5f82": {
+    "source": "A mailto: link with optional cc, bcc, subject and body.",
+    "text": "Liên kết mailto: với cc, bcc, tiêu đề và nội dung tùy chọn.",
+    "status": "machine",
+    "context": "mcp.tools.19.description"
+  },
+  "ca47049e488a": {
+    "source": "Text message",
+    "text": "Tin nhắn văn bản",
+    "status": "machine",
+    "context": "mcp.tools.20.title"
+  },
+  "32f3122a67d4": {
+    "source": "An sms: link with an optional message, or the older SMSTO: form.",
+    "text": "Liên kết sms: với tin nhắn tùy chọn, hoặc dạng SMSTO: cũ hơn.",
+    "status": "machine",
+    "context": "mcp.tools.20.description"
+  },
+  "e023432b1848": {
+    "source": "Map location",
+    "text": "Vị trí bản đồ",
+    "status": "machine",
+    "context": "mcp.tools.21.title"
+  },
+  "22a6188ed915": {
+    "source": "A geo: location from latitude and longitude.",
+    "text": "Vị trí geo: từ vĩ độ và kinh độ.",
+    "status": "machine",
+    "context": "mcp.tools.21.description"
+  },
+  "7048f38b33f1": {
+    "source": "Payment",
+    "text": "Thanh toán",
+    "status": "machine",
+    "context": "mcp.tools.22.title"
+  },
+  "e9eb33d195b5": {
+    "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
+    "text": "Mã thanh toán Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR hoặc KHQR, hay yêu cầu thanh toán Lightning, XRP, Cardano, Tron, TON hoặc Stellar, được kiểm tra giống như các biểu mẫu trong Playground.",
+    "status": "machine",
+    "context": "mcp.tools.22.description"
+  },
+  "f963ece25fc7": {
+    "source": "Can Claude make a QR code?",
+    "text": "Claude có tạo được mã QR không?",
+    "status": "machine",
+    "context": "mcp.faqs.0.question"
+  },
+  "e405a7b49b69": {
+    "source": "Yes, with the QRdx MCP server connected. A language model can't work out a QR code's pattern in its head, so a code it draws on its own rarely scans. Connected to QRdx, Claude calls a tool that renders a real, standard code and shows it in the chat. Add the server URL as a custom connector in Claude, or run the claude mcp add command in Claude Code; ChatGPT, Cursor and VS Code connect the same way.",
+    "text": "Có, khi đã kết nối máy chủ MCP của QRdx. Một mô hình ngôn ngữ không thể tự tính ra họa tiết của mã QR trong đầu, nên mã do nó tự vẽ hiếm khi quét được. Khi kết nối với QRdx, Claude gọi một công cụ để tạo ra mã chuẩn thật và hiển thị ngay trong cuộc trò chuyện. Hãy thêm URL máy chủ làm trình kết nối tùy chỉnh trong Claude, hoặc chạy lệnh claude mcp add trong Claude Code; ChatGPT, Cursor và VS Code kết nối theo cách tương tự.",
+    "status": "machine",
+    "context": "mcp.faqs.0.answer"
+  },
+  "5e42c847e755": {
+    "source": "Is the QRdx MCP server free?",
+    "text": "Máy chủ MCP của QRdx có miễn phí không?",
+    "status": "machine",
+    "context": "mcp.faqs.1.question"
+  },
+  "7bcee6d22cb6": {
+    "source": "Yes. It's free and open source, and designing, rendering and checking codes needs no account. Those codes are static, so they never expire and have no scan limits. Dynamic codes live in a QRdx account, so making one asks you to sign in (or sign up) first; the plan's limits apply as in the dashboard.",
+    "text": "Có. Máy chủ này miễn phí và mã nguồn mở, việc thiết kế, tạo và kiểm tra mã không cần tài khoản. Các mã đó là mã tĩnh, nên không bao giờ hết hạn và không giới hạn lượt quét. Mã động nằm trong tài khoản QRdx, vì vậy khi tạo mã động, bạn sẽ được yêu cầu đăng nhập (hoặc đăng ký) trước; giới hạn của gói áp dụng giống như trong bảng điều khiển.",
+    "status": "machine",
+    "context": "mcp.faqs.1.answer"
+  },
+  "770c0287a6f5": {
+    "source": "Does it need an API key?",
+    "text": "Có cần khóa API không?",
+    "status": "machine",
+    "context": "mcp.faqs.2.question"
+  },
+  "7c864a0e3853": {
+    "source": "No, for designing and rendering codes and browsing the community: the QRdx MCP server is public and free, and it keeps no session state. The dynamic-code tools need you signed in to QRdx instead, which your app asks for the first time you use one. Saving a design to your themes (save_template), saving a barcode (save_barcode), making AI art (generate_ai_art) and using a logo you uploaded need a QRdx API key, sent as Authorization: Bearer qrdx_… in your app's settings for the server. Your app sees those three tools once the key is set.",
+    "text": "Không, nếu bạn chỉ thiết kế, tạo mã và duyệt cộng đồng: máy chủ MCP của QRdx công khai, miễn phí và không lưu trạng thái phiên. Ngược lại, các công cụ mã động cần bạn đăng nhập QRdx, và ứng dụng của bạn sẽ yêu cầu việc này ở lần đầu bạn dùng một công cụ như vậy. Việc lưu thiết kế vào giao diện của bạn (save_template), lưu mã vạch (save_barcode), tạo ảnh nghệ thuật AI (generate_ai_art) và dùng logo bạn đã tải lên cần có khóa API QRdx, được gửi dưới dạng Authorization: Bearer qrdx_… trong phần cài đặt máy chủ của ứng dụng. Khi đã đặt khóa, ứng dụng của bạn sẽ thấy ba công cụ đó.",
+    "status": "machine",
+    "context": "mcp.faqs.2.answer"
+  },
+  "d13545262ca7": {
+    "source": "Which AI tools does it work with?",
+    "text": "Nó hoạt động với những công cụ AI nào?",
+    "status": "machine",
+    "context": "mcp.faqs.3.question"
+  },
+  "21d38422b406": {
+    "source": "Any MCP app that supports remote servers over Streamable HTTP, such as Claude, ChatGPT (as a custom MCP server, where your plan allows it), Claude Code, Cursor, VS Code, Devin Desktop (formerly Windsurf), Gemini CLI and Codex. Apps that only run local stdio servers can connect through the mcp-remote bridge.",
+    "text": "Bất kỳ ứng dụng MCP nào hỗ trợ máy chủ từ xa qua Streamable HTTP, chẳng hạn như Claude, ChatGPT (dưới dạng máy chủ MCP tùy chỉnh, nếu gói của bạn cho phép), Claude Code, Cursor, VS Code, Devin Desktop (trước đây là Windsurf), Gemini CLI và Codex. Các ứng dụng chỉ chạy máy chủ stdio cục bộ có thể kết nối qua cầu nối mcp-remote.",
+    "status": "machine",
+    "context": "mcp.faqs.3.answer"
+  },
+  "7b6f0071dd58": {
+    "source": "Can it add logos or gradients?",
+    "text": "Có thêm logo hoặc gradient được không?",
+    "status": "machine",
+    "context": "mcp.faqs.4.question"
+  },
+  "9aae8c31adb9": {
+    "source": "Yes. Linear and radial gradients, frames and borders work without a key, and so do the quick logo icons (Wi-Fi, link, phone and others). A logo you uploaded to QRdx works by its file id with your API key. QRdx never fetches a logo from a web address. Logo QR and Image QR art are made in the playground.",
+    "text": "Có. Gradient tuyến tính và gradient tròn, khung và viền hoạt động mà không cần khóa, các biểu tượng logo nhanh (Wi-Fi, liên kết, điện thoại và các biểu tượng khác) cũng vậy. Logo bạn đã tải lên QRdx sẽ dùng được theo id tệp cùng khóa API của bạn. QRdx không bao giờ tải logo từ một địa chỉ web. Logo QR và Image QR được tạo trong Playground.",
+    "status": "machine",
+    "context": "mcp.faqs.4.answer"
+  },
+  "eb8611405036": {
+    "source": "Can it create dynamic QR codes?",
+    "text": "Nó có tạo được mã QR động không?",
+    "status": "machine",
+    "context": "mcp.faqs.5.question"
+  },
+  "a5537dfea3ae": {
+    "source": "Yes, once you sign in. create_dynamic_code makes a dynamic code in your QRdx workspace: the code holds a short link, so you can point it somewhere else later (update_code_destination) and see how often it's scanned (get_code_stats). The first time, your app asks you to sign in to QRdx, where new accounts sign up too.",
+    "text": "Có, sau khi bạn đăng nhập. create_dynamic_code tạo một mã QR động trong không gian làm việc QRdx của bạn: mã chứa một liên kết ngắn, nên sau này bạn có thể trỏ nó đến nơi khác (update_code_destination) và xem mã được quét bao nhiêu lần (get_code_stats). Lần đầu tiên, ứng dụng của bạn sẽ yêu cầu đăng nhập vào QRdx, nơi tài khoản mới cũng có thể đăng ký.",
+    "status": "machine",
+    "context": "mcp.faqs.5.answer"
+  },
+  "4522fedddff3": {
+    "source": "Does the code show up in the chat?",
+    "text": "Mã có hiện trong cuộc trò chuyện không?",
+    "status": "machine",
+    "context": "mcp.faqs.6.question"
+  },
+  "6524470caca3": {
+    "source": "design_qr and generate_qr_code return the code as a PNG image, so apps that display images show it in the chat. Apps that support MCP Apps also show a QR card: the code, what it encodes (for Wi-Fi, the network name, never the password), its size or scan score, an Open in editor button, and PNG and SVG buttons where the app can save or open them. Apps without MCP Apps get the same text and image as before.",
+    "text": "design_qr và generate_qr_code trả về mã dưới dạng ảnh PNG, nên các ứng dụng hiển thị được ảnh sẽ cho thấy mã ngay trong cuộc trò chuyện. Các ứng dụng hỗ trợ MCP Apps còn hiển thị thẻ QR: mã, nội dung được mã hóa (với Wi-Fi là tên mạng, không bao giờ là mật khẩu), kích thước hoặc điểm quét, nút Mở trong trình chỉnh sửa, cùng các nút PNG và SVG ở nơi ứng dụng có thể lưu hoặc mở chúng. Các ứng dụng không có MCP Apps vẫn nhận được văn bản và ảnh như trước.",
+    "status": "machine",
+    "context": "mcp.faqs.6.answer"
+  },
+  "3862376c7e81": {
+    "source": "Does QRdx store the codes I generate?",
+    "text": "QRdx có lưu các mã tôi tạo không?",
+    "status": "machine",
+    "context": "mcp.faqs.7.question"
+  },
+  "ad02f2790a7a": {
+    "source": "Not the static ones. The tools render images, format text and read the public community. Only these write anything: create_dynamic_code and update_code_destination (the dynamic code you ask for, in your workspace), and save_template and save_barcode (the theme or barcode you ask them to save, in the API key's workspace). generate_ai_art uses one of the workspace's monthly AI art images but keeps neither the image nor a photo you send. The image URLs the tools return contain the encoded data, so don't share them if the data is private, such as a Wi-Fi password.",
+    "text": "Không lưu các mã tĩnh. Các công cụ này tạo ảnh, định dạng văn bản và đọc cộng đồng công khai. Chỉ những công cụ sau mới ghi dữ liệu: create_dynamic_code và update_code_destination (mã QR động bạn yêu cầu, trong không gian làm việc của bạn), cùng save_template và save_barcode (chủ đề hoặc mã vạch bạn yêu cầu lưu, trong không gian làm việc của khóa API). generate_ai_art dùng một trong các ảnh nghệ thuật AI hằng tháng của không gian làm việc nhưng không giữ lại ảnh hay hình bạn gửi. URL ảnh mà các công cụ trả về có chứa dữ liệu đã mã hóa, vì vậy đừng chia sẻ chúng nếu dữ liệu là riêng tư, chẳng hạn mật khẩu Wi-Fi.",
+    "status": "machine",
+    "context": "mcp.faqs.7.answer"
+  },
+  "6b3231c3660f": {
+    "source": "Are there limits?",
+    "text": "Có giới hạn nào không?",
+    "status": "machine",
+    "context": "mcp.faqs.8.question"
+  },
+  "b0fa61113848": {
+    "source": "Requests are limited to 120 per minute per IP address, and design_qr to 20. Calls with an API key also count toward the workspace's daily API quota. Very long data may not fit in a QR code; the tool then returns an error suggesting a lower error correction level.",
+    "text": "Yêu cầu bị giới hạn ở mức 120 mỗi phút cho mỗi địa chỉ IP, và design_qr là 20. Các lệnh gọi có khóa API cũng được tính vào hạn mức API hằng ngày của không gian làm việc. Dữ liệu quá dài có thể không vừa trong mã QR; khi đó công cụ sẽ trả về lỗi kèm gợi ý dùng mức sửa lỗi thấp hơn.",
+    "status": "machine",
+    "context": "mcp.faqs.8.answer"
+  },
+  "af62099de2cc": {
+    "source": "Is it in the MCP Registry?",
+    "text": "Nó có trong MCP Registry không?",
+    "status": "machine",
+    "context": "mcp.faqs.9.question"
+  },
+  "4b3b30987c1e": {
+    "source": "Yes. The hosted server is listed in the official MCP Registry as dev.qrdx/qrdx, so apps and directories that read the registry can find it there.",
+    "text": "Có. Máy chủ được lưu trữ này được liệt kê trong MCP Registry chính thức với tên dev.qrdx/qrdx, nên các ứng dụng và thư mục đọc registry có thể tìm thấy nó ở đó.",
+    "status": "machine",
+    "context": "mcp.faqs.9.answer"
+  },
+  "1e72db2bad7f": {
+    "source": "Can I run it myself?",
+    "text": "Tôi có thể tự chạy nó không?",
+    "status": "machine",
+    "context": "mcp.faqs.10.question"
+  },
+  "fc6bc91ce6c8": {
+    "source": "Yes. The MCP server is part of the QRdx web app, so a self-hosted instance serves it at /api/mcp on your own domain.",
+    "text": "Có. Máy chủ MCP là một phần của ứng dụng web QRdx, nên một phiên bản tự lưu trữ sẽ phục vụ nó tại /api/mcp trên tên miền riêng của bạn.",
+    "status": "machine",
+    "context": "mcp.faqs.10.answer"
+  },
+  "d3bd7b817298": {
+    "source": "Café menu",
+    "text": "Menu quán cà phê",
+    "status": "machine",
+    "context": "mcp.prompts.0.title"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "Tạo mã QR cho https://example.com/menu với màu đen và vàng, #c9a227 trên nền #111111, các mô-đun bo tròn, để đặt trên bàn quán cà phê của chúng tôi.",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "9403a894c895": {
+    "source": "Guest Wi-Fi card",
+    "text": "Thẻ Wi-Fi cho khách",
+    "status": "machine",
+    "context": "mcp.prompts.1.title"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "Tạo mã QR Wi-Fi cho mạng Guest với mật khẩu WPA welcome-2026, sẵn sàng in lên thẻ cho quầy lễ tân của chúng tôi.",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "Danh thiếp",
+    "status": "machine",
+    "context": "mcp.prompts.2.title"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "Tạo mã QR liên hệ cho Ada Lovelace, CTO tại Example Inc, +1 555 0100, ada@example.com, với màu xanh thương hiệu của chúng tôi #155dfc.",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "4e2819c3e439": {
+    "source": "Event check-in",
+    "text": "Check-in sự kiện",
+    "status": "machine",
+    "context": "mcp.prompts.3.title"
+  },
+  "cd30c4ce2a7d": {
+    "source": "Create a QR code for https://example.com/checkin/conf-2026 with high error correction, so it still scans from a printed badge.",
+    "text": "Tạo mã QR cho https://example.com/checkin/conf-2026 với mức sửa lỗi cao, để vẫn quét được từ thẻ đeo đã in.",
+    "status": "machine",
+    "context": "mcp.prompts.3.prompt"
+  },
+  "cc475a7c15c1": {
+    "source": "Codes from a list",
+    "text": "Mã từ danh sách",
+    "status": "machine",
+    "context": "mcp.prompts.4.title"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "Tạo một mã QR cho mỗi liên kết sau và đưa cho tôi một bảng Markdown có ảnh của từng mã: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "4c6d2f3b44e4": {
+    "source": "Print-ready file",
+    "text": "Tệp sẵn sàng để in",
+    "status": "machine",
+    "context": "mcp.prompts.5.title"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "Tạo mã QR 1024 px cho https://example.com với lề 4 mô-đun và đưa cho tôi liên kết EPS vector để gửi cho nhà in.",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "0ff027f52480": {
+    "source": "Shop location",
+    "text": "Vị trí cửa hàng",
+    "status": "machine",
+    "context": "mcp.prompts.6.title"
+  },
+  "a8cb0d112138": {
+    "source": "Make a QR code that opens our shop at 51.5007, -0.1246 in a maps app, with circle-shaped modules.",
+    "text": "Tạo mã QR mở cửa hàng của chúng tôi tại 51.5007, -0.1246 trong ứng dụng bản đồ, với các mô-đun hình tròn.",
+    "status": "machine",
+    "context": "mcp.prompts.6.prompt"
+  },
+  "7438a38351be": {
+    "source": "Feedback by email",
+    "text": "Phản hồi qua email",
+    "status": "machine",
+    "context": "mcp.prompts.7.title"
+  },
+  "5bb6c263d3b6": {
+    "source": "Create a QR code that opens an email to feedback@example.com with the subject Store feedback.",
+    "text": "Tạo mã QR mở một email gửi tới feedback@example.com với tiêu đề Store feedback.",
+    "status": "machine",
+    "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "Nhắn tin để tham gia",
+    "status": "machine",
+    "context": "mcp.prompts.8.title"
+  },
+  "1e4711d8bfd5": {
+    "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
+    "text": "Tạo mã QR mở tin nhắn tới +1 555 0199 với nội dung JOIN, dùng cho poster câu lạc bộ khách hàng thân thiết của chúng tôi.",
+    "status": "machine",
+    "context": "mcp.prompts.8.prompt"
+  },
+  "ae6c9328fcb4": {
+    "source": "Remote server in settings.json",
+    "text": "Máy chủ từ xa trong settings.json",
+    "status": "machine",
+    "context": "mcp.clients.zed.hint"
+  },
+  "9203022b8dbf": {
+    "source": "Open Zed's settings (zed: open settings) and add the snippet, or use Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "text": "Mở phần cài đặt của Zed (zed: open settings) rồi thêm đoạn mã, hoặc dùng Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.0"
+  },
+  "93032b5ab96c": {
+    "source": "Zed connects to the server. No sign-in is needed, so you can skip any authentication prompt.",
+    "text": "Zed sẽ kết nối với máy chủ. Bạn không cần đăng nhập nên có thể bỏ qua mọi yêu cầu xác thực.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.1"
+  },
+  "157d133a8249": {
+    "source": "Ask the agent panel for a QR code.",
+    "text": "Yêu cầu bảng agent tạo một mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.2"
+  },
+  "4a7648ff2c41": {
+    "source": "Streamable HTTP in MCP settings",
+    "text": "Streamable HTTP trong cài đặt MCP",
+    "status": "machine",
+    "context": "mcp.clients.cline.hint"
+  },
+  "f887071cb1cd": {
+    "source": "In Cline, open MCP Servers → Configure and edit cline_mcp_settings.json.",
+    "text": "Trong Cline, mở MCP Servers → Configure rồi chỉnh sửa cline_mcp_settings.json.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.0"
+  },
+  "6674c33a4916": {
+    "source": "Add the snippet. Keep \"type\": \"streamableHttp\"; without it Cline uses the older SSE transport.",
+    "text": "Thêm đoạn mã. Giữ nguyên \"type\": \"streamableHttp\"; nếu thiếu, Cline sẽ dùng giao thức SSE cũ hơn.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.1"
+  },
+  "03dde272420a": {
+    "source": "Save, check qrdx shows as connected, then ask for a QR code.",
+    "text": "Lưu lại, kiểm tra qrdx hiển thị là đã kết nối, rồi yêu cầu tạo một mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.2"
+  },
+  "cd5da2a73b94": {
+    "source": "mcpServers in config.yaml",
+    "text": "mcpServers trong config.yaml",
+    "status": "machine",
+    "context": "mcp.clients.continue.hint"
+  },
+  "5766f7c476ca": {
+    "source": "Open Continue's config.yaml.",
+    "text": "Mở config.yaml của Continue.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.0"
+  },
+  "a413c9942d7e": {
+    "source": "Add the snippet under mcpServers.",
+    "text": "Thêm đoạn mã vào mục mcpServers.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.1"
+  },
+  "067dfb5c254e": {
+    "source": "Use agent mode and ask for a QR code.",
+    "text": "Dùng chế độ agent và yêu cầu tạo một mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.2"
+  },
+  "98f8d2567754": {
+    "source": "One command or settings.json",
+    "text": "Một lệnh hoặc settings.json",
+    "status": "machine",
+    "context": "mcp.clients.gemini.hint"
+  },
+  "589559cff493": {
+    "source": "Run the command. Add -s user to make it available in every project.",
+    "text": "Chạy lệnh. Thêm -s user để dùng được trong mọi dự án.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.0"
+  },
+  "2ef547c45092": {
+    "source": "Or add the httpUrl entry to ~/.gemini/settings.json yourself.",
+    "text": "Hoặc tự thêm mục httpUrl vào ~/.gemini/settings.json.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.1"
+  },
+  "591f7c0e5ffe": {
+    "source": "Start gemini, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "Khởi động gemini, chạy /mcp để kiểm tra qrdx, rồi yêu cầu tạo một mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.2"
+  },
+  "2e45e98474a1": {
+    "source": "url in ~/.codex/config.toml",
+    "text": "url trong ~/.codex/config.toml",
+    "status": "machine",
+    "context": "mcp.clients.codex.hint"
+  },
+  "af029ff9947e": {
+    "source": "Open ~/.codex/config.toml (or .codex/config.toml in a trusted project).",
+    "text": "Mở ~/.codex/config.toml (hoặc .codex/config.toml trong một dự án đáng tin cậy).",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.0"
+  },
+  "2d75d99ff4f9": {
+    "source": "Add the snippet.",
+    "text": "Thêm đoạn mã.",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.1"
+  },
+  "4593f420fdf3": {
+    "source": "Start codex, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "Khởi động codex, chạy /mcp để kiểm tra qrdx, rồi yêu cầu tạo một mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.2"
+  },
+  "cd81b12cb268": {
+    "source": "One-click install link",
+    "text": "Liên kết cài đặt một lần nhấp",
+    "status": "machine",
+    "context": "mcp.clients.goose.hint"
+  },
+  "0c04fabc3ddf": {
+    "source": "Add to Goose",
+    "text": "Thêm vào Goose",
+    "status": "machine",
+    "context": "mcp.clients.goose.install.label"
+  },
+  "684461b27df1": {
+    "source": "Click Add to Goose and allow the browser to open Goose Desktop.",
+    "text": "Nhấp Add to Goose và cho phép trình duyệt mở Goose Desktop.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.0"
+  },
+  "c4e5dd8d3298": {
+    "source": "Confirm the QRdx extension.",
+    "text": "Xác nhận tiện ích mở rộng QRdx.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.1"
+  },
+  "5d3c928c989c": {
+    "source": "Ask Goose for a QR code.",
+    "text": "Yêu cầu Goose tạo một mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.2"
+  },
+  "c21f4084fbe9": {
+    "source": "Add to LM Studio",
+    "text": "Thêm vào LM Studio",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.install.label"
+  },
+  "2ccd0e5766ef": {
+    "source": "Click Add to LM Studio and confirm the install, or add the snippet to mcp.json from the Program tab.",
+    "text": "Nhấp Add to LM Studio và xác nhận cài đặt, hoặc thêm đoạn mã vào mcp.json từ tab Program.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.0"
+  },
+  "4a61db18dba8": {
+    "source": "Turn the qrdx tools on in a chat.",
+    "text": "Bật các công cụ qrdx trong một cuộc trò chuyện.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.1"
+  },
+  "77d0b777d55e": {
+    "source": "Ask for a QR code with a model that supports tool calls.",
+    "text": "Yêu cầu tạo mã QR bằng một mô hình hỗ trợ gọi công cụ.",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.2"
+  },
+  "11539a50e9e4": {
+    "source": "Install Server command",
+    "text": "Lệnh Install Server",
+    "status": "machine",
+    "context": "mcp.clients.raycast.hint"
+  },
+  "fc45cebe4bbb": {
+    "source": "Open Raycast and run the Install Server command from the MCP extension.",
+    "text": "Mở Raycast và chạy lệnh Install Server từ tiện ích MCP.",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.0"
+  },
+  "19fec242a4a7": {
+    "source": "Paste the snippet. It runs the server through the mcp-remote bridge (needs Node.js).",
+    "text": "Dán đoạn mã. Nó chạy máy chủ thông qua cầu nối mcp-remote (cần Node.js).",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.1"
+  },
+  "e9a4af05aa73": {
+    "source": "Mention @qrdx in Raycast AI and ask for a QR code.",
+    "text": "Nhắc đến @qrdx trong Raycast AI và yêu cầu tạo mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.2"
+  },
+  "6951788ab6a7": {
+    "source": "URL server in MCP servers",
+    "text": "Máy chủ URL trong MCP servers",
+    "status": "machine",
+    "context": "mcp.clients.warp.hint"
+  },
+  "9d0aeaf8a4ab": {
+    "source": "Open Settings → Agents → MCP servers and click Add, or edit ~/.warp/.mcp.json.",
+    "text": "Mở Settings → Agents → MCP servers rồi nhấp Add, hoặc chỉnh sửa ~/.warp/.mcp.json.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.0"
+  },
+  "1e6a8d0aa7e9": {
+    "source": "Paste the snippet and save.",
+    "text": "Dán đoạn mã và lưu lại.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.1"
+  },
+  "5fc9738e678d": {
+    "source": "Ask Warp's agent for a QR code.",
+    "text": "Yêu cầu tác nhân của Warp tạo mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.2"
+  },
+  "04111a42df8e": {
+    "source": "AI Assistant → Model Context Protocol",
+    "text": "AI Assistant → Model Context Protocol",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.hint"
+  },
+  "86e9c0a5b942": {
+    "source": "Open Settings → Tools → AI Assistant → Model Context Protocol (MCP) and add a server.",
+    "text": "Mở Settings → Tools → AI Assistant → Model Context Protocol (MCP) và thêm một máy chủ.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.0"
+  },
+  "28fc7f3ec9d2": {
+    "source": "Paste the JSON and choose global or project level.",
+    "text": "Dán JSON và chọn cấp toàn cục hoặc cấp dự án.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.1"
+  },
+  "521135357e12": {
+    "source": "Ask AI Assistant for a QR code.",
+    "text": "Yêu cầu AI Assistant tạo mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.2"
+  },
+  "6f03f82e1503": {
+    "source": "Local connector via mcp-remote",
+    "text": "Trình kết nối cục bộ qua mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.hint"
+  },
+  "7be7b68ae307": {
+    "source": "In Perplexity for Mac, open Settings → Connectors and add a custom connector.",
+    "text": "Trong Perplexity cho Mac, mở Settings → Connectors và thêm một trình kết nối tùy chỉnh.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.0"
+  },
+  "891fbdaf137f": {
+    "source": "Use the command from the snippet (npx -y mcp-remote with the server URL). It needs Node.js.",
+    "text": "Dùng lệnh trong đoạn mã (npx -y mcp-remote cùng URL máy chủ). Cần có Node.js.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.1"
+  },
+  "e5eecde3b6cf": {
+    "source": "Turn the connector on and ask for a QR code.",
+    "text": "Bật trình kết nối và yêu cầu tạo mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.2"
+  },
+  "8d1a3156faa2": {
+    "source": "Custom MCP connector",
+    "text": "Trình kết nối MCP tùy chỉnh",
+    "status": "machine",
+    "context": "mcp.clients.lechat.hint"
+  },
+  "7d2ba89c629f": {
+    "source": "In Le Chat, open Connectors, click Add Connector and choose Custom MCP Connector. An admin may need to do this.",
+    "text": "Trong Le Chat, mở Connectors, nhấp Add Connector và chọn Custom MCP Connector. Có thể cần quản trị viên thực hiện bước này.",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.0"
+  },
+  "f4b953995cd8": {
+    "source": "Name it qrdx and paste the server URL: https://mcp.qrdx.dev/mcp",
+    "text": "Đặt tên là qrdx và dán URL máy chủ: https://mcp.qrdx.dev/mcp",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.1"
+  },
+  "8782a861466a": {
+    "source": "Click Connect (no sign-in needed), then ask for a QR code.",
+    "text": "Nhấp Connect (không cần đăng nhập), rồi yêu cầu tạo mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.2"
+  },
+  "549cc95c3458": {
+    "source": "Microsoft: add an MCP tool",
+    "text": "Microsoft: thêm công cụ MCP",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.hint"
+  },
+  "1c9bd6939c99": {
+    "source": "In your agent, open Tools → Add a tool → New tool → Model Context Protocol.",
+    "text": "Trong tác nhân của bạn, mở Tools → Add a tool → New tool → Model Context Protocol.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.0"
+  },
+  "73a9f238419a": {
+    "source": "Enter the server URL https://mcp.qrdx.dev/mcp and choose no authentication.",
+    "text": "Nhập URL máy chủ https://mcp.qrdx.dev/mcp và chọn không xác thực.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.1"
+  },
+  "504afdacb2ea": {
+    "source": "Create the tool, add it to the agent and ask for a QR code.",
+    "text": "Tạo công cụ, thêm vào tác nhân rồi yêu cầu tạo mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.2"
+  },
+  "e6612136c80c": {
+    "source": "Remote URL (HTTP) or mcp-remote",
+    "text": "URL từ xa (HTTP) hoặc mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.any.hint"
+  },
+  "b40e5c916a1f": {
+    "source": "Add a remote MCP server with the URL https://mcp.qrdx.dev/mcp (Streamable HTTP, no authentication).",
+    "text": "Thêm một máy chủ MCP từ xa với URL https://mcp.qrdx.dev/mcp (Streamable HTTP, không cần xác thực).",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.0"
+  },
+  "1f727fee05ca": {
+    "source": "Apps that only run local servers can use the snippet: it bridges the URL with mcp-remote (needs Node.js).",
+    "text": "Các ứng dụng chỉ chạy máy chủ cục bộ có thể dùng đoạn mã này: nó kết nối URL thông qua mcp-remote (cần Node.js).",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.1"
+  },
+  "6c5017cfad67": {
+    "source": "Restart the app's MCP servers and ask for a QR code.",
+    "text": "Khởi động lại các máy chủ MCP của ứng dụng rồi yêu cầu tạo một mã QR.",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.2"
+  },
+  "c0c38a0a0639": {
+    "source": "A plain QR code",
+    "text": "Một mã QR đơn giản",
+    "status": "machine",
+    "context": "aiArt.steps.0.title"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx vẽ liên kết của bạn thành mã QR đen trắng với mức sửa lỗi cao nhất (H) và vùng trống rộng xung quanh. Bạn có thể kèm thêm một ảnh tham chiếu, chẳng hạn logo hoặc bảng màu.",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "39b9e234841f": {
+    "source": "Repainted by OpenAI",
+    "text": "Được OpenAI vẽ lại",
+    "status": "machine",
+    "context": "aiArt.steps.1.title"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "GPT Image 2 của OpenAI vẽ lại mã thành khung cảnh của bạn, với yêu cầu giữ nguyên lưới module, các mắt ở góc và vùng trống. QR visibility quyết định mức độ ưu tiên giữ mã.",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "8bb385cce50f": {
+    "source": "Verified to scan",
+    "text": "Đã kiểm tra quét được",
+    "status": "machine",
+    "context": "aiArt.steps.2.title"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx giải mã mọi hình ảnh trên máy chủ. Nếu phiên bản của mô hình không quét được, QRdx chỉ tăng cường mắt ở góc, viền và các module vừa đủ cần thiết, và chỉ vẽ lại thành Image QR như giải pháp cuối cùng. Hình ảnh nào không đạt sẽ không được giao và không bị tính phí.",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
+  },
+  "f9b252148659": {
+    "source": "Upload a logo or photo",
+    "text": "Tải lên logo hoặc ảnh",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.title"
+  },
+  "237703ec4f8a": {
+    "source": "Open Art in the playground and pick Logo QR or Image QR. The picture is sampled in your browser.",
+    "text": "Mở Art trong Playground rồi chọn Logo QR hoặc Image QR. Hình ảnh được lấy mẫu ngay trong trình duyệt của bạn.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.description"
+  },
+  "63c12d2b7c47": {
+    "source": "Tune the blend",
+    "text": "Tinh chỉnh độ hòa trộn",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.title"
+  },
+  "426d60cad609": {
+    "source": "Set how strongly the picture shows, then style the code: patterns, eyes, colors and frames.",
+    "text": "Đặt mức độ hiển thị của hình ảnh, rồi tạo kiểu cho mã: hoa văn, mắt, màu sắc và khung.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.description"
+  },
+  "439b2dca099f": {
+    "source": "Export as vector",
+    "text": "Xuất dạng vector",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.title"
+  },
+  "821019a182d1": {
+    "source": "Download SVG, PDF or EPS that stays sharp at any print size, and test it with a phone camera.",
+    "text": "Tải xuống SVG, PDF hoặc EPS luôn sắc nét ở mọi kích thước in, và thử quét bằng camera điện thoại.",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.description"
+  },
+  "75553b2b8482": {
+    "source": "Will the QR art actually scan?",
+    "text": "Mã QR nghệ thuật có quét được không?",
+    "status": "machine",
+    "context": "aiArt.faqs.0.question"
+  },
+  "447883ded94b": {
+    "source": "Every image you receive has been decoded back to your exact content on our server, both as it is and through a simulated phone camera (smaller, blurred and lower in contrast). The model starts from a QR code with the highest error correction level (H) and is told to keep its grid. If its image doesn't pass, QRdx strengthens the corner eyes, the border and then the modules of that image only as far as it takes to scan, and redraws it as an Image QR code only as a last resort. An image that still fails isn't delivered and uses no credit. Your browser then scores each variation and picks the best. Still test the final image with a phone camera before printing it.",
+    "text": "Mọi hình ảnh bạn nhận được đều đã được giải mã lại đúng nội dung của bạn trên máy chủ của chúng tôi, cả ở dạng gốc lẫn qua camera điện thoại mô phỏng (nhỏ hơn, mờ hơn và độ tương phản thấp hơn). Mô hình bắt đầu từ một mã QR có mức sửa lỗi cao nhất (H) và được yêu cầu giữ nguyên lưới của nó. Nếu hình ảnh không đạt, QRdx sẽ tăng cường mắt ở góc, viền rồi đến các module của hình đó chỉ vừa đủ để quét được, và chỉ vẽ lại thành mã Image QR như giải pháp cuối cùng. Hình ảnh vẫn không đạt sẽ không được giao và không tốn lượt tín dụng nào. Sau đó, trình duyệt của bạn chấm điểm từng biến thể và chọn ra biến thể tốt nhất. Dù vậy, bạn vẫn nên thử quét hình ảnh cuối cùng bằng camera điện thoại trước khi in.",
+    "status": "machine",
+    "context": "aiArt.faqs.0.answer"
+  },
+  "6d178c8df156": {
+    "source": "How many images can I make?",
+    "text": "Tôi có thể tạo bao nhiêu hình ảnh?",
+    "status": "machine",
+    "context": "aiArt.faqs.1.question"
+  },
+  "8ff8809a8fda": {
+    "source": "Each delivered image uses one AI art credit; the print-size download is free. Free accounts get 3 credits a month, Pro 30 and Business 150, shared by everyone in the team. Credits reset on the first of each month (UTC), and there is also a safety limit of 25 images per person per day. If a generation fails or doesn't pass the scan check, no credit is used.",
+    "text": "Mỗi hình ảnh được giao tốn một tín dụng AI art; bản tải xuống cỡ in thì miễn phí. Tài khoản Miễn phí có 3 tín dụng mỗi tháng, Pro có 30 và Business có 150, dùng chung cho mọi người trong nhóm. Tín dụng được đặt lại vào ngày đầu tiên của mỗi tháng (UTC), và còn có giới hạn an toàn là 25 hình ảnh mỗi người mỗi ngày. Nếu quá trình tạo thất bại hoặc không đạt bước kiểm tra quét, sẽ không bị trừ tín dụng.",
+    "status": "machine",
+    "context": "aiArt.faqs.1.answer"
+  },
+  "d35bfd4806ed": {
+    "source": "Do I need an account?",
+    "text": "Tôi có cần tài khoản không?",
+    "status": "machine",
+    "context": "aiArt.faqs.2.question"
+  },
+  "62fd234e6010": {
+    "source": "Yes. Each image is a paid call to OpenAI's GPT Image 2, so you need to sign in. AI art credits are separate from AI theme generation.",
+    "text": "Có. Mỗi hình ảnh là một lệnh gọi có tính phí tới GPT Image 2 của OpenAI, nên bạn cần đăng nhập. Tín dụng AI art tách biệt với việc tạo giao diện bằng AI.",
+    "status": "machine",
+    "context": "aiArt.faqs.2.answer"
+  },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "Tôi có thể đổi liên kết sau khi in không?",
+    "status": "machine",
+    "context": "aiArt.faqs.3.question"
+  },
+  "e31813ec0367": {
+    "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
+    "text": "Không. Nội dung là một phần của tác phẩm, nên các mã AI art là mã tĩnh. Nếu bạn muốn có đích đến có thể chỉnh sửa sau này, kèm thống kê lượt quét, hãy tạo một mã QR động trong bảng điều khiển và dùng liên kết ngắn của mã đó làm nội dung cho mã AI art của bạn.",
+    "status": "machine",
+    "context": "aiArt.faqs.3.answer"
+  },
+  "053d7e10ac84": {
+    "source": "What do QR visibility and creativity do?",
+    "text": "QR visibility và creativity có tác dụng gì?",
+    "status": "machine",
+    "context": "aiArt.faqs.4.question"
+  },
+  "0de9123d88e2": {
+    "source": "QR visibility sets how strongly the model is asked to favor the code: higher keeps the modules close to black and white, lower lets the scene's light and shadow form them. It also sets how far QRdx may change the image to make it scan. At 50 and below, an image that scans is delivered as it is; otherwise QRdx strengthens the corner eyes and the border, then the modules, only as far as needed. Below 50 it stops sooner rather than cover the scene, so a run can fail (using no credit). Above 50 the code is strengthened even when the image already scans. Creativity sets how freely the model interprets your prompt: lower follows your words closely, higher improvises.",
+    "text": "QR visibility quyết định mức độ mô hình được yêu cầu ưu tiên giữ mã: càng cao thì các module càng gần với đen và trắng, càng thấp thì ánh sáng và bóng đổ của khung cảnh càng tạo nên chúng. Nó cũng quyết định QRdx được thay đổi hình ảnh đến mức nào để quét được. Ở mức 50 trở xuống, hình ảnh quét được sẽ được giao nguyên trạng; nếu không, QRdx sẽ tăng cường mắt ở góc và viền, rồi đến các module, chỉ vừa đủ cần thiết. Dưới 50, QRdx dừng sớm hơn thay vì che khuất khung cảnh, nên một lần chạy có thể thất bại (không tốn tín dụng). Trên 50, mã được tăng cường ngay cả khi hình ảnh đã quét được. Creativity quyết định mức độ tự do mô hình diễn giải lời mô tả của bạn: thấp thì bám sát từng chữ, cao thì ứng biến nhiều hơn.",
+    "status": "machine",
+    "context": "aiArt.faqs.4.answer"
+  },
+  "8351fb42f6a7": {
+    "source": "What are variations?",
+    "text": "Biến thể là gì?",
+    "status": "machine",
+    "context": "aiArt.faqs.5.question"
+  },
+  "ebde72c4d152": {
+    "source": "Each run makes 1 to 4 variations, each its own image and credit. GPT Image 2 doesn't take a seed, so the same prompt and settings give a different image every time: download the ones you want to keep.",
+    "text": "Mỗi lần chạy tạo từ 1 đến 4 biến thể, mỗi biến thể là một hình ảnh riêng và tốn một tín dụng. GPT Image 2 không nhận seed, nên cùng một lời mô tả và cùng cài đặt sẽ cho ra hình ảnh khác nhau mỗi lần: hãy tải xuống những hình bạn muốn giữ.",
+    "status": "machine",
+    "context": "aiArt.faqs.5.answer"
+  },
+  "ef1d0068e74b": {
+    "source": "What does the reference image do?",
+    "text": "Ảnh tham chiếu dùng để làm gì?",
+    "status": "machine",
+    "context": "aiArt.faqs.6.question"
+  },
+  "2c1c1f108888": {
+    "source": "It's sent to the model next to the QR code, so its colors, shapes or logo can carry over into the artwork. It's resized to 512 pixels in your browser first. Only images you upload are accepted, never links.",
+    "text": "Ảnh được gửi tới mô hình cùng với mã QR, để màu sắc, hình dạng hoặc logo của ảnh có thể xuất hiện trong tác phẩm. Trước tiên, ảnh được thu nhỏ còn 512 pixel ngay trong trình duyệt của bạn. Chỉ nhận hình ảnh bạn tải lên, không nhận liên kết.",
+    "status": "machine",
+    "context": "aiArt.faqs.6.answer"
+  },
+  "8051a47a6ba4": {
+    "source": "Can I print it large?",
+    "text": "Tôi có thể in cỡ lớn không?",
+    "status": "machine",
+    "context": "aiArt.faqs.7.question"
+  },
+  "27ddba8236f9": {
+    "source": "Images are 1024 × 1024 pixels, about 8.7 cm (3.4 in) at 300 dpi. The print-size download is 2048 × 2048 pixels, resampled in your browser and checked to scan again before it saves, for about 17 cm (6.8 in) at 300 dpi. It doesn't add detail. For any size, the vector Logo QR and Image QR modes in the playground export SVG, PDF and EPS.",
+    "text": "Hình ảnh có kích thước 1024 × 1024 pixel, tương đương khoảng 8,7 cm (3,4 in) ở 300 dpi. Bản tải xuống cỡ in là 2048 × 2048 pixel, được lấy mẫu lại trong trình duyệt và kiểm tra quét lại trước khi lưu, cho kích thước khoảng 17 cm (6,8 in) ở 300 dpi. Bản này không thêm chi tiết. Với mọi kích thước, các chế độ vector Logo QR và Image QR trong Playground xuất được SVG, PDF và EPS.",
+    "status": "machine",
+    "context": "aiArt.faqs.7.answer"
+  },
+  "14e4b16a8891": {
+    "source": "What can I encode?",
+    "text": "Tôi có thể mã hóa gì?",
+    "status": "machine",
+    "context": "aiArt.faqs.8.question"
+  },
+  "7834fde94ef7": {
+    "source": "Any link or text up to 300 characters. Shorter content produces fewer, larger modules, which gives cleaner artwork and more reliable scans.",
+    "text": "Bất kỳ liên kết hoặc văn bản nào tối đa 300 ký tự. Nội dung càng ngắn thì module càng ít và lớn hơn, giúp tác phẩm gọn gàng hơn và việc quét đáng tin cậy hơn.",
+    "status": "machine",
+    "context": "aiArt.faqs.8.answer"
+  },
+  "2411f5b0953c": {
+    "source": "Which AI model is used?",
+    "text": "Dùng mô hình AI nào?",
+    "status": "machine",
+    "context": "aiArt.faqs.9.question"
+  },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 của OpenAI, thông qua Vercel AI Gateway, với 171 kiểu có sẵn. QRdx vẽ một mã QR đen trắng đơn giản trên máy chủ, mô hình sẽ vẽ lại nó thành khung cảnh của bạn, và bước kiểm tra quét riêng của QRdx đảm bảo kết quả vẫn giải mã được, chỉ tăng cường mã ở mức cần thiết. Ở chế độ cảnh và ảnh, hình ảnh được tạo trước (một hình từ mô tả của bạn, hoặc ảnh của bạn) rồi mã được vẽ vào giữa hình theo cách tương tự.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
+  "944a8f8415b3": {
+    "source": "Can I make AI art with the API or an AI assistant?",
+    "text": "Tôi có thể tạo nghệ thuật AI bằng API hoặc trợ lý AI không?",
+    "status": "machine",
+    "context": "aiArt.faqs.10.question"
+  },
+  "6ceb6cca7bce": {
+    "source": "Yes. With a QRdx API key, the REST API (POST /v1/art) and the MCP server's generate_ai_art tool make the same scan-checked images, on your workspace's monthly credits. They can also encode a dynamic code by its id, so the link stays editable. The AI art API page in the developer docs has the details.",
+    "text": "Có. Với khóa API QRdx, REST API (POST /v1/art) và công cụ generate_ai_art của máy chủ MCP tạo ra những hình ảnh đã được kiểm tra quét giống hệt, dựa trên số tín dụng hằng tháng của không gian làm việc của bạn. Chúng cũng có thể mã hóa một mã động theo id của nó, nên liên kết vẫn có thể chỉnh sửa. Trang AI art API trong tài liệu dành cho nhà phát triển có đầy đủ chi tiết.",
+    "status": "machine",
+    "context": "aiArt.faqs.10.answer"
+  },
+  "d054c5dbcf04": {
+    "source": "Does QRdx store my prompt or image?",
+    "text": "QRdx có lưu câu lệnh hoặc hình ảnh của tôi không?",
+    "status": "machine",
+    "context": "aiArt.faqs.11.question"
+  },
+  "c39a25bf842f": {
+    "source": "QRdx doesn't save your prompt, reference image or the generated images; it only counts your credits. The prompt, the QR code image and any reference image are sent through Vercel AI Gateway to OpenAI's GPT Image 2 to create the artwork, and the result comes straight back to your browser, so download the ones you want to keep.",
+    "text": "QRdx không lưu câu lệnh, hình ảnh tham chiếu hay các hình ảnh được tạo của bạn; QRdx chỉ tính số tín dụng của bạn. Câu lệnh, hình ảnh mã QR và mọi hình ảnh tham chiếu được gửi qua Vercel AI Gateway đến GPT Image 2 của OpenAI để tạo tác phẩm, và kết quả được trả thẳng về trình duyệt của bạn, vì vậy hãy tải xuống những hình bạn muốn giữ lại.",
+    "status": "machine",
+    "context": "aiArt.faqs.11.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "Danh sách liên kết",
+    "status": "machine",
+    "context": "pageTypes.links"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "Mạng xã hội",
+    "status": "machine",
+    "context": "pageTypes.social"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "pageTypes.vcard"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "Hồ sơ / CV",
+    "status": "machine",
+    "context": "pageTypes.resume"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "Thực đơn",
+    "status": "machine",
+    "context": "pageTypes.menu"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "Trang Wi-Fi khách",
+    "status": "machine",
+    "context": "pageTypes.wifi"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "Phiếu giảm giá",
+    "status": "machine",
+    "context": "pageTypes.coupon"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "Sự kiện",
+    "status": "machine",
+    "context": "pageTypes.event"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "Thiệp mời",
+    "status": "machine",
+    "context": "pageTypes.invitation"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "Tải ứng dụng",
+    "status": "machine",
+    "context": "pageTypes.apps"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "Phản hồi & biểu mẫu",
+    "status": "machine",
+    "context": "pageTypes.feedback"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "Biểu mẫu liên hệ",
+    "status": "machine",
+    "context": "pageTypes.form"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "Sản phẩm",
+    "status": "machine",
+    "context": "pageTypes.product"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "Đặt lịch hẹn",
+    "status": "machine",
+    "context": "pageTypes.booking"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "Thanh toán & tiền tip",
+    "status": "machine",
+    "context": "pageTypes.payment"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "Tin bất động sản",
+    "status": "machine",
+    "context": "pageTypes.real-estate"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "Thẻ thú cưng",
+    "status": "machine",
+    "context": "pageTypes.pet"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "Thẻ y tế",
+    "status": "machine",
+    "context": "pageTypes.medical"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "Thẻ thất lạc",
+    "status": "machine",
+    "context": "pageTypes.asset-tag"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "pageTypes.pdf"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "Hình ảnh",
+    "status": "machine",
+    "context": "pageTypes.images"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / Âm thanh",
+    "status": "machine",
+    "context": "pageTypes.mp3"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "Video",
+    "status": "machine",
+    "context": "pageTypes.video"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "Danh sách phát",
+    "status": "machine",
+    "context": "pageTypes.playlist"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "Tin nhắn",
+    "status": "machine",
+    "context": "pageTypes.message"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "Trang tùy chỉnh",
+    "status": "machine",
+    "context": "pageTypes.custom"
+  }
+}

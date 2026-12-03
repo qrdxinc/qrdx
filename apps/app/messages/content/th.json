@@ -1,0 +1,2870 @@
+{
+  "3a78695388b3": {
+    "source": "Home",
+    "text": "หน้าแรก",
+    "status": "machine",
+    "context": "appNav.main.main.items.0.label"
+  },
+  "e0d1d308a679": {
+    "source": "Codes",
+    "text": "โค้ด",
+    "status": "machine",
+    "context": "appNav.main.main.items.1.label"
+  },
+  "78cc9c75d90e": {
+    "source": "Pages & forms",
+    "text": "หน้าและฟอร์ม",
+    "status": "machine",
+    "context": "appNav.main.main.items.2.label"
+  },
+  "94c116ee118a": {
+    "source": "Analytics",
+    "text": "การวิเคราะห์",
+    "status": "machine",
+    "context": "appNav.main.main.items.3.label"
+  },
+  "eb409b2f71a8": {
+    "source": "Barcodes",
+    "text": "บาร์โค้ด",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
+  "dc20b3d5d2cd": {
+    "source": "Library",
+    "text": "คลัง",
+    "status": "machine",
+    "context": "appNav.main.library.label"
+  },
+  "abc7e9892806": {
+    "source": "Files",
+    "text": "ไฟล์",
+    "status": "machine",
+    "context": "appNav.main.library.items.0.label"
+  },
+  "43ae3265b99f": {
+    "source": "Themes",
+    "text": "ธีม",
+    "status": "machine",
+    "context": "appNav.main.library.items.1.label"
+  },
+  "87bb59ba2f92": {
+    "source": "Workspace",
+    "text": "เวิร์กสเปซ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.label"
+  },
+  "c910d474dcd7": {
+    "source": "General",
+    "text": "ทั่วไป",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.0.label"
+  },
+  "9556e350ef76": {
+    "source": "Plan & usage",
+    "text": "แพลนและการใช้งาน",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.1.label"
+  },
+  "5985039f106d": {
+    "source": "Team",
+    "text": "ทีม",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.2.label"
+  },
+  "a26687bd738a": {
+    "source": "Client portal",
+    "text": "พอร์ทัลลูกค้า",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.3.label"
+  },
+  "dc273117482b": {
+    "source": "Connections",
+    "text": "การเชื่อมต่อ",
+    "status": "machine",
+    "context": "appNav.settings.connections.label"
+  },
+  "ced67718ea0f": {
+    "source": "Domains",
+    "text": "โดเมน",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.0.label"
+  },
+  "3bc44ac28dcd": {
+    "source": "Single sign-on",
+    "text": "Single sign-on",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.1.label"
+  },
+  "45808d75bf89": {
+    "source": "Webhooks",
+    "text": "Webhooks",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.2.label"
+  },
+  "1238cef73b97": {
+    "source": "API keys & apps",
+    "text": "API key และแอป",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.3.label"
+  },
+  "e4d36f9a4e22": {
+    "source": "Audit log",
+    "text": "บันทึกการตรวจสอบ",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.4.label"
+  },
+  "7e1b0d5641f2": {
+    "source": "Account",
+    "text": "บัญชี",
+    "status": "machine",
+    "context": "appNav.settings.account.label"
+  },
+  "07877769c55c": {
+    "source": "Profile & security",
+    "text": "โปรไฟล์และความปลอดภัย",
+    "status": "machine",
+    "context": "appNav.settings.account.items.0.label"
+  },
+  "66962f72a088": {
+    "source": "Preferences",
+    "text": "การตั้งค่าส่วนตัว",
+    "status": "machine",
+    "context": "appNav.settings.account.items.1.label"
+  },
+  "788011833a5a": {
+    "source": "Notifications",
+    "text": "การแจ้งเตือน",
+    "status": "machine",
+    "context": "appNav.settings.account.items.2.label"
+  },
+  "090512d93fcc": {
+    "source": "Integrations",
+    "text": "การเชื่อมต่อบริการ",
+    "status": "machine",
+    "context": "appNav.settings.account.items.3.label"
+  },
+  "c3ecd1b4dd0e": {
+    "source": "Authorized apps",
+    "text": "แอปที่ได้รับอนุญาต",
+    "status": "machine",
+    "context": "appNav.settings.account.items.4.label"
+  },
+  "59afe47d9d37": {
+    "source": "Rewards",
+    "text": "รางวัล",
+    "status": "machine",
+    "context": "appNav.settings.rewards.label"
+  },
+  "2614b42d8452": {
+    "source": "Invite friends",
+    "text": "ชวนเพื่อน",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.0.label"
+  },
+  "ce78cb6655b7": {
+    "source": "Affiliate program",
+    "text": "โปรแกรมแอฟฟิลิเอต",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.1.label"
+  },
+  "67b696468610": {
+    "source": "Dashboard",
+    "text": "แดชบอร์ด",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.title"
+  },
+  "64a7994c6feb": {
+    "source": "codes",
+    "text": "QR Code",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.1.area"
+  },
+  "bfa062de040f": {
+    "source": "pages",
+    "text": "หน้าเว็บ",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.2.area"
+  },
+  "cde0fb0dec14": {
+    "source": "settings",
+    "text": "การตั้งค่า",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.area"
+  },
+  "74a883a037bc": {
+    "source": "Settings",
+    "text": "การตั้งค่า",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.label"
+  },
+  "2e2b6c46649f": {
+    "source": "All codes",
+    "text": "QR Code ทั้งหมด",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.0.item.label"
+  },
+  "2cff9baabf56": {
+    "source": "Import",
+    "text": "นำเข้า",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.2.item.label"
+  },
+  "903542125c00": {
+    "source": "All pages",
+    "text": "หน้าเว็บทั้งหมด",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.pages.rows.0.item.label"
+  },
+  "8e9184c3b766": {
+    "source": "Start from a template",
+    "text": "เริ่มจากเทมเพลต",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.label"
+  },
+  "c4d7f1f792df": {
+    "source": "page-templates",
+    "text": "page-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.action"
+  },
+  "632a00fb54a6": {
+    "source": "Page templates",
+    "text": "เทมเพลตหน้าเว็บ",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.label"
+  },
+  "2ee3a5483bd4": {
+    "source": "form-templates",
+    "text": "form-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.action"
+  },
+  "6ad7f7c0e2e4": {
+    "source": "Form templates",
+    "text": "เทมเพลตฟอร์ม",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.label"
+  },
+  "e7a241debad5": {
+    "source": "URL",
+    "text": "URL",
+    "status": "machine",
+    "context": "contentTypes.list.url.label"
+  },
+  "4473afd14cb9": {
+    "source": "Open any website or web page",
+    "text": "เปิดเว็บไซต์หรือหน้าเว็บใดก็ได้",
+    "status": "machine",
+    "context": "contentTypes.list.url.description"
+  },
+  "7b5cb3c7f705": {
+    "source": "Plain Text",
+    "text": "ข้อความธรรมดา",
+    "status": "machine",
+    "context": "contentTypes.list.text.label"
+  },
+  "b4e85fdf01c5": {
+    "source": "Show a short note or message",
+    "text": "แสดงโน้ตหรือข้อความสั้นๆ",
+    "status": "machine",
+    "context": "contentTypes.list.text.description"
+  },
+  "969ccbd3cf63": {
+    "source": "Email",
+    "text": "อีเมล",
+    "status": "machine",
+    "context": "contentTypes.list.email.label"
+  },
+  "41c3b7d764f3": {
+    "source": "Draft an email with a subject and body",
+    "text": "ร่างอีเมลพร้อมหัวข้อและเนื้อหา",
+    "status": "machine",
+    "context": "contentTypes.list.email.description"
+  },
+  "63dceb8800b2": {
+    "source": "Phone",
+    "text": "โทรศัพท์",
+    "status": "machine",
+    "context": "contentTypes.list.phone.label"
+  },
+  "bbf50884e10f": {
+    "source": "Call a number with one tap",
+    "text": "โทรออกด้วยการแตะครั้งเดียว",
+    "status": "machine",
+    "context": "contentTypes.list.phone.description"
+  },
+  "40b601a10ca5": {
+    "source": "SMS",
+    "text": "SMS",
+    "status": "machine",
+    "context": "contentTypes.list.sms.label"
+  },
+  "8129c6e42c2a": {
+    "source": "Open a pre-filled text message",
+    "text": "เปิดข้อความ SMS ที่กรอกไว้ล่วงหน้า",
+    "status": "machine",
+    "context": "contentTypes.list.sms.description"
+  },
+  "6a40edf1fc87": {
+    "source": "WhatsApp",
+    "text": "WhatsApp",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.label"
+  },
+  "cc39c085735c": {
+    "source": "Start a WhatsApp chat with a message",
+    "text": "เริ่มแชท WhatsApp พร้อมข้อความ",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.description"
+  },
+  "10df5f541da7": {
+    "source": "WiFi",
+    "text": "Wi-Fi",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.label"
+  },
+  "0c3e491ad9b7": {
+    "source": "Join a Wi-Fi network without typing",
+    "text": "เชื่อมต่อเครือข่าย Wi-Fi โดยไม่ต้องพิมพ์",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.description"
+  },
+  "2b5c3d26721a": {
+    "source": "Contact",
+    "text": "ผู้ติดต่อ",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.label"
+  },
+  "5ee17deb4ffb": {
+    "source": "Save your contact card to a phone",
+    "text": "บันทึกนามบัตรของคุณลงในโทรศัพท์",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.description"
+  },
+  "15b61974b270": {
+    "source": "Location",
+    "text": "สถานที่",
+    "status": "machine",
+    "context": "contentTypes.list.maps.label"
+  },
+  "63bd51938ca9": {
+    "source": "Open a place or directions in Maps",
+    "text": "เปิดสถานที่หรือเส้นทางในแผนที่",
+    "status": "machine",
+    "context": "contentTypes.list.maps.description"
+  },
+  "d41f5b4977ee": {
+    "source": "Facebook",
+    "text": "Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.label"
+  },
+  "8a06e5f8ef9d": {
+    "source": "Open a Facebook page or profile",
+    "text": "เปิดเพจหรือโปรไฟล์ Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.description"
+  },
+  "bad57ef7837c": {
+    "source": "Instagram",
+    "text": "Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.label"
+  },
+  "7af66c4bc9d9": {
+    "source": "Open an Instagram profile",
+    "text": "เปิดโปรไฟล์ Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.description"
+  },
+  "eb0050f72303": {
+    "source": "Reddit",
+    "text": "Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.label"
+  },
+  "73d9e832dc15": {
+    "source": "Open a subreddit or Reddit profile",
+    "text": "เปิด subreddit หรือโปรไฟล์ Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.description"
+  },
+  "1bb6fcfbf136": {
+    "source": "TikTok",
+    "text": "TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.label"
+  },
+  "cd29fe404136": {
+    "source": "Open a TikTok profile",
+    "text": "เปิดโปรไฟล์ TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.description"
+  },
+  "3a409cda219d": {
+    "source": "Twitter / X",
+    "text": "Twitter / X",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.label"
+  },
+  "65e335f23f7f": {
+    "source": "Open an X (Twitter) profile",
+    "text": "เปิดโปรไฟล์ X (Twitter)",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.description"
+  },
+  "dd84425b72da": {
+    "source": "LinkedIn",
+    "text": "LinkedIn",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.label"
+  },
+  "a95b9305d767": {
+    "source": "Open a LinkedIn profile or company page",
+    "text": "เปิดโปรไฟล์ LinkedIn หรือหน้าบริษัท",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.description"
+  },
+  "fb7accfff8c6": {
+    "source": "YouTube",
+    "text": "YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.label"
+  },
+  "81dfe5941ed0": {
+    "source": "Open a YouTube channel or video",
+    "text": "เปิดช่องหรือวิดีโอ YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.description"
+  },
+  "78dfd4d79bda": {
+    "source": "Pinterest",
+    "text": "Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.label"
+  },
+  "dfd9caf97fa7": {
+    "source": "Open a Pinterest profile",
+    "text": "เปิดโปรไฟล์ Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.description"
+  },
+  "4eb2ce09b54c": {
+    "source": "Snapchat",
+    "text": "Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.label"
+  },
+  "b5ce116c6f18": {
+    "source": "Add you as a friend on Snapchat",
+    "text": "เพิ่มคุณเป็นเพื่อนบน Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.description"
+  },
+  "3e42e385075b": {
+    "source": "Threads",
+    "text": "Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.label"
+  },
+  "0a672d38b9af": {
+    "source": "Open a Threads profile",
+    "text": "เปิดโปรไฟล์ Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.description"
+  },
+  "9c26139ca220": {
+    "source": "UPI Payment",
+    "text": "การชำระเงิน UPI",
+    "status": "machine",
+    "context": "contentTypes.list.upi.label"
+  },
+  "16def4a4f56e": {
+    "source": "Get paid from any UPI app in India",
+    "text": "รับเงินจากแอป UPI ใดก็ได้ในอินเดีย",
+    "status": "machine",
+    "context": "contentTypes.list.upi.description"
+  },
+  "ab8a4f6bb84d": {
+    "source": "PayPal",
+    "text": "PayPal",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.label"
+  },
+  "edbafd65d55b": {
+    "source": "Get paid with a PayPal.me link",
+    "text": "รับเงินด้วยลิงก์ PayPal.me",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.description"
+  },
+  "338c536466d8": {
+    "source": "Google Review",
+    "text": "รีวิว Google",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.label"
+  },
+  "436c48b655f2": {
+    "source": "Ask customers for a Google review",
+    "text": "ขอรีวิว Google จากลูกค้า",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.description"
+  },
+  "a1593ecc5a13": {
+    "source": "Venmo",
+    "text": "Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.label"
+  },
+  "4b6f2fb13a28": {
+    "source": "Request money on Venmo",
+    "text": "ขอรับเงินบน Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.description"
+  },
+  "7005c0064bda": {
+    "source": "Spotify",
+    "text": "Spotify",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.label"
+  },
+  "c6a63235a8dc": {
+    "source": "Play a song, album, playlist or podcast",
+    "text": "เล่นเพลง อัลบั้ม เพลย์ลิสต์ หรือพอดแคสต์",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.description"
+  },
+  "b4056df6691f": {
+    "source": "Bitcoin",
+    "text": "Bitcoin",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.label"
+  },
+  "e67cd215efb8": {
+    "source": "Receive Bitcoin to your wallet",
+    "text": "รับ Bitcoin เข้ากระเป๋าเงินของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.description"
+  },
+  "a13bebeb57e1": {
+    "source": "Ethereum",
+    "text": "Ethereum",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.label"
+  },
+  "6c0ebe263a4f": {
+    "source": "Receive ETH to your wallet",
+    "text": "รับ ETH เข้ากระเป๋าเงินของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.description"
+  },
+  "d9bc2c875a30": {
+    "source": "Etsy",
+    "text": "Etsy",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.label"
+  },
+  "bb8ed82e85a8": {
+    "source": "Open your Etsy shop",
+    "text": "เปิดร้าน Etsy ของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.description"
+  },
+  "34af43e8f247": {
+    "source": "Dub",
+    "text": "Dub",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.label"
+  },
+  "a5a865ee3833": {
+    "source": "Use a Dub short link with its analytics",
+    "text": "ใช้ลิงก์สั้น Dub พร้อมระบบวิเคราะห์ข้อมูล",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.description"
+  },
+  "915ef4bad59a": {
+    "source": "Google Drive",
+    "text": "Google Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.label"
+  },
+  "e61168c0f91d": {
+    "source": "Share a Drive file or folder",
+    "text": "แชร์ไฟล์หรือโฟลเดอร์ Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.description"
+  },
+  "4cecc708584f": {
+    "source": "Attendance",
+    "text": "การเข้าร่วม",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.label"
+  },
+  "67f5f288d26a": {
+    "source": "Check people in with a Google Form",
+    "text": "เช็กอินผู้เข้าร่วมด้วย Google Form",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.description"
+  },
+  "49d2dc07acd9": {
+    "source": "Amazon",
+    "text": "Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.label"
+  },
+  "d3d1f53cf2cc": {
+    "source": "Open an Amazon product page",
+    "text": "เปิดหน้าสินค้า Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.description"
+  },
+  "820763ae11ab": {
+    "source": "Flipkart",
+    "text": "Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.label"
+  },
+  "e7ec6e993e01": {
+    "source": "Open a Flipkart product page",
+    "text": "เปิดหน้าสินค้า Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.description"
+  },
+  "68e3373a7f76": {
+    "source": "Cal.com",
+    "text": "Cal.com",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.label"
+  },
+  "69b2a1089f85": {
+    "source": "Let people book a meeting with you",
+    "text": "ให้ผู้อื่นนัดประชุมกับคุณได้",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.description"
+  },
+  "fa7d3d951464": {
+    "source": "Pix",
+    "text": "Pix",
+    "status": "machine",
+    "context": "contentTypes.list.pix.label"
+  },
+  "7b46ff8a9488": {
+    "source": "Get paid by Pix from any Brazilian bank",
+    "text": "รับเงินผ่าน Pix จากธนาคารทุกแห่งในบราซิล",
+    "status": "machine",
+    "context": "contentTypes.list.pix.description"
+  },
+  "2810ba148058": {
+    "source": "SEPA transfer",
+    "text": "โอนเงิน SEPA",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.label"
+  },
+  "ede69d3649f9": {
+    "source": "Fill in a euro bank transfer (EPC)",
+    "text": "กรอกข้อมูลการโอนเงินยูโรผ่านธนาคาร (EPC)",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.description"
+  },
+  "5c5af06729d3": {
+    "source": "PayNow",
+    "text": "PayNow",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.label"
+  },
+  "ce2ba3ad6a51": {
+    "source": "Get paid by PayNow in Singapore",
+    "text": "รับเงินผ่าน PayNow ในสิงคโปร์",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.description"
+  },
+  "a29179a6b7b9": {
+    "source": "PromptPay",
+    "text": "PromptPay",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.label"
+  },
+  "8bc2d937b480": {
+    "source": "Get paid by PromptPay in Thailand",
+    "text": "รับเงินผ่าน PromptPay ในประเทศไทย",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.description"
+  },
+  "d3f03ab05542": {
+    "source": "VietQR",
+    "text": "VietQR",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.label"
+  },
+  "95b3d658ac81": {
+    "source": "Get a bank transfer in Vietnam",
+    "text": "รับเงินโอนธนาคารในเวียดนาม",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.description"
+  },
+  "2105f7da1289": {
+    "source": "Cash App",
+    "text": "Cash App",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.label"
+  },
+  "5c2bdc3e7601": {
+    "source": "Get paid to your $Cashtag",
+    "text": "รับเงินเข้า $Cashtag ของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.description"
+  },
+  "dd53271a2e06": {
+    "source": "Revolut",
+    "text": "Revolut",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.label"
+  },
+  "5a94648461c3": {
+    "source": "Get paid with a revolut.me link",
+    "text": "รับเงินด้วยลิงก์ revolut.me",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.description"
+  },
+  "acdd1e734125": {
+    "source": "Telegram",
+    "text": "Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.label"
+  },
+  "31d202640cdc": {
+    "source": "Open a Telegram chat, channel or group",
+    "text": "เปิดแชท แชนแนล หรือกลุ่ม Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.description"
+  },
+  "1e9806e4227b": {
+    "source": "Signal",
+    "text": "Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.label"
+  },
+  "bd7c9436de24": {
+    "source": "Start a Signal chat",
+    "text": "เริ่มแชท Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.description"
+  },
+  "053bc65874ad": {
+    "source": "Discord",
+    "text": "Discord",
+    "status": "machine",
+    "context": "contentTypes.list.discord.label"
+  },
+  "b78506790d9a": {
+    "source": "Invite people to your Discord server",
+    "text": "เชิญคนเข้าเซิร์ฟเวอร์ Discord ของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.discord.description"
+  },
+  "81a0d84c9895": {
+    "source": "LINE",
+    "text": "LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.label"
+  },
+  "29209cbe493e": {
+    "source": "Add you as a friend on LINE",
+    "text": "เพิ่มคุณเป็นเพื่อนใน LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.description"
+  },
+  "4ed485c71401": {
+    "source": "Bluesky",
+    "text": "Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.label"
+  },
+  "6de0af21d365": {
+    "source": "Open a Bluesky profile",
+    "text": "เปิดโปรไฟล์ Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.description"
+  },
+  "a53bdbbb43f0": {
+    "source": "Mastodon",
+    "text": "Mastodon",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.label"
+  },
+  "eda359459199": {
+    "source": "Open a Mastodon or fediverse profile",
+    "text": "เปิดโปรไฟล์ Mastodon หรือ fediverse",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.description"
+  },
+  "a731a58c4cf3": {
+    "source": "Twitch",
+    "text": "Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.label"
+  },
+  "dd82e14a5114": {
+    "source": "Open a Twitch channel",
+    "text": "เปิดช่อง Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.description"
+  },
+  "8506b11e2d83": {
+    "source": "SoundCloud",
+    "text": "SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.label"
+  },
+  "e51e2f69221b": {
+    "source": "Play a SoundCloud profile or track",
+    "text": "เล่นโปรไฟล์หรือแทร็กบน SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.description"
+  },
+  "509c517ede79": {
+    "source": "Zoom",
+    "text": "Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.label"
+  },
+  "0632cec7498a": {
+    "source": "Join a Zoom meeting",
+    "text": "เข้าร่วมการประชุม Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.description"
+  },
+  "78aeb390abbc": {
+    "source": "Google Meet",
+    "text": "Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.label"
+  },
+  "8370d59ec070": {
+    "source": "Join a Google Meet call",
+    "text": "เข้าร่วมสาย Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.description"
+  },
+  "302415affc9a": {
+    "source": "Waze",
+    "text": "Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.label"
+  },
+  "8bc07b3a7635": {
+    "source": "Get directions in Waze",
+    "text": "นำทางด้วย Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.description"
+  },
+  "eaa4e0ba3c89": {
+    "source": "Litecoin",
+    "text": "Litecoin",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.label"
+  },
+  "449a6e9adfab": {
+    "source": "Receive Litecoin to your wallet",
+    "text": "รับ Litecoin เข้ากระเป๋าของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.description"
+  },
+  "bbc8f6fd09a9": {
+    "source": "Dogecoin",
+    "text": "Dogecoin",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.label"
+  },
+  "89da96767f06": {
+    "source": "Receive Dogecoin to your wallet",
+    "text": "รับ Dogecoin เข้ากระเป๋าของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.description"
+  },
+  "8a9851255d67": {
+    "source": "Bitcoin Cash",
+    "text": "Bitcoin Cash",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.label"
+  },
+  "5dc3583c4af4": {
+    "source": "Receive Bitcoin Cash to your wallet",
+    "text": "รับ Bitcoin Cash เข้ากระเป๋าของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.description"
+  },
+  "be4b0c384393": {
+    "source": "Solana",
+    "text": "Solana",
+    "status": "machine",
+    "context": "contentTypes.list.solana.label"
+  },
+  "5ac584ff8360": {
+    "source": "Receive SOL with Solana Pay",
+    "text": "รับ SOL ด้วย Solana Pay",
+    "status": "machine",
+    "context": "contentTypes.list.solana.description"
+  },
+  "089fe32a5314": {
+    "source": "Monero",
+    "text": "Monero",
+    "status": "machine",
+    "context": "contentTypes.list.monero.label"
+  },
+  "4e9dcf898cac": {
+    "source": "Receive Monero to your wallet",
+    "text": "รับ Monero เข้ากระเป๋าของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.monero.description"
+  },
+  "ca7e3d788516": {
+    "source": "MeCard",
+    "text": "MeCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.label"
+  },
+  "2b3ec917f669": {
+    "source": "Share a contact in a smaller code than a vCard",
+    "text": "แชร์ผู้ติดต่อด้วยโค้ดที่เล็กกว่า vCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.description"
+  },
+  "839a66ffef0c": {
+    "source": "Swiss QR-bill",
+    "text": "Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.label"
+  },
+  "5acf23932a9e": {
+    "source": "Make the payment code of a Swiss QR-bill",
+    "text": "สร้างโค้ดชำระเงินของ Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.description"
+  },
+  "f05f7394225e": {
+    "source": "QR Platba",
+    "text": "QR Platba",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.label"
+  },
+  "96af451632f6": {
+    "source": "Get paid by bank transfer in Czechia",
+    "text": "รับเงินโอนผ่านธนาคารในสาธารณรัฐเช็ก",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.description"
+  },
+  "1e73623015d3": {
+    "source": "Swish",
+    "text": "Swish",
+    "status": "machine",
+    "context": "contentTypes.list.swish.label"
+  },
+  "6d33f419943b": {
+    "source": "Get paid with Swish in Sweden",
+    "text": "รับเงินด้วย Swish ในสวีเดน",
+    "status": "machine",
+    "context": "contentTypes.list.swish.description"
+  },
+  "1bb63743f5df": {
+    "source": "KHQR",
+    "text": "KHQR",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.label"
+  },
+  "110ded7f4f22": {
+    "source": "Get paid to a Bakong account in Cambodia",
+    "text": "รับเงินเข้าบัญชี Bakong ในกัมพูชา",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.description"
+  },
+  "41e68f2cdb38": {
+    "source": "Lightning",
+    "text": "Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.label"
+  },
+  "b053883a1717": {
+    "source": "Get paid in bitcoin over Lightning",
+    "text": "รับเงินเป็นบิตคอยน์ผ่าน Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.description"
+  },
+  "631ff8768671": {
+    "source": "XRP",
+    "text": "XRP",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.label"
+  },
+  "67b5cf5e6a50": {
+    "source": "Receive XRP to your wallet",
+    "text": "รับ XRP เข้ากระเป๋าของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.description"
+  },
+  "27df28946736": {
+    "source": "Cardano",
+    "text": "Cardano",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.label"
+  },
+  "958894402906": {
+    "source": "Receive ADA to your wallet",
+    "text": "รับ ADA เข้ากระเป๋าของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.description"
+  },
+  "ffafee3c0575": {
+    "source": "Tron",
+    "text": "Tron",
+    "status": "machine",
+    "context": "contentTypes.list.tron.label"
+  },
+  "6b6329dbda8d": {
+    "source": "Share your Tron address for TRX or USDT",
+    "text": "แชร์ที่อยู่ Tron สำหรับ TRX หรือ USDT",
+    "status": "machine",
+    "context": "contentTypes.list.tron.description"
+  },
+  "1a4219fe5e60": {
+    "source": "TON",
+    "text": "TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.label"
+  },
+  "3d455c78ae36": {
+    "source": "Receive TON or USDT on TON",
+    "text": "รับ TON หรือ USDT บน TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.description"
+  },
+  "9651c62eb76d": {
+    "source": "Stellar",
+    "text": "Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.label"
+  },
+  "001774bb1ca3": {
+    "source": "Receive XLM or USDC on Stellar",
+    "text": "รับ XLM หรือ USDC บน Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.description"
+  },
+  "9a523eddafc6": {
+    "source": "Messenger",
+    "text": "Messenger",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.label"
+  },
+  "8bc2e9451ce0": {
+    "source": "Start a Messenger chat with you",
+    "text": "เริ่มแชท Messenger กับคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.description"
+  },
+  "2db2c27ad99b": {
+    "source": "Viber",
+    "text": "Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.label"
+  },
+  "127559d99e2e": {
+    "source": "Open a Viber business chat or community",
+    "text": "เปิดแชทธุรกิจหรือคอมมูนิตี้ใน Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.description"
+  },
+  "216924fd2e69": {
+    "source": "KakaoTalk",
+    "text": "KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.label"
+  },
+  "b39f1ec3ccd1": {
+    "source": "Open a KakaoTalk open chat or channel",
+    "text": "เปิดแชทเปิดหรือช่องใน KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.description"
+  },
+  "8f9500d52394": {
+    "source": "Zalo",
+    "text": "Zalo",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.label"
+  },
+  "4847482adcf9": {
+    "source": "Open a Zalo Official Account or group",
+    "text": "เปิด Zalo Official Account หรือกลุ่ม",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.description"
+  },
+  "465047c17854": {
+    "source": "FaceTime",
+    "text": "FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.label"
+  },
+  "4f153691a034": {
+    "source": "Start a FaceTime call",
+    "text": "เริ่มสาย FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.description"
+  },
+  "a7b52b269a23": {
+    "source": "Microsoft Teams",
+    "text": "Microsoft Teams",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.label"
+  },
+  "3d13b14cfef7": {
+    "source": "Join a Teams meeting or start a chat",
+    "text": "เข้าร่วมประชุม Teams หรือเริ่มแชท",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.description"
+  },
+  "382c1b2987d4": {
+    "source": "Webex",
+    "text": "Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.label"
+  },
+  "651115a0e158": {
+    "source": "Join a Webex meeting",
+    "text": "เข้าร่วมประชุม Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.description"
+  },
+  "f7b8dd5ece88": {
+    "source": "Calendly",
+    "text": "Calendly",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.label"
+  },
+  "b51ffd6c5b56": {
+    "source": "Let people book time with you",
+    "text": "ให้ผู้อื่นจองเวลานัดกับคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.description"
+  },
+  "343856a7c4d7": {
+    "source": "Google Classroom",
+    "text": "Google Classroom",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.label"
+  },
+  "a0b88730be29": {
+    "source": "Invite students to a class",
+    "text": "เชิญนักเรียนเข้าชั้นเรียน",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.description"
+  },
+  "7f607b65bde0": {
+    "source": "VK",
+    "text": "VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.label"
+  },
+  "4eb6770af4f6": {
+    "source": "Open a VK profile, page or group",
+    "text": "เปิดโปรไฟล์ เพจ หรือกลุ่ม VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.description"
+  },
+  "5b16689ed91a": {
+    "source": "Weibo",
+    "text": "Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.label"
+  },
+  "5f9443faa00a": {
+    "source": "Open a Weibo profile",
+    "text": "เปิดโปรไฟล์ Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.description"
+  },
+  "3ce8b7c75edc": {
+    "source": "Tumblr",
+    "text": "Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.label"
+  },
+  "4e5c671bbb96": {
+    "source": "Open a Tumblr blog",
+    "text": "เปิดบล็อก Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.description"
+  },
+  "8e588cd18774": {
+    "source": "Medium",
+    "text": "Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.label"
+  },
+  "34700bc18214": {
+    "source": "Open a Medium profile or story",
+    "text": "เปิดโปรไฟล์หรือเรื่องราวบน Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.description"
+  },
+  "8c339ec81c3e": {
+    "source": "Substack",
+    "text": "Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.label"
+  },
+  "5c84a14e63b0": {
+    "source": "Open a Substack newsletter",
+    "text": "เปิดจดหมายข่าว Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.description"
+  },
+  "f911e414cf6b": {
+    "source": "GitHub",
+    "text": "GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.label"
+  },
+  "d61a83c4cae9": {
+    "source": "Open a GitHub profile or repository",
+    "text": "เปิดโปรไฟล์หรือที่เก็บโค้ดบน GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.description"
+  },
+  "ad21424a84d7": {
+    "source": "Behance",
+    "text": "Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.label"
+  },
+  "6246bf5d9570": {
+    "source": "Open a Behance portfolio",
+    "text": "เปิดพอร์ตโฟลิโอ Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.description"
+  },
+  "61bce589e672": {
+    "source": "Dribbble",
+    "text": "Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.label"
+  },
+  "ee0902dedd27": {
+    "source": "Open a Dribbble portfolio",
+    "text": "เปิดพอร์ตโฟลิโอ Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.description"
+  },
+  "2339a2623267": {
+    "source": "Linktree",
+    "text": "Linktree",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.label"
+  },
+  "c36a62ec05ac": {
+    "source": "Open your Linktree page",
+    "text": "เปิดหน้า Linktree ของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.description"
+  },
+  "eec736f63bbb": {
+    "source": "Patreon",
+    "text": "Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.label"
+  },
+  "d990a359dba9": {
+    "source": "Open a Patreon creator page",
+    "text": "เปิดหน้าครีเอเตอร์ Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.description"
+  },
+  "76c38e42cf40": {
+    "source": "Ko-fi",
+    "text": "Ko-fi",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.label"
+  },
+  "03f20f7907bc": {
+    "source": "Get tips on your Ko-fi page",
+    "text": "รับทิปบนหน้า Ko-fi ของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.description"
+  },
+  "50a0dd1c115d": {
+    "source": "Buy Me a Coffee",
+    "text": "Buy Me a Coffee",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.label"
+  },
+  "cb2d6fb0e8f2": {
+    "source": "Get tips on your Buy Me a Coffee page",
+    "text": "รับทิปบนหน้า Buy Me a Coffee ของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.description"
+  },
+  "3b00b32d64af": {
+    "source": "Apple Music",
+    "text": "Apple Music",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.label"
+  },
+  "d12f244b2b95": {
+    "source": "Play a song, album or playlist",
+    "text": "เล่นเพลง อัลบั้ม หรือเพลย์ลิสต์",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.description"
+  },
+  "6921a7cac539": {
+    "source": "YouTube Music",
+    "text": "YouTube Music",
+    "status": "machine",
+    "context": "contentTypes.list.youtube-music.label"
+  },
+  "40dd3b330ddf": {
+    "source": "Apple Podcasts",
+    "text": "Apple Podcasts",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.label"
+  },
+  "37ad409c6b53": {
+    "source": "Open a podcast or episode",
+    "text": "เปิดพอดแคสต์หรือตอน",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.description"
+  },
+  "2faf9cfdecef": {
+    "source": "Amazon Music",
+    "text": "Amazon Music",
+    "status": "machine",
+    "context": "contentTypes.list.amazon-music.label"
+  },
+  "4997d093758b": {
+    "source": "Deezer",
+    "text": "Deezer",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.label"
+  },
+  "01bec391e74c": {
+    "source": "Play a track, album or playlist",
+    "text": "เล่นเพลง อัลบั้ม หรือเพลย์ลิสต์",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.description"
+  },
+  "0f622ac0d050": {
+    "source": "TIDAL",
+    "text": "TIDAL",
+    "status": "machine",
+    "context": "contentTypes.list.tidal.label"
+  },
+  "088f5f25925f": {
+    "source": "Bandcamp",
+    "text": "Bandcamp",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.label"
+  },
+  "892c3420832c": {
+    "source": "Open an artist, album or track",
+    "text": "เปิดศิลปิน อัลบั้ม หรือเพลง",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.description"
+  },
+  "507e98c562e1": {
+    "source": "Google Docs",
+    "text": "Google Docs",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.label"
+  },
+  "5be83e1c47ff": {
+    "source": "Open a shared Google Doc",
+    "text": "เปิด Google Docs ที่แชร์ไว้",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.description"
+  },
+  "f109802a741f": {
+    "source": "Google Sheets",
+    "text": "Google Sheets",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.label"
+  },
+  "2be210d8ffba": {
+    "source": "Open a shared spreadsheet",
+    "text": "เปิดสเปรดชีตที่แชร์ไว้",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.description"
+  },
+  "6da41d861102": {
+    "source": "Google Slides",
+    "text": "Google Slides",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.label"
+  },
+  "bfcf6a4e1f4f": {
+    "source": "Open a shared presentation",
+    "text": "เปิดงานนำเสนอที่แชร์ไว้",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.description"
+  },
+  "805259086913": {
+    "source": "Google Forms",
+    "text": "Google Forms",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.label"
+  },
+  "f151e09bdf83": {
+    "source": "Open a Google Form",
+    "text": "เปิด Google Form",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.description"
+  },
+  "7645f2073fc8": {
+    "source": "Microsoft Forms",
+    "text": "Microsoft Forms",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.label"
+  },
+  "715275c8faa6": {
+    "source": "Open a Microsoft Form",
+    "text": "เปิด Microsoft Form",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.description"
+  },
+  "73bcfe98830b": {
+    "source": "Notion",
+    "text": "Notion",
+    "status": "machine",
+    "context": "contentTypes.list.notion.label"
+  },
+  "66b41a05a1ff": {
+    "source": "Open a public Notion page",
+    "text": "เปิดหน้า Notion สาธารณะ",
+    "status": "machine",
+    "context": "contentTypes.list.notion.description"
+  },
+  "2f73335c712c": {
+    "source": "Canva",
+    "text": "Canva",
+    "status": "machine",
+    "context": "contentTypes.list.canva.label"
+  },
+  "9b7356ae852d": {
+    "source": "Open a shared Canva design",
+    "text": "เปิดดีไซน์ Canva ที่แชร์ไว้",
+    "status": "machine",
+    "context": "contentTypes.list.canva.description"
+  },
+  "c4424d160bca": {
+    "source": "App Store",
+    "text": "App Store",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.label"
+  },
+  "ea863e47112e": {
+    "source": "Open an iPhone app's App Store page",
+    "text": "เปิดหน้า App Store ของแอปบน iPhone",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.description"
+  },
+  "027b1684683a": {
+    "source": "Google Play",
+    "text": "Google Play",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.label"
+  },
+  "4e12b2035297": {
+    "source": "Open an Android app's Google Play page",
+    "text": "เปิดหน้า Google Play ของแอปบน Android",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.description"
+  },
+  "d384fa236a1f": {
+    "source": "Tripadvisor",
+    "text": "Tripadvisor",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.label"
+  },
+  "5251ecd50939": {
+    "source": "Open your Tripadvisor listing",
+    "text": "เปิดรายการ Tripadvisor ของคุณ",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.description"
+  },
+  "26abcb97dbdd": {
+    "source": "Trustpilot",
+    "text": "Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.label"
+  },
+  "cc1c9c901110": {
+    "source": "Ask customers for a Trustpilot review",
+    "text": "ขอให้ลูกค้ารีวิวบน Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.description"
+  },
+  "893919d40bac": {
+    "source": "Yelp",
+    "text": "Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.label"
+  },
+  "6c9fe4ad62aa": {
+    "source": "Open your Yelp business page",
+    "text": "เปิดหน้าธุรกิจของคุณบน Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.description"
+  },
+  "1d927621f532": {
+    "source": "Airbnb",
+    "text": "Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.label"
+  },
+  "a33bb31179a5": {
+    "source": "Open an Airbnb listing or experience",
+    "text": "เปิดที่พักหรือประสบการณ์บน Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.description"
+  },
+  "14bb3cc7d001": {
+    "source": "Booking.com",
+    "text": "Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.label"
+  },
+  "4ffbeae0492e": {
+    "source": "Open your Booking.com property page",
+    "text": "เปิดหน้าที่พักของคุณบน Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.description"
+  },
+  "f74c0be05e82": {
+    "source": "Calendar event",
+    "text": "กิจกรรมในปฏิทิน",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.label"
+  },
+  "391b4900f8cd": {
+    "source": "Add an event to the scanner's calendar",
+    "text": "เพิ่มกิจกรรมลงในปฏิทินของผู้สแกน",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.description"
+  },
+  "76327dec9ae3": {
+    "source": "Popular",
+    "text": "ยอดนิยม",
+    "status": "machine",
+    "context": "contentTypes.groups.popular.label"
+  },
+  "b307203708c8": {
+    "source": "Links & files",
+    "text": "ลิงก์และไฟล์",
+    "status": "machine",
+    "context": "contentTypes.groups.links.label"
+  },
+  "9c4e1630ebb0": {
+    "source": "Contact & connect",
+    "text": "ติดต่อและเชื่อมต่อ",
+    "status": "machine",
+    "context": "contentTypes.groups.connect.label"
+  },
+  "7a781ff80909": {
+    "source": "Social & media",
+    "text": "โซเชียลและสื่อ",
+    "status": "machine",
+    "context": "contentTypes.groups.social.label"
+  },
+  "b61fa44e6c70": {
+    "source": "Music & podcasts",
+    "text": "เพลงและพอดแคสต์",
+    "status": "machine",
+    "context": "contentTypes.groups.music.label"
+  },
+  "76f68a75f01e": {
+    "source": "Business",
+    "text": "ธุรกิจ",
+    "status": "machine",
+    "context": "contentTypes.groups.business.label"
+  },
+  "632e1c583941": {
+    "source": "Payments",
+    "text": "การชำระเงิน",
+    "status": "machine",
+    "context": "contentTypes.groups.payments.label"
+  },
+  "df12b8f89b61": {
+    "source": "Crypto",
+    "text": "คริปโต",
+    "status": "machine",
+    "context": "contentTypes.groups.crypto.label"
+  },
+  "b5b68f9d45ff": {
+    "source": "Shopping",
+    "text": "ช้อปปิ้ง",
+    "status": "machine",
+    "context": "contentTypes.groups.shopping.label"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) เป็นมาตรฐานเปิดที่ช่วยให้ผู้ช่วย AI ใช้เครื่องมือภายนอกได้ เชื่อมต่อ QRdx เพียงครั้งเดียว แล้วขอ QR Code ด้วยภาษาธรรมดา ก็จะได้รูปภาพกลับมาในแชต",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "297a1a709219": {
+    "source": "Add the server",
+    "text": "เพิ่มเซิร์ฟเวอร์",
+    "status": "machine",
+    "context": "mcp.steps.0.title"
+  },
+  "a6f01d2a53d1": {
+    "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
+    "text": "ใช้คำสั่งเดียวหรือตั้งค่าไม่กี่บรรทัดใน Claude, Cursor, VS Code หรือแอป MCP อื่นๆ ไม่ต้องมีบัญชีหรือ API key",
+    "status": "machine",
+    "context": "mcp.steps.0.body"
+  },
+  "d1fb89b70dcf": {
+    "source": "Ask your assistant",
+    "text": "บอกผู้ช่วยของคุณ",
+    "status": "machine",
+    "context": "mcp.steps.1.title"
+  },
+  "2daffec00b4d": {
+    "source": "In plain words: the link or details to encode, colors and shape. It picks the right QRdx tool.",
+    "text": "บอกด้วยภาษาธรรมดา เช่น ลิงก์หรือข้อมูลที่จะเข้ารหัส สี และรูปทรง แล้วผู้ช่วยจะเลือกเครื่องมือ QRdx ที่เหมาะสมให้",
+    "status": "machine",
+    "context": "mcp.steps.1.body"
+  },
+  "bdd0db52b187": {
+    "source": "Get a QR code back",
+    "text": "รับ QR Code กลับมา",
+    "status": "machine",
+    "context": "mcp.steps.2.title"
+  },
+  "12cf56c91b9e": {
+    "source": "A PNG image in the chat, plus SVG, PNG, WebP, TIFF and EPS links ready for Markdown, HTML or print. Apps that support MCP Apps also show the code as a card you can save or open in the editor.",
+    "text": "ได้รูปภาพ PNG ในแชต พร้อมลิงก์ SVG, PNG, WebP, TIFF และ EPS ที่พร้อมใช้กับ Markdown, HTML หรืองานพิมพ์ แอปที่รองรับ MCP Apps ยังแสดง QR Code เป็นการ์ดที่คุณบันทึกหรือเปิดในตัวแก้ไขได้ด้วย",
+    "status": "machine",
+    "context": "mcp.steps.2.body"
+  },
+  "113e5d053802": {
+    "source": "Design a QR code",
+    "text": "ออกแบบ QR Code",
+    "status": "machine",
+    "context": "mcp.tools.0.title"
+  },
+  "f58610704fe0": {
+    "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
+    "text": "รองรับเนื้อหาทุกประเภท (ลิงก์ Wi-Fi รายชื่อติดต่อ การชำระเงิน โซเชียล และอื่นๆ) ด้วยสไตล์ที่ผู้ช่วยของคุณเลือก ทั้งสีและกราเดียนต์ รูปทรง เฟรมพร้อมข้อความหรือเฟรมจากชุมชน ขอบ และไอคอนโลโก้ เริ่มจากธีมที่มีมาให้หรือรายการจากชุมชนได้ ตรวจสอบเนื้อหาเหมือนในตัวแก้ไข เช็กคะแนนการสแกน และปรับสไตล์จนได้ระดับ Great ส่งกลับคะแนน สิ่งที่เปลี่ยน สไตล์ในรูปแบบ JSON ลิงก์ Playground รูป PNG และ SVG",
+    "status": "machine",
+    "context": "mcp.tools.0.description"
+  },
+  "2a34be3a488d": {
+    "source": "List design options",
+    "text": "ดูตัวเลือกการออกแบบ",
+    "status": "machine",
+    "context": "mcp.tools.1.title"
+  },
+  "256903128f5e": {
+    "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
+    "text": "ทุกค่าที่ design_qr รองรับ ได้แก่ ประเภทเนื้อหาและช่องข้อมูล รูปทรง เฟรม ขอบ ไอคอนโลโก้ ธีมที่มีมาให้ ระดับการแก้ไขข้อผิดพลาด และข้อจำกัด",
+    "status": "machine",
+    "context": "mcp.tools.1.description"
+  },
+  "b594fd5e0499": {
+    "source": "Generate a QR code",
+    "text": "สร้าง QR Code",
+    "status": "machine",
+    "context": "mcp.tools.2.title"
+  },
+  "2ba0fda106c0": {
+    "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
+    "text": "สร้าง QR Code แล้วส่งกลับรูปภาพ PNG พร้อม URL รูปภาพสาธารณะแบบ SVG, PNG, WebP, TIFF และ EPS ที่พร้อมใช้กับ Markdown, HTML หรืองานพิมพ์ รองรับตัวเลือกของ Image API ได้แก่ สีหรือกราเดียนต์ รูปทรงของตัว ตา และจุด การแก้ไขข้อผิดพลาด ระยะขอบ ขอบ เฟรม และไอคอนโลโก้ หรือจะใช้สไตล์ทั้งชุดจาก design_qr ก็ได้ ตั้งค่า include_svg เพื่อรับโค้ด SVG",
+    "status": "machine",
+    "context": "mcp.tools.2.description"
+  },
+  "9eb7c5a18750": {
+    "source": "Create a dynamic code",
+    "text": "สร้าง QR Code แบบไดนามิก",
+    "status": "machine",
+    "context": "mcp.tools.3.title"
+  },
+  "08fc1b093feb": {
+    "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
+    "text": "QR Code แบบไดนามิกในเวิร์กสเปซ QRdx ของคุณ โดยเก็บลิงก์สั้นไว้ จึงเปลี่ยนปลายทางได้หลังพิมพ์ และนับการสแกนได้ ส่งกลับลิงก์สั้น QR Code เป็นรูป PNG และลิงก์ไปยังโค้ดนั้นในแดชบอร์ดของคุณ แอปจะขอให้คุณลงชื่อเข้าใช้ QRdx ในครั้งแรก และข้อจำกัดของแพ็กเกจจะเหมือนในแดชบอร์ด",
+    "status": "machine",
+    "context": "mcp.tools.3.description"
+  },
+  "cdc1d6d9d4f0": {
+    "source": "Change where a code goes",
+    "text": "เปลี่ยนปลายทางของโค้ด",
+    "status": "machine",
+    "context": "mcp.tools.4.title"
+  },
+  "0661b43aeabf": {
+    "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
+    "text": "ชี้ QR Code แบบไดนามิกของคุณไปยังที่อยู่ใหม่ QR Code ที่พิมพ์ไว้ยังคงเหมือนเดิม และที่อยู่ใหม่จะถูกตรวจสอบเหมือนกับ QR Code ใหม่",
+    "status": "machine",
+    "context": "mcp.tools.4.description"
+  },
+  "23eba5aaddf4": {
+    "source": "Scan stats",
+    "text": "สถิติการสแกน",
+    "status": "machine",
+    "context": "mcp.tools.5.title"
+  },
+  "4ef922d54917": {
+    "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
+    "text": "จำนวนการสแกนและผู้เข้าชมที่ไม่ซ้ำของ QR Code แบบไดนามิกของคุณในช่วงเวลาที่แพ็กเกจของคุณเก็บไว้ พร้อมประเทศ อุปกรณ์ และจำนวนการสแกนต่อวันที่มากที่สุด ไม่แสดงการสแกนรายครั้งหรือตำแหน่งที่แม่นยำ",
+    "status": "machine",
+    "context": "mcp.tools.5.description"
+  },
+  "43fadb385cd8": {
+    "source": "List your codes",
+    "text": "ดูรายการโค้ดของคุณ",
+    "status": "machine",
+    "context": "mcp.tools.6.title"
+  },
+  "9e95ef71da11": {
+    "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
+    "text": "QR Code แบบไดนามิกของคุณ พร้อมลิงก์สั้น ปลายทาง สถานะ และจำนวนการสแกน เพื่อค้นหาด้วยชื่อหรือลิงก์",
+    "status": "machine",
+    "context": "mcp.tools.6.description"
+  },
+  "a409f201afc9": {
+    "source": "Search the community",
+    "text": "ค้นหาในชุมชน",
+    "status": "machine",
+    "context": "mcp.tools.7.title"
+  },
+  "6834f5cf57aa": {
+    "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
+    "text": "ค้นหาเฟรมและธีมจากชุมชนที่ใช้ได้ฟรีภายใต้ CC0 ด้วยคำค้น ประเภท หรือแท็ก ข้อความของแต่ละรายการเขียนโดยสมาชิก และจะส่งกลับมาแบบสั้นและไม่มีลิงก์",
+    "status": "machine",
+    "context": "mcp.tools.7.description"
+  },
+  "0d8ddc6bc961": {
+    "source": "Get a community item",
+    "text": "ดูรายการจากชุมชน",
+    "status": "machine",
+    "context": "mcp.tools.8.title"
+  },
+  "c2e6ca9f32b5": {
+    "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
+    "text": "เฟรมหรือธีมหนึ่งรายการพร้อมสไตล์ที่ใช้ พร้อมส่งต่อให้ design_qr หรือ generate_qr_code",
+    "status": "machine",
+    "context": "mcp.tools.8.description"
+  },
+  "530ba26b1f95": {
+    "source": "Save as a theme",
+    "text": "บันทึกเป็นธีม",
+    "status": "machine",
+    "context": "mcp.tools.9.title"
+  },
+  "6fc17acdab37": {
+    "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
+    "text": "บันทึกดีไซน์เป็นธีมในเวิร์กสเปซของคุณ ภายใต้ขีดจำกัดจำนวนธีมที่บันทึกได้ของแพ็กเกจ แสดงในรายการเมื่อการเชื่อมต่อมี QRdx API key แล้วเท่านั้น",
+    "status": "machine",
+    "context": "mcp.tools.9.description"
+  },
+  "5059cb851dc2": {
+    "source": "Generate a barcode",
+    "text": "สร้างบาร์โค้ด",
+    "status": "machine",
+    "context": "mcp.tools.10.title"
+  },
+  "1a476b884740": {
+    "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
+    "text": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode หรือ DotCode ตรวจสอบค่า (หลักตรวจสอบ ความยาว ตัวอักขระ) และส่งกลับรูป PNG พร้อม URL รูปภาพสาธารณะแบบ SVG, PNG, PDF และอื่นๆ",
+    "status": "machine",
+    "context": "mcp.tools.10.description"
+  },
+  "acd8dc296352": {
+    "source": "Save a barcode",
+    "text": "บันทึกบาร์โค้ด",
+    "status": "machine",
+    "context": "mcp.tools.11.title"
+  },
+  "09892b7b00fa": {
+    "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
+    "text": "เก็บบาร์โค้ดไว้ในบาร์โค้ดของเวิร์กสเปซเพื่อแก้ไขและดาวน์โหลดภายหลัง แสดงให้ใช้เมื่อการเชื่อมต่อมี QRdx API key แล้ว",
+    "status": "machine",
+    "context": "mcp.tools.11.description"
+  },
+  "4c95ba85d6f1": {
+    "source": "Generate AI art",
+    "text": "สร้างงานศิลป์ AI",
+    "status": "machine",
+    "context": "mcp.tools.12.title"
+  },
+  "fe114ac9b6bc": {
+    "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
+    "text": "วาด QR Code ลงในงานศิลป์ AI จากคำอธิบาย ฉาก หรือรูปถ่ายของคุณ และตรวจสอบว่าสแกนได้ แต่ละภาพใช้สิทธิ์ภาพงานศิลป์ AI รายเดือนของเวิร์กสเปซ 1 ภาพ และใช้เวลาไม่เกิน 1 นาที แสดงให้ใช้เมื่อการเชื่อมต่อมี QRdx API key แล้ว",
+    "status": "machine",
+    "context": "mcp.tools.12.description"
+  },
+  "3c1004b71f0f": {
+    "source": "Search the docs",
+    "text": "ค้นหาในเอกสาร",
+    "status": "machine",
+    "context": "mcp.tools.13.title"
+  },
+  "82ae342a90f8": {
+    "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
+    "text": "ค้นหาหน้าเอกสาร QRdx ตามคำถาม เช่น ฟีเจอร์ทำงานอย่างไร endpoint และฟิลด์ของ API ข้อจำกัดและแผน ไลบรารี React ส่งคืนชื่อหน้า ลิงก์ และข้อความที่ตรงกัน เรียงจากที่ตรงที่สุด",
+    "status": "machine",
+    "context": "mcp.tools.13.description"
+  },
+  "13be09937478": {
+    "source": "Read a docs page",
+    "text": "อ่านหน้าเอกสาร",
+    "status": "machine",
+    "context": "mcp.tools.14.title"
+  },
+  "24dd1fdfc3d8": {
+    "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
+    "text": "หน้าเอกสาร 1 หน้าในรูปแบบ Markdown ตามพาธที่ search_docs ส่งคืนหรือ URL ของหน้านั้น หน้าที่ยาวจะถูกตัดและมีลิงก์ไปยังส่วนที่เหลือ",
+    "status": "machine",
+    "context": "mcp.tools.14.description"
+  },
+  "abb9f9118ecf": {
+    "source": "List styles",
+    "text": "ดูรายการสไตล์",
+    "status": "machine",
+    "context": "mcp.tools.15.title"
+  },
+  "acfb22e8eaac": {
+    "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
+    "text": "ลวดลายตัวโค้ด รูปทรงขอบดวงตาและจุดกลางดวงตา เฟรมที่มีให้ ระดับการแก้ไขข้อผิดพลาด ค่าเริ่มต้นและข้อจำกัด",
+    "status": "machine",
+    "context": "mcp.tools.15.description"
+  },
+  "3cdaca1849c0": {
+    "source": "Wi-Fi network",
+    "text": "เครือข่าย Wi-Fi",
+    "status": "machine",
+    "context": "mcp.tools.16.title"
+  },
+  "13d7414fe8cb": {
+    "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
+    "text": "payload แบบ WIFI: (WPA, WEP หรือแบบเปิด และจะซ่อนเครือข่ายก็ได้) พร้อมการ escape อักขระพิเศษ",
+    "status": "machine",
+    "context": "mcp.tools.16.description"
+  },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "นามบัตร",
+    "status": "machine",
+    "context": "mcp.tools.17.title"
+  },
+  "35a90e148646": {
+    "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
+    "text": "รายชื่อติดต่อแบบ vCard 3.0 ได้แก่ ชื่อ องค์กร ตำแหน่ง เบอร์โทร อีเมล เว็บไซต์ ที่อยู่ และบันทึก",
+    "status": "machine",
+    "context": "mcp.tools.17.description"
+  },
+  "e22e80134ee4": {
+    "source": "Contact card (MeCard)",
+    "text": "นามบัตร (MeCard)",
+    "status": "machine",
+    "context": "mcp.tools.18.title"
+  },
+  "5ec08b9f5893": {
+    "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
+    "text": "รายชื่อติดต่อแบบ MeCard ข้อมูลพื้นฐานเหมือน vCard แต่ใช้อักขระน้อยกว่า ทำให้โค้ดเล็กลง",
+    "status": "machine",
+    "context": "mcp.tools.18.description"
+  },
+  "61964d1b5f82": {
+    "source": "A mailto: link with optional cc, bcc, subject and body.",
+    "text": "ลิงก์ mailto: พร้อม cc, bcc, หัวข้อ และเนื้อหา ซึ่งจะใส่หรือไม่ก็ได้",
+    "status": "machine",
+    "context": "mcp.tools.19.description"
+  },
+  "ca47049e488a": {
+    "source": "Text message",
+    "text": "ข้อความ SMS",
+    "status": "machine",
+    "context": "mcp.tools.20.title"
+  },
+  "32f3122a67d4": {
+    "source": "An sms: link with an optional message, or the older SMSTO: form.",
+    "text": "ลิงก์ sms: พร้อมข้อความที่จะใส่หรือไม่ก็ได้ หรือรูปแบบ SMSTO: แบบเก่า",
+    "status": "machine",
+    "context": "mcp.tools.20.description"
+  },
+  "e023432b1848": {
+    "source": "Map location",
+    "text": "ตำแหน่งบนแผนที่",
+    "status": "machine",
+    "context": "mcp.tools.21.title"
+  },
+  "22a6188ed915": {
+    "source": "A geo: location from latitude and longitude.",
+    "text": "ตำแหน่ง geo: จากละติจูดและลองจิจูด",
+    "status": "machine",
+    "context": "mcp.tools.21.description"
+  },
+  "7048f38b33f1": {
+    "source": "Payment",
+    "text": "การชำระเงิน",
+    "status": "machine",
+    "context": "mcp.tools.22.title"
+  },
+  "e9eb33d195b5": {
+    "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
+    "text": "โค้ดชำระเงินแบบ Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR หรือ KHQR หรือคำขอแบบ Lightning, XRP, Cardano, Tron, TON หรือ Stellar ตรวจสอบเหมือนฟอร์มใน Playground",
+    "status": "machine",
+    "context": "mcp.tools.22.description"
+  },
+  "f963ece25fc7": {
+    "source": "Can Claude make a QR code?",
+    "text": "Claude สร้าง QR Code ได้ไหม",
+    "status": "machine",
+    "context": "mcp.faqs.0.question"
+  },
+  "e405a7b49b69": {
+    "source": "Yes, with the QRdx MCP server connected. A language model can't work out a QR code's pattern in its head, so a code it draws on its own rarely scans. Connected to QRdx, Claude calls a tool that renders a real, standard code and shows it in the chat. Add the server URL as a custom connector in Claude, or run the claude mcp add command in Claude Code; ChatGPT, Cursor and VS Code connect the same way.",
+    "text": "ได้ เมื่อเชื่อมต่อกับ QRdx MCP server โมเดลภาษาไม่สามารถคำนวณลวดลายของ QR Code ในหัวได้ โค้ดที่วาดขึ้นเองจึงแทบสแกนไม่ได้ แต่เมื่อเชื่อมต่อกับ QRdx แล้ว Claude จะเรียกเครื่องมือที่เรนเดอร์ QR Code มาตรฐานจริงและแสดงในแชต เพิ่ม URL ของเซิร์ฟเวอร์เป็น custom connector ใน Claude หรือรันคำสั่ง claude mcp add ใน Claude Code ส่วน ChatGPT, Cursor และ VS Code ก็เชื่อมต่อในแบบเดียวกัน",
+    "status": "machine",
+    "context": "mcp.faqs.0.answer"
+  },
+  "5e42c847e755": {
+    "source": "Is the QRdx MCP server free?",
+    "text": "QRdx MCP server ใช้ฟรีไหม",
+    "status": "machine",
+    "context": "mcp.faqs.1.question"
+  },
+  "7bcee6d22cb6": {
+    "source": "Yes. It's free and open source, and designing, rendering and checking codes needs no account. Those codes are static, so they never expire and have no scan limits. Dynamic codes live in a QRdx account, so making one asks you to sign in (or sign up) first; the plan's limits apply as in the dashboard.",
+    "text": "ใช้ฟรีและเป็นโอเพนซอร์ส การออกแบบ เรนเดอร์ และตรวจสอบโค้ดไม่ต้องมีบัญชี โค้ดเหล่านี้เป็นแบบคงที่ จึงไม่หมดอายุและไม่จำกัดจำนวนการสแกน ส่วน QR Code แบบไดนามิกอยู่ในบัญชี QRdx ดังนั้นการสร้างจะขอให้คุณลงชื่อเข้าใช้ (หรือสมัครใช้งาน) ก่อน และใช้ข้อจำกัดของแผนเหมือนในแดชบอร์ด",
+    "status": "machine",
+    "context": "mcp.faqs.1.answer"
+  },
+  "770c0287a6f5": {
+    "source": "Does it need an API key?",
+    "text": "ต้องใช้ API key ไหม",
+    "status": "machine",
+    "context": "mcp.faqs.2.question"
+  },
+  "7c864a0e3853": {
+    "source": "No, for designing and rendering codes and browsing the community: the QRdx MCP server is public and free, and it keeps no session state. The dynamic-code tools need you signed in to QRdx instead, which your app asks for the first time you use one. Saving a design to your themes (save_template), saving a barcode (save_barcode), making AI art (generate_ai_art) and using a logo you uploaded need a QRdx API key, sent as Authorization: Bearer qrdx_… in your app's settings for the server. Your app sees those three tools once the key is set.",
+    "text": "ไม่ต้องใช้ สำหรับการออกแบบและเรนเดอร์โค้ดและการเรียกดูชุมชน QRdx MCP server เปิดสาธารณะ ใช้ฟรี และไม่เก็บสถานะเซสชัน ส่วนเครื่องมือ QR Code แบบไดนามิกต้องให้คุณลงชื่อเข้าใช้ QRdx แทน ซึ่งแอปของคุณจะขอให้ทำเมื่อใช้ครั้งแรก การบันทึกดีไซน์ลงธีมของคุณ (save_template) การบันทึกบาร์โค้ด (save_barcode) การสร้างงานศิลป์ AI (generate_ai_art) และการใช้โลโก้ที่คุณอัปโหลดต้องมี QRdx API key ซึ่งส่งเป็น Authorization: Bearer qrdx_… ในการตั้งค่าเซิร์ฟเวอร์ของแอป แอปจะเห็นเครื่องมือทั้ง 3 รายการนี้เมื่อตั้งค่า key แล้ว",
+    "status": "machine",
+    "context": "mcp.faqs.2.answer"
+  },
+  "d13545262ca7": {
+    "source": "Which AI tools does it work with?",
+    "text": "ใช้งานร่วมกับเครื่องมือ AI อะไรได้บ้าง",
+    "status": "machine",
+    "context": "mcp.faqs.3.question"
+  },
+  "21d38422b406": {
+    "source": "Any MCP app that supports remote servers over Streamable HTTP, such as Claude, ChatGPT (as a custom MCP server, where your plan allows it), Claude Code, Cursor, VS Code, Devin Desktop (formerly Windsurf), Gemini CLI and Codex. Apps that only run local stdio servers can connect through the mcp-remote bridge.",
+    "text": "ใช้ได้กับ MCP app ทุกตัวที่รองรับเซิร์ฟเวอร์ระยะไกลผ่าน Streamable HTTP เช่น Claude, ChatGPT (เป็น MCP server แบบกำหนดเอง หากแพ็กเกจของคุณรองรับ), Claude Code, Cursor, VS Code, Devin Desktop (เดิมคือ Windsurf), Gemini CLI และ Codex ส่วนแอปที่รันได้เฉพาะเซิร์ฟเวอร์ stdio ในเครื่อง สามารถเชื่อมต่อผ่านบริดจ์ mcp-remote ได้",
+    "status": "machine",
+    "context": "mcp.faqs.3.answer"
+  },
+  "7b6f0071dd58": {
+    "source": "Can it add logos or gradients?",
+    "text": "ใส่โลโก้หรือไล่สีได้ไหม",
+    "status": "machine",
+    "context": "mcp.faqs.4.question"
+  },
+  "9aae8c31adb9": {
+    "source": "Yes. Linear and radial gradients, frames and borders work without a key, and so do the quick logo icons (Wi-Fi, link, phone and others). A logo you uploaded to QRdx works by its file id with your API key. QRdx never fetches a logo from a web address. Logo QR and Image QR art are made in the playground.",
+    "text": "ได้ ไล่สีแบบเชิงเส้นและแบบรัศมี รวมถึงเฟรมและขอบ ใช้ได้โดยไม่ต้องมีคีย์ เช่นเดียวกับไอคอนโลโก้แบบด่วน (Wi-Fi, ลิงก์, โทรศัพท์ และอื่น ๆ) ส่วนโลโก้ที่คุณอัปโหลดไว้ใน QRdx ใช้งานผ่านไฟล์ id ร่วมกับ API key ของคุณ QRdx จะไม่ดึงโลโก้จากที่อยู่เว็บเด็ดขาด งานศิลป์ Logo QR และ Image QR สร้างได้ใน Playground",
+    "status": "machine",
+    "context": "mcp.faqs.4.answer"
+  },
+  "eb8611405036": {
+    "source": "Can it create dynamic QR codes?",
+    "text": "สร้าง QR Code แบบไดนามิกได้ไหม",
+    "status": "machine",
+    "context": "mcp.faqs.5.question"
+  },
+  "a5537dfea3ae": {
+    "source": "Yes, once you sign in. create_dynamic_code makes a dynamic code in your QRdx workspace: the code holds a short link, so you can point it somewhere else later (update_code_destination) and see how often it's scanned (get_code_stats). The first time, your app asks you to sign in to QRdx, where new accounts sign up too.",
+    "text": "ได้ เมื่อคุณลงชื่อเข้าใช้แล้ว create_dynamic_code จะสร้าง QR Code แบบไดนามิกในเวิร์กスเปซ QRdx ของคุณ โค้ดจะเก็บลิงก์สั้นไว้ จึงเปลี่ยนปลายทางภายหลังได้ (update_code_destination) และดูจำนวนการสแกนได้ (get_code_stats) ครั้งแรกแอปของคุณจะขอให้ลงชื่อเข้าใช้ QRdx ซึ่งบัญชีใหม่สมัครได้ที่นี่เช่นกัน",
+    "status": "machine",
+    "context": "mcp.faqs.5.answer"
+  },
+  "4522fedddff3": {
+    "source": "Does the code show up in the chat?",
+    "text": "โค้ดจะแสดงในแชตไหม",
+    "status": "machine",
+    "context": "mcp.faqs.6.question"
+  },
+  "6524470caca3": {
+    "source": "design_qr and generate_qr_code return the code as a PNG image, so apps that display images show it in the chat. Apps that support MCP Apps also show a QR card: the code, what it encodes (for Wi-Fi, the network name, never the password), its size or scan score, an Open in editor button, and PNG and SVG buttons where the app can save or open them. Apps without MCP Apps get the same text and image as before.",
+    "text": "design_qr และ generate_qr_code ส่งโค้ดกลับมาเป็นรูปภาพ PNG แอปที่แสดงรูปภาพได้จึงแสดงโค้ดในแชต ส่วนแอปที่รองรับ MCP Apps จะแสดงการ์ด QR ด้วย ซึ่งมีโค้ด ข้อมูลที่เข้ารหัสไว้ (สำหรับ Wi-Fi จะเป็นชื่อเครือข่าย ไม่แสดงรหัสผ่าน) ขนาดหรือคะแนนการสแกน ปุ่มเปิดในเอดิเตอร์ และปุ่ม PNG และ SVG ในแอปที่บันทึกหรือเปิดไฟล์ได้ แอปที่ไม่รองรับ MCP Apps จะได้ข้อความและรูปภาพเหมือนเดิม",
+    "status": "machine",
+    "context": "mcp.faqs.6.answer"
+  },
+  "3862376c7e81": {
+    "source": "Does QRdx store the codes I generate?",
+    "text": "QRdx เก็บโค้ดที่ฉันสร้างไว้ไหม",
+    "status": "machine",
+    "context": "mcp.faqs.7.question"
+  },
+  "ad02f2790a7a": {
+    "source": "Not the static ones. The tools render images, format text and read the public community. Only these write anything: create_dynamic_code and update_code_destination (the dynamic code you ask for, in your workspace), and save_template and save_barcode (the theme or barcode you ask them to save, in the API key's workspace). generate_ai_art uses one of the workspace's monthly AI art images but keeps neither the image nor a photo you send. The image URLs the tools return contain the encoded data, so don't share them if the data is private, such as a Wi-Fi password.",
+    "text": "ไม่เก็บโค้ดแบบคงที่ เครื่องมือเหล่านี้สร้างรูปภาพ จัดรูปแบบข้อความ และอ่านข้อมูลจากชุมชนสาธารณะ มีเพียงเครื่องมือเหล่านี้ที่เขียนข้อมูล ได้แก่ create_dynamic_code และ update_code_destination (QR Code แบบไดนามิกที่คุณสั่งสร้าง ในเวิร์กスเปซของคุณ) รวมถึง save_template และ save_barcode (ธีมหรือบาร์โค้ดที่คุณสั่งให้บันทึก ในเวิร์กスเปซของ API key) ส่วน generate_ai_art ใช้รูปภาพ AI art ประจำเดือนของเวิร์กスเปซไป 1 รูป แต่ไม่เก็บทั้งรูปภาพและภาพถ่ายที่คุณส่งมา URL รูปภาพที่เครื่องมือส่งกลับมีข้อมูลที่เข้ารหัสอยู่ จึงไม่ควรแชร์หากข้อมูลเป็นความลับ เช่น รหัสผ่าน Wi-Fi",
+    "status": "machine",
+    "context": "mcp.faqs.7.answer"
+  },
+  "6b3231c3660f": {
+    "source": "Are there limits?",
+    "text": "มีข้อจำกัดไหม",
+    "status": "machine",
+    "context": "mcp.faqs.8.question"
+  },
+  "b0fa61113848": {
+    "source": "Requests are limited to 120 per minute per IP address, and design_qr to 20. Calls with an API key also count toward the workspace's daily API quota. Very long data may not fit in a QR code; the tool then returns an error suggesting a lower error correction level.",
+    "text": "คำขอถูกจำกัดที่ 120 ครั้งต่อนาทีต่อที่อยู่ IP และ design_qr จำกัดที่ 20 ครั้ง การเรียกใช้ที่ใช้ API key จะนับรวมในโควตา API รายวันของเวิร์กสเปซด้วย ข้อมูลที่ยาวมากอาจใส่ใน QR Code ไม่พอ เครื่องมือจะส่งข้อผิดพลาดกลับมาพร้อมคำแนะนำให้ใช้ระดับการแก้ไขข้อผิดพลาดที่ต่ำลง",
+    "status": "machine",
+    "context": "mcp.faqs.8.answer"
+  },
+  "af62099de2cc": {
+    "source": "Is it in the MCP Registry?",
+    "text": "อยู่ใน MCP Registry ไหม",
+    "status": "machine",
+    "context": "mcp.faqs.9.question"
+  },
+  "4b3b30987c1e": {
+    "source": "Yes. The hosted server is listed in the official MCP Registry as dev.qrdx/qrdx, so apps and directories that read the registry can find it there.",
+    "text": "อยู่ เซิร์ฟเวอร์ที่โฮสต์ไว้ถูกลงทะเบียนใน MCP Registry อย่างเป็นทางการในชื่อ dev.qrdx/qrdx แอปและไดเรกทอรีที่อ่านข้อมูลจาก Registry จึงค้นพบได้ที่นั่น",
+    "status": "machine",
+    "context": "mcp.faqs.9.answer"
+  },
+  "1e72db2bad7f": {
+    "source": "Can I run it myself?",
+    "text": "รันเองได้ไหม",
+    "status": "machine",
+    "context": "mcp.faqs.10.question"
+  },
+  "fc6bc91ce6c8": {
+    "source": "Yes. The MCP server is part of the QRdx web app, so a self-hosted instance serves it at /api/mcp on your own domain.",
+    "text": "ได้ MCP server เป็นส่วนหนึ่งของเว็บแอป QRdx ดังนั้นอินสแตนซ์ที่โฮสต์เองจะให้บริการที่ /api/mcp บนโดเมนของคุณเอง",
+    "status": "machine",
+    "context": "mcp.faqs.10.answer"
+  },
+  "d3bd7b817298": {
+    "source": "Café menu",
+    "text": "เมนูคาเฟ่",
+    "status": "machine",
+    "context": "mcp.prompts.0.title"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "สร้าง QR Code สำหรับ https://example.com/menu สีดำและทอง #c9a227 บนพื้น #111111 โมดูลมุมมน สำหรับโต๊ะในคาเฟ่ของเรา",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "9403a894c895": {
+    "source": "Guest Wi-Fi card",
+    "text": "การ์ด Wi-Fi แขก",
+    "status": "machine",
+    "context": "mcp.prompts.1.title"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "สร้าง QR Code Wi-Fi สำหรับเครือข่าย Guest รหัสผ่าน WPA คือ welcome-2026 พร้อมพิมพ์ลงการ์ดสำหรับเคาน์เตอร์ต้อนรับของเรา",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "นามบัตร",
+    "status": "machine",
+    "context": "mcp.prompts.2.title"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "สร้าง QR Code ข้อมูลติดต่อสำหรับ Ada Lovelace ตำแหน่ง CTO ที่ Example Inc, +1 555 0100, ada@example.com ใช้สีน้ำเงินประจำแบรนด์ของเรา #155dfc",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "4e2819c3e439": {
+    "source": "Event check-in",
+    "text": "เช็กอินงานอีเวนต์",
+    "status": "machine",
+    "context": "mcp.prompts.3.title"
+  },
+  "cd30c4ce2a7d": {
+    "source": "Create a QR code for https://example.com/checkin/conf-2026 with high error correction, so it still scans from a printed badge.",
+    "text": "สร้าง QR Code สำหรับ https://example.com/checkin/conf-2026 โดยใช้การแก้ไขข้อผิดพลาดระดับสูง เพื่อให้ยังสแกนได้จากบัตรที่พิมพ์ออกมา",
+    "status": "machine",
+    "context": "mcp.prompts.3.prompt"
+  },
+  "cc475a7c15c1": {
+    "source": "Codes from a list",
+    "text": "สร้างโค้ดจากรายการ",
+    "status": "machine",
+    "context": "mcp.prompts.4.title"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "สร้าง QR Code สำหรับแต่ละลิงก์เหล่านี้ และทำตาราง Markdown ที่มีรูปภาพของแต่ละลิงก์ให้ฉัน: https://example.com/a, https://example.com/b, https://example.com/c",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "4c6d2f3b44e4": {
+    "source": "Print-ready file",
+    "text": "ไฟล์พร้อมพิมพ์",
+    "status": "machine",
+    "context": "mcp.prompts.5.title"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "สร้าง QR Code ขนาด 1024 px สำหรับ https://example.com โดยเว้นขอบ 4 โมดูล และขอลิงก์ EPS แบบเวกเตอร์สำหรับส่งให้โรงพิมพ์ของเรา",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "0ff027f52480": {
+    "source": "Shop location",
+    "text": "ที่ตั้งร้าน",
+    "status": "machine",
+    "context": "mcp.prompts.6.title"
+  },
+  "a8cb0d112138": {
+    "source": "Make a QR code that opens our shop at 51.5007, -0.1246 in a maps app, with circle-shaped modules.",
+    "text": "สร้าง QR Code ที่เปิดร้านของเราที่พิกัด 51.5007, -0.1246 ในแอปแผนที่ โดยใช้โมดูลรูปวงกลม",
+    "status": "machine",
+    "context": "mcp.prompts.6.prompt"
+  },
+  "7438a38351be": {
+    "source": "Feedback by email",
+    "text": "ฟีดแบ็กทางอีเมล",
+    "status": "machine",
+    "context": "mcp.prompts.7.title"
+  },
+  "5bb6c263d3b6": {
+    "source": "Create a QR code that opens an email to feedback@example.com with the subject Store feedback.",
+    "text": "สร้าง QR Code ที่เปิดอีเมลถึง feedback@example.com โดยใช้หัวข้อว่า Store feedback",
+    "status": "machine",
+    "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "ส่งข้อความเพื่อเข้าร่วม",
+    "status": "machine",
+    "context": "mcp.prompts.8.title"
+  },
+  "1e4711d8bfd5": {
+    "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
+    "text": "สร้าง QR Code ที่เปิดข้อความไปยัง +1 555 0199 โดยมีข้อความว่า JOIN สำหรับโปสเตอร์สโมสรสะสมแต้มของเรา",
+    "status": "machine",
+    "context": "mcp.prompts.8.prompt"
+  },
+  "ae6c9328fcb4": {
+    "source": "Remote server in settings.json",
+    "text": "เซิร์ฟเวอร์ระยะไกลใน settings.json",
+    "status": "machine",
+    "context": "mcp.clients.zed.hint"
+  },
+  "9203022b8dbf": {
+    "source": "Open Zed's settings (zed: open settings) and add the snippet, or use Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "text": "เปิดการตั้งค่าของ Zed (zed: open settings) แล้วเพิ่มสนิปเป็ต หรือไปที่ Settings → AI → MCP Servers → Add Server → Add Remote Server",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.0"
+  },
+  "93032b5ab96c": {
+    "source": "Zed connects to the server. No sign-in is needed, so you can skip any authentication prompt.",
+    "text": "Zed จะเชื่อมต่อกับเซิร์ฟเวอร์ โดยไม่ต้องลงชื่อเข้าใช้ จึงข้ามข้อความขอยืนยันตัวตนได้",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.1"
+  },
+  "157d133a8249": {
+    "source": "Ask the agent panel for a QR code.",
+    "text": "ขอ QR Code จากแผงเอเจนต์ได้เลย",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.2"
+  },
+  "4a7648ff2c41": {
+    "source": "Streamable HTTP in MCP settings",
+    "text": "Streamable HTTP ในการตั้งค่า MCP",
+    "status": "machine",
+    "context": "mcp.clients.cline.hint"
+  },
+  "f887071cb1cd": {
+    "source": "In Cline, open MCP Servers → Configure and edit cline_mcp_settings.json.",
+    "text": "ใน Cline ให้เปิด MCP Servers → Configure แล้วแก้ไขไฟล์ cline_mcp_settings.json",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.0"
+  },
+  "6674c33a4916": {
+    "source": "Add the snippet. Keep \"type\": \"streamableHttp\"; without it Cline uses the older SSE transport.",
+    "text": "เพิ่มสนิปเป็ต โดยคง \"type\": \"streamableHttp\" ไว้ หากไม่มี Cline จะใช้ทรานสปอร์ต SSE แบบเก่า",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.1"
+  },
+  "03dde272420a": {
+    "source": "Save, check qrdx shows as connected, then ask for a QR code.",
+    "text": "บันทึก ตรวจสอบว่า qrdx แสดงสถานะเชื่อมต่อแล้ว จากนั้นขอ QR Code ได้เลย",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.2"
+  },
+  "cd5da2a73b94": {
+    "source": "mcpServers in config.yaml",
+    "text": "mcpServers ใน config.yaml",
+    "status": "machine",
+    "context": "mcp.clients.continue.hint"
+  },
+  "5766f7c476ca": {
+    "source": "Open Continue's config.yaml.",
+    "text": "เปิดไฟล์ config.yaml ของ Continue",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.0"
+  },
+  "a413c9942d7e": {
+    "source": "Add the snippet under mcpServers.",
+    "text": "เพิ่มสนิปเป็ตภายใต้ mcpServers",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.1"
+  },
+  "067dfb5c254e": {
+    "source": "Use agent mode and ask for a QR code.",
+    "text": "ใช้โหมดเอเจนต์แล้วขอ QR Code ได้เลย",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.2"
+  },
+  "98f8d2567754": {
+    "source": "One command or settings.json",
+    "text": "คำสั่งเดียวหรือ settings.json",
+    "status": "machine",
+    "context": "mcp.clients.gemini.hint"
+  },
+  "589559cff493": {
+    "source": "Run the command. Add -s user to make it available in every project.",
+    "text": "รันคำสั่ง เพิ่ม -s user เพื่อให้ใช้งานได้ในทุกโปรเจกต์",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.0"
+  },
+  "2ef547c45092": {
+    "source": "Or add the httpUrl entry to ~/.gemini/settings.json yourself.",
+    "text": "หรือจะเพิ่มรายการ httpUrl ลงใน ~/.gemini/settings.json ด้วยตัวเองก็ได้",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.1"
+  },
+  "591f7c0e5ffe": {
+    "source": "Start gemini, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "เริ่ม gemini รัน /mcp เพื่อตรวจสอบ qrdx จากนั้นขอ QR Code ได้เลย",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.2"
+  },
+  "2e45e98474a1": {
+    "source": "url in ~/.codex/config.toml",
+    "text": "url ใน ~/.codex/config.toml",
+    "status": "machine",
+    "context": "mcp.clients.codex.hint"
+  },
+  "af029ff9947e": {
+    "source": "Open ~/.codex/config.toml (or .codex/config.toml in a trusted project).",
+    "text": "เปิด ~/.codex/config.toml (หรือ .codex/config.toml ในโปรเจกต์ที่เชื่อถือ)",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.0"
+  },
+  "2d75d99ff4f9": {
+    "source": "Add the snippet.",
+    "text": "เพิ่มสนิปเป็ต",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.1"
+  },
+  "4593f420fdf3": {
+    "source": "Start codex, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "เริ่ม codex รัน /mcp เพื่อตรวจสอบ qrdx จากนั้นขอ QR Code ได้เลย",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.2"
+  },
+  "cd81b12cb268": {
+    "source": "One-click install link",
+    "text": "ลิงก์ติดตั้งในคลิกเดียว",
+    "status": "machine",
+    "context": "mcp.clients.goose.hint"
+  },
+  "0c04fabc3ddf": {
+    "source": "Add to Goose",
+    "text": "เพิ่มใน Goose",
+    "status": "machine",
+    "context": "mcp.clients.goose.install.label"
+  },
+  "684461b27df1": {
+    "source": "Click Add to Goose and allow the browser to open Goose Desktop.",
+    "text": "คลิก Add to Goose แล้วอนุญาตให้เบราว์เซอร์เปิด Goose Desktop",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.0"
+  },
+  "c4e5dd8d3298": {
+    "source": "Confirm the QRdx extension.",
+    "text": "ยืนยันส่วนขยาย QRdx",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.1"
+  },
+  "5d3c928c989c": {
+    "source": "Ask Goose for a QR code.",
+    "text": "ขอ QR Code จาก Goose ได้เลย",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.2"
+  },
+  "c21f4084fbe9": {
+    "source": "Add to LM Studio",
+    "text": "เพิ่มไปยัง LM Studio",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.install.label"
+  },
+  "2ccd0e5766ef": {
+    "source": "Click Add to LM Studio and confirm the install, or add the snippet to mcp.json from the Program tab.",
+    "text": "คลิก Add to LM Studio แล้วยืนยันการติดตั้ง หรือเพิ่มสนิปเป็ตลงใน mcp.json จากแท็บ Program",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.0"
+  },
+  "4a61db18dba8": {
+    "source": "Turn the qrdx tools on in a chat.",
+    "text": "เปิดใช้เครื่องมือ qrdx ในแชต",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.1"
+  },
+  "77d0b777d55e": {
+    "source": "Ask for a QR code with a model that supports tool calls.",
+    "text": "ขอ QR Code โดยใช้โมเดลที่รองรับการเรียกใช้เครื่องมือ",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.2"
+  },
+  "11539a50e9e4": {
+    "source": "Install Server command",
+    "text": "คำสั่ง Install Server",
+    "status": "machine",
+    "context": "mcp.clients.raycast.hint"
+  },
+  "fc45cebe4bbb": {
+    "source": "Open Raycast and run the Install Server command from the MCP extension.",
+    "text": "เปิด Raycast แล้วรันคำสั่ง Install Server จากส่วนขยาย MCP",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.0"
+  },
+  "19fec242a4a7": {
+    "source": "Paste the snippet. It runs the server through the mcp-remote bridge (needs Node.js).",
+    "text": "วางสนิปเป็ต ซึ่งจะรันเซิร์ฟเวอร์ผ่านบริดจ์ mcp-remote (ต้องมี Node.js)",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.1"
+  },
+  "e9a4af05aa73": {
+    "source": "Mention @qrdx in Raycast AI and ask for a QR code.",
+    "text": "พิมพ์ @qrdx ใน Raycast AI แล้วขอ QR Code",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.2"
+  },
+  "6951788ab6a7": {
+    "source": "URL server in MCP servers",
+    "text": "เซิร์ฟเวอร์ URL ใน MCP servers",
+    "status": "machine",
+    "context": "mcp.clients.warp.hint"
+  },
+  "9d0aeaf8a4ab": {
+    "source": "Open Settings → Agents → MCP servers and click Add, or edit ~/.warp/.mcp.json.",
+    "text": "เปิด Settings → Agents → MCP servers แล้วคลิก Add หรือแก้ไขไฟล์ ~/.warp/.mcp.json",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.0"
+  },
+  "1e6a8d0aa7e9": {
+    "source": "Paste the snippet and save.",
+    "text": "วางสนิปเป็ตแล้วบันทึก",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.1"
+  },
+  "5fc9738e678d": {
+    "source": "Ask Warp's agent for a QR code.",
+    "text": "ขอ QR Code จากเอเจนต์ของ Warp",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.2"
+  },
+  "04111a42df8e": {
+    "source": "AI Assistant → Model Context Protocol",
+    "text": "AI Assistant → Model Context Protocol",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.hint"
+  },
+  "86e9c0a5b942": {
+    "source": "Open Settings → Tools → AI Assistant → Model Context Protocol (MCP) and add a server.",
+    "text": "เปิด Settings → Tools → AI Assistant → Model Context Protocol (MCP) แล้วเพิ่มเซิร์ฟเวอร์",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.0"
+  },
+  "28fc7f3ec9d2": {
+    "source": "Paste the JSON and choose global or project level.",
+    "text": "วาง JSON แล้วเลือกระดับส่วนกลางหรือระดับโปรเจกต์",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.1"
+  },
+  "521135357e12": {
+    "source": "Ask AI Assistant for a QR code.",
+    "text": "ขอ QR Code จาก AI Assistant",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.2"
+  },
+  "6f03f82e1503": {
+    "source": "Local connector via mcp-remote",
+    "text": "คอนเนกเตอร์ในเครื่องผ่าน mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.hint"
+  },
+  "7be7b68ae307": {
+    "source": "In Perplexity for Mac, open Settings → Connectors and add a custom connector.",
+    "text": "ใน Perplexity สำหรับ Mac เปิด Settings → Connectors แล้วเพิ่มคอนเนกเตอร์แบบกำหนดเอง",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.0"
+  },
+  "891fbdaf137f": {
+    "source": "Use the command from the snippet (npx -y mcp-remote with the server URL). It needs Node.js.",
+    "text": "ใช้คำสั่งจากสนิปเป็ต (npx -y mcp-remote พร้อม URL ของเซิร์ฟเวอร์) ต้องมี Node.js",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.1"
+  },
+  "e5eecde3b6cf": {
+    "source": "Turn the connector on and ask for a QR code.",
+    "text": "เปิดใช้คอนเนกเตอร์ แล้วขอ QR Code",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.2"
+  },
+  "8d1a3156faa2": {
+    "source": "Custom MCP connector",
+    "text": "คอนเนกเตอร์ MCP แบบกำหนดเอง",
+    "status": "machine",
+    "context": "mcp.clients.lechat.hint"
+  },
+  "7d2ba89c629f": {
+    "source": "In Le Chat, open Connectors, click Add Connector and choose Custom MCP Connector. An admin may need to do this.",
+    "text": "ใน Le Chat เปิด Connectors คลิก Add Connector แล้วเลือก Custom MCP Connector อาจต้องให้ผู้ดูแลระบบเป็นผู้ดำเนินการ",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.0"
+  },
+  "f4b953995cd8": {
+    "source": "Name it qrdx and paste the server URL: https://mcp.qrdx.dev/mcp",
+    "text": "ตั้งชื่อว่า qrdx แล้ววาง URL ของเซิร์ฟเวอร์: https://mcp.qrdx.dev/mcp",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.1"
+  },
+  "8782a861466a": {
+    "source": "Click Connect (no sign-in needed), then ask for a QR code.",
+    "text": "คลิก Connect (ไม่ต้องลงชื่อเข้าใช้) แล้วขอ QR Code",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.2"
+  },
+  "549cc95c3458": {
+    "source": "Microsoft: add an MCP tool",
+    "text": "Microsoft: เพิ่มเครื่องมือ MCP",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.hint"
+  },
+  "1c9bd6939c99": {
+    "source": "In your agent, open Tools → Add a tool → New tool → Model Context Protocol.",
+    "text": "ในเอเจนต์ของคุณ เปิด Tools → Add a tool → New tool → Model Context Protocol",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.0"
+  },
+  "73a9f238419a": {
+    "source": "Enter the server URL https://mcp.qrdx.dev/mcp and choose no authentication.",
+    "text": "ใส่ URL ของเซิร์ฟเวอร์ https://mcp.qrdx.dev/mcp แล้วเลือกไม่ใช้การยืนยันตัวตน",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.1"
+  },
+  "504afdacb2ea": {
+    "source": "Create the tool, add it to the agent and ask for a QR code.",
+    "text": "สร้างเครื่องมือ เพิ่มลงในเอเจนต์ แล้วขอ QR Code",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.2"
+  },
+  "e6612136c80c": {
+    "source": "Remote URL (HTTP) or mcp-remote",
+    "text": "Remote URL (HTTP) หรือ mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.any.hint"
+  },
+  "b40e5c916a1f": {
+    "source": "Add a remote MCP server with the URL https://mcp.qrdx.dev/mcp (Streamable HTTP, no authentication).",
+    "text": "เพิ่ม MCP server แบบ remote โดยใช้ URL https://mcp.qrdx.dev/mcp (Streamable HTTP ไม่ต้องยืนยันตัวตน)",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.0"
+  },
+  "1f727fee05ca": {
+    "source": "Apps that only run local servers can use the snippet: it bridges the URL with mcp-remote (needs Node.js).",
+    "text": "แอปที่รันได้เฉพาะ server ในเครื่องสามารถใช้ snippet นี้ได้ โดยจะเชื่อม URL ผ่าน mcp-remote (ต้องมี Node.js)",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.1"
+  },
+  "6c5017cfad67": {
+    "source": "Restart the app's MCP servers and ask for a QR code.",
+    "text": "รีสตาร์ท MCP server ของแอป แล้วลองขอ QR Code ได้เลย",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.2"
+  },
+  "c0c38a0a0639": {
+    "source": "A plain QR code",
+    "text": "QR Code ธรรมดา",
+    "status": "machine",
+    "context": "aiArt.steps.0.title"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx วาดลิงก์ของคุณเป็น QR Code ขาวดำที่มีการแก้ไขข้อผิดพลาดระดับสูงสุด (H) และมีขอบว่างกว้าง โดยอาจแนบภาพอ้างอิง เช่น โลโก้หรือชุดสี ไปด้วยก็ได้",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "39b9e234841f": {
+    "source": "Repainted by OpenAI",
+    "text": "วาดใหม่โดย OpenAI",
+    "status": "machine",
+    "context": "aiArt.steps.1.title"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "GPT Image 2 ของ OpenAI วาด QR Code ใหม่เป็นฉากตามที่คุณต้องการ โดยสั่งให้คงตารางโมดูล ตาตรงมุม และขอบว่างไว้ ส่วนความชัดของ QR จะกำหนดว่าจะให้น้ำหนักกับตัวโค้ดมากเพียงใด",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "8bb385cce50f": {
+    "source": "Verified to scan",
+    "text": "ตรวจสอบว่าสแกนได้",
+    "status": "machine",
+    "context": "aiArt.steps.2.title"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx ถอดรหัสทุกภาพบนเซิร์ฟเวอร์ หากภาพจากโมเดลสแกนไม่ผ่าน QRdx จะเสริมความเข้มของตาตรงมุม ขอบ และโมดูลเท่าที่จำเป็นเท่านั้น และจะวาดใหม่เป็น Image QR ก็ต่อเมื่อไม่มีทางอื่นแล้ว ภาพที่ไม่ผ่านจะไม่ถูกส่งมอบและไม่มีการเรียกเก็บเครดิต",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
+  },
+  "f9b252148659": {
+    "source": "Upload a logo or photo",
+    "text": "อัปโหลดโลโก้หรือรูปภาพ",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.title"
+  },
+  "237703ec4f8a": {
+    "source": "Open Art in the playground and pick Logo QR or Image QR. The picture is sampled in your browser.",
+    "text": "เปิด Art ใน Playground แล้วเลือก Logo QR หรือ Image QR ภาพจะถูกสุ่มตัวอย่างในเบราว์เซอร์ของคุณ",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.description"
+  },
+  "63c12d2b7c47": {
+    "source": "Tune the blend",
+    "text": "ปรับการผสมภาพ",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.title"
+  },
+  "426d60cad609": {
+    "source": "Set how strongly the picture shows, then style the code: patterns, eyes, colors and frames.",
+    "text": "กำหนดว่าจะให้ภาพปรากฏชัดเพียงใด จากนั้นปรับแต่งสไตล์ของโค้ด ทั้งลวดลาย ตา สี และกรอบ",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.description"
+  },
+  "439b2dca099f": {
+    "source": "Export as vector",
+    "text": "ส่งออกเป็นเวกเตอร์",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.title"
+  },
+  "821019a182d1": {
+    "source": "Download SVG, PDF or EPS that stays sharp at any print size, and test it with a phone camera.",
+    "text": "ดาวน์โหลด SVG, PDF หรือ EPS ที่คมชัดในทุกขนาดการพิมพ์ แล้วทดสอบด้วยกล้องโทรศัพท์",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.description"
+  },
+  "75553b2b8482": {
+    "source": "Will the QR art actually scan?",
+    "text": "QR อาร์ตสแกนได้จริงไหม",
+    "status": "machine",
+    "context": "aiArt.faqs.0.question"
+  },
+  "447883ded94b": {
+    "source": "Every image you receive has been decoded back to your exact content on our server, both as it is and through a simulated phone camera (smaller, blurred and lower in contrast). The model starts from a QR code with the highest error correction level (H) and is told to keep its grid. If its image doesn't pass, QRdx strengthens the corner eyes, the border and then the modules of that image only as far as it takes to scan, and redraws it as an Image QR code only as a last resort. An image that still fails isn't delivered and uses no credit. Your browser then scores each variation and picks the best. Still test the final image with a phone camera before printing it.",
+    "text": "ทุกภาพที่คุณได้รับผ่านการถอดรหัสกลับเป็นเนื้อหาของคุณอย่างตรงทุกตัวอักษรบนเซิร์ฟเวอร์ของเรา ทั้งแบบภาพจริงและผ่านการจำลองกล้องโทรศัพท์ (ภาพเล็กลง เบลอ และคอนทราสต์ต่ำลง) โมเดลเริ่มจาก QR Code ที่มีระดับการแก้ไขข้อผิดพลาดสูงสุด (H) และถูกสั่งให้คงตารางของโค้ดไว้ หากภาพไม่ผ่าน QRdx จะเสริมความเข้มของตาตรงมุม ขอบ และโมดูลของภาพนั้นตามลำดับ เท่าที่จำเป็นเพื่อให้สแกนได้ และจะวาดใหม่เป็น Image QR ก็ต่อเมื่อไม่มีทางอื่นแล้ว ภาพที่ยังไม่ผ่านจะไม่ถูกส่งมอบและไม่ใช้เครดิต จากนั้นเบราว์เซอร์ของคุณจะให้คะแนนแต่ละรูปแบบและเลือกภาพที่ดีที่สุด อย่างไรก็ตาม ควรทดสอบภาพสุดท้ายด้วยกล้องโทรศัพท์ก่อนนำไปพิมพ์",
+    "status": "machine",
+    "context": "aiArt.faqs.0.answer"
+  },
+  "6d178c8df156": {
+    "source": "How many images can I make?",
+    "text": "สร้างภาพได้กี่ภาพ",
+    "status": "machine",
+    "context": "aiArt.faqs.1.question"
+  },
+  "8ff8809a8fda": {
+    "source": "Each delivered image uses one AI art credit; the print-size download is free. Free accounts get 3 credits a month, Pro 30 and Business 150, shared by everyone in the team. Credits reset on the first of each month (UTC), and there is also a safety limit of 25 images per person per day. If a generation fails or doesn't pass the scan check, no credit is used.",
+    "text": "ทุกภาพที่ส่งมอบใช้เครดิต AI art 1 เครดิต ส่วนการดาวน์โหลดขนาดสำหรับพิมพ์ไม่เสียค่าใช้จ่าย บัญชีฟรีได้ 3 เครดิตต่อเดือน Pro ได้ 30 และ Business ได้ 150 โดยทุกคนในทีมใช้ร่วมกัน เครดิตจะรีเซ็ตทุกวันที่ 1 ของเดือน (UTC) และมีขีดจำกัดเพื่อความปลอดภัยที่ 25 ภาพต่อคนต่อวัน หากการสร้างภาพล้มเหลวหรือไม่ผ่านการตรวจสอบการสแกน จะไม่มีการใช้เครดิต",
+    "status": "machine",
+    "context": "aiArt.faqs.1.answer"
+  },
+  "d35bfd4806ed": {
+    "source": "Do I need an account?",
+    "text": "ต้องมีบัญชีไหม",
+    "status": "machine",
+    "context": "aiArt.faqs.2.question"
+  },
+  "62fd234e6010": {
+    "source": "Yes. Each image is a paid call to OpenAI's GPT Image 2, so you need to sign in. AI art credits are separate from AI theme generation.",
+    "text": "ต้องมี ทุกภาพเป็นการเรียกใช้ GPT Image 2 ของ OpenAI ที่มีค่าใช้จ่าย จึงต้องเข้าสู่ระบบก่อน เครดิต AI art แยกจากการสร้างธีมด้วย AI",
+    "status": "machine",
+    "context": "aiArt.faqs.2.answer"
+  },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "เปลี่ยนลิงก์หลังพิมพ์แล้วได้ไหม",
+    "status": "machine",
+    "context": "aiArt.faqs.3.question"
+  },
+  "e31813ec0367": {
+    "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
+    "text": "ไม่ได้ เนื้อหาเป็นส่วนหนึ่งของงานภาพ QR Code แบบ AI art จึงเป็นแบบคงที่ หากต้องการปลายทางที่แก้ไขภายหลังได้พร้อมสถิติการสแกน ให้สร้าง QR Code แบบไดนามิกในแดชบอร์ดของคุณ แล้วใช้ลิงก์สั้นของโค้ดนั้นเป็นเนื้อหาของ QR Code แบบ AI art",
+    "status": "machine",
+    "context": "aiArt.faqs.3.answer"
+  },
+  "053d7e10ac84": {
+    "source": "What do QR visibility and creativity do?",
+    "text": "ความชัดของ QR และความคิดสร้างสรรค์ทำอะไร",
+    "status": "machine",
+    "context": "aiArt.faqs.4.question"
+  },
+  "0de9123d88e2": {
+    "source": "QR visibility sets how strongly the model is asked to favor the code: higher keeps the modules close to black and white, lower lets the scene's light and shadow form them. It also sets how far QRdx may change the image to make it scan. At 50 and below, an image that scans is delivered as it is; otherwise QRdx strengthens the corner eyes and the border, then the modules, only as far as needed. Below 50 it stops sooner rather than cover the scene, so a run can fail (using no credit). Above 50 the code is strengthened even when the image already scans. Creativity sets how freely the model interprets your prompt: lower follows your words closely, higher improvises.",
+    "text": "ความชัดของ QR กำหนดว่าจะให้โมเดลให้น้ำหนักกับตัวโค้ดมากเพียงใด ยิ่งสูง โมดูลยิ่งใกล้เคียงขาวดำ ยิ่งต่ำ แสงและเงาของฉากจะเป็นตัวสร้างโมดูล และยังกำหนดด้วยว่า QRdx แก้ไขภาพได้มากเพียงใดเพื่อให้สแกนได้ ที่ 50 และต่ำกว่า หากภาพสแกนได้ก็จะส่งมอบตามเดิม มิฉะนั้น QRdx จะเสริมความเข้มของตาตรงมุมและขอบ แล้วจึงถึงโมดูล เท่าที่จำเป็นเท่านั้น ต่ำกว่า 50 จะหยุดเร็วขึ้นแทนที่จะทับฉาก ดังนั้นการสร้างอาจล้มเหลวได้ (ไม่ใช้เครดิต) สูงกว่า 50 โค้ดจะถูกเสริมความเข้มแม้ภาพจะสแกนได้อยู่แล้ว ส่วนความคิดสร้างสรรค์กำหนดว่าโมเดลจะตีความพรอมต์ของคุณอย่างอิสระเพียงใด ยิ่งต่ำ ยิ่งทำตามคำของคุณอย่างใกล้ชิด ยิ่งสูง ยิ่งด้นสดมากขึ้น",
+    "status": "machine",
+    "context": "aiArt.faqs.4.answer"
+  },
+  "8351fb42f6a7": {
+    "source": "What are variations?",
+    "text": "รูปแบบต่างคืออะไร",
+    "status": "machine",
+    "context": "aiArt.faqs.5.question"
+  },
+  "ebde72c4d152": {
+    "source": "Each run makes 1 to 4 variations, each its own image and credit. GPT Image 2 doesn't take a seed, so the same prompt and settings give a different image every time: download the ones you want to keep.",
+    "text": "การสร้างแต่ละครั้งได้ 1 ถึง 4 รูปแบบ แต่ละรูปแบบเป็นภาพของตัวเองและใช้ 1 เครดิต GPT Image 2 ไม่รองรับ seed ดังนั้นพรอมต์และการตั้งค่าเดิมจะได้ภาพที่ต่างกันทุกครั้ง ควรดาวน์โหลดภาพที่ต้องการเก็บไว้",
+    "status": "machine",
+    "context": "aiArt.faqs.5.answer"
+  },
+  "ef1d0068e74b": {
+    "source": "What does the reference image do?",
+    "text": "ภาพอ้างอิงมีไว้ทำอะไร",
+    "status": "machine",
+    "context": "aiArt.faqs.6.question"
+  },
+  "2c1c1f108888": {
+    "source": "It's sent to the model next to the QR code, so its colors, shapes or logo can carry over into the artwork. It's resized to 512 pixels in your browser first. Only images you upload are accepted, never links.",
+    "text": "ภาพจะถูกส่งไปยังโมเดลควบคู่กับ QR Code เพื่อให้สี รูปทรง หรือโลโก้ของภาพถูกนำไปใช้ในงานภาพได้ โดยจะถูกย่อเป็น 512 พิกเซลในเบราว์เซอร์ของคุณก่อน รองรับเฉพาะภาพที่อัปโหลดเท่านั้น ไม่รองรับลิงก์",
+    "status": "machine",
+    "context": "aiArt.faqs.6.answer"
+  },
+  "8051a47a6ba4": {
+    "source": "Can I print it large?",
+    "text": "พิมพ์ขนาดใหญ่ได้ไหม",
+    "status": "machine",
+    "context": "aiArt.faqs.7.question"
+  },
+  "27ddba8236f9": {
+    "source": "Images are 1024 × 1024 pixels, about 8.7 cm (3.4 in) at 300 dpi. The print-size download is 2048 × 2048 pixels, resampled in your browser and checked to scan again before it saves, for about 17 cm (6.8 in) at 300 dpi. It doesn't add detail. For any size, the vector Logo QR and Image QR modes in the playground export SVG, PDF and EPS.",
+    "text": "ภาพมีขนาด 1024 × 1024 พิกเซล ประมาณ 8.7 ซม. (3.4 นิ้ว) ที่ 300 dpi ส่วนการดาวน์โหลดขนาดสำหรับพิมพ์มีขนาด 2048 × 2048 พิกเซล ปรับขนาดในเบราว์เซอร์ของคุณและตรวจสอบการสแกนอีกครั้งก่อนบันทึก ได้ประมาณ 17 ซม. (6.8 นิ้ว) ที่ 300 dpi ทั้งนี้ไม่ได้เพิ่มรายละเอียดให้ภาพ หากต้องการขนาดใดก็ได้ โหมด Logo QR และ Image QR แบบเวกเตอร์ใน Playground ส่งออกเป็น SVG, PDF และ EPS ได้",
+    "status": "machine",
+    "context": "aiArt.faqs.7.answer"
+  },
+  "14e4b16a8891": {
+    "source": "What can I encode?",
+    "text": "เข้ารหัสอะไรได้บ้าง",
+    "status": "machine",
+    "context": "aiArt.faqs.8.question"
+  },
+  "7834fde94ef7": {
+    "source": "Any link or text up to 300 characters. Shorter content produces fewer, larger modules, which gives cleaner artwork and more reliable scans.",
+    "text": "ลิงก์หรือข้อความใดก็ได้ไม่เกิน 300 ตัวอักษร เนื้อหาที่สั้นกว่าจะได้โมดูลที่น้อยลงและใหญ่ขึ้น ทำให้งานภาพสะอาดตากว่าและสแกนได้น่าเชื่อถือกว่า",
+    "status": "machine",
+    "context": "aiArt.faqs.8.answer"
+  },
+  "2411f5b0953c": {
+    "source": "Which AI model is used?",
+    "text": "ใช้โมเดล AI ตัวไหน",
+    "status": "machine",
+    "context": "aiArt.faqs.9.question"
+  },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "ใช้ GPT Image 2 ของ OpenAI ผ่าน Vercel AI Gateway พร้อมสไตล์สำเร็จรูป 171 แบบ QRdx วาด QR Code ขาวดำธรรมดาบนเซิร์ฟเวอร์ จากนั้นโมเดลจะวาดใหม่เป็นฉากตามที่คุณต้องการ และระบบตรวจการสแกนของ QRdx เองจะตรวจสอบว่าผลลัพธ์ถอดรหัสได้ โดยเสริมความแข็งแรงให้โค้ดเท่าที่จำเป็นเท่านั้น ในโหมดฉากและโหมดภาพถ่าย ภาพจะมาก่อน (ภาพที่สร้างจากคำอธิบายของคุณหรือภาพถ่ายของคุณ) แล้ววาดโค้ดลงตรงกลางภาพด้วยวิธีเดียวกัน",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
+  "944a8f8415b3": {
+    "source": "Can I make AI art with the API or an AI assistant?",
+    "text": "สร้างงานศิลป์ AI ด้วย API หรือผู้ช่วย AI ได้ไหม",
+    "status": "machine",
+    "context": "aiArt.faqs.10.question"
+  },
+  "6ceb6cca7bce": {
+    "source": "Yes. With a QRdx API key, the REST API (POST /v1/art) and the MCP server's generate_ai_art tool make the same scan-checked images, on your workspace's monthly credits. They can also encode a dynamic code by its id, so the link stays editable. The AI art API page in the developer docs has the details.",
+    "text": "ได้ เมื่อมี API key ของ QRdx ทั้ง REST API (POST /v1/art) และเครื่องมือ generate_ai_art ของเซิร์ฟเวอร์ MCP จะสร้างภาพที่ผ่านการตรวจการสแกนแบบเดียวกัน โดยใช้เครดิตรายเดือนของเวิร์กสเปซของคุณ และยังเข้ารหัส QR Code แบบไดนามิกด้วย id ของโค้ดได้ด้วย ลิงก์จึงยังแก้ไขได้ ดูรายละเอียดได้ที่หน้า AI art API ในเอกสารสำหรับนักพัฒนา",
+    "status": "machine",
+    "context": "aiArt.faqs.10.answer"
+  },
+  "d054c5dbcf04": {
+    "source": "Does QRdx store my prompt or image?",
+    "text": "QRdx เก็บพรอมต์หรือรูปภาพของฉันไว้ไหม",
+    "status": "machine",
+    "context": "aiArt.faqs.11.question"
+  },
+  "c39a25bf842f": {
+    "source": "QRdx doesn't save your prompt, reference image or the generated images; it only counts your credits. The prompt, the QR code image and any reference image are sent through Vercel AI Gateway to OpenAI's GPT Image 2 to create the artwork, and the result comes straight back to your browser, so download the ones you want to keep.",
+    "text": "QRdx ไม่บันทึกพรอมต์ รูปภาพอ้างอิง หรือภาพที่สร้างขึ้นของคุณ และนับเฉพาะเครดิตของคุณเท่านั้น พรอมต์ ภาพ QR Code และรูปภาพอ้างอิงใด ๆ จะถูกส่งผ่าน Vercel AI Gateway ไปยัง GPT Image 2 ของ OpenAI เพื่อสร้างงานภาพ จากนั้นผลลัพธ์จะส่งกลับมายังเบราว์เซอร์ของคุณโดยตรง ดังนั้นโปรดดาวน์โหลดภาพที่ต้องการเก็บไว้",
+    "status": "machine",
+    "context": "aiArt.faqs.11.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "รายการลิงก์",
+    "status": "machine",
+    "context": "pageTypes.links"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "โซเชียลมีเดีย",
+    "status": "machine",
+    "context": "pageTypes.social"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "pageTypes.vcard"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "เรซูเม่ / CV",
+    "status": "machine",
+    "context": "pageTypes.resume"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "เมนู",
+    "status": "machine",
+    "context": "pageTypes.menu"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "หน้า Wi-Fi สำหรับแขก",
+    "status": "machine",
+    "context": "pageTypes.wifi"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "คูปอง",
+    "status": "machine",
+    "context": "pageTypes.coupon"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "อีเวนต์",
+    "status": "machine",
+    "context": "pageTypes.event"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "บัตรเชิญ",
+    "status": "machine",
+    "context": "pageTypes.invitation"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "ดาวน์โหลดแอป",
+    "status": "machine",
+    "context": "pageTypes.apps"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "ความคิดเห็นและฟอร์ม",
+    "status": "machine",
+    "context": "pageTypes.feedback"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "ฟอร์มติดต่อ",
+    "status": "machine",
+    "context": "pageTypes.form"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "สินค้า",
+    "status": "machine",
+    "context": "pageTypes.product"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "การนัดหมาย",
+    "status": "machine",
+    "context": "pageTypes.booking"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "ชำระเงินและทิป",
+    "status": "machine",
+    "context": "pageTypes.payment"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "ประกาศอสังหาฯ",
+    "status": "machine",
+    "context": "pageTypes.real-estate"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "ป้ายชื่อสัตว์เลี้ยง",
+    "status": "machine",
+    "context": "pageTypes.pet"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "ข้อมูลการแพทย์",
+    "status": "machine",
+    "context": "pageTypes.medical"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "ป้ายของหายได้คืน",
+    "status": "machine",
+    "context": "pageTypes.asset-tag"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "pageTypes.pdf"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "รูปภาพ",
+    "status": "machine",
+    "context": "pageTypes.images"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / เสียง",
+    "status": "machine",
+    "context": "pageTypes.mp3"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "วิดีโอ",
+    "status": "machine",
+    "context": "pageTypes.video"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "เพลย์ลิสต์",
+    "status": "machine",
+    "context": "pageTypes.playlist"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "ข้อความ",
+    "status": "machine",
+    "context": "pageTypes.message"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "หน้าที่กำหนดเอง",
+    "status": "machine",
+    "context": "pageTypes.custom"
+  }
+}

@@ -4,11 +4,16 @@
 // own words follow the browser's Accept-Language. Nothing redirects on it,
 // and no other page reads it. Client-safe: no imports beyond the locale list.
 //
-// Dependency-free on purpose: the rules below (Traditional Chinese falls
-// back to English rather than to Simplified; every Portuguese reads the
+// Dependency-free on purpose: the rules below (Taiwan, Hong Kong and Macau
+// read Traditional Chinese, not Simplified; every Portuguese reads the
 // Brazilian catalog) would have to wrap a generic matcher anyway, and this
 // runs on every scan's response.
-import { DEFAULT_LOCALE, LOCALES, type Locale } from "@repo/i18n/config";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_INFO,
+  LOCALES,
+  type Locale,
+} from "@repo/i18n/config";
 
 /** Longest header we read; anything past it is ignored. */
 const MAX_HEADER = 512;
@@ -54,21 +59,21 @@ const BY_LOWERCASE = new Map(
 );
 
 /**
- * The locale one language range asks for: a Locale, `null` for "English,
- * stop looking" (Traditional Chinese), or undefined when we don't have it.
+ * The locale one language range asks for: a Locale, or undefined when we
+ * don't have it.
  */
-function matchRange(tag: string): Locale | null | undefined {
+function matchRange(tag: string): Locale | undefined {
   const subtags = tag.split("-");
   const language = subtags[0];
   if (language === "zh") {
     const rest = subtags.slice(1);
     if (rest.includes("hans")) return "zh-Hans";
-    // Traditional script, or a region that writes it: there's no catalog
-    // yet, and Simplified isn't what these readers asked for.
+    // Traditional script, or a region that writes it (Taiwan, Hong Kong,
+    // Macau): the Traditional catalog.
     if (
       rest.some((s) => s === "hant" || s === "tw" || s === "hk" || s === "mo")
     ) {
-      return null;
+      return "zh-Hant";
     }
     return "zh-Hans";
   }
@@ -76,6 +81,8 @@ function matchRange(tag: string): Locale | null | undefined {
   if (language === "pt") return "pt-BR";
   // `in` is Indonesian's old code, still sent by some Android browsers.
   if (language === "in") return "id";
+  // `iw` is Hebrew's old code, which Java-based Android browsers still send.
+  if (language === "iw") return "he";
   const exact = BY_LOWERCASE.get(tag);
   if (exact) return exact;
   return language ? BY_LOWERCASE.get(language) : undefined;
@@ -83,15 +90,23 @@ function matchRange(tag: string): Locale | null | undefined {
 
 /**
  * The best locale for an Accept-Language header: the highest-q range we
- * have (by exact tag, then by language), English when none matches, the
- * header is missing or malformed, or the best match is Traditional Chinese.
+ * have (by exact tag, then by language), English when none matches or the
+ * header is missing or malformed.
  */
 export function negotiateLocale(header: string | null | undefined): Locale {
   for (const { tag } of parseAcceptLanguage(header)) {
     if (tag === "*") return DEFAULT_LOCALE;
     const match = matchRange(tag);
-    if (match === null) return DEFAULT_LOCALE;
     if (match) return match;
   }
   return DEFAULT_LOCALE;
+}
+
+/**
+ * A locale's writing direction, for <html dir> where the page sets it
+ * itself (the native scanner app, apps/native, which reads this module
+ * through its `@/` path and has no @repo/i18n of its own).
+ */
+export function localeDirection(locale: Locale): "ltr" | "rtl" {
+  return LOCALE_INFO[locale].dir;
 }

@@ -1891,7 +1891,16 @@
         "toSend": "で送信",
         "newLine": "改行",
         "startANewChat": "新しいチャットを開始",
-        "generate": "生成"
+        "generate": "生成",
+        "placeholders": {
+          "minimalist": "ミニマルな白黒のテーマ…",
+          "wifi": "Cafe Guest用のWi-Fi、「Free Wi-Fi」フレーム付き…",
+          "contactCard": "ネイビーの私の連絡先カード、フレーム付き…",
+          "retroArcade": "ピクセルドットのレトロアーケード風…",
+          "cafe": "うちのカフェ用に、温かみのあるブラウンと丸いアイ…",
+          "neonClub": "ナイトクラブ向けの黒地にネオンシアン…",
+          "logoColors": "私のロゴの色に合わせて…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "このメッセージは利用できなくなっているようです。",

@@ -24,6 +24,7 @@ import {
   localizePath,
   localizeSitePath,
   routeMatcher,
+  SITE_LOCALES,
   SITE_TRANSLATED_PATHS,
   splitLocale,
 } from "@repo/i18n/paths";
@@ -446,6 +447,13 @@ describe("generator pages the site serves in every language", () => {
     expect(localizeSitePath("/barcode-generator", "pt-BR")).toBe(
       "/pt-br/barcode-generator",
     );
+    // A language the site doesn't serve these pages in yet: English.
+    expect(localizeSitePath("/qr-code-generator/wifi", "ar")).toBe(
+      "/qr-code-generator/wifi",
+    );
+    expect(localizeSitePath("/barcode-generator", "zh-Hant")).toBe(
+      "/barcode-generator",
+    );
     // Any other page keeps its one URL, and this app's own links don't change.
     expect(localizeSitePath("/pricing", "es")).toBe("/pricing");
     expect(localizeSitePath("/playground", "es")).toBe("/playground");
@@ -458,7 +466,7 @@ describe("generator pages the site serves in every language", () => {
   // The QR code and barcode generators (owner decisions, 23 Nov 2026, and
   // 26 Nov 2026 for the barcode generators, back after a day out). This is
   // the outer gate: the site that serves them may index fewer.
-  it("are indexed in every language while every locale is machine-made", () => {
+  it("are indexed in every language the site serves them in while every locale is machine-made", () => {
     expect([...INDEXED_MACHINE_PATHS]).toEqual([...SITE_TRANSLATED_PATHS]);
     for (const path of [
       "/qr-code-generator",
@@ -468,9 +476,14 @@ describe("generator pages the site serves in every language", () => {
       "/barcode-generator/code-39",
     ]) {
       expect(isIndexedWhenMachine(path), path).toBe(true);
-      expect(publishedLocales(path, MACHINE), path).toEqual([...LOCALES]);
+      expect(publishedLocales(path, MACHINE), path).toEqual([
+        "en",
+        ...SITE_LOCALES,
+      ]);
       for (const locale of TRANSLATED_LOCALES) {
-        expect(isPublished(locale, path, MACHINE), locale).toBe(true);
+        expect(isPublished(locale, path, MACHINE), locale).toBe(
+          SITE_LOCALES.includes(locale),
+        );
       }
     }
   });
@@ -574,17 +587,27 @@ describe("next.config.ts routing", () => {
     const rules = englishOnlyRedirects("(?:qrdx\\.dev)", {
       except: SITE_TRANSLATED_PATHS,
     });
+    // Each excepted page keeps one redirect: for the languages the site
+    // doesn't serve it in yet (SITE_LOCALES).
     expect(rules).toHaveLength(
-      ENGLISH_ONLY_PATHS.length -
-        SITE_TRANSLATED_PATHS.length +
-        ENGLISH_ONLY_OUTSIDE_PATHS.length +
-        1,
+      ENGLISH_ONLY_PATHS.length + ENGLISH_ONLY_OUTSIDE_PATHS.length + 1,
     );
     const target = (path: string) =>
       rules.find((rule) => matches(rule.source, path))?.destination;
     expect(target("/es/qr-code-generator")).toBeUndefined();
     expect(target("/es/qr-code-generator/wifi")).toBeUndefined();
     expect(target("/ja/barcode-generator/ean-13")).toBeUndefined();
+    expect(target("/ar/qr-code-generator")).toBe("/qr-code-generator");
+    expect(target("/zh-hant/qr-code-generator/wifi")).toBe(
+      "/qr-code-generator/:type",
+    );
+    expect(target("/he/barcode-generator/ean-13")).toBe(
+      "/barcode-generator/:format",
+    );
+    expect(
+      rules.find((rule) => matches(rule.source, "/tr/qr-code-generator"))
+        ?.permanent,
+    ).toBe(false);
     // One group's pages alone: the other's still redirect.
     const generatorsOnly = englishOnlyRedirects("(?:qrdx\\.dev)", {
       except: ["/qr-code-generator", "/qr-code-generator/[type]"],

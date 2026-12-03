@@ -112,9 +112,10 @@ export const SITE_GROUPS = {
   /**
    * The QR code generators in the other languages (owner decision, 23 Nov
    * 2026, for search traffic in other languages): /<language>/
-   * qr-code-generator and its type pages, in every translated language of
-   * @repo/i18n/config (tests/lib/site-zone.test.ts checks the list against
-   * it). Opt-in (SITE_OPT_IN_GROUPS). While it's on, this app stops
+   * qr-code-generator and its type pages, in every language the site
+   * translates them into (@repo/i18n/paths SITE_LOCALES, which
+   * tests/lib/site-zone.test.ts checks the list against; a language added
+   * to @repo/i18n/config later joins once the site has it). Opt-in (SITE_OPT_IN_GROUPS). While it's on, this app stops
    * redirecting those URLs to the English page (SITE_TRANSLATED_GROUPS),
    * and the site answers them; off, they redirect as every English-only
    * page's translated URL does. The English pages stay in `generators`.
@@ -135,7 +136,7 @@ export const SITE_GROUPS = {
    * The barcode generators in the other languages, as generators-i18n is
    * for the QR code generators (owner decision, 23 Nov 2026, about the
    * generator pages): /<language>/barcode-generator and its format pages, in
-   * every translated language of @repo/i18n/config. Opt-in
+   * every language of @repo/i18n/paths SITE_LOCALES. Opt-in
    * (SITE_OPT_IN_GROUPS) and switched on by name, apart from
    * generators-i18n. The English pages stay in `barcodes`.
    */

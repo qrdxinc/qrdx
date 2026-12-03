@@ -22,8 +22,8 @@ import { AnimatedBot } from "./animated-bot";
 import { getAIMockMode } from "./dev-mock-mode";
 import { EnhancePromptButton } from "./enhance-prompt-button";
 import { ImageUploader } from "./image-uploader";
-import { COMPOSER_PLACEHOLDERS } from "./prompt-suggestions";
 import { ShineBorder, ShineText } from "./shine-border";
+import { useComposerPlaceholders } from "./use-composer-placeholders";
 
 type ThemeGenerationPayload = {
   promptData: AIPromptData;
@@ -44,6 +44,7 @@ export function ChatInput({
   onCancelThemeGeneration,
 }: ChatInputProps) {
   const t = useTranslations("editor.ai.chatInput");
+  const placeholders = useComposerPlaceholders();
   const { messages, startNewChat, themeInFlight } = useChatContext();
   const guards = useGuards();
   // Dev-only `?ai-mock=` replays a response without signing in.
@@ -189,7 +190,7 @@ export function ChatInput({
           textareaKey={editorContentDraft ? "with-draft" : "no-draft"}
           externalEditorContent={enhancedPromptAsJsonContent}
           isStreamingContent={isEnhancingPrompt}
-          placeholders={COMPOSER_PLACEHOLDERS}
+          placeholders={placeholders}
         />
         <div className="@container/form flex items-center justify-between gap-1">
           <div className="flex items-center gap-0.5">

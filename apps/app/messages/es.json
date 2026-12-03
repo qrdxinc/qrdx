@@ -1891,7 +1891,16 @@
         "toSend": "para enviar",
         "newLine": "nueva línea",
         "startANewChat": "Iniciar un chat nuevo",
-        "generate": "Generar"
+        "generate": "Generar",
+        "placeholders": {
+          "minimalist": "Un tema minimalista en blanco y negro…",
+          "wifi": "Wi-Fi para Cafe Guest con un marco de Free Wi-Fi…",
+          "contactCard": "Mi tarjeta de contacto en azul marino con un marco…",
+          "retroArcade": "Arcade retro con puntos de píxeles…",
+          "cafe": "Nuestra cafetería: marrones cálidos, ojos redondeados…",
+          "neonClub": "Cian neón sobre negro para una discoteca…",
+          "logoColors": "Usa los colores de mi logo…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Parece que este mensaje ya no está disponible.",

@@ -1891,7 +1891,16 @@
         "toSend": "pour envoyer",
         "newLine": "nouvelle ligne",
         "startANewChat": "Nouvelle discussion",
-        "generate": "Générer"
+        "generate": "Générer",
+        "placeholders": {
+          "minimalist": "Un thème minimaliste noir et blanc…",
+          "wifi": "Wi-Fi pour Cafe Guest avec un cadre Free Wi-Fi…",
+          "contactCard": "Ma carte de contact en bleu marine avec un cadre…",
+          "retroArcade": "Arcade rétro avec des points pixélisés…",
+          "cafe": "Notre café : bruns chaleureux, yeux arrondis…",
+          "neonClub": "Cyan néon sur noir pour une boîte de nuit…",
+          "logoColors": "Reprendre les couleurs de mon logo…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Il semble que ce message ne soit plus disponible.",
