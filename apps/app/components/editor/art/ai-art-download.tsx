@@ -111,14 +111,14 @@ export function AIArtDownloadDialog({
   return (
     <ResponsiveDialog onOpenChange={onOpenChange} open={open}>
       <ResponsiveDialogContent className="max-h-[92dvh] gap-0 overflow-hidden p-0 sm:max-w-[34rem] dark:!border-border">
-        <ResponsiveDialogHeader className="flex-row items-start gap-3 px-6 pt-1 pb-0 text-left sm:pt-6">
+        <ResponsiveDialogHeader className="flex-row items-start gap-3 px-6 pt-1 pb-0 text-start sm:pt-6">
           <div className="min-w-0 flex-1 space-y-1">
             <ResponsiveDialogTitle>{t("downloadAiArt")}</ResponsiveDialogTitle>
             <ResponsiveDialogDescription>
               {AI_ART_DOWNLOAD_REASON}.
             </ResponsiveDialogDescription>
           </div>
-          <DialogCloseButton className="-mt-1 -mr-2 hidden sm:inline-flex" />
+          <DialogCloseButton className="-mt-1 -me-2 hidden sm:inline-flex" />
         </ResponsiveDialogHeader>
 
         <div className="grid gap-6 overflow-y-auto px-6 py-6 sm:grid-cols-[9rem_1fr]">

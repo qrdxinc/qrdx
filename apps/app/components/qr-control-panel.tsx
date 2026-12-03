@@ -151,7 +151,7 @@ const ThemeControlPanel = ({ styles, onChange }: ThemeControlPanelProps) => {
       {panelContent(
         "customisations",
         <ScrollArea className={scrollAreaClass}>
-          <div className="flex items-center gap-2 border-b py-2 pr-2 pl-4">
+          <div className="flex items-center gap-2 border-b py-2 pe-2 ps-4">
             <span className="text-muted-foreground w-9 shrink-0 text-xs font-medium">
               {t("style")}
             </span>

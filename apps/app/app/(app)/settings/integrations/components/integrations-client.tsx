@@ -158,7 +158,7 @@ export function IntegrationsClient({
       <div className="relative">
         <SearchNormal1
           aria-hidden
-          className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute top-1/2 inset-s-3.5 size-4 -translate-y-1/2 text-muted-foreground"
         />
         <Input
           type="search"
@@ -166,7 +166,7 @@ export function IntegrationsClient({
           aria-label={t("searchIntegrations")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="pl-10"
+          className="ps-10"
         />
       </div>
 
@@ -205,7 +205,7 @@ export function IntegrationsClient({
                 </div>
                 <ArrowRight
                   aria-hidden
-                  className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                 />
               </Link>
             ))}
@@ -246,7 +246,7 @@ export function IntegrationsClient({
               className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               {t("allIntegrations")}
-              <ArrowRight aria-hidden className="size-3.5" />
+              <ArrowRight aria-hidden className="size-3.5 rtl:-scale-x-100" />
             </Link>
           </div>
           <div className="overflow-hidden rounded-xl border">
@@ -281,7 +281,7 @@ export function IntegrationsClient({
                 </div>
                 <ArrowRight
                   aria-hidden
-                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                 />
               </Link>
             ))}

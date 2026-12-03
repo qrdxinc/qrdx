@@ -37,7 +37,7 @@ export default async function ImportCodesPage({
     <div className="space-y-6">
       <Button asChild size="sm" variant="ghost">
         <Link href={codes}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("allCodes")}
         </Link>
       </Button>

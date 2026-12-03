@@ -142,7 +142,7 @@ export function CreateApiKeyForm({
           ))}
         </RadioGroup>
         {access === "custom" && (
-          <div className="grid gap-2 pt-1 pl-1 sm:grid-cols-2">
+          <div className="grid gap-2 pt-1 ps-1 sm:grid-cols-2">
             {OAUTH_SCOPES.map((scope) => (
               <Label
                 className="flex cursor-pointer items-center gap-2 text-sm font-normal"

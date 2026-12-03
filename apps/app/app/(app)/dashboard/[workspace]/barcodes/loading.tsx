@@ -36,7 +36,7 @@ export default function BarcodesLoading() {
                   <Skeleton className="h-3 w-1/2" />
                   <Skeleton className="h-3 w-1/3" />
                 </div>
-                <Skeleton className="-mr-1 size-8 shrink-0 rounded-full" />
+                <Skeleton className="-me-1 size-8 shrink-0 rounded-full" />
               </div>
             </div>
           ))}

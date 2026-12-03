@@ -86,7 +86,7 @@ function PaintPopover({
         <DrawerTrigger asChild>{trigger}</DrawerTrigger>
         {/* Above the side panels (z-[120]) and the builder (z-[99]) */}
         <DrawerContent className="z-[130] max-h-[88dvh]">
-          <DrawerHeader className="pb-1 text-left">
+          <DrawerHeader className="pb-1 text-start">
             <DrawerTitle className="text-sm">{label}</DrawerTitle>
             <DrawerDescription className="sr-only">
               {t("pickASolidColorA", { label })}
@@ -141,7 +141,7 @@ const Trigger = forwardRef<
   return (
     <button
       aria-label={`${label}: ${summary}`}
-      className="group focus-visible:ring-ring/50 flex w-full min-w-0 items-center gap-2 rounded-full text-left outline-none focus-visible:ring-[3px] disabled:opacity-50"
+      className="group focus-visible:ring-ring/50 flex w-full min-w-0 items-center gap-2 rounded-full text-start outline-none focus-visible:ring-[3px] disabled:opacity-50"
       disabled={disabled}
       ref={ref}
       type="button"

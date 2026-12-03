@@ -110,14 +110,14 @@ function StripLink({ link, pathname }: { link: HeaderLink; pathname: string }) {
         {link.description}
       </span>
       {link.github ? (
-        <span className="ml-auto flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+        <span className="ms-auto flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
           <GithubStarCount />
           <ExportSquare aria-hidden className="size-3" />
         </span>
       ) : (
         <ArrowRight
           aria-hidden
-          className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover/strip:translate-x-0.5 motion-reduce:transition-none"
+          className="ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 group-hover/strip:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover/strip:-translate-x-0.5"
         />
       )}
     </PanelLink>

@@ -71,7 +71,7 @@ export function WhereHeardCard() {
           </p>
         </div>
         <Button
-          className="text-muted-foreground -mt-1 -mr-2"
+          className="text-muted-foreground -mt-1 -me-2"
           disabled={pending}
           onClick={() => {
             spotlights.markSeen("where-heard");

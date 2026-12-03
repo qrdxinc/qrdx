@@ -213,8 +213,8 @@ interface Snippet {
 function CodeBlock({ file, code, wrap, noCopy }: Snippet) {
   const t = useTranslations("mcp.connect");
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border bg-muted/40 text-left">
-      <div className="flex items-center justify-between gap-2 border-b py-1 pr-1 pl-3">
+    <div className="min-w-0 overflow-hidden rounded-xl border bg-muted/40 text-start">
+      <div className="flex items-center justify-between gap-2 border-b py-1 pe-1 ps-3">
         <span className="truncate font-mono text-xs text-muted-foreground">
           {file}
         </span>
@@ -554,7 +554,7 @@ function ServerUrlField({
   const t = useTranslations("mcp.connect");
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <div className="flex min-w-0 items-center gap-2 rounded-full border bg-muted/30 py-1 pr-1 pl-4">
+      <div className="flex min-w-0 items-center gap-2 rounded-full border bg-muted/30 py-1 pe-1 ps-4">
         <span className="sr-only">{t("serverUrl")}</span>
         <code className="min-w-0 flex-1 truncate font-mono text-sm text-foreground">
           {url}
@@ -594,7 +594,7 @@ function ConnectPanel({
 }) {
   const t = useTranslations("mcp.connect");
   return (
-    <div className="flex min-w-0 flex-col gap-5 p-5 text-left sm:p-6">
+    <div className="flex min-w-0 flex-col gap-5 p-5 text-start sm:p-6">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg bg-muted">
           <ClientLogo client={client} className="size-5" />
@@ -741,7 +741,7 @@ export function McpConnectView({
       >
         <div
           ref={scroller}
-          className="relative flex items-center gap-2 overflow-x-auto border-b px-4 py-3 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] md:[mask-image:none]"
+          className="relative flex items-center gap-2 overflow-x-auto border-b px-4 py-3 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] md:[mask-image:none]"
         >
           <TabsList aria-label={t("app")} className="h-auto shrink-0">
             {MCP_CLIENT_IDS.map((id) => (
@@ -870,7 +870,7 @@ function MoreClients({
       <DialogContent className="flex max-h-[min(44rem,calc(100dvh-2rem))] flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl max-sm:top-auto max-sm:bottom-0 max-sm:h-[calc(100dvh-0.75rem)] max-sm:max-h-none max-sm:max-w-full max-sm:translate-y-0">
         {detail ? (
           <>
-            <DialogHeader className="flex-row items-center gap-3 border-b px-5 py-4 pr-12 text-left">
+            <DialogHeader className="flex-row items-center gap-3 border-b px-5 py-4 pe-12 text-start">
               <Button
                 type="button"
                 variant="ghost"
@@ -878,7 +878,7 @@ function MoreClients({
                 aria-label={t("back")}
                 onClick={() => onSelect(null)}
               >
-                <ArrowLeft aria-hidden className="size-4" />
+                <ArrowLeft aria-hidden className="size-4 rtl:-scale-x-100" />
               </Button>
               <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted">
                 <MoreLogo client={detail} />
@@ -903,7 +903,10 @@ function MoreClients({
                       }
                     >
                       {tc(detail.install.label)}
-                      <ArrowRight aria-hidden className="size-4" />
+                      <ArrowRight
+                        aria-hidden
+                        className="size-4 rtl:-scale-x-100"
+                      />
                     </a>
                   </Button>
                 </div>
@@ -932,13 +935,13 @@ function MoreClients({
           </>
         ) : (
           <>
-            <DialogHeader className="gap-3 border-b px-5 pt-5 pb-4 text-left">
+            <DialogHeader className="gap-3 border-b px-5 pt-5 pb-4 text-start">
               <DialogTitle>{t("anotherTitle")}</DialogTitle>
               <DialogDescription>{t("anotherDescription")}</DialogDescription>
               <div className="relative">
                 <SearchNormal1
                   aria-hidden
-                  className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                  className="pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2 text-muted-foreground"
                 />
                 <Input
                   type="search"
@@ -946,7 +949,7 @@ function MoreClients({
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t("search")}
                   aria-label={t("search")}
-                  className="pl-9"
+                  className="ps-9"
                 />
               </div>
             </DialogHeader>
@@ -973,7 +976,7 @@ function MoreClients({
                       <button
                         type="button"
                         onClick={() => onSelect(client.id)}
-                        className="flex h-full w-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 text-left transition-colors hover:border-foreground/15 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                        className="flex h-full w-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 text-start transition-colors hover:border-foreground/15 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                       >
                         <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted">
                           <MoreLogo client={client} />
@@ -1071,7 +1074,10 @@ export function McpPromptGalleryView({
                       rel="noopener noreferrer"
                     >
                       {t("tryIn", { app: tryIn.name })}
-                      <ArrowRight aria-hidden className="size-3.5" />
+                      <ArrowRight
+                        aria-hidden
+                        className="size-3.5 rtl:-scale-x-100"
+                      />
                     </a>
                   </Button>
                 )}

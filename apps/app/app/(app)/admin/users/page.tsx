@@ -65,7 +65,7 @@ export default async function AdminUsersPage({
               <TableHead>Name</TableHead>
               <TableHead>Joined</TableHead>
               <TableHead>Plan</TableHead>
-              <TableHead className="text-right">AI uses</TableHead>
+              <TableHead className="text-end">AI uses</TableHead>
               <TableHead>Role</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
@@ -94,7 +94,7 @@ export default async function AdminUsersPage({
                     <span className="text-muted-foreground">Free</span>
                   )}
                 </TableCell>
-                <TableCell className="text-right tabular-nums">
+                <TableCell className="text-end tabular-nums">
                   {formatNumber(row.aiUsageCount)}
                 </TableCell>
                 <TableCell>{row.role ?? "user"}</TableCell>

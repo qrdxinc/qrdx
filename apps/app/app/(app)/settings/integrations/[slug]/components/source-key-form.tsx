@@ -113,7 +113,7 @@ export function SourceKeyForm({
             ? t("reconnectName", { name })
             : t("connectName", { name })}
         </h2>
-        <ol className="list-decimal space-y-1 pl-5 text-muted-foreground text-sm text-pretty">
+        <ol className="list-decimal space-y-1 ps-5 text-muted-foreground text-sm text-pretty">
           {KEY_STEPS[slug]?.map((step) => (
             <li key={step}>{step}</li>
           ))}

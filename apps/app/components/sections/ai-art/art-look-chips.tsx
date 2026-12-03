@@ -33,7 +33,7 @@ export function ArtLookChips({
         "flex gap-1.5",
         wrap
           ? "flex-wrap"
-          : "-mx-1 overflow-x-auto px-1 py-0.5 [mask-image:linear-gradient(to_right,transparent,black_6px,black_calc(100%-24px),transparent)] [scrollbar-width:none]",
+          : "-mx-1 overflow-x-auto px-1 py-0.5 [mask-image:linear-gradient(to_right,transparent,black_6px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_6px,black_calc(100%-24px),transparent)] [scrollbar-width:none]",
         className,
       )}
       role="toolbar"
@@ -76,7 +76,7 @@ function Chip({
       aria-pressed={active}
       className={cn(
         "bg-background hover:border-foreground/30 flex h-8 shrink-0 items-center gap-1.5 rounded-full border text-xs whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
-        preview ? "pr-3 pl-1" : "px-3",
+        preview ? "pe-3 ps-1" : "px-3",
         active && "border-foreground ring-foreground/15 font-medium ring-2",
       )}
       disabled={disabled}

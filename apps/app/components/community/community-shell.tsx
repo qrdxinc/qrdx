@@ -99,7 +99,7 @@ export function CommunityShell({
           <div
             aria-hidden
             className={cn(
-              "absolute inset-y-0 right-0 flex w-full items-start justify-end pt-6 text-[7px] sm:text-[8px] md:w-[72%] md:items-center md:pt-0 md:text-[9px] lg:text-[10px] xl:text-[11px]",
+              "absolute inset-y-0 inset-e-0 flex w-full items-start justify-end pt-6 text-[7px] sm:text-[8px] md:w-[72%] md:items-center md:pt-0 md:text-[9px] lg:text-[10px] xl:text-[11px]",
               styles.field,
             )}
           >

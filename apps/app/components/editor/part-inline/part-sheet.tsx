@@ -157,7 +157,7 @@ export function PartSheet({
         side="bottom"
         tabIndex={-1}
       >
-        <div className="px-4 pt-4 pr-12 pb-2">
+        <div className="px-4 pt-4 pe-12 pb-2">
           <SheetTitle className="text-sm">{t(`parts.${part}.edit`)}</SheetTitle>
           <SheetDescription className="sr-only">
             {t("sheet.changesShowOnTheCode")}
@@ -269,4 +269,4 @@ export function PartSheet({
 // A row of the list: on the sheet's surface, a soft fill on hover or when
 // its toggle is on (the hairlines between rows come from the list).
 const rowClass =
-  "hover:bg-foreground/5 focus-visible:ring-ring/50 aria-pressed:bg-foreground/5 flex h-11 w-full items-center justify-between gap-2 rounded-md px-1 text-left text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]";
+  "hover:bg-foreground/5 focus-visible:ring-ring/50 aria-pressed:bg-foreground/5 flex h-11 w-full items-center justify-between gap-2 rounded-md px-1 text-start text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]";

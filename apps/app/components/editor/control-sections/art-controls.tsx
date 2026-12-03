@@ -480,7 +480,7 @@ function ArtSampleGrid({
                 {sample.name}
               </span>
               {isSelected && (
-                <span className="bg-primary text-primary-foreground absolute -top-1 -right-1 grid size-4 place-items-center rounded-full shadow-sm">
+                <span className="bg-primary text-primary-foreground absolute -top-1 -inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
                   <Tick className="size-3" />
                 </span>
               )}
@@ -538,7 +538,7 @@ function ArtStrength({
       <Collapsible onOpenChange={setFineTune} open={fineTune}>
         <CollapsibleTrigger asChild>
           <Button
-            className="text-muted-foreground -ml-2.5 h-7 text-xs"
+            className="text-muted-foreground -ms-2.5 h-7 text-xs"
             size="sm"
             variant="ghost"
           >

@@ -18,12 +18,12 @@ function Snippet({ code, label }: { code: string; label: string }) {
   const t = useTranslations("app.dashboard.codes.pixelsPanel");
   return (
     <div className="relative">
-      <pre className="bg-muted max-h-64 overflow-auto rounded-md p-3 pr-10 font-mono text-xs leading-relaxed">
+      <pre className="bg-muted max-h-64 overflow-auto rounded-md p-3 pe-10 font-mono text-xs leading-relaxed">
         {code}
       </pre>
       <CopyButton
         aria-label={t("copyLabel", { label: label.toLowerCase() })}
-        className="absolute top-2 right-2"
+        className="absolute top-2 inset-e-2"
         textToCopy={code}
       />
     </div>

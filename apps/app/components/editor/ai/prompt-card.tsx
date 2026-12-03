@@ -27,7 +27,7 @@ export function PromptCard({
   return (
     <button
       className={cn(
-        "group flex min-w-0 items-center gap-3 rounded-xl p-2 pr-3 text-left outline-none",
+        "group flex min-w-0 items-center gap-3 rounded-xl p-2 pe-3 text-start outline-none",
         "transition-[background-color,transform] duration-200 ease-out hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px] active:scale-[0.98] motion-reduce:transform-none",
         "disabled:pointer-events-none disabled:opacity-50",
         className,

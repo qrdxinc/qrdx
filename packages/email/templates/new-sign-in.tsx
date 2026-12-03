@@ -1,6 +1,12 @@
 import type { CSSProperties } from "react";
 import type { EmailIntl } from "../intl";
-import { EMAIL_MUTED, EmailHeading, EmailLayout, EmailText } from "./layout";
+import {
+  EMAIL_MUTED,
+  EmailHeading,
+  EmailLayout,
+  EmailText,
+  paddingStart,
+} from "./layout";
 import { MutedText } from "./parts";
 import {
   ReviewSecurityButton,
@@ -21,7 +27,6 @@ const styles = {
     fontSize: "13px",
     lineHeight: "22px",
     margin: "0 0 16px",
-    paddingLeft: "20px",
   },
   item: { margin: "0 0 4px" },
 } satisfies Record<string, CSSProperties>;
@@ -71,7 +76,7 @@ export function NewSignInEmail({
       <EmailText>{t("newSignIn.nothingToDo")}</EmailText>
       <ReviewSecurityButton intl={intl} />
       <MutedText>{t("newSignIn.notYou")}</MutedText>
-      <ol style={styles.list}>
+      <ol style={{ ...styles.list, ...paddingStart(intl, "20px") }}>
         <li style={styles.item}>{t("newSignIn.signOut")}</li>
         <li style={styles.item}>{t("newSignIn.turnOn")}</li>
         <li style={styles.item}>

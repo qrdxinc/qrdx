@@ -139,7 +139,7 @@ export function DraftControls({
               aria-label={t("deleteTheDraftValue", {
                 value: draftLabel(draft, t),
               })}
-              className="text-muted-foreground hover:text-foreground -mr-1 rounded p-1"
+              className="text-muted-foreground hover:text-foreground -me-1 rounded p-1"
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();

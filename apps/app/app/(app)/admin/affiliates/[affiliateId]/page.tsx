@@ -206,7 +206,7 @@ export default async function AdminAffiliatePage({
               <TableRow>
                 <TableHead>Paid</TableHead>
                 <TableHead>Amount</TableHead>
-                <TableHead className="text-right">Commissions</TableHead>
+                <TableHead className="text-end">Commissions</TableHead>
                 <TableHead>PayPal</TableHead>
                 <TableHead>Transaction ID</TableHead>
               </TableRow>
@@ -229,7 +229,7 @@ export default async function AdminAffiliatePage({
                       </span>
                     )}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums">
                     {formatNumber(payout.commissionCount)}
                   </TableCell>
                   <TableCell className="max-w-48 truncate">
@@ -290,7 +290,7 @@ export default async function AdminAffiliatePage({
                       ? "—"
                       : formatDate(commission.availableAt)}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     {(commission.status === "pending" ||
                       commission.status === "payable") && (
                       <AdminAction

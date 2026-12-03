@@ -67,7 +67,7 @@ export function PendingInvitations({
           <TableHead>{t("email")}</TableHead>
           <TableHead>{t("role")}</TableHead>
           <TableHead className="hidden sm:table-cell">{t("expires")}</TableHead>
-          <TableHead className="text-right">
+          <TableHead className="text-end">
             <span className="max-sm:sr-only">{t("actions")}</span>
           </TableHead>
         </TableRow>

@@ -417,10 +417,10 @@ describe("community card captions on hover", () => {
 
 describe("ranked rows", () => {
   /** Each breakpoint's value of a utility, from a class list ("" = none). */
-  const byBreakpoint = (classes: string, utility: "w" | "pl") => {
+  const byBreakpoint = (classes: string, utility: "w" | "ps") => {
     const out: Record<string, string> = {};
     for (const name of classes.split(" ")) {
-      const match = name.match(/^(?:(sm|md|lg|xl):)?(w|pl)-(.+)$/);
+      const match = name.match(/^(?:(sm|md|lg|xl):)?(w|ps)-(.+)$/);
       if (match && match[2] === utility) out[match[1] ?? ""] = match[3] ?? "";
     }
     return out;
@@ -451,7 +451,7 @@ describe("ranked rows", () => {
 
   it("keep the items as wide as before with one digit: the width leaves out the room", () => {
     const widths = byBreakpoint(RAIL_RANKED, "w");
-    const rooms = byBreakpoint(RANK_ROOM, "pl");
+    const rooms = byBreakpoint(RANK_ROOM, "ps");
     let room = "";
     for (const breakpoint of ["", "sm", "md", "lg", "xl"]) {
       room = rooms[breakpoint] ?? room;

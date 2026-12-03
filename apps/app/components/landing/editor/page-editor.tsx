@@ -614,8 +614,10 @@ export function PageEditor({
 
   const preview = (
     // Links don't navigate in the preview; tapping a block selects it.
+    // Left to right, like the hosted page it previews (/p/<slug>).
     <div
       className="absolute inset-0 overflow-y-auto overscroll-contain"
+      dir="ltr"
       onClickCapture={(event) => {
         const target = event.target as HTMLElement;
         if (target.closest("a, button[type='submit'], form")) {
@@ -700,7 +702,7 @@ export function PageEditor({
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <Button asChild size="icon" title="All pages" variant="ghost">
               <Link aria-label="All pages" href={inWorkspace("/pages")}>
-                <ArrowLeft />
+                <ArrowLeft className="rtl:-scale-x-100" />
               </Link>
             </Button>
             <h1 className="truncate text-base font-semibold">
@@ -759,13 +761,13 @@ export function PageEditor({
                   `/codes/${encodeURIComponent(switchCode.codeId)}`,
                 )}
               >
-                <ArrowLeft />
+                <ArrowLeft className="rtl:-scale-x-100" />
               </Link>
             </Button>
           ) : (
             <Button asChild size="icon" title="All pages" variant="ghost">
               <Link aria-label="All pages" href={inWorkspace("/pages")}>
-                <ArrowLeft />
+                <ArrowLeft className="rtl:-scale-x-100" />
               </Link>
             </Button>
           )}
@@ -924,11 +926,11 @@ export function PageEditor({
                       them.
                     </span>
                   </p>
-                  <div className="pl-5.5">
+                  <div className="ps-5.5">
                     <SampleList items={samples} />
                   </div>
                   {!readOnly && (
-                    <div className="pl-5.5">
+                    <div className="ps-5.5">
                       <Button
                         onClick={removeAllSamples}
                         size="sm"
@@ -1000,7 +1002,7 @@ export function PageEditor({
                         </span>
                         <button
                           aria-expanded={open}
-                          className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1 text-left hover:bg-muted"
+                          className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1 text-start hover:bg-muted"
                           onClick={() => setSelected(open ? null : block.id)}
                           type="button"
                         >

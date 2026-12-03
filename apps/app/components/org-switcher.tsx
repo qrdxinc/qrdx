@@ -118,7 +118,7 @@ export function OrgSwitcher({
       <button
         aria-label={t("switchWorkspaceNowName", { name: active.name })}
         className={cn(
-          "hover:bg-foreground/[0.05] focus-visible:ring-ring/50 flex items-center rounded-lg text-left outline-none transition-colors focus-visible:ring-[3px]",
+          "hover:bg-foreground/[0.05] focus-visible:ring-ring/50 flex items-center rounded-lg text-start outline-none transition-colors focus-visible:ring-[3px]",
           collapsed ? "size-10 justify-center" : "h-11 w-full gap-2.5 px-1.5",
           className,
         )}

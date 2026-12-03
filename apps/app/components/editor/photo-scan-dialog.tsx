@@ -31,7 +31,7 @@ export function PhotoScanDialog() {
     <ResponsiveDialog onOpenChange={setOpen} open={open}>
       <ResponsiveDialogContent className="max-h-[92dvh] gap-0 overflow-hidden p-0 sm:max-w-lg dark:!border-border">
         <div className="flex max-h-[inherit] min-h-0 flex-col">
-          <ResponsiveDialogHeader className="flex-row items-start gap-3 px-6 pt-1 pb-0 text-left sm:pt-6">
+          <ResponsiveDialogHeader className="flex-row items-start gap-3 px-6 pt-1 pb-0 text-start sm:pt-6">
             <div className="min-w-0 flex-1 space-y-1">
               <ResponsiveDialogTitle>
                 {t("checkAPhotoOfThe")}
@@ -40,7 +40,7 @@ export function PhotoScanDialog() {
                 {t("checkedInYourBrowserThe")}
               </ResponsiveDialogDescription>
             </div>
-            <DialogCloseButton className="-mt-1 -mr-2 hidden sm:inline-flex" />
+            <DialogCloseButton className="-mt-1 -me-2 hidden sm:inline-flex" />
           </ResponsiveDialogHeader>
 
           <div className="min-h-0 overflow-y-auto px-6 pt-4 pb-4">
@@ -56,7 +56,7 @@ export function PhotoScanDialog() {
               onClick={() => setOpen(false)}
             >
               {t("fullScanChecker")}
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 rtl:-scale-x-100" />
             </Link>
           </div>
         </div>

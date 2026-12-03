@@ -31,7 +31,7 @@ export async function NotFoundScreen() {
           <Button asChild variant="outline">
             <Link href={withHandoffRef(playgroundHref(), "not-found")}>
               {t("playground")}
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 rtl:-scale-x-100" />
             </Link>
           </Button>
           <Button asChild variant="ghost">

@@ -317,11 +317,11 @@ export function ShortLinkDialog({
             <div className="relative">
               <SearchNormal1
                 aria-hidden
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2 text-muted-foreground"
               />
               <Input
                 aria-label={t("searchNameLinks", { name: provider.name })}
-                className="pl-9"
+                className="ps-9"
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={t("searchLinks")}
                 value={search}
@@ -348,7 +348,7 @@ export function ShortLinkDialog({
                   {links.map((link) => (
                     <li key={link.id}>
                       <button
-                        className="flex w-full flex-col items-start gap-0.5 rounded-md px-3 py-2 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+                        className="flex w-full flex-col items-start gap-0.5 rounded-md px-3 py-2 text-start hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
                         onClick={() => {
                           onDone(link, "selected");
                           onOpenChange(false);

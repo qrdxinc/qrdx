@@ -60,7 +60,7 @@ function FolderChecklist({
             )}
             htmlFor={`${id}-${folder.id}`}
             key={folder.id}
-            style={{ paddingLeft: `${0.5 + folder.depth * 1}rem` }}
+            style={{ paddingInlineStart: `${0.5 + folder.depth * 1}rem` }}
           >
             <Checkbox
               checked={checked}

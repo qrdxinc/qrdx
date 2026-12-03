@@ -383,7 +383,7 @@ export function ImageFillEditor({
           className="pointer-events-none absolute inset-0 rounded-md shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]"
         />
         <PicturePicker
-          className="bg-background/90 absolute right-2 bottom-2 h-7 gap-1 px-2 text-xs"
+          className="bg-background/90 absolute inset-e-2 bottom-2 h-7 gap-1 px-2 text-xs"
           onError={setError}
           onPicture={(src) => {
             setError(null);

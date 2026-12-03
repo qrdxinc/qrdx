@@ -593,11 +593,11 @@ export function FramePicker({
           <div className="relative min-w-0 flex-1">
             <SearchNormal1
               aria-hidden
-              className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-3.5 -translate-y-1/2"
             />
             <Input
               aria-label={t("searchFrames")}
-              className="h-8 pl-8 text-sm"
+              className="h-8 ps-8 text-sm"
               onChange={(event) => {
                 setQuery(event.target.value);
                 if (openedInGroup) {
@@ -627,7 +627,7 @@ export function FramePicker({
 
         <div
           aria-label={t("filterFrames")}
-          className="no-scrollbar -mx-2.5 flex gap-0.5 overflow-x-auto px-2.5 [mask-image:linear-gradient(to_right,transparent,black_10px,black_calc(100%-16px),transparent)]"
+          className="no-scrollbar -mx-2.5 flex gap-0.5 overflow-x-auto px-2.5 [mask-image:linear-gradient(to_right,transparent,black_10px,black_calc(100%-16px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_10px,black_calc(100%-16px),transparent)]"
           ref={chipsRef}
           role="toolbar"
         >
@@ -668,7 +668,7 @@ export function FramePicker({
                 <h4 className="text-muted-foreground mb-2 flex items-baseline justify-between text-xs font-medium">
                   <span>{section.label}</span>
                   {section.id === COMING_UP && upcoming && (
-                    <span className="truncate pl-3 font-normal">
+                    <span className="truncate ps-3 font-normal">
                       {upcoming
                         .slice(0, 3)
                         .map((id) => OCCASIONS[id]?.label)

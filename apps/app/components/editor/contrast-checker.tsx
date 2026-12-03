@@ -233,7 +233,7 @@ const ContrastChecker = ({
       {labelled ? (
         <ResponsiveDialogTrigger asChild>
           <Button
-            className="text-muted-foreground hover:text-foreground -ml-2 h-7 gap-1.5 px-2 text-xs"
+            className="text-muted-foreground hover:text-foreground -ms-2 h-7 gap-1.5 px-2 text-xs"
             disabled={disabled}
             size="sm"
             type="button"
@@ -261,7 +261,7 @@ const ContrastChecker = ({
 
       <ResponsiveDialogContent className="flex max-h-[95dvh] flex-col gap-0 space-y-6 overflow-hidden shadow-lg sm:max-h-[min(700px,85dvh)] sm:w-[calc(100%-2rem)] sm:max-w-4xl sm:pt-6">
         <div className="flex flex-col items-end justify-between gap-4 px-6 sm:flex-row">
-          <ResponsiveDialogHeader className="text-left">
+          <ResponsiveDialogHeader className="text-start">
             <ResponsiveDialogTitle>
               {t("contrastChecker")}
             </ResponsiveDialogTitle>
@@ -315,7 +315,7 @@ const ContrastChecker = ({
               variant={filter === "issues" ? "default" : "outline"}
               onClick={() => setFilter("issues")}
             >
-              <Warning2 className={cn("mr-1 h-3 w-3")} />
+              <Warning2 className={cn("me-1 h-3 w-3")} />
               {t("issuesTotalissues", { totalIssues })}
             </Button>
           </div>
@@ -356,7 +356,7 @@ const ContrastChecker = ({
                             >
                               {pair.label}
                               {!isValid && (
-                                <Warning2 className="ml-1 size-3.5" />
+                                <Warning2 className="ms-1 size-3.5" />
                               )}
                             </h3>
                             <Badge

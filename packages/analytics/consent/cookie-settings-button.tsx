@@ -17,7 +17,7 @@ export function CookieSettingsButton({
       type="button"
       onClick={openCookieSettings}
       className={cn(
-        "rounded-sm text-left text-sm/snug text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "rounded-sm text-start text-sm/snug text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
       {...props}

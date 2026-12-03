@@ -72,7 +72,7 @@ export function AppFrame({
       <div className="flex flex-1 md:min-h-0">
         <aside
           className={cn(
-            "bg-sidebar border-sidebar-border hidden shrink-0 border-r transition-[width] duration-200 ease-out motion-reduce:transition-none md:block",
+            "bg-sidebar border-sidebar-border hidden shrink-0 border-e transition-[width] duration-200 ease-out motion-reduce:transition-none md:block",
             collapsed ? "w-14" : "w-60",
           )}
           data-state={collapsed ? "collapsed" : "expanded"}

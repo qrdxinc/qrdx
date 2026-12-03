@@ -309,7 +309,9 @@ export function CommandMenu({ docsSearch }: { docsSearch: boolean }) {
         type="button"
       >
         <SearchNormal1 aria-hidden className="size-3.5 shrink-0" />
-        <span className="flex-1 truncate text-left">{t("searchOrJumpTo")}</span>
+        <span className="flex-1 truncate text-start">
+          {t("searchOrJumpTo")}
+        </span>
         <kbd className="text-muted-foreground/70 font-sans text-[11px]">
           {shortcut}
         </kbd>

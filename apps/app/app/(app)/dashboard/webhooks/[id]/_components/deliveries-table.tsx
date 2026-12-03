@@ -121,10 +121,10 @@ export function DeliveriesTable({
             <TableRow>
               <TableHead>{t("event")}</TableHead>
               <TableHead>{t("status")}</TableHead>
-              <TableHead className="text-right">{t("attempts")}</TableHead>
+              <TableHead className="text-end">{t("attempts")}</TableHead>
               <TableHead>{t("created")}</TableHead>
               <TableHead className="min-w-56">{t("details")}</TableHead>
-              <TableHead className="text-right">
+              <TableHead className="text-end">
                 <span className="sr-only">{t("actions")}</span>
               </TableHead>
             </TableRow>
@@ -138,7 +138,7 @@ export function DeliveriesTable({
                 <TableCell>
                   <StatusBadge status={delivery.status} />
                 </TableCell>
-                <TableCell className="text-right tabular-nums">
+                <TableCell className="text-end tabular-nums">
                   {delivery.attempts}/{MAX_DELIVERY_ATTEMPTS}
                 </TableCell>
                 <TableCell className="text-xs whitespace-nowrap">
@@ -209,7 +209,7 @@ export function DeliveriesTable({
               {json}
             </pre>
             <CopyButton
-              className="absolute top-2 right-2"
+              className="absolute top-2 inset-e-2"
               label={t("copyPayload")}
               value={json}
             />

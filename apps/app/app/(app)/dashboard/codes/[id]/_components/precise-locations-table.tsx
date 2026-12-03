@@ -23,13 +23,13 @@ export interface PreciseLocationRow {
 type SortKey = "count" | "accuracy" | "last";
 
 const COLUMNS: { key: SortKey; label: string; className: string }[] = [
-  { key: "count", label: "Scans", className: "text-right" },
+  { key: "count", label: "Scans", className: "text-end" },
   {
     key: "accuracy",
     label: "Accuracy",
-    className: "hidden text-right sm:table-cell",
+    className: "hidden text-end sm:table-cell",
   },
-  { key: "last", label: "Last scan", className: "text-right" },
+  { key: "last", label: "Last scan", className: "text-end" },
 ];
 
 const PAGE = 10;
@@ -85,7 +85,7 @@ export function PreciseLocationsTable({
           </caption>
           <thead>
             <tr className="text-muted-foreground border-b text-xs">
-              <th className="py-2 pr-3 text-left font-medium" scope="col">
+              <th className="py-2 pe-3 text-start font-medium" scope="col">
                 {t("location")}
               </th>
               {COLUMNS.map((column) => {
@@ -96,7 +96,7 @@ export function PreciseLocationsTable({
                     aria-sort={
                       active ? (sort.desc ? "descending" : "ascending") : "none"
                     }
-                    className={cn("py-2 pl-3 font-medium", column.className)}
+                    className={cn("py-2 ps-3 font-medium", column.className)}
                     key={column.key}
                     scope="col"
                   >
@@ -125,7 +125,7 @@ export function PreciseLocationsTable({
                 className="border-b last:border-0"
                 key={`${row.latitude},${row.longitude}`}
               >
-                <td className="py-2 pr-3">
+                <td className="py-2 pe-3">
                   <a
                     className="hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs tabular-nums"
                     href={osmUrl(row)}
@@ -139,15 +139,15 @@ export function PreciseLocationsTable({
                     />
                   </a>
                 </td>
-                <td className="py-2 pl-3 text-right tabular-nums">
+                <td className="py-2 ps-3 text-end tabular-nums">
                   {formatNumber(row.count)}
                 </td>
-                <td className="text-muted-foreground hidden py-2 pl-3 text-right tabular-nums sm:table-cell">
+                <td className="text-muted-foreground hidden py-2 ps-3 text-end tabular-nums sm:table-cell">
                   {row.accuracyM === null
                     ? "—"
                     : `±${formatDistance(row.accuracyM)}`}
                 </td>
-                <td className="text-muted-foreground py-2 pl-3 text-right tabular-nums">
+                <td className="text-muted-foreground py-2 ps-3 text-end tabular-nums">
                   {formatDate(row.lastScannedAt)}
                 </td>
               </tr>

@@ -49,7 +49,7 @@ export function BarcodesHeader({
   return (
     <div className="flex items-center gap-3">
       <div className="flex min-w-0 flex-1 items-baseline gap-2">
-        <h1 className="-ml-2 min-w-0 text-2xl font-semibold tracking-tight">
+        <h1 className="-ms-2 min-w-0 text-2xl font-semibold tracking-tight">
           <span className="sr-only">{t("barcodes")} </span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -97,7 +97,7 @@ export function BarcodesHeader({
                       <Link
                         href={to(folder.id)}
                         style={{
-                          paddingLeft: `${0.5 + folder.depth * 0.75}rem`,
+                          paddingInlineStart: `${0.5 + folder.depth * 0.75}rem`,
                         }}
                       >
                         <Folder2 aria-hidden />

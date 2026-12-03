@@ -47,8 +47,8 @@ export function ScreenFrame({
       className="relative mx-auto flex min-h-dvh w-full max-w-7xl flex-col border-x"
       style={{ counterReset: `qsec ${index - 1}` }}
     >
-      <div className="pointer-events-none absolute top-0 left-6 z-10 h-full w-px border-l" />
-      <div className="pointer-events-none absolute top-0 right-6 z-10 h-full w-px border-r" />
+      <div className="pointer-events-none absolute top-0 inset-s-6 z-10 h-full w-px border-s" />
+      <div className="pointer-events-none absolute top-0 inset-e-6 z-10 h-full w-px border-e" />
       {brand && (
         <div className="flex h-14 shrink-0 items-center px-10">
           <a

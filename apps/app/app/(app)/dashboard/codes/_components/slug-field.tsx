@@ -168,7 +168,7 @@ export function SlugField({
         )}
       >
         <span
-          className="text-muted-foreground max-w-[55%] shrink-0 truncate border-r bg-muted/40 px-2.5 text-sm leading-9 select-none"
+          className="text-muted-foreground max-w-[55%] shrink-0 truncate border-e bg-muted/40 px-2.5 text-sm leading-9 select-none"
           title={prefix}
         >
           {prefix}
@@ -178,7 +178,7 @@ export function SlugField({
           aria-invalid={status.state === "blocked" || undefined}
           autoCapitalize="none"
           autoComplete="off"
-          className="h-full min-w-0 flex-1 rounded-none border-0 pl-2 shadow-none focus-visible:ring-0 disabled:opacity-100 dark:bg-transparent"
+          className="h-full min-w-0 flex-1 rounded-none border-0 ps-2 shadow-none focus-visible:ring-0 disabled:opacity-100 dark:bg-transparent"
           disabled={disabled || !allowed || pending}
           id="code-slug"
           maxLength={CUSTOM_SLUG_MAX}

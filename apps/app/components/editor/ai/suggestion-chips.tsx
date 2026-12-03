@@ -103,7 +103,7 @@ export function SuggestionChips({
   return (
     <fieldset
       aria-label={t("suggestions")}
-      className="m-0 flex min-w-0 flex-wrap gap-1.5 border-0 p-0 pl-11"
+      className="m-0 flex min-w-0 flex-wrap gap-1.5 border-0 p-0 ps-11"
     >
       {suggestions.map((english) => {
         const key = CHIP_KEYS[english];

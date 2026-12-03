@@ -201,11 +201,11 @@ export function SourcePickerDialog({
           <form className="relative" onSubmit={submitSearch}>
             <Search
               aria-hidden
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2 text-muted-foreground"
             />
             <Input
               aria-label={t("searchName", { name: source.name })}
-              className="pr-9 pl-9"
+              className="pe-9 ps-9"
               onChange={(event) => setSearch(event.target.value)}
               placeholder={t("search")}
               type="search"
@@ -214,7 +214,7 @@ export function SourcePickerDialog({
             {search && (
               <button
                 aria-label={t("clearSearch")}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className="absolute top-1/2 inset-e-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 onClick={() => {
                   setSearch("");
                   setActiveSearch("");
@@ -263,7 +263,7 @@ export function SourcePickerDialog({
               {items.map((item) => (
                 <li key={item.id}>
                   <button
-                    className="flex w-full min-w-0 items-center gap-3 rounded-md px-3 py-2 text-left hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+                    className="flex w-full min-w-0 items-center gap-3 rounded-md px-3 py-2 text-start hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
                     onClick={() => {
                       onPick(item);
                       emitSound("success");

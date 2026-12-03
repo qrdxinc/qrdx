@@ -103,7 +103,7 @@ export default function AffiliatesPage() {
           <Button asChild>
             <Link href="#apply">
               Apply
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 rtl:-scale-x-100" />
             </Link>
           </Button>
           <Button asChild variant="outline">

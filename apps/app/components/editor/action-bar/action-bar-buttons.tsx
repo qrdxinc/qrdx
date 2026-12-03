@@ -119,7 +119,7 @@ export function ActionBarButtons({
           onClick={() => onShareClick()}
         />
         <MoreMenu />
-        <DownloadButton className="ml-1" size="default" />
+        <DownloadButton className="ms-1" size="default" />
       </div>
     </div>
   );
