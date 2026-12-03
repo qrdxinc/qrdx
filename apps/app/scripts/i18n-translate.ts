@@ -198,6 +198,8 @@ const SURFACES: Record<string, string> = {
   auth: "signing in to QRdx (email code, Google, GitHub, passkeys, two-step verification) and the 'Confirm it's you' dialog before sensitive changes",
   settingsActions:
     "messages the server sends back to the signed-in app's Settings screens, shown as they are in error toasts and form errors: the account (name, sign-in methods, email change, account deletion), two-step verification and passkeys, the affiliate dashboard, integrations and their API keys, OAuth apps, API keys, Slack links, authorized apps, notifications; short and plain",
+  integrationsApi:
+    "messages QRdx's integration endpoints send back to the editor's pickers and the signed-in app's integration settings, shown as they are in error toasts and panels: signing in again, rate limits, an account that isn't connected or needs reconnecting, picking a list or an audience, exports to a sheet, Dub links and Google Drive files, and a connected tool's generic errors ({name} is the tool's name: Bitly, Mailchimp…); short and plain",
   emails:
     "emails QRdx sends: sign-in and confirmation codes (keep them short and clear, never ask for the code), scan and form alerts with their subject lines, footers",
   codeActions:

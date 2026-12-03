@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "Tạo hoặc cập nhật hồ sơ Klaviyo cho mỗi phản hồi biểu mẫu trên các trang được lưu trữ của bạn, và đăng ký vào danh sách những người đã đồng ý",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "Hồ sơ được khớp theo email: không có hồ sơ trùng lặp",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "Chỉ đăng ký khi hộp kiểm đồng ý được chọn; áp dụng cài đặt opt-in riêng của danh sách",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "Không bao giờ đăng ký lại những người đã hủy đăng ký",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "Mọi câu hỏi đều thành thuộc tính tùy chỉnh, đặt tên theo nhãn của câu hỏi",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "Phản hồi biểu mẫu thành hồ sơ",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "Mỗi phản hồi mới sẽ tạo một hồ sơ, hoặc cập nhật hồ sơ có cùng email, với các câu hỏi bạn đã ánh xạ. Những người chọn hộp kiểm đồng ý cũng được đăng ký vào danh sách bạn chọn.",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "Thêm hoặc cập nhật thành viên danh sách Mailchimp từ các phản hồi biểu mẫu, kèm thẻ và sự đồng ý",
@@ -3676,12 +3718,6 @@
     "text": "Đồng ý: chỉ đăng ký khi ô được đánh dấu, nếu không sẽ dùng double opt-in",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "Không bao giờ đăng ký lại những người đã hủy đăng ký",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",

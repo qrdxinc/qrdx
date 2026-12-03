@@ -4,6 +4,7 @@
 
 import * as React from "react";
 import { apiFetch } from "@/lib/api-fetch";
+import { withPageLocale } from "@/lib/i18n/page-locale";
 
 interface DubLink {
   id: string;
@@ -49,7 +50,9 @@ export function useDubIntegration(): UseDubIntegrationReturn {
       setError(null);
 
       // Plain fetch: a 401 here means "not connected", not "sign the user out"
-      const response = await fetch("/api/integrations/dub/links");
+      const response = await fetch("/api/integrations/dub/links", {
+        headers: withPageLocale(),
+      });
 
       if (response.status === 404 || response.status === 401) {
         // Dub integration not connected
@@ -59,7 +62,12 @@ export function useDubIntegration(): UseDubIntegrationReturn {
       }
 
       if (!response.ok) {
-        throw new Error("Failed to fetch Dub links");
+        const body = await response.json().catch(() => null);
+        // The server's words, in the page's language; "" lets the form say it
+        setError(typeof body?.error === "string" ? body.error : "");
+        setIsConnected(false);
+        setLinks([]);
+        return;
       }
 
       const data = await response.json();
@@ -67,7 +75,8 @@ export function useDubIntegration(): UseDubIntegrationReturn {
       setIsConnected(true);
     } catch (err) {
       console.error("Error fetching Dub links:", err);
-      setError(err instanceof Error ? err.message : "Unknown error");
+      // The form says it in the page's language
+      setError("");
       setIsConnected(false);
       setLinks([]);
     } finally {
@@ -86,15 +95,14 @@ export function useDubIntegration(): UseDubIntegrationReturn {
     try {
       const response = await apiFetch("/api/integrations/dub/links", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: withPageLocale({ "Content-Type": "application/json" }),
         body: JSON.stringify(input),
       });
 
       if (!response.ok) {
         const data = await response.json().catch(() => null);
-        throw new Error(data?.error || "Failed to create Dub link");
+        // "" lets the form say it in the page's language
+        throw new Error(typeof data?.error === "string" ? data.error : "");
       }
 
       const data = await response.json();
@@ -103,9 +111,8 @@ export function useDubIntegration(): UseDubIntegrationReturn {
       setIsConnected(true);
       return link;
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to create Dub link";
-      setError(message);
+      const message = err instanceof Error ? err.message : "";
+      if (message) setError(message);
       throw new Error(message);
     } finally {
       setIsMutating(false);

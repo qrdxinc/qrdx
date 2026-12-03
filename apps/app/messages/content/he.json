@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "יצירה או עדכון של פרופיל ב-Klaviyo עבור כל תגובה לטופס בדפים המתארחים שלך, והרשמה של אנשים שנתנו הסכמה לרשימה",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "התאמת פרופילים לפי אימייל: בלי פרופילים כפולים",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "הרשמה רק עם תיבת הסכמה מסומנת; הגדרת האישור של הרשימה עצמה חלה",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "אף פעם לא מחזיר לרשימה מי שביטל את המנוי",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "כל שאלה כמאפיין מותאם אישית, בשם התווית שלה",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "תגובות לטופס לפרופילים",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "כל תגובה חדשה יוצרת פרופיל, או מעדכנת את הפרופיל עם אותו אימייל, לפי השאלות שמופו. אנשים שמסמנים את תיבת ההסכמה נרשמים גם לרשימה שבחרת.",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "הוספה או עדכון של חברי קהל ב-Mailchimp מתשובות טפסים, עם תגיות והסכמה",
@@ -3676,12 +3718,6 @@
     "text": "הסכמה: מנוי רק עם תיבת סימון מסומנת, אחרת אישור כפול (double opt-in)",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "אף פעם לא מחזיר לרשימה מי שביטל את המנוי",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",

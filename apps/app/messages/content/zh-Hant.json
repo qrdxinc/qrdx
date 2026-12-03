@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "為託管頁面上的每筆表單回應建立或更新 Klaviyo 個人檔案，並將同意訂閱的人加入名單",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "依電子郵件比對個人檔案：不會出現重複的個人檔案",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "僅在勾選同意核取方塊時才會訂閱；名單本身的加入訂閱設定仍然適用",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "絕不會重新訂閱已取消訂閱的人",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "任何問題都可作為自訂屬性，並以其標籤命名",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "將表單回應寫入個人檔案",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "每筆新回應都會建立一個個人檔案，或更新電子郵件相同的個人檔案，並帶入你對應的問題。勾選同意核取方塊的人，也會訂閱你選擇的名單。",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "從表單回覆新增或更新 Mailchimp 受眾成員，並套用標籤與同意設定",
@@ -3676,12 +3718,6 @@
     "text": "同意：僅在勾選核取方塊時訂閱，否則採用雙重確認訂閱",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "絕不會重新訂閱已取消訂閱的人",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",

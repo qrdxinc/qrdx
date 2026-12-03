@@ -2304,7 +2304,8 @@
         "searchLinks": "Tìm liên kết…",
         "failedToConnectDub": "Không thể kết nối Dub",
         "dubLinkCreated": "Đã tạo liên kết Dub",
-        "failedToCreateDubLink": "Không thể tạo liên kết Dub"
+        "failedToCreateDubLink": "Không thể tạo liên kết Dub",
+        "couldntLoadLinks": "Không thể tải các liên kết Dub của bạn. Vui lòng thử lại."
       },
       "emailForm": {
         "recipientEmail": "Email người nhận *",
@@ -2351,7 +2352,8 @@
         "search": "Tìm kiếm",
         "loadMore": "Tải thêm",
         "searchDriveFilesAndFolders": "Tìm tệp và thư mục trên Drive",
-        "failedToConnectGoogleDrive": "Không thể kết nối Google Drive"
+        "failedToConnectGoogleDrive": "Không thể kết nối Google Drive",
+        "couldntLoadFiles": "Không thể tải các tệp Google Drive của bạn. Vui lòng thử lại."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Đang tải lên…",
         "uploadFailed": "Tải lên thất bại."
+      },
+      "requestErrors": {
+        "network": "Không thể kết nối với QRdx. Hãy kiểm tra kết nối của bạn và thử lại.",
+        "unknown": "Đã xảy ra lỗi. Vui lòng thử lại."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Những người đánh dấu ô đồng ý sẽ được đăng ký vào danh sách này, và cài đặt xác nhận của chính danh sách đó quyết định việc Klaviyo có yêu cầu họ xác nhận qua email trước hay không. Các biểu mẫu không ánh xạ ô đồng ý sẽ tạo hoặc cập nhật hồ sơ mà không đăng ký ai. Những người đã hủy đăng ký sẽ không bao giờ bị đăng ký lại.",
           "klaviyoCustomPropertyHelp": "Một câu hỏi được gửi dưới dạng thuộc tính tùy chỉnh sẽ được đặt tên theo nhãn của câu hỏi, vì vậy nếu bạn đổi tên câu hỏi sau này, một thuộc tính mới sẽ được tạo trong Klaviyo. Số điện thoại không ở định dạng quốc tế (dấu + và mã quốc gia) cũng được lưu dưới dạng thuộc tính tùy chỉnh.",
           "couldntLoadKlaviyoLists": "Không thể tải danh sách Klaviyo của bạn.",
-          "klaviyoListMissing": "QRdx không tìm thấy danh sách mà quá trình đồng bộ này sử dụng trong tài khoản Klaviyo của bạn. Có thể danh sách đã bị xóa trong Klaviyo: hãy chọn một danh sách khác, rồi lưu lại."
+          "klaviyoListMissing": "QRdx không tìm thấy danh sách mà quá trình đồng bộ này sử dụng trong tài khoản Klaviyo của bạn. Có thể danh sách đã bị xóa trong Klaviyo: hãy chọn một danh sách khác, rồi lưu lại.",
+          "couldntLoad": "Không thể tải các cài đặt này. Vui lòng thử lại.",
+          "couldntLoadAudiences": "Không thể tải danh sách đối tượng Mailchimp của bạn."
         },
         "segmentPanel": {
           "title": "Gửi đến Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "Dán URL webhook đến của Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Dán URL webhook của Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Bạn đã đăng xuất. Hãy đăng nhập rồi thử lại.",
+    "rateLimited": "Có quá nhiều yêu cầu. Hãy đợi một lát rồi thử lại.",
+    "tooLarge": "Yêu cầu đó quá lớn.",
+    "invalidRequest": "QRdx không đọc được yêu cầu đó. Hãy tải lại trang rồi thử lại.",
+    "unknown": "Đã xảy ra lỗi. Hãy thử lại.",
+    "unknownIntegration": "QRdx không có tích hợp nào với tên đó.",
+    "notConfigured": "{name} chưa được thiết lập trên máy chủ này.",
+    "devDisabled": "Các lệnh gọi đến công cụ đã kết nối bị tắt ngoài môi trường production. Hãy đặt {variable} để dùng thử, hoặc mở trang với {mock} để xem dữ liệu mẫu.",
+    "confirmFirst": "Hãy xác nhận đó là bạn trước, rồi thử lại.",
+    "connectFailed": "Không thể bắt đầu kết nối {name}. Hãy thử lại.",
+    "statusFailed": "Không thể kiểm tra kết nối. Hãy thử lại.",
+    "disconnectFailed": "Không thể ngắt kết nối {name}. Hãy thử lại.",
+    "notConnected": "{name} chưa được kết nối.",
+    "reconnect": "Hãy kết nối lại {name} trong Cài đặt → Tích hợp.",
+    "connectFirst": "Hãy kết nối tài khoản trước.",
+    "reconnectFirst": "Hãy kết nối lại tài khoản trước.",
+    "notContentSource": "Tích hợp đó không nhập nội dung.",
+    "notShortLink": "Tích hợp đó không tạo liên kết rút gọn.",
+    "notFilePicker": "Tích hợp đó không chọn tệp.",
+    "notResponseSink": "Tích hợp đó không nhận phản hồi biểu mẫu.",
+    "notDataOut": "QRdx không gửi dữ liệu đến tích hợp đó.",
+    "noOptions": "Tích hợp đó không có tùy chọn nào ở đây.",
+    "noTestEvent": "Tích hợp đó không có sự kiện thử nghiệm.",
+    "bulkExportShopify": "Xuất hàng loạt chỉ có cho Shopify.",
+    "unknownContentType": "QRdx không nhận ra loại nội dung đó.",
+    "codeNotFound": "Không tìm thấy mã đó.",
+    "exportFirst": "Hãy xuất lượt quét ra trang tính trước.",
+    "otherWorkspace": "Trang tính đó thuộc về một không gian làm việc khác. Hãy chuyển sang không gian đó, hoặc xuất lại tại đây.",
+    "pickAudience": "Hãy chọn một đối tượng.",
+    "pickAudienceAgain": "Không thể dùng đối tượng đó. Hãy chọn lại.",
+    "pickList": "Hãy chọn một danh sách.",
+    "eventNames": "Đặt cho mỗi sự kiện một tên dài tối đa {max, number} ký tự.",
+    "syncNotOn": "Đồng bộ chưa được bật.",
+    "domainNotInAccount": "Tên miền này không có trong tài khoản của bạn.",
+    "dubLinkRequired": "Hãy chọn một liên kết Dub trước.",
+    "dubLinkInvalid": "Hãy kiểm tra thông tin liên kết rồi thử lại.",
+    "dubLinksFailed": "Không tải được các liên kết Dub của bạn. Hãy thử lại.",
+    "dubCreateFailed": "Không tạo được liên kết Dub. Hãy thử lại.",
+    "dubUpdateFailed": "Không cập nhật được liên kết Dub. Hãy thử lại.",
+    "dubArchiveFailed": "Không lưu trữ được liên kết Dub. Hãy thử lại.",
+    "dubAnalyticsFailed": "Không tải được số liệu phân tích của liên kết từ Dub. Hãy thử lại.",
+    "driveFilesFailed": "Không tải được các tệp Google Drive của bạn. Hãy thử lại.",
+    "provider": {
+      "unauthorized": "{name} đã từ chối thông tin đăng nhập đã lưu. Hãy kết nối lại tài khoản.",
+      "forbidden": "{name} không cho phép thao tác này với tài khoản hoặc gói của bạn.",
+      "not_found": "{name} không tìm thấy mục này.",
+      "conflict": "{name} báo có xung đột.",
+      "rate_limited": "{name} đang giới hạn số yêu cầu. Hãy thử lại sau một phút.",
+      "upgrade_required": "{name} yêu cầu gói trả phí cho thao tác này.",
+      "bad_request": "{name} đã từ chối yêu cầu.",
+      "server": "{name} gặp lỗi máy chủ. Hãy thử lại sau.",
+      "network": "Không kết nối được với {name}. Hãy kiểm tra kết nối mạng rồi thử lại."
     }
   },
   "codeBuilder": {

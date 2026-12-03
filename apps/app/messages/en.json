@@ -2704,7 +2704,8 @@
         "searchLinks": "Search links…",
         "failedToConnectDub": "Failed to connect Dub",
         "dubLinkCreated": "Dub link created",
-        "failedToCreateDubLink": "Failed to create Dub link"
+        "failedToCreateDubLink": "Failed to create Dub link",
+        "couldntLoadLinks": "Couldn't load your Dub links. Try again."
       },
       "emailForm": {
         "recipientEmail": "Recipient email *",
@@ -2751,7 +2752,8 @@
         "search": "Search",
         "loadMore": "Load more",
         "searchDriveFilesAndFolders": "Search Drive files and folders",
-        "failedToConnectGoogleDrive": "Failed to connect Google Drive"
+        "failedToConnectGoogleDrive": "Failed to connect Google Drive",
+        "couldntLoadFiles": "Couldn't load your Google Drive files. Try again."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4406,6 +4408,10 @@
       "uploadButton": {
         "uploading": "Uploading…",
         "uploadFailed": "Upload failed."
+      },
+      "requestErrors": {
+        "network": "Couldn't reach QRdx. Check your connection and try again.",
+        "unknown": "Something went wrong. Try again."
       }
     }
   },
@@ -5635,7 +5641,9 @@
           "klaviyoListHelp": "People who tick the consent checkbox are subscribed to this list, and the list's own opt-in setting decides whether Klaviyo first asks them to confirm by email. Forms without a consent checkbox mapped create or update profiles and subscribe nobody. People who unsubscribed are never re-subscribed.",
           "klaviyoCustomPropertyHelp": "A question sent as a custom property is named by its label, so renaming the question later starts a new property in Klaviyo. A phone number that isn't in international format (a + and the country code) is kept as a custom property too.",
           "couldntLoadKlaviyoLists": "Couldn't load your Klaviyo lists.",
-          "klaviyoListMissing": "QRdx can't find the list this sync uses in your Klaviyo account. It may have been deleted in Klaviyo: pick another list, then save."
+          "klaviyoListMissing": "QRdx can't find the list this sync uses in your Klaviyo account. It may have been deleted in Klaviyo: pick another list, then save.",
+          "couldntLoad": "Couldn't load these settings. Try again.",
+          "couldntLoadAudiences": "Couldn't load your Mailchimp audiences."
         },
         "segmentPanel": {
           "title": "Send to Segment",
@@ -9547,6 +9555,61 @@
         "notSlack": "Paste a Slack incoming webhook URL (https://hooks.slack.com/services/…).",
         "notDiscord": "Paste a Discord webhook URL (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "You are signed out. Sign in and try again.",
+    "rateLimited": "Too many requests. Wait a moment, then try again.",
+    "tooLarge": "That request is too large.",
+    "invalidRequest": "QRdx couldn't read that request. Reload the page and try again.",
+    "unknown": "Something went wrong. Try again.",
+    "unknownIntegration": "QRdx has no integration by that name.",
+    "notConfigured": "{name} isn't set up on this server.",
+    "devDisabled": "Calls to connected tools are off outside production. Set {variable} to try them, or open the page with {mock} for sample data.",
+    "confirmFirst": "Confirm it's you first, then try again.",
+    "connectFailed": "Couldn't start connecting {name}. Try again.",
+    "statusFailed": "Couldn't check the connection. Try again.",
+    "disconnectFailed": "Couldn't disconnect {name}. Try again.",
+    "notConnected": "{name} isn't connected.",
+    "reconnect": "Reconnect {name} in Settings → Integrations.",
+    "connectFirst": "Connect the account first.",
+    "reconnectFirst": "Reconnect the account first.",
+    "notContentSource": "That integration doesn't bring in content.",
+    "notShortLink": "That integration doesn't make short links.",
+    "notFilePicker": "That integration doesn't pick files.",
+    "notResponseSink": "That integration doesn't take form responses.",
+    "notDataOut": "QRdx doesn't send data to that integration.",
+    "noOptions": "That integration has no options here.",
+    "noTestEvent": "That integration has no test event.",
+    "bulkExportShopify": "Bulk export is available for Shopify.",
+    "unknownContentType": "QRdx doesn't know that content type.",
+    "codeNotFound": "That code wasn't found.",
+    "exportFirst": "Export scans to a sheet first.",
+    "otherWorkspace": "That sheet belongs to another workspace. Switch to it, or export again here.",
+    "pickAudience": "Pick an audience.",
+    "pickAudienceAgain": "That audience can't be used. Pick it again.",
+    "pickList": "Pick a list.",
+    "eventNames": "Give each event a name of up to {max, number} characters.",
+    "syncNotOn": "The sync isn't on.",
+    "domainNotInAccount": "That domain isn't in your account.",
+    "dubLinkRequired": "Pick a Dub link first.",
+    "dubLinkInvalid": "Check the link's details and try again.",
+    "dubLinksFailed": "Couldn't load your Dub links. Try again.",
+    "dubCreateFailed": "Couldn't create the Dub link. Try again.",
+    "dubUpdateFailed": "Couldn't update the Dub link. Try again.",
+    "dubArchiveFailed": "Couldn't archive the Dub link. Try again.",
+    "dubAnalyticsFailed": "Couldn't load the link's analytics from Dub. Try again.",
+    "driveFilesFailed": "Couldn't load your Google Drive files. Try again.",
+    "provider": {
+      "unauthorized": "{name} rejected the saved credentials. Reconnect the account.",
+      "forbidden": "{name} doesn't allow this for your account or plan.",
+      "not_found": "{name} couldn't find that item.",
+      "conflict": "{name} reported a conflict.",
+      "rate_limited": "{name} is rate limiting requests. Try again in a minute.",
+      "upgrade_required": "{name} needs a paid plan for this.",
+      "bad_request": "{name} rejected the request.",
+      "server": "{name} had a server error. Try again later.",
+      "network": "{name} couldn't be reached. Check your connection and try again."
     }
   },
   "codeBuilder": {

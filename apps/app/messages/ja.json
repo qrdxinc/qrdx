@@ -2304,7 +2304,8 @@
         "searchLinks": "リンクを検索…",
         "failedToConnectDub": "Dubの連携に失敗しました",
         "dubLinkCreated": "Dubリンクを作成しました",
-        "failedToCreateDubLink": "Dubリンクを作成できませんでした"
+        "failedToCreateDubLink": "Dubリンクを作成できませんでした",
+        "couldntLoadLinks": "Dubのリンクを読み込めませんでした。もう一度お試しください。"
       },
       "emailForm": {
         "recipientEmail": "宛先のメールアドレス *",
@@ -2351,7 +2352,8 @@
         "search": "検索",
         "loadMore": "さらに読み込む",
         "searchDriveFilesAndFolders": "Driveのファイルとフォルダを検索",
-        "failedToConnectGoogleDrive": "Google ドライブに接続できませんでした"
+        "failedToConnectGoogleDrive": "Google ドライブに接続できませんでした",
+        "couldntLoadFiles": "Google Driveのファイルを読み込めませんでした。もう一度お試しください。"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google プレイスID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "アップロード中…",
         "uploadFailed": "アップロードに失敗しました。"
+      },
+      "requestErrors": {
+        "network": "QRdxに接続できませんでした。接続を確認して、もう一度お試しください。",
+        "unknown": "問題が発生しました。もう一度お試しください。"
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "同意チェックボックスにチェックを入れた人はこのリストに登録されます。Klaviyo が最初にメールでの確認を求めるかどうかは、リスト自体のオプトイン設定によって決まります。同意チェックボックスがマッピングされていないフォームでは、プロフィールの作成または更新のみが行われ、誰も登録されません。配信を解除した人が再登録されることはありません。",
           "klaviyoCustomPropertyHelp": "カスタムプロパティとして送信された質問は、そのラベル名で保存されます。そのため、後から質問名を変更すると、Klaviyo に新しいプロパティが作成されます。国際形式（+ と国番号）ではない電話番号も、カスタムプロパティとして保持されます。",
           "couldntLoadKlaviyoLists": "Klaviyo のリストを読み込めませんでした。",
-          "klaviyoListMissing": "QRdxは、この同期で使用するリストをKlaviyoアカウント内で見つけられません。Klaviyoで削除された可能性があります。別のリストを選択してから保存してください。"
+          "klaviyoListMissing": "QRdxは、この同期で使用するリストをKlaviyoアカウント内で見つけられません。Klaviyoで削除された可能性があります。別のリストを選択してから保存してください。",
+          "couldntLoad": "これらの設定を読み込めませんでした。もう一度お試しください。",
+          "couldntLoadAudiences": "Mailchimpのオーディエンスを読み込めませんでした。"
         },
         "segmentPanel": {
           "title": "Segmentに送信",
@@ -9147,6 +9155,61 @@
         "notSlack": "Slack の受信 Webhook のURL（https://hooks.slack.com/services/…）を貼り付けてください。",
         "notDiscord": "Discord の Webhook のURL（https://discord.com/api/webhooks/…）を貼り付けてください。"
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "サインアウトしています。サインインしてからもう一度お試しください。",
+    "rateLimited": "リクエストが多すぎます。しばらく待ってから、もう一度お試しください。",
+    "tooLarge": "リクエストが大きすぎます。",
+    "invalidRequest": "QRdxはこのリクエストを読み取れませんでした。ページを再読み込みして、もう一度お試しください。",
+    "unknown": "問題が発生しました。もう一度お試しください。",
+    "unknownIntegration": "その名前の連携はQRdxにありません。",
+    "notConfigured": "{name}はこのサーバーで設定されていません。",
+    "devDisabled": "接続先ツールの呼び出しは、本番環境以外ではオフになっています。試すには{variable}を設定するか、{mock}を付けてページを開き、サンプルデータを使ってください。",
+    "confirmFirst": "先に本人確認をしてから、もう一度お試しください。",
+    "connectFailed": "{name}の接続を開始できませんでした。もう一度お試しください。",
+    "statusFailed": "接続を確認できませんでした。もう一度お試しください。",
+    "disconnectFailed": "{name}の接続を解除できませんでした。もう一度お試しください。",
+    "notConnected": "{name}は接続されていません。",
+    "reconnect": "設定 → 連携で{name}を再接続してください。",
+    "connectFirst": "先にアカウントを接続してください。",
+    "reconnectFirst": "先にアカウントを再接続してください。",
+    "notContentSource": "この連携ではコンテンツを取り込めません。",
+    "notShortLink": "この連携では短縮リンクを作成できません。",
+    "notFilePicker": "この連携ではファイルを選択できません。",
+    "notResponseSink": "この連携ではフォームの回答を受け取れません。",
+    "notDataOut": "QRdxはこの連携にデータを送信しません。",
+    "noOptions": "この連携には、ここで選べる項目がありません。",
+    "noTestEvent": "この連携にはテストイベントがありません。",
+    "bulkExportShopify": "一括エクスポートはShopifyで利用できます。",
+    "unknownContentType": "QRdxはそのコンテンツタイプを認識できません。",
+    "codeNotFound": "そのコードは見つかりませんでした。",
+    "exportFirst": "先にスキャンをシートにエクスポートしてください。",
+    "otherWorkspace": "そのシートは別のワークスペースのものです。そちらに切り替えるか、ここでもう一度エクスポートしてください。",
+    "pickAudience": "オーディエンスを選択してください。",
+    "pickAudienceAgain": "そのオーディエンスは使用できません。もう一度選択してください。",
+    "pickList": "リストを選択してください。",
+    "eventNames": "各イベントの名前は {max, number} 文字以内で入力してください。",
+    "syncNotOn": "同期はオンになっていません。",
+    "domainNotInAccount": "そのドメインはアカウントにありません。",
+    "dubLinkRequired": "先に Dub のリンクを選択してください。",
+    "dubLinkInvalid": "リンクの詳細を確認して、もう一度お試しください。",
+    "dubLinksFailed": "Dub のリンクを読み込めませんでした。もう一度お試しください。",
+    "dubCreateFailed": "Dub のリンクを作成できませんでした。もう一度お試しください。",
+    "dubUpdateFailed": "Dub のリンクを更新できませんでした。もう一度お試しください。",
+    "dubArchiveFailed": "Dub のリンクをアーカイブできませんでした。もう一度お試しください。",
+    "dubAnalyticsFailed": "Dub からリンクのアナリティクスを読み込めませんでした。もう一度お試しください。",
+    "driveFilesFailed": "Google ドライブのファイルを読み込めませんでした。もう一度お試しください。",
+    "provider": {
+      "unauthorized": "{name} が保存済みの認証情報を拒否しました。アカウントを再接続してください。",
+      "forbidden": "{name} では、お使いのアカウントまたはプランでこの操作は許可されていません。",
+      "not_found": "{name} でその項目が見つかりませんでした。",
+      "conflict": "{name} が競合を報告しました。",
+      "rate_limited": "{name} がリクエストを制限しています。1分ほどしてからもう一度お試しください。",
+      "upgrade_required": "{name} でこの操作を行うには有料プランが必要です。",
+      "bad_request": "{name} がリクエストを拒否しました。",
+      "server": "{name} でサーバーエラーが発生しました。しばらくしてからもう一度お試しください。",
+      "network": "{name} に接続できませんでした。接続状況を確認して、もう一度お試しください。"
     }
   },
   "codeBuilder": {

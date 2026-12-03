@@ -7,6 +7,7 @@ import {
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { env } from "@/env";
+import { saidJson } from "@/lib/integrations-api-text";
 
 const MAX_PAGE_SIZE = 100;
 
@@ -55,7 +56,7 @@ async function getActiveDriveClient() {
 
   if (!session?.user?.id) {
     return {
-      error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
+      error: await saidJson(401, undefined, "signedOut"),
     };
   }
 
@@ -67,10 +68,9 @@ async function getActiveDriveClient() {
 
   if (integration?.status !== "active") {
     return {
-      error: NextResponse.json(
-        { error: "Google Drive integration not connected" },
-        { status: 404 },
-      ),
+      error: await saidJson(404, undefined, "notConnected", {
+        name: "Google Drive",
+      }),
     };
   }
 
@@ -104,9 +104,6 @@ export async function GET(request: Request) {
     return NextResponse.json(result);
   } catch (error) {
     console.error("Error fetching Google Drive files:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch Google Drive files" },
-      { status: 500 },
-    );
+    return await saidJson(500, undefined, "driveFilesFailed");
   }
 }

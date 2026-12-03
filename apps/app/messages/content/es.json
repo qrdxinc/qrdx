@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "Crea o actualiza un perfil de Klaviyo por cada respuesta de formulario en tus páginas alojadas y suscribe a una lista a las personas que dan su consentimiento",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "Perfiles identificados por correo electrónico: sin perfiles duplicados",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "Solo se suscribe a quien marca la casilla de consentimiento; se aplica la configuración de doble confirmación de la propia lista",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "Nunca vuelve a suscribir a quien se dio de baja",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "Cualquier pregunta como propiedad personalizada, con el nombre de su etiqueta",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "Respuestas de formulario a perfiles",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "Cada respuesta nueva crea un perfil, o actualiza el perfil con el mismo correo electrónico, con las preguntas que asignes. Las personas que marcan la casilla de consentimiento también se suscriben a la lista que elijas.",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "Añade o actualiza miembros de una audiencia de Mailchimp a partir de las respuestas de formularios, con etiquetas y consentimiento",
@@ -3676,12 +3718,6 @@
     "text": "Consentimiento: suscrito solo si la casilla está marcada; si no, doble confirmación",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "Nunca vuelve a suscribir a quien se dio de baja",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",

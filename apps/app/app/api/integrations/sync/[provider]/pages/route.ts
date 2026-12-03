@@ -1,11 +1,8 @@
 import { z } from "zod";
 import { providerReadLimiter } from "@/lib/connected-accounts/server";
 import { listFormPages } from "@/lib/data-connections/data";
-import {
-  dataErrorResponse,
-  jsonError,
-  requireUser,
-} from "@/lib/data-connections/http";
+import { dataErrorResponse, requireUser } from "@/lib/data-connections/http";
+import { saidJson } from "@/lib/integrations-api-text";
 import { parseWithSchema } from "@/lib/request-guards";
 import { getActiveScope } from "@/lib/scope";
 
@@ -36,7 +33,7 @@ const querySchema = z.object({
 export async function GET(request: Request, context: RouteContext) {
   const { provider } = await context.params;
   if (!RESPONSE_SINKS.has(provider)) {
-    return jsonError(404, "NOT_FOUND", "Not a form-response integration.");
+    return await saidJson(404, "NOT_FOUND", "notResponseSink");
   }
   const user = await requireUser(
     providerReadLimiter,

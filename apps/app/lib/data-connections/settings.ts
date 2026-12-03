@@ -35,6 +35,7 @@ import {
   createSegmentClient,
   normalizeSegmentEventName,
   readSegmentSettings,
+  SEGMENT_EVENT_NAME_MAX,
   type SegmentRegion,
   sendSegmentTestEvent,
 } from "@repo/integrations/src/integrations/segment";
@@ -46,7 +47,7 @@ import {
 } from "@repo/integrations/src/sinks/state";
 import { and, eq, sql } from "drizzle-orm";
 import { getInboxPage } from "@/app/api/forms/_lib/responses";
-import { HttpError } from "@/lib/error-response";
+import { SaidError } from "@/lib/integrations-api-text";
 import type { ActiveScope } from "@/lib/scope";
 import {
   findScopedCode,
@@ -72,10 +73,10 @@ const EXPORT_PAGE = 5000;
 async function requireConnection(userId: string, provider: string) {
   const connection = await getFreshConnection(userId, provider);
   if (!connection) {
-    throw new HttpError(404, "NOT_CONNECTED", "Connect the account first.");
+    throw new SaidError(404, "NOT_CONNECTED", "connectFirst");
   }
   if (connection.status !== "active") {
-    throw new HttpError(409, "RECONNECT", "Reconnect the account first.");
+    throw new SaidError(409, "RECONNECT", "reconnectFirst");
   }
   return connection;
 }
@@ -132,7 +133,7 @@ export async function exportScansToSheet(
   if (!dataCallsAllowed()) throw devDisabled();
   const connection = await requireConnection(scope.userId, "google-sheets");
   const code = codeId ? await findScopedCode(scope, codeId) : null;
-  if (codeId && !code) throw new HttpError(404, "NOT_FOUND", "Code not found");
+  if (codeId && !code) throw new SaidError(404, "NOT_FOUND", "codeNotFound");
   const label = code ? codeLabel(code) : "All codes";
   const client = createGoogleSheetsClient(connection.accessToken);
   const sheet = await client.createSpreadsheet({
@@ -244,14 +245,10 @@ export async function setSheetSync(
       | undefined
   )?.lastExport;
   if (!lastExport) {
-    throw new HttpError(400, "NO_EXPORT", "Export scans to a sheet first.");
+    throw new SaidError(400, "NO_EXPORT", "exportFirst");
   }
   if (lastExport.organizationId !== scope.organizationId) {
-    throw new HttpError(
-      409,
-      "OTHER_WORKSPACE",
-      "That sheet belongs to another workspace. Switch to it, or export again here.",
-    );
+    throw new SaidError(409, "OTHER_WORKSPACE", "otherWorkspace");
   }
   const target: SheetSyncTarget = {
     spreadsheetId: lastExport.spreadsheetId,
@@ -316,7 +313,7 @@ export async function saveResponseSink(
   const patch: Record<string, unknown> = { pageIds, forms: input.forms };
   if (provider === "mailchimp") {
     if (!input.audienceId) {
-      throw new HttpError(400, "VALIDATION_ERROR", "Pick an audience.");
+      throw new SaidError(400, "VALIDATION_ERROR", "pickAudience");
     }
     patch.audienceId = input.audienceId;
     patch.tags = input.tags ?? [];
@@ -333,7 +330,7 @@ export async function saveResponseSink(
   if (provider === "pipedrive") patch.createLead = input.createLead === true;
   if (provider === "klaviyo") {
     if (!(input.listId && KLAVIYO_LIST_ID.test(input.listId))) {
-      throw new HttpError(400, "VALIDATION_ERROR", "Pick a list.");
+      throw new SaidError(400, "VALIDATION_ERROR", "pickList");
     }
     patch.listId = input.listId;
   }
@@ -400,11 +397,9 @@ export async function saveSegmentSink(
   const scanEvent = normalizeSegmentEventName(input.scans.event);
   const responseEvent = normalizeSegmentEventName(input.responses.event);
   if (!(scanEvent && responseEvent)) {
-    throw new HttpError(
-      400,
-      "VALIDATION_ERROR",
-      "Give each event a name of up to 200 characters.",
-    );
+    throw new SaidError(400, "VALIDATION_ERROR", "eventNames", {
+      max: SEGMENT_EVENT_NAME_MAX,
+    });
   }
   const states: Partial<Record<SyncStateKey, SyncState | typeof OFF>> = {};
   for (const slot of SINK_STREAMS.segment) {
@@ -462,7 +457,7 @@ export async function retrySync(
     : undefined;
   const state = slot ? readSyncState(connection.metadata?.[slot.key]) : null;
   if (!(slot && state)) {
-    throw new HttpError(400, "NOT_ENABLED", "The sync isn't on.");
+    throw new SaidError(400, "NOT_ENABLED", "syncNotOn");
   }
   await writeSyncState(
     connection.id,

@@ -2304,7 +2304,8 @@
         "searchLinks": "搜索链接…",
         "failedToConnectDub": "连接 Dub 失败",
         "dubLinkCreated": "Dub 链接已创建",
-        "failedToCreateDubLink": "创建 Dub 链接失败"
+        "failedToCreateDubLink": "创建 Dub 链接失败",
+        "couldntLoadLinks": "无法加载您的 Dub 链接，请重试。"
       },
       "emailForm": {
         "recipientEmail": "收件人邮箱 *",
@@ -2351,7 +2352,8 @@
         "search": "搜索",
         "loadMore": "加载更多",
         "searchDriveFilesAndFolders": "搜索 Drive 文件和文件夹",
-        "failedToConnectGoogleDrive": "无法连接 Google Drive"
+        "failedToConnectGoogleDrive": "无法连接 Google Drive",
+        "couldntLoadFiles": "无法加载您的 Google Drive 文件，请重试。"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "正在上传…",
         "uploadFailed": "上传失败。"
+      },
+      "requestErrors": {
+        "network": "无法连接到 QRdx，请检查网络连接后重试。",
+        "unknown": "出了点问题，请重试。"
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "勾选同意复选框的用户会被订阅到此列表，而 Klaviyo 是否先要求他们通过电子邮件确认，则由该列表自身的订阅确认设置决定。未映射同意复选框的表单只会创建或更新用户档案，不会订阅任何人。已退订的用户不会被重新订阅。",
           "klaviyoCustomPropertyHelp": "以自定义属性发送的问题会以其标签命名，因此之后重命名该问题，会在 Klaviyo 中产生一个新属性。不是国际格式（以 + 和国家/地区区号开头）的电话号码，也会保存为自定义属性。",
           "couldntLoadKlaviyoLists": "无法加载你的 Klaviyo 列表。",
-          "klaviyoListMissing": "QRdx 在你的 Klaviyo 账户中找不到此同步所使用的列表。该列表可能已在 Klaviyo 中被删除：请选择其他列表，然后保存。"
+          "klaviyoListMissing": "QRdx 在你的 Klaviyo 账户中找不到此同步所使用的列表。该列表可能已在 Klaviyo 中被删除：请选择其他列表，然后保存。",
+          "couldntLoad": "无法加载这些设置，请重试。",
+          "couldntLoadAudiences": "无法加载你的 Mailchimp 受众列表。"
         },
         "segmentPanel": {
           "title": "发送到 Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "请粘贴 Slack 传入 Webhook 的 URL（https://hooks.slack.com/services/…）。",
         "notDiscord": "请粘贴 Discord Webhook 的 URL（https://discord.com/api/webhooks/…）。"
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "你已退出登录。请登录后重试。",
+    "rateLimited": "请求过于频繁。请稍等片刻，然后重试。",
+    "tooLarge": "该请求过大。",
+    "invalidRequest": "QRdx 无法读取该请求。请刷新页面后重试。",
+    "unknown": "出了点问题，请重试。",
+    "unknownIntegration": "QRdx 没有该名称的集成。",
+    "notConfigured": "此服务器尚未设置 {name}。",
+    "devDisabled": "在非生产环境中，对已连接工具的调用处于关闭状态。设置 {variable} 即可尝试，或使用 {mock} 打开页面查看示例数据。",
+    "confirmFirst": "请先确认是你本人操作，然后重试。",
+    "connectFailed": "无法开始连接 {name}，请重试。",
+    "statusFailed": "无法检查连接状态，请重试。",
+    "disconnectFailed": "无法断开 {name}，请重试。",
+    "notConnected": "{name} 未连接。",
+    "reconnect": "请在“设置 → 集成”中重新连接 {name}。",
+    "connectFirst": "请先连接该账户。",
+    "reconnectFirst": "请先重新连接该账户。",
+    "notContentSource": "该集成不提供内容导入。",
+    "notShortLink": "该集成不能生成短链接。",
+    "notFilePicker": "该集成不能选择文件。",
+    "notResponseSink": "该集成不接收表单回复。",
+    "notDataOut": "QRdx 不会向该集成发送数据。",
+    "noOptions": "该集成在此没有可选项。",
+    "noTestEvent": "该集成没有测试事件。",
+    "bulkExportShopify": "批量导出仅适用于 Shopify。",
+    "unknownContentType": "QRdx 无法识别该内容类型。",
+    "codeNotFound": "未找到该二维码。",
+    "exportFirst": "请先将扫描数据导出到表格。",
+    "otherWorkspace": "该表格属于另一个工作区。请切换到该工作区，或在此重新导出。",
+    "pickAudience": "请选择受众。",
+    "pickAudienceAgain": "该受众无法使用，请重新选择。",
+    "pickList": "请选择列表。",
+    "eventNames": "请为每个事件设置名称，最多 {max, number} 个字符。",
+    "syncNotOn": "同步未开启。",
+    "domainNotInAccount": "该域名不在您的账户中。",
+    "dubLinkRequired": "请先选择一个 Dub 链接。",
+    "dubLinkInvalid": "请检查链接的详细信息后重试。",
+    "dubLinksFailed": "无法加载您的 Dub 链接，请重试。",
+    "dubCreateFailed": "无法创建 Dub 链接，请重试。",
+    "dubUpdateFailed": "无法更新 Dub 链接，请重试。",
+    "dubArchiveFailed": "无法归档 Dub 链接，请重试。",
+    "dubAnalyticsFailed": "无法从 Dub 加载该链接的分析数据，请重试。",
+    "driveFilesFailed": "无法加载您的 Google Drive 文件，请重试。",
+    "provider": {
+      "unauthorized": "{name} 拒绝了已保存的凭据，请重新连接账户。",
+      "forbidden": "{name} 不允许您的账户或套餐执行此操作。",
+      "not_found": "{name} 找不到该项目。",
+      "conflict": "{name} 报告了冲突。",
+      "rate_limited": "{name} 正在限制请求频率，请一分钟后重试。",
+      "upgrade_required": "此操作需要 {name} 的付费套餐。",
+      "bad_request": "{name} 拒绝了该请求。",
+      "server": "{name} 出现服务器错误，请稍后重试。",
+      "network": "无法连接到 {name}，请检查网络连接后重试。"
     }
   },
   "codeBuilder": {

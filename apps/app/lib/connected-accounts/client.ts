@@ -10,6 +10,7 @@ import type {
   ShortLinkPage,
 } from "@repo/integrations";
 import { apiFetch } from "@/lib/api-fetch";
+import { requestErrorText, withPageLocale } from "@/lib/i18n/page-locale";
 import {
   isIntegrationsMock,
   MOCK_DOMAINS,
@@ -43,18 +44,20 @@ export class ConnectedAccountError extends Error {
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await apiFetch(url, init);
+    // The server words its errors in the page's language
+    response = await apiFetch(url, {
+      ...init,
+      headers: withPageLocale(init?.headers),
+    });
   } catch (error) {
     if (error instanceof Error && error.name === "UnauthorizedError")
       throw error;
-    throw new ConnectedAccountError(
-      "Couldn't reach QRdx. Check your connection and try again.",
-    );
+    throw new ConnectedAccountError(requestErrorText("network"));
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
     throw new ConnectedAccountError(
-      body?.error ?? "Something went wrong. Try again.",
+      body?.error ?? requestErrorText("unknown"),
       body?.code,
     );
   }

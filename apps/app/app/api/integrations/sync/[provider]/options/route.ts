@@ -1,15 +1,12 @@
 import { z } from "zod";
 import { providerReadLimiter } from "@/lib/connected-accounts/server";
-import {
-  dataErrorResponse,
-  jsonError,
-  requireUser,
-} from "@/lib/data-connections/http";
+import { dataErrorResponse, requireUser } from "@/lib/data-connections/http";
 import {
   listKlaviyoLists,
   listMailchimpAudiences,
   listMailchimpMergeFields,
 } from "@/lib/data-connections/settings";
+import { saidJson } from "@/lib/integrations-api-text";
 
 type RouteContext = { params: Promise<{ provider: string }> };
 
@@ -24,7 +21,7 @@ export async function GET(request: Request, context: RouteContext) {
   const { provider } = await context.params;
   if (provider === "klaviyo") return klaviyoOptions();
   if (provider !== "mailchimp") {
-    return jsonError(404, "NOT_FOUND", "No options for this integration.");
+    return await saidJson(404, "NOT_FOUND", "noOptions");
   }
   const user = await requireUser(
     providerReadLimiter,
@@ -36,7 +33,7 @@ export async function GET(request: Request, context: RouteContext) {
     if (audience) {
       const parsed = audienceSchema.safeParse(audience);
       if (!parsed.success) {
-        return jsonError(400, "VALIDATION_ERROR", "Invalid audience");
+        return await saidJson(400, "VALIDATION_ERROR", "pickAudienceAgain");
       }
       return Response.json({
         mergeFields: await listMailchimpMergeFields(user.userId, parsed.data),

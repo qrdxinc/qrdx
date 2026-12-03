@@ -2304,7 +2304,8 @@
         "searchLinks": "ค้นหาลิงก์…",
         "failedToConnectDub": "เชื่อมต่อ Dub ไม่สำเร็จ",
         "dubLinkCreated": "สร้างลิงก์ Dub แล้ว",
-        "failedToCreateDubLink": "สร้างลิงก์ Dub ไม่สำเร็จ"
+        "failedToCreateDubLink": "สร้างลิงก์ Dub ไม่สำเร็จ",
+        "couldntLoadLinks": "ไม่สามารถโหลดลิงก์ Dub ของคุณได้ โปรดลองอีกครั้ง"
       },
       "emailForm": {
         "recipientEmail": "อีเมลผู้รับ *",
@@ -2351,7 +2352,8 @@
         "search": "ค้นหา",
         "loadMore": "โหลดเพิ่มเติม",
         "searchDriveFilesAndFolders": "ค้นหาไฟล์และโฟลเดอร์ใน Drive",
-        "failedToConnectGoogleDrive": "เชื่อมต่อ Google Drive ไม่สำเร็จ"
+        "failedToConnectGoogleDrive": "เชื่อมต่อ Google Drive ไม่สำเร็จ",
+        "couldntLoadFiles": "ไม่สามารถโหลดไฟล์ Google Drive ของคุณได้ โปรดลองอีกครั้ง"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "กำลังอัปโหลด…",
         "uploadFailed": "อัปโหลดไม่สำเร็จ"
+      },
+      "requestErrors": {
+        "network": "ไม่สามารถเชื่อมต่อกับ QRdx ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
+        "unknown": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "ผู้ที่ติ๊กช่องยินยอมจะถูกสมัครรับข้อมูลในรายชื่อนี้ และการตั้งค่า opt-in ของรายชื่อจะกำหนดว่า Klaviyo จะขอให้ยืนยันทางอีเมลก่อนหรือไม่ ฟอร์มที่ไม่ได้จับคู่ช่องยินยอมจะสร้างหรืออัปเดตโปรไฟล์เท่านั้น และไม่สมัครรับข้อมูลให้ใคร ผู้ที่เคยยกเลิกการสมัครจะไม่ถูกสมัครใหม่",
           "klaviyoCustomPropertyHelp": "คำถามที่ส่งเป็น custom property จะใช้ป้ายชื่อของคำถามเป็นชื่อ ดังนั้นหากเปลี่ยนชื่อคำถามภายหลัง Klaviyo จะสร้าง property ใหม่ เบอร์โทรศัพท์ที่ไม่อยู่ในรูปแบบสากล (เครื่องหมาย + และรหัสประเทศ) จะถูกเก็บเป็น custom property เช่นกัน",
           "couldntLoadKlaviyoLists": "โหลดรายชื่อ Klaviyo ของคุณไม่ได้",
-          "klaviyoListMissing": "QRdx ไม่พบรายการที่การซิงค์นี้ใช้ในบัญชี Klaviyo ของคุณ รายการอาจถูกลบใน Klaviyo โปรดเลือกรายการอื่น แล้วกดบันทึก"
+          "klaviyoListMissing": "QRdx ไม่พบรายการที่การซิงค์นี้ใช้ในบัญชี Klaviyo ของคุณ รายการอาจถูกลบใน Klaviyo โปรดเลือกรายการอื่น แล้วกดบันทึก",
+          "couldntLoad": "ไม่สามารถโหลดการตั้งค่าเหล่านี้ได้ โปรดลองอีกครั้ง",
+          "couldntLoadAudiences": "ไม่สามารถโหลดออเดียนซ์ Mailchimp ของคุณได้"
         },
         "segmentPanel": {
           "title": "ส่งไปยัง Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "วาง URL ของ Incoming Webhook จาก Slack (https://hooks.slack.com/services/…)",
         "notDiscord": "วาง URL ของ Webhook จาก Discord (https://discord.com/api/webhooks/…)"
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "คุณออกจากระบบแล้ว กรุณาเข้าสู่ระบบแล้วลองอีกครั้ง",
+    "rateLimited": "มีคำขอมากเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง",
+    "tooLarge": "คำขอนี้มีขนาดใหญ่เกินไป",
+    "invalidRequest": "QRdx อ่านคำขอนี้ไม่ได้ โปรดโหลดหน้าเว็บใหม่แล้วลองอีกครั้ง",
+    "unknown": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
+    "unknownIntegration": "QRdx ไม่มีการเชื่อมต่อที่ใช้ชื่อนี้",
+    "notConfigured": "ยังไม่ได้ตั้งค่า {name} บนเซิร์ฟเวอร์นี้",
+    "devDisabled": "การเรียกใช้เครื่องมือที่เชื่อมต่อถูกปิดไว้นอกสภาพแวดล้อม production ตั้งค่า {variable} เพื่อลองใช้ หรือเปิดหน้านี้ด้วย {mock} เพื่อดูข้อมูลตัวอย่าง",
+    "confirmFirst": "โปรดยืนยันตัวตนก่อน แล้วลองอีกครั้ง",
+    "connectFailed": "เริ่มเชื่อมต่อ {name} ไม่ได้ โปรดลองอีกครั้ง",
+    "statusFailed": "ตรวจสอบการเชื่อมต่อไม่ได้ โปรดลองอีกครั้ง",
+    "disconnectFailed": "ยกเลิกการเชื่อมต่อ {name} ไม่ได้ โปรดลองอีกครั้ง",
+    "notConnected": "ยังไม่ได้เชื่อมต่อ {name}",
+    "reconnect": "เชื่อมต่อ {name} ใหม่ได้ที่ การตั้งค่า → การเชื่อมต่อ",
+    "connectFirst": "โปรดเชื่อมต่อบัญชีก่อน",
+    "reconnectFirst": "โปรดเชื่อมต่อบัญชีใหม่ก่อน",
+    "notContentSource": "การเชื่อมต่อนี้ไม่ได้นำเข้าเนื้อหา",
+    "notShortLink": "การเชื่อมต่อนี้ไม่ได้สร้างลิงก์สั้น",
+    "notFilePicker": "การเชื่อมต่อนี้ไม่ได้เลือกไฟล์",
+    "notResponseSink": "การเชื่อมต่อนี้ไม่รับคำตอบจากแบบฟอร์ม",
+    "notDataOut": "QRdx ไม่ส่งข้อมูลไปยังการเชื่อมต่อนี้",
+    "noOptions": "การเชื่อมต่อนี้ไม่มีตัวเลือกในส่วนนี้",
+    "noTestEvent": "การเชื่อมต่อนี้ไม่มีเหตุการณ์ทดสอบ",
+    "bulkExportShopify": "ส่งออกแบบกลุ่มได้เฉพาะ Shopify",
+    "unknownContentType": "QRdx ไม่รู้จักประเภทเนื้อหานี้",
+    "codeNotFound": "ไม่พบโค้ดนี้",
+    "exportFirst": "โปรดส่งออกการสแกนไปยังชีตก่อน",
+    "otherWorkspace": "ชีตนี้เป็นของเวิร์กสเปซอื่น โปรดสลับไปยังเวิร์กสเปซนั้น หรือส่งออกใหม่ที่นี่",
+    "pickAudience": "โปรดเลือกกลุ่มเป้าหมาย",
+    "pickAudienceAgain": "ใช้กลุ่มเป้าหมายนี้ไม่ได้ โปรดเลือกใหม่อีกครั้ง",
+    "pickList": "เลือกรายการ",
+    "eventNames": "ตั้งชื่ออีเวนต์แต่ละรายการให้ยาวไม่เกิน {max, number} ตัวอักษร",
+    "syncNotOn": "ยังไม่ได้เปิดการซิงก์",
+    "domainNotInAccount": "โดเมนนี้ไม่ได้อยู่ในบัญชีของคุณ",
+    "dubLinkRequired": "เลือกลิงก์ Dub ก่อน",
+    "dubLinkInvalid": "ตรวจสอบรายละเอียดของลิงก์แล้วลองอีกครั้ง",
+    "dubLinksFailed": "โหลดลิงก์ Dub ของคุณไม่สำเร็จ ลองอีกครั้ง",
+    "dubCreateFailed": "สร้างลิงก์ Dub ไม่สำเร็จ ลองอีกครั้ง",
+    "dubUpdateFailed": "อัปเดตลิงก์ Dub ไม่สำเร็จ ลองอีกครั้ง",
+    "dubArchiveFailed": "เก็บลิงก์ Dub เข้าที่เก็บถาวรไม่สำเร็จ ลองอีกครั้ง",
+    "dubAnalyticsFailed": "โหลดข้อมูลวิเคราะห์ของลิงก์จาก Dub ไม่สำเร็จ ลองอีกครั้ง",
+    "driveFilesFailed": "โหลดไฟล์ Google Drive ของคุณไม่สำเร็จ ลองอีกครั้ง",
+    "provider": {
+      "unauthorized": "{name} ปฏิเสธข้อมูลรับรองที่บันทึกไว้ กรุณาเชื่อมต่อบัญชีอีกครั้ง",
+      "forbidden": "{name} ไม่อนุญาตให้ทำสิ่งนี้กับบัญชีหรือแพ็กเกจของคุณ",
+      "not_found": "{name} ไม่พบรายการนั้น",
+      "conflict": "{name} แจ้งว่ามีข้อขัดแย้ง",
+      "rate_limited": "{name} จำกัดจำนวนคำขอ ลองอีกครั้งในอีกสักครู่",
+      "upgrade_required": "{name} ต้องใช้แพ็กเกจแบบชำระเงินสำหรับสิ่งนี้",
+      "bad_request": "{name} ปฏิเสธคำขอ",
+      "server": "เซิร์ฟเวอร์ของ {name} เกิดข้อผิดพลาด ลองอีกครั้งภายหลัง",
+      "network": "เชื่อมต่อ {name} ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง"
     }
   },
   "codeBuilder": {

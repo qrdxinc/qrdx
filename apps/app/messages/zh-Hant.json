@@ -2304,7 +2304,8 @@
         "searchLinks": "搜尋連結…",
         "failedToConnectDub": "無法連結 Dub",
         "dubLinkCreated": "已建立 Dub 連結",
-        "failedToCreateDubLink": "無法建立 Dub 連結"
+        "failedToCreateDubLink": "無法建立 Dub 連結",
+        "couldntLoadLinks": "無法載入您的 Dub 連結。請再試一次。"
       },
       "emailForm": {
         "recipientEmail": "收件者電子郵件 *",
@@ -2351,7 +2352,8 @@
         "search": "搜尋",
         "loadMore": "載入更多",
         "searchDriveFilesAndFolders": "搜尋 Drive 檔案和資料夾",
-        "failedToConnectGoogleDrive": "無法連結 Google Drive"
+        "failedToConnectGoogleDrive": "無法連結 Google Drive",
+        "couldntLoadFiles": "無法載入您的 Google Drive 檔案。請再試一次。"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "上傳中…",
         "uploadFailed": "上傳失敗。"
+      },
+      "requestErrors": {
+        "network": "無法連線至 QRdx。請檢查網路連線後再試一次。",
+        "unknown": "發生錯誤。請再試一次。"
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "勾選同意核取方塊的人會訂閱此清單，而清單本身的訂閱確認設定，會決定 Klaviyo 是否先請他們透過電子郵件確認。未對應同意核取方塊的表單只會建立或更新個人檔案，不會讓任何人訂閱。已取消訂閱的人不會被重新訂閱。",
           "klaviyoCustomPropertyHelp": "以自訂屬性傳送的問題會以其標籤命名，因此之後重新命名問題，會在 Klaviyo 中建立新的屬性。不是國際格式（+ 加國碼）的電話號碼，也會保留為自訂屬性。",
           "couldntLoadKlaviyoLists": "無法載入你的 Klaviyo 清單。",
-          "klaviyoListMissing": "QRdx 在你的 Klaviyo 帳號中找不到此同步所使用的名單。該名單可能已在 Klaviyo 中被刪除：請選擇其他名單，然後儲存。"
+          "klaviyoListMissing": "QRdx 在你的 Klaviyo 帳號中找不到此同步所使用的名單。該名單可能已在 Klaviyo 中被刪除：請選擇其他名單，然後儲存。",
+          "couldntLoad": "無法載入這些設定，請再試一次。",
+          "couldntLoadAudiences": "無法載入你的 Mailchimp 受眾。"
         },
         "segmentPanel": {
           "title": "傳送到 Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "請貼上 Slack 的 Incoming Webhook 網址（https://hooks.slack.com/services/…）。",
         "notDiscord": "請貼上 Discord 的 Webhook 網址（https://discord.com/api/webhooks/…）。"
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "你已登出。請重新登入後再試一次。",
+    "rateLimited": "請求次數過多。請稍候片刻後再試一次。",
+    "tooLarge": "該請求過大。",
+    "invalidRequest": "QRdx 無法讀取該請求。請重新載入頁面後再試一次。",
+    "unknown": "發生錯誤。請再試一次。",
+    "unknownIntegration": "QRdx 沒有該名稱的整合。",
+    "notConfigured": "此伺服器尚未設定 {name}。",
+    "devDisabled": "在非正式環境中，與已連結工具的呼叫處於關閉狀態。請設定 {variable} 以進行測試，或以 {mock} 開啟頁面來使用範例資料。",
+    "confirmFirst": "請先確認是你本人，然後再試一次。",
+    "connectFailed": "無法開始連結 {name}。請再試一次。",
+    "statusFailed": "無法檢查連線狀態。請再試一次。",
+    "disconnectFailed": "無法中斷 {name} 的連結。請再試一次。",
+    "notConnected": "尚未連結 {name}。",
+    "reconnect": "請前往「設定 → 整合」重新連結 {name}。",
+    "connectFirst": "請先連結帳號。",
+    "reconnectFirst": "請先重新連結帳號。",
+    "notContentSource": "該整合不會匯入內容。",
+    "notShortLink": "該整合不會建立短連結。",
+    "notFilePicker": "該整合無法選取檔案。",
+    "notResponseSink": "該整合不接收表單回應。",
+    "notDataOut": "QRdx 不會向該整合傳送資料。",
+    "noOptions": "該整合在此沒有可用選項。",
+    "noTestEvent": "該整合沒有測試事件。",
+    "bulkExportShopify": "Shopify 可使用批次匯出。",
+    "unknownContentType": "QRdx 無法辨識該內容類型。",
+    "codeNotFound": "找不到該 QR 碼。",
+    "exportFirst": "請先將掃描紀錄匯出到試算表。",
+    "otherWorkspace": "該試算表屬於另一個工作區。請切換到該工作區，或在這裡重新匯出。",
+    "pickAudience": "請選擇受眾。",
+    "pickAudienceAgain": "無法使用該受眾。請重新選擇。",
+    "pickList": "請選擇一個清單。",
+    "eventNames": "每個事件的名稱最多可輸入 {max, number} 個字元。",
+    "syncNotOn": "同步功能尚未開啟。",
+    "domainNotInAccount": "該網域不在你的帳號中。",
+    "dubLinkRequired": "請先選擇一個 Dub 連結。",
+    "dubLinkInvalid": "請檢查連結的詳細資料，然後再試一次。",
+    "dubLinksFailed": "無法載入你的 Dub 連結，請再試一次。",
+    "dubCreateFailed": "無法建立 Dub 連結，請再試一次。",
+    "dubUpdateFailed": "無法更新 Dub 連結，請再試一次。",
+    "dubArchiveFailed": "無法封存 Dub 連結，請再試一次。",
+    "dubAnalyticsFailed": "無法從 Dub 載入該連結的分析資料，請再試一次。",
+    "driveFilesFailed": "無法載入你的 Google Drive 檔案，請再試一次。",
+    "provider": {
+      "unauthorized": "{name} 拒絕了已儲存的憑證，請重新連結帳號。",
+      "forbidden": "{name} 不允許你的帳號或方案執行此操作。",
+      "not_found": "{name} 找不到該項目。",
+      "conflict": "{name} 回報發生衝突。",
+      "rate_limited": "{name} 正在限制請求頻率，請於一分鐘後再試一次。",
+      "upgrade_required": "{name} 需要付費方案才能執行此操作。",
+      "bad_request": "{name} 拒絕了此請求。",
+      "server": "{name} 發生伺服器錯誤，請稍後再試。",
+      "network": "無法連線到 {name}，請檢查你的網路連線後再試一次。"
     }
   },
   "codeBuilder": {

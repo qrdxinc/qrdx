@@ -3,6 +3,7 @@ import { pickMessages } from "@repo/i18n/messages";
 import { cookies } from "next/headers";
 import { createTranslator, NextIntlClientProvider } from "next-intl";
 import { ClientContent } from "@/components/i18n/client-content";
+import { RequestLanguage } from "@/components/i18n/request-language";
 import { PlaygroundShell } from "@/components/playground/playground-shell";
 import { EDITOR_CONTENT, EDITOR_CONTENT_RULES } from "@/lib/i18n/content-rules";
 import { loadMessages } from "@/lib/i18n/messages";
@@ -25,6 +26,7 @@ export default async function SharedThemeLayout({
       locale={locale}
       messages={pickMessages(messages, PLAYGROUND_NAMESPACES)}
     >
+      <RequestLanguage />
       <ClientContent
         data={EDITOR_CONTENT}
         locale={locale}

@@ -2304,7 +2304,8 @@
         "searchLinks": "بحث في الروابط…",
         "failedToConnectDub": "تعذّر ربط Dub",
         "dubLinkCreated": "تم إنشاء رابط Dub",
-        "failedToCreateDubLink": "تعذّر إنشاء رابط Dub"
+        "failedToCreateDubLink": "تعذّر إنشاء رابط Dub",
+        "couldntLoadLinks": "تعذّر تحميل روابط Dub الخاصة بك. حاول مرة أخرى."
       },
       "emailForm": {
         "recipientEmail": "البريد الإلكتروني للمستلم *",
@@ -2351,7 +2352,8 @@
         "search": "بحث",
         "loadMore": "عرض المزيد",
         "searchDriveFilesAndFolders": "البحث في ملفات Drive ومجلداته",
-        "failedToConnectGoogleDrive": "تعذّر ربط Google Drive"
+        "failedToConnectGoogleDrive": "تعذّر ربط Google Drive",
+        "couldntLoadFiles": "تعذّر تحميل ملفات Google Drive الخاصة بك. حاول مرة أخرى."
       },
       "googleReviewForm": {
         "googlePlaceId": "معرّف مكان Google *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "جارٍ الرفع…",
         "uploadFailed": "تعذّر الرفع."
+      },
+      "requestErrors": {
+        "network": "تعذّر الاتصال بـ QRdx. تحقق من اتصالك وحاول مرة أخرى.",
+        "unknown": "حدث خطأ ما. حاول مرة أخرى."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "يُشترك في هذه القائمة كل من يحدد خانة الموافقة، ويقرر إعداد الاشتراك الخاص بالقائمة ما إذا كان Klaviyo سيطلب منهم أولًا التأكيد عبر البريد الإلكتروني. النماذج التي لم تُربط فيها خانة موافقة تنشئ الملفات الشخصية أو تحدّثها ولا تشترك أحدًا. ولا يُعاد اشتراك من ألغوا اشتراكهم أبدًا.",
           "klaviyoCustomPropertyHelp": "يُسمّى السؤال المُرسل كخاصية مخصصة بحسب تسميته، لذا فإعادة تسمية السؤال لاحقًا تنشئ خاصية جديدة في Klaviyo. ويُحفظ أيضًا كخاصية مخصصة رقم الهاتف الذي ليس بالصيغة الدولية (علامة + ثم رمز الدولة).",
           "couldntLoadKlaviyoLists": "تعذّر تحميل قوائم Klaviyo الخاصة بك.",
-          "klaviyoListMissing": "لا يستطيع QRdx العثور على القائمة التي تستخدمها هذه المزامنة في حسابك على Klaviyo. ربما حُذفت في Klaviyo، فاختر قائمة أخرى ثم احفظ."
+          "klaviyoListMissing": "لا يستطيع QRdx العثور على القائمة التي تستخدمها هذه المزامنة في حسابك على Klaviyo. ربما حُذفت في Klaviyo، فاختر قائمة أخرى ثم احفظ.",
+          "couldntLoad": "تعذّر تحميل هذه الإعدادات. حاول مرة أخرى.",
+          "couldntLoadAudiences": "تعذّر تحميل جماهير Mailchimp الخاصة بك."
         },
         "segmentPanel": {
           "title": "الإرسال إلى Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "الصق عنوان URL لـ Webhook الوارد في Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "الصق عنوان URL لـ Webhook في Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "لقد سجّلت الخروج. سجّل الدخول ثم حاول مرة أخرى.",
+    "rateLimited": "عدد الطلبات كبير جدًا. انتظر قليلًا ثم حاول مرة أخرى.",
+    "tooLarge": "هذا الطلب كبير جدًا.",
+    "invalidRequest": "تعذّرت على QRdx قراءة هذا الطلب. أعد تحميل الصفحة وحاول مرة أخرى.",
+    "unknown": "حدث خطأ ما. حاول مرة أخرى.",
+    "unknownIntegration": "لا يوجد في QRdx تكامل بهذا الاسم.",
+    "notConfigured": "لم يتم إعداد {name} على هذا الخادم.",
+    "devDisabled": "الاتصال بالأدوات المرتبطة متوقف خارج بيئة الإنتاج. اضبط {variable} لتجربتها، أو افتح الصفحة باستخدام {mock} للحصول على بيانات تجريبية.",
+    "confirmFirst": "أكّد هويتك أولًا، ثم حاول مرة أخرى.",
+    "connectFailed": "تعذّر بدء ربط {name}. حاول مرة أخرى.",
+    "statusFailed": "تعذّر التحقق من الاتصال. حاول مرة أخرى.",
+    "disconnectFailed": "تعذّر فصل {name}. حاول مرة أخرى.",
+    "notConnected": "{name} غير مرتبط.",
+    "reconnect": "أعد ربط {name} من الإعدادات ← التكاملات.",
+    "connectFirst": "اربط الحساب أولًا.",
+    "reconnectFirst": "أعد ربط الحساب أولًا.",
+    "notContentSource": "هذا التكامل لا يجلب محتوى.",
+    "notShortLink": "هذا التكامل لا ينشئ روابط قصيرة.",
+    "notFilePicker": "هذا التكامل لا يختار الملفات.",
+    "notResponseSink": "هذا التكامل لا يستقبل ردود النماذج.",
+    "notDataOut": "لا يرسل QRdx بيانات إلى هذا التكامل.",
+    "noOptions": "لا توجد خيارات لهذا التكامل هنا.",
+    "noTestEvent": "لا يوجد حدث تجريبي لهذا التكامل.",
+    "bulkExportShopify": "التصدير المجمّع متاح لـ Shopify.",
+    "unknownContentType": "نوع المحتوى هذا غير معروف لدى QRdx.",
+    "codeNotFound": "لم يتم العثور على هذا الرمز.",
+    "exportFirst": "صدّر عمليات المسح إلى جدول بيانات أولًا.",
+    "otherWorkspace": "هذا الجدول ينتمي إلى مساحة عمل أخرى. انتقل إليها، أو صدّر البيانات مرة أخرى هنا.",
+    "pickAudience": "اختر جمهورًا.",
+    "pickAudienceAgain": "لا يمكن استخدام هذا الجمهور. اختره مرة أخرى.",
+    "pickList": "اختر قائمة.",
+    "eventNames": "أعطِ كل حدث اسمًا لا يزيد على {max, number} حرفًا.",
+    "syncNotOn": "المزامنة غير مفعّلة.",
+    "domainNotInAccount": "هذا النطاق غير موجود في حسابك.",
+    "dubLinkRequired": "اختر رابط Dub أولًا.",
+    "dubLinkInvalid": "تحقق من تفاصيل الرابط وأعد المحاولة.",
+    "dubLinksFailed": "تعذّر تحميل روابط Dub الخاصة بك. أعد المحاولة.",
+    "dubCreateFailed": "تعذّر إنشاء رابط Dub. أعد المحاولة.",
+    "dubUpdateFailed": "تعذّر تحديث رابط Dub. أعد المحاولة.",
+    "dubArchiveFailed": "تعذّرت أرشفة رابط Dub. أعد المحاولة.",
+    "dubAnalyticsFailed": "تعذّر تحميل تحليلات الرابط من Dub. أعد المحاولة.",
+    "driveFilesFailed": "تعذّر تحميل ملفاتك من Google Drive. أعد المحاولة.",
+    "provider": {
+      "unauthorized": "رفض {name} بيانات الاعتماد المحفوظة. أعد ربط الحساب.",
+      "forbidden": "لا يسمح {name} بهذا الإجراء لحسابك أو خطتك.",
+      "not_found": "تعذّر على {name} العثور على هذا العنصر.",
+      "conflict": "أبلغ {name} عن وجود تعارض.",
+      "rate_limited": "يحدّ {name} من عدد الطلبات. أعد المحاولة بعد دقيقة.",
+      "upgrade_required": "يتطلب {name} خطة مدفوعة لهذا الإجراء.",
+      "bad_request": "رفض {name} الطلب.",
+      "server": "حدث خطأ في خادم {name}. أعد المحاولة لاحقًا.",
+      "network": "تعذّر الوصول إلى {name}. تحقق من اتصالك وأعد المحاولة."
     }
   },
   "codeBuilder": {

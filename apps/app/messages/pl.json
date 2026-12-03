@@ -2304,7 +2304,8 @@
         "searchLinks": "Szukaj linków…",
         "failedToConnectDub": "Nie udało się połączyć z Dub",
         "dubLinkCreated": "Utworzono link Dub",
-        "failedToCreateDubLink": "Nie udało się utworzyć linku Dub"
+        "failedToCreateDubLink": "Nie udało się utworzyć linku Dub",
+        "couldntLoadLinks": "Nie udało się wczytać Twoich linków Dub. Spróbuj ponownie."
       },
       "emailForm": {
         "recipientEmail": "E-mail odbiorcy *",
@@ -2351,7 +2352,8 @@
         "search": "Szukaj",
         "loadMore": "Wczytaj więcej",
         "searchDriveFilesAndFolders": "Szukaj plików i folderów na Dysku",
-        "failedToConnectGoogleDrive": "Nie udało się połączyć z Dyskiem Google"
+        "failedToConnectGoogleDrive": "Nie udało się połączyć z Dyskiem Google",
+        "couldntLoadFiles": "Nie udało się wczytać Twoich plików z Google Drive. Spróbuj ponownie."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Przesyłanie…",
         "uploadFailed": "Przesyłanie nie powiodło się."
+      },
+      "requestErrors": {
+        "network": "Nie udało się połączyć z QRdx. Sprawdź połączenie i spróbuj ponownie.",
+        "unknown": "Coś poszło nie tak. Spróbuj ponownie."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Osoby, które zaznaczą pole zgody, są zapisywane na tę listę, a własne ustawienie opt-in tej listy decyduje, czy Klaviyo najpierw poprosi je o potwierdzenie e-mailem. Formularze bez przypisanego pola zgody tworzą lub aktualizują profile i nikogo nie zapisują. Osoby, które się wypisały, nigdy nie są zapisywane ponownie.",
           "klaviyoCustomPropertyHelp": "Pytanie wysłane jako właściwość niestandardowa jest nazwane zgodnie ze swoją etykietą, więc późniejsza zmiana nazwy pytania tworzy w Klaviyo nową właściwość. Numer telefonu, który nie jest w formacie międzynarodowym (znak + i kod kraju), również jest zapisywany jako właściwość niestandardowa.",
           "couldntLoadKlaviyoLists": "Nie udało się wczytać list Klaviyo.",
-          "klaviyoListMissing": "QRdx nie może znaleźć listy, której używa ta synchronizacja, na Twoim koncie Klaviyo. Mogła zostać usunięta w Klaviyo: wybierz inną listę, a potem zapisz."
+          "klaviyoListMissing": "QRdx nie może znaleźć listy, której używa ta synchronizacja, na Twoim koncie Klaviyo. Mogła zostać usunięta w Klaviyo: wybierz inną listę, a potem zapisz.",
+          "couldntLoad": "Nie udało się wczytać ustawień. Spróbuj ponownie.",
+          "couldntLoadAudiences": "Nie udało się wczytać Twoich list Mailchimp."
         },
         "segmentPanel": {
           "title": "Wyślij do Segment",
@@ -9147,6 +9155,61 @@
         "notSlack": "Wklej adres URL przychodzącego webhooka Slack (https://hooks.slack.com/services/…).",
         "notDiscord": "Wklej adres URL webhooka Discord (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Jesteś wylogowany. Zaloguj się i spróbuj ponownie.",
+    "rateLimited": "Zbyt wiele żądań. Poczekaj chwilę i spróbuj ponownie.",
+    "tooLarge": "To żądanie jest zbyt duże.",
+    "invalidRequest": "QRdx nie mógł odczytać tego żądania. Odśwież stronę i spróbuj ponownie.",
+    "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
+    "unknownIntegration": "QRdx nie ma integracji o takiej nazwie.",
+    "notConfigured": "Integracja {name} nie jest skonfigurowana na tym serwerze.",
+    "devDisabled": "Wywołania połączonych narzędzi są wyłączone poza produkcją. Ustaw {variable}, aby je wypróbować, albo otwórz stronę z {mock}, by zobaczyć przykładowe dane.",
+    "confirmFirst": "Najpierw potwierdź, że to Ty, a potem spróbuj ponownie.",
+    "connectFailed": "Nie udało się rozpocząć łączenia z {name}. Spróbuj ponownie.",
+    "statusFailed": "Nie udało się sprawdzić połączenia. Spróbuj ponownie.",
+    "disconnectFailed": "Nie udało się odłączyć {name}. Spróbuj ponownie.",
+    "notConnected": "{name} nie jest połączone.",
+    "reconnect": "Połącz {name} ponownie w Ustawienia → Integracje.",
+    "connectFirst": "Najpierw połącz konto.",
+    "reconnectFirst": "Najpierw połącz konto ponownie.",
+    "notContentSource": "Ta integracja nie pobiera treści.",
+    "notShortLink": "Ta integracja nie tworzy krótkich linków.",
+    "notFilePicker": "Ta integracja nie wybiera plików.",
+    "notResponseSink": "Ta integracja nie przyjmuje odpowiedzi z formularzy.",
+    "notDataOut": "QRdx nie wysyła danych do tej integracji.",
+    "noOptions": "Ta integracja nie ma tu żadnych opcji.",
+    "noTestEvent": "Ta integracja nie ma zdarzenia testowego.",
+    "bulkExportShopify": "Eksport zbiorczy jest dostępny dla Shopify.",
+    "unknownContentType": "QRdx nie zna tego typu treści.",
+    "codeNotFound": "Nie znaleziono tego kodu.",
+    "exportFirst": "Najpierw wyeksportuj skany do arkusza.",
+    "otherWorkspace": "Ten arkusz należy do innego obszaru roboczego. Przełącz się na niego albo wyeksportuj dane ponownie tutaj.",
+    "pickAudience": "Wybierz odbiorców.",
+    "pickAudienceAgain": "Tych odbiorców nie można użyć. Wybierz ich ponownie.",
+    "pickList": "Wybierz listę.",
+    "eventNames": "Nadaj każdemu zdarzeniu nazwę do {max, number} znaków.",
+    "syncNotOn": "Synchronizacja jest wyłączona.",
+    "domainNotInAccount": "Tej domeny nie ma na Twoim koncie.",
+    "dubLinkRequired": "Najpierw wybierz link Dub.",
+    "dubLinkInvalid": "Sprawdź dane linku i spróbuj ponownie.",
+    "dubLinksFailed": "Nie udało się wczytać Twoich linków Dub. Spróbuj ponownie.",
+    "dubCreateFailed": "Nie udało się utworzyć linku Dub. Spróbuj ponownie.",
+    "dubUpdateFailed": "Nie udało się zaktualizować linku Dub. Spróbuj ponownie.",
+    "dubArchiveFailed": "Nie udało się zarchiwizować linku Dub. Spróbuj ponownie.",
+    "dubAnalyticsFailed": "Nie udało się wczytać statystyk linku z Dub. Spróbuj ponownie.",
+    "driveFilesFailed": "Nie udało się wczytać Twoich plików Google Drive. Spróbuj ponownie.",
+    "provider": {
+      "unauthorized": "{name} odrzucił zapisane dane logowania. Połącz konto ponownie.",
+      "forbidden": "{name} nie zezwala na to na Twoim koncie lub w Twoim planie.",
+      "not_found": "{name} nie znalazł tego elementu.",
+      "conflict": "{name} zgłosił konflikt.",
+      "rate_limited": "{name} ogranicza liczbę żądań. Spróbuj ponownie za minutę.",
+      "upgrade_required": "{name} wymaga do tego płatnego planu.",
+      "bad_request": "{name} odrzucił żądanie.",
+      "server": "{name} zgłosił błąd serwera. Spróbuj ponownie później.",
+      "network": "Nie udało się połączyć z {name}. Sprawdź połączenie i spróbuj ponownie."
     }
   },
   "codeBuilder": {

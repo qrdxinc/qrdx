@@ -2304,7 +2304,8 @@
         "searchLinks": "Links zoeken…",
         "failedToConnectDub": "Dub koppelen mislukt",
         "dubLinkCreated": "Dub-link gemaakt",
-        "failedToCreateDubLink": "Dub-link maken mislukt"
+        "failedToCreateDubLink": "Dub-link maken mislukt",
+        "couldntLoadLinks": "Je Dub-links konden niet worden geladen. Probeer het opnieuw."
       },
       "emailForm": {
         "recipientEmail": "E-mailadres ontvanger *",
@@ -2351,7 +2352,8 @@
         "search": "Zoeken",
         "loadMore": "Meer laden",
         "searchDriveFilesAndFolders": "Zoek in Drive-bestanden en -mappen",
-        "failedToConnectGoogleDrive": "Google Drive koppelen is mislukt"
+        "failedToConnectGoogleDrive": "Google Drive koppelen is mislukt",
+        "couldntLoadFiles": "Je Google Drive-bestanden konden niet worden geladen. Probeer het opnieuw."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "Uploaden…",
         "uploadFailed": "Uploaden mislukt."
+      },
+      "requestErrors": {
+        "network": "QRdx is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+        "unknown": "Er ging iets mis. Probeer het opnieuw."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "Mensen die het toestemmingsvakje aanvinken, worden op deze lijst ingeschreven. De opt-in-instelling van de lijst zelf bepaalt of Klaviyo hen eerst om bevestiging per e-mail vraagt. Formulieren zonder gekoppeld toestemmingsvakje maken profielen aan of werken ze bij en schrijven niemand in. Mensen die zich hebben uitgeschreven, worden nooit opnieuw ingeschreven.",
           "klaviyoCustomPropertyHelp": "Een vraag die als aangepaste eigenschap wordt verstuurd, krijgt de naam van het label. Als je de vraag later hernoemt, ontstaat dus een nieuwe eigenschap in Klaviyo. Een telefoonnummer dat niet in internationaal formaat staat (een + en de landcode) wordt ook als aangepaste eigenschap bewaard.",
           "couldntLoadKlaviyoLists": "Je Klaviyo-lijsten konden niet worden geladen.",
-          "klaviyoListMissing": "QRdx kan de lijst die deze synchronisatie gebruikt niet vinden in je Klaviyo-account. Misschien is die verwijderd in Klaviyo: kies een andere lijst en sla daarna op."
+          "klaviyoListMissing": "QRdx kan de lijst die deze synchronisatie gebruikt niet vinden in je Klaviyo-account. Misschien is die verwijderd in Klaviyo: kies een andere lijst en sla daarna op.",
+          "couldntLoad": "Deze instellingen konden niet worden geladen. Probeer het opnieuw.",
+          "couldntLoadAudiences": "Je Mailchimp-doelgroepen konden niet worden geladen."
         },
         "segmentPanel": {
           "title": "Naar Segment sturen",
@@ -9147,6 +9155,61 @@
         "notSlack": "Plak een inkomende Slack-webhook-URL (https://hooks.slack.com/services/…).",
         "notDiscord": "Plak een Discord-webhook-URL (https://discord.com/api/webhooks/…)."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "Je bent uitgelogd. Log in en probeer het opnieuw.",
+    "rateLimited": "Te veel verzoeken. Wacht even en probeer het dan opnieuw.",
+    "tooLarge": "Dat verzoek is te groot.",
+    "invalidRequest": "QRdx kon dat verzoek niet lezen. Laad de pagina opnieuw en probeer het nog eens.",
+    "unknown": "Er ging iets mis. Probeer het opnieuw.",
+    "unknownIntegration": "QRdx heeft geen integratie met die naam.",
+    "notConfigured": "{name} is niet ingesteld op deze server.",
+    "devDisabled": "Aanroepen naar gekoppelde tools staan uit buiten productie. Stel {variable} in om ze te proberen, of open de pagina met {mock} voor voorbeeldgegevens.",
+    "confirmFirst": "Bevestig eerst dat jij het bent en probeer het dan opnieuw.",
+    "connectFailed": "Koppelen van {name} starten is niet gelukt. Probeer het opnieuw.",
+    "statusFailed": "Controleren van de koppeling is niet gelukt. Probeer het opnieuw.",
+    "disconnectFailed": "{name} loskoppelen is niet gelukt. Probeer het opnieuw.",
+    "notConnected": "{name} is niet gekoppeld.",
+    "reconnect": "Koppel {name} opnieuw via Instellingen → Integraties.",
+    "connectFirst": "Koppel eerst het account.",
+    "reconnectFirst": "Koppel het account eerst opnieuw.",
+    "notContentSource": "Die integratie haalt geen content binnen.",
+    "notShortLink": "Die integratie maakt geen korte links.",
+    "notFilePicker": "Die integratie kan geen bestanden kiezen.",
+    "notResponseSink": "Die integratie neemt geen formulierreacties aan.",
+    "notDataOut": "QRdx stuurt geen gegevens naar die integratie.",
+    "noOptions": "Die integratie heeft hier geen opties.",
+    "noTestEvent": "Die integratie heeft geen testgebeurtenis.",
+    "bulkExportShopify": "Bulkexport is beschikbaar voor Shopify.",
+    "unknownContentType": "QRdx kent dat contenttype niet.",
+    "codeNotFound": "Die code is niet gevonden.",
+    "exportFirst": "Exporteer eerst scans naar een spreadsheet.",
+    "otherWorkspace": "Die spreadsheet hoort bij een andere workspace. Schakel daarnaartoe over of exporteer hier opnieuw.",
+    "pickAudience": "Kies een doelgroep.",
+    "pickAudienceAgain": "Die doelgroep kan niet worden gebruikt. Kies hem opnieuw.",
+    "pickList": "Kies een lijst.",
+    "eventNames": "Geef elk event een naam van maximaal {max, number} tekens.",
+    "syncNotOn": "De synchronisatie staat niet aan.",
+    "domainNotInAccount": "Dat domein staat niet in je account.",
+    "dubLinkRequired": "Kies eerst een Dub-link.",
+    "dubLinkInvalid": "Controleer de gegevens van de link en probeer het opnieuw.",
+    "dubLinksFailed": "Je Dub-links konden niet worden geladen. Probeer het opnieuw.",
+    "dubCreateFailed": "De Dub-link kon niet worden aangemaakt. Probeer het opnieuw.",
+    "dubUpdateFailed": "De Dub-link kon niet worden bijgewerkt. Probeer het opnieuw.",
+    "dubArchiveFailed": "De Dub-link kon niet worden gearchiveerd. Probeer het opnieuw.",
+    "dubAnalyticsFailed": "De analyse van de link kon niet van Dub worden geladen. Probeer het opnieuw.",
+    "driveFilesFailed": "Je Google Drive-bestanden konden niet worden geladen. Probeer het opnieuw.",
+    "provider": {
+      "unauthorized": "{name} heeft de opgeslagen inloggegevens geweigerd. Verbind het account opnieuw.",
+      "forbidden": "{name} staat dit niet toe voor je account of abonnement.",
+      "not_found": "{name} kon dat item niet vinden.",
+      "conflict": "{name} meldde een conflict.",
+      "rate_limited": "{name} beperkt het aantal verzoeken. Probeer het over een minuut opnieuw.",
+      "upgrade_required": "Hiervoor heeft {name} een betaald abonnement nodig.",
+      "bad_request": "{name} heeft het verzoek geweigerd.",
+      "server": "{name} had een serverfout. Probeer het later opnieuw.",
+      "network": "{name} was niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
     }
   },
   "codeBuilder": {

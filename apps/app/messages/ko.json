@@ -2304,7 +2304,8 @@
         "searchLinks": "링크 검색…",
         "failedToConnectDub": "Dub를 연결하지 못했어요",
         "dubLinkCreated": "Dub 링크를 만들었어요",
-        "failedToCreateDubLink": "Dub 링크를 만들지 못했어요"
+        "failedToCreateDubLink": "Dub 링크를 만들지 못했어요",
+        "couldntLoadLinks": "Dub 링크를 불러오지 못했어요. 다시 시도해 주세요."
       },
       "emailForm": {
         "recipientEmail": "받는 사람 이메일 *",
@@ -2351,7 +2352,8 @@
         "search": "검색",
         "loadMore": "더 보기",
         "searchDriveFilesAndFolders": "Drive 파일 및 폴더 검색",
-        "failedToConnectGoogleDrive": "Google Drive 연결에 실패했어요"
+        "failedToConnectGoogleDrive": "Google Drive 연결에 실패했어요",
+        "couldntLoadFiles": "Google Drive 파일을 불러오지 못했어요. 다시 시도해 주세요."
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4006,6 +4008,10 @@
       "uploadButton": {
         "uploading": "업로드 중…",
         "uploadFailed": "업로드하지 못했어요."
+      },
+      "requestErrors": {
+        "network": "QRdx에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+        "unknown": "문제가 발생했어요. 다시 시도해 주세요."
       }
     }
   },
@@ -5235,7 +5241,9 @@
           "klaviyoListHelp": "동의 체크박스를 선택한 사용자는 이 목록에 구독돼요. Klaviyo가 먼저 이메일로 확인을 요청할지는 목록 자체의 옵트인 설정에 따라 결정돼요. 동의 체크박스가 매핑되지 않은 폼은 프로필만 만들거나 업데이트하며 아무도 구독시키지 않아요. 구독을 취소한 사용자는 다시 구독되지 않아요.",
           "klaviyoCustomPropertyHelp": "사용자 지정 속성으로 전송되는 질문은 레이블 이름을 그대로 사용해요. 따라서 나중에 질문 이름을 바꾸면 Klaviyo에 새 속성이 만들어져요. 국제 형식(+와 국가 번호)이 아닌 전화번호도 사용자 지정 속성으로 저장돼요.",
           "couldntLoadKlaviyoLists": "Klaviyo 목록을 불러오지 못했어요.",
-          "klaviyoListMissing": "QRdx가 이 동기화에 사용하는 목록을 Klaviyo 계정에서 찾을 수 없어요. Klaviyo에서 삭제되었을 수 있으니 다른 목록을 선택한 다음 저장해 주세요."
+          "klaviyoListMissing": "QRdx가 이 동기화에 사용하는 목록을 Klaviyo 계정에서 찾을 수 없어요. Klaviyo에서 삭제되었을 수 있으니 다른 목록을 선택한 다음 저장해 주세요.",
+          "couldntLoad": "설정을 불러오지 못했어요. 다시 시도해 주세요.",
+          "couldntLoadAudiences": "Mailchimp 오디언스를 불러오지 못했어요."
         },
         "segmentPanel": {
           "title": "Segment로 보내기",
@@ -9147,6 +9155,61 @@
         "notSlack": "Slack 수신 웹훅 URL(https://hooks.slack.com/services/…)을 붙여넣으세요.",
         "notDiscord": "Discord 웹훅 URL(https://discord.com/api/webhooks/…)을 붙여넣으세요."
       }
+    }
+  },
+  "integrationsApi": {
+    "signedOut": "로그아웃되었어요. 로그인한 후 다시 시도해 주세요.",
+    "rateLimited": "요청이 너무 많아요. 잠시 기다렸다가 다시 시도해 주세요.",
+    "tooLarge": "요청 크기가 너무 커요.",
+    "invalidRequest": "QRdx가 요청을 읽지 못했어요. 페이지를 새로고침한 후 다시 시도해 주세요.",
+    "unknown": "문제가 발생했어요. 다시 시도해 주세요.",
+    "unknownIntegration": "QRdx에 해당 이름의 연동이 없어요.",
+    "notConfigured": "이 서버에는 {name}이(가) 설정되어 있지 않아요.",
+    "devDisabled": "연결된 도구 호출은 프로덕션 환경 외에는 꺼져 있어요. 사용해 보려면 {variable}을(를) 설정하거나 {mock}을(를) 붙여 페이지를 열어 샘플 데이터를 확인하세요.",
+    "confirmFirst": "먼저 본인 확인을 한 후 다시 시도해 주세요.",
+    "connectFailed": "{name} 연결을 시작하지 못했어요. 다시 시도해 주세요.",
+    "statusFailed": "연결 상태를 확인하지 못했어요. 다시 시도해 주세요.",
+    "disconnectFailed": "{name} 연결을 해제하지 못했어요. 다시 시도해 주세요.",
+    "notConnected": "{name}이(가) 연결되어 있지 않아요.",
+    "reconnect": "설정 → 연동에서 {name}을(를) 다시 연결해 주세요.",
+    "connectFirst": "먼저 계정을 연결해 주세요.",
+    "reconnectFirst": "먼저 계정을 다시 연결해 주세요.",
+    "notContentSource": "이 연동은 콘텐츠를 가져오지 않아요.",
+    "notShortLink": "이 연동은 단축 링크를 만들지 않아요.",
+    "notFilePicker": "이 연동은 파일을 선택하지 않아요.",
+    "notResponseSink": "이 연동은 폼 응답을 받지 않아요.",
+    "notDataOut": "QRdx는 해당 연동으로 데이터를 보내지 않아요.",
+    "noOptions": "이 연동에는 여기서 쓸 옵션이 없어요.",
+    "noTestEvent": "이 연동에는 테스트 이벤트가 없어요.",
+    "bulkExportShopify": "일괄 내보내기는 Shopify에서 사용할 수 있어요.",
+    "unknownContentType": "QRdx가 알 수 없는 콘텐츠 유형이에요.",
+    "codeNotFound": "해당 코드를 찾을 수 없어요.",
+    "exportFirst": "먼저 스캔을 시트로 내보내 주세요.",
+    "otherWorkspace": "이 시트는 다른 워크스페이스에 속해 있어요. 해당 워크스페이스로 전환하거나 여기서 다시 내보내 주세요.",
+    "pickAudience": "오디언스를 선택해 주세요.",
+    "pickAudienceAgain": "이 오디언스는 사용할 수 없어요. 다시 선택해 주세요.",
+    "pickList": "목록을 선택하세요.",
+    "eventNames": "각 이벤트 이름은 {max, number}자 이내로 입력하세요.",
+    "syncNotOn": "동기화가 켜져 있지 않아요.",
+    "domainNotInAccount": "해당 도메인은 계정에 없어요.",
+    "dubLinkRequired": "먼저 Dub 링크를 선택하세요.",
+    "dubLinkInvalid": "링크 정보를 확인하고 다시 시도하세요.",
+    "dubLinksFailed": "Dub 링크를 불러오지 못했어요. 다시 시도하세요.",
+    "dubCreateFailed": "Dub 링크를 만들지 못했어요. 다시 시도하세요.",
+    "dubUpdateFailed": "Dub 링크를 업데이트하지 못했어요. 다시 시도하세요.",
+    "dubArchiveFailed": "Dub 링크를 보관하지 못했어요. 다시 시도하세요.",
+    "dubAnalyticsFailed": "Dub에서 링크 분석 데이터를 불러오지 못했어요. 다시 시도하세요.",
+    "driveFilesFailed": "Google Drive 파일을 불러오지 못했어요. 다시 시도하세요.",
+    "provider": {
+      "unauthorized": "{name}에서 저장된 인증 정보를 거부했어요. 계정을 다시 연결하세요.",
+      "forbidden": "{name}에서 내 계정이나 요금제로는 이 작업을 허용하지 않아요.",
+      "not_found": "{name}에서 해당 항목을 찾지 못했어요.",
+      "conflict": "{name}에서 충돌이 발생했어요.",
+      "rate_limited": "{name}에서 요청을 제한하고 있어요. 1분 후에 다시 시도하세요.",
+      "upgrade_required": "이 작업에는 {name} 유료 요금제가 필요해요.",
+      "bad_request": "{name}에서 요청을 거부했어요.",
+      "server": "{name}에서 서버 오류가 발생했어요. 나중에 다시 시도하세요.",
+      "network": "{name}에 연결하지 못했어요. 연결 상태를 확인하고 다시 시도하세요."
     }
   },
   "codeBuilder": {

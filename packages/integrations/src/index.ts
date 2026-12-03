@@ -77,6 +77,7 @@ export {
   encryptApiKey,
 } from "./core/encryption";
 export {
+  genericErrorProvider,
   IntegrationApiError,
   type IntegrationErrorCode,
   isIntegrationApiError,

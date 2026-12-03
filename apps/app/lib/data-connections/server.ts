@@ -45,6 +45,7 @@ import {
   isIntegrationConfigured,
   isOAuthConfigured,
 } from "@/lib/integration-oauth";
+import { SaidError } from "@/lib/integrations-api-text";
 import { getActiveScope } from "@/lib/scope";
 
 // Content sources and data out, app side: fresh connections, source
@@ -57,11 +58,11 @@ import { getActiveScope } from "@/lib/scope";
  */
 export const dataCallsAllowed = isOutboundDeliveryAllowed;
 
-export const DEV_DISABLED_MESSAGE =
-  "Calls to connected tools are off outside production. Set QRDX_ALLOW_DEV_DELIVERY=1 to try them, or open the page with ?integrations-mock=1 for sample data.";
-
 export function devDisabled(): HttpError {
-  return new HttpError(503, "DEV_DISABLED", DEV_DISABLED_MESSAGE);
+  return new SaidError(503, "DEV_DISABLED", "devDisabled", {
+    variable: "QRDX_ALLOW_DEV_DELIVERY=1",
+    mock: "?integrations-mock=1",
+  });
 }
 
 export function mediaSourceEnv(): MediaSourceEnv {
@@ -182,17 +183,15 @@ export async function listSourceItems(
   options: { cursor?: string; search?: string; query?: string },
 ): Promise<SourcePage> {
   if (!isContentSourceProvider(provider)) {
-    throw new HttpError(404, "NOT_FOUND", "Not a content source.");
+    throw new SaidError(404, "NOT_FOUND", "notContentSource");
   }
   if (!dataCallsAllowed()) throw devDisabled();
   const needsQuery = provider === "youtube" || provider === "spotify";
   if (needsQuery) {
     if (!isMediaSourceConfigured(provider, mediaSourceEnv())) {
-      throw new HttpError(
-        503,
-        "NOT_CONFIGURED",
-        "Not configured on this server.",
-      );
+      throw new SaidError(503, "NOT_CONFIGURED", "notConfigured", {
+        name: getIntegrationRegistry().get(provider)?.name ?? provider,
+      });
     }
     return createContentSourceClient(provider, {
       query: options.query,
@@ -202,14 +201,10 @@ export async function listSourceItems(
   const connection = await getFreshConnection(userId, provider);
   const name = getIntegrationRegistry().get(provider)?.name ?? provider;
   if (!connection) {
-    throw new HttpError(404, "NOT_CONNECTED", `${name} isn't connected.`);
+    throw new SaidError(404, "NOT_CONNECTED", "notConnected", { name });
   }
   if (connection.status !== "active") {
-    throw new HttpError(
-      409,
-      "RECONNECT",
-      `Reconnect ${name} in Settings → Integrations.`,
-    );
+    throw new SaidError(409, "RECONNECT", "reconnect", { name });
   }
   return createContentSourceClient(provider, {
     accessToken: connection.accessToken,

@@ -77,7 +77,14 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
   const t = useTranslations("app.settings.integrations.responseSinkPanel");
   const id = useId();
   const [view, setView] = useState<SinkViewData | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  /**
+   * Why the settings didn't load: the server's words (already in the page's
+   * language), or the panel's own, said at render (t stays out of the
+   * loading effect, so a new catalog never reloads it).
+   */
+  const [error, setError] = useState<
+    { message: string } | { key: "couldntLoad" | "couldntLoadAudiences" } | null
+  >(null);
   const [enabled, setEnabled] = useState(false);
   const [allPages, setAllPages] = useState(true);
   const [pageIds, setPageIds] = useState<string[]>([]);
@@ -152,7 +159,9 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
       .catch((err) => {
         if (!cancelled) {
           setError(
-            err instanceof DataConnectionError ? err.message : "Couldn't load.",
+            err instanceof DataConnectionError && err.message
+              ? { message: err.message }
+              : { key: "couldntLoad" },
           );
         }
       });
@@ -163,7 +172,9 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
           (err) =>
             !cancelled &&
             setError(
-              err instanceof Error ? err.message : "Couldn't load audiences.",
+              err instanceof DataConnectionError && err.message
+                ? { message: err.message }
+                : { key: "couldntLoadAudiences" },
             ),
         );
     }
@@ -341,7 +352,9 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
     return (
       <div className="rounded-xl border bg-card p-6">
         {error ? (
-          <p className="text-muted-foreground text-sm text-pretty">{error}</p>
+          <p className="text-muted-foreground text-sm text-pretty">
+            {"message" in error ? error.message : t(error.key)}
+          </p>
         ) : (
           <ModuleOrbit
             aria-hidden

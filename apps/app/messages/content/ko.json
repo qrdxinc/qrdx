@@ -3659,6 +3659,48 @@
     "status": "machine",
     "context": "integrations.hubspot.capabilities.0.description"
   },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "호스팅 페이지의 모든 양식 응답에 대해 Klaviyo 프로필을 만들거나 업데이트하고, 동의한 사람은 리스트에 구독시켜요",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "이메일로 프로필을 매칭해요: 중복 프로필이 생기지 않아요",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "동의 체크박스를 선택한 경우에만 구독돼요. 리스트 자체의 옵트인 설정이 적용돼요",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "구독을 해지한 사람은 다시 구독 처리하지 않아요",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "모든 질문을 사용자 지정 속성으로 보내고, 속성 이름은 질문 레이블을 사용해요",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "양식 응답을 프로필로",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "새 응답이 들어올 때마다 매핑한 질문으로 프로필을 만들거나, 같은 이메일의 프로필을 업데이트해요. 동의 체크박스를 선택한 사람은 선택한 리스트에도 구독돼요.",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
   "e02ca336c947": {
     "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
     "text": "양식 응답으로 Mailchimp 오디언스 구성원을 추가하거나 업데이트하고, 태그와 동의 여부도 함께 반영해요",
@@ -3676,12 +3718,6 @@
     "text": "동의: 체크박스를 선택한 경우에만 구독 처리되고, 그렇지 않으면 더블 옵트인",
     "status": "machine",
     "context": "integrations.mailchimp.features.1"
-  },
-  "1bba805719fa": {
-    "source": "Never re-subscribes people who unsubscribed",
-    "text": "구독을 해지한 사람은 다시 구독 처리하지 않아요",
-    "status": "machine",
-    "context": "integrations.mailchimp.features.2"
   },
   "3869c32ab373": {
     "source": "Form responses to an audience",
