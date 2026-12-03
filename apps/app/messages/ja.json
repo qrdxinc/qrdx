@@ -3916,7 +3916,28 @@
         "lastTry": "最終試行",
         "tryAttemptsOf8": "（{attempts, number}/8回目の試行）",
         "justNow": "たった今",
-        "inAMoment": "まもなく"
+        "inAMoment": "まもなく",
+        "never": "なし",
+        "status": {
+          "idle": "新しいデータを待機中",
+          "ok": "同期済み",
+          "retrying": "再試行中",
+          "failed": "停止中",
+          "failedAfterTries": "{count, number}回失敗したため停止しました",
+          "paused": "オフ"
+        },
+        "errors": {
+          "unauthorized": "接続が拒否されました。アカウントを再接続してください",
+          "forbidden": "アカウントでこの操作は許可されていません",
+          "not_found": "接続先が存在しなくなりました",
+          "rate_limited": "レート制限中",
+          "server": "サービスでエラーが発生しました",
+          "network": "サービスに接続できませんでした",
+          "bad_request": "リクエストが拒否されました",
+          "conflict": "競合",
+          "upgrade_required": "有料プランが必要です",
+          "unexpected": "予期しないエラー"
+        }
       },
       "cloudFileButton": {
         "fromName": "{name}から",
@@ -5005,7 +5026,8 @@
           "connectWithYourLabel": "{label}で連携",
           "save": "保存",
           "connect": "連携",
-          "nameConnected": "{name}を連携しました"
+          "nameConnected": "{name}を連携しました",
+          "couldntConnect": "接続できませんでした。もう一度お試しください。"
         },
         "connectedAccountPanel": {
           "account": "アカウント:",
@@ -5030,7 +5052,9 @@
           "restricted": "制限付き",
           "defaultDomainSaved": "デフォルトドメインを保存しました",
           "linkCopied": "リンクをコピーしました",
-          "couldntCopySelectTheLink": "コピーできませんでした。リンクを選択して、手動でコピーしてください。"
+          "couldntCopySelectTheLink": "コピーできませんでした。リンクを選択して、手動でコピーしてください。",
+          "couldntLoadDomains": "ドメインを読み込めませんでした",
+          "couldntSaveDomain": "ドメインを保存できませんでした。"
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "ワークスペースのコードのすべてのスキャン(古い順、最大50,000件)を含む新しいスプレッドシートです。項目は日時、コード、国、市区町村、デバイス、OS、ブラウザ、参照元、言語です。1つのコードの場合はそのコードのページでエクスポートを、フォームの回答の場合はそのページの回答画面でエクスポートを使用してください。",
@@ -5089,7 +5113,9 @@
           "loadMoreLinks": "さらにリンクを読み込む",
           "loadingLinks": "リンクを読み込み中…",
           "tryAgain": "再試行",
-          "thatsEveryLink": "リンクはすべて表示されています。"
+          "thatsEveryLink": "リンクはすべて表示されています。",
+          "archiveTitle": "{link}をアーカイブしますか？",
+          "archiveBody": "このリストからは表示されなくなります。リンク自体はDubに残り、Dub側でアーカイブを解除できます。"
         },
         "integrationDetail": {
           "connected": "接続済み",
@@ -5122,7 +5148,38 @@
           "nameDisconnected": "{name}の接続を解除しました",
           "failedToDisconnectIntegration": "連携の接続を解除できませんでした",
           "connectNotFinished": "{name}の接続が完了しませんでした",
-          "connectNotFinishedHint": "サインイン後に{name}が独自のページを表示した場合は、ここからもう一度お試しください。その時点で{name}にはサインイン済みなので、そのままアクセス許可の確認に進むはずです。"
+          "connectNotFinishedHint": "サインイン後に{name}が独自のページを表示した場合は、ここからもう一度お試しください。その時点で{name}にはサインイン済みなので、そのままアクセス許可の確認に進むはずです。",
+          "disconnectTitle": "{name}の接続を解除しますか？",
+          "disconnectBody": "QRdxはこの接続と一緒に保存された設定を削除し、{name}の利用を停止します。{name}が対応している場合は、QRdxのアクセス権も{name}側で取り消されます。",
+          "cancel": "キャンセル",
+          "connectErrors": {
+            "unauthorized": "連携を接続するにはログインが必要です",
+            "no_code": "認可コードを受け取れませんでした",
+            "missing_verifier": "セキュリティ検証に失敗しました",
+            "token_exchange_failed": "認可コードの交換に失敗しました",
+            "unexpected_error": "予期しないエラーが発生しました",
+            "plan_required": "Slack通知はBusinessプランに含まれています。",
+            "two_factor_required": "このワークスペースでは2段階認証が必要です。設定の「プロフィールとセキュリティ」で有効にしてから、もう一度お試しください。",
+            "confirmation_required": "まずご本人確認をお願いします。ここでもう一度お試しいただくと、{name}に移動する前にQRdxが確認を行います。",
+            "limit_reached": "そのワークスペースには、すでにSlackまたはDiscordのチャンネルが{count, number}件あります。",
+            "not_configured": "現在、{name}には接続できません。",
+            "dev_disabled": "接続済みツールの呼び出しは、本番環境以外ではオフになっています。",
+            "provider_rejected": "{name}との接続が完了しませんでした。もう一度お試しください。",
+            "rate_limited": "試行回数が多すぎます。1分ほど待ってから、もう一度お試しください。",
+            "slack_bot_cancelled": "ボットはSlackに追加されませんでした。",
+            "slack_bot_failed": "Slackでボットの追加が完了しませんでした。もう一度お試しください。",
+            "slack_bot_enterprise": "ボットはEnterprise Gridの組織全体ではなく、Slackワークスペースごとに1つずつ追加してください。",
+            "slack_bot_unavailable": "QRdxボットはまだ利用できません。"
+          },
+          "howTo": {
+            "keyCreate": "上のリンクから、{name}でキーを作成します。",
+            "keyPaste": "ここに貼り付けてください。QRdxが{name}で確認し、暗号化して保存します。",
+            "keyPasteFormat": "ここに貼り付けてください。QRdxが形式を確認し、暗号化して保存します。{name}はどのキーも受け付けるため、接続後にテストイベントを送信してください。",
+            "keyDisconnect": "接続はいつでも解除できます。使わなくなった場合は、{name}側のキーも削除してください。",
+            "oauthStart": "{button}をクリックして、{name}でのセキュアなサインインを開始します。",
+            "oauthApprove": "QRdxが求めるアクセスを承認してください。トークンは暗号化して保存されます。",
+            "oauthReturn": "承認後はこのページに接続済みの状態で戻ります。接続はいつでも解除できます。"
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "フォームの回答を{name}に送信",
@@ -5236,7 +5293,24 @@
           "apiKey": "APIキー",
           "save": "保存",
           "connect": "接続",
-          "nameConnected": "{name}を接続しました"
+          "nameConnected": "{name}を接続しました",
+          "couldntConnect": "接続できませんでした。もう一度お試しください。",
+          "steps": {
+            "stripe": {
+              "one": "Stripeダッシュボード → 開発者 → APIキー → 制限付きキーを作成。",
+              "two": "名前を「QRdx」にします。Payment Linksは読み取りに設定し、それ以外はすべて「なし」のままにします。",
+              "three": "キーを作成し、ここに貼り付けます（rk_live_… または rk_test_…）。"
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add。",
+              "two": "名前を「QRdx」にして、有効期限を選択します（なしも可）。キーは一度しか表示されないため、コピーしてください。"
+            },
+            "shopify": {
+              "one": "Shopify管理画面 → 設定 → アプリ → アプリを開発 → Dev Dashboardでアプリを作成 → アプリを作成。",
+              "two": "read_productsスコープを指定してバージョンを作成し、リリースしてから、このストアにインストールします。",
+              "three": "ストアのドメインと、アプリのクライアントIDおよびシークレットを貼り付けます（Dev Dashboard → 対象のアプリ → 設定）。"
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "選択できます",
@@ -5246,7 +5320,10 @@
           "nothingToPickYet": "選択できる項目はまだありません。",
           "andMoreInThePicker": "ほかにもピッカーで選べます。",
           "theCsvHasOneRow": "CSVには、有効な商品1件につき1行(最大1,000件)が、インポーターの形式(リンク先、タイトル、フォルダー、タグ)で含まれます。インポートすると、商品ごとに動的QRコードを作成できます。",
-          "openTitle": "{title}を開く"
+          "openTitle": "{title}を開く",
+          "whereEditor": "ダッシュボード → 新規コード（エディタのURLタイプでは「リンクから使用…」の中にあります）",
+          "whereCalcom": "エディタのCal.comタイプ",
+          "couldntLoad": "読み込めませんでした。"
         },
         "page": {
           "integrations": "連携",
@@ -5263,11 +5340,49 @@
           "noIntegrationsMatchSearch": "「{search}」に一致する連携はありません。",
           "clearSearch": "検索をクリア",
           "searchIntegrations": "連携を検索",
-          "openToDisconnectIt": "開いて連携を解除します。"
+          "openToDisconnectIt": "開いて連携を解除します。",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack、Discord、メールのアラート",
+              "description": "スキャン数のマイルストーン、フォームの回答、コードの変更に加え、週間ダイジェストもお届けします。"
+            },
+            "webhooks": {
+              "title": "Webhook、Zapier、Make、n8n",
+              "description": "スキャン、フォームの回答、コードの変更をお使いのツールに送信します。"
+            },
+            "pixels": {
+              "title": "トラッキングピクセル",
+              "description": "ホスト型ページでGoogle Analytics、Tag Manager、Meta、TikTok、LinkedInを利用できます。",
+              "descriptionWithoutTagManager": "ホスト型ページでGoogle Analytics、Meta、TikTok、LinkedInを利用できます。"
+            },
+            "domains": {
+              "title": "カスタムドメイン",
+              "description": "動的QRコードの短縮リンクを、お持ちのドメインから配信します。"
+            },
+            "assistants": {
+              "title": "AIアシスタント",
+              "description": "MCP経由で、Claude、ChatGPT、CursorなどからQRコードを作成できます。"
+            }
+          }
         },
         "loading": {
           "integrations": "連携",
           "connectThirdPartyServicesTo": "外部サービスを連携して、QRコードをさらに活用できます"
+        },
+        "categories": {
+          "analytics": "アナリティクス",
+          "storage": "ストレージ",
+          "assets": "アセット",
+          "marketing": "マーケティング",
+          "crm": "CRM",
+          "communication": "コミュニケーション"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "手動URL",
+          "shortLinkProvider": "短縮リンク",
+          "qrContentSource": "QRのソース",
+          "assetPicker": "アセット選択",
+          "eventSink": "データ出力"
         }
       },
       "notifications": {
@@ -8974,14 +9089,16 @@
       "pickDomain": "ドメインを選択してください。",
       "connectFirst": "先にアカウントを連携してください。",
       "domainNotFound": "このドメインはアカウントにありません。",
-      "domainNotSaved": "ドメインを保存できませんでした。もう一度お試しください。"
+      "domainNotSaved": "ドメインを保存できませんでした。もう一度お試しください。",
+      "noApiKeys": "この連携ではAPIキーを使用しません。"
     },
     "slackBot": {
       "unavailable": "Slack 用の QRdx ボットはここでは利用できません。",
       "signedOut": "変更するにはサインインしてください。",
       "notAvailableYet": "この機能はまだ利用できません。",
       "rateLimited": "試行回数が多すぎます。1分ほど待ってください。",
-      "failed": "問題が発生しました。もう一度お試しください。"
+      "failed": "問題が発生しました。もう一度お試しください。",
+      "nothingToUnlink": "連携解除の対象はありません。"
     },
     "oauthApps": {
       "signedOut": "OAuthアプリを管理するにはサインインしてください。",

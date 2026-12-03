@@ -240,6 +240,81 @@ describe("sync state (same backoff as webhooks)", () => {
     expect(describeSyncError(new Error("token=abc"))).toBe("unexpected error");
   });
 
+  it("keeps the code of a generic failure for the dashboard to word, never a tool's own wording", () => {
+    const failed = nextSyncState(
+      initialSyncState(null, NOW),
+      { ok: false, error: apiError("bad_request", 400) },
+      NOW
+    );
+    expect(failed).toMatchObject({
+      lastError: "the request was rejected (HTTP 400)",
+      lastErrorCode: "bad_request",
+      lastErrorStatus: 400,
+    });
+    // Stored as JSON and read back
+    expect(readSyncState(JSON.parse(JSON.stringify(failed)))).toMatchObject({
+      lastErrorCode: "bad_request",
+      lastErrorStatus: 400,
+    });
+
+    const detailed = new IntegrationApiError({
+      provider: "klaviyo",
+      status: 404,
+      code: "not_found",
+      message: "gone",
+      detail: "Klaviyo: the list no longer exists; pick another list",
+    });
+    const withDetail = nextSyncState(
+      initialSyncState(null, NOW),
+      { ok: false, error: detailed },
+      NOW
+    );
+    expect(withDetail.lastError).toBe(
+      "Klaviyo: the list no longer exists; pick another list"
+    );
+    expect(withDetail.lastErrorCode).toBeUndefined();
+
+    const unexpected = nextSyncState(
+      initialSyncState(null, NOW),
+      { ok: false, error: new Error("token=abc") },
+      NOW
+    );
+    expect(unexpected).toMatchObject({
+      lastError: "unexpected error",
+      lastErrorCode: "unexpected",
+      lastErrorStatus: null,
+    });
+
+    // A success and "Retry now" clear it, and the JSON has no trace of it
+    for (const cleared of [
+      nextSyncState(
+        failed,
+        { ok: true, result: { delivered: 1, skipped: 0, cursor: null } },
+        NOW
+      ),
+      resumeSyncState(failed),
+    ]) {
+      expect(cleared.lastError).toBeNull();
+      expect(JSON.parse(JSON.stringify(cleared))).not.toHaveProperty(
+        "lastErrorCode"
+      );
+      expect(JSON.parse(JSON.stringify(cleared))).not.toHaveProperty(
+        "lastErrorStatus"
+      );
+    }
+  });
+
+  it("reads a stored error code defensively", () => {
+    const base = { enabled: true, lastError: "x" };
+    expect(readSyncState(base)).not.toHaveProperty("lastErrorCode");
+    expect(
+      readSyncState({ ...base, lastErrorCode: "server", lastErrorStatus: "5" })
+    ).toMatchObject({ lastErrorCode: "server", lastErrorStatus: null });
+    expect(
+      readSyncState({ ...base, lastErrorCode: 7, lastErrorStatus: 500 })
+    ).not.toHaveProperty("lastErrorCode");
+  });
+
   it("is due unless off, failed, leased or waiting for its retry time", () => {
     const state = initialSyncState(null, NOW);
     expect(isSyncDue(state, NOW)).toBe(true);

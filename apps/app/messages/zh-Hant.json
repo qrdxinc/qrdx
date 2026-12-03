@@ -3916,7 +3916,28 @@
         "lastTry": "上次嘗試",
         "tryAttemptsOf8": "（第 {attempts, number} 次嘗試，共 8 次）",
         "justNow": "剛剛",
-        "inAMoment": "稍後"
+        "inAMoment": "稍後",
+        "never": "從未",
+        "status": {
+          "idle": "等待新資料",
+          "ok": "已同步",
+          "retrying": "重試中",
+          "failed": "已停止",
+          "failedAfterTries": "失敗 {count, number} 次後已停止",
+          "paused": "已關閉"
+        },
+        "errors": {
+          "unauthorized": "連線遭拒絕，請重新連結帳號",
+          "forbidden": "此帳號不允許這項操作",
+          "not_found": "目的地已不存在",
+          "rate_limited": "已達速率限制",
+          "server": "服務發生錯誤",
+          "network": "無法連線到服務",
+          "bad_request": "請求遭拒絕",
+          "conflict": "發生衝突",
+          "upgrade_required": "需要付費方案",
+          "unexpected": "未預期的錯誤"
+        }
       },
       "cloudFileButton": {
         "fromName": "從 {name} 選取",
@@ -5005,7 +5026,8 @@
           "connectWithYourLabel": "使用您的{label}連結",
           "save": "儲存",
           "connect": "連結",
-          "nameConnected": "{name} 已連結"
+          "nameConnected": "{name} 已連結",
+          "couldntConnect": "無法連線，請再試一次。"
         },
         "connectedAccountPanel": {
           "account": "帳號：",
@@ -5030,7 +5052,9 @@
           "restricted": "受限",
           "defaultDomainSaved": "已儲存預設網域",
           "linkCopied": "已複製連結",
-          "couldntCopySelectTheLink": "無法複製。請改為選取連結後再手動複製。"
+          "couldntCopySelectTheLink": "無法複製。請改為選取連結後再手動複製。",
+          "couldntLoadDomains": "無法載入網域",
+          "couldntSaveDomain": "無法儲存網域。"
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "一份新的試算表，內含工作區所有 QR 碼的每一次掃描（由舊到新，最多 50,000 筆）：時間、QR 碼、國家或地區、城市、裝置、作業系統、瀏覽器、參照來源和語言。若只要匯出單一 QR 碼，請在該 QR 碼頁面使用「匯出」；若要匯出表單回應，請在該頁面的「回應」畫面操作。",
@@ -5089,7 +5113,9 @@
           "loadMoreLinks": "載入更多連結",
           "loadingLinks": "正在載入連結…",
           "tryAgain": "再試一次",
-          "thatsEveryLink": "已顯示所有連結。"
+          "thatsEveryLink": "已顯示所有連結。",
+          "archiveTitle": "要封存 {link} 嗎？",
+          "archiveBody": "它會從此清單中移除。Dub 會保留該連結，您可以在 Dub 中取消封存。"
         },
         "integrationDetail": {
           "connected": "已連線",
@@ -5122,7 +5148,38 @@
           "nameDisconnected": "已中斷與 {name} 的連結",
           "failedToDisconnectIntegration": "無法中斷整合服務的連結",
           "connectNotFinished": "{name} 尚未完成連結",
-          "connectNotFinishedHint": "如果你登入後 {name} 顯示了自己的頁面，請在這裡再試一次。屆時你已登入 {name}，應該會直接進入授權存取的步驟。"
+          "connectNotFinishedHint": "如果你登入後 {name} 顯示了自己的頁面，請在這裡再試一次。屆時你已登入 {name}，應該會直接進入授權存取的步驟。",
+          "disconnectTitle": "要中斷與 {name} 的連線嗎？",
+          "disconnectBody": "QRdx 會刪除這個連線及隨之儲存的設定，並停止使用 {name}。若 {name} 支援，QRdx 在該處的存取權限也會一併撤銷。",
+          "cancel": "取消",
+          "connectErrors": {
+            "unauthorized": "必須先登入才能連接整合",
+            "no_code": "未收到授權碼",
+            "missing_verifier": "安全驗證失敗",
+            "token_exchange_failed": "無法交換授權碼",
+            "unexpected_error": "發生未預期的錯誤",
+            "plan_required": "Slack 通知屬於 Business 方案。",
+            "two_factor_required": "此工作區要求兩步驟驗證。請先在「設定」的「個人資料與安全性」中開啟，然後再試一次。",
+            "confirmation_required": "請先確認是您本人：在此再試一次，QRdx 會先詢問，再將您導向 {name}。",
+            "limit_reached": "該工作區已有 {count, number} 個 Slack 或 Discord 頻道。",
+            "not_configured": "目前無法連接 {name}。",
+            "dev_disabled": "在正式環境以外，對已連接工具的呼叫會關閉。",
+            "provider_rejected": "{name} 未完成連線，請再試一次。",
+            "rate_limited": "嘗試次數過多，請等一分鐘後再試。",
+            "slack_bot_cancelled": "機器人未加入 Slack。",
+            "slack_bot_failed": "Slack 未完成機器人的加入，請再試一次。",
+            "slack_bot_enterprise": "請一次將機器人加入一個 Slack 工作區，而不是整個 Enterprise Grid 組織。",
+            "slack_bot_unavailable": "QRdx 機器人目前尚無法使用。"
+          },
+          "howTo": {
+            "keyCreate": "在 {name} 建立金鑰（連結見上方）。",
+            "keyPaste": "貼到這裡，QRdx 會向 {name} 驗證金鑰，並以加密方式儲存。",
+            "keyPasteFormat": "貼到這裡，QRdx 會檢查金鑰格式，並以加密方式儲存。{name} 接受任何金鑰，因此連接後請傳送一個測試事件。",
+            "keyDisconnect": "您隨時可以中斷連線；若不再使用，也請一併刪除 {name} 中的金鑰。",
+            "oauthStart": "點擊 {button}，開始以 {name} 進行安全登入。",
+            "oauthApprove": "請核准 QRdx 要求的存取權限。權杖會加密儲存。",
+            "oauthReturn": "你會回到這裡並顯示已連結，隨時都可以中斷連結。"
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "將表單回覆傳送到 {name}",
@@ -5236,7 +5293,24 @@
           "apiKey": "API 金鑰",
           "save": "儲存",
           "connect": "連線",
-          "nameConnected": "{name} 已連線"
+          "nameConnected": "{name} 已連線",
+          "couldntConnect": "無法連結，請再試一次。",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key。",
+              "two": "命名為「QRdx」。將 Payment Links 設為 Read，其他項目維持 None。",
+              "three": "建立金鑰後貼到這裡（rk_live_… 或 rk_test_…）。"
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add。",
+              "two": "命名為「QRdx」並選擇到期日（或不設定）。請複製金鑰，它只會顯示一次。"
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app。",
+              "two": "建立具備 read_products 範圍的版本並發布，然後安裝到這間商店。",
+              "three": "貼上商店網域，以及應用程式的 client ID 和 secret（Dev Dashboard → 你的應用程式 → Settings）。"
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "可供選取",
@@ -5246,7 +5320,10 @@
           "nothingToPickYet": "目前沒有可選取的項目。",
           "andMoreInThePicker": "選取器中還有更多。",
           "theCsvHasOneRow": "CSV 檔每個上架中的商品一列（最多 1,000 列），採用匯入工具的格式：目的地、標題、資料夾和標籤。匯入後即可為每個商品建立動態 QR 碼。",
-          "openTitle": "開啟 {title}"
+          "openTitle": "開啟 {title}",
+          "whereEditor": "儀表板 → 新增 QR 碼（在編輯器的網址類型中，位於「Use a link from…」下）",
+          "whereCalcom": "編輯器中的 Cal.com 類型",
+          "couldntLoad": "無法載入。"
         },
         "page": {
           "integrations": "整合",
@@ -5263,11 +5340,49 @@
           "noIntegrationsMatchSearch": "找不到符合「{search}」的整合。",
           "clearSearch": "清除搜尋",
           "searchIntegrations": "搜尋整合",
-          "openToDisconnectIt": "開啟即可中斷連結。"
+          "openToDisconnectIt": "開啟即可中斷連結。",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack、Discord 與電子郵件通知",
+              "description": "掃描里程碑、表單回覆和 QR 碼變更，另有每週摘要。"
+            },
+            "webhooks": {
+              "title": "Webhook、Zapier、Make 與 n8n",
+              "description": "將掃描、表單回覆和 QR 碼變更傳送到你自己的工具。"
+            },
+            "pixels": {
+              "title": "追蹤像素",
+              "description": "在託管頁面使用 Google Analytics、Tag Manager、Meta、TikTok 和 LinkedIn。",
+              "descriptionWithoutTagManager": "在託管頁面使用 Google Analytics、Meta、TikTok 和 LinkedIn。"
+            },
+            "domains": {
+              "title": "自訂網域",
+              "description": "用你自己的網域提供動態 QR 碼的短連結。"
+            },
+            "assistants": {
+              "title": "AI 助理",
+              "description": "透過 MCP，在 Claude、ChatGPT、Cursor 等工具中製作 QR 碼。"
+            }
+          }
         },
         "loading": {
           "integrations": "整合",
           "connectThirdPartyServicesTo": "連接第三方服務，強化您的 QR 碼"
+        },
+        "categories": {
+          "analytics": "分析",
+          "storage": "儲存空間",
+          "assets": "素材",
+          "marketing": "行銷",
+          "crm": "CRM",
+          "communication": "通訊"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "手動輸入網址",
+          "shortLinkProvider": "短網址",
+          "qrContentSource": "QR 碼來源",
+          "assetPicker": "素材選取器",
+          "eventSink": "資料輸出"
         }
       },
       "notifications": {
@@ -8974,14 +9089,16 @@
       "pickDomain": "請選擇網域。",
       "connectFirst": "請先連結帳號。",
       "domainNotFound": "你的帳號中沒有該網域。",
-      "domainNotSaved": "無法儲存網域，請再試一次。"
+      "domainNotSaved": "無法儲存網域，請再試一次。",
+      "noApiKeys": "此整合不使用 API 金鑰。"
     },
     "slackBot": {
       "unavailable": "此處無法使用 Slack 的 QRdx 機器人。",
       "signedOut": "請登入以變更此項目。",
       "notAvailableYet": "此功能尚未開放。",
       "rateLimited": "嘗試次數過多，請稍候一分鐘。",
-      "failed": "發生錯誤，請再試一次。"
+      "failed": "發生錯誤，請再試一次。",
+      "nothingToUnlink": "沒有可取消連結的項目。"
     },
     "oauthApps": {
       "signedOut": "請登入以管理 OAuth 應用程式。",

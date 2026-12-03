@@ -4,10 +4,10 @@
 // localizeContent().
 //
 // Only the copy of this app's own pages: the app's navigation, the editor,
-// /mcp, /ai/art and the page types' names the app's search shows. The
-// marketing pages' copy (the generators, the landing pages, barcodes,
-// templates, integrations, plugins) is the marketing site's to translate,
-// in its own memories.
+// /mcp, /ai/art, the page types' names the app's search shows and the
+// integrations' copy in Settings → Integrations. The marketing pages' copy
+// (the generators, the landing pages, barcodes, templates, the integrations
+// pages, plugins) is the marketing site's to translate, in its own memories.
 
 import {
   ALLOWANCES as ART_ALLOWANCES,
@@ -22,6 +22,7 @@ import {
   MCP_TOOLS,
 } from "@/app/[lang]/(home)/mcp/content";
 import { faqItems as artFaqItems } from "@/components/sections/ai-art/faq-items";
+import { allIntegrationCopy } from "@/lib/integration-copy";
 import { listTemplates } from "@/lib/landing/templates";
 import { mcpMoreClients, mcpServerUrl } from "@/lib/mcp-clients";
 import { baseUrl } from "@/lib/metadata";
@@ -97,6 +98,14 @@ export const CONTENT_SOURCES: readonly ContentSource[] = [
       Object.fromEntries(
         listTemplates().map((template) => [template.type, template.label]),
       ),
+  },
+  // Settings → Integrations and each integration's page put the registry's
+  // copy in the reader's language (lib/integration-copy-server.ts).
+  {
+    namespace: "integrations",
+    surface:
+      "Settings → Integrations in the signed-in app: each connected tool's one-line description, its feature list, what each capability does in QRdx and where to create an API key. Tool, product and plan names (Stripe, Payment Links, HubSpot), API scopes, key prefixes and field values stay exactly as written; menu paths in a tool (Settings → Developer → API keys) keep the tool's English menu names",
+    data: allIntegrationCopy,
   },
 ];
 

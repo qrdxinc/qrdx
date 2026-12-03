@@ -3916,7 +3916,28 @@
         "lastTry": "Ostatnia próba",
         "tryAttemptsOf8": " (próba {attempts, number} z 8)",
         "justNow": "przed chwilą",
-        "inAMoment": "za chwilę"
+        "inAMoment": "za chwilę",
+        "never": "nigdy",
+        "status": {
+          "idle": "Czeka na nowe dane",
+          "ok": "Zsynchr.",
+          "retrying": "Ponawianie",
+          "failed": "Zatrzymano",
+          "failedAfterTries": "Zatrzymano po {count, number} nieudanych próbach",
+          "paused": "Wyłączone"
+        },
+        "errors": {
+          "unauthorized": "połączenie zostało odrzucone; połącz konto ponownie",
+          "forbidden": "konto na to nie pozwala",
+          "not_found": "miejsce docelowe już nie istnieje",
+          "rate_limited": "limit zapytań",
+          "server": "usługa zgłosiła błąd",
+          "network": "nie udało się połączyć z usługą",
+          "bad_request": "żądanie zostało odrzucone",
+          "conflict": "konflikt",
+          "upgrade_required": "wymaga płatnego planu",
+          "unexpected": "nieoczekiwany błąd"
+        }
       },
       "cloudFileButton": {
         "fromName": "Z {name}",
@@ -5005,7 +5026,8 @@
           "connectWithYourLabel": "Połącz za pomocą: {label}",
           "save": "Zapisz",
           "connect": "Połącz",
-          "nameConnected": "Połączono: {name}"
+          "nameConnected": "Połączono: {name}",
+          "couldntConnect": "Nie udało się połączyć. Spróbuj ponownie."
         },
         "connectedAccountPanel": {
           "account": "Konto:",
@@ -5030,7 +5052,9 @@
           "restricted": "Z ograniczeniami",
           "defaultDomainSaved": "Zapisano domyślną domenę",
           "linkCopied": "Skopiowano link",
-          "couldntCopySelectTheLink": "Nie udało się skopiować. Zaznacz link i skopiuj go ręcznie."
+          "couldntCopySelectTheLink": "Nie udało się skopiować. Zaznacz link i skopiuj go ręcznie.",
+          "couldntLoadDomains": "Nie udało się wczytać domen",
+          "couldntSaveDomain": "Nie udało się zapisać domeny."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Nowy arkusz z każdym skanem kodów z przestrzeni roboczej (od najstarszych, do 50 000): czas, kod, kraj, miasto, urządzenie, system, przeglądarka, źródło odwołania i język. Dla jednego kodu użyj Eksportu na stronie kodu, a dla odpowiedzi z formularzy – na ekranie Odpowiedzi danej strony.",
@@ -5089,7 +5113,9 @@
           "loadMoreLinks": "Wczytaj więcej linków",
           "loadingLinks": "Wczytywanie linków…",
           "tryAgain": "Spróbuj ponownie",
-          "thatsEveryLink": "To wszystkie linki."
+          "thatsEveryLink": "To wszystkie linki.",
+          "archiveTitle": "Zarchiwizować {link}?",
+          "archiveBody": "Zniknie z tej listy. Dub zachowa link, a możesz go tam przywrócić z archiwum."
         },
         "integrationDetail": {
           "connected": "Połączono",
@@ -5122,7 +5148,38 @@
           "nameDisconnected": "Odłączono {name}",
           "failedToDisconnectIntegration": "Nie udało się odłączyć integracji",
           "connectNotFinished": "Nie ukończono łączenia z {name}",
-          "connectNotFinishedHint": "Jeśli po zalogowaniu {name} pokazał własną stronę, spróbuj ponownie tutaj. Jesteś już wtedy zalogowany w {name}, więc powinno od razu przejść do prośby o dostęp."
+          "connectNotFinishedHint": "Jeśli po zalogowaniu {name} pokazał własną stronę, spróbuj ponownie tutaj. Jesteś już wtedy zalogowany w {name}, więc powinno od razu przejść do prośby o dostęp.",
+          "disconnectTitle": "Rozłączyć {name}?",
+          "disconnectBody": "QRdx usunie to połączenie wraz z zapisanymi ustawieniami i przestanie korzystać z {name}. Jeśli {name} na to pozwala, dostęp QRdx zostanie tam również cofnięty.",
+          "cancel": "Anuluj",
+          "connectErrors": {
+            "unauthorized": "Aby połączyć integracje, musisz być zalogowany",
+            "no_code": "Nie otrzymano kodu autoryzacji",
+            "missing_verifier": "Weryfikacja bezpieczeństwa nie powiodła się",
+            "token_exchange_failed": "Nie udało się wymienić kodu autoryzacji",
+            "unexpected_error": "Wystąpił nieoczekiwany błąd",
+            "plan_required": "Alerty Slack są częścią planu Business.",
+            "two_factor_required": "Ten workspace wymaga weryfikacji dwuetapowej. Włącz ją w Ustawieniach, w sekcji Profil i bezpieczeństwo, a potem spróbuj ponownie.",
+            "confirmation_required": "Najpierw potwierdź, że to Ty: spróbuj ponownie tutaj, a QRdx zapyta o potwierdzenie, zanim przekieruje Cię do {name}.",
+            "limit_reached": "Ten workspace ma już {count, number} kanałów Slack lub Discord.",
+            "not_configured": "Nie można teraz połączyć z {name}.",
+            "dev_disabled": "Wywołania połączonych narzędzi są wyłączone poza środowiskiem produkcyjnym.",
+            "provider_rejected": "{name} nie dokończył połączenia. Spróbuj ponownie.",
+            "rate_limited": "Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.",
+            "slack_bot_cancelled": "Bot nie został dodany do Slack.",
+            "slack_bot_failed": "Slack nie dokończył dodawania bota. Spróbuj ponownie.",
+            "slack_bot_enterprise": "Dodawaj bota do jednego workspace’u Slack naraz, a nie do całej organizacji Enterprise Grid.",
+            "slack_bot_unavailable": "Bot QRdx nie jest jeszcze dostępny."
+          },
+          "howTo": {
+            "keyCreate": "Utwórz klucz w {name} (link powyżej).",
+            "keyPaste": "Wklej go tutaj. QRdx sprawdzi go w {name} i zapisze w postaci zaszyfrowanej.",
+            "keyPasteFormat": "Wklej go tutaj. QRdx sprawdzi jego format i zapisze go w postaci zaszyfrowanej. {name} akceptuje każdy klucz, więc po połączeniu wyślij testowe zdarzenie.",
+            "keyDisconnect": "Możesz się rozłączyć w dowolnej chwili; jeśli już nie korzystasz z klucza, usuń go też w {name}.",
+            "oauthStart": "Kliknij {button}, aby rozpocząć bezpieczne logowanie w {name}.",
+            "oauthApprove": "Zatwierdź dostęp, o który prosi QRdx. Tokeny są przechowywane w postaci zaszyfrowanej.",
+            "oauthReturn": "Wracasz tutaj z połączonym kontem i w każdej chwili możesz je odłączyć."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Wysyłaj odpowiedzi z formularzy do {name}",
@@ -5236,7 +5293,24 @@
           "apiKey": "Klucz API",
           "save": "Zapisz",
           "connect": "Połącz",
-          "nameConnected": "{name} połączony"
+          "nameConnected": "{name} połączony",
+          "couldntConnect": "Nie udało się połączyć. Spróbuj ponownie.",
+          "steps": {
+            "stripe": {
+              "one": "Panel Stripe → Developers → API keys → Create restricted key.",
+              "two": "Nazwij go „QRdx”. Ustaw Payment Links na Read, a wszystko inne zostaw na None.",
+              "three": "Utwórz klucz i wklej go tutaj (rk_live_… lub rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Nazwij go „QRdx” i wybierz datę wygaśnięcia (lub żadną). Skopiuj klucz; wyświetla się tylko raz."
+            },
+            "shopify": {
+              "one": "Panel administracyjny Shopify → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Utwórz wersję z zakresem read_products, opublikuj ją, a następnie zainstaluj w tym sklepie.",
+              "three": "Wklej domenę sklepu oraz client ID i secret aplikacji (Dev Dashboard → twoja aplikacja → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Gotowe do wyboru",
@@ -5246,7 +5320,10 @@
           "nothingToPickYet": "Na razie nie ma nic do wyboru.",
           "andMoreInThePicker": "I więcej w selektorze.",
           "theCsvHasOneRow": "Plik CSV zawiera jeden wiersz na każdy aktywny produkt (do 1000) w formacie importera: miejsce docelowe, tytuł, folder i tagi. Zaimportuj go, aby utworzyć dynamiczny kod dla każdego produktu.",
-          "openTitle": "Otwórz {title}"
+          "openTitle": "Otwórz {title}",
+          "whereEditor": "Panel → Nowy kod (w edytorze, w typie URL, znajdziesz to w opcji Use a link from…)",
+          "whereCalcom": "typ Cal.com w edytorze",
+          "couldntLoad": "Nie udało się wczytać."
         },
         "page": {
           "integrations": "Integracje",
@@ -5263,11 +5340,49 @@
           "noIntegrationsMatchSearch": "Brak integracji pasujących do „{search}”.",
           "clearSearch": "Wyczyść wyszukiwanie",
           "searchIntegrations": "Szukaj integracji",
-          "openToDisconnectIt": "Otwórz, aby je odłączyć."
+          "openToDisconnectIt": "Otwórz, aby je odłączyć.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Alerty na Slacku, Discordzie i e-mailem",
+              "description": "Kamienie milowe skanów, odpowiedzi z formularzy i zmiany kodów oraz cotygodniowe podsumowanie."
+            },
+            "webhooks": {
+              "title": "Webhooki, Zapier, Make i n8n",
+              "description": "Wysyłaj skany, odpowiedzi z formularzy i zmiany kodów do własnych narzędzi."
+            },
+            "pixels": {
+              "title": "Piksele śledzące",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok i LinkedIn na hostowanych stronach.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok i LinkedIn na hostowanych stronach."
+            },
+            "domains": {
+              "title": "Własne domeny",
+              "description": "Udostępniaj krótkie linki swoich dynamicznych kodów QR z własnej domeny."
+            },
+            "assistants": {
+              "title": "Asystenci AI",
+              "description": "Twórz kody QR w Claude, ChatGPT, Cursorze i nie tylko przez MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Integracje",
           "connectThirdPartyServicesTo": "Połącz zewnętrzne usługi, aby wzbogacić swoje kody QR"
+        },
+        "categories": {
+          "analytics": "Analityka",
+          "storage": "Przechowywanie",
+          "assets": "Zasoby",
+          "marketing": "Marketing",
+          "crm": "CRM",
+          "communication": "Komunikacja"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "Ręczny URL",
+          "shortLinkProvider": "Krótkie linki",
+          "qrContentSource": "Źródło QR",
+          "assetPicker": "Wybór zasobów",
+          "eventSink": "Wysyłanie"
         }
       },
       "notifications": {
@@ -8974,14 +9089,16 @@
       "pickDomain": "Wybierz domenę.",
       "connectFirst": "Najpierw połącz konto.",
       "domainNotFound": "Tej domeny nie ma na Twoim koncie.",
-      "domainNotSaved": "Nie udało się zapisać domeny. Spróbuj ponownie."
+      "domainNotSaved": "Nie udało się zapisać domeny. Spróbuj ponownie.",
+      "noApiKeys": "Ta integracja nie korzysta z kluczy API."
     },
     "slackBot": {
       "unavailable": "Bot QRdx dla Slack nie jest tu dostępny.",
       "signedOut": "Zaloguj się, aby to zmienić.",
       "notAvailableYet": "To nie jest jeszcze dostępne.",
       "rateLimited": "Zbyt wiele prób. Poczekaj minutę.",
-      "failed": "Coś poszło nie tak. Spróbuj ponownie."
+      "failed": "Coś poszło nie tak. Spróbuj ponownie.",
+      "nothingToUnlink": "Nie ma czego odłączyć."
     },
     "oauthApps": {
       "signedOut": "Zaloguj się, aby zarządzać aplikacjami OAuth.",

@@ -3916,7 +3916,28 @@
         "lastTry": "最后一次",
         "tryAttemptsOf8": "（第 {attempts, number} 次尝试，共 8 次）",
         "justNow": "刚刚",
-        "inAMoment": "稍后"
+        "inAMoment": "稍后",
+        "never": "从未",
+        "status": {
+          "idle": "等待新数据",
+          "ok": "已同步",
+          "retrying": "重试中",
+          "failed": "已停止",
+          "failedAfterTries": "失败 {count, number} 次后已停止",
+          "paused": "已关闭"
+        },
+        "errors": {
+          "unauthorized": "连接被拒绝，请重新连接账号",
+          "forbidden": "该账号不允许此操作",
+          "not_found": "目标已不存在",
+          "rate_limited": "请求频率受限",
+          "server": "服务出现错误",
+          "network": "无法连接到该服务",
+          "bad_request": "请求被拒绝",
+          "conflict": "冲突",
+          "upgrade_required": "需要付费方案",
+          "unexpected": "意外错误"
+        }
       },
       "cloudFileButton": {
         "fromName": "来自 {name}",
@@ -5005,7 +5026,8 @@
           "connectWithYourLabel": "使用您的{label}连接",
           "save": "保存",
           "connect": "连接",
-          "nameConnected": "{name} 已连接"
+          "nameConnected": "{name} 已连接",
+          "couldntConnect": "无法连接，请重试。"
         },
         "connectedAccountPanel": {
           "account": "账号：",
@@ -5030,7 +5052,9 @@
           "restricted": "受限",
           "defaultDomainSaved": "默认域名已保存",
           "linkCopied": "链接已复制",
-          "couldntCopySelectTheLink": "无法复制。请选中链接后手动复制。"
+          "couldntCopySelectTheLink": "无法复制。请选中链接后手动复制。",
+          "couldntLoadDomains": "无法加载域名",
+          "couldntSaveDomain": "无法保存域名。"
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "新建一个电子表格，包含工作区内所有二维码的每次扫描记录（按时间从旧到新，最多 50,000 条）：时间、二维码、国家/地区、城市、设备、操作系统、浏览器、来源页面和语言。如需导出单个二维码，请在该二维码页面使用“导出”；如需导出表单回复，请在页面的“回复”界面使用。",
@@ -5089,7 +5113,9 @@
           "loadMoreLinks": "加载更多链接",
           "loadingLinks": "正在加载链接…",
           "tryAgain": "重试",
-          "thatsEveryLink": "已显示全部链接。"
+          "thatsEveryLink": "已显示全部链接。",
+          "archiveTitle": "归档 {link}？",
+          "archiveBody": "它将从此列表中移除。Dub 会保留该链接，你可以在 Dub 中取消归档。"
         },
         "integrationDetail": {
           "connected": "已连接",
@@ -5122,7 +5148,38 @@
           "nameDisconnected": "{name} 已断开连接",
           "failedToDisconnectIntegration": "断开集成失败",
           "connectNotFinished": "{name} 未完成连接",
-          "connectNotFinishedHint": "如果登录后 {name} 显示了它自己的页面，请在此重试。此时你已登录 {name}，所以应该会直接进入授权请求。"
+          "connectNotFinishedHint": "如果登录后 {name} 显示了它自己的页面，请在此重试。此时你已登录 {name}，所以应该会直接进入授权请求。",
+          "disconnectTitle": "断开 {name}？",
+          "disconnectBody": "QRdx 会删除此连接及随之保存的设置，并停止使用 {name}。如果 {name} 支持，QRdx 在该处的访问权限也会一并撤销。",
+          "cancel": "取消",
+          "connectErrors": {
+            "unauthorized": "必须登录后才能连接集成",
+            "no_code": "未收到授权码",
+            "missing_verifier": "安全验证失败",
+            "token_exchange_failed": "授权码交换失败",
+            "unexpected_error": "发生意外错误",
+            "plan_required": "Slack 提醒属于 Business 套餐。",
+            "two_factor_required": "此工作区要求两步验证。请在“设置”的“个人资料与安全”中开启，然后重试。",
+            "confirmation_required": "请先确认是你本人操作：在此重试，QRdx 会在跳转到 {name} 之前先询问你。",
+            "limit_reached": "该工作区已有 {count, number} 个 Slack 或 Discord 频道。",
+            "not_configured": "{name} 暂时无法连接。",
+            "dev_disabled": "非生产环境下，对已连接工具的调用处于关闭状态。",
+            "provider_rejected": "{name} 未完成连接，请重试。",
+            "rate_limited": "尝试次数过多。请等待一分钟后重试。",
+            "slack_bot_cancelled": "机器人未添加到 Slack。",
+            "slack_bot_failed": "Slack 未完成机器人的添加，请重试。",
+            "slack_bot_enterprise": "请一次将机器人添加到一个 Slack 工作区，而不是整个 Enterprise Grid 组织。",
+            "slack_bot_unavailable": "QRdx 机器人暂不可用。"
+          },
+          "howTo": {
+            "keyCreate": "在 {name} 中创建密钥（见上方链接）。",
+            "keyPaste": "粘贴到此处。QRdx 会通过 {name} 验证密钥，并加密存储。",
+            "keyPasteFormat": "粘贴到此处。QRdx 会检查其格式并加密存储。{name} 接受任何密钥，因此连接后请发送一个测试事件。",
+            "keyDisconnect": "可随时断开连接；如果不再使用，也请在 {name} 中删除该密钥。",
+            "oauthStart": "点击 {button}，开始通过 {name} 安全登录。",
+            "oauthApprove": "批准 QRdx 请求的访问权限。令牌会加密存储。",
+            "oauthReturn": "完成后你会回到这里，状态为已连接，并且可以随时断开连接。"
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "将表单回复发送到 {name}",
@@ -5236,7 +5293,24 @@
           "apiKey": "API 密钥",
           "save": "保存",
           "connect": "连接",
-          "nameConnected": "{name} 已连接"
+          "nameConnected": "{name} 已连接",
+          "couldntConnect": "无法连接，请重试。",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key。",
+              "two": "命名为“QRdx”。将 Payment Links 设为 Read，其余保持 None。",
+              "three": "创建密钥后粘贴到这里（rk_live_… 或 rk_test_…）。"
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add。",
+              "two": "命名为“QRdx”，并选择有效期（或不设有效期）。复制密钥，它只显示一次。"
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app。",
+              "two": "创建一个包含 read_products 权限范围的版本，发布后安装到此店铺。",
+              "three": "粘贴店铺域名，以及应用的 client ID 和 secret（Dev Dashboard → 你的应用 → Settings）。"
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "可供选择",
@@ -5246,7 +5320,10 @@
           "nothingToPickYet": "暂无可选项。",
           "andMoreInThePicker": "选择器中还有更多。",
           "theCsvHasOneRow": "CSV 中每个有效商品占一行（最多 1,000 个），采用导入器的格式：目标地址、标题、文件夹和标签。导入后即可为每个商品生成动态二维码。",
-          "openTitle": "打开 {title}"
+          "openTitle": "打开 {title}",
+          "whereEditor": "控制台 → 新建二维码（在编辑器的 URL 类型中，位于“使用来自…的链接”下）",
+          "whereCalcom": "编辑器中的 Cal.com 类型",
+          "couldntLoad": "无法加载。"
         },
         "page": {
           "integrations": "集成",
@@ -5263,11 +5340,49 @@
           "noIntegrationsMatchSearch": "没有与“{search}”匹配的集成。",
           "clearSearch": "清除搜索",
           "searchIntegrations": "搜索集成",
-          "openToDisconnectIt": "打开即可断开连接。"
+          "openToDisconnectIt": "打开即可断开连接。",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack、Discord 和邮件提醒",
+              "description": "扫描里程碑、表单回复和二维码变更，另有每周摘要。"
+            },
+            "webhooks": {
+              "title": "Webhook、Zapier、Make 和 n8n",
+              "description": "将扫描、表单回复和二维码变更发送到你自己的工具。"
+            },
+            "pixels": {
+              "title": "跟踪像素",
+              "description": "在托管页面上使用 Google Analytics、Tag Manager、Meta、TikTok 和 LinkedIn。",
+              "descriptionWithoutTagManager": "在托管页面上使用 Google Analytics、Meta、TikTok 和 LinkedIn。"
+            },
+            "domains": {
+              "title": "自定义域名",
+              "description": "用你自己的域名提供动态二维码的短链接。"
+            },
+            "assistants": {
+              "title": "AI 助手",
+              "description": "通过 MCP，在 Claude、ChatGPT、Cursor 等工具中生成二维码。"
+            }
+          }
         },
         "loading": {
           "integrations": "集成",
           "connectThirdPartyServicesTo": "连接第三方服务，增强你的二维码"
+        },
+        "categories": {
+          "analytics": "分析",
+          "storage": "存储",
+          "assets": "素材",
+          "marketing": "营销",
+          "crm": "CRM",
+          "communication": "通讯"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "手动输入网址",
+          "shortLinkProvider": "短链接",
+          "qrContentSource": "二维码来源",
+          "assetPicker": "素材选择器",
+          "eventSink": "数据输出"
         }
       },
       "notifications": {
@@ -8974,14 +9089,16 @@
       "pickDomain": "请选择一个域名。",
       "connectFirst": "请先连接账户。",
       "domainNotFound": "该域名不在你的账户中。",
-      "domainNotSaved": "无法保存域名，请重试。"
+      "domainNotSaved": "无法保存域名，请重试。",
+      "noApiKeys": "此集成不使用 API 密钥。"
     },
     "slackBot": {
       "unavailable": "此处不提供 Slack 的 QRdx 机器人。",
       "signedOut": "请登录后再更改。",
       "notAvailableYet": "此功能暂不可用。",
       "rateLimited": "尝试次数过多，请稍等一分钟。",
-      "failed": "出了点问题，请重试。"
+      "failed": "出了点问题，请重试。",
+      "nothingToUnlink": "没有可取消关联的内容。"
     },
     "oauthApps": {
       "signedOut": "请登录后管理 OAuth 应用。",

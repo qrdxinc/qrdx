@@ -3916,7 +3916,28 @@
         "lastTry": "Ultimo tentativo",
         "tryAttemptsOf8": " (tentativo {attempts, number} di 8)",
         "justNow": "adesso",
-        "inAMoment": "tra un attimo"
+        "inAMoment": "tra un attimo",
+        "never": "mai",
+        "status": {
+          "idle": "In attesa di nuovi dati",
+          "ok": "Sincronizzato",
+          "retrying": "Nuovo invio",
+          "failed": "Interrotto",
+          "failedAfterTries": "Interrotto dopo {count, number} tentativi falliti",
+          "paused": "Off"
+        },
+        "errors": {
+          "unauthorized": "la connessione è stata rifiutata; ricollega l’account",
+          "forbidden": "l’account non lo consente",
+          "not_found": "la destinazione non esiste più",
+          "rate_limited": "limite di richieste",
+          "server": "il servizio ha avuto un errore",
+          "network": "il servizio non è raggiungibile",
+          "bad_request": "la richiesta è stata rifiutata",
+          "conflict": "conflitto",
+          "upgrade_required": "serve un piano a pagamento",
+          "unexpected": "errore imprevisto"
+        }
       },
       "cloudFileButton": {
         "fromName": "Da {name}",
@@ -5005,7 +5026,8 @@
           "connectWithYourLabel": "Collegati con {label}",
           "save": "Salva",
           "connect": "Connetti",
-          "nameConnected": "{name} connesso"
+          "nameConnected": "{name} connesso",
+          "couldntConnect": "Impossibile connettersi. Riprova."
         },
         "connectedAccountPanel": {
           "account": "Account:",
@@ -5030,7 +5052,9 @@
           "restricted": "Limitato",
           "defaultDomainSaved": "Dominio predefinito salvato",
           "linkCopied": "Link copiato",
-          "couldntCopySelectTheLink": "Impossibile copiare. Seleziona il link e copialo manualmente."
+          "couldntCopySelectTheLink": "Impossibile copiare. Seleziona il link e copialo manualmente.",
+          "couldntLoadDomains": "Impossibile caricare i domini",
+          "couldntSaveDomain": "Impossibile salvare il dominio."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Un nuovo foglio di calcolo con ogni scansione dei codici del workspace (dalla più vecchia, fino a 50,000): ora, codice, paese, città, dispositivo, sistema operativo, browser, referrer e lingua. Per un solo codice, usa Esporta nella pagina del codice; per le risposte dei moduli, nella schermata Risposte della pagina.",
@@ -5089,7 +5113,9 @@
           "loadMoreLinks": "Carica altri link",
           "loadingLinks": "Caricamento dei link…",
           "tryAgain": "Riprova",
-          "thatsEveryLink": "Non ci sono altri link."
+          "thatsEveryLink": "Non ci sono altri link.",
+          "archiveTitle": "Archiviare {link}?",
+          "archiveBody": "Esce da questo elenco. Dub conserva il link e da lì puoi ripristinarlo."
         },
         "integrationDetail": {
           "connected": "Connesso",
@@ -5122,7 +5148,38 @@
           "nameDisconnected": "{name} scollegato",
           "failedToDisconnectIntegration": "Impossibile scollegare l’integrazione",
           "connectNotFinished": "{name} non ha completato il collegamento",
-          "connectNotFinishedHint": "Se {name} ha mostrato una sua pagina dopo l’accesso, riprova da qui. A quel punto hai già effettuato l’accesso a {name}, quindi dovresti passare direttamente alla richiesta di accesso."
+          "connectNotFinishedHint": "Se {name} ha mostrato una sua pagina dopo l’accesso, riprova da qui. A quel punto hai già effettuato l’accesso a {name}, quindi dovresti passare direttamente alla richiesta di accesso.",
+          "disconnectTitle": "Disconnettere {name}?",
+          "disconnectBody": "QRdx elimina questa connessione e le impostazioni salvate con essa, e smette di usare {name}. Dove {name} lo supporta, anche l’accesso di QRdx viene revocato.",
+          "cancel": "Annulla",
+          "connectErrors": {
+            "unauthorized": "Devi aver effettuato l’accesso per connettere le integrazioni",
+            "no_code": "Codice di autorizzazione non ricevuto",
+            "missing_verifier": "Verifica di sicurezza non riuscita",
+            "token_exchange_failed": "Scambio del codice di autorizzazione non riuscito",
+            "unexpected_error": "Si è verificato un errore imprevisto",
+            "plan_required": "Gli avvisi di Slack sono inclusi nel piano Business.",
+            "two_factor_required": "Questo workspace richiede la verifica in due passaggi. Attivala in Impostazioni, sotto Profilo e sicurezza, poi riprova.",
+            "confirmation_required": "Prima conferma che sei tu: riprova da qui e QRdx ti chiederà conferma prima di portarti su {name}.",
+            "limit_reached": "Quel workspace ha già {count, number} canali Slack o Discord.",
+            "not_configured": "Al momento non è possibile connettere {name}.",
+            "dev_disabled": "Le chiamate agli strumenti connessi sono disattivate fuori dalla produzione.",
+            "provider_rejected": "{name} non ha completato la connessione. Riprova.",
+            "rate_limited": "Troppi tentativi. Aspetta un minuto e riprova.",
+            "slack_bot_cancelled": "Il bot non è stato aggiunto a Slack.",
+            "slack_bot_failed": "Slack non ha completato l’aggiunta del bot. Riprova.",
+            "slack_bot_enterprise": "Aggiungi il bot a un workspace Slack alla volta, non a un’intera organizzazione Enterprise Grid.",
+            "slack_bot_unavailable": "Il bot di QRdx non è ancora disponibile."
+          },
+          "howTo": {
+            "keyCreate": "Crea la chiave in {name} (link qui sopra).",
+            "keyPaste": "Incollala qui. QRdx la verifica con {name} e la archivia cifrata.",
+            "keyPasteFormat": "Incollala qui. QRdx ne controlla il formato e la archivia cifrata. {name} accetta qualsiasi chiave, quindi invia un evento di prova dopo la connessione.",
+            "keyDisconnect": "Puoi disconnetterti in qualsiasi momento; elimina la chiave anche in {name} se non la usi più.",
+            "oauthStart": "Fai clic su {button} per avviare un accesso sicuro con {name}.",
+            "oauthApprove": "Approva l’accesso richiesto da QRdx. I token vengono archiviati in forma cifrata.",
+            "oauthReturn": "Torni qui con l’account collegato e puoi scollegarlo in qualsiasi momento."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Invia le risposte dei moduli a {name}",
@@ -5236,7 +5293,24 @@
           "apiKey": "Chiave API",
           "save": "Salva",
           "connect": "Connetti",
-          "nameConnected": "{name} connesso"
+          "nameConnected": "{name} connesso",
+          "couldntConnect": "Impossibile connettersi. Riprova.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Chiamala “QRdx”. Imposta Payment Links su Read e lascia tutto il resto su None.",
+              "three": "Crea la chiave e incollala qui (rk_live_… o rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Chiamala “QRdx” e scegli una scadenza (o nessuna). Copia la chiave: viene mostrata una sola volta."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Crea una versione con lo scope read_products, rilasciala, poi installala su questo negozio.",
+              "three": "Incolla il dominio del negozio, il client ID e il secret dell’app (Dev Dashboard → la tua app → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Pronto da scegliere",
@@ -5246,7 +5320,10 @@
           "nothingToPickYet": "Ancora nulla da scegliere.",
           "andMoreInThePicker": "E altro ancora nel selettore.",
           "theCsvHasOneRow": "Il CSV ha una riga per ogni prodotto attivo (fino a 1.000) nel formato dell’importatore: destinazione, titolo, cartella e tag. Importalo per creare un QR code dinamico per ogni prodotto.",
-          "openTitle": "Apri {title}"
+          "openTitle": "Apri {title}",
+          "whereEditor": "Dashboard → Nuovo codice (nell’editor, per il tipo URL si trova sotto Use a link from…)",
+          "whereCalcom": "il tipo Cal.com nell’editor",
+          "couldntLoad": "Impossibile caricare."
         },
         "page": {
           "integrations": "Integrazioni",
@@ -5263,11 +5340,49 @@
           "noIntegrationsMatchSearch": "Nessuna integrazione corrisponde a “{search}”.",
           "clearSearch": "Cancella ricerca",
           "searchIntegrations": "Cerca integrazioni",
-          "openToDisconnectIt": "Aprila per disconnetterla."
+          "openToDisconnectIt": "Aprila per disconnetterla.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Avvisi su Slack, Discord e via email",
+              "description": "Traguardi di scansioni, risposte ai moduli e modifiche ai codici, più un riepilogo settimanale."
+            },
+            "webhooks": {
+              "title": "Webhook, Zapier, Make e n8n",
+              "description": "Invia scansioni, risposte ai moduli e modifiche ai codici ai tuoi strumenti."
+            },
+            "pixels": {
+              "title": "Pixel di tracciamento",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok e LinkedIn sulle pagine ospitate.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok e LinkedIn sulle pagine ospitate."
+            },
+            "domains": {
+              "title": "Domini personalizzati",
+              "description": "Servi i link brevi dei tuoi QR code dinamici dal tuo dominio."
+            },
+            "assistants": {
+              "title": "Assistenti IA",
+              "description": "Crea QR code da Claude, ChatGPT, Cursor e altri tramite MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Integrazioni",
           "connectThirdPartyServicesTo": "Collega servizi di terze parti per potenziare i tuoi QR code"
+        },
+        "categories": {
+          "analytics": "Analisi",
+          "storage": "Archiviazione",
+          "assets": "Risorse",
+          "marketing": "Marketing",
+          "crm": "CRM",
+          "communication": "Comunicazione"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL manuale",
+          "shortLinkProvider": "Link brevi",
+          "qrContentSource": "Fonte QR",
+          "assetPicker": "Selettore asset",
+          "eventSink": "Dati in uscita"
         }
       },
       "notifications": {
@@ -8974,14 +9089,16 @@
       "pickDomain": "Scegli un dominio.",
       "connectFirst": "Collega prima l’account.",
       "domainNotFound": "Questo dominio non è nel tuo account.",
-      "domainNotSaved": "Impossibile salvare il dominio. Riprova."
+      "domainNotSaved": "Impossibile salvare il dominio. Riprova.",
+      "noApiKeys": "Questa integrazione non usa chiavi API."
     },
     "slackBot": {
       "unavailable": "Il bot QRdx per Slack non è disponibile qui.",
       "signedOut": "Accedi per modificarlo.",
       "notAvailableYet": "Non è ancora disponibile.",
       "rateLimited": "Troppi tentativi. Aspetta un minuto.",
-      "failed": "Qualcosa è andato storto. Riprova."
+      "failed": "Qualcosa è andato storto. Riprova.",
+      "nothingToUnlink": "Non c’è nulla da scollegare."
     },
     "oauthApps": {
       "signedOut": "Accedi per gestire le app OAuth.",

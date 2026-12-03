@@ -105,6 +105,7 @@ export function readSyncState(value: unknown): SyncState | null {
       ? { at: raw.cursor.at, id: str(raw.cursor.id) ?? "" }
       : null;
   const status = raw.status;
+  const errorCode = str(raw.lastErrorCode);
   return {
     enabled: raw.enabled,
     organizationId: str(raw.organizationId),
@@ -120,6 +121,15 @@ export function readSyncState(value: unknown): SyncState | null {
         ? status
         : "idle",
     lastError: str(raw.lastError),
+    // Only written with an error; older states have neither.
+    ...(errorCode && {
+      lastErrorCode: errorCode,
+      lastErrorStatus:
+        typeof raw.lastErrorStatus === "number" &&
+        Number.isInteger(raw.lastErrorStatus)
+          ? raw.lastErrorStatus
+          : null,
+    }),
     lastAttemptAt: str(raw.lastAttemptAt),
     lastSuccessAt: str(raw.lastSuccessAt),
     delivered: num(raw.delivered),
@@ -181,27 +191,69 @@ export function syncFailure(error: unknown): unknown {
   return error instanceof SinkPartialDeliveryError ? error.cause : error;
 }
 
+/**
+ * The generic wording of each failure, in English for logs and the admin
+ * console. The dashboard says it in the reader's language from the code
+ * (`lastErrorCode`).
+ */
+const SYNC_ERROR_LABELS = {
+  unauthorized: "the connection was rejected; reconnect the account",
+  forbidden: "the account doesn't allow this",
+  not_found: "the destination no longer exists",
+  rate_limited: "rate limited",
+  server: "the service had an error",
+  network: "the service couldn't be reached",
+  bad_request: "the request was rejected",
+  conflict: "conflict",
+  upgrade_required: "needs a paid plan",
+  unexpected: "unexpected error",
+} as const;
+
+export type SyncErrorCode = keyof typeof SYNC_ERROR_LABELS;
+
+export const SYNC_ERROR_CODES = Object.keys(
+  SYNC_ERROR_LABELS
+) as readonly SyncErrorCode[];
+
+/** True for a code the dashboard has its own wording for. */
+export function isSyncErrorCode(code: unknown): code is SyncErrorCode {
+  return typeof code === "string" && Object.hasOwn(SYNC_ERROR_LABELS, code);
+}
+
 /** Text for the dashboard and logs: provider and status, no response body. */
 export function describeSyncError(error: unknown): string {
   if (isIntegrationApiError(error)) {
     // The client's own safe wording (Zoho CRM's record errors) says more.
     if (error.detail) return error.detail.slice(0, 300);
-    const labels: Record<string, string> = {
-      unauthorized: "the connection was rejected; reconnect the account",
-      forbidden: "the account doesn't allow this",
-      not_found: "the destination no longer exists",
-      rate_limited: "rate limited",
-      server: "the service had an error",
-      network: "the service couldn't be reached",
-      bad_request: "the request was rejected",
-      conflict: "conflict",
-      upgrade_required: "needs a paid plan",
-    };
     const status = error.status ? ` (HTTP ${error.status})` : "";
-    return `${labels[error.code] ?? error.code}${status}`;
+    const label = isSyncErrorCode(error.code)
+      ? SYNC_ERROR_LABELS[error.code]
+      : error.code;
+    return `${label}${status}`;
   }
-  return "unexpected error";
+  return SYNC_ERROR_LABELS.unexpected;
 }
+
+/**
+ * The code and HTTP status behind describeSyncError's generic wording, or
+ * null when its text is the client's own detail (shown as written).
+ */
+export function syncErrorKey(
+  error: unknown
+): { code: SyncErrorCode; status: number | null } | null {
+  if (isIntegrationApiError(error)) {
+    if (error.detail || !isSyncErrorCode(error.code)) return null;
+    return { code: error.code, status: error.status || null };
+  }
+  return { code: "unexpected", status: null };
+}
+
+/** A state's failure fields once it has none (the code ones are left out). */
+const NO_ERROR = {
+  lastError: null,
+  lastErrorCode: undefined,
+  lastErrorStatus: undefined,
+} as const;
 
 /** State after a delivery attempt; `now` is when the attempt finished. */
 export function nextSyncState(
@@ -237,7 +289,7 @@ export function nextSyncState(
       attempts: 0,
       nextAttemptAt: null,
       status: "ok",
-      lastError: null,
+      ...NO_ERROR,
       lastSuccessAt: now.toISOString(),
       delivered: state.delivered + result.delivered,
       skipped: state.skipped + result.skipped,
@@ -246,11 +298,14 @@ export function nextSyncState(
   const attempts = state.attempts + 1;
   const retry =
     isRetryableSyncError(outcome.error) && attempts < SYNC_MAX_ATTEMPTS;
+  const key = syncErrorKey(outcome.error);
   return {
     ...base,
     attempts,
     status: retry ? "retrying" : "failed",
     lastError: describeSyncError(outcome.error),
+    lastErrorCode: key?.code,
+    lastErrorStatus: key ? key.status : undefined,
     nextAttemptAt: retry
       ? new Date(
           now.getTime() + syncRetryDelayMs(attempts, random)
@@ -271,7 +326,7 @@ export function resumeSyncState(state: SyncState): SyncState {
       state.status === "failed" || state.status === "paused"
         ? "idle"
         : state.status,
-    lastError: null,
+    ...NO_ERROR,
   };
 }
 

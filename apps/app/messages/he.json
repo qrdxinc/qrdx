@@ -3916,7 +3916,28 @@
         "lastTry": "ניסיון אחרון",
         "tryAttemptsOf8": " (ניסיון {attempts, number} מתוך 8)",
         "justNow": "הרגע",
-        "inAMoment": "בעוד רגע"
+        "inAMoment": "בעוד רגע",
+        "never": "אף פעם",
+        "status": {
+          "idle": "ממתין לנתונים חדשים",
+          "ok": "מסונכרן",
+          "retrying": "מנסה שוב",
+          "failed": "הופסק",
+          "failedAfterTries": "הופסק אחרי {count, number} ניסיונות כושלים",
+          "paused": "כבוי"
+        },
+        "errors": {
+          "unauthorized": "החיבור נדחה; יש לחבר מחדש את החשבון",
+          "forbidden": "החשבון אינו מתיר זאת",
+          "not_found": "היעד כבר לא קיים",
+          "rate_limited": "חריגה ממגבלת קצב",
+          "server": "אירעה שגיאה בשירות",
+          "network": "לא ניתן להגיע לשירות",
+          "bad_request": "הבקשה נדחתה",
+          "conflict": "התנגשות",
+          "upgrade_required": "נדרשת תוכנית בתשלום",
+          "unexpected": "שגיאה לא צפויה"
+        }
       },
       "cloudFileButton": {
         "fromName": "מ-{name}",
@@ -5005,7 +5026,8 @@
           "connectWithYourLabel": "התחברות עם {label}",
           "save": "שמירה",
           "connect": "התחברות",
-          "nameConnected": "{name} מחובר"
+          "nameConnected": "{name} מחובר",
+          "couldntConnect": "לא ניתן להתחבר. נסו שוב."
         },
         "connectedAccountPanel": {
           "account": "חשבון:",
@@ -5030,7 +5052,9 @@
           "restricted": "מוגבל",
           "defaultDomainSaved": "דומיין ברירת המחדל נשמר",
           "linkCopied": "הקישור הועתק",
-          "couldntCopySelectTheLink": "ההעתקה נכשלה. יש לבחור את הקישור ולהעתיק אותו ידנית."
+          "couldntCopySelectTheLink": "ההעתקה נכשלה. יש לבחור את הקישור ולהעתיק אותו ידנית.",
+          "couldntLoadDomains": "לא ניתן לטעון את הדומיינים",
+          "couldntSaveDomain": "לא ניתן לשמור את הדומיין."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "גיליון אלקטרוני חדש עם כל סריקה של הקודים בסביבת העבודה (מהישנה לחדשה, עד 50,000): שעה, קוד, מדינה, עיר, מכשיר, מערכת הפעלה, דפדפן, מפנה ושפה. לקוד אחד יש להשתמש ב-Export בדף הקוד; לתשובות טפסים, במסך Responses של הדף.",
@@ -5089,7 +5113,9 @@
           "loadMoreLinks": "טעינת קישורים נוספים",
           "loadingLinks": "הקישורים נטענים…",
           "tryAgain": "לנסות שוב",
-          "thatsEveryLink": "אלה כל הקישורים."
+          "thatsEveryLink": "אלה כל הקישורים.",
+          "archiveTitle": "להעביר את {link} לארכיון?",
+          "archiveBody": "הקישור יוסר מהרשימה הזו. Dub ימשיך לשמור אותו, ואפשר להוציא אותו מהארכיון שם."
         },
         "integrationDetail": {
           "connected": "מחובר",
@@ -5122,7 +5148,38 @@
           "nameDisconnected": "החיבור ל-{name} נותק",
           "failedToDisconnectIntegration": "ניתוק האינטגרציה נכשל",
           "connectNotFinished": "החיבור ל-{name} לא הושלם",
-          "connectNotFinishedHint": "אם {name} הציג דף משלו אחרי ההתחברות, נסה שוב כאן. בשלב הזה כבר התחברת ל-{name}, ולכן המסך אמור לעבור ישר לבקשת הגישה."
+          "connectNotFinishedHint": "אם {name} הציג דף משלו אחרי ההתחברות, נסה שוב כאן. בשלב הזה כבר התחברת ל-{name}, ולכן המסך אמור לעבור ישר לבקשת הגישה.",
+          "disconnectTitle": "לנתק את {name}?",
+          "disconnectBody": "QRdx תמחק את החיבור הזה ואת ההגדרות ששמורות איתו, ותפסיק להשתמש ב-{name}. אם {name} תומך בכך, הגישה של QRdx תבוטל גם שם.",
+          "cancel": "ביטול",
+          "connectErrors": {
+            "unauthorized": "יש להתחבר לחשבון כדי לחבר אינטגרציות",
+            "no_code": "קוד ההרשאה לא התקבל",
+            "missing_verifier": "אימות האבטחה נכשל",
+            "token_exchange_failed": "המרת קוד ההרשאה נכשלה",
+            "unexpected_error": "אירעה שגיאה לא צפויה",
+            "plan_required": "התראות Slack כלולות בתוכנית Business.",
+            "two_factor_required": "סביבת העבודה הזו מחייבת אימות דו-שלבי. יש להפעיל אותו בהגדרות, תחת פרופיל ואבטחה, ואז לנסות שוב.",
+            "confirmation_required": "קודם צריך לאשר שזה אתה: נסה שוב כאן, ו-QRdx תבקש אישור לפני שתועבר אל {name}.",
+            "limit_reached": "בסביבת העבודה הזו כבר יש {count, number} ערוצי Slack או Discord.",
+            "not_configured": "לא ניתן לחבר את {name} כרגע.",
+            "dev_disabled": "הקריאות לכלים מחוברים כבויות מחוץ לסביבת הייצור.",
+            "provider_rejected": "{name} לא השלים את החיבור. נסה שוב.",
+            "rate_limited": "יותר מדי ניסיונות. המתן דקה ונסה שוב.",
+            "slack_bot_cancelled": "הבוט לא נוסף ל-Slack.",
+            "slack_bot_failed": "Slack לא השלים את הוספת הבוט. נסה שוב.",
+            "slack_bot_enterprise": "יש להוסיף את הבוט לסביבת עבודה אחת ב-Slack בכל פעם, ולא לארגון Enterprise Grid שלם.",
+            "slack_bot_unavailable": "הבוט של QRdx עדיין לא זמין."
+          },
+          "howTo": {
+            "keyCreate": "צור את המפתח ב-{name} (הקישור למעלה).",
+            "keyPaste": "הדבק אותו כאן. QRdx תבדוק אותו מול {name} ותאחסן אותו מוצפן.",
+            "keyPasteFormat": "הדבק אותו כאן. QRdx תבדוק את הפורמט שלו ותאחסן אותו מוצפן. {name} מקבל כל מפתח, לכן כדאי לשלוח אירוע בדיקה לאחר החיבור.",
+            "keyDisconnect": "אפשר לנתק בכל עת. אם אינך משתמש במפתח יותר, מחק אותו גם ב-{name}.",
+            "oauthStart": "לחץ על {button} כדי להתחיל כניסה מאובטחת אל {name}.",
+            "oauthApprove": "יש לאשר את הגישה ש-QRdx מבקש. האסימונים נשמרים מוצפנים.",
+            "oauthReturn": "תחזור לכאן מחובר, ותוכל לנתק את החיבור בכל עת."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "שליחת תשובות מטפסים ל-{name}",
@@ -5236,7 +5293,24 @@
           "apiKey": "מפתח API",
           "save": "שמירה",
           "connect": "חיבור",
-          "nameConnected": "{name} מחובר"
+          "nameConnected": "{name} מחובר",
+          "couldntConnect": "החיבור נכשל. נסה שוב.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard ← Developers ← API keys ← Create restricted key.",
+              "two": "קרא לו “QRdx”. הגדר את Payment Links ל-Read והשאר את כל השאר על None.",
+              "three": "צור את המפתח והדבק אותו כאן (rk_live_… או rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com ← Settings ← Developer ← API keys ← Add.",
+              "two": "קרא לו “QRdx” ובחר תאריך תפוגה (או ללא). העתק את המפתח; הוא מוצג פעם אחת בלבד."
+            },
+            "shopify": {
+              "one": "Shopify admin ← Settings ← Apps ← Develop apps ← Build apps in Dev Dashboard ← Create app.",
+              "two": "צור גרסה עם ההרשאה read_products, פרסם אותה ואז התקן אותה בחנות הזו.",
+              "three": "הדבק את דומיין החנות ואת ה-client ID וה-secret של האפליקציה (Dev Dashboard ← האפליקציה שלך ← Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "מוכן לבחירה",
@@ -5246,7 +5320,10 @@
           "nothingToPickYet": "עדיין אין מה לבחור.",
           "andMoreInThePicker": "ועוד בכלי הבחירה.",
           "theCsvHasOneRow": "קובץ ה-CSV כולל שורה לכל מוצר פעיל (עד 1,000) בפורמט של כלי הייבוא: יעד, כותרת, תיקייה ותגיות. ייבא אותו כדי ליצור קוד דינמי לכל מוצר.",
-          "openTitle": "פתיחת {title}"
+          "openTitle": "פתיחת {title}",
+          "whereEditor": "לוח בקרה ← קוד חדש (בעורך, בסוג URL, האפשרות נמצאת תחת Use a link from…)",
+          "whereCalcom": "סוג Cal.com בעורך",
+          "couldntLoad": "הטעינה נכשלה."
         },
         "page": {
           "integrations": "אינטגרציות",
@@ -5263,11 +5340,49 @@
           "noIntegrationsMatchSearch": "אין אינטגרציות שתואמות ל-“{search}”.",
           "clearSearch": "ניקוי החיפוש",
           "searchIntegrations": "חיפוש אינטגרציות",
-          "openToDisconnectIt": "יש לפתוח כדי לנתק אותה."
+          "openToDisconnectIt": "יש לפתוח כדי לנתק אותה.",
+          "shortcuts": {
+            "alerts": {
+              "title": "התראות Slack, Discord ואימייל",
+              "description": "אבני דרך בסריקות, תגובות לטפסים ושינויים בקודים, וגם סיכום שבועי."
+            },
+            "webhooks": {
+              "title": "Webhooks, Zapier, Make ו-n8n",
+              "description": "שליחת סריקות, תגובות לטפסים ושינויים בקודים אל הכלים שלך."
+            },
+            "pixels": {
+              "title": "פיקסלי מעקב",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok ו-LinkedIn בדפים מתארחים.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok ו-LinkedIn בדפים מתארחים."
+            },
+            "domains": {
+              "title": "דומיינים מותאמים",
+              "description": "הצגת הקישורים הקצרים של הקודים הדינמיים שלך מהדומיין שלך."
+            },
+            "assistants": {
+              "title": "עוזרי AI",
+              "description": "יצירת קודי QR מ-Claude, ChatGPT, Cursor ועוד דרך MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "אינטגרציות",
           "connectThirdPartyServicesTo": "חיבור שירותים של צד שלישי לשיפור קודי ה-QR שלך"
+        },
+        "categories": {
+          "analytics": "אנליטיקה",
+          "storage": "אחסון",
+          "assets": "נכסים",
+          "marketing": "שיווק",
+          "crm": "CRM",
+          "communication": "תקשורת"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "כתובת URL ידנית",
+          "shortLinkProvider": "קישורים קצרים",
+          "qrContentSource": "מקור ל-QR",
+          "assetPicker": "בורר נכסים",
+          "eventSink": "יצוא נתונים"
         }
       },
       "notifications": {
@@ -8974,14 +9089,16 @@
       "pickDomain": "יש לבחור דומיין.",
       "connectFirst": "יש לחבר את החשבון קודם.",
       "domainNotFound": "הדומיין הזה לא נמצא בחשבון שלך.",
-      "domainNotSaved": "לא ניתן היה לשמור את הדומיין. יש לנסות שוב."
+      "domainNotSaved": "לא ניתן היה לשמור את הדומיין. יש לנסות שוב.",
+      "noApiKeys": "האינטגרציה הזו לא משתמשת במפתחות API."
     },
     "slackBot": {
       "unavailable": "הבוט של QRdx ל-Slack אינו זמין כאן.",
       "signedOut": "יש להתחבר כדי לשנות זאת.",
       "notAvailableYet": "זה עדיין לא זמין.",
       "rateLimited": "יותר מדי ניסיונות. יש להמתין דקה.",
-      "failed": "משהו השתבש. יש לנסות שוב."
+      "failed": "משהו השתבש. יש לנסות שוב.",
+      "nothingToUnlink": "אין מה לנתק."
     },
     "oauthApps": {
       "signedOut": "יש להיכנס כדי לנהל אפליקציות OAuth.",
