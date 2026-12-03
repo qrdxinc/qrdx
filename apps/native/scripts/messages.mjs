@@ -29,6 +29,17 @@ export const LOCALES = [
   "zh-Hans",
   "id",
   "hi",
+  "ar",
+  "tr",
+  "ru",
+  "nl",
+  "pl",
+  "vi",
+  "th",
+  "zh-Hant",
+  "uk",
+  "ms",
+  "he",
 ];
 
 const isObject = (value) =>

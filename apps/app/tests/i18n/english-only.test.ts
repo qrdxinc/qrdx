@@ -93,8 +93,7 @@ describe("next.config.ts, English-only marketing pages", () => {
       "https://qrdx.dev/es/pricing?currency=eur&utm_source=mail",
       "https://qrdx.dev/pricing?currency=eur&utm_source=mail",
     ],
-    // The home page: / (signed-in visitors go on to the dashboard there),
-    // and its /home address.
+    // The home page: /, and its older /home address.
     ["https://qrdx.dev/es", "https://qrdx.dev/"],
     ["https://qrdx.dev/pt-br?ref=x", "https://qrdx.dev/?ref=x"],
     ["https://qrdx.dev/es/home", "https://qrdx.dev/home"],

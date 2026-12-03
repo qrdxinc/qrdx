@@ -5903,6 +5903,34 @@
     "source": "49e49bb4401e",
     "status": "machine"
   },
+  "editor.ai.chatInput.placeholders.minimalist": {
+    "source": "12035e9d8d49",
+    "status": "machine"
+  },
+  "editor.ai.chatInput.placeholders.wifi": {
+    "source": "05f653444980",
+    "status": "machine"
+  },
+  "editor.ai.chatInput.placeholders.contactCard": {
+    "source": "77cb363d45e3",
+    "status": "machine"
+  },
+  "editor.ai.chatInput.placeholders.retroArcade": {
+    "source": "892e48aeb430",
+    "status": "machine"
+  },
+  "editor.ai.chatInput.placeholders.cafe": {
+    "source": "391a1451eefd",
+    "status": "machine"
+  },
+  "editor.ai.chatInput.placeholders.neonClub": {
+    "source": "87b3e5c04036",
+    "status": "machine"
+  },
+  "editor.ai.chatInput.placeholders.logoColors": {
+    "source": "0812f0b955a4",
+    "status": "machine"
+  },
   "editor.ai.chatInterface.seemsLikeThisMessageIs": {
     "source": "966620d943ad",
     "status": "machine"

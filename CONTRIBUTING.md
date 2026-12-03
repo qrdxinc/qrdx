@@ -228,7 +228,7 @@ A maintainer applies schema changes to the production database before the code t
 
 ## Translating QRdx
 
-English is the source, and `packages/i18n/config.ts` lists the languages it's translated into: today `es`, `pt-BR`, `fr`, `de`, `it`, `ja`, `ko`, `zh-Hans`, `id` and `hi`, all machine-translated and waiting for a native review (see [Review and search engines](#review-and-search-engines)).
+English is the source, and `packages/i18n/config.ts` lists the languages it's translated into: today `es`, `pt-BR`, `fr`, `de`, `it`, `ja`, `ko`, `zh-Hans`, `id`, `hi`, `ar`, `tr`, `ru`, `nl`, `pl`, `vi`, `th`, `zh-Hant`, `uk`, `ms` and `he`, all machine-translated and waiting for a native review (see [Review and search engines](#review-and-search-engines)). Arabic (`ar`) and Hebrew (`he`) are written right to left.
 
 Translated so far:
 
@@ -276,12 +276,15 @@ The docs site (`apps/docs`) is English only and loads the English namespaces it 
 
 ### Add a language
 
-Open an issue first, so two people don't start the same language. A new language touches these files and nothing else:
+Open an issue first, so two people don't start the same language. A new language touches these files:
 
 1. `packages/i18n/config.ts`: one entry in `LOCALE_CONFIG`. The key is the BCP 47 code (`nl`, `zh-Hant`). Give it the lowercase URL `segment`, its `name` written in the language itself, its `englishName`, the `hreflang` values, `ogLocale`, `dir` (`"rtl"` for Arabic, Hebrew or Persian) and `review: "machine"`.
 2. `apps/app/messages/<code>.json`: the translations. It can start as `{}`, and a partial file is fine to merge, because untranslated strings show in English.
 3. `apps/app/messages/review/<code>.json`: written by the translate script (below). Don't edit the hashes by hand.
 4. `apps/app/messages/glossary.json` (optional): the language's fixed terms under `fixed`, such as the Free plan's name, and its tone under `register`.
+5. Two copies of the language list that run without the package: `LOCALES` in `apps/native/scripts/messages.mjs` (the scanner app's catalogs) and `TRANSLATED_SEGMENTS` in `scripts/notify-search-engines.mjs`. Tests fail until both match the config.
+
+The QR code and barcode generators the marketing site serves in other languages stay English in a new language until the site has translations for it: their translated URLs (`/nl/qr-code-generator`) redirect to the English page until the language is added to `SITE_LOCALES` in `packages/i18n/paths.ts`, which happens with the site's own change.
 
 Routes, the language menu, `<html lang>` and `<html dir>`, page metadata and the sitemap read the config, so nothing else needs editing. A right-to-left language renders with `dir="rtl"`, but the layout hasn't been converted yet (logical CSS properties, mirrored icons, a font for the script). That work has its own issue.
 

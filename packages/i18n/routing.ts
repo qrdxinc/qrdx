@@ -19,6 +19,7 @@ import { LOCALE_INFO, TRANSLATED_LOCALES } from "./config";
 import {
   ENGLISH_ONLY_OUTSIDE_PATHS,
   ENGLISH_ONLY_PATHS,
+  isSiteLocale,
   LOCALIZED_PATHS,
   SITE_TRANSLATED_PATHS,
 } from "./paths";
@@ -78,11 +79,25 @@ const TRANSLATED_SEGMENT = `:locale(${TRANSLATED_LOCALES.map(
 ).join("|")})`;
 
 /**
+ * The translated languages the site zone doesn't serve its translated pages
+ * in yet (paths.ts SITE_LOCALES), as one param; undefined when there are
+ * none.
+ */
+const NOT_SITE_LOCALES = TRANSLATED_LOCALES.filter(
+  (locale) => !isSiteLocale(locale)
+);
+const NOT_SITE_SEGMENT =
+  NOT_SITE_LOCALES.length > 0
+    ? `:locale(${NOT_SITE_LOCALES.map(
+        (locale) => LOCALE_INFO[locale].segment
+      ).join("|")})`
+    : undefined;
+
+/**
  * The English-only pages' old translated URLs, to the English page with the
  * query kept: /es/pricing → /pricing, /ja/qr-code-generator/wifi?x=1 →
- * /qr-code-generator/wifi?x=1. The home page too: /es → / (where a
- * signed-in visitor goes on to the dashboard, as /es did) and /es/home →
- * /home (the logo's address, which never does). And the English-only
+ * /qr-code-generator/wifi?x=1. The home page too: /es → / and /es/home →
+ * /home (its older address). And the English-only
  * pages outside app/[lang] (paths.ts ENGLISH_ONLY_OUTSIDE_PATHS), which
  * never had translated URLs: /es/blog → /blog, /ja/compare/x → /compare/x,
  * rather than a 404.
@@ -105,7 +120,10 @@ const TRANSLATED_SEGMENT = `:locale(${TRANSLATED_LOCALES.map(
  * for them is on (paths.ts SITE_TRANSLATED_PATHS, owner decision, 23 Nov
  * 2026), so /es/qr-code-generator/wifi goes on to the site's rewrite
  * instead. Each must be one of ENGLISH_ONLY_PATHS or
- * ENGLISH_ONLY_OUTSIDE_PATHS, written the same way.
+ * ENGLISH_ONLY_OUTSIDE_PATHS, written the same way. Only in the languages
+ * the site serves them in (paths.ts SITE_LOCALES): in a language it doesn't
+ * serve yet, those pages still redirect to English (307), so
+ * /ar/qr-code-generator never reaches a site that has no Arabic.
  */
 export function englishOnlyRedirects(
   platformHosts: string,
@@ -140,8 +158,24 @@ export function englishOnlyRedirects(
       has,
     };
   });
+  // The excepted pages in the languages the site doesn't serve yet.
+  const notOnSite = NOT_SITE_SEGMENT
+    ? except.map((path) => {
+        const source = rewriteSource(path);
+        return {
+          source:
+            path === "/"
+              ? `/${NOT_SITE_SEGMENT}`
+              : `/${NOT_SITE_SEGMENT}${source}`,
+          destination: destinationOf(source),
+          permanent: false,
+          has,
+        };
+      })
+    : [];
   return [
     ...pages,
+    ...notOnSite,
     {
       source: `/${TRANSLATED_SEGMENT}/home`,
       destination: "/home",

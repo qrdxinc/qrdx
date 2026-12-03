@@ -1,19 +1,18 @@
-// The home page sends signed-in visitors to their dashboard (proxy.ts, with
-// lib/home-path.ts). Signed-out visitors and crawlers get the page without a
-// session lookup; a stale cookie gets the page too.
+// The home page is the same page for everyone, signed in or not (proxy.ts,
+// with lib/home-path.ts; owner decision, 29 Nov 2026): nothing sends a
+// signed-in visitor to their dashboard, and nobody pays for a session
+// lookup on /. A signed-in visitor opens the dashboard from the header.
 //
 // The home page is English only: /es, /pt-br and the other languages' roots
 // redirect to / in next.config.ts before the proxy runs
-// (tests/lib/home-rewrite.test.ts), so a signed-in visitor there still ends
-// up on the dashboard, in the language the app already uses for them (their
-// saved choice, else the language cookie, which no step on the way touches).
-// The two halves are tested in separate files: loading next.config.ts and
-// proxy.ts in one module graph leaves Next's AsyncLocalStorage invariant
-// failing as an unhandled rejection.
+// (tests/lib/home-rewrite.test.ts), and no step on the way touches the
+// language cookie. The two halves are tested in separate files: loading
+// next.config.ts and proxy.ts in one module graph leaves Next's
+// AsyncLocalStorage invariant failing as an unhandled rejection.
 //
 // That's qrdx.dev, with the marketing site (SITE_ORIGIN set). Without it (a
 // self-hosted copy) there's no home page: / and /home open the playground,
-// / after the signed-in visitor's dashboard redirect.
+// signed in or not.
 
 import { NextRequest } from "next/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -45,15 +44,15 @@ describe("isHomePath", () => {
 
 describe("the /home address", () => {
   it.each(["/home", "/home/"])(
-    "is the home page for Featurebase but never redirects: %s",
+    "is the home page for Featurebase too: %s",
     (path) => {
       expect(isLandingPath(path)).toBe(true);
       expect(isHomePath(path)).toBe(false);
     },
   );
 
-  it("is where the logo links, in every language", () => {
-    expect(LANDING_PATH).toBe("/home");
+  it("isn't where the logo links: the logo goes to / in every language", () => {
+    expect(LANDING_PATH).toBe("/");
     // /es/home redirects to /home (tests/lib/home-rewrite.test.ts).
     expect(isLandingPath("/es/home")).toBe(false);
   });
@@ -123,40 +122,32 @@ describe("signed-in visitors on the home page", () => {
 
   afterAll(unmockProxy);
 
-  it("go to /dashboard from /", async () => {
+  it("get the home page at /, with no redirect and no session lookup", async () => {
     state.signedIn = true;
+    state.lookups = 0;
     const response = await proxy(request("/", SESSION));
-    expect(response.status).toBe(307);
-    expect(response.headers.get("location")).toBe("https://qrdx.dev/dashboard");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("location")).toBeNull();
+    expect(state.lookups).toBe(0);
   });
 
-  it("go to /dashboard from / after /es redirected there, language cookie untouched", async () => {
+  it("get it at / after /es redirected there, language cookie untouched", async () => {
     state.signedIn = true;
     // /es → / is next.config.ts's step (tests/lib/home-rewrite.test.ts,
     // which checks it sets no cookie either); this is the proxy's on /.
     const response = await proxy(request("/", SPANISH));
-    expect(response.status).toBe(307);
-    expect(response.headers.get("location")).toBe("https://qrdx.dev/dashboard");
-    // The app's language (lib/i18n/app-locale.ts: the saved choice, else
-    // NEXT_LOCALE) stays what it was.
+    expect(response.headers.get("location")).toBeNull();
     expect(response.headers.get("set-cookie")).toBeNull();
   });
 
-  it("cost signed-out visitors no session lookup", async () => {
+  it("cost signed-out visitors no session lookup either", async () => {
     state.lookups = 0;
     const response = await proxy(request("/", "theme=dark"));
     expect(response.headers.get("location")).toBeNull();
     expect(state.lookups).toBe(0);
   });
 
-  it("leave a stale session cookie on the page", async () => {
-    state.signedIn = false;
-    const response = await proxy(request("/", SESSION));
-    expect(response.headers.get("location")).toBeNull();
-    state.signedIn = true;
-  });
-
-  it("let them open the home page at /home", async () => {
+  it("get the same page at /home", async () => {
     state.lookups = 0;
     const response = await proxy(request("/home", SESSION));
     expect(response.headers.get("location")).toBeNull();
@@ -192,19 +183,17 @@ describe("without the site (a self-hosted copy)", () => {
     expect(state.lookups).toBe(0);
   });
 
-  it("still sends a signed-in visitor on / to their dashboard", async () => {
-    state.signedIn = true;
-    const response = await proxy(request("/", SESSION));
-    expect(response.status).toBe(307);
-    expect(response.headers.get("location")).toBe("https://qrdx.dev/dashboard");
-  });
-
-  it("sends a stale session cookie on / to the playground", async () => {
-    state.signedIn = false;
-    const response = await proxy(request("/", SESSION));
-    expect(response.headers.get("location")).toBe(
-      "https://qrdx.dev/playground",
-    );
+  it("sends a signed-in visitor on / to the playground too, without a session lookup", async () => {
+    for (const signedIn of [true, false]) {
+      state.signedIn = signedIn;
+      state.lookups = 0;
+      const response = await proxy(request("/", SESSION));
+      expect(response.status).toBe(307);
+      expect(response.headers.get("location")).toBe(
+        "https://qrdx.dev/playground",
+      );
+      expect(state.lookups).toBe(0);
+    }
     state.signedIn = true;
   });
 

@@ -2291,7 +2291,16 @@
         "toSend": "to send",
         "newLine": "new line",
         "startANewChat": "Start a new chat",
-        "generate": "Generate"
+        "generate": "Generate",
+        "placeholders": {
+          "minimalist": "A minimalist black and white theme…",
+          "wifi": "Wi-Fi for Cafe Guest with a Free Wi-Fi frame…",
+          "contactCard": "My contact card in navy with a frame…",
+          "retroArcade": "Retro arcade with pixel dots…",
+          "cafe": "Our café: warm browns, rounded eyes…",
+          "neonClub": "Neon cyan on black for a night club…",
+          "logoColors": "Match the colors of my logo…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Seems like this message is not longer available.",

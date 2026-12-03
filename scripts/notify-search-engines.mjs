@@ -193,6 +193,17 @@ export const TRANSLATED_SEGMENTS = [
   "zh-hans",
   "id",
   "hi",
+  "ar",
+  "tr",
+  "ru",
+  "nl",
+  "pl",
+  "vi",
+  "th",
+  "zh-hant",
+  "uk",
+  "ms",
+  "he",
 ];
 
 /**
