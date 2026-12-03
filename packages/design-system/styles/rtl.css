@@ -148,10 +148,20 @@
     direction: ltr;
   }
 
-  /* Code, keys and addresses keep their own order inside right-to-left text. */
+  /* Code, keys and addresses keep their own order inside right-to-left text,
+     and line up with the text around them (an address on a line of its own
+     sits at the right). Code blocks read left to right, from the left. */
   :is(pre, code, kbd, samp):dir(rtl) {
     direction: ltr;
     unicode-bidi: isolate;
+    text-align: match-parent;
+  }
+  /* Chrome lines it up against the parent's direction only with the
+     prefixed value (its match-parent acts like inherit). */
+  @supports (text-align: -webkit-match-parent) {
+    :is(code, kbd, samp):dir(rtl) {
+      text-align: -webkit-match-parent;
+    }
   }
   pre:dir(rtl) {
     text-align: left;
