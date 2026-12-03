@@ -24,9 +24,14 @@
 }
 
 /* Pages in Arabic: Noto Sans Arabic (lib/fonts.ts) for the Arabic letters,
-   after Mona Sans, which keeps Latin letters and digits. */
+   after Mona Sans, which keeps Latin letters and digits. next/font's
+   --font-mona-sans also names Mona Sans's metric-matched fallback, a local
+   Arial that has Arabic letters and so would be used before any face after
+   it. The stack is spelled out here instead: keep it in step with Mona Sans
+   in lib/fonts.ts. :root:lang(ar) outranks next/font's class on <html>. */
+:root:lang(ar),
 :lang(ar) {
-  --font-script: var(--font-arabic);
+  --font-mona-sans: "Mona Sans", var(--font-arabic), "Mona Sans Fallback";
 }
 
 /*

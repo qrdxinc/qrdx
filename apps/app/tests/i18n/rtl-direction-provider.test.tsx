@@ -123,22 +123,17 @@ describe("the translated pages' root", () => {
       subsets: ["arabic"],
       variable: "--font-arabic",
     });
+    // Arabic pages put it right after Mona Sans, before Mona Sans's
+    // fallback (a local Arial, which has Arabic letters of its own).
+    expect(state.fonts.Mona_Sans).toMatchObject({
+      variable: "--font-mona-sans",
+    });
     const styles = readFileSync(
       join(import.meta.dirname, "../../styles/styles.css"),
       "utf8",
     );
     expect(styles).toMatch(
-      /:lang\(ar\)\s*\{\s*--font-script:\s*var\(--font-arabic\);\s*\}/,
-    );
-    const theme = readFileSync(
-      join(
-        import.meta.dirname,
-        "../../../../packages/design-system/styles/globals.css",
-      ),
-      "utf8",
-    );
-    expect(theme).toMatch(
-      /--font-sans:\s*var\(--font-mona-sans\),\s*var\(--font-script, ui-sans-serif\)/,
+      /:root:lang\(ar\),\s*:lang\(ar\)\s*\{\s*--font-mona-sans:\s*"Mona Sans",\s*var\(--font-arabic\),\s*"Mona Sans Fallback";\s*\}/,
     );
   });
 });
