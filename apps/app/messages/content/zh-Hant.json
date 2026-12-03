@@ -1,0 +1,2870 @@
+{
+  "3a78695388b3": {
+    "source": "Home",
+    "text": "首頁",
+    "status": "machine",
+    "context": "appNav.main.main.items.0.label"
+  },
+  "e0d1d308a679": {
+    "source": "Codes",
+    "text": "QR 碼",
+    "status": "machine",
+    "context": "appNav.main.main.items.1.label"
+  },
+  "78cc9c75d90e": {
+    "source": "Pages & forms",
+    "text": "頁面與表單",
+    "status": "machine",
+    "context": "appNav.main.main.items.2.label"
+  },
+  "94c116ee118a": {
+    "source": "Analytics",
+    "text": "數據分析",
+    "status": "machine",
+    "context": "appNav.main.main.items.3.label"
+  },
+  "eb409b2f71a8": {
+    "source": "Barcodes",
+    "text": "條碼",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
+  "dc20b3d5d2cd": {
+    "source": "Library",
+    "text": "資源庫",
+    "status": "machine",
+    "context": "appNav.main.library.label"
+  },
+  "abc7e9892806": {
+    "source": "Files",
+    "text": "檔案",
+    "status": "machine",
+    "context": "appNav.main.library.items.0.label"
+  },
+  "43ae3265b99f": {
+    "source": "Themes",
+    "text": "主題",
+    "status": "machine",
+    "context": "appNav.main.library.items.1.label"
+  },
+  "87bb59ba2f92": {
+    "source": "Workspace",
+    "text": "工作區",
+    "status": "machine",
+    "context": "appNav.settings.workspace.label"
+  },
+  "c910d474dcd7": {
+    "source": "General",
+    "text": "一般",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.0.label"
+  },
+  "9556e350ef76": {
+    "source": "Plan & usage",
+    "text": "方案與用量",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.1.label"
+  },
+  "5985039f106d": {
+    "source": "Team",
+    "text": "團隊",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.2.label"
+  },
+  "a26687bd738a": {
+    "source": "Client portal",
+    "text": "客戶入口",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.3.label"
+  },
+  "dc273117482b": {
+    "source": "Connections",
+    "text": "連線",
+    "status": "machine",
+    "context": "appNav.settings.connections.label"
+  },
+  "ced67718ea0f": {
+    "source": "Domains",
+    "text": "網域",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.0.label"
+  },
+  "3bc44ac28dcd": {
+    "source": "Single sign-on",
+    "text": "單一登入",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.1.label"
+  },
+  "45808d75bf89": {
+    "source": "Webhooks",
+    "text": "Webhooks",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.2.label"
+  },
+  "1238cef73b97": {
+    "source": "API keys & apps",
+    "text": "API 金鑰與應用程式",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.3.label"
+  },
+  "e4d36f9a4e22": {
+    "source": "Audit log",
+    "text": "稽核紀錄",
+    "status": "machine",
+    "context": "appNav.settings.connections.items.4.label"
+  },
+  "7e1b0d5641f2": {
+    "source": "Account",
+    "text": "帳號",
+    "status": "machine",
+    "context": "appNav.settings.account.label"
+  },
+  "07877769c55c": {
+    "source": "Profile & security",
+    "text": "個人資料與安全性",
+    "status": "machine",
+    "context": "appNav.settings.account.items.0.label"
+  },
+  "66962f72a088": {
+    "source": "Preferences",
+    "text": "偏好設定",
+    "status": "machine",
+    "context": "appNav.settings.account.items.1.label"
+  },
+  "788011833a5a": {
+    "source": "Notifications",
+    "text": "通知",
+    "status": "machine",
+    "context": "appNav.settings.account.items.2.label"
+  },
+  "090512d93fcc": {
+    "source": "Integrations",
+    "text": "整合",
+    "status": "machine",
+    "context": "appNav.settings.account.items.3.label"
+  },
+  "c3ecd1b4dd0e": {
+    "source": "Authorized apps",
+    "text": "已授權的應用程式",
+    "status": "machine",
+    "context": "appNav.settings.account.items.4.label"
+  },
+  "59afe47d9d37": {
+    "source": "Rewards",
+    "text": "獎勵",
+    "status": "machine",
+    "context": "appNav.settings.rewards.label"
+  },
+  "2614b42d8452": {
+    "source": "Invite friends",
+    "text": "邀請朋友",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.0.label"
+  },
+  "ce78cb6655b7": {
+    "source": "Affiliate program",
+    "text": "推廣聯盟計畫",
+    "status": "machine",
+    "context": "appNav.settings.rewards.items.1.label"
+  },
+  "67b696468610": {
+    "source": "Dashboard",
+    "text": "儀表板",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.title"
+  },
+  "64a7994c6feb": {
+    "source": "codes",
+    "text": "QR 碼",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.1.area"
+  },
+  "bfa062de040f": {
+    "source": "pages",
+    "text": "頁面",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.2.area"
+  },
+  "cde0fb0dec14": {
+    "source": "settings",
+    "text": "設定",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.area"
+  },
+  "74a883a037bc": {
+    "source": "Settings",
+    "text": "設定",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.label"
+  },
+  "2e2b6c46649f": {
+    "source": "All codes",
+    "text": "所有 QR 碼",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.0.item.label"
+  },
+  "2cff9baabf56": {
+    "source": "Import",
+    "text": "匯入",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.2.item.label"
+  },
+  "903542125c00": {
+    "source": "All pages",
+    "text": "所有頁面",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.pages.rows.0.item.label"
+  },
+  "8e9184c3b766": {
+    "source": "Start from a template",
+    "text": "從範本開始",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.label"
+  },
+  "c4d7f1f792df": {
+    "source": "page-templates",
+    "text": "page-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.action"
+  },
+  "632a00fb54a6": {
+    "source": "Page templates",
+    "text": "頁面範本",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.label"
+  },
+  "2ee3a5483bd4": {
+    "source": "form-templates",
+    "text": "form-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.action"
+  },
+  "6ad7f7c0e2e4": {
+    "source": "Form templates",
+    "text": "表單範本",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.label"
+  },
+  "e7a241debad5": {
+    "source": "URL",
+    "text": "網址",
+    "status": "machine",
+    "context": "contentTypes.list.url.label"
+  },
+  "4473afd14cb9": {
+    "source": "Open any website or web page",
+    "text": "開啟任何網站或網頁",
+    "status": "machine",
+    "context": "contentTypes.list.url.description"
+  },
+  "7b5cb3c7f705": {
+    "source": "Plain Text",
+    "text": "純文字",
+    "status": "machine",
+    "context": "contentTypes.list.text.label"
+  },
+  "b4e85fdf01c5": {
+    "source": "Show a short note or message",
+    "text": "顯示簡短的備註或訊息",
+    "status": "machine",
+    "context": "contentTypes.list.text.description"
+  },
+  "969ccbd3cf63": {
+    "source": "Email",
+    "text": "電子郵件",
+    "status": "machine",
+    "context": "contentTypes.list.email.label"
+  },
+  "41c3b7d764f3": {
+    "source": "Draft an email with a subject and body",
+    "text": "撰寫含主旨和內文的電子郵件草稿",
+    "status": "machine",
+    "context": "contentTypes.list.email.description"
+  },
+  "63dceb8800b2": {
+    "source": "Phone",
+    "text": "電話",
+    "status": "machine",
+    "context": "contentTypes.list.phone.label"
+  },
+  "bbf50884e10f": {
+    "source": "Call a number with one tap",
+    "text": "一鍵撥打電話號碼",
+    "status": "machine",
+    "context": "contentTypes.list.phone.description"
+  },
+  "40b601a10ca5": {
+    "source": "SMS",
+    "text": "簡訊",
+    "status": "machine",
+    "context": "contentTypes.list.sms.label"
+  },
+  "8129c6e42c2a": {
+    "source": "Open a pre-filled text message",
+    "text": "開啟已填好內容的簡訊",
+    "status": "machine",
+    "context": "contentTypes.list.sms.description"
+  },
+  "6a40edf1fc87": {
+    "source": "WhatsApp",
+    "text": "WhatsApp",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.label"
+  },
+  "cc39c085735c": {
+    "source": "Start a WhatsApp chat with a message",
+    "text": "帶著訊息開啟 WhatsApp 聊天",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.description"
+  },
+  "10df5f541da7": {
+    "source": "WiFi",
+    "text": "Wi-Fi",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.label"
+  },
+  "0c3e491ad9b7": {
+    "source": "Join a Wi-Fi network without typing",
+    "text": "免輸入密碼即可加入 Wi-Fi 網路",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.description"
+  },
+  "2b5c3d26721a": {
+    "source": "Contact",
+    "text": "聯絡人",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.label"
+  },
+  "5ee17deb4ffb": {
+    "source": "Save your contact card to a phone",
+    "text": "將你的名片儲存到手機",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.description"
+  },
+  "15b61974b270": {
+    "source": "Location",
+    "text": "位置",
+    "status": "machine",
+    "context": "contentTypes.list.maps.label"
+  },
+  "63bd51938ca9": {
+    "source": "Open a place or directions in Maps",
+    "text": "在地圖中開啟地點或路線",
+    "status": "machine",
+    "context": "contentTypes.list.maps.description"
+  },
+  "d41f5b4977ee": {
+    "source": "Facebook",
+    "text": "Facebook",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.label"
+  },
+  "8a06e5f8ef9d": {
+    "source": "Open a Facebook page or profile",
+    "text": "開啟 Facebook 粉絲專頁或個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.description"
+  },
+  "bad57ef7837c": {
+    "source": "Instagram",
+    "text": "Instagram",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.label"
+  },
+  "7af66c4bc9d9": {
+    "source": "Open an Instagram profile",
+    "text": "開啟 Instagram 個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.description"
+  },
+  "eb0050f72303": {
+    "source": "Reddit",
+    "text": "Reddit",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.label"
+  },
+  "73d9e832dc15": {
+    "source": "Open a subreddit or Reddit profile",
+    "text": "開啟 subreddit 或 Reddit 個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.description"
+  },
+  "1bb6fcfbf136": {
+    "source": "TikTok",
+    "text": "TikTok",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.label"
+  },
+  "cd29fe404136": {
+    "source": "Open a TikTok profile",
+    "text": "開啟 TikTok 個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.description"
+  },
+  "3a409cda219d": {
+    "source": "Twitter / X",
+    "text": "Twitter / X",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.label"
+  },
+  "65e335f23f7f": {
+    "source": "Open an X (Twitter) profile",
+    "text": "開啟 X（Twitter）個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.description"
+  },
+  "dd84425b72da": {
+    "source": "LinkedIn",
+    "text": "LinkedIn",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.label"
+  },
+  "a95b9305d767": {
+    "source": "Open a LinkedIn profile or company page",
+    "text": "開啟 LinkedIn 個人檔案或公司頁面",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.description"
+  },
+  "fb7accfff8c6": {
+    "source": "YouTube",
+    "text": "YouTube",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.label"
+  },
+  "81dfe5941ed0": {
+    "source": "Open a YouTube channel or video",
+    "text": "開啟 YouTube 頻道或影片",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.description"
+  },
+  "78dfd4d79bda": {
+    "source": "Pinterest",
+    "text": "Pinterest",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.label"
+  },
+  "dfd9caf97fa7": {
+    "source": "Open a Pinterest profile",
+    "text": "開啟 Pinterest 個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.description"
+  },
+  "4eb2ce09b54c": {
+    "source": "Snapchat",
+    "text": "Snapchat",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.label"
+  },
+  "b5ce116c6f18": {
+    "source": "Add you as a friend on Snapchat",
+    "text": "在 Snapchat 上加你為好友",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.description"
+  },
+  "3e42e385075b": {
+    "source": "Threads",
+    "text": "Threads",
+    "status": "machine",
+    "context": "contentTypes.list.threads.label"
+  },
+  "0a672d38b9af": {
+    "source": "Open a Threads profile",
+    "text": "開啟 Threads 個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.threads.description"
+  },
+  "9c26139ca220": {
+    "source": "UPI Payment",
+    "text": "UPI 付款",
+    "status": "machine",
+    "context": "contentTypes.list.upi.label"
+  },
+  "16def4a4f56e": {
+    "source": "Get paid from any UPI app in India",
+    "text": "透過印度任何 UPI 應用程式收款",
+    "status": "machine",
+    "context": "contentTypes.list.upi.description"
+  },
+  "ab8a4f6bb84d": {
+    "source": "PayPal",
+    "text": "PayPal",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.label"
+  },
+  "edbafd65d55b": {
+    "source": "Get paid with a PayPal.me link",
+    "text": "透過 PayPal.me 連結收款",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.description"
+  },
+  "338c536466d8": {
+    "source": "Google Review",
+    "text": "Google 評論",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.label"
+  },
+  "436c48b655f2": {
+    "source": "Ask customers for a Google review",
+    "text": "請顧客留下 Google 評論",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.description"
+  },
+  "a1593ecc5a13": {
+    "source": "Venmo",
+    "text": "Venmo",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.label"
+  },
+  "4b6f2fb13a28": {
+    "source": "Request money on Venmo",
+    "text": "在 Venmo 上請款",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.description"
+  },
+  "7005c0064bda": {
+    "source": "Spotify",
+    "text": "Spotify",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.label"
+  },
+  "c6a63235a8dc": {
+    "source": "Play a song, album, playlist or podcast",
+    "text": "播放歌曲、專輯、播放清單或 Podcast",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.description"
+  },
+  "b4056df6691f": {
+    "source": "Bitcoin",
+    "text": "Bitcoin",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.label"
+  },
+  "e67cd215efb8": {
+    "source": "Receive Bitcoin to your wallet",
+    "text": "將 Bitcoin 收入你的錢包",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.description"
+  },
+  "a13bebeb57e1": {
+    "source": "Ethereum",
+    "text": "Ethereum",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.label"
+  },
+  "6c0ebe263a4f": {
+    "source": "Receive ETH to your wallet",
+    "text": "將 ETH 收入你的錢包",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.description"
+  },
+  "d9bc2c875a30": {
+    "source": "Etsy",
+    "text": "Etsy",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.label"
+  },
+  "bb8ed82e85a8": {
+    "source": "Open your Etsy shop",
+    "text": "開啟你的 Etsy 商店",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.description"
+  },
+  "34af43e8f247": {
+    "source": "Dub",
+    "text": "Dub",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.label"
+  },
+  "a5a865ee3833": {
+    "source": "Use a Dub short link with its analytics",
+    "text": "使用 Dub 短連結及其分析功能",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.description"
+  },
+  "915ef4bad59a": {
+    "source": "Google Drive",
+    "text": "Google Drive",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.label"
+  },
+  "e61168c0f91d": {
+    "source": "Share a Drive file or folder",
+    "text": "分享 Drive 檔案或資料夾",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.description"
+  },
+  "4cecc708584f": {
+    "source": "Attendance",
+    "text": "出席簽到",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.label"
+  },
+  "67f5f288d26a": {
+    "source": "Check people in with a Google Form",
+    "text": "透過 Google Form 為人員簽到",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.description"
+  },
+  "49d2dc07acd9": {
+    "source": "Amazon",
+    "text": "Amazon",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.label"
+  },
+  "d3d1f53cf2cc": {
+    "source": "Open an Amazon product page",
+    "text": "開啟 Amazon 商品頁面",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.description"
+  },
+  "820763ae11ab": {
+    "source": "Flipkart",
+    "text": "Flipkart",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.label"
+  },
+  "e7ec6e993e01": {
+    "source": "Open a Flipkart product page",
+    "text": "開啟 Flipkart 商品頁面",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.description"
+  },
+  "68e3373a7f76": {
+    "source": "Cal.com",
+    "text": "Cal.com",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.label"
+  },
+  "69b2a1089f85": {
+    "source": "Let people book a meeting with you",
+    "text": "讓他人預約與你會面",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.description"
+  },
+  "fa7d3d951464": {
+    "source": "Pix",
+    "text": "Pix",
+    "status": "machine",
+    "context": "contentTypes.list.pix.label"
+  },
+  "7b46ff8a9488": {
+    "source": "Get paid by Pix from any Brazilian bank",
+    "text": "透過 Pix 收款，支援巴西各銀行",
+    "status": "machine",
+    "context": "contentTypes.list.pix.description"
+  },
+  "2810ba148058": {
+    "source": "SEPA transfer",
+    "text": "SEPA 轉帳",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.label"
+  },
+  "ede69d3649f9": {
+    "source": "Fill in a euro bank transfer (EPC)",
+    "text": "填寫歐元銀行轉帳資料（EPC）",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.description"
+  },
+  "5c5af06729d3": {
+    "source": "PayNow",
+    "text": "PayNow",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.label"
+  },
+  "ce2ba3ad6a51": {
+    "source": "Get paid by PayNow in Singapore",
+    "text": "在新加坡透過 PayNow 收款",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.description"
+  },
+  "a29179a6b7b9": {
+    "source": "PromptPay",
+    "text": "PromptPay",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.label"
+  },
+  "8bc2d937b480": {
+    "source": "Get paid by PromptPay in Thailand",
+    "text": "在泰國透過 PromptPay 收款",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.description"
+  },
+  "d3f03ab05542": {
+    "source": "VietQR",
+    "text": "VietQR",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.label"
+  },
+  "95b3d658ac81": {
+    "source": "Get a bank transfer in Vietnam",
+    "text": "在越南接收銀行轉帳",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.description"
+  },
+  "2105f7da1289": {
+    "source": "Cash App",
+    "text": "Cash App",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.label"
+  },
+  "5c2bdc3e7601": {
+    "source": "Get paid to your $Cashtag",
+    "text": "收款至你的 $Cashtag",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.description"
+  },
+  "dd53271a2e06": {
+    "source": "Revolut",
+    "text": "Revolut",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.label"
+  },
+  "5a94648461c3": {
+    "source": "Get paid with a revolut.me link",
+    "text": "透過 revolut.me 連結收款",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.description"
+  },
+  "acdd1e734125": {
+    "source": "Telegram",
+    "text": "Telegram",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.label"
+  },
+  "31d202640cdc": {
+    "source": "Open a Telegram chat, channel or group",
+    "text": "開啟 Telegram 聊天、頻道或群組",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.description"
+  },
+  "1e9806e4227b": {
+    "source": "Signal",
+    "text": "Signal",
+    "status": "machine",
+    "context": "contentTypes.list.signal.label"
+  },
+  "bd7c9436de24": {
+    "source": "Start a Signal chat",
+    "text": "開始 Signal 聊天",
+    "status": "machine",
+    "context": "contentTypes.list.signal.description"
+  },
+  "053bc65874ad": {
+    "source": "Discord",
+    "text": "Discord",
+    "status": "machine",
+    "context": "contentTypes.list.discord.label"
+  },
+  "b78506790d9a": {
+    "source": "Invite people to your Discord server",
+    "text": "邀請他人加入你的 Discord 伺服器",
+    "status": "machine",
+    "context": "contentTypes.list.discord.description"
+  },
+  "81a0d84c9895": {
+    "source": "LINE",
+    "text": "LINE",
+    "status": "machine",
+    "context": "contentTypes.list.line.label"
+  },
+  "29209cbe493e": {
+    "source": "Add you as a friend on LINE",
+    "text": "在 LINE 上加你為好友",
+    "status": "machine",
+    "context": "contentTypes.list.line.description"
+  },
+  "4ed485c71401": {
+    "source": "Bluesky",
+    "text": "Bluesky",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.label"
+  },
+  "6de0af21d365": {
+    "source": "Open a Bluesky profile",
+    "text": "開啟 Bluesky 個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.description"
+  },
+  "a53bdbbb43f0": {
+    "source": "Mastodon",
+    "text": "Mastodon",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.label"
+  },
+  "eda359459199": {
+    "source": "Open a Mastodon or fediverse profile",
+    "text": "開啟 Mastodon 或聯邦宇宙個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.description"
+  },
+  "a731a58c4cf3": {
+    "source": "Twitch",
+    "text": "Twitch",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.label"
+  },
+  "dd82e14a5114": {
+    "source": "Open a Twitch channel",
+    "text": "開啟 Twitch 頻道",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.description"
+  },
+  "8506b11e2d83": {
+    "source": "SoundCloud",
+    "text": "SoundCloud",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.label"
+  },
+  "e51e2f69221b": {
+    "source": "Play a SoundCloud profile or track",
+    "text": "播放 SoundCloud 個人檔案或曲目",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.description"
+  },
+  "509c517ede79": {
+    "source": "Zoom",
+    "text": "Zoom",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.label"
+  },
+  "0632cec7498a": {
+    "source": "Join a Zoom meeting",
+    "text": "加入 Zoom 會議",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.description"
+  },
+  "78aeb390abbc": {
+    "source": "Google Meet",
+    "text": "Google Meet",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.label"
+  },
+  "8370d59ec070": {
+    "source": "Join a Google Meet call",
+    "text": "加入 Google Meet 通話",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.description"
+  },
+  "302415affc9a": {
+    "source": "Waze",
+    "text": "Waze",
+    "status": "machine",
+    "context": "contentTypes.list.waze.label"
+  },
+  "8bc07b3a7635": {
+    "source": "Get directions in Waze",
+    "text": "在 Waze 中取得路線",
+    "status": "machine",
+    "context": "contentTypes.list.waze.description"
+  },
+  "eaa4e0ba3c89": {
+    "source": "Litecoin",
+    "text": "Litecoin",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.label"
+  },
+  "449a6e9adfab": {
+    "source": "Receive Litecoin to your wallet",
+    "text": "將 Litecoin 收到你的錢包",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.description"
+  },
+  "bbc8f6fd09a9": {
+    "source": "Dogecoin",
+    "text": "Dogecoin",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.label"
+  },
+  "89da96767f06": {
+    "source": "Receive Dogecoin to your wallet",
+    "text": "將 Dogecoin 收到你的錢包",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.description"
+  },
+  "8a9851255d67": {
+    "source": "Bitcoin Cash",
+    "text": "Bitcoin Cash",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.label"
+  },
+  "5dc3583c4af4": {
+    "source": "Receive Bitcoin Cash to your wallet",
+    "text": "將 Bitcoin Cash 收到你的錢包",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.description"
+  },
+  "be4b0c384393": {
+    "source": "Solana",
+    "text": "Solana",
+    "status": "machine",
+    "context": "contentTypes.list.solana.label"
+  },
+  "5ac584ff8360": {
+    "source": "Receive SOL with Solana Pay",
+    "text": "透過 Solana Pay 收取 SOL",
+    "status": "machine",
+    "context": "contentTypes.list.solana.description"
+  },
+  "089fe32a5314": {
+    "source": "Monero",
+    "text": "Monero",
+    "status": "machine",
+    "context": "contentTypes.list.monero.label"
+  },
+  "4e9dcf898cac": {
+    "source": "Receive Monero to your wallet",
+    "text": "將 Monero 收到你的錢包",
+    "status": "machine",
+    "context": "contentTypes.list.monero.description"
+  },
+  "ca7e3d788516": {
+    "source": "MeCard",
+    "text": "MeCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.label"
+  },
+  "2b3ec917f669": {
+    "source": "Share a contact in a smaller code than a vCard",
+    "text": "以比 vCard 更小的 QR 碼分享聯絡人",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.description"
+  },
+  "839a66ffef0c": {
+    "source": "Swiss QR-bill",
+    "text": "瑞士 QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.label"
+  },
+  "5acf23932a9e": {
+    "source": "Make the payment code of a Swiss QR-bill",
+    "text": "製作瑞士 QR-bill 的付款 QR 碼",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.description"
+  },
+  "f05f7394225e": {
+    "source": "QR Platba",
+    "text": "QR Platba",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.label"
+  },
+  "96af451632f6": {
+    "source": "Get paid by bank transfer in Czechia",
+    "text": "在捷克透過銀行轉帳收款",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.description"
+  },
+  "1e73623015d3": {
+    "source": "Swish",
+    "text": "Swish",
+    "status": "machine",
+    "context": "contentTypes.list.swish.label"
+  },
+  "6d33f419943b": {
+    "source": "Get paid with Swish in Sweden",
+    "text": "在瑞典使用 Swish 收款",
+    "status": "machine",
+    "context": "contentTypes.list.swish.description"
+  },
+  "1bb63743f5df": {
+    "source": "KHQR",
+    "text": "KHQR",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.label"
+  },
+  "110ded7f4f22": {
+    "source": "Get paid to a Bakong account in Cambodia",
+    "text": "收款至柬埔寨的 Bakong 帳號",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.description"
+  },
+  "41e68f2cdb38": {
+    "source": "Lightning",
+    "text": "Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.label"
+  },
+  "b053883a1717": {
+    "source": "Get paid in bitcoin over Lightning",
+    "text": "透過 Lightning 收取比特幣",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.description"
+  },
+  "631ff8768671": {
+    "source": "XRP",
+    "text": "XRP",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.label"
+  },
+  "67b5cf5e6a50": {
+    "source": "Receive XRP to your wallet",
+    "text": "將 XRP 收到你的錢包",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.description"
+  },
+  "27df28946736": {
+    "source": "Cardano",
+    "text": "Cardano",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.label"
+  },
+  "958894402906": {
+    "source": "Receive ADA to your wallet",
+    "text": "將 ADA 收到你的錢包",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.description"
+  },
+  "ffafee3c0575": {
+    "source": "Tron",
+    "text": "Tron",
+    "status": "machine",
+    "context": "contentTypes.list.tron.label"
+  },
+  "6b6329dbda8d": {
+    "source": "Share your Tron address for TRX or USDT",
+    "text": "分享你的 Tron 地址，收取 TRX 或 USDT",
+    "status": "machine",
+    "context": "contentTypes.list.tron.description"
+  },
+  "1a4219fe5e60": {
+    "source": "TON",
+    "text": "TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.label"
+  },
+  "3d455c78ae36": {
+    "source": "Receive TON or USDT on TON",
+    "text": "收取 TON 或 TON 上的 USDT",
+    "status": "machine",
+    "context": "contentTypes.list.ton.description"
+  },
+  "9651c62eb76d": {
+    "source": "Stellar",
+    "text": "Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.label"
+  },
+  "001774bb1ca3": {
+    "source": "Receive XLM or USDC on Stellar",
+    "text": "在 Stellar 上收取 XLM 或 USDC",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.description"
+  },
+  "9a523eddafc6": {
+    "source": "Messenger",
+    "text": "Messenger",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.label"
+  },
+  "8bc2e9451ce0": {
+    "source": "Start a Messenger chat with you",
+    "text": "開啟與你的 Messenger 對話",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.description"
+  },
+  "2db2c27ad99b": {
+    "source": "Viber",
+    "text": "Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.label"
+  },
+  "127559d99e2e": {
+    "source": "Open a Viber business chat or community",
+    "text": "開啟 Viber 商務聊天或社群",
+    "status": "machine",
+    "context": "contentTypes.list.viber.description"
+  },
+  "216924fd2e69": {
+    "source": "KakaoTalk",
+    "text": "KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.label"
+  },
+  "b39f1ec3ccd1": {
+    "source": "Open a KakaoTalk open chat or channel",
+    "text": "開啟 KakaoTalk 開放聊天或頻道",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.description"
+  },
+  "8f9500d52394": {
+    "source": "Zalo",
+    "text": "Zalo",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.label"
+  },
+  "4847482adcf9": {
+    "source": "Open a Zalo Official Account or group",
+    "text": "開啟 Zalo 官方帳號或群組",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.description"
+  },
+  "465047c17854": {
+    "source": "FaceTime",
+    "text": "FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.label"
+  },
+  "4f153691a034": {
+    "source": "Start a FaceTime call",
+    "text": "發起 FaceTime 通話",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.description"
+  },
+  "a7b52b269a23": {
+    "source": "Microsoft Teams",
+    "text": "Microsoft Teams",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.label"
+  },
+  "3d13b14cfef7": {
+    "source": "Join a Teams meeting or start a chat",
+    "text": "加入 Teams 會議或開始聊天",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.description"
+  },
+  "382c1b2987d4": {
+    "source": "Webex",
+    "text": "Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.label"
+  },
+  "651115a0e158": {
+    "source": "Join a Webex meeting",
+    "text": "加入 Webex 會議",
+    "status": "machine",
+    "context": "contentTypes.list.webex.description"
+  },
+  "f7b8dd5ece88": {
+    "source": "Calendly",
+    "text": "Calendly",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.label"
+  },
+  "b51ffd6c5b56": {
+    "source": "Let people book time with you",
+    "text": "讓大家預約你的時間",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.description"
+  },
+  "343856a7c4d7": {
+    "source": "Google Classroom",
+    "text": "Google Classroom",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.label"
+  },
+  "a0b88730be29": {
+    "source": "Invite students to a class",
+    "text": "邀請學生加入課程",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.description"
+  },
+  "7f607b65bde0": {
+    "source": "VK",
+    "text": "VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.label"
+  },
+  "4eb6770af4f6": {
+    "source": "Open a VK profile, page or group",
+    "text": "開啟 VK 個人檔案、頁面或社團",
+    "status": "machine",
+    "context": "contentTypes.list.vk.description"
+  },
+  "5b16689ed91a": {
+    "source": "Weibo",
+    "text": "Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.label"
+  },
+  "5f9443faa00a": {
+    "source": "Open a Weibo profile",
+    "text": "開啟 Weibo 個人檔案",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.description"
+  },
+  "3ce8b7c75edc": {
+    "source": "Tumblr",
+    "text": "Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.label"
+  },
+  "4e5c671bbb96": {
+    "source": "Open a Tumblr blog",
+    "text": "開啟 Tumblr 部落格",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.description"
+  },
+  "8e588cd18774": {
+    "source": "Medium",
+    "text": "Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.label"
+  },
+  "34700bc18214": {
+    "source": "Open a Medium profile or story",
+    "text": "開啟 Medium 個人檔案或文章",
+    "status": "machine",
+    "context": "contentTypes.list.medium.description"
+  },
+  "8c339ec81c3e": {
+    "source": "Substack",
+    "text": "Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.label"
+  },
+  "5c84a14e63b0": {
+    "source": "Open a Substack newsletter",
+    "text": "開啟 Substack 電子報",
+    "status": "machine",
+    "context": "contentTypes.list.substack.description"
+  },
+  "f911e414cf6b": {
+    "source": "GitHub",
+    "text": "GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.label"
+  },
+  "d61a83c4cae9": {
+    "source": "Open a GitHub profile or repository",
+    "text": "開啟 GitHub 個人檔案或儲存庫",
+    "status": "machine",
+    "context": "contentTypes.list.github.description"
+  },
+  "ad21424a84d7": {
+    "source": "Behance",
+    "text": "Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.label"
+  },
+  "6246bf5d9570": {
+    "source": "Open a Behance portfolio",
+    "text": "開啟 Behance 作品集",
+    "status": "machine",
+    "context": "contentTypes.list.behance.description"
+  },
+  "61bce589e672": {
+    "source": "Dribbble",
+    "text": "Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.label"
+  },
+  "ee0902dedd27": {
+    "source": "Open a Dribbble portfolio",
+    "text": "開啟 Dribbble 作品集",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.description"
+  },
+  "2339a2623267": {
+    "source": "Linktree",
+    "text": "Linktree",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.label"
+  },
+  "c36a62ec05ac": {
+    "source": "Open your Linktree page",
+    "text": "開啟你的 Linktree 頁面",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.description"
+  },
+  "eec736f63bbb": {
+    "source": "Patreon",
+    "text": "Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.label"
+  },
+  "d990a359dba9": {
+    "source": "Open a Patreon creator page",
+    "text": "開啟 Patreon 創作者頁面",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.description"
+  },
+  "76c38e42cf40": {
+    "source": "Ko-fi",
+    "text": "Ko-fi",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.label"
+  },
+  "03f20f7907bc": {
+    "source": "Get tips on your Ko-fi page",
+    "text": "在你的 Ko-fi 頁面收到贊助",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.description"
+  },
+  "50a0dd1c115d": {
+    "source": "Buy Me a Coffee",
+    "text": "Buy Me a Coffee",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.label"
+  },
+  "cb2d6fb0e8f2": {
+    "source": "Get tips on your Buy Me a Coffee page",
+    "text": "在你的 Buy Me a Coffee 頁面收到贊助",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.description"
+  },
+  "3b00b32d64af": {
+    "source": "Apple Music",
+    "text": "Apple Music",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.label"
+  },
+  "d12f244b2b95": {
+    "source": "Play a song, album or playlist",
+    "text": "播放歌曲、專輯或播放清單",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.description"
+  },
+  "6921a7cac539": {
+    "source": "YouTube Music",
+    "text": "YouTube Music",
+    "status": "machine",
+    "context": "contentTypes.list.youtube-music.label"
+  },
+  "40dd3b330ddf": {
+    "source": "Apple Podcasts",
+    "text": "Apple Podcasts",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.label"
+  },
+  "37ad409c6b53": {
+    "source": "Open a podcast or episode",
+    "text": "開啟 Podcast 節目或單集",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.description"
+  },
+  "2faf9cfdecef": {
+    "source": "Amazon Music",
+    "text": "Amazon Music",
+    "status": "machine",
+    "context": "contentTypes.list.amazon-music.label"
+  },
+  "4997d093758b": {
+    "source": "Deezer",
+    "text": "Deezer",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.label"
+  },
+  "01bec391e74c": {
+    "source": "Play a track, album or playlist",
+    "text": "播放單曲、專輯或播放清單",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.description"
+  },
+  "0f622ac0d050": {
+    "source": "TIDAL",
+    "text": "TIDAL",
+    "status": "machine",
+    "context": "contentTypes.list.tidal.label"
+  },
+  "088f5f25925f": {
+    "source": "Bandcamp",
+    "text": "Bandcamp",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.label"
+  },
+  "892c3420832c": {
+    "source": "Open an artist, album or track",
+    "text": "開啟藝人、專輯或單曲頁面",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.description"
+  },
+  "507e98c562e1": {
+    "source": "Google Docs",
+    "text": "Google Docs",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.label"
+  },
+  "5be83e1c47ff": {
+    "source": "Open a shared Google Doc",
+    "text": "開啟共用的 Google 文件",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.description"
+  },
+  "f109802a741f": {
+    "source": "Google Sheets",
+    "text": "Google Sheets",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.label"
+  },
+  "2be210d8ffba": {
+    "source": "Open a shared spreadsheet",
+    "text": "開啟共用的試算表",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.description"
+  },
+  "6da41d861102": {
+    "source": "Google Slides",
+    "text": "Google Slides",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.label"
+  },
+  "bfcf6a4e1f4f": {
+    "source": "Open a shared presentation",
+    "text": "開啟共用的簡報",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.description"
+  },
+  "805259086913": {
+    "source": "Google Forms",
+    "text": "Google Forms",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.label"
+  },
+  "f151e09bdf83": {
+    "source": "Open a Google Form",
+    "text": "開啟 Google 表單",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.description"
+  },
+  "7645f2073fc8": {
+    "source": "Microsoft Forms",
+    "text": "Microsoft Forms",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.label"
+  },
+  "715275c8faa6": {
+    "source": "Open a Microsoft Form",
+    "text": "開啟 Microsoft 表單",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.description"
+  },
+  "73bcfe98830b": {
+    "source": "Notion",
+    "text": "Notion",
+    "status": "machine",
+    "context": "contentTypes.list.notion.label"
+  },
+  "66b41a05a1ff": {
+    "source": "Open a public Notion page",
+    "text": "開啟公開的 Notion 頁面",
+    "status": "machine",
+    "context": "contentTypes.list.notion.description"
+  },
+  "2f73335c712c": {
+    "source": "Canva",
+    "text": "Canva",
+    "status": "machine",
+    "context": "contentTypes.list.canva.label"
+  },
+  "9b7356ae852d": {
+    "source": "Open a shared Canva design",
+    "text": "開啟共用的 Canva 設計",
+    "status": "machine",
+    "context": "contentTypes.list.canva.description"
+  },
+  "c4424d160bca": {
+    "source": "App Store",
+    "text": "App Store",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.label"
+  },
+  "ea863e47112e": {
+    "source": "Open an iPhone app's App Store page",
+    "text": "開啟 iPhone App 的 App Store 頁面",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.description"
+  },
+  "027b1684683a": {
+    "source": "Google Play",
+    "text": "Google Play",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.label"
+  },
+  "4e12b2035297": {
+    "source": "Open an Android app's Google Play page",
+    "text": "開啟 Android App 的 Google Play 頁面",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.description"
+  },
+  "d384fa236a1f": {
+    "source": "Tripadvisor",
+    "text": "Tripadvisor",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.label"
+  },
+  "5251ecd50939": {
+    "source": "Open your Tripadvisor listing",
+    "text": "開啟您的 Tripadvisor 店家頁面",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.description"
+  },
+  "26abcb97dbdd": {
+    "source": "Trustpilot",
+    "text": "Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.label"
+  },
+  "cc1c9c901110": {
+    "source": "Ask customers for a Trustpilot review",
+    "text": "邀請顧客撰寫 Trustpilot 評價",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.description"
+  },
+  "893919d40bac": {
+    "source": "Yelp",
+    "text": "Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.label"
+  },
+  "6c9fe4ad62aa": {
+    "source": "Open your Yelp business page",
+    "text": "開啟您的 Yelp 商家頁面",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.description"
+  },
+  "1d927621f532": {
+    "source": "Airbnb",
+    "text": "Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.label"
+  },
+  "a33bb31179a5": {
+    "source": "Open an Airbnb listing or experience",
+    "text": "開啟 Airbnb 房源或體驗",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.description"
+  },
+  "14bb3cc7d001": {
+    "source": "Booking.com",
+    "text": "Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.label"
+  },
+  "4ffbeae0492e": {
+    "source": "Open your Booking.com property page",
+    "text": "開啟您的 Booking.com 住宿頁面",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.description"
+  },
+  "f74c0be05e82": {
+    "source": "Calendar event",
+    "text": "行事曆活動",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.label"
+  },
+  "391b4900f8cd": {
+    "source": "Add an event to the scanner's calendar",
+    "text": "將活動加入掃描者的行事曆",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.description"
+  },
+  "76327dec9ae3": {
+    "source": "Popular",
+    "text": "熱門",
+    "status": "machine",
+    "context": "contentTypes.groups.popular.label"
+  },
+  "b307203708c8": {
+    "source": "Links & files",
+    "text": "連結與檔案",
+    "status": "machine",
+    "context": "contentTypes.groups.links.label"
+  },
+  "9c4e1630ebb0": {
+    "source": "Contact & connect",
+    "text": "聯絡與互動",
+    "status": "machine",
+    "context": "contentTypes.groups.connect.label"
+  },
+  "7a781ff80909": {
+    "source": "Social & media",
+    "text": "社群與媒體",
+    "status": "machine",
+    "context": "contentTypes.groups.social.label"
+  },
+  "b61fa44e6c70": {
+    "source": "Music & podcasts",
+    "text": "音樂與 Podcast",
+    "status": "machine",
+    "context": "contentTypes.groups.music.label"
+  },
+  "76f68a75f01e": {
+    "source": "Business",
+    "text": "商務",
+    "status": "machine",
+    "context": "contentTypes.groups.business.label"
+  },
+  "632e1c583941": {
+    "source": "Payments",
+    "text": "付款",
+    "status": "machine",
+    "context": "contentTypes.groups.payments.label"
+  },
+  "df12b8f89b61": {
+    "source": "Crypto",
+    "text": "加密貨幣",
+    "status": "machine",
+    "context": "contentTypes.groups.crypto.label"
+  },
+  "b5b68f9d45ff": {
+    "source": "Shopping",
+    "text": "購物",
+    "status": "machine",
+    "context": "contentTypes.groups.shopping.label"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP（Model Context Protocol）是讓 AI 助理使用外部工具的開放標準。只要連接一次 QRdx，用平常說話的方式就能要求產生 QR 碼，圖片會直接回到對話中。",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "297a1a709219": {
+    "source": "Add the server",
+    "text": "新增伺服器",
+    "status": "machine",
+    "context": "mcp.steps.0.title"
+  },
+  "a6f01d2a53d1": {
+    "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
+    "text": "在 Claude、Cursor、VS Code 或任何其他 MCP 應用程式中，只要一行指令或幾行設定。不需要帳號或 API 金鑰。",
+    "status": "machine",
+    "context": "mcp.steps.0.body"
+  },
+  "d1fb89b70dcf": {
+    "source": "Ask your assistant",
+    "text": "詢問你的助理",
+    "status": "machine",
+    "context": "mcp.steps.1.title"
+  },
+  "2daffec00b4d": {
+    "source": "In plain words: the link or details to encode, colors and shape. It picks the right QRdx tool.",
+    "text": "用平常說話的方式告訴它：要編碼的連結或內容、顏色和形狀。它會挑選合適的 QRdx 工具。",
+    "status": "machine",
+    "context": "mcp.steps.1.body"
+  },
+  "bdd0db52b187": {
+    "source": "Get a QR code back",
+    "text": "取得 QR 碼",
+    "status": "machine",
+    "context": "mcp.steps.2.title"
+  },
+  "12cf56c91b9e": {
+    "source": "A PNG image in the chat, plus SVG, PNG, WebP, TIFF and EPS links ready for Markdown, HTML or print. Apps that support MCP Apps also show the code as a card you can save or open in the editor.",
+    "text": "對話中會顯示 PNG 圖片，另附可用於 Markdown、HTML 或列印的 SVG、PNG、WebP、TIFF 和 EPS 連結。支援 MCP Apps 的應用程式還會以卡片顯示 QR 碼，可以儲存或在編輯器中開啟。",
+    "status": "machine",
+    "context": "mcp.steps.2.body"
+  },
+  "113e5d053802": {
+    "source": "Design a QR code",
+    "text": "設計 QR 碼",
+    "status": "machine",
+    "context": "mcp.tools.0.title"
+  },
+  "f58610704fe0": {
+    "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
+    "text": "支援任何內容類型（連結、Wi-Fi、聯絡人、付款、社群等），樣式由你的助理挑選：顏色與漸層、形狀、含文字的外框或社群外框、邊框、標誌圖示。可從內建主題或社群項目開始。會像編輯器一樣驗證內容、檢查掃描分數，並持續調整樣式直到達到「極佳」。回傳分數、變更內容、樣式 JSON、Playground 連結、PNG 和 SVG。",
+    "status": "machine",
+    "context": "mcp.tools.0.description"
+  },
+  "2a34be3a488d": {
+    "source": "List design options",
+    "text": "列出設計選項",
+    "status": "machine",
+    "context": "mcp.tools.1.title"
+  },
+  "256903128f5e": {
+    "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
+    "text": "design_qr 接受的所有值：內容類型及其欄位、形狀、外框、邊框、標誌圖示、內建主題、容錯等級與限制。",
+    "status": "machine",
+    "context": "mcp.tools.1.description"
+  },
+  "b594fd5e0499": {
+    "source": "Generate a QR code",
+    "text": "產生 QR 碼",
+    "status": "machine",
+    "context": "mcp.tools.2.title"
+  },
+  "2ba0fda106c0": {
+    "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
+    "text": "繪製 QR 碼，並回傳 PNG 圖片，以及可用於 Markdown、HTML 或列印的公開 SVG、PNG、WebP、TIFF 和 EPS 圖片網址。支援 Image API 的選項：顏色或漸層、主體、定位點與資料點形狀、容錯、邊距、邊框、外框和標誌圖示，也可以直接套用 design_qr 產生的完整樣式。設定 include_svg 即可取得 SVG 標記。",
+    "status": "machine",
+    "context": "mcp.tools.2.description"
+  },
+  "9eb7c5a18750": {
+    "source": "Create a dynamic code",
+    "text": "建立動態 QR 碼",
+    "status": "machine",
+    "context": "mcp.tools.3.title"
+  },
+  "08fc1b093feb": {
+    "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
+    "text": "在你的 QRdx 工作區中建立動態 QR 碼：它內含一個短連結，因此印刷後仍可更改前往的位置，且會統計掃描次數。回傳短連結、PNG 格式的 QR 碼，以及在儀表板中開啟它的連結。第一次使用時，你的應用程式會請你登入 QRdx；方案限制與儀表板相同。",
+    "status": "machine",
+    "context": "mcp.tools.3.description"
+  },
+  "cdc1d6d9d4f0": {
+    "source": "Change where a code goes",
+    "text": "變更 QR 碼的目的地",
+    "status": "machine",
+    "context": "mcp.tools.4.title"
+  },
+  "0661b43aeabf": {
+    "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
+    "text": "將你的其中一個動態 QR 碼指向新的網址。已印刷的 QR 碼不需要更換。新網址的檢查方式與新建立的 QR 碼相同。",
+    "status": "machine",
+    "context": "mcp.tools.4.description"
+  },
+  "23eba5aaddf4": {
+    "source": "Scan stats",
+    "text": "掃描統計",
+    "status": "machine",
+    "context": "mcp.tools.5.title"
+  },
+  "4ef922d54917": {
+    "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
+    "text": "查看你的某個動態 QR 碼在方案保留的期間內的掃描次數與不重複訪客，以及主要國家、裝置和每日掃描次數。不會提供單次掃描或精確位置。",
+    "status": "machine",
+    "context": "mcp.tools.5.description"
+  },
+  "43fadb385cd8": {
+    "source": "List your codes",
+    "text": "列出你的 QR 碼",
+    "status": "machine",
+    "context": "mcp.tools.6.title"
+  },
+  "9e95ef71da11": {
+    "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
+    "text": "列出你的動態 QR 碼及其短連結、目的地、狀態和掃描次數，方便依名稱或連結尋找。",
+    "status": "machine",
+    "context": "mcp.tools.6.description"
+  },
+  "a409f201afc9": {
+    "source": "Search the community",
+    "text": "搜尋社群",
+    "status": "machine",
+    "context": "mcp.tools.7.title"
+  },
+  "6834f5cf57aa": {
+    "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
+    "text": "依關鍵字、類型或標籤尋找社群外框與主題，皆以 CC0 免費提供。項目文字由成員撰寫，回傳時會縮短且不含連結。",
+    "status": "machine",
+    "context": "mcp.tools.7.description"
+  },
+  "0d8ddc6bc961": {
+    "source": "Get a community item",
+    "text": "取得社群項目",
+    "status": "machine",
+    "context": "mcp.tools.8.title"
+  },
+  "c2e6ca9f32b5": {
+    "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
+    "text": "取得一個外框或主題及其套用的樣式，可直接傳給 design_qr 或 generate_qr_code。",
+    "status": "machine",
+    "context": "mcp.tools.8.description"
+  },
+  "530ba26b1f95": {
+    "source": "Save as a theme",
+    "text": "儲存為主題",
+    "status": "machine",
+    "context": "mcp.tools.9.title"
+  },
+  "6fc17acdab37": {
+    "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
+    "text": "將設計儲存為你工作區中的主題，受方案的已儲存主題數量上限限制。連線設有 QRdx API 金鑰後才會列出。",
+    "status": "machine",
+    "context": "mcp.tools.9.description"
+  },
+  "5059cb851dc2": {
+    "source": "Generate a barcode",
+    "text": "產生條碼",
+    "status": "machine",
+    "context": "mcp.tools.10.title"
+  },
+  "1a476b884740": {
+    "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
+    "text": "EAN-13、UPC-A、UPC-E、EAN-8、ISBN、ISSN、ISMN、ITF-14、GS1-128、GS1 DataBar、GS1 DataBar Expanded、Code 128、Code 39、Code 93、Codabar、USPS Intelligent Mail、Data Matrix、PDF417、Aztec、Micro QR、rMQR、MaxiCode 或 DotCode。會檢查內容值（檢查碼、長度、字元），並回傳 PNG，以及公開的 SVG、PNG、PDF 和其他圖片網址。",
+    "status": "machine",
+    "context": "mcp.tools.10.description"
+  },
+  "acd8dc296352": {
+    "source": "Save a barcode",
+    "text": "儲存條碼",
+    "status": "machine",
+    "context": "mcp.tools.11.title"
+  },
+  "09892b7b00fa": {
+    "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
+    "text": "將條碼存入工作區的「條碼」，方便日後編輯與下載。連線設有 QRdx API 金鑰後才會列出。",
+    "status": "machine",
+    "context": "mcp.tools.11.description"
+  },
+  "4c95ba85d6f1": {
+    "source": "Generate AI art",
+    "text": "生成 AI 藝術圖",
+    "status": "machine",
+    "context": "mcp.tools.12.title"
+  },
+  "fe114ac9b6bc": {
+    "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
+    "text": "依據你的描述、場景或照片，將 QR 碼融入 AI 藝術圖，並確認可掃描。每張圖片會使用工作區每月 AI 藝術圖額度中的一張，最長需時一分鐘。連線設有 QRdx API 金鑰後才會列出。",
+    "status": "machine",
+    "context": "mcp.tools.12.description"
+  },
+  "3c1004b71f0f": {
+    "source": "Search the docs",
+    "text": "搜尋文件",
+    "status": "machine",
+    "context": "mcp.tools.13.title"
+  },
+  "82ae342a90f8": {
+    "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
+    "text": "依問題找出相關的 QRdx 文件頁面：功能如何運作、API 端點與欄位、限制與方案、React 程式庫。回傳標題、連結與相符的片段，最相關的排在最前面。",
+    "status": "machine",
+    "context": "mcp.tools.13.description"
+  },
+  "13be09937478": {
+    "source": "Read a docs page",
+    "text": "讀取文件頁面",
+    "status": "machine",
+    "context": "mcp.tools.14.title"
+  },
+  "24dd1fdfc3d8": {
+    "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
+    "text": "以 Markdown 格式回傳一個文件頁面，可用 search_docs 回傳的路徑或網址指定。過長的頁面會被截斷，並附上其餘內容的連結。",
+    "status": "machine",
+    "context": "mcp.tools.14.description"
+  },
+  "abb9f9118ecf": {
+    "source": "List styles",
+    "text": "列出樣式",
+    "status": "machine",
+    "context": "mcp.tools.15.title"
+  },
+  "acfb22e8eaac": {
+    "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
+    "text": "主體圖案、角落定位框與定位點形狀、內建邊框、容錯等級、預設值與限制。",
+    "status": "machine",
+    "context": "mcp.tools.15.description"
+  },
+  "3cdaca1849c0": {
+    "source": "Wi-Fi network",
+    "text": "Wi-Fi 網路",
+    "status": "machine",
+    "context": "mcp.tools.16.title"
+  },
+  "13d7414fe8cb": {
+    "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
+    "text": "WIFI: 內容（WPA、WEP 或開放網路，可選擇隱藏），特殊字元已跳脫處理。",
+    "status": "machine",
+    "context": "mcp.tools.16.description"
+  },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "聯絡人名片",
+    "status": "machine",
+    "context": "mcp.tools.17.title"
+  },
+  "35a90e148646": {
+    "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
+    "text": "vCard 3.0 聯絡人：姓名、組織、職稱、電話、電子郵件、網站、地址與備註。",
+    "status": "machine",
+    "context": "mcp.tools.17.description"
+  },
+  "e22e80134ee4": {
+    "source": "Contact card (MeCard)",
+    "text": "聯絡人名片（MeCard）",
+    "status": "machine",
+    "context": "mcp.tools.18.title"
+  },
+  "5ec08b9f5893": {
+    "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
+    "text": "MeCard 聯絡人：基本資料與 vCard 相同，但字元較少，因此 QR 碼更精簡。",
+    "status": "machine",
+    "context": "mcp.tools.18.description"
+  },
+  "61964d1b5f82": {
+    "source": "A mailto: link with optional cc, bcc, subject and body.",
+    "text": "mailto: 連結，可選填副本（cc）、密件副本（bcc）、主旨與內文。",
+    "status": "machine",
+    "context": "mcp.tools.19.description"
+  },
+  "ca47049e488a": {
+    "source": "Text message",
+    "text": "簡訊",
+    "status": "machine",
+    "context": "mcp.tools.20.title"
+  },
+  "32f3122a67d4": {
+    "source": "An sms: link with an optional message, or the older SMSTO: form.",
+    "text": "sms: 連結，可選填訊息內容，或使用較舊的 SMSTO: 格式。",
+    "status": "machine",
+    "context": "mcp.tools.20.description"
+  },
+  "e023432b1848": {
+    "source": "Map location",
+    "text": "地圖位置",
+    "status": "machine",
+    "context": "mcp.tools.21.title"
+  },
+  "22a6188ed915": {
+    "source": "A geo: location from latitude and longitude.",
+    "text": "以緯度與經度產生的 geo: 位置。",
+    "status": "machine",
+    "context": "mcp.tools.21.description"
+  },
+  "7048f38b33f1": {
+    "source": "Payment",
+    "text": "付款",
+    "status": "machine",
+    "context": "mcp.tools.22.title"
+  },
+  "e9eb33d195b5": {
+    "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
+    "text": "Pix、SEPA、Swiss QR-bill、QR Platba、Swish、PayNow、PromptPay、VietQR 或 KHQR 付款碼，或 Lightning、XRP、Cardano、Tron、TON 或 Stellar 請求，驗證方式與 Playground 的表單相同。",
+    "status": "machine",
+    "context": "mcp.tools.22.description"
+  },
+  "f963ece25fc7": {
+    "source": "Can Claude make a QR code?",
+    "text": "Claude 可以製作 QR 碼嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.0.question"
+  },
+  "e405a7b49b69": {
+    "source": "Yes, with the QRdx MCP server connected. A language model can't work out a QR code's pattern in its head, so a code it draws on its own rarely scans. Connected to QRdx, Claude calls a tool that renders a real, standard code and shows it in the chat. Add the server URL as a custom connector in Claude, or run the claude mcp add command in Claude Code; ChatGPT, Cursor and VS Code connect the same way.",
+    "text": "可以，只要連接 QRdx MCP 伺服器即可。語言模型無法在腦中推算出 QR 碼的圖案，所以自己畫出來的碼很少能掃描。連接 QRdx 後，Claude 會呼叫工具，產生真正的標準 QR 碼並顯示在對話中。在 Claude 中將伺服器網址加入為自訂連接器，或在 Claude Code 執行 claude mcp add 指令；ChatGPT、Cursor 和 VS Code 的連接方式相同。",
+    "status": "machine",
+    "context": "mcp.faqs.0.answer"
+  },
+  "5e42c847e755": {
+    "source": "Is the QRdx MCP server free?",
+    "text": "QRdx MCP 伺服器免費嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.1.question"
+  },
+  "7bcee6d22cb6": {
+    "source": "Yes. It's free and open source, and designing, rendering and checking codes needs no account. Those codes are static, so they never expire and have no scan limits. Dynamic codes live in a QRdx account, so making one asks you to sign in (or sign up) first; the plan's limits apply as in the dashboard.",
+    "text": "是的。它免費且開源，設計、產生與檢查 QR 碼都不需要帳號。這些都是靜態 QR 碼，永不過期，也沒有掃描次數限制。動態 QR 碼存放在 QRdx 帳號中，因此建立時會先請你登入（或註冊）；方案的限制與儀表板中相同。",
+    "status": "machine",
+    "context": "mcp.faqs.1.answer"
+  },
+  "770c0287a6f5": {
+    "source": "Does it need an API key?",
+    "text": "需要 API 金鑰嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.2.question"
+  },
+  "7c864a0e3853": {
+    "source": "No, for designing and rendering codes and browsing the community: the QRdx MCP server is public and free, and it keeps no session state. The dynamic-code tools need you signed in to QRdx instead, which your app asks for the first time you use one. Saving a design to your themes (save_template), saving a barcode (save_barcode), making AI art (generate_ai_art) and using a logo you uploaded need a QRdx API key, sent as Authorization: Bearer qrdx_… in your app's settings for the server. Your app sees those three tools once the key is set.",
+    "text": "設計與產生 QR 碼、瀏覽社群都不需要：QRdx MCP 伺服器公開且免費，也不保留工作階段狀態。動態 QR 碼的工具則需要你登入 QRdx，應用程式會在你第一次使用時請你登入。將設計儲存到你的主題（save_template）、儲存條碼（save_barcode）、製作 AI 藝術圖（generate_ai_art）以及使用你上傳的 Logo，則需要 QRdx API 金鑰，請在應用程式中該伺服器的設定裡以 Authorization: Bearer qrdx_… 傳送。設定金鑰後，你的應用程式就會看到這三個工具。",
+    "status": "machine",
+    "context": "mcp.faqs.2.answer"
+  },
+  "d13545262ca7": {
+    "source": "Which AI tools does it work with?",
+    "text": "支援哪些 AI 工具？",
+    "status": "machine",
+    "context": "mcp.faqs.3.question"
+  },
+  "21d38422b406": {
+    "source": "Any MCP app that supports remote servers over Streamable HTTP, such as Claude, ChatGPT (as a custom MCP server, where your plan allows it), Claude Code, Cursor, VS Code, Devin Desktop (formerly Windsurf), Gemini CLI and Codex. Apps that only run local stdio servers can connect through the mcp-remote bridge.",
+    "text": "支援透過 Streamable HTTP 連接遠端伺服器的任何 MCP 應用程式，例如 Claude、ChatGPT（以自訂 MCP 伺服器的方式，需視你的方案是否支援）、Claude Code、Cursor、VS Code、Devin Desktop（前身為 Windsurf）、Gemini CLI 和 Codex。只能執行本機 stdio 伺服器的應用程式，可以透過 mcp-remote 橋接器連線。",
+    "status": "machine",
+    "context": "mcp.faqs.3.answer"
+  },
+  "7b6f0071dd58": {
+    "source": "Can it add logos or gradients?",
+    "text": "可以加入標誌或漸層嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.4.question"
+  },
+  "9aae8c31adb9": {
+    "source": "Yes. Linear and radial gradients, frames and borders work without a key, and so do the quick logo icons (Wi-Fi, link, phone and others). A logo you uploaded to QRdx works by its file id with your API key. QRdx never fetches a logo from a web address. Logo QR and Image QR art are made in the playground.",
+    "text": "可以。線性與放射狀漸層、外框和邊框不需要金鑰即可使用，快速標誌圖示（Wi-Fi、連結、電話等）也一樣。你上傳到 QRdx 的標誌，則可搭配你的 API 金鑰，以檔案 ID 使用。QRdx 不會從網址擷取標誌。Logo QR 和 Image QR 藝術圖請在 Playground 製作。",
+    "status": "machine",
+    "context": "mcp.faqs.4.answer"
+  },
+  "eb8611405036": {
+    "source": "Can it create dynamic QR codes?",
+    "text": "可以建立動態 QR 碼嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.5.question"
+  },
+  "a5537dfea3ae": {
+    "source": "Yes, once you sign in. create_dynamic_code makes a dynamic code in your QRdx workspace: the code holds a short link, so you can point it somewhere else later (update_code_destination) and see how often it's scanned (get_code_stats). The first time, your app asks you to sign in to QRdx, where new accounts sign up too.",
+    "text": "可以，登入後即可使用。create_dynamic_code 會在你的 QRdx 工作區建立動態 QR 碼：QR 碼內含一個短連結，所以你之後可以改指向別處（update_code_destination），也能查看被掃描的次數（get_code_stats）。第一次使用時，你的應用程式會請你登入 QRdx，新帳號也可以在那裡註冊。",
+    "status": "machine",
+    "context": "mcp.faqs.5.answer"
+  },
+  "4522fedddff3": {
+    "source": "Does the code show up in the chat?",
+    "text": "QR 碼會顯示在對話中嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.6.question"
+  },
+  "6524470caca3": {
+    "source": "design_qr and generate_qr_code return the code as a PNG image, so apps that display images show it in the chat. Apps that support MCP Apps also show a QR card: the code, what it encodes (for Wi-Fi, the network name, never the password), its size or scan score, an Open in editor button, and PNG and SVG buttons where the app can save or open them. Apps without MCP Apps get the same text and image as before.",
+    "text": "design_qr 和 generate_qr_code 會以 PNG 圖片回傳 QR 碼，因此能顯示圖片的應用程式會直接在對話中呈現。支援 MCP Apps 的應用程式還會顯示 QR 卡片：包含 QR 碼、它所編碼的內容（Wi-Fi 會顯示網路名稱，絕不顯示密碼）、尺寸或掃描評分、「在編輯器中開啟」按鈕，以及應用程式可儲存或開啟時的 PNG 和 SVG 按鈕。不支援 MCP Apps 的應用程式，則和以往一樣顯示文字與圖片。",
+    "status": "machine",
+    "context": "mcp.faqs.6.answer"
+  },
+  "3862376c7e81": {
+    "source": "Does QRdx store the codes I generate?",
+    "text": "QRdx 會儲存我產生的 QR 碼嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.7.question"
+  },
+  "ad02f2790a7a": {
+    "source": "Not the static ones. The tools render images, format text and read the public community. Only these write anything: create_dynamic_code and update_code_destination (the dynamic code you ask for, in your workspace), and save_template and save_barcode (the theme or barcode you ask them to save, in the API key's workspace). generate_ai_art uses one of the workspace's monthly AI art images but keeps neither the image nor a photo you send. The image URLs the tools return contain the encoded data, so don't share them if the data is private, such as a Wi-Fi password.",
+    "text": "靜態 QR 碼不會。這些工具負責繪製圖片、整理文字格式，以及讀取公開社群內容。只有以下工具會寫入資料：create_dynamic_code 和 update_code_destination（你要求建立的動態 QR 碼，儲存在你的工作區），以及 save_template 和 save_barcode（你要求儲存的主題或條碼，儲存在該 API 金鑰所屬的工作區）。generate_ai_art 會使用工作區每月 AI 藝術圖額度中的一張，但不會保留圖片，也不會保留你傳送的照片。工具回傳的圖片網址包含已編碼的資料，因此如果資料屬於私密內容（例如 Wi-Fi 密碼），請不要分享這些網址。",
+    "status": "machine",
+    "context": "mcp.faqs.7.answer"
+  },
+  "6b3231c3660f": {
+    "source": "Are there limits?",
+    "text": "有使用限制嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.8.question"
+  },
+  "b0fa61113848": {
+    "source": "Requests are limited to 120 per minute per IP address, and design_qr to 20. Calls with an API key also count toward the workspace's daily API quota. Very long data may not fit in a QR code; the tool then returns an error suggesting a lower error correction level.",
+    "text": "每個 IP 位址每分鐘最多 120 個請求，其中 design_qr 最多 20 個。使用 API 金鑰的呼叫也會計入工作區的每日 API 額度。過長的資料可能無法放進 QR 碼；此時工具會回傳錯誤，並建議改用較低的糾錯等級。",
+    "status": "machine",
+    "context": "mcp.faqs.8.answer"
+  },
+  "af62099de2cc": {
+    "source": "Is it in the MCP Registry?",
+    "text": "有登錄在 MCP Registry 嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.9.question"
+  },
+  "4b3b30987c1e": {
+    "source": "Yes. The hosted server is listed in the official MCP Registry as dev.qrdx/qrdx, so apps and directories that read the registry can find it there.",
+    "text": "有。這個託管伺服器已在官方 MCP Registry 中以 dev.qrdx/qrdx 列出，讀取該登錄庫的應用程式和目錄都能在那裡找到它。",
+    "status": "machine",
+    "context": "mcp.faqs.9.answer"
+  },
+  "1e72db2bad7f": {
+    "source": "Can I run it myself?",
+    "text": "我可以自己架設嗎？",
+    "status": "machine",
+    "context": "mcp.faqs.10.question"
+  },
+  "fc6bc91ce6c8": {
+    "source": "Yes. The MCP server is part of the QRdx web app, so a self-hosted instance serves it at /api/mcp on your own domain.",
+    "text": "可以。MCP 伺服器是 QRdx 網頁應用程式的一部分，因此自行架設的執行個體會在你自己網域的 /api/mcp 提供服務。",
+    "status": "machine",
+    "context": "mcp.faqs.10.answer"
+  },
+  "d3bd7b817298": {
+    "source": "Café menu",
+    "text": "咖啡館菜單",
+    "status": "machine",
+    "context": "mcp.prompts.0.title"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "請為 https://example.com/menu 製作一個黑金配色的 QR 碼，顏色為 #c9a227 搭配 #111111，模組採圓角，用在我們咖啡館的桌上。",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "9403a894c895": {
+    "source": "Guest Wi-Fi card",
+    "text": "訪客 Wi-Fi 卡片",
+    "status": "machine",
+    "context": "mcp.prompts.1.title"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "請建立一個 Wi-Fi QR 碼，網路名稱為 Guest，WPA 密碼為 welcome-2026，方便印成卡片放在我們的櫃檯。",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "名片",
+    "status": "machine",
+    "context": "mcp.prompts.2.title"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "請為 Ada Lovelace 製作聯絡人 QR 碼，她是 Example Inc 的 CTO，電話 +1 555 0100，電子郵件 ada@example.com，使用我們的品牌藍 #155dfc。",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "4e2819c3e439": {
+    "source": "Event check-in",
+    "text": "活動報到",
+    "status": "machine",
+    "context": "mcp.prompts.3.title"
+  },
+  "cd30c4ce2a7d": {
+    "source": "Create a QR code for https://example.com/checkin/conf-2026 with high error correction, so it still scans from a printed badge.",
+    "text": "請為 https://example.com/checkin/conf-2026 建立一個 QR 碼，使用高糾錯等級，這樣印在識別證上也能順利掃描。",
+    "status": "machine",
+    "context": "mcp.prompts.3.prompt"
+  },
+  "cc475a7c15c1": {
+    "source": "Codes from a list",
+    "text": "依清單製作 QR 碼",
+    "status": "machine",
+    "context": "mcp.prompts.4.title"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "請為下列每個連結各製作一個 QR 碼，並給我一份 Markdown 表格，每個連結附上對應的圖片：https://example.com/a、https://example.com/b、https://example.com/c。",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "4c6d2f3b44e4": {
+    "source": "Print-ready file",
+    "text": "可直接印刷的檔案",
+    "status": "machine",
+    "context": "mcp.prompts.5.title"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "請為 https://example.com 產生一個 1024 px 的 QR 碼，留白為 4 個模組，並提供向量 EPS 連結給我們的印刷廠。",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "0ff027f52480": {
+    "source": "Shop location",
+    "text": "店面位置",
+    "status": "machine",
+    "context": "mcp.prompts.6.title"
+  },
+  "a8cb0d112138": {
+    "source": "Make a QR code that opens our shop at 51.5007, -0.1246 in a maps app, with circle-shaped modules.",
+    "text": "請製作一個 QR 碼，在地圖應用程式中開啟我們位於 51.5007, -0.1246 的店面，模組使用圓形。",
+    "status": "machine",
+    "context": "mcp.prompts.6.prompt"
+  },
+  "7438a38351be": {
+    "source": "Feedback by email",
+    "text": "以電子郵件收集意見回饋",
+    "status": "machine",
+    "context": "mcp.prompts.7.title"
+  },
+  "5bb6c263d3b6": {
+    "source": "Create a QR code that opens an email to feedback@example.com with the subject Store feedback.",
+    "text": "建立一個 QR 碼，掃描後會開啟寄給 feedback@example.com 的電子郵件，主旨為 Store feedback。",
+    "status": "machine",
+    "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "傳簡訊加入",
+    "status": "machine",
+    "context": "mcp.prompts.8.title"
+  },
+  "1e4711d8bfd5": {
+    "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
+    "text": "為我們的會員俱樂部海報製作一個 QR 碼，掃描後會開啟寄給 +1 555 0199 的簡訊，內容為 JOIN。",
+    "status": "machine",
+    "context": "mcp.prompts.8.prompt"
+  },
+  "ae6c9328fcb4": {
+    "source": "Remote server in settings.json",
+    "text": "在 settings.json 中設定遠端伺服器",
+    "status": "machine",
+    "context": "mcp.clients.zed.hint"
+  },
+  "9203022b8dbf": {
+    "source": "Open Zed's settings (zed: open settings) and add the snippet, or use Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "text": "開啟 Zed 的設定（zed: open settings）並加入程式碼片段，或依序選擇 Settings → AI → MCP Servers → Add Server → Add Remote Server。",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.0"
+  },
+  "93032b5ab96c": {
+    "source": "Zed connects to the server. No sign-in is needed, so you can skip any authentication prompt.",
+    "text": "Zed 會連線到伺服器。不需要登入，因此可以略過任何驗證提示。",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.1"
+  },
+  "157d133a8249": {
+    "source": "Ask the agent panel for a QR code.",
+    "text": "在 agent 面板中要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.2"
+  },
+  "4a7648ff2c41": {
+    "source": "Streamable HTTP in MCP settings",
+    "text": "在 MCP 設定中使用 Streamable HTTP",
+    "status": "machine",
+    "context": "mcp.clients.cline.hint"
+  },
+  "f887071cb1cd": {
+    "source": "In Cline, open MCP Servers → Configure and edit cline_mcp_settings.json.",
+    "text": "在 Cline 中開啟 MCP Servers → Configure，然後編輯 cline_mcp_settings.json。",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.0"
+  },
+  "6674c33a4916": {
+    "source": "Add the snippet. Keep \"type\": \"streamableHttp\"; without it Cline uses the older SSE transport.",
+    "text": "加入程式碼片段。請保留 \"type\": \"streamableHttp\"；少了它，Cline 會改用較舊的 SSE 傳輸方式。",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.1"
+  },
+  "03dde272420a": {
+    "source": "Save, check qrdx shows as connected, then ask for a QR code.",
+    "text": "儲存後，確認 qrdx 顯示為已連線，然後要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.2"
+  },
+  "cd5da2a73b94": {
+    "source": "mcpServers in config.yaml",
+    "text": "config.yaml 中的 mcpServers",
+    "status": "machine",
+    "context": "mcp.clients.continue.hint"
+  },
+  "5766f7c476ca": {
+    "source": "Open Continue's config.yaml.",
+    "text": "開啟 Continue 的 config.yaml。",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.0"
+  },
+  "a413c9942d7e": {
+    "source": "Add the snippet under mcpServers.",
+    "text": "將程式碼片段加到 mcpServers 底下。",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.1"
+  },
+  "067dfb5c254e": {
+    "source": "Use agent mode and ask for a QR code.",
+    "text": "使用 agent 模式，並要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.2"
+  },
+  "98f8d2567754": {
+    "source": "One command or settings.json",
+    "text": "一行指令或 settings.json",
+    "status": "machine",
+    "context": "mcp.clients.gemini.hint"
+  },
+  "589559cff493": {
+    "source": "Run the command. Add -s user to make it available in every project.",
+    "text": "執行指令。加上 -s user 可讓每個專案都能使用。",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.0"
+  },
+  "2ef547c45092": {
+    "source": "Or add the httpUrl entry to ~/.gemini/settings.json yourself.",
+    "text": "或者自行將 httpUrl 項目加入 ~/.gemini/settings.json。",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.1"
+  },
+  "591f7c0e5ffe": {
+    "source": "Start gemini, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "啟動 gemini，執行 /mcp 確認 qrdx，然後要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.2"
+  },
+  "2e45e98474a1": {
+    "source": "url in ~/.codex/config.toml",
+    "text": "~/.codex/config.toml 中的 url",
+    "status": "machine",
+    "context": "mcp.clients.codex.hint"
+  },
+  "af029ff9947e": {
+    "source": "Open ~/.codex/config.toml (or .codex/config.toml in a trusted project).",
+    "text": "開啟 ~/.codex/config.toml（或受信任專案中的 .codex/config.toml）。",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.0"
+  },
+  "2d75d99ff4f9": {
+    "source": "Add the snippet.",
+    "text": "加入程式碼片段。",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.1"
+  },
+  "4593f420fdf3": {
+    "source": "Start codex, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "啟動 codex，執行 /mcp 確認 qrdx，然後要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.2"
+  },
+  "cd81b12cb268": {
+    "source": "One-click install link",
+    "text": "一鍵安裝連結",
+    "status": "machine",
+    "context": "mcp.clients.goose.hint"
+  },
+  "0c04fabc3ddf": {
+    "source": "Add to Goose",
+    "text": "加入 Goose",
+    "status": "machine",
+    "context": "mcp.clients.goose.install.label"
+  },
+  "684461b27df1": {
+    "source": "Click Add to Goose and allow the browser to open Goose Desktop.",
+    "text": "點擊「Add to Goose」，並允許瀏覽器開啟 Goose Desktop。",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.0"
+  },
+  "c4e5dd8d3298": {
+    "source": "Confirm the QRdx extension.",
+    "text": "確認 QRdx 擴充功能。",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.1"
+  },
+  "5d3c928c989c": {
+    "source": "Ask Goose for a QR code.",
+    "text": "請 Goose 產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.2"
+  },
+  "c21f4084fbe9": {
+    "source": "Add to LM Studio",
+    "text": "加入 LM Studio",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.install.label"
+  },
+  "2ccd0e5766ef": {
+    "source": "Click Add to LM Studio and confirm the install, or add the snippet to mcp.json from the Program tab.",
+    "text": "點選「Add to LM Studio」並確認安裝，或從 Program 分頁將程式碼片段加入 mcp.json。",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.0"
+  },
+  "4a61db18dba8": {
+    "source": "Turn the qrdx tools on in a chat.",
+    "text": "在對話中開啟 qrdx 工具。",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.1"
+  },
+  "77d0b777d55e": {
+    "source": "Ask for a QR code with a model that supports tool calls.",
+    "text": "使用支援工具呼叫的模型來要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.2"
+  },
+  "11539a50e9e4": {
+    "source": "Install Server command",
+    "text": "Install Server 指令",
+    "status": "machine",
+    "context": "mcp.clients.raycast.hint"
+  },
+  "fc45cebe4bbb": {
+    "source": "Open Raycast and run the Install Server command from the MCP extension.",
+    "text": "開啟 Raycast，執行 MCP 擴充功能中的 Install Server 指令。",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.0"
+  },
+  "19fec242a4a7": {
+    "source": "Paste the snippet. It runs the server through the mcp-remote bridge (needs Node.js).",
+    "text": "貼上程式碼片段。它會透過 mcp-remote 橋接來執行伺服器（需要 Node.js）。",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.1"
+  },
+  "e9a4af05aa73": {
+    "source": "Mention @qrdx in Raycast AI and ask for a QR code.",
+    "text": "在 Raycast AI 中提及 @qrdx，並要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.2"
+  },
+  "6951788ab6a7": {
+    "source": "URL server in MCP servers",
+    "text": "MCP servers 中的 URL 伺服器",
+    "status": "machine",
+    "context": "mcp.clients.warp.hint"
+  },
+  "9d0aeaf8a4ab": {
+    "source": "Open Settings → Agents → MCP servers and click Add, or edit ~/.warp/.mcp.json.",
+    "text": "開啟「Settings → Agents → MCP servers」並點選 Add，或編輯 ~/.warp/.mcp.json。",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.0"
+  },
+  "1e6a8d0aa7e9": {
+    "source": "Paste the snippet and save.",
+    "text": "貼上程式碼片段並儲存。",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.1"
+  },
+  "5fc9738e678d": {
+    "source": "Ask Warp's agent for a QR code.",
+    "text": "請 Warp 的 agent 產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.2"
+  },
+  "04111a42df8e": {
+    "source": "AI Assistant → Model Context Protocol",
+    "text": "AI Assistant → Model Context Protocol",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.hint"
+  },
+  "86e9c0a5b942": {
+    "source": "Open Settings → Tools → AI Assistant → Model Context Protocol (MCP) and add a server.",
+    "text": "開啟「Settings → Tools → AI Assistant → Model Context Protocol (MCP)」並新增伺服器。",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.0"
+  },
+  "28fc7f3ec9d2": {
+    "source": "Paste the JSON and choose global or project level.",
+    "text": "貼上 JSON，並選擇全域或專案層級。",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.1"
+  },
+  "521135357e12": {
+    "source": "Ask AI Assistant for a QR code.",
+    "text": "請 AI Assistant 產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.2"
+  },
+  "6f03f82e1503": {
+    "source": "Local connector via mcp-remote",
+    "text": "透過 mcp-remote 的本機連接器",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.hint"
+  },
+  "7be7b68ae307": {
+    "source": "In Perplexity for Mac, open Settings → Connectors and add a custom connector.",
+    "text": "在 Mac 版 Perplexity 中，開啟「Settings → Connectors」並新增自訂連接器。",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.0"
+  },
+  "891fbdaf137f": {
+    "source": "Use the command from the snippet (npx -y mcp-remote with the server URL). It needs Node.js.",
+    "text": "使用程式碼片段中的指令（npx -y mcp-remote 加上伺服器 URL），需要 Node.js。",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.1"
+  },
+  "e5eecde3b6cf": {
+    "source": "Turn the connector on and ask for a QR code.",
+    "text": "開啟連接器，然後要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.2"
+  },
+  "8d1a3156faa2": {
+    "source": "Custom MCP connector",
+    "text": "自訂 MCP 連接器",
+    "status": "machine",
+    "context": "mcp.clients.lechat.hint"
+  },
+  "7d2ba89c629f": {
+    "source": "In Le Chat, open Connectors, click Add Connector and choose Custom MCP Connector. An admin may need to do this.",
+    "text": "在 Le Chat 中開啟 Connectors，點選 Add Connector 並選擇 Custom MCP Connector。這可能需要管理員來操作。",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.0"
+  },
+  "f4b953995cd8": {
+    "source": "Name it qrdx and paste the server URL: https://mcp.qrdx.dev/mcp",
+    "text": "命名為 qrdx，並貼上伺服器 URL：https://mcp.qrdx.dev/mcp",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.1"
+  },
+  "8782a861466a": {
+    "source": "Click Connect (no sign-in needed), then ask for a QR code.",
+    "text": "點選 Connect（不需登入），然後要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.2"
+  },
+  "549cc95c3458": {
+    "source": "Microsoft: add an MCP tool",
+    "text": "Microsoft：新增 MCP 工具",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.hint"
+  },
+  "1c9bd6939c99": {
+    "source": "In your agent, open Tools → Add a tool → New tool → Model Context Protocol.",
+    "text": "在你的 agent 中，開啟「Tools → Add a tool → New tool → Model Context Protocol」。",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.0"
+  },
+  "73a9f238419a": {
+    "source": "Enter the server URL https://mcp.qrdx.dev/mcp and choose no authentication.",
+    "text": "輸入伺服器 URL https://mcp.qrdx.dev/mcp，並選擇不需驗證。",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.1"
+  },
+  "504afdacb2ea": {
+    "source": "Create the tool, add it to the agent and ask for a QR code.",
+    "text": "建立工具，將它加入 agent，然後要求產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.2"
+  },
+  "e6612136c80c": {
+    "source": "Remote URL (HTTP) or mcp-remote",
+    "text": "遠端 URL（HTTP）或 mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.any.hint"
+  },
+  "b40e5c916a1f": {
+    "source": "Add a remote MCP server with the URL https://mcp.qrdx.dev/mcp (Streamable HTTP, no authentication).",
+    "text": "新增遠端 MCP 伺服器，網址為 https://mcp.qrdx.dev/mcp（Streamable HTTP，無需驗證）。",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.0"
+  },
+  "1f727fee05ca": {
+    "source": "Apps that only run local servers can use the snippet: it bridges the URL with mcp-remote (needs Node.js).",
+    "text": "只能執行本機伺服器的應用程式可以使用這段程式碼片段：它透過 mcp-remote 橋接該網址（需要 Node.js）。",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.1"
+  },
+  "6c5017cfad67": {
+    "source": "Restart the app's MCP servers and ask for a QR code.",
+    "text": "重新啟動應用程式的 MCP 伺服器，然後請它產生 QR 碼。",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.2"
+  },
+  "c0c38a0a0639": {
+    "source": "A plain QR code",
+    "text": "一般的 QR 碼",
+    "status": "machine",
+    "context": "aiArt.steps.0.title"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx 會以最高容錯率（H）和寬廣的留白區，將你的連結繪製成黑白 QR 碼。你也可以一併附上參考圖片，例如標誌或調色盤。",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "39b9e234841f": {
+    "source": "Repainted by OpenAI",
+    "text": "由 OpenAI 重新繪製",
+    "status": "machine",
+    "context": "aiArt.steps.1.title"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "OpenAI 的 GPT Image 2 會將 QR 碼重新繪製成你設定的場景，並被要求保留模組網格、角落定位點和留白區。QR 可見度決定它偏重 QR 碼的程度。",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "8bb385cce50f": {
+    "source": "Verified to scan",
+    "text": "確認可掃描",
+    "status": "machine",
+    "context": "aiArt.steps.2.title"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx 會在伺服器上解碼每一張圖片。如果模型產生的版本無法掃描，QRdx 只會視需要加強其角落定位點、邊框和模組，只有在萬不得已時才改以 Image QR 重新繪製，未通過的圖片不會交付，也不會扣點。",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
+  },
+  "f9b252148659": {
+    "source": "Upload a logo or photo",
+    "text": "上傳標誌或照片",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.title"
+  },
+  "237703ec4f8a": {
+    "source": "Open Art in the playground and pick Logo QR or Image QR. The picture is sampled in your browser.",
+    "text": "在 Playground 中開啟「Art」，然後選擇 Logo QR 或 Image QR。圖片會在你的瀏覽器中取樣。",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.description"
+  },
+  "63c12d2b7c47": {
+    "source": "Tune the blend",
+    "text": "調整融合程度",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.title"
+  },
+  "426d60cad609": {
+    "source": "Set how strongly the picture shows, then style the code: patterns, eyes, colors and frames.",
+    "text": "設定圖片的顯示強度，再調整 QR 碼的樣式：圖案、定位點、顏色和邊框。",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.description"
+  },
+  "439b2dca099f": {
+    "source": "Export as vector",
+    "text": "匯出為向量檔",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.title"
+  },
+  "821019a182d1": {
+    "source": "Download SVG, PDF or EPS that stays sharp at any print size, and test it with a phone camera.",
+    "text": "下載 SVG、PDF 或 EPS，不論印刷尺寸多大都能保持清晰，也可以用手機相機測試。",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.description"
+  },
+  "75553b2b8482": {
+    "source": "Will the QR art actually scan?",
+    "text": "QR 藝術碼真的能掃描嗎？",
+    "status": "machine",
+    "context": "aiArt.faqs.0.question"
+  },
+  "447883ded94b": {
+    "source": "Every image you receive has been decoded back to your exact content on our server, both as it is and through a simulated phone camera (smaller, blurred and lower in contrast). The model starts from a QR code with the highest error correction level (H) and is told to keep its grid. If its image doesn't pass, QRdx strengthens the corner eyes, the border and then the modules of that image only as far as it takes to scan, and redraws it as an Image QR code only as a last resort. An image that still fails isn't delivered and uses no credit. Your browser then scores each variation and picks the best. Still test the final image with a phone camera before printing it.",
+    "text": "你收到的每張圖片，我們都已在伺服器上解碼確認，能還原成你的確切內容，包括原圖，以及經過模擬手機相機（縮小、模糊、對比降低）處理後的版本。模型以最高容錯等級（H）的 QR 碼為基礎，並被要求保留其網格。如果圖片未通過，QRdx 只會視需要加強該圖片的角落定位點、邊框，接著是模組，直到能掃描為止，只有在萬不得已時才改以 Image QR 碼重新繪製。仍然未通過的圖片不會交付，也不會使用點數。接著你的瀏覽器會為每個變化版本評分，並挑出最好的一張。列印前，仍請用手機相機測試最終圖片。",
+    "status": "machine",
+    "context": "aiArt.faqs.0.answer"
+  },
+  "6d178c8df156": {
+    "source": "How many images can I make?",
+    "text": "我可以製作多少張圖片？",
+    "status": "machine",
+    "context": "aiArt.faqs.1.question"
+  },
+  "8ff8809a8fda": {
+    "source": "Each delivered image uses one AI art credit; the print-size download is free. Free accounts get 3 credits a month, Pro 30 and Business 150, shared by everyone in the team. Credits reset on the first of each month (UTC), and there is also a safety limit of 25 images per person per day. If a generation fails or doesn't pass the scan check, no credit is used.",
+    "text": "每張交付的圖片會使用 1 點 AI 藝術點數；列印尺寸下載不需費用。免費版帳號每月有 3 點，Pro 有 30 點，Business 有 150 點，由團隊所有成員共用。點數會在每月 1 日（UTC）重設，另外還有每人每天 25 張圖片的安全上限。如果生成失敗或未通過掃描檢查，就不會使用點數。",
+    "status": "machine",
+    "context": "aiArt.faqs.1.answer"
+  },
+  "d35bfd4806ed": {
+    "source": "Do I need an account?",
+    "text": "我需要帳號嗎？",
+    "status": "machine",
+    "context": "aiArt.faqs.2.question"
+  },
+  "62fd234e6010": {
+    "source": "Yes. Each image is a paid call to OpenAI's GPT Image 2, so you need to sign in. AI art credits are separate from AI theme generation.",
+    "text": "需要。每張圖片都是對 OpenAI 的 GPT Image 2 的付費呼叫，所以你需要登入。AI 藝術點數與 AI 主題生成是分開計算的。",
+    "status": "machine",
+    "context": "aiArt.faqs.2.answer"
+  },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "印刷後還能更改連結嗎？",
+    "status": "machine",
+    "context": "aiArt.faqs.3.question"
+  },
+  "e31813ec0367": {
+    "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
+    "text": "不能。內容是作品的一部分，因此 AI 藝術碼是靜態的。如果你想要之後可編輯的目的地，並查看掃描分析，請在儀表板中建立動態 QR 碼，再將它的短連結作為 AI 藝術碼的內容。",
+    "status": "machine",
+    "context": "aiArt.faqs.3.answer"
+  },
+  "053d7e10ac84": {
+    "source": "What do QR visibility and creativity do?",
+    "text": "QR 可見度和創意度有什麼作用？",
+    "status": "machine",
+    "context": "aiArt.faqs.4.question"
+  },
+  "0de9123d88e2": {
+    "source": "QR visibility sets how strongly the model is asked to favor the code: higher keeps the modules close to black and white, lower lets the scene's light and shadow form them. It also sets how far QRdx may change the image to make it scan. At 50 and below, an image that scans is delivered as it is; otherwise QRdx strengthens the corner eyes and the border, then the modules, only as far as needed. Below 50 it stops sooner rather than cover the scene, so a run can fail (using no credit). Above 50 the code is strengthened even when the image already scans. Creativity sets how freely the model interprets your prompt: lower follows your words closely, higher improvises.",
+    "text": "QR 可見度決定模型偏重 QR 碼的程度：數值越高，模組越接近黑白；數值越低，則由場景的光影來形成模組。它也決定 QRdx 為了讓圖片可掃描，最多能更動圖片到什麼程度。在 50 以下時，能掃描的圖片會原樣交付；否則 QRdx 會加強角落定位點和邊框，接著是模組，且只做到必要的程度。低於 50 時，QRdx 會寧可提早停止，也不蓋住場景，因此可能會失敗（不會使用點數）。高於 50 時，即使圖片本來就能掃描，也會加強 QR 碼。創意度決定模型詮釋你提示詞的自由度：數值越低，越貼近你的文字；數值越高，越會自由發揮。",
+    "status": "machine",
+    "context": "aiArt.faqs.4.answer"
+  },
+  "8351fb42f6a7": {
+    "source": "What are variations?",
+    "text": "什麼是變化版本？",
+    "status": "machine",
+    "context": "aiArt.faqs.5.question"
+  },
+  "ebde72c4d152": {
+    "source": "Each run makes 1 to 4 variations, each its own image and credit. GPT Image 2 doesn't take a seed, so the same prompt and settings give a different image every time: download the ones you want to keep.",
+    "text": "每次執行會產生 1 到 4 個變化版本，每個都是獨立的圖片，各使用 1 點。GPT Image 2 不接受種子值，所以相同的提示詞和設定每次都會產生不同的圖片：請下載你想保留的圖片。",
+    "status": "machine",
+    "context": "aiArt.faqs.5.answer"
+  },
+  "ef1d0068e74b": {
+    "source": "What does the reference image do?",
+    "text": "參考圖片有什麼作用？",
+    "status": "machine",
+    "context": "aiArt.faqs.6.question"
+  },
+  "2c1c1f108888": {
+    "source": "It's sent to the model next to the QR code, so its colors, shapes or logo can carry over into the artwork. It's resized to 512 pixels in your browser first. Only images you upload are accepted, never links.",
+    "text": "它會與 QR 碼一起傳送給模型，讓它的顏色、形狀或標誌可以延續到作品中。圖片會先在你的瀏覽器中縮小為 512 像素。只接受你上傳的圖片，不接受連結。",
+    "status": "machine",
+    "context": "aiArt.faqs.6.answer"
+  },
+  "8051a47a6ba4": {
+    "source": "Can I print it large?",
+    "text": "可以大尺寸列印嗎？",
+    "status": "machine",
+    "context": "aiArt.faqs.7.question"
+  },
+  "27ddba8236f9": {
+    "source": "Images are 1024 × 1024 pixels, about 8.7 cm (3.4 in) at 300 dpi. The print-size download is 2048 × 2048 pixels, resampled in your browser and checked to scan again before it saves, for about 17 cm (6.8 in) at 300 dpi. It doesn't add detail. For any size, the vector Logo QR and Image QR modes in the playground export SVG, PDF and EPS.",
+    "text": "圖片為 1024 × 1024 像素，以 300 dpi 計算約 8.7 公分（3.4 英寸）。列印尺寸下載為 2048 × 2048 像素，會在你的瀏覽器中重新取樣，並在儲存前再次檢查能否掃描，以 300 dpi 計算約 17 公分（6.8 英寸）。它不會增加細節。若需要任何尺寸，可使用 Playground 中的向量 Logo QR 和 Image QR 模式，匯出 SVG、PDF 和 EPS。",
+    "status": "machine",
+    "context": "aiArt.faqs.7.answer"
+  },
+  "14e4b16a8891": {
+    "source": "What can I encode?",
+    "text": "可以編碼什麼內容？",
+    "status": "machine",
+    "context": "aiArt.faqs.8.question"
+  },
+  "7834fde94ef7": {
+    "source": "Any link or text up to 300 characters. Shorter content produces fewer, larger modules, which gives cleaner artwork and more reliable scans.",
+    "text": "任何不超過 300 個字元的連結或文字。內容越短，模組就越少、越大，作品更簡潔，掃描也更可靠。",
+    "status": "machine",
+    "context": "aiArt.faqs.8.answer"
+  },
+  "2411f5b0953c": {
+    "source": "Which AI model is used?",
+    "text": "使用的是哪個 AI 模型？",
+    "status": "machine",
+    "context": "aiArt.faqs.9.question"
+  },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "使用 OpenAI 的 GPT Image 2，透過 Vercel AI Gateway 呼叫，內建 171 種風格預設。QRdx 會先在伺服器上繪製一個單純的黑白 QR 碼，再由模型將它重新繪製成你想要的場景，最後由 QRdx 自家的掃描檢查確認成品可以解碼，只在必要時才加強 QR 碼。在場景與照片模式中，則是先有圖片（依你的描述生成的圖片，或你的照片），再以同樣的方式將 QR 碼繪製在圖片正中央。",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
+  "944a8f8415b3": {
+    "source": "Can I make AI art with the API or an AI assistant?",
+    "text": "可以透過 API 或 AI 助理製作 AI 藝術 QR 碼嗎？",
+    "status": "machine",
+    "context": "aiArt.faqs.10.question"
+  },
+  "6ceb6cca7bce": {
+    "source": "Yes. With a QRdx API key, the REST API (POST /v1/art) and the MCP server's generate_ai_art tool make the same scan-checked images, on your workspace's monthly credits. They can also encode a dynamic code by its id, so the link stays editable. The AI art API page in the developer docs has the details.",
+    "text": "可以。有了 QRdx API 金鑰，REST API（POST /v1/art）與 MCP 伺服器的 generate_ai_art 工具就能產生同樣經過掃描檢查的圖片，並使用你工作區的每月額度。它們也能依 id 為動態 QR 碼編碼，讓連結仍可編輯。詳細說明請見開發者文件中的 AI art API 頁面。",
+    "status": "machine",
+    "context": "aiArt.faqs.10.answer"
+  },
+  "d054c5dbcf04": {
+    "source": "Does QRdx store my prompt or image?",
+    "text": "QRdx 會儲存我的提示詞或圖片嗎？",
+    "status": "machine",
+    "context": "aiArt.faqs.11.question"
+  },
+  "c39a25bf842f": {
+    "source": "QRdx doesn't save your prompt, reference image or the generated images; it only counts your credits. The prompt, the QR code image and any reference image are sent through Vercel AI Gateway to OpenAI's GPT Image 2 to create the artwork, and the result comes straight back to your browser, so download the ones you want to keep.",
+    "text": "QRdx 不會儲存你的提示詞、參考圖片或生成的圖片，只會計算你的額度用量。提示詞、QR 碼圖片以及任何參考圖片，都會透過 Vercel AI Gateway 傳送到 OpenAI 的 GPT Image 2 來製作作品，結果會直接回傳到你的瀏覽器，所以想保留的圖片請自行下載。",
+    "status": "machine",
+    "context": "aiArt.faqs.11.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "連結清單",
+    "status": "machine",
+    "context": "pageTypes.links"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "社群媒體",
+    "status": "machine",
+    "context": "pageTypes.social"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "pageTypes.vcard"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "履歷 / CV",
+    "status": "machine",
+    "context": "pageTypes.resume"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "菜單",
+    "status": "machine",
+    "context": "pageTypes.menu"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "訪客 Wi-Fi 頁面",
+    "status": "machine",
+    "context": "pageTypes.wifi"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "優惠券",
+    "status": "machine",
+    "context": "pageTypes.coupon"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "活動",
+    "status": "machine",
+    "context": "pageTypes.event"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "邀請函",
+    "status": "machine",
+    "context": "pageTypes.invitation"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "App 下載",
+    "status": "machine",
+    "context": "pageTypes.apps"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "意見回饋與表單",
+    "status": "machine",
+    "context": "pageTypes.feedback"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "聯絡表單",
+    "status": "machine",
+    "context": "pageTypes.form"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "產品",
+    "status": "machine",
+    "context": "pageTypes.product"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "預約",
+    "status": "machine",
+    "context": "pageTypes.booking"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "付款與小費",
+    "status": "machine",
+    "context": "pageTypes.payment"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "房產資訊",
+    "status": "machine",
+    "context": "pageTypes.real-estate"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "寵物名牌",
+    "status": "machine",
+    "context": "pageTypes.pet"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "醫療資訊卡",
+    "status": "machine",
+    "context": "pageTypes.medical"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "失物招領標籤",
+    "status": "machine",
+    "context": "pageTypes.asset-tag"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "pageTypes.pdf"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "圖片",
+    "status": "machine",
+    "context": "pageTypes.images"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / 音訊",
+    "status": "machine",
+    "context": "pageTypes.mp3"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "影片",
+    "status": "machine",
+    "context": "pageTypes.video"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "播放清單",
+    "status": "machine",
+    "context": "pageTypes.playlist"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "訊息",
+    "status": "machine",
+    "context": "pageTypes.message"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "自訂頁面",
+    "status": "machine",
+    "context": "pageTypes.custom"
+  }
+}
