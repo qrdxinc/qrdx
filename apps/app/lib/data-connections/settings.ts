@@ -22,6 +22,11 @@ import {
   sheetRange,
 } from "@repo/integrations/src/integrations/google-sheets";
 import {
+  createKlaviyoClient,
+  KLAVIYO_LIST_ID,
+  type KlaviyoList,
+} from "@repo/integrations/src/integrations/klaviyo";
+import {
   createMailchimpClient,
   type MailchimpAudience,
   type MailchimpMergeField,
@@ -290,15 +295,17 @@ export interface ResponseSinkInput {
   withoutConsent?: "pending" | "skip";
   /** Pipedrive only: also add a lead for every response */
   createLead?: boolean;
+  /** Klaviyo only: the list people who consent are subscribed to */
+  listId?: string;
 }
 
 /**
- * Saves HubSpot / Mailchimp / Pipedrive / Zoho CRM settings and turns the
- * stream on or off.
+ * Saves HubSpot / Klaviyo / Mailchimp / Pipedrive / Zoho CRM settings and
+ * turns the stream on or off.
  */
 export async function saveResponseSink(
   scope: ActiveScope,
-  provider: "hubspot" | "mailchimp" | "pipedrive" | "zoho-crm",
+  provider: "hubspot" | "klaviyo" | "mailchimp" | "pipedrive" | "zoho-crm",
   input: ResponseSinkInput,
 ): Promise<void> {
   const connection = await requireConnection(scope.userId, provider);
@@ -324,6 +331,12 @@ export async function saveResponseSink(
     }
   }
   if (provider === "pipedrive") patch.createLead = input.createLead === true;
+  if (provider === "klaviyo") {
+    if (!(input.listId && KLAVIYO_LIST_ID.test(input.listId))) {
+      throw new HttpError(400, "VALIDATION_ERROR", "Pick a list.");
+    }
+    patch.listId = input.listId;
+  }
   const sync = stateOnSave(
     readSyncState(metadata.sync),
     input.enabled,
@@ -460,6 +473,13 @@ export async function listMailchimpAudiences(
     String(connection.metadata?.dc ?? ""),
   );
   return (await client.listAudiences({ count: 100 })).audiences;
+}
+
+/** The Klaviyo account's lists, for the list picker. */
+export async function listKlaviyoLists(userId: string): Promise<KlaviyoList[]> {
+  if (!dataCallsAllowed()) throw devDisabled();
+  const connection = await requireConnection(userId, "klaviyo");
+  return createKlaviyoClient(connection.accessToken).listLists();
 }
 
 export async function listMailchimpMergeFields(

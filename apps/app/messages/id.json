@@ -5167,7 +5167,18 @@
           "loadMorePages": "Muat halaman lainnya",
           "loadingPages": "Memuat halaman…",
           "tryAgain": "Coba lagi",
-          "couldntLoadMorePages": "Tidak dapat memuat halaman lainnya. Coba lagi."
+          "couldntLoadMorePages": "Tidak dapat memuat halaman lainnya. Coba lagi.",
+          "list": "Daftar",
+          "pickAList": "Pilih daftar",
+          "profiles": "profil",
+          "newResponsesCreateOrUpdateProfile": "Respons baru membuat atau memperbarui profil berdasarkan email. Hanya pertanyaan yang dijawab dan sudah dipetakan yang dikirim.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "Akun Klaviyo ini belum memiliki daftar. Buat satu di Klaviyo, lalu kembali ke sini untuk memilihnya.",
+          "klaviyoListHelp": "Orang yang mencentang kotak persetujuan akan berlangganan daftar ini, dan pengaturan opt-in daftar itu sendiri menentukan apakah Klaviyo lebih dulu meminta mereka mengonfirmasi lewat email. Formulir tanpa kotak persetujuan yang dipetakan membuat atau memperbarui profil dan tidak berlangganankan siapa pun. Orang yang telah berhenti berlangganan tidak akan pernah berlangganan kembali.",
+          "klaviyoCustomPropertyHelp": "Pertanyaan yang dikirim sebagai properti kustom diberi nama sesuai labelnya, jadi mengganti nama pertanyaan nanti akan membuat properti baru di Klaviyo. Nomor telepon yang tidak dalam format internasional (tanda + dan kode negara) juga disimpan sebagai properti kustom.",
+          "couldntLoadKlaviyoLists": "Tidak dapat memuat daftar Klaviyo Anda.",
+          "klaviyoListMissing": "QRdx tidak dapat menemukan daftar yang digunakan sinkronisasi ini di akun Klaviyo Anda. Daftar tersebut mungkin telah dihapus di Klaviyo: pilih daftar lain, lalu simpan."
         },
         "segmentPanel": {
           "title": "Kirim ke Segment",

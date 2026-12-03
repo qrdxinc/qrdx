@@ -5167,7 +5167,18 @@
           "loadMorePages": "Charger plus de pages",
           "loadingPages": "Chargement des pages…",
           "tryAgain": "Réessayer",
-          "couldntLoadMorePages": "Impossible de charger plus de pages. Réessayez."
+          "couldntLoadMorePages": "Impossible de charger plus de pages. Réessayez.",
+          "list": "Liste",
+          "pickAList": "Choisir une liste",
+          "profiles": "profils",
+          "newResponsesCreateOrUpdateProfile": "Les nouvelles réponses créent ou mettent à jour un profil à partir de l’e-mail. Seules les questions mappées auxquelles une réponse a été donnée sont envoyées.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (opt-in simple)",
+          "noKlaviyoLists": "Ce compte Klaviyo n’a encore aucune liste. Créez-en une dans Klaviyo, puis revenez la sélectionner.",
+          "klaviyoListHelp": "Les personnes qui cochent la case de consentement sont abonnées à cette liste, et c’est le paramètre d’opt-in propre à la liste qui détermine si Klaviyo leur demande d’abord de confirmer par e-mail. Les formulaires sans case de consentement mappée créent ou mettent à jour des profils sans abonner personne. Les personnes qui se sont désabonnées ne sont jamais réabonnées.",
+          "klaviyoCustomPropertyHelp": "Une question envoyée comme propriété personnalisée porte le nom de son libellé : renommer la question par la suite crée donc une nouvelle propriété dans Klaviyo. Un numéro de téléphone qui n’est pas au format international (un + suivi de l’indicatif du pays) est lui aussi conservé comme propriété personnalisée.",
+          "couldntLoadKlaviyoLists": "Impossible de charger vos listes Klaviyo.",
+          "klaviyoListMissing": "QRdx ne trouve pas, dans votre compte Klaviyo, la liste utilisée par cette synchronisation. Elle a peut-être été supprimée dans Klaviyo : choisissez une autre liste, puis enregistrez."
         },
         "segmentPanel": {
           "title": "Envoyer à Segment",

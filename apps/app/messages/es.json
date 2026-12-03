@@ -5167,7 +5167,18 @@
           "loadMorePages": "Cargar más páginas",
           "loadingPages": "Cargando páginas…",
           "tryAgain": "Reintentar",
-          "couldntLoadMorePages": "No se pudieron cargar más páginas. Inténtalo de nuevo."
+          "couldntLoadMorePages": "No se pudieron cargar más páginas. Inténtalo de nuevo.",
+          "list": "Lista",
+          "pickAList": "Elige una lista",
+          "profiles": "perfiles",
+          "newResponsesCreateOrUpdateProfile": "Las respuestas nuevas crean o actualizan un perfil según el correo electrónico. Solo se envían las preguntas respondidas y asignadas.",
+          "listDoubleOptIn": "{name} (doble confirmación)",
+          "listSingleOptIn": "{name} (confirmación simple)",
+          "noKlaviyoLists": "Esta cuenta de Klaviyo aún no tiene listas. Crea una en Klaviyo y vuelve aquí para elegirla.",
+          "klaviyoListHelp": "Las personas que marcan la casilla de consentimiento se suscriben a esta lista, y la configuración de confirmación de la propia lista decide si Klaviyo les pide primero que confirmen por correo electrónico. Los formularios sin una casilla de consentimiento asignada crean o actualizan perfiles y no suscriben a nadie. Las personas que se dieron de baja nunca se vuelven a suscribir.",
+          "klaviyoCustomPropertyHelp": "Una pregunta enviada como propiedad personalizada se nombra con su etiqueta, así que si después le cambias el nombre a la pregunta, se crea una propiedad nueva en Klaviyo. Un número de teléfono que no está en formato internacional (un + y el código de país) también se guarda como propiedad personalizada.",
+          "couldntLoadKlaviyoLists": "No se pudieron cargar tus listas de Klaviyo.",
+          "klaviyoListMissing": "QRdx no encuentra en tu cuenta de Klaviyo la lista que usa esta sincronización. Puede que se haya eliminado en Klaviyo: elige otra lista y guarda los cambios."
         },
         "segmentPanel": {
           "title": "Enviar a Segment",

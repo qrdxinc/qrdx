@@ -288,6 +288,7 @@ export function DataConnectionPanel({
   if (slug === "segment") return <SegmentPanel />;
   if (
     slug === "hubspot" ||
+    slug === "klaviyo" ||
     slug === "mailchimp" ||
     slug === "pipedrive" ||
     slug === "zoho-crm"

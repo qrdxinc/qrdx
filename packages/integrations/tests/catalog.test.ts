@@ -38,6 +38,7 @@ describe("catalog surfaces", () => {
         "telegram",
         "google-sheets",
         "hubspot",
+        "klaviyo",
         "mailchimp",
         "pipedrive",
         "segment",

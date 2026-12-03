@@ -254,6 +254,7 @@ describe("with the real registry", () => {
         "google-drive",
         "google-sheets",
         "hubspot",
+        "klaviyo",
         "mailchimp",
         "notion",
         "onedrive",

@@ -45,7 +45,7 @@ export type CatalogSurface =
 
 /**
  * iconsax icons on a neutral tile: QRdx's own features, and a brand whose
- * logo QRdx may not show yet (Zoho CRM's "Global").
+ * logo QRdx doesn't show yet (Klaviyo's "Sms").
  */
 export type CatalogFeatureIcon =
   | "Code1"
@@ -62,8 +62,8 @@ export type CatalogLogo =
    * commit it (Pipedrive), the same path uploaded to R2 with
    * `bun run media:upload` (apps/app/lib/media.ts resolves it). Every
    * third-party entry uses one, never an initial; the one exception is a
-   * brand whose logo is still awaiting the brand's approval (Zoho CRM, hidden
-   * until ZOHO_CLIENT_ID and ZOHO_CLIENT_SECRET are set), which uses a
+   * brand whose logo the owner hasn't decided on yet (Klaviyo, hidden until
+   * KLAVIYO_CLIENT_ID and KLAVIYO_CLIENT_SECRET are set), which uses a
    * neutral "feature" icon until then.
    */
   | { type: "image"; src: string }

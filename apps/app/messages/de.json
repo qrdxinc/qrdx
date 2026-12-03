@@ -5167,7 +5167,18 @@
           "loadMorePages": "Weitere Seiten laden",
           "loadingPages": "Seiten werden geladen…",
           "tryAgain": "Erneut versuchen",
-          "couldntLoadMorePages": "Weitere Seiten konnten nicht geladen werden. Versuch es erneut."
+          "couldntLoadMorePages": "Weitere Seiten konnten nicht geladen werden. Versuch es erneut.",
+          "list": "Liste",
+          "pickAList": "Liste auswählen",
+          "profiles": "Profile",
+          "newResponsesCreateOrUpdateProfile": "Neue Antworten erstellen oder aktualisieren ein Profil anhand der E-Mail-Adresse. Es werden nur beantwortete, zugeordnete Fragen gesendet.",
+          "listDoubleOptIn": "{name} (Double-Opt-in)",
+          "listSingleOptIn": "{name} (Single-Opt-in)",
+          "noKlaviyoLists": "Dieses Klaviyo-Konto hat noch keine Listen. Erstelle eine in Klaviyo und komm dann zurück, um sie auszuwählen.",
+          "klaviyoListHelp": "Personen, die das Einwilligungs-Kontrollkästchen anhaken, werden für diese Liste angemeldet. Die Opt-in-Einstellung der Liste selbst entscheidet, ob Klaviyo sie zuerst per E-Mail um eine Bestätigung bittet. Formulare ohne zugeordnetes Einwilligungs-Kontrollkästchen erstellen oder aktualisieren Profile und melden niemanden an. Personen, die sich abgemeldet haben, werden nie erneut angemeldet.",
+          "klaviyoCustomPropertyHelp": "Eine Frage, die als benutzerdefinierte Eigenschaft gesendet wird, trägt den Namen ihres Labels. Wenn du die Frage später umbenennst, entsteht in Klaviyo daher eine neue Eigenschaft. Eine Telefonnummer, die nicht im internationalen Format vorliegt (ein + und die Ländervorwahl), wird ebenfalls als benutzerdefinierte Eigenschaft gespeichert.",
+          "couldntLoadKlaviyoLists": "Deine Klaviyo-Listen konnten nicht geladen werden.",
+          "klaviyoListMissing": "QRdx kann die Liste, die diese Synchronisierung verwendet, in deinem Klaviyo-Konto nicht finden. Möglicherweise wurde sie in Klaviyo gelöscht: Wähle eine andere Liste aus und speichere dann."
         },
         "segmentPanel": {
           "title": "An Segment senden",
