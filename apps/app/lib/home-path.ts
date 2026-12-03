@@ -1,20 +1,22 @@
-// The home page: "/" (one trailing slash allowed). Pure, so proxy.ts
-// (signed-in visitors go to their dashboard) and the consent tools
-// (Featurebase shows here only) share it.
+// The home page: "/" (one trailing slash allowed). Pure, so proxy.ts and the
+// consent tools (Featurebase shows here only) share it.
+//
+// Everyone gets the home page at "/", signed in or not: nothing redirects a
+// signed-in visitor to the dashboard (owner decision, 29 Nov 2026). They
+// open it from the header, whose "Sign in" becomes "Dashboard" once the
+// browser says it's signed in.
 //
 // The marketing site serves the home page (its home group), in English
 // only. The languages' roots (/es, /pt-br) redirect to "/" in
 // next.config.ts (@repo/i18n/routing englishOnlyRedirects), ahead of the
-// proxy, so a signed-in visitor on /es still ends up on their dashboard, in
-// the language the app already uses for them.
+// proxy.
 //
-// The site serves the same page at /home, which never redirects: the logo
-// links there, so a signed-in visitor can still reach the home page.
-// /<language>/home redirects to /home.
+// The site serves the same page at /home too: the address the logo linked
+// to while "/" sent signed-in visitors to the dashboard. It stays so those
+// links keep working. /<language>/home redirects to /home.
 //
 // Without the site (SITE_ORIGIN unset: a self-hosted copy) there's no home
-// page: proxy.ts sends / and /home to the playground, / after the
-// signed-in visitor's dashboard redirect.
+// page: proxy.ts sends / and /home to the playground.
 
 import { splitLocale } from "@repo/i18n/paths";
 
@@ -24,8 +26,8 @@ export function isHomePath(pathname: string): boolean {
   return splitLocale(trimmed).path === "/";
 }
 
-/** The logo's link: the home page at its /home address. */
-export const LANDING_PATH = "/home";
+/** The logo's link: the home page. */
+export const LANDING_PATH = "/";
 
 /** The home page at either address: "/" or "/home". */
 export function isLandingPath(pathname: string): boolean {
