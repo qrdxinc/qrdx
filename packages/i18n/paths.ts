@@ -130,7 +130,7 @@ export const SITE_LOCALES: readonly TranslatedLocale[] = [
 ];
 
 /** Whether the site zone serves its translated pages in `locale`. */
-export function isSiteLocale(locale: Locale): locale is TranslatedLocale {
+export function isSiteLocale(locale: Locale): boolean {
   return (SITE_LOCALES as readonly string[]).includes(locale);
 }
 
