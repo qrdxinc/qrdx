@@ -5391,6 +5391,9 @@
           "qrContentSource": "مصدر رمز QR",
           "assetPicker": "اختيار الأصول",
           "eventSink": "تصدير البيانات"
+        },
+        "availability": {
+          "noLongerAvailable": "لم يعد متاحًا"
         }
       },
       "notifications": {

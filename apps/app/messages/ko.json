@@ -5391,6 +5391,9 @@
           "qrContentSource": "QR 소스",
           "assetPicker": "에셋 선택기",
           "eventSink": "데이터 내보내기"
+        },
+        "availability": {
+          "noLongerAvailable": "더 이상 사용할 수 없어요"
         }
       },
       "notifications": {

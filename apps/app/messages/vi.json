@@ -5391,6 +5391,9 @@
           "qrContentSource": "Nguồn mã QR",
           "assetPicker": "Chọn tài nguyên",
           "eventSink": "Xuất dữ liệu"
+        },
+        "availability": {
+          "noLongerAvailable": "Không còn khả dụng"
         }
       },
       "notifications": {

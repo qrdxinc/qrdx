@@ -5391,6 +5391,9 @@
           "qrContentSource": "Źródło QR",
           "assetPicker": "Wybór zasobów",
           "eventSink": "Wysyłanie"
+        },
+        "availability": {
+          "noLongerAvailable": "Już niedostępne"
         }
       },
       "notifications": {

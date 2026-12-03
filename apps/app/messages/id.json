@@ -5391,6 +5391,9 @@
           "qrContentSource": "Sumber QR",
           "assetPicker": "Pemilih aset",
           "eventSink": "Data keluar"
+        },
+        "availability": {
+          "noLongerAvailable": "Tidak lagi tersedia"
         }
       },
       "notifications": {

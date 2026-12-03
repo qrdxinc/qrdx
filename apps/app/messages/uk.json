@@ -5391,6 +5391,9 @@
           "qrContentSource": "Джерело QR",
           "assetPicker": "Вибір ресурсів",
           "eventSink": "Вивід даних"
+        },
+        "availability": {
+          "noLongerAvailable": "Більше недоступно"
         }
       },
       "notifications": {

@@ -38,11 +38,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useConfirmation } from "@/components/confirm-identity/provider";
-import {
-  NeedsSetupBadge,
-  NeedsSetupNote,
-  NoLongerAvailableBadge,
-} from "@/components/needs-setup";
+import { NeedsSetupBadge, NeedsSetupNote } from "@/components/needs-setup";
+import { NoLongerAvailableBadge } from "@/components/no-longer-available-badge";
 import {
   IntegrationLogo,
   logoForIntegration,

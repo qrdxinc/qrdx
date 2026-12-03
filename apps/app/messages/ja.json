@@ -5391,6 +5391,9 @@
           "qrContentSource": "QRのソース",
           "assetPicker": "アセット選択",
           "eventSink": "データ出力"
+        },
+        "availability": {
+          "noLongerAvailable": "提供を終了しました"
         }
       },
       "notifications": {

@@ -5391,6 +5391,9 @@
           "qrContentSource": "מקור ל-QR",
           "assetPicker": "בורר נכסים",
           "eventSink": "יצוא נתונים"
+        },
+        "availability": {
+          "noLongerAvailable": "כבר לא זמין"
         }
       },
       "notifications": {

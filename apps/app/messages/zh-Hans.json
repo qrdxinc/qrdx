@@ -5391,6 +5391,9 @@
           "qrContentSource": "二维码来源",
           "assetPicker": "素材选择器",
           "eventSink": "数据输出"
+        },
+        "availability": {
+          "noLongerAvailable": "已不再提供"
         }
       },
       "notifications": {
