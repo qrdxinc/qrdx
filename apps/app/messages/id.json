@@ -1891,7 +1891,16 @@
         "toSend": "untuk kirim",
         "newLine": "baris baru",
         "startANewChat": "Mulai obrolan baru",
-        "generate": "Buat"
+        "generate": "Buat",
+        "placeholders": {
+          "minimalist": "Tema hitam putih yang minimalis…",
+          "wifi": "Wi-Fi untuk tamu Cafe dengan bingkai Free Wi-Fi…",
+          "contactCard": "Kartu kontak saya berwarna biru tua dengan bingkai…",
+          "retroArcade": "Arcade retro dengan titik piksel…",
+          "cafe": "Kafe kami: cokelat hangat, mata sudut membulat…",
+          "neonClub": "Cyan neon di atas hitam untuk klub malam…",
+          "logoColors": "Samakan dengan warna logo saya…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Sepertinya pesan ini sudah tidak tersedia.",

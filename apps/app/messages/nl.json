@@ -1891,7 +1891,16 @@
         "toSend": "om te versturen",
         "newLine": "nieuwe regel",
         "startANewChat": "Start een nieuwe chat",
-        "generate": "Genereren"
+        "generate": "Genereren",
+        "placeholders": {
+          "minimalist": "Een minimalistisch zwart-wit thema…",
+          "wifi": "Wi-Fi voor Cafe Guest met een Free Wi-Fi-frame…",
+          "contactCard": "Mijn visitekaartje in marineblauw met een frame…",
+          "retroArcade": "Retro arcade met pixelpunten…",
+          "cafe": "Ons café: warme bruintinten, ronde ogen…",
+          "neonClub": "Neoncyaan op zwart voor een nachtclub…",
+          "logoColors": "Pas de kleuren van mijn logo toe…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Dit bericht is blijkbaar niet meer beschikbaar.",

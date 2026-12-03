@@ -1891,7 +1891,16 @@
         "toSend": "傳送",
         "newLine": "換行",
         "startANewChat": "開始新對話",
-        "generate": "產生"
+        "generate": "產生",
+        "placeholders": {
+          "minimalist": "極簡黑白主題…",
+          "wifi": "Cafe Guest 的 Wi-Fi，搭配 Free Wi-Fi 外框…",
+          "contactCard": "我的海軍藍名片，搭配外框…",
+          "retroArcade": "像素圓點的復古街機風格…",
+          "cafe": "我們的咖啡館：暖棕色調、圓角定位點…",
+          "neonClub": "夜店風格的黑底霓虹青色…",
+          "logoColors": "配合我的標誌顏色…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "這則訊息似乎已無法使用。",

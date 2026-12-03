@@ -1891,7 +1891,16 @@
         "toSend": "göndermek için",
         "newLine": "yeni satır",
         "startANewChat": "Yeni sohbet başlat",
-        "generate": "Oluştur"
+        "generate": "Oluştur",
+        "placeholders": {
+          "minimalist": "Minimalist bir siyah beyaz tema…",
+          "wifi": "Cafe Guest için Free Wi-Fi çerçeveli Wi-Fi…",
+          "contactCard": "Lacivert renkli, çerçeveli kartvizitim…",
+          "retroArcade": "Piksel noktalı retro atari salonu…",
+          "cafe": "Kafemiz: sıcak kahverengiler, yuvarlak gözler…",
+          "neonClub": "Gece kulübü için siyah üzerine neon camgöbeği…",
+          "logoColors": "Logomun renkleriyle eşleşsin…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Görünüşe göre bu mesaj artık mevcut değil.",

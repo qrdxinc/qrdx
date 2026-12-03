@@ -1891,7 +1891,16 @@
         "toSend": "aby wysłać",
         "newLine": "nowy wiersz",
         "startANewChat": "Zacznij nowy czat",
-        "generate": "Generuj"
+        "generate": "Generuj",
+        "placeholders": {
+          "minimalist": "Minimalistyczny motyw w czerni i bieli…",
+          "wifi": "Wi-Fi dla gości kawiarni z ramką „Free Wi-Fi”…",
+          "contactCard": "Moja wizytówka w granacie z ramką…",
+          "retroArcade": "Retro automat arcade z pikselowymi kropkami…",
+          "cafe": "Nasza kawiarnia: ciepłe brązy, zaokrąglone oczy…",
+          "neonClub": "Neonowy cyjan na czerni dla klubu nocnego…",
+          "logoColors": "Dopasuj kolory do mojego logo…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Wygląda na to, że ta wiadomość jest już niedostępna.",

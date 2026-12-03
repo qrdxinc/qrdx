@@ -1891,7 +1891,16 @@
         "toSend": "发送",
         "newLine": "换行",
         "startANewChat": "开始新对话",
-        "generate": "生成"
+        "generate": "生成",
+        "placeholders": {
+          "minimalist": "极简黑白主题…",
+          "wifi": "Cafe Guest 的 Wi-Fi，配上“Free Wi-Fi”边框…",
+          "contactCard": "我的藏青色名片，带边框…",
+          "retroArcade": "像素点风格的复古街机…",
+          "cafe": "我们的咖啡馆：暖棕色，圆形码眼…",
+          "neonClub": "夜店用的黑底霓虹青色…",
+          "logoColors": "匹配我的标志颜色…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "这条消息似乎已不可用。",

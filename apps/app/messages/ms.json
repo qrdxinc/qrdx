@@ -1891,7 +1891,16 @@
         "toSend": "untuk hantar",
         "newLine": "baris baharu",
         "startANewChat": "Mulakan sembang baharu",
-        "generate": "Jana"
+        "generate": "Jana",
+        "placeholders": {
+          "minimalist": "Tema hitam putih yang minimalis…",
+          "wifi": "Wi-Fi untuk Tetamu Kafe dengan bingkai Wi-Fi Percuma…",
+          "contactCard": "Kad kenalan saya dalam warna biru laut dengan bingkai…",
+          "retroArcade": "Arked retro dengan titik piksel…",
+          "cafe": "Kafe kami: warna coklat hangat, mata bulat…",
+          "neonClub": "Cyan neon di atas hitam untuk kelab malam…",
+          "logoColors": "Padankan warna logo saya…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Nampaknya mesej ini sudah tidak tersedia.",

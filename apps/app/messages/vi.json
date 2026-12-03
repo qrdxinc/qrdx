@@ -1891,7 +1891,16 @@
         "toSend": "để gửi",
         "newLine": "dòng mới",
         "startANewChat": "Bắt đầu chat mới",
-        "generate": "Tạo"
+        "generate": "Tạo",
+        "placeholders": {
+          "minimalist": "Chủ đề đen trắng tối giản…",
+          "wifi": "Wi-Fi cho khách của quán cà phê với khung Free Wi-Fi…",
+          "contactCard": "Danh thiếp của tôi màu xanh navy có khung…",
+          "retroArcade": "Trò chơi arcade cổ điển với chấm pixel…",
+          "cafe": "Quán cà phê của chúng tôi: nâu ấm, mắt bo tròn…",
+          "neonClub": "Xanh cyan neon trên nền đen cho câu lạc bộ đêm…",
+          "logoColors": "Khớp với màu sắc logo của tôi…"
+        }
       },
       "chatInterface": {
         "seemsLikeThisMessageIs": "Có vẻ tin nhắn này không còn khả dụng.",
