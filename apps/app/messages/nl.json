@@ -8801,7 +8801,7 @@
     "emailChange": {
       "reauth": "Log voor je veiligheid uit en weer in, en wijzig daarna binnen een dag je e-mailadres.",
       "sameEmail": "Dit is al je e-mailadres.",
-      "invalidEmail": "Vul een geldig e-mailadres in.",
+      "invalidEmail": "Voer een geldig e-mailadres in.",
       "invalidCode": "Vul de code van 6 cijfers uit de e-mail in.",
       "rateLimited": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
       "codeRateLimited": "Er zijn te veel codes aangevraagd voor dat adres. Wacht een paar minuten en probeer het opnieuw.",

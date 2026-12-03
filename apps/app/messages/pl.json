@@ -8800,8 +8800,8 @@
     },
     "emailChange": {
       "reauth": "Ze względów bezpieczeństwa wyloguj się i zaloguj ponownie, a potem zmień adres e-mail w ciągu jednego dnia.",
-      "sameEmail": "To już jest Twój adres e-mail.",
-      "invalidEmail": "Podaj prawidłowy adres e-mail.",
+      "sameEmail": "To już jest Twój e-mail.",
+      "invalidEmail": "Wpisz prawidłowy adres e-mail.",
       "invalidCode": "Podaj 6-cyfrowy kod z e-maila.",
       "rateLimited": "Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.",
       "codeRateLimited": "Zbyt wiele kodów zażądano dla tego adresu. Odczekaj kilka minut i spróbuj ponownie.",

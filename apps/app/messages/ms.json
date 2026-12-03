@@ -8800,7 +8800,7 @@
     },
     "emailChange": {
       "reauth": "Demi keselamatan anda, log keluar dan log masuk semula, kemudian tukar e-mel anda dalam tempoh sehari.",
-      "sameEmail": "Itu sudah menjadi e-mel anda.",
+      "sameEmail": "Itu sudah e-mel anda.",
       "invalidEmail": "Masukkan alamat e-mel yang sah.",
       "invalidCode": "Masukkan kod 6 digit daripada e-mel itu.",
       "rateLimited": "Terlalu banyak percubaan. Tunggu beberapa minit dan cuba lagi.",

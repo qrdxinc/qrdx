@@ -55,7 +55,8 @@ describe("the scanner's language", () => {
   it.each([
     ["hi-IN,hi;q=0.9,en;q=0.8", "hi"],
     ["ja", "ja"],
-    ["zh-TW,zh;q=0.9", "en"],
+    ["zh-TW,zh;q=0.9", "zh-Hant"],
+    ["ar-EG", "ar"],
     ["pt-PT", "pt-BR"],
     [undefined, "en"],
   ])("%s → %s", async (header, locale) => {

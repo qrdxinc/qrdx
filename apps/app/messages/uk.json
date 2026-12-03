@@ -4423,8 +4423,8 @@
           "weSentANoteAbout": "Ми надіслали повідомлення про цю зміну на {currentEmail}.",
           "wellSendANoteAbout": "Ми надішлемо повідомлення про цю зміну на {currentEmail}.",
           "yourEmailIsNowSentto": "Ваша пошта тепер {sentTo}",
-          "invalidEmail": "Введіть чинну адресу електронної пошти.",
-          "sameEmail": "Це вже ваша адреса пошти.",
+          "invalidEmail": "Введіть дійсну електронну адресу.",
+          "sameEmail": "Це вже ваша електронна адреса.",
           "connectionFailed": "Щось пішло не так. Перевірте з’єднання й спробуйте ще раз."
         },
         "communityProfileSection": {
