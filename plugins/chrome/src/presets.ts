@@ -11,7 +11,9 @@ import {
 
 // A curated subset of the QRdx playground presets (apps/app/utils/qr-presets.ts),
 // each checked to decode with zbar. Kept in sync by hand:
-// plugins/chrome/src/presets.ts and plugins/figma/src/presets.ts.
+// plugins/chrome/src/presets.ts, plugins/figma/src/presets.ts and
+// plugins/adobe-express/src/core/presets.ts (apps/app/tests/plugins/adobe-express.test.ts
+// checks that the three match).
 export interface StylePreset {
   id: string;
   label: string;

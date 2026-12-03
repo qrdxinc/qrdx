@@ -1,0 +1,38 @@
+{
+  "name": "@qrdx/adobe-express-addon",
+  "version": "0.0.1",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "ccweb-add-on-scripts start --use \"node scripts/build.mjs\" --analytics off",
+    "package": "ccweb-add-on-scripts package --use \"node scripts/build.mjs\" --analytics off",
+    "harness": "node scripts/harness.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "dependencies": {
+    "qrdx": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@adobe/ccweb-add-on-manifest": "3.11.0",
+    "@adobe/ccweb-add-on-scripts": "3.11.0",
+    "@adobe/ccweb-add-on-sdk-types": "1.40.0",
+    "@repo/typescript-config": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.5",
+    "zxing-wasm": "3.1.6"
+  }
+}
