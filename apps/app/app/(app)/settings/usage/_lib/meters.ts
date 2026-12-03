@@ -1,9 +1,20 @@
 // Plan & usage: how each limit is shown. Pure (no server imports), so the
-// page, its client parts and the tests share it.
+// page, its client parts and the tests share it. The words come from
+// limits.meters in messages/en.json, in the language of the translator
+// passed in (MeterIntl): useTranslations and useLocale in a client
+// component, getMeterIntl() (./meter-intl.ts) on the server.
 
 import { formatBytes } from "@/lib/files/types";
+import type { Translator } from "@/lib/i18n/translator";
 import type { PlanLimits } from "@/lib/plans";
 import { type PaidPlan, PLAN_NAMES, type Plan } from "@/lib/pricing";
+
+/** The meters' translator (limits.meters) and the language it writes in. */
+export interface MeterIntl {
+  t: Translator<"limits.meters">;
+  /** For numbers, sizes and dates */
+  locale: string;
+}
 
 export type MeterId =
   | "dynamicCodes"
@@ -17,22 +28,15 @@ export type MeterId =
   | "aiArt"
   | "aiThemes";
 
-const METER_LABELS: Record<MeterId, string> = {
-  dynamicCodes: "Dynamic QR codes",
-  landingPages: "Landing pages",
-  formResponses: "Form responses this month",
-  storage: "File storage",
-  teamSeats: "Team seats",
-  customDomains: "Custom domains",
-  savedThemes: "Saved themes",
-  oauthApps: "OAuth apps",
-  aiArt: "AI art images this month",
-  aiThemes: "AI theme requests this month",
-};
-
 /** A meter's name; a team's saved themes are the ones it shares. */
-export function meterLabel(id: MeterId, { isTeam = false } = {}): string {
-  return id === "savedThemes" && isTeam ? "Shared themes" : METER_LABELS[id];
+export function meterLabel(
+  id: MeterId,
+  t: MeterIntl["t"],
+  { isTeam = false } = {},
+): string {
+  return id === "savedThemes" && isTeam
+    ? t("sharedThemes")
+    : t("label", { meter: id });
 }
 
 export interface Meter {
@@ -74,40 +78,81 @@ export function meterPercent(meter: Pick<Meter, "used" | "limit">): number {
   return Math.min(100, Math.round((meter.used / meter.limit) * 1000) / 10);
 }
 
-const count = (value: number) => value.toLocaleString("en-US");
+/** A count the locale's way: "1,200" in English, "1.200" in German. */
+export function formatCount(value: number, locale: string): string {
+  return new Intl.NumberFormat(locale).format(value);
+}
 
-function amount(meter: Meter, value: number): string {
-  return meter.unit === "bytes" ? formatBytes(value) : count(value);
+/** formatBytes's size with its number written the locale's way: "1,5 MB". */
+export function formatSize(bytes: number, locale: string): string {
+  const text = formatBytes(bytes);
+  const [number, unit] = text.split(" ");
+  const value = Number(number);
+  if (!(unit && Number.isFinite(value))) return text;
+  const formatted = new Intl.NumberFormat(locale, {
+    useGrouping: false,
+    maximumFractionDigits: 1,
+  }).format(value);
+  return `${formatted} ${unit}`;
+}
+
+/** A meter's amount: a count, or a size for storage. */
+export function meterAmount(
+  meter: Pick<Meter, "unit">,
+  value: number,
+  locale: string,
+): string {
+  return meter.unit === "bytes"
+    ? formatSize(value, locale)
+    : formatCount(value, locale);
 }
 
 /** "3 of 10", "1.2 MB of 50 MB", "12 · Unlimited", "Not on Free". */
-export function meterValue(meter: Meter, plan: Plan): string {
-  if (meter.limit === null) return `${amount(meter, meter.used)} · Unlimited`;
+export function meterValue(
+  meter: Meter,
+  plan: Plan,
+  { t, locale }: MeterIntl,
+): string {
+  const used = meterAmount(meter, meter.used, locale);
+  if (meter.limit === null) return t("valueUnlimited", { used });
   if (meter.limit <= 0) {
     return meter.used > 0
-      ? `${amount(meter, meter.used)} · Not on ${PLAN_NAMES[plan]}`
-      : `Not on ${PLAN_NAMES[plan]}`;
+      ? t("usedNotOnPlan", { used, plan: PLAN_NAMES[plan] })
+      : t("notOnPlan", { plan: PLAN_NAMES[plan] });
   }
-  return `${amount(meter, meter.used)} of ${amount(meter, meter.limit)}`;
+  return t("value", { used, limit: meterAmount(meter, meter.limit, locale) });
 }
 
-const DAY = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
-const LONG_DAY = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
+/** "Dec 1" in the locale's words; null for a missing or bad date. */
+export function shortDay(
+  iso: string | undefined,
+  locale: string,
+): string | null {
+  if (!iso) return null;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat(locale, {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+const longDay = (date: Date, locale: string) =>
+  new Intl.DateTimeFormat(locale, {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 
 /** "Resets Dec 1" for monthly counts. */
-export function resetLine(resetsAt: string | undefined): string | null {
-  if (!resetsAt) return null;
-  const date = new Date(resetsAt);
-  return Number.isNaN(date.getTime()) ? null : `Resets ${DAY.format(date)}`;
+export function resetLine(
+  resetsAt: string | undefined,
+  { t, locale }: MeterIntl,
+): string | null {
+  const date = shortDay(resetsAt, locale);
+  return date ? t("resets", { date }) : null;
 }
 
 /** The signed-in person's own subscription, as the page needs it. */
@@ -128,35 +173,37 @@ export interface SubscriptionSummary {
 }
 
 /** "Renews on December 2, 2026 · billed yearly", or when it ends. */
-export function renewalLine(subscription: SubscriptionSummary): string {
+export function renewalLine(
+  subscription: SubscriptionSummary,
+  { t, locale }: MeterIntl,
+): string {
   const ends = subscription.endsAt ?? subscription.currentPeriodEnd;
   const periodEnd = new Date(subscription.currentPeriodEnd);
   const endDate = new Date(ends);
   if (subscription.cancelAtPeriodEnd || subscription.endsAt) {
     return Number.isNaN(endDate.getTime())
-      ? "Canceled. It stays active until the end of this period."
-      : `Ends on ${LONG_DAY.format(endDate)}. Your codes keep working after that.`;
+      ? t("renewal.canceled")
+      : t("renewal.ends", { date: longDay(endDate, locale) });
   }
   if (subscription.status === "past_due") {
     const graceEnd = new Date(subscription.graceEndsAt ?? "");
     return Number.isNaN(graceEnd.getTime())
-      ? "Your last payment didn't go through. Update your card under Manage billing."
-      : `Your last payment didn't go through. ${PLAN_NAMES[subscription.plan]} stays on until ${LONG_DAY.format(graceEnd)}. Update your card under Manage billing.`;
+      ? t("renewal.paymentFailed")
+      : t("renewal.paymentFailedUntil", {
+          plan: PLAN_NAMES[subscription.plan],
+          date: longDay(graceEnd, locale),
+        });
   }
-  if (Number.isNaN(periodEnd.getTime())) return "Active";
-  const when = LONG_DAY.format(periodEnd);
-  if (subscription.status === "trialing") return `Trial ends on ${when}`;
-  const billed =
-    subscription.interval === "year"
-      ? " · billed yearly"
-      : subscription.interval === "month"
-        ? " · billed monthly"
-        : "";
-  return `Renews on ${when}${billed}`;
+  if (Number.isNaN(periodEnd.getTime())) return t("renewal.active");
+  const date = longDay(periodEnd, locale);
+  if (subscription.status === "trialing") {
+    return t("renewal.trialEnds", { date });
+  }
+  return t("renewal.renews", { interval: subscription.interval, date });
 }
 
+/** Where an upgrade goes; its button says "Upgrade to <plan>" (limits.meters.upgradeTo). */
 export interface UpgradeAction {
-  label: string;
   href: string;
   /** The plan it upgrades to */
   plan: PaidPlan;
@@ -191,7 +238,7 @@ export function upgradeTo(
 ): UpgradeAction | null {
   if (!plan || plan === "free" || !canChangePlan) return null;
   if (checkoutOpen && !checkoutOpen[plan]) return null;
-  return { label: `Upgrade to ${PLAN_NAMES[plan]}`, href: "/pricing", plan };
+  return { href: "/pricing", plan };
 }
 
 // ---------------------------------------------------------------------------
@@ -370,22 +417,25 @@ export function splitUnlimited(meters: readonly MeterResult[]): {
 }
 
 /** How much is left under a cap ("1", "4.2 MB"); null without one. */
-export function meterLeft(meter: Meter): string | null {
+export function meterLeft(meter: Meter, locale: string): string | null {
   if (meter.limit === null || meter.limit <= 0) return null;
-  return amount(meter, Math.max(0, meter.limit - meter.used));
+  return meterAmount(meter, Math.max(0, meter.limit - meter.used), locale);
 }
 
 /**
  * The AI art meter's line: a pooled allowance is the workspace's, a
  * per-person one in someone else's workspace is still yours.
  */
-export function aiArtNote({
-  pooled,
-  isTeam,
-}: {
-  pooled: boolean;
-  isTeam: boolean;
-}): string | undefined {
-  if (pooled) return "Shared by everyone in this workspace.";
-  return isTeam ? "Counted for you, not the team." : undefined;
+export function aiArtNote(
+  {
+    pooled,
+    isTeam,
+  }: {
+    pooled: boolean;
+    isTeam: boolean;
+  },
+  t: MeterIntl["t"],
+): string | undefined {
+  if (pooled) return t("notes.sharedByWorkspace");
+  return isTeam ? t("notes.countedForYou") : undefined;
 }

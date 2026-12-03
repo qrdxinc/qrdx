@@ -1,0 +1,32 @@
+export {
+  createKlaviyoClient,
+  isMarketingRefused,
+  KLAVIYO_API_ORIGIN,
+  KLAVIYO_LIST_ID,
+  KLAVIYO_LOOKUP_BATCH_SIZE,
+  KLAVIYO_REVISION,
+  KLAVIYO_REVOKE_URL,
+  KLAVIYO_SUBSCRIBE_BATCH_SIZE,
+  KlaviyoClient,
+  type KlaviyoEmailMarketing,
+  type KlaviyoList,
+  type KlaviyoProfileInput,
+  type KlaviyoUpsertResult,
+  klaviyoErrors,
+  readEmailMarketing,
+  revokeKlaviyoToken,
+} from "./client";
+export { KLAVIYO_SCOPES, klaviyoIntegration } from "./config";
+export {
+  customPropertyKey,
+  KLAVIYO_CUSTOM_PROPERTY_TARGET,
+  KLAVIYO_PHONE_TARGET,
+  KLAVIYO_TARGETS,
+  type KlaviyoProfilePlan,
+  type KlaviyoSettings,
+  type KlaviyoSyncOptions,
+  klaviyoProfileInput,
+  klaviyoProfiles,
+  syncResponsesToKlaviyo,
+  toE164,
+} from "./sink";

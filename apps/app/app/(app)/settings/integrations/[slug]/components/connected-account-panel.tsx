@@ -89,6 +89,7 @@ function ShortLinkSettings({
   const selectId = useId();
   const [domains, setDomains] = useState<DomainsResponse | null>(null);
   const [links, setLinks] = useState<ShortLink[] | null>(null);
+  /** Why the domains didn't load; "" when the error had no words of its own */
   const [error, setError] = useState<string | null>(null);
   const [domainId, setDomainId] = useState<string>("");
   const [saving, setSaving] = useState(false);
@@ -100,7 +101,7 @@ function ShortLinkSettings({
         setDomainId(result.defaultDomainId ?? "");
       })
       .catch((err: unknown) =>
-        setError(err instanceof Error ? err.message : "Couldn't load domains"),
+        setError(err instanceof Error ? err.message : ""),
       );
     listShortLinks(slug)
       .then((page) => setLinks(page.links.slice(0, 5)))
@@ -112,7 +113,7 @@ function ShortLinkSettings({
     setDomainId(next);
     setSaving(true);
     const result = await setDefaultShortLinkDomainAction(slug, next).catch(
-      () => ({ ok: false as const, error: "Couldn't save the domain." }),
+      () => ({ ok: false as const, error: t("couldntSaveDomain") }),
     );
     setSaving(false);
     if (result.ok) {
@@ -129,16 +130,16 @@ function ShortLinkSettings({
       title={t("yourNameAccount", { name })}
     >
       <AccountLine metadata={metadata} />
-      {error && (
+      {error !== null && (
         <p className="text-destructive text-sm" role="alert">
-          {error}
+          {error || t("couldntLoadDomains")}
         </p>
       )}
       <div className="space-y-2">
         <label className="font-medium text-sm" htmlFor={selectId}>
           {t("defaultDomain")}
         </label>
-        {domains === null && !error ? (
+        {domains === null && error === null ? (
           <Skeleton className="h-9 w-full max-w-sm rounded-full" />
         ) : domains && domains.domains.length > 0 ? (
           <Select disabled={saving} onValueChange={saveDomain} value={domainId}>

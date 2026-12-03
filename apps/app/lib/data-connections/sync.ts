@@ -24,6 +24,11 @@ import {
   upsertResponsesToHubSpot,
 } from "@repo/integrations/src/integrations/hubspot";
 import {
+  createKlaviyoClient,
+  type KlaviyoSettings,
+  syncResponsesToKlaviyo,
+} from "@repo/integrations/src/integrations/klaviyo";
+import {
   createMailchimpClient,
   type MailchimpSettings,
   mailchimpTargets,
@@ -201,20 +206,44 @@ interface RunContext {
    * worker that stopped) skips them; emptied once the batch is delivered.
    */
   pipedriveLeadsMade: Set<string>;
+  /**
+   * The responses of the batch being delivered whose people Klaviyo already
+   * subscribed to the list (metadata.klaviyoSubscribed). Written after each
+   * subscribe call, so another attempt at the batch doesn't subscribe them a
+   * second time (a list with double opt-in could send its confirmation email
+   * twice); emptied once the batch is delivered.
+   */
+  klaviyoSubscribed: Set<string>;
 }
 
 const PIPEDRIVE_LEADS_MADE = "pipedriveLeadsMade";
+const KLAVIYO_SUBSCRIBED = "klaviyoSubscribed";
 
-/** Response ids recorded in metadata.pipedriveLeadsMade. */
-export function readPipedriveLeadsMade(
+/** The response ids recorded under `key` in metadata. */
+function readResponseIds(
   metadata: Record<string, unknown>,
+  key: string,
 ): Set<string> {
-  const value = metadata[PIPEDRIVE_LEADS_MADE];
+  const value = metadata[key];
   return new Set(
     Array.isArray(value)
       ? value.filter((id): id is string => typeof id === "string")
       : [],
   );
+}
+
+/** Response ids recorded in metadata.pipedriveLeadsMade. */
+export function readPipedriveLeadsMade(
+  metadata: Record<string, unknown>,
+): Set<string> {
+  return readResponseIds(metadata, PIPEDRIVE_LEADS_MADE);
+}
+
+/** Response ids recorded in metadata.klaviyoSubscribed. */
+export function readKlaviyoSubscribed(
+  metadata: Record<string, unknown>,
+): Set<string> {
+  return readResponseIds(metadata, KLAVIYO_SUBSCRIBED);
 }
 
 /** Records a response's lead, in one statement, before anything can fail. */
@@ -231,12 +260,32 @@ async function recordPipedriveLead(
     .where(eq(integration.id, integrationId));
 }
 
-/** After a delivered batch: its responses won't be read again. */
-async function clearPipedriveLeads(integrationId: string): Promise<void> {
+/**
+ * Records the responses a subscribe call covered, in one statement, before
+ * anything can fail.
+ */
+async function recordKlaviyoSubscribed(
+  integrationId: string,
+  responseIds: string[],
+): Promise<void> {
+  const list = sql`coalesce(${metaJson} -> ${KLAVIYO_SUBSCRIBED}, '[]'::jsonb)`;
   await db
     .update(integration)
     .set({
-      metadata: sql`(${metaJson} - ${PIPEDRIVE_LEADS_MADE}::text)::json`,
+      metadata: sql`jsonb_set(${metaJson}, ${`{${KLAVIYO_SUBSCRIBED}}`}::text[], ${list} || ${JSON.stringify(responseIds)}::jsonb)::json`,
+    })
+    .where(eq(integration.id, integrationId));
+}
+
+/** After a delivered batch: its responses won't be read again. */
+async function clearResponseIds(
+  integrationId: string,
+  key: string,
+): Promise<void> {
+  await db
+    .update(integration)
+    .set({
+      metadata: sql`(${metaJson} - ${key}::text)::json`,
     })
     .where(eq(integration.id, integrationId));
 }
@@ -369,6 +418,30 @@ async function deliverBatch(
       read: responses.length,
     };
   }
+  if (row.provider === "klaviyo") {
+    const klaviyo = settings as unknown as Partial<KlaviyoSettings>;
+    return {
+      result: await syncResponsesToKlaviyo(
+        createKlaviyoClient(accessToken),
+        {
+          listId: typeof klaviyo.listId === "string" ? klaviyo.listId : "",
+          pageIds: klaviyo.pageIds ?? null,
+          forms: klaviyo.forms ?? {},
+        },
+        responses,
+        {
+          // As Pipedrive's leads: the record, not an attempt count, keeps a
+          // person from being subscribed twice.
+          subscribed: run.klaviyoSubscribed,
+          onSubscribed: async (responseIds) => {
+            await recordKlaviyoSubscribed(row.id, responseIds);
+            for (const id of responseIds) run.klaviyoSubscribed.add(id);
+          },
+        },
+      ),
+      read: responses.length,
+    };
+  }
   if (row.provider === "pipedrive") {
     const pipedrive = settings as unknown as PipedriveSettings;
     return {
@@ -495,6 +568,7 @@ async function syncOne(
     const run: RunContext = {
       pipedrivePeople: new Map(),
       pipedriveLeadsMade: readPipedriveLeadsMade(row.metadata),
+      klaviyoSubscribed: readKlaviyoSubscribed(row.metadata),
     };
     for (let batch = 0; batch < MAX_BATCHES_PER_RUN; batch++) {
       if (Date.now() > deadline) break;
@@ -545,11 +619,16 @@ async function syncOne(
         },
         outcome.settingsPatch,
       );
-      // The cursor is past this batch now, so its leads won't be asked for
-      // again. (If clearing fails, the stale ids are harmless.)
+      // The cursor is past this batch now, so its leads and subscriptions
+      // won't be asked for again. (If clearing fails, the stale ids are
+      // harmless.)
       if (run.pipedriveLeadsMade.size > 0) {
-        await clearPipedriveLeads(row.id);
+        await clearResponseIds(row.id, PIPEDRIVE_LEADS_MADE);
         run.pipedriveLeadsMade.clear();
+      }
+      if (run.klaviyoSubscribed.size > 0) {
+        await clearResponseIds(row.id, KLAVIYO_SUBSCRIBED);
+        run.klaviyoSubscribed.clear();
       }
       if (outcome.settingsPatch) {
         row.metadata = {

@@ -3916,7 +3916,28 @@
         "lastTry": "Son deneme",
         "tryAttemptsOf8": " (deneme {attempts, number}/8)",
         "justNow": "az önce",
-        "inAMoment": "birazdan"
+        "inAMoment": "birazdan",
+        "never": "hiç",
+        "status": {
+          "idle": "Yeni veri bekleniyor",
+          "ok": "Senkronize",
+          "retrying": "Yeniden deniyor",
+          "failed": "Durdu",
+          "failedAfterTries": "{count, number} başarısız denemeden sonra durdu",
+          "paused": "Kapalı"
+        },
+        "errors": {
+          "unauthorized": "bağlantı reddedildi; hesabı yeniden bağlayın",
+          "forbidden": "hesap buna izin vermiyor",
+          "not_found": "hedef artık mevcut değil",
+          "rate_limited": "hız sınırına takıldı",
+          "server": "hizmette bir hata oluştu",
+          "network": "hizmete ulaşılamadı",
+          "bad_request": "istek reddedildi",
+          "conflict": "çakışma",
+          "upgrade_required": "ücretli plan gerekir",
+          "unexpected": "beklenmeyen hata"
+        }
       },
       "cloudFileButton": {
         "fromName": "{name} üzerinden",
@@ -4030,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "Sınıra ulaşıldı"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Dinamik QR kodlar} landingPages {Açılış sayfaları} formResponses {Bu ayki form yanıtları} storage {Dosya depolama alanı} teamSeats {Ekip koltukları} customDomains {Özel alan adları} savedThemes {Kayıtlı temalar} oauthApps {OAuth uygulamaları} aiArt {Bu ayki yapay zeka görselleri} other {Bu ayki yapay zeka tema istekleri}}",
+      "sharedThemes": "Paylaşılan temalar",
+      "value": "{used} / {limit}",
+      "valueUnlimited": "{used} · Sınırsız",
+      "notOnPlan": "{plan} planında yok",
+      "usedNotOnPlan": "{used} · {plan} planında yok",
+      "resets": "Sıfırlanma: {date}",
+      "status": "{level, select, full {Sınıra ulaşıldı} other {Neredeyse dolu}}",
+      "statusSentence": "{level, select, full {Sınıra ulaşıldı.} other {Neredeyse dolu.}}",
+      "upgradeTo": "{plan} planına geç",
+      "thisWorkspace": "Bu çalışma alanı",
+      "notes": {
+        "archivedCodes": "Arşivlenen kodlar sayılmaz.",
+        "perFile": "Dosya başına en fazla {size}.",
+        "seats": "Üyeler ve bekleyen davetler.",
+        "seatsPending": "{members, plural, one {# üye} other {# üye}}, {pending, plural, other {# bekleyen}}.",
+        "countedForYou": "Ekip için değil, sizin için sayılır.",
+        "sharedByWorkspace": "Bu çalışma alanındaki herkes tarafından paylaşılır.",
+        "aiThemesFree": "Ücretsiz planın hakkı her ayın 1’inde (UTC) yenilenir."
+      },
+      "renewal": {
+        "canceled": "İptal edildi. Bu dönemin sonuna kadar etkin kalır.",
+        "ends": "{date} tarihinde sona erer. Sonrasında kodlarınız çalışmaya devam eder.",
+        "paymentFailed": "Son ödemeniz alınamadı. Kartınızı Faturalandırmayı yönet bölümünden güncelleyin.",
+        "paymentFailedUntil": "Son ödemeniz alınamadı. {plan} planı {date} tarihine kadar açık kalır. Kartınızı Faturalandırmayı yönet bölümünden güncelleyin.",
+        "active": "Etkin",
+        "trialEnds": "Deneme {date} tarihinde biter",
+        "renews": "{interval, select, year {{date} tarihinde yenilenir · yıllık faturalandırılır} month {{date} tarihinde yenilenir · aylık faturalandırılır} other {{date} tarihinde yenilenir}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# etkin dinamik QR kod} other {# etkin dinamik QR kod}}} landingPages {{count, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}}} formResponses {{count, plural, one {# form yanıtı} other {# form yanıtı}}} teamSeats {{count, plural, one {# koltuk} other {# koltuk}}} customDomains {{count, plural, one {# özel alan adı} other {# özel alan adı}}} savedThemes {{count, plural, one {# kayıtlı tema} other {# kayıtlı tema}}} oauthApps {{count, plural, one {# OAuth uygulaması} other {# OAuth uygulaması}}} aiArt {{count, plural, one {# yapay zeka görseli} other {# yapay zeka görseli}}} other {{count, plural, one {# yapay zeka tema isteği} other {# yapay zeka tema isteği}}}}",
+        "storageAmount": "{size} dosya depolama alanı",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# etkin dinamik QR kod kaldı} other {# etkin dinamik QR kod kaldı}}} landingPages {{count, plural, one {# barındırılan sayfa kaldı} other {# barındırılan sayfa kaldı}}} formResponses {{count, plural, one {# form yanıtı kaldı} other {# form yanıtı kaldı}}} teamSeats {{count, plural, one {# koltuk kaldı} other {# koltuk kaldı}}} customDomains {{count, plural, one {# özel alan adı kaldı} other {# özel alan adı kaldı}}} savedThemes {{count, plural, one {# kayıtlı tema kaldı} other {# kayıtlı tema kaldı}}} oauthApps {{count, plural, one {# OAuth uygulaması kaldı} other {# OAuth uygulaması kaldı}}} aiArt {{count, plural, one {# yapay zeka görseli kaldı} other {# yapay zeka görseli kaldı}}} other {{count, plural, one {# yapay zeka tema isteği kaldı} other {# yapay zeka tema isteği kaldı}}}}",
+        "storageLeft": "{size} kaldı",
+        "left": "{monthly, select, yes {Bu ay {plan} planında {left}.} other {{plan} planında {left}.}}",
+        "resets": "Sıfırlanma: {date}.",
+        "includes": "{monthly, select, yes {{plan} planı ayda {amount} içerir.} other {{plan} planı {amount} içerir.}}",
+        "includesBonus": "{plan} planı {amount} içerir; davetlerle {bonus, number} eklendi.",
+        "liftUnlimited": "{meter, select, dynamicCodes {sınırsız kod} landingPages {sınırsız sayfa} formResponses {sınırsız yanıt} storage {sınırsız depolama alanı} teamSeats {sınırsız koltuk} customDomains {sınırsız alan adı} savedThemes {sınırsız tema} oauthApps {sınırsız uygulama} aiArt {sınırsız görsel} other {sınırsız istek}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# kod} other {# kod}}} landingPages {{count, plural, one {# sayfa} other {# sayfa}}} formResponses {{count, plural, one {ayda # yanıt} other {ayda # yanıt}}} teamSeats {{count, plural, one {# koltuk} other {# koltuk}}} customDomains {{count, plural, one {# alan adı} other {# alan adı}}} savedThemes {{count, plural, one {# tema} other {# tema}}} oauthApps {{count, plural, one {# uygulama} other {# uygulama}}} aiArt {{count, plural, one {ayda # görsel} other {ayda # görsel}}} other {{count, plural, one {ayda # istek} other {ayda # istek}}}}",
+        "liftShared": "{lift}, çalışma alanında paylaşılır",
+        "upgrade": "{meter, select, dynamicCodes {Birini arşivleyin veya {plan} planına yükseltin ({lift}).} landingPages {Birini silin veya {plan} planına yükseltin ({lift}).} storage {İhtiyacınız olmayan dosyaları silin veya {plan} planına yükseltin ({lift}).} teamSeats {Bekleyen bir daveti iptal edin veya {plan} planına yükseltin ({lift}).} customDomains {Birini kaldırın veya {plan} planına yükseltin ({lift}).} savedThemes {Birini silin veya {plan} planına yükseltin ({lift}).} oauthApps {Birini silin veya {plan} planına yükseltin ({lift}).} other {{plan} planına yükseltin ({lift}).}}",
+        "askOwner": "{meter, select, dynamicCodes {Birini arşivleyin veya bir çalışma alanı sahibinden {plan} planına yükseltmesini isteyin.} landingPages {Birini silin veya bir çalışma alanı sahibinden {plan} planına yükseltmesini isteyin.} storage {İhtiyacınız olmayan dosyaları silin veya bir çalışma alanı sahibinden {plan} planına yükseltmesini isteyin.} teamSeats {Bekleyen bir daveti iptal edin veya bir çalışma alanı sahibinden {plan} planına yükseltmesini isteyin.} customDomains {Birini kaldırın veya bir çalışma alanı sahibinden {plan} planına yükseltmesini isteyin.} savedThemes {Birini silin veya bir çalışma alanı sahibinden {plan} planına yükseltmesini isteyin.} oauthApps {Birini silin veya bir çalışma alanı sahibinden {plan} planına yükseltmesini isteyin.} other {Bir çalışma alanı sahibinden {plan} planına yükseltmesini isteyin.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Yer açmak için birini arşivleyin.} landingPages {Yer açmak için birini silin.} storage {Yer açmak için ihtiyacınız olmayan dosyaları silin.} teamSeats {Yer açmak için bekleyen bir daveti iptal edin.} customDomains {Yer açmak için birini kaldırın.} savedThemes {Yer açmak için birini silin.} oauthApps {Yer açmak için birini silin.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Mevcut kodlar yönlendirmeye devam eder.} landingPages {Mevcut sayfalar yayında kalır.} formResponses {Sayfalar yayında kalır. Formlar sıfırlamanın ardından yeniden yanıt kabul eder.} storage {Yüklediğiniz dosyalar erişilebilir kalır.} customDomains {Bağlı alan adları çalışmaya devam eder.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4468,12 @@
         "page": {
           "preferences": "Tercihler",
           "manageYourGeneralPreferencesAnd": "Genel tercihlerinizi ve ayarlarınızı yönetin"
+        },
+        "soundSetting": {
+          "title": "Sesler",
+          "description": "Önemli anlar için sesli ipuçları",
+          "label": "Sesler",
+          "detail": "Kopyalama, indirme, kaydetme, ödeme, hata ve Playground düzenlemeleri için sakin sesli ipuçları. Bu tarayıcıda saklanır."
         }
       },
       "account": {
@@ -4951,7 +5026,8 @@
           "connectWithYourLabel": "{label} ile bağlanın",
           "save": "Kaydet",
           "connect": "Bağlan",
-          "nameConnected": "{name} bağlandı"
+          "nameConnected": "{name} bağlandı",
+          "couldntConnect": "Bağlanılamadı. Tekrar deneyin."
         },
         "connectedAccountPanel": {
           "account": "Hesap:",
@@ -4976,7 +5052,9 @@
           "restricted": "Kısıtlı",
           "defaultDomainSaved": "Varsayılan alan adı kaydedildi",
           "linkCopied": "Bağlantı kopyalandı",
-          "couldntCopySelectTheLink": "Kopyalanamadı. Bağlantıyı seçip elle kopyalayın."
+          "couldntCopySelectTheLink": "Kopyalanamadı. Bağlantıyı seçip elle kopyalayın.",
+          "couldntLoadDomains": "Alan adları yüklenemedi",
+          "couldntSaveDomain": "Alan adı kaydedilemedi."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Çalışma alanındaki kodların her taraması için yeni bir e-tablo (en eskiden başlayarak, en fazla 50.000): zaman, kod, ülke, şehir, cihaz, işletim sistemi, tarayıcı, yönlendiren ve dil. Tek bir kod için kodun sayfasındaki Dışa aktar'ı, form yanıtları için sayfanın Yanıtlar ekranındaki Dışa aktar'ı kullanın.",
@@ -5035,7 +5113,9 @@
           "loadMoreLinks": "Daha fazla bağlantı yükle",
           "loadingLinks": "Bağlantılar yükleniyor…",
           "tryAgain": "Tekrar dene",
-          "thatsEveryLink": "Tüm bağlantılar bu kadar."
+          "thatsEveryLink": "Tüm bağlantılar bu kadar.",
+          "archiveTitle": "{link} arşivlensin mi?",
+          "archiveBody": "Bu listeden kalkar. Dub bağlantıyı saklar, arşivden çıkarmayı orada yapabilirsiniz."
         },
         "integrationDetail": {
           "connected": "Bağlı",
@@ -5068,7 +5148,38 @@
           "nameDisconnected": "{name} bağlantısı kesildi",
           "failedToDisconnectIntegration": "Entegrasyonun bağlantısı kesilemedi",
           "connectNotFinished": "{name} bağlantısı tamamlanmadı",
-          "connectNotFinishedHint": "Giriş yaptıktan sonra {name} kendi sayfasını gösterdiyse buradan tekrar deneyin. O noktada {name} hesabınızda oturum açmış olacağınızdan doğrudan erişim izni istenmelidir."
+          "connectNotFinishedHint": "Giriş yaptıktan sonra {name} kendi sayfasını gösterdiyse buradan tekrar deneyin. O noktada {name} hesabınızda oturum açmış olacağınızdan doğrudan erişim izni istenmelidir.",
+          "disconnectTitle": "{name} bağlantısı kesilsin mi?",
+          "disconnectBody": "QRdx bu bağlantıyı ve onunla kaydedilen ayarları siler, {name} kullanımını durdurur. {name} destekliyorsa QRdx’in oradaki erişimi de iptal edilir.",
+          "cancel": "İptal",
+          "connectErrors": {
+            "unauthorized": "Entegrasyon bağlamak için oturum açmış olmalısınız",
+            "no_code": "Yetkilendirme kodu alınamadı",
+            "missing_verifier": "Güvenlik doğrulaması başarısız oldu",
+            "token_exchange_failed": "Yetkilendirme kodu değiştirilemedi",
+            "unexpected_error": "Beklenmeyen bir hata oluştu",
+            "plan_required": "Slack uyarıları Business planına dahildir.",
+            "two_factor_required": "Bu çalışma alanı iki adımlı doğrulama gerektiriyor. Ayarlar’da Profil ve güvenlik bölümünden açın, sonra tekrar deneyin.",
+            "confirmation_required": "Önce sizin olduğunuzu doğrulayın: burada tekrar deneyin, QRdx sizi {name} hizmetine göndermeden önce soracak.",
+            "limit_reached": "Bu çalışma alanında zaten {count, number} Slack veya Discord kanalı var.",
+            "not_configured": "{name} şu anda bağlanamıyor.",
+            "dev_disabled": "Bağlı araçlara yapılan çağrılar üretim dışında kapalıdır.",
+            "provider_rejected": "{name} bağlantıyı tamamlamadı. Tekrar deneyin.",
+            "rate_limited": "Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar deneyin.",
+            "slack_bot_cancelled": "Bot Slack’e eklenmedi.",
+            "slack_bot_failed": "Slack botun eklenmesini tamamlamadı. Tekrar deneyin.",
+            "slack_bot_enterprise": "Botu tüm Enterprise Grid kuruluşuna değil, her seferinde tek bir Slack çalışma alanına ekleyin.",
+            "slack_bot_unavailable": "QRdx botu henüz kullanılamıyor."
+          },
+          "howTo": {
+            "keyCreate": "Anahtarı {name} içinde oluşturun (yukarıdaki bağlantı).",
+            "keyPaste": "Buraya yapıştırın. QRdx anahtarı {name} ile doğrular ve şifrelenmiş olarak saklar.",
+            "keyPasteFormat": "Buraya yapıştırın. QRdx biçimini kontrol eder ve şifrelenmiş olarak saklar. {name} her anahtarı kabul eder, bu yüzden bağlandıktan sonra bir test olayı gönderin.",
+            "keyDisconnect": "İstediğiniz zaman bağlantıyı kesin; artık kullanmıyorsanız anahtarı {name} içinde de silin.",
+            "oauthStart": "{name} ile güvenli oturum açmayı başlatmak için {button} düğmesine tıklayın.",
+            "oauthApprove": "QRdx’in istediği erişimi onaylayın. Belirteçler şifrelenmiş olarak saklanır.",
+            "oauthReturn": "Buraya bağlı olarak geri dönersiniz ve bağlantıyı istediğiniz zaman kesebilirsiniz."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Form yanıtlarını {name} hizmetine gönder",
@@ -5113,7 +5224,18 @@
           "loadMorePages": "Daha fazla sayfa yükle",
           "loadingPages": "Sayfalar yükleniyor…",
           "tryAgain": "Tekrar deneyin",
-          "couldntLoadMorePages": "Daha fazla sayfa yüklenemedi. Tekrar deneyin."
+          "couldntLoadMorePages": "Daha fazla sayfa yüklenemedi. Tekrar deneyin.",
+          "list": "Liste",
+          "pickAList": "Bir liste seçin",
+          "profiles": "profiller",
+          "newResponsesCreateOrUpdateProfile": "Yeni yanıtlar, e-posta adresine göre bir profil oluşturur veya günceller. Yalnızca yanıtlanmış ve eşlenmiş sorular gönderilir.",
+          "listDoubleOptIn": "{name} (çift onaylı kayıt)",
+          "listSingleOptIn": "{name} (tek onaylı kayıt)",
+          "noKlaviyoLists": "Bu Klaviyo hesabında henüz liste yok. Klaviyo’da bir liste oluşturun, ardından seçmek için buraya dönün.",
+          "klaviyoListHelp": "Onay kutusunu işaretleyenler bu listeye abone olur; Klaviyo’nun önce e-postayla onay isteyip istemeyeceğine ise listenin kendi kayıt onayı ayarı karar verir. Onay kutusu eşlenmemiş formlar profil oluşturur veya günceller, kimseyi abone yapmaz. Abonelikten çıkan kişiler asla yeniden abone edilmez.",
+          "klaviyoCustomPropertyHelp": "Özel özellik olarak gönderilen bir sorunun adı etiketiyle belirlenir; bu yüzden soruyu sonradan yeniden adlandırırsanız Klaviyo’da yeni bir özellik oluşur. Uluslararası biçimde olmayan (+ ve ülke koduyla başlamayan) bir telefon numarası da özel özellik olarak saklanır.",
+          "couldntLoadKlaviyoLists": "Klaviyo listeleriniz yüklenemedi.",
+          "klaviyoListMissing": "QRdx, bu eşitlemin kullandığı listeyi Klaviyo hesabınızda bulamıyor. Klaviyo’da silinmiş olabilir: başka bir liste seçin, ardından kaydedin."
         },
         "segmentPanel": {
           "title": "Segment’e gönder",
@@ -5171,7 +5293,24 @@
           "apiKey": "API anahtarı",
           "save": "Kaydet",
           "connect": "Bağla",
-          "nameConnected": "{name} bağlandı"
+          "nameConnected": "{name} bağlandı",
+          "couldntConnect": "Bağlanılamadı. Tekrar deneyin.",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key.",
+              "two": "Adını “QRdx” yapın. Payment Links için Read seçin; diğer her şeyi None olarak bırakın.",
+              "three": "Anahtarı oluşturun ve buraya yapıştırın (rk_live_… veya rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Adını “QRdx” yapın ve bir son kullanma tarihi seçin (ya da seçmeyin). Anahtarı kopyalayın; yalnızca bir kez gösterilir."
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "read_products kapsamıyla bir sürüm oluşturun, yayınlayın ve ardından bu mağazaya yükleyin.",
+              "three": "Mağaza alan adını ile uygulamanın istemci kimliğini ve gizli anahtarını yapıştırın (Dev Dashboard → uygulamanız → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Seçime hazır",
@@ -5181,7 +5320,10 @@
           "nothingToPickYet": "Henüz seçilecek bir şey yok.",
           "andMoreInThePicker": "Seçicide daha fazlası var.",
           "theCsvHasOneRow": "CSV, her etkin ürün için (en fazla 1.000) içe aktarıcının biçiminde bir satır içerir: hedef, başlık, klasör ve etiketler. Her ürün için bir dinamik QR kod oluşturmak üzere içe aktarın.",
-          "openTitle": "{title} öğesini aç"
+          "openTitle": "{title} öğesini aç",
+          "whereEditor": "Panel → Yeni kod (düzenleyicide URL türünde, Bağlantı kullan… altında)",
+          "whereCalcom": "düzenleyicideki Cal.com türü",
+          "couldntLoad": "Yüklenemedi."
         },
         "page": {
           "integrations": "Entegrasyonlar",
@@ -5198,11 +5340,49 @@
           "noIntegrationsMatchSearch": "“{search}” ile eşleşen entegrasyon yok.",
           "clearSearch": "Aramayı temizle",
           "searchIntegrations": "Entegrasyon ara",
-          "openToDisconnectIt": "Bağlantıyı kesmek için açın."
+          "openToDisconnectIt": "Bağlantıyı kesmek için açın.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Slack, Discord ve e-posta uyarıları",
+              "description": "Tarama kilometre taşları, form yanıtları ve kod değişiklikleri, ayrıca haftalık özet."
+            },
+            "webhooks": {
+              "title": "Webhook’lar, Zapier, Make ve n8n",
+              "description": "Taramaları, form yanıtlarını ve kod değişikliklerini kendi araçlarınıza gönderin."
+            },
+            "pixels": {
+              "title": "İzleme pikselleri",
+              "description": "Barındırılan sayfalarda Google Analytics, Tag Manager, Meta, TikTok ve LinkedIn.",
+              "descriptionWithoutTagManager": "Barındırılan sayfalarda Google Analytics, Meta, TikTok ve LinkedIn."
+            },
+            "domains": {
+              "title": "Özel alan adları",
+              "description": "Dinamik QR kodlarınızın kısa bağlantılarını kendi alan adınızdan sunun."
+            },
+            "assistants": {
+              "title": "Yapay zeka asistanları",
+              "description": "MCP üzerinden Claude, ChatGPT, Cursor ve daha fazlasıyla QR kod oluşturun."
+            }
+          }
         },
         "loading": {
           "integrations": "Entegrasyonlar",
           "connectThirdPartyServicesTo": "QR kodlarınızı geliştirmek için üçüncü taraf hizmetleri bağlayın"
+        },
+        "categories": {
+          "analytics": "Analitik",
+          "storage": "Depolama",
+          "assets": "Varlıklar",
+          "marketing": "Pazarlama",
+          "crm": "CRM",
+          "communication": "İletişim"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "Manuel URL",
+          "shortLinkProvider": "Kısa bağlantılar",
+          "qrContentSource": "QR kaynağı",
+          "assetPicker": "Varlık seçici",
+          "eventSink": "Veri çıkışı"
         }
       },
       "notifications": {
@@ -6741,6 +6921,10 @@
           "exempt": "Oluşturma sınırı, etkin {active, number} kodun tümünü sayar ({active, number} / {limit, number}). Yalnızca {date} tarihinden bu yana oluşturulan {counted, number} kod dondurulabilir ve burada listelenir; daha önce oluşturulan {always, number} kod her zaman korunur.",
           "howItWorks": "Nasıl çalışır",
           "dropsAll": "Korunan kümeden önümüzdeki {cooldown, number} gün içinde en fazla {limit, number} kod çıkarabilirsiniz; çıkarılan bir kod {cooldown, number} gün boyunca yeniden korunamaz."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Yükselt",
+          "undo": "Geri al"
         }
       },
       "files": {
@@ -6912,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, one {Sayfada # örnek hâlâ duruyor.} other {Sayfada # örnek hâlâ duruyor.}} Ziyaretçiler örnek bağlantıları hiç görmez, ancak örnek metinleri ve fotoğrafları görür.",
           "editPage": "Sayfayı düzenle",
           "shortLinkCopied": "Kısa bağlantı kopyalandı",
-          "couldntCopyTheLink": "Bağlantı kopyalanamadı"
+          "couldntCopyTheLink": "Bağlantı kopyalanamadı",
+          "meterNote": "Ücretsiz ve Pro sayfalarda küçük bir \"Made with QRdx\" alt bilgisi görünür; Business bunu kaldırır. Mevcut sayfalar her planda çalışmaya devam eder."
         },
         "pagesSelection": {
           "countSelected": "{count, number} seçildi",
@@ -6940,6 +7125,22 @@
           "upload": "Dosyalar Ücretsiz planda en fazla {free}, Pro planda en fazla {pro} olabilir.",
           "published": "Ücretsiz planda {pages, plural, one {# sayfa} other {# sayfa}} ve en fazla {free} boyutunda dosyalar kullanabilirsiniz. Pro, sayfa sınırını kaldırır ve {pro} boyutuna kadar dosyaları destekler.",
           "seePro": "Pro’yu görün"
+        },
+        "brandingSection": {
+          "title": "Marka",
+          "footerLabel": "QRdx alt bilgisi yok (Business)",
+          "footerHintOff": "Sayfanızda QRdx alt bilgisi yok.",
+          "footerHintBadge": "Ücretsiz ve Pro sayfaların altında küçük bir \"Made with QRdx\" bağlantısı görünür.",
+          "footerHintKept": "Pro planınızda korunuyor: aboneliğiniz bunun Business kapsamına girmesinden önce başladı.",
+          "removeFooter": "Alt bilgiyi Business ile kaldırın"
+        },
+        "whiteLabel": {
+          "label": "Beyaz etiket (Business)",
+          "hint": "Logonuz tarayıcı simgesi ve paylaşım adı olarak kullanılır; hiçbir yerde QRdx markası görünmez. Tarafsız bir Kötüye kullanımı bildir bağlantısı her zaman kalır.",
+          "upgrade": "Business ile beyaz etiket",
+          "cssLabel": "Özel CSS",
+          "cssHelp": "Stiller yalnızca sayfanızın içinde geçerlidir. Blokları <code>{pattern}</code> ile hedefleyin (ör. <code>{example}</code>). Görseller, yazı tipleri ve diğer dosyalar CSS üzerinden yüklenemez.",
+          "cssUpgrade": "Özel CSS için Business’a yükseltin"
         }
       },
       "settings": {
@@ -7036,7 +7237,10 @@
               "endsOn": "Bitiş: {date}.",
               "whenItEnds": "Sona erdiğinde kodlarınız yönlendirmeye devam eder ve yeni öğeler yeniden Ücretsiz planın sınırlarına sayılır. {freezeFromDate} tarihinden itibaren, sona erdiğinde Ücretsiz planın içerdiğinden fazla etkin kodunuz varsa, yalnızca o kadarı düzenlenebilir ve ölçülür durumda kalır; geri kalanı dondurulur, tıpkı ücretli bir plan sona erdiğinde olduğu gibi. Önizleme sırasında yapay zekâ sanatı ve yapay zekâ sohbeti Ücretsiz planın kotasında kalır.",
               "buyToKeep": "Bundan sonra Pro’yu korumak için buradan satın alın."
-            }
+            },
+            "teamPlan": "Bu çalışma alanının planı, bir sahibin veya faturalandırma üyesinin aboneliğinden gelir.",
+            "askToUpgrade": "Bir çalışma alanı sahibinden veya faturalandırma üyesinden planı yükseltmesini isteyin.",
+            "staticFree": "Statik QR kodlarınız ücretsizdir ve süresi dolmaz."
           }
         },
         "webhooks": {
@@ -7555,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Plan ve kullanım",
-        "labelUsed": "{label} kullanıldı"
+        "labelUsed": "{label} kullanıldı",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# limit daha} other {# limit daha}}"
       },
       "mobileNav": {
         "navigation": "Gezinme",
@@ -7655,7 +7861,9 @@
         "teamMembers": "Ekip üyeleri",
         "settings": "Ayarlar",
         "switchWorkspaceNowName": "Çalışma alanını değiştir (şu an {name})",
-        "moreWorkspacesArePartOf": "Daha fazla çalışma alanı {pro} ve {business} planlarına dahildir."
+        "moreWorkspacesArePartOf": "Daha fazla çalışma alanı {pro} ve {business} planlarına dahildir.",
+        "planName": "{planName} planı",
+        "workspace": "Çalışma alanı"
       }
     },
     "invite": {
@@ -8881,14 +9089,16 @@
       "pickDomain": "Bir alan adı seçin.",
       "connectFirst": "Önce hesabı bağlayın.",
       "domainNotFound": "Bu alan adı hesabınızda yok.",
-      "domainNotSaved": "Alan adı kaydedilemedi. Tekrar deneyin."
+      "domainNotSaved": "Alan adı kaydedilemedi. Tekrar deneyin.",
+      "noApiKeys": "Bu entegrasyon API anahtarı kullanmaz."
     },
     "slackBot": {
       "unavailable": "Slack için QRdx botu burada kullanılamıyor.",
       "signedOut": "Bunu değiştirmek için giriş yapın.",
       "notAvailableYet": "Bu henüz kullanılamıyor.",
       "rateLimited": "Çok fazla deneme. Bir dakika bekleyin.",
-      "failed": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+      "failed": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+      "nothingToUnlink": "Bağlantısı kaldırılacak bir şey yok."
     },
     "oauthApps": {
       "signedOut": "OAuth uygulamalarını yönetmek için giriş yapın.",

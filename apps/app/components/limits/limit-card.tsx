@@ -78,7 +78,9 @@ export function LimitCard({
       />
       <p className="text-muted-foreground text-sm text-pretty">
         {showStatus && (
-          <span className="text-foreground font-medium">{copy.status}. </span>
+          <span className="text-foreground font-medium">
+            {copy.statusSentence}{" "}
+          </span>
         )}
         {copy.reason}
       </p>

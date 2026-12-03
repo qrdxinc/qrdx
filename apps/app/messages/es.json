@@ -3916,7 +3916,28 @@
         "lastTry": "Último intento",
         "tryAttemptsOf8": " (intento {attempts, number} de 8)",
         "justNow": "ahora mismo",
-        "inAMoment": "en un momento"
+        "inAMoment": "en un momento",
+        "never": "nunca",
+        "status": {
+          "idle": "Esperando datos nuevos",
+          "ok": "Sincronizado",
+          "retrying": "Reintentando",
+          "failed": "Detenido",
+          "failedAfterTries": "Detenido tras {count, number} intentos fallidos",
+          "paused": "Desactivado"
+        },
+        "errors": {
+          "unauthorized": "se rechazó la conexión; vuelve a conectar la cuenta",
+          "forbidden": "la cuenta no permite esto",
+          "not_found": "el destino ya no existe",
+          "rate_limited": "límite de uso alcanzado",
+          "server": "el servicio tuvo un error",
+          "network": "no se pudo conectar con el servicio",
+          "bad_request": "se rechazó la solicitud",
+          "conflict": "conflicto",
+          "upgrade_required": "requiere un plan de pago",
+          "unexpected": "error inesperado"
+        }
       },
       "cloudFileButton": {
         "fromName": "Desde {name}",
@@ -4030,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "Límite alcanzado"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {Códigos QR dinámicos} landingPages {Páginas alojadas} formResponses {Respuestas de formularios este mes} storage {Almacenamiento de archivos} teamSeats {Puestos de equipo} customDomains {Dominios personalizados} savedThemes {Temas guardados} oauthApps {Apps OAuth} aiArt {Imágenes de arte con IA este mes} other {Solicitudes de temas con IA este mes}}",
+      "sharedThemes": "Temas compartidos",
+      "value": "{used} de {limit}",
+      "valueUnlimited": "{used} · Ilimitado",
+      "notOnPlan": "No está en {plan}",
+      "usedNotOnPlan": "{used} · No está en {plan}",
+      "resets": "Se reinicia {date}",
+      "status": "{level, select, full {Límite alcanzado} other {Casi lleno}}",
+      "statusSentence": "{level, select, full {Límite alcanzado.} other {Casi lleno.}}",
+      "upgradeTo": "Mejorar a {plan}",
+      "thisWorkspace": "Este espacio",
+      "notes": {
+        "archivedCodes": "Los códigos archivados no cuentan.",
+        "perFile": "Hasta {size} por archivo.",
+        "seats": "Miembros más invitaciones pendientes.",
+        "seatsPending": "{members, plural, one {# miembro} other {# miembros}}, {pending, plural, other {# pendientes}}.",
+        "countedForYou": "Contado para ti, no para el equipo.",
+        "sharedByWorkspace": "Compartido por todos en este espacio de trabajo.",
+        "aiThemesFree": "La asignación de Gratis se renueva el día 1 de cada mes (UTC)."
+      },
+      "renewal": {
+        "canceled": "Cancelado. Sigue activo hasta el final de este periodo.",
+        "ends": "Termina el {date}. Tus códigos seguirán funcionando después.",
+        "paymentFailed": "Tu último pago no se completó. Actualiza tu tarjeta en Gestionar facturación.",
+        "paymentFailedUntil": "Tu último pago no se completó. {plan} sigue activo hasta el {date}. Actualiza tu tarjeta en Gestionar facturación.",
+        "active": "Activo",
+        "trialEnds": "La prueba termina el {date}",
+        "renews": "{interval, select, year {Se renueva el {date} · facturación anual} month {Se renueva el {date} · facturación mensual} other {Se renueva el {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, one {# código QR dinámico activo} other {# códigos QR dinámicos activos}}} landingPages {{count, plural, one {# página alojada} other {# páginas alojadas}}} formResponses {{count, plural, one {# respuesta de formulario} other {# respuestas de formulario}}} teamSeats {{count, plural, one {# puesto} other {# puestos}}} customDomains {{count, plural, one {# dominio personalizado} other {# dominios personalizados}}} savedThemes {{count, plural, one {# tema guardado} other {# temas guardados}}} oauthApps {{count, plural, one {# app OAuth} other {# apps OAuth}}} aiArt {{count, plural, one {# imagen de arte con IA} other {# imágenes de arte con IA}}} other {{count, plural, one {# solicitud de tema con IA} other {# solicitudes de temas con IA}}}}",
+        "storageAmount": "{size} de almacenamiento de archivos",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, one {# código QR dinámico activo restante} other {# códigos QR dinámicos activos restantes}}} landingPages {{count, plural, one {# página alojada restante} other {# páginas alojadas restantes}}} formResponses {{count, plural, one {# respuesta de formulario restante} other {# respuestas de formulario restantes}}} teamSeats {{count, plural, one {# puesto restante} other {# puestos restantes}}} customDomains {{count, plural, one {# dominio personalizado restante} other {# dominios personalizados restantes}}} savedThemes {{count, plural, one {# tema guardado restante} other {# temas guardados restantes}}} oauthApps {{count, plural, one {# app OAuth restante} other {# apps OAuth restantes}}} aiArt {{count, plural, one {# imagen de arte con IA restante} other {# imágenes de arte con IA restantes}}} other {{count, plural, one {# solicitud de tema con IA restante} other {# solicitudes de temas con IA restantes}}}}",
+        "storageLeft": "{size} restantes",
+        "left": "{monthly, select, yes {{left} este mes en {plan}.} other {{left} en {plan}.}}",
+        "resets": "Se restablece {date}.",
+        "includes": "{monthly, select, yes {{plan} incluye {amount} al mes.} other {{plan} incluye {amount}.}}",
+        "includesBonus": "{plan} incluye {amount} y las invitaciones sumaron {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {códigos ilimitados} landingPages {páginas ilimitadas} formResponses {respuestas ilimitadas} storage {almacenamiento ilimitado} teamSeats {puestos ilimitados} customDomains {dominios ilimitados} savedThemes {temas ilimitados} oauthApps {aplicaciones ilimitadas} aiArt {imágenes ilimitadas} other {solicitudes ilimitadas}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# código} other {# códigos}}} landingPages {{count, plural, one {# página} other {# páginas}}} formResponses {{count, plural, one {# respuesta al mes} other {# respuestas al mes}}} teamSeats {{count, plural, one {# puesto} other {# puestos}}} customDomains {{count, plural, one {# dominio} other {# dominios}}} savedThemes {{count, plural, one {# tema} other {# temas}}} oauthApps {{count, plural, one {# aplicación} other {# aplicaciones}}} aiArt {{count, plural, one {# imagen al mes} other {# imágenes al mes}}} other {{count, plural, one {# solicitud al mes} other {# solicitudes al mes}}}}",
+        "liftShared": "{lift}, para todo el espacio de trabajo",
+        "upgrade": "{meter, select, dynamicCodes {Archiva uno o mejora a {plan} para tener {lift}.} landingPages {Elimina una o mejora a {plan} para tener {lift}.} storage {Elimina los archivos que ya no necesites o mejora a {plan} para tener {lift}.} teamSeats {Revoca una invitación pendiente o mejora a {plan} para tener {lift}.} customDomains {Quita uno o mejora a {plan} para tener {lift}.} savedThemes {Elimina uno o mejora a {plan} para tener {lift}.} oauthApps {Elimina una o mejora a {plan} para tener {lift}.} other {Mejora a {plan} para tener {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {Archiva uno o pide a un propietario del espacio de trabajo que mejore a {plan}.} landingPages {Elimina una o pide a un propietario del espacio de trabajo que mejore a {plan}.} storage {Elimina los archivos que ya no necesites o pide a un propietario del espacio de trabajo que mejore a {plan}.} teamSeats {Revoca una invitación pendiente o pide a un propietario del espacio de trabajo que mejore a {plan}.} customDomains {Quita uno o pide a un propietario del espacio de trabajo que mejore a {plan}.} savedThemes {Elimina uno o pide a un propietario del espacio de trabajo que mejore a {plan}.} oauthApps {Elimina una o pide a un propietario del espacio de trabajo que mejore a {plan}.} other {Pide a un propietario del espacio de trabajo que mejore a {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {Archiva uno para liberar espacio.} landingPages {Elimina una para liberar espacio.} storage {Elimina los archivos que ya no necesites para liberar espacio.} teamSeats {Revoca una invitación pendiente para liberar espacio.} customDomains {Quita uno para liberar espacio.} savedThemes {Elimina uno para liberar espacio.} oauthApps {Elimina una para liberar espacio.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {Los códigos existentes siguen redirigiendo.} landingPages {Las páginas existentes siguen activas.} formResponses {Las páginas siguen activas. Los formularios volverán a aceptar respuestas después del restablecimiento.} storage {Los archivos que has subido siguen disponibles.} customDomains {Los dominios conectados siguen funcionando.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4468,12 @@
         "page": {
           "preferences": "Preferencias",
           "manageYourGeneralPreferencesAnd": "Gestiona tus preferencias y ajustes generales"
+        },
+        "soundSetting": {
+          "title": "Sonidos",
+          "description": "Señales sonoras en momentos importantes",
+          "label": "Sonidos",
+          "detail": "Señales sonoras discretas para copias, descargas, guardados, pagos, errores y ediciones en el Playground. Se guardan en este navegador."
         }
       },
       "account": {
@@ -4951,7 +5026,8 @@
           "connectWithYourLabel": "Conecta con tu {label}",
           "save": "Guardar",
           "connect": "Conectar",
-          "nameConnected": "{name} conectado"
+          "nameConnected": "{name} conectado",
+          "couldntConnect": "No se pudo conectar. Inténtalo de nuevo."
         },
         "connectedAccountPanel": {
           "account": "Cuenta:",
@@ -4976,7 +5052,9 @@
           "restricted": "Restringido",
           "defaultDomainSaved": "Dominio predeterminado guardado",
           "linkCopied": "Enlace copiado",
-          "couldntCopySelectTheLink": "No se pudo copiar. Selecciona el enlace y cópialo manualmente."
+          "couldntCopySelectTheLink": "No se pudo copiar. Selecciona el enlace y cópialo manualmente.",
+          "couldntLoadDomains": "No se pudieron cargar los dominios",
+          "couldntSaveDomain": "No se pudo guardar el dominio."
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "Una hoja de cálculo nueva con cada escaneo de los códigos del espacio de trabajo (del más antiguo al más reciente, hasta 50.000): hora, código, país, ciudad, dispositivo, sistema operativo, navegador, referente e idioma. Para un solo código, usa Exportar en la página del código; para las respuestas de formularios, en la pantalla Respuestas de la página.",
@@ -5035,7 +5113,9 @@
           "loadMoreLinks": "Cargar más enlaces",
           "loadingLinks": "Cargando enlaces…",
           "tryAgain": "Reintentar",
-          "thatsEveryLink": "Esos son todos los enlaces."
+          "thatsEveryLink": "Esos son todos los enlaces.",
+          "archiveTitle": "¿Archivar {link}?",
+          "archiveBody": "Sale de esta lista. Dub conserva el enlace y allí puedes desarchivarlo."
         },
         "integrationDetail": {
           "connected": "Conectado",
@@ -5068,7 +5148,38 @@
           "nameDisconnected": "{name} desconectado",
           "failedToDisconnectIntegration": "No se pudo desconectar la integración",
           "connectNotFinished": "{name} no terminó de conectarse",
-          "connectNotFinishedHint": "Si {name} mostró su propia página después de iniciar sesión, vuelve a intentarlo aquí. Para entonces ya has iniciado sesión en {name}, así que debería pasar directamente a pedir acceso."
+          "connectNotFinishedHint": "Si {name} mostró su propia página después de iniciar sesión, vuelve a intentarlo aquí. Para entonces ya has iniciado sesión en {name}, así que debería pasar directamente a pedir acceso.",
+          "disconnectTitle": "¿Desconectar {name}?",
+          "disconnectBody": "QRdx elimina esta conexión y los ajustes guardados con ella, y deja de usar {name}. Si {name} lo admite, también se revoca allí el acceso de QRdx.",
+          "cancel": "Cancelar",
+          "connectErrors": {
+            "unauthorized": "Debes iniciar sesión para conectar integraciones",
+            "no_code": "No se recibió el código de autorización",
+            "missing_verifier": "Falló la verificación de seguridad",
+            "token_exchange_failed": "No se pudo intercambiar el código de autorización",
+            "unexpected_error": "Se produjo un error inesperado",
+            "plan_required": "Las alertas de Slack forman parte del plan Business.",
+            "two_factor_required": "Este espacio de trabajo requiere verificación en dos pasos. Actívala en Ajustes, en Perfil y seguridad, e inténtalo de nuevo.",
+            "confirmation_required": "Confirma primero que eres tú: inténtalo de nuevo aquí y QRdx te preguntará antes de enviarte a {name}.",
+            "limit_reached": "Ese espacio de trabajo ya tiene {count, number} canales de Slack o Discord.",
+            "not_configured": "{name} no se puede conectar ahora mismo.",
+            "dev_disabled": "Las llamadas a las herramientas conectadas están desactivadas fuera de producción.",
+            "provider_rejected": "{name} no terminó la conexión. Inténtalo de nuevo.",
+            "rate_limited": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+            "slack_bot_cancelled": "No se añadió el bot a Slack.",
+            "slack_bot_failed": "Slack no terminó de añadir el bot. Inténtalo de nuevo.",
+            "slack_bot_enterprise": "Añade el bot a un espacio de trabajo de Slack cada vez, no a toda una organización de Enterprise Grid.",
+            "slack_bot_unavailable": "El bot de QRdx aún no está disponible."
+          },
+          "howTo": {
+            "keyCreate": "Crea la clave en {name} (enlace de arriba).",
+            "keyPaste": "Pégala aquí. QRdx la comprueba con {name} y la guarda cifrada.",
+            "keyPasteFormat": "Pégala aquí. QRdx comprueba su formato y la guarda cifrada. {name} acepta cualquier clave, así que envía un evento de prueba una vez conectado.",
+            "keyDisconnect": "Desconecta cuando quieras; elimina también la clave en {name} si ya no la usas.",
+            "oauthStart": "Haz clic en {button} para iniciar un inicio de sesión seguro con {name}.",
+            "oauthApprove": "Aprueba el acceso que solicita QRdx. Los tokens se almacenan cifrados.",
+            "oauthReturn": "Vuelves aquí con la conexión hecha y puedes desconectarla cuando quieras."
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "Enviar respuestas de formularios a {name}",
@@ -5113,7 +5224,18 @@
           "loadMorePages": "Cargar más páginas",
           "loadingPages": "Cargando páginas…",
           "tryAgain": "Reintentar",
-          "couldntLoadMorePages": "No se pudieron cargar más páginas. Inténtalo de nuevo."
+          "couldntLoadMorePages": "No se pudieron cargar más páginas. Inténtalo de nuevo.",
+          "list": "Lista",
+          "pickAList": "Elige una lista",
+          "profiles": "perfiles",
+          "newResponsesCreateOrUpdateProfile": "Las respuestas nuevas crean o actualizan un perfil según el correo electrónico. Solo se envían las preguntas respondidas y asignadas.",
+          "listDoubleOptIn": "{name} (doble confirmación)",
+          "listSingleOptIn": "{name} (confirmación simple)",
+          "noKlaviyoLists": "Esta cuenta de Klaviyo aún no tiene listas. Crea una en Klaviyo y vuelve aquí para elegirla.",
+          "klaviyoListHelp": "Las personas que marcan la casilla de consentimiento se suscriben a esta lista, y la configuración de confirmación de la propia lista decide si Klaviyo les pide primero que confirmen por correo electrónico. Los formularios sin una casilla de consentimiento asignada crean o actualizan perfiles y no suscriben a nadie. Las personas que se dieron de baja nunca se vuelven a suscribir.",
+          "klaviyoCustomPropertyHelp": "Una pregunta enviada como propiedad personalizada se nombra con su etiqueta, así que si después le cambias el nombre a la pregunta, se crea una propiedad nueva en Klaviyo. Un número de teléfono que no está en formato internacional (un + y el código de país) también se guarda como propiedad personalizada.",
+          "couldntLoadKlaviyoLists": "No se pudieron cargar tus listas de Klaviyo.",
+          "klaviyoListMissing": "QRdx no encuentra en tu cuenta de Klaviyo la lista que usa esta sincronización. Puede que se haya eliminado en Klaviyo: elige otra lista y guarda los cambios."
         },
         "segmentPanel": {
           "title": "Enviar a Segment",
@@ -5171,7 +5293,24 @@
           "apiKey": "Clave de API",
           "save": "Guardar",
           "connect": "Conectar",
-          "nameConnected": "{name} conectado"
+          "nameConnected": "{name} conectado",
+          "couldntConnect": "No se pudo conectar. Inténtalo de nuevo.",
+          "steps": {
+            "stripe": {
+              "one": "Panel de Stripe → Developers → API keys → Create restricted key.",
+              "two": "Ponle el nombre “QRdx”. Configura Payment Links en Read y deja todo lo demás en None.",
+              "three": "Crea la clave y pégala aquí (rk_live_… o rk_test_…)."
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add.",
+              "two": "Ponle el nombre “QRdx” y elige una caducidad (o ninguna). Copia la clave; solo se muestra una vez."
+            },
+            "shopify": {
+              "one": "Administración de Shopify → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app.",
+              "two": "Crea una versión con el permiso read_products, publícala y luego instálala en esta tienda.",
+              "three": "Pega el dominio de la tienda y el ID de cliente y el secreto de la app (Dev Dashboard → tu app → Settings)."
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "Listo para elegir",
@@ -5181,7 +5320,10 @@
           "nothingToPickYet": "Aún no hay nada que elegir.",
           "andMoreInThePicker": "Y más en el selector.",
           "theCsvHasOneRow": "El CSV tiene una fila por cada producto activo (hasta 1000) en el formato del importador: destino, título, carpeta y etiquetas. Impórtalo para crear un código dinámico por cada producto.",
-          "openTitle": "Abrir {title}"
+          "openTitle": "Abrir {title}",
+          "whereEditor": "Panel → New code (en el tipo URL del editor, está en Use a link from…)",
+          "whereCalcom": "el tipo Cal.com del editor",
+          "couldntLoad": "No se pudo cargar."
         },
         "page": {
           "integrations": "Integraciones",
@@ -5198,11 +5340,49 @@
           "noIntegrationsMatchSearch": "Ninguna integración coincide con “{search}”.",
           "clearSearch": "Borrar búsqueda",
           "searchIntegrations": "Buscar integraciones",
-          "openToDisconnectIt": "Ábrela para desconectarla."
+          "openToDisconnectIt": "Ábrela para desconectarla.",
+          "shortcuts": {
+            "alerts": {
+              "title": "Alertas de Slack, Discord y correo",
+              "description": "Hitos de escaneos, respuestas de formularios y cambios en los códigos, además de un resumen semanal."
+            },
+            "webhooks": {
+              "title": "Webhooks, Zapier, Make y n8n",
+              "description": "Envía escaneos, respuestas de formularios y cambios en los códigos a tus propias herramientas."
+            },
+            "pixels": {
+              "title": "Píxeles de seguimiento",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok y LinkedIn en páginas alojadas.",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok y LinkedIn en páginas alojadas."
+            },
+            "domains": {
+              "title": "Dominios propios",
+              "description": "Sirve los enlaces cortos de tus códigos dinámicos desde tu propio dominio."
+            },
+            "assistants": {
+              "title": "Asistentes de IA",
+              "description": "Crea códigos QR desde Claude, ChatGPT, Cursor y más mediante MCP."
+            }
+          }
         },
         "loading": {
           "integrations": "Integraciones",
           "connectThirdPartyServicesTo": "Conecta servicios de terceros para mejorar tus códigos QR"
+        },
+        "categories": {
+          "analytics": "Analítica",
+          "storage": "Almacenamiento",
+          "assets": "Recursos",
+          "marketing": "Marketing",
+          "crm": "CRM",
+          "communication": "Comunicación"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL manual",
+          "shortLinkProvider": "Enlaces cortos",
+          "qrContentSource": "Fuente de QR",
+          "assetPicker": "Selector de activos",
+          "eventSink": "Salida de datos"
         }
       },
       "notifications": {
@@ -6741,6 +6921,10 @@
           "exempt": "El límite de creación cuenta los {active, number} códigos activos ({active, number} de {limit, number}). Solo los {counted, number} creados desde el {date} se pueden congelar y aparecen aquí; los {always, number} creados antes se conservan siempre.",
           "howItWorks": "Cómo funciona",
           "dropsAll": "Puedes quitar hasta {limit, number} códigos del conjunto conservado en los próximos {cooldown, number} días, y un código quitado no se puede volver a conservar durante {cooldown, number} días."
+        },
+        "useOrganizeAction": {
+          "upgrade": "Mejorar plan",
+          "undo": "Deshacer"
         }
       },
       "files": {
@@ -6912,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, one {Todavía queda # ejemplo en la página.} other {Todavía quedan # ejemplos en la página.}} Los visitantes nunca ven los enlaces de ejemplo, pero sí ven el texto y las fotos de ejemplo.",
           "editPage": "Editar página",
           "shortLinkCopied": "Enlace corto copiado",
-          "couldntCopyTheLink": "No se pudo copiar el enlace"
+          "couldntCopyTheLink": "No se pudo copiar el enlace",
+          "meterNote": "Las páginas Gratis y Pro muestran un pequeño pie de página «Made with QRdx»; Business lo elimina. Las páginas existentes siguen funcionando en todos los planes."
         },
         "pagesSelection": {
           "countSelected": "{count, number} seleccionados",
@@ -6940,6 +7125,22 @@
           "upload": "Archivos de hasta {free} en Gratis y {pro} en Pro.",
           "published": "En Gratis tienes {pages, plural, one {# página} other {# páginas}} y archivos de hasta {free}. Pro elimina el límite de páginas y admite archivos de hasta {pro}.",
           "seePro": "Ver Pro"
+        },
+        "brandingSection": {
+          "title": "Marca",
+          "footerLabel": "Sin pie de QRdx (Business)",
+          "footerHintOff": "Tu página no tiene el pie de QRdx.",
+          "footerHintBadge": "Las páginas Gratis y Pro muestran un pequeño enlace «Made with QRdx» al final.",
+          "footerHintKept": "Se mantiene en tu plan Pro: tu suscripción empezó antes de que esto pasara a formar parte de Business.",
+          "removeFooter": "Quita el pie con Business"
+        },
+        "whiteLabel": {
+          "label": "Marca blanca (Business)",
+          "hint": "Tu logo como icono del navegador y nombre al compartir; sin marca de QRdx en ningún lugar. Siempre se mantiene un enlace neutro para denunciar abusos.",
+          "upgrade": "Marca blanca con Business",
+          "cssLabel": "CSS personalizado",
+          "cssHelp": "Los estilos solo se aplican dentro de tu página. Apunta a los bloques con <code>{pattern}</code> (p. ej., <code>{example}</code>). No se pueden cargar imágenes, fuentes ni otros archivos desde el CSS.",
+          "cssUpgrade": "Mejora a Business para usar CSS personalizado"
         }
       },
       "settings": {
@@ -7036,7 +7237,10 @@
               "endsOn": "Termina el {date}.",
               "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites del plan Gratis. A partir del {freezeFromDate}, si tienes más códigos activos de los que incluye el plan Gratis cuando termine, solo esa cantidad seguirá siendo editable y medida y el resto quedará congelado, igual que cuando termina un plan de pago. El arte con IA y el chat con IA se mantienen en el límite del plan Gratis durante la vista previa.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí."
-            }
+            },
+            "teamPlan": "El plan de este espacio de trabajo procede de la suscripción de un propietario o de un miembro de facturación.",
+            "askToUpgrade": "Pide a un propietario del espacio de trabajo o a un miembro de facturación que mejore el plan.",
+            "staticFree": "Tus códigos QR estáticos son gratis y nunca caducan."
           }
         },
         "webhooks": {
@@ -7555,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. Plan y uso",
-        "labelUsed": "{label} usado"
+        "labelUsed": "{label} usado",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, one {# límite más} other {# límites más}}"
       },
       "mobileNav": {
         "navigation": "Navegación",
@@ -7655,7 +7861,9 @@
         "teamMembers": "Miembros del equipo",
         "settings": "Ajustes",
         "switchWorkspaceNowName": "Cambiar de espacio (ahora {name})",
-        "moreWorkspacesArePartOf": "Más espacios de trabajo forman parte de {pro} y {business}."
+        "moreWorkspacesArePartOf": "Más espacios de trabajo forman parte de {pro} y {business}.",
+        "planName": "Plan {planName}",
+        "workspace": "Espacio de trabajo"
       }
     },
     "invite": {
@@ -8881,14 +9089,16 @@
       "pickDomain": "Elige un dominio.",
       "connectFirst": "Conecta primero la cuenta.",
       "domainNotFound": "Ese dominio no está en tu cuenta.",
-      "domainNotSaved": "No se pudo guardar el dominio. Inténtalo de nuevo."
+      "domainNotSaved": "No se pudo guardar el dominio. Inténtalo de nuevo.",
+      "noApiKeys": "Esta integración no usa claves de API."
     },
     "slackBot": {
       "unavailable": "El bot de QRdx para Slack no está disponible aquí.",
       "signedOut": "Inicia sesión para cambiar esto.",
       "notAvailableYet": "Esto aún no está disponible.",
       "rateLimited": "Demasiados intentos. Espera un minuto.",
-      "failed": "Algo salió mal. Inténtalo de nuevo."
+      "failed": "Algo salió mal. Inténtalo de nuevo.",
+      "nothingToUnlink": "No hay nada que desvincular."
     },
     "oauthApps": {
       "signedOut": "Inicia sesión para gestionar las apps OAuth.",

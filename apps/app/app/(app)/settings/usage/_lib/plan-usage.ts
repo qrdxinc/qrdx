@@ -24,7 +24,6 @@ import {
   isFeatureAvailable,
 } from "@/lib/feature-availability";
 import { getStorageOverview } from "@/lib/files/service";
-import { formatBytes } from "@/lib/files/types";
 import { listOAuthApps } from "@/lib/oauth-apps/service";
 import { can } from "@/lib/permissions";
 import {
@@ -49,9 +48,11 @@ import type { ProPreviewSummary } from "@/types/subscription";
 import {
   aiArtNote,
   type CheckoutOpen,
+  formatSize,
   type Meter,
   type MeterCaps,
   type MeterId,
+  type MeterIntl,
   type MeterResult,
   meterLabel,
   resolveMeterCaps,
@@ -131,12 +132,16 @@ async function hasAnySubscription(userId: string): Promise<boolean> {
 
 /**
  * Every limit this workspace's plan sets that can be counted here, with the
- * real count, and the subscription details Plan & usage shows.
+ * real count, and the subscription details Plan & usage shows, in the
+ * words of `intl` (getMeterIntl).
  */
-export async function getPlanUsage(scope: ActiveScope): Promise<PlanUsage> {
+export async function getPlanUsage(
+  scope: ActiveScope,
+  intl: MeterIntl,
+): Promise<PlanUsage> {
   const isTeam = !isOwnWorkspaceOf(scope.organizationId, scope.userId);
   const [usage, own, team, billingHistory, proPreview] = await Promise.all([
-    getUsageMeters(scope),
+    getUsageMeters(scope, { intl }),
     getMyActiveSubscription(scope.userId),
     getTeam(scope.organizationId),
     hasAnySubscription(scope.userId),
@@ -152,7 +157,7 @@ export async function getPlanUsage(scope: ActiveScope): Promise<PlanUsage> {
     plan: usage.plan,
     workspace: {
       isTeam,
-      name: team?.name ?? "This workspace",
+      name: team?.name ?? intl.t("thisWorkspace"),
     },
     canChangePlan: can(scope.role, "billing.manage"),
     subscription: own
@@ -178,18 +183,21 @@ export async function getPlanUsage(scope: ActiveScope): Promise<PlanUsage> {
 }
 
 /**
- * The workspace's meters with real counts. Features this deployment can't
- * offer (file storage, custom domains, AI) are left out, and one failed
- * count doesn't hide the others. `cappedOnly` counts only what the plan
- * caps (the app shell's notice only wants meters that can fill up).
+ * The workspace's meters with real counts, labelled and noted in the words
+ * of `intl` (getMeterIntl). Features this deployment can't offer (file
+ * storage, custom domains, AI) are left out, and one failed count doesn't
+ * hide the others. `cappedOnly` counts only what the plan caps (the app
+ * shell's notice only wants meters that can fill up).
  */
 export async function getUsageMeters(
   scope: ActiveScope,
   {
+    intl,
     cappedOnly = false,
     skip = [],
-  }: { cappedOnly?: boolean; skip?: readonly MeterId[] } = {},
+  }: { intl: MeterIntl; cappedOnly?: boolean; skip?: readonly MeterId[] },
 ): Promise<{ plan: Plan; meters: MeterResult[]; caps: MeterCaps }> {
+  const { t, locale } = intl;
   const isTeam = !isOwnWorkspaceOf(scope.organizationId, scope.userId);
   const [plan, personalPlan, paidPlan, paidPersonalPlan] = await Promise.all([
     getPlanForScope(scope),
@@ -211,20 +219,20 @@ export async function getUsageMeters(
   }> = [
     {
       id: "dynamicCodes",
-      label: meterLabel("dynamicCodes"),
+      label: meterLabel("dynamicCodes", t),
       load: async () => {
         const usage = await getCodeUsage(scope);
         return {
           used: usage.used,
           limit: usage.limit,
           unit: "count",
-          note: "Archived codes don't count.",
+          note: t("notes.archivedCodes"),
         };
       },
     },
     {
       id: "landingPages",
-      label: meterLabel("landingPages"),
+      label: meterLabel("landingPages", t),
       load: async () => {
         const usage = await getPageUsage(scope);
         return { used: usage.used, limit: usage.limit, unit: "count" };
@@ -232,7 +240,7 @@ export async function getUsageMeters(
     },
     {
       id: "formResponses",
-      label: meterLabel("formResponses"),
+      label: meterLabel("formResponses", t),
       load: async () => {
         const usage = await getFormResponseUsage(scope);
         return {
@@ -248,14 +256,16 @@ export async function getUsageMeters(
   if (isFeatureAvailable("fileStorage")) {
     loaders.push({
       id: "storage",
-      label: meterLabel("storage"),
+      label: meterLabel("storage", t),
       load: async () => {
         const storage = await getStorageOverview(scope);
         return {
           used: storage.usedBytes,
           limit: storage.storageBytes,
           unit: "bytes",
-          note: `Up to ${formatBytes(storage.maxFileBytes)} per file.`,
+          note: t("notes.perFile", {
+            size: formatSize(storage.maxFileBytes, locale),
+          }),
         };
       },
     });
@@ -267,7 +277,7 @@ export async function getUsageMeters(
     const organizationId = scope.organizationId;
     loaders.push({
       id: "teamSeats",
-      label: meterLabel("teamSeats"),
+      label: meterLabel("teamSeats", t),
       load: async () => {
         const [members, pending] = await Promise.all([
           listTeamMembers(organizationId),
@@ -279,8 +289,11 @@ export async function getUsageMeters(
           unit: "count",
           note:
             pending.length > 0
-              ? `${members.length} members, ${pending.length} pending.`
-              : "Members plus pending invitations.",
+              ? t("notes.seatsPending", {
+                  members: members.length,
+                  pending: pending.length,
+                })
+              : t("notes.seats"),
         };
       },
     });
@@ -289,7 +302,7 @@ export async function getUsageMeters(
   if (getCustomDomainMode() !== "disabled") {
     loaders.push({
       id: "customDomains",
-      label: meterLabel("customDomains"),
+      label: meterLabel("customDomains", t),
       load: async () => {
         const overview = await getDomainsOverview(scope);
         return {
@@ -303,7 +316,7 @@ export async function getUsageMeters(
 
   loaders.push({
     id: "savedThemes",
-    label: meterLabel("savedThemes", { isTeam }),
+    label: meterLabel("savedThemes", t, { isTeam }),
     load: async () => {
       // Your themes follow your own plan; another workspace's its owners'.
       const themeLimits = isTeam ? limits : getPlanLimits(personalPlan);
@@ -321,7 +334,7 @@ export async function getUsageMeters(
 
   loaders.push({
     id: "oauthApps",
-    label: meterLabel("oauthApps"),
+    label: meterLabel("oauthApps", t),
     load: async () => {
       const apps = await listOAuthApps(scope);
       return {
@@ -335,7 +348,7 @@ export async function getUsageMeters(
   if (isFeatureAvailable("aiArt")) {
     loaders.push({
       id: "aiArt",
-      label: meterLabel("aiArt"),
+      label: meterLabel("aiArt", t),
       load: async () => {
         const credits = await getArtCredits(scope);
         return {
@@ -343,7 +356,7 @@ export async function getUsageMeters(
           limit: credits.limit,
           unit: "count",
           resetsAt: credits.resetsAt,
-          note: aiArtNote({ pooled: credits.pooled, isTeam }),
+          note: aiArtNote({ pooled: credits.pooled, isTeam }, t),
         };
       },
     });
@@ -352,7 +365,7 @@ export async function getUsageMeters(
   if (isFeatureAvailable("aiThemes")) {
     loaders.push({
       id: "aiThemes",
-      label: meterLabel("aiThemes"),
+      label: meterLabel("aiThemes", t),
       load: async () => {
         // The person's own count and subscription, on every workspace.
         const usage = await validateSubscriptionAndUsage(scope.userId);
@@ -365,9 +378,9 @@ export async function getUsageMeters(
             : { resetsAt: aiRequestWindow().resetsAt.toISOString() }),
           note: usage.isSubscribed
             ? isTeam
-              ? "Counted for you, not the team."
+              ? t("notes.countedForYou")
               : undefined
-            : "Free's allowance refills on the 1st of each month (UTC).",
+            : t("notes.aiThemesFree"),
         };
       },
     });

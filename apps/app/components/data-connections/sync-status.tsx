@@ -4,33 +4,69 @@ import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import type { SyncState } from "@repo/integrations";
-import { useTranslations } from "next-intl";
+import type { SyncErrorCode } from "@repo/integrations/src/sinks/state";
+import { useLocale, useTranslations } from "next-intl";
 import type { Translator } from "@/lib/i18n/translator";
 
-const relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+type SyncStatusTranslator = Translator<"editor.connections.syncStatus">;
 
-/** "4 minutes ago" / "in 3 minutes" */
+/** "4 minutes ago" / "in 3 minutes", in `locale` */
 export function timeFrom(
   iso: string | null,
-  now = Date.now(),
-  t: Translator<"editor.connections.syncStatus">,
+  now: number,
+  t: SyncStatusTranslator,
+  locale: string,
 ): string {
-  if (!iso) return "never";
+  if (!iso) return t("never");
   const seconds = Math.round((Date.parse(iso) - now) / 1000);
   const abs = Math.abs(seconds);
   if (abs < 45) return seconds <= 0 ? t("justNow") : t("inAMoment");
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
   if (abs < 3600) return relative.format(Math.round(seconds / 60), "minute");
   if (abs < 86_400) return relative.format(Math.round(seconds / 3600), "hour");
   return relative.format(Math.round(seconds / 86_400), "day");
 }
 
-const LABELS: Record<SyncState["status"], string> = {
-  idle: "Waiting for new data",
-  ok: "In sync",
-  retrying: "Retrying",
-  failed: "Stopped after repeated errors",
-  paused: "Off",
+/** The failures the dashboard words itself (packages/integrations sinks/state). */
+const ERROR_CODES: Record<SyncErrorCode, true> = {
+  unauthorized: true,
+  forbidden: true,
+  not_found: true,
+  rate_limited: true,
+  server: true,
+  network: true,
+  bad_request: true,
+  conflict: true,
+  upgrade_required: true,
+  unexpected: true,
 };
+
+const isErrorCode = (code: unknown): code is SyncErrorCode =>
+  typeof code === "string" && Object.hasOwn(ERROR_CODES, code);
+
+/**
+ * The last error in the reader's language when it's one of the generic
+ * failures; a tool's own wording (its client's detail) stays as written.
+ */
+export function errorText(state: SyncState, t: SyncStatusTranslator): string {
+  if (!isErrorCode(state.lastErrorCode)) return state.lastError ?? "";
+  const label = t(`errors.${state.lastErrorCode}`);
+  return state.lastErrorStatus
+    ? `${label} (HTTP ${state.lastErrorStatus})`
+    : label;
+}
+
+function statusLabel(
+  status: SyncState["status"],
+  attempts: number,
+  t: SyncStatusTranslator,
+): string {
+  // A failure that retrying can't fix stops at once (attempts 1).
+  if (status === "failed" && attempts > 1) {
+    return t("status.failedAfterTries", { count: attempts });
+  }
+  return t(`status.${status}`);
+}
 
 const DOTS: Record<SyncState["status"], string> = {
   idle: "bg-muted-foreground/50",
@@ -56,7 +92,9 @@ export function SyncStatus({
   retrying,
 }: SyncStatusProps) {
   const t = useTranslations("editor.connections.syncStatus");
+  const locale = useLocale();
   if (!state) return null;
+  const now = Date.now();
   const status = state.enabled ? state.status : "paused";
   return (
     <div className="space-y-2 rounded-lg border p-4" aria-live="polite">
@@ -66,7 +104,7 @@ export function SyncStatus({
             aria-hidden
             className={cn("size-2 rounded-full", DOTS[status])}
           />
-          {LABELS[status]}
+          {statusLabel(status, state.attempts, t)}
         </p>
         {onRetry && (status === "failed" || status === "retrying") && (
           <Button
@@ -85,19 +123,19 @@ export function SyncStatus({
         <div>
           <dt className="text-muted-foreground">{t("lastSync")}</dt>
           <dd className="font-medium">
-            {timeFrom(state.lastSuccessAt, undefined, t)}
+            {timeFrom(state.lastSuccessAt, now, t, locale)}
           </dd>
         </div>
         <div>
           <dt className="text-muted-foreground">{t("sent")}</dt>
           <dd className="font-medium tabular-nums">
-            {state.delivered.toLocaleString()} {noun}
+            {state.delivered.toLocaleString(locale)} {noun}
           </dd>
         </div>
         <div>
           <dt className="text-muted-foreground">{t("skipped")}</dt>
           <dd className="font-medium tabular-nums">
-            {state.skipped.toLocaleString()}
+            {state.skipped.toLocaleString(locale)}
           </dd>
         </div>
         <div>
@@ -106,14 +144,14 @@ export function SyncStatus({
           </dt>
           <dd className="font-medium">
             {status === "retrying"
-              ? timeFrom(state.nextAttemptAt, undefined, t)
-              : timeFrom(state.lastAttemptAt, undefined, t)}
+              ? timeFrom(state.nextAttemptAt, now, t, locale)
+              : timeFrom(state.lastAttemptAt, now, t, locale)}
           </dd>
         </div>
       </dl>
       {state.lastError && status !== "ok" && (
         <p className="text-muted-foreground text-xs text-pretty">
-          {t("lastError")} {state.lastError}
+          {t("lastError")} {errorText(state, t)}
           {status === "retrying"
             ? t("tryAttemptsOf8", { attempts: state.attempts })
             : ""}

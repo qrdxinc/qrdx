@@ -8,6 +8,7 @@
 export const SINK_PROVIDERS = [
   "google-sheets",
   "hubspot",
+  "klaviyo",
   "mailchimp",
   "pipedrive",
   "segment",
@@ -40,6 +41,7 @@ export const SINK_STREAMS: Record<SinkProviderSlug, readonly SinkStreamSlot[]> =
   {
     "google-sheets": [{ stream: "scans", key: "sync" }],
     hubspot: [{ stream: "responses", key: "sync" }],
+    klaviyo: [{ stream: "responses", key: "sync" }],
     mailchimp: [{ stream: "responses", key: "sync" }],
     pipedrive: [{ stream: "responses", key: "sync" }],
     segment: [
@@ -123,6 +125,14 @@ export interface SyncState {
   status: SyncStatus;
   /** Safe text: provider + code, never tokens or personal data */
   lastError: string | null;
+  /**
+   * The failure's code when `lastError` is the generic wording for it (no
+   * provider detail), so the dashboard can say it in the reader's language:
+   * a SyncErrorCode, or another code older or newer code wrote.
+   */
+  lastErrorCode?: string | null;
+  /** The HTTP status that goes with `lastErrorCode`, if any */
+  lastErrorStatus?: number | null;
   lastAttemptAt: string | null;
   lastSuccessAt: string | null;
   /** Totals since the stream was turned on */

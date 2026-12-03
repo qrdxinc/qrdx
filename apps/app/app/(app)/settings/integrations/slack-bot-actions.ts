@@ -33,7 +33,9 @@ export async function unlinkSlackIdentityAction(
   }
   const parsed = linkIdSchema.safeParse(linkId);
   // An id the list never shows (a tampered request): English, as it was.
-  if (!parsed.success) return { ok: false, error: "Nothing to unlink." };
+  if (!parsed.success) {
+    return { ok: false, error: (await text())("nothingToUnlink") };
+  }
   const userId = await getSessionUserId();
   if (!userId) return { ok: false, error: (await text())("signedOut") };
   try {

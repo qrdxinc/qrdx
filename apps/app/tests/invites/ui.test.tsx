@@ -10,6 +10,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { renderIntl } from "../support/intl";
+import { EN_METERS } from "../support/meter-intl";
 
 // The editor's stores persist to window.localStorage, which Node doesn't have.
 vi.hoisted(() => {
@@ -114,9 +115,9 @@ describe("the app's dynamic-code limit card", () => {
     level: "full" as const,
     value: "10 of 10",
     status: "Limit reached",
+    statusSentence: "Limit reached.",
     reason: "Free includes 10 active dynamic codes.",
     upgrade: {
-      label: "Upgrade to Pro",
       href: "/pricing",
       plan: "pro" as const,
     },
@@ -279,6 +280,7 @@ describe("limit copy with codes from invites", () => {
         unit: "count",
       },
       context,
+      EN_METERS,
     );
     const email = noticeCopy({
       limitId: "dynamicCodes",

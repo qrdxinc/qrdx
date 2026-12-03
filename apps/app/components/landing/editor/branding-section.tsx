@@ -2,6 +2,7 @@
 
 import { Button } from "@repo/design-system/components/ui/button";
 import { Diamonds as Gem } from "iconsax-reactjs";
+import { useTranslations } from "next-intl";
 import { WhiteLabelRow, WhiteLabelUpgrade } from "@/ee/white-label/editor";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import { BrandingRow } from "./branding-row";
@@ -23,28 +24,23 @@ export function BrandingSection({
   grandfathered: boolean;
   whiteLabel: boolean;
 }) {
+  const t = useTranslations("app.dashboard.pages.brandingSection");
   const openUpgradeDialog = useGetProDialogStore(
     (state) => state.openUpgradeDialog,
   );
 
-  let hint = "Your page has no QRdx footer.";
+  let hint = t("footerHintOff");
   if (badge) {
-    hint =
-      'Free and Pro pages show a small "Made with QRdx" link at the bottom.';
+    hint = t("footerHintBadge");
   } else if (grandfathered) {
-    hint =
-      "Kept on your Pro plan: your subscription started before this became part of Business.";
+    hint = t("footerHintKept");
   }
 
   return (
     <section className="space-y-3 rounded-lg border p-4">
-      <h3 className="text-sm font-medium">Branding</h3>
+      <h3 className="text-sm font-medium">{t("title")}</h3>
       <ul className="space-y-2.5">
-        <BrandingRow
-          hint={hint}
-          label="No QRdx footer (Business)"
-          on={!badge}
-        />
+        <BrandingRow hint={hint} label={t("footerLabel")} on={!badge} />
         <WhiteLabelRow on={whiteLabel} />
       </ul>
       {badge ? (
@@ -55,7 +51,7 @@ export function BrandingSection({
           variant="outline"
         >
           <Gem />
-          Remove the footer with Business
+          {t("removeFooter")}
         </Button>
       ) : (
         !whiteLabel && <WhiteLabelUpgrade />

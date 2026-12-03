@@ -18,6 +18,7 @@ import { noticeCopy } from "@/lib/limit-notices/copy";
 import { NOTICE_LIMITS, type NoticeLimitId } from "@/lib/limit-notices/levels";
 import { PLAN_LIMITS } from "@/lib/plans";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
+import { EN_METERS } from "../support/meter-intl";
 
 const MB = 1024 * 1024;
 const GB = 1024 * MB;
@@ -81,13 +82,14 @@ describe("limit notice words in English", () => {
                   const app = limitCopy(
                     {
                       id,
-                      label: meterLabel(id),
+                      label: meterLabel(id, EN_METERS.t),
                       used,
                       limit,
                       unit: id === "storage" ? "bytes" : "count",
                       ...(resetsAt ? { resetsAt } : {}),
                     },
                     { plan, canUpgrade, checkoutOpen, cap },
+                    EN_METERS,
                   );
                   const email = noticeCopy({
                     limitId: id,

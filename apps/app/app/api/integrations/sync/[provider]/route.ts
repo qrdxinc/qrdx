@@ -28,6 +28,7 @@ type RouteContext = { params: Promise<{ provider: string }> };
 const SINKS = new Set([
   "google-sheets",
   "hubspot",
+  "klaviyo",
   "mailchimp",
   "pipedrive",
   "segment",
@@ -59,6 +60,11 @@ const responseSinkSchema = z.object({
   tags: z.array(z.string().trim().min(1).max(100)).max(10).optional(),
   withoutConsent: z.enum(["pending", "skip"]).optional(),
   createLead: z.boolean().optional(),
+  /** Klaviyo's list id, like "Y6nRLr" */
+  listId: z
+    .string()
+    .regex(/^[A-Za-z0-9]{1,32}$/)
+    .optional(),
 });
 
 const segmentStream = z.object({
@@ -133,7 +139,12 @@ export async function PUT(request: Request, context: RouteContext) {
     } else {
       await saveResponseSink(
         scope,
-        provider as "hubspot" | "mailchimp" | "pipedrive" | "zoho-crm",
+        provider as
+          | "hubspot"
+          | "klaviyo"
+          | "mailchimp"
+          | "pipedrive"
+          | "zoho-crm",
         parseWithSchema(responseSinkSchema, body),
       );
     }

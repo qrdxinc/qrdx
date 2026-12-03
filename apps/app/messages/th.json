@@ -3916,7 +3916,28 @@
         "lastTry": "ลองครั้งล่าสุด",
         "tryAttemptsOf8": " (ครั้งที่ {attempts, number} จาก 8)",
         "justNow": "เมื่อสักครู่",
-        "inAMoment": "อีกสักครู่"
+        "inAMoment": "อีกสักครู่",
+        "never": "ไม่เคย",
+        "status": {
+          "idle": "รอข้อมูลใหม่",
+          "ok": "ซิงก์แล้ว",
+          "retrying": "กำลังลองใหม่",
+          "failed": "หยุดแล้ว",
+          "failedAfterTries": "หยุดหลังจากลองไม่สำเร็จ {count, number} ครั้ง",
+          "paused": "ปิด"
+        },
+        "errors": {
+          "unauthorized": "การเชื่อมต่อถูกปฏิเสธ โปรดเชื่อมต่อบัญชีอีกครั้ง",
+          "forbidden": "บัญชีไม่อนุญาตให้ทำสิ่งนี้",
+          "not_found": "ปลายทางไม่มีอยู่แล้ว",
+          "rate_limited": "ถูกจำกัดอัตราการเรียก",
+          "server": "บริการเกิดข้อผิดพลาด",
+          "network": "ไม่สามารถเชื่อมต่อบริการได้",
+          "bad_request": "คำขอถูกปฏิเสธ",
+          "conflict": "ขัดแย้งกัน",
+          "upgrade_required": "ต้องใช้แพ็กเกจแบบชำระเงิน",
+          "unexpected": "ข้อผิดพลาดที่ไม่คาดคิด"
+        }
       },
       "cloudFileButton": {
         "fromName": "จาก {name}",
@@ -4030,6 +4051,54 @@
     },
     "limitDialog": {
       "limitReached": "ถึงขีดจำกัดแล้ว"
+    },
+    "meters": {
+      "label": "{meter, select, dynamicCodes {QR Code แบบไดนามิก} landingPages {แลนดิ้งเพจ} formResponses {คำตอบแบบฟอร์มในเดือนนี้} storage {พื้นที่จัดเก็บไฟล์} teamSeats {ที่นั่งในทีม} customDomains {โดเมนที่กำหนดเอง} savedThemes {ธีมที่บันทึกไว้} oauthApps {แอป OAuth} aiArt {ภาพ AI Art ในเดือนนี้} other {คำขอธีมจาก AI ในเดือนนี้}}",
+      "sharedThemes": "ธีมที่แชร์",
+      "value": "{used} จาก {limit}",
+      "valueUnlimited": "{used} · ไม่จำกัด",
+      "notOnPlan": "ไม่มีใน {plan}",
+      "usedNotOnPlan": "{used} · ไม่มีใน {plan}",
+      "resets": "รีเซ็ต {date}",
+      "status": "{level, select, full {ถึงขีดจำกัดแล้ว} other {เกือบเต็ม}}",
+      "statusSentence": "{level, select, full {ถึงขีดจำกัดแล้ว} other {เกือบเต็ม}}",
+      "upgradeTo": "อัปเกรดเป็น {plan}",
+      "thisWorkspace": "เวิร์กสเปซนี้",
+      "notes": {
+        "archivedCodes": "โค้ดที่เก็บถาวรไม่นับรวม",
+        "perFile": "สูงสุด {size} ต่อไฟล์",
+        "seats": "สมาชิกรวมกับคำเชิญที่รอดำเนินการ",
+        "seatsPending": "{members, plural, other {สมาชิก # คน}}, {pending, plural, other {รอดำเนินการ #}}",
+        "countedForYou": "นับเฉพาะของคุณ ไม่รวมของทีม",
+        "sharedByWorkspace": "ใช้ร่วมกันโดยทุกคนในเวิร์กสเปซนี้",
+        "aiThemesFree": "แพลนฟรีจะได้รับโควตาใหม่ทุกวันที่ 1 ของเดือน (UTC)"
+      },
+      "renewal": {
+        "canceled": "ยกเลิกแล้ว ยังใช้งานได้จนถึงสิ้นสุดรอบนี้",
+        "ends": "สิ้นสุดวันที่ {date} หลังจากนั้นโค้ดของคุณจะยังใช้งานได้ตามปกติ",
+        "paymentFailed": "การชำระเงินครั้งล่าสุดไม่สำเร็จ โปรดอัปเดตบัตรของคุณที่ จัดการการเรียกเก็บเงิน",
+        "paymentFailedUntil": "การชำระเงินครั้งล่าสุดไม่สำเร็จ {plan} จะยังเปิดใช้งานอยู่จนถึง {date} โปรดอัปเดตบัตรของคุณที่ จัดการการเรียกเก็บเงิน",
+        "active": "ใช้งานอยู่",
+        "trialEnds": "ช่วงทดลองใช้สิ้นสุดวันที่ {date}",
+        "renews": "{interval, select, year {ต่ออายุวันที่ {date} · เรียกเก็บเงินรายปี} month {ต่ออายุวันที่ {date} · เรียกเก็บเงินรายเดือน} other {ต่ออายุวันที่ {date}}}"
+      },
+      "copy": {
+        "amount": "{meter, select, dynamicCodes {{count, plural, other {QR Code แบบไดนามิกที่ใช้งานอยู่ # รายการ}}} landingPages {{count, plural, other {หน้าเว็บที่โฮสต์ # หน้า}}} formResponses {{count, plural, other {คำตอบแบบฟอร์ม # รายการ}}} teamSeats {{count, plural, other {# ที่นั่ง}}} customDomains {{count, plural, other {โดเมนที่กำหนดเอง # โดเมน}}} savedThemes {{count, plural, other {ธีมที่บันทึกไว้ # ธีม}}} oauthApps {{count, plural, other {แอป OAuth # แอป}}} aiArt {{count, plural, other {ภาพ AI Art # ภาพ}}} other {{count, plural, other {คำขอธีมจาก AI # คำขอ}}}}",
+        "storageAmount": "พื้นที่จัดเก็บไฟล์ {size}",
+        "amountLeft": "{meter, select, dynamicCodes {{count, plural, other {เหลือ QR Code แบบไดนามิกที่ใช้งานอยู่ # รายการ}}} landingPages {{count, plural, other {เหลือหน้าเว็บที่โฮสต์ # หน้า}}} formResponses {{count, plural, other {เหลือคำตอบแบบฟอร์ม # รายการ}}} teamSeats {{count, plural, other {เหลือ # ที่นั่ง}}} customDomains {{count, plural, other {เหลือโดเมนที่กำหนดเอง # โดเมน}}} savedThemes {{count, plural, other {เหลือธีมที่บันทึกไว้ # ธีม}}} oauthApps {{count, plural, other {เหลือแอป OAuth # แอป}}} aiArt {{count, plural, other {เหลือภาพ AI Art # ภาพ}}} other {{count, plural, other {เหลือคำขอธีมจาก AI # คำขอ}}}}",
+        "storageLeft": "เหลือ {size}",
+        "left": "{monthly, select, yes {{left} ในเดือนนี้ในแพลน {plan}} other {{left} ในแพลน {plan}}}",
+        "resets": "รีเซ็ต {date}",
+        "includes": "{monthly, select, yes {{plan} มี {amount} ต่อเดือน.} other {{plan} มี {amount}.}}",
+        "includesBonus": "{plan} มี {amount} และคำเชิญที่เพิ่มให้อีก {bonus, number}.",
+        "liftUnlimited": "{meter, select, dynamicCodes {โค้ดไม่จำกัด} landingPages {หน้าเพจไม่จำกัด} formResponses {คำตอบไม่จำกัด} storage {พื้นที่จัดเก็บไม่จำกัด} teamSeats {ที่นั่งไม่จำกัด} customDomains {โดเมนไม่จำกัด} savedThemes {ธีมไม่จำกัด} oauthApps {แอปไม่จำกัด} aiArt {รูปภาพไม่จำกัด} other {คำขอไม่จำกัด}}",
+        "liftCount": "{meter, select, dynamicCodes {{count, plural, one {# โค้ด} other {# โค้ด}}} landingPages {{count, plural, one {# หน้า} other {# หน้า}}} formResponses {{count, plural, one {# คำตอบต่อเดือน} other {# คำตอบต่อเดือน}}} teamSeats {{count, plural, one {# ที่นั่ง} other {# ที่นั่ง}}} customDomains {{count, plural, one {# โดเมน} other {# โดเมน}}} savedThemes {{count, plural, one {# ธีม} other {# ธีม}}} oauthApps {{count, plural, one {# แอป} other {# แอป}}} aiArt {{count, plural, one {# รูปภาพต่อเดือน} other {# รูปภาพต่อเดือน}}} other {{count, plural, one {# คำขอต่อเดือน} other {# คำขอต่อเดือน}}}}",
+        "liftShared": "{lift} ใช้ร่วมกันทั้งเวิร์กสเปซ",
+        "upgrade": "{meter, select, dynamicCodes {เก็บถาวรหนึ่งรายการ หรืออัปเกรดเป็น {plan} เพื่อรับ {lift}.} landingPages {ลบหนึ่งรายการ หรืออัปเกรดเป็น {plan} เพื่อรับ {lift}.} storage {ลบไฟล์ที่ไม่ได้ใช้แล้ว หรืออัปเกรดเป็น {plan} เพื่อรับ {lift}.} teamSeats {ยกเลิกคำเชิญที่รอดำเนินการ หรืออัปเกรดเป็น {plan} เพื่อรับ {lift}.} customDomains {นำออกหนึ่งรายการ หรืออัปเกรดเป็น {plan} เพื่อรับ {lift}.} savedThemes {ลบหนึ่งรายการ หรืออัปเกรดเป็น {plan} เพื่อรับ {lift}.} oauthApps {ลบหนึ่งรายการ หรืออัปเกรดเป็น {plan} เพื่อรับ {lift}.} other {อัปเกรดเป็น {plan} เพื่อรับ {lift}.}}",
+        "askOwner": "{meter, select, dynamicCodes {เก็บถาวรหนึ่งรายการ หรือขอให้เจ้าของเวิร์กสเปซอัปเกรดเป็น {plan}.} landingPages {ลบหนึ่งรายการ หรือขอให้เจ้าของเวิร์กสเปซอัปเกรดเป็น {plan}.} storage {ลบไฟล์ที่ไม่ได้ใช้แล้ว หรือขอให้เจ้าของเวิร์กสเปซอัปเกรดเป็น {plan}.} teamSeats {ยกเลิกคำเชิญที่รอดำเนินการ หรือขอให้เจ้าของเวิร์กสเปซอัปเกรดเป็น {plan}.} customDomains {นำออกหนึ่งรายการ หรือขอให้เจ้าของเวิร์กสเปซอัปเกรดเป็น {plan}.} savedThemes {ลบหนึ่งรายการ หรือขอให้เจ้าของเวิร์กสเปซอัปเกรดเป็น {plan}.} oauthApps {ลบหนึ่งรายการ หรือขอให้เจ้าของเวิร์กสเปซอัปเกรดเป็น {plan}.} other {ขอให้เจ้าของเวิร์กสเปซอัปเกรดเป็น {plan}.}}",
+        "makeRoom": "{meter, select, dynamicCodes {เก็บถาวรหนึ่งรายการเพื่อเพิ่มพื้นที่ว่าง.} landingPages {ลบหนึ่งรายการเพื่อเพิ่มพื้นที่ว่าง.} storage {ลบไฟล์ที่ไม่ได้ใช้แล้วเพื่อเพิ่มพื้นที่ว่าง.} teamSeats {ยกเลิกคำเชิญที่รอดำเนินการเพื่อเพิ่มพื้นที่ว่าง.} customDomains {นำออกหนึ่งรายการเพื่อเพิ่มพื้นที่ว่าง.} savedThemes {ลบหนึ่งรายการเพื่อเพิ่มพื้นที่ว่าง.} oauthApps {ลบหนึ่งรายการเพื่อเพิ่มพื้นที่ว่าง.} other {}}",
+        "keeps": "{meter, select, dynamicCodes {โค้ดที่มีอยู่ยังคงเปลี่ยนเส้นทางต่อไป.} landingPages {หน้าที่มีอยู่ยังคงใช้งานได้.} formResponses {หน้ายังคงใช้งานได้ ฟอร์มจะรับคำตอบอีกครั้งหลังรีเซ็ต.} storage {ไฟล์ที่อัปโหลดไว้ยังคงใช้งานได้.} customDomains {โดเมนที่เชื่อมต่อไว้ยังคงใช้งานได้.} other {}}"
+      }
     }
   },
   "community": {
@@ -4399,6 +4468,12 @@
         "page": {
           "preferences": "การตั้งค่าส่วนตัว",
           "manageYourGeneralPreferencesAnd": "จัดการการตั้งค่าและค่ากำหนดทั่วไปของคุณ"
+        },
+        "soundSetting": {
+          "title": "เสียง",
+          "description": "เสียงแจ้งเตือนในจังหวะสำคัญ",
+          "label": "เสียง",
+          "detail": "เสียงเบา ๆ เมื่อคัดลอก ดาวน์โหลด บันทึก ชำระเงิน เกิดข้อผิดพลาด และแก้ไขใน Playground โดยจะบันทึกไว้ในเบราว์เซอร์นี้"
         }
       },
       "account": {
@@ -4951,7 +5026,8 @@
           "connectWithYourLabel": "เชื่อมต่อด้วย {label} ของคุณ",
           "save": "บันทึก",
           "connect": "เชื่อมต่อ",
-          "nameConnected": "เชื่อมต่อ {name} แล้ว"
+          "nameConnected": "เชื่อมต่อ {name} แล้ว",
+          "couldntConnect": "เชื่อมต่อไม่ได้ โปรดลองอีกครั้ง"
         },
         "connectedAccountPanel": {
           "account": "บัญชี:",
@@ -4976,7 +5052,9 @@
           "restricted": "จำกัดการเข้าถึง",
           "defaultDomainSaved": "บันทึกโดเมนเริ่มต้นแล้ว",
           "linkCopied": "คัดลอกลิงก์แล้ว",
-          "couldntCopySelectTheLink": "คัดลอกไม่สำเร็จ ให้เลือกลิงก์แล้วคัดลอกด้วยตนเอง"
+          "couldntCopySelectTheLink": "คัดลอกไม่สำเร็จ ให้เลือกลิงก์แล้วคัดลอกด้วยตนเอง",
+          "couldntLoadDomains": "โหลดโดเมนไม่ได้",
+          "couldntSaveDomain": "บันทึกโดเมนไม่ได้"
         },
         "dataConnectionPanel": {
           "aNewSpreadsheetWithEvery": "สเปรดชีตใหม่ที่รวมการสแกนทั้งหมดของ QR Code ในเวิร์กสเปซ (เรียงจากเก่าสุด สูงสุด 50,000 รายการ) ประกอบด้วย เวลา, โค้ด, ประเทศ, เมือง, อุปกรณ์, OS, เบราว์เซอร์, referrer และภาษา หากต้องการส่งออกเฉพาะ QR Code เดียว ให้ใช้ส่งออกในหน้าของโค้ดนั้น ส่วนคำตอบจากฟอร์มให้ใช้ในหน้าคำตอบของหน้าเว็บนั้น",
@@ -5035,7 +5113,9 @@
           "loadMoreLinks": "โหลดลิงก์เพิ่มเติม",
           "loadingLinks": "กำลังโหลดลิงก์…",
           "tryAgain": "ลองอีกครั้ง",
-          "thatsEveryLink": "นี่คือลิงก์ทั้งหมดแล้ว"
+          "thatsEveryLink": "นี่คือลิงก์ทั้งหมดแล้ว",
+          "archiveTitle": "เก็บถาวร {link} หรือไม่",
+          "archiveBody": "ลิงก์นี้จะหายไปจากรายการนี้ Dub ยังคงเก็บลิงก์ไว้ และคุณยกเลิกการเก็บถาวรได้ที่นั่น"
         },
         "integrationDetail": {
           "connected": "เชื่อมต่อแล้ว",
@@ -5068,7 +5148,38 @@
           "nameDisconnected": "ยกเลิกการเชื่อมต่อ {name} แล้ว",
           "failedToDisconnectIntegration": "ยกเลิกการเชื่อมต่ออินทิเกรชันไม่สำเร็จ",
           "connectNotFinished": "เชื่อมต่อ {name} ไม่เสร็จสมบูรณ์",
-          "connectNotFinishedHint": "หาก {name} แสดงหน้าของตัวเองหลังจากคุณลงชื่อเข้าใช้ ให้ลองอีกครั้งที่นี่ เพราะตอนนั้นคุณลงชื่อเข้าใช้ {name} แล้ว จึงควรข้ามไปที่ขั้นตอนขอสิทธิ์เข้าถึงได้เลย"
+          "connectNotFinishedHint": "หาก {name} แสดงหน้าของตัวเองหลังจากคุณลงชื่อเข้าใช้ ให้ลองอีกครั้งที่นี่ เพราะตอนนั้นคุณลงชื่อเข้าใช้ {name} แล้ว จึงควรข้ามไปที่ขั้นตอนขอสิทธิ์เข้าถึงได้เลย",
+          "disconnectTitle": "ยกเลิกการเชื่อมต่อ {name} หรือไม่",
+          "disconnectBody": "QRdx จะลบการเชื่อมต่อนี้และการตั้งค่าที่บันทึกไว้ร่วมกัน และหยุดใช้ {name} หาก {name} รองรับ การเข้าถึงของ QRdx ก็จะถูกเพิกถอนที่นั่นด้วย",
+          "cancel": "ยกเลิก",
+          "connectErrors": {
+            "unauthorized": "ต้องเข้าสู่ระบบก่อนจึงจะเชื่อมต่อการเชื่อมต่อกับระบบอื่นได้",
+            "no_code": "ไม่ได้รับรหัสการให้สิทธิ์",
+            "missing_verifier": "การตรวจสอบความปลอดภัยไม่สำเร็จ",
+            "token_exchange_failed": "แลกรหัสการให้สิทธิ์ไม่สำเร็จ",
+            "unexpected_error": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+            "plan_required": "การแจ้งเตือนผ่าน Slack เป็นส่วนหนึ่งของแพ็กเกจ Business",
+            "two_factor_required": "เวิร์กสเปซนี้ต้องใช้การยืนยันตัวตนสองขั้นตอน เปิดใช้ได้ที่การตั้งค่า ในส่วนโปรไฟล์และความปลอดภัย แล้วลองอีกครั้ง",
+            "confirmation_required": "โปรดยืนยันตัวตนก่อน ลองอีกครั้งที่นี่ แล้ว QRdx จะถามก่อนพาคุณไปยัง {name}",
+            "limit_reached": "เวิร์กสเปซนั้นมีช่อง Slack หรือ Discord ครบ {count, number} ช่องแล้ว",
+            "not_configured": "ตอนนี้ยังเชื่อมต่อ {name} ไม่ได้",
+            "dev_disabled": "การเรียกใช้เครื่องมือที่เชื่อมต่อถูกปิดไว้นอกสภาพแวดล้อมการใช้งานจริง",
+            "provider_rejected": "{name} ไม่ได้ทำการเชื่อมต่อให้เสร็จ โปรดลองอีกครั้ง",
+            "rate_limited": "ลองหลายครั้งเกินไป รอสักครู่แล้วลองอีกครั้ง",
+            "slack_bot_cancelled": "ไม่ได้เพิ่มบอตลงใน Slack",
+            "slack_bot_failed": "Slack ไม่ได้เพิ่มบอตจนเสร็จ โปรดลองอีกครั้ง",
+            "slack_bot_enterprise": "เพิ่มบอตทีละเวิร์กสเปซ Slack ไม่ใช่เพิ่มทั้งองค์กร Enterprise Grid",
+            "slack_bot_unavailable": "บอต QRdx ยังไม่พร้อมใช้งาน"
+          },
+          "howTo": {
+            "keyCreate": "สร้างคีย์ใน {name} (ลิงก์ด้านบน)",
+            "keyPaste": "วางคีย์ที่นี่ QRdx จะตรวจสอบกับ {name} และจัดเก็บแบบเข้ารหัส",
+            "keyPasteFormat": "วางคีย์ที่นี่ QRdx จะตรวจสอบรูปแบบและจัดเก็บแบบเข้ารหัส {name} รับคีย์ใดก็ได้ จึงควรส่งเหตุการณ์ทดสอบหลังเชื่อมต่อ",
+            "keyDisconnect": "ยกเลิกการเชื่อมต่อได้ทุกเมื่อ และหากไม่ใช้คีย์แล้ว ให้ลบคีย์ใน {name} ด้วย",
+            "oauthStart": "คลิก {button} เพื่อเริ่มการลงชื่อเข้าใช้ที่ปลอดภัยกับ {name}",
+            "oauthApprove": "อนุมัติสิทธิ์การเข้าถึงที่ QRdx ขอ โทเค็นจะถูกจัดเก็บแบบเข้ารหัส",
+            "oauthReturn": "คุณจะกลับมาที่นี่พร้อมการเชื่อมต่อ และยกเลิกการเชื่อมต่อได้ทุกเมื่อ"
+          }
         },
         "responseSinkPanel": {
           "sendFormResponsesToName": "ส่งคำตอบจากฟอร์มไปยัง {name}",
@@ -5113,7 +5224,18 @@
           "loadMorePages": "โหลดหน้าเพิ่มเติม",
           "loadingPages": "กำลังโหลดหน้า…",
           "tryAgain": "ลองอีกครั้ง",
-          "couldntLoadMorePages": "โหลดหน้าเพิ่มเติมไม่สำเร็จ ลองอีกครั้ง"
+          "couldntLoadMorePages": "โหลดหน้าเพิ่มเติมไม่สำเร็จ ลองอีกครั้ง",
+          "list": "รายชื่อ",
+          "pickAList": "เลือกรายชื่อ",
+          "profiles": "โปรไฟล์",
+          "newResponsesCreateOrUpdateProfile": "คำตอบใหม่จะสร้างหรืออัปเดตโปรไฟล์ตามอีเมล โดยจะส่งเฉพาะคำถามที่มีคำตอบและจับคู่ไว้แล้วเท่านั้น",
+          "listDoubleOptIn": "{name} (ยืนยันสองขั้นตอน)",
+          "listSingleOptIn": "{name} (ยืนยันขั้นตอนเดียว)",
+          "noKlaviyoLists": "บัญชี Klaviyo นี้ยังไม่มีรายชื่อ สร้างรายชื่อใน Klaviyo ก่อน แล้วกลับมาเลือกที่นี่",
+          "klaviyoListHelp": "ผู้ที่ติ๊กช่องยินยอมจะถูกสมัครรับข้อมูลในรายชื่อนี้ และการตั้งค่า opt-in ของรายชื่อจะกำหนดว่า Klaviyo จะขอให้ยืนยันทางอีเมลก่อนหรือไม่ ฟอร์มที่ไม่ได้จับคู่ช่องยินยอมจะสร้างหรืออัปเดตโปรไฟล์เท่านั้น และไม่สมัครรับข้อมูลให้ใคร ผู้ที่เคยยกเลิกการสมัครจะไม่ถูกสมัครใหม่",
+          "klaviyoCustomPropertyHelp": "คำถามที่ส่งเป็น custom property จะใช้ป้ายชื่อของคำถามเป็นชื่อ ดังนั้นหากเปลี่ยนชื่อคำถามภายหลัง Klaviyo จะสร้าง property ใหม่ เบอร์โทรศัพท์ที่ไม่อยู่ในรูปแบบสากล (เครื่องหมาย + และรหัสประเทศ) จะถูกเก็บเป็น custom property เช่นกัน",
+          "couldntLoadKlaviyoLists": "โหลดรายชื่อ Klaviyo ของคุณไม่ได้",
+          "klaviyoListMissing": "QRdx ไม่พบรายการที่การซิงค์นี้ใช้ในบัญชี Klaviyo ของคุณ รายการอาจถูกลบใน Klaviyo โปรดเลือกรายการอื่น แล้วกดบันทึก"
         },
         "segmentPanel": {
           "title": "ส่งไปยัง Segment",
@@ -5171,7 +5293,24 @@
           "apiKey": "API key",
           "save": "บันทึก",
           "connect": "เชื่อมต่อ",
-          "nameConnected": "เชื่อมต่อ {name} แล้ว"
+          "nameConnected": "เชื่อมต่อ {name} แล้ว",
+          "couldntConnect": "เชื่อมต่อไม่ได้ ลองอีกครั้ง",
+          "steps": {
+            "stripe": {
+              "one": "Stripe Dashboard → Developers → API keys → Create restricted key",
+              "two": "ตั้งชื่อว่า “QRdx” ตั้งค่า Payment Links เป็น Read และปล่อยส่วนอื่นทั้งหมดเป็น None",
+              "three": "สร้างคีย์แล้ววางที่นี่ (rk_live_… หรือ rk_test_…)"
+            },
+            "calcom": {
+              "one": "Cal.com → Settings → Developer → API keys → Add",
+              "two": "ตั้งชื่อว่า “QRdx” แล้วเลือกวันหมดอายุ (หรือไม่ตั้งก็ได้) คัดลอกคีย์ไว้ เพราะจะแสดงเพียงครั้งเดียว"
+            },
+            "shopify": {
+              "one": "Shopify admin → Settings → Apps → Develop apps → Build apps in Dev Dashboard → Create app",
+              "two": "สร้างเวอร์ชันที่มี scope read_products เผยแพร่ แล้วติดตั้งลงในร้านค้านี้",
+              "three": "วางโดเมนของร้านค้า รวมถึง client ID และ secret ของแอป (Dev Dashboard → แอปของคุณ → Settings)"
+            }
+          }
         },
         "sourcePreview": {
           "readyToPick": "พร้อมให้เลือก",
@@ -5181,7 +5320,10 @@
           "nothingToPickYet": "ยังไม่มีรายการให้เลือก",
           "andMoreInThePicker": "และอีกมากมายในตัวเลือก",
           "theCsvHasOneRow": "ไฟล์ CSV มีหนึ่งแถวต่อสินค้าที่ใช้งานอยู่หนึ่งรายการ (สูงสุด 1,000 รายการ) ในรูปแบบของตัวนำเข้า ได้แก่ปลายทาง ชื่อ โฟลเดอร์ และแท็ก นำเข้าเพื่อสร้าง QR Code แบบไดนามิกสำหรับสินค้าแต่ละรายการ",
-          "openTitle": "เปิด {title}"
+          "openTitle": "เปิด {title}",
+          "whereEditor": "แดชบอร์ด → New code (ในประเภท URL ของตัวแก้ไข จะอยู่ใต้ Use a link from…)",
+          "whereCalcom": "ประเภท Cal.com ในตัวแก้ไข",
+          "couldntLoad": "โหลดไม่ได้"
         },
         "page": {
           "integrations": "การเชื่อมต่อ",
@@ -5198,11 +5340,49 @@
           "noIntegrationsMatchSearch": "ไม่พบการเชื่อมต่อที่ตรงกับ “{search}”",
           "clearSearch": "ล้างการค้นหา",
           "searchIntegrations": "ค้นหาการเชื่อมต่อ",
-          "openToDisconnectIt": "เปิดเพื่อยกเลิกการเชื่อมต่อ"
+          "openToDisconnectIt": "เปิดเพื่อยกเลิกการเชื่อมต่อ",
+          "shortcuts": {
+            "alerts": {
+              "title": "การแจ้งเตือนผ่าน Slack, Discord และอีเมล",
+              "description": "ความคืบหน้าของจำนวนการสแกน คำตอบจากแบบฟอร์ม และการเปลี่ยนแปลงของโค้ด พร้อมสรุปรายสัปดาห์"
+            },
+            "webhooks": {
+              "title": "Webhook, Zapier, Make และ n8n",
+              "description": "ส่งข้อมูลการสแกน คำตอบจากแบบฟอร์ม และการเปลี่ยนแปลงของโค้ดไปยังเครื่องมือของคุณเอง"
+            },
+            "pixels": {
+              "title": "พิกเซลติดตามผล",
+              "description": "Google Analytics, Tag Manager, Meta, TikTok และ LinkedIn บนหน้าเว็บที่โฮสต์",
+              "descriptionWithoutTagManager": "Google Analytics, Meta, TikTok และ LinkedIn บนหน้าเว็บที่โฮสต์"
+            },
+            "domains": {
+              "title": "โดเมนที่กำหนดเอง",
+              "description": "ให้ลิงก์สั้นของ QR Code แบบไดนามิกใช้โดเมนของคุณเอง"
+            },
+            "assistants": {
+              "title": "ผู้ช่วย AI",
+              "description": "สร้าง QR Code จาก Claude, ChatGPT, Cursor และอื่นๆ ผ่าน MCP"
+            }
+          }
         },
         "loading": {
           "integrations": "การเชื่อมต่อ",
           "connectThirdPartyServicesTo": "เชื่อมต่อบริการของบุคคลที่สามเพื่อเพิ่มประสิทธิภาพให้ QR Code ของคุณ"
+        },
+        "categories": {
+          "analytics": "การวิเคราะห์",
+          "storage": "พื้นที่จัดเก็บ",
+          "assets": "แอสเซต",
+          "marketing": "การตลาด",
+          "crm": "CRM",
+          "communication": "การสื่อสาร"
+        },
+        "capabilityKinds": {
+          "manualUrlParser": "URL แบบกรอกเอง",
+          "shortLinkProvider": "ลิงก์สั้น",
+          "qrContentSource": "แหล่งที่มา QR",
+          "assetPicker": "ตัวเลือกไฟล์",
+          "eventSink": "ส่งข้อมูลออก"
         }
       },
       "notifications": {
@@ -6741,6 +6921,10 @@
           "exempt": "ขีดจำกัดการสร้างนับโค้ดที่ใช้งานอยู่ทั้งหมด {active, number} โค้ด ({active, number} จาก {limit, number}) เฉพาะ {counted, number} โค้ดที่สร้างตั้งแต่ {date} เท่านั้นที่ถูกแช่แข็งได้และแสดงอยู่ที่นี่ ส่วน {always, number} โค้ดที่สร้างก่อนหน้านั้นจะถูกเก็บไว้เสมอ",
           "howItWorks": "วิธีการทำงาน",
           "dropsAll": "คุณเอาโค้ดออกจากชุดที่เก็บไว้ได้สูงสุด {limit, number} โค้ดภายใน {cooldown, number} วันข้างหน้า และโค้ดที่เอาออกแล้วจะเก็บไว้ใหม่ไม่ได้เป็นเวลา {cooldown, number} วัน"
+        },
+        "useOrganizeAction": {
+          "upgrade": "อัปเกรด",
+          "undo": "เลิกทำ"
         }
       },
       "files": {
@@ -6912,7 +7096,8 @@
           "samplesStillOnPage": "{count, plural, other {ยังมีตัวอย่าง # รายการอยู่บนหน้านี้}} ผู้เข้าชมจะไม่เห็นลิงก์ตัวอย่าง แต่จะเห็นข้อความและรูปภาพตัวอย่าง",
           "editPage": "แก้ไขหน้า",
           "shortLinkCopied": "คัดลอกลิงก์สั้นแล้ว",
-          "couldntCopyTheLink": "คัดลอกลิงก์ไม่สำเร็จ"
+          "couldntCopyTheLink": "คัดลอกลิงก์ไม่สำเร็จ",
+          "meterNote": "หน้าเว็บของแพลน ฟรี และ Pro จะมีส่วนท้ายเล็ก ๆ ว่า \"Made with QRdx\" ส่วนแพลน Business จะไม่มี หน้าเว็บที่มีอยู่แล้วยังใช้งานได้ตามปกติในทุกแพลน"
         },
         "pagesSelection": {
           "countSelected": "เลือกแล้ว {count, number} รายการ",
@@ -6940,6 +7125,22 @@
           "upload": "ไฟล์ขนาดสูงสุด {free} ในแผนฟรี และ {pro} ในแผน Pro",
           "published": "แผนฟรีสร้างได้ {pages, plural, other {# หน้า}} และอัปโหลดไฟล์ได้สูงสุด {free} ส่วนแผน Pro ไม่จำกัดจำนวนหน้าและอัปโหลดไฟล์ได้สูงสุด {pro}",
           "seePro": "ดูแผน Pro"
+        },
+        "brandingSection": {
+          "title": "แบรนด์",
+          "footerLabel": "ไม่มีส่วนท้ายของ QRdx (Business)",
+          "footerHintOff": "หน้าเว็บของคุณไม่มีส่วนท้ายของ QRdx",
+          "footerHintBadge": "หน้าเว็บของแพลน ฟรี และ Pro จะมีลิงก์เล็ก ๆ \"Made with QRdx\" ที่ด้านล่าง",
+          "footerHintKept": "คงไว้ในแพลน Pro ของคุณ เพราะการสมัครสมาชิกเริ่มต้นก่อนที่ส่วนนี้จะเป็นของแพลน Business",
+          "removeFooter": "ลบส่วนท้ายด้วยแพลน Business"
+        },
+        "whiteLabel": {
+          "label": "White-label (Business)",
+          "hint": "ใช้โลโก้ของคุณเป็นไอคอนบนเบราว์เซอร์และชื่อที่แชร์ โดยไม่มีแบรนด์ QRdx ที่ใดเลย แต่ลิงก์รายงานการละเมิดแบบเป็นกลางจะยังคงอยู่เสมอ",
+          "upgrade": "White-label ด้วยแพลน Business",
+          "cssLabel": "CSS แบบกำหนดเอง",
+          "cssHelp": "สไตล์จะมีผลเฉพาะภายในหน้าเว็บของคุณ กำหนดเป้าหมายบล็อกด้วย <code>{pattern}</code> (เช่น <code>{example}</code>) ไม่สามารถโหลดรูปภาพ ฟอนต์ และไฟล์อื่น ๆ จาก CSS ได้",
+          "cssUpgrade": "อัปเกรดเป็น Business เพื่อใช้ CSS แบบกำหนดเอง"
         }
       },
       "settings": {
@@ -7036,7 +7237,10 @@
               "endsOn": "สิ้นสุดวันที่ {date}",
               "whenItEnds": "เมื่อสิ้นสุด QR Code ของคุณจะยังคงเปลี่ยนเส้นทางต่อไป และสิ่งใหม่ ๆ จะนับรวมในขีดจำกัดของแพ็กเกจฟรีอีกครั้ง ตั้งแต่ {freezeFromDate} หากคุณมี QR Code ที่ใช้งานอยู่มากกว่าที่แพ็กเกจฟรีรวมไว้เมื่อสิ้นสุด จะแก้ไขและวัดผลได้เฉพาะตามจำนวนนั้น ส่วนที่เหลือจะถูกแช่แข็ง เช่นเดียวกับเมื่อแพ็กเกจแบบชำระเงินสิ้นสุดลง งานศิลป์ AI และแชต AI จะอยู่ที่โควตาของแพ็กเกจฟรีระหว่างช่วงทดลองใช้",
               "buyToKeep": "หากต้องการใช้ Pro ต่อหลังจากนั้น ซื้อได้ที่นี่"
-            }
+            },
+            "teamPlan": "แพลนของเวิร์กสเปซนี้มาจากการสมัครสมาชิกของเจ้าของหรือสมาชิกฝ่ายการเรียกเก็บเงิน",
+            "askToUpgrade": "ขอให้เจ้าของเวิร์กสเปซหรือสมาชิกฝ่ายการเรียกเก็บเงินอัปเกรด",
+            "staticFree": "QR Code แบบคงที่ของคุณใช้ฟรีและไม่มีวันหมดอายุ"
           }
         },
         "webhooks": {
@@ -7555,7 +7759,9 @@
       },
       "limitNotice": {
         "lineStatusMorePlanUsage": "{line}. {status}{more}. แพลนและการใช้งาน",
-        "labelUsed": "ใช้ {label} แล้ว"
+        "labelUsed": "ใช้ {label} แล้ว",
+        "line": "{label}: {value}",
+        "moreLimits": "{count, plural, other {อีก # ขีดจำกัด}}"
       },
       "mobileNav": {
         "navigation": "การนำทาง",
@@ -7655,7 +7861,9 @@
         "teamMembers": "สมาชิกทีม",
         "settings": "การตั้งค่า",
         "switchWorkspaceNowName": "สลับเวิร์กสเปซ (ตอนนี้คือ {name})",
-        "moreWorkspacesArePartOf": "เวิร์กสเปซเพิ่มเติมรวมอยู่ในแพลน {pro} และ {business}"
+        "moreWorkspacesArePartOf": "เวิร์กสเปซเพิ่มเติมรวมอยู่ในแพลน {pro} และ {business}",
+        "planName": "แพ็กเกจ {planName}",
+        "workspace": "เวิร์กสเปซ"
       }
     },
     "invite": {
@@ -8881,14 +9089,16 @@
       "pickDomain": "เลือกโดเมน",
       "connectFirst": "เชื่อมต่อบัญชีก่อน",
       "domainNotFound": "โดเมนนี้ไม่อยู่ในบัญชีของคุณ",
-      "domainNotSaved": "บันทึกโดเมนไม่ได้ ลองอีกครั้ง"
+      "domainNotSaved": "บันทึกโดเมนไม่ได้ ลองอีกครั้ง",
+      "noApiKeys": "การเชื่อมต่อนี้ไม่ใช้ API key"
     },
     "slackBot": {
       "unavailable": "บอท QRdx สำหรับ Slack ยังใช้งานที่นี่ไม่ได้",
       "signedOut": "เข้าสู่ระบบเพื่อเปลี่ยนการตั้งค่านี้",
       "notAvailableYet": "ยังไม่พร้อมให้ใช้งาน",
       "rateLimited": "ลองหลายครั้งเกินไป รอสักครู่",
-      "failed": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+      "failed": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
+      "nothingToUnlink": "ไม่มีรายการที่ต้องยกเลิกการเชื่อมโยง"
     },
     "oauthApps": {
       "signedOut": "ลงชื่อเข้าใช้เพื่อจัดการแอป OAuth",

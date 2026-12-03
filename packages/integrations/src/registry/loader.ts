@@ -7,6 +7,7 @@ import { dubIntegration } from "../integrations/dub/config";
 import { googleDriveIntegration } from "../integrations/google-drive/config";
 import { googleSheetsIntegration } from "../integrations/google-sheets/config";
 import { hubspotIntegration } from "../integrations/hubspot/config";
+import { klaviyoIntegration } from "../integrations/klaviyo/config";
 import { mailchimpIntegration } from "../integrations/mailchimp/config";
 import { notionIntegration } from "../integrations/notion/config";
 import { oneDriveIntegration } from "../integrations/onedrive/config";
@@ -88,6 +89,7 @@ export function registerAllIntegrations(): void {
   registry.register(googleSheetsIntegration);
   registry.register(slackIntegration);
   registry.register(hubspotIntegration);
+  registry.register(klaviyoIntegration);
   registry.register(mailchimpIntegration);
   registry.register(pipedriveIntegration);
   registry.register(segmentIntegration);
@@ -160,6 +162,10 @@ export const INTEGRATION_ENV_VARS: Record<string, IntegrationEnvVars> = {
   hubspot: {
     clientId: "HUBSPOT_CLIENT_ID",
     clientSecret: "HUBSPOT_CLIENT_SECRET",
+  },
+  klaviyo: {
+    clientId: "KLAVIYO_CLIENT_ID",
+    clientSecret: "KLAVIYO_CLIENT_SECRET",
   },
   mailchimp: {
     clientId: "MAILCHIMP_CLIENT_ID",
