@@ -5,7 +5,13 @@
 
 /** How far apart (0–255, any channel) two pixels may be and still match. */
 const CHANNEL_TOLERANCE = 64;
-/** The share of pixels allowed to differ (anti-aliasing along edges). */
+/**
+ * The share of pixels allowed to differ (anti-aliasing along edges). It's
+ * loose: at 320 pixels across, 0.5% is 512 pixels, room for a few whole
+ * modules (about 7 on a version 4 code, 16 on a version 9). So this catches a
+ * flattener that draws a pattern wrong, which changes far more than that, not
+ * one stray module; the per-pattern tests in test/vector.test.ts cover those.
+ */
 const DIFFERING_LIMIT = 0.005;
 const CHECK_WIDTH = 320;
 

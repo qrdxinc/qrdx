@@ -3,7 +3,10 @@
 // user's own API key in the Authorization header. No cookie is involved
 // (`*` never lets a browser send one), so any origin may read the answer;
 // the key is what grants access. Errors carry the headers too, so the add-on
-// can tell a wrong key (401) from a network failure.
+// can tell a wrong key (401) or a failure on our side (500) from a network
+// failure: a handler that throws is answered here, logged, with the headers.
+
+import { handleError } from "@/lib/error-response";
 
 export const THEMES_CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -18,7 +21,12 @@ export function withThemesCors<R extends Request, A extends unknown[]>(
   handler: (req: R, ...rest: A) => Promise<Response>,
 ): (req: R, ...rest: A) => Promise<Response> {
   return async (req, ...rest) => {
-    const response = await handler(req, ...rest);
+    let response: Response;
+    try {
+      response = await handler(req, ...rest);
+    } catch (error) {
+      response = handleError(error, { route: new URL(req.url).pathname });
+    }
     const headers = new Headers(response.headers);
     for (const [key, value] of Object.entries(THEMES_CORS)) {
       headers.set(key, value);

@@ -97,6 +97,16 @@ describe("Wi-Fi", () => {
     ).toBe("WIFI:T:nopass;S:Lobby;H:true;;");
   });
 
+  it("keeps the network name exactly as typed, spaces included", () => {
+    expect(data("wifi", { ssid: " Cafe Guest ", password: "longenough" })).toBe(
+      "WIFI:T:WPA;S: Cafe Guest ;P:longenough;;"
+    );
+    expect(problem("wifi", { ssid: "   ", password: "longenough" })).toEqual({
+      field: "ssid",
+      message: "Enter the network name",
+    });
+  });
+
   it("checks the password for the security type", () => {
     expect(problem("wifi", { ssid: "Home", password: "short" })).toEqual({
       field: "password",

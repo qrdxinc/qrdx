@@ -3,7 +3,10 @@
 // development and screenshots only: scripts/harness.mjs builds it into
 // harness-dist/, never into dist/, and Adobe Express never loads it.
 //
-//   ?theme=dark   Adobe Express's dark theme
+//   ?theme=dark       Adobe Express's dark theme
+//   ?themes=broken    adds a saved theme this add-on's qrdx can't draw (a
+//                     finish from a newer editor), to see the panel survive
+//   ?crash=once       the panel crashes until "Start over" is clicked
 //
 // Saved themes come from a fake of GET https://api.qrdx.dev/v1/themes that
 // answers any well-formed key with the sample themes below. Each insert
@@ -17,6 +20,7 @@ import { prepareZXingModule, readBarcodes } from "zxing-wasm/reader";
 import { API_URL, isApiKeyFormat, type SavedTheme } from "../src/core/themes";
 import { type VectorArt, vectorToSvg } from "../src/core/vector";
 import { App } from "../src/ui/app";
+import { PanelBoundary } from "../src/ui/boundary";
 import type { Host } from "../src/ui/host";
 import "../src/ui/styles.css";
 
@@ -68,6 +72,21 @@ const SAMPLE_THEMES: SavedTheme[] = [
     },
   },
 ];
+
+/** A theme saved by a newer editor, with a finish this qrdx doesn't know. */
+const BROKEN_THEME = {
+  id: "sample-broken",
+  name: "Sample: newer editor",
+  style: { margin: 4, finish: "finish-from-the-future" },
+} as unknown as SavedTheme;
+
+const params = new URLSearchParams(location.search);
+// ?crash=once: the panel crashes until "Start over" forgets a choice
+let crashPending = params.get("crash") === "once";
+const themes =
+  params.get("themes") === "broken"
+    ? [...SAMPLE_THEMES, BROKEN_THEME]
+    : SAMPLE_THEMES;
 
 interface Reading {
   form: string;
@@ -124,7 +143,7 @@ window.fetch = (input, init) => {
     );
     return Promise.resolve(
       isApiKeyFormat(key)
-        ? json(200, { data: SAMPLE_THEMES })
+        ? json(200, { data: themes })
         : json(401, { error: "invalid_token" })
     );
   }
@@ -215,6 +234,8 @@ const host: Host = {
     },
     remove: (key) => {
       storage.delete(key);
+      // "Start over" forgets choices: that clears ?crash=once too
+      crashPending = false;
       return Promise.resolve();
     },
   },
@@ -254,8 +275,19 @@ const host: Host = {
 
 const container = document.getElementById("root");
 if (!container) throw new Error("The harness page has no #root element.");
+/** Throws while ?crash=once is waiting for "Start over" (see `storage`). */
+function CrashOnce() {
+  if (crashPending) {
+    throw new Error("a test crash from the harness (?crash=once)");
+  }
+  return null;
+}
+
 createRoot(container).render(
   <StrictMode>
-    <App host={host} />
+    <PanelBoundary storage={host.storage}>
+      <CrashOnce />
+      <App host={host} />
+    </PanelBoundary>
   </StrictMode>
 );

@@ -93,6 +93,7 @@ vi.mock("@/lib/shared", () => ({ logError: () => {} }));
 const scansRoute = await import("@/app/api/v1/codes/[id]/scans/route");
 const themesRoute = await import("@/app/api/v1/themes/route");
 const themeRoute = await import("@/app/api/v1/themes/[themeId]/route");
+const themesCors = await import("@/app/api/v1/themes/_lib/cors");
 
 const ORIGIN = "http://localhost:3000";
 const NOW = new Date("2026-11-01T12:00:00Z");
@@ -428,5 +429,21 @@ describe("GET /v1/themes", () => {
         null,
       );
     }
+  });
+
+  it("answers a handler that throws with a 500 the browser app can read", async () => {
+    // Without the headers, the add-on would see a network failure and tell
+    // the user to check their connection.
+    const failing = themesCors.withThemesCors(async (_req: Request) => {
+      throw new Error("database unreachable");
+    });
+    const response = await failing(
+      new Request("https://api.qrdx.dev/v1/themes"),
+    );
+    expect(response.status).toBe(500);
+    expect(response.headers.get("access-control-allow-origin")).toBe("*");
+    const body = await response.json();
+    expect(body).toMatchObject({ code: "INTERNAL_ERROR", status: 500 });
+    expect(JSON.stringify(body)).not.toContain("database unreachable");
   });
 });

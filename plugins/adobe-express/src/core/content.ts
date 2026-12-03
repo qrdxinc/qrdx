@@ -165,7 +165,7 @@ function wifiProblem(
   ssid: string,
   password: string
 ): Payload | null {
-  if (!ssid) return problem("ssid", "Enter the network name");
+  if (!ssid.trim()) return problem("ssid", "Enter the network name");
   if (utf8Length(ssid) > 32) {
     return problem("ssid", "A network name is at most 32 bytes long");
   }
@@ -186,8 +186,9 @@ function wifiProblem(
 }
 
 function wifiPayload(fields: ContentFields): Payload {
-  const ssid = (fields.ssid ?? "").trim();
-  // A password's spaces count, so it isn't trimmed.
+  // A network name's spaces count, as a password's do: a phone looks for
+  // the name exactly as written, so neither is trimmed.
+  const ssid = fields.ssid ?? "";
   const password = fields.password ?? "";
   const security =
     WIFI_SECURITY.find((option) => option.id === fields.security)?.id ?? "WPA";
@@ -199,7 +200,7 @@ function wifiPayload(fields: ContentFields): Payload {
   return {
     ok: true,
     data: `WIFI:${parts.join(";")};;`,
-    description: `QR code to join the Wi-Fi network ${ssid}`,
+    description: `QR code to join the Wi-Fi network ${ssid.trim()}`,
   };
 }
 

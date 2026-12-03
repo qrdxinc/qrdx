@@ -280,6 +280,7 @@ textarea {
 }
 
 .tile svg,
+.tile img,
 .thumb-missing {
   display: block;
   width: 40px;

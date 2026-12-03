@@ -52,7 +52,8 @@ const THUMB_VALUE = "https://qrdx.dev";
 const THUMB_SIZE = 48;
 const SCAN_DELAY_MS = 400;
 
-const STORAGE = {
+/** What the panel remembers between opens, by storage key. */
+export const STORAGE = {
   contentType: "contentType",
   style: "style",
   size: "size",
@@ -149,20 +150,32 @@ const PresetThumb = memo(function PresetThumb({
 });
 
 const ThemeThumb = memo(function ThemeThumb({ theme }: { theme: SavedTheme }) {
-  // Thumbnails leave logos out: they'd each load an image for 48 pixels.
-  const props = { ...themeProps(THUMB_VALUE, theme.style), hideLogo: true };
-  try {
-    return (
-      <QRCodeSVG
-        {...props}
-        aria-hidden="true"
-        focusable="false"
-        size={THUMB_SIZE}
-      />
-    );
-  } catch {
-    return <span aria-hidden="true" className="thumb-missing" />;
-  }
+  // Drawn to a string here, not with <QRCodeSVG>: a theme saved by a newer
+  // editor can hold a style this add-on's qrdx can't draw, and qrdx throws
+  // while drawing. Inside a render that would take the whole panel down,
+  // on every open; here it costs one thumbnail.
+  const markup = useMemo(() => {
+    try {
+      // Thumbnails leave logos out: they'd each load an image for 48 pixels.
+      return designMarkup({
+        ...themeProps(THUMB_VALUE, theme.style),
+        hideLogo: true,
+        size: THUMB_SIZE,
+      });
+    } catch (error) {
+      console.error(`[QRdx] Couldn't draw the theme "${theme.name}"`, error);
+      return null;
+    }
+  }, [theme]);
+  if (!markup) return <span aria-hidden="true" className="thumb-missing" />;
+  return (
+    <img
+      alt=""
+      height={THUMB_SIZE}
+      src={svgDataUrl(markup)}
+      width={THUMB_SIZE}
+    />
+  );
 });
 
 function StylePicker({
@@ -792,7 +805,14 @@ export function App({ host }: { host: Host }) {
   else if (payload && !payload.ok && edited) previewMessage = payload.message;
   else if (size === null) previewMessage = "Enter a size to see your code.";
   else if (logoPending) previewMessage = "Loading the theme's logo…";
-  else if (drawError) previewMessage = `Couldn't draw this code: ${drawError}`;
+  // A theme that won't draw was most likely saved by a newer editor; the
+  // engine's own words are in the console
+  else if (drawError && choice.kind === "theme") {
+    previewMessage =
+      "This theme uses something this version of the add-on can't draw yet. Pick another theme, or a style.";
+  } else if (drawError) {
+    previewMessage = `Couldn't draw this code: ${drawError}`;
+  }
 
   return (
     <main className="app">

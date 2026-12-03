@@ -44,8 +44,9 @@ export async function renderPng(
   }
 }
 
-export function scanScore(props: QRCodeProps): Promise<ScanScoreResult> {
-  return getScanScore(resolveQRCodeProps(props));
+// async, so a design qrdx can't draw rejects rather than throwing in an effect
+export async function scanScore(props: QRCodeProps): Promise<ScanScoreResult> {
+  return await getScanScore(resolveQRCodeProps(props));
 }
 
 function readAsDataUrl(blob: Blob): Promise<string> {

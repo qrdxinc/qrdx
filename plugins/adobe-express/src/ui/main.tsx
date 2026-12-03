@@ -5,6 +5,7 @@ import addOnUISdk from "https://new.express.adobe.com/static/add-on-sdk/sdk.js";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app";
+import { PanelBoundary } from "./boundary";
 import { adobeHost } from "./host";
 import "./styles.css";
 
@@ -16,7 +17,9 @@ async function start() {
     const host = await adobeHost(addOnUISdk);
     createRoot(container).render(
       <StrictMode>
-        <App host={host} />
+        <PanelBoundary storage={host.storage}>
+          <App host={host} />
+        </PanelBoundary>
       </StrictMode>
     );
   } catch (error) {
