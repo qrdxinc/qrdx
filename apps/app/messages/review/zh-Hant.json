@@ -17215,6 +17215,10 @@
     "source": "8aed7be94052",
     "status": "machine"
   },
+  "app.settings.integrations.availability.noLongerAvailable": {
+    "source": "4bc7f76d36ad",
+    "status": "machine"
+  },
   "app.settings.notifications.workspaceNotifications.emailToEmail": {
     "source": "6e65ef44017d",
     "status": "machine"

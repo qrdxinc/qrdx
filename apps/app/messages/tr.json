@@ -5391,6 +5391,9 @@
           "qrContentSource": "QR kaynağı",
           "assetPicker": "Varlık seçici",
           "eventSink": "Veri çıkışı"
+        },
+        "availability": {
+          "noLongerAvailable": "Artık kullanılamıyor"
         }
       },
       "notifications": {

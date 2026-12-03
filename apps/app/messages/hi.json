@@ -5391,6 +5391,9 @@
           "qrContentSource": "QR सोर्स",
           "assetPicker": "एसेट पिकर",
           "eventSink": "डेटा आउट"
+        },
+        "availability": {
+          "noLongerAvailable": "अब उपलब्ध नहीं है"
         }
       },
       "notifications": {

@@ -5391,6 +5391,9 @@
           "qrContentSource": "Fuente de QR",
           "assetPicker": "Selector de activos",
           "eventSink": "Salida de datos"
+        },
+        "availability": {
+          "noLongerAvailable": "Ya no está disponible"
         }
       },
       "notifications": {

@@ -5391,6 +5391,9 @@
           "qrContentSource": "QR 碼來源",
           "assetPicker": "素材選取器",
           "eventSink": "資料輸出"
+        },
+        "availability": {
+          "noLongerAvailable": "已不再提供"
         }
       },
       "notifications": {

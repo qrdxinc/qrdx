@@ -5391,6 +5391,9 @@
           "qrContentSource": "QR-bron",
           "assetPicker": "Bestandskiezer",
           "eventSink": "Data-export"
+        },
+        "availability": {
+          "noLongerAvailable": "Niet meer beschikbaar"
         }
       },
       "notifications": {

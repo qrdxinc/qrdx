@@ -12,7 +12,7 @@ import { ArrowRight, SearchNormal1 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { NoLongerAvailableBadge } from "@/components/needs-setup";
+import { NoLongerAvailableBadge } from "@/components/no-longer-available-badge";
 import {
   IntegrationLogo,
   logoForIntegration,
