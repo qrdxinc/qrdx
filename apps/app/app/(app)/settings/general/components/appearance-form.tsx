@@ -100,8 +100,9 @@ export function AppearanceForm() {
                   </div>
                 )}
 
-                {/* Theme preview */}
-                <div className="aspect-video border border-border bg-muted">
+                {/* Theme preview: a drawing of the app, sidebar first, so it
+                    mirrors right to left like the app */}
+                <div className="aspect-video border border-border bg-muted rtl:-scale-x-100">
                   <Icon />
                 </div>
 
