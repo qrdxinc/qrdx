@@ -166,9 +166,11 @@
     direction: rtl;
   }
 
-  /* Inline SVG (QR codes, frames, charts) places its text with
-     text-anchor start/end, which right to left would swap. */
-  svg:dir(rtl) {
+  /* Text in inline SVG (frames' labels, charts) is placed with text-anchor
+     start/end from x positions worked out left to right, which right to
+     left would swap. Only the text: an icon's own ms-* or me-* follows its
+     element's direction, so the svg itself keeps the page's. */
+  svg :is(text, tspan, textPath):dir(rtl) {
     direction: ltr;
   }
 }
