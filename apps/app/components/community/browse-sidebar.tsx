@@ -28,7 +28,7 @@ import { GRID_GAPS } from "./card-layout";
 export const GALLERY_GRID = `grid ${GRID_GAPS} sm:grid-cols-2 xl:grid-cols-3`;
 
 const ROW =
-  "flex w-full items-center justify-between gap-3 rounded-md px-3 py-1.5 text-left text-sm transition-colors";
+  "flex w-full items-center justify-between gap-3 rounded-md px-3 py-1.5 text-start text-sm transition-colors";
 const ROW_ACTIVE = "bg-foreground/10 text-foreground";
 const ROW_IDLE =
   "text-muted-foreground hover:bg-foreground/5 hover:text-foreground";

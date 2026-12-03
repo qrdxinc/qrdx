@@ -46,7 +46,7 @@ export function PlanActions({
         )}
       </div>
       {preview && (
-        <p className="text-muted-foreground max-w-sm text-xs text-pretty sm:text-right">
+        <p className="text-muted-foreground max-w-sm text-xs text-pretty sm:text-end">
           {preview.note}
         </p>
       )}

@@ -483,7 +483,7 @@ export function AIArtStudio({ configured, allowances }: AIArtStudioProps) {
             })}
           >
             {t("openInPlayground")}
-            <ArrowRight aria-hidden className="size-3.5" />
+            <ArrowRight aria-hidden className="size-3.5 rtl:-scale-x-100" />
           </LocaleLink>{" "}
           {t("toPaintItsContentDynamic")}
         </p>

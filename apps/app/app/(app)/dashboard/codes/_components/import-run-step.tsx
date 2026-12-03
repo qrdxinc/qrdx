@@ -274,7 +274,7 @@ export function RunStep({
       footer={
         <>
           <Button onClick={onBack} size="sm" variant="ghost">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("allProviders")}
           </Button>
           <div className="flex items-center gap-2">
@@ -349,7 +349,7 @@ export function RunStep({
             </div>
             <Button onClick={onRedirects} size="sm" variant="outline">
               {t("reviewUndo")}
-              <ArrowRight />
+              <ArrowRight className="rtl:-scale-x-100" />
             </Button>
           </div>
         )}
@@ -372,7 +372,7 @@ export function RunStep({
               </div>
               <Button onClick={onRedirects} size="sm" variant="outline">
                 {job.redirected > 0 ? t("manage") : t("reviewChanges")}
-                <ArrowRight />
+                <ArrowRight className="rtl:-scale-x-100" />
               </Button>
             </div>
           )}
@@ -406,7 +406,7 @@ export function RunStep({
                 ? t("oldProviderCodesLiveOnItsDomain")
                 : t("providerCodesLiveOnItsDomain", { name })}
             </p>
-            <ol className="list-decimal space-y-1 pl-5 text-sm">
+            <ol className="list-decimal space-y-1 ps-5 text-sm">
               {file.repointSteps.map((step) => (
                 <li key={step}>{step}</li>
               ))}

@@ -334,7 +334,7 @@ export function SignInPanel({
               </Button>
               {lastLoginMethod === provider.id && (
                 <Badge
-                  className="pointer-events-none absolute -top-2 right-3 px-1.5 py-0 text-[10px]"
+                  className="pointer-events-none absolute -top-2 inset-e-3 px-1.5 py-0 text-[10px]"
                   variant="secondary"
                 >
                   {t("lastUsed")}

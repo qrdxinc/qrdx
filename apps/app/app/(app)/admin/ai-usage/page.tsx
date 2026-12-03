@@ -42,7 +42,7 @@ export default async function AdminAiUsagePage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>User</TableHead>
-                  <TableHead className="text-right">Generations</TableHead>
+                  <TableHead className="text-end">Generations</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -56,7 +56,7 @@ export default async function AdminAiUsagePage() {
                         {row.email}
                       </Link>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">
                       {formatNumber(row.total)}
                     </TableCell>
                   </TableRow>
@@ -74,24 +74,22 @@ export default async function AdminAiUsagePage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Model</TableHead>
-                  <TableHead className="text-right">Requests</TableHead>
-                  <TableHead className="text-right">Prompt tokens</TableHead>
-                  <TableHead className="text-right">
-                    Completion tokens
-                  </TableHead>
+                  <TableHead className="text-end">Requests</TableHead>
+                  <TableHead className="text-end">Prompt tokens</TableHead>
+                  <TableHead className="text-end">Completion tokens</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {byModel.map((row) => (
                   <TableRow key={row.modelId}>
                     <TableCell>{row.modelId}</TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">
                       {formatNumber(row.total)}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">
                       {formatNumber(row.promptTokens)}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">
                       {formatNumber(row.completionTokens)}
                     </TableCell>
                   </TableRow>

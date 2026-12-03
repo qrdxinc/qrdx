@@ -13,7 +13,7 @@
  * card's ring; without it a card's top edge was cut off.
  */
 export const RAIL =
-  "no-scrollbar -mx-4 -mt-3 flex snap-x snap-mandatory scroll-pl-4 gap-5 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 sm:-mx-6 sm:scroll-pl-6 sm:px-6 md:gap-6 xl:gap-8";
+  "no-scrollbar -mx-4 -mt-3 flex snap-x snap-mandatory scroll-ps-4 gap-5 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 sm:-mx-6 sm:scroll-ps-6 sm:px-6 md:gap-6 xl:gap-8";
 
 /** A card's box in a row: about four and a half across a wide screen. */
 export const RAIL_CARD =
@@ -74,21 +74,22 @@ export const TYPE_CHIP =
 
 /**
  * Where a rank's numeral sits and how large it is: a little above the
- * middle of the design's box, with only its right edge tucked behind the
- * box. Ranked items leave room for it on their left. Its face, colours and
- * motion: ./rank-numeral.module.css and RankNumeral in ./item-card.tsx.
+ * middle of the design's box, with only its end edge (the right, left to
+ * right) tucked behind the box. Ranked items leave room for it at their
+ * start. Its face, colours and motion: ./rank-numeral.module.css and
+ * RankNumeral in ./item-card.tsx.
  */
 export const RANK_NUMERAL =
-  "pointer-events-none absolute top-[46%] right-[calc(100%-0.12em)] -translate-y-1/2 text-[5.5rem] leading-none font-black tracking-tighter select-none md:text-[7rem] xl:text-[8rem]";
+  "pointer-events-none absolute top-[46%] inset-e-[calc(100%-0.12em)] -translate-y-1/2 text-[5.5rem] leading-none font-black tracking-tighter select-none md:text-[7rem] xl:text-[8rem]";
 
 /**
- * The room a one-digit numeral needs on its item's left (RAIL_RANKED's
+ * The room a one-digit numeral needs at its item's start (RAIL_RANKED's
  * widths take it off, so keep the two in step).
  */
-export const RANK_ROOM = "pl-12 md:pl-16 xl:pl-[4.5rem]";
+export const RANK_ROOM = "ps-12 md:ps-16 xl:ps-[4.5rem]";
 
 /** The room "10" needs. */
-export const RANK_ROOM_WIDE = "pl-24 md:pl-[7.75rem] xl:pl-[8.75rem]";
+export const RANK_ROOM_WIDE = "ps-24 md:ps-[7.75rem] xl:ps-[8.75rem]";
 
 /**
  * The caption under it: the name with its saves on the right, then (on

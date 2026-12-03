@@ -16,6 +16,7 @@ import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { ChangelogPicture } from "@/components/changelog/changelog-picture";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { ChangelogItem } from "@/lib/changelog-feed";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 
 const DAY = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -91,7 +92,11 @@ export function WhatsNewModal({
           if (target.closest("pre, input, textarea, [contenteditable]")) return;
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();
-            step(event.key === "ArrowLeft" ? -1 : 1);
+            step(
+              readingArrow(event.key, event.currentTarget) === "ArrowLeft"
+                ? -1
+                : 1,
+            );
           }
         }}
         showCloseButton={false}
@@ -142,7 +147,7 @@ export function WhatsNewModal({
                     </>
                   )}
                 </p>
-                <DialogTitle className="mt-2 pr-8 text-xl leading-snug font-semibold tracking-tight text-balance">
+                <DialogTitle className="mt-2 pe-8 text-xl leading-snug font-semibold tracking-tight text-balance">
                   {shown.title}
                 </DialogTitle>
                 <DialogDescription className="mt-2 text-pretty">
@@ -175,7 +180,7 @@ export function WhatsNewModal({
                   size="icon"
                   variant="ghost"
                 >
-                  <ArrowLeft2 aria-hidden className="size-4" />
+                  <ArrowLeft2 aria-hidden className="size-4 rtl:-scale-x-100" />
                 </Button>
                 <span className="text-muted-foreground min-w-12 text-center text-xs tabular-nums">
                   {t("positionOfTotal", {
@@ -191,10 +196,13 @@ export function WhatsNewModal({
                   size="icon"
                   variant="ghost"
                 >
-                  <ArrowRight2 aria-hidden className="size-4" />
+                  <ArrowRight2
+                    aria-hidden
+                    className="size-4 rtl:-scale-x-100"
+                  />
                 </Button>
               </div>
-              <div className="ml-auto flex items-center gap-2">
+              <div className="ms-auto flex items-center gap-2">
                 <Button
                   asChild
                   size="sm"
@@ -216,7 +224,7 @@ export function WhatsNewModal({
 
             <DialogClose
               aria-label={t("close")}
-              className="bg-background/85 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-3 right-3 grid size-8 place-items-center rounded-full border shadow-xs outline-none backdrop-blur-sm transition-colors focus-visible:ring-[3px]"
+              className="bg-background/85 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-3 inset-e-3 grid size-8 place-items-center rounded-full border shadow-xs outline-none backdrop-blur-sm transition-colors focus-visible:ring-[3px]"
             >
               <Close aria-hidden className="size-4" />
             </DialogClose>

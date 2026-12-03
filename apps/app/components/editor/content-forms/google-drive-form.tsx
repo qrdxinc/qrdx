@@ -146,7 +146,7 @@ export function GoogleDriveForm() {
               type="button"
             >
               {isConnecting && (
-                <ModuleOrbit aria-hidden className="mr-2 size-3.5" />
+                <ModuleOrbit aria-hidden className="me-2 size-3.5" />
               )}
               {t("connectGoogleDrive")}
             </Button>
@@ -184,9 +184,9 @@ export function GoogleDriveForm() {
         <div className="space-y-3 rounded-xl border bg-card p-3">
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="absolute inset-s-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                className="pl-9"
+                className="ps-9"
                 onChange={(event) => setSearchTerm(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
@@ -223,7 +223,7 @@ export function GoogleDriveForm() {
 
                 return (
                   <button
-                    className={`flex w-full items-center gap-3 rounded-lg border p-3 text-left text-sm transition-colors hover:bg-accent ${
+                    className={`flex w-full items-center gap-3 rounded-lg border p-3 text-start text-sm transition-colors hover:bg-accent ${
                       isSelected
                         ? "border-primary bg-primary/5"
                         : "bg-background"

@@ -112,7 +112,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
                 )}
               </div>
               {day.ranges.map((range, rangeIndex) => (
-                <div className="flex items-center gap-2 pl-10" key={rangeIndex}>
+                <div className="flex items-center gap-2 ps-10" key={rangeIndex}>
                   <Input
                     aria-label={`${name} opens`}
                     className="h-8"
@@ -162,7 +162,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
               ))}
               {open && day.ranges.length < 3 && (
                 <Button
-                  className="ml-8 h-7"
+                  className="ms-8 h-7"
                   onClick={() =>
                     setDay(index, {
                       ranges: [

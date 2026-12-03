@@ -40,7 +40,7 @@ export function ChatImagePreview({
             {...props}
           />
 
-          <div className="bg-accent/75 text-accent-foreground border-border/50! absolute right-2 bottom-2 z-1 flex items-center justify-end rounded-lg border p-1 opacity-0 backdrop-blur transition-opacity group-hover/preview:opacity-100">
+          <div className="bg-accent/75 text-accent-foreground border-border/50! absolute inset-e-2 bottom-2 z-1 flex items-center justify-end rounded-lg border p-1 opacity-0 backdrop-blur transition-opacity group-hover/preview:opacity-100">
             <ImageIcon className="size-3.5" />
           </div>
         </div>

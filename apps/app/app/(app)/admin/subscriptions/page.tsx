@@ -129,7 +129,7 @@ export default async function AdminSubscriptionsPage({
                     {row.status}
                   </Badge>
                   {row.cancelAtPeriodEnd && (
-                    <span className="text-muted-foreground ml-2 text-xs">
+                    <span className="text-muted-foreground ms-2 text-xs">
                       cancels at period end
                     </span>
                   )}

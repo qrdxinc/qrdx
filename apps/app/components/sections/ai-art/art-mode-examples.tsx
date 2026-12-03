@@ -37,7 +37,7 @@ export async function ArtModeExamples({ locale }: { locale: Locale }) {
                   width={512}
                 />
                 <Badge
-                  className="absolute top-2 left-2 bg-background/85 backdrop-blur-sm"
+                  className="absolute top-2 inset-s-2 bg-background/85 backdrop-blur-sm"
                   variant="outline"
                 >
                   {t(example.mode === "scene" ? "scene" : "photo")}

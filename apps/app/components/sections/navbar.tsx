@@ -123,7 +123,7 @@ export function Navbar() {
               aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
               aria-expanded={menuOpen}
               aria-controls={menuId}
-              className="-mr-1.5 grid size-9 place-items-center rounded-full text-foreground/70 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              className="-me-1.5 grid size-9 place-items-center rounded-full text-foreground/70 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
             >
               {menuOpen ? (
                 <Close aria-hidden className="size-5" />

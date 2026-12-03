@@ -93,11 +93,11 @@ export function AIArtPresetGallery({
       <div className="relative">
         <SearchNormal1
           aria-hidden
-          className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+          className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-3 size-4 -translate-y-1/2"
         />
         <Input
           aria-label={t("searchStyles")}
-          className="pl-9"
+          className="ps-9"
           disabled={disabled}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -112,7 +112,7 @@ export function AIArtPresetGallery({
 
       <div
         aria-label={t("styleCategories")}
-        className="-mx-1 flex gap-1 overflow-x-auto px-1 [mask-image:linear-gradient(to_right,transparent,black_8px,black_calc(100%-24px),transparent)] [scrollbar-width:none]"
+        className="-mx-1 flex gap-1 overflow-x-auto px-1 [mask-image:linear-gradient(to_right,transparent,black_8px,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,transparent,black_8px,black_calc(100%-24px),transparent)] [scrollbar-width:none]"
         role="toolbar"
       >
         {TABS.map(({ id, label: name }) => {
@@ -227,7 +227,7 @@ function PresetTile({
     <button
       aria-pressed={active}
       className={cn(
-        "bg-background hover:border-foreground/30 flex min-w-0 flex-col overflow-hidden rounded-lg border text-left transition-colors disabled:pointer-events-none disabled:opacity-50",
+        "bg-background hover:border-foreground/30 flex min-w-0 flex-col overflow-hidden rounded-lg border text-start transition-colors disabled:pointer-events-none disabled:opacity-50",
         active && "border-foreground ring-foreground/15 ring-2",
       )}
       disabled={disabled}

@@ -154,7 +154,7 @@ export function FileStep({
       footer={
         <>
           <Button onClick={onBack} size="sm" variant="ghost">
-            <ArrowLeft />
+            <ArrowLeft className="rtl:-scale-x-100" />
             {t("allProviders")}
           </Button>
           <Button
@@ -164,7 +164,7 @@ export function FileStep({
             {links.length > 0
               ? t("previewRows", { count: links.length })
               : t("previewImport")}
-            <ArrowRight />
+            <ArrowRight className="rtl:-scale-x-100" />
           </Button>
         </>
       }
@@ -202,7 +202,7 @@ export function FileStep({
               </SelectContent>
             </Select>
           </div>
-          <ol className="text-muted-foreground list-decimal space-y-1 pl-5 text-sm">
+          <ol className="text-muted-foreground list-decimal space-y-1 ps-5 text-sm">
             {info.exportSteps.map((step) => (
               <li key={step}>{step}</li>
             ))}
@@ -302,7 +302,7 @@ export function FileStep({
                         <SelectItem key={index} value={String(index)}>
                           {header}
                           {sample[0]?.[index] ? (
-                            <span className="text-muted-foreground ml-1.5 max-w-40 truncate">
+                            <span className="text-muted-foreground ms-1.5 max-w-40 truncate">
                               {sample[0][index]}
                             </span>
                           ) : null}

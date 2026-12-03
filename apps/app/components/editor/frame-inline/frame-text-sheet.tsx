@@ -106,7 +106,7 @@ export function FrameTextSheet({
         }}
         side="bottom"
       >
-        <div className="px-4 pt-4 pr-12 pb-2">
+        <div className="px-4 pt-4 pe-12 pb-2">
           <SheetTitle className="text-sm">{t("editFrameText")}</SheetTitle>
           <SheetDescription className="sr-only">
             {t("changesShowOnTheCode")}
@@ -160,7 +160,7 @@ export function FrameTextSheet({
                   <button
                     aria-expanded={color === item.id}
                     className={cn(
-                      "flex h-10 items-center gap-2 rounded-lg px-3 text-left text-xs font-medium transition-[background-color,box-shadow] outline-none",
+                      "flex h-10 items-center gap-2 rounded-lg px-3 text-start text-xs font-medium transition-[background-color,box-shadow] outline-none",
                       "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px] aria-expanded:bg-foreground/5 aria-expanded:ring-2 aria-expanded:ring-foreground",
                     )}
                     key={item.id}

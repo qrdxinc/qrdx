@@ -162,9 +162,9 @@ const ThemeCycleButton: React.FC<ThemeCycleButtonProps> = ({
           {...props}
         >
           {direction === "prev" ? (
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
           ) : (
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
           )}
         </Button>
       </TooltipTrigger>
@@ -396,7 +396,7 @@ const ThemePresetSelect: React.FC<ThemePresetSelectProps> = ({
                       />
                     </div>
                   )}
-                <span className="truncate text-left font-medium capitalize">
+                <span className="truncate text-start font-medium capitalize">
                   {(isShuffleId(currentPreset) &&
                     getPresetLabel(currentPreset)) ||
                     presets[currentPresetName || "default"]?.label ||

@@ -10,7 +10,7 @@ export default function BarcodeDetailLoading() {
   return (
     <LoadingRegion>
       <div className="space-y-4">
-        <Skeleton className="-ml-2 h-8 w-28" />
+        <Skeleton className="-ms-2 h-8 w-28" />
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1 space-y-1">
             <Skeleton className="h-8 w-64 max-w-full" />

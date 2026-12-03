@@ -84,7 +84,7 @@ export function AuthFrame({
               className="relative h-(--box-h) w-(--box-w) overflow-hidden dark:h-(--ink-h) dark:w-(--ink-w)"
               style={CODE_BOX}
             >
-              <div className="absolute top-0 left-0 dark:-top-(--ink-y) dark:-left-(--ink-x)">
+              <div className="absolute top-0 inset-s-0 dark:-top-(--ink-y) dark:-inset-s-(--ink-x)">
                 <AsciiFrames
                   className="dark:text-neutral-950"
                   source={source}

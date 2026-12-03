@@ -169,7 +169,7 @@ export function HaloControl({
               >
                 <span aria-hidden="true" className="flex items-center gap-1">
                   <SwatchDot background={halo.color} className="size-4" />
-                  <ArrowRight className="text-muted-foreground size-3" />
+                  <ArrowRight className="text-muted-foreground size-3 rtl:-scale-x-100" />
                   <SwatchDot background={drawn} className="size-4" />
                 </span>
                 <span className="text-muted-foreground text-pretty">

@@ -68,11 +68,11 @@ export function TagSelector({
       {selectedTags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {selectedTags.map((tag) => (
-            <Badge key={tag} variant="secondary" className="gap-1 pr-1">
+            <Badge key={tag} variant="secondary" className="gap-1 pe-1">
               {tag}
               <button
                 type="button"
-                className="ml-0.5 rounded-full p-0.5 hover:bg-foreground/10"
+                className="ms-0.5 rounded-full p-0.5 hover:bg-foreground/10"
                 onClick={() => handleRemove(tag)}
                 disabled={disabled}
               >
@@ -100,7 +100,7 @@ export function TagSelector({
                 ? "Max tags selected"
                 : "Search tags..."}
             </span>
-            <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
+            <ChevronsUpDown className="ms-2 size-4 shrink-0 opacity-50" />
           </button>
         </PopoverTrigger>
         <PopoverContent
@@ -134,7 +134,7 @@ export function TagSelector({
                     >
                       <Check
                         className={cn(
-                          "mr-2 size-4",
+                          "me-2 size-4",
                           isSelected ? "opacity-100" : "opacity-0",
                         )}
                       />

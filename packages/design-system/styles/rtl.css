@@ -1,0 +1,186 @@
+/*
+ * Right to left (Arabic, Hebrew) for the shadcn/ui primitives in
+ * components/ui, which stay as shadcn ships them and use left and right.
+ * App code uses logical utilities (ms-*, ps-*, inset-s-*, text-start); these
+ * rules mirror what the primitives place by hand, and only where the
+ * element's direction is right to left (:dir(rtl)), so left to right renders
+ * exactly as before.
+ *
+ * Each rule names the primitive's slot and the physical class it undoes, so
+ * it stops applying if a caller's className replaces that class.
+ */
+
+@layer utilities {
+  /* Headers of dialogs, alert dialogs, responsive dialogs and drawers:
+     "sm:text-left" means "start" there. */
+  @media (width >= 40rem) {
+    .sm\:text-left:dir(rtl) {
+      text-align: right;
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:text-left:dir(rtl) {
+      text-align: right;
+    }
+  }
+  :is([data-slot="table-head"], [data-slot="accordion-trigger"]).text-left:dir(
+    rtl
+  ) {
+    text-align: right;
+  }
+
+  /* Close buttons in the corner of dialogs and sheets. */
+  :is([data-slot="dialog-content"], [data-slot="sheet-content"])
+    > .right-4:dir(rtl) {
+    right: auto;
+    left: calc(var(--spacing) * 4);
+  }
+
+  /* Sheets: side="left" is the start side, side="right" the end. */
+  [data-slot="sheet-content"].left-0:dir(rtl) {
+    left: auto;
+    right: 0;
+    border-right-width: 0;
+    border-left-width: 1px;
+    --tw-enter-translate-x: 100%;
+    --tw-exit-translate-x: 100%;
+  }
+  [data-slot="sheet-content"].right-0:dir(rtl) {
+    right: auto;
+    left: 0;
+    border-left-width: 0;
+    border-right-width: 1px;
+    --tw-enter-translate-x: -100%;
+    --tw-exit-translate-x: -100%;
+  }
+
+  /* Menu items with a check or dot: the mark sits at the start. */
+  :is(
+    [data-slot="dropdown-menu-checkbox-item"],
+    [data-slot="dropdown-menu-radio-item"]
+  ).pl-8:dir(rtl),
+  :is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-label"],
+    [data-slot="dropdown-menu-sub-trigger"]
+  )[data-inset]:dir(rtl) {
+    padding-left: calc(var(--spacing) * 2);
+    padding-right: calc(var(--spacing) * 8);
+  }
+  :is(
+      [data-slot="dropdown-menu-checkbox-item"],
+      [data-slot="dropdown-menu-radio-item"]
+    )
+    > .left-2:dir(rtl) {
+    left: auto;
+    right: calc(var(--spacing) * 2);
+  }
+
+  /* Shortcuts and the submenu chevron sit at the end; the chevron points
+     the way the submenu opens. */
+  :is(
+    [data-slot="dropdown-menu-shortcut"],
+    [data-slot="command-shortcut"]
+  ).ml-auto:dir(rtl),
+  [data-slot="dropdown-menu-sub-trigger"] > svg.ml-auto:dir(rtl) {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  [data-slot="dropdown-menu-sub-trigger"] > svg.ml-auto:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* Select options: the check sits at the end. */
+  [data-slot="select-item"].pr-8:dir(rtl) {
+    padding-right: calc(var(--spacing) * 2);
+    padding-left: calc(var(--spacing) * 8);
+  }
+  [data-slot="select-item-indicator"].right-2:dir(rtl) {
+    right: auto;
+    left: calc(var(--spacing) * 2);
+  }
+
+  /* Switches: on is the end side. */
+  [data-slot="switch-thumb"][data-state="checked"]:dir(rtl) {
+    --tw-translate-x: calc(-100% + 2px);
+  }
+
+  /* Progress bars fill from the start. */
+  [data-slot="progress"]:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* Joined toggle groups: round the outer corners and draw one rule between
+     items, starting from the right. */
+  [data-slot="toggle-group-item"][data-spacing="0"]:first-child:not(
+    :last-child
+  ):dir(rtl) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+  }
+  [data-slot="toggle-group-item"][data-spacing="0"]:last-child:not(
+    :first-child
+  ):dir(rtl) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
+  }
+  [data-slot="toggle-group-item"][data-spacing="0"][data-variant="outline"]:dir(
+    rtl
+  ) {
+    border-left-width: 1px;
+    border-right-width: 0;
+  }
+  [data-slot="toggle-group-item"][data-spacing="0"][data-variant="outline"]:first-child:dir(
+    rtl
+  ) {
+    border-right-width: 1px;
+  }
+}
+
+@layer base {
+  /* Codes and the code boxes in input-otp read left to right in every
+     language. */
+  [data-input-otp-container]:dir(rtl) {
+    direction: ltr;
+  }
+
+  /* Code, keys and addresses keep their own order inside right-to-left text,
+     and line up with the text around them (an address on a line of its own
+     sits at the right). Code blocks read left to right, from the left. */
+  :is(pre, code, kbd, samp):dir(rtl) {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: match-parent;
+  }
+  /* Chrome lines it up against the parent's direction only with the
+     prefixed value (its match-parent acts like inherit). */
+  @supports (text-align: -webkit-match-parent) {
+    :is(code, kbd, samp):dir(rtl) {
+      text-align: -webkit-match-parent;
+    }
+  }
+  pre:dir(rtl) {
+    text-align: left;
+  }
+  input:is([type="email"], [type="url"], [type="tel"]):dir(rtl) {
+    direction: ltr;
+    text-align: right;
+  }
+  input:is([type="email"], [type="url"], [type="tel"]):dir(
+    rtl
+  ):placeholder-shown {
+    direction: rtl;
+  }
+
+  /* Text in inline SVG (frames' labels, charts) is placed with text-anchor
+     start/end from x positions worked out left to right, which right to
+     left would swap. Only the text: an icon's own ms-* or me-* follows its
+     element's direction, so the svg itself keeps the page's. */
+  svg :is(text, tspan, textPath):dir(rtl) {
+    direction: ltr;
+  }
+}

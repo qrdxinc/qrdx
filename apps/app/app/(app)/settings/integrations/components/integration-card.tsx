@@ -46,7 +46,7 @@ export function IntegrationCard({
       )}
     >
       {/* Status badges */}
-      <div className="absolute top-5 right-5 flex items-center gap-1.5">
+      <div className="absolute top-5 inset-e-5 flex items-center gap-1.5">
         {isConnected && (
           <Badge
             variant="outline"
@@ -67,7 +67,7 @@ export function IntegrationCard({
           {name}
           <ArrowRight
             aria-hidden
-            className="size-4 text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
+            className="size-4 text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
           />
         </span>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">

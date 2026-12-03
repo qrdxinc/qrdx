@@ -41,7 +41,7 @@ export function NextStep({
           </span>
           <span className="truncate">{label}</span>
         </span>
-        <ArrowRight className="size-4 shrink-0" />
+        <ArrowRight className="size-4 shrink-0 rtl:-scale-x-100" />
       </Button>
     </div>
   );

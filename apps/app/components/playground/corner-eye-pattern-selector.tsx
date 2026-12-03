@@ -44,7 +44,7 @@ export const CornerEyePatternSelector: React.FC = () => {
 
           {/* Selection Indicator */}
           {selectedPattern === pattern.id && (
-            <div className="absolute top-2 right-2">
+            <div className="absolute top-2 inset-e-2">
               <div className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-400">
                 <span className="font-bold text-white text-[10px]">✓</span>
               </div>

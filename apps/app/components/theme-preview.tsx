@@ -32,7 +32,7 @@ export function ThemePreview({ styles, name, className }: ThemePreviewProps) {
       style={{ background: paint.bg, color: ink }}
     >
       {/* Color Palette - top right */}
-      <div className="absolute top-3 right-3 flex flex-row gap-1.5">
+      <div className="absolute top-3 inset-e-3 flex flex-row gap-1.5">
         {palette.map((color, i) => (
           <div
             key={i}
@@ -47,7 +47,7 @@ export function ThemePreview({ styles, name, className }: ThemePreviewProps) {
       </div>
 
       <div
-        className="absolute bottom-3 left-4 max-w-[80%] truncate font-medium"
+        className="absolute bottom-3 inset-s-4 max-w-[80%] truncate font-medium"
         style={{ fontSize: "1.5rem", color: ink }}
       >
         {name || "Aa"}

@@ -62,7 +62,7 @@ export function CodeSnippet({
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-2 border-b py-1 pr-1 pl-3.5">
+      <div className="flex items-center justify-between gap-2 border-b py-1 pe-1 ps-3.5">
         <span className="truncate font-mono text-xs text-muted-foreground">
           {label ?? t("code")}
         </span>

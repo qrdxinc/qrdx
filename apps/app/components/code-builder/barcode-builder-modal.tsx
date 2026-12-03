@@ -286,13 +286,13 @@ export default function BarcodeBuilderModal({
     main = (
       <div className="space-y-3">
         <Button
-          className="-ml-2"
+          className="-ms-2"
           onClick={() => setDesignOpen(false)}
           size="sm"
           type="button"
           variant="ghost"
         >
-          <ArrowLeft aria-hidden />
+          <ArrowLeft className="rtl:-scale-x-100" aria-hidden />
           {t("back")}
         </Button>
         <div className="-mx-4 space-y-5 border-y p-4">

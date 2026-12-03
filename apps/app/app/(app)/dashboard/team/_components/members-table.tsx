@@ -155,7 +155,7 @@ export function MembersTable({
               {t("joined")}
             </TableHead>
             {canManage && (
-              <TableHead className="text-right">
+              <TableHead className="text-end">
                 <span className="max-sm:sr-only">{t("actions")}</span>
               </TableHead>
             )}
@@ -212,7 +212,7 @@ export function MembersTable({
                 {formatUtcDate(member.joinedAt)}
               </TableCell>
               {canManage && (
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   {canRemove(member) && (
                     <Button
                       disabled={isPending}

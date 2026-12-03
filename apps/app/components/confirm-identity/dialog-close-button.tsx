@@ -15,7 +15,7 @@ export function DialogCloseButton({ disabled }: { disabled?: boolean }) {
     <DialogClose asChild>
       <Button
         aria-label={t("close")}
-        className="text-muted-foreground hover:text-foreground absolute top-1 right-1 size-10 sm:top-2 sm:right-2 sm:size-8"
+        className="text-muted-foreground hover:text-foreground absolute top-1 inset-e-1 size-10 sm:top-2 sm:inset-e-2 sm:size-8"
         disabled={disabled}
         size="icon-sm"
         variant="ghost"

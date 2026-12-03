@@ -30,7 +30,7 @@ export function ContentTypeSelector({ className }: { className?: string }) {
       <button
         aria-haspopup="dialog"
         className={cn(
-          "group -mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors outline-none",
+          "group -mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-xl px-2 py-2 text-start transition-colors outline-none",
           "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
           className,
         )}

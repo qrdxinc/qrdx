@@ -105,7 +105,7 @@ function OptionBody({
               <span className="sr-only">{t("on")}</span>
             </>
           )}
-          <span className="ml-auto pl-1">
+          <span className="ms-auto ps-1">
             {!plans ? (
               <Skeleton className="h-5 w-10 rounded-full" />
             ) : (
@@ -131,7 +131,7 @@ function OptionBody({
 
 // A tile in the grid: no box of its own at rest, a soft fill on hover.
 const ITEM_CLASS =
-  "hover:bg-muted/60 focus-visible:ring-ring/50 flex min-w-0 items-start gap-2.5 rounded-lg p-2.5 text-left transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50";
+  "hover:bg-muted/60 focus-visible:ring-ring/50 flex min-w-0 items-start gap-2.5 rounded-lg p-2.5 text-start transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50";
 
 /**
  * The power options of a dynamic code as buttons: what each does, the plan

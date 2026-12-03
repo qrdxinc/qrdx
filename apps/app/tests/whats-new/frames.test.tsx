@@ -129,7 +129,7 @@ describe("a frame tile's tag", () => {
   it("keeps New, beside the check, on the selected tile", () => {
     render({ id: NEW_ID, selected: true, clock: DURING });
     expect(button()?.getAttribute("aria-pressed")).toBe("true");
-    expect(pill()?.className).toContain("right-6");
+    expect(pill()?.className).toContain("inset-e-6");
     expect(button()?.getAttribute("aria-label")).toBe(`${nameOf(NEW_ID)}, new`);
   });
 

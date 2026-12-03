@@ -225,14 +225,14 @@ function GetCode({ onLeave }: { onLeave: () => void }) {
 
   return (
     <div className="flex max-h-[inherit] min-h-0 flex-col">
-      <ResponsiveDialogHeader className="flex-row items-start gap-3 px-6 pt-1 pb-0 text-left sm:pt-6">
+      <ResponsiveDialogHeader className="flex-row items-start gap-3 px-6 pt-1 pb-0 text-start sm:pt-6">
         <div className="min-w-0 flex-1 space-y-1">
           <ResponsiveDialogTitle>{t("getCode")}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
             {t("useThisDesignInYour")}
           </ResponsiveDialogDescription>
         </div>
-        <DialogCloseButton className="-mt-1 -mr-2 hidden sm:inline-flex" />
+        <DialogCloseButton className="-mt-1 -me-2 hidden sm:inline-flex" />
       </ResponsiveDialogHeader>
 
       <Tabs
@@ -527,7 +527,7 @@ function CommandLine({
 }: CopyProps & { text: string; prefix?: string }) {
   const t = useTranslations("editor.actionBar.qrCodeDialog");
   return (
-    <div className="bg-muted/40 flex h-10 items-center gap-2 rounded-full border pr-1 pl-4">
+    <div className="bg-muted/40 flex h-10 items-center gap-2 rounded-full border pe-1 ps-4">
       {prefix ? (
         <span className="text-muted-foreground font-mono text-xs select-none">
           {prefix}
@@ -587,7 +587,7 @@ function UrlBox({
           </button>
         ) : null}
       </div>
-      <div className="bg-muted/40 flex items-start gap-2 rounded-lg border py-1 pr-1 pl-4">
+      <div className="bg-muted/40 flex items-start gap-2 rounded-lg border py-1 pe-1 ps-4">
         {/* The padding sits outside the clamped lines, so a third never shows */}
         <div className="min-w-0 flex-1 py-1.5">
           <code
@@ -626,7 +626,7 @@ function CodeCard({
   const lines = code.split("\n").length;
   return (
     <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border">
-      <div className="bg-muted/40 flex items-center justify-between gap-2 border-b py-1.5 pr-1.5 pl-4">
+      <div className="bg-muted/40 flex items-center justify-between gap-2 border-b py-1.5 pe-1.5 ps-4">
         <span className="text-muted-foreground min-w-0 truncate font-mono text-xs">
           {title}
           <span className="text-muted-foreground/60">

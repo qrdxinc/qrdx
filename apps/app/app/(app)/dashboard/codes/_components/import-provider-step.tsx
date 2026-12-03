@@ -48,7 +48,7 @@ function Tile({
 }) {
   return (
     <button
-      className="group flex w-full items-center gap-3 rounded-xl border bg-card p-3 text-left transition-colors hover:border-foreground/15 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="group flex w-full items-center gap-3 rounded-xl border bg-card p-3 text-start transition-colors hover:border-foreground/15 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       onClick={onClick}
       type="button"
     >
@@ -65,7 +65,7 @@ function Tile({
       </span>
       <ArrowRight2
         aria-hidden
-        className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
+        className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
       />
     </button>
   );
@@ -169,7 +169,7 @@ export function ProviderStep({
               {jobs.slice(0, 5).map((job) => (
                 <li key={job.id}>
                   <button
-                    className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm transition-colors hover:bg-accent/40"
+                    className="flex w-full items-center gap-3 px-3 py-2.5 text-start text-sm transition-colors hover:bg-accent/40"
                     onClick={() => onOpenJob(job)}
                     type="button"
                   >

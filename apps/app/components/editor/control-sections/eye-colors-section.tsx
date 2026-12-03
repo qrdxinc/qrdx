@@ -75,7 +75,7 @@ export function EyeGradientControl({
       <div className="flex items-center justify-between gap-3">
         <Label className="text-sm" htmlFor={id}>
           {t("eyesContinueTheCodes")}
-          <NewLookTag className="ml-1.5" id={EYE_GRADIENT_CONTROL} />
+          <NewLookTag className="ms-1.5" id={EYE_GRADIENT_CONTROL} />
         </Label>
         <Switch
           checked={style.eyeGradient === "code"}

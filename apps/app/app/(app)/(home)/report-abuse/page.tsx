@@ -69,7 +69,7 @@ export default async function ReportAbusePage({
       <aside className="space-y-6 text-sm">
         <section className="space-y-2">
           <h2 className="text-base font-semibold">What happens next</h2>
-          <ul className="text-muted-foreground list-disc space-y-1.5 pl-5">
+          <ul className="text-muted-foreground list-disc space-y-1.5 ps-5">
             <li>We review reports within 24–48 hours.</li>
             <li>
               Codes that break our terms are switched off for everyone who scans

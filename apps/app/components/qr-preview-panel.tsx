@@ -63,7 +63,7 @@ function SampleLabel({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        "bg-background/90 text-muted-foreground flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-xs whitespace-nowrap shadow-xs backdrop-blur-sm",
+        "bg-background/90 text-muted-foreground flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border py-1 pe-3 ps-1 text-xs whitespace-nowrap shadow-xs backdrop-blur-sm",
         className,
       )}
     >

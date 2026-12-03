@@ -260,7 +260,7 @@ export function CodesToolbar({
                         <DropdownMenuRadioItem key={status} value={status}>
                           {STATUS_LABELS[status]}
                           {status === "trash" && trashCount > 0 && (
-                            <span className="text-muted-foreground ml-auto text-xs tabular-nums">
+                            <span className="text-muted-foreground ms-auto text-xs tabular-nums">
                               {trashCount}
                             </span>
                           )}
@@ -382,7 +382,7 @@ export function CodesToolbar({
                 />
                 {t("favoritesOnly")}
                 {filters.favorites && (
-                  <Tick aria-label={t("on")} className="ml-auto size-4" />
+                  <Tick aria-label={t("on")} className="ms-auto size-4" />
                 )}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -409,7 +409,7 @@ export function CodesToolbar({
           )}
         </div>
         <ListSearch
-          className="flex-1 sm:ml-auto sm:max-w-sm"
+          className="flex-1 sm:ms-auto sm:max-w-sm"
           label={t("searchCodes")}
           onSearch={(q) => go({ q }, true)}
           placeholder={t("searchTitleLinkNotesOr")}

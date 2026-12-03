@@ -104,7 +104,7 @@ export function QRSaveDialog({
               >
                 {isUpdating ? (
                   <>
-                    <ModuleOrbit aria-hidden className="mr-1 size-4" />
+                    <ModuleOrbit aria-hidden className="me-1 size-4" />
                     {t("updating")}
                   </>
                 ) : (
@@ -162,7 +162,7 @@ export function QRSaveDialog({
           >
             {isSaving || form.formState.isSubmitting ? (
               <>
-                <ModuleOrbit aria-hidden className="mr-1 size-4" />
+                <ModuleOrbit aria-hidden className="me-1 size-4" />
                 {t("saving")}
               </>
             ) : hasUpdateOption ? (

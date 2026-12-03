@@ -44,7 +44,7 @@ export function CreateMenu() {
     <div className="bg-background flex h-8 items-center rounded-full border shadow-xs">
       <Button
         aria-label={t("newDynamicQrCode")}
-        className="h-full gap-1.5 rounded-l-full rounded-r-none border-0 pr-1.5 pl-2.5 shadow-none sm:pr-2 sm:pl-3"
+        className="h-full gap-1.5 rounded-s-full rounded-e-none border-0 pe-1.5 ps-2.5 shadow-none sm:pe-2 sm:ps-3"
         onClick={() => create("code")}
         variant="ghost"
       >
@@ -56,7 +56,7 @@ export function CreateMenu() {
         <DropdownMenuTrigger asChild>
           <Button
             aria-label={t("moreToCreate")}
-            className="h-full w-7 rounded-l-none rounded-r-full border-0 px-0 shadow-none sm:w-8"
+            className="h-full w-7 rounded-s-none rounded-e-full border-0 px-0 shadow-none sm:w-8"
             variant="ghost"
           >
             <ArrowDown2 aria-hidden className="size-3.5 opacity-70" />

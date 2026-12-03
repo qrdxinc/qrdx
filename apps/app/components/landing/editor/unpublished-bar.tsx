@@ -33,7 +33,7 @@ export function UnpublishedBar({
     <div
       className={cn(
         "pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]",
-        "md:left-(--app-sidebar-width,0px) md:px-8 md:pb-[calc(env(safe-area-inset-bottom)+1.5rem)]",
+        "md:inset-s-(--app-sidebar-width,0px) md:px-8 md:pb-[calc(env(safe-area-inset-bottom)+1.5rem)]",
         "transition-[left] duration-200 ease-out motion-reduce:transition-none",
       )}
       {...{ [SELECTION_BAR_ATTR]: open ? "open" : "closed" }}
@@ -42,7 +42,7 @@ export function UnpublishedBar({
         <section
           aria-label="Unpublished changes"
           className={cn(
-            "bg-popover/95 text-popover-foreground supports-backdrop-filter:bg-popover/80 flex w-full max-w-full items-center gap-3 rounded-xl border p-1.5 pl-3.5 shadow-lg backdrop-blur-md sm:w-auto dark:shadow-black/40",
+            "bg-popover/95 text-popover-foreground supports-backdrop-filter:bg-popover/80 flex w-full max-w-full items-center gap-3 rounded-xl border p-1.5 ps-3.5 shadow-lg backdrop-blur-md sm:w-auto dark:shadow-black/40",
             "transition-[translate,opacity,visibility] duration-200 ease-out motion-reduce:transition-none",
             open
               ? "pointer-events-auto visible translate-y-0 opacity-100"

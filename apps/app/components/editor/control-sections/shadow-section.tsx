@@ -310,7 +310,7 @@ export function ShadowControl({
                     <SwatchDot background={shadow.color} className="size-4" />
                     <ArrowRight
                       aria-hidden="true"
-                      className="text-muted-foreground size-3"
+                      className="text-muted-foreground size-3 rtl:-scale-x-100"
                     />
                     <SwatchDot background={drawn.ink} className="size-4" />
                     <span className="text-muted-foreground">

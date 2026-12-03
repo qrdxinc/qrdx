@@ -454,7 +454,7 @@ export function WhatsNewPanel({
   const t = useTranslations("app.shell.whatsNew");
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <SheetHeader className="border-b px-5 py-4 pr-12">
+      <SheetHeader className="border-b px-5 py-4 pe-12">
         <SheetTitle>{t("whatsNew")}</SheetTitle>
         <SheetDescription>{t("newFeaturesAndFixesIn")}</SheetDescription>
       </SheetHeader>
@@ -471,7 +471,7 @@ export function WhatsNewPanel({
         <Button asChild className="w-full" variant="outline">
           <Link href="/changelogs" onClick={onNavigate}>
             {t("seeAllUpdates")}
-            <ArrowRight aria-hidden />
+            <ArrowRight className="rtl:-scale-x-100" aria-hidden />
           </Link>
         </Button>
       </div>

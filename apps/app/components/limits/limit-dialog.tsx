@@ -115,7 +115,7 @@ export function LimitDialogHost() {
       open={open && Boolean(copy)}
     >
       <ResponsiveDialogContent className="gap-4 px-5 pb-6 sm:max-w-md sm:p-6">
-        <ResponsiveDialogHeader className="text-left">
+        <ResponsiveDialogHeader className="text-start">
           <ResponsiveDialogTitle>{t("limitReached")}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription className="sr-only">
             {copy?.reason}

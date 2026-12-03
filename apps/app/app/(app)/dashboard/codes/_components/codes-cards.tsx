@@ -159,7 +159,7 @@ export function ScansPill({
       </span>
       {recent > 0 && (
         // Phones show the count alone, so the short link keeps its room.
-        <span className="text-muted-foreground inline-flex items-center gap-1 border-l pl-1.5 max-sm:hidden">
+        <span className="text-muted-foreground inline-flex items-center gap-1 border-s ps-1.5 max-sm:hidden">
           <Sparkline height={14} values={values} width={32} />
           7d
         </span>
@@ -286,7 +286,7 @@ export function CodesCards({
                       {/* On the short link's line, which truncates to make
                           room, rather than a line of its own. */}
                       {scans && (
-                        <span className="inline-flex pl-1 sm:hidden">
+                        <span className="inline-flex ps-1 sm:hidden">
                           {scans}
                         </span>
                       )}
@@ -296,7 +296,7 @@ export function CodesCards({
                     <span className="flex min-w-0 flex-1 items-center gap-1 max-sm:hidden">
                       <ArrowRight
                         aria-label={t("opens")}
-                        className="size-3 shrink-0"
+                        className="size-3 shrink-0 rtl:-scale-x-100"
                       />
                       <span className="truncate">
                         {code.kind === "page"
