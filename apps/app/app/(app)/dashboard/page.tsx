@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { signInPath } from "@/lib/safe-redirect";
 import { peekActiveWorkspace } from "@/lib/scope";
 import { entryPath, workspaceHref } from "@/lib/workspace-paths";
 import { UnauthorizedError } from "@/types/errors";
 
-export const metadata: Metadata = {
-  title: "Dashboard",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("dashboard"),
+    robots: { index: false, follow: false },
+  };
+}
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

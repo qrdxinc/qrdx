@@ -11,6 +11,7 @@ import { getSavedThemePalettes } from "@/app/(app)/dashboard/pages/_lib/saved-th
 import { PageEditor } from "@/components/landing/editor/page-editor";
 import { hostedPageBranding } from "@/ee/white-label/access";
 import { HttpError } from "@/lib/error-response";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { templateSampleTexts } from "@/lib/landing/template-samples";
 import { buildTemplateContent, getTemplate } from "@/lib/landing/templates";
 import { can } from "@/lib/permissions";
@@ -22,10 +23,13 @@ import {
 import { isStorageConfigured } from "@/lib/storage/r2";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "Change type",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("changeType"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /**
  * The page editor for a code changing type (the code page's "Change type"

@@ -44,10 +44,13 @@ import {
 import { TwoFactorSection } from "./_components/two-factor-section";
 import { WorkspaceTwoFactorNotice } from "./_components/workspace-two-factor-notice";
 
-export const metadata: Metadata = {
-  title: "Profile & security",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("profileAndSecurity"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /** "Nov 5, 2026" in the page's language, like Sessions' dates. */
 const dateFormatter = (locale: string) => {

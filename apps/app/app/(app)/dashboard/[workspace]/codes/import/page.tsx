@@ -15,10 +15,13 @@ import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { plansWith } from "@/lib/plans";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "Import QR codes from CSV",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("importCodes"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function ImportCodesPage({
   params,

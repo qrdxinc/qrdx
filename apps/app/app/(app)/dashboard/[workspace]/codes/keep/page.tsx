@@ -15,10 +15,13 @@ import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { can } from "@/lib/permissions";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "Choose which codes to keep",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("chooseCodesToKeep"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /** Codes a page, most scans first; a large workspace never loads every code. */
 const PAGE_SIZE = 50;

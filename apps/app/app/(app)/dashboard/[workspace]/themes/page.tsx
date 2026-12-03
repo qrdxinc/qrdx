@@ -20,10 +20,13 @@ import { getPlan, getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { playgroundHref } from "@/lib/playground-links";
 import { PLAN_NAMES } from "@/lib/pricing";
 
-export const metadata: Metadata = {
-  title: "Themes",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("themes"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function ThemesPage() {
   const t = await getAppTranslations("app.dashboard.themes.page");

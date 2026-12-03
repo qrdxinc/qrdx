@@ -45,10 +45,13 @@ import {
   ReferralLinkField,
 } from "./_components/affiliate-client";
 
-export const metadata: Metadata = {
-  title: "Affiliate program",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("affiliateProgram"),
+    robots: { index: false, follow: false },
+  };
+}
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   year: "numeric",

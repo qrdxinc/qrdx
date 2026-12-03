@@ -3,14 +3,18 @@ import { notFound } from "next/navigation";
 import { BarcodesListView } from "@/app/(app)/dashboard/barcodes/_components/barcodes-list-view";
 import { OpenNewBarcode } from "@/app/(app)/dashboard/barcodes/_components/open-new-barcode";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { can } from "@/lib/permissions";
 import { workspaceHref } from "@/lib/workspace-paths";
 
 // The list it closes to: the address changes to /barcodes then.
-export const metadata: Metadata = {
-  title: "Barcodes",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("barcodes"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /**
  * New barcodes are made in a modal; this address (old links and bookmarks)

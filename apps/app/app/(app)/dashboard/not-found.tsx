@@ -4,10 +4,13 @@ import Link from "next/link";
 import { use } from "react";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 
-export const metadata: Metadata = {
-  title: "Workspace not found",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.dashboard.notFound");
+  return {
+    title: t("workspaceNotFound"),
+    robots: { index: false, follow: false },
+  };
+}
 
 /** A workspace URL that doesn't exist or that you can't open (both alike). */
 export default function WorkspaceNotFound() {

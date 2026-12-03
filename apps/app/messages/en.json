@@ -4816,7 +4816,8 @@
       "scanHint": "Go on, scan it",
       "home": "Go home",
       "playground": "Open the playground",
-      "docs": "Docs"
+      "docs": "Docs",
+      "pageTitle": "Page not found"
     }
   },
   "app": {
@@ -8439,6 +8440,42 @@
         "teamTitle": "Invite your team",
         "teamBody": "Share codes, pages and saved themes with teammates."
       }
+    },
+    "pageTitles": {
+      "dashboard": "Dashboard",
+      "workspaceSettings": "Workspace settings",
+      "customDomains": "Custom domains",
+      "planAndUsage": "Plan & usage",
+      "team": "Team",
+      "webhooks": "Webhooks",
+      "webhookDeliveries": "Webhook deliveries",
+      "apiKeysAndApps": "API keys & apps",
+      "newOauthApp": "New OAuth app",
+      "oauthApp": "OAuth app",
+      "home": "Home",
+      "files": "Files",
+      "barcodes": "Barcodes",
+      "barcode": "Barcode",
+      "chooseCodesToKeep": "Choose which codes to keep",
+      "qrCode": "QR code",
+      "useWithNfc": "Use with NFC",
+      "changeType": "Change type",
+      "importCodes": "Import QR codes from CSV",
+      "pages": "Pages",
+      "editPage": "Edit page",
+      "formResponses": "Form responses",
+      "themes": "Themes",
+      "analytics": "Analytics",
+      "settings": "Settings",
+      "authorizedApps": "Authorized apps",
+      "inviteFriends": "Invite friends",
+      "affiliateProgram": "Affiliate program",
+      "profileAndSecurity": "Profile & security",
+      "notifications": "Notifications",
+      "joinWorkspace": "Join a workspace",
+      "teamInvitation": "Team invitation",
+      "authorizeApp": "Authorize app",
+      "dynamicQrCodes": "Dynamic QR codes"
     }
   },
   "workspaceActions": {

@@ -1,10 +1,15 @@
-import {
-  CodesView,
-  codesMetadata,
-} from "@/app/(app)/dashboard/codes/_components/codes-view";
+import type { Metadata } from "next";
+import { CodesView } from "@/app/(app)/dashboard/codes/_components/codes-view";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata = codesMetadata;
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("dynamicQrCodes"),
+    robots: { index: false, follow: false },
+  };
+}
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

@@ -82,10 +82,13 @@ import {
 } from "@/lib/scans";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "Analytics",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("analytics"),
+    robots: { index: false, follow: false },
+  };
+}
 
 const MAX_COMPARE = 4;
 

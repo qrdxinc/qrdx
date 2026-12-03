@@ -17,10 +17,13 @@ import {
   WorkspaceNotifications,
 } from "./_components/workspace-notifications";
 
-export const metadata: Metadata = {
-  title: "Notifications",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("notifications"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function NotificationsPage() {
   const t = await getAppTranslations("app.settings.notifications.page");

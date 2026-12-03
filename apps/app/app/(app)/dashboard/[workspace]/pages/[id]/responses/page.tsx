@@ -35,10 +35,13 @@ import { loadPage, parsePage } from "@/lib/paging";
 import { can } from "@/lib/permissions";
 import { workspaceHref } from "@/lib/workspace-paths";
 
-export const metadata: Metadata = {
-  title: "Form responses",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("formResponses"),
+    robots: { index: false, follow: false },
+  };
+}
 
 const PAGE_SIZE = 25;
 

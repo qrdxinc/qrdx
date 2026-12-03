@@ -74,10 +74,13 @@ import { workspaceLink } from "@/lib/workspace-paths";
  */
 const FORM_TYPE = "feedback";
 
-export const metadata: Metadata = {
-  title: "Pages",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAppTranslations("app.pageTitles");
+  return {
+    title: t("pages"),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function PagesPage({
   searchParams,
