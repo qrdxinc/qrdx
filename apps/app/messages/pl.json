@@ -5113,7 +5113,17 @@
           "loadMorePages": "Wczytaj więcej stron",
           "loadingPages": "Wczytywanie stron…",
           "tryAgain": "Spróbuj ponownie",
-          "couldntLoadMorePages": "Nie udało się wczytać więcej stron. Spróbuj ponownie."
+          "couldntLoadMorePages": "Nie udało się wczytać więcej stron. Spróbuj ponownie.",
+          "list": "Lista",
+          "pickAList": "Wybierz listę",
+          "profiles": "profile",
+          "newResponsesCreateOrUpdateProfile": "Nowe odpowiedzi tworzą lub aktualizują profil na podstawie adresu e-mail. Wysyłane są tylko pytania z odpowiedzią i przypisaniem.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "To konto Klaviyo nie ma jeszcze żadnych list. Utwórz listę w Klaviyo, a potem wróć i ją wybierz.",
+          "klaviyoListHelp": "Osoby, które zaznaczą pole zgody, są zapisywane na tę listę, a własne ustawienie opt-in tej listy decyduje, czy Klaviyo najpierw poprosi je o potwierdzenie e-mailem. Formularze bez przypisanego pola zgody tworzą lub aktualizują profile i nikogo nie zapisują. Osoby, które się wypisały, nigdy nie są zapisywane ponownie.",
+          "klaviyoCustomPropertyHelp": "Pytanie wysłane jako właściwość niestandardowa jest nazwane zgodnie ze swoją etykietą, więc późniejsza zmiana nazwy pytania tworzy w Klaviyo nową właściwość. Numer telefonu, który nie jest w formacie międzynarodowym (znak + i kod kraju), również jest zapisywany jako właściwość niestandardowa.",
+          "couldntLoadKlaviyoLists": "Nie udało się wczytać list Klaviyo."
         },
         "segmentPanel": {
           "title": "Wyślij do Segment",

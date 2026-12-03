@@ -16347,6 +16347,46 @@
     "source": "56be4d318a76",
     "status": "machine"
   },
+  "app.settings.integrations.responseSinkPanel.list": {
+    "source": "6f202f54a7b2",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.pickAList": {
+    "source": "e932ff16c8ad",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.profiles": {
+    "source": "d52fd337f016",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.newResponsesCreateOrUpdateProfile": {
+    "source": "78d3bb819097",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.listDoubleOptIn": {
+    "source": "f9890b522219",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.listSingleOptIn": {
+    "source": "b45d306758ff",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.noKlaviyoLists": {
+    "source": "ede4d5bf0030",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.klaviyoListHelp": {
+    "source": "8e5648c1910f",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.klaviyoCustomPropertyHelp": {
+    "source": "b8db1847484d",
+    "status": "machine"
+  },
+  "app.settings.integrations.responseSinkPanel.couldntLoadKlaviyoLists": {
+    "source": "63f6d2c91794",
+    "status": "machine"
+  },
   "app.settings.integrations.segmentPanel.title": {
     "source": "d1c184644c2c",
     "status": "machine"

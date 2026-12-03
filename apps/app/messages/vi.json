@@ -5113,7 +5113,17 @@
           "loadMorePages": "Tải thêm trang",
           "loadingPages": "Đang tải trang…",
           "tryAgain": "Thử lại",
-          "couldntLoadMorePages": "Không thể tải thêm trang. Hãy thử lại."
+          "couldntLoadMorePages": "Không thể tải thêm trang. Hãy thử lại.",
+          "list": "Danh sách",
+          "pickAList": "Chọn danh sách",
+          "profiles": "hồ sơ",
+          "newResponsesCreateOrUpdateProfile": "Các phản hồi mới sẽ tạo hoặc cập nhật hồ sơ theo email. Chỉ những câu hỏi đã được trả lời và đã được ánh xạ mới được gửi đi.",
+          "listDoubleOptIn": "{name} (xác nhận kép)",
+          "listSingleOptIn": "{name} (xác nhận đơn)",
+          "noKlaviyoLists": "Tài khoản Klaviyo này chưa có danh sách nào. Hãy tạo một danh sách trong Klaviyo rồi quay lại đây để chọn.",
+          "klaviyoListHelp": "Những người đánh dấu ô đồng ý sẽ được đăng ký vào danh sách này, và cài đặt xác nhận của chính danh sách đó quyết định việc Klaviyo có yêu cầu họ xác nhận qua email trước hay không. Các biểu mẫu không ánh xạ ô đồng ý sẽ tạo hoặc cập nhật hồ sơ mà không đăng ký ai. Những người đã hủy đăng ký sẽ không bao giờ bị đăng ký lại.",
+          "klaviyoCustomPropertyHelp": "Một câu hỏi được gửi dưới dạng thuộc tính tùy chỉnh sẽ được đặt tên theo nhãn của câu hỏi, vì vậy nếu bạn đổi tên câu hỏi sau này, một thuộc tính mới sẽ được tạo trong Klaviyo. Số điện thoại không ở định dạng quốc tế (dấu + và mã quốc gia) cũng được lưu dưới dạng thuộc tính tùy chỉnh.",
+          "couldntLoadKlaviyoLists": "Không thể tải danh sách Klaviyo của bạn."
         },
         "segmentPanel": {
           "title": "Gửi đến Segment",

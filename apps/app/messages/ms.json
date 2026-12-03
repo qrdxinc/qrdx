@@ -5113,7 +5113,17 @@
           "loadMorePages": "Muatkan lagi halaman",
           "loadingPages": "Memuatkan halaman…",
           "tryAgain": "Cuba lagi",
-          "couldntLoadMorePages": "Tidak dapat memuatkan lagi halaman. Cuba lagi."
+          "couldntLoadMorePages": "Tidak dapat memuatkan lagi halaman. Cuba lagi.",
+          "list": "Senarai",
+          "pickAList": "Pilih senarai",
+          "profiles": "profil",
+          "newResponsesCreateOrUpdateProfile": "Respons baharu mencipta atau mengemas kini profil mengikut e-mel. Hanya soalan yang dijawab dan dipetakan akan dihantar.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "Akaun Klaviyo ini belum mempunyai sebarang senarai. Cipta satu dalam Klaviyo, kemudian kembali ke sini untuk memilihnya.",
+          "klaviyoListHelp": "Orang yang menandai kotak semak persetujuan akan dilanggan pada senarai ini, dan tetapan opt-in senarai itu sendiri menentukan sama ada Klaviyo terlebih dahulu meminta mereka mengesahkan melalui e-mel. Borang tanpa kotak semak persetujuan yang dipetakan mencipta atau mengemas kini profil dan tidak melanggankan sesiapa. Orang yang telah berhenti melanggan tidak akan dilanggan semula.",
+          "klaviyoCustomPropertyHelp": "Soalan yang dihantar sebagai sifat tersuai dinamakan mengikut labelnya, jadi menamakan semula soalan itu kemudian akan memulakan sifat baharu dalam Klaviyo. Nombor telefon yang bukan dalam format antarabangsa (tanda + dan kod negara) juga disimpan sebagai sifat tersuai.",
+          "couldntLoadKlaviyoLists": "Tidak dapat memuatkan senarai Klaviyo anda."
         },
         "segmentPanel": {
           "title": "Hantar ke Segment",

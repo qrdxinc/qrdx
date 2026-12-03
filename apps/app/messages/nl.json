@@ -5113,7 +5113,17 @@
           "loadMorePages": "Meer pagina’s laden",
           "loadingPages": "Pagina’s laden…",
           "tryAgain": "Probeer opnieuw",
-          "couldntLoadMorePages": "Kon geen extra pagina’s laden. Probeer het opnieuw."
+          "couldntLoadMorePages": "Kon geen extra pagina’s laden. Probeer het opnieuw.",
+          "list": "Lijst",
+          "pickAList": "Kies een lijst",
+          "profiles": "profielen",
+          "newResponsesCreateOrUpdateProfile": "Nieuwe reacties maken of werken een profiel bij op basis van het e-mailadres. Alleen beantwoorde, gekoppelde vragen worden verstuurd.",
+          "listDoubleOptIn": "{name} (dubbele opt-in)",
+          "listSingleOptIn": "{name} (enkele opt-in)",
+          "noKlaviyoLists": "Dit Klaviyo-account heeft nog geen lijsten. Maak er een aan in Klaviyo en kom daarna terug om hem te kiezen.",
+          "klaviyoListHelp": "Mensen die het toestemmingsvakje aanvinken, worden op deze lijst ingeschreven. De opt-in-instelling van de lijst zelf bepaalt of Klaviyo hen eerst om bevestiging per e-mail vraagt. Formulieren zonder gekoppeld toestemmingsvakje maken profielen aan of werken ze bij en schrijven niemand in. Mensen die zich hebben uitgeschreven, worden nooit opnieuw ingeschreven.",
+          "klaviyoCustomPropertyHelp": "Een vraag die als aangepaste eigenschap wordt verstuurd, krijgt de naam van het label. Als je de vraag later hernoemt, ontstaat dus een nieuwe eigenschap in Klaviyo. Een telefoonnummer dat niet in internationaal formaat staat (een + en de landcode) wordt ook als aangepaste eigenschap bewaard.",
+          "couldntLoadKlaviyoLists": "Je Klaviyo-lijsten konden niet worden geladen."
         },
         "segmentPanel": {
           "title": "Naar Segment sturen",

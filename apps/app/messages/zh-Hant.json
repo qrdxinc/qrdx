@@ -5113,7 +5113,17 @@
           "loadMorePages": "載入更多頁面",
           "loadingPages": "正在載入頁面…",
           "tryAgain": "再試一次",
-          "couldntLoadMorePages": "無法載入更多頁面。請再試一次。"
+          "couldntLoadMorePages": "無法載入更多頁面。請再試一次。",
+          "list": "清單",
+          "pickAList": "選擇清單",
+          "profiles": "個人檔案",
+          "newResponsesCreateOrUpdateProfile": "新的回覆會依電子郵件地址建立或更新個人檔案。只會傳送已作答且已對應的問題。",
+          "listDoubleOptIn": "{name}（雙重確認訂閱）",
+          "listSingleOptIn": "{name}（單次確認訂閱）",
+          "noKlaviyoLists": "此 Klaviyo 帳號尚未建立任何清單。請先在 Klaviyo 建立清單，再回來選擇。",
+          "klaviyoListHelp": "勾選同意核取方塊的人會訂閱此清單，而清單本身的訂閱確認設定，會決定 Klaviyo 是否先請他們透過電子郵件確認。未對應同意核取方塊的表單只會建立或更新個人檔案，不會讓任何人訂閱。已取消訂閱的人不會被重新訂閱。",
+          "klaviyoCustomPropertyHelp": "以自訂屬性傳送的問題會以其標籤命名，因此之後重新命名問題，會在 Klaviyo 中建立新的屬性。不是國際格式（+ 加國碼）的電話號碼，也會保留為自訂屬性。",
+          "couldntLoadKlaviyoLists": "無法載入你的 Klaviyo 清單。"
         },
         "segmentPanel": {
           "title": "傳送到 Segment",
