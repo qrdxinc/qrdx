@@ -46,11 +46,13 @@ import { svgSize, vectorToSvg } from "../core/vector";
 import { drawSame } from "./compare";
 import { ContentFieldsForm } from "./fields";
 import type { Host } from "./host";
-import { inlineImage, renderPng, scanScore } from "./render";
+import { inlineImage, renderPng, renderPngDataUrl, scanScore } from "./render";
 
 const THUMB_VALUE = "https://qrdx.dev";
 const THUMB_SIZE = 48;
 const SCAN_DELAY_MS = 400;
+/** The drag preview's code width: twice the 184 px the panel shows */
+const DRAG_PREVIEW_PIXELS = 368;
 
 /** What the panel remembers between opens, by storage key. */
 export const STORAGE = {
@@ -709,12 +711,35 @@ export function App({ host }: { host: Host }) {
   const dragRef = useRef(ready);
   dragRef.current = ready;
   const canDrag = Boolean(ready);
+
+  // The image under the pointer while dragging. Adobe Express couldn't use
+  // the SVG preview ("Error fetching the preview"); its own samples pass a
+  // PNG, so the drag shows a PNG of the code, drawn when the code changes.
+  const dragPreviewRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    let cancelled = false;
+    renderPngDataUrl(ready.props, DRAG_PREVIEW_PIXELS).then(
+      (url) => {
+        if (!cancelled) dragPreviewRef.current = url;
+      },
+      (error: unknown) => {
+        console.error("[QRdx] Couldn't draw the drag preview", error);
+      }
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [ready]);
+
   useEffect(() => {
     const element = previewRef.current;
     if (!(element && canDrag)) return;
     try {
       return host.enableDrag(element, {
-        preview: () => new URL(element.src),
+        // The newest PNG preview; QRdx's logo until the first one is drawn
+        preview: () =>
+          new URL(dragPreviewRef.current ?? "logo.png", document.baseURI),
         png: async () => {
           try {
             const current = dragRef.current;

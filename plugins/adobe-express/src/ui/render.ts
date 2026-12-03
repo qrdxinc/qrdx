@@ -49,6 +49,15 @@ export async function scanScore(props: QRCodeProps): Promise<ScanScoreResult> {
   return await getScanScore(resolveQRCodeProps(props));
 }
 
+/** The code as a PNG data URL, its code `pixels` across. */
+export async function renderPngDataUrl(
+  props: QRCodeProps,
+  pixels: number
+): Promise<string> {
+  const png = await renderPng(props, pixels);
+  return await readAsDataUrl(png.blob);
+}
+
 function readAsDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
