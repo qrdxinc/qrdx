@@ -6,7 +6,10 @@
 // https://developer.adobe.com/express/add-ons/docs/references/addonsdk/
 
 import type addOnUISdk from "https://new.express.adobe.com/static/add-on-sdk/sdk.js";
-import type { AppEvent } from "https://new.express.adobe.com/static/add-on-sdk/sdk.js";
+import type {
+  AppDragEndEventData,
+  AppEvent,
+} from "https://new.express.adobe.com/static/add-on-sdk/sdk.js";
 import type { SandboxApi } from "../core/api";
 import type { VectorArt } from "../core/vector";
 
@@ -23,6 +26,8 @@ export interface DragSource {
   preview: () => URL;
   /** The PNG that lands on the page */
   png: () => Promise<Blob>;
+  /** Called when Adobe Express drops nothing, with its reason */
+  onCancel?: (reason: string) => void;
 }
 
 export interface Host {
@@ -72,10 +77,26 @@ export async function adobeHost(sdk: Sdk): Promise<Host> {
       await sandbox.insertImage(png, width, height);
     },
     enableDrag(element, source) {
-      return sdk.app.enableDragToDocument(element, {
+      // Adobe's examples pass a plain <img>, which the browser lets you
+      // drag; the panel's preview keeps that (see app.tsx). A drop Adobe
+      // Express refuses ends the drag with a reason, passed on here.
+      // The event's name; the SDK has no runtime constant for it.
+      const dragend = "dragend" as AppEvent.dragend;
+      const onDragEnd = (event: AppDragEndEventData) => {
+        if (event.element !== element || !event.dropCancelled) return;
+        source.onCancel?.(
+          event.dropCancelReason || "Adobe Express didn't say why."
+        );
+      };
+      sdk.app.on(dragend, onDragEnd);
+      const disable = sdk.app.enableDragToDocument(element, {
         previewCallback: () => source.preview(),
         completionCallback: async () => [{ blob: await source.png() }],
       });
+      return () => {
+        disable();
+        sdk.app.off(dragend, onDragEnd);
+      };
     },
   };
 }

@@ -46,6 +46,9 @@ function fakeSdk(theme = "light") {
       on: (name: string, listener: (event: unknown) => void) => {
         listeners.set(name, listener);
       },
+      off: (name: string, listener: (event: unknown) => void) => {
+        if (listeners.get(name) === listener) listeners.delete(name);
+      },
       enableDragToDocument: drag,
     },
   };
@@ -129,5 +132,30 @@ describe("adobeHost", () => {
     expect(await callbacks?.completionCallback(element)).toEqual([
       { blob: png },
     ]);
+  });
+
+  it("says why Adobe Express refused a drop, and stops listening on undo", async () => {
+    const fake = fakeSdk();
+    const undo = vi.fn();
+    fake.drag.mockReturnValueOnce(undo);
+    const host = await adobeHost(fake.sdk as unknown as Sdk);
+    const element = {} as HTMLElement;
+    const reasons: string[] = [];
+    const disable = host.enableDrag(element, {
+      preview: () => new URL("data:image/png;base64,AA=="),
+      png: async () => new Blob([]),
+      onCancel: (reason) => reasons.push(reason),
+    });
+    const dragend = fake.listeners.get("dragend");
+    // A drop that landed, another element's drag, then two refused drops
+    dragend?.({ element, dropCancelled: false });
+    dragend?.({ element: {}, dropCancelled: true, dropCancelReason: "x" });
+    dragend?.({ element, dropCancelled: true, dropCancelReason: "Too big" });
+    dragend?.({ element, dropCancelled: true });
+    expect(reasons).toEqual(["Too big", "Adobe Express didn't say why."]);
+
+    disable();
+    expect(undo).toHaveBeenCalledOnce();
+    expect(fake.listeners.has("dragend")).toBe(false);
   });
 });

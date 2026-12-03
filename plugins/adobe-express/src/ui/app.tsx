@@ -716,10 +716,29 @@ export function App({ host }: { host: Host }) {
       return host.enableDrag(element, {
         preview: () => new URL(element.src),
         png: async () => {
-          const current = dragRef.current;
-          if (!current) throw new Error("There's no code to drag.");
-          const png = await renderPng(current.props, current.props.size ?? 0);
-          return png.blob;
+          try {
+            const current = dragRef.current;
+            if (!current) throw new Error("There's no code to drag.");
+            const png = await renderPng(current.props, current.props.size ?? 0);
+            return png.blob;
+          } catch (error) {
+            console.error("[QRdx] Couldn't draw the dragged code", error);
+            setStatus({
+              tone: "error",
+              text: `Couldn't add the code to the page: ${errorText(error)}`,
+            });
+            throw error;
+          }
+        },
+        onCancel: (reason) => {
+          console.warn(
+            "[QRdx] Adobe Express didn't add the dragged code",
+            reason
+          );
+          setStatus({
+            tone: "error",
+            text: `The dragged code wasn't added: ${reason}`,
+          });
         },
       });
     } catch (error) {
@@ -857,9 +876,10 @@ export function App({ host }: { host: Host }) {
       <section aria-label="Preview" className="section">
         <div className="preview">
           {ready ? (
+            // Left draggable: Adobe Express starts a drag to the page from
+            // the image's own drag (with draggable={false}, nothing landed)
             <img
               alt={payload?.ok ? payload.description : "QR code"}
-              draggable={false}
               ref={previewRef}
               src={svgDataUrl(ready.markup)}
             />
