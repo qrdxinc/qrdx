@@ -47,7 +47,7 @@ The harness page is labelled as a mock and isn't Adobe Express: it stands in for
 
 ## Run it in Adobe Express
 
-Adobe's [hello world guide](https://developer.adobe.com/express/add-ons/docs/guides/getting-started/hello-world) has the full steps; in short:
+You need Node.js 22 (22.22.3 or later), [Bun](https://bun.com/docs/installation) 1.4 and an Adobe account. Adobe's [hello world guide](https://developer.adobe.com/express/add-ons/docs/guides/getting-started/hello-world) has the full steps; in short:
 
 1. Once per computer, create a locally trusted certificate for `localhost` (Adobe's CLI asks for it the first time; it adds a local certificate authority to your system's trust store):
 
