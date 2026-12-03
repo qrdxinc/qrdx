@@ -16,6 +16,7 @@ import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 import { usePlanLimits } from "./plan-limits-provider";
 import { UpgradeButton } from "./upgrade-button";
+import { useMeterIntl } from "./use-meter-intl";
 
 /**
  * A capped count at the top of a list (codes, pages): the bar, a warning
@@ -41,10 +42,11 @@ export function CapMeter({
   surface: KnownCheckoutSurface;
 }) {
   const t = useTranslations("limits.capMeter");
+  const intl = useMeterIntl();
   const limits = usePlanLimits();
   const meter: Meter = {
     id: meterId,
-    label: meterLabel(meterId, { isTeam: limits?.isTeam }),
+    label: meterLabel(meterId, intl.t, { isTeam: limits?.isTeam }),
     used,
     limit,
     unit: "count",
@@ -56,7 +58,7 @@ export function CapMeter({
     checkoutOpen: limits.checkoutOpen,
     cap,
   };
-  const copy = context ? limitCopy(meter, context) : null;
+  const copy = context ? limitCopy(meter, context, intl) : null;
   const upgrade = context
     ? upgradeTo(
         cap?.lift?.plan ?? null,
@@ -78,7 +80,7 @@ export function CapMeter({
               copy ? "text-primary font-medium" : "text-muted-foreground",
             )}
           >
-            {meterValue(meter, plan)}
+            {meterValue(meter, plan, intl)}
           </span>
         </div>
         <Progress
@@ -91,7 +93,7 @@ export function CapMeter({
           value={meterPercent(meter)}
         />
         <p className="text-muted-foreground text-xs text-pretty">
-          {copy ? `${copy.status}. ${copy.reason}` : note}
+          {copy ? `${copy.statusSentence} ${copy.reason}` : note}
         </p>
       </div>
       {upgrade && (

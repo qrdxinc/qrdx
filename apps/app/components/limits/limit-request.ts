@@ -4,6 +4,7 @@
 import {
   type Meter,
   type MeterId,
+  type MeterIntl,
   meterLabel,
 } from "@/app/(app)/settings/usage/_lib/meters";
 import type { ShellLimits } from "./plan-limits-provider";
@@ -14,20 +15,31 @@ export interface LimitRequest {
   used?: number;
 }
 
+/** The cap a LIMIT_REACHED answer is about here; null without one. */
+function requestCap(
+  request: LimitRequest,
+  limits: Pick<ShellLimits, "caps">,
+): number | null {
+  const limit = limits.caps[request.meterId]?.limit;
+  return limit === null || limit === undefined || limit <= 0 ? null : limit;
+}
+
 /**
- * The meter a LIMIT_REACHED answer is about, on the workspace's plan. Null
- * when the plan has no cap for it here (unlimited, or not on the plan: a
- * plan badge's job), so no card claims a limit that doesn't exist.
+ * The meter a LIMIT_REACHED answer is about, on the workspace's plan,
+ * labelled with `t` (limits.meters). Null when the plan has no cap for it
+ * here (unlimited, or not on the plan: a plan badge's job), so no card
+ * claims a limit that doesn't exist.
  */
 export function limitRequestMeter(
   request: LimitRequest,
   limits: Pick<ShellLimits, "caps" | "isTeam">,
+  t: MeterIntl["t"],
 ): Meter | null {
-  const limit = limits.caps[request.meterId]?.limit;
-  if (limit === null || limit === undefined || limit <= 0) return null;
+  const limit = requestCap(request, limits);
+  if (limit === null) return null;
   return {
     id: request.meterId,
-    label: meterLabel(request.meterId, { isTeam: limits.isTeam }),
+    label: meterLabel(request.meterId, t, { isTeam: limits.isTeam }),
     used: Math.max(request.used ?? limit, limit),
     limit,
     unit: request.meterId === "storage" ? "bytes" : "count",
@@ -60,5 +72,5 @@ export function limitResponse(
   },
 ): "card" | "message" | "upgrade-dialog" {
   if (!limits) return "upgrade-dialog";
-  return hosted && limitRequestMeter(request, limits) ? "card" : "message";
+  return hosted && requestCap(request, limits) !== null ? "card" : "message";
 }

@@ -1,104 +1,32 @@
 // What a limit card says, for every place that shows one: the app shell's
 // compact notice, Plan & usage and the card shown when the server answers
-// LIMIT_REACHED. Pure, so the copy is tested for every plan.
+// LIMIT_REACHED. Pure, so the copy is tested for every plan; the words are
+// limits.meters.copy in messages/en.json, in the language of the
+// translator passed in (MeterIntl).
 
-import { formatBytes } from "@/lib/files/types";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 import {
   type CheckoutOpen,
+  formatSize,
   type Meter,
   type MeterCap,
   type MeterId,
+  type MeterIntl,
   meterGate,
   meterLeft,
   meterLevel,
   meterValue,
-  resetLine,
+  shortDay,
   type UpgradeAction,
   upgradeTo,
 } from "./meters";
 
-interface MeterWords {
-  /** "active dynamic code" / "active dynamic codes" */
-  one: string;
-  many: string;
-  /** What lifting the cap gives, short: "codes", "domains" */
-  short: string;
-  /** How to make room without upgrading; none for monthly counts */
-  room?: string;
-  /** Monthly counts start over */
-  monthly?: boolean;
-  /** Said when the cap is reached */
-  keeps?: string;
-}
-
-const WORDS: Record<MeterId, MeterWords> = {
-  dynamicCodes: {
-    one: "active dynamic code",
-    many: "active dynamic codes",
-    short: "codes",
-    room: "Archive one",
-    keeps: "Existing codes keep redirecting.",
-  },
-  landingPages: {
-    one: "hosted page",
-    many: "hosted pages",
-    short: "pages",
-    room: "Delete one",
-    keeps: "Existing pages stay live.",
-  },
-  formResponses: {
-    one: "form response",
-    many: "form responses",
-    short: "responses",
-    monthly: true,
-    keeps: "Pages stay live. Forms accept responses again after the reset.",
-  },
-  storage: {
-    one: "of file storage",
-    many: "of file storage",
-    short: "storage",
-    room: "Delete files you no longer need",
-    keeps: "Files you've uploaded stay available.",
-  },
-  teamSeats: {
-    one: "seat",
-    many: "seats",
-    short: "seats",
-    room: "Revoke a pending invitation",
-  },
-  customDomains: {
-    one: "custom domain",
-    many: "custom domains",
-    short: "domains",
-    room: "Remove one",
-    keeps: "Connected domains keep working.",
-  },
-  savedThemes: {
-    one: "saved theme",
-    many: "saved themes",
-    short: "themes",
-    room: "Delete one",
-  },
-  oauthApps: {
-    one: "OAuth app",
-    many: "OAuth apps",
-    short: "apps",
-    room: "Delete one",
-  },
-  aiArt: {
-    one: "AI art image",
-    many: "AI art images",
-    short: "images",
-    monthly: true,
-  },
-  aiThemes: {
-    one: "AI theme request",
-    many: "AI theme requests",
-    short: "requests",
-    monthly: true,
-  },
-};
+/** Monthly counts start over (and say when). */
+const MONTHLY: ReadonlySet<MeterId> = new Set([
+  "formResponses",
+  "aiArt",
+  "aiThemes",
+]);
 
 /** Meters whose allowance is the person's own, whatever workspace is open. */
 const PERSONAL: ReadonlySet<MeterId> = new Set(["aiThemes"]);
@@ -120,6 +48,8 @@ export interface LimitCopy {
   value: string;
   /** "Almost full", "Limit reached" */
   status: string;
+  /** The status as a sentence of its own ("Limit reached."), before `reason` */
+  statusSentence: string;
   /** One or two short sentences naming the plan */
   reason: string;
   upgrade: UpgradeAction | null;
@@ -127,63 +57,73 @@ export interface LimitCopy {
   blocked: boolean;
 }
 
-const count = (value: number) => value.toLocaleString("en-US");
-
 /** "10 active dynamic codes", "50 MB of file storage" */
-function amountOf(id: MeterId, value: number): string {
-  const words = WORDS[id];
-  if (id === "storage") return `${formatBytes(value)} ${words.many}`;
-  return `${count(value)} ${value === 1 ? words.one : words.many}`;
+function amountOf(
+  id: MeterId,
+  value: number,
+  { t, locale }: MeterIntl,
+): string {
+  if (id === "storage") {
+    return t("copy.storageAmount", { size: formatSize(value, locale) });
+  }
+  return t("copy.amount", { meter: id, count: value });
 }
 
 /** "unlimited codes", "25 domains", "5 GB", "1,000 responses a month" */
 function liftText(
   id: MeterId,
   { limit, shared }: { limit: number | null; shared?: true },
+  { t, locale }: MeterIntl,
 ): string {
-  const words = WORDS[id];
-  const perMonth = words.monthly ? " a month" : "";
-  const sharedBy = shared ? ", shared by the workspace" : "";
   if (id === "storage") {
-    return limit === null ? "unlimited storage" : formatBytes(limit);
+    return limit === null
+      ? t("copy.liftUnlimited", { meter: id })
+      : formatSize(limit, locale);
   }
-  return limit === null
-    ? `unlimited ${words.short}${sharedBy}`
-    : `${count(limit)} ${words.short}${perMonth}${sharedBy}`;
+  const lift =
+    limit === null
+      ? t("copy.liftUnlimited", { meter: id })
+      : t("copy.liftCount", { meter: id, count: limit });
+  return shared ? t("copy.liftShared", { lift }) : lift;
 }
-
-const sentence = (text: string) => `${text[0]?.toUpperCase()}${text.slice(1)}`;
 
 /** "Archive one or upgrade to Pro for unlimited codes." and its variants. */
 function remedy(
   meter: Meter,
   ctx: LimitContext,
   upgrade: UpgradeAction | null,
+  intl: MeterIntl,
 ): string {
-  const words = WORDS[meter.id];
+  const { t } = intl;
   const lift = ctx.cap?.lift ?? null;
-  const room = words.room;
   if (lift && upgrade) {
-    const to = `upgrade to ${PLAN_NAMES[lift.plan]} for ${liftText(meter.id, lift)}.`;
-    return room ? `${room} or ${to}` : sentence(to);
+    return t("copy.upgrade", {
+      meter: meter.id,
+      plan: PLAN_NAMES[lift.plan],
+      lift: liftText(meter.id, lift, intl),
+    });
   }
   const canUpgrade = ctx.canUpgrade || PERSONAL.has(meter.id);
   if (lift && !canUpgrade) {
-    const ask = `ask a workspace owner to upgrade to ${PLAN_NAMES[lift.plan]}.`;
-    return room ? `${room}, or ${ask}` : sentence(ask);
+    return t("copy.askOwner", { meter: meter.id, plan: PLAN_NAMES[lift.plan] });
   }
-  return room ? `${room} to make room.` : "";
+  return t("copy.makeRoom", { meter: meter.id });
 }
 
 /**
  * The card for a meter at 90% or more, or null below that, without a cap
  * (unlimited, never a card) or when the plan doesn't include it.
  */
-export function limitCopy(meter: Meter, ctx: LimitContext): LimitCopy | null {
+export function limitCopy(
+  meter: Meter,
+  ctx: LimitContext,
+  intl: MeterIntl,
+): LimitCopy | null {
   const level = meterLevel(meter);
   if (level !== "near" && level !== "full") return null;
+  const { t, locale } = intl;
   const limit = meter.limit as number;
-  const words = WORDS[meter.id];
+  const monthly = MONTHLY.has(meter.id) ? "yes" : "no";
   // The cap's own plan when it isn't the workspace's (AI art in a Pro preview).
   const capPlan = ctx.cap?.plan ?? ctx.plan;
   const plan = PLAN_NAMES[capPlan];
@@ -193,36 +133,48 @@ export function limitCopy(meter: Meter, ctx: LimitContext): LimitCopy | null {
     canUpgrade,
     ctx.checkoutOpen,
   );
-  const resets = words.monthly ? resetLine(meter.resetsAt) : null;
+  const day = monthly === "yes" ? shortDay(meter.resetsAt, locale) : null;
+  const resets = day ? t("copy.resets", { date: day }) : null;
   const sentences: string[] = [];
 
   if (level === "near") {
     const left =
       meter.unit === "bytes"
-        ? meterLeft(meter)
-        : amountOf(meter.id, Math.max(0, limit - meter.used));
-    sentences.push(
-      `${left} left${words.monthly ? " this month" : ""} on ${plan}.`,
-    );
-    if (resets) sentences.push(`${resets}.`);
+        ? t("copy.storageLeft", { size: meterLeft(meter, locale) ?? "" })
+        : t("copy.amountLeft", {
+            meter: meter.id,
+            count: Math.max(0, limit - meter.used),
+          });
+    sentences.push(t("copy.left", { monthly, left, plan }));
+    if (resets) sentences.push(resets);
   } else {
     // Dynamic codes invites added to the owner's own workspace.
     const bonus = ctx.cap?.bonus ?? 0;
     sentences.push(
       bonus > 0 && bonus < limit
-        ? `${plan} includes ${amountOf(meter.id, limit - bonus)} and invites added ${count(bonus)}.`
-        : `${plan} includes ${amountOf(meter.id, limit)}${words.monthly ? " a month" : ""}.`,
+        ? t("copy.includesBonus", {
+            plan,
+            amount: amountOf(meter.id, limit - bonus, intl),
+            bonus,
+          })
+        : t("copy.includes", {
+            monthly,
+            plan,
+            amount: amountOf(meter.id, limit, intl),
+          }),
     );
-    const fix = remedy(meter, ctx, upgrade);
+    const fix = remedy(meter, ctx, upgrade, intl);
     if (fix) sentences.push(fix);
-    if (resets) sentences.push(`${resets}.`);
-    if (words.keeps) sentences.push(words.keeps);
+    if (resets) sentences.push(resets);
+    const keeps = t("copy.keeps", { meter: meter.id });
+    if (keeps) sentences.push(keeps);
   }
 
   return {
     level,
-    value: meterValue(meter, capPlan),
-    status: level === "full" ? "Limit reached" : "Almost full",
+    value: meterValue(meter, capPlan, intl),
+    status: t("status", { level }),
+    statusSentence: t("statusSentence", { level }),
     reason: sentences.join(" "),
     upgrade,
     blocked: meterGate(meter) === "block",

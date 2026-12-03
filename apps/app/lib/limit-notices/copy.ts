@@ -1,15 +1,16 @@
 // A notice's words in the recipient's language (emails.limitNotice in
 // messages/en.json). The reason says, sentence for sentence, what Plan &
 // usage says about the limit (app/(app)/settings/usage/_lib/limit-copy.ts,
-// English only): tests/lib/limit-notice-copy.test.ts checks that the
-// English stays the same. Pure, so it's tested for every plan.
+// from limits.meters.copy): tests/lib/limit-notice-copy.test.ts checks that
+// the English stays the same. Pure, so it's tested for every plan.
 
 import {
   type CheckoutOpen,
+  formatSize,
   type MeterCap,
+  shortDay,
   upgradeTo,
 } from "@/app/(app)/settings/usage/_lib/meters";
-import { formatBytes } from "@/lib/files/types";
 import { type EmailIntl, ENGLISH_EMAIL } from "@/lib/i18n/email";
 import type { Plan } from "@/lib/pricing";
 import type { NoticeLimitId } from "./levels";
@@ -53,28 +54,6 @@ export interface NoticeCopy {
 /** Allowances that start over every month. */
 const MONTHLY: ReadonlySet<NoticeLimitId> = new Set(["formResponses", "aiArt"]);
 
-/** formatBytes's size, with the number written the locale's way. */
-function size(bytes: number, locale: string): string {
-  const [number, unit] = formatBytes(bytes).split(" ");
-  const formatted = new Intl.NumberFormat(locale, {
-    useGrouping: false,
-    maximumFractionDigits: 1,
-  }).format(Number(number));
-  return `${formatted} ${unit}`;
-}
-
-/** "Dec 1", the day a monthly allowance starts over; null without one. */
-function resetDay(resetsAt: string | undefined, locale: string) {
-  if (!resetsAt) return null;
-  const date = new Date(resetsAt);
-  if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat(locale, {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(date);
-}
-
 export function noticeCopy(
   usage: NoticeUsage,
   intl: EmailIntl = ENGLISH_EMAIL,
@@ -87,13 +66,15 @@ export function noticeCopy(
   const plan = planName(usage.plan);
   const amount = (value: number) =>
     storage
-      ? t("limitNotice.storageAmount", { size: size(value, locale) })
+      ? t("limitNotice.storageAmount", { size: formatSize(value, locale) })
       : t("limitNotice.amount", { limit: id, count: value });
   const counted = (value: number) =>
-    storage ? size(value, locale) : new Intl.NumberFormat(locale).format(value);
+    storage
+      ? formatSize(value, locale)
+      : new Intl.NumberFormat(locale).format(value);
 
   const sentences: string[] = [];
-  const reset = resetDay(usage.resetsAt, locale);
+  const reset = shortDay(usage.resetsAt, locale);
   let upgradePlan: string | null = null;
   const offered = upgradeTo(
     usage.cap?.lift?.plan ?? null,
@@ -103,7 +84,7 @@ export function noticeCopy(
   if (usage.used < usage.limit) {
     const remaining = Math.max(0, usage.limit - usage.used);
     const left = storage
-      ? t("limitNotice.storageLeft", { size: size(remaining, locale) })
+      ? t("limitNotice.storageLeft", { size: formatSize(remaining, locale) })
       : t("limitNotice.amountLeft", { limit: id, count: remaining });
     sentences.push(t("limitNotice.left", { monthly, left, plan }));
     if (monthly === "yes" && reset) {
@@ -132,7 +113,7 @@ export function noticeCopy(
       if (lift.limit === null) {
         liftText = t("limitNotice.liftUnlimited", { limit: id });
       } else if (storage) {
-        liftText = size(lift.limit, locale);
+        liftText = formatSize(lift.limit, locale);
       } else {
         liftText = t("limitNotice.liftCount", { limit: id, count: lift.limit });
       }
