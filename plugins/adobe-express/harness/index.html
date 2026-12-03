@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QRdx add-on: local harness</title>
+    <link rel="stylesheet" href="harness.css">
+  </head>
+  <body>
+    <div class="harness">
+      <div class="harness-panel" id="panel">
+        <p class="harness-label">
+          Local harness with a mock of Adobe Express. Not Adobe Express.
+        </p>
+        <div id="root"></div>
+      </div>
+      <section aria-label="Mock document" class="harness-doc">
+        <h1>Mock document</h1>
+        <p class="harness-note">
+          What the panel sends to the document sandbox lands here, read back
+          with jsQR and zxing-wasm at its size on the page. Saved themes come
+          from a fake api.qrdx.dev with sample themes; any well-formed key
+          connects.
+        </p>
+        <ol id="doc"></ol>
+      </section>
+    </div>
+    <script type="module" src="harness.js"></script>
+  </body>
+</html>

@@ -87,12 +87,13 @@ const LOGO_DATA_URL = `data:image/png;base64,${readFileSync(
   new URL("../assets/logo.png", import.meta.url)
 ).toString("base64")}`;
 
-/** Saved themes as GET /v1/themes returns them (made up for the test). */
+/** Saved themes as GET /v1/themes returns them (made up, with a margin as the editor saves every design). */
 const THEMES: SavedTheme[] = [
   {
     id: "logo",
     name: "With the QRdx logo",
     style: {
+      margin: 4,
       bodyPattern: "rounded",
       cornerEyePattern: "rounded",
       cornerEyeDotPattern: "rounded",
@@ -105,6 +106,7 @@ const THEMES: SavedTheme[] = [
     id: "frame",
     name: "Banner frame",
     style: {
+      margin: 4,
       bodyPattern: "square",
       frame: { style: "banner-bottom", text: "Scan me", color: "#0051ff" },
     },
@@ -113,6 +115,7 @@ const THEMES: SavedTheme[] = [
     id: "outline",
     name: "Circle outline",
     style: {
+      margin: 4,
       shape: "circle",
       bodyPattern: "circle",
       fgColor: "#0b3d2e",
@@ -123,7 +126,12 @@ const THEMES: SavedTheme[] = [
   {
     id: "halo",
     name: "Halo",
-    style: { halo: {}, bodyPattern: "diamond", fgColor: "#1d4ed8" },
+    style: {
+      margin: 4,
+      halo: {},
+      bodyPattern: "diamond",
+      fgColor: "#1d4ed8",
+    },
   },
 ];
 

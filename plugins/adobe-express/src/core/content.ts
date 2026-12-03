@@ -93,6 +93,18 @@ function fieldText(fields: ContentFields, name: keyof ContentFields): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+/** IDN hosts become punycode (RFC 5891), as the editor writes them. */
+function asciiHost(url: string): string {
+  const match = /^([a-z][a-z\d+.-]*:\/\/)([^/?#@]*)(.*)$/is.exec(url);
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: ASCII range check
+  if (!match || /^[\x00-\x7f]*$/.test(match[2] as string)) return url;
+  try {
+    return `${match[1]}${new URL(`${match[1]}${match[2]}`).host}${match[3]}`;
+  } catch {
+    return url;
+  }
+}
+
 /**
  * A web address as the QRdx editor writes it: trimmed, with https:// added
  * when no scheme was typed ("example.com/menu"). A host with a dot before
@@ -107,7 +119,7 @@ export function normalizeLink(raw: string): string {
     scheme !== null &&
     !(scheme[1] as string).includes(".") &&
     !/^\d+(?:[/?#]|$)/.test(scheme[2] as string);
-  return hasScheme ? value : `https://${value}`;
+  return asciiHost(hasScheme ? value : `https://${value}`);
 }
 
 /**

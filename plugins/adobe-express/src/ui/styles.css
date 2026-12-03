@@ -1,6 +1,8 @@
 /* The Chrome extension's palette (plugins/chrome/public/popup.css): grays and
    one accent. The theme follows Adobe Express's (data-theme, set from the
-   SDK), not the system's. */
+   SDK), not the system's. Spacing follows Adobe's guidelines for the 320px
+   panel: 24px around the content, 16px between elements.
+   https://developer.adobe.com/express/add-ons/docs/guides/build/design/ux-guidelines/visual-elements */
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -57,13 +59,13 @@ a {
 
 .app {
   display: grid;
-  gap: 20px;
-  padding: 16px 16px 0;
+  gap: 24px;
+  padding: 24px 24px 0;
 }
 
 .section {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
 .field {
@@ -214,10 +216,15 @@ textarea {
 
 .checks {
   display: grid;
-  gap: 4px;
+  gap: 8px;
   margin: 0;
   padding-left: 18px;
   font-size: 12px;
+}
+
+.checks .fix {
+  display: block;
+  color: var(--muted);
 }
 
 .tabs {
@@ -257,7 +264,7 @@ textarea {
   justify-items: center;
   gap: 2px;
   min-width: 0;
-  padding: 6px 4px 4px;
+  padding: 6px 2px 4px;
   border: 1px solid var(--border);
   border-radius: 6px;
   cursor: pointer;
@@ -285,12 +292,16 @@ textarea {
 }
 
 .tile-label {
+  display: -webkit-box;
   max-width: 100%;
   overflow: hidden;
   color: var(--muted);
   font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .tile:has(input:checked) .tile-label {
@@ -381,8 +392,8 @@ textarea {
   bottom: 0;
   display: grid;
   gap: 10px;
-  margin: 0 -16px;
-  padding: 16px;
+  margin: 0 -24px;
+  padding: 16px 24px 24px;
   border-top: 1px solid var(--border);
   background: var(--bg);
 }

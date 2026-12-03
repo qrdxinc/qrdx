@@ -397,4 +397,36 @@ describe("GET /v1/themes", () => {
       docs: "http://localhost:3000/docs/developers/api-keys",
     });
   });
+
+  it("can be read from browser apps with a key, errors included", async () => {
+    // The Adobe Express add-on reads themes from its panel (plugins/adobe-express)
+    const responses = [
+      await getThemes("themes"),
+      await getThemes(),
+      await getThemes("profile"),
+      await getTheme("th_1"),
+      await getTheme("th_2"),
+    ];
+    expect(responses.map((response) => response.status)).toEqual([
+      200, 401, 403, 200, 404,
+    ]);
+    for (const response of responses) {
+      expect(response.headers.get("access-control-allow-origin")).toBe("*");
+      expect(response.headers.get("access-control-allow-headers")).toContain(
+        "Authorization",
+      );
+    }
+    for (const preflight of [themesRoute.OPTIONS(), themeRoute.OPTIONS()]) {
+      expect(preflight.status).toBe(204);
+      expect(preflight.headers.get("access-control-allow-methods")).toBe(
+        "GET, OPTIONS",
+      );
+      expect(preflight.headers.get("access-control-allow-headers")).toBe(
+        "Authorization, Accept, Content-Type",
+      );
+      expect(preflight.headers.get("access-control-allow-credentials")).toBe(
+        null,
+      );
+    }
+  });
 });

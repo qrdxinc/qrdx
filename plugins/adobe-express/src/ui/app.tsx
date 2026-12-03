@@ -94,6 +94,12 @@ type ScanState =
   | { status: "done"; result: ScanScoreResult }
   | { status: "error"; message: string };
 
+/** A score, with the drawing it scored */
+type ScoredState =
+  | { status: "idle" }
+  | { status: "done"; result: ScanScoreResult; props: QRCodeProps }
+  | { status: "error"; message: string; props: QRCodeProps };
+
 const GRADE_LABELS: Record<ScanScoreResult["grade"], string> = {
   great: "Great",
   ok: "OK",
@@ -282,7 +288,7 @@ function ThemePicker({
       >
         <p className="hint">
           Use a design you saved in QRdx. Connect with a QRdx API key that can
-          read themes (the Read preset can). The key stays in this add-on's
+          read themes (a Read only key can). The key stays in this add-on's
           storage in your browser and is sent only to api.qrdx.dev.
         </p>
         <label htmlFor={keyId}>QRdx API key</label>
@@ -398,30 +404,28 @@ function ScanScore({ scan }: { scan: ScanState }) {
     );
   }
   const { result } = scan;
-  const problems = result.checks.filter(
-    (check) => !(check.passed || check.skipped)
-  );
-  const warnings = result.checks.filter(
-    (check) => check.passed && check.severity === "warning"
-  );
+  // Failures first; a check marked "warning" is a caution, shown milder
+  const shown = [
+    ...result.checks.filter((check) => !(check.passed || check.skipped)),
+    ...result.checks.filter(
+      (check) => check.passed && check.severity === "warning"
+    ),
+  ];
   return (
     <div aria-live="polite" className="scan-block">
       <p className="scan" data-grade={result.grade}>
         <strong>Scan score {result.score}</strong>
         <span>{GRADE_LABELS[result.grade]}</span>
       </p>
-      {[...problems, ...warnings].length > 0 && (
+      {shown.length > 0 && (
         <ul className="checks">
-          {problems.map((check) => (
-            <li data-tone="error" key={check.id}>
+          {shown.map((check) => (
+            <li
+              data-tone={check.severity === "warning" ? "warning" : "error"}
+              key={check.id}
+            >
               {check.message}
-              {check.fix ? ` ${check.fix}` : ""}
-            </li>
-          ))}
-          {warnings.map((check) => (
-            <li data-tone="warning" key={check.id}>
-              {check.message}
-              {check.fix ? ` ${check.fix}` : ""}
+              {check.fix && <span className="fix">{check.fix}</span>}
             </li>
           ))}
         </ul>
@@ -444,7 +448,7 @@ export function App({ host }: { host: Host }) {
   const [sizeText, setSizeText] = useState(String(DEFAULT_INSERT_SIZE));
   const [logos, setLogos] = useState<Record<string, LogoState>>({});
   const [vectorCheck, setVectorCheck] = useState<VectorCheck | null>(null);
-  const [scan, setScan] = useState<ScanState>({ status: "idle" });
+  const [scored, setScored] = useState<ScoredState>({ status: "idle" });
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{
     tone: "success" | "error";
@@ -616,6 +620,12 @@ export function App({ host }: { host: Host }) {
   const ready = drawing?.ok ? drawing : null;
   const drawError = drawing && !drawing.ok ? drawing.error : null;
 
+  // "Added to the page…" is about the code that was added, not a new one
+  const drawnMarkup = ready?.markup;
+  useEffect(() => {
+    if (drawnMarkup) setStatus(null);
+  }, [drawnMarkup]);
+
   // Check the vector copy against the drawing before offering it
   useEffect(() => {
     if (ready?.plan.format !== "vector") {
@@ -653,26 +663,34 @@ export function App({ host }: { host: Host }) {
   // The scan score, once the design settles
   const scanProps = useDebounced(ready?.props ?? null, SCAN_DELAY_MS);
   useEffect(() => {
-    if (!scanProps) {
-      setScan({ status: "idle" });
-      return;
-    }
+    if (!scanProps) return;
     let cancelled = false;
-    setScan({ status: "checking" });
     scanScore(scanProps).then(
       (result) => {
-        if (!cancelled) setScan({ status: "done", result });
+        if (!cancelled) setScored({ status: "done", result, props: scanProps });
       },
       (error: unknown) => {
         if (cancelled) return;
         console.error("[QRdx] Couldn't score the code", error);
-        setScan({ status: "error", message: errorText(error) });
+        setScored({
+          status: "error",
+          message: errorText(error),
+          props: scanProps,
+        });
       }
     );
     return () => {
       cancelled = true;
     };
   }, [scanProps]);
+  // Only a score of the drawing on screen is shown; until then, it's checking
+  let scan: ScanState = { status: "idle" };
+  if (ready) {
+    scan =
+      scored.status !== "idle" && scored.props === ready.props
+        ? scored
+        : { status: "checking" };
+  }
 
   // Dragging the preview onto the page adds a PNG at the chosen size
   const dragRef = useRef(ready);
@@ -724,6 +742,10 @@ export function App({ host }: { host: Host }) {
   const pngPixels = ready
     ? Math.round(ready.box.width * pngScale(ready.box.width))
     : 0;
+  const designSize =
+    ready?.props.frame && Math.round(ready.box.width) !== ready.props.size
+      ? `${Math.round(ready.box.width)} × ${Math.round(ready.box.height)}`
+      : null;
 
   async function insert() {
     if (!ready || format === "checking" || format === null || busy) return;
@@ -830,7 +852,7 @@ export function App({ host }: { host: Host }) {
             </p>
           )}
         </div>
-        <ScanScore scan={ready ? scan : { status: "idle" }} />
+        <ScanScore scan={scan} />
         {logo && "error" in logo && (
           <p className="hint" data-tone="warning" role="alert">
             {logo.error} The code is drawn without its logo.
@@ -888,7 +910,7 @@ export function App({ host }: { host: Host }) {
 
       <footer className="footer">
         <div className="field">
-          <label htmlFor={sizeId}>Width on the page</label>
+          <label htmlFor={sizeId}>Code size on the page</label>
           <input
             aria-describedby={sizeHintId}
             aria-invalid={size === null || undefined}
@@ -904,6 +926,12 @@ export function App({ host }: { host: Host }) {
           {size === null && (
             <p className="hint" data-tone="error" id={sizeHintId}>
               Enter a whole number from {MIN_INSERT_SIZE} to {MAX_INSERT_SIZE}.
+            </p>
+          )}
+          {/* A frame draws around the code, so the design is bigger than it */}
+          {size !== null && designSize && (
+            <p className="hint" id={sizeHintId}>
+              With its frame, the design goes in {designSize}.
             </p>
           )}
         </div>

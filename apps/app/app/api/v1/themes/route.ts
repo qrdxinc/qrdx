@@ -4,6 +4,7 @@ import { requireApiToken } from "@/app/api/v1/codes/_lib/api";
 import { withApiUsage } from "@/lib/analytics/usage";
 import { withApiQuotaHeaders } from "@/lib/api-quota";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
+import { themesPreflight, withThemesCors } from "./_lib/cors";
 import { themesWhere } from "./_lib/scope";
 
 const handleGET = withApiQuotaHeaders(async (req: NextRequest) => {
@@ -30,5 +31,8 @@ const handleGET = withApiQuotaHeaders(async (req: NextRequest) => {
   });
 });
 
-// Counted with the API's requests (lib/analytics/usage.ts).
-export const GET = withApiUsage("themes", handleGET);
+// Counted with the API's requests (lib/analytics/usage.ts); readable from
+// browser apps (_lib/cors.ts).
+export const GET = withApiUsage("themes", withThemesCors(handleGET));
+
+export const OPTIONS = themesPreflight;

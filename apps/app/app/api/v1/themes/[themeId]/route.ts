@@ -7,6 +7,7 @@ import { oauthCompatibleError } from "@/lib/api-errors";
 import { withApiQuotaHeaders } from "@/lib/api-quota";
 import { HttpError } from "@/lib/error-response";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
+import { themesPreflight, withThemesCors } from "../_lib/cors";
 import { themesWhere } from "../_lib/scope";
 
 const handleGET = withApiQuotaHeaders(
@@ -45,5 +46,8 @@ const handleGET = withApiQuotaHeaders(
   },
 );
 
-// Counted with the API's requests (lib/analytics/usage.ts).
-export const GET = withApiUsage("themes", handleGET);
+// Counted with the API's requests (lib/analytics/usage.ts); readable from
+// browser apps (../_lib/cors.ts).
+export const GET = withApiUsage("themes", withThemesCors(handleGET));
+
+export const OPTIONS = themesPreflight;

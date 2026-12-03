@@ -7,6 +7,7 @@ import {
   BODY_PATTERN,
   CORNER_EYE_DOT_PATTERNS,
   CORNER_EYE_PATTERNS,
+  MODULE_FINISHES,
 } from "qrdx/types";
 import { describe, expect, it } from "vitest";
 import { buildPayload } from "../src/core/content";
@@ -352,6 +353,19 @@ describe("every look qrdx draws, as vector shapes", () => {
     });
     expect(difference(markup)).toBeLessThanOrEqual(MAX_DIFFERING);
     expect(flatten(markup).layers).toHaveLength(4);
+  });
+
+  it("every module finish: drawn exactly, or a PNG", () => {
+    const kinds: string[] = [];
+    for (const finish of MODULE_FINISHES) {
+      const markup = codeMarkup({ finish });
+      const result = svgToVector(markup);
+      kinds.push(`${finish}:${result.ok ? "vector" : result.refusal}`);
+      if (result.ok) {
+        expect(difference(markup), finish).toBeLessThanOrEqual(MAX_DIFFERING);
+      }
+    }
+    expect(kinds).toContain("flat:vector");
   });
 
   it("outlines, a rounded background, smaller modules and a transparent background", () => {

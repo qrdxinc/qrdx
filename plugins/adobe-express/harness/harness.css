@@ -1,0 +1,88 @@
+/* The harness page around the panel: the panel at Adobe Express's 320px,
+   and the mock document beside it. */
+body {
+  background: var(--surface);
+}
+
+.harness {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.harness-panel {
+  flex: none;
+  width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  box-shadow: 1px 0 0 var(--border);
+}
+
+.harness-label {
+  margin: 0;
+  padding: 6px 12px;
+  border-bottom: 1px dashed var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.harness-doc {
+  flex: 1;
+  padding: 16px 24px;
+}
+
+.harness-doc h1 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.harness-note {
+  max-width: 560px;
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+#doc {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insert {
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.insert img {
+  flex: none;
+  width: 160px;
+  height: auto;
+  background:
+    repeating-conic-gradient(var(--surface) 0 25%, var(--bg) 0 50%) 0 0 / 16px
+    16px;
+}
+
+.insert dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.insert dt {
+  color: var(--muted);
+}
+
+.insert dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -53,6 +53,8 @@ export interface ThemeStyle {
   backdrop?: string;
   halo?: QRProps["halo"];
   shadow?: QRProps["shadow"];
+  /** How each module is surfaced; "flat" is the plain look */
+  finish?: QRProps["finish"];
 }
 
 export interface SavedTheme {
@@ -106,6 +108,7 @@ function engineOptions(style: ThemeStyle): Partial<QRCodeProps> {
     ...(style.halo && { halo: style.halo }),
     ...(style.shadow &&
       resolveShadow(style.shadow) && { shadow: style.shadow }),
+    ...(style.finish && style.finish !== "flat" && { finish: style.finish }),
   };
 }
 
@@ -186,7 +189,7 @@ function errorFrom(status: number, body: unknown): ThemesError {
   if (status === 403 && fields.error === "insufficient_scope") {
     return new ThemesError(
       "scope",
-      "This API key can't read saved themes. Create one with read access (or the Themes permission)."
+      "This API key can't read saved themes. Create a Read only key, or a custom key with the Themes scope."
     );
   }
   const message =
