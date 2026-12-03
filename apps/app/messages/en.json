@@ -9061,6 +9061,46 @@
       "authorizeApp": "Authorize app",
       "dynamicQrCodes": "Dynamic QR codes",
       "clientPortal": "Client portal"
+    },
+    "publicStats": {
+      "qrdxHome": "QRdx home",
+      "scanReport": "Scan report",
+      "publicScanAnalytics": "Public scan analytics",
+      "dateRange": "Date range",
+      "allTime": "All time",
+      "rangeDays": "{days, plural, one {# day} other {# days}}",
+      "scansAllTime": "Scans, all time",
+      "scansLastDays": "Scans, last {days, plural, one {# day} other {# days}}",
+      "uniqueVisitors": "Unique visitors",
+      "since": "Since {since, date, medium}",
+      "lastDays": "Last {days, plural, one {# day} other {# days}}",
+      "scansOverTime": "Scans over time",
+      "scansPerSince": {
+        "day": "Scans per day, since {since, date, medium} (UTC)",
+        "week": "Scans per week, since {since, date, medium} (UTC)",
+        "month": "Scans per month, since {since, date, medium} (UTC)"
+      },
+      "scansPerDayLastDays": "Scans per day, last {days, plural, one {# day} other {# days}} (UTC)",
+      "unknown": "Unknown",
+      "noScansInThisPeriod": "No scans in this period",
+      "topCountries": "Top countries",
+      "devices": {
+        "mobile": "Mobile",
+        "tablet": "Tablet",
+        "desktop": "Desktop",
+        "other": "Other"
+      },
+      "devicesTitle": "Devices",
+      "directScan": "Direct scan",
+      "referrers": "Referrers",
+      "eachVisitorCountsOnce": "Each visitor counts once per day. Code created {created, date, medium}.",
+      "madeWithQrdx": "Made with <link>QRdx</link>",
+      "page": {
+        "tooManyRequests": "Too many requests",
+        "thisPageWasOpenedALot": "This page was opened a lot in a short time. Try again in a minute.",
+        "notFound": "Not found",
+        "scanAnalytics": "{name}: scan analytics"
+      }
     }
   },
   "workspaceActions": {

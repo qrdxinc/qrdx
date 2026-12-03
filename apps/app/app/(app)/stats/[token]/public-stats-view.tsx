@@ -8,17 +8,15 @@ import {
   CardTitle,
 } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
+import type { Locale } from "@repo/i18n/config";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { use } from "react";
 import {
   BreakdownCard,
   type BreakdownItem,
 } from "@/app/(app)/dashboard/codes/_components/breakdown-card";
-import {
-  displayUrl,
-  formatDate,
-  formatNumber,
-} from "@/app/(app)/dashboard/codes/_components/format";
+import { displayUrl } from "@/app/(app)/dashboard/codes/_components/format";
 // NFC (feat/nfc): QR scans and NFC taps.
 import { ScanSourceCard } from "@/app/(app)/dashboard/codes/_components/scan-source-card";
 import { ScansChart } from "@/app/(app)/dashboard/codes/_components/scans-chart";
@@ -31,6 +29,7 @@ import {
 // Client branding (ee/client-portal, QRdx commercial licence): only drawn
 // when the page loaded a brand, which needs the licence.
 import { BrandMark, brandStyle } from "@/ee/client-portal/brand-mark";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import {
   type PublicStats,
   type PublicStatsRange,
@@ -38,37 +37,25 @@ import {
 } from "@/lib/public-stats-shared";
 import type { BreakdownRow } from "@/lib/scans";
 
-// What /stats/<token> shows (page.tsx loads it): aggregates only.
+// What /stats/<token> shows (page.tsx loads it): aggregates only. Its words
+// are app.publicStats, in the page's language (page.tsx pins it from
+// Accept-Language; the client portal pins English), with numbers and dates
+// in that language too.
 
-const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+const DEVICES = ["mobile", "tablet", "desktop", "other"] as const;
+const isDevice = (value: string): value is (typeof DEVICES)[number] =>
+  (DEVICES as readonly string[]).includes(value);
 
-function countryName(code: string): string {
-  try {
-    return regionNames.of(code) ?? code;
-  } catch {
-    return code;
-  }
+function countryNamer(locale: Locale): (code: string) => string {
+  const names = new Intl.DisplayNames([locale], { type: "region" });
+  return (code) => {
+    try {
+      return names.of(code) ?? code;
+    } catch {
+      return code;
+    }
+  };
 }
-
-const DEVICE_LABELS: Record<string, string> = {
-  mobile: "Mobile",
-  tablet: "Tablet",
-  desktop: "Desktop",
-  other: "Other",
-};
-
-const RANGE_LABELS: Record<PublicStatsRange, string> = {
-  "7d": "7 days",
-  "30d": "30 days",
-  "90d": "90 days",
-  all: "All time",
-};
-
-const PER_INTERVAL: Record<PublicStats["analytics"]["interval"], string> = {
-  day: "per day",
-  week: "per week",
-  month: "per month",
-};
 
 const toItems = (
   rows: BreakdownRow[],
@@ -90,6 +77,7 @@ export function PublicStatsShell({
   /** A client brand (Pro and Business) replaces QRdx in the header */
   brand?: PublicStats["brand"];
 }) {
+  const t = use(getAppTranslations("app.publicStats"));
   return (
     <main
       className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10"
@@ -103,7 +91,7 @@ export function PublicStatsShell({
           </span>
         ) : (
           <a
-            aria-label="QRdx home"
+            aria-label={t("qrdxHome")}
             className="flex items-center gap-2 text-sm font-semibold"
             href="/"
           >
@@ -114,7 +102,7 @@ export function PublicStatsShell({
           </a>
         )}
         <span className="text-muted-foreground shrink-0 text-xs">
-          {brand ? "Scan report" : "Public scan analytics"}
+          {brand ? t("scanReport") : t("publicScanAnalytics")}
         </span>
       </header>
       {children}
@@ -145,8 +133,9 @@ export function RangeNav({
   range: PublicStatsRange;
   hrefFor: (range: PublicStatsRange) => string;
 }) {
+  const t = use(getAppTranslations("app.publicStats"));
   return (
-    <nav aria-label="Date range" className="flex flex-wrap gap-1">
+    <nav aria-label={t("dateRange")} className="flex flex-wrap gap-1">
       {ranges.map((key) => (
         <Button
           asChild
@@ -161,7 +150,9 @@ export function RangeNav({
             replace
             scroll={false}
           >
-            {RANGE_LABELS[key]}
+            {key === "all"
+              ? t("allTime")
+              : t("rangeDays", { days: Number.parseInt(key, 10) })}
           </Link>
         </Button>
       ))}
@@ -185,36 +176,39 @@ export function StatsReportBody({
   range?: PublicStatsRange;
   accent?: boolean;
 }) {
-  const since = range === "all" ? formatDate(analytics.from) : null;
+  const t = use(getAppTranslations("app.publicStats"));
+  const locale = use(getAppLocale());
+  const number = new Intl.NumberFormat(locale);
+  const countryName = countryNamer(locale);
+  const since = range === "all" ? new Date(analytics.from) : null;
+  const days = analytics.days;
   const interval = analytics.interval ?? "day";
   return (
     <>
       <div className="grid grid-cols-2 gap-3">
         <Metric
-          label={
-            since ? "Scans, all time" : `Scans, last ${analytics.days} days`
-          }
-          value={formatNumber(analytics.total)}
+          label={since ? t("scansAllTime") : t("scansLastDays", { days })}
+          value={number.format(analytics.total)}
         />
         <Metric
-          label="Unique visitors"
-          value={formatNumber(analytics.unique)}
+          label={t("uniqueVisitors")}
+          value={number.format(analytics.unique)}
         />
       </div>
 
       {/* NFC (feat/nfc) */}
       <ScanSourceCard
-        description={since ? `Since ${since}` : `Last ${analytics.days} days`}
+        description={since ? t("since", { since }) : t("lastDays", { days })}
         sources={analytics.sources}
       />
 
       <Card className="gap-4 py-4">
         <CardHeader className="px-4">
-          <CardTitle>Scans over time</CardTitle>
+          <CardTitle>{t("scansOverTime")}</CardTitle>
           <CardDescription>
             {since
-              ? `Scans ${PER_INTERVAL[interval]}, since ${since} (UTC)`
-              : `Scans per day, last ${analytics.days} days (UTC)`}
+              ? t(`scansPerSince.${interval}`, { since })
+              : t("scansPerDayLastDays", { days })}
           </CardDescription>
         </CardHeader>
         <CardContent
@@ -234,19 +228,21 @@ export function StatsReportBody({
             analytics.countries,
             countryMark,
             countryName,
-            "Unknown",
+            t("unknown"),
           )}
-          title="Top countries"
+          empty={t("noScansInThisPeriod")}
+          title={t("topCountries")}
           total={analytics.total}
         />
         <BreakdownCard
           items={toItems(
             analytics.devices,
             deviceMark,
-            (value) => DEVICE_LABELS[value] ?? value,
-            "Unknown",
+            (value) => (isDevice(value) ? t(`devices.${value}`) : value),
+            t("unknown"),
           )}
-          title="Devices"
+          empty={t("noScansInThisPeriod")}
+          title={t("devicesTitle")}
           total={analytics.total}
         />
         <BreakdownCard
@@ -254,9 +250,10 @@ export function StatsReportBody({
             analytics.referrers,
             hostMark,
             (value) => value,
-            "Direct scan",
+            t("directScan"),
           )}
-          title="Referrers"
+          empty={t("noScansInThisPeriod")}
+          title={t("referrers")}
           total={analytics.total}
         />
       </div>
@@ -274,6 +271,7 @@ export function PublicStatsView({
 }) {
   const { code, analytics, range, ranges, brand, hideQrdx, hideShortLink } =
     stats;
+  const t = use(getAppTranslations("app.publicStats"));
   const name = code.title?.trim() || displayUrl(code.shortLink);
 
   return (
@@ -310,18 +308,20 @@ export function PublicStatsView({
 
       <footer className="text-muted-foreground mt-auto flex flex-col gap-1 pt-4 text-xs sm:flex-row sm:justify-between">
         <span>
-          Each visitor counts once per day. Code created{" "}
-          {formatDate(code.createdAt)}.
+          {t("eachVisitorCountsOnce", { created: new Date(code.createdAt) })}
         </span>
         {!hideQrdx && (
           <span>
-            Made with{" "}
-            <a
-              className="text-foreground underline-offset-4 hover:underline"
-              href="/"
-            >
-              QRdx
-            </a>
+            {t.rich("madeWithQrdx", {
+              link: (chunks) => (
+                <a
+                  className="text-foreground underline-offset-4 hover:underline"
+                  href="/"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
           </span>
         )}
       </footer>

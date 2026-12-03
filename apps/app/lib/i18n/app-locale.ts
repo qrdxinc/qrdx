@@ -23,6 +23,9 @@ export { cookieLocale, savedUserLocale } from "./user-locale";
 
 /** This request's app language: saved, else the cookie, else English. */
 export const getAppLocale = cache(async (): Promise<Locale> => {
+  // A page that set its own language (pinRequestLocale) keeps it.
+  const pinned = requestAppLocale();
+  if (pinned.pinned && pinned.current) return pinned.current;
   const session = await auth.api
     .getSession({ headers: await headers() })
     .catch(() => null);

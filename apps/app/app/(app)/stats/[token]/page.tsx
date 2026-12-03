@@ -9,9 +9,13 @@ import {
   isCustomDomainRequest,
   requestHostname,
 } from "@/app/(app)/dashboard/domains/_lib/hostname";
+import { AppMessages } from "@/components/i18n/app-messages";
 // Client branding (ee/client-portal, QRdx commercial licence): a page only
 // has a brand where the server has the licence.
 import { brandedStatsMetadata } from "@/ee/client-portal/stats-metadata";
+import { negotiateLocale } from "@/lib/i18n/accept-language";
+import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { pinRequestLocale } from "@/lib/i18n/request-locale";
 import { loadPublicStats } from "@/lib/public-stats";
 import {
   type PublicStatsRange,
@@ -23,7 +27,8 @@ import { PublicStatsShell, PublicStatsView } from "./public-stats-view";
 
 // A code's public, read-only analytics (lib/public-stats.ts): aggregates
 // only, never indexed, never tracked (customer-page-paths.ts), and the link
-// is never sent on as a referrer.
+// is never sent on as a referrer. Its words follow the reader's
+// Accept-Language, as hosted pages do (never stored).
 
 type Props = {
   params: Promise<{ token: string }>;
@@ -43,6 +48,11 @@ const load = cache(async (token: string, range: PublicStatsRange) => {
   return loadPublicStats(token, range, { customDomainId });
 });
 
+/** The reader's language, for everything on the page (getAppLocale too). */
+async function pinReaderLocale() {
+  pinRequestLocale(negotiateLocale((await headers()).get("accept-language")));
+}
+
 const NO_INDEX: Metadata = {
   robots: { index: false, follow: false, nocache: true },
   referrer: "no-referrer",
@@ -54,11 +64,13 @@ export async function generateMetadata({
   params,
   searchParams,
 }: Props): Promise<Metadata> {
+  await pinReaderLocale();
   const [{ token }, query] = await Promise.all([params, searchParams]);
+  const t = await getAppTranslations("app.publicStats.page");
   const stats = await load(token, parsePublicStatsRange(query.range));
-  if (!stats) return { title: "Not found", ...NO_INDEX };
+  if (!stats) return { title: t("notFound"), ...NO_INDEX };
   const name = stats.code.title?.trim() || displayUrl(stats.code.shortLink);
-  if (!stats.brand) return { title: `${name}: scan analytics`, ...NO_INDEX };
+  if (!stats.brand) return { title: t("scanAnalytics", { name }), ...NO_INDEX };
   // The preview image on the host the page was opened on.
   const requestHeaders = await headers();
   const host = isCustomDomainRequest(requestHeaders)
@@ -75,8 +87,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function PublicStatsPage({ params, searchParams }: Props) {
+export default async function PublicStatsPage(props: Props) {
+  await pinReaderLocale();
+  return (
+    // The scans chart's series name, in the reader's language.
+    <AppMessages namespaces={["app.dashboard.analytics.charts"]}>
+      <PublicStatsContent {...props} />
+    </AppMessages>
+  );
+}
+
+async function PublicStatsContent({ params, searchParams }: Props) {
   const [{ token }, query] = await Promise.all([params, searchParams]);
+  const t = await getAppTranslations("app.publicStats.page");
 
   const limited = await viewLimiter
     .limit(`public-stats:view:${getClientIp({ headers: await headers() })}`)
@@ -86,9 +109,9 @@ export default async function PublicStatsPage({ params, searchParams }: Props) {
     return (
       <PublicStatsShell>
         <div className="py-24 text-center">
-          <h1 className="text-lg font-semibold">Too many requests</h1>
+          <h1 className="text-lg font-semibold">{t("tooManyRequests")}</h1>
           <p className="text-muted-foreground mt-1 text-sm">
-            This page was opened a lot in a short time. Try again in a minute.
+            {t("thisPageWasOpenedALot")}
           </p>
         </div>
       </PublicStatsShell>
