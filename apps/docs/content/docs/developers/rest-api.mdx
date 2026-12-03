@@ -39,7 +39,7 @@ Three credentials open the API. Each decides which workspace a request acts on.
 | OAuth 2.0 access token | `Authorization: Bearer <token>` | The token user's own workspace | The [authorization code flow](#get-an-access-token) below |
 | Browser session | The sign-in cookie, on `https://qrdx.dev/api/v1` only | The workspace last opened in that browser | Signing in to QRdx; works for codes, conversions and hooks |
 
-The same endpoints answer at `https://api.qrdx.dev/v1` and `https://qrdx.dev/api/v1`. Browser-session requests use the second, since the sign-in cookie belongs to qrdx.dev, and a [self-hosted](/docs/self-hosting) instance serves the API at `/api/v1` on its own domain. Only the image, barcode and community endpoints allow cross-origin requests from other websites; everything else is meant for your server.
+The same endpoints answer at `https://api.qrdx.dev/v1` and `https://qrdx.dev/api/v1`. Browser-session requests use the second, since the sign-in cookie belongs to qrdx.dev, and a [self-hosted](/docs/self-hosting) instance serves the API at `/api/v1` on its own domain. Only the image, barcode, community, conversion and theme endpoints allow cross-origin requests from other websites, so a browser app can read a user's saved themes with their key in the `Authorization` header; everything else is meant for your server.
 
 ### Scopes [#scopes]
 
