@@ -5504,7 +5504,17 @@
           "loadMorePages": "Load more pages",
           "loadingPages": "Loading pages…",
           "tryAgain": "Try again",
-          "couldntLoadMorePages": "Couldn't load more pages. Try again."
+          "couldntLoadMorePages": "Couldn't load more pages. Try again.",
+          "list": "List",
+          "pickAList": "Pick a list",
+          "profiles": "profiles",
+          "newResponsesCreateOrUpdateProfile": "New responses create or update a profile by email. Only answered, mapped questions are sent.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "This Klaviyo account has no lists yet. Create one in Klaviyo, then come back to pick it.",
+          "klaviyoListHelp": "People who tick the consent checkbox are subscribed to this list, and the list's own opt-in setting decides whether Klaviyo first asks them to confirm by email. Forms without a consent checkbox mapped create or update profiles and subscribe nobody. People who unsubscribed are never re-subscribed.",
+          "klaviyoCustomPropertyHelp": "A question sent as a custom property is named by its label, so renaming the question later starts a new property in Klaviyo. A phone number that isn't in international format (a + and the country code) is kept as a custom property too.",
+          "couldntLoadKlaviyoLists": "Couldn't load your Klaviyo lists."
         },
         "segmentPanel": {
           "title": "Send to Segment",

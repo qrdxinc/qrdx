@@ -1,7 +1,8 @@
 // /api/integrations/sync/<provider> (stream settings) and its /pages list for
 // the form-response integrations: Pipedrive is one of them, with its own
 // "also add a lead" setting; other providers never get it, and a provider
-// that isn't a data-out integration is a 404. Segment has its own settings
+// that isn't a data-out integration is a 404. Klaviyo's settings carry the
+// list people who consent are subscribed to. Segment has its own settings
 // (a region and two streams), a test event and "Retry now" per stream. The
 // database work is replaced by fakes that record their calls.
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -203,6 +204,35 @@ describe("the other integrations on these routes", () => {
     ]);
   });
 
+  it("save Klaviyo's list with its pages, mapping and consent checkbox", async () => {
+    const forms = {
+      "page_1:form_1": {
+        fields: { f1: "email", f2: "__custom", f3: "phone_number" },
+        consentFieldId: "f4",
+      },
+    };
+    const response = await put("klaviyo", {
+      ...SETTINGS,
+      forms,
+      listId: "Y6nRLr",
+    });
+    expect(response.status).toBe(200);
+    expect(state.saved).toEqual([
+      {
+        provider: "klaviyo",
+        input: { ...SETTINGS, forms, listId: "Y6nRLr" },
+      },
+    ]);
+  });
+
+  it.each([["../lists"], ["Y6nRLr?x=1"], ["x".repeat(33)], [""], [7]])(
+    "refuses %j as Klaviyo's list, and saves nothing",
+    async (listId) => {
+      expect((await put("klaviyo", { ...SETTINGS, listId })).status).toBe(400);
+      expect(state.saved).toEqual([]);
+    },
+  );
+
   it.each(["stripe", "slack", "unknown"])(
     "answer 404 for %s, which isn't a data-out stream",
     async (provider) => {
@@ -230,6 +260,12 @@ describe("GET /api/integrations/sync/<provider>/pages", () => {
 
   it("lists a workspace's form pages for Zoho CRM", async () => {
     const response = await list("zoho-crm");
+    expect(response.status).toBe(200);
+    expect(state.listed).toEqual([""]);
+  });
+
+  it("lists a workspace's form pages for Klaviyo", async () => {
+    const response = await list("klaviyo");
     expect(response.status).toBe(200);
     expect(state.listed).toEqual([""]);
   });

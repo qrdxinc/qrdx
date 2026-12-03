@@ -14,6 +14,7 @@ type RouteContext = { params: Promise<{ provider: string }> };
 /** The integrations that send form responses out, page by page. */
 const RESPONSE_SINKS = new Set([
   "hubspot",
+  "klaviyo",
   "mailchimp",
   "pipedrive",
   "zoho-crm",

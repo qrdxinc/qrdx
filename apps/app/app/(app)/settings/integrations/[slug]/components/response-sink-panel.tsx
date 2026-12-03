@@ -18,6 +18,8 @@ import {
 } from "@repo/design-system/components/ui/select";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { HUBSPOT_TARGETS } from "@repo/integrations/src/integrations/hubspot/sink";
+import type { KlaviyoList } from "@repo/integrations/src/integrations/klaviyo/client";
+import { KLAVIYO_TARGETS } from "@repo/integrations/src/integrations/klaviyo/sink";
 import { mailchimpTargets } from "@repo/integrations/src/integrations/mailchimp/sink";
 import type {
   MailchimpAudience,
@@ -40,6 +42,7 @@ import { emitSound } from "@/components/editor/sound";
 import { LoadMore } from "@/components/load-more";
 import {
   DataConnectionError,
+  loadKlaviyoLists,
   loadMailchimpAudiences,
   loadMailchimpMergeFields,
   loadSinkPages,
@@ -60,15 +63,15 @@ const NO_PAGES: CursorPage<ScopedFormPage> = { items: [], nextCursor: null };
 const SEARCH_DELAY_MS = 300;
 
 interface ResponseSinkPanelProps {
-  provider: "hubspot" | "mailchimp" | "pipedrive" | "zoho-crm";
+  provider: "hubspot" | "klaviyo" | "mailchimp" | "pipedrive" | "zoho-crm";
   name: string;
 }
 
 /**
- * HubSpot / Mailchimp / Pipedrive / Zoho CRM: which pages' forms to send,
- * the field mapping (with suggested defaults), Mailchimp's audience, tags
- * and consent, Pipedrive's lead switch, how Zoho CRM gets a last name, the
- * on switch and the last sync.
+ * HubSpot / Klaviyo / Mailchimp / Pipedrive / Zoho CRM: which pages' forms
+ * to send, the field mapping (with suggested defaults), Mailchimp's audience,
+ * tags and consent, Klaviyo's list and consent, Pipedrive's lead switch, how
+ * Zoho CRM gets a last name, the on switch and the last sync.
  */
 export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
   const t = useTranslations("app.settings.integrations.responseSinkPanel");
@@ -89,7 +92,12 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
   const [saving, setSaving] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [createLead, setCreateLead] = useState(false);
+  const [klaviyoLists, setKlaviyoLists] = useState<KlaviyoList[] | null>(null);
+  const [listId, setListId] = useState("");
   const isMailchimp = provider === "mailchimp";
+  const isKlaviyo = provider === "klaviyo";
+  /** A consent checkbox decides who is subscribed */
+  const asksConsent = isMailchimp || isKlaviyo;
   const isPipedrive = provider === "pipedrive";
   const isZoho = provider === "zoho-crm";
   // The workspace's form pages, a page at a time (most recently updated
@@ -124,6 +132,7 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
           tags?: string[];
           withoutConsent?: "pending" | "skip";
           createLead?: boolean;
+          listId?: string;
         };
         setEnabled(Boolean(data.sync?.enabled));
         setAllPages(!settings.pageIds);
@@ -133,6 +142,7 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
         setTags((settings.tags ?? []).join(", "));
         setWithoutConsent(settings.withoutConsent ?? "pending");
         setCreateLead(settings.createLead === true);
+        setListId(settings.listId ?? "");
       })
       .catch((err) => {
         if (!cancelled) {
@@ -152,10 +162,21 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
             ),
         );
     }
+    if (isKlaviyo) {
+      loadKlaviyoLists()
+        .then((lists) => !cancelled && setKlaviyoLists(lists))
+        .catch((err) => {
+          if (cancelled) return;
+          setKlaviyoLists([]);
+          toast.error(
+            err instanceof Error ? err.message : t("couldntLoadKlaviyoLists"),
+          );
+        });
+    }
     return () => {
       cancelled = true;
     };
-  }, [provider, isMailchimp, list.replace]);
+  }, [provider, isMailchimp, isKlaviyo, list.replace, t]);
 
   // Search once typing pauses.
   useEffect(() => {
@@ -196,8 +217,9 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
     if (isMailchimp) return mailchimpTargets(mergeFields);
     if (isPipedrive) return PIPEDRIVE_TARGETS;
     if (isZoho) return ZOHO_CRM_TARGETS;
+    if (isKlaviyo) return KLAVIYO_TARGETS;
     return HUBSPOT_TARGETS;
-  }, [isMailchimp, isPipedrive, isZoho, mergeFields]);
+  }, [isMailchimp, isPipedrive, isZoho, isKlaviyo, mergeFields]);
 
   const pages = list.items;
   /** Every page loaded so far, and the selected ones wherever they sit */
@@ -262,6 +284,7 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
             }
           : {}),
         ...(isPipedrive ? { createLead } : {}),
+        ...(isKlaviyo ? { listId } : {}),
       });
       setView(next);
       emitSound("success");
@@ -296,6 +319,9 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
   } else if (isZoho) {
     summary = t("newResponsesCreateOrUpdateLead");
     noun = t("leads");
+  } else if (isKlaviyo) {
+    summary = t("newResponsesCreateOrUpdateProfile");
+    noun = t("profiles");
   }
 
   if (!view) {
@@ -360,6 +386,39 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
             id={`${id}-lead`}
             onCheckedChange={setCreateLead}
           />
+        </div>
+      )}
+
+      {isKlaviyo && (
+        <div className="space-y-2">
+          <Label htmlFor={`${id}-list`}>{t("list")}</Label>
+          <Select onValueChange={setListId} value={listId || undefined}>
+            <SelectTrigger className="w-full sm:max-w-sm" id={`${id}-list`}>
+              <SelectValue placeholder={t("pickAList")} />
+            </SelectTrigger>
+            <SelectContent>
+              {(klaviyoLists ?? []).map((option) => (
+                <SelectItem key={option.id} value={option.id}>
+                  {option.optInProcess === "double_opt_in"
+                    ? t("listDoubleOptIn", { name: option.name })
+                    : option.optInProcess === "single_opt_in"
+                      ? t("listSingleOptIn", { name: option.name })
+                      : option.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {klaviyoLists?.length === 0 && (
+            <p className="text-muted-foreground text-xs text-pretty">
+              {t("noKlaviyoLists")}
+            </p>
+          )}
+          <p className="text-muted-foreground text-xs text-pretty">
+            {t("klaviyoListHelp")}
+          </p>
+          <p className="text-muted-foreground text-xs text-pretty">
+            {t("klaviyoCustomPropertyHelp")}
+          </p>
         </div>
       )}
 
@@ -548,7 +607,7 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
                       </Select>
                     </div>
                   ))}
-                {isMailchimp && (
+                {asksConsent && (
                   <div className="flex flex-col gap-2 py-2 sm:flex-row sm:items-center sm:justify-between">
                     <span className="text-sm">{t("marketingConsent")}</span>
                     <Select
@@ -604,7 +663,9 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
 
       <div className="flex justify-end">
         <Button
-          disabled={saving || (isMailchimp && !audienceId)}
+          disabled={
+            saving || (isMailchimp && !audienceId) || (isKlaviyo && !listId)
+          }
           onClick={save}
           type="button"
         >

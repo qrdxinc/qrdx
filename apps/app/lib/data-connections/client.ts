@@ -1,6 +1,7 @@
 "use client";
 
 import type { SinkStream, SourcePage, SyncState } from "@repo/integrations";
+import type { KlaviyoList } from "@repo/integrations/src/integrations/klaviyo/client";
 import type {
   MailchimpAudience,
   MailchimpMergeField,
@@ -14,6 +15,7 @@ import {
   isIntegrationsMock,
   MOCK_AUDIENCES,
   MOCK_FORM_PAGES,
+  MOCK_KLAVIYO_LISTS,
   MOCK_MERGE_FIELDS,
   mockSourcePage,
   mockSyncState,
@@ -255,7 +257,9 @@ function mockView(provider: string): SinkViewData {
             pageIds: ["page_spring"],
             forms: {},
           }
-        : { pageIds: null, forms: {} },
+        : provider === "klaviyo"
+          ? { listId: MOCK_KLAVIYO_LISTS[0].id, pageIds: null, forms: {} }
+          : { pageIds: null, forms: {} },
     pages: MOCK_FORM_PAGES,
     pagesCursor: null,
     selectedPages:
@@ -312,6 +316,8 @@ export async function saveSink(
         audienceId?: string;
         tags?: string[];
         withoutConsent?: "pending" | "skip";
+        createLead?: boolean;
+        listId?: string;
       }
     | SegmentSinkBody,
 ): Promise<SinkViewData> {
@@ -384,6 +390,16 @@ export async function loadMailchimpAudiences(): Promise<MailchimpAudience[]> {
       "/api/integrations/sync/mailchimp/options",
     )
   ).audiences;
+}
+
+/** The Klaviyo account's lists, for the list picker. */
+export async function loadKlaviyoLists(): Promise<KlaviyoList[]> {
+  if (isIntegrationsMock()) return [...MOCK_KLAVIYO_LISTS];
+  return (
+    await request<{ lists: KlaviyoList[] }>(
+      "/api/integrations/sync/klaviyo/options",
+    )
+  ).lists;
 }
 
 export async function loadMailchimpMergeFields(
