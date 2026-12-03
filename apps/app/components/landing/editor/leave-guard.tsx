@@ -11,6 +11,7 @@ import {
 } from "@repo/design-system/components/ui/alert-dialog";
 import { Button } from "@repo/design-system/components/ui/button";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 /**
@@ -57,6 +58,7 @@ export function leavingHref(event: MouseEvent, here: URL): string | null {
  * leaving only means they aren't live yet.
  */
 export function LeaveGuard({ active }: { active: boolean }) {
+  const t = useTranslations("app.dashboard.pages.leaveGuard");
   const router = useRouter();
   const [href, setHref] = useState<string | null>(null);
 
@@ -83,11 +85,9 @@ export function LeaveGuard({ active }: { active: boolean }) {
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Leave without publishing?</AlertDialogTitle>
+          <AlertDialogTitle>{t("leaveWithoutPublishing")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Your changes aren&apos;t live yet: scans keep opening the page as it
-            was last published. They stay saved in this browser, so you can
-            publish them when you come back.
+            {t("yourChangesArentLiveYet")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -99,9 +99,9 @@ export function LeaveGuard({ active }: { active: boolean }) {
             }}
             variant="ghost"
           >
-            Leave
+            {t("leave")}
           </Button>
-          <AlertDialogCancel>Keep editing</AlertDialogCancel>
+          <AlertDialogCancel>{t("keepEditing")}</AlertDialogCancel>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

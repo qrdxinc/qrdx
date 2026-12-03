@@ -79,6 +79,7 @@ export default async function ChangeCodeTypePage({
   // The "Made with QRdx" footer: Free and Pro, except Pro subscriptions
   // from before it moved to Business.
   const footer = await getHostedPageFooter(scope, plan);
+  const t = await getAppTranslations("app.dashboard.pages.pageEditor");
 
   return (
     <PageEditor
@@ -109,8 +110,10 @@ export default async function ChangeCodeTypePage({
           code.kind !== "page"
             ? displayUrl(code.destinationUrl)
             : current
-              ? `the current page${current.title ? ` (${current.title})` : ""}`
-              : 'a "not found" page',
+              ? current.title
+                ? t("opensNow.currentPageTitled", { title: current.title })
+                : t("opensNow.currentPage")
+              : t("opensNow.notFoundPage"),
         type: template.type,
         variantId,
       }}

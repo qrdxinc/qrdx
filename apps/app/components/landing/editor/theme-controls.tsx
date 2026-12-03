@@ -5,6 +5,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import { Warning2 as AlertTriangle, Magicpen as Wand2 } from "iconsax-reactjs";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { SolidColorField } from "@/components/editor/gradient-picker";
 import { useWorkspaceHref } from "@/components/workspace-provider";
@@ -33,14 +34,39 @@ export interface SavedThemePalette {
 
 type Colors = LandingTheme["colors"];
 
-const COLOR_FIELDS: Array<{ key: keyof Colors; label: string }> = [
-  { key: "background", label: "Background" },
-  { key: "foreground", label: "Text" },
-  { key: "primary", label: "Accent" },
-  { key: "primaryForeground", label: "Text on accent" },
-  { key: "muted", label: "Cards" },
-  { key: "mutedForeground", label: "Secondary text" },
+// Labels: themeControls.colorFields.<key> in messages/en.json.
+const COLOR_FIELDS: Array<keyof Colors> = [
+  "background",
+  "foreground",
+  "primary",
+  "primaryForeground",
+  "muted",
+  "mutedForeground",
 ];
+
+// Fonts named for what they look like get a translated label
+// (themeControls.fonts.<id>); the others are typeface names.
+const DESCRIBED_FONT_IDS = [
+  "system",
+  "rounded",
+  "humanist",
+  "serif",
+  "mono",
+] as const;
+type DescribedFont = (typeof DESCRIBED_FONT_IDS)[number];
+const isDescribedFont = (id: string): id is DescribedFont =>
+  (DESCRIBED_FONT_IDS as readonly string[]).includes(id);
+
+// The presets' names (THEME_PRESETS ids): themeControls.presetNames.<id>.
+type PresetNameId =
+  | "classic"
+  | "midnight"
+  | "sand"
+  | "forest"
+  | "berry"
+  | "ocean"
+  | "graphite"
+  | "sunset";
 
 /** A theme color: the editor's paint picker, solid and opaque (#rrggbb). */
 function ColorInput({
@@ -124,6 +150,9 @@ export function ThemeControls({
   onChange: (theme: LandingTheme) => void;
   savedThemes: SavedThemePalette[];
 }) {
+  const t = useTranslations("app.dashboard.pages.themeControls");
+  const fontLabel = (font: (typeof LANDING_FONTS)[number]) =>
+    isDescribedFont(font.id) ? t(`fonts.${font.id}`) : font.label;
   const inWorkspace = useWorkspaceHref();
   const set = (patch: Partial<LandingTheme>) =>
     onChange({ ...theme, ...patch });
@@ -146,7 +175,7 @@ export function ThemeControls({
   return (
     <div className="space-y-6">
       <section className="space-y-2">
-        <h3 className="text-sm font-medium">Saved themes</h3>
+        <h3 className="text-sm font-medium">{t("savedThemes")}</h3>
         {savedThemes.length > 0 ? (
           <div className="grid grid-cols-3 gap-1 sm:grid-cols-4">
             {savedThemes.map((saved) => (
@@ -161,24 +190,26 @@ export function ThemeControls({
           </div>
         ) : (
           <p className="text-muted-foreground text-xs">
-            Use the colors of your QR themes here.{" "}
-            <Link className="underline" href={inWorkspace("/themes")}>
-              Save a theme
-            </Link>{" "}
-            in the editor first.
+            {t.rich("useTheColorsOfYour", {
+              link: (chunks) => (
+                <Link className="underline" href={inWorkspace("/themes")}>
+                  {chunks}
+                </Link>
+              ),
+            })}
           </p>
         )}
       </section>
 
       <section className="space-y-2">
-        <h3 className="text-sm font-medium">Presets</h3>
+        <h3 className="text-sm font-medium">{t("presets")}</h3>
         <div className="grid grid-cols-4 gap-1">
           {THEME_PRESETS.map((preset) => (
             <Swatch
               active={sameColors(preset.colors, theme.colors)}
               colors={preset.colors}
               key={preset.id}
-              name={preset.name}
+              name={t(`presetNames.${preset.id as PresetNameId}`)}
               onClick={() => setColors(structuredClone(preset.colors))}
             />
           ))}
@@ -187,7 +218,7 @@ export function ThemeControls({
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-medium">Colors</h3>
+          <h3 className="text-sm font-medium">{t("colors")}</h3>
           <Button
             onClick={() => {
               if (
@@ -200,19 +231,19 @@ export function ThemeControls({
               }
             }}
             size="sm"
-            title="Derive text and card colors from the background and accent"
+            title={t("deriveTextAndCardColors")}
             type="button"
             variant="ghost"
           >
             <Wand2 />
-            Match colors
+            {t("matchColors")}
           </Button>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          {COLOR_FIELDS.map(({ key, label }) => (
+          {COLOR_FIELDS.map((key) => (
             <ColorInput
               key={key}
-              label={label}
+              label={t(`colorFields.${key}`)}
               onChange={(value) => {
                 const patch: Partial<Colors> = { [key]: value };
                 // Keep text on the accent readable while picking the accent.
@@ -228,40 +259,40 @@ export function ThemeControls({
         {lowContrast && (
           <p className="flex items-start gap-2 rounded-md bg-amber-500/10 p-2 text-xs text-amber-700 dark:text-amber-400">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
-            Some text may be hard to read (contrast{" "}
-            {Math.min(textContrast, accentContrast).toFixed(1)}:1). Try "Match
-            colors".
+            {t("someTextMayBeHard", {
+              value: Math.min(textContrast, accentContrast).toFixed(1),
+            })}
           </p>
         )}
       </section>
 
       <section className="space-y-4">
-        <h3 className="text-sm font-medium">Style</h3>
+        <h3 className="text-sm font-medium">{t("style")}</h3>
         <SelectField
-          label="Font"
+          label={t("font")}
           onChange={(font) => set({ font })}
           options={LANDING_FONTS.map((font) => ({
             value: font.id,
-            label: font.label,
+            label: fontLabel(font),
           }))}
           value={theme.font}
         />
         <SelectField
-          label="Heading font"
+          label={t("headingFont")}
           onChange={(id) =>
             set({ headingFont: id === SAME_FONT ? undefined : id })
           }
           options={[
-            { value: SAME_FONT, label: "Same as text" },
+            { value: SAME_FONT, label: t("sameAsText") },
             ...LANDING_FONTS.map((font) => ({
               value: font.id,
-              label: font.label,
+              label: fontLabel(font),
             })),
           ]}
           value={theme.headingFont ?? SAME_FONT}
         />
         <SliderField
-          label="Corner radius"
+          label={t("cornerRadius")}
           max={32}
           min={0}
           onChange={(radius) => set({ radius })}
@@ -269,35 +300,35 @@ export function ThemeControls({
           value={theme.radius}
         />
         <ChoiceField
-          label="Buttons"
+          label={t("buttons")}
           onChange={(shape) =>
             set({ buttonShape: shape === "radius" ? undefined : shape })
           }
           options={[
-            { value: "radius", label: "Corner radius" },
-            { value: "pill", label: "Pill" },
-            { value: "sharp", label: "Square" },
+            { value: "radius", label: t("cornerRadius") },
+            { value: "pill", label: t("pill") },
+            { value: "sharp", label: t("square") },
           ]}
           value={theme.buttonShape ?? "radius"}
         />
         <ChoiceField
-          label="Spacing"
+          label={t("spacing")}
           onChange={(spacing) =>
             set({ spacing: spacing === "normal" ? undefined : spacing })
           }
           options={[
-            { value: "compact", label: "Compact" },
-            { value: "normal", label: "Normal" },
-            { value: "relaxed", label: "Relaxed" },
+            { value: "compact", label: t("compact") },
+            { value: "normal", label: t("normal") },
+            { value: "relaxed", label: t("relaxed") },
           ]}
           value={theme.spacing ?? "normal"}
         />
       </section>
 
       <section className="space-y-4">
-        <h3 className="text-sm font-medium">Background</h3>
+        <h3 className="text-sm font-medium">{t("background")}</h3>
         <ChoiceField
-          label="Type"
+          label={t("type")}
           onChange={(type) => {
             if (type === background.type) return;
             if (type === "gradient") {
@@ -316,16 +347,16 @@ export function ThemeControls({
             }
           }}
           options={[
-            { value: "solid", label: "Solid" },
-            { value: "gradient", label: "Gradient" },
-            { value: "image", label: "Image" },
+            { value: "solid", label: t("solid") },
+            { value: "gradient", label: t("gradient") },
+            { value: "image", label: t("image") },
           ]}
           value={background.type}
         />
         {background.type === "gradient" && (
           <>
             <ChoiceField
-              label="Shape"
+              label={t("shape")}
               onChange={(shape) =>
                 set({
                   background: {
@@ -335,28 +366,28 @@ export function ThemeControls({
                 })
               }
               options={[
-                { value: "linear", label: "Linear" },
-                { value: "radial", label: "Glow from the top" },
+                { value: "linear", label: t("linear") },
+                { value: "radial", label: t("glowFromTheTop") },
               ]}
               value={background.shape ?? "linear"}
             />
             <div className="grid grid-cols-2 gap-3">
               <ColorInput
-                label="From"
+                label={t("from")}
                 onChange={(from) =>
                   set({ background: { ...background, from } })
                 }
                 value={background.from}
               />
               <ColorInput
-                label="To"
+                label={t("to")}
                 onChange={(to) => set({ background: { ...background, to } })}
                 value={background.to}
               />
             </div>
             {background.shape !== "radial" && (
               <SliderField
-                label="Angle"
+                label={t("angle")}
                 max={360}
                 min={0}
                 onChange={(angle) =>
@@ -373,13 +404,13 @@ export function ThemeControls({
           <>
             <UrlField
               hint="A large photo works best; it covers the whole page."
-              label="Image link"
+              label={t("imageLink")}
               onChange={(url) => set({ background: { ...background, url } })}
               placeholder="https://example.com/background.jpg"
               value={background.url}
             />
             <SliderField
-              label="Darken"
+              label={t("darken")}
               max={90}
               min={0}
               onChange={(value) =>
@@ -395,25 +426,25 @@ export function ThemeControls({
 
       <section className="space-y-2">
         <ChoiceField
-          label="Texture"
+          label={t("texture")}
           onChange={(texture) =>
             set({ texture: texture === "none" ? undefined : texture })
           }
           options={[
-            { value: "none", label: "None" },
-            { value: "grain", label: "Grain" },
-            { value: "dots", label: "Dots" },
-            { value: "grid", label: "Grid" },
+            { value: "none", label: t("none") },
+            { value: "grain", label: t("grain") },
+            { value: "dots", label: t("dots") },
+            { value: "grid", label: t("grid") },
           ]}
           value={theme.texture ?? "none"}
         />
       </section>
 
       <section className="space-y-2">
-        <h3 className="text-sm font-medium">Logo</h3>
+        <h3 className="text-sm font-medium">{t("logo")}</h3>
         <ImageField
           hint="Shown small at the top of the page."
-          label="Logo image"
+          label={t("logoImage")}
           onChange={(logo) =>
             set({
               logo: logo

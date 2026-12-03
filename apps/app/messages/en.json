@@ -1542,6 +1542,13 @@
           "invalid": "Invalid value"
         },
         "checkAnswer": "This answer needs another look."
+      },
+      "consent": {
+        "cookiesOnThisPage": "Cookies on this page",
+        "theOwnerOfThisPage": "The owner of this page uses {tools} to measure visits and for advertising. These set cookies only if you accept.",
+        "decline": "Decline",
+        "accept": "Accept",
+        "cookieSettings": "Cookie settings"
       }
     }
   },
@@ -7552,7 +7559,338 @@
           "upgrade": "White-label with Business",
           "cssLabel": "Custom CSS",
           "cssHelp": "Styles apply only inside your page. Target blocks with <code>{pattern}</code> (e.g. <code>{example}</code>). Images, fonts and other files can't be loaded from CSS.",
-          "cssUpgrade": "Upgrade to Business for custom CSS"
+          "cssUpgrade": "Upgrade to Business for custom CSS",
+          "cssErrors": {
+            "tooLong": "Custom CSS can be up to {max, number} characters",
+            "lessThan": "The character < is not allowed",
+            "backslash": "Backslash escapes are not allowed",
+            "url": "url() is not allowed: custom CSS can't load files",
+            "imageSet": "image-set() is not allowed",
+            "src": "src() is not allowed",
+            "expression": "expression() is not allowed",
+            "javascript": "javascript: is not allowed",
+            "vbscript": "vbscript: is not allowed",
+            "behavior": "behavior is not allowed",
+            "mozBinding": "-moz-binding is not allowed",
+            "unterminatedString": "Unterminated string",
+            "emptySelector": "Empty selector",
+            "nestedSelector": "Nested selectors (&) are not supported",
+            "siblingStart": "Selector \"{selector}\" can't start with ~ or +",
+            "missingBrace": "Missing '}'",
+            "nestedRules": "Nested rules are not supported",
+            "invalidDeclaration": "Invalid declaration \"{declaration}\"",
+            "unexpectedBrace": "Unexpected '}'",
+            "invalidAtRule": "Invalid at-rule",
+            "atRuleNotAllowed": "@{name} is not allowed",
+            "invalidKeyframesName": "Invalid @keyframes name",
+            "expectedSelector": "Expected a selector followed by '{'",
+            "invalidKeyframeSelector": "Invalid keyframe selector \"{selector}\""
+          }
+        },
+        "pageEditor": {
+          "andMoreMore": "and {more, number} more",
+          "cancel": "Cancel",
+          "qrCode": "QR code",
+          "viewLive": "View live",
+          "putOnNfc": "Put on NFC",
+          "noQrCodeLinksTo": "No QR code links to this page yet",
+          "publishedVVersion": "Published · v{version}",
+          "youHaveViewOnlyAccess": "You have view-only access, so this page can't be edited here.",
+          "whenYouPublishScansOf": "When you publish, scans of <span>{codeLabel}</span> open this page. The printed code stays the same. Until then, scans still open {opensNow}.",
+          "youHaveUnpublishedChangesFrom": "You have unpublished changes from {value} in this browser.",
+          "restore": "Restore",
+          "discard": "Discard",
+          "thisPageWasPublishedFrom": "This page was published from somewhere else. Reload to continue from the latest version.",
+          "reload": "Reload",
+          "blocks": "Blocks",
+          "design": "Design",
+          "settings": "Settings",
+          "visitorsNeverSeeSampleLinks": "Visitors never see sample links, but they do see sample text and photos. Replace them with your own, or remove them.",
+          "removeAllSamples": "Remove all samples",
+          "thisPageStartsWithSample": "This page starts with sample text, numbers and photos from its template. Replace them with your own before you share the code.",
+          "thisPageIsEmptyAdd": "This page is empty. Add your first block.",
+          "sample": "Sample",
+          "sampleReplaceOrRemove": "Sample: replace or remove",
+          "thisBlockTypeIsNo": "This block type is no longer available. Remove it to publish.",
+          "livePreviewTapABlock": "Live preview · tap a block to edit it",
+          "publishWithSamplesFromThe": "Publish with samples from the template?",
+          "visitorsWontSeeSampleLinks": "Visitors won't see sample links, but they will see sample text and photos.",
+          "keepEditing": "Keep editing",
+          "publishAnyway": "Publish anyway",
+          "removeSamplesAndPublish": "Remove samples and publish",
+          "allPages": "All pages",
+          "backToTheCode": "Back to the code",
+          "pageTitle": "Page title",
+          "untitledTypelabel": "Untitled {typeLabel}",
+          "publishS": "Publish (⌘S)",
+          "dragToReorder": "Drag to reorder",
+          "moveUp": "Move up",
+          "moveDown": "Move down",
+          "showBlock": "Show block",
+          "hideBlock": "Hide block",
+          "hiddenOnThePage": "Hidden on the page",
+          "hide": "Hide",
+          "duplicateBlock": "Duplicate block",
+          "removeBlock": "Remove block",
+          "notPublishedYet": "Not published yet",
+          "unpublishedChanges": "Unpublished changes",
+          "publishing": "Publishing...",
+          "publish": "Publish",
+          "edit": "Edit",
+          "preview": "Preview",
+          "undo": "Undo",
+          "someAreInBlocksYouve": "Some are in blocks you've changed: edit those yourself.",
+          "scansOfThisCodeNow": "Scans of this code now open the page.",
+          "scansNowOpenTheUpdated": "Scans now open the updated page.",
+          "createAQrCodeFor": "Create a QR code for this page to share it.",
+          "samplesRemovedFixTheRemaining": "Samples removed. Fix the remaining issues before publishing",
+          "published": "Published",
+          "samplesOnPage": "{count, plural, one {# sample from the template is still on this page.} other {# samples from the template are still on this page.}}",
+          "samplesStillOnPage": "{count, plural, one {This sample is still on the page.} other {These # samples are still on the page.}}",
+          "sampleKinds": {
+            "link": "Sample link: {text}",
+            "photo": "Sample photo: {text}",
+            "text": "Sample text: {text}"
+          },
+          "sampleWithLink": "{line} ({link})",
+          "blockRemoved": "Block removed",
+          "samplesRemoved": "Samples removed",
+          "unpublishedDetail": {
+            "switching": "Scans still open {opensNow} until you publish.",
+            "notReady": "Until you publish, scans show “This page isn't ready yet”.",
+            "firstPublish": "Publish to put your content on this page.",
+            "lastPublished": "Scans open the last published version until you publish.",
+            "keptInBrowser": "Your changes are kept in this browser until you publish."
+          },
+          "opensNow": {
+            "currentPage": "the current page",
+            "currentPageTitled": "the current page ({title})",
+            "notFoundPage": "a \"not found\" page"
+          }
+        },
+        "themeControls": {
+          "savedThemes": "Saved themes",
+          "useTheColorsOfYour": "Use the colors of your QR themes here. <link>Save a theme</link> in the editor first.",
+          "presets": "Presets",
+          "colors": "Colors",
+          "matchColors": "Match colors",
+          "someTextMayBeHard": "Some text may be hard to read (contrast {value}:1). Try \"Match colors\".",
+          "style": "Style",
+          "background": "Background",
+          "logo": "Logo",
+          "deriveTextAndCardColors": "Derive text and card colors from the background and accent",
+          "font": "Font",
+          "headingFont": "Heading font",
+          "cornerRadius": "Corner radius",
+          "buttons": "Buttons",
+          "spacing": "Spacing",
+          "type": "Type",
+          "shape": "Shape",
+          "from": "From",
+          "to": "To",
+          "angle": "Angle",
+          "imageLink": "Image link",
+          "darken": "Darken",
+          "texture": "Texture",
+          "logoImage": "Logo image",
+          "sameAsText": "Same as text",
+          "pill": "Pill",
+          "square": "Square",
+          "compact": "Compact",
+          "normal": "Normal",
+          "relaxed": "Relaxed",
+          "solid": "Solid",
+          "gradient": "Gradient",
+          "image": "Image",
+          "linear": "Linear",
+          "glowFromTheTop": "Glow from the top",
+          "none": "None",
+          "grain": "Grain",
+          "dots": "Dots",
+          "grid": "Grid",
+          "colorFields": {
+            "background": "Background",
+            "foreground": "Text",
+            "primary": "Accent",
+            "primaryForeground": "Text on accent",
+            "muted": "Cards",
+            "mutedForeground": "Secondary text"
+          },
+          "fonts": {
+            "system": "System",
+            "rounded": "Rounded",
+            "humanist": "Humanist",
+            "serif": "Serif",
+            "mono": "Monospace"
+          },
+          "presetNames": {
+            "classic": "Classic",
+            "midnight": "Midnight",
+            "sand": "Sand",
+            "forest": "Forest",
+            "berry": "Berry",
+            "ocean": "Ocean",
+            "graphite": "Graphite",
+            "sunset": "Sunset"
+          }
+        },
+        "fields": {
+          "removeImage": "Remove image",
+          "altText": "Alt text",
+          "moveUp": "Move up",
+          "moveDown": "Move down",
+          "remove": "Remove"
+        },
+        "unpublishedBar": {
+          "notLiveYet": "Not live yet.",
+          "unpublishedChanges": "Unpublished changes",
+          "publishing": "Publishing...",
+          "publish": "Publish"
+        },
+        "leaveGuard": {
+          "leaveWithoutPublishing": "Leave without publishing?",
+          "yourChangesArentLiveYet": "Your changes aren't live yet: scans keep opening the page as it was last published. They stay saved in this browser, so you can publish them when you come back.",
+          "leave": "Leave",
+          "keepEditing": "Keep editing"
+        },
+        "pageSettingsEditor": {
+          "description": "Description",
+          "shareImage": "Share image",
+          "showInSearchEngines": "Show in search engines"
+        },
+        "addBlockMenu": {
+          "addBlock": "Add block",
+          "noBlocksFound": "No blocks found.",
+          "searchBlocks": "Search blocks"
+        },
+        "blockCopy": {
+          "blocks": {
+            "address-map": {
+              "label": "Address & map",
+              "description": "Your address with directions in Google Maps, Apple Maps or Waze"
+            },
+            "apps": {
+              "label": "App download",
+              "description": "App Store, Google Play and web links; the visitor's store comes first"
+            },
+            "audio": {
+              "label": "Audio",
+              "description": "Music, a podcast or a voice message, with a playlist"
+            },
+            "button": {
+              "label": "Button",
+              "description": "One prominent call to action"
+            },
+            "contact": {
+              "label": "Contact card",
+              "description": "Name, phones, emails and a Save contact button (vCard)"
+            },
+            "coupon": {
+              "label": "Coupon",
+              "description": "A discount code with barcode, validity dates and terms"
+            },
+            "details": {
+              "label": "Details",
+              "description": "Labels and values, as a list or a grid of tiles"
+            },
+            "divider": {
+              "label": "Divider",
+              "description": "A line between sections"
+            },
+            "event": {
+              "label": "Event",
+              "description": "Date, time, venue and add-to-calendar links"
+            },
+            "file-download": {
+              "label": "Downloads",
+              "description": "Files people can save: PDFs, images, audio, video"
+            },
+            "form": {
+              "label": "Form",
+              "description": "Questions, ratings, NPS and contact details; responses go to your inbox"
+            },
+            "gallery": {
+              "label": "Gallery",
+              "description": "A grid of photos that open full screen"
+            },
+            "header": {
+              "label": "Profile header",
+              "description": "Photo or logo, name and a short bio"
+            },
+            "hours": {
+              "label": "Opening hours",
+              "description": "Weekly hours with an Open now badge"
+            },
+            "image": {
+              "label": "Image",
+              "description": "A photo, poster or banner"
+            },
+            "links": {
+              "label": "Link list",
+              "description": "A stack of buttons to your sites, shop and socials"
+            },
+            "wifi": {
+              "label": "Wi-Fi",
+              "description": "Network name and password with copy buttons"
+            },
+            "menu": {
+              "label": "Menu",
+              "description": "Sections of dishes or products with prices, photos and allergens"
+            },
+            "payment": {
+              "label": "Payment links",
+              "description": "PayPal, Venmo, bank details and more. Payments happen in each app"
+            },
+            "pdf": {
+              "label": "PDF",
+              "description": "A menu, brochure or manual to read or download"
+            },
+            "product": {
+              "label": "Product details",
+              "description": "Ingredients, allergens, nutrition, certifications and care, with the GTIN"
+            },
+            "review-links": {
+              "label": "Review links",
+              "description": "Google and other review buttons, shown to every visitor"
+            },
+            "socials": {
+              "label": "Social icons",
+              "description": "Instagram, TikTok, LinkedIn and more as icons"
+            },
+            "spacer": {
+              "label": "Spacer",
+              "description": "Empty space between blocks"
+            },
+            "text": {
+              "label": "Text",
+              "description": "A heading and a paragraph"
+            },
+            "timeline": {
+              "label": "Timeline",
+              "description": "Entries in order: jobs and schools, a day's schedule, milestones"
+            },
+            "video-embed": {
+              "label": "Video",
+              "description": "A YouTube, Vimeo or Loom video"
+            },
+            "video-file": {
+              "label": "Video file",
+              "description": "An MP4 or WebM video you upload"
+            },
+            "page-settings": {
+              "label": "Page settings",
+              "description": "Share preview, search indexing and custom CSS"
+            }
+          },
+          "categories": {
+            "content": "Content",
+            "links": "Links & social",
+            "media": "Media",
+            "contact": "Contact & location",
+            "forms": "Forms",
+            "commerce": "Menus & commerce",
+            "layout": "Layout"
+          }
         }
       },
       "settings": {
