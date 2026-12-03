@@ -80,9 +80,8 @@ const TRANSLATED_SEGMENT = `:locale(${TRANSLATED_LOCALES.map(
 /**
  * The English-only pages' old translated URLs, to the English page with the
  * query kept: /es/pricing → /pricing, /ja/qr-code-generator/wifi?x=1 →
- * /qr-code-generator/wifi?x=1. The home page too: /es → / (where a
- * signed-in visitor goes on to the dashboard, as /es did) and /es/home →
- * /home (the logo's address, which never does). And the English-only
+ * /qr-code-generator/wifi?x=1. The home page too: /es → / and /es/home →
+ * /home (its older address). And the English-only
  * pages outside app/[lang] (paths.ts ENGLISH_ONLY_OUTSIDE_PATHS), which
  * never had translated URLs: /es/blog → /blog, /ja/compare/x → /compare/x,
  * rather than a 404.

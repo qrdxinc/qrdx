@@ -2508,17 +2508,28 @@ describe("proxy.ts", () => {
       session.signedIn = false;
     });
 
-    it("sends a signed-in visitor on / to the dashboard before the site sees the request", async () => {
+    it("gives a signed-in visitor on / the site's page too: no redirect, no session lookup", async () => {
+      session.signedIn = true;
+      session.lookups = 0;
+      const response = await home(
+        request("https://qrdx.dev/", { cookie: SESSION }),
+      );
+      expect(response.status).toBe(200);
+      expect(response.headers.get("location")).toBeNull();
+      expect(forwarded(response)(SITE_KEY_HEADER)).toBe(KEY);
+      expect(session.lookups).toBe(0);
+      session.signedIn = false;
+    });
+
+    it("never sends a signed-in visitor on / to the dashboard, whichever groups are on", async () => {
       session.signedIn = true;
       for (const proxy of [home, on, both, off]) {
         const response = await proxy(
           request("https://qrdx.dev/", { cookie: SESSION }),
         );
-        expect(response.status).toBe(307);
-        expect(response.headers.get("location")).toBe(
+        expect(response.headers.get("location")).not.toBe(
           "https://qrdx.dev/dashboard",
         );
-        expect(forwarded(response)(SITE_KEY_HEADER)).toBeUndefined();
       }
       session.signedIn = false;
     });
@@ -2543,7 +2554,7 @@ describe("proxy.ts", () => {
       const response = await home(
         request("https://qrdx.dev/", { cookie: SESSION }),
       );
-      expect(session.lookups).toBe(1);
+      expect(session.lookups).toBe(0);
       expect(response.headers.get("location")).toBeNull();
       expect(forwarded(response)(SITE_KEY_HEADER)).toBe(KEY);
     });

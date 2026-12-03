@@ -1,4 +1,4 @@
-import { isAuthCookieName, withoutAuthCookies } from "@repo/auth/auth-cookies";
+import { withoutAuthCookies } from "@repo/auth/auth-cookies";
 import { workspaceSlugFromPath } from "@repo/availability/workspace-pattern";
 import {
   CONSOLE_KEY_HEADER,
@@ -124,9 +124,8 @@ const asksForMarkdown = (request: NextRequest) =>
 /**
  * Without the site (a self-hosted copy) there's no home page: / and /home
  * open the playground (owner decision, 30 Nov 2026), and next.config.ts
- * sends the other marketing pages to qrdx.dev. Here rather than there: a
- * signed-in visitor on / goes to their dashboard first, and a config
- * redirect would run before that check.
+ * sends the other marketing pages to qrdx.dev. Here rather than there, so
+ * an agent asking for Markdown on / still gets this app's /index.md.
  */
 const toPlayground = (request: NextRequest) =>
   NextResponse.redirect(new URL("/playground", request.url));
@@ -210,14 +209,6 @@ function next(request: NextRequest): NextResponse {
   return response;
 }
 
-/** Whether the request carries a Better Auth session cookie (not whether it's valid). */
-const hasSessionCookie = (request: NextRequest) =>
-  request.cookies
-    .getAll()
-    .some(
-      ({ name }) => isAuthCookieName(name) && name.endsWith("session_token"),
-    );
-
 export default async function proxy(request: NextRequest) {
   // Customers' domains only serve their short links (null on QRdx's own hosts).
   const customDomainResponse = await routeCustomDomain(request);
@@ -246,18 +237,12 @@ export default async function proxy(request: NextRequest) {
   ) {
     return new NextResponse("Not found", { status: 404 });
   }
-  // Signed-in visitors on the home page go straight to their dashboard (from
-  // /es too: next.config.ts redirects it to / first). Only a request with a
-  // session cookie pays for the session lookup; everyone else, crawlers
-  // included, gets the page: next() sends it on to the site while the home
-  // group is on, so this check comes first.
+  // The home page is the same page for everyone, signed in or not: no
+  // session lookup and no redirect here (owner decision, 29 Nov 2026). A
+  // signed-in visitor reaches the dashboard from the header, which the site
+  // swaps from "Sign in" to "Dashboard" once the browser says it's signed in.
+  // next() sends the request on to the site while the home group is on.
   if (isHomePath(request.nextUrl.pathname)) {
-    if (hasSessionCookie(request)) {
-      const session = await getSessionAllowingHold(await headers());
-      if (session) {
-        return NextResponse.redirect(new URL("/dashboard", request.url));
-      }
-    }
     // No site: the playground. An agent asking for Markdown still gets this
     // app's /index.md.
     if (!(SITE_ON || asksForMarkdown(request))) return toPlayground(request);
@@ -384,10 +369,11 @@ export const config = {
     // The home group's /home: that path alone, as the site serves it
     // (/home/x stays this app's 404).
     "/:prefix([hH][oO][mM][eE])",
-    // The home page (lib/home-path.ts): signed-in visitors go to their
-    // dashboard, before the site's home group gets it. It's English only:
-    // /en and /es, /pt-br and the other languages' roots redirect to / in
-    // next.config.ts before this runs (tests/lib/home-redirect.test.ts).
+    // The home page (lib/home-path.ts): the site's home group gets it, the
+    // same page for everyone; without the site it opens the playground. It's
+    // English only: /en and /es, /pt-br and the other languages' roots
+    // redirect to / in next.config.ts before this runs
+    // (tests/lib/home-redirect.test.ts).
     "/",
     "/oauth/:path*",
     "/invite/:path*",

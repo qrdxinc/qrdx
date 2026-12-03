@@ -1,7 +1,6 @@
 // The marketing site serves the home page at / and at /home (its home group,
-// tests/lib/site-zone.test.ts): the logo links to /home, which never sends a
-// signed-in visitor to the dashboard (tests/lib/home-redirect.test.ts covers
-// the redirect at /). This app has no home page of its own, so neither
+// tests/lib/site-zone.test.ts), the same page for everyone, signed in or not
+// (tests/lib/home-redirect.test.ts). This app has no home page of its own, so neither
 // address is rewritten here: with the site's home group off they're this
 // app's 404, and without the site (a self-hosted copy) proxy.ts sends both
 // to the playground. The home page is English only: /<language> redirects
@@ -113,9 +112,8 @@ describe("next.config.ts", () => {
   });
 
   it.each(SEGMENTS)("redirects /%s to /", async (segment) => {
-    // A signed-in visitor goes on from / to the dashboard (proxy.ts,
-    // tests/lib/home-redirect.test.ts); this step leaves their language
-    // cookie alone, so the app keeps its language.
+    // This step leaves the language cookie alone, so the app keeps its
+    // language.
     const response = await unstable_getResponseFromNextConfig({
       url: `https://qrdx.dev/${segment}`,
       nextConfig,

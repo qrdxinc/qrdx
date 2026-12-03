@@ -230,13 +230,13 @@ const renderHindi = (node: ReactNode) =>
 describe("translated chrome, rendered in Hindi", () => {
   // Each section and links it must render as given (the owner's report and
   // the crawl of /hi). The marketing pages are English only, so their links
-  // stay unprefixed; the logo goes to the English home page's /home
-  // address. The home page's sections are the marketing site's.
+  // stay unprefixed; the logo goes to the English home page. The home
+  // page's sections are the marketing site's.
   it.each([
     [
       "navbar",
       () => import("@/components/sections/navbar").then((m) => <m.Navbar />),
-      ["/hi/playground", "/home", "/pricing"],
+      ["/hi/playground", "/", "/pricing"],
     ],
     [
       "footer",
@@ -248,7 +248,7 @@ describe("translated chrome, rendered in Hindi", () => {
         "/hi/playground",
         "/hi/ai/art",
         "/hi/mcp",
-        "/home",
+        "/",
         "/pricing",
         "/qr-codes-for/restaurants",
       ],
@@ -410,7 +410,7 @@ describe("links to the site's pages", () => {
     }
   });
 
-  it("hold for the logo, which links to the home page's /home", async () => {
+  it("hold for the logo, which links to the home page", async () => {
     const { Navbar } = await import("@/components/sections/navbar");
     const { FooterSection } = await import(
       "@/components/sections/footer-section"
@@ -421,7 +421,7 @@ describe("links to the site's pages", () => {
     ] as const) {
       const logos = [...renderHindi(node).matchAll(/<a\b[^>]*>/g)]
         .map((match) => match[0])
-        .filter((tag) => /\bhref="\/home"/.test(tag));
+        .filter((tag) => /\bhref="\/"/.test(tag));
       expect(logos.length, name).toBeGreaterThan(0);
       for (const tag of logos) {
         expect(tag, `${name}: ${tag}`).not.toContain("data-next-link");
