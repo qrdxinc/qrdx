@@ -20,6 +20,7 @@ import {
   LOCALE_INFO,
   type Locale,
   localeFromSegment,
+  type TranslatedLocale,
 } from "./config";
 import localized from "./localized-paths.json";
 
@@ -106,6 +107,33 @@ export const SITE_TRANSLATED_PATHS: readonly string[] =
 
 const SITE_TRANSLATED_MATCHERS = SITE_TRANSLATED_PATHS.map(routeMatcher);
 
+/**
+ * The languages the site zone serves SITE_TRANSLATED_PATHS in: the ten it
+ * has its own translations of (the private site's messages/<locale>.json).
+ * A language added to config.ts later (Arabic, Turkish and the others of
+ * 3 Dec 2026) isn't here until the site translates its generator pages
+ * into it: until then those URLs redirect to the English page in that
+ * language (routing.ts englishOnlyRedirects), whether the site's groups
+ * are on or not, and localizeSitePath leaves them in English.
+ */
+export const SITE_LOCALES: readonly TranslatedLocale[] = [
+  "es",
+  "pt-BR",
+  "fr",
+  "de",
+  "it",
+  "ja",
+  "ko",
+  "zh-Hans",
+  "id",
+  "hi",
+];
+
+/** Whether the site zone serves its translated pages in `locale`. */
+export function isSiteLocale(locale: Locale): locale is TranslatedLocale {
+  return (SITE_LOCALES as readonly string[]).includes(locale);
+}
+
 export function isSiteTranslatedPath(path: string): boolean {
   return SITE_TRANSLATED_MATCHERS.some((matches) => matches(path));
 }
@@ -113,11 +141,12 @@ export function isSiteTranslatedPath(path: string): boolean {
 /**
  * A page the site zone serves in every language, in `locale`:
  * "/qr-code-generator/wifi" in Spanish → "/es/qr-code-generator/wifi".
- * English, and any other page, keep the path as it is. Only for links the
+ * English, a language the site doesn't serve yet (SITE_LOCALES), and any
+ * other page keep the path as it is. Only for links the
  * site renders: this app never serves these URLs itself.
  */
 export function localizeSitePath(path: string, locale: Locale): string {
-  if (locale === DEFAULT_LOCALE || !isSiteTranslatedPath(path)) return path;
+  if (!(isSiteLocale(locale) && isSiteTranslatedPath(path))) return path;
   return `/${LOCALE_INFO[locale].segment}${path}`;
 }
 
