@@ -253,7 +253,10 @@ export function RedirectsStep({
                     <span className="truncate line-through decoration-foreground/30">
                       {displayLink(item.from)}
                     </span>
-                    <ArrowRight3 aria-hidden className="size-3 shrink-0 rtl:-scale-x-100" />
+                    <ArrowRight3
+                      aria-hidden
+                      className="size-3 shrink-0 rtl:-scale-x-100"
+                    />
                     <span className="truncate text-foreground">
                       {displayLink(item.to)}
                     </span>

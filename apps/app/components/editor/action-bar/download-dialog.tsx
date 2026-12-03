@@ -622,9 +622,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
               {printSize} {printUnit}
             </dd>
             <dt>{t("color")}</dt>
-            <dd className="text-foreground text-end uppercase">
-              {colorMode}
-            </dd>
+            <dd className="text-foreground text-end uppercase">{colorMode}</dd>
             <dt>{t("bleed")}</dt>
             <dd className="text-foreground text-end">
               {printBleed ? t("printbleedMm", { printBleed }) : t("none")}

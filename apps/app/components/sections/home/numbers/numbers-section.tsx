@@ -20,8 +20,12 @@ const HATCH =
 function FrameMarks() {
   return (
     <div aria-hidden="true" className="pointer-events-none">
-      <span className={cn(HATCH, "-top-6 -inset-s-6 md:-top-8 md:-inset-s-8")} />
-      <span className={cn(HATCH, "-top-6 -inset-e-6 md:-top-8 md:-inset-e-8")} />
+      <span
+        className={cn(HATCH, "-top-6 -inset-s-6 md:-top-8 md:-inset-s-8")}
+      />
+      <span
+        className={cn(HATCH, "-top-6 -inset-e-6 md:-top-8 md:-inset-e-8")}
+      />
       <span
         className={cn(HATCH, "-bottom-6 -inset-s-6 md:-bottom-8 md:-inset-s-8")}
       />

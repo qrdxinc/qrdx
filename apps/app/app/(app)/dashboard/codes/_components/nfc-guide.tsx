@@ -55,9 +55,7 @@ export function NfcGuide({
               <tr className="text-muted-foreground border-b text-xs">
                 <th className="py-1.5 font-normal">{t("chip")}</th>
                 <th className="py-1.5 font-normal">{t("memory")}</th>
-                <th className="py-1.5 text-end font-normal">
-                  {t("thisLink")}
-                </th>
+                <th className="py-1.5 text-end font-normal">{t("thisLink")}</th>
               </tr>
             </thead>
             <tbody>

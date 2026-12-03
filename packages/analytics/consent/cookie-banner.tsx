@@ -85,7 +85,7 @@ export function CookieBanner({ link: Link }: { link: ConsentLink }) {
       aria-labelledby="cookie-banner-title"
       aria-describedby="cookie-banner-description"
       className={cn(
-        "fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 animate-in duration-300 ease-[cubic-bezier(.32,.72,0,1)] fade-in-0 slide-in-from-bottom-4 motion-reduce:animate-none sm:inset-x-auto sm:bottom-6 sm:inset-s-6 sm:w-[26rem]",
+        "fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 animate-in duration-300 ease-[cubic-bezier(.32,.72,0,1)] fade-in-0 slide-in-from-bottom-4 motion-reduce:animate-none sm:inset-x-auto sm:inset-s-6 sm:bottom-6 sm:w-[26rem]",
         // Painted with the page: no entrance animation (and no restart of
         // one when c15t takes over the same element).
         "[:root[data-consent-prompt]_&]:animate-none",

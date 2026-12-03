@@ -76,9 +76,7 @@ export default async function AdminAiUsagePage() {
                   <TableHead>Model</TableHead>
                   <TableHead className="text-end">Requests</TableHead>
                   <TableHead className="text-end">Prompt tokens</TableHead>
-                  <TableHead className="text-end">
-                    Completion tokens
-                  </TableHead>
+                  <TableHead className="text-end">Completion tokens</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
