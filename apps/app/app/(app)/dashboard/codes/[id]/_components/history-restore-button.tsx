@@ -15,7 +15,24 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { restoreQrCodeVersion } from "@/actions/bulk-codes";
 import { useOrganizeAction } from "@/app/(app)/dashboard/codes/_components/use-organize-action";
-import { VERSION_FIELDS } from "@/app/(app)/dashboard/codes/_lib/version-diff";
+import {
+  VERSION_FIELD_KEYS,
+  VERSION_FIELDS,
+} from "@/app/(app)/dashboard/codes/_lib/version-diff";
+
+/**
+ * A setting's name in the person's language, from the English label the
+ * server lists (restores, skipped); a label it doesn't know stays as is.
+ */
+function useFieldName() {
+  const fields = useTranslations("app.dashboard.codes.historyPanel.fields");
+  return (label: string) => {
+    const field = VERSION_FIELD_KEYS.find(
+      (key) => VERSION_FIELDS[key].label === label,
+    );
+    return field ? fields(field) : label;
+  };
+}
 
 export function HistoryRestoreButton({
   codeId,
@@ -31,6 +48,7 @@ export function HistoryRestoreButton({
   undoes: string[];
 }) {
   const t = useTranslations("app.dashboard.codes.historyRestoreButton");
+  const fieldName = useFieldName();
   const [open, setOpen] = useState(false);
   const { run, isPending } = useOrganizeAction();
 
@@ -39,13 +57,17 @@ export function HistoryRestoreButton({
       () => restoreQrCodeVersion({ codeId, versionId }),
       {
         success: ({ restored }) =>
-          restored.length > 0 ? "Version restored" : "Nothing to restore",
+          restored.length > 0 ? t("versionRestored") : t("nothingToRestore"),
         description: ({ restored, skipped }) =>
           [
             restored.length > 0 &&
-              `Restored: ${restored.map((change) => change.label).join(", ")}.`,
+              t("restoredList", {
+                list: restored
+                  .map((change) => fieldName(change.label))
+                  .join(", "),
+              }),
             skipped.length > 0 &&
-              `Kept as is: ${skipped.join(", ")} (passwords are never stored in history; some settings need a paid plan or a verified domain).`,
+              t("keptAsIs", { list: skipped.map(fieldName).join(", ") }),
           ]
             .filter(Boolean)
             .join(" ") || null,
@@ -73,7 +95,11 @@ export function HistoryRestoreButton({
             </AlertDialogTitle>
             <AlertDialogDescription>
               {undoes.length > 0 && (
-                <>{t("thisChangesBackValue", { value: undoes.join(", ") })} </>
+                <>
+                  {t("thisChangesBackValue", {
+                    value: undoes.map(fieldName).join(", "),
+                  })}{" "}
+                </>
               )}
               {t("laterEditsToTheseSettings")}
               {undoes.includes(VERSION_FIELDS.domainId.label) &&

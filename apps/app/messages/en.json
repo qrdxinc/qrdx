@@ -5948,6 +5948,9 @@
         "timeZoneSwitch": {
           "currentShowUtc": "{current} · show UTC",
           "utcShowLocal": "UTC · show {local}"
+        },
+        "charts": {
+          "scans": "Scans"
         }
       },
       "barcodes": {
@@ -6205,7 +6208,14 @@
             "newTagsValue": "New tags: {value}.",
             "auto": "auto",
             "rowsWithProblemsAreSkipped": "Rows with problems are skipped.",
-            "sentImportChunkSizeAt": "Sent {IMPORT_CHUNK_SIZE} at a time; you can pause and resume."
+            "sentImportChunkSizeAt": "Sent {IMPORT_CHUNK_SIZE} at a time; you can pause and resume.",
+            "fields": {
+              "destination": "Destination URL",
+              "title": "Title",
+              "folder": "Folder",
+              "tags": "Tags",
+              "slug": "Slug"
+            }
           },
           "issues": {
             "destinationMissing": "Destination URL is missing",
@@ -6340,7 +6350,12 @@
           "untitledTypelabel": "Untitled {typeLabel}"
         },
         "codeTabsNav": {
-          "codeSections": "Code sections"
+          "codeSections": "Code sections",
+          "tabs": {
+            "overview": "Overview",
+            "analytics": "Analytics",
+            "settings": "Settings"
+          }
         },
         "historyPanel": {
           "labelChanged": "{label} changed",
@@ -6351,7 +6366,28 @@
           "noChangesYetWhenYou": "No changes yet. When you edit this code, its earlier settings show up here.",
           "actorChangedOn": "<strong>{actor}</strong> <muted>changed on {changeWhen}</muted>",
           "showingTheLatestShownOf": "Showing the latest {SHOWN, number} of {total, number} versions. Up to 100 are kept per code.",
-          "valueUtc": "{value} UTC"
+          "valueUtc": "{value} UTC",
+          "fields": {
+            "kind": "Type",
+            "destinationUrl": "Destination",
+            "title": "Title",
+            "style": "QR design",
+            "domainId": "Short link domain",
+            "startsAt": "Start date",
+            "expiresAt": "Expiry date",
+            "scanLimit": "Scan limit",
+            "fallbackUrl": "Fallback URL",
+            "hasPassword": "Password",
+            "routing": "Routing rules",
+            "utm": "UTM parameters",
+            "pixels": "Tracking pixels"
+          },
+          "empty": {
+            "title": "no title",
+            "domainId": "default short link",
+            "scanLimit": "no limit",
+            "none": "none"
+          }
         },
         "historyRestoreButton": {
           "restore": "Restore",
@@ -6361,7 +6397,11 @@
           "cancel": "Cancel",
           "theShortLinkChangesWith": " The short link changes with the domain, so download the QR code again afterwards.",
           "restoring": "Restoring...",
-          "restoreVersion": "Restore version"
+          "restoreVersion": "Restore version",
+          "versionRestored": "Version restored",
+          "nothingToRestore": "Nothing to restore",
+          "restoredList": "Restored: {list}.",
+          "keptAsIs": "Kept as is: {list} (passwords are never stored in history; some settings need a paid plan or a verified domain)."
         },
         "inactiveSettingsNotice": {
           "savedFromLink": "{count, plural, one {{names} is saved from when this code was a website link. Hosted pages don't use it. It works again if you switch back with Change type.} other {{names} are saved from when this code was a website link. Hosted pages don't use them. They work again if you switch back with Change type.}}",
@@ -6414,7 +6454,20 @@
           "pausedScansGoToYour": "Paused: scans go to your fallback URL or a neutral page.",
           "liveAndPasswordProtected": "Live and password protected.",
           "liveEveryScanGoesThrough": "Live: every scan goes through.",
-          "reachedItsLimitOfValue": "Reached its limit of {value} scans."
+          "reachedItsLimitOfValue": "Reached its limit of {value} scans.",
+          "status": {
+            "live": "Live",
+            "paused": "Paused",
+            "scheduled": "Scheduled",
+            "ended": "Ended",
+            "scanLimit": "Scan limit reached"
+          },
+          "startsOn": "Starts <when></when>. Until then scans show a \"not active yet\" page.",
+          "endedOn": "Ended <when></when>.",
+          "enterAValidDate": "Enter a valid date and time",
+          "scanLimitWholeNumber": "The scan limit must be a whole number above 0",
+          "starts": "Starts",
+          "ends": "Ends"
         },
         "lifecyclePanel": {
           "accessSchedule": "Access & schedule"
@@ -6452,7 +6505,17 @@
           "trackingPixelsValueArePart": "Tracking pixels ({value}) are part of {value2}.",
           "saving": "Saving…",
           "save": "Save",
-          "trackingSettingsSaved": "Tracking settings saved"
+          "trackingSettingsSaved": "Tracking settings saved",
+          "providerIds": {
+            "ga4": "Google Analytics 4 measurement ID",
+            "gtm": "Google Tag Manager container ID",
+            "meta": "Meta (Facebook) pixel ID",
+            "tiktok": "TikTok pixel ID",
+            "linkedin": "LinkedIn Insight Tag partner ID"
+          },
+          "providerHints": {
+            "gtm": "Loads only when the page opens on one of your custom domains."
+          }
         },
         "preciseLocationPanel": {
           "seeWhereYourCodeIs": "See where your code is scanned, down to about 100 m, from scanners who choose to share it. Off by default; everyone else keeps IP-based country and city. <link>How it works</link>",
@@ -6490,7 +6553,12 @@
           "location": "Location",
           "openInOpenstreetmap": "Open in OpenStreetMap",
           "showFewer": "Show fewer",
-          "showAllLength": "Show all {length}"
+          "showAllLength": "Show all {length}",
+          "columns": {
+            "count": "Scans",
+            "accuracy": "Accuracy",
+            "last": "Last scan"
+          }
         },
         "routingPanel": {
           "upgradeToValue": "Upgrade to {value}",
@@ -6577,7 +6645,48 @@
           "routingRulesSaved": "Routing rules saved",
           "labelEnterTheAreasCenter": "{label}: enter the area's center as latitude, longitude, like 40.7128, -74.0060.",
           "labelTheRadiusMustBe": "{label}: the radius must be between 100 m and 500 km.",
-          "aBTest": "A/B test"
+          "aBTest": "A/B test",
+          "deviceNames": {
+            "mobile": "Phone",
+            "tablet": "Tablet",
+            "desktop": "Desktop",
+            "other": "Other"
+          },
+          "conditionNames": {
+            "device": "Device",
+            "os": "Operating system",
+            "country": "Country",
+            "region": "Region",
+            "language": "Language",
+            "schedule": "Time of day",
+            "dates": "Date range",
+            "scans": "Scan count",
+            "geofence": "Area"
+          },
+          "presets": {
+            "labels": {
+              "smartAppLink": "Smart app link (App Store / Google Play)",
+              "country": "Country",
+              "language": "Visitor language",
+              "businessHours": "Business hours",
+              "dateRange": "Date range (campaign)",
+              "firstScans": "First scans",
+              "geofence": "Inside an area (geofence)",
+              "abSplit": "A/B split",
+              "empty": "Empty rule"
+            },
+            "ruleNames": {
+              "appStore": "iPhone & iPad → App Store",
+              "googlePlay": "Android → Google Play",
+              "byCountry": "By country",
+              "byLanguage": "By language",
+              "businessHours": "Business hours",
+              "campaignDates": "Campaign dates",
+              "firstScans": "First {count, number} scans",
+              "insideTheArea": "Inside the area",
+              "abTest": "A/B test"
+            }
+          }
         },
         "utmPanel": {
           "tagEveryScanForGoogle": "Tag every scan for Google Analytics and other tools. Parameters are added to the URL each scan opens (after smart routing) unless the URL already has them. <link>Learn more</link>",
@@ -6687,7 +6796,44 @@
           "options": "Options",
           "openingOneCreatesTheCode": "Opening one creates the code first.",
           "tryAgain": "Try again",
-          "accessSchedule": "Access & schedule"
+          "accessSchedule": "Access & schedule",
+          "copy": {
+            "utm": {
+              "label": "UTM",
+              "blurb": "Tag scans for analytics",
+              "summary": "UTM parameters tag every scan for Google Analytics and other tools."
+            },
+            "routing": {
+              "label": "Routing",
+              "blurb": "By device, country, time",
+              "summary": "Smart routing sends each scan by device, country, language or time."
+            },
+            "ab": {
+              "label": "A/B test",
+              "blurb": "Split scans across URLs",
+              "summary": "A/B tests split scans between two or more destinations."
+            },
+            "password": {
+              "label": "Password",
+              "blurb": "Ask for a password",
+              "summary": "A password keeps the destination private until a visitor enters it."
+            },
+            "schedule": {
+              "label": "Schedule",
+              "blurb": "Start and end dates",
+              "summary": "A schedule turns the code on and off on the dates you pick."
+            },
+            "pixels": {
+              "label": "Pixels",
+              "blurb": "Load your ad pixels",
+              "summary": "Tracking pixels load your analytics and ad tags on the page."
+            },
+            "conversions": {
+              "label": "Conversions",
+              "blurb": "Attribute sales to scans",
+              "summary": "Conversion tracking attributes sales on your website to scans."
+            }
+          }
         },
         "codeOverview": {
           "heldNote": "Waiting for a safety check. Links from new accounts to some kinds of addresses, such as URL shorteners, IP addresses or lookalike domains, are checked by a person before they go live, so this code is off until then. Don't print it yet. Questions: {email}",
@@ -6828,7 +6974,14 @@
           "deleteName": "Delete {name}",
           "on": "(on)",
           "searchCodes": "Search codes",
-          "searchTitleLinkNotesOr": "Search title, link, notes or tags"
+          "searchTitleLinkNotesOr": "Search title, link, notes or tags",
+          "sorts": {
+            "newest": "Newest first",
+            "oldest": "Oldest first",
+            "scans": "Most scans",
+            "recent": "Recently scanned",
+            "title": "Title A–Z"
+          }
         },
         "codesView": {
           "noDynamicQrCodesYet": "No dynamic QR codes yet",
@@ -7404,7 +7557,8 @@
           "loadingMoreFiles": "Loading files…",
           "tryAgain": "Try again",
           "couldntLoadMoreFiles": "Couldn't load more files. Try again.",
-          "allFilesShown": "That's every file."
+          "allFilesShown": "That's every file.",
+          "blockedFilesArentServed": "Blocked files aren't served anywhere. They either failed our upload checks or were removed after a report. You can delete them to free the space."
         }
       },
       "loading": {
@@ -8695,7 +8849,8 @@
         "thisJoinLinkDoesntWork": "This join link doesn't work anymore",
         "youreAlreadyAMemberOf": "You're already a member of {name}.",
         "youreAlreadyIn": "You're already in",
-        "joinName": "Join {name}"
+        "joinName": "Join {name}",
+        "goToDashboard": "Go to dashboard"
       }
     },
     "oauth": {

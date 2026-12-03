@@ -245,12 +245,8 @@ interface DraftRule {
   since: string | null;
 }
 
-const DEVICES = [
-  { value: "mobile", label: "Phone" },
-  { value: "tablet", label: "Tablet" },
-  { value: "desktop", label: "Desktop" },
-  { value: "other", label: "Other" },
-] as const;
+// Labels: routingPanel.deviceNames.<value> in messages/en.json.
+const DEVICES = ["mobile", "tablet", "desktop", "other"] as const;
 
 const OS_OPTIONS = [
   "iOS",
@@ -264,21 +260,30 @@ const OS_OPTIONS = [
   "KaiOS",
 ] as const;
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** Sunday first (0), as the rule stores days: "Sun" … "Sat" in English. */
+function weekdayNames(locale: string): string[] {
+  const format = new Intl.DateTimeFormat(locale, {
+    weekday: "short",
+    timeZone: "UTC",
+  });
+  // 4 January 1970 was a Sunday.
+  return Array.from({ length: 7 }, (_, day) =>
+    format.format(new Date(Date.UTC(1970, 0, 4 + day))),
+  );
+}
 
-const CONDITION_LABELS: Record<ConditionType, string> = {
-  device: "Device",
-  os: "Operating system",
-  country: "Country",
-  region: "Region",
-  language: "Language",
-  schedule: "Time of day",
-  dates: "Date range",
-  scans: "Scan count",
-  geofence: "Area",
-};
-
-const CONDITION_TYPES = Object.keys(CONDITION_LABELS) as ConditionType[];
+// Labels: routingPanel.conditionNames.<type> in messages/en.json.
+const CONDITION_TYPES: ConditionType[] = [
+  "device",
+  "os",
+  "country",
+  "region",
+  "language",
+  "schedule",
+  "dates",
+  "scans",
+  "geofence",
+];
 
 const MAX_RULES = 20;
 const MAX_CONDITIONS = 8;
@@ -534,69 +539,100 @@ function fromDraft(rules: DraftRule[]): RoutingConfigInput {
   };
 }
 
-const PRESETS: { label: string; rules: () => DraftRule[] }[] = [
+/**
+ * The Add rule menu's starting points. Labels and the rules' names come from
+ * routingPanel.presets in messages/en.json; a name is the rule's, so it's
+ * saved in the language the person picked it in.
+ */
+const PRESETS: {
+  id:
+    | "smartAppLink"
+    | "country"
+    | "language"
+    | "businessHours"
+    | "dateRange"
+    | "firstScans"
+    | "geofence"
+    | "abSplit"
+    | "empty";
+  rules: (
+    names: Translator<"app.dashboard.codes.routingPanel.presets.ruleNames">,
+  ) => DraftRule[];
+}[] = [
   {
-    label: "Smart app link (App Store / Google Play)",
-    rules: () => [
+    id: "smartAppLink",
+    rules: (names) => [
       newRule({
-        name: "iPhone & iPad → App Store",
+        name: names("appStore"),
         conditions: [{ ...newCondition("os"), os: ["iOS"] }],
         url: "https://apps.apple.com/app/",
       }),
       newRule({
-        name: "Android → Google Play",
+        name: names("googlePlay"),
         conditions: [{ ...newCondition("os"), os: ["Android"] }],
         url: "https://play.google.com/store/apps/details?id=",
       }),
     ],
   },
   {
-    label: "Country",
-    rules: () => [
-      newRule({ name: "By country", conditions: [newCondition("country")] }),
-    ],
-  },
-  {
-    label: "Visitor language",
-    rules: () => [
-      newRule({ name: "By language", conditions: [newCondition("language")] }),
-    ],
-  },
-  {
-    label: "Business hours",
-    rules: () => [
+    id: "country",
+    rules: (names) => [
       newRule({
-        name: "Business hours",
+        name: names("byCountry"),
+        conditions: [newCondition("country")],
+      }),
+    ],
+  },
+  {
+    id: "language",
+    rules: (names) => [
+      newRule({
+        name: names("byLanguage"),
+        conditions: [newCondition("language")],
+      }),
+    ],
+  },
+  {
+    id: "businessHours",
+    rules: (names) => [
+      newRule({
+        name: names("businessHours"),
         conditions: [newCondition("schedule")],
       }),
     ],
   },
   {
-    label: "Date range (campaign)",
-    rules: () => [
-      newRule({ name: "Campaign dates", conditions: [newCondition("dates")] }),
-    ],
-  },
-  {
-    label: "First scans",
-    rules: () => [
-      newRule({ name: "First 100 scans", conditions: [newCondition("scans")] }),
-    ],
-  },
-  {
-    label: "Inside an area (geofence)",
-    rules: () => [
+    id: "dateRange",
+    rules: (names) => [
       newRule({
-        name: "Inside the area",
+        name: names("campaignDates"),
+        conditions: [newCondition("dates")],
+      }),
+    ],
+  },
+  {
+    id: "firstScans",
+    rules: (names) => [
+      newRule({
+        name: names("firstScans", { count: 100 }),
+        conditions: [newCondition("scans")],
+      }),
+    ],
+  },
+  {
+    id: "geofence",
+    rules: (names) => [
+      newRule({
+        name: names("insideTheArea"),
         conditions: [newCondition("geofence")],
       }),
     ],
   },
   {
-    label: "A/B split",
-    rules: () => [newRule({ name: "A/B test", mode: "split" })],
+    id: "abSplit",
+    rules: (names) => [newRule({ name: names("abTest"), mode: "split" })],
   },
-  { label: "Empty rule", rules: () => [newRule()] },
+  { id: "empty", rules: () => [newRule()] },
 ];
 
 // ─── Editors ─────────────────────────────────────────────────────────────────
@@ -819,6 +855,7 @@ function ConditionEditor({
   locked: boolean;
 }) {
   const t = useTranslations("app.dashboard.codes.routingPanel");
+  const locale = useLocale();
   const id = useId();
   let editor: ReactNode;
   switch (condition.type) {
@@ -828,7 +865,10 @@ function ConditionEditor({
           disabled={locked}
           label={t("devices")}
           onChange={(devices) => onChange({ devices })}
-          options={DEVICES}
+          options={DEVICES.map((device) => ({
+            value: device,
+            label: t(`deviceNames.${device}`),
+          }))}
           value={condition.devices}
         />
       );
@@ -850,7 +890,7 @@ function ConditionEditor({
       editor = (
         <Input
           aria-label={t("valueCodes", {
-            value: CONDITION_LABELS[condition.type],
+            value: t(`conditionNames.${condition.type}`),
           })}
           className="h-8 max-w-sm"
           disabled={locked}
@@ -867,7 +907,10 @@ function ConditionEditor({
             disabled={locked}
             label={t("days")}
             onChange={(days) => onChange({ days })}
-            options={WEEKDAYS.map((label, value) => ({ value, label }))}
+            options={weekdayNames(locale).map((label, value) => ({
+              value,
+              label,
+            }))}
             value={condition.days}
           />
           <Input
@@ -973,7 +1016,7 @@ function ConditionEditor({
     <li className="bg-muted/40 flex flex-col gap-2 rounded-md p-2 sm:flex-row sm:items-start">
       <div className="flex shrink-0 items-center gap-2 sm:w-44 sm:pt-1.5">
         <span className="text-sm font-medium">
-          {CONDITION_LABELS[condition.type]}
+          {t(`conditionNames.${condition.type}`)}
         </span>
         <Label className="text-muted-foreground flex items-center gap-1 text-xs font-normal">
           <Checkbox
@@ -987,7 +1030,7 @@ function ConditionEditor({
       <div className="min-w-0 flex-1">{editor}</div>
       <Button
         aria-label={t("removeValueCondition", {
-          value: CONDITION_LABELS[condition.type],
+          value: t(`conditionNames.${condition.type}`),
         })}
         className="self-end sm:self-start"
         disabled={locked}
@@ -1247,7 +1290,7 @@ function RuleCard({
                   })
                 }
               >
-                {CONDITION_LABELS[type]}
+                {t(`conditionNames.${type}`)}
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>
@@ -1403,8 +1446,8 @@ function RuleTester({ codeId, rules }: { codeId: string; rules: DraftRule[] }) {
               </SelectTrigger>
               <SelectContent className={MENU_LAYER}>
                 {DEVICES.map((device) => (
-                  <SelectItem key={device.value} value={device.value}>
-                    {device.label}
+                  <SelectItem key={device} value={device}>
+                    {t(`deviceNames.${device}`)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -1532,8 +1575,8 @@ function RuleTester({ codeId, rules }: { codeId: string; rules: DraftRule[] }) {
                         : t("noMatchValue", {
                             value: step.conditions
                               .filter((condition) => !condition.matched)
-                              .map(
-                                (condition) => CONDITION_LABELS[condition.type],
+                              .map((condition) =>
+                                t(`conditionNames.${condition.type}`),
                               )
                               .join(", "),
                           })}
@@ -1581,6 +1624,9 @@ function RoutingEditor({
   startWith?: "split";
 }) {
   const t = useTranslations("app.dashboard.codes.routingPanel");
+  const ruleNames = useTranslations(
+    "app.dashboard.codes.routingPanel.presets.ruleNames",
+  );
   // The server's messages come in this page's language.
   const locale = useLocale();
   const [settings, setSettings] = useState(initial);
@@ -1693,14 +1739,17 @@ function RoutingEditor({
             <DropdownMenuSeparator />
             {PRESETS.map((preset) => (
               <DropdownMenuItem
-                key={preset.label}
+                key={preset.id}
                 onSelect={() =>
                   setRules((current) =>
-                    [...current, ...preset.rules()].slice(0, MAX_RULES),
+                    [...current, ...preset.rules(ruleNames)].slice(
+                      0,
+                      MAX_RULES,
+                    ),
                   )
                 }
               >
-                {preset.label}
+                {t(`presets.labels.${preset.id}`)}
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>

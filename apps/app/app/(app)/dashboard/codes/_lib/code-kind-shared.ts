@@ -152,13 +152,23 @@ export function summarizeCarryOver(
   };
 }
 
-/** ["Header", "Links", "Links", "Map"] → "Header, Links (2) and Map". */
-export function listLabels(labels: readonly string[]): string {
+/**
+ * ["Header", "Links", "Links", "Map"] → "Header, Links (2) and Map". Another
+ * `locale` joins the list its own way (Intl.ListFormat); English keeps this
+ * form, without a comma before "and".
+ */
+export function listLabels(labels: readonly string[], locale = "en"): string {
   const counts = new Map<string, number>();
   for (const label of labels) counts.set(label, (counts.get(label) ?? 0) + 1);
   const parts = [...counts].map(([label, count]) =>
     count > 1 ? `${label} (${count})` : label,
   );
   if (parts.length <= 1) return parts[0] ?? "";
+  if (locale !== "en") {
+    return new Intl.ListFormat(locale, {
+      style: "long",
+      type: "conjunction",
+    }).format(parts);
+  }
   return `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
 }

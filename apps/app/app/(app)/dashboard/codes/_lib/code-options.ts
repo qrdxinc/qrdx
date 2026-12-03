@@ -5,6 +5,7 @@
 // code-option-plans.ts), so the builder and the code page never hard-code a
 // plan name.
 
+import type { Translator } from "@/lib/i18n/translator";
 import type { PaidPlan, Plan } from "@/lib/pricing";
 import { PLAN_NAMES } from "@/lib/pricing";
 import type {
@@ -72,6 +73,11 @@ export interface CodeOptionCopy {
   summary: string;
 }
 
+/**
+ * The options' words in English, the source of
+ * app.dashboard.codes.codeOptions.copy in messages/en.json (a test checks
+ * they match). Screens show codeOptionCopy(t, id), in the person's language.
+ */
 export const CODE_OPTION_COPY: Record<CodeOptionId, CodeOptionCopy> = {
   utm: {
     label: "UTM",
@@ -112,6 +118,18 @@ export const CODE_OPTION_COPY: Record<CodeOptionId, CodeOptionCopy> = {
     summary: "Conversion tracking attributes sales on your website to scans.",
   },
 };
+
+/** An option's label, blurb and upgrade line in the translator's language. */
+export function codeOptionCopy(
+  t: Translator<"app.dashboard.codes.codeOptions">,
+  id: CodeOptionId,
+): CodeOptionCopy {
+  return {
+    label: t(`copy.${id}.label`),
+    blurb: t(`copy.${id}.blurb`),
+    summary: t(`copy.${id}.summary`),
+  };
+}
 
 /**
  * Options this deployment can offer at all: conversion tracking
@@ -214,10 +232,19 @@ export function resolveCodeOptionPlans(
   return { plan: current, options, upgrades };
 }
 
-/** "Pro", "Pro and Business", "Free, Pro and Business". */
-export function formatPlanList(plans: readonly Plan[]): string {
+/**
+ * "Pro", "Pro and Business", "Free, Pro and Business". Another `locale` joins
+ * the names its own way (Intl.ListFormat); English keeps this form.
+ */
+export function formatPlanList(plans: readonly Plan[], locale = "en"): string {
   const names = plans.map((plan) => PLAN_NAMES[plan]);
   if (names.length <= 1) return names[0] ?? "";
+  if (locale !== "en") {
+    return new Intl.ListFormat(locale, {
+      style: "long",
+      type: "conjunction",
+    }).format(names);
+  }
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 

@@ -28,15 +28,19 @@ import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 
 type UpdateInput = Parameters<typeof updateCodeLifecycle>[0];
 
+// Labels: lifecyclePanelForm.status.<key> in messages/en.json.
 const STATUS_BADGES: Record<
   CodeLifecycleView["status"],
-  { label: string; variant: "secondary" | "outline" }
+  {
+    key: "live" | "paused" | "scheduled" | "ended" | "scanLimit";
+    variant: "secondary" | "outline";
+  }
 > = {
-  live: { label: "Live", variant: "secondary" },
-  paused: { label: "Paused", variant: "outline" },
-  "not-started": { label: "Scheduled", variant: "outline" },
-  expired: { label: "Ended", variant: "outline" },
-  "scan-limit": { label: "Scan limit reached", variant: "outline" },
+  live: { key: "live", variant: "secondary" },
+  paused: { key: "paused", variant: "outline" },
+  "not-started": { key: "scheduled", variant: "outline" },
+  expired: { key: "ended", variant: "outline" },
+  "scan-limit": { key: "scanLimit", variant: "outline" },
 };
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -55,43 +59,50 @@ function fromLocalInput(value: string): string | null | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 }
 
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "medium",
-  timeStyle: "short",
-});
-
-/** Local date and time once mounted (UTC on the server, so hydration matches). */
-function When({ iso }: { iso: string }) {
+/**
+ * Local date and time once mounted (UTC on the server, so hydration
+ * matches), in the page's language.
+ */
+function When({ iso, locale }: { iso: string; locale: string }) {
   const [text, setText] = useState(
     () => `${new Date(iso).toISOString().slice(0, 16).replace("T", " ")} UTC`,
   );
-  useEffect(() => setText(dateFormat.format(new Date(iso))), [iso]);
+  useEffect(
+    () =>
+      setText(
+        new Intl.DateTimeFormat(locale, {
+          dateStyle: "medium",
+          timeStyle: "short",
+        }).format(new Date(iso)),
+      ),
+    [iso, locale],
+  );
   return <time dateTime={iso}>{text}</time>;
 }
 
 function statusSummary(
   view: CodeLifecycleView,
   t: Translator<"app.dashboard.codes.lifecyclePanelForm">,
+  locale: string,
 ) {
   switch (view.status) {
     case "paused":
       return t("pausedScansGoToYour");
     case "not-started":
-      return view.startsAt ? (
-        <>
-          Starts <When iso={view.startsAt} />. Until then scans show a "not
-          active yet" page.
-        </>
-      ) : null;
+      return view.startsAt
+        ? t.rich("startsOn", {
+            when: () => <When iso={view.startsAt ?? ""} locale={locale} />,
+          })
+        : null;
     case "expired":
-      return view.expiresAt ? (
-        <>
-          Ended <When iso={view.expiresAt} />.
-        </>
-      ) : null;
+      return view.expiresAt
+        ? t.rich("endedOn", {
+            when: () => <When iso={view.expiresAt ?? ""} locale={locale} />,
+          })
+        : null;
     case "scan-limit":
       return t("reachedItsLimitOfValue", {
-        value: view.scanLimit?.toLocaleString("en-US") ?? "",
+        value: view.scanLimit?.toLocaleString(locale) ?? "",
       });
     default:
       return view.hasPassword
@@ -164,14 +175,14 @@ export function LifecyclePanelForm({
     ] as const) {
       if (value === toLocalInput(current)) continue;
       const iso = fromLocalInput(value);
-      if (iso === undefined) return "Enter a valid date and time";
+      if (iso === undefined) return t("enterAValidDate");
       patch[key] = iso;
     }
 
     const limit = scanLimit.trim();
     const nextLimit = limit ? Number(limit) : null;
     if (nextLimit !== null && !(Number.isInteger(nextLimit) && nextLimit > 0)) {
-      return "The scan limit must be a whole number above 0";
+      return t("scanLimitWholeNumber");
     }
     if (nextLimit !== view.scanLimit) patch.scanLimit = nextLimit;
 
@@ -226,7 +237,7 @@ export function LifecyclePanelForm({
     <PageSection
       aside={
         <>
-          <Badge variant={badge.variant}>{badge.label}</Badge>
+          <Badge variant={badge.variant}>{t(`status.${badge.key}`)}</Badge>
           {view.hasPassword && (
             <Badge variant="outline">
               <Lock />
@@ -235,7 +246,7 @@ export function LifecyclePanelForm({
           )}
         </>
       }
-      description={statusSummary(view, t)}
+      description={statusSummary(view, t, locale)}
       title={t("accessSchedule")}
     >
       <div className="space-y-6">
@@ -333,8 +344,8 @@ export function LifecyclePanelForm({
           <div className="grid gap-4 sm:grid-cols-2">
             {(
               [
-                ["starts", "Starts", startsAt, setStartsAt],
-                ["ends", "Ends", expiresAt, setExpiresAt],
+                ["starts", t("starts"), startsAt, setStartsAt],
+                ["ends", t("ends"), expiresAt, setExpiresAt],
               ] as const
             ).map(([key, label, value, setValue]) => (
               <div className="space-y-2" key={key}>

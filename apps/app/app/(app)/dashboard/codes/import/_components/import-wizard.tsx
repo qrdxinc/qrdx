@@ -57,7 +57,6 @@ import {
   duplicateSlugLines,
   guessMapping,
   IMPORT_CHUNK_SIZE,
-  IMPORT_FIELD_LABELS,
   IMPORT_FIELDS,
   type ImportField,
   type ImportRowInput,
@@ -530,7 +529,7 @@ export function ImportWizard({
             {IMPORT_FIELDS.map((field: ImportField) => (
               <div className="space-y-1.5" key={field}>
                 <Label htmlFor={`map-${field}`}>
-                  {IMPORT_FIELD_LABELS[field]}
+                  {t(`fields.${field}`)}
                   {field === "destination" && (
                     <span className="text-destructive"> *</span>
                   )}

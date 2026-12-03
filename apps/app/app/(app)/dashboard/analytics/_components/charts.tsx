@@ -7,6 +7,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@repo/design-system/components/ui/chart";
+import { useTranslations } from "next-intl";
 import {
   Bar,
   BarChart,
@@ -22,8 +23,6 @@ import {
 } from "@/app/(app)/dashboard/codes/_components/format";
 import type { SeriesInterval } from "@/lib/scan-ranges";
 
-const barConfig = { count: { label: "Scans", color: "var(--primary)" } };
-
 /** Vertical bars for a fixed set of buckets (hours, weekdays). */
 export function CountBarChart({
   data,
@@ -33,6 +32,8 @@ export function CountBarChart({
   /** Accessible summary of the chart */
   label: string;
 }) {
+  const t = useTranslations("app.dashboard.analytics.charts");
+  const barConfig = { count: { label: t("scans"), color: "var(--primary)" } };
   return (
     <ChartContainer
       aria-label={label}

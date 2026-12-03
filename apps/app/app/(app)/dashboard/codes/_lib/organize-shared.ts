@@ -196,13 +196,7 @@ export const CODE_SORTS = [
 ] as const;
 export type CodeSort = (typeof CODE_SORTS)[number];
 
-export const CODE_SORT_LABELS: Record<CodeSort, string> = {
-  newest: "Newest first",
-  oldest: "Oldest first",
-  scans: "Most scans",
-  recent: "Recently scanned",
-  title: "Title A–Z",
-};
+// Sort names: codesToolbar.sorts.<sort> in messages/en.json.
 
 export type CodesStatus = "active" | "archived" | "trash";
 
