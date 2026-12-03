@@ -159,10 +159,10 @@ export function ThemesManager({
       {hasAny && (
         <div className="flex flex-wrap items-center justify-end gap-2">
           <div className="relative w-full sm:w-64">
-            <Search className="text-muted-foreground pointer-events-none absolute top-2.5 left-2.5 size-4" />
+            <Search className="text-muted-foreground pointer-events-none absolute top-2.5 inset-s-2.5 size-4" />
             <Input
               aria-label={t("searchThemes")}
-              className="pl-8"
+              className="ps-8"
               onChange={(event) => setSearch(event.target.value)}
               placeholder={t("searchThemes2")}
               value={search}

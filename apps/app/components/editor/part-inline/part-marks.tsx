@@ -43,7 +43,7 @@ export function ItemMarks({
           aria-hidden
           className={cn(
             "size-1.5 shrink-0 rounded-full bg-amber-500",
-            corner && "ring-popover absolute bottom-0.5 left-0.5 ring-2",
+            corner && "ring-popover absolute bottom-0.5 inset-s-0.5 ring-2",
           )}
           data-part-mark="risk"
         />
@@ -53,7 +53,7 @@ export function ItemMarks({
           className={cn(
             "pointer-events-none",
             // Placed only: the pill is staging's own NewTag
-            corner && "absolute -top-2.5 -right-2",
+            corner && "absolute -top-2.5 -inset-e-2",
           )}
         />
       )}

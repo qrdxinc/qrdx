@@ -110,7 +110,7 @@ export function Messages({
       {/* Top fade out effect when scrolling */}
       <div
         className={cn(
-          "via-background/50 from-background pointer-events-none absolute top-0 right-0 left-0 z-20 h-6 bg-linear-to-b to-transparent opacity-100 transition-opacity ease-out",
+          "via-background/50 from-background pointer-events-none absolute top-0 inset-e-0 inset-s-0 z-20 h-6 bg-linear-to-b to-transparent opacity-100 transition-opacity ease-out",
           isScrollStart ? "opacity-0" : "opacity-100",
         )}
       />
@@ -175,7 +175,7 @@ export function Messages({
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="invisible ml-auto size-4 shrink-0 group-hover/error-banner:visible [&>svg]:size-3"
+                      className="invisible ms-auto size-4 shrink-0 group-hover/error-banner:visible [&>svg]:size-3"
                       onClick={clearError}
                     >
                       <Close />
@@ -193,7 +193,7 @@ export function Messages({
       {/* Bottom fade out effect when scrolling */}
       <div
         className={cn(
-          "via-background/50 from-background pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-6 bg-linear-to-t to-transparent opacity-100 transition-opacity ease-out",
+          "via-background/50 from-background pointer-events-none absolute inset-e-0 bottom-0 inset-s-0 z-20 h-6 bg-linear-to-t to-transparent opacity-100 transition-opacity ease-out",
           isScrollEnd ? "opacity-0" : "opacity-100",
         )}
       />

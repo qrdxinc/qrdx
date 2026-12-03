@@ -235,7 +235,7 @@ function ImportDialogInner({
             event.preventDefault();
         }}
       >
-        <DialogHeader className="border-b px-6 pt-5 pb-4 text-left">
+        <DialogHeader className="border-b px-6 pt-5 pb-4 text-start">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>

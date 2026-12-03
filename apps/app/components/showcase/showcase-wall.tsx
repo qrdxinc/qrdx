@@ -155,7 +155,7 @@ function Tile({ placement }: { placement: WallPlacement }) {
           />
         </span>
       </TileLink>
-      <span className="pointer-events-none absolute bottom-2 left-2 flex max-w-[calc(100%-1rem)] flex-col rounded-md bg-background/90 px-2 py-1 text-[11px] leading-snug opacity-0 shadow-xs backdrop-blur-sm transition-opacity duration-200 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 motion-reduce:transition-none">
+      <span className="pointer-events-none absolute bottom-2 inset-s-2 flex max-w-[calc(100%-1rem)] flex-col rounded-md bg-background/90 px-2 py-1 text-[11px] leading-snug opacity-0 shadow-xs backdrop-blur-sm transition-opacity duration-200 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 motion-reduce:transition-none">
         <TileName tile={tile} />
         <span className="truncate text-muted-foreground">{tile.detail}</span>
       </span>

@@ -191,7 +191,7 @@ export function PathAliasesField({
         <ul className="divide-y rounded-md border text-sm">
           {data.aliases.map((alias) => (
             <li
-              className="flex items-center gap-2 py-1 pr-1 pl-3"
+              className="flex items-center gap-2 py-1 pe-1 ps-3"
               key={alias.id}
             >
               <code className="min-w-0 flex-1 truncate">

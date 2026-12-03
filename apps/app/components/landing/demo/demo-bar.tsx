@@ -27,10 +27,10 @@ export function DemoBar({
     >
       <div className="flex h-10 items-center justify-center gap-2 px-11 text-[13px] sm:px-40 sm:text-sm">
         <Link
-          className="text-muted-foreground absolute left-3 hidden items-center gap-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none sm:inline-flex"
+          className="text-muted-foreground absolute inset-s-3 hidden items-center gap-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none sm:inline-flex"
           href={TEMPLATES_PATH}
         >
-          <ArrowLeft aria-hidden className="size-3.5" />
+          <ArrowLeft aria-hidden className="size-3.5 rtl:-scale-x-100" />
           All templates
         </Link>
         <span className="text-muted-foreground min-w-0 truncate">
@@ -51,12 +51,12 @@ export function DemoBar({
           <span className="hidden sm:inline">Use this template</span>
           <ArrowRight
             aria-hidden
-            className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+            className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
           />
         </UseTemplateLink>
         <button
           aria-label="Hide this bar"
-          className="text-muted-foreground absolute right-2 grid size-7 place-items-center rounded-full transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="text-muted-foreground absolute inset-e-2 grid size-7 place-items-center rounded-full transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
           onClick={() => setOpen(false)}
           type="button"
         >

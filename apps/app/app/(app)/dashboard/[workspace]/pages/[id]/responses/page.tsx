@@ -133,7 +133,7 @@ export default async function FormResponsesPage({
     <div className="space-y-6">
       <Button asChild size="sm" variant="ghost">
         <Link href={pageHref(page.id)}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:-scale-x-100" />
           {t("backToPage")}
         </Link>
       </Button>

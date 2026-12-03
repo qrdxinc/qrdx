@@ -123,7 +123,7 @@ export function TypeCard({
 }) {
   return (
     <button
-      className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg border p-3 text-left transition-colors outline-none focus-visible:ring-[3px]"
+      className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-[3px]"
       onClick={onClick}
       type="button"
     >
@@ -220,7 +220,7 @@ export function TemplateGallery({
               {/* Its ::after covers the whole card, preview included. */}
               <button
                 aria-pressed={active}
-                className="block w-full space-y-1.5 text-left outline-none after:absolute after:inset-0 after:rounded-lg"
+                className="block w-full space-y-1.5 text-start outline-none after:absolute after:inset-0 after:rounded-lg"
                 onClick={() => onSelect(item.id)}
                 type="button"
               >
@@ -236,7 +236,7 @@ export function TemplateGallery({
               {/* Above the card button, so opening it never selects the card. */}
               <a
                 aria-label={t("previewTheNameTemplateIn", { name: item.name })}
-                className="bg-background/90 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium shadow-xs backdrop-blur-sm transition-colors outline-none focus-visible:ring-[3px]"
+                className="bg-background/90 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-3 inset-e-3 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium shadow-xs backdrop-blur-sm transition-colors outline-none focus-visible:ring-[3px]"
                 href={demoPath(type, item.id)}
                 rel="noopener"
                 target="_blank"
@@ -537,7 +537,7 @@ export function NewCodeDialog({
               type="button"
               variant="outline"
             >
-              <ArrowLeft />
+              <ArrowLeft className="rtl:-scale-x-100" />
               {t("back")}
             </Button>
             <Button disabled={isPending} form="new-page-form" type="submit">

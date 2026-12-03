@@ -114,7 +114,7 @@ function VectorArtSection({
             <Button asChild className="w-fit shrink-0" variant="outline">
               <LocaleLink href={ART_PLAYGROUND_HREF}>
                 {t("openArt")}
-                <ArrowRight aria-hidden />
+                <ArrowRight className="rtl:-scale-x-100" aria-hidden />
               </LocaleLink>
             </Button>
           )
@@ -192,7 +192,7 @@ export default async function AIArtPage() {
                 <Button asChild>
                   <LocaleLink href={ART_PLAYGROUND_HREF}>
                     {t("make")}
-                    <ArrowRight aria-hidden />
+                    <ArrowRight className="rtl:-scale-x-100" aria-hidden />
                   </LocaleLink>
                 </Button>
                 <Button asChild variant="outline">

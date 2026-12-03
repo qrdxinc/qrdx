@@ -182,7 +182,7 @@ function SplitCard({
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-y-0 left-0 rounded-md bg-foreground/[0.07]"
+                  className="absolute inset-y-0 inset-s-0 rounded-md bg-foreground/[0.07]"
                   style={{ width: `${share}%` }}
                 />
                 <span className="relative min-w-0 truncate">

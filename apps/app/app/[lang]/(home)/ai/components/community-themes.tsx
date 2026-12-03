@@ -25,7 +25,7 @@ export async function CommunityThemes() {
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">{t("fromTheCommunity")}</h2>
           <Button variant="link" className="h-fit gap-1 p-0 [&>svg]:size-3">
-            {t("viewAll")} <ChevronRight />
+            {t("viewAll")} <ChevronRight className="rtl:-scale-x-100" />
           </Button>
         </div>
         <p className="text-muted-foreground text-sm">

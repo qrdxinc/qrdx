@@ -15,6 +15,7 @@ import {
   useState,
 } from "react";
 import { TooltipWrapper } from "@/components/tooltip-wrapper";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 import {
   MENU_EDGE,
   MENU_OFFSET,
@@ -91,7 +92,8 @@ export function moveAlongToolbar(event: KeyboardEvent<HTMLDivElement>) {
   const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
   if (index < 0) return;
   event.preventDefault();
-  const step = event.key === "ArrowRight" ? 1 : -1;
+  const step =
+    readingArrow(event.key, event.currentTarget) === "ArrowRight" ? 1 : -1;
   buttons[(index + step + buttons.length) % buttons.length]?.focus();
 }
 

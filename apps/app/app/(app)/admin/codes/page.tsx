@@ -115,7 +115,7 @@ export default async function AdminCodesPage({
               <TableHead>Short link</TableHead>
               <TableHead>Destination</TableHead>
               <TableHead>Owner</TableHead>
-              <TableHead className="text-right">Scans</TableHead>
+              <TableHead className="text-end">Scans</TableHead>
               <TableHead>Created</TableHead>
               <TableHead>Status</TableHead>
               <TableHead />
@@ -155,7 +155,7 @@ export default async function AdminCodesPage({
                     </span>
                   )}
                 </TableCell>
-                <TableCell className="text-right tabular-nums">
+                <TableCell className="text-end tabular-nums">
                   {formatNumber(row.scanCount)}
                 </TableCell>
                 <TableCell>{formatDate(row.createdAt)}</TableCell>
@@ -170,7 +170,7 @@ export default async function AdminCodesPage({
                     <Badge variant="secondary">Active</Badge>
                   )}
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   <CodeStatusButton
                     codeId={row.id}
                     isActive={row.isActive}

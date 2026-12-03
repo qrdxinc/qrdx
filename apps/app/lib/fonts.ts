@@ -1,5 +1,10 @@
 import { cn } from "@repo/design-system/lib/utils";
-import { Geist, Geist_Mono, Mona_Sans } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Mona_Sans,
+  Noto_Sans_Arabic,
+} from "next/font/google";
 
 // next/font must resolve `next`, which only the app can, so the brand faces
 // live here rather than in @repo/design-system/lib/fonts.
@@ -29,9 +34,22 @@ const geist = Geist({
   variable: "--font-geist-sans",
 });
 
+/**
+ * Arabic letters, which Mona Sans doesn't have. Only pages in Arabic put it
+ * in the stack (:lang(ar) in styles/styles.css), so it isn't preloaded and
+ * other pages never download it. Hebrew uses the system's face.
+ */
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  display: "swap",
+  preload: false,
+  variable: "--font-arabic",
+});
+
 export const fonts = cn(
   monaSans.variable,
   geistMono.variable,
   geist.variable,
+  notoSansArabic.variable,
   "touch-manipulation font-sans antialiased",
 );

@@ -196,7 +196,7 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
 
   return (
     <div ref={rootRef} className="grid @3xl/numbers:grid-cols-2">
-      <div className="flex flex-col gap-8 py-8 pl-6 @3xl/numbers:gap-10 @3xl/numbers:py-10 @3xl/numbers:pl-10">
+      <div className="flex flex-col gap-8 py-8 ps-6 @3xl/numbers:gap-10 @3xl/numbers:py-10 @3xl/numbers:ps-10">
         {intro}
         <div
           role="tablist"
@@ -214,7 +214,7 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
           <span
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute top-0 -right-px z-10 hidden w-px bg-primary @3xl/numbers:block",
+              "pointer-events-none absolute top-0 -inset-e-px z-10 hidden w-px bg-primary @3xl/numbers:block",
               "h-[calc(100%/var(--count))] translate-y-[calc(var(--active)*100%)]",
               "transition-transform duration-500 motion-reduce:transition-none",
               EASE_CLASS,
@@ -241,7 +241,7 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
                 onFocus={() => setActive(index)}
                 onPointerEnter={mouseOnly(() => setActive(index))}
                 className={cn(
-                  "my-1 mr-6 flex flex-col items-start gap-1.5 rounded-xl px-4 py-3 text-left @3xl/numbers:mr-8",
+                  "my-1 me-6 flex flex-col items-start gap-1.5 rounded-xl px-4 py-3 text-start @3xl/numbers:me-8",
                   "transition-[background-color,box-shadow,opacity] duration-300 motion-reduce:transition-none",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                   EASE_CLASS,
@@ -272,7 +272,7 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
         tabIndex={0}
         // A size container: the big number scales with the panel, not the
         // viewport, so it fits wherever the section is placed.
-        className="@container relative grid min-h-72 items-end overflow-hidden border-t px-6 pt-12 pb-8 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring @3xl/numbers:min-h-0 @3xl/numbers:border-t-0 @3xl/numbers:border-l @3xl/numbers:px-10 @3xl/numbers:pb-10"
+        className="@container relative grid min-h-72 items-end overflow-hidden border-t px-6 pt-12 pb-8 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring @3xl/numbers:min-h-0 @3xl/numbers:border-t-0 @3xl/numbers:border-s @3xl/numbers:px-10 @3xl/numbers:pb-10"
       >
         {items.map((item, index) => (
           <div
@@ -309,7 +309,7 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
             aria-label={
               stopped ? "Play the numbers again" : "Pause the numbers"
             }
-            className="absolute top-4 right-4 grid size-8 place-items-center rounded-full border bg-background text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="absolute top-4 inset-e-4 grid size-8 place-items-center rounded-full border bg-background text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {stopped ? (
               <Play className="size-3.5" />

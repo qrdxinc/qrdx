@@ -527,7 +527,7 @@ function AdvancedOptions({
     <Collapsible onOpenChange={setOpen} open={open}>
       <CollapsibleTrigger asChild>
         <Button
-          className="text-muted-foreground -ml-2.5 h-7 text-xs"
+          className="text-muted-foreground -ms-2.5 h-7 text-xs"
           size="sm"
           variant="ghost"
         >

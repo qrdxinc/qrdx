@@ -84,7 +84,7 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
         <div className="flex h-14 items-center gap-2 px-3">
           <HeaderMobileMenu />
           <BrandLink />
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ms-auto flex items-center gap-1">
             {buttons}
             <UserProfileDropdown />
           </div>
@@ -92,8 +92,8 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
       ) : (
         <div
           className={cn(
-            "flex h-14 items-center gap-3 pr-4 pl-5",
-            communityOpen && "md:pr-[26rem]",
+            "flex h-14 items-center gap-3 pe-4 ps-5",
+            communityOpen && "md:pe-[26rem]",
           )}
         >
           <BrandLink />

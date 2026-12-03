@@ -158,7 +158,7 @@ async function Rules() {
   return (
     <SettingsSection id="rules" title={t("howItWorks")}>
       <div className="space-y-3 py-5 text-sm">
-        <ul className="list-disc space-y-1.5 pl-5 text-pretty">
+        <ul className="list-disc space-y-1.5 ps-5 text-pretty">
           {rules.map((rule) => (
             <li key={rule}>{rule}</li>
           ))}

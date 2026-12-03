@@ -33,9 +33,11 @@ export interface LocaleDefinition {
   /** og:locale (language_TERRITORY). */
   ogLocale: string;
   /**
-   * Writing direction, set on <html dir>. Right-to-left layout (logical CSS
-   * properties, mirrored icons, an Arabic font) isn't done yet: an "rtl"
-   * locale renders, but needs that work before review.
+   * Writing direction: set on <html dir> (in the signed-in app too) and on
+   * emails, and handed to Radix. The layout follows it with logical CSS
+   * (ms-*, ps-*, text-start) and mirrored arrows (rtl:-scale-x-100). Arabic
+   * has its own face (apps/app/lib/fonts.ts); other right-to-left scripts
+   * use the system's until one is added there.
    */
   dir: "ltr" | "rtl";
   /** Whether search engines may index it (review.ts). */

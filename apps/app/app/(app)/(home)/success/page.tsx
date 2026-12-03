@@ -240,7 +240,7 @@ export default async function SuccessPage({
         {steps.length > 0 && (
           <ul
             className={cn(
-              "grid w-full gap-4 text-left",
+              "grid w-full gap-4 text-start",
               steps.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
             )}
           >
@@ -267,7 +267,7 @@ export default async function SuccessPage({
                         {t(`steps.${step.title}`)}
                         <ArrowRight
                           aria-hidden
-                          className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5"
+                          className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                         />
                       </h2>
                       <p className="text-sm text-pretty text-muted-foreground">
@@ -362,7 +362,7 @@ function OutcomeActions({
     <Button asChild variant={kind === "active" ? "default" : "outline"}>
       <Link href="/dashboard">
         {labels.goToDashboard}
-        <ArrowRight aria-hidden />
+        <ArrowRight className="rtl:-scale-x-100" aria-hidden />
       </Link>
     </Button>
   );

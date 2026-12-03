@@ -51,7 +51,7 @@ const DIGITS_ONLY = "^\\d+$";
 // Small text links in 40 px rows: full tap targets that never overlap when
 // stacked.
 const TEXT_ACTION =
-  "inline-flex min-h-10 items-center rounded-sm text-left text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex min-h-10 items-center rounded-sm text-start text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50";
 
 type FetchResult<T> =
   | { data: T; error: null }

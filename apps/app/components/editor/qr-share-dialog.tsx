@@ -146,7 +146,7 @@ export function QRShareDialog({
     <ResponsiveDialog onOpenChange={onOpenChange} open={open}>
       <ResponsiveDialogContent className="max-h-[92dvh] gap-0 overflow-hidden p-0 sm:max-w-2xl dark:!border-border">
         <div className="flex max-h-[inherit] min-h-0 flex-col">
-          <ResponsiveDialogHeader className="flex-row items-start gap-3 px-6 pt-1 pb-0 text-left sm:pt-6">
+          <ResponsiveDialogHeader className="flex-row items-start gap-3 px-6 pt-1 pb-0 text-start sm:pt-6">
             <div className="min-w-0 flex-1 space-y-1">
               <ResponsiveDialogTitle>
                 {t("shareThisDesign")}
@@ -155,7 +155,7 @@ export function QRShareDialog({
                 {t("theLinkOpensThisStyle")}
               </ResponsiveDialogDescription>
             </div>
-            <DialogCloseButton className="-mt-1 -mr-2 hidden sm:inline-flex" />
+            <DialogCloseButton className="-mt-1 -me-2 hidden sm:inline-flex" />
           </ResponsiveDialogHeader>
 
           <div className="grid min-h-0 gap-6 overflow-y-auto px-6 py-6 sm:grid-cols-[12.5rem_1fr]">

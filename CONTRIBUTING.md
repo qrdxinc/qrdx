@@ -286,7 +286,20 @@ Open an issue first, so two people don't start the same language. A new language
 
 The QR code and barcode generators the marketing site serves in other languages stay English in a new language until the site has translations for it: their translated URLs (`/nl/qr-code-generator`) redirect to the English page until the language is added to `SITE_LOCALES` in `packages/i18n/paths.ts`, which happens with the site's own change.
 
-Routes, the language menu, `<html lang>` and `<html dir>`, page metadata and the sitemap read the config, so nothing else needs editing. A right-to-left language renders with `dir="rtl"`, but the layout hasn't been converted yet (logical CSS properties, mirrored icons, a font for the script). That work has its own issue.
+Routes, the language menu, `<html lang>` and `<html dir>`, page metadata and the sitemap read the config, so nothing else needs editing. A right-to-left language (`dir: "rtl"`) mirrors by itself, emails included (see "Right to left" below). A script that Mona Sans doesn't cover needs a face: Arabic's is in `apps/app/lib/fonts.ts`, with a `:lang(ar)` line in `apps/app/styles/styles.css` that puts it in the stack only on Arabic pages. Hebrew uses the system's face.
+
+### Right to left
+
+Arabic and Hebrew read right to left, and the layout mirrors for them. When you write UI:
+
+- Use logical utilities: `ms-*` and `me-*`, `ps-*` and `pe-*`, `inset-s-*` and `inset-e-*`, `text-start` and `text-end`, `border-s` and `border-e`, `rounded-s-*` and `rounded-e-*`. `apps/app/tests/i18n/rtl-logical-utilities.test.ts` fails on `ml-*`, `left-*`, `text-left` and the other physical ones. If one has to stay, add it to the test's allowed list with the reason.
+- Give arrows that mean back or forward `rtl:-scale-x-100`, and a hover nudge along x its `rtl:` opposite. Arrows that point up or down, the external-link arrow, QR codes, barcodes, logos and brand marks don't mirror.
+- Arrow-key handlers that move along a row read the key through `readingArrow()` (`apps/app/lib/i18n/reading-arrow.ts`), so ArrowLeft moves forward right to left.
+- Code, URLs, email addresses, sign-in codes and previews of hosted pages stay left to right (`dir="ltr"` on previews).
+- `packages/design-system/components/ui` stays as shadcn ships it. Its right-to-left rules are in `packages/design-system/styles/rtl.css`, and Radix gets the direction from the `DirectionProvider` in both root layouts.
+- Email templates take a physical side from `paddingStart`, `paddingEnd` and `alignEnd` in `packages/email/templates/layout.tsx`, because not every mail app understands logical CSS.
+
+To check a page, open it under `/ar/` (for example `/ar/playground`). For the signed-in app, pick Arabic in Settings > General > Language.
 
 ### Translate
 

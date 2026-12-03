@@ -244,7 +244,7 @@ export function DubshForm() {
                   disabled={isConnecting}
                 >
                   {isConnecting && (
-                    <ModuleOrbit aria-hidden className="mr-1.5 size-3.5" />
+                    <ModuleOrbit aria-hidden className="me-1.5 size-3.5" />
                   )}
                   {t("connectDub")}
                 </Button>
@@ -380,7 +380,7 @@ export function DubshForm() {
               disabled={isMutating || !createData.url.trim()}
             >
               {isMutating && (
-                <ModuleOrbit aria-hidden className="mr-1.5 size-3.5" />
+                <ModuleOrbit aria-hidden className="me-1.5 size-3.5" />
               )}
               {t("createDubLink")}
             </Button>
@@ -426,7 +426,7 @@ export function DubshForm() {
                         {t("selectAShortLink")}
                       </span>
                     )}
-                    <ArrowSwapVertical className="ml-2 size-4 shrink-0 opacity-50" />
+                    <ArrowSwapVertical className="ms-2 size-4 shrink-0 opacity-50" />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-[400px] p-0">

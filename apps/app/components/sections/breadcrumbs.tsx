@@ -41,7 +41,7 @@ export function Breadcrumbs({
             >
               {crumb.name}
             </LocaleLink>
-            <ChevronRight aria-hidden className="size-3" />
+            <ChevronRight aria-hidden className="size-3 rtl:-scale-x-100" />
           </li>
         ))}
         {current && (

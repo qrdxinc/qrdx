@@ -142,7 +142,7 @@ export function SlackLinkForm({
     });
 
   return (
-    <div className="flex w-full flex-col gap-5 text-left">
+    <div className="flex w-full flex-col gap-5 text-start">
       <SlackSignInStep
         error={signInAgain ? null : signIn.error}
         href={signIn.href}

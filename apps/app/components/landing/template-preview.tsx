@@ -30,12 +30,14 @@ export function TemplatePreview({
   className?: string;
 }) {
   return (
+    // Hosted pages render left to right (/p/<slug>), so their previews do too.
     <div
       aria-hidden="true"
       className={cn(
         "pointer-events-none relative overflow-hidden select-none [container-type:size] [content-visibility:auto]",
         className,
       )}
+      dir="ltr"
       inert
     >
       <div className="absolute top-0 left-0 origin-top-left" style={SCALED}>

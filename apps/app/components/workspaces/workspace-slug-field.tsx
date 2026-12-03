@@ -104,7 +104,7 @@ export function WorkspaceSlugField({
           disabled && "opacity-60",
         )}
       >
-        <span className="text-muted-foreground shrink-0 border-r bg-muted/40 px-2.5 text-sm leading-9 select-none">
+        <span className="text-muted-foreground shrink-0 border-e bg-muted/40 px-2.5 text-sm leading-9 select-none">
           /dashboard/
         </span>
         <Input
@@ -112,7 +112,7 @@ export function WorkspaceSlugField({
           aria-invalid={status.state === "blocked" || undefined}
           autoCapitalize="none"
           autoComplete="off"
-          className="h-full min-w-0 flex-1 rounded-none border-0 pl-2 shadow-none focus-visible:ring-0 disabled:opacity-100 dark:bg-transparent"
+          className="h-full min-w-0 flex-1 rounded-none border-0 ps-2 shadow-none focus-visible:ring-0 disabled:opacity-100 dark:bg-transparent"
           disabled={disabled}
           id={id}
           maxLength={WORKSPACE_SLUG_MAX}

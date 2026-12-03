@@ -259,7 +259,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
           </p>
         </div>
         <Button type="button" variant="outline" size="sm" onClick={fetchLinks}>
-          <Refresh2 className="mr-1.5 size-3.5" />
+          <Refresh2 className="me-1.5 size-3.5" />
           {t("refresh")}
         </Button>
       </div>
@@ -363,7 +363,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
                       size="sm"
                       onClick={() => handleCopy(link)}
                     >
-                      <Copy className="mr-1.5 size-3.5" />
+                      <Copy className="me-1.5 size-3.5" />
                       {t("copy")}
                     </Button>
                     <Button
@@ -372,7 +372,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
                       size="sm"
                       onClick={() => window.open(getShortUrl(link), "_blank")}
                     >
-                      <ExportSquare className="mr-1.5 size-3.5" />
+                      <ExportSquare className="me-1.5 size-3.5" />
                       {t("open")}
                     </Button>
                     <Button
@@ -384,7 +384,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
                         setEditUrl(link.url);
                       }}
                     >
-                      <Edit2 className="mr-1.5 size-3.5" />
+                      <Edit2 className="me-1.5 size-3.5" />
                       {t("edit")}
                     </Button>
                     <Button
@@ -393,7 +393,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
                       size="sm"
                       onClick={() => fetchAnalytics(link)}
                     >
-                      <Chart className="mr-1.5 size-3.5" />
+                      <Chart className="me-1.5 size-3.5" />
                       {t("analytics")}
                     </Button>
                     <Button
@@ -402,7 +402,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
                       size="sm"
                       onClick={() => handleArchive(link)}
                     >
-                      <Trash className="mr-1.5 size-3.5" />
+                      <Trash className="me-1.5 size-3.5" />
                       {t("archive")}
                     </Button>
                   </>

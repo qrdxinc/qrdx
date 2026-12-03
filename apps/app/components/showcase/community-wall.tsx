@@ -69,7 +69,7 @@ export function CommunityWall({ labels }: { labels: DeferredLabels }) {
               className="text-lg font-semibold tracking-tight"
             >
               {section.title}
-              <span className="text-muted-foreground ml-2 text-sm font-normal tabular-nums">
+              <span className="text-muted-foreground ms-2 text-sm font-normal tabular-nums">
                 {section.count}
               </span>
             </h2>

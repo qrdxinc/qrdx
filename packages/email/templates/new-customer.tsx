@@ -1,6 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { EmailIntl } from "../intl";
-import { EMAIL_TEXT, EmailHeading, EmailLayout, EmailText } from "./layout";
+import {
+  EMAIL_TEXT,
+  EmailHeading,
+  EmailLayout,
+  EmailText,
+  paddingStart,
+} from "./layout";
 import { EmailTextLink, formatCount } from "./parts";
 
 // Sent once after someone's first payment for a paid plan
@@ -16,9 +22,8 @@ const styles = {
     fontSize: "14px",
     lineHeight: "24px",
     margin: "0 0 16px",
-    paddingLeft: "20px",
   },
-  item: { margin: "0 0 8px", paddingLeft: "4px" },
+  item: { margin: "0 0 8px" },
 } satisfies Record<string, CSSProperties>;
 
 /** Something to set up, and where (absolute URL). */
@@ -111,9 +116,12 @@ export function NewCustomerEmail({
           <EmailText>
             {t("newCustomer.setUp", { count: steps.length })}
           </EmailText>
-          <ol style={styles.list}>
+          <ol style={{ ...styles.list, ...paddingStart(intl, "20px") }}>
             {steps.map((step) => (
-              <li key={step.kind} style={styles.item}>
+              <li
+                key={step.kind}
+                style={{ ...styles.item, ...paddingStart(intl, "4px") }}
+              >
                 <StepLine intl={intl} step={step} />
               </li>
             ))}

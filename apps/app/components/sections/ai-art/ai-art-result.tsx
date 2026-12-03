@@ -197,7 +197,7 @@ export function AIArtResultPanel({
               />
               <StatusDot status={checks[index]?.status ?? "checking"} />
               {index === best && (
-                <span className="bg-foreground text-background absolute right-1 bottom-1 left-1 rounded-full px-1 py-0.5 text-center text-[10px] font-medium">
+                <span className="bg-foreground text-background absolute inset-e-1 bottom-1 inset-s-1 rounded-full px-1 py-0.5 text-center text-[10px] font-medium">
                   {t("bestScannable")}
                 </span>
               )}
@@ -271,7 +271,7 @@ export function StatusDot({ status }: { status: ScanStatus }) {
     <span
       aria-hidden
       className={cn(
-        "ring-background absolute top-1.5 right-1.5 size-2.5 rounded-full ring-2",
+        "ring-background absolute top-1.5 inset-e-1.5 size-2.5 rounded-full ring-2",
         STATUS_COLORS[status],
         status === "checking" && "animate-pulse",
       )}

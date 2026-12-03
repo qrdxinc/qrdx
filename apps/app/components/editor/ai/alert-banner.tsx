@@ -78,7 +78,7 @@ export function AlertBanner() {
         <p className={cn("line-clamp-1 text-pretty @2xl/alert-banner:text-sm")}>
           {getBannerContent()}
         </p>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ms-auto flex items-center gap-1">
           {showsPricing && (
             <Link href={pricingHref("ai_chat")}>
               <Button

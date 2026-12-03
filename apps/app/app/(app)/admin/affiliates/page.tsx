@@ -202,8 +202,8 @@ function AffiliateLists({ list }: { list: AdminAffiliateList }) {
               <TableRow>
                 <TableHead>Affiliate</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Sign-ups</TableHead>
-                <TableHead className="text-right">Paying</TableHead>
+                <TableHead className="text-end">Sign-ups</TableHead>
+                <TableHead className="text-end">Paying</TableHead>
                 <TableHead>Pending</TableHead>
                 <TableHead>Payable</TableHead>
                 <TableHead>Paid</TableHead>
@@ -232,15 +232,15 @@ function AffiliateLists({ list }: { list: AdminAffiliateList }) {
                       {row.status}
                     </Badge>
                     {!row.paypalEmail && row.status === "approved" && (
-                      <span className="text-muted-foreground ml-2 text-xs">
+                      <span className="text-muted-foreground ms-2 text-xs">
                         no PayPal yet
                       </span>
                     )}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums">
                     {formatNumber(row.signUps)}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-end tabular-nums">
                     {formatNumber(row.payingCustomers)}
                   </TableCell>
                   <TableCell>

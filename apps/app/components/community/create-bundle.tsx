@@ -218,7 +218,7 @@ export function CreateBundle({
                     </span>
                   </Label>
                   {position >= 0 && (
-                    <span className="text-muted-foreground w-5 shrink-0 text-right text-xs tabular-nums">
+                    <span className="text-muted-foreground w-5 shrink-0 text-end text-xs tabular-nums">
                       {position + 1}
                     </span>
                   )}

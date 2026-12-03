@@ -116,7 +116,7 @@ export function PanelCard({
     <PageSection
       aside={
         <>
-          {hint && <InfoHint align="start" className="-ml-0.5" id={hint} />}
+          {hint && <InfoHint align="start" className="-ms-0.5" id={hint} />}
           {badge && <Badge variant="outline">{PLAN_NAMES[badge]}</Badge>}
         </>
       }
@@ -1705,7 +1705,7 @@ function RoutingEditor({
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           {dirty && (
             <>
               <span className="text-muted-foreground text-xs">

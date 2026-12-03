@@ -92,7 +92,7 @@ export function GetProDialog({
         className="gap-0 overflow-y-auto sm:max-w-lg md:w-[calc(100vw-2rem)] md:max-w-4xl"
       >
         <div className="flex flex-col md:flex-row">
-          <section className="w-full space-y-6 border-r md:w-3/5">
+          <section className="w-full space-y-6 border-e md:w-3/5">
             <ResponsiveDialogHeader className="sm:p-6 sm:pb-0">
               <ResponsiveDialogTitle>
                 {t("upgradeToValue", { value: PLAN_NAMES[plan] })}

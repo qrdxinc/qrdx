@@ -100,7 +100,7 @@ export function BarcodesToolbar({
           </Button>
         </div>
         <ListSearch
-          className="flex-1 sm:ml-auto sm:max-w-sm"
+          className="flex-1 sm:ms-auto sm:max-w-sm"
           label={t("searchBarcodes")}
           onSearch={(q) => go({ q }, true)}
           placeholder={t("searchTitlesAndValues")}

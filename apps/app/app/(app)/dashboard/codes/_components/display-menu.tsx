@@ -188,11 +188,11 @@ export function ListSearch({
     <div className={cn("relative min-w-0", className)}>
       <Search
         aria-hidden
-        className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2"
+        className="text-muted-foreground pointer-events-none absolute top-1/2 inset-s-2.5 size-4 -translate-y-1/2"
       />
       <Input
         aria-label={label}
-        className="pr-8 pl-8"
+        className="pe-8 ps-8"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === "Escape" && text) {
@@ -207,7 +207,7 @@ export function ListSearch({
       {text && (
         <button
           aria-label={t("clearSearch")}
-          className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2 rounded-sm p-0.5"
+          className="text-muted-foreground hover:text-foreground absolute top-1/2 inset-e-2 -translate-y-1/2 rounded-sm p-0.5"
           onClick={() => setText("")}
           type="button"
         >

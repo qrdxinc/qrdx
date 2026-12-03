@@ -41,7 +41,7 @@ export function HelpMenu() {
           {unread > 0 && (
             <span
               aria-hidden
-              className="bg-primary ring-background absolute top-1 right-1 size-1.5 rounded-full ring-2"
+              className="bg-primary ring-background absolute top-1 inset-e-1 size-1.5 rounded-full ring-2"
             />
           )}
         </Button>

@@ -317,7 +317,7 @@ export function GradientToolbar({
               aria-label={
                 fromTop ? t("startAngleInDegrees") : t("angleInDegrees")
               }
-              className="h-8 pr-5 text-xs tabular-nums"
+              className="h-8 pe-5 text-xs tabular-nums"
               inputMode="decimal"
               onBlur={commit}
               onChange={(event) => setDraft(event.target.value)}
@@ -333,7 +333,7 @@ export function GradientToolbar({
               }}
               value={draft}
             />
-            <span className="text-muted-foreground pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-xs">
+            <span className="text-muted-foreground pointer-events-none absolute top-1/2 inset-e-2 -translate-y-1/2 text-xs">
               °
             </span>
           </div>
@@ -397,7 +397,7 @@ export function GradientToolbar({
       </Button>
       <Button
         aria-label={t("removeTheSelectedStop")}
-        className="ml-auto size-8"
+        className="ms-auto size-8"
         disabled={!canRemove}
         onClick={onRemove}
         size="icon"

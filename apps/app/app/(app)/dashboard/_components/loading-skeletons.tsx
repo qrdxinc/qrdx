@@ -119,7 +119,7 @@ export function ListToolbarSkeleton() {
         <Skeleton className="h-9 w-24 rounded-full" />
         <Skeleton className="h-9 w-24 rounded-full" />
       </div>
-      <Skeleton className="h-9 flex-1 sm:ml-auto sm:max-w-sm" />
+      <Skeleton className="h-9 flex-1 sm:ms-auto sm:max-w-sm" />
     </div>
   );
 }

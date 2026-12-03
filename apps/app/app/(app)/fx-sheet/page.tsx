@@ -17,8 +17,8 @@ export default function FxSheetPage() {
   if (process.env.NODE_ENV === "production") notFound();
   return (
     <main className="relative mx-auto w-full max-w-7xl border-x [counter-reset:qsec]">
-      <div className="absolute top-0 left-6 z-10 block h-full w-px border-l border-border" />
-      <div className="absolute top-0 right-6 z-10 block h-full w-px border-r border-border" />
+      <div className="absolute top-0 inset-s-6 z-10 block h-full w-px border-s border-border" />
+      <div className="absolute top-0 inset-e-6 z-10 block h-full w-px border-e border-border" />
       <header className="flex flex-col gap-4 px-10 pt-14 pb-8">
         <p className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
           [ fx ] · ASCII frames

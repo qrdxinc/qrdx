@@ -422,7 +422,7 @@ export function CameraView({
             step={zoom.step || 0.1}
             value={[zoom.value]}
           />
-          <span className="text-muted-foreground w-10 text-right text-xs tabular-nums">
+          <span className="text-muted-foreground w-10 text-end text-xs tabular-nums">
             {zoom.value.toFixed(1)}×
           </span>
         </div>

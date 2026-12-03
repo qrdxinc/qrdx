@@ -310,7 +310,7 @@ describe("the codes rows' scans on a phone (4)", () => {
     expect(scansLinks(titleLine())).toEqual([]);
     // The phone copy sits on the short link's line, after its copy button.
     expect(under?.closest("span")?.className).toBe(
-      "inline-flex pl-1 sm:hidden",
+      "inline-flex ps-1 sm:hidden",
     );
     expect(
       under

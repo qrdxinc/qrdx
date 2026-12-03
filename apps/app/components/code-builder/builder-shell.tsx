@@ -133,7 +133,7 @@ export function BuilderShell({
             {children}
           </div>
           {aside && (
-            <div className="bg-muted/20 flex min-h-0 flex-col border-l">
+            <div className="bg-muted/20 flex min-h-0 flex-col border-s">
               {aside}
             </div>
           )}
@@ -180,7 +180,7 @@ export function BuilderSubmitKey() {
   return (
     <Kbd
       aria-hidden
-      className="bg-primary-foreground/15 text-primary-foreground ml-1 hidden md:inline-flex"
+      className="bg-primary-foreground/15 text-primary-foreground ms-1 hidden md:inline-flex"
     >
       {submitKeyLabel(
         typeof navigator === "undefined" ? "" : navigator.userAgent,

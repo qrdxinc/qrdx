@@ -1,4 +1,5 @@
 import { SUPPORT_EMAIL } from "@repo/config";
+import { LOCALE_INFO } from "@repo/i18n/config";
 import type { CSSProperties, ReactNode } from "react";
 import {
   Body,
@@ -153,6 +154,36 @@ const styles = {
   footerLink: { color: EMAIL_MUTED, textDecoration: "underline" },
 } satisfies Record<string, CSSProperties>;
 
+/**
+ * The recipient's reading direction: right to left for Arabic and Hebrew.
+ * The layouts put it on <html> and on the card (Gmail drops <html>'s
+ * attributes). Mail apps don't all know logical CSS (padding-inline-start,
+ * text-align: end), so templates take the physical side from the helpers
+ * below.
+ */
+export function emailDir(intl: EmailIntl): "ltr" | "rtl" {
+  return LOCALE_INFO[intl.locale].dir;
+}
+
+/** Padding where a line starts: the left, or the right right to left. */
+export function paddingStart(intl: EmailIntl, value: string): CSSProperties {
+  return emailDir(intl) === "rtl"
+    ? { paddingRight: value }
+    : { paddingLeft: value };
+}
+
+/** Padding where a line ends: the right, or the left right to left. */
+export function paddingEnd(intl: EmailIntl, value: string): CSSProperties {
+  return emailDir(intl) === "rtl"
+    ? { paddingLeft: value }
+    : { paddingRight: value };
+}
+
+/** Text against the end of the line: the right, or the left right to left. */
+export function alignEnd(intl: EmailIntl): CSSProperties {
+  return { textAlign: emailDir(intl) === "rtl" ? "left" : "right" };
+}
+
 export interface EmailLayoutProps {
   /** Inbox preview line (keep under ~90 characters) */
   preview: string;
@@ -205,15 +236,16 @@ export function EmailLayout({
       {chunks}
     </Link>
   );
+  const dir = emailDir(intl);
   return (
-    <Html lang={intl.locale}>
+    <Html dir={dir} lang={intl.locale}>
       <Head>
         <meta content="light" name="color-scheme" />
         <meta content="light" name="supported-color-schemes" />
       </Head>
       <Preview>{preview}</Preview>
       <Body style={styles.body}>
-        <Container style={styles.container}>
+        <Container dir={dir} style={styles.container}>
           <Section style={styles.header}>
             {sender ? (
               <Text style={styles.senderName}>{sender.name}</Text>
@@ -325,7 +357,8 @@ export function EmailLinkFallback({
     <Section data-skip-in-text="true">
       <Text style={styles.fallbackLabel}>{intl.t("layout.copyLink")}</Text>
       <Text style={styles.fallbackText}>
-        <Link href={url} style={styles.fallbackLink}>
+        {/* An address reads left to right in every language. */}
+        <Link dir="ltr" href={url} style={styles.fallbackLink}>
           {url.replace(/^https?:\/\//, "")}
         </Link>
       </Text>
@@ -333,11 +366,17 @@ export function EmailLinkFallback({
   );
 }
 
-/** A one-time code, large, monospaced and centred in a bordered box. */
+/**
+ * A one-time code, large, monospaced and centred in a bordered box. Left to
+ * right in every language, so the padding that balances the letter spacing
+ * stays on the left.
+ */
 export function EmailCode({ code }: { code: string }) {
   return (
     <Section style={styles.codeBox}>
-      <Text style={styles.code}>{code}</Text>
+      <Text dir="ltr" style={styles.code}>
+        {code}
+      </Text>
     </Section>
   );
 }

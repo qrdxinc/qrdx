@@ -228,7 +228,7 @@ export function UserProfileDropdown({
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={handleSignOut}>
-            <Logout /> {t("signOut")}
+            <Logout className="rtl:-scale-x-100" /> {t("signOut")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

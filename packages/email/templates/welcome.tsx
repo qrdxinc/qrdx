@@ -6,6 +6,7 @@ import {
   EmailHeading,
   EmailLayout,
   EmailText,
+  paddingStart,
 } from "./layout";
 import {
   type EmailInvite,
@@ -26,9 +27,8 @@ const styles = {
     fontSize: "14px",
     lineHeight: "24px",
     margin: "0 0 16px",
-    paddingLeft: "20px",
   },
-  item: { margin: "0 0 8px", paddingLeft: "4px" },
+  item: { margin: "0 0 8px" },
 } satisfies Record<string, CSSProperties>;
 
 export interface WelcomeEmailProps {
@@ -75,6 +75,7 @@ export function WelcomeEmail({
   intl,
 }: WelcomeEmailProps) {
   const { t } = intl;
+  const item = { ...styles.item, ...paddingStart(intl, "4px") };
   const link = (href: string) => (chunks: ReactNode) => (
     <EmailTextLink href={href}>{chunks}</EmailTextLink>
   );
@@ -90,14 +91,14 @@ export function WelcomeEmail({
       <EmailText>{t("welcome.greeting", { name: firstName })}</EmailText>
       <EmailText>{t("welcome.intro")}</EmailText>
       <EmailText>{t("welcome.try")}</EmailText>
-      <ol style={styles.list}>
-        <li style={styles.item}>
+      <ol style={{ ...styles.list, ...paddingStart(intl, "20px") }}>
+        <li style={item}>
           {t.rich("welcome.makeCode", { link: link(newCodeUrl) })}
         </li>
-        <li style={styles.item}>
+        <li style={item}>
           {t.rich("welcome.seeScans", { link: link(scansUrl) })}
         </li>
-        <li style={styles.item}>{t("welcome.changeLink")}</li>
+        <li style={item}>{t("welcome.changeLink")}</li>
       </ol>
       <EmailButton href={newCodeUrl}>{t("welcome.button")}</EmailButton>
       <EmailText>

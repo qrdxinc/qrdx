@@ -173,7 +173,7 @@ export function SidePanel({
           side="bottom"
           tabIndex={-1}
         >
-          <div className="px-4 pt-4 pr-12 pb-3">
+          <div className="px-4 pt-4 pe-12 pb-3">
             <SheetTitle className="text-sm">{title}</SheetTitle>
             <SheetDescription className="sr-only">
               {description ?? title}
@@ -200,7 +200,7 @@ export function SidePanel({
         sideOffset={sideOffset}
         tabIndex={-1}
       >
-        <div className="flex shrink-0 items-center justify-between gap-2 py-2 pr-2 pl-3">
+        <div className="flex shrink-0 items-center justify-between gap-2 py-2 pe-2 ps-3">
           <p className="text-sm font-medium" id={titleId}>
             {title}
           </p>

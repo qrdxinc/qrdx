@@ -66,7 +66,7 @@ export function OAuthAppDetailView({
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
           href={base}
         >
-          <ArrowLeft2 aria-hidden className="size-3.5" />
+          <ArrowLeft2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
           {t("apiKeysApps")}
         </Link>
 

@@ -7,6 +7,7 @@ import { Close } from "@repo/design-system/components/icons";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowLeft2, ArrowRight2, ExportSquare } from "iconsax-reactjs";
 import { useRef, useState } from "react";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 
 interface Project {
   id: string;
@@ -307,8 +308,9 @@ export function ImageLightbox({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
       if (e.key === "Escape") handleClose();
-      if (e.key === "ArrowRight") navigateNext();
-      if (e.key === "ArrowLeft") navigatePrev();
+      const key = readingArrow(e.key, document.documentElement);
+      if (key === "ArrowRight") navigateNext();
+      if (key === "ArrowLeft") navigatePrev();
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -411,7 +413,7 @@ export function ImageLightbox({
           handleClose();
         }}
         className={cn(
-          "absolute top-5 right-5 z-50",
+          "absolute top-5 inset-e-5 z-50",
           "w-10 h-10 flex items-center justify-center",
           "rounded-full bg-muted/50 backdrop-blur-md",
           "border border-border",
@@ -438,7 +440,7 @@ export function ImageLightbox({
         }}
         disabled={!hasPrev || isSliding}
         className={cn(
-          "absolute left-4 md:left-8 z-50",
+          "absolute inset-s-4 md:inset-s-8 z-50",
           "w-12 h-12 flex items-center justify-center",
           "rounded-full bg-muted/50 backdrop-blur-md",
           "border border-border",
@@ -457,7 +459,7 @@ export function ImageLightbox({
             "opacity 300ms ease-out 150ms, transform 300ms ease-out 150ms",
         }}
       >
-        <ArrowLeft2 className="w-5 h-5" />
+        <ArrowLeft2 className="w-5 h-5 rtl:-scale-x-100" />
       </button>
 
       <button
@@ -468,7 +470,7 @@ export function ImageLightbox({
         }}
         disabled={!hasNext || isSliding}
         className={cn(
-          "absolute right-4 md:right-8 z-50",
+          "absolute inset-e-4 md:inset-e-8 z-50",
           "w-12 h-12 flex items-center justify-center",
           "rounded-full bg-muted/50 backdrop-blur-md",
           "border border-border",
@@ -487,7 +489,7 @@ export function ImageLightbox({
             "opacity 300ms ease-out 150ms, transform 300ms ease-out 150ms",
         }}
       >
-        <ArrowRight2 className="w-5 h-5" />
+        <ArrowRight2 className="w-5 h-5 rtl:-scale-x-100" />
       </button>
 
       <div
@@ -659,7 +661,7 @@ export const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-t from-foreground/60 to-transparent" />
-        <p className="absolute bottom-1.5 left-1.5 right-1.5 text-[10px] font-medium text-primary-foreground truncate">
+        <p className="absolute bottom-1.5 inset-s-1.5 inset-e-1.5 text-[10px] font-medium text-primary-foreground truncate">
           {title}
         </p>
       </div>

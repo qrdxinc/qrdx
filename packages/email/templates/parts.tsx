@@ -2,11 +2,13 @@ import type { CSSProperties, ReactNode } from "react";
 import { Column, Hr, Link, Row, Section, Text } from "react-email";
 import type { EmailIntl } from "../intl";
 import {
+  alignEnd,
   EMAIL_ACCENT,
   EMAIL_LINE,
   EMAIL_MUTED,
   EMAIL_TEXT,
   EmailText,
+  paddingEnd,
 } from "./layout";
 
 // Building blocks shared by the event and digest templates. Their rows are
@@ -129,8 +131,6 @@ const styles = {
     fontSize: "14px",
     fontWeight: 500,
     lineHeight: "20px",
-    paddingRight: "12px",
-    wordBreak: "break-word",
   },
   rankedLink: {
     color: EMAIL_TEXT,
@@ -142,9 +142,6 @@ const styles = {
     color: "#525252",
     fontSize: "14px",
     lineHeight: "20px",
-    textAlign: "right",
-    verticalAlign: "top",
-    whiteSpace: "nowrap",
   },
   textLink: { color: EMAIL_ACCENT, fontWeight: 500, textDecoration: "none" },
   rankedLine: {
@@ -228,6 +225,7 @@ export function RankedList({
   labelHeading,
   valueHeading,
   rows,
+  intl,
 }: {
   /** Over the names, e.g. "Code" */
   labelHeading: string;
@@ -235,20 +233,35 @@ export function RankedList({
   valueHeading: string;
   /** The value already formatted (formatCount) */
   rows: { label: string; href?: string; value: string }[];
+  /** The recipient's language: the counts sit at the end of the line. */
+  intl: EmailIntl;
 }) {
   if (rows.length === 0) return null;
+  // Physical sides (mail apps don't all know logical CSS), in this order so
+  // left to right renders the same markup as before.
+  const label: CSSProperties = {
+    ...styles.rankedLabel,
+    ...paddingEnd(intl, "12px"),
+    wordBreak: "break-word",
+  };
+  const value: CSSProperties = {
+    ...styles.rankedValue,
+    ...alignEnd(intl),
+    verticalAlign: "top",
+    whiteSpace: "nowrap",
+  };
   return (
     <Section style={styles.ranked}>
       <Row data-text-format="dataTable">
         <Column style={styles.rankedHeading}>{labelHeading}</Column>
-        <Column style={{ ...styles.rankedHeading, textAlign: "right" }}>
+        <Column style={{ ...styles.rankedHeading, ...alignEnd(intl) }}>
           {valueHeading}
         </Column>
       </Row>
       {rows.map((row, index) => (
         <Section key={`${index}-${row.label}`}>
           <Row data-text-format="dataTable">
-            <Column style={styles.rankedLabel}>
+            <Column style={label}>
               {row.href ? (
                 <Link href={row.href} style={styles.rankedLink}>
                   {row.label}
@@ -257,7 +270,7 @@ export function RankedList({
                 row.label
               )}
             </Column>
-            <Column style={styles.rankedValue}>{row.value}</Column>
+            <Column style={value}>{row.value}</Column>
           </Row>
           {index < rows.length - 1 ? <Hr style={styles.rankedLine} /> : null}
         </Section>

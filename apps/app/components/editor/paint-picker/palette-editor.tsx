@@ -15,6 +15,7 @@ import {
   type PalettePaint,
 } from "qrdx/types";
 import type { KeyboardEvent } from "react";
+import { readingArrow } from "@/lib/i18n/reading-arrow";
 import {
   addPaletteColor,
   applyPreset,
@@ -53,10 +54,11 @@ export function PaletteSwatches({
     event: KeyboardEvent<HTMLButtonElement>,
     index: number,
   ) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+    const key = readingArrow(event.key, event.currentTarget);
+    if (key === "ArrowRight" || key === "ArrowDown") {
       event.preventDefault();
       onSelect(Math.min(index + 1, paint.colors.length - 1));
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+    } else if (key === "ArrowLeft" || key === "ArrowUp") {
       event.preventDefault();
       onSelect(Math.max(index - 1, 0));
     } else if (event.key === "Delete" || event.key === "Backspace") {
@@ -114,7 +116,7 @@ export function PaletteSwatches({
       </Button>
       <Button
         aria-label={t("removeTheSelectedColor")}
-        className="ml-auto size-7"
+        className="ms-auto size-7"
         disabled={!canRemove}
         onClick={() => {
           const removed = removePaletteColor(paint, selected);
