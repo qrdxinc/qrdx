@@ -6,6 +6,9 @@
 // nested provider and, right to left, a box-less wrapper with dir and lang,
 // so the server's HTML is already right to left. The server components are
 // called as functions and the elements they return are read.
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { DirectionProvider } from "@repo/design-system/components/direction";
 import {
   Tabs,
@@ -18,8 +21,28 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import en from "@/messages/en.json";
 
-const state = vi.hoisted(() => ({ appLocale: "en" as string }));
+const state = vi.hoisted(() => ({
+  appLocale: "en" as string,
+  fonts: {} as Record<string, Record<string, unknown>>,
+}));
 
+// next/font only works inside Next. The mock records each face's options;
+// its class names don't start with "font-", like next/font's hashed ones, so
+// cn() keeps them next to font-sans.
+vi.mock("next/font/google", () => {
+  const face =
+    (name: string) =>
+    (options: { variable: string } & Record<string, unknown>) => {
+      state.fonts[name] = options;
+      return { className: "", variable: `next-font${options.variable}` };
+    };
+  return {
+    Geist: face("Geist"),
+    Geist_Mono: face("Geist_Mono"),
+    Mona_Sans: face("Mona_Sans"),
+    Noto_Sans_Arabic: face("Noto_Sans_Arabic"),
+  };
+});
 vi.mock("@/lib/i18n/app-locale", () => ({
   getAppLocale: async () => state.appLocale,
 }));
@@ -87,6 +110,37 @@ describe("the translated pages' root", () => {
       expect(found[0]?.props.dir).toBe(dir);
     },
   );
+
+  it("has the Arabic face's variable on <html>, without preloading it", async () => {
+    const { RootDocument } = await import("@/components/root-document");
+    const tree = await RootDocument({ children: <main />, locale: "en" });
+    const html = elements(tree).find((element) => element.type === "html");
+    expect(html?.props.className).toContain("next-font--font-arabic");
+    // Only :lang(ar) puts it in the stack (styles/styles.css), so other
+    // pages never download it.
+    expect(state.fonts.Noto_Sans_Arabic).toMatchObject({
+      preload: false,
+      subsets: ["arabic"],
+      variable: "--font-arabic",
+    });
+    const styles = readFileSync(
+      join(import.meta.dirname, "../../styles/styles.css"),
+      "utf8",
+    );
+    expect(styles).toMatch(
+      /:lang\(ar\)\s*\{\s*--font-script:\s*var\(--font-arabic\);\s*\}/,
+    );
+    const theme = readFileSync(
+      join(
+        import.meta.dirname,
+        "../../../../packages/design-system/styles/globals.css",
+      ),
+      "utf8",
+    );
+    expect(theme).toMatch(
+      /--font-sans:\s*var\(--font-mona-sans\),\s*var\(--font-script, ui-sans-serif\)/,
+    );
+  });
 });
 
 describe("the signed-in app's pages", () => {
