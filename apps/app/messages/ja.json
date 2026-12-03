@@ -5104,7 +5104,17 @@
           "loadMorePages": "さらにページを読み込む",
           "loadingPages": "ページを読み込み中…",
           "tryAgain": "再試行",
-          "couldntLoadMorePages": "その他のページを読み込めませんでした。もう一度お試しください。"
+          "couldntLoadMorePages": "その他のページを読み込めませんでした。もう一度お試しください。",
+          "list": "リスト",
+          "pickAList": "リストを選択",
+          "profiles": "プロフィール",
+          "newResponsesCreateOrUpdateProfile": "新しい回答があると、メールアドレスをもとにプロフィールが作成または更新されます。回答済みでマッピングされた質問のみが送信されます。",
+          "listDoubleOptIn": "{name}（ダブルオプトイン）",
+          "listSingleOptIn": "{name}（シングルオプトイン）",
+          "noKlaviyoLists": "この Klaviyo アカウントにはまだリストがありません。Klaviyo でリストを作成してから、ここに戻って選択してください。",
+          "klaviyoListHelp": "同意チェックボックスにチェックを入れた人はこのリストに登録されます。Klaviyo が最初にメールでの確認を求めるかどうかは、リスト自体のオプトイン設定によって決まります。同意チェックボックスがマッピングされていないフォームでは、プロフィールの作成または更新のみが行われ、誰も登録されません。配信を解除した人が再登録されることはありません。",
+          "klaviyoCustomPropertyHelp": "カスタムプロパティとして送信された質問は、そのラベル名で保存されます。そのため、後から質問名を変更すると、Klaviyo に新しいプロパティが作成されます。国際形式（+ と国番号）ではない電話番号も、カスタムプロパティとして保持されます。",
+          "couldntLoadKlaviyoLists": "Klaviyo のリストを読み込めませんでした。"
         },
         "segmentPanel": {
           "title": "Segmentに送信",

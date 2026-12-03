@@ -5104,7 +5104,17 @@
           "loadMorePages": "페이지 더 불러오기",
           "loadingPages": "페이지 불러오는 중…",
           "tryAgain": "다시 시도",
-          "couldntLoadMorePages": "페이지를 더 불러오지 못했어요. 다시 시도해 주세요."
+          "couldntLoadMorePages": "페이지를 더 불러오지 못했어요. 다시 시도해 주세요.",
+          "list": "목록",
+          "pickAList": "목록 선택",
+          "profiles": "프로필",
+          "newResponsesCreateOrUpdateProfile": "새 응답은 이메일을 기준으로 프로필을 만들거나 업데이트해요. 답변이 있고 매핑된 질문만 전송돼요.",
+          "listDoubleOptIn": "{name} (더블 옵트인)",
+          "listSingleOptIn": "{name} (싱글 옵트인)",
+          "noKlaviyoLists": "이 Klaviyo 계정에는 아직 목록이 없어요. Klaviyo에서 목록을 만든 뒤 다시 돌아와 선택해 주세요.",
+          "klaviyoListHelp": "동의 체크박스를 선택한 사용자는 이 목록에 구독돼요. Klaviyo가 먼저 이메일로 확인을 요청할지는 목록 자체의 옵트인 설정에 따라 결정돼요. 동의 체크박스가 매핑되지 않은 폼은 프로필만 만들거나 업데이트하며 아무도 구독시키지 않아요. 구독을 취소한 사용자는 다시 구독되지 않아요.",
+          "klaviyoCustomPropertyHelp": "사용자 지정 속성으로 전송되는 질문은 레이블 이름을 그대로 사용해요. 따라서 나중에 질문 이름을 바꾸면 Klaviyo에 새 속성이 만들어져요. 국제 형식(+와 국가 번호)이 아닌 전화번호도 사용자 지정 속성으로 저장돼요.",
+          "couldntLoadKlaviyoLists": "Klaviyo 목록을 불러오지 못했어요."
         },
         "segmentPanel": {
           "title": "Segment로 보내기",

@@ -5104,7 +5104,17 @@
           "loadMorePages": "Carica altre pagine",
           "loadingPages": "Caricamento delle pagine…",
           "tryAgain": "Riprova",
-          "couldntLoadMorePages": "Impossibile caricare altre pagine. Riprova."
+          "couldntLoadMorePages": "Impossibile caricare altre pagine. Riprova.",
+          "list": "Lista",
+          "pickAList": "Scegli una lista",
+          "profiles": "profili",
+          "newResponsesCreateOrUpdateProfile": "Le nuove risposte creano o aggiornano un profilo in base all’email. Vengono inviate solo le domande con risposta e mappate.",
+          "listDoubleOptIn": "{name} (double opt-in)",
+          "listSingleOptIn": "{name} (single opt-in)",
+          "noKlaviyoLists": "Questo account Klaviyo non ha ancora liste. Creane una in Klaviyo, poi torna qui a sceglierla.",
+          "klaviyoListHelp": "Le persone che spuntano la casella del consenso vengono iscritte a questa lista, e l’impostazione di opt-in della lista stessa decide se Klaviyo chiede prima di confermare via email. I moduli senza una casella del consenso mappata creano o aggiornano i profili e non iscrivono nessuno. Chi si è disiscritto non viene mai reiscritto.",
+          "klaviyoCustomPropertyHelp": "Una domanda inviata come proprietà personalizzata prende il nome dalla sua etichetta, quindi rinominare la domanda in seguito crea una nuova proprietà in Klaviyo. Anche un numero di telefono che non è in formato internazionale (un + e il prefisso del paese) viene conservato come proprietà personalizzata.",
+          "couldntLoadKlaviyoLists": "Impossibile caricare le tue liste Klaviyo."
         },
         "segmentPanel": {
           "title": "Invia a Segment",
