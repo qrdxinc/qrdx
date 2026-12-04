@@ -34,6 +34,13 @@ const ACCESS_OPTIONS: readonly ApiKeyAccess[] = ["full", "read", "custom"];
 
 const NEVER = "never";
 
+/** apiKeyInputSchema's English messages, by their catalog keys. */
+const ISSUES: Record<string, "name" | "nameTooLong" | "scopes"> = {
+  "Give the key a name.": "name",
+  "Use at most 64 characters for the name.": "nameTooLong",
+  "Choose at least one scope.": "scopes",
+};
+
 export function CreateApiKeyForm({
   defaultName,
   onSubmit,
@@ -66,7 +73,10 @@ export function CreateApiKeyForm({
     };
     const parsed = apiKeyInputSchema.safeParse(input);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? t("checkTheForm"));
+      const message = parsed.error.issues[0]?.message;
+      // apiKeyInputSchema's messages are English (the API shares them).
+      const issue = message ? ISSUES[message] : undefined;
+      setError(issue ? t(`issues.${issue}`) : (message ?? t("checkTheForm")));
       return;
     }
     setPending(true);

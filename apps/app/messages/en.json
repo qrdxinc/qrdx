@@ -5363,7 +5363,12 @@
           },
           "expiryDays": "{days, plural, one {# day} other {# days}}",
           "expiryOneYear": "1 year",
-          "checkTheForm": "Check the form."
+          "checkTheForm": "Check the form.",
+          "issues": {
+            "name": "Give the key a name.",
+            "nameTooLong": "Use at most 64 characters for the name.",
+            "scopes": "Choose at least one scope."
+          }
         },
         "developersView": {
           "oauthApps": "OAuth apps",
@@ -5420,7 +5425,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " Changing the name, logo or website removes the verified badge until QRdx reviews the app again.",
           "uploadsAreSavedToThis": " Uploads are saved to this workspace's files.",
-          "pasteAnHttpsLinkTo": " Paste an https:// link to the image."
+          "pasteAnHttpsLinkTo": " Paste an https:// link to the image.",
+          "checkTheForm": "Check the form."
         },
         "oauthAppList": {
           "verified": "Verified",

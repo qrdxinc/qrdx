@@ -125,7 +125,7 @@ export function OAuthAppForm({
     const input = toInput(values);
     const parsed = oauthAppInputSchema.safeParse(input);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Check the form.");
+      setError(parsed.error.issues[0]?.message ?? t("checkTheForm"));
       return;
     }
     setError(null);
