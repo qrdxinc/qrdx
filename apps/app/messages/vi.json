@@ -6494,7 +6494,9 @@
           "opens": "mở ra",
           "movedToTrash": "Đã chuyển vào thùng rác",
           "created": "Ngày tạo",
-          "shortLinkCopied": "Đã sao chép liên kết ngắn"
+          "shortLinkCopied": "Đã sao chép liên kết ngắn",
+          "scanCount": "{count, plural, other {# lượt quét}}",
+          "sevenDaysShort": "7 ngày"
         },
         "codesHeader": {
           "dynamicQrCodes": "Mã QR động:",
@@ -6611,7 +6613,17 @@
             "scans": "Nhiều lượt quét nhất",
             "recent": "Mới được quét gần đây",
             "title": "Tiêu đề A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Đang hoạt động",
+            "archived": "Đã lưu trữ",
+            "trash": "Thùng rác"
+          },
+          "types": {
+            "link": "Liên kết web",
+            "page": "Trang được lưu trữ"
+          },
+          "favorites": "Yêu thích"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Chưa có mã QR động nào",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Đã đạt giới hạn lượt quét",
           "scanLimitTitle": "Đã đạt giới hạn lượt quét: các lượt quét sẽ chuyển đến URL dự phòng hoặc một trang trung tính cho đến khi bạn tăng hoặc xóa giới hạn",
           "notStarted": "Chưa bắt đầu",
-          "notStartedTitle": "Chưa bắt đầu: người quét sẽ thấy trang “hãy quay lại sau” cho đến ngày bắt đầu"
+          "notStartedTitle": "Chưa bắt đầu: người quét sẽ thấy trang “hãy quay lại sau” cho đến ngày bắt đầu",
+          "active": "Hoạt động",
+          "archived": "Đã lưu trữ",
+          "disabled": "Đã tắt"
         },
         "tagDialogs": {
           "color": "Màu",
@@ -7528,7 +7543,10 @@
           "altText": "Văn bản thay thế",
           "moveUp": "Di chuyển lên",
           "moveDown": "Di chuyển xuống",
-          "remove": "Xóa"
+          "remove": "Xóa",
+          "imageHint": "Dán liên kết đến hình ảnh JPG, PNG, WebP hoặc SVG.",
+          "altTextHint": "Mô tả hình ảnh cho những người dùng trình đọc màn hình.",
+          "add": "Thêm"
         },
         "unpublishedBar": {
           "notLiveYet": "Chưa phát hành.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Trang đích",
           "scan": "lượt quét",
           "scans": "lượt quét",
-          "usedOfLimit": "{used} trên {limit}"
+          "usedOfLimit": "{used} trên {limit}",
+          "statuses": {
+            "paused": "Tạm dừng",
+            "archived": "Đã lưu trữ",
+            "disabled": "Đã tắt"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Mã động mới"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Đã gửi: HTTP {status, number} trong {durationMs, number} ms",
           "notDeliveredError": "Chưa gửi được: {error}",
           "endpointDeleted": "Đã xóa điểm cuối"
+        },
+        "deliveryStatus": {
+          "pending": "Đang chờ",
+          "succeeded": "Đã gửi",
+          "failed": "Thất bại"
         }
       },
       "paging": {

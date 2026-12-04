@@ -6494,7 +6494,9 @@
           "opens": "열림",
           "movedToTrash": "휴지통으로 이동했어요",
           "created": "생성일",
-          "shortLinkCopied": "짧은 링크를 복사했어요"
+          "shortLinkCopied": "짧은 링크를 복사했어요",
+          "scanCount": "{count, plural, one {스캔 #회} other {스캔 #회}}",
+          "sevenDaysShort": "7일"
         },
         "codesHeader": {
           "dynamicQrCodes": "동적 QR 코드:",
@@ -6611,7 +6613,17 @@
             "scans": "스캔 많은순",
             "recent": "최근 스캔순",
             "title": "제목 가나다순"
-          }
+          },
+          "statuses": {
+            "active": "활성",
+            "archived": "보관됨",
+            "trash": "휴지통"
+          },
+          "types": {
+            "link": "웹사이트 링크",
+            "page": "호스팅 페이지"
+          },
+          "favorites": "즐겨찾기"
         },
         "codesView": {
           "noDynamicQrCodesYet": "아직 동적 QR 코드가 없어요",
@@ -7060,7 +7072,10 @@
           "scanLimit": "스캔 한도 도달",
           "scanLimitTitle": "스캔 한도 도달: 한도를 높이거나 해제하기 전까지 스캔은 대체 URL 또는 중립 페이지로 이동해요",
           "notStarted": "아직 시작 전",
-          "notStartedTitle": "아직 시작 전: 시작일까지 스캔하면 \"나중에 다시 오세요\" 페이지가 표시돼요"
+          "notStartedTitle": "아직 시작 전: 시작일까지 스캔하면 \"나중에 다시 오세요\" 페이지가 표시돼요",
+          "active": "활성",
+          "archived": "보관됨",
+          "disabled": "비활성화됨"
         },
         "tagDialogs": {
           "color": "색상",
@@ -7528,7 +7543,10 @@
           "altText": "대체 텍스트",
           "moveUp": "위로 이동",
           "moveDown": "아래로 이동",
-          "remove": "삭제"
+          "remove": "삭제",
+          "imageHint": "JPG, PNG, WebP 또는 SVG 이미지 링크를 붙여넣으세요.",
+          "altTextHint": "화면 낭독기를 사용하는 사람을 위해 이미지를 설명해 주세요.",
+          "add": "추가"
         },
         "unpublishedBar": {
           "notLiveYet": "아직 게시되지 않았어요.",
@@ -8492,7 +8510,12 @@
           "landingPages": "랜딩 페이지",
           "scan": "스캔",
           "scans": "스캔",
-          "usedOfLimit": "{limit}개 중 {used}개"
+          "usedOfLimit": "{limit}개 중 {used}개",
+          "statuses": {
+            "paused": "일시중지됨",
+            "archived": "보관됨",
+            "disabled": "비활성화됨"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "새 동적 코드"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "전송됨: HTTP {status, number}, {durationMs, number}ms 소요",
           "notDeliveredError": "전송 실패: {error}",
           "endpointDeleted": "엔드포인트 삭제됨"
+        },
+        "deliveryStatus": {
+          "pending": "대기 중",
+          "succeeded": "전송됨",
+          "failed": "실패"
         }
       },
       "paging": {

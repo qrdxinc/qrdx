@@ -6494,7 +6494,9 @@
           "opens": "открывает",
           "movedToTrash": "Перемещено в корзину",
           "created": "Создан",
-          "shortLinkCopied": "Короткая ссылка скопирована"
+          "shortLinkCopied": "Короткая ссылка скопирована",
+          "scanCount": "{count, plural, one {# сканирование} few {# сканирования} many {# сканирований} other {# сканирования}}",
+          "sevenDaysShort": "7 дн."
         },
         "codesHeader": {
           "dynamicQrCodes": "Динамические QR-коды:",
@@ -6611,7 +6613,17 @@
             "scans": "Больше сканирований",
             "recent": "Недавно сканированные",
             "title": "Название А–Я"
-          }
+          },
+          "statuses": {
+            "active": "Активные",
+            "archived": "В архиве",
+            "trash": "Корзина"
+          },
+          "types": {
+            "link": "Ссылки на сайты",
+            "page": "Размещённые страницы"
+          },
+          "favorites": "Избранное"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Динамических QR-кодов пока нет",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Лимит исчерпан",
           "scanLimitTitle": "Лимит сканирований исчерпан: сканирования ведут на резервный URL или нейтральную страницу, пока вы не увеличите или не снимете ограничение",
           "notStarted": "Ещё не начался",
-          "notStartedTitle": "Ещё не начался: до даты начала при сканировании показывается страница «зайдите позже»"
+          "notStartedTitle": "Ещё не начался: до даты начала при сканировании показывается страница «зайдите позже»",
+          "active": "Активен",
+          "archived": "В архиве",
+          "disabled": "Отключён"
         },
         "tagDialogs": {
           "color": "Цвет",
@@ -7528,7 +7543,10 @@
           "altText": "Альт. текст",
           "moveUp": "Выше",
           "moveDown": "Ниже",
-          "remove": "Удалить"
+          "remove": "Удалить",
+          "imageHint": "Вставьте ссылку на изображение JPG, PNG, WebP или SVG.",
+          "altTextHint": "Опишите изображение для людей, которые пользуются программами чтения с экрана.",
+          "add": "Добавить"
         },
         "unpublishedBar": {
           "notLiveYet": "Ещё не опубликовано.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Посадочные страницы",
           "scan": "скан.",
           "scans": "скан.",
-          "usedOfLimit": "{used} из {limit}"
+          "usedOfLimit": "{used} из {limit}",
+          "statuses": {
+            "paused": "На паузе",
+            "archived": "В архиве",
+            "disabled": "Отключён"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Новый динамический код"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Доставлено: HTTP {status, number} за {durationMs, number} мс",
           "notDeliveredError": "Не доставлено: {error}",
           "endpointDeleted": "Точка удалена"
+        },
+        "deliveryStatus": {
+          "pending": "Ожидает",
+          "succeeded": "Доставлено",
+          "failed": "Ошибка"
         }
       },
       "paging": {

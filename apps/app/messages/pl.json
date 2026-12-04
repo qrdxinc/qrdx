@@ -6494,7 +6494,9 @@
           "opens": "otwiera",
           "movedToTrash": "Przeniesiono do kosza",
           "created": "Utworzono",
-          "shortLinkCopied": "Skopiowano krótki link"
+          "shortLinkCopied": "Skopiowano krótki link",
+          "scanCount": "{count, plural, one {# skan} few {# skany} many {# skanów} other {# skanu}}",
+          "sevenDaysShort": "7 dni"
         },
         "codesHeader": {
           "dynamicQrCodes": "Dynamiczne kody QR:",
@@ -6611,7 +6613,17 @@
             "scans": "Najwięcej skanów",
             "recent": "Ostatnio skanowane",
             "title": "Tytuł A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Aktywne",
+            "archived": "Zarchiwizowane",
+            "trash": "Kosz"
+          },
+          "types": {
+            "link": "Linki do stron",
+            "page": "Hostowane strony"
+          },
+          "favorites": "Ulubione"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Brak dynamicznych kodów QR",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Osiągnięto limit skanów",
           "scanLimitTitle": "Osiągnięto limit skanów: skany trafiają na zapasowy adres URL lub neutralną stronę, dopóki nie zwiększysz lub nie usuniesz limitu",
           "notStarted": "Jeszcze nie ruszył",
-          "notStartedTitle": "Jeszcze nie ruszył: do daty rozpoczęcia skany widzą stronę „wróć później”"
+          "notStartedTitle": "Jeszcze nie ruszył: do daty rozpoczęcia skany widzą stronę „wróć później”",
+          "active": "Aktywny",
+          "archived": "Zarchiwizowany",
+          "disabled": "Wyłączony"
         },
         "tagDialogs": {
           "color": "Kolor",
@@ -7528,7 +7543,10 @@
           "altText": "Tekst alt.",
           "moveUp": "W górę",
           "moveDown": "W dół",
-          "remove": "Usuń"
+          "remove": "Usuń",
+          "imageHint": "Wklej link do obrazu JPG, PNG, WebP lub SVG.",
+          "altTextHint": "Opisz obraz dla osób korzystających z czytników ekranu.",
+          "add": "Dodaj"
         },
         "unpublishedBar": {
           "notLiveYet": "Jeszcze nieopublikowana.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Strony docelowe",
           "scan": "skan",
           "scans": "skanów",
-          "usedOfLimit": "{used} z {limit}"
+          "usedOfLimit": "{used} z {limit}",
+          "statuses": {
+            "paused": "Wstrzymany",
+            "archived": "Zarchiwizowany",
+            "disabled": "Wyłączony"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Nowy kod dynamiczny"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Dostarczono: HTTP {status, number} w {durationMs, number} ms",
           "notDeliveredError": "Nie dostarczono: {error}",
           "endpointDeleted": "Endpoint usunięty"
+        },
+        "deliveryStatus": {
+          "pending": "Oczekuje",
+          "succeeded": "Dostarczono",
+          "failed": "Nieudane"
         }
       },
       "paging": {

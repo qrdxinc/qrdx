@@ -6494,7 +6494,9 @@
           "opens": "aperturas",
           "movedToTrash": "Movido a la papelera",
           "created": "Creado",
-          "shortLinkCopied": "Enlace corto copiado"
+          "shortLinkCopied": "Enlace corto copiado",
+          "scanCount": "{count, plural, one {# escaneo} other {# escaneos}}",
+          "sevenDaysShort": "7 d"
         },
         "codesHeader": {
           "dynamicQrCodes": "Códigos QR dinámicos:",
@@ -6611,7 +6613,17 @@
             "scans": "Más escaneos",
             "recent": "Escaneados hace poco",
             "title": "Título A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Activos",
+            "archived": "Archivados",
+            "trash": "Papelera"
+          },
+          "types": {
+            "link": "Enlaces web",
+            "page": "Páginas alojadas"
+          },
+          "favorites": "Favoritos"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Aún no hay códigos QR dinámicos",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Límite alcanzado",
           "scanLimitTitle": "Límite de escaneos alcanzado: los escaneos van a la URL alternativa o a una página neutra hasta que subas o borres el tope",
           "notStarted": "Aún no ha empezado",
-          "notStartedTitle": "Aún no ha empezado: quien escanee verá una página de «vuelve más tarde» hasta su fecha de inicio"
+          "notStartedTitle": "Aún no ha empezado: quien escanee verá una página de «vuelve más tarde» hasta su fecha de inicio",
+          "active": "Activo",
+          "archived": "Archivado",
+          "disabled": "Desactivado"
         },
         "tagDialogs": {
           "color": "Color",
@@ -7528,7 +7543,10 @@
           "altText": "Texto alternativo",
           "moveUp": "Subir",
           "moveDown": "Bajar",
-          "remove": "Quitar"
+          "remove": "Quitar",
+          "imageHint": "Pega un enlace a una imagen JPG, PNG, WebP o SVG.",
+          "altTextHint": "Describe la imagen para las personas que usan lectores de pantalla.",
+          "add": "Añadir"
         },
         "unpublishedBar": {
           "notLiveYet": "Aún no publicada.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Páginas de destino",
           "scan": "escaneo",
           "scans": "escaneos",
-          "usedOfLimit": "{used} de {limit}"
+          "usedOfLimit": "{used} de {limit}",
+          "statuses": {
+            "paused": "En pausa",
+            "archived": "Archivado",
+            "disabled": "Desactivado"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Nuevo código dinámico"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Entregado: HTTP {status, number} en {durationMs, number} ms",
           "notDeliveredError": "No entregado: {error}",
           "endpointDeleted": "Endpoint eliminado"
+        },
+        "deliveryStatus": {
+          "pending": "Pendiente",
+          "succeeded": "Entregado",
+          "failed": "Fallido"
         }
       },
       "paging": {

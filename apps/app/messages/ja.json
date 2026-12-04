@@ -6494,7 +6494,9 @@
           "opens": "オープン数",
           "movedToTrash": "ゴミ箱に移動しました",
           "created": "作成日",
-          "shortLinkCopied": "短縮リンクをコピーしました"
+          "shortLinkCopied": "短縮リンクをコピーしました",
+          "scanCount": "{count, plural, one {# 回のスキャン} other {# 回のスキャン}}",
+          "sevenDaysShort": "7日"
         },
         "codesHeader": {
           "dynamicQrCodes": "動的QRコード：",
@@ -6611,7 +6613,17 @@
             "scans": "スキャン数順",
             "recent": "最近スキャンした順",
             "title": "タイトル順（A～Z）"
-          }
+          },
+          "statuses": {
+            "active": "有効",
+            "archived": "アーカイブ済み",
+            "trash": "ゴミ箱"
+          },
+          "types": {
+            "link": "ウェブサイトリンク",
+            "page": "ホスト型ページ"
+          },
+          "favorites": "お気に入り"
         },
         "codesView": {
           "noDynamicQrCodesYet": "動的QRコードはまだありません",
@@ -7060,7 +7072,10 @@
           "scanLimit": "スキャン上限に達しました",
           "scanLimitTitle": "スキャン上限に達しました：上限を引き上げるか解除するまで、スキャンはフォールバックURLまたは中立的なページに移動します",
           "notStarted": "開始前",
-          "notStartedTitle": "開始前：開始日までは、スキャンすると「後でもう一度お試しください」というページが表示されます"
+          "notStartedTitle": "開始前：開始日までは、スキャンすると「後でもう一度お試しください」というページが表示されます",
+          "active": "有効",
+          "archived": "アーカイブ済み",
+          "disabled": "無効"
         },
         "tagDialogs": {
           "color": "色",
@@ -7528,7 +7543,10 @@
           "altText": "代替テキスト",
           "moveUp": "上へ移動",
           "moveDown": "下へ移動",
-          "remove": "削除"
+          "remove": "削除",
+          "imageHint": "JPG、PNG、WebP、SVG画像へのリンクを貼り付けてください。",
+          "altTextHint": "スクリーンリーダーを使う方のために、画像の内容を説明してください。",
+          "add": "追加"
         },
         "unpublishedBar": {
           "notLiveYet": "まだ公開されていません。",
@@ -8492,7 +8510,12 @@
           "landingPages": "ランディングページ",
           "scan": "スキャン",
           "scans": "スキャン",
-          "usedOfLimit": "{used} / {limit}"
+          "usedOfLimit": "{used} / {limit}",
+          "statuses": {
+            "paused": "一時停止中",
+            "archived": "アーカイブ済み",
+            "disabled": "無効"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "新しい動的コード"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "配信済み：HTTP {status, number}（{durationMs, number} ms）",
           "notDeliveredError": "配信失敗：{error}",
           "endpointDeleted": "エンドポイントを削除しました"
+        },
+        "deliveryStatus": {
+          "pending": "保留中",
+          "succeeded": "配信済み",
+          "failed": "失敗"
         }
       },
       "paging": {

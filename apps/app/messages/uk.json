@@ -6494,7 +6494,9 @@
           "opens": "відкриває",
           "movedToTrash": "Переміщено в смітник",
           "created": "Створено",
-          "shortLinkCopied": "Посилання скопійовано"
+          "shortLinkCopied": "Посилання скопійовано",
+          "scanCount": "{count, plural, one {# сканування} few {# сканування} many {# сканувань} other {# сканування}}",
+          "sevenDaysShort": "7 дн."
         },
         "codesHeader": {
           "dynamicQrCodes": "Динамічні QR-коди:",
@@ -6611,7 +6613,17 @@
             "scans": "За скануваннями",
             "recent": "Нещодавно скановані",
             "title": "Назва А–Я"
-          }
+          },
+          "statuses": {
+            "active": "Активні",
+            "archived": "В архіві",
+            "trash": "Кошик"
+          },
+          "types": {
+            "link": "Посилання",
+            "page": "Сторінки"
+          },
+          "favorites": "Обрані"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Динамічних QR-кодів ще немає",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Ліміт сканувань вичерпано",
           "scanLimitTitle": "Ліміт сканувань вичерпано: сканування ведуть на резервну URL-адресу або нейтральну сторінку, доки ви не збільшите чи не приберете ліміт",
           "notStarted": "Ще не почався",
-          "notStartedTitle": "Ще не почався: до дати початку сканування показують сторінку «поверніться пізніше»"
+          "notStartedTitle": "Ще не почався: до дати початку сканування показують сторінку «поверніться пізніше»",
+          "active": "Активний",
+          "archived": "В архіві",
+          "disabled": "Вимкнений"
         },
         "tagDialogs": {
           "color": "Колір",
@@ -7528,7 +7543,10 @@
           "altText": "Альт. текст",
           "moveUp": "Вгору",
           "moveDown": "Вниз",
-          "remove": "Видалити"
+          "remove": "Видалити",
+          "imageHint": "Вставте посилання на зображення JPG, PNG, WebP або SVG.",
+          "altTextHint": "Опишіть зображення для людей, які користуються екранними читачами.",
+          "add": "Додати"
         },
         "unpublishedBar": {
           "notLiveYet": "Ще не опубліковано.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Лендинги",
           "scan": "сканування",
           "scans": "сканувань",
-          "usedOfLimit": "{used} із {limit}"
+          "usedOfLimit": "{used} із {limit}",
+          "statuses": {
+            "paused": "На паузі",
+            "archived": "В архіві",
+            "disabled": "Вимкнений"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Новий динамічний код"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Доставлено: HTTP {status, number} за {durationMs, number} мс",
           "notDeliveredError": "Не доставлено: {error}",
           "endpointDeleted": "Точку видалено"
+        },
+        "deliveryStatus": {
+          "pending": "Очікує",
+          "succeeded": "Доставлено",
+          "failed": "Помилка"
         }
       },
       "paging": {

@@ -6494,7 +6494,9 @@
           "opens": "opent",
           "movedToTrash": "Naar prullenbak verplaatst",
           "created": "Gemaakt",
-          "shortLinkCopied": "Korte link gekopieerd"
+          "shortLinkCopied": "Korte link gekopieerd",
+          "scanCount": "{count, plural, one {# scan} other {# scans}}",
+          "sevenDaysShort": "7d"
         },
         "codesHeader": {
           "dynamicQrCodes": "Dynamische QR-codes:",
@@ -6611,7 +6613,17 @@
             "scans": "Meeste scans",
             "recent": "Recent gescand",
             "title": "Titel A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Actief",
+            "archived": "Gearchiveerd",
+            "trash": "Prullenbak"
+          },
+          "types": {
+            "link": "Websitelinks",
+            "page": "Gehoste pagina’s"
+          },
+          "favorites": "Favorieten"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Nog geen dynamische QR-codes",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Scanlimiet bereikt",
           "scanLimitTitle": "Scanlimiet bereikt: scans gaan naar de terugval-URL of een neutrale pagina tot je de limiet verhoogt of wist",
           "notStarted": "Nog niet gestart",
-          "notStartedTitle": "Nog niet gestart: bezoekers zien een pagina met ‘kom later terug’ tot de startdatum"
+          "notStartedTitle": "Nog niet gestart: bezoekers zien een pagina met ‘kom later terug’ tot de startdatum",
+          "active": "Actief",
+          "archived": "Gearchiveerd",
+          "disabled": "Uitgeschakeld"
         },
         "tagDialogs": {
           "color": "Kleur",
@@ -7528,7 +7543,10 @@
           "altText": "Alt-tekst",
           "moveUp": "Omhoog",
           "moveDown": "Omlaag",
-          "remove": "Verwijderen"
+          "remove": "Verwijderen",
+          "imageHint": "Plak een link naar een JPG-, PNG-, WebP- of SVG-afbeelding.",
+          "altTextHint": "Beschrijf de afbeelding voor mensen die een schermlezer gebruiken.",
+          "add": "Toevoegen"
         },
         "unpublishedBar": {
           "notLiveYet": "Nog niet live.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Landingspagina’s",
           "scan": "scan",
           "scans": "scans",
-          "usedOfLimit": "{used} van {limit}"
+          "usedOfLimit": "{used} van {limit}",
+          "statuses": {
+            "paused": "Gepauzeerd",
+            "archived": "Gearchiveerd",
+            "disabled": "Uitgeschakeld"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Nieuwe dynamische code"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Bezorgd: HTTP {status, number} in {durationMs, number} ms",
           "notDeliveredError": "Niet bezorgd: {error}",
           "endpointDeleted": "Endpoint verwijderd"
+        },
+        "deliveryStatus": {
+          "pending": "In afwachting",
+          "succeeded": "Bezorgd",
+          "failed": "Mislukt"
         }
       },
       "paging": {

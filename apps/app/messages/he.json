@@ -6494,7 +6494,9 @@
           "opens": "פותח",
           "movedToTrash": "הועבר לפח",
           "created": "נוצר",
-          "shortLinkCopied": "הקישור הקצר הועתק"
+          "shortLinkCopied": "הקישור הקצר הועתק",
+          "scanCount": "{count, plural, one {סריקה #} other {# סריקות}}",
+          "sevenDaysShort": "7 ימים"
         },
         "codesHeader": {
           "dynamicQrCodes": "קודי QR דינמיים:",
@@ -6611,7 +6613,17 @@
             "scans": "הכי הרבה סריקות",
             "recent": "נסרקו לאחרונה",
             "title": "כותרת א׳–ת׳"
-          }
+          },
+          "statuses": {
+            "active": "פעיל",
+            "archived": "בארכיון",
+            "trash": "אשפה"
+          },
+          "types": {
+            "link": "קישורי אתר",
+            "page": "דפים מתארחים"
+          },
+          "favorites": "מועדפים"
         },
         "codesView": {
           "noDynamicQrCodesYet": "עדיין אין קודי QR דינמיים",
@@ -7060,7 +7072,10 @@
           "scanLimit": "הגעת למגבלת הסריקות",
           "scanLimitTitle": "הגעת למגבלת הסריקות: סריקות מועברות לכתובת הגיבוי או לדף ניטרלי עד שתגדיל או תנקה את המגבלה",
           "notStarted": "עוד לא התחיל",
-          "notStartedTitle": "עוד לא התחיל: עד תאריך ההתחלה, הסורקים יראו דף “חזרו מאוחר יותר”"
+          "notStartedTitle": "עוד לא התחיל: עד תאריך ההתחלה, הסורקים יראו דף “חזרו מאוחר יותר”",
+          "active": "פעיל",
+          "archived": "בארכיון",
+          "disabled": "מושבת"
         },
         "tagDialogs": {
           "color": "צבע",
@@ -7528,7 +7543,10 @@
           "altText": "טקסט חלופי",
           "moveUp": "הזזה למעלה",
           "moveDown": "הזזה למטה",
-          "remove": "הסרה"
+          "remove": "הסרה",
+          "imageHint": "יש להדביק קישור לתמונת JPG, PNG, WebP או SVG.",
+          "altTextHint": "יש לתאר את התמונה עבור משתמשים בקורא מסך.",
+          "add": "הוספה"
         },
         "unpublishedBar": {
           "notLiveYet": "עדיין לא באוויר.",
@@ -8492,7 +8510,12 @@
           "landingPages": "דפי נחיתה",
           "scan": "סריקה",
           "scans": "סריקות",
-          "usedOfLimit": "{used} מתוך {limit}"
+          "usedOfLimit": "{used} מתוך {limit}",
+          "statuses": {
+            "paused": "מושהה",
+            "archived": "בארכיון",
+            "disabled": "מושבת"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "קוד דינמי חדש"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "נמסר: HTTP {status, number} תוך {durationMs, number} ms",
           "notDeliveredError": "לא נמסר: {error}",
           "endpointDeleted": "נקודת הקצה נמחקה"
+        },
+        "deliveryStatus": {
+          "pending": "ממתין",
+          "succeeded": "נמסר",
+          "failed": "נכשל"
         }
       },
       "paging": {

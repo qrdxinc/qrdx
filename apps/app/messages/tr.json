@@ -6494,7 +6494,9 @@
           "opens": "açılış",
           "movedToTrash": "Çöpe taşındı",
           "created": "Oluşturulma",
-          "shortLinkCopied": "Kısa bağlantı kopyalandı"
+          "shortLinkCopied": "Kısa bağlantı kopyalandı",
+          "scanCount": "{count, plural, one {# tarama} other {# tarama}}",
+          "sevenDaysShort": "7g"
         },
         "codesHeader": {
           "dynamicQrCodes": "Dinamik QR kodlar:",
@@ -6611,7 +6613,17 @@
             "scans": "En çok tarama",
             "recent": "Son taranan",
             "title": "Başlık A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Etkin",
+            "archived": "Arşivlenmiş",
+            "trash": "Çöp"
+          },
+          "types": {
+            "link": "Web bağlantıları",
+            "page": "Barındırılan sayfalar"
+          },
+          "favorites": "Favoriler"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Henüz dinamik QR kod yok",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Tarama sınırına ulaşıldı",
           "scanLimitTitle": "Tarama sınırına ulaşıldı: sınırı yükseltene veya kaldırana kadar taramalar yedek URL’ye veya tarafsız bir sayfaya yönlenir",
           "notStarted": "Henüz başlamadı",
-          "notStartedTitle": "Henüz başlamadı: başlangıç tarihine kadar taramalarda “daha sonra tekrar gelin” sayfası görünür"
+          "notStartedTitle": "Henüz başlamadı: başlangıç tarihine kadar taramalarda “daha sonra tekrar gelin” sayfası görünür",
+          "active": "Etkin",
+          "archived": "Arşivlenmiş",
+          "disabled": "Devre dışı"
         },
         "tagDialogs": {
           "color": "Renk",
@@ -7528,7 +7543,10 @@
           "altText": "Alternatif metin",
           "moveUp": "Yukarı taşı",
           "moveDown": "Aşağı taşı",
-          "remove": "Kaldır"
+          "remove": "Kaldır",
+          "imageHint": "JPG, PNG, WebP veya SVG görselinin bağlantısını yapıştırın.",
+          "altTextHint": "Görseli ekran okuyucu kullanan kişiler için açıklayın.",
+          "add": "Ekle"
         },
         "unpublishedBar": {
           "notLiveYet": "Henüz yayında değil.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Açılış sayfaları",
           "scan": "tarama",
           "scans": "tarama",
-          "usedOfLimit": "{used} / {limit}"
+          "usedOfLimit": "{used} / {limit}",
+          "statuses": {
+            "paused": "Duraklatıldı",
+            "archived": "Arşivlenmiş",
+            "disabled": "Devre dışı"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Yeni dinamik kod"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Teslim edildi: {durationMs, number} ms içinde HTTP {status, number}",
           "notDeliveredError": "Teslim edilemedi: {error}",
           "endpointDeleted": "Uç nokta silindi"
+        },
+        "deliveryStatus": {
+          "pending": "Beklemede",
+          "succeeded": "İletildi",
+          "failed": "Başarısız"
         }
       },
       "paging": {

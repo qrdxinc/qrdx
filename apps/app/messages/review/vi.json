@@ -20943,6 +20943,14 @@
     "source": "6b62bcc79bd7",
     "status": "machine"
   },
+  "app.dashboard.codes.codesCards.scanCount": {
+    "source": "1ca462d4b73e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesCards.sevenDaysShort": {
+    "source": "a7c742643c7c",
+    "status": "machine"
+  },
   "app.dashboard.codes.codesHeader.dynamicQrCodes": {
     "source": "2b420d3b2010",
     "status": "machine"
@@ -21369,6 +21377,30 @@
   },
   "app.dashboard.codes.codesToolbar.sorts.title": {
     "source": "ab217de6af59",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.statuses.active": {
+    "source": "92340695899b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.statuses.archived": {
+    "source": "bdb86505f806",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.statuses.trash": {
+    "source": "c560122ac470",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.types.link": {
+    "source": "7cf9a11fb623",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.types.page": {
+    "source": "7ad82d962d9e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.favorites": {
+    "source": "7a1f2a83aca9",
     "status": "machine"
   },
   "app.dashboard.codes.codesView.noDynamicQrCodesYet": {
@@ -22957,6 +22989,18 @@
   },
   "app.dashboard.codes.statusBadge.notStartedTitle": {
     "source": "fc0acedd516a",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.active": {
+    "source": "92340695899b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.archived": {
+    "source": "bdb86505f806",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.disabled": {
+    "source": "75081b593d15",
     "status": "machine"
   },
   "app.dashboard.codes.tagDialogs.color": {
@@ -24573,6 +24617,18 @@
   },
   "app.dashboard.pages.fields.remove": {
     "source": "c3812fc4acb8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.fields.imageHint": {
+    "source": "f49d3a2b6994",
+    "status": "machine"
+  },
+  "app.dashboard.pages.fields.altTextHint": {
+    "source": "b6a563029186",
+    "status": "machine"
+  },
+  "app.dashboard.pages.fields.add": {
+    "source": "9fd728c66c9a",
     "status": "machine"
   },
   "app.dashboard.pages.unpublishedBar.notLiveYet": {
@@ -27631,6 +27687,18 @@
     "source": "e191398f9241",
     "status": "machine"
   },
+  "app.dashboard.home.homeView.statuses.paused": {
+    "source": "e159b06187d3",
+    "status": "machine"
+  },
+  "app.dashboard.home.homeView.statuses.archived": {
+    "source": "bdb86505f806",
+    "status": "machine"
+  },
+  "app.dashboard.home.homeView.statuses.disabled": {
+    "source": "75081b593d15",
+    "status": "machine"
+  },
   "app.dashboard.home.newCodeButton.newDynamicCode": {
     "source": "fbd99af4f3c0",
     "status": "machine"
@@ -28737,6 +28805,18 @@
   },
   "app.dashboard.webhooks.webhooksManager.endpointDeleted": {
     "source": "a952db8672b8",
+    "status": "machine"
+  },
+  "app.dashboard.webhooks.deliveryStatus.pending": {
+    "source": "331551b0de41",
+    "status": "machine"
+  },
+  "app.dashboard.webhooks.deliveryStatus.succeeded": {
+    "source": "906115657390",
+    "status": "machine"
+  },
+  "app.dashboard.webhooks.deliveryStatus.failed": {
+    "source": "031a8f0f659d",
     "status": "machine"
   },
   "app.dashboard.paging.navigation": {

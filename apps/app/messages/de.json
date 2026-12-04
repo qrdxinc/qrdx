@@ -6494,7 +6494,9 @@
           "opens": "Aufrufe",
           "movedToTrash": "In den Papierkorb verschoben",
           "created": "Erstellt",
-          "shortLinkCopied": "Kurzlink kopiert"
+          "shortLinkCopied": "Kurzlink kopiert",
+          "scanCount": "{count, plural, one {# Scan} other {# Scans}}",
+          "sevenDaysShort": "7 T."
         },
         "codesHeader": {
           "dynamicQrCodes": "Dynamische QR-Codes:",
@@ -6611,7 +6613,17 @@
             "scans": "Meiste Scans",
             "recent": "Zuletzt gescannt",
             "title": "Titel A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Aktiv",
+            "archived": "Archiviert",
+            "trash": "Papierkorb"
+          },
+          "types": {
+            "link": "Website-Links",
+            "page": "Gehostete Seiten"
+          },
+          "favorites": "Favoriten"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Noch keine dynamischen QR-Codes",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Scan-Limit erreicht",
           "scanLimitTitle": "Scan-Limit erreicht: Scans landen bei der Ersatz-URL oder auf einer neutralen Seite, bis du das Limit erhöhst oder entfernst",
           "notStarted": "Noch nicht gestartet",
-          "notStartedTitle": "Noch nicht gestartet: Scans sehen bis zum Startdatum eine „Komm später wieder“-Seite"
+          "notStartedTitle": "Noch nicht gestartet: Scans sehen bis zum Startdatum eine „Komm später wieder“-Seite",
+          "active": "Aktiv",
+          "archived": "Archiviert",
+          "disabled": "Deaktiviert"
         },
         "tagDialogs": {
           "color": "Farbe",
@@ -7528,7 +7543,10 @@
           "altText": "Alt-Text",
           "moveUp": "Nach oben",
           "moveDown": "Nach unten",
-          "remove": "Entfernen"
+          "remove": "Entfernen",
+          "imageHint": "Füge einen Link zu einem JPG-, PNG-, WebP- oder SVG-Bild ein.",
+          "altTextHint": "Beschreibe das Bild für Personen, die Screenreader nutzen.",
+          "add": "Hinzufügen"
         },
         "unpublishedBar": {
           "notLiveYet": "Noch nicht live.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Landingpages",
           "scan": "Scan",
           "scans": "Scans",
-          "usedOfLimit": "{used} von {limit}"
+          "usedOfLimit": "{used} von {limit}",
+          "statuses": {
+            "paused": "Pausiert",
+            "archived": "Archiviert",
+            "disabled": "Deaktiviert"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Neuer dynamischer Code"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Zugestellt: HTTP {status, number} in {durationMs, number} ms",
           "notDeliveredError": "Nicht zugestellt: {error}",
           "endpointDeleted": "Endpunkt gelöscht"
+        },
+        "deliveryStatus": {
+          "pending": "Ausstehend",
+          "succeeded": "Zugestellt",
+          "failed": "Fehlgeschlagen"
         }
       },
       "paging": {

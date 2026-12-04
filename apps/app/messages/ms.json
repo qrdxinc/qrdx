@@ -6494,7 +6494,9 @@
           "opens": "membuka",
           "movedToTrash": "Dialihkan ke tong sampah",
           "created": "Dicipta",
-          "shortLinkCopied": "Pautan pendek disalin"
+          "shortLinkCopied": "Pautan pendek disalin",
+          "scanCount": "{count, plural, other {# imbasan}}",
+          "sevenDaysShort": "7h"
         },
         "codesHeader": {
           "dynamicQrCodes": "Kod QR dinamik:",
@@ -6611,7 +6613,17 @@
             "scans": "Imbasan terbanyak",
             "recent": "Baru diimbas",
             "title": "Tajuk A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Aktif",
+            "archived": "Diarkibkan",
+            "trash": "Sampah"
+          },
+          "types": {
+            "link": "Pautan web",
+            "page": "Halaman dihoskan"
+          },
+          "favorites": "Kegemaran"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Belum ada kod QR dinamik",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Had imbasan dicapai",
           "scanLimitTitle": "Had imbasan dicapai: imbasan dihala ke URL sandaran atau halaman neutral sehingga anda menaikkan atau mengosongkan had itu",
           "notStarted": "Belum bermula",
-          "notStartedTitle": "Belum bermula: pengimbas akan melihat halaman “datang semula nanti” sehingga tarikh mulanya"
+          "notStartedTitle": "Belum bermula: pengimbas akan melihat halaman “datang semula nanti” sehingga tarikh mulanya",
+          "active": "Aktif",
+          "archived": "Diarkibkan",
+          "disabled": "Dilumpuhkan"
         },
         "tagDialogs": {
           "color": "Warna",
@@ -7528,7 +7543,10 @@
           "altText": "Teks alt",
           "moveUp": "Alih ke atas",
           "moveDown": "Alih ke bawah",
-          "remove": "Alih keluar"
+          "remove": "Alih keluar",
+          "imageHint": "Tampal pautan imej JPG, PNG, WebP atau SVG.",
+          "altTextHint": "Huraikan imej ini untuk orang yang menggunakan pembaca skrin.",
+          "add": "Tambah"
         },
         "unpublishedBar": {
           "notLiveYet": "Belum disiarkan.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Halaman pendaratan",
           "scan": "imbasan",
           "scans": "imbasan",
-          "usedOfLimit": "{used} daripada {limit}"
+          "usedOfLimit": "{used} daripada {limit}",
+          "statuses": {
+            "paused": "Dijeda",
+            "archived": "Diarkibkan",
+            "disabled": "Dilumpuhkan"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Kod dinamik baharu"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Dihantar: HTTP {status, number} dalam {durationMs, number} ms",
           "notDeliveredError": "Tidak dihantar: {error}",
           "endpointDeleted": "Titik akhir dipadam"
+        },
+        "deliveryStatus": {
+          "pending": "Menunggu",
+          "succeeded": "Dihantar",
+          "failed": "Gagal"
         }
       },
       "paging": {

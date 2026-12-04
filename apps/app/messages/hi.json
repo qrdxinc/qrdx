@@ -6494,7 +6494,9 @@
           "opens": "खुले",
           "movedToTrash": "ट्रैश में भेजा गया",
           "created": "बनाया गया",
-          "shortLinkCopied": "शॉर्ट लिंक कॉपी हो गया"
+          "shortLinkCopied": "शॉर्ट लिंक कॉपी हो गया",
+          "scanCount": "{count, plural, one {# स्कैन} other {# स्कैन}}",
+          "sevenDaysShort": "7 दिन"
         },
         "codesHeader": {
           "dynamicQrCodes": "डायनेमिक QR कोड:",
@@ -6611,7 +6613,17 @@
             "scans": "सबसे ज़्यादा स्कैन",
             "recent": "हाल में स्कैन किए गए",
             "title": "शीर्षक A–Z"
-          }
+          },
+          "statuses": {
+            "active": "सक्रिय",
+            "archived": "आर्काइव्ड",
+            "trash": "ट्रैश"
+          },
+          "types": {
+            "link": "वेबसाइट लिंक",
+            "page": "होस्टेड पेज"
+          },
+          "favorites": "पसंदीदा"
         },
         "codesView": {
           "noDynamicQrCodesYet": "अभी कोई डायनेमिक QR कोड नहीं है",
@@ -7060,7 +7072,10 @@
           "scanLimit": "स्कैन सीमा पूरी हो गई",
           "scanLimitTitle": "स्कैन सीमा पूरी हो गई: सीमा बढ़ाने या हटाने तक स्कैन फ़ॉलबैक URL या एक सामान्य पेज पर जाते हैं",
           "notStarted": "अभी शुरू नहीं हुआ",
-          "notStartedTitle": "अभी शुरू नहीं हुआ: शुरू होने की तारीख़ तक स्कैन करने वालों को \"बाद में आएँ\" पेज दिखता है"
+          "notStartedTitle": "अभी शुरू नहीं हुआ: शुरू होने की तारीख़ तक स्कैन करने वालों को \"बाद में आएँ\" पेज दिखता है",
+          "active": "सक्रिय",
+          "archived": "आर्काइव्ड",
+          "disabled": "बंद"
         },
         "tagDialogs": {
           "color": "रंग",
@@ -7528,7 +7543,10 @@
           "altText": "ऑल्ट टेक्स्ट",
           "moveUp": "ऊपर ले जाएँ",
           "moveDown": "नीचे ले जाएँ",
-          "remove": "हटाएँ"
+          "remove": "हटाएँ",
+          "imageHint": "JPG, PNG, WebP या SVG इमेज का लिंक पेस्ट करें।",
+          "altTextHint": "स्क्रीन रीडर इस्तेमाल करने वालों के लिए इमेज का विवरण लिखें।",
+          "add": "जोड़ें"
         },
         "unpublishedBar": {
           "notLiveYet": "अभी लाइव नहीं है।",
@@ -8492,7 +8510,12 @@
           "landingPages": "लैंडिंग पेज",
           "scan": "स्कैन",
           "scans": "स्कैन",
-          "usedOfLimit": "{limit} में से {used}"
+          "usedOfLimit": "{limit} में से {used}",
+          "statuses": {
+            "paused": "रुका हुआ",
+            "archived": "आर्काइव्ड",
+            "disabled": "बंद"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "नया डायनेमिक कोड"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "डिलीवर हुआ: HTTP {status, number}, {durationMs, number} ms में",
           "notDeliveredError": "डिलीवर नहीं हुआ: {error}",
           "endpointDeleted": "एंडपॉइंट हटा दिया गया"
+        },
+        "deliveryStatus": {
+          "pending": "लंबित",
+          "succeeded": "डिलीवर हुआ",
+          "failed": "विफल"
         }
       },
       "paging": {

@@ -6494,7 +6494,9 @@
           "opens": "aperture",
           "movedToTrash": "Spostato nel cestino",
           "created": "Creato",
-          "shortLinkCopied": "Link breve copiato"
+          "shortLinkCopied": "Link breve copiato",
+          "scanCount": "{count, plural, one {# scansione} other {# scansioni}}",
+          "sevenDaysShort": "7g"
         },
         "codesHeader": {
           "dynamicQrCodes": "QR code dinamici:",
@@ -6611,7 +6613,17 @@
             "scans": "Più scansioni",
             "recent": "Scansionati di recente",
             "title": "Titolo A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Attivi",
+            "archived": "Archiviati",
+            "trash": "Cestino"
+          },
+          "types": {
+            "link": "Link a siti web",
+            "page": "Pagine ospitate"
+          },
+          "favorites": "Preferiti"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Ancora nessun QR code dinamico",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Limite scansioni raggiunto",
           "scanLimitTitle": "Limite scansioni raggiunto: le scansioni vanno all’URL di fallback o a una pagina neutra finché non aumenti o rimuovi il limite",
           "notStarted": "Non ancora iniziato",
-          "notStartedTitle": "Non ancora iniziato: chi scansiona vede una pagina “torna più tardi” fino alla data di inizio"
+          "notStartedTitle": "Non ancora iniziato: chi scansiona vede una pagina “torna più tardi” fino alla data di inizio",
+          "active": "Attivo",
+          "archived": "Archiviato",
+          "disabled": "Disattivato"
         },
         "tagDialogs": {
           "color": "Colore",
@@ -7528,7 +7543,10 @@
           "altText": "Testo alternativo",
           "moveUp": "Sposta su",
           "moveDown": "Sposta giù",
-          "remove": "Rimuovi"
+          "remove": "Rimuovi",
+          "imageHint": "Incolla il link a un’immagine JPG, PNG, WebP o SVG.",
+          "altTextHint": "Descrivi l’immagine per chi usa uno screen reader.",
+          "add": "Aggiungi"
         },
         "unpublishedBar": {
           "notLiveYet": "Non ancora online.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Landing page",
           "scan": "scansione",
           "scans": "scansioni",
-          "usedOfLimit": "{used} di {limit}"
+          "usedOfLimit": "{used} di {limit}",
+          "statuses": {
+            "paused": "In pausa",
+            "archived": "Archiviato",
+            "disabled": "Disattivato"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Nuovo codice dinamico"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Consegnato: HTTP {status, number} in {durationMs, number} ms",
           "notDeliveredError": "Non consegnato: {error}",
           "endpointDeleted": "Endpoint eliminato"
+        },
+        "deliveryStatus": {
+          "pending": "In attesa",
+          "succeeded": "Consegnato",
+          "failed": "Non riuscito"
         }
       },
       "paging": {

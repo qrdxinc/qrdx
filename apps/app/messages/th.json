@@ -6494,7 +6494,9 @@
           "opens": "เปิดไปที่",
           "movedToTrash": "ย้ายไปถังขยะแล้ว",
           "created": "สร้างเมื่อ",
-          "shortLinkCopied": "คัดลอกลิงก์สั้นแล้ว"
+          "shortLinkCopied": "คัดลอกลิงก์สั้นแล้ว",
+          "scanCount": "{count, plural, one {# การสแกน} other {# การสแกน}}",
+          "sevenDaysShort": "7 วัน"
         },
         "codesHeader": {
           "dynamicQrCodes": "QR Code แบบไดนามิก:",
@@ -6611,7 +6613,17 @@
             "scans": "สแกนมากที่สุด",
             "recent": "สแกนล่าสุด",
             "title": "ชื่อ ก–ฮ"
-          }
+          },
+          "statuses": {
+            "active": "ใช้งานอยู่",
+            "archived": "เก็บถาวร",
+            "trash": "ถังขยะ"
+          },
+          "types": {
+            "link": "ลิงก์เว็บไซต์",
+            "page": "หน้าเว็บที่โฮสต์"
+          },
+          "favorites": "รายการโปรด"
         },
         "codesView": {
           "noDynamicQrCodesYet": "ยังไม่มี QR Code แบบไดนามิก",
@@ -7060,7 +7072,10 @@
           "scanLimit": "ครบขีดจำกัดการสแกนแล้ว",
           "scanLimitTitle": "ครบขีดจำกัดการสแกนแล้ว: การสแกนจะไปที่ URL สำรองหรือหน้าแบบกลาง ๆ จนกว่าคุณจะเพิ่มหรือล้างขีดจำกัด",
           "notStarted": "ยังไม่เริ่มใช้งาน",
-          "notStartedTitle": "ยังไม่เริ่มใช้งาน: ผู้สแกนจะเห็นหน้า “กลับมาใหม่ภายหลัง” จนกว่าจะถึงวันเริ่มต้น"
+          "notStartedTitle": "ยังไม่เริ่มใช้งาน: ผู้สแกนจะเห็นหน้า “กลับมาใหม่ภายหลัง” จนกว่าจะถึงวันเริ่มต้น",
+          "active": "ใช้งานอยู่",
+          "archived": "เก็บถาวร",
+          "disabled": "ปิดใช้งาน"
         },
         "tagDialogs": {
           "color": "สี",
@@ -7528,7 +7543,10 @@
           "altText": "ข้อความแทนรูป",
           "moveUp": "เลื่อนขึ้น",
           "moveDown": "เลื่อนลง",
-          "remove": "ลบ"
+          "remove": "ลบ",
+          "imageHint": "วางลิงก์ไปยังรูปภาพ JPG, PNG, WebP หรือ SVG",
+          "altTextHint": "อธิบายรูปภาพสำหรับผู้ที่ใช้โปรแกรมอ่านหน้าจอ",
+          "add": "เพิ่ม"
         },
         "unpublishedBar": {
           "notLiveYet": "ยังไม่เผยแพร่",
@@ -8492,7 +8510,12 @@
           "landingPages": "แลนดิงเพจ",
           "scan": "การสแกน",
           "scans": "การสแกน",
-          "usedOfLimit": "{used} จาก {limit}"
+          "usedOfLimit": "{used} จาก {limit}",
+          "statuses": {
+            "paused": "หยุดชั่วคราว",
+            "archived": "เก็บถาวร",
+            "disabled": "ปิดใช้งาน"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "QR Code ไดนามิกใหม่"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "ส่งสำเร็จ: HTTP {status, number} ใน {durationMs, number} ms",
           "notDeliveredError": "ส่งไม่สำเร็จ: {error}",
           "endpointDeleted": "ลบ endpoint แล้ว"
+        },
+        "deliveryStatus": {
+          "pending": "รอดำเนินการ",
+          "succeeded": "ส่งแล้ว",
+          "failed": "ล้มเหลว"
         }
       },
       "paging": {

@@ -6494,7 +6494,9 @@
           "opens": "次打开",
           "movedToTrash": "已移至回收站",
           "created": "已创建",
-          "shortLinkCopied": "短链接已复制"
+          "shortLinkCopied": "短链接已复制",
+          "scanCount": "{count, plural, other {# 次扫描}}",
+          "sevenDaysShort": "7天"
         },
         "codesHeader": {
           "dynamicQrCodes": "动态二维码：",
@@ -6611,7 +6613,17 @@
             "scans": "扫描最多",
             "recent": "最近扫描",
             "title": "标题 A–Z"
-          }
+          },
+          "statuses": {
+            "active": "启用中",
+            "archived": "已归档",
+            "trash": "回收站"
+          },
+          "types": {
+            "link": "网站链接",
+            "page": "托管页面"
+          },
+          "favorites": "收藏夹"
         },
         "codesView": {
           "noDynamicQrCodesYet": "暂无动态二维码",
@@ -7060,7 +7072,10 @@
           "scanLimit": "已达扫描上限",
           "scanLimitTitle": "已达扫描上限：扫描将跳转到备用 URL 或中性页面，直到你提高或清除上限",
           "notStarted": "尚未开始",
-          "notStartedTitle": "尚未开始：在开始日期之前，扫描者会看到“稍后再来”页面"
+          "notStartedTitle": "尚未开始：在开始日期之前，扫描者会看到“稍后再来”页面",
+          "active": "启用中",
+          "archived": "已归档",
+          "disabled": "已停用"
         },
         "tagDialogs": {
           "color": "颜色",
@@ -7528,7 +7543,10 @@
           "altText": "替代文字",
           "moveUp": "上移",
           "moveDown": "下移",
-          "remove": "移除"
+          "remove": "移除",
+          "imageHint": "粘贴 JPG、PNG、WebP 或 SVG 图片的链接。",
+          "altTextHint": "为使用屏幕阅读器的用户描述这张图片。",
+          "add": "添加"
         },
         "unpublishedBar": {
           "notLiveYet": "尚未上线。",
@@ -8492,7 +8510,12 @@
           "landingPages": "落地页",
           "scan": "次扫描",
           "scans": "次扫描",
-          "usedOfLimit": "{used} / {limit}"
+          "usedOfLimit": "{used} / {limit}",
+          "statuses": {
+            "paused": "已暂停",
+            "archived": "已归档",
+            "disabled": "已停用"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "新建动态码"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "已送达：HTTP {status, number}，耗时 {durationMs, number} ms",
           "notDeliveredError": "未送达：{error}",
           "endpointDeleted": "端点已删除"
+        },
+        "deliveryStatus": {
+          "pending": "待发送",
+          "succeeded": "已送达",
+          "failed": "失败"
         }
       },
       "paging": {

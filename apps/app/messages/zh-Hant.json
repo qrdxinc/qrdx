@@ -6494,7 +6494,9 @@
           "opens": "開啟",
           "movedToTrash": "已移至垃圾桶",
           "created": "建立時間",
-          "shortLinkCopied": "已複製短連結"
+          "shortLinkCopied": "已複製短連結",
+          "scanCount": "{count, plural, one {# 次掃描} other {# 次掃描}}",
+          "sevenDaysShort": "7 天"
         },
         "codesHeader": {
           "dynamicQrCodes": "動態 QR 碼：",
@@ -6611,7 +6613,17 @@
             "scans": "掃描次數最多",
             "recent": "最近掃描",
             "title": "標題 A–Z"
-          }
+          },
+          "statuses": {
+            "active": "啟用中",
+            "archived": "已封存",
+            "trash": "垃圾桶"
+          },
+          "types": {
+            "link": "網站連結",
+            "page": "託管頁面"
+          },
+          "favorites": "我的最愛"
         },
         "codesView": {
           "noDynamicQrCodesYet": "尚無動態 QR 碼",
@@ -7060,7 +7072,10 @@
           "scanLimit": "已達掃描上限",
           "scanLimitTitle": "已達掃描上限：在你調高或清除上限之前，掃描會前往備用網址或中性頁面",
           "notStarted": "尚未開始",
-          "notStartedTitle": "尚未開始：在開始日期之前，掃描者會看到「請稍後再來」頁面"
+          "notStartedTitle": "尚未開始：在開始日期之前，掃描者會看到「請稍後再來」頁面",
+          "active": "啟用中",
+          "archived": "已封存",
+          "disabled": "已停用"
         },
         "tagDialogs": {
           "color": "顏色",
@@ -7528,7 +7543,10 @@
           "altText": "替代文字",
           "moveUp": "上移",
           "moveDown": "下移",
-          "remove": "移除"
+          "remove": "移除",
+          "imageHint": "請貼上 JPG、PNG、WebP 或 SVG 圖片的連結。",
+          "altTextHint": "請為使用螢幕閱讀器的人描述這張圖片。",
+          "add": "新增"
         },
         "unpublishedBar": {
           "notLiveYet": "尚未上線。",
@@ -8492,7 +8510,12 @@
           "landingPages": "登陸頁面",
           "scan": "次掃描",
           "scans": "次掃描",
-          "usedOfLimit": "{used} / {limit}"
+          "usedOfLimit": "{used} / {limit}",
+          "statuses": {
+            "paused": "已暫停",
+            "archived": "已封存",
+            "disabled": "已停用"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "新增動態 QR 碼"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "已送達：HTTP {status, number}，耗時 {durationMs, number} 毫秒",
           "notDeliveredError": "未送達：{error}",
           "endpointDeleted": "端點已刪除"
+        },
+        "deliveryStatus": {
+          "pending": "待處理",
+          "succeeded": "已送達",
+          "failed": "失敗"
         }
       },
       "paging": {

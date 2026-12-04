@@ -6494,7 +6494,9 @@
           "opens": "aberturas",
           "movedToTrash": "Movido para a lixeira",
           "created": "Criado",
-          "shortLinkCopied": "Link curto copiado"
+          "shortLinkCopied": "Link curto copiado",
+          "scanCount": "{count, plural, one {# leitura} other {# leituras}}",
+          "sevenDaysShort": "7d"
         },
         "codesHeader": {
           "dynamicQrCodes": "QR codes dinâmicos:",
@@ -6611,7 +6613,17 @@
             "scans": "Mais leituras",
             "recent": "Lidos recentemente",
             "title": "Título A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Ativos",
+            "archived": "Arquivados",
+            "trash": "Lixeira"
+          },
+          "types": {
+            "link": "Links de sites",
+            "page": "Páginas hospedadas"
+          },
+          "favorites": "Favoritos"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Nenhum QR code dinâmico ainda",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Limite de leituras atingido",
           "scanLimitTitle": "Limite de leituras atingido: as leituras vão para a URL alternativa ou para uma página neutra até você aumentar ou remover o limite",
           "notStarted": "Ainda não começou",
-          "notStartedTitle": "Ainda não começou: quem lê vê uma página “volte mais tarde” até a data de início"
+          "notStartedTitle": "Ainda não começou: quem lê vê uma página “volte mais tarde” até a data de início",
+          "active": "Ativo",
+          "archived": "Arquivado",
+          "disabled": "Desativado"
         },
         "tagDialogs": {
           "color": "Cor",
@@ -7528,7 +7543,10 @@
           "altText": "Texto alternativo",
           "moveUp": "Mover p/ cima",
           "moveDown": "Mover p/ baixo",
-          "remove": "Remover"
+          "remove": "Remover",
+          "imageHint": "Cole um link para uma imagem JPG, PNG, WebP ou SVG.",
+          "altTextHint": "Descreva a imagem para pessoas que usam leitores de tela.",
+          "add": "Adicionar"
         },
         "unpublishedBar": {
           "notLiveYet": "Ainda não publicada.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Landing pages",
           "scan": "leitura",
           "scans": "leituras",
-          "usedOfLimit": "{used} de {limit}"
+          "usedOfLimit": "{used} de {limit}",
+          "statuses": {
+            "paused": "Pausado",
+            "archived": "Arquivado",
+            "disabled": "Desativado"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Novo código dinâmico"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Entregue: HTTP {status, number} em {durationMs, number} ms",
           "notDeliveredError": "Não entregue: {error}",
           "endpointDeleted": "Endpoint excluído"
+        },
+        "deliveryStatus": {
+          "pending": "Pendente",
+          "succeeded": "Entregue",
+          "failed": "Falhou"
         }
       },
       "paging": {

@@ -6494,7 +6494,9 @@
           "opens": "dibuka",
           "movedToTrash": "Dipindahkan ke sampah",
           "created": "Dibuat",
-          "shortLinkCopied": "Tautan pendek disalin"
+          "shortLinkCopied": "Tautan pendek disalin",
+          "scanCount": "{count, plural, other {# pemindaian}}",
+          "sevenDaysShort": "7h"
         },
         "codesHeader": {
           "dynamicQrCodes": "Kode QR dinamis:",
@@ -6611,7 +6613,17 @@
             "scans": "Pemindaian terbanyak",
             "recent": "Baru dipindai",
             "title": "Judul A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Aktif",
+            "archived": "Diarsipkan",
+            "trash": "Sampah"
+          },
+          "types": {
+            "link": "Tautan situs web",
+            "page": "Halaman hosting"
+          },
+          "favorites": "Favorit"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Belum ada kode QR dinamis",
@@ -7060,7 +7072,10 @@
           "scanLimit": "Batas pemindaian tercapai",
           "scanLimitTitle": "Batas pemindaian tercapai: pemindaian diarahkan ke URL cadangan atau halaman netral sampai Anda menaikkan atau menghapus batasnya",
           "notStarted": "Belum dimulai",
-          "notStartedTitle": "Belum dimulai: pemindaian menampilkan halaman “kembali lagi nanti” sampai tanggal mulainya"
+          "notStartedTitle": "Belum dimulai: pemindaian menampilkan halaman “kembali lagi nanti” sampai tanggal mulainya",
+          "active": "Aktif",
+          "archived": "Diarsipkan",
+          "disabled": "Nonaktif"
         },
         "tagDialogs": {
           "color": "Warna",
@@ -7528,7 +7543,10 @@
           "altText": "Teks alt",
           "moveUp": "Naikkan",
           "moveDown": "Turunkan",
-          "remove": "Hapus"
+          "remove": "Hapus",
+          "imageHint": "Tempel tautan ke gambar JPG, PNG, WebP, atau SVG.",
+          "altTextHint": "Deskripsikan gambar untuk pengguna pembaca layar.",
+          "add": "Tambah"
         },
         "unpublishedBar": {
           "notLiveYet": "Belum tayang.",
@@ -8492,7 +8510,12 @@
           "landingPages": "Halaman arahan",
           "scan": "pemindaian",
           "scans": "pemindaian",
-          "usedOfLimit": "{used} dari {limit}"
+          "usedOfLimit": "{used} dari {limit}",
+          "statuses": {
+            "paused": "Dijeda",
+            "archived": "Diarsipkan",
+            "disabled": "Nonaktif"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Kode dinamis baru"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Terkirim: HTTP {status, number} dalam {durationMs, number} ms",
           "notDeliveredError": "Tidak terkirim: {error}",
           "endpointDeleted": "Endpoint dihapus"
+        },
+        "deliveryStatus": {
+          "pending": "Tertunda",
+          "succeeded": "Terkirim",
+          "failed": "Gagal"
         }
       },
       "paging": {

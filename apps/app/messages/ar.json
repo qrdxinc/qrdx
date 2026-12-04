@@ -6494,7 +6494,9 @@
           "opens": "يفتح",
           "movedToTrash": "نُقل إلى سلة المحذوفات",
           "created": "تاريخ الإنشاء",
-          "shortLinkCopied": "تم نسخ الرابط القصير"
+          "shortLinkCopied": "تم نسخ الرابط القصير",
+          "scanCount": "{count, plural, zero {# عمليات مسح} one {عملية مسح واحدة} two {عمليتا مسح} few {# عمليات مسح} many {# عملية مسح} other {# عملية مسح}}",
+          "sevenDaysShort": "7 أيام"
         },
         "codesHeader": {
           "dynamicQrCodes": "رموز QR الديناميكية:",
@@ -6611,7 +6613,17 @@
             "scans": "الأكثر مسحًا",
             "recent": "تم مسحه مؤخرًا",
             "title": "العنوان من A إلى Z"
-          }
+          },
+          "statuses": {
+            "active": "نشط",
+            "archived": "مؤرشف",
+            "trash": "المحذوفات"
+          },
+          "types": {
+            "link": "روابط المواقع",
+            "page": "صفحات مستضافة"
+          },
+          "favorites": "المفضلة"
         },
         "codesView": {
           "noDynamicQrCodesYet": "لا توجد رموز QR ديناميكية بعد",
@@ -7060,7 +7072,10 @@
           "scanLimit": "تم بلوغ حد عمليات المسح",
           "scanLimitTitle": "تم بلوغ حد عمليات المسح: يتم توجيه عمليات المسح إلى الرابط الاحتياطي أو إلى صفحة محايدة إلى أن ترفع الحد أو تزيله",
           "notStarted": "لم يبدأ بعد",
-          "notStartedTitle": "لم يبدأ بعد: تظهر لعمليات المسح صفحة «عد لاحقًا» حتى تاريخ البدء"
+          "notStartedTitle": "لم يبدأ بعد: تظهر لعمليات المسح صفحة «عد لاحقًا» حتى تاريخ البدء",
+          "active": "نشط",
+          "archived": "مؤرشف",
+          "disabled": "معطّل"
         },
         "tagDialogs": {
           "color": "اللون",
@@ -7528,7 +7543,10 @@
           "altText": "النص البديل",
           "moveUp": "نقل لأعلى",
           "moveDown": "نقل لأسفل",
-          "remove": "إزالة"
+          "remove": "إزالة",
+          "imageHint": "الصق رابط صورة بصيغة JPG أو PNG أو WebP أو SVG.",
+          "altTextHint": "صف الصورة للأشخاص الذين يستخدمون قارئات الشاشة.",
+          "add": "إضافة"
         },
         "unpublishedBar": {
           "notLiveYet": "لم تُنشر بعد.",
@@ -8492,7 +8510,12 @@
           "landingPages": "صفحات الهبوط",
           "scan": "مسح",
           "scans": "عمليات مسح",
-          "usedOfLimit": "{used} من {limit}"
+          "usedOfLimit": "{used} من {limit}",
+          "statuses": {
+            "paused": "متوقف مؤقتًا",
+            "archived": "مؤرشف",
+            "disabled": "معطّل"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "رمز ديناميكي جديد"
@@ -8822,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "تم التسليم: HTTP {status, number} خلال {durationMs, number} مللي ثانية",
           "notDeliveredError": "لم يتم التسليم: {error}",
           "endpointDeleted": "تم حذف نقطة النهاية"
+        },
+        "deliveryStatus": {
+          "pending": "قيد الانتظار",
+          "succeeded": "تم التسليم",
+          "failed": "فشل"
         }
       },
       "paging": {
