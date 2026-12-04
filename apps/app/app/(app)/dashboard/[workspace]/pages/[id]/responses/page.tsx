@@ -30,7 +30,8 @@ import {
 import { PageSection } from "@/components/app-shell/page-section";
 import { SheetsExport } from "@/components/data-connections/sheets-export";
 import { HttpError } from "@/lib/error-response";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { formatCount } from "@/lib/format-count";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { loadPage, parsePage } from "@/lib/paging";
 import { can } from "@/lib/permissions";
 import { workspaceHref } from "@/lib/workspace-paths";
@@ -57,6 +58,7 @@ export default async function FormResponsesPage({
   params: Promise<{ workspace: string; id: string }>;
   searchParams: Promise<SearchParams>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.pages.responses.page");
   const scope = await requireDashboardScope();
   const [{ workspace, id }, query] = await Promise.all([params, searchParams]);
@@ -181,7 +183,7 @@ export default async function FormResponsesPage({
                 >
                   <span className="min-w-0 truncate">{coupon.headline}</span>
                   <span className="font-medium tabular-nums">
-                    {(redemptions.get(coupon.id) ?? 0).toLocaleString("en-US")}
+                    {formatCount(redemptions.get(coupon.id) ?? 0, locale)}
                   </span>
                 </li>
               ))}
@@ -261,7 +263,7 @@ export default async function FormResponsesPage({
         summary={t("pageValueOfPagesValue2", {
           value: pageNumber,
           pages,
-          value2: total.toLocaleString("en-US"),
+          value2: formatCount(total, locale),
         })}
       />
     </div>

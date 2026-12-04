@@ -5,7 +5,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@repo/design-system/components/ui/chart";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import type { SeriesInterval } from "@/lib/scan-ranges";
 import type { DailyCount } from "@/lib/scans";
@@ -19,6 +19,7 @@ export function ScansChart({
   data: DailyCount[];
   interval?: SeriesInterval;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.analytics.charts");
   const config = { count: { label: t("scans"), color: "var(--primary)" } };
   return (
@@ -43,7 +44,9 @@ export function ScansChart({
           axisLine={false}
           dataKey="date"
           minTickGap={24}
-          tickFormatter={(value) => formatBucket(String(value), interval)}
+          tickFormatter={(value) =>
+            formatBucket(String(value), interval, locale)
+          }
           tickLine={false}
         />
         <YAxis
@@ -54,7 +57,9 @@ export function ScansChart({
         />
         <ChartTooltip
           content={(props) => <ChartTooltipContent {...props} />}
-          labelFormatter={(value) => formatBucketSpan(String(value), interval)}
+          labelFormatter={(value) =>
+            formatBucketSpan(String(value), interval, locale)
+          }
         />
         <Area
           dataKey="count"

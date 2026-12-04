@@ -9,7 +9,8 @@ import {
   SettingsSection,
 } from "@/app/(app)/settings/account/_components/settings-section";
 import { isFeatureAvailable } from "@/lib/feature-availability";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { formatCount } from "@/lib/format-count";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import {
   type InviteDashboard,
   loadInviteDashboard,
@@ -81,6 +82,7 @@ export default async function InviteFriendsPage() {
 }
 
 async function LinkSection({ dashboard }: { dashboard: InviteDashboard }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.settings.inviteFriends.page");
   const atCap = dashboard.rewardedFriends >= INVITE_MAX_REWARDED_FRIENDS;
   return (
@@ -95,7 +97,7 @@ async function LinkSection({ dashboard }: { dashboard: InviteDashboard }) {
       <div className="grid grid-cols-1 gap-px bg-border py-5 sm:grid-cols-3">
         <Stat
           label={t("friendsJoined")}
-          value={dashboard.joined.toLocaleString("en-US")}
+          value={formatCount(dashboard.joined, locale)}
         />
         <Stat
           label={t("friendsRewarded")}
@@ -106,7 +108,7 @@ async function LinkSection({ dashboard }: { dashboard: InviteDashboard }) {
         />
         <Stat
           label={t("extraCodes")}
-          value={dashboard.bonusCodes.toLocaleString("en-US")}
+          value={formatCount(dashboard.bonusCodes, locale)}
         />
       </div>
       {(dashboard.waiting > 0 || atCap || dashboard.rewardedAsFriend) && (

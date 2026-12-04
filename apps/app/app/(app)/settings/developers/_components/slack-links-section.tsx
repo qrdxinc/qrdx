@@ -13,7 +13,7 @@ import {
 import { Button } from "@repo/design-system/components/ui/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import type { Translator } from "@/lib/i18n/translator";
 import type { WorkspaceSlackLinksState } from "@/lib/slack-bot/admin";
@@ -40,6 +40,7 @@ export function SlackLinksSection({
   state: WorkspaceSlackLinksState;
   workspaceName: string;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.settings.developers.slackLinksSection");
   const router = useRouter();
   const [revoking, setRevoking] = useState<WorkspaceSlackLink | null>(null);
@@ -107,12 +108,12 @@ export function SlackLinksSection({
                   {link.teamName
                     ? t("linkedAsInWorkspace", {
                         member: member(link, t),
-                        date: formatDate(link.linkedAt),
+                        date: formatDate(link.linkedAt, locale),
                         teamId: link.teamId,
                       })
                     : t("linkedAs", {
                         member: member(link, t),
-                        date: formatDate(link.linkedAt),
+                        date: formatDate(link.linkedAt, locale),
                       })}
                 </p>
               </div>

@@ -13,7 +13,7 @@ import { ViewOnlyNotice } from "@/components/workspaces/view-only";
 import { getBarcodeFormat } from "@/lib/barcode/formats";
 import { barcodeLabel, getBarcode } from "@/lib/barcodes/service";
 import { HttpError } from "@/lib/error-response";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { can } from "@/lib/permissions";
 import { workspaceHref } from "@/lib/workspace-paths";
 
@@ -31,6 +31,7 @@ export default async function BarcodePage({
 }: {
   params: Promise<{ workspace: string; id: string }>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.barcodes.page");
   const [scope, { workspace: slug, id }] = await Promise.all([
     requireDashboardScope(),
@@ -68,7 +69,7 @@ export default async function BarcodePage({
             <p className="text-muted-foreground text-sm">
               {t("labelUpdatedUpdatedat", {
                 label: getBarcodeFormat(saved.format).label,
-                updatedAt: formatDate(saved.updatedAt),
+                updatedAt: formatDate(saved.updatedAt, locale),
               })}
             </p>
           </div>

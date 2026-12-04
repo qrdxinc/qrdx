@@ -22,7 +22,7 @@ import {
   Gallery as Images,
 } from "iconsax-reactjs";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Papa from "papaparse";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -71,6 +71,7 @@ export function ImportResults({
   basePath: string;
   onReset: () => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.import.importResults");
   const issueText = useImportIssueText();
   const progress = jobProgress(job);
@@ -227,7 +228,7 @@ export function ImportResults({
             </h2>
             <p className="text-muted-foreground text-xs">
               {t("createdFilesDrawnInYour", {
-                created: formatCount(progress.created),
+                created: formatCount(progress.created, locale),
               })}
             </p>
           </div>
@@ -240,8 +241,8 @@ export function ImportResults({
               <div className="text-muted-foreground flex items-center justify-between text-xs tabular-nums">
                 <span>
                   {t("doneOfTotal", {
-                    done: formatCount(zipping.done),
-                    total: formatCount(zipping.total),
+                    done: formatCount(zipping.done, locale),
+                    total: formatCount(zipping.total, locale),
                   })}
                 </span>
                 <Button

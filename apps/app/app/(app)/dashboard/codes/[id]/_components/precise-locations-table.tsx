@@ -3,7 +3,7 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowDown, ArrowUp, ExportSquare } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   formatDate,
@@ -52,6 +52,7 @@ export function PreciseLocationsTable({
 }: {
   rows: PreciseLocationRow[];
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.preciseLocationsTable");
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({
     key: "count",
@@ -137,7 +138,7 @@ export function PreciseLocationsTable({
                   </a>
                 </td>
                 <td className="py-2 ps-3 text-end tabular-nums">
-                  {formatNumber(row.count)}
+                  {formatNumber(row.count, locale)}
                 </td>
                 <td className="text-muted-foreground hidden py-2 ps-3 text-end tabular-nums sm:table-cell">
                   {row.accuracyM === null
@@ -145,7 +146,7 @@ export function PreciseLocationsTable({
                     : `±${formatDistance(row.accuracyM)}`}
                 </td>
                 <td className="text-muted-foreground py-2 ps-3 text-end tabular-nums">
-                  {formatDate(row.lastScannedAt)}
+                  {formatDate(row.lastScannedAt, locale)}
                 </td>
               </tr>
             ))}
@@ -161,7 +162,7 @@ export function PreciseLocationsTable({
         >
           {all
             ? t("showFewer")
-            : t("showAllLength", { length: formatNumber(rows.length) })}
+            : t("showAllLength", { length: formatNumber(rows.length, locale) })}
         </Button>
       )}
     </div>

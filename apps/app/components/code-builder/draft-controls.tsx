@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { Translator } from "@/lib/i18n/translator";
 
 // A quiet pill says the draft is saved; with older drafts it becomes a menu
@@ -17,6 +17,7 @@ import {
 } from "@repo/design-system/components/ui/dropdown-menu";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowDown2, ArrowRotateLeft, Trash } from "iconsax-reactjs";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 import type { CodeDraft } from "./drafts";
 
 export type DraftState = "idle" | "saving" | "saved" | "failed";
@@ -37,13 +38,15 @@ function draftLabel(
   );
 }
 
-const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-
 function ago(
   timestamp: number,
   now: number,
   t: Translator<"codeBuilder.draftControls">,
+  locale: string,
 ): string {
+  const relative = new Intl.RelativeTimeFormat(intlLocale(locale), {
+    numeric: "auto",
+  });
   const minutes = Math.round((timestamp - now) / 60_000);
   if (minutes > -1) return t("justNow");
   if (minutes > -60) return relative.format(minutes, "minute");
@@ -64,6 +67,7 @@ export function DraftControls({
   onRestore: (draft: CodeDraft) => void;
   onDelete: (draft: CodeDraft) => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations("codeBuilder.draftControls");
   // Phones keep the icon only (the title needs the room); the words stay
   // for screen readers.
@@ -133,7 +137,7 @@ export function DraftControls({
               {draftLabel(draft, t)}
             </span>
             <span className="text-muted-foreground shrink-0 text-xs">
-              {ago(draft.savedAt, now, t)}
+              {ago(draft.savedAt, now, t, locale)}
             </span>
             <button
               aria-label={t("deleteTheDraftValue", {

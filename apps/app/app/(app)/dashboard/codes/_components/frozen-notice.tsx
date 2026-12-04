@@ -2,7 +2,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import Link from "next/link";
 import { FREEZE_EFFECTIVE_AT } from "@/lib/freeze/rule";
 import type { FreezeStatus } from "@/lib/freeze/server";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { can, type WorkspaceRole } from "@/lib/permissions";
 import { formatDate } from "./format";
 
@@ -32,6 +32,7 @@ export async function FrozenNotice({
   /** Plan & usage of the same workspace (/dashboard/<workspace>/settings/usage) */
   upgradeHref: string;
 }) {
+  const locale = await getAppLocale();
   if (freeze.frozen === 0 || freeze.limit === null) return null;
   const t = await getAppTranslations("app.dashboard.codes.frozenNotice");
   const canChoose = can(role, "content.write");
@@ -49,7 +50,7 @@ export async function FrozenNotice({
               active: freeze.active,
               counted: freeze.counted,
               always: freeze.active - freeze.counted,
-              date: formatDate(FREEZE_EFFECTIVE_AT),
+              date: formatDate(FREEZE_EFFECTIVE_AT, locale),
             })}{" "}
           </>
         )}

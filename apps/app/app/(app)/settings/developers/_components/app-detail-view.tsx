@@ -7,7 +7,7 @@ import { use } from "react";
 import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import type { OAuthAppView } from "@/lib/oauth-apps/service";
 import { SettingsHeader } from "../../components/settings-header";
@@ -58,6 +58,7 @@ export function OAuthAppDetailView({
   /** Public origin for the example URLs, e.g. https://qrdx.dev */
   origin: string;
 }) {
+  const locale = use(getAppLocale());
   const t = use(getAppTranslations("app.settings.developers.appDetailView"));
   return (
     <ConfirmIdentityProvider>
@@ -72,8 +73,8 @@ export function OAuthAppDetailView({
 
         <SettingsHeader
           description={t("createdCreatedatUpdatedUpdatedat", {
-            createdAt: formatDate(app.createdAt),
-            updatedAt: formatDate(app.updatedAt),
+            createdAt: formatDate(app.createdAt, locale),
+            updatedAt: formatDate(app.updatedAt, locale),
           })}
           title={
             <span className="flex min-w-0 items-center gap-3">

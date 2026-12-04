@@ -47,7 +47,7 @@ import {
 } from "iconsax-reactjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import {
   copyThemeToTeam,
@@ -64,6 +64,7 @@ import {
   useUpdateCommunityThemeTags,
 } from "@/lib/hooks/themes/use-community-themes";
 import { useDeleteTheme } from "@/lib/hooks/themes/use-theme-mutations";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 import { playgroundHref } from "@/lib/playground-links";
 import { soundEvent } from "@/lib/sound/emit";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
@@ -78,6 +79,7 @@ interface ThemeCardProps {
 }
 
 export function ThemeCard({ theme, workspace, canCopyToTeam }: ThemeCardProps) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.themes.themeCard");
   const router = useRouter();
   const openGetProDialog = useGetProDialogStore((s) => s.openGetProDialog);
@@ -222,7 +224,7 @@ export function ThemeCard({ theme, workspace, canCopyToTeam }: ThemeCardProps) {
             )}
           </div>
           <p className="text-muted-foreground text-xs">
-            {new Date(theme.createdAt).toLocaleDateString("en-US", {
+            {new Date(theme.createdAt).toLocaleDateString(intlLocale(locale), {
               day: "numeric",
               month: "short",
               year: "numeric",

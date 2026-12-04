@@ -105,6 +105,9 @@ export const APP_NAMESPACES = [
   // The app's frame: sidebar, workspace switcher, command menu.
   "app.shell",
   "app.workspaces",
+  // OAuth scope names: the consent screen, the developer settings and
+  // authorized apps (components/oauth/scope-copy.ts).
+  "app.oauthScopes",
 ] as const;
 
 /** The dashboard: the app and its own pages. */

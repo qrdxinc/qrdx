@@ -1,5 +1,6 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { Import as Download, Lock } from "iconsax-reactjs";
+import { scanLabels } from "@/app/(app)/dashboard/_lib/scan-labels";
 import {
   BreakdownCard,
   type BreakdownItem,
@@ -29,7 +30,7 @@ import { SheetsExport } from "@/components/data-connections/sheets-export";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { isPricingLinked } from "@/lib/checkout-availability";
 import { pricingHref } from "@/lib/checkout-surface";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import { PLAN_LIMITS, PLANS } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
@@ -41,36 +42,17 @@ import {
   SCAN_RANGE_KEYS,
   SCAN_RANGES,
   type ScanRange,
-  scanRangeLabel,
 } from "@/lib/scans";
 import { requestWorkspaceSlug } from "@/lib/scope";
 import { workspaceLink } from "@/lib/workspace-paths";
 
 type Query = Record<string, string | string[] | undefined>;
 
-const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-
-function countryName(code: string | null): string | null {
-  if (!code) return null;
-  try {
-    return regionNames.of(code) ?? code;
-  } catch {
-    return code;
-  }
-}
-
-const DEVICE_LABELS: Record<string, string> = {
-  mobile: "Mobile",
-  tablet: "Tablet",
-  desktop: "Desktop",
-  other: "Other",
-};
-
 const toItems = (
   rows: BreakdownRow[],
   mark: (value: string | null) => BreakdownMark,
+  unknown: string,
   label: (value: string) => string = (value) => value,
-  unknown = "Unknown",
 ): BreakdownItem[] =>
   rows.map((row) => ({
     label: row.value ? label(row.value) : unknown,
@@ -159,16 +141,20 @@ export async function AnalyticsTab({
   retentionDays: number;
   query: Query;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.codes.analyticsTab");
+  const labels = await scanLabels(locale);
+  const countryName = (code: string | null) =>
+    code ? labels.country(code) : null;
   // "All time" starts at the code's first scan, else its creation.
   const { range, days } = await codeScanRange(code, query.range, retentionDays);
   const [analytics, slug] = await Promise.all([
     getScanAnalytics(code.id, days),
     requestWorkspaceSlug(),
   ]);
-  const since = range === ALL_TIME_RANGE ? formatDate(analytics.from) : null;
-  const rangeLabel = (key: ScanRange) =>
-    key === ALL_TIME_RANGE ? t("allTime") : scanRangeLabel(key);
+  const since =
+    range === ALL_TIME_RANGE ? formatDate(analytics.from, locale) : null;
+  const rangeLabel = (key: ScanRange) => labels.range(key, t("allTime"));
   const lockedRanges = SCAN_RANGE_KEYS.some(
     (key) => SCAN_RANGES[key] > retentionDays,
   );
@@ -255,25 +241,28 @@ export async function AnalyticsTab({
 
       <div className={METRIC_STRIP}>
         <Metric
-          hint="Since the code was created"
+          hint={labels.t("sinceTheCodeWasCreated")}
           label={t("totalScans")}
-          value={formatNumber(code.scanCount)}
+          value={formatNumber(code.scanCount, locale)}
         />
         <Metric
           hint={
             since
               ? t("sinceDateUtc", { date: since })
-              : `Last ${days} days (UTC)`
+              : labels.t("lastDaysUtc", { days })
           }
           label={t("scansInRange")}
-          value={formatNumber(analytics.total)}
+          value={formatNumber(analytics.total, locale)}
         />
         <Metric
-          hint="Each visitor counts once per day"
+          hint={labels.t("eachVisitorCountsOncePerDay")}
           label={t("uniqueVisitors")}
-          value={formatNumber(analytics.unique)}
+          value={formatNumber(analytics.unique, locale)}
         />
-        <Metric label={t("lastScan")} value={formatDate(code.lastScannedAt)} />
+        <Metric
+          label={t("lastScan")}
+          value={formatDate(code.lastScannedAt, locale)}
+        />
       </div>
 
       {/* NFC (feat/nfc) */}
@@ -317,7 +306,8 @@ export async function AnalyticsTab({
           items={toItems(
             analytics.countries,
             countryMark,
-            (value) => countryName(value) ?? value,
+            t("unknown"),
+            labels.country,
           )}
           title={t("topCountries")}
           total={analytics.total}
@@ -342,18 +332,19 @@ export async function AnalyticsTab({
           items={toItems(
             analytics.devices,
             deviceMark,
-            (value) => DEVICE_LABELS[value] ?? value,
+            t("unknown"),
+            labels.device,
           )}
           title={t("devices")}
           total={analytics.total}
         />
         <BreakdownCard
-          items={toItems(analytics.os, osMark)}
+          items={toItems(analytics.os, osMark, t("unknown"))}
           title={t("operatingSystems")}
           total={analytics.total}
         />
         <BreakdownCard
-          items={toItems(analytics.browsers, browserMark)}
+          items={toItems(analytics.browsers, browserMark, t("unknown"))}
           title={t("browsers")}
           total={analytics.total}
         />
@@ -361,8 +352,7 @@ export async function AnalyticsTab({
           items={toItems(
             analytics.referrers,
             hostMark,
-            undefined,
-            "Direct (no referrer)",
+            labels.t("directNoReferrer"),
           )}
           title={t("referrers")}
           total={analytics.total}

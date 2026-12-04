@@ -17607,10 +17607,6 @@
     "source": "ab4896140fca",
     "status": "machine"
   },
-  "app.dashboard.analytics.page.allCodesPerDayLast": {
-    "source": "0a4292f71f06",
-    "status": "machine"
-  },
   "app.dashboard.analytics.page.topCodes": {
     "source": "49e39783efc8",
     "status": "machine"
@@ -17669,10 +17665,6 @@
   },
   "app.dashboard.analytics.page.uniqueVisitors": {
     "source": "a8edb2959cd6",
-    "status": "machine"
-  },
-  "app.dashboard.analytics.page.allCodesLastValue": {
-    "source": "e040ce92488a",
     "status": "machine"
   },
   "app.dashboard.analytics.page.topCountries": {

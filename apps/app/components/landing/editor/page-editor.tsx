@@ -56,6 +56,7 @@ import { PhoneFrame } from "@/components/mockups/phone-frame";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import { ViewOnlyNotice } from "@/components/workspaces/view-only";
 import { usePreviewCss } from "@/ee/white-label/editor";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import {
   type BlockEditorContext,
@@ -837,7 +838,7 @@ export function PageEditor({
         <div className="bg-muted flex flex-col gap-2 rounded-md p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <span>
             {t("youHaveUnpublishedChangesFrom", {
-              value: new Date(draft.savedAt).toLocaleString(),
+              value: new Date(draft.savedAt).toLocaleString(intlLocale(locale)),
             })}
           </span>
           <div className="flex gap-2">

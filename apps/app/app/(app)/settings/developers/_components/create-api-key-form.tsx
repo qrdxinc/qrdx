@@ -18,6 +18,7 @@ import {
 } from "@repo/design-system/components/ui/select";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useId, useState } from "react";
+import { useScopeCopy } from "@/components/oauth/scope-copy";
 import {
   API_KEY_EXPIRY_DAYS,
   API_KEY_PRESETS,
@@ -26,11 +27,7 @@ import {
   type ApiKeyInput,
   apiKeyInputSchema,
 } from "@/lib/api-keys/shared";
-import {
-  OAUTH_SCOPE_INFO,
-  OAUTH_SCOPES,
-  type OAuthScope,
-} from "@/lib/oauth-scopes";
+import { OAUTH_SCOPES, type OAuthScope } from "@/lib/oauth-scopes";
 
 /** Each choice's label and help line: createApiKeyForm.accessOptions.<value>. */
 const ACCESS_OPTIONS: readonly ApiKeyAccess[] = ["full", "read", "custom"];
@@ -48,6 +45,7 @@ export function CreateApiKeyForm({
   onCancel: () => void;
 }) {
   const t = useTranslations("app.settings.developers.createApiKeyForm");
+  const scopeText = useScopeCopy();
   const id = useId();
   const [name, setName] = useState(defaultName);
   const [access, setAccess] = useState<ApiKeyAccess>("full");
@@ -145,7 +143,7 @@ export function CreateApiKeyForm({
                   }
                 />
                 <span>
-                  {OAUTH_SCOPE_INFO[scope].label}{" "}
+                  {scopeText.label(scope)}{" "}
                   <code className="text-muted-foreground font-mono text-xs">
                     {scope}
                   </code>

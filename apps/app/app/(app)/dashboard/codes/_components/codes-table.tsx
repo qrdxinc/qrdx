@@ -11,7 +11,7 @@ import {
 } from "@repo/design-system/components/ui/table";
 import { Folder2 as Folder, Notepad2 as NotebookPen } from "iconsax-reactjs";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   LIST_TABLE_ROW_FOCUS,
   type ListSelectionApi,
@@ -56,6 +56,7 @@ export function CodesTable({
   /** Columns shown (the Display menu) */
   properties?: CodeProperty[];
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.codesTable");
   const shows = (property: CodeProperty) => properties.includes(property);
   const inWorkspace = useWorkspaceHref();
@@ -238,14 +239,17 @@ export function CodesTable({
                       />
                     )}
                     <span className="min-w-10 text-end tabular-nums">
-                      {formatNumber(code.scanCount)}
+                      {formatNumber(code.scanCount, locale)}
                     </span>
                   </div>
                 </TableCell>
               )}
               {shows("created") && (
                 <TableCell className="hidden whitespace-nowrap sm:table-cell">
-                  {formatDate(inTrash ? code.deletedAt : code.createdAt)}
+                  {formatDate(
+                    inTrash ? code.deletedAt : code.createdAt,
+                    locale,
+                  )}
                 </TableCell>
               )}
               <TableCell>

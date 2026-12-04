@@ -66,14 +66,26 @@ export function accessOf(scopes: readonly string[]): ApiKeyAccess {
   return "custom";
 }
 
-/** "Full access", "Read only" or the scopes' labels. */
-export function accessLabel(scopes: readonly string[]): string {
+/**
+ * "Full access", "Read only" or the scopes' labels: English unless the page
+ * passes its own words (components/oauth/scope-copy.ts).
+ */
+export function accessLabel(
+  scopes: readonly string[],
+  words: {
+    full: string;
+    read: string;
+    scope: (scope: OAuthScope) => string;
+  } = {
+    full: "Full access",
+    read: "Read only",
+    scope: (scope) => OAUTH_SCOPE_INFO[scope].label,
+  },
+): string {
   const access = accessOf(scopes);
-  if (access === "full") return "Full access";
-  if (access === "read") return "Read only";
-  return normalizeScopes(scopes)
-    .map((scope) => OAUTH_SCOPE_INFO[scope].label)
-    .join(", ");
+  if (access === "full") return words.full;
+  if (access === "read") return words.read;
+  return normalizeScopes(scopes).map(words.scope).join(", ");
 }
 
 // ─── Input ───────────────────────────────────────────────────────────────────

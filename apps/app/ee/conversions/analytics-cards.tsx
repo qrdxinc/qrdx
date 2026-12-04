@@ -3,7 +3,8 @@ import { BreakdownCard } from "@/app/(app)/dashboard/codes/_components/breakdown
 import { formatNumber } from "@/app/(app)/dashboard/codes/_components/format";
 import { PageSection } from "@/components/app-shell/page-section";
 import type { ConversionSummary } from "@/ee/conversions/queries";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 
 // Conversions in the dashboard's analytics (ee/conversions): the code page's
 // card (app/(app)/dashboard/codes/[id]/_components/analytics-extra.tsx) and
@@ -19,12 +20,21 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function formatMoney(total: string, currency: string | null): string {
+function formatMoney(
+  total: string,
+  currency: string | null,
+  locale: string,
+): string {
   const amount = Number(total);
   if (!currency)
-    return amount.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    return amount.toLocaleString(intlLocale(locale), {
+      maximumFractionDigits: 2,
+    });
   try {
-    return amount.toLocaleString("en-US", { style: "currency", currency });
+    return amount.toLocaleString(intlLocale(locale), {
+      style: "currency",
+      currency,
+    });
   } catch {
     return `${amount.toFixed(2)} ${currency}`;
   }
@@ -36,6 +46,7 @@ export function ConversionsCard({
 }: {
   conversions: ConversionSummary;
 }) {
+  const locale = use(getAppLocale());
   const t = use(getAppTranslations("app.dashboard.codes.analyticsExtra"));
   return (
     <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
@@ -47,7 +58,7 @@ export function ConversionsCard({
         <div className="flex flex-wrap gap-6">
           <Stat
             label={t("conversions")}
-            value={formatNumber(conversions.count)}
+            value={formatNumber(conversions.count, locale)}
           />
           {conversions.revenue
             .filter((row) => Number(row.total) > 0)
@@ -55,7 +66,7 @@ export function ConversionsCard({
               <Stat
                 key={row.currency ?? "none"}
                 label={`Revenue${row.currency ? ` (${row.currency})` : ""}`}
-                value={formatMoney(row.total, row.currency)}
+                value={formatMoney(row.total, row.currency, locale)}
               />
             ))}
         </div>
@@ -78,6 +89,7 @@ export function ConversionsSummary({
 }: {
   conversions: ConversionSummary;
 }) {
+  const locale = use(getAppLocale());
   const t = use(getAppTranslations("app.dashboard.analytics.page"));
   const revenue = conversions.revenue.filter((row) => Number(row.total) > 0);
   return (
@@ -89,7 +101,7 @@ export function ConversionsSummary({
         <div>
           <p className="text-muted-foreground text-xs">{t("conversions")}</p>
           <p className="text-xl font-bold tabular-nums">
-            {formatNumber(conversions.count)}
+            {formatNumber(conversions.count, locale)}
           </p>
         </div>
         {revenue.map((row) => (
@@ -99,7 +111,7 @@ export function ConversionsSummary({
               {row.currency ? ` (${row.currency})` : ""}
             </p>
             <p className="text-xl font-bold tabular-nums">
-              {Number(row.total).toLocaleString("en-US", {
+              {Number(row.total).toLocaleString(intlLocale(locale), {
                 maximumFractionDigits: 2,
                 minimumFractionDigits: 2,
               })}

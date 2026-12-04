@@ -5289,7 +5289,13 @@
           "apiKey": "API key",
           "forWorkspacenameItCanDo": "For {workspaceName}. It can do what your role allows, within its scopes.",
           "forYourOwnWorkspaceWithin": "For your own workspace, within the scopes you choose.",
-          "keyRevoked": "Key revoked"
+          "keyRevoked": "Key revoked",
+          "lastUsedDate": "Last used {date}",
+          "neverUsed": "Never used",
+          "expiredDate": "Expired {date}",
+          "expiresDate": "Expires {date}",
+          "byName": "By {name}",
+          "aFormerMember": "a former member"
         },
         "appCredentials": {
           "credentials": "Credentials",
@@ -5925,7 +5931,6 @@
           "createADynamicQrCode": "Create a dynamic QR code and its scans show up here, next to every other code in this workspace.",
           "goToCodes": "Go to codes",
           "scansOverTime": "Scans over time",
-          "allCodesPerDayLast": "All codes, per day, last {value} (UTC)",
           "topCodes": "Top codes",
           "noScansInThisPeriod": "No scans in this period",
           "compareCodes": "Compare codes",
@@ -5941,7 +5946,6 @@
           "totalScans": "Total scans",
           "scansInRange": "Scans in range",
           "uniqueVisitors": "Unique visitors",
-          "allCodesLastValue": "All codes, last {value}",
           "topCountries": "Top countries",
           "devices": "Devices",
           "unknown": "Unknown",
@@ -6298,7 +6302,8 @@
           "languageAndScanCountRules": " (language and scan-count rules can't be replayed, so these may include scans those rules sent elsewhere)",
           "unknown": "Unknown",
           "sinceDate": "Since {date}, {timeZone}",
-          "sinceDateBusiest": "Since {date}, {timeZone} · busiest hour {hour}:00"
+          "sinceDateBusiest": "Since {date}, {timeZone} · busiest hour {hour}:00",
+          "olderScansReplayed": "{count, plural, one {# older scan was recorded before variants were stored and is replayed with the current rules} other {# older scans were recorded before variants were stored and are replayed with the current rules}}"
         },
         "analyticsTab": {
           "exportCsv": "Export CSV",
@@ -7395,7 +7400,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "QR scans and NFC taps",
-          "qrQrScansNfcNfc": "{qr} QR scans, {nfc} NFC taps"
+          "qrQrScansNfcNfc": "{qr} QR scans, {nfc} NFC taps",
+          "sources": {
+            "qr": "QR scans",
+            "nfc": "NFC taps"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "Share analytics",
@@ -9219,6 +9228,26 @@
         "pageOf": "Page {page, number} of {pageCount, number}",
         "newer": "Newer",
         "older": "Older"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# day} other {# days}}",
+        "rangeYears": "{years, plural, one {# year} other {# years}}",
+        "lastDaysUtc": "Last {days, number} days (UTC)",
+        "lastYearsUtc": "{years, plural, one {Last year (UTC)} other {Last # years (UTC)}}",
+        "allCodesLastDays": "All codes, last {days, number} days",
+        "allCodesLastYears": "{years, plural, one {All codes, last year} other {All codes, last # years}}",
+        "allCodesPerDayLastDays": "All codes, per day, last {days, number} days (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {All codes, per day, last year (UTC)} other {All codes, per day, last # years (UTC)}}",
+        "sinceTheCodeWasCreated": "Since the code was created",
+        "sinceEachCodeWasCreated": "Since each code was created",
+        "eachVisitorCountsOncePerDay": "Each visitor counts once per day",
+        "directNoReferrer": "Direct (no referrer)",
+        "devices": {
+          "mobile": "Mobile",
+          "tablet": "Tablet",
+          "desktop": "Desktop",
+          "other": "Other"
+        }
       }
     },
     "shell": {
@@ -9636,6 +9665,36 @@
         "notFound": "Not found",
         "scanAnalytics": "{name}: scan analytics"
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "Profile",
+        "consent": "Read your profile (name, email and avatar)"
+      },
+      "themesRead": {
+        "label": "Themes",
+        "consent": "Read your saved QR themes"
+      },
+      "codesRead": {
+        "label": "Read codes",
+        "consent": "Read your dynamic QR codes and their scan analytics"
+      },
+      "codesWrite": {
+        "label": "Manage codes",
+        "consent": "Create, edit and delete your dynamic QR codes, report conversions and manage webhook subscriptions"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "See codes",
+          "consent": "See your dynamic QR codes, where they go and how often they're scanned"
+        },
+        "codesWrite": {
+          "label": "Make and change codes",
+          "consent": "Create dynamic QR codes in your workspace and change where your codes go"
+        }
+      },
+      "fullAccess": "Full access",
+      "readOnly": "Read only"
     }
   },
   "workspaceActions": {

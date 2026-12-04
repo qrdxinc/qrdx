@@ -35,7 +35,7 @@ import {
 } from "iconsax-reactjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { useWorkspaceHref } from "@/components/workspace-provider";
@@ -59,6 +59,7 @@ export function LastDelivery({
 }: {
   delivery: WebhookEndpointView["lastDelivery"];
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.webhooks.webhooksManager");
   if (!delivery) {
     return (
@@ -85,7 +86,7 @@ export function LastDelivery({
       />
       <span className="truncate">
         {DELIVERY_STATUS_LABELS[delivery.status]} · {delivery.event} ·{" "}
-        {formatDeliveryTime(delivery.createdAt)}
+        {formatDeliveryTime(delivery.createdAt, locale)}
         {delivery.status !== "succeeded" && delivery.lastError
           ? ` · ${delivery.lastError}`
           : ""}

@@ -23,7 +23,7 @@ import {
   TableRow,
 } from "@repo/design-system/components/ui/table";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { removeMember, updateMemberRole } from "@/actions/organizations";
 import { useConfirmation } from "@/components/confirm-identity/provider";
@@ -64,6 +64,7 @@ export function MembersTable({
   /** Verified SSO domains of this Business workspace (packages/auth/ee/sso.ts). */
   ssoDomains?: string[];
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.team.membersTable");
   const router = useRouter();
   // Role changes and removals ask "Confirm it's you" first when this session
@@ -209,7 +210,7 @@ export function MembersTable({
                 </TableCell>
               )}
               <TableCell className="text-muted-foreground hidden text-sm sm:table-cell">
-                {formatUtcDate(member.joinedAt)}
+                {formatUtcDate(member.joinedAt, locale)}
               </TableCell>
               {canManage && (
                 <TableCell className="text-end">

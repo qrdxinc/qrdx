@@ -11,7 +11,7 @@ import {
   listKeepableCodes,
   readFreezeStatus,
 } from "@/lib/freeze/server";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { can } from "@/lib/permissions";
 import { workspaceHref } from "@/lib/workspace-paths";
 
@@ -46,6 +46,7 @@ export default async function KeepCodesPage({
   params: Promise<{ workspace: string }>;
   searchParams: Promise<{ page?: string | string[] }>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.codes.keep");
   const scope = await requireDashboardScope();
   const [{ workspace }, query] = await Promise.all([params, searchParams]);
@@ -110,7 +111,7 @@ export default async function KeepCodesPage({
                 limit: freeze.limit,
                 counted: freeze.counted,
                 always: freeze.active - freeze.counted,
-                date: formatDate(FREEZE_EFFECTIVE_AT),
+                date: formatDate(FREEZE_EFFECTIVE_AT, locale),
               })}
             </p>
           )}
@@ -119,7 +120,7 @@ export default async function KeepCodesPage({
               {budget.resetAt
                 ? t("dropsLeft", {
                     left: budget.dropsLeft,
-                    date: formatDate(budget.resetAt),
+                    date: formatDate(budget.resetAt, locale),
                   })
                 : t("dropsAll", {
                     limit: freeze.limit,

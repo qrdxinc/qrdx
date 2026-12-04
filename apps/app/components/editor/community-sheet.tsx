@@ -59,6 +59,7 @@ import {
 import { useCreateTheme } from "@/lib/hooks/themes/use-theme-mutations";
 import { useThemesData } from "@/lib/hooks/themes/use-themes-data";
 import { usePostLoginAction } from "@/lib/hooks/use-post-login-action";
+import { numberFormat } from "@/lib/i18n/intl-locale";
 import { soundEvent } from "@/lib/sound/emit";
 import { isDeepEqual } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth-store";
@@ -291,7 +292,7 @@ export function publishStep(input: {
 
 // ─── The sheet ──────────────────────────────────────────────────────────────
 
-const COUNT = new Intl.NumberFormat("en", { notation: "compact" });
+const COMPACT: Intl.NumberFormatOptions = { notation: "compact" };
 /** While searching, the sheet loads up to this many pages (20 themes each). */
 const SEARCH_PAGE_LIMIT = 10;
 // Names in messages/en.json: editor.communitySheet.sorts.
@@ -853,6 +854,7 @@ function ThemeCard({
   onLike: () => void;
   rootRef: RefObject<HTMLDivElement | null>;
 }) {
+  const locale = useLocale();
   const t = useTranslations("editor.communitySheet");
   const liked = theme.isLikedByMe;
   return (
@@ -915,13 +917,14 @@ function ThemeCard({
             type="button"
           >
             <Heart className="size-3.5" variant={liked ? "Bold" : "Linear"} />
-            {theme.likeCount > 0 && COUNT.format(theme.likeCount)}
+            {theme.likeCount > 0 &&
+              numberFormat(locale, COMPACT).format(theme.likeCount)}
           </button>
         ) : (
           theme.likeCount > 0 && (
             <span className="text-muted-foreground flex shrink-0 items-center gap-0.5 text-[11px] tabular-nums">
               <Heart aria-label={t("likes")} className="size-3" />
-              {COUNT.format(theme.likeCount)}
+              {numberFormat(locale, COMPACT).format(theme.likeCount)}
             </span>
           )
         )}

@@ -1,6 +1,7 @@
 import type { DeliveryStatus } from "@/lib/events/types";
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 
-const dateTime = new Intl.DateTimeFormat("en-US", {
+const DATE_TIME: Intl.DateTimeFormatOptions = {
   month: "short",
   day: "numeric",
   hour: "numeric",
@@ -8,11 +9,14 @@ const dateTime = new Intl.DateTimeFormat("en-US", {
   second: "2-digit",
   timeZone: "UTC",
   timeZoneName: "short",
-});
+};
 
-/** Same output on server and client (UTC), so no hydration mismatch. */
-export const formatDeliveryTime = (value: Date | string) =>
-  dateTime.format(new Date(value));
+/**
+ * Same output on server and client (UTC), so no hydration mismatch; in the
+ * page's language (useLocale(); English when left out).
+ */
+export const formatDeliveryTime = (value: Date | string, locale?: string) =>
+  dateTimeFormat(locale, DATE_TIME).format(new Date(value));
 
 export const DELIVERY_STATUS_LABELS: Record<DeliveryStatus, string> = {
   pending: "Pending",

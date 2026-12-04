@@ -11,11 +11,8 @@ import { type ReactNode, useRef, useState } from "react";
 import { ensureConfirmed } from "@/components/confirm-identity/actions";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
-import {
-  MCP_SCOPE_INFO,
-  OAUTH_SCOPE_INFO,
-  type OAuthScope,
-} from "@/lib/oauth-scopes";
+import { useScopeCopy } from "@/components/oauth/scope-copy";
+import type { OAuthScope } from "@/lib/oauth-scopes";
 
 export function AuthorizeShell({ children }: { children: ReactNode }) {
   return (
@@ -72,8 +69,7 @@ export function ScopeList({
   mcpOnly?: boolean;
 }) {
   const t = useTranslations("app.oauth.authorize.oauthConsent");
-  const info = (scope: OAuthScope) =>
-    (mcpOnly ? MCP_SCOPE_INFO[scope] : undefined) ?? OAUTH_SCOPE_INFO[scope];
+  const copy = useScopeCopy();
   return (
     <section aria-label={t("requestedPermissions")} className="space-y-2.5">
       <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
@@ -82,9 +78,9 @@ export function ScopeList({
       <ul className="divide-y rounded-lg border">
         {scopes.map((scope) => (
           <li className="space-y-0.5 px-3 py-2.5" key={scope}>
-            <p className="text-sm font-medium">{info(scope).label}</p>
+            <p className="text-sm font-medium">{copy.label(scope, mcpOnly)}</p>
             <p className="text-muted-foreground text-xs">
-              {info(scope).consent}
+              {copy.consent(scope, mcpOnly)}
             </p>
           </li>
         ))}

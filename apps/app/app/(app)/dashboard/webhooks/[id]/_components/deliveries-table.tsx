@@ -24,7 +24,7 @@ import {
   ArrowRotateRight as RotateCw,
 } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import type { WebhookDeliveryView } from "@/lib/events/endpoints";
 import { MAX_DELIVERY_ATTEMPTS } from "@/lib/events/types";
@@ -52,6 +52,7 @@ function StatusBadge({ status }: { status: WebhookDeliveryView["status"] }) {
 function detail(
   delivery: WebhookDeliveryView,
   t: Translator<"app.dashboard.webhooks.deliveriesTable">,
+  locale: string,
 ): string {
   if (delivery.status === "pending") {
     if (delivery.attempts === 0 && delivery.event === "scan.created") {
@@ -59,7 +60,7 @@ function detail(
     }
     const next = delivery.nextAttemptAt
       ? t("nextTryNextattemptat", {
-          nextAttemptAt: formatDeliveryTime(delivery.nextAttemptAt),
+          nextAttemptAt: formatDeliveryTime(delivery.nextAttemptAt, locale),
         })
       : "queued";
     return delivery.lastError ? `${delivery.lastError} · ${next}` : next;
@@ -74,6 +75,7 @@ export function DeliveriesTable({
   deliveries: WebhookDeliveryView[];
   canRetry: boolean;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.webhooks.deliveriesTable");
   const router = useRouter();
   const [viewing, setViewing] = useState<WebhookDeliveryView | null>(null);
@@ -142,10 +144,12 @@ export function DeliveriesTable({
                   {delivery.attempts}/{MAX_DELIVERY_ATTEMPTS}
                 </TableCell>
                 <TableCell className="text-xs whitespace-nowrap">
-                  {formatDeliveryTime(delivery.createdAt)}
+                  {formatDeliveryTime(delivery.createdAt, locale)}
                 </TableCell>
                 <TableCell className="text-muted-foreground max-w-80 truncate text-xs">
-                  <span title={detail(delivery, t)}>{detail(delivery, t)}</span>
+                  <span title={detail(delivery, t, locale)}>
+                    {detail(delivery, t, locale)}
+                  </span>
                 </TableCell>
                 <TableCell>
                   <div className="flex justify-end gap-1">

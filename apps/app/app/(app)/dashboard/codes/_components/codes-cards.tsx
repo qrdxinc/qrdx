@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 // The codes list as rows in one container, divided by hairlines: what it
 // opens first (icon, title, short link, destination), then tags, date, scans
@@ -139,14 +139,15 @@ export function ScansPill({
   values: number[];
   href: string;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.codesCards");
   const recent = values.reduce((sum, value) => sum + value, 0);
-  const label = `${formatNumber(code.scanCount)} ${code.scanCount === 1 ? "scan" : "scans"}`;
+  const label = `${formatNumber(code.scanCount, locale)} ${code.scanCount === 1 ? "scan" : "scans"}`;
   return (
     <Link
       aria-label={t("labelRecentInTheLast", {
         label,
-        recent: formatNumber(recent),
+        recent: formatNumber(recent, locale),
       })}
       className="hover:bg-muted focus-visible:ring-ring/50 inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium tabular-nums outline-none transition-colors focus-visible:ring-[3px]"
       href={href}
@@ -155,7 +156,7 @@ export function ScansPill({
       <Chart aria-hidden className="text-muted-foreground size-3.5" />
       <span className="max-sm:hidden">{label}</span>
       <span aria-hidden className="sm:hidden">
-        {formatNumber(code.scanCount)}
+        {formatNumber(code.scanCount, locale)}
       </span>
       {recent > 0 && (
         // Phones show the count alone, so the short link keeps its room.
@@ -186,6 +187,7 @@ export function CodesCards({
   properties: CodeProperty[];
   keyboardShortcuts?: boolean;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.codesCards");
   const inWorkspace = useWorkspaceHref();
   const shows = (property: CodeProperty) => properties.includes(property);
@@ -334,7 +336,7 @@ export function CodesCards({
                 className="text-muted-foreground hidden shrink-0 text-xs whitespace-nowrap md:inline"
                 title={inTrash ? t("movedToTrash") : t("created")}
               >
-                {formatDate(inTrash ? code.deletedAt : code.createdAt)}
+                {formatDate(inTrash ? code.deletedAt : code.createdAt, locale)}
               </span>
             )}
             {scans && <span className="hidden sm:contents">{scans}</span>}
