@@ -34,6 +34,8 @@ export const CODE_BUILDER_NAMESPACES = [
   "app.dashboard.pages.whiteLabel",
   "app.dashboard.pages.pageSettingsEditor",
   "app.dashboard.pages.fields",
+  // Each block's own editor panel (lib/landing/blocks/*-editor.tsx).
+  "app.dashboard.pages.blockEditors",
 ] as const;
 
 /** The whole editor: /playground, shared theme links, the dashboard. */
@@ -103,6 +105,9 @@ export const APP_NAMESPACES = [
   // The app's frame: sidebar, workspace switcher, command menu.
   "app.shell",
   "app.workspaces",
+  // OAuth scope names: the consent screen, the developer settings and
+  // authorized apps (components/oauth/scope-copy.ts).
+  "app.oauthScopes",
 ] as const;
 
 /** The dashboard: the app and its own pages. */

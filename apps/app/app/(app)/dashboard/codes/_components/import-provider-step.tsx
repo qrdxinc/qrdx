@@ -3,7 +3,7 @@
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowRight2, Clock, DocumentUpload } from "iconsax-reactjs";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import type { Translator } from "@/lib/i18n/translator";
 import {
@@ -84,6 +84,7 @@ export function ProviderStep({
   onPickFile: (provider: FileProviderId) => void;
   onOpenJob: (job: JobSummary) => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.importProviderStep");
   const inWorkspace = useWorkspaceHref();
   const status = (id: ApiProviderId) =>
@@ -182,7 +183,7 @@ export function ProviderStep({
                         })}
                       </span>
                       <span className="text-muted-foreground block truncate text-xs">
-                        {formatDay(job.createdAt)}
+                        {formatDay(job.createdAt, locale)}
                         {job.redirected > 0 &&
                           ` · ${t("valuePointingToQrdx", { count: job.redirected })}`}
                       </span>

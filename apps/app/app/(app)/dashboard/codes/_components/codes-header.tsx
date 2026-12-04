@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 // The codes page's header: the folder switcher as its title, then one New
 // code button and a "…" menu holding both imports.
@@ -61,6 +61,7 @@ export function CodesHeader({
   total: number;
   usage: CodeUsage;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.codesHeader");
   const router = useRouter();
   // Viewers and billing members only browse: no folder, code or import
@@ -152,7 +153,7 @@ export function CodesHeader({
                           {folder.name}
                         </span>
                         <span className="text-muted-foreground text-xs tabular-nums">
-                          {formatNumber(folder.codeCount)}
+                          {formatNumber(folder.codeCount, locale)}
                         </span>
                       </Link>
                     </DropdownMenuItem>
@@ -203,7 +204,7 @@ export function CodesHeader({
           </DropdownMenu>
         </h1>
         <span className="text-muted-foreground hidden shrink-0 text-sm tabular-nums sm:inline">
-          {formatNumber(total)} {total === 1 ? t("code") : t("codes")}
+          {formatNumber(total, locale)} {total === 1 ? t("code") : t("codes")}
         </span>
       </div>
 

@@ -2,6 +2,7 @@
 
 import { Button } from "@repo/design-system/components/ui/button";
 import { Add, Copy, CopySuccess } from "iconsax-reactjs";
+import { useTranslations } from "next-intl";
 import { useAvailability } from "@/components/availability-provider";
 import { newItemId } from "@/components/landing/block-kit";
 import {
@@ -12,8 +13,8 @@ import {
 import { digitalLinkUri, gtinProblem } from "@/lib/gs1/digital-link";
 import { useCopyToClipboard } from "@/lib/hooks/use-copy-clipboard";
 import type { BlockEditorProps } from "../registry";
-import { TagToggles } from "./menu-editor";
-import { ALLERGEN_LABELS, ALLERGENS } from "./menu-schema";
+import { TagToggles, useTagNames } from "./menu-editor";
+import { ALLERGENS } from "./menu-schema";
 import {
   CERTIFICATION_SUGGESTIONS,
   MAX_CERTIFICATIONS,
@@ -33,22 +34,20 @@ function DigitalLinkHint({
   gtin: string;
   customDomain: string | null | undefined;
 }) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.productEditor");
   const domainsAvailable = useAvailability().has("customDomains");
   if (!customDomain) {
     return (
       <p className="text-muted-foreground text-xs">
-        Here this page's QR code uses its short link: GTINs only open pages on
-        your own domain, so nobody can claim another brand's product.
-        {domainsAvailable &&
-          " Move the code to a custom domain to also open the page from a GS1 Digital Link (https://your-domain/01/<GTIN>)."}
+        {t("hereThisPagesQrCode")}
+        {domainsAvailable && t("moveTheCodeToA")}
       </p>
     );
   }
   if (!gtin || gtinProblem(gtin)) {
     return (
       <p className="text-muted-foreground text-xs">
-        Add the product's GTIN and, once published, https://{customDomain}
-        /01/&lt;GTIN&gt; opens this page.
+        {t("addTheProductsGtinAnd", { customDomain })}
       </p>
     );
   }
@@ -57,18 +56,19 @@ function DigitalLinkHint({
 }
 
 function DigitalLinkCopy({ uri }: { uri: string }) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.productEditor");
   const { copyToClipboard, hasCopied } = useCopyToClipboard();
   return (
     <div className="bg-muted/40 space-y-2 rounded-md border p-3">
-      <p className="text-xs font-medium">GS1 Digital Link</p>
+      <p className="text-xs font-medium">{t("gs1DigitalLink")}</p>
       <div className="flex items-center gap-2">
         <code className="min-w-0 flex-1 truncate text-xs">{uri}</code>
         <Button
-          aria-label="Copy GS1 Digital Link"
+          aria-label={t("copyGs1DigitalLink")}
           className="size-7"
           onClick={() =>
             copyToClipboard(uri, {
-              title: "GS1 Digital Link copied",
+              title: t("gs1DigitalLinkCopied"),
               description: uri,
             })
           }
@@ -80,8 +80,7 @@ function DigitalLinkCopy({ uri }: { uri: string }) {
         </Button>
       </div>
       <p className="text-muted-foreground text-xs">
-        Opens this page once published, and counts as a scan of its code. Use
-        this link as the QR code's content on your packaging.
+        {t("opensThisPageOncePublished")}
       </p>
     </div>
   );
@@ -92,6 +91,8 @@ export function ProductEditor({
   onChange,
   context,
 }: BlockEditorProps<ProductProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.productEditor");
+  const tagNames = useTagNames();
   const set = (patch: Partial<ProductProps>) =>
     onChange({ ...value, ...patch });
   const setNutrition = (patch: Partial<ProductProps["nutrition"]>) =>
@@ -106,21 +107,21 @@ export function ProductEditor({
   return (
     <div className="space-y-5">
       <TextField
-        label="Heading"
+        label={t("heading")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional, e.g. About this product"
+        placeholder={t("optionalEGAboutThis")}
         value={value.title}
       />
 
       <div className="space-y-2">
         <TextField
-          hint="The number under the product's barcode: 8, 12, 13 or 14 digits."
+          hint={t("theNumberUnderTheProducts")}
           inputMode="numeric"
-          label="GTIN (barcode number)"
+          label={t("gtinBarcodeNumber")}
           maxLength={32}
           onChange={(gtin) => set({ gtin })}
-          placeholder="Optional"
+          placeholder={t("optional")}
           value={value.gtin}
         />
         <DigitalLinkHint
@@ -129,28 +130,28 @@ export function ProductEditor({
         />
         <SwitchField
           checked={value.showGtin}
-          label="Show the GTIN on the page"
+          label={t("showTheGtinOnThe")}
           onChange={(showGtin) => set({ showGtin })}
         />
       </div>
 
       <div className="space-y-2">
         <ListEditor<ProductCertification>
-          addLabel="Add certification"
+          addLabel={t("addCertification")}
           create={() => ({ id: newItemId(), label: "" })}
           itemLabel={(item, index) =>
-            item.label || `Certification ${index + 1}`
+            item.label || t("certificationN", { n: String(index + 1) })
           }
           items={value.certifications}
-          label="Certifications and labels"
+          label={t("certificationsAndLabels")}
           max={MAX_CERTIFICATIONS}
           onChange={(certifications) => set({ certifications })}
           renderItem={(item, update) => (
             <TextField
-              label="Label"
+              label={t("label")}
               maxLength={60}
               onChange={(label) => update({ label })}
-              placeholder="Certified organic"
+              placeholder={t("certifiedOrganic")}
               value={item.label}
             />
           )}
@@ -183,8 +184,8 @@ export function ProductEditor({
       </div>
 
       <TextField
-        hint="Line breaks are kept."
-        label="Ingredients or materials"
+        hint={t("lineBreaksAreKept")}
+        label={t("ingredientsOrMaterials")}
         maxLength={3000}
         multiline
         onChange={(ingredients) => set({ ingredients })}
@@ -192,33 +193,35 @@ export function ProductEditor({
         value={value.ingredients}
       />
       <TagToggles
-        label="Contains allergens"
-        labels={ALLERGEN_LABELS}
+        label={t("containsAllergens")}
+        labels={tagNames.allergens}
         onChange={(allergens) => set({ allergens })}
         options={ALLERGENS}
         value={value.allergens}
       />
       <TextField
-        label="Allergen note"
+        label={t("allergenNote")}
         maxLength={200}
         onChange={(allergenNote) => set({ allergenNote })}
-        placeholder="May contain traces of peanuts"
+        placeholder={t("mayContainTracesOfPeanuts")}
         value={value.allergenNote}
       />
 
       <div className="space-y-2">
-        <p className="text-xs font-medium">Nutrition</p>
+        <p className="text-xs font-medium">{t("nutrition")}</p>
         <TextField
-          label="Values are"
+          label={t("valuesAre")}
           maxLength={60}
           onChange={(basis) => setNutrition({ basis })}
-          placeholder="Per 100 g"
+          placeholder={t("per100G")}
           value={value.nutrition.basis}
         />
         <ListEditor<NutritionRow>
-          addLabel="Add nutrient"
+          addLabel={t("addNutrient")}
           create={() => ({ id: newItemId(), name: "", value: "", sub: false })}
-          itemLabel={(row, index) => row.name || `Nutrient ${index + 1}`}
+          itemLabel={(row, index) =>
+            row.name || t("nutrientN", { n: String(index + 1) })
+          }
           items={value.nutrition.rows}
           max={MAX_NUTRITION_ROWS}
           onChange={(rows) => setNutrition({ rows })}
@@ -226,14 +229,14 @@ export function ProductEditor({
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextField
-                  label="Nutrient"
+                  label={t("nutrient")}
                   maxLength={60}
                   onChange={(name) => update({ name })}
-                  placeholder="Protein"
+                  placeholder={t("protein")}
                   value={row.name}
                 />
                 <TextField
-                  label="Amount"
+                  label={t("amount")}
                   maxLength={60}
                   onChange={(next) => update({ value: next })}
                   placeholder="11 g"
@@ -242,7 +245,7 @@ export function ProductEditor({
               </div>
               <SwitchField
                 checked={row.sub}
-                label="Indent under the row above"
+                label={t("indentUnderTheRowAbove")}
                 onChange={(sub) => update({ sub })}
               />
             </div>
@@ -251,24 +254,26 @@ export function ProductEditor({
       </div>
 
       <ListEditor<ProductSection>
-        addLabel="Add section"
+        addLabel={t("addSection")}
         create={() => ({ id: newItemId(), title: "", body: "" })}
-        itemLabel={(section, index) => section.title || `Section ${index + 1}`}
+        itemLabel={(section, index) =>
+          section.title || t("sectionN", { n: String(index + 1) })
+        }
         items={value.sections}
-        label="More information (opens on tap)"
+        label={t("moreInformationOpensOnTap")}
         max={MAX_PRODUCT_SECTIONS}
         onChange={(sections) => set({ sections })}
         renderItem={(section, update) => (
           <>
             <TextField
-              label="Title"
+              label={t("title")}
               maxLength={80}
               onChange={(title) => update({ title })}
-              placeholder="Care, Recycling, Origin..."
+              placeholder={t("careRecyclingOrigin")}
               value={section.title}
             />
             <TextField
-              label="Text"
+              label={t("text")}
               maxLength={3000}
               multiline
               onChange={(body) => update({ body })}

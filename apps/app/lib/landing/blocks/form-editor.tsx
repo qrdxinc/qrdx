@@ -1,6 +1,7 @@
 "use client";
 
 import { Textarea } from "@repo/design-system/components/ui/textarea";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 import {
   FieldRow,
@@ -13,7 +14,6 @@ import {
 import type { BlockEditorProps } from "../registry";
 import type { FormProps } from "./form";
 import {
-  FORM_FIELD_LABELS,
   FORM_FIELD_TYPES,
   type FormField,
   type FormFieldType,
@@ -23,7 +23,18 @@ import {
 } from "./form-fields";
 
 /** A field of `type`, keeping the question, help text and required flag. */
-function withType(field: FormField, type: FormFieldType): FormField {
+/** A new field type's starting words, in the person's language. */
+interface FieldDefaults {
+  lowLabel: string;
+  highLabel: string;
+  options: [string, string];
+}
+
+function withType(
+  field: FormField,
+  type: FormFieldType,
+  defaults: FieldDefaults,
+): FormField {
   const base = {
     id: field.id,
     label: field.label,
@@ -42,8 +53,8 @@ function withType(field: FormField, type: FormFieldType): FormField {
       return {
         ...base,
         type,
-        lowLabel: "Not likely",
-        highLabel: "Very likely",
+        lowLabel: defaults.lowLabel,
+        highLabel: defaults.highLabel,
       };
     case "choice":
       return {
@@ -51,7 +62,7 @@ function withType(field: FormField, type: FormFieldType): FormField {
         type,
         multiple: false,
         options:
-          field.type === "choice" ? field.options : ["Option 1", "Option 2"],
+          field.type === "choice" ? field.options : [...defaults.options],
       };
     case "consent":
       return { ...base, type };
@@ -82,6 +93,7 @@ function OptionsField({
   options: string[];
   onChange: (options: string[]) => void;
 }) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.formEditor");
   const id = useId();
   const [text, setText] = useState(options.join("\n"));
   useEffect(() => {
@@ -96,11 +108,11 @@ function OptionsField({
     <FieldRow
       hint={
         duplicates
-          ? "Two options are the same; make each one different."
-          : `One option per line, up to ${MAX_CHOICE_OPTIONS}.`
+          ? t("twoOptionsAreTheSame")
+          : t("oneOptionPerLineUp", { max: String(MAX_CHOICE_OPTIONS) })
       }
       htmlFor={id}
-      label="Options"
+      label={t("options")}
     >
       <Textarea
         className="min-h-0 resize-y"
@@ -123,32 +135,41 @@ function FieldSettings({
   field: FormField;
   update: (next: FormField) => void;
 }) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.formEditor");
   const patch = (changes: Partial<FormField>) =>
     update({ ...field, ...changes } as FormField);
   return (
     <div className="space-y-3">
       <SelectField<FormFieldType>
-        label="Type"
-        onChange={(type) => update(withType(field, type))}
+        label={t("type")}
+        onChange={(type) =>
+          update(
+            withType(field, type, {
+              lowLabel: t("npsLowDefault"),
+              highLabel: t("npsHighDefault"),
+              options: [t("optionN", { n: "1" }), t("optionN", { n: "2" })],
+            }),
+          )
+        }
         options={FORM_FIELD_TYPES.map((type) => ({
           value: type,
-          label: FORM_FIELD_LABELS[type],
+          label: t(`fieldTypes.${type}`),
         }))}
         value={field.type}
       />
       <TextField
-        label={field.type === "consent" ? "Checkbox text" : "Question"}
+        label={field.type === "consent" ? t("checkboxText") : t("question")}
         maxLength={200}
         onChange={(label) => patch({ label })}
         placeholder={
           field.type === "consent"
-            ? "I agree to be contacted about my feedback"
-            : "What did you think?"
+            ? t("iAgreeToBeContacted")
+            : t("whatDidYouThink")
         }
         value={field.label}
       />
       <TextField
-        label="Help text"
+        label={t("helpText")}
         maxLength={300}
         onChange={(help) => patch({ help: help || undefined })}
         value={field.help}
@@ -157,11 +178,11 @@ function FieldSettings({
         <>
           <SwitchField
             checked={field.multiline}
-            label="Long answer"
+            label={t("longAnswer")}
             onChange={(multiline) => patch({ multiline })}
           />
           <SliderField
-            label="Max length"
+            label={t("maxLength")}
             max={5000}
             min={50}
             onChange={(maxLength) => patch({ maxLength })}
@@ -175,7 +196,7 @@ function FieldSettings({
         field.type === "email" ||
         field.type === "phone") && (
         <TextField
-          label="Placeholder"
+          label={t("placeholder")}
           maxLength={120}
           onChange={(placeholder) =>
             patch({ placeholder: placeholder || undefined })
@@ -185,7 +206,7 @@ function FieldSettings({
       )}
       {field.type === "stars" && (
         <SliderField
-          label="Stars"
+          label={t("stars")}
           max={10}
           min={3}
           onChange={(max) => patch({ max })}
@@ -195,13 +216,13 @@ function FieldSettings({
       {field.type === "nps" && (
         <div className="grid grid-cols-2 gap-3">
           <TextField
-            label="Label at 0"
+            label={t("labelAt0")}
             maxLength={40}
             onChange={(lowLabel) => patch({ lowLabel })}
             value={field.lowLabel}
           />
           <TextField
-            label="Label at 10"
+            label={t("labelAt10")}
             maxLength={40}
             onChange={(highLabel) => patch({ highLabel })}
             value={field.highLabel}
@@ -212,8 +233,8 @@ function FieldSettings({
         <>
           <SwitchField
             checked={field.multiple}
-            hint="Checkboxes instead of a single choice"
-            label="Allow several answers"
+            hint={t("checkboxesInsteadOfASingle")}
+            label={t("allowSeveralAnswers")}
             onChange={(multiple) => patch({ multiple })}
           />
           <OptionsField
@@ -224,7 +245,7 @@ function FieldSettings({
       )}
       <SwitchField
         checked={field.required}
-        label="Required"
+        label={t("required")}
         onChange={(required) => patch({ required })}
       />
     </div>
@@ -232,17 +253,18 @@ function FieldSettings({
 }
 
 export function FormEditor({ value, onChange }: BlockEditorProps<FormProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.formEditor");
   const set = (patch: Partial<FormProps>) => onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={120}
         onChange={(title) => set({ title })}
         value={value.title}
       />
       <TextField
-        label="Intro"
+        label={t("intro")}
         maxLength={1000}
         multiline
         onChange={(description) => set({ description })}
@@ -250,13 +272,13 @@ export function FormEditor({ value, onChange }: BlockEditorProps<FormProps>) {
         value={value.description}
       />
       <ListEditor<FormField>
-        addLabel="Add question"
+        addLabel={t("addQuestion")}
         create={newField}
         itemLabel={(field, index) =>
-          `${index + 1}. ${field.label || FORM_FIELD_LABELS[field.type]}`
+          `${index + 1}. ${field.label || t(`fieldTypes.${field.type}`)}`
         }
         items={value.fields}
-        label="Questions"
+        label={t("questions")}
         max={MAX_FORM_FIELDS}
         onChange={(fields) => set({ fields })}
         renderItem={(field, update) => (
@@ -267,13 +289,13 @@ export function FormEditor({ value, onChange }: BlockEditorProps<FormProps>) {
         )}
       />
       <TextField
-        label="Button label"
+        label={t("buttonLabel")}
         maxLength={40}
         onChange={(submitLabel) => set({ submitLabel })}
         value={value.submitLabel}
       />
       <TextField
-        label="Thank-you message"
+        label={t("thankYouMessage")}
         maxLength={500}
         multiline
         onChange={(successMessage) => set({ successMessage })}
@@ -281,9 +303,7 @@ export function FormEditor({ value, onChange }: BlockEditorProps<FormProps>) {
         value={value.successMessage}
       />
       <p className="text-muted-foreground text-xs">
-        Responses appear on this page's Responses screen. Visitors' answers are
-        stored with the page; ask only for what you need, and say how you'll use
-        contact details.
+        {t("responsesAppearOnThisPages")}
       </p>
     </div>
   );

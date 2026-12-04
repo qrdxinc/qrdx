@@ -4889,7 +4889,13 @@
           "apiKey": "API key",
           "forWorkspacenameItCanDo": "{workspaceName} के लिए। यह अपने स्कोप के भीतर वही कर सकती है जो आपकी भूमिका अनुमति देती है।",
           "forYourOwnWorkspaceWithin": "आपके अपने वर्कस्पेस के लिए, आपके चुने हुए स्कोप के भीतर।",
-          "keyRevoked": "Key रद्द की गई"
+          "keyRevoked": "Key रद्द की गई",
+          "lastUsedDate": "आखिरी उपयोग {date}",
+          "neverUsed": "कभी उपयोग नहीं हुई",
+          "expiredDate": "{date} को समाप्त",
+          "expiresDate": "{date} को समाप्त होगी",
+          "byName": "{name} द्वारा",
+          "aFormerMember": "एक पूर्व सदस्य"
         },
         "appCredentials": {
           "credentials": "क्रेडेंशियल",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# दिन} other {# दिन}}",
           "expiryOneYear": "1 साल",
-          "checkTheForm": "फ़ॉर्म जाँचें।"
+          "checkTheForm": "फ़ॉर्म जाँचें।",
+          "issues": {
+            "name": "कुंजी का नाम दें।",
+            "nameTooLong": "नाम के लिए अधिकतम 64 अक्षर इस्तेमाल करें।",
+            "scopes": "कम से कम एक स्कोप चुनें।"
+          }
         },
         "developersView": {
           "oauthApps": "OAuth apps",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " नाम, लोगो या वेबसाइट बदलने पर वेरिफ़ाइड बैज तब तक हट जाता है, जब तक QRdx ऐप की दोबारा समीक्षा नहीं कर लेता।",
           "uploadsAreSavedToThis": " अपलोड इस वर्कस्पेस की फ़ाइलों में सेव होते हैं।",
-          "pasteAnHttpsLinkTo": " इमेज का https:// लिंक पेस्ट करें।"
+          "pasteAnHttpsLinkTo": " इमेज का https:// लिंक पेस्ट करें।",
+          "checkTheForm": "फ़ॉर्म जाँचें।"
         },
         "oauthAppList": {
           "verified": "वेरिफ़ाइड",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "एक डायनेमिक QR कोड बनाएँ और उसके स्कैन यहाँ दिखेंगे, इस वर्कस्पेस के बाकी सभी कोड के साथ।",
           "goToCodes": "कोड पर जाएँ",
           "scansOverTime": "समय के साथ स्कैन",
-          "allCodesPerDayLast": "सभी कोड, प्रति दिन, पिछले {value} (UTC)",
           "topCodes": "टॉप कोड",
           "noScansInThisPeriod": "इस अवधि में कोई स्कैन नहीं",
           "compareCodes": "कोड की तुलना करें",
@@ -5541,7 +5552,6 @@
           "totalScans": "कुल स्कैन",
           "scansInRange": "इस अवधि के स्कैन",
           "uniqueVisitors": "यूनिक विज़िटर",
-          "allCodesLastValue": "सभी कोड, पिछले {value}",
           "topCountries": "टॉप देश",
           "devices": "डिवाइस",
           "unknown": "अज्ञात",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": " (भाषा और स्कैन-संख्या के नियम दोबारा नहीं चलाए जा सकते, इसलिए इनमें वे स्कैन भी शामिल हो सकते हैं जिन्हें उन नियमों ने कहीं और भेज दिया)",
           "unknown": "अज्ञात",
           "sinceDate": "{date} से, {timeZone}",
-          "sinceDateBusiest": "{date} से, {timeZone} · सबसे व्यस्त घंटा {hour}:00"
+          "sinceDateBusiest": "{date} से, {timeZone} · सबसे व्यस्त घंटा {hour}:00",
+          "olderScansReplayed": "{count, plural, one {# पुराना स्कैन वेरिएंट सहेजे जाने से पहले रिकॉर्ड हुआ था और मौजूदा नियमों के साथ दोबारा चलाया गया है} other {# पुराने स्कैन वेरिएंट सहेजे जाने से पहले रिकॉर्ड हुए थे और मौजूदा नियमों के साथ दोबारा चलाए गए हैं}}"
         },
         "analyticsTab": {
           "exportCsv": "CSV एक्सपोर्ट करें",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "बदलें कि यह कोड क्या खोलता है",
           "pickAStartingPointYou": "कोई शुरुआती टेम्पलेट चुनें। एडिटर में आप हर ब्लॉक, रंग और टेक्स्ट बदल सकते हैं।",
           "theShortLinkAndPrinted": "शॉर्ट लिंक और प्रिंट किए गए कोड वही रहते हैं, और स्कैन यहीं गिने जाते रहेंगे। यह अभी {opensNow} खोलता है।",
-          "untitledTypelabel": "बिना नाम का {typeLabel}"
+          "untitledTypelabel": "बिना नाम का {typeLabel}",
+          "scansNowOpenValue": "स्कैन अब {value} खोलेंगे।",
+          "aPageThatWasDeleted": "एक हटाया गया पेज"
         },
         "codeTabsNav": {
           "codeSections": "कोड सेक्शन",
@@ -6481,7 +6494,9 @@
           "opens": "खुले",
           "movedToTrash": "ट्रैश में भेजा गया",
           "created": "बनाया गया",
-          "shortLinkCopied": "शॉर्ट लिंक कॉपी हो गया"
+          "shortLinkCopied": "शॉर्ट लिंक कॉपी हो गया",
+          "scanCount": "{count, plural, one {# स्कैन} other {# स्कैन}}",
+          "sevenDaysShort": "7 दिन"
         },
         "codesHeader": {
           "dynamicQrCodes": "डायनेमिक QR कोड:",
@@ -6598,7 +6613,17 @@
             "scans": "सबसे ज़्यादा स्कैन",
             "recent": "हाल में स्कैन किए गए",
             "title": "शीर्षक A–Z"
-          }
+          },
+          "statuses": {
+            "active": "सक्रिय",
+            "archived": "आर्काइव्ड",
+            "trash": "ट्रैश"
+          },
+          "types": {
+            "link": "वेबसाइट लिंक",
+            "page": "होस्टेड पेज"
+          },
+          "favorites": "पसंदीदा"
         },
         "codesView": {
           "noDynamicQrCodesYet": "अभी कोई डायनेमिक QR कोड नहीं है",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "QR स्कैन और NFC टैप",
-          "qrQrScansNfcNfc": "{qr} QR स्कैन, {nfc} NFC टैप"
+          "qrQrScansNfcNfc": "{qr} QR स्कैन, {nfc} NFC टैप",
+          "sources": {
+            "qr": "QR स्कैन",
+            "nfc": "NFC टैप"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "एनालिटिक्स शेयर करें",
@@ -7043,7 +7072,10 @@
           "scanLimit": "स्कैन सीमा पूरी हो गई",
           "scanLimitTitle": "स्कैन सीमा पूरी हो गई: सीमा बढ़ाने या हटाने तक स्कैन फ़ॉलबैक URL या एक सामान्य पेज पर जाते हैं",
           "notStarted": "अभी शुरू नहीं हुआ",
-          "notStartedTitle": "अभी शुरू नहीं हुआ: शुरू होने की तारीख़ तक स्कैन करने वालों को \"बाद में आएँ\" पेज दिखता है"
+          "notStartedTitle": "अभी शुरू नहीं हुआ: शुरू होने की तारीख़ तक स्कैन करने वालों को \"बाद में आएँ\" पेज दिखता है",
+          "active": "सक्रिय",
+          "archived": "आर्काइव्ड",
+          "disabled": "बंद"
         },
         "tagDialogs": {
           "color": "रंग",
@@ -7437,7 +7469,8 @@
             "currentPage": "मौजूदा पेज",
             "currentPageTitled": "मौजूदा पेज ({title})",
             "notFoundPage": "\"नहीं मिला\" वाला पेज"
-          }
+          },
+          "pageTypeFallback": "पेज"
         },
         "themeControls": {
           "savedThemes": "सेव की गई थीम",
@@ -7510,7 +7543,10 @@
           "altText": "ऑल्ट टेक्स्ट",
           "moveUp": "ऊपर ले जाएँ",
           "moveDown": "नीचे ले जाएँ",
-          "remove": "हटाएँ"
+          "remove": "हटाएँ",
+          "imageHint": "JPG, PNG, WebP या SVG इमेज का लिंक पेस्ट करें।",
+          "altTextHint": "स्क्रीन रीडर इस्तेमाल करने वालों के लिए इमेज का विवरण लिखें।",
+          "add": "जोड़ें"
         },
         "unpublishedBar": {
           "notLiveYet": "अभी लाइव नहीं है।",
@@ -7661,6 +7697,538 @@
             "forms": "फ़ॉर्म",
             "commerce": "मेन्यू और कॉमर्स",
             "layout": "लेआउट"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "सेक्शन का शीर्षक",
+            "optionalEGVisitUs": "वैकल्पिक, जैसे हमसे मिलें",
+            "placeName": "जगह का नाम",
+            "optionalEGCaféLuna": "वैकल्पिक, जैसे Café Luna",
+            "street": "सड़क",
+            "city": "शहर",
+            "postalCode": "पिन कोड",
+            "stateRegion": "राज्य / क्षेत्र",
+            "country": "देश",
+            "note": "नोट",
+            "optionalEGEntranceOn": "वैकल्पिक, जैसे 2nd Street पर प्रवेश",
+            "embedsGoogleMapsWhichLoads": "Google Maps एम्बेड करता है, जो विज़िटर के लिए Google से कॉन्टेंट लोड करता है।",
+            "showAMap": "मैप दिखाएँ",
+            "addsAWazeButtonNext": "Google Maps और Apple Maps के साथ एक Waze बटन जोड़ता है।",
+            "wazeButton": "Waze बटन"
+          },
+          "appsEditor": {
+            "appName": "ऐप का नाम",
+            "description": "विवरण",
+            "appIcon": "ऐप आइकन",
+            "appStoreLink": "App Store लिंक",
+            "googlePlayLink": "Google Play लिंक",
+            "shownFirstOnComputersAnd": "कंप्यूटर और दूसरे डिवाइस पर पहले दिखता है।",
+            "websiteOrWebApp": "वेबसाइट या वेब ऐप",
+            "websiteButtonLabel": "वेबसाइट बटन का लेबल",
+            "openInYourBrowser": "अपने ब्राउज़र में खोलें",
+            "shownFirstOnIphone": "iPhone और iPad पर पहले दिखता है।",
+            "shownFirstOnAndroid": "Android फ़ोन और टैबलेट पर पहले दिखता है।",
+            "notAStoreLink": "यह {host} लिंक जैसा नहीं लगता।"
+          },
+          "audioEditor": {
+            "tracks": "ट्रैक",
+            "title": "शीर्षक",
+            "optionalEGNewEp": "वैकल्पिक, जैसे New EP",
+            "description": "विवरण",
+            "optional": "वैकल्पिक",
+            "coverImage": "कवर इमेज",
+            "trackTitle": "ट्रैक का शीर्षक",
+            "artist": "कलाकार",
+            "downloadButton": "डाउनलोड बटन"
+          },
+          "buttonEditor": {
+            "label": "लेबल",
+            "aWebLinkAnEmail": "वेब लिंक, ईमेल पता या फ़ोन नंबर।",
+            "link": "लिंक",
+            "style": "स्टाइल",
+            "noteUnderTheButton": "बटन के नीचे नोट",
+            "optionalEGOpensIn": "वैकल्पिक, जैसे Google Maps में खुलता है",
+            "styles": {
+              "filled": "भरा हुआ",
+              "outline": "आउटलाइन",
+              "soft": "सॉफ़्ट"
+            }
+          },
+          "contactEditor": {
+            "address": "पता",
+            "photo": "फ़ोटो",
+            "optionalWidePhotoAcrossThe": "कार्ड के ऊपर एक वैकल्पिक चौड़ी फ़ोटो, जैसे आपका ऑफ़िस या काम की जगह।",
+            "coverImage": "कवर इमेज",
+            "firstName": "पहला नाम",
+            "lastName": "उपनाम",
+            "jobTitle": "पद",
+            "company": "कंपनी",
+            "bio": "परिचय",
+            "addPhone": "फ़ोन जोड़ें",
+            "phones": "फ़ोन",
+            "type": "प्रकार",
+            "number": "नंबर",
+            "reachableOnWhatsapp": "WhatsApp पर उपलब्ध",
+            "addEmail": "ईमेल जोड़ें",
+            "emails": "ईमेल",
+            "nameExampleCom": "name@example.com",
+            "website": "वेबसाइट",
+            "street": "गली",
+            "city": "शहर",
+            "postalCode": "पिन कोड",
+            "stateRegion": "राज्य / क्षेत्र",
+            "country": "देश",
+            "visitorsDownloadAVcardVcf": "विज़िटर इन जानकारियों और फ़ोटो के साथ vCard (.vcf) डाउनलोड करते हैं।",
+            "saveContactButton": "संपर्क सेव बटन",
+            "shareButton": "शेयर बटन",
+            "phoneKinds": {
+              "mobile": "मोबाइल",
+              "work": "ऑफ़िस",
+              "home": "घर",
+              "fax": "फ़ैक्स",
+              "other": "अन्य"
+            },
+            "emailKinds": {
+              "work": "ऑफ़िस",
+              "home": "निजी",
+              "other": "अन्य"
+            },
+            "phoneN": "फ़ोन {n}",
+            "emailN": "ईमेल {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "बटन (ज़रूरी नहीं)",
+            "headline": "शीर्षक",
+            "n20OffYourNextOrder": "अगले ऑर्डर पर 20% की छूट",
+            "description": "विवरण",
+            "couponCode": "कूपन कोड",
+            "welcome20": "WELCOME20",
+            "barcode": "बारकोड",
+            "n12DigitsTheCheckDigit": "12 अंक (चेक डिजिट जोड़ दिया जाएगा) या पूरे 13 अंक।",
+            "leaveEmptyToEncodeThe": "कूपन कोड को एन्कोड करने के लिए खाली छोड़ें।",
+            "barcodeValue": "बारकोड वैल्यू",
+            "validFrom": "मान्य शुरुआत",
+            "validUntil": "मान्य अंतिम तिथि",
+            "termsAndConditions": "नियम और शर्तें",
+            "visitorsTapRedeemAtThe": "विज़िटर काउंटर पर रिडीम पर टैप करते हैं; रिडेम्पशन पेज की Responses स्क्रीन पर गिने जाते हैं। यह एक ही कोड को दूसरे फ़ोन पर इस्तेमाल होने से नहीं रोक सकता।",
+            "redeemButton": "रिडीम बटन",
+            "label": "लेबल",
+            "shopOnline": "ऑनलाइन खरीदें",
+            "link": "लिंक",
+            "none": "कोई नहीं",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "शीर्षक",
+            "optional": "वैकल्पिक",
+            "addDetail": "विवरण जोड़ें",
+            "label": "लेबल",
+            "bedrooms": "बेडरूम",
+            "emptyDetailsAreHidden": "खाली विवरण छिपाए जाते हैं",
+            "value": "मान",
+            "layout": "लेआउट",
+            "list": "सूची",
+            "tiles": "टाइल्स",
+            "detailN": "विवरण {n}"
+          },
+          "dividerEditor": {
+            "line": "लाइन",
+            "label": "लेबल",
+            "optionalEGFollowUs": "वैकल्पिक, जैसे हमें फ़ॉलो करें",
+            "solid": "सीधी",
+            "dashed": "डैश वाली",
+            "dotted": "बिंदुओं वाली",
+            "ornament": "सजावटी"
+          },
+          "eventEditor": {
+            "useMine": "मेरा वाला लें",
+            "buttonOptional": "बटन (वैकल्पिक)",
+            "eventName": "इवेंट का नाम",
+            "description": "विवरण",
+            "allDayEvent": "पूरे दिन का इवेंट",
+            "starts": "शुरू",
+            "lastDayOptional": "आखिरी दिन (वैकल्पिक)",
+            "optionalDefault1Hour": "वैकल्पिक (डिफ़ॉल्ट: 1 घंटा)",
+            "ends": "खत्म",
+            "timesAreShownToVisitors": "विज़िटर को समय इसी टाइम ज़ोन में दिखाया जाता है।",
+            "timeZone": "टाइम ज़ोन",
+            "useLocalzone": "{localZone} इस्तेमाल करें",
+            "venue": "स्थान",
+            "theGrandHall": "द ग्रैंड हॉल",
+            "usedForTheMapLink": "मैप लिंक और कैलेंडर एंट्री के लिए इस्तेमाल होता है।",
+            "address": "पता",
+            "n1MainStreetSpringfield": "1 मेन स्ट्रीट, स्प्रिंगफ़ील्ड",
+            "livestreamOrVideoCallIf": "लाइवस्ट्रीम या वीडियो कॉल, अगर हो",
+            "onlineLink": "ऑनलाइन लिंक",
+            "organizer": "आयोजक",
+            "organizerEmail": "आयोजक का ईमेल",
+            "organizerWebsite": "आयोजक की वेबसाइट",
+            "label": "लेबल",
+            "getTickets": "टिकट पाएँ",
+            "link": "लिंक",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook और Yahoo",
+            "addToCalendarButton": "कैलेंडर में जोड़ने का बटन"
+          },
+          "fileDownloadEditor": {
+            "files": "फ़ाइलें",
+            "title": "शीर्षक",
+            "optionalEGDownloads": "वैकल्पिक, जैसे डाउनलोड",
+            "description": "विवरण",
+            "optional": "वैकल्पिक",
+            "label": "लेबल",
+            "defaultsToTheFileName": "डिफ़ॉल्ट रूप से फ़ाइल का नाम"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "जवाब इस पेज की Responses स्क्रीन पर दिखते हैं। विज़िटर के जवाब पेज के साथ स्टोर होते हैं; सिर्फ़ वही पूछें जो ज़रूरी हो, और बताएँ कि आप संपर्क जानकारी का उपयोग कैसे करेंगे।",
+            "twoOptionsAreTheSame": "दो विकल्प एक जैसे हैं; हर विकल्प अलग रखें।",
+            "oneOptionPerLineUp": "हर लाइन में एक विकल्प, अधिकतम {max}।",
+            "options": "विकल्प",
+            "type": "टाइप",
+            "checkboxText": "चेकबॉक्स टेक्स्ट",
+            "question": "सवाल",
+            "iAgreeToBeContacted": "मैं अपने फ़ीडबैक के बारे में संपर्क किए जाने के लिए सहमत हूँ",
+            "whatDidYouThink": "आपको कैसा लगा?",
+            "helpText": "मदद टेक्स्ट",
+            "longAnswer": "लंबा जवाब",
+            "maxLength": "अधिकतम लंबाई",
+            "placeholder": "प्लेसहोल्डर",
+            "stars": "स्टार",
+            "labelAt0": "0 पर लेबल",
+            "labelAt10": "10 पर लेबल",
+            "checkboxesInsteadOfASingle": "एक विकल्प की जगह चेकबॉक्स",
+            "allowSeveralAnswers": "कई जवाब चुनने दें",
+            "required": "ज़रूरी",
+            "title": "शीर्षक",
+            "intro": "परिचय",
+            "addQuestion": "सवाल जोड़ें",
+            "questions": "सवाल",
+            "buttonLabel": "बटन लेबल",
+            "thankYouMessage": "धन्यवाद संदेश",
+            "npsLowDefault": "संभावना कम",
+            "npsHighDefault": "संभावना बहुत ज़्यादा",
+            "optionN": "विकल्प {n}",
+            "fieldTypes": {
+              "text": "टेक्स्ट",
+              "email": "ईमेल",
+              "phone": "फ़ोन",
+              "stars": "स्टार रेटिंग",
+              "nps": "NPS (0–10)",
+              "choice": "विकल्प",
+              "consent": "चेकबॉक्स"
+            }
+          },
+          "galleryEditor": {
+            "photos": "फ़ोटो",
+            "title": "शीर्षक",
+            "optional": "वैकल्पिक",
+            "description": "विवरण",
+            "describeThePhotoForPeople": "स्क्रीन रीडर इस्तेमाल करने वालों के लिए फ़ोटो का वर्णन लिखें।",
+            "altText": "Alt टेक्स्ट",
+            "caption": "कैप्शन",
+            "optionalShownFullScreen": "वैकल्पिक, फ़ुल स्क्रीन में दिखेगा",
+            "columns": "कॉलम",
+            "shape": "आकार",
+            "squareTiles": "चौकोर टाइल",
+            "original": "ओरिजिनल"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "यह लेआउट इस्तेमाल करने के लिए कवर इमेज जोड़ें।",
+            "layout": "लेआउट",
+            "optionalLikeEst2014Brooklyn": "वैकल्पिक, जैसे Est. 2014 · Brooklyn।",
+            "smallLineAboveTheTitle": "शीर्षक के ऊपर छोटी लाइन",
+            "nameOrTitle": "नाम या शीर्षक",
+            "titleSize": "शीर्षक का साइज़",
+            "bio": "बायो",
+            "photoOrLogo": "फ़ोटो या लोगो",
+            "photoShape": "फ़ोटो का आकार",
+            "coverImage": "कवर इमेज",
+            "alignment": "अलाइनमेंट",
+            "regular": "सामान्य",
+            "large": "बड़ा",
+            "extraLarge": "extra बड़ा",
+            "circle": "गोल",
+            "rounded": "गोलाकार किनारे",
+            "square": "चौकोर",
+            "center": "बीच में",
+            "left": "बाईं ओर",
+            "layouts": {
+              "stack": "ऊपर-नीचे",
+              "hero": "फ़ोटो के ऊपर टेक्स्ट",
+              "banner": "ओवरलैप होती फ़ोटो वाला बैनर",
+              "split": "टेक्स्ट के बगल में फ़ोटो"
+            },
+            "coverHints": {
+              "stack": "फ़ोटो के ऊपर दिखने वाला चौड़ा बैनर (3:1)।",
+              "hero": "आपके टेक्स्ट को ऊपर रखते हुए पेज का ऊपरी हिस्सा भर देता है। पोर्ट्रेट या स्क्वायर फ़ोटो सबसे अच्छी रहती है।",
+              "banner": "ऊपर किनारे से किनारे तक दिखता है और पेज में धीरे-धीरे घुल जाता है।",
+              "split": "फ़ोटो के ऊपर दिखने वाला चौड़ा बैनर (3:1)।"
+            }
+          },
+          "hoursEditor": {
+            "mine": "मेरा",
+            "closed": "बंद",
+            "to": "से",
+            "addHours": "समय जोड़ें",
+            "title": "शीर्षक",
+            "usedForTheOpenNow": "\"अभी खुला है\" बैज के लिए इस्तेमाल होता है। इसे छिपाने के लिए खाली छोड़ें।",
+            "timeZone": "टाइम ज़ोन",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "मेरा टाइम ज़ोन इस्तेमाल करें",
+            "openOnName": "{name} को खुला",
+            "copyHoursFromValue": "{value} से समय कॉपी करें",
+            "sameAsTheDayBefore": "पिछले दिन जैसा ही",
+            "nameOpens": "{name} को खुलता है",
+            "nameCloses": "{name} को बंद होता है",
+            "removeTheseHours": "ये समय हटाएँ",
+            "note": "नोट",
+            "optionalEGClosedOn": "वैकल्पिक, जैसे सार्वजनिक छुट्टियों पर बंद"
+          },
+          "imageEditor": {
+            "image": "इमेज",
+            "caption": "कैप्शन",
+            "optional": "वैकल्पिक",
+            "optionalOpenAPageWhen": "वैकल्पिक: इमेज पर टैप करने पर एक पेज खोलें।",
+            "link": "लिंक",
+            "shape": "आकार",
+            "roundedCorners": "गोल कोने",
+            "original": "ओरिजिनल"
+          },
+          "linksEditor": {
+            "sectionTitle": "सेक्शन का शीर्षक",
+            "optional": "वैकल्पिक",
+            "addLink": "लिंक जोड़ें",
+            "label": "लेबल",
+            "link": "लिंक",
+            "description": "विवरण",
+            "theTilesPicturePortrait4": "टाइल की तस्वीर (पोर्ट्रेट 4:5; हाइलाइट होने पर चौड़ी 2:1)।",
+            "optionalSquareImageShownAt": "बटन की शुरुआत में दिखने वाली वैकल्पिक चौकोर इमेज।",
+            "thumbnail": "थंबनेल",
+            "highlightThisLink": "इस लिंक को हाइलाइट करें",
+            "layout": "लेआउट",
+            "tileStyle": "टाइल स्टाइल",
+            "buttonStyle": "बटन स्टाइल",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp और दूसरी जानी-पहचानी साइटों के आइकन दिखते हैं।",
+            "showSiteIcons": "साइट आइकन दिखाएं",
+            "list": "सूची",
+            "gridOfTiles": "टाइल्स की ग्रिड",
+            "plain": "सादा",
+            "rows": "पंक्तियां",
+            "imageAndLabelNoCard": "इमेज और लेबल, बिना कार्ड",
+            "thinLinesBetweenLinksNo": "लिंक के बीच पतली रेखाएं, बिना बटन",
+            "linkN": "लिंक {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "फ़ोटो, बैज, खान-पान की जानकारी और एलर्जी वाली चीज़ें",
+            "enterANumberLike12": "कोई संख्या डालें, जैसे 12.50",
+            "leaveEmptyToHideThe": "कीमत छिपाने के लिए खाली छोड़ें",
+            "price": "कीमत",
+            "name": "नाम",
+            "margheritaPizza": "मार्गरीटा पिज़्ज़ा",
+            "description": "विवरण",
+            "afterThePrice": "कीमत के बाद",
+            "priceNote": "कीमत का नोट",
+            "perGlass": "प्रति गिलास",
+            "staysOnTheMenuMarked": "मेन्यू में रहेगा, सोल्ड आउट के निशान के साथ",
+            "soldOut": "सोल्ड आउट",
+            "photo": "फ़ोटो",
+            "badge": "बैज",
+            "chefsPick": "शेफ़ की पसंद",
+            "dietary": "डाइट",
+            "allergens": "एलर्जन",
+            "title": "शीर्षक",
+            "menu": "मेन्यू",
+            "currency": "करेंसी",
+            "style": "स्टाइल",
+            "shortcutChipsAtTheTop": "मेन्यू में 2 या अधिक सेक्शन होने पर ऊपर शॉर्टकट चिप्स",
+            "sectionShortcuts": "सेक्शन शॉर्टकट",
+            "addSection": "सेक्शन जोड़ें",
+            "sections": "सेक्शन",
+            "sectionName": "सेक्शन का नाम",
+            "mains": "मेन कोर्स",
+            "sectionDescription": "सेक्शन का विवरण",
+            "addItem": "आइटम जोड़ें",
+            "items": "आइटम",
+            "allergenNoticeServiceChargeOpening": "एलर्जन सूचना, सर्विस चार्ज, खुलने का समय…",
+            "footnote": "फ़ुटनोट",
+            "cards": "कार्ड",
+            "classic": "क्लासिक",
+            "likeAPrintedMenuWith": "छपे हुए मेन्यू जैसा, कीमत तक बिंदुओं वाली लाइनों के साथ",
+            "sectionN": "सेक्शन {n}",
+            "itemN": "आइटम {n}"
+          },
+          "menuWifiEditor": {
+            "title": "शीर्षक",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "नेटवर्क का नाम (SSID)",
+            "security": "सुरक्षा",
+            "anyoneWhoOpensThisPage": "जो भी इस पेज को खोलेगा, वह पासवर्ड देख सकता है।",
+            "password": "पासवर्ड",
+            "theNetworkDoesntBroadcastIts": "नेटवर्क अपना नाम ब्रॉडकास्ट नहीं करता",
+            "hiddenNetwork": "छिपा हुआ नेटवर्क",
+            "note": "नोट",
+            "askStaffIfYouCant": "कनेक्ट न हो तो स्टाफ़ से पूछें",
+            "showsWpaOrWepFor": "WPA या WEP दिखाता है, उन मेहमानों के लिए जो नेटवर्क खुद जोड़ते हैं",
+            "showTheSecurityType": "सुरक्षा का प्रकार दिखाएँ",
+            "shortStepsForIphoneAnd": "iPhone और Android के लिए छोटे स्टेप, हर विज़िटर की भाषा में",
+            "showHowToJoin": "जुड़ने का तरीका दिखाएँ",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "कोई नहीं"
+          },
+          "paymentEditor": {
+            "heading": "शीर्षक",
+            "optionalEGWaysTo": "वैकल्पिक, जैसे भुगतान के तरीके",
+            "buttonsSay": "बटन पर लिखा हो",
+            "addPaymentMethod": "भुगतान का तरीका जोड़ें",
+            "method": "तरीका",
+            "yourPageInThePayment": "पेमेंट ऐप में आपका पेज। सिर्फ़ विवरण के लिए खाली छोड़ें।",
+            "paymentLink": "पेमेंट लिंक",
+            "onePerLineLabelValue": "हर लाइन में एक। \"Label: value\" वाली लाइनें लेबल दिखाती हैं और value कॉपी करती हैं।",
+            "detailsToCopy": "कॉपी करने का विवरण",
+            "nameShown": "दिखने वाला नाम",
+            "note": "नोट",
+            "optional": "वैकल्पिक",
+            "shownUnderTheMethodsFor": "तरीकों के नीचे दिखता है, जैसे पैसे किस लिए हैं।",
+            "typeNames": {
+              "bank": "बैंक ट्रांसफ़र",
+              "other": "अन्य"
+            },
+            "actionOptions": {
+              "pay": "इससे पेमेंट करें…",
+              "donate": "इससे दान करें…",
+              "tip": "टिप दें…"
+            }
+          },
+          "pdfEditor": {
+            "title": "शीर्षक",
+            "optionalEGOurMenu": "वैकल्पिक, जैसे हमारा मेन्यू",
+            "description": "विवरण",
+            "optional": "वैकल्पिक",
+            "buttonText": "बटन टेक्स्ट",
+            "openPdf": "PDF खोलें",
+            "onlyPdfsUploadedToQrdx": "पेज पर सिर्फ़ QRdx पर अपलोड की गई PDF दिखती हैं। दूसरी साइट के लिंक बटन से खुलते हैं।",
+            "shownOnTabletsAndComputers": "टैबलेट और कंप्यूटर पर दिखता है। फ़ोन पर PDF फ़ुल स्क्रीन में खुलती है।",
+            "showThePdfOnThe": "पेज पर PDF दिखाएँ",
+            "downloadButton": "डाउनलोड बटन"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "यहाँ इस पेज का QR कोड अपने छोटे लिंक का उपयोग करता है: GTIN सिर्फ़ आपके अपने डोमेन के पेज खोलते हैं, इसलिए कोई दूसरे ब्रांड के प्रोडक्ट पर दावा नहीं कर सकता।",
+            "addTheProductsGtinAnd": "प्रोडक्ट का GTIN जोड़ें, और पब्लिश होने के बाद https://{customDomain}/01/&lt;GTIN&gt; यह पेज खोलेगा।",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "पब्लिश होने के बाद यह पेज खोलता है, और इसके कोड का एक स्कैन गिना जाता है। अपनी पैकेजिंग पर QR कोड के कंटेंट के रूप में यही लिंक इस्तेमाल करें।",
+            "nutrition": "पोषण",
+            "copyGs1DigitalLink": "GS1 Digital Link कॉपी करें",
+            "heading": "हेडिंग",
+            "optionalEGAboutThis": "वैकल्पिक, जैसे इस प्रोडक्ट के बारे में",
+            "theNumberUnderTheProducts": "प्रोडक्ट के बारकोड के नीचे लिखा नंबर: 8, 12, 13 या 14 अंक।",
+            "gtinBarcodeNumber": "GTIN (बारकोड नंबर)",
+            "optional": "वैकल्पिक",
+            "showTheGtinOnThe": "पेज पर GTIN दिखाएँ",
+            "addCertification": "सर्टिफ़िकेशन जोड़ें",
+            "certificationsAndLabels": "सर्टिफ़िकेशन और लेबल",
+            "label": "लेबल",
+            "certifiedOrganic": "प्रमाणित ऑर्गेनिक",
+            "lineBreaksAreKept": "लाइन ब्रेक वैसे ही रहते हैं।",
+            "ingredientsOrMaterials": "सामग्री या मटेरियल",
+            "containsAllergens": "एलर्जी वाले तत्व शामिल",
+            "allergenNote": "एलर्जी नोट",
+            "mayContainTracesOfPeanuts": "इसमें मूंगफली के अंश हो सकते हैं",
+            "valuesAre": "मान हैं",
+            "per100G": "प्रति 100 ग्राम",
+            "addNutrient": "पोषक तत्व जोड़ें",
+            "nutrient": "पोषक तत्व",
+            "protein": "प्रोटीन",
+            "amount": "मात्रा",
+            "indentUnderTheRowAbove": "ऊपर की पंक्ति के नीचे इंडेंट करें",
+            "addSection": "सेक्शन जोड़ें",
+            "moreInformationOpensOnTap": "अधिक जानकारी (टैप करने पर खुलती है)",
+            "title": "शीर्षक",
+            "careRecyclingOrigin": "देखभाल, रीसाइक्लिंग, मूल स्थान...",
+            "text": "टेक्स्ट",
+            "moveTheCodeToA": " GS1 Digital Link (https://your-domain/01/'<'GTIN>) से भी पेज खोलने के लिए कोड को कस्टम डोमेन पर ले जाएँ।",
+            "gs1DigitalLinkCopied": "GS1 Digital Link कॉपी हो गया",
+            "certificationN": "प्रमाणन {n}",
+            "nutrientN": "पोषक तत्व {n}",
+            "sectionN": "सेक्शन {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "हर विज़िटर को दिखाया जाता है। Google सहित रिव्यू साइटें केवल उन लोगों को रिव्यू लिंक दिखाने की अनुमति नहीं देतीं जिन्होंने आपको ऊँची रेटिंग दी हो।",
+            "title": "शीर्षक",
+            "text": "टेक्स्ट",
+            "addReviewSite": "रिव्यू साइट जोड़ें",
+            "reviewSites": "रिव्यू साइटें",
+            "site": "साइट",
+            "reviewLink": "रिव्यू लिंक",
+            "buttonText": "बटन टेक्स्ट",
+            "reviewUsOnGoogle": "Google पर हमें रिव्यू दें",
+            "platformOther": "अन्य",
+            "reviewSite": "रिव्यू साइट",
+            "platformHints": {
+              "google": "Google Business Profile में \"Ask for reviews\" चुनें और लिंक कॉपी करें।",
+              "tripadvisor": "आपका Tripadvisor \"Write a review\" लिंक।",
+              "yelp": "आपका Yelp बिज़नेस पेज या उसका \"Write a review\" लिंक।",
+              "facebook": "आपके Facebook पेज का Reviews टैब।",
+              "trustpilot": "आपका Trustpilot रिव्यू पेज (trustpilot.com/evaluate/…)।",
+              "other": "कोई भी पेज जहाँ ग्राहक रिव्यू दे सकते हैं।"
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "प्रोफ़ाइल जोड़ें",
+            "network": "नेटवर्क",
+            "profileLink": "प्रोफ़ाइल लिंक",
+            "handle": "हैंडल",
+            "yourname": "@आपकानाम",
+            "style": "स्टाइल",
+            "icons": "आइकन",
+            "buttons": "बटन",
+            "list": "सूची"
+          },
+          "spacerEditor": {
+            "height": "ऊँचाई"
+          },
+          "textEditor": {
+            "heading": "शीर्षक",
+            "lineBreaksAreKept": "लाइन ब्रेक बने रहते हैं।",
+            "text": "टेक्स्ट",
+            "alignment": "अलाइनमेंट",
+            "size": "साइज़",
+            "showOnACard": "कार्ड पर दिखाएँ",
+            "left": "बाएँ",
+            "center": "बीच में"
+          },
+          "timelineEditor": {
+            "heading": "शीर्षक",
+            "optionalEGExperience": "वैकल्पिक, जैसे अनुभव",
+            "addEntry": "एंट्री जोड़ें",
+            "when": "कब",
+            "n2021NowOr400": "2021 – अब तक, या 4:00 बजे",
+            "title": "टाइटल",
+            "seniorDesignerOrCeremony": "सीनियर डिज़ाइनर या समारोह",
+            "where": "कहाँ",
+            "optionalACompanyASchool": "वैकल्पिक: कंपनी, स्कूल या कोई कमरा",
+            "note": "नोट",
+            "optional": "वैकल्पिक",
+            "entryN": "एंट्री {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "YouTube, Vimeo या Loom से लिंक पेस्ट करें। वीडियो तभी लोड होता है जब कोई विज़िटर प्ले पर टैप करता है।",
+            "videoLink": "वीडियो लिंक",
+            "title": "शीर्षक",
+            "optional": "वैकल्पिक",
+            "shape": "आकार"
+          },
+          "videoFileEditor": {
+            "video": "वीडियो",
+            "uploadsPlayEverywhereAsMp4": "अपलोड की गई फ़ाइलें हर जगह MP4 (H.264) के रूप में चलती हैं। YouTube, Vimeo या Loom के लिए Video ब्लॉक इस्तेमाल करें।",
+            "posterImage": "पोस्टर इमेज",
+            "title": "शीर्षक",
+            "optional": "वैकल्पिक",
+            "description": "विवरण",
+            "shape": "आकार",
+            "playsMutedOnALoop": "पेज खुलते ही बिना आवाज़ के लूप में चलता है।",
+            "autoplay": "ऑटोप्ले",
+            "notAVideoFile": "यह वीडियो पेज है, वीडियो फ़ाइल नहीं। YouTube, Vimeo या Loom के लिए Video ब्लॉक इस्तेमाल करें।"
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "लैंडिंग पेज",
           "scan": "स्कैन",
           "scans": "स्कैन",
-          "usedOfLimit": "{limit} में से {used}"
+          "usedOfLimit": "{limit} में से {used}",
+          "statuses": {
+            "paused": "रुका हुआ",
+            "archived": "आर्काइव्ड",
+            "disabled": "बंद"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "नया डायनेमिक कोड"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "डिलीवर हुआ: HTTP {status, number}, {durationMs, number} ms में",
           "notDeliveredError": "डिलीवर नहीं हुआ: {error}",
           "endpointDeleted": "एंडपॉइंट हटा दिया गया"
+        },
+        "deliveryStatus": {
+          "pending": "लंबित",
+          "succeeded": "डिलीवर हुआ",
+          "failed": "विफल"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "पेज {page, number} / {pageCount, number}",
         "newer": "नए",
         "older": "पुराने"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# दिन} other {# दिन}}",
+        "rangeYears": "{years, plural, one {# साल} other {# साल}}",
+        "lastDaysUtc": "पिछले {days, number} दिन (UTC)",
+        "lastYearsUtc": "{years, plural, one {पिछला साल (UTC)} other {पिछले # साल (UTC)}}",
+        "allCodesLastDays": "सभी कोड, पिछले {days, number} दिन",
+        "allCodesLastYears": "{years, plural, one {सभी कोड, पिछला साल} other {सभी कोड, पिछले # साल}}",
+        "allCodesPerDayLastDays": "सभी कोड, प्रतिदिन, पिछले {days, number} दिन (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {सभी कोड, प्रतिदिन, पिछला साल (UTC)} other {सभी कोड, प्रतिदिन, पिछले # साल (UTC)}}",
+        "sinceTheCodeWasCreated": "कोड बनने के बाद से",
+        "sinceEachCodeWasCreated": "हर कोड बनने के बाद से",
+        "eachVisitorCountsOncePerDay": "हर विज़िटर दिन में एक बार गिना जाता है",
+        "directNoReferrer": "सीधे (बिना रेफ़रर)",
+        "devices": {
+          "mobile": "मोबाइल",
+          "tablet": "टैबलेट",
+          "desktop": "डेस्कटॉप",
+          "other": "अन्य"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "बहुत ज़्यादा अनुरोध",
         "thisPageWasOpenedALot": "यह पेज कम समय में बहुत बार खोला गया। एक मिनट बाद फिर कोशिश करें।",
         "notFound": "नहीं मिला",
-        "scanAnalytics": "{name}: स्कैन एनालिटिक्स"
+        "scanAnalytics": "{name}: स्कैन एनालिटिक्स",
+        "brandedTitle": "{brand} · {name} स्कैन रिपोर्ट",
+        "brandedDescription": "{name} के स्कैन, {brand} के लिए तैयार किए गए।"
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "प्रोफ़ाइल",
+        "consent": "आपकी प्रोफ़ाइल पढ़ें (नाम, ईमेल और अवतार)"
+      },
+      "themesRead": {
+        "label": "थीम",
+        "consent": "आपकी सेव की हुई QR थीम पढ़ें"
+      },
+      "codesRead": {
+        "label": "कोड पढ़ें",
+        "consent": "आपके डायनेमिक QR कोड और उनका स्कैन एनालिटिक्स पढ़ें"
+      },
+      "codesWrite": {
+        "label": "कोड मैनेज करें",
+        "consent": "आपके डायनेमिक QR कोड बनाएँ, एडिट करें और डिलीट करें, कन्वर्ज़न रिपोर्ट करें और वेबहुक सब्सक्रिप्शन मैनेज करें"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "कोड देखें",
+          "consent": "आपके डायनेमिक QR कोड, वे कहाँ जाते हैं और कितनी बार स्कैन होते हैं, यह देखें"
+        },
+        "codesWrite": {
+          "label": "कोड बनाएँ और बदलें",
+          "consent": "अपने वर्कस्पेस में डायनेमिक QR कोड बनाएँ और बदलें कि आपके कोड कहाँ जाते हैं"
+        }
+      },
+      "fullAccess": "पूरा एक्सेस",
+      "readOnly": "सिर्फ़ पढ़ने के लिए"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "डिज़ाइनर",
       "title": "कस्टम QR कोड डिज़ाइन करें",
       "description": "लोगो, रंग, ग्रेडिएंट, डॉट पैटर्न और फ़्रेम। PNG, SVG, PDF, EPS या TIFF डाउनलोड करें।"
+    },
+    "statsReport": {
+      "scanReport": "स्कैन रिपोर्ट",
+      "scansOverTimePlacesAndDevices": "समय, जगह और डिवाइस के हिसाब से स्कैन",
+      "madeWithQrdx": "QRdx से बनाया गया"
     }
   }
 }

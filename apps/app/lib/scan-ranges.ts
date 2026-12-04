@@ -30,13 +30,26 @@ export const SCAN_RANGE_KEYS = Object.keys(SCAN_RANGES) as ScanRange[];
 export const isScanRange = (value: unknown): value is ScanRange =>
   typeof value === "string" && Object.hasOwn(SCAN_RANGES, value);
 
+/**
+ * A range's length the way its labels count it: days under a year, else
+ * whole years; null for "all". The dashboard's translated labels read it
+ * (app/(app)/dashboard/_lib/scan-labels.ts).
+ */
+export function scanRangeLength(
+  range: ScanRange,
+): { days: number } | { years: number } | null {
+  const days = SCAN_RANGES[range];
+  if (!Number.isFinite(days)) return null;
+  if (days < 365) return { days };
+  return { years: Math.round(days / 365) };
+}
+
 /** "30 days", "1 year", "3 years", "All time" (English, for logs and API docs) */
 export function scanRangeLabel(range: ScanRange): string {
-  const days = SCAN_RANGES[range];
-  if (!Number.isFinite(days)) return "All time";
-  if (days < 365) return `${days} days`;
-  const years = Math.round(days / 365);
-  return `${years} year${years === 1 ? "" : "s"}`;
+  const length = scanRangeLength(range);
+  if (!length) return "All time";
+  if ("days" in length) return `${length.days} days`;
+  return `${length.years} year${length.years === 1 ? "" : "s"}`;
 }
 
 /**

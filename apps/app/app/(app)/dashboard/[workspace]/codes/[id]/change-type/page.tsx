@@ -11,7 +11,8 @@ import { getSavedThemePalettes } from "@/app/(app)/dashboard/pages/_lib/saved-th
 import { PageEditor } from "@/components/landing/editor/page-editor";
 import { hostedPageBranding } from "@/ee/white-label/access";
 import { HttpError } from "@/lib/error-response";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { pageTypeName } from "@/lib/landing/page-type-name";
 import { templateSampleTexts } from "@/lib/landing/template-samples";
 import { buildTemplateContent, getTemplate } from "@/lib/landing/templates";
 import { can } from "@/lib/permissions";
@@ -99,6 +100,7 @@ export default async function ChangeCodeTypePage({
         title: current?.title ?? code.title,
         version: 0,
         typeLabel: template.label,
+        typeName: await pageTypeName(template.type, await getAppLocale()),
       }}
       sampleTexts={templateSampleTexts(template.type)}
       savedThemes={savedThemes}

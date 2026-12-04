@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import {
   ListEditor,
@@ -22,16 +23,6 @@ const PLATFORMS: Array<{ value: ReviewPlatform; label: string }> = [
   { value: "other", label: "Other" },
 ];
 
-const HINTS: Record<ReviewPlatform, string> = {
-  google:
-    'In Google Business Profile, choose "Ask for reviews" and copy the link.',
-  tripadvisor: 'Your Tripadvisor "Write a review" link.',
-  yelp: 'Your Yelp business page or its "Write a review" link.',
-  facebook: "Your Facebook page's Reviews tab.",
-  trustpilot: "Your Trustpilot review page (trustpilot.com/evaluate/…).",
-  other: "Any page where customers can leave a review.",
-};
-
 const newLink = (): ReviewLink => ({
   id: crypto.randomUUID().replace(/-/g, "").slice(0, 12),
   platform: "google",
@@ -43,18 +34,25 @@ export function ReviewLinksEditor({
   value,
   onChange,
 }: BlockEditorProps<ReviewLinksProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.ratingEditor");
+  // Brand names stay as they are; "Other" is QRdx's.
+  const platforms = PLATFORMS.map((platform) =>
+    platform.value === "other"
+      ? { ...platform, label: t("platformOther") }
+      : platform,
+  );
   const set = (patch: Partial<ReviewLinksProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={100}
         onChange={(title) => set({ title })}
         value={value.title}
       />
       <TextField
-        label="Text"
+        label={t("text")}
         maxLength={300}
         multiline
         onChange={(description) => set({ description })}
@@ -62,43 +60,42 @@ export function ReviewLinksEditor({
         value={value.description}
       />
       <ListEditor<ReviewLink>
-        addLabel="Add review site"
+        addLabel={t("addReviewSite")}
         create={newLink}
         itemLabel={(link) =>
-          PLATFORMS.find((platform) => platform.value === link.platform)
-            ?.label ?? "Review site"
+          platforms.find((platform) => platform.value === link.platform)
+            ?.label ?? t("reviewSite")
         }
         items={value.links}
-        label="Review sites"
+        label={t("reviewSites")}
         max={6}
         onChange={(links) => set({ links })}
         renderItem={(link, update) => (
           <div className="space-y-3">
             <SelectField<ReviewPlatform>
-              label="Site"
+              label={t("site")}
               onChange={(platform) => update({ platform })}
-              options={PLATFORMS}
+              options={platforms}
               value={link.platform}
             />
             <UrlField
-              hint={HINTS[link.platform]}
-              label="Review link"
+              hint={t(`platformHints.${link.platform}`)}
+              label={t("reviewLink")}
               onChange={(url) => update({ url })}
               value={link.url}
             />
             <TextField
-              label="Button text"
+              label={t("buttonText")}
               maxLength={60}
               onChange={(label) => update({ label })}
-              placeholder="Review us on Google"
+              placeholder={t("reviewUsOnGoogle")}
               value={link.label}
             />
           </div>
         )}
       />
       <p className="text-muted-foreground text-xs">
-        Shown to every visitor. Review sites, Google included, don't allow
-        showing review links only to people who rated you highly.
+        {t("shownToEveryVisitorReview")}
       </p>
     </div>
   );

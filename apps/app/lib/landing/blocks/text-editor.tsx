@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import {
   ChoiceField,
@@ -9,18 +10,19 @@ import type { BlockEditorProps } from "../registry";
 import type { TextProps } from "./text";
 
 export function TextEditor({ value, onChange }: BlockEditorProps<TextProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.textEditor");
   const set = (patch: Partial<TextProps>) => onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Heading"
+        label={t("heading")}
         maxLength={120}
         onChange={(heading) => set({ heading })}
         value={value.heading}
       />
       <TextField
-        hint="Line breaks are kept."
-        label="Text"
+        hint={t("lineBreaksAreKept")}
+        label={t("text")}
         maxLength={5000}
         multiline
         onChange={(body) => set({ body })}
@@ -29,16 +31,16 @@ export function TextEditor({ value, onChange }: BlockEditorProps<TextProps>) {
       />
       <div className="grid grid-cols-2 gap-3">
         <ChoiceField
-          label="Alignment"
+          label={t("alignment")}
           onChange={(align) => set({ align })}
           options={[
-            { value: "left", label: "Left" },
-            { value: "center", label: "Center" },
+            { value: "left", label: t("left") },
+            { value: "center", label: t("center") },
           ]}
           value={value.align}
         />
         <ChoiceField
-          label="Size"
+          label={t("size")}
           onChange={(size) => set({ size })}
           options={[
             { value: "sm", label: "S" },
@@ -50,7 +52,7 @@ export function TextEditor({ value, onChange }: BlockEditorProps<TextProps>) {
       </div>
       <SwitchField
         checked={value.card}
-        label="Show on a card"
+        label={t("showOnACard")}
         onChange={(card) => set({ card })}
       />
     </div>

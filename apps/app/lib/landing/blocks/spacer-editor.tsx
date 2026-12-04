@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { SliderField } from "@/components/landing/editor/fields";
 import type { BlockEditorProps } from "../registry";
@@ -8,9 +9,10 @@ export function SpacerEditor({
   value,
   onChange,
 }: BlockEditorProps<SpacerProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.spacerEditor");
   return (
     <SliderField
-      label="Height"
+      label={t("height")}
       max={160}
       min={4}
       onChange={(size) => onChange({ ...value, size })}

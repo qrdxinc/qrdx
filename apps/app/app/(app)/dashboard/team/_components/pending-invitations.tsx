@@ -12,7 +12,7 @@ import {
   TableRow,
 } from "@repo/design-system/components/ui/table";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { cancelInvitation } from "@/actions/organizations";
 import {
@@ -35,6 +35,7 @@ export function PendingInvitations({
 }: {
   invitations: PendingInvitationRow[];
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.team.pendingInvitations");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -91,7 +92,7 @@ export function PendingInvitations({
               </Badge>
             </TableCell>
             <TableCell className="text-muted-foreground hidden text-sm sm:table-cell">
-              {formatUtcDateTime(invitation.expiresAt)}
+              {formatUtcDateTime(invitation.expiresAt, locale)}
             </TableCell>
             <TableCell>
               <div className="flex items-center justify-end gap-1">

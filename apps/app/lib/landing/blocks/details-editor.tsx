@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { newItemId } from "@/components/landing/block-kit";
 import {
@@ -17,36 +18,39 @@ export function DetailsEditor({
   value,
   onChange,
 }: BlockEditorProps<DetailsProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.detailsEditor");
   const set = (patch: Partial<DetailsProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Heading"
+        label={t("heading")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         value={value.title}
       />
       <ListEditor<DetailItem>
-        addLabel="Add detail"
+        addLabel={t("addDetail")}
         create={() => ({ id: newItemId(), label: "", value: "" })}
-        itemLabel={(item, index) => item.label || `Detail ${index + 1}`}
+        itemLabel={(item, index) =>
+          item.label || t("detailN", { n: String(index + 1) })
+        }
         items={value.items}
         max={MAX_DETAILS}
         onChange={(items) => set({ items })}
         renderItem={(item, update) => (
           <div className="grid gap-3 sm:grid-cols-2">
             <TextField
-              label="Label"
+              label={t("label")}
               maxLength={60}
               onChange={(label) => update({ label })}
-              placeholder="Bedrooms"
+              placeholder={t("bedrooms")}
               value={item.label}
             />
             <TextField
-              hint={item.value ? undefined : "Empty details are hidden"}
-              label="Value"
+              hint={item.value ? undefined : t("emptyDetailsAreHidden")}
+              label={t("value")}
               maxLength={200}
               onChange={(next) => update({ value: next })}
               placeholder="3"
@@ -56,11 +60,11 @@ export function DetailsEditor({
         )}
       />
       <ChoiceField
-        label="Layout"
+        label={t("layout")}
         onChange={(layout) => set({ layout })}
         options={[
-          { value: "rows", label: "List" },
-          { value: "tiles", label: "Tiles" },
+          { value: "rows", label: t("list") },
+          { value: "tiles", label: t("tiles") },
         ]}
         value={value.layout}
       />

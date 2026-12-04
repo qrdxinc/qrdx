@@ -17,7 +17,7 @@ import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Copy, Link21, Refresh } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import {
   disableWorkspaceJoinLink,
@@ -50,6 +50,7 @@ export function JoinLinkCard({
   link: JoinLinkView | null;
   currentRole: WorkspaceRole;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.team.joinLinkCard");
   const router = useRouter();
   // A link that adds admins asks "Confirm it's you" first (the server
@@ -196,10 +197,12 @@ export function JoinLinkCard({
         <p className="text-muted-foreground text-sm text-pretty">
           {link.createdByName
             ? t("onSinceBy", {
-                date: formatUtcDate(link.createdAt),
+                date: formatUtcDate(link.createdAt, locale),
                 name: link.createdByName,
               })
-            : t("onSince", { date: formatUtcDate(link.createdAt) })}{" "}
+            : t("onSince", {
+                date: formatUtcDate(link.createdAt, locale),
+              })}{" "}
           {t("forSafetyTheLinkIs")}
         </p>
       )}

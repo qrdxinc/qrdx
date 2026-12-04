@@ -29,8 +29,9 @@ import {
 } from "@/app/(app)/dashboard/pages/_lib/landing-pages";
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { HttpError } from "@/lib/error-response";
+import { actionLocale } from "@/lib/i18n/action-locale";
 import { getBlock } from "@/lib/landing/blocks";
-import { getTemplate } from "@/lib/landing/templates";
+import { pageTypeName } from "@/lib/landing/page-type-name";
 import { assertCan } from "@/lib/permissions-server";
 import {
   parsePixelConfig,
@@ -155,13 +156,15 @@ export interface CodeTypeOptions {
   inactiveAfterSwitch: CodeOptionId[];
 }
 
-const typeLabel = (type: string) => getTemplate(type)?.label ?? "Page";
-
 export async function getCodeTypeOptions(input: {
   id: string;
+  /** The page's useLocale(): the type names come in it (lib/i18n/action-locale.ts) */
+  locale?: string;
 }): Promise<CodeKindActionResult<CodeTypeOptions>> {
   return run("getCodeTypeOptions", async (scope) => {
     assertCan(scope, "content.write");
+    const locale = await actionLocale(input?.locale, scope.userId);
+    const typeLabel = (type: string) => pageTypeName(type, locale);
     const code = await getCode(scope, parse(codeIdSchema, input?.id));
     const kind: CodeKind = code.kind === "page" ? "page" : "redirect";
     const [current, previous, lastDestination, pageUsage, [settings]] =
@@ -189,18 +192,20 @@ export async function getCodeTypeOptions(input: {
           ? {
               id: code.pageId,
               title: current.title,
-              typeLabel: typeLabel(current.type),
+              typeLabel: await typeLabel(current.type),
               blocks: current.content.blocks.map((block) => ({
                 type: block.type,
                 label: getBlock(block.type)?.label ?? "Block",
               })),
             }
           : null,
-      previousPages: previous.map((page) => ({
-        id: page.id,
-        title: page.title,
-        typeLabel: typeLabel(page.type),
-      })),
+      previousPages: await Promise.all(
+        previous.map(async (page) => ({
+          id: page.id,
+          title: page.title,
+          typeLabel: await typeLabel(page.type),
+        })),
+      ),
       lastDestination,
       pageUsage,
       inactiveAfterSwitch: inactiveOptions(

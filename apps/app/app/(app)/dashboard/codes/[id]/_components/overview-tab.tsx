@@ -22,7 +22,7 @@ import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { PageSection } from "@/components/app-shell/page-section";
 import { isFeatureAvailable } from "@/lib/feature-availability";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { getScanSparklines } from "@/lib/scans";
 import { requestWorkspaceSlug } from "@/lib/scope";
 import { LandingPagePanel } from "./landing-page-panel";
@@ -61,6 +61,7 @@ export async function OverviewTab({
   plans: CodeOptionPlans;
   marketing: MarketingSettingsPromise;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.codes.overviewTab");
   const [sparklines, settings, lifecycle, slug] = await Promise.all([
     getScanSparklines([code.id], 7),
@@ -102,11 +103,17 @@ export async function OverviewTab({
       >
         {/* One ruled strip of figures. */}
         <div className="grid grid-cols-3 divide-x">
-          <Stat label={t("total")} value={formatNumber(code.scanCount)} />
-          <Stat label={t("last7Days")} value={formatNumber(weekTotal)}>
+          <Stat
+            label={t("total")}
+            value={formatNumber(code.scanCount, locale)}
+          />
+          <Stat label={t("last7Days")} value={formatNumber(weekTotal, locale)}>
             {weekTotal > 0 && <Sparkline values={week} />}
           </Stat>
-          <Stat label={t("lastScan")} value={formatDate(code.lastScannedAt)} />
+          <Stat
+            label={t("lastScan")}
+            value={formatDate(code.lastScannedAt, locale)}
+          />
         </div>
       </PageSection>
       {/* NFC (feat/nfc) */}

@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { SwitchField, TextField } from "@/components/landing/editor/fields";
 import type { BlockEditorProps } from "../registry";
@@ -8,6 +9,9 @@ export function AddressMapEditor({
   value,
   onChange,
 }: BlockEditorProps<AddressMapProps>) {
+  const t = useTranslations(
+    "app.dashboard.pages.blockEditors.addressMapEditor",
+  );
   const set = (patch: Partial<AddressMapProps>) =>
     onChange({ ...value, ...patch });
   const setAddress = (patch: Partial<AddressMapProps["address"]>) =>
@@ -15,68 +19,68 @@ export function AddressMapEditor({
   return (
     <div className="space-y-4">
       <TextField
-        label="Section title"
+        label={t("sectionTitle")}
         maxLength={80}
         onChange={(title) => set({ title })}
-        placeholder="Optional, e.g. Visit us"
+        placeholder={t("optionalEGVisitUs")}
         value={value.title}
       />
       <TextField
-        label="Place name"
+        label={t("placeName")}
         maxLength={100}
         onChange={(name) => set({ name })}
-        placeholder="Optional, e.g. Café Luna"
+        placeholder={t("optionalEGCaféLuna")}
         value={value.name}
       />
       <TextField
-        label="Street"
+        label={t("street")}
         maxLength={200}
         onChange={(street) => setAddress({ street })}
         value={value.address.street}
       />
       <div className="grid grid-cols-2 gap-3">
         <TextField
-          label="City"
+          label={t("city")}
           maxLength={100}
           onChange={(city) => setAddress({ city })}
           value={value.address.city}
         />
         <TextField
-          label="Postal code"
+          label={t("postalCode")}
           maxLength={20}
           onChange={(postalCode) => setAddress({ postalCode })}
           value={value.address.postalCode}
         />
         <TextField
-          label="State / region"
+          label={t("stateRegion")}
           maxLength={100}
           onChange={(region) => setAddress({ region })}
           value={value.address.region}
         />
         <TextField
-          label="Country"
+          label={t("country")}
           maxLength={100}
           onChange={(country) => setAddress({ country })}
           value={value.address.country}
         />
       </div>
       <TextField
-        label="Note"
+        label={t("note")}
         maxLength={200}
         onChange={(note) => set({ note })}
-        placeholder="Optional, e.g. Entrance on 2nd Street"
+        placeholder={t("optionalEGEntranceOn")}
         value={value.note}
       />
       <SwitchField
         checked={value.showMap}
-        hint="Embeds Google Maps, which loads content from Google for visitors."
-        label="Show a map"
+        hint={t("embedsGoogleMapsWhichLoads")}
+        label={t("showAMap")}
         onChange={(showMap) => set({ showMap })}
       />
       <SwitchField
         checked={value.showWaze}
-        hint="Adds a Waze button next to Google Maps and Apple Maps."
-        label="Waze button"
+        hint={t("addsAWazeButtonNext")}
+        label={t("wazeButton")}
         onChange={(showWaze) => set({ showWaze })}
       />
     </div>

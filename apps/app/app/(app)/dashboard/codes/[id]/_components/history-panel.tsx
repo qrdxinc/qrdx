@@ -7,22 +7,27 @@ import type {
 } from "@/app/(app)/dashboard/codes/_lib/version-diff";
 import { PageSection } from "@/components/app-shell/page-section";
 import { listCodeVersions } from "@/lib/code-versions";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import { HistoryRestoreButton } from "./history-restore-button";
 
 const SHOWN = 30;
 
-// Fixed locale and UTC so server and client agree.
-const timeFormat = new Intl.DateTimeFormat("en-US", {
+// The page's language and UTC so server and client agree.
+const TIME: Intl.DateTimeFormatOptions = {
   dateStyle: "medium",
   timeStyle: "short",
   timeZone: "UTC",
-});
+};
 const when = (
   value: Date | string,
   t: Translator<"app.dashboard.codes.historyPanel">,
-) => t("valueUtc", { value: timeFormat.format(new Date(value)) });
+  locale: string,
+) =>
+  t("valueUtc", {
+    value: dateTimeFormat(locale, TIME).format(new Date(value)),
+  });
 
 /** Fields whose empty value has a name of its own (historyPanel.empty). */
 const NAMED_EMPTY = new Set<VersionField>(["title", "domainId", "scanLimit"]);
@@ -31,19 +36,21 @@ function value(
   change: VersionChange,
   raw: string | null | undefined,
   t: Translator<"app.dashboard.codes.historyPanel">,
+  locale: string,
 ): string {
   if (raw === null || raw === undefined) {
     return NAMED_EMPTY.has(change.field)
       ? t(`empty.${change.field as "title" | "domainId" | "scanLimit"}`)
       : t("empty.none");
   }
-  if (change.kind === "date") return when(raw, t);
+  if (change.kind === "date") return when(raw, t, locale);
   if (change.kind === "url") return displayUrl(raw);
   return raw;
 }
 
 function ChangeLine({ change }: { change: VersionChange }) {
   const t = use(getAppTranslations("app.dashboard.codes.historyPanel"));
+  const locale = use(getAppLocale());
   if (change.kind === "opaque") {
     return <li>{t("labelChanged", { label: t(`fields.${change.field}`) })}</li>;
   }
@@ -58,15 +65,16 @@ function ChangeLine({ change }: { change: VersionChange }) {
     <li className="min-w-0">
       {t(`fields.${change.field}`)}:{" "}
       <span className="text-muted-foreground break-all line-through decoration-1">
-        {value(change, change.from, t)}
+        {value(change, change.from, t, locale)}
       </span>{" "}
-      → <span className="break-all">{value(change, change.to, t)}</span>
+      → <span className="break-all">{value(change, change.to, t, locale)}</span>
     </li>
   );
 }
 
 /** Settings history with diff summaries; restoring creates a new version. */
 export async function HistoryPanel({ codeId }: { codeId: string }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.codes.historyPanel");
   const scope = await requireDashboardScope();
   let history: Awaited<ReturnType<typeof listCodeVersions>>;
@@ -95,7 +103,7 @@ export async function HistoryPanel({ codeId }: { codeId: string }) {
                 : entry.actor.id === scope.userId
                   ? "You"
                   : entry.actor.name;
-              const changeWhen = when(entry.createdAt, t);
+              const changeWhen = when(entry.createdAt, t, locale);
               return (
                 <li
                   className="flex flex-col gap-3 p-3 sm:flex-row sm:items-start sm:justify-between"

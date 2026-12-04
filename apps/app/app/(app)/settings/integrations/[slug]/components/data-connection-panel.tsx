@@ -6,7 +6,7 @@ import { Label } from "@repo/design-system/components/ui/label";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import type { IntegrationApiKeyConfig } from "@repo/integrations";
 import { ExportSquare } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 import { toast } from "sonner";
 import { ensureConfirmed } from "@/components/confirm-identity/actions";
@@ -20,6 +20,8 @@ import {
   type SinkViewData,
   saveSink,
 } from "@/lib/data-connections/client";
+import { formatCount } from "@/lib/format-count";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 import { ResponseSinkPanel } from "./response-sink-panel";
 import { SegmentPanel } from "./segment-panel";
 import { SourceKeyForm } from "./source-key-form";
@@ -53,6 +55,7 @@ function Card({
 }
 
 function SheetsPanel() {
+  const locale = useLocale();
   const t = useTranslations("app.settings.integrations.dataConnectionPanel");
   const id = useId();
   const [view, setView] = useState<SinkViewData | null>(null);
@@ -98,7 +101,7 @@ function SheetsPanel() {
         <div className="space-y-3 rounded-lg border p-4">
           <p className="text-sm">
             {t("lastExport")} {settings.lastExport.label},{" "}
-            {settings.lastExport.rowsWritten.toLocaleString()} {t("rows")}{" "}
+            {formatCount(settings.lastExport.rowsWritten, locale)} {t("rows")}{" "}
             <a
               className={linkClass}
               href={settings.lastExport.spreadsheetUrl}
@@ -173,6 +176,7 @@ function AddSlackChannelButton() {
 }
 
 function SlackPanel({ metadata }: { metadata?: Record<string, unknown> }) {
+  const locale = useLocale();
   const t = useTranslations("app.settings.integrations.dataConnectionPanel");
   const channels = Array.isArray(metadata?.channels)
     ? (metadata.channels as Array<{
@@ -202,7 +206,9 @@ function SlackPanel({ metadata }: { metadata?: Record<string, unknown> }) {
               </span>
               <span className="text-muted-foreground text-xs">
                 {t("addedValue", {
-                  value: new Date(channel.addedAt).toLocaleDateString(),
+                  value: new Date(channel.addedAt).toLocaleDateString(
+                    intlLocale(locale),
+                  ),
                 })}
               </span>
             </li>

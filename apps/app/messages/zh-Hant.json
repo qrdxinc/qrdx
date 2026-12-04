@@ -4889,7 +4889,13 @@
           "apiKey": "API 金鑰",
           "forWorkspacenameItCanDo": "適用於 {workspaceName}。可在權限範圍內執行你的角色所允許的操作。",
           "forYourOwnWorkspaceWithin": "適用於你自己的工作區，限於你選擇的權限範圍。",
-          "keyRevoked": "金鑰已撤銷"
+          "keyRevoked": "金鑰已撤銷",
+          "lastUsedDate": "上次使用：{date}",
+          "neverUsed": "從未使用",
+          "expiredDate": "已於 {date} 過期",
+          "expiresDate": "{date} 到期",
+          "byName": "建立者：{name}",
+          "aFormerMember": "前成員"
         },
         "appCredentials": {
           "credentials": "憑證",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# 天} other {# 天}}",
           "expiryOneYear": "1 年",
-          "checkTheForm": "請檢查表單。"
+          "checkTheForm": "請檢查表單。",
+          "issues": {
+            "name": "請為金鑰命名。",
+            "nameTooLong": "名稱最多 64 個字元。",
+            "scopes": "請至少選擇一個權限範圍。"
+          }
         },
         "developersView": {
           "oauthApps": "OAuth 應用程式",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " 變更名稱、Logo 或網站後，在 QRdx 重新審核應用程式之前，「已驗證」徽章會被移除。",
           "uploadsAreSavedToThis": " 上傳的檔案會儲存到此工作區的檔案中。",
-          "pasteAnHttpsLinkTo": " 貼上圖片的 https:// 連結。"
+          "pasteAnHttpsLinkTo": " 貼上圖片的 https:// 連結。",
+          "checkTheForm": "請檢查表單。"
         },
         "oauthAppList": {
           "verified": "已驗證",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "建立動態 QR 碼後，它的掃描記錄會顯示在這裡，與此工作區中的其他 QR 碼並列。",
           "goToCodes": "前往 QR 碼",
           "scansOverTime": "掃描次數趨勢",
-          "allCodesPerDayLast": "所有 QR 碼，每日，最近 {value}（UTC）",
           "topCodes": "熱門 QR 碼",
           "noScansInThisPeriod": "此期間沒有掃描紀錄",
           "compareCodes": "比較 QR 碼",
@@ -5541,7 +5552,6 @@
           "totalScans": "總掃描次數",
           "scansInRange": "範圍內掃描次數",
           "uniqueVisitors": "不重複訪客",
-          "allCodesLastValue": "所有 QR 碼，最近 {value}",
           "topCountries": "熱門國家／地區",
           "devices": "裝置",
           "unknown": "未知",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": "（語言與掃描次數規則無法重新套用，因此這些數字可能包含被規則導向其他地方的掃描）",
           "unknown": "未知",
           "sinceDate": "自 {date} 起，{timeZone}",
-          "sinceDateBusiest": "自 {date} 起，{timeZone} · 最繁忙時段 {hour}:00"
+          "sinceDateBusiest": "自 {date} 起，{timeZone} · 最繁忙時段 {hour}:00",
+          "olderScansReplayed": "{count, plural, one {有 # 次較早的掃描是在儲存變體之前記錄的，現以目前的規則重新計算} other {有 # 次較早的掃描是在儲存變體之前記錄的，現以目前的規則重新計算}}"
         },
         "analyticsTab": {
           "exportCsv": "匯出 CSV",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "變更此 QR 碼開啟的內容",
           "pickAStartingPointYou": "選擇一個起點。你可以在編輯器中修改每個區塊、顏色和文字。",
           "theShortLinkAndPrinted": "短連結和已印刷的 QR 碼都不會變，掃描次數也會繼續在此計算。現在會開啟 {opensNow}。",
-          "untitledTypelabel": "未命名的 {typeLabel}"
+          "untitledTypelabel": "未命名的 {typeLabel}",
+          "scansNowOpenValue": "現在掃描會開啟 {value}。",
+          "aPageThatWasDeleted": "已刪除的頁面"
         },
         "codeTabsNav": {
           "codeSections": "QR 碼區段",
@@ -6481,7 +6494,9 @@
           "opens": "開啟",
           "movedToTrash": "已移至垃圾桶",
           "created": "建立時間",
-          "shortLinkCopied": "已複製短連結"
+          "shortLinkCopied": "已複製短連結",
+          "scanCount": "{count, plural, one {# 次掃描} other {# 次掃描}}",
+          "sevenDaysShort": "7 天"
         },
         "codesHeader": {
           "dynamicQrCodes": "動態 QR 碼：",
@@ -6598,7 +6613,17 @@
             "scans": "掃描次數最多",
             "recent": "最近掃描",
             "title": "標題 A–Z"
-          }
+          },
+          "statuses": {
+            "active": "啟用中",
+            "archived": "已封存",
+            "trash": "垃圾桶"
+          },
+          "types": {
+            "link": "網站連結",
+            "page": "託管頁面"
+          },
+          "favorites": "我的最愛"
         },
         "codesView": {
           "noDynamicQrCodesYet": "尚無動態 QR 碼",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "QR 碼掃描與 NFC 感應",
-          "qrQrScansNfcNfc": "{qr} 次 QR 碼掃描，{nfc} 次 NFC 感應"
+          "qrQrScansNfcNfc": "{qr} 次 QR 碼掃描，{nfc} 次 NFC 感應",
+          "sources": {
+            "qr": "QR 掃描",
+            "nfc": "NFC 觸碰"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "分享分析",
@@ -7043,7 +7072,10 @@
           "scanLimit": "已達掃描上限",
           "scanLimitTitle": "已達掃描上限：在你調高或清除上限之前，掃描會前往備用網址或中性頁面",
           "notStarted": "尚未開始",
-          "notStartedTitle": "尚未開始：在開始日期之前，掃描者會看到「請稍後再來」頁面"
+          "notStartedTitle": "尚未開始：在開始日期之前，掃描者會看到「請稍後再來」頁面",
+          "active": "啟用中",
+          "archived": "已封存",
+          "disabled": "已停用"
         },
         "tagDialogs": {
           "color": "顏色",
@@ -7437,7 +7469,8 @@
             "currentPage": "目前的頁面",
             "currentPageTitled": "目前的頁面（{title}）",
             "notFoundPage": "「找不到頁面」的頁面"
-          }
+          },
+          "pageTypeFallback": "頁面"
         },
         "themeControls": {
           "savedThemes": "已儲存的主題",
@@ -7510,7 +7543,10 @@
           "altText": "替代文字",
           "moveUp": "上移",
           "moveDown": "下移",
-          "remove": "移除"
+          "remove": "移除",
+          "imageHint": "請貼上 JPG、PNG、WebP 或 SVG 圖片的連結。",
+          "altTextHint": "請為使用螢幕閱讀器的人描述這張圖片。",
+          "add": "新增"
         },
         "unpublishedBar": {
           "notLiveYet": "尚未上線。",
@@ -7661,6 +7697,538 @@
             "forms": "表單",
             "commerce": "菜單與商務",
             "layout": "版面配置"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "區塊標題",
+            "optionalEGVisitUs": "選填，例如：歡迎光臨",
+            "placeName": "地點名稱",
+            "optionalEGCaféLuna": "選填，例如：Café Luna",
+            "street": "街道",
+            "city": "城市",
+            "postalCode": "郵遞區號",
+            "stateRegion": "州／地區",
+            "country": "國家／地區",
+            "note": "備註",
+            "optionalEGEntranceOn": "選填，例如：入口在 2nd Street",
+            "embedsGoogleMapsWhichLoads": "嵌入 Google Maps，訪客瀏覽時會從 Google 載入內容。",
+            "showAMap": "顯示地圖",
+            "addsAWazeButtonNext": "在 Google Maps 與 Apple Maps 旁新增 Waze 按鈕。",
+            "wazeButton": "Waze 按鈕"
+          },
+          "appsEditor": {
+            "appName": "應用程式名稱",
+            "description": "說明",
+            "appIcon": "應用程式圖示",
+            "appStoreLink": "App Store 連結",
+            "googlePlayLink": "Google Play 連結",
+            "shownFirstOnComputersAnd": "優先顯示於電腦及其他裝置。",
+            "websiteOrWebApp": "網站或網頁應用程式",
+            "websiteButtonLabel": "網站按鈕標籤",
+            "openInYourBrowser": "在瀏覽器中開啟",
+            "shownFirstOnIphone": "優先顯示於 iPhone 和 iPad。",
+            "shownFirstOnAndroid": "優先顯示於 Android 手機和平板。",
+            "notAStoreLink": "這看起來不是 {host} 的連結。"
+          },
+          "audioEditor": {
+            "tracks": "曲目",
+            "title": "標題",
+            "optionalEGNewEp": "選填，例如：新 EP",
+            "description": "說明",
+            "optional": "選填",
+            "coverImage": "封面圖片",
+            "trackTitle": "曲目標題",
+            "artist": "演出者",
+            "downloadButton": "下載按鈕"
+          },
+          "buttonEditor": {
+            "label": "標籤",
+            "aWebLinkAnEmail": "網頁連結、電子郵件地址或電話號碼。",
+            "link": "連結",
+            "style": "樣式",
+            "noteUnderTheButton": "按鈕下方備註",
+            "optionalEGOpensIn": "選填，例如：在 Google 地圖中開啟",
+            "styles": {
+              "filled": "實心",
+              "outline": "外框",
+              "soft": "柔和"
+            }
+          },
+          "contactEditor": {
+            "address": "地址",
+            "photo": "照片",
+            "optionalWidePhotoAcrossThe": "名片頂端可選用的寬幅照片，例如您的辦公室或工作場景。",
+            "coverImage": "封面圖片",
+            "firstName": "名字",
+            "lastName": "姓氏",
+            "jobTitle": "職稱",
+            "company": "公司",
+            "bio": "簡介",
+            "addPhone": "新增電話",
+            "phones": "電話",
+            "type": "類型",
+            "number": "號碼",
+            "reachableOnWhatsapp": "可用 WhatsApp 聯絡",
+            "addEmail": "新增電子郵件",
+            "emails": "電子郵件",
+            "nameExampleCom": "name@example.com",
+            "website": "網站",
+            "street": "街道",
+            "city": "城市",
+            "postalCode": "郵遞區號",
+            "stateRegion": "州／地區",
+            "country": "國家／地區",
+            "visitorsDownloadAVcardVcf": "訪客可下載包含這些資料和照片的 vCard (.vcf) 檔案。",
+            "saveContactButton": "儲存聯絡人按鈕",
+            "shareButton": "分享按鈕",
+            "phoneKinds": {
+              "mobile": "手機",
+              "work": "公司",
+              "home": "住家",
+              "fax": "傳真",
+              "other": "其他"
+            },
+            "emailKinds": {
+              "work": "公司",
+              "home": "個人",
+              "other": "其他"
+            },
+            "phoneN": "電話 {n}",
+            "emailN": "電子郵件 {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "按鈕（選填）",
+            "headline": "標題",
+            "n20OffYourNextOrder": "下次訂購享 20% 折扣",
+            "description": "說明",
+            "couponCode": "優惠碼",
+            "welcome20": "WELCOME20",
+            "barcode": "條碼",
+            "n12DigitsTheCheckDigit": "輸入 12 位數字（會自動補上檢查碼）或完整 13 位數字。",
+            "leaveEmptyToEncodeThe": "留空則以優惠碼作為編碼內容。",
+            "barcodeValue": "條碼內容",
+            "validFrom": "有效起始日",
+            "validUntil": "有效期限至",
+            "termsAndConditions": "使用條款",
+            "visitorsTapRedeemAtThe": "訪客在櫃檯點選「兌換」，兌換次數會計入頁面的「回應」畫面。此功能無法阻止同一組代碼在其他手機上被使用。",
+            "redeemButton": "兌換按鈕",
+            "label": "標籤",
+            "shopOnline": "線上選購",
+            "link": "連結",
+            "none": "無",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "標題",
+            "optional": "選填",
+            "addDetail": "新增詳細資料",
+            "label": "標籤",
+            "bedrooms": "臥室",
+            "emptyDetailsAreHidden": "空白的詳細資料會隱藏",
+            "value": "內容",
+            "layout": "版面配置",
+            "list": "清單",
+            "tiles": "磚塊",
+            "detailN": "詳細資料 {n}"
+          },
+          "dividerEditor": {
+            "line": "線條",
+            "label": "標籤",
+            "optionalEGFollowUs": "選填，例如：追蹤我們",
+            "solid": "實線",
+            "dashed": "虛線",
+            "dotted": "點線",
+            "ornament": "裝飾符號"
+          },
+          "eventEditor": {
+            "useMine": "使用我的",
+            "buttonOptional": "按鈕（選填）",
+            "eventName": "活動名稱",
+            "description": "說明",
+            "allDayEvent": "全天活動",
+            "starts": "開始",
+            "lastDayOptional": "最後一天（選填）",
+            "optionalDefault1Hour": "選填（預設：1 小時）",
+            "ends": "結束",
+            "timesAreShownToVisitors": "訪客看到的時間會以此時區顯示。",
+            "timeZone": "時區",
+            "useLocalzone": "使用 {localZone}",
+            "venue": "場地",
+            "theGrandHall": "大禮堂",
+            "usedForTheMapLink": "用於地圖連結和行事曆項目。",
+            "address": "地址",
+            "n1MainStreetSpringfield": "春田市主街 1 號",
+            "livestreamOrVideoCallIf": "如有直播或視訊通話，請填寫連結",
+            "onlineLink": "線上連結",
+            "organizer": "主辦單位",
+            "organizerEmail": "主辦單位電子郵件",
+            "organizerWebsite": "主辦單位網站",
+            "label": "標籤",
+            "getTickets": "購票",
+            "link": "連結",
+            "googleAppleIcsOutlookAnd": "Google、Apple（.ics）、Outlook 和 Yahoo",
+            "addToCalendarButton": "加入行事曆按鈕"
+          },
+          "fileDownloadEditor": {
+            "files": "檔案",
+            "title": "標題",
+            "optionalEGDownloads": "選填，例如：下載",
+            "description": "說明",
+            "optional": "選填",
+            "label": "標籤",
+            "defaultsToTheFileName": "預設為檔案名稱"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "回覆內容會顯示在此頁面的「回覆」畫面。訪客的答案會與頁面一併儲存；請只詢問必要的資訊，並說明您會如何使用聯絡資料。",
+            "twoOptionsAreTheSame": "有兩個選項相同，請讓每個選項都不一樣。",
+            "oneOptionPerLineUp": "每行一個選項，最多 {max} 個。",
+            "options": "選項",
+            "type": "類型",
+            "checkboxText": "核取方塊文字",
+            "question": "問題",
+            "iAgreeToBeContacted": "我同意就我的意見回饋與我聯絡",
+            "whatDidYouThink": "您覺得如何？",
+            "helpText": "說明文字",
+            "longAnswer": "長文字回答",
+            "maxLength": "最大長度",
+            "placeholder": "預留文字",
+            "stars": "星級",
+            "labelAt0": "0 的標籤",
+            "labelAt10": "10 的標籤",
+            "checkboxesInsteadOfASingle": "以核取方塊取代單選",
+            "allowSeveralAnswers": "允許多個答案",
+            "required": "必填",
+            "title": "標題",
+            "intro": "簡介",
+            "addQuestion": "新增問題",
+            "questions": "問題",
+            "buttonLabel": "按鈕文字",
+            "thankYouMessage": "感謝訊息",
+            "npsLowDefault": "不太可能",
+            "npsHighDefault": "非常可能",
+            "optionN": "選項 {n}",
+            "fieldTypes": {
+              "text": "文字",
+              "email": "電子郵件",
+              "phone": "電話",
+              "stars": "星級評分",
+              "nps": "NPS（0–10）",
+              "choice": "選項",
+              "consent": "核取方塊"
+            }
+          },
+          "galleryEditor": {
+            "photos": "相片",
+            "title": "標題",
+            "optional": "選填",
+            "description": "說明",
+            "describeThePhotoForPeople": "為使用螢幕閱讀器的使用者描述這張相片。",
+            "altText": "替代文字",
+            "caption": "圖說",
+            "optionalShownFullScreen": "選填，全螢幕顯示",
+            "columns": "欄數",
+            "shape": "形狀",
+            "squareTiles": "方形圖塊",
+            "original": "原始比例"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "請新增封面圖片以使用此版面配置。",
+            "layout": "版面配置",
+            "optionalLikeEst2014Brooklyn": "選填，例如 Est. 2014 · Brooklyn。",
+            "smallLineAboveTheTitle": "標題上方的小字",
+            "nameOrTitle": "名稱或標題",
+            "titleSize": "標題大小",
+            "bio": "簡介",
+            "photoOrLogo": "相片或標誌",
+            "photoShape": "相片形狀",
+            "coverImage": "封面圖片",
+            "alignment": "對齊方式",
+            "regular": "標準",
+            "large": "大",
+            "extraLarge": "特大",
+            "circle": "圓形",
+            "rounded": "圓角",
+            "square": "方形",
+            "center": "置中",
+            "left": "靠左",
+            "layouts": {
+              "stack": "堆疊",
+              "hero": "文字疊在相片上",
+              "banner": "相片重疊的橫幅",
+              "split": "相片在文字旁"
+            },
+            "coverHints": {
+              "stack": "顯示在相片上方的寬版橫幅（3:1）。",
+              "hero": "文字會疊在照片上，並填滿頁面頂部。建議使用直式或正方形照片。",
+              "banner": "在頁面頂部滿版顯示，並漸層融入頁面。",
+              "split": "顯示在照片上方的寬版橫幅（3:1）。"
+            }
+          },
+          "hoursEditor": {
+            "mine": "我的",
+            "closed": "休息",
+            "to": "至",
+            "addHours": "新增時段",
+            "title": "標題",
+            "usedForTheOpenNow": "用於「營業中」標章。留空則隱藏。",
+            "timeZone": "時區",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "使用我的時區",
+            "openOnName": "{name}營業",
+            "copyHoursFromValue": "複製{value}的營業時間",
+            "sameAsTheDayBefore": "與前一天相同",
+            "nameOpens": "{name}開始營業",
+            "nameCloses": "{name}結束營業",
+            "removeTheseHours": "移除這些時段",
+            "note": "備註",
+            "optionalEGClosedOn": "選填，例如：國定假日休息"
+          },
+          "imageEditor": {
+            "image": "圖片",
+            "caption": "說明文字",
+            "optional": "選填",
+            "optionalOpenAPageWhen": "選填：點選圖片時開啟頁面。",
+            "link": "連結",
+            "shape": "形狀",
+            "roundedCorners": "圓角",
+            "original": "原始"
+          },
+          "linksEditor": {
+            "sectionTitle": "區塊標題",
+            "optional": "選填",
+            "addLink": "新增連結",
+            "label": "標籤",
+            "link": "連結",
+            "description": "說明",
+            "theTilesPicturePortrait4": "圖塊的圖片（直式 4:5；醒目顯示時為寬幅 2:1）。",
+            "optionalSquareImageShownAt": "選填的方形圖片，顯示在按鈕開頭。",
+            "thumbnail": "縮圖",
+            "highlightThisLink": "醒目顯示此連結",
+            "layout": "版面配置",
+            "tileStyle": "圖塊樣式",
+            "buttonStyle": "按鈕樣式",
+            "instagramYoutubeWhatsappAndOther": "Instagram、YouTube、WhatsApp 和其他知名網站會顯示各自的圖示。",
+            "showSiteIcons": "顯示網站圖示",
+            "list": "清單",
+            "gridOfTiles": "圖塊格狀",
+            "plain": "簡約",
+            "rows": "列",
+            "imageAndLabelNoCard": "圖片與標籤，無卡片",
+            "thinLinesBetweenLinksNo": "連結之間以細線分隔，無按鈕",
+            "linkN": "連結 {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "照片、標章、飲食資訊與過敏原",
+            "enterANumberLike12": "請輸入數字，例如 12.50",
+            "leaveEmptyToHideThe": "留空即可隱藏價格",
+            "price": "價格",
+            "name": "名稱",
+            "margheritaPizza": "瑪格麗特披薩",
+            "description": "說明",
+            "afterThePrice": "顯示於價格後方",
+            "priceNote": "價格備註",
+            "perGlass": "每杯",
+            "staysOnTheMenuMarked": "保留在菜單上，並標示為已售完",
+            "soldOut": "已售完",
+            "photo": "相片",
+            "badge": "標章",
+            "chefsPick": "主廚推薦",
+            "dietary": "飲食類型",
+            "allergens": "過敏原",
+            "title": "標題",
+            "menu": "菜單",
+            "currency": "幣別",
+            "style": "樣式",
+            "shortcutChipsAtTheTop": "菜單有 2 個以上區段時，在頂端顯示快速跳轉標籤",
+            "sectionShortcuts": "區段捷徑",
+            "addSection": "新增區段",
+            "sections": "區段",
+            "sectionName": "區段名稱",
+            "mains": "主餐",
+            "sectionDescription": "區段說明",
+            "addItem": "新增品項",
+            "items": "品項",
+            "allergenNoticeServiceChargeOpening": "過敏原提醒、服務費、營業時間…",
+            "footnote": "頁尾備註",
+            "cards": "卡片",
+            "classic": "經典",
+            "likeAPrintedMenuWith": "如同紙本菜單，品名與價格之間以點線相連",
+            "sectionN": "區段 {n}",
+            "itemN": "品項 {n}"
+          },
+          "menuWifiEditor": {
+            "title": "標題",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "網路名稱 (SSID)",
+            "security": "安全性",
+            "anyoneWhoOpensThisPage": "任何開啟此頁面的人都能看到密碼。",
+            "password": "密碼",
+            "theNetworkDoesntBroadcastIts": "此網路不會廣播其名稱",
+            "hiddenNetwork": "隱藏網路",
+            "note": "備註",
+            "askStaffIfYouCant": "無法連線時請詢問工作人員",
+            "showsWpaOrWepFor": "顯示 WPA 或 WEP，方便手動新增網路的訪客",
+            "showTheSecurityType": "顯示安全性類型",
+            "shortStepsForIphoneAnd": "以每位訪客的語言顯示 iPhone 與 Android 的簡短步驟",
+            "showHowToJoin": "顯示連線方式",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "無"
+          },
+          "paymentEditor": {
+            "heading": "標題",
+            "optionalEGWaysTo": "選填，例如：付款方式",
+            "buttonsSay": "按鈕文字",
+            "addPaymentMethod": "新增付款方式",
+            "method": "方式",
+            "yourPageInThePayment": "你在付款應用程式中的頁面。若只顯示詳細資料，請留空。",
+            "paymentLink": "付款連結",
+            "onePerLineLabelValue": "每行一筆。「標籤：值」格式的行會顯示標籤並複製值。",
+            "detailsToCopy": "要複製的詳細資料",
+            "nameShown": "顯示名稱",
+            "note": "備註",
+            "optional": "選填",
+            "shownUnderTheMethodsFor": "顯示在付款方式下方，例如款項的用途。",
+            "typeNames": {
+              "bank": "銀行轉帳",
+              "other": "其他"
+            },
+            "actionOptions": {
+              "pay": "使用…付款",
+              "donate": "使用…捐款",
+              "tip": "以…打賞"
+            }
+          },
+          "pdfEditor": {
+            "title": "標題",
+            "optionalEGOurMenu": "選填，例如：我們的菜單",
+            "description": "說明",
+            "optional": "選填",
+            "buttonText": "按鈕文字",
+            "openPdf": "開啟 PDF",
+            "onlyPdfsUploadedToQrdx": "只有上傳至 QRdx 的 PDF 會顯示在頁面上。其他網站的連結則透過按鈕開啟。",
+            "shownOnTabletsAndComputers": "在平板和電腦上顯示。手機會以全螢幕開啟 PDF。",
+            "showThePdfOnThe": "在頁面上顯示 PDF",
+            "downloadButton": "下載按鈕"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "此頁面的 QR 碼在這裡使用其短連結：GTIN 只會開啟您自己網域上的頁面，因此沒有人能冒用其他品牌的產品。",
+            "addTheProductsGtinAnd": "新增產品的 GTIN，發佈後，https://{customDomain}/01/&lt;GTIN&gt; 就會開啟此頁面。",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "發佈後會開啟此頁面，並計為其 QR 碼的一次掃描。請將此連結作為包裝上 QR 碼的內容。",
+            "nutrition": "營養標示",
+            "copyGs1DigitalLink": "複製 GS1 Digital Link",
+            "heading": "標題",
+            "optionalEGAboutThis": "選填，例如：關於此產品",
+            "theNumberUnderTheProducts": "產品條碼下方的數字：8、12、13 或 14 位數。",
+            "gtinBarcodeNumber": "GTIN（條碼號碼）",
+            "optional": "選填",
+            "showTheGtinOnThe": "在頁面上顯示 GTIN",
+            "addCertification": "新增認證",
+            "certificationsAndLabels": "認證與標章",
+            "label": "標籤",
+            "certifiedOrganic": "有機認證",
+            "lineBreaksAreKept": "會保留換行。",
+            "ingredientsOrMaterials": "成分或材料",
+            "containsAllergens": "含有過敏原",
+            "allergenNote": "過敏原備註",
+            "mayContainTracesOfPeanuts": "可能含有微量花生",
+            "valuesAre": "數值基準",
+            "per100G": "每 100 g",
+            "addNutrient": "新增營養素",
+            "nutrient": "營養素",
+            "protein": "蛋白質",
+            "amount": "含量",
+            "indentUnderTheRowAbove": "縮排於上一列之下",
+            "addSection": "新增區段",
+            "moreInformationOpensOnTap": "更多資訊（點選後展開）",
+            "title": "標題",
+            "careRecyclingOrigin": "保養、回收、產地…",
+            "text": "文字",
+            "moveTheCodeToA": "將 QR 碼移至自訂網域，也能透過 GS1 Digital Link（https://your-domain/01/'<'GTIN>）開啟此頁面。",
+            "gs1DigitalLinkCopied": "已複製 GS1 Digital Link",
+            "certificationN": "認證 {n}",
+            "nutrientN": "營養素 {n}",
+            "sectionN": "區段 {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "會顯示給每位訪客。包括 Google 在內的評論網站，都不允許只向給予高分的人顯示評論連結。",
+            "title": "標題",
+            "text": "文字",
+            "addReviewSite": "新增評論網站",
+            "reviewSites": "評論網站",
+            "site": "網站",
+            "reviewLink": "評論連結",
+            "buttonText": "按鈕文字",
+            "reviewUsOnGoogle": "在 Google 上評價我們",
+            "platformOther": "其他",
+            "reviewSite": "評論網站",
+            "platformHints": {
+              "google": "在 Google Business Profile 中選擇「索取評論」，並複製連結。",
+              "tripadvisor": "你的 Tripadvisor「撰寫評論」連結。",
+              "yelp": "你的 Yelp 商家頁面，或其「撰寫評論」連結。",
+              "facebook": "你的 Facebook 粉絲專頁的評論分頁。",
+              "trustpilot": "你的 Trustpilot 評論頁面（trustpilot.com/evaluate/…）。",
+              "other": "任何可供顧客留下評論的頁面。"
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "新增個人檔案",
+            "network": "社群網路",
+            "profileLink": "個人檔案連結",
+            "handle": "帳號名稱",
+            "yourname": "@你的名稱",
+            "style": "樣式",
+            "icons": "圖示",
+            "buttons": "按鈕",
+            "list": "清單"
+          },
+          "spacerEditor": {
+            "height": "高度"
+          },
+          "textEditor": {
+            "heading": "標題",
+            "lineBreaksAreKept": "會保留換行。",
+            "text": "文字",
+            "alignment": "對齊方式",
+            "size": "大小",
+            "showOnACard": "以卡片顯示",
+            "left": "靠左",
+            "center": "置中"
+          },
+          "timelineEditor": {
+            "heading": "標題",
+            "optionalEGExperience": "選填，例如：經歷",
+            "addEntry": "新增項目",
+            "when": "時間",
+            "n2021NowOr400": "2021 – 現在，或下午 4:00",
+            "title": "標題",
+            "seniorDesignerOrCeremony": "資深設計師，或典禮名稱",
+            "where": "地點",
+            "optionalACompanyASchool": "選填：公司、學校、場地",
+            "note": "備註",
+            "optional": "選填",
+            "entryN": "項目 {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "貼上 YouTube、Vimeo 或 Loom 的連結。影片只會在訪客點選播放時才載入。",
+            "videoLink": "影片連結",
+            "title": "標題",
+            "optional": "選填",
+            "shape": "形狀"
+          },
+          "videoFileEditor": {
+            "video": "影片",
+            "uploadsPlayEverywhereAsMp4": "上傳的影片會以 MP4（H.264）格式在各處播放。若要使用 YouTube、Vimeo 或 Loom，請使用「影片」區塊。",
+            "posterImage": "封面圖片",
+            "title": "標題",
+            "optional": "選填",
+            "description": "說明",
+            "shape": "形狀",
+            "playsMutedOnALoop": "頁面一開啟就靜音循環播放。",
+            "autoplay": "自動播放",
+            "notAVideoFile": "這是影片頁面，不是影片檔案。YouTube、Vimeo 或 Loom 請使用「影片」區塊。"
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "登陸頁面",
           "scan": "次掃描",
           "scans": "次掃描",
-          "usedOfLimit": "{used} / {limit}"
+          "usedOfLimit": "{used} / {limit}",
+          "statuses": {
+            "paused": "已暫停",
+            "archived": "已封存",
+            "disabled": "已停用"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "新增動態 QR 碼"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "已送達：HTTP {status, number}，耗時 {durationMs, number} 毫秒",
           "notDeliveredError": "未送達：{error}",
           "endpointDeleted": "端點已刪除"
+        },
+        "deliveryStatus": {
+          "pending": "待處理",
+          "succeeded": "已送達",
+          "failed": "失敗"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "第 {page, number} 頁，共 {pageCount, number} 頁",
         "newer": "較新",
         "older": "較舊"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# 天} other {# 天}}",
+        "rangeYears": "{years, plural, one {# 年} other {# 年}}",
+        "lastDaysUtc": "過去 {days, number} 天（UTC）",
+        "lastYearsUtc": "{years, plural, one {過去 1 年（UTC）} other {過去 # 年（UTC）}}",
+        "allCodesLastDays": "所有 QR 碼，過去 {days, number} 天",
+        "allCodesLastYears": "{years, plural, one {所有 QR 碼，過去 1 年} other {所有 QR 碼，過去 # 年}}",
+        "allCodesPerDayLastDays": "所有 QR 碼，每日，過去 {days, number} 天（UTC）",
+        "allCodesPerDayLastYears": "{years, plural, one {所有 QR 碼，每日，過去 1 年（UTC）} other {所有 QR 碼，每日，過去 # 年（UTC）}}",
+        "sinceTheCodeWasCreated": "自 QR 碼建立以來",
+        "sinceEachCodeWasCreated": "自每個 QR 碼建立以來",
+        "eachVisitorCountsOncePerDay": "每位訪客每天只計算一次",
+        "directNoReferrer": "直接造訪（無來源網頁）",
+        "devices": {
+          "mobile": "手機",
+          "tablet": "平板",
+          "desktop": "桌機",
+          "other": "其他"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "請求過多",
         "thisPageWasOpenedALot": "此頁面在短時間內被開啟太多次，請於一分鐘後再試。",
         "notFound": "找不到頁面",
-        "scanAnalytics": "{name}：掃描分析"
+        "scanAnalytics": "{name}：掃描分析",
+        "brandedTitle": "{brand}・{name} 掃描報告",
+        "brandedDescription": "{name} 的掃描次數，為 {brand} 製作。"
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "個人資料",
+        "consent": "讀取您的個人資料（姓名、電子郵件和大頭貼）"
+      },
+      "themesRead": {
+        "label": "主題",
+        "consent": "讀取您已儲存的 QR 碼主題"
+      },
+      "codesRead": {
+        "label": "讀取 QR 碼",
+        "consent": "讀取您的動態 QR 碼及其掃描分析"
+      },
+      "codesWrite": {
+        "label": "管理 QR 碼",
+        "consent": "建立、編輯和刪除您的動態 QR 碼，回報轉換，並管理 Webhook 訂閱"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "查看 QR 碼",
+          "consent": "查看您的動態 QR 碼、導向的目的地，以及被掃描的頻率"
+        },
+        "codesWrite": {
+          "label": "建立與變更 QR 碼",
+          "consent": "在您的工作區建立動態 QR 碼，並變更 QR 碼導向的目的地"
+        }
+      },
+      "fullAccess": "完整存取權限",
+      "readOnly": "唯讀"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "設計器",
       "title": "設計專屬 QR 碼",
       "description": "標誌、顏色、漸層、圖點樣式與邊框。可下載 PNG、SVG、PDF、EPS 或 TIFF。"
+    },
+    "statsReport": {
+      "scanReport": "掃描報告",
+      "scansOverTimePlacesAndDevices": "掃描次數的時間趨勢、地點與裝置",
+      "madeWithQrdx": "使用 QRdx 製作"
     }
   }
 }

@@ -2,6 +2,7 @@
 
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
+import { useTranslations } from "next-intl";
 import { useId, useMemo } from "react";
 import {
   FieldRow,
@@ -62,6 +63,7 @@ function convert(value: string, allDay: boolean, time: string): string {
 }
 
 export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.eventEditor");
   const set = (patch: Partial<EventProps>) => onChange({ ...value, ...patch });
   // A page saved under a retired name (Asia/Calcutta) shows the current one
   // (Asia/Kolkata): the same zone, so the page's times don't change.
@@ -73,13 +75,13 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
   return (
     <div className="space-y-4">
       <TextField
-        label="Event name"
+        label={t("eventName")}
         maxLength={120}
         onChange={(title) => set({ title })}
         value={value.title}
       />
       <TextField
-        label="Description"
+        label={t("description")}
         maxLength={2000}
         multiline
         onChange={(description) => set({ description })}
@@ -88,7 +90,7 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
       />
       <SwitchField
         checked={value.allDay}
-        label="All-day event"
+        label={t("allDayEvent")}
         onChange={(allDay) =>
           set({
             allDay,
@@ -100,16 +102,14 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
       <div className="grid gap-3 sm:grid-cols-2">
         <DateTimeField
           allDay={value.allDay}
-          label="Starts"
+          label={t("starts")}
           onChange={(start) => start && set({ start })}
           value={value.start}
         />
         <DateTimeField
           allDay={value.allDay}
-          hint={
-            value.allDay ? "Last day (optional)" : "Optional (default: 1 hour)"
-          }
-          label="Ends"
+          hint={value.allDay ? t("lastDayOptional") : t("optionalDefault1Hour")}
+          label={t("ends")}
           min={value.allDay ? value.start.slice(0, 10) : value.start}
           onChange={(end) => set({ end })}
           value={value.end}
@@ -117,9 +117,9 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
       </div>
       {!value.allDay && (
         <FieldRow
-          hint="Times are shown to visitors in this time zone."
+          hint={t("timesAreShownToVisitors")}
           htmlFor={zoneId}
-          label="Time zone"
+          label={t("timeZone")}
         >
           <div className="flex gap-2">
             <select
@@ -139,40 +139,40 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
                 className="shrink-0"
                 onClick={() => set({ timeZone: localZone })}
                 size="sm"
-                title={`Use ${localZone}`}
+                title={t("useLocalzone", { localZone })}
                 type="button"
                 variant="outline"
               >
-                Use mine
+                {t("useMine")}
               </Button>
             )}
           </div>
         </FieldRow>
       )}
       <TextField
-        label="Venue"
+        label={t("venue")}
         maxLength={120}
         onChange={(venue) => set({ venue })}
-        placeholder="The Grand Hall"
+        placeholder={t("theGrandHall")}
         value={value.venue}
       />
       <TextField
-        hint="Used for the map link and calendar entries."
-        label="Address"
+        hint={t("usedForTheMapLink")}
+        label={t("address")}
         maxLength={300}
         onChange={(address) => set({ address })}
-        placeholder="1 Main Street, Springfield"
+        placeholder={t("n1MainStreetSpringfield")}
         value={value.address}
       />
       <UrlField
-        hint="Livestream or video call, if any"
-        label="Online link"
+        hint={t("livestreamOrVideoCallIf")}
+        label={t("onlineLink")}
         onChange={(onlineUrl) => set({ onlineUrl })}
         value={value.onlineUrl}
       />
       <div className="grid gap-3 sm:grid-cols-2">
         <TextField
-          label="Organizer"
+          label={t("organizer")}
           maxLength={120}
           onChange={(organizer) => set({ organizer })}
           value={value.organizer}
@@ -180,7 +180,7 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
         <TextField
           autoComplete="email"
           inputMode="email"
-          label="Organizer email"
+          label={t("organizerEmail")}
           maxLength={254}
           onChange={(organizerEmail) => set({ organizerEmail })}
           type="email"
@@ -188,14 +188,14 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
         />
       </div>
       <UrlField
-        label="Organizer website"
+        label={t("organizerWebsite")}
         onChange={(organizerUrl) => set({ organizerUrl })}
         value={value.organizerUrl}
       />
       <div className="space-y-3 rounded-md border p-3">
-        <p className="text-xs font-medium">Button (optional)</p>
+        <p className="text-xs font-medium">{t("buttonOptional")}</p>
         <TextField
-          label="Label"
+          label={t("label")}
           maxLength={40}
           onChange={(label) =>
             set({
@@ -205,12 +205,12 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
                   : undefined,
             })
           }
-          placeholder="Get tickets"
+          placeholder={t("getTickets")}
           value={value.cta?.label}
         />
         <UrlField
           allowActions
-          label="Link"
+          label={t("link")}
           onChange={(url) =>
             set({
               cta:
@@ -224,8 +224,8 @@ export function EventEditor({ value, onChange }: BlockEditorProps<EventProps>) {
       </div>
       <SwitchField
         checked={value.showCalendar}
-        hint="Google, Apple (.ics), Outlook and Yahoo"
-        label="Add-to-calendar button"
+        hint={t("googleAppleIcsOutlookAnd")}
+        label={t("addToCalendarButton")}
         onChange={(showCalendar) => set({ showCalendar })}
       />
     </div>

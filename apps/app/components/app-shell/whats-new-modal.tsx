@@ -11,19 +11,20 @@ import {
 } from "@repo/design-system/components/ui/dialog";
 import useMediaQuery from "@repo/design-system/hooks/use-media-query";
 import { ArrowLeft2, ArrowRight2 } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { ChangelogPicture } from "@/components/changelog/changelog-picture";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { ChangelogItem } from "@/lib/changelog-feed";
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import { readingArrow } from "@/lib/i18n/reading-arrow";
 
-const DAY = new Intl.DateTimeFormat("en-US", {
+const DAY_OPTIONS: Intl.DateTimeFormatOptions = {
   month: "long",
   day: "numeric",
   year: "numeric",
   timeZone: "UTC",
-});
+};
 
 /**
  * One changelog entry in a dialog: its picture or clip, date and tags, title,
@@ -49,6 +50,7 @@ export function WhatsNewModal({
   /** Where focus goes back to when it closes */
   returnFocus: RefObject<HTMLElement | null>;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.shell.whatsNew");
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const index = slug ? items.findIndex((item) => item.slug === slug) : -1;
@@ -138,7 +140,9 @@ export function WhatsNewModal({
               <div className="px-5 pt-5 pb-6 sm:px-7 sm:pt-6 sm:pb-7">
                 <p className="text-muted-foreground flex flex-wrap items-center gap-x-1.5 text-xs">
                   <time dateTime={shown.date}>
-                    {DAY.format(new Date(`${shown.date}T00:00:00Z`))}
+                    {dateTimeFormat(locale, DAY_OPTIONS).format(
+                      new Date(`${shown.date}T00:00:00Z`),
+                    )}
                   </time>
                   {shown.version && (
                     <>

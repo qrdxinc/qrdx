@@ -3,7 +3,7 @@ import { formatNumber } from "@/app/(app)/dashboard/codes/_components/format";
 import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { PageSection } from "@/components/app-shell/page-section";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { cheapestPlanWith, getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import { getPreciseLocations, type PreciseLocationSummary } from "@/lib/scans";
@@ -44,6 +44,7 @@ export async function PreciseLocationsCard({
   since?: string;
   slug: string | null;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations(
     "app.dashboard.codes.preciseLocationsCard",
   );
@@ -98,8 +99,14 @@ export async function PreciseLocationsCard({
     body = (
       <div className="space-y-4">
         <div className="grid grid-cols-3 gap-4">
-          <Stat label={t("asked")} value={formatNumber(summary.asked)} />
-          <Stat label={t("shared")} value={formatNumber(summary.shared)} />
+          <Stat
+            label={t("asked")}
+            value={formatNumber(summary.asked, locale)}
+          />
+          <Stat
+            label={t("shared")}
+            value={formatNumber(summary.shared, locale)}
+          />
           <Stat
             label={t("allowed")}
             value={percent(summary.shared, summary.asked)}

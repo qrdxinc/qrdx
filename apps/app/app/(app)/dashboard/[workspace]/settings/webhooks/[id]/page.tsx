@@ -9,7 +9,6 @@ import { ListPagination } from "@/app/(app)/dashboard/_components/list-paginatio
 import { PageHeader } from "@/app/(app)/dashboard/_components/page-header";
 import { takePage } from "@/app/(app)/dashboard/_lib/list-paging";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { DELIVERY_STATUS_LABELS } from "@/app/(app)/dashboard/webhooks/_lib/format";
 import { DeliveriesTable } from "@/app/(app)/dashboard/webhooks/[id]/_components/deliveries-table";
 import { EndpointSecret } from "@/app/(app)/dashboard/webhooks/[id]/_components/endpoint-secret";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
@@ -61,6 +60,9 @@ export default async function WebhookDeliveriesPage({
 }: Props) {
   const t = await getAppTranslations("app.dashboard.settings.webhooks.page");
   const tp = await getAppTranslations("app.dashboard.paging");
+  const statusLabel = await getAppTranslations(
+    "app.dashboard.webhooks.deliveryStatus",
+  );
   const scope = await requireDashboardScope();
   const { workspace, id } = await params;
   const list = workspaceHref(workspace, "/settings/webhooks");
@@ -161,7 +163,7 @@ export default async function WebhookDeliveriesPage({
                 scroll={false}
                 key={filter}
               >
-                {filter === "all" ? t("all") : DELIVERY_STATUS_LABELS[filter]}
+                {filter === "all" ? t("all") : statusLabel(filter)}
               </Link>
             ))}
           </nav>

@@ -3,6 +3,7 @@
 import { cn } from "@repo/design-system/lib/utils";
 import { TableDocument } from "iconsax-reactjs";
 import type { ReactNode } from "react";
+import { dateTimeFormat, numberFormat } from "@/lib/i18n/intl-locale";
 import { getProvider, type ProviderId } from "@/lib/migrate/providers";
 
 /**
@@ -121,17 +122,17 @@ export function saveText(text: string, filename: string, type = "text/csv") {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export const formatCount = (value: number) =>
-  new Intl.NumberFormat("en-US").format(value);
+export const formatCount = (value: number, locale?: string) =>
+  numberFormat(locale).format(value);
 
-export function formatDay(value: string | null) {
+export function formatDay(value: string | null, locale?: string) {
   if (!value) return "—";
   const date = new Date(value);
   return Number.isNaN(date.getTime())
     ? "—"
-    : date.toLocaleDateString("en-US", {
+    : dateTimeFormat(locale, {
         month: "short",
         day: "numeric",
         year: "numeric",
-      });
+      }).format(date);
 }

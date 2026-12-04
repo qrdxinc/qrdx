@@ -39,7 +39,7 @@ import {
 } from "iconsax-reactjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   type DragEvent,
   useCallback,
@@ -56,6 +56,7 @@ import { PhoneFrame } from "@/components/mockups/phone-frame";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import { ViewOnlyNotice } from "@/components/workspaces/view-only";
 import { usePreviewCss } from "@/ee/white-label/editor";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import {
   type BlockEditorContext,
@@ -63,6 +64,7 @@ import {
   getBlock,
   parseLandingPageContent,
 } from "@/lib/landing/blocks";
+import { typeNameInSentence } from "@/lib/landing/page-type-name-shared";
 import {
   findSamples,
   removeSamples,
@@ -93,7 +95,10 @@ export interface PageEditorProps {
     id: string;
     title: string | null;
     version: number;
+    /** English, for analytics */
     typeLabel: string;
+    /** The type's name in the person's language (lib/landing/page-type-name.ts) */
+    typeName: string;
   };
   initialContent: LandingPageContent;
   /** The page's first QR code, null when none is linked */
@@ -279,6 +284,7 @@ export function PageEditor({
   neverPublished = false,
 }: PageEditorProps) {
   const t = useTranslations("app.dashboard.pages.pageEditor");
+  const locale = useLocale();
   const blockCopy = useBlockCopy();
   const inWorkspace = useWorkspaceHref();
   const router = useRouter();
@@ -712,11 +718,11 @@ export function PageEditor({
             <h1 className="truncate text-base font-semibold">
               {page.title ||
                 t("untitledTypelabel", {
-                  typeLabel: page.typeLabel.toLowerCase(),
+                  typeLabel: typeNameInSentence(page.typeName, locale),
                 })}
             </h1>
             <Badge className="hidden sm:inline-flex" variant="secondary">
-              {page.typeLabel}
+              {page.typeName}
             </Badge>
             <span className="text-muted-foreground hidden text-xs whitespace-nowrap sm:inline">
               {t("publishedVVersion", { version: String(version) })}
@@ -782,12 +788,12 @@ export function PageEditor({
             maxLength={100}
             onChange={(event) => setTitle(event.target.value)}
             placeholder={t("untitledTypelabel", {
-              typeLabel: page.typeLabel.toLowerCase(),
+              typeLabel: typeNameInSentence(page.typeName, locale),
             })}
             value={title}
           />
           <Badge className="hidden sm:inline-flex" variant="secondary">
-            {page.typeLabel}
+            {page.typeName}
           </Badge>
           <span
             aria-live="polite"
@@ -832,7 +838,7 @@ export function PageEditor({
         <div className="bg-muted flex flex-col gap-2 rounded-md p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <span>
             {t("youHaveUnpublishedChangesFrom", {
-              value: new Date(draft.savedAt).toLocaleString(),
+              value: new Date(draft.savedAt).toLocaleString(intlLocale(locale)),
             })}
           </span>
           <div className="flex gap-2">

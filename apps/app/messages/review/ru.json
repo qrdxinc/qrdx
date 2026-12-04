@@ -15531,6 +15531,30 @@
     "source": "697393c778b5",
     "status": "machine"
   },
+  "app.settings.developers.apiKeysSection.lastUsedDate": {
+    "source": "01c033196f66",
+    "status": "machine"
+  },
+  "app.settings.developers.apiKeysSection.neverUsed": {
+    "source": "24d3236c3ac4",
+    "status": "machine"
+  },
+  "app.settings.developers.apiKeysSection.expiredDate": {
+    "source": "5bdf3f58581c",
+    "status": "machine"
+  },
+  "app.settings.developers.apiKeysSection.expiresDate": {
+    "source": "4bd9e42fe2cf",
+    "status": "machine"
+  },
+  "app.settings.developers.apiKeysSection.byName": {
+    "source": "e4feaaa98320",
+    "status": "machine"
+  },
+  "app.settings.developers.apiKeysSection.aFormerMember": {
+    "source": "7d214e16b4e3",
+    "status": "machine"
+  },
   "app.settings.developers.appCredentials.credentials": {
     "source": "d48a617c7da5",
     "status": "machine"
@@ -15739,6 +15763,18 @@
     "source": "b39de3afa402",
     "status": "machine"
   },
+  "app.settings.developers.createApiKeyForm.issues.name": {
+    "source": "14d89bbb7522",
+    "status": "machine"
+  },
+  "app.settings.developers.createApiKeyForm.issues.nameTooLong": {
+    "source": "910ff32e466f",
+    "status": "machine"
+  },
+  "app.settings.developers.createApiKeyForm.issues.scopes": {
+    "source": "cb12f8b742e6",
+    "status": "machine"
+  },
   "app.settings.developers.developersView.oauthApps": {
     "source": "afff11a43d8f",
     "status": "machine"
@@ -15933,6 +15969,10 @@
   },
   "app.settings.developers.oauthAppForm.pasteAnHttpsLinkTo": {
     "source": "3fb426cd1cb4",
+    "status": "machine"
+  },
+  "app.settings.developers.oauthAppForm.checkTheForm": {
+    "source": "b39de3afa402",
     "status": "machine"
   },
   "app.settings.developers.oauthAppList.verified": {
@@ -17607,10 +17647,6 @@
     "source": "ab4896140fca",
     "status": "machine"
   },
-  "app.dashboard.analytics.page.allCodesPerDayLast": {
-    "source": "0a4292f71f06",
-    "status": "machine"
-  },
   "app.dashboard.analytics.page.topCodes": {
     "source": "49e39783efc8",
     "status": "machine"
@@ -17669,10 +17705,6 @@
   },
   "app.dashboard.analytics.page.uniqueVisitors": {
     "source": "a8edb2959cd6",
-    "status": "machine"
-  },
-  "app.dashboard.analytics.page.allCodesLastValue": {
-    "source": "e040ce92488a",
     "status": "machine"
   },
   "app.dashboard.analytics.page.topCountries": {
@@ -18903,6 +18935,10 @@
     "source": "d22245a34460",
     "status": "machine"
   },
+  "app.dashboard.codes.analyticsExtra.olderScansReplayed": {
+    "source": "3c0d30ad9972",
+    "status": "machine"
+  },
   "app.dashboard.codes.analyticsTab.exportCsv": {
     "source": "91f71c14c8d6",
     "status": "machine"
@@ -19149,6 +19185,14 @@
   },
   "app.dashboard.codes.changeTypeDialog.untitledTypelabel": {
     "source": "c7586deaa9ab",
+    "status": "machine"
+  },
+  "app.dashboard.codes.changeTypeDialog.scansNowOpenValue": {
+    "source": "e62e78524daa",
+    "status": "machine"
+  },
+  "app.dashboard.codes.changeTypeDialog.aPageThatWasDeleted": {
+    "source": "3c9843828640",
     "status": "machine"
   },
   "app.dashboard.codes.codeTabsNav.codeSections": {
@@ -20899,6 +20943,14 @@
     "source": "6b62bcc79bd7",
     "status": "machine"
   },
+  "app.dashboard.codes.codesCards.scanCount": {
+    "source": "1ca462d4b73e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesCards.sevenDaysShort": {
+    "source": "a7c742643c7c",
+    "status": "machine"
+  },
   "app.dashboard.codes.codesHeader.dynamicQrCodes": {
     "source": "2b420d3b2010",
     "status": "machine"
@@ -21325,6 +21377,30 @@
   },
   "app.dashboard.codes.codesToolbar.sorts.title": {
     "source": "ab217de6af59",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.statuses.active": {
+    "source": "92340695899b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.statuses.archived": {
+    "source": "bdb86505f806",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.statuses.trash": {
+    "source": "c560122ac470",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.types.link": {
+    "source": "7cf9a11fb623",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.types.page": {
+    "source": "7ad82d962d9e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codesToolbar.favorites": {
+    "source": "7a1f2a83aca9",
     "status": "machine"
   },
   "app.dashboard.codes.codesView.noDynamicQrCodesYet": {
@@ -22731,6 +22807,14 @@
     "source": "7efe08969ee4",
     "status": "machine"
   },
+  "app.dashboard.codes.scanSourceCard.sources.qr": {
+    "source": "fcdc4b3660a0",
+    "status": "machine"
+  },
+  "app.dashboard.codes.scanSourceCard.sources.nfc": {
+    "source": "3bce1f2bbfde",
+    "status": "machine"
+  },
   "app.dashboard.codes.shareStatsDialog.shareAnalytics": {
     "source": "68da54f8d186",
     "status": "machine"
@@ -22905,6 +22989,18 @@
   },
   "app.dashboard.codes.statusBadge.notStartedTitle": {
     "source": "fc0acedd516a",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.active": {
+    "source": "92340695899b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.archived": {
+    "source": "bdb86505f806",
+    "status": "machine"
+  },
+  "app.dashboard.codes.statusBadge.disabled": {
+    "source": "75081b593d15",
     "status": "machine"
   },
   "app.dashboard.codes.tagDialogs.color": {
@@ -24267,6 +24363,10 @@
     "source": "2008e0143bf7",
     "status": "machine"
   },
+  "app.dashboard.pages.pageEditor.pageTypeFallback": {
+    "source": "0a30a815d67d",
+    "status": "machine"
+  },
   "app.dashboard.pages.themeControls.savedThemes": {
     "source": "ea4937b0f00a",
     "status": "machine"
@@ -24517,6 +24617,18 @@
   },
   "app.dashboard.pages.fields.remove": {
     "source": "c3812fc4acb8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.fields.imageHint": {
+    "source": "f49d3a2b6994",
+    "status": "machine"
+  },
+  "app.dashboard.pages.fields.altTextHint": {
+    "source": "b6a563029186",
+    "status": "machine"
+  },
+  "app.dashboard.pages.fields.add": {
+    "source": "9fd728c66c9a",
     "status": "machine"
   },
   "app.dashboard.pages.unpublishedBar.notLiveYet": {
@@ -24833,6 +24945,1830 @@
   },
   "app.dashboard.pages.blockCopy.categories.layout": {
     "source": "a511909161e1",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.sectionTitle": {
+    "source": "13666ca7642b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.optionalEGVisitUs": {
+    "source": "ee75be6a723d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.placeName": {
+    "source": "eed2561a03ab",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.optionalEGCaféLuna": {
+    "source": "954e570446e4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.street": {
+    "source": "c666591df053",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.city": {
+    "source": "fc33f73246f4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.postalCode": {
+    "source": "ae53cea8228b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.stateRegion": {
+    "source": "7df75983e407",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.country": {
+    "source": "701d021d08c5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.note": {
+    "source": "d8da2c49df39",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.optionalEGEntranceOn": {
+    "source": "4b65fd3b2fce",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.embedsGoogleMapsWhichLoads": {
+    "source": "4e8484a0418b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.showAMap": {
+    "source": "81cedbe9ea58",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.addsAWazeButtonNext": {
+    "source": "a83bb6d2a5c0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.addressMapEditor.wazeButton": {
+    "source": "13f0e819f3dd",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.appName": {
+    "source": "e6ad39968537",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.appIcon": {
+    "source": "56244b12a992",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.appStoreLink": {
+    "source": "6c3dda18c1d2",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.googlePlayLink": {
+    "source": "4cb04c16373f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.shownFirstOnComputersAnd": {
+    "source": "f95f7cbeb5f9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.websiteOrWebApp": {
+    "source": "94b451637d0e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.websiteButtonLabel": {
+    "source": "02f7d853185a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.openInYourBrowser": {
+    "source": "75b8439f0d30",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.shownFirstOnIphone": {
+    "source": "073360e31cd2",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.shownFirstOnAndroid": {
+    "source": "dc3eae569966",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.appsEditor.notAStoreLink": {
+    "source": "072b0b1fd1c8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.tracks": {
+    "source": "88980154513d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.optionalEGNewEp": {
+    "source": "4fca4c044bfe",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.coverImage": {
+    "source": "b62cee9371b0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.trackTitle": {
+    "source": "99cfa2fe52a5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.artist": {
+    "source": "1d3981ba1e18",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.audioEditor.downloadButton": {
+    "source": "2c2354c7d80f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.label": {
+    "source": "0e66373f45dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.aWebLinkAnEmail": {
+    "source": "248a2a7bc673",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.link": {
+    "source": "a6a32dbc5618",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.style": {
+    "source": "7e744141b40e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.noteUnderTheButton": {
+    "source": "043ee9872cde",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.optionalEGOpensIn": {
+    "source": "7f517fcbb77a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.styles.filled": {
+    "source": "3a1bc53ffcdf",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.styles.outline": {
+    "source": "eabbf3abaf8d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.buttonEditor.styles.soft": {
+    "source": "5964d4672956",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.address": {
+    "source": "56ef8f20955f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.photo": {
+    "source": "d84eebada93e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.optionalWidePhotoAcrossThe": {
+    "source": "c7fc382f20dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.coverImage": {
+    "source": "b62cee9371b0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.firstName": {
+    "source": "702ef921ed1d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.lastName": {
+    "source": "7b4888049459",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.jobTitle": {
+    "source": "86db80a8096b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.company": {
+    "source": "de4743c87973",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.bio": {
+    "source": "3933b1802161",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.addPhone": {
+    "source": "cf095e4a7be3",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.phones": {
+    "source": "4fecd2e342a2",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.type": {
+    "source": "baaddf70fb5d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.number": {
+    "source": "bd82cf16699b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.reachableOnWhatsapp": {
+    "source": "f1acc85dcf91",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.addEmail": {
+    "source": "bfe6b5725f30",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.emails": {
+    "source": "373197624e9d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.nameExampleCom": {
+    "source": "7b17fb0bd173",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.website": {
+    "source": "b5a229ac8bec",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.street": {
+    "source": "c666591df053",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.city": {
+    "source": "fc33f73246f4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.postalCode": {
+    "source": "ae53cea8228b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.stateRegion": {
+    "source": "7df75983e407",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.country": {
+    "source": "701d021d08c5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.visitorsDownloadAVcardVcf": {
+    "source": "c14d3f101b50",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.saveContactButton": {
+    "source": "3276c6890075",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.shareButton": {
+    "source": "329af465a331",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.phoneKinds.mobile": {
+    "source": "cbaad3cf4a65",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.phoneKinds.work": {
+    "source": "104ab9213e28",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.phoneKinds.home": {
+    "source": "3a78695388b3",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.phoneKinds.fax": {
+    "source": "00d84ab46e63",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.phoneKinds.other": {
+    "source": "f97e9da0e3b8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.emailKinds.work": {
+    "source": "104ab9213e28",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.emailKinds.home": {
+    "source": "845f9286400f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.emailKinds.other": {
+    "source": "f97e9da0e3b8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.phoneN": {
+    "source": "b9ad8b6ac6ff",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.contactEditor.emailN": {
+    "source": "9a1cc789c446",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.buttonOptional": {
+    "source": "5fd199ea1d99",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.headline": {
+    "source": "c5f5a4c81575",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.n20OffYourNextOrder": {
+    "source": "270e04e956c4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.couponCode": {
+    "source": "db65f65e1f31",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.welcome20": {
+    "source": "05212e18a2da",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.barcode": {
+    "source": "a401f372102d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.n12DigitsTheCheckDigit": {
+    "source": "378e8646afa0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.leaveEmptyToEncodeThe": {
+    "source": "420145c0a45d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.barcodeValue": {
+    "source": "b3ecfe489337",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.validFrom": {
+    "source": "9a56d91b5571",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.validUntil": {
+    "source": "92cd054da773",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.termsAndConditions": {
+    "source": "c3e3a6edeaa5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.visitorsTapRedeemAtThe": {
+    "source": "25d9ab2ebdb5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.redeemButton": {
+    "source": "5408a9d6a861",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.label": {
+    "source": "0e66373f45dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.shopOnline": {
+    "source": "fe7d9bea91bb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.link": {
+    "source": "a6a32dbc5618",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.none": {
+    "source": "dc937b598926",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.code128": {
+    "source": "b13c454c965c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.couponEditor.ean13": {
+    "source": "74f5d6955a08",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.heading": {
+    "source": "b34f17f02ecf",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.addDetail": {
+    "source": "67d0ec06b008",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.label": {
+    "source": "0e66373f45dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.bedrooms": {
+    "source": "2477f3143d34",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.emptyDetailsAreHidden": {
+    "source": "3ddc5f70a44c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.value": {
+    "source": "8e37953d23da",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.layout": {
+    "source": "a511909161e1",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.list": {
+    "source": "6f202f54a7b2",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.tiles": {
+    "source": "4da22a362d38",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.detailsEditor.detailN": {
+    "source": "9762d81b657a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.dividerEditor.line": {
+    "source": "d7852cd0d245",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.dividerEditor.label": {
+    "source": "0e66373f45dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.dividerEditor.optionalEGFollowUs": {
+    "source": "a8625ef7656f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.dividerEditor.solid": {
+    "source": "b8b311b0f273",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.dividerEditor.dashed": {
+    "source": "2fe14adec27a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.dividerEditor.dotted": {
+    "source": "be454f3c8084",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.dividerEditor.ornament": {
+    "source": "b895389c41d0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.useMine": {
+    "source": "4c57a42dbbc8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.buttonOptional": {
+    "source": "5fd199ea1d99",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.eventName": {
+    "source": "25bc9efedfb7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.allDayEvent": {
+    "source": "bdb972a6429d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.starts": {
+    "source": "96dbedeca7df",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.lastDayOptional": {
+    "source": "a0e7dc89e678",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.optionalDefault1Hour": {
+    "source": "4ac2fc3c171b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.ends": {
+    "source": "e98982c9f2ba",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.timesAreShownToVisitors": {
+    "source": "ad49ed2fad7d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.timeZone": {
+    "source": "b9fe1464783e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.useLocalzone": {
+    "source": "570ad6b9c790",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.venue": {
+    "source": "aea1b15df626",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.theGrandHall": {
+    "source": "f40ac30631ca",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.usedForTheMapLink": {
+    "source": "4a8aa909baa7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.address": {
+    "source": "56ef8f20955f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.n1MainStreetSpringfield": {
+    "source": "32a15cfc5bc5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.livestreamOrVideoCallIf": {
+    "source": "d09e5b51403d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.onlineLink": {
+    "source": "2dc8829c2e52",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.organizer": {
+    "source": "715a9cc0c34c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.organizerEmail": {
+    "source": "8efe955bb085",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.organizerWebsite": {
+    "source": "863ad7ebe09a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.label": {
+    "source": "0e66373f45dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.getTickets": {
+    "source": "23ba83979848",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.link": {
+    "source": "a6a32dbc5618",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.googleAppleIcsOutlookAnd": {
+    "source": "e840705b9da4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.eventEditor.addToCalendarButton": {
+    "source": "4f8c737111bb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.fileDownloadEditor.files": {
+    "source": "abc7e9892806",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.fileDownloadEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.fileDownloadEditor.optionalEGDownloads": {
+    "source": "9ad215489416",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.fileDownloadEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.fileDownloadEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.fileDownloadEditor.label": {
+    "source": "0e66373f45dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.fileDownloadEditor.defaultsToTheFileName": {
+    "source": "db9eb269a4f4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.responsesAppearOnThisPages": {
+    "source": "b7560d19472a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.twoOptionsAreTheSame": {
+    "source": "b4a9ae7204c4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.oneOptionPerLineUp": {
+    "source": "ec24cdf11b0c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.options": {
+    "source": "d0db8b5e364b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.type": {
+    "source": "baaddf70fb5d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.checkboxText": {
+    "source": "37d70960c83f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.question": {
+    "source": "289aff12b042",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.iAgreeToBeContacted": {
+    "source": "7cf317191298",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.whatDidYouThink": {
+    "source": "17f2ab2d1358",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.helpText": {
+    "source": "c4cd2b5ad765",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.longAnswer": {
+    "source": "4027be79953b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.maxLength": {
+    "source": "49be2ab095c0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.placeholder": {
+    "source": "f4b24fed0274",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.stars": {
+    "source": "4e44daeed574",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.labelAt0": {
+    "source": "74fb38819f9a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.labelAt10": {
+    "source": "3be43a850065",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.checkboxesInsteadOfASingle": {
+    "source": "6eaa00edfe58",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.allowSeveralAnswers": {
+    "source": "2b3c94306c55",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.required": {
+    "source": "4850b174b713",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.intro": {
+    "source": "24601bcaae6e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.addQuestion": {
+    "source": "f9496b764efa",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.questions": {
+    "source": "9a72221a2747",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.buttonLabel": {
+    "source": "57a9536e074b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.thankYouMessage": {
+    "source": "83ae8301a449",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.npsLowDefault": {
+    "source": "16ed88eee439",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.npsHighDefault": {
+    "source": "d6dba7e2fce7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.optionN": {
+    "source": "51dc6cb0eabd",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.fieldTypes.text": {
+    "source": "71988c4d8e08",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.fieldTypes.email": {
+    "source": "969ccbd3cf63",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.fieldTypes.phone": {
+    "source": "63dceb8800b2",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.fieldTypes.stars": {
+    "source": "19998cd311d0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.fieldTypes.nps": {
+    "source": "bcebae1aa6ef",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.fieldTypes.choice": {
+    "source": "efa0389ac6fc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.formEditor.fieldTypes.consent": {
+    "source": "d103a1380b8c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.photos": {
+    "source": "5e3147ab51e0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.describeThePhotoForPeople": {
+    "source": "320e3a57e4e4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.altText": {
+    "source": "16f89824f56a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.caption": {
+    "source": "87d296ec9489",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.optionalShownFullScreen": {
+    "source": "512c6e8bcea8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.columns": {
+    "source": "53aade77cd69",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.shape": {
+    "source": "e0e492707f85",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.squareTiles": {
+    "source": "9bd1155f745c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.galleryEditor.original": {
+    "source": "88d759ea02ce",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.addACoverImageTo": {
+    "source": "1f015176d328",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.layout": {
+    "source": "a511909161e1",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.optionalLikeEst2014Brooklyn": {
+    "source": "3fdd1efa5317",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.smallLineAboveTheTitle": {
+    "source": "28d447a98010",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.nameOrTitle": {
+    "source": "f7b1852d76dd",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.titleSize": {
+    "source": "8808ac4f8c04",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.bio": {
+    "source": "3933b1802161",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.photoOrLogo": {
+    "source": "e8803da24827",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.photoShape": {
+    "source": "49f67c0931d4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.coverImage": {
+    "source": "b62cee9371b0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.alignment": {
+    "source": "9d597870c4b3",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.regular": {
+    "source": "b455784ab530",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.large": {
+    "source": "ab80540d98d2",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.extraLarge": {
+    "source": "cc16912b3b97",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.circle": {
+    "source": "b93d3bcecff5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.rounded": {
+    "source": "0a62cd800f27",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.square": {
+    "source": "c11092bc0861",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.center": {
+    "source": "d946067427e9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.left": {
+    "source": "58eb9032e3bb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.layouts.stack": {
+    "source": "c2fed746cc0e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.layouts.hero": {
+    "source": "ecdf3686ea81",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.layouts.banner": {
+    "source": "115d1e5692bc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.layouts.split": {
+    "source": "9ba918d467f0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.coverHints.stack": {
+    "source": "f0e1330ad444",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.coverHints.hero": {
+    "source": "5c1f0ed7cd16",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.coverHints.banner": {
+    "source": "7c5cdaa47fd1",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.headerEditor.coverHints.split": {
+    "source": "f0e1330ad444",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.mine": {
+    "source": "f57afb7d275a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.closed": {
+    "source": "c21ead0614e7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.to": {
+    "source": "663ea1bfffe5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.addHours": {
+    "source": "260f780d0116",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.usedForTheOpenNow": {
+    "source": "d93c6d0743d6",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.timeZone": {
+    "source": "b9fe1464783e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.europeBerlin": {
+    "source": "99f0b5e419f7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.useMyTimeZone": {
+    "source": "d9e444011c3e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.openOnName": {
+    "source": "970d415dd57c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.copyHoursFromValue": {
+    "source": "0f81a1891ea9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.sameAsTheDayBefore": {
+    "source": "3e49803a67fa",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.nameOpens": {
+    "source": "ac8e9c5565f7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.nameCloses": {
+    "source": "f4d3aff021f0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.removeTheseHours": {
+    "source": "36179fff380d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.note": {
+    "source": "d8da2c49df39",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.hoursEditor.optionalEGClosedOn": {
+    "source": "0633c32814ad",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.imageEditor.image": {
+    "source": "1aa4cb0bcca7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.imageEditor.caption": {
+    "source": "87d296ec9489",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.imageEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.imageEditor.optionalOpenAPageWhen": {
+    "source": "e4cec5f4935b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.imageEditor.link": {
+    "source": "a6a32dbc5618",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.imageEditor.shape": {
+    "source": "e0e492707f85",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.imageEditor.roundedCorners": {
+    "source": "80ed131a45e4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.imageEditor.original": {
+    "source": "88d759ea02ce",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.sectionTitle": {
+    "source": "13666ca7642b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.addLink": {
+    "source": "dfe9ca4d0f96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.label": {
+    "source": "0e66373f45dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.link": {
+    "source": "a6a32dbc5618",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.theTilesPicturePortrait4": {
+    "source": "ee620f55cb0d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.optionalSquareImageShownAt": {
+    "source": "f0561856d2a8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.thumbnail": {
+    "source": "f3fe2c93b34f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.highlightThisLink": {
+    "source": "0dd51172d895",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.layout": {
+    "source": "a511909161e1",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.tileStyle": {
+    "source": "3a6dfcbd17b5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.buttonStyle": {
+    "source": "49ec8edbb639",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.instagramYoutubeWhatsappAndOther": {
+    "source": "4e8f1f8f993d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.showSiteIcons": {
+    "source": "ee8247d20025",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.list": {
+    "source": "6f202f54a7b2",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.gridOfTiles": {
+    "source": "457649171090",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.plain": {
+    "source": "8b854ade2cd0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.rows": {
+    "source": "101f2ff3de22",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.imageAndLabelNoCard": {
+    "source": "8b38a6b3984f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.thinLinesBetweenLinksNo": {
+    "source": "c8cfcb1d844f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.linksEditor.linkN": {
+    "source": "8fbbf6ca04a7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.photoBadgeDietaryInfoAnd": {
+    "source": "10457629cc3c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.enterANumberLike12": {
+    "source": "0ebf014beedb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.leaveEmptyToHideThe": {
+    "source": "bac69b1527cb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.price": {
+    "source": "93c91c851e7a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.name": {
+    "source": "dcd1d5223f73",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.margheritaPizza": {
+    "source": "3f75ae3f7296",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.afterThePrice": {
+    "source": "837cf1bc3033",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.priceNote": {
+    "source": "5e64f347cc44",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.perGlass": {
+    "source": "b5262851c10b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.staysOnTheMenuMarked": {
+    "source": "b00d52df44a0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.soldOut": {
+    "source": "1a27eedbc636",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.photo": {
+    "source": "d84eebada93e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.badge": {
+    "source": "002474e36821",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.chefsPick": {
+    "source": "d541704077c1",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.dietary": {
+    "source": "de198b8188f6",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.allergens": {
+    "source": "7e0b7dfcdbd9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.menu": {
+    "source": "99af6606ff9d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.currency": {
+    "source": "3ac1a9ec4fa7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.style": {
+    "source": "7e744141b40e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.shortcutChipsAtTheTop": {
+    "source": "c0393a81e07c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.sectionShortcuts": {
+    "source": "e71c3cd881d6",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.addSection": {
+    "source": "7c3690997f72",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.sections": {
+    "source": "9bae918add9a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.sectionName": {
+    "source": "7c0faddce9a7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.mains": {
+    "source": "fbd09a6ba132",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.sectionDescription": {
+    "source": "12b916610982",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.addItem": {
+    "source": "d1a0b329a72b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.items": {
+    "source": "fb8e7a1a3cb7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.allergenNoticeServiceChargeOpening": {
+    "source": "a93e45ec4255",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.footnote": {
+    "source": "aa8885bcba3b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.cards": {
+    "source": "a52fcbbc3364",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.classic": {
+    "source": "ae25d6481fc1",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.likeAPrintedMenuWith": {
+    "source": "bb8544d6e2a4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.sectionN": {
+    "source": "5a12504c90c5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuEditor.itemN": {
+    "source": "446bc9b826d4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.wiFi": {
+    "source": "337253f2e8d4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.networkNameSsid": {
+    "source": "37633ce42ea6",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.security": {
+    "source": "8f6fb4eb7f42",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.anyoneWhoOpensThisPage": {
+    "source": "717f63a20554",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.password": {
+    "source": "e7cf3ef4f17c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.theNetworkDoesntBroadcastIts": {
+    "source": "257cc589fc53",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.hiddenNetwork": {
+    "source": "366763cbc9fd",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.note": {
+    "source": "d8da2c49df39",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.askStaffIfYouCant": {
+    "source": "3818259137b4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.showsWpaOrWepFor": {
+    "source": "f14ac98e4499",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.showTheSecurityType": {
+    "source": "01eac72a5951",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.shortStepsForIphoneAnd": {
+    "source": "8e3db0a2aad0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.showHowToJoin": {
+    "source": "ce57a09224dd",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.wpaWpa2Wpa3": {
+    "source": "a4d75f9c47c7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.menuWifiEditor.none": {
+    "source": "dc937b598926",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.heading": {
+    "source": "b34f17f02ecf",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.optionalEGWaysTo": {
+    "source": "f0c33e515513",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.buttonsSay": {
+    "source": "f6675d67e8b8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.addPaymentMethod": {
+    "source": "5ac8ccf9111c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.method": {
+    "source": "52a0f9b65b27",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.yourPageInThePayment": {
+    "source": "2ffcf929dc12",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.paymentLink": {
+    "source": "7f3bd7d2270b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.onePerLineLabelValue": {
+    "source": "5cffef2528cc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.detailsToCopy": {
+    "source": "d22d59aaa861",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.nameShown": {
+    "source": "83b7f8e9f0b6",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.note": {
+    "source": "d8da2c49df39",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.shownUnderTheMethodsFor": {
+    "source": "c1a3df22edd5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.typeNames.bank": {
+    "source": "d69d587c8165",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.typeNames.other": {
+    "source": "f97e9da0e3b8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.actionOptions.pay": {
+    "source": "ee0ccd1cfab5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.actionOptions.donate": {
+    "source": "a1241b832dc7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.paymentEditor.actionOptions.tip": {
+    "source": "4c75496f5652",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.optionalEGOurMenu": {
+    "source": "3b18448a0f3a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.buttonText": {
+    "source": "ec208ead74fa",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.openPdf": {
+    "source": "5b1034791ef9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.onlyPdfsUploadedToQrdx": {
+    "source": "738544a1ef32",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.shownOnTabletsAndComputers": {
+    "source": "a9e0c37ffb32",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.showThePdfOnThe": {
+    "source": "bb23e945ae68",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.pdfEditor.downloadButton": {
+    "source": "2c2354c7d80f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.hereThisPagesQrCode": {
+    "source": "10234eda11c5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.addTheProductsGtinAnd": {
+    "source": "faeb7a958756",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.gs1DigitalLink": {
+    "source": "52a1ca9d80e6",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.opensThisPageOncePublished": {
+    "source": "4f318b90d083",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.nutrition": {
+    "source": "7ab78b7058dd",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.copyGs1DigitalLink": {
+    "source": "855298d70851",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.heading": {
+    "source": "b34f17f02ecf",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.optionalEGAboutThis": {
+    "source": "f20cfc55a38a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.theNumberUnderTheProducts": {
+    "source": "9df2ce6fa177",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.gtinBarcodeNumber": {
+    "source": "5ed3fca703ce",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.showTheGtinOnThe": {
+    "source": "cf3811b89034",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.addCertification": {
+    "source": "5fec0dc796ec",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.certificationsAndLabels": {
+    "source": "3fb0742a4153",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.label": {
+    "source": "0e66373f45dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.certifiedOrganic": {
+    "source": "3b361a1034c5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.lineBreaksAreKept": {
+    "source": "e9845f61acfb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.ingredientsOrMaterials": {
+    "source": "521a1626788f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.containsAllergens": {
+    "source": "71f728c80bf0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.allergenNote": {
+    "source": "b30f88118d2c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.mayContainTracesOfPeanuts": {
+    "source": "2a79b8efce52",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.valuesAre": {
+    "source": "82c21eeba553",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.per100G": {
+    "source": "96950f42745f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.addNutrient": {
+    "source": "b5f6e458c5fa",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.nutrient": {
+    "source": "b814f6552109",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.protein": {
+    "source": "92a31f1de3df",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.amount": {
+    "source": "49e96d7cdf58",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.indentUnderTheRowAbove": {
+    "source": "c172bdefd0b0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.addSection": {
+    "source": "7c3690997f72",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.moreInformationOpensOnTap": {
+    "source": "196c9abfe0f6",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.careRecyclingOrigin": {
+    "source": "11ae5b29010c",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.text": {
+    "source": "71988c4d8e08",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.moveTheCodeToA": {
+    "source": "325645462dac",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.gs1DigitalLinkCopied": {
+    "source": "75c6e6a962c0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.certificationN": {
+    "source": "97c0f8b7d1c3",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.nutrientN": {
+    "source": "95597efcb17d",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.productEditor.sectionN": {
+    "source": "5a12504c90c5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.shownToEveryVisitorReview": {
+    "source": "e70c26cdfef9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.text": {
+    "source": "71988c4d8e08",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.addReviewSite": {
+    "source": "c02f8c20b057",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.reviewSites": {
+    "source": "c2a957227568",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.site": {
+    "source": "fa7955814e32",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.reviewLink": {
+    "source": "c8adda18106e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.buttonText": {
+    "source": "ec208ead74fa",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.reviewUsOnGoogle": {
+    "source": "0b4babbb5e62",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.platformOther": {
+    "source": "f97e9da0e3b8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.reviewSite": {
+    "source": "c6c5f64ea52f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.platformHints.google": {
+    "source": "798ea829458b",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.platformHints.tripadvisor": {
+    "source": "82eeaaa4e2f9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.platformHints.yelp": {
+    "source": "4604d0c9e574",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.platformHints.facebook": {
+    "source": "42435e25e0c7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.platformHints.trustpilot": {
+    "source": "fed0aa19e5c8",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.ratingEditor.platformHints.other": {
+    "source": "08802e07ac00",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.addProfile": {
+    "source": "f964be7d8a96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.network": {
+    "source": "1744b96470b5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.profileLink": {
+    "source": "bdb5518e8c0f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.handle": {
+    "source": "fa04ae3d5198",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.yourname": {
+    "source": "90d48ef59ea9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.style": {
+    "source": "7e744141b40e",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.icons": {
+    "source": "eae96e02bbc4",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.buttons": {
+    "source": "d452583a74d0",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.socialsEditor.list": {
+    "source": "6f202f54a7b2",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.spacerEditor.height": {
+    "source": "bfe2eca40179",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.textEditor.heading": {
+    "source": "b34f17f02ecf",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.textEditor.lineBreaksAreKept": {
+    "source": "e9845f61acfb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.textEditor.text": {
+    "source": "71988c4d8e08",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.textEditor.alignment": {
+    "source": "9d597870c4b3",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.textEditor.size": {
+    "source": "1af851907331",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.textEditor.showOnACard": {
+    "source": "712b6d88892a",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.textEditor.left": {
+    "source": "58eb9032e3bb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.textEditor.center": {
+    "source": "d946067427e9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.heading": {
+    "source": "b34f17f02ecf",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.optionalEGExperience": {
+    "source": "208254be97ec",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.addEntry": {
+    "source": "dd3db6ac0dfb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.when": {
+    "source": "cf9c7aa24a26",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.n2021NowOr400": {
+    "source": "9e6955082410",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.seniorDesignerOrCeremony": {
+    "source": "12db113446e7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.where": {
+    "source": "1daaa38f33cd",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.optionalACompanyASchool": {
+    "source": "4f33929aa5e6",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.note": {
+    "source": "d8da2c49df39",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.timelineEditor.entryN": {
+    "source": "d12dff351bb5",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoEmbedEditor.pasteTheLinkFromYoutube": {
+    "source": "94ec043d8fe9",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoEmbedEditor.videoLink": {
+    "source": "1569cde90525",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoEmbedEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoEmbedEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoEmbedEditor.shape": {
+    "source": "e0e492707f85",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.video": {
+    "source": "d534be829e32",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.uploadsPlayEverywhereAsMp4": {
+    "source": "89e236adc364",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.posterImage": {
+    "source": "d76552156568",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.optional": {
+    "source": "59be71333c96",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.shape": {
+    "source": "e0e492707f85",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.playsMutedOnALoop": {
+    "source": "aad82b83a1dc",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.autoplay": {
+    "source": "892aead95750",
+    "status": "machine"
+  },
+  "app.dashboard.pages.blockEditors.videoFileEditor.notAVideoFile": {
+    "source": "c7c640a0a0bd",
     "status": "machine"
   },
   "app.dashboard.settings.clients.page.theClientPortalIsntAvailable": {
@@ -25749,6 +27685,18 @@
   },
   "app.dashboard.home.homeView.usedOfLimit": {
     "source": "e191398f9241",
+    "status": "machine"
+  },
+  "app.dashboard.home.homeView.statuses.paused": {
+    "source": "e159b06187d3",
+    "status": "machine"
+  },
+  "app.dashboard.home.homeView.statuses.archived": {
+    "source": "bdb86505f806",
+    "status": "machine"
+  },
+  "app.dashboard.home.homeView.statuses.disabled": {
+    "source": "75081b593d15",
     "status": "machine"
   },
   "app.dashboard.home.newCodeButton.newDynamicCode": {
@@ -26859,6 +28807,18 @@
     "source": "a952db8672b8",
     "status": "machine"
   },
+  "app.dashboard.webhooks.deliveryStatus.pending": {
+    "source": "331551b0de41",
+    "status": "machine"
+  },
+  "app.dashboard.webhooks.deliveryStatus.succeeded": {
+    "source": "906115657390",
+    "status": "machine"
+  },
+  "app.dashboard.webhooks.deliveryStatus.failed": {
+    "source": "031a8f0f659d",
+    "status": "machine"
+  },
   "app.dashboard.paging.navigation": {
     "source": "7b3f674b625e",
     "status": "machine"
@@ -26893,6 +28853,70 @@
   },
   "app.dashboard.paging.older": {
     "source": "03281c889c28",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.rangeDays": {
+    "source": "0096f49edf5f",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.rangeYears": {
+    "source": "c4229bbc0986",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.lastDaysUtc": {
+    "source": "5a0fb4ec995d",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.lastYearsUtc": {
+    "source": "2d381aafd619",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.allCodesLastDays": {
+    "source": "182de9fb37cc",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.allCodesLastYears": {
+    "source": "6f7dfd77a9a8",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.allCodesPerDayLastDays": {
+    "source": "ac743509a496",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.allCodesPerDayLastYears": {
+    "source": "26316cc11431",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.sinceTheCodeWasCreated": {
+    "source": "982bde52c563",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.sinceEachCodeWasCreated": {
+    "source": "0e6e0f038d91",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.eachVisitorCountsOncePerDay": {
+    "source": "afc3122ee06f",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.directNoReferrer": {
+    "source": "05cdfccce736",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.devices.mobile": {
+    "source": "cbaad3cf4a65",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.devices.tablet": {
+    "source": "e34a879c8b8b",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.devices.desktop": {
+    "source": "9bd88f2485ac",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.devices.other": {
+    "source": "f97e9da0e3b8",
     "status": "machine"
   },
   "app.shell.pastDueBanner.title": {
@@ -28189,6 +30213,70 @@
   },
   "app.publicStats.page.scanAnalytics": {
     "source": "59414bfed92f",
+    "status": "machine"
+  },
+  "app.publicStats.page.brandedTitle": {
+    "source": "af41f944e7cd",
+    "status": "machine"
+  },
+  "app.publicStats.page.brandedDescription": {
+    "source": "7b7ae3f7e60a",
+    "status": "machine"
+  },
+  "app.oauthScopes.profileRead.label": {
+    "source": "d696a35bdd18",
+    "status": "machine"
+  },
+  "app.oauthScopes.profileRead.consent": {
+    "source": "e133a954f440",
+    "status": "machine"
+  },
+  "app.oauthScopes.themesRead.label": {
+    "source": "43ae3265b99f",
+    "status": "machine"
+  },
+  "app.oauthScopes.themesRead.consent": {
+    "source": "2cd9b179079e",
+    "status": "machine"
+  },
+  "app.oauthScopes.codesRead.label": {
+    "source": "8069e072259a",
+    "status": "machine"
+  },
+  "app.oauthScopes.codesRead.consent": {
+    "source": "bd2b2dd87125",
+    "status": "machine"
+  },
+  "app.oauthScopes.codesWrite.label": {
+    "source": "193210d36452",
+    "status": "machine"
+  },
+  "app.oauthScopes.codesWrite.consent": {
+    "source": "b221fd34f1e3",
+    "status": "machine"
+  },
+  "app.oauthScopes.mcp.codesRead.label": {
+    "source": "3ffe92e6dd01",
+    "status": "machine"
+  },
+  "app.oauthScopes.mcp.codesRead.consent": {
+    "source": "2ac1fb415d1b",
+    "status": "machine"
+  },
+  "app.oauthScopes.mcp.codesWrite.label": {
+    "source": "285037c6e0f1",
+    "status": "machine"
+  },
+  "app.oauthScopes.mcp.codesWrite.consent": {
+    "source": "47bf291ccc86",
+    "status": "machine"
+  },
+  "app.oauthScopes.fullAccess": {
+    "source": "f19611c61ca5",
+    "status": "machine"
+  },
+  "app.oauthScopes.readOnly": {
+    "source": "8ac767353080",
     "status": "machine"
   },
   "workspaceActions.shared.workspaceNotFound": {
@@ -32429,6 +34517,18 @@
   },
   "ogImages.playground.description": {
     "source": "9eb26b54c2dc",
+    "status": "machine"
+  },
+  "ogImages.statsReport.scanReport": {
+    "source": "2e3cf9b62305",
+    "status": "machine"
+  },
+  "ogImages.statsReport.scansOverTimePlacesAndDevices": {
+    "source": "d29461643b40",
+    "status": "machine"
+  },
+  "ogImages.statsReport.madeWithQrdx": {
+    "source": "fe75f54e21c5",
     "status": "machine"
   }
 }

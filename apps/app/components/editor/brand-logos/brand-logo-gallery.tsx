@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 // The "Brand logos" gallery: every Simple Icons brand as a QR logo. Loaded
 // only when someone opens it (next/dynamic in logo-controls.tsx), and it
@@ -35,6 +35,7 @@ import {
   logoMarkerOf,
   parseBrandLogoRef,
 } from "@/lib/brand-logos/svg";
+import { formatCount } from "@/lib/format-count";
 import { soundEvent } from "@/lib/sound/emit";
 import { type BrandEntry, rankBrands, toBrandEntry } from "./search";
 
@@ -112,6 +113,7 @@ export function BrandLogoGallery({
   hasPlate,
   onPick,
 }: BrandLogoGalleryProps) {
+  const locale = useLocale();
   const t = useTranslations("editor.brandLogos.brandLogoGallery");
   const [index, setIndex] = React.useState<BrandIndex | null>(null);
   const [failed, setFailed] = React.useState(false);
@@ -215,7 +217,7 @@ export function BrandLogoGallery({
               <ResponsiveDialogDescription className="mt-1 text-xs">
                 {index
                   ? t("valueBrandsFromSimpleIcons", {
-                      value: index.brands.length.toLocaleString("en-US"),
+                      value: formatCount(index.brands.length, locale),
                     })
                   : t("brandsFromSimpleIconsEach")}
               </ResponsiveDialogDescription>
@@ -305,7 +307,7 @@ export function BrandLogoGallery({
                     {results.length === 1
                       ? t("n1Brand")
                       : t("valueBrands", {
-                          value: results.length.toLocaleString("en-US"),
+                          value: formatCount(results.length, locale),
                         })}
                   </h3>
                   <BrandGrid>{results.slice(0, shown).map(tile)}</BrandGrid>

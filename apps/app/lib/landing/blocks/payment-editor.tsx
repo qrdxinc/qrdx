@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { newItemId } from "@/components/landing/block-kit";
 import {
@@ -11,7 +12,6 @@ import {
 import type { BlockEditorProps } from "../registry";
 import {
   MAX_PAYMENT_METHODS,
-  PAYMENT_ACTION_LABELS,
   PAYMENT_ACTIONS,
   PAYMENT_TYPE_HINTS,
   PAYMENT_TYPE_LABELS,
@@ -20,37 +20,42 @@ import {
   type PaymentProps,
 } from "./payment-schema";
 
-const TYPE_OPTIONS = PAYMENT_TYPES.map((type) => ({
-  value: type,
-  label: PAYMENT_TYPE_LABELS[type],
-}));
-
 export function PaymentEditor({
   value,
   onChange,
 }: BlockEditorProps<PaymentProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.paymentEditor");
+  // Brand names stay as they are; "Bank transfer" and "Other" are QRdx's.
+  const typeName = (type: PaymentMethod["type"]) =>
+    type === "bank" || type === "other"
+      ? t(`typeNames.${type}`)
+      : PAYMENT_TYPE_LABELS[type];
+  const typeOptions = PAYMENT_TYPES.map((type) => ({
+    value: type,
+    label: typeName(type),
+  }));
   const set = (patch: Partial<PaymentProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Heading"
+        label={t("heading")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional, e.g. Ways to pay"
+        placeholder={t("optionalEGWaysTo")}
         value={value.title}
       />
       <ChoiceField
-        label="Buttons say"
+        label={t("buttonsSay")}
         onChange={(action) => set({ action })}
         options={PAYMENT_ACTIONS.map((action) => ({
           value: action,
-          label: `${PAYMENT_ACTION_LABELS[action]} with…`,
+          label: t(`actionOptions.${action}`),
         }))}
         value={value.action}
       />
       <ListEditor<PaymentMethod>
-        addLabel="Add payment method"
+        addLabel={t("addPaymentMethod")}
         create={() => ({
           id: newItemId(),
           type: "paypal",
@@ -59,7 +64,7 @@ export function PaymentEditor({
           details: "",
           note: "",
         })}
-        itemLabel={(item) => item.label || PAYMENT_TYPE_LABELS[item.type]}
+        itemLabel={(item) => item.label || typeName(item.type)}
         items={value.methods}
         max={MAX_PAYMENT_METHODS}
         onChange={(methods) => set({ methods })}
@@ -68,23 +73,21 @@ export function PaymentEditor({
           return (
             <>
               <SelectField
-                label="Method"
+                label={t("method")}
                 onChange={(type) => update({ type })}
-                options={TYPE_OPTIONS}
+                options={typeOptions}
                 value={item.type}
               />
               <UrlField
-                hint="Your page in the payment app. Leave empty for details only."
-                label="Payment link"
+                hint={t("yourPageInThePayment")}
+                label={t("paymentLink")}
                 onChange={(url) => update({ url })}
                 placeholder={hints.url || "https://"}
                 value={item.url}
               />
               <TextField
-                hint={
-                  'One per line. "Label: value" lines show the label and copy the value.'
-                }
-                label="Details to copy"
+                hint={t("onePerLineLabelValue")}
+                label={t("detailsToCopy")}
                 maxLength={600}
                 multiline
                 onChange={(details) => update({ details })}
@@ -94,17 +97,17 @@ export function PaymentEditor({
               />
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextField
-                  label="Name shown"
+                  label={t("nameShown")}
                   maxLength={60}
                   onChange={(label) => update({ label })}
-                  placeholder={PAYMENT_TYPE_LABELS[item.type]}
+                  placeholder={typeName(item.type)}
                   value={item.label}
                 />
                 <TextField
-                  label="Note"
+                  label={t("note")}
                   maxLength={160}
                   onChange={(note) => update({ note })}
-                  placeholder="Optional"
+                  placeholder={t("optional")}
                   value={item.note}
                 />
               </div>
@@ -113,8 +116,8 @@ export function PaymentEditor({
         }}
       />
       <TextField
-        hint="Shown under the methods, for example what the money is for."
-        label="Note"
+        hint={t("shownUnderTheMethodsFor")}
+        label={t("note")}
         maxLength={500}
         multiline
         onChange={(note) => set({ note })}

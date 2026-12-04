@@ -11,7 +11,7 @@ import {
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { ImportWizard } from "@/app/(app)/dashboard/codes/import/_components/import-wizard";
 import { formatCount } from "@/lib/format-count";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { plansWith } from "@/lib/plans";
 import { workspaceHref } from "@/lib/workspace-paths";
 
@@ -28,6 +28,7 @@ export default async function ImportCodesPage({
 }: {
   params: Promise<{ workspace: string }>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.codes.import.page");
   const [scope, { workspace }] = await Promise.all([
     requireDashboardScope(),
@@ -46,7 +47,7 @@ export default async function ImportCodesPage({
       </Button>
       <PageHeader
         description={t("createUpToMaxImport", {
-          MAX_IMPORT_ROWS: formatCount(MAX_IMPORT_ROWS),
+          MAX_IMPORT_ROWS: formatCount(MAX_IMPORT_ROWS, locale),
         })}
         title={t("importCodesFromCsv")}
       />

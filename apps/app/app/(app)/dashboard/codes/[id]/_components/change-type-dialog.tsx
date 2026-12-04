@@ -46,11 +46,13 @@ import {
 import { codeOptionCopy } from "@/app/(app)/dashboard/codes/_lib/code-options";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { useAvailability } from "@/components/availability-provider";
+import { useBlockCopy } from "@/components/landing/editor/block-copy";
 import { InlineLimit } from "@/components/limits/inline-limit";
 import { useShowLimit } from "@/components/limits/limit-dialog";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import type { Translator } from "@/lib/i18n/translator";
 import { offeredPageTypes } from "@/lib/landing/file-page-types";
+import { typeNameInSentence } from "@/lib/landing/page-type-name-shared";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { soundEvent } from "@/lib/sound/emit";
 
@@ -65,9 +67,12 @@ type CodeOptionsList = CodeTypeOptions["inactiveAfterSwitch"];
 const pageName = (
   page: { title: string | null; typeLabel: string },
   t: Translator<"app.dashboard.codes.changeTypeDialog">,
+  locale: string,
 ) =>
   page.title?.trim() ||
-  t("untitledTypelabel", { typeLabel: page.typeLabel.toLowerCase() });
+  t("untitledTypelabel", {
+    typeLabel: typeNameInSentence(page.typeLabel, locale),
+  });
 
 /** Options a switch leaves saved but unused, in one sentence. */
 function InactiveNote({
@@ -103,6 +108,7 @@ function PageRow({
   onClick: () => void;
 }) {
   const t = useTranslations("app.dashboard.codes.changeTypeDialog");
+  const locale = useLocale();
   return (
     <button
       className="hover:bg-muted/60 focus-visible:ring-ring/50 flex w-full items-center gap-3 rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-[3px]"
@@ -114,7 +120,7 @@ function PageRow({
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium">
-          {pageName(page, t)}
+          {pageName(page, t, locale)}
         </span>
         <span className="text-muted-foreground block text-xs">
           {t("typelabelPageThisCodeOpened", { typeLabel: page.typeLabel })}
@@ -139,6 +145,8 @@ export function ChangeTypeDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const t = useTranslations("app.dashboard.codes.changeTypeDialog");
+  const locale = useLocale();
+  const blockCopy = useBlockCopy();
   const router = useRouter();
   const inWorkspace = useWorkspaceHref();
   const fileStorage = useAvailability().has("fileStorage");
@@ -159,7 +167,7 @@ export function ChangeTypeDialog({
     setError(null);
     setLoadError(null);
     let cancelled = false;
-    getCodeTypeOptions({ id: code.id }).then((result) => {
+    getCodeTypeOptions({ id: code.id, locale }).then((result) => {
       if (cancelled) return;
       if (!result.success) {
         setLoadError(result.error.message);
@@ -171,7 +179,7 @@ export function ChangeTypeDialog({
     return () => {
       cancelled = true;
     };
-  }, [open, code.id]);
+  }, [open, code.id, locale]);
 
   const isPage = code.kind === "page";
   const usage = options?.pageUsage ?? null;
@@ -190,11 +198,17 @@ export function ChangeTypeDialog({
       const types = templates
         .buildTemplateContent(template.type, variant.id)
         .blocks.map((block) => block.type);
-      return summarizeCarryOver(options.page.blocks, types);
+      return summarizeCarryOver(
+        options.page.blocks.map((block) => ({
+          type: block.type,
+          label: blockCopy.label(block),
+        })),
+        types,
+      );
     } catch {
       return null;
     }
-  }, [options?.page, templates, template, variant]);
+  }, [options?.page, templates, template, variant, blockCopy]);
 
   const chooseType = (type: string) => {
     if (atPageLimit) {
@@ -241,7 +255,7 @@ export function ChangeTypeDialog({
         pageId: page.id,
       });
       if (!result.success) return fail(result.error.message);
-      done(`Scans now open ${pageName(page, t)}.`);
+      done(t("scansNowOpenValue", { value: pageName(page, t, locale) }));
     });
   };
 
@@ -259,8 +273,8 @@ export function ChangeTypeDialog({
 
   const opensNow = isPage
     ? options?.page
-      ? pageName(options.page, t)
-      : "a page that was deleted"
+      ? pageName(options.page, t, locale)
+      : t("aPageThatWasDeleted")
     : displayUrl(code.destinationUrl);
 
   const back = (
@@ -387,20 +401,22 @@ export function ChangeTypeDialog({
               <p>
                 {carry && carry.carried.length > 0
                   ? t("comesAlongThePageName", {
-                      value: listLabels(carry.carried),
+                      value: listLabels(carry.carried, locale),
                     })
                   : t("comesAlongThePageName2")}
               </p>
               {carry && carry.left.length > 0 && (
                 <p>
                   {t("notInThisTemplateStays", {
-                    list: listLabels(carry.left),
+                    list: listLabels(carry.left, locale),
                     count: carry.left.length,
                   })}
                 </p>
               )}
               <p className="text-muted-foreground">
-                {t("valueStaysInPagesSo", { value: pageName(options.page, t) })}
+                {t("valueStaysInPagesSo", {
+                  value: pageName(options.page, t, locale),
+                })}
               </p>
             </>
           ) : (
@@ -453,7 +469,9 @@ export function ChangeTypeDialog({
         <div className="bg-muted space-y-2 rounded-md p-3 text-sm">
           <p>
             {options?.page
-              ? t("valueStaysInPagesSo2", { value: pageName(options.page, t) })
+              ? t("valueStaysInPagesSo2", {
+                  value: pageName(options.page, t, locale),
+                })
               : t("scansGoStraightToThis")}
           </p>
           {options && (
@@ -483,13 +501,15 @@ export function ChangeTypeDialog({
         <div className="bg-muted space-y-2 rounded-md p-3 text-sm">
           <p>
             {t("scansOpenValueTypelabelAgain", {
-              value: pageName(page, t),
+              value: pageName(page, t, locale),
               typeLabel: page.typeLabel,
             })}
           </p>
           {isPage && options?.page && (
             <p>
-              {t("valueStaysInPages", { value: pageName(options.page, t) })}
+              {t("valueStaysInPages", {
+                value: pageName(options.page, t, locale),
+              })}
             </p>
           )}
           {!isPage && options && (

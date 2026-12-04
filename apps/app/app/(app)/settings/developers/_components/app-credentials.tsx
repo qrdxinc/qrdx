@@ -13,7 +13,7 @@ import {
 import { Button } from "@repo/design-system/components/ui/button";
 import { Refresh2 } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { CopyButton } from "@/app/(app)/dashboard/webhooks/_components/event-checkboxes";
 import { PageSection } from "@/components/app-shell/page-section";
@@ -35,6 +35,7 @@ export function AppCredentials({
   secretRotatedAt: Date | null;
   canManage: boolean;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.settings.developers.appCredentials");
   const router = useRouter();
   const { withConfirmation } = useConfirmation();
@@ -80,7 +81,7 @@ export function AppCredentials({
             <p className="text-sm font-medium">{t("clientSecret")}</p>
             <p className="text-muted-foreground text-xs">
               {t("hidden")} {secretRotatedAt ? t("regenerated") : t("created")}{" "}
-              {formatDate(secretRotatedAt ?? createdAt)}.
+              {formatDate(secretRotatedAt ?? createdAt, locale)}.
             </p>
           </div>
           {canManage && (

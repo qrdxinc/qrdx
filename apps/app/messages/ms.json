@@ -4889,7 +4889,13 @@
           "apiKey": "Kunci API",
           "forWorkspacenameItCanDo": "Untuk {workspaceName}. Ia boleh melakukan apa yang dibenarkan oleh peranan anda, dalam skopnya.",
           "forYourOwnWorkspaceWithin": "Untuk ruang kerja anda sendiri, dalam skop yang anda pilih.",
-          "keyRevoked": "Kunci dibatalkan"
+          "keyRevoked": "Kunci dibatalkan",
+          "lastUsedDate": "Digunakan {date}",
+          "neverUsed": "Belum digunakan",
+          "expiredDate": "Tamat {date}",
+          "expiresDate": "Tamat pada {date}",
+          "byName": "Oleh {name}",
+          "aFormerMember": "bekas ahli"
         },
         "appCredentials": {
           "credentials": "Bukti kelayakan",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# hari} other {# hari}}",
           "expiryOneYear": "1 tahun",
-          "checkTheForm": "Semak borang."
+          "checkTheForm": "Semak borang.",
+          "issues": {
+            "name": "Berikan nama untuk kunci.",
+            "nameTooLong": "Gunakan maksimum 64 aksara untuk nama.",
+            "scopes": "Pilih sekurang-kurangnya satu skop."
+          }
         },
         "developersView": {
           "oauthApps": "Apl OAuth",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " Menukar nama, logo atau laman web akan mengalih keluar lencana disahkan sehingga QRdx menyemak apl itu semula.",
           "uploadsAreSavedToThis": " Muat naik disimpan ke fail ruang kerja ini.",
-          "pasteAnHttpsLinkTo": " Tampal pautan https:// ke imej itu."
+          "pasteAnHttpsLinkTo": " Tampal pautan https:// ke imej itu.",
+          "checkTheForm": "Semak borang."
         },
         "oauthAppList": {
           "verified": "Disahkan",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "Cipta kod QR dinamik dan imbasannya akan dipaparkan di sini, bersama setiap kod lain dalam ruang kerja ini.",
           "goToCodes": "Pergi ke kod",
           "scansOverTime": "Imbasan dari semasa ke semasa",
-          "allCodesPerDayLast": "Semua kod, setiap hari, {value} lalu (UTC)",
           "topCodes": "Kod teratas",
           "noScansInThisPeriod": "Tiada imbasan dalam tempoh ini",
           "compareCodes": "Bandingkan kod",
@@ -5541,7 +5552,6 @@
           "totalScans": "Jumlah imbasan",
           "scansInRange": "Imbasan dalam julat",
           "uniqueVisitors": "Pelawat unik",
-          "allCodesLastValue": "Semua kod, {value} lalu",
           "topCountries": "Negara teratas",
           "devices": "Peranti",
           "unknown": "Tidak diketahui",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": " (peraturan bahasa dan bilangan imbasan tidak boleh dimainkan semula, jadi ini mungkin termasuk imbasan yang dihantar ke tempat lain oleh peraturan tersebut)",
           "unknown": "Tidak diketahui",
           "sinceDate": "Sejak {date}, {timeZone}",
-          "sinceDateBusiest": "Sejak {date}, {timeZone} · jam tersibuk {hour}:00"
+          "sinceDateBusiest": "Sejak {date}, {timeZone} · jam tersibuk {hour}:00",
+          "olderScansReplayed": "{count, plural, one {# imbasan lama direkodkan sebelum varian disimpan dan dimainkan semula dengan peraturan semasa} other {# imbasan lama direkodkan sebelum varian disimpan dan dimainkan semula dengan peraturan semasa}}"
         },
         "analyticsTab": {
           "exportCsv": "Eksport CSV",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "Tukar perkara yang dibuka kod ini",
           "pickAStartingPointYou": "Pilih titik permulaan. Anda boleh mengubah setiap blok, warna dan teks dalam editor.",
           "theShortLinkAndPrinted": "Pautan pendek dan kod bercetak kekal sama, dan imbasan terus dikira di sini. Kod ini membuka {opensNow} sekarang.",
-          "untitledTypelabel": "{typeLabel} tanpa tajuk"
+          "untitledTypelabel": "{typeLabel} tanpa tajuk",
+          "scansNowOpenValue": "Imbasan kini membuka {value}.",
+          "aPageThatWasDeleted": "halaman yang telah dipadam"
         },
         "codeTabsNav": {
           "codeSections": "Bahagian kod",
@@ -6481,7 +6494,9 @@
           "opens": "membuka",
           "movedToTrash": "Dialihkan ke tong sampah",
           "created": "Dicipta",
-          "shortLinkCopied": "Pautan pendek disalin"
+          "shortLinkCopied": "Pautan pendek disalin",
+          "scanCount": "{count, plural, other {# imbasan}}",
+          "sevenDaysShort": "7h"
         },
         "codesHeader": {
           "dynamicQrCodes": "Kod QR dinamik:",
@@ -6598,7 +6613,17 @@
             "scans": "Imbasan terbanyak",
             "recent": "Baru diimbas",
             "title": "Tajuk A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Aktif",
+            "archived": "Diarkibkan",
+            "trash": "Sampah"
+          },
+          "types": {
+            "link": "Pautan web",
+            "page": "Halaman dihoskan"
+          },
+          "favorites": "Kegemaran"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Belum ada kod QR dinamik",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "Imbasan QR dan ketikan NFC",
-          "qrQrScansNfcNfc": "{qr} imbasan QR, {nfc} ketikan NFC"
+          "qrQrScansNfcNfc": "{qr} imbasan QR, {nfc} ketikan NFC",
+          "sources": {
+            "qr": "Imbasan QR",
+            "nfc": "Ketikan NFC"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "Kongsi analitik",
@@ -7043,7 +7072,10 @@
           "scanLimit": "Had imbasan dicapai",
           "scanLimitTitle": "Had imbasan dicapai: imbasan dihala ke URL sandaran atau halaman neutral sehingga anda menaikkan atau mengosongkan had itu",
           "notStarted": "Belum bermula",
-          "notStartedTitle": "Belum bermula: pengimbas akan melihat halaman “datang semula nanti” sehingga tarikh mulanya"
+          "notStartedTitle": "Belum bermula: pengimbas akan melihat halaman “datang semula nanti” sehingga tarikh mulanya",
+          "active": "Aktif",
+          "archived": "Diarkibkan",
+          "disabled": "Dilumpuhkan"
         },
         "tagDialogs": {
           "color": "Warna",
@@ -7437,7 +7469,8 @@
             "currentPage": "halaman semasa",
             "currentPageTitled": "halaman semasa ({title})",
             "notFoundPage": "halaman “tidak ditemui”"
-          }
+          },
+          "pageTypeFallback": "Halaman"
         },
         "themeControls": {
           "savedThemes": "Tema disimpan",
@@ -7510,7 +7543,10 @@
           "altText": "Teks alt",
           "moveUp": "Alih ke atas",
           "moveDown": "Alih ke bawah",
-          "remove": "Alih keluar"
+          "remove": "Alih keluar",
+          "imageHint": "Tampal pautan imej JPG, PNG, WebP atau SVG.",
+          "altTextHint": "Huraikan imej ini untuk orang yang menggunakan pembaca skrin.",
+          "add": "Tambah"
         },
         "unpublishedBar": {
           "notLiveYet": "Belum disiarkan.",
@@ -7661,6 +7697,538 @@
             "forms": "Borang",
             "commerce": "Menu & perdagangan",
             "layout": "Susun atur"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "Tajuk bahagian",
+            "optionalEGVisitUs": "Pilihan, cth. Lawati kami",
+            "placeName": "Nama tempat",
+            "optionalEGCaféLuna": "Pilihan, cth. Café Luna",
+            "street": "Jalan",
+            "city": "Bandar",
+            "postalCode": "Poskod",
+            "stateRegion": "Negeri / wilayah",
+            "country": "Negara",
+            "note": "Nota",
+            "optionalEGEntranceOn": "Pilihan, cth. Pintu masuk di Jalan 2",
+            "embedsGoogleMapsWhichLoads": "Membenamkan Google Maps, yang memuatkan kandungan daripada Google untuk pelawat.",
+            "showAMap": "Papar peta",
+            "addsAWazeButtonNext": "Menambah butang Waze di sebelah Google Maps dan Apple Maps.",
+            "wazeButton": "Butang Waze"
+          },
+          "appsEditor": {
+            "appName": "Nama apl",
+            "description": "Penerangan",
+            "appIcon": "Ikon apl",
+            "appStoreLink": "Pautan App Store",
+            "googlePlayLink": "Pautan Google Play",
+            "shownFirstOnComputersAnd": "Dipaparkan dahulu pada komputer dan peranti lain.",
+            "websiteOrWebApp": "Laman web atau apl web",
+            "websiteButtonLabel": "Label butang laman web",
+            "openInYourBrowser": "Buka dalam pelayar anda",
+            "shownFirstOnIphone": "Dipaparkan dahulu pada iPhone dan iPad.",
+            "shownFirstOnAndroid": "Dipaparkan dahulu pada telefon dan tablet Android.",
+            "notAStoreLink": "Ini tidak kelihatan seperti pautan {host}."
+          },
+          "audioEditor": {
+            "tracks": "Lagu",
+            "title": "Tajuk",
+            "optionalEGNewEp": "Pilihan, cth. EP Baharu",
+            "description": "Penerangan",
+            "optional": "Pilihan",
+            "coverImage": "Imej muka depan",
+            "trackTitle": "Tajuk lagu",
+            "artist": "Artis",
+            "downloadButton": "Butang muat turun"
+          },
+          "buttonEditor": {
+            "label": "Label",
+            "aWebLinkAnEmail": "Pautan web, alamat e-mel atau nombor telefon.",
+            "link": "Pautan",
+            "style": "Gaya",
+            "noteUnderTheButton": "Nota di bawah butang",
+            "optionalEGOpensIn": "Pilihan, cth. Dibuka dalam Google Maps",
+            "styles": {
+              "filled": "Berisi",
+              "outline": "Garis luar",
+              "soft": "Lembut"
+            }
+          },
+          "contactEditor": {
+            "address": "Alamat",
+            "photo": "Foto",
+            "optionalWidePhotoAcrossThe": "Foto lebar pilihan di bahagian atas kad, seperti pejabat atau tempat kerja anda.",
+            "coverImage": "Imej muka depan",
+            "firstName": "Nama pertama",
+            "lastName": "Nama akhir",
+            "jobTitle": "Jawatan",
+            "company": "Syarikat",
+            "bio": "Bio",
+            "addPhone": "Tambah telefon",
+            "phones": "Telefon",
+            "type": "Jenis",
+            "number": "Nombor",
+            "reachableOnWhatsapp": "Boleh dihubungi di WhatsApp",
+            "addEmail": "Tambah e-mel",
+            "emails": "E-mel",
+            "nameExampleCom": "nama@example.com",
+            "website": "Laman web",
+            "street": "Jalan",
+            "city": "Bandar",
+            "postalCode": "Poskod",
+            "stateRegion": "Negeri / wilayah",
+            "country": "Negara",
+            "visitorsDownloadAVcardVcf": "Pengunjung memuat turun vCard (.vcf) dengan butiran dan foto ini.",
+            "saveContactButton": "Butang simpan kenalan",
+            "shareButton": "Butang kongsi",
+            "phoneKinds": {
+              "mobile": "Mudah alih",
+              "work": "Kerja",
+              "home": "Rumah",
+              "fax": "Faks",
+              "other": "Lain-lain"
+            },
+            "emailKinds": {
+              "work": "Kerja",
+              "home": "Peribadi",
+              "other": "Lain-lain"
+            },
+            "phoneN": "Telefon {n}",
+            "emailN": "E-mel {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "Butang (pilihan)",
+            "headline": "Tajuk",
+            "n20OffYourNextOrder": "Diskaun 20% untuk pesanan seterusnya",
+            "description": "Penerangan",
+            "couponCode": "Kod kupon",
+            "welcome20": "WELCOME20",
+            "barcode": "Kod bar",
+            "n12DigitsTheCheckDigit": "12 digit (digit semak ditambah) atau semua 13.",
+            "leaveEmptyToEncodeThe": "Biarkan kosong untuk mengekod kod kupon.",
+            "barcodeValue": "Nilai kod bar",
+            "validFrom": "Sah dari",
+            "validUntil": "Sah sehingga",
+            "termsAndConditions": "Terma dan syarat",
+            "visitorsTapRedeemAtThe": "Pelawat mengetik Tebus di kaunter; penebusan dikira pada skrin Maklum balas halaman. Ia tidak dapat menghalang kod yang sama digunakan pada telefon lain.",
+            "redeemButton": "Butang tebus",
+            "label": "Label",
+            "shopOnline": "Beli-belah dalam talian",
+            "link": "Pautan",
+            "none": "Tiada",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "Tajuk",
+            "optional": "Pilihan",
+            "addDetail": "Tambah butiran",
+            "label": "Label",
+            "bedrooms": "Bilik tidur",
+            "emptyDetailsAreHidden": "Butiran kosong disembunyikan",
+            "value": "Nilai",
+            "layout": "Reka letak",
+            "list": "Senarai",
+            "tiles": "Jubin",
+            "detailN": "Butiran {n}"
+          },
+          "dividerEditor": {
+            "line": "Garisan",
+            "label": "Label",
+            "optionalEGFollowUs": "Pilihan, cth. Ikuti kami",
+            "solid": "Penuh",
+            "dashed": "Sengkang",
+            "dotted": "Titik-titik",
+            "ornament": "Perhiasan"
+          },
+          "eventEditor": {
+            "useMine": "Guna milik saya",
+            "buttonOptional": "Butang (pilihan)",
+            "eventName": "Nama acara",
+            "description": "Penerangan",
+            "allDayEvent": "Acara sepanjang hari",
+            "starts": "Bermula",
+            "lastDayOptional": "Hari terakhir (pilihan)",
+            "optionalDefault1Hour": "Pilihan (lalai: 1 jam)",
+            "ends": "Tamat",
+            "timesAreShownToVisitors": "Masa dipaparkan kepada pelawat dalam zon waktu ini.",
+            "timeZone": "Zon waktu",
+            "useLocalzone": "Guna {localZone}",
+            "venue": "Tempat",
+            "theGrandHall": "Dewan Besar",
+            "usedForTheMapLink": "Digunakan untuk pautan peta dan entri kalendar.",
+            "address": "Alamat",
+            "n1MainStreetSpringfield": "1 Jalan Utama, Springfield",
+            "livestreamOrVideoCallIf": "Siaran langsung atau panggilan video, jika ada",
+            "onlineLink": "Pautan dalam talian",
+            "organizer": "Penganjur",
+            "organizerEmail": "E-mel penganjur",
+            "organizerWebsite": "Laman web penganjur",
+            "label": "Label",
+            "getTickets": "Dapatkan tiket",
+            "link": "Pautan",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook dan Yahoo",
+            "addToCalendarButton": "Butang tambah ke kalendar"
+          },
+          "fileDownloadEditor": {
+            "files": "Fail",
+            "title": "Tajuk",
+            "optionalEGDownloads": "Pilihan, cth. Muat turun",
+            "description": "Penerangan",
+            "optional": "Pilihan",
+            "label": "Label",
+            "defaultsToTheFileName": "Lalai kepada nama fail"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "Maklum balas muncul pada skrin Respons halaman ini. Jawapan pelawat disimpan bersama halaman; minta hanya apa yang anda perlukan, dan nyatakan cara anda akan menggunakan butiran hubungan.",
+            "twoOptionsAreTheSame": "Dua pilihan adalah sama; jadikan setiap satu berbeza.",
+            "oneOptionPerLineUp": "Satu pilihan setiap baris, sehingga {max}.",
+            "options": "Pilihan",
+            "type": "Jenis",
+            "checkboxText": "Teks kotak semak",
+            "question": "Soalan",
+            "iAgreeToBeContacted": "Saya bersetuju untuk dihubungi tentang maklum balas saya",
+            "whatDidYouThink": "Apa pendapat anda?",
+            "helpText": "Teks bantuan",
+            "longAnswer": "Jawapan panjang",
+            "maxLength": "Panjang maksimum",
+            "placeholder": "Teks pemegang tempat",
+            "stars": "Bintang",
+            "labelAt0": "Label pada 0",
+            "labelAt10": "Label pada 10",
+            "checkboxesInsteadOfASingle": "Kotak semak dan bukannya satu pilihan",
+            "allowSeveralAnswers": "Benarkan beberapa jawapan",
+            "required": "Wajib",
+            "title": "Tajuk",
+            "intro": "Pengenalan",
+            "addQuestion": "Tambah soalan",
+            "questions": "Soalan",
+            "buttonLabel": "Label butang",
+            "thankYouMessage": "Mesej terima kasih",
+            "npsLowDefault": "Tidak berkemungkinan",
+            "npsHighDefault": "Sangat berkemungkinan",
+            "optionN": "Pilihan {n}",
+            "fieldTypes": {
+              "text": "Teks",
+              "email": "E-mel",
+              "phone": "Telefon",
+              "stars": "Penilaian bintang",
+              "nps": "NPS (0–10)",
+              "choice": "Pilihan",
+              "consent": "Kotak semak"
+            }
+          },
+          "galleryEditor": {
+            "photos": "Foto",
+            "title": "Tajuk",
+            "optional": "Pilihan",
+            "description": "Penerangan",
+            "describeThePhotoForPeople": "Terangkan foto ini untuk pengguna pembaca skrin.",
+            "altText": "Teks alt",
+            "caption": "Kapsyen",
+            "optionalShownFullScreen": "Pilihan, dipaparkan skrin penuh",
+            "columns": "Lajur",
+            "shape": "Bentuk",
+            "squareTiles": "Jubin segi empat sama",
+            "original": "Asal"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "Tambah imej muka depan untuk menggunakan reka letak ini.",
+            "layout": "Reka letak",
+            "optionalLikeEst2014Brooklyn": "Pilihan, contohnya Est. 2014 · Brooklyn.",
+            "smallLineAboveTheTitle": "Baris kecil di atas tajuk",
+            "nameOrTitle": "Nama atau tajuk",
+            "titleSize": "Saiz tajuk",
+            "bio": "Bio",
+            "photoOrLogo": "Foto atau logo",
+            "photoShape": "Bentuk foto",
+            "coverImage": "Imej muka depan",
+            "alignment": "Penjajaran",
+            "regular": "Biasa",
+            "large": "Besar",
+            "extraLarge": "Lebih besar",
+            "circle": "Bulat",
+            "rounded": "Bucu bulat",
+            "square": "Segi empat sama",
+            "center": "Tengah",
+            "left": "Kiri",
+            "layouts": {
+              "stack": "Bertindan",
+              "hero": "Foto dengan teks di atasnya",
+              "banner": "Sepanduk dengan foto bertindih",
+              "split": "Foto di sebelah teks"
+            },
+            "coverHints": {
+              "stack": "Sepanduk lebar dipaparkan di atas foto (3:1).",
+              "hero": "Memenuhi bahagian atas halaman dengan teks anda di atasnya. Foto potret atau segi empat sama paling sesuai.",
+              "banner": "Dipaparkan dari tepi ke tepi di bahagian atas, pudar ke dalam halaman.",
+              "split": "Sepanduk lebar yang dipaparkan di atas foto (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "Saya",
+            "closed": "Tutup",
+            "to": "hingga",
+            "addHours": "Tambah waktu",
+            "title": "Tajuk",
+            "usedForTheOpenNow": "Digunakan untuk lencana Buka sekarang. Biarkan kosong untuk menyembunyikannya.",
+            "timeZone": "Zon waktu",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "Guna zon waktu saya",
+            "openOnName": "Buka pada {name}",
+            "copyHoursFromValue": "Salin waktu daripada {value}",
+            "sameAsTheDayBefore": "Sama seperti hari sebelumnya",
+            "nameOpens": "{name} dibuka",
+            "nameCloses": "{name} ditutup",
+            "removeTheseHours": "Alih keluar waktu ini",
+            "note": "Nota",
+            "optionalEGClosedOn": "Pilihan, cth. Tutup pada cuti umum"
+          },
+          "imageEditor": {
+            "image": "Imej",
+            "caption": "Kapsyen",
+            "optional": "Pilihan",
+            "optionalOpenAPageWhen": "Pilihan: buka halaman apabila imej diketik.",
+            "link": "Pautan",
+            "shape": "Bentuk",
+            "roundedCorners": "Bucu bulat",
+            "original": "Asal"
+          },
+          "linksEditor": {
+            "sectionTitle": "Tajuk bahagian",
+            "optional": "Pilihan",
+            "addLink": "Tambah pautan",
+            "label": "Label",
+            "link": "Pautan",
+            "description": "Penerangan",
+            "theTilesPicturePortrait4": "Gambar jubin (potret 4:5; lebar 2:1 apabila diserlahkan).",
+            "optionalSquareImageShownAt": "Imej segi empat sama pilihan yang dipaparkan di permulaan butang.",
+            "thumbnail": "Gambar kecil",
+            "highlightThisLink": "Serlahkan pautan ini",
+            "layout": "Susun atur",
+            "tileStyle": "Gaya jubin",
+            "buttonStyle": "Gaya butang",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp dan tapak terkenal lain mendapat ikonnya.",
+            "showSiteIcons": "Papar ikon tapak",
+            "list": "Senarai",
+            "gridOfTiles": "Grid jubin",
+            "plain": "Biasa",
+            "rows": "Baris",
+            "imageAndLabelNoCard": "Imej dan label, tanpa kad",
+            "thinLinesBetweenLinksNo": "Garisan nipis antara pautan, tanpa butang",
+            "linkN": "Pautan {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "Foto, lencana, maklumat pemakanan dan alergen",
+            "enterANumberLike12": "Masukkan nombor, seperti 12.50",
+            "leaveEmptyToHideThe": "Biarkan kosong untuk sembunyikan harga",
+            "price": "Harga",
+            "name": "Nama",
+            "margheritaPizza": "Piza Margherita",
+            "description": "Penerangan",
+            "afterThePrice": "Selepas harga",
+            "priceNote": "Nota harga",
+            "perGlass": "segelas",
+            "staysOnTheMenuMarked": "Kekal dalam menu, ditandakan sebagai habis dijual",
+            "soldOut": "Habis dijual",
+            "photo": "Foto",
+            "badge": "Lencana",
+            "chefsPick": "Pilihan chef",
+            "dietary": "Diet",
+            "allergens": "Alergen",
+            "title": "Tajuk",
+            "menu": "Menu",
+            "currency": "Mata wang",
+            "style": "Gaya",
+            "shortcutChipsAtTheTop": "Cip pintasan di bahagian atas apabila menu mempunyai 2 atau lebih seksyen",
+            "sectionShortcuts": "Pintasan seksyen",
+            "addSection": "Tambah seksyen",
+            "sections": "Seksyen",
+            "sectionName": "Nama seksyen",
+            "mains": "Hidangan utama",
+            "sectionDescription": "Penerangan seksyen",
+            "addItem": "Tambah item",
+            "items": "Item",
+            "allergenNoticeServiceChargeOpening": "Notis alergen, caj perkhidmatan, waktu operasi…",
+            "footnote": "Nota kaki",
+            "cards": "Kad",
+            "classic": "Klasik",
+            "likeAPrintedMenuWith": "Seperti menu bercetak, dengan garisan bertitik hingga ke harga",
+            "sectionN": "Seksyen {n}",
+            "itemN": "Item {n}"
+          },
+          "menuWifiEditor": {
+            "title": "Tajuk",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "Nama rangkaian (SSID)",
+            "security": "Keselamatan",
+            "anyoneWhoOpensThisPage": "Sesiapa yang membuka halaman ini boleh melihat kata laluan.",
+            "password": "Kata laluan",
+            "theNetworkDoesntBroadcastIts": "Rangkaian tidak menyiarkan namanya",
+            "hiddenNetwork": "Rangkaian tersembunyi",
+            "note": "Nota",
+            "askStaffIfYouCant": "Tanya kakitangan jika tidak dapat bersambung",
+            "showsWpaOrWepFor": "Memaparkan WPA atau WEP, untuk tetamu yang menambah rangkaian secara manual",
+            "showTheSecurityType": "Papar jenis keselamatan",
+            "shortStepsForIphoneAnd": "Langkah ringkas untuk iPhone dan Android, dalam bahasa setiap pelawat",
+            "showHowToJoin": "Papar cara menyertai",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "Tiada"
+          },
+          "paymentEditor": {
+            "heading": "Tajuk",
+            "optionalEGWaysTo": "Pilihan, cth. Cara pembayaran",
+            "buttonsSay": "Butang tertulis",
+            "addPaymentMethod": "Tambah kaedah pembayaran",
+            "method": "Kaedah",
+            "yourPageInThePayment": "Halaman anda dalam apl pembayaran. Biarkan kosong untuk butiran sahaja.",
+            "paymentLink": "Pautan pembayaran",
+            "onePerLineLabelValue": "Satu setiap baris. Baris \"Label: nilai\" memaparkan label dan menyalin nilai.",
+            "detailsToCopy": "Butiran untuk disalin",
+            "nameShown": "Nama dipaparkan",
+            "note": "Nota",
+            "optional": "Pilihan",
+            "shownUnderTheMethodsFor": "Dipaparkan di bawah kaedah pembayaran, contohnya tujuan wang itu.",
+            "typeNames": {
+              "bank": "Pindahan bank",
+              "other": "Lain-lain"
+            },
+            "actionOptions": {
+              "pay": "Bayar dengan…",
+              "donate": "Derma dengan…",
+              "tip": "Tip dengan…"
+            }
+          },
+          "pdfEditor": {
+            "title": "Tajuk",
+            "optionalEGOurMenu": "Pilihan, cth. Menu kami",
+            "description": "Penerangan",
+            "optional": "Pilihan",
+            "buttonText": "Teks butang",
+            "openPdf": "Buka PDF",
+            "onlyPdfsUploadedToQrdx": "Hanya PDF yang dimuat naik ke QRdx dipaparkan pada halaman. Pautan ke tapak lain dibuka melalui butang.",
+            "shownOnTabletsAndComputers": "Dipaparkan pada tablet dan komputer. Telefon membuka PDF dalam skrin penuh.",
+            "showThePdfOnThe": "Paparkan PDF pada halaman",
+            "downloadButton": "Butang muat turun"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "Di sini kod QR halaman ini menggunakan pautan pendeknya: GTIN hanya membuka halaman pada domain anda sendiri, jadi tiada sesiapa boleh menuntut produk jenama lain.",
+            "addTheProductsGtinAnd": "Tambahkan GTIN produk dan, setelah diterbitkan, https://{customDomain}/01/&lt;GTIN&gt; akan membuka halaman ini.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "Membuka halaman ini setelah diterbitkan dan dikira sebagai imbasan kodnya. Gunakan pautan ini sebagai kandungan kod QR pada pembungkusan anda.",
+            "nutrition": "Pemakanan",
+            "copyGs1DigitalLink": "Salin GS1 Digital Link",
+            "heading": "Pengepala",
+            "optionalEGAboutThis": "Pilihan, cth. Tentang produk ini",
+            "theNumberUnderTheProducts": "Nombor di bawah kod bar produk: 8, 12, 13 atau 14 digit.",
+            "gtinBarcodeNumber": "GTIN (nombor kod bar)",
+            "optional": "Pilihan",
+            "showTheGtinOnThe": "Papar GTIN pada halaman",
+            "addCertification": "Tambah pensijilan",
+            "certificationsAndLabels": "Pensijilan dan label",
+            "label": "Label",
+            "certifiedOrganic": "Organik bersijil",
+            "lineBreaksAreKept": "Pemisah baris dikekalkan.",
+            "ingredientsOrMaterials": "Ramuan atau bahan",
+            "containsAllergens": "Mengandungi alergen",
+            "allergenNote": "Nota alergen",
+            "mayContainTracesOfPeanuts": "Mungkin mengandungi kesan kacang tanah",
+            "valuesAre": "Nilai ialah",
+            "per100G": "Per 100 g",
+            "addNutrient": "Tambah nutrien",
+            "nutrient": "Nutrien",
+            "protein": "Protein",
+            "amount": "Jumlah",
+            "indentUnderTheRowAbove": "Inden di bawah baris di atas",
+            "addSection": "Tambah bahagian",
+            "moreInformationOpensOnTap": "Maklumat lanjut (dibuka apabila diketik)",
+            "title": "Tajuk",
+            "careRecyclingOrigin": "Penjagaan, Kitar semula, Asal...",
+            "text": "Teks",
+            "moveTheCodeToA": " Pindahkan kod ke domain tersuai untuk turut membuka halaman daripada GS1 Digital Link (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "GS1 Digital Link disalin",
+            "certificationN": "Pensijilan {n}",
+            "nutrientN": "Nutrien {n}",
+            "sectionN": "Bahagian {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "Dipaparkan kepada setiap pelawat. Laman ulasan, termasuk Google, tidak membenarkan pautan ulasan dipaparkan hanya kepada mereka yang memberi penilaian tinggi.",
+            "title": "Tajuk",
+            "text": "Teks",
+            "addReviewSite": "Tambah laman ulasan",
+            "reviewSites": "Laman ulasan",
+            "site": "Laman",
+            "reviewLink": "Pautan ulasan",
+            "buttonText": "Teks butang",
+            "reviewUsOnGoogle": "Ulas kami di Google",
+            "platformOther": "Lain-lain",
+            "reviewSite": "Laman ulasan",
+            "platformHints": {
+              "google": "Dalam Google Business Profile, pilih \"Ask for reviews\" dan salin pautan tersebut.",
+              "tripadvisor": "Pautan \"Write a review\" Tripadvisor anda.",
+              "yelp": "Halaman perniagaan Yelp anda atau pautan \"Write a review\"nya.",
+              "facebook": "Tab Ulasan halaman Facebook anda.",
+              "trustpilot": "Halaman ulasan Trustpilot anda (trustpilot.com/evaluate/…).",
+              "other": "Mana-mana halaman tempat pelanggan boleh memberikan ulasan."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "Tambah profil",
+            "network": "Rangkaian",
+            "profileLink": "Pautan profil",
+            "handle": "Nama pengguna",
+            "yourname": "@namaanda",
+            "style": "Gaya",
+            "icons": "Ikon",
+            "buttons": "Butang",
+            "list": "Senarai"
+          },
+          "spacerEditor": {
+            "height": "Ketinggian"
+          },
+          "textEditor": {
+            "heading": "Tajuk",
+            "lineBreaksAreKept": "Pemisah baris dikekalkan.",
+            "text": "Teks",
+            "alignment": "Penjajaran",
+            "size": "Saiz",
+            "showOnACard": "Papar pada kad",
+            "left": "Kiri",
+            "center": "Tengah"
+          },
+          "timelineEditor": {
+            "heading": "Tajuk",
+            "optionalEGExperience": "Pilihan, cth. Pengalaman",
+            "addEntry": "Tambah entri",
+            "when": "Bila",
+            "n2021NowOr400": "2021 – kini, atau 4:00 ptg",
+            "title": "Tajuk",
+            "seniorDesignerOrCeremony": "Pereka kanan, atau Majlis",
+            "where": "Lokasi",
+            "optionalACompanyASchool": "Pilihan: syarikat, sekolah, bilik",
+            "note": "Nota",
+            "optional": "Pilihan",
+            "entryN": "Entri {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "Tampal pautan daripada YouTube, Vimeo atau Loom. Video hanya dimuatkan apabila pelawat mengetik main.",
+            "videoLink": "Pautan video",
+            "title": "Tajuk",
+            "optional": "Pilihan",
+            "shape": "Bentuk"
+          },
+          "videoFileEditor": {
+            "video": "Video",
+            "uploadsPlayEverywhereAsMp4": "Muat naik dimainkan di mana-mana sebagai MP4 (H.264). Untuk YouTube, Vimeo atau Loom, gunakan blok Video.",
+            "posterImage": "Imej poster",
+            "title": "Tajuk",
+            "optional": "Pilihan",
+            "description": "Penerangan",
+            "shape": "Bentuk",
+            "playsMutedOnALoop": "Dimainkan tanpa bunyi secara berulang sebaik sahaja halaman dibuka.",
+            "autoplay": "Main automatik",
+            "notAVideoFile": "Itu ialah halaman video, bukan fail video. Gunakan blok Video untuk YouTube, Vimeo atau Loom."
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "Halaman pendaratan",
           "scan": "imbasan",
           "scans": "imbasan",
-          "usedOfLimit": "{used} daripada {limit}"
+          "usedOfLimit": "{used} daripada {limit}",
+          "statuses": {
+            "paused": "Dijeda",
+            "archived": "Diarkibkan",
+            "disabled": "Dilumpuhkan"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Kod dinamik baharu"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Dihantar: HTTP {status, number} dalam {durationMs, number} ms",
           "notDeliveredError": "Tidak dihantar: {error}",
           "endpointDeleted": "Titik akhir dipadam"
+        },
+        "deliveryStatus": {
+          "pending": "Menunggu",
+          "succeeded": "Dihantar",
+          "failed": "Gagal"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "Halaman {page, number} daripada {pageCount, number}",
         "newer": "Lebih baharu",
         "older": "Lebih lama"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, other {# hari}}",
+        "rangeYears": "{years, plural, other {# tahun}}",
+        "lastDaysUtc": "{days, number} hari lepas (UTC)",
+        "lastYearsUtc": "{years, plural, one {Tahun lepas (UTC)} other {# tahun lepas (UTC)}}",
+        "allCodesLastDays": "Semua kod, {days, number} hari lepas",
+        "allCodesLastYears": "{years, plural, one {Semua kod, tahun lepas} other {Semua kod, # tahun lepas}}",
+        "allCodesPerDayLastDays": "Semua kod, setiap hari, {days, number} hari lepas (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {Semua kod, setiap hari, tahun lepas (UTC)} other {Semua kod, setiap hari, # tahun lepas (UTC)}}",
+        "sinceTheCodeWasCreated": "Sejak kod dicipta",
+        "sinceEachCodeWasCreated": "Sejak setiap kod dicipta",
+        "eachVisitorCountsOncePerDay": "Setiap pelawat dikira sekali sehari",
+        "directNoReferrer": "Terus (tiada perujuk)",
+        "devices": {
+          "mobile": "Mudah alih",
+          "tablet": "Tablet",
+          "desktop": "Desktop",
+          "other": "Lain-lain"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "Terlalu banyak permintaan",
         "thisPageWasOpenedALot": "Halaman ini dibuka terlalu kerap dalam masa singkat. Cuba lagi dalam seminit.",
         "notFound": "Tidak ditemui",
-        "scanAnalytics": "{name}: analitik imbasan"
+        "scanAnalytics": "{name}: analitik imbasan",
+        "brandedTitle": "{brand} · Laporan imbasan {name}",
+        "brandedDescription": "Imbasan {name}, disediakan untuk {brand}."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "Profil",
+        "consent": "Baca profil anda (nama, e-mel dan avatar)"
+      },
+      "themesRead": {
+        "label": "Tema",
+        "consent": "Baca tema QR anda yang disimpan"
+      },
+      "codesRead": {
+        "label": "Baca kod",
+        "consent": "Baca kod QR dinamik anda dan analitik imbasannya"
+      },
+      "codesWrite": {
+        "label": "Urus kod",
+        "consent": "Cipta, edit dan padam kod QR dinamik anda, laporkan penukaran dan urus langganan webhook"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "Lihat kod",
+          "consent": "Lihat kod QR dinamik anda, ke mana kod itu pergi dan kekerapan kod itu diimbas"
+        },
+        "codesWrite": {
+          "label": "Cipta dan ubah kod",
+          "consent": "Cipta kod QR dinamik dalam ruang kerja anda dan ubah destinasi kod anda"
+        }
+      },
+      "fullAccess": "Akses penuh",
+      "readOnly": "Baca sahaja"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "Pereka",
       "title": "Reka kod QR tersuai",
       "description": "Logo, warna, gradien, corak titik dan bingkai. Muat turun PNG, SVG, PDF, EPS atau TIFF."
+    },
+    "statsReport": {
+      "scanReport": "Laporan imbasan",
+      "scansOverTimePlacesAndDevices": "Imbasan mengikut masa, lokasi dan peranti",
+      "madeWithQrdx": "Dibuat dengan QRdx"
     }
   }
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 // The Barcodes page's header: the folder switcher as its title (the codes'
 // folders), the count, and New barcode (the modal).
@@ -34,6 +34,7 @@ export function BarcodesHeader({
   /** Barcodes matching the filters */
   total: number;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.barcodes.barcodesHeader");
   const current = folders.find((row) => row.id === filters.folder) ?? null;
   const title = current
@@ -111,7 +112,8 @@ export function BarcodesHeader({
           </DropdownMenu>
         </h1>
         <span className="text-muted-foreground hidden shrink-0 text-sm tabular-nums sm:inline">
-          {formatNumber(total)} {total === 1 ? t("barcode") : t("barcodes2")}
+          {formatNumber(total, locale)}{" "}
+          {total === 1 ? t("barcode") : t("barcodes2")}
         </span>
       </div>
       <NewBarcodeButton short />

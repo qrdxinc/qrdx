@@ -16,15 +16,16 @@ import {
   Play,
   RefreshCircle as Retry,
 } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { formatCount } from "@/lib/format-count";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 import { type ImportJob, jobProgress } from "../_lib/job";
 
 /** "3:42 PM", or with the day when it isn't today. */
-function formatTime(epoch: number): string {
+function formatTime(epoch: number, locale: string): string {
   const at = new Date(epoch);
   const sameDay = at.toDateString() === new Date().toDateString();
-  return at.toLocaleString(undefined, {
+  return at.toLocaleString(intlLocale(locale), {
     ...(sameDay ? {} : { weekday: "short" }),
     hour: "numeric",
     minute: "2-digit",
@@ -51,6 +52,7 @@ export function ImportProgress({
   onFinish: () => void;
   onUpgrade: () => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.import.importProgress");
   const progress = jobProgress(job);
   const running = job.status === "running";
@@ -95,14 +97,14 @@ export function ImportProgress({
           <Clock />
           <AlertTitle>
             {t("pausedUntilResumeafter", {
-              resumeAfter: formatTime(job.resumeAfter),
+              resumeAfter: formatTime(job.resumeAfter, locale),
             })}
           </AlertTitle>
           <AlertDescription>
             <p>{job.stopped}</p>
             <p>
               {t("theImportGoesOnBy", {
-                resumeAfter: formatTime(job.resumeAfter),
+                resumeAfter: formatTime(job.resumeAfter, locale),
               })}
             </p>
           </AlertDescription>
@@ -127,18 +129,18 @@ export function ImportProgress({
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
           <p className="tabular-nums">
             {t("rowsSentOf", {
-              sent: formatCount(progress.sent),
-              total: formatCount(progress.total),
+              sent: formatCount(progress.sent, locale),
+              total: formatCount(progress.total, locale),
             })}
             <span className="text-muted-foreground">
               {" · "}
               {progress.rowErrors > 0
                 ? t("createdWithProblems", {
-                    created: formatCount(progress.created),
-                    rowErrors: formatCount(progress.rowErrors),
+                    created: formatCount(progress.created, locale),
+                    rowErrors: formatCount(progress.rowErrors, locale),
                   })
                 : t("createdCount", {
-                    created: formatCount(progress.created),
+                    created: formatCount(progress.created, locale),
                   })}
             </span>
           </p>

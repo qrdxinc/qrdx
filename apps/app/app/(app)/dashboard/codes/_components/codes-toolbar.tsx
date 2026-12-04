@@ -64,16 +64,9 @@ import { TagDot } from "./tag-chip";
 import { DeleteTagDialog, TagEditDialog } from "./tag-dialogs";
 import { useOrganizeAction } from "./use-organize-action";
 
-const STATUS_LABELS: Record<CodesStatus, string> = {
-  active: "Active",
-  archived: "Archived",
-  trash: "Trash",
-};
+const STATUSES: CodesStatus[] = ["active", "archived", "trash"];
 
-const TYPE_LABELS: Record<CodeTypeFilter, string> = {
-  link: "Website links",
-  page: "Hosted pages",
-};
+const TYPES: CodeTypeFilter[] = ["link", "page"];
 
 export interface DomainFilterOptions {
   /** Host of the default short link, e.g. qrdx.dev */
@@ -254,18 +247,16 @@ export function CodesToolbar({
                     }
                     value={filters.status}
                   >
-                    {(Object.keys(STATUS_LABELS) as CodesStatus[]).map(
-                      (status) => (
-                        <DropdownMenuRadioItem key={status} value={status}>
-                          {STATUS_LABELS[status]}
-                          {status === "trash" && trashCount > 0 && (
-                            <span className="text-muted-foreground ms-auto text-xs tabular-nums">
-                              {trashCount}
-                            </span>
-                          )}
-                        </DropdownMenuRadioItem>
-                      ),
-                    )}
+                    {STATUSES.map((status) => (
+                      <DropdownMenuRadioItem key={status} value={status}>
+                        {t(`statuses.${status}`)}
+                        {status === "trash" && trashCount > 0 && (
+                          <span className="text-muted-foreground ms-auto text-xs tabular-nums">
+                            {trashCount}
+                          </span>
+                        )}
+                      </DropdownMenuRadioItem>
+                    ))}
                   </DropdownMenuRadioGroup>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
@@ -330,13 +321,11 @@ export function CodesToolbar({
                     <DropdownMenuRadioItem value="any">
                       {t("anyType")}
                     </DropdownMenuRadioItem>
-                    {(Object.keys(TYPE_LABELS) as CodeTypeFilter[]).map(
-                      (type) => (
-                        <DropdownMenuRadioItem key={type} value={type}>
-                          {TYPE_LABELS[type]}
-                        </DropdownMenuRadioItem>
-                      ),
-                    )}
+                    {TYPES.map((type) => (
+                      <DropdownMenuRadioItem key={type} value={type}>
+                        {t(`types.${type}`)}
+                      </DropdownMenuRadioItem>
+                    ))}
                   </DropdownMenuRadioGroup>
                 </DropdownMenuSubContent>
               </DropdownMenuSub>
@@ -419,8 +408,11 @@ export function CodesToolbar({
       {activeCount > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 text-sm">
           {filters.status !== "active" &&
-            chip("status", STATUS_LABELS[filters.status], { status: "active" })}
-          {filters.favorites && chip("fav", "Favorites", { favorites: false })}
+            chip("status", t(`statuses.${filters.status}`), {
+              status: "active",
+            })}
+          {filters.favorites &&
+            chip("fav", t("favorites"), { favorites: false })}
           {selectedTags.map((tag) =>
             chip(
               tag.id,
@@ -432,7 +424,7 @@ export function CodesToolbar({
             ),
           )}
           {filters.type &&
-            chip("type", TYPE_LABELS[filters.type], { type: null })}
+            chip("type", t(`types.${filters.type}`), { type: null })}
           {filters.domain &&
             chip("domain", domainName(filters.domain), { domain: null })}
           {activeCount > 1 && (

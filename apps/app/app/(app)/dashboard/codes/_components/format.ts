@@ -1,35 +1,57 @@
+import { intlLocale } from "@/lib/i18n/intl-locale";
+
 type DateInput = Date | string | null | undefined;
 
-// Fixed locale and UTC so server and client render the same text.
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
+// Every function takes the page's language (useLocale() in client
+// components, getAppLocale() on the server; English when left out) and
+// formats in UTC, so server and client render the same text.
+type Formats = {
+  date: Intl.DateTimeFormat;
+  day: Intl.DateTimeFormat;
+  month: Intl.DateTimeFormat;
+  number: Intl.NumberFormat;
+};
 
-const dayFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
+const cache = new Map<string, Formats>();
 
-export function formatDate(value: DateInput): string {
-  return value ? dateFormat.format(new Date(value)) : "—";
+function formats(locale = "en"): Formats {
+  let found = cache.get(locale);
+  if (!found) {
+    const tag = intlLocale(locale);
+    found = {
+      date: new Intl.DateTimeFormat(tag, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      }),
+      day: new Intl.DateTimeFormat(tag, {
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC",
+      }),
+      month: new Intl.DateTimeFormat(tag, {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }),
+      number: new Intl.NumberFormat(tag),
+    };
+    cache.set(locale, found);
+  }
+  return found;
 }
 
-const monthFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
+export function formatDate(value: DateInput, locale?: string): string {
+  return value ? formats(locale).date.format(new Date(value)) : "—";
+}
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const utcDate = (value: string) => new Date(`${value}T00:00:00Z`);
 
 /** "2026-10-31" → "Oct 31" */
-export function formatDay(value: string): string {
-  return dayFormat.format(utcDate(value));
+export function formatDay(value: string, locale?: string): string {
+  return formats(locale).day.format(utcDate(value));
 }
 
 /**
@@ -39,23 +61,32 @@ export function formatDay(value: string): string {
 export function formatBucket(
   value: string,
   interval: "day" | "week" | "month" = "day",
+  locale?: string,
 ): string {
   return interval === "day"
-    ? formatDay(value)
-    : monthFormat.format(utcDate(value));
+    ? formatDay(value, locale)
+    : formats(locale).month.format(utcDate(value));
 }
 
 /** A chart tooltip label: "Oct 31", "Oct 26 – Nov 1, 2026" for weeks, "Oct 2026" for months. */
 export function formatBucketSpan(
   value: string,
   interval: "day" | "week" | "month" = "day",
+  locale?: string,
 ): string {
-  if (interval !== "week") return formatBucket(value, interval);
-  const end = new Date(utcDate(value).getTime() + 6 * DAY_MS);
-  return `${formatDay(value)} – ${dateFormat.format(end)}`;
+  if (interval !== "week") return formatBucket(value, interval, locale);
+  const start = utcDate(value);
+  const end = new Date(start.getTime() + 6 * DAY_MS);
+  // English keeps its long-standing form; other languages join the two
+  // days their own way.
+  if (!locale || locale === "en") {
+    return `${formatDay(value)} – ${formats().date.format(end)}`;
+  }
+  return formats(locale).date.formatRange(start, end);
 }
 
-export const formatNumber = (value: number) => value.toLocaleString("en-US");
+export const formatNumber = (value: number, locale?: string) =>
+  formats(locale).number.format(value);
 
 /** Destination shown without the protocol and trailing slash. */
 export function displayUrl(value: string): string {

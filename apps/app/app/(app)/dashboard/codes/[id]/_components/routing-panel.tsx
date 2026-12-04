@@ -60,6 +60,7 @@ import { PageSection } from "@/components/app-shell/page-section";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { HintId } from "@/lib/help/hints";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import type {
@@ -1054,6 +1055,7 @@ function VariantsEditor({
   onChange: (variants: DraftVariant[]) => void;
   locked: boolean;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.routingPanel");
   const total = rule.variants.reduce(
     (sum, variant) => sum + (Number(variant.weight) || 0),
@@ -1144,7 +1146,9 @@ function VariantsEditor({
           {t("eachVisitorKeepsTheirVariant")}
           {rule.since &&
             t("runningSinceValue", {
-              value: new Date(rule.since).toLocaleDateString(),
+              value: new Date(rule.since).toLocaleDateString(
+                intlLocale(locale),
+              ),
             })}
         </p>
       </div>

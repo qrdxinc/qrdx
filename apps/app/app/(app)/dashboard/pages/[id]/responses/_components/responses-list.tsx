@@ -16,7 +16,7 @@ import { Checkbox } from "@repo/design-system/components/ui/checkbox";
 import { cn } from "@repo/design-system/lib/utils";
 import { Trash as Trash2 } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useId, useMemo, useRef, useState, useTransition } from "react";
 import { deleteFormResponses } from "@/actions/form-responses";
 import {
@@ -30,6 +30,7 @@ import {
   keyLabel,
 } from "@/app/(app)/dashboard/_lib/list-keys";
 import { useUserSettings } from "@/lib/hooks/use-user-settings";
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import {
   type FormAnswer,
   formatAnswerValue,
@@ -45,7 +46,7 @@ export interface ResponseItem {
 }
 
 // Fixed locale and UTC so server and client render the same text.
-const timeFormat = new Intl.DateTimeFormat("en-US", {
+const TIME_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
   month: "short",
   day: "numeric",
   year: "numeric",
@@ -53,7 +54,7 @@ const timeFormat = new Intl.DateTimeFormat("en-US", {
   minute: "2-digit",
   timeZone: "UTC",
   timeZoneName: "short",
-});
+};
 
 function AnswerValue({ answer }: { answer: FormAnswer }) {
   const text = formatAnswerValue(answer);
@@ -86,6 +87,7 @@ export function ResponsesList({
   items: ResponseItem[];
   canDelete: boolean;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.pages.responses.responsesList");
   const router = useRouter();
   const { settings } = useUserSettings();
@@ -174,7 +176,9 @@ export function ResponsesList({
               )}
               <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <time className="font-medium" dateTime={item.createdAt}>
-                  {timeFormat.format(new Date(item.createdAt))}
+                  {dateTimeFormat(locale, TIME_FORMAT_OPTIONS).format(
+                    new Date(item.createdAt),
+                  )}
                 </time>
                 {item.formTitle && (
                   <Badge variant="secondary">{item.formTitle}</Badge>

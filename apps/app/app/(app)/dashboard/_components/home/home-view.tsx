@@ -2,7 +2,8 @@ import { Badge } from "@repo/design-system/components/ui/badge";
 import Link from "next/link";
 import { use } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { formatCount } from "@/lib/format-count";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { workspaceHref } from "@/lib/workspace-paths";
 import { CodeQr } from "../../codes/_components/code-qr";
@@ -14,8 +15,6 @@ import { InviteCard } from "./invite-card";
 import { NewCodeButton } from "./new-code-button";
 import type { HomeProMoments } from "./pro-moments";
 import { WhereHeardCard } from "./where-heard-card";
-
-const number = (value: number) => value.toLocaleString("en-US");
 
 /**
  * One figure of the strip under the header: the label above the number,
@@ -45,11 +44,6 @@ function Stat({
   );
 }
 
-const STATUS_LABELS = {
-  archived: "Archived",
-  disabled: "Disabled",
-} as const;
-
 /**
  * The app's front page: the numbers that matter and the newest codes. "Get
  * set up" is the app shell's launcher (components/app-shell/setup-guide.tsx).
@@ -71,6 +65,8 @@ export function HomeView({
   firstRun: HomeFirstRun;
 }) {
   const t = use(getAppTranslations("app.dashboard.home.homeView"));
+  const locale = use(getAppLocale());
+  const number = (value: number) => formatCount(value, locale);
   const workspace = data.teamName ?? "Workspace";
   const href = (path: string) => workspaceHref(slug, path);
   const newest = data.recent[0];
@@ -158,9 +154,9 @@ export function HomeView({
               const status =
                 code.status === "active"
                   ? code.paused
-                    ? "Paused"
+                    ? t("statuses.paused")
                     : null
-                  : STATUS_LABELS[code.status];
+                  : t(`statuses.${code.status}`);
               return (
                 <li key={code.id}>
                   {/* Each code shows as the code itself, in its saved design. */}

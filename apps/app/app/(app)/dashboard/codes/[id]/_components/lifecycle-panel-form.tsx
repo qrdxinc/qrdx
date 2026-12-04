@@ -22,6 +22,7 @@ import {
 } from "@/actions/code-lifecycle";
 import { PageSection } from "@/components/app-shell/page-section";
 import { useLocaleRouter as useRouter } from "@/components/i18n/locale-link";
+import { formatCount } from "@/lib/format-count";
 import type { Translator } from "@/lib/i18n/translator";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
@@ -401,7 +402,7 @@ export function LifecyclePanelForm({
             </div>
             <p className="text-muted-foreground text-xs">
               {t("countsScansTheWayYour", {
-                value: view.scanCount.toLocaleString("en-US"),
+                value: formatCount(view.scanCount, locale),
               })}
             </p>
           </div>

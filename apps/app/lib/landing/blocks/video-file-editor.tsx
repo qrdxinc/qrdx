@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import {
   ChoiceField,
@@ -10,24 +11,22 @@ import { FileSourceField } from "@/lib/files/components/file-source-field";
 import type { BlockEditorProps } from "../registry";
 import type { VideoFileBlockProps } from "./video-file";
 
-const rejectStreamingLinks = (url: string) =>
-  parseVideoUrl(url)
-    ? "That's a video page, not a video file. Use the Video block for YouTube, Vimeo or Loom."
-    : null;
-
 export function VideoFileEditor({
   value,
   onChange,
   context,
 }: BlockEditorProps<VideoFileBlockProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.videoFileEditor");
+  const rejectStreamingLinks = (url: string) =>
+    parseVideoUrl(url) ? t("notAVideoFile") : null;
   const set = (patch: Partial<VideoFileBlockProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <FileSourceField
         kind="video"
-        label="Video"
-        linkHint="Uploads play everywhere as MP4 (H.264). For YouTube, Vimeo or Loom, use the Video block."
+        label={t("video")}
+        linkHint={t("uploadsPlayEverywhereAsMp4")}
         linkPlaceholder="https://example.com/clip.mp4"
         onChange={(source) => set({ source })}
         storageEnabled={context.storageEnabled}
@@ -36,30 +35,30 @@ export function VideoFileEditor({
       />
       <FileSourceField
         kind="image"
-        label="Poster image"
+        label={t("posterImage")}
         linkPlaceholder="https://example.com/poster.jpg"
         onChange={(poster) => set({ poster })}
         storageEnabled={context.storageEnabled}
         value={value.poster}
       />
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         value={value.title}
       />
       <TextField
-        label="Description"
+        label={t("description")}
         maxLength={500}
         multiline
         onChange={(description) => set({ description })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         rows={2}
         value={value.description}
       />
       <ChoiceField
-        label="Shape"
+        label={t("shape")}
         onChange={(aspect) => set({ aspect })}
         options={[
           { value: "landscape", label: "16:9" },
@@ -70,8 +69,8 @@ export function VideoFileEditor({
       />
       <SwitchField
         checked={value.autoplay}
-        hint="Plays muted on a loop as soon as the page opens."
-        label="Autoplay"
+        hint={t("playsMutedOnALoop")}
+        label={t("autoplay")}
         onChange={(autoplay) => set({ autoplay })}
       />
     </div>

@@ -40,7 +40,7 @@ import {
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { getDomainOptions } from "@/app/(app)/dashboard/domains/_lib/domains";
 import { readFreezeStatus } from "@/lib/freeze/server";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { loadPage } from "@/lib/paging";
 import { can } from "@/lib/permissions";
 import { playgroundHref } from "@/lib/playground-links";
@@ -80,6 +80,7 @@ export async function CodesView({
   upgradeHref: string;
   searchParams: Promise<SearchParams>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.codes.codesView");
   const tp = await getAppTranslations("app.dashboard.paging");
   const scope = await requireDashboardScope();
@@ -291,7 +292,7 @@ export async function CodesView({
                 summary={t("pagePageOfPagecountTotal", {
                   page,
                   pageCount,
-                  total: formatNumber(total),
+                  total: formatNumber(total, locale),
                 })}
               />
             </div>

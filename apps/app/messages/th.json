@@ -4889,7 +4889,13 @@
           "apiKey": "API key",
           "forWorkspacenameItCanDo": "สำหรับ {workspaceName} ทำได้ตามที่บทบาทของคุณอนุญาต ภายในขอบเขตของคีย์",
           "forYourOwnWorkspaceWithin": "สำหรับเวิร์กสเปซของคุณเอง ภายในขอบเขตที่คุณเลือก",
-          "keyRevoked": "เพิกถอนคีย์แล้ว"
+          "keyRevoked": "เพิกถอนคีย์แล้ว",
+          "lastUsedDate": "ใช้ล่าสุด {date}",
+          "neverUsed": "ไม่เคยใช้งาน",
+          "expiredDate": "หมดอายุเมื่อ {date}",
+          "expiresDate": "หมดอายุ {date}",
+          "byName": "โดย {name}",
+          "aFormerMember": "อดีตสมาชิก"
         },
         "appCredentials": {
           "credentials": "ข้อมูลรับรอง",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# วัน} other {# วัน}}",
           "expiryOneYear": "1 ปี",
-          "checkTheForm": "โปรดตรวจสอบแบบฟอร์ม"
+          "checkTheForm": "โปรดตรวจสอบแบบฟอร์ม",
+          "issues": {
+            "name": "ตั้งชื่อให้คีย์",
+            "nameTooLong": "ชื่อต้องมีความยาวไม่เกิน 64 ตัวอักษร",
+            "scopes": "เลือกอย่างน้อยหนึ่งขอบเขตสิทธิ์"
+          }
         },
         "developersView": {
           "oauthApps": "แอป OAuth",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " การเปลี่ยนชื่อ โลโก้ หรือเว็บไซต์ จะทำให้เครื่องหมายยืนยันหายไปจนกว่า QRdx จะตรวจสอบแอปอีกครั้ง",
           "uploadsAreSavedToThis": " ไฟล์ที่อัปโหลดจะถูกบันทึกลงในไฟล์ของเวิร์กสเปซนี้",
-          "pasteAnHttpsLinkTo": " วางลิงก์ https:// ของรูปภาพ"
+          "pasteAnHttpsLinkTo": " วางลิงก์ https:// ของรูปภาพ",
+          "checkTheForm": "ตรวจสอบแบบฟอร์ม"
         },
         "oauthAppList": {
           "verified": "ยืนยันแล้ว",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "สร้าง QR Code แบบไดนามิก แล้วการสแกนจะแสดงที่นี่ ควบคู่กับโค้ดอื่นทั้งหมดในเวิร์กสเปซนี้",
           "goToCodes": "ไปที่โค้ด",
           "scansOverTime": "การสแกนตามช่วงเวลา",
-          "allCodesPerDayLast": "ทุกโค้ด รายวัน {value} ล่าสุด (UTC)",
           "topCodes": "โค้ดยอดนิยม",
           "noScansInThisPeriod": "ไม่มีการสแกนในช่วงเวลานี้",
           "compareCodes": "เปรียบเทียบโค้ด",
@@ -5541,7 +5552,6 @@
           "totalScans": "การสแกนทั้งหมด",
           "scansInRange": "การสแกนในช่วงนี้",
           "uniqueVisitors": "ผู้เข้าชมที่ไม่ซ้ำ",
-          "allCodesLastValue": "ทุกโค้ด {value} ล่าสุด",
           "topCountries": "ประเทศยอดนิยม",
           "devices": "อุปกรณ์",
           "unknown": "ไม่ทราบ",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": " (กฎด้านภาษาและจำนวนการสแกนไม่สามารถนำมาย้อนดูได้ จึงอาจรวมการสแกนที่กฎเหล่านั้นส่งไปยังที่อื่นด้วย)",
           "unknown": "ไม่ทราบ",
           "sinceDate": "ตั้งแต่ {date}, {timeZone}",
-          "sinceDateBusiest": "ตั้งแต่ {date}, {timeZone} · ชั่วโมงที่คึกคักที่สุด {hour}:00"
+          "sinceDateBusiest": "ตั้งแต่ {date}, {timeZone} · ชั่วโมงที่คึกคักที่สุด {hour}:00",
+          "olderScansReplayed": "{count, plural, other {การสแกนเก่า # รายการถูกบันทึกก่อนที่จะมีการจัดเก็บตัวแปร และถูกประมวลผลซ้ำด้วยกฎปัจจุบัน}}"
         },
         "analyticsTab": {
           "exportCsv": "ส่งออก CSV",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "เปลี่ยนสิ่งที่โค้ดนี้เปิด",
           "pickAStartingPointYou": "เลือกจุดเริ่มต้น คุณแก้ไขทุกบล็อก สี และข้อความในตัวแก้ไขได้",
           "theShortLinkAndPrinted": "ลิงก์สั้นและโค้ดที่พิมพ์ไว้แล้วจะยังเหมือนเดิม และการสแกนจะยังนับที่นี่ ตอนนี้โค้ดเปิด {opensNow}",
-          "untitledTypelabel": "{typeLabel} ไม่มีชื่อ"
+          "untitledTypelabel": "{typeLabel} ไม่มีชื่อ",
+          "scansNowOpenValue": "ตอนนี้การสแกนจะเปิด {value}",
+          "aPageThatWasDeleted": "หน้าที่ถูกลบไปแล้ว"
         },
         "codeTabsNav": {
           "codeSections": "ส่วนของโค้ด",
@@ -6481,7 +6494,9 @@
           "opens": "เปิดไปที่",
           "movedToTrash": "ย้ายไปถังขยะแล้ว",
           "created": "สร้างเมื่อ",
-          "shortLinkCopied": "คัดลอกลิงก์สั้นแล้ว"
+          "shortLinkCopied": "คัดลอกลิงก์สั้นแล้ว",
+          "scanCount": "{count, plural, one {# การสแกน} other {# การสแกน}}",
+          "sevenDaysShort": "7 วัน"
         },
         "codesHeader": {
           "dynamicQrCodes": "QR Code แบบไดนามิก:",
@@ -6598,7 +6613,17 @@
             "scans": "สแกนมากที่สุด",
             "recent": "สแกนล่าสุด",
             "title": "ชื่อ ก–ฮ"
-          }
+          },
+          "statuses": {
+            "active": "ใช้งานอยู่",
+            "archived": "เก็บถาวร",
+            "trash": "ถังขยะ"
+          },
+          "types": {
+            "link": "ลิงก์เว็บไซต์",
+            "page": "หน้าเว็บที่โฮสต์"
+          },
+          "favorites": "รายการโปรด"
         },
         "codesView": {
           "noDynamicQrCodesYet": "ยังไม่มี QR Code แบบไดนามิก",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "การสแกน QR และการแตะ NFC",
-          "qrQrScansNfcNfc": "สแกน QR {qr} ครั้ง, แตะ NFC {nfc} ครั้ง"
+          "qrQrScansNfcNfc": "สแกน QR {qr} ครั้ง, แตะ NFC {nfc} ครั้ง",
+          "sources": {
+            "qr": "การสแกน QR",
+            "nfc": "การแตะ NFC"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "แชร์ข้อมูลวิเคราะห์",
@@ -7043,7 +7072,10 @@
           "scanLimit": "ครบขีดจำกัดการสแกนแล้ว",
           "scanLimitTitle": "ครบขีดจำกัดการสแกนแล้ว: การสแกนจะไปที่ URL สำรองหรือหน้าแบบกลาง ๆ จนกว่าคุณจะเพิ่มหรือล้างขีดจำกัด",
           "notStarted": "ยังไม่เริ่มใช้งาน",
-          "notStartedTitle": "ยังไม่เริ่มใช้งาน: ผู้สแกนจะเห็นหน้า “กลับมาใหม่ภายหลัง” จนกว่าจะถึงวันเริ่มต้น"
+          "notStartedTitle": "ยังไม่เริ่มใช้งาน: ผู้สแกนจะเห็นหน้า “กลับมาใหม่ภายหลัง” จนกว่าจะถึงวันเริ่มต้น",
+          "active": "ใช้งานอยู่",
+          "archived": "เก็บถาวร",
+          "disabled": "ปิดใช้งาน"
         },
         "tagDialogs": {
           "color": "สี",
@@ -7437,7 +7469,8 @@
             "currentPage": "หน้าปัจจุบัน",
             "currentPageTitled": "หน้าปัจจุบัน ({title})",
             "notFoundPage": "หน้า “ไม่พบหน้า”"
-          }
+          },
+          "pageTypeFallback": "หน้า"
         },
         "themeControls": {
           "savedThemes": "ธีมที่บันทึกไว้",
@@ -7510,7 +7543,10 @@
           "altText": "ข้อความแทนรูป",
           "moveUp": "เลื่อนขึ้น",
           "moveDown": "เลื่อนลง",
-          "remove": "ลบ"
+          "remove": "ลบ",
+          "imageHint": "วางลิงก์ไปยังรูปภาพ JPG, PNG, WebP หรือ SVG",
+          "altTextHint": "อธิบายรูปภาพสำหรับผู้ที่ใช้โปรแกรมอ่านหน้าจอ",
+          "add": "เพิ่ม"
         },
         "unpublishedBar": {
           "notLiveYet": "ยังไม่เผยแพร่",
@@ -7661,6 +7697,538 @@
             "forms": "แบบฟอร์ม",
             "commerce": "เมนูและการค้า",
             "layout": "เลย์เอาต์"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "ชื่อส่วน",
+            "optionalEGVisitUs": "ไม่บังคับ เช่น แวะมาหาเรา",
+            "placeName": "ชื่อสถานที่",
+            "optionalEGCaféLuna": "ไม่บังคับ เช่น Café Luna",
+            "street": "ถนน",
+            "city": "เมือง",
+            "postalCode": "รหัสไปรษณีย์",
+            "stateRegion": "รัฐ / ภูมิภาค",
+            "country": "ประเทศ",
+            "note": "หมายเหตุ",
+            "optionalEGEntranceOn": "ไม่บังคับ เช่น ทางเข้าอยู่ที่ถนนสายที่ 2",
+            "embedsGoogleMapsWhichLoads": "ฝัง Google Maps ซึ่งจะโหลดเนื้อหาจาก Google ให้ผู้เข้าชม",
+            "showAMap": "แสดงแผนที่",
+            "addsAWazeButtonNext": "เพิ่มปุ่ม Waze ถัดจาก Google Maps และ Apple Maps",
+            "wazeButton": "ปุ่ม Waze"
+          },
+          "appsEditor": {
+            "appName": "ชื่อแอป",
+            "description": "คำอธิบาย",
+            "appIcon": "ไอคอนแอป",
+            "appStoreLink": "ลิงก์ App Store",
+            "googlePlayLink": "ลิงก์ Google Play",
+            "shownFirstOnComputersAnd": "แสดงเป็นอันดับแรกบนคอมพิวเตอร์และอุปกรณ์อื่น ๆ",
+            "websiteOrWebApp": "เว็บไซต์หรือเว็บแอป",
+            "websiteButtonLabel": "ข้อความบนปุ่มเว็บไซต์",
+            "openInYourBrowser": "เปิดในเบราว์เซอร์ของคุณ",
+            "shownFirstOnIphone": "แสดงเป็นอันดับแรกบน iPhone และ iPad",
+            "shownFirstOnAndroid": "แสดงเป็นอันดับแรกบนโทรศัพท์และแท็บเล็ต Android",
+            "notAStoreLink": "ดูเหมือนไม่ใช่ลิงก์ {host}"
+          },
+          "audioEditor": {
+            "tracks": "แทร็ก",
+            "title": "ชื่อ",
+            "optionalEGNewEp": "ไม่บังคับ เช่น EP ใหม่",
+            "description": "คำอธิบาย",
+            "optional": "ไม่บังคับ",
+            "coverImage": "ภาพปก",
+            "trackTitle": "ชื่อแทร็ก",
+            "artist": "ศิลปิน",
+            "downloadButton": "ปุ่มดาวน์โหลด"
+          },
+          "buttonEditor": {
+            "label": "ป้ายชื่อ",
+            "aWebLinkAnEmail": "ลิงก์เว็บ อีเมล หรือหมายเลขโทรศัพท์",
+            "link": "ลิงก์",
+            "style": "สไตล์",
+            "noteUnderTheButton": "หมายเหตุใต้ปุ่ม",
+            "optionalEGOpensIn": "ไม่บังคับ เช่น เปิดใน Google Maps",
+            "styles": {
+              "filled": "แบบทึบ",
+              "outline": "แบบเส้นขอบ",
+              "soft": "แบบอ่อน"
+            }
+          },
+          "contactEditor": {
+            "address": "ที่อยู่",
+            "photo": "รูปภาพ",
+            "optionalWidePhotoAcrossThe": "รูปภาพแนวกว้างด้านบนของนามบัตร เป็นตัวเลือกเสริม เช่น รูปออฟฟิศหรือผลงานของคุณ",
+            "coverImage": "ภาพปก",
+            "firstName": "ชื่อ",
+            "lastName": "นามสกุล",
+            "jobTitle": "ตำแหน่งงาน",
+            "company": "บริษัท",
+            "bio": "ประวัติย่อ",
+            "addPhone": "เพิ่มเบอร์โทร",
+            "phones": "เบอร์โทร",
+            "type": "ประเภท",
+            "number": "หมายเลข",
+            "reachableOnWhatsapp": "ติดต่อได้ทาง WhatsApp",
+            "addEmail": "เพิ่มอีเมล",
+            "emails": "อีเมล",
+            "nameExampleCom": "name@example.com",
+            "website": "เว็บไซต์",
+            "street": "ถนน",
+            "city": "เมือง",
+            "postalCode": "รหัสไปรษณีย์",
+            "stateRegion": "รัฐ / ภูมิภาค",
+            "country": "ประเทศ",
+            "visitorsDownloadAVcardVcf": "ผู้เข้าชมดาวน์โหลด vCard (.vcf) ที่มีรายละเอียดและรูปภาพเหล่านี้ได้",
+            "saveContactButton": "ปุ่มบันทึกผู้ติดต่อ",
+            "shareButton": "ปุ่มแชร์",
+            "phoneKinds": {
+              "mobile": "มือถือ",
+              "work": "ที่ทำงาน",
+              "home": "บ้าน",
+              "fax": "แฟกซ์",
+              "other": "อื่น ๆ"
+            },
+            "emailKinds": {
+              "work": "ที่ทำงาน",
+              "home": "ส่วนตัว",
+              "other": "อื่นๆ"
+            },
+            "phoneN": "โทรศัพท์ {n}",
+            "emailN": "อีเมล {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "ปุ่ม (ไม่บังคับ)",
+            "headline": "หัวข้อ",
+            "n20OffYourNextOrder": "ลด 20% สำหรับออเดอร์ถัดไป",
+            "description": "คำอธิบาย",
+            "couponCode": "รหัสคูปอง",
+            "welcome20": "WELCOME20",
+            "barcode": "บาร์โค้ด",
+            "n12DigitsTheCheckDigit": "12 หลัก (ระบบจะเพิ่มเลขตรวจสอบให้) หรือครบ 13 หลัก",
+            "leaveEmptyToEncodeThe": "เว้นว่างไว้เพื่อเข้ารหัสรหัสคูปอง",
+            "barcodeValue": "ค่าของบาร์โค้ด",
+            "validFrom": "ใช้ได้ตั้งแต่",
+            "validUntil": "ใช้ได้จนถึง",
+            "termsAndConditions": "ข้อกำหนดและเงื่อนไข",
+            "visitorsTapRedeemAtThe": "ผู้เข้าชมแตะ ใช้คูปอง ที่หน้าเคาน์เตอร์ และระบบจะนับการใช้คูปองในหน้าการตอบกลับของหน้านี้ แต่ไม่สามารถป้องกันการใช้รหัสเดียวกันบนโทรศัพท์เครื่องอื่นได้",
+            "redeemButton": "ปุ่มใช้คูปอง",
+            "label": "ป้ายชื่อ",
+            "shopOnline": "ช้อปออนไลน์",
+            "link": "ลิงก์",
+            "none": "ไม่มี",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "หัวข้อ",
+            "optional": "ไม่บังคับ",
+            "addDetail": "เพิ่มรายละเอียด",
+            "label": "ป้ายชื่อ",
+            "bedrooms": "ห้องนอน",
+            "emptyDetailsAreHidden": "รายละเอียดที่ว่างจะถูกซ่อน",
+            "value": "ค่า",
+            "layout": "เลย์เอาต์",
+            "list": "รายการ",
+            "tiles": "ไทล์",
+            "detailN": "รายละเอียด {n}"
+          },
+          "dividerEditor": {
+            "line": "เส้น",
+            "label": "ป้ายชื่อ",
+            "optionalEGFollowUs": "ไม่บังคับ เช่น ติดตามเรา",
+            "solid": "เส้นทึบ",
+            "dashed": "เส้นประ",
+            "dotted": "เส้นจุด",
+            "ornament": "ลายประดับ"
+          },
+          "eventEditor": {
+            "useMine": "ใช้ของฉัน",
+            "buttonOptional": "ปุ่ม (ไม่บังคับ)",
+            "eventName": "ชื่ออีเวนต์",
+            "description": "คำอธิบาย",
+            "allDayEvent": "อีเวนต์ทั้งวัน",
+            "starts": "เริ่ม",
+            "lastDayOptional": "วันสุดท้าย (ไม่บังคับ)",
+            "optionalDefault1Hour": "ไม่บังคับ (ค่าเริ่มต้น: 1 ชั่วโมง)",
+            "ends": "สิ้นสุด",
+            "timesAreShownToVisitors": "เวลาจะแสดงให้ผู้เข้าชมตามเขตเวลานี้",
+            "timeZone": "เขตเวลา",
+            "useLocalzone": "ใช้ {localZone}",
+            "venue": "สถานที่จัดงาน",
+            "theGrandHall": "แกรนด์ฮอลล์",
+            "usedForTheMapLink": "ใช้สำหรับลิงก์แผนที่และรายการในปฏิทิน",
+            "address": "ที่อยู่",
+            "n1MainStreetSpringfield": "1 ถนนเมน เมืองสปริงฟิลด์",
+            "livestreamOrVideoCallIf": "ไลฟ์สตรีมหรือวิดีโอคอล (ถ้ามี)",
+            "onlineLink": "ลิงก์ออนไลน์",
+            "organizer": "ผู้จัดงาน",
+            "organizerEmail": "อีเมลผู้จัดงาน",
+            "organizerWebsite": "เว็บไซต์ผู้จัดงาน",
+            "label": "ป้ายชื่อ",
+            "getTickets": "รับตั๋ว",
+            "link": "ลิงก์",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook และ Yahoo",
+            "addToCalendarButton": "ปุ่มเพิ่มลงในปฏิทิน"
+          },
+          "fileDownloadEditor": {
+            "files": "ไฟล์",
+            "title": "ชื่อเรื่อง",
+            "optionalEGDownloads": "ไม่บังคับ เช่น ดาวน์โหลด",
+            "description": "คำอธิบาย",
+            "optional": "ไม่บังคับ",
+            "label": "ป้ายชื่อ",
+            "defaultsToTheFileName": "ค่าเริ่มต้นคือชื่อไฟล์"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "คำตอบจะแสดงในหน้าการตอบกลับของหน้านี้ คำตอบของผู้เข้าชมจะถูกเก็บไว้กับหน้าเว็บ ควรขอเฉพาะข้อมูลที่จำเป็น และแจ้งให้ชัดเจนว่าจะใช้ข้อมูลติดต่ออย่างไร",
+            "twoOptionsAreTheSame": "มีตัวเลือกซ้ำกันสองรายการ โปรดแก้ให้แต่ละตัวเลือกไม่เหมือนกัน",
+            "oneOptionPerLineUp": "หนึ่งตัวเลือกต่อบรรทัด สูงสุด {max} ตัวเลือก",
+            "options": "ตัวเลือก",
+            "type": "ประเภท",
+            "checkboxText": "ข้อความช่องทำเครื่องหมาย",
+            "question": "คำถาม",
+            "iAgreeToBeContacted": "ฉันยินยอมให้ติดต่อกลับเกี่ยวกับความคิดเห็นของฉัน",
+            "whatDidYouThink": "คุณรู้สึกอย่างไรบ้าง",
+            "helpText": "ข้อความช่วยเหลือ",
+            "longAnswer": "คำตอบแบบยาว",
+            "maxLength": "ความยาวสูงสุด",
+            "placeholder": "ข้อความตัวอย่าง",
+            "stars": "ดาว",
+            "labelAt0": "ป้ายกำกับที่ 0",
+            "labelAt10": "ป้ายกำกับที่ 10",
+            "checkboxesInsteadOfASingle": "ช่องทำเครื่องหมายแทนการเลือกเพียงข้อเดียว",
+            "allowSeveralAnswers": "อนุญาตให้ตอบได้หลายข้อ",
+            "required": "จำเป็นต้องตอบ",
+            "title": "ชื่อเรื่อง",
+            "intro": "คำนำ",
+            "addQuestion": "เพิ่มคำถาม",
+            "questions": "คำถาม",
+            "buttonLabel": "ข้อความบนปุ่ม",
+            "thankYouMessage": "ข้อความขอบคุณ",
+            "npsLowDefault": "ไม่น่าจะแนะนำ",
+            "npsHighDefault": "น่าจะแนะนำมาก",
+            "optionN": "ตัวเลือกที่ {n}",
+            "fieldTypes": {
+              "text": "ข้อความ",
+              "email": "อีเมล",
+              "phone": "โทรศัพท์",
+              "stars": "การให้คะแนนด้วยดาว",
+              "nps": "NPS (0–10)",
+              "choice": "ตัวเลือก",
+              "consent": "ช่องทำเครื่องหมาย"
+            }
+          },
+          "galleryEditor": {
+            "photos": "รูปภาพ",
+            "title": "ชื่อเรื่อง",
+            "optional": "ไม่บังคับ",
+            "description": "คำอธิบาย",
+            "describeThePhotoForPeople": "อธิบายรูปภาพสำหรับผู้ใช้โปรแกรมอ่านหน้าจอ",
+            "altText": "ข้อความแทนรูป",
+            "caption": "คำบรรยาย",
+            "optionalShownFullScreen": "ไม่บังคับ แสดงแบบเต็มหน้าจอ",
+            "columns": "คอลัมน์",
+            "shape": "รูปทรง",
+            "squareTiles": "ภาพสี่เหลี่ยมจัตุรัส",
+            "original": "ต้นฉบับ"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "เพิ่มภาพปกเพื่อใช้เลย์เอาต์นี้",
+            "layout": "เลย์เอาต์",
+            "optionalLikeEst2014Brooklyn": "ไม่บังคับ เช่น Est. 2014 · Brooklyn",
+            "smallLineAboveTheTitle": "บรรทัดเล็กเหนือชื่อเรื่อง",
+            "nameOrTitle": "ชื่อหรือตำแหน่ง",
+            "titleSize": "ขนาดชื่อเรื่อง",
+            "bio": "ประวัติย่อ",
+            "photoOrLogo": "รูปภาพหรือโลโก้",
+            "photoShape": "รูปทรงของรูปภาพ",
+            "coverImage": "ภาพปก",
+            "alignment": "การจัดแนว",
+            "regular": "ปกติ",
+            "large": "ใหญ่",
+            "extraLarge": "ใหญ่พิเศษ",
+            "circle": "วงกลม",
+            "rounded": "มุมโค้งมน",
+            "square": "สี่เหลี่ยมจัตุรัส",
+            "center": "กึ่งกลาง",
+            "left": "ชิดซ้าย",
+            "layouts": {
+              "stack": "เรียงซ้อน",
+              "hero": "รูปภาพพร้อมข้อความทับ",
+              "banner": "แบนเนอร์พร้อมรูปภาพที่ซ้อนทับ",
+              "split": "รูปภาพข้างข้อความ"
+            },
+            "coverHints": {
+              "stack": "แบนเนอร์แนวกว้างที่แสดงเหนือรูปภาพ (3:1)",
+              "hero": "ภาพปกจะเต็มส่วนบนของหน้า โดยมีข้อความของคุณซ้อนอยู่ด้านบน ภาพแนวตั้งหรือภาพสี่เหลี่ยมจัตุรัสจะให้ผลดีที่สุด",
+              "banner": "แสดงเต็มความกว้างที่ด้านบน และค่อยๆ จางลงเข้ากับหน้า",
+              "split": "แบนเนอร์แนวกว้างที่แสดงเหนือรูปภาพ (3:1)"
+            }
+          },
+          "hoursEditor": {
+            "mine": "ของฉัน",
+            "closed": "ปิด",
+            "to": "ถึง",
+            "addHours": "เพิ่มเวลาทำการ",
+            "title": "ชื่อเรื่อง",
+            "usedForTheOpenNow": "ใช้สำหรับป้าย “เปิดอยู่ตอนนี้” หากเว้นว่างไว้ ป้ายจะไม่แสดง",
+            "timeZone": "เขตเวลา",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "ใช้เขตเวลาของฉัน",
+            "openOnName": "เปิด{name}",
+            "copyHoursFromValue": "คัดลอกเวลาทำการจาก {value}",
+            "sameAsTheDayBefore": "เหมือนกับวันก่อนหน้า",
+            "nameOpens": "{name} เปิด",
+            "nameCloses": "{name} ปิด",
+            "removeTheseHours": "ลบเวลาทำการนี้",
+            "note": "หมายเหตุ",
+            "optionalEGClosedOn": "ไม่บังคับ เช่น ปิดในวันหยุดนักขัตฤกษ์"
+          },
+          "imageEditor": {
+            "image": "รูปภาพ",
+            "caption": "คำบรรยาย",
+            "optional": "ไม่บังคับ",
+            "optionalOpenAPageWhen": "ไม่บังคับ: เปิดหน้าเว็บเมื่อแตะที่รูปภาพ",
+            "link": "ลิงก์",
+            "shape": "รูปทรง",
+            "roundedCorners": "มุมโค้งมน",
+            "original": "ต้นฉบับ"
+          },
+          "linksEditor": {
+            "sectionTitle": "ชื่อส่วน",
+            "optional": "ไม่บังคับ",
+            "addLink": "เพิ่มลิงก์",
+            "label": "ป้ายชื่อ",
+            "link": "ลิงก์",
+            "description": "คำอธิบาย",
+            "theTilesPicturePortrait4": "รูปภาพของไทล์ (แนวตั้ง 4:5 หรือแนวกว้าง 2:1 เมื่อไฮไลต์)",
+            "optionalSquareImageShownAt": "รูปภาพสี่เหลี่ยมจัตุรัส (ไม่บังคับ) ที่แสดงที่ด้านหน้าของปุ่ม",
+            "thumbnail": "ภาพขนาดย่อ",
+            "highlightThisLink": "ไฮไลต์ลิงก์นี้",
+            "layout": "เลย์เอาต์",
+            "tileStyle": "สไตล์ไทล์",
+            "buttonStyle": "สไตล์ปุ่ม",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp และเว็บไซต์ที่รู้จักอื่น ๆ จะแสดงไอคอนของตัวเอง",
+            "showSiteIcons": "แสดงไอคอนเว็บไซต์",
+            "list": "รายการ",
+            "gridOfTiles": "ตารางไทล์",
+            "plain": "แบบเรียบ",
+            "rows": "แถว",
+            "imageAndLabelNoCard": "รูปภาพและป้ายชื่อ ไม่มีการ์ด",
+            "thinLinesBetweenLinksNo": "เส้นบางคั่นระหว่างลิงก์ ไม่มีปุ่ม",
+            "linkN": "ลิงก์ {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "รูปภาพ ป้าย ข้อมูลด้านอาหาร และสารก่อภูมิแพ้",
+            "enterANumberLike12": "ป้อนตัวเลข เช่น 12.50",
+            "leaveEmptyToHideThe": "เว้นว่างไว้เพื่อซ่อนราคา",
+            "price": "ราคา",
+            "name": "ชื่อ",
+            "margheritaPizza": "พิซซ่ามาร์เกอริตา",
+            "description": "คำอธิบาย",
+            "afterThePrice": "ต่อท้ายราคา",
+            "priceNote": "หมายเหตุราคา",
+            "perGlass": "ต่อแก้ว",
+            "staysOnTheMenuMarked": "ยังอยู่ในเมนู โดยมีป้ายระบุว่าหมดแล้ว",
+            "soldOut": "หมดแล้ว",
+            "photo": "รูปภาพ",
+            "badge": "ป้ายกำกับ",
+            "chefsPick": "เชฟแนะนำ",
+            "dietary": "อาหารตามข้อจำกัด",
+            "allergens": "สารก่อภูมิแพ้",
+            "title": "ชื่อเรื่อง",
+            "menu": "เมนู",
+            "currency": "สกุลเงิน",
+            "style": "สไตล์",
+            "shortcutChipsAtTheTop": "ชิปทางลัดด้านบนเมื่อเมนูมี 2 หมวดขึ้นไป",
+            "sectionShortcuts": "ทางลัดไปยังหมวด",
+            "addSection": "เพิ่มหมวด",
+            "sections": "หมวด",
+            "sectionName": "ชื่อหมวด",
+            "mains": "จานหลัก",
+            "sectionDescription": "คำอธิบายหมวด",
+            "addItem": "เพิ่มรายการ",
+            "items": "รายการ",
+            "allergenNoticeServiceChargeOpening": "ประกาศเรื่องสารก่อภูมิแพ้ ค่าบริการ เวลาเปิดทำการ…",
+            "footnote": "หมายเหตุ",
+            "cards": "การ์ด",
+            "classic": "คลาสสิก",
+            "likeAPrintedMenuWith": "เหมือนเมนูแบบพิมพ์ มีเส้นประนำไปยังราคา",
+            "sectionN": "หมวด {n}",
+            "itemN": "รายการ {n}"
+          },
+          "menuWifiEditor": {
+            "title": "ชื่อเรื่อง",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "ชื่อเครือข่าย (SSID)",
+            "security": "ความปลอดภัย",
+            "anyoneWhoOpensThisPage": "ทุกคนที่เปิดหน้านี้จะเห็นรหัสผ่านได้",
+            "password": "รหัสผ่าน",
+            "theNetworkDoesntBroadcastIts": "เครือข่ายไม่แสดงชื่อให้เห็น",
+            "hiddenNetwork": "เครือข่ายที่ซ่อนอยู่",
+            "note": "หมายเหตุ",
+            "askStaffIfYouCant": "สอบถามพนักงานหากเชื่อมต่อไม่ได้",
+            "showsWpaOrWepFor": "แสดง WPA หรือ WEP สำหรับแขกที่เพิ่มเครือข่ายด้วยตนเอง",
+            "showTheSecurityType": "แสดงประเภทความปลอดภัย",
+            "shortStepsForIphoneAnd": "ขั้นตอนสั้นๆ สำหรับ iPhone และ Android ตามภาษาของผู้เข้าชมแต่ละคน",
+            "showHowToJoin": "แสดงวิธีเชื่อมต่อ",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "ไม่มี"
+          },
+          "paymentEditor": {
+            "heading": "หัวข้อ",
+            "optionalEGWaysTo": "ไม่บังคับ เช่น ช่องทางการชำระเงิน",
+            "buttonsSay": "ข้อความบนปุ่ม",
+            "addPaymentMethod": "เพิ่มวิธีชำระเงิน",
+            "method": "วิธีชำระเงิน",
+            "yourPageInThePayment": "หน้าของคุณในแอปชำระเงิน เว้นว่างไว้หากต้องการแสดงเฉพาะรายละเอียด",
+            "paymentLink": "ลิงก์ชำระเงิน",
+            "onePerLineLabelValue": "หนึ่งรายการต่อบรรทัด บรรทัดแบบ \"ป้ายชื่อ: ค่า\" จะแสดงป้ายชื่อและคัดลอกค่า",
+            "detailsToCopy": "รายละเอียดที่ให้คัดลอก",
+            "nameShown": "ชื่อที่แสดง",
+            "note": "หมายเหตุ",
+            "optional": "ไม่บังคับ",
+            "shownUnderTheMethodsFor": "แสดงใต้วิธีชำระเงิน เช่น เงินนี้เป็นค่าอะไร",
+            "typeNames": {
+              "bank": "โอนเงินผ่านธนาคาร",
+              "other": "อื่นๆ"
+            },
+            "actionOptions": {
+              "pay": "ชำระเงินด้วย…",
+              "donate": "บริจาคด้วย…",
+              "tip": "ให้ทิปผ่าน…"
+            }
+          },
+          "pdfEditor": {
+            "title": "ชื่อเรื่อง",
+            "optionalEGOurMenu": "ไม่บังคับ เช่น เมนูของเรา",
+            "description": "คำอธิบาย",
+            "optional": "ไม่บังคับ",
+            "buttonText": "ข้อความบนปุ่ม",
+            "openPdf": "เปิด PDF",
+            "onlyPdfsUploadedToQrdx": "หน้านี้จะแสดงเฉพาะ PDF ที่อัปโหลดไปยัง QRdx ส่วนลิงก์ไปยังเว็บไซต์อื่นจะเปิดผ่านปุ่ม",
+            "shownOnTabletsAndComputers": "แสดงบนแท็บเล็ตและคอมพิวเตอร์ ส่วนโทรศัพท์จะเปิด PDF แบบเต็มหน้าจอ",
+            "showThePdfOnThe": "แสดง PDF บนหน้านี้",
+            "downloadButton": "ปุ่มดาวน์โหลด"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "ในกรณีนี้ QR Code ของหน้านี้ใช้ลิงก์แบบสั้น เพราะ GTIN จะเปิดได้เฉพาะหน้าบนโดเมนของคุณเอง จึงไม่มีใครอ้างสิทธิ์ผลิตภัณฑ์ของแบรนด์อื่นได้",
+            "addTheProductsGtinAnd": "เพิ่ม GTIN ของผลิตภัณฑ์ แล้วเมื่อเผยแพร่ https://{customDomain}/01/&lt;GTIN&gt; จะเปิดหน้านี้",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "เปิดหน้านี้เมื่อเผยแพร่แล้ว และนับเป็นการสแกน QR Code ของหน้านี้ ใช้ลิงก์นี้เป็นเนื้อหาของ QR Code บนบรรจุภัณฑ์ของคุณ",
+            "nutrition": "โภชนาการ",
+            "copyGs1DigitalLink": "คัดลอก GS1 Digital Link",
+            "heading": "หัวข้อ",
+            "optionalEGAboutThis": "ไม่บังคับ เช่น เกี่ยวกับผลิตภัณฑ์นี้",
+            "theNumberUnderTheProducts": "ตัวเลขใต้บาร์โค้ดของผลิตภัณฑ์ มี 8, 12, 13 หรือ 14 หลัก",
+            "gtinBarcodeNumber": "GTIN (เลขบาร์โค้ด)",
+            "optional": "ไม่บังคับ",
+            "showTheGtinOnThe": "แสดง GTIN บนหน้านี้",
+            "addCertification": "เพิ่มใบรับรอง",
+            "certificationsAndLabels": "ใบรับรองและฉลาก",
+            "label": "ฉลาก",
+            "certifiedOrganic": "ได้รับการรับรองออร์แกนิก",
+            "lineBreaksAreKept": "คงการขึ้นบรรทัดใหม่ไว้",
+            "ingredientsOrMaterials": "ส่วนประกอบหรือวัตถุดิบ",
+            "containsAllergens": "มีสารก่อภูมิแพ้",
+            "allergenNote": "หมายเหตุสารก่อภูมิแพ้",
+            "mayContainTracesOfPeanuts": "อาจมีร่องรอยของถั่วลิสง",
+            "valuesAre": "ค่าที่ระบุเป็น",
+            "per100G": "ต่อ 100 กรัม",
+            "addNutrient": "เพิ่มสารอาหาร",
+            "nutrient": "สารอาหาร",
+            "protein": "โปรตีน",
+            "amount": "ปริมาณ",
+            "indentUnderTheRowAbove": "เยื้องใต้แถวด้านบน",
+            "addSection": "เพิ่มส่วน",
+            "moreInformationOpensOnTap": "ข้อมูลเพิ่มเติม (เปิดเมื่อแตะ)",
+            "title": "หัวข้อ",
+            "careRecyclingOrigin": "การดูแลรักษา, การรีไซเคิล, แหล่งที่มา...",
+            "text": "ข้อความ",
+            "moveTheCodeToA": " ย้ายโค้ดไปยังโดเมนที่กำหนดเอง เพื่อให้เปิดหน้านี้จาก GS1 Digital Link ได้ด้วย (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "คัดลอก GS1 Digital Link แล้ว",
+            "certificationN": "การรับรอง {n}",
+            "nutrientN": "สารอาหาร {n}",
+            "sectionN": "ส่วน {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "แสดงให้ผู้เข้าชมทุกคนเห็น เว็บไซต์รีวิว รวมถึง Google ไม่อนุญาตให้แสดงลิงก์รีวิวเฉพาะกับคนที่ให้คะแนนคุณสูง",
+            "title": "หัวข้อ",
+            "text": "ข้อความ",
+            "addReviewSite": "เพิ่มเว็บไซต์รีวิว",
+            "reviewSites": "เว็บไซต์รีวิว",
+            "site": "เว็บไซต์",
+            "reviewLink": "ลิงก์รีวิว",
+            "buttonText": "ข้อความบนปุ่ม",
+            "reviewUsOnGoogle": "รีวิวเราบน Google",
+            "platformOther": "อื่นๆ",
+            "reviewSite": "เว็บไซต์รีวิว",
+            "platformHints": {
+              "google": "ใน Google Business Profile ให้เลือก \"ขอรีวิว\" แล้วคัดลอกลิงก์",
+              "tripadvisor": "ลิงก์ \"เขียนรีวิว\" ของ Tripadvisor ของคุณ",
+              "yelp": "หน้าธุรกิจของคุณบน Yelp หรือลิงก์ \"เขียนรีวิว\"",
+              "facebook": "แท็บรีวิวของเพจ Facebook ของคุณ",
+              "trustpilot": "หน้ารีวิว Trustpilot ของคุณ (trustpilot.com/evaluate/…)",
+              "other": "หน้าใดก็ได้ที่ลูกค้าสามารถเขียนรีวิวได้"
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "เพิ่มโปรไฟล์",
+            "network": "เครือข่าย",
+            "profileLink": "ลิงก์โปรไฟล์",
+            "handle": "ชื่อผู้ใช้",
+            "yourname": "@ชื่อของคุณ",
+            "style": "สไตล์",
+            "icons": "ไอคอน",
+            "buttons": "ปุ่ม",
+            "list": "รายการ"
+          },
+          "spacerEditor": {
+            "height": "ความสูง"
+          },
+          "textEditor": {
+            "heading": "หัวข้อ",
+            "lineBreaksAreKept": "คงการขึ้นบรรทัดใหม่ไว้",
+            "text": "ข้อความ",
+            "alignment": "การจัดตำแหน่ง",
+            "size": "ขนาด",
+            "showOnACard": "แสดงบนการ์ด",
+            "left": "ซ้าย",
+            "center": "กึ่งกลาง"
+          },
+          "timelineEditor": {
+            "heading": "หัวข้อ",
+            "optionalEGExperience": "ไม่บังคับ เช่น ประสบการณ์",
+            "addEntry": "เพิ่มรายการ",
+            "when": "เมื่อไร",
+            "n2021NowOr400": "2021 – ปัจจุบัน หรือ 4:00 PM",
+            "title": "ชื่อเรื่อง",
+            "seniorDesignerOrCeremony": "นักออกแบบอาวุโส หรือพิธีการ",
+            "where": "สถานที่",
+            "optionalACompanyASchool": "ไม่บังคับ: บริษัท โรงเรียน หรือห้อง",
+            "note": "หมายเหตุ",
+            "optional": "ไม่บังคับ",
+            "entryN": "รายการที่ {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "วางลิงก์จาก YouTube, Vimeo หรือ Loom วิดีโอจะโหลดเมื่อผู้เข้าชมแตะเล่นเท่านั้น",
+            "videoLink": "ลิงก์วิดีโอ",
+            "title": "ชื่อเรื่อง",
+            "optional": "ไม่บังคับ",
+            "shape": "รูปทรง"
+          },
+          "videoFileEditor": {
+            "video": "วิดีโอ",
+            "uploadsPlayEverywhereAsMp4": "ไฟล์ที่อัปโหลดจะเล่นได้ทุกที่ในรูปแบบ MP4 (H.264) สำหรับ YouTube, Vimeo หรือ Loom ให้ใช้บล็อกวิดีโอ",
+            "posterImage": "ภาพโปสเตอร์",
+            "title": "ชื่อเรื่อง",
+            "optional": "ไม่บังคับ",
+            "description": "คำอธิบาย",
+            "shape": "รูปทรง",
+            "playsMutedOnALoop": "เล่นแบบปิดเสียงวนซ้ำทันทีที่เปิดหน้า",
+            "autoplay": "เล่นอัตโนมัติ",
+            "notAVideoFile": "นี่คือหน้าวิดีโอ ไม่ใช่ไฟล์วิดีโอ ให้ใช้บล็อกวิดีโอสำหรับ YouTube, Vimeo หรือ Loom"
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "แลนดิงเพจ",
           "scan": "การสแกน",
           "scans": "การสแกน",
-          "usedOfLimit": "{used} จาก {limit}"
+          "usedOfLimit": "{used} จาก {limit}",
+          "statuses": {
+            "paused": "หยุดชั่วคราว",
+            "archived": "เก็บถาวร",
+            "disabled": "ปิดใช้งาน"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "QR Code ไดนามิกใหม่"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "ส่งสำเร็จ: HTTP {status, number} ใน {durationMs, number} ms",
           "notDeliveredError": "ส่งไม่สำเร็จ: {error}",
           "endpointDeleted": "ลบ endpoint แล้ว"
+        },
+        "deliveryStatus": {
+          "pending": "รอดำเนินการ",
+          "succeeded": "ส่งแล้ว",
+          "failed": "ล้มเหลว"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "หน้า {page, number} จาก {pageCount, number}",
         "newer": "ใหม่กว่า",
         "older": "เก่ากว่า"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, other {# วัน}}",
+        "rangeYears": "{years, plural, other {# ปี}}",
+        "lastDaysUtc": "{days, number} วันล่าสุด (UTC)",
+        "lastYearsUtc": "{years, plural, one {1 ปีล่าสุด (UTC)} other {# ปีล่าสุด (UTC)}}",
+        "allCodesLastDays": "โค้ดทั้งหมด {days, number} วันล่าสุด",
+        "allCodesLastYears": "{years, plural, one {โค้ดทั้งหมด 1 ปีล่าสุด} other {โค้ดทั้งหมด # ปีล่าสุด}}",
+        "allCodesPerDayLastDays": "โค้ดทั้งหมด รายวัน {days, number} วันล่าสุด (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {โค้ดทั้งหมด รายวัน 1 ปีล่าสุด (UTC)} other {โค้ดทั้งหมด รายวัน # ปีล่าสุด (UTC)}}",
+        "sinceTheCodeWasCreated": "ตั้งแต่สร้างโค้ด",
+        "sinceEachCodeWasCreated": "ตั้งแต่สร้างแต่ละโค้ด",
+        "eachVisitorCountsOncePerDay": "ผู้เข้าชมแต่ละคนนับเพียงครั้งเดียวต่อวัน",
+        "directNoReferrer": "โดยตรง (ไม่มีผู้อ้างอิง)",
+        "devices": {
+          "mobile": "มือถือ",
+          "tablet": "แท็บเล็ต",
+          "desktop": "เดสก์ท็อป",
+          "other": "อื่น ๆ"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "มีคำขอมากเกินไป",
         "thisPageWasOpenedALot": "หน้านี้ถูกเปิดหลายครั้งในเวลาสั้น ๆ ลองอีกครั้งในอีก 1 นาที",
         "notFound": "ไม่พบหน้านี้",
-        "scanAnalytics": "{name}: สถิติการสแกน"
+        "scanAnalytics": "{name}: สถิติการสแกน",
+        "brandedTitle": "{brand} · รายงานการสแกน {name}",
+        "brandedDescription": "การสแกน {name} จัดทำสำหรับ {brand}"
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "โปรไฟล์",
+        "consent": "อ่านโปรไฟล์ของคุณ (ชื่อ อีเมล และรูปโปรไฟล์)"
+      },
+      "themesRead": {
+        "label": "ธีม",
+        "consent": "อ่านธีม QR ที่คุณบันทึกไว้"
+      },
+      "codesRead": {
+        "label": "อ่านโค้ด",
+        "consent": "อ่าน QR Code แบบไดนามิกของคุณและข้อมูลวิเคราะห์การสแกน"
+      },
+      "codesWrite": {
+        "label": "จัดการโค้ด",
+        "consent": "สร้าง แก้ไข และลบ QR Code แบบไดนามิกของคุณ รายงานคอนเวอร์ชัน และจัดการการสมัครรับ webhook"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "ดูโค้ด",
+          "consent": "ดู QR Code แบบไดนามิกของคุณ ปลายทางที่โค้ดพาไป และจำนวนครั้งที่ถูกสแกน"
+        },
+        "codesWrite": {
+          "label": "สร้างและแก้ไขโค้ด",
+          "consent": "สร้าง QR Code แบบไดนามิกในเวิร์กสเปซของคุณ และเปลี่ยนปลายทางที่โค้ดพาไป"
+        }
+      },
+      "fullAccess": "เข้าถึงได้ทั้งหมด",
+      "readOnly": "อ่านได้อย่างเดียว"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "ดีไซเนอร์",
       "title": "ออกแบบ QR Code ของคุณเอง",
       "description": "โลโก้ สี ไล่สี ลายจุด และกรอบ ดาวน์โหลดเป็น PNG, SVG, PDF, EPS หรือ TIFF"
+    },
+    "statsReport": {
+      "scanReport": "รายงานการสแกน",
+      "scansOverTimePlacesAndDevices": "การสแกนตามช่วงเวลา สถานที่ และอุปกรณ์",
+      "madeWithQrdx": "สร้างด้วย QRdx"
     }
   }
 }

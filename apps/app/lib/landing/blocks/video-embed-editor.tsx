@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import {
   ChoiceField,
@@ -12,26 +13,29 @@ export function VideoEmbedEditor({
   value,
   onChange,
 }: BlockEditorProps<VideoEmbedProps>) {
+  const t = useTranslations(
+    "app.dashboard.pages.blockEditors.videoEmbedEditor",
+  );
   const set = (patch: Partial<VideoEmbedProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <UrlField
-        hint="Paste the link from YouTube, Vimeo or Loom. The video loads only when a visitor taps play."
-        label="Video link"
+        hint={t("pasteTheLinkFromYoutube")}
+        label={t("videoLink")}
         onChange={(url) => set({ url })}
         placeholder="https://youtu.be/..."
         value={value.url}
       />
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         value={value.title}
       />
       <ChoiceField
-        label="Shape"
+        label={t("shape")}
         onChange={(aspect) => set({ aspect })}
         options={[
           { value: "landscape", label: "16:9" },

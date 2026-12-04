@@ -3,18 +3,20 @@ import { ArrowRight2 } from "iconsax-reactjs";
 import Link from "next/link";
 import { use } from "react";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { scopeCopy } from "@/components/oauth/scope-copy";
+import { formatCount } from "@/lib/format-count";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import type { OAuthAppView } from "@/lib/oauth-apps/service";
-import { OAUTH_SCOPE_INFO } from "@/lib/oauth-scopes";
 
 function usersLabel(
   count: number,
   t: Translator<"app.settings.developers.oauthAppList">,
+  locale: string,
 ): string {
   return count === 1
     ? t("n1User")
-    : t("valueUsers", { value: count.toLocaleString("en") });
+    : t("valueUsers", { value: formatCount(count, locale) });
 }
 
 export function OAuthAppList({
@@ -25,7 +27,9 @@ export function OAuthAppList({
   /** The workspace's API keys & apps page */
   base: string;
 }) {
+  const locale = use(getAppLocale());
   const t = use(getAppTranslations("app.settings.developers.oauthAppList"));
+  const scopeText = scopeCopy(use(getAppTranslations("app.oauthScopes")));
   return (
     <ul className="divide-y overflow-hidden rounded-xl border">
       {apps.map((app) => (
@@ -47,11 +51,9 @@ export function OAuthAppList({
                 {app.clientId}
               </p>
               <p className="text-muted-foreground truncate text-xs">
-                {app.scopes
-                  .map((scope) => OAUTH_SCOPE_INFO[scope].label)
-                  .join(", ")}
+                {app.scopes.map((scope) => scopeText.label(scope)).join(", ")}
                 {" · "}
-                {usersLabel(app.userCount, t)}
+                {usersLabel(app.userCount, t, locale)}
               </p>
             </div>
             <ArrowRight2

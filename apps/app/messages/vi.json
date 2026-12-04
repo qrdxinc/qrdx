@@ -4889,7 +4889,13 @@
           "apiKey": "Khóa API",
           "forWorkspacenameItCanDo": "Dành cho {workspaceName}. Khóa có thể làm những gì vai trò của bạn cho phép, trong phạm vi quyền của khóa.",
           "forYourOwnWorkspaceWithin": "Dành cho không gian làm việc của riêng bạn, trong phạm vi quyền bạn chọn.",
-          "keyRevoked": "Đã thu hồi khóa"
+          "keyRevoked": "Đã thu hồi khóa",
+          "lastUsedDate": "Dùng lần cuối {date}",
+          "neverUsed": "Chưa từng dùng",
+          "expiredDate": "Hết hạn {date}",
+          "expiresDate": "Hết hạn {date}",
+          "byName": "Bởi {name}",
+          "aFormerMember": "một thành viên cũ"
         },
         "appCredentials": {
           "credentials": "Thông tin xác thực",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, other {# ngày}}",
           "expiryOneYear": "1 năm",
-          "checkTheForm": "Hãy kiểm tra lại biểu mẫu."
+          "checkTheForm": "Hãy kiểm tra lại biểu mẫu.",
+          "issues": {
+            "name": "Hãy đặt tên cho khóa.",
+            "nameTooLong": "Tên chỉ được dùng tối đa 64 ký tự.",
+            "scopes": "Hãy chọn ít nhất một phạm vi."
+          }
         },
         "developersView": {
           "oauthApps": "Ứng dụng OAuth",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " Việc đổi tên, logo hoặc trang web sẽ gỡ huy hiệu đã xác minh cho đến khi QRdx xem xét lại ứng dụng.",
           "uploadsAreSavedToThis": " Các tệp tải lên được lưu vào tệp của không gian làm việc này.",
-          "pasteAnHttpsLinkTo": " Dán liên kết https:// tới hình ảnh."
+          "pasteAnHttpsLinkTo": " Dán liên kết https:// tới hình ảnh.",
+          "checkTheForm": "Hãy kiểm tra biểu mẫu."
         },
         "oauthAppList": {
           "verified": "Đã xác minh",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "Tạo một mã QR động và các lượt quét của mã sẽ hiển thị tại đây, cạnh mọi mã khác trong không gian làm việc này.",
           "goToCodes": "Đi tới mã",
           "scansOverTime": "Lượt quét theo thời gian",
-          "allCodesPerDayLast": "Tất cả mã, theo ngày, {value} gần nhất (UTC)",
           "topCodes": "Mã hàng đầu",
           "noScansInThisPeriod": "Không có lượt quét trong giai đoạn này",
           "compareCodes": "So sánh mã",
@@ -5541,7 +5552,6 @@
           "totalScans": "Tổng lượt quét",
           "scansInRange": "Lượt quét trong khoảng",
           "uniqueVisitors": "Khách truy cập duy nhất",
-          "allCodesLastValue": "Tất cả mã, {value} gần nhất",
           "topCountries": "Quốc gia hàng đầu",
           "devices": "Thiết bị",
           "unknown": "Không rõ",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": " (các quy tắc về ngôn ngữ và số lượt quét không thể phát lại, nên số liệu này có thể gồm cả những lượt quét mà các quy tắc đó đã chuyển hướng đi nơi khác)",
           "unknown": "Không rõ",
           "sinceDate": "Từ {date}, {timeZone}",
-          "sinceDateBusiest": "Từ {date}, {timeZone} · giờ cao điểm nhất {hour}:00"
+          "sinceDateBusiest": "Từ {date}, {timeZone} · giờ cao điểm nhất {hour}:00",
+          "olderScansReplayed": "{count, plural, other {# lượt quét cũ hơn được ghi nhận trước khi biến thể được lưu và được phát lại theo các quy tắc hiện tại}}"
         },
         "analyticsTab": {
           "exportCsv": "Xuất CSV",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "Thay đổi nội dung mã này mở ra",
           "pickAStartingPointYou": "Chọn một điểm khởi đầu. Bạn có thể thay đổi mọi khối, màu sắc và văn bản trong trình chỉnh sửa.",
           "theShortLinkAndPrinted": "Liên kết ngắn và các mã đã in vẫn giữ nguyên, và lượt quét vẫn được tính tại đây. Hiện mã đang mở {opensNow}.",
-          "untitledTypelabel": "{typeLabel} chưa đặt tên"
+          "untitledTypelabel": "{typeLabel} chưa đặt tên",
+          "scansNowOpenValue": "Lượt quét hiện mở {value}.",
+          "aPageThatWasDeleted": "một trang đã bị xóa"
         },
         "codeTabsNav": {
           "codeSections": "Các phần của mã",
@@ -6481,7 +6494,9 @@
           "opens": "mở ra",
           "movedToTrash": "Đã chuyển vào thùng rác",
           "created": "Ngày tạo",
-          "shortLinkCopied": "Đã sao chép liên kết ngắn"
+          "shortLinkCopied": "Đã sao chép liên kết ngắn",
+          "scanCount": "{count, plural, other {# lượt quét}}",
+          "sevenDaysShort": "7 ngày"
         },
         "codesHeader": {
           "dynamicQrCodes": "Mã QR động:",
@@ -6598,7 +6613,17 @@
             "scans": "Nhiều lượt quét nhất",
             "recent": "Mới được quét gần đây",
             "title": "Tiêu đề A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Đang hoạt động",
+            "archived": "Đã lưu trữ",
+            "trash": "Thùng rác"
+          },
+          "types": {
+            "link": "Liên kết web",
+            "page": "Trang được lưu trữ"
+          },
+          "favorites": "Yêu thích"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Chưa có mã QR động nào",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "Lượt quét QR và lượt chạm NFC",
-          "qrQrScansNfcNfc": "{qr} lượt quét QR, {nfc} lượt chạm NFC"
+          "qrQrScansNfcNfc": "{qr} lượt quét QR, {nfc} lượt chạm NFC",
+          "sources": {
+            "qr": "Lượt quét QR",
+            "nfc": "Lượt chạm NFC"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "Chia sẻ số liệu phân tích",
@@ -7043,7 +7072,10 @@
           "scanLimit": "Đã đạt giới hạn lượt quét",
           "scanLimitTitle": "Đã đạt giới hạn lượt quét: các lượt quét sẽ chuyển đến URL dự phòng hoặc một trang trung tính cho đến khi bạn tăng hoặc xóa giới hạn",
           "notStarted": "Chưa bắt đầu",
-          "notStartedTitle": "Chưa bắt đầu: người quét sẽ thấy trang “hãy quay lại sau” cho đến ngày bắt đầu"
+          "notStartedTitle": "Chưa bắt đầu: người quét sẽ thấy trang “hãy quay lại sau” cho đến ngày bắt đầu",
+          "active": "Hoạt động",
+          "archived": "Đã lưu trữ",
+          "disabled": "Đã tắt"
         },
         "tagDialogs": {
           "color": "Màu",
@@ -7437,7 +7469,8 @@
             "currentPage": "trang hiện tại",
             "currentPageTitled": "trang hiện tại ({title})",
             "notFoundPage": "trang “không tìm thấy”"
-          }
+          },
+          "pageTypeFallback": "Trang"
         },
         "themeControls": {
           "savedThemes": "Giao diện đã lưu",
@@ -7510,7 +7543,10 @@
           "altText": "Văn bản thay thế",
           "moveUp": "Di chuyển lên",
           "moveDown": "Di chuyển xuống",
-          "remove": "Xóa"
+          "remove": "Xóa",
+          "imageHint": "Dán liên kết đến hình ảnh JPG, PNG, WebP hoặc SVG.",
+          "altTextHint": "Mô tả hình ảnh cho những người dùng trình đọc màn hình.",
+          "add": "Thêm"
         },
         "unpublishedBar": {
           "notLiveYet": "Chưa phát hành.",
@@ -7661,6 +7697,538 @@
             "forms": "Biểu mẫu",
             "commerce": "Thực đơn & bán hàng",
             "layout": "Bố cục"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "Tiêu đề phần",
+            "optionalEGVisitUs": "Không bắt buộc, ví dụ: Ghé thăm chúng tôi",
+            "placeName": "Tên địa điểm",
+            "optionalEGCaféLuna": "Không bắt buộc, ví dụ: Café Luna",
+            "street": "Đường",
+            "city": "Thành phố",
+            "postalCode": "Mã bưu chính",
+            "stateRegion": "Tỉnh / bang",
+            "country": "Quốc gia",
+            "note": "Ghi chú",
+            "optionalEGEntranceOn": "Không bắt buộc, ví dụ: Lối vào ở đường số 2",
+            "embedsGoogleMapsWhichLoads": "Nhúng Google Maps, dịch vụ này tải nội dung từ Google cho khách truy cập.",
+            "showAMap": "Hiển thị bản đồ",
+            "addsAWazeButtonNext": "Thêm nút Waze bên cạnh Google Maps và Apple Maps.",
+            "wazeButton": "Nút Waze"
+          },
+          "appsEditor": {
+            "appName": "Tên ứng dụng",
+            "description": "Mô tả",
+            "appIcon": "Biểu tượng",
+            "appStoreLink": "Liên kết App Store",
+            "googlePlayLink": "Liên kết Google Play",
+            "shownFirstOnComputersAnd": "Hiển thị đầu tiên trên máy tính và các thiết bị khác.",
+            "websiteOrWebApp": "Website hoặc web app",
+            "websiteButtonLabel": "Nhãn nút website",
+            "openInYourBrowser": "Mở trong trình duyệt",
+            "shownFirstOnIphone": "Hiển thị đầu tiên trên iPhone và iPad.",
+            "shownFirstOnAndroid": "Hiển thị đầu tiên trên điện thoại và máy tính bảng Android.",
+            "notAStoreLink": "Đây không giống liên kết {host}."
+          },
+          "audioEditor": {
+            "tracks": "Bài hát",
+            "title": "Tiêu đề",
+            "optionalEGNewEp": "Tùy chọn, ví dụ: EP mới",
+            "description": "Mô tả",
+            "optional": "Tùy chọn",
+            "coverImage": "Ảnh bìa",
+            "trackTitle": "Tên bài hát",
+            "artist": "Nghệ sĩ",
+            "downloadButton": "Nút tải xuống"
+          },
+          "buttonEditor": {
+            "label": "Nhãn",
+            "aWebLinkAnEmail": "Một liên kết web, địa chỉ email hoặc số điện thoại.",
+            "link": "Liên kết",
+            "style": "Kiểu",
+            "noteUnderTheButton": "Ghi chú dưới nút",
+            "optionalEGOpensIn": "Tùy chọn, ví dụ: Mở trong Google Maps",
+            "styles": {
+              "filled": "Đặc",
+              "outline": "Viền",
+              "soft": "Nhạt"
+            }
+          },
+          "contactEditor": {
+            "address": "Địa chỉ",
+            "photo": "Ảnh",
+            "optionalWidePhotoAcrossThe": "Ảnh ngang tùy chọn ở đầu thẻ, ví dụ ảnh văn phòng hoặc nơi làm việc của bạn.",
+            "coverImage": "Ảnh bìa",
+            "firstName": "Tên",
+            "lastName": "Họ",
+            "jobTitle": "Chức danh",
+            "company": "Công ty",
+            "bio": "Giới thiệu",
+            "addPhone": "Thêm số",
+            "phones": "Điện thoại",
+            "type": "Loại",
+            "number": "Số",
+            "reachableOnWhatsapp": "Liên lạc được qua WhatsApp",
+            "addEmail": "Thêm email",
+            "emails": "Email",
+            "nameExampleCom": "ten@example.com",
+            "website": "Trang web",
+            "street": "Đường",
+            "city": "Thành phố",
+            "postalCode": "Mã bưu chính",
+            "stateRegion": "Tỉnh / vùng",
+            "country": "Quốc gia",
+            "visitorsDownloadAVcardVcf": "Khách truy cập tải xuống vCard (.vcf) chứa các thông tin và ảnh này.",
+            "saveContactButton": "Nút lưu liên hệ",
+            "shareButton": "Nút chia sẻ",
+            "phoneKinds": {
+              "mobile": "Di động",
+              "work": "Cơ quan",
+              "home": "Nhà riêng",
+              "fax": "Fax",
+              "other": "Khác"
+            },
+            "emailKinds": {
+              "work": "Cơ quan",
+              "home": "Cá nhân",
+              "other": "Khác"
+            },
+            "phoneN": "Điện thoại {n}",
+            "emailN": "Email {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "Nút (tùy chọn)",
+            "headline": "Tiêu đề",
+            "n20OffYourNextOrder": "Giảm 20% cho đơn hàng tiếp theo",
+            "description": "Mô tả",
+            "couponCode": "Mã giảm giá",
+            "welcome20": "WELCOME20",
+            "barcode": "Mã vạch",
+            "n12DigitsTheCheckDigit": "12 chữ số (hệ thống sẽ thêm chữ số kiểm tra) hoặc đủ 13 chữ số.",
+            "leaveEmptyToEncodeThe": "Để trống để mã hóa mã giảm giá.",
+            "barcodeValue": "Giá trị mã vạch",
+            "validFrom": "Có hiệu lực từ",
+            "validUntil": "Có hiệu lực đến",
+            "termsAndConditions": "Điều khoản và điều kiện",
+            "visitorsTapRedeemAtThe": "Khách truy cập nhấn Đổi ưu đãi tại quầy; số lượt đổi được tính trên màn hình Phản hồi của trang. Cách này không thể ngăn cùng một mã được dùng trên điện thoại khác.",
+            "redeemButton": "Nút đổi ưu đãi",
+            "label": "Nhãn",
+            "shopOnline": "Mua sắm trực tuyến",
+            "link": "Liên kết",
+            "none": "Không",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "Tiêu đề",
+            "optional": "Tùy chọn",
+            "addDetail": "Thêm chi tiết",
+            "label": "Nhãn",
+            "bedrooms": "Phòng ngủ",
+            "emptyDetailsAreHidden": "Chi tiết trống sẽ bị ẩn",
+            "value": "Giá trị",
+            "layout": "Bố cục",
+            "list": "Danh sách",
+            "tiles": "Ô lưới",
+            "detailN": "Chi tiết {n}"
+          },
+          "dividerEditor": {
+            "line": "Đường kẻ",
+            "label": "Nhãn",
+            "optionalEGFollowUs": "Tùy chọn, ví dụ: Theo dõi chúng tôi",
+            "solid": "Liền nét",
+            "dashed": "Nét đứt",
+            "dotted": "Chấm",
+            "ornament": "Họa tiết"
+          },
+          "eventEditor": {
+            "useMine": "Dùng của tôi",
+            "buttonOptional": "Nút (tùy chọn)",
+            "eventName": "Tên sự kiện",
+            "description": "Mô tả",
+            "allDayEvent": "Sự kiện cả ngày",
+            "starts": "Bắt đầu",
+            "lastDayOptional": "Ngày cuối (tùy chọn)",
+            "optionalDefault1Hour": "Tùy chọn (mặc định: 1 giờ)",
+            "ends": "Kết thúc",
+            "timesAreShownToVisitors": "Thời gian được hiển thị cho khách truy cập theo múi giờ này.",
+            "timeZone": "Múi giờ",
+            "useLocalzone": "Dùng {localZone}",
+            "venue": "Địa điểm",
+            "theGrandHall": "Hội trường lớn",
+            "usedForTheMapLink": "Dùng cho liên kết bản đồ và mục lịch.",
+            "address": "Địa chỉ",
+            "n1MainStreetSpringfield": "1 Main Street, Springfield",
+            "livestreamOrVideoCallIf": "Phát trực tiếp hoặc gọi video, nếu có",
+            "onlineLink": "Liên kết trực tuyến",
+            "organizer": "Người tổ chức",
+            "organizerEmail": "Email người tổ chức",
+            "organizerWebsite": "Website người tổ chức",
+            "label": "Nhãn",
+            "getTickets": "Lấy vé",
+            "link": "Liên kết",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook và Yahoo",
+            "addToCalendarButton": "Nút thêm vào lịch"
+          },
+          "fileDownloadEditor": {
+            "files": "Tệp",
+            "title": "Tiêu đề",
+            "optionalEGDownloads": "Tùy chọn, ví dụ: Tải xuống",
+            "description": "Mô tả",
+            "optional": "Tùy chọn",
+            "label": "Nhãn",
+            "defaultsToTheFileName": "Mặc định là tên tệp"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "Các phản hồi xuất hiện trong màn hình Phản hồi của trang này. Câu trả lời của khách truy cập được lưu cùng với trang; chỉ hỏi những gì bạn cần và nói rõ bạn sẽ dùng thông tin liên hệ như thế nào.",
+            "twoOptionsAreTheSame": "Có hai lựa chọn giống nhau; hãy làm cho mỗi lựa chọn khác nhau.",
+            "oneOptionPerLineUp": "Mỗi dòng một lựa chọn, tối đa {max}.",
+            "options": "Lựa chọn",
+            "type": "Loại",
+            "checkboxText": "Nội dung hộp kiểm",
+            "question": "Câu hỏi",
+            "iAgreeToBeContacted": "Tôi đồng ý được liên hệ về phản hồi của mình",
+            "whatDidYouThink": "Bạn nghĩ sao?",
+            "helpText": "Văn bản trợ giúp",
+            "longAnswer": "Câu trả lời dài",
+            "maxLength": "Độ dài tối đa",
+            "placeholder": "Văn bản gợi ý",
+            "stars": "Sao",
+            "labelAt0": "Nhãn tại 0",
+            "labelAt10": "Nhãn tại 10",
+            "checkboxesInsteadOfASingle": "Hộp kiểm thay cho một lựa chọn duy nhất",
+            "allowSeveralAnswers": "Cho phép nhiều câu trả lời",
+            "required": "Bắt buộc",
+            "title": "Tiêu đề",
+            "intro": "Giới thiệu",
+            "addQuestion": "Thêm câu hỏi",
+            "questions": "Câu hỏi",
+            "buttonLabel": "Nhãn nút",
+            "thankYouMessage": "Lời cảm ơn",
+            "npsLowDefault": "Không chắc",
+            "npsHighDefault": "Rất chắc chắn",
+            "optionN": "Lựa chọn {n}",
+            "fieldTypes": {
+              "text": "Văn bản",
+              "email": "Email",
+              "phone": "Điện thoại",
+              "stars": "Đánh giá sao",
+              "nps": "NPS (0–10)",
+              "choice": "Lựa chọn",
+              "consent": "Hộp kiểm"
+            }
+          },
+          "galleryEditor": {
+            "photos": "Ảnh",
+            "title": "Tiêu đề",
+            "optional": "Tùy chọn",
+            "description": "Mô tả",
+            "describeThePhotoForPeople": "Mô tả ảnh cho người dùng trình đọc màn hình.",
+            "altText": "Văn bản thay thế",
+            "caption": "Chú thích",
+            "optionalShownFullScreen": "Tùy chọn, hiển thị toàn màn hình",
+            "columns": "Số cột",
+            "shape": "Hình dạng",
+            "squareTiles": "Ô vuông",
+            "original": "Gốc"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "Thêm ảnh bìa để dùng bố cục này.",
+            "layout": "Bố cục",
+            "optionalLikeEst2014Brooklyn": "Tùy chọn, ví dụ Est. 2014 · Brooklyn.",
+            "smallLineAboveTheTitle": "Dòng nhỏ phía trên tiêu đề",
+            "nameOrTitle": "Tên hoặc tiêu đề",
+            "titleSize": "Cỡ tiêu đề",
+            "bio": "Tiểu sử",
+            "photoOrLogo": "Ảnh hoặc logo",
+            "photoShape": "Hình dạng ảnh",
+            "coverImage": "Ảnh bìa",
+            "alignment": "Căn lề",
+            "regular": "Thường",
+            "large": "Lớn",
+            "extraLarge": "Rất lớn",
+            "circle": "Tròn",
+            "rounded": "Bo góc",
+            "square": "Vuông",
+            "center": "Giữa",
+            "left": "Trái",
+            "layouts": {
+              "stack": "Xếp chồng",
+              "hero": "Ảnh có chữ phủ lên",
+              "banner": "Biểu ngữ có ảnh chồng lên",
+              "split": "Ảnh bên cạnh văn bản"
+            },
+            "coverHints": {
+              "stack": "Biểu ngữ rộng hiển thị phía trên ảnh (3:1).",
+              "hero": "Phủ kín phần đầu trang với văn bản của bạn nằm trên ảnh. Ảnh dọc hoặc ảnh vuông cho kết quả đẹp nhất.",
+              "banner": "Hiển thị tràn hai bên ở đầu trang và mờ dần vào nội dung trang.",
+              "split": "Banner rộng hiển thị phía trên ảnh (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "Của tôi",
+            "closed": "Đóng cửa",
+            "to": "đến",
+            "addHours": "Thêm giờ",
+            "title": "Tiêu đề",
+            "usedForTheOpenNow": "Dùng cho huy hiệu Đang mở cửa. Để trống nếu muốn ẩn.",
+            "timeZone": "Múi giờ",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "Dùng múi giờ của tôi",
+            "openOnName": "Mở cửa vào {name}",
+            "copyHoursFromValue": "Sao chép giờ từ {value}",
+            "sameAsTheDayBefore": "Giống ngày hôm trước",
+            "nameOpens": "{name} mở cửa",
+            "nameCloses": "{name} đóng cửa",
+            "removeTheseHours": "Xóa các khung giờ này",
+            "note": "Ghi chú",
+            "optionalEGClosedOn": "Không bắt buộc, ví dụ: Nghỉ các ngày lễ"
+          },
+          "imageEditor": {
+            "image": "Ảnh",
+            "caption": "Chú thích",
+            "optional": "Không bắt buộc",
+            "optionalOpenAPageWhen": "Không bắt buộc: mở một trang khi nhấn vào ảnh.",
+            "link": "Liên kết",
+            "shape": "Hình dạng",
+            "roundedCorners": "Bo tròn góc",
+            "original": "Gốc"
+          },
+          "linksEditor": {
+            "sectionTitle": "Tiêu đề mục",
+            "optional": "Không bắt buộc",
+            "addLink": "Thêm liên kết",
+            "label": "Nhãn",
+            "link": "Liên kết",
+            "description": "Mô tả",
+            "theTilesPicturePortrait4": "Ảnh của ô (dọc 4:5; ngang 2:1 khi được làm nổi bật).",
+            "optionalSquareImageShownAt": "Ảnh vuông tùy chọn hiển thị ở đầu nút.",
+            "thumbnail": "Ảnh thu nhỏ",
+            "highlightThisLink": "Làm nổi bật liên kết này",
+            "layout": "Bố cục",
+            "tileStyle": "Kiểu ô",
+            "buttonStyle": "Kiểu nút",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp và các trang web quen thuộc khác sẽ có biểu tượng riêng.",
+            "showSiteIcons": "Hiện biểu tượng trang",
+            "list": "Danh sách",
+            "gridOfTiles": "Lưới các ô",
+            "plain": "Đơn giản",
+            "rows": "Hàng",
+            "imageAndLabelNoCard": "Ảnh và nhãn, không có thẻ",
+            "thinLinesBetweenLinksNo": "Đường kẻ mảnh giữa các liên kết, không có nút",
+            "linkN": "Liên kết {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "Ảnh, huy hiệu, thông tin ăn kiêng và chất gây dị ứng",
+            "enterANumberLike12": "Nhập một số, ví dụ 12.50",
+            "leaveEmptyToHideThe": "Để trống để ẩn giá",
+            "price": "Giá",
+            "name": "Tên",
+            "margheritaPizza": "Pizza Margherita",
+            "description": "Mô tả",
+            "afterThePrice": "Sau giá",
+            "priceNote": "Ghi chú giá",
+            "perGlass": "mỗi ly",
+            "staysOnTheMenuMarked": "Vẫn hiển thị trong thực đơn, được đánh dấu là đã hết hàng",
+            "soldOut": "Hết hàng",
+            "photo": "Ảnh",
+            "badge": "Huy hiệu",
+            "chefsPick": "Đầu bếp chọn",
+            "dietary": "Chế độ ăn",
+            "allergens": "Chất gây dị ứng",
+            "title": "Tiêu đề",
+            "menu": "Thực đơn",
+            "currency": "Tiền tệ",
+            "style": "Kiểu",
+            "shortcutChipsAtTheTop": "Các nút lối tắt ở đầu trang khi thực đơn có từ 2 mục trở lên",
+            "sectionShortcuts": "Lối tắt đến mục",
+            "addSection": "Thêm mục",
+            "sections": "Mục",
+            "sectionName": "Tên mục",
+            "mains": "Món chính",
+            "sectionDescription": "Mô tả mục",
+            "addItem": "Thêm món",
+            "items": "Món",
+            "allergenNoticeServiceChargeOpening": "Lưu ý dị ứng, phí dịch vụ, giờ mở cửa…",
+            "footnote": "Chú thích",
+            "cards": "Thẻ",
+            "classic": "Cổ điển",
+            "likeAPrintedMenuWith": "Giống thực đơn in, có đường chấm dẫn đến giá",
+            "sectionN": "Mục {n}",
+            "itemN": "Món {n}"
+          },
+          "menuWifiEditor": {
+            "title": "Tiêu đề",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "Tên mạng (SSID)",
+            "security": "Bảo mật",
+            "anyoneWhoOpensThisPage": "Bất kỳ ai mở trang này đều có thể thấy mật khẩu.",
+            "password": "Mật khẩu",
+            "theNetworkDoesntBroadcastIts": "Mạng không phát tên của nó",
+            "hiddenNetwork": "Mạng ẩn",
+            "note": "Ghi chú",
+            "askStaffIfYouCant": "Hỏi nhân viên nếu bạn không kết nối được",
+            "showsWpaOrWepFor": "Hiển thị WPA hoặc WEP, dành cho khách thêm mạng thủ công",
+            "showTheSecurityType": "Hiện loại bảo mật",
+            "shortStepsForIphoneAnd": "Các bước ngắn gọn cho iPhone và Android, theo ngôn ngữ của từng khách truy cập",
+            "showHowToJoin": "Hiện cách kết nối",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "Không"
+          },
+          "paymentEditor": {
+            "heading": "Tiêu đề",
+            "optionalEGWaysTo": "Không bắt buộc, VD: Cách thanh toán",
+            "buttonsSay": "Nút hiển thị",
+            "addPaymentMethod": "Thêm phương thức thanh toán",
+            "method": "Phương thức",
+            "yourPageInThePayment": "Trang của bạn trong ứng dụng thanh toán. Để trống nếu chỉ hiển thị thông tin chi tiết.",
+            "paymentLink": "Liên kết thanh toán",
+            "onePerLineLabelValue": "Mỗi dòng một mục. Dòng dạng \"Nhãn: giá trị\" sẽ hiện nhãn và sao chép giá trị.",
+            "detailsToCopy": "Thông tin để sao chép",
+            "nameShown": "Tên hiển thị",
+            "note": "Ghi chú",
+            "optional": "Không bắt buộc",
+            "shownUnderTheMethodsFor": "Hiển thị bên dưới các phương thức, ví dụ khoản tiền này dùng để làm gì.",
+            "typeNames": {
+              "bank": "Chuyển khoản ngân hàng",
+              "other": "Khác"
+            },
+            "actionOptions": {
+              "pay": "Thanh toán bằng…",
+              "donate": "Ủng hộ bằng…",
+              "tip": "Tip qua…"
+            }
+          },
+          "pdfEditor": {
+            "title": "Tiêu đề",
+            "optionalEGOurMenu": "Không bắt buộc, ví dụ: Thực đơn của chúng tôi",
+            "description": "Mô tả",
+            "optional": "Không bắt buộc",
+            "buttonText": "Chữ trên nút",
+            "openPdf": "Mở PDF",
+            "onlyPdfsUploadedToQrdx": "Chỉ các tệp PDF đã tải lên QRdx mới hiển thị trên trang. Liên kết đến trang web khác sẽ mở bằng nút.",
+            "shownOnTabletsAndComputers": "Hiển thị trên máy tính bảng và máy tính. Điện thoại sẽ mở PDF toàn màn hình.",
+            "showThePdfOnThe": "Hiển thị PDF trên trang",
+            "downloadButton": "Nút tải xuống"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "Ở đây, mã QR của trang này dùng liên kết rút gọn: GTIN chỉ mở các trang trên tên miền của riêng bạn, nên không ai có thể nhận sản phẩm của thương hiệu khác làm của mình.",
+            "addTheProductsGtinAnd": "Thêm GTIN của sản phẩm và sau khi xuất bản, https://{customDomain}/01/&lt;GTIN&gt; sẽ mở trang này.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "Mở trang này sau khi xuất bản và được tính là một lượt quét của mã. Hãy dùng liên kết này làm nội dung mã QR trên bao bì của bạn.",
+            "nutrition": "Dinh dưỡng",
+            "copyGs1DigitalLink": "Sao chép GS1 Digital Link",
+            "heading": "Đề mục",
+            "optionalEGAboutThis": "Không bắt buộc, ví dụ: Về sản phẩm này",
+            "theNumberUnderTheProducts": "Dãy số bên dưới mã vạch của sản phẩm: 8, 12, 13 hoặc 14 chữ số.",
+            "gtinBarcodeNumber": "GTIN (số mã vạch)",
+            "optional": "Không bắt buộc",
+            "showTheGtinOnThe": "Hiển thị GTIN trên trang",
+            "addCertification": "Thêm chứng nhận",
+            "certificationsAndLabels": "Chứng nhận và nhãn",
+            "label": "Nhãn",
+            "certifiedOrganic": "Chứng nhận hữu cơ",
+            "lineBreaksAreKept": "Các ngắt dòng được giữ nguyên.",
+            "ingredientsOrMaterials": "Thành phần hoặc nguyên liệu",
+            "containsAllergens": "Chứa chất gây dị ứng",
+            "allergenNote": "Lưu ý dị ứng",
+            "mayContainTracesOfPeanuts": "Có thể chứa dấu vết của đậu phộng",
+            "valuesAre": "Giá trị tính",
+            "per100G": "Trên 100 g",
+            "addNutrient": "Thêm dưỡng chất",
+            "nutrient": "Dưỡng chất",
+            "protein": "Protein",
+            "amount": "Lượng",
+            "indentUnderTheRowAbove": "Thụt lề dưới hàng phía trên",
+            "addSection": "Thêm phần",
+            "moreInformationOpensOnTap": "Thông tin thêm (mở khi chạm)",
+            "title": "Tiêu đề",
+            "careRecyclingOrigin": "Bảo quản, Tái chế, Xuất xứ...",
+            "text": "Văn bản",
+            "moveTheCodeToA": " Hãy chuyển mã sang tên miền tùy chỉnh để có thể mở trang từ GS1 Digital Link (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "Đã sao chép GS1 Digital Link",
+            "certificationN": "Chứng nhận {n}",
+            "nutrientN": "Dưỡng chất {n}",
+            "sectionN": "Phần {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "Hiển thị cho mọi khách truy cập. Các trang đánh giá, kể cả Google, không cho phép chỉ hiện liên kết đánh giá với những người đã chấm điểm cao cho bạn.",
+            "title": "Tiêu đề",
+            "text": "Văn bản",
+            "addReviewSite": "Thêm trang đánh giá",
+            "reviewSites": "Trang đánh giá",
+            "site": "Trang",
+            "reviewLink": "Liên kết đánh giá",
+            "buttonText": "Văn bản nút",
+            "reviewUsOnGoogle": "Đánh giá chúng tôi trên Google",
+            "platformOther": "Khác",
+            "reviewSite": "Trang đánh giá",
+            "platformHints": {
+              "google": "Trong Google Business Profile, hãy chọn \"Ask for reviews\" rồi sao chép liên kết.",
+              "tripadvisor": "Liên kết \"Write a review\" của Tripadvisor.",
+              "yelp": "Trang doanh nghiệp Yelp của bạn hoặc liên kết \"Write a review\".",
+              "facebook": "Tab Đánh giá của trang Facebook.",
+              "trustpilot": "Trang đánh giá Trustpilot của bạn (trustpilot.com/evaluate/…).",
+              "other": "Bất kỳ trang nào mà khách hàng có thể để lại đánh giá."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "Thêm hồ sơ",
+            "network": "Mạng",
+            "profileLink": "Liên kết hồ sơ",
+            "handle": "Tên tài khoản",
+            "yourname": "@tencuaban",
+            "style": "Kiểu",
+            "icons": "Biểu tượng",
+            "buttons": "Nút",
+            "list": "Danh sách"
+          },
+          "spacerEditor": {
+            "height": "Chiều cao"
+          },
+          "textEditor": {
+            "heading": "Tiêu đề",
+            "lineBreaksAreKept": "Ngắt dòng được giữ nguyên.",
+            "text": "Văn bản",
+            "alignment": "Căn lề",
+            "size": "Kích thước",
+            "showOnACard": "Hiển thị trên thẻ",
+            "left": "Trái",
+            "center": "Giữa"
+          },
+          "timelineEditor": {
+            "heading": "Tiêu đề",
+            "optionalEGExperience": "Không bắt buộc, ví dụ: Kinh nghiệm",
+            "addEntry": "Thêm mục",
+            "when": "Khi nào",
+            "n2021NowOr400": "2021 – nay, hoặc 4:00 chiều",
+            "title": "Tiêu đề",
+            "seniorDesignerOrCeremony": "Nhà thiết kế cấp cao, hoặc Lễ trao giải",
+            "where": "Ở đâu",
+            "optionalACompanyASchool": "Không bắt buộc: công ty, trường học, phòng",
+            "note": "Ghi chú",
+            "optional": "Không bắt buộc",
+            "entryN": "Mục {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "Dán liên kết từ YouTube, Vimeo hoặc Loom. Video chỉ tải khi khách truy cập nhấn phát.",
+            "videoLink": "Liên kết video",
+            "title": "Tiêu đề",
+            "optional": "Không bắt buộc",
+            "shape": "Hình dạng"
+          },
+          "videoFileEditor": {
+            "video": "Video",
+            "uploadsPlayEverywhereAsMp4": "Video tải lên sẽ phát ở mọi nơi dưới dạng MP4 (H.264). Với YouTube, Vimeo hoặc Loom, hãy dùng khối Video.",
+            "posterImage": "Ảnh bìa video",
+            "title": "Tiêu đề",
+            "optional": "Không bắt buộc",
+            "description": "Mô tả",
+            "shape": "Hình dạng",
+            "playsMutedOnALoop": "Phát lặp lại ở chế độ tắt tiếng ngay khi trang mở.",
+            "autoplay": "Tự động phát",
+            "notAVideoFile": "Đây là trang video, không phải tệp video. Hãy dùng khối Video cho YouTube, Vimeo hoặc Loom."
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "Trang đích",
           "scan": "lượt quét",
           "scans": "lượt quét",
-          "usedOfLimit": "{used} trên {limit}"
+          "usedOfLimit": "{used} trên {limit}",
+          "statuses": {
+            "paused": "Tạm dừng",
+            "archived": "Đã lưu trữ",
+            "disabled": "Đã tắt"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Mã động mới"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Đã gửi: HTTP {status, number} trong {durationMs, number} ms",
           "notDeliveredError": "Chưa gửi được: {error}",
           "endpointDeleted": "Đã xóa điểm cuối"
+        },
+        "deliveryStatus": {
+          "pending": "Đang chờ",
+          "succeeded": "Đã gửi",
+          "failed": "Thất bại"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "Trang {page, number} trên {pageCount, number}",
         "newer": "Mới hơn",
         "older": "Cũ hơn"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# ngày} other {# ngày}}",
+        "rangeYears": "{years, plural, one {# năm} other {# năm}}",
+        "lastDaysUtc": "{days, number} ngày qua (UTC)",
+        "lastYearsUtc": "{years, plural, one {Năm qua (UTC)} other {# năm qua (UTC)}}",
+        "allCodesLastDays": "Tất cả mã, {days, number} ngày qua",
+        "allCodesLastYears": "{years, plural, one {Tất cả mã, năm qua} other {Tất cả mã, # năm qua}}",
+        "allCodesPerDayLastDays": "Tất cả mã, theo ngày, {days, number} ngày qua (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {Tất cả mã, theo ngày, năm qua (UTC)} other {Tất cả mã, theo ngày, # năm qua (UTC)}}",
+        "sinceTheCodeWasCreated": "Từ khi mã được tạo",
+        "sinceEachCodeWasCreated": "Kể từ khi tạo từng mã",
+        "eachVisitorCountsOncePerDay": "Mỗi khách truy cập tính một lần mỗi ngày",
+        "directNoReferrer": "Trực tiếp (không có nguồn giới thiệu)",
+        "devices": {
+          "mobile": "Di động",
+          "tablet": "Máy tính bảng",
+          "desktop": "Máy tính",
+          "other": "Khác"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "Quá nhiều yêu cầu",
         "thisPageWasOpenedALot": "Trang này được mở quá nhiều lần trong thời gian ngắn. Hãy thử lại sau một phút.",
         "notFound": "Không tìm thấy",
-        "scanAnalytics": "{name}: phân tích lượt quét"
+        "scanAnalytics": "{name}: phân tích lượt quét",
+        "brandedTitle": "{brand} · Báo cáo lượt quét {name}",
+        "brandedDescription": "Lượt quét của {name}, được chuẩn bị cho {brand}."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "Hồ sơ",
+        "consent": "Đọc hồ sơ của bạn (tên, email và ảnh đại diện)"
+      },
+      "themesRead": {
+        "label": "Giao diện",
+        "consent": "Đọc các giao diện QR đã lưu của bạn"
+      },
+      "codesRead": {
+        "label": "Đọc mã",
+        "consent": "Đọc các mã QR động của bạn và số liệu phân tích lượt quét"
+      },
+      "codesWrite": {
+        "label": "Quản lý mã",
+        "consent": "Tạo, chỉnh sửa và xóa các mã QR động của bạn, báo cáo chuyển đổi và quản lý các đăng ký webhook"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "Xem mã",
+          "consent": "Xem các mã QR động của bạn, đích đến của chúng và số lượt quét"
+        },
+        "codesWrite": {
+          "label": "Tạo và thay đổi mã",
+          "consent": "Tạo mã QR động trong không gian làm việc của bạn và thay đổi đích đến của các mã"
+        }
+      },
+      "fullAccess": "Toàn quyền truy cập",
+      "readOnly": "Chỉ đọc"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "Thiết kế",
       "title": "Thiết kế mã QR tùy chỉnh",
       "description": "Logo, màu sắc, gradient, kiểu chấm và khung. Tải xuống PNG, SVG, PDF, EPS hoặc TIFF."
+    },
+    "statsReport": {
+      "scanReport": "Báo cáo lượt quét",
+      "scansOverTimePlacesAndDevices": "Lượt quét theo thời gian, vị trí và thiết bị",
+      "madeWithQrdx": "Tạo bằng QRdx"
     }
   }
 }

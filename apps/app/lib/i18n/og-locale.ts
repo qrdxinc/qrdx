@@ -23,10 +23,14 @@ export const OG_ENGLISH_LOCALES: ReadonlySet<Locale> = new Set<Locale>([
   "th",
 ]);
 
+/** The language a card in `locale` draws its text in. */
+export function ogLocaleFor(locale: Locale): Locale {
+  return OG_ENGLISH_LOCALES.has(locale) ? DEFAULT_LOCALE : locale;
+}
+
 /** The language of a [lang] page's Open Graph card text. */
 export async function ogTextLocale(
   params: Promise<{ lang: string }>,
 ): Promise<Locale> {
-  const locale = localeFromSegment((await params).lang) ?? DEFAULT_LOCALE;
-  return OG_ENGLISH_LOCALES.has(locale) ? DEFAULT_LOCALE : locale;
+  return ogLocaleFor(localeFromSegment((await params).lang) ?? DEFAULT_LOCALE);
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 // The Barcodes list's toolbar: Filter by format, Trash, and live search,
 // like the codes and pages lists. Filters live in the URL.
@@ -36,6 +36,7 @@ export function BarcodesToolbar({
   filters: BarcodesFilters;
   trashCount: number;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.barcodes.barcodesToolbar");
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -94,7 +95,7 @@ export function BarcodesToolbar({
             {t("trash")}
             {trashCount > 0 && (
               <span className="text-muted-foreground tabular-nums">
-                {formatNumber(trashCount)}
+                {formatNumber(trashCount, locale)}
               </span>
             )}
           </Button>

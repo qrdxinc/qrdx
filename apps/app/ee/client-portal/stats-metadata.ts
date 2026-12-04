@@ -6,21 +6,22 @@ import type { PublicStats } from "@/lib/public-stats-shared";
  * A client-branded stats page (agency tools): the client's name in the
  * title and the link preview. Without QRdx marks (Business) the site name,
  * icons and the " | QRdx" title suffix give way to the client's. The page
- * (app/(app)/stats/[token]/page.tsx) adds its no-index settings around it.
+ * (app/(app)/stats/[token]/page.tsx) adds its no-index settings around it,
+ * and the words, in the reader's language (app.publicStats.page).
  */
 export function brandedStatsMetadata(
   stats: PublicStats,
-  name: string,
+  words: { title: string; description: string },
   image: string,
 ): Metadata {
   const brand = stats.brand as NonNullable<PublicStats["brand"]>;
-  const title = `${brand.name} · ${name} scan report`;
+  const { title, description } = words;
   const metadata: Metadata = {
     title: stats.hideQrdx ? { absolute: title } : title,
-    description: `Scans of ${name}, prepared for ${brand.name}.`,
+    description,
     openGraph: {
       title,
-      description: `Scans of ${name}, prepared for ${brand.name}.`,
+      description,
       images: [{ url: image, width: 1200, height: 630 }],
       ...(stats.hideQrdx ? { siteName: brand.name } : {}),
     },

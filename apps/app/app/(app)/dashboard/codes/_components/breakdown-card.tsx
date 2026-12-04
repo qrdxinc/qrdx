@@ -1,5 +1,7 @@
+import { use } from "react";
 import type { BreakdownMark as Mark } from "@/app/(app)/dashboard/codes/_lib/breakdown-marks";
 import { PageSection } from "@/components/app-shell/page-section";
+import { getAppLocale } from "@/lib/i18n/app-locale";
 import { BreakdownMark } from "./breakdown-mark";
 import { formatNumber } from "./format";
 
@@ -22,6 +24,7 @@ export function BreakdownCard({
   total: number;
   empty?: string;
 }) {
+  const locale = use(getAppLocale());
   return (
     <PageSection size="sm" title={title}>
       <div>
@@ -55,7 +58,7 @@ export function BreakdownCard({
                     <span className="truncate">{item.label}</span>
                   </span>
                   <span className="text-muted-foreground relative shrink-0 tabular-nums">
-                    {formatNumber(item.count)}
+                    {formatNumber(item.count, locale)}
                   </span>
                 </li>
               );

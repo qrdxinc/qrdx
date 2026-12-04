@@ -11,7 +11,7 @@ import {
 import { useIsMobile } from "@repo/design-system/hooks/use-mobile";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowRight } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   createContext,
   type MouseEvent,
@@ -43,6 +43,7 @@ import {
   storedList,
   unreadCount,
 } from "@/lib/changelog-feed";
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import { anotherDialogOpen } from "./open-dialogs";
 import { WhatsNewModal } from "./whats-new-modal";
 
@@ -293,14 +294,15 @@ export function WhatsNewProvider({
   );
 }
 
-const DAY = new Intl.DateTimeFormat("en-US", {
+const DAY_OPTIONS: Intl.DateTimeFormatOptions = {
   month: "short",
   day: "numeric",
   year: "numeric",
   timeZone: "UTC",
-});
+};
 
-const formatDay = (day: string) => DAY.format(new Date(`${day}T00:00:00Z`));
+const formatDay = (day: string, locale: string) =>
+  dateTimeFormat(locale, DAY_OPTIONS).format(new Date(`${day}T00:00:00Z`));
 
 /** A plain click (not one asking for a new tab or window). */
 const plainClick = (event: MouseEvent) =>
@@ -325,6 +327,7 @@ export function WhatsNewList({
   onNavigate?: () => void;
   onOpenEntry?: (slug: string) => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.shell.whatsNew");
   return (
     <ol className="divide-y">
@@ -358,7 +361,9 @@ export function WhatsNewList({
                       <span aria-hidden>·</span>
                     </>
                   )}
-                  <time dateTime={item.date}>{formatDay(item.date)}</time>
+                  <time dateTime={item.date}>
+                    {formatDay(item.date, locale)}
+                  </time>
                   {item.version && (
                     <>
                       <span aria-hidden>·</span>

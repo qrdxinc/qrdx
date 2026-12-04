@@ -4889,7 +4889,13 @@
           "apiKey": "API-sleutel",
           "forWorkspacenameItCanDo": "Voor {workspaceName}. Hij kan doen wat je rol toestaat, binnen zijn scopes.",
           "forYourOwnWorkspaceWithin": "Voor je eigen workspace, binnen de scopes die je kiest.",
-          "keyRevoked": "Sleutel ingetrokken"
+          "keyRevoked": "Sleutel ingetrokken",
+          "lastUsedDate": "Laatst gebruikt {date}",
+          "neverUsed": "Nooit gebruikt",
+          "expiredDate": "Verlopen op {date}",
+          "expiresDate": "Verloopt op {date}",
+          "byName": "Door {name}",
+          "aFormerMember": "een voormalig lid"
         },
         "appCredentials": {
           "credentials": "Inloggegevens",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# dag} other {# dagen}}",
           "expiryOneYear": "1 jaar",
-          "checkTheForm": "Controleer het formulier."
+          "checkTheForm": "Controleer het formulier.",
+          "issues": {
+            "name": "Geef de sleutel een naam.",
+            "nameTooLong": "Gebruik maximaal 64 tekens voor de naam.",
+            "scopes": "Kies minstens één scope."
+          }
         },
         "developersView": {
           "oauthApps": "OAuth-apps",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " Als je de naam, het logo of de website wijzigt, verdwijnt de geverifieerd-badge totdat QRdx de app opnieuw beoordeelt.",
           "uploadsAreSavedToThis": " Uploads worden opgeslagen in de bestanden van deze workspace.",
-          "pasteAnHttpsLinkTo": " Plak een https://-link naar de afbeelding."
+          "pasteAnHttpsLinkTo": " Plak een https://-link naar de afbeelding.",
+          "checkTheForm": "Controleer het formulier."
         },
         "oauthAppList": {
           "verified": "Geverifieerd",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "Maak een dynamische QR-code en de scans verschijnen hier, naast alle andere codes in deze workspace.",
           "goToCodes": "Naar codes",
           "scansOverTime": "Scans in de tijd",
-          "allCodesPerDayLast": "Alle codes, per dag, laatste {value} (UTC)",
           "topCodes": "Topcodes",
           "noScansInThisPeriod": "Geen scans in deze periode",
           "compareCodes": "Codes vergelijken",
@@ -5541,7 +5552,6 @@
           "totalScans": "Totaal aantal scans",
           "scansInRange": "Scans in periode",
           "uniqueVisitors": "Unieke bezoekers",
-          "allCodesLastValue": "Alle codes, laatste {value}",
           "topCountries": "Topladen",
           "devices": "Apparaten",
           "unknown": "Onbekend",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": " (taal- en scantelregels kunnen niet opnieuw worden afgespeeld, dus hierbij zitten mogelijk scans die door die regels ergens anders naartoe zijn gestuurd)",
           "unknown": "Onbekend",
           "sinceDate": "Sinds {date}, {timeZone}",
-          "sinceDateBusiest": "Sinds {date}, {timeZone} · drukste uur {hour}:00"
+          "sinceDateBusiest": "Sinds {date}, {timeZone} · drukste uur {hour}:00",
+          "olderScansReplayed": "{count, plural, one {# oudere scan is vastgelegd voordat varianten werden opgeslagen en wordt opnieuw afgespeeld met de huidige regels} other {# oudere scans zijn vastgelegd voordat varianten werden opgeslagen en worden opnieuw afgespeeld met de huidige regels}}"
         },
         "analyticsTab": {
           "exportCsv": "CSV exporteren",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "Wijzig wat deze code opent",
           "pickAStartingPointYou": "Kies een startpunt. Je kunt elk blok, elke kleur en elke tekst aanpassen in de editor.",
           "theShortLinkAndPrinted": "De korte link en geprinte codes blijven hetzelfde en scans blijven hier meetellen. De code opent nu {opensNow}.",
-          "untitledTypelabel": "{typeLabel} zonder titel"
+          "untitledTypelabel": "{typeLabel} zonder titel",
+          "scansNowOpenValue": "Scans openen nu {value}.",
+          "aPageThatWasDeleted": "een pagina die is verwijderd"
         },
         "codeTabsNav": {
           "codeSections": "Codesecties",
@@ -6481,7 +6494,9 @@
           "opens": "opent",
           "movedToTrash": "Naar prullenbak verplaatst",
           "created": "Gemaakt",
-          "shortLinkCopied": "Korte link gekopieerd"
+          "shortLinkCopied": "Korte link gekopieerd",
+          "scanCount": "{count, plural, one {# scan} other {# scans}}",
+          "sevenDaysShort": "7d"
         },
         "codesHeader": {
           "dynamicQrCodes": "Dynamische QR-codes:",
@@ -6598,7 +6613,17 @@
             "scans": "Meeste scans",
             "recent": "Recent gescand",
             "title": "Titel A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Actief",
+            "archived": "Gearchiveerd",
+            "trash": "Prullenbak"
+          },
+          "types": {
+            "link": "Websitelinks",
+            "page": "Gehoste pagina’s"
+          },
+          "favorites": "Favorieten"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Nog geen dynamische QR-codes",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "QR-scans en NFC-taps",
-          "qrQrScansNfcNfc": "{qr} QR-scans, {nfc} NFC-taps"
+          "qrQrScansNfcNfc": "{qr} QR-scans, {nfc} NFC-taps",
+          "sources": {
+            "qr": "QR-scans",
+            "nfc": "NFC-taps"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "Statistieken delen",
@@ -7043,7 +7072,10 @@
           "scanLimit": "Scanlimiet bereikt",
           "scanLimitTitle": "Scanlimiet bereikt: scans gaan naar de terugval-URL of een neutrale pagina tot je de limiet verhoogt of wist",
           "notStarted": "Nog niet gestart",
-          "notStartedTitle": "Nog niet gestart: bezoekers zien een pagina met ‘kom later terug’ tot de startdatum"
+          "notStartedTitle": "Nog niet gestart: bezoekers zien een pagina met ‘kom later terug’ tot de startdatum",
+          "active": "Actief",
+          "archived": "Gearchiveerd",
+          "disabled": "Uitgeschakeld"
         },
         "tagDialogs": {
           "color": "Kleur",
@@ -7437,7 +7469,8 @@
             "currentPage": "de huidige pagina",
             "currentPageTitled": "de huidige pagina ({title})",
             "notFoundPage": "een “niet gevonden”-pagina"
-          }
+          },
+          "pageTypeFallback": "Pagina"
         },
         "themeControls": {
           "savedThemes": "Opgeslagen thema’s",
@@ -7510,7 +7543,10 @@
           "altText": "Alt-tekst",
           "moveUp": "Omhoog",
           "moveDown": "Omlaag",
-          "remove": "Verwijderen"
+          "remove": "Verwijderen",
+          "imageHint": "Plak een link naar een JPG-, PNG-, WebP- of SVG-afbeelding.",
+          "altTextHint": "Beschrijf de afbeelding voor mensen die een schermlezer gebruiken.",
+          "add": "Toevoegen"
         },
         "unpublishedBar": {
           "notLiveYet": "Nog niet live.",
@@ -7661,6 +7697,538 @@
             "forms": "Formulieren",
             "commerce": "Menu’s en commerce",
             "layout": "Opmaak"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "Sectietitel",
+            "optionalEGVisitUs": "Optioneel, bijv. Kom langs",
+            "placeName": "Plaatsnaam",
+            "optionalEGCaféLuna": "Optioneel, bijv. Café Luna",
+            "street": "Straat",
+            "city": "Stad",
+            "postalCode": "Postcode",
+            "stateRegion": "Staat / regio",
+            "country": "Land",
+            "note": "Notitie",
+            "optionalEGEntranceOn": "Optioneel, bijv. Ingang aan 2nd Street",
+            "embedsGoogleMapsWhichLoads": "Sluit Google Maps in, dat voor bezoekers content van Google laadt.",
+            "showAMap": "Kaart tonen",
+            "addsAWazeButtonNext": "Voegt een Waze-knop toe naast Google Maps en Apple Maps.",
+            "wazeButton": "Waze-knop"
+          },
+          "appsEditor": {
+            "appName": "Naam van app",
+            "description": "Beschrijving",
+            "appIcon": "App-icoon",
+            "appStoreLink": "App Store-link",
+            "googlePlayLink": "Google Play-link",
+            "shownFirstOnComputersAnd": "Wordt als eerste getoond op computers en andere apparaten.",
+            "websiteOrWebApp": "Website of web-app",
+            "websiteButtonLabel": "Label van websiteknop",
+            "openInYourBrowser": "Openen in je browser",
+            "shownFirstOnIphone": "Wordt als eerste getoond op iPhone en iPad.",
+            "shownFirstOnAndroid": "Wordt als eerste getoond op Android-telefoons en -tablets.",
+            "notAStoreLink": "Dit lijkt niet op een {host}-link."
+          },
+          "audioEditor": {
+            "tracks": "Nummers",
+            "title": "Titel",
+            "optionalEGNewEp": "Optioneel, bijv. Nieuwe ep",
+            "description": "Beschrijving",
+            "optional": "Optioneel",
+            "coverImage": "Coverafbeelding",
+            "trackTitle": "Nummertitel",
+            "artist": "Artiest",
+            "downloadButton": "Downloadknop"
+          },
+          "buttonEditor": {
+            "label": "Label",
+            "aWebLinkAnEmail": "Een weblink, e-mailadres of telefoonnummer.",
+            "link": "Link",
+            "style": "Stijl",
+            "noteUnderTheButton": "Opmerking onder de knop",
+            "optionalEGOpensIn": "Optioneel, bijv. Opent in Google Maps",
+            "styles": {
+              "filled": "Gevuld",
+              "outline": "Omlijnd",
+              "soft": "Zacht"
+            }
+          },
+          "contactEditor": {
+            "address": "Adres",
+            "photo": "Foto",
+            "optionalWidePhotoAcrossThe": "Optionele brede foto bovenaan de kaart, bijvoorbeeld van je kantoor of werk.",
+            "coverImage": "Omslagafbeelding",
+            "firstName": "Voornaam",
+            "lastName": "Achternaam",
+            "jobTitle": "Functietitel",
+            "company": "Bedrijf",
+            "bio": "Bio",
+            "addPhone": "Telefoon toevoegen",
+            "phones": "Telefoons",
+            "type": "Type",
+            "number": "Nummer",
+            "reachableOnWhatsapp": "Bereikbaar via WhatsApp",
+            "addEmail": "E-mail toevoegen",
+            "emails": "E-mailadressen",
+            "nameExampleCom": "naam@voorbeeld.nl",
+            "website": "Website",
+            "street": "Straat",
+            "city": "Plaats",
+            "postalCode": "Postcode",
+            "stateRegion": "Provincie / regio",
+            "country": "Land",
+            "visitorsDownloadAVcardVcf": "Bezoekers downloaden een vCard (.vcf) met deze gegevens en de foto.",
+            "saveContactButton": "Knop Contact opslaan",
+            "shareButton": "Deelknop",
+            "phoneKinds": {
+              "mobile": "Mobiel",
+              "work": "Werk",
+              "home": "Thuis",
+              "fax": "Fax",
+              "other": "Overig"
+            },
+            "emailKinds": {
+              "work": "Werk",
+              "home": "Privé",
+              "other": "Overig"
+            },
+            "phoneN": "Telefoon {n}",
+            "emailN": "E-mail {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "Knop (optioneel)",
+            "headline": "Kop",
+            "n20OffYourNextOrder": "20% korting op je volgende bestelling",
+            "description": "Beschrijving",
+            "couponCode": "Couponcode",
+            "welcome20": "WELCOME20",
+            "barcode": "Barcode",
+            "n12DigitsTheCheckDigit": "12 cijfers (het controlecijfer wordt toegevoegd) of alle 13.",
+            "leaveEmptyToEncodeThe": "Laat leeg om de couponcode te coderen.",
+            "barcodeValue": "Barcodewaarde",
+            "validFrom": "Geldig vanaf",
+            "validUntil": "Geldig tot",
+            "termsAndConditions": "Algemene voorwaarden",
+            "visitorsTapRedeemAtThe": "Bezoekers tikken aan de kassa op Inwisselen; inwisselingen worden geteld in het scherm Reacties van de pagina. Het kan niet voorkomen dat dezelfde code op een andere telefoon wordt gebruikt.",
+            "redeemButton": "Inwisselknop",
+            "label": "Label",
+            "shopOnline": "Shop online",
+            "link": "Link",
+            "none": "Geen",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "Kop",
+            "optional": "Optioneel",
+            "addDetail": "Detail toevoegen",
+            "label": "Label",
+            "bedrooms": "Slaapkamers",
+            "emptyDetailsAreHidden": "Lege details worden verborgen",
+            "value": "Waarde",
+            "layout": "Indeling",
+            "list": "Lijst",
+            "tiles": "Tegels",
+            "detailN": "Detail {n}"
+          },
+          "dividerEditor": {
+            "line": "Lijn",
+            "label": "Label",
+            "optionalEGFollowUs": "Optioneel, bijv. Volg ons",
+            "solid": "Doorlopend",
+            "dashed": "Gestreept",
+            "dotted": "Gestippeld",
+            "ornament": "Sierelement"
+          },
+          "eventEditor": {
+            "useMine": "Mijn tijdzone",
+            "buttonOptional": "Knop (optioneel)",
+            "eventName": "Naam evenement",
+            "description": "Beschrijving",
+            "allDayEvent": "Hele dag",
+            "starts": "Begint",
+            "lastDayOptional": "Laatste dag (optioneel)",
+            "optionalDefault1Hour": "Optioneel (standaard: 1 uur)",
+            "ends": "Eindigt",
+            "timesAreShownToVisitors": "Bezoekers zien de tijden in deze tijdzone.",
+            "timeZone": "Tijdzone",
+            "useLocalzone": "Gebruik {localZone}",
+            "venue": "Locatie",
+            "theGrandHall": "De Grote Zaal",
+            "usedForTheMapLink": "Wordt gebruikt voor de kaartlink en agenda-items.",
+            "address": "Adres",
+            "n1MainStreetSpringfield": "Hoofdstraat 1, Utrecht",
+            "livestreamOrVideoCallIf": "Livestream of videogesprek, indien van toepassing",
+            "onlineLink": "Online link",
+            "organizer": "Organisator",
+            "organizerEmail": "E-mail organisator",
+            "organizerWebsite": "Website organisator",
+            "label": "Label",
+            "getTickets": "Koop tickets",
+            "link": "Link",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook en Yahoo",
+            "addToCalendarButton": "Knop Toevoegen aan agenda"
+          },
+          "fileDownloadEditor": {
+            "files": "Bestanden",
+            "title": "Titel",
+            "optionalEGDownloads": "Optioneel, bijv. Downloads",
+            "description": "Beschrijving",
+            "optional": "Optioneel",
+            "label": "Label",
+            "defaultsToTheFileName": "Standaard de bestandsnaam"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "Reacties verschijnen op het scherm Reacties van deze pagina. De antwoorden van bezoekers worden bij de pagina opgeslagen; vraag alleen wat je nodig hebt en leg uit hoe je contactgegevens gebruikt.",
+            "twoOptionsAreTheSame": "Twee opties zijn hetzelfde; maak ze allemaal verschillend.",
+            "oneOptionPerLineUp": "Eén optie per regel, maximaal {max}.",
+            "options": "Opties",
+            "type": "Type",
+            "checkboxText": "Tekst bij selectievakje",
+            "question": "Vraag",
+            "iAgreeToBeContacted": "Ik ga ermee akkoord dat er contact met me wordt opgenomen over mijn feedback",
+            "whatDidYouThink": "Wat vond je ervan?",
+            "helpText": "Hulptekst",
+            "longAnswer": "Lang antwoord",
+            "maxLength": "Maximale lengte",
+            "placeholder": "Plaatshouder",
+            "stars": "Sterren",
+            "labelAt0": "Label bij 0",
+            "labelAt10": "Label bij 10",
+            "checkboxesInsteadOfASingle": "Selectievakjes in plaats van één keuze",
+            "allowSeveralAnswers": "Meerdere antwoorden toestaan",
+            "required": "Verplicht",
+            "title": "Titel",
+            "intro": "Intro",
+            "addQuestion": "Vraag toevoegen",
+            "questions": "Vragen",
+            "buttonLabel": "Knoptekst",
+            "thankYouMessage": "Bedankbericht",
+            "npsLowDefault": "Niet waarschijnlijk",
+            "npsHighDefault": "Zeer waarschijnlijk",
+            "optionN": "Optie {n}",
+            "fieldTypes": {
+              "text": "Tekst",
+              "email": "E-mail",
+              "phone": "Telefoon",
+              "stars": "Sterrenbeoordeling",
+              "nps": "NPS (0–10)",
+              "choice": "Keuze",
+              "consent": "Selectievakje"
+            }
+          },
+          "galleryEditor": {
+            "photos": "Foto’s",
+            "title": "Titel",
+            "optional": "Optioneel",
+            "description": "Beschrijving",
+            "describeThePhotoForPeople": "Beschrijf de foto voor mensen die een schermlezer gebruiken.",
+            "altText": "Alt-tekst",
+            "caption": "Bijschrift",
+            "optionalShownFullScreen": "Optioneel, schermvullend getoond",
+            "columns": "Kolommen",
+            "shape": "Vorm",
+            "squareTiles": "Vierkante tegels",
+            "original": "Origineel"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "Voeg een omslagafbeelding toe om deze lay-out te gebruiken.",
+            "layout": "Lay-out",
+            "optionalLikeEst2014Brooklyn": "Optioneel, zoals Est. 2014 · Brooklyn.",
+            "smallLineAboveTheTitle": "Kleine regel boven de titel",
+            "nameOrTitle": "Naam of titel",
+            "titleSize": "Titelgrootte",
+            "bio": "Bio",
+            "photoOrLogo": "Foto of logo",
+            "photoShape": "Fotovorm",
+            "coverImage": "Omslagafbeelding",
+            "alignment": "Uitlijning",
+            "regular": "Normaal",
+            "large": "Groot",
+            "extraLarge": "Extra groot",
+            "circle": "Cirkel",
+            "rounded": "Afgerond",
+            "square": "Vierkant",
+            "center": "Gecentreerd",
+            "left": "Links",
+            "layouts": {
+              "stack": "Gestapeld",
+              "hero": "Foto met tekst erover",
+              "banner": "Banner met overlappende foto",
+              "split": "Foto naast de tekst"
+            },
+            "coverHints": {
+              "stack": "Brede banner boven de foto (3:1).",
+              "hero": "Vult de bovenkant van de pagina met je tekst erover. Een staande of vierkante foto werkt het beste.",
+              "banner": "Over de volle breedte bovenaan getoond, met een vloeiende overgang naar de pagina.",
+              "split": "Brede banner boven de foto (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "Mijn tijden",
+            "closed": "Gesloten",
+            "to": "tot",
+            "addHours": "Tijden toevoegen",
+            "title": "Titel",
+            "usedForTheOpenNow": "Gebruikt voor de badge Nu open. Laat leeg om hem te verbergen.",
+            "timeZone": "Tijdzone",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "Mijn tijdzone gebruiken",
+            "openOnName": "Open op {name}",
+            "copyHoursFromValue": "Tijden kopiëren van {value}",
+            "sameAsTheDayBefore": "Hetzelfde als de dag ervoor",
+            "nameOpens": "{name} opent",
+            "nameCloses": "{name} sluit",
+            "removeTheseHours": "Deze tijden verwijderen",
+            "note": "Notitie",
+            "optionalEGClosedOn": "Optioneel, bijv. Gesloten op feestdagen"
+          },
+          "imageEditor": {
+            "image": "Afbeelding",
+            "caption": "Bijschrift",
+            "optional": "Optioneel",
+            "optionalOpenAPageWhen": "Optioneel: open een pagina wanneer op de afbeelding wordt getikt.",
+            "link": "Link",
+            "shape": "Vorm",
+            "roundedCorners": "Afgeronde hoeken",
+            "original": "Origineel"
+          },
+          "linksEditor": {
+            "sectionTitle": "Sectietitel",
+            "optional": "Optioneel",
+            "addLink": "Link toevoegen",
+            "label": "Label",
+            "link": "Link",
+            "description": "Beschrijving",
+            "theTilesPicturePortrait4": "De afbeelding van de tegel (staand 4:5; breed 2:1 als uitgelicht).",
+            "optionalSquareImageShownAt": "Optionele vierkante afbeelding vooraan in de knop.",
+            "thumbnail": "Miniatuur",
+            "highlightThisLink": "Deze link uitlichten",
+            "layout": "Opmaak",
+            "tileStyle": "Tegelstijl",
+            "buttonStyle": "Knopstijl",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp en andere bekende sites krijgen hun eigen icoon.",
+            "showSiteIcons": "Site-iconen tonen",
+            "list": "Lijst",
+            "gridOfTiles": "Raster met tegels",
+            "plain": "Eenvoudig",
+            "rows": "Rijen",
+            "imageAndLabelNoCard": "Afbeelding en label, geen kaart",
+            "thinLinesBetweenLinksNo": "Dunne lijnen tussen links, geen knoppen",
+            "linkN": "Link {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "Foto, badge, dieetinfo en allergenen",
+            "enterANumberLike12": "Voer een getal in, zoals 12,50",
+            "leaveEmptyToHideThe": "Laat leeg om de prijs te verbergen",
+            "price": "Prijs",
+            "name": "Naam",
+            "margheritaPizza": "Pizza margherita",
+            "description": "Beschrijving",
+            "afterThePrice": "Achter de prijs",
+            "priceNote": "Prijsnotitie",
+            "perGlass": "per glas",
+            "staysOnTheMenuMarked": "Blijft op de kaart, gemarkeerd als uitverkocht",
+            "soldOut": "Uitverkocht",
+            "photo": "Foto",
+            "badge": "Label",
+            "chefsPick": "Chefs keuze",
+            "dietary": "Dieet",
+            "allergens": "Allergenen",
+            "title": "Titel",
+            "menu": "Menu",
+            "currency": "Valuta",
+            "style": "Stijl",
+            "shortcutChipsAtTheTop": "Snelkoppelingen bovenaan als het menu 2 of meer secties heeft",
+            "sectionShortcuts": "Sectiesnelkoppelingen",
+            "addSection": "Sectie toevoegen",
+            "sections": "Secties",
+            "sectionName": "Sectienaam",
+            "mains": "Hoofdgerechten",
+            "sectionDescription": "Sectiebeschrijving",
+            "addItem": "Item toevoegen",
+            "items": "Items",
+            "allergenNoticeServiceChargeOpening": "Allergenenmelding, servicekosten, openingstijden…",
+            "footnote": "Voetnoot",
+            "cards": "Kaarten",
+            "classic": "Klassiek",
+            "likeAPrintedMenuWith": "Zoals een gedrukte menukaart, met stippellijntjes naar de prijs",
+            "sectionN": "Sectie {n}",
+            "itemN": "Item {n}"
+          },
+          "menuWifiEditor": {
+            "title": "Titel",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "Netwerknaam (SSID)",
+            "security": "Beveiliging",
+            "anyoneWhoOpensThisPage": "Iedereen die deze pagina opent, kan het wachtwoord zien.",
+            "password": "Wachtwoord",
+            "theNetworkDoesntBroadcastIts": "Het netwerk zendt zijn naam niet uit",
+            "hiddenNetwork": "Verborgen netwerk",
+            "note": "Notitie",
+            "askStaffIfYouCant": "Vraag het personeel als verbinden niet lukt",
+            "showsWpaOrWepFor": "Toont WPA of WEP, voor gasten die het netwerk handmatig toevoegen",
+            "showTheSecurityType": "Beveiligingstype tonen",
+            "shortStepsForIphoneAnd": "Korte stappen voor iPhone en Android, in de taal van elke bezoeker",
+            "showHowToJoin": "Uitleg over verbinden tonen",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "Geen"
+          },
+          "paymentEditor": {
+            "heading": "Kop",
+            "optionalEGWaysTo": "Optioneel, bijv. Betaalmogelijkheden",
+            "buttonsSay": "Knoppen tonen",
+            "addPaymentMethod": "Betaalmethode toevoegen",
+            "method": "Methode",
+            "yourPageInThePayment": "Jouw pagina in de betaalapp. Laat leeg om alleen gegevens te tonen.",
+            "paymentLink": "Betaallink",
+            "onePerLineLabelValue": "Eén per regel. Bij regels als \"Label: waarde\" wordt het label getoond en de waarde gekopieerd.",
+            "detailsToCopy": "Te kopiëren gegevens",
+            "nameShown": "Getoonde naam",
+            "note": "Notitie",
+            "optional": "Optioneel",
+            "shownUnderTheMethodsFor": "Getoond onder de methoden, bijvoorbeeld waar het geld voor is.",
+            "typeNames": {
+              "bank": "Bankoverschrijving",
+              "other": "Overig"
+            },
+            "actionOptions": {
+              "pay": "Betaal met…",
+              "donate": "Doneer met…",
+              "tip": "Fooi via…"
+            }
+          },
+          "pdfEditor": {
+            "title": "Titel",
+            "optionalEGOurMenu": "Optioneel, bijv. Ons menu",
+            "description": "Beschrijving",
+            "optional": "Optioneel",
+            "buttonText": "Knoptekst",
+            "openPdf": "PDF openen",
+            "onlyPdfsUploadedToQrdx": "Alleen pdf’s die naar QRdx zijn geüpload, worden op de pagina getoond. Links naar andere sites openen met de knop.",
+            "shownOnTabletsAndComputers": "Getoond op tablets en computers. Op telefoons opent de PDF op volledig scherm.",
+            "showThePdfOnThe": "De PDF op de pagina tonen",
+            "downloadButton": "Downloadknop"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "Hier gebruikt de QR-code van deze pagina de korte link: GTIN’s openen alleen pagina’s op je eigen domein, zodat niemand het product van een ander merk kan claimen.",
+            "addTheProductsGtinAnd": "Voeg de GTIN van het product toe en na publicatie opent https://{customDomain}/01/&lt;GTIN&gt; deze pagina.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "Opent deze pagina na publicatie en telt als een scan van de code. Gebruik deze link als inhoud van de QR-code op je verpakking.",
+            "nutrition": "Voedingswaarde",
+            "copyGs1DigitalLink": "GS1 Digital Link kopiëren",
+            "heading": "Kop",
+            "optionalEGAboutThis": "Optioneel, bijv. Over dit product",
+            "theNumberUnderTheProducts": "Het nummer onder de barcode van het product: 8, 12, 13 of 14 cijfers.",
+            "gtinBarcodeNumber": "GTIN (barcodenummer)",
+            "optional": "Optioneel",
+            "showTheGtinOnThe": "De GTIN op de pagina tonen",
+            "addCertification": "Certificering toevoegen",
+            "certificationsAndLabels": "Certificeringen en keurmerken",
+            "label": "Label",
+            "certifiedOrganic": "Gecertificeerd biologisch",
+            "lineBreaksAreKept": "Regeleinden blijven behouden.",
+            "ingredientsOrMaterials": "Ingrediënten of materialen",
+            "containsAllergens": "Bevat allergenen",
+            "allergenNote": "Allergenenopmerking",
+            "mayContainTracesOfPeanuts": "Kan sporen van pinda’s bevatten",
+            "valuesAre": "Waarden zijn",
+            "per100G": "Per 100 g",
+            "addNutrient": "Nutriënt toevoegen",
+            "nutrient": "Nutriënt",
+            "protein": "Eiwit",
+            "amount": "Hoeveelheid",
+            "indentUnderTheRowAbove": "Inspringen onder de rij erboven",
+            "addSection": "Sectie toevoegen",
+            "moreInformationOpensOnTap": "Meer informatie (opent bij tikken)",
+            "title": "Titel",
+            "careRecyclingOrigin": "Verzorging, recycling, herkomst...",
+            "text": "Tekst",
+            "moveTheCodeToA": " Verplaats de code naar een eigen domein om de pagina ook te openen via een GS1 Digital Link (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "GS1 Digital Link gekopieerd",
+            "certificationN": "Certificering {n}",
+            "nutrientN": "Nutriënt {n}",
+            "sectionN": "Sectie {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "Wordt aan elke bezoeker getoond. Reviewsites, Google inbegrepen, staan niet toe dat reviewlinks alleen worden getoond aan mensen die je een hoge score gaven.",
+            "title": "Titel",
+            "text": "Tekst",
+            "addReviewSite": "Reviewsite toevoegen",
+            "reviewSites": "Reviewsites",
+            "site": "Site",
+            "reviewLink": "Reviewlink",
+            "buttonText": "Knoptekst",
+            "reviewUsOnGoogle": "Review ons op Google",
+            "platformOther": "Overig",
+            "reviewSite": "Reviewsite",
+            "platformHints": {
+              "google": "Kies in Google Business Profile 'Om reviews vragen' en kopieer de link.",
+              "tripadvisor": "Je Tripadvisor-link 'Schrijf een review'.",
+              "yelp": "Je Yelp-bedrijfspagina of de link 'Schrijf een review'.",
+              "facebook": "Het tabblad Reviews van je Facebook-pagina.",
+              "trustpilot": "Je Trustpilot-reviewpagina (trustpilot.com/evaluate/…).",
+              "other": "Elke pagina waar klanten een review kunnen achterlaten."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "Profiel toevoegen",
+            "network": "Netwerk",
+            "profileLink": "Profiellink",
+            "handle": "Gebruikersnaam",
+            "yourname": "@jouwnaam",
+            "style": "Stijl",
+            "icons": "Iconen",
+            "buttons": "Knoppen",
+            "list": "Lijst"
+          },
+          "spacerEditor": {
+            "height": "Hoogte"
+          },
+          "textEditor": {
+            "heading": "Kop",
+            "lineBreaksAreKept": "Regeleinden blijven behouden.",
+            "text": "Tekst",
+            "alignment": "Uitlijning",
+            "size": "Grootte",
+            "showOnACard": "Op een kaart tonen",
+            "left": "Links",
+            "center": "Gecentreerd"
+          },
+          "timelineEditor": {
+            "heading": "Kop",
+            "optionalEGExperience": "Optioneel, bijv. Ervaring",
+            "addEntry": "Item toevoegen",
+            "when": "Wanneer",
+            "n2021NowOr400": "2021 – nu, of 4:00 uur",
+            "title": "Titel",
+            "seniorDesignerOrCeremony": "Senior designer of Ceremonie",
+            "where": "Waar",
+            "optionalACompanyASchool": "Optioneel: een bedrijf, een school, een ruimte",
+            "note": "Notitie",
+            "optional": "Optioneel",
+            "entryN": "Item {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "Plak de link van YouTube, Vimeo of Loom. De video laadt pas als een bezoeker op afspelen tikt.",
+            "videoLink": "Videolink",
+            "title": "Titel",
+            "optional": "Optioneel",
+            "shape": "Vorm"
+          },
+          "videoFileEditor": {
+            "video": "Video",
+            "uploadsPlayEverywhereAsMp4": "Uploads worden overal afgespeeld als MP4 (H.264). Gebruik voor YouTube, Vimeo of Loom het blok Video.",
+            "posterImage": "Posterafbeelding",
+            "title": "Titel",
+            "optional": "Optioneel",
+            "description": "Beschrijving",
+            "shape": "Vorm",
+            "playsMutedOnALoop": "Wordt zonder geluid in een lus afgespeeld zodra de pagina opent.",
+            "autoplay": "Automatisch afspelen",
+            "notAVideoFile": "Dit is een videopagina, geen videobestand. Gebruik het blok Video voor YouTube, Vimeo of Loom."
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "Landingspagina’s",
           "scan": "scan",
           "scans": "scans",
-          "usedOfLimit": "{used} van {limit}"
+          "usedOfLimit": "{used} van {limit}",
+          "statuses": {
+            "paused": "Gepauzeerd",
+            "archived": "Gearchiveerd",
+            "disabled": "Uitgeschakeld"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Nieuwe dynamische code"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Bezorgd: HTTP {status, number} in {durationMs, number} ms",
           "notDeliveredError": "Niet bezorgd: {error}",
           "endpointDeleted": "Endpoint verwijderd"
+        },
+        "deliveryStatus": {
+          "pending": "In afwachting",
+          "succeeded": "Bezorgd",
+          "failed": "Mislukt"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "Pagina {page, number} van {pageCount, number}",
         "newer": "Nieuwer",
         "older": "Ouder"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# dag} other {# dagen}}",
+        "rangeYears": "{years, plural, one {# jaar} other {# jaar}}",
+        "lastDaysUtc": "Laatste {days, number} dagen (UTC)",
+        "lastYearsUtc": "{years, plural, one {Afgelopen jaar (UTC)} other {Laatste # jaar (UTC)}}",
+        "allCodesLastDays": "Alle codes, laatste {days, number} dagen",
+        "allCodesLastYears": "{years, plural, one {Alle codes, afgelopen jaar} other {Alle codes, laatste # jaar}}",
+        "allCodesPerDayLastDays": "Alle codes, per dag, laatste {days, number} dagen (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {Alle codes, per dag, afgelopen jaar (UTC)} other {Alle codes, per dag, laatste # jaar (UTC)}}",
+        "sinceTheCodeWasCreated": "Sinds het aanmaken van de code",
+        "sinceEachCodeWasCreated": "Sinds het aanmaken van elke code",
+        "eachVisitorCountsOncePerDay": "Elke bezoeker telt één keer per dag",
+        "directNoReferrer": "Direct (geen verwijzer)",
+        "devices": {
+          "mobile": "Mobiel",
+          "tablet": "Tablet",
+          "desktop": "Desktop",
+          "other": "Overig"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "Te veel verzoeken",
         "thisPageWasOpenedALot": "Deze pagina is in korte tijd vaak geopend. Probeer het over een minuut opnieuw.",
         "notFound": "Niet gevonden",
-        "scanAnalytics": "{name}: scananalyse"
+        "scanAnalytics": "{name}: scananalyse",
+        "brandedTitle": "{brand} · scanrapport van {name}",
+        "brandedDescription": "Scans van {name}, opgesteld voor {brand}."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "Profiel",
+        "consent": "Je profiel lezen (naam, e-mailadres en avatar)"
+      },
+      "themesRead": {
+        "label": "Thema’s",
+        "consent": "Je opgeslagen QR-thema’s lezen"
+      },
+      "codesRead": {
+        "label": "Codes lezen",
+        "consent": "Je dynamische QR-codes en hun scananalyses lezen"
+      },
+      "codesWrite": {
+        "label": "Codes beheren",
+        "consent": "Je dynamische QR-codes aanmaken, bewerken en verwijderen, conversies doorgeven en webhookabonnementen beheren"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "Codes bekijken",
+          "consent": "Je dynamische QR-codes bekijken, waarheen ze leiden en hoe vaak ze worden gescand"
+        },
+        "codesWrite": {
+          "label": "Codes maken en wijzigen",
+          "consent": "Dynamische QR-codes aanmaken in je werkruimte en wijzigen waarheen je codes leiden"
+        }
+      },
+      "fullAccess": "Volledige toegang",
+      "readOnly": "Alleen lezen"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "Ontwerper",
       "title": "Ontwerp je eigen QR-code",
       "description": "Logo, kleuren, verlopen, puntpatronen en kaders. Download als PNG, SVG, PDF, EPS of TIFF."
+    },
+    "statsReport": {
+      "scanReport": "Scanrapport",
+      "scansOverTimePlacesAndDevices": "Scans in de tijd, locaties en apparaten",
+      "madeWithQrdx": "Gemaakt met QRdx"
     }
   }
 }
