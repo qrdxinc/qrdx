@@ -4889,7 +4889,13 @@
           "apiKey": "API-ключ",
           "forWorkspacenameItCanDo": "Для {workspaceName}. Он может всё, что разрешает ваша роль, в пределах своих прав доступа.",
           "forYourOwnWorkspaceWithin": "Для вашего рабочего пространства, в пределах выбранных вами прав доступа.",
-          "keyRevoked": "Ключ отозван"
+          "keyRevoked": "Ключ отозван",
+          "lastUsedDate": "Использован {date}",
+          "neverUsed": "Не использовался",
+          "expiredDate": "Истёк {date}",
+          "expiresDate": "Истекает {date}",
+          "byName": "Автор: {name}",
+          "aFormerMember": "бывший участник"
         },
         "appCredentials": {
           "credentials": "Учётные данные",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
           "expiryOneYear": "1 год",
-          "checkTheForm": "Проверьте форму."
+          "checkTheForm": "Проверьте форму.",
+          "issues": {
+            "name": "Укажите имя ключа.",
+            "nameTooLong": "Имя может содержать не более 64 символов.",
+            "scopes": "Выберите хотя бы одну область доступа."
+          }
         },
         "developersView": {
           "oauthApps": "Приложения OAuth",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " Если изменить название, логотип или сайт, значок подтверждения исчезнет, пока QRdx снова не проверит приложение.",
           "uploadsAreSavedToThis": " Загруженные файлы сохраняются в файлах этого рабочего пространства.",
-          "pasteAnHttpsLinkTo": " Вставьте ссылку на изображение, начинающуюся с https://."
+          "pasteAnHttpsLinkTo": " Вставьте ссылку на изображение, начинающуюся с https://.",
+          "checkTheForm": "Проверьте форму."
         },
         "oauthAppList": {
           "verified": "Проверено",
@@ -5896,7 +5908,8 @@
           "languageAndScanCountRules": " (правила по языку и числу сканирований нельзя воспроизвести, поэтому сюда могут входить сканирования, которые эти правила перенаправили в другое место)",
           "unknown": "Неизвестно",
           "sinceDate": "С {date}, {timeZone}",
-          "sinceDateBusiest": "С {date}, {timeZone} · самый активный час {hour}:00"
+          "sinceDateBusiest": "С {date}, {timeZone} · самый активный час {hour}:00",
+          "olderScansReplayed": "{count, plural, one {# более старое сканирование записано до сохранения вариантов и воспроизведено по текущим правилам} few {# более старых сканирования записаны до сохранения вариантов и воспроизведены по текущим правилам} many {# более старых сканирований записаны до сохранения вариантов и воспроизведены по текущим правилам} other {# более старого сканирования записаны до сохранения вариантов и воспроизведены по текущим правилам}}"
         },
         "analyticsTab": {
           "exportCsv": "Экспорт в CSV",
@@ -5962,7 +5975,9 @@
           "changeWhatThisCodeOpens": "Изменить, что открывает этот код",
           "pickAStartingPointYou": "Выберите отправную точку. В редакторе можно изменить любой блок, цвет и текст.",
           "theShortLinkAndPrinted": "Короткая ссылка и напечатанные коды не изменятся, а сканирования по-прежнему считаются здесь. Сейчас код открывает {opensNow}.",
-          "untitledTypelabel": "Без названия: {typeLabel}"
+          "untitledTypelabel": "Без названия: {typeLabel}",
+          "scansNowOpenValue": "Теперь сканирование открывает {value}.",
+          "aPageThatWasDeleted": "удалённая страница"
         },
         "codeTabsNav": {
           "codeSections": "Разделы кода",
@@ -6991,7 +7006,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "Сканирования QR и касания NFC",
-          "qrQrScansNfcNfc": "{qr} сканирований QR, {nfc} касаний NFC"
+          "qrQrScansNfcNfc": "{qr} сканирований QR, {nfc} касаний NFC",
+          "sources": {
+            "qr": "Сканирования QR",
+            "nfc": "Касания NFC"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "Поделиться аналитикой",
@@ -7435,7 +7454,8 @@
             "currentPage": "текущая страница",
             "currentPageTitled": "текущая страница ({title})",
             "notFoundPage": "страница «не найдено»"
-          }
+          },
+          "pageTypeFallback": "Страница"
         },
         "themeControls": {
           "savedThemes": "Сохранённые темы",
@@ -7659,6 +7679,538 @@
             "forms": "Формы",
             "commerce": "Меню и торговля",
             "layout": "Макет"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "Название раздела",
+            "optionalEGVisitUs": "Необязательно, например: Приходите к нам",
+            "placeName": "Название места",
+            "optionalEGCaféLuna": "Необязательно, например: Café Luna",
+            "street": "Улица",
+            "city": "Город",
+            "postalCode": "Почтовый индекс",
+            "stateRegion": "Регион / область",
+            "country": "Страна",
+            "note": "Заметка",
+            "optionalEGEntranceOn": "Необязательно, например: вход со 2-й улицы",
+            "embedsGoogleMapsWhichLoads": "Встраивает Google Maps, который загружает для посетителей содержимое с серверов Google.",
+            "showAMap": "Показать карту",
+            "addsAWazeButtonNext": "Добавляет кнопку Waze рядом с Google Maps и Apple Maps.",
+            "wazeButton": "Кнопка Waze"
+          },
+          "appsEditor": {
+            "appName": "Название",
+            "description": "Описание",
+            "appIcon": "Значок",
+            "appStoreLink": "Ссылка App Store",
+            "googlePlayLink": "Ссылка Google Play",
+            "shownFirstOnComputersAnd": "Показывается первой на компьютерах и других устройствах.",
+            "websiteOrWebApp": "Сайт или веб-приложение",
+            "websiteButtonLabel": "Текст кнопки сайта",
+            "openInYourBrowser": "Открыть в браузере",
+            "shownFirstOnIphone": "Показывается первой на iPhone и iPad.",
+            "shownFirstOnAndroid": "Показывается первой на телефонах и планшетах Android.",
+            "notAStoreLink": "Это не похоже на ссылку {host}."
+          },
+          "audioEditor": {
+            "tracks": "Треки",
+            "title": "Название",
+            "optionalEGNewEp": "Необязательно, например: Новый EP",
+            "description": "Описание",
+            "optional": "Необязательно",
+            "coverImage": "Обложка",
+            "trackTitle": "Название трека",
+            "artist": "Исполнитель",
+            "downloadButton": "Кнопка скачивания"
+          },
+          "buttonEditor": {
+            "label": "Текст",
+            "aWebLinkAnEmail": "Веб-ссылка, адрес электронной почты или номер телефона.",
+            "link": "Ссылка",
+            "style": "Стиль",
+            "noteUnderTheButton": "Примечание под кнопкой",
+            "optionalEGOpensIn": "Необязательно, например: Откроется в Google Maps",
+            "styles": {
+              "filled": "Заливка",
+              "outline": "Контур",
+              "soft": "Мягкий"
+            }
+          },
+          "contactEditor": {
+            "address": "Адрес",
+            "photo": "Фото",
+            "optionalWidePhotoAcrossThe": "Необязательное широкое фото вверху карточки, например вашего офиса или рабочего места.",
+            "coverImage": "Обложка",
+            "firstName": "Имя",
+            "lastName": "Фамилия",
+            "jobTitle": "Должность",
+            "company": "Компания",
+            "bio": "О себе",
+            "addPhone": "Добавить номер",
+            "phones": "Телефоны",
+            "type": "Тип",
+            "number": "Номер",
+            "reachableOnWhatsapp": "Есть WhatsApp",
+            "addEmail": "Добавить email",
+            "emails": "Email",
+            "nameExampleCom": "name@example.com",
+            "website": "Сайт",
+            "street": "Улица",
+            "city": "Город",
+            "postalCode": "Индекс",
+            "stateRegion": "Область / регион",
+            "country": "Страна",
+            "visitorsDownloadAVcardVcf": "Посетители скачивают vCard (.vcf) с этими данными и фото.",
+            "saveContactButton": "Кнопка «Сохранить контакт»",
+            "shareButton": "Кнопка «Поделиться»",
+            "phoneKinds": {
+              "mobile": "Мобильный",
+              "work": "Рабочий",
+              "home": "Домашний",
+              "fax": "Факс",
+              "other": "Другой"
+            },
+            "emailKinds": {
+              "work": "Рабочий",
+              "home": "Личный",
+              "other": "Другой"
+            },
+            "phoneN": "Телефон {n}",
+            "emailN": "Email {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "Кнопка (необязательно)",
+            "headline": "Заголовок",
+            "n20OffYourNextOrder": "Скидка 20% на следующий заказ",
+            "description": "Описание",
+            "couponCode": "Код купона",
+            "welcome20": "WELCOME20",
+            "barcode": "Штрихкод",
+            "n12DigitsTheCheckDigit": "12 цифр (контрольная цифра добавится) или все 13.",
+            "leaveEmptyToEncodeThe": "Оставьте пустым, чтобы закодировать код купона.",
+            "barcodeValue": "Значение штрихкода",
+            "validFrom": "Действует с",
+            "validUntil": "Действует до",
+            "termsAndConditions": "Условия использования",
+            "visitorsTapRedeemAtThe": "Посетители нажимают «Погасить» на кассе, а погашения учитываются на экране ответов страницы. Это не помешает использовать тот же код на другом телефоне.",
+            "redeemButton": "Кнопка погашения",
+            "label": "Подпись",
+            "shopOnline": "Купить онлайн",
+            "link": "Ссылка",
+            "none": "Нет",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "Заголовок",
+            "optional": "Необязательно",
+            "addDetail": "Добавить пункт",
+            "label": "Название",
+            "bedrooms": "Спальни",
+            "emptyDetailsAreHidden": "Пустые данные скрыты",
+            "value": "Значение",
+            "layout": "Макет",
+            "list": "Список",
+            "tiles": "Плитки",
+            "detailN": "Данные {n}"
+          },
+          "dividerEditor": {
+            "line": "Линия",
+            "label": "Подпись",
+            "optionalEGFollowUs": "Необязательно, напр. Мы в соцсетях",
+            "solid": "Сплошная",
+            "dashed": "Штриховая",
+            "dotted": "Точечная",
+            "ornament": "Орнамент"
+          },
+          "eventEditor": {
+            "useMine": "Мои данные",
+            "buttonOptional": "Кнопка (необязательно)",
+            "eventName": "Название события",
+            "description": "Описание",
+            "allDayEvent": "Весь день",
+            "starts": "Начало",
+            "lastDayOptional": "Последний день (необяз.)",
+            "optionalDefault1Hour": "Необязательно (по умолчанию: 1 час)",
+            "ends": "Конец",
+            "timesAreShownToVisitors": "Посетители увидят время в этом часовом поясе.",
+            "timeZone": "Часовой пояс",
+            "useLocalzone": "Использовать {localZone}",
+            "venue": "Место",
+            "theGrandHall": "Большой зал",
+            "usedForTheMapLink": "Используется для ссылки на карту и записей в календаре.",
+            "address": "Адрес",
+            "n1MainStreetSpringfield": "ул. Главная, 1, Спрингфилд",
+            "livestreamOrVideoCallIf": "Трансляция или видеозвонок, если есть",
+            "onlineLink": "Ссылка онлайн",
+            "organizer": "Организатор",
+            "organizerEmail": "Эл. почта организатора",
+            "organizerWebsite": "Сайт организатора",
+            "label": "Подпись",
+            "getTickets": "Купить билеты",
+            "link": "Ссылка",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook и Yahoo",
+            "addToCalendarButton": "Кнопка «Добавить в календарь»"
+          },
+          "fileDownloadEditor": {
+            "files": "Файлы",
+            "title": "Заголовок",
+            "optionalEGDownloads": "Необязательно, напр. Загрузки",
+            "description": "Описание",
+            "optional": "Необязательно",
+            "label": "Подпись",
+            "defaultsToTheFileName": "По умолчанию — имя файла"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "Ответы появляются на экране «Ответы» этой страницы. Ответы посетителей хранятся вместе со страницей: запрашивайте только необходимое и объясняйте, как будете использовать контактные данные.",
+            "twoOptionsAreTheSame": "Два варианта совпадают: сделайте каждый уникальным.",
+            "oneOptionPerLineUp": "Один вариант на строку, не более {max}.",
+            "options": "Варианты",
+            "type": "Тип",
+            "checkboxText": "Текст флажка",
+            "question": "Вопрос",
+            "iAgreeToBeContacted": "Я согласен на связь по поводу моего отзыва",
+            "whatDidYouThink": "Что вы думаете?",
+            "helpText": "Подсказка",
+            "longAnswer": "Длинный ответ",
+            "maxLength": "Макс. длина",
+            "placeholder": "Подсказка в поле",
+            "stars": "Звёзды",
+            "labelAt0": "Подпись у 0",
+            "labelAt10": "Подпись у 10",
+            "checkboxesInsteadOfASingle": "Флажки вместо одного варианта",
+            "allowSeveralAnswers": "Разрешить несколько ответов",
+            "required": "Обязательное",
+            "title": "Заголовок",
+            "intro": "Вступление",
+            "addQuestion": "Добавить вопрос",
+            "questions": "Вопросы",
+            "buttonLabel": "Текст кнопки",
+            "thankYouMessage": "Сообщение с благодарностью",
+            "npsLowDefault": "Маловероятно",
+            "npsHighDefault": "Очень вероятно",
+            "optionN": "Вариант {n}",
+            "fieldTypes": {
+              "text": "Текст",
+              "email": "Эл. почта",
+              "phone": "Телефон",
+              "stars": "Оценка звёздами",
+              "nps": "NPS (0–10)",
+              "choice": "Выбор",
+              "consent": "Флажок"
+            }
+          },
+          "galleryEditor": {
+            "photos": "Фото",
+            "title": "Название",
+            "optional": "Необязательно",
+            "description": "Описание",
+            "describeThePhotoForPeople": "Опишите фото для людей, использующих программы чтения с экрана.",
+            "altText": "Alt-текст",
+            "caption": "Подпись",
+            "optionalShownFullScreen": "Необязательно, на весь экран",
+            "columns": "Столбцы",
+            "shape": "Форма",
+            "squareTiles": "Квадратные плитки",
+            "original": "Оригинал"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "Добавьте обложку, чтобы использовать этот макет.",
+            "layout": "Макет",
+            "optionalLikeEst2014Brooklyn": "Необязательно, например: Основано в 2014 · Бруклин.",
+            "smallLineAboveTheTitle": "Короткая строка над заголовком",
+            "nameOrTitle": "Имя или название",
+            "titleSize": "Размер заголовка",
+            "bio": "О себе",
+            "photoOrLogo": "Фото или логотип",
+            "photoShape": "Форма фото",
+            "coverImage": "Обложка",
+            "alignment": "Выравнивание",
+            "regular": "Обычный",
+            "large": "Крупный",
+            "extraLarge": "Очень крупный",
+            "circle": "Круг",
+            "rounded": "Скруглённая",
+            "square": "Квадрат",
+            "center": "По центру",
+            "left": "По левому краю",
+            "layouts": {
+              "stack": "В столбец",
+              "hero": "Фото с текстом поверх",
+              "banner": "Баннер с перекрывающим фото",
+              "split": "Фото рядом с текстом"
+            },
+            "coverHints": {
+              "stack": "Широкий баннер над фото (3:1).",
+              "hero": "Заполняет верхнюю часть страницы, а ваш текст отображается поверх. Лучше всего подходит портретное или квадратное фото.",
+              "banner": "Показывается во всю ширину вверху и плавно переходит в страницу.",
+              "split": "Широкий баннер над фото (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "Мои",
+            "closed": "Закрыто",
+            "to": "до",
+            "addHours": "Добавить часы",
+            "title": "Название",
+            "usedForTheOpenNow": "Используется для значка «Открыто сейчас». Оставьте пустым, чтобы скрыть его.",
+            "timeZone": "Часовой пояс",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "Мой часовой пояс",
+            "openOnName": "Открыто: {name}",
+            "copyHoursFromValue": "Скопировать часы: {value}",
+            "sameAsTheDayBefore": "Как в предыдущий день",
+            "nameOpens": "{name}: открытие",
+            "nameCloses": "{name}: закрытие",
+            "removeTheseHours": "Удалить эти часы",
+            "note": "Примечание",
+            "optionalEGClosedOn": "Необязательно, например: не работаем в праздничные дни"
+          },
+          "imageEditor": {
+            "image": "Изображение",
+            "caption": "Подпись",
+            "optional": "Необязательно",
+            "optionalOpenAPageWhen": "Необязательно: открывать страницу при нажатии на изображение.",
+            "link": "Ссылка",
+            "shape": "Форма",
+            "roundedCorners": "Скруглённые углы",
+            "original": "Оригинал"
+          },
+          "linksEditor": {
+            "sectionTitle": "Название раздела",
+            "optional": "Необязательно",
+            "addLink": "Добавить ссылку",
+            "label": "Название",
+            "link": "Ссылка",
+            "description": "Описание",
+            "theTilesPicturePortrait4": "Картинка плитки (портрет 4:5; широкая 2:1, если плитка выделена).",
+            "optionalSquareImageShownAt": "Необязательное квадратное изображение в начале кнопки.",
+            "thumbnail": "Миниатюра",
+            "highlightThisLink": "Выделить эту ссылку",
+            "layout": "Вид",
+            "tileStyle": "Стиль плиток",
+            "buttonStyle": "Стиль кнопок",
+            "instagramYoutubeWhatsappAndOther": "У Instagram, YouTube, WhatsApp и других известных сайтов будет свой значок.",
+            "showSiteIcons": "Показывать значки сайтов",
+            "list": "Список",
+            "gridOfTiles": "Сетка плиток",
+            "plain": "Простой",
+            "rows": "Строки",
+            "imageAndLabelNoCard": "Изображение и подпись без карточки",
+            "thinLinesBetweenLinksNo": "Тонкие линии между ссылками, без кнопок",
+            "linkN": "Ссылка {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "Фото, значок, диетические пометки и аллергены",
+            "enterANumberLike12": "Введите число, например 12.50",
+            "leaveEmptyToHideThe": "Оставьте пустым, чтобы скрыть цену",
+            "price": "Цена",
+            "name": "Название",
+            "margheritaPizza": "Пицца «Маргарита»",
+            "description": "Описание",
+            "afterThePrice": "После цены",
+            "priceNote": "Примечание к цене",
+            "perGlass": "за бокал",
+            "staysOnTheMenuMarked": "Остаётся в меню с пометкой «Нет в наличии»",
+            "soldOut": "Нет в наличии",
+            "photo": "Фото",
+            "badge": "Метка",
+            "chefsPick": "Выбор шефа",
+            "dietary": "Диета",
+            "allergens": "Аллергены",
+            "title": "Название",
+            "menu": "Меню",
+            "currency": "Валюта",
+            "style": "Стиль",
+            "shortcutChipsAtTheTop": "Кнопки быстрого перехода вверху, если в меню 2 раздела или больше",
+            "sectionShortcuts": "Быстрый переход к разделам",
+            "addSection": "Добавить раздел",
+            "sections": "Разделы",
+            "sectionName": "Название раздела",
+            "mains": "Горячее",
+            "sectionDescription": "Описание раздела",
+            "addItem": "Добавить блюдо",
+            "items": "Блюда",
+            "allergenNoticeServiceChargeOpening": "Об аллергенах, плата за обслуживание, часы работы…",
+            "footnote": "Примечание",
+            "cards": "Карточки",
+            "classic": "Классика",
+            "likeAPrintedMenuWith": "Как в печатном меню, с точечным пунктиром до цены",
+            "sectionN": "Раздел {n}",
+            "itemN": "Блюдо {n}"
+          },
+          "menuWifiEditor": {
+            "title": "Название",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "Имя сети (SSID)",
+            "security": "Защита",
+            "anyoneWhoOpensThisPage": "Пароль увидит любой, кто откроет эту страницу.",
+            "password": "Пароль",
+            "theNetworkDoesntBroadcastIts": "Сеть не показывает своё название",
+            "hiddenNetwork": "Скрытая сеть",
+            "note": "Примечание",
+            "askStaffIfYouCant": "Если не удаётся подключиться, обратитесь к персоналу",
+            "showsWpaOrWepFor": "Показывает WPA или WEP для гостей, которые добавляют сеть вручную",
+            "showTheSecurityType": "Показывать тип защиты",
+            "shortStepsForIphoneAnd": "Краткая инструкция для iPhone и Android на языке каждого посетителя",
+            "showHowToJoin": "Показать, как подключиться",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "Нет"
+          },
+          "paymentEditor": {
+            "heading": "Заголовок",
+            "optionalEGWaysTo": "Необязательно, например «Способы оплаты»",
+            "buttonsSay": "Текст кнопок",
+            "addPaymentMethod": "Добавить способ оплаты",
+            "method": "Способ",
+            "yourPageInThePayment": "Ваша страница в платёжном приложении. Оставьте пустым, чтобы показать только реквизиты.",
+            "paymentLink": "Ссылка на оплату",
+            "onePerLineLabelValue": "По одному на строку. Строки вида «Название: значение» показывают название и копируют значение.",
+            "detailsToCopy": "Реквизиты для копирования",
+            "nameShown": "Отображаемое имя",
+            "note": "Примечание",
+            "optional": "Необязательно",
+            "shownUnderTheMethodsFor": "Показывается под способами оплаты, например назначение платежа.",
+            "typeNames": {
+              "bank": "Банковский перевод",
+              "other": "Другое"
+            },
+            "actionOptions": {
+              "pay": "Оплатить через…",
+              "donate": "Пожертвовать через…",
+              "tip": "Чаевые через…"
+            }
+          },
+          "pdfEditor": {
+            "title": "Название",
+            "optionalEGOurMenu": "Необязательно, например: Наше меню",
+            "description": "Описание",
+            "optional": "Необязательно",
+            "buttonText": "Текст кнопки",
+            "openPdf": "Открыть PDF",
+            "onlyPdfsUploadedToQrdx": "На странице отображаются только PDF, загруженные в QRdx. Ссылки на другие сайты открываются по кнопке.",
+            "shownOnTabletsAndComputers": "Отображается на планшетах и компьютерах. На телефонах PDF открывается на весь экран.",
+            "showThePdfOnThe": "Показывать PDF на странице",
+            "downloadButton": "Кнопка скачивания"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "Здесь QR-код этой страницы использует короткую ссылку: GTIN открывают только страницы на вашем собственном домене, поэтому никто не сможет присвоить товар другого бренда.",
+            "addTheProductsGtinAnd": "Добавьте GTIN товара, и после публикации https://{customDomain}/01/&lt;GTIN&gt; будет открывать эту страницу.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "После публикации открывает эту страницу и считается сканированием её кода. Используйте эту ссылку как содержимое QR-кода на упаковке.",
+            "nutrition": "Пищевая ценность",
+            "copyGs1DigitalLink": "Копировать GS1 Digital Link",
+            "heading": "Заголовок",
+            "optionalEGAboutThis": "Необязательно, например: О товаре",
+            "theNumberUnderTheProducts": "Число под штрихкодом товара: 8, 12, 13 или 14 цифр.",
+            "gtinBarcodeNumber": "GTIN (номер штрихкода)",
+            "optional": "Необязательно",
+            "showTheGtinOnThe": "Показывать GTIN на странице",
+            "addCertification": "Добавить сертификат",
+            "certificationsAndLabels": "Сертификаты и знаки",
+            "label": "Название",
+            "certifiedOrganic": "Сертифицированный органик",
+            "lineBreaksAreKept": "Переносы строк сохраняются.",
+            "ingredientsOrMaterials": "Состав или материалы",
+            "containsAllergens": "Содержит аллергены",
+            "allergenNote": "Об аллергенах",
+            "mayContainTracesOfPeanuts": "Может содержать следы арахиса",
+            "valuesAre": "Значения",
+            "per100G": "На 100 г",
+            "addNutrient": "Добавить нутриент",
+            "nutrient": "Нутриент",
+            "protein": "Белки",
+            "amount": "Количество",
+            "indentUnderTheRowAbove": "Вложить в строку выше",
+            "addSection": "Добавить раздел",
+            "moreInformationOpensOnTap": "Подробнее (раскрывается по нажатию)",
+            "title": "Заголовок",
+            "careRecyclingOrigin": "Уход, утилизация, происхождение...",
+            "text": "Текст",
+            "moveTheCodeToA": " Переместите код на собственный домен, чтобы открывать страницу ещё и по GS1 Digital Link (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "GS1 Digital Link скопирована",
+            "certificationN": "Сертификат {n}",
+            "nutrientN": "Нутриент {n}",
+            "sectionN": "Раздел {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "Показывается всем посетителям. Сайты отзывов, включая Google, не разрешают показывать ссылки на отзывы только тем, кто высоко вас оценил.",
+            "title": "Заголовок",
+            "text": "Текст",
+            "addReviewSite": "Добавить сайт отзывов",
+            "reviewSites": "Сайты отзывов",
+            "site": "Сайт",
+            "reviewLink": "Ссылка на отзыв",
+            "buttonText": "Текст кнопки",
+            "reviewUsOnGoogle": "Оставьте отзыв о нас в Google",
+            "platformOther": "Другое",
+            "reviewSite": "Сайт отзывов",
+            "platformHints": {
+              "google": "В Google Business Profile выберите «Запросить отзывы» и скопируйте ссылку.",
+              "tripadvisor": "Ваша ссылка Tripadvisor «Написать отзыв».",
+              "yelp": "Страница вашей компании на Yelp или ссылка «Написать отзыв».",
+              "facebook": "Вкладка «Отзывы» вашей страницы Facebook.",
+              "trustpilot": "Ваша страница отзывов Trustpilot (trustpilot.com/evaluate/…).",
+              "other": "Любая страница, где клиенты могут оставить отзыв."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "Добавить профиль",
+            "network": "Сеть",
+            "profileLink": "Ссылка на профиль",
+            "handle": "Имя",
+            "yourname": "@вашеимя",
+            "style": "Стиль",
+            "icons": "Значки",
+            "buttons": "Кнопки",
+            "list": "Список"
+          },
+          "spacerEditor": {
+            "height": "Высота"
+          },
+          "textEditor": {
+            "heading": "Заголовок",
+            "lineBreaksAreKept": "Переносы строк сохраняются.",
+            "text": "Текст",
+            "alignment": "Выравнивание",
+            "size": "Размер",
+            "showOnACard": "Показать на карточке",
+            "left": "Слева",
+            "center": "По центру"
+          },
+          "timelineEditor": {
+            "heading": "Заголовок",
+            "optionalEGExperience": "Необязательно, напр. «Опыт»",
+            "addEntry": "Добавить запись",
+            "when": "Когда",
+            "n2021NowOr400": "2021 – сейчас или 4:00 PM",
+            "title": "Название",
+            "seniorDesignerOrCeremony": "Старший дизайнер или Церемония",
+            "where": "Где",
+            "optionalACompanyASchool": "Необязательно: компания, школа, место",
+            "note": "Заметка",
+            "optional": "Необязательно",
+            "entryN": "Запись {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "Вставьте ссылку с YouTube, Vimeo или Loom. Видео загружается, только когда посетитель нажимает воспроизведение.",
+            "videoLink": "Ссылка на видео",
+            "title": "Заголовок",
+            "optional": "Необязательно",
+            "shape": "Форма"
+          },
+          "videoFileEditor": {
+            "video": "Видео",
+            "uploadsPlayEverywhereAsMp4": "Загруженные файлы воспроизводятся везде как MP4 (H.264). Для YouTube, Vimeo или Loom используйте блок «Видео».",
+            "posterImage": "Обложка",
+            "title": "Заголовок",
+            "optional": "Необязательно",
+            "description": "Описание",
+            "shape": "Форма",
+            "playsMutedOnALoop": "Воспроизводится без звука по кругу сразу после открытия страницы.",
+            "autoplay": "Автовоспроизведение",
+            "notAVideoFile": "Это страница с видео, а не файл видео. Для YouTube, Vimeo или Loom используйте блок «Видео»."
           }
         }
       },
@@ -8282,6 +8834,26 @@
         "pageOf": "Страница {page, number} из {pageCount, number}",
         "newer": "Новее",
         "older": "Старее"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+        "rangeYears": "{years, plural, one {# год} few {# года} many {# лет} other {# года}}",
+        "lastDaysUtc": "Последние {days, number} дн. (UTC)",
+        "lastYearsUtc": "{years, plural, one {Последний год (UTC)} few {Последние # года (UTC)} many {Последние # лет (UTC)} other {Последние # года (UTC)}}",
+        "allCodesLastDays": "Все коды, последние {days, number} дн.",
+        "allCodesLastYears": "{years, plural, one {Все коды, последний год} few {Все коды, последние # года} many {Все коды, последние # лет} other {Все коды, последние # года}}",
+        "allCodesPerDayLastDays": "Все коды по дням, последние {days, number} дн. (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {Все коды по дням, последний год (UTC)} few {Все коды по дням, последние # года (UTC)} many {Все коды по дням, последние # лет (UTC)} other {Все коды по дням, последние # года (UTC)}}",
+        "sinceTheCodeWasCreated": "С момента создания кода",
+        "sinceEachCodeWasCreated": "С момента создания каждого кода",
+        "eachVisitorCountsOncePerDay": "Каждый посетитель учитывается раз в день",
+        "directNoReferrer": "Напрямую (без источника)",
+        "devices": {
+          "mobile": "Телефон",
+          "tablet": "Планшет",
+          "desktop": "Компьютер",
+          "other": "Другое"
+        }
       }
     },
     "shell": {
@@ -8697,8 +9269,40 @@
         "tooManyRequests": "Слишком много запросов",
         "thisPageWasOpenedALot": "Эту страницу слишком много раз открывали за короткое время. Повторите попытку через минуту.",
         "notFound": "Не найдено",
-        "scanAnalytics": "{name}: аналитика сканирований"
+        "scanAnalytics": "{name}: аналитика сканирований",
+        "brandedTitle": "{brand} · отчёт о сканированиях {name}",
+        "brandedDescription": "Сканирования {name}, подготовлено для {brand}."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "Профиль",
+        "consent": "Просмотр вашего профиля (имя, адрес эл. почты и аватар)"
+      },
+      "themesRead": {
+        "label": "Темы",
+        "consent": "Просмотр ваших сохранённых тем QR"
+      },
+      "codesRead": {
+        "label": "Чтение кодов",
+        "consent": "Просмотр ваших динамических QR-кодов и аналитики их сканирований"
+      },
+      "codesWrite": {
+        "label": "Управление кодами",
+        "consent": "Создание, изменение и удаление ваших динамических QR-кодов, передача данных о конверсиях и управление подписками на вебхуки"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "Просмотр кодов",
+          "consent": "Просмотр ваших динамических QR-кодов, мест, куда они ведут, и того, как часто их сканируют"
+        },
+        "codesWrite": {
+          "label": "Создание и изменение кодов",
+          "consent": "Создание динамических QR-кодов в вашем рабочем пространстве и изменение того, куда ведут ваши коды"
+        }
+      },
+      "fullAccess": "Полный доступ",
+      "readOnly": "Только чтение"
     }
   },
   "workspaceActions": {
@@ -10037,6 +10641,11 @@
       "label": "Дизайнер",
       "title": "Дизайн собственного QR-кода",
       "description": "Логотип, цвета, градиенты, узоры точек и рамки. Скачивайте PNG, SVG, PDF, EPS или TIFF."
+    },
+    "statsReport": {
+      "scanReport": "Отчёт о сканированиях",
+      "scansOverTimePlacesAndDevices": "Сканирования по времени, местам и устройствам",
+      "madeWithQrdx": "Сделано в QRdx"
     }
   }
 }

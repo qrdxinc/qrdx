@@ -4889,7 +4889,13 @@
           "apiKey": "مفتاح API",
           "forWorkspacenameItCanDo": "لمساحة العمل {workspaceName}. يمكنه تنفيذ ما يسمح به دورك، ضمن نطاقاته.",
           "forYourOwnWorkspaceWithin": "لمساحة عملك الخاصة، ضمن النطاقات التي تختارها.",
-          "keyRevoked": "تم إلغاء المفتاح"
+          "keyRevoked": "تم إلغاء المفتاح",
+          "lastUsedDate": "آخر استخدام {date}",
+          "neverUsed": "لم يُستخدم قط",
+          "expiredDate": "انتهت في {date}",
+          "expiresDate": "تنتهي في {date}",
+          "byName": "بواسطة {name}",
+          "aFormerMember": "عضو سابق"
         },
         "appCredentials": {
           "credentials": "بيانات الاعتماد",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# يوم} two {# يومان} few {# أيام} many {# يومًا} other {# يوم}}",
           "expiryOneYear": "1 سنة",
-          "checkTheForm": "تحقق من النموذج."
+          "checkTheForm": "تحقق من النموذج.",
+          "issues": {
+            "name": "أدخل اسمًا للمفتاح.",
+            "nameTooLong": "استخدم 64 حرفًا كحد أقصى للاسم.",
+            "scopes": "اختر نطاقًا واحدًا على الأقل."
+          }
         },
         "developersView": {
           "oauthApps": "تطبيقات OAuth",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " تغيير الاسم أو الشعار أو الموقع يزيل شارة التحقق إلى أن تراجع QRdx التطبيق مرة أخرى.",
           "uploadsAreSavedToThis": " تُحفظ الملفات المرفوعة في ملفات مساحة العمل هذه.",
-          "pasteAnHttpsLinkTo": " الصق رابط https:// الخاص بالصورة."
+          "pasteAnHttpsLinkTo": " الصق رابط https:// الخاص بالصورة.",
+          "checkTheForm": "راجع النموذج."
         },
         "oauthAppList": {
           "verified": "موثّق",
@@ -5896,7 +5908,8 @@
           "languageAndScanCountRules": " (لا يمكن إعادة تشغيل قواعد اللغة وعدد عمليات المسح، لذا قد تشمل هذه الأرقام عمليات مسح وجّهتها تلك القواعد إلى وجهات أخرى)",
           "unknown": "غير معروف",
           "sinceDate": "منذ {date}، {timeZone}",
-          "sinceDateBusiest": "منذ {date}، {timeZone} · ساعة الذروة {hour}:00"
+          "sinceDateBusiest": "منذ {date}، {timeZone} · ساعة الذروة {hour}:00",
+          "olderScansReplayed": "{count, plural, one {تم تسجيل # عملية مسح أقدم قبل تخزين المتغيرات، وتُعاد معالجتها وفق القواعد الحالية} two {تم تسجيل # عمليتي مسح أقدم قبل تخزين المتغيرات، وتُعاد معالجتهما وفق القواعد الحالية} few {تم تسجيل # عمليات مسح أقدم قبل تخزين المتغيرات، وتُعاد معالجتها وفق القواعد الحالية} many {تم تسجيل # عملية مسح أقدم قبل تخزين المتغيرات، وتُعاد معالجتها وفق القواعد الحالية} other {تم تسجيل # عملية مسح أقدم قبل تخزين المتغيرات، وتُعاد معالجتها وفق القواعد الحالية}}"
         },
         "analyticsTab": {
           "exportCsv": "تصدير CSV",
@@ -5962,7 +5975,9 @@
           "changeWhatThisCodeOpens": "تغيير ما يفتحه هذا الرمز",
           "pickAStartingPointYou": "اختر نقطة بداية. يمكنك تغيير كل كتلة ولون ونص في المحرّر.",
           "theShortLinkAndPrinted": "يبقى الرابط القصير والرموز المطبوعة كما هي، وتستمر عمليات المسح في الاحتساب هنا. يفتح الآن {opensNow}.",
-          "untitledTypelabel": "{typeLabel} بلا عنوان"
+          "untitledTypelabel": "{typeLabel} بلا عنوان",
+          "scansNowOpenValue": "المسح يفتح الآن {value}.",
+          "aPageThatWasDeleted": "صفحة تم حذفها"
         },
         "codeTabsNav": {
           "codeSections": "أقسام الرمز",
@@ -6991,7 +7006,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "عمليات مسح QR ونقرات NFC",
-          "qrQrScansNfcNfc": "{qr} عملية مسح QR، {nfc} نقرة NFC"
+          "qrQrScansNfcNfc": "{qr} عملية مسح QR، {nfc} نقرة NFC",
+          "sources": {
+            "qr": "عمليات مسح QR",
+            "nfc": "نقرات NFC"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "مشاركة التحليلات",
@@ -7435,7 +7454,8 @@
             "currentPage": "الصفحة الحالية",
             "currentPageTitled": "الصفحة الحالية ({title})",
             "notFoundPage": "صفحة «غير موجود»"
-          }
+          },
+          "pageTypeFallback": "صفحة"
         },
         "themeControls": {
           "savedThemes": "السمات المحفوظة",
@@ -7659,6 +7679,538 @@
             "forms": "النماذج",
             "commerce": "القوائم والتجارة",
             "layout": "التخطيط"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "عنوان القسم",
+            "optionalEGVisitUs": "اختياري، مثل: زورونا",
+            "placeName": "اسم المكان",
+            "optionalEGCaféLuna": "اختياري، مثل: Café Luna",
+            "street": "الشارع",
+            "city": "المدينة",
+            "postalCode": "الرمز البريدي",
+            "stateRegion": "الولاية / المنطقة",
+            "country": "الدولة",
+            "note": "ملاحظة",
+            "optionalEGEntranceOn": "اختياري، مثل: المدخل على الشارع 2",
+            "embedsGoogleMapsWhichLoads": "يضمّن خرائط Google، التي تحمّل محتوى من Google للزوار.",
+            "showAMap": "عرض خريطة",
+            "addsAWazeButtonNext": "يضيف زر Waze بجانب خرائط Google وخرائط Apple.",
+            "wazeButton": "زر Waze"
+          },
+          "appsEditor": {
+            "appName": "اسم التطبيق",
+            "description": "الوصف",
+            "appIcon": "أيقونة التطبيق",
+            "appStoreLink": "رابط App Store",
+            "googlePlayLink": "رابط Google Play",
+            "shownFirstOnComputersAnd": "يظهر أولًا على أجهزة الكمبيوتر والأجهزة الأخرى.",
+            "websiteOrWebApp": "موقع أو تطبيق ويب",
+            "websiteButtonLabel": "تسمية زر الموقع",
+            "openInYourBrowser": "الفتح في المتصفح",
+            "shownFirstOnIphone": "يظهر أولًا على iPhone وiPad.",
+            "shownFirstOnAndroid": "يظهر أولًا على هواتف Android وأجهزتها اللوحية.",
+            "notAStoreLink": "لا يبدو هذا رابط {host}."
+          },
+          "audioEditor": {
+            "tracks": "المقاطع",
+            "title": "العنوان",
+            "optionalEGNewEp": "اختياري، مثل: EP جديد",
+            "description": "الوصف",
+            "optional": "اختياري",
+            "coverImage": "صورة الغلاف",
+            "trackTitle": "عنوان المقطع",
+            "artist": "الفنان",
+            "downloadButton": "زر التنزيل"
+          },
+          "buttonEditor": {
+            "label": "التسمية",
+            "aWebLinkAnEmail": "رابط ويب أو عنوان بريد إلكتروني أو رقم هاتف.",
+            "link": "الرابط",
+            "style": "النمط",
+            "noteUnderTheButton": "ملاحظة أسفل الزر",
+            "optionalEGOpensIn": "اختياري، مثل: يفتح في Google Maps",
+            "styles": {
+              "filled": "معبأ",
+              "outline": "محدد",
+              "soft": "ناعم"
+            }
+          },
+          "contactEditor": {
+            "address": "العنوان",
+            "photo": "الصورة",
+            "optionalWidePhotoAcrossThe": "صورة عريضة اختيارية تظهر أعلى البطاقة، مثل صورة مكتبك أو مكان عملك.",
+            "coverImage": "صورة الغلاف",
+            "firstName": "الاسم الأول",
+            "lastName": "اسم العائلة",
+            "jobTitle": "المسمى الوظيفي",
+            "company": "الشركة",
+            "bio": "نبذة",
+            "addPhone": "إضافة هاتف",
+            "phones": "الهواتف",
+            "type": "النوع",
+            "number": "الرقم",
+            "reachableOnWhatsapp": "متاح على WhatsApp",
+            "addEmail": "إضافة بريد",
+            "emails": "البريد الإلكتروني",
+            "nameExampleCom": "name@example.com",
+            "website": "الموقع الإلكتروني",
+            "street": "الشارع",
+            "city": "المدينة",
+            "postalCode": "الرمز البريدي",
+            "stateRegion": "الولاية / المنطقة",
+            "country": "الدولة",
+            "visitorsDownloadAVcardVcf": "يمكن للزوار تنزيل ملف vCard (.vcf) يتضمن هذه البيانات والصورة.",
+            "saveContactButton": "زر حفظ جهة الاتصال",
+            "shareButton": "زر المشاركة",
+            "phoneKinds": {
+              "mobile": "جوال",
+              "work": "عمل",
+              "home": "منزل",
+              "fax": "فاكس",
+              "other": "أخرى"
+            },
+            "emailKinds": {
+              "work": "عمل",
+              "home": "شخصي",
+              "other": "آخر"
+            },
+            "phoneN": "الهاتف {n}",
+            "emailN": "البريد {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "زر (اختياري)",
+            "headline": "العنوان",
+            "n20OffYourNextOrder": "خصم 20% على طلبك القادم",
+            "description": "الوصف",
+            "couponCode": "رمز القسيمة",
+            "welcome20": "WELCOME20",
+            "barcode": "باركود",
+            "n12DigitsTheCheckDigit": "12 رقمًا (تتم إضافة رقم التحقق) أو 13 رقمًا كاملة.",
+            "leaveEmptyToEncodeThe": "اتركه فارغًا لترميز رمز القسيمة.",
+            "barcodeValue": "قيمة الباركود",
+            "validFrom": "صالحة من",
+            "validUntil": "صالحة حتى",
+            "termsAndConditions": "الشروط والأحكام",
+            "visitorsTapRedeemAtThe": "يضغط الزوار على «استبدال» عند الكاشير، وتُحتسب عمليات الاستبدال في شاشة الردود الخاصة بالصفحة. لا يمكنه منع استخدام الرمز نفسه على هاتف آخر.",
+            "redeemButton": "زر الاستبدال",
+            "label": "التسمية",
+            "shopOnline": "تسوّق عبر الإنترنت",
+            "link": "الرابط",
+            "none": "بلا",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "العنوان",
+            "optional": "اختياري",
+            "addDetail": "إضافة تفصيل",
+            "label": "التسمية",
+            "bedrooms": "غرف النوم",
+            "emptyDetailsAreHidden": "التفاصيل الفارغة مخفية",
+            "value": "القيمة",
+            "layout": "التخطيط",
+            "list": "قائمة",
+            "tiles": "بلاطات",
+            "detailN": "التفصيل {n}"
+          },
+          "dividerEditor": {
+            "line": "خط",
+            "label": "التسمية",
+            "optionalEGFollowUs": "اختياري، مثل: تابعنا",
+            "solid": "متصل",
+            "dashed": "متقطع",
+            "dotted": "منقّط",
+            "ornament": "زخرفة"
+          },
+          "eventEditor": {
+            "useMine": "استخدام الخاص بي",
+            "buttonOptional": "الزر (اختياري)",
+            "eventName": "اسم الفعالية",
+            "description": "الوصف",
+            "allDayEvent": "فعالية طوال اليوم",
+            "starts": "البداية",
+            "lastDayOptional": "اليوم الأخير (اختياري)",
+            "optionalDefault1Hour": "اختياري (الافتراضي: 1 ساعة)",
+            "ends": "النهاية",
+            "timesAreShownToVisitors": "تُعرض الأوقات للزوار بهذه المنطقة الزمنية.",
+            "timeZone": "المنطقة الزمنية",
+            "useLocalzone": "استخدام {localZone}",
+            "venue": "المكان",
+            "theGrandHall": "القاعة الكبرى",
+            "usedForTheMapLink": "يُستخدم لرابط الخريطة ومدخلات التقويم.",
+            "address": "العنوان",
+            "n1MainStreetSpringfield": "1 Main Street, Springfield",
+            "livestreamOrVideoCallIf": "بث مباشر أو مكالمة فيديو، إن وجدت",
+            "onlineLink": "الرابط الإلكتروني",
+            "organizer": "الجهة المنظمة",
+            "organizerEmail": "البريد الإلكتروني للمنظم",
+            "organizerWebsite": "الموقع الإلكتروني للمنظم",
+            "label": "التسمية",
+            "getTickets": "احصل على التذاكر",
+            "link": "الرابط",
+            "googleAppleIcsOutlookAnd": "Google وApple (.ics) وOutlook وYahoo",
+            "addToCalendarButton": "زر الإضافة إلى التقويم"
+          },
+          "fileDownloadEditor": {
+            "files": "الملفات",
+            "title": "العنوان",
+            "optionalEGDownloads": "اختياري، مثل: التنزيلات",
+            "description": "الوصف",
+            "optional": "اختياري",
+            "label": "التسمية",
+            "defaultsToTheFileName": "الافتراضي هو اسم الملف"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "تظهر الردود في شاشة الردود الخاصة بهذه الصفحة. تُخزَّن إجابات الزوار مع الصفحة؛ اطلب فقط ما تحتاج إليه، ووضّح كيف ستستخدم بيانات الاتصال.",
+            "twoOptionsAreTheSame": "هناك خياران متطابقان؛ اجعل كل خيار مختلفًا.",
+            "oneOptionPerLineUp": "خيار واحد في كل سطر، حتى {max}.",
+            "options": "الخيارات",
+            "type": "النوع",
+            "checkboxText": "نص خانة الاختيار",
+            "question": "السؤال",
+            "iAgreeToBeContacted": "أوافق على التواصل معي بشأن ملاحظاتي",
+            "whatDidYouThink": "ما رأيك؟",
+            "helpText": "نص المساعدة",
+            "longAnswer": "إجابة طويلة",
+            "maxLength": "الحد الأقصى للطول",
+            "placeholder": "نص توضيحي",
+            "stars": "نجوم",
+            "labelAt0": "التسمية عند 0",
+            "labelAt10": "التسمية عند 10",
+            "checkboxesInsteadOfASingle": "خانات اختيار بدلًا من خيار واحد",
+            "allowSeveralAnswers": "السماح بعدة إجابات",
+            "required": "مطلوب",
+            "title": "العنوان",
+            "intro": "المقدمة",
+            "addQuestion": "إضافة سؤال",
+            "questions": "الأسئلة",
+            "buttonLabel": "تسمية الزر",
+            "thankYouMessage": "رسالة الشكر",
+            "npsLowDefault": "غير مرجّح",
+            "npsHighDefault": "مرجّح جدًا",
+            "optionN": "الخيار {n}",
+            "fieldTypes": {
+              "text": "نص",
+              "email": "البريد الإلكتروني",
+              "phone": "الهاتف",
+              "stars": "تقييم بالنجوم",
+              "nps": "NPS (0–10)",
+              "choice": "اختيار",
+              "consent": "مربع اختيار"
+            }
+          },
+          "galleryEditor": {
+            "photos": "الصور",
+            "title": "العنوان",
+            "optional": "اختياري",
+            "description": "الوصف",
+            "describeThePhotoForPeople": "صف الصورة للأشخاص الذين يستخدمون قارئات الشاشة.",
+            "altText": "النص البديل",
+            "caption": "التعليق",
+            "optionalShownFullScreen": "اختياري، يظهر بملء الشاشة",
+            "columns": "الأعمدة",
+            "shape": "الشكل",
+            "squareTiles": "مربعات",
+            "original": "الأصلي"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "أضف صورة غلاف لاستخدام هذا التخطيط.",
+            "layout": "التخطيط",
+            "optionalLikeEst2014Brooklyn": "اختياري، مثل: منذ 2014 · بروكلين.",
+            "smallLineAboveTheTitle": "سطر صغير فوق العنوان",
+            "nameOrTitle": "الاسم أو العنوان",
+            "titleSize": "حجم العنوان",
+            "bio": "نبذة",
+            "photoOrLogo": "صورة أو شعار",
+            "photoShape": "شكل الصورة",
+            "coverImage": "صورة الغلاف",
+            "alignment": "المحاذاة",
+            "regular": "عادي",
+            "large": "كبير",
+            "extraLarge": "كبير جدًا",
+            "circle": "دائرة",
+            "rounded": "مستدير",
+            "square": "مربع",
+            "center": "توسيط",
+            "left": "يسار",
+            "layouts": {
+              "stack": "مكدّس",
+              "hero": "صورة مع نص فوقها",
+              "banner": "شريط مع صورة متداخلة",
+              "split": "صورة بجانب النص"
+            },
+            "coverHints": {
+              "stack": "شريط عريض يظهر فوق الصورة (3:1).",
+              "hero": "يملأ أعلى الصفحة مع ظهور نصك فوقه. تعمل الصور الطولية أو المربعة بشكل أفضل.",
+              "banner": "تُعرض بعرض الصفحة كاملًا في الأعلى، وتتلاشى تدريجيًا داخل الصفحة.",
+              "split": "لافتة عريضة تُعرض فوق الصورة (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "أنا",
+            "closed": "مغلق",
+            "to": "إلى",
+            "addHours": "إضافة ساعات",
+            "title": "العنوان",
+            "usedForTheOpenNow": "تُستخدم لشارة «مفتوح الآن». اتركه فارغًا لإخفائها.",
+            "timeZone": "المنطقة الزمنية",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "استخدام منطقتي الزمنية",
+            "openOnName": "مفتوح يوم {name}",
+            "copyHoursFromValue": "نسخ الساعات من {value}",
+            "sameAsTheDayBefore": "مثل اليوم السابق",
+            "nameOpens": "يفتح {name}",
+            "nameCloses": "يغلق {name}",
+            "removeTheseHours": "إزالة هذه الساعات",
+            "note": "ملاحظة",
+            "optionalEGClosedOn": "اختياري، مثل: مغلق في العطل الرسمية"
+          },
+          "imageEditor": {
+            "image": "الصورة",
+            "caption": "تعليق",
+            "optional": "اختياري",
+            "optionalOpenAPageWhen": "اختياري: فتح صفحة عند النقر على الصورة.",
+            "link": "الرابط",
+            "shape": "الشكل",
+            "roundedCorners": "زوايا مستديرة",
+            "original": "الأصلي"
+          },
+          "linksEditor": {
+            "sectionTitle": "عنوان القسم",
+            "optional": "اختياري",
+            "addLink": "إضافة رابط",
+            "label": "التسمية",
+            "link": "الرابط",
+            "description": "الوصف",
+            "theTilesPicturePortrait4": "صورة البطاقة (طولية بنسبة 4:5، وعريضة بنسبة 2:1 عند التمييز).",
+            "optionalSquareImageShownAt": "صورة مربعة اختيارية تظهر في بداية الزر.",
+            "thumbnail": "صورة مصغرة",
+            "highlightThisLink": "تمييز هذا الرابط",
+            "layout": "التخطيط",
+            "tileStyle": "نمط البطاقة",
+            "buttonStyle": "نمط الزر",
+            "instagramYoutubeWhatsappAndOther": "تحصل مواقع Instagram وYouTube وWhatsApp وغيرها من المواقع المعروفة على أيقونتها.",
+            "showSiteIcons": "إظهار أيقونات المواقع",
+            "list": "قائمة",
+            "gridOfTiles": "شبكة من البطاقات",
+            "plain": "بسيط",
+            "rows": "صفوف",
+            "imageAndLabelNoCard": "صورة وتسمية بدون بطاقة",
+            "thinLinesBetweenLinksNo": "خطوط رفيعة بين الروابط بدون أزرار",
+            "linkN": "الرابط {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "الصورة والشارة والمعلومات الغذائية ومسببات الحساسية",
+            "enterANumberLike12": "أدخل رقمًا، مثل 12.50",
+            "leaveEmptyToHideThe": "اتركه فارغًا لإخفاء السعر",
+            "price": "السعر",
+            "name": "الاسم",
+            "margheritaPizza": "بيتزا مارغريتا",
+            "description": "الوصف",
+            "afterThePrice": "بعد السعر",
+            "priceNote": "ملاحظة السعر",
+            "perGlass": "للكوب",
+            "staysOnTheMenuMarked": "يبقى في القائمة مع وسم «نفد»",
+            "soldOut": "نفد",
+            "photo": "صورة",
+            "badge": "شارة",
+            "chefsPick": "اختيار الشيف",
+            "dietary": "النظام الغذائي",
+            "allergens": "مسببات الحساسية",
+            "title": "العنوان",
+            "menu": "القائمة",
+            "currency": "العملة",
+            "style": "النمط",
+            "shortcutChipsAtTheTop": "أزرار اختصار في الأعلى عندما تحتوي القائمة على قسمين (2) أو أكثر",
+            "sectionShortcuts": "اختصارات الأقسام",
+            "addSection": "إضافة قسم",
+            "sections": "الأقسام",
+            "sectionName": "اسم القسم",
+            "mains": "الأطباق الرئيسية",
+            "sectionDescription": "وصف القسم",
+            "addItem": "إضافة عنصر",
+            "items": "العناصر",
+            "allergenNoticeServiceChargeOpening": "تنبيه الحساسية، رسوم الخدمة، ساعات العمل…",
+            "footnote": "حاشية",
+            "cards": "بطاقات",
+            "classic": "كلاسيكي",
+            "likeAPrintedMenuWith": "مثل القائمة المطبوعة، مع خطوط منقطة تصل إلى السعر",
+            "sectionN": "القسم {n}",
+            "itemN": "العنصر {n}"
+          },
+          "menuWifiEditor": {
+            "title": "العنوان",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "اسم الشبكة (SSID)",
+            "security": "الأمان",
+            "anyoneWhoOpensThisPage": "يمكن لأي شخص يفتح هذه الصفحة رؤية كلمة المرور.",
+            "password": "كلمة المرور",
+            "theNetworkDoesntBroadcastIts": "لا تبثّ الشبكة اسمها",
+            "hiddenNetwork": "شبكة مخفية",
+            "note": "ملاحظة",
+            "askStaffIfYouCant": "اسأل الموظفين إن تعذّر الاتصال",
+            "showsWpaOrWepFor": "يعرض WPA أو WEP للضيوف الذين يضيفون الشبكة يدويًا",
+            "showTheSecurityType": "عرض نوع الأمان",
+            "shortStepsForIphoneAnd": "خطوات قصيرة لـ iPhone وAndroid بلغة كل زائر",
+            "showHowToJoin": "عرض طريقة الانضمام",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "بلا"
+          },
+          "paymentEditor": {
+            "heading": "العنوان",
+            "optionalEGWaysTo": "اختياري، مثل: طرق الدفع",
+            "buttonsSay": "نص الأزرار",
+            "addPaymentMethod": "إضافة طريقة دفع",
+            "method": "الطريقة",
+            "yourPageInThePayment": "صفحتك في تطبيق الدفع. اتركه فارغًا لعرض التفاصيل فقط.",
+            "paymentLink": "رابط الدفع",
+            "onePerLineLabelValue": "عنصر واحد في كل سطر. الأسطر بصيغة \"التسمية: القيمة\" تعرض التسمية وتنسخ القيمة.",
+            "detailsToCopy": "التفاصيل المراد نسخها",
+            "nameShown": "الاسم المعروض",
+            "note": "ملاحظة",
+            "optional": "اختياري",
+            "shownUnderTheMethodsFor": "تظهر أسفل الطرق، مثل الغرض من المبلغ.",
+            "typeNames": {
+              "bank": "تحويل مصرفي",
+              "other": "أخرى"
+            },
+            "actionOptions": {
+              "pay": "الدفع عبر…",
+              "donate": "التبرع عبر…",
+              "tip": "إكرامية عبر…"
+            }
+          },
+          "pdfEditor": {
+            "title": "العنوان",
+            "optionalEGOurMenu": "اختياري، مثل: قائمتنا",
+            "description": "الوصف",
+            "optional": "اختياري",
+            "buttonText": "نص الزر",
+            "openPdf": "فتح PDF",
+            "onlyPdfsUploadedToQrdx": "تظهر في الصفحة ملفات PDF المرفوعة إلى QRdx فقط. أما الروابط إلى المواقع الأخرى فتُفتح بالزر.",
+            "shownOnTabletsAndComputers": "يظهر على الأجهزة اللوحية والحواسيب. أما الهواتف فتفتح ملف PDF بملء الشاشة.",
+            "showThePdfOnThe": "عرض ملف PDF في الصفحة",
+            "downloadButton": "زر التنزيل"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "يستخدم رمز QR لهذه الصفحة هنا رابطها القصير: لا تفتح أرقام GTIN سوى الصفحات على نطاقك الخاص، فلا يمكن لأحد المطالبة بمنتج علامة تجارية أخرى.",
+            "addTheProductsGtinAnd": "أضف رقم GTIN للمنتج، وبعد النشر سيفتح https://{customDomain}/01/&lt;GTIN&gt; هذه الصفحة.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "يفتح هذه الصفحة بعد نشرها، ويُحتسب مسحًا لرمزها. استخدم هذا الرابط محتوًى لرمز QR على عبوتك.",
+            "nutrition": "القيم الغذائية",
+            "copyGs1DigitalLink": "نسخ GS1 Digital Link",
+            "heading": "العنوان",
+            "optionalEGAboutThis": "اختياري، مثل: عن هذا المنتج",
+            "theNumberUnderTheProducts": "الرقم الموجود أسفل الباركود الخاص بالمنتج: 8 أو 12 أو 13 أو 14 رقمًا.",
+            "gtinBarcodeNumber": "GTIN (رقم الباركود)",
+            "optional": "اختياري",
+            "showTheGtinOnThe": "عرض GTIN في الصفحة",
+            "addCertification": "إضافة شهادة",
+            "certificationsAndLabels": "الشهادات والعلامات",
+            "label": "التسمية",
+            "certifiedOrganic": "عضوي معتمد",
+            "lineBreaksAreKept": "تُحفظ فواصل الأسطر.",
+            "ingredientsOrMaterials": "المكونات أو المواد",
+            "containsAllergens": "يحتوي على مسببات حساسية",
+            "allergenNote": "ملاحظة المواد المسببة للحساسية",
+            "mayContainTracesOfPeanuts": "قد يحتوي على آثار من الفول السوداني",
+            "valuesAre": "القيم لكل",
+            "per100G": "لكل 100 غ",
+            "addNutrient": "إضافة عنصر غذائي",
+            "nutrient": "العنصر الغذائي",
+            "protein": "البروتين",
+            "amount": "الكمية",
+            "indentUnderTheRowAbove": "إزاحة تحت الصف السابق",
+            "addSection": "إضافة قسم",
+            "moreInformationOpensOnTap": "مزيد من المعلومات (تُفتح عند النقر)",
+            "title": "العنوان",
+            "careRecyclingOrigin": "العناية، إعادة التدوير، المنشأ...",
+            "text": "النص",
+            "moveTheCodeToA": " انقل الرمز إلى نطاق مخصص لتفتح الصفحة أيضًا من رابط GS1 Digital Link (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "تم نسخ GS1 Digital Link",
+            "certificationN": "الشهادة {n}",
+            "nutrientN": "العنصر الغذائي {n}",
+            "sectionN": "القسم {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "يظهر لكل زائر. لا تسمح مواقع التقييم، ومنها Google، بإظهار روابط التقييم فقط للأشخاص الذين منحوك تقييمًا مرتفعًا.",
+            "title": "العنوان",
+            "text": "النص",
+            "addReviewSite": "إضافة موقع تقييم",
+            "reviewSites": "مواقع التقييم",
+            "site": "الموقع",
+            "reviewLink": "رابط التقييم",
+            "buttonText": "نص الزر",
+            "reviewUsOnGoogle": "قيّمونا على Google",
+            "platformOther": "أخرى",
+            "reviewSite": "موقع التقييم",
+            "platformHints": {
+              "google": "في Google Business Profile، اختر \"Ask for reviews\" ثم انسخ الرابط.",
+              "tripadvisor": "رابط \"Write a review\" في Tripadvisor.",
+              "yelp": "صفحة نشاطك التجاري على Yelp أو رابط \"Write a review\" الخاص بها.",
+              "facebook": "تبويب المراجعات في صفحتك على Facebook.",
+              "trustpilot": "صفحة المراجعة الخاصة بك على Trustpilot (trustpilot.com/evaluate/…).",
+              "other": "أي صفحة يمكن للعملاء ترك مراجعة فيها."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "إضافة ملف شخصي",
+            "network": "الشبكة",
+            "profileLink": "رابط الملف الشخصي",
+            "handle": "اسم المستخدم",
+            "yourname": "@yourname",
+            "style": "النمط",
+            "icons": "أيقونات",
+            "buttons": "أزرار",
+            "list": "قائمة"
+          },
+          "spacerEditor": {
+            "height": "الارتفاع"
+          },
+          "textEditor": {
+            "heading": "عنوان",
+            "lineBreaksAreKept": "يتم الاحتفاظ بفواصل الأسطر.",
+            "text": "النص",
+            "alignment": "المحاذاة",
+            "size": "الحجم",
+            "showOnACard": "عرض داخل بطاقة",
+            "left": "يسار",
+            "center": "وسط"
+          },
+          "timelineEditor": {
+            "heading": "العنوان",
+            "optionalEGExperience": "اختياري، مثل: الخبرة",
+            "addEntry": "إضافة إدخال",
+            "when": "متى",
+            "n2021NowOr400": "2021 – الآن، أو 4:00 م",
+            "title": "العنوان",
+            "seniorDesignerOrCeremony": "مصمم أول، أو حفل",
+            "where": "المكان",
+            "optionalACompanyASchool": "اختياري: شركة أو مدرسة أو قاعة",
+            "note": "ملاحظة",
+            "optional": "اختياري",
+            "entryN": "الإدخال {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "الصق الرابط من YouTube أو Vimeo أو Loom. لا يُحمَّل الفيديو إلا عندما ينقر الزائر على زر التشغيل.",
+            "videoLink": "رابط الفيديو",
+            "title": "العنوان",
+            "optional": "اختياري",
+            "shape": "الشكل"
+          },
+          "videoFileEditor": {
+            "video": "فيديو",
+            "uploadsPlayEverywhereAsMp4": "تُشغَّل الملفات المرفوعة في كل مكان بصيغة MP4 (H.264). لفيديوهات YouTube أو Vimeo أو Loom، استخدم كتلة الفيديو.",
+            "posterImage": "صورة الغلاف",
+            "title": "العنوان",
+            "optional": "اختياري",
+            "description": "الوصف",
+            "shape": "الشكل",
+            "playsMutedOnALoop": "يُشغَّل بلا صوت وبشكل متكرر فور فتح الصفحة.",
+            "autoplay": "تشغيل تلقائي",
+            "notAVideoFile": "هذه صفحة فيديو وليست ملف فيديو. استخدم كتلة الفيديو لروابط YouTube أو Vimeo أو Loom."
           }
         }
       },
@@ -8282,6 +8834,26 @@
         "pageOf": "الصفحة {page, number} من {pageCount, number}",
         "newer": "الأحدث",
         "older": "الأقدم"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, zero {# يوم} one {يوم #} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+        "rangeYears": "{years, plural, zero {# سنة} one {سنة #} two {سنتان} few {# سنوات} many {# سنة} other {# سنة}}",
+        "lastDaysUtc": "آخر {days, number} يومًا (UTC)",
+        "lastYearsUtc": "{years, plural, one {آخر سنة (UTC)} two {آخر سنتين (UTC)} few {آخر # سنوات (UTC)} many {آخر # سنة (UTC)} other {آخر # سنة (UTC)}}",
+        "allCodesLastDays": "كل الرموز، آخر {days, number} يومًا",
+        "allCodesLastYears": "{years, plural, one {كل الرموز، آخر سنة} two {كل الرموز، آخر سنتين} few {كل الرموز، آخر # سنوات} many {كل الرموز، آخر # سنة} other {كل الرموز، آخر # سنة}}",
+        "allCodesPerDayLastDays": "كل الرموز، يوميًا، آخر {days, number} يومًا (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {كل الرموز، يوميًا، آخر سنة (UTC)} two {كل الرموز، يوميًا، آخر سنتين (UTC)} few {كل الرموز، يوميًا، آخر # سنوات (UTC)} many {كل الرموز، يوميًا، آخر # سنة (UTC)} other {كل الرموز، يوميًا، آخر # سنة (UTC)}}",
+        "sinceTheCodeWasCreated": "منذ إنشاء الرمز",
+        "sinceEachCodeWasCreated": "منذ إنشاء كل رمز",
+        "eachVisitorCountsOncePerDay": "يُحتسب كل زائر مرة واحدة في اليوم",
+        "directNoReferrer": "مباشر (دون مُحيل)",
+        "devices": {
+          "mobile": "جوال",
+          "tablet": "لوحي",
+          "desktop": "سطح المكتب",
+          "other": "أخرى"
+        }
       }
     },
     "shell": {
@@ -8697,8 +9269,40 @@
         "tooManyRequests": "طلبات كثيرة جدًا",
         "thisPageWasOpenedALot": "فُتحت هذه الصفحة مرات كثيرة خلال وقت قصير. حاول مرة أخرى بعد دقيقة.",
         "notFound": "غير موجود",
-        "scanAnalytics": "{name}: تحليلات المسح"
+        "scanAnalytics": "{name}: تحليلات المسح",
+        "brandedTitle": "{brand} · تقرير مسح {name}",
+        "brandedDescription": "عمليات مسح {name}، أُعد لصالح {brand}."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "الملف الشخصي",
+        "consent": "قراءة ملفك الشخصي (الاسم والبريد الإلكتروني والصورة الرمزية)"
+      },
+      "themesRead": {
+        "label": "السمات",
+        "consent": "قراءة سمات QR المحفوظة لديك"
+      },
+      "codesRead": {
+        "label": "قراءة الرموز",
+        "consent": "قراءة رموز QR الديناميكية وتحليلات المسح الخاصة بها"
+      },
+      "codesWrite": {
+        "label": "إدارة الرموز",
+        "consent": "إنشاء رموز QR الديناميكية وتعديلها وحذفها، والإبلاغ عن التحويلات، وإدارة اشتراكات webhook"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "عرض الرموز",
+          "consent": "عرض رموز QR الديناميكية ووجهاتها وعدد مرات مسحها"
+        },
+        "codesWrite": {
+          "label": "إنشاء الرموز وتغييرها",
+          "consent": "إنشاء رموز QR ديناميكية في مساحة عملك وتغيير وجهات رموزك"
+        }
+      },
+      "fullAccess": "وصول كامل",
+      "readOnly": "للقراءة فقط"
     }
   },
   "workspaceActions": {
@@ -10037,6 +10641,11 @@
       "label": "المصمّم",
       "title": "صمّم رمز QR مخصصًا",
       "description": "شعار وألوان وتدرجات وأنماط نقاط وإطارات. نزّل بصيغة PNG أو SVG أو PDF أو EPS أو TIFF."
+    },
+    "statsReport": {
+      "scanReport": "تقرير المسح",
+      "scansOverTimePlacesAndDevices": "عمليات المسح بمرور الوقت والأماكن والأجهزة",
+      "madeWithQrdx": "صُنع باستخدام QRdx"
     }
   }
 }

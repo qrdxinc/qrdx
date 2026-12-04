@@ -4889,7 +4889,13 @@
           "apiKey": "Ключ API",
           "forWorkspacenameItCanDo": "Для {workspaceName}. Він може робити те, що дозволяє ваша роль, у межах своїх дозволів.",
           "forYourOwnWorkspaceWithin": "Для вашого робочого простору, у межах обраних вами дозволів.",
-          "keyRevoked": "Ключ відкликано"
+          "keyRevoked": "Ключ відкликано",
+          "lastUsedDate": "Востаннє: {date}",
+          "neverUsed": "Не використовувався",
+          "expiredDate": "Закінчився {date}",
+          "expiresDate": "Діє до {date}",
+          "byName": "Автор: {name}",
+          "aFormerMember": "колишній учасник"
         },
         "appCredentials": {
           "credentials": "Облікові дані",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
           "expiryOneYear": "1 рік",
-          "checkTheForm": "Перевірте форму."
+          "checkTheForm": "Перевірте форму.",
+          "issues": {
+            "name": "Вкажіть назву ключа.",
+            "nameTooLong": "Назва може містити не більше 64 символів.",
+            "scopes": "Виберіть принаймні одну область доступу."
+          }
         },
         "developersView": {
           "oauthApps": "Застосунки OAuth",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " Зміна назви, логотипа чи вебсайту знімає позначку верифікації, доки QRdx знову не перевірить додаток.",
           "uploadsAreSavedToThis": " Завантаження зберігаються у файлах цього робочого простору.",
-          "pasteAnHttpsLinkTo": " Вставте https:// посилання на зображення."
+          "pasteAnHttpsLinkTo": " Вставте https:// посилання на зображення.",
+          "checkTheForm": "Перевірте форму."
         },
         "oauthAppList": {
           "verified": "Верифіковано",
@@ -5896,7 +5908,8 @@
           "languageAndScanCountRules": " (правила за мовою та кількістю сканувань не можна відтворити, тому тут можуть бути сканування, які ці правила перенаправили деінде)",
           "unknown": "Невідомо",
           "sinceDate": "З {date}, {timeZone}",
-          "sinceDateBusiest": "З {date}, {timeZone} · найактивніша година {hour}:00"
+          "sinceDateBusiest": "З {date}, {timeZone} · найактивніша година {hour}:00",
+          "olderScansReplayed": "{count, plural, one {# старіше сканування записано до збереження варіантів, тож його відтворено за чинними правилами} few {# старіші сканування записано до збереження варіантів, тож їх відтворено за чинними правилами} many {# старіших сканувань записано до збереження варіантів, тож їх відтворено за чинними правилами} other {# старішого сканування записано до збереження варіантів, тож їх відтворено за чинними правилами}}"
         },
         "analyticsTab": {
           "exportCsv": "Експорт CSV",
@@ -5962,7 +5975,9 @@
           "changeWhatThisCodeOpens": "Змінити, що відкриває цей код",
           "pickAStartingPointYou": "Оберіть відправну точку. У редакторі можна змінити кожен блок, колір і текст.",
           "theShortLinkAndPrinted": "Коротке посилання та надруковані коди не зміняться, а сканування й надалі враховуватимуться тут. Зараз він відкриває {opensNow}.",
-          "untitledTypelabel": "{typeLabel} без назви"
+          "untitledTypelabel": "{typeLabel} без назви",
+          "scansNowOpenValue": "Тепер сканування відкриває {value}.",
+          "aPageThatWasDeleted": "видалену сторінку"
         },
         "codeTabsNav": {
           "codeSections": "Розділи коду",
@@ -6991,7 +7006,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "Сканування QR та дотики NFC",
-          "qrQrScansNfcNfc": "{qr} сканувань QR, {nfc} дотиків NFC"
+          "qrQrScansNfcNfc": "{qr} сканувань QR, {nfc} дотиків NFC",
+          "sources": {
+            "qr": "Скан. QR",
+            "nfc": "Дотики NFC"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "Поділитися аналітикою",
@@ -7435,7 +7454,8 @@
             "currentPage": "поточну сторінку",
             "currentPageTitled": "поточну сторінку ({title})",
             "notFoundPage": "сторінку «не знайдено»"
-          }
+          },
+          "pageTypeFallback": "Сторінка"
         },
         "themeControls": {
           "savedThemes": "Збережені теми",
@@ -7659,6 +7679,538 @@
             "forms": "Форми",
             "commerce": "Меню й торгівля",
             "layout": "Макет"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "Назва розділу",
+            "optionalEGVisitUs": "Необов’язково, напр. Завітайте до нас",
+            "placeName": "Назва місця",
+            "optionalEGCaféLuna": "Необов’язково, напр. Café Luna",
+            "street": "Вулиця",
+            "city": "Місто",
+            "postalCode": "Поштовий індекс",
+            "stateRegion": "Область / регіон",
+            "country": "Країна",
+            "note": "Примітка",
+            "optionalEGEntranceOn": "Необов’язково, наприклад: вхід з 2-ї вулиці",
+            "embedsGoogleMapsWhichLoads": "Вбудовує Google Maps, які завантажують вміст із Google для відвідувачів.",
+            "showAMap": "Показати мапу",
+            "addsAWazeButtonNext": "Додає кнопку Waze поруч із Google Maps та Apple Maps.",
+            "wazeButton": "Кнопка Waze"
+          },
+          "appsEditor": {
+            "appName": "Назва застосунку",
+            "description": "Опис",
+            "appIcon": "Іконка",
+            "appStoreLink": "Посилання App Store",
+            "googlePlayLink": "Посилання Google Play",
+            "shownFirstOnComputersAnd": "Показується першим на комп’ютерах та інших пристроях.",
+            "websiteOrWebApp": "Сайт або вебзастосунок",
+            "websiteButtonLabel": "Текст кнопки сайту",
+            "openInYourBrowser": "Відкрити у браузері",
+            "shownFirstOnIphone": "Показується першим на iPhone та iPad.",
+            "shownFirstOnAndroid": "Показується першим на телефонах і планшетах Android.",
+            "notAStoreLink": "Це не схоже на посилання {host}."
+          },
+          "audioEditor": {
+            "tracks": "Треки",
+            "title": "Назва",
+            "optionalEGNewEp": "Необов’язково, напр., Новий EP",
+            "description": "Опис",
+            "optional": "Необов’язково",
+            "coverImage": "Обкладинка",
+            "trackTitle": "Назва треку",
+            "artist": "Виконавець",
+            "downloadButton": "Кнопка завантаження"
+          },
+          "buttonEditor": {
+            "label": "Текст",
+            "aWebLinkAnEmail": "Вебпосилання, адреса електронної пошти або номер телефону.",
+            "link": "Посилання",
+            "style": "Стиль",
+            "noteUnderTheButton": "Примітка під кнопкою",
+            "optionalEGOpensIn": "Необов’язково, напр., Відкривається в Google Maps",
+            "styles": {
+              "filled": "Заливка",
+              "outline": "Контур",
+              "soft": "М’який"
+            }
+          },
+          "contactEditor": {
+            "address": "Адреса",
+            "photo": "Фото",
+            "optionalWidePhotoAcrossThe": "Необов’язкове широке фото вгорі картки, наприклад вашого офісу або роботи.",
+            "coverImage": "Обкладинка",
+            "firstName": "Ім’я",
+            "lastName": "Прізвище",
+            "jobTitle": "Посада",
+            "company": "Компанія",
+            "bio": "Про себе",
+            "addPhone": "Додати телефон",
+            "phones": "Телефони",
+            "type": "Тип",
+            "number": "Номер",
+            "reachableOnWhatsapp": "Доступний у WhatsApp",
+            "addEmail": "Додати e-mail",
+            "emails": "E-mail",
+            "nameExampleCom": "name@example.com",
+            "website": "Вебсайт",
+            "street": "Вулиця",
+            "city": "Місто",
+            "postalCode": "Поштовий індекс",
+            "stateRegion": "Область / регіон",
+            "country": "Країна",
+            "visitorsDownloadAVcardVcf": "Відвідувачі завантажують vCard (.vcf) із цими даними та фото.",
+            "saveContactButton": "Кнопка «Зберегти контакт»",
+            "shareButton": "Кнопка «Поділитися»",
+            "phoneKinds": {
+              "mobile": "Мобільний",
+              "work": "Робочий",
+              "home": "Домашній",
+              "fax": "Факс",
+              "other": "Інший"
+            },
+            "emailKinds": {
+              "work": "Робочий",
+              "home": "Особиста",
+              "other": "Інша"
+            },
+            "phoneN": "Телефон {n}",
+            "emailN": "Пошта {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "Кнопка (необов’язково)",
+            "headline": "Заголовок",
+            "n20OffYourNextOrder": "Знижка 20% на наступне замовлення",
+            "description": "Опис",
+            "couponCode": "Код купона",
+            "welcome20": "WELCOME20",
+            "barcode": "Штрихкод",
+            "n12DigitsTheCheckDigit": "12 цифр (контрольну цифру буде додано) або всі 13.",
+            "leaveEmptyToEncodeThe": "Залиште порожнім, щоб закодувати код купона.",
+            "barcodeValue": "Значення штрихкоду",
+            "validFrom": "Дійсний з",
+            "validUntil": "Дійсний до",
+            "termsAndConditions": "Умови та положення",
+            "visitorsTapRedeemAtThe": "Відвідувачі натискають «Використати» на касі, а використання купона враховується на екрані відповідей сторінки. Це не завадить використати той самий код на іншому телефоні.",
+            "redeemButton": "Кнопка використання",
+            "label": "Мітка",
+            "shopOnline": "Купуйте онлайн",
+            "link": "Посилання",
+            "none": "Немає",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "Заголовок",
+            "optional": "Необов’язково",
+            "addDetail": "Додати деталь",
+            "label": "Мітка",
+            "bedrooms": "Спальні",
+            "emptyDetailsAreHidden": "Порожні відомості приховано",
+            "value": "Значення",
+            "layout": "Макет",
+            "list": "Список",
+            "tiles": "Плитки",
+            "detailN": "Відомість {n}"
+          },
+          "dividerEditor": {
+            "line": "Лінія",
+            "label": "Підпис",
+            "optionalEGFollowUs": "Необов’язково, напр. Стежте за нами",
+            "solid": "Суцільна",
+            "dashed": "Штрихова",
+            "dotted": "Пунктирна",
+            "ornament": "Орнамент"
+          },
+          "eventEditor": {
+            "useMine": "Мій час",
+            "buttonOptional": "Кнопка (необов’язково)",
+            "eventName": "Назва події",
+            "description": "Опис",
+            "allDayEvent": "Подія на весь день",
+            "starts": "Початок",
+            "lastDayOptional": "Останній день (необов’язково)",
+            "optionalDefault1Hour": "Необов’язково (типово: 1 година)",
+            "ends": "Кінець",
+            "timesAreShownToVisitors": "Відвідувачі бачать час у цьому часовому поясі.",
+            "timeZone": "Часовий пояс",
+            "useLocalzone": "Використати {localZone}",
+            "venue": "Місце",
+            "theGrandHall": "Велика зала",
+            "usedForTheMapLink": "Використовується для посилання на карту та записів у календарі.",
+            "address": "Адреса",
+            "n1MainStreetSpringfield": "вул. Центральна, 1, Спрінгфілд",
+            "livestreamOrVideoCallIf": "Трансляція або відеодзвінок, якщо є",
+            "onlineLink": "Онлайн-посилання",
+            "organizer": "Організатор",
+            "organizerEmail": "Ел. пошта організатора",
+            "organizerWebsite": "Сайт організатора",
+            "label": "Підпис",
+            "getTickets": "Отримати квитки",
+            "link": "Посилання",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook і Yahoo",
+            "addToCalendarButton": "Кнопка «Додати в календар»"
+          },
+          "fileDownloadEditor": {
+            "files": "Файли",
+            "title": "Заголовок",
+            "optionalEGDownloads": "Необов’язково, напр. Завантаження",
+            "description": "Опис",
+            "optional": "Необов’язково",
+            "label": "Підпис",
+            "defaultsToTheFileName": "Типово — назва файлу"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "Відповіді з’являються на екрані «Відповіді» цієї сторінки. Відповіді відвідувачів зберігаються разом зі сторінкою: питайте лише те, що вам потрібно, і поясніть, як використовуватимете контактні дані.",
+            "twoOptionsAreTheSame": "Два варіанти однакові; зробіть кожен варіант різним.",
+            "oneOptionPerLineUp": "Один варіант на рядок, не більше {max}.",
+            "options": "Варіанти",
+            "type": "Тип",
+            "checkboxText": "Текст прапорця",
+            "question": "Запитання",
+            "iAgreeToBeContacted": "Я погоджуюся, щоб зі мною зв’язалися щодо мого відгуку",
+            "whatDidYouThink": "Що ви про це думаєте?",
+            "helpText": "Підказка",
+            "longAnswer": "Розгорнута відповідь",
+            "maxLength": "Макс. довжина",
+            "placeholder": "Заповнювач",
+            "stars": "Зірки",
+            "labelAt0": "Підпис для 0",
+            "labelAt10": "Підпис для 10",
+            "checkboxesInsteadOfASingle": "Прапорці замість одного варіанта",
+            "allowSeveralAnswers": "Дозволити кілька відповідей",
+            "required": "Обов’язкове",
+            "title": "Назва",
+            "intro": "Вступ",
+            "addQuestion": "Додати запитання",
+            "questions": "Запитання",
+            "buttonLabel": "Текст кнопки",
+            "thankYouMessage": "Подяка після надсилання",
+            "npsLowDefault": "Малоймовірно",
+            "npsHighDefault": "Дуже ймовірно",
+            "optionN": "Варіант {n}",
+            "fieldTypes": {
+              "text": "Текст",
+              "email": "Email",
+              "phone": "Телефон",
+              "stars": "Зіркова оцінка",
+              "nps": "NPS (0–10)",
+              "choice": "Вибір",
+              "consent": "Прапорець"
+            }
+          },
+          "galleryEditor": {
+            "photos": "Фото",
+            "title": "Назва",
+            "optional": "Необов’язково",
+            "description": "Опис",
+            "describeThePhotoForPeople": "Опишіть фото для людей, які користуються екранними читачами.",
+            "altText": "Альт. текст",
+            "caption": "Підпис",
+            "optionalShownFullScreen": "Необов’язково, показується на весь екран",
+            "columns": "Стовпці",
+            "shape": "Форма",
+            "squareTiles": "Квадратні плитки",
+            "original": "Оригінал"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "Додайте обкладинку, щоб використати цей макет.",
+            "layout": "Макет",
+            "optionalLikeEst2014Brooklyn": "Необов’язково, наприклад: Засн. 2014 · Бруклін.",
+            "smallLineAboveTheTitle": "Короткий рядок над заголовком",
+            "nameOrTitle": "Ім’я або назва",
+            "titleSize": "Розмір заголовка",
+            "bio": "Про себе",
+            "photoOrLogo": "Фото або логотип",
+            "photoShape": "Форма фото",
+            "coverImage": "Обкладинка",
+            "alignment": "Вирівнювання",
+            "regular": "Звичайний",
+            "large": "Великий",
+            "extraLarge": "Дуже великий",
+            "circle": "Коло",
+            "rounded": "Заокруглена",
+            "square": "Квадрат",
+            "center": "По центру",
+            "left": "Ліворуч",
+            "layouts": {
+              "stack": "У стовпчик",
+              "hero": "Фото з текстом поверх",
+              "banner": "Банер із фото, що накладається",
+              "split": "Фото поруч із текстом"
+            },
+            "coverHints": {
+              "stack": "Широкий банер над фото (3:1).",
+              "hero": "Заповнює верхню частину сторінки, а ваш текст розміщується поверх зображення. Найкраще підійде портретне або квадратне фото.",
+              "banner": "Розтягується на всю ширину вгорі й поступово зникає на сторінці.",
+              "split": "Широкий банер над фото (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "Мої",
+            "closed": "Зачинено",
+            "to": "до",
+            "addHours": "Додати години",
+            "title": "Заголовок",
+            "usedForTheOpenNow": "Використовується для позначки «Відчинено зараз». Залиште порожнім, щоб приховати її.",
+            "timeZone": "Часовий пояс",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "Мій часовий пояс",
+            "openOnName": "Відчинено: {name}",
+            "copyHoursFromValue": "Копіювати години з {value}",
+            "sameAsTheDayBefore": "Так само, як учора",
+            "nameOpens": "{name}: відкриття",
+            "nameCloses": "{name}: закриття",
+            "removeTheseHours": "Видалити ці години",
+            "note": "Примітка",
+            "optionalEGClosedOn": "Необов’язково, напр. «Зачинено у святкові дні»"
+          },
+          "imageEditor": {
+            "image": "Зображення",
+            "caption": "Підпис",
+            "optional": "Необов’язково",
+            "optionalOpenAPageWhen": "Необов’язково: відкрийте сторінку, коли торкаються зображення.",
+            "link": "Посилання",
+            "shape": "Форма",
+            "roundedCorners": "Округлені кути",
+            "original": "Оригінал"
+          },
+          "linksEditor": {
+            "sectionTitle": "Назва розділу",
+            "optional": "Необов’язково",
+            "addLink": "Додати link",
+            "label": "Назва",
+            "link": "Посилання",
+            "description": "Опис",
+            "theTilesPicturePortrait4": "Зображення плитки (портретне 4:5; широке 2:1 для виділеної).",
+            "optionalSquareImageShownAt": "Необов’язкове квадратне зображення на початку кнопки.",
+            "thumbnail": "Мініатюра",
+            "highlightThisLink": "Виділити це посилання",
+            "layout": "Макет",
+            "tileStyle": "Стиль плитки",
+            "buttonStyle": "Стиль кнопки",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp та інші відомі сайти отримують свою іконку.",
+            "showSiteIcons": "Показувати іконки сайтів",
+            "list": "Список",
+            "gridOfTiles": "Сітка плиток",
+            "plain": "Простий",
+            "rows": "Рядки",
+            "imageAndLabelNoCard": "Зображення та назва, без картки",
+            "thinLinesBetweenLinksNo": "Тонкі лінії між посиланнями, без кнопок",
+            "linkN": "Посилання {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "Фото, позначка, дієтична інформація та алергени",
+            "enterANumberLike12": "Введіть число, наприклад 12.50",
+            "leaveEmptyToHideThe": "Залиште порожнім, щоб приховати ціну",
+            "price": "Ціна",
+            "name": "Назва",
+            "margheritaPizza": "Піца «Маргарита»",
+            "description": "Опис",
+            "afterThePrice": "Після ціни",
+            "priceNote": "Примітка до ціни",
+            "perGlass": "за келих",
+            "staysOnTheMenuMarked": "Залишається в меню з позначкою «Немає в наявності»",
+            "soldOut": "Розпродано",
+            "photo": "Фото",
+            "badge": "Позначка",
+            "chefsPick": "Вибір шефа",
+            "dietary": "Дієта",
+            "allergens": "Алергени",
+            "title": "Назва",
+            "menu": "Меню",
+            "currency": "Валюта",
+            "style": "Стиль",
+            "shortcutChipsAtTheTop": "Швидкі кнопки вгорі, якщо в меню 2 або більше розділів",
+            "sectionShortcuts": "Швидкий перехід до розділів",
+            "addSection": "Додати розділ",
+            "sections": "Розділи",
+            "sectionName": "Назва розділу",
+            "mains": "Основні страви",
+            "sectionDescription": "Опис розділу",
+            "addItem": "Додати позицію",
+            "items": "Позиції",
+            "allergenNoticeServiceChargeOpening": "Інформація про алергени, плата за обслуговування, години роботи…",
+            "footnote": "Примітка",
+            "cards": "Картки",
+            "classic": "Класичний",
+            "likeAPrintedMenuWith": "Як друковане меню, з пунктирними лініями до ціни",
+            "sectionN": "Розділ {n}",
+            "itemN": "Позиція {n}"
+          },
+          "menuWifiEditor": {
+            "title": "Назва",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "Назва мережі (SSID)",
+            "security": "Захист",
+            "anyoneWhoOpensThisPage": "Будь-хто, хто відкриє цю сторінку, побачить пароль.",
+            "password": "Пароль",
+            "theNetworkDoesntBroadcastIts": "Мережа не показує свою назву",
+            "hiddenNetwork": "Прихована мережа",
+            "note": "Примітка",
+            "askStaffIfYouCant": "Якщо не вдається підключитися, запитайте персонал",
+            "showsWpaOrWepFor": "Показує WPA або WEP для гостей, які додають мережу вручну",
+            "showTheSecurityType": "Показувати тип захисту",
+            "shortStepsForIphoneAnd": "Короткі кроки для iPhone і Android мовою кожного відвідувача",
+            "showHowToJoin": "Показати, як підключитися",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "Немає"
+          },
+          "paymentEditor": {
+            "heading": "Заголовок",
+            "optionalEGWaysTo": "Необов’язково, наприклад: Способи оплати",
+            "buttonsSay": "Текст кнопок",
+            "addPaymentMethod": "Додати спосіб оплати",
+            "method": "Спосіб",
+            "yourPageInThePayment": "Ваша сторінка в платіжному застосунку. Залиште порожнім, щоб показати лише реквізити.",
+            "paymentLink": "Посилання на оплату",
+            "onePerLineLabelValue": "По одному в рядок. Рядки «Назва: значення» показують назву й копіюють значення.",
+            "detailsToCopy": "Реквізити для копіювання",
+            "nameShown": "Відображувана назва",
+            "note": "Примітка",
+            "optional": "Необов’язково",
+            "shownUnderTheMethodsFor": "Показується під способами оплати, наприклад призначення платежу.",
+            "typeNames": {
+              "bank": "Банківський переказ",
+              "other": "Інше"
+            },
+            "actionOptions": {
+              "pay": "Сплатити через…",
+              "donate": "Підтримати через…",
+              "tip": "Чайові через…"
+            }
+          },
+          "pdfEditor": {
+            "title": "Назва",
+            "optionalEGOurMenu": "Необов’язково, напр. Наше меню",
+            "description": "Опис",
+            "optional": "За бажанням",
+            "buttonText": "Текст кнопки",
+            "openPdf": "Відкрити PDF",
+            "onlyPdfsUploadedToQrdx": "На сторінці відображаються лише PDF, завантажені в QRdx. Посилання на інші сайти відкриваються кнопкою.",
+            "shownOnTabletsAndComputers": "Відображається на планшетах і комп’ютерах. На телефонах PDF відкривається на весь екран.",
+            "showThePdfOnThe": "Показати PDF на сторінці",
+            "downloadButton": "Кнопка завантаження"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "Тут QR-код цієї сторінки використовує коротке посилання: GTIN відкривають лише сторінки на вашому домені, тому ніхто не зможе привласнити продукт іншого бренду.",
+            "addTheProductsGtinAnd": "Додайте GTIN продукту, і після публікації https://{customDomain}/01/&lt;GTIN&gt; відкриватиме цю сторінку.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "Відкриває цю сторінку після публікації та враховується як сканування її коду. Використовуйте це посилання як вміст QR-коду на упаковці.",
+            "nutrition": "Харчова цінність",
+            "copyGs1DigitalLink": "Копіювати GS1 Digital Link",
+            "heading": "Заголовок",
+            "optionalEGAboutThis": "Необов’язково, напр. Про цей продукт",
+            "theNumberUnderTheProducts": "Число під штрихкодом продукту: 8, 12, 13 або 14 цифр.",
+            "gtinBarcodeNumber": "GTIN (номер штрихкоду)",
+            "optional": "За бажанням",
+            "showTheGtinOnThe": "Показати GTIN на сторінці",
+            "addCertification": "Додати сертифікацію",
+            "certificationsAndLabels": "Сертифікати й позначки",
+            "label": "Позначка",
+            "certifiedOrganic": "Сертифікований органічний",
+            "lineBreaksAreKept": "Розриви рядків зберігаються.",
+            "ingredientsOrMaterials": "Інгредієнти або матеріали",
+            "containsAllergens": "Містить алергени",
+            "allergenNote": "Про алергени",
+            "mayContainTracesOfPeanuts": "Може містити сліди арахісу",
+            "valuesAre": "Значення подано",
+            "per100G": "На 100 г",
+            "addNutrient": "Додати нутрієнт",
+            "nutrient": "Нутрієнт",
+            "protein": "Білки",
+            "amount": "Кількість",
+            "indentUnderTheRowAbove": "Відступ під рядком вище",
+            "addSection": "Додати розділ",
+            "moreInformationOpensOnTap": "Додаткова інформація (відкривається дотиком)",
+            "title": "Заголовок",
+            "careRecyclingOrigin": "Догляд, переробка, походження...",
+            "text": "Текст",
+            "moveTheCodeToA": " Перенесіть код на власний домен, щоб також відкривати сторінку через GS1 Digital Link (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "GS1 Digital Link скопійовано",
+            "certificationN": "Сертифікація {n}",
+            "nutrientN": "Нутрієнт {n}",
+            "sectionN": "Розділ {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "Показується кожному відвідувачу. Сайти відгуків, зокрема Google, не дозволяють показувати посилання на відгук лише тим, хто високо вас оцінив.",
+            "title": "Заголовок",
+            "text": "Текст",
+            "addReviewSite": "Додати сайт відгуків",
+            "reviewSites": "Сайти відгуків",
+            "site": "Сайт",
+            "reviewLink": "Посилання відгуку",
+            "buttonText": "Текст кнопки",
+            "reviewUsOnGoogle": "Оцініть нас у Google",
+            "platformOther": "Інше",
+            "reviewSite": "Сайт відгуків",
+            "platformHints": {
+              "google": "У Google Business Profile оберіть «Попросити про відгуки» та скопіюйте посилання.",
+              "tripadvisor": "Ваше посилання Tripadvisor «Написати відгук».",
+              "yelp": "Ваша бізнес-сторінка Yelp або посилання «Написати відгук».",
+              "facebook": "Вкладка «Відгуки» вашої сторінки Facebook.",
+              "trustpilot": "Ваша сторінка відгуків Trustpilot (trustpilot.com/evaluate/…).",
+              "other": "Будь-яка сторінка, де клієнти можуть залишити відгук."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "Додати профіль",
+            "network": "Мережа",
+            "profileLink": "Посилання на профіль",
+            "handle": "Нікнейм",
+            "yourname": "@ваше_імʼя",
+            "style": "Стиль",
+            "icons": "Іконки",
+            "buttons": "Кнопки",
+            "list": "Список"
+          },
+          "spacerEditor": {
+            "height": "Висота"
+          },
+          "textEditor": {
+            "heading": "Заголовок",
+            "lineBreaksAreKept": "Розриви рядків зберігаються.",
+            "text": "Текст",
+            "alignment": "Вирівнювання",
+            "size": "Розмір",
+            "showOnACard": "Показати на картці",
+            "left": "Ліворуч",
+            "center": "По центру"
+          },
+          "timelineEditor": {
+            "heading": "Заголовок",
+            "optionalEGExperience": "Необов’язково, напр. Досвід",
+            "addEntry": "Додати запис",
+            "when": "Коли",
+            "n2021NowOr400": "2021 – тепер, або 4:00 дня",
+            "title": "Назва",
+            "seniorDesignerOrCeremony": "Старший дизайнер або Церемонія",
+            "where": "Де",
+            "optionalACompanyASchool": "Необов’язково: компанія, школа, аудиторія",
+            "note": "Примітка",
+            "optional": "Необов’язково",
+            "entryN": "Запис {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "Вставте посилання з YouTube, Vimeo або Loom. Відео завантажується лише тоді, коли відвідувач натискає відтворення.",
+            "videoLink": "Посилання на відео",
+            "title": "Назва",
+            "optional": "Необов’язково",
+            "shape": "Форма"
+          },
+          "videoFileEditor": {
+            "video": "Відео",
+            "uploadsPlayEverywhereAsMp4": "Завантажені відео відтворюються всюди як MP4 (H.264). Для YouTube, Vimeo або Loom скористайтеся блоком «Відео».",
+            "posterImage": "Обкладинка",
+            "title": "Назва",
+            "optional": "Необов’язково",
+            "description": "Опис",
+            "shape": "Форма",
+            "playsMutedOnALoop": "Відтворюється без звуку по колу одразу після відкриття сторінки.",
+            "autoplay": "Автовідтворення",
+            "notAVideoFile": "Це сторінка з відео, а не відеофайл. Для YouTube, Vimeo або Loom скористайтеся блоком «Відео»."
           }
         }
       },
@@ -8282,6 +8834,26 @@
         "pageOf": "Сторінка {page, number} з {pageCount, number}",
         "newer": "Новіші",
         "older": "Старіші"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+        "rangeYears": "{years, plural, one {# рік} few {# роки} many {# років} other {# року}}",
+        "lastDaysUtc": "Останні {days, number} дн. (UTC)",
+        "lastYearsUtc": "{years, plural, one {Останній рік (UTC)} few {Останні # роки (UTC)} many {Останні # років (UTC)} other {Останні # року (UTC)}}",
+        "allCodesLastDays": "Усі коди, останні {days, number} дн.",
+        "allCodesLastYears": "{years, plural, one {Усі коди, останній рік} few {Усі коди, останні # роки} many {Усі коди, останні # років} other {Усі коди, останні # року}}",
+        "allCodesPerDayLastDays": "Усі коди за днями, останні {days, number} дн. (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {Усі коди за днями, останній рік (UTC)} few {Усі коди за днями, останні # роки (UTC)} many {Усі коди за днями, останні # років (UTC)} other {Усі коди за днями, останні # року (UTC)}}",
+        "sinceTheCodeWasCreated": "З моменту створення коду",
+        "sinceEachCodeWasCreated": "З моменту створення кожного коду",
+        "eachVisitorCountsOncePerDay": "Кожен відвідувач враховується раз на день",
+        "directNoReferrer": "Напряму (без джерела переходу)",
+        "devices": {
+          "mobile": "Мобільні",
+          "tablet": "Планшети",
+          "desktop": "Комп’ютери",
+          "other": "Інше"
+        }
       }
     },
     "shell": {
@@ -8697,8 +9269,40 @@
         "tooManyRequests": "Забагато запитів",
         "thisPageWasOpenedALot": "Цю сторінку відкривали надто часто за короткий час. Спробуйте ще раз за хвилину.",
         "notFound": "Не знайдено",
-        "scanAnalytics": "{name}: аналітика сканувань"
+        "scanAnalytics": "{name}: аналітика сканувань",
+        "brandedTitle": "{brand} · {name}: звіт про сканування",
+        "brandedDescription": "Сканування {name}, підготовлено для {brand}."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "Профіль",
+        "consent": "Читати ваш профіль (ім’я, електронну пошту й аватар)"
+      },
+      "themesRead": {
+        "label": "Теми",
+        "consent": "Читати ваші збережені теми QR"
+      },
+      "codesRead": {
+        "label": "Читати коди",
+        "consent": "Читати ваші динамічні QR-коди та аналітику їхнього сканування"
+      },
+      "codesWrite": {
+        "label": "Керувати кодами",
+        "consent": "Створювати, редагувати й видаляти ваші динамічні QR-коди, повідомляти про конверсії та керувати підписками на вебхуки"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "Перегляд кодів",
+          "consent": "Бачити ваші динамічні QR-коди, куди вони ведуть і як часто їх сканують"
+        },
+        "codesWrite": {
+          "label": "Створення й зміна кодів",
+          "consent": "Створювати динамічні QR-коди у вашому робочому просторі та змінювати, куди ведуть ваші коди"
+        }
+      },
+      "fullAccess": "Повний доступ",
+      "readOnly": "Лише читання"
     }
   },
   "workspaceActions": {
@@ -10037,6 +10641,11 @@
       "label": "Дизайнер",
       "title": "Створіть власний QR-код",
       "description": "Логотип, кольори, градієнти, візерунки точок і рамки. Завантажуйте PNG, SVG, PDF, EPS або TIFF."
+    },
+    "statsReport": {
+      "scanReport": "Звіт про сканування",
+      "scansOverTimePlacesAndDevices": "Сканування за часом, місцями та пристроями",
+      "madeWithQrdx": "Створено в QRdx"
     }
   }
 }

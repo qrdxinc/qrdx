@@ -4889,7 +4889,13 @@
           "apiKey": "API anahtarı",
           "forWorkspacenameItCanDo": "{workspaceName} için. Rolünüzün izin verdiği işlemleri, kapsamları dahilinde yapabilir.",
           "forYourOwnWorkspaceWithin": "Kendi çalışma alanınız için, seçtiğiniz kapsamlar dahilinde.",
-          "keyRevoked": "Anahtar iptal edildi"
+          "keyRevoked": "Anahtar iptal edildi",
+          "lastUsedDate": "Son kullanım: {date}",
+          "neverUsed": "Hiç kullanılmadı",
+          "expiredDate": "Süresi doldu: {date}",
+          "expiresDate": "Bitiş: {date}",
+          "byName": "Ekleyen: {name}",
+          "aFormerMember": "eski bir üye"
         },
         "appCredentials": {
           "credentials": "Kimlik bilgileri",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# gün} other {# gün}}",
           "expiryOneYear": "1 yıl",
-          "checkTheForm": "Formu kontrol edin."
+          "checkTheForm": "Formu kontrol edin.",
+          "issues": {
+            "name": "Anahtara bir ad verin.",
+            "nameTooLong": "Ad için en fazla 64 karakter kullanın.",
+            "scopes": "En az bir kapsam seçin."
+          }
         },
         "developersView": {
           "oauthApps": "OAuth uygulamaları",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " Ad, logo veya web sitesi değiştirildiğinde, QRdx uygulamayı yeniden inceleyene kadar doğrulanmış rozeti kaldırılır.",
           "uploadsAreSavedToThis": " Yüklemeler bu çalışma alanının dosyalarına kaydedilir.",
-          "pasteAnHttpsLinkTo": " Görsele giden bir https:// bağlantısı yapıştırın."
+          "pasteAnHttpsLinkTo": " Görsele giden bir https:// bağlantısı yapıştırın.",
+          "checkTheForm": "Formu kontrol edin."
         },
         "oauthAppList": {
           "verified": "Doğrulandı",
@@ -5896,7 +5908,8 @@
           "languageAndScanCountRules": " (dil ve tarama sayısı kuralları yeniden oynatılamaz, bu nedenle bunlar o kuralların başka yere yönlendirdiği taramaları da içerebilir)",
           "unknown": "Bilinmiyor",
           "sinceDate": "{date} tarihinden beri, {timeZone}",
-          "sinceDateBusiest": "{date} tarihinden beri, {timeZone} · en yoğun saat {hour}:00"
+          "sinceDateBusiest": "{date} tarihinden beri, {timeZone} · en yoğun saat {hour}:00",
+          "olderScansReplayed": "{count, plural, one {# eski tarama, varyantlar saklanmadan önce kaydedildi ve geçerli kurallarla yeniden oynatılıyor} other {# eski tarama, varyantlar saklanmadan önce kaydedildi ve geçerli kurallarla yeniden oynatılıyor}}"
         },
         "analyticsTab": {
           "exportCsv": "CSV olarak dışa aktar",
@@ -5962,7 +5975,9 @@
           "changeWhatThisCodeOpens": "Bu kodun neyi açtığını değiştirin",
           "pickAStartingPointYou": "Bir başlangıç noktası seçin. Düzenleyicide her bloğu, rengi ve metni değiştirebilirsiniz.",
           "theShortLinkAndPrinted": "Kısa bağlantı ve basılı kodlar aynı kalır, taramalar burada saymaya devam eder. Şimdi {opensNow} açılır.",
-          "untitledTypelabel": "Başlıksız {typeLabel}"
+          "untitledTypelabel": "Başlıksız {typeLabel}",
+          "scansNowOpenValue": "Taramalar artık {value} adresini açıyor.",
+          "aPageThatWasDeleted": "silinmiş bir sayfa"
         },
         "codeTabsNav": {
           "codeSections": "Kod bölümleri",
@@ -6991,7 +7006,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "QR taramaları ve NFC dokunuşları",
-          "qrQrScansNfcNfc": "{qr} QR taraması, {nfc} NFC dokunuşu"
+          "qrQrScansNfcNfc": "{qr} QR taraması, {nfc} NFC dokunuşu",
+          "sources": {
+            "qr": "QR taramaları",
+            "nfc": "NFC dokunuşları"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "Analizleri paylaş",
@@ -7435,7 +7454,8 @@
             "currentPage": "mevcut sayfa",
             "currentPageTitled": "mevcut sayfa ({title})",
             "notFoundPage": "“bulunamadı” sayfası"
-          }
+          },
+          "pageTypeFallback": "Sayfa"
         },
         "themeControls": {
           "savedThemes": "Kayıtlı temalar",
@@ -7659,6 +7679,538 @@
             "forms": "Formlar",
             "commerce": "Menüler ve ticaret",
             "layout": "Düzen"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "Bölüm başlığı",
+            "optionalEGVisitUs": "İsteğe bağlı, ör. Bizi ziyaret edin",
+            "placeName": "Yer adı",
+            "optionalEGCaféLuna": "İsteğe bağlı, ör. Café Luna",
+            "street": "Sokak",
+            "city": "Şehir",
+            "postalCode": "Posta kodu",
+            "stateRegion": "Eyalet / bölge",
+            "country": "Ülke",
+            "note": "Not",
+            "optionalEGEntranceOn": "İsteğe bağlı, ör. Giriş 2. Cadde’de",
+            "embedsGoogleMapsWhichLoads": "Ziyaretçiler için içeriği Google’dan yükleyen Google Haritalar’ı gömer.",
+            "showAMap": "Harita göster",
+            "addsAWazeButtonNext": "Google Haritalar ve Apple Haritalar’ın yanına bir Waze düğmesi ekler.",
+            "wazeButton": "Waze düğmesi"
+          },
+          "appsEditor": {
+            "appName": "Uygulama adı",
+            "description": "Açıklama",
+            "appIcon": "Uygulama simgesi",
+            "appStoreLink": "App Store bağlantısı",
+            "googlePlayLink": "Google Play bağlantısı",
+            "shownFirstOnComputersAnd": "Bilgisayarlarda ve diğer cihazlarda ilk olarak gösterilir.",
+            "websiteOrWebApp": "Web sitesi veya web uygulaması",
+            "websiteButtonLabel": "Web sitesi düğme etiketi",
+            "openInYourBrowser": "Tarayıcınızda açın",
+            "shownFirstOnIphone": "iPhone ve iPad’de ilk olarak gösterilir.",
+            "shownFirstOnAndroid": "Android telefonlarda ve tabletlerde ilk olarak gösterilir.",
+            "notAStoreLink": "Bu, bir {host} bağlantısına benzemiyor."
+          },
+          "audioEditor": {
+            "tracks": "Parçalar",
+            "title": "Başlık",
+            "optionalEGNewEp": "İsteğe bağlı, örn. Yeni EP",
+            "description": "Açıklama",
+            "optional": "İsteğe bağlı",
+            "coverImage": "Kapak görseli",
+            "trackTitle": "Parça başlığı",
+            "artist": "Sanatçı",
+            "downloadButton": "İndirme düğmesi"
+          },
+          "buttonEditor": {
+            "label": "Etiket",
+            "aWebLinkAnEmail": "Bir web bağlantısı, e-posta adresi veya telefon numarası.",
+            "link": "Bağlantı",
+            "style": "Stil",
+            "noteUnderTheButton": "Düğmenin altındaki not",
+            "optionalEGOpensIn": "İsteğe bağlı, örn. Google Maps’te açılır",
+            "styles": {
+              "filled": "Dolgulu",
+              "outline": "Çerçeveli",
+              "soft": "Yumuşak"
+            }
+          },
+          "contactEditor": {
+            "address": "Adres",
+            "photo": "Fotoğraf",
+            "optionalWidePhotoAcrossThe": "Kartın üst kısmında yer alan, ofisiniz veya işiniz gibi isteğe bağlı geniş fotoğraf.",
+            "coverImage": "Kapak görseli",
+            "firstName": "Ad",
+            "lastName": "Soyad",
+            "jobTitle": "Unvan",
+            "company": "Şirket",
+            "bio": "Biyografi",
+            "addPhone": "Telefon ekle",
+            "phones": "Telefonlar",
+            "type": "Tür",
+            "number": "Numara",
+            "reachableOnWhatsapp": "WhatsApp’tan ulaşılabilir",
+            "addEmail": "E-posta ekle",
+            "emails": "E-postalar",
+            "nameExampleCom": "ad@ornek.com",
+            "website": "Web sitesi",
+            "street": "Sokak",
+            "city": "Şehir",
+            "postalCode": "Posta kodu",
+            "stateRegion": "İl / bölge",
+            "country": "Ülke",
+            "visitorsDownloadAVcardVcf": "Ziyaretçiler bu bilgileri ve fotoğrafı içeren bir vCard (.vcf) indirir.",
+            "saveContactButton": "Kişiyi kaydet düğmesi",
+            "shareButton": "Paylaş düğmesi",
+            "phoneKinds": {
+              "mobile": "Cep",
+              "work": "İş",
+              "home": "Ev",
+              "fax": "Faks",
+              "other": "Diğer"
+            },
+            "emailKinds": {
+              "work": "İş",
+              "home": "Kişisel",
+              "other": "Diğer"
+            },
+            "phoneN": "Telefon {n}",
+            "emailN": "E-posta {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "Düğme (isteğe bağlı)",
+            "headline": "Başlık",
+            "n20OffYourNextOrder": "Sonraki siparişinizde %20 indirim",
+            "description": "Açıklama",
+            "couponCode": "Kupon kodu",
+            "welcome20": "WELCOME20",
+            "barcode": "Barkod",
+            "n12DigitsTheCheckDigit": "12 hane (kontrol hanesi eklenir) veya 13 hanenin tamamı.",
+            "leaveEmptyToEncodeThe": "Kupon kodunu kodlamak için boş bırakın.",
+            "barcodeValue": "Barkod değeri",
+            "validFrom": "Başlangıç tarihi",
+            "validUntil": "Bitiş tarihi",
+            "termsAndConditions": "Şartlar ve koşullar",
+            "visitorsTapRedeemAtThe": "Ziyaretçiler kasada Kullan düğmesine dokunur; kullanımlar sayfanın Yanıtlar ekranında sayılır. Aynı kodun başka bir telefonda kullanılmasını engelleyemez.",
+            "redeemButton": "Kullan düğmesi",
+            "label": "Etiket",
+            "shopOnline": "Online alışveriş",
+            "link": "Bağlantı",
+            "none": "Yok",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "Başlık",
+            "optional": "İsteğe bağlı",
+            "addDetail": "Ayrıntı ekle",
+            "label": "Etiket",
+            "bedrooms": "Yatak odası",
+            "emptyDetailsAreHidden": "Boş ayrıntılar gizlenir",
+            "value": "Değer",
+            "layout": "Düzen",
+            "list": "Liste",
+            "tiles": "Kutucuklar",
+            "detailN": "Ayrıntı {n}"
+          },
+          "dividerEditor": {
+            "line": "Çizgi",
+            "label": "Etiket",
+            "optionalEGFollowUs": "İsteğe bağlı, ör. Bizi takip edin",
+            "solid": "Düz",
+            "dashed": "Kesikli",
+            "dotted": "Noktalı",
+            "ornament": "Süs"
+          },
+          "eventEditor": {
+            "useMine": "Benimkini kullan",
+            "buttonOptional": "Düğme (isteğe bağlı)",
+            "eventName": "Etkinlik adı",
+            "description": "Açıklama",
+            "allDayEvent": "Tüm gün süren etkinlik",
+            "starts": "Başlangıç",
+            "lastDayOptional": "Son gün (isteğe bağlı)",
+            "optionalDefault1Hour": "İsteğe bağlı (varsayılan: 1 saat)",
+            "ends": "Bitiş",
+            "timesAreShownToVisitors": "Saatler ziyaretçilere bu saat diliminde gösterilir.",
+            "timeZone": "Saat dilimi",
+            "useLocalzone": "{localZone} kullan",
+            "venue": "Mekan",
+            "theGrandHall": "Büyük Salon",
+            "usedForTheMapLink": "Harita bağlantısı ve takvim kayıtları için kullanılır.",
+            "address": "Adres",
+            "n1MainStreetSpringfield": "Ana Cadde No: 1, Springfield",
+            "livestreamOrVideoCallIf": "Varsa canlı yayın veya görüntülü görüşme",
+            "onlineLink": "Çevrimiçi bağlantı",
+            "organizer": "Organizatör",
+            "organizerEmail": "Organizatör e-postası",
+            "organizerWebsite": "Organizatör web sitesi",
+            "label": "Etiket",
+            "getTickets": "Bilet al",
+            "link": "Bağlantı",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook ve Yahoo",
+            "addToCalendarButton": "Takvime ekle düğmesi"
+          },
+          "fileDownloadEditor": {
+            "files": "Dosyalar",
+            "title": "Başlık",
+            "optionalEGDownloads": "İsteğe bağlı, ör. İndirmeler",
+            "description": "Açıklama",
+            "optional": "İsteğe bağlı",
+            "label": "Etiket",
+            "defaultsToTheFileName": "Varsayılan olarak dosya adı"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "Yanıtlar bu sayfanın Yanıtlar ekranında görünür. Ziyaretçilerin cevapları sayfayla birlikte saklanır; yalnızca ihtiyaç duyduğunuz bilgileri isteyin ve iletişim bilgilerini nasıl kullanacağınızı belirtin.",
+            "twoOptionsAreTheSame": "İki seçenek aynı; her birini farklı yapın.",
+            "oneOptionPerLineUp": "Her satıra bir seçenek, en fazla {max}.",
+            "options": "Seçenekler",
+            "type": "Tür",
+            "checkboxText": "Onay kutusu metni",
+            "question": "Soru",
+            "iAgreeToBeContacted": "Geri bildirimim hakkında benimle iletişime geçilmesini kabul ediyorum",
+            "whatDidYouThink": "Ne düşündünüz?",
+            "helpText": "Yardım metni",
+            "longAnswer": "Uzun yanıt",
+            "maxLength": "En fazla uzunluk",
+            "placeholder": "Yer tutucu",
+            "stars": "Yıldız",
+            "labelAt0": "0 için etiket",
+            "labelAt10": "10 için etiket",
+            "checkboxesInsteadOfASingle": "Tek seçim yerine onay kutuları",
+            "allowSeveralAnswers": "Birden fazla yanıta izin ver",
+            "required": "Zorunlu",
+            "title": "Başlık",
+            "intro": "Giriş",
+            "addQuestion": "Soru ekle",
+            "questions": "Sorular",
+            "buttonLabel": "Düğme etiketi",
+            "thankYouMessage": "Teşekkür mesajı",
+            "npsLowDefault": "Olası değil",
+            "npsHighDefault": "Çok olası",
+            "optionN": "Seçenek {n}",
+            "fieldTypes": {
+              "text": "Metin",
+              "email": "E-posta",
+              "phone": "Telefon",
+              "stars": "Yıldız puanı",
+              "nps": "NPS (0–10)",
+              "choice": "Seçim",
+              "consent": "Onay kutusu"
+            }
+          },
+          "galleryEditor": {
+            "photos": "Fotoğraflar",
+            "title": "Başlık",
+            "optional": "İsteğe bağlı",
+            "description": "Açıklama",
+            "describeThePhotoForPeople": "Fotoğrafı ekran okuyucu kullanan kişiler için tanımlayın.",
+            "altText": "Alternatif metin",
+            "caption": "Alt yazı",
+            "optionalShownFullScreen": "İsteğe bağlı, tam ekranda gösterilir",
+            "columns": "Sütunlar",
+            "shape": "Şekil",
+            "squareTiles": "Kare kutucuklar",
+            "original": "Orijinal"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "Bu düzeni kullanmak için bir kapak görseli ekleyin.",
+            "layout": "Düzen",
+            "optionalLikeEst2014Brooklyn": "İsteğe bağlı, örneğin Est. 2014 · Brooklyn.",
+            "smallLineAboveTheTitle": "Başlığın üstünde küçük bir satır",
+            "nameOrTitle": "Ad veya başlık",
+            "titleSize": "Başlık boyutu",
+            "bio": "Biyografi",
+            "photoOrLogo": "Fotoğraf veya logo",
+            "photoShape": "Fotoğraf şekli",
+            "coverImage": "Kapak görseli",
+            "alignment": "Hizalama",
+            "regular": "Normal",
+            "large": "Büyük",
+            "extraLarge": "Çok büyük",
+            "circle": "Daire",
+            "rounded": "Yuvarlatılmış",
+            "square": "Kare",
+            "center": "Ortala",
+            "left": "Sol",
+            "layouts": {
+              "stack": "Üst üste",
+              "hero": "Üzerinde metin olan fotoğraf",
+              "banner": "Üst üste binen fotoğraflı afiş",
+              "split": "Metnin yanında fotoğraf"
+            },
+            "coverHints": {
+              "stack": "Fotoğrafın üstünde geniş afiş gösterilir (3:1).",
+              "hero": "Sayfanın üst kısmını, üzerinde metninizle birlikte doldurur. Dikey veya kare bir fotoğraf en iyi sonucu verir.",
+              "banner": "Üstte kenardan kenara gösterilir ve sayfaya doğru solarak karışır.",
+              "split": "Fotoğrafın üstünde gösterilen geniş banner (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "Benim",
+            "closed": "Kapalı",
+            "to": "-",
+            "addHours": "Saat ekle",
+            "title": "Başlık",
+            "usedForTheOpenNow": "Şu an açık rozeti için kullanılır. Gizlemek için boş bırakın.",
+            "timeZone": "Saat dilimi",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "Saat dilimimi kullan",
+            "openOnName": "{name} günü açık",
+            "copyHoursFromValue": "Saatleri {value} gününden kopyala",
+            "sameAsTheDayBefore": "Önceki günle aynı",
+            "nameOpens": "{name} açılış",
+            "nameCloses": "{name} kapanış",
+            "removeTheseHours": "Bu saatleri kaldır",
+            "note": "Not",
+            "optionalEGClosedOn": "İsteğe bağlı, ör. Resmi tatillerde kapalı"
+          },
+          "imageEditor": {
+            "image": "Görsel",
+            "caption": "Alt yazı",
+            "optional": "İsteğe bağlı",
+            "optionalOpenAPageWhen": "İsteğe bağlı: Görsele dokunulduğunda bir sayfa açılır.",
+            "link": "Bağlantı",
+            "shape": "Şekil",
+            "roundedCorners": "Yuvarlak köşeler",
+            "original": "Orijinal"
+          },
+          "linksEditor": {
+            "sectionTitle": "Bölüm başlığı",
+            "optional": "İsteğe bağlı",
+            "addLink": "Bağlantı ekle",
+            "label": "Etiket",
+            "link": "Bağlantı",
+            "description": "Açıklama",
+            "theTilesPicturePortrait4": "Kutucuğun görseli (dikey 4:5; öne çıkarıldığında geniş 2:1).",
+            "optionalSquareImageShownAt": "Düğmenin başında gösterilen isteğe bağlı kare görsel.",
+            "thumbnail": "Küçük resim",
+            "highlightThisLink": "Bu bağlantıyı öne çıkar",
+            "layout": "Düzen",
+            "tileStyle": "Kutucuk stili",
+            "buttonStyle": "Düğme stili",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp ve diğer bilinen sitelerin simgesi gösterilir.",
+            "showSiteIcons": "Site simgelerini göster",
+            "list": "Liste",
+            "gridOfTiles": "Kutucuk ızgarası",
+            "plain": "Sade",
+            "rows": "Satırlar",
+            "imageAndLabelNoCard": "Görsel ve etiket, kart yok",
+            "thinLinesBetweenLinksNo": "Bağlantılar arasında ince çizgiler, düğme yok",
+            "linkN": "Bağlantı {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "Fotoğraf, rozet, diyet bilgisi ve alerjenler",
+            "enterANumberLike12": "12.50 gibi bir sayı girin",
+            "leaveEmptyToHideThe": "Fiyatı gizlemek için boş bırakın",
+            "price": "Fiyat",
+            "name": "Ad",
+            "margheritaPizza": "Margherita pizza",
+            "description": "Açıklama",
+            "afterThePrice": "Fiyattan sonra",
+            "priceNote": "Fiyat notu",
+            "perGlass": "bardak başı",
+            "staysOnTheMenuMarked": "Menüde kalır, tükendi olarak işaretlenir",
+            "soldOut": "Tükendi",
+            "photo": "Fotoğraf",
+            "badge": "Rozet",
+            "chefsPick": "Şefin önerisi",
+            "dietary": "Diyet",
+            "allergens": "Alerjenler",
+            "title": "Başlık",
+            "menu": "Menü",
+            "currency": "Para birimi",
+            "style": "Stil",
+            "shortcutChipsAtTheTop": "Menüde 2 veya daha fazla bölüm olduğunda üstte kısayol çipleri",
+            "sectionShortcuts": "Bölüm kısayolları",
+            "addSection": "Bölüm ekle",
+            "sections": "Bölümler",
+            "sectionName": "Bölüm adı",
+            "mains": "Ana yemekler",
+            "sectionDescription": "Bölüm açıklaması",
+            "addItem": "Öğe ekle",
+            "items": "Öğeler",
+            "allergenNoticeServiceChargeOpening": "Alerjen bildirimi, servis ücreti, çalışma saatleri…",
+            "footnote": "Dipnot",
+            "cards": "Kartlar",
+            "classic": "Klasik",
+            "likeAPrintedMenuWith": "Basılı menü gibi, fiyata uzanan noktalı çizgilerle",
+            "sectionN": "Bölüm {n}",
+            "itemN": "Öğe {n}"
+          },
+          "menuWifiEditor": {
+            "title": "Başlık",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "Ağ adı (SSID)",
+            "security": "Güvenlik",
+            "anyoneWhoOpensThisPage": "Bu sayfayı açan herkes parolayı görebilir.",
+            "password": "Parola",
+            "theNetworkDoesntBroadcastIts": "Ağ, adını yayınlamıyor",
+            "hiddenNetwork": "Gizli ağ",
+            "note": "Not",
+            "askStaffIfYouCant": "Bağlanamazsanız personele sorun",
+            "showsWpaOrWepFor": "Ağı elle ekleyen konuklar için WPA veya WEP gösterir",
+            "showTheSecurityType": "Güvenlik türünü göster",
+            "shortStepsForIphoneAnd": "iPhone ve Android için kısa adımlar, her ziyaretçinin kendi dilinde",
+            "showHowToJoin": "Nasıl bağlanılacağını göster",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "Yok"
+          },
+          "paymentEditor": {
+            "heading": "Başlık",
+            "optionalEGWaysTo": "İsteğe bağlı, ör. Ödeme yolları",
+            "buttonsSay": "Düğme metni",
+            "addPaymentMethod": "Ödeme yöntemi ekle",
+            "method": "Yöntem",
+            "yourPageInThePayment": "Ödeme uygulamasındaki sayfanız. Yalnızca ayrıntılar için boş bırakın.",
+            "paymentLink": "Ödeme bağlantısı",
+            "onePerLineLabelValue": "Her satıra bir tane. \"Etiket: değer\" satırları etiketi gösterir ve değeri kopyalar.",
+            "detailsToCopy": "Kopyalanacak ayrıntılar",
+            "nameShown": "Görünen ad",
+            "note": "Not",
+            "optional": "İsteğe bağlı",
+            "shownUnderTheMethodsFor": "Yöntemlerin altında gösterilir, örneğin paranın ne için olduğu.",
+            "typeNames": {
+              "bank": "Banka havalesi",
+              "other": "Diğer"
+            },
+            "actionOptions": {
+              "pay": "Şununla öde…",
+              "donate": "Şununla bağış yap…",
+              "tip": "Bahşiş verin…"
+            }
+          },
+          "pdfEditor": {
+            "title": "Başlık",
+            "optionalEGOurMenu": "İsteğe bağlı, ör. Menümüz",
+            "description": "Açıklama",
+            "optional": "İsteğe bağlı",
+            "buttonText": "Düğme metni",
+            "openPdf": "PDF’yi aç",
+            "onlyPdfsUploadedToQrdx": "Sayfada yalnızca QRdx’e yüklenen PDF’ler gösterilir. Diğer sitelere giden bağlantılar düğmeyle açılır.",
+            "shownOnTabletsAndComputers": "Tablet ve bilgisayarlarda gösterilir. Telefonlar PDF’yi tam ekran açar.",
+            "showThePdfOnThe": "PDF’yi sayfada göster",
+            "downloadButton": "İndirme düğmesi"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "Burada bu sayfanın QR kodu kısa bağlantısını kullanır: GTIN’ler yalnızca kendi alan adınızdaki sayfaları açar, bu nedenle kimse başka bir markanın ürününü sahiplenemez.",
+            "addTheProductsGtinAnd": "Ürünün GTIN’ini ekleyin; yayınlandığında https://{customDomain}/01/&lt;GTIN&gt; bu sayfayı açar.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "Yayınlandığında bu sayfayı açar ve kodunun bir taraması olarak sayılır. Ambalajınızda QR kodun içeriği olarak bu bağlantıyı kullanın.",
+            "nutrition": "Besin değerleri",
+            "copyGs1DigitalLink": "GS1 Digital Link’i kopyala",
+            "heading": "Başlık",
+            "optionalEGAboutThis": "İsteğe bağlı, ör. Bu ürün hakkında",
+            "theNumberUnderTheProducts": "Ürünün barkodunun altındaki numara: 8, 12, 13 veya 14 hane.",
+            "gtinBarcodeNumber": "GTIN (barkod numarası)",
+            "optional": "İsteğe bağlı",
+            "showTheGtinOnThe": "GTIN’i sayfada göster",
+            "addCertification": "Sertifika ekle",
+            "certificationsAndLabels": "Sertifikalar ve etiketler",
+            "label": "Etiket",
+            "certifiedOrganic": "Sertifikalı organik",
+            "lineBreaksAreKept": "Satır sonları korunur.",
+            "ingredientsOrMaterials": "İçindekiler veya malzemeler",
+            "containsAllergens": "Alerjen içerir",
+            "allergenNote": "Alerjen notu",
+            "mayContainTracesOfPeanuts": "Fıstık izi içerebilir",
+            "valuesAre": "Değerler",
+            "per100G": "100 g başına",
+            "addNutrient": "Besin öğesi ekle",
+            "nutrient": "Besin öğesi",
+            "protein": "Protein",
+            "amount": "Miktar",
+            "indentUnderTheRowAbove": "Üstteki satırın altına girinti ver",
+            "addSection": "Bölüm ekle",
+            "moreInformationOpensOnTap": "Daha fazla bilgi (dokununca açılır)",
+            "title": "Başlık",
+            "careRecyclingOrigin": "Bakım, geri dönüşüm, menşe...",
+            "text": "Metin",
+            "moveTheCodeToA": " Sayfayı GS1 Digital Link üzerinden de açmak için kodu özel bir alan adına taşıyın (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "GS1 Digital Link kopyalandı",
+            "certificationN": "Sertifika {n}",
+            "nutrientN": "Besin öğesi {n}",
+            "sectionN": "Bölüm {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "Her ziyaretçiye gösterilir. Google dahil yorum siteleri, yorum bağlantılarının yalnızca size yüksek puan verenlere gösterilmesine izin vermez.",
+            "title": "Başlık",
+            "text": "Metin",
+            "addReviewSite": "Yorum sitesi ekle",
+            "reviewSites": "Yorum siteleri",
+            "site": "Site",
+            "reviewLink": "Yorum bağlantısı",
+            "buttonText": "Düğme metni",
+            "reviewUsOnGoogle": "Bizi Google’da değerlendirin",
+            "platformOther": "Diğer",
+            "reviewSite": "Yorum sitesi",
+            "platformHints": {
+              "google": "Google Business Profile’da “Yorum iste” seçeneğini seçin ve bağlantıyı kopyalayın.",
+              "tripadvisor": "Tripadvisor “Yorum yaz” bağlantınız.",
+              "yelp": "Yelp işletme sayfanız veya “Yorum yaz” bağlantısı.",
+              "facebook": "Facebook sayfanızın Yorumlar sekmesi.",
+              "trustpilot": "Trustpilot yorum sayfanız (trustpilot.com/evaluate/…).",
+              "other": "Müşterilerin yorum bırakabileceği herhangi bir sayfa."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "Profil ekle",
+            "network": "Ağ",
+            "profileLink": "Profil bağlantısı",
+            "handle": "Kullanıcı adı",
+            "yourname": "@adınız",
+            "style": "Stil",
+            "icons": "Simgeler",
+            "buttons": "Düğmeler",
+            "list": "Liste"
+          },
+          "spacerEditor": {
+            "height": "Yükseklik"
+          },
+          "textEditor": {
+            "heading": "Başlık",
+            "lineBreaksAreKept": "Satır sonları korunur.",
+            "text": "Metin",
+            "alignment": "Hizalama",
+            "size": "Boyut",
+            "showOnACard": "Kart içinde göster",
+            "left": "Sol",
+            "center": "Orta"
+          },
+          "timelineEditor": {
+            "heading": "Başlık",
+            "optionalEGExperience": "İsteğe bağlı, örn. Deneyim",
+            "addEntry": "Girdi ekle",
+            "when": "Ne zaman",
+            "n2021NowOr400": "2021 – şimdi veya 4:00 ÖS",
+            "title": "Başlık",
+            "seniorDesignerOrCeremony": "Kıdemli tasarımcı veya Tören",
+            "where": "Nerede",
+            "optionalACompanyASchool": "İsteğe bağlı: bir şirket, okul veya oda",
+            "note": "Not",
+            "optional": "İsteğe bağlı",
+            "entryN": "Girdi {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "YouTube, Vimeo veya Loom bağlantısını yapıştırın. Video yalnızca ziyaretçi oynat düğmesine dokunduğunda yüklenir.",
+            "videoLink": "Video bağlantısı",
+            "title": "Başlık",
+            "optional": "İsteğe bağlı",
+            "shape": "Şekil"
+          },
+          "videoFileEditor": {
+            "video": "Video",
+            "uploadsPlayEverywhereAsMp4": "Yüklenen videolar her yerde MP4 (H.264) olarak oynatılır. YouTube, Vimeo veya Loom için Video bloğunu kullanın.",
+            "posterImage": "Kapak görseli",
+            "title": "Başlık",
+            "optional": "İsteğe bağlı",
+            "description": "Açıklama",
+            "shape": "Şekil",
+            "playsMutedOnALoop": "Sayfa açılır açılmaz sessiz ve döngü halinde oynatılır.",
+            "autoplay": "Otomatik oynat",
+            "notAVideoFile": "Bu bir video sayfası, video dosyası değil. YouTube, Vimeo veya Loom için Video bloğunu kullanın."
           }
         }
       },
@@ -8282,6 +8834,26 @@
         "pageOf": "Sayfa {page, number} / {pageCount, number}",
         "newer": "Daha yeni",
         "older": "Daha eski"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# gün} other {# gün}}",
+        "rangeYears": "{years, plural, one {# yıl} other {# yıl}}",
+        "lastDaysUtc": "Son {days, number} gün (UTC)",
+        "lastYearsUtc": "{years, plural, one {Son 1 yıl (UTC)} other {Son # yıl (UTC)}}",
+        "allCodesLastDays": "Tüm kodlar, son {days, number} gün",
+        "allCodesLastYears": "{years, plural, one {Tüm kodlar, son 1 yıl} other {Tüm kodlar, son # yıl}}",
+        "allCodesPerDayLastDays": "Tüm kodlar, günlük, son {days, number} gün (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {Tüm kodlar, günlük, son 1 yıl (UTC)} other {Tüm kodlar, günlük, son # yıl (UTC)}}",
+        "sinceTheCodeWasCreated": "Kodun oluşturulmasından beri",
+        "sinceEachCodeWasCreated": "Her kodun oluşturulduğu tarihten beri",
+        "eachVisitorCountsOncePerDay": "Her ziyaretçi günde bir kez sayılır",
+        "directNoReferrer": "Doğrudan (yönlendiren yok)",
+        "devices": {
+          "mobile": "Mobil",
+          "tablet": "Tablet",
+          "desktop": "Masaüstü",
+          "other": "Diğer"
+        }
       }
     },
     "shell": {
@@ -8697,8 +9269,40 @@
         "tooManyRequests": "Çok fazla istek",
         "thisPageWasOpenedALot": "Bu sayfa kısa sürede çok fazla açıldı. Bir dakika sonra tekrar deneyin.",
         "notFound": "Bulunamadı",
-        "scanAnalytics": "{name}: tarama analitiği"
+        "scanAnalytics": "{name}: tarama analitiği",
+        "brandedTitle": "{brand} · {name} tarama raporu",
+        "brandedDescription": "{name} kodunun taramaları, {brand} için hazırlandı."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "Profil",
+        "consent": "Profilinizi okuyun (ad, e-posta ve avatar)"
+      },
+      "themesRead": {
+        "label": "Temalar",
+        "consent": "Kayıtlı QR temalarınızı okuyun"
+      },
+      "codesRead": {
+        "label": "Kodları okuma",
+        "consent": "Dinamik QR kodlarınızı ve tarama analizlerini okuyun"
+      },
+      "codesWrite": {
+        "label": "Kodları yönetme",
+        "consent": "Dinamik QR kodlarınızı oluşturun, düzenleyin ve silin, dönüşümleri bildirin ve webhook aboneliklerini yönetin"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "Kodları görme",
+          "consent": "Dinamik QR kodlarınızı, nereye yönlendirdiklerini ve ne sıklıkla tarandıklarını görün"
+        },
+        "codesWrite": {
+          "label": "Kod oluşturma ve değiştirme",
+          "consent": "Çalışma alanınızda dinamik QR kodlar oluşturun ve kodlarınızın yönlendirdiği yeri değiştirin"
+        }
+      },
+      "fullAccess": "Tam erişim",
+      "readOnly": "Salt okunur"
     }
   },
   "workspaceActions": {
@@ -10037,6 +10641,11 @@
       "label": "Tasarımcı",
       "title": "Özel bir QR kod tasarlayın",
       "description": "Logo, renkler, gradyanlar, nokta desenleri ve çerçeveler. PNG, SVG, PDF, EPS veya TIFF olarak indirin."
+    },
+    "statsReport": {
+      "scanReport": "Tarama raporu",
+      "scansOverTimePlacesAndDevices": "Zamana, konumlara ve cihazlara göre taramalar",
+      "madeWithQrdx": "QRdx ile yapıldı"
     }
   }
 }
