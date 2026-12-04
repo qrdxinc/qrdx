@@ -2,8 +2,8 @@
 // for each way developers use QRdx. Pure and client-safe.
 //
 // Every snippet has to work against what is published today:
-// - The Frameworks tab (React, Vue, Angular, Preact, Solid, the <qrdx-code>
-//   web component and vanilla JS): npm `qrdx` QRDX_NPM_VERSION, whose
+// - The Frameworks tab (React, Vue, Angular, Preact, Solid, Svelte, the
+//   <qrdx-code> web component and vanilla JS): npm `qrdx` QRDX_NPM_VERSION, whose
 //   entries all draw with the same core as the editor's preview, so each
 //   snippet draws the design exactly, bar what `omitted` lists. Check
 //   `npm view qrdx version` before raising QRDX_NPM_VERSION.
@@ -82,6 +82,7 @@ export const FRAMEWORKS = [
   "angular",
   "preact",
   "solid",
+  "svelte",
   "web-component",
   "vanilla",
   "shadcn",
@@ -95,6 +96,7 @@ export const FRAMEWORK_LABELS: Record<Framework, string> = {
   angular: "Angular",
   preact: "Preact",
   solid: "SolidJS",
+  svelte: "Svelte",
   "web-component": "Web component",
   vanilla: "Vanilla JS",
   shadcn: "shadcn/ui",
@@ -1247,8 +1249,8 @@ type LibraryValue = string | number | boolean | object;
  * The design as `<QRCode>` props for npm qrdx QRDX_NPM_VERSION, in snippet
  * order: what the editor's preview passes (qr-preview-panel.tsx), with
  * unset fields left to the same defaults. Its React, Vue, Angular, Preact
- * and Solid components take these props as they are; the web component
- * and createQRCode take them resolved (resolveQRCodeProps).
+ * and Solid components take these props as they are; the web component,
+ * createQRCode and the Svelte action take them resolved (resolveQRCodeProps).
  */
 function libraryProps(
   input: SnippetInput,
@@ -1393,6 +1395,13 @@ export const preactSnippet = (input: SnippetInput): Snippet =>
 export const solidSnippet = (input: SnippetInput): Snippet =>
   jsxSnippet(input, "solid");
 
+/**
+ * Script for a `<script>` block in a component file (Vue, Svelte): the block
+ * ends at the first `</script`, so `</` in a string literal is written `<\/`,
+ * which is the same string.
+ */
+const inScriptBlock = (script: string) => script.replace(/<\//g, "<\\/");
+
 /** camelCase → kebab-case, as Vue templates and the element's attributes write props. */
 const kebab = (name: string) =>
   name.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`);
@@ -1444,10 +1453,12 @@ export function vueSnippet(input: SnippetInput): Snippet {
       attributes.push(`:${attribute}="${name}"`);
     }
   }
-  const script = [
-    `import { QRCode${typed ? ", type QRCodeProps" : ""} } from "qrdx/vue";`,
-    ...constants.map((line) => `\n${line}`),
-  ].join("\n");
+  const script = inScriptBlock(
+    [
+      `import { QRCode${typed ? ", type QRCodeProps" : ""} } from "qrdx/vue";`,
+      ...constants.map((line) => `\n${line}`),
+    ].join("\n"),
+  );
   return {
     code: `<script setup lang="ts">
 ${script}
@@ -1557,6 +1568,38 @@ ${call}${formatJs(props, "", call.length, end.length)}${end}`,
   };
 }
 
+/**
+ * A Svelte component (Svelte 5 or 4) with the `qrcode` action from
+ * qrdx/svelte: the design as `options`, drawn into a `<div>`. `{@html
+ * toSVGString(options)}` puts the code in the server's HTML, and the action
+ * keeps that `<svg>` when the page hydrates (or mounts, without a server).
+ * With a logo the props go through resolveQRCodeProps, which lays the logo
+ * out as `<QRCode>` does.
+ */
+export function svelteSnippet(input: SnippetInput): Snippet {
+  const notes = new Notes();
+  const props = libraryProps(input, notes);
+  const logo = props.logo !== undefined;
+  const start = logo
+    ? "  const options = resolveQRCodeProps("
+    : "  const options: QRSVGOptions = ";
+  const end = logo ? ");" : ";";
+  const imports = logo
+    ? "qrcode, resolveQRCodeProps, toSVGString"
+    : "type QRSVGOptions, qrcode, toSVGString";
+  return {
+    code: `<script lang="ts">
+  import { ${imports} } from "qrdx/svelte";
+
+${start}${inScriptBlock(formatJs(props, "  ", start.length, end.length))}${end}
+</script>
+
+<!-- toSVGString puts the code in the server's HTML; the action keeps it up to date -->
+<div use:qrcode={options}>{@html toSVGString(options)}</div>`,
+    omitted: notes.list,
+  };
+}
+
 /** <qrdx-code>'s attributes (qrdx/element), by option, with their kind. */
 const ELEMENT_ATTRIBUTES: Record<string, "string" | "number" | "boolean"> = {
   value: "string",
@@ -1653,6 +1696,8 @@ export function frameworkSnippet(
       return vueSnippet(input);
     case "angular":
       return angularSnippet(input);
+    case "svelte":
+      return svelteSnippet(input);
     case "web-component":
       return webComponentSnippet(input);
     case "vanilla":

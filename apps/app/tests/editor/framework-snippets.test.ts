@@ -4,7 +4,10 @@
 // byte. React snippets render with React; Preact, Solid, Vue and Angular
 // snippets give their props to resolveQRCodeProps and toSVGString from the
 // built core, which is how those components draw (qrdx's parity tests hold
-// them to it). tests/editor/framework-snippets-browser.test.ts runs the web
+// them to it). The Svelte snippet's script runs with the core's own
+// resolveQRCodeProps and toSVGString, and its options go to toSVGString, as
+// its server markup does (the action draws the same, tests/svelte.test.ts in
+// qrdx). tests/editor/framework-snippets-browser.test.ts runs the web
 // component and vanilla JS snippets against the CDN files themselves.
 // Nothing here reaches a database or the network.
 import { readFileSync } from "node:fs";
@@ -30,6 +33,7 @@ import {
   SAMPLE_VALUE,
   type SnippetInput,
   shadcnSnippet,
+  svelteSnippet,
   vanillaSnippet,
   vueSnippet,
   webComponentSnippet,
@@ -424,6 +428,37 @@ function angularProps(code: string): Record<string, unknown> {
   return props;
 }
 
+const QRCODE_ACTION = Symbol("qrcode");
+
+/** The Svelte snippet, whole: its import, its script and its one element. */
+const SVELTE_SNIPPET =
+  /^<script lang="ts">\n {2}import \{ ([^}]+) \} from "qrdx\/svelte";\n\n([\s\S]*?)\n<\/script>\n\n<!-- [^\n]* -->\n<div use:qrcode=\{options\}>\{@html toSVGString\(options\)\}<\/div>$/;
+
+/**
+ * A Svelte snippet's `options`: its script run with qrdx/svelte's
+ * resolveQRCodeProps and toSVGString, the core's own. The element gives
+ * them to the action and, through `{@html}`, to toSVGString.
+ */
+function svelteOptions(code: string): Record<string, unknown> {
+  const match = SVELTE_SNIPPET.exec(code);
+  if (!match) throw new Error(`Not the Svelte snippet:\n${code}`);
+  const [, imports, body] = match as unknown as [string, string, string];
+  // The <script> block ends at the first </script
+  expect(body).not.toMatch(/<\/script/i);
+  const exports = runModule(
+    `import { ${imports} } from "qrdx/svelte";\n${body}\nmodule.exports = { options };`,
+    {
+      "qrdx/svelte": {
+        qrcode: QRCODE_ACTION,
+        resolveQRCodeProps,
+        toSVGString,
+      },
+    },
+    "MyQRCode.ts",
+  );
+  return exports.options as Record<string, unknown>;
+}
+
 // ─── The components' own prop lists ──────────────────────────────────────────
 
 const source = (file: string) => readFileSync(join(qrdx, "src", file), "utf8");
@@ -474,6 +509,7 @@ describe("the Frameworks tab", () => {
       "angular",
       "preact",
       "solid",
+      "svelte",
       "web-component",
       "vanilla",
       "shadcn",
@@ -486,6 +522,10 @@ describe("the Frameworks tab", () => {
     expect(codeTargetTab("vue")).toEqual({
       tab: "frameworks",
       framework: "vue",
+    });
+    expect(codeTargetTab("svelte")).toEqual({
+      tab: "frameworks",
+      framework: "svelte",
     });
     expect(codeTargetTab("shadcn")).toEqual({
       tab: "frameworks",
@@ -509,6 +549,7 @@ describe("the Frameworks tab", () => {
       "./preact",
       "./solid",
       "./angular",
+      "./svelte",
     ]) {
       expect(pkg.exports[entry], entry).toBeDefined();
     }
@@ -524,6 +565,7 @@ describe("the Frameworks tab", () => {
     expect(angularSnippet(bill).code).toContain('[exactLevel]="true"');
     expect(webComponentSnippet(bill).code).toMatch(/^ {2}exact-level$/m);
     expect(vanillaSnippet(bill).code).toContain("exactLevel: true,");
+    expect(svelteSnippet(bill).code).toContain("    exactLevel: true,");
     for (const framework of FRAMEWORKS) {
       if (framework === "shadcn") continue;
       expect(
@@ -602,6 +644,12 @@ describe.each(
     }
     expect(coreMarkup(props)).toBe(expected);
   });
+
+  test("Svelte draws the design", () => {
+    const { code, omitted } = svelteSnippet(input(style, value));
+    expect(omitted).toEqual([]);
+    expect(toSVGString(svelteOptions(code) as never)).toBe(expected);
+  });
 });
 
 describe("the shadcn item", () => {
@@ -658,6 +706,9 @@ describe("what a snippet can't carry", () => {
       expect(reactMarkup(jsxProps(jsxSnippet(input(style)).code, "qrdx"))).toBe(
         expected,
       );
+      expect(
+        toSVGString(svelteOptions(svelteSnippet(input(style)).code) as never),
+      ).toBe(expected);
     },
   );
 
@@ -749,6 +800,44 @@ describe("each framework's syntax", () => {
       'import { createQRCode, resolveQRCodeProps } from "qrdx/vanilla";',
     );
     expect(logo.code).toContain('logo: "https://qrdx.dev/logo.png",');
+  });
+
+  it("Svelte: the action, the server's markup, resolveQRCodeProps for a logo", () => {
+    const { code } = svelteSnippet(
+      input(DESIGNS.gradients, "https://qrdx.dev"),
+    );
+    expect(code).toMatch(
+      /^<script lang="ts">\n {2}import \{ type QRSVGOptions, qrcode, toSVGString \} from "qrdx\/svelte";\n\n {2}const options: QRSVGOptions = \{\n {4}value: "https:\/\/qrdx\.dev",\n/,
+    );
+    expect(code).toContain("    margin: 4,\n");
+    expect(code).toMatch(
+      /\n {2}\};\n<\/script>\n\n<!-- .+ -->\n<div use:qrcode=\{options\}>\{@html toSVGString\(options\)\}<\/div>$/,
+    );
+    const logo = svelteSnippet(input(DESIGNS.qrdxLogo)).code;
+    expect(logo).toContain(
+      'import { qrcode, resolveQRCodeProps, toSVGString } from "qrdx/svelte";',
+    );
+    expect(logo).toContain("  const options = resolveQRCodeProps({\n");
+    expect(logo).toContain('    logo: "https://qrdx.dev/logo.png",');
+    expect(logo).toMatch(/\n {2}\}\);\n<\/script>/);
+    // Laid out as <QRCode> lays it out
+    expect(svelteOptions(logo).imageSettings).toBeDefined();
+  });
+
+  it("Svelte and Vue: text that would end the <script> block", () => {
+    const value = "https://example.com/?q=</script><b>&x=</SCRIPT >";
+    const frame = {
+      frame: { style: "banner-bottom", text: "a</script>b" },
+    } satisfies ThemeStyles;
+    for (const style of [DESIGNS.plain, frame]) {
+      const expected = editorMarkup(style, value);
+      const svelte = svelteSnippet(input(style, value)).code;
+      expect(svelte.match(/<\/script>/g)).toHaveLength(1);
+      expect(toSVGString(svelteOptions(svelte) as never)).toBe(expected);
+      const vue = vueSnippet(input(style, value)).code;
+      expect(vue.match(/<\/script>/gi)).toHaveLength(1);
+      expect(coreMarkup(vueProps(vue))).toBe(expected);
+    }
   });
 
   it("web component: attributes, the rest as JSON in props", () => {

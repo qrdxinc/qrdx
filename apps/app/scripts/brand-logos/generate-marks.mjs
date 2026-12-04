@@ -96,6 +96,7 @@ export const UI_SLUGS = [
   "spotify",
   "stellar",
   "substack",
+  "svelte",
   "telegram",
   "threads",
   "tidal",

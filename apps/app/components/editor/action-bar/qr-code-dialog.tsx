@@ -87,6 +87,7 @@ const FRAMEWORK_BRANDS: Record<Framework, BrandMarkSlug> = {
   angular: "angular",
   preact: "preact",
   solid: "solid",
+  svelte: "svelte",
   "web-component": "webcomponentsdotorg",
   vanilla: "javascript",
   shadcn: "shadcnui",
@@ -102,6 +103,7 @@ const FRAMEWORK_FILES: Record<CodeFramework, { title: string; lang: string }> =
     angular: { title: "my-qr-code.ts", lang: "ts" },
     preact: { title: "my-qr-code.tsx", lang: "tsx" },
     solid: { title: "my-qr-code.tsx", lang: "tsx" },
+    svelte: { title: "MyQRCode.svelte", lang: "svelte" },
     "web-component": { title: "index.html", lang: "html" },
     vanilla: { title: "main.js", lang: "js" },
   };
@@ -118,7 +120,7 @@ function listItems(items: string[]): string {
 
 /**
  * Get code (V): the editor's design as code for each framework (React, Vue,
- * Angular, Preact, Solid, the web component, vanilla JS and shadcn), an
+ * Angular, Preact, Solid, Svelte, the web component, vanilla JS and shadcn), an
  * image URL, a REST API request, MCP arguments and a CLI command
  * (code-snippets.ts writes them). A link's open=code&lang=… picks the tab
  * and framework.
