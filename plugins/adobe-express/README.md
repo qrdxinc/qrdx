@@ -74,11 +74,16 @@ You need Node.js 22 (22.22.3 or later), [Bun](https://bun.com/docs/installation)
 - **Icon:** `assets/icon-144.png` (144 × 144, the mark the other QRdx plugins use).
 - **Publisher logo** (first submission only): `assets/publisher-logo-250.png` (250 × 250, the same mark).
 - **Screenshots:** 1 to 5, 1360 × 800, of the add-on in Adobe Express. The harness's screenshots show a mock, so they can't be used.
-- **Help URL:** https://github.com/qrdxinc/qrdx/tree/main/plugins/adobe-express. **Support email:** support@qrdx.dev. **Privacy policy:** https://qrdx.dev/legal/privacy-policy.
+- **Help URL:** https://github.com/qrdxinc/qrdx/tree/main/plugins/adobe-express. **Support email:** support@qrdx.dev. **Privacy policy:** https://qrdx.dev/legal/privacy-policy. **EULA:** https://qrdx.dev/legal/terms-of-service.
 - **AI usage:** none. **Monetization:** free.
-- **Notes to the reviewer:** the add-on works without an account. Saved themes need a QRdx API key; give the reviewer one from a test account with a few saved themes.
+- **Publisher** (first submission only): QRdx, https://qrdx.dev, the logo above and the description below. After submitting, only Adobe can change the publisher profile or the EU trader details, so check them before you submit.
+- **Notes to the reviewer:** the text below. Everything but Saved themes works without an account. We give the reviewer no API key: Saved themes is optional and uses the person's own key. The draft doesn't keep these notes, so paste them again after you reopen a saved draft.
+
+Adobe's form takes each keyword only if it has at least 3 characters, so "qr" on its own is refused.
 
 ### Listing copy
+
+What we submitted for 0.0.1 on 4 December 2026.
 
 **Name** (25 characters at most): QRdx QR Code Generator
 
@@ -92,13 +97,31 @@ You need Node.js 22 (22.22.3 or later), [Bun](https://bun.com/docs/installation)
 >
 > Before you add the code, the add-on shows its scan score and what to fix if it might not scan.
 >
-> Codes in solid colors go in as vector shapes, so they stay sharp at any size. Designs with gradients, logos or effects go in as a high-resolution PNG, and the add-on tells you which before you add it.
+> Codes in solid colors usually go in as vector shapes, so they stay sharp at any size. Designs with gradients, logos or effects, and any code whose vector copy doesn't match the preview, go in as a high-resolution PNG. The add-on tells you which before you add it. You can also drag the preview onto the page.
 >
 > Codes are drawn in the add-on, in your browser. It collects no data. It connects to QRdx only to load your saved themes, with the key you give it.
 >
 > Made by QRdx (qrdx.dev), the open-source QR code generator.
 
-**Keywords:** qr code, qr, wifi, vcard, contact card, link, print, flyer, poster, menu
+**Keywords:** qr code, wifi, vcard, contact card, link, print, flyer, poster, menu
+
+**Release notes** (0.0.1):
+
+> First release: QR codes for links, Wi-Fi networks, contact cards, email, phone calls, text messages and plain text, with 12 styles, a scan score, saved QRdx themes, and vector or PNG output.
+
+**Publisher description:**
+
+> QRdx is an open-source QR code platform: a free QR code generator at qrdx.dev, dynamic codes with scan analytics, a REST API, and add-ons for the apps people design in.
+
+**Notes to the reviewer:**
+
+> No account or key is needed to test this add-on. Every feature except Saved themes works without one: choose what the code opens (link, Wi-Fi network, contact card, email, phone call, text message or plain text), fill in the fields, pick a style, then click Add to page or drag the preview onto the page.
+>
+> Saved themes is optional. It loads themes a person saved in their own QRdx account, using their own QRdx API key (a Read only key is enough). We have not included a key: QRdx accounts and API keys are free at qrdx.dev, and without a key the Saved themes tab only shows how to connect one.
+>
+> Network: the add-on makes no requests until a key is entered. With a key it calls https://api.qrdx.dev/v1/themes (CORS allows any origin, so no allow-list change is needed) and, if a saved theme has a logo, downloads that logo image. It collects no analytics.
+>
+> Source code (MIT): https://github.com/qrdxinc/qrdx/tree/main/plugins/adobe-express
 
 ## Adobe documentation used
 
