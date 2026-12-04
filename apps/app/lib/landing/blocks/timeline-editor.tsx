@@ -35,7 +35,9 @@ export function TimelineEditor({
           place: "",
           note: "",
         })}
-        itemLabel={(item, index) => item.title || t("entryN", { n: String(index + 1) })}
+        itemLabel={(item, index) =>
+          item.title || t("entryN", { n: String(index + 1) })
+        }
         items={value.items}
         max={MAX_TIMELINE_ITEMS}
         onChange={(items) => set({ items })}

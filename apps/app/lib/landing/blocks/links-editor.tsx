@@ -39,7 +39,9 @@ export function LinksEditor({ value, onChange }: BlockEditorProps<LinksProps>) {
           description: "",
           featured: false,
         })}
-        itemLabel={(item, index) => item.label || t("linkN", { n: String(index + 1) })}
+        itemLabel={(item, index) =>
+          item.label || t("linkN", { n: String(index + 1) })
+        }
         items={value.items}
         max={MAX_LINKS}
         onChange={(items) => set({ items })}
