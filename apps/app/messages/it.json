@@ -4889,7 +4889,13 @@
           "apiKey": "Chiave API",
           "forWorkspacenameItCanDo": "Per {workspaceName}. Può fare ciò che il tuo ruolo consente, entro i suoi ambiti.",
           "forYourOwnWorkspaceWithin": "Per il tuo workspace personale, entro gli ambiti che scegli.",
-          "keyRevoked": "Chiave revocata"
+          "keyRevoked": "Chiave revocata",
+          "lastUsedDate": "Usata il {date}",
+          "neverUsed": "Mai usata",
+          "expiredDate": "Scaduta il {date}",
+          "expiresDate": "Scade il {date}",
+          "byName": "Di {name}",
+          "aFormerMember": "un ex membro"
         },
         "appCredentials": {
           "credentials": "Credenziali",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# giorno} other {# giorni}}",
           "expiryOneYear": "1 anno",
-          "checkTheForm": "Controlla il modulo."
+          "checkTheForm": "Controlla il modulo.",
+          "issues": {
+            "name": "Dai un nome alla chiave.",
+            "nameTooLong": "Usa al massimo 64 caratteri per il nome.",
+            "scopes": "Scegli almeno uno scope."
+          }
         },
         "developersView": {
           "oauthApps": "App OAuth",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " Se modifichi il nome, il logo o il sito web, il badge di verifica viene rimosso finché QRdx non riesamina l’app.",
           "uploadsAreSavedToThis": " I caricamenti vengono salvati nei file di questo spazio di lavoro.",
-          "pasteAnHttpsLinkTo": " Incolla un link https:// all’immagine."
+          "pasteAnHttpsLinkTo": " Incolla un link https:// all’immagine.",
+          "checkTheForm": "Controlla il modulo."
         },
         "oauthAppList": {
           "verified": "Verificata",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "Crea un QR code dinamico e le sue scansioni compariranno qui, accanto a quelle di tutti gli altri codici di questo workspace.",
           "goToCodes": "Vai ai codici",
           "scansOverTime": "Scansioni nel tempo",
-          "allCodesPerDayLast": "Tutti i codici, al giorno, ultimi {value} (UTC)",
           "topCodes": "Codici top",
           "noScansInThisPeriod": "Nessuna scansione in questo periodo",
           "compareCodes": "Confronta codici",
@@ -5541,7 +5552,6 @@
           "totalScans": "Scansioni totali",
           "scansInRange": "Scansioni nel periodo",
           "uniqueVisitors": "Visitatori unici",
-          "allCodesLastValue": "Tutti i codici, ultimi {value}",
           "topCountries": "Paesi principali",
           "devices": "Dispositivi",
           "unknown": "Sconosciuto",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": " (le regole su lingua e numero di scansioni non possono essere rielaborate, quindi qui potrebbero rientrare scansioni che quelle regole hanno inviato altrove)",
           "unknown": "Sconosciuto",
           "sinceDate": "Dal {date}, {timeZone}",
-          "sinceDateBusiest": "Dal {date}, {timeZone} · ora di punta {hour}:00"
+          "sinceDateBusiest": "Dal {date}, {timeZone} · ora di punta {hour}:00",
+          "olderScansReplayed": "{count, plural, one {# scansione meno recente è stata registrata prima che le varianti venissero salvate e viene rielaborata con le regole attuali} other {# scansioni meno recenti sono state registrate prima che le varianti venissero salvate e vengono rielaborate con le regole attuali}}"
         },
         "analyticsTab": {
           "exportCsv": "Esporta CSV",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "Cambia cosa apre questo codice",
           "pickAStartingPointYou": "Scegli un punto di partenza. Nell’editor puoi modificare ogni blocco, colore e testo.",
           "theShortLinkAndPrinted": "Il link breve e i codici stampati restano gli stessi, e le scansioni continuano a essere contate qui. Ora apre {opensNow}.",
-          "untitledTypelabel": "{typeLabel} senza titolo"
+          "untitledTypelabel": "{typeLabel} senza titolo",
+          "scansNowOpenValue": "Ora le scansioni aprono {value}.",
+          "aPageThatWasDeleted": "una pagina che è stata eliminata"
         },
         "codeTabsNav": {
           "codeSections": "Sezioni del codice",
@@ -6481,7 +6494,9 @@
           "opens": "aperture",
           "movedToTrash": "Spostato nel cestino",
           "created": "Creato",
-          "shortLinkCopied": "Link breve copiato"
+          "shortLinkCopied": "Link breve copiato",
+          "scanCount": "{count, plural, one {# scansione} other {# scansioni}}",
+          "sevenDaysShort": "7g"
         },
         "codesHeader": {
           "dynamicQrCodes": "QR code dinamici:",
@@ -6598,7 +6613,17 @@
             "scans": "Più scansioni",
             "recent": "Scansionati di recente",
             "title": "Titolo A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Attivi",
+            "archived": "Archiviati",
+            "trash": "Cestino"
+          },
+          "types": {
+            "link": "Link a siti web",
+            "page": "Pagine ospitate"
+          },
+          "favorites": "Preferiti"
         },
         "codesView": {
           "noDynamicQrCodesYet": "Ancora nessun QR code dinamico",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "Scansioni QR e tap NFC",
-          "qrQrScansNfcNfc": "{qr} scansioni QR, {nfc} tap NFC"
+          "qrQrScansNfcNfc": "{qr} scansioni QR, {nfc} tap NFC",
+          "sources": {
+            "qr": "Scansioni QR",
+            "nfc": "Tap NFC"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "Condividi analytics",
@@ -7043,7 +7072,10 @@
           "scanLimit": "Limite scansioni raggiunto",
           "scanLimitTitle": "Limite scansioni raggiunto: le scansioni vanno all’URL di fallback o a una pagina neutra finché non aumenti o rimuovi il limite",
           "notStarted": "Non ancora iniziato",
-          "notStartedTitle": "Non ancora iniziato: chi scansiona vede una pagina “torna più tardi” fino alla data di inizio"
+          "notStartedTitle": "Non ancora iniziato: chi scansiona vede una pagina “torna più tardi” fino alla data di inizio",
+          "active": "Attivo",
+          "archived": "Archiviato",
+          "disabled": "Disattivato"
         },
         "tagDialogs": {
           "color": "Colore",
@@ -7437,7 +7469,8 @@
             "currentPage": "la pagina attuale",
             "currentPageTitled": "la pagina attuale ({title})",
             "notFoundPage": "una pagina “non trovata”"
-          }
+          },
+          "pageTypeFallback": "Pagina"
         },
         "themeControls": {
           "savedThemes": "Temi salvati",
@@ -7510,7 +7543,10 @@
           "altText": "Testo alternativo",
           "moveUp": "Sposta su",
           "moveDown": "Sposta giù",
-          "remove": "Rimuovi"
+          "remove": "Rimuovi",
+          "imageHint": "Incolla il link a un’immagine JPG, PNG, WebP o SVG.",
+          "altTextHint": "Descrivi l’immagine per chi usa uno screen reader.",
+          "add": "Aggiungi"
         },
         "unpublishedBar": {
           "notLiveYet": "Non ancora online.",
@@ -7661,6 +7697,538 @@
             "forms": "Moduli",
             "commerce": "Menu ed e-commerce",
             "layout": "Layout"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "Titolo sezione",
+            "optionalEGVisitUs": "Facoltativo, es. Vieni a trovarci",
+            "placeName": "Nome del luogo",
+            "optionalEGCaféLuna": "Facoltativo, es. Café Luna",
+            "street": "Via",
+            "city": "Città",
+            "postalCode": "CAP",
+            "stateRegion": "Provincia / regione",
+            "country": "Paese",
+            "note": "Nota",
+            "optionalEGEntranceOn": "Facoltativo, es. ingresso sulla 2ª Strada",
+            "embedsGoogleMapsWhichLoads": "Incorpora Google Maps, che carica contenuti da Google per i visitatori.",
+            "showAMap": "Mostra una mappa",
+            "addsAWazeButtonNext": "Aggiunge un pulsante Waze accanto a Google Maps e Apple Maps.",
+            "wazeButton": "Pulsante Waze"
+          },
+          "appsEditor": {
+            "appName": "Nome app",
+            "description": "Descrizione",
+            "appIcon": "Icona app",
+            "appStoreLink": "Link App Store",
+            "googlePlayLink": "Link Google Play",
+            "shownFirstOnComputersAnd": "Mostrato per primo su computer e altri dispositivi.",
+            "websiteOrWebApp": "Sito web o web app",
+            "websiteButtonLabel": "Etichetta pulsante sito",
+            "openInYourBrowser": "Apri nel tuo browser",
+            "shownFirstOnIphone": "Mostrato per primo su iPhone e iPad.",
+            "shownFirstOnAndroid": "Mostrato per primo su telefoni e tablet Android.",
+            "notAStoreLink": "Questo non sembra un link {host}."
+          },
+          "audioEditor": {
+            "tracks": "Tracce",
+            "title": "Titolo",
+            "optionalEGNewEp": "Facoltativo, es. Nuovo EP",
+            "description": "Descrizione",
+            "optional": "Facoltativo",
+            "coverImage": "Immagine di copertina",
+            "trackTitle": "Titolo traccia",
+            "artist": "Artista",
+            "downloadButton": "Pulsante download"
+          },
+          "buttonEditor": {
+            "label": "Etichetta",
+            "aWebLinkAnEmail": "Un link web, un indirizzo email o un numero di telefono.",
+            "link": "Link",
+            "style": "Stile",
+            "noteUnderTheButton": "Nota sotto il pulsante",
+            "optionalEGOpensIn": "Facoltativo, es. Si apre in Google Maps",
+            "styles": {
+              "filled": "Pieno",
+              "outline": "Contorno",
+              "soft": "Tenue"
+            }
+          },
+          "contactEditor": {
+            "address": "Indirizzo",
+            "photo": "Foto",
+            "optionalWidePhotoAcrossThe": "Foto panoramica facoltativa nella parte alta del biglietto, ad esempio del tuo ufficio o del tuo lavoro.",
+            "coverImage": "Immagine di copertina",
+            "firstName": "Nome",
+            "lastName": "Cognome",
+            "jobTitle": "Ruolo",
+            "company": "Azienda",
+            "bio": "Bio",
+            "addPhone": "Aggiungi telefono",
+            "phones": "Telefoni",
+            "type": "Tipo",
+            "number": "Numero",
+            "reachableOnWhatsapp": "Raggiungibile su WhatsApp",
+            "addEmail": "Aggiungi email",
+            "emails": "Email",
+            "nameExampleCom": "nome@esempio.it",
+            "website": "Sito web",
+            "street": "Via",
+            "city": "Città",
+            "postalCode": "CAP",
+            "stateRegion": "Provincia / regione",
+            "country": "Paese",
+            "visitorsDownloadAVcardVcf": "I visitatori scaricano una vCard (.vcf) con questi dati e la foto.",
+            "saveContactButton": "Pulsante Salva contatto",
+            "shareButton": "Pulsante Condividi",
+            "phoneKinds": {
+              "mobile": "Cellulare",
+              "work": "Lavoro",
+              "home": "Casa",
+              "fax": "Fax",
+              "other": "Altro"
+            },
+            "emailKinds": {
+              "work": "Lavoro",
+              "home": "Personale",
+              "other": "Altro"
+            },
+            "phoneN": "Telefono {n}",
+            "emailN": "Email {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "Pulsante (facoltativo)",
+            "headline": "Titolo",
+            "n20OffYourNextOrder": "20% di sconto sul prossimo ordine",
+            "description": "Descrizione",
+            "couponCode": "Codice coupon",
+            "welcome20": "WELCOME20",
+            "barcode": "Codice a barre",
+            "n12DigitsTheCheckDigit": "12 cifre (la cifra di controllo viene aggiunta) oppure tutte e 13.",
+            "leaveEmptyToEncodeThe": "Lascia vuoto per codificare il codice coupon.",
+            "barcodeValue": "Valore del codice",
+            "validFrom": "Valido dal",
+            "validUntil": "Valido fino al",
+            "termsAndConditions": "Termini e condizioni",
+            "visitorsTapRedeemAtThe": "I visitatori toccano Riscatta alla cassa; i riscatti vengono conteggiati nella schermata Risposte della pagina. Non può impedire che lo stesso codice venga usato su un altro telefono.",
+            "redeemButton": "Pulsante Riscatta",
+            "label": "Etichetta",
+            "shopOnline": "Acquista online",
+            "link": "Link",
+            "none": "Nessuno",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "Titolo",
+            "optional": "Facoltativo",
+            "addDetail": "Aggiungi dettaglio",
+            "label": "Etichetta",
+            "bedrooms": "Camere",
+            "emptyDetailsAreHidden": "I dettagli vuoti sono nascosti",
+            "value": "Valore",
+            "layout": "Layout",
+            "list": "Elenco",
+            "tiles": "Riquadri",
+            "detailN": "Dettaglio {n}"
+          },
+          "dividerEditor": {
+            "line": "Linea",
+            "label": "Etichetta",
+            "optionalEGFollowUs": "Facoltativo, es. Seguici",
+            "solid": "Continua",
+            "dashed": "Tratteggiata",
+            "dotted": "Punteggiata",
+            "ornament": "Ornamento"
+          },
+          "eventEditor": {
+            "useMine": "Usa il mio",
+            "buttonOptional": "Pulsante (facoltativo)",
+            "eventName": "Nome evento",
+            "description": "Descrizione",
+            "allDayEvent": "Evento di un giorno",
+            "starts": "Inizio",
+            "lastDayOptional": "Ultimo giorno (facoltativo)",
+            "optionalDefault1Hour": "Facoltativo (default: 1 ora)",
+            "ends": "Fine",
+            "timesAreShownToVisitors": "Gli orari vengono mostrati ai visitatori in questo fuso orario.",
+            "timeZone": "Fuso orario",
+            "useLocalzone": "Usa {localZone}",
+            "venue": "Luogo",
+            "theGrandHall": "La Sala Grande",
+            "usedForTheMapLink": "Usato per il link alla mappa e per gli eventi del calendario.",
+            "address": "Indirizzo",
+            "n1MainStreetSpringfield": "Via Roma 1, Springfield",
+            "livestreamOrVideoCallIf": "Livestream o videochiamata, se previsti",
+            "onlineLink": "Link online",
+            "organizer": "Organizzatore",
+            "organizerEmail": "Email organizzatore",
+            "organizerWebsite": "Sito dell’organizzatore",
+            "label": "Etichetta",
+            "getTickets": "Acquista i biglietti",
+            "link": "Link",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook e Yahoo",
+            "addToCalendarButton": "Pulsante Aggiungi al calendario"
+          },
+          "fileDownloadEditor": {
+            "files": "File",
+            "title": "Titolo",
+            "optionalEGDownloads": "Facoltativo, es. Download",
+            "description": "Descrizione",
+            "optional": "Facoltativo",
+            "label": "Etichetta",
+            "defaultsToTheFileName": "Di default è il nome del file"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "Le risposte compaiono nella schermata Risposte di questa pagina. Le risposte dei visitatori vengono archiviate con la pagina: chiedi solo ciò che ti serve e spiega come userai i dati di contatto.",
+            "twoOptionsAreTheSame": "Due opzioni sono uguali: rendi ognuna diversa.",
+            "oneOptionPerLineUp": "Un’opzione per riga, fino a {max}.",
+            "options": "Opzioni",
+            "type": "Tipo",
+            "checkboxText": "Testo checkbox",
+            "question": "Domanda",
+            "iAgreeToBeContacted": "Accetto di essere contattato in merito al mio feedback",
+            "whatDidYouThink": "Che cosa ne pensi?",
+            "helpText": "Testo di aiuto",
+            "longAnswer": "Risposta lunga",
+            "maxLength": "Lunghezza max",
+            "placeholder": "Segnaposto",
+            "stars": "Stelle",
+            "labelAt0": "Etichetta a 0",
+            "labelAt10": "Etichetta a 10",
+            "checkboxesInsteadOfASingle": "Checkbox invece di scelta singola",
+            "allowSeveralAnswers": "Consenti più risposte",
+            "required": "Obbligatorio",
+            "title": "Titolo",
+            "intro": "Intro",
+            "addQuestion": "Aggiungi domanda",
+            "questions": "Domande",
+            "buttonLabel": "Etichetta pulsante",
+            "thankYouMessage": "Messaggio di ringraziamento",
+            "npsLowDefault": "Per niente probabile",
+            "npsHighDefault": "Molto probabile",
+            "optionN": "Opzione {n}",
+            "fieldTypes": {
+              "text": "Testo",
+              "email": "Email",
+              "phone": "Telefono",
+              "stars": "Valutazione a stelle",
+              "nps": "NPS (0–10)",
+              "choice": "Scelta",
+              "consent": "Casella"
+            }
+          },
+          "galleryEditor": {
+            "photos": "Foto",
+            "title": "Titolo",
+            "optional": "Facoltativo",
+            "description": "Descrizione",
+            "describeThePhotoForPeople": "Descrivi la foto per chi usa lo screen reader.",
+            "altText": "Testo alt",
+            "caption": "Didascalia",
+            "optionalShownFullScreen": "Facoltativa, mostrata a schermo intero",
+            "columns": "Colonne",
+            "shape": "Forma",
+            "squareTiles": "Riquadri quadrati",
+            "original": "Originale"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "Aggiungi un’immagine di copertina per usare questo layout.",
+            "layout": "Layout",
+            "optionalLikeEst2014Brooklyn": "Facoltativo, ad esempio Dal 2014 · Brooklyn.",
+            "smallLineAboveTheTitle": "Riga piccola sopra il titolo",
+            "nameOrTitle": "Nome o titolo",
+            "titleSize": "Dimensione titolo",
+            "bio": "Bio",
+            "photoOrLogo": "Foto o logo",
+            "photoShape": "Forma della foto",
+            "coverImage": "Immagine di copertina",
+            "alignment": "Allineamento",
+            "regular": "Normale",
+            "large": "Grande",
+            "extraLarge": "Molto grande",
+            "circle": "Cerchio",
+            "rounded": "Arrotondata",
+            "square": "Quadrata",
+            "center": "Centro",
+            "left": "Sinistra",
+            "layouts": {
+              "stack": "In colonna",
+              "hero": "Foto con testo sopra",
+              "banner": "Banner con foto sovrapposta",
+              "split": "Foto accanto al testo"
+            },
+            "coverHints": {
+              "stack": "Banner largo mostrato sopra la foto (3:1).",
+              "hero": "Riempie la parte alta della pagina con il tuo testo sopra. Funziona meglio una foto verticale o quadrata.",
+              "banner": "Mostrato a tutta larghezza in alto, con una dissolvenza verso la pagina.",
+              "split": "Banner largo mostrato sopra la foto (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "Mio",
+            "closed": "Chiuso",
+            "to": "alle",
+            "addHours": "Aggiungi orari",
+            "title": "Titolo",
+            "usedForTheOpenNow": "Usato per il badge Aperto ora. Lascia vuoto per nasconderlo.",
+            "timeZone": "Fuso orario",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "Usa il mio fuso orario",
+            "openOnName": "Aperto: {name}",
+            "copyHoursFromValue": "Copia orari da {value}",
+            "sameAsTheDayBefore": "Come il giorno prima",
+            "nameOpens": "{name} apre",
+            "nameCloses": "{name} chiude",
+            "removeTheseHours": "Rimuovi questi orari",
+            "note": "Nota",
+            "optionalEGClosedOn": "Facoltativo, es. Chiuso nei giorni festivi"
+          },
+          "imageEditor": {
+            "image": "Immagine",
+            "caption": "Didascalia",
+            "optional": "Facoltativo",
+            "optionalOpenAPageWhen": "Facoltativo: apri una pagina quando si tocca l’immagine.",
+            "link": "Link",
+            "shape": "Forma",
+            "roundedCorners": "Angoli arrotondati",
+            "original": "Originale"
+          },
+          "linksEditor": {
+            "sectionTitle": "Titolo sezione",
+            "optional": "Facoltativo",
+            "addLink": "Aggiungi link",
+            "label": "Etichetta",
+            "link": "Link",
+            "description": "Descrizione",
+            "theTilesPicturePortrait4": "L’immagine del riquadro (verticale 4:5; ampia 2:1 se in evidenza).",
+            "optionalSquareImageShownAt": "Immagine quadrata facoltativa mostrata all’inizio del pulsante.",
+            "thumbnail": "Miniatura",
+            "highlightThisLink": "Metti in evidenza il link",
+            "layout": "Layout",
+            "tileStyle": "Stile riquadri",
+            "buttonStyle": "Stile pulsanti",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp e altri siti noti mostrano la loro icona.",
+            "showSiteIcons": "Mostra icone dei siti",
+            "list": "Elenco",
+            "gridOfTiles": "Griglia di riquadri",
+            "plain": "Semplice",
+            "rows": "Righe",
+            "imageAndLabelNoCard": "Immagine ed etichetta, senza card",
+            "thinLinesBetweenLinksNo": "Linee sottili tra i link, senza pulsanti",
+            "linkN": "Link {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "Foto, badge, info dietetiche e allergeni",
+            "enterANumberLike12": "Inserisci un numero, ad esempio 12.50",
+            "leaveEmptyToHideThe": "Lascia vuoto per nascondere il prezzo",
+            "price": "Prezzo",
+            "name": "Nome",
+            "margheritaPizza": "Pizza Margherita",
+            "description": "Descrizione",
+            "afterThePrice": "Dopo il prezzo",
+            "priceNote": "Nota sul prezzo",
+            "perGlass": "al bicchiere",
+            "staysOnTheMenuMarked": "Resta nel menu, segnato come esaurito",
+            "soldOut": "Esaurito",
+            "photo": "Foto",
+            "badge": "Etichetta",
+            "chefsPick": "Scelta dello chef",
+            "dietary": "Dieta",
+            "allergens": "Allergeni",
+            "title": "Titolo",
+            "menu": "Menu",
+            "currency": "Valuta",
+            "style": "Stile",
+            "shortcutChipsAtTheTop": "Scorciatoie in alto quando il menu ha 2 o più sezioni",
+            "sectionShortcuts": "Scorciatoie alle sezioni",
+            "addSection": "Aggiungi sezione",
+            "sections": "Sezioni",
+            "sectionName": "Nome della sezione",
+            "mains": "Secondi",
+            "sectionDescription": "Descrizione della sezione",
+            "addItem": "Aggiungi piatto",
+            "items": "Piatti",
+            "allergenNoticeServiceChargeOpening": "Avviso allergeni, coperto, orari di apertura…",
+            "footnote": "Nota a piè di pagina",
+            "cards": "Schede",
+            "classic": "Classico",
+            "likeAPrintedMenuWith": "Come un menu stampato, con i puntini fino al prezzo",
+            "sectionN": "Sezione {n}",
+            "itemN": "Piatto {n}"
+          },
+          "menuWifiEditor": {
+            "title": "Titolo",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "Nome della rete (SSID)",
+            "security": "Sicurezza",
+            "anyoneWhoOpensThisPage": "Chiunque apra questa pagina può vedere la password.",
+            "password": "Password",
+            "theNetworkDoesntBroadcastIts": "La rete non trasmette il proprio nome",
+            "hiddenNetwork": "Rete nascosta",
+            "note": "Nota",
+            "askStaffIfYouCant": "Chiedi al personale se non riesci a connetterti",
+            "showsWpaOrWepFor": "Mostra WPA o WEP, per gli ospiti che aggiungono la rete a mano",
+            "showTheSecurityType": "Mostra il tipo di sicurezza",
+            "shortStepsForIphoneAnd": "Brevi passaggi per iPhone e Android, nella lingua di ogni visitatore",
+            "showHowToJoin": "Mostra come connettersi",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "Nessuna"
+          },
+          "paymentEditor": {
+            "heading": "Titolo",
+            "optionalEGWaysTo": "Facoltativo, es. Come pagare",
+            "buttonsSay": "I pulsanti dicono",
+            "addPaymentMethod": "Aggiungi metodo di pagamento",
+            "method": "Metodo",
+            "yourPageInThePayment": "La tua pagina nell’app di pagamento. Lascia vuoto per mostrare solo i dettagli.",
+            "paymentLink": "Link di pagamento",
+            "onePerLineLabelValue": "Uno per riga. Le righe \"Etichetta: valore\" mostrano l’etichetta e copiano il valore.",
+            "detailsToCopy": "Dati da copiare",
+            "nameShown": "Nome mostrato",
+            "note": "Nota",
+            "optional": "Facoltativo",
+            "shownUnderTheMethodsFor": "Mostrata sotto i metodi, ad esempio per cosa servono i soldi.",
+            "typeNames": {
+              "bank": "Bonifico bancario",
+              "other": "Altro"
+            },
+            "actionOptions": {
+              "pay": "Paga con…",
+              "donate": "Dona con…",
+              "tip": "Mancia con…"
+            }
+          },
+          "pdfEditor": {
+            "title": "Titolo",
+            "optionalEGOurMenu": "Facoltativo, es. Il nostro menu",
+            "description": "Descrizione",
+            "optional": "Facoltativo",
+            "buttonText": "Testo del pulsante",
+            "openPdf": "Apri PDF",
+            "onlyPdfsUploadedToQrdx": "Nella pagina compaiono solo i PDF caricati su QRdx. I link ad altri siti si aprono con il pulsante.",
+            "shownOnTabletsAndComputers": "Mostrato su tablet e computer. Sugli smartphone il PDF si apre a schermo intero.",
+            "showThePdfOnThe": "Mostra il PDF nella pagina",
+            "downloadButton": "Pulsante di download"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "Qui il QR code di questa pagina usa il suo link breve: i GTIN aprono solo pagine sul tuo dominio, così nessuno può rivendicare il prodotto di un altro marchio.",
+            "addTheProductsGtinAnd": "Aggiungi il GTIN del prodotto e, dopo la pubblicazione, https://{customDomain}/01/&lt;GTIN&gt; aprirà questa pagina.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "Apre questa pagina dopo la pubblicazione e conta come una scansione del suo codice. Usa questo link come contenuto del QR code sulla confezione.",
+            "nutrition": "Valori nutrizionali",
+            "copyGs1DigitalLink": "Copia GS1 Digital Link",
+            "heading": "Titolo",
+            "optionalEGAboutThis": "Facoltativo, es. Informazioni sul prodotto",
+            "theNumberUnderTheProducts": "Il numero sotto il codice a barre del prodotto: 8, 12, 13 o 14 cifre.",
+            "gtinBarcodeNumber": "GTIN (numero del codice a barre)",
+            "optional": "Facoltativo",
+            "showTheGtinOnThe": "Mostra il GTIN nella pagina",
+            "addCertification": "Aggiungi certificazione",
+            "certificationsAndLabels": "Certificazioni ed etichette",
+            "label": "Etichetta",
+            "certifiedOrganic": "Biologico certificato",
+            "lineBreaksAreKept": "Gli a capo vengono mantenuti.",
+            "ingredientsOrMaterials": "Ingredienti o materiali",
+            "containsAllergens": "Contiene allergeni",
+            "allergenNote": "Nota allergeni",
+            "mayContainTracesOfPeanuts": "Può contenere tracce di arachidi",
+            "valuesAre": "I valori sono",
+            "per100G": "Per 100 g",
+            "addNutrient": "Aggiungi nutriente",
+            "nutrient": "Nutriente",
+            "protein": "Proteine",
+            "amount": "Quantità",
+            "indentUnderTheRowAbove": "Rientra sotto la riga sopra",
+            "addSection": "Aggiungi sezione",
+            "moreInformationOpensOnTap": "Maggiori informazioni (si apre al tocco)",
+            "title": "Titolo",
+            "careRecyclingOrigin": "Cura, riciclo, origine...",
+            "text": "Testo",
+            "moveTheCodeToA": " Sposta il codice su un dominio personalizzato per aprire la pagina anche da un GS1 Digital Link (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "GS1 Digital Link copiato",
+            "certificationN": "Certificazione {n}",
+            "nutrientN": "Nutriente {n}",
+            "sectionN": "Sezione {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "Mostrato a ogni visitatore. I siti di recensioni, Google incluso, non consentono di mostrare i link alle recensioni solo a chi ti ha dato una valutazione alta.",
+            "title": "Titolo",
+            "text": "Testo",
+            "addReviewSite": "Aggiungi sito",
+            "reviewSites": "Siti di recensioni",
+            "site": "Sito",
+            "reviewLink": "Link recensione",
+            "buttonText": "Testo pulsante",
+            "reviewUsOnGoogle": "Recensiscici su Google",
+            "platformOther": "Altro",
+            "reviewSite": "Sito recensioni",
+            "platformHints": {
+              "google": "In Google Business Profile scegli \"Chiedi recensioni\" e copia il link.",
+              "tripadvisor": "Il tuo link \"Scrivi una recensione\" di Tripadvisor.",
+              "yelp": "La tua pagina aziendale su Yelp o il suo link \"Scrivi una recensione\".",
+              "facebook": "La scheda Recensioni della tua pagina Facebook.",
+              "trustpilot": "La tua pagina di recensione su Trustpilot (trustpilot.com/evaluate/…).",
+              "other": "Qualsiasi pagina dove i clienti possono lasciare una recensione."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "Aggiungi profilo",
+            "network": "Rete",
+            "profileLink": "Link al profilo",
+            "handle": "Username",
+            "yourname": "@tuonome",
+            "style": "Stile",
+            "icons": "Icone",
+            "buttons": "Pulsanti",
+            "list": "Elenco"
+          },
+          "spacerEditor": {
+            "height": "Altezza"
+          },
+          "textEditor": {
+            "heading": "Titolo",
+            "lineBreaksAreKept": "Le interruzioni di riga vengono mantenute.",
+            "text": "Testo",
+            "alignment": "Allineamento",
+            "size": "Dimensione",
+            "showOnACard": "Mostra su una scheda",
+            "left": "Sinistra",
+            "center": "Centro"
+          },
+          "timelineEditor": {
+            "heading": "Titolo",
+            "optionalEGExperience": "Facoltativo, es. Esperienza",
+            "addEntry": "Aggiungi voce",
+            "when": "Quando",
+            "n2021NowOr400": "2021 – oggi, oppure 4:00 pm",
+            "title": "Titolo",
+            "seniorDesignerOrCeremony": "Senior designer o Cerimonia",
+            "where": "Dove",
+            "optionalACompanyASchool": "Facoltativo: un’azienda, una scuola, una sala",
+            "note": "Nota",
+            "optional": "Facoltativo",
+            "entryN": "Voce {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "Incolla il link da YouTube, Vimeo o Loom. Il video si carica solo quando un visitatore tocca play.",
+            "videoLink": "Link del video",
+            "title": "Titolo",
+            "optional": "Facoltativo",
+            "shape": "Forma"
+          },
+          "videoFileEditor": {
+            "video": "Video",
+            "uploadsPlayEverywhereAsMp4": "I caricamenti vengono riprodotti ovunque come MP4 (H.264). Per YouTube, Vimeo o Loom usa il blocco Video.",
+            "posterImage": "Immagine di copertina",
+            "title": "Titolo",
+            "optional": "Facoltativo",
+            "description": "Descrizione",
+            "shape": "Forma",
+            "playsMutedOnALoop": "Parte senza audio e in loop appena la pagina si apre.",
+            "autoplay": "Riproduzione automatica",
+            "notAVideoFile": "Questa è una pagina video, non un file video. Usa il blocco Video per YouTube, Vimeo o Loom."
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "Landing page",
           "scan": "scansione",
           "scans": "scansioni",
-          "usedOfLimit": "{used} di {limit}"
+          "usedOfLimit": "{used} di {limit}",
+          "statuses": {
+            "paused": "In pausa",
+            "archived": "Archiviato",
+            "disabled": "Disattivato"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "Nuovo codice dinamico"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "Consegnato: HTTP {status, number} in {durationMs, number} ms",
           "notDeliveredError": "Non consegnato: {error}",
           "endpointDeleted": "Endpoint eliminato"
+        },
+        "deliveryStatus": {
+          "pending": "In attesa",
+          "succeeded": "Consegnato",
+          "failed": "Non riuscito"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "Pagina {page, number} di {pageCount, number}",
         "newer": "Più recenti",
         "older": "Meno recenti"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {# giorno} other {# giorni}}",
+        "rangeYears": "{years, plural, one {# anno} other {# anni}}",
+        "lastDaysUtc": "Ultimi {days, number} giorni (UTC)",
+        "lastYearsUtc": "{years, plural, one {Ultimo anno (UTC)} other {Ultimi # anni (UTC)}}",
+        "allCodesLastDays": "Tutti i codici, ultimi {days, number} giorni",
+        "allCodesLastYears": "{years, plural, one {Tutti i codici, ultimo anno} other {Tutti i codici, ultimi # anni}}",
+        "allCodesPerDayLastDays": "Tutti i codici, al giorno, ultimi {days, number} giorni (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {Tutti i codici, al giorno, ultimo anno (UTC)} other {Tutti i codici, al giorno, ultimi # anni (UTC)}}",
+        "sinceTheCodeWasCreated": "Dalla creazione del codice",
+        "sinceEachCodeWasCreated": "Dalla creazione di ogni codice",
+        "eachVisitorCountsOncePerDay": "Ogni visitatore conta una volta al giorno",
+        "directNoReferrer": "Diretto (nessun referrer)",
+        "devices": {
+          "mobile": "Mobile",
+          "tablet": "Tablet",
+          "desktop": "Desktop",
+          "other": "Altro"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "Troppe richieste",
         "thisPageWasOpenedALot": "Questa pagina è stata aperta molte volte in poco tempo. Riprova tra un minuto.",
         "notFound": "Non trovato",
-        "scanAnalytics": "{name}: analisi scansioni"
+        "scanAnalytics": "{name}: analisi scansioni",
+        "brandedTitle": "{brand} · Report scansioni di {name}",
+        "brandedDescription": "Scansioni di {name}, preparate per {brand}."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "Profilo",
+        "consent": "Leggere il tuo profilo (nome, email e avatar)"
+      },
+      "themesRead": {
+        "label": "Temi",
+        "consent": "Leggere i tuoi temi QR salvati"
+      },
+      "codesRead": {
+        "label": "Leggere i codici",
+        "consent": "Leggere i tuoi QR code dinamici e le relative statistiche di scansione"
+      },
+      "codesWrite": {
+        "label": "Gestire i codici",
+        "consent": "Creare, modificare ed eliminare i tuoi QR code dinamici, segnalare le conversioni e gestire le iscrizioni ai webhook"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "Vedere i codici",
+          "consent": "Vedere i tuoi QR code dinamici, dove portano e quanto spesso vengono scansionati"
+        },
+        "codesWrite": {
+          "label": "Creare e modificare codici",
+          "consent": "Creare QR code dinamici nel tuo workspace e cambiare la destinazione dei tuoi codici"
+        }
+      },
+      "fullAccess": "Accesso completo",
+      "readOnly": "Sola lettura"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "Designer",
       "title": "Crea un QR code personalizzato",
       "description": "Logo, colori, sfumature, motivi dei punti e cornici. Scarica in PNG, SVG, PDF, EPS o TIFF."
+    },
+    "statsReport": {
+      "scanReport": "Report scansioni",
+      "scansOverTimePlacesAndDevices": "Scansioni nel tempo, luoghi e dispositivi",
+      "madeWithQrdx": "Creato con QRdx"
     }
   }
 }

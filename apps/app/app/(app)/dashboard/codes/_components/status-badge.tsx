@@ -4,12 +4,6 @@ import { useTranslations } from "next-intl";
 import type { QrCodeStatus } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import type { EndedState } from "@/lib/redirect/lifecycle";
 
-const LABELS: Record<QrCodeStatus, string> = {
-  active: "Active",
-  archived: "Archived",
-  disabled: "Disabled",
-};
-
 /**
  * A code's state in a word or two. An active code can be several things at
  * once (frozen over a Free limit, paused, expired), and each is said, since
@@ -55,7 +49,7 @@ export function StatusBadge({
         }
         variant={status === "disabled" ? "destructive" : "outline"}
       >
-        {LABELS[status]}
+        {t(status)}
       </Badge>
     );
   }
@@ -73,7 +67,7 @@ export function StatusBadge({
     states.push({ key: "notStarted", title: t("notStartedTitle") });
   }
   if (states.length === 0)
-    return <Badge variant="secondary">{LABELS.active}</Badge>;
+    return <Badge variant="secondary">{t("active")}</Badge>;
   return (
     <>
       {states.map((state) => (

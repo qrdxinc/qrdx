@@ -30,7 +30,7 @@ import { SettingsHeader } from "@/app/(app)/settings/components/settings-header"
 import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { isFeatureAvailable } from "@/lib/feature-availability";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import {
   can,
   forbiddenMessage,
@@ -89,6 +89,7 @@ async function loadSsoRejoinDomains(organizationId: string) {
 
 /** The workspace's members, invitations and seats. */
 export default async function TeamPage() {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.settings.team.page");
   const scope = await requireDashboardScope();
   const canManage = can(scope.role, "members.manage");
@@ -143,7 +144,7 @@ export default async function TeamPage() {
                     <div className="text-muted-foreground text-xs">
                       {t("valueExpiresExpiresat", {
                         value: TEAM_ROLE_LABELS[invite.role],
-                        expiresAt: formatUtcDateTime(invite.expiresAt),
+                        expiresAt: formatUtcDateTime(invite.expiresAt, locale),
                       })}
                     </div>
                   </div>

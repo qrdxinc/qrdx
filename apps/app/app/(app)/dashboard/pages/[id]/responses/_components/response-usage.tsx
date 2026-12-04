@@ -3,15 +3,16 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { Progress } from "@repo/design-system/components/ui/progress";
 import { Diamonds as Gem } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 
-const dayFormat = new Intl.DateTimeFormat("en-US", {
+const DAY_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
   month: "short",
   day: "numeric",
   timeZone: "UTC",
-});
+};
 
 /** This month's responses against the plan's monthly limit. */
 export function ResponseUsage({
@@ -27,11 +28,14 @@ export function ResponseUsage({
   /** ISO date the count starts over */
   resetsAt: string;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.pages.responses.responseUsage");
   const openGetProDialog = useGetProDialogStore(
     (state) => state.openGetProDialog,
   );
-  const resets = dayFormat.format(new Date(resetsAt));
+  const resets = dateTimeFormat(locale, DAY_FORMAT_OPTIONS).format(
+    new Date(resetsAt),
+  );
 
   if (limit === null) {
     return (

@@ -8,8 +8,8 @@ import {
   scopeWhere,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { PageSection } from "@/components/app-shell/page-section";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
-import { getTemplate } from "@/lib/landing/templates";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { pageTypeName } from "@/lib/landing/page-type-name";
 import { can } from "@/lib/permissions";
 import { requestWorkspaceSlug } from "@/lib/scope";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
@@ -45,7 +45,7 @@ export async function LandingPagePanel({ codeId }: { codeId: string }) {
     );
   }
 
-  const label = getTemplate(row.type ?? "")?.label ?? "Page";
+  const label = await pageTypeName(row.type, await getAppLocale());
   return (
     <PageSection
       action={

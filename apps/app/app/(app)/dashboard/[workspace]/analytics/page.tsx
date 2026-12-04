@@ -11,6 +11,7 @@ import { Lock } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/app/(app)/dashboard/_components/page-header";
+import { scanLabels } from "@/app/(app)/dashboard/_lib/scan-labels";
 import { CompareChart } from "@/app/(app)/dashboard/analytics/_components/charts";
 import { ComparePicker } from "@/app/(app)/dashboard/analytics/_components/compare-picker";
 import { TimeZoneSwitch } from "@/app/(app)/dashboard/analytics/_components/time-zone-switch";
@@ -61,10 +62,10 @@ import { ConversionsSummary } from "@/ee/conversions/analytics-cards";
 import { getConversionSummary } from "@/ee/conversions/queries";
 import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { pricingHref } from "@/lib/checkout-surface";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { can } from "@/lib/permissions";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
-import { seriesDates } from "@/lib/scan-ranges";
+import { scanRangeLength, seriesDates } from "@/lib/scan-ranges";
 import {
   ALL_TIME_RANGE,
   getLanguageBreakdown,
@@ -77,7 +78,6 @@ import {
   SCAN_RANGES,
   type ScanRange,
   scanRangeDays,
-  scanRangeLabel,
   seriesInterval,
 } from "@/lib/scans";
 import { workspaceHref } from "@/lib/workspace-paths";
@@ -96,23 +96,6 @@ type Query = Record<string, string | string[] | undefined>;
 
 const first = (value: string | string[] | undefined) =>
   Array.isArray(value) ? value[0] : value;
-
-const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-
-function countryName(code: string): string {
-  try {
-    return regionNames.of(code) ?? code;
-  } catch {
-    return code;
-  }
-}
-
-const DEVICE_LABELS: Record<string, string> = {
-  mobile: "Mobile",
-  tablet: "Tablet",
-  desktop: "Desktop",
-  other: "Other",
-};
 
 async function settle<T>(promise: Promise<T>): Promise<T | null> {
   try {
@@ -153,6 +136,7 @@ export default async function AnalyticsPage({
   params: Promise<{ workspace: string }>;
   searchParams: Promise<Query>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.analytics.page");
   const scope = await requireDashboardScope();
   const [query, { workspace }] = await Promise.all([searchParams, routeParams]);
@@ -177,7 +161,7 @@ export default async function AnalyticsPage({
   );
   const from = rangeStart(days);
   const interval = seriesInterval(days);
-  const since = formatDate(from);
+  const since = formatDate(from, locale);
   const timeZone = normalizeTimeZone(first(query.tz));
   const requested = parseCompare(first(query.compare));
 
@@ -214,10 +198,14 @@ export default async function AnalyticsPage({
     compared.map((option) => [option.id, codeLabel(option)]),
   );
   const dates = seriesDates(from, days, interval);
-  const rangeLabel = (key: ScanRange) =>
-    key === ALL_TIME_RANGE ? t("allTime") : scanRangeLabel(key);
-  // "30 days", "year", "3 years": the copy reads "last …".
-  const lastRange = scanRangeLabel(range).replace(/^1 /, "");
+  const labels = await scanLabels(locale);
+  const rangeLabel = (key: ScanRange) => labels.range(key, t("allTime"));
+  // "Last 30 days", "Last year", "Last 3 years": whole sentences per unit.
+  const length = scanRangeLength(range) ?? { days };
+  const lastRangeText = (
+    days: "lastDaysUtc" | "allCodesLastDays" | "allCodesPerDayLastDays",
+    years: "lastYearsUtc" | "allCodesLastYears" | "allCodesPerDayLastYears",
+  ) => ("years" in length ? labels.t(years, length) : labels.t(days, length));
 
   const header = (
     <PageHeader
@@ -309,26 +297,26 @@ export default async function AnalyticsPage({
       <div className={METRIC_STRIP}>
         <Metric
           label={t("dynamicCodes")}
-          value={formatNumber(overview.codes)}
+          value={formatNumber(overview.codes, locale)}
         />
         <Metric
-          hint="Since each code was created"
+          hint={labels.t("sinceEachCodeWasCreated")}
           label={t("totalScans")}
-          value={formatNumber(overview.allTimeScans)}
+          value={formatNumber(overview.allTimeScans, locale)}
         />
         <Metric
           hint={
             allTime
               ? t("sinceDateUtc", { date: since })
-              : `Last ${lastRange} (UTC)`
+              : lastRangeText("lastDaysUtc", "lastYearsUtc")
           }
           label={t("scansInRange")}
-          value={formatNumber(overview.total)}
+          value={formatNumber(overview.total, locale)}
         />
         <Metric
-          hint="Each visitor counts once per day"
+          hint={labels.t("eachVisitorCountsOncePerDay")}
           label={t("uniqueVisitors")}
-          value={formatNumber(overview.unique)}
+          value={formatNumber(overview.unique, locale)}
         />
       </div>
 
@@ -337,7 +325,7 @@ export default async function AnalyticsPage({
         description={
           allTime
             ? t("allCodesSince", { date: since })
-            : t("allCodesLastValue", { value: lastRange })
+            : lastRangeText("allCodesLastDays", "allCodesLastYears")
         }
         sources={overview.sources}
       />
@@ -346,7 +334,7 @@ export default async function AnalyticsPage({
         description={
           allTime
             ? t("allCodesPerIntervalSince", { interval, date: since })
-            : t("allCodesPerDayLast", { value: lastRange })
+            : lastRangeText("allCodesPerDayLastDays", "allCodesPerDayLastYears")
         }
         title={t("scansOverTime")}
       >
@@ -374,7 +362,7 @@ export default async function AnalyticsPage({
                       {codeLabel(code)}
                     </Link>
                     <span className="text-muted-foreground shrink-0 tabular-nums">
-                      {formatNumber(code.scans)}
+                      {formatNumber(code.scans, locale)}
                     </span>
                   </li>
                 ))}
@@ -383,16 +371,12 @@ export default async function AnalyticsPage({
           </div>
         </PageSection>
         <BreakdownCard
-          items={toItems(overview.countries, countryMark, countryName)}
+          items={toItems(overview.countries, countryMark, labels.country)}
           title={t("topCountries")}
           total={overview.total}
         />
         <BreakdownCard
-          items={toItems(
-            overview.devices,
-            deviceMark,
-            (value) => DEVICE_LABELS[value] ?? value,
-          )}
+          items={toItems(overview.devices, deviceMark, labels.device)}
           title={t("devices")}
           total={overview.total}
         />
@@ -463,8 +447,8 @@ export default async function AnalyticsPage({
                       </Link>
                       <p className="text-muted-foreground shrink-0 tabular-nums">
                         {t("valueScansValue2Unique", {
-                          value: formatNumber(totals?.scans ?? 0),
-                          value2: formatNumber(totals?.unique ?? 0),
+                          value: formatNumber(totals?.scans ?? 0, locale),
+                          value2: formatNumber(totals?.unique ?? 0, locale),
                         })}
                       </p>
                     </li>

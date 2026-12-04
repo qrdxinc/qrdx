@@ -60,7 +60,7 @@ import {
   listPageTypes,
 } from "@/app/(app)/dashboard/pages/_lib/landing-pages";
 import { CopyButton } from "@/components/copy-button";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { getTemplate } from "@/lib/landing/templates";
 import { loadPage } from "@/lib/paging";
 import { can } from "@/lib/permissions";
@@ -87,6 +87,7 @@ export default async function PagesPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.pages.page");
   const tp = await getAppTranslations("app.dashboard.paging");
   const [scope, slug, cookieStore] = await Promise.all([
@@ -165,7 +166,7 @@ export default async function PagesPage({
     };
   });
   const scansLabel = (scans: number) =>
-    `${formatNumber(scans)} ${scans === 1 ? "scan" : "scans"}`;
+    `${formatNumber(scans, locale)} ${scans === 1 ? "scan" : "scans"}`;
 
   return (
     <ListDisplayProvider initial={display} list="pages" refresh>
@@ -176,7 +177,7 @@ export default async function PagesPage({
               {t("allPages")}
             </h1>
             <span className="text-muted-foreground hidden shrink-0 text-sm tabular-nums sm:inline">
-              {formatNumber(usage.used)}{" "}
+              {formatNumber(usage.used, locale)}{" "}
               {usage.used === 1 ? t("page2") : t("pages2")}
             </span>
           </div>
@@ -289,7 +290,7 @@ export default async function PagesPage({
                         </div>
                         <span className="text-muted-foreground hidden shrink-0 text-xs whitespace-nowrap md:inline">
                           {t("updatedUpdatedat", {
-                            updatedAt: formatDate(row.page.updatedAt),
+                            updatedAt: formatDate(row.page.updatedAt, locale),
                           })}
                         </span>
                         {row.isForm && (
@@ -317,7 +318,7 @@ export default async function PagesPage({
                             {scansLabel(row.scans)}
                           </span>
                           <span className="sm:hidden">
-                            {formatNumber(row.scans)}
+                            {formatNumber(row.scans, locale)}
                           </span>
                         </span>
                         <PageActions
@@ -386,10 +387,10 @@ export default async function PagesPage({
                               {row.template?.label ?? row.page.type}
                             </TableCell>
                             <TableCell className="text-end tabular-nums">
-                              {formatNumber(row.scans)}
+                              {formatNumber(row.scans, locale)}
                             </TableCell>
                             <TableCell className="text-muted-foreground hidden whitespace-nowrap sm:table-cell">
-                              {formatDate(row.page.updatedAt)}
+                              {formatDate(row.page.updatedAt, locale)}
                             </TableCell>
                             <TableCell className="text-end">
                               <PageActions
@@ -424,7 +425,7 @@ export default async function PagesPage({
               summary={t("pagePageOfPagecountTotal", {
                 page,
                 pageCount,
-                total: formatNumber(total),
+                total: formatNumber(total, locale),
               })}
             />
           </div>

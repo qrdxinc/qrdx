@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import {
   ChoiceField,
@@ -9,36 +10,37 @@ import type { BlockEditorProps } from "../registry";
 import type { WifiProps } from "./menu-wifi";
 
 export function WifiEditor({ value, onChange }: BlockEditorProps<WifiProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.menuWifiEditor");
   const set = (patch: Partial<WifiProps>) => onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={60}
         onChange={(title) => set({ title })}
-        placeholder="Wi-Fi"
+        placeholder={t("wiFi")}
         value={value.title}
       />
       <TextField
-        label="Network name (SSID)"
+        label={t("networkNameSsid")}
         maxLength={32}
         onChange={(ssid) => set({ ssid })}
         value={value.ssid}
       />
       <ChoiceField
-        label="Security"
+        label={t("security")}
         onChange={(security) => set({ security })}
         options={[
-          { value: "WPA", label: "WPA/WPA2/WPA3" },
+          { value: "WPA", label: t("wpaWpa2Wpa3") },
           { value: "WEP", label: "WEP" },
-          { value: "nopass", label: "None" },
+          { value: "nopass", label: t("none") },
         ]}
         value={value.security}
       />
       {value.security !== "nopass" && (
         <TextField
-          hint="Anyone who opens this page can see the password."
-          label="Password"
+          hint={t("anyoneWhoOpensThisPage")}
+          label={t("password")}
           maxLength={63}
           onChange={(password) => set({ password })}
           value={value.password}
@@ -46,27 +48,27 @@ export function WifiEditor({ value, onChange }: BlockEditorProps<WifiProps>) {
       )}
       <SwitchField
         checked={value.hidden}
-        hint="The network doesn't broadcast its name"
-        label="Hidden network"
+        hint={t("theNetworkDoesntBroadcastIts")}
+        label={t("hiddenNetwork")}
         onChange={(hidden) => set({ hidden })}
       />
       <TextField
-        label="Note"
+        label={t("note")}
         maxLength={160}
         onChange={(note) => set({ note })}
-        placeholder="Ask staff if you can't connect"
+        placeholder={t("askStaffIfYouCant")}
         value={value.note}
       />
       <SwitchField
         checked={value.showSecurity}
-        hint="Shows WPA or WEP, for guests who add the network by hand"
-        label="Show the security type"
+        hint={t("showsWpaOrWepFor")}
+        label={t("showTheSecurityType")}
         onChange={(showSecurity) => set({ showSecurity })}
       />
       <SwitchField
         checked={value.showSteps}
-        hint="Short steps for iPhone and Android, in each visitor's language"
-        label="Show how to join"
+        hint={t("shortStepsForIphoneAnd")}
+        label={t("showHowToJoin")}
         onChange={(showSteps) => set({ showSteps })}
       />
     </div>

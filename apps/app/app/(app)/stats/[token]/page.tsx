@@ -88,12 +88,17 @@ export async function generateMetadata({
   const host = isCustomDomainRequest(requestHeaders)
     ? requestHostname(requestHeaders.get("host"))
     : null;
-  const path = `${publicStatsPath(token)}/og`;
+  // The card in the reader's language too (ee/client-portal/stats-og.tsx).
+  const path = `${publicStatsPath(token)}/og?lang=${locale}`;
+  const brand = stats.brand.name;
   return {
     ...NO_INDEX,
     ...brandedStatsMetadata(
       stats,
-      name,
+      {
+        title: t("brandedTitle", { brand, name }),
+        description: t("brandedDescription", { brand, name }),
+      },
       host ? `https://${host}${path}` : path,
     ),
   };

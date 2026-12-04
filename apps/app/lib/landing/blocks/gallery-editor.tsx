@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { newItemId } from "@/components/landing/block-kit";
 import { ChoiceField, TextField } from "@/components/landing/editor/fields";
@@ -15,28 +16,29 @@ export function GalleryEditor({
   onChange,
   context,
 }: BlockEditorProps<GalleryBlockProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.galleryEditor");
   const set = (patch: Partial<GalleryBlockProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         value={value.title}
       />
       <TextField
-        label="Description"
+        label={t("description")}
         maxLength={500}
         multiline
         onChange={(description) => set({ description })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         rows={2}
         value={value.description}
       />
       <div className="space-y-1.5">
-        <p className="font-medium text-xs">Photos</p>
+        <p className="font-medium text-xs">{t("photos")}</p>
         <SourceListEditor<GalleryImage>
           createItem={(source) => ({
             id: newItemId(),
@@ -53,17 +55,17 @@ export function GalleryEditor({
           renderItem={(image, update) => (
             <div className="grid gap-3">
               <TextField
-                hint="Describe the photo for people using screen readers."
-                label="Alt text"
+                hint={t("describeThePhotoForPeople")}
+                label={t("altText")}
                 maxLength={200}
                 onChange={(alt) => update({ alt })}
                 value={image.alt}
               />
               <TextField
-                label="Caption"
+                label={t("caption")}
                 maxLength={200}
                 onChange={(caption) => update({ caption })}
-                placeholder="Optional, shown full screen"
+                placeholder={t("optionalShownFullScreen")}
                 value={image.caption}
               />
             </div>
@@ -72,7 +74,7 @@ export function GalleryEditor({
         />
       </div>
       <ChoiceField
-        label="Columns"
+        label={t("columns")}
         onChange={(columns) => set({ columns })}
         options={[
           { value: "1", label: "1" },
@@ -82,11 +84,11 @@ export function GalleryEditor({
         value={value.columns}
       />
       <ChoiceField
-        label="Shape"
+        label={t("shape")}
         onChange={(shape) => set({ shape })}
         options={[
-          { value: "square", label: "Square tiles" },
-          { value: "original", label: "Original" },
+          { value: "square", label: t("squareTiles") },
+          { value: "original", label: t("original") },
         ]}
         value={value.shape}
       />

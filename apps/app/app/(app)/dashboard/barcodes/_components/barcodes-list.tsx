@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 // The Barcodes grid: a tile per saved barcode with its picture (no box of
 // its own at rest; a soft fill on hover, a ring once selected), a menu
@@ -421,6 +421,7 @@ function BarcodeCardItem({
   onPurge: () => void;
   onMove: (folderId: string | null) => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.barcodes.barcodesList");
   const { selection, selectable } = useList();
   const canWrite = useCan("content.write");
@@ -517,7 +518,9 @@ function BarcodeCardItem({
               </>
             )}
             <span className="shrink-0">
-              {t("updatedUpdatedat", { updatedAt: formatDate(card.updatedAt) })}
+              {t("updatedUpdatedat", {
+                updatedAt: formatDate(card.updatedAt, locale),
+              })}
             </span>
           </p>
         </div>

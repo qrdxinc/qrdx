@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import {
   ChoiceField,
@@ -8,43 +9,47 @@ import {
 import type { BlockEditorProps } from "../registry";
 import type { ButtonProps } from "./button";
 
-export const BUTTON_STYLE_OPTIONS = [
-  { value: "filled", label: "Filled" },
-  { value: "outline", label: "Outline" },
-  { value: "soft", label: "Soft" },
-] as const;
+const BUTTON_STYLES = ["filled", "outline", "soft"] as const;
+
+/** The button styles in the person's language (the links editor shares them). */
+export function useButtonStyleOptions() {
+  const t = useTranslations("app.dashboard.pages.blockEditors.buttonEditor");
+  return BUTTON_STYLES.map((value) => ({ value, label: t(`styles.${value}`) }));
+}
 
 export function ButtonEditor({
   value,
   onChange,
 }: BlockEditorProps<ButtonProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.buttonEditor");
+  const styleOptions = useButtonStyleOptions();
   const set = (patch: Partial<ButtonProps>) => onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Label"
+        label={t("label")}
         maxLength={80}
         onChange={(label) => set({ label })}
         value={value.label}
       />
       <UrlField
         allowActions
-        hint="A web link, an email address or a phone number."
-        label="Link"
+        hint={t("aWebLinkAnEmail")}
+        label={t("link")}
         onChange={(url) => set({ url })}
         value={value.url}
       />
       <ChoiceField
-        label="Style"
+        label={t("style")}
         onChange={(style) => set({ style })}
-        options={BUTTON_STYLE_OPTIONS}
+        options={styleOptions}
         value={value.style}
       />
       <TextField
-        label="Note under the button"
+        label={t("noteUnderTheButton")}
         maxLength={160}
         onChange={(note) => set({ note })}
-        placeholder="Optional, e.g. Opens in Google Maps"
+        placeholder={t("optionalEGOpensIn")}
         value={value.note}
       />
     </div>

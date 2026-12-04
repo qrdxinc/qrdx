@@ -2,8 +2,7 @@ import { cn } from "@repo/design-system/lib/utils";
 import type { ReactNode } from "react";
 import { use } from "react";
 import { PageSection } from "@/components/app-shell/page-section";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
-import { SCAN_SOURCE_LABELS } from "@/lib/nfc/links";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import type { ScanSourceCounts } from "@/lib/scans";
 import { formatNumber } from "./format";
 
@@ -34,6 +33,7 @@ export function ScanSourceCard({
   action?: ReactNode;
   className?: string;
 }) {
+  const locale = use(getAppLocale());
   const t = use(getAppTranslations("app.dashboard.codes.scanSourceCard"));
   const total = sources.qr + sources.nfc;
   return (
@@ -47,8 +47,8 @@ export function ScanSourceCard({
       <div className="space-y-3">
         <div
           aria-label={t("qrQrScansNfcNfc", {
-            qr: formatNumber(sources.qr),
-            nfc: formatNumber(sources.nfc),
+            qr: formatNumber(sources.qr, locale),
+            nfc: formatNumber(sources.nfc, locale),
           })}
           className="bg-muted flex h-1.5 gap-0.5 overflow-hidden rounded-full"
           role="img"
@@ -73,11 +73,11 @@ export function ScanSourceCard({
                   aria-hidden="true"
                   className={cn("size-2 shrink-0 rounded-full", swatch)}
                 />
-                {SCAN_SOURCE_LABELS[key]}
+                {t(`sources.${key}`)}
               </dt>
               <dd className="flex items-baseline gap-1.5">
                 <span className="text-lg font-semibold tabular-nums">
-                  {formatNumber(sources[key])}
+                  {formatNumber(sources[key], locale)}
                 </span>
                 <span className="text-muted-foreground text-xs tabular-nums">
                   {percent(sources[key], total)}%

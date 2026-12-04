@@ -23,11 +23,11 @@ import {
 import { ExportSquare } from "iconsax-reactjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
+import { useScopeCopy } from "@/components/oauth/scope-copy";
 import type { AuthorizedAppView } from "@/lib/oauth-apps/authorized-group";
-import { OAUTH_SCOPE_INFO } from "@/lib/oauth-scopes";
 import { SettingsHeader } from "../../components/settings-header";
 import { formatDate } from "../../developers/_components/format";
 import { revokeAuthorizedAppAction } from "../_lib/actions";
@@ -44,7 +44,9 @@ function hostOf(url: string): string {
 
 /** Settings → Authorized apps: everything that can use this account. */
 export function AuthorizedAppsView({ apps }: { apps: AuthorizedAppView[] }) {
+  const locale = useLocale();
   const t = useTranslations("app.settings.authorizedApps.authorizedAppsView");
+  const scopeText = useScopeCopy();
   const [revoking, setRevoking] = useState<AuthorizedAppView | null>(null);
 
   return (
@@ -116,19 +118,19 @@ export function AuthorizedAppsView({ apps }: { apps: AuthorizedAppView[] }) {
                   <p className="text-xs text-pretty">
                     {app.scopes.length > 0
                       ? app.scopes
-                          .map((scope) => OAUTH_SCOPE_INFO[scope].consent)
+                          .map((scope) => scopeText.consent(scope))
                           .join(" · ")
                       : t("noApiPermissions")}
                   </p>
                   <p className="text-muted-foreground text-xs">
-                    {formatDate(app.lastActiveAt) !==
-                    formatDate(app.authorizedAt)
+                    {formatDate(app.lastActiveAt, locale) !==
+                    formatDate(app.authorizedAt, locale)
                       ? t("authorizedLastActive", {
-                          authorizedAt: formatDate(app.authorizedAt),
-                          lastActiveAt: formatDate(app.lastActiveAt),
+                          authorizedAt: formatDate(app.authorizedAt, locale),
+                          lastActiveAt: formatDate(app.lastActiveAt, locale),
                         })
                       : t("authorizedOn", {
-                          authorizedAt: formatDate(app.authorizedAt),
+                          authorizedAt: formatDate(app.authorizedAt, locale),
                         })}
                   </p>
                 </div>

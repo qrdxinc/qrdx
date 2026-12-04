@@ -18,6 +18,7 @@ import {
 } from "@repo/design-system/components/ui/select";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useId, useState } from "react";
+import { useScopeCopy } from "@/components/oauth/scope-copy";
 import {
   API_KEY_EXPIRY_DAYS,
   API_KEY_PRESETS,
@@ -26,16 +27,19 @@ import {
   type ApiKeyInput,
   apiKeyInputSchema,
 } from "@/lib/api-keys/shared";
-import {
-  OAUTH_SCOPE_INFO,
-  OAUTH_SCOPES,
-  type OAuthScope,
-} from "@/lib/oauth-scopes";
+import { OAUTH_SCOPES, type OAuthScope } from "@/lib/oauth-scopes";
 
 /** Each choice's label and help line: createApiKeyForm.accessOptions.<value>. */
 const ACCESS_OPTIONS: readonly ApiKeyAccess[] = ["full", "read", "custom"];
 
 const NEVER = "never";
+
+/** apiKeyInputSchema's English messages, by their catalog keys. */
+const ISSUES: Record<string, "name" | "nameTooLong" | "scopes"> = {
+  "Give the key a name.": "name",
+  "Use at most 64 characters for the name.": "nameTooLong",
+  "Choose at least one scope.": "scopes",
+};
 
 export function CreateApiKeyForm({
   defaultName,
@@ -48,6 +52,7 @@ export function CreateApiKeyForm({
   onCancel: () => void;
 }) {
   const t = useTranslations("app.settings.developers.createApiKeyForm");
+  const scopeText = useScopeCopy();
   const id = useId();
   const [name, setName] = useState(defaultName);
   const [access, setAccess] = useState<ApiKeyAccess>("full");
@@ -68,7 +73,10 @@ export function CreateApiKeyForm({
     };
     const parsed = apiKeyInputSchema.safeParse(input);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? t("checkTheForm"));
+      const message = parsed.error.issues[0]?.message;
+      // apiKeyInputSchema's messages are English (the API shares them).
+      const issue = message ? ISSUES[message] : undefined;
+      setError(issue ? t(`issues.${issue}`) : (message ?? t("checkTheForm")));
       return;
     }
     setPending(true);
@@ -145,7 +153,7 @@ export function CreateApiKeyForm({
                   }
                 />
                 <span>
-                  {OAUTH_SCOPE_INFO[scope].label}{" "}
+                  {scopeText.label(scope)}{" "}
                   <code className="text-muted-foreground font-mono text-xs">
                     {scope}
                   </code>

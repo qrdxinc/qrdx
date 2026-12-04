@@ -22,7 +22,7 @@ import {
   getBarcodeUsage,
   listBarcodes,
 } from "@/lib/barcodes/service";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { loadPage } from "@/lib/paging";
 import { can } from "@/lib/permissions";
 import { PLAN_NAMES } from "@/lib/pricing";
@@ -52,6 +52,7 @@ export async function BarcodesListView({
   slug: string;
   searchParams: Record<string, string | string[] | undefined>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.barcodes.page");
   const tp = await getAppTranslations("app.dashboard.paging");
   const scope = await requireDashboardScope();
@@ -108,10 +109,10 @@ export async function BarcodesListView({
       />
       <p className="text-muted-foreground text-sm">
         {usage.limit === null
-          ? t("usedSaved", { used: formatNumber(usage.used) })
+          ? t("usedSaved", { used: formatNumber(usage.used, locale) })
           : t("usedOfLimitSaved", {
-              used: formatNumber(usage.used),
-              limit: formatNumber(usage.limit),
+              used: formatNumber(usage.used, locale),
+              limit: formatNumber(usage.limit, locale),
             })}
         {" · "}
         {t("planBarcodesAreStaticThey", { plan: PLAN_NAMES[usage.plan] })}
@@ -199,7 +200,7 @@ export async function BarcodesListView({
             summary={t("pagePageOfPagecountTotal", {
               page,
               pageCount,
-              total: formatNumber(total),
+              total: formatNumber(total, locale),
             })}
           />
         </div>

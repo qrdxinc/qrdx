@@ -1,3 +1,4 @@
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import {
   strongestRole,
   WORKSPACE_ROLE_DESCRIPTIONS,
@@ -32,21 +33,27 @@ export function invitePath(invitationId: string): string {
   return `/invite/${encodeURIComponent(invitationId)}`;
 }
 
-const utcDateTime = new Intl.DateTimeFormat("en", {
+const UTC_DATE_TIME: Intl.DateTimeFormatOptions = {
   dateStyle: "medium",
   timeStyle: "short",
   timeZone: "UTC",
-});
-const utcDate = new Intl.DateTimeFormat("en", {
+};
+const UTC_DATE: Intl.DateTimeFormatOptions = {
   dateStyle: "medium",
   timeZone: "UTC",
-});
+};
 
-/** Same output on server and client (no hydration mismatch). */
-export function formatUtcDateTime(value: Date | string): string {
-  return `${utcDateTime.format(new Date(value))} UTC`;
+/**
+ * Same output on server and client (no hydration mismatch), in the page's
+ * language (useLocale(), getAppLocale(); English when left out).
+ */
+export function formatUtcDateTime(
+  value: Date | string,
+  locale?: string,
+): string {
+  return `${dateTimeFormat(locale, UTC_DATE_TIME).format(new Date(value))} UTC`;
 }
 
-export function formatUtcDate(value: Date | string): string {
-  return utcDate.format(new Date(value));
+export function formatUtcDate(value: Date | string, locale?: string): string {
+  return dateTimeFormat(locale, UTC_DATE).format(new Date(value));
 }

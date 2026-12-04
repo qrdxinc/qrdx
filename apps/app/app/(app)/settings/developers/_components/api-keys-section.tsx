@@ -23,9 +23,10 @@ import {
 import { Add } from "iconsax-reactjs";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useState, useTransition } from "react";
 import { useConfirmation } from "@/components/confirm-identity/provider";
+import { useScopeCopy } from "@/components/oauth/scope-copy";
 import type { ApiKeyView } from "@/lib/api-keys/service";
 import { accessLabel, firstRequest, maskedKey } from "@/lib/api-keys/shared";
 import {
@@ -43,15 +44,26 @@ export type ApiKeysState =
   | { available: false };
 
 function KeyMeta({ apiKey }: { apiKey: ApiKeyView }) {
+  const locale = useLocale();
+  const t = useTranslations("app.settings.developers.apiKeysSection");
+  const scopeText = useScopeCopy();
   const parts = [
-    accessLabel(apiKey.scopes),
+    accessLabel(apiKey.scopes, {
+      full: scopeText.fullAccess(),
+      read: scopeText.readOnly(),
+      scope: (scope) => scopeText.label(scope),
+    }),
     apiKey.lastUsedAt
-      ? `Last used ${formatDate(apiKey.lastUsedAt)}`
-      : "Never used",
+      ? t("lastUsedDate", { date: formatDate(apiKey.lastUsedAt, locale) })
+      : t("neverUsed"),
     apiKey.expiresAt
-      ? `${apiKey.expired ? "Expired" : "Expires"} ${formatDate(apiKey.expiresAt)}`
+      ? t(apiKey.expired ? "expiredDate" : "expiresDate", {
+          date: formatDate(apiKey.expiresAt, locale),
+        })
       : null,
-    apiKey.mine ? null : `By ${apiKey.creator.name || "a former member"}`,
+    apiKey.mine
+      ? null
+      : t("byName", { name: apiKey.creator.name || t("aFormerMember") }),
   ].filter(Boolean);
   return <p className="text-muted-foreground text-xs">{parts.join(" · ")}</p>;
 }

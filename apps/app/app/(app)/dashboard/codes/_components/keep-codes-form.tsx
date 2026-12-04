@@ -153,13 +153,13 @@ export function KeepCodesForm({
                   <span className="tabular-nums">
                     {t("scans", {
                       count: code.scanCount,
-                      formatted: formatNumber(code.scanCount),
+                      formatted: formatNumber(code.scanCount, locale),
                     })}
                   </span>
                   {code.canKeepAgainAt !== null && !checked ? (
                     <span>
                       {t("keepAgainOn", {
-                        date: formatDate(code.canKeepAgainAt),
+                        date: formatDate(code.canKeepAgainAt, locale),
                       })}
                     </span>
                   ) : (
@@ -185,7 +185,7 @@ export function KeepCodesForm({
             {t("pageOf", {
               page: paging.page,
               pageCount: paging.pageCount,
-              total: formatNumber(paging.total),
+              total: formatNumber(paging.total, locale),
             })}
           </span>
           <span className="flex gap-2">

@@ -4889,7 +4889,13 @@
           "apiKey": "מפתח API",
           "forWorkspacenameItCanDo": "עבור {workspaceName}. המפתח יכול לבצע מה שהתפקיד שלך מאפשר, במסגרת ההרשאות שלו.",
           "forYourOwnWorkspaceWithin": "עבור סביבת העבודה שלך, במסגרת ההרשאות שתבחר.",
-          "keyRevoked": "המפתח בוטל"
+          "keyRevoked": "המפתח בוטל",
+          "lastUsedDate": "שימוש אחרון {date}",
+          "neverUsed": "טרם נעשה שימוש",
+          "expiredDate": "פג תוקף ב-{date}",
+          "expiresDate": "יפוג ב-{date}",
+          "byName": "על ידי {name}",
+          "aFormerMember": "חבר צוות לשעבר"
         },
         "appCredentials": {
           "credentials": "פרטי גישה",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {יום #} other {# ימים}}",
           "expiryOneYear": "שנה 1",
-          "checkTheForm": "יש לבדוק את הטופס."
+          "checkTheForm": "יש לבדוק את הטופס.",
+          "issues": {
+            "name": "יש לתת שם למפתח.",
+            "nameTooLong": "השם יכול להכיל עד 64 תווים.",
+            "scopes": "יש לבחור לפחות הרשאה אחת."
+          }
         },
         "developersView": {
           "oauthApps": "אפליקציות OAuth",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " שינוי השם, הלוגו או האתר מסיר את תג האימות עד שהאפליקציה תיבדק שוב ב-QRdx.",
           "uploadsAreSavedToThis": " ההעלאות נשמרות בקבצים של סביבת העבודה הזו.",
-          "pasteAnHttpsLinkTo": " הדבק קישור https:// לתמונה."
+          "pasteAnHttpsLinkTo": " הדבק קישור https:// לתמונה.",
+          "checkTheForm": "יש לבדוק את הטופס."
         },
         "oauthAppList": {
           "verified": "מאומתת",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "צור קוד QR דינמי והסריקות שלו יופיעו כאן, לצד כל קוד אחר בסביבת העבודה הזו.",
           "goToCodes": "מעבר לקודים",
           "scansOverTime": "סריקות לאורך זמן",
-          "allCodesPerDayLast": "כל הקודים, לפי יום, {value} אחרונים (UTC)",
           "topCodes": "הקודים המובילים",
           "noScansInThisPeriod": "אין סריקות בתקופה זו",
           "compareCodes": "השוואת קודים",
@@ -5541,7 +5552,6 @@
           "totalScans": "סך הסריקות",
           "scansInRange": "סריקות בטווח",
           "uniqueVisitors": "מבקרים ייחודיים",
-          "allCodesLastValue": "כל הקודים, {value} אחרונים",
           "topCountries": "המדינות המובילות",
           "devices": "מכשירים",
           "unknown": "לא ידוע",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": " (כללי שפה וכללי מספר סריקות אינם ניתנים לשחזור, ולכן ייתכן שהנתונים כוללים סריקות שהכללים האלה שלחו ליעד אחר)",
           "unknown": "לא ידוע",
           "sinceDate": "מאז {date}, {timeZone}",
-          "sinceDateBusiest": "מאז {date}, {timeZone} · השעה העמוסה ביותר {hour}:00"
+          "sinceDateBusiest": "מאז {date}, {timeZone} · השעה העמוסה ביותר {hour}:00",
+          "olderScansReplayed": "{count, plural, one {סריקה ישנה אחת נרשמה לפני ששמירת הווריאנטים החלה, והיא מוצגת מחדש לפי הכללים הנוכחיים} other {# סריקות ישנות נרשמו לפני ששמירת הווריאנטים החלה, והן מוצגות מחדש לפי הכללים הנוכחיים}}"
         },
         "analyticsTab": {
           "exportCsv": "ייצוא CSV",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "שינוי היעד של הקוד",
           "pickAStartingPointYou": "בחר נקודת התחלה. אפשר לשנות כל בלוק, צבע וטקסט בעורך.",
           "theShortLinkAndPrinted": "הקישור הקצר והקודים המודפסים נשארים כפי שהיו, והסריקות ממשיכות להיספר כאן. כרגע הוא פותח {opensNow}.",
-          "untitledTypelabel": "{typeLabel} ללא שם"
+          "untitledTypelabel": "{typeLabel} ללא שם",
+          "scansNowOpenValue": "הסריקות ייפתחו כעת אל {value}.",
+          "aPageThatWasDeleted": "דף שנמחק"
         },
         "codeTabsNav": {
           "codeSections": "אזורי הקוד",
@@ -6481,7 +6494,9 @@
           "opens": "פותח",
           "movedToTrash": "הועבר לפח",
           "created": "נוצר",
-          "shortLinkCopied": "הקישור הקצר הועתק"
+          "shortLinkCopied": "הקישור הקצר הועתק",
+          "scanCount": "{count, plural, one {סריקה #} other {# סריקות}}",
+          "sevenDaysShort": "7 ימים"
         },
         "codesHeader": {
           "dynamicQrCodes": "קודי QR דינמיים:",
@@ -6598,7 +6613,17 @@
             "scans": "הכי הרבה סריקות",
             "recent": "נסרקו לאחרונה",
             "title": "כותרת א׳–ת׳"
-          }
+          },
+          "statuses": {
+            "active": "פעיל",
+            "archived": "בארכיון",
+            "trash": "אשפה"
+          },
+          "types": {
+            "link": "קישורי אתר",
+            "page": "דפים מתארחים"
+          },
+          "favorites": "מועדפים"
         },
         "codesView": {
           "noDynamicQrCodesYet": "עדיין אין קודי QR דינמיים",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "סריקות QR והקשות NFC",
-          "qrQrScansNfcNfc": "{qr} סריקות QR, {nfc} הקשות NFC"
+          "qrQrScansNfcNfc": "{qr} סריקות QR, {nfc} הקשות NFC",
+          "sources": {
+            "qr": "סריקות QR",
+            "nfc": "הקשות NFC"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "שיתוף נתוני ניתוח",
@@ -7043,7 +7072,10 @@
           "scanLimit": "הגעת למגבלת הסריקות",
           "scanLimitTitle": "הגעת למגבלת הסריקות: סריקות מועברות לכתובת הגיבוי או לדף ניטרלי עד שתגדיל או תנקה את המגבלה",
           "notStarted": "עוד לא התחיל",
-          "notStartedTitle": "עוד לא התחיל: עד תאריך ההתחלה, הסורקים יראו דף “חזרו מאוחר יותר”"
+          "notStartedTitle": "עוד לא התחיל: עד תאריך ההתחלה, הסורקים יראו דף “חזרו מאוחר יותר”",
+          "active": "פעיל",
+          "archived": "בארכיון",
+          "disabled": "מושבת"
         },
         "tagDialogs": {
           "color": "צבע",
@@ -7437,7 +7469,8 @@
             "currentPage": "הדף הנוכחי",
             "currentPageTitled": "הדף הנוכחי ({title})",
             "notFoundPage": "דף “לא נמצא”"
-          }
+          },
+          "pageTypeFallback": "דף"
         },
         "themeControls": {
           "savedThemes": "ערכות נושא שמורות",
@@ -7510,7 +7543,10 @@
           "altText": "טקסט חלופי",
           "moveUp": "הזזה למעלה",
           "moveDown": "הזזה למטה",
-          "remove": "הסרה"
+          "remove": "הסרה",
+          "imageHint": "יש להדביק קישור לתמונת JPG, PNG, WebP או SVG.",
+          "altTextHint": "יש לתאר את התמונה עבור משתמשים בקורא מסך.",
+          "add": "הוספה"
         },
         "unpublishedBar": {
           "notLiveYet": "עדיין לא באוויר.",
@@ -7661,6 +7697,538 @@
             "forms": "טפסים",
             "commerce": "תפריטים ומסחר",
             "layout": "פריסה"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "כותרת הקטע",
+            "optionalEGVisitUs": "אופציונלי, למשל: בואו לבקר",
+            "placeName": "שם המקום",
+            "optionalEGCaféLuna": "אופציונלי, למשל: קפה לונה",
+            "street": "רחוב",
+            "city": "עיר",
+            "postalCode": "מיקוד",
+            "stateRegion": "מדינה / מחוז",
+            "country": "מדינה",
+            "note": "הערה",
+            "optionalEGEntranceOn": "אופציונלי, למשל: כניסה מרחוב 2",
+            "embedsGoogleMapsWhichLoads": "מטמיע את Google Maps, שטוענת עבור המבקרים תוכן מ-Google.",
+            "showAMap": "הצגת מפה",
+            "addsAWazeButtonNext": "מוסיף כפתור Waze לצד Google Maps ו-Apple Maps.",
+            "wazeButton": "כפתור Waze"
+          },
+          "appsEditor": {
+            "appName": "שם האפליקציה",
+            "description": "תיאור",
+            "appIcon": "סמל האפליקציה",
+            "appStoreLink": "קישור ל-App Store",
+            "googlePlayLink": "קישור ל-Google Play",
+            "shownFirstOnComputersAnd": "מוצג ראשון במחשבים ובמכשירים אחרים.",
+            "websiteOrWebApp": "אתר או אפליקציית ווב",
+            "websiteButtonLabel": "תווית כפתור האתר",
+            "openInYourBrowser": "פתיחה בדפדפן שלך",
+            "shownFirstOnIphone": "מוצג ראשון באייפון ובאייפד.",
+            "shownFirstOnAndroid": "מוצג ראשון בטלפונים וטאבלטים של Android.",
+            "notAStoreLink": "זה לא נראה כמו קישור של {host}."
+          },
+          "audioEditor": {
+            "tracks": "רצועות",
+            "title": "כותרת",
+            "optionalEGNewEp": "אופציונלי, למשל EP חדש",
+            "description": "תיאור",
+            "optional": "אופציונלי",
+            "coverImage": "תמונת עטיפה",
+            "trackTitle": "שם הרצועה",
+            "artist": "אמן",
+            "downloadButton": "כפתור הורדה"
+          },
+          "buttonEditor": {
+            "label": "תווית",
+            "aWebLinkAnEmail": "קישור לאתר, כתובת אימייל או מספר טלפון.",
+            "link": "קישור",
+            "style": "סגנון",
+            "noteUnderTheButton": "הערה מתחת לכפתור",
+            "optionalEGOpensIn": "אופציונלי, למשל נפתח ב-Google Maps",
+            "styles": {
+              "filled": "מלא",
+              "outline": "מסגרת",
+              "soft": "רך"
+            }
+          },
+          "contactEditor": {
+            "address": "כתובת",
+            "photo": "תמונה",
+            "optionalWidePhotoAcrossThe": "תמונה רחבה אופציונלית בראש הכרטיס, כמו המשרד או מקום העבודה שלך.",
+            "coverImage": "תמונת כיסוי",
+            "firstName": "שם פרטי",
+            "lastName": "שם משפחה",
+            "jobTitle": "תפקיד",
+            "company": "חברה",
+            "bio": "אודות",
+            "addPhone": "הוספת טלפון",
+            "phones": "טלפונים",
+            "type": "סוג",
+            "number": "מספר",
+            "reachableOnWhatsapp": "זמין ב-WhatsApp",
+            "addEmail": "הוספת אימייל",
+            "emails": "אימיילים",
+            "nameExampleCom": "name@example.com",
+            "website": "אתר",
+            "street": "רחוב",
+            "city": "עיר",
+            "postalCode": "מיקוד",
+            "stateRegion": "מדינה / אזור",
+            "country": "מדינה",
+            "visitorsDownloadAVcardVcf": "המבקרים מורידים vCard (‎.vcf) עם הפרטים והתמונה האלה.",
+            "saveContactButton": "כפתור שמירת איש קשר",
+            "shareButton": "כפתור שיתוף",
+            "phoneKinds": {
+              "mobile": "נייד",
+              "work": "עבודה",
+              "home": "בית",
+              "fax": "פקס",
+              "other": "אחר"
+            },
+            "emailKinds": {
+              "work": "עבודה",
+              "home": "אישי",
+              "other": "אחר"
+            },
+            "phoneN": "טלפון {n}",
+            "emailN": "אימייל {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "כפתור (אופציונלי)",
+            "headline": "כותרת",
+            "n20OffYourNextOrder": "20% הנחה על ההזמנה הבאה",
+            "description": "תיאור",
+            "couponCode": "קוד קופון",
+            "welcome20": "WELCOME20",
+            "barcode": "ברקוד",
+            "n12DigitsTheCheckDigit": "12 ספרות (ספרת הביקורת תתווסף) או כל 13 הספרות.",
+            "leaveEmptyToEncodeThe": "להשאיר ריק כדי לקודד את קוד הקופון.",
+            "barcodeValue": "ערך הברקוד",
+            "validFrom": "בתוקף מתאריך",
+            "validUntil": "בתוקף עד",
+            "termsAndConditions": "תנאים והגבלות",
+            "visitorsTapRedeemAtThe": "המבקרים לוחצים על \"מימוש\" בקופה, והמימושים נספרים במסך התגובות של הדף. אי אפשר למנוע שימוש באותו קוד בטלפון אחר.",
+            "redeemButton": "כפתור מימוש",
+            "label": "תווית",
+            "shopOnline": "קנייה אונליין",
+            "link": "קישור",
+            "none": "ללא",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "כותרת",
+            "optional": "אופציונלי",
+            "addDetail": "הוספת פרט",
+            "label": "תווית",
+            "bedrooms": "חדרי שינה",
+            "emptyDetailsAreHidden": "פרטים ריקים מוסתרים",
+            "value": "ערך",
+            "layout": "פריסה",
+            "list": "רשימה",
+            "tiles": "אריחים",
+            "detailN": "פרט {n}"
+          },
+          "dividerEditor": {
+            "line": "קו",
+            "label": "תווית",
+            "optionalEGFollowUs": "אופציונלי, למשל: עקבו אחרינו",
+            "solid": "רציף",
+            "dashed": "מקווקו",
+            "dotted": "מנוקד",
+            "ornament": "קישוט"
+          },
+          "eventEditor": {
+            "useMine": "להשתמש בשלי",
+            "buttonOptional": "כפתור (אופציונלי)",
+            "eventName": "שם האירוע",
+            "description": "תיאור",
+            "allDayEvent": "אירוע של יום שלם",
+            "starts": "התחלה",
+            "lastDayOptional": "היום האחרון (אופציונלי)",
+            "optionalDefault1Hour": "אופציונלי (ברירת מחדל: שעה 1)",
+            "ends": "סיום",
+            "timesAreShownToVisitors": "השעות מוצגות למבקרים באזור הזמן הזה.",
+            "timeZone": "אזור זמן",
+            "useLocalzone": "להשתמש ב-{localZone}",
+            "venue": "מקום",
+            "theGrandHall": "האולם הגדול",
+            "usedForTheMapLink": "משמש לקישור למפה ולרשומות ביומן.",
+            "address": "כתובת",
+            "n1MainStreetSpringfield": "רחוב הראשי 1, ספרינגפילד",
+            "livestreamOrVideoCallIf": "שידור חי או שיחת וידאו, אם יש",
+            "onlineLink": "קישור מקוון",
+            "organizer": "מארגן",
+            "organizerEmail": "אימייל המארגן",
+            "organizerWebsite": "אתר המארגן",
+            "label": "תווית",
+            "getTickets": "לרכישת כרטיסים",
+            "link": "קישור",
+            "googleAppleIcsOutlookAnd": "Google, Apple (.ics), Outlook ו-Yahoo",
+            "addToCalendarButton": "כפתור הוספה ליומן"
+          },
+          "fileDownloadEditor": {
+            "files": "קבצים",
+            "title": "כותרת",
+            "optionalEGDownloads": "אופציונלי, למשל: הורדות",
+            "description": "תיאור",
+            "optional": "אופציונלי",
+            "label": "תווית",
+            "defaultsToTheFileName": "ברירת המחדל היא שם הקובץ"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "התגובות מופיעות במסך התגובות של דף זה. תשובות המבקרים נשמרות יחד עם הדף; כדאי לבקש רק את מה שנחוץ ולציין כיצד ייעשה שימוש בפרטי הקשר.",
+            "twoOptionsAreTheSame": "שתי אפשרויות זהות; יש להבדיל בין כל אחת מהן.",
+            "oneOptionPerLineUp": "אפשרות אחת בכל שורה, עד {max}.",
+            "options": "אפשרויות",
+            "type": "סוג",
+            "checkboxText": "טקסט תיבת הסימון",
+            "question": "שאלה",
+            "iAgreeToBeContacted": "אני מסכים שיצרו איתי קשר בנוגע למשוב שלי",
+            "whatDidYouThink": "מה דעתך?",
+            "helpText": "טקסט עזרה",
+            "longAnswer": "תשובה ארוכה",
+            "maxLength": "אורך מרבי",
+            "placeholder": "טקסט לדוגמה",
+            "stars": "כוכבים",
+            "labelAt0": "תווית ב-0",
+            "labelAt10": "תווית ב-10",
+            "checkboxesInsteadOfASingle": "תיבות סימון במקום בחירה יחידה",
+            "allowSeveralAnswers": "לאפשר כמה תשובות",
+            "required": "חובה",
+            "title": "כותרת",
+            "intro": "מבוא",
+            "addQuestion": "הוספת שאלה",
+            "questions": "שאלות",
+            "buttonLabel": "טקסט הכפתור",
+            "thankYouMessage": "הודעת תודה",
+            "npsLowDefault": "לא סביר",
+            "npsHighDefault": "סביר מאוד",
+            "optionN": "אפשרות {n}",
+            "fieldTypes": {
+              "text": "טקסט",
+              "email": "אימייל",
+              "phone": "טלפון",
+              "stars": "דירוג בכוכבים",
+              "nps": "NPS (0–10)",
+              "choice": "בחירה",
+              "consent": "תיבת סימון"
+            }
+          },
+          "galleryEditor": {
+            "photos": "תמונות",
+            "title": "כותרת",
+            "optional": "אופציונלי",
+            "description": "תיאור",
+            "describeThePhotoForPeople": "תיאור התמונה עבור משתמשים בקורא מסך.",
+            "altText": "טקסט חלופי",
+            "caption": "כיתוב",
+            "optionalShownFullScreen": "אופציונלי, מוצג במסך מלא",
+            "columns": "עמודות",
+            "shape": "צורה",
+            "squareTiles": "אריחים מרובעים",
+            "original": "מקורי"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "יש להוסיף תמונת נושא כדי להשתמש בפריסה הזו.",
+            "layout": "פריסה",
+            "optionalLikeEst2014Brooklyn": "אופציונלי, למשל: מאז 2014 · ברוקלין.",
+            "smallLineAboveTheTitle": "שורה קטנה מעל הכותרת",
+            "nameOrTitle": "שם או כותרת",
+            "titleSize": "גודל כותרת",
+            "bio": "אודות",
+            "photoOrLogo": "תמונה או לוגו",
+            "photoShape": "צורת התמונה",
+            "coverImage": "תמונת נושא",
+            "alignment": "יישור",
+            "regular": "רגיל",
+            "large": "גדול",
+            "extraLarge": "גדול מאוד",
+            "circle": "עיגול",
+            "rounded": "מעוגל",
+            "square": "ריבוע",
+            "center": "מרכז",
+            "left": "שמאל",
+            "layouts": {
+              "stack": "ערימה",
+              "hero": "תמונה עם טקסט מעליה",
+              "banner": "באנר עם תמונה חופפת",
+              "split": "תמונה לצד הטקסט"
+            },
+            "coverHints": {
+              "stack": "באנר רחב שמוצג מעל התמונה (3:1).",
+              "hero": "ממלא את החלק העליון של הדף, והטקסט שלך מוצג מעליו. תמונה לאורך או תמונה מרובעת מתאימות במיוחד.",
+              "banner": "מוצג מקצה לקצה בחלק העליון ומתמזג בהדרגה אל הדף.",
+              "split": "באנר רחב שמוצג מעל התמונה (3:1)."
+            }
+          },
+          "hoursEditor": {
+            "mine": "שלי",
+            "closed": "סגור",
+            "to": "עד",
+            "addHours": "הוספת שעות",
+            "title": "כותרת",
+            "usedForTheOpenNow": "משמש לתג ״פתוח עכשיו״. אפשר להשאיר ריק כדי להסתיר אותו.",
+            "timeZone": "אזור זמן",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "שימוש באזור הזמן שלי",
+            "openOnName": "פתוח ב{name}",
+            "copyHoursFromValue": "העתקת שעות מ{value}",
+            "sameAsTheDayBefore": "זהה ליום הקודם",
+            "nameOpens": "{name}: שעת פתיחה",
+            "nameCloses": "{name}: שעת סגירה",
+            "removeTheseHours": "הסרת השעות האלה",
+            "note": "הערה",
+            "optionalEGClosedOn": "אופציונלי, לדוגמה: סגור בחגים"
+          },
+          "imageEditor": {
+            "image": "תמונה",
+            "caption": "כיתוב",
+            "optional": "אופציונלי",
+            "optionalOpenAPageWhen": "אופציונלי: פתיחת דף בלחיצה על התמונה.",
+            "link": "קישור",
+            "shape": "צורה",
+            "roundedCorners": "פינות מעוגלות",
+            "original": "מקורי"
+          },
+          "linksEditor": {
+            "sectionTitle": "כותרת מקטע",
+            "optional": "אופציונלי",
+            "addLink": "הוספת קישור",
+            "label": "תווית",
+            "link": "קישור",
+            "description": "תיאור",
+            "theTilesPicturePortrait4": "התמונה של האריח (לאורך 4:5; לרוחב 2:1 כשהוא מודגש).",
+            "optionalSquareImageShownAt": "תמונה מרובעת אופציונלית שמוצגת בתחילת הכפתור.",
+            "thumbnail": "תמונה ממוזערת",
+            "highlightThisLink": "הדגשת הקישור הזה",
+            "layout": "פריסה",
+            "tileStyle": "סגנון האריחים",
+            "buttonStyle": "סגנון הכפתורים",
+            "instagramYoutubeWhatsappAndOther": "Instagram, YouTube, WhatsApp ואתרים מוכרים אחרים מקבלים את הסמל שלהם.",
+            "showSiteIcons": "הצגת סמלי אתרים",
+            "list": "רשימה",
+            "gridOfTiles": "רשת אריחים",
+            "plain": "פשוט",
+            "rows": "שורות",
+            "imageAndLabelNoCard": "תמונה ותווית, בלי כרטיס",
+            "thinLinesBetweenLinksNo": "קווים דקים בין הקישורים, בלי כפתורים",
+            "linkN": "קישור {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "תמונה, תגית, מידע תזונתי ואלרגנים",
+            "enterANumberLike12": "יש להזין מספר, למשל 12.50",
+            "leaveEmptyToHideThe": "להשאיר ריק כדי להסתיר את המחיר",
+            "price": "מחיר",
+            "name": "שם",
+            "margheritaPizza": "פיצה מרגריטה",
+            "description": "תיאור",
+            "afterThePrice": "אחרי המחיר",
+            "priceNote": "הערת מחיר",
+            "perGlass": "לכוס",
+            "staysOnTheMenuMarked": "נשאר בתפריט, מסומן כאזל",
+            "soldOut": "אזל",
+            "photo": "תמונה",
+            "badge": "תווית",
+            "chefsPick": "המלצת השף",
+            "dietary": "תזונה",
+            "allergens": "אלרגנים",
+            "title": "כותרת",
+            "menu": "תפריט",
+            "currency": "מטבע",
+            "style": "סגנון",
+            "shortcutChipsAtTheTop": "קיצורי דרך בראש העמוד כשבתפריט יש 2 חלקים או יותר",
+            "sectionShortcuts": "קיצורי דרך לחלקים",
+            "addSection": "הוספת חלק",
+            "sections": "חלקים",
+            "sectionName": "שם החלק",
+            "mains": "מנות עיקריות",
+            "sectionDescription": "תיאור החלק",
+            "addItem": "הוספת פריט",
+            "items": "פריטים",
+            "allergenNoticeServiceChargeOpening": "הודעת אלרגנים, דמי שירות, שעות פתיחה…",
+            "footnote": "הערת שוליים",
+            "cards": "כרטיסים",
+            "classic": "קלאסי",
+            "likeAPrintedMenuWith": "כמו תפריט מודפס, עם קו מנוקד עד המחיר",
+            "sectionN": "חלק {n}",
+            "itemN": "פריט {n}"
+          },
+          "menuWifiEditor": {
+            "title": "כותרת",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "שם הרשת (SSID)",
+            "security": "אבטחה",
+            "anyoneWhoOpensThisPage": "כל מי שפותח את הדף הזה יכול לראות את הסיסמה.",
+            "password": "סיסמה",
+            "theNetworkDoesntBroadcastIts": "הרשת לא משדרת את שמה",
+            "hiddenNetwork": "רשת מוסתרת",
+            "note": "הערה",
+            "askStaffIfYouCant": "לפנות לצוות אם אי אפשר להתחבר",
+            "showsWpaOrWepFor": "מציג WPA או WEP, לאורחים שמוסיפים את הרשת ידנית",
+            "showTheSecurityType": "להציג את סוג האבטחה",
+            "shortStepsForIphoneAnd": "שלבים קצרים ל-iPhone ול-Android, בשפה של כל מבקר",
+            "showHowToJoin": "להציג איך מתחברים",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "ללא"
+          },
+          "paymentEditor": {
+            "heading": "כותרת",
+            "optionalEGWaysTo": "אופציונלי, למשל: דרכי תשלום",
+            "buttonsSay": "הכפתורים אומרים",
+            "addPaymentMethod": "הוספת אמצעי תשלום",
+            "method": "אמצעי",
+            "yourPageInThePayment": "הדף שלך באפליקציית התשלום. אפשר להשאיר ריק כדי להציג פרטים בלבד.",
+            "paymentLink": "קישור לתשלום",
+            "onePerLineLabelValue": "אחד בכל שורה. שורות בפורמט \"תווית: ערך\" מציגות את התווית ומעתיקות את הערך.",
+            "detailsToCopy": "פרטים להעתקה",
+            "nameShown": "השם המוצג",
+            "note": "הערה",
+            "optional": "אופציונלי",
+            "shownUnderTheMethodsFor": "מוצג מתחת לאמצעי התשלום, למשל מטרת התשלום.",
+            "typeNames": {
+              "bank": "העברה בנקאית",
+              "other": "אחר"
+            },
+            "actionOptions": {
+              "pay": "לשלם עם…",
+              "donate": "לתרום עם…",
+              "tip": "טיפ באמצעות…"
+            }
+          },
+          "pdfEditor": {
+            "title": "כותרת",
+            "optionalEGOurMenu": "אופציונלי, למשל: התפריט שלנו",
+            "description": "תיאור",
+            "optional": "אופציונלי",
+            "buttonText": "טקסט הכפתור",
+            "openPdf": "פתיחת PDF",
+            "onlyPdfsUploadedToQrdx": "רק קובצי PDF שהועלו ל-QRdx מוצגים בדף. קישורים לאתרים אחרים נפתחים באמצעות הכפתור.",
+            "shownOnTabletsAndComputers": "מוצג בטאבלטים ובמחשבים. בטלפונים ה-PDF נפתח במסך מלא.",
+            "showThePdfOnThe": "הצגת ה-PDF בדף",
+            "downloadButton": "כפתור הורדה"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "כאן קוד ה-QR של הדף הזה משתמש בקישור הקצר שלו: מספרי GTIN פותחים רק דפים בדומיין שלך, כךששום גורם לא יכול לתבוע מוצר של מותג אחר.",
+            "addTheProductsGtinAnd": "הוסף את ה-GTIN של המוצר, ולאחר הפרסום הקישור https://{customDomain}/01/&lt;GTIN&gt; יפתח את הדף הזה.",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "פותח את הדף הזה לאחר הפרסום, ונספר כסריקה של הקוד שלו. השתמש בקישור הזה כתוכן קוד ה-QR על האריזה שלך.",
+            "nutrition": "ערכים תזונתיים",
+            "copyGs1DigitalLink": "העתקת GS1 Digital Link",
+            "heading": "כותרת",
+            "optionalEGAboutThis": "אופציונלי, למשל: על המוצר הזה",
+            "theNumberUnderTheProducts": "המספר שמתחת לברקוד של המוצר: 8, 12, 13 או 14 ספרות.",
+            "gtinBarcodeNumber": "GTIN (מספר ברקוד)",
+            "optional": "אופציונלי",
+            "showTheGtinOnThe": "הצגת ה-GTIN בדף",
+            "addCertification": "הוספת תעודת הסמכה",
+            "certificationsAndLabels": "תעודות הסמכה ותוויות",
+            "label": "תווית",
+            "certifiedOrganic": "אורגני מוסמך",
+            "lineBreaksAreKept": "מעברי השורה נשמרים.",
+            "ingredientsOrMaterials": "מרכיבים או חומרים",
+            "containsAllergens": "מכיל אלרגנים",
+            "allergenNote": "הערת אלרגנים",
+            "mayContainTracesOfPeanuts": "עלול להכיל עקבות של בוטנים",
+            "valuesAre": "הערכים הם",
+            "per100G": "ל-100 גרם",
+            "addNutrient": "הוספת רכיב תזונתי",
+            "nutrient": "רכיב תזונתי",
+            "protein": "חלבון",
+            "amount": "כמות",
+            "indentUnderTheRowAbove": "הזחה מתחת לשורה שלמעלה",
+            "addSection": "הוספת מקטע",
+            "moreInformationOpensOnTap": "מידע נוסף (נפתח בהקשה)",
+            "title": "כותרת",
+            "careRecyclingOrigin": "טיפול, מחזור, מקור...",
+            "text": "טקסט",
+            "moveTheCodeToA": " יש להעביר את הקוד לדומיין מותאם אישית כדי לפתוח את הדף גם מ-GS1 Digital Link (https://your-domain/01/'<'GTIN>).",
+            "gs1DigitalLinkCopied": "GS1 Digital Link הועתק",
+            "certificationN": "הסמכה {n}",
+            "nutrientN": "רכיב תזונתי {n}",
+            "sectionN": "מקטע {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "מוצג לכל מבקר. אתרי ביקורות, כולל Google, אינם מאפשרים להציג קישורי ביקורת רק לאנשים שדירגו אותך בציון גבוה.",
+            "title": "כותרת",
+            "text": "טקסט",
+            "addReviewSite": "הוספת אתר ביקורות",
+            "reviewSites": "אתרי ביקורות",
+            "site": "אתר",
+            "reviewLink": "קישור לביקורת",
+            "buttonText": "טקסט הכפתור",
+            "reviewUsOnGoogle": "כתוב עלינו ביקורת ב-Google",
+            "platformOther": "אחר",
+            "reviewSite": "אתר ביקורות",
+            "platformHints": {
+              "google": "ב-Google Business Profile יש לבחור \"Ask for reviews\" ולהעתיק את הקישור.",
+              "tripadvisor": "קישור \"Write a review\" שלך ב-Tripadvisor.",
+              "yelp": "דף העסק שלך ב-Yelp או קישור \"Write a review\" שלו.",
+              "facebook": "לשונית הביקורות בדף הפייסבוק שלך.",
+              "trustpilot": "דף הביקורות שלך ב-Trustpilot (trustpilot.com/evaluate/…).",
+              "other": "כל דף שבו לקוחות יכולים להשאיר ביקורת."
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "הוספת פרופיל",
+            "network": "רשת",
+            "profileLink": "קישור לפרופיל",
+            "handle": "שם משתמש",
+            "yourname": "@yourname",
+            "style": "סגנון",
+            "icons": "סמלים",
+            "buttons": "כפתורים",
+            "list": "רשימה"
+          },
+          "spacerEditor": {
+            "height": "גובה"
+          },
+          "textEditor": {
+            "heading": "כותרת",
+            "lineBreaksAreKept": "מעברי השורה נשמרים.",
+            "text": "טקסט",
+            "alignment": "יישור",
+            "size": "גודל",
+            "showOnACard": "הצגה בכרטיס",
+            "left": "שמאל",
+            "center": "מרכז"
+          },
+          "timelineEditor": {
+            "heading": "כותרת",
+            "optionalEGExperience": "אופציונלי, למשל ניסיון",
+            "addEntry": "הוספת פריט",
+            "when": "מתי",
+            "n2021NowOr400": "2021 – עכשיו, או 4:00 אחה״צ",
+            "title": "כותרת",
+            "seniorDesignerOrCeremony": "מעצב בכיר, או טקס",
+            "where": "היכן",
+            "optionalACompanyASchool": "אופציונלי: חברה, בית ספר, חדר",
+            "note": "הערה",
+            "optional": "אופציונלי",
+            "entryN": "רשומה {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "הדביקו את הקישור מ-YouTube, Vimeo או Loom. הסרטון נטען רק כשמבקר לוחץ על ניגון.",
+            "videoLink": "קישור לסרטון",
+            "title": "כותרת",
+            "optional": "אופציונלי",
+            "shape": "צורה"
+          },
+          "videoFileEditor": {
+            "video": "סרטון",
+            "uploadsPlayEverywhereAsMp4": "קבצים שמועלים מתנגנים בכל מקום כ-MP4 (H.264). עבור YouTube, Vimeo או Loom, יש להשתמש בבלוק הסרטון.",
+            "posterImage": "תמונת פוסטר",
+            "title": "כותרת",
+            "optional": "אופציונלי",
+            "description": "תיאור",
+            "shape": "צורה",
+            "playsMutedOnALoop": "מתנגן ללא קול בלולאה מיד עם פתיחת הדף.",
+            "autoplay": "ניגון אוטומטי",
+            "notAVideoFile": "זה דף וידאו, לא קובץ וידאו. יש להשתמש בבלוק הסרטון עבור YouTube, Vimeo או Loom."
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "דפי נחיתה",
           "scan": "סריקה",
           "scans": "סריקות",
-          "usedOfLimit": "{used} מתוך {limit}"
+          "usedOfLimit": "{used} מתוך {limit}",
+          "statuses": {
+            "paused": "מושהה",
+            "archived": "בארכיון",
+            "disabled": "מושבת"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "קוד דינמי חדש"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "נמסר: HTTP {status, number} תוך {durationMs, number} ms",
           "notDeliveredError": "לא נמסר: {error}",
           "endpointDeleted": "נקודת הקצה נמחקה"
+        },
+        "deliveryStatus": {
+          "pending": "ממתין",
+          "succeeded": "נמסר",
+          "failed": "נכשל"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "עמוד {page, number} מתוך {pageCount, number}",
         "newer": "חדשים יותר",
         "older": "ישנים יותר"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, one {יום #} other {# ימים}}",
+        "rangeYears": "{years, plural, one {שנה #} other {# שנים}}",
+        "lastDaysUtc": "{days, number} הימים האחרונים (UTC)",
+        "lastYearsUtc": "{years, plural, one {השנה האחרונה (UTC)} other {# השנים האחרונות (UTC)}}",
+        "allCodesLastDays": "כל הקודים, {days, number} הימים האחרונים",
+        "allCodesLastYears": "{years, plural, one {כל הקודים, השנה האחרונה} other {כל הקודים, # השנים האחרונות}}",
+        "allCodesPerDayLastDays": "כל הקודים, לפי יום, {days, number} הימים האחרונים (UTC)",
+        "allCodesPerDayLastYears": "{years, plural, one {כל הקודים, לפי יום, השנה האחרונה (UTC)} other {כל הקודים, לפי יום, # השנים האחרונות (UTC)}}",
+        "sinceTheCodeWasCreated": "מאז יצירת הקוד",
+        "sinceEachCodeWasCreated": "מאז יצירת כל קוד",
+        "eachVisitorCountsOncePerDay": "כל מבקר נספר פעם אחת ביום",
+        "directNoReferrer": "ישיר (ללא מפנה)",
+        "devices": {
+          "mobile": "נייד",
+          "tablet": "טאבלט",
+          "desktop": "מחשב",
+          "other": "אחר"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "יותר מדי בקשות",
         "thisPageWasOpenedALot": "הדף הזה נפתח פעמים רבות בזמן קצר. נסה שוב בעוד דקה.",
         "notFound": "לא נמצא",
-        "scanAnalytics": "{name}: ניתוח סריקות"
+        "scanAnalytics": "{name}: ניתוח סריקות",
+        "brandedTitle": "{brand} · דוח סריקות של {name}",
+        "brandedDescription": "סריקות של {name}, הוכן עבור {brand}."
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "פרופיל",
+        "consent": "קריאת הפרופיל שלך (שם, אימייל ואווטאר)"
+      },
+      "themesRead": {
+        "label": "ערכות נושא",
+        "consent": "קריאת ערכות הנושא שלך ל-QR"
+      },
+      "codesRead": {
+        "label": "קריאת קודים",
+        "consent": "קריאת קודי ה-QR הדינמיים שלך ונתוני הסריקות שלהם"
+      },
+      "codesWrite": {
+        "label": "ניהול קודים",
+        "consent": "יצירה, עריכה ומחיקה של קודי ה-QR הדינמיים שלך, דיווח על המרות וניהול מנויי webhook"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "צפייה בקודים",
+          "consent": "צפייה בקודי ה-QR הדינמיים שלך, ביעדים שלהם ובתדירות הסריקה שלהם"
+        },
+        "codesWrite": {
+          "label": "יצירה ושינוי של קודים",
+          "consent": "יצירת קודי QR דינמיים בסביבת העבודה שלך ושינוי היעדים של הקודים שלך"
+        }
+      },
+      "fullAccess": "גישה מלאה",
+      "readOnly": "קריאה בלבד"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "מעצב",
       "title": "עיצוב קוד QR מותאם אישית",
       "description": "לוגו, צבעים, גרדיאנטים, דוגמאות נקודות ומסגרות. הורדה ב-PNG, SVG, PDF, EPS או TIFF."
+    },
+    "statsReport": {
+      "scanReport": "דוח סריקות",
+      "scansOverTimePlacesAndDevices": "סריקות לאורך זמן, מיקומים ומכשירים",
+      "madeWithQrdx": "נוצר באמצעות QRdx"
     }
   }
 }

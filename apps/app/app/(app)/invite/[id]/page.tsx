@@ -18,7 +18,7 @@ import {
   isTeamMember,
 } from "@/app/(app)/dashboard/team/_lib/queries";
 import { formatUtcDateTime } from "@/app/(app)/dashboard/team/_lib/team";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import { InviteActions, SignOutButton } from "./invite-actions";
 
@@ -67,6 +67,7 @@ export default async function InvitePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.invite.page");
   const { id } = await params;
   const session = await auth.api.getSession({ headers: await headers() });
@@ -163,7 +164,7 @@ export default async function InvitePage({
     >
       <p className="text-muted-foreground text-xs">
         {t("teamMembersShareTheTeams", {
-          expiresAt: formatUtcDateTime(invitation.expiresAt),
+          expiresAt: formatUtcDateTime(invitation.expiresAt, locale),
         })}
       </p>
       <div className="w-full">

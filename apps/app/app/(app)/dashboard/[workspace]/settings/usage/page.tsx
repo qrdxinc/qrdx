@@ -27,7 +27,7 @@ import {
   FREEZE_EFFECTIVE_DATE_LABEL,
 } from "@/lib/freeze/rule";
 import { readFreezeStatus } from "@/lib/freeze/server";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
 import { workspaceHref } from "@/lib/workspace-paths";
@@ -47,6 +47,7 @@ export default async function UsagePage({
   params: Promise<{ workspace: string }>;
   searchParams: Promise<{ billing?: string | string[] }>;
 }) {
+  const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.settings.usage.page");
   const tPreview = await getAppTranslations("nav.proPreview");
   const intl = await getMeterIntl();
@@ -106,7 +107,7 @@ export default async function UsagePage({
       ? t("exemptCodes", {
           always: freeze.active - freeze.counted,
           counted: freeze.counted,
-          date: formatDate(FREEZE_EFFECTIVE_AT),
+          date: formatDate(FREEZE_EFFECTIVE_AT, locale),
         })
       : null;
   const meters = exemptLine

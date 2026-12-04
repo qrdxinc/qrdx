@@ -2,6 +2,7 @@ import { database as db, qrCode } from "@repo/database";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { eq } from "drizzle-orm";
 import { use } from "react";
+import { scanLabels } from "@/app/(app)/dashboard/_lib/scan-labels";
 import { CountBarChart } from "@/app/(app)/dashboard/analytics/_components/charts";
 import { TimeZoneSwitch } from "@/app/(app)/dashboard/analytics/_components/time-zone-switch";
 import {
@@ -21,7 +22,8 @@ import { PageSection } from "@/components/app-shell/page-section";
 import { ConversionsCard } from "@/ee/conversions/analytics-cards";
 import { getConversionSummary } from "@/ee/conversions/queries";
 import { isFeatureAvailable } from "@/lib/feature-availability";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { intlLocale } from "@/lib/i18n/intl-locale";
 import {
   parseRoutingConfig,
   type SplitBreakdownPlan,
@@ -43,7 +45,6 @@ import { workspaceLink } from "@/lib/workspace-paths";
 const HOURS = Array.from({ length: 24 }, (_, hour) =>
   String(hour).padStart(2, "0"),
 );
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 type Query = Record<string, string | string[] | undefined>;
 
@@ -84,6 +85,7 @@ export function TimeCard({
   switcher: React.ReactNode;
 }) {
   const t = use(getAppTranslations("app.dashboard.codes.analyticsExtra"));
+  const { weekdays } = use(scanLabels(use(getAppLocale())));
   const busiestHour = time.hours.indexOf(Math.max(...time.hours));
   const total = time.hours.reduce((sum, value) => sum + value, 0);
   return (
@@ -123,7 +125,7 @@ export function TimeCard({
           <p className="px-2 text-sm font-medium sm:px-0">{t("dayOfWeek")}</p>
           <CountBarChart
             data={time.weekdays.map((count, day) => ({
-              label: WEEKDAYS[day] as string,
+              label: weekdays[day] as string,
               count,
             }))}
             label={t("scansByDayOfWeek", { timeZone: time.timeZone })}
@@ -141,6 +143,7 @@ function SplitCard({
   plan: SplitBreakdownPlan;
   result: SplitVariantCounts;
 }) {
+  const locale = use(getAppLocale());
   const t = use(getAppTranslations("app.dashboard.codes.analyticsExtra"));
   const { counts, replayed } = result;
   const total = [...counts.values()].reduce((sum, value) => sum + value, 0);
@@ -158,13 +161,12 @@ function SplitCard({
           {t("scansPerVariant")}
           {plan.since
             ? t("sinceValue", {
-                value: plan.since.toLocaleDateString("en-US", {
+                value: new Intl.DateTimeFormat(intlLocale(locale), {
                   timeZone: "UTC",
-                }),
+                }).format(plan.since),
               })
             : ""}
-          {replayed > 0 &&
-            `. ${formatNumber(replayed)} older ${replayed === 1 ? "scan was" : "scans were"} recorded before variants were stored and ${replayed === 1 ? "is" : "are"} replayed with the current rules`}
+          {replayed > 0 && `. ${t("olderScansReplayed", { count: replayed })}`}
           {replayed > 0 && plan.approximate && t("languageAndScanCountRules")}.
         </>
       }
@@ -197,7 +199,7 @@ function SplitCard({
                   </span>
                 </span>
                 <span className="text-muted-foreground relative shrink-0 tabular-nums">
-                  {formatNumber(value)}
+                  {formatNumber(value, locale)}
                   {total > 0 && ` (${Math.round(share)}%)`}
                 </span>
               </li>
@@ -209,24 +211,15 @@ function SplitCard({
   );
 }
 
-const languageNames = new Intl.DisplayNames(["en"], { type: "language" });
-
-function languageName(tag: string): string {
-  try {
-    return languageNames.of(tag) ?? tag;
-  } catch {
-    return tag;
-  }
-}
-
 /** Top visitor languages (the browser's preferred language at scan time). */
 export function LanguagesCard({ languages }: { languages: LanguageBreakdown }) {
   const t = use(getAppTranslations("app.dashboard.codes.analyticsExtra"));
+  const { language } = use(scanLabels(use(getAppLocale())));
   return (
     <BreakdownCard
       items={languages.rows.map((row) => ({
         label: row.value
-          ? `${languageName(row.value)} (${row.value})`
+          ? `${language(row.value)} (${row.value})`
           : t("unknown"),
         count: row.count,
         mark: languageMark(row.value),
@@ -238,6 +231,7 @@ export function LanguagesCard({ languages }: { languages: LanguageBreakdown }) {
 }
 
 function PageEventsCard({ events }: { events: PageEventSummary }) {
+  const locale = use(getAppLocale());
   const t = use(getAppTranslations("app.dashboard.codes.analyticsExtra"));
   return (
     <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
@@ -247,12 +241,18 @@ function PageEventsCard({ events }: { events: PageEventSummary }) {
         title={t("pageActivity")}
       >
         <div className="grid grid-cols-3 gap-3">
-          <Stat label={t("pageViews")} value={formatNumber(events.views)} />
+          <Stat
+            label={t("pageViews")}
+            value={formatNumber(events.views, locale)}
+          />
           <Stat
             label={t("uniqueViewers")}
-            value={formatNumber(events.visitors)}
+            value={formatNumber(events.visitors, locale)}
           />
-          <Stat label={t("taps")} value={formatNumber(events.interactions)} />
+          <Stat
+            label={t("taps")}
+            value={formatNumber(events.interactions, locale)}
+          />
         </div>
       </PageSection>
       <BreakdownCard

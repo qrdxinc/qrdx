@@ -1,6 +1,7 @@
 "use client";
 
 import { Input } from "@repo/design-system/components/ui/input";
+import { useTranslations } from "next-intl";
 import { useId } from "react";
 import {
   ChoiceField,
@@ -42,6 +43,7 @@ export function CouponEditor({
   value,
   onChange,
 }: BlockEditorProps<CouponProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.couponEditor");
   const set = (patch: Partial<CouponProps>) => onChange({ ...value, ...patch });
   const barcodeIssue =
     value.barcode === "none"
@@ -51,14 +53,14 @@ export function CouponEditor({
   return (
     <div className="space-y-4">
       <TextField
-        label="Headline"
+        label={t("headline")}
         maxLength={80}
         onChange={(headline) => set({ headline })}
-        placeholder="20% off your next order"
+        placeholder={t("n20OffYourNextOrder")}
         value={value.headline}
       />
       <TextField
-        label="Description"
+        label={t("description")}
         maxLength={500}
         multiline
         onChange={(description) => set({ description })}
@@ -66,19 +68,19 @@ export function CouponEditor({
         value={value.description}
       />
       <TextField
-        label="Coupon code"
+        label={t("couponCode")}
         maxLength={48}
         onChange={(code) => set({ code })}
-        placeholder="WELCOME20"
+        placeholder={t("welcome20")}
         value={value.code}
       />
       <ChoiceField
-        label="Barcode"
+        label={t("barcode")}
         onChange={(barcode) => set({ barcode })}
         options={[
-          { value: "none", label: "None" },
-          { value: "code128", label: "Code 128" },
-          { value: "ean13", label: "EAN-13" },
+          { value: "none", label: t("none") },
+          { value: "code128", label: t("code128") },
+          { value: "ean13", label: t("ean13") },
         ]}
         value={value.barcode}
       />
@@ -87,10 +89,10 @@ export function CouponEditor({
           hint={
             barcodeIssue ??
             (value.barcode === "ean13"
-              ? "12 digits (the check digit is added) or all 13."
-              : "Leave empty to encode the coupon code.")
+              ? t("n12DigitsTheCheckDigit")
+              : t("leaveEmptyToEncodeThe"))
           }
-          label="Barcode value"
+          label={t("barcodeValue")}
           maxLength={48}
           onChange={(barcodeValue) => set({ barcodeValue })}
           placeholder={value.code}
@@ -99,19 +101,19 @@ export function CouponEditor({
       )}
       <div className="grid grid-cols-2 gap-3">
         <DateField
-          label="Valid from"
+          label={t("validFrom")}
           onChange={(validFrom) => set({ validFrom })}
           value={value.validFrom}
         />
         <DateField
-          label="Valid until"
+          label={t("validUntil")}
           min={value.validFrom}
           onChange={(validUntil) => set({ validUntil })}
           value={value.validUntil}
         />
       </div>
       <TextField
-        label="Terms and conditions"
+        label={t("termsAndConditions")}
         maxLength={2000}
         multiline
         onChange={(terms) => set({ terms })}
@@ -120,14 +122,14 @@ export function CouponEditor({
       />
       <SwitchField
         checked={value.redeemable}
-        hint="Visitors tap Redeem at the counter; redemptions are counted on the page's Responses screen. It can't stop the same code being used on another phone."
-        label="Redeem button"
+        hint={t("visitorsTapRedeemAtThe")}
+        label={t("redeemButton")}
         onChange={(redeemable) => set({ redeemable })}
       />
       <div className="space-y-3 rounded-md border p-3">
-        <p className="text-xs font-medium">Button (optional)</p>
+        <p className="text-xs font-medium">{t("buttonOptional")}</p>
         <TextField
-          label="Label"
+          label={t("label")}
           maxLength={40}
           onChange={(label) =>
             set({
@@ -137,11 +139,11 @@ export function CouponEditor({
                   : undefined,
             })
           }
-          placeholder="Shop online"
+          placeholder={t("shopOnline")}
           value={value.cta?.label}
         />
         <UrlField
-          label="Link"
+          label={t("link")}
           onChange={(url) =>
             set({
               cta:

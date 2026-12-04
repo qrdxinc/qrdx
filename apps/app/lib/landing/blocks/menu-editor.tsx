@@ -2,6 +2,7 @@
 
 import { Input } from "@repo/design-system/components/ui/input";
 import { cn } from "@repo/design-system/lib/utils";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 import {
   ChoiceField,
@@ -14,10 +15,8 @@ import {
 } from "@/components/landing/editor/fields";
 import type { BlockEditorProps } from "../registry";
 import {
-  ALLERGEN_LABELS,
   ALLERGENS,
   type Allergen,
-  DIET_LABELS,
   DIET_TAGS,
   type DietTag,
   MAX_MENU_ITEMS,
@@ -96,6 +95,7 @@ function PriceField({
   value: number | null;
   onChange: (value: number | null) => void;
 }) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.menuEditor");
   const id = useId();
   const [text, setText] = useState(value === null ? "" : String(value));
   useEffect(() => {
@@ -110,11 +110,9 @@ function PriceField({
   const invalid = parsePrice(text) === undefined;
   return (
     <FieldRow
-      hint={
-        invalid ? "Enter a number, like 12.50" : "Leave empty to hide the price"
-      }
+      hint={invalid ? t("enterANumberLike12") : t("leaveEmptyToHideThe")}
       htmlFor={id}
-      label="Price"
+      label={t("price")}
     >
       <Input
         aria-invalid={invalid || undefined}
@@ -131,6 +129,22 @@ function PriceField({
       />
     </FieldRow>
   );
+}
+
+/** Diet tags and allergens in the person's language (the menu block's own words). */
+export function useTagNames(): {
+  diet: Record<DietTag, string>;
+  allergens: Record<Allergen, string>;
+} {
+  const t = useTranslations("scanPages.hosted.menu");
+  return {
+    diet: Object.fromEntries(
+      DIET_TAGS.map((tag) => [tag, t(`diet.${tag}`)]),
+    ) as Record<DietTag, string>,
+    allergens: Object.fromEntries(
+      ALLERGENS.map((allergen) => [allergen, t(`allergens.${allergen}`)]),
+    ) as Record<Allergen, string>,
+  };
 }
 
 export function TagToggles<T extends string>({
@@ -190,17 +204,19 @@ function ItemFields({
   item: MenuItem;
   update: (patch: Partial<MenuItem>) => void;
 }) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.menuEditor");
+  const names = useTagNames();
   return (
     <div className="space-y-3">
       <TextField
-        label="Name"
+        label={t("name")}
         maxLength={120}
         onChange={(name) => update({ name })}
-        placeholder="Margherita pizza"
+        placeholder={t("margheritaPizza")}
         value={item.name}
       />
       <TextField
-        label="Description"
+        label={t("description")}
         maxLength={500}
         multiline
         onChange={(description) => update({ description })}
@@ -213,47 +229,47 @@ function ItemFields({
           value={item.price}
         />
         <TextField
-          hint="After the price"
-          label="Price note"
+          hint={t("afterThePrice")}
+          label={t("priceNote")}
           maxLength={40}
           onChange={(priceNote) => update({ priceNote })}
-          placeholder="per glass"
+          placeholder={t("perGlass")}
           value={item.priceNote}
         />
       </div>
       <SwitchField
         checked={item.soldOut}
-        hint="Stays on the menu, marked as sold out"
-        label="Sold out"
+        hint={t("staysOnTheMenuMarked")}
+        label={t("soldOut")}
         onChange={(soldOut) => update({ soldOut })}
       />
       <details className="group space-y-3">
         <summary className="text-muted-foreground cursor-pointer text-xs font-medium select-none">
-          Photo, badge, dietary info and allergens
+          {t("photoBadgeDietaryInfoAnd")}
         </summary>
         <div className="space-y-3 pt-3">
           <ImageField
-            label="Photo"
+            label={t("photo")}
             onChange={(image) => update({ image })}
             value={item.image}
           />
           <TextField
-            label="Badge"
+            label={t("badge")}
             maxLength={30}
             onChange={(badge) => update({ badge })}
-            placeholder="Chef's pick"
+            placeholder={t("chefsPick")}
             value={item.badge}
           />
           <TagToggles<DietTag>
-            label="Dietary"
-            labels={DIET_LABELS}
+            label={t("dietary")}
+            labels={names.diet}
             onChange={(diet) => update({ diet })}
             options={DIET_TAGS}
             value={item.diet}
           />
           <TagToggles<Allergen>
-            label="Allergens"
-            labels={ALLERGEN_LABELS}
+            label={t("allergens")}
+            labels={names.allergens}
             onChange={(allergens) => update({ allergens })}
             options={ALLERGENS}
             value={item.allergens}
@@ -265,6 +281,7 @@ function ItemFields({
 }
 
 export function MenuEditor({ value, onChange }: BlockEditorProps<MenuProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.menuEditor");
   const set = (patch: Partial<MenuProps>) => onChange({ ...value, ...patch });
   const totalItems = value.sections.reduce(
     (total, section) => total + section.items.length,
@@ -277,56 +294,58 @@ export function MenuEditor({ value, onChange }: BlockEditorProps<MenuProps>) {
   return (
     <div className="space-y-4">
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={80}
         onChange={(title) => set({ title })}
-        placeholder="Menu"
+        placeholder={t("menu")}
         value={value.title}
       />
       <SelectField
-        label="Currency"
+        label={t("currency")}
         onChange={(currency) => set({ currency })}
         options={currencies.map((code) => ({ value: code, label: code }))}
         value={value.currency}
       />
       <ChoiceField
-        label="Style"
+        label={t("style")}
         onChange={(style) => set({ style })}
         options={[
-          { value: "cards", label: "Cards" },
+          { value: "cards", label: t("cards") },
           {
             value: "classic",
-            label: "Classic",
-            title: "Like a printed menu, with dotted lines to the price",
+            label: t("classic"),
+            title: t("likeAPrintedMenuWith"),
           },
         ]}
         value={value.style}
       />
       <SwitchField
         checked={value.showNav}
-        hint="Shortcut chips at the top when the menu has 2 or more sections"
-        label="Section shortcuts"
+        hint={t("shortcutChipsAtTheTop")}
+        label={t("sectionShortcuts")}
         onChange={(showNav) => set({ showNav })}
       />
       <ListEditor<MenuSection>
-        addLabel="Add section"
+        addLabel={t("addSection")}
         create={newSection}
-        itemLabel={(section, index) => section.name || `Section ${index + 1}`}
+        itemLabel={(section, index) =>
+          section.name || t("sectionN", { n: String(index + 1) })
+        }
         items={value.sections}
-        label="Sections"
+        label={t("sections")}
         max={MAX_MENU_SECTIONS}
         onChange={(sections) => set({ sections })}
         renderItem={(section, updateSection) => (
           <div className="space-y-3">
             <TextField
-              label="Section name"
+              label={t("sectionName")}
               maxLength={80}
               onChange={(name) => updateSection({ name })}
-              placeholder="Mains"
+              placeholder={t("mains")}
               value={section.name}
             />
             <TextField
-              label="Section description"
+              label={t("sectionDescription")}
               maxLength={300}
               multiline
               onChange={(description) => updateSection({ description })}
@@ -334,11 +353,13 @@ export function MenuEditor({ value, onChange }: BlockEditorProps<MenuProps>) {
               value={section.description}
             />
             <ListEditor<MenuItem>
-              addLabel="Add item"
+              addLabel={t("addItem")}
               create={newItem}
-              itemLabel={(item, index) => item.name || `Item ${index + 1}`}
+              itemLabel={(item, index) =>
+                item.name || t("itemN", { n: String(index + 1) })
+              }
               items={section.items}
-              label="Items"
+              label={t("items")}
               max={Math.max(
                 section.items.length,
                 MAX_MENU_ITEMS - totalItems + section.items.length,
@@ -352,8 +373,8 @@ export function MenuEditor({ value, onChange }: BlockEditorProps<MenuProps>) {
         )}
       />
       <TextField
-        hint="Allergen notice, service charge, opening hours…"
-        label="Footnote"
+        hint={t("allergenNoticeServiceChargeOpening")}
+        label={t("footnote")}
         maxLength={500}
         multiline
         onChange={(footnote) => set({ footnote })}

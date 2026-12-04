@@ -33,7 +33,7 @@ import {
   Diamonds as Gem,
   Export as Upload,
 } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Papa from "papaparse";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDropzone } from "react-dropzone";
@@ -157,6 +157,7 @@ export function ImportWizard({
   /** Where this person's import in this workspace is kept (for resume) */
   storeKey: string;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.import.importWizard");
   const issueText = useImportIssueText();
   const openGetProDialog = useGetProDialogStore(
@@ -443,7 +444,7 @@ export function ImportWizard({
               {bulkPlans.length > 0 &&
                 ` ${t("bulkplansImportUpToMax", {
                   bulkPlans: formatPlanList(bulkPlans),
-                  MAX_IMPORT_ROWS: formatCount(MAX_IMPORT_ROWS),
+                  MAX_IMPORT_ROWS: formatCount(MAX_IMPORT_ROWS, locale),
                 })}`}
             </p>
             <Button className="mt-2" onClick={openGetProDialog} size="sm">
@@ -497,11 +498,11 @@ export function ImportWizard({
               {slugPlans.length > 0
                 ? t("csvColumnsSlugOnPlans", {
                     slugPlans: formatPlanList(slugPlans),
-                    rows: formatCount(MAX_IMPORT_ROWS),
+                    rows: formatCount(MAX_IMPORT_ROWS, locale),
                     size: String(MAX_IMPORT_FILE_BYTES / 1024 / 1024),
                   })
                 : t("csvColumns", {
-                    rows: formatCount(MAX_IMPORT_ROWS),
+                    rows: formatCount(MAX_IMPORT_ROWS, locale),
                     size: String(MAX_IMPORT_FILE_BYTES / 1024 / 1024),
                   })}
             </p>
@@ -515,8 +516,8 @@ export function ImportWizard({
         {file?.truncated && (
           <p className="text-muted-foreground text-sm">
             {t("thisFileHasMoreThan", {
-              MAX_IMPORT_ROWS: formatCount(MAX_IMPORT_ROWS),
-              MAX_IMPORT_ROWS2: formatCount(MAX_IMPORT_ROWS),
+              MAX_IMPORT_ROWS: formatCount(MAX_IMPORT_ROWS, locale),
+              MAX_IMPORT_ROWS2: formatCount(MAX_IMPORT_ROWS, locale),
             })}
           </p>
         )}
@@ -694,7 +695,7 @@ export function ImportWizard({
             <p className="text-muted-foreground text-xs">
               {t("showingTheFirstPreviewRows", {
                 PREVIEW_ROWS,
-                length: formatCount(rows.length),
+                length: formatCount(rows.length, locale),
               })}
             </p>
           )}
@@ -730,7 +731,7 @@ export function ImportWizard({
                 : ""}
               {validRows.length > IMPORT_CHUNK_SIZE &&
                 t("sentImportChunkSizeAt", {
-                  IMPORT_CHUNK_SIZE: formatCount(IMPORT_CHUNK_SIZE),
+                  IMPORT_CHUNK_SIZE: formatCount(IMPORT_CHUNK_SIZE, locale),
                 })}
             </span>
           </div>

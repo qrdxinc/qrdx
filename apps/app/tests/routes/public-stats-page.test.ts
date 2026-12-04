@@ -102,7 +102,8 @@ describe("/stats/<token> metadata", () => {
     expect(pro.robots).toMatchObject({ index: false, follow: false });
     expect(pro.openGraph).toMatchObject({
       title: "Bloom Cafe · Spring menu scan report",
-      images: [{ url: `/stats/${"a".repeat(32)}/og` }],
+      // The card in the page's language (ee/client-portal/stats-og.tsx).
+      images: [{ url: `/stats/${"a".repeat(32)}/og?lang=en` }],
     });
     // Business: no " | QRdx" suffix, the client's name and icon instead.
     found.brand = { hideQrdx: true };

@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
 import { PageSection } from "@/components/app-shell/page-section";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
+import { useScopeCopy } from "@/components/oauth/scope-copy";
 import { UploadButton } from "@/lib/files/components/upload-button";
 import {
   MAX_APP_DESCRIPTION_LENGTH,
@@ -18,11 +19,7 @@ import {
   type OAuthAppInput,
   oauthAppInputSchema,
 } from "@/lib/oauth-apps/validation";
-import {
-  OAUTH_SCOPE_INFO,
-  OAUTH_SCOPES,
-  type OAuthScope,
-} from "@/lib/oauth-scopes";
+import { OAUTH_SCOPES, type OAuthScope } from "@/lib/oauth-scopes";
 
 export interface OAuthAppFormValues {
   name: string;
@@ -104,6 +101,7 @@ export function OAuthAppForm({
   onSubmit: (input: OAuthAppInput) => Promise<string | null>;
 }) {
   const t = useTranslations("app.settings.developers.oauthAppForm");
+  const scopeText = useScopeCopy();
   const id = useId();
   const [values, setValues] = useState(initial);
   const [error, setError] = useState<string | null>(null);
@@ -127,7 +125,7 @@ export function OAuthAppForm({
     const input = toInput(values);
     const parsed = oauthAppInputSchema.safeParse(input);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Check the form.");
+      setError(parsed.error.issues[0]?.message ?? t("checkTheForm"));
       return;
     }
     setError(null);
@@ -281,13 +279,13 @@ export function OAuthAppForm({
                   />
                   <span className="min-w-0 space-y-0.5">
                     <span className="flex flex-wrap items-baseline gap-x-2 text-sm font-medium">
-                      {OAUTH_SCOPE_INFO[scope].label}
+                      {scopeText.label(scope)}
                       <code className="text-muted-foreground font-mono text-xs font-normal">
                         {scope}
                       </code>
                     </span>
                     <span className="text-muted-foreground block text-xs">
-                      {OAUTH_SCOPE_INFO[scope].consent}
+                      {scopeText.consent(scope)}
                     </span>
                   </span>
                 </label>

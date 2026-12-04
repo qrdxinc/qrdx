@@ -7,7 +7,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@repo/design-system/components/ui/chart";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Bar,
   BarChart,
@@ -82,6 +82,7 @@ export function CompareChart({
   series: { id: string; label: string; counts: number[] }[];
   interval?: SeriesInterval;
 }) {
+  const locale = useLocale();
   const config = Object.fromEntries(
     series.map((item, index) => [
       item.id,
@@ -102,7 +103,9 @@ export function CompareChart({
           axisLine={false}
           dataKey="date"
           minTickGap={24}
-          tickFormatter={(value) => formatBucket(String(value), interval)}
+          tickFormatter={(value) =>
+            formatBucket(String(value), interval, locale)
+          }
           tickLine={false}
         />
         <YAxis
@@ -113,7 +116,9 @@ export function CompareChart({
         />
         <ChartTooltip
           content={(props) => <ChartTooltipContent {...props} />}
-          labelFormatter={(value) => formatBucketSpan(String(value), interval)}
+          labelFormatter={(value) =>
+            formatBucketSpan(String(value), interval, locale)
+          }
         />
         <ChartLegend content={<ChartLegendContent />} />
         {series.map((item) => (

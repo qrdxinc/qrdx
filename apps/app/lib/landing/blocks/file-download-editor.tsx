@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { newItemId } from "@/components/landing/block-kit";
 import { TextField } from "@/components/landing/editor/fields";
@@ -16,28 +17,31 @@ export function FileDownloadEditor({
   onChange,
   context,
 }: BlockEditorProps<FileDownloadBlockProps>) {
+  const t = useTranslations(
+    "app.dashboard.pages.blockEditors.fileDownloadEditor",
+  );
   const set = (patch: Partial<FileDownloadBlockProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional, e.g. Downloads"
+        placeholder={t("optionalEGDownloads")}
         value={value.title}
       />
       <TextField
-        label="Description"
+        label={t("description")}
         maxLength={500}
         multiline
         onChange={(description) => set({ description })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         rows={2}
         value={value.description}
       />
       <div className="space-y-1.5">
-        <p className="font-medium text-xs">Files</p>
+        <p className="font-medium text-xs">{t("files")}</p>
         <SourceListEditor<DownloadItem>
           createItem={(source, file) => ({
             id: newItemId(),
@@ -53,10 +57,10 @@ export function FileDownloadEditor({
           onChange={(files) => set({ files })}
           renderItem={(item, update) => (
             <TextField
-              label="Label"
+              label={t("label")}
               maxLength={120}
               onChange={(label) => update({ label })}
-              placeholder="Defaults to the file name"
+              placeholder={t("defaultsToTheFileName")}
               value={item.label}
             />
           )}

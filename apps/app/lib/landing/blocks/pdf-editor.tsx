@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { SwitchField, TextField } from "@/components/landing/editor/fields";
 import { FileSourceField } from "@/lib/files/components/file-source-field";
@@ -11,6 +12,7 @@ export function PdfEditor({
   onChange,
   context,
 }: BlockEditorProps<PdfBlockProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.pdfEditor");
   const set = (patch: Partial<PdfBlockProps>) =>
     onChange({ ...value, ...patch });
   return (
@@ -24,41 +26,41 @@ export function PdfEditor({
         value={value.source}
       />
       <TextField
-        label="Title"
+        label={t("title")}
         maxLength={120}
         onChange={(title) => set({ title })}
-        placeholder="Optional, e.g. Our menu"
+        placeholder={t("optionalEGOurMenu")}
         value={value.title}
       />
       <TextField
-        label="Description"
+        label={t("description")}
         maxLength={500}
         multiline
         onChange={(description) => set({ description })}
-        placeholder="Optional"
+        placeholder={t("optional")}
         rows={2}
         value={value.description}
       />
       <TextField
-        label="Button text"
+        label={t("buttonText")}
         maxLength={40}
         onChange={(openLabel) => set({ openLabel })}
-        placeholder="Open PDF"
+        placeholder={t("openPdf")}
         value={value.openLabel}
       />
       <SwitchField
         checked={value.inline}
         hint={
           value.source?.type === "url" && !canFramePdf(value.source)
-            ? "Only PDFs uploaded to QRdx show on the page. Links to other sites open with the button."
-            : "Shown on tablets and computers. Phones open the PDF full screen."
+            ? t("onlyPdfsUploadedToQrdx")
+            : t("shownOnTabletsAndComputers")
         }
-        label="Show the PDF on the page"
+        label={t("showThePdfOnThe")}
         onChange={(inline) => set({ inline })}
       />
       <SwitchField
         checked={value.allowDownload}
-        label="Download button"
+        label={t("downloadButton")}
         onChange={(allowDownload) => set({ allowDownload })}
       />
     </div>

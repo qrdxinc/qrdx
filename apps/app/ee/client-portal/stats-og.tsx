@@ -1,13 +1,16 @@
 import { loadOgFonts, ogSize } from "@repo/design-system/og/brand";
+import { isLocale } from "@repo/i18n/config";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
+import { getTranslations } from "next-intl/server";
 import { displayUrl } from "@/app/(app)/dashboard/codes/_components/format";
 import {
   CUSTOM_DOMAIN_HEADER,
   isCustomDomainRequest,
 } from "@/app/(app)/dashboard/domains/_lib/hostname";
 import { accentUse } from "@/ee/client-portal/brands-shared";
+import { ogLocaleFor } from "@/lib/i18n/og-locale";
 import { loadPublicStats } from "@/lib/public-stats";
 import { DEFAULT_PUBLIC_STATS_RANGE } from "@/lib/public-stats-shared";
 import { getClientIp } from "@/lib/request-guards";
@@ -49,6 +52,12 @@ export async function GET(
   const accent = brand.accent ?? "#0a0a0a";
   const onAccent = brand.accent ? accentUse(brand.accent).onAccent : "#ffffff";
   const fonts = await loadOgFonts();
+  // The page's language (?lang=, page.tsx), where the card's font draws it.
+  const lang = request.nextUrl.searchParams.get("lang");
+  const t = await getTranslations({
+    locale: ogLocaleFor(isLocale(lang) ? lang : "en"),
+    namespace: "ogImages.statsReport",
+  });
 
   return new ImageResponse(
     <div
@@ -88,7 +97,7 @@ export async function GET(
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <div style={{ fontSize: 30, color: "#525252" }}>Scan report</div>
+        <div style={{ fontSize: 30, color: "#525252" }}>{t("scanReport")}</div>
         <div
           style={{
             fontSize: name.length > 40 ? 60 : 76,
@@ -103,8 +112,8 @@ export async function GET(
 
       <div style={{ display: "flex", fontSize: 24, color: "#737373" }}>
         {stats.hideQrdx
-          ? "Scans over time, places and devices"
-          : "Made with QRdx"}
+          ? t("scansOverTimePlacesAndDevices")
+          : t("madeWithQrdx")}
       </div>
     </div>,
     {

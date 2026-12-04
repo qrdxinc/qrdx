@@ -35,7 +35,7 @@ import {
 } from "iconsax-reactjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { useWorkspaceHref } from "@/components/workspace-provider";
@@ -50,7 +50,7 @@ import {
   updateWebhookEndpoint,
   type WebhookActionResult,
 } from "../_lib/actions";
-import { DELIVERY_STATUS_LABELS, formatDeliveryTime } from "../_lib/format";
+import { formatDeliveryTime } from "../_lib/format";
 import { EndpointDialog, type EndpointFormValues } from "./endpoint-dialog";
 import { SecretDialog } from "./secret-dialog";
 
@@ -59,7 +59,9 @@ export function LastDelivery({
 }: {
   delivery: WebhookEndpointView["lastDelivery"];
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.webhooks.webhooksManager");
+  const statusLabel = useTranslations("app.dashboard.webhooks.deliveryStatus");
   if (!delivery) {
     return (
       <span className="text-muted-foreground">{t("noDeliveriesYet")}</span>
@@ -84,8 +86,8 @@ export function LastDelivery({
         }
       />
       <span className="truncate">
-        {DELIVERY_STATUS_LABELS[delivery.status]} · {delivery.event} ·{" "}
-        {formatDeliveryTime(delivery.createdAt)}
+        {statusLabel(delivery.status)} · {delivery.event} ·{" "}
+        {formatDeliveryTime(delivery.createdAt, locale)}
         {delivery.status !== "succeeded" && delivery.lastError
           ? ` · ${delivery.lastError}`
           : ""}

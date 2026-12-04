@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { newItemId } from "@/components/landing/block-kit";
 import {
@@ -15,24 +16,22 @@ import type { ContactProps } from "./contact";
 type Phone = ContactProps["phones"][number];
 type Email = ContactProps["emails"][number];
 
-const PHONE_OPTIONS = [
-  { value: "mobile", label: "Mobile" },
-  { value: "work", label: "Work" },
-  { value: "home", label: "Home" },
-  { value: "fax", label: "Fax" },
-  { value: "other", label: "Other" },
-] as const;
-
-const EMAIL_OPTIONS = [
-  { value: "work", label: "Work" },
-  { value: "home", label: "Personal" },
-  { value: "other", label: "Other" },
-] as const;
+const PHONE_KINDS = ["mobile", "work", "home", "fax", "other"] as const;
+const EMAIL_KINDS = ["work", "home", "other"] as const;
 
 export function ContactEditor({
   value,
   onChange,
 }: BlockEditorProps<ContactProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.contactEditor");
+  const phoneOptions = PHONE_KINDS.map((kind) => ({
+    value: kind,
+    label: t(`phoneKinds.${kind}`),
+  }));
+  const emailOptions = EMAIL_KINDS.map((kind) => ({
+    value: kind,
+    label: t(`emailKinds.${kind}`),
+  }));
   const set = (patch: Partial<ContactProps>) =>
     onChange({ ...value, ...patch });
   const setAddress = (patch: Partial<ContactProps["address"]>) =>
@@ -41,46 +40,46 @@ export function ContactEditor({
   return (
     <div className="space-y-4">
       <ImageField
-        label="Photo"
+        label={t("photo")}
         onChange={(photo) => set({ photo })}
         value={value.photo}
       />
       <ImageField
-        hint="Optional wide photo across the top of the card, like your office or work."
-        label="Cover image"
+        hint={t("optionalWidePhotoAcrossThe")}
+        label={t("coverImage")}
         onChange={(cover) => set({ cover })}
         value={value.cover}
       />
       <div className="grid grid-cols-2 gap-3">
         <TextField
           autoComplete="given-name"
-          label="First name"
+          label={t("firstName")}
           maxLength={60}
           onChange={(firstName) => set({ firstName })}
           value={value.firstName}
         />
         <TextField
           autoComplete="family-name"
-          label="Last name"
+          label={t("lastName")}
           maxLength={60}
           onChange={(lastName) => set({ lastName })}
           value={value.lastName}
         />
         <TextField
-          label="Job title"
+          label={t("jobTitle")}
           maxLength={100}
           onChange={(jobTitle) => set({ jobTitle })}
           value={value.jobTitle}
         />
         <TextField
-          label="Company"
+          label={t("company")}
           maxLength={100}
           onChange={(company) => set({ company })}
           value={value.company}
         />
       </div>
       <TextField
-        label="Bio"
+        label={t("bio")}
         maxLength={500}
         multiline
         onChange={(bio) => set({ bio })}
@@ -88,30 +87,32 @@ export function ContactEditor({
       />
 
       <ListEditor<Phone>
-        addLabel="Add phone"
+        addLabel={t("addPhone")}
         create={() => ({
           id: newItemId(),
           type: "mobile",
           number: "",
           whatsapp: false,
         })}
-        itemLabel={(item, index) => item.number || `Phone ${index + 1}`}
+        itemLabel={(item, index) =>
+          item.number || t("phoneN", { n: String(index + 1) })
+        }
         items={value.phones}
-        label="Phones"
+        label={t("phones")}
         max={5}
         onChange={(phones) => set({ phones })}
         renderItem={(item, update) => (
           <>
             <div className="grid grid-cols-[7rem_1fr] gap-2">
               <SelectField
-                label="Type"
+                label={t("type")}
                 onChange={(type) => update({ type })}
-                options={PHONE_OPTIONS}
+                options={phoneOptions}
                 value={item.type}
               />
               <TextField
                 inputMode="tel"
-                label="Number"
+                label={t("number")}
                 maxLength={32}
                 onChange={(number) => update({ number })}
                 placeholder="+1 555 0100"
@@ -121,7 +122,7 @@ export function ContactEditor({
             </div>
             <SwitchField
               checked={item.whatsapp}
-              label="Reachable on WhatsApp"
+              label={t("reachableOnWhatsapp")}
               onChange={(whatsapp) => update({ whatsapp })}
             />
           </>
@@ -129,27 +130,29 @@ export function ContactEditor({
       />
 
       <ListEditor<Email>
-        addLabel="Add email"
+        addLabel={t("addEmail")}
         create={() => ({ id: newItemId(), type: "work", address: "" })}
-        itemLabel={(item, index) => item.address || `Email ${index + 1}`}
+        itemLabel={(item, index) =>
+          item.address || t("emailN", { n: String(index + 1) })
+        }
         items={value.emails}
-        label="Emails"
+        label={t("emails")}
         max={5}
         onChange={(emails) => set({ emails })}
         renderItem={(item, update) => (
           <div className="grid grid-cols-[7rem_1fr] gap-2">
             <SelectField
-              label="Type"
+              label={t("type")}
               onChange={(type) => update({ type })}
-              options={EMAIL_OPTIONS}
+              options={emailOptions}
               value={item.type}
             />
             <TextField
               inputMode="email"
-              label="Address"
+              label={t("address")}
               maxLength={254}
               onChange={(address) => update({ address })}
-              placeholder="name@example.com"
+              placeholder={t("nameExampleCom")}
               type="email"
               value={item.address}
             />
@@ -158,41 +161,41 @@ export function ContactEditor({
       />
 
       <UrlField
-        label="Website"
+        label={t("website")}
         onChange={(website) => set({ website })}
         value={value.website}
       />
 
       <fieldset className="space-y-3">
-        <legend className="mb-1.5 text-xs font-medium">Address</legend>
+        <legend className="mb-1.5 text-xs font-medium">{t("address")}</legend>
         <TextField
           autoComplete="street-address"
-          label="Street"
+          label={t("street")}
           maxLength={200}
           onChange={(street) => setAddress({ street })}
           value={value.address.street}
         />
         <div className="grid grid-cols-2 gap-3">
           <TextField
-            label="City"
+            label={t("city")}
             maxLength={100}
             onChange={(city) => setAddress({ city })}
             value={value.address.city}
           />
           <TextField
-            label="Postal code"
+            label={t("postalCode")}
             maxLength={20}
             onChange={(postalCode) => setAddress({ postalCode })}
             value={value.address.postalCode}
           />
           <TextField
-            label="State / region"
+            label={t("stateRegion")}
             maxLength={100}
             onChange={(region) => setAddress({ region })}
             value={value.address.region}
           />
           <TextField
-            label="Country"
+            label={t("country")}
             maxLength={100}
             onChange={(country) => setAddress({ country })}
             value={value.address.country}
@@ -202,13 +205,13 @@ export function ContactEditor({
 
       <SwitchField
         checked={value.showSave}
-        hint="Visitors download a vCard (.vcf) with these details and photo."
-        label="Save contact button"
+        hint={t("visitorsDownloadAVcardVcf")}
+        label={t("saveContactButton")}
         onChange={(showSave) => set({ showSave })}
       />
       <SwitchField
         checked={value.showShare}
-        label="Share button"
+        label={t("shareButton")}
         onChange={(showShare) => set({ showShare })}
       />
     </div>

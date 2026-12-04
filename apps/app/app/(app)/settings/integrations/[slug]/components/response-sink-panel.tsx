@@ -34,7 +34,7 @@ import {
   suggestConsentField,
   suggestMapping,
 } from "@repo/integrations/src/sinks/mapping";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { SyncStatus } from "@/components/data-connections/sync-status";
@@ -53,6 +53,7 @@ import {
 } from "@/lib/data-connections/client";
 import type { ScopedFormPage } from "@/lib/data-connections/data";
 import { mappingsToSave } from "@/lib/data-connections/sink-mappings";
+import { formatCount } from "@/lib/format-count";
 import { useCursorList } from "@/lib/hooks/use-cursor-list";
 import type { CursorPage } from "@/lib/keyset-cursor";
 
@@ -74,6 +75,7 @@ interface ResponseSinkPanelProps {
  * Zoho CRM gets a last name, the on switch and the last sync.
  */
 export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
+  const locale = useLocale();
   const t = useTranslations("app.settings.integrations.responseSinkPanel");
   const id = useId();
   const [view, setView] = useState<SinkViewData | null>(null);
@@ -471,7 +473,8 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
               <SelectContent>
                 {audiences.map((audience) => (
                   <SelectItem key={audience.id} value={audience.id}>
-                    {audience.name} ({audience.memberCount.toLocaleString()})
+                    {audience.name} ({formatCount(audience.memberCount, locale)}
+                    )
                   </SelectItem>
                 ))}
               </SelectContent>

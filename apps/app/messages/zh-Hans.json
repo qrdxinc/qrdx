@@ -4889,7 +4889,13 @@
           "apiKey": "API 密钥",
           "forWorkspacenameItCanDo": "适用于 {workspaceName}。它可执行你的角色所允许的操作，且不超出其权限范围。",
           "forYourOwnWorkspaceWithin": "适用于你自己的工作区，权限范围由你选择。",
-          "keyRevoked": "密钥已撤销"
+          "keyRevoked": "密钥已撤销",
+          "lastUsedDate": "上次使用：{date}",
+          "neverUsed": "从未使用",
+          "expiredDate": "已于 {date} 过期",
+          "expiresDate": "{date} 过期",
+          "byName": "创建者：{name}",
+          "aFormerMember": "已离开的成员"
         },
         "appCredentials": {
           "credentials": "凭据",
@@ -4957,7 +4963,12 @@
           },
           "expiryDays": "{days, plural, one {# 天} other {# 天}}",
           "expiryOneYear": "1 年",
-          "checkTheForm": "请检查表单。"
+          "checkTheForm": "请检查表单。",
+          "issues": {
+            "name": "请为密钥命名。",
+            "nameTooLong": "名称最多 64 个字符。",
+            "scopes": "请至少选择一个权限范围。"
+          }
         },
         "developersView": {
           "oauthApps": "OAuth 应用",
@@ -5014,7 +5025,8 @@
           "httpsAcmeComOauthQrdx": "https://acme.com/oauth/qrdx/callback\nhttp://localhost:3000/callback",
           "changingTheNameLogoOr": " 更改名称、徽标或网站后，已验证标识将被移除，直到 QRdx 再次审核该应用。",
           "uploadsAreSavedToThis": "上传的文件会保存到此工作区的文件中。",
-          "pasteAnHttpsLinkTo": "粘贴指向该图片的 https:// 链接。"
+          "pasteAnHttpsLinkTo": "粘贴指向该图片的 https:// 链接。",
+          "checkTheForm": "请检查表单。"
         },
         "oauthAppList": {
           "verified": "已验证",
@@ -5525,7 +5537,6 @@
           "createADynamicQrCode": "创建一个动态二维码，它的扫描数据就会显示在这里，与此工作区中的其他二维码并列。",
           "goToCodes": "前往二维码",
           "scansOverTime": "扫描趋势",
-          "allCodesPerDayLast": "所有二维码，按天统计，最近 {value}（UTC）",
           "topCodes": "热门二维码",
           "noScansInThisPeriod": "此时间段内没有扫描",
           "compareCodes": "对比二维码",
@@ -5541,7 +5552,6 @@
           "totalScans": "总扫描次数",
           "scansInRange": "范围内扫描次数",
           "uniqueVisitors": "独立访客",
-          "allCodesLastValue": "所有二维码，最近 {value}",
           "topCountries": "热门国家和地区",
           "devices": "设备",
           "unknown": "未知",
@@ -5898,7 +5908,8 @@
           "languageAndScanCountRules": "（语言和扫描次数规则无法回放，因此这些数据可能包含被规则转到其他地方的扫描）",
           "unknown": "未知",
           "sinceDate": "自 {date} 起，{timeZone}",
-          "sinceDateBusiest": "自 {date} 起，{timeZone} · 最忙时段 {hour}:00"
+          "sinceDateBusiest": "自 {date} 起，{timeZone} · 最忙时段 {hour}:00",
+          "olderScansReplayed": "{count, plural, other {有 # 次较早的扫描记录于变体存储功能上线之前，现按当前规则重新计算}}"
         },
         "analyticsTab": {
           "exportCsv": "导出 CSV",
@@ -5964,7 +5975,9 @@
           "changeWhatThisCodeOpens": "更改此二维码打开的内容",
           "pickAStartingPointYou": "选择一个起点。你可以在编辑器中更改每个区块、颜色和文字。",
           "theShortLinkAndPrinted": "短链接和已印刷的二维码保持不变，扫描次数仍会在这里统计。它现在打开的是{opensNow}。",
-          "untitledTypelabel": "未命名{typeLabel}"
+          "untitledTypelabel": "未命名{typeLabel}",
+          "scansNowOpenValue": "现在扫描将打开 {value}。",
+          "aPageThatWasDeleted": "一个已被删除的页面"
         },
         "codeTabsNav": {
           "codeSections": "二维码分区",
@@ -6481,7 +6494,9 @@
           "opens": "次打开",
           "movedToTrash": "已移至回收站",
           "created": "已创建",
-          "shortLinkCopied": "短链接已复制"
+          "shortLinkCopied": "短链接已复制",
+          "scanCount": "{count, plural, other {# 次扫描}}",
+          "sevenDaysShort": "7天"
         },
         "codesHeader": {
           "dynamicQrCodes": "动态二维码：",
@@ -6598,7 +6613,17 @@
             "scans": "扫描最多",
             "recent": "最近扫描",
             "title": "标题 A–Z"
-          }
+          },
+          "statuses": {
+            "active": "启用中",
+            "archived": "已归档",
+            "trash": "回收站"
+          },
+          "types": {
+            "link": "网站链接",
+            "page": "托管页面"
+          },
+          "favorites": "收藏夹"
         },
         "codesView": {
           "noDynamicQrCodesYet": "暂无动态二维码",
@@ -6993,7 +7018,11 @@
         },
         "scanSourceCard": {
           "qrScansAndNfcTaps": "二维码扫描和 NFC 触碰",
-          "qrQrScansNfcNfc": "{qr} 次二维码扫描，{nfc} 次 NFC 触碰"
+          "qrQrScansNfcNfc": "{qr} 次二维码扫描，{nfc} 次 NFC 触碰",
+          "sources": {
+            "qr": "二维码扫描",
+            "nfc": "NFC 轻触"
+          }
         },
         "shareStatsDialog": {
           "shareAnalytics": "分享分析数据",
@@ -7043,7 +7072,10 @@
           "scanLimit": "已达扫描上限",
           "scanLimitTitle": "已达扫描上限：扫描将跳转到备用 URL 或中性页面，直到你提高或清除上限",
           "notStarted": "尚未开始",
-          "notStartedTitle": "尚未开始：在开始日期之前，扫描者会看到“稍后再来”页面"
+          "notStartedTitle": "尚未开始：在开始日期之前，扫描者会看到“稍后再来”页面",
+          "active": "启用中",
+          "archived": "已归档",
+          "disabled": "已停用"
         },
         "tagDialogs": {
           "color": "颜色",
@@ -7437,7 +7469,8 @@
             "currentPage": "当前页面",
             "currentPageTitled": "当前页面（{title}）",
             "notFoundPage": "“未找到”页面"
-          }
+          },
+          "pageTypeFallback": "页面"
         },
         "themeControls": {
           "savedThemes": "已保存的主题",
@@ -7510,7 +7543,10 @@
           "altText": "替代文字",
           "moveUp": "上移",
           "moveDown": "下移",
-          "remove": "移除"
+          "remove": "移除",
+          "imageHint": "粘贴 JPG、PNG、WebP 或 SVG 图片的链接。",
+          "altTextHint": "为使用屏幕阅读器的用户描述这张图片。",
+          "add": "添加"
         },
         "unpublishedBar": {
           "notLiveYet": "尚未上线。",
@@ -7661,6 +7697,538 @@
             "forms": "表单",
             "commerce": "菜单与商务",
             "layout": "布局"
+          }
+        },
+        "blockEditors": {
+          "addressMapEditor": {
+            "sectionTitle": "区块标题",
+            "optionalEGVisitUs": "选填，例如：欢迎光临",
+            "placeName": "地点名称",
+            "optionalEGCaféLuna": "选填，例如：Café Luna",
+            "street": "街道",
+            "city": "城市",
+            "postalCode": "邮政编码",
+            "stateRegion": "省 / 自治区 / 直辖市",
+            "country": "国家/地区",
+            "note": "备注",
+            "optionalEGEntranceOn": "选填，例如：入口在第 2 街",
+            "embedsGoogleMapsWhichLoads": "嵌入 Google Maps，访客访问时会从 Google 加载内容。",
+            "showAMap": "显示地图",
+            "addsAWazeButtonNext": "在 Google Maps 和 Apple Maps 旁添加 Waze 按钮。",
+            "wazeButton": "Waze 按钮"
+          },
+          "appsEditor": {
+            "appName": "应用名称",
+            "description": "描述",
+            "appIcon": "应用图标",
+            "appStoreLink": "App Store 链接",
+            "googlePlayLink": "Google Play 链接",
+            "shownFirstOnComputersAnd": "在电脑和其他设备上优先显示。",
+            "websiteOrWebApp": "网站或网页应用",
+            "websiteButtonLabel": "网站按钮文字",
+            "openInYourBrowser": "在浏览器中打开",
+            "shownFirstOnIphone": "在 iPhone 和 iPad 上优先显示。",
+            "shownFirstOnAndroid": "在 Android 手机和平板上优先显示。",
+            "notAStoreLink": "这看起来不是 {host} 链接。"
+          },
+          "audioEditor": {
+            "tracks": "曲目",
+            "title": "标题",
+            "optionalEGNewEp": "选填，例如：新 EP",
+            "description": "描述",
+            "optional": "选填",
+            "coverImage": "封面图片",
+            "trackTitle": "曲目标题",
+            "artist": "艺人",
+            "downloadButton": "下载按钮"
+          },
+          "buttonEditor": {
+            "label": "标签",
+            "aWebLinkAnEmail": "网页链接、邮箱地址或电话号码。",
+            "link": "链接",
+            "style": "样式",
+            "noteUnderTheButton": "按钮下方的备注",
+            "optionalEGOpensIn": "选填，例如：在 Google Maps 中打开",
+            "styles": {
+              "filled": "实心",
+              "outline": "描边",
+              "soft": "柔和"
+            }
+          },
+          "contactEditor": {
+            "address": "地址",
+            "photo": "照片",
+            "optionalWidePhotoAcrossThe": "名片顶部可选的宽幅照片，例如您的办公室或工作场景。",
+            "coverImage": "封面图片",
+            "firstName": "名",
+            "lastName": "姓",
+            "jobTitle": "职位",
+            "company": "公司",
+            "bio": "简介",
+            "addPhone": "添加电话",
+            "phones": "电话",
+            "type": "类型",
+            "number": "号码",
+            "reachableOnWhatsapp": "可通过 WhatsApp 联系",
+            "addEmail": "添加邮箱",
+            "emails": "邮箱",
+            "nameExampleCom": "name@example.com",
+            "website": "网站",
+            "street": "街道",
+            "city": "城市",
+            "postalCode": "邮政编码",
+            "stateRegion": "省 / 州 / 地区",
+            "country": "国家/地区",
+            "visitorsDownloadAVcardVcf": "访客可下载包含这些信息和照片的 vCard（.vcf）文件。",
+            "saveContactButton": "保存联系人按钮",
+            "shareButton": "分享按钮",
+            "phoneKinds": {
+              "mobile": "手机",
+              "work": "工作",
+              "home": "住宅",
+              "fax": "传真",
+              "other": "其他"
+            },
+            "emailKinds": {
+              "work": "工作",
+              "home": "个人",
+              "other": "其他"
+            },
+            "phoneN": "电话 {n}",
+            "emailN": "邮箱 {n}"
+          },
+          "couponEditor": {
+            "buttonOptional": "按钮（可选）",
+            "headline": "标题",
+            "n20OffYourNextOrder": "下次下单立享 20% 优惠",
+            "description": "描述",
+            "couponCode": "优惠码",
+            "welcome20": "WELCOME20",
+            "barcode": "条形码",
+            "n12DigitsTheCheckDigit": "输入 12 位数字（将自动补上校验位），或输入完整的 13 位。",
+            "leaveEmptyToEncodeThe": "留空则对优惠码进行编码。",
+            "barcodeValue": "条形码内容",
+            "validFrom": "生效日期",
+            "validUntil": "有效期至",
+            "termsAndConditions": "使用条款",
+            "visitorsTapRedeemAtThe": "访客在柜台点击“兑换”，兑换次数会计入页面的“回复”页面。它无法阻止同一个优惠码在另一部手机上使用。",
+            "redeemButton": "兑换按钮",
+            "label": "标签",
+            "shopOnline": "在线选购",
+            "link": "链接",
+            "none": "无",
+            "code128": "Code 128",
+            "ean13": "EAN-13"
+          },
+          "detailsEditor": {
+            "heading": "标题",
+            "optional": "可选",
+            "addDetail": "添加详情",
+            "label": "标签",
+            "bedrooms": "卧室数量",
+            "emptyDetailsAreHidden": "空白详情不会显示",
+            "value": "内容",
+            "layout": "布局",
+            "list": "列表",
+            "tiles": "磁贴",
+            "detailN": "详情 {n}"
+          },
+          "dividerEditor": {
+            "line": "线条",
+            "label": "标签",
+            "optionalEGFollowUs": "选填，例如：关注我们",
+            "solid": "实线",
+            "dashed": "虚线",
+            "dotted": "点线",
+            "ornament": "装饰图案"
+          },
+          "eventEditor": {
+            "useMine": "使用我的",
+            "buttonOptional": "按钮（选填）",
+            "eventName": "活动名称",
+            "description": "描述",
+            "allDayEvent": "全天活动",
+            "starts": "开始",
+            "lastDayOptional": "最后一天（选填）",
+            "optionalDefault1Hour": "选填（默认：1 小时）",
+            "ends": "结束",
+            "timesAreShownToVisitors": "访客看到的时间将按此时区显示。",
+            "timeZone": "时区",
+            "useLocalzone": "使用 {localZone}",
+            "venue": "场地",
+            "theGrandHall": "大礼堂",
+            "usedForTheMapLink": "用于地图链接和日历条目。",
+            "address": "地址",
+            "n1MainStreetSpringfield": "春田市主街 1 号",
+            "livestreamOrVideoCallIf": "直播或视频通话（如有）",
+            "onlineLink": "线上链接",
+            "organizer": "主办方",
+            "organizerEmail": "主办方邮箱",
+            "organizerWebsite": "主办方网站",
+            "label": "标签",
+            "getTickets": "购票",
+            "link": "链接",
+            "googleAppleIcsOutlookAnd": "Google、Apple (.ics)、Outlook 和 Yahoo",
+            "addToCalendarButton": "添加到日历按钮"
+          },
+          "fileDownloadEditor": {
+            "files": "文件",
+            "title": "标题",
+            "optionalEGDownloads": "选填，例如：下载",
+            "description": "描述",
+            "optional": "选填",
+            "label": "标签",
+            "defaultsToTheFileName": "默认使用文件名"
+          },
+          "formEditor": {
+            "responsesAppearOnThisPages": "回复会显示在此页面的“回复”界面中。访客的回答会与页面一起存储；请只询问必要的信息，并说明您将如何使用联系方式。",
+            "twoOptionsAreTheSame": "有两个选项相同，请让每个选项各不相同。",
+            "oneOptionPerLineUp": "每行一个选项，最多 {max} 个。",
+            "options": "选项",
+            "type": "类型",
+            "checkboxText": "复选框文字",
+            "question": "问题",
+            "iAgreeToBeContacted": "我同意就我的反馈与我联系",
+            "whatDidYouThink": "您觉得怎么样？",
+            "helpText": "帮助文字",
+            "longAnswer": "长回答",
+            "maxLength": "最大长度",
+            "placeholder": "占位文字",
+            "stars": "星级",
+            "labelAt0": "0 分标签",
+            "labelAt10": "10 分标签",
+            "checkboxesInsteadOfASingle": "使用复选框，而非单选",
+            "allowSeveralAnswers": "允许多个答案",
+            "required": "必填",
+            "title": "标题",
+            "intro": "简介",
+            "addQuestion": "添加问题",
+            "questions": "问题",
+            "buttonLabel": "按钮文字",
+            "thankYouMessage": "感谢语",
+            "npsLowDefault": "不太可能",
+            "npsHighDefault": "非常可能",
+            "optionN": "选项 {n}",
+            "fieldTypes": {
+              "text": "文本",
+              "email": "电子邮件",
+              "phone": "电话",
+              "stars": "星级评分",
+              "nps": "NPS（0–10）",
+              "choice": "选择题",
+              "consent": "复选框"
+            }
+          },
+          "galleryEditor": {
+            "photos": "照片",
+            "title": "标题",
+            "optional": "选填",
+            "description": "描述",
+            "describeThePhotoForPeople": "为使用屏幕阅读器的用户描述这张照片。",
+            "altText": "替代文字",
+            "caption": "图片说明",
+            "optionalShownFullScreen": "选填，全屏显示时展示",
+            "columns": "列数",
+            "shape": "形状",
+            "squareTiles": "方形图块",
+            "original": "原始比例"
+          },
+          "headerEditor": {
+            "addACoverImageTo": "添加封面图片后才能使用此布局。",
+            "layout": "布局",
+            "optionalLikeEst2014Brooklyn": "选填，例如“创立于 2014 年 · 布鲁克林”。",
+            "smallLineAboveTheTitle": "标题上方的小字",
+            "nameOrTitle": "名称或标题",
+            "titleSize": "标题大小",
+            "bio": "简介",
+            "photoOrLogo": "照片或标志",
+            "photoShape": "照片形状",
+            "coverImage": "封面图片",
+            "alignment": "对齐方式",
+            "regular": "标准",
+            "large": "大",
+            "extraLarge": "特大",
+            "circle": "圆形",
+            "rounded": "圆角",
+            "square": "方形",
+            "center": "居中",
+            "left": "居左",
+            "layouts": {
+              "stack": "堆叠",
+              "hero": "文字叠加在照片上",
+              "banner": "照片重叠的横幅",
+              "split": "照片位于文字旁"
+            },
+            "coverHints": {
+              "stack": "显示在照片上方的宽横幅（3:1）。",
+              "hero": "文字覆盖在图片上，铺满页面顶部。竖版或方形照片效果最佳。",
+              "banner": "在顶部通栏显示，并向下渐隐融入页面。",
+              "split": "显示在照片上方的宽幅横幅（3:1）。"
+            }
+          },
+          "hoursEditor": {
+            "mine": "我的",
+            "closed": "休息",
+            "to": "至",
+            "addHours": "添加时间",
+            "title": "标题",
+            "usedForTheOpenNow": "用于“营业中”标识。留空则不显示。",
+            "timeZone": "时区",
+            "europeBerlin": "Europe/Berlin",
+            "useMyTimeZone": "使用我的时区",
+            "openOnName": "{name}营业",
+            "copyHoursFromValue": "复制{value}的营业时间",
+            "sameAsTheDayBefore": "与前一天相同",
+            "nameOpens": "{name}开门",
+            "nameCloses": "{name}关门",
+            "removeTheseHours": "删除这些时间",
+            "note": "备注",
+            "optionalEGClosedOn": "选填，例如：法定节假日休息"
+          },
+          "imageEditor": {
+            "image": "图片",
+            "caption": "图片说明",
+            "optional": "选填",
+            "optionalOpenAPageWhen": "选填：点击图片时打开一个页面。",
+            "link": "链接",
+            "shape": "形状",
+            "roundedCorners": "圆角",
+            "original": "原图"
+          },
+          "linksEditor": {
+            "sectionTitle": "分区标题",
+            "optional": "选填",
+            "addLink": "添加链接",
+            "label": "标签",
+            "link": "链接",
+            "description": "描述",
+            "theTilesPicturePortrait4": "磁贴图片（竖版 4:5；突出显示时为 2:1 横版）。",
+            "optionalSquareImageShownAt": "显示在按钮开头的可选方形图片。",
+            "thumbnail": "缩略图",
+            "highlightThisLink": "突出显示此链接",
+            "layout": "布局",
+            "tileStyle": "磁贴样式",
+            "buttonStyle": "按钮样式",
+            "instagramYoutubeWhatsappAndOther": "Instagram、YouTube、WhatsApp 等知名网站会显示其图标。",
+            "showSiteIcons": "显示网站图标",
+            "list": "列表",
+            "gridOfTiles": "磁贴网格",
+            "plain": "简洁",
+            "rows": "行",
+            "imageAndLabelNoCard": "图片和标签，无卡片",
+            "thinLinesBetweenLinksNo": "链接之间用细线分隔，无按钮",
+            "linkN": "链接 {n}"
+          },
+          "menuEditor": {
+            "photoBadgeDietaryInfoAnd": "照片、标记、饮食信息和过敏原",
+            "enterANumberLike12": "请输入数字，例如 12.50",
+            "leaveEmptyToHideThe": "留空则隐藏价格",
+            "price": "价格",
+            "name": "名称",
+            "margheritaPizza": "玛格丽特披萨",
+            "description": "描述",
+            "afterThePrice": "显示在价格之后",
+            "priceNote": "价格备注",
+            "perGlass": "每杯",
+            "staysOnTheMenuMarked": "保留在菜单上，并标记为已售罄",
+            "soldOut": "已售罄",
+            "photo": "图片",
+            "badge": "标签",
+            "chefsPick": "主厨推荐",
+            "dietary": "饮食类型",
+            "allergens": "过敏原",
+            "title": "标题",
+            "menu": "菜单",
+            "currency": "货币",
+            "style": "样式",
+            "shortcutChipsAtTheTop": "菜单有 2 个或更多分区时，在顶部显示快捷标签",
+            "sectionShortcuts": "分区快捷入口",
+            "addSection": "添加分区",
+            "sections": "分区",
+            "sectionName": "分区名称",
+            "mains": "主菜",
+            "sectionDescription": "分区说明",
+            "addItem": "添加菜品",
+            "items": "菜品",
+            "allergenNoticeServiceChargeOpening": "过敏原提示、服务费、营业时间……",
+            "footnote": "备注",
+            "cards": "卡片",
+            "classic": "经典",
+            "likeAPrintedMenuWith": "像纸质菜单一样，用点线连接价格",
+            "sectionN": "分区 {n}",
+            "itemN": "菜品 {n}"
+          },
+          "menuWifiEditor": {
+            "title": "标题",
+            "wiFi": "Wi-Fi",
+            "networkNameSsid": "网络名称（SSID）",
+            "security": "安全类型",
+            "anyoneWhoOpensThisPage": "任何打开此页面的人都能看到密码。",
+            "password": "密码",
+            "theNetworkDoesntBroadcastIts": "该网络不广播其名称",
+            "hiddenNetwork": "隐藏网络",
+            "note": "备注",
+            "askStaffIfYouCant": "无法连接时请询问工作人员",
+            "showsWpaOrWepFor": "显示 WPA 或 WEP,方便手动添加网络的访客",
+            "showTheSecurityType": "显示安全类型",
+            "shortStepsForIphoneAnd": "提供 iPhone 和 Android 的简明步骤,并以每位访客的语言显示",
+            "showHowToJoin": "显示连接方法",
+            "wpaWpa2Wpa3": "WPA/WPA2/WPA3",
+            "none": "无"
+          },
+          "paymentEditor": {
+            "heading": "标题",
+            "optionalEGWaysTo": "选填,例如:支付方式",
+            "buttonsSay": "按钮文字",
+            "addPaymentMethod": "添加支付方式",
+            "method": "方式",
+            "yourPageInThePayment": "你在支付应用中的页面。留空则仅显示详细信息。",
+            "paymentLink": "支付链接",
+            "onePerLineLabelValue": "每行一项。“标签:值”格式的行会显示标签并复制对应的值。",
+            "detailsToCopy": "可复制的详细信息",
+            "nameShown": "显示名称",
+            "note": "备注",
+            "optional": "选填",
+            "shownUnderTheMethodsFor": "显示在各支付方式下方,例如款项用途。",
+            "typeNames": {
+              "bank": "银行转账",
+              "other": "其他"
+            },
+            "actionOptions": {
+              "pay": "使用以下方式支付…",
+              "donate": "使用以下方式捐赠…",
+              "tip": "打赏方式…"
+            }
+          },
+          "pdfEditor": {
+            "title": "标题",
+            "optionalEGOurMenu": "选填，例如：我们的菜单",
+            "description": "描述",
+            "optional": "选填",
+            "buttonText": "按钮文字",
+            "openPdf": "打开 PDF",
+            "onlyPdfsUploadedToQrdx": "只有上传到 QRdx 的 PDF 才会显示在页面上。其他网站的链接会通过按钮打开。",
+            "shownOnTabletsAndComputers": "在平板和电脑上显示。手机会全屏打开 PDF。",
+            "showThePdfOnThe": "在页面上显示 PDF",
+            "downloadButton": "下载按钮"
+          },
+          "productEditor": {
+            "hereThisPagesQrCode": "此页面的二维码在这里使用其短链接：GTIN 只会打开你自己域名下的页面，因此任何人都无法冒领其他品牌的产品。",
+            "addTheProductsGtinAnd": "添加产品的 GTIN，发布后，https://{customDomain}/01/&lt;GTIN&gt; 将打开此页面。",
+            "gs1DigitalLink": "GS1 Digital Link",
+            "opensThisPageOncePublished": "发布后将打开此页面，并计为其二维码的一次扫描。请在包装上将此链接用作二维码的内容。",
+            "nutrition": "营养成分",
+            "copyGs1DigitalLink": "复制 GS1 Digital Link",
+            "heading": "栏目标题",
+            "optionalEGAboutThis": "选填，例如：关于本产品",
+            "theNumberUnderTheProducts": "产品条形码下方的数字：8、12、13 或 14 位。",
+            "gtinBarcodeNumber": "GTIN（条形码编号）",
+            "optional": "选填",
+            "showTheGtinOnThe": "在页面上显示 GTIN",
+            "addCertification": "添加认证",
+            "certificationsAndLabels": "认证与标签",
+            "label": "标签",
+            "certifiedOrganic": "有机认证",
+            "lineBreaksAreKept": "保留换行。",
+            "ingredientsOrMaterials": "配料或材料",
+            "containsAllergens": "含有过敏原",
+            "allergenNote": "过敏原说明",
+            "mayContainTracesOfPeanuts": "可能含有微量花生",
+            "valuesAre": "数值基于",
+            "per100G": "每 100 g",
+            "addNutrient": "添加营养素",
+            "nutrient": "营养素",
+            "protein": "蛋白质",
+            "amount": "含量",
+            "indentUnderTheRowAbove": "缩进至上一行之下",
+            "addSection": "添加分区",
+            "moreInformationOpensOnTap": "更多信息（点击展开）",
+            "title": "标题",
+            "careRecyclingOrigin": "护理、回收、产地…",
+            "text": "文本",
+            "moveTheCodeToA": " 将二维码迁移到自定义域名，还可通过 GS1 Digital Link（https://your-domain/01/'<'GTIN>）打开该页面。",
+            "gs1DigitalLinkCopied": "GS1 Digital Link 已复制",
+            "certificationN": "认证 {n}",
+            "nutrientN": "营养素 {n}",
+            "sectionN": "分区 {n}"
+          },
+          "ratingEditor": {
+            "shownToEveryVisitorReview": "向所有访客显示。包括 Google 在内的评价网站都不允许只向给出高评分的人展示评价链接。",
+            "title": "标题",
+            "text": "文本",
+            "addReviewSite": "添加评价网站",
+            "reviewSites": "评价网站",
+            "site": "网站",
+            "reviewLink": "评价链接",
+            "buttonText": "按钮文字",
+            "reviewUsOnGoogle": "在 Google 上评价我们",
+            "platformOther": "其他",
+            "reviewSite": "评价网站",
+            "platformHints": {
+              "google": "在 Google 商家资料中选择“请求评价”，然后复制链接。",
+              "tripadvisor": "你的 Tripadvisor“撰写评价”链接。",
+              "yelp": "你的 Yelp 商家页面或其“撰写评价”链接。",
+              "facebook": "你的 Facebook 主页的评价标签页。",
+              "trustpilot": "你的 Trustpilot 评价页面（trustpilot.com/evaluate/…）。",
+              "other": "客户可以留下评价的任意页面。"
+            }
+          },
+          "socialsEditor": {
+            "addProfile": "添加主页",
+            "network": "平台",
+            "profileLink": "主页链接",
+            "handle": "账号",
+            "yourname": "@你的名字",
+            "style": "样式",
+            "icons": "图标",
+            "buttons": "按钮",
+            "list": "列表"
+          },
+          "spacerEditor": {
+            "height": "高度"
+          },
+          "textEditor": {
+            "heading": "标题",
+            "lineBreaksAreKept": "会保留换行。",
+            "text": "文本",
+            "alignment": "对齐方式",
+            "size": "大小",
+            "showOnACard": "以卡片形式显示",
+            "left": "左对齐",
+            "center": "居中"
+          },
+          "timelineEditor": {
+            "heading": "标题",
+            "optionalEGExperience": "可选，例如“工作经历”",
+            "addEntry": "添加条目",
+            "when": "时间",
+            "n2021NowOr400": "2021 年至今，或下午 4:00",
+            "title": "名称",
+            "seniorDesignerOrCeremony": "高级设计师，或典礼",
+            "where": "地点",
+            "optionalACompanyASchool": "选填：公司、学校或场所",
+            "note": "备注",
+            "optional": "选填",
+            "entryN": "条目 {n}"
+          },
+          "videoEmbedEditor": {
+            "pasteTheLinkFromYoutube": "粘贴 YouTube、Vimeo 或 Loom 的链接。访客点击播放后才会加载视频。",
+            "videoLink": "视频链接",
+            "title": "标题",
+            "optional": "选填",
+            "shape": "形状"
+          },
+          "videoFileEditor": {
+            "video": "视频",
+            "uploadsPlayEverywhereAsMp4": "上传的视频将以 MP4（H.264）格式在各处播放。若是 YouTube、Vimeo 或 Loom，请使用视频区块。",
+            "posterImage": "封面图片",
+            "title": "标题",
+            "optional": "选填",
+            "description": "描述",
+            "shape": "形状",
+            "playsMutedOnALoop": "页面一打开就静音循环播放。",
+            "autoplay": "自动播放",
+            "notAVideoFile": "这是视频页面，不是视频文件。YouTube、Vimeo 或 Loom 请使用视频区块。"
           }
         }
       },
@@ -7942,7 +8510,12 @@
           "landingPages": "落地页",
           "scan": "次扫描",
           "scans": "次扫描",
-          "usedOfLimit": "{used} / {limit}"
+          "usedOfLimit": "{used} / {limit}",
+          "statuses": {
+            "paused": "已暂停",
+            "archived": "已归档",
+            "disabled": "已停用"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "新建动态码"
@@ -8272,6 +8845,11 @@
           "deliveredHttpStatusInDurationms": "已送达：HTTP {status, number}，耗时 {durationMs, number} ms",
           "notDeliveredError": "未送达：{error}",
           "endpointDeleted": "端点已删除"
+        },
+        "deliveryStatus": {
+          "pending": "待发送",
+          "succeeded": "已送达",
+          "failed": "失败"
         }
       },
       "paging": {
@@ -8284,6 +8862,26 @@
         "pageOf": "第 {page, number} 页，共 {pageCount, number} 页",
         "newer": "较新",
         "older": "较早"
+      },
+      "scanLabels": {
+        "rangeDays": "{days, plural, other {# 天}}",
+        "rangeYears": "{years, plural, other {# 年}}",
+        "lastDaysUtc": "最近 {days, number} 天（UTC）",
+        "lastYearsUtc": "{years, plural, one {最近 1 年（UTC）} other {最近 # 年（UTC）}}",
+        "allCodesLastDays": "所有二维码，最近 {days, number} 天",
+        "allCodesLastYears": "{years, plural, one {所有二维码，最近 1 年} other {所有二维码，最近 # 年}}",
+        "allCodesPerDayLastDays": "所有二维码，每日，最近 {days, number} 天（UTC）",
+        "allCodesPerDayLastYears": "{years, plural, one {所有二维码，每日，最近 1 年（UTC）} other {所有二维码，每日，最近 # 年（UTC）}}",
+        "sinceTheCodeWasCreated": "自二维码创建以来",
+        "sinceEachCodeWasCreated": "自每个二维码创建以来",
+        "eachVisitorCountsOncePerDay": "每位访客每天只计一次",
+        "directNoReferrer": "直接访问（无来源页）",
+        "devices": {
+          "mobile": "手机",
+          "tablet": "平板",
+          "desktop": "桌面设备",
+          "other": "其他"
+        }
       }
     },
     "shell": {
@@ -8699,8 +9297,40 @@
         "tooManyRequests": "请求过多",
         "thisPageWasOpenedALot": "此页面在短时间内被大量打开。请一分钟后再试。",
         "notFound": "未找到",
-        "scanAnalytics": "{name}：扫描分析"
+        "scanAnalytics": "{name}：扫描分析",
+        "brandedTitle": "{brand} · {name} 扫描报告",
+        "brandedDescription": "{name} 的扫描数据，为 {brand} 整理。"
       }
+    },
+    "oauthScopes": {
+      "profileRead": {
+        "label": "个人资料",
+        "consent": "读取你的个人资料（姓名、邮箱和头像）"
+      },
+      "themesRead": {
+        "label": "主题",
+        "consent": "读取你保存的二维码主题"
+      },
+      "codesRead": {
+        "label": "读取二维码",
+        "consent": "读取你的动态二维码及其扫描分析"
+      },
+      "codesWrite": {
+        "label": "管理二维码",
+        "consent": "创建、编辑和删除你的动态二维码，上报转化，并管理 webhook 订阅"
+      },
+      "mcp": {
+        "codesRead": {
+          "label": "查看二维码",
+          "consent": "查看你的动态二维码、跳转目标以及被扫描的频率"
+        },
+        "codesWrite": {
+          "label": "创建和修改二维码",
+          "consent": "在你的工作区中创建动态二维码，并更改二维码的跳转目标"
+        }
+      },
+      "fullAccess": "完全访问",
+      "readOnly": "只读"
     }
   },
   "workspaceActions": {
@@ -10039,6 +10669,11 @@
       "label": "设计器",
       "title": "设计专属二维码",
       "description": "Logo、颜色、渐变、图案样式和边框。可下载 PNG、SVG、PDF、EPS 或 TIFF。"
+    },
+    "statsReport": {
+      "scanReport": "扫描报告",
+      "scansOverTimePlacesAndDevices": "扫描次数随时间变化，以及扫描地点和设备",
+      "madeWithQrdx": "由 QRdx 制作"
     }
   }
 }

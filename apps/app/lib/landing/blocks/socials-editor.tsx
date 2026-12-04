@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { newItemId } from "@/components/landing/block-kit";
 import {
@@ -25,12 +26,13 @@ export function SocialsEditor({
   value,
   onChange,
 }: BlockEditorProps<SocialsProps>) {
+  const t = useTranslations("app.dashboard.pages.blockEditors.socialsEditor");
   const set = (patch: Partial<SocialsProps>) =>
     onChange({ ...value, ...patch });
   return (
     <div className="space-y-4">
       <ListEditor<SocialItem>
-        addLabel="Add profile"
+        addLabel={t("addProfile")}
         create={() => ({
           id: newItemId(),
           network: "instagram",
@@ -44,14 +46,14 @@ export function SocialsEditor({
         renderItem={(item, update) => (
           <>
             <SelectField
-              label="Network"
+              label={t("network")}
               onChange={(network) => update({ network })}
               options={NETWORK_OPTIONS}
               value={item.network}
             />
             <UrlField
               allowActions
-              label="Profile link"
+              label={t("profileLink")}
               onChange={(url) => {
                 // Pick the network automatically when a known link is pasted.
                 const detected = networkForUrl(url);
@@ -66,10 +68,10 @@ export function SocialsEditor({
             />
             {value.style === "list" && (
               <TextField
-                label="Handle"
+                label={t("handle")}
                 maxLength={80}
                 onChange={(handle) => update({ handle })}
-                placeholder="@yourname"
+                placeholder={t("yourname")}
                 value={item.handle}
               />
             )}
@@ -77,12 +79,12 @@ export function SocialsEditor({
         )}
       />
       <ChoiceField
-        label="Style"
+        label={t("style")}
         onChange={(style) => set({ style })}
         options={[
-          { value: "icons", label: "Icons" },
-          { value: "buttons", label: "Buttons" },
-          { value: "list", label: "List" },
+          { value: "icons", label: t("icons") },
+          { value: "buttons", label: t("buttons") },
+          { value: "list", label: t("list") },
         ]}
         value={value.style}
       />

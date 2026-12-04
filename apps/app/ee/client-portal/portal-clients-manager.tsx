@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 // Settings → Client portal: invite clients by email, choose the folders
 // each one sees, change that later, or remove them (agency tools).
@@ -99,6 +99,7 @@ function ClientRow({
   onChange: (client: PortalClientView) => void;
   onRemove: (id: string) => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations(
     "app.dashboard.settings.clients.portalClientsManager",
   );
@@ -161,7 +162,7 @@ function ClientRow({
             <Badge variant={client.acceptedAt ? "secondary" : "outline"}>
               {client.acceptedAt
                 ? t("joinedAcceptedat", {
-                    acceptedAt: formatDate(client.acceptedAt),
+                    acceptedAt: formatDate(client.acceptedAt, locale),
                   })
                 : t("invited")}
             </Badge>

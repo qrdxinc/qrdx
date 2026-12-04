@@ -44,7 +44,7 @@ import {
 } from "iconsax-reactjs";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type DragEvent, useRef, useState, useTransition } from "react";
 import { deleteFileAction, loadFilesAction } from "@/actions/files";
 import { UpgradeButton } from "@/app/(app)/dashboard/team/_components/small-actions";
@@ -68,6 +68,7 @@ import {
 } from "@/lib/files/types";
 import { uploadFile } from "@/lib/files/upload-client";
 import { useCursorList } from "@/lib/hooks/use-cursor-list";
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import type { CursorPage } from "@/lib/keyset-cursor";
 import { soundEvent } from "@/lib/sound/emit";
@@ -83,11 +84,11 @@ type Filter = "all" | FileKind;
 /** Most files one reload reads again (after an upload or delete). */
 const MAX_RELOAD = 200;
 
-const dateFormat = new Intl.DateTimeFormat("en-US", {
+const DATE_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
   month: "short",
   day: "numeric",
   year: "numeric",
-});
+};
 
 function usageLabel(
   file: FileRow,
@@ -189,6 +190,7 @@ export function FilesManager({
   canManageAll: boolean;
   isTeam: boolean;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.files.filesManager");
   const inWorkspace = useWorkspaceHref();
   const router = useRouter();
@@ -449,7 +451,10 @@ export function FilesManager({
                     </div>
                     <p className="text-muted-foreground text-xs">
                       {FILE_KIND_LABELS[file.kind]} · {formatBytes(file.size)} ·{" "}
-                      {dateFormat.format(new Date(file.createdAt))} ·{" "}
+                      {dateTimeFormat(locale, DATE_FORMAT_OPTIONS).format(
+                        new Date(file.createdAt),
+                      )}{" "}
+                      ·{" "}
                       <span
                         title={file.pages
                           .map((page) => page.title || "Untitled page")

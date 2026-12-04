@@ -34,7 +34,7 @@ import {
   Trash as Trash2,
 } from "iconsax-reactjs";
 import { usePathname, useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   type FormEvent,
   type ReactNode,
@@ -58,6 +58,7 @@ import type {
   DomainConnectOffers,
 } from "@/lib/domain-connect/offers";
 import type { ConnectReturn } from "@/lib/domain-connect/return";
+import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import { DnsRecords } from "./dns-records";
 
@@ -80,14 +81,14 @@ function WithOffers({
   return children(use(offers));
 }
 
-const checkedFormat = new Intl.DateTimeFormat("en-US", {
+const CHECKED_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
   month: "short",
   day: "numeric",
   hour: "numeric",
   minute: "2-digit",
   timeZone: "UTC",
   timeZoneName: "short",
-});
+};
 
 function DomainStatusBadge({ verified }: { verified: boolean }) {
   const t = useTranslations("app.dashboard.domains.domainsManager");
@@ -123,6 +124,7 @@ function DomainCard({
   onVerify: () => void;
   onRemove: () => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations("app.dashboard.domains.domainsManager");
   const [showRecords, setShowRecords] = useState(false);
   const recordsVisible = !domain.verified || showRecords;
@@ -228,7 +230,9 @@ function DomainCard({
           <span>
             {domain.checkedAt
               ? t("lastCheckedValue", {
-                  value: checkedFormat.format(new Date(domain.checkedAt)),
+                  value: dateTimeFormat(locale, CHECKED_FORMAT_OPTIONS).format(
+                    new Date(domain.checkedAt),
+                  ),
                 })
               : t("notCheckedYet")}
           </span>
