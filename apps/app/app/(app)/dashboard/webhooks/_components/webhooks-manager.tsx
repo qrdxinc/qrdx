@@ -50,7 +50,7 @@ import {
   updateWebhookEndpoint,
   type WebhookActionResult,
 } from "../_lib/actions";
-import { DELIVERY_STATUS_LABELS, formatDeliveryTime } from "../_lib/format";
+import { formatDeliveryTime } from "../_lib/format";
 import { EndpointDialog, type EndpointFormValues } from "./endpoint-dialog";
 import { SecretDialog } from "./secret-dialog";
 
@@ -61,6 +61,7 @@ export function LastDelivery({
 }) {
   const locale = useLocale();
   const t = useTranslations("app.dashboard.webhooks.webhooksManager");
+  const statusLabel = useTranslations("app.dashboard.webhooks.deliveryStatus");
   if (!delivery) {
     return (
       <span className="text-muted-foreground">{t("noDeliveriesYet")}</span>
@@ -85,7 +86,7 @@ export function LastDelivery({
         }
       />
       <span className="truncate">
-        {DELIVERY_STATUS_LABELS[delivery.status]} · {delivery.event} ·{" "}
+        {statusLabel(delivery.status)} · {delivery.event} ·{" "}
         {formatDeliveryTime(delivery.createdAt, locale)}
         {delivery.status !== "succeeded" && delivery.lastError
           ? ` · ${delivery.lastError}`

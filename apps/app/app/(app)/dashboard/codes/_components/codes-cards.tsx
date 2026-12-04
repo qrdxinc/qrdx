@@ -142,7 +142,7 @@ export function ScansPill({
   const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.codesCards");
   const recent = values.reduce((sum, value) => sum + value, 0);
-  const label = `${formatNumber(code.scanCount, locale)} ${code.scanCount === 1 ? "scan" : "scans"}`;
+  const label = t("scanCount", { count: code.scanCount });
   return (
     <Link
       aria-label={t("labelRecentInTheLast", {
@@ -162,7 +162,7 @@ export function ScansPill({
         // Phones show the count alone, so the short link keeps its room.
         <span className="text-muted-foreground inline-flex items-center gap-1 border-s ps-1.5 max-sm:hidden">
           <Sparkline height={14} values={values} width={32} />
-          7d
+          {t("sevenDaysShort")}
         </span>
       )}
     </Link>

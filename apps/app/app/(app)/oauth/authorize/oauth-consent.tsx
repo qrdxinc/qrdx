@@ -213,7 +213,12 @@ export function OAuthConsent({
           )}
         </p>
         {app.description && (
-          <p className="text-muted-foreground mt-3 text-sm text-pretty">
+          // The developer's own words, in whatever language they wrote:
+          // dir="auto" keeps English punctuation right on Arabic pages.
+          <p
+            className="text-muted-foreground mt-3 text-sm text-pretty"
+            dir="auto"
+          >
             {app.description}
           </p>
         )}

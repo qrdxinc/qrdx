@@ -1,4 +1,3 @@
-import type { DeliveryStatus } from "@/lib/events/types";
 import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 
 const DATE_TIME: Intl.DateTimeFormatOptions = {
@@ -17,12 +16,6 @@ const DATE_TIME: Intl.DateTimeFormatOptions = {
  */
 export const formatDeliveryTime = (value: Date | string, locale?: string) =>
   dateTimeFormat(locale, DATE_TIME).format(new Date(value));
-
-export const DELIVERY_STATUS_LABELS: Record<DeliveryStatus, string> = {
-  pending: "Pending",
-  succeeded: "Delivered",
-  failed: "Failed",
-};
 
 /** "example.com/hooks/…" for compact lists. */
 export function shortUrl(value: string): string {

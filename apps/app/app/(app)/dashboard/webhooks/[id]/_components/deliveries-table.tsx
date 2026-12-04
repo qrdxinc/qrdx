@@ -31,9 +31,10 @@ import { MAX_DELIVERY_ATTEMPTS } from "@/lib/events/types";
 import type { Translator } from "@/lib/i18n/translator";
 import { CopyButton } from "../../_components/event-checkboxes";
 import { retryWebhookDelivery } from "../../_lib/actions";
-import { DELIVERY_STATUS_LABELS, formatDeliveryTime } from "../../_lib/format";
+import { formatDeliveryTime } from "../../_lib/format";
 
 function StatusBadge({ status }: { status: WebhookDeliveryView["status"] }) {
+  const t = useTranslations("app.dashboard.webhooks.deliveryStatus");
   return (
     <Badge
       variant={
@@ -44,7 +45,7 @@ function StatusBadge({ status }: { status: WebhookDeliveryView["status"] }) {
             : "outline"
       }
     >
-      {DELIVERY_STATUS_LABELS[status]}
+      {t(status)}
     </Badge>
   );
 }

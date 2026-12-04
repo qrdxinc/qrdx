@@ -6894,7 +6894,9 @@
           "opens": "opens",
           "movedToTrash": "Moved to trash",
           "created": "Created",
-          "shortLinkCopied": "Short link copied"
+          "shortLinkCopied": "Short link copied",
+          "scanCount": "{count, plural, one {# scan} other {# scans}}",
+          "sevenDaysShort": "7d"
         },
         "codesHeader": {
           "dynamicQrCodes": "Dynamic QR codes:",
@@ -7011,7 +7013,17 @@
             "scans": "Most scans",
             "recent": "Recently scanned",
             "title": "Title A–Z"
-          }
+          },
+          "statuses": {
+            "active": "Active",
+            "archived": "Archived",
+            "trash": "Trash"
+          },
+          "types": {
+            "link": "Website links",
+            "page": "Hosted pages"
+          },
+          "favorites": "Favorites"
         },
         "codesView": {
           "noDynamicQrCodesYet": "No dynamic QR codes yet",
@@ -7460,7 +7472,10 @@
           "scanLimit": "Scan limit reached",
           "scanLimitTitle": "Scan limit reached: scans go to the fallback URL or a neutral page until you raise or clear the cap",
           "notStarted": "Not started yet",
-          "notStartedTitle": "Not started yet: scans see a \"come back later\" page until its start date"
+          "notStartedTitle": "Not started yet: scans see a \"come back later\" page until its start date",
+          "active": "Active",
+          "archived": "Archived",
+          "disabled": "Disabled"
         },
         "tagDialogs": {
           "color": "Color",
@@ -7928,7 +7943,10 @@
           "altText": "Alt text",
           "moveUp": "Move up",
           "moveDown": "Move down",
-          "remove": "Remove"
+          "remove": "Remove",
+          "imageHint": "Paste a link to a JPG, PNG, WebP or SVG image.",
+          "altTextHint": "Describe the image for people using screen readers.",
+          "add": "Add"
         },
         "unpublishedBar": {
           "notLiveYet": "Not live yet.",
@@ -8892,7 +8910,12 @@
           "landingPages": "Landing pages",
           "scan": "scan",
           "scans": "scans",
-          "usedOfLimit": "{used} of {limit}"
+          "usedOfLimit": "{used} of {limit}",
+          "statuses": {
+            "paused": "Paused",
+            "archived": "Archived",
+            "disabled": "Disabled"
+          }
         },
         "newCodeButton": {
           "newDynamicCode": "New dynamic code"
@@ -9222,6 +9245,11 @@
           "deliveredHttpStatusInDurationms": "Delivered: HTTP {status, number} in {durationMs, number} ms",
           "notDeliveredError": "Not delivered: {error}",
           "endpointDeleted": "Endpoint deleted"
+        },
+        "deliveryStatus": {
+          "pending": "Pending",
+          "succeeded": "Delivered",
+          "failed": "Failed"
         }
       },
       "paging": {

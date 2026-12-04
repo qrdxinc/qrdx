@@ -44,11 +44,6 @@ function Stat({
   );
 }
 
-const STATUS_LABELS = {
-  archived: "Archived",
-  disabled: "Disabled",
-} as const;
-
 /**
  * The app's front page: the numbers that matter and the newest codes. "Get
  * set up" is the app shell's launcher (components/app-shell/setup-guide.tsx).
@@ -159,9 +154,9 @@ export function HomeView({
               const status =
                 code.status === "active"
                   ? code.paused
-                    ? "Paused"
+                    ? t("statuses.paused")
                     : null
-                  : STATUS_LABELS[code.status];
+                  : t(`statuses.${code.status}`);
               return (
                 <li key={code.id}>
                   {/* Each code shows as the code itself, in its saved design. */}

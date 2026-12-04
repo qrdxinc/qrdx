@@ -5,10 +5,10 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { Copy, Gps as LocateFixed, Add as Plus } from "iconsax-reactjs";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useId, useMemo } from "react";
 import { FieldRow, TextField } from "@/components/landing/editor/fields";
-import { WEEKDAYS } from "@/components/landing/opening-hours";
+import { WEEKDAYS, weekdayNames } from "@/components/landing/opening-hours";
 import { deviceTimeZone, timeZoneNames } from "@/lib/time-zones";
 import type { BlockEditorProps } from "../registry";
 import type { HoursProps } from "./hours";
@@ -22,6 +22,9 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
   const listId = useId();
   // Current zone names (lib/time-zones.ts), not Chrome's Asia/Calcutta.
   const zones = useMemo(timeZoneNames, []);
+  const locale = useLocale();
+  // Monday first, like WEEKDAYS; "Monday" … in English as before.
+  const dayNames = useMemo(() => weekdayNames(locale), [locale]);
 
   const setDay = (index: number, day: Day) =>
     set({
@@ -73,11 +76,12 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
       </FieldRow>
 
       <div className="space-y-2">
-        {WEEKDAYS.map((name, index) => {
+        {WEEKDAYS.map((weekday, index) => {
+          const name = dayNames[index] ?? weekday;
           const day = value.days[index] ?? { ranges: [] };
           const open = day.ranges.length > 0;
           return (
-            <div className="space-y-2 rounded-md border p-2.5" key={name}>
+            <div className="space-y-2 rounded-md border p-2.5" key={weekday}>
               <div className="flex items-center gap-2">
                 <Switch
                   aria-label={t("openOnName", { name })}
@@ -99,7 +103,7 @@ export function HoursEditor({ value, onChange }: BlockEditorProps<HoursProps>) {
                 {index > 0 && (
                   <Button
                     aria-label={t("copyHoursFromValue", {
-                      value: WEEKDAYS[index - 1],
+                      value: dayNames[index - 1] ?? WEEKDAYS[index - 1],
                     })}
                     className="size-7"
                     onClick={() =>

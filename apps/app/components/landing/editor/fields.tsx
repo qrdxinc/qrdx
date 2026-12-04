@@ -345,11 +345,7 @@ export function ImageField({
   };
   return (
     <div className="space-y-2">
-      <FieldRow
-        hint={hint ?? "Paste a link to a JPG, PNG, WebP or SVG image."}
-        htmlFor={urlId}
-        label={label}
-      >
+      <FieldRow hint={hint ?? t("imageHint")} htmlFor={urlId} label={label}>
         <div className="flex items-center gap-2">
           {/^https?:\/\//i.test(url) && (
             <img
@@ -386,11 +382,7 @@ export function ImageField({
         </div>
       </FieldRow>
       {value && (
-        <FieldRow
-          hint="Describe the image for people using screen readers."
-          htmlFor={altId}
-          label={t("altText")}
-        >
+        <FieldRow hint={t("altTextHint")} htmlFor={altId} label={t("altText")}>
           <Input
             id={altId}
             maxLength={200}
@@ -411,7 +403,7 @@ export function ListEditor<T extends { id: string }>({
   create,
   renderItem,
   itemLabel,
-  addLabel = "Add",
+  addLabel,
   max = 50,
 }: {
   label?: ReactNode;
@@ -493,7 +485,7 @@ export function ListEditor<T extends { id: string }>({
         variant="outline"
       >
         <Plus />
-        {addLabel}
+        {addLabel ?? t("add")}
       </Button>
     </div>
   );
