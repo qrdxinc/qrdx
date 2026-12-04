@@ -164,6 +164,7 @@ describe("other parameters", () => {
       "angular",
       "preact",
       "solid",
+      "svelte",
       "web-component",
       "vanilla",
       "shadcn",
@@ -175,7 +176,7 @@ describe("other parameters", () => {
       expect(parseHref(`/playground?open=code&lang=${lang}`).lang).toBe(lang);
     }
     expect(parseHref("/playground?open=code&lang=Vue").lang).toBe("vue");
-    expect(parseHref("/playground?open=code&lang=svelte").lang).toBeUndefined();
+    expect(parseHref("/playground?open=code&lang=ember").lang).toBeUndefined();
     expect(parseHref("/playground?lang=react").lang).toBeUndefined();
   });
 

@@ -109,6 +109,7 @@ export const CODE_LANGS = [
   "angular",
   "preact",
   "solid",
+  "svelte",
   "web-component",
   "vanilla",
   "shadcn",
