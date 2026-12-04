@@ -9663,7 +9663,9 @@
         "tooManyRequests": "Too many requests",
         "thisPageWasOpenedALot": "This page was opened a lot in a short time. Try again in a minute.",
         "notFound": "Not found",
-        "scanAnalytics": "{name}: scan analytics"
+        "scanAnalytics": "{name}: scan analytics",
+        "brandedTitle": "{brand} · {name} scan report",
+        "brandedDescription": "Scans of {name}, prepared for {brand}."
       }
     },
     "oauthScopes": {
@@ -11033,6 +11035,11 @@
       "label": "Designer",
       "title": "Design a custom QR code",
       "description": "Logo, colors, gradients, dot patterns and frames. Download PNG, SVG, PDF, EPS or TIFF."
+    },
+    "statsReport": {
+      "scanReport": "Scan report",
+      "scansOverTimePlacesAndDevices": "Scans over time, places and devices",
+      "madeWithQrdx": "Made with QRdx"
     }
   }
 }
