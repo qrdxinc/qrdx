@@ -11,9 +11,9 @@ The React Native package lives in `packages/react-native` instead, because it ru
 
 | SDK | Package | Draws | Status |
 | --- | --- | --- | --- |
-| Python | `qrdx` on PyPI | T1, then T2 | Planned |
-| Dart | `qrdx` on pub.dev | T1, then T2 | Planned |
-| Flutter | `qrdx_flutter` on pub.dev | T1, then T2 | Planned |
+| Python | `qrdx` on PyPI | T1 (all 240 cases), then T2 | Built in `sdks/python` (0.0.1), not published |
+| Dart | `qrdx` on pub.dev | T1 (all 240 cases), then T2 | Built in `sdks/dart/qrdx` (0.0.1), not published |
+| Flutter | `qrdx_flutter` on pub.dev | T1 (all 240 cases), then T2 | Built in `sdks/dart/qrdx_flutter` (0.0.1), not published |
 | React Native | `@qrdx/react-native` on npm | Everything (runs the engine) | Built in `packages/react-native` (0.0.1), not published |
 | TypeScript API client | `@qrdx/api` on npm | API only | Planned |
 | Go | `qrdx.dev/go` | API only | Planned |
@@ -24,7 +24,7 @@ The React Native package lives in `packages/react-native` instead, because it ru
 | Swift (SwiftUI) | `Qrdx` (Swift Package Manager) | T1, then T2 | Planned |
 | Kotlin (Jetpack Compose) | `dev.qrdx` on Maven Central | T1, then T2 | Planned |
 
-No SDK is published yet. The React Native package and the conformance corpus in `sdks/conformance` are in this repository; the rest are planned.
+No SDK is published yet. The React Native package, the Python, Dart and Flutter SDKs and the conformance corpus in `sdks/conformance` are in this repository; the rest are planned.
 
 ## Parity tiers
 
