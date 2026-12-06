@@ -8,7 +8,7 @@ import { resolveQRCodeProps } from "qrdx/core";
 import { isValidElement, type ReactElement } from "react";
 import { describe, expect, it as test } from "vitest";
 import { type SVGNode, toElement, toSVGNodes } from "../src/svg-tree";
-import { DESIGNS } from "./designs";
+import { DESIGNS, type Design } from "./designs";
 
 /** Attributes react-native-svg draws, by the name the engine writes. */
 const DRAWN = new Set([
@@ -108,7 +108,29 @@ function walk(
   }
 }
 
-describe.each(Object.entries(DESIGNS))("%s", (category, designs) => {
+/**
+ * Designs per test: the official frames run in batches, so no one test is
+ * slow on a busy CI runner.
+ */
+const BATCH = 100;
+
+const CASES = Object.entries(DESIGNS).flatMap(([category, designs]) => {
+  const entries = Object.entries(designs);
+  if (entries.length <= BATCH) {
+    return [[category, designs] as const];
+  }
+  const batches: (readonly [string, Record<string, Design>])[] = [];
+  for (let start = 0; start < entries.length; start += BATCH) {
+    const batch = entries.slice(start, start + BATCH);
+    batches.push([
+      `${category} ${start + 1}–${start + batch.length}`,
+      Object.fromEntries(batch),
+    ]);
+  }
+  return batches;
+});
+
+describe.each(CASES)("%s", (category, designs) => {
   test(`draws every design (${Object.keys(designs).length})`, () => {
     const seen: Seen = { tags: new Set(), attributes: new Set() };
     const components = new Set<string>();
@@ -163,7 +185,7 @@ describe.each(Object.entries(DESIGNS))("%s", (category, designs) => {
       true
     );
     // Frames write their label as <text>, and only frames do
-    if (category === "frames" || category === "official frames") {
+    if (category === "frames" || category.startsWith("official frames")) {
       expect(texts).toBeGreaterThan(0);
     }
   });

@@ -3,6 +3,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     environment: "node",
+    // As in the engine's tests: CI runners are slower than a laptop
+    testTimeout: 30_000,
     // Vitest keeps its module cache in node_modules/.vitest-cache at the
     // workspace root, shared by every package by default. The pre-push hook
     // runs several packages' tests at once and they cleared it under each
