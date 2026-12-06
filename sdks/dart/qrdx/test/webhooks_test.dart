@@ -79,6 +79,9 @@ void main() {
       't=abc,v1=$hex',
       't=$t,v1=${hex.substring(1)}',
       't=$t,v0=$hex',
+      't=+$t,v1=$hex',
+      't=${'9' * 30},v1=$hex',
+      't=$t,v1=${'é' * hex.length}',
     ]) {
       expect(
           verifyWebhook(

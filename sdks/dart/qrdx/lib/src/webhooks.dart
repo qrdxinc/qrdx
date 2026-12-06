@@ -47,7 +47,8 @@ bool verifyWebhookBytes({
     final key = trimmed.substring(0, eq);
     final value = trimmed.substring(eq + 1);
     if (key == 't' && RegExp(r'^\d+$').hasMatch(value)) {
-      timestamp = int.parse(value);
+      // tryParse: digits past int's range are a bad header, not an exception
+      timestamp = int.tryParse(value);
     }
     if (key == 'v1' && value.isNotEmpty) {
       signatures.add(value);
