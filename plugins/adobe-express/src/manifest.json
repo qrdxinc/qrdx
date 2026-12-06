@@ -1,7 +1,7 @@
 {
   "testId": "qrdx-qr-codes",
   "name": "QRdx",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "manifestVersion": 2,
   "requirements": {
     "apps": [

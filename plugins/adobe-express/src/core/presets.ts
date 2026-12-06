@@ -10,8 +10,8 @@ import {
 } from "qrdx";
 
 // Twelve of the QRdx playground's presets (apps/app/utils/qr-presets.ts), with
-// the playground's colors and patterns; these plugins draw every one at error
-// correction Q with a 2-module margin. "ocean" and "pastel" keep the ids of
+// the playground's colors and patterns; these plugins draw every one with a
+// 2-module margin, at error correction Q, or M for long content (presetLevel). "ocean" and "pastel" keep the ids of
 // the styles they replaced, so a saved choice still finds them; the
 // playground calls them "gradientBlue" and "pastelDream". The add-on's
 // test/scan.test.ts reads every one back with jsQR and zxing-wasm; zbar
@@ -203,9 +203,20 @@ export const DEFAULT_STYLE: QRStyle = {
   bgColor: null,
 };
 
-// Every preset uses error correction level Q; this is its byte-mode capacity.
+// Error correction Q, which repairs about a quarter of a damaged code, while
+// the content is short. Past LONG_CONTENT_BYTES, Q needs version 10 or more
+// (57+ modules across), and the modules get too small to read at a typical
+// phone distance: there M holds the same content in fewer, bigger modules,
+// which matters more than the extra repair. The editor's design check lowers
+// Q to M for long content the same way (apps/app/lib/qr-design/repair.ts).
+// A long contact card went from 85 modules to 69, and from Risky or Won't
+// scan to OK in the scan score (6 Dec 2026).
 const LEVEL = "Q";
-export const MAX_QR_BYTES = 1663;
+const LONG_CONTENT_LEVEL = "M";
+/** The most bytes version 9 holds at error correction Q (byte mode). */
+export const LONG_CONTENT_BYTES = 130;
+/** The most bytes a code holds at M (version 40, byte mode), as long content is drawn at M. */
+export const MAX_QR_BYTES = 2331;
 // Quiet zone (in modules) so the code scans when placed on other backgrounds.
 const MARGIN = 2;
 // Below this foreground/background contrast ratio many scanners struggle.
@@ -269,12 +280,17 @@ export function checkColors(style: QRStyle) {
   };
 }
 
+/** The error correction a preset draws `value` at: Q, or M for long content. */
+export function presetLevel(value: string): "Q" | "M" {
+  return byteLength(value) > LONG_CONTENT_BYTES ? LONG_CONTENT_LEVEL : LEVEL;
+}
+
 export function buildQRProps(value: string, style: QRStyle): QRProps {
   const preset = getPreset(style.presetId);
   const fg = style.fgColor;
   return {
     value,
-    level: LEVEL,
+    level: presetLevel(value),
     margin: MARGIN,
     bgColor: style.bgColor ?? preset.bgColor,
     fgColor: fg ?? preset.fgColor,

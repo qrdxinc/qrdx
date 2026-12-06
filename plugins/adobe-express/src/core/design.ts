@@ -28,9 +28,13 @@ export function clampInsertSize(value: number): number {
   );
 }
 
-/** The error correction the design draws at, which caps how much the code holds. */
+/**
+ * The error correction that caps how much the design's code holds: a
+ * theme's level, or M for a preset, which draws long content at M (short
+ * content at Q; see presetLevel).
+ */
 export function designLevel(choice: DesignChoice): "L" | "M" | "Q" | "H" {
-  if (choice.kind === "preset") return "Q";
+  if (choice.kind === "preset") return "M";
   const { level } = choice.theme.style;
   return level === "L" || level === "M" || level === "H" ? level : "Q";
 }

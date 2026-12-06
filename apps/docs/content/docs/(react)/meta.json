@@ -16,6 +16,7 @@
     "../solid",
     "../svelte",
     "../angular",
+    "../react-native",
     "---Styling and export---",
     "../styles",
     "...../features",
