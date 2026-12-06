@@ -28,7 +28,7 @@ const (
 type RenderParams struct {
 	// Style is the design. Fields it leaves out take the engine's defaults
 	// (circle dots, gear eyes, circle centres, margin 0, level Q), as QRdx's
-	// editor and its libraries draw a code; see APIDefaults.
+	// own libraries draw a code; see APIDefaults.
 	Style *Style
 	// Format is the image format (SVG by default).
 	Format ImageFormat

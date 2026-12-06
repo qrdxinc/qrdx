@@ -109,7 +109,7 @@ if err != nil {
 err = os.WriteFile("code.png", image.Data, 0o644)
 ```
 
-Fields the style leaves out take the engine's defaults (circle dots, gear eyes, circle centres, margin 0, level Q), the look QRdx's editor draws; `APIDefaults: true` leaves them to `GET /qr`'s own (square shapes, margin 4). With `Item` (a community frame or theme), the item's design shows instead.
+Fields the style leaves out take the engine's defaults (circle dots, gear eyes, circle centres, margin 0, level Q), the look QRdx's own libraries draw; `APIDefaults: true` leaves them to `GET /qr`'s own (square shapes, margin 4). With `Item` (a community frame or theme), the item's design shows instead.
 
 `client.Barcodes.Render` and `RenderPost` draw barcodes the same way, and `client.Art.CreatePNG` returns AI art as PNG bytes.
 
