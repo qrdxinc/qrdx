@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "הדומיין שלך על הקישור הקצר ({customDomains, plural, one {דומיין מותאם אישית #} other {# דומיינים מותאמים אישית}})",
-          "customSlug": "סיומת קישור שאתה בוחר במקום סיומת אקראית, כמו {example}",
+          "customSlug": "סיומת קישור לבחירתך במקום סיומת אקראית",
           "scanEmails": "אימייל בכל אבן דרך של סריקות, ובנוסף סיכום שבועי",
           "linkControls": "סיסמאות, תאריכי התחלה וסיום ומגבלות סריקה",
           "aiArt": "{aiArt, plural, one {תמונת AI art אחת} other {# תמונות AI art}} בחודש",

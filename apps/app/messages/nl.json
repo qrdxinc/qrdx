@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Je eigen domein op de korte link ({customDomains, plural, one {# eigen domein} other {# eigen domeinen}})",
-          "customSlug": "Een zelfgekozen back-half in plaats van een willekeurige, zoals {example}",
+          "customSlug": "Een zelfgekozen slug in plaats van een willekeurige",
           "scanEmails": "Een e-mail bij elke scanmijlpaal, plus een wekelijks overzicht",
           "linkControls": "Wachtwoorden, start- en einddatums en scanlimieten",
           "aiArt": "{aiArt, plural, one {# AI-afbeelding} other {# AI-afbeeldingen}} per maand",

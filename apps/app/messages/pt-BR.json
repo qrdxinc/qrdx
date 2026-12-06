@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Seu próprio domínio no link curto ({customDomains, plural, one {# domínio personalizado} other {# domínios personalizados}})",
-          "customSlug": "Um final de link que você escolhe, em vez de um aleatório, como {example}",
+          "customSlug": "Um final de link que você escolhe, em vez de um aleatório",
           "scanEmails": "Um e-mail a cada marco de leituras, além de um resumo semanal",
           "linkControls": "Senhas, datas de início e fim e limites de leituras",
           "aiArt": "{aiArt, plural, one {# imagem de arte com IA} other {# imagens de arte com IA}} por mês",

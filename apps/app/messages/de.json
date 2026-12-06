@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Deine eigene Domain für den Kurzlink ({customDomains, plural, one {# eigene Domain} other {# eigene Domains}})",
-          "customSlug": "Ein Link-Ende, das du selbst wählst statt eines zufälligen, zum Beispiel {example}",
+          "customSlug": "Ein Link-Ende, das du selbst wählst, statt eines zufälligen",
           "scanEmails": "Eine E-Mail bei jedem Scan-Meilenstein plus eine wöchentliche Zusammenfassung",
           "linkControls": "Passwörter, Start- und Enddatum und Scan-Limits",
           "aiArt": "{aiArt, plural, one {# KI-Bild} other {# KI-Bilder}} pro Monat",

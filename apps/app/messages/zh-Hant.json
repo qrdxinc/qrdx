@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "短連結使用您自己的網域（{customDomains, plural, other {# 個自訂網域}}）",
-          "customSlug": "可自選連結後半段，不必使用隨機字串，例如 {example}",
+          "customSlug": "自訂短網址後綴，不再使用隨機字元",
           "scanEmails": "每達到一個掃描里程碑就寄送一封電子郵件，另有每週摘要",
           "linkControls": "密碼、開始與結束日期，以及掃描次數上限",
           "aiArt": "每月 {aiArt, plural, other {# 張 AI 藝術圖片}}",

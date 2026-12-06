@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Il tuo dominio sul link breve ({customDomains, plural, one {# dominio personalizzato} other {# domini personalizzati}})",
-          "customSlug": "Una parte finale del link scelta da te al posto di una casuale, come {example}",
+          "customSlug": "Un back-half scelto da te, al posto di uno casuale",
           "scanEmails": "Un’email a ogni traguardo di scansioni, più un riepilogo settimanale",
           "linkControls": "Password, date di inizio e fine e limiti di scansioni",
           "aiArt": "{aiArt, plural, one {# immagine AI art} other {# immagini AI art}} al mese",

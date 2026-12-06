@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Domain milik Anda sendiri pada tautan pendek ({customDomains, plural, other {# domain kustom}})",
-          "customSlug": "Bagian akhir tautan yang Anda pilih sendiri, bukan acak, seperti {example}",
+          "customSlug": "Back-half pilihan Anda sendiri, bukan yang acak",
           "scanEmails": "Email pada setiap tonggak pemindaian, plus ringkasan mingguan",
           "linkControls": "Kata sandi, tanggal mulai dan berakhir, serta batas pemindaian",
           "aiArt": "{aiArt, plural, other {# gambar AI art}} per bulan",

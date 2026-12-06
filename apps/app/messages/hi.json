@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "शॉर्ट लिंक पर आपका अपना डोमेन ({customDomains, plural, one {# कस्टम डोमेन} other {# कस्टम डोमेन}})",
-          "customSlug": "रैंडम की जगह आपकी चुनी हुई back-half, जैसे {example}",
+          "customSlug": "रैंडम के बजाय आपका चुना हुआ back-half",
           "scanEmails": "हर स्कैन मील के पत्थर पर एक ईमेल, साथ में हफ़्ते का सारांश",
           "linkControls": "पासवर्ड, शुरू और खत्म होने की तारीख़ें, और स्कैन की सीमा",
           "aiArt": "हर महीने {aiArt, plural, one {# AI आर्ट इमेज} other {# AI आर्ट इमेज}}",

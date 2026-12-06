@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "短縮リンクに独自ドメインを使えます（{customDomains, plural, other {カスタムドメイン # 件}}）",
-          "customSlug": "ランダムな文字列ではなく、{example} のように後半部分を自由に決められます",
+          "customSlug": "ランダムな文字列ではなく、好きなバックハーフを選べます",
           "scanEmails": "スキャン数が節目に達するたびにメールでお知らせし、週次サマリーもお届けします",
           "linkControls": "パスワード、開始日・終了日、スキャン数の上限を設定できます",
           "aiArt": "AIアート画像を月に {aiArt, plural, other {# 枚}}",

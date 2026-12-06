@@ -37,6 +37,12 @@ import { useSubscription } from "@/lib/hooks/use-subscription";
 import { PAID_PLANS, type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import type { UpgradePayer } from "@/store/get-pro-dialog-store";
 
+/** A plan list line; `example` is shown under it in small type. */
+interface Feature {
+  text: string;
+  example?: string;
+}
+
 interface GetProDialogProps {
   isOpen: boolean;
   onClose: () => void;
@@ -71,27 +77,33 @@ export function GetProDialog({
     whiteLabel: has("whiteLabel"),
     conversions: has("conversions"),
   });
-  const proLine = (line: ProHighlight) => {
+  // A line, and an example under it in small type (the back-half's short
+  // link, which would break mid-link inside the sentence).
+  const proLine = (line: ProHighlight): Feature => {
     switch (line.key) {
       case "customDomain":
-        return t("highlights.pro.customDomain", {
-          customDomains: line.customDomains,
-        });
+        return {
+          text: t("highlights.pro.customDomain", {
+            customDomains: line.customDomains,
+          }),
+        };
       case "customSlug":
-        return t("highlights.pro.customSlug", { example: line.example });
+        return { text: t("highlights.pro.customSlug"), example: line.example };
       case "aiArt":
-        return t("highlights.pro.aiArt", { aiArt: line.aiArt });
+        return { text: t("highlights.pro.aiArt", { aiArt: line.aiArt }) };
       default:
-        return t(`highlights.pro.${line.key}`);
+        return { text: t(`highlights.pro.${line.key}`) };
     }
   };
-  const businessLine = (line: BusinessHighlight) =>
-    line.key === "domainsAndMembers"
-      ? t("highlights.business.domainsAndMembers", {
-          customDomains: line.customDomains,
-        })
-      : t(`highlights.business.${line.key}`);
-  const features: Record<PaidPlan, string[]> = {
+  const businessLine = (line: BusinessHighlight): Feature => ({
+    text:
+      line.key === "domainsAndMembers"
+        ? t("highlights.business.domainsAndMembers", {
+            customDomains: line.customDomains,
+          })
+        : t(`highlights.business.${line.key}`),
+  });
+  const features: Record<PaidPlan, Feature[]> = {
     pro: highlights.pro.map(proLine),
     business: highlights.business.map(businessLine),
   };
@@ -166,14 +178,22 @@ export function GetProDialog({
                     </p>
                     <ul className="space-y-2">
                       {features[tier].map((feature) => (
-                        <li className="flex items-start gap-2" key={feature}>
+                        <li
+                          className="flex items-start gap-2"
+                          key={feature.text}
+                        >
                           <Tick
                             aria-hidden
                             className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                             strokeWidth={2}
                           />
                           <span className="text-sm text-foreground/90">
-                            {feature}
+                            {feature.text}
+                            {feature.example && (
+                              <span className="text-muted-foreground mt-0.5 block font-mono text-xs">
+                                {feature.example}
+                              </span>
+                            )}
                           </span>
                         </li>
                       ))}

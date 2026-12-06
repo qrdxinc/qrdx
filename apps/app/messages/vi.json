@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Tên miền riêng trên liên kết rút gọn ({customDomains, plural, other {# tên miền tùy chỉnh}})",
-          "customSlug": "Phần cuối liên kết do bạn chọn thay vì ngẫu nhiên, ví dụ {example}",
+          "customSlug": "Phần đuôi liên kết do bạn chọn thay vì phần ngẫu nhiên",
           "scanEmails": "Email gửi tại mỗi mốc lượt quét, kèm bản tóm tắt hằng tuần",
           "linkControls": "Mật khẩu, ngày bắt đầu và kết thúc, cùng giới hạn lượt quét",
           "aiArt": "{aiArt, plural, other {# hình ảnh AI art}} mỗi tháng",

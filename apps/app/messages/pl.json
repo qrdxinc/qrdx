@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Własna domena w krótkim linku ({customDomains, plural, one {# własna domena} few {# własne domeny} many {# własnych domen} other {# własnej domeny}})",
-          "customSlug": "Końcówka linku, którą sam wybierasz zamiast losowej, np. {example}",
+          "customSlug": "Końcówka linku, którą wybierasz sam, zamiast losowej",
           "scanEmails": "E-mail przy każdym kamieniu milowym skanów oraz cotygodniowe podsumowanie",
           "linkControls": "Hasła, daty rozpoczęcia i zakończenia oraz limity skanów",
           "aiArt": "{aiArt, plural, one {# obraz AI art} few {# obrazy AI art} many {# obrazów AI art} other {# obrazu AI art}} miesięcznie",

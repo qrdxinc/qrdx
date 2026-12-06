@@ -26,7 +26,8 @@ function english(options?: Parameters<typeof buildUpgradeHighlights>[0]) {
         case "customDomain":
           return t("pro.customDomain", { customDomains: line.customDomains });
         case "customSlug":
-          return t("pro.customSlug", { example: line.example });
+          // The example goes under the line in the dialog.
+          return `${t("pro.customSlug")} [${line.example}]`;
         case "aiArt":
           return t("pro.aiArt", { aiArt: line.aiArt });
         default:
@@ -49,7 +50,7 @@ describe("Pro's list", () => {
   it("leads with what a printed code gets, in the set order", () => {
     expect(english().pro).toEqual([
       `Your own domain on the short link (${CUSTOM_DOMAINS.pro} custom domains)`,
-      `A back-half you choose instead of a random one, like ${host}/q/spring-menu`,
+      `A back-half you choose instead of a random one [${host}/q/spring-menu]`,
       "An email at each scan milestone, plus a weekly summary",
       "Passwords, start and end dates, and scan limits",
       `${AI_ART_PER_MONTH.pro} AI art images a month`,
@@ -77,7 +78,7 @@ describe("Pro's list", () => {
       aiArt: false,
     }).pro;
     expect(lines).toEqual([
-      `A back-half you choose instead of a random one, like ${host}/q/spring-menu`,
+      `A back-half you choose instead of a random one [${host}/q/spring-menu]`,
       "Passwords, start and end dates, and scan limits",
       "Unlimited dynamic codes, hosted pages and scan history",
     ]);

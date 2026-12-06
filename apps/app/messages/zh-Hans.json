@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "短链接使用您自己的域名（{customDomains, plural, one {# 个自定义域名} other {# 个自定义域名}}）",
-          "customSlug": "自选链接后缀，而不是随机生成，例如 {example}",
+          "customSlug": "自选链接后缀，不再使用随机后缀",
           "scanEmails": "每达到一个扫描里程碑发送一封邮件，另附每周汇总",
           "linkControls": "密码、起止日期和扫描次数限制",
           "aiArt": "每月 {aiArt, plural, one {# 张 AI 艺术图} other {# 张 AI 艺术图}}",

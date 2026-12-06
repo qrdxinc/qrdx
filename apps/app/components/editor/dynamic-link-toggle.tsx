@@ -330,8 +330,9 @@ export function DynamicLimitCard({
         </Button>
       </div>
       {preview && (
+        // At its own width, like the buttons above, with the note under it.
         <ProPreviewButton
-          className="pt-1"
+          className="items-start pt-1"
           onStarted={onPreviewStarted}
           source="inline_limit"
         />

@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Votre propre domaine sur le lien court ({customDomains, plural, one {# domaine personnalisé} other {# domaines personnalisés}})",
-          "customSlug": "Une fin de lien que vous choisissez au lieu d’une fin aléatoire, comme {example}",
+          "customSlug": "Un suffixe d’URL de votre choix, au lieu d’un suffixe aléatoire",
           "scanEmails": "Un e-mail à chaque palier de scans atteint, plus un récapitulatif hebdomadaire",
           "linkControls": "Mots de passe, dates de début et de fin, et limites de scans",
           "aiArt": "{aiArt, plural, one {# image d’art IA} other {# images d’art IA}} par mois",

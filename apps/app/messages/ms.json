@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Domain anda sendiri pada pautan pendek ({customDomains, plural, one {# domain tersuai} other {# domain tersuai}})",
-          "customSlug": "Bahagian belakang pautan yang anda pilih sendiri dan bukannya yang rawak, seperti {example}",
+          "customSlug": "Hujung pautan pilihan anda sendiri, bukannya yang rawak",
           "scanEmails": "E-mel pada setiap pencapaian imbasan, serta ringkasan mingguan",
           "linkControls": "Kata laluan, tarikh mula dan tamat, serta had imbasan",
           "aiArt": "{aiArt, plural, one {# imej seni AI} other {# imej seni AI}} sebulan",

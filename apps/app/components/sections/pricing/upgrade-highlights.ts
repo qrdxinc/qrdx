@@ -55,7 +55,8 @@ export function buildUpgradeHighlights(
   if (domains && CUSTOM_DOMAINS.pro > CUSTOM_DOMAINS.free) {
     pro.push({ key: "customDomain", customDomains: CUSTOM_DOMAINS.pro });
   }
-  // On this deployment's short link: qrdx.dev/q/spring-menu.
+  // On this deployment's short link: qrdx.dev/q/spring-menu, shown under
+  // the line.
   pro.push({
     key: "customSlug",
     example: `${new URL(SHORT_LINK_BASE).host}/q/spring-menu`,

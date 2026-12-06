@@ -208,7 +208,14 @@ describe('Home\'s "Your code is live" card', () => {
 
   it("offers the preview beside See Pro, with the note under the row", async () => {
     await card({});
-    expect(buttons()).toEqual(["See Pro", OFFER, "Hide"]);
+    // Hide sits at the top right, so the row is See Pro and the offer only
+    // (one line on a 390 px phone).
+    expect(buttons()).toEqual(["Hide", "See Pro", OFFER]);
+    expect(
+      [...(offerButton()?.closest(".flex-wrap")?.children ?? [])].map(
+        (el) => el.textContent?.trim(),
+      ),
+    ).toEqual(["See Pro", OFFER]);
     expect(container.textContent).toContain(NOTE);
     expect(container.textContent).toContain("choose which to keep");
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
@@ -226,7 +233,7 @@ describe('Home\'s "Your code is live" card', () => {
       { canUpgrade: false },
     ]) {
       await card(limits);
-      expect(buttons()).toEqual(["See Pro", "Hide"]);
+      expect(buttons()).toEqual(["Hide", "See Pro"]);
       expect(container.textContent).not.toContain(NOTE);
     }
     expect(analytics.trackOncePerPageview).not.toHaveBeenCalled();

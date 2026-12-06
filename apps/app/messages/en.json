@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Your own domain on the short link ({customDomains, plural, one {# custom domain} other {# custom domains}})",
-          "customSlug": "A back-half you choose instead of a random one, like {example}",
+          "customSlug": "A back-half you choose instead of a random one",
           "scanEmails": "An email at each scan milestone, plus a weekly summary",
           "linkControls": "Passwords, start and end dates, and scan limits",
           "aiArt": "{aiArt, plural, one {# AI art image} other {# AI art images}} a month",

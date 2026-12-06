@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "Kısa bağlantıda kendi alan adınız ({customDomains, plural, one {# özel alan adı} other {# özel alan adı}})",
-          "customSlug": "Rastgele bir uzantı yerine sizin seçtiğiniz bir son ek, örneğin {example}",
+          "customSlug": "Rastgele bir uzantı yerine sizin seçtiğiniz bir son ek",
           "scanEmails": "Her tarama eşiğinde bir e-posta ve haftalık özet",
           "linkControls": "Parolalar, başlangıç ve bitiş tarihleri ile tarama limitleri",
           "aiArt": "Ayda {aiArt, plural, one {# yapay zeka sanat görseli} other {# yapay zeka sanat görseli}}",

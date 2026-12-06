@@ -201,7 +201,7 @@
       "highlights": {
         "pro": {
           "customDomain": "짧은 링크에 내 도메인 사용 ({customDomains, plural, one {커스텀 도메인 #개} other {커스텀 도메인 #개}})",
-          "customSlug": "무작위 문자열 대신 {example}처럼 직접 고른 뒷부분",
+          "customSlug": "무작위 주소 대신 직접 정하는 뒷부분",
           "scanEmails": "스캔 마일스톤마다 이메일 알림과 주간 요약",
           "linkControls": "비밀번호, 시작일과 종료일, 스캔 횟수 제한",
           "aiArt": "한 달에 {aiArt, plural, one {AI 아트 이미지 #개} other {AI 아트 이미지 #개}}",
