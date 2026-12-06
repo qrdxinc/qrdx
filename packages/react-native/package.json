@@ -1,0 +1,76 @@
+{
+  "name": "@qrdx/react-native",
+  "version": "0.0.1",
+  "description": "QR codes for React Native and Expo: QRdx's engine drawn with react-native-svg, with every dot, eye, gradient, logo and frame style, and PNG export",
+  "keywords": [
+    "qr-code",
+    "qrcode",
+    "react-native",
+    "expo",
+    "react-native-svg",
+    "qr-code-generator",
+    "qr-code-logo",
+    "svg"
+  ],
+  "homepage": "https://qrdx.dev/docs/react-native",
+  "bugs": {
+    "url": "https://github.com/qrdxinc/qrdx/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qrdxinc/qrdx.git",
+    "directory": "packages/react-native"
+  },
+  "license": "MIT",
+  "author": "Ritesh Bucha",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "git clean -xdf .turbo dist node_modules",
+    "prepublishOnly": "node -e \"if(!(process.env.npm_config_user_agent||'').startsWith('bun/')){console.error('Publish through the Publish workflow, or with bun publish, which replaces workspace ranges with real versions.');process.exit(1)}\" && bun run build && bun run test"
+  },
+  "dependencies": {
+    "qrdx": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=19.1.0",
+    "react-native": ">=0.81.0",
+    "react-native-svg": ">=15.12.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "19.3.0",
+    "react": "19.3.1",
+    "react-native": "0.88.1",
+    "react-native-svg": "15.16.0",
+    "react-test-renderer": "19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.0.5"
+  }
+}
