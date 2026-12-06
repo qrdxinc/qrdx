@@ -118,6 +118,24 @@ const COMPONENT_REF = "#/components/schemas/";
 /** Formats whose zod regex adds nothing for readers (and is huge for dates). */
 const FORMATS_WITHOUT_PATTERN = new Set(["date-time", "email", "uri"]);
 
+/**
+ * A parameter that takes one value (`const`, from z.literal) as an enum of
+ * that value: the same rule, and code generators that refuse a literal type
+ * in a header (openapi-python-client skipped POST /codes over `Prefer`)
+ * take an enum.
+ */
+function constAsEnum(schema: JsonSchema): JsonSchema {
+  if (!("const" in schema)) return schema;
+  const { const: value, ...rest } = schema;
+  return { ...rest, enum: [value] };
+}
+
+/** A tuple schema whose `maxItems` already stops it at its `prefixItems`. */
+function isClosedTuple(value: object): boolean {
+  const { prefixItems, maxItems } = value as JsonSchema;
+  return Array.isArray(prefixItems) && maxItems === prefixItems.length;
+}
+
 /** `#/$defs/X` → components, and noise that OpenAPI readers don't need. */
 function clean(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(clean);
@@ -133,6 +151,12 @@ function clean(value: unknown): unknown {
       key === "pattern" &&
       FORMATS_WITHOUT_PATTERN.has((value as JsonSchema).format as string)
     ) {
+      continue;
+    }
+    // A zod tuple's `items: false` (no items past `prefixItems`) says no
+    // more than `maxItems` already does, and code generators that expect
+    // every schema to be an object (openapi-python-client) can't read it
+    if (key === "items" && child === false && isClosedTuple(value)) {
       continue;
     }
     out[key] = clean(child);
@@ -215,7 +239,7 @@ class SchemaCollector {
         in: location,
         required: location === "path" || (json.required ?? []).includes(name),
         description: descriptions[name] ?? (description as string | undefined),
-        schema: rest,
+        schema: constAsEnum(rest),
         ...(name in examples && { example: examples[name] }),
       };
     });

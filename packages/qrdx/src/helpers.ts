@@ -1,7 +1,12 @@
 import type { ErrorLevel, ImageSettings, LogoOptions, QRProps } from "../types";
 import { LOGO_SIZE_DEFAULT, LOGO_SIZE_MAX } from "../types/constants";
-import { DEFAULT_LEVEL, DEFAULT_MARGIN } from "./constants";
-import { fitLogoWidth } from "./logo-budget";
+import {
+  DEFAULT_LEVEL,
+  DEFAULT_MARGIN,
+  DEFAULT_SIZE,
+  ERROR_LEVEL_MAP,
+} from "./constants";
+import { capImageSettings, fitLogoWidth } from "./logo-budget";
 import { getLayoutMargin } from "./qr-shape";
 import { encodeSymbol } from "./symbol";
 import { resolveErrorLevel } from "./utils";
@@ -233,5 +238,71 @@ export function getQRData({
     ...(shadow && { shadow }),
     ...(finish && finish !== "flat" && { finish }),
     ...(imageSettings && { imageSettings }),
+  };
+}
+
+/** The QR symbol a design draws (see `getQRSymbol`). */
+export interface QRSymbol {
+  /** 1 to 40 */
+  version: number;
+  /**
+   * The level encoded: the level drawn (`level`, raised to H by `autoLevel`
+   * for a large logo), which the encoder raises further while the data
+   * still fits the same version, unless `exactLevel` is set
+   */
+  level: ErrorLevel;
+  /** Mask pattern the encoder picked, 0 to 7 */
+  mask: number;
+  /** Modules across the symbol, without the margin (version × 4 + 17) */
+  size: number;
+  /** Row by row, `true` for a dark module */
+  modules: boolean[][];
+}
+
+const ENCODED_LEVELS = Object.keys(ERROR_LEVEL_MAP) as ErrorLevel[];
+
+/**
+ * The QR symbol `props` draw, before any styling: the version, error
+ * correction level and mask the encoder picked, and every module. Encoded
+ * the way `createQRCodeTree` encodes (the logo held to its budget, then
+ * `autoLevel` and `exactLevel` applied), so every renderer draws exactly
+ * this symbol. For checking an encoder of your own against the engine's.
+ */
+export function getQRSymbol(props: QRProps): QRSymbol {
+  const {
+    value,
+    size = DEFAULT_SIZE,
+    level = DEFAULT_LEVEL,
+    margin = DEFAULT_MARGIN,
+    isOGContext,
+    autoLevel,
+    exactLevel,
+    shape,
+  } = props;
+  const imageSettings = capImageSettings(
+    { value, size, margin, level, shape, autoLevel, exactLevel, isOGContext },
+    props.imageSettings
+  );
+  const drawn = resolveErrorLevel({
+    value,
+    size,
+    level,
+    margin,
+    imageSettings,
+    isOGContext,
+    autoLevel,
+    exactLevel,
+    shape,
+  });
+  const symbol = encodeSymbol(value, drawn, exactLevel);
+  return {
+    version: symbol.version,
+    level:
+      ENCODED_LEVELS.find(
+        (key) => ERROR_LEVEL_MAP[key] === symbol.errorCorrectionLevel
+      ) ?? drawn,
+    mask: symbol.mask,
+    size: symbol.size,
+    modules: symbol.getModules().map((row) => [...row]),
   };
 }
