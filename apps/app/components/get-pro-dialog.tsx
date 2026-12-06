@@ -26,7 +26,11 @@ import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { GridLines } from "@/components/fx";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { buildUpgradeHighlights } from "@/components/sections/pricing/upgrade-highlights";
+import {
+  type BusinessHighlight,
+  buildUpgradeHighlights,
+  type ProHighlight,
+} from "@/components/sections/pricing/upgrade-highlights";
 import { pricingHref } from "@/lib/checkout-surface";
 import { easterEggUrl } from "@/lib/easter-eggs";
 import { useSubscription } from "@/lib/hooks/use-subscription";
@@ -56,15 +60,41 @@ export function GetProDialog({
 }: GetProDialogProps) {
   const t = useTranslations("nav.getProDialog");
   // Headline features; nothing this deployment can't offer (custom domains,
-  // and the ee/ features without a licence key).
+  // scan emails, AI art, and the ee/ features without a licence key).
   // The plans page and the guarantee only where the plans are sold and
   // /pricing is here (not qrdx.dev's, on a self-hosted copy).
   const { has, showsPricing } = useAvailability();
-  const features = buildUpgradeHighlights({
+  const highlights = buildUpgradeHighlights({
     customDomains: has("customDomains"),
+    email: has("email"),
+    aiArt: has("aiArt"),
     whiteLabel: has("whiteLabel"),
     conversions: has("conversions"),
   });
+  const proLine = (line: ProHighlight) => {
+    switch (line.key) {
+      case "customDomain":
+        return t("highlights.pro.customDomain", {
+          customDomains: line.customDomains,
+        });
+      case "customSlug":
+        return t("highlights.pro.customSlug", { example: line.example });
+      case "aiArt":
+        return t("highlights.pro.aiArt", { aiArt: line.aiArt });
+      default:
+        return t(`highlights.pro.${line.key}`);
+    }
+  };
+  const businessLine = (line: BusinessHighlight) =>
+    line.key === "domainsAndMembers"
+      ? t("highlights.business.domainsAndMembers", {
+          customDomains: line.customDomains,
+        })
+      : t(`highlights.business.${line.key}`);
+  const features: Record<PaidPlan, string[]> = {
+    pro: highlights.pro.map(proLine),
+    business: highlights.business.map(businessLine),
+  };
   // Checkout only for someone whose purchase lifts the plan behind the
   // gate. A member of someone else's workspace paying for Pro would leave
   // the workspace on its owners' plan, the feature still locked.

@@ -197,7 +197,26 @@
       "maybeLater": "Maybe later",
       "thisFeatureIsPartOf": "This feature is part of the Business plan.",
       "thisFeatureIsPartOf2": "This feature is part of Pro and Business.",
-      "ownerUpgrades": "Only this workspace's owners and billing members can change its plan. Ask one of them to upgrade to {plan}."
+      "ownerUpgrades": "Only this workspace's owners and billing members can change its plan. Ask one of them to upgrade to {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Your own domain on the short link ({customDomains, plural, one {# custom domain} other {# custom domains}})",
+          "customSlug": "A back-half you choose instead of a random one, like {example}",
+          "scanEmails": "An email at each scan milestone, plus a weekly summary",
+          "linkControls": "Passwords, start and end dates, and scan limits",
+          "aiArt": "{aiArt, plural, one {# AI art image} other {# AI art images}} a month",
+          "unlimited": "Unlimited dynamic codes, hosted pages and scan history"
+        },
+        "business": {
+          "everythingInPro": "Everything in Pro",
+          "whiteLabel": "White-label pages with custom CSS",
+          "noFooter": "Hosted pages without the QRdx footer",
+          "domainsAndMembers": "{customDomains, number} custom domains and unlimited team members",
+          "members": "Unlimited team members",
+          "conversionsAndWebhooks": "Conversion tracking and webhooks",
+          "webhooks": "Webhooks"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} a month",
