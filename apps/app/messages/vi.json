@@ -197,7 +197,26 @@
       "maybeLater": "Để sau",
       "thisFeatureIsPartOf": "Tính năng này thuộc gói Business.",
       "thisFeatureIsPartOf2": "Tính năng này thuộc gói Pro và Business.",
-      "ownerUpgrades": "Chỉ chủ sở hữu và thành viên phụ trách thanh toán của không gian làm việc này mới có thể đổi gói. Hãy nhờ một trong số họ nâng cấp lên {plan}."
+      "ownerUpgrades": "Chỉ chủ sở hữu và thành viên phụ trách thanh toán của không gian làm việc này mới có thể đổi gói. Hãy nhờ một trong số họ nâng cấp lên {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Tên miền riêng trên liên kết rút gọn ({customDomains, plural, other {# tên miền tùy chỉnh}})",
+          "customSlug": "Phần cuối liên kết do bạn chọn thay vì ngẫu nhiên, ví dụ {example}",
+          "scanEmails": "Email gửi tại mỗi mốc lượt quét, kèm bản tóm tắt hằng tuần",
+          "linkControls": "Mật khẩu, ngày bắt đầu và kết thúc, cùng giới hạn lượt quét",
+          "aiArt": "{aiArt, plural, other {# hình ảnh AI art}} mỗi tháng",
+          "unlimited": "Không giới hạn mã QR động, trang được lưu trữ và lịch sử lượt quét"
+        },
+        "business": {
+          "everythingInPro": "Mọi tính năng trong Pro",
+          "whiteLabel": "Trang white-label với CSS tùy chỉnh",
+          "noFooter": "Trang được lưu trữ không có chân trang QRdx",
+          "domainsAndMembers": "{customDomains, number} tên miền tùy chỉnh và không giới hạn thành viên nhóm",
+          "members": "Không giới hạn thành viên nhóm",
+          "conversionsAndWebhooks": "Theo dõi chuyển đổi và webhook",
+          "webhooks": "Webhook"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price}/tháng",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Dùng thử Pro miễn phí {days, number} ngày",
-      "note": "Không cần thẻ, và sẽ không bị tính phí khi kết thúc. Từ {freezeFromDate}, các mã vượt giới hạn của gói Miễn phí khi kết thúc vẫn tiếp tục chuyển hướng nhưng sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ. Ảnh AI và trò chuyện với AI giữ ở mức của gói Miễn phí.",
+      "note": "Không cần thẻ, và sẽ không bị tính phí khi kết thúc.",
+      "whenItEnds": "Từ {freezeFromDate}, các mã vượt giới hạn của gói Miễn phí khi kết thúc vẫn tiếp tục chuyển hướng nhưng bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ. AI art và AI chat giữ ở mức cho phép của gói Miễn phí.",
       "started": "Bạn đang dùng thử Pro đến {date}.",
       "errors": {
         "alreadyUsed": "Bạn đã dùng thử Pro rồi.",
@@ -9611,6 +9631,7 @@
       "heading": "Mã của bạn có lượt quét đầu tiên",
       "body": "Vừa có người quét {code}. Mã QR của bạn đang hoạt động bình thường.",
       "pro": "<link>Pro</link> còn gửi email cho bạn khi đạt lượt quét thứ {first}, {second}, {third} trở đi, và có thể gửi bản tóm tắt hằng tuần.",
+      "tryPro": "<link>Dùng thử Pro miễn phí trong {days, number} ngày</link>, không cần thẻ.",
       "freeReason": "Bạn nhận được email này vì một mã bạn tạo vừa có lượt quét đầu tiên. QRdx chỉ gửi email này một lần cho mỗi mã."
     },
     "scanMilestone": {

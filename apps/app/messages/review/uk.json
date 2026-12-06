@@ -451,6 +451,58 @@
     "source": "c86d2c9a1ca1",
     "status": "machine"
   },
+  "nav.getProDialog.highlights.pro.customDomain": {
+    "source": "9ade5701852a",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.pro.customSlug": {
+    "source": "0805df5d2f2b",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.pro.scanEmails": {
+    "source": "0cebfce4c55c",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.pro.linkControls": {
+    "source": "e212f80b6194",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.pro.aiArt": {
+    "source": "ed2090a501e2",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.pro.unlimited": {
+    "source": "2dba8c64509b",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.business.everythingInPro": {
+    "source": "9a64f5485112",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.business.whiteLabel": {
+    "source": "7ce3ad0cb71b",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.business.noFooter": {
+    "source": "739ed102f9b6",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.business.domainsAndMembers": {
+    "source": "dbd8c6fdea66",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.business.members": {
+    "source": "b7491ee91126",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.business.conversionsAndWebhooks": {
+    "source": "8b62fbbebfaa",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.business.webhooks": {
+    "source": "45808d75bf89",
+    "status": "machine"
+  },
   "nav.checkoutButtons.month": {
     "source": "3bbee673bc57",
     "status": "machine"
@@ -500,7 +552,11 @@
     "status": "machine"
   },
   "nav.proPreview.note": {
-    "source": "9ee375d2ad08",
+    "source": "53e0a15308f4",
+    "status": "machine"
+  },
+  "nav.proPreview.whenItEnds": {
+    "source": "69cf3524f1ee",
     "status": "machine"
   },
   "nav.proPreview.started": {
@@ -31109,6 +31165,10 @@
   },
   "emails.firstScan.pro": {
     "source": "7382b933ecf7",
+    "status": "machine"
+  },
+  "emails.firstScan.tryPro": {
+    "source": "1529476ede8b",
     "status": "machine"
   },
   "emails.firstScan.freeReason": {

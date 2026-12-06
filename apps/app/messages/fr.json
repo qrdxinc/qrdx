@@ -197,7 +197,26 @@
       "maybeLater": "Plus tard",
       "thisFeatureIsPartOf": "Cette fonctionnalité fait partie du plan Business.",
       "thisFeatureIsPartOf2": "Cette fonctionnalité fait partie de Pro et Business.",
-      "ownerUpgrades": "Seuls les propriétaires de cet espace de travail et les membres chargés de la facturation peuvent modifier son offre. Demandez à l’un d’eux de passer à {plan}."
+      "ownerUpgrades": "Seuls les propriétaires de cet espace de travail et les membres chargés de la facturation peuvent modifier son offre. Demandez à l’un d’eux de passer à {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Votre propre domaine sur le lien court ({customDomains, plural, one {# domaine personnalisé} other {# domaines personnalisés}})",
+          "customSlug": "Une fin de lien que vous choisissez au lieu d’une fin aléatoire, comme {example}",
+          "scanEmails": "Un e-mail à chaque palier de scans atteint, plus un récapitulatif hebdomadaire",
+          "linkControls": "Mots de passe, dates de début et de fin, et limites de scans",
+          "aiArt": "{aiArt, plural, one {# image d’art IA} other {# images d’art IA}} par mois",
+          "unlimited": "QR codes dynamiques, pages hébergées et historique des scans illimités"
+        },
+        "business": {
+          "everythingInPro": "Tout ce qui est dans Pro",
+          "whiteLabel": "Pages en marque blanche avec CSS personnalisé",
+          "noFooter": "Pages hébergées sans le pied de page QRdx",
+          "domainsAndMembers": "{customDomains, number} domaines personnalisés et membres d’équipe illimités",
+          "members": "Membres d’équipe illimités",
+          "conversionsAndWebhooks": "Suivi des conversions et webhooks",
+          "webhooks": "Webhooks"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} par mois",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Essayez Pro gratuitement pendant {days, number} jours",
-      "note": "Aucune carte requise, et rien n’est facturé à la fin. À partir du {freezeFromDate}, les codes qui dépassent la limite du plan Gratuit à la fin de l’essai continuent de rediriger, mais sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez ceux à conserver. L’art IA et le chat IA restent à la limite du plan Gratuit.",
+      "note": "Aucune carte requise, et rien n’est débité à la fin.",
+      "whenItEnds": "À partir du {freezeFromDate}, les codes qui dépassent la limite de Gratuit à la fin continuent de rediriger mais sont gelés, jusqu’à ce que vous passiez à un forfait supérieur ou choisissiez lesquels conserver. L’art IA et le chat IA reviennent au quota de Gratuit.",
       "started": "Votre aperçu Pro est actif jusqu’au {date}.",
       "errors": {
         "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
@@ -9611,6 +9631,7 @@
       "heading": "Votre code a reçu son premier scan",
       "body": "Quelqu’un vient de scanner {code}. Votre QR code est actif et fonctionne.",
       "pro": "<link>Pro</link> vous envoie aussi un e-mail aux {first}, {second} et {third} scans et au-delà, et peut vous adresser un résumé hebdomadaire.",
+      "tryPro": "<link>Essayez Pro gratuitement pendant {days, number} jours</link>, sans carte bancaire.",
       "freeReason": "Vous recevez cet e-mail parce qu’un code que vous avez créé a reçu son premier scan. QRdx n’envoie ce message qu’une seule fois par code."
     },
     "scanMilestone": {

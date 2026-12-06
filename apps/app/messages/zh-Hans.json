@@ -197,7 +197,26 @@
       "maybeLater": "以后再说",
       "thisFeatureIsPartOf": "此功能属于 Business 方案。",
       "thisFeatureIsPartOf2": "此功能属于 Pro 和 Business 方案。",
-      "ownerUpgrades": "只有此工作区的所有者和账单成员才能更改其套餐。请联系其中一位升级到 {plan}。"
+      "ownerUpgrades": "只有此工作区的所有者和账单成员才能更改其套餐。请联系其中一位升级到 {plan}。",
+      "highlights": {
+        "pro": {
+          "customDomain": "短链接使用您自己的域名（{customDomains, plural, one {# 个自定义域名} other {# 个自定义域名}}）",
+          "customSlug": "自选链接后缀，而不是随机生成，例如 {example}",
+          "scanEmails": "每达到一个扫描里程碑发送一封邮件，另附每周汇总",
+          "linkControls": "密码、起止日期和扫描次数限制",
+          "aiArt": "每月 {aiArt, plural, one {# 张 AI 艺术图} other {# 张 AI 艺术图}}",
+          "unlimited": "不限数量的动态二维码、托管页面和扫描历史"
+        },
+        "business": {
+          "everythingInPro": "包含 Pro 的全部功能",
+          "whiteLabel": "支持自定义 CSS 的白标页面",
+          "noFooter": "托管页面不显示 QRdx 页脚",
+          "domainsAndMembers": "{customDomains, number} 个自定义域名，团队成员不限",
+          "members": "团队成员不限",
+          "conversionsAndWebhooks": "转化追踪和 Webhook",
+          "webhooks": "Webhook"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price}/月",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "免费试用 Pro {days, number} 天",
-      "note": "无需绑定银行卡，试用结束时也不会扣费。从 {freezeFromDate} 起，试用结束时超出免费版上限的二维码会继续跳转，但会被冻结，直到你升级或选择保留哪些二维码。AI 绘图和 AI 对话仍按免费版额度使用。",
+      "note": "无需绑定银行卡，到期后也不会扣费。",
+      "whenItEnds": "从 {freezeFromDate} 起，到期时超出免费版限额的二维码仍会继续跳转，但会被冻结，直到您升级或选择要保留的二维码。AI 艺术图和 AI 聊天将恢复为免费版的额度。",
       "started": "你的 Pro 试用有效期至 {date}。",
       "errors": {
         "alreadyUsed": "你已经使用过 Pro 试用。",
@@ -9611,6 +9631,7 @@
       "heading": "你的二维码迎来了第一次扫描",
       "body": "刚刚有人扫描了 {code}。你的二维码已上线并正常运行。",
       "pro": "<link>Pro</link> 还会在扫描达到 {first}、{second}、{third} 次及更多时给你发送邮件，并可发送每周摘要。",
+      "tryPro": "<link>免费试用 Pro {days, number} 天</link>，无需绑定银行卡。",
       "freeReason": "你收到这封邮件，是因为你创建的二维码迎来了第一次扫描。QRdx 对每个二维码只发送一次。"
     },
     "scanMilestone": {

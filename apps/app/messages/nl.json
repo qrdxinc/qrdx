@@ -197,7 +197,26 @@
       "maybeLater": "Misschien later",
       "thisFeatureIsPartOf": "Deze functie maakt deel uit van het Business-abonnement.",
       "thisFeatureIsPartOf2": "Deze functie maakt deel uit van Pro en Business.",
-      "ownerUpgrades": "Alleen de eigenaren en facturatieleden van deze workspace kunnen het abonnement wijzigen. Vraag een van hen om te upgraden naar {plan}."
+      "ownerUpgrades": "Alleen de eigenaren en facturatieleden van deze workspace kunnen het abonnement wijzigen. Vraag een van hen om te upgraden naar {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Je eigen domein op de korte link ({customDomains, plural, one {# eigen domein} other {# eigen domeinen}})",
+          "customSlug": "Een zelfgekozen back-half in plaats van een willekeurige, zoals {example}",
+          "scanEmails": "Een e-mail bij elke scanmijlpaal, plus een wekelijks overzicht",
+          "linkControls": "Wachtwoorden, start- en einddatums en scanlimieten",
+          "aiArt": "{aiArt, plural, one {# AI-afbeelding} other {# AI-afbeeldingen}} per maand",
+          "unlimited": "Onbeperkt dynamische codes, gehoste pagina’s en scangeschiedenis"
+        },
+        "business": {
+          "everythingInPro": "Alles uit Pro",
+          "whiteLabel": "White-label pagina’s met eigen CSS",
+          "noFooter": "Gehoste pagina’s zonder QRdx-footer",
+          "domainsAndMembers": "{customDomains, number} eigen domeinen en onbeperkt teamleden",
+          "members": "Onbeperkt teamleden",
+          "conversionsAndWebhooks": "Conversietracking en webhooks",
+          "webhooks": "Webhooks"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} per maand",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Probeer Pro {days, number} dagen gratis",
-      "note": "Je hebt geen kaart nodig en er wordt niets afgeschreven als de proefperiode eindigt. Vanaf {freezeFromDate} blijven codes boven de limiet van Gratis na afloop doorverwijzen, maar zijn ze bevroren tot je upgradet of kiest welke je houdt. AI-kunst en AI-chat blijven binnen het tegoed van Gratis.",
+      "note": "Geen kaart nodig en er wordt niets afgeschreven als het afloopt.",
+      "whenItEnds": "Vanaf {freezeFromDate} blijven codes boven de limiet van Gratis na afloop doorverwijzen, maar zijn ze bevroren tot je upgradet of kiest welke je houdt. AI-afbeeldingen en AI-chat blijven op het tegoed van Gratis.",
       "started": "Je Pro-preview loopt tot {date}.",
       "errors": {
         "alreadyUsed": "Je hebt je Pro-preview al gebruikt.",
@@ -9611,6 +9631,7 @@
       "heading": "Je code is voor het eerst gescand",
       "body": "Iemand heeft zojuist {code} gescand. Je QR-code is live en werkt.",
       "pro": "<link>Pro</link> mailt je ook bij de {first}e, {second}e en {third}e scan en daarna, en kan je een wekelijks overzicht sturen.",
+      "tryPro": "<link>Probeer Pro {days, number} dagen gratis</link>, geen creditcard nodig.",
       "freeReason": "Je ontvangt dit omdat een code die je hebt gemaakt voor het eerst is gescand. QRdx stuurt dit één keer per code."
     },
     "scanMilestone": {

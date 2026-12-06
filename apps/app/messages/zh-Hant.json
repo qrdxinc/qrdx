@@ -197,7 +197,26 @@
       "maybeLater": "以後再說",
       "thisFeatureIsPartOf": "此功能屬於 Business 方案。",
       "thisFeatureIsPartOf2": "此功能屬於 Pro 與 Business 方案。",
-      "ownerUpgrades": "只有此工作區的擁有者和帳務成員可以變更方案。請聯絡其中一位升級至 {plan}。"
+      "ownerUpgrades": "只有此工作區的擁有者和帳務成員可以變更方案。請聯絡其中一位升級至 {plan}。",
+      "highlights": {
+        "pro": {
+          "customDomain": "短連結使用您自己的網域（{customDomains, plural, other {# 個自訂網域}}）",
+          "customSlug": "可自選連結後半段，不必使用隨機字串，例如 {example}",
+          "scanEmails": "每達到一個掃描里程碑就寄送一封電子郵件，另有每週摘要",
+          "linkControls": "密碼、開始與結束日期，以及掃描次數上限",
+          "aiArt": "每月 {aiArt, plural, other {# 張 AI 藝術圖片}}",
+          "unlimited": "不限數量的動態 QR 碼、託管頁面與掃描紀錄"
+        },
+        "business": {
+          "everythingInPro": "包含 Pro 的所有功能",
+          "whiteLabel": "可用自訂 CSS 的白標頁面",
+          "noFooter": "託管頁面不顯示 QRdx 頁尾",
+          "domainsAndMembers": "{customDomains, number} 個自訂網域，團隊成員不限人數",
+          "members": "團隊成員不限人數",
+          "conversionsAndWebhooks": "轉換追蹤與 webhook",
+          "webhooks": "Webhook"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan}・每月 {price}",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "免費試用 Pro {days, number} 天",
-      "note": "不需要信用卡，試用結束時也不會扣款。從 {freezeFromDate} 起，試用結束時超出免費版上限的 QR 碼仍會繼續轉址，但會被凍結，直到你升級或選擇要保留哪些為止。AI 繪圖與 AI 聊天維持免費版的額度。",
+      "note": "無須信用卡，結束時也不會扣款。",
+      "whenItEnds": "自 {freezeFromDate} 起，結束時超出免費版上限的 QR 碼仍會持續轉址，但會被凍結，直到您升級或選擇要保留哪些為止。AI 藝術圖片與 AI 對話則維持免費版的額度。",
       "started": "你的 Pro 試用期至 {date}。",
       "errors": {
         "alreadyUsed": "你已經使用過 Pro 試用。",
@@ -9611,6 +9631,7 @@
       "heading": "你的 QR 碼迎來第一次掃描",
       "body": "剛剛有人掃描了 {code}。你的 QR 碼已上線，運作正常。",
       "pro": "<link>Pro</link> 還會在第 {first}、{second}、{third} 次掃描及之後寄信通知你，也能寄送每週摘要給你。",
+      "tryPro": "<link>免費試用 Pro {days, number} 天</link>，無需信用卡。",
       "freeReason": "你收到這封信，是因為你建立的 QR 碼迎來了第一次掃描。QRdx 每個 QR 碼只會寄送一次。"
     },
     "scanMilestone": {

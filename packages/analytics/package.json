@@ -7,6 +7,7 @@
     ".": "./index.ts",
     "./analytics": "./analytics.tsx",
     "./auth-prompt": "./auth-prompt.ts",
+    "./automation": "./automation.ts",
     "./config": "./config.ts",
     "./events": "./events.ts",
     "./featurebase": "./featurebase.tsx",

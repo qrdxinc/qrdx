@@ -197,7 +197,26 @@
       "maybeLater": "Forse più tardi",
       "thisFeatureIsPartOf": "Questa funzione fa parte del piano Business.",
       "thisFeatureIsPartOf2": "Questa funzione fa parte di Pro e Business.",
-      "ownerUpgrades": "Solo i proprietari e i membri con accesso alla fatturazione di questo workspace possono cambiarne il piano. Chiedi a uno di loro di passare a {plan}."
+      "ownerUpgrades": "Solo i proprietari e i membri con accesso alla fatturazione di questo workspace possono cambiarne il piano. Chiedi a uno di loro di passare a {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Il tuo dominio sul link breve ({customDomains, plural, one {# dominio personalizzato} other {# domini personalizzati}})",
+          "customSlug": "Una parte finale del link scelta da te al posto di una casuale, come {example}",
+          "scanEmails": "Un’email a ogni traguardo di scansioni, più un riepilogo settimanale",
+          "linkControls": "Password, date di inizio e fine e limiti di scansioni",
+          "aiArt": "{aiArt, plural, one {# immagine AI art} other {# immagini AI art}} al mese",
+          "unlimited": "QR code dinamici, pagine ospitate e cronologia delle scansioni senza limiti"
+        },
+        "business": {
+          "everythingInPro": "Tutto ciò che c’è in Pro",
+          "whiteLabel": "Pagine white-label con CSS personalizzato",
+          "noFooter": "Pagine ospitate senza il footer di QRdx",
+          "domainsAndMembers": "{customDomains, number} domini personalizzati e membri del team illimitati",
+          "members": "Membri del team illimitati",
+          "conversionsAndWebhooks": "Tracciamento delle conversioni e webhook",
+          "webhooks": "Webhook"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} al mese",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Prova Pro gratis per {days, number} giorni",
-      "note": "Non serve alcuna carta e non ti viene addebitato nulla alla fine. Dal {freezeFromDate}, i codici oltre il limite del piano Gratuito, quando la prova termina, continuano a reindirizzare ma restano congelati finché non passi a un piano superiore o scegli quali tenere. AI art e AI chat restano entro il limite del piano Gratuito.",
+      "note": "Non serve la carta e non viene addebitato nulla alla fine.",
+      "whenItEnds": "Dal {freezeFromDate}, i codici oltre il limite di Gratuito alla scadenza continuano a reindirizzare ma sono congelati finché non passi a un piano superiore o scegli quali tenere. AI art e chat AI restano al limite di Gratuito.",
       "started": "La tua anteprima Pro è attiva fino al {date}.",
       "errors": {
         "alreadyUsed": "Hai già usato la tua anteprima Pro.",
@@ -9611,6 +9631,7 @@
       "heading": "Il tuo codice ha ricevuto la prima scansione",
       "body": "Qualcuno ha appena scansionato {code}. Il tuo QR code è attivo e funziona.",
       "pro": "<link>Pro</link> ti scrive anche alla {first}, alla {second} e alla {third} scansione e oltre, e può inviarti un riepilogo settimanale.",
+      "tryPro": "<link>Prova Pro gratis per {days, number} giorni</link>, senza carta di credito.",
       "freeReason": "Ricevi questa email perché un QR code che hai creato ha ricevuto la sua prima scansione. QRdx la invia una sola volta per QR code."
     },
     "scanMilestone": {

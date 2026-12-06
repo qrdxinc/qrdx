@@ -366,7 +366,7 @@ export function DynamicLimitCard({
  * appears, as the dialog does. Dynamic codes aren't an AI allowance, so a
  * preview lifts them.
  */
-function PlaygroundLimitCard(
+export function PlaygroundLimitCard(
   props: Omit<ComponentProps<typeof DynamicLimitCard>, "preview">,
 ) {
   const shellCanUpgrade = useGetProDialogStore(

@@ -197,7 +197,26 @@
       "maybeLater": "Belki sonra",
       "thisFeatureIsPartOf": "Bu özellik Business planına dahildir.",
       "thisFeatureIsPartOf2": "Bu özellik Pro ve Business planlarına dahildir.",
-      "ownerUpgrades": "Bir çalışma alanının planını yalnızca sahipleri ve faturalama üyeleri değiştirebilir. {plan} planına yükseltmeleri için onlardan birine ulaşın."
+      "ownerUpgrades": "Bir çalışma alanının planını yalnızca sahipleri ve faturalama üyeleri değiştirebilir. {plan} planına yükseltmeleri için onlardan birine ulaşın.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Kısa bağlantıda kendi alan adınız ({customDomains, plural, one {# özel alan adı} other {# özel alan adı}})",
+          "customSlug": "Rastgele bir uzantı yerine sizin seçtiğiniz bir son ek, örneğin {example}",
+          "scanEmails": "Her tarama eşiğinde bir e-posta ve haftalık özet",
+          "linkControls": "Parolalar, başlangıç ve bitiş tarihleri ile tarama limitleri",
+          "aiArt": "Ayda {aiArt, plural, one {# yapay zeka sanat görseli} other {# yapay zeka sanat görseli}}",
+          "unlimited": "Sınırsız dinamik QR kod, barındırılan sayfa ve tarama geçmişi"
+        },
+        "business": {
+          "everythingInPro": "Pro’daki her şey",
+          "whiteLabel": "Özel CSS’li beyaz etiketli sayfalar",
+          "noFooter": "QRdx altbilgisi olmayan barındırılan sayfalar",
+          "domainsAndMembers": "{customDomains, number} özel alan adı ve sınırsız ekip üyesi",
+          "members": "Sınırsız ekip üyesi",
+          "conversionsAndWebhooks": "Dönüşüm takibi ve webhook’lar",
+          "webhooks": "Webhook’lar"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · ayda {price}",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Pro’yu {days, number} gün ücretsiz deneyin",
-      "note": "Kart gerekmez ve deneme bittiğinde ücret alınmaz. {freezeFromDate} tarihinden itibaren, deneme bittiğinde Ücretsiz planın sınırını aşan kodlar yönlendirmeye devam eder ancak siz yükseltme yapana veya hangilerini tutacağınızı seçene kadar dondurulmuş olur. Yapay zeka görselleri ve yapay zeka sohbeti Ücretsiz planın kullanım hakkında kalır.",
+      "note": "Kart gerekmez ve süre bittiğinde hiçbir ücret alınmaz.",
+      "whenItEnds": "{freezeFromDate} tarihinden itibaren, süre bittiğinde Ücretsiz planın limitini aşan kodlar yönlendirmeye devam eder ancak siz planınızı yükseltene ya da hangilerini tutacağınızı seçene kadar dondurulmuş olur. Yapay zeka sanatı ve yapay zeka sohbeti Ücretsiz planın kullanım hakkında kalır.",
       "started": "Pro denemeniz {date} tarihine kadar açık.",
       "errors": {
         "alreadyUsed": "Pro denemenizi zaten kullandınız.",
@@ -9611,6 +9631,7 @@
       "heading": "Kodunuz ilk taramasını aldı",
       "body": "Biri az önce {code} kodunu taradı. QR kodunuz yayında ve çalışıyor.",
       "pro": "<link>Pro</link> ayrıca {first}., {second}. ve {third}. taramada ve sonrasında size e-posta gönderir, haftalık özet de gönderebilir.",
+      "tryPro": "<link>Pro’yu {days, number} gün ücretsiz deneyin</link>, kart gerekmez.",
       "freeReason": "Oluşturduğunuz bir kod ilk taramasını aldığı için bu e-postayı alıyorsunuz. QRdx bunu her kod için bir kez gönderir."
     },
     "scanMilestone": {
