@@ -27,7 +27,7 @@ class QR:
 
     >>> code = QR("https://qrdx.dev", body_pattern="rounded", fg_color="#111827")
     >>> code.version, code.level
-    (2, 'H')
+    (2, 'Q')
     """
 
     def __init__(

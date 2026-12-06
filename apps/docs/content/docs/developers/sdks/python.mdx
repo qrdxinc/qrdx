@@ -1,0 +1,170 @@
+---
+title: Python SDK
+description: Draw QRdx QR codes in pure Python, as SVG or PNG, and call the QRdx API with a typed sync or async client.
+icon: FileCode
+---
+
+`qrdx` for Python does two things: it draws QR codes on your machine in QRdx's styles, with no network call, and it wraps the [REST API](/docs/developers/rest-api) for dynamic codes, scans, webhooks and everything the local drawer doesn't do. It needs Python 3.10 or later and has one dependency, [httpx](https://www.python-httpx.org/).
+
+```bash title="Terminal"
+pip install qrdx          # SVG output and the API client
+pip install "qrdx[png]"   # adds PNG output
+```
+
+## Draw a code
+
+```python title="menu.py"
+import qrdx
+
+code = qrdx.QR(
+    "https://example.com/menu",
+    body_pattern="rounded",
+    corner_eye_pattern="leaf",
+    corner_eye_dot_pattern="leaf",
+    fg_color="#1d4ed8",
+    margin=2,
+)
+code.save("menu.svg")
+code.save("menu.png", width=1024)  # needs qrdx[png]
+```
+
+`QR` takes the design as snake_case keyword arguments, as a dict in the engine's camelCase JSON shape, or both (keyword arguments win). A design saved from the editor or the API works unchanged:
+
+```python title="saved_design.py"
+design = {
+    "bodyPattern": "classy-rounded",
+    "fgColor": {"type": "linear", "angle": 45, "stops": [
+        {"color": "#0f172a", "offset": 0},
+        {"color": "#1d4ed8", "offset": 100},
+    ]},
+    "eyeColors": {"topLeft": {"outer": "#0f172a"}},
+}
+svg = qrdx.QR("https://qrdx.dev", design).svg()
+```
+
+| Method or property | What it gives |
+| --- | --- |
+| `svg()` | The SVG markup, the same bytes the JavaScript engine writes for the design |
+| `png(width=None)` | PNG bytes, `width` pixels wide (the design's `size` by default). Needs `qrdx[png]` |
+| `save(path, width=None)` | Writes `.svg` or `.png` |
+| `matrix` | The symbol as rows of booleans, `True` for a dark module |
+| `version`, `level`, `mask`, `module_count` | The encoding: `level` is what was encoded, which can be higher than the design's `level` unless `exact_level=True` |
+
+The defaults are the engine's: circle dots, gear eyes, circle eye centres, black on white, 128 px, level Q, no margin. Give printed codes a `margin` of 2 or more.
+
+PNG output uses [resvg](https://github.com/linebender/resvg) through the `resvg-py` package, the same rasterizer as the engine's own PNG export, with wheels for macOS, Linux and Windows. A logo is drawn into a PNG when its `src` is a `data:` URL; other logo sources are left out of the PNG, so a design can't make it read files or fetch URLs.
+
+### What draws locally
+
+The local drawer covers parity tier T1 of the [SDK conformance corpus](https://github.com/qrdxinc/qrdx/tree/main/sdks/conformance), and passes all 240 of its T1 cases with SVG identical to the engine's, byte for byte (corpus of engine 0.0.69):
+
+- encoding: every version, levels L, M, Q and H, `exact_level` and `auto_level`;
+- `size`, `margin`, `bg_radius` and `backdrop`;
+- solid colours and linear and radial gradients for the dots, the eyes and the background, `eye_colors` per eye and `eye_gradient`;
+- every dot pattern (`body_pattern`), eye frame (`corner_eye_pattern`) and eye centre (`corner_eye_dot_pattern`), `eye_shapes` per eye, and `module_scale`;
+- a centre logo (`image_settings`), with its clear space, shape, plate and the engine's error correction budget.
+
+Frames, circle and heart codes, halo, shadow, palettes, angular gradients, image fills, finishes, art, silhouettes and the retired eye shapes are drawn by the API. A design that uses one raises `qrdx.UnsupportedLocally`, which names them:
+
+```python title="fallback.py"
+try:
+    svg = qrdx.QR(url, design).svg()
+except qrdx.UnsupportedLocally:
+    svg = qrdx.Client().render(url, design).text
+```
+
+## The API client
+
+`qrdx.Client` calls the REST API with an [API key](/docs/developers/api-keys) or an OAuth access token, from the `api_key` argument or `QRDX_API_KEY`. `base_url` (or `QRDX_BASE_URL`) points it at a self-hosted deployment.
+
+```python title="codes.py"
+import qrdx
+
+with qrdx.Client() as client:
+    code = client.codes.create("https://example.com/menu", title="Spring menu")
+    print(code["shortLink"])  # what the printed QR code encodes
+
+    client.codes.update(code["id"], destination_url="https://example.com/autumn")
+
+    for each in client.codes.iter(status="active"):
+        print(each["title"], each["scanCount"])
+
+    scans = client.codes.scans(code["id"], range="30d")
+    print(scans["total"], scans["unique"])
+```
+
+Every endpoint of the [API reference](/docs/developers/api) has a method:
+
+| Group | Methods |
+| --- | --- |
+| `client.render(...)` | A QR code image from `GET /qr`: any design, as SVG, PNG, WebP, GIF, BMP, ICO, TIFF or EPS. No key needed |
+| `client.codes` | `list`, `iter`, `create`, `create_many`, `get`, `update`, `delete`, `scans`, `iter_scan_events` |
+| `client.aliases` | `list`, `add`, `delete` (path aliases on a custom domain) |
+| `client.hooks` | `list`, `create`, `get`, `delete`, `samples` |
+| `client.barcodes` | `render` (no key), `list`, `iter`, `create`, `get`, `update`, `delete`, `image` |
+| `client.community` | `list`, `iter`, `get` (no key) |
+| `client.themes` | `list`, `get` |
+| `client.conversions` | `create` |
+| `client.art` | `create`, `create_png` |
+| `client.me()` | The user the key acts for |
+
+Responses are the API's JSON as dicts, typed with `TypedDict`s in `qrdx.types`. Lists come back as a `qrdx.Page` (`data`, `total`, `limit`, `offset`); the `iter` methods walk every page. Images come back as a `qrdx.Image` with `content`, `content_type`, `text` and `save()`.
+
+`render()` sends the design to `GET /qr` as its `style`. Fields the design leaves out take the engine's defaults, as `QR` draws them; pass `engine_defaults=False` to leave them to the API's own (square shapes, margin 4).
+
+`qrdx.AsyncClient` has the same methods for asyncio:
+
+```python title="async_codes.py"
+async with qrdx.AsyncClient() as client:
+    async for code in client.codes.iter():
+        print(code["shortLink"])
+```
+
+### Errors and retries
+
+An error answer raises a subclass of `qrdx.APIError` for its status (`BadRequestError`, `AuthenticationError`, `PaymentRequiredError`, `PermissionDeniedError`, `NotFoundError`, `ConflictError`, `RateLimitError`, `InternalServerError` and so on), with the API's stable `code`, its `message` and the whole `body`. Branch on `code`, as the [errors page](/docs/developers/errors) lists them.
+
+The client retries `429` answers, and `5xx` answers and dropped connections for requests that are safe to repeat, twice by default (`max_retries`), waiting `Retry-After` when the API sends one. A `Retry-After` longer than a minute (`max_retry_wait`), such as the daily quota's, raises `RateLimitError` with `retry_after` instead of waiting. `codes.create` sends an `Idempotency-Key` with each call, so a retry never creates a code twice.
+
+## Webhooks
+
+`qrdx.webhooks.verify` checks the `X-QRdx-Signature` header of a [webhook](/docs/webhooks#verify-signatures) delivery against the raw body and your signing secret, and raises `InvalidSignatureError` when it doesn't match or is more than five minutes old:
+
+```python title="app.py"
+import os
+
+from flask import Flask, request
+from qrdx import webhooks
+
+app = Flask(__name__)
+SECRET = os.environ["QRDX_WEBHOOK_SECRET"]
+
+@app.post("/qrdx")
+def qrdx_webhook():
+    try:
+        event = webhooks.construct_event(
+            request.get_data(), request.headers.get("X-QRdx-Signature"), SECRET
+        )
+    except webhooks.InvalidSignatureError:
+        return "", 400
+    if event["type"] == "scan.created":
+        print(event["data"]["count"], "scans")
+    return "", 204
+```
+
+## Command line
+
+```bash title="Terminal"
+python -m qrdx "https://qrdx.dev" -o qr.svg --body rounded --eye leaf --dot leaf --fg "#1d4ed8"
+python -m qrdx "https://qrdx.dev" -o qr.png --size 1024 --logo logo.png
+python -m qrdx --help
+```
+
+Without `-o`, the SVG goes to standard output. `--design` reads a design from a JSON file.
+
+## Related
+
+- [REST API](/docs/developers/rest-api): authentication, rate limits and OAuth
+- [QR code image API](/docs/developers/image-api): `GET /qr`, which `client.render` calls
+- [Webhooks](/docs/webhooks): the events and their payloads
+- [Source](https://github.com/qrdxinc/qrdx/tree/main/sdks/python): the package, its tests and the conformance runner
