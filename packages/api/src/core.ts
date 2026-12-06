@@ -168,6 +168,13 @@ function userAgent(): string | undefined {
   return `qrdx-js/${VERSION} ${runtime}`;
 }
 
+/** `url` without the slashes at its end (a loop: a regex would be slow on many slashes). */
+function withoutTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === "/") end--;
+  return url.slice(0, end);
+}
+
 /** `Retry-After` in seconds, from a number of seconds or an HTTP date. */
 export function parseRetryAfter(value: string | null): number | undefined {
   if (!value) return undefined;
@@ -242,11 +249,9 @@ export class Transport {
     const agent = userAgent();
     this.settings = {
       apiKey: options.apiKey ?? env("QRDX_API_KEY"),
-      baseUrl: (
-        options.baseUrl ??
-        env("QRDX_BASE_URL") ??
-        DEFAULT_BASE_URL
-      ).replace(/\/+$/, ""),
+      baseUrl: withoutTrailingSlashes(
+        options.baseUrl ?? env("QRDX_BASE_URL") ?? DEFAULT_BASE_URL
+      ),
       // Called unbound: some runtimes' fetch throws when called as a method
       fetch: (input, init) => fetcher(input, init),
       timeout: options.timeout ?? DEFAULT_TIMEOUT,
