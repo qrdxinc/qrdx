@@ -133,7 +133,7 @@ export const DESIGNS: Record<string, Record<string, Design>> = {
   looks: {
     halo: { halo: {} },
     shadow: { shadow: {} },
-    "rounded background": { bgRadius: 0.2, backdrop: "#111827" },
+    "rounded background": { bgRadius: 0.2, backdrop: "#111827", margin: 4 },
     "module scale": { moduleScale: 0.7 },
     "per-eye shapes": {
       eyeShapes: { topRight: { outer: "leaf", inner: "heart" } },

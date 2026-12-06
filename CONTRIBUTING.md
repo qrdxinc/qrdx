@@ -109,6 +109,7 @@ You don't need a database or any environment variables to work on the React libr
 | `apps/email` | The preview server for the emails (React Email, port 3003); it writes a preview file for each template before it starts (`scripts/prepare.mjs`) |
 | `packages/qrdx` | The QR engine and React library, published to npm as `qrdx` |
 | `packages/cli` | The command-line tool, published to npm as `@qrdx/cli` |
+| `packages/react-native` | `@qrdx/react-native`: the engine drawn with react-native-svg for React Native and Expo apps. Its Expo example app (`example/`) is outside the workspace; the package's README says how to run it |
 | `packages/auth` | Better Auth server and client configuration |
 | `packages/email` | `@repo/email`: the email templates and their layout (`templates/`, React Email), rendering, and sending through Resend; the app binds the sender to its environment in `apps/app/lib/email/send.ts` |
 | `packages/database` | Drizzle schema (`schema.ts`) and the database client |
