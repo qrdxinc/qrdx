@@ -28,6 +28,8 @@ export const CORE_PATHS = [
   "/community",
   "/mcp",
   "/report-abuse",
+  // The Go module's import path (app/(app)/go): go get reads it.
+  "/go",
   "/templates/*",
   // Slack's account-linking page, under the integrations' pages.
   "/integrations/slack/link",
