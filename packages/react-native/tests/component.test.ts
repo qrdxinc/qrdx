@@ -13,7 +13,7 @@ import {
   type QRCodeHandle,
   type QRCodeProps,
 } from "../src/index";
-import { pngSize, splitProps } from "../src/qr-code";
+import { splitProps } from "../src/qr-code";
 import { PNG_DATA_URL } from "./designs";
 
 // react-test-renderer 19 says once that it's deprecated; nothing else
@@ -157,23 +157,12 @@ describe("<QRCode>", () => {
 });
 
 describe("toPNG", () => {
-  it("resolves react-native-svg's base64 PNG", async () => {
+  it("resolves react-native-svg's base64 PNG, drawn at the on-screen size", async () => {
     const ref = createRef<QRCodeHandle>();
     const { svg } = render({ value: "hi", size: 100 }, ref, fakeSvg("AAAA"));
     await expect(ref.current?.toPNG()).resolves.toBe("AAAA");
+    // No width or height: react-native-svg would only resize the canvas
     expect(svg.calls).toEqual([undefined]);
-  });
-
-  it("asks for the PNG width, the height following the frame", async () => {
-    const ref = createRef<QRCodeHandle>();
-    const { svg } = render(
-      { value: "hi", size: 100, frame: { style: "banner-bottom" } },
-      ref
-    );
-    await ref.current?.toPNG({ width: 1024 });
-    const [options] = svg.calls as { width: number; height: number }[];
-    expect(options?.width).toBe(1024);
-    expect(options?.height).toBeGreaterThan(1024);
   });
 
   it("gives a data URL", async () => {
@@ -181,6 +170,14 @@ describe("toPNG", () => {
     render({ value: "hi" }, ref, fakeSvg("QUJD"));
     await expect(ref.current?.toDataURL()).resolves.toBe(
       "data:image/png;base64,QUJD"
+    );
+  });
+
+  it("rejects when react-native-svg draws nothing", async () => {
+    const ref = createRef<QRCodeHandle>();
+    render({ value: "hi" }, ref, fakeSvg(""));
+    await expect(ref.current?.toPNG()).rejects.toThrow(
+      "react-native-svg drew no PNG"
     );
   });
 
@@ -197,27 +194,8 @@ describe("toPNG", () => {
     );
   });
 
-  it("refuses a width that isn't a positive number", async () => {
-    const ref = createRef<QRCodeHandle>();
-    render({ value: "hi" }, ref);
-    await expect(ref.current?.toPNG({ width: 0 })).rejects.toThrow(
-      "the PNG width must be a positive number, not 0"
-    );
-  });
-
   it("rejects when the code isn't mounted", async () => {
-    const handle = createHandle(
-      { current: null },
-      { current: { options: { value: "x" }, width: 1, height: 1 } }
-    );
+    const handle = createHandle({ current: null }, { current: { value: "x" } });
     await expect(handle.toPNG()).rejects.toThrow("the code isn't mounted");
-  });
-
-  it("keeps a square PNG square", () => {
-    expect(pngSize({ width: 256, height: 256 }, { width: 300.4 })).toEqual({
-      width: 300,
-      height: 300,
-    });
-    expect(pngSize({ width: 256, height: 256 })).toBeUndefined();
   });
 });

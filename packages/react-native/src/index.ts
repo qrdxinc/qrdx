@@ -58,7 +58,6 @@ export {
   QRCode,
   type QRCodeDesignProps,
   type QRCodeHandle,
-  type QRCodePNGOptions,
   type QRCodeProps,
 } from "./qr-code";
 export {

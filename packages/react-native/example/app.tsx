@@ -90,19 +90,24 @@ export default function App() {
   const style = STYLES[picked] ?? STYLES[0];
 
   // Draw the PNG once the code is on screen, so the app shows exactly what
-  // toPNG() returns for the style picked
+  // toPNG() returns for the style picked, and its size in pixels
   const exportPreview = () => {
     setTimeout(() => {
       code.current
-        ?.toDataURL({ width: 512 })
-        .then(setPng)
+        ?.toDataURL()
+        .then((url) => {
+          setPng(url);
+          Image.getSize(url, (width, height) =>
+            setStatus(`PNG: ${width} × ${height} px`)
+          );
+        })
         .catch((error: unknown) => setStatus(String(error)));
     }, 250);
   };
 
   const save = async () => {
     try {
-      const base64 = await code.current?.toPNG({ width: 1024 });
+      const base64 = await code.current?.toPNG();
       if (!base64) {
         return;
       }

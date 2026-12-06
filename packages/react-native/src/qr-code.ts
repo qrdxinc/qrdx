@@ -34,22 +34,17 @@ export interface QRCodeProps
   ref?: Ref<QRCodeHandle>;
 }
 
-/** Options for `toPNG` and `toDataURL`. */
-export interface QRCodePNGOptions {
-  /**
-   * Width of the PNG in pixels. The height follows the drawing's shape (a
-   * frame makes it taller). Without it, react-native-svg draws the PNG at
-   * the size the code has on screen.
-   */
-  width?: number;
-}
-
 /** What a ref to `<QRCode>` holds. */
 export interface QRCodeHandle {
-  /** The code as a PNG, base64 without a `data:` prefix (react-native-svg's `toDataURL`) */
-  toPNG(options?: QRCodePNGOptions): Promise<string>;
-  /** The code as a `data:image/png;base64,…` URL */
-  toDataURL(options?: QRCodePNGOptions): Promise<string>;
+  /**
+   * The code as a PNG, base64 without a `data:` prefix, drawn by
+   * react-native-svg's `toDataURL` at the size the code has on screen, in
+   * device pixels (`size` 240 on a 3× screen gives 720 × 720). For a bigger
+   * PNG, draw the code bigger.
+   */
+  toPNG(): Promise<string>;
+  /** The same PNG as a `data:image/png;base64,…` URL */
+  toDataURL(): Promise<string>;
   /** The code's SVG markup, as the engine's `toSVGString` writes it for these props */
   toSVG(): string;
 }
@@ -115,39 +110,18 @@ export function splitProps(props: QRCodeProps): {
   return { design: design as unknown as QRCodeDesignProps, view };
 }
 
-/** What the ref reads: the options the code was last drawn with, its size. */
-export interface DrawnCode {
-  options: QRSVGOptions;
-  /** Width and height of the drawing (a frame makes it taller than wide) */
-  width: number;
-  height: number;
-}
-
-/** The PNG size react-native-svg is asked for: `width`, height to match. */
-export function pngSize(
-  drawn: Pick<DrawnCode, "width" | "height">,
-  png: QRCodePNGOptions = {}
-): { width: number; height: number } | undefined {
-  const { width } = png;
-  if (width === undefined) {
-    return;
-  }
-  if (!(Number.isFinite(width) && width > 0)) {
-    throw new RangeError(
-      `@qrdx/react-native: the PNG width must be a positive number, not ${width}`
-    );
-  }
-  const ratio =
-    drawn.width > 0 && drawn.height > 0 ? drawn.height / drawn.width : 1;
-  return { width: Math.round(width), height: Math.round(width * ratio) };
-}
-
-/** The methods a ref holds, reading the `Svg` and the code last drawn. */
+/**
+ * The methods a ref holds, reading the `Svg` and the options the code was
+ * last drawn with.
+ */
 export function createHandle(
   svg: { readonly current: Pick<Svg, "toDataURL"> | null },
-  drawn: { readonly current: DrawnCode }
+  options: { readonly current: QRSVGOptions }
 ): QRCodeHandle {
-  const toPNG = (png?: QRCodePNGOptions) =>
+  // react-native-svg's toDataURL also takes a width and height, but they
+  // only size the canvas: the drawing stays at its on-screen size, cropped
+  // or in a corner (iOS and Android alike), so they aren't offered here
+  const toPNG = () =>
     new Promise<string>((resolve, reject) => {
       const view = svg.current;
       if (!view) {
@@ -159,19 +133,25 @@ export function createHandle(
         return;
       }
       try {
-        view.toDataURL(
-          (base64) => resolve(base64),
-          pngSize(drawn.current, png)
-        );
+        view.toDataURL((base64) => {
+          // react-native-svg calls back without a value when drawing fails
+          if (base64) {
+            resolve(base64);
+          } else {
+            reject(
+              new Error("@qrdx/react-native: react-native-svg drew no PNG")
+            );
+          }
+        });
       } catch (error) {
         reject(error);
       }
     });
   return {
     toPNG,
-    toDataURL: (png) =>
-      toPNG(png).then((base64) => `data:image/png;base64,${base64}`),
-    toSVG: () => toSVGString(drawn.current.options),
+    toDataURL: () =>
+      toPNG().then((base64) => `data:image/png;base64,${base64}`),
+    toSVG: () => toSVGString(options.current),
   };
 }
 
@@ -188,13 +168,8 @@ export function QRCode({ ref, ...props }: QRCodeProps): ReactElement | null {
   const options = resolveQRCodeProps(design);
   const root = toSVGNodes(options)[0];
   const svg = useRef<Svg>(null);
-  const drawn: DrawnCode = {
-    options,
-    width: Number.parseFloat(root?.attributes.width ?? ""),
-    height: Number.parseFloat(root?.attributes.height ?? ""),
-  };
   // No dependencies: the handle is set again after each render, so it
   // always reads the code that's on screen
-  useImperativeHandle(ref, () => createHandle(svg, { current: drawn }));
+  useImperativeHandle(ref, () => createHandle(svg, { current: options }));
   return root ? toElement(root, view, svg) : null;
 }
