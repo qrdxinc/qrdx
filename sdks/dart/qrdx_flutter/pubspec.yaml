@@ -1,0 +1,30 @@
+name: qrdx_flutter
+description: >-
+  QR codes in QRdx's styles as a Flutter widget: dot and eye shapes,
+  gradients and logos drawn natively with CustomPainter, and PNG export.
+  Works on iOS, Android, the web and desktop.
+version: 0.0.1
+homepage: https://qrdx.dev
+repository: https://github.com/qrdxinc/qrdx/tree/main/sdks/dart/qrdx_flutter
+issue_tracker: https://github.com/qrdxinc/qrdx/issues
+documentation: https://qrdx.dev/docs/developers/sdks/flutter
+topics:
+  - qr-code
+  - qrcode
+  - widget
+  - barcode
+
+# The same floor as package:qrdx (Dart 3.4, Flutter 3.22).
+environment:
+  sdk: ^3.4.0
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  qrdx: ^0.0.1
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
