@@ -2,11 +2,13 @@ import "server-only";
 
 import cliPackage from "../../../packages/cli/package.json";
 import qrdxPackage from "../../../packages/qrdx/package.json";
+import reactNativePackage from "../../../packages/react-native/package.json";
 
 /** Packages QRdx publishes to npm, with the version in this repo. */
 const REPO_VERSIONS = {
   qrdx: qrdxPackage.version,
   "@qrdx/cli": cliPackage.version,
+  "@qrdx/react-native": reactNativePackage.version,
 } as const;
 
 export type PublishedPackage = keyof typeof REPO_VERSIONS;
@@ -16,12 +18,13 @@ const TIMEOUT_MS = 3000;
 const SEMVER = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
 
 /**
- * The version on npm's `latest` tag, refreshed hourly, or null when the
- * registry is slow, down or answers with something that isn't a version.
+ * npm's `latest` tag, refreshed hourly: the version, "unpublished" when npm
+ * answers 404 (it has never had the package), or null when the registry is
+ * slow, down or answers with something that isn't a version.
  */
-export async function getPublishedVersion(
+async function readLatest(
   name: PublishedPackage,
-): Promise<string | null> {
+): Promise<string | "unpublished" | null> {
   try {
     const response = await fetch(
       `${REGISTRY}/${encodeURIComponent(name)}/latest`,
@@ -30,6 +33,9 @@ export async function getPublishedVersion(
         signal: AbortSignal.timeout(TIMEOUT_MS),
       },
     );
+    if (response.status === 404) {
+      return "unpublished";
+    }
     if (response.ok) {
       const { version } = (await response.json()) as { version?: unknown };
       if (typeof version === "string" && SEMVER.test(version)) {
@@ -40,6 +46,18 @@ export async function getPublishedVersion(
     // Timed out or offline.
   }
   return null;
+}
+
+/**
+ * The version on npm's `latest` tag, refreshed hourly, or null when npm has
+ * none or the registry is slow, down or answers with something that isn't a
+ * version.
+ */
+export async function getPublishedVersion(
+  name: PublishedPackage,
+): Promise<string | null> {
+  const latest = await readLatest(name);
+  return latest === "unpublished" ? null : latest;
 }
 
 /**
@@ -64,24 +82,32 @@ export function compareVersions(a: string, b: string): number {
   return 0;
 }
 
-/** npm is behind: `published` is what `npm install` gets, `upcoming` isn't out yet. */
+/**
+ * npm is behind: `published` is what `npm install` gets (null before a
+ * package's first release), `upcoming` isn't out yet.
+ */
 export interface NpmLag {
   name: PublishedPackage;
-  published: string;
+  published: string | null;
   upcoming: string;
 }
 
 /**
  * Set only when npm is known to be behind `version` (default: the repo's
- * package.json). Null once npm has it, and also when the registry can't be
- * reached: then the site makes no claim either way instead of guessing.
+ * package.json), including before a package's first release. Null once npm
+ * has it, and also when the registry can't be reached: then the site makes
+ * no claim either way instead of guessing.
  */
 export async function getNpmLag(
   name: PublishedPackage,
   version: string = REPO_VERSIONS[name],
 ): Promise<NpmLag | null> {
   if (!SEMVER.test(version)) return null;
-  const published = await getPublishedVersion(name);
-  if (!published || compareVersions(published, version) >= 0) return null;
+  const published = await readLatest(name);
+  if (published === null) return null;
+  if (published === "unpublished") {
+    return { name, published: null, upcoming: version };
+  }
+  if (compareVersions(published, version) >= 0) return null;
   return { name, published, upcoming: version };
 }

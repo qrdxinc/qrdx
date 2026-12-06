@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "QRdx React Native",
+    "slug": "qrdx-react-native-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.qrdx.reactnative.example"
+    },
+    "android": {
+      "package": "dev.qrdx.reactnative.example"
+    }
+  }
+}

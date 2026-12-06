@@ -1,0 +1,11 @@
+# Installed and generated, see the README in packages/react-native
+node_modules/
+.sdk/
+bun.lock
+.expo/
+dist/
+expo-env.d.ts
+/ios
+/android
+.metro-health-check*
+*.tsbuildinfo

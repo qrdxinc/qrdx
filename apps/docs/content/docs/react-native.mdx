@@ -1,0 +1,165 @@
+---
+title: React Native
+description: Styled QR codes in React Native and Expo with @qrdx/react-native, a QRCode component drawn with react-native-svg that takes the React component's props and saves a PNG.
+icon: Code
+---
+
+By the end of this page you will have a styled QR code in a React Native or Expo app and a button that shares it as a PNG. `@qrdx/react-native` runs qrdx's own engine and draws its output with [react-native-svg](https://github.com/software-mansion/react-native-svg), so `QRCode` takes the same props as the React component and draws the same SVG, with the few differences listed under [What draws differently](#what-draws-differently).
+
+<NpmStatus package="@qrdx/react-native" />
+
+## Before you start
+
+- React 19.1 or newer, React Native 0.81 or newer and react-native-svg 15.12.1 or newer. Expo SDK 54 and later come with all three.
+- The package was tested with Expo SDK 58 on the iOS simulator, running on Hermes.
+
+## Build it
+
+### 1. Install the package
+
+With Expo, add react-native-svg through Expo, so you get the version your SDK was built with:
+
+```bash
+npx expo install react-native-svg
+```
+
+```package-install
+@qrdx/react-native
+```
+
+In a React Native app without Expo, install both packages, then the iOS pods react-native-svg needs:
+
+```bash
+npm install @qrdx/react-native react-native-svg
+cd ios && pod install
+```
+
+`react`, `react-native` and `react-native-svg` are peer dependencies, so your app's own copies are used. The package adds no native code of its own.
+
+### 2. Draw a code
+
+```tsx title="components/MenuCode.tsx"
+import { QRCode } from "@qrdx/react-native";
+
+export function MenuCode() {
+  return (
+    <QRCode
+      value="https://example.com/menu"
+      size={240}
+      bodyPattern="rounded"
+      cornerEyePattern="leaf"
+      frame={{ style: "banner-bottom", text: "Scan for the menu" }}
+      accessibilityLabel="QR code for the menu"
+    />
+  );
+}
+```
+
+The screen shows a code 240 points wide with rounded modules, leaf-shaped eyes and a banner under it. A frame makes the drawing taller than `size`.
+
+`QRCode` takes the props of the React `QRCode`: every `QRProps` option, plus `logo`, `logoOptions`, `hideLogo` and `scale` for a logo. Any other prop is a React Native view prop and goes on the `Svg` view: `style`, `testID`, `accessibilityLabel`, `onLayout` and the rest. `style` is a React Native style here, not the CSS the web component takes.
+
+A logo can be a data URL or an http(s) URL:
+
+```tsx
+<QRCode
+  value="https://example.com"
+  size={240}
+  logo="https://example.com/logo.png"
+  logoOptions={{ shape: "circle", size: 0.24 }}
+/>
+```
+
+A data URL logo is drawn with the code. An http(s) logo shows once it has downloaded, like any image in React Native.
+
+### 3. Share it as a PNG
+
+A ref to `QRCode` gives `toPNG()`. This screen saves the PNG with expo-file-system and opens the share sheet with expo-sharing (`npx expo install expo-file-system expo-sharing`):
+
+```tsx title="components/ShareCode.tsx"
+import { QRCode, type QRCodeHandle } from "@qrdx/react-native";
+import { File, Paths } from "expo-file-system";
+import * as Sharing from "expo-sharing";
+import { useRef } from "react";
+import { Button, View } from "react-native";
+
+export function ShareCode() {
+  const code = useRef<QRCodeHandle>(null);
+
+  const share = async () => {
+    const base64 = await code.current?.toPNG();
+    if (!base64) return;
+    const file = new File(Paths.cache, "menu.png");
+    file.create({ overwrite: true });
+    await file.write(base64, { encoding: "base64" });
+    await Sharing.shareAsync(file.uri, { mimeType: "image/png" });
+  };
+
+  return (
+    <View>
+      <QRCode ref={code} value="https://example.com/menu" size={240} />
+      <Button title="Share PNG" onPress={share} />
+    </View>
+  );
+}
+```
+
+The ref holds:
+
+- `toPNG()`: the code as a PNG, base64 without a `data:` prefix. react-native-svg draws it at the size the code has on screen, in device pixels: a `size={240}` code on a 3× iPhone gives 720 × 720 pixels. For a bigger PNG, draw the code bigger.
+- `toDataURL()`: the same PNG as a `data:image/png;base64,…` URL, which an `Image` can show.
+- `toSVG()`: the code's SVG markup for the props on screen, as `toSVGString` writes it.
+
+## What draws differently
+
+The engine draws every style as SVG, and react-native-svg draws nearly all of it. The package's tests turn every style into react-native-svg elements, and a sample of each row was checked by eye on the iOS simulator:
+
+| Style | In React Native |
+| --- | --- |
+| The {facts.bodyPatterns} body patterns, {facts.eyeShapes} eye shapes and {facts.eyeCentres} eye centers, per-eye colors and shapes | Drawn. Where square modules touch, a hairline seam can show between them at some sizes, where their smoothed edges meet |
+| Solid colors, colors with alpha, linear and radial gradients, image fills, palettes | Drawn |
+| Angular gradients | Drawn, but react-native-svg smooths the edges of the thin wedges the engine paints them with, so faint lines can show between wedges |
+| Finishes, the halo, the shadow, the rounded background | Drawn |
+| Circle, heart and silhouette shapes, Logo QR and halftone art | Drawn |
+| Logos | Data URLs and http(s) URLs |
+| The {facts.frameStyles} frame styles, the {facts.officialFrames} official frames and custom frame specs | Drawn, with labels in the platform's system font. The web's font list has no React Native equivalent, so a label can sit slightly wider or narrower than on the web |
+
+If a later qrdx draws an SVG element that react-native-svg can't draw, the code is drawn without it, and React Native logs a warning in development.
+
+The web's export helpers (`downloadQRCode`, `getQRCodeDataUrl` and the JPG, WebP, PDF and EPS formats) need a browser's canvas, so the package doesn't export them. In an app, use `toPNG()` and `toSVG()`, or ask the [Image API](/docs/developers/image-api) for another format.
+
+## Size and speed
+
+- **Bundle size.** Metro adds the whole engine to your app. In the example app's production bundle (Expo SDK 58, iOS), qrdx and its dependencies are about 2.9 MB of the 4 MB of JavaScript, 1.8 MB of that the official frame library, whether or not the app uses an official frame.
+- **Elements.** Every module is an element of its own, and each element is a native component: `https://qrdx.dev` draws about 240 of them, a 600-character value about 6,000. For long content, a [dynamic code](/docs/dynamic-qr-codes) keeps the value a short link.
+
+## More from qrdx/core
+
+`@qrdx/react-native` re-exports the parts of `qrdx/core` that need no browser:
+
+- `toSVGString(props)`: the code's SVG markup, to save or share as a file.
+- `resolveQRCodeProps(props)`: `QRCode`'s props with the logo laid out, as `toSVGString` takes them.
+- `getQRModuleCount(props)`: modules across the code, quiet zone included.
+- `getOfficialFrame(id)` and `OFFICIAL_FRAME_INDEX`: the official frames. Pass one as `frame={{ style: "custom", spec: getOfficialFrame("wifi-card")!.spec }}`.
+- `createQRArtImage(pixels)` and `createQRSilhouette(pixels)`: the `art` and `shape` inputs, from RGBA pixels.
+- The style lists, for pickers: `BODY_PATTERN`, `CORNER_EYE_PATTERNS`, `CORNER_EYE_DOT_PATTERNS`, `FRAME_STYLES`, `BUILT_IN_FRAMES`, `MODULE_FINISHES`, `QR_SHAPES`, `PALETTE_PRESETS` and `PALETTE_MODES`.
+- The design types: `QRProps`, `ColorConfig`, `AnyQRFrame`, `BodyPattern` and the rest.
+
+## The example app
+
+[packages/react-native/example](https://github.com/qrdxinc/qrdx/tree/main/packages/react-native/example) in QRdx's repository is an Expo app that draws a few styles, shows the PNG `toPNG()` returns and shares it. The [package's README](https://github.com/qrdxinc/qrdx/tree/main/packages/react-native#the-example-app) says how to run it.
+
+## If something goes wrong
+
+- **`Unable to resolve module react-native-svg`.** It's a peer dependency: run `npx expo install react-native-svg`, or `npm install react-native-svg` and `pod install` without Expo.
+- **The PNG is smaller than you wanted.** It has the code's on-screen size. Draw the code with a bigger `size`.
+- **A prop has no effect.** Check its name against the [library API reference](/docs/api-reference). CSS props such as `className` don't exist in React Native.
+
+## Related
+
+<Cards>
+  <Card href="/docs/usage" title="Usage" description="The React component's props, which QRCode takes here too." />
+  <Card href="/docs/styles" title="Styles" description="Every pattern, eye shape and finish." />
+  <Card href="/docs/developers/image-api" title="Image API" description="Codes as images from a URL, in any format." />
+  <Card href="/docs/api-reference" title="Library API reference" description="Every prop, with its type and default." />
+</Cards>
