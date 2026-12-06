@@ -355,7 +355,7 @@ export function toElement(
       viewBox,
       ...(preserveAspectRatio && { preserveAspectRatio }),
       ...props,
-      ref,
+      ...(ref && { ref }),
     },
     ...builder.children(root)
   );

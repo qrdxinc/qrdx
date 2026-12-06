@@ -10,9 +10,8 @@ import {
   toSVGString,
 } from "qrdx/core";
 import {
-  type ForwardRefExoticComponent,
-  forwardRef,
-  type RefAttributes,
+  type ReactElement,
+  type Ref,
   useImperativeHandle,
   useRef,
 } from "react";
@@ -30,7 +29,10 @@ export type QRCodeDesignProps = Omit<EngineQRCodeProps, "style">;
  */
 export interface QRCodeProps
   extends QRCodeDesignProps,
-    Omit<ViewProps, "children"> {}
+    Omit<ViewProps, "children"> {
+  /** Gets `toPNG()`, `toDataURL()` and `toSVG()` (React 19 passes refs as props) */
+  ref?: Ref<QRCodeHandle>;
+}
 
 /** Options for `toPNG` and `toDataURL`. */
 export interface QRCodePNGOptions {
@@ -181,9 +183,7 @@ export function createHandle(
  * @example
  * <QRCode value="https://qrdx.dev" size={240} bodyPattern="rounded" />
  */
-export const QRCode: ForwardRefExoticComponent<
-  QRCodeProps & RefAttributes<QRCodeHandle>
-> = forwardRef<QRCodeHandle, QRCodeProps>(function QRCode(props, ref) {
+export function QRCode({ ref, ...props }: QRCodeProps): ReactElement | null {
   const { design, view } = splitProps(props);
   const options = resolveQRCodeProps(design);
   const root = toSVGNodes(options)[0];
@@ -197,6 +197,4 @@ export const QRCode: ForwardRefExoticComponent<
   // always reads the code that's on screen
   useImperativeHandle(ref, () => createHandle(svg, { current: drawn }));
   return root ? toElement(root, view, svg) : null;
-});
-
-QRCode.displayName = "QRCode";
+}
