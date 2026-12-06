@@ -17,6 +17,8 @@ The engine writes these files (`packages/qrdx/scripts/sdk-conformance.mjs`). Don
 | `fixtures/logo.png` | The 48 × 48 logo the logo cases embed as a data URL |
 | `LICENSE` | MIT, like the engine, so a port can copy the corpus into its own tests |
 
+`design.schema.json` is zod's input side of `qrPropsSchema` (props with a default are optional), without `value`, `isOGContext` and `customProps`, with named `$defs` (`ColorConfig`, `FrameSpec`…). The generator adds a `$id`, a title and `additionalProperties: false` at the top level, so a design with an unknown prop doesn't validate (the JavaScript engine would pass it to the `<svg>` as an attribute). Rules zod checks in code aren't in it: a silhouette's `cells` must be `width × height` characters long, and a frame spec has limits on decimals and sizes that `getFrameSpecIssues` checks.
+
 ## A case
 
 ```json
