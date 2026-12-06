@@ -63,11 +63,14 @@ export const PNG_WIDTH = 256;
 
 /**
  * How far a port's PNG may be from a case's PNG and still count as the same
- * drawing (README, "The PNG backstop", has how it was measured). A pixel
- * differs when one of its RGBA channels is more than `channel` levels
- * apart; the drawings match when at most `share` of the pixels differ.
+ * drawing: a pixel differs when one of its RGBA channels (straight alpha)
+ * is more than `channel` levels apart, and the drawings match when at most
+ * `share` of the pixels differ. Measured by sdk-conformance-tolerance.mjs:
+ * the closest two different shapes in the corpus differ in 0.194% of
+ * pixels; nudging every coordinate by 0.0005 moves 253 of 256 drawings by
+ * less than 0.1%.
  */
-export const PNG_TOLERANCE = { channel: 64, share: 0.01 };
+export const PNG_TOLERANCE = { channel: 64, share: 0.001 };
 
 /**
  * Fonts for the PNGs of cases with text (frame labels), so they draw the
@@ -587,7 +590,8 @@ function colorCases() {
     ["color-fg-rgb", { fgColor: "rgb(29, 78, 216)" }],
     ["color-fg-rgba", { fgColor: "rgba(29, 78, 216, 0.6)" }],
     ["color-fg-rgb-slash-alpha", { fgColor: "rgb(29 78 216 / 45%)" }],
-    ["color-fg-named", { fgColor: "rebeccapurple" }],
+    // A CSS3 name: resvg 2.6 draws rebeccapurple (CSS4) black
+    ["color-fg-named", { fgColor: "darkorange" }],
     ["color-fg-unparsed", { fgColor: "hsl(220 80% 40%)" }],
     ["color-fg-solid-object", { fgColor: { type: "solid", color: "#0f766e" } }],
     ["color-bg-hex", { bgColor: "#fef3c7" }],
@@ -1197,7 +1201,8 @@ function otherT2Cases() {
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-function rasterize(svg) {
+/** A case's PNG: the SVG drawn by resvg, PNG_WIDTH wide, with Geist for text. */
+export function rasterize(svg) {
   const fontFiles = PNG_FONTS.map((file) => join(FONT_DIR, file));
   return new Resvg(svg, {
     fitTo: { mode: "width", value: PNG_WIDTH },
@@ -1410,7 +1415,7 @@ function generatedOnDisk() {
  * How far apart two PNGs are, by RGBA pixels: null when they can't be
  * compared (unreadable or different sizes).
  */
-export async function pngDifference(a, b) {
+export async function pngDifference(a, b, channel = PNG_TOLERANCE.channel) {
   const [left, right] = await Promise.all([
     decodePNGPixels(new Uint8Array(a)),
     decodePNGPixels(new Uint8Array(b)),
@@ -1430,7 +1435,7 @@ export async function pngDifference(a, b) {
       worst = Math.max(worst, Math.abs(left.data[i + c] - right.data[i + c]));
     }
     maxChannel = Math.max(maxChannel, worst);
-    if (worst > PNG_TOLERANCE.channel) {
+    if (worst > channel) {
       differing += 1;
     }
   }

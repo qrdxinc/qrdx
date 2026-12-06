@@ -135,7 +135,7 @@
     ],
     "tolerance": {
       "channel": 64,
-      "share": 0.01
+      "share": 0.001
     }
   },
   "counts": {
