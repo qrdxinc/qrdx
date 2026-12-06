@@ -72,11 +72,17 @@ function formatOf(matrix: string[]) {
   return { level: ["M", "L", "H", "Q"][data >>> 3], mask: data & 7 };
 }
 
+/**
+ * Building the corpus draws and rasterizes about 260 codes: 5 s on a laptop,
+ * over 10 s on a CI runner busy with the rest of the suite.
+ */
+const BUILD_TIMEOUT = 120_000;
+
 describe("SDK conformance corpus", () => {
   let built: Map<string, Buffer>;
   beforeAll(() => {
     built = buildCorpus();
-  });
+  }, BUILD_TIMEOUT);
 
   it("is what the engine writes today", async () => {
     const { stale } = await compareCorpus(built);
@@ -86,13 +92,17 @@ describe("SDK conformance corpus", () => {
     ).toEqual([]);
   });
 
-  it("writes the same bytes twice", () => {
-    const again = buildCorpus();
-    expect([...again.keys()]).toEqual([...built.keys()]);
-    for (const [path, bytes] of built) {
-      expect(again.get(path)?.equals(bytes), path).toBe(true);
-    }
-  });
+  it(
+    "writes the same bytes twice",
+    () => {
+      const again = buildCorpus();
+      expect([...again.keys()]).toEqual([...built.keys()]);
+      for (const [path, bytes] of built) {
+        expect(again.get(path)?.equals(bytes), path).toBe(true);
+      }
+    },
+    BUILD_TIMEOUT
+  );
 
   it("keeps each matrix consistent with its version, level and mask", () => {
     for (const c of cases) {
