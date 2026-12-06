@@ -61,7 +61,7 @@ export function PlanActions({
       {preview && (
         <div className="max-w-sm space-y-0.5 text-pretty sm:text-end">
           <p className="text-muted-foreground text-xs">{preview.note}</p>
-          <p className="text-muted-foreground/80 text-[11px] leading-4">
+          <p className="text-muted-foreground/80 text-xs sm:text-[11px] sm:leading-4">
             {preview.whenItEnds}
           </p>
         </div>

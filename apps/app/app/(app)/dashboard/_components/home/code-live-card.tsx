@@ -85,9 +85,26 @@ export function CodeLiveCard({
 
   return (
     <Card className="gap-3 p-5 shadow-none">
-      <div className="space-y-1">
-        <p className="text-sm font-semibold tracking-tight">{t("title")}</p>
-        <p className="text-muted-foreground text-sm text-pretty">{t("body")}</p>
+      {/* "Hide" sits at the top right, as on the first-steps card, so the
+          row below keeps See Pro and Try Pro free on one line on phones. */}
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className="text-sm font-semibold tracking-tight">{t("title")}</p>
+          <p className="text-muted-foreground text-sm text-pretty">
+            {t("body")}
+          </p>
+        </div>
+        <Button
+          className="text-muted-foreground -mt-1 -me-2"
+          onClick={() => {
+            writeHidden(organizationId);
+            setHidden(true);
+          }}
+          size="sm"
+          variant="ghost"
+        >
+          {t("hide")}
+        </Button>
       </div>
       <ul className="space-y-1.5">
         {card.features.map((feature) => (
@@ -114,16 +131,6 @@ export function CodeLiveCard({
           </LocaleLink>
         </Button>
         {preview && <ProPreviewButton note={false} source="home_card" />}
-        <Button
-          onClick={() => {
-            writeHidden(organizationId);
-            setHidden(true);
-          }}
-          size="sm"
-          variant="ghost"
-        >
-          {t("hide")}
-        </Button>
       </div>
       {preview && <ProPreviewNote />}
       {invite && (

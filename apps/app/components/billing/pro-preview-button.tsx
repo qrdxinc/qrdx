@@ -117,10 +117,12 @@ export function ProPreviewButton({
  */
 export function ProPreviewNote({ className }: { className?: string }) {
   const t = useTranslations("nav.proPreview");
+  // A readable measure under a wide row (Home's card), and the second line
+  // at full size on phones, quieter only by its colour there.
   return (
-    <div className={cn("space-y-0.5 text-pretty", className)}>
+    <div className={cn("max-w-lg space-y-0.5 text-pretty", className)}>
       <p className="text-muted-foreground text-xs">{t("note")}</p>
-      <p className="text-muted-foreground/80 text-[11px] leading-4">
+      <p className="text-muted-foreground/80 text-xs sm:text-[11px] sm:leading-4">
         {t("whenItEnds", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
       </p>
     </div>
