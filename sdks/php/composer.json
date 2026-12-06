@@ -1,70 +1,66 @@
 {
-    "name": "qrdx/qrdx",
-    "description": "PHP client for the QRdx REST API: dynamic QR codes, scans, barcodes, webhooks and QR images",
-    "license": "MIT",
-    "type": "library",
-    "keywords": [
-        "qrdx",
-        "qr code",
-        "dynamic qr code",
-        "barcode",
-        "webhooks",
-        "api client",
-        "psr-18"
-    ],
-    "authors": [
-        {
-            "name": "Ritesh Bucha and QRdx contributors"
-        }
-    ],
-    "homepage": "https://qrdx.dev/docs/developers/sdks/php",
-    "support": {
-        "issues": "https://github.com/qrdxinc/qrdx/issues",
-        "source": "https://github.com/qrdxinc/qrdx/tree/main/sdks/php",
-        "docs": "https://qrdx.dev/docs/developers/sdks/php"
-    },
-    "require": {
-        "php": "^8.3",
-        "php-http/discovery": "^1.20",
-        "psr/http-client": "^1.0",
-        "psr/http-client-implementation": "*",
-        "psr/http-factory": "^1.1",
-        "psr/http-factory-implementation": "*",
-        "psr/http-message": "^1.1 || ^2.0"
-    },
-    "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.95",
-        "nyholm/psr7": "^1.8",
-        "opis/json-schema": "^2.6",
-        "phpstan/phpstan": "^2.4",
-        "phpunit/phpunit": "^12.5 || ^13.5",
-        "symfony/http-client": "^7.4 || ^8.2"
-    },
-    "autoload": {
-        "psr-4": {
-            "Qrdx\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Qrdx\\Tests\\": "tests/"
-        }
-    },
-    "config": {
-        "allow-plugins": {
-            "php-http/discovery": false
-        },
-        "sort-packages": true
-    },
-    "scripts": {
-        "check": [
-            "@lint",
-            "@phpstan",
-            "@test"
-        ],
-        "fix": "php-cs-fixer fix",
-        "lint": "php-cs-fixer fix --dry-run --diff",
-        "phpstan": "phpstan analyse --memory-limit=1G",
-        "test": "phpunit"
+  "name": "qrdx/qrdx",
+  "description": "PHP client for the QRdx REST API: dynamic QR codes, scans, barcodes, webhooks and QR images",
+  "license": "MIT",
+  "type": "library",
+  "keywords": [
+    "qrdx",
+    "qr code",
+    "dynamic qr code",
+    "barcode",
+    "webhooks",
+    "api client",
+    "psr-18"
+  ],
+  "authors": [
+    {
+      "name": "Ritesh Bucha and QRdx contributors"
     }
+  ],
+  "homepage": "https://qrdx.dev/docs/developers/sdks/php",
+  "support": {
+    "issues": "https://github.com/qrdxinc/qrdx/issues",
+    "source": "https://github.com/qrdxinc/qrdx/tree/main/sdks/php",
+    "docs": "https://qrdx.dev/docs/developers/sdks/php"
+  },
+  "require": {
+    "php": "^8.3",
+    "php-http/discovery": "^1.20",
+    "psr/http-client": "^1.0",
+    "psr/http-client-implementation": "^1.0",
+    "psr/http-factory": "^1.1",
+    "psr/http-factory-implementation": "^1.0",
+    "psr/http-message": "^1.1 || ^2.0"
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.95",
+    "nyholm/psr7": "^1.8",
+    "opis/json-schema": "^2.6",
+    "phpstan/phpstan": "^2.4",
+    "phpunit/phpunit": "^12.5 || ^13.5",
+    "symfony/http-client": "^7.4 || ^8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "Qrdx\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Qrdx\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": false
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "check": ["@lint", "@phpstan", "@test"],
+    "fix": "php-cs-fixer fix",
+    "lint": "php-cs-fixer fix --dry-run --diff",
+    "phpstan": "phpstan analyse --memory-limit=1G",
+    "test": "phpunit"
+  }
 }

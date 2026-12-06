@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.0.1
+
+The first version, not yet on Packagist.
+
+- `Qrdx\Client` covers the 30 operations of the QRdx REST API, with named arguments, readonly response objects, generators over lists, one exception class per status, and retries.
+- `render()`, `barcodes->render()`, `barcodes->image()` and `art->createPng()` return images as bytes with their content type.
+- `Qrdx\Webhook` checks `X-QRdx-Signature`.
+- Any PSR-18 client, found by php-http/discovery when none is given; PHP 8.3 or later.

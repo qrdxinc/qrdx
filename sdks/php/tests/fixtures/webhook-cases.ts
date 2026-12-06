@@ -115,15 +115,10 @@ const results = cases.map((item) => {
   const now = item.now ?? t + 10;
   return {
     ...item,
-    valid: verifySignature(
-      item.secret ?? secret,
-      header,
-      item.body ?? body,
-      {
-        now: new Date(now * 1000),
-        toleranceSeconds: item.tolerance ?? 300,
-      },
-    ),
+    valid: verifySignature(item.secret ?? secret, header, item.body ?? body, {
+      now: new Date(now * 1000),
+      toleranceSeconds: item.tolerance ?? 300,
+    }),
   };
 });
 
@@ -138,5 +133,5 @@ const vectors = [
 }));
 
 process.stdout.write(
-  `${JSON.stringify({ body, cases: results, now: t + 10, secret, timestamp: t, vectors }, null, 2)}\n`,
+  `${JSON.stringify({ body, cases: results, now: t + 10, secret, timestamp: t, vectors }, null, 2)}\n`
 );
