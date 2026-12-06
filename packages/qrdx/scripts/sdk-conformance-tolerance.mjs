@@ -3,7 +3,7 @@
 // ways land, and how close two different drawings come. The tolerance has to
 // pass the first and catch the second.
 //
-//   node scripts/sdk-conformance-tolerance.mjs
+//   node scripts/sdk-conformance-tolerance.mjs   (bun run sdk:conformance:tolerance)
 //
 // Three measurements over every drawn case of the committed corpus:
 // - nudged: every decimal coordinate moved by ±0.0005 (alternating), what a

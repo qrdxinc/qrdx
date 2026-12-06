@@ -188,7 +188,7 @@ Each `cases/<id>.png` is `expected.svg` drawn by `@resvg/resvg-js` 2.6 (the vers
 
 To compare, draw your SVG the same way and decode both PNGs to RGBA with straight (not premultiplied) alpha. A pixel differs when any of its four channels is more than 64 levels apart. The drawings match when at most 0.1% of the pixels differ, and the two images are the same size.
 
-How the tolerance was set, on the corpus of engine 0.0.69 (`node packages/qrdx/scripts/sdk-conformance-tolerance.mjs` runs the measurement again):
+How the tolerance was set, on the corpus of engine 0.0.69 (`bun run --filter qrdx sdk:conformance:tolerance` runs the measurement again):
 
 - **Different drawings must fail.** Every pair of body, eye or eye-centre cases (762 pairs) differs in more than 0.1% of pixels. The closest pair, the rounded and squircle eye centres, differs in 0.194%.
 - **The same drawing written differently should pass.** Moving every decimal coordinate by ±0.0005, what a port that rounds a tie the other way writes, keeps 253 of 256 drawn cases within the tolerance. The three it doesn't (`eye-circle`, `frame-pumpkin` and `frame-official-add-to-calendar`) draw arcs, where a tiny change to an endpoint moves the arc's centre (`fmt.ts` explains why for half circles); nudging the text alone moves no pixel past the threshold.

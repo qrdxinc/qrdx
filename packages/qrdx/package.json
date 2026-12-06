@@ -284,6 +284,7 @@
     "test": "vitest run",
     "readme": "node scripts/readme-catalogue.mjs",
     "sdk:conformance": "node scripts/sdk-conformance.mjs",
+    "sdk:conformance:tolerance": "node scripts/sdk-conformance-tolerance.mjs",
     "check:package": "node scripts/check-package.mjs",
     "check:react": "node scripts/react-compat.mjs",
     "check:legacy": "node scripts/legacy-compat.mjs",
