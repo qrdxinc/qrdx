@@ -110,7 +110,7 @@ Every endpoint of the [API reference](/docs/developers/api) has a method:
 
 Responses are the API's JSON as dicts, typed with `TypedDict`s in `qrdx.types`. Lists come back as a `qrdx.Page` (`data`, `total`, `limit`, `offset`); the `iter` methods walk every page. Images come back as a `qrdx.Image` with `content`, `content_type`, `text` and `save()`.
 
-`render()` sends the design to `GET /qr` as its `style`. Fields the design leaves out take the engine's defaults, as `QR` draws them; pass `engine_defaults=False` to leave them to the API's own (square shapes, margin 4).
+`render()` sends the design to `GET /qr` as its `style`. Fields the design leaves out take the engine's defaults, as `QR` draws them; pass `engine_defaults=False` to leave them to the API's own (square shapes, margin 4). With `item=`, no defaults are sent: `style` wins over the item, so only the fields you give change its design.
 
 `qrdx.AsyncClient` has the same methods for asyncio:
 
