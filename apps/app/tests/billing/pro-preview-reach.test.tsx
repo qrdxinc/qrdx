@@ -143,8 +143,8 @@ describe("the preview button's events", () => {
       "pro_preview_offer_shown",
       { source: "plan_usage" },
     );
-    // A re-render with the same source asks again; trackOncePerPageview
-    // (tests/lib/analytics.test.ts) sends it once.
+    // Through trackOncePerPageview, never track() itself: that is what
+    // keeps it to once per page view (tests/lib/analytics.test.ts).
     expect(
       analytics.track.mock.calls.filter(
         ([event]) => event === "pro_preview_offer_shown",
@@ -175,13 +175,11 @@ describe("the preview button's events", () => {
     expect(lines[1]?.textContent).toContain(
       "AI art and AI chat stay at Free's allowance",
     );
-    expect(lines[1]?.classList.contains("text-muted-foreground/80")).toBe(
-      true,
-    );
+    expect(lines[1]?.classList.contains("text-muted-foreground/80")).toBe(true);
   });
 });
 
-describe("Home's \"Your code is live\" card", () => {
+describe('Home\'s "Your code is live" card', () => {
   const card = (limits: Partial<ShellLimits>) =>
     render(
       <PlanLimitsProvider
@@ -269,10 +267,19 @@ describe("the playground's dynamic-code limit card", () => {
 
   it("follows the Get Pro dialog's rule", async () => {
     for (const [name, setup] of [
-      ["not eligible", () => (state.proPreview = { eligible: false, endsAt: null })],
+      [
+        "not eligible",
+        () => (state.proPreview = { eligible: false, endsAt: null }),
+      ],
       ["not read yet", () => (state.proPreview = undefined)],
-      ["someone else's workspace", () => (state.gate = { ...state.gate, canLift: false })],
-      ["no checkout here", () => (state.gate = { ...state.gate, buttons: false })],
+      [
+        "someone else's workspace",
+        () => (state.gate = { ...state.gate, canLift: false }),
+      ],
+      [
+        "no checkout here",
+        () => (state.gate = { ...state.gate, buttons: false }),
+      ],
     ] as const) {
       state.proPreview = { eligible: true, endsAt: null };
       state.gate = {

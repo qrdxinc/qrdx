@@ -234,7 +234,7 @@
     "proPreview": {
       "start": "Try Pro free for {days, number} days",
       "note": "No card needed, and nothing is charged when it ends.",
-    "whenItEnds": "From {freezeFromDate}, codes over Free's limit when it ends keep redirecting but are frozen until you upgrade or choose which to keep. AI art and AI chat stay at Free's allowance.",
+      "whenItEnds": "From {freezeFromDate}, codes over Free's limit when it ends keep redirecting but are frozen until you upgrade or choose which to keep. AI art and AI chat stay at Free's allowance.",
       "started": "Your Pro preview is on until {date}.",
       "errors": {
         "alreadyUsed": "You've already used your Pro preview.",

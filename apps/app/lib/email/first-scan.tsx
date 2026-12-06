@@ -1,9 +1,9 @@
 import "server-only";
 
+import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { database as db, qrScan, user } from "@repo/database";
 import { baseUrl } from "@repo/email/origin";
 import { isReservedEmailAddress } from "@repo/email/reserved-address";
-import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { FirstScanEmail } from "@repo/email/templates/first-scan";
 import { codeLabel } from "@repo/email/templates/parts";
 import { DEFAULT_LOCALE, isLocale } from "@repo/i18n/config";

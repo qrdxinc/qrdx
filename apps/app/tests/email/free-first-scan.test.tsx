@@ -6,8 +6,8 @@
 // maker who may start it. Tables in memory, sendEmail captured: nothing is
 // sent or stored.
 import { render } from "@react-email/render";
-import type { ReactElement } from "react";
 import { PRO_PREVIEW_DAYS } from "@repo/config";
+import type { ReactElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeDb } from "../support/fake-db";
 

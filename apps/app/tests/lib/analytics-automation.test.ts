@@ -3,12 +3,13 @@
 // agents seen since 3 Dec 2026 and on ordinary ones, and what it switches
 // off (Umami, track(), PostHog) without anything throwing. posthog-js is a
 // fake and the browser is a stub: nothing here leaves the process.
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import {
   type AutomationEnv,
   isAutomatedBrowser,
   isLikelyAutomation,
 } from "@repo/analytics/automation";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const posthog = vi.hoisted(() => ({
   init: vi.fn(),
@@ -39,9 +40,12 @@ describe("isLikelyAutomation", () => {
     [1600, 1600],
     [1234, 1147],
     [1205, 1057],
-  ])("flags the near-square laptop screens seen since 3 Dec (%ix%i)", (width, height) => {
-    expect(isLikelyAutomation(desktop(width, height))).toBe(true);
-  });
+  ])(
+    "flags the near-square laptop screens seen since 3 Dec (%ix%i)",
+    (width, height) => {
+      expect(isLikelyAutomation(desktop(width, height))).toBe(true);
+    },
+  );
 
   it("flags headless Chrome's default 800x600 screen", () => {
     expect(isLikelyAutomation(desktop(800, 600))).toBe(true);
