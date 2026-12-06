@@ -1,12 +1,15 @@
 <h1 align="center">QRdx</h1>
 
+<h3 align="center">An open-source QR code generator, with dynamic codes that keep working whatever happens to your plan.</h3>
+
 <p align="center">
-  Free QR codes, and dynamic codes that keep working whatever happens to your plan. QRdx is open source: making QR codes is free for everyone, with no sign-up, watermark or limit, and dynamic codes come with hosted pages and scan analytics. Developers get an image API, an MCP server, a REST API, a CLI and a React library. You can run it on your own server.
+  Making QR codes is free for everyone, with no sign-up, watermark or limit. Dynamic codes come with hosted pages and scan analytics. Developers get an image API, an MCP server, a REST API, a CLI and a React library. You can run it on your own server.
 </p>
 
 <p align="center">
   <a href="https://qrdx.dev/playground"><strong>Open the playground</strong></a> ·
   <a href="https://qrdx.dev/docs">Docs</a> ·
+  <a href="#for-developers">For developers</a> ·
   <a href="https://qrdx.dev/community">Community</a> ·
   <a href="https://discord.gg/856fWMrYBm">Discord</a> ·
   <a href="https://qrdx.dev/pricing">Pricing</a>
