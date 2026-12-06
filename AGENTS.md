@@ -25,6 +25,7 @@ QRdx is an open-source QR code platform (https://qrdx.dev): a free static QR gen
 | `packages/rate-limit`, `packages/next-config`, `packages/typescript-config` | Shared helpers and config |
 | `plugins/*` | Chrome, Figma, Raycast and Canva plugins, and the Google Workspace and Adobe Express add-ons |
 | `skills/` | Agent Skills, such as `generate-qr` |
+| `sdks/` | SDKs for other languages (outside the bun workspaces) and `sdks/conformance`, the test corpus the engine writes for them (`bun run --filter qrdx sdk:conformance`; regenerate it when an engine change moves what it draws). `sdks/README.md` has the rules |
 
 ## Run, test, check
 
@@ -71,4 +72,4 @@ The pre-push hook runs the engine build, both typechecks, the lint check (`bun r
 - [CONTRIBUTING.md](CONTRIBUTING.md): setup, project layout, checks and pull requests
 - [SECURITY.md](SECURITY.md): report vulnerabilities privately, never in a public issue
 - [TRADEMARK.md](TRADEMARK.md): the code is open source; the QRdx name and logo are not
-- [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md): AGPL-3.0-or-later for the app; `packages/qrdx`, `packages/cli`, `plugins/*`, `skills/generate-qr` and `packages/docs-assets/registry/qrdx` (the shadcn/ui registry components) are MIT (their own `LICENSE` files); `apps/app/ee` and `packages/auth/ee` are under the QRdx Commercial License (their `LICENSE.md`)
+- [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md): AGPL-3.0-or-later for the app; `packages/qrdx`, `packages/cli`, `plugins/*`, `skills/generate-qr`, `packages/docs-assets/registry/qrdx` (the shadcn/ui registry components) and `sdks/conformance` are MIT (their own `LICENSE` files); `apps/app/ee` and `packages/auth/ee` are under the QRdx Commercial License (their `LICENSE.md`)
