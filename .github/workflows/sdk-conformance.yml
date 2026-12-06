@@ -1,0 +1,102 @@
+name: SDK conformance
+
+# The SDK conformance corpus (sdks/conformance) is what the engine draws for
+# about 300 designs; the SDKs in other languages test against it. This
+# checks that the committed corpus is what the engine writes now, so an
+# engine change that moves its output can't merge without the regenerated
+# corpus, whose diff then shows the change in the pull request. When it
+# fails, run the two commands in the error and commit sdks/conformance.
+#
+# It runs only when something that feeds the corpus changes: the engine's
+# source, its version (packages/qrdx/package.json, recorded in the
+# manifest), the generator, the fonts the PNGs use, the lockfile (resvg and
+# zod versions) or the corpus itself. It isn't a required check; the engine's
+# own tests (tests/sdk-conformance.test.ts) check the same in CI.
+on:
+  pull_request:
+    paths:
+      - packages/qrdx/src/**
+      - packages/qrdx/types/**
+      - packages/qrdx/package.json
+      - packages/qrdx/scripts/sdk-conformance*.mjs
+      - packages/design-system/og/fonts/**
+      - sdks/conformance/**
+      - bun.lock
+      - .github/workflows/sdk-conformance.yml
+  push:
+    branches:
+      - main
+      - staging
+    paths:
+      - packages/qrdx/src/**
+      - packages/qrdx/types/**
+      - packages/qrdx/package.json
+      - packages/qrdx/scripts/sdk-conformance*.mjs
+      - packages/design-system/og/fonts/**
+      - sdks/conformance/**
+      - bun.lock
+      - .github/workflows/sdk-conformance.yml
+  workflow_dispatch:
+
+concurrency:
+  group: sdk-conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  check:
+    name: Conformance corpus is current
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Bun installs the dependencies (the version pinned in package.json
+      # "packageManager"); Node 22 runs the build and the generator.
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Restore Bun cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock', 'apps/native/bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build qrdx
+        run: bun run --filter qrdx build:inplace
+
+      # Exits 1 with the files that differ and the commands that fix it.
+      # PNGs may differ from the committed ones by resvg's antialiasing on
+      # another CPU, within the corpus's PNG tolerance; the log lists them.
+      - name: Check the corpus
+        run: bun run --filter qrdx sdk:conformance --check
+
+      # On a failure, what regenerating would change, so the log shows which
+      # expected outputs the engine change moved.
+      - name: Show what regenerating changes
+        if: failure()
+        run: |
+          bun run --filter qrdx sdk:conformance
+          git status --short -- sdks/conformance | head -100
+          git diff --stat -- sdks/conformance | tail -5
