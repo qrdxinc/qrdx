@@ -21,3 +21,8 @@ export 'src/design.dart'
         eyePatterns;
 export 'src/node.dart' show QrdxNode;
 export 'src/render.dart' show QrdxSymbol;
+export 'src/api/client.dart'
+    show QrdxClient, QrdxConnectionException, qrdxPackageVersion;
+export 'src/api/errors.dart';
+export 'src/api/models.dart';
+export 'src/webhooks.dart';
