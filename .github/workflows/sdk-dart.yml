@@ -1,0 +1,146 @@
+name: SDK Dart and Flutter
+
+# The Dart package `qrdx` (sdks/dart/qrdx) and the Flutter package
+# `qrdx_flutter` (sdks/dart/qrdx_flutter): format, analyze and test them,
+# outside turbo and the pre-push hook. The Dart tests run the conformance
+# corpus (sdks/conformance) and test the API client against a mock built
+# from apps/app/public/openapi.json, so changes to either run this too.
+#
+# Publishing: pushing a tag `qrdx-v<version>` or `qrdx_flutter-v<version>`
+# tests again and publishes that package to pub.dev with automated
+# publishing (GitHub's OIDC token, no secret). pub.dev accepts it only once
+# the owner has published the package's first version by hand and turned on
+# automated publishing for this repository and tag pattern in the package's
+# admin page. Publish qrdx before qrdx_flutter, which depends on it.
+on:
+  pull_request:
+    paths:
+      - sdks/dart/**
+      - sdks/conformance/**
+      - apps/app/public/openapi.json
+      - .github/workflows/sdk-dart.yml
+  push:
+    branches:
+      - main
+      - staging
+    # GitHub doesn't apply path filters to tag pushes, so tags always run
+    tags:
+      - "qrdx-v[0-9]+.[0-9]+.[0-9]+*"
+      - "qrdx_flutter-v[0-9]+.[0-9]+.[0-9]+*"
+    paths:
+      - sdks/dart/**
+      - sdks/conformance/**
+      - apps/app/public/openapi.json
+      - .github/workflows/sdk-dart.yml
+  workflow_dispatch:
+
+concurrency:
+  group: sdk-dart-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+permissions:
+  contents: read
+
+jobs:
+  dart:
+    name: qrdx (Dart)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: sdks/dart/qrdx
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Dart
+        uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: 3.13.4
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        run: dart analyze --fatal-infos
+
+      # The conformance corpus (T1 must pass 100%), the API client against
+      # the OpenAPI mock, webhooks and the drawing rules
+      - name: Test
+        run: dart test --reporter expanded
+
+      - name: Publish dry run
+        run: dart pub publish --dry-run
+
+  flutter:
+    name: qrdx_flutter (Flutter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: sdks/dart/qrdx_flutter
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test example/lib example/test
+
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+      # Widget tests, goldens (with a 0.5% edge-pixel tolerance, since they
+      # are made on macOS) and the raster check against the corpus PNGs
+      - name: Test
+        run: flutter test --reporter expanded
+
+      - name: Example app
+        working-directory: sdks/dart/qrdx_flutter/example
+        run: |
+          flutter pub get
+          flutter analyze --fatal-infos
+          flutter test
+
+      # pubspec_overrides.yaml points qrdx at ../qrdx in the repository; the
+      # published package depends on qrdx from pub.dev
+      - name: Publish dry run
+        run: flutter pub publish --dry-run
+
+  publish-qrdx:
+    name: Publish qrdx to pub.dev
+    if: startsWith(github.ref, 'refs/tags/qrdx-v')
+    needs: dart
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    with:
+      working-directory: sdks/dart/qrdx
+      environment: pub.dev
+      use-flutter: false
+
+  publish-qrdx-flutter:
+    name: Publish qrdx_flutter to pub.dev
+    if: startsWith(github.ref, 'refs/tags/qrdx_flutter-v')
+    needs: flutter
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    with:
+      working-directory: sdks/dart/qrdx_flutter
+      environment: pub.dev
+      use-flutter: true
