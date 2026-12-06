@@ -2,6 +2,15 @@
 // drawn on canvases at the same size and compared pixel by pixel. The
 // flattener is tested against every pattern qrdx draws (test/vector.test.ts),
 // and this catches what the tests can't: a design nobody tried.
+//
+// Both are drawn SUPERSAMPLE times larger and averaged back down before they
+// are compared. Chrome anti-aliases a <circle> and the same circle written as
+// path data a little differently: at 320 px, every dot of a Classic code
+// differed along its edge by more than the tolerance, so a correct copy of
+// "WIFI:T:nopass;S:Corner Cafe Guest;;" differed in 1.83% of pixels and went
+// in as a PNG (6 Dec 2026). Averaged down from four times the size, edge
+// noise shrinks to a fraction of a pixel while a wrongly drawn shape still
+// differs across its whole area.
 
 /** How far apart (0–255, any channel) two pixels may be and still match. */
 const CHANNEL_TOLERANCE = 64;
@@ -14,6 +23,8 @@ const CHANNEL_TOLERANCE = 64;
  */
 const DIFFERING_LIMIT = 0.005;
 const CHECK_WIDTH = 320;
+/** Each compared pixel is the average of SUPERSAMPLE × SUPERSAMPLE drawn ones. */
+export const SUPERSAMPLE = 4;
 
 function loadSvg(markup: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -40,10 +51,45 @@ async function pixels(
   return context.getImageData(0, 0, width, height).data;
 }
 
+/**
+ * RGBA pixels `width` × `height`, each block of `factor` × `factor` averaged
+ * into one: an image `factor` times smaller each way. `width` and `height`
+ * must be multiples of `factor`.
+ */
+export function boxDownsample(
+  data: ArrayLike<number>,
+  width: number,
+  height: number,
+  factor: number
+): Float32Array {
+  const outWidth = width / factor;
+  const outHeight = height / factor;
+  if (!(Number.isInteger(outWidth) && Number.isInteger(outHeight))) {
+    throw new Error("The drawing's size isn't a multiple of the block size.");
+  }
+  const out = new Float32Array(outWidth * outHeight * 4);
+  for (let y = 0; y < height; y++) {
+    const row = Math.floor(y / factor) * outWidth;
+    for (let x = 0; x < width; x++) {
+      const from = (y * width + x) * 4;
+      const to = (row + Math.floor(x / factor)) * 4;
+      out[to] = (out[to] as number) + (data[from] as number);
+      out[to + 1] = (out[to + 1] as number) + (data[from + 1] as number);
+      out[to + 2] = (out[to + 2] as number) + (data[from + 2] as number);
+      out[to + 3] = (out[to + 3] as number) + (data[from + 3] as number);
+    }
+  }
+  const samples = factor * factor;
+  for (let i = 0; i < out.length; i++) {
+    out[i] = (out[i] as number) / samples;
+  }
+  return out;
+}
+
 /** The share of pixels that differ between two drawings of the same size. */
 export function differingShare(
-  a: Uint8ClampedArray,
-  b: Uint8ClampedArray
+  a: ArrayLike<number>,
+  b: ArrayLike<number>
 ): number {
   if (a.length !== b.length || a.length === 0) return 1;
   let differing = 0;
@@ -65,12 +111,15 @@ export async function drawSame(
   copy: string,
   aspect: number
 ): Promise<{ same: boolean; differing: number }> {
-  const width = CHECK_WIDTH;
-  const height = Math.max(1, Math.round(CHECK_WIDTH * aspect));
+  const width = CHECK_WIDTH * SUPERSAMPLE;
+  const height = Math.max(1, Math.round(CHECK_WIDTH * aspect)) * SUPERSAMPLE;
   const [a, b] = await Promise.all([
     pixels(original, width, height),
     pixels(copy, width, height),
   ]);
-  const differing = differingShare(a, b);
+  const differing = differingShare(
+    boxDownsample(a, width, height, SUPERSAMPLE),
+    boxDownsample(b, width, height, SUPERSAMPLE)
+  );
   return { same: differing <= DIFFERING_LIMIT, differing };
 }

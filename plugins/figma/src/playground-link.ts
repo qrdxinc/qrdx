@@ -17,9 +17,22 @@ const MAX_LINK_URL_LENGTH = 2048;
 
 /**
  * This plugin's presets that match the playground's preset of the same id
- * exactly (apps/app/utils/qr-presets.ts). The others have drifted.
+ * exactly (apps/app/utils/qr-presets.ts). "ocean" and "pastel" are the
+ * playground's "gradientBlue" and "pastelDream" under their old ids, so they
+ * open the playground without a preset.
  */
-export const PLAYGROUND_PRESETS: readonly string[] = ["classic", "minimal"];
+export const PLAYGROUND_PRESETS: readonly string[] = [
+  "classic",
+  "minimal",
+  "modern",
+  "nature",
+  "sunset",
+  "lavender",
+  "caffeine",
+  "midnight",
+  "neon",
+  "cyberpunk",
+];
 
 /** An http(s) address without a user name or password, normalized, or null. */
 export function webAddress(text: string): string | null {
