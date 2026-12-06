@@ -1,0 +1,26 @@
+name: qrdx_flutter_example
+description: QrdxView and QrdxExport in a small Flutter app.
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.4.0
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  qrdx_flutter:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+dependency_overrides:
+  qrdx:
+    path: ../../qrdx
+
+flutter:
+  uses-material-design: true
