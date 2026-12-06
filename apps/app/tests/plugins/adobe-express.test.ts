@@ -178,4 +178,30 @@ describe("the design-tool plugins offer the same styles", () => {
     expect(ADOBE_PRESETS).toEqual(FIGMA_PRESETS);
     expect(ADOBE_PRESETS).toEqual(CHROME_PRESETS);
   });
+
+  // The plugins' copies had drifted to older, lower-contrast versions that
+  // scored "Risky" or "Won't scan" in the add-on (6 Dec 2026). Two keep the
+  // ids of the styles they replaced, so a saved choice still finds them.
+  const PLAYGROUND_ID: Record<string, string> = {
+    ocean: "gradientBlue",
+    pastel: "pastelDream",
+  };
+
+  it.each(ADOBE_PRESETS.map((preset) => [preset.id, preset] as const))(
+    "%s has the playground's colors and patterns",
+    (id, preset) => {
+      const theirs = defaultPresets[PLAYGROUND_ID[id] ?? id];
+      if (!theirs) throw new Error(`The playground has no preset for ${id}`);
+      const { id: _id, label, ...look } = preset;
+      const styles = theirs.styles as Record<string, unknown>;
+      const picked = Object.fromEntries(
+        Object.keys(look).map((key) => [key, styles[key]]),
+      );
+      expect(label).toBe(theirs.label);
+      // Colors in any case, as the playground writes them in capitals
+      expect(JSON.stringify(picked).toLowerCase()).toBe(
+        JSON.stringify(look).toLowerCase(),
+      );
+    },
+  );
 });

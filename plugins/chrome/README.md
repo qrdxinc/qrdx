@@ -69,7 +69,7 @@ for s in 16 32 48 128; do magick ../../apps/app/public/logo.png -filter Lanczos 
 
 > Turn the page you're on into a good-looking QR code in one click.
 >
-> QRdx shows a QR code for the current tab the moment you open it. Pick one of 12 styles from the QRdx playground (Classic, Minimal, Modern, Ocean Blue, Nature, Sunset, Lavender, Caffeine, Pastel Dream, Midnight, Neon, Cyberpunk), adjust the foreground and background colors, and download it as PNG or SVG at up to 2048 × 2048 px, or copy the image straight to your clipboard.
+> QRdx shows a QR code for the current tab the moment you open it. Pick one of 12 styles from the QRdx playground (Classic, Minimal, Modern, Tidal, Nature, Sunset, Lavender, Caffeine, Daydream, Midnight, Neon, Cyberpunk), adjust the foreground and background colors, and download it as PNG or SVG at up to 2048 × 2048 px, or copy the image straight to your clipboard.
 >
 > Right-click any link, image or selected text and choose "QR code for this link", "QR code for this image" or "QR code for selected text" to make a code for exactly that. You can also edit the content in the popup to encode any text or URL.
 >
