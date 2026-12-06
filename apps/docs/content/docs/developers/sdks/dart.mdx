@@ -1,0 +1,164 @@
+---
+title: Dart SDK
+description: Draw QRdx QR codes in pure Dart as SVG, call the QRdx API with a typed client, and verify webhooks, on servers, in CLI tools and in Flutter.
+icon: FileCode
+---
+
+The `qrdx` package for Dart does three things: it draws QR codes in QRdx's styles on your machine, as SVG, with no network call; it wraps the [REST API](/docs/developers/rest-api) for dynamic codes, scans and everything the local drawing doesn't cover; and it verifies [webhook](/docs/webhooks) signatures. It has no Flutter dependency. For a Flutter widget, use the [Flutter SDK](/docs/developers/sdks/flutter), which draws with this package.
+
+## Before you start
+
+- Dart 3.4 or newer (Flutter 3.22 or newer).
+- An [API key](/docs/developers/api-keys) for the REST API calls. Drawing, `render` and webhook checks need none.
+
+## Install
+
+```bash
+dart pub add qrdx
+```
+
+## Draw a code
+
+```dart title="bin/qr.dart"
+import 'dart:io';
+
+import 'package:qrdx/qrdx.dart';
+
+void main() {
+  final code = QrdxCode('https://qrdx.dev', design: {
+    'size': 512,
+    'margin': 2,
+    'bodyPattern': 'rounded',
+    'cornerEyePattern': 'gear',
+    'fgColor': {
+      'type': 'linear',
+      'angle': 45,
+      'stops': [
+        {'color': '#1d4ed8', 'offset': 0},
+        {'color': '#7c3aed', 'offset': 100},
+      ],
+    },
+  });
+  File('qr.svg').writeAsStringSync(code.svg);
+  print('Version ${code.symbol.version}, ${code.matrix.length} modules across');
+}
+```
+
+`design` takes the same design JSON as the JavaScript `qrdx` package and the designs the editor saves, as a `Map`, or the typed `QrdxDesign`:
+
+```dart
+final code = QrdxCode('https://qrdx.dev', design: const QrdxDesign(
+  bodyPattern: 'liquid',
+  cornerEyePattern: 'rounded',
+  fgColor: QrdxColor('#0f766e'),
+  margin: 2,
+));
+```
+
+| Property | What it is |
+| --- | --- |
+| `code.svg` | The SVG, byte for byte what the JavaScript engine writes for the same design |
+| `code.drawing` | The same drawing as a tree of `QrdxNode` elements: shapes, path data, gradients and the logo |
+| `code.symbol` | The QR symbol: `version`, `level` (after the encoder's free raise), `mask` and `modules` |
+| `code.matrix` | The modules, row by row, `true` for dark |
+
+The package writes SVG. For PNG, use the Flutter SDK's `QrdxExport.png`, or `render` below with `format: 'png'`.
+
+## What draws on your machine, and what goes through the API
+
+The Dart package draws parity tier T1 of the QRdx engine:
+
+- every QR version, the levels L, M, Q and H, `exactLevel` and `autoLevel`;
+- `size` and `margin`;
+- colours as strings, `{type: 'solid'}`, and linear and radial gradients, for the background, the dots, the eye frames and the eye centres, with per-eye colours (`eyeColors`) and `eyeGradient`;
+- all 25 body patterns, 22 eye frames and 22 eye centres, per-eye shapes (`eyeShapes`) and `moduleScale`;
+- the logo (`imageSettings`) with `excavate`, `padding`, `shape` and `plate`, held to the code's error correction budget like every QRdx renderer;
+- `bgRadius` and `backdrop`.
+
+A design that uses anything else throws `UnsupportedLocallyException`, which names what it found: frames, circle and heart shapes, halo, shadow, palettes, angular gradients and image fills, finishes, art, and the retired eye shapes. `QrdxCode.unsupported(design)` lists them without throwing. The API draws all of them:
+
+```dart
+final client = QrdxClient();
+final png = await client.render('https://qrdx.dev',
+    design: {'bodyPattern': 'circle', 'finish': 'gloss'}, format: 'png');
+File('qr.png').writeAsBytesSync(png.bytes);
+```
+
+`render` calls [`GET /qr`](/docs/developers/image-api), which needs no key and takes the fields of a saved theme as `style`. Logos go through its `logoIcon` or `logoFileId` there, not `imageSettings`.
+
+The package is tested against the [conformance corpus](https://github.com/qrdxinc/qrdx/tree/main/sdks/conformance) that the JavaScript engine writes: all 240 T1 cases of engine 0.0.69 pass, 198 with an SVG identical to the engine's and 42 that check the encoder only.
+
+## Call the REST API
+
+```dart title="bin/codes.dart"
+import 'dart:io';
+
+import 'package:qrdx/qrdx.dart';
+
+Future<void> main() async {
+  final client = QrdxClient(apiKey: Platform.environment['QRDX_API_KEY']);
+  try {
+    final code = await client.createCode(const QrdxCodeInput(
+      destinationUrl: 'https://example.com/menu',
+      title: 'Spring menu',
+    ));
+    print(code.shortLink);
+
+    await for (final c in client.listAllCodes(status: 'active')) {
+      print('${c.title}: ${c.scanCount} scans');
+    }
+
+    final scans = await client.getCodeScans(code.id, range: '30d');
+    print('${scans.total} scans in the last 30 days');
+  } on QrdxApiException catch (e) {
+    print('${e.status} ${e.code}: ${e.message}');
+  } finally {
+    client.close();
+  }
+}
+```
+
+`QrdxClient` has a method for each of the API's 30 operations: codes, scans, path aliases, conversions, hooks, themes, saved barcodes, AI art, community items, the profile, and the QR and barcode images. Each response is a typed model, and its `json` has the whole response.
+
+- **Errors** are `QrdxApiException` subclasses by HTTP status: `QrdxValidationException` (400, with `details`), `QrdxAuthenticationException` (401), `QrdxPaymentRequiredException` (402), `QrdxPermissionException` (403), `QrdxNotFoundException` (404), `QrdxConflictException` (409), `QrdxRateLimitException` (429), `QrdxServerException` (5xx) and `QrdxRequestException` (other 4xx). Each has the API's `code`, which never changes (constants in `QrdxErrorCode`, explained on [Errors](/docs/developers/errors)), and `message`, `data` and `docs`.
+- **Retries.** A 429 waits `Retry-After` and tries again. A 5xx or a dropped connection is retried with backoff when the request is safe to repeat: GET, DELETE and PATCH, and a POST with an idempotency key (`createCode(..., idempotencyKey: …)`). `maxRetries` sets how many times (2).
+- **Pages.** `listCodes` returns one page; `listAllCodes` and `listAllBarcodes` walk every page.
+- **Self-hosted.** Pass `baseUrl: Uri.parse('https://<your host>/api/v1')`.
+
+## Verify webhooks
+
+QRdx signs each [webhook](/docs/webhooks) request with your endpoint's signing secret. Check the signature against the raw body, before parsing the JSON:
+
+```dart title="bin/webhooks.dart"
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:qrdx/qrdx.dart';
+
+Future<void> main() async {
+  final secret = Platform.environment['QRDX_WEBHOOK_SECRET']!;
+  final server = await HttpServer.bind(InternetAddress.anyIPv4, 8080);
+  await for (final request in server) {
+    final body = await utf8.decoder.bind(request).join();
+    final valid = verifyWebhook(
+      rawBody: body,
+      signatureHeader: request.headers.value('x-qrdx-signature') ?? '',
+      secret: secret,
+    );
+    request.response.statusCode = valid ? 200 : 401;
+    await request.response.close();
+    if (valid) {
+      final event = QrdxWebhookEvent(jsonDecode(body) as Map<String, Object?>);
+      print('${event.type} ${event.id}');
+    }
+  }
+}
+```
+
+`verifyWebhook` refuses a signature whose timestamp is more than five minutes from now. `verifyWebhookBytes` takes the body as bytes.
+
+## Related
+
+- [Flutter SDK](/docs/developers/sdks/flutter): the `QrdxView` widget and PNG export
+- [REST API](/docs/developers/rest-api) and [Image API](/docs/developers/image-api)
+- [Webhooks](/docs/webhooks)
