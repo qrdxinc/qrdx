@@ -716,7 +716,10 @@ func TestIterators(t *testing.T) {
 
 	t.Run("All uses pages of 100 by default", func(t *testing.T) {
 		m, c := newMock(t)
-		for range c.Codes.All(ctx, nil) {
+		for _, err := range c.Codes.All(ctx, nil) {
+			if err != nil {
+				t.Fatal(err)
+			}
 		}
 		if got := m.last().query.Get("limit"); got != "100" {
 			t.Errorf("limit = %q", got)
@@ -726,7 +729,10 @@ func TestIterators(t *testing.T) {
 	t.Run("breaking out stops fetching", func(t *testing.T) {
 		m, c := newMock(t)
 		m.queue("listBarcodes", pageOf("listBarcodes", 0, 2, 10), pageOf("listBarcodes", 2, 2, 10))
-		for range c.Barcodes.All(ctx, nil) {
+		for _, err := range c.Barcodes.All(ctx, nil) {
+			if err != nil {
+				t.Fatal(err)
+			}
 			break
 		}
 		if n := len(m.received()); n != 1 {
