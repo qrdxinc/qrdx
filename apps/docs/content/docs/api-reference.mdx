@@ -233,6 +233,7 @@ The React-free renderer, from `qrdx/core`:
 | `h(type, props, ...children)`, `Fragment`, `isQRNode(value)` | Build nodes without JSX: a template's wrapper, or the `slot` of `createFrameTree` |
 | `getQRAsSVGNode(options)` | `Promise<QRNode>` with the logo embedded |
 | `getQRCodeData(props)`, `getQRCodeSVGProps(props, data)` | The two halves of `resolveQRCodeProps` |
+| `getQRSymbol(props)` | The QR symbol the props draw, before styling: `{ version, level, mask, size, modules }`. `level` is the level encoded, after the encoder's free raise (none with `exactLevel`); `modules` is row by row, `true` for dark |
 
 ## Utilities
 

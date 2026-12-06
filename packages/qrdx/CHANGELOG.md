@@ -2,6 +2,10 @@
 
 Release notes for earlier versions are at [qrdx.dev/changelog](https://qrdx.dev/changelog).
 
+## Unreleased
+
+- **`getQRSymbol(props)`** returns the QR symbol a design draws, before any styling: the version, the error correction level actually encoded (after the encoder's free raise, or exactly `level` with `exactLevel`), the mask and every module. It encodes the way the renderers do (the logo held to its budget, then `autoLevel`), so an encoder written in another language can be checked against it. The SDK conformance corpus in `sdks/conformance` takes its expected matrices from it. Nothing the engine draws changed.
+
 ## 0.0.69: finishes that read in large images, and a jspdf every bundler can leave out
 
 ### Finishes read at every size
