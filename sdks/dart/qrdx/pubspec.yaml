@@ -1,0 +1,28 @@
+name: qrdx
+description: >-
+  QR codes in QRdx's styles, drawn in pure Dart: dot and eye shapes,
+  gradients and logos as SVG, plus a client for the QRdx REST API and a
+  webhook verifier. Works on servers, the command line and Flutter.
+version: 0.0.1
+homepage: https://qrdx.dev
+repository: https://github.com/qrdxinc/qrdx/tree/main/sdks/dart/qrdx
+issue_tracker: https://github.com/qrdxinc/qrdx/issues
+documentation: https://qrdx.dev/docs/developers/sdks/dart
+topics:
+  - qr-code
+  - qrcode
+  - svg
+  - barcode
+
+# 3.4 is the oldest SDK package:http 1.x and package:crypto 3.x support
+# (Flutter 3.22 and later); the code uses no language feature newer than 3.4.
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  crypto: ^3.0.3
+  http: ^1.2.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

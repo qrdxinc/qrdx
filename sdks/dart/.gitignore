@@ -1,0 +1,8 @@
+.dart_tool/
+build/
+# Packages don't commit their lock files (pub.dev's advice); apps do
+qrdx/pubspec.lock
+qrdx_flutter/pubspec.lock
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
