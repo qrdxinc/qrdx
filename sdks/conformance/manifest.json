@@ -1,0 +1,3732 @@
+{
+  "format": 1,
+  "engine": {
+    "name": "qrdx",
+    "version": "0.0.69"
+  },
+  "defaults": {
+    "size": 128,
+    "level": "Q",
+    "margin": 0,
+    "bgColor": "#FFFFFF",
+    "fgColor": "#000000",
+    "bodyPattern": "circle",
+    "cornerEyePattern": "gear",
+    "cornerEyeDotPattern": "circle",
+    "moduleScale": 1,
+    "autoLevel": false,
+    "exactLevel": false,
+    "shape": "square",
+    "eyeGradient": "corner",
+    "bgRadius": 0,
+    "finish": "flat"
+  },
+  "tiers": {
+    "T1": {
+      "summary": "Encoding, layout, solid colours and linear and radial gradients, every dot, eye and eye-centre shape, per-eye colours and shapes, the logo, the rounded background and moduleScale.",
+      "props": [
+        "size",
+        "level",
+        "exactLevel",
+        "autoLevel",
+        "margin",
+        "bgColor",
+        "fgColor",
+        "eyeColor",
+        "dotColor",
+        "eyeColors",
+        "eyeGradient",
+        "bodyPattern",
+        "cornerEyePattern",
+        "cornerEyeDotPattern",
+        "eyeShapes",
+        "moduleScale",
+        "imageSettings",
+        "bgRadius",
+        "backdrop",
+        "shape"
+      ],
+      "paints": [
+        "string",
+        "solid",
+        "linear",
+        "radial"
+      ],
+      "shapes": [
+        "square"
+      ]
+    },
+    "T2": {
+      "summary": "Frames (built-in styles, custom frame specs, official frames), circle and heart codes, halo, shadow, palettes, angular gradients and image fills.",
+      "props": [
+        "frame",
+        "halo",
+        "shadow"
+      ],
+      "paints": [
+        "angular",
+        "image",
+        "palette"
+      ],
+      "shapes": [
+        "circle",
+        "heart"
+      ]
+    },
+    "T3": {
+      "summary": "Drawn by the API only: finishes, art, silhouette shapes and the retired eye shapes.",
+      "props": [
+        "finish",
+        "art"
+      ],
+      "values": {
+        "finish": [
+          "gloss",
+          "clay",
+          "keycap",
+          "studs",
+          "blocks"
+        ],
+        "shape": [
+          "a silhouette object ({ type: 'silhouette', … })"
+        ],
+        "cornerEyePattern": [
+          "curly"
+        ],
+        "cornerEyeDotPattern": [
+          "diamond",
+          "star",
+          "banner"
+        ]
+      }
+    }
+  },
+  "withdrawn": {
+    "bodyPattern": {
+      "x": "plus",
+      "pebble": "rounded",
+      "flower": "circle",
+      "beads": "circle",
+      "bubble": "circle",
+      "chain": "circle",
+      "petal": "leaf",
+      "drop": "rounded",
+      "squircle": "rounded"
+    },
+    "cornerEyePattern": {
+      "pebble": "squircle",
+      "tag": "rounded",
+      "crest": "shield",
+      "doodle": "squircle",
+      "stamp": "notch"
+    },
+    "cornerEyeDotPattern": {
+      "bevel": "square",
+      "notch": "square"
+    }
+  },
+  "png": {
+    "width": 256,
+    "rasterizer": "@resvg/resvg-js 2.6.2",
+    "fonts": [
+      "Geist-Regular.ttf",
+      "Geist-SemiBold.ttf",
+      "Geist-Bold.ttf"
+    ],
+    "tolerance": {
+      "channel": 64,
+      "share": 0.01
+    }
+  },
+  "counts": {
+    "total": 298,
+    "T1": 240,
+    "T2": 58
+  },
+  "cases": [
+    {
+      "id": "default-url",
+      "tier": "T1",
+      "features": [
+        "defaults",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "default-text",
+      "tier": "T1",
+      "features": [
+        "defaults",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "level-l",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "level-l-exact",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "level-m",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level",
+        "level:raised",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "level-m-exact",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "level-q",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "level-q-exact",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "level-h",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "level-h-exact",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "mode-numeric",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level:raised",
+        "mode:numeric"
+      ]
+    },
+    {
+      "id": "mode-alphanumeric",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:alphanumeric"
+      ]
+    },
+    {
+      "id": "mode-byte",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "mode-url-query",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "mode-latin1",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level:raised",
+        "mode:byte",
+        "utf8:multibyte"
+      ]
+    },
+    {
+      "id": "mode-cjk",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "utf8:multibyte"
+      ]
+    },
+    {
+      "id": "mode-emoji",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level:raised",
+        "mode:byte",
+        "utf8:astral",
+        "utf8:multibyte"
+      ]
+    },
+    {
+      "id": "mode-mixed-script",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level:raised",
+        "mode:byte",
+        "utf8:multibyte"
+      ]
+    },
+    {
+      "id": "mode-empty",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level:raised",
+        "mode:empty"
+      ]
+    },
+    {
+      "id": "mode-one-char",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level:raised",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "version-01",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep"
+      ]
+    },
+    {
+      "id": "version-02",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep"
+      ]
+    },
+    {
+      "id": "version-03",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep"
+      ]
+    },
+    {
+      "id": "version-04",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep"
+      ]
+    },
+    {
+      "id": "version-05",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep"
+      ]
+    },
+    {
+      "id": "version-06",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep"
+      ]
+    },
+    {
+      "id": "version-07",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-08",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-09",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-10",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-11",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-12",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-13",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-14",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-15",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-16",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-17",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-18",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-19",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-20",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-21",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-22",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-23",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-24",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-25",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-26",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-27",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-28",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-29",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-30",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-31",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-32",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-33",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-34",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-35",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-36",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-37",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-38",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-39",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-40",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version-sweep",
+        "version:40",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-40-numeric-l",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "matrix-only",
+        "mode:numeric",
+        "version:40",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "version-40-byte-h",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level",
+        "matrix-only",
+        "mode:byte",
+        "version:40",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "large-version-10",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "mode:byte",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "large-version-14-scaled",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "mode:byte",
+        "moduleScale",
+        "size",
+        "version:7+"
+      ]
+    },
+    {
+      "id": "raise-edge-m-to-q",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level",
+        "level:raised",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "raise-edge-m-stays",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "raise-edge-m-exact",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-circle",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-circle-large",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-square",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-diamond",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-circle-mixed",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-pacman",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-rounded",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-small-square",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-vertical-line",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-horizontal-line",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-liquid",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-liquid-horizontal",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-liquid-vertical",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-classy",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-classy-rounded",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-leaf",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-plus",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-hexagon",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-star",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-heart",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-random-dots",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-mosaic",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-octagon",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-stitch",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-pixel",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "body-circle-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-circle-large-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-square-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-diamond-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-circle-mixed-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-pacman-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-rounded-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-small-square-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-vertical-line-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-horizontal-line-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-liquid-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-liquid-horizontal-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-liquid-vertical-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-classy-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-classy-rounded-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-leaf-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-plus-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-hexagon-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-star-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-heart-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-random-dots-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-mosaic-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-octagon-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-stitch-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-pixel-scale-75",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-circle-scale-50",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-square-scale-50",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "body-classy-scale-50",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "moduleScale"
+      ]
+    },
+    {
+      "id": "eye-square",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-rounded",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-gear",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-circle",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-diya",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-extra-rounded",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-message",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-pointy",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-leaf",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-drop",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-octagon",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-bevel",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-squircle",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-cushion",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shield",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-petal",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-leaf-reverse",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-porthole",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-notch",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-plus",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-bud",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-bowl",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-square",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-rounded",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-circle",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-message",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-message-reverse",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-diya",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-diya-reverse",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-rounded-triangle",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-leaf",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-drop",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-plus",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-cross-rounded",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-hexagon",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-octagon",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-flower",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-heart",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-squircle",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-dots",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-extra-rounded",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-leaf-reverse",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-drop-reverse",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-centre-cushion",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-1",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-2",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-3",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-4",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-5",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-6",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-7",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-8",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "eye-shapes-partial",
+      "tier": "T1",
+      "features": [
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeShapes",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "color-fg-hex",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-hex-short",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-hex-alpha",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-hex4-alpha",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-rgb",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-rgba",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-rgb-slash-alpha",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-named",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-unparsed",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-fg-solid-object",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:solid"
+      ]
+    },
+    {
+      "id": "color-bg-hex",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-bg-transparent",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-bg-alpha",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-eye",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-dot",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "dotColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "color-eye-dot",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "dotColor",
+        "eyeColor",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "gradient-fg-linear",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "gradient-fg-linear-45",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "gradient-fg-linear-3-stops-alpha",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "gradient-fg-radial",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:radial"
+      ]
+    },
+    {
+      "id": "gradient-bg-linear",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "gradient-bg-radial",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "paint:radial"
+      ]
+    },
+    {
+      "id": "gradient-eye-linear",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColor",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "gradient-eye-radial",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColor",
+        "mode:byte",
+        "paint:radial"
+      ]
+    },
+    {
+      "id": "gradient-eye-linear-angle",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColor",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "gradient-dot-linear",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "dotColor",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "gradient-dot-radial",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "dotColor",
+        "mode:byte",
+        "paint:radial"
+      ]
+    },
+    {
+      "id": "gradient-eye-span-code",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColor",
+        "eyeGradient",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "gradient-eye-span-code-same-as-dots",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "dotColor",
+        "eyeColor",
+        "eyeGradient",
+        "fgColor",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "eye-colors-solid",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColors",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "eye-colors-gradients",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColors",
+        "mode:byte",
+        "paint:linear",
+        "paint:radial",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "eye-colors-partial",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "dotColor",
+        "eyeColor",
+        "eyeColors",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "eye-colors-span-code",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColors",
+        "eyeGradient",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "logo-excavate",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-no-excavate",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-shape-rounded",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "imageSettings.shape",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-shape-circle",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "imageSettings.shape",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-plate",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "imageSettings.plate",
+        "imageSettings.shape",
+        "level",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "logo-padding",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "imageSettings.padding",
+        "level",
+        "logo:capped",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-position",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "imageSettings.x",
+        "imageSettings.y",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-wide",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "level",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-capped",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "level",
+        "level:raised",
+        "logo:capped",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-auto-level-raises",
+      "tier": "T1",
+      "features": [
+        "autoLevel",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "level",
+        "level:raised",
+        "logo:capped",
+        "mode:byte",
+        "size"
+      ]
+    },
+    {
+      "id": "logo-auto-level-keeps",
+      "tier": "T1",
+      "features": [
+        "autoLevel",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "imageSettings",
+        "imageSettings.excavate",
+        "level",
+        "level:raised",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "logo-default-style",
+      "tier": "T1",
+      "features": [
+        "imageSettings",
+        "imageSettings.excavate",
+        "level",
+        "logo:capped",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "margin-0",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "margin-4",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "margin-10",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "margin-fraction",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "size-64",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "size"
+      ]
+    },
+    {
+      "id": "size-100",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "size"
+      ]
+    },
+    {
+      "id": "size-300",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "size"
+      ]
+    },
+    {
+      "id": "size-1000",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "size"
+      ]
+    },
+    {
+      "id": "size-fraction",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte",
+        "size"
+      ]
+    },
+    {
+      "id": "bg-radius",
+      "tier": "T1",
+      "features": [
+        "bgRadius",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "bg-radius-capped",
+      "tier": "T1",
+      "features": [
+        "bgRadius",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "bg-radius-no-margin",
+      "tier": "T1",
+      "features": [
+        "bgRadius",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "bg-radius-backdrop",
+      "tier": "T1",
+      "features": [
+        "backdrop",
+        "bgRadius",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "bg-radius-gradient",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bgRadius",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "margin",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "mixed-brand",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bgRadius",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "dotColor",
+        "eyeColor",
+        "fgColor",
+        "imageSettings",
+        "imageSettings.excavate",
+        "imageSettings.shape",
+        "level",
+        "logo:capped",
+        "margin",
+        "mode:byte",
+        "paint:linear",
+        "paint:string",
+        "size"
+      ]
+    },
+    {
+      "id": "mixed-dark",
+      "tier": "T1",
+      "features": [
+        "backdrop",
+        "bgColor",
+        "bgRadius",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "margin",
+        "mode:byte",
+        "paint:string",
+        "size"
+      ]
+    },
+    {
+      "id": "mixed-dots",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColors",
+        "fgColor",
+        "level",
+        "margin",
+        "mode:byte",
+        "moduleScale",
+        "paint:radial",
+        "paint:string",
+        "size"
+      ]
+    },
+    {
+      "id": "mixed-classy",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "eyeColor",
+        "eyeGradient",
+        "fgColor",
+        "level:raised",
+        "margin",
+        "mode:byte",
+        "paint:linear",
+        "paint:string",
+        "size"
+      ]
+    },
+    {
+      "id": "mixed-print",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "exactLevel",
+        "fgColor",
+        "imageSettings",
+        "imageSettings.excavate",
+        "imageSettings.padding",
+        "imageSettings.plate",
+        "imageSettings.shape",
+        "level",
+        "logo:capped",
+        "margin",
+        "mode:byte",
+        "paint:string",
+        "size"
+      ]
+    },
+    {
+      "id": "mixed-random",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "dotColor",
+        "eyeColor",
+        "margin",
+        "mode:byte",
+        "paint:string"
+      ]
+    },
+    {
+      "id": "mixed-star",
+      "tier": "T1",
+      "features": [
+        "bgColor",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "level",
+        "mode:byte",
+        "paint:radial",
+        "paint:string",
+        "size"
+      ]
+    },
+    {
+      "id": "mixed-mosaic",
+      "tier": "T1",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "level:raised",
+        "margin",
+        "mode:byte",
+        "paint:linear"
+      ]
+    },
+    {
+      "id": "frame-none",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:none",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-banner-bottom",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:banner-bottom",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-banner-top",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:banner-top",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-border",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:border",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-rounded-border",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:rounded-border",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-speech-bubble",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:speech-bubble",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-banner-top-bottom",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:banner-top-bottom",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-speech-bubble-top",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:speech-bubble-top",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-chat-bubble",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:chat-bubble",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-circle",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:circle",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-polaroid",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:polaroid",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-phone",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:phone",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-ticket",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:ticket",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-badge",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:badge",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-envelope",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:envelope",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-tag",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:tag",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-menu-card",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:menu-card",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-sticker",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:sticker",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-gradient-border",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:gradient-border",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-focus",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:focus",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-arrow",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:arrow",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-standard-box",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:standard-box",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-square-border",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:square-border",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-striked-box",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:striked-box",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-pumpkin",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:pumpkin",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-dot-ring",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:dot-ring",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-text-colors",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:banner-bottom",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-secondary-text",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:banner-top-bottom",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-font-scale",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:ticket",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-with-style",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "frame",
+        "frame:polaroid",
+        "mode:byte",
+        "paint:linear",
+        "size"
+      ]
+    },
+    {
+      "id": "frame-custom-spec",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-custom-spec-text",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-add-to-calendar",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-africa-day",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-autumn-acorn",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-allergen-info",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-add-engraving",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-aftercare-guide",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-attendance",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-aquarium-feeding",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-arrival-guide",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "frame-official-battery-check",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "frame",
+        "frame:custom",
+        "frame:official",
+        "frame:spec",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "shape-circle",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "shape",
+        "shape:circle"
+      ]
+    },
+    {
+      "id": "shape-circle-styled",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "fgColor",
+        "margin",
+        "mode:byte",
+        "paint:linear",
+        "shape",
+        "shape:circle"
+      ]
+    },
+    {
+      "id": "shape-heart",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "shape",
+        "shape:heart"
+      ]
+    },
+    {
+      "id": "shape-heart-styled",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "fgColor",
+        "margin",
+        "mode:byte",
+        "paint:linear",
+        "shape",
+        "shape:heart"
+      ]
+    },
+    {
+      "id": "halo-default",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "halo",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "halo-custom",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "halo",
+        "mode:byte"
+      ]
+    },
+    {
+      "id": "shadow-default",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "shadow"
+      ]
+    },
+    {
+      "id": "shadow-ink",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "mode:byte",
+        "shadow"
+      ]
+    },
+    {
+      "id": "palette-groups",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:palette"
+      ]
+    },
+    {
+      "id": "palette-modules",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:palette"
+      ]
+    },
+    {
+      "id": "palette-rows",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:palette"
+      ]
+    },
+    {
+      "id": "palette-tones",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:palette"
+      ]
+    },
+    {
+      "id": "palette-seed",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:palette"
+      ]
+    },
+    {
+      "id": "paint-angular",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:angular"
+      ]
+    },
+    {
+      "id": "paint-image-tile",
+      "tier": "T2",
+      "features": [
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "fgColor",
+        "mode:byte",
+        "paint:image"
+      ]
+    },
+    {
+      "id": "paint-image-bg",
+      "tier": "T2",
+      "features": [
+        "bgColor",
+        "bodyPattern",
+        "cornerEyeDotPattern",
+        "cornerEyePattern",
+        "mode:byte",
+        "paint:image"
+      ]
+    }
+  ]
+}
