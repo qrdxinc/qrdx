@@ -212,8 +212,8 @@ describe('Home\'s "Your code is live" card', () => {
     // (one line on a 390 px phone).
     expect(buttons()).toEqual(["Hide", "See Pro", OFFER]);
     expect(
-      [...(offerButton()?.closest(".flex-wrap")?.children ?? [])].map(
-        (el) => el.textContent?.trim(),
+      [...(offerButton()?.closest(".flex-wrap")?.children ?? [])].map((el) =>
+        el.textContent?.trim(),
       ),
     ).toEqual(["See Pro", OFFER]);
     expect(container.textContent).toContain(NOTE);
