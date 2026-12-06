@@ -98,7 +98,9 @@ def render(
     for key, reason in LOCAL_ONLY_PROPS.items():
         if key in style:
             raise DesignError(f"render() can't send {key}: {reason}")
-    if engine_defaults:
+    # GET /qr layers style over an item, so defaults would replace the item's
+    # own shapes: with an item, only the fields given are sent
+    if engine_defaults and item is None:
         style = {**{k: v for k, v in ENGINE_DEFAULTS.items() if k not in style}, **style}
     params: dict[str, Any] = {
         "data": value,
