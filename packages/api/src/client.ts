@@ -157,12 +157,12 @@ export class Qrdx {
   readonly barcodes: Barcodes;
   readonly community: Community;
   readonly art: Art;
-  readonly #transport: Transport;
+  private readonly transport: Transport;
 
   constructor(options: ClientOptions = {}) {
-    this.#transport = new Transport(options);
+    this.transport = new Transport(options);
     const send = <T>(build: () => Call, requestOptions?: RequestOptions) =>
-      this.#transport.send<T>(build, requestOptions);
+      this.transport.send<T>(build, requestOptions);
     this.codes = new Codes(send);
     this.aliases = new Aliases(send);
     this.conversions = new Conversions(send);
@@ -175,7 +175,7 @@ export class Qrdx {
 
   /** The API's address this client calls. */
   get baseUrl(): string {
-    return this.#transport.settings.baseUrl;
+    return this.transport.settings.baseUrl;
   }
 
   /**
@@ -193,7 +193,7 @@ export class Qrdx {
     options: RenderOptions = {},
     requestOptions?: RequestOptions
   ): Promise<Image> {
-    return this.#transport.send(() => {
+    return this.transport.send(() => {
       const { style, engineDefaults = true, ...query } = options;
       const design: Style | undefined =
         engineDefaults && !query.item
@@ -217,7 +217,7 @@ export class Qrdx {
 
   /** The user the key or token acts for (`GET /me`). */
   me(options?: RequestOptions): Promise<Profile> {
-    return this.#transport.send(
+    return this.transport.send(
       () => ({ method: "GET", path: "/me", read: "data" }),
       options
     );
