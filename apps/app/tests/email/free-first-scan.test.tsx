@@ -2,15 +2,21 @@
 // code's maker, on its first scan after the test window, never on a plan
 // with email alerts, never twice, only where notes from the team exist and
 // from the personal sender, never for old or imported codes, in the maker's
-// language, with one line on Pro. Tables in memory, sendEmail
-// captured: nothing is sent or stored.
+// language, with one line on Pro, and one on the free Pro preview for a
+// maker who may start it. Tables in memory, sendEmail captured: nothing is
+// sent or stored.
 import { render } from "@react-email/render";
 import type { ReactElement } from "react";
+import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeDb } from "../support/fake-db";
 
 const state = vi.hoisted(() => ({
   plan: "free" as "free" | "pro" | "business",
+  /** The maker's Pro preview (lib/pro-preview.ts); "fail" throws */
+  preview: "unavailable" as "eligible" | "subscribed" | "unavailable" | "fail",
+  /** The maker's role in the code's workspace (null: not a member) */
+  role: "owner" as "owner" | "billing" | "admin" | "member" | null,
   teamNotes: true,
   sender: "Ritesh from QRdx <support@qrdx.dev>" as string | null,
   sendResult: { sent: true, id: "em_1" } as
@@ -44,7 +50,25 @@ vi.mock("@/lib/plans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/plans")>()),
   getPlanForScope: async () => state.plan,
 }));
-vi.mock("@/lib/workspaces", () => ({ workspaceSlug: async () => "acme" }));
+vi.mock("@/lib/workspaces", () => ({
+  workspaceSlug: async () => "acme",
+  findWorkspaceById: async (_userId: string, id: string) =>
+    state.role && {
+      id,
+      name: "Acme",
+      slug: "acme",
+      logo: null,
+      role: state.role,
+      own: state.role === "owner",
+      twoFactorRequired: false,
+    },
+}));
+vi.mock("@/lib/pro-preview", () => ({
+  getProPreviewState: async () => {
+    if (state.preview === "fail") throw new Error("read failed");
+    return { status: state.preview };
+  },
+}));
 vi.mock("@/lib/email/personal-sender", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("@/lib/email/personal-sender")>();
@@ -107,6 +131,8 @@ beforeEach(() => {
   fakeDb.resetAll();
   state.sent.length = 0;
   state.plan = "free";
+  state.preview = "unavailable";
+  state.role = "owner";
   state.teamNotes = true;
   state.sender = "Ritesh from QRdx <support@qrdx.dev>";
   state.sendResult = { sent: true, id: "em_1" };
@@ -294,5 +320,81 @@ describe("sendFreeFirstScanEmail", () => {
     const html = await render(state.sent[0]?.react as ReactElement);
     expect(html).toContain('lang="es"');
     expect(html).not.toContain("got its first scan");
+  });
+});
+
+describe("the Pro preview line", () => {
+  const PLAN_USAGE =
+    "http://localhost:3000/dashboard/acme/settings/usage?from=first_scan_email";
+  const TRY = `Try Pro free for ${PRO_PREVIEW_DAYS} days`;
+  const sentEmail = async () => {
+    expect(await scanned("s1", minutes(60), 1)).toBe("sent");
+    const react = state.sent.at(-1)?.react as ReactElement;
+    return {
+      html: await render(react),
+      text: await render(react, { plainText: true }),
+    };
+  };
+
+  it("offers a maker who may start it the preview, linking to their workspace's Plan & usage", async () => {
+    state.preview = "eligible";
+    const { html, text } = await sentEmail();
+    expect(text).toContain(`${TRY}`);
+    expect(text).toContain("no card needed.");
+    expect(html).toContain(`href="${PLAN_USAGE}"`);
+    // The Pro line stays, before it.
+    expect(text).toContain("also emails you at 10, 100 and 500 scans");
+    expect(text.indexOf("also emails you")).toBeLessThan(text.indexOf(TRY));
+  });
+
+  it("offers it to a billing member too, who may change the plan", async () => {
+    state.preview = "eligible";
+    state.role = "billing";
+    expect((await sentEmail()).html).toContain(`href="${PLAN_USAGE}"`);
+  });
+
+  it("leaves it out for a maker who isn't eligible", async () => {
+    for (const preview of ["subscribed", "unavailable"] as const) {
+      state.preview = preview;
+      noScans();
+      const { html, text } = await sentEmail();
+      expect(text, preview).not.toContain(TRY);
+      expect(html, preview).not.toContain("settings/usage");
+      expect(text, preview).toContain("also emails you at 10, 100 and 500");
+    }
+  });
+
+  it("leaves it out where Plan & usage wouldn't offer it: a member who can't change the plan, or no longer in the workspace", async () => {
+    state.preview = "eligible";
+    for (const role of ["member", "admin", null] as const) {
+      state.role = role;
+      noScans();
+      expect((await sentEmail()).text, String(role)).not.toContain(TRY);
+    }
+  });
+
+  it("goes without it, and still sends, when eligibility can't be read", async () => {
+    state.preview = "fail";
+    const { text } = await sentEmail();
+    expect(text).not.toContain(TRY);
+    expect(state.sent).toHaveLength(1);
+    const logged = vi
+      .mocked(console.error)
+      .mock.calls.map(([line]) => String(line));
+    expect(logged).toContain(
+      JSON.stringify({
+        event: "email.free_first_scan_preview_unread",
+        organizationId: "org_acme",
+        error: "Error",
+      }),
+    );
+  });
+
+  it("is in the maker's language", async () => {
+    state.preview = "eligible";
+    maker({ locale: "es" });
+    const { html } = await sentEmail();
+    expect(html).toContain(`href="${PLAN_USAGE}"`);
+    expect(html).not.toContain(TRY);
   });
 });

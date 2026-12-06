@@ -10031,6 +10031,7 @@
       "heading": "Your code got its first scan",
       "body": "Someone just scanned {code}. Your QR code is live and working.",
       "pro": "<link>Pro</link> also emails you at {first}, {second} and {third} scans and beyond, and can send you a weekly summary.",
+      "tryPro": "<link>Try Pro free for {days, number} days</link>, no card needed.",
       "freeReason": "You're getting this because a code you made got its first scan. QRdx sends this once per code."
     },
     "scanMilestone": {
