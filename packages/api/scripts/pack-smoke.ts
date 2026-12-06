@@ -146,15 +146,33 @@ try {
     QRDX_API_KEY: FAKE_KEY,
   };
   const runtimes: [string, string, string[]][] = [
-    [`node ${process.version}`, process.execPath, ["esm.mjs", "cjs.cjs"]],
+    [`node ${process.version}`, process.execPath, []],
   ];
   const bun = await run("bun", ["--version"]).catch(() => null);
-  if (bun)
-    runtimes.push([`bun ${bun.stdout.trim()}`, "bun", ["esm.mjs", "cjs.cjs"]]);
+  if (bun) runtimes.push([`bun ${bun.stdout.trim()}`, "bun", []]);
   else console.log("\nbun isn't installed: skipped");
-  for (const [name, command, scripts] of runtimes) {
-    for (const script of scripts) {
-      const { stdout } = await run(command, [script], { cwd: project, env });
+  // Deno, where it's installed: only localhost, and only the two variables
+  const deno = await run("deno", ["--version"]).catch(() => null);
+  if (deno) {
+    runtimes.push([
+      deno.stdout.split("\n")[0] ?? "deno",
+      "deno",
+      [
+        "run",
+        "--allow-net=127.0.0.1",
+        "--allow-read",
+        "--allow-env=QRDX_API_KEY,QRDX_BASE_URL",
+      ],
+    ]);
+  } else {
+    console.log("deno isn't installed: skipped");
+  }
+  for (const [name, command, flags] of runtimes) {
+    for (const script of ["esm.mjs", "cjs.cjs"]) {
+      const { stdout } = await run(command, [...flags, script], {
+        cwd: project,
+        env,
+      });
       console.log(`\n${name} ${script}\n${stdout.trim()}`);
     }
   }
