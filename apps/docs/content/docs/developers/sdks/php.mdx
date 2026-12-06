@@ -1,0 +1,192 @@
+---
+title: PHP SDK
+description: Call the QRdx REST API from PHP with a typed client over any PSR-18 HTTP client, generators over lists, typed exceptions and a webhook signature check.
+icon: FileCode
+---
+
+`qrdx/qrdx` is a PHP client for the [REST API](/docs/developers/rest-api): dynamic codes and their scans, path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI art, and QR code and barcode images. It covers all 30 operations and checks webhook signatures. It needs PHP 8.3 or later.
+
+```bash title="Terminal"
+composer require qrdx/qrdx
+```
+
+It doesn't draw codes itself: every image comes from the API's [image endpoint](/docs/developers/image-api).
+
+### The HTTP client
+
+The package sends requests through any [PSR-18](https://www.php-fig.org/psr/psr-18/) HTTP client. Pass yours as `httpClient:`, or leave it out and [php-http/discovery](https://github.com/php-http/discovery) finds the one your project has installed.
+
+If your project has none, Composer asks during the install whether you trust php-http/discovery's plugin. Say yes and the plugin installs `symfony/http-client` and `nyholm/psr7`. In a non-interactive install, or when `allow-plugins` turns the plugin down, nothing is added, and creating the client throws `Qrdx\Exception\NoHttpClientException` until you install a client yourself:
+
+```bash title="Terminal"
+composer require symfony/http-client nyholm/psr7
+```
+
+## The client
+
+`new Qrdx\Client()` reads the [API key](/docs/developers/api-keys) from `QRDX_API_KEY` unless you pass `apiKey:`. An OAuth access token works in its place.
+
+```php title="create.php"
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
+$client = new Qrdx\Client();
+
+$code = $client->codes->create(
+    'https://example.com/menu',
+    title: 'Menu',
+    style: ['bodyPattern' => 'rounded', 'fgColor' => '#1d4ed8', 'margin' => 2],
+);
+echo $code->shortLink, "\n"; // what the QR code encodes
+```
+
+| Argument | Default |
+| --- | --- |
+| `apiKey:` | `QRDX_API_KEY` |
+| `baseUrl:` | `QRDX_BASE_URL`, then `https://api.qrdx.dev/v1`. Point it at a self-hosted deployment |
+| `httpClient:` | The PSR-18 client php-http/discovery finds |
+| `maxRetries:` | 2 |
+| `maxRetryWait:` | 60 seconds: a longer `Retry-After` throws at once |
+| `requestFactory:`, `streamFactory:` | The PSR-17 factories php-http/discovery finds |
+| `headers:` | Headers to add to every request, such as your own `User-Agent` |
+
+The services follow the API's sections:
+
+| Service | Methods |
+| --- | --- |
+| `$client->codes` | `list`, `all`, `create`, `createMany`, `get`, `update`, `delete`, `scans`, `scanEvents` |
+| `$client->aliases` | `list`, `add`, `delete` |
+| `$client->conversions` | `create` |
+| `$client->hooks` | `list`, `create`, `get`, `delete`, `samples` |
+| `$client->themes` | `list`, `get` |
+| `$client->barcodes` | `render`, `list`, `all`, `create`, `get`, `update`, `delete`, `image` |
+| `$client->community` | `list`, `all`, `get` |
+| `$client->art` | `create`, `createPng` |
+| `$client` | `render`, `me` |
+
+Arguments are named after the API's fields (`destinationUrl`, `domainId`, `folderId`). Answers are readonly objects in `Qrdx\Model`, such as `Code`, `Barcode` and `ScanAnalytics`, with typed properties; dates are `DateTimeImmutable`. A design stays an array in the API's JSON shape, the same `style` a saved theme or the editor has.
+
+### Updates
+
+An update sends only the arguments you pass. `null` clears the fields that can be cleared: a code's `title` and `domainId`, and a saved barcode's `title` and `folderId`.
+
+```php title="update.php"
+$code = $client->codes->update(
+    $codeId,
+    destinationUrl: 'https://example.com/spring-menu',
+    title: null,
+    archived: false,
+);
+```
+
+## Errors
+
+An error answer from the API throws a `Qrdx\Exception\ApiException`, one subclass per status. It carries the HTTP `$status`, the API's stable `$errorCode` (listed on [Errors](/docs/developers/errors)), the `$errorMessage`, the whole error `$body` (validation details are in `$body['data']['details']`), the response `$headers` with lowercase names, and `$retryAfter` in seconds.
+
+```php title="errors.php"
+use Qrdx\Exception\NotFoundException;
+use Qrdx\Exception\RateLimitException;
+
+try {
+    $code = $client->codes->get($codeId);
+} catch (NotFoundException) {
+    // no code with that id
+} catch (RateLimitException $e) {
+    error_log("The daily quota is used up; try again in {$e->retryAfter} seconds");
+}
+```
+
+| Exception | Status |
+| --- | --- |
+| `BadRequestException` | 400 |
+| `AuthenticationException` | 401 |
+| `PaymentRequiredException` | 402 |
+| `PermissionDeniedException` | 403 |
+| `NotFoundException` | 404 |
+| `ConflictException` | 409 |
+| `PayloadTooLargeException` | 413 |
+| `UnsupportedMediaTypeException` | 415 |
+| `UnprocessableEntityException` | 422 |
+| `RateLimitException` | 429 |
+| `ServerException` | Any 5xx |
+
+A call that needs a key throws `MissingApiKeyException` before it sends anything when the client has none. A request that got no answer, after any retries, throws `ConnectionException`, with the HTTP client's own exception as `getPrevious()`. Every exception the client and `Qrdx\Webhook` throw implements `Qrdx\Exception\QrdxException`.
+
+### Retries
+
+A 429 is retried after the wait its `Retry-After` asks for. When that wait is longer than `maxRetryWait` (the daily quota resets at midnight UTC), the `RateLimitException` comes at once with `retryAfter` set.
+
+A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `codes->create` and `createMany`, which send an `Idempotency-Key` (pass your own as `idempotencyKey:`, or each call gets a new one); `aliases->add`; `conversions->create` with an `id`; `barcodes->render`; and `art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
+
+Timeouts belong to your HTTP client. AI art can take a minute and a half, so give the client a timeout of at least 90 seconds if you call `$client->art`.
+
+## Lists
+
+`list()` returns one `Qrdx\Page`: its items in `data`, with `limit`, `offset` and the list's `total`. `all()` is a generator that fetches the next page as you iterate (100 items at a time, or 50 for the community):
+
+```php title="all.php"
+foreach ($client->codes->all(status: 'all') as $code) {
+    echo $code->slug, ' ', $code->scanCount, "\n";
+}
+```
+
+`$client->barcodes->all()` and `$client->community->all()` work the same way. `$client->codes->scanEvents($codeId, range: '30d')` walks a code's individual scans, newest first.
+
+## Images
+
+`$client->render()` draws a QR code through `GET /qr` and returns a `Qrdx\Image`: its `bytes` and `contentType`.
+
+```php title="render.php"
+$image = $client->render('https://example.com', [
+    'cornerEyePattern' => 'leaf',
+    'cornerEyeDotPattern' => 'leaf',
+    'dotColor' => [
+        'type' => 'linear',
+        'angle' => 45,
+        'stops' => [['color' => '#1d4ed8', 'offset' => 0], ['color' => '#9333ea', 'offset' => 100]],
+    ],
+], format: 'png', size: 1024, frame: 'banner-bottom', frameText: 'Scan me');
+
+$image->save('code.png');
+```
+
+`render()` sends no API key: the API limits renders by IP address, and a key would only expose it. The exception is `logoFileId:`, a logo uploaded to your workspace, which needs the key.
+
+Fields the style leaves out take the engine's defaults (circle dots, gear eyes, circle eye centres, margin 0, level Q), the look QRdx's own libraries draw. `engineDefaults: false` leaves them to `GET /qr`'s own defaults (square shapes, margin 4). With `item:` set to a community frame or theme, such as `frame:wifi-card`, no defaults are sent: the item's design shows, and the fields you give win over it.
+
+`$client->barcodes->render()` draws a barcode with `GET /barcode`, or with `POST /barcode` when you pass `method: 'POST'`, which keeps the data out of URLs and logs. `$client->barcodes->image()` returns a saved barcode's image, and `$client->art->createPng()` returns AI art as PNG bytes.
+
+## Webhooks
+
+`Qrdx\Webhook` checks that a delivery came from QRdx. It reads the `X-QRdx-Signature` header as QRdx's own check does and refuses timestamps more than five minutes from now. Pass it the raw body, before any JSON parsing. A handler in plain PHP:
+
+```php title="webhook.php"
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
+use Qrdx\Exception\InvalidSignatureException;
+use Qrdx\Webhook;
+
+$secret = (string) getenv('QRDX_WEBHOOK_SECRET'); // from $client->hooks->create()
+$payload = (string) file_get_contents('php://input');
+$header = $_SERVER['HTTP_X_QRDX_SIGNATURE'] ?? null;
+
+try {
+    $event = Webhook::constructEvent($payload, $header, $secret);
+} catch (InvalidSignatureException $e) {
+    http_response_code(400);
+    echo $e->getMessage();
+    exit;
+}
+
+error_log("{$event->type} {$event->id}"); // the payload is in $event->data
+http_response_code(204);
+```
+
+`Webhook::verify($payload, $header, $secret)` throws `InvalidSignatureException`, whose message says what was wrong, and `Webhook::isValid()` returns a bool instead. `tolerance:` changes the five minutes, and `Webhook::sign($payload, $secret)` makes a header for your own tests. [Webhooks](/docs/webhooks) describes the events.
+
+## Source
+
+The package lives in [`sdks/php`](https://github.com/qrdxinc/qrdx/tree/main/sdks/php) in the QRdx repository, under the MIT licence. Packagist installs it from [qrdxinc/qrdx-php](https://github.com/qrdxinc/qrdx-php), a read-only copy; report issues to the QRdx repository.
