@@ -351,7 +351,10 @@ final class MockApi implements ClientInterface
                 default => null,
             };
             if ($file === null) {
-                return $this->json($status, $this->api->example($content['application/json'] ?? null));
+                // POST /codes answers a list of codes with its "several" example
+                $several = $route['id'] === 'createCodes' && \is_array(end($this->calls)['body'] ?? null);
+
+                return $this->json($status, $this->api->example($content['application/json'] ?? null, $several ? 'several' : null));
             }
             $type = self::CONTENT_TYPES[$file] ?? throw new AssertionFailedError("No content type for $file");
             if (!isset($content[$type])) {

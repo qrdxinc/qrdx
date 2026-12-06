@@ -141,7 +141,7 @@ final class OperationsTest extends TestCase
         self::assertIsArray($example['data']);
         $first = $example['data'][0];
         self::assertIsArray($first);
-        $this->api->queue($this->api->json(201, ['data' => [$first, ['id' => 'cm5code0table0two0000001', ...$first, 'title' => 'Table 2']]]));
+        $this->api->queue($this->api->json(201, ['data' => [$first, [...$first, 'id' => 'cm5code0table0two0000001', 'title' => 'Table 2']]]));
         $codes = $client->codes->createMany($rows, minimal: true);
 
         self::assertCount(2, $codes);
