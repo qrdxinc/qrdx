@@ -24,7 +24,9 @@ def polygon_path(points: Sequence[Point]) -> str:
     if not points:
         return ""
     first, *rest = points
-    return f"M{fmt(first[0])} {fmt(first[1])}" + "".join(f"L{fmt(x)} {fmt(y)}" for x, y in rest) + "Z"
+    return (
+        f"M{fmt(first[0])} {fmt(first[1])}" + "".join(f"L{fmt(x)} {fmt(y)}" for x, y in rest) + "Z"
+    )
 
 
 def circle_path(cx: float, cy: float, r: float) -> str:
@@ -244,19 +246,43 @@ def pixel_tile_path(
     s = min(step, size / 4)
     points: list[Point] = []
     if open_corners[0]:
-        points += [(x0, y0 + 2 * s), (x0 + s, y0 + 2 * s), (x0 + s, y0 + s), (x0 + 2 * s, y0 + s), (x0 + 2 * s, y0)]
+        points += [
+            (x0, y0 + 2 * s),
+            (x0 + s, y0 + 2 * s),
+            (x0 + s, y0 + s),
+            (x0 + 2 * s, y0 + s),
+            (x0 + 2 * s, y0),
+        ]
     else:
         points.append((x0, y0))
     if open_corners[1]:
-        points += [(x1 - 2 * s, y0), (x1 - 2 * s, y0 + s), (x1 - s, y0 + s), (x1 - s, y0 + 2 * s), (x1, y0 + 2 * s)]
+        points += [
+            (x1 - 2 * s, y0),
+            (x1 - 2 * s, y0 + s),
+            (x1 - s, y0 + s),
+            (x1 - s, y0 + 2 * s),
+            (x1, y0 + 2 * s),
+        ]
     else:
         points.append((x1, y0))
     if open_corners[2]:
-        points += [(x1, y1 - 2 * s), (x1 - s, y1 - 2 * s), (x1 - s, y1 - s), (x1 - 2 * s, y1 - s), (x1 - 2 * s, y1)]
+        points += [
+            (x1, y1 - 2 * s),
+            (x1 - s, y1 - 2 * s),
+            (x1 - s, y1 - s),
+            (x1 - 2 * s, y1 - s),
+            (x1 - 2 * s, y1),
+        ]
     else:
         points.append((x1, y1))
     if open_corners[3]:
-        points += [(x0 + 2 * s, y1), (x0 + 2 * s, y1 - s), (x0 + s, y1 - s), (x0 + s, y1 - 2 * s), (x0, y1 - 2 * s)]
+        points += [
+            (x0 + 2 * s, y1),
+            (x0 + 2 * s, y1 - s),
+            (x0 + s, y1 - s),
+            (x0 + s, y1 - 2 * s),
+            (x0, y1 - 2 * s),
+        ]
     else:
         points.append((x0, y1))
     return polygon_path(points)

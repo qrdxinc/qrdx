@@ -7,6 +7,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from ._js import SCALE_DECIMALS, fmt, hash2
+from ._js import fmt as f
 from ._shapes import (
     PIXEL_STEP,
     Point,
@@ -170,7 +171,12 @@ def _module_shape(pattern: str, cx: float, cy: float, unit: float, x: int, y: in
         return circle_path(cx, cy, unit * (0.38 + 0.15 * hash2(x, y)))
     if pattern == "mosaic":
         h = (unit * (0.8 + 0.14 * hash2(x, y, 1))) / 2
-        corners: list[Point] = [(cx - h, cy - h), (cx + h, cy - h), (cx + h, cy + h), (cx - h, cy + h)]
+        corners: list[Point] = [
+            (cx - h, cy - h),
+            (cx + h, cy - h),
+            (cx + h, cy + h),
+            (cx - h, cy + h),
+        ]
         return polygon_path(rotate_points(corners, cx, cy, (hash2(x, y, 2) - 0.5) * 16))
     if pattern == "octagon":
         return polygon_path(regular_polygon(cx, cy, (unit * 0.48) / math.cos(math.pi / 8), 8, 22.5))
@@ -204,7 +210,9 @@ def _shaped_body_paths(
             cy = center_of(y)
             if is_alignment(x, y):
                 side = cell
-                solid.append(compact("M", cx - side / 2, " ", cy - side / 2, "h", side, "v", side, "h", -side, "z"))
+                solid.append(
+                    f"M{fmt(cx - side / 2)} {fmt(cy - side / 2)}h{fmt(side)}v{fmt(side)}h{fmt(-side)}z"
+                )
                 continue
             if style is None:
                 shapes.append(_module_shape(pattern, cx, cy, cell * scale, x, y))
@@ -221,7 +229,9 @@ def _shaped_body_paths(
                 not (south or west),
             )
             if pattern == "pixel":
-                shapes.append(pixel_tile_path(cx - h, cy - h, 2 * h, exposed, cell * scale * PIXEL_STEP))
+                shapes.append(
+                    pixel_tile_path(cx - h, cy - h, 2 * h, exposed, cell * scale * PIXEL_STEP)
+                )
             else:
                 tl, tr, br, bl = (
                     h * style.radius(corner) if is_open else 0
@@ -245,10 +255,30 @@ def _shaped_body_paths(
                 x1 = x0 + cell
                 y1 = y0 + cell
                 corners = (
-                    ((x - 1, y), (x, y - 1), (x - 1, y - 1), compact("M", x0, " ", y0, "h", r, "A", r, " ", r, " 0 0 0 ", x0, " ", y0 + r, "Z")),
-                    ((x + 1, y), (x, y - 1), (x + 1, y - 1), compact("M", x1, " ", y0, "v", r, "A", r, " ", r, " 0 0 0 ", x1 - r, " ", y0, "Z")),
-                    ((x + 1, y), (x, y + 1), (x + 1, y + 1), compact("M", x1, " ", y1, "h", -r, "A", r, " ", r, " 0 0 0 ", x1, " ", y1 - r, "Z")),
-                    ((x - 1, y), (x, y + 1), (x - 1, y + 1), compact("M", x0, " ", y1, "v", -r, "A", r, " ", r, " 0 0 0 ", x0 + r, " ", y1, "Z")),
+                    (
+                        (x - 1, y),
+                        (x, y - 1),
+                        (x - 1, y - 1),
+                        f"M{f(x0)} {f(y0)}h{f(r)}A{f(r)} {f(r)} 0 0 0 {f(x0)} {f(y0 + r)}Z",
+                    ),
+                    (
+                        (x + 1, y),
+                        (x, y - 1),
+                        (x + 1, y - 1),
+                        f"M{f(x1)} {f(y0)}v{f(r)}A{f(r)} {f(r)} 0 0 0 {f(x1 - r)} {f(y0)}Z",
+                    ),
+                    (
+                        (x + 1, y),
+                        (x, y + 1),
+                        (x + 1, y + 1),
+                        f"M{f(x1)} {f(y1)}h{f(-r)}A{f(r)} {f(r)} 0 0 0 {f(x1)} {f(y1 - r)}Z",
+                    ),
+                    (
+                        (x - 1, y),
+                        (x, y + 1),
+                        (x - 1, y + 1),
+                        f"M{f(x0)} {f(y1)}v{f(-r)}A{f(r)} {f(r)} 0 0 0 {f(x0 + r)} {f(y1)}Z",
+                    ),
                 )
                 for side, end, diagonal, whole in corners:
                     if dark(*side) and dark(*end) and dark(*diagonal):
@@ -298,23 +328,16 @@ def data_modules(
                 continue
             shape = _simple_module(pattern, x, y, cx, cy, pixel_size, radius)
             if scale != 1:
-                shape = el(
-                    "g",
-                    (
-                        "transform",
-                        compact(
-                            "translate(", cx, ",", cy, ") scale(", fmt(scale, SCALE_DECIMALS),
-                            ") translate(", -cx, ",", -cy, ")",
-                        ),
-                    ),
-                    children=[shape],
-                )
+                transform = f"translate({f(cx)},{f(cy)}) scale({f(scale, SCALE_DECIMALS)}) translate({f(-cx)},{f(-cy)})"
+                shape = el("g", ("transform", transform), children=[shape])
             shapes_out.append(shape)
     return shapes_out
 
 
 def _circle(cx: float, cy: float, r: float) -> Node:
-    return el("circle", ("cx", fmt(cx)), ("cy", fmt(cy)), ("r", fmt(r)), ("transform", _rotate(0, cx, cy)))
+    return el(
+        "circle", ("cx", fmt(cx)), ("cy", fmt(cy)), ("r", fmt(r)), ("transform", _rotate(0, cx, cy))
+    )
 
 
 def _simple_module(
@@ -327,7 +350,10 @@ def _simple_module(
         side = pixel_size * 0.714_286
         return el(
             "path",
-            ("d", compact("M ", cx - half, " ", cy - half, "v ", side, "h ", side, "v -", side, "z")),
+            (
+                "d",
+                compact("M ", cx - half, " ", cy - half, "v ", side, "h ", side, "v -", side, "z"),
+            ),
             ("transform", _rotate(45 if pattern == "diamond" else 0, cx, cy)),
         )
     if pattern == "circle-mixed":
@@ -337,18 +363,11 @@ def _simple_module(
         half_width = pixel_size * 0.5
         half_height = pixel_size * 0.357_143
         side = pixel_size * 0.714_286
-        return el(
-            "path",
-            (
-                "d",
-                compact(
-                    "M ", cx - half_width, " ", cy - half_height, "v ", side, "h ", half_width,
-                    "a ", half_width * 0.5, " ", half_width * 0.5, ", 0, 0, 0, 0 -", side,
-                    "h -", half_width, "v -", side, "z",
-                ),
-            ),
-            ("transform", _rotate(0 if (x + y) % 2 == 0 else 90, cx, cy)),
+        d = (
+            f"M {f(cx - half_width)} {f(cy - half_height)}v {f(side)}h {f(half_width)}"
+            f"a {f(half_width * 0.5)} {f(half_width * 0.5)}, 0, 0, 0, 0 -{f(side)}h -{f(half_width)}v -{f(side)}z"
         )
+        return el("path", ("d", d), ("transform", _rotate(0 if (x + y) % 2 == 0 else 90, cx, cy)))
     if pattern == "rounded":
         half = pixel_size * 0.5
         corner = pixel_size * 0.2
@@ -374,15 +393,9 @@ def _simple_module(
         )
     if pattern == "vertical-line":
         line_height = pixel_size * 0.714_286
-        return el(
-            "path",
-            (
-                "d",
-                compact(
-                    "M ", cx - pixel_size * 0.5, " ", cy - line_height * 0.5, "v ", line_height,
-                    "h ", pixel_size, "v -", line_height, "z",
-                ),
-            ),
-            ("transform", _rotate(90, cx, cy)),
+        d = (
+            f"M {f(cx - pixel_size * 0.5)} {f(cy - line_height * 0.5)}v {f(line_height)}"
+            f"h {f(pixel_size)}v -{f(line_height)}z"
         )
+        return el("path", ("d", d), ("transform", _rotate(90, cx, cy)))
     return _circle(cx, cy, radius)

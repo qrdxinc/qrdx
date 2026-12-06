@@ -73,10 +73,14 @@ def verify(
         raise InvalidSignatureError(f"{SIGNATURE_HEADER} has no timestamp") from None
     current = time.time() if now is None else now
     if not timestamp or abs(current - timestamp) > tolerance:
-        raise InvalidSignatureError("the timestamp is outside the tolerance (check the server's clock)")
+        raise InvalidSignatureError(
+            "the timestamp is outside the tolerance (check the server's clock)"
+        )
     received = parts.get("v1", "")
     if not hmac.compare_digest(received, signature(payload, secret, timestamp)):
-        raise InvalidSignatureError("the signature doesn't match (hash the raw body, with the current secret)")
+        raise InvalidSignatureError(
+            "the signature doesn't match (hash the raw body, with the current secret)"
+        )
 
 
 def is_valid(

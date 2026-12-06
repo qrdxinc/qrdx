@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 
+from ._js import fmt as f
 from ._js import round_to
 from ._shapes import (
     Radii,
@@ -26,7 +27,9 @@ def _outer_index(corner: str) -> int:
 def _facing_radii(corner: str, round_: float, sharp: float, inner: bool) -> Radii:
     outer = _outer_index(corner)
     opposite = (outer + 2) % 4
-    tl, tr, br, bl = (sharp if i == outer or (inner and i == opposite) else round_ for i in range(4))
+    tl, tr, br, bl = (
+        sharp if i == outer or (inner and i == opposite) else round_ for i in range(4)
+    )
     return (tl, tr, br, bl)
 
 
@@ -42,7 +45,11 @@ def _leaf(x: float, y: float, size: float, corner: str, reverse: bool = False) -
     m = size / 7
 
     def radii(round_: float) -> Radii:
-        return _facing_radii(corner, 0, round_, True) if reverse else _facing_radii(corner, round_, 0, True)
+        return (
+            _facing_radii(corner, 0, round_, True)
+            if reverse
+            else _facing_radii(corner, round_, 0, True)
+        )
 
     return rounded_rect_path(x, y, size, size, radii(2.5 * m)) + rounded_rect_path(
         x + m, y + m, 5 * m, 5 * m, radii(1.5 * m)
@@ -51,9 +58,9 @@ def _leaf(x: float, y: float, size: float, corner: str, reverse: bool = False) -
 
 def _drop(x: float, y: float, size: float, corner: str) -> str:
     m = size / 7
-    return rounded_rect_path(x, y, size, size, _facing_radii(corner, 2.6 * m, 0, False)) + rounded_rect_path(
-        x + m, y + m, 5 * m, 5 * m, _facing_radii(corner, 1.6 * m, 0, False)
-    )
+    return rounded_rect_path(
+        x, y, size, size, _facing_radii(corner, 2.6 * m, 0, False)
+    ) + rounded_rect_path(x + m, y + m, 5 * m, 5 * m, _facing_radii(corner, 1.6 * m, 0, False))
 
 
 def _squircle(x: float, y: float, size: float) -> str:
@@ -68,7 +75,9 @@ def _squircle(x: float, y: float, size: float) -> str:
 def _cushion(x: float, y: float, size: float) -> str:
     m = size / 7
     pinch = 0.12 * m
-    return cushion_path(x, y, size, 1.4 * m, pinch) + cushion_path(x + m, y + m, 5 * m, 0.7 * m, pinch)
+    return cushion_path(x, y, size, 1.4 * m, pinch) + cushion_path(
+        x + m, y + m, 5 * m, 0.7 * m, pinch
+    )
 
 
 def _shield(x: float, y: float, size: float) -> str:
@@ -80,7 +89,9 @@ def _shield(x: float, y: float, size: float) -> str:
 
 def _petal(x: float, y: float, size: float, corner: str) -> str:
     m = size / 7
-    return rounded_rect_path(x, y, size, size, _facing_radii(corner, 0.5 * m, 2.5 * m, False)) + rounded_rect_path(
+    return rounded_rect_path(
+        x, y, size, size, _facing_radii(corner, 0.5 * m, 2.5 * m, False)
+    ) + rounded_rect_path(
         x + m, y + m, 5 * m, 5 * m, _facing_radii(corner, 0.25 * m, 1.5 * m, False)
     )
 
@@ -91,7 +102,9 @@ def _round_hole(x: float, y: float, m: float) -> str:
 
 def _porthole(x: float, y: float, size: float) -> str:
     m = size / 7
-    outline = polygon_path(superellipse_points(x + size / 2, y + size / 2, 3.5 * m, 3.5 * m, 2.75, 96))
+    outline = polygon_path(
+        superellipse_points(x + size / 2, y + size / 2, 3.5 * m, 3.5 * m, 2.75, 96)
+    )
     return outline + notched_rect_path(x + m, y + m, 5 * m, 5 * m, 0.52 * m)
 
 
@@ -113,7 +126,10 @@ CornerStyle = tuple[str, float]
 
 
 def _corners_path(
-    x: float, y: float, size: float, corners: tuple[CornerStyle, CornerStyle, CornerStyle, CornerStyle]
+    x: float,
+    y: float,
+    size: float,
+    corners: tuple[CornerStyle, CornerStyle, CornerStyle, CornerStyle],
 ) -> str:
     tl, tr, br, bl = corners
 
@@ -138,7 +154,9 @@ def _corners_path(
     )
 
 
-def _ring_corners(m: float, is_round: list[bool]) -> tuple[
+def _ring_corners(
+    m: float, is_round: list[bool]
+) -> tuple[
     tuple[CornerStyle, CornerStyle, CornerStyle, CornerStyle],
     tuple[CornerStyle, CornerStyle, CornerStyle, CornerStyle],
 ]:
@@ -152,7 +170,9 @@ def _bud(x: float, y: float, size: float, corner: str) -> str:
     outer = _outer_index(corner)
     opposite = (outer + 2) % 4
     outer_corners, inner_corners = _ring_corners(m, [i in (outer, opposite) for i in range(4)])
-    return _corners_path(x, y, size, outer_corners) + _corners_path(x + m, y + m, 5 * m, inner_corners)
+    return _corners_path(x, y, size, outer_corners) + _corners_path(
+        x + m, y + m, 5 * m, inner_corners
+    )
 
 
 def _bowl(x: float, y: float, size: float) -> str:
@@ -164,8 +184,8 @@ def _bowl(x: float, y: float, size: float) -> str:
 
 def _square(x: float, y: float, size: float) -> str:
     m = size / 7
-    return compact("M ", x, " ", y, "v ", size, "h ", size, "v -", size, "z") + compact(
-        "M ", x + m, " ", y + m, "h ", 5 * m, "v ", 5 * m, "h -", 5 * m, "z"
+    return f"M {f(x)} {f(y)}v {f(size)}h {f(size)}v -{f(size)}z" + (
+        f"M {f(x + m)} {f(y + m)}h {f(5 * m)}v {f(5 * m)}h -{f(5 * m)}z"
     )
 
 
@@ -336,58 +356,51 @@ def _gear(x: float, y: float, size: float) -> str:
     return "".join(parts)
 
 
-def _legacy(size: float) -> tuple[float, float]:
-    """The diya, message and pointy frames span 5..75 of an 80-unit box."""
-    return size / 70, 5.0
-
-
 def _diya(x: float, y: float, size: float) -> str:
-    s, _ = _legacy(size)
+    s = size / 70
 
-    def t(coord: float, offset: float) -> float:
-        return (coord - 5) * s + offset
+    def t(coord: float, offset: float) -> str:
+        return f((coord - 5) * s + offset)
 
-    return compact(
-        "M ", t(5, x), " ", t(30, y), "v ", 20 * s, "a ", 25 * s, " ", 25 * s, ", 0, 0, 0, ",
-        25 * s, " ", 25 * s, "h ", 45 * s, "v -", 45 * s, "a ", 25 * s, " ", 25 * s,
-        ", 0, 0, 0, -", 25 * s, " -", 25 * s, "h -", 20 * s, "H ", t(5, x), "zM ", t(30, x), " ",
-        t(15, y), "h ", 20 * s, "a ", 15 * s, " ", 15 * s, ", 0, 0, 1, ", 15 * s, " ", 15 * s,
-        "v ", 35 * s, "h -", 35 * s, "a ", 15 * s, " ", 15 * s, ", 0, 0, 1, -", 15 * s, " -",
-        15 * s, "v -", 35 * s, "z",
+    return (
+        f"M {t(5, x)} {t(30, y)}v {f(20 * s)}a {f(25 * s)} {f(25 * s)}, 0, 0, 0, {f(25 * s)} {f(25 * s)}"
+        f"h {f(45 * s)}v -{f(45 * s)}a {f(25 * s)} {f(25 * s)}, 0, 0, 0, -{f(25 * s)} -{f(25 * s)}"
+        f"h -{f(20 * s)}H {t(5, x)}zM {t(30, x)} {t(15, y)}h {f(20 * s)}"
+        f"a {f(15 * s)} {f(15 * s)}, 0, 0, 1, {f(15 * s)} {f(15 * s)}v {f(35 * s)}h -{f(35 * s)}"
+        f"a {f(15 * s)} {f(15 * s)}, 0, 0, 1, -{f(15 * s)} -{f(15 * s)}v -{f(35 * s)}z"
     )
 
 
 def _message(x: float, y: float, size: float) -> str:
-    s, _ = _legacy(size)
+    s = size / 70
 
-    def t(coord: float, offset: float) -> float:
-        return (coord - 5) * s + offset
+    def t(coord: float, offset: float) -> str:
+        return f((coord - 5) * s + offset)
 
-    return compact(
-        "M ", t(5, x), " ", t(40, y), "a ", 35 * s, " ", 35 * s, ", 0, 0, 0, ", 35 * s, " ",
-        35 * s, "h ", 30 * s, "a ", 5 * s, " ", 5 * s, ", 0, 0, 0, ", 5 * s, " -", 5 * s,
-        "v -", 30 * s, "a ", 35 * s, " ", 35 * s, ", 0, 0, 0, -", 35 * s, " -", 35 * s,
-        "a ", 35 * s, " ", 35 * s, ", 0, 0, 0, -", 35 * s, " ", 35 * s, "zM ", t(40, x), " ",
-        t(15, y), "a ", 25 * s, " ", 25 * s, ", 0, 0, 1, ", 25 * s, " ", 25 * s, "v ", 25 * s,
-        "h -", 25 * s, "a ", 25 * s, " ", 25 * s, ", 0, 0, 1, -", 25 * s, " -", 25 * s,
-        "a ", 25 * s, " ", 25 * s, ", 0, 0, 1, ", 25 * s, " -", 25 * s, "z",
+    return (
+        f"M {t(5, x)} {t(40, y)}a {f(35 * s)} {f(35 * s)}, 0, 0, 0, {f(35 * s)} {f(35 * s)}"
+        f"h {f(30 * s)}a {f(5 * s)} {f(5 * s)}, 0, 0, 0, {f(5 * s)} -{f(5 * s)}v -{f(30 * s)}"
+        f"a {f(35 * s)} {f(35 * s)}, 0, 0, 0, -{f(35 * s)} -{f(35 * s)}"
+        f"a {f(35 * s)} {f(35 * s)}, 0, 0, 0, -{f(35 * s)} {f(35 * s)}zM {t(40, x)} {t(15, y)}"
+        f"a {f(25 * s)} {f(25 * s)}, 0, 0, 1, {f(25 * s)} {f(25 * s)}v {f(25 * s)}h -{f(25 * s)}"
+        f"a {f(25 * s)} {f(25 * s)}, 0, 0, 1, -{f(25 * s)} -{f(25 * s)}"
+        f"a {f(25 * s)} {f(25 * s)}, 0, 0, 1, {f(25 * s)} -{f(25 * s)}z"
     )
 
 
 def _pointy(x: float, y: float, size: float) -> str:
-    s, _ = _legacy(size)
+    s = size / 70
 
-    def t(coord: float, offset: float) -> float:
-        return (coord - 5) * s + offset
+    def t(coord: float, offset: float) -> str:
+        return f((coord - 5) * s + offset)
 
-    return compact(
-        "M ", t(5, x), " ", t(30, y), "v ", 20 * s, "a ", 25 * s, " ", 25 * s, ", 0, 0, 0, ",
-        25 * s, " ", 25 * s, "h ", 45 * s, "v -", 45 * s, "a ", 25 * s, " ", 25 * s,
-        ", 0, 0, 0, -", 25 * s, " -", 25 * s, "h -", 20 * s, "a ", 25 * s, " ", 25 * s,
-        ", 0, 0, 0, -", 25 * s, " ", 25 * s, "M ", t(30, x), " ", t(15, y), "h ", 20 * s,
-        "a ", 15 * s, " ", 15 * s, ", 0, 0, 1, ", 15 * s, " ", 15 * s, "v ", 35 * s, "h -",
-        35 * s, "a ", 15 * s, " ", 15 * s, ", 0, 0, 1, -", 15 * s, " -", 15 * s, "v -", 20 * s,
-        "a ", 15 * s, " ", 15 * s, ", 0, 0, 1, ", 15 * s, " -", 15 * s, "z",
+    return (
+        f"M {t(5, x)} {t(30, y)}v {f(20 * s)}a {f(25 * s)} {f(25 * s)}, 0, 0, 0, {f(25 * s)} {f(25 * s)}"
+        f"h {f(45 * s)}v -{f(45 * s)}a {f(25 * s)} {f(25 * s)}, 0, 0, 0, -{f(25 * s)} -{f(25 * s)}"
+        f"h -{f(20 * s)}a {f(25 * s)} {f(25 * s)}, 0, 0, 0, -{f(25 * s)} {f(25 * s)}"
+        f"M {t(30, x)} {t(15, y)}h {f(20 * s)}a {f(15 * s)} {f(15 * s)}, 0, 0, 1, {f(15 * s)} {f(15 * s)}"
+        f"v {f(35 * s)}h -{f(35 * s)}a {f(15 * s)} {f(15 * s)}, 0, 0, 1, -{f(15 * s)} -{f(15 * s)}"
+        f"v -{f(20 * s)}a {f(15 * s)} {f(15 * s)}, 0, 0, 1, {f(15 * s)} -{f(15 * s)}z"
     )
 
 

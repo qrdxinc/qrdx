@@ -15,11 +15,16 @@ CORPUS = Path(__file__).resolve().parents[2] / "conformance"
 
 @cache
 def manifest() -> dict[str, Any]:
-    return cast("dict[str, Any]", json.loads((CORPUS / "manifest.json").read_text(encoding="utf-8")))
+    return cast(
+        "dict[str, Any]", json.loads((CORPUS / "manifest.json").read_text(encoding="utf-8"))
+    )
 
 
 def case(case_id: str) -> dict[str, Any]:
-    return cast("dict[str, Any]", json.loads((CORPUS / "cases" / f"{case_id}.json").read_text(encoding="utf-8")))
+    return cast(
+        "dict[str, Any]",
+        json.loads((CORPUS / "cases" / f"{case_id}.json").read_text(encoding="utf-8")),
+    )
 
 
 def case_ids(tier: str | None = None) -> list[str]:
@@ -38,6 +43,7 @@ def _escape(value: str) -> str:
 def normalize_svg(svg: str) -> str:
     document = minidom.parseString(svg)
     root = document.documentElement
+    assert root is not None
     renames: dict[str, str] = {}
 
     def collect(node: minidom.Element) -> None:
@@ -89,7 +95,9 @@ def decode_png(data: bytes) -> tuple[int, int, bytes]:
         if kind == b"IHDR":
             width, height, depth, color_type, _, _, interlace = struct.unpack(">IIBBBBB", body)
             if depth != 8 or interlace != 0 or color_type not in (2, 6):
-                raise ValueError(f"unsupported PNG: depth {depth}, colour type {color_type}, interlace {interlace}")
+                raise ValueError(
+                    f"unsupported PNG: depth {depth}, colour type {color_type}, interlace {interlace}"
+                )
         elif kind == b"IDAT":
             idat += body
     channels = 4 if color_type == 6 else 3

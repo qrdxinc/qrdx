@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 
 def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
-    from test_conformance import LEVELS  # noqa: PLC0415
+    from test_conformance import LEVELS
 
     if LEVELS:
         parts = ", ".join(f"{count} {level}" for level, count in sorted(LEVELS.items()))

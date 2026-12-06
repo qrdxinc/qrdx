@@ -38,14 +38,13 @@ class Request(Generic[T]):
     method: str
     path: str
     parse: Callable[[httpx.Response], T]
-    params: dict[str, Any] = field(default_factory=lambda: {})
+    params: dict[str, Any] = field(default_factory=dict[str, Any])
     json: Any = None
-    headers: dict[str, str] = field(default_factory=lambda: {})
+    headers: dict[str, str] = field(default_factory=dict[str, str])
     auth: str = "required"  # "required", "optional" or "none"
     # Whether a 5xx or a dropped connection may be retried (a 429 always may)
     retry_safe: bool = True
     timeout: float | None = None
-
 
 
 def request(
@@ -103,7 +102,7 @@ class Page(Generic[T]):
     def has_more(self) -> bool:
         return self.offset + len(self.data) < self.total
 
-    def __iter__(self):  # type: ignore[override]  # noqa: ANN204
+    def __iter__(self):  # type: ignore[override]
         return iter(self.data)
 
     def __len__(self) -> int:
@@ -154,11 +153,17 @@ class Config:
         url = (base_url or os.environ.get("QRDX_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
         if max_retries < 0:
             raise ValueError("max_retries must be 0 or more")
-        agent = f"qrdx-python/{VERSION} httpx/{httpx.__version__} python/{platform.python_version()}"
-        return Config(key, url, timeout, max_retries, max_retry_wait, {"User-Agent": agent, **(headers or {})})
+        agent = (
+            f"qrdx-python/{VERSION} httpx/{httpx.__version__} python/{platform.python_version()}"
+        )
+        return Config(
+            key, url, timeout, max_retries, max_retry_wait, {"User-Agent": agent, **(headers or {})}
+        )
 
 
-def build(config: Config, request: Request[Any]) -> tuple[str, str, dict[str, str], dict[str, Any], Any]:
+def build(
+    config: Config, request: Request[Any]
+) -> tuple[str, str, dict[str, str], dict[str, Any], Any]:
     """Method, URL, headers, params and JSON body for ``request``."""
     headers = {**config.headers, **request.headers}
     if request.auth != "none":
@@ -232,11 +237,13 @@ def error_for(response: httpx.Response) -> errors.APIError:
 RETRY_STATUSES = (500, 502, 503, 504)
 
 
-def retry_delay(config: Config, request: Request[Any], attempt: int, response: httpx.Response | None) -> float | None:
+def retry_delay(
+    config: Config, request: Request[Any], attempt: int, response: httpx.Response | None
+) -> float | None:
     """Seconds to wait before retrying, or None to stop."""
     if attempt >= config.max_retries:
         return None
-    backoff = min(1.0 * 2**attempt, 8.0) * (1 + random.random() * 0.25)  # noqa: S311
+    backoff = min(1.0 * 2**attempt, 8.0) * (1 + random.random() * 0.25)
     if response is None:
         return backoff if request.retry_safe else None
     if response.status_code == 429:

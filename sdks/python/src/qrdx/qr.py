@@ -30,7 +30,9 @@ class QR:
     (2, 'H')
     """
 
-    def __init__(self, value: str, design: Mapping[str, Any] | None = None, /, **props: Any) -> None:
+    def __init__(
+        self, value: str, design: Mapping[str, Any] | None = None, /, **props: Any
+    ) -> None:
         if not isinstance(value, str):  # pyright: ignore[reportUnnecessaryIsInstance]
             raise TypeError(f"value must be a string, not {type(value).__name__}")
         self._value = value

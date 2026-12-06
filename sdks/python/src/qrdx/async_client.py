@@ -95,7 +95,9 @@ class AsyncClient:
         attempt = 0
         while True:
             try:
-                response = await self._http.request(method, url, headers=headers, params=params, json=body, timeout=timeout)
+                response = await self._http.request(
+                    method, url, headers=headers, params=params, json=body, timeout=timeout
+                )
             except httpx.TransportError as error:
                 delay = retry_delay(self._config, request, attempt, None)
                 if delay is None:
@@ -115,7 +117,7 @@ class AsyncClient:
         design: Mapping[str, Any] | None = None,
         /,
         *,
-        format: QRImageFormat = "svg",  # noqa: A002
+        format: QRImageFormat = "svg",
         item: str | None = None,
         frame: str | None = None,
         frame_text: str | None = None,
@@ -193,7 +195,9 @@ class AsyncCodes(_Resource):
         """One page of codes (``GET /codes``): ``status`` is active (default), archived or all."""
         return await self._send(_api.list_codes(status, q, limit, offset))
 
-    async def iter(self, *, status: str | None = None, q: str | None = None, page_size: int = 100) -> AsyncIterator[Code]:
+    async def iter(
+        self, *, status: str | None = None, q: str | None = None, page_size: int = 100
+    ) -> AsyncIterator[Code]:
         """Every code, page by page."""
         offset = 0
         while True:
@@ -220,7 +224,11 @@ class AsyncCodes(_Resource):
         Each call sends an ``Idempotency-Key`` (``idempotency_key``, or a new
         UUID), so a retry after a timeout returns the code the first try made.
         """
-        return await self._send(_api.create_code(destination_url, title, style, domain_id, slug, idempotency_key, minimal))
+        return await self._send(
+            _api.create_code(
+                destination_url, title, style, domain_id, slug, idempotency_key, minimal
+            )
+        )
 
     async def create_many(
         self,
@@ -251,7 +259,7 @@ class AsyncCodes(_Resource):
         precise_location: bool = UNSET,
     ) -> Code:
         """Changes a code (``PATCH /codes/{id}``): only the fields you pass are sent."""
-        fields = _api._fields(  # pyright: ignore[reportPrivateUsage]
+        fields = _api.fields(
             destinationUrl=destination_url,
             title=title,
             style=style,
@@ -272,7 +280,7 @@ class AsyncCodes(_Resource):
         self,
         code_id: str,
         *,
-        range: ScanRange | None = None,  # noqa: A002
+        range: ScanRange | None = None,
         limit: int | None = None,
         before: str | None = None,
     ) -> ScanAnalytics:
@@ -280,7 +288,7 @@ class AsyncCodes(_Resource):
         return await self._send(_api.code_scans(code_id, range, limit, before))
 
     async def iter_scan_events(
-        self, code_id: str, *, range: ScanRange | None = None, page_size: int = 500  # noqa: A002
+        self, code_id: str, *, range: ScanRange | None = None, page_size: int = 500
     ) -> AsyncIterator[ScanEvent]:
         """Every individual scan in the range, newest first, following ``nextBefore``."""
         before: str | None = None
@@ -318,7 +326,7 @@ class AsyncConversions(_Resource):
         name: str | None = None,
         value: float | str | None = None,
         currency: str | None = None,
-        id: str | None = None,  # noqa: A002
+        id: str | None = None,
         metadata: Mapping[str, Any] | None = None,
     ) -> Conversion:
         """Reports a conversion (``POST /conversions``) by the scan's ``sid`` or the code id as ``code``.
@@ -326,7 +334,9 @@ class AsyncConversions(_Resource):
         With your own ``id`` (an order id), a repeat is ignored and answered
         with ``duplicate: true``, so the call is retried on a server error.
         """
-        return await self._send(_api.create_conversion(sid, code, name, value, currency, id, metadata))
+        return await self._send(
+            _api.create_conversion(sid, code, name, value, currency, id, metadata)
+        )
 
 
 class AsyncHooks(_Resource):
@@ -365,10 +375,10 @@ class AsyncBarcodes(_Resource):
 
     async def render(
         self,
-        format: BarcodeFormat,  # noqa: A002
+        format: BarcodeFormat,
         data: str,
         *,
-        type: BarcodeImageType | None = None,  # noqa: A002
+        type: BarcodeImageType | None = None,
         fg: str | None = None,
         bg: str | None = None,
         scale: int | None = None,
@@ -381,7 +391,9 @@ class AsyncBarcodes(_Resource):
         """A barcode image, no key needed: ``GET /barcode``, or ``POST /barcode`` with
         ``method="POST"``, which keeps ``data`` out of URLs and logs (and isn't cached)."""
         return await self._send(
-            _api.render_barcode(format, data, type, fg, bg, scale, height, quiet_zone, text, rotate, method)
+            _api.render_barcode(
+                format, data, type, fg, bg, scale, height, quiet_zone, text, rotate, method
+            )
         )
 
     async def list(
@@ -389,7 +401,7 @@ class AsyncBarcodes(_Resource):
         *,
         status: str | None = None,
         q: str | None = None,
-        format: BarcodeFormat | None = None,  # noqa: A002
+        format: BarcodeFormat | None = None,
         folder_id: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -402,14 +414,21 @@ class AsyncBarcodes(_Resource):
         *,
         status: str | None = None,
         q: str | None = None,
-        format: BarcodeFormat | None = None,  # noqa: A002
+        format: BarcodeFormat | None = None,
         folder_id: str | None = None,
         page_size: int = 100,
     ) -> AsyncIterator[Barcode]:
         """Every saved barcode, page by page."""
         offset = 0
         while True:
-            page = await self.list(status=status, q=q, format=format, folder_id=folder_id, limit=page_size, offset=offset)
+            page = await self.list(
+                status=status,
+                q=q,
+                format=format,
+                folder_id=folder_id,
+                limit=page_size,
+                offset=offset,
+            )
             for item in page.data:
                 yield item
             if not page.data or not page.has_more:
@@ -418,7 +437,7 @@ class AsyncBarcodes(_Resource):
 
     async def create(
         self,
-        format: BarcodeFormat,  # noqa: A002
+        format: BarcodeFormat,
         value: str,
         *,
         title: str | None = UNSET,
@@ -435,19 +454,23 @@ class AsyncBarcodes(_Resource):
         barcode_id: str,
         *,
         title: str | None = UNSET,
-        format: BarcodeFormat = UNSET,  # noqa: A002
+        format: BarcodeFormat = UNSET,
         value: str = UNSET,
         options: Mapping[str, Any] = UNSET,
         folder_id: str | None = UNSET,
     ) -> Barcode:
-        fields = _api._fields(title=title, format=format, value=value, options=options, folderId=folder_id)  # pyright: ignore[reportPrivateUsage]
+        fields = _api.fields(
+            title=title, format=format, value=value, options=options, folderId=folder_id
+        )  # pyright: ignore[reportPrivateUsage]
         return await self._send(_api.update_barcode(barcode_id, fields))
 
     async def delete(self, barcode_id: str) -> Deleted:
         """Moves a saved barcode to the trash."""
         return await self._send(_api.delete_barcode(barcode_id))
 
-    async def image(self, barcode_id: str, *, type: BarcodeImageType | None = None, scale: int | None = None) -> Image:  # noqa: A002
+    async def image(
+        self, barcode_id: str, *, type: BarcodeImageType | None = None, scale: int | None = None
+    ) -> Image:
         """A saved barcode's image (``GET /barcodes/{id}/image``)."""
         return await self._send(_api.barcode_image(barcode_id, type, scale))
 
@@ -458,7 +481,7 @@ class AsyncCommunity(_Resource):
     async def list(
         self,
         *,
-        type: CommunityItemType | None = None,  # noqa: A002
+        type: CommunityItemType | None = None,
         q: str | None = None,
         tag: str | None = None,
         limit: int | None = None,
@@ -469,7 +492,7 @@ class AsyncCommunity(_Resource):
     async def iter(
         self,
         *,
-        type: CommunityItemType | None = None,  # noqa: A002
+        type: CommunityItemType | None = None,
         q: str | None = None,
         tag: str | None = None,
         page_size: int = 50,

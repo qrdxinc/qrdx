@@ -18,8 +18,8 @@ AttrValue = str | float | None
 @dataclass
 class Node:
     tag: str
-    attrs: list[tuple[str, AttrValue]] = field(default_factory=lambda: [])
-    children: list[Node] = field(default_factory=lambda: [])
+    attrs: list[tuple[str, AttrValue]] = field(default_factory=list[tuple[str, AttrValue]])
+    children: list[Node] = field(default_factory=list["Node"])
 
 
 def el(tag: str, *attrs: tuple[str, AttrValue], children: Iterable[Node | None] = ()) -> Node:

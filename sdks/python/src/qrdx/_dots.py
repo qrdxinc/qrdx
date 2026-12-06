@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 from ._js import fmt
+from ._js import fmt as f
 from ._shapes import (
     circle_path,
     compact,
@@ -155,35 +156,28 @@ def corner_dot(cx: float, cy: float, radius: float, pattern: str, corner: str) -
         def ty(coord: float) -> float:
             return (coord - 40) * s + cy
 
-        start = ("M ", tx(25), " ", ty(_TOP))
+        a, b, c = f(_A * s), f(_B * s), f(_C * s)
+        start = f"M {f(tx(25))} {f(ty(_TOP))}"
         if pattern == "diya-reverse":
-            d = compact(
-                *start, "v ", _C * s, "h ", _C * s, "a ", _A * s, " ", _A * s, ", 0, 0, 0, ",
-                _A * s, " -", _A * s, "v -", _C * s, "h -", _C * s, "a ", _A * s, " ", _A * s,
-                ", 0, 0, 0, -", _A * s, " ", _A * s, "z",
-            )
+            d = f"{start}v {c}h {c}a {a} {a}, 0, 0, 0, {a} -{a}v -{c}h -{c}a {a} {a}, 0, 0, 0, -{a} {a}z"
         else:
-            body = (
-                *start, "v ", _B * s, "a ", _A * s, " ", _A * s, ", 0, 0, 0, ", _A * s, " ",
-                _A * s, "h ", _C * s, "v -", _C * s, "a ", _A * s, " ", _A * s, ", 0, 0, 0, -",
-                _A * s, " -", _A * s, "h -", _B * s,
-            )
+            body = f"{start}v {b}a {a} {a}, 0, 0, 0, {a} {a}h {c}v -{c}a {a} {a}, 0, 0, 0, -{a} -{a}h -{b}"
             if pattern == "diya":
-                d = compact(*body, "H ", tx(25), "z")
+                d = f"{body}H {f(tx(25))}z"
             else:
-                d = compact(*body, "a ", _A * s, " ", _A * s, ", 0, 0, 0, -", _A * s, " ", _A * s)
+                d = f"{body}a {a} {a}, 0, 0, 0, -{a} {a}"
         angle = -180 if pattern == "message-reverse" else 0
         return el("path", ("clip-rule", "evenodd"), ("d", d), ("transform", _rotate(angle, cx, cy)))
 
     if pattern == "rounded-triangle":
         s = size / 21
-        e = 12.857_142_857_142_856 * s
-        f = 4.285_714_285_714_286 * s
-        d = compact(
-            "M ", (33.571_428_571_428_57 - 40) * s + cx, " ", (29.285_714_285_714_285 - 40) * s + cy,
-            "h ", e, "c ", f, " 0 ", f, " ", f, " ", f, " ", f, "v ", e, "c 0 ", f, " -", f, " ",
-            f, " -", f, " ", f, "h -", e, "c -", f, " 0 -", f, " -", f, " -", f, " -", f, "v -",
-            e, "c 0 -", f, " ", f, " -", f, " ", f, " -", f, "z",
+        e = f(12.857_142_857_142_856 * s)
+        g = f(4.285_714_285_714_286 * s)
+        x0 = f((33.571_428_571_428_57 - 40) * s + cx)
+        y0 = f((29.285_714_285_714_285 - 40) * s + cy)
+        d = (
+            f"M {x0} {y0}h {e}c {g} 0 {g} {g} {g} {g}v {e}c 0 {g} -{g} {g} -{g} {g}"
+            f"h -{e}c -{g} 0 -{g} -{g} -{g} -{g}v -{e}c 0 -{g} {g} -{g} {g} -{g}z"
         )
         return el("path", ("d", d), ("transform", _rotate(45, cx, cy)))
 

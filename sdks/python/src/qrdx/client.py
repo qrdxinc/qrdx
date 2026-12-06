@@ -95,7 +95,9 @@ class Client:
         attempt = 0
         while True:
             try:
-                response = self._http.request(method, url, headers=headers, params=params, json=body, timeout=timeout)
+                response = self._http.request(
+                    method, url, headers=headers, params=params, json=body, timeout=timeout
+                )
             except httpx.TransportError as error:
                 delay = retry_delay(self._config, request, attempt, None)
                 if delay is None:
@@ -115,7 +117,7 @@ class Client:
         design: Mapping[str, Any] | None = None,
         /,
         *,
-        format: QRImageFormat = "svg",  # noqa: A002
+        format: QRImageFormat = "svg",
         item: str | None = None,
         frame: str | None = None,
         frame_text: str | None = None,
@@ -193,7 +195,9 @@ class Codes(_Resource):
         """One page of codes (``GET /codes``): ``status`` is active (default), archived or all."""
         return self._send(_api.list_codes(status, q, limit, offset))
 
-    def iter(self, *, status: str | None = None, q: str | None = None, page_size: int = 100) -> Iterator[Code]:
+    def iter(
+        self, *, status: str | None = None, q: str | None = None, page_size: int = 100
+    ) -> Iterator[Code]:
         """Every code, page by page."""
         offset = 0
         while True:
@@ -219,7 +223,11 @@ class Codes(_Resource):
         Each call sends an ``Idempotency-Key`` (``idempotency_key``, or a new
         UUID), so a retry after a timeout returns the code the first try made.
         """
-        return self._send(_api.create_code(destination_url, title, style, domain_id, slug, idempotency_key, minimal))
+        return self._send(
+            _api.create_code(
+                destination_url, title, style, domain_id, slug, idempotency_key, minimal
+            )
+        )
 
     def create_many(
         self,
@@ -250,7 +258,7 @@ class Codes(_Resource):
         precise_location: bool = UNSET,
     ) -> Code:
         """Changes a code (``PATCH /codes/{id}``): only the fields you pass are sent."""
-        fields = _api._fields(  # pyright: ignore[reportPrivateUsage]
+        fields = _api.fields(
             destinationUrl=destination_url,
             title=title,
             style=style,
@@ -271,7 +279,7 @@ class Codes(_Resource):
         self,
         code_id: str,
         *,
-        range: ScanRange | None = None,  # noqa: A002
+        range: ScanRange | None = None,
         limit: int | None = None,
         before: str | None = None,
     ) -> ScanAnalytics:
@@ -279,7 +287,7 @@ class Codes(_Resource):
         return self._send(_api.code_scans(code_id, range, limit, before))
 
     def iter_scan_events(
-        self, code_id: str, *, range: ScanRange | None = None, page_size: int = 500  # noqa: A002
+        self, code_id: str, *, range: ScanRange | None = None, page_size: int = 500
     ) -> Iterator[ScanEvent]:
         """Every individual scan in the range, newest first, following ``nextBefore``."""
         before: str | None = None
@@ -316,7 +324,7 @@ class Conversions(_Resource):
         name: str | None = None,
         value: float | str | None = None,
         currency: str | None = None,
-        id: str | None = None,  # noqa: A002
+        id: str | None = None,
         metadata: Mapping[str, Any] | None = None,
     ) -> Conversion:
         """Reports a conversion (``POST /conversions``) by the scan's ``sid`` or the code id as ``code``.
@@ -363,10 +371,10 @@ class Barcodes(_Resource):
 
     def render(
         self,
-        format: BarcodeFormat,  # noqa: A002
+        format: BarcodeFormat,
         data: str,
         *,
-        type: BarcodeImageType | None = None,  # noqa: A002
+        type: BarcodeImageType | None = None,
         fg: str | None = None,
         bg: str | None = None,
         scale: int | None = None,
@@ -379,7 +387,9 @@ class Barcodes(_Resource):
         """A barcode image, no key needed: ``GET /barcode``, or ``POST /barcode`` with
         ``method="POST"``, which keeps ``data`` out of URLs and logs (and isn't cached)."""
         return self._send(
-            _api.render_barcode(format, data, type, fg, bg, scale, height, quiet_zone, text, rotate, method)
+            _api.render_barcode(
+                format, data, type, fg, bg, scale, height, quiet_zone, text, rotate, method
+            )
         )
 
     def list(
@@ -387,7 +397,7 @@ class Barcodes(_Resource):
         *,
         status: str | None = None,
         q: str | None = None,
-        format: BarcodeFormat | None = None,  # noqa: A002
+        format: BarcodeFormat | None = None,
         folder_id: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -400,14 +410,21 @@ class Barcodes(_Resource):
         *,
         status: str | None = None,
         q: str | None = None,
-        format: BarcodeFormat | None = None,  # noqa: A002
+        format: BarcodeFormat | None = None,
         folder_id: str | None = None,
         page_size: int = 100,
     ) -> Iterator[Barcode]:
         """Every saved barcode, page by page."""
         offset = 0
         while True:
-            page = self.list(status=status, q=q, format=format, folder_id=folder_id, limit=page_size, offset=offset)
+            page = self.list(
+                status=status,
+                q=q,
+                format=format,
+                folder_id=folder_id,
+                limit=page_size,
+                offset=offset,
+            )
             yield from page.data
             if not page.data or not page.has_more:
                 return
@@ -415,7 +432,7 @@ class Barcodes(_Resource):
 
     def create(
         self,
-        format: BarcodeFormat,  # noqa: A002
+        format: BarcodeFormat,
         value: str,
         *,
         title: str | None = UNSET,
@@ -432,19 +449,23 @@ class Barcodes(_Resource):
         barcode_id: str,
         *,
         title: str | None = UNSET,
-        format: BarcodeFormat = UNSET,  # noqa: A002
+        format: BarcodeFormat = UNSET,
         value: str = UNSET,
         options: Mapping[str, Any] = UNSET,
         folder_id: str | None = UNSET,
     ) -> Barcode:
-        fields = _api._fields(title=title, format=format, value=value, options=options, folderId=folder_id)  # pyright: ignore[reportPrivateUsage]
+        fields = _api.fields(
+            title=title, format=format, value=value, options=options, folderId=folder_id
+        )  # pyright: ignore[reportPrivateUsage]
         return self._send(_api.update_barcode(barcode_id, fields))
 
     def delete(self, barcode_id: str) -> Deleted:
         """Moves a saved barcode to the trash."""
         return self._send(_api.delete_barcode(barcode_id))
 
-    def image(self, barcode_id: str, *, type: BarcodeImageType | None = None, scale: int | None = None) -> Image:  # noqa: A002
+    def image(
+        self, barcode_id: str, *, type: BarcodeImageType | None = None, scale: int | None = None
+    ) -> Image:
         """A saved barcode's image (``GET /barcodes/{id}/image``)."""
         return self._send(_api.barcode_image(barcode_id, type, scale))
 
@@ -455,7 +476,7 @@ class Community(_Resource):
     def list(
         self,
         *,
-        type: CommunityItemType | None = None,  # noqa: A002
+        type: CommunityItemType | None = None,
         q: str | None = None,
         tag: str | None = None,
         limit: int | None = None,
@@ -466,7 +487,7 @@ class Community(_Resource):
     def iter(
         self,
         *,
-        type: CommunityItemType | None = None,  # noqa: A002
+        type: CommunityItemType | None = None,
         q: str | None = None,
         tag: str | None = None,
         page_size: int = 50,

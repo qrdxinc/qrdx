@@ -10,9 +10,9 @@ from __future__ import annotations
 from collections import Counter
 
 import pytest
+from corpus import CORPUS, case, case_ids, manifest, normalize_svg, png_difference
 
 import qrdx
-from corpus import CORPUS, case, case_ids, manifest, normalize_svg, png_difference
 
 LEVELS: Counter[str] = Counter()
 
@@ -66,6 +66,10 @@ def test_png_matches_corpus(case_id: str) -> None:
     expected = data["expected"]["png"]
     tolerance = manifest()["png"]["tolerance"]
     code = qrdx.QR(data["input"]["value"], data["input"]["design"])
-    share = png_difference(code.png(expected["width"]), (CORPUS / "cases" / expected["file"]).read_bytes(), tolerance["channel"])
+    share = png_difference(
+        code.png(expected["width"]),
+        (CORPUS / "cases" / expected["file"]).read_bytes(),
+        tolerance["channel"],
+    )
     assert share is not None, "PNG size differs from the corpus"
     assert share <= tolerance["share"], f"{share:.4%} of pixels differ"

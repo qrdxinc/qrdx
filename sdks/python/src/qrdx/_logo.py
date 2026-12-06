@@ -70,7 +70,9 @@ def _truthy_number(value: Any) -> bool:
     return bool(value) and not (isinstance(value, float) and math.isnan(value))
 
 
-def image_box(cells: int, size: float, margin: float, settings: ImageSettings | None) -> LogoBox | None:
+def image_box(
+    cells: int, size: float, margin: float, settings: ImageSettings | None
+) -> LogoBox | None:
     if settings is None:
         return None
     default_size = math.floor(size * DEFAULT_IMG_SCALE)
@@ -249,7 +251,9 @@ class _Budget:
     cmap: CodewordMap
 
 
-def _budget_context(value: str, size: float, margin: float, level: str, exact_level: bool) -> _Budget:
+def _budget_context(
+    value: str, size: float, margin: float, level: str, exact_level: bool
+) -> _Budget:
     qr = encode_symbol(value, level, exact_level)
     return _Budget(qr.get_size(), margin, size, codeword_map(qr.get_version(), level_of(qr)))
 
@@ -345,7 +349,9 @@ _JAVASCRIPT_URL = re.compile(
     r"^[\u0000-\u001F ]*j[\r\n\t]*a[\r\n\t]*v[\r\n\t]*a[\r\n\t]*s[\r\n\t]*c[\r\n\t]*r[\r\n\t]*i[\r\n\t]*p[\r\n\t]*t[\r\n\t]*:",
     re.IGNORECASE,
 )
-_BLOCKED_URL = "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')"
+_BLOCKED_URL = (
+    "javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')"
+)
 
 
 def _sanitize_url(url: str) -> str:
@@ -420,7 +426,9 @@ def render_logo(settings: ImageSettings, box: Box) -> Node:
         "g",
         children=[
             _shape_element(shape, box, (("fill", plate),)) if plate else None,
-            el("clipPath", ("id", clip_id), children=[_shape_element(shape, image_box_)]) if clip_id else None,
+            el("clipPath", ("id", clip_id), children=[_shape_element(shape, image_box_)])
+            if clip_id
+            else None,
             image(clip_id),
         ],
     )

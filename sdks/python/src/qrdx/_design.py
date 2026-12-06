@@ -93,7 +93,17 @@ CORNER_EYE_DOT_PATTERNS = (
 RETIRED_CORNER_EYE_PATTERNS = ("curly",)
 RETIRED_CORNER_EYE_DOT_PATTERNS = ("diamond", "star", "banner")
 # Withdrawn before release: drawn as the shape each maps to
-WITHDRAWN_BODY_PATTERNS = ("x", "pebble", "flower", "beads", "bubble", "chain", "petal", "drop", "squircle")
+WITHDRAWN_BODY_PATTERNS = (
+    "x",
+    "pebble",
+    "flower",
+    "beads",
+    "bubble",
+    "chain",
+    "petal",
+    "drop",
+    "squircle",
+)
 WITHDRAWN_CORNER_EYE_PATTERNS = ("pebble", "tag", "crest", "doodle", "stamp")
 WITHDRAWN_CORNER_EYE_DOT_PATTERNS = ("bevel", "notch")
 
@@ -153,12 +163,16 @@ def _positions(value: Any) -> Any:
 
 
 def merge(design: Mapping[str, Any] | None, props: Mapping[str, Any]) -> dict[str, Any]:
-    """One camelCase design from a design dict and keyword arguments (which win)."""
+    """One camelCase design from a design dict and keyword arguments (which win).
+
+    Top-level keys and per-eye keys may be snake_case in either.
+    """
     merged: dict[str, Any] = {}
     if design is not None:
         if not isinstance(design, Mapping):  # pyright: ignore[reportUnnecessaryIsInstance]
             raise DesignError(f"design must be a dict, not {type(design).__name__}")
-        merged.update(copy.deepcopy(dict(design)))
+        for key, value in design.items():
+            merged[camel(key)] = copy.deepcopy(value)
     for key, value in props.items():
         merged[camel(key)] = copy.deepcopy(value)
     for key in ("eyeColors", "eyeShapes"):
@@ -173,7 +187,9 @@ def _is_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def _number(path: str, value: Any, minimum: float | None = None, maximum: float | None = None) -> None:
+def _number(
+    path: str, value: Any, minimum: float | None = None, maximum: float | None = None
+) -> None:
     if not _is_number(value):
         raise DesignError(f"{path} must be a number, got {value!r}")
     if minimum is not None and value < minimum:
@@ -333,7 +349,9 @@ def check(design: dict[str, Any]) -> list[str]:
             elif value in ("circle", "heart"):
                 c.unsupported.append(f"shape {value!r}")
             elif value != "square":
-                raise DesignError(f"shape must be square, circle, heart or a silhouette; got {value!r}")
+                raise DesignError(
+                    f"shape must be square, circle, heart or a silhouette; got {value!r}"
+                )
         elif key == "finish":
             _one_of(key, value, MODULE_FINISHES)
             if value != "flat":

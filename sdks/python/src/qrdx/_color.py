@@ -220,7 +220,9 @@ def parse_color(value: str | None) -> RGBA | None:
         expected = 4 if alpha_text is None and len(parts) == 4 else 3
         if len(parts) != expected:
             return None
-        alpha_part = alpha_text if alpha_text is not None else (parts[3] if len(parts) > 3 else None)
+        alpha_part = (
+            alpha_text if alpha_text is not None else (parts[3] if len(parts) > 3 else None)
+        )
         r, g, b = (_parse_channel(part, 255) for part in parts[:3])
         a = 1.0 if alpha_part is None else _parse_channel(alpha_part, 1)
         if any(math.isnan(channel) for channel in (r, g, b, a)):
@@ -264,7 +266,11 @@ def normalize_color_config(color: Any, fallback: str = "#000000") -> Paint:
 
 
 def is_gradient(color: Any) -> bool:
-    return isinstance(color, dict) and cast("dict[str, Any]", color).get("type") in ("linear", "radial", "angular")
+    return isinstance(color, dict) and cast("dict[str, Any]", color).get("type") in (
+        "linear",
+        "radial",
+        "angular",
+    )
 
 
 def get_solid_color(color: Any, fallback: str = "#000000") -> str:

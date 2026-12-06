@@ -56,7 +56,11 @@ WITHDRAWN_CORNER_EYE_PATTERNS = {
 }
 WITHDRAWN_CORNER_EYE_DOT_PATTERNS = {"bevel": "square", "notch": "square"}
 
-EYES = (("topLeft", "top-left", "0-0"), ("topRight", "top-right", "1-0"), ("bottomLeft", "bottom-left", "0-1"))
+EYES = (
+    ("topLeft", "top-left", "0-0"),
+    ("topRight", "top-right", "1-0"),
+    ("bottomLeft", "bottom-left", "0-1"),
+)
 
 Design = dict[str, Any]
 Fill = tuple[tuple[str, AttrValue], ...]
@@ -95,7 +99,9 @@ def _stops(stops: list[dict[str, Any]]) -> list[Node]:
     return out
 
 
-def _linear(gradient_id: str, gradient: dict[str, Any], x1: float, y1: float, x2: float, y2: float) -> Node:
+def _linear(
+    gradient_id: str, gradient: dict[str, Any], x1: float, y1: float, x2: float, y2: float
+) -> Node:
     return el(
         "linearGradient",
         ("gradientUnits", "userSpaceOnUse"),
@@ -197,7 +203,9 @@ def draw(value: str, design: Design) -> Drawing:
     dot_color = design.get("dotColor")
     body_pattern = _withdrawn(WITHDRAWN_BODY_PATTERNS, design.get("bodyPattern", "circle"))
     eye_pattern = _withdrawn(WITHDRAWN_CORNER_EYE_PATTERNS, design.get("cornerEyePattern", "gear"))
-    dot_pattern = _withdrawn(WITHDRAWN_CORNER_EYE_DOT_PATTERNS, design.get("cornerEyeDotPattern", "circle"))
+    dot_pattern = _withdrawn(
+        WITHDRAWN_CORNER_EYE_DOT_PATTERNS, design.get("cornerEyeDotPattern", "circle")
+    )
     margin = design.get("margin", DEFAULT_MARGIN)
     eye_colors: dict[str, dict[str, Any]] = design.get("eyeColors") or {}
     eye_shapes: dict[str, dict[str, str]] = design.get("eyeShapes") or {}
@@ -210,7 +218,9 @@ def draw(value: str, design: Design) -> Drawing:
     image_settings = cap_image_settings(
         value, size, margin, level, auto_level, exact_level, design.get("imageSettings")
     )
-    effective_level = resolve_error_level(value, size, level, margin, image_settings, auto_level, exact_level)
+    effective_level = resolve_error_level(
+        value, size, level, margin, image_settings, auto_level, exact_level
+    )
     qr = encode_symbol(value, effective_level, exact_level)
     matrix = modules_of(qr)
     cells = [row[:] for row in matrix]
@@ -278,16 +288,32 @@ def draw(value: str, design: Design) -> Drawing:
         dot_defs.append(dot_def)
         shapes = eye_shapes.get(position) or {}
         outer_shape = _withdrawn(WITHDRAWN_CORNER_EYE_PATTERNS, shapes.get("outer") or eye_pattern)
-        inner_shape = _withdrawn(WITHDRAWN_CORNER_EYE_DOT_PATTERNS, shapes.get("inner") or dot_pattern)
+        inner_shape = _withdrawn(
+            WITHDRAWN_CORNER_EYE_DOT_PATTERNS, shapes.get("inner") or dot_pattern
+        )
         frame = el(
             "path",
             ("d", corner_square_path(x, y, corner_size, outer_shape, corner)),
             ("fill-rule", "evenodd"),
             ("transform", _rotate(x + corner_size / 2, y + corner_size / 2)),
         )
-        centre = corner_dot(x + corner_size / 2, y + corner_size / 2, corner_dot_radius, inner_shape, corner)
-        eye_groups.append(el("g", *_fill(outer_color, frame_def[0] if frame_def else None, fg_solid), children=[frame]))
-        eye_groups.append(el("g", *_fill(inner_color, dot_def[0] if dot_def else None, fg_solid), children=[centre]))
+        centre = corner_dot(
+            x + corner_size / 2, y + corner_size / 2, corner_dot_radius, inner_shape, corner
+        )
+        eye_groups.append(
+            el(
+                "g",
+                *_fill(outer_color, frame_def[0] if frame_def else None, fg_solid),
+                children=[frame],
+            )
+        )
+        eye_groups.append(
+            el(
+                "g",
+                *_fill(inner_color, dot_def[0] if dot_def else None, fg_solid),
+                children=[centre],
+            )
+        )
 
     defs: list[Node] = []
     seen: set[str] = set()
@@ -314,10 +340,21 @@ def draw(value: str, design: Design) -> Drawing:
                 )
             )
         background.append(
-            el("rect", *bg_fill, ("height", size), ("rx", rounded), ("ry", rounded), ("width", size), ("x", 0), ("y", 0))
+            el(
+                "rect",
+                *bg_fill,
+                ("height", size),
+                ("rx", rounded),
+                ("ry", rounded),
+                ("width", size),
+                ("x", 0),
+                ("y", 0),
+            )
         )
     else:
-        background.append(el("rect", *bg_fill, ("height", size), ("width", size), ("x", 0), ("y", 0)))
+        background.append(
+            el("rect", *bg_fill, ("height", size), ("width", size), ("x", 0), ("y", 0))
+        )
 
     root = el(
         "svg",

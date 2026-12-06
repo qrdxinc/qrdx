@@ -64,13 +64,18 @@ def _id(value: str) -> str:
     return quote(value, safe="")
 
 
-def _fields(**values: Any) -> dict[str, Any]:
+def fields(**values: Any) -> dict[str, Any]:
     """JSON fields that were passed (UNSET left out, None kept)."""
     return {key: value for key, value in values.items() if value is not UNSET}
 
 
+def _camel(fields: Mapping[str, Any]) -> dict[str, Any]:
+    """A dict with its snake_case keys in camelCase (per-eye keys too)."""
+    return _design.merge(None, fields)
+
+
 def _style(style: Mapping[str, Any] | None) -> dict[str, Any] | None:
-    return None if style is None else _design.merge(style, {})
+    return None if style is None else _camel(style)
 
 
 # QR images
@@ -81,7 +86,7 @@ def render(
     design: Mapping[str, Any] | None,
     props: Mapping[str, Any],
     *,
-    format: str,  # noqa: A002
+    format: str,
     item: str | None,
     frame: str | None,
     frame_text: str | None,
@@ -106,13 +111,17 @@ def render(
         "logoFileId": logo_file_id,
     }
     # A logo you uploaded needs the workspace's key; other renders need none
-    return request("GET", "/qr", image_of, params=params, auth="required" if logo_file_id else "none")
+    return request(
+        "GET", "/qr", image_of, params=params, auth="required" if logo_file_id else "none"
+    )
 
 
 # Codes
 
 
-def list_codes(status: str | None, q: str | None, limit: int | None, offset: int | None) -> Request[Page[Code]]:
+def list_codes(
+    status: str | None, q: str | None, limit: int | None, offset: int | None
+) -> Request[Page[Code]]:
     params = {"status": status, "q": q, "limit": limit, "offset": offset}
     return cast("Request[Page[Code]]", request("GET", "/codes", page_of, params=params))
 
@@ -127,14 +136,14 @@ def _create_headers(idempotency_key: str | None, minimal: bool) -> dict[str, str
 
 def create_code(
     destination_url: str,
-    title: str | None | Unset,
-    style: Mapping[str, Any] | None | Unset,
-    domain_id: str | None | Unset,
-    slug: str | None | Unset,
+    title: str | Unset | None,
+    style: Mapping[str, Any] | Unset | None,
+    domain_id: str | Unset | None,
+    slug: str | Unset | None,
     idempotency_key: str | None,
     minimal: bool,
 ) -> Request[Code]:
-    body = _fields(
+    body = fields(
         destinationUrl=destination_url,
         title=title,
         style=style if isinstance(style, Unset) else _style(style),
@@ -142,7 +151,12 @@ def create_code(
         slug=slug,
     )
     return request(
-        "POST", "/codes", data_of, json=body, headers=_create_headers(idempotency_key, minimal), retry_safe=True
+        "POST",
+        "/codes",
+        data_of,
+        json=body,
+        headers=_create_headers(idempotency_key, minimal),
+        retry_safe=True,
     )
 
 
@@ -153,12 +167,17 @@ def create_codes(
         raise ValueError("create_many needs at least one code")
     body = [_row(code) for code in codes]
     return request(
-        "POST", "/codes", data_of, json=body, headers=_create_headers(idempotency_key, minimal), retry_safe=True
+        "POST",
+        "/codes",
+        data_of,
+        json=body,
+        headers=_create_headers(idempotency_key, minimal),
+        retry_safe=True,
     )
 
 
 def _row(code: Mapping[str, Any]) -> dict[str, Any]:
-    row = _design.merge(code, {})
+    row = _camel(code)
     if isinstance(row.get("style"), Mapping):
         row["style"] = _style(row["style"])
     return row
@@ -172,7 +191,7 @@ def update_code(code_id: str, fields: dict[str, Any]) -> Request[Code]:
     if "style" in fields and fields["style"] is not None:
         fields["style"] = _style(fields["style"])
     if "page" in fields and isinstance(fields["page"], Mapping):
-        fields["page"] = _design.merge(cast("Mapping[str, Any]", fields["page"]), {})
+        fields["page"] = _camel(cast("Mapping[str, Any]", fields["page"]))
     if not fields:
         raise ValueError("update needs at least one field to change")
     return request("PATCH", f"/codes/{_id(code_id)}", data_of, json=fields)
@@ -182,7 +201,9 @@ def delete_code(code_id: str) -> Request[Deleted]:
     return request("DELETE", f"/codes/{_id(code_id)}", data_of)
 
 
-def code_scans(code_id: str, range_: str | None, limit: int | None, before: str | None) -> Request[ScanAnalytics]:
+def code_scans(
+    code_id: str, range_: str | None, limit: int | None, before: str | None
+) -> Request[ScanAnalytics]:
     params = {"range": range_, "limit": limit, "before": before}
     return request("GET", f"/codes/{_id(code_id)}/scans", data_of, params=params)
 
@@ -196,7 +217,9 @@ def list_aliases(code_id: str) -> Request[list[PathAlias]]:
 
 def add_alias(code_id: str, path: str) -> Request[PathAlias]:
     # Adding an alias the code already has answers 200 with it, so a retry is safe
-    return request("POST", f"/codes/{_id(code_id)}/aliases", data_of, json={"path": path}, retry_safe=True)
+    return request(
+        "POST", f"/codes/{_id(code_id)}/aliases", data_of, json={"path": path}, retry_safe=True
+    )
 
 
 def delete_alias(code_id: str, alias_id: str) -> Request[Deleted]:
@@ -230,7 +253,12 @@ def create_conversion(
     }
     # Your own id makes a repeat return the first one (duplicate: true)
     return request(
-        "POST", "/conversions", json_body, json=body, auth="optional", retry_safe=conversion_id is not None
+        "POST",
+        "/conversions",
+        json_body,
+        json=body,
+        auth="optional",
+        retry_safe=conversion_id is not None,
     )
 
 
@@ -244,7 +272,9 @@ def list_hooks() -> Request[list[Hook]]:
 def create_hook(target_url: str, events: Sequence[str]) -> Request[CreatedHook]:
     if isinstance(events, str):
         raise TypeError("events must be a list of event names, such as ['scan.created']")
-    return request("POST", "/hooks", json_body, json={"target_url": target_url, "events": list(events)})
+    return request(
+        "POST", "/hooks", json_body, json={"target_url": target_url, "events": list(events)}
+    )
 
 
 def get_hook(hook_id: str) -> Request[Hook]:
@@ -278,9 +308,9 @@ def get_theme(theme_id: str) -> Request[Theme]:
 
 
 def render_barcode(
-    format: str,  # noqa: A002
+    format: str,
     data: str,
-    type: str | None,  # noqa: A002
+    type: str | None,
     fg: str | None,
     bg: str | None,
     scale: int | None,
@@ -326,20 +356,32 @@ def render_barcode(
 
 
 def list_barcodes(
-    status: str | None, q: str | None, format: str | None, folder_id: str | None, limit: int | None, offset: int | None  # noqa: A002
+    status: str | None,
+    q: str | None,
+    format: str | None,
+    folder_id: str | None,
+    limit: int | None,
+    offset: int | None,
 ) -> Request[Page[Barcode]]:
-    params = {"status": status, "q": q, "format": format, "folderId": folder_id, "limit": limit, "offset": offset}
+    params = {
+        "status": status,
+        "q": q,
+        "format": format,
+        "folderId": folder_id,
+        "limit": limit,
+        "offset": offset,
+    }
     return cast("Request[Page[Barcode]]", request("GET", "/barcodes", page_of, params=params))
 
 
 def create_barcode(
-    format: str,  # noqa: A002
+    format: str,
     value: str,
-    title: str | None | Unset,
+    title: str | Unset | None,
     options: Mapping[str, Any] | Unset,
-    folder_id: str | None | Unset,
+    folder_id: str | Unset | None,
 ) -> Request[Barcode]:
-    body = _fields(
+    body = fields(
         format=format,
         value=value,
         title=title,
@@ -363,18 +405,23 @@ def delete_barcode(barcode_id: str) -> Request[Deleted]:
     return request("DELETE", f"/barcodes/{_id(barcode_id)}", data_of)
 
 
-def barcode_image(barcode_id: str, type: str | None, scale: int | None) -> Request[Image]:  # noqa: A002
-    return request("GET", f"/barcodes/{_id(barcode_id)}/image", image_of, params={"type": type, "scale": scale})
+def barcode_image(barcode_id: str, type: str | None, scale: int | None) -> Request[Image]:
+    return request(
+        "GET", f"/barcodes/{_id(barcode_id)}/image", image_of, params={"type": type, "scale": scale}
+    )
 
 
 # Community
 
 
 def list_community(
-    type: str | None, q: str | None, tag: str | None, limit: int | None, offset: int | None  # noqa: A002
+    type: str | None, q: str | None, tag: str | None, limit: int | None, offset: int | None
 ) -> Request[Page[CommunityItem]]:
     params = {"type": type, "q": q, "tag": tag, "limit": limit, "offset": offset}
-    return cast("Request[Page[CommunityItem]]", request("GET", "/community/items", page_of, params=params, auth="none"))
+    return cast(
+        "Request[Page[CommunityItem]]",
+        request("GET", "/community/items", page_of, params=params, auth="none"),
+    )
 
 
 def get_community_item(item_id: str) -> Request[CommunityItemDetail]:
@@ -394,10 +441,18 @@ def _art_body(fields: dict[str, Any]) -> dict[str, Any]:
 
 
 def create_art(fields: dict[str, Any]) -> Request[ArtResult]:
-    return request("POST", "/art", json_body, json=_art_body(fields), retry_safe=True, timeout=ART_TIMEOUT)
+    return request(
+        "POST", "/art", json_body, json=_art_body(fields), retry_safe=True, timeout=ART_TIMEOUT
+    )
 
 
 def create_art_png(fields: dict[str, Any]) -> Request[Image]:
     return request(
-        "POST", "/art", image_of, params={"format": "png"}, json=_art_body(fields), retry_safe=True, timeout=ART_TIMEOUT
+        "POST",
+        "/art",
+        image_of,
+        params={"format": "png"},
+        json=_art_body(fields),
+        retry_safe=True,
+        timeout=ART_TIMEOUT,
     )
