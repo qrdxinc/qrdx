@@ -75,12 +75,12 @@ def image_box(cells: int, size: float, margin: float, settings: ImageSettings | 
         return None
     default_size = math.floor(size * DEFAULT_IMG_SCALE)
     scale = (cells + 2 * margin) / size
-    width = settings.get("width")
-    height = settings.get("height")
-    w = (width if _truthy_number(width) else default_size) * scale
-    h = (height if _truthy_number(height) else default_size) * scale
-    x = cells / 2 - w / 2 if settings.get("x") is None else settings["x"] * scale
-    y = cells / 2 - h / 2 if settings.get("y") is None else settings["y"] * scale
+    width: Any = settings.get("width")
+    height: Any = settings.get("height")
+    w: float = (float(width) if _truthy_number(width) else default_size) * scale
+    h: float = (float(height) if _truthy_number(height) else default_size) * scale
+    x: float = cells / 2 - w / 2 if settings.get("x") is None else float(settings["x"]) * scale
+    y: float = cells / 2 - h / 2 if settings.get("y") is None else float(settings["y"]) * scale
     excavation = None
     if settings.get("excavate"):
         pad = max(0, settings.get("padding") or 0) * scale

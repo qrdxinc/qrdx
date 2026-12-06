@@ -6,6 +6,10 @@
 
 from __future__ import annotations
 
+from . import webhooks
+from ._http import Image, Page
+from .async_client import AsyncClient
+from .client import Client
 from .errors import (
     APIConnectionError,
     APIError,
@@ -15,12 +19,16 @@ from .errors import (
     DataTooLongError,
     DesignError,
     InternalServerError,
+    MissingAPIKeyError,
     NotFoundError,
     PayloadTooLargeError,
+    PaymentRequiredError,
     PermissionDeniedError,
     QrdxError,
     RateLimitError,
+    UnprocessableEntityError,
     UnsupportedLocally,
+    UnsupportedMediaTypeError,
 )
 from .qr import QR, make
 
@@ -33,18 +41,27 @@ __all__ = [
     "QR",
     "APIConnectionError",
     "APIError",
+    "AsyncClient",
     "AuthenticationError",
     "BadRequestError",
+    "Client",
     "ConflictError",
     "DataTooLongError",
     "DesignError",
+    "Image",
     "InternalServerError",
+    "MissingAPIKeyError",
     "NotFoundError",
+    "Page",
     "PayloadTooLargeError",
+    "PaymentRequiredError",
     "PermissionDeniedError",
     "QrdxError",
     "RateLimitError",
+    "UnprocessableEntityError",
     "UnsupportedLocally",
+    "UnsupportedMediaTypeError",
     "__version__",
     "make",
+    "webhooks",
 ]

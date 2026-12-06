@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 import re
-from typing import Any, NamedTuple
+from typing import Any, NamedTuple, cast
 
 from ._js import js_round, round_to
 
@@ -264,7 +264,7 @@ def normalize_color_config(color: Any, fallback: str = "#000000") -> Paint:
 
 
 def is_gradient(color: Any) -> bool:
-    return isinstance(color, dict) and color.get("type") in ("linear", "radial", "angular")
+    return isinstance(color, dict) and cast("dict[str, Any]", color).get("type") in ("linear", "radial", "angular")
 
 
 def get_solid_color(color: Any, fallback: str = "#000000") -> str:
@@ -273,15 +273,16 @@ def get_solid_color(color: Any, fallback: str = "#000000") -> str:
         return fallback
     if isinstance(color, str):
         return color
-    kind = color.get("type")
+    paint = cast("dict[str, Any]", color)
+    kind = paint.get("type")
     if kind == "solid":
-        return color["color"]
+        return str(paint["color"])
     if kind == "image":
-        return color.get("underlay") or fallback
+        return str(paint.get("underlay") or fallback)
     if kind == "palette":
-        colors = color.get("colors") or []
-        return (colors[0] if colors else "") or fallback
+        colors = cast("list[Any]", paint.get("colors") or [])
+        return str((colors[0] if colors else "") or fallback)
     if kind in ("linear", "radial", "angular"):
-        stops = color.get("stops") or []
-        return (stops[0].get("color") if stops else "") or fallback
+        stops = cast("list[dict[str, Any]]", paint.get("stops") or [])
+        return str((stops[0].get("color") if stops else "") or fallback)
     return fallback

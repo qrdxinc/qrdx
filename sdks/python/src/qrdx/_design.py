@@ -7,7 +7,7 @@ from __future__ import annotations
 import copy
 import math
 import re
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import Any, cast
 
 from .errors import DesignError, UnsupportedLocally
@@ -148,7 +148,7 @@ def _positions(value: Any) -> Any:
     """Per-eye dicts accept ``top_left`` as well as ``topLeft``."""
     if isinstance(value, Mapping):
         mapping = cast("Mapping[str, Any]", value)
-        return {camel(key) if isinstance(key, str) else key: item for key, item in mapping.items()}
+        return {camel(key): item for key, item in mapping.items()}
     return value
 
 
@@ -236,6 +236,15 @@ class _Check:
         if kind == "linear" and "angle" in paint:
             _number(f"{path}.angle", paint["angle"])
 
+    def eye_paint(self, path: str, _part: str, value: Any) -> None:
+        self.paint(path, value)
+
+    def eye_shape(self, path: str, part: str, value: Any) -> None:
+        if part == "outer":
+            self.outer(path, value)
+        else:
+            self.inner(path, value)
+
     def outer(self, path: str, value: Any) -> None:
         if value in RETIRED_CORNER_EYE_PATTERNS:
             self.unsupported.append(f"{path} {value!r} (retired)")
@@ -248,7 +257,7 @@ class _Check:
             return
         _one_of(path, value, CORNER_EYE_DOT_PATTERNS, WITHDRAWN_CORNER_EYE_DOT_PATTERNS)
 
-    def per_eye(self, path: str, value: Any, check: Any) -> None:
+    def per_eye(self, path: str, value: Any, check: Callable[[str, str, Any], None]) -> None:
         eyes = _dict(path, value)
         for position in EYE_POSITIONS:
             if position in eyes:
@@ -299,7 +308,7 @@ def check(design: dict[str, Any]) -> list[str]:
         elif key in COLOR_PROPS:
             c.paint(key, value)
         elif key == "eyeColors":
-            c.per_eye(key, value, lambda path, _part, item: c.paint(path, item))
+            c.per_eye(key, value, c.eye_paint)
         elif key == "eyeGradient":
             _one_of(key, value, EYE_GRADIENT_SPANS)
         elif key == "bodyPattern":
@@ -309,9 +318,7 @@ def check(design: dict[str, Any]) -> list[str]:
         elif key == "cornerEyeDotPattern":
             c.inner(key, value)
         elif key == "eyeShapes":
-            c.per_eye(
-                key, value, lambda path, part, item: c.outer(path, item) if part == "outer" else c.inner(path, item)
-            )
+            c.per_eye(key, value, c.eye_shape)
         elif key == "moduleScale":
             _number(key, value, 0.5, 1)
         elif key == "imageSettings":

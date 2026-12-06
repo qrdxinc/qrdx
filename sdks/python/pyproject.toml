@@ -68,6 +68,8 @@ include = ["src", "tests"]
 ignore = ["src/qrdx/_qrcodegen.py"]
 pythonVersion = "3.10"
 typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
 reportMissingModuleSource = false
 
 [tool.pytest.ini_options]
