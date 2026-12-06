@@ -39,7 +39,7 @@ function subtle(): SubtleCrypto {
   const value = globalThis.crypto?.subtle;
   if (!value) {
     throw new QrdxError(
-      "Web Crypto (crypto.subtle) isn't available here; browsers have it only on HTTPS pages",
+      "Web Crypto (crypto.subtle) isn't available here; browsers have it only on HTTPS pages"
     );
   }
   return value;
@@ -49,7 +49,7 @@ function subtle(): SubtleCrypto {
 async function signature(
   body: RawBody,
   secret: string,
-  timestamp: number,
+  timestamp: number
 ): Promise<string> {
   const crypto = subtle();
   const key = await crypto.importKey(
@@ -57,7 +57,7 @@ async function signature(
     encoder.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
-    ["sign"],
+    ["sign"]
   );
   const prefix = encoder.encode(`${timestamp}.`);
   const payload = bytes(body);
@@ -72,12 +72,18 @@ async function signature(
 function equal(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  for (let i = 0; i < a.length; i++) {
+    // biome-ignore lint/suspicious/noBitwiseOperators: a constant-time comparison
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
   return diff === 0;
 }
 
 /** The header's timestamp and every `v1` value, read as QRdx's own check reads them. */
-function parse(header: string): { timestamp: number | null; signatures: string[] } {
+function parse(header: string): {
+  timestamp: number | null;
+  signatures: string[];
+} {
   let timestamp: number | null = null;
   const signatures: string[] = [];
   for (const part of header.split(",")) {
@@ -93,7 +99,7 @@ async function problem(
   body: RawBody,
   header: string | null | undefined,
   secret: string,
-  { tolerance = DEFAULT_TOLERANCE, now }: VerifyOptions,
+  { tolerance = DEFAULT_TOLERANCE, now }: VerifyOptions
 ): Promise<string | null> {
   if (!secret) return "no signing secret given";
   if (!header) return `no ${SIGNATURE_HEADER} header`;
@@ -129,7 +135,7 @@ export async function verifyWebhook(
   rawBody: RawBody,
   header: string | null | undefined,
   secret: string,
-  options: VerifyOptions = {},
+  options: VerifyOptions = {}
 ): Promise<boolean> {
   return (await problem(rawBody, header, secret, options)) === null;
 }
@@ -143,12 +149,14 @@ export async function constructEvent(
   rawBody: RawBody,
   header: string | null | undefined,
   secret: string,
-  options: VerifyOptions = {},
+  options: VerifyOptions = {}
 ): Promise<WebhookEvent> {
   const reason = await problem(rawBody, header, secret, options);
   if (reason !== null) throw new InvalidSignatureError(reason);
   const text =
-    typeof rawBody === "string" ? rawBody : new TextDecoder().decode(bytes(rawBody));
+    typeof rawBody === "string"
+      ? rawBody
+      : new TextDecoder().decode(bytes(rawBody));
   return JSON.parse(text) as WebhookEvent;
 }
 
@@ -159,7 +167,7 @@ export async function constructEvent(
 export async function signWebhook(
   rawBody: RawBody,
   secret: string,
-  timestamp: number = Math.floor(Date.now() / 1000),
+  timestamp: number = Math.floor(Date.now() / 1000)
 ): Promise<string> {
   return `t=${timestamp},v1=${await signature(rawBody, secret, timestamp)}`;
 }

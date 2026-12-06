@@ -5,9 +5,9 @@ import { describe, expectTypeOf, it } from "vitest";
 import {
   type APIError,
   type Barcode,
-  type ColorConfig,
   type Code,
   type CodeStatus,
+  type ColorConfig,
   type CommunityItem,
   type CreatedHook,
   type Deleted,
@@ -36,22 +36,34 @@ describe("method results", () => {
     expectTypeOf(qrdx.codes.get).returns.resolves.toEqualTypeOf<Code>();
     expectTypeOf(qrdx.codes.list).returns.resolves.toEqualTypeOf<Page<Code>>();
     expectTypeOf(qrdx.codes.create).returns.resolves.toEqualTypeOf<Code>();
-    expectTypeOf(qrdx.codes.createMany).returns.resolves.toEqualTypeOf<Code[]>();
+    expectTypeOf(qrdx.codes.createMany).returns.resolves.toEqualTypeOf<
+      Code[]
+    >();
     expectTypeOf(qrdx.codes.delete).returns.resolves.toEqualTypeOf<Deleted>();
-    expectTypeOf(qrdx.codes.scans).returns.resolves.toEqualTypeOf<ScanAnalytics>();
-    expectTypeOf(qrdx.codes.iterate).returns.toEqualTypeOf<AsyncGenerator<Code, void, undefined>>();
+    expectTypeOf(
+      qrdx.codes.scans
+    ).returns.resolves.toEqualTypeOf<ScanAnalytics>();
+    expectTypeOf(qrdx.codes.iterate).returns.toEqualTypeOf<
+      AsyncGenerator<Code, void, undefined>
+    >();
     expectTypeOf(qrdx.codes.iterateScanEvents).returns.toEqualTypeOf<
       AsyncGenerator<ScanEvent, void, undefined>
     >();
     expectTypeOf(qrdx.hooks.list).returns.resolves.toEqualTypeOf<Hook[]>();
-    expectTypeOf(qrdx.hooks.create).returns.resolves.toEqualTypeOf<CreatedHook>();
+    expectTypeOf(
+      qrdx.hooks.create
+    ).returns.resolves.toEqualTypeOf<CreatedHook>();
     expectTypeOf(qrdx.hooks.delete).returns.resolves.toEqualTypeOf<void>();
-    expectTypeOf(qrdx.hooks.samples).returns.resolves.toEqualTypeOf<WebhookEvent[]>();
+    expectTypeOf(qrdx.hooks.samples).returns.resolves.toEqualTypeOf<
+      WebhookEvent[]
+    >();
     expectTypeOf(qrdx.themes.get).returns.resolves.toEqualTypeOf<Theme>();
     expectTypeOf(qrdx.me).returns.resolves.toEqualTypeOf<Profile>();
     expectTypeOf(qrdx.render).returns.resolves.toEqualTypeOf<Image>();
     expectTypeOf(qrdx.barcodes.render).returns.resolves.toEqualTypeOf<Image>();
-    expectTypeOf(qrdx.barcodes.list).returns.resolves.toEqualTypeOf<Page<Barcode>>();
+    expectTypeOf(qrdx.barcodes.list).returns.resolves.toEqualTypeOf<
+      Page<Barcode>
+    >();
     expectTypeOf(qrdx.community.iterate).returns.toEqualTypeOf<
       AsyncGenerator<CommunityItem, void, undefined>
     >();
@@ -64,7 +76,9 @@ describe("method results", () => {
     const code = await qrdx.codes.get("c1");
     expectTypeOf(code.shortLink).toEqualTypeOf<string>();
     expectTypeOf(code.status).toEqualTypeOf<CodeStatus>();
-    expectTypeOf<CodeStatus>().toEqualTypeOf<"active" | "archived" | "disabled">();
+    expectTypeOf<CodeStatus>().toEqualTypeOf<
+      "active" | "archived" | "disabled"
+    >();
     expectTypeOf(code.defaultShortLink).toEqualTypeOf<string | null>();
     const image = await qrdx.render("hello");
     expectTypeOf(image.data).toEqualTypeOf<Uint8Array>();
@@ -112,7 +126,10 @@ describe("unions narrow", () => {
 
 describe("wrong input doesn't compile", () => {
   it("checks bodies, enums and options", () => {
-    const style: Style = { bodyPattern: "rounded", fgColor: { type: "solid", color: "#000" } };
+    const style: Style = {
+      bodyPattern: "rounded",
+      fgColor: { type: "solid", color: "#000" },
+    };
     expectTypeOf(style).toExtend<Style>();
     const calls = () => {
       // @ts-expect-error destinationUrl is required

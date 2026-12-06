@@ -20,7 +20,9 @@ afterEach(() => {
 
 /** A header signed as the server signs: HMAC-SHA256 of `<t>.<body>`, hex. */
 function nodeHeader(body: string, secret: string, timestamp: number): string {
-  const v1 = createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
+  const v1 = createHmac("sha256", secret)
+    .update(`${timestamp}.${body}`)
+    .digest("hex");
   return `t=${timestamp},v1=${v1}`;
 }
 
@@ -39,15 +41,25 @@ const VECTORS: [string, string, number, string][] = [
     1_793_431_860,
     "t=1793431860,v1=e231d40a7baee06a8227ce873c7f4f39c070bf976424dac44500c38a2ae29505",
   ],
-  ["", "x", 1_700_000_000, "t=1700000000,v1=a2f1c2cbe7f3c35379fc5782d5d52ee02fac3f454edfa656544d35ab3910cdf9"],
+  [
+    "",
+    "x",
+    1_700_000_000,
+    "t=1700000000,v1=a2f1c2cbe7f3c35379fc5782d5d52ee02fac3f454edfa656544d35ab3910cdf9",
+  ],
 ];
 
 describe("signing", () => {
-  it.each(VECTORS)("matches Node's crypto for %j", async (body, secret, timestamp, header) => {
-    expect(nodeHeader(body, secret, timestamp)).toBe(header);
-    expect(await signWebhook(body, secret, timestamp)).toBe(header);
-    expect(await signWebhook(new TextEncoder().encode(body), secret, timestamp)).toBe(header);
-  });
+  it.each(VECTORS)(
+    "matches Node's crypto for %j",
+    async (body, secret, timestamp, header) => {
+      expect(nodeHeader(body, secret, timestamp)).toBe(header);
+      expect(await signWebhook(body, secret, timestamp)).toBe(header);
+      expect(
+        await signWebhook(new TextEncoder().encode(body), secret, timestamp)
+      ).toBe(header);
+    }
+  );
 
   it("signs with the current time by default", async () => {
     const header = await signWebhook('{"id":"evt_1"}', "secret");
@@ -58,26 +70,57 @@ describe("signing", () => {
 });
 
 describe("verifying", () => {
-  it.each(VECTORS)("accepts %j as a string, bytes or an ArrayBuffer", async (body, secret, timestamp, header) => {
-    const now = timestamp + 10;
-    const bytes = new TextEncoder().encode(body);
-    expect(await verifyWebhook(body, header, secret, { now })).toBe(true);
-    expect(await verifyWebhook(bytes, header, secret, { now })).toBe(true);
-    expect(await verifyWebhook(bytes.buffer, header, secret, { now })).toBe(true);
-    expect(await verifyWebhook(body, header, secret, { now: new Date(now * 1000) })).toBe(true);
-  });
+  it.each(VECTORS)(
+    "accepts %j as a string, bytes or an ArrayBuffer",
+    async (body, secret, timestamp, header) => {
+      const now = timestamp + 10;
+      const bytes = new TextEncoder().encode(body);
+      expect(await verifyWebhook(body, header, secret, { now })).toBe(true);
+      expect(await verifyWebhook(bytes, header, secret, { now })).toBe(true);
+      expect(await verifyWebhook(bytes.buffer, header, secret, { now })).toBe(
+        true
+      );
+      expect(
+        await verifyWebhook(body, header, secret, { now: new Date(now * 1000) })
+      ).toBe(true);
+    }
+  );
 
-  it.each(VECTORS)("refuses %j when old, re-signed or edited", async (body, secret, timestamp, header) => {
-    expect(await verifyWebhook(body, header, secret, { now: timestamp + 301 })).toBe(false);
-    expect(await verifyWebhook(body, header, `${secret}x`, { now: timestamp + 10 })).toBe(false);
-    expect(await verifyWebhook(`${body} `, header, secret, { now: timestamp + 10 })).toBe(false);
-  });
+  it.each(VECTORS)(
+    "refuses %j when old, re-signed or edited",
+    async (body, secret, timestamp, header) => {
+      expect(
+        await verifyWebhook(body, header, secret, { now: timestamp + 301 })
+      ).toBe(false);
+      expect(
+        await verifyWebhook(body, header, `${secret}x`, { now: timestamp + 10 })
+      ).toBe(false);
+      expect(
+        await verifyWebhook(`${body} `, header, secret, { now: timestamp + 10 })
+      ).toBe(false);
+    }
+  );
 
   it("takes a tolerance in seconds", async () => {
     const [body, secret, timestamp, header] = VECTORS[0] as (typeof VECTORS)[0];
-    expect(await verifyWebhook(body, header, secret, { tolerance: 600, now: timestamp + 500 })).toBe(true);
-    expect(await verifyWebhook(body, header, secret, { tolerance: 60, now: timestamp + 61 })).toBe(false);
-    expect(await verifyWebhook(body, header, secret, { tolerance: 60, now: timestamp - 61 })).toBe(false);
+    expect(
+      await verifyWebhook(body, header, secret, {
+        tolerance: 600,
+        now: timestamp + 500,
+      })
+    ).toBe(true);
+    expect(
+      await verifyWebhook(body, header, secret, {
+        tolerance: 60,
+        now: timestamp + 61,
+      })
+    ).toBe(false);
+    expect(
+      await verifyWebhook(body, header, secret, {
+        tolerance: 60,
+        now: timestamp - 61,
+      })
+    ).toBe(false);
   });
 
   it("is exported from the package root and from @qrdx/api/webhooks", () => {
@@ -91,7 +134,9 @@ describe("the same answers as QRdx's own check", () => {
   const [body, secret, ts] = VECTORS[0] as (typeof VECTORS)[0];
   const v1 = nodeHeader(body, secret, ts).split(",")[1] as string;
   const good = v1.slice(3);
-  const fullwidth = [...String(ts)].map((digit) => String.fromCharCode(0xff10 + Number(digit))).join("");
+  const fullwidth = [...String(ts)]
+    .map((digit) => String.fromCharCode(0xff_10 + Number(digit)))
+    .join("");
   const headers: [string, string][] = [
     ["a good header", `t=${ts},${v1}`],
     ["spaces after commas", `t=${ts}, ${v1}`],
@@ -138,8 +183,13 @@ describe("the same answers as QRdx's own check", () => {
   for (const [name, header] of headers) {
     it(`${name}: ${JSON.stringify(header).slice(0, 60)}`, async () => {
       for (const [, now] of times) {
-        const server = verifySignature(secret, header, body, { now: new Date(now * 1000) });
-        expect(await verifyWebhook(body, header, secret, { now }), `${name} at ${now}`).toBe(server);
+        const server = verifySignature(secret, header, body, {
+          now: new Date(now * 1000),
+        });
+        expect(
+          await verifyWebhook(body, header, secret, { now }),
+          `${name} at ${now}`
+        ).toBe(server);
       }
     });
   }
@@ -147,7 +197,8 @@ describe("the same answers as QRdx's own check", () => {
   it("accepts the good headers and refuses the rest", async () => {
     const accepted: string[] = [];
     for (const [name, header] of headers) {
-      if (await verifyWebhook(body, header, secret, { now: ts })) accepted.push(name);
+      if (await verifyWebhook(body, header, secret, { now: ts }))
+        accepted.push(name);
     }
     expect(accepted).toEqual([
       "a good header",
@@ -171,12 +222,16 @@ describe("where the SDK is stricter than the server", () => {
   it("refuses an empty secret", async () => {
     const signed = nodeHeader(body, "", ts);
     expect(await verifyWebhook(body, signed, "", { now: ts })).toBe(false);
-    await expect(constructEvent(body, signed, "", { now: ts })).rejects.toThrow("no signing secret given");
+    await expect(constructEvent(body, signed, "", { now: ts })).rejects.toThrow(
+      "no signing secret given"
+    );
   });
 
   it("refuses a header over 8 KB without reading it", async () => {
     const long = `${header},x=${"a".repeat(8192)}`;
-    expect(verifySignature(secret, long, body, { now: new Date(ts * 1000) })).toBe(true);
+    expect(
+      verifySignature(secret, long, body, { now: new Date(ts * 1000) })
+    ).toBe(true);
     expect(await verifyWebhook(body, long, secret, { now: ts })).toBe(false);
   });
 });
@@ -185,7 +240,12 @@ describe("constructEvent", () => {
   const [body, secret, ts, header] = VECTORS[0] as (typeof VECTORS)[0];
 
   it("returns the parsed event", async () => {
-    const event = await constructEvent(new TextEncoder().encode(body), header, secret, { now: ts });
+    const event = await constructEvent(
+      new TextEncoder().encode(body),
+      header,
+      secret,
+      { now: ts }
+    );
     expect(event.type).toBe("code.created");
     expect(event.data).toEqual({ code: { id: "cm3x7q2l40000" } });
   });
@@ -196,11 +256,19 @@ describe("constructEvent", () => {
     ["", "no X-QRdx-Signature header"],
     [`v1=${"0".repeat(64)}`, "X-QRdx-Signature has no timestamp"],
     [`t=${ts}`, "X-QRdx-Signature has no v1 signature"],
-    [`t=${ts - 1000},v1=${"0".repeat(64)}`, "the timestamp is outside the tolerance (check the server's clock)"],
-    [`t=${ts},v1=${"0".repeat(64)}`, "the signature doesn't match (hash the raw body, with the current secret)"],
+    [
+      `t=${ts - 1000},v1=${"0".repeat(64)}`,
+      "the timestamp is outside the tolerance (check the server's clock)",
+    ],
+    [
+      `t=${ts},v1=${"0".repeat(64)}`,
+      "the signature doesn't match (hash the raw body, with the current secret)",
+    ],
     [7 as unknown as string, "X-QRdx-Signature isn't a signature header"],
   ])("refuses %j: %s", async (bad, reason) => {
-    const error = await constructEvent(body, bad, secret, { now: ts }).catch((caught: unknown) => caught);
+    const error = await constructEvent(body, bad, secret, { now: ts }).catch(
+      (caught: unknown) => caught
+    );
     expect(error).toBeInstanceOf(InvalidSignatureError);
     expect(error).toBeInstanceOf(QrdxError);
     expect((error as Error).message).toBe(reason);
@@ -208,8 +276,12 @@ describe("constructEvent", () => {
   });
 });
 
-it("says so when there's no Web Crypto", async () => {
-  const [body, secret, ts, header] = VECTORS[0] as (typeof VECTORS)[0];
-  vi.stubGlobal("crypto", undefined);
-  await expect(verifyWebhook(body, header, secret, { now: ts })).rejects.toThrow(/Web Crypto/);
+describe("without Web Crypto", () => {
+  it("says so", async () => {
+    const [body, secret, ts, header] = VECTORS[0] as (typeof VECTORS)[0];
+    vi.stubGlobal("crypto", undefined);
+    await expect(
+      verifyWebhook(body, header, secret, { now: ts })
+    ).rejects.toThrow(/Web Crypto/);
+  });
 });

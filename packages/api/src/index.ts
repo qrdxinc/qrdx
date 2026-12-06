@@ -44,6 +44,7 @@ export {
   UnprocessableEntityError,
   UnsupportedMediaTypeError,
 } from "./errors";
+export type { components, operations, paths } from "./generated/openapi";
 export type * from "./types";
 export type { RawBody, VerifyOptions } from "./webhooks";
 export {
@@ -54,4 +55,3 @@ export {
   signWebhook,
   verifyWebhook,
 } from "./webhooks";
-export type { components, operations, paths } from "./generated/openapi";

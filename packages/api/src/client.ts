@@ -97,8 +97,12 @@ function id(value: string): string {
   return encodeURIComponent(value);
 }
 
-function hasFields(changes: object): boolean {
-  return Object.values(changes).some((value) => value !== undefined);
+/** `changes`, or a TypeError when it changes nothing. */
+function someFields<T extends object>(changes: T): T {
+  if (!Object.values(changes ?? {}).some((value) => value !== undefined)) {
+    throw new TypeError("update needs at least one field to change");
+  }
+  return changes;
 }
 
 /** A UUID for `Idempotency-Key`; `crypto.randomUUID` is missing outside secure browser contexts. */
@@ -106,8 +110,9 @@ function uuid(): string {
   const { crypto } = globalThis;
   if (typeof crypto?.randomUUID === "function") return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));
-  bytes[6] = ((bytes[6] ?? 0) & 0x0f) | 0x40;
-  bytes[8] = ((bytes[8] ?? 0) & 0x3f) | 0x80;
+  // Version 4 and the RFC 9562 variant
+  bytes[6] = ((bytes[6] ?? 0) % 16) + 0x40;
+  bytes[8] = ((bytes[8] ?? 0) % 64) + 0x80;
   const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"));
   return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex.slice(6, 8).join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10).join("")}`;
 }
@@ -118,6 +123,13 @@ function createHeaders(options: CreateCodeOptions) {
     "Idempotency-Key": options.idempotencyKey ?? uuid(),
     Prefer: options.minimal ? "return=minimal" : undefined,
   };
+}
+
+function atLeastOne<T>(inputs: T[]): T[] {
+  if (!Array.isArray(inputs) || inputs.length === 0) {
+    throw new TypeError("createMany needs at least one code");
+  }
+  return inputs;
 }
 
 function requestOptions(options: CreateCodeOptions): RequestOptions {
@@ -149,8 +161,8 @@ export class Qrdx {
 
   constructor(options: ClientOptions = {}) {
     this.#transport = new Transport(options);
-    const send = <T>(call: Call, requestOptions?: RequestOptions) =>
-      this.#transport.send<T>(call, requestOptions);
+    const send = <T>(build: () => Call, requestOptions?: RequestOptions) =>
+      this.#transport.send<T>(build, requestOptions);
     this.codes = new Codes(send);
     this.aliases = new Aliases(send);
     this.conversions = new Conversions(send);
@@ -176,17 +188,19 @@ export class Qrdx {
    * svg.text(); // "<svg …"
    * ```
    */
-  async render(
+  render(
     value: string,
     options: RenderOptions = {},
-    requestOptions?: RequestOptions,
+    requestOptions?: RequestOptions
   ): Promise<Image> {
-    const { style, engineDefaults = true, ...query } = options;
-    const design: Style | undefined =
-      engineDefaults && !query.item ? { ...ENGINE_DEFAULTS, ...style } : style;
-    const hasDesign = design !== undefined && Object.keys(design).length > 0;
-    return this.#transport.send(
-      {
+    return this.#transport.send(() => {
+      const { style, engineDefaults = true, ...query } = options;
+      const design: Style | undefined =
+        engineDefaults && !query.item
+          ? { ...ENGINE_DEFAULTS, ...style }
+          : style;
+      const hasDesign = design !== undefined && Object.keys(design).length > 0;
+      return {
         method: "GET",
         path: "/qr",
         query: {
@@ -197,21 +211,21 @@ export class Qrdx {
         // GET /qr limits by IP address; a key would only expose it
         auth: query.logoFileId ? "required" : "none",
         read: "image",
-      },
-      requestOptions,
-    );
+      };
+    }, requestOptions);
   }
 
   /** The user the key or token acts for (`GET /me`). */
-  async me(options?: RequestOptions): Promise<Profile> {
+  me(options?: RequestOptions): Promise<Profile> {
     return this.#transport.send(
-      { method: "GET", path: "/me", read: "data" },
-      options,
+      () => ({ method: "GET", path: "/me", read: "data" }),
+      options
     );
   }
 }
 
-type Send = <T>(call: Call, options?: RequestOptions) => Promise<T>;
+// Calls are built inside send, so a bad argument rejects the promise
+type Send = <T>(build: () => Call, options?: RequestOptions) => Promise<T>;
 
 abstract class Resource {
   protected readonly send: Send;
@@ -224,17 +238,32 @@ abstract class Resource {
 /** Dynamic codes: `qrdx.codes`. */
 export class Codes extends Resource {
   /** One page of codes (`GET /codes`). `status` is `active` (default), `archived` or `all`. */
-  async list(params: ListCodesParams = {}, options?: RequestOptions): Promise<Page<Code>> {
-    return this.send({ method: "GET", path: "/codes", query: { ...params }, read: "page" }, options);
+  list(
+    params: ListCodesParams = {},
+    options?: RequestOptions
+  ): Promise<Page<Code>> {
+    return this.send(
+      () => ({
+        method: "GET",
+        path: "/codes",
+        query: { ...params },
+        read: "page",
+      }),
+      options
+    );
   }
 
   /** Every code, page by page: `for await (const code of qrdx.codes.iterate())`. */
   iterate(
-    params: Omit<ListCodesParams, "limit" | "offset"> & { pageSize?: number } = {},
-    options?: RequestOptions,
+    params: Omit<ListCodesParams, "limit" | "offset"> & {
+      pageSize?: number;
+    } = {},
+    options?: RequestOptions
   ): AsyncGenerator<Code, void, undefined> {
     const { pageSize = 100, ...query } = params;
-    return paginate((offset) => this.list({ ...query, limit: pageSize, offset }, options));
+    return paginate((offset) =>
+      this.list({ ...query, limit: pageSize, offset }, options)
+    );
   }
 
   /**
@@ -242,62 +271,86 @@ export class Codes extends Resource {
    * encodes. Each call sends an `Idempotency-Key`, so a retry after a timeout
    * returns the code the first try made.
    */
-  async create(input: CreateCodeInput, options: CreateCodeOptions = {}): Promise<Code> {
+  create(
+    input: CreateCodeInput,
+    options: CreateCodeOptions = {}
+  ): Promise<Code> {
     return this.send(
-      {
+      () => ({
         method: "POST",
         path: "/codes",
         body: input,
         headers: createHeaders(options),
         retrySafe: true,
         read: "data",
-      },
-      requestOptions(options),
+      }),
+      requestOptions(options)
     );
   }
 
   /** Creates up to 1,000 codes in one request, all or nothing (Pro). */
-  async createMany(inputs: CreateCodeInput[], options: CreateCodeOptions = {}): Promise<Code[]> {
-    if (!Array.isArray(inputs) || inputs.length === 0) {
-      throw new TypeError("createMany needs at least one code");
-    }
+  createMany(
+    inputs: CreateCodeInput[],
+    options: CreateCodeOptions = {}
+  ): Promise<Code[]> {
     return this.send(
-      {
+      () => ({
         method: "POST",
         path: "/codes",
-        body: inputs,
+        body: atLeastOne(inputs),
         headers: createHeaders(options),
         retrySafe: true,
         read: "data",
-      },
-      requestOptions(options),
+      }),
+      requestOptions(options)
     );
   }
 
-  async get(codeId: string, options?: RequestOptions): Promise<Code> {
-    return this.send({ method: "GET", path: `/codes/${id(codeId)}`, read: "data" }, options);
+  get(codeId: string, options?: RequestOptions): Promise<Code> {
+    return this.send(
+      () => ({ method: "GET", path: `/codes/${id(codeId)}`, read: "data" }),
+      options
+    );
   }
 
   /** Changes a code (`PATCH /codes/{id}`): only the fields you pass are sent. */
-  async update(codeId: string, changes: UpdateCodeInput, options?: RequestOptions): Promise<Code> {
-    if (!hasFields(changes)) {
-      throw new TypeError("update needs at least one field to change");
-    }
+  update(
+    codeId: string,
+    changes: UpdateCodeInput,
+    options?: RequestOptions
+  ): Promise<Code> {
     return this.send(
-      { method: "PATCH", path: `/codes/${id(codeId)}`, body: changes, read: "data" },
-      options,
+      () => ({
+        method: "PATCH",
+        path: `/codes/${id(codeId)}`,
+        body: someFields(changes),
+        read: "data",
+      }),
+      options
     );
   }
 
-  async delete(codeId: string, options?: RequestOptions): Promise<Deleted> {
-    return this.send({ method: "DELETE", path: `/codes/${id(codeId)}`, read: "data" }, options);
+  delete(codeId: string, options?: RequestOptions): Promise<Deleted> {
+    return this.send(
+      () => ({ method: "DELETE", path: `/codes/${id(codeId)}`, read: "data" }),
+      options
+    );
   }
 
   /** Scan analytics for a range (`GET /codes/{id}/scans`); `limit` above 0 adds individual scans. */
-  async scans(codeId: string, params: ScansParams = {}, options?: RequestOptions): Promise<ScanAnalytics> {
+  scans(
+    codeId: string,
+    params: ScansParams = {},
+    options?: RequestOptions
+  ): Promise<ScanAnalytics> {
     return this.send(
-      { method: "GET", path: `/codes/${id(codeId)}/scans`, query: { ...params }, read: "data" },
-      options,
+      () => ({
+        method: "GET",
+        path: `/codes/${id(codeId)}/scans`,
+        query: { ...params },
+        read: "data",
+      }),
+      options
     );
   }
 
@@ -305,12 +358,16 @@ export class Codes extends Resource {
   async *iterateScanEvents(
     codeId: string,
     params: { range?: ScanRange; pageSize?: number } = {},
-    options?: RequestOptions,
+    options?: RequestOptions
   ): AsyncGenerator<ScanEvent, void, undefined> {
     const { range, pageSize = 500 } = params;
     let before: string | undefined;
     while (true) {
-      const result = await this.scans(codeId, { range, limit: pageSize, before }, options);
+      const result = await this.scans(
+        codeId,
+        { range, limit: pageSize, before },
+        options
+      );
       yield* result.events ?? [];
       before = result.nextBefore ?? undefined;
       if (!before) return;
@@ -320,29 +377,48 @@ export class Codes extends Resource {
 
 /** Path aliases: old links on a code's custom domain (`qrdx.aliases`). */
 export class Aliases extends Resource {
-  async list(codeId: string, options?: RequestOptions): Promise<PathAlias[]> {
-    return this.send({ method: "GET", path: `/codes/${id(codeId)}/aliases`, read: "data" }, options);
+  list(codeId: string, options?: RequestOptions): Promise<PathAlias[]> {
+    return this.send(
+      () => ({
+        method: "GET",
+        path: `/codes/${id(codeId)}/aliases`,
+        read: "data",
+      }),
+      options
+    );
   }
 
   /** Makes `path` (such as `/r/abc`, or the whole old link) on the code's custom domain open the code. */
-  async add(codeId: string, path: string, options?: RequestOptions): Promise<PathAlias> {
+  add(
+    codeId: string,
+    path: string,
+    options?: RequestOptions
+  ): Promise<PathAlias> {
     // Adding an alias the code already has answers 200 with it, so a retry is safe
     return this.send(
-      {
+      () => ({
         method: "POST",
         path: `/codes/${id(codeId)}/aliases`,
         body: { path },
         retrySafe: true,
         read: "data",
-      },
-      options,
+      }),
+      options
     );
   }
 
-  async delete(codeId: string, aliasId: string, options?: RequestOptions): Promise<Deleted> {
+  delete(
+    codeId: string,
+    aliasId: string,
+    options?: RequestOptions
+  ): Promise<Deleted> {
     return this.send(
-      { method: "DELETE", path: `/codes/${id(codeId)}/aliases/${id(aliasId)}`, read: "data" },
-      options,
+      () => ({
+        method: "DELETE",
+        path: `/codes/${id(codeId)}/aliases/${id(aliasId)}`,
+        read: "data",
+      }),
+      options
     );
   }
 }
@@ -355,68 +431,95 @@ export class Conversions extends Resource {
    * `duplicate: true`, so the call is retried on a server error. The key is
    * sent when the client has one; a `sid` alone needs none.
    */
-  async create(input: CreateConversionInput, options?: RequestOptions): Promise<Conversion> {
+  create(
+    input: CreateConversionInput,
+    options?: RequestOptions
+  ): Promise<Conversion> {
     return this.send(
-      {
+      () => ({
         method: "POST",
         path: "/conversions",
         body: input,
         auth: "optional",
         retrySafe: input.id !== undefined,
         read: "json",
-      },
-      options,
+      }),
+      options
     );
   }
 }
 
 /** REST hooks: event subscriptions (`qrdx.hooks`). Hooks use snake_case, as the API sends them. */
 export class Hooks extends Resource {
-  async list(options?: RequestOptions): Promise<Hook[]> {
-    return this.send({ method: "GET", path: "/hooks", read: "data" }, options);
+  list(options?: RequestOptions): Promise<Hook[]> {
+    return this.send(
+      () => ({ method: "GET", path: "/hooks", read: "data" }),
+      options
+    );
   }
 
   /** Subscribes `targetUrl` to `events`. The answer's `secret` is shown only once. */
-  async create(input: CreateHookInput, options?: RequestOptions): Promise<CreatedHook> {
-    if (!Array.isArray(input.events)) {
-      throw new TypeError('events must be a list of event names, such as ["scan.created"]');
-    }
-    return this.send(
-      {
+  create(
+    input: CreateHookInput,
+    options?: RequestOptions
+  ): Promise<CreatedHook> {
+    return this.send(() => {
+      if (!Array.isArray(input.events)) {
+        throw new TypeError(
+          'events must be a list of event names, such as ["scan.created"]'
+        );
+      }
+      return {
         method: "POST",
         path: "/hooks",
         body: { target_url: input.targetUrl, events: input.events },
         read: "json",
-      },
-      options,
+      };
+    }, options);
+  }
+
+  get(hookId: string, options?: RequestOptions): Promise<Hook> {
+    return this.send(
+      () => ({ method: "GET", path: `/hooks/${id(hookId)}`, read: "data" }),
+      options
     );
   }
 
-  async get(hookId: string, options?: RequestOptions): Promise<Hook> {
-    return this.send({ method: "GET", path: `/hooks/${id(hookId)}`, read: "data" }, options);
-  }
-
-  async delete(hookId: string, options?: RequestOptions): Promise<void> {
-    return this.send({ method: "DELETE", path: `/hooks/${id(hookId)}`, read: "none" }, options);
+  delete(hookId: string, options?: RequestOptions): Promise<void> {
+    return this.send(
+      () => ({ method: "DELETE", path: `/hooks/${id(hookId)}`, read: "none" }),
+      options
+    );
   }
 
   /** Sample payloads of `event`, shaped like real deliveries (`GET /hooks/sample`). */
-  async samples(event: HookEvent, options?: RequestOptions): Promise<WebhookEvent[]> {
+  samples(event: HookEvent, options?: RequestOptions): Promise<WebhookEvent[]> {
     return this.send(
-      { method: "GET", path: "/hooks/sample", query: { event }, read: "json" },
-      options,
+      () => ({
+        method: "GET",
+        path: "/hooks/sample",
+        query: { event },
+        read: "json",
+      }),
+      options
     );
   }
 }
 
 /** Saved themes (`qrdx.themes`). */
 export class Themes extends Resource {
-  async list(options?: RequestOptions): Promise<Theme[]> {
-    return this.send({ method: "GET", path: "/themes", read: "data" }, options);
+  list(options?: RequestOptions): Promise<Theme[]> {
+    return this.send(
+      () => ({ method: "GET", path: "/themes", read: "data" }),
+      options
+    );
   }
 
-  async get(themeId: string, options?: RequestOptions): Promise<Theme> {
-    return this.send({ method: "GET", path: `/themes/${id(themeId)}`, read: "data" }, options);
+  get(themeId: string, options?: RequestOptions): Promise<Theme> {
+    return this.send(
+      () => ({ method: "GET", path: `/themes/${id(themeId)}`, read: "data" }),
+      options
+    );
   }
 }
 
@@ -426,107 +529,154 @@ export class Barcodes extends Resource {
    * A barcode image, with no key: `GET /barcode`, or `POST /barcode` with
    * `method: "POST"`, which keeps `data` out of URLs and logs (and isn't cached).
    */
-  async render(input: RenderBarcodeInput, options?: RequestOptions): Promise<Image> {
-    const { method = "GET", ...body } = input;
-    if (method === "POST") {
-      return this.send(
-        { method: "POST", path: "/barcode", body, auth: "none", retrySafe: true, read: "image" },
-        options,
-      );
-    }
-    if (method !== "GET") {
-      throw new TypeError('method must be "GET" or "POST"');
-    }
-    const { text, rotate, ...query } = body;
-    return this.send(
-      {
-        method: "GET",
-        path: "/barcode",
-        query: {
-          ...query,
-          text: text === undefined ? undefined : String(text),
-          rotate: rotate === undefined ? undefined : String(rotate),
-        },
-        auth: "none",
-        read: "image",
-      },
-      options,
-    );
+  render(input: RenderBarcodeInput, options?: RequestOptions): Promise<Image> {
+    return this.send(() => barcodeImageCall(input), options);
   }
 
   /** One page of saved barcodes. `status` is `active` (default) or `trash`. */
-  async list(params: ListBarcodesParams = {}, options?: RequestOptions): Promise<Page<Barcode>> {
-    return this.send({ method: "GET", path: "/barcodes", query: { ...params }, read: "page" }, options);
+  list(
+    params: ListBarcodesParams = {},
+    options?: RequestOptions
+  ): Promise<Page<Barcode>> {
+    return this.send(
+      () => ({
+        method: "GET",
+        path: "/barcodes",
+        query: { ...params },
+        read: "page",
+      }),
+      options
+    );
   }
 
   /** Every saved barcode, page by page. */
   iterate(
-    params: Omit<ListBarcodesParams, "limit" | "offset"> & { pageSize?: number } = {},
-    options?: RequestOptions,
+    params: Omit<ListBarcodesParams, "limit" | "offset"> & {
+      pageSize?: number;
+    } = {},
+    options?: RequestOptions
   ): AsyncGenerator<Barcode, void, undefined> {
     const { pageSize = 100, ...query } = params;
-    return paginate((offset) => this.list({ ...query, limit: pageSize, offset }, options));
-  }
-
-  /** Saves a barcode (`POST /barcodes`). Not retried on a server error: a repeat would save it twice. */
-  async create(input: CreateBarcodeInput, options?: RequestOptions): Promise<Barcode> {
-    return this.send(
-      { method: "POST", path: "/barcodes", body: input, retrySafe: false, read: "data" },
-      options,
+    return paginate((offset) =>
+      this.list({ ...query, limit: pageSize, offset }, options)
     );
   }
 
-  async get(barcodeId: string, options?: RequestOptions): Promise<Barcode> {
-    return this.send({ method: "GET", path: `/barcodes/${id(barcodeId)}`, read: "data" }, options);
+  /** Saves a barcode (`POST /barcodes`). Not retried on a server error: a repeat would save it twice. */
+  create(
+    input: CreateBarcodeInput,
+    options?: RequestOptions
+  ): Promise<Barcode> {
+    return this.send(
+      () => ({
+        method: "POST",
+        path: "/barcodes",
+        body: input,
+        retrySafe: false,
+        read: "data",
+      }),
+      options
+    );
   }
 
-  async update(barcodeId: string, changes: UpdateBarcodeInput, options?: RequestOptions): Promise<Barcode> {
-    if (!hasFields(changes)) {
-      throw new TypeError("update needs at least one field to change");
-    }
+  get(barcodeId: string, options?: RequestOptions): Promise<Barcode> {
     return this.send(
-      { method: "PATCH", path: `/barcodes/${id(barcodeId)}`, body: changes, read: "data" },
-      options,
+      () => ({
+        method: "GET",
+        path: `/barcodes/${id(barcodeId)}`,
+        read: "data",
+      }),
+      options
+    );
+  }
+
+  update(
+    barcodeId: string,
+    changes: UpdateBarcodeInput,
+    options?: RequestOptions
+  ): Promise<Barcode> {
+    return this.send(
+      () => ({
+        method: "PATCH",
+        path: `/barcodes/${id(barcodeId)}`,
+        body: someFields(changes),
+        read: "data",
+      }),
+      options
     );
   }
 
   /** Moves a saved barcode to the trash. */
-  async delete(barcodeId: string, options?: RequestOptions): Promise<Deleted> {
-    return this.send({ method: "DELETE", path: `/barcodes/${id(barcodeId)}`, read: "data" }, options);
+  delete(barcodeId: string, options?: RequestOptions): Promise<Deleted> {
+    return this.send(
+      () => ({
+        method: "DELETE",
+        path: `/barcodes/${id(barcodeId)}`,
+        read: "data",
+      }),
+      options
+    );
   }
 
   /** A saved barcode's image (`GET /barcodes/{id}/image`). */
-  async image(barcodeId: string, params: BarcodeImageParams = {}, options?: RequestOptions): Promise<Image> {
+  image(
+    barcodeId: string,
+    params: BarcodeImageParams = {},
+    options?: RequestOptions
+  ): Promise<Image> {
     return this.send(
-      { method: "GET", path: `/barcodes/${id(barcodeId)}/image`, query: { ...params }, read: "image" },
-      options,
+      () => ({
+        method: "GET",
+        path: `/barcodes/${id(barcodeId)}/image`,
+        query: { ...params },
+        read: "image",
+      }),
+      options
     );
   }
 }
 
 /** Community frames, themes and templates, with no key (`qrdx.community`). */
 export class Community extends Resource {
-  async list(params: ListCommunityParams = {}, options?: RequestOptions): Promise<Page<CommunityItem>> {
+  list(
+    params: ListCommunityParams = {},
+    options?: RequestOptions
+  ): Promise<Page<CommunityItem>> {
     return this.send(
-      { method: "GET", path: "/community/items", query: { ...params }, auth: "none", read: "page" },
-      options,
+      () => ({
+        method: "GET",
+        path: "/community/items",
+        query: { ...params },
+        auth: "none",
+        read: "page",
+      }),
+      options
     );
   }
 
   /** Every item, page by page. */
   iterate(
-    params: Omit<ListCommunityParams, "limit" | "offset"> & { pageSize?: number } = {},
-    options?: RequestOptions,
+    params: Omit<ListCommunityParams, "limit" | "offset"> & {
+      pageSize?: number;
+    } = {},
+    options?: RequestOptions
   ): AsyncGenerator<CommunityItem, void, undefined> {
     const { pageSize = 50, ...query } = params;
-    return paginate((offset) => this.list({ ...query, limit: pageSize, offset }, options));
+    return paginate((offset) =>
+      this.list({ ...query, limit: pageSize, offset }, options)
+    );
   }
 
   /** One item, such as `frame:wifi-card`; draw a frame or theme with `qrdx.render(value, { item })`. */
-  async get(itemId: string, options?: RequestOptions): Promise<CommunityItemDetail> {
+  get(itemId: string, options?: RequestOptions): Promise<CommunityItemDetail> {
     return this.send(
-      { method: "GET", path: `/community/items/${id(itemId)}`, auth: "none", read: "data" },
-      options,
+      () => ({
+        method: "GET",
+        path: `/community/items/${id(itemId)}`,
+        auth: "none",
+        read: "data",
+      }),
+      options
     );
   }
 }
@@ -534,14 +684,43 @@ export class Community extends Resource {
 /** AI QR art (`qrdx.art`). Each image uses one credit of the workspace's monthly allowance. */
 export class Art extends Resource {
   /** Paints a QR code into AI artwork (`POST /art`): `data.imageUrl` is a PNG data URL. */
-  async create(input: CreateArtInput, options?: RequestOptions): Promise<ArtResult> {
-    return this.send(artCall(input, "json"), options);
+  create(input: CreateArtInput, options?: RequestOptions): Promise<ArtResult> {
+    return this.send(() => artCall(input, "json"), options);
   }
 
   /** The same artwork as `create`, as PNG bytes (`POST /art?format=png`). */
-  async createPng(input: CreateArtInput, options?: RequestOptions): Promise<Image> {
-    return this.send(artCall(input, "image"), options);
+  createPng(input: CreateArtInput, options?: RequestOptions): Promise<Image> {
+    return this.send(() => artCall(input, "image"), options);
   }
+}
+
+function barcodeImageCall(input: RenderBarcodeInput): Call {
+  const { method = "GET", ...body } = input;
+  if (method === "POST") {
+    return {
+      method: "POST",
+      path: "/barcode",
+      body,
+      auth: "none",
+      retrySafe: true,
+      read: "image",
+    };
+  }
+  if (method !== "GET") {
+    throw new TypeError('method must be "GET" or "POST"');
+  }
+  const { text, rotate, ...query } = body;
+  return {
+    method: "GET",
+    path: "/barcode",
+    query: {
+      ...query,
+      text: text === undefined ? undefined : String(text),
+      rotate: rotate === undefined ? undefined : String(rotate),
+    },
+    auth: "none",
+    read: "image",
+  };
 }
 
 function artCall(input: CreateArtInput, read: "json" | "image"): Call {

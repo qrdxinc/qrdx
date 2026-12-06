@@ -20,7 +20,9 @@ describe("the mock API", () => {
 
   it("refuses unknown query parameters and bad values", async () => {
     const mock = createMockApi();
-    await mock.fetch(`${BASE}/codes?status=deleted&limit=500&quiet_zone=2`, { headers: auth });
+    await mock.fetch(`${BASE}/codes?status=deleted&limit=500&quiet_zone=2`, {
+      headers: auth,
+    });
     const problems = mock.problems.join("\n");
     expect(problems).toMatch(/query status="deleted"/);
     expect(problems).toMatch(/query limit="500"/);

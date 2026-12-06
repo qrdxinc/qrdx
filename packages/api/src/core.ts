@@ -86,7 +86,7 @@ export class Image {
       !type.startsWith("text/")
     ) {
       throw new TypeError(
-        `A ${type || "binary"} image isn't text: read its bytes from .data`,
+        `A ${type || "binary"} image isn't text: read its bytes from .data`
       );
     }
     return new TextDecoder().decode(this.data);
@@ -126,7 +126,7 @@ export class Page<T> implements Iterable<T> {
 
 /** Every item of a list, page by page, from `fetchPage(offset)`. */
 export async function* paginate<T>(
-  fetchPage: (offset: number) => Promise<Page<T>>,
+  fetchPage: (offset: number) => Promise<Page<T>>
 ): AsyncGenerator<T, void, undefined> {
   let offset = 0;
   while (true) {
@@ -236,7 +236,7 @@ export class Transport {
     const fetcher = options.fetch ?? globalThis.fetch;
     if (typeof fetcher !== "function") {
       throw new QrdxError(
-        "There's no global fetch here: pass one as the fetch option",
+        "There's no global fetch here: pass one as the fetch option"
       );
     }
     const agent = userAgent();
@@ -252,11 +252,15 @@ export class Transport {
       timeout: options.timeout ?? DEFAULT_TIMEOUT,
       maxRetries,
       maxRetryWait: options.maxRetryWait ?? DEFAULT_MAX_RETRY_WAIT,
-      headers: { ...(agent ? { "User-Agent": agent } : {}), ...options.headers },
+      headers: {
+        ...(agent ? { "User-Agent": agent } : {}),
+        ...options.headers,
+      },
     };
   }
 
-  async send<T>(call: Call, options: RequestOptions = {}): Promise<T> {
+  async send<T>(build: () => Call, options: RequestOptions = {}): Promise<T> {
+    const call = build();
     const { settings } = this;
     const auth = call.auth ?? "required";
     const headers: Record<string, string> = { ...settings.headers };
@@ -268,7 +272,7 @@ export class Transport {
       headers.Authorization = `Bearer ${settings.apiKey}`;
     } else if (auth === "required") {
       throw new MissingAPIKeyError(
-        "This call needs an API key: pass apiKey to new Qrdx() or set QRDX_API_KEY.",
+        "This call needs an API key: pass apiKey to new Qrdx() or set QRDX_API_KEY."
       );
     }
     let body: string | undefined;
@@ -279,7 +283,7 @@ export class Transport {
     const url = settings.baseUrl + call.path + queryString(call.query);
     const timeout = Math.max(
       options.timeout ?? settings.timeout,
-      options.timeout === undefined ? (call.minTimeout ?? 0) : 0,
+      options.timeout === undefined ? (call.minTimeout ?? 0) : 0
     );
     const maxRetries = options.maxRetries ?? settings.maxRetries;
     const retrySafe =
@@ -297,7 +301,10 @@ export class Transport {
       } catch (error) {
         if (signal?.aborted) throw signal.reason;
         // A body that isn't what the API sends isn't a dropped connection
-        if (error instanceof QrdxError && !(error instanceof APIConnectionError)) {
+        if (
+          error instanceof QrdxError &&
+          !(error instanceof APIConnectionError)
+        ) {
           throw error;
         }
         const delay = retryDelay(attempt, maxRetries, retrySafe, settings);
@@ -311,7 +318,7 @@ export class Transport {
         maxRetries,
         retrySafe,
         settings,
-        outcome.response,
+        outcome.response
       );
       if (delay === undefined) throw apiError(outcome.response, outcome.body);
       await sleep(delay, signal);
@@ -325,7 +332,7 @@ export class Transport {
     headers: Record<string, string>,
     body: string | undefined,
     timeout: number,
-    signal: AbortSignal | undefined,
+    signal: AbortSignal | undefined
   ): Promise<Outcome> {
     const controller = new AbortController();
     let timedOut = false;
@@ -349,7 +356,7 @@ export class Transport {
     } catch (error) {
       if (timedOut) {
         throw new APITimeoutError(
-          `${call.method} ${url}: no answer within ${timeout} ms`,
+          `${call.method} ${url}: no answer within ${timeout} ms`
         );
       }
       throw error;
@@ -366,7 +373,7 @@ function retryDelay(
   maxRetries: number,
   retrySafe: boolean,
   settings: Settings,
-  response?: Response,
+  response?: Response
 ): number | undefined {
   if (attempt >= maxRetries) return undefined;
   const backoff = Math.min(1000 * 2 ** attempt, 8000) * (1 + Math.random() / 4);
@@ -424,7 +431,7 @@ async function read(call: Call, response: Response): Promise<unknown> {
   if (call.read === "image") {
     return new Image(
       new Uint8Array(await response.arrayBuffer()),
-      response.headers.get("content-type") ?? "application/octet-stream",
+      response.headers.get("content-type") ?? "application/octet-stream"
     );
   }
   const text = await response.text();
@@ -433,26 +440,26 @@ async function read(call: Call, response: Response): Promise<unknown> {
     body = JSON.parse(text);
   } catch {
     throw new QrdxError(
-      `${call.method} ${call.path} answered ${response.status} with a body that isn't JSON`,
+      `${call.method} ${call.path} answered ${response.status} with a body that isn't JSON`
     );
   }
   if (call.read === "json") return body;
   if (!(isRecord(body) && "data" in body)) {
     throw new QrdxError(
-      `${call.method} ${call.path} answered ${response.status} without "data"`,
+      `${call.method} ${call.path} answered ${response.status} without "data"`
     );
   }
   if (call.read === "data") return body.data;
   const pagination = body.pagination;
   if (!(Array.isArray(body.data) && isRecord(pagination))) {
     throw new QrdxError(
-      `${call.method} ${call.path} answered ${response.status} without a page`,
+      `${call.method} ${call.path} answered ${response.status} without a page`
     );
   }
   return new Page(
     body.data,
     Number(pagination.total),
     Number(pagination.limit),
-    Number(pagination.offset),
+    Number(pagination.offset)
   );
 }

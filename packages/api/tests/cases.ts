@@ -16,8 +16,11 @@ export interface Case {
   check: (result: any, call: RecordedCall) => void;
 }
 
-export const exampleData = (operationId: string, status: number, name?: string) =>
-  (example(operationId, status, name) as { data: unknown }).data;
+export const exampleData = (
+  operationId: string,
+  status: number,
+  name?: string
+) => (example(operationId, status, name) as { data: unknown }).data;
 
 export const CASES: Case[] = [
   {
@@ -68,7 +71,8 @@ export const CASES: Case[] = [
   {
     operationId: "listCodes",
     auth: "key",
-    run: (qrdx) => qrdx.codes.list({ status: "all", q: "menu", limit: 10, offset: 0 }),
+    run: (qrdx) =>
+      qrdx.codes.list({ status: "all", q: "menu", limit: 10, offset: 0 }),
     check: (page: Page<unknown>, call) => {
       const body = example("listCodes", 200) as {
         data: unknown[];
@@ -79,7 +83,12 @@ export const CASES: Case[] = [
       expect(page.limit).toBe(body.pagination.limit);
       expect(page.offset).toBe(body.pagination.offset);
       expect([...page]).toEqual(body.data);
-      expect(call.query).toEqual({ status: "all", q: "menu", limit: "10", offset: "0" });
+      expect(call.query).toEqual({
+        status: "all",
+        q: "menu",
+        limit: "10",
+        offset: "0",
+      });
     },
   },
   {
@@ -178,7 +187,10 @@ export const CASES: Case[] = [
     run: (qrdx) => qrdx.aliases.delete(CODE_ID, "cm5alias0000000000000001"),
     check: (deleted, call) => {
       expect(deleted).toEqual(exampleData("deleteCodeAlias", 200));
-      expect(call.pathParams).toEqual({ id: CODE_ID, aliasId: "cm5alias0000000000000001" });
+      expect(call.pathParams).toEqual({
+        id: CODE_ID,
+        aliasId: "cm5alias0000000000000001",
+      });
     },
   },
   {
@@ -323,20 +335,33 @@ export const CASES: Case[] = [
   {
     operationId: "listBarcodes",
     auth: "key",
-    run: (qrdx) => qrdx.barcodes.list({ status: "trash", format: "ean13", limit: 20 }),
+    run: (qrdx) =>
+      qrdx.barcodes.list({ status: "trash", format: "ean13", limit: 20 }),
     check: (page: Page<unknown>, call) => {
       expect(page.data).toEqual(exampleData("listBarcodes", 200));
-      expect(call.query).toEqual({ status: "trash", format: "ean13", limit: "20" });
+      expect(call.query).toEqual({
+        status: "trash",
+        format: "ean13",
+        limit: "20",
+      });
     },
   },
   {
     operationId: "createBarcode",
     auth: "key",
     run: (qrdx) =>
-      qrdx.barcodes.create({ format: "ean13", value: "4006381333931", title: "Shelf label" }),
+      qrdx.barcodes.create({
+        format: "ean13",
+        value: "4006381333931",
+        title: "Shelf label",
+      }),
     check: (barcode, call) => {
       expect(barcode).toEqual(exampleData("createBarcode", 201));
-      expect(call.body).toEqual({ format: "ean13", value: "4006381333931", title: "Shelf label" });
+      expect(call.body).toEqual({
+        format: "ean13",
+        value: "4006381333931",
+        title: "Shelf label",
+      });
     },
   },
   {
@@ -350,7 +375,8 @@ export const CASES: Case[] = [
   {
     operationId: "updateBarcode",
     auth: "key",
-    run: (qrdx) => qrdx.barcodes.update("cm5barcode00000000000001", { title: "Aisle 4" }),
+    run: (qrdx) =>
+      qrdx.barcodes.update("cm5barcode00000000000001", { title: "Aisle 4" }),
     check: (barcode, call) => {
       expect(barcode).toEqual(exampleData("updateBarcode", 200));
       expect(call.body).toEqual({ title: "Aisle 4" });
@@ -367,7 +393,11 @@ export const CASES: Case[] = [
   {
     operationId: "getSavedBarcodeImage",
     auth: "key",
-    run: (qrdx) => qrdx.barcodes.image("cm5barcode00000000000001", { type: "eps", scale: 2 }),
+    run: (qrdx) =>
+      qrdx.barcodes.image("cm5barcode00000000000001", {
+        type: "eps",
+        scale: 2,
+      }),
     check: (image: Image, call) => {
       expect(image.contentType).toBe("application/postscript");
       expect(call.query).toEqual({ type: "eps", scale: "2" });
@@ -388,4 +418,3 @@ export const CASES: Case[] = [
     },
   },
 ];
-

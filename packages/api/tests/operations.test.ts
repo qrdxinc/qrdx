@@ -9,7 +9,7 @@ import { setup } from "./support";
 describe("every operation in the OpenAPI document", () => {
   it("has a case", () => {
     expect(CASES.map((entry) => entry.operationId).sort()).toEqual(
-      operations.map((op) => op.operationId).sort(),
+      operations.map((op) => op.operationId).sort()
     );
     expect(operations).toHaveLength(30);
   });
@@ -37,7 +37,7 @@ describe("calls that share an operation", () => {
         { destinationUrl: "https://example.com/table-1" },
         { destinationUrl: "https://example.com/table-2", slug: "table-2" },
       ],
-      { idempotencyKey: "batch-2026-12-07", minimal: true },
+      { idempotencyKey: "batch-2026-12-07", minimal: true }
     );
     expect(codes).toEqual(exampleData("createCodes", 201, "several"));
     const call = mock.calls[0] as RecordedCall;
@@ -48,7 +48,10 @@ describe("calls that share an operation", () => {
 
   it("art.createPng asks for PNG and returns its bytes", async () => {
     const { qrdx, mock } = setup();
-    const image = await qrdx.art.createPng({ code: CODE_ID, prompt: "paper cut" });
+    const image = await qrdx.art.createPng({
+      code: CODE_ID,
+      prompt: "paper cut",
+    });
     expect(image.contentType).toBe("image/png");
     expect(image.data.byteLength).toBeGreaterThan(0);
     expect(() => image.text()).toThrow(TypeError);
@@ -81,7 +84,11 @@ describe("calls that share an operation", () => {
     });
     await qrdx.render("hello", { item: "theme:ocean" });
     await qrdx.render("hello", { engineDefaults: false });
-    const [flat, item, plain] = mock.calls as [RecordedCall, RecordedCall, RecordedCall];
+    const [flat, item, plain] = mock.calls as [
+      RecordedCall,
+      RecordedCall,
+      RecordedCall,
+    ];
     expect(flat.query).toMatchObject({
       fg: "155dfc",
       body: "rounded",

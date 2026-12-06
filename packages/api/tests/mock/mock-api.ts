@@ -20,7 +20,7 @@ export const DOCUMENT_PATH = join(
   "apps",
   "app",
   "public",
-  "openapi.json",
+  "openapi.json"
 );
 export const document: Json = JSON.parse(readFileSync(DOCUMENT_PATH, "utf8"));
 /** The path the document's server puts before every operation's path. */
@@ -71,7 +71,10 @@ function makeAjv(coerceTypes: boolean) {
   });
   const addFormats = (addFormatsModule as any).default ?? addFormatsModule;
   addFormats(ajv);
-  ajv.addSchema({ components: rewriteRefs(document.components) }, "openapi.json");
+  ajv.addSchema(
+    { components: rewriteRefs(document.components) },
+    "openapi.json"
+  );
   return ajv;
 }
 
@@ -115,7 +118,10 @@ function compileOperations(): Operation[] {
     for (const method of METHODS) {
       const operation = item[method];
       if (!operation) continue;
-      const declared = [...(item.parameters ?? []), ...(operation.parameters ?? [])]
+      const declared = [
+        ...(item.parameters ?? []),
+        ...(operation.parameters ?? []),
+      ]
         .map(resolve)
         .map(
           (param): Param => ({
@@ -127,14 +133,14 @@ function compileOperations(): Operation[] {
               type: "object",
               properties: { value: rewriteRefs(param.schema) as Json },
             }),
-          }),
+          })
         );
       const pathNames: string[] = [];
       const pattern = new RegExp(
         `^${path.replace(/\{([^}]+)\}/g, (_, name: string) => {
           pathNames.push(name);
           return "([^/]+)";
-        })}$`,
+        })}$`
       );
       const json = operation.requestBody?.content?.["application/json"];
       const security: Json[] = operation.security ?? document.security ?? [];
@@ -145,7 +151,9 @@ function compileOperations(): Operation[] {
         pattern,
         pathNames,
         params: declared,
-        body: json ? bodies.compile(rewriteRefs(json.schema) as Json) : undefined,
+        body: json
+          ? bodies.compile(rewriteRefs(json.schema) as Json)
+          : undefined,
         bodyRequired: Boolean(operation.requestBody?.required),
         auth:
           security.length === 0
@@ -208,7 +216,9 @@ export function exampleOf(content: Json, name?: string): unknown {
   const examples: Json = content.examples ?? {};
   const key = name ?? Object.keys(examples)[0];
   if (key === undefined || !(key in examples)) {
-    throw new Error(`No example ${name ?? ""} in ${JSON.stringify(Object.keys(examples))}`);
+    throw new Error(
+      `No example ${name ?? ""} in ${JSON.stringify(Object.keys(examples))}`
+    );
   }
   return resolve(examples[key]).value;
 }
@@ -220,7 +230,11 @@ export function operation(operationId: string): Operation {
 }
 
 /** A documented response's JSON example, such as an error: `example("getCode", 404)`. */
-export function example(operationId: string, status: number, name?: string): unknown {
+export function example(
+  operationId: string,
+  status: number,
+  name?: string
+): unknown {
   const response = resolve(operation(operationId).responses[status]);
   if (!response) throw new Error(`${operationId} has no ${status} response`);
   return exampleOf(response.content["application/json"], name);
@@ -236,7 +250,11 @@ function encode(text: string): Uint8Array {
   return new TextEncoder().encode(text);
 }
 
-function json(status: number, body: unknown, headers: Record<string, string> = {}): MockResponse {
+function json(
+  status: number,
+  body: unknown,
+  headers: Record<string, string> = {}
+): MockResponse {
   return {
     status,
     headers: { "content-type": "application/json", ...headers },
@@ -249,21 +267,27 @@ function requestedType(call: RecordedCall): string | undefined {
   const body = call.body as Json | undefined;
   const candidates = [call.query.format, call.query.type, body?.type];
   for (const candidate of candidates) {
-    if (typeof candidate === "string" && candidate in FORMAT_TYPES) return FORMAT_TYPES[candidate];
+    if (typeof candidate === "string" && candidate in FORMAT_TYPES)
+      return FORMAT_TYPES[candidate];
   }
   return undefined;
 }
 
 /** The document's success answer for a call: its example, in the requested format. */
 function documented(op: Operation, call: RecordedCall): MockResponse {
-  const statuses = Object.keys(op.responses).filter((status) => status.startsWith("2"));
+  const statuses = Object.keys(op.responses).filter((status) =>
+    status.startsWith("2")
+  );
   const status =
-    op.method === "POST" && statuses.includes("201") ? "201" : statuses.sort()[0];
+    op.method === "POST" && statuses.includes("201")
+      ? "201"
+      : statuses.sort()[0];
   if (!status) throw new Error(`${op.operationId} has no 2xx response`);
   const response = resolve(op.responses[status]);
   const content: Json = response.content ?? {};
   const types = Object.keys(content);
-  if (types.length === 0) return { status: Number(status), headers: {}, body: new Uint8Array() };
+  if (types.length === 0)
+    return { status: Number(status), headers: {}, body: new Uint8Array() };
   const wanted = requestedType(call);
   const type = wanted && types.includes(wanted) ? wanted : (types[0] as string);
   const media = content[type];
@@ -275,7 +299,9 @@ function documented(op: Operation, call: RecordedCall): MockResponse {
       const wantsList = Array.isArray(call.body);
       const name =
         names.find(
-          (key) => Array.isArray(resolve(media.examples[key]).value?.data) === wantsList,
+          (key) =>
+            Array.isArray(resolve(media.examples[key]).value?.data) ===
+            wantsList
         ) ?? names[0];
       body = exampleOf(media, name);
     } else {
@@ -284,8 +310,14 @@ function documented(op: Operation, call: RecordedCall): MockResponse {
     return json(Number(status), body);
   }
   const text =
-    "example" in media || media.examples ? String(exampleOf(media)) : `mock ${type}`;
-  return { status: Number(status), headers: { "content-type": type }, body: encode(text) };
+    "example" in media || media.examples
+      ? String(exampleOf(media))
+      : `mock ${type}`;
+  return {
+    status: Number(status),
+    headers: { "content-type": type },
+    body: encode(text),
+  };
 }
 
 export interface MockApi {
@@ -308,8 +340,14 @@ export function createMockApi(): MockApi {
   async function handle(request: MockRequest): Promise<MockResponse> {
     const url = new URL(request.url);
     if (!url.pathname.startsWith(BASE_PATH)) {
-      problems.push(`${request.method} ${url.pathname}: not under ${BASE_PATH}`);
-      return json(404, { code: "NOT_FOUND", message: "Not under the base path", status: 404 });
+      problems.push(
+        `${request.method} ${url.pathname}: not under ${BASE_PATH}`
+      );
+      return json(404, {
+        code: "NOT_FOUND",
+        message: "Not under the base path",
+        status: 404,
+      });
     }
     const path = url.pathname.slice(BASE_PATH.length) || "/";
     let match: RegExpExecArray | null = null;
@@ -320,11 +358,18 @@ export function createMockApi(): MockApi {
     });
     if (!(op && match)) {
       problems.push(`${request.method} ${path}: no such operation`);
-      return json(404, { code: "NOT_FOUND", message: "No such operation", status: 404 });
+      return json(404, {
+        code: "NOT_FOUND",
+        message: "No such operation",
+        status: 404,
+      });
     }
     const values: string[] = (match as RegExpExecArray).slice(1);
     const pathParams = Object.fromEntries(
-      op.pathNames.map((name, index) => [name, decodeURIComponent(values[index] ?? "")]),
+      op.pathNames.map((name, index) => [
+        name,
+        decodeURIComponent(values[index] ?? ""),
+      ])
     );
     const query = Object.fromEntries(url.searchParams);
     let body: unknown;
@@ -350,8 +395,11 @@ export function createMockApi(): MockApi {
     const where = `${op.operationId} (${request.method} ${path})`;
     const issues: string[] = [];
     for (const name of url.searchParams.keys()) {
-      if (url.searchParams.getAll(name).length > 1) issues.push(`query ${name} repeated`);
-      if (!op.params.some((param) => param.in === "query" && param.name === name)) {
+      if (url.searchParams.getAll(name).length > 1)
+        issues.push(`query ${name} repeated`);
+      if (
+        !op.params.some((param) => param.in === "query" && param.name === name)
+      ) {
         issues.push(`unknown query parameter ${name}`);
       }
     }
@@ -367,7 +415,9 @@ export function createMockApi(): MockApi {
         continue;
       }
       if (!param.validate({ value: raw })) {
-        issues.push(`${param.in} ${param.name}=${JSON.stringify(raw)}: ${errors(param.validate)}`);
+        issues.push(
+          `${param.in} ${param.name}=${JSON.stringify(raw)}: ${errors(param.validate)}`
+        );
       }
     }
     if (op.body) {
@@ -375,7 +425,8 @@ export function createMockApi(): MockApi {
         if (op.bodyRequired) issues.push("missing body");
       } else {
         const type = request.headers.get("content-type") ?? "";
-        if (!type.startsWith("application/json")) issues.push(`body sent as ${type || "no content type"}`);
+        if (!type.startsWith("application/json"))
+          issues.push(`body sent as ${type || "no content type"}`);
         if (!op.body(body)) issues.push(`body: ${errors(op.body)}`);
       }
     } else if (request.body !== undefined) {
@@ -409,7 +460,9 @@ export function createMockApi(): MockApi {
         const signal = request.signal;
         if (!signal) return;
         if (signal.aborted) reject(signal.reason);
-        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+        signal.addEventListener("abort", () => reject(signal.reason), {
+          once: true,
+        });
       });
     }
     return toResponse(next);
@@ -424,7 +477,11 @@ export function createMockApi(): MockApi {
       };
     }
     if (reply.body === undefined) {
-      return { status: reply.status, headers: reply.headers ?? {}, body: new Uint8Array() };
+      return {
+        status: reply.status,
+        headers: reply.headers ?? {},
+        body: new Uint8Array(),
+      };
     }
     return json(reply.status, reply.body, reply.headers);
   }
@@ -446,10 +503,13 @@ export function createMockApi(): MockApi {
         signal: init.signal,
       });
       const empty = answer.status === 204 || answer.status === 304;
-      return new Response(empty ? null : (answer.body as Uint8Array<ArrayBuffer>), {
-        status: answer.status,
-        headers: answer.headers,
-      });
+      return new Response(
+        empty ? null : (answer.body as Uint8Array<ArrayBuffer>),
+        {
+          status: answer.status,
+          headers: answer.headers,
+        }
+      );
     },
   };
 }

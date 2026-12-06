@@ -2,14 +2,14 @@
 // today's apps/app/public/openapi.json. After the document changes, run
 // `bun run --filter @qrdx/api generate` and commit the result.
 import { readFileSync } from "node:fs";
-import { expect, it } from "vitest";
+import { expect, it as test } from "vitest";
 import { generateTypes, OUTPUT } from "../scripts/openapi-types.ts";
 
-it("the generated types match the OpenAPI document", async () => {
+test("the generated types match the OpenAPI document", async () => {
   const committed = readFileSync(OUTPUT, "utf8");
   const fresh = await generateTypes();
   expect(
     committed === fresh,
-    "src/generated/openapi.ts is stale: run `bun run --filter @qrdx/api generate`",
+    "src/generated/openapi.ts is stale: run `bun run --filter @qrdx/api generate`"
   ).toBe(true);
 });

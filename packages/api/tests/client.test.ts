@@ -29,7 +29,7 @@ import { BASE_URL, setup } from "./support";
 function settle<T>(promise: Promise<T>) {
   return promise.then(
     (value) => ({ ok: true as const, value }),
-    (error: unknown) => ({ ok: false as const, error }),
+    (error: unknown) => ({ ok: false as const, error })
   );
 }
 
@@ -58,7 +58,11 @@ describe("retries", () => {
 
   it("retries a GET after a 503, with backoff", async () => {
     const { qrdx, mock } = setup();
-    mock.queue("getCode", { status: 503, body: UNAVAILABLE }, { status: 502, raw: "Bad gateway" });
+    mock.queue(
+      "getCode",
+      { status: 503, body: UNAVAILABLE },
+      { status: 502, raw: "Bad gateway" }
+    );
     const result = settle(qrdx.codes.get(CODE_ID));
     await vi.advanceTimersByTimeAsync(999);
     expect(mock.calls).toHaveLength(1);
@@ -73,7 +77,11 @@ describe("retries", () => {
 
   it("throws the last error once the retries run out", async () => {
     const { qrdx, mock } = setup({ maxRetries: 1 });
-    mock.queue("getCode", { status: 503, body: UNAVAILABLE }, { status: 500, body: UNAVAILABLE });
+    mock.queue(
+      "getCode",
+      { status: 503, body: UNAVAILABLE },
+      { status: 500, body: UNAVAILABLE }
+    );
     const result = failure(qrdx.codes.get(CODE_ID));
     await vi.advanceTimersByTimeAsync(10_000);
     const error = await result;
@@ -90,7 +98,7 @@ describe("retries", () => {
     mock.queue(
       "listCodes",
       { status: 429, body: RATE_LIMITED, headers: { "Retry-After": "3" } },
-      { status: 429, body: RATE_LIMITED, headers: { "Retry-After": inFive } },
+      { status: 429, body: RATE_LIMITED, headers: { "Retry-After": inFive } }
     );
     const result = settle(qrdx.codes.list());
     await vi.advanceTimersByTimeAsync(2999);
@@ -107,7 +115,11 @@ describe("retries", () => {
 
   it("throws at once when Retry-After is longer than maxRetryWait", async () => {
     const { qrdx, mock } = setup({ maxRetryWait: 60_000 });
-    mock.queue("listCodes", { status: 429, body: RATE_LIMITED, headers: { "Retry-After": "3600" } });
+    mock.queue("listCodes", {
+      status: 429,
+      body: RATE_LIMITED,
+      headers: { "Retry-After": "3600" },
+    });
     const error = await failure(qrdx.codes.list());
     expect(error).toBeInstanceOf(RateLimitError);
     expect(error.retryAfter).toBe(3600);
@@ -118,7 +130,9 @@ describe("retries", () => {
   it("retries a 429 with no Retry-After with backoff, even on a call that isn't safe to repeat", async () => {
     const { qrdx, mock } = setup();
     mock.queue("createBarcode", { status: 429, body: RATE_LIMITED });
-    const result = settle(qrdx.barcodes.create({ format: "ean13", value: "4006381333931" }));
+    const result = settle(
+      qrdx.barcodes.create({ format: "ean13", value: "4006381333931" })
+    );
     await vi.advanceTimersByTimeAsync(1000);
     expect(mock.calls).toHaveLength(2);
     expect((await result).ok).toBe(true);
@@ -126,7 +140,11 @@ describe("retries", () => {
 
   it("caps a 5xx's Retry-After at maxRetryWait", async () => {
     const { qrdx, mock } = setup({ maxRetryWait: 2000 });
-    mock.queue("getCode", { status: 503, body: UNAVAILABLE, headers: { "Retry-After": "30" } });
+    mock.queue("getCode", {
+      status: 503,
+      body: UNAVAILABLE,
+      headers: { "Retry-After": "30" },
+    });
     const result = settle(qrdx.codes.get(CODE_ID));
     await vi.advanceTimersByTimeAsync(2000);
     expect(mock.calls).toHaveLength(2);
@@ -136,15 +154,23 @@ describe("retries", () => {
   it("doesn't retry a 5xx on a call that isn't safe to repeat", async () => {
     const { qrdx, mock } = setup();
     mock.queue("createBarcode", { status: 503, body: UNAVAILABLE });
-    const error = await failure(qrdx.barcodes.create({ format: "ean13", value: "4006381333931" }));
+    const error = await failure(
+      qrdx.barcodes.create({ format: "ean13", value: "4006381333931" })
+    );
     expect(error).toBeInstanceOf(InternalServerError);
     expect(mock.calls).toHaveLength(1);
   });
 
   it("retries creating a code with the same Idempotency-Key", async () => {
     const { qrdx, mock } = setup();
-    mock.queue("createCodes", { networkError: "socket hang up" }, { status: 503, body: UNAVAILABLE });
-    const result = settle(qrdx.codes.create({ destinationUrl: "https://example.com" }));
+    mock.queue(
+      "createCodes",
+      { networkError: "socket hang up" },
+      { status: 503, body: UNAVAILABLE }
+    );
+    const result = settle(
+      qrdx.codes.create({ destinationUrl: "https://example.com" })
+    );
     await vi.advanceTimersByTimeAsync(3000);
     expect((await result).ok).toBe(true);
     const keys = mock.calls.map((call) => call.headers.get("idempotency-key"));
@@ -156,7 +182,9 @@ describe("retries", () => {
     const { qrdx, mock } = setup();
     await qrdx.codes.create({ destinationUrl: "https://example.com/a" });
     await qrdx.codes.create({ destinationUrl: "https://example.com/b" });
-    const [first, second] = mock.calls.map((call) => call.headers.get("idempotency-key"));
+    const [first, second] = mock.calls.map((call) =>
+      call.headers.get("idempotency-key")
+    );
     expect(first).not.toBe(second);
   });
 
@@ -168,12 +196,21 @@ describe("retries", () => {
     await vi.advanceTimersByTimeAsync(1000);
     expect((await get).ok).toBe(true);
     const error = await failure(
-      qrdx.hooks.create({ targetUrl: "https://example.com/hook", events: ["scan.created"] }),
+      qrdx.hooks.create({
+        targetUrl: "https://example.com/hook",
+        events: ["scan.created"],
+      })
     );
     expect(error).toBeInstanceOf(APIConnectionError);
-    expect(error.message).toMatch(/POST https:\/\/api\.qrdx\.test\/v1\/hooks: fetch failed/);
+    expect(error.message).toMatch(
+      /POST https:\/\/api\.qrdx\.test\/v1\/hooks: fetch failed/
+    );
     expect(error.cause).toBeInstanceOf(TypeError);
-    expect(mock.calls.map((call) => call.operationId)).toEqual(["getCode", "getCode", "createHook"]);
+    expect(mock.calls.map((call) => call.operationId)).toEqual([
+      "getCode",
+      "getCode",
+      "createHook",
+    ]);
   });
 
   it("retries a conversion only when it has its own id", async () => {
@@ -181,12 +218,16 @@ describe("retries", () => {
     mock.queue(
       "createConversion",
       { status: 500, body: UNAVAILABLE },
-      { status: 500, body: UNAVAILABLE },
+      { status: 500, body: UNAVAILABLE }
     );
-    const without = await failure(qrdx.conversions.create({ code: CODE_ID, name: "signup" }));
+    const without = await failure(
+      qrdx.conversions.create({ code: CODE_ID, name: "signup" })
+    );
     expect(without).toBeInstanceOf(InternalServerError);
     expect(mock.calls).toHaveLength(1);
-    const withId = settle(qrdx.conversions.create({ code: CODE_ID, id: "order_1" }));
+    const withId = settle(
+      qrdx.conversions.create({ code: CODE_ID, id: "order_1" })
+    );
     await vi.advanceTimersByTimeAsync(1000);
     expect((await withId).ok).toBe(true);
     expect(mock.calls).toHaveLength(3);
@@ -225,7 +266,9 @@ describe("errors", () => {
       body,
       headers: status === 429 ? { "Retry-After": "120" } : {},
     });
-    const error = await failure(qrdx.codes.create({ destinationUrl: "https://example.com" }));
+    const error = await failure(
+      qrdx.codes.create({ destinationUrl: "https://example.com" })
+    );
     expect(error).toBeInstanceOf(ErrorClass);
     expect(error).toBeInstanceOf(APIError);
     expect(error).toBeInstanceOf(QrdxError);
@@ -241,7 +284,10 @@ describe("errors", () => {
 
   it("reads the OAuth-style errors of /me and /themes", async () => {
     const { qrdx, mock } = setup();
-    mock.queue("getProfile", { status: 403, body: example("getProfile", 403, "INSUFFICIENT_SCOPE") });
+    mock.queue("getProfile", {
+      status: 403,
+      body: example("getProfile", 403, "INSUFFICIENT_SCOPE"),
+    });
     const error = await failure(qrdx.me());
     expect(error).toBeInstanceOf(PermissionDeniedError);
     expect(error.code).toBe("INSUFFICIENT_SCOPE");
@@ -264,45 +310,86 @@ describe("errors", () => {
     mock.queue("getCode", { status: 200, raw: "<html>captive portal</html>" });
     mock.queue("getTheme", { status: 200, body: { theme: {} } });
     await expect(qrdx.codes.get(CODE_ID)).rejects.toThrow(
-      new QrdxError(`GET /codes/${CODE_ID} answered 200 with a body that isn't JSON`),
+      new QrdxError(
+        `GET /codes/${CODE_ID} answered 200 with a body that isn't JSON`
+      )
     );
-    await expect(qrdx.themes.get("t1")).rejects.toThrow(/answered 200 without "data"/);
+    await expect(qrdx.themes.get("t1")).rejects.toThrow(
+      /answered 200 without "data"/
+    );
     expect(mock.calls).toHaveLength(2);
   });
 
   it("refuses bad arguments before any request", async () => {
     const { qrdx, mock } = setup();
     await expect(qrdx.codes.get("")).rejects.toThrow(TypeError);
-    await expect(qrdx.codes.update(CODE_ID, {})).rejects.toThrow(/at least one field/);
-    await expect(qrdx.codes.update(CODE_ID, { title: undefined })).rejects.toThrow(TypeError);
-    await expect(qrdx.barcodes.update("b1", {})).rejects.toThrow(TypeError);
-    await expect(qrdx.codes.createMany([])).rejects.toThrow(/at least one code/);
-    await expect(qrdx.art.create({ prompt: "no code" })).rejects.toThrow(/text or code/);
+    await expect(qrdx.codes.update(CODE_ID, {})).rejects.toThrow(
+      /at least one field/
+    );
     await expect(
-      qrdx.hooks.create({ targetUrl: "https://example.com", events: "scan.created" as never }),
+      qrdx.codes.update(CODE_ID, { title: undefined })
+    ).rejects.toThrow(TypeError);
+    await expect(qrdx.barcodes.update("b1", {})).rejects.toThrow(TypeError);
+    await expect(qrdx.codes.createMany([])).rejects.toThrow(
+      /at least one code/
+    );
+    await expect(qrdx.art.create({ prompt: "no code" })).rejects.toThrow(
+      /text or code/
+    );
+    await expect(
+      qrdx.hooks.create({
+        targetUrl: "https://example.com",
+        events: "scan.created" as never,
+      })
     ).rejects.toThrow(/list of event names/);
     await expect(
-      qrdx.barcodes.render({ format: "ean13", data: "1", method: "PUT" as never }),
+      qrdx.barcodes.render({
+        format: "ean13",
+        data: "1",
+        method: "PUT" as never,
+      })
     ).rejects.toThrow(/GET" or "POST/);
     expect(mock.calls).toHaveLength(0);
   });
 });
 
 describe("pagination", () => {
-  const codeExample = (example("listCodes", 200) as { data: Record<string, unknown>[] })
-    .data[0] as Record<string, unknown>;
-  const code = (n: number) => ({ ...codeExample, id: `cm5code${n}`, slug: `s${n}` });
-  const page = (ids: number[], total: number, limit: number, offset: number) => ({
+  const codeExample = (
+    example("listCodes", 200) as { data: Record<string, unknown>[] }
+  ).data[0] as Record<string, unknown>;
+  const code = (n: number) => ({
+    ...codeExample,
+    id: `cm5code${n}`,
+    slug: `s${n}`,
+  });
+  const page = (
+    ids: number[],
+    total: number,
+    limit: number,
+    offset: number
+  ) => ({
     status: 200,
     body: { data: ids.map(code), pagination: { total, limit, offset } },
   });
 
   it("iterates every code, page by page", async () => {
     const { qrdx, mock } = setup();
-    mock.queue("listCodes", page([1, 2], 5, 2, 0), page([3, 4], 5, 2, 2), page([5], 5, 2, 4));
+    mock.queue(
+      "listCodes",
+      page([1, 2], 5, 2, 0),
+      page([3, 4], 5, 2, 2),
+      page([5], 5, 2, 4)
+    );
     const ids: unknown[] = [];
-    for await (const item of qrdx.codes.iterate({ status: "all", pageSize: 2 })) ids.push(item.id);
-    expect(ids).toEqual(["cm5code1", "cm5code2", "cm5code3", "cm5code4", "cm5code5"]);
+    for await (const item of qrdx.codes.iterate({ status: "all", pageSize: 2 }))
+      ids.push(item.id);
+    expect(ids).toEqual([
+      "cm5code1",
+      "cm5code2",
+      "cm5code3",
+      "cm5code4",
+      "cm5code5",
+    ]);
     expect(mock.calls.map((call) => call.query)).toEqual([
       { status: "all", limit: "2", offset: "0" },
       { status: "all", limit: "2", offset: "2" },
@@ -313,8 +400,9 @@ describe("pagination", () => {
   it("stops at an empty page even when the total says more", async () => {
     const { qrdx, mock } = setup();
     mock.queue("listCodes", page([1], 10, 1, 0), page([], 10, 1, 1));
-    const items = [];
-    for await (const item of qrdx.codes.iterate({ pageSize: 1 })) items.push(item);
+    const items: unknown[] = [];
+    for await (const item of qrdx.codes.iterate({ pageSize: 1 }))
+      items.push(item);
     expect(items).toHaveLength(1);
     expect(mock.calls).toHaveLength(2);
   });
@@ -333,37 +421,63 @@ describe("pagination", () => {
     const { qrdx, mock } = setup();
     mock.queue("listCodes", page([1, 2], 3, 2, 0), page([3], 3, 2, 2));
     expect((await qrdx.codes.list({ limit: 2 })).hasMore).toBe(true);
-    expect((await qrdx.codes.list({ limit: 2, offset: 2 })).hasMore).toBe(false);
+    expect((await qrdx.codes.list({ limit: 2, offset: 2 })).hasMore).toBe(
+      false
+    );
   });
 
   it("iterates saved barcodes and community items with their page sizes", async () => {
     const { qrdx, mock } = setup();
-    const barcodes = [];
-    for await (const barcode of qrdx.barcodes.iterate({ format: "ean13" })) barcodes.push(barcode);
-    const items = [];
-    for await (const item of qrdx.community.iterate({ type: "theme" })) items.push(item);
+    const barcodes: unknown[] = [];
+    for await (const barcode of qrdx.barcodes.iterate({ format: "ean13" }))
+      barcodes.push(barcode);
+    const items: unknown[] = [];
+    for await (const item of qrdx.community.iterate({ type: "theme" }))
+      items.push(item);
     expect(barcodes.length).toBeGreaterThan(0);
     expect(items.length).toBeGreaterThan(0);
-    expect(mock.calls[0]?.query).toMatchObject({ format: "ean13", limit: "100", offset: "0" });
-    expect(mock.calls.at(-1)?.query).toMatchObject({ type: "theme", limit: "50", offset: "0" });
+    expect(mock.calls[0]?.query).toMatchObject({
+      format: "ean13",
+      limit: "100",
+      offset: "0",
+    });
+    expect(mock.calls.at(-1)?.query).toMatchObject({
+      type: "theme",
+      limit: "50",
+      offset: "0",
+    });
   });
 
   it("follows nextBefore through every scan", async () => {
     const { qrdx, mock } = setup();
-    const analytics = (example("getCodeScans", 200) as { data: Record<string, any> }).data;
-    const event = analytics.events?.[0] ?? { scannedAt: "2026-12-01T10:00:00.000Z" };
+    const analytics = (
+      example("getCodeScans", 200) as { data: Record<string, any> }
+    ).data;
+    const event = analytics.events?.[0] ?? {
+      scannedAt: "2026-12-01T10:00:00.000Z",
+    };
     mock.queue(
       "getCodeScans",
       {
         status: 200,
         body: {
-          data: { ...analytics, events: [event, event], nextBefore: "2026-11-30T10:00:00.000Z" },
+          data: {
+            ...analytics,
+            events: [event, event],
+            nextBefore: "2026-11-30T10:00:00.000Z",
+          },
         },
       },
-      { status: 200, body: { data: { ...analytics, events: [event], nextBefore: null } } },
+      {
+        status: 200,
+        body: { data: { ...analytics, events: [event], nextBefore: null } },
+      }
     );
-    const scans = [];
-    for await (const scan of qrdx.codes.iterateScanEvents(CODE_ID, { range: "90d", pageSize: 2 })) {
+    const scans: unknown[] = [];
+    for await (const scan of qrdx.codes.iterateScanEvents(CODE_ID, {
+      range: "90d",
+      pageSize: 2,
+    })) {
       scans.push(scan);
     }
     expect(scans).toHaveLength(3);
@@ -377,7 +491,10 @@ describe("pagination", () => {
 describe("the key", () => {
   it("is required before any request by every call that needs it", async () => {
     vi.stubEnv("QRDX_API_KEY", "");
-    const needsKey = CASES.filter((entry) => entry.auth === "key" && entry.operationId !== "createConversion");
+    const needsKey = CASES.filter(
+      (entry) =>
+        entry.auth === "key" && entry.operationId !== "createConversion"
+    );
     expect(needsKey).toHaveLength(24);
     for (const entry of needsKey) {
       const { qrdx, mock } = setup({ apiKey: undefined });
@@ -408,11 +525,16 @@ describe("the key", () => {
   it("is sent with a conversion when the client has one, and optional", async () => {
     vi.stubEnv("QRDX_API_KEY", "");
     const keyless = setup({ apiKey: undefined });
-    await keyless.qrdx.conversions.create({ sid: "eyJjIjoiY201In0.sig", name: "signup" });
+    await keyless.qrdx.conversions.create({
+      sid: "eyJjIjoiY201In0.sig",
+      name: "signup",
+    });
     expect(keyless.mock.calls[0]?.headers.get("authorization")).toBeNull();
     const keyed = setup();
     await keyed.qrdx.conversions.create({ sid: "eyJjIjoiY201In0.sig" });
-    expect(keyed.mock.calls[0]?.headers.get("authorization")).toBe(`Bearer ${FAKE_KEY}`);
+    expect(keyed.mock.calls[0]?.headers.get("authorization")).toBe(
+      `Bearer ${FAKE_KEY}`
+    );
   });
 
   it("comes from QRDX_API_KEY, and the option wins", async () => {
@@ -420,11 +542,13 @@ describe("the key", () => {
     const fromEnv = setup({ apiKey: undefined });
     await fromEnv.qrdx.me();
     expect(fromEnv.mock.calls[0]?.headers.get("authorization")).toBe(
-      "Bearer qrdx_fromtheenvironment0000000000000000000",
+      "Bearer qrdx_fromtheenvironment0000000000000000000"
     );
     const fromOption = setup();
     await fromOption.qrdx.me();
-    expect(fromOption.mock.calls[0]?.headers.get("authorization")).toBe(`Bearer ${FAKE_KEY}`);
+    expect(fromOption.mock.calls[0]?.headers.get("authorization")).toBe(
+      `Bearer ${FAKE_KEY}`
+    );
   });
 });
 
@@ -443,7 +567,9 @@ describe("the client", () => {
     const call = mock.calls[0] as RecordedCall;
     expect(call.headers.get("x-team")).toBe("ops");
     expect(call.headers.get("x-request-id")).toBe("r1");
-    expect(call.headers.get("user-agent")).toBe(`qrdx-js/${VERSION} node/${process.versions.node}`);
+    expect(call.headers.get("user-agent")).toBe(
+      `qrdx-js/${VERSION} node/${process.versions.node}`
+    );
   });
 
   it("reads no environment and sends no User-Agent where there's no process (browsers, workers)", async () => {
@@ -478,7 +604,7 @@ describe("the client", () => {
     const qrdx = new Qrdx({
       apiKey: FAKE_KEY,
       baseUrl: BASE_URL,
-      fetch: function (this: unknown, input, init) {
+      fetch(this: unknown, input, init) {
         calls.push(this);
         return mock.fetch(input, init);
       },
@@ -491,7 +617,9 @@ describe("the client", () => {
 describe("aborts and timeouts", () => {
   it("rejects at once with an already-aborted signal", async () => {
     const { qrdx, mock } = setup();
-    const error = await failure(qrdx.codes.get(CODE_ID, { signal: AbortSignal.abort() }));
+    const error = await failure(
+      qrdx.codes.get(CODE_ID, { signal: AbortSignal.abort() })
+    );
     expect(error.name).toBe("AbortError");
     expect(mock.calls).toHaveLength(0);
   });
@@ -500,7 +628,9 @@ describe("aborts and timeouts", () => {
     const { qrdx, mock } = setup();
     mock.queue("getCode", { hang: true });
     const controller = new AbortController();
-    const result = failure(qrdx.codes.get(CODE_ID, { signal: controller.signal }));
+    const result = failure(
+      qrdx.codes.get(CODE_ID, { signal: controller.signal })
+    );
     await vi.waitFor(() => expect(mock.calls).toHaveLength(1));
     const reason = new Error("navigated away");
     controller.abort(reason);
@@ -512,7 +642,9 @@ describe("aborts and timeouts", () => {
     const { qrdx, mock } = setup();
     mock.queue("getCode", { status: 503, body: UNAVAILABLE });
     const controller = new AbortController();
-    const result = failure(qrdx.codes.get(CODE_ID, { signal: controller.signal }));
+    const result = failure(
+      qrdx.codes.get(CODE_ID, { signal: controller.signal })
+    );
     await vi.advanceTimersByTimeAsync(100);
     controller.abort();
     expect((await result).name).toBe("AbortError");
@@ -541,7 +673,9 @@ describe("aborts and timeouts", () => {
     vi.useFakeTimers();
     const { qrdx, mock } = setup({ timeout: 5000 });
     mock.queue("createBarcode", { hang: true });
-    const result = failure(qrdx.barcodes.create({ format: "ean13", value: "4006381333931" }));
+    const result = failure(
+      qrdx.barcodes.create({ format: "ean13", value: "4006381333931" })
+    );
     await vi.advanceTimersByTimeAsync(5000);
     expect(await result).toBeInstanceOf(APITimeoutError);
     expect(mock.calls).toHaveLength(1);
@@ -561,8 +695,13 @@ describe("aborts and timeouts", () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(done).toBe(false);
     await vi.advanceTimersByTimeAsync(1);
-    expect(await art).toMatchObject({ ok: false, error: expect.any(APITimeoutError) });
-    const quick = failure(qrdx.art.create({ text: "https://example.com" }, { timeout: 1000 }));
+    expect(await art).toMatchObject({
+      ok: false,
+      error: expect.any(APITimeoutError),
+    });
+    const quick = failure(
+      qrdx.art.create({ text: "https://example.com" }, { timeout: 1000 })
+    );
     await vi.advanceTimersByTimeAsync(1000);
     expect(await quick).toBeInstanceOf(APITimeoutError);
   });

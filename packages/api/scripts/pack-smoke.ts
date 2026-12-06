@@ -5,7 +5,13 @@
 //
 //   bun run --filter @qrdx/api smoke
 import { execFile } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -32,7 +38,8 @@ const server = createServer(async (request, response) => {
       method: request.method ?? "GET",
       url: `http://${request.headers.host}${request.url}`,
       headers,
-      body: chunks.length > 0 ? Buffer.concat(chunks).toString("utf8") : undefined,
+      body:
+        chunks.length > 0 ? Buffer.concat(chunks).toString("utf8") : undefined,
     });
     response.writeHead(answer.status, answer.headers);
     response.end(answer.body);
@@ -74,16 +81,27 @@ const { constructEvent } = require("@qrdx/api/webhooks");
 
 try {
   // npm pack, publint and are-the-types-wrong
-  await run("npm", ["pack", "--pack-destination", scratch, "--silent"], { cwd: root });
-  const tarballName = readdirSync(scratch).find((file) => file.endsWith(".tgz"));
+  await run("npm", ["pack", "--pack-destination", scratch, "--silent"], {
+    cwd: root,
+  });
+  const tarballName = readdirSync(scratch).find((file) =>
+    file.endsWith(".tgz")
+  );
   if (!tarballName) throw new Error("npm pack wrote no tarball");
   const tarball = join(scratch, tarballName);
   const files = (await run("tar", ["-tzf", tarball])).stdout.trim().split("\n");
-  console.log(`Packed ${tarballName}: ${files.length} files\n  ${files.join("\n  ")}\n`);
+  console.log(
+    `Packed ${tarballName}: ${files.length} files\n  ${files.join("\n  ")}\n`
+  );
 
   const data = readFileSync(tarball);
   const { messages, pkg } = await publint({
-    pack: { tarball: data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) },
+    pack: {
+      tarball: data.buffer.slice(
+        data.byteOffset,
+        data.byteOffset + data.byteLength
+      ),
+    },
   });
   for (const message of messages) {
     console.log(`publint ${message.type}: ${formatMessage(message, pkg)}`);
@@ -94,7 +112,7 @@ try {
   const attw = await run(
     join(root, "node_modules", ".bin", "attw"),
     [tarball, "--format", "table-flipped"],
-    { cwd: root },
+    { cwd: root }
   ).catch((error) => error);
   console.log(attw.stdout.trim());
   if (attw.code) throw new Error("are-the-types-wrong found problems");
@@ -102,11 +120,21 @@ try {
   // A scratch project that installs the tarball
   const project = join(scratch, "project");
   await run("mkdir", ["-p", project]);
-  writeFileSync(join(project, "package.json"), '{ "name": "smoke", "private": true }\n');
-  await run("npm", ["install", tarball, "--no-audit", "--no-fund", "--silent"], { cwd: project });
-  const installed = readdirSync(join(project, "node_modules")).filter((name) => !name.startsWith("."));
+  writeFileSync(
+    join(project, "package.json"),
+    '{ "name": "smoke", "private": true }\n'
+  );
+  await run(
+    "npm",
+    ["install", tarball, "--no-audit", "--no-fund", "--silent"],
+    { cwd: project }
+  );
+  const installed = readdirSync(join(project, "node_modules")).filter(
+    (name) => !name.startsWith(".")
+  );
   console.log(`\nInstalled: ${installed.join(", ")} (no dependencies)`);
-  if (installed.join() !== "@qrdx") throw new Error(`Unexpected packages: ${installed}`);
+  if (installed.join() !== "@qrdx")
+    throw new Error(`Unexpected packages: ${installed}`);
   writeFileSync(join(project, "esm.mjs"), ESM);
   writeFileSync(join(project, "cjs.cjs"), CJS);
 
@@ -117,14 +145,25 @@ try {
     QRDX_BASE_URL: `http://127.0.0.1:${port}/v1`,
     QRDX_API_KEY: FAKE_KEY,
   };
-  for (const script of ["esm.mjs", "cjs.cjs"]) {
-    const { stdout } = await run(process.execPath, [script], { cwd: project, env });
-    console.log(`\nnode ${process.version} ${script}\n${stdout.trim()}`);
+  const runtimes: [string, string, string[]][] = [
+    [`node ${process.version}`, process.execPath, ["esm.mjs", "cjs.cjs"]],
+  ];
+  const bun = await run("bun", ["--version"]).catch(() => null);
+  if (bun)
+    runtimes.push([`bun ${bun.stdout.trim()}`, "bun", ["esm.mjs", "cjs.cjs"]]);
+  else console.log("\nbun isn't installed: skipped");
+  for (const [name, command, scripts] of runtimes) {
+    for (const script of scripts) {
+      const { stdout } = await run(command, [script], { cwd: project, env });
+      console.log(`\n${name} ${script}\n${stdout.trim()}`);
+    }
   }
   if (mock.problems.length > 0) {
     throw new Error(`The mock refused requests:\n${mock.problems.join("\n")}`);
   }
-  console.log(`\nThe mock answered ${mock.calls.length} requests, all valid against openapi.json`);
+  console.log(
+    `\nThe mock answered ${mock.calls.length} requests, all valid against openapi.json`
+  );
 } finally {
   server.close();
   rmSync(scratch, { recursive: true, force: true });
