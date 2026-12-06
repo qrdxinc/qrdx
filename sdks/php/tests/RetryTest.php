@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Qrdx\Tests;
 
 use Psr\Http\Message\RequestInterface;
+use Qrdx\Exception\BadRequestException;
 use Qrdx\Exception\ConnectionException;
 use Qrdx\Exception\InvalidArgumentException;
 use Qrdx\Exception\RateLimitException;
 use Qrdx\Exception\ServerException;
-use Qrdx\Exception\BadRequestException;
 use Qrdx\Tests\Support\NetworkError;
 use Qrdx\Tests\Support\RequestError;
 

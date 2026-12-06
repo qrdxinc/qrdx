@@ -24,6 +24,8 @@ use Psr\Http\Message\ResponseInterface;
 final class MockApi implements ClientInterface
 {
     public const BASE_URL = 'https://api.qrdx.test/v1';
+    private const HOST = 'api.qrdx.test';
+    private const BASE_PATH = '/v1';
 
     /** File types and the content type GET /qr, GET /barcode and POST /art answer with */
     private const CONTENT_TYPES = [
@@ -133,7 +135,7 @@ final class MockApi implements ClientInterface
             return $next($request);
         }
 
-        return $next ?? $this->example($route, $query);
+        return $next ?? $this->example($route, $query, $body);
     }
 
     /**
@@ -147,12 +149,10 @@ final class MockApi implements ClientInterface
     private function check(RequestInterface $request, ?array &$query, mixed &$body): array
     {
         $uri = $request->getUri();
-        $base = parse_url(self::BASE_URL);
-        $basePath = \is_array($base) ? ($base['path'] ?? '') : '';
-        if ($uri->getScheme() !== 'https' || $uri->getHost() !== 'api.qrdx.test' || !str_starts_with($uri->getPath(), $basePath . '/')) {
+        if ($uri->getScheme() !== 'https' || $uri->getHost() !== self::HOST || !str_starts_with($uri->getPath(), self::BASE_PATH . '/')) {
             throw new AssertionFailedError("Request outside the mock API: $uri");
         }
-        $path = substr($uri->getPath(), \strlen($basePath));
+        $path = substr($uri->getPath(), \strlen(self::BASE_PATH));
         $route = $this->api->route($request->getMethod(), $path);
         if ($route === null) {
             throw new AssertionFailedError("No operation for {$request->getMethod()} $path");
@@ -161,7 +161,7 @@ final class MockApi implements ClientInterface
         $operation = $route['operation'];
         $item = '#/paths/' . OpenApi::escape($route['path']);
         foreach (OpenApi::map(OpenApi::map($this->api->at($item))['parameters'] ?? null) as $index => $parameter) {
-            $name = (string) (OpenApi::map($parameter)['name'] ?? '');
+            $name = OpenApi::string(OpenApi::map($parameter)['name'] ?? null);
             $value = $route['params'][$name] ?? throw new AssertionFailedError("$where: no path parameter $name");
             $problems = $this->api->problems($value, "$item/parameters/$index/schema");
             if ($problems !== null) {
@@ -172,12 +172,11 @@ final class MockApi implements ClientInterface
         $query = $this->parseQuery($uri->getQuery(), $where);
         $declared = [];
         foreach (OpenApi::map($operation['parameters'] ?? null) as $index => $parameter) {
-            $pointer = isset(OpenApi::map($parameter)['$ref'])
-                ? (string) OpenApi::map($parameter)['$ref'] . '/schema'
-                : "{$route['pointer']}/parameters/$index/schema";
+            $ref = OpenApi::string(OpenApi::map($parameter)['$ref'] ?? null);
+            $pointer = $ref !== '' ? "$ref/schema" : "{$route['pointer']}/parameters/$index/schema";
             $parameter = $this->api->resolve($parameter);
-            $name = (string) ($parameter['name'] ?? '');
-            $in = (string) ($parameter['in'] ?? '');
+            $name = OpenApi::string($parameter['name'] ?? null);
+            $in = OpenApi::string($parameter['in'] ?? null);
             $declared[$in][$name] = true;
             $value = match ($in) {
                 'query' => $query[$name] ?? null,
@@ -331,8 +330,9 @@ final class MockApi implements ClientInterface
      *
      * @param array{id: string, operation: array<string, mixed>} $route
      * @param array<string, string> $query
+     * @param mixed $body the request's JSON body, decoded as objects
      */
-    private function example(array $route, array $query): ResponseInterface
+    private function example(array $route, array $query, mixed $body): ResponseInterface
     {
         foreach (OpenApi::map($route['operation']['responses'] ?? null) as $status => $response) {
             $status = (int) $status;
@@ -346,13 +346,13 @@ final class MockApi implements ClientInterface
             $file = match ($route['id']) {
                 'getQrImage' => $query['format'] ?? 'svg',
                 'getBarcodeImage', 'getSavedBarcodeImage' => $query['type'] ?? 'svg',
-                'createBarcodeImage' => (string) (OpenApi::map(json_decode((string) end($this->calls)['request']->getBody(), true))['type'] ?? 'svg'),
+                'createBarcodeImage' => $body instanceof \stdClass && \is_string($body->type ?? null) ? $body->type : 'svg',
                 'createArt' => ($query['format'] ?? 'json') === 'png' ? 'png' : null,
                 default => null,
             };
             if ($file === null) {
                 // POST /codes answers a list of codes with its "several" example
-                $several = $route['id'] === 'createCodes' && \is_array(end($this->calls)['body'] ?? null);
+                $several = $route['id'] === 'createCodes' && \is_array($body);
 
                 return $this->json($status, $this->api->example($content['application/json'] ?? null, $several ? 'several' : null));
             }

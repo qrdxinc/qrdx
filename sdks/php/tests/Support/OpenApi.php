@@ -33,7 +33,11 @@ final class OpenApi
         $this->document = $document;
         $this->validator = new Validator(null, 5, false);
         $this->validator->parser()->setDefaultDraftVersion('2020-12');
-        $this->validator->resolver()?->registerRaw(json_decode($json, false, 512, JSON_THROW_ON_ERROR), self::ID);
+        $raw = json_decode($json, false, 512, JSON_THROW_ON_ERROR);
+        if (!$raw instanceof \stdClass) {
+            throw new \RuntimeException("$path isn't a JSON object");
+        }
+        $this->validator->resolver()?->registerRaw($raw, self::ID);
     }
 
     public static function load(): self
@@ -194,6 +198,12 @@ final class OpenApi
     public static function escape(string $segment): string
     {
         return str_replace(['~', '/'], ['~0', '~1'], $segment);
+    }
+
+    /** A string, or '' for anything else. */
+    public static function string(mixed $value): string
+    {
+        return \is_string($value) ? $value : '';
     }
 
     /**

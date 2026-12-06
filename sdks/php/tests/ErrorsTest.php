@@ -54,12 +54,15 @@ final class ErrorsTest extends TestCase
                     self::fail("$operation $status $name didn't throw");
                 } catch (ApiException $error) {
                     $where = "$operation $status $name";
+                    [$code, $message] = [$body['code'] ?? null, $body['message'] ?? null];
+                    self::assertIsString($code, $where);
+                    self::assertIsString($message, $where);
                     self::assertSame(self::CLASSES[$status], $error::class, $where);
                     self::assertSame($status, $error->status, $where);
                     self::assertSame($status, $error->getCode(), $where);
-                    self::assertSame($body['code'], $error->errorCode, $where);
-                    self::assertSame($body['message'], $error->errorMessage, $where);
-                    self::assertSame("$status {$body['code']}: {$body['message']}", $error->getMessage(), $where);
+                    self::assertSame($code, $error->errorCode, $where);
+                    self::assertSame($message, $error->errorMessage, $where);
+                    self::assertSame("$status $code: $message", $error->getMessage(), $where);
                     self::assertSame($body, $error->body, $where);
                     self::assertSame('req_1', $error->headers['x-request-id'] ?? null, $where);
                 }
@@ -109,7 +112,9 @@ final class ErrorsTest extends TestCase
             self::fail('Expected a BadRequestException');
         } catch (BadRequestException $error) {
             self::assertNull($error->retryAfter);
-            self::assertSame([['index' => 1, 'path' => 'destinationUrl', 'message' => 'Invalid URL']], $error->body['data']['details'] ?? null);
+            $data = $error->body['data'] ?? null;
+            self::assertIsArray($data);
+            self::assertSame([['index' => 1, 'path' => 'destinationUrl', 'message' => 'Invalid URL']], $data['details'] ?? null);
         }
     }
 

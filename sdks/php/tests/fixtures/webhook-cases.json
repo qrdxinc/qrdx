@@ -1,0 +1,266 @@
+{
+  "body": "{\"id\":\"evt_1\",\"type\":\"scan.created\",\"created_at\":\"2026-01-05T09:30:00.000Z\",\"data\":{}}",
+  "cases": [
+    {
+      "name": "valid",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": true
+    },
+    {
+      "name": "spaces around parts",
+      "header": " t=1765000000 , v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044 ",
+      "valid": true
+    },
+    {
+      "name": "second v1 matches",
+      "header": "t=1765000000,v1=deadbeef,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": true
+    },
+    {
+      "name": "first v1 matches",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044,v1=zz",
+      "valid": true
+    },
+    {
+      "name": "v1 before t",
+      "header": "v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044,t=1765000000",
+      "valid": true
+    },
+    {
+      "name": "one hex digit off",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934040",
+      "valid": false
+    },
+    {
+      "name": "uppercase hex",
+      "header": "t=1765000000,v1=69132CBA6FB33134CCC0B0C354EEC53BA48DB574DBDAEEBD6C91A48513934044",
+      "valid": false
+    },
+    {
+      "name": "no timestamp",
+      "header": "v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "no v1",
+      "header": "t=1765000000",
+      "valid": false
+    },
+    {
+      "name": "empty v1",
+      "header": "t=1765000000,v1=",
+      "valid": false
+    },
+    {
+      "name": "empty t",
+      "header": "t=,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "letters in t",
+      "header": "t=17650000x0,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "negative t",
+      "header": "t=-1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "plus sign in t",
+      "header": "t=+1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "decimal t",
+      "header": "t=1765000000.0,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "leading zeros in t",
+      "header": "t=0001765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": true
+    },
+    {
+      "name": "leading zeros signed as written",
+      "header": "t=0001765000000,v1=8c12414940b568f74e04f99cc6584ed867f9f240cbde3f2533967fcd303a2be7",
+      "valid": false
+    },
+    {
+      "name": "second = in t",
+      "header": "t=1765000000=9,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": true
+    },
+    {
+      "name": "second = in v1",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044=junk",
+      "valid": true
+    },
+    {
+      "name": "last t wins",
+      "header": "t=1,t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": true
+    },
+    {
+      "name": "last t wins, too old",
+      "header": "t=1765000000,t=1,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "a bad later t is skipped",
+      "header": "t=1765000000,t=abc,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": true
+    },
+    {
+      "name": "at the tolerance",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "now": 1765000300,
+      "valid": true
+    },
+    {
+      "name": "past the tolerance",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "now": 1765000301,
+      "valid": false
+    },
+    {
+      "name": "half a second past",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "now": 1765000300.5,
+      "valid": false
+    },
+    {
+      "name": "from the future",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "now": 1764999699,
+      "valid": false
+    },
+    {
+      "name": "a longer tolerance",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "now": 1765000500,
+      "tolerance": 600,
+      "valid": true
+    },
+    {
+      "name": "digits past a float",
+      "header": "t=9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "full-width digits",
+      "header": "t=１７６５００００００,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "non-ASCII part",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044,x=café",
+      "valid": true
+    },
+    {
+      "name": "non-ASCII in v1",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044é",
+      "valid": false
+    },
+    {
+      "name": "byte order mark",
+      "header": "﻿t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": true
+    },
+    {
+      "name": "no-break spaces",
+      "header": " t=1765000000 ,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": true
+    },
+    {
+      "name": "next line is not trimmed",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "tabs and line breaks",
+      "header": "\tt=1765000000,\nv1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044\r",
+      "valid": true
+    },
+    {
+      "name": "ideographic space",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044　",
+      "valid": true
+    },
+    {
+      "name": "empty parts",
+      "header": ",,t=1765000000,,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044,,",
+      "valid": true
+    },
+    {
+      "name": "only commas",
+      "header": ",,,,",
+      "valid": false
+    },
+    {
+      "name": "uppercase keys",
+      "header": "T=1765000000,V1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "semicolons",
+      "header": "t=1765000000;v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "space before =",
+      "header": "t=1765000000,v1 =69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "valid": false
+    },
+    {
+      "name": "tampered body",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "body": "{\"id\":\"evt_1\",\"type\":\"scan.created\",\"created_at\":\"2026-01-05T09:30:00.000Z\",\"data\":{}} ",
+      "valid": false
+    },
+    {
+      "name": "another secret",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "secret": "whsec_test_0123456789abcdefghijklmnopx",
+      "valid": false
+    },
+    {
+      "name": "a megabyte of commas first",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "repeat": {
+        "text": ",",
+        "times": 1000000
+      },
+      "valid": true
+    },
+    {
+      "name": "ten thousand wrong v1 first",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "repeat": {
+        "text": "v1=0000000000000000000000000000000000000000000000000000000000000000,",
+        "times": 10000
+      },
+      "valid": true
+    }
+  ],
+  "now": 1765000010,
+  "secret": "whsec_test_0123456789abcdefghijklmnop",
+  "timestamp": 1765000000,
+  "vectors": [
+    {
+      "body": "{\"id\":\"evt_1\",\"type\":\"scan.created\",\"created_at\":\"2026-01-05T09:30:00.000Z\",\"data\":{}}",
+      "header": "t=1765000000,v1=69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044",
+      "v1": "69132cba6fb33134ccc0b0c354eec53ba48db574dbdaeebd6c91a48513934044"
+    },
+    {
+      "body": "{\"id\":\"evt_2\",\"type\":\"code.updated\",\"data\":{\"title\":\"Café ☕ 🎉\"}}",
+      "header": "t=1765000000,v1=595c7fc35383e1c8ab9f435307c36c794a03baecf13b1a270ab1a34d9bfe9bc8",
+      "v1": "595c7fc35383e1c8ab9f435307c36c794a03baecf13b1a270ab1a34d9bfe9bc8"
+    },
+    {
+      "body": "",
+      "header": "t=1765000000,v1=9ed23cef0176cb9827d8b139e242c953818ddba8db20bf7cee9ddcf4aade186a",
+      "v1": "9ed23cef0176cb9827d8b139e242c953818ddba8db20bf7cee9ddcf4aade186a"
+    }
+  ]
+}

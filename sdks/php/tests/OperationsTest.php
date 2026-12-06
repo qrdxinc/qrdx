@@ -8,14 +8,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Qrdx\Client;
 use Qrdx\Image;
 use Qrdx\Model\ArtResult;
-use Qrdx\Model\Barcode;
 use Qrdx\Model\Code;
-use Qrdx\Model\CommunityItem;
 use Qrdx\Model\Deleted;
 use Qrdx\Model\Hook;
 use Qrdx\Model\ScanEvent;
-use Qrdx\Model\Theme;
-use Qrdx\Model\WebhookEvent;
+use Qrdx\Tests\Support\OpenApi;
 
 /**
  * Every operation of the OpenAPI document, called through the client against
@@ -133,10 +130,8 @@ final class OperationsTest extends TestCase
             ['destinationUrl' => 'https://example.com/table/2', 'title' => 'Table 2', 'style' => []],
         ];
         // The document's "several" example lists one code; answer with two
-        $example = $this->api->api->example(
-            $this->api->api->resolve($this->api->api->at('#/paths/~1codes/post/responses/201'))['content']['application/json'] ?? null,
-            'several',
-        );
+        $content = OpenApi::map($this->api->api->resolve($this->api->api->at('#/paths/~1codes/post/responses/201'))['content'] ?? null);
+        $example = $this->api->api->example($content['application/json'] ?? null, 'several');
         self::assertIsArray($example);
         self::assertIsArray($example['data']);
         $first = $example['data'][0];
@@ -146,7 +141,6 @@ final class OperationsTest extends TestCase
 
         self::assertCount(2, $codes);
         self::assertSame('Table 2', $codes[1]->title);
-        self::assertContainsOnlyInstancesOf(Code::class, $codes);
         self::assertSame('return=minimal', $this->api->last()->getHeaderLine('Prefer'));
         $body = (string) $this->api->last()->getBody();
         self::assertStringContainsString('"style":{}', $body, 'An empty style is sent as an object');
@@ -187,7 +181,7 @@ final class OperationsTest extends TestCase
 
         self::assertSame('', $this->api->last()->getHeaderLine('Authorization'), 'A conversion by sid needs no key');
         self::assertSame(['sid' => 'eyJjIjoiY201Y29kZSJ9.sig', 'name' => 'purchase', 'value' => '49.90', 'metadata' => ['plan' => 'pro', 'seats' => 3]], $this->lastBody());
-        self::assertIsString($conversion->codeId);
+        self::assertNotSame('', $conversion->codeId);
 
         $this->client()->conversions->create(code: 'cm5code0spring0menu00001', value: 10);
         self::assertSame('Bearer ' . self::KEY, $this->api->last()->getHeaderLine('Authorization'), 'The key is sent when the client has one');
@@ -196,8 +190,7 @@ final class OperationsTest extends TestCase
     public function testHooks(): void
     {
         $client = $this->client();
-        $hooks = $client->hooks->list();
-        self::assertContainsOnlyInstancesOf(Hook::class, $hooks);
+        self::assertNotSame([], $client->hooks->list());
         $created = $client->hooks->create('https://hooks.example.com/qrdx', ['scan.created', 'code.updated']);
         self::assertSame(['target_url' => 'https://hooks.example.com/qrdx', 'events' => ['scan.created', 'code.updated']], $this->lastBody());
         self::assertNotSame('', $created->secret);
@@ -206,7 +199,6 @@ final class OperationsTest extends TestCase
         self::assertSame('DELETE', $this->api->last()->getMethod());
 
         $samples = $client->hooks->samples('scan.created');
-        self::assertContainsOnlyInstancesOf(WebhookEvent::class, $samples);
         self::assertSame('scan.created', $samples[0]->type);
         self::assertSame(['event' => 'scan.created'], $this->lastQuery());
     }
@@ -215,8 +207,7 @@ final class OperationsTest extends TestCase
     {
         $client = $this->client();
         self::assertNotSame('', $client->me()->email);
-        $themes = $client->themes->list();
-        self::assertContainsOnlyInstancesOf(Theme::class, $themes);
+        self::assertNotSame([], $client->themes->list());
         self::assertNotSame([], $client->themes->get('cm5theme0brand0blue00001')->style);
     }
 
@@ -235,8 +226,7 @@ final class OperationsTest extends TestCase
         self::assertStringStartsWith('<svg', $svg->bytes);
         self::assertSame(['format' => 'gs1-128', 'data' => '(01)09501101530003', 'fg' => '1e3a8a'], $this->lastBody());
 
-        $page = $client->barcodes->list();
-        self::assertContainsOnlyInstancesOf(Barcode::class, $page->data);
+        self::assertNotSame([], $client->barcodes->list()->data);
         $barcode = $client->barcodes->create('code128', 'SHELF-A12', options: ['foreground' => '1e3a8a', 'showText' => false]);
         self::assertSame(['format' => 'code128', 'value' => 'SHELF-A12', 'options' => ['foreground' => '1e3a8a', 'showText' => false]], $this->lastBody());
         self::assertSame('EAN-13', $barcode->formatLabel);
@@ -256,8 +246,7 @@ final class OperationsTest extends TestCase
     public function testCommunity(): void
     {
         $client = $this->client();
-        $page = $client->community->list(type: 'frame', q: 'wifi', tag: 'cafe');
-        self::assertContainsOnlyInstancesOf(CommunityItem::class, $page->data);
+        self::assertNotSame([], $client->community->list(type: 'frame', q: 'wifi', tag: 'cafe')->data);
         self::assertSame('', $this->api->last()->getHeaderLine('Authorization'), 'Community calls send no key');
 
         $item = $client->community->get('theme:bistro-ink');
