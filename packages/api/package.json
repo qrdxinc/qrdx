@@ -24,32 +24,40 @@
   },
   "license": "MIT",
   "author": "Ritesh Bucha",
+  "type": "module",
   "sideEffects": false,
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
   "exports": {
     ".": {
       "import": {
-        "types": "./dist/index.d.mts",
-        "default": "./dist/index.mjs"
-      },
-      "require": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
       }
     },
     "./webhooks": {
       "import": {
-        "types": "./dist/webhooks.d.mts",
-        "default": "./dist/webhooks.mjs"
-      },
-      "require": {
         "types": "./dist/webhooks.d.ts",
         "default": "./dist/webhooks.js"
+      },
+      "require": {
+        "types": "./dist/webhooks.d.cts",
+        "default": "./dist/webhooks.cjs"
       }
     },
     "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "webhooks": [
+        "./dist/webhooks.d.cts"
+      ]
+    }
   },
   "files": [
     "dist",
@@ -71,11 +79,13 @@
     "access": "public"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "26.6.6",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "openapi-typescript": "^7.13.0",
+    "publint": "0.3.25",
     "tsup": "^9.0.0",
     "typescript": "6.0.3",
     "vitest": "^5.0.5"
