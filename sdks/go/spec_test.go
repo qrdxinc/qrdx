@@ -552,7 +552,7 @@ func (m *mockAPI) answer(w http.ResponseWriter, r *http.Request, next reply) {
 			m.t.Errorf("hijacking: %v", err)
 			return
 		}
-		conn.Close()
+		_ = conn.Close()
 		return
 	case next.wait:
 		<-r.Context().Done()
@@ -711,7 +711,10 @@ func (m *mockAPI) check(op *operation, r *http.Request, body []byte) []string {
 	}
 	switch op.auth {
 	case "none":
-		if r.Header.Get("Authorization") != "" {
+		// GET /qr's logoFileId "needs Authorization: Bearer qrdx_… from the
+		// workspace that owns the file" (its description)
+		keyed := op.id == "getQrImage" && query.Get("logoFileId") != ""
+		if r.Header.Get("Authorization") != "" && !keyed {
 			problems = append(problems, op.id+" needs no key, and the client sent one")
 		}
 	case "required", "optional":

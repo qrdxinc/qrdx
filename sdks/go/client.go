@@ -243,7 +243,7 @@ func (c *Client) send(ctx context.Context, req *request, target string, payload 
 	if err != nil {
 		return nil, err
 	}
-	defer httpResp.Body.Close()
+	defer func() { _ = httpResp.Body.Close() }()
 	data, err := io.ReadAll(httpResp.Body)
 	if err != nil {
 		return nil, err

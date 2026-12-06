@@ -1,6 +1,7 @@
 package qrdx
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"reflect"
@@ -531,5 +532,78 @@ func TestTheShapeChecksFindGaps(t *testing.T) {
 	}
 	if problems := sameJSON(want, map[string]any{"a": json.Number("1"), "b": "x"}, "v"); len(problems) != 0 {
 		t.Errorf("a dropped null: %q", problems)
+	}
+}
+
+// A style with every field set is valid JSON for a code's style.
+func TestFullStyleIsValid(t *testing.T) {
+	spec := loadSpec(t)
+	stops := []GradientStop{{"#1d4ed8", 0}, {"#9333ea", 100}}
+	style := Style{
+		Size:                Ptr(512.0),
+		BgColor:             ImagePaint{Src: "data:image/png;base64,AAAA", Fit: "contain", Scale: Ptr(1.5), Position: "top-left", Opacity: Ptr(0.8), Underlay: "#ffffff"},
+		FgColor:             PalettePaint{Colors: []string{"#000000", "#334155"}, Mode: "tones", Seed: Ptr(42)},
+		EyeColor:            RadialGradient{stops},
+		DotColor:            AngularGradient{stops, Ptr(90.0)},
+		EyeColors:           &EyeColors{TopLeft: &EyePaints{Outer: Color("#ef4444"), Inner: SolidColor{"#111827"}}, TopRight: &EyePaints{Outer: LinearGradient{stops, nil}}, BottomLeft: &EyePaints{Inner: Color("#000")}},
+		EyeGradient:         "corner",
+		BodyPattern:         "liquid",
+		CornerEyePattern:    "squircle",
+		CornerEyeDotPattern: "flower",
+		EyeShapes:           &EyeShapes{TopLeft: &EyeShape{Outer: "leaf", Inner: "leaf"}, BottomLeft: &EyeShape{Outer: "circle"}},
+		ModuleScale:         Ptr(0.9),
+		Level:               "H",
+		AutoLevel:           Ptr(true),
+		Margin:              Ptr(0.0),
+		Frame:               &Frame{Style: "banner-bottom", Text: Ptr(""), Color: "#111827", TextColor: "#ffffff", SecondaryText: Ptr("Menu"), SecondaryColor: "#f59e0b", FontScale: Ptr(1.2)},
+		Shape:               "circle",
+		Silhouette:          &Silhouette{Width: 8, Height: 8, Cells: strings.Repeat("1", 64)},
+		BgRadius:            Ptr(0.25),
+		Backdrop:            "#f1f5f9",
+		Halo:                &Halo{Color: "#ffffff", Width: Ptr(0.2)},
+		Shadow:              &Shadow{Color: "#000000", Opacity: Ptr(0.3), DX: Ptr(-0.1), DY: Ptr(0.1)},
+		Finish:              "gloss",
+		Art:                 &StyleArt{Mode: "halftone", Image: ArtBitmap{Width: 2, Height: 2, Data: "AAAA"}, Intensity: Ptr(0.5), Variant: "mono", MatchEyes: Ptr(false)},
+		ShowLogo:            Ptr(true),
+		CustomLogo:          "data:image/png;base64,AAAA",
+		LogoOptions:         &LogoOptions{Size: Ptr(0.2), Padding: Ptr(1.0), X: Ptr(0.5), Y: Ptr(0.5), Shape: "rounded", Plate: "#ffffff"},
+		LogoIcon:            "github:white",
+		LogoFileID:          "abcdefghijklmnopqrstuvwx",
+	}
+	encoded, err := marshal(style)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var value any
+	if err := decodeJSON(encoded, &value); err != nil {
+		t.Fatal(err)
+	}
+	codeStyle := schemaOf(spec, "#/components/schemas/CodeInput").(map[string]any)["properties"].(map[string]any)["style"]
+	if problems := spec.validate(codeStyle, value, "style"); len(problems) > 0 {
+		t.Errorf("%s\n%s", encoded, strings.Join(problems, "\n"))
+	}
+	if !strings.Contains(string(encoded), `"silhouette":{"type":"silhouette"`) || !strings.Contains(string(encoded), `"text":""`) {
+		t.Errorf("silhouette or empty frame text missing: %s", encoded)
+	}
+	var back Style
+	if err := json.Unmarshal(encoded, &back); err != nil {
+		t.Fatal(err)
+	}
+	again, _ := marshal(back)
+	if string(again) != string(encoded) {
+		t.Errorf("read back and written again:\n%s\nwant\n%s", again, encoded)
+	}
+
+	custom := Style{Frame: &Frame{Style: "custom", Spec: json.RawMessage(`{"kind":"qrdx-frame","version":1}`)}}
+	encoded, _ = marshal(custom)
+	if !strings.Contains(string(encoded), `"spec":{"kind":"qrdx-frame","version":1}`) {
+		t.Errorf("custom frame = %s", encoded)
+	}
+}
+
+func TestConnectionErrorMessage(t *testing.T) {
+	err := &ConnectionError{Method: "GET", URL: "https://api.qrdx.dev/v1/me", Err: context.DeadlineExceeded}
+	if got := err.Error(); got != "qrdx: GET https://api.qrdx.dev/v1/me: context deadline exceeded" {
+		t.Errorf("Error() = %q", got)
 	}
 }
