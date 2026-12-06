@@ -96,3 +96,32 @@ def test_construct_event_returns_the_parsed_body() -> None:
 def test_sign_then_verify_with_the_current_time() -> None:
     header = webhooks.sign(b'{"id":"evt_1"}', "secret")
     webhooks.verify(b'{"id":"evt_1"}', header, "secret")
+
+
+def test_any_v1_signature_may_match() -> None:
+    # QRdx's own check (apps/app/lib/events/signature.ts) accepts the header
+    # when any of its v1 values matches, e.g. while a secret is rotated
+    body, secret, timestamp, header = VECTORS[0]
+    good = header.split(",")[1]
+    webhooks.verify(body, f"t={timestamp},v1={'0' * 64},{good}", secret, now=timestamp)
+    webhooks.verify(body, f"t={timestamp},{good},v1={'0' * 64}", secret, now=timestamp)
+
+
+@pytest.mark.parametrize("signature", ["é" * 64, chr(0xDCFF) * 64, chr(0xD800) * 64, "ü"])
+def test_non_ascii_signatures_are_refused_not_raised(signature: str) -> None:
+    body, secret, timestamp, _ = VECTORS[0]
+    header = f"t={timestamp},v1={signature}"
+    with pytest.raises(webhooks.InvalidSignatureError, match="doesn't match"):
+        webhooks.verify(body, header, secret, now=timestamp)
+    assert not webhooks.is_valid(body, header, secret, now=timestamp)
+
+
+# Fullwidth digits, which Python's int() would read
+FULLWIDTH = "".join(chr(0xFF10 + int(digit)) for digit in "1793431800")
+
+
+@pytest.mark.parametrize("stamp", ["+1793431800", "1793_431_800", FULLWIDTH, " "])
+def test_timestamps_must_be_plain_digits(stamp: str) -> None:
+    body, secret, timestamp, header = VECTORS[0]
+    with pytest.raises(webhooks.InvalidSignatureError, match="timestamp"):
+        webhooks.verify(body, header.replace(f"t={timestamp}", f"t={stamp}"), secret, now=timestamp)

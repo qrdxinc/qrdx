@@ -24,12 +24,17 @@ class InvalidSignatureError(QrdxError, ValueError):
     """The delivery's signature header is missing, malformed, too old or doesn't match."""
 
 
-def _parse(header: str) -> dict[str, str]:
-    parts: dict[str, str] = {}
+def _parse(header: str) -> tuple[int | None, list[str]]:
+    """The header's timestamp and every ``v1`` signature, read as QRdx's own check reads them."""
+    timestamp: int | None = None
+    signatures: list[str] = []
     for part in header.split(","):
         key, _, value = part.strip().partition("=")
-        parts[key] = value
-    return parts
+        if key == "t" and value.isascii() and value.isdigit():
+            timestamp = int(value)
+        elif key == "v1" and value:
+            signatures.append(value)
+    return timestamp, signatures
 
 
 def _as_bytes(payload: bytes | str) -> bytes:
@@ -66,18 +71,20 @@ def verify(
         raise InvalidSignatureError("no signing secret given")
     if not header:
         raise InvalidSignatureError(f"no {SIGNATURE_HEADER} header")
-    parts = _parse(header)
-    try:
-        timestamp = int(parts.get("t", ""))
-    except ValueError:
-        raise InvalidSignatureError(f"{SIGNATURE_HEADER} has no timestamp") from None
+    timestamp, received = _parse(header)
+    if timestamp is None:
+        raise InvalidSignatureError(f"{SIGNATURE_HEADER} has no timestamp")
     current = time.time() if now is None else now
     if not timestamp or abs(current - timestamp) > tolerance:
         raise InvalidSignatureError(
             "the timestamp is outside the tolerance (check the server's clock)"
         )
-    received = parts.get("v1", "")
-    if not hmac.compare_digest(received, signature(payload, secret, timestamp)):
+    # Bytes, so a header with non-ASCII characters is refused rather than
+    # raising TypeError; any v1 may match, as in QRdx's own check
+    expected = signature(payload, secret, timestamp).encode()
+    if not any(
+        hmac.compare_digest(value.encode("utf-8", "surrogatepass"), expected) for value in received
+    ):
         raise InvalidSignatureError(
             "the signature doesn't match (hash the raw body, with the current secret)"
         )
