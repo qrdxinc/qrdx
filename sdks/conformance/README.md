@@ -137,7 +137,7 @@ Where languages differ from JavaScript (checked with Python 3.14 and Dart 3.13):
 - **Python:** `round()` rounds half to even and works on the exact binary value: `round(1.0005, 3)` is `1.0` and `round(-0.0005, 3)` is `-0.001`, where `fmt` gives `1.001` and `0`. `repr()` writes `100.0` and `1e-06`; drop a trailing `.0` and write small numbers without an exponent.
 - **Dart:** `round()` rounds half away from zero: `(-1000.5).round()` is `-1001` and `(-0.5).round()` is `-1`. `toStringAsFixed(3)` gives `1.000` for `1.0005` and keeps trailing zeros. `toString()` writes `4.0` and `-0.0`; drop the `.0` and the sign of zero.
 
-Numbers that skip `fmt` (the root `<svg>`'s `width` and `height`, which are the design's `size`, and a few values passed through from the design, such as opacities) are written with the same JavaScript number formatting.
+Numbers that skip `fmt` (the root `<svg>`'s `width` and `height`, which are the design's `size`, and a few values passed through from the design, such as opacities) are written with the same JavaScript number formatting. One attribute rounds to 4 decimals instead: `data-arc` on an angular gradient's wedges (T2), `roundTo(value, 4)` in `packages/qrdx/src/utils/paint.ts`. Across the corpus, no other number has more than 3 decimals.
 
 ## Ids
 
