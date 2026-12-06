@@ -346,6 +346,30 @@ def test_render_can_leave_defaults_to_the_api(mock: respx.MockRouter) -> None:
     assert params["item"] == "frame:wifi-table-card"
 
 
+def test_render_with_an_item_sends_only_the_fields_given(mock: respx.MockRouter) -> None:
+    # GET /qr layers style over the item: engine defaults would replace a
+    # theme's own shapes (apps/app/lib/qr-api/render.ts, resolveRender)
+    route = mock.get(f"{BASE_URL}/qr").mock(return_value=httpx.Response(200, content=b"<svg/>"))
+    with qrdx.Client(base_url=BASE_URL) as client:
+        client.render("hello", item="theme:ocean")
+        assert "style" not in dict(_sent(route).url.params)
+        client.render("hello", item="theme:ocean", fg_color="#1d4ed8")
+    params = dict(_sent(route).url.params)
+    assert params["item"] == "theme:ocean"
+    assert json.loads(params["style"]) == {"fgColor": "#1d4ed8"}
+
+
+def test_async_render_with_an_item_sends_only_the_fields_given(mock: respx.MockRouter) -> None:
+    route = mock.get(f"{BASE_URL}/qr").mock(return_value=httpx.Response(200, content=b"<svg/>"))
+
+    async def run() -> None:
+        async with qrdx.AsyncClient(base_url=BASE_URL) as client:
+            await client.render("hello", item="theme:ocean", fg_color="#1d4ed8")
+
+    asyncio.run(run())
+    assert json.loads(dict(_sent(route).url.params)["style"]) == {"fgColor": "#1d4ed8"}
+
+
 def test_render_draws_a_design_qr_refuses(mock: respx.MockRouter) -> None:
     design = {"shape": "circle", "fgColor": {"type": "palette", "colors": ["#111827", "#1d4ed8"]}}
     with pytest.raises(qrdx.UnsupportedLocally) as refused:

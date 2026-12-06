@@ -135,8 +135,10 @@ class Client:
         keyword arguments, or both. Fields the design leaves out take the
         engine's defaults (circle dots, gear eyes, circle centres, margin 0,
         level Q), as ``qrdx.QR`` draws them; pass ``engine_defaults=False``
-        to leave them to the API's own (square shapes, margin 4). No key is
-        needed, except for ``logo_file_id``.
+        to leave them to the API's own (square shapes, margin 4). With
+        ``item``, no defaults are sent: ``style`` wins over the item, so only
+        the fields you give change its design. No key is needed, except for
+        ``logo_file_id``.
         """
         return self._send(
             _api.render(
