@@ -105,14 +105,24 @@ export function ProPreviewButton({
         {pending && <ModuleOrbit aria-hidden />}
         {t("start", { days: PRO_PREVIEW_DAYS })}
       </Button>
-      {note && (
-        <div className="space-y-0.5 text-pretty">
-          <p className="text-muted-foreground text-xs">{t("note")}</p>
-          <p className="text-muted-foreground/80 text-[11px] leading-4">
-            {t("whenItEnds", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
-          </p>
-        </div>
-      )}
+      {note && <ProPreviewNote />}
+    </div>
+  );
+}
+
+/**
+ * What the preview is, under its button (or under the row it sits in): no
+ * card and nothing charged, then, quieter, how it ends. Every fact the
+ * offer has to state (lib/pro-preview.ts) is in one of the two lines.
+ */
+export function ProPreviewNote({ className }: { className?: string }) {
+  const t = useTranslations("nav.proPreview");
+  return (
+    <div className={cn("space-y-0.5 text-pretty", className)}>
+      <p className="text-muted-foreground text-xs">{t("note")}</p>
+      <p className="text-muted-foreground/80 text-[11px] leading-4">
+        {t("whenItEnds", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
+      </p>
     </div>
   );
 }
