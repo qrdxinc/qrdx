@@ -1,8 +1,5 @@
 name: qrdx
-description: >-
-  QR codes in QRdx's styles, drawn in pure Dart: dot and eye shapes,
-  gradients and logos as SVG, plus a client for the QRdx REST API and a
-  webhook verifier. Works on servers, the command line and Flutter.
+description: QR codes in QRdx's styles drawn in pure Dart as SVG, a client for the QRdx REST API and a webhook verifier.
 version: 0.0.1
 homepage: https://qrdx.dev
 repository: https://github.com/qrdxinc/qrdx/tree/main/sdks/dart/qrdx

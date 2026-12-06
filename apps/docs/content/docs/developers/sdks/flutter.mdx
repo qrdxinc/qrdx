@@ -1,0 +1,112 @@
+---
+title: Flutter SDK
+description: QrdxView draws QRdx QR codes natively in Flutter with a CustomPainter, with logos, gradients and every dot and eye shape, and exports PNGs of any size.
+icon: FileCode
+---
+
+By the end of this page you will have a styled QR code in a Flutter app and a PNG of it. `qrdx_flutter` draws codes with a `CustomPainter`, from the same drawing the [Dart SDK](/docs/developers/sdks/dart) writes as SVG, so the widget and the SVG show the same shapes. It re-exports the Dart package, so the REST API client and the webhook verifier come with it.
+
+## Before you start
+
+- Flutter 3.22 or newer.
+- The package has no platform code. It was tested with `flutter test` and on the macOS desktop target.
+
+## Build it
+
+### 1. Install the package
+
+```bash
+flutter pub add qrdx_flutter
+```
+
+<Callout type="info" title="Before the first pub.dev release">
+If `flutter pub add qrdx_flutter` says the package doesn't exist, version 0.0.1 isn't on pub.dev yet. Until it is, take both packages from the QRdx repository in your `pubspec.yaml`:
+
+```yaml title="pubspec.yaml"
+dependencies:
+  qrdx_flutter:
+    git:
+      url: https://github.com/qrdxinc/qrdx.git
+      path: sdks/dart/qrdx_flutter
+      ref: main
+
+dependency_overrides:
+  qrdx:
+    git:
+      url: https://github.com/qrdxinc/qrdx.git
+      path: sdks/dart/qrdx
+      ref: main
+```
+</Callout>
+
+### 2. Show a code
+
+```dart title="lib/menu_code.dart"
+import 'package:flutter/material.dart';
+import 'package:qrdx_flutter/qrdx_flutter.dart';
+
+class MenuCode extends StatelessWidget {
+  const MenuCode({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      width: 240,
+      height: 240,
+      child: QrdxView(
+        data: 'https://qrdx.dev',
+        design: QrdxDesign(
+          bodyPattern: 'rounded',
+          cornerEyePattern: 'gear',
+          fgColor: QrdxColor('#1d4ed8'),
+          margin: 2,
+        ),
+      ),
+    );
+  }
+}
+```
+
+`design` also takes design JSON as a `Map`, such as a design saved in the editor. The widget fills the largest square its constraints allow, or `size` when you pass one, and builds the drawing again only when `data` or the design changes. Screen readers announce it as "QR code"; set `semanticLabel` to say more.
+
+### 3. Add a logo
+
+Put the logo in the design's `imageSettings`. Its `src` can be a data URL or a network URL, or pass `logo` to load it from any `ImageProvider`, such as an asset:
+
+```dart
+QrdxView(
+  data: 'https://qrdx.dev',
+  design: const {
+    'level': 'H',
+    'imageSettings': {'src': 'logo', 'width': 28, 'height': 28, 'excavate': true},
+  },
+  logo: const AssetImage('assets/logo.png'),
+)
+```
+
+The logo's space stays blank until the image has loaded. If it fails to load, the error goes to `FlutterError.onError` and the code is drawn without it. A logo too large for the code's error correction is drawn smaller, or left out when no size fits, as in every QRdx renderer.
+
+### 4. Export a PNG
+
+```dart
+final png = await QrdxExport.png('https://qrdx.dev', design: design, pixels: 1024);
+```
+
+`QrdxExport.png` draws with the same painter, off screen, at the size you ask for. It loads the logo first and throws `QrdxLogoException` if it can't, rather than saving a code without it. `QrdxExport.image` returns a `ui.Image` instead, and `paintQrdxDrawing` paints a code on any `Canvas`.
+
+## What draws on the device, and what goes through the API
+
+`QrdxView` draws what the Dart SDK draws, parity tier T1: every body pattern, eye frame and eye centre, per-eye colours and shapes, solid colours and linear and radial gradients, `moduleScale`, the logo, `bgRadius` and `backdrop`. A design with frames, circle or heart shapes, halo, shadow, palettes, angular gradients, image fills, finishes or art throws `UnsupportedLocallyException` when the widget builds. Draw those through the [Image API](/docs/developers/image-api) instead:
+
+```dart
+final image = await QrdxClient().render(data, design: design, format: 'png');
+// then: Image.memory(image.bytes)
+```
+
+Each T1 case of the conformance corpus (engine 0.0.69) was drawn at 256 px and compared with the engine's own PNG, drawn by resvg. Across the 198 drawn cases, the median share of pixels more than 64 levels apart is 0% and the largest is 0.88%, in a logo case: Skia and Impeller anti-alias edges and scale images a little differently from resvg.
+
+## Related
+
+- [Dart SDK](/docs/developers/sdks/dart): the SVG drawing, the REST API client and webhooks
+- [React Native](/docs/react-native): the same codes in React Native and Expo
+- [Image API](/docs/developers/image-api)
