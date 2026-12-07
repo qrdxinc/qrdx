@@ -97,10 +97,14 @@ module Qrdx
     creator: CommunityCreator
   )
 
-  # AI QR art: +image_url+ is a PNG data URL.
+  # The dynamic code an artwork encodes.
+  ArtCode = Model.define("id", "shortLink")
+
+  # AI QR art: +image_url+ is a PNG data URL. +code+ is there when you sent +code:+.
   ArtImage = Model.define(
-    "imageUrl", "width", "height", "seed", "mode", "blend", "blendStrength", "text", "code", "visibility",
-    "creativity", "writtenPrompt"
+    "imageUrl", "width", "height", "seed", "mode", "blend", "blendStrength", "text", "visibility", "creativity",
+    "writtenPrompt",
+    code: ArtCode
   )
 
   # The workspace's AI art allowance after an image.

@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+require "minitest/test_task"
+require "rubocop/rake_task"
+
+Minitest::TestTask.create(:test) do |task|
+  task.test_globs = ["test/**/*_test.rb"]
+  task.warning = true
+end
+
+RuboCop::RakeTask.new
+
+desc "Check the types in lib against sig/ with Steep"
+task :steep do
+  sh "steep check"
+end
+
+task default: %i[rubocop steep test]
