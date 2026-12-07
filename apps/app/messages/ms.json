@@ -197,7 +197,26 @@
       "maybeLater": "Mungkin nanti",
       "thisFeatureIsPartOf": "Ciri ini merupakan sebahagian daripada pelan Business.",
       "thisFeatureIsPartOf2": "Ciri ini merupakan sebahagian daripada Pro dan Business.",
-      "ownerUpgrades": "Hanya pemilik dan ahli pengebilan ruang kerja ini boleh menukar pelannya. Minta salah seorang daripada mereka untuk naik taraf ke {plan}."
+      "ownerUpgrades": "Hanya pemilik dan ahli pengebilan ruang kerja ini boleh menukar pelannya. Minta salah seorang daripada mereka untuk naik taraf ke {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Domain anda sendiri pada pautan pendek ({customDomains, plural, one {# domain tersuai} other {# domain tersuai}})",
+          "customSlug": "Hujung pautan pilihan anda sendiri, bukannya yang rawak",
+          "scanEmails": "E-mel pada setiap pencapaian imbasan, serta ringkasan mingguan",
+          "linkControls": "Kata laluan, tarikh mula dan tamat, serta had imbasan",
+          "aiArt": "{aiArt, plural, one {# imej seni AI} other {# imej seni AI}} sebulan",
+          "unlimited": "Kod dinamik, halaman dihoskan dan sejarah imbasan tanpa had"
+        },
+        "business": {
+          "everythingInPro": "Semua yang ada dalam Pro",
+          "whiteLabel": "Halaman white-label dengan CSS tersuai",
+          "noFooter": "Halaman dihoskan tanpa pengaki QRdx",
+          "domainsAndMembers": "{customDomains, number} domain tersuai dan ahli pasukan tanpa had",
+          "members": "Ahli pasukan tanpa had",
+          "conversionsAndWebhooks": "Penjejakan penukaran dan webhook",
+          "webhooks": "Webhook"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} sebulan",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Cuba Pro percuma selama {days, number} hari",
-      "note": "Tiada kad diperlukan dan tiada caj dikenakan apabila tempoh ini tamat. Mulai {freezeFromDate}, kod yang melebihi had Percuma apabila tempoh ini tamat terus mengubah hala tetapi dibekukan sehingga anda naik taraf atau memilih kod yang ingin disimpan. Seni AI dan sembang AI kekal pada had Percuma.",
+      "note": "Tidak perlu kad, dan tiada caj dikenakan apabila tamat.",
+      "whenItEnds": "Mulai {freezeFromDate}, kod yang melebihi had Percuma apabila ia tamat akan terus mengubah hala tetapi dibekukan sehingga anda naik taraf atau memilih kod yang ingin disimpan. Seni AI dan sembang AI kekal pada had Percuma.",
       "started": "Pratonton Pro anda aktif sehingga {date}.",
       "errors": {
         "alreadyUsed": "Anda sudah menggunakan pratonton Pro anda.",
@@ -9611,6 +9631,7 @@
       "heading": "Kod anda menerima imbasan pertama",
       "body": "Seseorang baru sahaja mengimbas {code}. Kod QR anda sudah aktif dan berfungsi.",
       "pro": "<link>Pro</link> turut menghantar e-mel kepada anda pada imbasan ke-{first}, ke-{second} dan ke-{third} serta seterusnya, dan boleh menghantar ringkasan mingguan kepada anda.",
+      "tryPro": "<link>Cuba Pro percuma selama {days, number} hari</link>, tanpa kad diperlukan.",
       "freeReason": "Anda menerima e-mel ini kerana kod yang anda buat menerima imbasan pertamanya. QRdx menghantar e-mel ini sekali bagi setiap kod."
     },
     "scanMilestone": {

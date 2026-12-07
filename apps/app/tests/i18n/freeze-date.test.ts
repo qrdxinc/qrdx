@@ -29,7 +29,7 @@ describe("the freeze's effective date in copy", () => {
   it("reaches the app's strings as {freezeFromDate}", () => {
     const byKey = new Map(strings(en));
     for (const key of [
-      "nav.proPreview.note",
+      "nav.proPreview.whenItEnds",
       "app.dashboard.settings.usage.page.proPreview.whenItEnds",
     ]) {
       expect(byKey.get(key), key).toContain("{freezeFromDate}");

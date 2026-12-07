@@ -1,10 +1,10 @@
 // Each plan's REST API requests a day, AI art images a month, file storage,
-// largest upload, form responses a month and Pro's team size. lib/plans.ts
-// reads them (`apiRequestsPerDay`, `aiArtPerMonth`, `storageBytes`,
-// `maxFileBytes`, `formResponsesPerMonth`, `teamMembers`); they live in this
-// light, client-safe module so copy can quote them too: the `{facts.*}`
-// tokens in MDX (lib/product-facts.ts), the way lib/scan-history.ts gives
-// copy each plan's scan history.
+// largest upload, form responses a month, custom domains and Pro's team
+// size. lib/plans.ts reads them (`apiRequestsPerDay`, `aiArtPerMonth`,
+// `storageBytes`, `maxFileBytes`, `formResponsesPerMonth`, `customDomains`,
+// `teamMembers`); they live in this light, client-safe module so copy can
+// quote them too: the `{facts.*}` tokens in MDX (lib/product-facts.ts), the
+// way lib/scan-history.ts gives copy each plan's scan history.
 
 import type { Plan } from "./pricing";
 
@@ -44,6 +44,13 @@ export const FORM_RESPONSES_PER_MONTH: Readonly<Record<Plan, number>> = {
   free: 50,
   pro: 1000,
   business: 10_000,
+};
+
+/** Custom domains a workspace can connect (the Get Pro dialog quotes them). */
+export const CUSTOM_DOMAINS: Readonly<Record<Plan, number>> = {
+  free: 0,
+  pro: 5,
+  business: 25,
 };
 
 /**

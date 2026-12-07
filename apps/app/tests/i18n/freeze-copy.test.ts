@@ -28,7 +28,7 @@ describe("the Pro preview's copy", () => {
   it("says a preview that ends counts as a move to Free, with the date", () => {
     for (const key of [
       "app.dashboard.settings.usage.page.proPreview.whenItEnds",
-      "nav.proPreview.note",
+      "nav.proPreview.whenItEnds",
     ]) {
       expect(at(key), key).toContain("{freezeFromDate}");
       expect(at(key), key).toMatch(/frozen/);

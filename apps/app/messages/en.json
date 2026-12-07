@@ -197,7 +197,26 @@
       "maybeLater": "Maybe later",
       "thisFeatureIsPartOf": "This feature is part of the Business plan.",
       "thisFeatureIsPartOf2": "This feature is part of Pro and Business.",
-      "ownerUpgrades": "Only this workspace's owners and billing members can change its plan. Ask one of them to upgrade to {plan}."
+      "ownerUpgrades": "Only this workspace's owners and billing members can change its plan. Ask one of them to upgrade to {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Your own domain on the short link ({customDomains, plural, one {# custom domain} other {# custom domains}})",
+          "customSlug": "A back-half you choose instead of a random one",
+          "scanEmails": "An email at each scan milestone, plus a weekly summary",
+          "linkControls": "Passwords, start and end dates, and scan limits",
+          "aiArt": "{aiArt, plural, one {# AI art image} other {# AI art images}} a month",
+          "unlimited": "Unlimited dynamic codes, hosted pages and scan history"
+        },
+        "business": {
+          "everythingInPro": "Everything in Pro",
+          "whiteLabel": "White-label pages with custom CSS",
+          "noFooter": "Hosted pages without the QRdx footer",
+          "domainsAndMembers": "{customDomains, number} custom domains and unlimited team members",
+          "members": "Unlimited team members",
+          "conversionsAndWebhooks": "Conversion tracking and webhooks",
+          "webhooks": "Webhooks"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} a month",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Try Pro free for {days, number} days",
-      "note": "No card needed, and nothing is charged when it ends. From {freezeFromDate}, codes over Free's limit when it ends keep redirecting but are frozen until you upgrade or choose which to keep. AI art and AI chat stay at Free's allowance.",
+      "note": "No card needed, and nothing is charged when it ends.",
+      "whenItEnds": "From {freezeFromDate}, codes over Free's limit when it ends keep redirecting but are frozen until you upgrade or choose which to keep. AI art and AI chat stay at Free's allowance.",
       "started": "Your Pro preview is on until {date}.",
       "errors": {
         "alreadyUsed": "You've already used your Pro preview.",
@@ -10011,6 +10031,7 @@
       "heading": "Your code got its first scan",
       "body": "Someone just scanned {code}. Your QR code is live and working.",
       "pro": "<link>Pro</link> also emails you at {first}, {second} and {third} scans and beyond, and can send you a weekly summary.",
+      "tryPro": "<link>Try Pro free for {days, number} days</link>, no card needed.",
       "freeReason": "You're getting this because a code you made got its first scan. QRdx sends this once per code."
     },
     "scanMilestone": {

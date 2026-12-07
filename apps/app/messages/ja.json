@@ -197,7 +197,26 @@
       "maybeLater": "あとで",
       "thisFeatureIsPartOf": "この機能はBusinessプランに含まれています。",
       "thisFeatureIsPartOf2": "この機能はProとBusinessに含まれています。",
-      "ownerUpgrades": "このワークスペースのプランを変更できるのは、オーナーと請求担当メンバーのみです。{plan}へのアップグレードは、いずれかの方にご依頼ください。"
+      "ownerUpgrades": "このワークスペースのプランを変更できるのは、オーナーと請求担当メンバーのみです。{plan}へのアップグレードは、いずれかの方にご依頼ください。",
+      "highlights": {
+        "pro": {
+          "customDomain": "短縮リンクに独自ドメインを使えます（{customDomains, plural, other {カスタムドメイン # 件}}）",
+          "customSlug": "ランダムな文字列ではなく、好きなバックハーフを選べます",
+          "scanEmails": "スキャン数が節目に達するたびにメールでお知らせし、週次サマリーもお届けします",
+          "linkControls": "パスワード、開始日・終了日、スキャン数の上限を設定できます",
+          "aiArt": "AIアート画像を月に {aiArt, plural, other {# 枚}}",
+          "unlimited": "動的コード、ホスト型ページ、スキャン履歴が無制限"
+        },
+        "business": {
+          "everythingInPro": "Proのすべての機能",
+          "whiteLabel": "カスタムCSSに対応したホワイトラベルページ",
+          "noFooter": "QRdxのフッターなしのホスト型ページ",
+          "domainsAndMembers": "カスタムドメイン {customDomains, number} 件とチームメンバー無制限",
+          "members": "チームメンバー無制限",
+          "conversionsAndWebhooks": "コンバージョン計測とWebhook",
+          "webhooks": "Webhook"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · 月額{price}",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Proを{days, number}日間無料で試す",
-      "note": "カードは不要で、終了時に請求されることもありません。{freezeFromDate}以降、終了時にフリーの上限を超えているコードはリダイレクトは続きますが凍結され、アップグレードするか残すコードを選ぶまで凍結されたままになります。AIアートとAIチャットはフリーの利用枠のままです。",
+      "note": "カードは不要で、終了時に請求されることもありません。",
+      "whenItEnds": "{freezeFromDate}以降、終了時にフリーの上限を超えているコードはリダイレクトは続きますが凍結され、アップグレードするか残すコードを選ぶまで変更できません。AIアートとAIチャットはフリーの利用枠になります。",
       "started": "Proのプレビューは{date}まで利用できます。",
       "errors": {
         "alreadyUsed": "Proプレビューはすでにご利用済みです。",
@@ -9611,6 +9631,7 @@
       "heading": "コードが初めてスキャンされました",
       "body": "たった今、誰かが{code}をスキャンしました。QRコードは公開され、正常に動作しています。",
       "pro": "<link>Pro</link>では、{first}回目、{second}回目、{third}回目のスキャン以降もメールでお知らせし、週次サマリーをお送りすることもできます。",
+      "tryPro": "<link>Proを{days, number}日間無料でお試しください</link>。カードは不要です。",
       "freeReason": "このメールは、作成されたコードが初めてスキャンされたためお送りしています。QRdxからこのメールをお送りするのは、コードごとに一度だけです。"
     },
     "scanMilestone": {
