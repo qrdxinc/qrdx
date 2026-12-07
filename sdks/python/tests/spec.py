@@ -94,6 +94,14 @@ def _typed(value: str, schema: dict[str, Any]) -> Any:
     return value
 
 
+def check_component(name: str, value: Any) -> None:
+    """Raises when ``value`` breaks the document's ``components.schemas[name]``."""
+    validator = Draft202012Validator(
+        {"$ref": f"urn:openapi#/components/schemas/{name}"}, registry=_registry()
+    )
+    validator.validate(value)
+
+
 def check_request(operation_id: str, request: httpx.Request) -> None:
     """Raises when the request breaks the operation's schemas (path, query, body)."""
     method, path = operations()[operation_id]

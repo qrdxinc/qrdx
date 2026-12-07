@@ -17,6 +17,7 @@ from .types import (
     Barcode,
     Code,
     CodeInput,
+    CodeSummary,
     CommunityItem,
     CommunityItemDetail,
     Conversion,
@@ -143,7 +144,6 @@ def create_code(
     domain_id: str | Unset | None,
     slug: str | Unset | None,
     idempotency_key: str | None,
-    minimal: bool,
 ) -> Request[Code]:
     body = fields(
         destinationUrl=destination_url,
@@ -157,14 +157,14 @@ def create_code(
         "/codes",
         data_of,
         json=body,
-        headers=_create_headers(idempotency_key, minimal),
+        headers=_create_headers(idempotency_key, minimal=False),
         retry_safe=True,
     )
 
 
-def create_codes(
+def _create_batch(
     codes: Sequence[CodeInput | Mapping[str, Any]], idempotency_key: str | None, minimal: bool
-) -> Request[list[Code]]:
+) -> Request[Any]:
     if not codes:
         raise ValueError("create_many needs at least one code")
     body = [_row(code) for code in codes]
@@ -176,6 +176,19 @@ def create_codes(
         headers=_create_headers(idempotency_key, minimal),
         retry_safe=True,
     )
+
+
+def create_codes(
+    codes: Sequence[CodeInput | Mapping[str, Any]], idempotency_key: str | None
+) -> Request[list[Code]]:
+    return cast("Request[list[Code]]", _create_batch(codes, idempotency_key, minimal=False))
+
+
+def create_codes_minimal(
+    codes: Sequence[CodeInput | Mapping[str, Any]], idempotency_key: str | None
+) -> Request[list[CodeSummary]]:
+    """``Prefer: return=minimal``: the server answers a ``CodeSummary`` per code."""
+    return cast("Request[list[CodeSummary]]", _create_batch(codes, idempotency_key, minimal=True))
 
 
 def _row(code: Mapping[str, Any]) -> dict[str, Any]:
