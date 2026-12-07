@@ -99,7 +99,7 @@ Each scan records the time (UTC), the country, region and city from the network,
 Everything above is available through the REST API under `https://api.qrdx.dev/v1/codes`, with an [API key](/docs/developers/api-keys) or an OAuth token that has the `codes:read` or `codes:write` scope.
 
 - [List codes](/docs/developers/api/list-codes), [create codes](/docs/developers/api/create-codes), [get](/docs/developers/api/get-code), [update](/docs/developers/api/update-code) and [delete](/docs/developers/api/delete-code) a code, and [read its scans](/docs/developers/api/get-code-scans).
-- On Pro and Business, `POST /v1/codes` takes an array of up to {facts.apiBatchCodes} codes in one all-or-nothing request, with an `Idempotency-Key` header so a retry never creates duplicates and `Prefer: return=minimal` to leave out each code's design. The details are on [Create codes](/docs/developers/api/create-codes).
+- On Pro and Business, `POST /v1/codes` takes an array of up to {facts.apiBatchCodes} codes in one all-or-nothing request, with an `Idempotency-Key` header so a retry never creates duplicates and `Prefer: return=minimal` to get each code back as a short summary (its id, links, destination, title, status and creation time) instead of the full code with its design. The details are on [Create codes](/docs/developers/api/create-codes).
 - `slug` chooses the back-half, `domainId` a custom domain, `kind` switches between a redirect and a page, and `preciseLocation` turns on the location step. Every code comes back with `shortLink`, `defaultShortLink` and `nfcLink`.
 - Every error has the same shape: see [Errors](/docs/developers/errors).
 

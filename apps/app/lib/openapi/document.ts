@@ -525,6 +525,19 @@ const exampleCode = {
   frozen: false,
 };
 
+/** exampleCode as `Prefer: return=minimal` returns it (serializeMinimalCode). */
+const exampleCodeSummary = {
+  id: exampleCode.id,
+  slug: exampleCode.slug,
+  shortLink: exampleCode.shortLink,
+  defaultShortLink: exampleCode.defaultShortLink,
+  nfcLink: exampleCode.nfcLink,
+  destinationUrl: exampleCode.destinationUrl,
+  title: exampleCode.title,
+  status: exampleCode.status,
+  createdAt: exampleCode.createdAt,
+};
+
 const exampleAlias = {
   id: "cm5alias0old0flyer0link01",
   path: "/r/abc",
@@ -914,7 +927,9 @@ No key needed; cached for a minute (5 at the CDN); 120 requests a minute per IP 
 
 Send an object for one code, or an array for several (Pro). The response's \`shortLink\` is what the QR code encodes: point it somewhere else later with PATCH and the printed code keeps working. Render it with the image API, for example \`https://api.qrdx.dev/v1/qr?data=<shortLink>\`. Free workspaces have ${getPlanLimits("free").dynamicCodes} active codes. Create requests are limited to 20 a minute.
 
-An array is all or nothing: when any row has a problem, nothing is created and \`data.details\` lists every problem by \`index\`. Generated back-halves never repeat within a batch or clash with existing codes. Send an \`Idempotency-Key\` so a retry after a timeout returns the codes the first try made (\`Idempotent-Replayed: true\`) and finishes one that was cut off, instead of creating them twice. \`Prefer: return=minimal\` leaves each code's \`style\` out of the response.`,
+An array is all or nothing: when any row has a problem, nothing is created and \`data.details\` lists every problem by \`index\`. Generated back-halves never repeat within a batch or clash with existing codes. Send an \`Idempotency-Key\` so a retry after a timeout returns the codes the first try made (\`Idempotent-Replayed: true\`) and finishes one that was cut off, instead of creating them twice.
+
+With \`Prefer: return=minimal\`, each code comes back as a \`CodeSummary\` instead of a \`Code\`: its id, back-half, links, destination, title, status and creation time, without its design (\`style\`), scan count or the code's other fields. A large batch answers faster and stays under the 4 MB a response can carry; \`GET /codes/{id}\` returns a code in full.`,
         parameters: c.parameters(
           createCodesHeadersSchema,
           "header",
@@ -955,11 +970,13 @@ An array is all or nothing: when any row has a problem, nothing is created and \
         },
         responses: {
           "201": json(
-            "Created: `{ data: Code }` for an object, `{ data: Code[] }` for an array",
+            "Created: `{ data: Code }` for an object, `{ data: Code[] }` for an array. With `Prefer: return=minimal`, `{ data: CodeSummary }` and `{ data: CodeSummary[] }`",
             c.schema(codeCreateResponseSchema),
             {
               one: { data: exampleCode },
               several: { data: [exampleCode] },
+              oneMinimal: { data: exampleCodeSummary },
+              severalMinimal: { data: [exampleCodeSummary] },
             },
           ),
           ...errorResponses(
