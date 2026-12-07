@@ -4,6 +4,8 @@
     <!-- net10.0: the oldest .NET Microsoft supports (LTS, to 14 Nov 2028); .NET 11 runs it too.
          netstandard2.0: .NET Framework 4.6.2+ and Unity -->
     <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
+    <!-- -p:QrdxTargetFrameworks=netstandard2.0 builds only that, so the tests run against it on .NET 10 and 11 -->
+    <TargetFrameworks Condition="'$(QrdxTargetFrameworks)' != ''">$(QrdxTargetFrameworks)</TargetFrameworks>
     <RootNamespace>Qrdx</RootNamespace>
     <AssemblyName>Qrdx</AssemblyName>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

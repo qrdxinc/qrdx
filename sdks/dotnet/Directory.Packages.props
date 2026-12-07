@@ -7,6 +7,7 @@
   <ItemGroup Label="Library, netstandard2.0 only">
     <PackageVersion Include="System.Text.Json" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup Label="Tests">
