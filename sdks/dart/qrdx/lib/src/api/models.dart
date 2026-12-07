@@ -99,13 +99,31 @@ class QrdxCodeSummary extends QrdxModel {
   DateTime get createdAt => _date('createdAt')!;
 }
 
+/// The custom domain a code lives on ([QrdxDynamicCode.domain]).
+class QrdxCodeDomain extends QrdxModel {
+  /// A custom domain from its JSON.
+  QrdxCodeDomain(super.json);
+
+  /// Domain id: the `domainId` a code input takes.
+  String get id => _string('id');
+
+  /// The domain's host name, such as `go.example.com`.
+  String get hostname => _string('hostname');
+
+  /// Whether its DNS is verified, so short links use it.
+  bool get verified => _bool('verified');
+}
+
 /// A dynamic QR code (the API's `Code`).
 class QrdxDynamicCode extends QrdxCodeSummary {
   /// A code from its JSON.
   QrdxDynamicCode(super.json);
 
-  /// The custom domain, or null.
-  String? get domain => _stringOrNull('domain');
+  /// The custom domain the code lives on, or null.
+  QrdxCodeDomain? get domain {
+    final value = json['domain'];
+    return value is Map ? QrdxCodeDomain(value.cast<String, Object?>()) : null;
+  }
 
   /// What the code points to, such as `url`.
   String get contentType => _string('contentType');
