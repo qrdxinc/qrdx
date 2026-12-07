@@ -197,7 +197,26 @@
       "maybeLater": "Nanti saja",
       "thisFeatureIsPartOf": "Fitur ini termasuk dalam paket Business.",
       "thisFeatureIsPartOf2": "Fitur ini termasuk dalam paket Pro dan Business.",
-      "ownerUpgrades": "Hanya pemilik dan anggota penagihan di workspace ini yang dapat mengubah paketnya. Mintalah salah satu dari mereka untuk meningkatkan ke {plan}."
+      "ownerUpgrades": "Hanya pemilik dan anggota penagihan di workspace ini yang dapat mengubah paketnya. Mintalah salah satu dari mereka untuk meningkatkan ke {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Domain milik Anda sendiri pada tautan pendek ({customDomains, plural, other {# domain kustom}})",
+          "customSlug": "Back-half pilihan Anda sendiri, bukan yang acak",
+          "scanEmails": "Email pada setiap tonggak pemindaian, plus ringkasan mingguan",
+          "linkControls": "Kata sandi, tanggal mulai dan berakhir, serta batas pemindaian",
+          "aiArt": "{aiArt, plural, other {# gambar AI art}} per bulan",
+          "unlimited": "Kode dinamis, halaman yang di-hosting, dan riwayat pemindaian tanpa batas"
+        },
+        "business": {
+          "everythingInPro": "Semua yang ada di Pro",
+          "whiteLabel": "Halaman white-label dengan CSS kustom",
+          "noFooter": "Halaman yang di-hosting tanpa footer QRdx",
+          "domainsAndMembers": "{customDomains, number} domain kustom dan anggota tim tanpa batas",
+          "members": "Anggota tim tanpa batas",
+          "conversionsAndWebhooks": "Pelacakan konversi dan webhook",
+          "webhooks": "Webhook"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} per bulan",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Coba Pro gratis selama {days, number} hari",
-      "note": "Tidak perlu kartu, dan tidak ada biaya saat masa ini berakhir. Mulai {freezeFromDate}, kode yang melebihi batas paket Gratis saat berakhir tetap mengalihkan, tetapi dibekukan hingga Anda meningkatkan paket atau memilih kode mana yang dipertahankan. Seni AI dan chat AI tetap pada jatah paket Gratis.",
+      "note": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir.",
+      "whenItEnds": "Mulai {freezeFromDate}, kode yang melebihi batas Gratis saat masa ini berakhir tetap dialihkan, tetapi dibekukan hingga Anda upgrade atau memilih mana yang dipertahankan. AI art dan AI chat kembali ke jatah Gratis.",
       "started": "Pratinjau Pro Anda aktif hingga {date}.",
       "errors": {
         "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
@@ -9611,6 +9631,7 @@
       "heading": "Kode Anda mendapat pemindaian pertama",
       "body": "Seseorang baru saja memindai {code}. Kode QR Anda aktif dan berfungsi.",
       "pro": "<link>Pro</link> juga mengirim email kepada Anda pada {first}, {second}, dan {third} pemindaian dan seterusnya, serta dapat mengirimkan ringkasan mingguan.",
+      "tryPro": "<link>Coba Pro gratis selama {days, number} hari</link>, tanpa kartu kredit.",
       "freeReason": "Anda menerima email ini karena kode yang Anda buat mendapat pemindaian pertamanya. QRdx hanya mengirim email ini sekali untuk setiap kode."
     },
     "scanMilestone": {

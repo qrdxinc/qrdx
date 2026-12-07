@@ -1,0 +1,94 @@
+{
+  "name": "@qrdx/api",
+  "version": "0.0.1",
+  "description": "Typed client for the QRdx REST API: dynamic QR codes, scans, webhooks, barcodes and QR images, with no dependencies. Runs on Node, Bun, Deno, browsers and edge runtimes",
+  "keywords": [
+    "qrdx",
+    "qr-code",
+    "qrcode",
+    "dynamic-qr-code",
+    "qr-code-api",
+    "barcode",
+    "webhooks",
+    "api-client",
+    "typescript"
+  ],
+  "homepage": "https://qrdx.dev/docs/developers/sdks/typescript",
+  "bugs": {
+    "url": "https://github.com/qrdxinc/qrdx/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qrdxinc/qrdx.git",
+    "directory": "packages/api"
+  },
+  "license": "MIT",
+  "author": "Ritesh Bucha",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./webhooks": {
+      "import": {
+        "types": "./dist/webhooks.d.ts",
+        "default": "./dist/webhooks.js"
+      },
+      "require": {
+        "types": "./dist/webhooks.d.cts",
+        "default": "./dist/webhooks.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "webhooks": [
+        "./dist/webhooks.d.cts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "generate": "node --experimental-strip-types --no-warnings scripts/generate-types.ts",
+    "test": "vitest run --maxWorkers=3",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node --experimental-strip-types --no-warnings scripts/pack-smoke.ts",
+    "clean": "git clean -xdf .turbo dist node_modules",
+    "prepublishOnly": "node -e \"if(!(process.env.npm_config_user_agent||'').startsWith('bun/')){console.error('Publish through the Publish workflow, or with bun publish.');process.exit(1)}\" && bun run build && bun run test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@edge-runtime/vm": "5.0.0",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "26.6.6",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "openapi-typescript": "^7.13.0",
+    "publint": "0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.0.5"
+  }
+}

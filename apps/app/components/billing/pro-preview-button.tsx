@@ -1,5 +1,6 @@
 "use client";
 
+import { track, trackOncePerPageview } from "@repo/analytics";
 import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { toast } from "@repo/design-system";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
@@ -7,7 +8,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useEffect, useState } from "react";
 import { useLocaleRouter } from "@/components/i18n/locale-link";
 import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
 import { FREEZE_EFFECTIVE_DATE_LABEL } from "@/lib/freeze/rule";
@@ -29,6 +30,9 @@ const STALE_OFFER = new Set<string>([
  * (POST /api/pro-preview), then refreshes what the page shows (the server
  * components and the cached GET /api/subscription) and says until when it
  * runs. Shown only where offersProPreview (./pro-preview-offer.ts) says so.
+ * Records pro_preview_offer_shown once per page view for its `source`, and
+ * pro_preview_clicked on press, so an offer nobody saw can be told from one
+ * nobody took.
  */
 export function ProPreviewButton({
   source,
@@ -42,7 +46,10 @@ export function ProPreviewButton({
   source: KnownCheckoutSurface;
   /** After it started (close a dialog) */
   onStarted?: () => void;
-  /** The line under it: no card, AI stays at Free's */
+  /**
+   * The lines under it: no card and nothing charged, then, quieter, how it
+   * ends (the freeze, choosing codes to keep, AI at Free's allowance)
+   */
   note?: boolean;
   size?: ComponentProps<typeof Button>["size"];
   variant?: ComponentProps<typeof Button>["variant"];
@@ -54,7 +61,12 @@ export function ProPreviewButton({
   const queryClient = useQueryClient();
   const [pending, setPending] = useState(false);
 
+  useEffect(() => {
+    trackOncePerPageview("pro_preview_offer_shown", { source });
+  }, [source]);
+
   const start = async () => {
+    track("pro_preview_clicked", { source });
     setPending(true);
     const result = await requestProPreview(source);
     setPending(false);
@@ -93,11 +105,26 @@ export function ProPreviewButton({
         {pending && <ModuleOrbit aria-hidden />}
         {t("start", { days: PRO_PREVIEW_DAYS })}
       </Button>
-      {note && (
-        <p className="text-muted-foreground text-xs text-pretty">
-          {t("note", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
-        </p>
-      )}
+      {note && <ProPreviewNote />}
+    </div>
+  );
+}
+
+/**
+ * What the preview is, under its button (or under the row it sits in): no
+ * card and nothing charged, then, quieter, how it ends. Every fact the
+ * offer has to state (lib/pro-preview.ts) is in one of the two lines.
+ */
+export function ProPreviewNote({ className }: { className?: string }) {
+  const t = useTranslations("nav.proPreview");
+  // A readable measure under a wide row (Home's card), and the second line
+  // at full size on phones, quieter only by its colour there.
+  return (
+    <div className={cn("max-w-lg space-y-0.5 text-pretty", className)}>
+      <p className="text-muted-foreground text-xs">{t("note")}</p>
+      <p className="text-muted-foreground/80 text-xs sm:text-[11px] sm:leading-4">
+        {t("whenItEnds", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
+      </p>
     </div>
   );
 }

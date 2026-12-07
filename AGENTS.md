@@ -14,6 +14,7 @@ QRdx is an open-source QR code platform (https://qrdx.dev): a free static QR gen
 | `packages/qrdx` | The QR engine and React library, published to npm as `qrdx` |
 | `packages/cli` | `@qrdx/cli`, the command-line generator |
 | `packages/react-native` | `@qrdx/react-native`: the engine drawn with react-native-svg for React Native and Expo; its Expo example app (`example/`) stays out of the workspace |
+| `packages/api` | `@qrdx/api`: the typed TypeScript client for the REST API, with no dependencies; its types are generated from `apps/app/public/openapi.json` (`bun run --filter @qrdx/api generate` after the document changes; a test fails while they're stale) |
 | `packages/database` | Drizzle schema (`schema.ts`) and the database client |
 | `packages/auth` | Better Auth setup |
 | `packages/email` | `@repo/email`: the email templates (`templates/`, React Email), rendering and the Resend sender; the app binds it to its environment in `apps/app/lib/email/send.ts`. Templates take an `intl` (the copy is `emails` in `apps/app/messages/en.json`) |
@@ -73,4 +74,4 @@ The pre-push hook runs the engine build, both typechecks, the lint check (`bun r
 - [CONTRIBUTING.md](CONTRIBUTING.md): setup, project layout, checks and pull requests
 - [SECURITY.md](SECURITY.md): report vulnerabilities privately, never in a public issue
 - [TRADEMARK.md](TRADEMARK.md): the code is open source; the QRdx name and logo are not
-- [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md): AGPL-3.0-or-later for the app; `packages/qrdx`, `packages/cli`, `packages/react-native`, `plugins/*`, `skills/generate-qr`, `packages/docs-assets/registry/qrdx` (the shadcn/ui registry components), `sdks/conformance`, `sdks/python`, `sdks/dart/qrdx`, `sdks/dart/qrdx_flutter`, `sdks/go` and `sdks/php` are MIT (their own `LICENSE` files); `apps/app/ee` and `packages/auth/ee` are under the QRdx Commercial License (their `LICENSE.md`)
+- [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md): AGPL-3.0-or-later for the app; `packages/qrdx`, `packages/cli`, `packages/react-native`, `packages/api`, `plugins/*`, `skills/generate-qr`, `packages/docs-assets/registry/qrdx` (the shadcn/ui registry components), `sdks/conformance`, `sdks/python`, `sdks/dart/qrdx`, `sdks/dart/qrdx_flutter`, `sdks/go` and `sdks/php` are MIT (their own `LICENSE` files); `apps/app/ee` and `packages/auth/ee` are under the QRdx Commercial License (their `LICENSE.md`)
