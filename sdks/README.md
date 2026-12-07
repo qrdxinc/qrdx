@@ -17,14 +17,14 @@ The React Native package lives in `packages/react-native` instead, because it ru
 | React Native | `@qrdx/react-native` on npm | Everything (runs the engine) | Built in `packages/react-native` (0.0.1), not published |
 | TypeScript API client | `@qrdx/api` on npm | API only | Built in `packages/api` (0.0.1), not published |
 | Go | `qrdx.dev/go` | API only | Built in `sdks/go` (0.0.1), not published |
-| PHP | `qrdx/qrdx` on Packagist | API only | Planned |
+| PHP | `qrdx/qrdx` on Packagist | API only | Built in `sdks/php` (0.0.1), not published |
 | Ruby | `qrdx` on RubyGems | API only | Planned |
 | Java and Kotlin (JVM) | `dev.qrdx` on Maven Central | API only | Planned |
 | .NET | `Qrdx` on NuGet | API only | Planned |
 | Swift (SwiftUI) | `Qrdx` (Swift Package Manager) | T1, then T2 | Planned |
 | Kotlin (Jetpack Compose) | `dev.qrdx` on Maven Central | T1, then T2 | Planned |
 
-No SDK is published yet. The React Native package, the TypeScript API client, the Python, Dart, Flutter and Go SDKs and the conformance corpus in `sdks/conformance` are in this repository; the rest are planned.
+No SDK is published yet. The React Native package, the TypeScript API client, the Python, Dart, Flutter, Go and PHP SDKs and the conformance corpus in `sdks/conformance` are in this repository; the rest are planned.
 
 ## Parity tiers
 
