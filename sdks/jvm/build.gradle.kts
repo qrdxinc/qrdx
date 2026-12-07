@@ -39,9 +39,11 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 dependencies {
-    // OkHttpClient is in the public API (QrdxClient.Builder.httpClient)
+    // OkHttpClient is in the public API (QrdxClient.Builder.httpClient), and
+    // the models carry kotlinx.serialization's annotations, which javac looks
+    // up on a Java project's compile classpath
     api(libs.okhttp)
-    implementation(libs.kotlinx.serialization.json)
+    api(libs.kotlinx.serialization.json)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
