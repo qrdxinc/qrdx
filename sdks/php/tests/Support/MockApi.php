@@ -135,7 +135,7 @@ final class MockApi implements ClientInterface
             return $next($request);
         }
 
-        return $next ?? $this->example($route, $query, $body);
+        return $next ?? $this->example($route, $query, $body, str_contains($request->getHeaderLine('Prefer'), 'return=minimal'));
     }
 
     /**
@@ -331,8 +331,9 @@ final class MockApi implements ClientInterface
      * @param array{id: string, operation: array<string, mixed>} $route
      * @param array<string, string> $query
      * @param mixed $body the request's JSON body, decoded as objects
+     * @param bool $minimal the request sent `Prefer: return=minimal`
      */
-    private function example(array $route, array $query, mixed $body): ResponseInterface
+    private function example(array $route, array $query, mixed $body, bool $minimal): ResponseInterface
     {
         foreach (OpenApi::map($route['operation']['responses'] ?? null) as $status => $response) {
             $status = (int) $status;
@@ -351,10 +352,13 @@ final class MockApi implements ClientInterface
                 default => null,
             };
             if ($file === null) {
-                // POST /codes answers a list of codes with its "several" example
-                $several = $route['id'] === 'createCodes' && \is_array($body);
+                // POST /codes answers a list of codes with its "several" example,
+                // and Prefer: return=minimal with "oneMinimal" or "severalMinimal"
+                $name = $route['id'] === 'createCodes'
+                    ? (\is_array($body) ? 'several' : 'one') . ($minimal ? 'Minimal' : '')
+                    : null;
 
-                return $this->json($status, $this->api->example($content['application/json'] ?? null, $several ? 'several' : null));
+                return $this->json($status, $this->api->example($content['application/json'] ?? null, $name));
             }
             $type = self::CONTENT_TYPES[$file] ?? throw new AssertionFailedError("No content type for $file");
             if (!isset($content[$type])) {
