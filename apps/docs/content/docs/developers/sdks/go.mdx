@@ -62,7 +62,7 @@ The services follow the API's sections:
 
 | Service | Methods |
 | --- | --- |
-| `client.Codes` | `List`, `All`, `Create`, `CreateMany`, `Get`, `Update`, `Delete`, `Scans`, `ScanEvents` |
+| `client.Codes` | `List`, `All`, `Create`, `CreateMany`, `CreateManyMinimal`, `Get`, `Update`, `Delete`, `Scans`, `ScanEvents` |
 | `client.Aliases` | `List`, `Add`, `Delete` |
 | `client.Conversions` | `Create` |
 | `client.Hooks` | `List`, `Create`, `Get`, `Delete`, `Samples` |
@@ -71,6 +71,8 @@ The services follow the API's sections:
 | `client.Community` | `List`, `All`, `Get` |
 | `client.Art` | `Create`, `CreatePNG` |
 | `client` | `Render`, `Me` |
+
+`Codes.CreateManyMinimal` (v0.0.2 and later) sends `Prefer: return=minimal` and returns a `[]qrdx.CodeSummary`: each code's `ID`, `Slug`, `ShortLink`, `DefaultShortLink`, `NFCLink`, `DestinationURL`, `Title`, `Status` and `CreatedAt`, without its design or scans. A large batch answers faster that way; `Codes.Get` returns a code in full.
 
 ### Optional fields and updates
 
@@ -136,7 +138,7 @@ A call that needs a key returns `qrdx.ErrMissingAPIKey` before it sends anything
 
 A 429 is retried after the wait its `Retry-After` asks for. When that wait is longer than `WithMaxRetryWait` (the daily quota resets at midnight UTC), the error comes back at once with `RetryAfter` set.
 
-A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `Codes.Create` and `CreateMany`, which send an `Idempotency-Key` (pass your own in `qrdx.CreateOptions`, or each call gets a new one); `Aliases.Add`; `Conversions.Create` with an `ID`; `Barcodes.RenderPost`; and `Art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
+A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `Codes.Create`, `CreateMany` and `CreateManyMinimal`, which send an `Idempotency-Key` (pass your own in `qrdx.CreateOptions`, or each call gets a new one); `Aliases.Add`; `Conversions.Create` with an `ID`; `Barcodes.RenderPost`; and `Art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
 
 ## Lists
 
