@@ -56,7 +56,7 @@ PNG output uses [resvg](https://github.com/linebender/resvg) through the `resvg-
 
 ### What draws locally
 
-The local drawer covers parity tier T1 of the [SDK conformance corpus](https://github.com/qrdxinc/qrdx/tree/main/sdks/conformance), and passes all 240 of its T1 cases with SVG identical to the engine's, byte for byte (corpus of engine 0.0.69):
+The local drawer covers parity tier T1 of the [SDK conformance corpus](https://github.com/qrdxinc/qrdx/tree/main/sdks/conformance), and passes all 240 of its T1 cases (corpus of engine 0.0.69): 198 with SVG identical to the engine's, byte for byte, and 42 that check the encoder only. It covers:
 
 - encoding: every version, levels L, M, Q and H, `exact_level` and `auto_level`;
 - `size`, `margin`, `bg_radius` and `backdrop`;
