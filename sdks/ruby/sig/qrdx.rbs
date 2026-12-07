@@ -1,0 +1,452 @@
+# The qrdx gem's public API. Response objects are in sig/qrdx/models.rbs.
+module Qrdx
+  VERSION: String
+
+  # A design: the API's camelCase keys, or snake_case Symbols and Strings
+  type style = Hash[String | Symbol, untyped]
+
+  type seconds = Float | Integer
+
+  # What waits between retries: Kernel#sleep, or a test's own
+  interface _Sleep
+    def call: (seconds) -> untyped
+  end
+
+  # What a field left out of a create or update call defaults to: it isn't sent
+  OMIT: Object
+
+  ERRORS_BY_STATUS: Hash[Integer, singleton(APIError)]
+
+  class Error < StandardError
+  end
+
+  class MissingAPIKeyError < Error
+  end
+
+  class ConnectionError < Error
+  end
+
+  class DecodeError < Error
+  end
+
+  class InvalidSignatureError < Error
+  end
+
+  class APIError < Error
+    attr_reader status: Integer
+    attr_reader code: String
+    attr_reader body: Hash[String, untyped]
+    attr_reader headers: Hash[String, String]
+    attr_reader retry_after: Float?
+
+    def self.from_response: (Response response) -> APIError
+
+    def initialize: (Integer status, String code, String message, ?body: Hash[String, untyped], ?headers: Hash[String, String], ?retry_after: Float?) -> void
+
+    def detailed_message: (?highlight: bool, **untyped) -> String
+  end
+
+  class BadRequestError < APIError
+  end
+
+  class AuthenticationError < APIError
+  end
+
+  class PaymentRequiredError < APIError
+  end
+
+  class PermissionDeniedError < APIError
+  end
+
+  class NotFoundError < APIError
+  end
+
+  class ConflictError < APIError
+  end
+
+  class PayloadTooLargeError < APIError
+  end
+
+  class UnsupportedMediaTypeError < APIError
+  end
+
+  class UnprocessableEntityError < APIError
+  end
+
+  class RateLimitError < APIError
+  end
+
+  class InternalServerError < APIError
+  end
+
+  # What every response object shares
+  module Model : Data
+    def self.snake: (String key) -> String
+
+    def self.api_value: (untyped value) -> untyped
+
+    def self.convert: (untyped type, untyped value) -> untyped
+
+    def self.define: (*String keys, **untyped types) ?{ () [self: untyped] -> void } -> untyped
+
+    module ClassMethods
+      def from_api: (Hash[String, untyped] hash) -> untyped
+    end
+
+    @raw: Hash[String, untyped]?
+
+    def initialize: (?raw: Hash[String, untyped]?, **untyped fields) -> void
+
+    def raw: () -> Hash[String, untyped]
+
+    def []: (String | Symbol key) -> untyped
+
+    def with: (**untyped changes) -> self
+  end
+
+  class Image < Data
+    attr_reader data: String
+    attr_reader content_type: String
+
+    def self.new: (data: String, content_type: String) -> Image
+
+    def initialize: (data: String, content_type: String) -> void
+
+    def text: () -> String
+
+    def save: (String | _ToPath path) -> Integer
+
+    def inspect: () -> String
+
+    def to_s: () -> String
+  end
+
+  class Page[T]
+    include Enumerable[T]
+
+    attr_reader data: Array[T]
+    attr_reader total: Integer
+    attr_reader limit: Integer
+    attr_reader offset: Integer
+    attr_reader raw: Hash[String, untyped]?
+
+    def initialize: (data: Array[T], total: Integer, limit: Integer, offset: Integer, ?raw: Hash[String, untyped]?) -> void
+
+    def each: () { (T) -> void } -> self
+            | () -> Enumerator[T, self]
+
+    def size: () -> Integer
+
+    def empty?: () -> bool
+
+    def more?: () -> bool
+
+    def inspect: () -> String
+  end
+
+  module Style
+    ENGINE_DEFAULTS: Hash[String, String | Integer]
+    LOCAL_ONLY: Hash[String, String]
+    PER_EYE: Array[String]
+    WITHDRAWN: Array[String]
+
+    def self?.camel: (String | Symbol key) -> String
+
+    def self?.camelize: (style style) -> Hash[String, untyped]
+  end
+
+  class Response < Data
+    attr_reader status: Integer
+    attr_reader headers: Hash[String, String]
+    attr_reader body: String
+
+    def self.new: (status: Integer, headers: Hash[String, String], body: String) -> Response
+
+    def initialize: (status: Integer, headers: Hash[String, String], body: String) -> void
+  end
+
+  # What sends the client's requests
+  interface _Adapter
+    def call: (verb: String, url: String, headers: Hash[String, String], body: String?, timeout: seconds) -> _Response
+  end
+
+  interface _Response
+    def status: () -> Integer
+    def headers: () -> Hash[String | Symbol, untyped]
+    def body: () -> String?
+  end
+
+  class NetHTTPAdapter
+    NETWORK_ERRORS: Array[singleton(Exception)]
+    REQUESTS: Hash[String, singleton(Net::HTTPRequest)]
+
+    def call: (verb: String, url: String, headers: Hash[String, String], body: String?, timeout: seconds) -> Response
+  end
+
+  type auth = :required | :optional | :none
+
+  class Request < Data
+    attr_reader verb: String
+    attr_reader path: String
+    attr_reader query: Hash[Symbol, untyped]
+    attr_reader body: untyped
+    attr_reader headers: Hash[String, String]
+    attr_reader auth: auth
+    attr_reader retry_safe: bool
+    attr_reader timeout: seconds?
+    attr_reader parse: ^(Response) -> untyped
+
+    def self.build: (String verb, String path, ^(Response) -> untyped parse, ?query: Hash[Symbol, untyped], ?body: untyped, ?headers: Hash[String, String?], ?auth: auth, ?retry_safe: bool?, ?timeout: seconds?) -> Request
+
+    def self.new: (verb: String, path: String, query: Hash[Symbol, untyped], body: untyped, headers: Hash[String, String], auth: auth, retry_safe: bool, timeout: seconds?, parse: ^(Response) -> untyped) -> Request
+  end
+
+  module Parse
+    def self?.json: (Response response) -> untyped
+
+    def self?.field: (Response response, String name) -> untyped
+
+    def self?.list_of: [T] (_FromAPI[T] model, untyped value) -> Array[T]
+
+    def self?.data: [T] (_FromAPI[T] model) -> ^(Response) -> T
+
+    def self?.list: [T] (_FromAPI[T] model) -> ^(Response) -> Array[T]
+
+    def self?.page: [T] (_FromAPI[T] model) -> ^(Response) -> Page[T]
+
+    def self?.body: [T] (_FromAPI[T] model) -> ^(Response) -> T
+
+    def self?.array: [T] (_FromAPI[T] model) -> ^(Response) -> Array[T]
+
+    def self?.image: () -> ^(Response) -> Image
+
+    def self?.nothing: () -> ^(Response) -> nil
+  end
+
+  interface _FromAPI[T]
+    def from_api: (Hash[String, untyped] hash) -> T
+    def name: () -> String?
+  end
+
+  module Retries
+    STATUSES: Array[Integer]
+
+    def self?.delay: (Request request, Integer attempt, Response? response, max_retries: Integer, max_retry_wait: seconds) -> seconds?
+
+    def self?.backoff: (Integer attempt) -> Float
+
+    def self?.parse_retry_after: (String? value, ?now: Time) -> Float?
+  end
+
+  class Client
+    DEFAULT_BASE_URL: String
+    DEFAULT_TIMEOUT: Integer
+    DEFAULT_MAX_RETRIES: Integer
+    DEFAULT_MAX_RETRY_WAIT: Integer
+    USER_AGENT: String
+
+    attr_reader base_url: String
+    attr_reader timeout: seconds
+    attr_reader max_retries: Integer
+    attr_reader max_retry_wait: seconds
+    attr_reader codes: Codes
+    attr_reader aliases: Aliases
+    attr_reader conversions: Conversions
+    attr_reader hooks: Hooks
+    attr_reader themes: Themes
+    attr_reader barcodes: Barcodes
+    attr_reader community: Community
+    attr_reader art: Art
+
+    @api_key: String?
+    @headers: Hash[String, String]
+    @adapter: _Adapter
+    @sleep: _Sleep
+
+    def initialize: (?api_key: String?, ?base_url: String?, ?max_retries: Integer, ?max_retry_wait: seconds, ?timeout: seconds, ?headers: Hash[String | Symbol, String], ?adapter: _Adapter, ?sleep: _Sleep) -> void
+
+    def api_key?: () -> bool
+
+    def render: (String data, ?style? style, ?format: String, ?size: Integer?, ?item: String?, ?frame: String?, ?frame_text: String?, ?logo_icon: String?, ?logo_file_id: String?, ?engine_defaults: bool, **untyped style_props) -> Image
+
+    def me: () -> Profile
+
+    def inspect: () -> String
+
+    def to_s: () -> String
+
+    def perform: [T] (Request request) -> T
+
+    private
+
+    def check_options: (Integer max_retries, seconds max_retry_wait, seconds timeout) -> void
+
+    def present: (untyped value) -> String?
+
+    def url_for: (Request request) -> String
+
+    def headers_for: (Request request) -> Hash[String, String]
+
+    def normalize: (_Response response) -> Response
+
+    def retry_delay: (Request request, Integer attempt, Response? response) -> seconds?
+
+    def finish: (Request request, Response response) -> untyped
+  end
+
+  class Resource
+    @client: Client
+
+    def initialize: (Client client) -> void
+
+    private
+
+    def perform: [T] (String verb, String path, ^(Response) -> T parse, **untyped options) -> T
+
+    def fields: (**untyped values) -> Hash[Symbol, untyped]
+
+    def segment: (untyped id) -> String
+
+    def style_of: (untyped style) -> untyped
+
+    def paginate: [T] () { (Integer offset) -> Page[T] } -> Enumerator[T, void]
+  end
+
+  class Codes < Resource
+    def list: (?status: String?, ?q: String?, ?limit: Integer?, ?offset: Integer?) -> Page[Code]
+
+    def each: (?status: String?, ?q: String?, ?page_size: Integer) { (Code) -> void } -> void
+            | (?status: String?, ?q: String?, ?page_size: Integer) -> Enumerator[Code, void]
+
+    def create: (destination_url: String, ?title: String?, ?style: style?, ?domain_id: String?, ?slug: String?, ?idempotency_key: String?) -> Code
+
+    def create_many: (Array[Hash[String | Symbol, untyped]] codes, ?idempotency_key: String?) -> Array[Code]
+
+    def create_many_minimal: (Array[Hash[String | Symbol, untyped]] codes, ?idempotency_key: String?) -> Array[CodeSummary]
+
+    def get: (String id) -> Code
+
+    def update: (String id, ?destination_url: String, ?title: String?, ?style: style, ?domain_id: String?, ?slug: String, ?archived: bool, ?kind: String, ?page_id: String, ?page: Hash[String | Symbol, untyped], ?precise_location: bool) -> Code
+
+    def delete: (String id) -> Deleted
+
+    def scans: (String id, ?range: String?, ?limit: Integer?, ?before: String?) -> ScanAnalytics
+
+    def each_scan_event: (String id, ?range: String?, ?page_size: Integer) { (ScanEvent) -> void } -> void
+                       | (String id, ?range: String?, ?page_size: Integer) -> Enumerator[ScanEvent, void]
+
+    private
+
+    def create_batch: [M] (Array[Hash[String | Symbol, untyped]] codes, _FromAPI[M] model, String? idempotency_key, bool minimal) -> Array[M]
+
+    def create_headers: (String? idempotency_key, bool minimal) -> Hash[String, String?]
+
+    def code_row: (untyped code) -> Hash[String, untyped]
+  end
+
+  class Aliases < Resource
+    def list: (String code_id) -> Array[PathAlias]
+
+    def add: (String code_id, path: String) -> PathAlias
+
+    def delete: (String code_id, String alias_id) -> Deleted
+  end
+
+  class Conversions < Resource
+    def create: (?sid: String?, ?code: String?, ?name: String?, ?value: (Numeric | String)?, ?currency: String?, ?id: String?, ?metadata: Hash[String | Symbol, String | Numeric | bool | nil]?) -> Conversion
+  end
+
+  class Hooks < Resource
+    def list: () -> Array[Hook]
+
+    def create: (target_url: String, events: String | Array[String]) -> CreatedHook
+
+    def get: (String id) -> Hook
+
+    def delete: (String id) -> nil
+
+    def samples: (String event) -> Array[WebhookEvent]
+  end
+
+  class Themes < Resource
+    def list: () -> Array[Theme]
+
+    def get: (String id) -> Theme
+  end
+
+  class Barcodes < Resource
+    def render: (format: String, data: String, ?type: String?, ?fg: String?, ?bg: String?, ?scale: Integer?, ?height: Numeric?, ?quiet_zone: Integer?, ?text: bool?, ?rotate: Integer?, ?method: Symbol | String) -> Image
+
+    def list: (?status: String?, ?q: String?, ?format: String?, ?folder_id: String?, ?limit: Integer?, ?offset: Integer?) -> Page[Barcode]
+
+    def each: (?status: String?, ?q: String?, ?format: String?, ?folder_id: String?, ?page_size: Integer) { (Barcode) -> void } -> void
+            | (?status: String?, ?q: String?, ?format: String?, ?folder_id: String?, ?page_size: Integer) -> Enumerator[Barcode, void]
+
+    def create: (format: String, value: String, ?title: String?, ?options: Hash[String | Symbol, untyped] | BarcodeOptions, ?folder_id: String?) -> Barcode
+
+    def get: (String id) -> Barcode
+
+    def update: (String id, ?title: String?, ?format: String, ?value: String, ?options: Hash[String | Symbol, untyped] | BarcodeOptions, ?folder_id: String?) -> Barcode
+
+    def delete: (String id) -> Deleted
+
+    def image: (String id, ?type: String?, ?scale: Integer?) -> Image
+
+    private
+
+    def options_of: (untyped options) -> untyped
+  end
+
+  class Community < Resource
+    def list: (?type: String?, ?q: String?, ?tag: String?, ?limit: Integer?, ?offset: Integer?) -> Page[CommunityItem]
+
+    def each: (?type: String?, ?q: String?, ?tag: String?, ?page_size: Integer) { (CommunityItem) -> void } -> void
+            | (?type: String?, ?q: String?, ?tag: String?, ?page_size: Integer) -> Enumerator[CommunityItem, void]
+
+    def get: (String id) -> CommunityItemDetail
+  end
+
+  class Art < Resource
+    TIMEOUT: Integer
+
+    def create: (?text: String?, ?code: String?, ?prompt: String?, ?negative_prompt: String?, ?visibility: Integer?, ?creativity: Integer?, ?seed: Integer?, ?reference: String?, ?mode: String?, ?style: String?, ?photo: String?) -> ArtResult
+
+    def create_png: (?text: String?, ?code: String?, ?prompt: String?, ?negative_prompt: String?, ?visibility: Integer?, ?creativity: Integer?, ?seed: Integer?, ?reference: String?, ?mode: String?, ?style: String?, ?photo: String?) -> Image
+
+    private
+
+    def art_body: (**untyped values) -> Hash[Symbol, untyped]
+  end
+
+  module Webhook
+    HEADER: String
+    RACK_HEADER: String
+    DEFAULT_TOLERANCE: Integer
+
+    SPACE: String
+    LEADING_SPACE: Regexp
+    TRAILING_SPACE: Regexp
+
+    def self?.verify!: (String payload, String? header, String? secret, ?tolerance: Numeric, ?now: Time | Integer | Float) -> true
+
+    def self?.valid?: (String payload, String? header, String? secret, ?tolerance: Numeric, ?now: Time | Integer | Float) -> bool
+
+    def self?.construct_event: (String payload, String? header, String? secret, ?tolerance: Numeric, ?now: Time | Integer | Float) -> WebhookEvent
+
+    def self?.sign: (String payload, String secret, ?timestamp: Integer) -> String
+
+    def self?.signature: (String payload, String secret, Integer | Float timestamp) -> String
+
+    def self?.check_arguments: (untyped payload, untyped header, untyped secret, untyped tolerance) -> void
+
+    def self?.check_timestamp: ((Integer | Float)? timestamp, Array[String] received, Numeric tolerance, Time | Integer | Float now) -> (Integer | Float)
+
+    def self?.parse: (String header) -> [(Integer | Float)?, Array[String]]
+
+    def self?.text: (String header) -> String
+
+    def self?.number: (String digits) -> (Integer | Float)
+
+    def self?.secure_compare: (String given, String expected) -> bool
+  end
+end

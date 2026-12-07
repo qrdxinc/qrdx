@@ -7,6 +7,7 @@ import {
   type Barcode,
   type Code,
   type CodeStatus,
+  type CodeSummary,
   type ColorConfig,
   type CommunityItem,
   type CreatedHook,
@@ -31,6 +32,25 @@ import { constructEvent, verifyWebhook } from "../src/webhooks";
 
 const qrdx = new Qrdx({ apiKey: "qrdx_test" });
 
+describe("CodeSummary", () => {
+  it("has the 9 fields a minimal answer has, and none of a Code's others", () => {
+    expectTypeOf<keyof CodeSummary>().toEqualTypeOf<
+      | "id"
+      | "slug"
+      | "shortLink"
+      | "defaultShortLink"
+      | "nfcLink"
+      | "destinationUrl"
+      | "title"
+      | "status"
+      | "createdAt"
+    >();
+    expectTypeOf<CodeSummary>().not.toHaveProperty("style");
+    expectTypeOf<CodeSummary>().not.toHaveProperty("scanCount");
+    expectTypeOf<CodeSummary>().not.toHaveProperty("updatedAt");
+  });
+});
+
 describe("method results", () => {
   it("are the readable types", () => {
     expectTypeOf(qrdx.codes.get).returns.resolves.toEqualTypeOf<Code>();
@@ -38,6 +58,9 @@ describe("method results", () => {
     expectTypeOf(qrdx.codes.create).returns.resolves.toEqualTypeOf<Code>();
     expectTypeOf(qrdx.codes.createMany).returns.resolves.toEqualTypeOf<
       Code[]
+    >();
+    expectTypeOf(qrdx.codes.createManyMinimal).returns.resolves.toEqualTypeOf<
+      CodeSummary[]
     >();
     expectTypeOf(qrdx.codes.delete).returns.resolves.toEqualTypeOf<Deleted>();
     expectTypeOf(
@@ -144,8 +167,10 @@ describe("wrong input doesn't compile", () => {
       qrdx.codes.list({ status: "deleted" });
       // @ts-expect-error barcodes need a format
       qrdx.barcodes.render({ data: "4006381333931" });
-      // @ts-expect-error minimal belongs to create's options
-      qrdx.codes.get("c1", { minimal: true });
+      qrdx.codes.createMany([{ destinationUrl: "https://e.com" }], {
+        // @ts-expect-error a minimal answer has its own call, createManyMinimal
+        minimal: true,
+      });
     };
     expectTypeOf(calls).toBeFunction();
   });

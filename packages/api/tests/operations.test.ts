@@ -3,7 +3,11 @@
 // key rules, and the answer must come back in the documented shape.
 import { describe, expect, it } from "vitest";
 import { CASES, CODE_ID, exampleData } from "./cases";
-import { operations, type RecordedCall } from "./mock/mock-api";
+import {
+  operations,
+  type RecordedCall,
+  schemaValidator,
+} from "./mock/mock-api";
 import { setup } from "./support";
 
 describe("every operation in the OpenAPI document", () => {
@@ -37,13 +41,48 @@ describe("calls that share an operation", () => {
         { destinationUrl: "https://example.com/table-1" },
         { destinationUrl: "https://example.com/table-2", slug: "table-2" },
       ],
-      { idempotencyKey: "batch-2026-12-07", minimal: true }
+      { idempotencyKey: "batch-2026-12-07" }
     );
     expect(codes).toEqual(exampleData("createCodes", 201, "several"));
     const call = mock.calls[0] as RecordedCall;
     expect(Array.isArray(call.body)).toBe(true);
     expect(call.headers.get("idempotency-key")).toBe("batch-2026-12-07");
+    expect(call.headers.get("prefer")).toBeNull();
+  });
+
+  it("createManyMinimal asks for minimal answers and returns CodeSummary values", async () => {
+    const { qrdx, mock } = setup();
+    const summaries = await qrdx.codes.createManyMinimal(
+      [{ destinationUrl: "https://example.com/table-1" }],
+      { idempotencyKey: "batch-2026-12-07" }
+    );
+    expect(summaries).toEqual(
+      exampleData("createCodes", 201, "severalMinimal")
+    );
+    const call = mock.calls[0] as RecordedCall;
+    expect(Array.isArray(call.body)).toBe(true);
+    expect(call.headers.get("idempotency-key")).toBe("batch-2026-12-07");
     expect(call.headers.get("prefer")).toBe("return=minimal");
+    expect(mock.problems).toEqual([]);
+    // Exactly the 9 fields the server writes, valid against CodeSummary
+    const summary = schemaValidator("CodeSummary");
+    for (const item of summaries) {
+      expect(Object.keys(item).sort()).toEqual(
+        [
+          "createdAt",
+          "defaultShortLink",
+          "destinationUrl",
+          "id",
+          "nfcLink",
+          "shortLink",
+          "slug",
+          "status",
+          "title",
+        ].sort()
+      );
+      expect(summary(item), JSON.stringify(summary.errors)).toBe(true);
+      expect(item).not.toHaveProperty("style");
+    }
   });
 
   it("art.createPng asks for PNG and returns its bytes", async () => {

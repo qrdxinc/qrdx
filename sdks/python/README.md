@@ -48,6 +48,8 @@ with qrdx.Client() as client:  # api_key=... or QRDX_API_KEY
 
 `qrdx.Client` and `qrdx.AsyncClient` cover every endpoint of the API: codes, scans, path aliases, hooks, themes, barcodes, community items, conversions, AI art and `GET /qr` (`client.render`). Responses are typed dicts (`qrdx.types`). Errors raise a subclass of `qrdx.APIError` with the API's error `code`. `429` answers, and `5xx` answers to requests that are safe to repeat, are retried, honouring `Retry-After`. `base_url=` (or `QRDX_BASE_URL`) points the client at a self-hosted deployment.
 
+`client.codes.create_many(codes)` creates up to 1,000 codes in one request and returns each in full. `client.codes.create_many_minimal(codes)` sends `Prefer: return=minimal` and returns a `CodeSummary` per code instead: `id`, `slug`, `shortLink`, `defaultShortLink`, `nfcLink`, `destinationUrl`, `title`, `status` and `createdAt`, without the design or scans. A large batch answers faster that way and stays under the 4 MB a response can carry.
+
 ## Verify webhooks
 
 ```python

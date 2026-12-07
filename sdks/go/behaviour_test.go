@@ -671,7 +671,7 @@ func TestIterators(t *testing.T) {
 	spec := loadSpec(t)
 	listExample := func(op string) map[string]any {
 		media := spec.op(op).responses[200]["content"].(map[string]any)["application/json"].(map[string]any)
-		example, _ := exampleOf(media, false)
+		example, _ := exampleOf(media, false, false)
 		return example.(map[string]any)
 	}
 	// pageOf is a page of copies of the example's first item, with ids
@@ -763,7 +763,7 @@ func TestIterators(t *testing.T) {
 	t.Run("ScanEvents follows nextBefore", func(t *testing.T) {
 		m, c := newMock(t)
 		media := spec.op("getCodeScans").responses[200]["content"].(map[string]any)["application/json"].(map[string]any)
-		example, _ := exampleOf(media, false)
+		example, _ := exampleOf(media, false, false)
 		page := func(events []map[string]any, next any) reply {
 			data := map[string]any{}
 			for key, value := range example.(map[string]any)["data"].(map[string]any) {

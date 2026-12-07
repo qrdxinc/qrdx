@@ -37,6 +37,7 @@ func TestTypesCoverTheSchemas(t *testing.T) {
 		typ    any
 	}{
 		{"Code", schemaOf(spec, "#/components/schemas/Code"), Code{}},
+		{"CodeSummary", schemaOf(spec, "#/components/schemas/CodeSummary"), CodeSummary{}},
 		{"CodeInput", schemaOf(spec, "#/components/schemas/CodeInput"), CodeInput{}},
 		{"CodeUpdate", schemaOf(spec, "#/components/schemas/CodeUpdate"), CodeUpdate{}},
 		{"Style", schemaOf(spec, "#/components/schemas/Style"), Style{}},
@@ -263,6 +264,10 @@ func TestExamplesRoundTrip(t *testing.T) {
 			}
 			for _, name := range sortedKeys(examples) {
 				example := examples[name].(map[string]any)["value"]
+				read := read
+				if op.id == "createCodes" && strings.HasSuffix(name, "Minimal") {
+					read = dataCodeSummaries
+				}
 				want, err := read(example)
 				if err != nil {
 					t.Errorf("%s %d %s: %v", op.id, status, name, err)
@@ -312,6 +317,14 @@ func data[T any](example any) (any, error) { return readAs[T](example.(map[strin
 func whole[T any](example any) (any, error) { return readAs[T](example) }
 
 func dataList[T any](example any) (any, error) { return data[[]T](example) }
+
+// dataCodeSummaries reads a Prefer: return=minimal answer.
+func dataCodeSummaries(example any) (any, error) {
+	if _, ok := example.(map[string]any)["data"].([]any); ok {
+		return data[[]CodeSummary](example)
+	}
+	return data[CodeSummary](example)
+}
 
 func dataCodes(example any) (any, error) {
 	if _, ok := example.(map[string]any)["data"].([]any); ok {
@@ -605,5 +618,36 @@ func TestConnectionErrorMessage(t *testing.T) {
 	err := &ConnectionError{Method: "GET", URL: "https://api.qrdx.dev/v1/me", Err: context.DeadlineExceeded}
 	if got := err.Error(); got != "qrdx: GET https://api.qrdx.dev/v1/me: context deadline exceeded" {
 		t.Errorf("Error() = %q", got)
+	}
+}
+
+// A Prefer: return=minimal answer is exactly a CodeSummary: decoding the
+// document's example with unknown fields refused reads every key, and the
+// summary has the 9 fields the server writes, no more.
+func TestMinimalAnswerIsACodeSummary(t *testing.T) {
+	spec := loadSpec(t)
+	media := spec.op("createCodes").responses[201]["content"].(map[string]any)["application/json"].(map[string]any)
+	example := asMap(media["examples"])["severalMinimal"].(map[string]any)["value"].(map[string]any)
+	items := example["data"].([]any)
+	encoded, err := json.Marshal(items)
+	if err != nil {
+		t.Fatal(err)
+	}
+	decoder := json.NewDecoder(strings.NewReader(string(encoded)))
+	decoder.DisallowUnknownFields()
+	var summaries []CodeSummary
+	if err := decoder.Decode(&summaries); err != nil {
+		t.Fatalf("the minimal example doesn't decode into []CodeSummary: %v", err)
+	}
+	want := []string{"createdAt", "defaultShortLink", "destinationUrl", "id", "nfcLink", "shortLink", "slug", "status", "title"}
+	if got := sortedKeys(items[0].(map[string]any)); !slices.Equal(got, want) {
+		t.Errorf("the example's fields = %v, want %v", got, want)
+	}
+	if got := sortedKeys(jsonFields(reflect.TypeOf(CodeSummary{}))); !slices.Equal(got, want) {
+		t.Errorf("CodeSummary's fields = %v, want %v", got, want)
+	}
+	s := summaries[0]
+	if s.ID == "" || s.Slug == "" || s.ShortLink == "" || s.NFCLink == "" || s.DestinationURL == "" || s.Status == "" || s.CreatedAt.IsZero() {
+		t.Errorf("summary = %+v", s)
 	}
 }

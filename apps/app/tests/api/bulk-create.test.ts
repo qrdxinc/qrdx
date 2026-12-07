@@ -4,6 +4,8 @@
 // that makes retries safe, and `Prefer: return=minimal`. Same in-memory
 // harness as v1-codes.test.ts: the real codes service, stubbed side systems.
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { MAX_CODES_PER_REQUEST } from "@repo/config";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -531,6 +533,20 @@ describe("response size", () => {
     expect(data).toHaveLength(40);
     expect(data[0]).not.toHaveProperty("style");
     expect(data[0]).toMatchObject({ slug: expect.any(String) });
+    // Each is exactly the document's CodeSummary, which the SDKs decode
+    // (tests/api/openapi-code-answers.test.ts checks the types).
+    const openapi = JSON.parse(
+      readFileSync(
+        join(import.meta.dirname, "..", "..", "public", "openapi.json"),
+        "utf8",
+      ),
+    );
+    const summaryFields = Object.keys(
+      openapi.components.schemas.CodeSummary.properties,
+    ).sort();
+    for (const code of data) {
+      expect(Object.keys(code).sort()).toEqual(summaryFields);
+    }
     // The codes still carry the default design.
     expect(codes()[0]?.style).toMatchObject({ customLogo: logo });
   });

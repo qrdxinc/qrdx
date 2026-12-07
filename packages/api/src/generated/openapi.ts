@@ -117,7 +117,9 @@ export interface paths {
          *
          *     Send an object for one code, or an array for several (Pro). The response's `shortLink` is what the QR code encodes: point it somewhere else later with PATCH and the printed code keeps working. Render it with the image API, for example `https://api.qrdx.dev/v1/qr?data=<shortLink>`. Free workspaces have 10 active codes. Create requests are limited to 20 a minute.
          *
-         *     An array is all or nothing: when any row has a problem, nothing is created and `data.details` lists every problem by `index`. Generated back-halves never repeat within a batch or clash with existing codes. Send an `Idempotency-Key` so a retry after a timeout returns the codes the first try made (`Idempotent-Replayed: true`) and finishes one that was cut off, instead of creating them twice. `Prefer: return=minimal` leaves each code's `style` out of the response.
+         *     An array is all or nothing: when any row has a problem, nothing is created and `data.details` lists every problem by `index`. Generated back-halves never repeat within a batch or clash with existing codes. Send an `Idempotency-Key` so a retry after a timeout returns the codes the first try made (`Idempotent-Replayed: true`) and finishes one that was cut off, instead of creating them twice.
+         *
+         *     With `Prefer: return=minimal`, each code comes back as a `CodeSummary` instead of a `Code`: its id, back-half, links, destination, title, status and creation time, without its design (`style`), scan count or the code's other fields. A large batch answers faster and stays under the 4 MB a response can carry; `GET /codes/{id}` returns a code in full.
          *
          *     **Scope:** `codes:write`, for API keys and OAuth tokens alike.
          */
@@ -863,6 +865,42 @@ export interface components {
             }) | null;
             domainId?: string | null;
             slug?: string | null;
+        };
+        /** @description A created code as `POST /codes` returns it with `Prefer: return=minimal`: its id, links, destination, title, status and creation time. It has none of a `Code`'s other fields (no `style`, `scanCount` or `updatedAt`); `GET /codes/{id}` returns the full code */
+        CodeSummary: {
+            /** @description Code id */
+            id: string;
+            /** @description Back-half of the short link */
+            slug: string;
+            /**
+             * Format: uri
+             * @description The link the QR code encodes: on the code's custom domain once it is verified
+             */
+            shortLink: string;
+            /** @description `https://qrdx.dev/q/<slug>`, which always works; null for a back-half chosen on a custom domain */
+            defaultShortLink: string | null;
+            /**
+             * Format: uri
+             * @description `shortLink` with `?nfc` on the end, to write to NFC tags. It opens the same place; visits through it count as NFC taps (`source: nfc`) instead of QR scans
+             */
+            nfcLink: string;
+            /**
+             * Format: uri
+             * @description Where a scan sends people; change it any time
+             */
+            destinationUrl: string;
+            /** @description Name shown in the dashboard */
+            title: string | null;
+            /**
+             * @description `archived` codes stop redirecting and free a plan slot; `disabled` codes were turned off by QRdx
+             * @enum {string}
+             */
+            status: "active" | "archived" | "disabled";
+            /**
+             * Format: date-time
+             * @description Created (ISO 8601, UTC)
+             */
+            createdAt: string;
         };
         /** @description The fields to change; at least one */
         CodeUpdate: {
@@ -2601,7 +2639,7 @@ export interface operations {
                  * @example 6f1c2a9e-0b7d-4c1e-9a55-spring-tables
                  */
                 "Idempotency-Key"?: string;
-                /** @description Send `return=minimal` to get each created code without its `style` (id, slug, links, destination, title, status, createdAt): smaller responses for large batches. */
+                /** @description Send `return=minimal` to get each created code as a `CodeSummary` (id, slug, links, destination, title, status, createdAt) instead of a full `Code`: smaller responses for large batches. */
                 Prefer?: "return=minimal";
             };
             path?: never;
@@ -2613,7 +2651,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Created: `{ data: Code }` for an object, `{ data: Code[] }` for an array */
+            /** @description Created: `{ data: Code }` for an object, `{ data: Code[] }` for an array. With `Prefer: return=minimal`, `{ data: CodeSummary }` and `{ data: CodeSummary[] }` */
             201: {
                 headers: {
                     "X-RateLimit-Limit": components["headers"]["X-RateLimit-Limit"];
@@ -2627,6 +2665,11 @@ export interface operations {
                     } | {
                         /** @description The created codes, in request order */
                         data: components["schemas"]["Code"][];
+                    } | {
+                        data: components["schemas"]["CodeSummary"];
+                    } | {
+                        /** @description The created codes' summaries, in request order */
+                        data: components["schemas"]["CodeSummary"][];
                     };
                 };
             };

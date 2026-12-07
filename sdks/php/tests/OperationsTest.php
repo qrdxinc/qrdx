@@ -9,6 +9,7 @@ use Qrdx\Client;
 use Qrdx\Image;
 use Qrdx\Model\ArtResult;
 use Qrdx\Model\Code;
+use Qrdx\Model\CodeSummary;
 use Qrdx\Model\Deleted;
 use Qrdx\Model\Hook;
 use Qrdx\Model\ScanEvent;
@@ -137,13 +138,43 @@ final class OperationsTest extends TestCase
         $first = $example['data'][0];
         self::assertIsArray($first);
         $this->api->queue($this->api->json(201, ['data' => [$first, [...$first, 'id' => 'cm5code0table0two0000001', 'title' => 'Table 2']]]));
-        $codes = $client->codes->createMany($rows, minimal: true);
+        $codes = $client->codes->createMany($rows);
 
         self::assertCount(2, $codes);
         self::assertSame('Table 2', $codes[1]->title);
-        self::assertSame('return=minimal', $this->api->last()->getHeaderLine('Prefer'));
+        self::assertSame('', $this->api->last()->getHeaderLine('Prefer'));
         $body = (string) $this->api->last()->getBody();
         self::assertStringContainsString('"style":{}', $body, 'An empty style is sent as an object');
+    }
+
+    public function testCreateManyMinimal(): void
+    {
+        $client = $this->client();
+        $summaries = $client->codes->createManyMinimal([['destinationUrl' => 'https://example.com/table/1']], 'batch-1');
+
+        // The mock answers with the document's "severalMinimal" example
+        $content = OpenApi::map($this->api->api->resolve($this->api->api->at('#/paths/~1codes/post/responses/201'))['content'] ?? null);
+        $example = $this->api->api->example($content['application/json'] ?? null, 'severalMinimal');
+        self::assertIsArray($example);
+        self::assertIsArray($example['data']);
+        $first = $example['data'][0];
+        self::assertIsArray($first);
+        // Exactly the 9 fields the server writes, and the summary has those only
+        $fields = ['createdAt', 'defaultShortLink', 'destinationUrl', 'id', 'nfcLink', 'shortLink', 'slug', 'status', 'title'];
+        $keys = array_keys($first);
+        sort($keys);
+        self::assertSame($fields, $keys);
+        $properties = array_map(static fn(\ReflectionProperty $p): string => $p->getName(), (new \ReflectionClass(CodeSummary::class))->getProperties());
+        sort($properties);
+        self::assertSame($fields, $properties);
+
+        self::assertCount(1, $summaries);
+        self::assertSame($first['id'], $summaries[0]->id);
+        self::assertSame($first['shortLink'], $summaries[0]->shortLink);
+        self::assertSame($first['title'], $summaries[0]->title);
+        self::assertSame($first['createdAt'], $summaries[0]->createdAt->format('Y-m-d\\TH:i:s.v\\Z'));
+        self::assertSame('return=minimal', $this->api->last()->getHeaderLine('Prefer'));
+        self::assertSame('batch-1', $this->api->last()->getHeaderLine('Idempotency-Key'));
     }
 
     public function testScans(): void

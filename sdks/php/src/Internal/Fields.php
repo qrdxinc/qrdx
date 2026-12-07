@@ -12,7 +12,7 @@ use Qrdx\Exception\DecodeException;
  * that names the field instead of a TypeError later.
  *
  * A nullable field may also be missing (it reads as null), which covers the
- * optional fields and `Prefer: return=minimal`.
+ * optional fields.
  *
  * @internal
  */

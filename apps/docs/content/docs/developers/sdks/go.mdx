@@ -1,0 +1,230 @@
+---
+title: Go SDK
+description: Call the QRdx REST API from Go with a typed client, iterators over lists, typed errors and a webhook signature check.
+icon: FileCode
+---
+
+`qrdx.dev/go` is a Go client for the [REST API](/docs/developers/rest-api): dynamic codes and their scans, path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI art, and QR code and barcode images. It covers all 30 operations, checks webhook signatures, and uses only the standard library. It needs Go 1.26 or later.
+
+```bash title="Terminal"
+go get qrdx.dev/go
+```
+
+It doesn't draw codes itself: every image comes from the API's [image endpoint](/docs/developers/image-api).
+
+## The client
+
+`qrdx.NewClient` reads the [API key](/docs/developers/api-keys) from `QRDX_API_KEY` unless you pass `qrdx.WithAPIKey`. An OAuth access token works in its place.
+
+```go title="main.go"
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	qrdx "qrdx.dev/go"
+)
+
+func main() {
+	ctx := context.Background()
+	client := qrdx.NewClient()
+
+	code, err := client.Codes.Create(ctx, qrdx.CodeInput{
+		DestinationURL: "https://example.com/menu",
+		Title:          "Menu",
+		Style: &qrdx.Style{
+			BodyPattern: "rounded",
+			FgColor:     qrdx.Color("#1d4ed8"),
+			Margin:      qrdx.Ptr(2.0),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(code.ShortLink) // what the QR code encodes
+}
+```
+
+Every call takes a `context.Context` first, so a deadline or a cancel stops it, retries included.
+
+| Option | Default |
+| --- | --- |
+| `qrdx.WithAPIKey(key)` | `QRDX_API_KEY` |
+| `qrdx.WithBaseURL(url)` | `QRDX_BASE_URL`, then `https://api.qrdx.dev/v1`. Point it at a self-hosted deployment |
+| `qrdx.WithHTTPClient(c)` | An `http.Client` that gives each attempt two minutes |
+| `qrdx.WithMaxRetries(n)` | 2 |
+| `qrdx.WithMaxRetryWait(d)` | 60 seconds: a longer `Retry-After` returns the error at once |
+| `qrdx.WithUserAgent(s)` | Puts your app's name in front of `qrdx-go/<version>` |
+
+The services follow the API's sections:
+
+| Service | Methods |
+| --- | --- |
+| `client.Codes` | `List`, `All`, `Create`, `CreateMany`, `CreateManyMinimal`, `Get`, `Update`, `Delete`, `Scans`, `ScanEvents` |
+| `client.Aliases` | `List`, `Add`, `Delete` |
+| `client.Conversions` | `Create` |
+| `client.Hooks` | `List`, `Create`, `Get`, `Delete`, `Samples` |
+| `client.Themes` | `List`, `Get` |
+| `client.Barcodes` | `Render`, `RenderPost`, `List`, `All`, `Create`, `Get`, `Update`, `Delete`, `Image` |
+| `client.Community` | `List`, `All`, `Get` |
+| `client.Art` | `Create`, `CreatePNG` |
+| `client` | `Render`, `Me` |
+
+`Codes.CreateManyMinimal` (v0.0.2 and later) sends `Prefer: return=minimal` and returns a `[]qrdx.CodeSummary`: each code's `ID`, `Slug`, `ShortLink`, `DefaultShortLink`, `NFCLink`, `DestinationURL`, `Title`, `Status` and `CreatedAt`, without its design or scans. A large batch answers faster that way; `Codes.Get` returns a code in full.
+
+### Optional fields and updates
+
+A field whose zero value you might mean, such as `false` or `0`, is a pointer; set it with `qrdx.Ptr`. Strings and slices are left out of the request when they're empty.
+
+An update sends only the fields you set. The few fields that `null` clears, a code's `Title` and `DomainID` and a saved barcode's `Title` and `FolderID`, are `qrdx.Nullable`: leave them out, give them a value with `qrdx.Set`, or clear them with `qrdx.Clear`.
+
+```go title="update.go"
+code, err := client.Codes.Update(ctx, codeID, qrdx.CodeUpdate{
+	DestinationURL: "https://example.com/spring-menu",
+	Title:          qrdx.Clear[string](),
+	Archived:       qrdx.Ptr(false),
+})
+```
+
+### Colours
+
+Each colour field of a `qrdx.Style` (`FgColor`, `BgColor`, `DotColor`, `EyeColor`, and each eye's in `EyeColors`) is a `qrdx.Paint`: a `qrdx.Color` string, or a `SolidColor`, `LinearGradient`, `RadialGradient`, `AngularGradient`, `ImagePaint` or `PalettePaint`. Styles read from the API come back with the same types:
+
+```go title="paint.go"
+switch paint := theme.Style.DotColor.(type) {
+case qrdx.Color:
+	fmt.Println("one colour:", paint)
+case qrdx.LinearGradient:
+	fmt.Println("a gradient of", len(paint.Stops), "stops")
+}
+```
+
+## Errors
+
+An error answer from the API is a `*qrdx.APIError`. It carries the HTTP status, the API's stable `Code` (listed on [Errors](/docs/developers/errors)), the `Message`, the error's details in `Data`, the whole `Body`, the response `Header` and `RetryAfter`. It matches a sentinel per status with `errors.Is`:
+
+```go title="errors.go"
+_, err := client.Codes.Get(ctx, codeID)
+var apiErr *qrdx.APIError
+switch {
+case errors.Is(err, qrdx.ErrNotFound):
+	// no code with that id
+case errors.Is(err, qrdx.ErrRateLimited) && errors.As(err, &apiErr):
+	log.Printf("the daily quota is used up; try again in %v", apiErr.RetryAfter)
+case err != nil:
+	return err
+}
+```
+
+| Sentinel | Status |
+| --- | --- |
+| `ErrBadRequest` | 400 |
+| `ErrUnauthorized` | 401 |
+| `ErrPaymentRequired` | 402 |
+| `ErrForbidden` | 403 |
+| `ErrNotFound` | 404 |
+| `ErrConflict` | 409 |
+| `ErrPayloadTooLarge` | 413 |
+| `ErrUnsupportedMediaType` | 415 |
+| `ErrUnprocessable` | 422 |
+| `ErrRateLimited` | 429 |
+| `ErrServer` | Any 5xx |
+
+A call that needs a key returns `qrdx.ErrMissingAPIKey` before it sends anything when the client has none. A request that got no answer, after any retries, is a `*qrdx.ConnectionError`, which unwraps to its cause, such as `context.DeadlineExceeded`.
+
+### Retries
+
+A 429 is retried after the wait its `Retry-After` asks for. When that wait is longer than `WithMaxRetryWait` (the daily quota resets at midnight UTC), the error comes back at once with `RetryAfter` set.
+
+A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `Codes.Create`, `CreateMany` and `CreateManyMinimal`, which send an `Idempotency-Key` (pass your own in `qrdx.CreateOptions`, or each call gets a new one); `Aliases.Add`; `Conversions.Create` with an `ID`; `Barcodes.RenderPost`; and `Art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
+
+## Lists
+
+`List` returns one page, and `All` returns an iterator over every item, fetching a page at a time as it goes (100 items, or 50 for the community). The loop ends at the first error, which it yields:
+
+```go title="all.go"
+for code, err := range client.Codes.All(ctx, &qrdx.CodeListParams{Status: "all"}) {
+	if err != nil {
+		return err
+	}
+	fmt.Println(code.Slug, code.ScanCount)
+}
+```
+
+`client.Barcodes.All` and `client.Community.All` work the same way. `client.Codes.ScanEvents(ctx, codeID, qrdx.Range30Days, 0)` walks a code's individual scans, newest first.
+
+## Images
+
+`client.Render` draws a QR code through `GET /qr` and returns a `*qrdx.Image`: the bytes and their content type.
+
+```go title="render.go"
+image, err := client.Render(ctx, "https://example.com", &qrdx.RenderParams{
+	Style: &qrdx.Style{
+		CornerEyePattern:    "leaf",
+		CornerEyeDotPattern: "leaf",
+		DotColor: qrdx.LinearGradient{
+			Angle: qrdx.Ptr(45.0),
+			Stops: []qrdx.GradientStop{{Color: "#1d4ed8", Offset: 0}, {Color: "#9333ea", Offset: 100}},
+		},
+	},
+	Format:    qrdx.FormatPNG,
+	Size:      1024,
+	Frame:     "banner-bottom",
+	FrameText: "Scan me",
+})
+if err != nil {
+	return err
+}
+err = os.WriteFile("code.png", image.Data, 0o644)
+```
+
+`Render` sends no API key: the API limits renders by IP address, and a key would only expose it. The exception is `LogoFileID`, a logo uploaded to your workspace, which needs the key.
+
+Fields the style leaves out take the engine's defaults (circle dots, gear eyes, circle eye centres, margin 0, level Q), the look QRdx's own libraries draw. `APIDefaults: true` leaves them to `GET /qr`'s own defaults (square shapes, margin 4). With `Item` set to a community frame or theme, such as `frame:wifi-card`, the item's design shows, and the style's fields win over it.
+
+`client.Barcodes.Render` draws a barcode with `GET /barcode`; `RenderPost` draws the same with `POST /barcode`, which keeps the data out of URLs and logs. `client.Barcodes.Image` returns a saved barcode's image, and `client.Art.CreatePNG` returns AI art as PNG bytes.
+
+## Webhooks
+
+The `qrdx.dev/go/webhook` package checks that a delivery came from QRdx. It reads the `X-QRdx-Signature` header as QRdx's own check does and refuses timestamps more than five minutes from now. Pass it the raw body, before any JSON parsing:
+
+```go title="webhook.go"
+package main
+
+import (
+	"io"
+	"log"
+	"net/http"
+	"os"
+
+	"qrdx.dev/go/webhook"
+)
+
+func main() {
+	secret := os.Getenv("QRDX_WEBHOOK_SECRET") // from client.Hooks.Create
+
+	http.HandleFunc("POST /hooks/qrdx", func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
+		if err != nil {
+			http.Error(w, "can't read the body", http.StatusBadRequest)
+			return
+		}
+		event, err := webhook.ConstructEvent(body, r.Header.Get(webhook.SignatureHeader), secret)
+		if err != nil {
+			http.Error(w, "bad signature", http.StatusBadRequest)
+			return
+		}
+		log.Println(event.Type, event.ID) // decode event.Data into your own struct
+		w.WriteHeader(http.StatusNoContent)
+	})
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+```
+
+`webhook.Verify(body, header, secret)` returns only the error. Every error it returns matches `webhook.ErrInvalidSignature`, and the more specific `ErrNoHeader`, `ErrMalformedHeader`, `ErrTimestamp` and `ErrNoMatch` say why. `webhook.WithTolerance` changes the five minutes, and `webhook.Sign` makes a header for your own tests. [Webhooks](/docs/webhooks) describes the events.
+
+## Source
+
+The module lives in [`sdks/go`](https://github.com/qrdxinc/qrdx/tree/main/sdks/go) in the QRdx repository, under the MIT licence. Its reference is on [pkg.go.dev](https://pkg.go.dev/qrdx.dev/go).

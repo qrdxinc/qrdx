@@ -10,6 +10,7 @@ use Qrdx\Internal\Fields;
 use Qrdx\Internal\Request;
 use Qrdx\Internal\Transport;
 use Qrdx\Model\Code;
+use Qrdx\Model\CodeSummary;
 use Qrdx\Model\Deleted;
 use Qrdx\Model\ScanAnalytics;
 use Qrdx\Model\ScanEvent;
@@ -68,7 +69,6 @@ final readonly class Codes
      * of creating a second one.
      *
      * @param array<string, mixed>|null $style the design, in the API's JSON shape (a theme's or the editor's style)
-     * @param bool $minimal leaves the style out of the response
      */
     public function create(
         string $destinationUrl,
@@ -77,7 +77,6 @@ final readonly class Codes
         ?string $domainId = null,
         ?string $slug = null,
         ?string $idempotencyKey = null,
-        bool $minimal = false,
     ): Code {
         $body = array_filter(
             [
@@ -90,7 +89,7 @@ final readonly class Codes
             static fn(mixed $value): bool => $value !== null,
         );
 
-        return Code::from(Fields::of($this->transport->data($this->createRequest($body, $idempotencyKey, $minimal)), 'POST /codes data'));
+        return Code::from(Fields::of($this->transport->data($this->createRequest($body, $idempotencyKey, false)), 'POST /codes data'));
     }
 
     /**
@@ -101,10 +100,35 @@ final readonly class Codes
      *
      * @return list<Code>
      */
-    public function createMany(array $codes, ?string $idempotencyKey = null, bool $minimal = false): array
+    public function createMany(array $codes, ?string $idempotencyKey = null): array
+    {
+        return Decode::list($this->transport->data($this->createRequest(self::rows($codes, 'createMany'), $idempotencyKey, false)), 'POST /codes data', Code::from(...));
+    }
+
+    /**
+     * createMany() with `Prefer: return=minimal`: each code comes back as a
+     * CodeSummary (id, links, destination, title, status, creation time)
+     * instead of a full Code, so a large batch answers faster and stays under
+     * the 4 MB a response can carry. get() returns a code in full.
+     *
+     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null}> $codes
+     *
+     * @return list<CodeSummary>
+     */
+    public function createManyMinimal(array $codes, ?string $idempotencyKey = null): array
+    {
+        return Decode::list($this->transport->data($this->createRequest(self::rows($codes, 'createManyMinimal'), $idempotencyKey, true)), 'POST /codes data', CodeSummary::from(...));
+    }
+
+    /**
+     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null}> $codes
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function rows(array $codes, string $method): array
     {
         if ($codes === []) {
-            throw new InvalidArgumentException('createMany() needs at least one code.');
+            throw new InvalidArgumentException("$method() needs at least one code.");
         }
         $rows = [];
         foreach ($codes as $row) {
@@ -114,7 +138,7 @@ final readonly class Codes
             $rows[] = $row;
         }
 
-        return Decode::list($this->transport->data($this->createRequest($rows, $idempotencyKey, $minimal)), 'POST /codes data', Code::from(...));
+        return $rows;
     }
 
     public function get(string $id): Code

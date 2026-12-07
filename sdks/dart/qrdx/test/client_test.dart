@@ -59,9 +59,10 @@ void main() {
     final batch = await client.createCodes(const [
       QrdxCodeInput(destinationUrl: 'https://example.com/a'),
       QrdxCodeInput(destinationUrl: 'https://example.com/b', title: 'B'),
-    ], minimal: true);
+    ]);
     expect(batch, isNotEmpty);
-    expect(log.last.request.headers['Prefer'], 'return=minimal');
+    expect(batch.first.scanCount, isA<int>());
+    expect(log.last.request.headers['Prefer'], isNull);
     expect(log.last.body, isA<List<Object?>>());
 
     final code = await client.getCode(created.id);
@@ -155,6 +156,85 @@ void main() {
       expect(r.request.headers['Authorization'], 'Bearer $fakeKey');
       expect(r.request.headers['User-Agent'], 'qrdx-dart/$qrdxPackageVersion');
     }
+  });
+
+  test('createCodesMinimal reads the 9-field minimal answer as summaries',
+      () async {
+    final summaries = await client.createCodesMinimal(
+        const [QrdxCodeInput(destinationUrl: 'https://example.com/a')],
+        idempotencyKey: 'batch-2');
+    expect(log.last.request.headers['Prefer'], 'return=minimal');
+    expect(log.last.request.headers['Idempotency-Key'], 'batch-2');
+    expect(log.last.body, isA<List<Object?>>());
+
+    // The mock answers with the document's severalMinimal example: exactly
+    // CodeSummary's fields, which are the 9 the server writes.
+    final schema = ((openApi['components']! as Map)['schemas']!
+        as Map)['CodeSummary']! as Map;
+    final fields = [
+      'createdAt',
+      'defaultShortLink',
+      'destinationUrl',
+      'id',
+      'nfcLink',
+      'shortLink',
+      'slug',
+      'status',
+      'title',
+    ];
+    expect(((schema['properties']! as Map).keys.toList()..sort()), fields);
+    final summary = summaries.single;
+    expect(summary, isA<QrdxCodeSummary>());
+    expect(summary, isNot(isA<QrdxDynamicCode>()));
+    expect(summary.json.keys.toList()..sort(), fields);
+    // Every getter reads a field the answer has
+    expect(summary.id, isNotEmpty);
+    expect(summary.slug, isNotEmpty);
+    expect(summary.shortLink, startsWith('https://'));
+    expect(summary.defaultShortLink, anyOf(isNull, startsWith('https://')));
+    expect(summary.nfcLink, endsWith('?nfc'));
+    expect(summary.destinationUrl, startsWith('https://'));
+    expect(summary.title, anyOf(isNull, isA<String>()));
+    expect(summary.status, 'active');
+    expect(summary.createdAt.isUtc, isTrue);
+  });
+
+  test('a code on a custom domain reads its domain as a QrdxCodeDomain',
+      () async {
+    // The document's Code.domain: an object with these fields, or null.
+    final code =
+        ((openApi['components']! as Map)['schemas']! as Map)['Code']! as Map;
+    final domainSchema =
+        ((code['properties']! as Map)['domain']! as Map)['anyOf']! as List;
+    final object = domainSchema
+        .cast<Map<String, Object?>>()
+        .singleWhere((s) => s['type'] == 'object');
+    expect(((object['properties']! as Map).keys.toList()..sort()),
+        ['hostname', 'id', 'verified']);
+    expect(
+        domainSchema
+            .cast<Map<String, Object?>>()
+            .any((s) => s['type'] == 'null'),
+        isTrue);
+
+    // The example code (domain null), then the same code on a domain.
+    final fetched = await client.getCode('cm5code0spring0menu00001');
+    expect(fetched.json.containsKey('domain'), isTrue);
+    expect(fetched.domain, isNull);
+
+    final onDomain = QrdxDynamicCode({
+      ...fetched.json,
+      'domain': {
+        'id': 'cm5domain0go0example0001',
+        'hostname': 'go.example.com',
+        'verified': true,
+      },
+    });
+    final domain = onDomain.domain!;
+    expect(domain, isA<QrdxCodeDomain>());
+    expect(domain.id, 'cm5domain0go0example0001');
+    expect(domain.hostname, 'go.example.com');
+    expect(domain.verified, isTrue);
   });
 
   test('pages through every code', () async {

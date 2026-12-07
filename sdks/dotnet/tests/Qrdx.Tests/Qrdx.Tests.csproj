@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Both supported runtimes; .NET Framework (the netstandard2.0 build) on Windows -->
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(OS)' == 'Windows_NT' Or '$(TestNetFramework)' == 'true'">$(TargetFrameworks);net472</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Qrdx.Tests</RootNamespace>
+    <!-- Needed for IDE0005 (unused usings) in the build; tests don't carry XML docs. Test names read as sentences -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CA1707</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="JsonSchema.Net" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Qrdx/Qrdx.csproj" />
+  </ItemGroup>
+
+  <!-- With -p:QrdxTargetFrameworks=netstandard2.0 a .NET 10 or 11 test run loads the netstandard2.0 build,
+       which references Microsoft.Bcl.AsyncInterfaces; a real .NET 10 app gets the net10.0 build instead -->
+  <ItemGroup Condition="'$(QrdxTargetFrameworks)' == 'netstandard2.0' And '$(TargetFramework)' != 'net472'">
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../../../apps/app/public/openapi.json" Link="Fixtures/openapi.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures/webhook-cases.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <Reference Include="System.Net.Http" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+
+</Project>

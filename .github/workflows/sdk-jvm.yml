@@ -1,0 +1,187 @@
+name: SDK JVM
+
+# The Java and Kotlin SDK (sdks/jvm, dev.qrdx:qrdx on Maven Central): ktlint
+# and google-java-format, the published POM, and the tests on Java 17 (the
+# floor), 21 and 25 (the newest LTS), on Linux. The tests mock the API from
+# apps/app/public/openapi.json and check the webhook cases written from
+# apps/app/lib/events/signature.ts, so a change to either runs them too. It
+# runs outside turbo and the pre-push hook.
+#
+# A tag jvm-v<version> (version in sdks/jvm/gradle.properties) is a release:
+# the release job checks the tag matches the version, then signs the build and
+# publishes it to Maven Central through the Central Portal. Without the portal
+# token and the signing key in the repository's secrets it skips with a
+# warning. Releasing is the owner's step: nothing else pushes that tag.
+on:
+  pull_request:
+    paths:
+      - sdks/jvm/**
+      - apps/app/public/openapi.json
+      - apps/app/lib/events/signature.ts
+      - .github/workflows/sdk-jvm.yml
+  push:
+    branches:
+      - main
+      - staging
+    paths:
+      - sdks/jvm/**
+      - apps/app/public/openapi.json
+      - apps/app/lib/events/signature.ts
+      - .github/workflows/sdk-jvm.yml
+    # Path filters don't apply to tag pushes
+    tags:
+      - jvm-v*
+  workflow_dispatch:
+
+concurrency:
+  group: sdk-jvm-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: sdks/jvm
+
+jobs:
+  lint:
+    name: Lint, POM and webhook cases
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # Checks the wrapper jar against Gradle's published checksums
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+          validate-wrappers: true
+
+      - name: ktlint and google-java-format
+        run: ./gradlew spotlessCheck
+
+      # Maven reads only the POM: it must name okhttp-jvm, because OkHttp 5's
+      # okhttp artifact is empty without Gradle's module metadata
+      - name: The published POM
+        run: |
+          ./gradlew publishToMavenLocal -Dmaven.repo.local="$RUNNER_TEMP/m2"
+          pom="$RUNNER_TEMP/m2/dev/qrdx/qrdx/$(sed -n 's/^version=//p' gradle.properties)/qrdx-$(sed -n 's/^version=//p' gradle.properties).pom"
+          grep -q '<artifactId>okhttp-jvm</artifactId>' "$pom" || { echo "The POM doesn't name okhttp-jvm" >&2; cat "$pom"; exit 1; }
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: The webhook cases match the server's check
+        working-directory: .
+        run: |
+          node --experimental-strip-types sdks/jvm/scripts/webhook-cases.ts
+          git diff --exit-code sdks/jvm/src/test/resources/webhook-cases.json || {
+            echo "apps/app/lib/events/signature.ts changed: commit the regenerated sdks/jvm/src/test/resources/webhook-cases.json" >&2
+            exit 1
+          }
+
+  test:
+    name: Tests (Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # gradle.properties and build.gradle.kts target 17
+        java: ["17", "21", "25"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+          validate-wrappers: true
+
+      - name: Test
+        run: ./gradlew test
+
+  release:
+    name: Release to Maven Central
+    if: startsWith(github.ref, 'refs/tags/jvm-v')
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: The tag matches the version
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          if [ "jvm-v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match version $version in sdks/jvm/gradle.properties" >&2
+            exit 1
+          fi
+          if ! grep -q "const val VERSION: String = \"$version\"" src/main/kotlin/dev/qrdx/QrdxClient.kt; then
+            echo "QrdxClient.VERSION isn't $version" >&2
+            exit 1
+          fi
+
+      - name: The secrets are there
+        id: secrets
+        env:
+          CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.MAVEN_SIGNING_KEY }}
+        run: |
+          missing=""
+          [ -n "$CENTRAL_USERNAME" ] || missing="$missing MAVEN_CENTRAL_USERNAME"
+          [ -n "$CENTRAL_PASSWORD" ] || missing="$missing MAVEN_CENTRAL_PASSWORD"
+          [ -n "$SIGNING_KEY" ] || missing="$missing MAVEN_SIGNING_KEY"
+          if [ -n "$missing" ]; then
+            echo "::warning title=JVM release skipped::Missing secrets:$missing. Add them under Settings, Secrets and variables, Actions, then re-run this job."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Java
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        if: steps.secrets.outputs.ready == 'true'
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+          cache-disabled: true
+          validate-wrappers: true
+
+      # Uploads a signed deployment to the Central Portal and releases it once
+      # the portal has validated it; Maven Central shows it 10 to 30 minutes later
+      - name: Sign and publish
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.MAVEN_SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.MAVEN_SIGNING_KEY_PASSWORD }}
+        run: ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache

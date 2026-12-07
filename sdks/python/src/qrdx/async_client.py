@@ -31,6 +31,7 @@ from .types import (
     BarcodeImageType,
     Code,
     CodeInput,
+    CodeSummary,
     CommunityItem,
     CommunityItemDetail,
     CommunityItemType,
@@ -219,7 +220,6 @@ class AsyncCodes(_Resource):
         domain_id: str | None = UNSET,
         slug: str | None = UNSET,
         idempotency_key: str | None = None,
-        minimal: bool = False,
     ) -> Code:
         """Creates a dynamic code (``POST /codes``). Its ``shortLink`` is what the QR code encodes.
 
@@ -227,20 +227,26 @@ class AsyncCodes(_Resource):
         UUID), so a retry after a timeout returns the code the first try made.
         """
         return await self._send(
-            _api.create_code(
-                destination_url, title, style, domain_id, slug, idempotency_key, minimal
-            )
+            _api.create_code(destination_url, title, style, domain_id, slug, idempotency_key)
         )
 
     async def create_many(
-        self,
-        codes: Sequence[CodeInput | Mapping[str, Any]],
-        *,
-        idempotency_key: str | None = None,
-        minimal: bool = False,
+        self, codes: Sequence[CodeInput | Mapping[str, Any]], *, idempotency_key: str | None = None
     ) -> list[Code]:
-        """Creates up to 1,000 codes in one request, all or nothing (Pro). ``minimal`` leaves out each ``style``."""
-        return await self._send(_api.create_codes(codes, idempotency_key, minimal))
+        """Creates up to 1,000 codes in one request, all or nothing (Pro)."""
+        return await self._send(_api.create_codes(codes, idempotency_key))
+
+    async def create_many_minimal(
+        self, codes: Sequence[CodeInput | Mapping[str, Any]], *, idempotency_key: str | None = None
+    ) -> list[CodeSummary]:
+        """``create_many`` with ``Prefer: return=minimal``: a ``CodeSummary`` per code.
+
+        Each summary has the code's id, links, destination, title, status and
+        creation time, without its design or scans, so a large batch answers
+        faster and stays under the 4 MB a response can carry. ``get`` returns
+        a code in full.
+        """
+        return await self._send(_api.create_codes_minimal(codes, idempotency_key))
 
     async def get(self, code_id: str) -> Code:
         return await self._send(_api.get_code(code_id))

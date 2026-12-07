@@ -528,7 +528,7 @@ func (m *mockAPI) serve(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if op.auth == "required" && r.Header.Get("Authorization") == "" {
-		m.answerExample(w, op, http.StatusUnauthorized, "", nil)
+		m.answerExample(w, op, http.StatusUnauthorized, "", nil, false)
 		return
 	}
 	for _, status := range []int{200, 201, 204} {
@@ -537,7 +537,7 @@ func (m *mockAPI) serve(w http.ResponseWriter, r *http.Request) {
 			if strings.Contains(op.id, "Barcode") {
 				format = r.URL.Query().Get("type")
 			}
-			m.answerExample(w, op, status, format, body)
+			m.answerExample(w, op, status, format, body, strings.Contains(r.Header.Get("Prefer"), "return=minimal"))
 			return
 		}
 	}
@@ -569,9 +569,10 @@ func (m *mockAPI) answer(w http.ResponseWriter, r *http.Request, next reply) {
 }
 
 // answerExample answers with the document's example for status: the first
-// example by name (for a batch create, the first whose data is a list), or
-// for an image the one of the asked format's type.
-func (m *mockAPI) answerExample(w http.ResponseWriter, op *operation, status int, format string, body []byte) {
+// example by name (for a batch create, the first whose data is a list; with
+// Prefer: return=minimal, the first named …Minimal), or for an image the one
+// of the asked format's type.
+func (m *mockAPI) answerExample(w http.ResponseWriter, op *operation, status int, format string, body []byte, minimal bool) {
 	response := op.responses[status]
 	content, _ := response["content"].(map[string]any)
 	if len(content) == 0 {
@@ -590,7 +591,7 @@ func (m *mockAPI) answerExample(w http.ResponseWriter, op *operation, status int
 		return
 	}
 	w.Header().Set("Content-Type", contentType)
-	example, ok := exampleOf(media, bytes.HasPrefix(body, []byte("[")))
+	example, ok := exampleOf(media, bytes.HasPrefix(body, []byte("[")), minimal)
 	if !ok {
 		// Image types without an example: some bytes of that type
 		w.WriteHeader(status)
@@ -605,7 +606,7 @@ func (m *mockAPI) answerExample(w http.ResponseWriter, op *operation, status int
 	_ = json.NewEncoder(w).Encode(example)
 }
 
-func exampleOf(media map[string]any, batch bool) (any, bool) {
+func exampleOf(media map[string]any, batch, minimal bool) (any, bool) {
 	if example, ok := media["example"]; ok {
 		return example, true
 	}
@@ -618,7 +619,7 @@ func exampleOf(media map[string]any, batch bool) (any, bool) {
 		value := examples[name].(map[string]any)["value"]
 		object, _ := value.(map[string]any)
 		data, _ := object["data"].([]any)
-		if (data != nil) == batch {
+		if (data != nil) == batch && strings.HasSuffix(name, "Minimal") == minimal {
 			return value, true
 		}
 	}

@@ -19,7 +19,7 @@ import (
 )
 
 // Version is this module's version, sent in the User-Agent header.
-const Version = "0.0.1"
+const Version = "0.0.2"
 
 // DefaultBaseURL is the QRdx API.
 const DefaultBaseURL = "https://api.qrdx.dev/v1"
@@ -101,7 +101,7 @@ func WithMaxRetryWait(d time.Duration) Option {
 }
 
 // WithUserAgent puts your application's name in front of the client's own
-// User-Agent ("myapp/1.2 qrdx-go/0.0.1 go1.26.2").
+// User-Agent ("myapp/1.2 qrdx-go/0.0.2 go1.26.2").
 func WithUserAgent(userAgent string) Option {
 	return func(c *Client) { c.userAgent = userAgent + " " + c.userAgent }
 }

@@ -49,7 +49,7 @@ Every method takes request options as its last argument: `signal` (an `AbortSign
 | Group | Methods |
 | --- | --- |
 | `qrdx.render(value, options)` | A QR code image from `GET /qr`: any design, as SVG, PNG, WebP, GIF, BMP, ICO, TIFF or EPS. No key needed, except for a logo uploaded to the workspace (`logoFileId`) |
-| `qrdx.codes` | `list`, `iterate`, `create`, `createMany`, `get`, `update`, `delete`, `scans`, `iterateScanEvents` |
+| `qrdx.codes` | `list`, `iterate`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `iterateScanEvents` |
 | `qrdx.aliases` | `list`, `add`, `delete` |
 | `qrdx.conversions` | `create` |
 | `qrdx.hooks` | `list`, `create`, `get`, `delete`, `samples` |
@@ -59,7 +59,7 @@ Every method takes request options as its last argument: `signal` (an `AbortSign
 | `qrdx.art` | `create`, `createPng` |
 | `qrdx.me()` | The user the key acts for |
 
-Inputs and results are the API's own JSON, typed from its [OpenAPI document](https://qrdx.dev/openapi.json): `Code`, `CreateCodeInput`, `UpdateCodeInput`, `Style`, `ColorConfig`, `ScanAnalytics`, `Hook`, `WebhookEvent`, `Barcode`, `Theme` and the rest are exported as types. Hooks and webhook events use snake_case, as the API sends them.
+Inputs and results are the API's own JSON, typed from its [OpenAPI document](https://qrdx.dev/openapi.json): `Code`, `CodeSummary`, `CreateCodeInput`, `UpdateCodeInput`, `Style`, `ColorConfig`, `ScanAnalytics`, `Hook`, `WebhookEvent`, `Barcode`, `Theme` and the rest are exported as types. Hooks and webhook events use snake_case, as the API sends them.
 
 Lists come back as a `Page` (`data`, `total`, `limit`, `offset`, `hasMore`); the `iterate` methods are async iterators over every page.
 
@@ -98,7 +98,9 @@ try {
 
 A call that needs a key throws `MissingAPIKeyError` before any request when the client has none. A network failure throws `APIConnectionError`, and a timeout `APITimeoutError`, after any retries. An aborted call rejects with the signal's reason. Every error the package throws is a `QrdxError`.
 
-`codes.create` and `codes.createMany` send an `Idempotency-Key` (a new UUID per call, or `idempotencyKey`), so a retry after a timeout never creates codes twice.
+`codes.create`, `codes.createMany` and `codes.createManyMinimal` send an `Idempotency-Key` (a new UUID per call, or `idempotencyKey`), so a retry after a timeout never creates codes twice.
+
+`codes.createManyMinimal` sends `Prefer: return=minimal` and returns a `CodeSummary` for each code: its `id`, `slug`, `shortLink`, `defaultShortLink`, `nfcLink`, `destinationUrl`, `title`, `status` and `createdAt`, without its design or scans. A large batch answers faster that way and stays under the 4 MB a response can carry; `codes.get` returns a code in full.
 
 ## Webhooks
 
