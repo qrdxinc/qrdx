@@ -52,6 +52,29 @@ module Qrdx
     attr_reader domain: CodeDomain?
   end
 
+  class CodeSummary < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> CodeSummary
+    def self.new: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, status: String, created_at: String, ?raw: Hash[String, untyped]?) -> CodeSummary
+    def initialize: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, status: String, created_at: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> CodeSummary
+
+    attr_reader id: String
+    attr_reader slug: String
+    attr_reader short_link: String
+    attr_reader default_short_link: String?
+    attr_reader nfc_link: String
+    attr_reader destination_url: String
+    attr_reader title: String?
+    attr_reader status: String
+    attr_reader created_at: String
+  end
+
   class Deleted < Data
     include Model
     extend Model::ClassMethods

@@ -13,6 +13,12 @@ module Qrdx
     domain: CodeDomain
   )
 
+  # A created code as +codes.create_many_minimal+ returns it (+Prefer: return=minimal+): these
+  # fields only, none of a Code's design, scans or other fields. +codes.get+ returns the code in full.
+  CodeSummary = Model.define(
+    "id", "slug", "shortLink", "defaultShortLink", "nfcLink", "destinationUrl", "title", "status", "createdAt"
+  )
+
   # The answer to a delete: the id, and +deleted+ (+trashed+ when a barcode went to the trash).
   Deleted = Model.define("id", "deleted", "trashed")
 
