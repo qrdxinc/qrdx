@@ -6,7 +6,7 @@ The [QRdx](https://qrdx.dev) REST API for C#, F# and Visual Basic: dynamic QR co
 - Typed models (immutable records), typed errors, `IAsyncEnumerable<T>` paging
 - Retries that are safe: 429s after `Retry-After`, 5xx only where repeating can't do anything twice
 - `HttpClient` and `System.Text.Json` source generation: no runtime dependencies on .NET 10, trimming- and Native AOT-safe
-- .NET 10 and 11, plus .NET Framework 4.6.2+ and Unity through netstandard2.0
+- .NET 10 and 11, and .NET Framework 4.6.2 or later through its netstandard2.0 build
 
 ## Install
 
@@ -116,19 +116,24 @@ Colours take a CSS colour string or a paint: `SolidColor`, `LinearGradient`, `Ra
 `QrdxWebhook.Verify` checks a delivery's `X-QRdx-Signature` against the raw body, the way QRdx's own server does, and throws `InvalidSignatureException` when it doesn't match or is more than five minutes old. Read the body yourself, before any model binding:
 
 ```csharp
+var secret = builder.Configuration["Qrdx:WebhookSecret"]!;
+
 app.MapPost("/webhooks/qrdx", async (HttpRequest request) =>
 {
     using var body = new MemoryStream();
     await request.Body.CopyToAsync(body);
+    string? header = request.Headers[QrdxWebhook.SignatureHeader];
 
-    if (!QrdxWebhook.TryVerify(body.ToArray(), request.Headers[QrdxWebhook.SignatureHeader], secret))
+    try
     {
-        return Results.BadRequest();
+        var delivery = QrdxWebhook.ConstructEvent(body.ToArray(), header, secret);
+        app.Logger.LogInformation("{Type} {Id}", delivery.Type, delivery.Id);
+        return Results.NoContent();
     }
-
-    var delivery = QrdxWebhook.ConstructEvent(body.ToArray(), request.Headers[QrdxWebhook.SignatureHeader], secret);
-    Console.WriteLine($"{delivery.Type} {delivery.Id}");
-    return Results.NoContent();
+    catch (InvalidSignatureException error)
+    {
+        return Results.BadRequest(error.Message);
+    }
 });
 ```
 
