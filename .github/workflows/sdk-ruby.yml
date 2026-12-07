@@ -1,0 +1,192 @@
+name: SDK Ruby
+
+# The Ruby SDK (sdks/ruby, the `qrdx` gem): RuboCop, the RBS signatures
+# checked with Steep, and the tests on the oldest and newest Ruby that
+# ruby-lang.org maintains, on Linux and macOS. The tests mock the API from
+# apps/app/public/openapi.json and replay webhook cases answered by the
+# server's check (apps/app/lib/events/signature.ts), so a change to either
+# runs them too. The gem job builds the gem and checks it installed, outside
+# Bundler. It runs outside turbo and the pre-push hook.
+#
+# A tag ruby-v<version> (Qrdx::VERSION in sdks/ruby/lib/qrdx/version.rb) is a
+# release: the release job checks the tag matches the version, then pushes the
+# built gem to RubyGems.org with trusted publishing, in the `rubygems`
+# environment. For the first release through a pending trusted publisher, the
+# repository variable RUBYGEMS_OWNER_ID holds the RubyGems.org account id that
+# will own the gem. Releasing is the owner's step: nothing else pushes that tag.
+on:
+  pull_request:
+    paths:
+      - sdks/ruby/**
+      - apps/app/public/openapi.json
+      - apps/app/lib/events/signature.ts
+      - .github/workflows/sdk-ruby.yml
+  push:
+    branches:
+      - main
+      - staging
+    paths:
+      - sdks/ruby/**
+      - apps/app/public/openapi.json
+      - apps/app/lib/events/signature.ts
+      - .github/workflows/sdk-ruby.yml
+    # Path filters don't apply to tag pushes
+    tags:
+      - ruby-v*
+  workflow_dispatch:
+
+concurrency:
+  group: sdk-ruby-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: sdks/ruby
+
+jobs:
+  lint:
+    name: RuboCop, Steep and webhook cases
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+          working-directory: sdks/ruby
+
+      - name: RuboCop
+        run: bundle exec rubocop
+
+      - name: The signatures are valid RBS
+        run: bundle exec rbs -I sig validate
+
+      - name: Steep
+        run: bundle exec steep check
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      # test/fixtures/webhook-cases.json must be what the server's own check
+      # answers today
+      - name: The webhook cases still match the server
+        working-directory: .
+        run: |
+          node --experimental-strip-types sdks/ruby/test/fixtures/webhook-cases.ts > "$RUNNER_TEMP/webhook-cases.json"
+          diff -u sdks/ruby/test/fixtures/webhook-cases.json "$RUNNER_TEMP/webhook-cases.json"
+
+  test:
+    name: Tests (Ruby ${{ matrix.ruby }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        # The oldest and newest branches ruby-lang.org maintains;
+        # required_ruby_version in sdks/ruby/qrdx.gemspec is the older
+        ruby: ["3.3", "4.0"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+          working-directory: sdks/ruby
+
+      - name: Test
+        run: bundle exec rake test
+
+  gem:
+    name: Build and install the gem
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The oldest supported Ruby, with no bundle: the gem needs only the standard library
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: "3.3"
+
+      - name: Build
+        run: gem build qrdx.gemspec
+
+      - name: Install the gem in a fresh GEM_HOME and render against a local server
+        run: |
+          gem_home="$RUNNER_TEMP/gem-home"
+          GEM_HOME="$gem_home" GEM_PATH="$gem_home" gem install --local --no-document qrdx-*.gem
+          cd "$RUNNER_TEMP"
+          GEM_HOME="$gem_home" GEM_PATH="$gem_home" ruby "$GITHUB_WORKSPACE/sdks/ruby/test/install_check.rb" \
+            "$GITHUB_WORKSPACE/apps/app/public/openapi.json"
+
+      - name: Keep the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qrdx-ruby-gem
+          path: sdks/ruby/qrdx-*.gem
+          if-no-files-found: error
+
+  release:
+    name: Publish to RubyGems.org
+    if: startsWith(github.ref, 'refs/tags/ruby-v')
+    needs: [lint, test, gem]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: rubygems
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: The tag matches the gem's version
+        run: |
+          version=$(sed -n 's/^  VERSION = "\(.*\)"$/\1/p' lib/qrdx/version.rb)
+          if [ "ruby-v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match VERSION $version in sdks/ruby/lib/qrdx/version.rb" >&2
+            exit 1
+          fi
+          if ! grep -q "^## $version$" CHANGELOG.md; then
+            echo "CHANGELOG.md has no ## $version section" >&2
+            exit 1
+          fi
+          echo "GEM_FILE=qrdx-$version.gem" >> "$GITHUB_ENV"
+
+      - name: Get the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: qrdx-ruby-gem
+          path: sdks/ruby
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: "4.0"
+
+      # Exchanges the job's OIDC token for a short-lived RubyGems.org API key
+      # (GEM_HOST_API_KEY). owner is needed only for the first release, through
+      # the pending trusted publisher; it's empty once the gem exists.
+      - name: RubyGems.org credentials (trusted publishing)
+        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
+
+      - name: Publish
+        run: gem push "$GEM_FILE"
