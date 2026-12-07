@@ -28,9 +28,11 @@ Maven:
 </dependency>
 ```
 
-Java 17 or later. On Android, API 21 or later (the `Duration` overloads need API 26 or core library desugaring, `Pager.stream()` API 24). Kotlin callers need Kotlin 2.3 or later. The library draws nothing itself: every image comes from the API (`GET /qr`).
+Java 17 or later. Kotlin callers need Kotlin 2.3 or later. The library draws nothing itself: every image comes from the API (`GET /qr`).
 
-It is written in Kotlin and depends on [OkHttp](https://square.github.io/okhttp/) 5 and [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) (JSON), which bring the Kotlin standard library and Okio with them.
+On Android its floor is minSdk 21, the floor of OkHttp 5 and kotlinx.serialization. It was tested in a release build (R8, no keep rules) on an Android 11 (API 30) emulator, not on an older device. The `Duration` overloads need API 26 or core library desugaring, and `Pager.stream()` needs API 24. With Android Gradle plugin 8.13, D8 warns that it can't rewrite the Kotlin metadata of the Kotlin 2.4 standard library and kotlinx.serialization; the app builds and runs.
+
+It is written in Kotlin and depends on [OkHttp](https://square.github.io/okhttp/) 5.3.2 and [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) (JSON), which bring the Kotlin standard library and Okio with them. Later OkHttp releases ask Android apps to compile against API 36 (5.4) or 37 (5.5); an app that already uses one gets it, since Gradle picks the newer version.
 
 ## The client
 
