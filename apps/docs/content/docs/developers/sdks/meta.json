@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../../.source/json-schema/docs.meta.json",
+  "title": "SDKs",
+  "description": "QRdx in other languages",
+  "icon": "Code",
+  "pages": ["java"]
+}
