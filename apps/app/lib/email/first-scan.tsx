@@ -1,5 +1,6 @@
 import "server-only";
 
+import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { database as db, qrScan, user } from "@repo/database";
 import { baseUrl } from "@repo/email/origin";
 import { isReservedEmailAddress } from "@repo/email/reserved-address";
@@ -8,15 +9,17 @@ import { codeLabel } from "@repo/email/templates/parts";
 import { DEFAULT_LOCALE, isLocale } from "@repo/i18n/config";
 import { and, eq, gte, lt, or } from "drizzle-orm";
 import { serverEventsEnabled, trackServer } from "@/lib/analytics/server";
-import { pricingHref } from "@/lib/checkout-surface";
+import { pricingHref, withSurface } from "@/lib/checkout-surface";
 import type { RecordedScan, ScannedCode } from "@/lib/events/emit";
 import { SCAN_MILESTONES } from "@/lib/events/types";
 import { teamNotesUnsubscribeUrl } from "@/lib/events/unsubscribe";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { emailIntl } from "@/lib/i18n/email";
+import { can } from "@/lib/permissions";
 import { getPlanForScope, getPlanLimits, type Plan } from "@/lib/plans";
-import { workspaceLink } from "@/lib/workspace-paths";
-import { workspaceSlug } from "@/lib/workspaces";
+import { getProPreviewState } from "@/lib/pro-preview";
+import { workspaceHref, workspaceLink } from "@/lib/workspace-paths";
+import { findWorkspaceById, workspaceSlug } from "@/lib/workspaces";
 import { freeInvite } from "./invite-line";
 import { personalSender } from "./personal-sender";
 import { sendEmail } from "./send";
@@ -25,7 +28,8 @@ import { isPortalClient } from "./welcome";
 
 // Free's one first-scan email per code (owner decision, 19 Nov): "your code got
 // its first scan", to the person who made the code, with one line on what Pro
-// adds and the invite line under it (./invite-line.ts). Pro and Business have
+// adds, one on the free Pro preview for a maker who may start it
+// (proPreviewLink), and the invite line under it (./invite-line.ts). Pro and Business have
 // their own first-scan alert (scan milestone 1, on by default;
 // lib/events/types.ts DEFAULT_EMAIL_EVENTS), so this never goes to a workspace
 // whose plan has email alerts, and nobody gets both for one code: both go on
@@ -202,6 +206,43 @@ export async function trackFirstRealScan(
   }
 }
 
+/**
+ * Plan & usage of the code's workspace, with ?from=first_scan_email (the
+ * page records the preview as started from this email), when the maker may
+ * start the Pro preview there: they're eligible (lib/pro-preview.ts: no
+ * preview yet, no subscription ever, Pro on sale) and may change that
+ * workspace's plan, which the page needs to offer it (it's on Free: the
+ * email only goes there). Null otherwise, and when either can't be read:
+ * the email then goes without the line.
+ */
+export async function proPreviewLink(
+  makerId: string,
+  organizationId: string | null | undefined,
+): Promise<string | null> {
+  if (!organizationId) return null;
+  try {
+    const [state, workspace] = await Promise.all([
+      getProPreviewState(makerId),
+      findWorkspaceById(makerId, organizationId),
+    ]);
+    if (state.status !== "eligible") return null;
+    if (!(workspace && can(workspace.role, "billing.manage"))) return null;
+    return withSurface(
+      workspaceHref(workspace.slug, "/settings/usage"),
+      "first_scan_email",
+    );
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        event: "email.free_first_scan_preview_unread",
+        organizationId,
+        error: error instanceof Error ? error.name : "unknown",
+      }),
+    );
+    return null;
+  }
+}
+
 let warnedNoSender = false;
 
 const logFailure = (codeId: string, error: string) =>
@@ -286,6 +327,7 @@ export async function sendFreeFirstScanEmail(
       ? await workspaceSlug(code.organizationId)
       : null;
     const absolute = (path: string) => new URL(path, baseUrl).toString();
+    const previewPath = await proPreviewLink(maker.id, code.organizationId);
     const unsubscribeUrl = teamNotesUnsubscribeUrl(maker.id);
     const label = codeLabel(code);
     const location = [scan.city, scan.country].filter(Boolean).join(", ");
@@ -305,6 +347,9 @@ export async function sendFreeFirstScanEmail(
           free={{
             pricingUrl: absolute(pricingHref("first_scan_email", "month")),
             milestones: nextMilestones(intl.locale),
+            ...(previewPath && {
+              preview: { url: absolute(previewPath), days: PRO_PREVIEW_DAYS },
+            }),
           }}
           intl={intl}
           invite={await freeInvite(maker.id)}

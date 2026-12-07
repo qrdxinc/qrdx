@@ -5,26 +5,26 @@ QRdx for languages other than JavaScript. An SDK here does one or both of two jo
 - **Draws codes** on the device, with no network call, in QRdx's styles. A drawing SDK ports the engine (`packages/qrdx`) to its language and proves it draws the same codes by passing the [conformance corpus](conformance/README.md).
 - **Talks to the REST API** (`https://api.qrdx.dev/v1`, described by `apps/app/public/openapi.json`): dynamic codes, scans, webhooks, and `GET /qr` for the styles the SDK doesn't draw.
 
-The React Native package lives in `packages/react-native` instead, because it runs the TypeScript engine itself and builds with it.
+The React Native package lives in `packages/react-native` instead, because it runs the TypeScript engine itself and builds with it, and the TypeScript API client in `packages/api`, a bun workspace like the other npm packages.
 
 ## Status
 
 | SDK | Package | Draws | Status |
 | --- | --- | --- | --- |
-| Python | `qrdx` on PyPI | T1, then T2 | Planned |
-| Dart | `qrdx` on pub.dev | T1, then T2 | Planned |
-| Flutter | `qrdx_flutter` on pub.dev | T1, then T2 | Planned |
-| React Native | `@qrdx/react-native` on npm | Everything (runs the engine) | Built in `packages/react-native` (0.0.1), not published |
-| TypeScript API client | `@qrdx/api` on npm | API only | Planned |
-| Go | `qrdx.dev/go` | API only | Planned |
-| PHP | `qrdx/qrdx` on Packagist | API only | Planned |
-| Ruby | `qrdx` on RubyGems | API only | Planned |
-| Java and Kotlin (JVM) | `dev.qrdx` on Maven Central | API only | Planned |
-| .NET | `Qrdx` on NuGet | API only | Planned |
+| Python | `qrdx` on PyPI | T1 (all 240 cases), then T2 | Built in `sdks/python` (0.0.1), not published |
+| Dart | `qrdx` on pub.dev | T1 (all 240 cases), then T2 | Built in `sdks/dart/qrdx` (0.0.1), not published |
+| Flutter | `qrdx_flutter` on pub.dev | T1 (all 240 cases), then T2 | Built in `sdks/dart/qrdx_flutter` (0.0.1), not published |
+| React Native | `@qrdx/react-native` on npm | Everything (runs the engine) | Published: 0.0.1 on npm, from `packages/react-native` |
+| TypeScript API client | `@qrdx/api` on npm | API only | Built in `packages/api` (0.0.1), not published |
+| Go | `qrdx.dev/go` | API only | Published: v0.0.1 (tag `sdks/go/v0.0.1`), from `sdks/go` |
+| PHP | `qrdx/qrdx` on Packagist | API only | Built in `sdks/php` (0.0.1), not published |
+| Ruby | `qrdx` on RubyGems | API only | Built in `sdks/ruby` (0.0.1), not published |
+| Java and Kotlin (JVM) | `dev.qrdx:qrdx` on Maven Central | API only | Built in `sdks/jvm` (0.0.1), not published |
+| .NET | `Qrdx` on NuGet | API only | Built in `sdks/dotnet` (0.0.1), not published |
 | Swift (SwiftUI) | `Qrdx` (Swift Package Manager) | T1, then T2 | Planned |
 | Kotlin (Jetpack Compose) | `dev.qrdx` on Maven Central | T1, then T2 | Planned |
 
-No SDK is published yet. The React Native package and the conformance corpus in `sdks/conformance` are in this repository; the rest are planned.
+Two are published so far: the React Native package (`@qrdx/react-native` 0.0.1 on npm) and the Go client (`qrdx.dev/go` v0.0.1). The TypeScript API client, the Python, Dart, Flutter, PHP, Ruby, JVM and .NET SDKs and the conformance corpus in `sdks/conformance` are in this repository but not published yet; the rest are planned.
 
 ## Parity tiers
 

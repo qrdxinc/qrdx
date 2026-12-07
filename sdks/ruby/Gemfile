@@ -1,0 +1,16 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gemspec
+
+# Development and test only: the gem itself depends on nothing outside Ruby's standard library
+group :development do
+  gem "json_schemer", "~> 2.5"
+  gem "minitest", "~> 6.1"
+  gem "rake", "~> 13.4"
+  gem "rbs", "~> 4.2"
+  gem "rubocop", "~> 1.93"
+  gem "rubocop-minitest", "~> 0.41"
+  gem "steep", "~> 2.1"
+end

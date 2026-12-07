@@ -1,0 +1,13 @@
+# Platform folders: run `flutter create .` here to make them (README.md)
+/android/
+/ios/
+/linux/
+/macos/
+/web/
+/windows/
+.dart_tool/
+build/
+pubspec.lock
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata

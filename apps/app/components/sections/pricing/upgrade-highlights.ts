@@ -1,50 +1,86 @@
 // The upgrade dialog's headline features (components/get-pro-dialog.tsx, a
-// client component that can't read lib/plans). English: the signed-in app
-// isn't translated yet. Client-safe, so the catalog stays out of its bundle.
-import type { PaidPlan } from "@/lib/pricing";
-import { SCAN_HISTORY_DAYS, scanHistoryLabel } from "@/lib/scan-history";
+// client component that can't read lib/plans): which lines it shows and the
+// numbers they quote. The words are nav.getProDialog.highlights.* in
+// messages/en.json, translated with the rest of the app. Client-safe, so the
+// catalog stays out of its bundle.
+import { AI_ART_PER_MONTH, CUSTOM_DOMAINS } from "@/lib/plan-allowances";
+import { SHORT_LINK_BASE } from "@/lib/short-links";
 
-/** "Unlimited analytics history", or "1 year of analytics history". */
-function historyLine(days: number): string {
-  if (!Number.isFinite(days)) return "Unlimited analytics history";
-  const label = scanHistoryLabel(days);
-  return `${label.charAt(0).toUpperCase()}${label.slice(1)} of analytics history`;
+/**
+ * Pro's lines, print first: what a code on a flyer, menu or sign gets
+ * (Home's "Your code is live" card says the same), then AI art, then what
+ * Free caps. tests/billing/upgrade-highlights.test.tsx holds each one to
+ * PLAN_LIMITS.pro.
+ */
+export type ProHighlight =
+  | { key: "customDomain"; customDomains: number }
+  | { key: "customSlug"; example: string }
+  | { key: "scanEmails" }
+  | { key: "linkControls" }
+  | { key: "aiArt"; aiArt: number }
+  | { key: "unlimited" };
+
+export type BusinessHighlight =
+  | { key: "everythingInPro" }
+  | { key: "whiteLabel" }
+  | { key: "noFooter" }
+  | { key: "domainsAndMembers"; customDomains: number }
+  | { key: "members" }
+  | { key: "conversionsAndWebhooks" }
+  | { key: "webhooks" };
+
+export interface UpgradeHighlights {
+  pro: ProHighlight[];
+  business: BusinessHighlight[];
 }
 
 /**
- * The pricing page lists every limit; this is the short version. Custom
- * domains only where they can be added, white-label and conversion tracking
- * only where the server has the QRdx licence (packages/availability/rules.ts).
+ * The pricing page lists every limit; this is the short version. Lines a
+ * deployment can't offer are left out: custom domains only where they can
+ * be added, scan emails only where email is sent, AI art only where it's
+ * set up, white-label and conversion tracking only where the server has
+ * the QRdx licence (packages/availability/rules.ts).
  */
 export function buildUpgradeHighlights(
   options: {
     customDomains?: boolean;
+    email?: boolean;
+    aiArt?: boolean;
     whiteLabel?: boolean;
     conversions?: boolean;
   } = {},
-): Record<PaidPlan, string[]> {
+): UpgradeHighlights {
   const domains = options.customDomains !== false;
+  const pro: ProHighlight[] = [];
+  if (domains && CUSTOM_DOMAINS.pro > CUSTOM_DOMAINS.free) {
+    pro.push({ key: "customDomain", customDomains: CUSTOM_DOMAINS.pro });
+  }
+  // On this deployment's short link: qrdx.dev/q/spring-menu, shown under
+  // the line.
+  pro.push({
+    key: "customSlug",
+    example: `${new URL(SHORT_LINK_BASE).host}/q/spring-menu`,
+  });
+  if (options.email !== false) pro.push({ key: "scanEmails" });
+  pro.push({ key: "linkControls" });
+  if (options.aiArt !== false) {
+    pro.push({ key: "aiArt", aiArt: AI_ART_PER_MONTH.pro });
+  }
+  pro.push({ key: "unlimited" });
   return {
-    pro: [
-      "Unlimited dynamic codes and landing pages",
-      historyLine(SCAN_HISTORY_DAYS.pro),
-      domains ? "5 custom domains and teams of up to 3" : "Teams of up to 3",
-      "Unlimited saved themes, shared with your team",
-      "Smart routing, A/B tests, UTM tags and pixels",
-    ],
+    pro,
     business: [
-      "Everything in Pro",
+      { key: "everythingInPro" },
       // White-label pages carry no QRdx branding, the footer included;
       // without the licence Business still drops the footer (lib/plans.ts).
-      options.whiteLabel === false
-        ? "Hosted pages without the QRdx footer"
-        : "White-label pages with custom CSS",
+      { key: options.whiteLabel === false ? "noFooter" : "whiteLabel" },
       domains
-        ? "25 custom domains and unlimited team members"
-        : "Unlimited team members",
-      options.conversions === false
-        ? "Webhooks"
-        : "Conversion tracking and webhooks",
+        ? { key: "domainsAndMembers", customDomains: CUSTOM_DOMAINS.business }
+        : { key: "members" },
+      {
+        key:
+          options.conversions === false ? "webhooks" : "conversionsAndWebhooks",
+      },
     ],
   };
 }

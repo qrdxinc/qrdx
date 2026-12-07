@@ -197,7 +197,26 @@
       "maybeLater": "Vielleicht später",
       "thisFeatureIsPartOf": "Diese Funktion ist Teil des Business-Tarifs.",
       "thisFeatureIsPartOf2": "Diese Funktion ist Teil von Pro und Business.",
-      "ownerUpgrades": "Nur die Owner dieses Workspace und Mitglieder mit Zugriff auf die Abrechnung können den Tarif ändern. Bitte eine dieser Personen, auf {plan} umzustellen."
+      "ownerUpgrades": "Nur die Owner dieses Workspace und Mitglieder mit Zugriff auf die Abrechnung können den Tarif ändern. Bitte eine dieser Personen, auf {plan} umzustellen.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Deine eigene Domain für den Kurzlink ({customDomains, plural, one {# eigene Domain} other {# eigene Domains}})",
+          "customSlug": "Ein Link-Ende, das du selbst wählst, statt eines zufälligen",
+          "scanEmails": "Eine E-Mail bei jedem Scan-Meilenstein plus eine wöchentliche Zusammenfassung",
+          "linkControls": "Passwörter, Start- und Enddatum und Scan-Limits",
+          "aiArt": "{aiArt, plural, one {# KI-Bild} other {# KI-Bilder}} pro Monat",
+          "unlimited": "Unbegrenzte dynamische QR-Codes, gehostete Seiten und Scan-Verlauf"
+        },
+        "business": {
+          "everythingInPro": "Alles aus Pro",
+          "whiteLabel": "White-Label-Seiten mit eigenem CSS",
+          "noFooter": "Gehostete Seiten ohne QRdx-Footer",
+          "domainsAndMembers": "{customDomains, number} eigene Domains und unbegrenzt Teammitglieder",
+          "members": "Unbegrenzt Teammitglieder",
+          "conversionsAndWebhooks": "Conversion-Tracking und Webhooks",
+          "webhooks": "Webhooks"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} im Monat",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Pro {days, number} Tage kostenlos testen",
-      "note": "Keine Karte nötig, und am Ende wird nichts abgebucht. Ab {freezeFromDate} leiten Codes, die nach Ablauf über dem Limit des Plans Kostenlos liegen, weiter, sind aber eingefroren, bis du upgradest oder auswählst, welche du behältst. KI-Kunst und KI-Chat bleiben beim Kontingent des Plans Kostenlos.",
+      "note": "Keine Karte nötig, und am Ende wird nichts abgebucht.",
+      "whenItEnds": "Ab dem {freezeFromDate} bleiben Codes über dem Limit von Kostenlos nach dem Ende weiterhin weitergeleitet, sind aber eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest. KI-Bilder und KI-Chat bleiben auf dem Kontingent von Kostenlos.",
       "started": "Deine Pro-Vorschau läuft bis {date}.",
       "errors": {
         "alreadyUsed": "Du hast deine Pro-Vorschau schon genutzt.",
@@ -9611,6 +9631,7 @@
       "heading": "Dein Code wurde zum ersten Mal gescannt",
       "body": "Jemand hat gerade {code} gescannt. Dein QR-Code ist live und funktioniert.",
       "pro": "<link>Pro</link> schickt dir außerdem E-Mails beim {first}., {second}. und {third}. Scan und darüber hinaus und kann dir eine wöchentliche Zusammenfassung senden.",
+      "tryPro": "<link>Teste Pro {days, number} Tage kostenlos</link>, ganz ohne Karte.",
       "freeReason": "Du erhältst diese E-Mail, weil ein Code, den du erstellt hast, seinen ersten Scan bekommen hat. QRdx sendet das einmal pro Code."
     },
     "scanMilestone": {

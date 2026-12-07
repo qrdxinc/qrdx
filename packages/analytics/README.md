@@ -6,7 +6,8 @@ QRdx's browser-side analytics and cookie consent: the cookie banner and preferen
 | --- | --- |
 | `index.ts` (`@repo/analytics`) | `track`, `trackPageview`, `resetAnalytics` and the event types |
 | `events.ts` | The event catalogue: every event and its properties |
-| `track.ts` | Sends an event to Umami and (with consent) PostHog, after `privacy.ts` strips it |
+| `track.ts` | Sends an event to Umami and (with consent) PostHog, after `privacy.ts` strips it; `trackOncePerPageview` sends one at most once per page view (an offer that re-renders counts once) |
+| `automation.ts` | `isLikelyAutomation`: whether the browser is driven by a script, so none of the tools load (see below) |
 | `privacy.ts` | PII guards for properties, URLs and titles; `registerUntrackedPaths` and `isUntrackedAnalyticsPath`; Do Not Track and Global Privacy Control |
 | `posthog.ts` | PostHog, loaded only after the "Analytics" choice, through the same-origin `/ingest` proxy (`@repo/next-config` rewrites it) |
 | `umami.ts` | Umami: cookieless, no consent needed, off under Do Not Track or Global Privacy Control |
@@ -14,9 +15,24 @@ QRdx's browser-side analytics and cookie consent: the cookie banner and preferen
 | `auth-prompt.ts` | Why the sign-in dialog or a sign-up line appeared (`AUTH_PROMPT_REASONS`), `auth_prompt_shown` / `auth_prompt_dismissed`, and the tab's last dialog for the sign-up that follows |
 | `analytics.tsx` | `<Analytics>`: the Umami script, pageviews on App Router navigations, identity |
 | `featurebase.tsx`, `featurebase-launcher.ts` | The Featurebase widget (after the "Functionality" choice) and the hook that moves its launcher aside |
-| `config.ts` | Where analytics may run (the app's own host; local development only with the debug switch), and the consent mirror cookie |
+| `config.ts` | Where analytics may run (the app's own host; local development only with the debug switch; never in an automated browser), and the consent mirror cookie |
 | `keys.ts` | The public ids it reads: `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `NEXT_PUBLIC_UMAMI_SCRIPT_URL`, `NEXT_PUBLIC_FEATUREBASE_APP_ID` (the app's `env.ts` extends it) |
 | `consent/*` | `<ConsentManager>` (banner, preferences, the tools above), `<CookieSettingsButton>`, the early banner script, the banner inset the editor's popovers keep clear of |
+
+## Automated browsers
+
+Browsers driven by a script don't count. When `isLikelyAutomation` (`automation.ts`) says a browser is one, Umami's script and PostHog never load, Featurebase stays off, and `track()` and `trackPageview()` return without sending anything. The cookie banner and consent work as usual, and every caller of `track()` keeps working: it just records nothing.
+
+Why: from 3 Dec 2026 Umami counted 500 to 900 sessions a day from Singapore, China and Hong Kong. Every one was "laptop Chrome" on Windows 10 or macOS with a near-square screen no laptop has (1280x1200, 1600x1600, 1234x1147, 1205x1057), in Chinese, opening `/id/playground` and `/zh-hans/playground` and sending `editor_opened` and `playground_handoff`. A few US sessions reported exactly 800x600, headless Chrome's default window.
+
+A browser counts as automated when any of these hold:
+
+- `navigator.webdriver` is true (WebDriver, Playwright, Puppeteer and headless Chrome set it);
+- its user agent contains HeadlessChrome, Lighthouse, PhantomJS, or "bot", "crawl" or "spider" (not Cubot, a phone brand);
+- its screen is exactly 800x600;
+- it has no touch (`maxTouchPoints` is 0), its screen is at least 1000 px wide, and height / width is between 0.85 and 1.15.
+
+The last rule leaves portrait monitors (height / width above 1.15), 4:3 and 5:4 desktops (0.75, 0.8) and every touch screen counted. Its cost is the rare real near-square monitor (16:18 panels, about 1.13), which isn't counted either. The rules are plain functions with tests in `apps/app/tests/lib/analytics-automation.test.ts`.
 
 ## What an app passes in
 
@@ -29,4 +45,4 @@ QRdx's browser-side analytics and cookie consent: the cookie banner and preferen
 <ConsentManager link={LocaleLink} getPlan={getAnalyticsPlan} />
 ```
 
-The main app wraps this in `apps/app/components/consent/consent-manager.tsx` and imports everything else from this package directly. The tests live in the app (`apps/app/tests/lib/analytics.test.ts`, `apps/app/tests/lib/consent-manager.test.tsx`).
+The main app wraps this in `apps/app/components/consent/consent-manager.tsx` and imports everything else from this package directly. The tests live in the app (`apps/app/tests/lib/analytics.test.ts`, `apps/app/tests/lib/analytics-automation.test.ts`, `apps/app/tests/lib/consent-manager.test.tsx`).

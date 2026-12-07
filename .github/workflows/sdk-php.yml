@@ -1,0 +1,175 @@
+name: SDK PHP
+
+# The PHP SDK (sdks/php, `qrdx/qrdx` on Packagist): the PER coding style
+# (PHP-CS-Fixer), PHPStan at max level, and the tests on the oldest and newest
+# PHP that php.net supports, on Linux. The tests mock the API from
+# apps/app/public/openapi.json and replay webhook cases computed with the
+# server's check (apps/app/lib/events/signature.ts), so a change to either
+# runs them too. It runs outside turbo and the pre-push hook.
+#
+# Packagist needs composer.json at a repository's root, so releases go to a
+# read-only mirror, qrdxinc/qrdx-php. A tag php-v<version> (Client::VERSION
+# in sdks/php/src/Client.php) is a release: the release job checks the tag
+# matches the version, splits sdks/php into its own history, and pushes it to
+# the mirror's main with the tag v<version>, using the deploy key in the
+# QRDX_PHP_MIRROR_DEPLOY_KEY secret. Without that secret it warns and skips.
+# Releasing is the owner's step: nothing else pushes that tag.
+on:
+  pull_request:
+    paths:
+      - sdks/php/**
+      - apps/app/public/openapi.json
+      - apps/app/lib/events/signature.ts
+      - .github/workflows/sdk-php.yml
+  push:
+    branches:
+      - main
+      - staging
+    paths:
+      - sdks/php/**
+      - apps/app/public/openapi.json
+      - apps/app/lib/events/signature.ts
+      - .github/workflows/sdk-php.yml
+    # Path filters don't apply to tag pushes
+    tags:
+      - php-v*
+  workflow_dispatch:
+
+concurrency:
+  group: sdk-php-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: sdks/php
+
+jobs:
+  lint:
+    name: Style, PHPStan and webhook cases
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The oldest supported PHP, as PHP-CS-Fixer asks for the project's minimum
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: composer:v2
+
+      - name: Install
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: composer.json is valid
+        run: composer validate --strict --no-check-lock
+
+      - name: Style (PER)
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
+
+      - name: PHPStan (max level)
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      # tests/fixtures/webhook-cases.json must be what the server's own check
+      # answers today
+      - name: The webhook cases still match the server
+        working-directory: .
+        run: |
+          node --experimental-strip-types sdks/php/tests/fixtures/webhook-cases.ts > "$RUNNER_TEMP/webhook-cases.json"
+          diff -u sdks/php/tests/fixtures/webhook-cases.json "$RUNNER_TEMP/webhook-cases.json"
+
+  test:
+    name: Tests (PHP ${{ matrix.php }}, ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest and newest branches on php.net's supported versions page;
+        # "php" in sdks/php/composer.json is the older
+        php: ["8.3", "8.6"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      # No lock file: each PHP gets the newest dependencies it can run
+      - name: Install
+        run: composer update --no-interaction --no-progress --prefer-dist
+
+      - name: Test
+        run: vendor/bin/phpunit
+
+  release:
+    name: Release to the qrdxinc/qrdx-php mirror
+    if: startsWith(github.ref, 'refs/tags/php-v')
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DEPLOY_KEY: ${{ secrets.QRDX_PHP_MIRROR_DEPLOY_KEY }}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Skip without the deploy key
+        if: env.DEPLOY_KEY == ''
+        run: |
+          echo "::warning title=PHP release skipped::The QRDX_PHP_MIRROR_DEPLOY_KEY secret isn't set, so $GITHUB_REF_NAME wasn't pushed to qrdxinc/qrdx-php. Add the mirror's deploy key (with write access) as that secret, then re-run this job."
+
+      - name: Checkout
+        if: env.DEPLOY_KEY != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The split needs the whole history
+          fetch-depth: 0
+
+      - name: The tag matches Client::VERSION and the changelog
+        if: env.DEPLOY_KEY != ''
+        run: |
+          version=$(sed -n "s/^    public const VERSION = '\(.*\)';$/\1/p" sdks/php/src/Client.php)
+          if [ "php-v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match VERSION $version in sdks/php/src/Client.php" >&2
+            exit 1
+          fi
+          if ! grep -qx "## $version" sdks/php/CHANGELOG.md; then
+            echo "sdks/php/CHANGELOG.md has no '## $version' section" >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      # The same commits split the same way every time, so each release
+      # fast-forwards the mirror's main
+      - name: Split sdks/php into its own history
+        if: env.DEPLOY_KEY != ''
+        run: |
+          split=$(git subtree split --quiet --prefix=sdks/php HEAD)
+          echo "SPLIT=$split" >> "$GITHUB_ENV"
+
+      - name: Push to the mirror
+        if: env.DEPLOY_KEY != ''
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/qrdx-php-mirror
+          chmod 600 ~/.ssh/qrdx-php-mirror
+          curl -fsSL https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/qrdx-php-mirror -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git push git@github.com:qrdxinc/qrdx-php.git "$SPLIT:refs/heads/main" "$SPLIT:refs/tags/v$VERSION"
+          echo "Pushed $SPLIT to qrdxinc/qrdx-php as main and v$VERSION"

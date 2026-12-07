@@ -24,6 +24,23 @@
       "dependsOn": ["build"],
       "outputs": []
     },
+    "@qrdx/api#test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/app/public/openapi.json",
+        "$TURBO_ROOT$/apps/app/lib/events/signature.ts"
+      ],
+      "outputs": []
+    },
+    "@qrdx/api#typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/app/lib/events/signature.ts"
+      ],
+      "outputs": []
+    },
     "app#test": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/docs/content/**"],

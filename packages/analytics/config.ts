@@ -8,6 +8,7 @@
  */
 
 import { CANONICAL_HOST, CANONICAL_ORIGIN } from "@repo/config";
+import { isAutomatedBrowser } from "./automation";
 export const ANALYTICS_DEBUG_KEY = "qrdx:analytics-debug";
 
 /**
@@ -35,12 +36,16 @@ export function isAnalyticsDebug(): boolean {
   }
 }
 
-/** Analytics can run in this browser tab at all (before consent rules). */
+/**
+ * Analytics can run in this browser tab at all (before consent rules): never
+ * in a browser driven by a script (automation.ts).
+ */
 export function isAnalyticsRuntime(): boolean {
   if (typeof window === "undefined") return false;
   if (process.env.NODE_ENV !== "production" && !isAnalyticsDebug()) {
     return false;
   }
+  if (isAutomatedBrowser()) return false;
   return window.location.hostname === analyticsHostname();
 }
 
