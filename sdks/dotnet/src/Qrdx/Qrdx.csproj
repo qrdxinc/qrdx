@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net10.0: the oldest .NET Microsoft supports (LTS, to 14 Nov 2028); .NET 11 runs it too.
+         netstandard2.0: .NET Framework 4.6.2+ and Unity -->
+    <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
+    <RootNamespace>Qrdx</RootNamespace>
+    <AssemblyName>Qrdx</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <PackageId>Qrdx</PackageId>
+    <Version>0.0.1</Version>
+    <Authors>QRdx</Authors>
+    <Company>QRdx</Company>
+    <Product>QRdx</Product>
+    <Description>The QRdx REST API for .NET: dynamic QR codes, scans, webhooks, barcodes, themes and AI art, and QR images in any style through GET /qr. Async, typed, trim- and AOT-safe.</Description>
+    <Copyright>Copyright (c) 2025-2026 Ritesh Bucha and QRdx contributors</Copyright>
+    <PackageTags>qr;qrcode;qr-code;dynamic-qr;barcode;webhooks;api-client;qrdx</PackageTags>
+    <PackageProjectUrl>https://qrdx.dev/docs/developers/sdks/dotnet</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>https://github.com/qrdxinc/qrdx/blob/main/sdks/dotnet/CHANGELOG.md</PackageReleaseNotes>
+    <RepositoryUrl>https://github.com/qrdxinc/qrdx</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <!-- SourceLink (built into the SDK), symbols as a .snupkg -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <DebugType>portable</DebugType>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="Microsoft.Bcl.TimeProvider" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != 'netstandard2.0'">
+    <Compile Remove="Polyfills/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="Qrdx.Tests" />
+  </ItemGroup>
+
+</Project>
