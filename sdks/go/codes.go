@@ -55,7 +55,7 @@ func (s *CodesService) All(ctx context.Context, params *CodeListParams) iter.Seq
 // Create creates a dynamic code (POST /codes). Its ShortLink is what the QR
 // code encodes.
 func (s *CodesService) Create(ctx context.Context, code CodeInput, opts *CreateOptions) (*Code, error) {
-	return getData[Code](ctx, s.c, createRequest(code, opts))
+	return getData[Code](ctx, s.c, createRequest(code, opts, false))
 }
 
 // CreateMany creates up to 1,000 codes in one request, all or none (Pro).
@@ -63,14 +63,30 @@ func (s *CodesService) CreateMany(ctx context.Context, codes []CodeInput, opts *
 	if len(codes) == 0 {
 		return nil, fmt.Errorf("qrdx: CreateMany needs at least one code")
 	}
-	created, err := getData[[]Code](ctx, s.c, createRequest(codes, opts))
+	created, err := getData[[]Code](ctx, s.c, createRequest(codes, opts, false))
 	if err != nil {
 		return nil, err
 	}
 	return *created, nil
 }
 
-func createRequest(body any, opts *CreateOptions) *request {
+// CreateManyMinimal is [CodesService.CreateMany] with Prefer: return=minimal:
+// each code comes back as a [CodeSummary] (id, links, destination, title,
+// status, creation time) instead of a full [Code], so a large batch answers
+// faster and stays under the 4 MB a response can carry. [CodesService.Get]
+// returns a code in full.
+func (s *CodesService) CreateManyMinimal(ctx context.Context, codes []CodeInput, opts *CreateOptions) ([]CodeSummary, error) {
+	if len(codes) == 0 {
+		return nil, fmt.Errorf("qrdx: CreateManyMinimal needs at least one code")
+	}
+	created, err := getData[[]CodeSummary](ctx, s.c, createRequest(codes, opts, true))
+	if err != nil {
+		return nil, err
+	}
+	return *created, nil
+}
+
+func createRequest(body any, opts *CreateOptions, minimal bool) *request {
 	if opts == nil {
 		opts = &CreateOptions{}
 	}
@@ -83,7 +99,7 @@ func createRequest(body any, opts *CreateOptions) *request {
 	// The key makes a repeat return the first try's codes, so it's safe to retry
 	req.retrySafe = true
 	req.header.Set("Idempotency-Key", key)
-	if opts.Minimal {
+	if minimal {
 		req.header.Set("Prefer", "return=minimal")
 	}
 	return req

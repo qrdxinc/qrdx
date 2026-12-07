@@ -18,7 +18,10 @@ import {
 import { z } from "zod";
 import type { serializeArt } from "@/app/api/v1/art/_lib/art";
 import type { serializeBarcode } from "@/app/api/v1/barcodes/_lib/serialize";
-import type { serializeCode } from "@/app/api/v1/codes/_lib/api";
+import type {
+  serializeCode,
+  serializeMinimalCode,
+} from "@/app/api/v1/codes/_lib/api";
 import type { serializeHook } from "@/app/api/v1/hooks/_lib/hooks";
 import { ART_MODES } from "@/components/sections/ai-art/config";
 import { BARCODE_FORMAT_IDS } from "@/lib/barcode/request";
@@ -220,9 +223,44 @@ export const codeBatchResponseSchema = z.object({
   data: z.array(codeSchema).describe("The created codes, in request order"),
 });
 
+/** What `Prefer: return=minimal` answers instead of a Code (serializeMinimalCode). */
+export const codeSummarySchema = named(
+  "CodeSummary",
+  codeSchema.pick({
+    id: true,
+    slug: true,
+    shortLink: true,
+    defaultShortLink: true,
+    nfcLink: true,
+    destinationUrl: true,
+    title: true,
+    status: true,
+    createdAt: true,
+  }),
+  "A created code as `POST /codes` returns it with `Prefer: return=minimal`: its id, links, destination, title, status and creation time. It has none of a `Code`'s other fields (no `style`, `scanCount` or `updatedAt`); `GET /codes/{id}` returns the full code",
+);
+
+// A full Code has every CodeSummary field too, so a Code answer matches the
+// minimal branches as well: anyOf, not oneOf (exactly one would refuse it).
 export const codeCreateResponseSchema = z.union([
-  codeResponseSchema,
-  codeBatchResponseSchema,
+  codeResponseSchema.describe("One code was sent: the created code"),
+  codeBatchResponseSchema.describe(
+    "An array was sent: the created codes, in request order",
+  ),
+  z
+    .object({ data: codeSummarySchema })
+    .describe(
+      "One code was sent with `Prefer: return=minimal`: the created code's summary",
+    ),
+  z
+    .object({
+      data: z
+        .array(codeSummarySchema)
+        .describe("The created codes' summaries, in request order"),
+    })
+    .describe(
+      "An array was sent with `Prefer: return=minimal`: a summary of each created code",
+    ),
 ]);
 
 export const codeDeletedResponseSchema = z.object({
@@ -791,6 +829,10 @@ const _codeMatches: Equals<
   z.output<typeof codeSchema>,
   ReturnType<typeof serializeCode>
 > = true;
+const _codeSummaryMatches: Equals<
+  z.output<typeof codeSummarySchema>,
+  ReturnType<typeof serializeMinimalCode>
+> = true;
 const _hookMatches: Equals<
   z.output<typeof hookSchema>,
   ReturnType<typeof serializeHook>
@@ -827,6 +869,7 @@ void [
   _artMatches,
   _preciseLocationsMatches,
   _codeMatches,
+  _codeSummaryMatches,
   _hookMatches,
   _scanAnalyticsMatches,
   _scanEventMatches,

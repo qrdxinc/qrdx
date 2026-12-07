@@ -32,7 +32,7 @@ The services follow the API's tags:
 
 | | |
 | --- | --- |
-| `$client->codes` | `list`, `all`, `create`, `createMany`, `get`, `update`, `delete`, `scans`, `scanEvents` |
+| `$client->codes` | `list`, `all`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `scanEvents` |
 | `$client->aliases` | `list`, `add`, `delete` |
 | `$client->conversions` | `create` |
 | `$client->hooks` | `list`, `create`, `get`, `delete`, `samples` |
@@ -43,6 +43,8 @@ The services follow the API's tags:
 | `$client` | `render`, `me` |
 
 Arguments are named, with the API's own names (`destinationUrl`, `domainId`). Answers are readonly objects (`Qrdx\Model\Code`, `Barcode`, `ScanAnalytics`…) with typed properties; dates are `DateTimeImmutable`. A design (`style`) stays an array in the API's JSON shape, the same as a saved theme's or the editor's.
+
+`$client->codes->createManyMinimal($codes)` sends `Prefer: return=minimal` and returns a `Qrdx\Model\CodeSummary` per code: `id`, `slug`, `shortLink`, `defaultShortLink`, `nfcLink`, `destinationUrl`, `title`, `status` and `createdAt`, without the design or scans. A large batch answers faster that way and stays under the 4 MB a response can carry; `codes->get()` returns a code in full.
 
 The update methods send only the arguments you pass. `null` clears a field that can be cleared (a code's title or custom domain, a barcode's title or folder):
 
@@ -82,7 +84,7 @@ try {
 
 A call that needs a key throws `MissingApiKeyException` before sending anything when the client has none. A request that got no answer throws `ConnectionException`, with the HTTP client's exception as `getPrevious()`.
 
-**Retries.** A 429 is retried after its `Retry-After`, unless that's longer than `maxRetryWait` (60 seconds), when the exception comes at once. A 5xx or a dropped connection is retried only where repeating is safe: reads, updates, deletes, `codes->create` and `createMany` (each call sends an `Idempotency-Key`), `aliases->add`, `conversions->create` with an `id`, `barcodes->render` and `art`. `maxRetries` (2) sets how many times.
+**Retries.** A 429 is retried after its `Retry-After`, unless that's longer than `maxRetryWait` (60 seconds), when the exception comes at once. A 5xx or a dropped connection is retried only where repeating is safe: reads, updates, deletes, `codes->create`, `createMany` and `createManyMinimal` (each call sends an `Idempotency-Key`), `aliases->add`, `conversions->create` with an `id`, `barcodes->render` and `art`. `maxRetries` (2) sets how many times.
 
 **Timeouts** belong to your HTTP client. AI art takes up to a minute and a half, so give the client a timeout of at least 90 seconds if you call `$client->art`.
 

@@ -13,7 +13,7 @@ use Qrdx\Internal\Fields;
 final readonly class Code
 {
     /**
-     * @param array<string, mixed>|null $style the design, in the API's JSON shape (null with `minimal: true`)
+     * @param array<string, mixed>|null $style the design, in the API's JSON shape (null when the code has none)
      */
     public function __construct(
         public string $id,

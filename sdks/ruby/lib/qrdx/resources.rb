@@ -68,28 +68,26 @@ module Qrdx
     # Creates a dynamic code (+POST /codes+). Its +short_link+ is what the QR code encodes.
     #
     # Each call sends an +Idempotency-Key+ (+idempotency_key+, or a new UUID), so a retry after a
-    # timeout returns the code the first try made. +minimal: true+ leaves +style+ out of the answer.
-    def create(
-      destination_url:, title: OMIT, style: OMIT, domain_id: OMIT, slug: OMIT, idempotency_key: nil, minimal: false
-    )
+    # timeout returns the code the first try made.
+    def create(destination_url:, title: OMIT, style: OMIT, domain_id: OMIT, slug: OMIT, idempotency_key: nil)
       body = fields(destinationUrl: destination_url, title:, style: style_of(style), domainId: domain_id, slug:)
       perform(
         "POST", "/codes", Parse.data(Code),
-        body:, headers: create_headers(idempotency_key, minimal), retry_safe: true
+        body:, headers: create_headers(idempotency_key, false), retry_safe: true
       )
     end
 
     # Creates up to 1,000 codes in one request, all or nothing (Pro). Each code is a Hash with the
     # fields of +create+ (+destination_url:+, +title:+, +style:+, +domain_id:+, +slug:+).
-    def create_many(codes, idempotency_key: nil, minimal: false)
-      raise ArgumentError, "create_many needs at least one code" if codes.empty?
+    def create_many(codes, idempotency_key: nil)
+      create_batch(codes, Code, idempotency_key, false)
+    end
 
-      body = codes.map { |code| code_row(code) }
-      parse = lambda do |response|
-        data = Parse.field(response, "data")
-        data.is_a?(Array) ? Parse.list_of(Code, data) : [Code.from_api(data)]
-      end
-      perform("POST", "/codes", parse, body:, headers: create_headers(idempotency_key, minimal), retry_safe: true)
+    # +create_many+ with +Prefer: return=minimal+: each code comes back as a CodeSummary (id, links,
+    # destination, title, status, creation time) instead of a full Code, so a large batch answers
+    # faster and stays under the 4 MB a response can carry. +get+ returns a code in full.
+    def create_many_minimal(codes, idempotency_key: nil)
+      create_batch(codes, CodeSummary, idempotency_key, true)
     end
 
     def get(id)
@@ -136,6 +134,17 @@ module Qrdx
     end
 
     private
+
+    def create_batch(codes, model, idempotency_key, minimal)
+      raise ArgumentError, "create_many needs at least one code" if codes.empty?
+
+      body = codes.map { |code| code_row(code) }
+      parse = lambda do |response|
+        data = Parse.field(response, "data")
+        data.is_a?(Array) ? Parse.list_of(model, data) : [model.from_api(data)]
+      end
+      perform("POST", "/codes", parse, body:, headers: create_headers(idempotency_key, minimal), retry_safe: true)
+    end
 
     def create_headers(idempotency_key, minimal)
       # A key per call, so a retry after a timeout never creates codes twice

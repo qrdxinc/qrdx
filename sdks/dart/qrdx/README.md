@@ -103,6 +103,7 @@ Future<void> main() async {
 - Errors are `QrdxApiException` subclasses by status (`QrdxValidationException`, `QrdxAuthenticationException`, `QrdxPaymentRequiredException`, `QrdxPermissionException`, `QrdxNotFoundException`, `QrdxConflictException`, `QrdxRateLimitException`, `QrdxServerException`, `QrdxRequestException`), each with the API's stable `code` (`QrdxErrorCode`), `message`, `data` and `docs`.
 - A 429 is retried after `Retry-After`; a 5xx or a dropped connection is retried with backoff when the request is safe to repeat (GET, DELETE, PATCH, and POSTs with an idempotency key). `maxRetries` (2) sets how many times.
 - `baseUrl` points the client at a self-hosted QRdx (`https://<host>/api/v1`).
+- `createCodes` creates up to 1,000 codes in one request and returns each in full. `createCodesMinimal` sends `Prefer: return=minimal` and returns a `QrdxCodeSummary` per code instead: `id`, `slug`, `shortLink`, `defaultShortLink`, `nfcLink`, `destinationUrl`, `title`, `status` and `createdAt`, without the design or scans. A large batch answers faster that way and stays under the 4 MB a response can carry.
 
 `render` draws any design, every tier included, through `GET /qr`, which needs no key:
 

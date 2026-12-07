@@ -7,6 +7,7 @@ module QrdxTest
   MODEL_SCHEMAS = {
     Qrdx::CodeDomain => "#{SCHEMAS}/Code/properties/domain",
     Qrdx::Code => "#{SCHEMAS}/Code",
+    Qrdx::CodeSummary => "#{SCHEMAS}/CodeSummary",
     Qrdx::Deleted => "#/paths/~1barcodes~1{id}/delete/responses/200/content/application~1json/schema/properties/data",
     Qrdx::ScanSeriesPoint => "#{SCHEMAS}/ScanAnalytics/properties/series/items",
     Qrdx::ScanCount => "#{SCHEMAS}/ScanAnalytics/properties/countries/items",

@@ -27,6 +27,7 @@ final class SchemaCoverageTest extends TestCase
 
         return [
             'Code' => [Model\Code::class, '#/components/schemas/Code', []],
+            'CodeSummary' => [Model\CodeSummary::class, '#/components/schemas/CodeSummary', []],
             'CodeDomain' => [Model\CodeDomain::class, '#/components/schemas/Code/properties/domain/anyOf/0', []],
             'Barcode' => [Model\Barcode::class, '#/components/schemas/Barcode', []],
             'BarcodeOptions' => [Model\BarcodeOptions::class, '#/components/schemas/BarcodeOptions', []],
@@ -86,7 +87,8 @@ final class SchemaCoverageTest extends TestCase
             'getQrImage' => ['getQrImage', static fn(Client $c) => $c->render('x', $style, 'png', 512, 'frame:wifi-card', 'banner-bottom', 'Scan me', 'wifi', 'abcdefghij0123456789'), ['fg', 'bg', 'eyeColor', 'dotColor', 'body', 'eye', 'dot', 'level', 'margin']],
             'listCommunityItems' => ['listCommunityItems', static fn(Client $c) => $c->community->list('frame', 'wifi', 'cafe', 10, 0), []],
             'listCodes' => ['listCodes', static fn(Client $c) => $c->codes->list('all', 'menu', 10, 0), []],
-            'createCodes' => ['createCodes', static fn(Client $c) => $c->codes->create('https://example.com', 'Menu', $style, 'dom_1', 'menu', 'key-1', true), []],
+            // Prefer is createManyMinimal()'s (OperationsTest::testCreateManyMinimal)
+            'createCodes' => ['createCodes', static fn(Client $c) => $c->codes->create('https://example.com', 'Menu', $style, 'dom_1', 'menu', 'key-1'), ['Prefer']],
             'updateCode' => ['updateCode', static fn(Client $c) => $c->codes->update('c1', 'https://example.com', 'Menu', $style, 'dom_1', 'menu', false, 'page', 'page_1', ['type' => 'links'], true), []],
             'getCodeScans' => ['getCodeScans', static fn(Client $c) => $c->codes->scans('c1', '30d', 10, '2026-01-12T17:00:00.000Z'), []],
             'addCodeAlias' => ['addCodeAlias', static fn(Client $c) => $c->aliases->add('c1', '/r/abc'), []],

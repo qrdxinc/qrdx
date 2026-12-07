@@ -1,4 +1,4 @@
-using System.Net;
+using System.Globalization;
 using System.Text.Json.Nodes;
 using Qrdx.Tests.Support;
 
@@ -7,6 +7,9 @@ namespace Qrdx.Tests;
 /// <summary>Every operation in apps/app/public/openapi.json, called through the client against the mock.</summary>
 public sealed class OperationsTests
 {
+    // The 9 fields of a Prefer: return=minimal answer, in ordinal order
+    private static readonly string[] SummaryFields = ["createdAt", "defaultShortLink", "destinationUrl", "id", "nfcLink", "shortLink", "slug", "status", "title"];
+
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
@@ -107,17 +110,20 @@ public sealed class OperationsTests
     [Fact]
     public async Task Create_many_minimal_asks_for_minimal_answers_and_reads_them()
     {
+        // The mock answers with the document's severalMinimal example: what the server's
+        // serializeMinimalCode writes, no style, scans or update time
         var mock = new MockApi();
-        // What the server's serializeMinimalCode writes: no style, scans or update time
-        mock.Enqueue(HttpStatusCode.Created, """
-            {"data":[{"id":"c1","slug":"abc","shortLink":"https://qrdx.dev/q/abc","defaultShortLink":"https://qrdx.dev/q/abc","nfcLink":"https://qrdx.dev/q/abc?nfc","destinationUrl":"https://example.com/a","title":null,"status":"active","createdAt":"2026-12-07T10:00:00.000Z"}]}
-            """);
         using var client = MockApi.Client(mock);
 
         var codes = await client.Codes.CreateManyMinimalAsync([new CodeInput { DestinationUrl = "https://example.com/a" }], cancellationToken: Ct);
 
+        var example = OpenApi.Document.At("/paths/~1codes/post/responses/201/content/application~1json/examples/severalMinimal/value/data/0");
+        Assert.Equal(SummaryFields, example.EnumerateObject().Select(property => property.Name).OrderBy(name => name, StringComparer.Ordinal));
         var code = Assert.Single(codes);
-        Assert.Equal("https://qrdx.dev/q/abc?nfc", code.NfcLink);
+        Assert.IsType<CodeSummary>(code);
+        Assert.Equal(example.GetProperty("id").GetString(), code.Id);
+        Assert.Equal(example.GetProperty("nfcLink").GetString(), code.NfcLink);
+        Assert.Equal(DateTimeOffset.Parse(example.GetProperty("createdAt").GetString()!, CultureInfo.InvariantCulture), code.CreatedAt);
         Assert.Equal(CodeStatus.Active, code.Status);
         Assert.Equal("return=minimal", Assert.Single(mock.Requests).Header("Prefer"));
     }

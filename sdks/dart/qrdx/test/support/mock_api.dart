@@ -136,8 +136,13 @@ MockClient mockApi(List<Recorded> log, {String basePath = '/v1'}) {
     final examples = (media['examples'] as Map?)?.cast<String, Object?>();
     if (example == null && examples != null) {
       var key = examples.keys.first;
-      if (op.id == 'createCodes' && body is List) {
-        key = 'several';
+      if (op.id == 'createCodes') {
+        // A list answers with "several"; Prefer: return=minimal with the
+        // CodeSummary examples, "oneMinimal" and "severalMinimal"
+        key = body is List ? 'several' : 'one';
+        if (request.headers['prefer']?.contains('return=minimal') == true) {
+          key = '${key}Minimal';
+        }
       }
       example = (examples[key]! as Map)['value'];
     }

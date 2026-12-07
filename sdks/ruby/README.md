@@ -31,7 +31,7 @@ The resources follow the API's tags. Arguments are keywords in snake_case; ids a
 
 | | |
 | --- | --- |
-| `client.codes` | `list`, `each`, `create`, `create_many`, `get`, `update`, `delete`, `scans`, `each_scan_event` |
+| `client.codes` | `list`, `each`, `create`, `create_many`, `create_many_minimal`, `get`, `update`, `delete`, `scans`, `each_scan_event` |
 | `client.aliases` | `list`, `add`, `delete` |
 | `client.conversions` | `create` |
 | `client.hooks` | `list`, `create`, `get`, `delete`, `samples` |
@@ -42,6 +42,8 @@ The resources follow the API's tags. Arguments are keywords in snake_case; ids a
 | `client` | `render`, `me` |
 
 In `update` calls, only the keywords you pass are sent, and `nil` clears a field the API lets you clear (`client.codes.update(id, title: nil)`).
+
+`client.codes.create_many_minimal(codes)` sends `Prefer: return=minimal` and returns a `Qrdx::CodeSummary` per code: `id`, `slug`, `short_link`, `default_short_link`, `nfc_link`, `destination_url`, `title`, `status` and `created_at`, without the design or scans. A large batch answers faster that way and stays under the 4 MB a response can carry; `codes.get` returns a code in full.
 
 ### Answers
 
@@ -65,7 +67,7 @@ end
 
 `BadRequestError` (400), `AuthenticationError` (401), `PaymentRequiredError` (402), `PermissionDeniedError` (403), `NotFoundError` (404), `ConflictError` (409), `PayloadTooLargeError` (413), `UnsupportedMediaTypeError` (415), `UnprocessableEntityError` (422), `RateLimitError` (429) and `InternalServerError` (any 5xx). A call that needs a key raises `Qrdx::MissingAPIKeyError` before sending anything when the client has none. A request that got no answer raises `Qrdx::ConnectionError`, whose `cause` is the network error. Every error is a `Qrdx::Error`.
 
-Retries: a 429 is retried after its `Retry-After`, unless that's longer than `max_retry_wait`, when the error is raised at once. A 5xx or a dropped connection is retried only where repeating is safe: reads, updates, deletes, `codes.create` and `create_many` (each call sends an `Idempotency-Key`), `aliases.add`, `conversions.create` with an `id:`, `barcodes.render(method: :post)` and `art`.
+Retries: a 429 is retried after its `Retry-After`, unless that's longer than `max_retry_wait`, when the error is raised at once. A 5xx or a dropped connection is retried only where repeating is safe: reads, updates, deletes, `codes.create`, `create_many` and `create_many_minimal` (each call sends an `Idempotency-Key`), `aliases.add`, `conversions.create` with an `id:`, `barcodes.render(method: :post)` and `art`.
 
 ## Lists
 

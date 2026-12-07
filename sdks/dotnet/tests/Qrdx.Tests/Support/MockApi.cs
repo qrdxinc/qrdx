@@ -381,7 +381,8 @@ internal sealed class MockApi : HttpMessageHandler
 
         var name = operation.Id switch
         {
-            "createCodes" => request.Json is JsonArray ? "several" : "one",
+            // Prefer: return=minimal answers with a CodeSummary example
+            "createCodes" => (request.Json is JsonArray ? "several" : "one") + (request.Header("Prefer") == "return=minimal" ? "Minimal" : ""),
             "getHookSamples" => request.QueryValue("event"),
             "deleteBarcode" => "trashed",
             _ => null,

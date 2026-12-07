@@ -51,7 +51,7 @@ export const createCodesHeadersSchema = z.object({
     .literal("return=minimal")
     .optional()
     .describe(
-      "Send `return=minimal` to get each created code without its `style` (id, slug, links, destination, title, status, createdAt): smaller responses for large batches.",
+      "Send `return=minimal` to get each created code as a `CodeSummary` (id, slug, links, destination, title, status, createdAt) instead of a full `Code`: smaller responses for large batches.",
     ),
 });
 

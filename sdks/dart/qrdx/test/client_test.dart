@@ -59,9 +59,10 @@ void main() {
     final batch = await client.createCodes(const [
       QrdxCodeInput(destinationUrl: 'https://example.com/a'),
       QrdxCodeInput(destinationUrl: 'https://example.com/b', title: 'B'),
-    ], minimal: true);
+    ]);
     expect(batch, isNotEmpty);
-    expect(log.last.request.headers['Prefer'], 'return=minimal');
+    expect(batch.first.scanCount, isA<int>());
+    expect(log.last.request.headers['Prefer'], isNull);
     expect(log.last.body, isA<List<Object?>>());
 
     final code = await client.getCode(created.id);
@@ -155,6 +156,47 @@ void main() {
       expect(r.request.headers['Authorization'], 'Bearer $fakeKey');
       expect(r.request.headers['User-Agent'], 'qrdx-dart/$qrdxPackageVersion');
     }
+  });
+
+  test('createCodesMinimal reads the 9-field minimal answer as summaries',
+      () async {
+    final summaries = await client.createCodesMinimal(
+        const [QrdxCodeInput(destinationUrl: 'https://example.com/a')],
+        idempotencyKey: 'batch-2');
+    expect(log.last.request.headers['Prefer'], 'return=minimal');
+    expect(log.last.request.headers['Idempotency-Key'], 'batch-2');
+    expect(log.last.body, isA<List<Object?>>());
+
+    // The mock answers with the document's severalMinimal example: exactly
+    // CodeSummary's fields, which are the 9 the server writes.
+    final schema = ((openApi['components']! as Map)['schemas']!
+        as Map)['CodeSummary']! as Map;
+    final fields = [
+      'createdAt',
+      'defaultShortLink',
+      'destinationUrl',
+      'id',
+      'nfcLink',
+      'shortLink',
+      'slug',
+      'status',
+      'title',
+    ];
+    expect(((schema['properties']! as Map).keys.toList()..sort()), fields);
+    final summary = summaries.single;
+    expect(summary, isA<QrdxCodeSummary>());
+    expect(summary, isNot(isA<QrdxDynamicCode>()));
+    expect(summary.json.keys.toList()..sort(), fields);
+    // Every getter reads a field the answer has
+    expect(summary.id, isNotEmpty);
+    expect(summary.slug, isNotEmpty);
+    expect(summary.shortLink, startsWith('https://'));
+    expect(summary.defaultShortLink, anyOf(isNull, startsWith('https://')));
+    expect(summary.nfcLink, endsWith('?nfc'));
+    expect(summary.destinationUrl, startsWith('https://'));
+    expect(summary.title, anyOf(isNull, isA<String>()));
+    expect(summary.status, 'active');
+    expect(summary.createdAt.isUtc, isTrue);
   });
 
   test('pages through every code', () async {

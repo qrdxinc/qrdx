@@ -17,6 +17,7 @@ public sealed class ModelsTests
     public static readonly TheoryData<string, string, string, string> Shapes = new()
     {
         { nameof(Code), Schemas + "Code", "", "" },
+        { nameof(CodeSummary), Schemas + "CodeSummary", "", "" },
         { nameof(CodeDomain), Schemas + "Code/properties/domain/anyOf/0", "", "" },
         { nameof(Style), Schemas + "Style", "logoIcon logoFileId", "" },
         { nameof(Frame), Schemas + "Style/properties/frame/oneOf/1", "", "" },
@@ -214,6 +215,12 @@ public sealed class ModelsTests
     public void Each_example_reads_into_its_model_and_writes_back_the_same(string location, string model)
     {
         var example = Document.At(location);
+        if (model.StartsWith(DataOf, StringComparison.Ordinal))
+        {
+            example = example.GetProperty("data");
+            model = model.Substring(DataOf.Length);
+        }
+
         var info = QrdxJsonContext.Default.Options.GetTypeInfo(ModelType(model));
 
         var read = JsonSerializer.Deserialize(example.GetRawText(), info);
@@ -341,6 +348,10 @@ public sealed class ModelsTests
         Assert.ThrowsAny<JsonException>(() => JsonSerializer.Deserialize("""{"data":{"id":"x","email":"e@example.com","image":null}}""", QrdxJsonContext.Default.DataEnvelopeProfile));
     }
 
+    // No call asks for one code with Prefer: return=minimal (CreateManyMinimalAsync takes a
+    // list), so that example's data is read as the CodeSummary it holds
+    private const string DataOf = "data of ";
+
     private static IEnumerable<(string Pointer, string Model)> ExampleTypes()
     {
         const string Json = "/content/application~1json/examples/";
@@ -354,6 +365,8 @@ public sealed class ModelsTests
         yield return (Request("~1codes", "post", "several"), "IReadOnlyList`1:CodeInput");
         yield return (Response("~1codes", "post", "201", "one"), "DataEnvelope`1:Code");
         yield return (Response("~1codes", "post", "201", "several"), "DataEnvelope`1:IReadOnlyList`1:Code");
+        yield return (Response("~1codes", "post", "201", "oneMinimal"), DataOf + nameof(CodeSummary));
+        yield return (Response("~1codes", "post", "201", "severalMinimal"), "DataEnvelope`1:IReadOnlyList`1:CodeSummary");
         yield return (Response("~1codes~1{id}", "get", "200", "code"), "DataEnvelope`1:Code");
         foreach (var example in CodeUpdateExamples)
         {
