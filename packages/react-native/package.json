@@ -1,6 +1,6 @@
 {
   "name": "@qrdx/react-native",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "QR codes for React Native and Expo: QRdx's engine drawn with react-native-svg, with every dot, eye, gradient, logo and frame style, and PNG export",
   "keywords": [
     "qr-code",
