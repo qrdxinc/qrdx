@@ -20,11 +20,11 @@ The React Native package lives in `packages/react-native` instead, because it ru
 | PHP | `qrdx/qrdx` on Packagist | API only | Built in `sdks/php` (0.0.1), not published |
 | Ruby | `qrdx` on RubyGems | API only | Built in `sdks/ruby` (0.0.1), not published |
 | Java and Kotlin (JVM) | `dev.qrdx:qrdx` on Maven Central | API only | Built in `sdks/jvm` (0.0.1), not published |
-| .NET | `Qrdx` on NuGet | API only | Planned |
+| .NET | `Qrdx` on NuGet | API only | Built in `sdks/dotnet` (0.0.1), not published |
 | Swift (SwiftUI) | `Qrdx` (Swift Package Manager) | T1, then T2 | Planned |
 | Kotlin (Jetpack Compose) | `dev.qrdx` on Maven Central | T1, then T2 | Planned |
 
-Two are published so far: the React Native package (`@qrdx/react-native` 0.0.1 on npm) and the Go client (`qrdx.dev/go` v0.0.1). The TypeScript API client, the Python, Dart, Flutter, PHP, Ruby and JVM SDKs and the conformance corpus in `sdks/conformance` are in this repository but not published yet; the rest are planned.
+Two are published so far: the React Native package (`@qrdx/react-native` 0.0.1 on npm) and the Go client (`qrdx.dev/go` v0.0.1). The TypeScript API client, the Python, Dart, Flutter, PHP, Ruby, JVM and .NET SDKs and the conformance corpus in `sdks/conformance` are in this repository but not published yet; the rest are planned.
 
 ## Parity tiers
 
