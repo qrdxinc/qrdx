@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Qrdx/Qrdx.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Qrdx.Tests/Qrdx.Tests.csproj" />
+  </Folder>
+</Solution>

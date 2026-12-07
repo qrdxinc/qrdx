@@ -1,0 +1,234 @@
+name: SDK .NET
+
+# The .NET SDK (sdks/dotnet, `Qrdx` on NuGet): dotnet format and the analyzers,
+# then the tests on every target framework it ships. net10.0 runs on .NET 10
+# and 11; the netstandard2.0 build runs on .NET 10 and 11 on Linux and on .NET
+# Framework on Windows. The tests mock the API from apps/app/public/openapi.json
+# and replay webhook cases computed with the server's check
+# (apps/app/lib/events/signature.ts), so a change to either runs them too. It
+# runs outside turbo and the pre-push hook.
+#
+# A tag dotnet-v<version> (<Version> in sdks/dotnet/src/Qrdx/Qrdx.csproj) is a
+# release: the release job checks the tag matches the version and the
+# changelog, then pushes the package to NuGet with trusted publishing (OIDC,
+# NuGet/login), in the environment `nuget`. NuGet/login needs the nuget.org
+# profile name in the NUGET_USER secret; without it the job warns and skips.
+# Releasing is the owner's step: nothing else pushes that tag.
+on:
+  pull_request:
+    paths:
+      - sdks/dotnet/**
+      - apps/app/public/openapi.json
+      - apps/app/lib/events/signature.ts
+      - .github/workflows/sdk-dotnet.yml
+  push:
+    branches:
+      - main
+      - staging
+    paths:
+      - sdks/dotnet/**
+      - apps/app/public/openapi.json
+      - apps/app/lib/events/signature.ts
+      - .github/workflows/sdk-dotnet.yml
+    # Path filters don't apply to tag pushes
+    tags:
+      - dotnet-v*
+  workflow_dispatch:
+
+concurrency:
+  group: sdk-dotnet-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+defaults:
+  run:
+    shell: bash
+    working-directory: sdks/dotnet
+
+jobs:
+  lint:
+    name: Format, analyzers and webhook cases
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      # Warnings are errors, with the latest recommended analyzers and the code style
+      - name: Build
+        run: dotnet build Qrdx.slnx -c Release
+
+      - name: Format
+        run: dotnet format Qrdx.slnx --verify-no-changes --no-restore
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      # Fixtures/webhook-cases.json must be what the server's own check answers today
+      - name: The webhook cases still match the server
+        working-directory: .
+        run: |
+          node --experimental-strip-types sdks/dotnet/tests/Qrdx.Tests/Fixtures/webhook-cases.ts > "$RUNNER_TEMP/webhook-cases.json"
+          diff -u sdks/dotnet/tests/Qrdx.Tests/Fixtures/webhook-cases.json "$RUNNER_TEMP/webhook-cases.json"
+
+  test:
+    name: Tests (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: net10.0 on .NET 10 and 11, ubuntu-latest
+            os: ubuntu-latest
+            args: ""
+          - name: netstandard2.0 on .NET 10 and 11, ubuntu-latest
+            os: ubuntu-latest
+            args: -p:QrdxTargetFrameworks=netstandard2.0
+          - name: netstandard2.0 on .NET Framework 4.7.2+, windows-latest
+            os: windows-latest
+            args: -f net472
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Test
+        run: dotnet test --project tests/Qrdx.Tests/Qrdx.Tests.csproj -c Release ${{ matrix.args }}
+
+  package:
+    name: Pack, install and publish with Native AOT
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+
+      - name: Pack
+        run: dotnet pack src/Qrdx/Qrdx.csproj -c Release -o "$RUNNER_TEMP/packages"
+
+      # A console app outside the repository installs the package from the folder, then is published
+      # with Native AOT: a trimming or AOT warning fails it
+      - name: Install and publish
+        working-directory: ${{ runner.temp }}
+        run: |
+          dotnet new console -o install-check --framework net10.0
+          cd install-check
+          dotnet add package Qrdx --version "$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' "$GITHUB_WORKSPACE/sdks/dotnet/src/Qrdx/Qrdx.csproj")" --source "$RUNNER_TEMP/packages"
+          cat > Program.cs <<'EOF'
+          using System.Net;
+          using System.Text;
+          using Qrdx;
+
+          using var client = new QrdxClient(new QrdxClientOptions { ApiKey = "qrdx_test_key", HttpClient = new HttpClient(new Svg()) });
+          var image = await client.RenderAsync("https://qrdx.dev", new RenderOptions { Style = new Style { FgColor = "#1d4ed8" } });
+          Console.WriteLine($"Qrdx {QrdxClient.Version} rendered {image.Bytes.Length} bytes of {image.ContentType}");
+          var header = QrdxWebhook.Sign("{}", "whsec_test");
+          Console.WriteLine($"webhook check: {QrdxWebhook.TryVerify("{}", header, "whsec_test")}");
+
+          sealed class Svg : HttpMessageHandler
+          {
+              protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+                  Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("<svg xmlns=\"http://www.w3.org/2000/svg\"/>", Encoding.UTF8, "image/svg+xml") });
+          }
+          EOF
+          dotnet publish -c Release -r linux-x64 -p:PublishAot=true -p:TrimmerSingleWarn=false -p:TreatWarningsAsErrors=true -o out
+          ./out/install-check
+
+      - name: Keep the package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qrdx-dotnet-package
+          path: ${{ runner.temp }}/packages
+          if-no-files-found: error
+
+  release:
+    name: Publish to NuGet
+    if: startsWith(github.ref, 'refs/tags/dotnet-v')
+    needs: [lint, test, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NUGET_USER: ${{ secrets.NUGET_USER }}
+    steps:
+      - name: Skip without the NuGet user
+        if: env.NUGET_USER == ''
+        working-directory: .
+        run: |
+          echo "::warning title=.NET release skipped::The NUGET_USER secret (the nuget.org profile name that owns the trusted publishing policy) isn't set, so $GITHUB_REF_NAME wasn't pushed to NuGet. Add it, then re-run this job."
+
+      - name: Checkout
+        if: env.NUGET_USER != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: The tag matches the version and the changelog
+        if: env.NUGET_USER != ''
+        run: |
+          version=$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' src/Qrdx/Qrdx.csproj)
+          if [ "dotnet-v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match <Version>$version</Version> in sdks/dotnet/src/Qrdx/Qrdx.csproj" >&2
+            exit 1
+          fi
+          if ! grep -qx "## $version" CHANGELOG.md; then
+            echo "sdks/dotnet/CHANGELOG.md has no '## $version' section" >&2
+            exit 1
+          fi
+
+      - name: Get the package
+        if: env.NUGET_USER != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: qrdx-dotnet-package
+          path: ${{ runner.temp }}/packages
+
+      - name: Setup .NET
+        if: env.NUGET_USER != ''
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+
+      # Exchanges the job's OIDC token for an API key that lasts an hour
+      - name: NuGet credentials (trusted publishing)
+        if: env.NUGET_USER != ''
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      # The .snupkg next to the .nupkg goes to NuGet's symbol server with it
+      - name: Publish
+        if: env.NUGET_USER != ''
+        working-directory: ${{ runner.temp }}/packages
+        run: dotnet nuget push "*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
