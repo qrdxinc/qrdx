@@ -70,9 +70,11 @@ internal static class JsonAssert
             return leftFlag == rightFlag;
         }
 
-        return decimal.TryParse(expected.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var leftNumber)
-            && decimal.TryParse(actual.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var rightNumber)
-            && leftNumber == rightNumber;
+        // As doubles, as the API (JavaScript) reads them: System.Text.Json on .NET Framework writes 0.35
+        // as 0.34999999999999998, the same double
+        return double.TryParse(expected.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var leftNumber)
+            && double.TryParse(actual.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var rightNumber)
+            && leftNumber.Equals(rightNumber);
     }
 
     private static bool IsDate(string text, out DateTimeOffset value)

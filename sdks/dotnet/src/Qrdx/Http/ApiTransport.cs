@@ -160,10 +160,11 @@ internal sealed class ApiTransport
 #if NET
         var body = await answer.Content.ReadAsByteArrayAsync(deadline.Token).ConfigureAwait(false);
 #else
-        var body = await answer.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+        // On .NET Framework an answer with no body (a 204 from a custom handler, say) can have no Content
+        var body = answer.Content is null ? Array.Empty<byte>() : await answer.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
         deadline.Token.ThrowIfCancellationRequested();
 #endif
-        return new ApiResponse(answer.StatusCode, answer.ReasonPhrase, body, answer.Content.Headers.ContentType?.MediaType, HeadersOf(answer));
+        return new ApiResponse(answer.StatusCode, answer.ReasonPhrase, body, answer.Content?.Headers.ContentType?.MediaType, HeadersOf(answer));
     }
 
     /// <summary>How long to wait before the next attempt, or null to stop.</summary>
@@ -280,7 +281,8 @@ internal sealed class ApiTransport
     private static Dictionary<string, string> HeadersOf(HttpResponseMessage answer)
     {
         var headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var header in answer.Headers.Concat(answer.Content.Headers))
+        var contentHeaders = answer.Content?.Headers ?? Enumerable.Empty<KeyValuePair<string, IEnumerable<string>>>();
+        foreach (var header in answer.Headers.Concat(contentHeaders))
         {
             headers[header.Key] = string.Join(", ", header.Value);
         }
