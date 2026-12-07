@@ -1,6 +1,6 @@
 name: qrdx_flutter
 description: A Flutter widget that draws QR codes in QRdx's styles with CustomPainter, with dot and eye shapes, gradients, logos and PNG export.
-version: 0.0.1
+version: 0.0.2
 homepage: https://qrdx.dev
 repository: https://github.com/qrdxinc/qrdx/tree/main/sdks/dart/qrdx_flutter
 issue_tracker: https://github.com/qrdxinc/qrdx/issues
