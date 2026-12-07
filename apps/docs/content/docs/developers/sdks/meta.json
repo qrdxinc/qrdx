@@ -3,5 +3,5 @@
   "title": "SDKs",
   "description": "QRdx in other languages",
   "icon": "Code",
-  "pages": ["python", "dart", "flutter", "go"]
+  "pages": ["typescript", "python", "dart", "flutter", "go"]
 }
