@@ -441,6 +441,50 @@ describe("Umami", () => {
   });
 });
 
+describe("trackOncePerPageview", () => {
+  /** The events Umami got, by name. */
+  const sentNames = (umami: { track: ReturnType<typeof vi.fn> }) =>
+    umami.track.mock.calls.map(([build]) =>
+      String((build as (props: object) => { name?: string })({}).name),
+    );
+
+  it("sends an offer once per page view, however often it renders", async () => {
+    const { umami } = installBrowser();
+    const a = await load({ NEXT_PUBLIC_UMAMI_WEBSITE_ID: "site-1" });
+    a.trackOncePerPageview("pro_preview_offer_shown", { source: "home_card" });
+    a.trackOncePerPageview("pro_preview_offer_shown", { source: "home_card" });
+    // Another place on the same page counts on its own.
+    a.trackOncePerPageview("pro_preview_offer_shown", {
+      source: "inline_limit",
+    });
+    expect(sentNames(umami)).toEqual([
+      "pro_preview_offer_shown",
+      "pro_preview_offer_shown",
+    ]);
+  });
+
+  it("sends it again on the next page view, and back on the first", async () => {
+    const { win, umami } = installBrowser({ path: "/dashboard/acme" });
+    const a = await load({ NEXT_PUBLIC_UMAMI_WEBSITE_ID: "site-1" });
+    const shown = () =>
+      a.trackOncePerPageview("pro_preview_offer_shown", {
+        source: "home_card",
+      });
+    shown();
+    // An App Router navigation: the pathname changes, then (or before) the
+    // pageview.
+    win.location.pathname = "/dashboard/acme/codes";
+    a.trackPageview();
+    win.location.pathname = "/dashboard/acme";
+    shown();
+    a.trackPageview();
+    shown();
+    expect(
+      sentNames(umami).filter((name) => name === "pro_preview_offer_shown"),
+    ).toHaveLength(2);
+  });
+});
+
 describe("server events", () => {
   it("are anonymous without consent and named with it", async () => {
     vi.resetModules();

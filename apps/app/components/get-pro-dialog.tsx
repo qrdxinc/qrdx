@@ -26,12 +26,22 @@ import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { GridLines } from "@/components/fx";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { buildUpgradeHighlights } from "@/components/sections/pricing/upgrade-highlights";
+import {
+  type BusinessHighlight,
+  buildUpgradeHighlights,
+  type ProHighlight,
+} from "@/components/sections/pricing/upgrade-highlights";
 import { pricingHref } from "@/lib/checkout-surface";
 import { easterEggUrl } from "@/lib/easter-eggs";
 import { useSubscription } from "@/lib/hooks/use-subscription";
 import { PAID_PLANS, type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import type { UpgradePayer } from "@/store/get-pro-dialog-store";
+
+/** A plan list line; `example` is shown under it in small type. */
+interface Feature {
+  text: string;
+  example?: string;
+}
 
 interface GetProDialogProps {
   isOpen: boolean;
@@ -56,15 +66,47 @@ export function GetProDialog({
 }: GetProDialogProps) {
   const t = useTranslations("nav.getProDialog");
   // Headline features; nothing this deployment can't offer (custom domains,
-  // and the ee/ features without a licence key).
+  // scan emails, AI art, and the ee/ features without a licence key).
   // The plans page and the guarantee only where the plans are sold and
   // /pricing is here (not qrdx.dev's, on a self-hosted copy).
   const { has, showsPricing } = useAvailability();
-  const features = buildUpgradeHighlights({
+  const highlights = buildUpgradeHighlights({
     customDomains: has("customDomains"),
+    email: has("email"),
+    aiArt: has("aiArt"),
     whiteLabel: has("whiteLabel"),
     conversions: has("conversions"),
   });
+  // A line, and an example under it in small type (the back-half's short
+  // link, which would break mid-link inside the sentence).
+  const proLine = (line: ProHighlight): Feature => {
+    switch (line.key) {
+      case "customDomain":
+        return {
+          text: t("highlights.pro.customDomain", {
+            customDomains: line.customDomains,
+          }),
+        };
+      case "customSlug":
+        return { text: t("highlights.pro.customSlug"), example: line.example };
+      case "aiArt":
+        return { text: t("highlights.pro.aiArt", { aiArt: line.aiArt }) };
+      default:
+        return { text: t(`highlights.pro.${line.key}`) };
+    }
+  };
+  const businessLine = (line: BusinessHighlight): Feature => ({
+    text:
+      line.key === "domainsAndMembers"
+        ? t("highlights.business.domainsAndMembers", {
+            customDomains: line.customDomains,
+          })
+        : t(`highlights.business.${line.key}`),
+  });
+  const features: Record<PaidPlan, Feature[]> = {
+    pro: highlights.pro.map(proLine),
+    business: highlights.business.map(businessLine),
+  };
   // Checkout only for someone whose purchase lifts the plan behind the
   // gate. A member of someone else's workspace paying for Pro would leave
   // the workspace on its owners' plan, the feature still locked.
@@ -136,14 +178,22 @@ export function GetProDialog({
                     </p>
                     <ul className="space-y-2">
                       {features[tier].map((feature) => (
-                        <li className="flex items-start gap-2" key={feature}>
+                        <li
+                          className="flex items-start gap-2"
+                          key={feature.text}
+                        >
                           <Tick
                             aria-hidden
                             className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                             strokeWidth={2}
                           />
                           <span className="text-sm text-foreground/90">
-                            {feature}
+                            {feature.text}
+                            {feature.example && (
+                              <span className="text-muted-foreground mt-0.5 block font-mono text-xs">
+                                {feature.example}
+                              </span>
+                            )}
                           </span>
                         </li>
                       ))}

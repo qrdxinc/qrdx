@@ -16,4 +16,9 @@ export type {
   QrSource,
   SignInMethod,
 } from "./events";
-export { resetAnalytics, track, trackPageview } from "./track";
+export {
+  resetAnalytics,
+  track,
+  trackOncePerPageview,
+  trackPageview,
+} from "./track";

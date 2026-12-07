@@ -219,7 +219,15 @@ describe("the copy", () => {
     ].flatMap(strings);
     expect(copy.length).toBeGreaterThan(10);
     for (const text of copy) expect(text).not.toContain("!");
-    expect(en.nav.proPreview.note).toContain("stay at Free's allowance");
+    // Split in two (the short line under the button, then how it ends),
+    // every fact kept: no card, nothing charged, the freeze and its date,
+    // choosing which codes to keep, AI at Free's allowance.
+    expect(en.nav.proPreview.note).toContain("No card needed");
+    expect(en.nav.proPreview.note).toContain("nothing is charged");
+    expect(en.nav.proPreview.whenItEnds).toContain("{freezeFromDate}");
+    expect(en.nav.proPreview.whenItEnds).toContain("frozen");
+    expect(en.nav.proPreview.whenItEnds).toContain("choose which to keep");
+    expect(en.nav.proPreview.whenItEnds).toContain("stay at Free's allowance");
     expect(
       en.app.dashboard.settings.usage.page.proPreview.whenItEnds,
     ).toContain("stay at Free's allowance");
