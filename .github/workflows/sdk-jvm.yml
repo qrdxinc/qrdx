@@ -117,8 +117,25 @@ jobs:
           cache-provider: basic
           validate-wrappers: true
 
+      # Gradle running on JDK 25 has twice failed to resolve the
+      # com.vanniktech.maven.publish plugin from an empty cache ("was not
+      # found in any of the following sources", 7 Dec 2026, on pushes of
+      # 7cc7f72b4 and 2c72843c2), then passed on a rerun; Java 17 and 21 never
+      # have. The cause isn't in the log (Gradle prints it only with --info),
+      # so this runs Gradle once more for that message only. Any other
+      # failure fails at once.
       - name: Test
-        run: ./gradlew test
+        run: |
+          log="$RUNNER_TEMP/gradle-test.log"
+          if ./gradlew test 2>&1 | tee "$log"; then
+            exit 0
+          fi
+          if grep -q 'was not found in any of the following sources' "$log"; then
+            echo "::warning::Gradle could not resolve a plugin; running the tests once more"
+            ./gradlew test
+          else
+            exit 1
+          fi
 
   release:
     name: Release to Maven Central
