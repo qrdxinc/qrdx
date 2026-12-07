@@ -199,6 +199,44 @@ void main() {
     expect(summary.createdAt.isUtc, isTrue);
   });
 
+  test('a code on a custom domain reads its domain as a QrdxCodeDomain',
+      () async {
+    // The document's Code.domain: an object with these fields, or null.
+    final code =
+        ((openApi['components']! as Map)['schemas']! as Map)['Code']! as Map;
+    final domainSchema =
+        ((code['properties']! as Map)['domain']! as Map)['anyOf']! as List;
+    final object = domainSchema
+        .cast<Map<String, Object?>>()
+        .singleWhere((s) => s['type'] == 'object');
+    expect(((object['properties']! as Map).keys.toList()..sort()),
+        ['hostname', 'id', 'verified']);
+    expect(
+        domainSchema
+            .cast<Map<String, Object?>>()
+            .any((s) => s['type'] == 'null'),
+        isTrue);
+
+    // The example code (domain null), then the same code on a domain.
+    final fetched = await client.getCode('cm5code0spring0menu00001');
+    expect(fetched.json.containsKey('domain'), isTrue);
+    expect(fetched.domain, isNull);
+
+    final onDomain = QrdxDynamicCode({
+      ...fetched.json,
+      'domain': {
+        'id': 'cm5domain0go0example0001',
+        'hostname': 'go.example.com',
+        'verified': true,
+      },
+    });
+    final domain = onDomain.domain!;
+    expect(domain, isA<QrdxCodeDomain>());
+    expect(domain.id, 'cm5domain0go0example0001');
+    expect(domain.hostname, 'go.example.com');
+    expect(domain.verified, isTrue);
+  });
+
   test('pages through every code', () async {
     var served = 0;
     final pages = MockClient((request) async {

@@ -6,4 +6,5 @@ First release.
 - Passes all 240 T1 cases of the conformance corpus of engine 0.0.69 (198 SVGs byte for byte, 42 matrix-only). Designs above T1 throw `UnsupportedLocallyException`.
 - `QrdxClient`: all 30 operations of the QRdx REST API, with typed models, typed errors, retries on 429 and 5xx, pagination streams and `render` through `GET /qr`.
 - `createCodesMinimal` sends `Prefer: return=minimal` and returns a `QrdxCodeSummary` per code, the 9 fields the API sends then; `QrdxDynamicCode` extends `QrdxCodeSummary`. `createCode` and `createCodes` have no `minimal` option: they always return full codes.
+- `QrdxDynamicCode.domain` is the code's custom domain as a `QrdxCodeDomain` (`id`, `hostname`, `verified`), or null.
 - `verifyWebhook` for `X-QRdx-Signature`.
