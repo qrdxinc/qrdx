@@ -63,10 +63,13 @@ class QrdxImage {
   String get text => utf8.decode(bytes);
 }
 
-/// A dynamic QR code (the API's `Code`).
-class QrdxDynamicCode extends QrdxModel {
-  /// A code from its JSON.
-  QrdxDynamicCode(super.json);
+/// A created code as [QrdxClient.createCodesMinimal] returns it (the API's
+/// `CodeSummary`, for `Prefer: return=minimal`): its id, links, destination,
+/// title, status and creation time. A [QrdxDynamicCode] has these and the
+/// rest of the code.
+class QrdxCodeSummary extends QrdxModel {
+  /// A code summary from its JSON.
+  QrdxCodeSummary(super.json);
 
   /// Code id.
   String get id => _string('id');
@@ -83,14 +86,26 @@ class QrdxDynamicCode extends QrdxModel {
   /// `shortLink` with `?nfc`, for NFC tags.
   String get nfcLink => _string('nfcLink');
 
-  /// The custom domain, or null.
-  String? get domain => _stringOrNull('domain');
-
   /// Where a scan sends people.
   String get destinationUrl => _string('destinationUrl');
 
   /// Name shown in the dashboard.
   String? get title => _stringOrNull('title');
+
+  /// `active`, `archived` or `disabled`.
+  String get status => _string('status');
+
+  /// Created.
+  DateTime get createdAt => _date('createdAt')!;
+}
+
+/// A dynamic QR code (the API's `Code`).
+class QrdxDynamicCode extends QrdxCodeSummary {
+  /// A code from its JSON.
+  QrdxDynamicCode(super.json);
+
+  /// The custom domain, or null.
+  String? get domain => _stringOrNull('domain');
 
   /// What the code points to, such as `url`.
   String get contentType => _string('contentType');
@@ -100,9 +115,6 @@ class QrdxDynamicCode extends QrdxModel {
 
   /// The hosted page a `page` code opens.
   String? get pageId => _stringOrNull('pageId');
-
-  /// `active`, `archived` or `disabled`.
-  String get status => _string('status');
 
   /// The design, as design JSON, or null.
   Map<String, Object?>? get style =>
@@ -116,9 +128,6 @@ class QrdxDynamicCode extends QrdxModel {
 
   /// When it was archived, or null.
   DateTime? get archivedAt => _date('archivedAt');
-
-  /// Created.
-  DateTime get createdAt => _date('createdAt')!;
 
   /// Last changed.
   DateTime get updatedAt => _date('updatedAt')!;

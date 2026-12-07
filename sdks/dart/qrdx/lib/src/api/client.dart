@@ -183,9 +183,24 @@ class QrdxClient {
   }
 
   /// Creates up to 1,000 dynamic codes in one request (`POST /codes`, Pro
-  /// and Business). With `minimal`, codes come back without their `style`.
+  /// and Business).
   Future<List<QrdxDynamicCode>> createCodes(List<QrdxCodeInput> codes,
-      {String? idempotencyKey, bool minimal = false}) async {
+          {String? idempotencyKey}) =>
+      _createCodes(codes, QrdxDynamicCode.new,
+          idempotencyKey: idempotencyKey, minimal: false);
+
+  /// [createCodes] with `Prefer: return=minimal`: each code comes back as a
+  /// [QrdxCodeSummary] (id, links, destination, title, status, creation
+  /// time) instead of a full code, so a large batch answers faster and stays
+  /// under the 4 MB a response can carry. [getCode] returns a code in full.
+  Future<List<QrdxCodeSummary>> createCodesMinimal(List<QrdxCodeInput> codes,
+          {String? idempotencyKey}) =>
+      _createCodes(codes, QrdxCodeSummary.new,
+          idempotencyKey: idempotencyKey, minimal: true);
+
+  Future<List<T>> _createCodes<T>(
+      List<QrdxCodeInput> codes, T Function(Map<String, Object?>) read,
+      {required String? idempotencyKey, required bool minimal}) async {
     final json = await _json('POST', '/codes', body: [
       for (final c in codes) c.toJson()
     ], headers: {
@@ -194,7 +209,7 @@ class QrdxClient {
     });
     return [
       for (final item in json['data']! as List)
-        QrdxDynamicCode((item as Map).cast<String, Object?>()),
+        read((item as Map).cast<String, Object?>()),
     ];
   }
 
