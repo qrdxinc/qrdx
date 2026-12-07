@@ -189,10 +189,10 @@ public sealed record DeleteResult
     /// <summary>The id of what was deleted.</summary>
     public required string Id { get; init; }
 
-    /// <summary>Always true.</summary>
+    /// <summary>True when it's gone for good. A barcode moved to the trash answers false here, with <see cref="Trashed"/> true.</summary>
     public required bool Deleted { get; init; }
 
-    /// <summary>For barcodes: true when the barcode went to the trash.</summary>
+    /// <summary>For barcodes: true when the barcode went to the trash rather than being deleted.</summary>
     public bool? Trashed { get; init; }
 }
 
