@@ -589,7 +589,7 @@
     },
     "packages/react-native": {
       "name": "@qrdx/react-native",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "dependencies": {
         "qrdx": "workspace:*",
       },
