@@ -91,7 +91,7 @@ public sealed class ModelsTests
 
     [Theory]
     [MemberData(nameof(Shapes))]
-    public void Each_model_has_its_schemas_properties(string model, string location,string onlyInCSharp, string onlyInDocument)
+    public void Each_model_has_its_schemas_properties(string model, string location, string onlyInCSharp, string onlyInDocument)
     {
         var info = TypeInfo(model);
         var schema = Document.Resolve(Document.At(location));
@@ -103,7 +103,7 @@ public sealed class ModelsTests
 
     [Theory]
     [MemberData(nameof(Shapes))]
-    public void Answers_require_what_the_schema_requires_and_allow_null_where_it_does(string model, string location,string onlyInCSharp, string onlyInDocument)
+    public void Answers_require_what_the_schema_requires_and_allow_null_where_it_does(string model, string location, string onlyInCSharp, string onlyInDocument)
     {
         _ = onlyInCSharp;
         _ = onlyInDocument;
@@ -211,7 +211,7 @@ public sealed class ModelsTests
 
     [Theory]
     [MemberData(nameof(Examples))]
-    public void Each_example_reads_into_its_model_and_writes_back_the_same(string location,string model)
+    public void Each_example_reads_into_its_model_and_writes_back_the_same(string location, string model)
     {
         var example = Document.At(location);
         var info = QrdxJsonContext.Default.Options.GetTypeInfo(ModelType(model));

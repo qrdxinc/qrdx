@@ -146,7 +146,7 @@ internal sealed class MockApi : HttpMessageHandler
         var (operation, pathValues) = match;
         var query = ParseQuery(url.Query);
         var headers = request.Headers.Concat(request.Content?.Headers ?? Enumerable.Empty<KeyValuePair<string, IEnumerable<string>>>())
-            .ToDictionary(header => header.Key, header => string.Join(", ", header.Value), StringComparer.OrdinalIgnoreCase);
+            .ToDictionary(header => header.Key, header => string.Join(header.Key == "User-Agent" ? " " : ", ", header.Value), StringComparer.OrdinalIgnoreCase);
         var body = request.Content is null ? null : await request.Content.ReadAsStringAsync().ConfigureAwait(false);
         var recorded = new RecordedRequest(operation.Id, method, path, query, headers, body);
         var problems = new List<string>();
@@ -248,9 +248,12 @@ internal sealed class MockApi : HttpMessageHandler
             problems.Add($"{operation.Id} takes no body");
         }
 
-        // The key rules: none on security: [] (GET /qr takes one only with logoFileId), optional where {} is listed
+        // The key rules: none on security: [] (GET /qr takes one only with logoFileId, as a parameter or
+        // in style, which "needs Authorization from the workspace that owns the file"), optional where {} is listed
         var authorization = recorded.Header("Authorization");
-        var security = operation.Id == "getQrImage" && recorded.QueryValue("logoFileId") is not null ? "required" : operation.Security;
+        var uploadedLogo = recorded.QueryValue("logoFileId") is not null
+            || (recorded.QueryValue("style") is { } styleText && JsonNode.Parse(styleText)?["logoFileId"] is not null);
+        var security = operation.Id == "getQrImage" && uploadedLogo ? "required" : operation.Security;
         if (authorization is not null && !authorization.StartsWith("Bearer qrdx_", StringComparison.Ordinal))
         {
             problems.Add($"Authorization is \"{authorization}\", not a Bearer key");
