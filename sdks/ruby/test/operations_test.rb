@@ -78,6 +78,47 @@ class OperationsTest < Minitest::Test
     assert_equal example_body("createCodes", "several")["data"].size, codes.size
   end
 
+  def test_a_conversion_value_as_a_big_decimal_is_sent_as_its_digits
+    require "bigdecimal"
+    client.conversions.create(code: "cm5code0spring0menu00001", name: "purchase", value: BigDecimal("19.90"))
+
+    assert_equal "19.9", mock.last.json["value"]
+  end
+
+  def test_a_conversion_sends_its_metadata
+    client.conversions.create(sid: "s_1", name: "signup", value: 5, metadata: { plan: "pro", seats: 3, trial: true })
+
+    assert_equal({ "sid" => "s_1", "name" => "signup", "value" => 5,
+                   "metadata" => { "plan" => "pro", "seats" => 3, "trial" => true } }, mock.last.json)
+  end
+
+  def test_create_sends_the_style_in_camel_case_and_prefer_when_minimal
+    client.codes.create(destination_url: "https://example.com", style: { body_pattern: "rounded", fg_color: "#111111" },
+                        minimal: true)
+
+    assert_equal({ "destinationUrl" => "https://example.com",
+                   "style" => { "bodyPattern" => "rounded", "fgColor" => "#111111" } }, mock.last.json)
+    assert_equal "return=minimal", mock.last.headers["prefer"]
+  end
+
+  def test_update_sends_only_what_is_passed_and_nil_clears
+    client.codes.update("cm1", title: nil, archived: true)
+
+    assert_equal({ "title" => nil, "archived" => true }, mock.last.json)
+    assert_equal "PATCH", mock.last.verb
+  end
+
+  def test_barcode_options_in_snake_case_or_as_read
+    client.barcodes.create(format: "ean13", value: "4006381333931", options: { show_text: false, bar_height_mm: 15 })
+
+    assert_equal({ "showText" => false, "barHeightMm" => 15 }, mock.last.json["options"])
+
+    options = client.barcodes.get("bc_1").options
+    client.barcodes.update("bc_1", options:, folder_id: nil)
+
+    assert_equal({ "options" => options.raw, "folderId" => nil }, mock.last.json)
+  end
+
   def test_hook_samples_are_webhook_events
     events = client.hooks.samples("code.updated")
 

@@ -175,7 +175,11 @@ module Qrdx
     # With your own +id+ (an order id), a repeat is ignored and answered with +duplicate: true+, so
     # the call is retried on a server error. The key is sent when the client has one; a call with
     # only a +sid+ works without.
+    #
+    # +value+ is a number or a String with up to 2 decimals ("19.99"); a BigDecimal (a Rails
+    # decimal column) is sent as its digits.
     def create(sid: nil, code: nil, name: nil, value: nil, currency: nil, id: nil, metadata: nil)
+      value = value.to_s("F") if defined?(BigDecimal) && value.is_a?(BigDecimal)
       body = { sid:, code:, name:, value:, currency:, id:, metadata: }.compact
       perform("POST", "/conversions", Parse.body(Conversion), body:, auth: :optional, retry_safe: !id.nil?)
     end

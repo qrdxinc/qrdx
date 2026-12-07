@@ -32,7 +32,7 @@ module Qrdx
 
     def call(verb:, url:, headers:, body:, timeout:)
       uri = URI(url) # : URI::HTTP
-      http = Net::HTTP.new(uri.host.to_s, uri.port)
+      http = Net::HTTP.new(uri.hostname.to_s, uri.port)
       http.use_ssl = uri.scheme == "https"
       http.open_timeout = timeout
       http.read_timeout = timeout

@@ -5,6 +5,6 @@ D = Steep::Diagnostic
 target :lib do
   signature "sig"
   check "lib"
-  library "json", "net-http", "openssl", "securerandom", "time", "uri", "zlib"
+  library "bigdecimal", "json", "net-http", "openssl", "securerandom", "time", "uri", "zlib"
   configure_code_diagnostics(D::Ruby.default)
 end
