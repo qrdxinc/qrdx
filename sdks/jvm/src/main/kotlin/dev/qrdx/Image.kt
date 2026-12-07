@@ -35,7 +35,8 @@ public class Image(
         file.writeBytes(data)
     }
 
-    override fun equals(other: Any?): Boolean = other is Image && other.contentType == contentType && other.data.contentEquals(data)
+    override fun equals(other: Any?): Boolean =
+        other is Image && other.contentType == contentType && other.data.contentEquals(data)
 
     override fun hashCode(): Int = 31 * contentType.hashCode() + data.contentHashCode()
 

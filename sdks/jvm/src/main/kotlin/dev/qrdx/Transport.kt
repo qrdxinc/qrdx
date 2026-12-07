@@ -94,7 +94,10 @@ internal class Transport(
                     val interrupted = error is InterruptedIOException && Thread.currentThread().isInterrupted
                     val delay = if (interrupted) null else retryDelay(request, attempt, null)
                     if (delay == null) {
-                        throw ConnectionException("${request.name}: ${error.message ?: error.javaClass.simpleName}", error)
+                        throw ConnectionException(
+                            "${request.name}: ${error.message ?: error.javaClass.simpleName}",
+                            error,
+                        )
                     }
                     pause(delay)
                     attempt++
@@ -150,7 +153,10 @@ internal class Transport(
         val backoff = min(2.0.pow(attempt), MAX_BACKOFF) * (1 + random() * JITTER)
         val seconds =
             when {
-                answer == null -> if (request.retrySafe) backoff else null
+                answer == null -> {
+                    if (request.retrySafe) backoff else null
+                }
+
                 answer.status == TOO_MANY_REQUESTS -> {
                     val after = retryAfterSeconds(answer.headers)
                     when {
@@ -159,10 +165,14 @@ internal class Transport(
                         else -> null
                     }
                 }
+
                 answer.status in RETRY_STATUSES && request.retrySafe -> {
                     retryAfterSeconds(answer.headers)?.let { min(it, maxRetryWaitSeconds) } ?: backoff
                 }
-                else -> null
+
+                else -> {
+                    null
+                }
             }
         return seconds?.let { (it * MILLIS).roundToLong() }
     }
@@ -202,7 +212,9 @@ internal class Transport(
                     null
                 } ?: emptyMap()
             val code = text(body["code"]) ?: text(body["error"]) ?: "UNKNOWN"
-            val message = text(body["message"]) ?: text(body["error_description"]) ?: answer.reason.ifEmpty { "HTTP ${answer.status}" }
+            val message =
+                text(body["message"]) ?: text(body["error_description"])
+                    ?: answer.reason.ifEmpty { "HTTP ${answer.status}" }
             val headers = answer.headers.toMultimap()
             return apiException(answer.status, code, message, body, headers, retryAfterSeconds(answer.headers))
         }

@@ -74,27 +74,19 @@ private const val MAX_SAFE_INTEGER = 9.007199254740992E15
 /** [element] with every whole double written as an integer. */
 internal fun normalizeNumbers(element: JsonElement): JsonElement =
     when (element) {
-        is JsonObject -> JsonObject(element.mapValues { normalizeNumbers(it.value) })
-        is JsonArray -> JsonArray(element.map { normalizeNumbers(it) })
+        is JsonObject -> {
+            JsonObject(element.mapValues { normalizeNumbers(it.value) })
+        }
+
+        is JsonArray -> {
+            JsonArray(element.map { normalizeNumbers(it) })
+        }
+
         is JsonPrimitive -> {
             val number = if (element.isString) null else element.doubleOrNull
             if (number != null && element.longOrNull == null && number.isFinite()) jsonNumber(number) else element
         }
     }
-
-/** Reads and writes any JSON value as plain Java values ([toPlain]). */
-internal object PlainValueSerializer : KSerializer<Any?> {
-    override val descriptor: SerialDescriptor = JsonElement.serializer().descriptor
-
-    override fun deserialize(decoder: Decoder): Any? = (decoder as JsonDecoder).decodeJsonElement().toPlain()
-
-    override fun serialize(
-        encoder: Encoder,
-        value: Any?,
-    ) {
-        (encoder as JsonEncoder).encodeJsonElement(jsonOf(value))
-    }
-}
 
 /** Reads and writes a JSON object as a plain Map ([toPlain]). */
 internal object PlainMapSerializer : KSerializer<Map<String, Any?>> {

@@ -19,7 +19,8 @@ public class CodesService internal constructor(
 ) {
     /** One page of codes (`GET /codes`). */
     @JvmOverloads
-    public fun list(params: CodeListParams = CodeListParams()): Page<Code> = transport.page(listRequest(params), Code.serializer())
+    public fun list(params: CodeListParams = CodeListParams()): Page<Code> =
+        transport.page(listRequest(params), Code.serializer())
 
     /** Every code matching [params], a page at a time ([CodeListParams.limit] codes a page, 100 by default). */
     @JvmOverloads
@@ -70,7 +71,8 @@ public class CodesService internal constructor(
         return ApiRequest("POST", listOf("codes"), body = body, headers = headers, retrySafe = true)
     }
 
-    public fun get(id: String): Code = transport.data(ApiRequest("GET", listOf("codes", segment(id))), Code.serializer())
+    public fun get(id: String): Code =
+        transport.data(ApiRequest("GET", listOf("codes", segment(id))), Code.serializer())
 
     /** Changes a code (`PATCH /codes/{id}`); only the fields set in [update] are sent. */
     public fun update(
@@ -78,7 +80,8 @@ public class CodesService internal constructor(
         update: CodeUpdate,
     ): Code = transport.data(ApiRequest("PATCH", listOf("codes", segment(id)), body = update.fields), Code.serializer())
 
-    public fun delete(id: String): Deleted = transport.data(ApiRequest("DELETE", listOf("codes", segment(id))), Deleted.serializer())
+    public fun delete(id: String): Deleted =
+        transport.data(ApiRequest("DELETE", listOf("codes", segment(id))), Deleted.serializer())
 
     /**
      * Scan analytics (`GET /codes/{id}/scans`) for a [range] ([ScanRange]);
@@ -92,7 +95,15 @@ public class CodesService internal constructor(
         before: String? = null,
     ): ScanAnalytics =
         transport.data(
-            ApiRequest("GET", listOf("codes", segment(id), "scans"), query("range" to range, "limit" to limit, "before" to before)),
+            ApiRequest(
+                "GET",
+                listOf("codes", segment(id), "scans"),
+                query(
+                    "range" to range,
+                    "limit" to limit,
+                    "before" to before,
+                ),
+            ),
             ScanAnalytics.serializer(),
         )
 
@@ -129,7 +140,10 @@ public class AliasesService internal constructor(
 ) {
     /** A code's aliases, oldest first. */
     public fun list(codeId: String): List<PathAlias> =
-        transport.data(ApiRequest("GET", listOf("codes", segment(codeId), "aliases")), ListSerializer(PathAlias.serializer()))
+        transport.data(
+            ApiRequest("GET", listOf("codes", segment(codeId), "aliases")),
+            ListSerializer(PathAlias.serializer()),
+        )
 
     /**
      * Adds an old path (`/r/abc`) or a whole old link on the code's domain;
@@ -140,14 +154,24 @@ public class AliasesService internal constructor(
         path: String,
     ): PathAlias =
         transport.data(
-            ApiRequest("POST", listOf("codes", segment(codeId), "aliases"), body = jsonObjectOf("path" to JsonPrimitive(path)), retrySafe = true),
+            ApiRequest(
+                "POST",
+                listOf("codes", segment(codeId), "aliases"),
+                body =
+                    jsonObjectOf("path" to JsonPrimitive(path)),
+                retrySafe = true,
+            ),
             PathAlias.serializer(),
         )
 
     public fun delete(
         codeId: String,
         aliasId: String,
-    ): Deleted = transport.data(ApiRequest("DELETE", listOf("codes", segment(codeId), "aliases", segment(aliasId))), Deleted.serializer())
+    ): Deleted =
+        transport.data(
+            ApiRequest("DELETE", listOf("codes", segment(codeId), "aliases", segment(aliasId))),
+            Deleted.serializer(),
+        )
 }
 
 /** Conversions after a scan: `client.conversions()`. */
@@ -177,7 +201,8 @@ public class ConversionsService internal constructor(
 public class HooksService internal constructor(
     private val transport: Transport,
 ) {
-    public fun list(): List<Hook> = transport.data(ApiRequest("GET", listOf("hooks")), ListSerializer(Hook.serializer()))
+    public fun list(): List<Hook> =
+        transport.data(ApiRequest("GET", listOf("hooks")), ListSerializer(Hook.serializer()))
 
     /** Subscribes [targetUrl] to [events] ([HookEvent]); the answer has the signing secret, shown once. */
     public fun create(
@@ -190,7 +215,10 @@ public class HooksService internal constructor(
                 put("target_url", targetUrl)
                 put("events", JsonArray(events.map(::JsonPrimitive)))
             }
-        return transport.json(ApiRequest("POST", listOf("hooks"), body = body, retrySafe = false), CreatedHook.serializer())
+        return transport.json(
+            ApiRequest("POST", listOf("hooks"), body = body, retrySafe = false),
+            CreatedHook.serializer(),
+        )
     }
 
     public fun create(
@@ -198,7 +226,8 @@ public class HooksService internal constructor(
         vararg events: String,
     ): CreatedHook = create(targetUrl, events.toList())
 
-    public fun get(id: String): Hook = transport.data(ApiRequest("GET", listOf("hooks", segment(id))), Hook.serializer())
+    public fun get(id: String): Hook =
+        transport.data(ApiRequest("GET", listOf("hooks", segment(id))), Hook.serializer())
 
     public fun delete(id: String) {
         transport.nothing(ApiRequest("DELETE", listOf("hooks", segment(id))))
@@ -206,16 +235,21 @@ public class HooksService internal constructor(
 
     /** Payloads shaped like real deliveries of [event], newest first: recent data, or a fixed example. */
     public fun samples(event: String): List<WebhookEvent> =
-        transport.json(ApiRequest("GET", listOf("hooks", "sample"), query("event" to event)), ListSerializer(WebhookEvent.serializer()))
+        transport.json(
+            ApiRequest("GET", listOf("hooks", "sample"), query("event" to event)),
+            ListSerializer(WebhookEvent.serializer()),
+        )
 }
 
 /** Saved themes: `client.themes()`. */
 public class ThemesService internal constructor(
     private val transport: Transport,
 ) {
-    public fun list(): List<Theme> = transport.data(ApiRequest("GET", listOf("themes")), ListSerializer(Theme.serializer()))
+    public fun list(): List<Theme> =
+        transport.data(ApiRequest("GET", listOf("themes")), ListSerializer(Theme.serializer()))
 
-    public fun get(id: String): Theme = transport.data(ApiRequest("GET", listOf("themes", segment(id))), Theme.serializer())
+    public fun get(id: String): Theme =
+        transport.data(ApiRequest("GET", listOf("themes", segment(id))), Theme.serializer())
 }
 
 /** Barcodes: images from the public API, and saved barcodes: `client.barcodes()`. */
@@ -296,14 +330,19 @@ public class BarcodesService internal constructor(
 
     /** Saves a barcode (`POST /barcodes`). Not retried after a 5xx or a dropped connection: it could save twice. */
     public fun create(input: BarcodeInput): Barcode =
-        transport.data(ApiRequest("POST", listOf("barcodes"), body = input.toJson(), retrySafe = false), Barcode.serializer())
+        transport.data(
+            ApiRequest("POST", listOf("barcodes"), body = input.toJson(), retrySafe = false),
+            Barcode.serializer(),
+        )
 
-    public fun get(id: String): Barcode = transport.data(ApiRequest("GET", listOf("barcodes", segment(id))), Barcode.serializer())
+    public fun get(id: String): Barcode =
+        transport.data(ApiRequest("GET", listOf("barcodes", segment(id))), Barcode.serializer())
 
     public fun update(
         id: String,
         update: BarcodeUpdate,
-    ): Barcode = transport.data(ApiRequest("PATCH", listOf("barcodes", segment(id)), body = update.fields), Barcode.serializer())
+    ): Barcode =
+        transport.data(ApiRequest("PATCH", listOf("barcodes", segment(id)), body = update.fields), Barcode.serializer())
 
     /** Moves a barcode to the trash. */
     public fun delete(id: String): BarcodeDeleted =
@@ -315,7 +354,17 @@ public class BarcodesService internal constructor(
         id: String,
         type: String? = null,
         scale: Int? = null,
-    ): Image = transport.image(ApiRequest("GET", listOf("barcodes", segment(id), "image"), query("type" to type, "scale" to scale)))
+    ): Image =
+        transport.image(
+            ApiRequest(
+                "GET",
+                listOf("barcodes", segment(id), "image"),
+                query(
+                    "type" to type,
+                    "scale" to scale,
+                ),
+            ),
+        )
 
     private companion object {
         const val ITERATE_PAGE_SIZE = 100
@@ -332,7 +381,13 @@ public class CommunityService internal constructor(
             ApiRequest(
                 "GET",
                 listOf("community", "items"),
-                query("type" to params.type, "q" to params.q, "tag" to params.tag, "limit" to params.limit, "offset" to params.offset),
+                query(
+                    "type" to params.type,
+                    "q" to params.q,
+                    "tag" to params.tag,
+                    "limit" to params.limit,
+                    "offset" to params.offset,
+                ),
                 auth = Auth.NONE,
             ),
             CommunityItem.serializer(),
@@ -347,7 +402,10 @@ public class CommunityService internal constructor(
 
     /** An item with its design, by id (`frame:wifi-card`). */
     public fun get(id: String): CommunityItemDetail =
-        transport.data(ApiRequest("GET", listOf("community", "items", segment(id)), auth = Auth.NONE), CommunityItemDetail.serializer())
+        transport.data(
+            ApiRequest("GET", listOf("community", "items", segment(id)), auth = Auth.NONE),
+            CommunityItemDetail.serializer(),
+        )
 
     private companion object {
         const val ITERATE_PAGE_SIZE = 50

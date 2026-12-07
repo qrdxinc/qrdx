@@ -57,7 +57,11 @@ public class QrdxClient private constructor(
             Transport(
                 apiKey = key?.takeIf { it.isNotEmpty() },
                 baseUrl = parseBaseUrl(base),
-                http = http,
+                // OkHttp would resend a request after some connection
+                // failures, a POST included; the retry rules decide here
+                // what is safe to repeat. The derived client shares the
+                // pool and threads.
+                http = http.newBuilder().retryOnConnectionFailure(false).build(),
                 maxRetries = builder.maxRetries,
                 maxRetryWaitSeconds = builder.maxRetryWaitMillis / Transport.MILLIS,
                 headers = headers,
@@ -170,7 +174,10 @@ public class QrdxClient private constructor(
                 this.maxRetries = maxRetries
             }
 
-        /** The longest `Retry-After` waited out (60 seconds by default); a longer one throws [RateLimitException] at once. */
+        /**
+         * The longest `Retry-After` waited out (60 seconds by default); a
+         * longer one throws [RateLimitException] at once.
+         */
         public fun maxRetryWait(
             amount: Long,
             unit: TimeUnit,
@@ -218,7 +225,9 @@ public class QrdxClient private constructor(
         internal const val DEFAULT_MAX_RETRIES = 2
         internal const val DEFAULT_MAX_RETRY_WAIT_MILLIS = 60_000L
         internal const val DEFAULT_TIMEOUT_MILLIS = 60_000L
-        internal val USER_AGENT = "qrdx-jvm/$VERSION okhttp/${OkHttp.VERSION} java/${System.getProperty("java.version")}"
+        internal val USER_AGENT = "qrdx-jvm/$VERSION okhttp/${OkHttp.VERSION} java/${System.getProperty(
+            "java.version",
+        )}"
 
         // What the engine draws when a design leaves these out. GET /qr's own
         // defaults differ (square shapes, margin 4), so render() sends them

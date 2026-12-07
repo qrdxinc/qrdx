@@ -47,7 +47,8 @@ public class Pager<T> internal constructor(
 
     public fun asSequence(): Sequence<T> = Sequence { iterator() }
 
-    public fun stream(): Stream<T> = StreamSupport.stream(Spliterators.spliteratorUnknownSize(iterator(), Spliterator.ORDERED), false)
+    public fun stream(): Stream<T> =
+        StreamSupport.stream(Spliterators.spliteratorUnknownSize(iterator(), Spliterator.ORDERED), false)
 
     internal companion object {
         /** Pages by `limit` and `offset`, until a page is empty or the last. */

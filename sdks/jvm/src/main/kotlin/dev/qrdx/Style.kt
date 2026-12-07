@@ -127,7 +127,8 @@ public class Style private constructor(
 
     private fun number(key: String): Double? = (json[key] as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull
 
-    private fun boolean(key: String): Boolean? = (json[key] as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull
+    private fun boolean(key: String): Boolean? =
+        (json[key] as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull
 
     private fun paint(key: String): Paint? = json[key]?.takeUnless { it == JsonNull }?.let { paintOf(it) }
 
@@ -139,7 +140,10 @@ public class Style private constructor(
         return try {
             QrdxJson.decodeFromJsonElement(serializer, value)
         } catch (error: SerializationException) {
-            throw QrdxException("style.$key isn't what this version reads (style[\"$key\"] has it as sent): $value", error)
+            throw QrdxException(
+                "style.$key isn't what this version reads (style[\"$key\"] has it as sent): $value",
+                error,
+            )
         }
     }
 
@@ -161,7 +165,8 @@ public class Style private constructor(
 
         public fun cornerEyePattern(pattern: String?): Builder = put("cornerEyePattern", pattern?.let(::JsonPrimitive))
 
-        public fun cornerEyeDotPattern(pattern: String?): Builder = put("cornerEyeDotPattern", pattern?.let(::JsonPrimitive))
+        public fun cornerEyeDotPattern(pattern: String?): Builder =
+            put("cornerEyeDotPattern", pattern?.let(::JsonPrimitive))
 
         public fun level(level: String?): Builder = put("level", level?.let(::JsonPrimitive))
 
@@ -175,7 +180,13 @@ public class Style private constructor(
 
         public fun art(art: StyleArt?): Builder = put("art", art?.let { encode(StyleArt.serializer(), it) })
 
-        public fun eyeColors(eyeColors: EyeColors?): Builder = put("eyeColors", eyeColors?.let { encode(EyeColors.serializer(), it) })
+        public fun eyeColors(eyeColors: EyeColors?): Builder =
+            put(
+                "eyeColors",
+                eyeColors?.let {
+                    encode(EyeColors.serializer(), it)
+                },
+            )
 
         public fun moduleScale(scale: Double?): Builder = put("moduleScale", scale?.let { jsonNumber(it) })
 
@@ -186,9 +197,21 @@ public class Style private constructor(
         public fun silhouette(silhouette: Silhouette?): Builder =
             put("silhouette", silhouette?.let { encode(Silhouette.serializer(), it) })
 
-        public fun logoOptions(options: LogoOptions?): Builder = put("logoOptions", options?.let { encode(LogoOptions.serializer(), it) })
+        public fun logoOptions(options: LogoOptions?): Builder =
+            put(
+                "logoOptions",
+                options?.let {
+                    encode(LogoOptions.serializer(), it)
+                },
+            )
 
-        public fun eyeShapes(eyeShapes: EyeShapes?): Builder = put("eyeShapes", eyeShapes?.let { encode(EyeShapes.serializer(), it) })
+        public fun eyeShapes(eyeShapes: EyeShapes?): Builder =
+            put(
+                "eyeShapes",
+                eyeShapes?.let {
+                    encode(EyeShapes.serializer(), it)
+                },
+            )
 
         public fun eyeGradient(eyeGradient: String?): Builder = put("eyeGradient", eyeGradient?.let(::JsonPrimitive))
 

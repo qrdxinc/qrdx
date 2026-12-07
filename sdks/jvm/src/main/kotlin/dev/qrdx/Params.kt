@@ -56,7 +56,11 @@ public data class RenderParams(
 
         public fun logoFileId(fileId: String?): Builder = apply { params = params.copy(logoFileId = fileId) }
 
-        public fun engineDefaults(engineDefaults: Boolean): Builder = apply { params = params.copy(engineDefaults = engineDefaults) }
+        public fun engineDefaults(engineDefaults: Boolean): Builder =
+            apply {
+                params =
+                    params.copy(engineDefaults = engineDefaults)
+            }
 
         public fun build(): RenderParams = params
     }
@@ -190,7 +194,8 @@ public class CodeUpdate private constructor(
         public fun page(page: HostedPage): Builder = put("page", page.toJson())
 
         /** Ask scanners for their precise location (Pro and Business). */
-        public fun preciseLocation(preciseLocation: Boolean): Builder = put("preciseLocation", JsonPrimitive(preciseLocation))
+        public fun preciseLocation(preciseLocation: Boolean): Builder =
+            put("preciseLocation", JsonPrimitive(preciseLocation))
 
         /** Any field, from a plain value; for fields this version doesn't name. Null sends null. */
         public fun set(

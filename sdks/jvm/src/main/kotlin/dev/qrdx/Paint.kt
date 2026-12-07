@@ -143,7 +143,8 @@ internal object PaintSerializer : KSerializer<Paint> {
     }
 }
 
-private fun stopsJson(stops: List<GradientStop>): JsonElement = normalizeNumbers(QrdxJson.encodeToJsonElement(STOPS, stops))
+private fun stopsJson(stops: List<GradientStop>): JsonElement =
+    normalizeNumbers(QrdxJson.encodeToJsonElement(STOPS, stops))
 
 internal fun paintJson(paint: Paint): JsonElement =
     when (paint) {
@@ -213,10 +214,22 @@ internal fun paintOf(element: JsonElement): Paint {
     val type = (json["type"] as? JsonPrimitive)?.contentOrNull
     return try {
         when (type) {
-            "solid" -> Paint.Solid(json.string("color"))
-            "linear" -> Paint.LinearGradient(json.stops(), json.double("angle"))
-            "radial" -> Paint.RadialGradient(json.stops())
-            "angular" -> Paint.AngularGradient(json.stops(), json.double("angle"))
+            "solid" -> {
+                Paint.Solid(json.string("color"))
+            }
+
+            "linear" -> {
+                Paint.LinearGradient(json.stops(), json.double("angle"))
+            }
+
+            "radial" -> {
+                Paint.RadialGradient(json.stops())
+            }
+
+            "angular" -> {
+                Paint.AngularGradient(json.stops(), json.double("angle"))
+            }
+
             "image" -> {
                 Paint.ImageFill(
                     json.string("src"),
@@ -248,12 +261,20 @@ internal fun paintOf(element: JsonElement): Paint {
     }
 }
 
-private fun JsonObject.string(key: String): String =
-    requireNotNull(optionalString(key)) { "$key is missing" }
+private fun JsonObject.string(key: String): String = requireNotNull(optionalString(key)) { "$key is missing" }
 
-private fun JsonObject.optionalString(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
+private fun JsonObject.optionalString(key: String): String? =
+    (this[key] as? JsonPrimitive)
+        ?.takeIf {
+            it.isString
+        }?.content
 
-private fun JsonObject.double(key: String): Double? = (this[key] as? JsonPrimitive)?.takeUnless { it.isString }?.content?.toDoubleOrNull()
+private fun JsonObject.double(key: String): Double? =
+    (this[key] as? JsonPrimitive)
+        ?.takeUnless {
+            it.isString
+        }?.content
+        ?.toDoubleOrNull()
 
 private fun JsonObject.stops(): List<GradientStop> = QrdxJson.decodeFromJsonElement(STOPS, getValue("stops"))
 
