@@ -39,7 +39,7 @@ module Qrdx
       rescue JSON::ParserError, EncodingError
         nil
       end
-      body = {} unless body.is_a?(Hash)
+      body = {} unless body.is_a?(Hash) # : Hash[String, untyped]
       kind = ERRORS_BY_STATUS.fetch(response.status) { response.status >= 500 ? InternalServerError : APIError }
       kind.new(
         response.status,

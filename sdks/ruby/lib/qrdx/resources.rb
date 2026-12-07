@@ -17,8 +17,8 @@ module Qrdx
 
     private
 
-    def perform(...)
-      @client.perform(Request.build(...))
+    def perform(verb, path, parse, **)
+      @client.perform(Request.build(verb, path, parse, **))
     end
 
     # The fields that were passed: OMIT left out, nil kept.
@@ -124,7 +124,7 @@ module Qrdx
     # Every individual scan in the range, newest first, following +next_before+.
     def each_scan_event(id, range: nil, page_size: 500, &block)
       events = Enumerator.new do |yielder|
-        before = nil
+        before = nil # : String?
         loop do
           result = scans(id, range:, limit: page_size, before:)
           (result.events || []).each { |event| yielder << event }

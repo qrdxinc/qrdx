@@ -3,7 +3,10 @@
 module Qrdx
   # An image the API drew: its bytes (+data+, a binary String) and their +content_type+,
   # such as +"image/svg+xml"+ or +"image/png"+.
-  Image = Data.define(:data, :content_type) do
+  Image = Data.define(:data, :content_type)
+
+  # An image the API drew.
+  class Image
     # The image as text: SVG markup or EPS.
     def text
       data.dup.force_encoding(Encoding::UTF_8)
@@ -17,7 +20,7 @@ module Qrdx
     def inspect
       "#<Qrdx::Image #{content_type}, #{data.bytesize} bytes>"
     end
-    alias_method :to_s, :inspect
+    alias to_s inspect
   end
 
   # One page of a list (+limit+ and +offset+), and the list's +total+. Enumerating a page

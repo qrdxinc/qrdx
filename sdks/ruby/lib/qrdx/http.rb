@@ -24,14 +24,20 @@ module Qrdx
       Net::HTTPBadResponse, Net::ProtocolError, Zlib::Error
     ].freeze
 
+    # The Net::HTTP request class for each verb the API uses
+    REQUESTS = {
+      "GET" => Net::HTTP::Get, "POST" => Net::HTTP::Post, "PATCH" => Net::HTTP::Patch,
+      "PUT" => Net::HTTP::Put, "DELETE" => Net::HTTP::Delete
+    }.freeze
+
     def call(verb:, url:, headers:, body:, timeout:)
-      uri = URI(url)
-      http = Net::HTTP.new(uri.host, uri.port)
+      uri = URI(url) # : URI::HTTP
+      http = Net::HTTP.new(uri.host.to_s, uri.port)
       http.use_ssl = uri.scheme == "https"
       http.open_timeout = timeout
       http.read_timeout = timeout
       http.write_timeout = timeout
-      request = Net::HTTPGenericRequest.new(verb, !body.nil?, verb != "HEAD", uri.request_uri, headers)
+      request = REQUESTS.fetch(verb).new(uri.request_uri, headers)
       request.body = body unless body.nil?
       response = http.start { |connection| connection.request(request) }
       Response.new(status: response.code.to_i, headers: response.each_header.to_h, body: response.body.to_s.b)
@@ -42,7 +48,10 @@ module Qrdx
   # (sent when the client has a key) or :none (never sent). +retry_safe+ says whether a 5xx or a
   # dropped connection may be retried; a 429 always may.
   # @api private
-  Request = Data.define(:verb, :path, :query, :body, :headers, :auth, :retry_safe, :timeout, :parse) do
+  Request = Data.define(:verb, :path, :query, :body, :headers, :auth, :retry_safe, :timeout, :parse)
+
+  # @api private
+  class Request
     def self.build(verb, path, parse, query: {}, body: nil, headers: {}, auth: :required, retry_safe: nil, timeout: nil)
       new(
         verb:, path:, parse:, body:, auth:, timeout:,
@@ -96,14 +105,12 @@ module Qrdx
       lambda do |response|
         body = json(response)
         pagination = body.is_a?(Hash) ? body["pagination"] : nil
-        unless pagination.is_a?(Hash) && %w[total limit offset].all? { |key| pagination[key].is_a?(Integer) }
+        total, limit, offset = pagination.values_at("total", "limit", "offset") if pagination.is_a?(Hash)
+        unless [total, limit, offset].all?(Integer)
           raise DecodeError, "the API answered #{response.status} without a pagination object"
         end
 
-        Page.new(
-          data: list_of(model, body["data"]),
-          total: pagination["total"], limit: pagination["limit"], offset: pagination["offset"], raw: body
-        )
+        Page.new(data: list_of(model, body["data"]), total:, limit:, offset:, raw: body)
       end
     end
 

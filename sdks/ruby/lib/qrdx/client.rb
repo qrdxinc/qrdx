@@ -140,7 +140,7 @@ module Qrdx
     end
 
     def url_for(request)
-      query = request.query.map { |key, value| [key.to_s, value.to_s] }
+      query = request.query.map { |key, value| [key.to_s, value.to_s] } # : Array[[String, String]]
       query.empty? ? base_url + request.path : "#{base_url}#{request.path}?#{URI.encode_www_form(query)}"
     end
 

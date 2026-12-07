@@ -30,9 +30,9 @@ module Qrdx
     # Timestamps more than +tolerance+ seconds from +now+ (five minutes by default) are refused.
     def verify!(payload, header, secret, tolerance: DEFAULT_TOLERANCE, now: Time.now)
       check_arguments(payload, header, secret, tolerance)
-      timestamp, received = parse(header)
-      check_timestamp(timestamp, received, tolerance, now)
-      expected = signature(payload, secret, timestamp)
+      found, received = parse(header.to_s)
+      timestamp = check_timestamp(found, received, tolerance, now)
+      expected = signature(payload, secret.to_s, timestamp)
       return true if received.any? { |value| secure_compare(value, expected) }
 
       raise InvalidSignatureError, "the signature doesn't match (hash the raw body, with the current secret)"
@@ -74,10 +74,11 @@ module Qrdx
       raise InvalidSignatureError, "#{HEADER} isn't a String" unless header.is_a?(String)
     end
 
+    # The timestamp, if it's there, with a v1, and within the tolerance.
     def check_timestamp(timestamp, received, tolerance, now)
       raise InvalidSignatureError, "#{HEADER} has no timestamp" if timestamp.nil?
       raise InvalidSignatureError, "#{HEADER} has no v1 signature" if received.empty?
-      return if timestamp.finite? && (now.to_f - timestamp).abs <= tolerance
+      return timestamp if timestamp.finite? && (now.to_f - timestamp).abs <= tolerance
 
       raise InvalidSignatureError, "the timestamp is outside the tolerance (check the server's clock)"
     end
@@ -85,9 +86,9 @@ module Qrdx
     # The header's timestamp and every +v1+ value, read as QRdx's own check reads them:
     # split on commas, trim, then +key=value+ up to a second "=".
     def parse(header)
-      timestamp = nil
-      received = []
-      text(header).scan(/[^,]+/) do |part|
+      timestamp = nil # : (Integer | Float)?
+      received = [] # : Array[String]
+      text(header).each_line(",", chomp: true) do |part|
         part = part.sub(LEADING_SPACE, "").sub(TRAILING_SPACE, "")
         key, rest = part.split("=", 2)
         value = rest&.split("=", 2)&.first

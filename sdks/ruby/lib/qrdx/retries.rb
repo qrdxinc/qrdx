@@ -29,7 +29,7 @@ module Qrdx
 
     # 1, 2, 4, then 8 seconds, each up to a quarter longer at random.
     def backoff(attempt)
-      [2**attempt, 8].min * (1 + (rand * 0.25))
+      [2.0**attempt, 8.0].min * (1 + (rand * 0.25))
     end
 
     # +Retry-After+ in seconds, from a number or an HTTP date; nil when absent or unreadable.

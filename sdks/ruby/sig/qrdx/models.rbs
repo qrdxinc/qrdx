@@ -1,0 +1,568 @@
+# Generated from apps/app/public/openapi.json; test/signature_test.rb checks it matches the models.
+module Qrdx
+  class CodeDomain < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> CodeDomain
+    def self.new: (id: String, hostname: String, verified: bool, ?raw: Hash[String, untyped]?) -> CodeDomain
+    def initialize: (id: String, hostname: String, verified: bool, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> CodeDomain
+
+    attr_reader id: String
+    attr_reader hostname: String
+    attr_reader verified: bool
+  end
+
+  class Code < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> Code
+    def self.new: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, ?raw: Hash[String, untyped]?) -> Code
+    def initialize: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> Code
+
+    attr_reader id: String
+    attr_reader slug: String
+    attr_reader short_link: String
+    attr_reader default_short_link: String?
+    attr_reader nfc_link: String
+    attr_reader destination_url: String
+    attr_reader title: String?
+    attr_reader content_type: String
+    attr_reader kind: String
+    attr_reader page_id: String?
+    attr_reader status: String
+    attr_reader style: Hash[String, untyped]?
+    attr_reader scan_count: Integer
+    attr_reader last_scanned_at: String?
+    attr_reader archived_at: String?
+    attr_reader created_at: String
+    attr_reader updated_at: String
+    attr_reader organization_id: String?
+    attr_reader precise_location: bool
+    attr_reader frozen: bool
+    attr_reader domain: CodeDomain?
+  end
+
+  class Deleted < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> Deleted
+    def self.new: (id: String, deleted: bool, trashed: bool?, ?raw: Hash[String, untyped]?) -> Deleted
+    def initialize: (id: String, deleted: bool, trashed: bool?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> Deleted
+
+    attr_reader id: String
+    attr_reader deleted: bool
+    attr_reader trashed: bool?
+  end
+
+  class ScanSeriesPoint < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ScanSeriesPoint
+    def self.new: (date: String, count: Integer, ?raw: Hash[String, untyped]?) -> ScanSeriesPoint
+    def initialize: (date: String, count: Integer, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ScanSeriesPoint
+
+    attr_reader date: String
+    attr_reader count: Integer
+  end
+
+  class ScanCount < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ScanCount
+    def self.new: (value: String?, count: Integer, ?raw: Hash[String, untyped]?) -> ScanCount
+    def initialize: (value: String?, count: Integer, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ScanCount
+
+    attr_reader value: String?
+    attr_reader count: Integer
+  end
+
+  class ScanCity < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ScanCity
+    def self.new: (city: String?, country: String?, count: Integer, ?raw: Hash[String, untyped]?) -> ScanCity
+    def initialize: (city: String?, country: String?, count: Integer, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ScanCity
+
+    attr_reader city: String?
+    attr_reader country: String?
+    attr_reader count: Integer
+  end
+
+  class ScanSources < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ScanSources
+    def self.new: (qr: Integer, nfc: Integer, ?raw: Hash[String, untyped]?) -> ScanSources
+    def initialize: (qr: Integer, nfc: Integer, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ScanSources
+
+    attr_reader qr: Integer
+    attr_reader nfc: Integer
+  end
+
+  class LocationPoint < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> LocationPoint
+    def self.new: (latitude: Numeric, longitude: Numeric, count: Integer, accuracy_m: Integer?, last_scanned_at: String, ?raw: Hash[String, untyped]?) -> LocationPoint
+    def initialize: (latitude: Numeric, longitude: Numeric, count: Integer, accuracy_m: Integer?, last_scanned_at: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> LocationPoint
+
+    attr_reader latitude: Numeric
+    attr_reader longitude: Numeric
+    attr_reader count: Integer
+    attr_reader accuracy_m: Integer?
+    attr_reader last_scanned_at: String
+  end
+
+  class PreciseLocations < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> PreciseLocations
+    def self.new: (asked: Integer, shared: Integer, points: Array[LocationPoint], ?raw: Hash[String, untyped]?) -> PreciseLocations
+    def initialize: (asked: Integer, shared: Integer, points: Array[LocationPoint], ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> PreciseLocations
+
+    attr_reader asked: Integer
+    attr_reader shared: Integer
+    attr_reader points: Array[LocationPoint]
+  end
+
+  class ScanEvent < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ScanEvent
+    def self.new: (scanned_at: String, country: String?, region: String?, city: String?, latitude: Numeric?, longitude: Numeric?, location_accuracy_m: Integer?, location_source: String?, device_type: String?, os: String?, browser: String?, referer: String?, source: String, ?raw: Hash[String, untyped]?) -> ScanEvent
+    def initialize: (scanned_at: String, country: String?, region: String?, city: String?, latitude: Numeric?, longitude: Numeric?, location_accuracy_m: Integer?, location_source: String?, device_type: String?, os: String?, browser: String?, referer: String?, source: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ScanEvent
+
+    attr_reader scanned_at: String
+    attr_reader country: String?
+    attr_reader region: String?
+    attr_reader city: String?
+    attr_reader latitude: Numeric?
+    attr_reader longitude: Numeric?
+    attr_reader location_accuracy_m: Integer?
+    attr_reader location_source: String?
+    attr_reader device_type: String?
+    attr_reader os: String?
+    attr_reader browser: String?
+    attr_reader referer: String?
+    attr_reader source: String
+  end
+
+  class ScanAnalytics < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ScanAnalytics
+    def self.new: (code_id: String, range: String, retention_days: Integer?, from: String, days: Integer, total: Integer, unique: Integer, interval: String, next_before: String?, series: Array[ScanSeriesPoint], countries: Array[ScanCount], cities: Array[ScanCity], devices: Array[ScanCount], os: Array[ScanCount], browsers: Array[ScanCount], referrers: Array[ScanCount], sources: ScanSources, precise_locations: PreciseLocations?, events: Array[ScanEvent]?, ?raw: Hash[String, untyped]?) -> ScanAnalytics
+    def initialize: (code_id: String, range: String, retention_days: Integer?, from: String, days: Integer, total: Integer, unique: Integer, interval: String, next_before: String?, series: Array[ScanSeriesPoint], countries: Array[ScanCount], cities: Array[ScanCity], devices: Array[ScanCount], os: Array[ScanCount], browsers: Array[ScanCount], referrers: Array[ScanCount], sources: ScanSources, precise_locations: PreciseLocations?, events: Array[ScanEvent]?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ScanAnalytics
+
+    attr_reader code_id: String
+    attr_reader range: String
+    attr_reader retention_days: Integer?
+    attr_reader from: String
+    attr_reader days: Integer
+    attr_reader total: Integer
+    attr_reader unique: Integer
+    attr_reader interval: String
+    attr_reader next_before: String?
+    attr_reader series: Array[ScanSeriesPoint]
+    attr_reader countries: Array[ScanCount]
+    attr_reader cities: Array[ScanCity]
+    attr_reader devices: Array[ScanCount]
+    attr_reader os: Array[ScanCount]
+    attr_reader browsers: Array[ScanCount]
+    attr_reader referrers: Array[ScanCount]
+    attr_reader sources: ScanSources
+    attr_reader precise_locations: PreciseLocations?
+    attr_reader events: Array[ScanEvent]?
+  end
+
+  class PathAlias < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> PathAlias
+    def self.new: (id: String, path: String, url: String, created_at: String, ?raw: Hash[String, untyped]?) -> PathAlias
+    def initialize: (id: String, path: String, url: String, created_at: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> PathAlias
+
+    attr_reader id: String
+    attr_reader path: String
+    attr_reader url: String
+    attr_reader created_at: String
+  end
+
+  class Conversion < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> Conversion
+    def self.new: (id: String, code_id: String, scan_id: String?, duplicate: bool, ?raw: Hash[String, untyped]?) -> Conversion
+    def initialize: (id: String, code_id: String, scan_id: String?, duplicate: bool, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> Conversion
+
+    attr_reader id: String
+    attr_reader code_id: String
+    attr_reader scan_id: String?
+    attr_reader duplicate: bool
+  end
+
+  class Hook < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> Hook
+    def self.new: (id: String, target_url: String, events: Array[String], event: String?, active: bool, created_at: String, ?raw: Hash[String, untyped]?) -> Hook
+    def initialize: (id: String, target_url: String, events: Array[String], event: String?, active: bool, created_at: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> Hook
+
+    attr_reader id: String
+    attr_reader target_url: String
+    attr_reader events: Array[String]
+    attr_reader event: String?
+    attr_reader active: bool
+    attr_reader created_at: String
+  end
+
+  class CreatedHook < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> CreatedHook
+    def self.new: (id: String, target_url: String, events: Array[String], event: String?, active: bool, created_at: String, secret: String, ?raw: Hash[String, untyped]?) -> CreatedHook
+    def initialize: (id: String, target_url: String, events: Array[String], event: String?, active: bool, created_at: String, secret: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> CreatedHook
+
+    attr_reader id: String
+    attr_reader target_url: String
+    attr_reader events: Array[String]
+    attr_reader event: String?
+    attr_reader active: bool
+    attr_reader created_at: String
+    attr_reader secret: String
+  end
+
+  class WebhookEvent < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> WebhookEvent
+    def self.new: (id: String, type: String, created_at: String, data: Hash[String, untyped], ?raw: Hash[String, untyped]?) -> WebhookEvent
+    def initialize: (id: String, type: String, created_at: String, data: Hash[String, untyped], ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> WebhookEvent
+
+    attr_reader id: String
+    attr_reader type: String
+    attr_reader created_at: String
+    attr_reader data: Hash[String, untyped]
+  end
+
+  class Profile < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> Profile
+    def self.new: (id: String, name: String, email: String, image: String?, ?raw: Hash[String, untyped]?) -> Profile
+    def initialize: (id: String, name: String, email: String, image: String?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> Profile
+
+    attr_reader id: String
+    attr_reader name: String
+    attr_reader email: String
+    attr_reader image: String?
+  end
+
+  class Theme < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> Theme
+    def self.new: (id: String, name: String, style: Hash[String, untyped], created_at: String, updated_at: String, ?raw: Hash[String, untyped]?) -> Theme
+    def initialize: (id: String, name: String, style: Hash[String, untyped], created_at: String, updated_at: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> Theme
+
+    attr_reader id: String
+    attr_reader name: String
+    attr_reader style: Hash[String, untyped]
+    attr_reader created_at: String
+    attr_reader updated_at: String
+  end
+
+  class BarcodeOptions < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> BarcodeOptions
+    def self.new: (foreground: String, background: String, show_text: bool, bar_height_mm: Numeric, quiet_zone: Integer, scale: Integer, rotation: Numeric, ?raw: Hash[String, untyped]?) -> BarcodeOptions
+    def initialize: (foreground: String, background: String, show_text: bool, bar_height_mm: Numeric, quiet_zone: Integer, scale: Integer, rotation: Numeric, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> BarcodeOptions
+
+    attr_reader foreground: String
+    attr_reader background: String
+    attr_reader show_text: bool
+    attr_reader bar_height_mm: Numeric
+    attr_reader quiet_zone: Integer
+    attr_reader scale: Integer
+    attr_reader rotation: Numeric
+  end
+
+  class Barcode < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> Barcode
+    def self.new: (id: String, title: String?, format: String, format_label: String, value: String, folder_id: String?, image_url: String, created_at: String, updated_at: String, deleted_at: String?, organization_id: String?, options: BarcodeOptions, ?raw: Hash[String, untyped]?) -> Barcode
+    def initialize: (id: String, title: String?, format: String, format_label: String, value: String, folder_id: String?, image_url: String, created_at: String, updated_at: String, deleted_at: String?, organization_id: String?, options: BarcodeOptions, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> Barcode
+
+    attr_reader id: String
+    attr_reader title: String?
+    attr_reader format: String
+    attr_reader format_label: String
+    attr_reader value: String
+    attr_reader folder_id: String?
+    attr_reader image_url: String
+    attr_reader created_at: String
+    attr_reader updated_at: String
+    attr_reader deleted_at: String?
+    attr_reader organization_id: String?
+    attr_reader options: BarcodeOptions
+  end
+
+  class CommunityCreator < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> CommunityCreator
+    def self.new: (handle: String?, name: String, official: bool, verified: bool, ?raw: Hash[String, untyped]?) -> CommunityCreator
+    def initialize: (handle: String?, name: String, official: bool, verified: bool, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> CommunityCreator
+
+    attr_reader handle: String?
+    attr_reader name: String
+    attr_reader official: bool
+    attr_reader verified: bool
+  end
+
+  class CommunityItem < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> CommunityItem
+    def self.new: (id: String, type: String, name: String, description: String?, official: bool, tags: Array[String], likes: Integer, uses: Integer, version: Integer, license: String, url: String, published_at: String?, item_count: Integer?, creator: CommunityCreator, ?raw: Hash[String, untyped]?) -> CommunityItem
+    def initialize: (id: String, type: String, name: String, description: String?, official: bool, tags: Array[String], likes: Integer, uses: Integer, version: Integer, license: String, url: String, published_at: String?, item_count: Integer?, creator: CommunityCreator, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> CommunityItem
+
+    attr_reader id: String
+    attr_reader type: String
+    attr_reader name: String
+    attr_reader description: String?
+    attr_reader official: bool
+    attr_reader tags: Array[String]
+    attr_reader likes: Integer
+    attr_reader uses: Integer
+    attr_reader version: Integer
+    attr_reader license: String
+    attr_reader url: String
+    attr_reader published_at: String?
+    attr_reader item_count: Integer?
+    attr_reader creator: CommunityCreator
+  end
+
+  class CommunityItemDetail < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> CommunityItemDetail
+    def self.new: (id: String, type: String, name: String, description: String?, official: bool, tags: Array[String], likes: Integer, uses: Integer, version: Integer, license: String, url: String, published_at: String?, item_count: Integer?, style: Hash[String, untyped]?, content_types: Array[String], scan_score: Integer?, items: Array[String]?, page_type: String?, creator: CommunityCreator, ?raw: Hash[String, untyped]?) -> CommunityItemDetail
+    def initialize: (id: String, type: String, name: String, description: String?, official: bool, tags: Array[String], likes: Integer, uses: Integer, version: Integer, license: String, url: String, published_at: String?, item_count: Integer?, style: Hash[String, untyped]?, content_types: Array[String], scan_score: Integer?, items: Array[String]?, page_type: String?, creator: CommunityCreator, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> CommunityItemDetail
+
+    attr_reader id: String
+    attr_reader type: String
+    attr_reader name: String
+    attr_reader description: String?
+    attr_reader official: bool
+    attr_reader tags: Array[String]
+    attr_reader likes: Integer
+    attr_reader uses: Integer
+    attr_reader version: Integer
+    attr_reader license: String
+    attr_reader url: String
+    attr_reader published_at: String?
+    attr_reader item_count: Integer?
+    attr_reader style: Hash[String, untyped]?
+    attr_reader content_types: Array[String]
+    attr_reader scan_score: Integer?
+    attr_reader items: Array[String]?
+    attr_reader page_type: String?
+    attr_reader creator: CommunityCreator
+  end
+
+  class ArtCode < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ArtCode
+    def self.new: (id: String, short_link: String, ?raw: Hash[String, untyped]?) -> ArtCode
+    def initialize: (id: String, short_link: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ArtCode
+
+    attr_reader id: String
+    attr_reader short_link: String
+  end
+
+  class ArtImage < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ArtImage
+    def self.new: (image_url: String, width: Integer, height: Integer, seed: Integer, mode: String, blend: String, blend_strength: Numeric, text: String, visibility: Integer, creativity: Integer, written_prompt: String?, code: ArtCode?, ?raw: Hash[String, untyped]?) -> ArtImage
+    def initialize: (image_url: String, width: Integer, height: Integer, seed: Integer, mode: String, blend: String, blend_strength: Numeric, text: String, visibility: Integer, creativity: Integer, written_prompt: String?, code: ArtCode?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ArtImage
+
+    attr_reader image_url: String
+    attr_reader width: Integer
+    attr_reader height: Integer
+    attr_reader seed: Integer
+    attr_reader mode: String
+    attr_reader blend: String
+    attr_reader blend_strength: Numeric
+    attr_reader text: String
+    attr_reader visibility: Integer
+    attr_reader creativity: Integer
+    attr_reader written_prompt: String?
+    attr_reader code: ArtCode?
+  end
+
+  class ArtCredits < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ArtCredits
+    def self.new: (plan: String, limit: Integer?, used: Integer, remaining: Integer?, pooled: bool, resets_at: String, ?raw: Hash[String, untyped]?) -> ArtCredits
+    def initialize: (plan: String, limit: Integer?, used: Integer, remaining: Integer?, pooled: bool, resets_at: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ArtCredits
+
+    attr_reader plan: String
+    attr_reader limit: Integer?
+    attr_reader used: Integer
+    attr_reader remaining: Integer?
+    attr_reader pooled: bool
+    attr_reader resets_at: String
+  end
+
+  class ArtResult < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> ArtResult
+    def self.new: (data: ArtImage, credits: ArtCredits?, ?raw: Hash[String, untyped]?) -> ArtResult
+    def initialize: (data: ArtImage, credits: ArtCredits?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> ArtResult
+
+    attr_reader data: ArtImage
+    attr_reader credits: ArtCredits?
+  end
+end
