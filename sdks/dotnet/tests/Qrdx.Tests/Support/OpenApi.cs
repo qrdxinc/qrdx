@@ -142,9 +142,11 @@ internal sealed class OpenApi
 
         var problems = (results.Details ?? [])
             .Where(detail => detail.Errors is { Count: > 0 })
-            .SelectMany(detail => detail.Errors!.Select(error => $"{detail.InstanceLocation}: {error.Key} {error.Value}"))
+            .SelectMany(detail => detail.Errors!.Select(error => (Key: error.Key, Text: $"{detail.InstanceLocation} {detail.EvaluationPath}: {error.Key} {error.Value}")))
+            .OrderBy(error => error.Key is "allOf" or "anyOf" or "oneOf" ? 1 : 0)
+            .Select(error => error.Text)
             .Distinct()
-            .Take(8);
+            .Take(12);
         return string.Join("; ", problems);
     }
 
