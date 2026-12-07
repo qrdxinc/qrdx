@@ -197,7 +197,26 @@
       "maybeLater": "Może później",
       "thisFeatureIsPartOf": "Ta funkcja jest częścią planu Business.",
       "thisFeatureIsPartOf2": "Ta funkcja jest częścią planów Pro i Business.",
-      "ownerUpgrades": "Plan tego workspace’u mogą zmienić tylko jego właściciele i osoby odpowiedzialne za płatności. Poproś jedną z nich o przejście na {plan}."
+      "ownerUpgrades": "Plan tego workspace’u mogą zmienić tylko jego właściciele i osoby odpowiedzialne za płatności. Poproś jedną z nich o przejście na {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Własna domena w krótkim linku ({customDomains, plural, one {# własna domena} few {# własne domeny} many {# własnych domen} other {# własnej domeny}})",
+          "customSlug": "Końcówka linku, którą wybierasz sam, zamiast losowej",
+          "scanEmails": "E-mail przy każdym kamieniu milowym skanów oraz cotygodniowe podsumowanie",
+          "linkControls": "Hasła, daty rozpoczęcia i zakończenia oraz limity skanów",
+          "aiArt": "{aiArt, plural, one {# obraz AI art} few {# obrazy AI art} many {# obrazów AI art} other {# obrazu AI art}} miesięcznie",
+          "unlimited": "Nielimitowane dynamiczne kody QR, hostowane strony i historia skanów"
+        },
+        "business": {
+          "everythingInPro": "Wszystko z planu Pro",
+          "whiteLabel": "Strony white-label z własnym CSS",
+          "noFooter": "Hostowane strony bez stopki QRdx",
+          "domainsAndMembers": "{customDomains, number} własnych domen i nielimitowana liczba członków zespołu",
+          "members": "Nielimitowana liczba członków zespołu",
+          "conversionsAndWebhooks": "Śledzenie konwersji i webhooki",
+          "webhooks": "Webhooki"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} miesięcznie",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Wypróbuj Pro za darmo przez {days, number} dni",
-      "note": "Karta nie jest potrzebna, a po zakończeniu nic nie zostanie pobrane. Od {freezeFromDate} kody ponad limitem planu Darmowy nadal przekierowują po zakończeniu okresu próbnego, ale są zamrożone, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz, które zachować. Grafika AI i czat AI wracają do limitu planu Darmowy.",
+      "note": "Karta nie jest potrzebna, a po zakończeniu nic nie jest pobierane.",
+      "whenItEnds": "Od {freezeFromDate} kody ponad limitem planu Darmowy po jego zakończeniu nadal przekierowują, ale są zamrożone, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz, które zachować. AI art i czat AI zostają na limicie planu Darmowy.",
       "started": "Twój podgląd Pro jest aktywny do {date}.",
       "errors": {
         "alreadyUsed": "Podgląd Pro został już przez Ciebie wykorzystany.",
@@ -9611,6 +9631,7 @@
       "heading": "Twój kod doczekał się pierwszego skanu",
       "body": "Ktoś właśnie zeskanował kod {code}. Twój kod QR jest aktywny i działa.",
       "pro": "<link>Pro</link> wysyła też e-maile po osiągnięciu {first}, {second} i {third} skanów i więcej oraz może wysyłać cotygodniowe podsumowanie.",
+      "tryPro": "<link>Wypróbuj Pro za darmo przez {days, number} dni</link>, bez karty.",
       "freeReason": "Dostajesz tę wiadomość, bo jeden z Twoich kodów doczekał się pierwszego skanu. QRdx wysyła ją raz dla każdego kodu."
     },
     "scanMilestone": {

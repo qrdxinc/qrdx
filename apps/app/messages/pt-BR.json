@@ -197,7 +197,26 @@
       "maybeLater": "Agora não",
       "thisFeatureIsPartOf": "Este recurso faz parte do plano Business.",
       "thisFeatureIsPartOf2": "Este recurso faz parte do Pro e do Business.",
-      "ownerUpgrades": "Só os proprietários e os membros de cobrança deste workspace podem mudar o plano. Peça a um deles para fazer o upgrade para {plan}."
+      "ownerUpgrades": "Só os proprietários e os membros de cobrança deste workspace podem mudar o plano. Peça a um deles para fazer o upgrade para {plan}.",
+      "highlights": {
+        "pro": {
+          "customDomain": "Seu próprio domínio no link curto ({customDomains, plural, one {# domínio personalizado} other {# domínios personalizados}})",
+          "customSlug": "Um final de link que você escolhe, em vez de um aleatório",
+          "scanEmails": "Um e-mail a cada marco de leituras, além de um resumo semanal",
+          "linkControls": "Senhas, datas de início e fim e limites de leituras",
+          "aiArt": "{aiArt, plural, one {# imagem de arte com IA} other {# imagens de arte com IA}} por mês",
+          "unlimited": "QR codes dinâmicos, páginas hospedadas e histórico de leituras ilimitados"
+        },
+        "business": {
+          "everythingInPro": "Tudo do Pro",
+          "whiteLabel": "Páginas white-label com CSS personalizado",
+          "noFooter": "Páginas hospedadas sem o rodapé do QRdx",
+          "domainsAndMembers": "{customDomains, number} domínios personalizados e membros de equipe ilimitados",
+          "members": "Membros de equipe ilimitados",
+          "conversionsAndWebhooks": "Rastreamento de conversões e webhooks",
+          "webhooks": "Webhooks"
+        }
+      }
     },
     "checkoutButtons": {
       "month": "{plan} · {price} por mês",
@@ -214,7 +233,8 @@
     },
     "proPreview": {
       "start": "Teste o Pro grátis por {days, number} dias",
-      "note": "Não precisa de cartão e nada é cobrado quando o período termina. A partir de {freezeFromDate}, os códigos acima do limite do plano Grátis quando ele terminar continuam redirecionando, mas ficam congelados até você fazer upgrade ou escolher quais manter. A arte com IA e o chat com IA continuam com a cota do plano Grátis.",
+      "note": "Não precisa de cartão, e nada é cobrado quando termina.",
+      "whenItEnds": "A partir de {freezeFromDate}, os códigos acima do limite do Grátis, quando termina, continuam redirecionando, mas ficam congelados até você fazer upgrade ou escolher quais manter. A arte com IA e o chat com IA voltam ao limite do Grátis.",
       "started": "Seu teste do Pro está ativo até {date}.",
       "errors": {
         "alreadyUsed": "Você já usou seu teste do Pro.",
@@ -9611,6 +9631,7 @@
       "heading": "Seu código teve a primeira leitura",
       "body": "Alguém acabou de ler {code}. Seu QR code está ativo e funcionando.",
       "pro": "O <link>Pro</link> também avisa você por e-mail nas leituras {first}, {second} e {third} e nas seguintes, e pode enviar um resumo semanal.",
+      "tryPro": "<link>Teste o Pro grátis por {days, number} dias</link>, sem precisar de cartão.",
       "freeReason": "Você está recebendo este e-mail porque um código que você criou teve a primeira leitura. O QRdx envia este aviso uma vez por código."
     },
     "scanMilestone": {

@@ -13,6 +13,7 @@ import {
 import { ArrowRight, Copy, Flash, Setting4 } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 import {
+  type ComponentProps,
   useCallback,
   useEffect,
   useEffectEvent,
@@ -22,6 +23,9 @@ import {
 } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useGateCheckout } from "@/components/billing/checkout-buttons";
+import { ProPreviewButton } from "@/components/billing/pro-preview-button";
+import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import {
   currentBuilderRequest,
   openPlaygroundBuilder,
@@ -32,6 +36,7 @@ import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { markProgrammaticQrContent } from "@/lib/analytics/react";
 import { usePostLoginAction } from "@/lib/hooks/use-post-login-action";
+import { useSubscription } from "@/lib/hooks/use-subscription";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
 import {
   createDynamicCode,
@@ -290,6 +295,8 @@ export function DynamicLimitCard({
   message,
   onUpgrade,
   invite = false,
+  preview = false,
+  onPreviewStarted,
 }: {
   message: string;
   onUpgrade: () => void;
@@ -298,6 +305,13 @@ export function DynamicLimitCard({
    * lib/invites): one line under the upgrade, never instead of it.
    */
   invite?: boolean;
+  /**
+   * "Try Pro free" under the buttons, without the extra dialog
+   * (PlaygroundLimitCard says when)
+   */
+  preview?: boolean;
+  /** After the preview started: the limit no longer applies */
+  onPreviewStarted?: () => void;
 }) {
   const t = useTranslations("editor.dynamicLinkToggle");
   // Only Free caps dynamic codes.
@@ -315,6 +329,14 @@ export function DynamicLimitCard({
           <Link href={dashboardEntry("codes")}>{t("manageCodes")}</Link>
         </Button>
       </div>
+      {preview && (
+        // At its own width, like the buttons above, with the note under it.
+        <ProPreviewButton
+          className="items-start pt-1"
+          onStarted={onPreviewStarted}
+          source="inline_limit"
+        />
+      )}
       {invite && (
         <p className="text-muted-foreground text-pretty">
           {t.rich("inviteForMore", {
@@ -335,6 +357,37 @@ export function DynamicLimitCard({
       )}
     </div>
   );
+}
+
+/**
+ * The playground's limit card, offering the Pro preview itself by the Get
+ * Pro dialog's rule (components/get-pro-dialog.tsx): the dialog would show
+ * checkout, the person may start a preview, and their plan is the one
+ * behind the gate, read again from GET /api/subscription when the card
+ * appears, as the dialog does. Dynamic codes aren't an AI allowance, so a
+ * preview lifts them.
+ */
+export function PlaygroundLimitCard(
+  props: Omit<ComponentProps<typeof DynamicLimitCard>, "preview">,
+) {
+  const shellCanUpgrade = useGetProDialogStore(
+    (state) => state.shellCanUpgrade,
+  );
+  const { buttons, canLift } = useGateCheckout({
+    open: true,
+    plan: "pro",
+    payer: "workspace",
+    shellCanUpgrade,
+  });
+  const { subscriptionStatus } = useSubscription();
+  const preview =
+    buttons &&
+    offersProPreview({
+      preview: subscriptionStatus?.proPreview,
+      canLift,
+      plan: "pro",
+    });
+  return <DynamicLimitCard {...props} preview={preview} />;
 }
 
 // A choice on the panel's surface: nothing at rest, a soft fill on hover,
@@ -670,9 +723,10 @@ export function DynamicLinkToggle() {
       )}
 
       {limitMessage && !linked && (
-        <DynamicLimitCard
+        <PlaygroundLimitCard
           invite={limitInvite}
           message={limitMessage}
+          onPreviewStarted={() => setLimitMessage(null)}
           onUpgrade={openGetProDialog}
         />
       )}

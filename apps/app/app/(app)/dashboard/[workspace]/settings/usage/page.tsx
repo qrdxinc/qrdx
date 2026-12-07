@@ -22,6 +22,7 @@ import { PageSection } from "@/components/app-shell/page-section";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { knownCheckoutSurface, withSurface } from "@/lib/checkout-surface";
 import {
   FREEZE_EFFECTIVE_AT,
   FREEZE_EFFECTIVE_DATE_LABEL,
@@ -45,7 +46,10 @@ export default async function UsagePage({
   searchParams,
 }: {
   params: Promise<{ workspace: string }>;
-  searchParams: Promise<{ billing?: string | string[] }>;
+  searchParams: Promise<{
+    billing?: string | string[];
+    from?: string | string[];
+  }>;
 }) {
   const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.settings.usage.page");
@@ -61,8 +65,11 @@ export default async function UsagePage({
   ]);
 
   // Set by /settings/portal when the Polar customer portal can't be opened.
-  const { billing } = await searchParams;
+  const { billing, from } = await searchParams;
   const portalUnavailable = billing === "unavailable";
+  // A link that brought them here to start the Pro preview (the first-scan
+  // email's ?from=first_scan_email) is recorded with it; else Plan & usage.
+  const previewSource = knownCheckoutSurface(from) ?? "plan_usage";
 
   const planName = PLAN_NAMES[usage.plan];
   const subscription = usage.subscription;
@@ -161,8 +168,10 @@ export default async function UsagePage({
               preview={
                 offerPreview
                   ? {
+                      source: previewSource,
                       // Under its button, not in the plan line across the section.
-                      note: tPreview("note", {
+                      note: tPreview("note"),
+                      whenItEnds: tPreview("whenItEnds", {
                         freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
                       }),
                     }
@@ -174,7 +183,8 @@ export default async function UsagePage({
                       label: intl.t("upgradeTo", {
                         plan: PLAN_NAMES[upgrade.plan],
                       }),
-                      href: upgrade.href,
+                      // Checkouts from it are recorded as Plan & usage's.
+                      href: withSurface(upgrade.href, "plan_usage"),
                       primary: subscription === null,
                     }
                   : null

@@ -15,6 +15,7 @@ import { holdsPlanRole } from "./permissions";
 import {
   AI_ART_PER_MONTH,
   API_REQUESTS_PER_DAY,
+  CUSTOM_DOMAINS,
   FILE_STORAGE_BYTES,
   FORM_RESPONSES_PER_MONTH,
   MAX_FILE_BYTES,
@@ -190,7 +191,7 @@ export const PLAN_LIMITS: Record<Plan, PlanLimits> = {
     maxFileBytes: MAX_FILE_BYTES.free,
     analyticsRetentionDays: SCAN_HISTORY_DAYS.free,
     rawScanRetentionDays: 365,
-    customDomains: 0,
+    customDomains: CUSTOM_DOMAINS.free,
     customSlugs: false,
     teams: false,
     teamMembers: 1,
@@ -235,7 +236,7 @@ export const PLAN_LIMITS: Record<Plan, PlanLimits> = {
     analyticsRetentionDays: SCAN_HISTORY_DAYS.pro,
     // Same planned threshold as Business: both keep the whole history.
     rawScanRetentionDays: 395,
-    customDomains: 5,
+    customDomains: CUSTOM_DOMAINS.pro,
     customSlugs: true,
     teams: true,
     teamMembers: PRO_TEAM_MEMBERS,
@@ -278,7 +279,7 @@ export const PLAN_LIMITS: Record<Plan, PlanLimits> = {
     analyticsRetentionDays: SCAN_HISTORY_DAYS.business,
     // Planned: ~13 months raw, then daily rollups. Not built, so not advertised.
     rawScanRetentionDays: 395,
-    customDomains: 25,
+    customDomains: CUSTOM_DOMAINS.business,
     customSlugs: true,
     teams: true,
     teamMembers: UNLIMITED,
