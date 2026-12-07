@@ -14,6 +14,7 @@ import type {
   Barcode,
   BarcodeImageParams,
   Code,
+  CodeSummary,
   CommunityItem,
   CommunityItemDetail,
   Conversion,
@@ -43,12 +44,10 @@ import type {
   WebhookEvent,
 } from "./types";
 
-/** Options for `codes.create` and `codes.createMany`. */
+/** Options for `codes.create`, `codes.createMany` and `codes.createManyMinimal`. */
 export interface CreateCodeOptions extends RequestOptions {
   /** Sent as `Idempotency-Key`. Defaults to a new UUID per call, kept across its retries. */
   idempotencyKey?: string;
-  /** Sends `Prefer: return=minimal`: each code comes back without its `style`. */
-  minimal?: boolean;
 }
 
 /** Options for `render()`: the `GET /qr` query, with the design as an object. */
@@ -117,11 +116,11 @@ function uuid(): string {
   return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex.slice(6, 8).join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10).join("")}`;
 }
 
-function createHeaders(options: CreateCodeOptions) {
+function createHeaders(options: CreateCodeOptions, minimal = false) {
   return {
     // One key per call, so a retry after a timeout never creates codes twice
     "Idempotency-Key": options.idempotencyKey ?? uuid(),
-    Prefer: options.minimal ? "return=minimal" : undefined,
+    Prefer: minimal ? "return=minimal" : undefined,
   };
 }
 
@@ -133,7 +132,7 @@ function atLeastOne<T>(inputs: T[]): T[] {
 }
 
 function requestOptions(options: CreateCodeOptions): RequestOptions {
-  const { idempotencyKey: _key, minimal: _minimal, ...rest } = options;
+  const { idempotencyKey: _key, ...rest } = options;
   return rest;
 }
 
@@ -299,6 +298,29 @@ export class Codes extends Resource {
         path: "/codes",
         body: atLeastOne(inputs),
         headers: createHeaders(options),
+        retrySafe: true,
+        read: "data",
+      }),
+      requestOptions(options)
+    );
+  }
+
+  /**
+   * `createMany` with `Prefer: return=minimal`: each code comes back as a
+   * `CodeSummary` (id, links, destination, title, status, creation time),
+   * without its design, so a large batch answers faster and stays under the
+   * 4 MB a response can carry. `get` returns a code in full.
+   */
+  createManyMinimal(
+    inputs: CreateCodeInput[],
+    options: CreateCodeOptions = {}
+  ): Promise<CodeSummary[]> {
+    return this.send(
+      () => ({
+        method: "POST",
+        path: "/codes",
+        body: atLeastOne(inputs),
+        headers: createHeaders(options, true),
         retrySafe: true,
         read: "data",
       }),
