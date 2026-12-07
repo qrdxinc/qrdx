@@ -47,7 +47,7 @@ The resources follow the API's sections:
 
 | Resource | Methods |
 | --- | --- |
-| `client.codes` | `list`, `each`, `create`, `create_many`, `get`, `update`, `delete`, `scans`, `each_scan_event` |
+| `client.codes` | `list`, `each`, `create`, `create_many`, `create_many_minimal`, `get`, `update`, `delete`, `scans`, `each_scan_event` |
 | `client.aliases` | `list`, `add`, `delete` |
 | `client.conversions` | `create` |
 | `client.hooks` | `list`, `create`, `get`, `delete`, `samples` |
@@ -56,6 +56,8 @@ The resources follow the API's sections:
 | `client.community` | `list`, `each`, `get` |
 | `client.art` | `create`, `create_png` |
 | `client` | `render`, `me` |
+
+`codes.create_many_minimal` creates codes with `Prefer: return=minimal` and returns a `Qrdx::CodeSummary` for each: the code's id, back-half, links, destination, title, status and creation time, without its design or scans. `codes.get` returns a code in full.
 
 Arguments are keywords named after the API's fields in snake_case (`destination_url:`, `domain_id:`, `folder_id:`); ids are positional. Answers are frozen `Data` objects, such as `Qrdx::Code`, `Qrdx::Barcode` and `Qrdx::ScanAnalytics`, with snake_case readers (`code.scan_count`, `scans.countries.first.value`). `raw` is the hash the API sent, with its own camelCase keys, and `code["shortLink"]` reads it by the API's name.
 
@@ -108,7 +110,7 @@ A call that needs a key raises `Qrdx::MissingAPIKeyError` before it sends anythi
 
 A 429 is retried after the wait its `Retry-After` asks for. When that wait is longer than `max_retry_wait` (the daily quota resets at midnight UTC), the `Qrdx::RateLimitError` comes at once with `retry_after` set.
 
-A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `codes.create` and `create_many`, which send an `Idempotency-Key` (pass your own as `idempotency_key:`, or each call gets a new one); `aliases.add`; `conversions.create` with an `id:`; `barcodes.render`; and `art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
+A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `codes.create`, `create_many` and `create_many_minimal`, which send an `Idempotency-Key` (pass your own as `idempotency_key:`, or each call gets a new one); `aliases.add`; `conversions.create` with an `id:`; `barcodes.render`; and `art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
 
 ## Lists
 

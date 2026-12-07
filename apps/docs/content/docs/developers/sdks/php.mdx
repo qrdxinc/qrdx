@@ -55,7 +55,7 @@ The services follow the API's sections:
 
 | Service | Methods |
 | --- | --- |
-| `$client->codes` | `list`, `all`, `create`, `createMany`, `get`, `update`, `delete`, `scans`, `scanEvents` |
+| `$client->codes` | `list`, `all`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `scanEvents` |
 | `$client->aliases` | `list`, `add`, `delete` |
 | `$client->conversions` | `create` |
 | `$client->hooks` | `list`, `create`, `get`, `delete`, `samples` |
@@ -64,6 +64,8 @@ The services follow the API's sections:
 | `$client->community` | `list`, `all`, `get` |
 | `$client->art` | `create`, `createPng` |
 | `$client` | `render`, `me` |
+
+`codes->createManyMinimal()` creates codes with `Prefer: return=minimal` and returns a `Qrdx\Model\CodeSummary` for each: the code's id, back-half, links, destination, title, status and creation time, without its design or scans. `codes->get()` returns a code in full.
 
 Arguments are named after the API's fields (`destinationUrl`, `domainId`, `folderId`). Answers are readonly objects in `Qrdx\Model`, such as `Code`, `Barcode` and `ScanAnalytics`, with typed properties; dates are `DateTimeImmutable`. A design stays an array in the API's JSON shape, the same `style` a saved theme or the editor has.
 
@@ -117,7 +119,7 @@ A call that needs a key throws `MissingApiKeyException` before it sends anything
 
 A 429 is retried after the wait its `Retry-After` asks for. When that wait is longer than `maxRetryWait` (the daily quota resets at midnight UTC), the `RateLimitException` comes at once with `retryAfter` set.
 
-A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `codes->create` and `createMany`, which send an `Idempotency-Key` (pass your own as `idempotencyKey:`, or each call gets a new one); `aliases->add`; `conversions->create` with an `id`; `barcodes->render`; and `art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
+A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `codes->create`, `createMany` and `createManyMinimal`, which send an `Idempotency-Key` (pass your own as `idempotencyKey:`, or each call gets a new one); `aliases->add`; `conversions->create` with an `id`; `barcodes->render`; and `art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
 
 Timeouts belong to your HTTP client. AI art can take a minute and a half, so give the client a timeout of at least 90 seconds if you call `$client->art`.
 

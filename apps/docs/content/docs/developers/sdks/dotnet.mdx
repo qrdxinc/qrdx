@@ -40,6 +40,8 @@ Console.WriteLine(code.ShortLink);
 
 The services follow the API's sections: `client.Codes`, `Aliases`, `Conversions`, `Hooks`, `Themes`, `Barcodes`, `Community` and `Art`, plus `client.MeAsync()` and `client.RenderAsync(…)`. Answers are immutable records with the API's fields in PascalCase.
 
+`client.Codes.CreateManyMinimalAsync` creates codes with `Prefer: return=minimal` and returns a `CodeSummary` for each: the code's id, back-half, links, destination, title, status and creation time, without its design or scans. `Code` extends `CodeSummary`.
+
 Create one client and share it. It's safe to use from many threads at once, like the `HttpClient` under it. Settings go in `QrdxClientOptions`:
 
 ```csharp title="Program.cs"

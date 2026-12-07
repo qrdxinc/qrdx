@@ -98,7 +98,7 @@ Every endpoint of the [API reference](/docs/developers/api) has a method:
 | Group | Methods |
 | --- | --- |
 | `client.render(...)` | A QR code image from `GET /qr`: any design, as SVG, PNG, WebP, GIF, BMP, ICO, TIFF or EPS. No key needed |
-| `client.codes` | `list`, `iter`, `create`, `create_many`, `get`, `update`, `delete`, `scans`, `iter_scan_events` |
+| `client.codes` | `list`, `iter`, `create`, `create_many`, `create_many_minimal`, `get`, `update`, `delete`, `scans`, `iter_scan_events` |
 | `client.aliases` | `list`, `add`, `delete` (path aliases on a custom domain) |
 | `client.hooks` | `list`, `create`, `get`, `delete`, `samples` |
 | `client.barcodes` | `render` (no key), `list`, `iter`, `create`, `get`, `update`, `delete`, `image` |
@@ -107,6 +107,8 @@ Every endpoint of the [API reference](/docs/developers/api) has a method:
 | `client.conversions` | `create` |
 | `client.art` | `create`, `create_png` |
 | `client.me()` | The user the key acts for |
+
+`codes.create_many_minimal` creates codes with `Prefer: return=minimal` and returns a `CodeSummary` (a typed dict) for each: the code's id, back-half, links, destination, title, status and creation time, without its design or scans. `codes.get` returns a code in full.
 
 Responses are the API's JSON as dicts, typed with `TypedDict`s in `qrdx.types`. Lists come back as a `qrdx.Page` (`data`, `total`, `limit`, `offset`); the `iter` methods walk every page. Images come back as a `qrdx.Image` with `content`, `content_type`, `text` and `save()`.
 

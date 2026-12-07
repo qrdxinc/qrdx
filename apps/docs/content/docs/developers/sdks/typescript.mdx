@@ -64,7 +64,7 @@ Every operation in the [API reference](/docs/developers/api) has a method:
 | Group | Methods |
 | --- | --- |
 | `qrdx.render(value, options)` | A QR code image from `GET /qr`: any design, as SVG, PNG, WebP, GIF, BMP, ICO, TIFF or EPS. No key, except for a logo uploaded to the workspace (`logoFileId`) |
-| `qrdx.codes` | `list`, `iterate`, `create`, `createMany`, `get`, `update`, `delete`, `scans`, `iterateScanEvents` |
+| `qrdx.codes` | `list`, `iterate`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `iterateScanEvents` |
 | `qrdx.aliases` | `list`, `add`, `delete`: [path aliases](/docs/migrate#path-aliases), old links on a custom domain |
 | `qrdx.conversions` | `create` |
 | `qrdx.hooks` | `list`, `create`, `get`, `delete`, `samples` |
@@ -73,6 +73,8 @@ Every operation in the [API reference](/docs/developers/api) has a method:
 | `qrdx.community` | `list`, `iterate`, `get` (no key) |
 | `qrdx.art` | `create`, `createPng` |
 | `qrdx.me()` | The user the key acts for |
+
+`codes.createManyMinimal` creates codes with `Prefer: return=minimal` and returns a `CodeSummary` for each: the code's id, back-half, links, destination, title, status and creation time, without its design or scans. `codes.get` returns a code in full.
 
 Inputs and results are the API's own JSON, typed: the package exports `Code`, `CreateCodeInput`, `UpdateCodeInput`, `Style`, `ColorConfig`, `ScanAnalytics`, `ScanEvent`, `PathAlias`, `Hook`, `WebhookEvent`, `Barcode`, `Theme`, `CommunityItem`, `Profile` and the rest, and the generated `paths`, `operations` and `components` for anything else. Hooks and webhook events use snake_case (`target_url`, `created_at`), as the API sends them.
 

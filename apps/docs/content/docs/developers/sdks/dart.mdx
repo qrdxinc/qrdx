@@ -120,6 +120,8 @@ Future<void> main() async {
 
 `QrdxClient` has a method for each of the API's 30 operations: codes, scans, path aliases, conversions, hooks, themes, saved barcodes, AI art, community items, the profile, and the QR and barcode images. Each response is a typed model, and its `json` has the whole response.
 
+`createCodesMinimal` creates codes with `Prefer: return=minimal` and returns a `QrdxCodeSummary` for each: the code's id, back-half, links, destination, title, status and creation time, without its design or scans. A `QrdxDynamicCode` has the same getters and the rest of the code.
+
 - **Errors** are `QrdxApiException` subclasses by HTTP status: `QrdxValidationException` (400, with `details`), `QrdxAuthenticationException` (401), `QrdxPaymentRequiredException` (402), `QrdxPermissionException` (403), `QrdxNotFoundException` (404), `QrdxConflictException` (409), `QrdxRateLimitException` (429), `QrdxServerException` (5xx) and `QrdxRequestException` (other 4xx). Each has the API's `code`, which never changes (constants in `QrdxErrorCode`, explained on [Errors](/docs/developers/errors)), and `message`, `data` and `docs`.
 - **Retries.** A 429 waits `Retry-After` and tries again. A 5xx or a dropped connection is retried with backoff when the request is safe to repeat: GET, DELETE and PATCH, and a POST with an idempotency key (`createCode(..., idempotencyKey: …)`). `maxRetries` sets how many times (2).
 - **Pages.** `listCodes` returns one page; `listAllCodes` and `listAllBarcodes` walk every page.
