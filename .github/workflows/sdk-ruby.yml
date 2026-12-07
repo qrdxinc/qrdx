@@ -67,7 +67,7 @@ jobs:
         run: bundle exec rubocop
 
       - name: The signatures are valid RBS
-        run: bundle exec rbs -I sig validate
+        run: bundle exec rbs -r bigdecimal -r json -r net-http -r openssl -r securerandom -r time -r uri -r zlib -I sig validate
 
       - name: Steep
         run: bundle exec steep check
