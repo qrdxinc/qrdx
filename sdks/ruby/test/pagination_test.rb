@@ -27,7 +27,7 @@ class PaginationTest < Minitest::Test
     ids = client.codes.each(q: "menu", page_size: 3).map(&:id)
 
     assert_equal (0...7).map { |index| "cm#{index}" }, ids
-    assert_equal [%w[0 3], %w[3 3], %w[6 3]], mock.calls.map { |call| call.query.values_at("offset", "limit") }
+    assert_equal([%w[0 3], %w[3 3], %w[6 3]], mock.calls.map { |call| call.query.values_at("offset", "limit") })
     assert(mock.calls.all? { |call| call.query["q"] == "menu" })
   end
 
@@ -103,13 +103,14 @@ class PaginationTest < Minitest::Test
     event = { "scannedAt" => "2026-12-01T10:00:00.000Z", "country" => "DE", "region" => nil, "city" => nil,
               "latitude" => nil, "longitude" => nil, "locationAccuracyM" => nil, "locationSource" => nil,
               "deviceType" => "mobile", "os" => "iOS", "browser" => "Safari", "referer" => nil, "source" => "qr" }
-    mock.answer(200, json: { "data" => scans.merge("events" => [event, event], "nextBefore" => "2026-12-01T09:00:00.000Z") })
+    mock.answer(200,
+                json: { "data" => scans.merge("events" => [event, event], "nextBefore" => "2026-12-01T09:00:00.000Z") })
     mock.answer(200, json: { "data" => scans.merge("events" => [event], "nextBefore" => nil) })
     events = client.codes.each_scan_event("cm1", range: "7d", page_size: 2).to_a
 
     assert_equal 3, events.size
     assert_equal "iOS", events.first.os
-    assert_equal [nil, "2026-12-01T09:00:00.000Z"], mock.calls.map { |call| call.query["before"] }
+    assert_equal([nil, "2026-12-01T09:00:00.000Z"], mock.calls.map { |call| call.query["before"] })
     assert(mock.calls.all? { |call| call.query["limit"] == "2" && call.query["range"] == "7d" })
   end
 end

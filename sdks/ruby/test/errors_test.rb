@@ -106,6 +106,7 @@ class ErrorsTest < Minitest::Test
 
   def test_mistakes_are_caught_before_sending
     api = client
+
     [
       -> { api.codes.get("") },
       -> { api.codes.get(nil) },

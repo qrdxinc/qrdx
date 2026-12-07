@@ -67,7 +67,10 @@ module Qrdx
 
     def field(response, name)
       body = json(response)
-      raise DecodeError, "the API answered #{response.status} without \"#{name}\"" unless body.is_a?(Hash) && body.key?(name)
+      unless body.is_a?(Hash) && body.key?(name)
+        raise DecodeError,
+              "the API answered #{response.status} without \"#{name}\""
+      end
 
       body[name]
     end

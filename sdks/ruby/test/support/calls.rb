@@ -21,7 +21,8 @@ module QrdxTest
     "createConversion" => [
       Qrdx::Conversion,
       lambda do |c|
-        c.conversions.create(sid: "s_0123456789abcdef", name: "purchase", value: "19.99", currency: "EUR", id: "order-1042")
+        c.conversions.create(sid: "s_0123456789abcdef", name: "purchase", value: "19.99", currency: "EUR",
+                             id: "order-1042")
       end
     ],
     "listHooks" => [Array, ->(c) { c.hooks.list }],

@@ -36,8 +36,8 @@ module QrdxTest
     @sleeps ||= Sleeps.new
   end
 
-  def client(api_key: KEY, **options)
-    Qrdx::Client.new(api_key:, base_url: MockAPI::BASE_URL, adapter: mock, sleep: sleeps, **options)
+  def client(api_key: KEY, **)
+    Qrdx::Client.new(api_key:, base_url: MockAPI::BASE_URL, adapter: mock, sleep: sleeps, **)
   end
 
   # Sets environment variables for the block, then puts them back.
@@ -58,7 +58,12 @@ module QrdxTest
         media = MockAPI.resolve(response).dig("content", "application/json")
         next [] if media.nil?
 
-        examples = media.key?("example") ? { "example" => { "value" => media["example"] } } : media.fetch("examples", {})
+        examples = if media.key?("example")
+                     { "example" => { "value" => media["example"] } }
+                   else
+                     media.fetch("examples",
+                                 {})
+                   end
         examples.map { |name, example| [operation.id, status.to_i, name, MockAPI.resolve(example).fetch("value")] }
       end
     end

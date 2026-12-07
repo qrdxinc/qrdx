@@ -59,21 +59,22 @@ class NetHTTPAdapterTest < Minitest::Test
 
   PROFILE = { "data" => { "id" => "u1", "name" => "Ada", "email" => "ada@example.com", "image" => nil } }.freeze
 
-  def serve(&handler)
-    @server = LocalServer.new(&handler)
+  def serve(&)
+    @server = LocalServer.new(&)
   end
 
   def teardown
     @server&.close
   end
 
-  def api(**options)
-    Qrdx::Client.new(api_key: KEY, base_url: @server.base_url, sleep: sleeps, **options)
+  def api(**)
+    Qrdx::Client.new(api_key: KEY, base_url: @server.base_url, sleep: sleeps, **)
   end
 
   def test_a_get_with_its_query_and_headers
     serve do |request|
-      [200, { "Content-Type" => "application/json" }, request[:line].include?("/community/") ? list : JSON.generate(PROFILE)]
+      [200, { "Content-Type" => "application/json" },
+       request[:line].include?("/community/") ? list : JSON.generate(PROFILE)]
     end
     profile = api.me
     page = api.community.list(q: "caf\u00E9 menu", limit: 5)

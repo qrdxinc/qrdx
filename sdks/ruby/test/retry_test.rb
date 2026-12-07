@@ -224,14 +224,14 @@ class RetryTest < Minitest::Test
   def test_parse_retry_after
     now = Time.utc(2026, 12, 7, 12, 0, 0)
 
-    assert_in_delta 5.0, Qrdx::Client.parse_retry_after("5", now:)
-    assert_in_delta 1.5, Qrdx::Client.parse_retry_after(" 1.5 ", now:)
-    assert_in_delta 0.0, Qrdx::Client.parse_retry_after("-3", now:)
-    assert_in_delta 90.0, Qrdx::Client.parse_retry_after("Mon, 07 Dec 2026 12:01:30 GMT", now:)
-    assert_in_delta 0.0, Qrdx::Client.parse_retry_after("Mon, 07 Dec 2026 11:00:00 GMT", now:)
-    assert_nil Qrdx::Client.parse_retry_after("soon", now:)
-    assert_nil Qrdx::Client.parse_retry_after("", now:)
-    assert_nil Qrdx::Client.parse_retry_after(nil, now:)
+    assert_in_delta 5.0, Qrdx::Retries.parse_retry_after("5", now:)
+    assert_in_delta 1.5, Qrdx::Retries.parse_retry_after(" 1.5 ", now:)
+    assert_in_delta 0.0, Qrdx::Retries.parse_retry_after("-3", now:)
+    assert_in_delta 90.0, Qrdx::Retries.parse_retry_after("Mon, 07 Dec 2026 12:01:30 GMT", now:)
+    assert_in_delta 0.0, Qrdx::Retries.parse_retry_after("Mon, 07 Dec 2026 11:00:00 GMT", now:)
+    assert_nil Qrdx::Retries.parse_retry_after("soon", now:)
+    assert_nil Qrdx::Retries.parse_retry_after("", now:)
+    assert_nil Qrdx::Retries.parse_retry_after(nil, now:)
   end
 
   def test_max_retries_must_be_zero_or_more

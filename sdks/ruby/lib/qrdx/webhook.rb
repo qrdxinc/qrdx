@@ -29,19 +29,9 @@ module Qrdx
     # +payload+ is the raw request body, before any JSON parsing; +header+ is +X-QRdx-Signature+.
     # Timestamps more than +tolerance+ seconds from +now+ (five minutes by default) are refused.
     def verify!(payload, header, secret, tolerance: DEFAULT_TOLERANCE, now: Time.now)
-      raise ArgumentError, "payload must be the raw body, as a String" unless payload.is_a?(String)
-      raise ArgumentError, "tolerance must be a number of seconds" unless tolerance.is_a?(Numeric)
-      raise InvalidSignatureError, "no signing secret given" if !secret.is_a?(String) || secret.empty?
-      raise InvalidSignatureError, "no #{HEADER} header" if header.nil? || header == ""
-      raise InvalidSignatureError, "#{HEADER} isn't a String" unless header.is_a?(String)
-
+      check_arguments(payload, header, secret, tolerance)
       timestamp, received = parse(header)
-      raise InvalidSignatureError, "#{HEADER} has no timestamp" if timestamp.nil?
-      raise InvalidSignatureError, "#{HEADER} has no v1 signature" if received.empty?
-      if !timestamp.finite? || (now.to_f - timestamp).abs > tolerance
-        raise InvalidSignatureError, "the timestamp is outside the tolerance (check the server's clock)"
-      end
-
+      check_timestamp(timestamp, received, tolerance, now)
       expected = signature(payload, secret, timestamp)
       return true if received.any? { |value| secure_compare(value, expected) }
 
@@ -74,6 +64,22 @@ module Qrdx
     # The hex +v1+ HMAC-SHA256 of +<timestamp>.<payload>+.
     def signature(payload, secret, timestamp)
       OpenSSL::HMAC.hexdigest("SHA256", secret.b, "#{timestamp}.".b + payload.b)
+    end
+
+    def check_arguments(payload, header, secret, tolerance)
+      raise ArgumentError, "payload must be the raw body, as a String" unless payload.is_a?(String)
+      raise ArgumentError, "tolerance must be a number of seconds" unless tolerance.is_a?(Numeric)
+      raise InvalidSignatureError, "no signing secret given" if !secret.is_a?(String) || secret.empty?
+      raise InvalidSignatureError, "no #{HEADER} header" if header.nil? || header == ""
+      raise InvalidSignatureError, "#{HEADER} isn't a String" unless header.is_a?(String)
+    end
+
+    def check_timestamp(timestamp, received, tolerance, now)
+      raise InvalidSignatureError, "#{HEADER} has no timestamp" if timestamp.nil?
+      raise InvalidSignatureError, "#{HEADER} has no v1 signature" if received.empty?
+      return if timestamp.finite? && (now.to_f - timestamp).abs <= tolerance
+
+      raise InvalidSignatureError, "the timestamp is outside the tolerance (check the server's clock)"
     end
 
     # The header's timestamp and every +v1+ value, read as QRdx's own check reads them:
@@ -116,6 +122,6 @@ module Qrdx
       given.bytesize == expected.bytesize && OpenSSL.fixed_length_secure_compare(given, expected.b)
     end
 
-    private_class_method :parse, :text, :number, :secure_compare
+    private_class_method :check_arguments, :check_timestamp, :parse, :text, :number, :secure_compare
   end
 end

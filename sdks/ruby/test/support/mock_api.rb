@@ -84,11 +84,15 @@ class MockAPI
     end
 
     def operations
-      @operations ||= document.fetch("paths").flat_map do |template, item|
-        VERBS.filter_map do |verb|
-          Operation.new(verb.upcase, template, item[verb], item["parameters"] || []) if item[verb]
+      @operations ||= begin
+        all = document.fetch("paths").flat_map do |template, item|
+          VERBS.filter_map do |verb|
+            Operation.new(verb.upcase, template, item[verb], item["parameters"] || []) if item[verb]
+          end
         end
-      end.sort_by { |operation| operation.template.count("{") }.freeze
+        # Literal paths (/hooks/sample) before templates (/hooks/{id})
+        all.sort_by { |operation| operation.template.count("{") }.freeze
+      end
     end
 
     def operation(id)

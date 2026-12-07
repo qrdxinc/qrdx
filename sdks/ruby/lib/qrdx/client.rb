@@ -25,7 +25,7 @@ module Qrdx
     # A Retry-After longer than this isn't waited out (the daily quota resets at 00:00 UTC):
     # the RateLimitError is raised with its retry_after instead.
     DEFAULT_MAX_RETRY_WAIT = 60
-    RETRY_STATUSES = [500, 502, 503, 504].freeze
+    USER_AGENT = "qrdx-ruby/#{VERSION} ruby/#{RUBY_VERSION}".freeze
 
     attr_reader :base_url, :timeout, :max_retries, :max_retry_wait,
                 :codes, :aliases, :conversions, :hooks, :themes, :barcodes, :community, :art
@@ -36,26 +36,17 @@ module Qrdx
       api_key: nil, base_url: nil, max_retries: DEFAULT_MAX_RETRIES, max_retry_wait: DEFAULT_MAX_RETRY_WAIT,
       timeout: DEFAULT_TIMEOUT, headers: {}, adapter: NetHTTPAdapter.new, sleep: Kernel.method(:sleep)
     )
-      raise ArgumentError, "max_retries must be an Integer, 0 or more" unless max_retries.is_a?(Integer) && max_retries >= 0
-      raise ArgumentError, "max_retry_wait must be 0 or more" unless max_retry_wait.is_a?(Numeric) && max_retry_wait >= 0
-      raise ArgumentError, "timeout must be more than 0" unless timeout.is_a?(Numeric) && timeout.positive?
-
+      check_options(max_retries, max_retry_wait, timeout)
       @api_key = present(api_key.nil? ? ENV.fetch("QRDX_API_KEY", nil) : api_key)
-      @base_url = (present(base_url) || present(ENV.fetch("QRDX_BASE_URL", nil)) || DEFAULT_BASE_URL).sub(%r{/+\z}, "").freeze
+      @base_url = (present(base_url) || present(ENV.fetch("QRDX_BASE_URL", nil)) || DEFAULT_BASE_URL).sub(%r{/+\z}, "")
       @max_retries = max_retries
       @max_retry_wait = max_retry_wait
       @timeout = timeout
-      @headers = { "User-Agent" => "qrdx-ruby/#{VERSION} ruby/#{RUBY_VERSION}" }.merge(headers.transform_keys(&:to_s)).freeze
+      @headers = { "User-Agent" => USER_AGENT }.merge(headers.transform_keys(&:to_s)).freeze
       @adapter = adapter
       @sleep = sleep
-      @codes = Codes.new(self)
-      @aliases = Aliases.new(self)
-      @conversions = Conversions.new(self)
-      @hooks = Hooks.new(self)
-      @themes = Themes.new(self)
-      @barcodes = Barcodes.new(self)
-      @community = Community.new(self)
-      @art = Art.new(self)
+      @codes, @aliases, @conversions, @hooks, @themes, @barcodes, @community, @art =
+        [Codes, Aliases, Conversions, Hooks, Themes, Barcodes, Community, Art].map { |resource| resource.new(self) }
       freeze
     end
 
@@ -105,7 +96,7 @@ module Qrdx
     def inspect
       "#<#{self.class.name} base_url=#{base_url.inspect} api_key=#{api_key? ? "[set]" : "none"}>"
     end
-    alias_method :to_s, :inspect
+    alias to_s inspect
 
     # Sends a request, retrying as the class comment says, and reads its answer.
     # @api private
@@ -134,17 +125,15 @@ module Qrdx
       end
     end
 
-    # +Retry-After+ in seconds, from a number or an HTTP date; nil when absent or unreadable.
-    def self.parse_retry_after(value, now: Time.now)
-      return nil if value.nil? || value.strip.empty?
-      return [value.to_f, 0.0].max if value.match?(/\A\s*-?\d+(?:\.\d+)?\s*\z/)
-
-      [Time.httpdate(value.strip) - now, 0.0].max
-    rescue ArgumentError
-      nil
-    end
-
     private
+
+    def check_options(max_retries, max_retry_wait, timeout)
+      raise ArgumentError, "max_retries must be an Integer, 0 or more" unless max_retries.is_a?(Integer)
+      raise ArgumentError, "max_retries must be 0 or more" if max_retries.negative?
+      raise ArgumentError, "max_retry_wait must be 0 or more" unless max_retry_wait.is_a?(Numeric)
+      raise ArgumentError, "max_retry_wait must be 0 or more" if max_retry_wait.negative?
+      raise ArgumentError, "timeout must be more than 0" unless timeout.is_a?(Numeric) && timeout.positive?
+    end
 
     def present(value)
       value.nil? || value.to_s.empty? ? nil : value.to_s.dup.freeze
@@ -176,45 +165,14 @@ module Qrdx
       )
     end
 
-    # Seconds to wait before retrying, or nil to stop.
     def retry_delay(request, attempt, response)
-      return nil if attempt >= max_retries
-
-      backoff = [2**attempt, 8].min * (1 + (rand * 0.25))
-      return request.retry_safe ? backoff : nil if response.nil?
-
-      after = Client.parse_retry_after(response.headers["retry-after"])
-      if response.status == 429
-        return backoff if after.nil?
-
-        return after <= max_retry_wait ? after : nil
-      end
-      return nil unless RETRY_STATUSES.include?(response.status) && request.retry_safe
-
-      after.nil? ? backoff : [after, max_retry_wait].min
+      Retries.delay(request, attempt, response, max_retries:, max_retry_wait:)
     end
 
     def finish(request, response)
-      raise error_for(response) if response.status >= 400
+      raise APIError.from_response(response) if response.status >= 400
 
       request.parse.call(response)
-    end
-
-    def error_for(response)
-      parsed = begin
-        JSON.parse(response.body.dup.force_encoding(Encoding::UTF_8))
-      rescue JSON::ParserError, EncodingError
-        nil
-      end
-      body = parsed.is_a?(Hash) ? parsed : {}
-      code = (body["code"] || body["error"] || "UNKNOWN").to_s
-      message = (body["message"] || body["error_description"] || "HTTP #{response.status}").to_s
-      kind = ERRORS_BY_STATUS.fetch(response.status) { response.status >= 500 ? InternalServerError : APIError }
-      kind.new(
-        response.status, code, message,
-        body:, headers: response.headers,
-        retry_after: Client.parse_retry_after(response.headers["retry-after"])
-      )
     end
   end
 end

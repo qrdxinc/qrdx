@@ -51,7 +51,7 @@ class RenderTest < Minitest::Test
 
   def test_a_design_hash_and_keywords_merge_and_the_keywords_win
     design = { "dotColor" => { "type" => "linear", "stops" => [{ "color" => "#1d4ed8", "offset" => 0 },
-                                                                  { "color" => "#9333ea", "offset" => 100 }],
+                                                               { "color" => "#9333ea", "offset" => 100 }],
                                "angle" => 45 },
                :margin => 2, "level" => "M" }
     client.render("https://qrdx.dev", design, level: "H",

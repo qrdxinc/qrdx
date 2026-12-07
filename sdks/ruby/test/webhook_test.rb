@@ -76,7 +76,7 @@ class WebhookTest < Minitest::Test
       "#{header}\xFF".b,
       "\xFF\xFE#{header}".b,
       "t=#{T},v1=\xC3\x28".b,
-      "#{header}\xE9".dup.force_encoding(Encoding::ISO_8859_1)
+      "#{header}\xE9".force_encoding(Encoding::ISO_8859_1)
     ].each do |given|
       Qrdx::Webhook.valid?(BODY, given, SECRET, now: NOW)
     end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "json"
+
 module Qrdx
   # The base class of every error qrdx raises.
   class Error < StandardError; end
@@ -27,6 +29,25 @@ module Qrdx
   # headers (lowercase names), and +retry_after+ the seconds +Retry-After+ asked for, when it was sent.
   class APIError < Error
     attr_reader :status, :code, :body, :headers, :retry_after
+
+    # The error for an answer with a 4xx or 5xx +status+: its class follows the status, and the
+    # code and message come from the API's JSON (or its OAuth fields).
+    # @api private
+    def self.from_response(response)
+      body = begin
+        JSON.parse(response.body.dup.force_encoding(Encoding::UTF_8))
+      rescue JSON::ParserError, EncodingError
+        nil
+      end
+      body = {} unless body.is_a?(Hash)
+      kind = ERRORS_BY_STATUS.fetch(response.status) { response.status >= 500 ? InternalServerError : APIError }
+      kind.new(
+        response.status,
+        (body["code"] || body["error"] || "UNKNOWN").to_s,
+        (body["message"] || body["error_description"] || "HTTP #{response.status}").to_s,
+        body:, headers: response.headers, retry_after: Retries.parse_retry_after(response.headers["retry-after"])
+      )
+    end
 
     def initialize(status, code, message, body: {}, headers: {}, retry_after: nil)
       @status = status

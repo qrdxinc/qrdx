@@ -59,8 +59,8 @@ class ModelsTest < Minitest::Test
     node = MockAPI.resolve(node)
     return node if node.key?("properties")
 
-    member = node.fetch("anyOf", []).map { |option| MockAPI.resolve(option) }.find { |option| option.key?("properties") }
-    member || raise("no object schema in #{node.keys}")
+    members = node.fetch("anyOf", []).map { |option| MockAPI.resolve(option) }
+    members.find { |option| option.key?("properties") } || raise("no object schema in #{node.keys}")
   end
 
   def test_each_model_has_exactly_its_schemas_fields
@@ -131,7 +131,7 @@ class ModelsTest < Minitest::Test
   def test_with_keeps_raw_in_step
     code = Qrdx::Code.from_api({ "id" => "cm1", "title" => "A", "newField" => 1 })
     changed = code.with(title: "B", domain: Qrdx::CodeDomain.from_api({ "id" => "d1", "hostname" => "go.example.com",
-                                                                          "verified" => true }))
+                                                                        "verified" => true }))
 
     assert_equal "B", changed.title
     assert_equal "B", changed["title"]
@@ -193,7 +193,13 @@ class ModelsTest < Minitest::Test
         next unless status.start_with?("2")
 
         media = MockAPI.resolve(response).dig("content", "application/json") or next
-        values = media.key?("example") ? [media["example"]] : media.fetch("examples", {}).values.map { |e| MockAPI.resolve(e)["value"] }
+        values = if media.key?("example")
+                   [media["example"]]
+                 else
+                   media.fetch("examples", {}).values.map do |e|
+                     MockAPI.resolve(e)["value"]
+                   end
+                 end
         values.each do |value|
           if by_operation.key?(operation.id) then yield by_operation[operation.id], value.fetch("data")
           elsif whole.key?(operation.id) then yield whole[operation.id], value
