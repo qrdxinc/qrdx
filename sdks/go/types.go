@@ -24,8 +24,7 @@ type Code struct {
 	PageID *string `json:"pageId"`
 	// Status is "active", "archived" or "disabled".
 	Status string `json:"status"`
-	// Style is nil when the code has none, or when it was created with
-	// Minimal.
+	// Style is nil when the code has none.
 	Style          *Style     `json:"style"`
 	ScanCount      int64      `json:"scanCount"`
 	LastScannedAt  *time.Time `json:"lastScannedAt"`
@@ -37,6 +36,24 @@ type Code struct {
 	PreciseLocation bool `json:"preciseLocation"`
 	// Frozen codes are over the plan's limit and don't redirect.
 	Frozen bool `json:"frozen"`
+}
+
+// CodeSummary is a created code as [CodesService.CreateManyMinimal] returns
+// it (Prefer: return=minimal): these fields only, none of a [Code]'s design,
+// scans or other fields.
+type CodeSummary struct {
+	ID        string `json:"id"`
+	Slug      string `json:"slug"`
+	ShortLink string `json:"shortLink"`
+	// DefaultShortLink is the qrdx.dev link of a code on a custom domain.
+	DefaultShortLink *string `json:"defaultShortLink"`
+	// NFCLink is the link to write to an NFC tag; its taps count as scans.
+	NFCLink        string  `json:"nfcLink"`
+	DestinationURL string  `json:"destinationUrl"`
+	Title          *string `json:"title"`
+	// Status is "active", "archived" or "disabled".
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"createdAt"`
 }
 
 // CodeDomain is the custom domain a code's short link is on.
@@ -88,15 +105,13 @@ type CodePage struct {
 	Content json.RawMessage `json:"content,omitempty"`
 }
 
-// CreateOptions are the options of [CodesService.Create] and
-// [CodesService.CreateMany].
+// CreateOptions are the options of [CodesService.Create],
+// [CodesService.CreateMany] and [CodesService.CreateManyMinimal].
 type CreateOptions struct {
 	// IdempotencyKey makes a repeat of the request return what the first
 	// one made. Each call gets a new random key when it's empty, so a retry
 	// after a timeout never creates a code twice.
 	IdempotencyKey string
-	// Minimal leaves each code's style out of the answer.
-	Minimal bool
 }
 
 // Deleted is the answer to a delete.
