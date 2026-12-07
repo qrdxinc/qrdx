@@ -135,6 +135,23 @@ class Code(TypedDict):
     frozen: bool
 
 
+class CodeSummary(TypedDict):
+    """A created code as ``codes.create_many_minimal`` returns it (``Prefer: return=minimal``).
+
+    It has these keys only: none of a ``Code``'s design, scans or other fields.
+    """
+
+    id: str
+    slug: str
+    shortLink: str
+    defaultShortLink: str | None
+    nfcLink: str
+    destinationUrl: str
+    title: str | None
+    status: CodeStatus
+    createdAt: str
+
+
 class _CodeInput(TypedDict):
     destinationUrl: str
 

@@ -34,7 +34,7 @@ public data class Code(
     val pageId: String? = null,
     /** `active`, `archived` or `disabled` ([CodeStatus]). */
     val status: String,
-    /** Null when the code has none, or with `minimal` on create. */
+    /** Null when the code has none. */
     val style: Style? = null,
     val scanCount: Long,
     val lastScannedAt: String? = null,
@@ -46,6 +46,30 @@ public data class Code(
     val preciseLocation: Boolean,
     /** Over a Free limit: it keeps redirecting, but changes other than `archived` answer `402 CODE_FROZEN`. */
     val frozen: Boolean,
+)
+
+/**
+ * A created code as [Codes.createManyMinimal] returns it (`Prefer:
+ * return=minimal`): these fields only, none of a [Code]'s design, scans or
+ * other fields. [Codes.get] returns the code in full.
+ */
+@Serializable
+public data class CodeSummary(
+    val id: String,
+    /** The short link's back-half. */
+    val slug: String,
+    /** The link the QR code encodes: on the code's custom domain once it is verified. */
+    val shortLink: String,
+    /** `https://qrdx.dev/q/<slug>`, which always works; null for a back-half chosen on a custom domain. */
+    val defaultShortLink: String? = null,
+    /** [shortLink] with `?nfc`, for NFC tags; visits through it count as taps (`source: nfc`). */
+    val nfcLink: String,
+    /** Where a scan sends people. */
+    val destinationUrl: String,
+    val title: String? = null,
+    /** `active`, `archived` or `disabled` ([CodeStatus]). */
+    val status: String,
+    val createdAt: String,
 )
 
 /** A code's custom domain. */

@@ -323,7 +323,10 @@ class MockAPI
 
     examples = media["examples"] || {}
     name = case operation.id
-           when "createCodes" then call.json.is_a?(Array) ? "several" : "one"
+           when "createCodes"
+             # Prefer: return=minimal answers with a CodeSummary example
+             (call.json.is_a?(Array) ? "several" : "one") +
+             (call.headers["prefer"].to_s.include?("return=minimal") ? "Minimal" : "")
            when "getHookSamples" then call.query["event"]
            when "deleteBarcode" then "trashed"
            end

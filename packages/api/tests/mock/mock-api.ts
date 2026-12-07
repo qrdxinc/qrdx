@@ -171,6 +171,13 @@ function compileOperations(): Operation[] {
 
 export const operations = compileOperations();
 
+/** Checks a value against one of the document's components, such as `CodeSummary`. */
+export function schemaValidator(component: string): ValidateFunction {
+  return bodies.compile({
+    $ref: `openapi.json#/components/schemas/${component}`,
+  });
+}
+
 /** A request as the mock saw it. */
 export interface RecordedCall {
   operationId: string;
@@ -295,13 +302,18 @@ function documented(op: Operation, call: RecordedCall): MockResponse {
     let body: unknown;
     const names = Object.keys(media.examples ?? {});
     if (names.length > 1) {
-      // A list body answers with the example whose data is a list
+      // A list body answers with the example whose data is a list, and
+      // `Prefer: return=minimal` with one the document names `…Minimal`
+      // (createCodes' CodeSummary answers)
       const wantsList = Array.isArray(call.body);
+      const wantsMinimal = /\breturn=minimal\b/i.test(
+        call.headers.get("prefer") ?? ""
+      );
       const name =
         names.find(
           (key) =>
             Array.isArray(resolve(media.examples[key]).value?.data) ===
-            wantsList
+              wantsList && key.endsWith("Minimal") === wantsMinimal
         ) ?? names[0];
       body = exampleOf(media, name);
     } else {

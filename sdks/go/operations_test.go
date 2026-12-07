@@ -78,13 +78,29 @@ func TestEveryOperation(t *testing.T) {
 			}
 		}},
 		{"createCodes", func() (any, error) {
-			return c.Codes.CreateMany(ctx, []CodeInput{{DestinationURL: "https://example.com/a"}, {DestinationURL: "https://example.com/b", Slug: "b"}}, &CreateOptions{IdempotencyKey: "batch-7", Minimal: true})
+			return c.Codes.CreateMany(ctx, []CodeInput{{DestinationURL: "https://example.com/a"}, {DestinationURL: "https://example.com/b", Slug: "b"}}, &CreateOptions{IdempotencyKey: "batch-7"})
 		}, func(t *testing.T, result any, req recorded) {
-			if req.header.Get("Idempotency-Key") != "batch-7" || req.header.Get("Prefer") != "return=minimal" {
+			if req.header.Get("Idempotency-Key") != "batch-7" || req.header.Get("Prefer") != "" {
 				t.Errorf("headers = %v", req.header)
 			}
 			if !strings.HasPrefix(string(req.body), "[") {
 				t.Errorf("body = %s", req.body)
+			}
+			if codes := result.([]Code); len(codes) == 0 || codes[0].UpdatedAt.IsZero() {
+				t.Errorf("codes = %+v", codes)
+			}
+		}},
+		{"createCodes", func() (any, error) {
+			return c.Codes.CreateManyMinimal(ctx, []CodeInput{{DestinationURL: "https://example.com/a"}}, &CreateOptions{IdempotencyKey: "batch-8"})
+		}, func(t *testing.T, result any, req recorded) {
+			if req.header.Get("Idempotency-Key") != "batch-8" || req.header.Get("Prefer") != "return=minimal" {
+				t.Errorf("headers = %v", req.header)
+			}
+			if !strings.HasPrefix(string(req.body), "[") {
+				t.Errorf("body = %s", req.body)
+			}
+			if codes := result.([]CodeSummary); len(codes) == 0 || codes[0].ID == "" || codes[0].CreatedAt.IsZero() {
+				t.Errorf("summaries = %+v", codes)
 			}
 		}},
 		{"getCode", func() (any, error) { return c.Codes.Get(ctx, "abc/def") },

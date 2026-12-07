@@ -40,25 +40,47 @@ public class CodesService internal constructor(
      * Creates a dynamic code (`POST /codes`); its `shortLink` is what the QR
      * code encodes. Each call sends an `Idempotency-Key` ([idempotencyKey], or
      * a new UUID), so a retry after a timeout returns the code the first try
-     * made instead of a second one. [minimal] leaves `style` out of the answer.
+     * made instead of a second one.
      */
     @JvmOverloads
     public fun create(
         input: CodeInput,
         idempotencyKey: String? = null,
-        minimal: Boolean = false,
-    ): Code = transport.data(createRequest(input.toJson(), idempotencyKey, minimal), Code.serializer())
+    ): Code = transport.data(createRequest(input.toJson(), idempotencyKey, minimal = false), Code.serializer())
 
     /** Creates up to 1,000 codes in one request, all or nothing (Pro); the answer keeps their order. */
     @JvmOverloads
     public fun createMany(
         inputs: List<CodeInput>,
         idempotencyKey: String? = null,
-        minimal: Boolean = false,
-    ): List<Code> {
-        require(inputs.isNotEmpty()) { "createMany needs at least one code" }
-        val body = JsonArray(inputs.map { it.toJson() })
-        return transport.data(createRequest(body, idempotencyKey, minimal), ListSerializer(Code.serializer()))
+    ): List<Code> =
+        transport.data(
+            createRequest(batch(inputs, "createMany"), idempotencyKey, minimal = false),
+            ListSerializer(Code.serializer()),
+        )
+
+    /**
+     * [createMany] with `Prefer: return=minimal`: each code comes back as a
+     * [CodeSummary] (id, links, destination, title, status, creation time)
+     * instead of a full [Code], so a large batch answers faster and stays
+     * under the 4 MB a response can carry. [get] returns a code in full.
+     */
+    @JvmOverloads
+    public fun createManyMinimal(
+        inputs: List<CodeInput>,
+        idempotencyKey: String? = null,
+    ): List<CodeSummary> =
+        transport.data(
+            createRequest(batch(inputs, "createManyMinimal"), idempotencyKey, minimal = true),
+            ListSerializer(CodeSummary.serializer()),
+        )
+
+    private fun batch(
+        inputs: List<CodeInput>,
+        method: String,
+    ): JsonArray {
+        require(inputs.isNotEmpty()) { "$method needs at least one code" }
+        return JsonArray(inputs.map { it.toJson() })
     }
 
     private fun createRequest(

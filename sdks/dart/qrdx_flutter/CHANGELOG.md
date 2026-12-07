@@ -1,3 +1,7 @@
+## 0.0.2
+
+- The example app in the published package now resolves. In 0.0.1 its pubspec pointed `qrdx` at `../../qrdx`, a folder outside the package, so `flutter pub get` failed in the downloaded example. The package itself is unchanged.
+
 ## 0.0.1
 
 First release.

@@ -41,6 +41,8 @@ export type FrameSpec = Schemas["FrameSpec"];
 
 /** A dynamic code. */
 export type Code = Schemas["Code"];
+/** A created code as `codes.createManyMinimal` returns it: no design, scans or update time. */
+export type CodeSummary = Schemas["CodeSummary"];
 export type CodeStatus = Code["status"];
 /** `redirect` (scans go to `destinationUrl`) or `page` (scans open a hosted page). */
 export type CodeKind = Code["kind"];

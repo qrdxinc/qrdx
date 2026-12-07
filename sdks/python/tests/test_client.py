@@ -16,10 +16,20 @@ from typing import Any
 import httpx
 import pytest
 import respx
-from spec import BASE_URL, FAKE_KEY, check_request, document, error_example, example, operations
+from spec import (
+    BASE_URL,
+    FAKE_KEY,
+    check_component,
+    check_request,
+    document,
+    error_example,
+    example,
+    operations,
+)
 
 import qrdx
 from qrdx import _http
+from qrdx.types import CodeSummary
 
 
 @dataclass(frozen=True)
@@ -406,7 +416,7 @@ def test_create_converts_snake_case_and_sends_an_idempotency_key(mock: respx.Moc
             "https://example.com",
             style={"body_pattern": "rounded", "eye_colors": {"top_left": {"outer": "#111"}}},
         )
-        client.codes.create("https://example.com", idempotency_key="batch-1", minimal=True)
+        client.codes.create("https://example.com", idempotency_key="batch-1")
     first, second = (call.request for call in route.calls)
     assert json.loads(first.content) == {
         "destinationUrl": "https://example.com",
@@ -415,7 +425,7 @@ def test_create_converts_snake_case_and_sends_an_idempotency_key(mock: respx.Moc
     assert len(first.headers["idempotency-key"]) == 36
     assert "prefer" not in first.headers
     assert second.headers["idempotency-key"] == "batch-1"
-    assert second.headers["prefer"] == "return=minimal"
+    assert "prefer" not in second.headers
 
 
 def test_create_many_sends_an_array(mock: respx.MockRouter) -> None:
@@ -434,6 +444,57 @@ def test_create_many_sends_an_array(mock: respx.MockRouter) -> None:
         {"destinationUrl": "https://example.com/a"},
         {"destinationUrl": "https://example.com/b", "slug": "b"},
     ]
+
+
+SUMMARY_KEYS = {
+    "id",
+    "slug",
+    "shortLink",
+    "defaultShortLink",
+    "nfcLink",
+    "destinationUrl",
+    "title",
+    "status",
+    "createdAt",
+}
+
+
+def test_code_summary_has_the_documents_fields() -> None:
+    schema = document()["components"]["schemas"]["CodeSummary"]
+    assert set(schema["properties"]) == SUMMARY_KEYS
+    assert set(schema["required"]) == SUMMARY_KEYS
+    assert CodeSummary.__required_keys__ == SUMMARY_KEYS
+    assert CodeSummary.__optional_keys__ == frozenset()
+
+
+def test_create_many_minimal_asks_for_summaries_and_returns_them(mock: respx.MockRouter) -> None:
+    minimal = _json("createCodes", "201", "severalMinimal")
+    route = mock.post(f"{BASE_URL}/codes").mock(return_value=httpx.Response(201, json=minimal))
+    with qrdx.Client(FAKE_KEY, base_url=BASE_URL) as client:
+        summaries = client.codes.create_many_minimal(
+            [{"destination_url": "https://example.com/a"}], idempotency_key="batch-1"
+        )
+    sent = _sent(route)
+    check_request("createCodes", sent)
+    assert sent.headers["prefer"] == "return=minimal"
+    assert sent.headers["idempotency-key"] == "batch-1"
+    assert summaries == minimal["data"]
+    for summary in summaries:
+        # Exactly the 9 fields the server writes: no style, scans or update time
+        assert set(summary) == SUMMARY_KEYS
+        check_component("CodeSummary", summary)
+
+
+def test_async_create_many_minimal(mock: respx.MockRouter) -> None:
+    minimal = _json("createCodes", "201", "severalMinimal")
+    route = mock.post(f"{BASE_URL}/codes").mock(return_value=httpx.Response(201, json=minimal))
+
+    async def run() -> list[CodeSummary]:
+        async with qrdx.AsyncClient(FAKE_KEY, base_url=BASE_URL) as client:
+            return await client.codes.create_many_minimal([{"destinationUrl": "https://e.com/a"}])
+
+    assert asyncio.run(run()) == minimal["data"]
+    assert _sent(route).headers["prefer"] == "return=minimal"
 
 
 def test_update_sends_only_what_was_passed(mock: respx.MockRouter) -> None:

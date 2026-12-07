@@ -18,9 +18,5 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-dependency_overrides:
-  qrdx:
-    path: ../../qrdx
-
 flutter:
   uses-material-design: true

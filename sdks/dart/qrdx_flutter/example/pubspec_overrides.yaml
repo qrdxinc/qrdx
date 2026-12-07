@@ -1,0 +1,7 @@
+# In this repository the example builds against the qrdx package next to
+# qrdx_flutter. pub reads this file for `pub get`; the package's .pubignore
+# keeps it out of the published archive, so the example that ships on
+# pub.dev resolves qrdx from pub.dev.
+dependency_overrides:
+  qrdx:
+    path: ../../qrdx

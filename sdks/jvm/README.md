@@ -74,7 +74,7 @@ The services follow the API's tags. Java calls `client.codes()`, Kotlin reads `c
 
 | | |
 | --- | --- |
-| `codes` | `list`, `iterate`, `create`, `createMany`, `get`, `update`, `delete`, `scans`, `scanEvents` |
+| `codes` | `list`, `iterate`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `scanEvents` |
 | `aliases` | `list`, `add`, `delete` |
 | `conversions` | `create` |
 | `hooks` | `list`, `create`, `get`, `delete`, `samples` |
@@ -83,6 +83,8 @@ The services follow the API's tags. Java calls `client.codes()`, Kotlin reads `c
 | `community` | `list`, `iterate`, `get` |
 | `art` | `create`, `createPng` |
 | the client | `render`, `me` |
+
+`codes().createManyMinimal(inputs)` sends `Prefer: return=minimal` and returns a `CodeSummary` per code: `id`, `slug`, `shortLink`, `defaultShortLink`, `nfcLink`, `destinationUrl`, `title`, `status` and `createdAt`, without the design or scans. A large batch answers faster that way and stays under the 4 MB a response can carry; `codes().get` returns a code in full.
 
 Every method blocks until the API answers. Call them off the main thread: from an `Executor` or `CompletableFuture.supplyAsync` in Java, inside `withContext(Dispatchers.IO)` in Kotlin.
 
@@ -126,7 +128,7 @@ Every exception is a `QrdxException`, and every one is unchecked. The API's erro
 
 A call that needs a key throws `MissingApiKeyException` before sending anything when the client has none. A request that got no answer throws `ConnectionException`, with the `IOException` as its cause.
 
-Retries: a 429 is retried after its `Retry-After`, unless that's longer than `maxRetryWait`, when the `RateLimitException` comes at once. A 5xx or a dropped connection is retried only where repeating is safe: reads, updates, deletes, `codes().create` and `createMany` (each call sends an `Idempotency-Key`), `aliases().add`, `conversions().create` with an `id`, `barcodes().renderPost` and `art`. OkHttp's own retry after a connection failure is turned off, so a call that could create something twice is never sent twice.
+Retries: a 429 is retried after its `Retry-After`, unless that's longer than `maxRetryWait`, when the `RateLimitException` comes at once. A 5xx or a dropped connection is retried only where repeating is safe: reads, updates, deletes, `codes().create`, `createMany` and `createManyMinimal` (each call sends an `Idempotency-Key`), `aliases().add`, `conversions().create` with an `id`, `barcodes().renderPost` and `art`. OkHttp's own retry after a connection failure is turned off, so a call that could create something twice is never sent twice.
 
 ## Lists
 

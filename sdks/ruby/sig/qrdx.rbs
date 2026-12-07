@@ -318,9 +318,11 @@ module Qrdx
     def each: (?status: String?, ?q: String?, ?page_size: Integer) { (Code) -> void } -> void
             | (?status: String?, ?q: String?, ?page_size: Integer) -> Enumerator[Code, void]
 
-    def create: (destination_url: String, ?title: String?, ?style: style?, ?domain_id: String?, ?slug: String?, ?idempotency_key: String?, ?minimal: bool) -> Code
+    def create: (destination_url: String, ?title: String?, ?style: style?, ?domain_id: String?, ?slug: String?, ?idempotency_key: String?) -> Code
 
-    def create_many: (Array[Hash[String | Symbol, untyped]] codes, ?idempotency_key: String?, ?minimal: bool) -> Array[Code]
+    def create_many: (Array[Hash[String | Symbol, untyped]] codes, ?idempotency_key: String?) -> Array[Code]
+
+    def create_many_minimal: (Array[Hash[String | Symbol, untyped]] codes, ?idempotency_key: String?) -> Array[CodeSummary]
 
     def get: (String id) -> Code
 
@@ -334,6 +336,8 @@ module Qrdx
                        | (String id, ?range: String?, ?page_size: Integer) -> Enumerator[ScanEvent, void]
 
     private
+
+    def create_batch: [M] (Array[Hash[String | Symbol, untyped]] codes, _FromAPI[M] model, String? idempotency_key, bool minimal) -> Array[M]
 
     def create_headers: (String? idempotency_key, bool minimal) -> Hash[String, String?]
 

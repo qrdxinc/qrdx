@@ -36,7 +36,7 @@ The services follow the API's tags:
 
 | | |
 | --- | --- |
-| `client.Codes` | `List`, `All`, `Create`, `CreateMany`, `Get`, `Update`, `Delete`, `Scans`, `ScanEvents` |
+| `client.Codes` | `List`, `All`, `Create`, `CreateMany`, `CreateManyMinimal`, `Get`, `Update`, `Delete`, `Scans`, `ScanEvents` |
 | `client.Aliases` | `List`, `Add`, `Delete` |
 | `client.Conversions` | `Create` |
 | `client.Hooks` | `List`, `Create`, `Get`, `Delete`, `Samples` |
@@ -45,6 +45,8 @@ The services follow the API's tags:
 | `client.Community` | `List`, `All`, `Get` |
 | `client.Art` | `Create`, `CreatePNG` |
 | `client` | `Render`, `Me` |
+
+`Codes.CreateManyMinimal` sends `Prefer: return=minimal` and returns a `[]qrdx.CodeSummary`: each code's `ID`, `Slug`, `ShortLink`, `DefaultShortLink`, `NFCLink`, `DestinationURL`, `Title`, `Status` and `CreatedAt`, without its design or scans. A large batch answers faster that way and stays under the 4 MB a response can carry; `Codes.Get` returns a code in full.
 
 ### Optional fields
 
@@ -74,7 +76,7 @@ case errors.Is(err, qrdx.ErrRateLimited):
 
 `ErrBadRequest`, `ErrUnauthorized`, `ErrPaymentRequired`, `ErrForbidden`, `ErrNotFound`, `ErrConflict`, `ErrPayloadTooLarge`, `ErrUnsupportedMediaType`, `ErrUnprocessable`, `ErrRateLimited` and `ErrServer` (any 5xx). A call that needs a key returns `qrdx.ErrMissingAPIKey` before sending anything when the client has none. A request that got no answer is a `*qrdx.ConnectionError`, which unwraps to its cause (`context.DeadlineExceeded`, say).
 
-Retries: a 429 is retried after its `Retry-After`, unless that's longer than `WithMaxRetryWait`, when the error comes back at once. A 5xx or a dropped connection is retried only where repeating is safe: reads, updates, deletes, `Codes.Create` and `CreateMany` (each call sends an `Idempotency-Key`), `Aliases.Add`, `Conversions.Create` with an `ID`, `Barcodes.RenderPost` and `Art`.
+Retries: a 429 is retried after its `Retry-After`, unless that's longer than `WithMaxRetryWait`, when the error comes back at once. A 5xx or a dropped connection is retried only where repeating is safe: reads, updates, deletes, `Codes.Create`, `CreateMany` and `CreateManyMinimal` (each call sends an `Idempotency-Key`), `Aliases.Add`, `Conversions.Create` with an `ID`, `Barcodes.RenderPost` and `Art`.
 
 ## Lists
 

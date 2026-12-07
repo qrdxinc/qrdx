@@ -57,6 +57,8 @@ Create one client and share it: it's safe to use from many threads at once, like
 
 The services follow the API's sections: `client.Codes`, `Aliases`, `Conversions`, `Hooks`, `Themes`, `Barcodes`, `Community` and `Art`, plus `client.MeAsync()` and `client.RenderAsync(…)`.
 
+`client.Codes.CreateManyMinimalAsync(codes)` sends `Prefer: return=minimal` and returns a `CodeSummary` per code: `Id`, `Slug`, `ShortLink`, `DefaultShortLink`, `NfcLink`, `DestinationUrl`, `Title`, `Status` and `CreatedAt`, without the design or scans. A large batch answers faster that way and stays under the 4 MB a response can carry; `Codes.GetAsync` returns a code in full (`Code` extends `CodeSummary`).
+
 ### Errors
 
 Every API error is a `QrdxApiException` with the status, the API's stable `Code` (such as `SLUG_TAKEN`), its message, the body, `Details`, the headers and `RetryAfter`. Each status has its own type:

@@ -92,13 +92,41 @@ class OperationsTest < Minitest::Test
                    "metadata" => { "plan" => "pro", "seats" => 3, "trial" => true } }, mock.last.json)
   end
 
-  def test_create_sends_the_style_in_camel_case_and_prefer_when_minimal
-    client.codes.create(destination_url: "https://example.com", style: { body_pattern: "rounded", fg_color: "#111111" },
-                        minimal: true)
+  def test_create_sends_the_style_in_camel_case
+    client.codes.create(destination_url: "https://example.com", style: { body_pattern: "rounded", fg_color: "#111111" })
 
     assert_equal({ "destinationUrl" => "https://example.com",
                    "style" => { "bodyPattern" => "rounded", "fgColor" => "#111111" } }, mock.last.json)
+    assert_nil mock.last.headers["prefer"]
+  end
+
+  SUMMARY_FIELDS = %w[createdAt defaultShortLink destinationUrl id nfcLink shortLink slug status title].freeze
+
+  def test_create_many_minimal_returns_code_summaries
+    summaries = client.codes.create_many_minimal([{ destination_url: "https://example.com/a" }],
+                                                 idempotency_key: "batch-1")
+    example = example_body("createCodes", "severalMinimal").fetch("data")
+
     assert_equal "return=minimal", mock.last.headers["prefer"]
+    assert_equal "batch-1", mock.last.headers["idempotency-key"]
+    assert_equal SUMMARY_FIELDS, example.first.keys.sort
+    assert_equal SUMMARY_FIELDS, Qrdx::CodeSummary::FIELDS.values.sort
+    assert_equal 1, summaries.size
+    summary = summaries.first
+
+    assert_instance_of Qrdx::CodeSummary, summary
+    assert_equal example.first, summary.raw
+    Qrdx::CodeSummary::FIELDS.each { |field, key| assert_equal example.first.fetch(key), summary.public_send(field) }
+    refute_respond_to summary, :style
+    refute_respond_to summary, :scan_count
+  end
+
+  def test_create_many_returns_full_codes_without_prefer
+    codes = client.codes.create_many([{ destination_url: "https://example.com/a" }])
+
+    assert_nil mock.last.headers["prefer"]
+    assert_instance_of Qrdx::Code, codes.first
+    assert_kind_of Integer, codes.first.scan_count
   end
 
   def test_update_sends_only_what_is_passed_and_nil_clears
