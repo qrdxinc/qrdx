@@ -10,4 +10,4 @@ The first release: a client for the QRdx REST API.
 - Errors: `QrdxApiException` and one type per status, `MissingApiKeyException`, `QrdxConnectionException`, `QrdxDecodeException`.
 - `IAsyncEnumerable<T>` paging for codes, barcodes, community items and scan events.
 - `QrdxWebhook`: `Verify`, `TryVerify`, `ConstructEvent` and `Sign`, matching the server's signature check.
-- Targets net10.0 (trimming- and AOT-safe, no dependencies) and netstandard2.0.
+- Targets net10.0 (trimming- and AOT-safe, no dependencies; tested on .NET 10 and 11) and netstandard2.0 (tested on .NET Framework 4.8, and on .NET 10 and 11).

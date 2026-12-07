@@ -6,7 +6,7 @@ The [QRdx](https://qrdx.dev) REST API for C#, F# and Visual Basic: dynamic QR co
 - Typed models (immutable records), typed errors, `IAsyncEnumerable<T>` paging
 - Retries that are safe: 429s after `Retry-After`, 5xx only where repeating can't do anything twice
 - `HttpClient` and `System.Text.Json` source generation: no runtime dependencies on .NET 10, trimming- and Native AOT-safe
-- .NET 10 and 11, and .NET Framework 4.6.2 or later through its netstandard2.0 build
+- .NET 10 and 11, and .NET Framework through its netstandard2.0 build (tested on .NET Framework 4.8; Microsoft recommends 4.7.2 or later for netstandard2.0 libraries)
 
 ## Install
 
