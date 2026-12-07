@@ -245,16 +245,18 @@ class MockApi : Closeable {
                         media["example"]
                     }
 
-                    // A list create answers with the list example
-                    operation.id == "createCodes" && request.body
-                        ?.utf8()
-                        ?.trimStart()
-                        ?.startsWith("[") == true -> {
-                        examples.values.map { it.jsonObject["value"] }.first {
-                            (it as? JsonObject)?.get(
-                                "data",
-                            ) is JsonArray
-                        }
+                    // A list create answers with the list example; Prefer:
+                    // return=minimal with a CodeSummary one (named …Minimal)
+                    operation.id == "createCodes" -> {
+                        val list =
+                            request.body
+                                ?.utf8()
+                                ?.trimStart()
+                                ?.startsWith("[") == true
+                        val minimal = request.headers["Prefer"]?.contains("return=minimal") == true
+                        examples[(if (list) "several" else "one") + (if (minimal) "Minimal" else "")]
+                            ?.jsonObject
+                            ?.get("value")
                     }
 
                     operation.id == "getHookSamples" -> {

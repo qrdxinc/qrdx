@@ -143,19 +143,46 @@ class OperationsTest {
             call.body,
         )
 
-        client.codes.create(CodeInput("https://example.com"), idempotencyKey = "order-42", minimal = true)
+        client.codes.create(CodeInput("https://example.com"), idempotencyKey = "order-42")
         assertEquals(
             "order-42",
             mock.calls
                 .last()
                 .request.headers["Idempotency-Key"],
         )
-        assertEquals(
-            "return=minimal",
+        assertNull(
             mock.calls
                 .last()
                 .request.headers["Prefer"],
         )
+    }
+
+    @Test
+    fun createManyMinimalReadsSummaries() {
+        val summaries = client.codes.createManyMinimal(listOf(CodeInput("https://example.com/a")), idempotencyKey = "batch-1")
+        val call = mock.calls.single()
+        assertEquals("return=minimal", call.request.headers["Prefer"])
+        assertEquals("batch-1", call.request.headers["Idempotency-Key"])
+        assertTrue(call.body.startsWith("["))
+        // The document's minimal example: exactly the 9 fields the server writes
+        val example =
+            Spec
+                .example("createCodes", "severalMinimal")
+                .jsonObject
+                .getValue("data")
+                .jsonArray
+                .single()
+                .jsonObject
+        val fields = listOf("createdAt", "defaultShortLink", "destinationUrl", "id", "nfcLink", "shortLink", "slug", "status", "title")
+        assertEquals(fields, example.keys.sorted())
+        assertEquals(fields, (0 until CodeSummary.serializer().descriptor.elementsCount).map { CodeSummary.serializer().descriptor.getElementName(it) }.sorted())
+        val summary = summaries.single()
+        assertEquals(example.text("id"), summary.id)
+        assertEquals(example.text("shortLink"), summary.shortLink)
+        assertEquals(example.text("nfcLink"), summary.nfcLink)
+        assertEquals(example.text("destinationUrl"), summary.destinationUrl)
+        assertEquals(example.text("status"), summary.status)
+        assertEquals(example.text("createdAt"), summary.createdAt)
     }
 
     @Test

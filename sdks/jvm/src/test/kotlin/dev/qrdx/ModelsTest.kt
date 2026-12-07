@@ -36,6 +36,7 @@ class ModelsTest {
     private val models: List<Pair<SerialDescriptor, String>> =
         listOf(
             Code.serializer().descriptor to "/components/schemas/Code",
+            CodeSummary.serializer().descriptor to "/components/schemas/CodeSummary",
             CodeDomain.serializer().descriptor to "/components/schemas/Code/properties/domain/anyOf/0",
             Deleted.serializer().descriptor to responseSchema("deleteCode", "200", "properties", "data"),
             BarcodeDeleted.serializer().descriptor to responseSchema("deleteBarcode", "200", "properties", "data"),
@@ -328,7 +329,8 @@ class ModelsTest {
     fun `examples round-trip through their classes`(): List<DynamicTest> {
         val examples = Spec.responseExamples().filter { it.status.startsWith("2") }
         val json = examples.map { it.operation.id }.toSet()
-        // createCodes answers one code or a list, by what was sent
+        // createCodes answers one code or a list, by what was sent, and a
+        // CodeSummary (examples named …Minimal) for Prefer: return=minimal
         assertEquals(json, readers.keys + "createCodes")
         return examples.map { example ->
             DynamicTest.dynamicTest(example.toString()) {
@@ -336,17 +338,10 @@ class ModelsTest {
                 val id = example.operation.id
                 val (serializer, envelope) =
                     if (id == "createCodes") {
-                        (
-                            if (value.jsonObject.getValue(
-                                    "data",
-                                ) is JsonArray
-                            ) {
-                                ListSerializer(Code.serializer())
-                            } else {
-                                Code.serializer()
-                            }
-                        ) to
-                            "data"
+                        val one: KSerializer<*> =
+                            if (example.name.endsWith("Minimal")) CodeSummary.serializer() else Code.serializer()
+                        val list = value.jsonObject.getValue("data") is JsonArray
+                        (if (list) ListSerializer(one) else one) to "data"
                     } else {
                         readers.getValue(id)
                     }
