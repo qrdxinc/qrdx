@@ -5,6 +5,7 @@
 // editor's props for a saved design, and the other design-tool plugins'
 // presets.
 
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   buildEmailPayload,
@@ -20,12 +21,17 @@ import { editorCodeProps } from "@/lib/qr-design/props";
 import type { ThemeStyles } from "@/types/theme";
 import { encodePhone, normalizeWebUrl } from "@/utils/qr-content-encoder";
 import { defaultPresets } from "@/utils/qr-presets";
+import { encodeSymbol } from "../../../../packages/qrdx/src/symbol";
 import {
   buildPayload,
   type ContentFields,
   type ContentType,
 } from "../../../../plugins/adobe-express/src/core/content";
-import { PRESETS as ADOBE_PRESETS } from "../../../../plugins/adobe-express/src/core/presets";
+import {
+  PRESETS as ADOBE_PRESETS,
+  LONG_CONTENT_BYTES,
+  presetLevel,
+} from "../../../../plugins/adobe-express/src/core/presets";
 import {
   type ThemeStyle,
   themeProps,
@@ -177,5 +183,74 @@ describe("the design-tool plugins offer the same styles", () => {
   it("Adobe Express, Figma and Chrome", () => {
     expect(ADOBE_PRESETS).toEqual(FIGMA_PRESETS);
     expect(ADOBE_PRESETS).toEqual(CHROME_PRESETS);
+  });
+
+  it("from the same file, so they draw at the same level and margin", () => {
+    const read = (path: string) =>
+      readFileSync(
+        new URL(`../../../../plugins/${path}`, import.meta.url),
+        "utf8",
+      );
+    const adobe = read("adobe-express/src/core/presets.ts");
+    expect(read("chrome/src/presets.ts")).toBe(adobe);
+    expect(read("figma/src/presets.ts")).toBe(adobe);
+  });
+
+  // The plugins' copies had drifted to older, lower-contrast versions that
+  // scored "Risky" or "Won't scan" in the add-on (6 Dec 2026). Two keep the
+  // ids of the styles they replaced, so a saved choice still finds them.
+  const PLAYGROUND_ID: Record<string, string> = {
+    ocean: "gradientBlue",
+    pastel: "pastelDream",
+  };
+
+  it.each(ADOBE_PRESETS.map((preset) => [preset.id, preset] as const))(
+    "%s has the playground's colors and patterns",
+    (id, preset) => {
+      const theirs = defaultPresets[PLAYGROUND_ID[id] ?? id];
+      if (!theirs) throw new Error(`The playground has no preset for ${id}`);
+      const { id: _id, label, ...look } = preset;
+      const styles = theirs.styles as Record<string, unknown>;
+      const picked = Object.fromEntries(
+        Object.keys(look).map((key) => [key, styles[key]]),
+      );
+      expect(label).toBe(theirs.label);
+      // Colors in any case, as the playground writes them in capitals
+      expect(JSON.stringify(picked).toLowerCase()).toBe(
+        JSON.stringify(look).toLowerCase(),
+      );
+    },
+  );
+});
+
+describe("the plugins draw long content at M", () => {
+  // presetLevel switches to M where Q would need version 10 or more (57+
+  // modules across): the cut-off is what version 9 holds at Q.
+  const MODULES_AT_VERSION_10 = 57;
+
+  it.each([
+    ["short ASCII", "a".repeat(40)],
+    ["one byte under", "a".repeat(LONG_CONTENT_BYTES - 1)],
+    ["at the cut-off", "a".repeat(LONG_CONTENT_BYTES)],
+    ["one byte over", "a".repeat(LONG_CONTENT_BYTES + 1)],
+    ["two-byte letters over", "é".repeat(LONG_CONTENT_BYTES / 2 + 1)],
+    ["352 bytes", "x".repeat(352)],
+  ])("%s", (_name, value) => {
+    const atQ = encodeSymbol(value, "Q", true).size;
+    expect(presetLevel(value)).toBe(atQ >= MODULES_AT_VERSION_10 ? "M" : "Q");
+    if (presetLevel(value) === "M") {
+      expect(encodeSymbol(value, "M", true).size).toBeLessThan(atQ);
+    }
+  });
+
+  it("long contact cards among them", () => {
+    const card = dataOf("contact", {
+      firstName: "Ada",
+      lastName: "Lovelace",
+      phone: "+44 20 7946 0958",
+      email: "ada@example.com",
+    });
+    expect(presetLevel(card)).toBe("M");
+    expect(presetLevel(dataOf("url", { url: "qrdx.dev/menu" }))).toBe("Q");
   });
 });

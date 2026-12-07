@@ -5,9 +5,15 @@ import {
   SCAN_SOURCES,
 } from "@repo/database";
 import {
+  angularGradientSchema,
   frameSpecColorSchema,
   frameSpecPaintSchema,
   frameSpecSchema,
+  gradientStopSchema,
+  linearGradientSchema,
+  palettePaintSchema,
+  radialGradientSchema,
+  solidColorSchema,
 } from "qrdx/types";
 import { z } from "zod";
 import type { serializeArt } from "@/app/api/v1/art/_lib/art";
@@ -19,6 +25,10 @@ import { BARCODE_FORMAT_IDS } from "@/lib/barcode/request";
 import { BARCODE_ROTATIONS } from "@/lib/barcode/style";
 import type { CommunityApiItem } from "@/lib/community/api";
 import { WEBHOOK_EVENTS } from "@/lib/events/types";
+import {
+  savedColorConfigSchema,
+  savedEyeColorsSchema,
+} from "@/lib/paint/saved-paint";
 import { scanHistoryLabel } from "@/lib/scan-history";
 import {
   DAILY_SERIES_MAX_DAYS,
@@ -80,6 +90,38 @@ named(
   "FrameSpec",
   frameSpecSchema,
   `A custom frame as data (qrdx frame spec v1): shapes, labels, colors and where the code goes. See ${GITHUB_REPO_URL}/tree/main/packages/qrdx#custom-frames.`,
+);
+
+// A design's paints are referenced, not repeated: every color field of
+// Style takes the same union, so code generators make one type of each
+// instead of an anonymous copy per field.
+named("GradientStop", gradientStopSchema, "A gradient color at an offset.");
+named("SolidColor", solidColorSchema, "One color, as an object.");
+named(
+  "LinearGradient",
+  linearGradientSchema,
+  "A linear gradient; `angle` in degrees (0 runs left to right).",
+);
+named("RadialGradient", radialGradientSchema, "A radial gradient.");
+named(
+  "AngularGradient",
+  angularGradientSchema,
+  "An angular (conic) gradient, swept around the center from `angle` degrees.",
+);
+named(
+  "PalettePaint",
+  palettePaintSchema,
+  "Two to eight colors spread across the dots (fgColor only).",
+);
+named(
+  "ColorConfig",
+  savedColorConfigSchema,
+  "A color: a CSS color string, or a solid color, gradient, image or palette object.",
+);
+named(
+  "EyeColors",
+  savedEyeColorsSchema,
+  "Per-eye colors: each overrides eyeColor (outer) and dotColor (inner) on that eye.",
 );
 
 // The original schema, so the codes routes' refined copy references it too.

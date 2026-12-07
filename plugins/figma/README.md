@@ -50,7 +50,7 @@ The plugin's Figma id is `1706676658479492903` (`"id"` in `manifest.json`), assi
 
 > Add QR codes to your designs without leaving Figma.
 >
-> Type a URL or any text, pick one of 12 styles (Classic, Minimal, Modern, Ocean Blue, Nature, Sunset, Lavender, Caffeine, Pastel Dream, Midnight, Neon, Cyberpunk), adjust the colors and size, and insert. QRdx places the code as editable vector layers, so it stays sharp at any size and exports cleanly to PNG, SVG or PDF.
+> Type a URL or any text, pick one of 12 styles (Classic, Minimal, Modern, Tidal, Nature, Sunset, Lavender, Caffeine, Daydream, Midnight, Neon, Cyberpunk), adjust the colors and size, and insert. QRdx places the code as editable vector layers, so it stays sharp at any size and exports cleanly to PNG, SVG or PDF.
 >
 > Need to change the link later? Select the code and run QRdx. "Replace selected QR" swaps in the new code and keeps the old one's size, position and rotation, so your layout doesn't move. "Load its settings" brings back the code's content and style.
 >

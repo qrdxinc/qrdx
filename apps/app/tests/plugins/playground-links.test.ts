@@ -142,9 +142,9 @@ describe("Figma presets in the link", () => {
     expect(
       read(figma.playgroundLink({ value, presetId: "classic" })).params,
     ).toEqual({ type: "url", url: "https://example.com/", preset: "classic" });
-    // "nature" exists in both, but looks different in the playground now.
+    // "ocean" is the playground's "gradientBlue" under its old id.
     expect(
-      read(figma.playgroundLink({ value, presetId: "nature" })).params.preset,
+      read(figma.playgroundLink({ value, presetId: "ocean" })).params.preset,
     ).toBeUndefined();
     expect(
       read(

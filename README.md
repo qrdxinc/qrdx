@@ -1,12 +1,15 @@
 <h1 align="center">QRdx</h1>
 
+<h3 align="center">An open-source QR code generator, with dynamic codes that keep working whatever happens to your plan.</h3>
+
 <p align="center">
-  Free QR codes, and dynamic codes that keep working whatever happens to your plan. QRdx is open source: making QR codes is free for everyone, with no sign-up, watermark or limit, and dynamic codes come with hosted pages and scan analytics. Developers get an image API, an MCP server, a REST API, a CLI and a React library. You can run it on your own server.
+  Making QR codes is free for everyone, with no sign-up, watermark or limit. Dynamic codes come with hosted pages and scan analytics. Developers get an image API, an MCP server, a REST API, a CLI and a React library. You can run it on your own server.
 </p>
 
 <p align="center">
   <a href="https://qrdx.dev/playground"><strong>Open the playground</strong></a> ·
   <a href="https://qrdx.dev/docs">Docs</a> ·
+  <a href="#for-developers">For developers</a> ·
   <a href="https://qrdx.dev/community">Community</a> ·
   <a href="https://discord.gg/856fWMrYBm">Discord</a> ·
   <a href="https://qrdx.dev/pricing">Pricing</a>
@@ -142,6 +145,8 @@ npx @qrdx/cli generate "https://qrdx.dev" -o qr.svg
 npx @qrdx/cli generate "https://qrdx.dev" -o qr.png --body circle --eye rounded --size 1024
 ```
 
+**React Native.** [`@qrdx/react-native`](packages/react-native) draws the same codes in React Native and Expo apps through react-native-svg, and saves them as PNG.
+
 **More**
 
 - [shadcn/ui components](https://qrdx.dev/docs/developers/shadcn): `npx shadcn@latest add @qrdx/qr-code` adds a QR code with PNG and SVG downloads, and `@qrdx/qr-code-scanner` adds a scanner. Older versions of the CLI take the full URL instead, such as `https://qrdx.dev/r/qr-code.json`.
@@ -169,7 +174,7 @@ QRdx earns from the paid plans on qrdx.dev (Pro and Business) and from enterpris
 ## License
 
 - The web app and everything else in this repository outside the folders below are licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). If you run a modified version as a network service, you have to offer its source code to its users under the same license.
-- The React library ([`packages/qrdx`](packages/qrdx), from 0.0.47), the CLI ([`packages/cli`](packages/cli), from 0.0.5), the plugins in [`plugins/`](plugins), the agent skill in [`skills/generate-qr`](skills/generate-qr) and the shadcn/ui registry components in [`packages/docs-assets/registry/qrdx`](packages/docs-assets/registry/qrdx) are MIT-licensed, each with its own `LICENSE` file. Earlier npm releases of the library and the CLI were AGPL-3.0-or-later.
+- The React library ([`packages/qrdx`](packages/qrdx), from 0.0.47), the CLI ([`packages/cli`](packages/cli), from 0.0.5), the React Native package ([`packages/react-native`](packages/react-native)), the plugins in [`plugins/`](plugins), the agent skill in [`skills/generate-qr`](skills/generate-qr) and the shadcn/ui registry components in [`packages/docs-assets/registry/qrdx`](packages/docs-assets/registry/qrdx) are MIT-licensed, each with its own `LICENSE` file. Earlier npm releases of the library and the CLI were AGPL-3.0-or-later.
 - The `ee/` folders ([`apps/app/ee`](apps/app/ee), [`packages/auth/ee`](packages/auth/ee)) hold business features (workspace single sign-on, the audit log, the client portal and client reports, white-label pages with custom CSS, and conversion tracking) under the QRdx Commercial License in each folder's `LICENSE.md`. You can read, test and contribute to that code; using it in production needs a written agreement with QRdx. On a self-hosted instance these features stay off unless `QRDX_EE_LICENSE` holds a valid key, which QRdx issues with the agreement, with an expiry, and which your server checks offline.
 
 [LICENSING.md](LICENSING.md) has the details.

@@ -19,13 +19,16 @@ const EPS_EXAMPLE = `curl -o qr.eps "${API_BASE_URL}/qr?data=https://example.com
 const WEBP_EXAMPLE = `curl -o qr.webp "${API_BASE_URL}/qr?data=https://example.com&format=webp"`;
 
 /** The first releases with everything but WebP export (it came next). */
-const BEFORE_WEBP: Record<PublishedPackage, string> = {
+const BEFORE_WEBP: Record<"qrdx" | "@qrdx/cli", string> = {
   qrdx: "0.0.47",
   "@qrdx/cli": "0.0.5",
 };
 
+/** A lag where npm has an older version. */
+type OlderOnNpm = NpmLag & { published: string };
+
 /** What `npm install` gets today, and how to use the new features meanwhile. */
-const DETAILS: Record<PublishedPackage, (lag: NpmLag) => ReactNode> = {
+const DETAILS: Record<PublishedPackage, (lag: OlderOnNpm) => ReactNode> = {
   qrdx: ({ published }) =>
     compareVersions(published, BEFORE_WEBP.qrdx) >= 0 ? (
       <>
@@ -90,6 +93,30 @@ const DETAILS: Record<PublishedPackage, (lag: NpmLag) => ReactNode> = {
         .
       </>
     ),
+  "@qrdx/react-native": ({ published }) => (
+    <>
+      <code>npm install @qrdx/react-native</code> still installs {published},
+      which doesn't have everything this page describes.
+    </>
+  ),
+};
+
+/** Before a package's first release: what to use until npm has it. */
+const FIRST_RELEASE: Partial<Record<PublishedPackage, ReactNode>> = {
+  "@qrdx/react-native": (
+    <>
+      Until it is, <code>npm install @qrdx/react-native</code> can't find it.
+      Its code is in{" "}
+      <Link
+        className={LINK}
+        href="https://github.com/qrdxinc/qrdx/tree/main/packages/react-native"
+      >
+        packages/react-native
+      </Link>{" "}
+      in QRdx's repository, and its README says how to build it and run the
+      example app.
+    </>
+  ),
 };
 
 /** The notice for packages whose new version npm doesn't have yet. */
@@ -105,7 +132,15 @@ export function NpmLagNotice({ lags }: { lags: NpmLag[] }) {
     >
       <div className="space-y-2">
         {lags.map((lag) => (
-          <p key={lag.name}>{DETAILS[lag.name](lag)}</p>
+          <p key={lag.name}>
+            {lag.published === null
+              ? (FIRST_RELEASE[lag.name] ?? (
+                  <>
+                    <code>npm install {lag.name}</code> can't find it yet.
+                  </>
+                ))
+              : DETAILS[lag.name]({ ...lag, published: lag.published })}
+          </p>
         ))}
       </div>
     </Callout>

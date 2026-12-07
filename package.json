@@ -54,6 +54,7 @@
     "apps/*",
     "!apps/native",
     "packages/*",
+    "!packages/react-native/example",
     "plugins/*"
   ],
   "overrides": {

@@ -5,6 +5,7 @@
 import { replaceSource } from "fumadocs-core/mdx-plugins/stringifier";
 import cliPackage from "../../../packages/cli/package.json";
 import qrdxPackage from "../../../packages/qrdx/package.json";
+import reactNativePackage from "../../../packages/react-native/package.json";
 
 type SourceFile = Parameters<typeof replaceSource>[0];
 type SourceNode = Parameters<typeof replaceSource>[1];
@@ -19,6 +20,7 @@ interface Node {
 const VERSIONS: Record<string, string> = {
   qrdx: qrdxPackage.version,
   "@qrdx/cli": cliPackage.version,
+  "@qrdx/react-native": reactNativePackage.version,
 };
 
 export function remarkNpmStatus() {

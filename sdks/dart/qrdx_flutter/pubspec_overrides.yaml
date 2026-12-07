@@ -1,0 +1,7 @@
+# In this repository qrdx_flutter builds against the qrdx package next to
+# it. pub reads this file for `pub get` but never publishes it, so the
+# published package depends on qrdx from pub.dev (`qrdx: ^0.0.1` in
+# pubspec.yaml).
+dependency_overrides:
+  qrdx:
+    path: ../qrdx

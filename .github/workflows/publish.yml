@@ -1,14 +1,21 @@
-# Publishes qrdx, @qrdx/cli and @qrdx/n8n-nodes-qrdx to npm from main with
-# npm Trusted Publishing (OIDC). No npm token is stored anywhere: npm
-# exchanges this run's GitHub OIDC token for a short-lived publish token and
-# attaches a provenance statement on its own.
+# Publishes qrdx, @qrdx/cli, @qrdx/n8n-nodes-qrdx, @qrdx/react-native and
+# @qrdx/api to npm from main with npm Trusted Publishing (OIDC). No npm token
+# is stored anywhere: npm exchanges this run's GitHub OIDC token for a
+# short-lived publish token and attaches a provenance statement on its own.
 #
-# The n8n nodes publish in their own job, so a problem there (no trusted
-# publisher yet, say) never stops qrdx or @qrdx/cli. Re-run the workflow by
-# hand once it's fixed: versions already on npm are skipped.
+# The n8n nodes, the React Native package and the API client publish in jobs
+# of their own, so a problem there (no trusted publisher yet, say) never
+# stops qrdx or @qrdx/cli. Re-run the workflow by hand once it's fixed:
+# versions already on npm are skipped.
 #
-# One-time setup on npmjs.com, for each of qrdx, @qrdx/cli and
-# @qrdx/n8n-nodes-qrdx:
+# A package's first version can't come from here: npm needs the package to
+# exist before it takes a trusted publisher. Stage it by hand
+# (`npx npm@latest stage publish --access public` from a tarball made with
+# `bun pm pack`, approved with a passkey), as @qrdx/n8n-nodes-qrdx was.
+# Until then the @qrdx/api job skips with a warning instead of failing.
+#
+# One-time setup on npmjs.com, for each of qrdx, @qrdx/cli,
+# @qrdx/n8n-nodes-qrdx, @qrdx/react-native and @qrdx/api:
 #   Package → Settings → Trusted publishing → GitHub Actions
 #     Organization or user: qrdxinc
 #     Repository:           qrdx
@@ -37,6 +44,8 @@ on:
     paths:
       - packages/qrdx/**
       - packages/cli/**
+      - packages/react-native/**
+      - packages/api/**
       - plugins/n8n/**
   workflow_dispatch:
 
@@ -297,3 +306,210 @@ jobs:
         env:
           DISCORD_RELEASES_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK_URL }}
         run: node scripts/discord-notify.mjs npm plugins/n8n
+
+  publish-react-native:
+    name: Publish @qrdx/react-native to npm
+    # After the qrdx job, because the package depends on the exact qrdx
+    # version in the repo. It still runs when that job failed after qrdx went
+    # out (the CLI, say); the check below stops it when npm doesn't have that
+    # qrdx. Manual runs publish only from main too.
+    needs: publish
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Bun installs and packs; Node 22 and npm 11 build, test and publish.
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Install npm 11 (trusted publishing needs 11.5.1+)
+        run: |
+          npm install -g npm@11.21.1
+          echo "node $(node --version), npm $(npm --version)"
+
+      - name: Find whether this version is published
+        id: version
+        run: |
+          name="$(node -p "require('./packages/react-native/package.json').name")"
+          version="$(node -p "require('./packages/react-native/package.json').version")"
+          # stdout holds only the version. npm and Node write notices and
+          # warnings (a url.parse() DeprecationWarning, say) to stderr, and
+          # mixing them in made every version look unpublished.
+          errors="$RUNNER_TEMP/npm-view-errors.txt"
+          if published="$(npm view "$name@$version" version 2>"$errors")"; then
+            published="$(printf '%s' "$published" | tr -d '[:space:]')"
+          elif grep -q E404 "$errors"; then
+            published=""
+          else
+            echo "::error::Could not check $name@$version on npm: $(cat "$errors")"
+            exit 1
+          fi
+          if [ "$published" = "$version" ]; then
+            echo "$name@$version is already on npm, skipping." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$name@$version will be published." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        if: steps.version.outputs.publish == 'true'
+        run: bun install --frozen-lockfile
+
+      # What the package's prepublishOnly runs (a packed tarball skips it).
+      # Its tests and types read qrdx's dist/, so qrdx builds first.
+      - name: Build, typecheck and test
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          bun x turbo build --filter=qrdx --filter=@qrdx/react-native
+          bun run --filter @qrdx/react-native typecheck
+          bun run --filter @qrdx/react-native test
+
+      - name: Pack
+        if: steps.version.outputs.publish == 'true'
+        id: pack
+        run: |
+          dest="$RUNNER_TEMP/npm-packs"
+          mkdir -p "$dest"
+          (cd packages/react-native && bun pm pack --destination "$dest" --quiet > /dev/null)
+          tarball="$(ls "$dest"/qrdx-react-native-[0-9]*.tgz)"
+          echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
+          # The packed package must depend on a real qrdx version, never
+          # workspace:, and npm must already have that version.
+          dep="$(tar -xOzf "$tarball" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).dependencies.qrdx")"
+          echo "@qrdx/react-native depends on qrdx $dep" | tee -a "$GITHUB_STEP_SUMMARY"
+          case "$dep" in
+            workspace:*|undefined|"") echo "::error::The packed @qrdx/react-native still has qrdx \"$dep\"."; exit 1 ;;
+          esac
+          if [ "$(npm view "qrdx@$dep" version 2>/dev/null | tr -d '[:space:]')" != "$dep" ]; then
+            echo "::error::qrdx $dep isn't on npm, so @qrdx/react-native would not install. Publish qrdx first, then re-run this workflow."
+            exit 1
+          fi
+
+      - name: Publish @qrdx/react-native
+        id: publish
+        if: steps.version.outputs.publish == 'true'
+        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --provenance
+
+      # The QRdx Discord's #releases (scripts/discord-notify.mjs). Never
+      # fails the publish.
+      - name: Post to Discord
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        env:
+          DISCORD_RELEASES_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK_URL }}
+        run: node scripts/discord-notify.mjs npm packages/react-native
+
+  publish-api:
+    name: Publish @qrdx/api to npm
+    # Manual runs publish only from main too.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Bun installs and packs; Node 22 and npm 11 build, test and publish.
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Install npm 11 (trusted publishing needs 11.5.1+)
+        run: |
+          npm install -g npm@11.21.1
+          echo "node $(node --version), npm $(npm --version)"
+
+      # npm takes a trusted publisher only for a package that exists, so the
+      # owner stages the first version by hand (see the top of this file).
+      # Until npm has the package, this job skips with a warning rather than
+      # failing every release. Then, as for the others, only a 404 for the
+      # version means "not published yet"; any other npm error stops the run.
+      - name: Find whether this version is published
+        id: version
+        run: |
+          name="$(node -p "require('./packages/api/package.json').name")"
+          version="$(node -p "require('./packages/api/package.json').version")"
+          # stdout holds only the answer; npm and Node write notices to stderr.
+          errors="$RUNNER_TEMP/npm-view-errors.txt"
+          if ! npm view "$name" name >/dev/null 2>"$errors"; then
+            if grep -q E404 "$errors"; then
+              echo "::warning::$name isn't on npm yet, so it has no trusted publisher. The owner stages its first version by hand (npx npm@latest stage publish --access public, from a bun pm pack tarball); until then this job publishes nothing."
+              echo "$name isn't on npm yet: skipped until its first version is staged by hand." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "publish=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::Could not check $name on npm: $(cat "$errors")"
+            exit 1
+          fi
+          if published="$(npm view "$name@$version" version 2>"$errors")"; then
+            published="$(printf '%s' "$published" | tr -d '[:space:]')"
+          elif grep -q E404 "$errors"; then
+            published=""
+          else
+            echo "::error::Could not check $name@$version on npm: $(cat "$errors")"
+            exit 1
+          fi
+          if [ "$published" = "$version" ]; then
+            echo "$name@$version is already on npm, skipping." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$name@$version will be published." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        if: steps.version.outputs.publish == 'true'
+        run: bun install --frozen-lockfile
+
+      # What the package's prepublishOnly runs (a packed tarball skips it),
+      # plus the pack check: publint, are-the-types-wrong, and the tarball
+      # installed in a scratch project and called against the mock API.
+      - name: Build, typecheck, test and check the package
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          bun run --filter @qrdx/api build
+          bun run --filter @qrdx/api typecheck
+          bun run --filter @qrdx/api test
+          bun run --filter @qrdx/api smoke
+
+      - name: Pack
+        if: steps.version.outputs.publish == 'true'
+        id: pack
+        run: |
+          dest="$RUNNER_TEMP/npm-packs"
+          mkdir -p "$dest"
+          (cd packages/api && bun pm pack --destination "$dest" --quiet > /dev/null)
+          echo "tarball=$(ls "$dest"/qrdx-api-[0-9]*.tgz)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish @qrdx/api
+        id: publish
+        if: steps.version.outputs.publish == 'true'
+        run: npm publish "${{ steps.pack.outputs.tarball }}" --access public --provenance
+
+      # The QRdx Discord's #releases (scripts/discord-notify.mjs). Never
+      # fails the publish.
+      - name: Post to Discord
+        if: steps.publish.outcome == 'success'
+        continue-on-error: true
+        env:
+          DISCORD_RELEASES_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK_URL }}
+        run: node scripts/discord-notify.mjs npm packages/api

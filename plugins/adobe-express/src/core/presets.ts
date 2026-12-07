@@ -9,11 +9,17 @@ import {
   type QRProps,
 } from "qrdx";
 
-// A curated subset of the QRdx playground presets (apps/app/utils/qr-presets.ts),
-// each checked to decode with zbar. Kept in sync by hand:
+// Twelve of the QRdx playground's presets (apps/app/utils/qr-presets.ts), with
+// the playground's colors and patterns; these plugins draw every one with a
+// 2-module margin, at error correction Q, or M for long content (presetLevel). "ocean" and "pastel" keep the ids of
+// the styles they replaced, so a saved choice still finds them; the
+// playground calls them "gradientBlue" and "pastelDream". The add-on's
+// test/scan.test.ts reads every one back with jsQR and zxing-wasm; zbar
+// doesn't read the three light-on-dark ones (Midnight, Neon, Cyberpunk), as
+// it doesn't read inverted codes. Kept in sync by hand:
 // plugins/chrome/src/presets.ts, plugins/figma/src/presets.ts and
 // plugins/adobe-express/src/core/presets.ts (apps/app/tests/plugins/adobe-express.test.ts
-// checks that the three match).
+// checks that the three match each other and the playground).
 export interface StylePreset {
   id: string;
   label: string;
@@ -54,69 +60,62 @@ export const PRESETS: readonly StylePreset[] = [
     label: "Modern",
     bgColor: "#f8fafc",
     fgColor: "#0f172a",
-    eyeColor: "#3b82f6",
-    dotColor: "#3b82f6",
+    eyeColor: "#2563eb",
+    dotColor: "#2563eb",
     bodyPattern: "rounded",
     cornerEyePattern: "rounded",
     cornerEyeDotPattern: "rounded",
   },
   {
     id: "ocean",
-    label: "Ocean Blue",
-    bgColor: "#eff6ff",
+    label: "Tidal",
+    bgColor: "#f5f8ff",
     fgColor: {
       type: "linear",
       angle: 135,
       stops: [
-        { color: "#1e40af", offset: 0 },
-        { color: "#3b82f6", offset: 100 },
+        { color: "#0b2e6b", offset: 0 },
+        { color: "#2563eb", offset: 100 },
       ],
     },
-    eyeColor: "#3b82f6",
-    dotColor: "#60a5fa",
+    eyeColor: "#0b2e6b",
+    dotColor: "#2563eb",
     bodyPattern: "circle-large",
-    cornerEyePattern: "gear",
-    cornerEyeDotPattern: "circle",
+    cornerEyePattern: "rounded",
+    cornerEyeDotPattern: "rounded",
   },
   {
     id: "nature",
     label: "Nature",
-    bgColor: "#f0fdf4",
-    fgColor: "#166534",
-    eyeColor: "#15803d",
-    dotColor: "#16a34a",
-    bodyPattern: "rounded",
-    cornerEyePattern: "circle",
-    cornerEyeDotPattern: "circle",
+    bgColor: "#f2f7f2",
+    fgColor: "#173a2a",
+    eyeColor: "#1f6b45",
+    dotColor: "#1f6b45",
+    bodyPattern: "leaf",
+    cornerEyePattern: "leaf",
+    cornerEyeDotPattern: "leaf",
   },
   {
     id: "sunset",
     label: "Sunset",
     bgColor: "#fff7ed",
-    fgColor: {
-      type: "linear",
-      angle: 135,
-      stops: [
-        { color: "#f97316", offset: 0 },
-        { color: "#dc2626", offset: 100 },
-      ],
-    },
-    eyeColor: "#ea580c",
-    dotColor: "#f97316",
-    bodyPattern: "rounded",
+    fgColor: "#5a2408",
+    eyeColor: "#b8400b",
+    dotColor: "#b8400b",
+    bodyPattern: "circle-large",
     cornerEyePattern: "extra-rounded",
-    cornerEyeDotPattern: "rounded",
+    cornerEyeDotPattern: "extra-rounded",
   },
   {
     id: "lavender",
     label: "Lavender",
-    bgColor: "#faf5ff",
-    fgColor: "#6b21a8",
-    eyeColor: "#a855f7",
-    dotColor: "#c084fc",
+    bgColor: "#f7f4ff",
+    fgColor: "#4a3a80",
+    eyeColor: "#6d5bc4",
+    dotColor: "#6d5bc4",
     bodyPattern: "circle-large",
     cornerEyePattern: "extra-rounded",
-    cornerEyeDotPattern: "rounded-triangle",
+    cornerEyeDotPattern: "extra-rounded",
   },
   {
     id: "caffeine",
@@ -124,37 +123,29 @@ export const PRESETS: readonly StylePreset[] = [
     bgColor: "#fef3c7",
     fgColor: "#78350f",
     eyeColor: "#92400e",
-    dotColor: "#a16207",
+    dotColor: "#92400e",
     bodyPattern: "rounded",
     cornerEyePattern: "rounded",
     cornerEyeDotPattern: "rounded",
   },
   {
     id: "pastel",
-    label: "Pastel Dream",
-    bgColor: "#fefce8",
-    fgColor: {
-      type: "linear",
-      angle: 120,
-      stops: [
-        { color: "#fbbf24", offset: 0 },
-        { color: "#f472b6", offset: 50 },
-        { color: "#a78bfa", offset: 100 },
-      ],
-    },
-    eyeColor: "#c084fc",
-    dotColor: "#f472b6",
-    bodyPattern: "rounded",
-    cornerEyePattern: "extra-rounded",
-    cornerEyeDotPattern: "rounded-triangle",
+    label: "Daydream",
+    bgColor: "#fff0e6",
+    fgColor: "#6e2f14",
+    eyeColor: "#a84a23",
+    dotColor: "#a84a23",
+    bodyPattern: "classy-rounded",
+    cornerEyePattern: "leaf-reverse",
+    cornerEyeDotPattern: "leaf-reverse",
   },
   {
     id: "midnight",
     label: "Midnight",
-    bgColor: "#0f172a",
-    fgColor: "#e0e7ff",
-    eyeColor: "#6366f1",
-    dotColor: "#818cf8",
+    bgColor: "#0b1220",
+    fgColor: "#e2e8f0",
+    eyeColor: "#7dd3fc",
+    dotColor: "#7dd3fc",
     bodyPattern: "circle",
     cornerEyePattern: "gear",
     cornerEyeDotPattern: "circle",
@@ -162,40 +153,38 @@ export const PRESETS: readonly StylePreset[] = [
   {
     id: "neon",
     label: "Neon",
-    bgColor: "#0f172a",
+    bgColor: "#0d1117",
     fgColor: {
       type: "linear",
       angle: 45,
       stops: [
-        { color: "#22d3ee", offset: 0 },
-        { color: "#a855f7", offset: 50 },
-        { color: "#ec4899", offset: 100 },
+        { color: "#5cffb0", offset: 0 },
+        { color: "#38bdf8", offset: 100 },
       ],
     },
-    eyeColor: "#a855f7",
-    dotColor: "#ec4899",
-    bodyPattern: "circle-mixed",
+    eyeColor: "#5cffb0",
+    dotColor: "#f472b6",
+    bodyPattern: "circle",
     cornerEyePattern: "rounded",
     cornerEyeDotPattern: "rounded",
   },
   {
     id: "cyberpunk",
     label: "Cyberpunk",
-    bgColor: "#030712",
+    bgColor: "#0a0614",
     fgColor: {
       type: "linear",
       angle: 45,
       stops: [
-        { color: "#ec4899", offset: 0 },
-        { color: "#8b5cf6", offset: 50 },
-        { color: "#06b6d4", offset: 100 },
+        { color: "#f472b6", offset: 0 },
+        { color: "#22d3ee", offset: 100 },
       ],
     },
-    eyeColor: "#a855f7",
-    dotColor: "#ec4899",
-    bodyPattern: "pacman",
-    cornerEyePattern: "pointy",
-    cornerEyeDotPattern: "flower",
+    eyeColor: "#f472b6",
+    dotColor: "#22d3ee",
+    bodyPattern: "vertical-line",
+    cornerEyePattern: "bevel",
+    cornerEyeDotPattern: "octagon",
   },
 ];
 
@@ -214,9 +203,20 @@ export const DEFAULT_STYLE: QRStyle = {
   bgColor: null,
 };
 
-// Every preset uses error correction level Q; this is its byte-mode capacity.
+// Error correction Q, which repairs about a quarter of a damaged code, while
+// the content is short. Past LONG_CONTENT_BYTES, Q needs version 10 or more
+// (57+ modules across), and the modules get too small to read at a typical
+// phone distance: there M holds the same content in fewer, bigger modules,
+// which matters more than the extra repair. The editor's design check lowers
+// Q to M for long content the same way (apps/app/lib/qr-design/repair.ts).
+// A long contact card went from 85 modules to 69, and from Risky or Won't
+// scan to OK in the scan score (6 Dec 2026).
 const LEVEL = "Q";
-export const MAX_QR_BYTES = 1663;
+const LONG_CONTENT_LEVEL = "M";
+/** The most bytes version 9 holds at error correction Q (byte mode). */
+export const LONG_CONTENT_BYTES = 130;
+/** The most bytes a code holds at M (version 40, byte mode), as long content is drawn at M. */
+export const MAX_QR_BYTES = 2331;
 // Quiet zone (in modules) so the code scans when placed on other backgrounds.
 const MARGIN = 2;
 // Below this foreground/background contrast ratio many scanners struggle.
@@ -280,12 +280,17 @@ export function checkColors(style: QRStyle) {
   };
 }
 
+/** The error correction a preset draws `value` at: Q, or M for long content. */
+export function presetLevel(value: string): "Q" | "M" {
+  return byteLength(value) > LONG_CONTENT_BYTES ? LONG_CONTENT_LEVEL : LEVEL;
+}
+
 export function buildQRProps(value: string, style: QRStyle): QRProps {
   const preset = getPreset(style.presetId);
   const fg = style.fgColor;
   return {
     value,
-    level: LEVEL,
+    level: presetLevel(value),
     margin: MARGIN,
     bgColor: style.bgColor ?? preset.bgColor,
     fgColor: fg ?? preset.fgColor,

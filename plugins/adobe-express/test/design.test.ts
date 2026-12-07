@@ -92,7 +92,8 @@ describe("designProps", () => {
     expect(designLevel({ kind: "theme", theme: { ...theme, style: {} } })).toBe(
       "Q"
     );
-    expect(designLevel({ kind: "preset", style: DEFAULT_STYLE })).toBe("Q");
+    // Presets draw long content at M, so M caps what they hold
+    expect(designLevel({ kind: "preset", style: DEFAULT_STYLE })).toBe("M");
   });
 });
 
@@ -124,10 +125,10 @@ describe("planInsert", () => {
       modern: "vector",
       ocean: gradient,
       nature: "vector",
-      sunset: gradient,
+      sunset: "vector",
       lavender: "vector",
       caffeine: "vector",
-      pastel: gradient,
+      pastel: "vector",
       midnight: "vector",
       neon: gradient,
       cyberpunk: gradient,

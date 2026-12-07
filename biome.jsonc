@@ -159,6 +159,14 @@
       "!packages/cli/qr.svg",
       // Byte-exact SVG test inputs
       "!packages/qrdx/tests/fixtures",
+      // The SDK conformance corpus, written byte for byte by
+      // packages/qrdx/scripts/sdk-conformance.mjs
+      "!sdks/conformance/cases",
+      "!sdks/conformance/manifest.json",
+      "!sdks/conformance/design.schema.json",
+      // Written by openapi-typescript from apps/app/public/openapi.json;
+      // packages/api/tests/generated.test.ts compares it byte for byte
+      "!packages/api/src/generated",
       "!packages/design-system/components/ui",
       "!packages/design-system/lib",
       "!packages/design-system/hooks",

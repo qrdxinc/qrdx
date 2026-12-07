@@ -109,6 +109,12 @@ What we submitted for 0.0.1 on 4 December 2026.
 
 > First release: QR codes for links, Wi-Fi networks, contact cards, email, phone calls, text messages and plain text, with 12 styles, a scan score, saved QRdx themes, and vector or PNG output.
 
+**Release notes** (0.0.2, for after Adobe finishes reviewing 0.0.1; the rest of the listing stays as above):
+
+> The 12 styles now match the QRdx editor's, in colors that scan more reliably; Ocean Blue is now Tidal and Pastel Dream is now Daydream. Long content, like a full contact card, is drawn with fewer, bigger dots, so it scans from further away. More codes go in as vector shapes instead of a PNG.
+
+The 0.0.1 screenshots show the old styles, so take new ones for 0.0.2.
+
 **Publisher description:**
 
 > QRdx is an open-source QR code platform: a free QR code generator at qrdx.dev, dynamic codes with scan analytics, a REST API, and add-ons for the apps people design in.
