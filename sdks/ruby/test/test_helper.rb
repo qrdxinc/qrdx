@@ -10,6 +10,7 @@ require "qrdx"
 require "minitest/autorun"
 require_relative "support/mock_api"
 require_relative "support/calls"
+require_relative "support/models_rbs"
 
 module QrdxTest
   # A fake key, in the shape of a real one

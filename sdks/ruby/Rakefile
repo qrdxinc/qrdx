@@ -15,4 +15,13 @@ task :steep do
   sh "steep check"
 end
 
+desc "Write sig/qrdx/models.rbs from the models and the schemas in openapi.json"
+task :rbs do
+  $LOAD_PATH.unshift File.expand_path("lib", __dir__)
+  require "qrdx"
+  require_relative "test/support/mock_api"
+  require_relative "test/support/models_rbs"
+  File.write(File.expand_path("sig/qrdx/models.rbs", __dir__), QrdxTest::ModelsRBS.generate)
+end
+
 task default: %i[rubocop steep test]

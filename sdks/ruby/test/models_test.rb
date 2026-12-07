@@ -7,37 +7,7 @@ require_relative "test_helper"
 class ModelsTest < Minitest::Test
   include QrdxTest
 
-  SCHEMAS = "#/components/schemas"
-
-  # Each model and where its schema is in the document.
-  MODELS = {
-    Qrdx::Code => "#{SCHEMAS}/Code",
-    Qrdx::CodeDomain => "#{SCHEMAS}/Code/properties/domain",
-    Qrdx::ScanAnalytics => "#{SCHEMAS}/ScanAnalytics",
-    Qrdx::ScanSeriesPoint => "#{SCHEMAS}/ScanAnalytics/properties/series/items",
-    Qrdx::ScanCount => "#{SCHEMAS}/ScanAnalytics/properties/countries/items",
-    Qrdx::ScanCity => "#{SCHEMAS}/ScanAnalytics/properties/cities/items",
-    Qrdx::ScanSources => "#{SCHEMAS}/ScanAnalytics/properties/sources",
-    Qrdx::PreciseLocations => "#{SCHEMAS}/ScanAnalytics/properties/preciseLocations",
-    Qrdx::LocationPoint => "#{SCHEMAS}/ScanAnalytics/properties/preciseLocations/anyOf/0/properties/points/items",
-    Qrdx::ScanEvent => "#{SCHEMAS}/ScanAnalytics/properties/events/items",
-    Qrdx::PathAlias => "#{SCHEMAS}/PathAlias",
-    Qrdx::Hook => "#{SCHEMAS}/Hook",
-    Qrdx::CreatedHook => "#/paths/~1hooks/post/responses/201/content/application~1json/schema",
-    Qrdx::Conversion => "#/paths/~1conversions/post/responses/201/content/application~1json/schema",
-    Qrdx::WebhookEvent => "#{SCHEMAS}/WebhookEvent",
-    Qrdx::Profile => "#{SCHEMAS}/Profile",
-    Qrdx::Theme => "#{SCHEMAS}/Theme",
-    Qrdx::Barcode => "#{SCHEMAS}/Barcode",
-    Qrdx::BarcodeOptions => "#{SCHEMAS}/BarcodeOptions",
-    Qrdx::CommunityItem => "#{SCHEMAS}/CommunityItem",
-    Qrdx::CommunityItemDetail => "#{SCHEMAS}/CommunityItemDetail",
-    Qrdx::CommunityCreator => "#{SCHEMAS}/CommunityItem/properties/creator",
-    Qrdx::ArtImage => "#{SCHEMAS}/AIArtImage",
-    Qrdx::ArtCode => "#{SCHEMAS}/AIArtImage/properties/code",
-    Qrdx::ArtCredits => "#{SCHEMAS}/AIArtCredits",
-    Qrdx::ArtResult => "#/paths/~1art/post/responses/200/content/application~1json/schema"
-  }.freeze
+  MODELS = QrdxTest::MODEL_SCHEMAS
 
   # Fields that hold objects but stay Hashes: designs, which the API takes back as they are, and
   # a webhook event's data, whose shape depends on its type.
@@ -47,20 +17,7 @@ class ModelsTest < Minitest::Test
   DELETED = %w[/codes/{id} /codes/{id}/aliases/{aliasId} /barcodes/{id}].freeze
 
   def schema_at(pointer)
-    node = pointer.delete_prefix("#/").split("/").reduce(MockAPI.document) do |part, key|
-      part = MockAPI.resolve(part)
-      part.is_a?(Array) ? part.fetch(Integer(key)) : part.fetch(key.gsub("~1", "/").gsub("~0", "~"))
-    end
-    object_schema(node)
-  end
-
-  # The object member of a schema that may be a $ref or an anyOf with null
-  def object_schema(node)
-    node = MockAPI.resolve(node)
-    return node if node.key?("properties")
-
-    members = node.fetch("anyOf", []).map { |option| MockAPI.resolve(option) }
-    members.find { |option| option.key?("properties") } || raise("no object schema in #{node.keys}")
+    QrdxTest.schema_at(pointer)
   end
 
   def test_each_model_has_exactly_its_schemas_fields

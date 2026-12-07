@@ -1,4 +1,4 @@
-# Generated from apps/app/public/openapi.json; test/signature_test.rb checks it matches the models.
+# Written by `rake rbs` from lib/qrdx/models.rb and the schemas in apps/app/public/openapi.json.
 module Qrdx
   class CodeDomain < Data
     include Model
