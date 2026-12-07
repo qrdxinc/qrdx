@@ -5,7 +5,7 @@ QRdx for languages other than JavaScript. An SDK here does one or both of two jo
 - **Draws codes** on the device, with no network call, in QRdx's styles. A drawing SDK ports the engine (`packages/qrdx`) to its language and proves it draws the same codes by passing the [conformance corpus](conformance/README.md).
 - **Talks to the REST API** (`https://api.qrdx.dev/v1`, described by `apps/app/public/openapi.json`): dynamic codes, scans, webhooks, and `GET /qr` for the styles the SDK doesn't draw.
 
-The React Native package lives in `packages/react-native` instead, because it runs the TypeScript engine itself and builds with it.
+The React Native package lives in `packages/react-native` instead, because it runs the TypeScript engine itself and builds with it, and the TypeScript API client in `packages/api`, a bun workspace like the other npm packages.
 
 ## Status
 
@@ -15,7 +15,7 @@ The React Native package lives in `packages/react-native` instead, because it ru
 | Dart | `qrdx` on pub.dev | T1 (all 240 cases), then T2 | Built in `sdks/dart/qrdx` (0.0.1), not published |
 | Flutter | `qrdx_flutter` on pub.dev | T1 (all 240 cases), then T2 | Built in `sdks/dart/qrdx_flutter` (0.0.1), not published |
 | React Native | `@qrdx/react-native` on npm | Everything (runs the engine) | Built in `packages/react-native` (0.0.1), not published |
-| TypeScript API client | `@qrdx/api` on npm | API only | Planned |
+| TypeScript API client | `@qrdx/api` on npm | API only | Built in `packages/api` (0.0.1), not published |
 | Go | `qrdx.dev/go` | API only | Built in `sdks/go` (0.0.1), not published |
 | PHP | `qrdx/qrdx` on Packagist | API only | Planned |
 | Ruby | `qrdx` on RubyGems | API only | Planned |
@@ -24,7 +24,7 @@ The React Native package lives in `packages/react-native` instead, because it ru
 | Swift (SwiftUI) | `Qrdx` (Swift Package Manager) | T1, then T2 | Planned |
 | Kotlin (Jetpack Compose) | `dev.qrdx` on Maven Central | T1, then T2 | Planned |
 
-No SDK is published yet. The React Native package, the Python, Dart, Flutter and Go SDKs and the conformance corpus in `sdks/conformance` are in this repository; the rest are planned.
+No SDK is published yet. The React Native package, the TypeScript API client, the Python, Dart, Flutter and Go SDKs and the conformance corpus in `sdks/conformance` are in this repository; the rest are planned.
 
 ## Parity tiers
 
