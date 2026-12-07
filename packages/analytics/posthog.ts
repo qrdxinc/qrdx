@@ -1,4 +1,5 @@
 import type { CaptureResult, PostHog, Properties } from "posthog-js";
+import { isAutomatedBrowser } from "./automation";
 import { ANALYTICS_CONSENT_COOKIE, debugLog } from "./config";
 import { keys } from "./keys";
 import {
@@ -135,6 +136,12 @@ async function init(): Promise<PostHog | null> {
   const key = keys().NEXT_PUBLIC_POSTHOG_KEY;
   if (!key) {
     debugLog("posthog", "NEXT_PUBLIC_POSTHOG_KEY is unset; PostHog is off");
+    return null;
+  }
+  // A browser driven by a script (automation.ts): PostHog never loads, and
+  // what waited or comes later is dropped.
+  if (isAutomatedBrowser()) {
+    debugLog("posthog", "automated browser; PostHog is off");
     return null;
   }
   const { default: posthog } = await import("posthog-js");

@@ -1,0 +1,148 @@
+name: SDK Go
+
+# The Go SDK (sdks/go, the module qrdx.dev/go): gofmt, vet, golangci-lint,
+# and the tests with the race detector on the two Go releases the Go team
+# supports, on Linux and macOS. The tests mock the API from
+# apps/app/public/openapi.json, so a change to it runs them too. It runs
+# outside turbo and the pre-push hook.
+#
+# A tag sdks/go/v<version> (Version in sdks/go/client.go) is a release: the
+# release job checks the tag matches Version, then asks proxy.golang.org for
+# that version, which fetches it through qrdx.dev/go and lists it on
+# pkg.go.dev. Releasing is the owner's step: nothing else pushes that tag,
+# and production must answer https://qrdx.dev/go?go-get=1 first.
+on:
+  pull_request:
+    paths:
+      - sdks/go/**
+      - apps/app/public/openapi.json
+      - .github/workflows/sdk-go.yml
+  push:
+    branches:
+      - main
+      - staging
+    paths:
+      - sdks/go/**
+      - apps/app/public/openapi.json
+      - .github/workflows/sdk-go.yml
+    # Path filters don't apply to tag pushes
+    tags:
+      - sdks/go/v*
+  workflow_dispatch:
+
+concurrency:
+  group: sdk-go-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+env:
+  GOLANGCI_LINT_VERSION: v2.15.0
+
+defaults:
+  run:
+    shell: bash
+    working-directory: sdks/go
+
+jobs:
+  lint:
+    name: Format, vet and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.x"
+          # No dependencies, so no go.sum to key a cache on
+          cache: false
+
+      - name: Format
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "Run gofmt -w on: $unformatted" >&2
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: golangci-lint (staticcheck, errcheck, govet, ineffassign, unused)
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: ${{ env.GOLANGCI_LINT_VERSION }}
+          working-directory: sdks/go
+
+  test:
+    name: Tests (Go ${{ matrix.go }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        # The go directive in sdks/go/go.mod is the older of the two
+        go: ["1.26.x", "1.27.x"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+
+      # CI is set, so the tests fail rather than skip if they can't read
+      # apps/app/public/openapi.json
+      - name: Test
+        run: go test -race -count=1 ./...
+
+  release:
+    name: Release to proxy.golang.org
+    if: startsWith(github.ref, 'refs/tags/sdks/go/v')
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.x"
+          cache: false
+
+      - name: The tag matches Version
+        run: |
+          version=$(sed -n 's/^const Version = "\(.*\)"$/\1/p' client.go)
+          if [ "sdks/go/v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match Version $version in sdks/go/client.go" >&2
+            exit 1
+          fi
+
+      # The proxy fetches the version through qrdx.dev/go, caches it for
+      # good, and pkg.go.dev lists it from the proxy's index.
+      - name: Ask proxy.golang.org for the version
+        working-directory: ${{ runner.temp }}
+        env:
+          GOPROXY: https://proxy.golang.org
+          GOFLAGS: -mod=mod
+        run: |
+          version="${GITHUB_REF_NAME#sdks/go/}"
+          go mod init release-check
+          for attempt in 1 2 3 4 5; do
+            if go list -m "qrdx.dev/go@$version"; then
+              exit 0
+            fi
+            echo "Attempt $attempt failed; trying again in 30 seconds" >&2
+            sleep 30
+          done
+          echo "proxy.golang.org couldn't fetch qrdx.dev/go@$version: check https://qrdx.dev/go?go-get=1" >&2
+          exit 1

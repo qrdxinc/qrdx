@@ -26,12 +26,18 @@ export interface FirstScanEmailProps {
   intl: EmailIntl;
   /**
    * The Free plan's one first-scan email per code (apps/app/lib/email/
-   * first-scan.tsx): says why it came and adds one line on what Pro sends.
+   * first-scan.tsx): says why it came and adds one line on what Pro sends,
+   * and, for a maker who may start the Pro preview, a line to start it.
    */
   free?: {
     pricingUrl: string;
     /** The next scan milestones Pro emails at: "10", "100", "500" */
     milestones: [string, string, string];
+    /**
+     * Plan & usage, where they can start the free, no-card Pro preview of
+     * `days` days; left out when they can't (or it couldn't be read)
+     */
+    preview?: { url: string; days: number };
   };
   /** The invite offer, under the Pro line and the button */
   invite?: EmailInvite;
@@ -51,6 +57,7 @@ export function FirstScanEmail({
   invite,
 }: FirstScanEmailProps) {
   const { t } = intl;
+  const preview = free?.preview;
   const rows = [
     {
       label: t("firstScan.when"),
@@ -82,6 +89,16 @@ export function FirstScanEmail({
             third: free.milestones[2],
             link: (chunks: ReactNode) => (
               <EmailTextLink href={free.pricingUrl}>{chunks}</EmailTextLink>
+            ),
+          })}
+        </EmailText>
+      ) : null}
+      {preview ? (
+        <EmailText>
+          {t.rich("firstScan.tryPro", {
+            days: preview.days,
+            link: (chunks: ReactNode) => (
+              <EmailTextLink href={preview.url}>{chunks}</EmailTextLink>
             ),
           })}
         </EmailText>

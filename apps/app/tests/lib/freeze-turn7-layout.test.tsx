@@ -2,8 +2,9 @@
 // What the second real render showed (freeze-render-2-result.md), pinned
 // in the markup since jsdom lays nothing out: on Plan & usage the Free plan
 // block keeps its heading and sentence on the left and its two buttons at
-// their own width on the right, with the preview's note a short paragraph
-// under the buttons (not inside the row, where it stretched everything);
+// their own width on the right, with the preview's note a short block
+// under the buttons (not inside the row, where it stretched everything):
+// no card first, then, quieter, how it ends;
 // in the codes rows a frozen or paused code's badges stay beside the title
 // on wide screens and go under it, with the short link, on phones; and an
 // exempt workspace's codes meter says what the keep page says. Rendered
@@ -102,7 +103,8 @@ const hasClass = (el: Element | null, name: string) =>
   Boolean(el?.classList.contains(name));
 
 const t = createTranslator({ locale: "en", messages: en });
-const NOTE = t("nav.proPreview.note", {
+const NOTE = t("nav.proPreview.note");
+const WHEN_IT_ENDS = t("nav.proPreview.whenItEnds", {
   freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
 });
 
@@ -115,7 +117,11 @@ describe("the Free plan block on Plan & usage (1)", () => {
         action={
           <PlanActions
             manageBilling={null}
-            preview={{ note: NOTE }}
+            preview={{
+              source: "plan_usage",
+              note: NOTE,
+              whenItEnds: WHEN_IT_ENDS,
+            }}
             upgrade={{
               label: "Upgrade to Pro",
               href: "/pricing",
@@ -146,11 +152,17 @@ describe("the Free plan block on Plan & usage (1)", () => {
     ]);
     expect(row?.querySelector("p")).toBeNull();
     // The note is a sibling after the row, capped in width, and the
-    // button itself no longer carries one.
-    expect(note?.tagName).toBe("P");
-    expect(text(note)).toBe(NOTE);
+    // button itself no longer carries one: no card first, then how it ends
+    // in a quieter line.
     expect(hasClass(note, "max-w-sm")).toBe(true);
     expect(hasClass(note, "text-pretty")).toBe(true);
+    const [first, second, ...more] = [...(note?.children ?? [])];
+    expect(more).toEqual([]);
+    expect(first?.tagName).toBe("P");
+    expect(text(first)).toBe(NOTE);
+    expect(second?.tagName).toBe("P");
+    expect(text(second)).toBe(WHEN_IT_ENDS);
+    expect(hasClass(second, "text-muted-foreground/80")).toBe(true);
     expect(container.innerHTML.split("No card needed").length - 1).toBe(1);
   });
 
@@ -160,9 +172,13 @@ describe("the Free plan block on Plan & usage (1)", () => {
     expect(container.textContent).toContain(
       "Your static codes are free and never expire.",
     );
-    expect(NOTE).toContain("From 15 December 2026");
     expect(NOTE).toContain("No card needed");
-    expect(NOTE).toContain("stay at Free's allowance");
+    expect(NOTE).toContain("nothing is charged");
+    expect(WHEN_IT_ENDS).toContain("From 15 December 2026");
+    expect(WHEN_IT_ENDS).toContain("choose which to keep");
+    expect(WHEN_IT_ENDS).toContain("stay at Free's allowance");
+    expect(container.textContent).toContain(NOTE);
+    expect(container.textContent).toContain(WHEN_IT_ENDS);
   });
 
   it("shows Manage billing and nothing else for a paid workspace", async () => {
