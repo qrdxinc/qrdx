@@ -1,0 +1,4 @@
+# pub uses this file instead of a .gitignore in this folder (there is none);
+# the repository's .gitignore files still apply. pub leaves out the package's
+# own pubspec_overrides.yaml but would publish the example's.
+/example/pubspec_overrides.yaml
