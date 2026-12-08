@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../../.source/json-schema/docs.meta.json",
+  "title": "Frameworks",
+  "icon": "Code",
+  "pages": [
+    "../../../../nextjs",
+    "../../../../vanilla-js",
+    "../../../../vue",
+    "../../../../web-component",
+    "../../../../preact",
+    "../../../../solid",
+    "../../../../svelte",
+    "../../../../angular"
+  ]
+}

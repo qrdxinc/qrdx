@@ -1,4 +1,4 @@
-// The chat's empty state offers questions that fit the docs tab the reader
+// The chat's empty state offers questions that fit the docs section the reader
 // is on. The copy is in apps/app/messages/en.json under
 // docs.chat.suggestions.<section>.<key>; every question is answerable from
 // the docs (scripts/ai/docs-chat-eval.ts in the main app asks them all).

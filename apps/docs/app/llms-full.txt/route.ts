@@ -9,7 +9,7 @@ const url = (path: string) => new URL(path, baseUrl).toString();
 
 /**
  * Every docs page as Markdown, in sidebar order (Introduction, Help, Guides,
- * Developers, React library, Self-hosting). Docs for features this
+ * Developers). Docs for features this
  * deployment can't offer are left out, and so is client-only markup (live
  * demos, tabs, cards): lib/agents/llm-markdown.ts.
  */

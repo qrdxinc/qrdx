@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../../../.source/json-schema/docs.meta.json",
+  "title": "Reference",
+  "icon": "FileCode",
+  "pages": [
+    "../../../../api-reference",
+    "../../../../utilities",
+    "../../../../qr-detection"
+  ]
+}

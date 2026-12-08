@@ -61,7 +61,7 @@ const LEGACY_URLS = [
   "/docs/webhooks",
 ];
 
-const TABS = ["Help", "Guides", "Developers", "React library", "Self-hosting"];
+const TABS = ["Help", "Guides", "Developers"];
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -131,7 +131,7 @@ describe("docs URLs", () => {
 describe("docs tabs", () => {
   const tree = source.pageTree as Root;
 
-  it("puts the docs home first, then the five tabs in order", () => {
+  it("puts the docs home first, then the three tabs in order", () => {
     expect(tree.children[0]).toMatchObject({ type: "page", url: "/docs" });
     expect(tabFolders(tree).map((tab) => tab.name)).toEqual(TABS);
     expect(tree.children).toHaveLength(1 + TABS.length);
@@ -156,14 +156,62 @@ describe("docs tabs", () => {
     expect(elsewhere).toEqual([]);
   });
 
-  it("files guides, webhooks and library pages under the right tab", () => {
+  it("files guides, webhooks, SDKs and library pages under the right tab", () => {
     const tabOf = (url: string) =>
       tabFolders(tree).find((tab) => urlsIn(tab.children).includes(url))?.name;
     expect(tabOf("/docs/dynamic-qr-codes")).toBe("Guides");
+    expect(tabOf("/docs/self-hosting")).toBe("Guides");
     expect(tabOf("/docs/webhooks")).toBe("Developers");
-    expect(tabOf("/docs/developers/shadcn")).toBe("React library");
-    expect(tabOf("/docs/features/logos")).toBe("React library");
-    expect(tabOf("/docs/self-hosting")).toBe("Self-hosting");
+    expect(tabOf("/docs/developers/sdks")).toBe("Developers");
+    expect(tabOf("/docs/developers/sdks/python")).toBe("Developers");
+    expect(tabOf("/docs/getting-started")).toBe("Developers");
+    expect(tabOf("/docs/developers/shadcn")).toBe("Developers");
+    expect(tabOf("/docs/features/logos")).toBe("Developers");
+    expect(tabOf("/docs/react-native")).toBe("Developers");
+  });
+
+  it("groups the SDKs by where they run, the overview first", () => {
+    const developers = tabFolders(tree).find(
+      (tab) => tab.name === "Developers",
+    );
+    const nodes = developers?.children ?? [];
+    const start = nodes.findIndex(
+      (node) => node.type === "separator" && node.name === "SDKs",
+    );
+    const end = nodes.findIndex(
+      (node, i) => i > start && node.type === "separator",
+    );
+    const sdks = nodes.slice(start + 1, end);
+    expect(
+      sdks.map((node) => (node.type === "page" ? node.url : node.name)),
+    ).toEqual([
+      "/docs/developers/sdks",
+      "Server-side",
+      "Web",
+      "Mobile",
+      "/docs/developers/cli",
+    ]);
+    const groupUrls = (name: string) =>
+      urlsIn(
+        sdks.flatMap((node) =>
+          node.type === "folder" && node.name === name ? node.children : [],
+        ),
+      );
+    expect(groupUrls("Server-side")).toContain("/docs/developers/sdks/python");
+    expect(groupUrls("Web")).toEqual(
+      expect.arrayContaining([
+        "/docs/getting-started",
+        "/docs/nextjs",
+        "/docs/features/logos",
+        "/docs/developers/shadcn",
+        "/docs/components/qr-code",
+        "/docs/api-reference",
+      ]),
+    );
+    expect(groupUrls("Mobile")).toEqual([
+      "/docs/react-native",
+      "/docs/developers/sdks/flutter",
+    ]);
   });
 
   it("gives each tab a link to its first page and the URLs it covers", () => {
@@ -173,8 +221,6 @@ describe("docs tabs", () => {
       "/docs/help",
       "/docs/dynamic-qr-codes",
       "/docs/developers",
-      "/docs/getting-started",
-      "/docs/self-hosting",
     ]);
     const guides = tabs.find((tab) => tab.title === "Guides");
     expect(guides?.urls?.has("/docs/smart-routing")).toBe(true);

@@ -25,14 +25,17 @@
     "---Agencies---",
     "../client-reports",
     "../client-portal",
+    "---Integrations---",
+    "[Integrations directory](/integrations)",
+    "../slack-bot",
+    "../discord-bot",
+    "../telegram-bot",
     "---Bring your links---",
     "../migrate",
     "../move-your-qr-domain",
     "../short-links-and-file-pickers",
-    "---Chat apps---",
-    "../slack-bot",
-    "../discord-bot",
-    "../telegram-bot",
-    "[Integrations directory](/integrations)"
+    "---Open source---",
+    "../self-hosting",
+    "external:[Contributing](https://github.com/qrdxinc/qrdx/blob/main/CONTRIBUTING.md)"
   ]
 }

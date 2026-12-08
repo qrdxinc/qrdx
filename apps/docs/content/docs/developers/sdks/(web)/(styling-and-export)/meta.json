@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../.source/json-schema/docs.meta.json",
+  "title": "Styling and export",
+  "icon": "Paintbrush",
+  "pages": ["../../../../styles", "...../../../../features"]
+}

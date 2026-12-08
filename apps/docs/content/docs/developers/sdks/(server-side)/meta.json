@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../.source/json-schema/docs.meta.json",
+  "title": "Server-side",
+  "icon": "Server",
+  "pages": [
+    "../typescript",
+    "../python",
+    "../go",
+    "../php",
+    "../ruby",
+    "../java",
+    "../dotnet",
+    "../dart"
+  ]
+}
