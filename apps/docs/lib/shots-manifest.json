@@ -63,8 +63,8 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 9.1,
-    "alt": "In a code's Settings tab, a routing rule is added: a condition on the operating system is picked and a destination for it is typed, then the rules are saved.",
+    "seconds": 14.8,
+    "alt": "In a code's Settings tab, Add rule opens the Start from menu, the Country template is picked, and the new rule's country codes and destination are typed in, with Save rules ready.",
     "title": "Adding a routing rule",
     "pages": ["/docs/help/dynamic-codes/routing", "/docs/smart-routing"],
     "job": "add-routing-rule"
@@ -160,7 +160,7 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 13.9,
+    "seconds": 13.8,
     "alt": "On a dynamic code's page, Edit link is opened, the destination address is replaced with a new one and the change is saved; the printed code stays the same.",
     "title": "Changing a printed code's destination",
     "pages": [
@@ -187,8 +187,8 @@
     "light": "/docs-static/shots/client-portal.light.webp",
     "dark": "/docs-static/shots/client-portal.dark.webp",
     "width": 1800,
-    "height": 1174,
-    "alt": "The Client portal page: the portal's branding (logo and accent), the switch that turns it on, and the Invite client button.",
+    "height": 1870,
+    "alt": "The Client portal page: the portal's address with copy and open buttons, Branding with the name clients see, a logo and an accent color, and under Clients the form that invites a client by email to the folders they can see, with the Invite client button.",
     "title": "The client portal settings",
     "pages": ["/docs/client-portal", "/docs/client-reports"],
     "job": "client-portal"
@@ -299,8 +299,8 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 5.9,
-    "alt": "On the Pages & forms list, New page opens the template picker, a template is chosen and the editor opens with the page's blocks and its phone preview.",
+    "seconds": 11.7,
+    "alt": "On the Pages & forms list, New page opens the page types, Menu is chosen, the Café starting point is kept, the page is named Spring menu and Create page opens the editor with the page's blocks and its phone preview.",
     "title": "Creating a page from a template",
     "pages": [
       "/docs/help/pages-and-forms/create-a-page",
@@ -431,7 +431,7 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 13.1,
+    "seconds": 13.3,
     "alt": "In the playground, a website address is typed in, the live preview becomes a real code, a style is picked and the Download button is opened.",
     "title": "Making a first code in the playground",
     "pages": [
@@ -1030,7 +1030,7 @@
     "dark": "/docs-static/shots/pricing-page.dark.webp",
     "width": 1800,
     "height": 1406,
-    "alt": "The pricing page with the Monthly and Yearly choice and the Free, Pro and Business plans side by side, each with its upgrade button.",
+    "alt": "The pricing page in US$: the Monthly and Yearly choice, links to see the prices in rupees or euros, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
     "title": "The pricing page",
     "pages": ["/docs/help/account-and-billing/change-plan"],
     "job": "pricing-page"
