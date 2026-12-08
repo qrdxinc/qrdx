@@ -9,7 +9,7 @@ import {
   QrdxError,
 } from "./errors";
 
-export const VERSION = "0.0.1";
+export const VERSION = "0.0.2";
 export const DEFAULT_BASE_URL = "https://api.qrdx.dev/v1";
 export const DEFAULT_TIMEOUT = 60_000;
 export const DEFAULT_MAX_RETRIES = 2;

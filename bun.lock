@@ -231,7 +231,7 @@
     },
     "packages/api": {
       "name": "@qrdx/api",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "devDependencies": {
         "@arethetypeswrong/cli": "0.18.5",
         "@edge-runtime/vm": "5.0.0",
