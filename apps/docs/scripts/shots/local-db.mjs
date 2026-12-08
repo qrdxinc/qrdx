@@ -68,6 +68,8 @@ function envLines() {
     "NEXT_PUBLIC_APP_URL=http://localhost:3103",
     "NEXT_PUBLIC_SHORT_LINK_BASE_URL=https://qrdx.dev",
     "DOCS_ZONE_URL=http://localhost:3113",
+    // The seed's subscription uses this product id: without it the app counts the workspace as Pro, not Business.
+    "NEXT_PUBLIC_QRDX_BUSINESS_MONTHLY_PRODUCT_ID=shots-business-monthly",
   ].join("\n");
 }
 

@@ -93,7 +93,7 @@ export const JOBS: Job[] = [
     id: "playground-type-picker",
     look: "focus",
     title: "Choosing a QR code type",
-    alt: "The Choose a QR code type dialog of the playground, listing content types such as URL, Wi-Fi, vCard, email and payment, with a search field at the top.",
+    alt: "The Choose a QR code type dialog of the playground: a search field at the top, categories such as Links & files, Contact & connect and Payments on the left, and popular types such as URL, Wi-Fi, Contact, WhatsApp and Email.",
     pages: [
       "/docs/help/getting-started/first-qr-code",
       "/docs/help/getting-started/static-vs-dynamic",
@@ -120,6 +120,8 @@ export const JOBS: Job[] = [
       "/docs/features/colors-gradients",
     ],
     route: "/playground",
+    // Tall enough for the Eyes and Logo rows under the Dots section.
+    viewport: TALL,
     steps: async (page) => {
       await playgroundWithLink(page);
       await page.click("tab", "design", { exact: true });
@@ -148,6 +150,8 @@ export const JOBS: Job[] = [
     alt: "The Design tab of the playground after a quick icon is picked as the logo: the Logo row reads Wi-Fi icon, a Logo options row sits under it, and the icon is in the middle of the code on the right with the modules behind it cleared.",
     pages: ["/docs/help/designing/logos"],
     route: "/playground",
+    // Tall enough for the Logo and Logo options rows under the Dots section.
+    viewport: TALL,
     steps: async (page) => {
       await playgroundWithLink(page);
       await page.click("tab", "design", { exact: true });
@@ -247,7 +251,7 @@ export const JOBS: Job[] = [
     id: "playground-fine-tune",
     look: "window",
     title: "Fine-tuning colors, dots and the logo",
-    alt: "The playground's fine-tune panel: color pickers for the code, its eyes and dots, pattern choices and the logo upload, next to the live preview.",
+    alt: "The Design tab that Fine-tune colors, dots and logo opens: color pickers for the code, its eyes and dots, ready-made palettes, and the dot shape and finish choices, next to the live preview.",
     pages: [
       "/docs/help/designing/logos",
       "/docs/features/logos",
@@ -273,7 +277,10 @@ export const JOBS: Job[] = [
     route: "/playground",
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("button", "Open contrast checker");
+      // The checker opens from the Colors section of the Design tab.
+      await page.click("tab", "design", { exact: true });
+      await page.pause(400);
+      await page.click("button", "Contrast Checker", { exact: true });
       await waitDialog(page);
     },
     focus: DIALOG,
@@ -373,7 +380,7 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
+      find: "section",
       name: "Access & schedule",
       margin: 16,
     },
@@ -416,7 +423,7 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
+      find: "section",
       name: "Smart routing",
       margin: 16,
     },
@@ -495,7 +502,7 @@ export const JOBS: Job[] = [
     id: "change-type-dialog",
     look: "focus",
     title: "Changing what a code opens",
-    alt: "The Change type dialog of a dynamic code: the current type, URL, and the other kinds of content the same printed code can open instead.",
+    alt: "The Change what this code opens dialog of a dynamic code: the address it opens now, and the hosted pages the same printed code can open instead, such as a link list, a menu, a coupon or a form.",
     pages: ["/docs/help/dynamic-codes/change-the-type"],
     route: "{ws}/codes/shots_code_loyalty",
     viewport: { width: 1440, height: 1500 },
@@ -573,7 +580,7 @@ export const JOBS: Job[] = [
     id: "form-responses",
     look: "window",
     title: "Form responses",
-    alt: "The Responses page of a feedback form: a table of answers with a star rating, the choices picked and a free-text note, and an Export to Google Sheets button.",
+    alt: "The Responses page of a feedback form: the answers, newest first, each with a star rating, the choices picked and a free-text note, and the Export CSV and Export to Google Sheets buttons.",
     pages: ["/docs/help/pages-and-forms/forms", "/docs/forms-and-pages"],
     route: "{ws}/pages/shots_page_feedback/responses",
   },
@@ -582,7 +589,7 @@ export const JOBS: Job[] = [
     id: "hosted-menu-page",
     look: "window",
     title: "A hosted menu page on a phone",
-    alt: "A hosted menu page as a visitor sees it on a phone: the café's name, a menu with sections and prices, opening hours and the Wi-Fi details.",
+    alt: "A hosted menu page as a visitor sees it on a phone: the café's name and the start of its menu, Coffee and Bakery sections with prices, a Favourite badge and what each item contains.",
     pages: ["/docs/help/pages-and-forms/create-a-page", "/docs/landing-pages"],
     route: "/p/k2Pm9Qa",
     viewport: PHONE,
@@ -592,7 +599,7 @@ export const JOBS: Job[] = [
     id: "hosted-form-page",
     look: "window",
     title: "A hosted form on a phone",
-    alt: "A hosted feedback form on a phone: a star rating, a multiple-choice question, a text field and a Send button.",
+    alt: "A hosted feedback form on a phone: a star rating, a multiple-choice question, a text field and an optional email field for a reply.",
     pages: ["/docs/help/pages-and-forms/forms", "/docs/forms-and-pages"],
     route: "/p/Fz2Hb9m",
     viewport: PHONE,
@@ -648,7 +655,7 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
+      find: "section",
       name: "Invite people",
       margin: 16,
     },
@@ -670,8 +677,8 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
-      name: "Require two-step verification",
+      find: "section",
+      name: "Two-step verification",
       margin: 16,
     },
   },
@@ -815,6 +822,11 @@ export const JOBS: Job[] = [
     alt: "The Client portal page: the portal's branding (logo and accent), the switch that turns it on, and the Invite client button.",
     pages: ["/docs/client-portal", "/docs/client-reports"],
     route: "{ws}/settings/clients",
+    // The page exists only with a valid QRDX_EE_LICENSE; without one it is a
+    // 404, which must fail the job rather than become the picture.
+    steps: async (page) => {
+      await page.waitText("Invite client");
+    },
   },
   {
     kind: "shot",
@@ -847,6 +859,10 @@ export const JOBS: Job[] = [
     pages: ["/docs/help/teams/single-sign-on"],
     route: "{ws}/settings/sso",
     viewport: TALL,
+    // Like the client portal: only with a valid QRDX_EE_LICENSE.
+    steps: async (page) => {
+      await page.waitText("Save connection");
+    },
   },
 
   // ─── Account ────────────────────────────────────────────────────────────
@@ -891,7 +907,7 @@ export const JOBS: Job[] = [
     id: "passkeys",
     look: "window",
     title: "Passkeys on the account",
-    alt: "The Passkeys section of Profile & security: a passkey named Work laptop with when it was added, its options menu, and the Add passkey button.",
+    alt: "The Two-step verification section of Profile & security, where passkeys live: the Passkeys row with a passkey named Work laptop, when it was added, its options menu and the Add passkey button, between the two-step verification switch and the authenticator app.",
     pages: ["/docs/help/privacy-and-security/passkeys"],
     route: "/settings/account",
     steps: async (page) => {
@@ -901,7 +917,12 @@ export const JOBS: Job[] = [
       );
       await page.pause(300);
     },
-    capture: { kind: "element", find: "card", name: "Passkeys", margin: 16 },
+    capture: {
+      kind: "element",
+      find: "section",
+      name: "Two-step verification",
+      margin: 16,
+    },
   },
   {
     kind: "shot",
@@ -1028,7 +1049,7 @@ export const JOBS: Job[] = [
     id: "themes-menu",
     look: "focus",
     title: "A saved theme's menu",
-    alt: "The menu of a saved theme on the Themes page, open: edit it in the playground, make it the default, share it with the team, rename or delete it.",
+    alt: "The menu of a saved theme on the Themes page, open: edit it in the playground, rename it, remove it as the default, copy its link, publish it to the community or delete it.",
     pages: ["/docs/help/designing/save-a-design"],
     route: "{ws}/themes",
     steps: async (page) => {
@@ -1043,7 +1064,7 @@ export const JOBS: Job[] = [
     id: "use-a-link-from",
     look: "focus",
     title: "Use a link from…",
-    alt: "The Use a link from… menu of the playground's URL form, listing the connected services a link can be picked from.",
+    alt: "The Use a link from… menu of the playground's URL form before any account is connected: Connect an account, for Bitly, Rebrandly, Short.io and two more.",
     pages: ["/docs/short-links-and-file-pickers"],
     route: "/playground",
     steps: async (page) => {
@@ -1094,7 +1115,7 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
+      find: "section",
       name: "When people scan",
       margin: 16,
     },
@@ -1161,7 +1182,7 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
+      find: "section",
       name: "Precise location",
       margin: 16,
     },
@@ -1185,7 +1206,7 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
+      find: "section",
       name: "Tracking pixels",
       margin: 16,
     },
@@ -1195,7 +1216,7 @@ export const JOBS: Job[] = [
     id: "share-analytics-dialog",
     look: "focus",
     title: "Sharing a code's analytics",
-    alt: "The Share analytics dialog of a code: the Public analytics page switch, the link to share and who can see it.",
+    alt: "The Share analytics dialog of a code: what the public, read-only page shows and never shows, and the Public analytics page switch, off.",
     pages: ["/docs/client-reports"],
     route: "{ws}/codes/shots_code_loyalty",
     steps: async (page) => {
@@ -1211,7 +1232,7 @@ export const JOBS: Job[] = [
     id: "form-editor",
     look: "window",
     title: "Editing a form block",
-    alt: "The page editor with the Form block open: its questions, each with a type and a required switch, the submit button label and the thank-you message, next to the phone preview.",
+    alt: "The page editor with the Form block open: its title and intro, then its questions, each with a type, the question, help text and a Required switch, next to the phone preview.",
     pages: ["/docs/help/pages-and-forms/forms", "/docs/forms-and-pages"],
     route: "{ws}/pages/shots_page_feedback",
     viewport: TALL,
@@ -1226,7 +1247,7 @@ export const JOBS: Job[] = [
     id: "workspace-switcher",
     look: "focus",
     title: "The workspace switcher",
-    alt: "The workspace switcher at the bottom of the sidebar, open: the person's own workspace and Harbor Lane Coffee, with Create workspace at the end.",
+    alt: "The workspace switcher at the bottom of the sidebar, open: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
     pages: ["/docs/teams", "/docs/help/teams/create-and-invite"],
     route: "{ws}",
     steps: async (page) => {
@@ -1265,7 +1286,7 @@ export const JOBS: Job[] = [
     id: "workspace-danger-zone",
     look: "window",
     title: "Leaving or deleting a workspace",
-    alt: "The bottom of a workspace's General settings: the card with Leave workspace and Delete workspace, and what each one does.",
+    alt: "The Danger zone at the bottom of a workspace's General settings for its only owner: the note to make another member an owner before leaving, and the Delete workspace button.",
     pages: ["/docs/help/teams/seats"],
     route: "{ws}/settings",
     steps: async (page) => {
@@ -1277,8 +1298,8 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
-      name: "Delete workspace",
+      find: "section",
+      name: "Danger zone",
       margin: 16,
     },
   },
@@ -1311,7 +1332,7 @@ export const JOBS: Job[] = [
     id: "sign-in-page",
     look: "window",
     title: "The sign-in page",
-    alt: "The sign-in page: Continue with Google and GitHub, the email field and the Email me a code button.",
+    alt: "The sign-in page: the Google and GitHub buttons, the email field with the Email me a code button, and Continue with passkey.",
     pages: ["/docs/help/account-and-billing/sign-in"],
     route: "/sign-in",
     signedIn: false,
@@ -1338,7 +1359,7 @@ export const JOBS: Job[] = [
     id: "two-step-card",
     look: "window",
     title: "The Two-step verification card",
-    alt: "The Two-step verification card in Profile & security, off, with its Turn on button.",
+    alt: "The Two-step verification section in Profile & security: two-step verification off with its Turn on button, and under it the passkeys and the authenticator app that can be the second step.",
     pages: ["/docs/help/privacy-and-security/two-step-verification"],
     route: "/settings/account",
     steps: async (page) => {
@@ -1350,7 +1371,7 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
+      find: "section",
       name: "Two-step verification",
       margin: 16,
     },
@@ -1376,7 +1397,7 @@ export const JOBS: Job[] = [
     id: "sessions-card",
     look: "window",
     title: "Where you are signed in",
-    alt: "The sessions card in Profile & security: the devices signed in to the account and the Sign out everywhere else button.",
+    alt: "The Sessions section in Profile & security: the devices signed in to the account and the Sign out everywhere else button.",
     pages: ["/docs/help/privacy-and-security/account-security"],
     route: "/settings/account",
     steps: async (page) => {
@@ -1388,8 +1409,8 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
-      name: "Sign out everywhere else",
+      find: "section",
+      name: "Sessions",
       margin: 16,
     },
   },
@@ -1398,7 +1419,7 @@ export const JOBS: Job[] = [
     id: "your-data-card",
     look: "window",
     title: "Your data",
-    alt: "The Your data card in Profile & security, with the Download my data button and the Delete account option.",
+    alt: "The Your data section in Profile & security: what the download holds, and the Download my data button.",
     pages: ["/docs/help/account-and-billing/export-your-data"],
     route: "/settings/account",
     steps: async (page) => {
@@ -1410,8 +1431,8 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
-      name: "Download my data",
+      find: "section",
+      name: "Your data",
       margin: 16,
     },
   },
@@ -1487,8 +1508,8 @@ export const JOBS: Job[] = [
     },
     capture: {
       kind: "element",
-      find: "card",
-      name: "Client secret",
+      find: "section",
+      name: "Credentials",
       margin: 16,
     },
   },
