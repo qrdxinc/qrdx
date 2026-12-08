@@ -1332,7 +1332,7 @@ export const JOBS: Job[] = [
     id: "sign-in-page",
     look: "window",
     title: "The sign-in page",
-    alt: "The sign-in page: Continue with Google and GitHub, the email field and the Email me a code button.",
+    alt: "The sign-in page: the Google and GitHub buttons, the email field with the Email me a code button, and Continue with passkey.",
     pages: ["/docs/help/account-and-billing/sign-in"],
     route: "/sign-in",
     signedIn: false,
