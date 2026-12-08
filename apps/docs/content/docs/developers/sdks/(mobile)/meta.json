@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../.source/json-schema/docs.meta.json",
+  "title": "Mobile",
+  "icon": "Smartphone",
+  "pages": ["../../../react-native", "../flutter"]
+}

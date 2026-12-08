@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../../../.source/json-schema/docs.meta.json",
+  "title": "Web",
+  "icon": "Globe",
+  "pages": [
+    "../../../getting-started",
+    "../../../usage",
+    "(frameworks)",
+    "(styling-and-export)",
+    "(components)",
+    "(reference)"
+  ]
+}

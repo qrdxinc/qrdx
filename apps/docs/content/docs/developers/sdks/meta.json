@@ -1,17 +1,13 @@
 {
   "$schema": "../../../../.source/json-schema/docs.meta.json",
   "title": "SDKs",
-  "description": "QRdx in other languages",
+  "description": "QRdx from every language: on servers, on the web and in mobile apps",
   "icon": "Code",
   "pages": [
-    "typescript",
-    "python",
-    "dart",
-    "flutter",
-    "go",
-    "php",
-    "ruby",
-    "java",
-    "dotnet"
+    "index",
+    "(server-side)",
+    "(web)",
+    "(mobile)",
+    "../cli"
   ]
 }
