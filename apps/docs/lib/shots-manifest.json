@@ -187,8 +187,8 @@
     "light": "/docs-static/shots/client-portal.light.webp",
     "dark": "/docs-static/shots/client-portal.dark.webp",
     "width": 1800,
-    "height": 1174,
-    "alt": "The Client portal page: the portal's branding (logo and accent), the switch that turns it on, and the Invite client button.",
+    "height": 1870,
+    "alt": "The Client portal page: the portal's address with copy and open buttons, Branding with the name clients see, a logo and an accent color, and under Clients the form that invites a client by email to the folders they can see, with the Invite client button.",
     "title": "The client portal settings",
     "pages": ["/docs/client-portal", "/docs/client-reports"],
     "job": "client-portal"

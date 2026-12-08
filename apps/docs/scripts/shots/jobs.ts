@@ -819,9 +819,11 @@ export const JOBS: Job[] = [
     id: "client-portal",
     look: "window",
     title: "The client portal settings",
-    alt: "The Client portal page: the portal's branding (logo and accent), the switch that turns it on, and the Invite client button.",
+    alt: "The Client portal page: the portal's address with copy and open buttons, Branding with the name clients see, a logo and an accent color, and under Clients the form that invites a client by email to the folders they can see, with the Invite client button.",
     pages: ["/docs/client-portal", "/docs/client-reports"],
     route: "{ws}/settings/clients",
+    // Tall enough for the Clients form and its Invite client button.
+    viewport: { width: 1440, height: 1500 },
     // The page exists only with a valid QRDX_EE_LICENSE; without one it is a
     // 404, which must fail the job rather than become the picture.
     steps: async (page) => {
