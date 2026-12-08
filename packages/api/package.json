@@ -1,6 +1,6 @@
 {
   "name": "@qrdx/api",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Typed client for the QRdx REST API: dynamic QR codes, scans, webhooks, barcodes and QR images, with no dependencies. Runs on Node, Bun, Deno, browsers and edge runtimes",
   "keywords": [
     "qrdx",
