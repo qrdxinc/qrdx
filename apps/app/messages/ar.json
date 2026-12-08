@@ -298,6 +298,7 @@
       "apiReference": "مرجع API",
       "imageApi": "Image API",
       "mcp": "خادم MCP",
+      "agentInstructions": "تعليمات وكلاء الذكاء الاصطناعي",
       "cli": "CLI",
       "react": "مكتبة React",
       "shadcn": "سجل shadcn/ui",

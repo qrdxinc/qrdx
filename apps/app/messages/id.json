@@ -298,6 +298,7 @@
       "apiReference": "Referensi API",
       "imageApi": "Image API",
       "mcp": "Server MCP",
+      "agentInstructions": "Instruksi agen AI",
       "cli": "CLI",
       "react": "Pustaka React",
       "shadcn": "Registry shadcn/ui",

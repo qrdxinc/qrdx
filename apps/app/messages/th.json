@@ -298,6 +298,7 @@
       "apiReference": "เอกสารอ้างอิง API",
       "imageApi": "Image API",
       "mcp": "เซิร์ฟเวอร์ MCP",
+      "agentInstructions": "คำแนะนำสำหรับ AI agent",
       "cli": "CLI",
       "react": "ไลบรารี React",
       "shadcn": "รีจิสทรี shadcn/ui",

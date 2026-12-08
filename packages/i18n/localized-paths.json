@@ -50,6 +50,7 @@
     "/telegram",
     "/discord",
     "/affiliates",
-    "/pricing"
+    "/pricing",
+    "/ai-agent-instructions"
   ]
 }

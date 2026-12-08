@@ -371,6 +371,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { key: "apiReference", href: "/docs/developers/api" },
       { key: "imageApi", href: "/qr-code-api" },
       { key: "mcp", href: "/mcp" },
+      { key: "agentInstructions", href: "/ai-agent-instructions" },
       { key: "cli", href: "/docs/developers/cli" },
       { key: "react", href: "/docs/getting-started" },
       { key: "integrations", href: "/integrations" },
