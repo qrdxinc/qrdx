@@ -1,0 +1,209 @@
+---
+title: Ruby SDK
+description: Call the QRdx REST API from Ruby with the qrdx gem, a client with no dependencies, lazy enumerators over lists, an error class per status and a webhook signature check.
+icon: FileCode
+---
+
+The `qrdx` gem is a Ruby client for the [REST API](/docs/developers/rest-api): dynamic codes and their scans, path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI art, and QR code and barcode images. It covers all 30 operations and checks webhook signatures. It needs Ruby 3.3 or later and nothing outside the standard library.
+
+```bash title="Terminal"
+gem install qrdx
+# or, in a project with a Gemfile
+bundle add qrdx
+```
+
+It doesn't draw codes itself: every image comes from the API's [image endpoint](/docs/developers/image-api).
+
+## The client
+
+`Qrdx::Client.new` reads the [API key](/docs/developers/api-keys) from `QRDX_API_KEY` unless you pass `api_key:`. An OAuth access token works in its place.
+
+```ruby title="create.rb"
+require "qrdx"
+
+client = Qrdx::Client.new
+
+code = client.codes.create(
+  destination_url: "https://example.com/menu",
+  title: "Menu",
+  style: { body_pattern: "rounded", fg_color: "#1d4ed8", margin: 2 }
+)
+puts code.short_link # what the QR code encodes
+```
+
+| Keyword | Default |
+| --- | --- |
+| `api_key:` | `QRDX_API_KEY` |
+| `base_url:` | `QRDX_BASE_URL`, then `https://api.qrdx.dev/v1`. Point it at a self-hosted deployment |
+| `max_retries:` | 2 |
+| `max_retry_wait:` | 60 seconds: a longer `Retry-After` raises at once |
+| `timeout:` | 60 seconds for each attempt; AI art gets at least 90 |
+| `headers:` | Headers to add to every request |
+| `adapter:` | `Qrdx::NetHTTPAdapter`, one Net::HTTP connection per request |
+
+A client keeps no state between requests, so threads can share one, in a Rails initializer for example.
+
+The resources follow the API's sections:
+
+| Resource | Methods |
+| --- | --- |
+| `client.codes` | `list`, `each`, `create`, `create_many`, `create_many_minimal`, `get`, `update`, `delete`, `scans`, `each_scan_event` |
+| `client.aliases` | `list`, `add`, `delete` |
+| `client.conversions` | `create` |
+| `client.hooks` | `list`, `create`, `get`, `delete`, `samples` |
+| `client.themes` | `list`, `get` |
+| `client.barcodes` | `render`, `list`, `each`, `create`, `get`, `update`, `delete`, `image` |
+| `client.community` | `list`, `each`, `get` |
+| `client.art` | `create`, `create_png` |
+| `client` | `render`, `me` |
+
+`codes.create_many_minimal` creates codes with `Prefer: return=minimal` and returns a `Qrdx::CodeSummary` for each: the code's id, back-half, links, destination, title, status and creation time, without its design or scans. `codes.get` returns a code in full.
+
+Arguments are keywords named after the API's fields in snake_case (`destination_url:`, `domain_id:`, `folder_id:`); ids are positional. Answers are frozen `Data` objects, such as `Qrdx::Code`, `Qrdx::Barcode` and `Qrdx::ScanAnalytics`, with snake_case readers (`code.scan_count`, `scans.countries.first.value`). `raw` is the hash the API sent, with its own camelCase keys, and `code["shortLink"]` reads it by the API's name.
+
+A design stays a Hash in the API's JSON shape, the same `style` a saved theme or the editor has, so a theme's style goes back to `create` or `render` as it is. When you write one yourself, its top-level keys and per-eye keys may also be snake_case Symbols.
+
+### Updates
+
+An update sends only the keywords you pass. `nil` clears the fields that can be cleared: a code's `title` and `domain_id`, and a saved barcode's `title` and `folder_id`.
+
+```ruby title="update.rb"
+code = client.codes.update(
+  code_id,
+  destination_url: "https://example.com/spring-menu",
+  title: nil,
+  archived: false
+)
+```
+
+## Errors
+
+An error answer from the API raises a `Qrdx::APIError`, one subclass per status. It carries the HTTP `status`, the API's stable `code` (listed on [Errors](/docs/developers/errors)), the API's `message`, the whole error `body` (validation details are in `body["data"]["details"]`), the response `headers` with lowercase names, and `retry_after` in seconds.
+
+```ruby title="errors.rb"
+begin
+  code = client.codes.get(code_id)
+rescue Qrdx::NotFoundError
+  # no code with that id
+rescue Qrdx::RateLimitError => e
+  warn "The daily quota is used up; try again in #{e.retry_after} seconds"
+end
+```
+
+| Class | Status |
+| --- | --- |
+| `Qrdx::BadRequestError` | 400 |
+| `Qrdx::AuthenticationError` | 401 |
+| `Qrdx::PaymentRequiredError` | 402 |
+| `Qrdx::PermissionDeniedError` | 403 |
+| `Qrdx::NotFoundError` | 404 |
+| `Qrdx::ConflictError` | 409 |
+| `Qrdx::PayloadTooLargeError` | 413 |
+| `Qrdx::UnsupportedMediaTypeError` | 415 |
+| `Qrdx::UnprocessableEntityError` | 422 |
+| `Qrdx::RateLimitError` | 429 |
+| `Qrdx::InternalServerError` | Any 5xx |
+
+A call that needs a key raises `Qrdx::MissingAPIKeyError` before it sends anything when the client has none. A request that got no answer, after any retries, raises `Qrdx::ConnectionError`, with the network error as its `cause`. Everything the gem raises for these is a `Qrdx::Error`; a mistake in the arguments, such as an empty id or an update with nothing to change, raises `ArgumentError` before sending.
+
+### Retries
+
+A 429 is retried after the wait its `Retry-After` asks for. When that wait is longer than `max_retry_wait` (the daily quota resets at midnight UTC), the `Qrdx::RateLimitError` comes at once with `retry_after` set.
+
+A 5xx or a dropped connection is retried only for calls that are safe to repeat: reads, updates and deletes; `codes.create`, `create_many` and `create_many_minimal`, which send an `Idempotency-Key` (pass your own as `idempotency_key:`, or each call gets a new one); `aliases.add`; `conversions.create` with an `id:`; `barcodes.render`; and `art`, which uses no credit when it fails. Between tries the client waits one, then two, four and at most eight seconds, plus up to a quarter more.
+
+## Lists
+
+`list` returns one `Qrdx::Page`: its items, with `limit`, `offset`, the list's `total` and `more?`. `each` walks every page, fetching the next one only as you iterate (100 items at a time, or 50 for the community). Without a block it returns an `Enumerator`, so `lazy` stops fetching once it has what it needs:
+
+```ruby title="each.rb"
+client.codes.each(status: "all") do |code|
+  puts "#{code.slug} #{code.scan_count}"
+end
+
+busy = client.codes.each.lazy.select { |code| code.scan_count > 100 }.first(10)
+```
+
+`client.barcodes.each` and `client.community.each` work the same way. `client.codes.each_scan_event(code_id, range: "30d")` walks a code's individual scans, newest first.
+
+## Images
+
+`client.render` draws a QR code through `GET /qr` and returns a `Qrdx::Image`: its bytes as `data`, and `content_type`.
+
+```ruby title="render.rb"
+image = client.render(
+  "https://example.com",
+  {
+    "cornerEyePattern" => "leaf",
+    "cornerEyeDotPattern" => "leaf",
+    "dotColor" => {
+      "type" => "linear",
+      "angle" => 45,
+      "stops" => [{ "color" => "#1d4ed8", "offset" => 0 }, { "color" => "#9333ea", "offset" => 100 }]
+    }
+  },
+  format: "png", size: 1024, frame: "banner-bottom", frame_text: "Scan me"
+)
+image.save("code.png")
+```
+
+The design is the second argument, or keywords such as `corner_eye_pattern: "leaf"`, or both; the keywords win. `render` sends no API key: the API limits renders by IP address, and a key would only expose it. The exception is `logo_file_id:`, a logo uploaded to your workspace, which needs the key.
+
+Fields the design leaves out take the engine's defaults (circle dots, gear eyes, circle eye centres, margin 0, level Q), the look QRdx's own libraries draw. `engine_defaults: false` leaves them to `GET /qr`'s own defaults (square shapes, margin 4). With `item:` set to a community frame or theme, such as `frame:wifi-card`, no defaults are sent: the item's design shows, and the fields you give win over it.
+
+`client.barcodes.render` draws a barcode with `GET /barcode`, or with `POST /barcode` when you pass `method: :post`, which keeps the data out of URLs and logs. `client.barcodes.image` returns a saved barcode's image, and `client.art.create_png` returns AI art as PNG bytes.
+
+## Webhooks
+
+`Qrdx::Webhook` checks that a delivery came from QRdx. It reads the `X-QRdx-Signature` header as QRdx's own check does and refuses timestamps more than five minutes from now. Pass it the raw body, before any JSON parsing. In a Rails controller:
+
+```ruby title="app/controllers/qrdx_webhooks_controller.rb"
+class QrdxWebhooksController < ApplicationController
+  skip_forgery_protection
+
+  def create
+    event = Qrdx::Webhook.construct_event(
+      request.raw_post,
+      request.headers[Qrdx::Webhook::HEADER],
+      ENV.fetch("QRDX_WEBHOOK_SECRET") # from client.hooks.create
+    )
+    Rails.logger.info("#{event.type} #{event.id}") # the payload is in event.data
+    head :no_content
+  rescue Qrdx::InvalidSignatureError => e
+    render plain: e.message, status: :bad_request
+  end
+end
+```
+
+With a route such as `post "/webhooks/qrdx", to: "qrdx_webhooks#create"`. In a plain Rack app:
+
+```ruby title="config.ru"
+require "qrdx"
+
+class QrdxWebhook
+  def initialize(secret)
+    @secret = secret
+  end
+
+  def call(env)
+    payload = env["rack.input"].read
+    event = Qrdx::Webhook.construct_event(payload, env[Qrdx::Webhook::RACK_HEADER], @secret)
+    warn "#{event.type} #{event.id}"
+    [204, {}, []]
+  rescue Qrdx::InvalidSignatureError => e
+    [400, { "content-type" => "text/plain" }, [e.message]]
+  end
+end
+
+run QrdxWebhook.new(ENV.fetch("QRDX_WEBHOOK_SECRET"))
+```
+
+`Qrdx::Webhook.verify!(payload, header, secret)` raises `Qrdx::InvalidSignatureError`, whose message says what was wrong, and `Qrdx::Webhook.valid?` returns true or false instead. `tolerance:` changes the five minutes, and `Qrdx::Webhook.sign(payload, secret)` makes a header for your own tests. [Webhooks](/docs/webhooks) describes the events.
+
+## Types
+
+The gem ships RBS signatures in `sig/`, checked against its code with Steep, so Steep and other RBS tools know the types of its arguments and answers.
+
+## Source
+
+The gem lives in [`sdks/ruby`](https://github.com/qrdxinc/qrdx/tree/main/sdks/ruby) in the QRdx repository, under the MIT licence.

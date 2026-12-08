@@ -15,16 +15,16 @@ The React Native package lives in `packages/react-native` instead, because it ru
 | Dart | `qrdx` on pub.dev | T1 (all 240 cases), then T2 | Published: 0.0.1 on pub.dev (publisher `qrdx.dev`), from `sdks/dart/qrdx` |
 | Flutter | `qrdx_flutter` on pub.dev | T1 (all 240 cases), then T2 | Published: 0.0.2 on pub.dev (publisher `qrdx.dev`), from `sdks/dart/qrdx_flutter` |
 | React Native | `@qrdx/react-native` on npm | Everything (runs the engine) | Published: 0.0.2 on npm, from `packages/react-native` |
-| TypeScript API client | `@qrdx/api` on npm | API only | Built in `packages/api` (0.0.1), not published |
+| TypeScript API client | `@qrdx/api` on npm | API only | Published: 0.0.1 on npm, from `packages/api` |
 | Go | `qrdx.dev/go` | API only | Published: v0.0.2 (tag `sdks/go/v0.0.2`), from `sdks/go` |
-| PHP | `qrdx/qrdx` on Packagist | API only | Built in `sdks/php` (0.0.1), not published |
-| Ruby | `qrdx` on RubyGems | API only | Built in `sdks/ruby` (0.0.1), not published |
-| Java and Kotlin (JVM) | `dev.qrdx:qrdx` on Maven Central | API only | Built in `sdks/jvm` (0.0.1), not published |
+| PHP | `qrdx/qrdx` on Packagist | API only | Published: 0.0.1 on Packagist, from `sdks/php` through the read-only mirror `qrdxinc/qrdx-php` |
+| Ruby | `qrdx` on RubyGems | API only | Published: 0.0.1 on RubyGems, from `sdks/ruby` |
+| Java and Kotlin (JVM) | `dev.qrdx:qrdx` on Maven Central | API only | Published: 0.0.1 on Maven Central, from `sdks/jvm` |
 | .NET | `Qrdx` on NuGet | API only | Published: 0.0.1 on NuGet, from `sdks/dotnet` |
 | Swift (SwiftUI) | `Qrdx` (Swift Package Manager) | T1, then T2 | Planned |
 | Kotlin (Jetpack Compose) | `dev.qrdx` on Maven Central | T1, then T2 | Planned |
 
-Six are published so far: the React Native package (`@qrdx/react-native` 0.0.2 on npm), the Go client (`qrdx.dev/go` v0.0.2), the Dart and Flutter packages (`qrdx` 0.0.1 and `qrdx_flutter` 0.0.2 on pub.dev), the Python package (`qrdx` 0.0.1 on PyPI) and the .NET package (`Qrdx` 0.0.1 on NuGet). The TypeScript API client, the PHP, Ruby and JVM SDKs and the conformance corpus in `sdks/conformance` are in this repository but not published yet; the rest are planned.
+Ten are published so far: the React Native package (`@qrdx/react-native` 0.0.2 on npm), the TypeScript API client (`@qrdx/api` 0.0.1 on npm), the Go client (`qrdx.dev/go` v0.0.2), the Dart and Flutter packages (`qrdx` 0.0.1 and `qrdx_flutter` 0.0.2 on pub.dev), the Python package (`qrdx` 0.0.1 on PyPI), the PHP package (`qrdx/qrdx` 0.0.1 on Packagist), the Ruby gem (`qrdx` 0.0.1 on RubyGems), the JVM library (`dev.qrdx:qrdx` 0.0.1 on Maven Central) and the .NET package (`Qrdx` 0.0.1 on NuGet). The conformance corpus in `sdks/conformance` is in this repository but not published; the rest are planned.
 
 ## Parity tiers
 
