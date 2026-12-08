@@ -1599,6 +1599,11 @@ export const JOBS: Job[] = [
     ],
     route: "/playground",
     steps: async (page) => {
+      // The playground keeps what was typed in the browser, and the runner
+      // clears it between jobs, not between themes: each theme starts from
+      // the sample.
+      await page.evaluate(`() => { localStorage.clear(); return true; }`);
+      await page.open("/playground");
       await page.waitFor(
         `() => !!(window.__e2e && window.__e2e.byRole("tab", "content"))`,
         60_000,
@@ -1627,6 +1632,25 @@ export const JOBS: Job[] = [
       "/docs/dynamic-qr-codes",
     ],
     route: "{ws}/codes/shots_code_window",
+    steps: async (page) => {
+      // The first theme saves the new address: the seed's goes back
+      // (unrecorded), so the second theme records the same change.
+      if (
+        await page.evaluate<boolean>(
+          `() => document.body.innerText.includes("harborlane.example/winter-blend")`,
+        )
+      ) {
+        await page.click("button", "Edit link", { exact: true });
+        await waitDialog(page);
+        await page.fill(
+          "Destination URL",
+          "https://harborlane.example/spring-blend",
+        );
+        await page.click("button", "Save changes");
+        await page.waitText("Changes saved", 30_000);
+        await page.open("{ws}/codes/shots_code_window");
+      }
+    },
     record: async (page) => {
       await page.pause(600);
       await page.click("button", "Edit link", { exact: true });
@@ -1648,28 +1672,34 @@ export const JOBS: Job[] = [
     kind: "clip",
     id: "add-routing-rule",
     title: "Adding a routing rule",
-    alt: "In a code's Settings tab, a routing rule is added: a condition on the operating system is picked and a destination for it is typed, then the rules are saved.",
+    alt: "In a code's Settings tab, Add rule opens the Start from menu, the Country template is picked, and the new rule's country codes and destination are typed in, with Save rules ready.",
     pages: ["/docs/help/dynamic-codes/routing", "/docs/smart-routing"],
     route: "{ws}/codes/shots_code_sleeve",
     steps: async (page) => {
       await codeTab("Settings")(page);
       await page.waitText("Add rule");
-      await page.scrollTo("button", "Add rule");
+      // The panels above it load late: scroll once they have.
+      await page.waitQuiet();
+      await page.pause(800);
+      await page.scrollTo("text", "Smart routing");
       await page.scrollWindow(
-        await page.evaluate<number>(`() => window.scrollY - 500`),
+        await page.evaluate<number>(`() => window.scrollY - 120`),
       );
     },
     record: async (page) => {
       await page.pause(600);
-      await page.click("button", "Add rule", { exact: true });
-      await page.pause(1800);
-      // The new rule's own controls (their labels differ between kinds of rule).
-      await page.click("button", "Add condition").catch(() => undefined);
-      await page.pause(1800);
-      await page.evaluate(
-        `() => { window.scrollBy({ top: 240, behavior: "smooth" }); return true; }`,
-      );
-      await page.pause(2200);
+      // Add rule opens the Start from menu (a Radix menu: a real pointer click).
+      await page.pointerClick("button", "Add rule");
+      await page.waitFor(`() => !!document.querySelector('[role="menu"]')`);
+      await page.pause(1400);
+      await page.click("menuitem", "Country", { exact: true });
+      await page.pause(1200);
+      await page.pointerClick("label", "Country codes");
+      await page.type("PT, ES");
+      await page.pause(800);
+      await page.pointerClick("label", "Destination URL");
+      await page.type("https://harborlane.example/menu-iberia");
+      await page.pause(2000);
     },
     tail: 2,
   },
@@ -1677,15 +1707,49 @@ export const JOBS: Job[] = [
     kind: "clip",
     id: "create-page",
     title: "Creating a page from a template",
-    alt: "On the Pages & forms list, New page opens the template picker, a template is chosen and the editor opens with the page's blocks and its phone preview.",
+    alt: "On the Pages & forms list, New page opens the page types, Menu is chosen, the Café starting point is kept, the page is named Spring menu and Create page opens the editor with the page's blocks and its phone preview.",
     pages: ["/docs/help/pages-and-forms/create-a-page", "/docs/landing-pages"],
     route: "{ws}/pages",
+    steps: async (page) => {
+      // The first theme creates a page: it goes (unrecorded), so the second
+      // theme starts from the seed's list too.
+      if (
+        await page.evaluate<boolean>(
+          `() => document.body.innerText.includes("Spring menu")`,
+        )
+      ) {
+        await page.evaluate(
+          `() => { let node = window.__e2e.byText("Spring menu"); while (node && !node.querySelector('button[aria-label="More actions"]')) node = node.parentElement; node.querySelector('button[aria-label="More actions"]').setAttribute("data-shots-target", "1"); return true; }`,
+        );
+        await page.pointerClick("css", "[data-shots-target]");
+        await page.waitFor(`() => !!document.querySelector('[role="menu"]')`);
+        await page.click("menuitem", "Delete page");
+        await waitDialog(page);
+        await page.click("button", "Delete page", {
+          exact: true,
+          within: '[role="alertdialog"]',
+        });
+        await page.waitFor(
+          `() => !document.body.innerText.includes("Spring menu")`,
+          30_000,
+        );
+        // A fresh list, without the "Page deleted" toast.
+        await page.open("{ws}/pages");
+      }
+    },
     record: async (page) => {
       await page.pause(600);
       await page.click("button", "New page", { exact: true });
       await page.pause(3000);
       await page.clickText("Menu");
-      await page.pause(5500);
+      await page.pause(2500);
+      // The starting point step: the first (Café) is picked already.
+      await page.pointerClick("label", "Name");
+      await page.type("Spring menu");
+      await page.pause(800);
+      await page.click("button", "Create page", { exact: true });
+      await page.waitText("Blocks", 30_000);
+      await page.pause(3500);
     },
     tail: 2.5,
   },
