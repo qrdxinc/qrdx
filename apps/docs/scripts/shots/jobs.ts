@@ -1323,9 +1323,13 @@ export const JOBS: Job[] = [
     id: "pricing-page",
     look: "window",
     title: "The pricing page",
-    alt: "The pricing page with the Monthly and Yearly choice and the Free, Pro and Business plans side by side, each with its upgrade button.",
+    alt: "The pricing page in US$: the Monthly and Yearly choice, links to see the prices in rupees or euros, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
     pages: ["/docs/help/account-and-billing/change-plan"],
-    route: "/pricing",
+    // The pricing page belongs to the marketing site, which isn't in this
+    // repository (the app redirects /pricing there): the public page, read
+    // only and signed out, in US$ through its own "Show prices in US$" link,
+    // whatever country the capture runs from.
+    route: "https://qrdx.dev/pricing?currency=usd",
     signedIn: false,
     viewport: TALL,
   },

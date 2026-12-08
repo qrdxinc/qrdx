@@ -1030,7 +1030,7 @@
     "dark": "/docs-static/shots/pricing-page.dark.webp",
     "width": 1800,
     "height": 1406,
-    "alt": "The pricing page with the Monthly and Yearly choice and the Free, Pro and Business plans side by side, each with its upgrade button.",
+    "alt": "The pricing page in US$: the Monthly and Yearly choice, links to see the prices in rupees or euros, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
     "title": "The pricing page",
     "pages": ["/docs/help/account-and-billing/change-plan"],
     "job": "pricing-page"
