@@ -8,9 +8,9 @@ interface Crumb {
 }
 
 /**
- * The section a page sits in (its root folder: Help, Guides, Developers,
- * React library or Self-hosting), then the folders inside it, from the
- * page tree. A folder whose index is the page itself isn't repeated.
+ * The section a page sits in (its root folder: Help, Guides or
+ * Developers), then the folders inside it, from the page tree. A folder
+ * whose index is the page itself isn't repeated.
  */
 export function eyebrowItems(tree: Root, url: string): Crumb[] {
   const path = findPath(

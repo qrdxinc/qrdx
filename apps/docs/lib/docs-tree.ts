@@ -3,10 +3,11 @@ import { getSidebarTabs } from "fumadocs-ui/components/sidebar/tabs";
 import type { LayoutTab } from "fumadocs-ui/layouts/shared";
 
 /**
- * The docs tabs (Help, Guides, Developers, React library, Self-hosting): one
- * per `"root": true` folder in content/docs. Guides, React library and
- * Self-hosting are `(group)` folders whose meta.json lists pages that live
- * one level up (`../page`), so those pages keep their old URLs.
+ * The docs tabs (Help, Guides, Developers): one per `"root": true` folder in
+ * content/docs. Guides is a `(group)` folder whose meta.json lists pages that
+ * live one level up (`../page`), and the SDK groups in Developers
+ * (developers/sdks/(web) and the others) list pages the same way, so those
+ * pages keep their old URLs.
  *
  * Each tab carries the URLs of its pages instead of a link to its folder
  * node, so the tab bar also shows on /docs itself (outside every tab), and a

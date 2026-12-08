@@ -41,9 +41,8 @@ export default async function Layout({ children }: LayoutProps<"/docs">) {
             {/*
               fumadocs' notebook layout: one header across the top (the
               logo, search in the middle with its ⌘K hint, Dashboard and
-              GitHub on the right), the tabs (Help, Guides, Developers,
-              React library, Self-hosting) in a row under it, the sidebar
-              and the page below. Under `lg` the tabs become a switcher at
+              GitHub on the right), the tabs (Help, Guides, Developers) in
+              a row under it, the sidebar and the page below. Under `lg` the tabs become a switcher at
               the top of the sidebar and the header items move into the
               mobile menu (lib/layout.shared.tsx).
             */}

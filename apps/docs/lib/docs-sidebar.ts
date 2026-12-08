@@ -34,7 +34,7 @@ export function sidebarTree(): Root {
   return tree;
 }
 
-/** The docs' sections (Help, Guides, Developers, React library, Self-hosting), as the layout's tabs. */
+/** The docs' sections (Help, Guides, Developers), as the layout's tabs. */
 export function sidebarTabs() {
   return docsTabs(sidebarTree());
 }

@@ -1,4 +1,4 @@
-// Which docs tab a page belongs to, for the chat's suggested questions
+// Which docs section a page belongs to, for the chat's suggested questions
 // (components/chat/suggestions.ts) and the analytics `tab` property. Decided
 // from the tabs' page URLs, not their titles, which copy edits change.
 
@@ -14,8 +14,6 @@ export type DocsSection =
 const MARKERS: readonly [DocsSection, string][] = [
   ["help", "/docs/help"],
   ["developers", "/docs/developers"],
-  ["selfHosting", "/docs/self-hosting"],
-  ["react", "/docs/getting-started"],
   ["guides", "/docs/dynamic-qr-codes"],
 ];
 
@@ -25,7 +23,24 @@ export interface SectionTab {
 }
 
 /**
- * The tab holding `pathname` (a docs URL), by the pages it lists; "home" for /docs itself and for anything no tab lists.
+ * Pages inside a tab with questions of their own, by URL. The qrdx
+ * library's pages (the Web and Mobile SDK groups) sit in the Developers tab
+ * at their old URLs, outside /docs/developers; webhooks is the one other
+ * Developers page out there. Self-hosting is a page in Guides.
+ */
+function narrow(section: DocsSection, page: string): DocsSection {
+  if (section === "guides" && page === "/docs/self-hosting") {
+    return "selfHosting";
+  }
+  if (section !== "developers") return section;
+  const library =
+    page === "/docs/developers/shadcn" ||
+    !(page === "/docs/webhooks" || page.startsWith("/docs/developers"));
+  return library ? "react" : section;
+}
+
+/**
+ * The section holding `pathname` (a docs URL): its tab, by the pages the tab lists, or the part of that tab `narrow` picks; "home" for /docs itself and for anything no tab lists.
  */
 export function docsSectionOf(
   pathname: string,
@@ -37,7 +52,7 @@ export function docsSectionOf(
     if (!tab.urls.has(page)) continue;
     const { urls } = tab;
     const match = MARKERS.find(([, marker]) => urls.has(marker));
-    if (match) return match[0];
+    if (match) return narrow(match[0], page);
   }
   return "home";
 }
