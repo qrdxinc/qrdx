@@ -1,12 +1,5 @@
 {
   "$schema": "../../.source/json-schema/docs.meta.json",
   "title": "Docs",
-  "pages": [
-    "index",
-    "help",
-    "(guides)",
-    "developers",
-    "(react)",
-    "(self-hosting)"
-  ]
+  "pages": ["index", "help", "(guides)", "developers"]
 }

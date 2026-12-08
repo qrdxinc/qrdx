@@ -1,0 +1,78 @@
+---
+title: SDK overview
+description: Every QRdx SDK in one table, for servers, the web, mobile apps and the command line, with which ones draw codes locally and which call the REST API.
+icon: Code
+---
+
+QRdx has SDKs that draw QR codes on your machine with no network call, SDKs that call the [REST API](/docs/developers/rest-api), and a few that do both. Find your language or platform below, install the package and follow the link to its page.
+
+| Language or platform | Package | Install | Draws codes locally | Calls the REST API |
+| --- | --- | --- | --- | --- |
+| [TypeScript](/docs/developers/sdks/typescript) | `@qrdx/api` | `npm install @qrdx/api` | No | Yes |
+| [Python](/docs/developers/sdks/python) | `qrdx` | `pip install qrdx` | Yes | Yes |
+| [Go](/docs/developers/sdks/go) | `qrdx.dev/go` | `go get qrdx.dev/go` | No | Yes |
+| [PHP](/docs/developers/sdks/php) | `qrdx/qrdx` | `composer require qrdx/qrdx` | No | Yes |
+| [Ruby](/docs/developers/sdks/ruby) | `qrdx` | `gem install qrdx` | No | Yes |
+| [Java and Kotlin](/docs/developers/sdks/java) | `dev.qrdx:qrdx` | Gradle or Maven | No | Yes |
+| [.NET](/docs/developers/sdks/dotnet) | `Qrdx` | `dotnet add package Qrdx` | No | Yes |
+| [Dart](/docs/developers/sdks/dart) | `qrdx` | `dart pub add qrdx` | Yes | Yes |
+| [Flutter](/docs/developers/sdks/flutter) | `qrdx_flutter` | `flutter pub add qrdx_flutter` | Yes | Yes |
+| [Web](/docs/getting-started) | `qrdx` | `npm install qrdx` | Yes | No |
+| [React Native](/docs/react-native) | `@qrdx/react-native` | `npm install @qrdx/react-native react-native-svg` | Yes | No |
+| [CLI](/docs/developers/cli) | `@qrdx/cli` | `npx @qrdx/cli` | Yes | No |
+
+The web package, React Native and the CLI run QRdx's own engine, the same one the image API draws with; the React Native page lists the few things it draws differently. Python, Dart and Flutter draw the dot patterns, eyes, colours, gradients and logos themselves, and leave frames, circle and heart shapes, halo, shadow, finishes, art and a few colour fills to the API: each of their pages lists what draws where. The API clients for Go, PHP, Ruby, Java and Kotlin, .NET and TypeScript draw nothing; their images come from the [QR code image API](/docs/developers/image-api).
+
+## Server-side
+
+<Cards>
+  <Card href="/docs/developers/sdks/typescript" title="TypeScript" description="@qrdx/api: a typed API client with no dependencies, for Node, Bun, Deno, browsers and edge runtimes." />
+  <Card href="/docs/developers/sdks/python" title="Python" description="Draws SVG and PNG in pure Python, with a sync or async API client." />
+  <Card href="/docs/developers/sdks/go" title="Go" description="An API client that uses only the standard library." />
+  <Card href="/docs/developers/sdks/php" title="PHP" description="An API client that sends requests through any PSR-18 HTTP client." />
+  <Card href="/docs/developers/sdks/ruby" title="Ruby" description="An API client with nothing outside the standard library." />
+  <Card href="/docs/developers/sdks/java" title="Java and Kotlin" description="One API client for Java, Kotlin and Android, with builders and named arguments." />
+  <Card href="/docs/developers/sdks/dotnet" title=".NET" description="An async API client for C#, F# and Visual Basic." />
+  <Card href="/docs/developers/sdks/dart" title="Dart" description="Draws SVG in pure Dart, with an API client, for servers and command-line tools." />
+</Cards>
+
+## Web
+
+The `qrdx` package draws codes in the browser and on a server, with no account and no key. It has React components, and entry points for [Vue](/docs/vue), [Svelte](/docs/svelte), [Angular](/docs/angular), [Preact](/docs/preact), [Solid](/docs/solid), a [web component](/docs/web-component) and [plain JavaScript](/docs/vanilla-js).
+
+<Cards>
+  <Card href="/docs/getting-started" title="Get started" description="Install qrdx and render a styled code in a React component." />
+  <Card href="/docs/nextjs" title="Next.js" description="Codes in Server Components with no client JavaScript, and in Client Components for live input." />
+  <Card href="/docs/styles" title="Shapes, eyes and frames" description="Every body pattern, eye shape and frame, with the value to use in code." />
+  <Card href="/docs/developers/shadcn" title="shadcn/ui registry" description="Eight QR code components built on qrdx. Install one with the shadcn CLI and own the code." />
+</Cards>
+
+## Mobile
+
+<Cards>
+  <Card href="/docs/react-native" title="React Native" description="@qrdx/react-native: QRdx's engine drawn with react-native-svg, for React Native and Expo." />
+  <Card href="/docs/developers/sdks/flutter" title="Flutter" description="qrdx_flutter: a Flutter widget that draws codes and saves PNGs, with the Dart API client included." />
+</Cards>
+
+## Command line
+
+<Cards>
+  <Card href="/docs/developers/cli" title="CLI" description="@qrdx/cli: styled codes from a terminal or CI, one at a time or a whole CSV." />
+</Cards>
+
+## For AI agents
+
+<Cards>
+  <Card href="/docs/developers/mcp" title="MCP server" description="Connect Claude, Cursor, VS Code or ChatGPT and they make QR codes and barcodes, with no account or key." />
+</Cards>
+
+## Keys
+
+Drawing a code needs no key. Calls to the REST API need an [API key](/docs/developers/api-keys), except the image, barcode and community endpoints, which need none.
+
+## Related
+
+- [REST API](/docs/developers/rest-api): authentication, rate limits and OAuth
+- [QR code image API](/docs/developers/image-api): `GET /qr`, for the styles an SDK doesn't draw
+- [API keys](/docs/developers/api-keys): create a key and choose its access
+- [Source](https://github.com/qrdxinc/qrdx/tree/main/sdks): the SDKs for other languages and the conformance corpus they're tested against

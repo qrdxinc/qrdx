@@ -44,8 +44,12 @@ export const SEO_OVERRIDES: Readonly<Record<string, SeoOverride>> = {
   "/docs/components/qr-code-scanner": { title: component("QrCodeScanner") },
   "/docs/components/wifi-qr-code": { title: component("WifiQrCode") },
   "/docs/components/vcard-qr-code": { title: component("VCardQrCode") },
-  // React library pages whose sidebar titles ("Basic usage", "Utilities")
-  // are too short for a search result to say what's on the page.
+  // React library pages whose sidebar titles ("Get started with qrdx",
+  // "Basic usage", "Utilities") are too short for a search result to say
+  // what's on the page.
+  "/docs/getting-started": {
+    title: "Get started with the qrdx React QR code library",
+  },
   "/docs/usage": {
     title: "Render a QR code in React with qrdx: components and props",
   },
@@ -57,6 +61,10 @@ export const SEO_OVERRIDES: Readonly<Record<string, SeoOverride>> = {
   },
   "/docs/utilities": {
     title: "qrdx helpers: color contrast, size checks, feature detection",
+  },
+  // The sidebar calls it "SDK overview", under the SDKs heading.
+  "/docs/developers/sdks": {
+    title: "QRdx SDKs: Python, Go, PHP, Ruby, Java, .NET, Dart and more",
   },
   "/docs/developers/build-an-integration": {
     description:

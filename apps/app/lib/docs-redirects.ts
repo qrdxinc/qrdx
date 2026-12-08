@@ -3,9 +3,9 @@
  * moves. next.config.ts serves them on QRdx's own hosts only, so a custom
  * domain's /help short link is never taken over.
  *
- * The docs tabs (Help, Guides, Developers, React library, Self-hosting) kept
- * every page at its old URL (apps/docs/lib/docs-tree.ts), so nothing here is
- * a move yet. When a page moves, add `{ source: old, destination: new,
+ * The docs tabs (Help, Guides, Developers) and the SDK groups inside
+ * Developers kept every page at its old URL (apps/docs/lib/docs-tree.ts), so
+ * nothing here is a move yet. When a page moves, add `{ source: old, destination: new,
  * permanent: true }`: apps/docs/tests/lib/docs-structure.test.ts fails while
  * an old docs URL resolves to neither a page nor a redirect. The docs site
  * runs on this app's hosts, so the main app answers these before it proxies
