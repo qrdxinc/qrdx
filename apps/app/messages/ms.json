@@ -8473,6 +8473,7 @@
           "save": "Simpan",
           "deleteName": "Padam {name}?",
           "deleteTheme": "Padam tema",
+          "deleteThemePersonal": "Kod QR yang telah anda buat dengan tema ini kekal dengan rupanya. Tindakan ini hanya mengalih keluar tema yang disimpan.",
           "deleteThemeTeam": "Kod QR yang telah anda buat dengan tema ini mengekalkan rupanya. Ini hanya mengalih keluar tema tersimpan untuk semua orang dalam ruang kerja ini.",
           "updateTheTagsForName": "Kemas kini tag untuk \"{name}\".",
           "saveTags": "Simpan tag",

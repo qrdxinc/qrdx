@@ -8473,6 +8473,7 @@
           "save": "Simpan",
           "deleteName": "Hapus {name}?",
           "deleteTheme": "Hapus tema",
+          "deleteThemePersonal": "Kode QR yang sudah Anda buat dengan tema ini tetap mempertahankan tampilannya. Tindakan ini hanya menghapus tema yang tersimpan.",
           "deleteThemeTeam": "Kode QR yang sudah Anda buat dengan tema ini tetap mempertahankan tampilannya. Ini hanya menghapus tema tersimpan untuk semua orang di ruang kerja ini.",
           "updateTheTagsForName": "Perbarui tag untuk \"{name}\".",
           "saveTags": "Simpan tag",

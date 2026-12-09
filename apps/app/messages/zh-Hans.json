@@ -8473,6 +8473,7 @@
           "save": "保存",
           "deleteName": "删除 {name}？",
           "deleteTheme": "删除主题",
+          "deleteThemePersonal": "已使用此主题制作的二维码会保持原有外观。此操作只会删除已保存的主题。",
           "deleteThemeTeam": "你已用此主题制作的二维码会保持原有外观。此操作只会为此工作区中的所有人移除已保存的主题。",
           "updateTheTagsForName": "更新“{name}”的标签。",
           "saveTags": "保存标签",

@@ -27535,6 +27535,10 @@
     "source": "e29a2b87f4ff",
     "status": "machine"
   },
+  "app.dashboard.themes.themeCard.deleteThemePersonal": {
+    "source": "6b269636aed5",
+    "status": "machine"
+  },
   "app.dashboard.themes.themeCard.deleteThemeTeam": {
     "source": "aef542896365",
     "status": "machine"

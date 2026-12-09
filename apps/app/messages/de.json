@@ -8473,6 +8473,7 @@
           "save": "Speichern",
           "deleteName": "{name} löschen?",
           "deleteTheme": "Theme löschen",
+          "deleteThemePersonal": "QR-Codes, die du bereits mit diesem Theme erstellt hast, behalten ihr Aussehen. Es wird nur das gespeicherte Theme entfernt.",
           "deleteThemeTeam": "QR-Codes, die du bereits mit diesem Theme erstellt hast, behalten ihr Aussehen. Dadurch wird nur das gespeicherte Theme für alle in diesem Workspace entfernt.",
           "updateTheTagsForName": "Aktualisiere die Tags für „{name}“.",
           "saveTags": "Tags speichern",

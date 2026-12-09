@@ -8473,6 +8473,7 @@
           "save": "Kaydet",
           "deleteName": "{name} silinsin mi?",
           "deleteTheme": "Temayı sil",
+          "deleteThemePersonal": "Bu temayla daha önce oluşturduğunuz QR kodlar görünümünü korur. Bu işlem yalnızca kayıtlı temayı kaldırır.",
           "deleteThemeTeam": "Bu temayla zaten oluşturduğunuz QR kodların görünümü korunur. Bu işlem yalnızca kayıtlı temayı bu çalışma alanındaki herkes için kaldırır.",
           "updateTheTagsForName": "“{name}” için etiketleri güncelleyin.",
           "saveTags": "Etiketleri kaydet",

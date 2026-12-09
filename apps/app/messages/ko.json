@@ -8473,6 +8473,7 @@
           "save": "저장",
           "deleteName": "{name}을(를) 삭제할까요?",
           "deleteTheme": "테마 삭제",
+          "deleteThemePersonal": "이 테마로 이미 만든 QR 코드는 모양이 그대로 유지돼요. 저장된 테마만 삭제됩니다.",
           "deleteThemeTeam": "이 테마로 이미 만든 QR 코드는 모양이 그대로 유지돼요. 이 워크스페이스의 모든 사용자에게서 저장된 테마만 삭제돼요.",
           "updateTheTagsForName": "\"{name}\"의 태그를 업데이트하세요.",
           "saveTags": "태그 저장",
