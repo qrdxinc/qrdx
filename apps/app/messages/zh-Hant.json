@@ -8473,6 +8473,7 @@
           "save": "儲存",
           "deleteName": "要刪除「{name}」嗎？",
           "deleteTheme": "刪除主題",
+          "deleteThemePersonal": "已使用此主題製作的 QR 碼會維持原有外觀，這只會移除已儲存的主題。",
           "deleteThemeTeam": "你已用此主題製作的 QR 碼會維持原本的外觀。這只會為此工作區的所有人移除已儲存的主題。",
           "updateTheTagsForName": "更新「{name}」的標籤。",
           "saveTags": "儲存標籤",

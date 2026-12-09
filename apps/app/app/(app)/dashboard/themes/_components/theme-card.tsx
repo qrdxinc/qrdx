@@ -69,6 +69,7 @@ import { playgroundHref } from "@/lib/playground-links";
 import { soundEvent } from "@/lib/sound/emit";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import type { SavedTheme, ThemeActionResult } from "../_lib/theme";
+import { DeleteThemeDescription } from "./delete-theme-description";
 
 interface ThemeCardProps {
   theme: SavedTheme;
@@ -387,8 +388,10 @@ export function ThemeCard({ theme, workspace, canCopyToTeam }: ThemeCardProps) {
               {t("deleteName", { name: theme.name })}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {isTeamTheme ? t("deleteThemeTeam") : t("deleteTheme")}
-              {theme.isPublished && ` ${t("itIsAlsoRemovedFrom")}`}
+              <DeleteThemeDescription
+                isPublished={theme.isPublished}
+                isTeamTheme={isTeamTheme}
+              />
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

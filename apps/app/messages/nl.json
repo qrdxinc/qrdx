@@ -8473,6 +8473,7 @@
           "save": "Opslaan",
           "deleteName": "{name} verwijderen?",
           "deleteTheme": "Thema verwijderen",
+          "deleteThemePersonal": "QR-codes die je al met dit thema hebt gemaakt, behouden hun uiterlijk. Dit verwijdert alleen het opgeslagen thema.",
           "deleteThemeTeam": "QR-codes die je al met dit thema hebt gemaakt, behouden hun uiterlijk. Dit verwijdert alleen het opgeslagen thema voor iedereen in deze workspace.",
           "updateTheTagsForName": "Werk de tags voor \"{name}\" bij.",
           "saveTags": "Tags opslaan",

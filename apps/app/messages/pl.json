@@ -8473,6 +8473,7 @@
           "save": "Zapisz",
           "deleteName": "Usunąć {name}?",
           "deleteTheme": "Usuń motyw",
+          "deleteThemePersonal": "Kody QR, które już stworzyłeś z tym motywem, zachowają swój wygląd. Usunięty zostanie tylko zapisany motyw.",
           "deleteThemeTeam": "Kody QR, które już utworzyłeś z tym motywem, zachowają swój wygląd. Usunięty zostanie tylko zapisany motyw, dla wszystkich w tym workspace’ie.",
           "updateTheTagsForName": "Zaktualizuj tagi dla „{name}”.",
           "saveTags": "Zapisz tagi",
