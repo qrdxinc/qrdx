@@ -358,6 +358,8 @@ export const config = {
     "/:prefix([iI][nN][dD][eE][xX]\\.[mM][dD])",
     "/:prefix([pP][rR][iI][cC][iI][nN][gG]\\.[mM][dD])",
     "/:prefix([sS][iI][tT][eE][mM][aA][pP]-[sS][iI][tT][eE]\\.[xX][mM][lL])",
+    "/:prefix([aA][iI]-[aA][gG][eE][nN][tT]-[iI][nN][sS][tT][rR][uU][cC][tT][iI][oO][nN][sS])",
+    "/:prefix([aA][iI]-[aA][gG][eE][nN][tT]-[iI][nN][sS][tT][rR][uU][cC][tT][iI][oO][nN][sS]\\.[mM][dD])",
     "/:prefix([sS][iI][tT][eE]-[sS][tT][aA][tT][iI][cC])/:path*",
     // The generators in the other languages (generators-i18n): each
     // translated language's segment, then /qr-code-generator. Off, next.config

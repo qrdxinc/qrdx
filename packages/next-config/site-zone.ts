@@ -191,9 +191,11 @@ export const SITE_GROUPS = {
   bots: ["/slack", "/telegram", "/discord"],
   /**
    * The files for agents and search engines that describe the marketing
-   * pages: /llms.txt and /index.md (the same text), /pricing.md, and the
+   * pages: /llms.txt and /index.md (the same text), /pricing.md, the
    * site's sitemap of the pages no other site sitemap lists
-   * (/sitemap-site.xml, SITE_SITEMAPS). Each path alone. While it's on,
+   * (/sitemap-site.xml, SITE_SITEMAPS), and /ai-agent-instructions, the
+   * page of verified facts written for AI assistants, with its Markdown
+   * copy (/ai-agent-instructions.md). Each path alone. While it's on,
    * next.config.ts also sends agents that ask for Markdown on / and
    * /pricing straight to the site's /index.md and /pricing.md. Opt-in
    * (SITE_OPT_IN_GROUPS), like press. Off with SITE_ORIGIN set, this app
@@ -205,6 +207,8 @@ export const SITE_GROUPS = {
     { path: "/index.md" },
     { path: "/pricing.md" },
     { path: "/sitemap-site.xml" },
+    { path: "/ai-agent-instructions" },
+    { path: "/ai-agent-instructions.md" },
   ],
 } as const satisfies Record<string, readonly SitePath[]>;
 

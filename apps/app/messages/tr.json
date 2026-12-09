@@ -298,6 +298,7 @@
       "apiReference": "API başvurusu",
       "imageApi": "Image API",
       "mcp": "MCP sunucusu",
+      "agentInstructions": "Yapay zeka ajanı talimatları",
       "cli": "CLI",
       "react": "React kitaplığı",
       "shadcn": "shadcn/ui kaydı",

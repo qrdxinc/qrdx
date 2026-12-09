@@ -298,6 +298,7 @@
       "apiReference": "APIリファレンス",
       "imageApi": "Image API",
       "mcp": "MCPサーバー",
+      "agentInstructions": "AIエージェント向け指示",
       "cli": "CLI",
       "react": "Reactライブラリ",
       "shadcn": "shadcn/uiレジストリ",

@@ -298,6 +298,7 @@
       "apiReference": "מדריך ל-API",
       "imageApi": "Image API",
       "mcp": "שרת MCP",
+      "agentInstructions": "הוראות לסוכני AI",
       "cli": "CLI",
       "react": "ספריית React",
       "shadcn": "מאגר shadcn/ui",

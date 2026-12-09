@@ -298,6 +298,7 @@
       "apiReference": "API-referentie",
       "imageApi": "Image API",
       "mcp": "MCP-server",
+      "agentInstructions": "Instructies voor AI-agents",
       "cli": "CLI",
       "react": "React-bibliotheek",
       "shadcn": "shadcn/ui-registry",

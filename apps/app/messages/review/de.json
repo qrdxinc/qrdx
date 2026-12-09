@@ -771,6 +771,10 @@
     "source": "d938c8168e3a",
     "status": "machine"
   },
+  "footer.links.agentInstructions": {
+    "source": "496c0459dc6a",
+    "status": "machine"
+  },
   "footer.links.cli": {
     "source": "e759793341ff",
     "status": "machine"

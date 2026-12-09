@@ -298,6 +298,7 @@
       "apiReference": "API 參考文件",
       "imageApi": "Image API",
       "mcp": "MCP 伺服器",
+      "agentInstructions": "AI 代理程式指引",
       "cli": "CLI",
       "react": "React 程式庫",
       "shadcn": "shadcn/ui 登錄庫",
