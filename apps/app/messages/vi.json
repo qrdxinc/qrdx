@@ -298,6 +298,7 @@
       "apiReference": "Tham chiếu API",
       "imageApi": "Image API",
       "mcp": "Máy chủ MCP",
+      "agentInstructions": "Hướng dẫn cho AI agent",
       "cli": "CLI",
       "react": "Thư viện React",
       "shadcn": "Registry shadcn/ui",

@@ -298,6 +298,7 @@
       "apiReference": "Rujukan API",
       "imageApi": "Image API",
       "mcp": "Pelayan MCP",
+      "agentInstructions": "Arahan ejen AI",
       "cli": "CLI",
       "react": "Pustaka React",
       "shadcn": "Registri shadcn/ui",

@@ -119,6 +119,8 @@ const NEW_GROUP_URLS = [
   "/index.md",
   "/pricing.md",
   "/sitemap-site.xml",
+  "/ai-agent-instructions",
+  "/ai-agent-instructions.md",
 ];
 
 /** The agents group's files, which the site's key has to ride on too. */
@@ -127,7 +129,15 @@ const AGENT_FILES = [
   "/index.md",
   "/pricing.md",
   "/sitemap-site.xml",
+  "/ai-agent-instructions.md",
 ];
+
+/**
+ * The agents group's page: verified facts for AI assistants. A page, so
+ * its translated URLs go to the English page (localized-paths.json
+ * englishOnlyOutside), unlike the files'.
+ */
+const AGENT_PAGES = ["/ai-agent-instructions"];
 
 /** The site's pages, as this app still serves them for deployments without a site. */
 /** Every group's prefixes and paths, in list order. */
@@ -295,6 +305,8 @@ describe("siteZoneRewrites", () => {
       "/index.md",
       "/pricing.md",
       "/sitemap-site.xml",
+      "/ai-agent-instructions",
+      "/ai-agent-instructions.md",
       "/site-static/:path*",
     ]);
     // A path's parameters go on as they came, without their patterns.
@@ -1825,6 +1837,7 @@ describe("next.config.ts", () => {
       "/telegram",
       "/discord",
       "/affiliates",
+      ...AGENT_PAGES,
     ])(
       "sends %s's translated URLs to the English page, as every English-only page's",
       async (page) => {
@@ -2732,6 +2745,23 @@ describe("proxy.ts", () => {
         expect(await keyFor(agentsAlone, `https://qrdx.dev${file}`)).toBe(KEY);
         // Its own path alone: nothing under it, nothing next to it.
         for (const other of [`${file}/x`, `${file}x`]) {
+          expect(await keyFor(switched, `https://qrdx.dev${other}`)).toBe(
+            undefined,
+          );
+        }
+      },
+    );
+
+    it.each(AGENT_PAGES)(
+      "runs on %s (Next's own matcher) and gives the site its key there while agents is on",
+      async (page) => {
+        for (const casing of [page, page.toUpperCase()]) {
+          expect(proxyMatches(casing), casing).toBe(true);
+        }
+        expect(await keyFor(switched, `https://qrdx.dev${page}`)).toBe(KEY);
+        expect(await keyFor(agentsAlone, `https://qrdx.dev${page}`)).toBe(KEY);
+        // Its own path alone: nothing under it, nothing next to it.
+        for (const other of [`${page}/x`, `${page}x`]) {
           expect(await keyFor(switched, `https://qrdx.dev${other}`)).toBe(
             undefined,
           );

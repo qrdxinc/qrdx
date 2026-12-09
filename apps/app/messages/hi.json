@@ -298,6 +298,7 @@
       "apiReference": "API रेफ़रेंस",
       "imageApi": "Image API",
       "mcp": "MCP सर्वर",
+      "agentInstructions": "AI एजेंट के लिए निर्देश",
       "cli": "CLI",
       "react": "React लाइब्रेरी",
       "shadcn": "shadcn/ui रजिस्ट्री",

@@ -298,6 +298,7 @@
       "apiReference": "Довідник API",
       "imageApi": "Image API",
       "mcp": "Сервер MCP",
+      "agentInstructions": "Інструкції для ШІ-агентів",
       "cli": "CLI",
       "react": "Бібліотека React",
       "shadcn": "Реєстр shadcn/ui",
