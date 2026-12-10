@@ -14,81 +14,72 @@ const METRICS = [
 const BREAKDOWNS = [0, 1, 2, 3];
 const BREAKDOWN_ROWS = [0, 1, 2, 3, 4];
 
+/** A cell's label row on its hairline, as PageSection draws it in the grid. */
+function CellHead({ description = false }: { description?: boolean }) {
+  return (
+    <div className="space-y-1.5 border-b px-5 pt-3.5 pb-3">
+      <Skeleton className="h-4 w-32 max-w-full" />
+      {description && <Skeleton className="h-4 w-56 max-w-full" />}
+    </div>
+  );
+}
+
 /**
  * The workspace analytics skeleton (analytics/page.tsx): the header, the
- * date range pills, the strip of four figures, the scan source section, the
- * scans-over-time section and the breakdown sections in two columns. Each
- * section is a label row with a hairline under it, no boxes.
+ * ranges' toolbar, then the ruled grid: the four figures, the scan source,
+ * scans over time and the breakdowns two by two.
  */
 export default function AnalyticsLoading() {
   return (
-    <LoadingRegion>
+    <LoadingRegion className="space-y-0">
       <PageHeaderSkeleton />
 
-      <div className="flex flex-wrap gap-1">
-        {RANGES.map((range) => (
-          <Skeleton className="h-8 w-16" key={range} />
-        ))}
+      <div className="qd-bar">
+        <div className="qd-seg">
+          {RANGES.map((range) => (
+            <span key={range}>
+              <Skeleton className="h-3.5 w-12" />
+            </span>
+          ))}
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-px border-y bg-border lg:grid-cols-4">
-        {METRICS.map(({ id, hint }) => (
-          <div className="bg-background min-w-0 space-y-1 px-4 py-3" key={id}>
-            <div className="flex h-5 items-center">
+      <div className="qd-grid" data-cols="2">
+        <div className="qd-kpis qd-span">
+          {METRICS.map(({ id, hint }) => (
+            <div className="qd-kpi" key={id}>
               <Skeleton className="h-4 w-24 max-w-full" />
+              <Skeleton className="h-10 w-20" />
+              {hint && <Skeleton className="h-3 w-28 max-w-full" />}
             </div>
-            <Skeleton className="h-8 w-16" />
-            {hint && (
-              <div className="flex h-4 items-center">
-                <Skeleton className="h-3 w-28 max-w-full" />
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      <div className="space-y-3">
-        <div className="space-y-1 border-b pb-2">
-          <Skeleton className="h-4 w-40 max-w-full" />
-          <div className="flex h-5 items-center">
-            <Skeleton className="h-4 w-56 max-w-full" />
-          </div>
+          ))}
         </div>
-        <div className="space-y-3">
-          <Skeleton className="h-1.5 w-full rounded-full" />
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Skeleton className="h-3 w-20" />
-              <Skeleton className="h-5 w-14" />
-            </div>
-            <div className="space-y-1.5">
-              <Skeleton className="h-3 w-20" />
-              <Skeleton className="h-5 w-14" />
+
+        <div className="qd-span">
+          <CellHead description />
+          <div className="space-y-3 px-5 pt-4 pb-5">
+            <Skeleton className="h-1.5 w-full" />
+            <div className="grid grid-cols-2 gap-3">
+              <Skeleton className="h-9 w-20" />
+              <Skeleton className="h-9 w-20" />
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="space-y-4">
-        <div className="space-y-1 border-b pb-3">
-          <Skeleton className="h-5 w-36" />
-          <div className="flex h-5 items-center">
-            <Skeleton className="h-4 w-64 max-w-full" />
+        <div className="qd-span">
+          <CellHead description />
+          <div className="px-5 pt-4 pb-5">
+            <Skeleton className="h-[220px] w-full" />
           </div>
         </div>
-        <Skeleton className="h-[220px] w-full" />
-      </div>
 
-      <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
         {BREAKDOWNS.map((card) => (
-          <div className="space-y-3" key={card}>
-            <div className="border-b pb-2">
-              <Skeleton className="h-4 w-28" />
-            </div>
-            <div className="space-y-1.5">
+          <div key={card}>
+            <CellHead />
+            <div className="space-y-1.5 px-5 pt-4 pb-5">
               {BREAKDOWN_ROWS.map((row) => (
                 <div
-                  className="flex h-7 items-center justify-between gap-3 px-2"
+                  className="flex h-7 items-center justify-between gap-3"
                   key={row}
                 >
                   <Skeleton className="h-4 w-1/2 max-w-40" />

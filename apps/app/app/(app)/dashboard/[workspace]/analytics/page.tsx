@@ -12,7 +12,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/app/(app)/dashboard/_components/page-header";
 import { scanLabels } from "@/app/(app)/dashboard/_lib/scan-labels";
-import { CompareChart } from "@/app/(app)/dashboard/analytics/_components/charts";
+import {
+  CompareChart,
+  seriesColor,
+} from "@/app/(app)/dashboard/analytics/_components/charts";
 import { ComparePicker } from "@/app/(app)/dashboard/analytics/_components/compare-picker";
 import { TimeZoneSwitch } from "@/app/(app)/dashboard/analytics/_components/time-zone-switch";
 import {
@@ -49,10 +52,6 @@ import {
   LanguagesCard,
   TimeCard,
 } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-extra";
-import {
-  METRIC_STRIP,
-  Metric,
-} from "@/app/(app)/dashboard/codes/[id]/_components/analytics-tab";
 import { upgradeAction } from "@/app/(app)/settings/usage/_lib/meters";
 import { PageSection } from "@/components/app-shell/page-section";
 import { InfoHint } from "@/components/help/info-hint";
@@ -221,9 +220,9 @@ export default async function AnalyticsPage({
 
   if (overview.codes === 0) {
     return (
-      <div className="space-y-6">
+      <div className="qd-an">
         {header}
-        <Empty>
+        <Empty className="qd-empty">
           <EmptyHeader>
             <HairlineFigure className="mx-auto mb-2 h-28 w-40" figure="Chart" />
             <EmptyTitle>{t("noDynamicCodesYet")}</EmptyTitle>
@@ -251,97 +250,102 @@ export default async function AnalyticsPage({
     }));
 
   return (
-    <div className="space-y-6">
+    <div className="qd-an">
       {header}
 
-      <nav aria-label={t("dateRange")} className="flex flex-wrap gap-1">
-        {SCAN_RANGE_KEYS.map((key) =>
-          SCAN_RANGES[key] > retentionDays ? (
-            <Button
-              disabled
-              key={key}
-              size="sm"
-              title={t("yourPlanKeepsAShorter")}
-              variant="ghost"
-            >
-              {rangeLabel(key)}
-              <Lock />
-            </Button>
-          ) : (
-            <Button
-              asChild
-              key={key}
-              size="sm"
-              variant={key === range ? "secondary" : "ghost"}
-            >
+      {/* The ranges pin under the top bar while the page scrolls. */}
+      <div className="qd-bar">
+        <nav aria-label={t("dateRange")} className="qd-seg">
+          {SCAN_RANGE_KEYS.map((key) =>
+            SCAN_RANGES[key] > retentionDays ? (
+              <button
+                disabled
+                key={key}
+                title={t("yourPlanKeepsAShorter")}
+                type="button"
+              >
+                {rangeLabel(key)}
+                <Lock aria-hidden />
+              </button>
+            ) : (
               <Link
                 aria-current={key === range ? "true" : undefined}
                 href={hrefWith(PATH, params, { range: key })}
+                key={key}
                 scroll={false}
               >
                 {rangeLabel(key)}
               </Link>
-            </Button>
-          ),
-        )}
+            ),
+          )}
+        </nav>
         {upgrade &&
           SCAN_RANGE_KEYS.some((key) => SCAN_RANGES[key] > retentionDays) && (
-            <Button asChild size="sm" variant="link">
-              <LocaleLink href={pricingHref("analytics_locked")}>
-                {t("comparePlans")}
-              </LocaleLink>
-            </Button>
+            <LocaleLink
+              className="qd-link"
+              href={pricingHref("analytics_locked")}
+            >
+              {t("comparePlans")}
+            </LocaleLink>
           )}
-      </nav>
-
-      <div className={METRIC_STRIP}>
-        <Metric
-          label={t("dynamicCodes")}
-          value={formatNumber(overview.codes, locale)}
-        />
-        <Metric
-          hint={labels.t("sinceEachCodeWasCreated")}
-          label={t("totalScans")}
-          value={formatNumber(overview.allTimeScans, locale)}
-        />
-        <Metric
-          hint={
-            allTime
-              ? t("sinceDateUtc", { date: since })
-              : lastRangeText("lastDaysUtc", "lastYearsUtc")
-          }
-          label={t("scansInRange")}
-          value={formatNumber(overview.total, locale)}
-        />
-        <Metric
-          hint={labels.t("eachVisitorCountsOncePerDay")}
-          label={t("uniqueVisitors")}
-          value={formatNumber(overview.unique, locale)}
-        />
       </div>
 
-      {/* NFC (feat/nfc) */}
-      <ScanSourceCard
-        description={
-          allTime
-            ? t("allCodesSince", { date: since })
-            : lastRangeText("allCodesLastDays", "allCodesLastYears")
-        }
-        sources={overview.sources}
-      />
+      {/* One ruled grid: the figures, the trend, where and on what, when, then comparing codes. */}
+      <div className="qd-grid" data-cols="2">
+        <div className="qd-kpis qd-span">
+          <Figure
+            label={t("dynamicCodes")}
+            value={formatNumber(overview.codes, locale)}
+          />
+          <Figure
+            hint={labels.t("sinceEachCodeWasCreated")}
+            label={t("totalScans")}
+            value={formatNumber(overview.allTimeScans, locale)}
+          />
+          <Figure
+            hint={
+              allTime
+                ? t("sinceDateUtc", { date: since })
+                : lastRangeText("lastDaysUtc", "lastYearsUtc")
+            }
+            label={t("scansInRange")}
+            value={formatNumber(overview.total, locale)}
+          />
+          <Figure
+            hint={labels.t("eachVisitorCountsOncePerDay")}
+            label={t("uniqueVisitors")}
+            value={formatNumber(overview.unique, locale)}
+          />
+        </div>
 
-      <PageSection
-        description={
-          allTime
-            ? t("allCodesPerIntervalSince", { interval, date: since })
-            : lastRangeText("allCodesPerDayLastDays", "allCodesPerDayLastYears")
-        }
-        title={t("scansOverTime")}
-      >
-        <ScansChart data={overview.series} interval={overview.interval} />
-      </PageSection>
+        {/* NFC (feat/nfc) */}
+        <ScanSourceCard
+          className="qd-span"
+          description={
+            allTime
+              ? t("allCodesSince", { date: since })
+              : lastRangeText("allCodesLastDays", "allCodesLastYears")
+          }
+          sources={overview.sources}
+        />
 
-      <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+        <PageSection
+          className="qd-span"
+          description={
+            allTime
+              ? t("allCodesPerIntervalSince", { interval, date: since })
+              : lastRangeText(
+                  "allCodesPerDayLastDays",
+                  "allCodesPerDayLastYears",
+                )
+          }
+          title={t("scansOverTime")}
+        >
+          <div className="qd-chart">
+            <ScansChart data={overview.series} interval={overview.interval} />
+          </div>
+        </PageSection>
+
         <PageSection size="sm" title={t("topCodes")}>
           <div>
             {overview.topCodes.length === 0 ? (
@@ -349,21 +353,13 @@ export default async function AnalyticsPage({
                 {t("noScansInThisPeriod")}
               </p>
             ) : (
-              <ol className="space-y-1.5">
+              <ol className="qd-top">
                 {overview.topCodes.map((code) => (
-                  <li
-                    className="flex items-center justify-between gap-3 text-sm"
-                    key={code.id}
-                  >
-                    <Link
-                      className="min-w-0 truncate hover:underline"
-                      href={href(`/codes/${encodeURIComponent(code.id)}`)}
-                    >
+                  <li key={code.id}>
+                    <Link href={href(`/codes/${encodeURIComponent(code.id)}`)}>
                       {codeLabel(code)}
                     </Link>
-                    <span className="text-muted-foreground shrink-0 tabular-nums">
-                      {formatNumber(code.scans, locale)}
-                    </span>
+                    <span>{formatNumber(code.scans, locale)}</span>
                   </li>
                 ))}
               </ol>
@@ -375,101 +371,144 @@ export default async function AnalyticsPage({
           title={t("topCountries")}
           total={overview.total}
         />
-        <BreakdownCard
-          items={toItems(overview.devices, deviceMark, labels.device)}
-          title={t("devices")}
-          total={overview.total}
-        />
-        {languages && <LanguagesCard languages={languages} />}
-      </div>
-
-      {time && (
-        <TimeCard
-          days={days}
-          since={allTime ? since : undefined}
-          switcher={
-            <TimeZoneSwitch
-              current={time.timeZone}
-              params={withoutTz}
-              path={PATH}
+        {languages ? (
+          <>
+            <BreakdownCard
+              items={toItems(overview.devices, deviceMark, labels.device)}
+              title={t("devices")}
+              total={overview.total}
             />
+            <LanguagesCard languages={languages} />
+          </>
+        ) : (
+          // Without the languages, the devices take the whole row.
+          <div className="qd-cell qd-span">
+            <BreakdownCard
+              items={toItems(overview.devices, deviceMark, labels.device)}
+              title={t("devices")}
+              total={overview.total}
+            />
+          </div>
+        )}
+
+        {time && (
+          <div className="qd-cell qd-span qd-chart">
+            <TimeCard
+              days={days}
+              since={allTime ? since : undefined}
+              switcher={
+                <TimeZoneSwitch
+                  current={time.timeZone}
+                  params={withoutTz}
+                  path={PATH}
+                />
+              }
+              time={time}
+            />
+          </div>
+        )}
+
+        <PageSection
+          className="qd-span"
+          description={
+            interval === "day"
+              ? t("dailyScansOfUpTo", { MAX_COMPARE })
+              : t("scansPerIntervalOfUpTo", { interval, MAX_COMPARE })
           }
-          time={time}
-        />
-      )}
-
-      <PageSection
-        description={
-          interval === "day"
-            ? t("dailyScansOfUpTo", { MAX_COMPARE })
-            : t("scansPerIntervalOfUpTo", { interval, MAX_COMPARE })
-        }
-        title={t("compareCodes")}
-      >
-        <div className="space-y-4">
-          <ComparePicker
-            defaults={{
-              options: options.options.map(toCompareOption),
-              more: options.more,
-            }}
-            params={withoutCompare}
-            path={PATH}
-            selected={compareIds.map((id) => ({
-              id,
-              label: optionLabels.get(id) ?? id,
-            }))}
-          />
-          {compareIds.length > 0 ? (
-            <>
-              <CompareChart
-                dates={dates}
-                interval={interval}
-                series={compareIds.map((id) => ({
-                  id,
-                  label: optionLabels.get(id) ?? id,
-                  counts: sparklines.get(id) ?? [],
-                }))}
-              />
-              {/* The compared codes as rows divided by hairlines, not tiles. */}
-              <ul className="divide-y">
-                {compareIds.map((id) => {
-                  const totals = compareTotals.get(id);
-                  return (
-                    <li
-                      className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2 text-sm"
-                      key={id}
-                    >
-                      <Link
-                        className="min-w-0 truncate font-medium hover:underline"
-                        href={href(`/codes/${encodeURIComponent(id)}`)}
+          title={t("compareCodes")}
+        >
+          <div className="space-y-4">
+            <ComparePicker
+              defaults={{
+                options: options.options.map(toCompareOption),
+                more: options.more,
+              }}
+              params={withoutCompare}
+              path={PATH}
+              selected={compareIds.map((id) => ({
+                id,
+                label: optionLabels.get(id) ?? id,
+              }))}
+            />
+            {compareIds.length > 0 ? (
+              <>
+                <div className="qd-chart">
+                  <CompareChart
+                    dates={dates}
+                    interval={interval}
+                    series={compareIds.map((id) => ({
+                      id,
+                      label: optionLabels.get(id) ?? id,
+                      counts: sparklines.get(id) ?? [],
+                    }))}
+                  />
+                </div>
+                {/* The compared codes as ruled rows, each with its line's colour. */}
+                <ul className="qd-cmp">
+                  {compareIds.map((id, index) => {
+                    const totals = compareTotals.get(id);
+                    return (
+                      <li
+                        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 py-2.5 text-sm"
+                        key={id}
                       >
-                        {optionLabels.get(id) ?? id}
-                      </Link>
-                      <p className="text-muted-foreground shrink-0 tabular-nums">
-                        {t("valueScansValue2Unique", {
-                          value: formatNumber(totals?.scans ?? 0, locale),
-                          value2: formatNumber(totals?.unique ?? 0, locale),
-                        })}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-            </>
-          ) : (
-            <p className="text-muted-foreground text-sm">
-              {t("pickCodesAboveToCompare")}
-            </p>
-          )}
-        </div>
-      </PageSection>
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <i
+                            aria-hidden
+                            style={{ background: seriesColor(index) }}
+                          />
+                          <Link
+                            className="min-w-0 truncate font-medium hover:underline"
+                            href={href(`/codes/${encodeURIComponent(id)}`)}
+                          >
+                            {optionLabels.get(id) ?? id}
+                          </Link>
+                        </span>
+                        <p className="text-muted-foreground shrink-0 tabular-nums">
+                          {t("valueScansValue2Unique", {
+                            value: formatNumber(totals?.scans ?? 0, locale),
+                            value2: formatNumber(totals?.unique ?? 0, locale),
+                          })}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            ) : (
+              <p className="text-muted-foreground text-sm">
+                {t("pickCodesAboveToCompare")}
+              </p>
+            )}
+          </div>
+        </PageSection>
 
-      {conversions && conversions.count > 0 && (
-        <ConversionsSummary conversions={conversions} />
-      )}
-      <p className="text-muted-foreground text-xs">
-        {t("botsAndLinkPreviewsAre")}
-      </p>
+        {conversions && conversions.count > 0 && (
+          <div className="qd-cell qd-span">
+            <ConversionsSummary conversions={conversions} />
+          </div>
+        )}
+      </div>
+      <p className="qd-note">{t("botsAndLinkPreviewsAre")}</p>
+    </div>
+  );
+}
+
+/** One figure of the strip: its label, the number, a line under it. */
+function Figure({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+}) {
+  return (
+    <div className="qd-kpi">
+      <p className="qd-kpi-l">{label}</p>
+      <p className="qd-kpi-n">{value}</p>
+      {hint && <p className="qd-kpi-h">{hint}</p>}
     </div>
   );
 }
