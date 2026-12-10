@@ -2,7 +2,7 @@
 // lib/clean-fonts.ts): the four faces exported as CSS variables, every rule
 // that restyles existing parts kept inside the .qx-clean scope (so the
 // signed-in app never changes), and the standard backdrop-filter only.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -127,6 +127,37 @@ describe("clean.css", () => {
       /\.lp-root\.lp-root \[data-slot="button"\] \{ height: revert-layer;/,
     );
     expect(phoneFrame).toContain('data-device="phone"');
+  });
+
+  it("never cuts the frame's crossing marks", () => {
+    // The marks hang 4 px past a column's (.hc-in) sides and foot, so a
+    // column never scrolls or clips: a row that scrolls does it inside its
+    // column (the community's tab rows).
+    const app = path.resolve(import.meta.dirname, "../..");
+    const clipping =
+      /className="[^"]*\bhc-in\b[^"]*\boverflow-(?:x-|y-)?(?:auto|hidden|scroll|clip)\b|className="[^"]*\boverflow-(?:x-|y-)?(?:auto|hidden|scroll|clip)\b[^"]*\bhc-in\b/;
+    const offenders: string[] = [];
+    for (const dir of ["app", "components"]) {
+      for (const file of readdirSync(path.join(app, dir), {
+        recursive: true,
+      })) {
+        if (!String(file).endsWith(".tsx")) continue;
+        const source = readFileSync(path.join(app, dir, String(file)), "utf8");
+        if (clipping.test(source)) offenders.push(`${dir}/${file}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+    // The page's last row (the footer's legal row) marks no crossing: its
+    // line is where the page ends.
+    expect(css.replace(/\s+/g, " ")).toContain(
+      ".hc-row-end > .hc-in::before, .hc-row-end > .hc-in::after { display: none; }",
+    );
+    expect(
+      readFileSync(
+        path.join(app, "components/sections/footer-section.tsx"),
+        "utf8",
+      ),
+    ).toContain('className="hc-row hc-row-end"');
   });
 
   it("is loaded by the app's stylesheet", () => {

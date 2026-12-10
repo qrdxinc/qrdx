@@ -119,31 +119,35 @@ export default async function CreatorProfilePage({
       </section>
 
       <nav aria-label="Item types" className="hc-row qx-cm-tabs">
-        <div className="hc-in no-scrollbar -mb-px flex gap-1 overflow-x-auto px-3 sm:px-5">
-          {tabs.map((entry) => {
-            const active = entry.id === tab;
-            const href = profileHref(handle, { tab: entry.id });
-            return (
-              <Link
-                aria-current={active ? "page" : undefined}
-                className="relative shrink-0 px-3 transition-colors duration-150"
-                href={href}
-                key={entry.label}
-              >
-                {entry.label}{" "}
-                <span className="text-muted-foreground tabular-nums">
-                  {entry.count}
-                </span>
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-x-0 bottom-0",
-                    !active && "opacity-0",
-                  )}
-                />
-              </Link>
-            );
-          })}
+        {/* The column draws the crossing marks; the row scrolls inside it,
+            so its overflow can't cut them off */}
+        <div className="hc-in">
+          <div className="no-scrollbar relative -mb-px flex gap-1 overflow-x-auto px-3 sm:px-5">
+            {tabs.map((entry) => {
+              const active = entry.id === tab;
+              const href = profileHref(handle, { tab: entry.id });
+              return (
+                <Link
+                  aria-current={active ? "page" : undefined}
+                  className="relative shrink-0 px-3 transition-colors duration-150"
+                  href={href}
+                  key={entry.label}
+                >
+                  {entry.label}{" "}
+                  <span className="text-muted-foreground tabular-nums">
+                    {entry.count}
+                  </span>
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute inset-x-0 bottom-0",
+                      !active && "opacity-0",
+                    )}
+                  />
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </nav>
 

@@ -249,7 +249,9 @@ export function FooterSection() {
         </div>
       </nav>
 
-      <div className="hc-row">
+      {/* The page's last row: its line is where the page ends, so it draws
+          no crossing marks (packages/design-system/styles/clean.css) */}
+      <div className="hc-row hc-row-end">
         <div className="hc-in flex min-h-[56px] flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-[32px]">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
             <p className="font-mono text-[12px] text-[var(--hc-dim)]">

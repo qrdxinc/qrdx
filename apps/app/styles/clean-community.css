@@ -190,6 +190,13 @@
   outline: 2px solid var(--hc-blue);
   outline-offset: -2px;
 }
+/* The row before the tabs (the header, a profile's head) draws its crossing marks over the tab row, which is
+   sticky (z-index 30) and would otherwise cover their lower half where the two rows meet; still under the site
+   header (40) and the phone menu (39), which they pass under as the page scrolls. */
+.qx-clean .hc-row:has(+ .qx-cm-tabs) > .hc-in::before,
+.qx-clean .hc-row:has(+ .qx-cm-tabs) > .hc-in::after {
+  z-index: 31;
+}
 /* a row of tabs wider than the phone: fades at the side that has more */
 .qx-clean .qx-cm-tabs [data-more-after="true"] {
   mask-image: linear-gradient(

@@ -582,6 +582,12 @@ textarea.hc-field {
 .hc-in::after {
   inset-inline-end: -4px;
 }
+/* The page's last row (the footer's legal row, .hc-row-end, like the kit's own .hc-fb): its line is where the page
+   ends, so there's no crossing to mark, and marks there would hang past the document's end, cut in half. */
+.hc-row-end > .hc-in::before,
+.hc-row-end > .hc-in::after {
+  display: none;
+}
 /* A row that draws the line above it too (over the row before's own line, if it has one), for a row that can
    follow anything: the footer's band. */
 .hc-rule-t {
