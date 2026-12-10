@@ -12,7 +12,7 @@ import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
 import { type SignUpLanding, signUpLanding } from "@/lib/analytics/landing";
 import type { OAuthScope } from "@/lib/oauth-scopes";
 import { signInPath } from "@/lib/safe-redirect";
-import { AuthorizeShell, ScopeList } from "./oauth-consent";
+import { ScopeList } from "./oauth-consent";
 
 /**
  * Signed-out step: sign in, then the same URL shows the consent screen.
@@ -60,7 +60,7 @@ export function OAuthSignIn({
   const isLoading = loadingProvider !== null;
 
   return (
-    <AuthorizeShell>
+    <>
       <div className="mb-8 flex flex-col items-center text-center">
         <OAuthAppLogo logoUrl={app.logoUrl} name={app.name} />
         <p className="text-muted-foreground mt-4 text-sm">
@@ -136,6 +136,6 @@ export function OAuthSignIn({
       <p className="text-muted-foreground mt-6 text-center text-xs">
         {t("youllReviewThesePermissionsBefore")}
       </p>
-    </AuthorizeShell>
+    </>
   );
 }

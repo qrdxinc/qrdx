@@ -6,6 +6,8 @@
 @import "./clean-pages.css";
 /* The pages on the way into an account (sign-in, invites, OAuth), in that look. */
 @import "./clean-account.css";
+/* The community's pages, in that look. */
+@import "./clean-community.css";
 @import "streamdown/styles.css";
 
 @source "../node_modules/streamdown/dist";

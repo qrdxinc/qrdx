@@ -28,21 +28,22 @@ export default async function CommunityNewPage({
   const mode = newBundleMode((await searchParams).make);
 
   return (
-    <main className="w-full border-b">
-      <section className="mx-auto max-w-4xl space-y-2 px-4 pt-12 pb-8 sm:px-6">
-        <p className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-          Community
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight md:text-4xl">
-          {NEW_BUNDLE_TITLE}
-        </h1>
-        <p className="text-muted-foreground max-w-2xl text-pretty">
-          {NEW_BUNDLE_INTRO}
-        </p>
-        <p className="text-muted-foreground text-xs">{LICENSE_SHORT}</p>
+    <main className="w-full">
+      <section className="hc-row">
+        <div className="hc-in qx-cm-hero">
+          <p className="hc-eye">
+            <i aria-hidden className="hc-sq" />
+            Community
+          </p>
+          <h1>{NEW_BUNDLE_TITLE}</h1>
+          <p className="qx-cm-lede">{NEW_BUNDLE_INTRO}</p>
+          <p className="text-muted-foreground mt-3 text-xs">{LICENSE_SHORT}</p>
+        </div>
       </section>
-      <section className="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
-        <NewBundle mode={mode} />
+      <section className="hc-row">
+        <div className="hc-in qx-cm-form">
+          <NewBundle mode={mode} />
+        </div>
       </section>
     </main>
   );

@@ -14,8 +14,9 @@ import { RAIL } from "./card-layout";
 
 // A row of cards that scrolls sideways: swipe on touch (it snaps card by
 // card), scroll or use the arrow buttons on wider screens. The cards come
-// from the server as the list's items (<li>); the arrows show only when
-// there's more to that side.
+// from the server as the list's items (<li>); the arrows show, and the row
+// fades at its edge (styles/clean-community.css), only when there's more to
+// that side.
 
 export function CardRail({
   label,
@@ -71,6 +72,8 @@ export function CardRail({
       <ol
         aria-label={label}
         className={cn(RAIL, className)}
+        data-more-after={more.after}
+        data-more-before={more.before}
         onScroll={measure}
         ref={ref}
       >
@@ -109,9 +112,9 @@ function RailButton({
       aria-hidden={!shown}
       aria-label={label}
       className={cn(
-        // Centred on the designs' boxes (the row's top 80%), over the edge.
-        "bg-background/95 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-[38%] z-20 hidden size-9 -translate-y-1/2 place-items-center rounded-full border shadow-sm transition-opacity duration-200 outline-none focus-visible:ring-[3px] md:grid",
-        side === "start" ? "-inset-s-2" : "-inset-e-2",
+        // Centred on the designs' boxes (the row's top 80%), inside the edge.
+        "qx-cm-arrow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hc-blue)] absolute top-[38%] z-20 hidden -translate-y-1/2 place-items-center md:grid",
+        side === "start" ? "inset-s-4" : "inset-e-4",
         shown ? "opacity-100" : "pointer-events-none opacity-0",
       )}
       onClick={onClick}

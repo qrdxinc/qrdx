@@ -18,9 +18,8 @@ import { organizationSchema } from "@/lib/seo-schema";
  * footer. The header, the closing row and the footer are rows as wide as the
  * window with the page's 1312 px column inside: hairline sides that run the
  * whole page, a small outlined square where a row's line crosses a side. A
- * page built from the kit's rows (each section a full-width .hc-row with its
- * .hc-in column) stacks them as they are; a page that isn't sits in one
- * column from the header to the footer (styles/clean-pages.css .qx-page). The
+ * page is built from the kit's rows (each section a full-width .hc-row with
+ * its .hc-in column), the community's too (styles/clean-community.css). The
  * window clips what runs past its sides. The pages are light only
  * (lib/clean-pages.ts).
  *
@@ -29,8 +28,9 @@ import { organizationSchema } from "@/lib/seo-schema";
  * characters last so their buttons come after the page in tab order. Dormant
  * outside the windows. Both (home) layouts use it: app/[lang]/(home) for the
  * pages under [lang] (/ai, /mcp and /scan translated), app/(app)/(home) for
- * the other public pages, in English. It starts the count the community
- * pages' numbered strips (section-strip.tsx) number themselves with.
+ * the other public pages, in English. It starts the count numbered strips
+ * (section-strip.tsx) number themselves with, for a page that still has one
+ * (the community's no longer do).
  */
 export function MarketingShell({
   children,

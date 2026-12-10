@@ -2,15 +2,9 @@
 // most often an MCP app's saved connection whose self-registered client was
 // deleted as unused. The page says so in words, in the person's language,
 // with what to do; other invalid requests keep the general message.
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { OAuthRequestError } from "@/app/(app)/oauth/authorize/oauth-consent";
 import { renderIntl } from "../support/intl";
-
-// next/font only works inside Next; the account pages' frame loads the clean faces.
-vi.mock(
-  "@repo/design-system/lib/clean-fonts",
-  () => import("../support/clean-fonts"),
-);
 
 describe("OAuthRequestError", () => {
   it("tells someone whose app's connection expired to add QRdx again", () => {

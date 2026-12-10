@@ -8,23 +8,6 @@
  * compile from this app don't change. Every rule sits under .qx-clean.
  */
 
-/* ---------- the frame ---------- */
-
-/* A page that isn't built from the kit's rows (each section a full-width
-   .hc-row with its .hc-in column) sits in one column from the header to the
-   footer, hairline sides and all, as the site's MarketingShell does without
-   `rows`. */
-.qx-clean .qx-page:not(:has(.hc-row)) {
-  width: min(var(--hc-fw), 100% - 48px);
-  margin-inline: auto;
-  border-inline: 1px solid var(--hc-line);
-}
-@media (max-width: 720px) {
-  .qx-clean .qx-page:not(:has(.hc-row)) {
-    width: calc(100% - 20px);
-  }
-}
-
 /* ---------- the parts every page shares (components/clean/parts.tsx) ---------- */
 
 /* The trail above a page's title: "Home / Tools / Scan checker". */

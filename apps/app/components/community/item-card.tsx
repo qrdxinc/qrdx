@@ -20,8 +20,6 @@ import {
   CARD_GRID,
   CARD_LINE,
   CARD_TEXT,
-  CARD_TEXT_REVEAL,
-  CARD_TEXT_TOUCH_ONLY,
   NEW_CHIP,
   RAIL_CARD,
   RAIL_RANKED,
@@ -132,18 +130,13 @@ export function ItemCard({
         />
       </div>
       {/* Above the card's link, so its like and bookmark buttons can be
-          pressed (the caption's fade makes it a layer of its own, which
-          would otherwise sit under the link); the rest of it lets clicks
-          through to the link */}
-      <div
-        className={cn(
-          CARD_TEXT,
-          CARD_TEXT_REVEAL,
-          "pointer-events-none relative z-20",
-        )}
-      >
+          pressed; the rest of it lets clicks through to the link */}
+      <div className={cn(CARD_TEXT, "pointer-events-none relative z-20")}>
         <div className={CARD_LINE}>
-          <span className="truncate text-sm font-medium">{card.name}</span>
+          {/* Wraps rather than cutting the name short in a narrow cell */}
+          <span className="min-w-0 text-sm font-medium text-pretty">
+            {card.name}
+          </span>
           {/* Items in the database (not official frames it doesn't hold,
               nor themes still read from community_theme) can be liked and
               bookmarked from their card */}
@@ -156,13 +149,7 @@ export function ItemCard({
             />
           )}
         </div>
-        <div
-          className={cn(
-            CARD_LINE,
-            CARD_TEXT_TOUCH_ONLY,
-            "text-muted-foreground text-xs",
-          )}
-        >
+        <div className={cn(CARD_LINE, "text-muted-foreground text-xs")}>
           <CreatorLine
             className="min-w-0"
             creator={card.creator}

@@ -137,14 +137,10 @@ export const SIGN_IN_NAMESPACES = [
   "app.signOut",
 ] as const;
 
-/**
- * Team invitations, join links and OAuth consent: the app's frame too, and
- * the account pages' way back (components/clean/account-frame.tsx).
- */
+/** Team invitations, join links and OAuth consent: the app's frame too. */
 export const ACCOUNT_FLOW_NAMESPACES = [
   ...APP_NAMESPACES,
   "app.invite",
   "app.join",
   "app.oauth",
-  "app.signIn.signInPage",
 ] as const;

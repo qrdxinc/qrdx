@@ -7,19 +7,12 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { ExportSquare, InfoCircle } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useRef, useState } from "react";
-import { AccountFrame } from "@/components/clean/account-frame";
+import { useRef, useState } from "react";
 import { ensureConfirmed } from "@/components/confirm-identity/actions";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
 import { useScopeCopy } from "@/components/oauth/scope-copy";
 import type { OAuthScope } from "@/lib/oauth-scopes";
-
-/** The OAuth pages' frame: the account pages' clean one (components/clean/account-frame.tsx). */
-export function AuthorizeShell({ children }: { children: ReactNode }) {
-  const t = useTranslations("app.signIn.signInPage");
-  return <AccountFrame back={t("backToQrdx")}>{children}</AccountFrame>;
-}
 
 export function OAuthRequestError({
   description,
@@ -32,28 +25,24 @@ export function OAuthRequestError({
   const t = useTranslations("app.oauth.authorize.oauthConsent");
   if (unknownApp) {
     return (
-      <AuthorizeShell>
-        <div className="space-y-2 text-center">
-          <h1 className="text-lg font-semibold">{t("unknownAppTitle")}</h1>
-          <p className="text-muted-foreground text-sm text-pretty">
-            {t("unknownAppBody")}
-          </p>
-        </div>
-      </AuthorizeShell>
+      <div className="space-y-2 text-center">
+        <h1 className="text-lg font-semibold">{t("unknownAppTitle")}</h1>
+        <p className="text-muted-foreground text-sm text-pretty">
+          {t("unknownAppBody")}
+        </p>
+      </div>
     );
   }
   return (
-    <AuthorizeShell>
-      <div className="space-y-2 text-center">
-        <h1 className="text-lg font-semibold">{t("thisLinkCantBeUsed")}</h1>
-        <p className="text-muted-foreground text-sm">
-          {t.rich("theAppThatSentYou", {
-            description,
-            span: (chunks) => <span className="text-foreground">{chunks}</span>,
-          })}
-        </p>
-      </div>
-    </AuthorizeShell>
+    <div className="space-y-2 text-center">
+      <h1 className="text-lg font-semibold">{t("thisLinkCantBeUsed")}</h1>
+      <p className="text-muted-foreground text-sm">
+        {t.rich("theAppThatSentYou", {
+          description,
+          span: (chunks) => <span className="text-foreground">{chunks}</span>,
+        })}
+      </p>
+    </div>
   );
 }
 
@@ -177,7 +166,7 @@ export function OAuthConsent({
   };
 
   return (
-    <AuthorizeShell>
+    <>
       <div className="flex flex-col items-center text-center">
         <div className="flex items-center gap-3">
           <OAuthAppLogo logoUrl={app.logoUrl} name={app.name} size="lg" />
@@ -328,6 +317,6 @@ export function OAuthConsent({
           ),
         })}
       </p>
-    </AuthorizeShell>
+    </>
   );
 }
