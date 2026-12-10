@@ -957,6 +957,8 @@ export const JOBS: Job[] = [
       "/docs/help/troubleshooting/error-pages",
     ],
     route: "/q/Vb6Nf2s",
+    // What someone who scanned the code sees: never signed in.
+    signedIn: false,
     viewport: PHONE,
   },
   {
@@ -970,6 +972,8 @@ export const JOBS: Job[] = [
       "/docs/help/dynamic-codes/pause-schedule-limit",
     ],
     route: "/q/Jd3Xr5p",
+    // What someone who scanned the code sees: never signed in.
+    signedIn: false,
     viewport: PHONE,
   },
   {
@@ -983,6 +987,8 @@ export const JOBS: Job[] = [
       "/docs/help/dynamic-codes/pause-schedule-limit",
     ],
     route: "/q/Ym8Kt1u",
+    // What someone who scanned the code sees: never signed in.
+    signedIn: false,
     viewport: PHONE,
   },
   {
@@ -996,6 +1002,8 @@ export const JOBS: Job[] = [
       "/docs/help/dynamic-codes/pause-schedule-limit",
     ],
     route: "/q/Cn9Lp4r",
+    // What someone who scanned the code sees: never signed in.
+    signedIn: false,
     viewport: PHONE,
   },
   {
@@ -1009,6 +1017,8 @@ export const JOBS: Job[] = [
       "/docs/help/dynamic-codes/archive-and-delete",
     ],
     route: "/q/nothere",
+    // What someone who scanned the code sees: never signed in.
+    signedIn: false,
     viewport: PHONE,
   },
 
