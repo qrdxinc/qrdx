@@ -35,7 +35,6 @@ import {
   type ChangelogItem,
   dismissedStorageKey,
   effectiveSeenAt,
-  featureCards,
   isUnread,
   newestDay,
   pickAnnouncement,
@@ -65,11 +64,9 @@ interface WhatsNewValue {
   /** Entries newer than what the person has seen (0 when signed out) */
   unread: number;
   openPanel: () => void;
-  /** The sidebar's feature cards, newest first */
-  cards: ChangelogItem[];
   /** Opens an entry's modal */
   openEntry: (slug: string) => void;
-  /** Hides an entry's card for good */
+  /** Marks an entry done for good (a closed announcement) */
   dismiss: (slug: string) => void;
 }
 
@@ -133,9 +130,9 @@ function markAnnouncedThisVisit(slug: string) {
  * renders the panel and the entry modal. Opening the panel marks everything
  * released so far as seen, in the account (user.settings) and in this
  * browser, while the entries that were new stay marked until it closes;
- * opening one entry marks it (and older ones) seen. Dismissed cards are
- * remembered the same way. An entry marked `announce` opens by itself once
- * (pickAnnouncement), never over another dialog.
+ * opening one entry marks it (and older ones) seen. An entry marked
+ * `announce` opens by itself once (pickAnnouncement), never over another
+ * dialog; closing it is remembered the same way.
  */
 export function WhatsNewProvider({
   items,
@@ -147,7 +144,7 @@ export function WhatsNewProvider({
   items: ChangelogItem[];
   /** Null when signed out or unknown: nothing is marked new */
   seen: WhatsNewSeen | null;
-  /** The server's UTC day, so the cards render the same on both sides */
+  /** The server's UTC day, so the announcement is picked the same on both sides */
   today: string;
   /** Each entry's release notes, rendered on the server */
   bodies?: Record<string, ReactNode>;
@@ -179,11 +176,6 @@ export function WhatsNewProvider({
     () => appendRecent(serverDismissed ?? [], localDismissed),
     [serverDismissed, localDismissed],
   );
-  const cards = useMemo(
-    () => featureCards(items, { dismissed, today }),
-    [items, dismissed, today],
-  );
-
   const [open, setOpen] = useState(false);
   // The day the panel counts "new" from while it's open.
   const [shownFrom, setShownFrom] = useState<string | null>(null);
@@ -265,8 +257,8 @@ export function WhatsNewProvider({
   }, [announcement]);
 
   const value = useMemo(
-    () => ({ items, unread, openPanel, cards, openEntry, dismiss }),
-    [items, unread, openPanel, cards, openEntry, dismiss],
+    () => ({ items, unread, openPanel, openEntry, dismiss }),
+    [items, unread, openPanel, openEntry, dismiss],
   );
 
   return (
