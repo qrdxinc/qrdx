@@ -136,8 +136,11 @@ export function KeyboardShortcutsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh]">
-        <DialogHeader>
+      {/* A column at most 85% of the screen tall: the list scrolls between
+          the title and the footer, so the Sounds switch and the tip stay
+          inside the dialog on short screens. */}
+      <DialogContent className="flex max-h-[85dvh] max-w-2xl flex-col">
+        <DialogHeader className="shrink-0">
           <DialogTitle className="flex items-center gap-2">
             <Keyboard className="size-5" />
             {t("keyboardShortcuts")}
@@ -147,7 +150,7 @@ export function KeyboardShortcutsModal({
           </DialogDescription>
         </DialogHeader>
 
-        <ScrollArea className="max-h-[calc(85vh-120px)] pe-4">
+        <ScrollArea className="min-h-0 flex-1 pe-4">
           <div className="space-y-6">
             {shortcutCategories.map((category) => (
               <div key={category.id} className="space-y-3">
@@ -180,9 +183,9 @@ export function KeyboardShortcutsModal({
           </div>
         </ScrollArea>
 
-        <SoundSwitch className="mt-4" />
+        <SoundSwitch className="shrink-0" />
 
-        <div className="rounded-lg border border-border bg-muted/30 px-4 py-3">
+        <div className="shrink-0 rounded-lg border border-border bg-muted/30 px-4 py-3">
           <p className="text-xs text-muted-foreground">
             {t.rich("proTipPressAnytimeTo", {
               span: (chunks) => (
