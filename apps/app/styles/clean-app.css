@@ -367,7 +367,7 @@
   display: none;
 }
 
-/* The notices at the foot: What's new, Upgrade, a limit near full. */
+/* The notices at the foot: Upgrade, a limit near full. */
 .qa-foot {
   display: grid;
   flex: none;
@@ -415,16 +415,6 @@
 }
 .qa-limit [data-slot="progress-indicator"] {
   background: var(--hc-blue);
-}
-
-/* What's new: a hairline card with a second edge behind it (the stack), the eyebrow in blue. */
-.qa-wn {
-  position: relative;
-  border: 1px solid var(--hc-line2);
-  background: var(--hc-bg);
-  box-shadow:
-    3px 3px 0 -1px var(--hc-bg2),
-    3px 3px 0 0 var(--hc-line2);
 }
 
 /* Collapse: the column's last row. */
@@ -1024,12 +1014,12 @@
     background: var(--qa-hov);
   }
 }
-/* A code's thumbnail: the code on its own background in a hairline square, its quiet zone kept. */
+/* A code's thumbnail (56 px, as the lists had it): the code on its own background in a hairline square. */
 .qa-thumb {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   flex: none;
-  padding: 3px;
+  padding: 4px;
   border: 1px solid var(--hc-line);
   background: var(--hc-bg);
 }

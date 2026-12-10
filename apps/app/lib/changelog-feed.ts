@@ -140,14 +140,10 @@ export function seenStorageKey(userId: string): string {
   return `qrdx:changelog-seen:${userId}`;
 }
 
-// Feature cards and announcements. Entries the person is done with (a
-// dismissed card, a closed announcement) are a list of slugs in
+// Announcements. Entries the person is done with (a closed announcement,
+// or a card the side column used to show) are a list of slugs in
 // user.settings.whatsNewDismissed, mirrored in localStorage.
 
-/** Cards show entries released in this many days. */
-export const FEATURE_CARD_DAYS = 60;
-/** Cards stacked in the sidebar at most. */
-export const FEATURE_CARD_LIMIT = 3;
 /** Dismissed entries an account remembers (the newest ones). */
 export const DISMISSED_LIMIT = 50;
 
@@ -156,27 +152,6 @@ export function addDays(day: string, days: number): string {
   const date = new Date(`${day}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
-}
-
-/**
- * The sidebar's cards: the newest entries from the last FEATURE_CARD_DAYS
- * that have a picture and weren't dismissed, at most FEATURE_CARD_LIMIT.
- */
-export function featureCards<
-  T extends Pick<ChangelogItem, "slug" | "date" | "version" | "image">,
->(
-  items: readonly T[],
-  { dismissed, today }: { dismissed: readonly string[]; today: string },
-): T[] {
-  const from = addDays(today, -FEATURE_CARD_DAYS);
-  const hidden = new Set(dismissed);
-  return sortChangelog(items)
-    .filter((item) => {
-      const day = toDay(item.date);
-      return Boolean(item.image) && day !== null && day >= from;
-    })
-    .filter((item) => !hidden.has(item.slug))
-    .slice(0, FEATURE_CARD_LIMIT);
 }
 
 /**
