@@ -20,8 +20,6 @@ import {
   CARD_ART,
   CARD_FRAME,
   CARD_TEXT,
-  CARD_TEXT_REVEAL,
-  CARD_TEXT_TOUCH_ONLY,
   MAKER_CARD,
   RAIL,
   RAIL_CARD,
@@ -32,12 +30,8 @@ import {
 } from "./card-layout";
 import type { CommunityTab } from "./community-views";
 
-/** The overview's rows, around them (the page uses it too). */
-export const OVERVIEW_ROWS =
-  "mx-6 space-y-12 px-4 py-10 sm:px-6 md:space-y-14 md:py-12";
-
-/** Around a gallery: rail to rail (the galleries use it too). */
-export const GALLERY_FRAME = "mx-6";
+/** Around a gallery: a row of the page's frame (the galleries use it too). */
+export const GALLERY_FRAME = "hc-row";
 
 /** A line of placeholder text: a faint bar, centred in the line's height. */
 const BAR = "bg-foreground/[0.06] rounded-sm";
@@ -45,22 +39,18 @@ const BAR = "bg-foreground/[0.06] rounded-sm";
 /** Cards in a gallery's placeholder grid: two full rows on a wide screen. */
 const GALLERY_CARDS = 6;
 
-/**
- * A card's shape: the design's box, then its caption's lines, hidden until
- * hover where the card's own caption is (CARD_TEXT_REVEAL), and one line
- * there (CARD_TEXT_TOUCH_ONLY).
- */
+/** A card's shape: the design's box, then its caption's two lines. */
 export function CardShape() {
   return (
     <div className={CARD_FRAME}>
       <div className="relative">
         <div className={CARD_ART} />
       </div>
-      <div className={cn(CARD_TEXT, CARD_TEXT_REVEAL)}>
+      <div className={CARD_TEXT}>
         <div className="flex h-5 items-center">
           <div className={cn(BAR, "h-3 w-2/5")} />
         </div>
-        <div className={cn("flex h-5 items-center", CARD_TEXT_TOUCH_ONLY)}>
+        <div className="flex h-5 items-center">
           <div className={cn(BAR, "h-2.5 w-1/4")} />
         </div>
       </div>
@@ -139,15 +129,17 @@ export function OverviewSkeleton() {
     { kind: "cards", count: 6 },
   ] as const;
   return (
-    <div className={OVERVIEW_ROWS}>
+    <div>
       <Status />
       {rows.map((row, index) => (
-        <section aria-hidden className="space-y-4" key={index}>
-          <div className="flex items-end justify-between gap-4">
-            <RowHeadingShape />
-          </div>
-          <div className="relative">
-            <RowCardsShape count={row.count} kind={row.kind} />
+        <section aria-hidden className="hc-row" key={index}>
+          <div className="hc-in">
+            <div className="qx-cm-row-head">
+              <RowHeadingShape />
+            </div>
+            <div className="qx-cm-rail-wrap relative">
+              <RowCardsShape count={row.count} kind={row.kind} />
+            </div>
           </div>
         </section>
       ))}

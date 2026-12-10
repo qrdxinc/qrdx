@@ -18,7 +18,6 @@ import {
   CARD_ART,
   CARD_FRAME,
   CARD_TEXT,
-  CARD_TEXT_REVEAL,
   RAIL,
   RAIL_CARD,
   RAIL_RANKED,
@@ -26,7 +25,6 @@ import {
 import {
   GALLERY_FRAME,
   GallerySkeleton,
-  OVERVIEW_ROWS,
   OverviewSkeleton,
   RowCardsShape,
   ViewSkeleton,
@@ -63,7 +61,8 @@ describe("a gallery's placeholder", () => {
     const markup = html(<GallerySkeleton view="frames" />);
     expect(count(markup, CARD_FRAME)).toBe(6);
     expect(count(markup, CARD_ART)).toBe(6);
-    expect(count(markup, `${CARD_TEXT} ${CARD_TEXT_REVEAL}`)).toBe(6);
+    // The captions are always shown now (no hover reveal): a card's text block.
+    expect(count(markup, CARD_TEXT)).toBe(6);
   });
 
   it("holds the same cards on Themes as on the other galleries", () => {
@@ -85,7 +84,8 @@ describe("a gallery's placeholder", () => {
 describe("the overview's placeholder", () => {
   it("is the overview's rows, ranked rows first, on the rows' rails", () => {
     const markup = html(<OverviewSkeleton />);
-    expect(markup.startsWith(`<div class="${OVERVIEW_ROWS}">`)).toBe(true);
+    // Each row is a row of the clean frame (.hc-row), as the page's are.
+    expect(count(markup, "hc-row")).toBe(3);
     expect(count(markup, RAIL)).toBe(3);
     expect(markup.split(RAIL_RANKED).length - 1).toBe(12);
     expect(count(markup, RAIL_CARD)).toBe(6);

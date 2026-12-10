@@ -52,6 +52,8 @@ export function PackageManagerTabs({
   return (
     <CodeBlockTabs
       className={cn("not-prose", className)}
+      // The docs' code tabs look (styles/clean-docs.css).
+      data-docs-codetabs=""
       defaultValue="pnpm"
       groupId="package-manager"
       persist

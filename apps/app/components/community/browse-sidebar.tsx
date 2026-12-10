@@ -27,11 +27,10 @@ import { GRID_GAPS } from "./card-layout";
 /** The galleries' card grid: the sidebar leaves room for three columns. */
 export const GALLERY_GRID = `grid ${GRID_GAPS} sm:grid-cols-2 xl:grid-cols-3`;
 
+// A row: Funnel Sans, the one in use on the grey with the blue bar at its
+// start (styles/clean-community.css .qx-cm-side-row).
 const ROW =
-  "flex w-full items-center justify-between gap-3 rounded-md px-3 py-1.5 text-start text-sm transition-colors";
-const ROW_ACTIVE = "bg-foreground/10 text-foreground";
-const ROW_IDLE =
-  "text-muted-foreground hover:bg-foreground/5 hover:text-foreground";
+  "qx-cm-side-row flex w-full items-center justify-between gap-3 text-start";
 
 interface RowProps {
   active: boolean;
@@ -42,26 +41,17 @@ interface RowProps {
   strong?: boolean;
 }
 
-function RowContent({ active, children, count }: RowProps) {
+function RowContent({ children, count }: RowProps) {
   return (
     <>
       <span className="min-w-0 truncate">{children}</span>
-      {count !== undefined && (
-        <span
-          className={cn(
-            "shrink-0 text-xs tabular-nums",
-            active ? "text-foreground/70" : "text-muted-foreground/60",
-          )}
-        >
-          {count}
-        </span>
-      )}
+      {count !== undefined && <span className="shrink-0">{count}</span>}
     </>
   );
 }
 
-const rowClass = ({ active, strong }: Pick<RowProps, "active" | "strong">) =>
-  cn(ROW, active ? ROW_ACTIVE : ROW_IDLE, (strong || active) && "font-medium");
+const rowClass = ({ strong }: Pick<RowProps, "strong">) =>
+  cn(ROW, strong && "font-medium");
 
 /** A sidebar row that links to a filtered view. */
 export function SidebarLink({ href, ...props }: RowProps & { href: string }) {
@@ -106,9 +96,7 @@ export function SidebarSection({
     <>
       <Separator className="my-3!" />
       <div className="px-3 py-1">
-        <span className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-          {title}
-        </span>
+        <span className="qx-cm-side-title">{title}</span>
       </div>
       <div className="space-y-0.5">{children}</div>
     </>

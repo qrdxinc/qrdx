@@ -1,8 +1,5 @@
 "use client";
 
-import { Close, Tick } from "@repo/design-system/components/icons";
-import { FinderTrace } from "@repo/design-system/components/loaders";
-import { cn } from "@repo/design-system/lib/utils";
 import { getQRAsSVGDataUri, handleImageLoad, type QRProps } from "qrdx";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -75,34 +72,21 @@ function useScanResults(tiles: CatalogTile[]) {
   return results;
 }
 
+/** A status as the clean look writes one: a small square and a word. */
 function ScanBadge({ status }: { status: Status }) {
   if (status === "checking") {
-    return (
-      <span className="text-fd-muted-foreground inline-flex items-center gap-1 text-[11px]">
-        <FinderTrace aria-hidden className="size-3" />
-        Checking
-      </span>
-    );
+    return <span className="dx-st">Checking</span>;
   }
   return (
     <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-1.5 py-px text-[11px] font-medium",
-        status === "scans"
-          ? "border-fd-border text-fd-foreground"
-          : "border-fd-foreground/40 text-fd-foreground",
-      )}
+      className="dx-st"
+      data-st={status === "scans" ? "ok" : "bad"}
       title={
         status === "scans"
           ? "Decoded with jsQR in your browser"
           : "jsQR could not read this tile in your browser"
       }
     >
-      {status === "scans" ? (
-        <Tick className="size-3" />
-      ) : (
-        <Close className="size-3" />
-      )}
       {status === "scans" ? "Scans" : "No read"}
     </span>
   );
@@ -128,55 +112,57 @@ export function QrCatalogView({
           ? `Checking ${checked + 1} of ${tiles.length} in your browser…`
           : `${scanned} of ${tiles.length} decoded with jsQR in your browser.`}
       </p>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-        {tiles.map((tile, index) => (
-          <li
-            className="bg-fd-card border-fd-border flex min-w-0 flex-col gap-2 rounded-xl border p-2"
-            data-catalog-tile={tile.id}
-            data-scan={results[tile.id] ?? "checking"}
-            key={tile.id}
-          >
-            {/* The code opens the playground with this one option set. */}
-            <a
-              aria-label={`Open ${tile.label} in the playground`}
-              className="grid aspect-square place-items-center overflow-hidden rounded-lg bg-white p-3 transition-shadow hover:ring-1 hover:ring-fd-foreground/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring"
-              href={hrefs[tile.id]}
+      <div className="dx-grid-w">
+        <ul className="dx-tiles grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
+          {tiles.map((tile, index) => (
+            <li
+              className="flex min-w-0 flex-col gap-2 p-2"
+              data-catalog-tile={tile.id}
+              data-scan={results[tile.id] ?? "checking"}
+              key={tile.id}
             >
-              {/* Decorative: the link's label names the option. */}
-              <img
-                alt=""
-                className="h-auto max-h-full max-w-full"
-                decoding="async"
-                loading={
-                  kind === "body" && index < FIRST_SCREEN ? "eager" : "lazy"
-                }
-                src={catalogTileSrc(tile)}
-                width={tileSize(kind)}
-              />
-            </a>
-            <div className="flex min-w-0 flex-col gap-1 px-1 pb-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-sm font-medium">
-                  {tile.label}
+              {/* The code opens the playground with this one option set. */}
+              <a
+                aria-label={`Open ${tile.label} in the playground`}
+                className="dx-tile-code grid aspect-square place-items-center overflow-hidden bg-white p-3"
+                href={hrefs[tile.id]}
+              >
+                {/* Decorative: the link's label names the option. */}
+                <img
+                  alt=""
+                  className="h-auto max-h-full max-w-full"
+                  decoding="async"
+                  loading={
+                    kind === "body" && index < FIRST_SCREEN ? "eager" : "lazy"
+                  }
+                  src={catalogTileSrc(tile)}
+                  width={tileSize(kind)}
+                />
+              </a>
+              <div className="flex min-w-0 flex-col gap-1 px-1 pb-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate text-sm font-medium">
+                    {tile.label}
+                  </span>
+                  <ScanBadge status={results[tile.id] ?? "checking"} />
+                </div>
+                <code className="text-fd-muted-foreground truncate font-mono text-[11px]">
+                  {tile.code}
+                </code>
+                <span className="text-fd-muted-foreground text-[11px]">
+                  {tile.category}
+                  {tile.note ? " · caution" : ""}
                 </span>
-                <ScanBadge status={results[tile.id] ?? "checking"} />
+                {tile.note && (
+                  <span className="text-fd-muted-foreground text-[11px] leading-snug">
+                    {tile.note}
+                  </span>
+                )}
               </div>
-              <code className="text-fd-muted-foreground truncate font-mono text-[11px]">
-                {tile.code}
-              </code>
-              <span className="text-fd-muted-foreground text-[11px]">
-                {tile.category}
-                {tile.note ? " · caution" : ""}
-              </span>
-              {tile.note && (
-                <span className="text-fd-muted-foreground text-[11px] leading-snug">
-                  {tile.note}
-                </span>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

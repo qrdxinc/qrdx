@@ -112,23 +112,22 @@ const tagWith = (html: string, attribute: string) =>
   html.match(new RegExp(`<[a-z]+ [^>]*${attribute}[^>]*>`))?.[0] ?? "";
 
 describe("community card stages", () => {
-  it("are light in both colour schemes, and stay put on hover", () => {
-    expect(STAGE).toContain("bg-zinc-100");
-    expect(STAGE).toContain("dark:bg-zinc-200");
+  // The clean look (styles/clean-community.css): the community pages are
+  // light only, and a card is a cell on the grey stage.
+  it("stand on the clean look's grey stage, and stay put on hover", () => {
+    expect(STAGE).toBe("qx-cm-stage");
     expect(CARD_ART).toContain(STAGE);
     // The box doesn't move (what stands on it does), and isn't muted grey
     expect(CARD_ART).not.toMatch(/group-hover:|bg-muted/);
     const html = renderIntl(ItemGrid({ cards: [card({})] }));
-    expect(tagWith(html, "data-stage")).toContain("bg-zinc-100");
+    expect(tagWith(html, "data-stage")).toContain("qx-cm-stage");
   });
 
-  it("keep room in a sideways row for a focused card's ring", () => {
-    // A row that scrolls sideways clips up and down too: the room above
-    // must hold the 3px ring, and be taken back so the row doesn't move.
-    expect(CARD_ART).toContain("group-has-[a:focus-visible]:ring-[3px]");
-    const room = RAIL.match(/(?:^| )pt-(\d+(?:\.\d+)?)(?: |$)/)?.[1];
-    expect(Number(room)).toBeGreaterThanOrEqual(1);
-    expect(RAIL.split(" ")).toContain(`-mt-${room}`);
+  it("draw a focused card's marks inside its stage, so a sideways row can't clip them", () => {
+    // The four corner marks are drawn inside the box (.qx-cm-art), not as a
+    // ring round it, so the row needs no room above its cards.
+    expect(CARD_ART).toContain("qx-cm-art");
+    expect(RAIL).not.toMatch(/(?:^| )(?:-mt|pt)-/);
   });
 });
 
@@ -186,10 +185,10 @@ describe("community card type labels", () => {
     // Pressable over the card's link, which covers the card: the caption
     // sits above it and lets clicks through everywhere but the buttons
     expect(like).toContain("pointer-events-auto");
-    const reveal = html.indexOf("group-hover:opacity-100");
+    const caption = html.indexOf("qx-cm-text");
     const captionTag = html.slice(
-      html.lastIndexOf("<div", reveal),
-      html.indexOf(">", reveal),
+      html.lastIndexOf("<div", caption),
+      html.indexOf(">", caption),
     );
     expect(captionTag).toContain("pointer-events-none relative z-20");
     // Never "save": they're bookmarks
@@ -361,7 +360,7 @@ describe("community card pictures", () => {
   });
 });
 
-describe("community card captions on hover", () => {
+describe("community card captions", () => {
   /** The class list of the caption: the element holding the card's name. */
   const captionClass = (html: string) => {
     const at = html.indexOf(">Harbour Blue<");
@@ -372,45 +371,29 @@ describe("community card captions on hover", () => {
     return html.slice(open + 12, html.indexOf('"', open + 12)).split(" ");
   };
 
-  it("wait out of sight where a pointer can hover, and keep their room", () => {
+  it("always show, on every device (no hover reveal)", () => {
     const classes = captionClass(renderIntl(ItemGrid({ cards: [card({})] })));
-    // Hidden only on mouse and trackpad devices: touch screens always show it
-    expect(classes).toContain(
-      "[@media(hover:hover)_and_(pointer:fine)]:opacity-0",
-    );
+    expect(classes).toContain("qx-cm-text");
     expect(
-      classes.some((c) => /^(hidden|invisible)$|:(hidden|invisible)$/.test(c)),
+      classes.some((c) => /opacity-0|sr-only|hidden|invisible/.test(c)),
     ).toBe(false);
   });
 
-  it("come back when the card is hovered or holds keyboard focus", () => {
-    const classes = captionClass(renderIntl(ItemGrid({ cards: [card({})] })));
-    expect(classes).toContain("group-hover:opacity-100");
-    // Its link's focus, or its like and bookmark buttons
-    expect(classes).toContain("group-has-[:focus-visible]:opacity-100");
-  });
-
-  it("are one line where a pointer can hover, the creator left to screen readers", () => {
+  it("show the creator's line too, to everyone", () => {
     const html = renderIntl(ItemGrid({ cards: [card({})] }));
     const at = html.indexOf("Ana Ruiz");
     expect(at).toBeGreaterThan(-1);
     // The creator's line: the nearest element above it that's a caption line
     const open = html.lastIndexOf('<div class="', at);
     const line = html.slice(open, html.indexOf(">", open));
-    expect(line).toContain("[@media(hover:hover)_and_(pointer:fine)]:sr-only");
-    // Never hidden from screen readers
-    expect(line).not.toMatch(/\b(hidden|invisible)\b|aria-hidden/);
+    expect(line).not.toMatch(/sr-only|\b(hidden|invisible)\b|aria-hidden/);
   });
 
-  it("let rows of cards sit as close as their columns where a pointer can hover", () => {
+  it("sit in grids of cells that share their hairlines, with no gaps", () => {
     for (const grid of [CARD_GRID, GALLERY_GRID]) {
       const classes = grid.split(" ");
-      expect(classes).toContain("gap-x-6");
-      // Touch screens show the whole caption, so their rows keep more room
-      expect(classes).toContain("gap-y-10");
-      expect(classes).toContain(
-        "[@media(hover:hover)_and_(pointer:fine)]:gap-y-6",
-      );
+      expect(classes).toContain("qx-cm-ruled");
+      expect(classes.some((c) => /(?:^|:)gap-/.test(c))).toBe(false);
     }
   });
 });

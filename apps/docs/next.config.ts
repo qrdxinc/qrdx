@@ -89,6 +89,28 @@ let nextConfig: NextConfig = {
   // As in the main app: the prerender workers keep less in memory without
   // source maps.
   enablePrerenderSourceMaps: false,
+  // fumadocs-ui and fumadocs-openapi draw their icons with lucide; the docs
+  // draw them with iconsax, as the rest of QRdx does. The loader points
+  // those two packages' lucide imports at lib/fumadocs-icons.tsx, and only
+  // theirs: the shadcn registry's components keep lucide, which is what
+  // people install. createMDX adds its own rules to these.
+  turbopack: {
+    resolveAlias: {
+      "@qrdx-docs/fumadocs-icons": "./lib/fumadocs-icons.tsx",
+    },
+    rules: {
+      "*.js": {
+        condition: {
+          all: [
+            "foreign",
+            { path: /(?:^|\/)node_modules\/fumadocs-(?:ui|openapi)\/dist\// },
+            { content: /["']lucide-react["']/ },
+          ],
+        },
+        loaders: ["./lib/fumadocs-icons-loader.cjs"],
+      },
+    },
+  },
   // Geist for the Open Graph images (@repo/design-system/og/brand reads the
   // fonts at runtime), as in the main app.
   outputFileTracingIncludes: {

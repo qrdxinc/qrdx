@@ -40,14 +40,17 @@ const schema = JSON.parse(
 const details = [...html.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)];
 
 describe("/ai/art FAQ (server HTML)", () => {
-  it("renders one closed <details> per question, one open at a time", () => {
+  it("renders one <details> per question, one open at a time, the first open", () => {
     expect(details.length).toBe(schema.mainEntity.length);
     expect(details.length).toBeGreaterThan(0);
-    for (const [, attributes] of details) {
-      expect(attributes).toContain('name="ai-art-faq"');
-      // The `open` attribute, not the `open:` class variant
-      expect(attributes).not.toMatch(/(^|\s)open(=|\s|$)/);
-    }
+    details.forEach(([, attributes], index) => {
+      // One group, so opening a question closes the one before.
+      expect(attributes).toContain('name="faq-qs"');
+      // The `open` attribute, not the `open:` class variant: the first
+      // question only, as on the marketing site's clean FAQ.
+      const open = /(^|\s)open(=|\s|$)/.test(attributes ?? "");
+      expect(open).toBe(index === 0);
+    });
   });
 
   it("has every answer in the HTML, matching the structured data", () => {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Header } from "@/components/header";
+import { AccountFrame } from "@/components/clean/account-frame";
 import { AppMessages } from "@/components/i18n/app-messages";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { ACCOUNT_FLOW_NAMESPACES } from "@/lib/i18n/playground";
@@ -13,15 +13,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function InviteLayout({ children }: { children: ReactNode }) {
+export default async function InviteLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const back = (await getAppTranslations("app.signIn.signInPage"))(
+    "backToQrdx",
+  );
   return (
     <AppMessages namespaces={ACCOUNT_FLOW_NAMESPACES}>
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <main className="flex flex-1 items-start justify-center px-4 py-12 md:py-20">
-          <div className="w-full max-w-md">{children}</div>
-        </main>
-      </div>
+      <AccountFrame back={back}>{children}</AccountFrame>
     </AppMessages>
   );
 }

@@ -2,11 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { AccountFrame } from "@/components/clean/account-frame";
 import type { SignInOptions } from "@/lib/auth/sign-in-options";
 import { SignInPanel } from "../components/sign-in-panel";
 import { type SocialSignIn, signInErrorMessage } from "./_lib/error-message";
 import type { SignInPageMode } from "./_lib/params";
-import { AuthFrame } from "./auth-frame";
 
 function Heading({
   className,
@@ -29,8 +29,8 @@ function Lead({
 }
 
 /**
- * The sign-in panel on a page: in the sign-in frame (auth-frame.tsx), with
- * a way back to the site.
+ * The sign-in panel on a page: in the account pages' clean frame
+ * (components/clean/account-frame.tsx), with the way back to the site.
  * Google, GitHub and the email code all land on `next` (already checked by
  * lib/safe-redirect on the server). `mode` "signup" shows it as the dialog's
  * sign-up (?mode=signup). `options` are the ways in the server offers for
@@ -57,7 +57,7 @@ export function SignInPage({
   const t = useTranslations("app.signIn.signInPage");
   const tErrors = useTranslations("auth.signInErrors");
   return (
-    <AuthFrame back={t("backToQrdx")} label={t("pageTitle")}>
+    <AccountFrame back={t("backToQrdx")}>
       <SignInPanel
         callbackURL={() => next}
         Description={Lead}
@@ -74,6 +74,6 @@ export function SignInPage({
         showMark={false}
         Title={Heading}
       />
-    </AuthFrame>
+    </AccountFrame>
   );
 }

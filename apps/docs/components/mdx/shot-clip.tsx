@@ -3,11 +3,13 @@
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
-// The player behind <Clip>: a short, silent, looping recording of the app.
-// Until it hydrates it shows the poster of the current theme (CSS-switched,
-// so no flash); then the video of that theme, loading only once it is near
-// the viewport and playing only while it is on screen. With reduced motion
-// nothing autoplays: the controls are there for whoever wants to press play.
+// The player behind <Clip>: a short, silent recording of the app. Until it
+// hydrates it shows the poster of the current theme (CSS-switched, so no
+// flash); then the video of that theme, loading only once it is near the
+// viewport. It plays once each time it comes into view and then holds its
+// last frame: nothing in the reading column loops forever (the motion
+// skill). With reduced motion nothing autoplays: the controls are there for
+// whoever wants to press play.
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
@@ -52,7 +54,8 @@ export function ClipPlayer({
   const theme = mounted && resolvedTheme === "dark" ? "dark" : "light";
   const sources = theme === "dark" ? dark : light;
 
-  // Play while on screen, pause when scrolled away; load nothing before. A
+  // Play once on screen (again from the start after it ended and was
+  // scrolled away), pause when scrolled away; load nothing before. A
   // callback ref, because the element remounts when the theme changes.
   const watch = useCallback(
     (video: HTMLVideoElement | null) => {
@@ -62,6 +65,7 @@ export function ClipPlayer({
           if (!entry) return;
           if (entry.isIntersecting) {
             if (video.preload === "none") video.preload = "auto";
+            if (video.ended) video.currentTime = 0;
             video.play().catch(() => undefined);
           } else {
             video.pause();
@@ -107,7 +111,6 @@ export function ClipPlayer({
       controls={reduced}
       height={height}
       key={theme}
-      loop
       muted
       playsInline
       poster={theme === "dark" ? poster.dark : poster.light}

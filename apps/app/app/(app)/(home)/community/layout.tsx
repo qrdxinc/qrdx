@@ -1,11 +1,8 @@
-import { appOrigin } from "@repo/config/origins";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Brush2 } from "iconsax-reactjs";
 import Link from "next/link";
 import { CommunityShell } from "@/components/community/community-shell";
 import { visibleTabs } from "@/components/community/community-views";
-import { fieldRows, qrModules } from "@/components/community/header-field";
-import { HeaderFieldArt } from "@/components/community/header-field-art";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
 import { hasCollections, hasKits, hasTemplates } from "@/lib/community/home";
 import {
@@ -13,7 +10,6 @@ import {
   COMMUNITY_LICENSE_URL,
 } from "@/lib/community/licence";
 import { MIN_GATE_SCORE } from "@/lib/community/scan-samples";
-import { logError } from "@/lib/log-error";
 import { playgroundHref } from "@/lib/playground-links";
 
 // Every community page. The tabbed views (the overview, "All" and the
@@ -26,31 +22,6 @@ import { playgroundHref } from "@/lib/playground-links";
 // community page it was opened from (see @modal/(.)new). A direct visit to
 // /community/new still gets the full page.
 
-/** The header's ASCII field, for the community's own address. */
-let field: Promise<string[]> | null = null;
-let fieldFor = "";
-
-/**
- * The field's rows, built once per address. A field that can't be built is
- * logged and left out (it's decoration), and tried again next time.
- */
-function communityField(): Promise<string[]> {
-  const url = new URL("/community", appOrigin()).toString();
-  if (!field || fieldFor !== url) {
-    fieldFor = url;
-    field = qrModules(url)
-      .then((modules) => fieldRows(modules))
-      .catch((error: unknown) => {
-        field = null;
-        logError(error instanceof Error ? error : new Error(String(error)), {
-          where: "community header field",
-        });
-        return [];
-      });
-  }
-  return field;
-}
-
 export default async function CommunityLayout({
   children,
   modal,
@@ -59,11 +30,10 @@ export default async function CommunityLayout({
   modal: React.ReactNode;
 }) {
   await readsDatabaseWhileRendering();
-  const [collections, templates, kits, rows] = await Promise.all([
+  const [collections, templates, kits] = await Promise.all([
     hasCollections(),
     hasTemplates(),
     hasKits(),
-    communityField(),
   ]);
 
   return (
@@ -73,36 +43,32 @@ export default async function CommunityLayout({
           // Side by side from 390px; on a narrower phone "Make your own"
           // doesn't fit half the row, so the buttons stack.
           <div className="grid shrink-0 gap-2 min-[24.375rem]:grid-cols-2 sm:flex">
-            <Button asChild className="h-10 rounded-full px-3 sm:px-4">
+            <Button asChild className="px-3 sm:px-4">
               <Link href={playgroundHref({ tab: "design" })}>
                 <Brush2 aria-hidden />
                 Make your own
               </Link>
             </Button>
-            <Button
-              asChild
-              className="h-10 rounded-full px-3 sm:px-4"
-              variant="outline"
-            >
+            <Button asChild className="px-3 sm:px-4" variant="outline">
               <Link href="/community/new">Make a collection</Link>
             </Button>
           </div>
         }
-        field={rows.length > 0 && <HeaderFieldArt rows={rows} />}
         footer={
-          <p className="text-muted-foreground mx-6 border-t px-4 py-6 text-xs sm:px-6">
-            Everything here is free under{" "}
-            <a
-              className="hover:text-foreground underline underline-offset-2"
-              href={COMMUNITY_LICENSE_URL}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {COMMUNITY_LICENSE_NAME}
-            </a>
-            : use it for anything, no credit needed. New items must scan Great (
-            {MIN_GATE_SCORE}+) to be published.
-          </p>
+          <div className="hc-row">
+            <p className="hc-in qx-cm-licence">
+              Everything here is free under{" "}
+              <a
+                href={COMMUNITY_LICENSE_URL}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {COMMUNITY_LICENSE_NAME}
+              </a>
+              : use it for anything, no credit needed. New items must scan Great
+              ({MIN_GATE_SCORE}+) to be published.
+            </p>
+          </div>
         }
         tabs={visibleTabs({ collections, templates, kits })}
       >

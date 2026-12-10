@@ -22,7 +22,8 @@ import {
 // Code blocks never put the copy button over the code: a block has a header
 // (its title, or its language when it has none) that holds the button, and
 // in a tab group the button sits at the end of the tab row and copies the
-// tab that is open.
+// tab that is open. The button is the docs' own square icon button (the
+// clean look, styles/clean-docs.css .dx-copy) in place of fumadocs'.
 
 const InCodeTabs = createContext(false);
 
@@ -87,6 +88,33 @@ const LANGUAGE_LABEL: Record<string, string> = {
   nginx: "nginx",
 };
 
+/**
+ * fumadocs' block calls this with its copy button as the children when the
+ * block may be copied; the docs' button takes its place.
+ */
+function copyActions({
+  className,
+  children,
+}: {
+  className?: string;
+  children?: unknown;
+}) {
+  return (
+    <div className={cn("empty:hidden", className)}>
+      {children ? <CopyCode from="block" /> : null}
+    </div>
+  );
+}
+
+/**
+ * fumadocs' CodeBlock with the docs' copy button, for blocks built outside
+ * MDX (the registry's highlighted code): a server component can't hand the
+ * block its Actions function, so it renders this instead.
+ */
+export function DocsCodeBlock(props: ComponentProps<typeof CodeBlock>) {
+  return <CodeBlock {...props} Actions={copyActions} />;
+}
+
 /** The `pre` of every code block (mdx-components.tsx). */
 export function DocsPre({
   children,
@@ -100,6 +128,7 @@ export function DocsPre({
   return (
     <CodeBlock
       {...props}
+      Actions={copyActions}
       // In a tab group the tab row is the header.
       allowCopy={inTabs ? false : props.allowCopy}
       className={cn(
@@ -132,29 +161,35 @@ export function DocsCodeBlockTabsList({
   ...props
 }: ComponentProps<typeof CodeBlockTabsList>) {
   return (
-    <div className="flex items-center border-b pe-1.5">
+    <div className="dx-codetabs-bar flex items-center">
       <CodeBlockTabsList
         {...props}
         className={cn("min-w-0 flex-1", className)}
       />
-      <CopyOpenTab />
+      <CopyCode from="open-tab" />
     </div>
   );
 }
 
-function CopyOpenTab() {
+/**
+ * Copies a block's code without the parts marked not to copy, as fumadocs'
+ * own button does: the block it sits in, or in a tab group the open tab.
+ */
+function CopyCode({ from }: { from: "block" | "open-tab" }) {
   const t = useTranslations("docs.shell.code");
   const ref = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [checked, setChecked] = useState(false);
 
   const copy = async () => {
-    const group = ref.current?.closest("[data-docs-codetabs]");
-    const pre = group?.querySelector(
-      '[role="tabpanel"][data-state="active"] pre',
-    );
+    const button = ref.current;
+    const pre =
+      from === "open-tab"
+        ? button
+            ?.closest("[data-docs-codetabs]")
+            ?.querySelector('[role="tabpanel"][data-state="active"] pre')
+        : button?.closest("figure")?.querySelector("pre");
     if (!pre) return;
-    // As fumadocs' own button: without the parts marked not to copy.
     const clone = pre.cloneNode(true) as HTMLElement;
     for (const node of clone.querySelectorAll(".nd-copy-ignore")) {
       node.replaceWith("\n");
@@ -168,7 +203,8 @@ function CopyOpenTab() {
   return (
     <button
       aria-live="polite"
-      className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring [&_svg]:size-4"
+      className="dx-copy"
+      data-checked={checked || undefined}
       onClick={copy}
       ref={ref}
       type="button"

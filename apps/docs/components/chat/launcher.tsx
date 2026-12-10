@@ -2,22 +2,23 @@
 
 import { Bot } from "@repo/design-system/components/icons";
 import { cn } from "@repo/design-system/lib/utils";
-import { buttonVariants } from "fumadocs-ui/components/ui/button";
-import {
-  FullSearchTrigger,
-  type FullSearchTriggerProps,
-  SearchTrigger,
-  type SearchTriggerProps,
+import { useSearchContext } from "fumadocs-ui/contexts/search";
+import type {
+  FullSearchTriggerProps,
+  SearchTriggerProps,
 } from "fumadocs-ui/layouts/shared/slots/search-trigger";
+import { SearchNormal1 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { type ComponentProps, useEffect, useState } from "react";
 import { useDocsChat } from "./provider";
 
-// The Ask AI entry points, where fumadocs puts its search: a quiet button
-// beside the search box in the header on wide screens (the Dashboard button
-// stays the only filled one) and an icon beside the search icon in the
-// phone header. Both go through the layout's searchTrigger slot
-// (components/chat/layout.tsx), which keeps fumadocs' own triggers.
+// The search and Ask AI entry points, where fumadocs puts its search (the
+// layout's searchTrigger slot, components/chat/layout.tsx): in the header a
+// square search box with its ⌘K hint and a secondary ASK AI button beside
+// it (Dashboard stays the only filled button), and in the phone header a
+// search icon and Ask AI's icon. The search parts are fumadocs' own
+// triggers redrawn in the clean look (iconsax, no pills); they open the
+// same dialog through the same search context.
 
 /** "⌘I" on Mac, "Ctrl I" elsewhere, decided in the browser. */
 function useShortcutLabel(): string {
@@ -33,7 +34,7 @@ function useShortcutLabel(): string {
 export function AskAiHeaderButton({
   className,
   ...props
-}: React.ComponentProps<"button">) {
+}: ComponentProps<"button">) {
   const { enabled, open, setOpen } = useDocsChat();
   const t = useTranslations("docs.chat");
   const shortcut = useShortcutLabel();
@@ -46,14 +47,11 @@ export function AskAiHeaderButton({
       title={`${t("open")} (${shortcut})`}
       type="button"
       {...props}
-      className={cn(
-        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border bg-fd-secondary/50 px-3 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring data-[state=open]:bg-fd-accent data-[state=open]:text-fd-accent-foreground",
-        className,
-      )}
+      className={cn("hc-b sec sm dx-ask", className)}
       data-state={open ? "open" : "closed"}
       onClick={() => setOpen(!open)}
     >
-      <Bot className="size-4 text-fd-primary" size={16} />
+      <Bot aria-hidden className="hc-ix" size={15} />
       {t("open")}
     </button>
   );
@@ -63,7 +61,7 @@ export function AskAiHeaderButton({
 export function AskAiIconTrigger({
   className,
   ...props
-}: React.ComponentProps<"button">) {
+}: ComponentProps<"button">) {
   const { enabled, open, setOpen } = useDocsChat();
   const t = useTranslations("docs.chat");
   if (!enabled) return null;
@@ -74,43 +72,92 @@ export function AskAiIconTrigger({
       data-ask-ai=""
       type="button"
       {...props}
-      className={cn(
-        buttonVariants({ size: "icon-sm", variant: "ghost" }),
-        className,
-      )}
+      className={cn("dx-iconb", className)}
+      data-state={open ? "open" : "closed"}
       onClick={() => setOpen(!open)}
     >
-      <Bot className="size-4" size={16} />
+      <Bot aria-hidden size={18} />
+    </button>
+  );
+}
+
+/** The header's search box: fumadocs' FullSearchTrigger in the clean look. */
+function SearchBox({
+  hideIfDisabled,
+  className,
+  ...props
+}: FullSearchTriggerProps) {
+  const { enabled, hotKey, setOpenSearch } = useSearchContext();
+  const t = useTranslations("docs.shell.notFound");
+  if (hideIfDisabled && !enabled) return null;
+  return (
+    <button
+      data-search-full=""
+      type="button"
+      {...props}
+      className={cn("dx-search", className)}
+      onClick={() => setOpenSearch(true)}
+    >
+      <SearchNormal1 aria-hidden className="hc-ix" />
+      <span className="dx-search-text">{t("search")}</span>
+      <span className="dx-kbds">
+        {hotKey.map((key, i) => (
+          <kbd key={i}>{key.display}</kbd>
+        ))}
+      </span>
+    </button>
+  );
+}
+
+/** The phone header's search icon: fumadocs' SearchTrigger in the clean look. */
+function SearchIcon({
+  hideIfDisabled,
+  className,
+  // fumadocs' button look, which the clean icon button replaces.
+  size: _size,
+  color: _color,
+  variant: _variant,
+  ...props
+}: SearchTriggerProps) {
+  const { enabled, setOpenSearch } = useSearchContext();
+  const t = useTranslations("docs.shell.notFound");
+  if (hideIfDisabled && !enabled) return null;
+  return (
+    <button
+      aria-label={t("search")}
+      data-search=""
+      type="button"
+      {...props}
+      className={cn("dx-iconb", className)}
+      onClick={() => setOpenSearch(true)}
+    >
+      <SearchNormal1 aria-hidden />
     </button>
   );
 }
 
 /**
- * fumadocs' header search box with the Ask AI button beside it. The header
- * hands the box its width classes; they go on the pair, and the box keeps
- * its own look.
+ * The header's search box with the Ask AI button beside it. The header
+ * hands the box its width classes; they go on the pair.
  */
 export function SearchAndAskFull({
   className,
   ...props
 }: FullSearchTriggerProps) {
   return (
-    <div className={cn("flex items-center gap-2", className, "ps-0")}>
-      <FullSearchTrigger
-        {...props}
-        className="min-w-0 flex-1 rounded-xl ps-2.5"
-      />
+    <div className={cn("dx-searchrow", className)}>
+      <SearchBox {...props} />
       <AskAiHeaderButton />
     </div>
   );
 }
 
-/** fumadocs' phone header search icon with the Ask AI icon beside it. */
-export function SearchAndAskSmall(props: SearchTriggerProps) {
+/** The phone header's search icon with the Ask AI icon beside it. */
+export function SearchAndAskSmall({ className, ...props }: SearchTriggerProps) {
   return (
     <>
-      <SearchTrigger {...props} />
-      <AskAiIconTrigger className="p-2" />
+      <SearchIcon {...props} className={className} />
+      <AskAiIconTrigger className={className} />
     </>
   );
 }

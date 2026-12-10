@@ -3,10 +3,10 @@ import Link from "fumadocs-core/link";
 import { ArrowRight2, Code, ExportSquare } from "iconsax-reactjs";
 import { REGISTRY_URL } from "./registry-data";
 
-/** Small links under a component page title. */
+/** Small links under a component page title: hairline chips in sentence case. */
 export function ComponentLinks({ name }: { name: string }) {
   return (
-    <div className="not-prose flex flex-wrap items-center gap-2">
+    <div className="not-prose dx-chips flex flex-wrap items-center gap-2">
       <Badge asChild variant="outline">
         <Link href="/docs/api-reference">
           qrdx library

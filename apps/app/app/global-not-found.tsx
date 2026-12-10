@@ -18,7 +18,7 @@ export const viewport = rootViewport;
 
 export default function GlobalNotFound() {
   return (
-    <RootDocument>
+    <RootDocument lightOnly>
       <NotFoundScreen />
     </RootDocument>
   );

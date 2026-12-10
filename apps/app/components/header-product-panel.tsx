@@ -429,9 +429,14 @@ export default function ProductPanel({
   };
 
   return (
-    <div className="flex flex-col gap-3 p-3 [--accent-dot:var(--color-primary)]">
+    <div
+      className={cn(
+        styles.products,
+        "flex flex-col gap-3 p-3 [--accent-dot:var(--color-primary)]",
+      )}
+    >
       {tall.length > 0 && (
-        <ul className={cn("grid gap-3", COLUMNS[tall.length])}>
+        <ul className={cn(styles.cardRow, "grid gap-3", COLUMNS[tall.length])}>
           {tall.map((link) => (
             <li
               key={link.href}
@@ -457,7 +462,7 @@ export default function ProductPanel({
         </ul>
       )}
       {short.length > 0 && (
-        <ul className={cn("grid gap-3", COLUMNS[short.length])}>
+        <ul className={cn(styles.cardRow, "grid gap-3", COLUMNS[short.length])}>
           {short.map((link) => (
             <li
               key={link.href}

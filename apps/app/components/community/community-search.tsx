@@ -17,7 +17,7 @@ export function CommunitySearch({
 }) {
   const t = useTranslations("community.search");
   return (
-    <search className={cn("w-full", className)}>
+    <search className={cn("qx-cm-search w-full", className)}>
       <form action="/community/all" className="relative" method="get">
         <SearchNormal1
           aria-hidden
@@ -28,7 +28,7 @@ export function CommunitySearch({
           autoComplete="off"
           // A narrow phone fits the hint at a size smaller than what's typed
           // (16px, so iOS doesn't zoom), and a long one ends in "…"
-          className="h-10 rounded-full ps-10 text-ellipsis placeholder:text-sm"
+          className="h-10 ps-10 text-ellipsis placeholder:text-sm"
           defaultValue={defaultValue}
           enterKeyHint="search"
           key={defaultValue}

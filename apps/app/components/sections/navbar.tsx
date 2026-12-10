@@ -1,13 +1,14 @@
 "use client";
 
+import { GITHUB_REPO_URL } from "@repo/config";
 import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
-import { QrdxLogoAnimation } from "@repo/design-system/components/brand/qrdx-logo-animation";
-import { Close } from "@repo/design-system/components/icons";
+import { Close, GithubLogo } from "@repo/design-system/components/icons";
 import { cn } from "@repo/design-system/lib/utils";
 import { HamburgerMenu } from "iconsax-reactjs";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
+import { useGithubStars } from "@/components/github-stars";
 import {
   HeaderAccountLinks,
   HeaderSignInRow,
@@ -16,40 +17,52 @@ import { HeaderMobileNav } from "@/components/header-mobile-nav";
 import { HeaderNav } from "@/components/header-nav";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { LANDING_PATH } from "@/lib/home-path";
-import styles from "./navbar.module.css";
+import { formatCompactNumber } from "@/utils/format";
 
-/** Where the desktop menus take over from the mobile one (Tailwind `lg`). */
-const DESKTOP = "(min-width: 64rem)";
+/**
+ * Where the desktop menus take over from the menu button (the clean kit's
+ * breakpoint: four menus, Pricing, the stars and two buttons need 1101 px).
+ */
+const DESKTOP = "(min-width: 1101px)";
 
-function useScrolled() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      setScrolled(window.scrollY > 8);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-  return scrolled;
+/**
+ * The repository's star count beside the account buttons, as the marketing
+ * site's header has it: the GitHub mark and "46", no star glyph (the link's
+ * name says what the number counts). The count arrives after mount, so its
+ * place is held from the first paint.
+ */
+function HeaderStars() {
+  const t = useTranslations("nav.github");
+  const { data: stars = 0 } = useGithubStars();
+  const label = stars > 0 ? formatCompactNumber(stars) : null;
+  return (
+    <a
+      href={GITHUB_REPO_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="hc-stars"
+      aria-label={
+        label ? t("starOnGithubCount", { count: label }) : t("starOnGithub")
+      }
+    >
+      <GithubLogo aria-hidden />
+      <span aria-hidden className="inline-block min-w-[2ch] tabular-nums">
+        {label}
+      </span>
+    </a>
+  );
 }
 
 /**
- * The marketing pages' header: 56 px and sticky, as wide as the page frame.
- * Logo left, the menus centred, the account actions right. On phones a menu
- * button opens every destination in a panel under the bar.
+ * The public pages' header, the marketing site's (styles/clean.css .hc-top):
+ * 64 px (60 on phones), sticky, white glass with its hairline, a row as wide
+ * as the window with the page's 1312 px column inside. Logo left, the menus
+ * and Pricing in the middle, the GitHub stars and the account actions right.
+ * Below 1101 px a menu button opens every destination in a sheet under the
+ * bar.
  */
 export function Navbar() {
   const t = useTranslations("nav");
-  const scrolled = useScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const menuId = useId();
@@ -84,65 +97,45 @@ export function Navbar() {
   const close = () => setMenuOpen(false);
 
   return (
-    // z-30 over the page; with the menu open, over page-level layers too
-    // (the cookie banner is z-50).
+    // Over the page; with the menu open, over page-level layers too (the
+    // cookie banner is z-50).
     <header
-      className={cn(
-        "sticky top-0 h-[56px] w-full",
-        menuOpen ? "z-[60]" : "z-30",
-      )}
+      className={cn("hc-top hc-row w-full", menuOpen ? "z-[60]" : "z-40")}
     >
-      <div
-        aria-hidden
-        className={cn(styles.strip, "absolute inset-0")}
-        data-shown={scrolled || menuOpen ? "" : undefined}
-        data-solid={menuOpen ? "" : undefined}
-      />
-      <div className="relative h-full px-10">
-        <div className="relative grid h-full grid-cols-[1fr_auto] items-center gap-3 lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
-          {/* The home page, the same for signed-in visitors. English only. */}
-          <LocaleLink
-            href={LANDING_PATH}
-            onClick={close}
-            className="flex w-fit items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      <div className="hc-in">
+        {/* The home page, the same for signed-in visitors. English only. */}
+        <LocaleLink href={LANDING_PATH} onClick={close} className="hc-brand">
+          <QrdxLogo className="fill-current" />
+          QRdx
+        </LocaleLink>
+
+        <HeaderNav className="mx-auto hidden min-[1101px]:flex" />
+
+        <div className="hc-tr">
+          <HeaderStars />
+          <HeaderAccountLinks />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            className="hc-menu"
           >
-            <QrdxLogo className="block size-5 fill-secondary-foreground lg:hidden" />
-            <QrdxLogoAnimation size={24} className="hidden lg:block" />
-            <span className="text-lg font-semibold tracking-tight text-secondary-foreground">
-              QRdx
-            </span>
-          </LocaleLink>
-
-          <HeaderNav className="hidden lg:flex" />
-
-          <div className="flex items-center justify-end gap-2">
-            <HeaderAccountLinks />
-            <button
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
-              aria-expanded={menuOpen}
-              aria-controls={menuId}
-              className="-me-1.5 grid size-9 place-items-center rounded-full text-foreground/70 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
-            >
-              {menuOpen ? (
-                <Close aria-hidden className="size-5" />
-              ) : (
-                <HamburgerMenu aria-hidden className="size-5" />
-              )}
-            </button>
-          </div>
+            {menuOpen ? (
+              <Close aria-hidden className="size-5" />
+            ) : (
+              <HamburgerMenu aria-hidden className="size-5" />
+            )}
+          </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div
-          id={menuId}
-          className="fixed inset-x-0 top-[56px] bottom-0 overflow-y-auto overscroll-contain bg-background lg:hidden"
-        >
+        <div id={menuId} className="hc-sheet">
           <HeaderMobileNav
             onNavigate={close}
-            className="px-10 pt-2 pb-10"
+            className="px-5 pt-2 pb-10 md:px-8"
             footer={<HeaderSignInRow onNavigate={close} className="mt-6" />}
           />
         </div>

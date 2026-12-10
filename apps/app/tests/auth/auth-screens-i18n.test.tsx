@@ -14,6 +14,12 @@ import { SIGN_IN_NAMESPACES } from "@/lib/i18n/playground";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 
+// next/font only works inside Next; the account pages' frame loads the clean faces.
+vi.mock(
+  "@repo/design-system/lib/clean-fonts",
+  () => import("../support/clean-fonts"),
+);
+
 vi.mock("@repo/auth/server", () => ({
   auth: { api: { getSession: async () => null } },
 }));
