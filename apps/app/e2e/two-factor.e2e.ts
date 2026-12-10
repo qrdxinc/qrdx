@@ -282,20 +282,29 @@ async function clickButton(page: Page, name: string) {
   if (!ok) throw new Error(`No button "${name}"`);
 }
 
-/** A button inside the open dialog (the page behind can have the same name). */
+/**
+ * A button inside the open dialog (the page behind can have the same name),
+ * once it's there and enabled.
+ */
 async function clickInDialog(page: Page, name: string) {
-  const ok = await page.evaluate((n: string) => {
-    const dialog = document.querySelector(
-      '[role="dialog"], [role="alertdialog"]',
-    );
-    const button = [...(dialog?.querySelectorAll("button") ?? [])].find(
-      (b) => b.textContent?.trim() === n,
-    );
-    if (!button) return false;
-    window.__e2e.click(button);
-    return true;
-  }, name);
-  if (!ok) throw new Error(`No dialog button "${name}"`);
+  await page
+    .waitFor(
+      (n: string) => {
+        const dialog = document.querySelector(
+          '[role="dialog"], [role="alertdialog"]',
+        );
+        const button = [...(dialog?.querySelectorAll("button") ?? [])].find(
+          (b) => b.textContent?.trim() === n && !b.disabled,
+        );
+        if (!button) return false;
+        window.__e2e.click(button);
+        return true;
+      },
+      { args: [name] as never[] },
+    )
+    .catch(() => {
+      throw new Error(`No dialog button "${name}"`);
+    });
 }
 
 async function fill(page: Page, label: string, value: string) {
