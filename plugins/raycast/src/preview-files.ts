@@ -5,17 +5,14 @@
  * plainly, so the previews in Detail views are files rather than data URIs.
  */
 
-import { execFile, execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { promisify } from "node:util";
 import { environment } from "@raycast/api";
 import { version as QRDX_VERSION } from "qrdx/package.json";
 import { artworkSize, buildSVGString, getSVGDataURI, type QRRenderProps, squareSVG } from "./qr-engine";
-
-const execFileAsync = promisify(execFile);
+import { sips, sipsSync } from "./sips";
 
 /**
  * A cache folder in the support folder, one per qrdx version, preview size
@@ -46,11 +43,6 @@ export function codeSVG(props: QRRenderProps, pixels: number): string {
   return squareSVG(buildSVGString(props), artworkSize(props), pixels);
 }
 
-/** The sips call that draws `svgPath` as a `pixels`-wide square PNG. */
-function sipsArgs(svgPath: string, pngPath: string, pixels: number): string[] {
-  return ["-s", "format", "png", svgPath, "--out", pngPath, "--resampleHeightWidth", String(pixels), String(pixels)];
-}
-
 /**
  * Temporary files next to `pngPath`. Their names start with a dot, so they
  * never look like a preview. The PNG is drawn under a temporary name and
@@ -66,9 +58,7 @@ export function drawPNGSync(svg: string, pngPath: string, pixels: number) {
   const temp = tempPaths(pngPath);
   writeFileSync(temp.svg, `<?xml version="1.0" encoding="UTF-8"?>\n${svg}`);
   try {
-    execFileSync("sips", sipsArgs(temp.svg, temp.png, pixels), {
-      stdio: "pipe",
-    });
+    sipsSync(temp.svg, temp.png, pixels);
     renameSync(temp.png, pngPath);
   } finally {
     rmSync(temp.svg, { force: true });
@@ -81,7 +71,7 @@ export async function drawPNG(svg: string, pngPath: string, pixels: number) {
   const temp = tempPaths(pngPath);
   writeFileSync(temp.svg, `<?xml version="1.0" encoding="UTF-8"?>\n${svg}`);
   try {
-    await execFileAsync("sips", sipsArgs(temp.svg, temp.png, pixels));
+    await sips(temp.svg, temp.png, pixels);
     renameSync(temp.png, pngPath);
   } finally {
     rmSync(temp.svg, { force: true });
