@@ -2311,10 +2311,13 @@ async function testCookieBannerOverlays(page: Page) {
   await page.evaluate(
     `() => { localStorage.removeItem("c15t"); return true; }`,
   );
-  await page.goto(`${BASE_URL}/playground?tab=design`, { wait: 4000 });
+  // The Colors pane: its four color pickers open popovers near the banner.
+  await page.goto(`${BASE_URL}/playground?tab=design&section=colors`, {
+    wait: 4000,
+  });
   await install(page);
   await page.waitFor(
-    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!__e2e.byRole("tab", "style"); }`,
+    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!__e2e.byRole("tab", "colors"); }`,
     { timeout: 30_000 },
   );
   const result = (await page.evaluate(`async () => {
