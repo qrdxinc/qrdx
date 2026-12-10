@@ -1882,6 +1882,24 @@ a.dx-card:focus-visible {
   width: 11px;
   height: 11px;
 }
+/* the playground's response codes, a tab each (201, 400, 401 …): every tab keeps its width (buttons get
+   min-width: 0 upstream, which ran the codes together into one string of digits), and the row wraps under
+   "Response" when they don't fit, rather than scrolling sideways with its scrollbar hidden */
+[role="dialog"] div:has(> [role="tablist"].overflow-x-auto) {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 40px;
+  row-gap: 6px;
+  padding-block: 6px;
+}
+[role="dialog"] [role="tablist"].overflow-x-auto {
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow: visible;
+}
+[role="dialog"] [role="tablist"].overflow-x-auto > [role="tab"] {
+  flex-shrink: 0;
+}
 /* panels, selects and inputs: hairlines, square, Funnel Sans */
 #nd-page[data-full="true"] :is(input, select, textarea),
 [role="dialog"] :is(input:not([type="checkbox"]), textarea) {
