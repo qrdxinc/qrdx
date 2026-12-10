@@ -1024,12 +1024,12 @@
     background: var(--qa-hov);
   }
 }
-/* A code's thumbnail: the code on its own background in a hairline square, its quiet zone kept. */
+/* A code's thumbnail (56 px, as the lists had it): the code on its own background in a hairline square. */
 .qa-thumb {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   flex: none;
-  padding: 3px;
+  padding: 4px;
   border: 1px solid var(--hc-line);
   background: var(--hc-bg);
 }
