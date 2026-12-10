@@ -45,6 +45,13 @@
 .qs .qa-sec > .qs-flush {
   padding-inline: 0;
 }
+/* Right under the label row, a flush part starts on its hairline: no gap. */
+.qs .qa-sec > .qa-sec-h:has(+ .qs-flush) {
+  margin-bottom: 0;
+}
+.qs .qa-sec > .qa-sec-h + .qs-flush {
+  margin-top: 0;
+}
 @media (max-width: 639px) {
   .qs .qa-sec > .qa-sec-h {
     padding: 16px 16px 14px;
@@ -79,6 +86,15 @@
 .qs .qs-row-d {
   font: 400 13px / 19.5px var(--hc-sans);
   color: var(--hc-mute);
+}
+/* A link-styled button inside a sentence: the sentence's face, underlined, not a mono button. */
+.qs [data-slot="button"][data-variant="link"] {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--hc-ink);
 }
 /* Small print under a control. */
 .qs .qs-help {
@@ -136,6 +152,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   border-top: 1px solid var(--hc-line);
+}
+/* Among ruled rows the strip's own top hairline (edge to edge) replaces the row's above it. */
+.qs .qs-rows > :has(+ .qs-stats) {
+  border-bottom-width: 0;
 }
 .qs-stat {
   display: flex;
@@ -255,7 +275,6 @@
 .qs-themes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--hc-line);
 }
 .qs-theme {
   position: relative;
@@ -289,6 +308,7 @@
   }
 }
 .qs-theme-pic {
+  position: relative;
   display: block;
   overflow: hidden;
   margin-bottom: 12px;
@@ -310,11 +330,14 @@
 .qs-theme[data-on] .qs-theme-name {
   color: var(--qa-blue2);
 }
-/* The chosen one's mark: a blue square with a tick. */
+/* The chosen one's mark: a blue square with a tick in the drawing's top corner. */
 .qs-theme-tick {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
   display: inline-flex;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   align-items: center;
   justify-content: center;
   background: var(--hc-blue);

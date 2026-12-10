@@ -257,7 +257,7 @@ export function WorkspaceNotifications({
       <div>
         <section
           aria-labelledby={`email-${workspace.organizationId ?? "me"}`}
-          className="pt-5"
+          className="pt-1"
         >
           <div className="mb-2 flex items-center gap-2">
             <Mail aria-hidden className="text-muted-foreground size-4" />

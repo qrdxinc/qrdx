@@ -59,15 +59,17 @@ export function AppearanceForm() {
               >
                 {/* Theme preview: a drawing of the app, side column first,
                     so it mirrors right to left like the app */}
-                <span className="qs-theme-pic rtl:-scale-x-100">
-                  <Icon />
-                </span>
-                <span className="qs-theme-name">
+                <span className="qs-theme-pic">
+                  <span className="block size-full rtl:-scale-x-100">
+                    <Icon />
+                  </span>
                   {isSelected && (
                     <span aria-hidden className="qs-theme-tick">
                       <Tick />
                     </span>
                   )}
+                </span>
+                <span className="qs-theme-name">
                   {t(`themes.${themeOption.id}.name`)}
                 </span>
                 <span className="qs-theme-desc hidden sm:block">
