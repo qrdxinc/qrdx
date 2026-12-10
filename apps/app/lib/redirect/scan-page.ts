@@ -65,7 +65,9 @@ const tokens = Object.entries(SCAN_PAGE_TOKENS)
 /**
  * The rules, scoped to .qs (the HTML pages' <body>, the hosted page notice's
  * root). The faces come from next/font's variables where the page has them
- * (the hosted page notice), else from scanPageFonts.
+ * (the hosted page notice), else from scanPageFonts. Buttons in scripts the
+ * mono face doesn't draw take the sans face without tracking: spacing out
+ * Arabic or Devanagari letters breaks how they join.
  */
 export const SCAN_PAGE_CSS = `.qs{${tokens};--disp:var(--font-funnel-display,"Funnel Display"),var(--font-funnel-sans,"Funnel Sans"),ui-sans-serif,system-ui,sans-serif;--sans:var(--font-funnel-sans,"Funnel Sans"),ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:var(--font-fragment-mono,"Fragment Mono"),ui-monospace,SFMono-Regular,Menlo,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);color-scheme:light;margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .qs *,.qs *::before,.qs *::after{box-sizing:border-box}
@@ -86,6 +88,7 @@ export const SCAN_PAGE_CSS = `.qs{${tokens};--disp:var(--font-funnel-display,"Fu
 .qs-acts{display:flex;flex-direction:column;gap:8px;margin-top:28px}
 .qs-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;border:1px solid var(--blue);border-radius:0;background:var(--blue);color:#fff;font-family:var(--mono);font-size:12px;font-weight:400;line-height:1.35;letter-spacing:0.07em;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,transform 160ms var(--ease-out)}
 .qs-b:active{transform:scale(0.97)}
+.qs:is(:lang(ar),:lang(he),:lang(hi),:lang(th),:lang(ja),:lang(ko),:lang(zh)) .qs-b{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:0}
 .qs-b.sec{border-color:var(--line2);background:var(--bg);color:var(--ink)}
 .qs-b:disabled{opacity:0.6;cursor:default;transform:none}
 .qs-b:focus-visible,.qs a:focus-visible,.qs input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
