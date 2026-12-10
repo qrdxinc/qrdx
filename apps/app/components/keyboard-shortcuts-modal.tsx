@@ -9,7 +9,6 @@ import {
   DialogTitle,
 } from "@repo/design-system/components/ui/dialog";
 import { Kbd, KbdGroup } from "@repo/design-system/components/ui/kbd";
-import { ScrollArea } from "@repo/design-system/components/ui/scroll-area";
 import { Keyboard } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useAvailability } from "@/components/availability-provider";
@@ -150,7 +149,10 @@ export function KeyboardShortcutsModal({
           </DialogDescription>
         </DialogHeader>
 
-        <ScrollArea className="min-h-0 flex-1 pe-4">
+        {/* A plain scroller: a flex item that shrinks (min-h-0) scrolls on
+            its own, where the scroll area's viewport would need a set
+            height to resolve its 100% against. */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pe-2 [scrollbar-width:thin]">
           <div className="space-y-6">
             {shortcutCategories.map((category) => (
               <div key={category.id} className="space-y-3">
@@ -181,7 +183,7 @@ export function KeyboardShortcutsModal({
               </div>
             ))}
           </div>
-        </ScrollArea>
+        </div>
 
         <SoundSwitch className="shrink-0" />
 
