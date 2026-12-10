@@ -1,0 +1,925 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean.css is; no two of these rules style the same element */
+/*
+ * The signed-in app in the clean look: the dashboard, workspace settings and
+ * account settings (components/app-shell). AppFrame's root carries .qx-clean
+ * (the public pages' scope, packages/design-system/styles/clean.css: the
+ * tokens, the faces, square corners, mono buttons, tooltips, menus, dialogs)
+ * and .qx-app, this file's scope. Both themes: the clean.css light values,
+ * and its dark values under .dark, which is the app's default
+ * (app/providers.tsx).
+ *
+ * The frame (qa- prefix): a 248 px side column on the raised grey with the
+ * logo and the workspace switcher in its 56 px top row, then the areas'
+ * links in 40 px rows, then the notices and the Collapse row; a 56 px top
+ * bar over the page column only; the page head and its sections. Below
+ * 1180 px the column is a 64 px rail of icons (and at any width when
+ * someone collapses it); below 768 px it is a drawer behind the menu
+ * button. Hairlines, not boxes; one blue for the primary action and the
+ * selection; status a small square and a word.
+ *
+ * What the app's pages share below the frame (rules on the design system's
+ * data-slot parts under .qx-app): ruled cards, segmented tabs, the sheet,
+ * the dialog's wash, toasts. Pages restyle their own parts in their own
+ * files and build on these; nothing here changes a public page (none has
+ * .qx-app).
+ */
+
+/* =================== the app's tokens =================== */
+
+:root:has(.qx-app) {
+  --qa-side: 248px;
+  --qa-rail: 64px;
+  --qa-top: 56px;
+  /* sticky parts of a page sit under the top bar */
+  --header-height: 56px;
+  /* a row under the pointer, the selected row, blue as text (on dark the lighter blue reads), a hover border */
+  --qa-hov: #fafafa;
+  --qa-sel: #f0f0f2;
+  --qa-blue2: #155dfc;
+  --qa-bh: #3a3a40;
+  --qa-line3: #a1a1aa;
+  /* a filled tile: the workspace's initial */
+  --qa-inv: #0b0b0c;
+  --qa-inv-ink: #fff;
+  --qa-scrim: rgb(11 11 12 / 0.3);
+  /* the design system's side column tokens, so its own parts there match */
+  --sidebar: var(--hc-bg2);
+  --sidebar-foreground: var(--hc-ink);
+  --sidebar-border: var(--hc-line);
+  --sidebar-accent: var(--qa-sel);
+  --sidebar-accent-foreground: var(--hc-ink);
+  --sidebar-primary: var(--hc-blue);
+  --sidebar-primary-foreground: #fff;
+  --sidebar-ring: var(--hc-blue);
+}
+:root.dark:has(.qx-app),
+:root[data-theme="dark"]:has(.qx-app) {
+  --qa-hov: rgb(255 255 255 / 0.035);
+  --qa-sel: rgb(255 255 255 / 0.07);
+  --qa-blue2: #3b76ff;
+  --qa-bh: #71717a;
+  --qa-line3: #52525b;
+  --qa-inv: #f4f4f5;
+  --qa-inv-ink: #0b0b0c;
+  --qa-scrim: rgb(0 0 0 / 0.7);
+  /* dark is the app's own: the page on near-black, layers on the raised grey */
+  --accent: rgb(255 255 255 / 0.07);
+  --secondary: #18181b;
+}
+
+/* The app's body text: 14 px Funnel Sans on the page colour (the frame sets the page; this covers what portals). */
+:root:has(.qx-app) body {
+  background-color: var(--hc-bg);
+  color: var(--hc-ink);
+}
+
+/* =================== the frame =================== */
+
+.qa-frame {
+  --app-sidebar-width: var(--qa-side);
+  display: flex;
+  min-height: 100svh;
+  background: var(--hc-bg);
+  color: var(--hc-ink);
+  font-family: var(--hc-sans);
+  font-size: 14px;
+}
+.qa-frame[data-rail="on"] {
+  --app-sidebar-width: var(--qa-rail);
+}
+@media (max-width: 1179px) {
+  .qa-frame {
+    --app-sidebar-width: var(--qa-rail);
+  }
+}
+@media (max-width: 767px) {
+  .qa-frame {
+    --app-sidebar-width: 0px;
+  }
+}
+/* From 768 px the frame is the screen: the side column and the top bar stay, only the page scrolls (<main>). */
+@media (min-width: 768px) {
+  .qa-frame {
+    height: 100svh;
+    overflow: hidden;
+  }
+}
+
+/* ---------- the side column ---------- */
+
+.qa-side {
+  display: none;
+  width: var(--app-sidebar-width);
+  flex: none;
+  border-inline-end: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  transition: width var(--t-state) var(--ease-out);
+}
+@media (min-width: 768px) {
+  .qa-side {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qa-side {
+    transition: none;
+  }
+}
+
+.qa-col {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+}
+
+/* The top row: the logo's square, then the workspace switcher; a hairline under, at the top bar's height. */
+.qa-brand {
+  display: flex;
+  height: var(--qa-top);
+  flex: none;
+  border-bottom: 1px solid var(--hc-line);
+}
+.qa-logo {
+  display: grid;
+  width: var(--qa-top);
+  flex: none;
+  place-items: center;
+  border-inline-end: 1px solid var(--hc-line);
+  color: var(--hc-blue);
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qa-logo svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.qa-logo:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+.qa-rail .qa-logo {
+  width: 100%;
+  border-inline-end: 0;
+}
+.qa-brand > .qa-ws {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The workspace switcher's trigger: the tile, the name and the plan, the up-down mark. */
+.qa-ws {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px 12px;
+  text-align: start;
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qa-ws b {
+  display: block;
+  overflow: hidden;
+  font: 500 14px/1.2 var(--hc-sans);
+  color: var(--hc-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qa-ws small {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  font: 400 12.5px/1 var(--hc-sans);
+  color: var(--hc-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qa-ws > svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--hc-dim);
+}
+.qa-ws:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+/* In the rail the switcher is its tile alone, a square under the logo. */
+.qa-ws[data-collapsed] {
+  width: 100%;
+  height: 52px;
+  justify-content: center;
+  padding: 0;
+  border-bottom: 1px solid var(--hc-line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-logo:hover,
+  .qa-ws:hover {
+    background: var(--qa-hov);
+  }
+}
+
+/* The areas' links scroll between the top row and the notices; a fade where there is more. */
+.qa-nav {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-block: 8px 12px;
+  scrollbar-width: thin;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 24px),
+    rgb(0 0 0 / 0.6) calc(100% - 12px),
+    transparent
+  );
+}
+.qa-nav[data-end="true"] {
+  mask-image: none;
+}
+
+/* An area's way back and its title. */
+.qa-back {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 16px;
+  font: 400 13.5px/1 var(--hc-sans);
+  color: var(--hc-mute);
+  outline: none;
+  transition: color var(--t-colour) ease;
+}
+.qa-back svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.qa-back:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+.qa-area {
+  padding: 4px 16px 8px;
+  overflow: hidden;
+  font: 500 20px/1.2 var(--hc-disp);
+  letter-spacing: -0.3px;
+  color: var(--hc-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A group's label: mono uppercase, dim. */
+.qa-grp {
+  padding: 20px 16px 8px;
+  font: 400 11px/1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qa-sep {
+  display: block;
+  height: 1px;
+  margin: 8px 16px;
+  background: var(--hc-line);
+}
+
+/* A row: 40 px, the icon and the label; the open page on the selection grey with a blue edge and a blue icon. */
+.qa-it {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 40px;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 16px;
+  font: 400 14px/1 var(--hc-sans);
+  color: var(--hc-mute);
+  text-align: start;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease;
+}
+.qa-it > svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.qa-it > span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qa-it > .qa-go {
+  width: 14px;
+  height: 14px;
+  color: var(--hc-dim);
+}
+[dir="rtl"] .qa-it > .qa-go {
+  transform: scaleX(-1);
+}
+.qa-it[aria-current="page"] {
+  background: var(--qa-sel);
+  font-weight: 500;
+  color: var(--hc-ink);
+}
+.qa-it[aria-current="page"]::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  background: var(--hc-blue);
+  content: "";
+}
+.qa-it[aria-current="page"] > svg {
+  color: var(--qa-blue2);
+}
+.qa-it:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-back:hover {
+    color: var(--hc-ink);
+  }
+  .qa-it:hover {
+    background: var(--qa-hov);
+    color: var(--hc-ink);
+  }
+  .qa-it[aria-current="page"]:hover {
+    background: var(--qa-sel);
+  }
+}
+/* The rail: every row a square around its icon, its label in a tooltip. */
+.qa-rail .qa-it,
+.qa-rail .qa-back {
+  justify-content: center;
+  padding-inline: 0;
+}
+.qa-rail .qa-it > span,
+.qa-rail .qa-it > .qa-go,
+.qa-rail .qa-area,
+.qa-rail .qa-grp,
+.qa-rail .qa-back > span {
+  display: none;
+}
+
+/* The notices at the foot: What's new, Upgrade, a limit near full. */
+.qa-foot {
+  display: grid;
+  flex: none;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--hc-line);
+}
+.qa-foot:empty {
+  display: none;
+}
+.qa-rail .qa-foot {
+  justify-items: center;
+  padding: 8px 0;
+}
+.qa-foot .qa-it {
+  height: 36px;
+  margin-inline: -16px;
+  width: calc(100% + 32px);
+}
+.qa-rail .qa-foot .qa-it {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/* The limit notice: the fullest limit, its value in blue, a thin meter, the status. */
+.qa-limit {
+  display: block;
+  padding: 12px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  outline: none;
+  transition: border-color var(--t-colour) ease;
+}
+.qa-limit:focus-visible {
+  border-color: var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-limit:hover {
+    border-color: var(--qa-bh);
+  }
+}
+.qa-limit [data-slot="progress"] {
+  height: 3px;
+  background: var(--hc-line);
+}
+.qa-limit [data-slot="progress-indicator"] {
+  background: var(--hc-blue);
+}
+
+/* What's new: a hairline card with a second edge behind it (the stack), the eyebrow in blue. */
+.qa-wn {
+  position: relative;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  box-shadow:
+    3px 3px 0 -1px var(--hc-bg2),
+    3px 3px 0 0 var(--hc-line2);
+}
+
+/* Collapse: the column's last row. */
+.qa-coll {
+  flex: none;
+  border-top: 1px solid var(--hc-line);
+}
+.qa-coll .qa-it {
+  height: 48px;
+}
+@media (max-width: 1179px) {
+  /* the rail is the only shape here: nothing to expand into */
+  .qa-coll {
+    display: none;
+  }
+}
+
+/* ---------- the page column: the top bar, then the page ---------- */
+
+.qa-main {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.qa-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  height: var(--qa-top);
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+@media (min-width: 768px) {
+  .qa-top {
+    gap: 12px;
+    padding-inline: 32px 24px;
+  }
+}
+
+.qa-acts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+@media (min-width: 768px) {
+  .qa-acts {
+    gap: 8px;
+  }
+}
+
+/* Where you are: the area, then the page. */
+.qa-crumb {
+  min-width: 0;
+}
+.qa-crumb ol {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font: 400 14px/1 var(--hc-sans);
+  white-space: nowrap;
+}
+.qa-crumb li {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qa-crumb a {
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+.qa-crumb [aria-current="page"],
+.qa-crumb .qa-here {
+  font-weight: 500;
+  color: var(--hc-ink);
+}
+.qa-crumb .qa-slash {
+  flex: none;
+  color: var(--hc-node);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-crumb a:hover {
+    color: var(--hc-ink);
+  }
+}
+
+/* Search or jump to…: a 36 px field that opens the command menu. */
+.qa-search {
+  display: none;
+  width: 320px;
+  height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 12px 6px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 13.5px/1 var(--hc-sans);
+  color: var(--hc-dim);
+  text-align: start;
+  outline: none;
+  transition: border-color var(--t-colour) ease;
+}
+@media (min-width: 1024px) {
+  .qa-search {
+    display: flex;
+  }
+}
+.qa-search > svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.qa-search > span {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qa-search kbd {
+  display: inline-grid;
+  height: 22px;
+  min-width: 22px;
+  place-items: center;
+  padding-inline: 5px;
+  border: 1px solid var(--hc-line2);
+  font: 400 11px/1 var(--hc-mono);
+  color: var(--hc-mute);
+}
+.qa-search:focus-visible {
+  border-color: var(--qa-blue2);
+  box-shadow: 0 0 0 1px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-search:hover {
+    border-color: var(--qa-bh);
+  }
+}
+
+/* The bar's icon buttons (search below 1024, help, the menu on phones): 36 px squares, a hairline on hover. */
+.qa-top .qa-ib[data-slot="button"] {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--hc-mute);
+}
+.qa-top .qa-ib[data-slot="button"][aria-expanded="true"] {
+  border-color: var(--hc-line2);
+  color: var(--hc-ink);
+}
+.qa-top .qa-ib svg {
+  width: 18px;
+  height: 18px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-top .qa-ib[data-slot="button"]:hover {
+    border-color: var(--hc-line2);
+    background: transparent;
+    color: var(--hc-ink);
+  }
+}
+@media (min-width: 1024px) {
+  .qa-top .qa-ib-search {
+    display: none;
+  }
+}
+
+/* The create split button: outlined (the page head carries the one blue button), 36 px, its two halves on one hairline. */
+.qa-split {
+  display: flex;
+  height: 36px;
+  align-items: stretch;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  transition: border-color var(--t-colour) ease;
+}
+.qa-split > [data-slot="button"] {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--hc-ink);
+}
+.qa-split > [data-slot="button"]:first-child {
+  gap: 8px;
+  padding-inline: 12px;
+}
+.qa-split > [data-slot="button"] + [data-slot="button"] {
+  width: 34px;
+  border-inline-start: 1px solid var(--hc-line2);
+}
+.qa-split svg {
+  width: 15px;
+  height: 15px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-split:hover {
+    border-color: var(--qa-bh);
+  }
+  .qa-split > [data-slot="button"]:hover {
+    background: var(--qa-hov);
+  }
+}
+@media (max-width: 639px) {
+  .qa-split > [data-slot="button"]:first-child {
+    width: 34px;
+    padding-inline: 0;
+  }
+}
+
+/* The help button's unread dot: a small blue square. */
+.qa-dot {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  width: 6px;
+  height: 6px;
+  background: var(--hc-blue);
+}
+
+/* The account menu's button: the person's face in a 36 px hairline square. */
+.qa-top .qa-me[data-slot="button"] {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+}
+.qa-top .qa-me[data-slot="button"] > * {
+  width: 28px;
+  height: 28px;
+}
+.qa-top .qa-me[data-slot="button"][aria-expanded="true"] {
+  border-color: var(--qa-bh);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-top .qa-me[data-slot="button"]:hover {
+    border-color: var(--qa-bh);
+    background: var(--hc-bg);
+  }
+}
+
+/* The page: 32 px round it from 768 px, 16 on phones, room at the bottom for what floats over it (AppFrame). */
+.qa-page {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+}
+.qa-page > .qa-in {
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+}
+
+/* The page head: the title in Funnel Display, one muted line, the actions at the end. */
+.qa-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+@media (min-width: 640px) {
+  .qa-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+.qa-head h1 {
+  overflow: hidden;
+  font: 500 26px/32px var(--hc-disp);
+  letter-spacing: -0.5px;
+  color: var(--hc-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .qa-head h1 {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+}
+.qa-head h1 + p {
+  max-width: 640px;
+  margin-top: 6px;
+  font: 400 14.5px/22px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qa-head > .qa-acts {
+  flex-wrap: wrap;
+  margin-inline-start: 0;
+}
+
+/* A section of a page: its label row on a hairline, then the content. */
+.qa-sec > .qa-sec-h {
+  border-bottom: 1px solid var(--hc-line);
+}
+.qa-sec h2 {
+  font: 500 16px/24px var(--hc-sans);
+  letter-spacing: -0.1px;
+  color: var(--hc-ink);
+}
+.qa-sec[data-size="sm"] h2 {
+  font-size: 14px;
+  line-height: 20px;
+}
+.qa-sec[data-tone="danger"] h2 {
+  color: var(--hc-bad);
+}
+.qa-sec .qa-sec-d {
+  font: 400 14px/21px var(--hc-sans);
+  color: var(--hc-mute);
+}
+
+/* ---------- what the app's pages share (the design system's parts under .qx-app) ---------- */
+
+/* Cards: a hairline box, square, no shadow. */
+:is(.qx-app, :root:has(.qx-app)) [data-slot="card"] {
+  border-color: var(--hc-line);
+  box-shadow: none;
+}
+
+/* Badges: square chips in Funnel Sans, 12 px. */
+:is(.qx-app, :root:has(.qx-app)) [data-slot="badge"] {
+  font-family: var(--hc-sans);
+  font-weight: 500;
+}
+
+/* Segmented tabs: one hairline box, the open one on the selection grey. */
+:is(.qx-app, :root:has(.qx-app)) [data-slot="tabs-list"] {
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  padding: 0;
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="tabs-trigger"] {
+  height: 100%;
+  border: 0;
+  font-family: var(--hc-sans);
+  color: var(--hc-mute);
+  box-shadow: none;
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--qa-sel);
+  color: var(--hc-ink);
+  box-shadow: none;
+}
+
+/* Fields: the kit's hairline, the blue ring on focus. */
+:is(.qx-app, :root:has(.qx-app))
+  :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  border-color: var(--hc-line2);
+  box-shadow: none;
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"]
+  ):focus-visible {
+  border-color: var(--qa-blue2);
+  box-shadow: 0 0 0 1px var(--qa-blue2);
+}
+
+/* Ghost buttons with a label read like the kit's quiet buttons; their hover is the row grey. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-app, :root:has(.qx-app))
+    [data-slot="button"][data-variant="ghost"]:hover {
+    background-color: var(--qa-hov);
+  }
+}
+
+/* Menus: rows in Funnel Sans 14, the open row on the selection grey. */
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-checkbox-item"],
+    [data-slot="dropdown-menu-radio-item"],
+    [data-slot="dropdown-menu-sub-trigger"],
+    [data-slot="select-item"],
+    [data-slot="command-item"]
+  ) {
+  font-family: var(--hc-sans);
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"]) {
+  background: var(--hc-bg);
+}
+:root.dark:has(.qx-app)
+  :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"]) {
+  background: var(--hc-bg3);
+  box-shadow: none;
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="dropdown-menu-label"] {
+  font-family: var(--hc-sans);
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="dropdown-menu-separator"] {
+  background: var(--hc-line);
+}
+
+/* Dialogs and sheets: a hairline layer over a quiet wash. */
+:is(.qx-app, :root:has(.qx-app))
+  :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"]) {
+  background: var(--qa-scrim);
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+  background: var(--hc-bg);
+}
+:root.dark:has(.qx-app)
+  :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+  background: var(--hc-bg2);
+  box-shadow: none;
+}
+:is(.qx-app, :root:has(.qx-app)) :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"], [data-slot="sheet-title"]) {
+  font-family: var(--hc-disp);
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="sheet-content"] {
+  border-color: var(--hc-line);
+  background: var(--hc-bg);
+  box-shadow: none;
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="sheet-content"].qa-drawer {
+  background: var(--hc-bg2);
+}
+
+/* The command menu: the input row on a hairline, group heads mono uppercase. */
+:is(.qx-app, :root:has(.qx-app)) [cmdk-group-heading] {
+  font: 400 11px/1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="command-input-wrapper"] {
+  border-color: var(--hc-line);
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="command-item"][data-selected="true"] {
+  background: var(--qa-sel);
+}
+
+/* Toasts: a hairline layer, square, Funnel Sans. */
+:root:has(.qx-app) [data-sonner-toast] {
+  border-color: var(--hc-line2);
+  border-radius: 0;
+  background: var(--hc-bg);
+  box-shadow: none;
+  font-family: var(--hc-sans);
+  color: var(--hc-ink);
+}
+:root.dark:has(.qx-app) [data-sonner-toast] {
+  background: var(--hc-bg3);
+}
+
+/* Keyboard keys and the kbd chips: mono, a hairline square. */
+:is(.qx-app, :root:has(.qx-app)) kbd:not(.qa-search kbd) {
+  border-radius: 0;
+  font-family: var(--hc-mono);
+}
+
+/* The phone drawer: the side column at 288 px; its close button sits in the top row beside the switcher. */
+.qa-drawer .qa-col {
+  height: 100%;
+}
+.qa-drawer .qa-brand {
+  padding-inline-end: 44px;
+}
+.qa-drawer > button:last-child {
+  top: 18px;
+  right: 14px;
+  opacity: 1;
+  color: var(--hc-mute);
+}
+
+/* A notice above the page (a failed payment): a hairline box whose start edge and icon carry the status colour. */
+.qa-alert[data-slot="alert"] {
+  border-color: var(--hc-line2);
+  border-inline-start: 2px solid var(--hc-warn);
+  background: var(--hc-bg);
+}
+.qa-alert[data-slot="alert"] > svg {
+  color: var(--hc-warn);
+}

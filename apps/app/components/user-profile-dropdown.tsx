@@ -146,7 +146,8 @@ export function UserProfileDropdown({
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            className="0 relative isolate size-8 rounded-full"
+            // In the app's top bar a 36px hairline square (styles/clean-app.css .qa-me).
+            className="qa-me relative isolate size-8 rounded-full"
           >
             <Avatar className="size-8 rounded-full">
               <AvatarImage

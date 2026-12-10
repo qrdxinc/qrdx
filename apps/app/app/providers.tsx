@@ -17,7 +17,7 @@ import { LandingCapture } from "@/components/landing-capture";
 import { NavigationHistory } from "@/components/navigation-history";
 import { ReferralCapture } from "@/components/referral-capture";
 import { SoundProvider } from "@/components/sound/sound-provider";
-import { isCleanPath } from "@/lib/clean-pages";
+import { isCleanPath, startsDark } from "@/lib/clean-pages";
 import { ChatProvider } from "@/lib/hooks/use-chat-context";
 import { QueryProvider } from "@/lib/query-client";
 
@@ -55,9 +55,12 @@ export function Provider({
   // script never paints them dark first.
   const pathname = usePathname();
   const forcedTheme = lightOnly || isCleanPath(pathname) ? "light" : undefined;
+  // The signed-in app is dark unless the person picked a theme (Preferences).
+  const defaultTheme = startsDark(pathname) ? "dark" : "system";
   return (
     <AvailabilityProvider value={availability} sitePages={sitePages}>
       <DesignSystemProvider
+        defaultTheme={defaultTheme}
         forcedTheme={forcedTheme}
         nonce={nonce}
         toaster={TOASTER}

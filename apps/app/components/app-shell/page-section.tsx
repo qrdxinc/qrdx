@@ -6,7 +6,8 @@ import { type ReactNode, useId } from "react";
  * heading, anything beside it such as a badge or an info hint, and an action
  * on the right), one hairline under it, then the content. Pages, settings
  * and the code page's panels compose it instead of a card, so a page reads
- * top to bottom as sections separated by space and a hairline.
+ * top to bottom as sections separated by space and a hairline
+ * (styles/clean-app.css .qa-sec).
  */
 export function PageSection({
   id,
@@ -42,33 +43,29 @@ export function PageSection({
     <section
       aria-labelledby={titleId}
       className={cn(
-        "scroll-mt-24",
+        "qa-sec scroll-mt-24",
         small ? "space-y-3" : "space-y-4",
         className,
       )}
+      data-size={small ? "sm" : undefined}
+      data-tone={tone}
       id={sectionId}
     >
       <div
         className={cn(
-          "flex flex-col gap-3 border-b sm:flex-row sm:items-start sm:justify-between sm:gap-6",
+          "qa-sec-h flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6",
           small ? "pb-2" : "pb-3",
         )}
       >
         <div className="min-w-0 space-y-1">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h2
-              className={cn(
-                small ? "text-sm font-medium" : "text-base font-semibold",
-                tone === "danger" && "text-destructive",
-              )}
-              id={titleId}
-            >
+            <h2 id={titleId}>
               {title}
             </h2>
             {aside}
           </div>
           {description && (
-            <p className="text-muted-foreground text-sm text-pretty">
+            <p className="qa-sec-d text-pretty">
               {description}
             </p>
           )}

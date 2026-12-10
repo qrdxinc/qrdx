@@ -44,7 +44,7 @@ export async function PastDueBanner() {
         })
       : t("ended", { plan });
   return (
-    <Alert className="mb-6">
+    <Alert className="qa-alert mb-6">
       <Warning2 aria-hidden />
       <AlertTitle>{t("title")}</AlertTitle>
       <AlertDescription>

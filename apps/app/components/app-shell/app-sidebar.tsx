@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@repo/design-system/components/ui/button";
+import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
 import {
   Tooltip,
   TooltipContent,
@@ -23,6 +23,7 @@ import {
   useId,
   useMemo,
   useRef,
+  useState,
 } from "react";
 import type { Meter } from "@/app/(app)/settings/usage/_lib/meters";
 import { useAvailability } from "@/components/availability-provider";
@@ -30,6 +31,7 @@ import { useContentText } from "@/components/i18n/content-text";
 import { OrgSwitcher } from "@/components/org-switcher";
 import { useCan } from "@/components/workspace-provider";
 import { PLAN_NAMES } from "@/lib/pricing";
+import { workspaceHref } from "@/lib/workspace-paths";
 import { useCreate } from "./create-actions";
 import { LimitNotice } from "./limit-notice";
 import {
@@ -47,11 +49,6 @@ import { isNavItemActive } from "./nav-config";
 import type { ShellData } from "./shell-data";
 import { showsSidebarUpgrade, UpgradeRow } from "./upgrade-row";
 import { WhatsNewCards } from "./whats-new-cards";
-
-// The focus ring is inset: the area panels clip their sides (they slide),
-// and an outside ring would be cut off there. Keyboard focus only.
-const rowClass =
-  "hover:bg-foreground/[0.05] hover:text-foreground focus-visible:ring-ring/50 flex shrink-0 items-center rounded-md text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset";
 
 /** In the icon rail every row is a square with its label in a tooltip. */
 function RailTip({
@@ -87,27 +84,19 @@ function NavLink({
   collapsed: boolean;
   onNavigate?: () => void;
 }) {
+  // The focus ring is inset (styles/clean-app.css .qa-it): the area panels
+  // clip their sides (they slide), and an outside ring would be cut off there.
   return (
     <RailTip collapsed={collapsed} label={label}>
       <Link
         aria-current={active ? "page" : undefined}
         aria-label={collapsed ? label : undefined}
-        className={cn(
-          rowClass,
-          collapsed ? "size-9 justify-center" : "h-8 w-full gap-2.5 px-2.5",
-          active
-            ? "bg-foreground/[0.07] text-foreground"
-            : "text-muted-foreground",
-        )}
+        className="qa-it"
         href={href}
         onClick={onNavigate}
       >
-        <ItemIcon
-          aria-hidden
-          className="size-4 shrink-0"
-          variant={active ? "Bold" : "Linear"}
-        />
-        {!collapsed && <span className="truncate">{label}</span>}
+        <ItemIcon aria-hidden />
+        {!collapsed && <span>{label}</span>}
       </Link>
     </RailTip>
   );
@@ -129,24 +118,17 @@ function AreaRow({
     <RailTip collapsed={collapsed} label={tc(row.label)}>
       <Link
         aria-label={collapsed ? tc(row.label) : undefined}
-        className={cn(
-          rowClass,
-          "group text-muted-foreground",
-          collapsed ? "size-9 justify-center" : "h-8 w-full gap-2.5 px-2.5",
-        )}
+        className="qa-it"
         data-area-row={row.area}
         href={row.href}
         // A click from Enter or Space has no pointer details (detail 0).
         onClick={(event) => onArea(row.href, event.detail === 0)}
       >
-        <ItemIcon aria-hidden className="size-4 shrink-0" />
+        <ItemIcon aria-hidden />
         {!collapsed && (
           <>
-            <span className="flex-1 truncate">{tc(row.label)}</span>
-            <AREA_ROW_ICON
-              aria-hidden
-              className="text-muted-foreground/70 size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-            />
+            <span>{tc(row.label)}</span>
+            <AREA_ROW_ICON aria-hidden className="qa-go" />
           </>
         )}
       </Link>
@@ -170,18 +152,12 @@ function ActionRow({
     <RailTip collapsed={collapsed} label={tc(row.label)}>
       <button
         aria-label={collapsed ? tc(row.label) : undefined}
-        className={cn(
-          rowClass,
-          "text-muted-foreground",
-          collapsed ? "size-9 justify-center" : "h-8 w-full gap-2.5 px-2.5",
-        )}
+        className="qa-it"
         onClick={() => onAction(row.action)}
         type="button"
       >
-        <ItemIcon aria-hidden className="size-4 shrink-0" />
-        {!collapsed && (
-          <span className="truncate text-start">{tc(row.label)}</span>
-        )}
+        <ItemIcon aria-hidden />
+        {!collapsed && <span>{tc(row.label)}</span>}
       </button>
     </RailTip>
   );
@@ -247,74 +223,55 @@ function AreaPanel({
       inert={!open}
     >
       {area.back && (
-        // One line: the back arrow (named "Back to Dashboard") beside the
+        // The way back ("‹ Dashboard", named "Back to Dashboard"), then the
         // area's title; the rail keeps just the arrow.
-        <div
-          className={cn(
-            "flex items-center",
-            collapsed ? "mb-1 justify-center" : "gap-1 pb-3",
-          )}
-        >
+        <>
           <RailTip
             collapsed={collapsed}
             label={t("backToLabel", { label: tc(area.back.label) })}
           >
             <Link
               aria-label={t("backToLabel", { label: tc(area.back.label) })}
-              className={cn(
-                rowClass,
-                "text-muted-foreground justify-center",
-                collapsed ? "size-9" : "size-8",
-              )}
+              className="qa-back"
               data-area-back=""
               href={area.back.href}
               onClick={(event) =>
                 onArea(area.back?.href ?? "", event.detail === 0)
               }
             >
-              <ArrowLeft
-                aria-hidden
-                className="size-4 shrink-0 rtl:-scale-x-100"
-              />
+              <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
+              {!collapsed && (
+                <span aria-hidden>{tc(area.back.label)}</span>
+              )}
             </Link>
           </RailTip>
           {!collapsed && (
-            <h2
-              className="min-w-0 truncate text-base font-semibold"
-              id={titleId}
-            >
+            <h2 className="qa-area" id={titleId}>
               {tc(area.title)}
             </h2>
           )}
-        </div>
+        </>
       )}
       <nav
         aria-label={area.back && !collapsed ? undefined : tc(area.title)}
         aria-labelledby={area.back && !collapsed ? titleId : undefined}
-        className={cn("flex flex-col", collapsed ? "items-center" : "gap-4")}
+        className="flex flex-col"
       >
         {groups.map((group, index) => {
           const labelId = `${idPrefix}-${group.id}`;
           return (
-            <div
-              className={cn(
-                "flex w-full flex-col gap-0.5",
-                collapsed && "items-center",
-              )}
-              key={group.id}
-            >
+            <div className="flex w-full flex-col" key={group.id}>
               {collapsed
-                ? index > 0 && (
-                    <span aria-hidden className="bg-border my-2 h-px w-6" />
-                  )
+                ? index > 0 && <span aria-hidden className="qa-sep" />
                 : group.label && (
-                    <div
-                      className="text-muted-foreground px-2.5 pb-1 text-xs font-medium"
-                      id={labelId}
-                    >
+                    <div className="qa-grp" id={labelId}>
                       {tc(group.label)}
                     </div>
                   )}
+              {/* A group without a label after another: a little air. */}
+              {!collapsed && !group.label && index > 0 && (
+                <span aria-hidden className="h-1.5" />
+              )}
               <ul
                 aria-label={
                   collapsed && group.label ? tc(group.label) : undefined
@@ -322,10 +279,7 @@ function AreaPanel({
                 aria-labelledby={
                   !collapsed && group.label ? labelId : undefined
                 }
-                className={cn(
-                  "flex w-full flex-col gap-0.5",
-                  collapsed && "items-center",
-                )}
+                className="flex w-full flex-col"
               >
                 {group.rows.map((row) => (
                   <li
@@ -375,8 +329,9 @@ function AreaPanel({
  * (nav-areas.ts) are the dashboard, Codes, Pages & forms and Settings; the
  * URL picks the open one, and changing it slides the panels sideways
  * (deeper from the right, back from the left; instant with reduced
- * motion). The collapse toggle, the What's new cards and the workspace
- * switcher stay put in every area. `collapsed` turns it into an icon rail (desktop only).
+ * motion). The logo and the workspace switcher (top), the What's new
+ * cards, the notices and Collapse (bottom) stay put in every area.
+ * `collapsed` turns it into an icon rail (desktop only).
  * Without shell data (signed out, or the lookup failed) only the account
  * settings are listed.
  */
@@ -400,6 +355,7 @@ export function AppSidebar({
   onAreaNavigate?: (href: string) => void;
 }) {
   const t = useTranslations("app.shell.appSidebar");
+  const tb = useTranslations("app.shell.appTopbar");
   const pathname = usePathname();
   const create = useCreate();
   const planName = shell ? PLAN_NAMES[shell.plan] : undefined;
@@ -443,48 +399,51 @@ export function AppSidebar({
     create(action === "form-templates" ? "form" : "page");
   };
 
-  const toggle = onCollapsedChange && (
-    <RailTip
+  // The links' scroll area fades at its end while there's more below.
+  const [atEnd, setAtEnd] = useState(true);
+  useEffect(() => {
+    const node = scrollRef.current;
+    if (!node) return;
+    const update = () =>
+      setAtEnd(node.scrollTop + node.clientHeight >= node.scrollHeight - 2);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    node.addEventListener("scroll", update, { passive: true });
+    return () => {
+      observer.disconnect();
+      node.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  const home = slug ? workspaceHref(slug) : "/dashboard";
+  const switcher = (
+    <OrgSwitcher
       collapsed={collapsed}
-      label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
-    >
-      <Button
-        aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
-        className="text-muted-foreground size-8 shrink-0"
-        onClick={() => onCollapsedChange(!collapsed)}
-        size="icon"
-        variant="ghost"
-      >
-        {collapsed ? (
-          <SidebarRight aria-hidden className="size-4" />
-        ) : (
-          <SidebarLeft aria-hidden className="size-4" />
-        )}
-      </Button>
-    </RailTip>
+      onNavigate={onNavigate}
+      planName={planName}
+      shell={shell}
+    />
   );
 
   return (
-    <div className="flex h-full min-h-0 flex-col" ref={rootRef}>
-      {toggle && (
-        <div
-          className={cn(
-            "flex shrink-0 p-2.5 pb-1",
-            collapsed ? "justify-center" : "justify-end",
-          )}
+    <div className="qa-col" ref={rootRef}>
+      {/* The logo's square and the workspace you're in, at the top bar's
+          height; the rail keeps the logo, with the workspace's tile under it. */}
+      <div className="qa-brand">
+        <Link
+          aria-label={tb("qrdxDashboard")}
+          className="qa-logo"
+          href={home}
+          onClick={onNavigate}
         >
-          {toggle}
-        </div>
-      )}
+          <QrdxLogo />
+        </Link>
+        {!collapsed && switcher}
+      </div>
+      {collapsed && switcher}
 
-      <div
-        className={cn(
-          "min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-4 [scrollbar-width:thin]",
-          collapsed ? "px-2" : "px-2.5",
-          !toggle && "pt-2.5",
-        )}
-        ref={scrollRef}
-      >
+      <div className="qa-nav" data-end={atEnd} ref={scrollRef}>
         {/* Clips the panels waiting off to either side. */}
         <div className="relative overflow-hidden">
           {NAV_AREAS.map((id) => (
@@ -501,12 +460,7 @@ export function AppSidebar({
         </div>
       </div>
 
-      <div
-        className={cn(
-          "flex shrink-0 flex-col gap-2 pb-2",
-          collapsed ? "items-center px-2" : "px-2.5",
-        )}
-      >
+      <div className="qa-foot">
         {!collapsed && <WhatsNewCards onNavigate={onNavigate} />}
         {shell && showsSidebarUpgrade(shell.limits) && (
           <UpgradeRow collapsed={collapsed} onNavigate={onNavigate} />
@@ -524,20 +478,25 @@ export function AppSidebar({
         )}
       </div>
 
-      <div
-        className={cn(
-          "shrink-0 border-t p-2.5",
-          collapsed && "flex justify-center",
-        )}
-      >
-        <OrgSwitcher
-          collapsed={collapsed}
-          onNavigate={onNavigate}
-          planName={planName}
-          shell={shell}
-          side="top"
-        />
-      </div>
+      {onCollapsedChange && (
+        <div className="qa-coll">
+          <RailTip collapsed={collapsed} label={t("expandSidebar")}>
+            <button
+              aria-label={collapsed ? t("expandSidebar") : undefined}
+              className="qa-it"
+              onClick={() => onCollapsedChange(!collapsed)}
+              type="button"
+            >
+              {collapsed ? (
+                <SidebarRight aria-hidden className="rtl:-scale-x-100" />
+              ) : (
+                <SidebarLeft aria-hidden className="rtl:-scale-x-100" />
+              )}
+              {!collapsed && <span>{t("collapseSidebar")}</span>}
+            </button>
+          </RailTip>
+        </div>
+      )}
     </div>
   );
 }

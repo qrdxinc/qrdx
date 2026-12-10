@@ -81,7 +81,7 @@ export function WhatsNewCards({ onNavigate }: { onNavigate?: () => void }) {
               className={cn(
                 "origin-top transition-[translate,scale,opacity] duration-300 ease-out [grid-area:1/1] motion-reduce:transition-none",
                 gone
-                  ? "-translate-x-[110%] opacity-0 duration-200 ease-in rtl:translate-x-[110%]"
+                  ? "-translate-x-[110%] opacity-0 duration-200 rtl:translate-x-[110%]"
                   : DEPTH[depth],
               )}
               key={card.slug}
@@ -122,11 +122,11 @@ function FeatureCard({
   dismissLabel: string;
 }) {
   return (
-    <div className="bg-background relative h-full overflow-hidden rounded-lg border shadow-xs">
+    <div className="bg-background relative h-full overflow-hidden border border-(--hc-line2)">
       {/* Covers the card; the cross sits above it. */}
       <button
         aria-label={card.title}
-        className="hover:bg-foreground/[0.02] focus-visible:ring-ring/50 absolute inset-0 rounded-lg outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset"
+        className="hover:bg-(--qa-hov) absolute inset-0 outline-none transition-colors focus-visible:shadow-[inset_0_0_0_1.5px_var(--qa-blue2)]"
         data-card-open={top ? "" : undefined}
         onClick={onOpen}
         type="button"
@@ -152,7 +152,7 @@ function FeatureCard({
           </p>
         </div>
         {card.image && (
-          <div className="bg-muted relative mt-2 aspect-video overflow-hidden rounded-md border">
+          <div className="bg-muted relative mt-2 aspect-video overflow-hidden border">
             <ChangelogPicture
               alt=""
               darkSrc={card.imageDark}
@@ -170,7 +170,7 @@ function FeatureCard({
       {onDismiss && (
         <button
           aria-label={dismissLabel}
-          className="text-muted-foreground hover:text-foreground hover:bg-foreground/[0.05] focus-visible:ring-ring/50 absolute top-2 inset-e-2 grid size-6 place-items-center rounded-md outline-none transition-colors focus-visible:ring-[3px]"
+          className="text-muted-foreground hover:text-foreground absolute top-2 inset-e-2 grid size-6 place-items-center outline-none transition-colors focus-visible:shadow-[inset_0_0_0_1.5px_var(--qa-blue2)]"
           onClick={onDismiss}
           type="button"
         >
