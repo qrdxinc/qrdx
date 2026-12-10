@@ -1146,6 +1146,7 @@ async function passkeySecondStep(page: Page) {
       .send("WebAuthn.removeVirtualAuthenticator", { authenticatorId })
       .catch(() => undefined);
     await page.cdp.send("WebAuthn.disable").catch(() => undefined);
+    authenticator = null;
     await forgetSecondStep(page).catch(() => undefined);
     await leaveSignedIn(page);
   }
