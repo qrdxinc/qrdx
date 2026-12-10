@@ -234,7 +234,7 @@ export function WorkspaceNotifications({
   };
 
   const lockedNote = (plan: "pro" | "business", note: string) => (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
+    <div className="qs-note flex flex-wrap items-center justify-between gap-3">
       <p className="text-muted-foreground text-sm">
         {note}
         {isTeam ? ` ${t("thisWorkspaceFollowsThePlan")}` : ""}
@@ -245,11 +245,7 @@ export function WorkspaceNotifications({
 
   return (
     <PageSection
-      aside={
-        <Badge variant={workspace.plan === "free" ? "secondary" : "default"}>
-          {PLAN_NAMES[workspace.plan]}
-        </Badge>
-      }
+      aside={<Badge variant="outline">{PLAN_NAMES[workspace.plan]}</Badge>}
       description={
         isTeam
           ? t("alertsAboutThisWorkspacesCodes")
@@ -257,9 +253,13 @@ export function WorkspaceNotifications({
       }
       title={workspace.name}
     >
-      <div className="space-y-6">
-        <section aria-labelledby={`email-${workspace.organizationId ?? "me"}`}>
-          <div className="mb-3 flex items-center gap-2">
+      {/* Two parts, email then chat, split by a hairline across the panel. */}
+      <div>
+        <section
+          aria-labelledby={`email-${workspace.organizationId ?? "me"}`}
+          className="pt-5"
+        >
+          <div className="mb-2 flex items-center gap-2">
             <Mail aria-hidden className="text-muted-foreground size-4" />
             <h3
               className="text-sm font-semibold"
@@ -281,7 +281,7 @@ export function WorkspaceNotifications({
               const id = `${workspace.organizationId ?? "me"}-email-${event}`;
               return (
                 <li
-                  className="flex items-start justify-between gap-4 py-3"
+                  className="flex items-start justify-between gap-4 py-4"
                   key={event}
                 >
                   <div className="min-w-0 space-y-0.5">
@@ -331,9 +331,12 @@ export function WorkspaceNotifications({
           </ul>
         </section>
 
-        <Separator />
+        <Separator className="qs-bleed" />
 
-        <section aria-labelledby={`chat-${workspace.organizationId ?? "me"}`}>
+        <section
+          aria-labelledby={`chat-${workspace.organizationId ?? "me"}`}
+          className="pt-5"
+        >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <MessageSquare
@@ -381,10 +384,10 @@ export function WorkspaceNotifications({
               </p>
             )
           ) : (
-            <ul className="mt-3 divide-y rounded-lg border">
+            <ul className="mt-3 divide-y border-t">
               {workspace.chats.map((chat) => (
                 <li
-                  className="flex flex-wrap items-center justify-between gap-3 p-3"
+                  className="flex flex-wrap items-center justify-between gap-3 py-3"
                   key={chat.id}
                 >
                   <div className="min-w-0 space-y-1.5">

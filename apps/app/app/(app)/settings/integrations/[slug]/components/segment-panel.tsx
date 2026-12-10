@@ -190,7 +190,7 @@ export function SegmentPanel() {
 
   if (!view) {
     return (
-      <div className="rounded-xl border bg-card p-6">
+      <div className="qs-box">
         {error ? (
           <p className="text-muted-foreground text-sm text-pretty">{error}</p>
         ) : (
@@ -204,7 +204,7 @@ export function SegmentPanel() {
   }
 
   return (
-    <div className="space-y-6 rounded-xl border bg-card p-6">
+    <div className="space-y-6 qs-box">
       <div className="space-y-1">
         <h2 className="text-base font-semibold">{t("title")}</h2>
         <p className="text-muted-foreground text-sm text-pretty">

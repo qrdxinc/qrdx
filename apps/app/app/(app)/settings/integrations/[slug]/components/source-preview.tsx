@@ -48,7 +48,7 @@ export function SourcePreview({ slug, name }: { slug: string; name: string }) {
   }, [slug]);
 
   return (
-    <div className="space-y-4 rounded-xl border bg-card p-6">
+    <div className="space-y-4 qs-box">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <h2 className="text-base font-semibold">{t("readyToPick")}</h2>

@@ -22,6 +22,10 @@ export function GeneralSettingsForm({
   const [keyboardShortcuts, setKeyboardShortcuts] = useState(
     initialSettings?.keyboardShortcuts ?? true,
   );
+  // What the account holds: the Save button shows only while the switch differs.
+  const [savedShortcuts, setSavedShortcuts] = useState(
+    initialSettings?.keyboardShortcuts ?? true,
+  );
   const [isSaving, setIsSaving] = useState(false);
   const { refreshSettings } = useUserSettings();
 
@@ -34,6 +38,7 @@ export function GeneralSettingsForm({
       });
 
       if (result.success) {
+        setSavedShortcuts(keyboardShortcuts);
         toast.success(t("settingsSavedSuccessfully"));
         // Refresh the settings context so components update immediately
         await refreshSettings();
@@ -48,8 +53,7 @@ export function GeneralSettingsForm({
     }
   };
 
-  const hasChanges =
-    keyboardShortcuts !== (initialSettings?.keyboardShortcuts ?? true);
+  const hasChanges = keyboardShortcuts !== savedShortcuts;
 
   return (
     <PageSection

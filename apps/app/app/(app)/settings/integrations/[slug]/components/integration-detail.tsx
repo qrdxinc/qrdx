@@ -1,7 +1,6 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: false positive */
 "use client";
 
-import { Tick } from "@repo/design-system/components/icons";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import {
   Alert,
@@ -31,7 +30,7 @@ import {
   isFilePickerProvider,
   isShortLinkProvider,
 } from "@repo/integrations/src/capabilities/providers";
-import { ArrowLeft, Danger, Global, InfoCircle } from "iconsax-reactjs";
+import { ArrowLeft, Global, InfoCircle } from "iconsax-reactjs";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -288,28 +287,18 @@ export function IntegrationDetail({
     switch (status) {
       case "active":
         return (
-          <Badge
-            variant="outline"
-            className="gap-1 border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-          >
-            <Tick className="size-3" />
+          <span className="qa-status" data-tone="ok">
             {t("connected")}
-          </Badge>
+          </span>
         );
       case "error":
         return (
-          <Badge variant="destructive" className="gap-1.5">
-            <Danger aria-hidden className="size-3" />
+          <span className="qa-status" data-tone="bad">
             {t("error")}
-          </Badge>
+          </span>
         );
       case "disconnected":
-        return (
-          <Badge variant="secondary" className="gap-1.5">
-            <InfoCircle aria-hidden className="size-3" />
-            {t("disconnected")}
-          </Badge>
-        );
+        return <span className="qa-status">{t("disconnected")}</span>;
       default:
         return null;
     }
@@ -339,21 +328,18 @@ export function IntegrationDetail({
   );
 
   const backLink = (
-    <Link
-      href="/settings/integrations"
-      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-    >
-      <ArrowLeft aria-hidden className="size-3.5 rtl:-scale-x-100" />
+    <Link href="/settings/integrations" className="qa-more">
+      <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
       {t("integrations")}
     </Link>
   );
 
   if (noLongerAvailable) {
     return (
-      <div className="space-y-6">
+      <div className="qs space-y-6">
         {backLink}
         {disconnectDialog}
-        <div className="rounded-xl border bg-card p-6">
+        <div className="qs-box qs-dhead">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-4">
               <IntegrationLogo
@@ -405,12 +391,12 @@ export function IntegrationDetail({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="qs space-y-6">
       {backLink}
       {disconnectDialog}
 
       {/* Header card */}
-      <div className="rounded-xl border bg-card p-6">
+      <div className="qs-box qs-dhead">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-4">
             <IntegrationLogo logo={logoForIntegration(slug, logos)} size="lg" />
@@ -423,7 +409,7 @@ export function IntegrationDetail({
               <p className="text-sm text-muted-foreground">{description}</p>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {capabilities.map((capability) => (
-                  <Badge key={capability.id} variant="secondary">
+                  <Badge key={capability.id} variant="outline">
                     {capabilityKind(capability.kind)}
                   </Badge>
                 ))}
@@ -588,7 +574,7 @@ export function IntegrationDetail({
       />
 
       {capabilities.length > 0 && (
-        <div className="rounded-xl border bg-card p-6 space-y-4">
+        <div className="qs-box space-y-4">
           <div>
             <h2 className="text-base font-semibold">{t("qrdxCapabilities")}</h2>
             <p className="text-sm text-muted-foreground">
@@ -615,14 +601,12 @@ export function IntegrationDetail({
 
       {/* Features */}
       {features.length > 0 && (
-        <div className="rounded-xl border bg-card p-6 space-y-4">
+        <div className="qs-box space-y-4">
           <h2 className="text-base font-semibold">{t("features")}</h2>
-          <ul className="space-y-2">
+          {/* A small blue square before each (styles/clean-settings.css .qs-points). */}
+          <ul className="qs-points">
             {features.map((feature, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-sm">
-                <Tick className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span>{feature}</span>
-              </li>
+              <li key={idx}>{feature}</li>
             ))}
           </ul>
         </div>
@@ -630,7 +614,7 @@ export function IntegrationDetail({
 
       {/* How to install */}
       {!isNoAccountIntegration(slug) && (
-        <div className="rounded-xl border bg-card p-6 space-y-4">
+        <div className="qs-box space-y-4">
           <h2 className="text-base font-semibold">{t("howToConnect")}</h2>
           <ol className="space-y-3">
             {(apiKey && !canOAuth
@@ -648,9 +632,7 @@ export function IntegrationDetail({
                 ]
             ).map((step, idx) => (
               <li key={idx} className="flex items-start gap-3 text-sm">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border bg-background text-xs font-medium tabular-nums">
-                  {idx + 1}
-                </span>
+                <span className="qs-step">{idx + 1}</span>
                 <span className="text-muted-foreground">{step}</span>
               </li>
             ))}
@@ -660,7 +642,7 @@ export function IntegrationDetail({
 
       {/* Local dev only: production hides integrations that need setup */}
       {needsSetup && needsSetup.length > 0 && (
-        <div className="rounded-xl border bg-card p-4">
+        <div className="qs-box qs-box-sm">
           <NeedsSetupNote names={needsSetup} />
         </div>
       )}

@@ -26,7 +26,7 @@ export default async function GeneralSettingsPage() {
   ]);
 
   return (
-    <div className="space-y-6">
+    <div className="qs space-y-6">
       <SettingsHeader
         title={t("preferences")}
         description={t("manageYourGeneralPreferencesAnd")}

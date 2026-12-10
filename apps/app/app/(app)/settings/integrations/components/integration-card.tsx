@@ -40,38 +40,32 @@ export function IntegrationCard({
   return (
     <Link
       href={`/settings/integrations/${slug}`}
-      // A tile in the grid: no box at rest, a soft fill on hover.
-      className={cn(
-        "group relative flex h-full flex-col gap-3 rounded-xl p-5 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        PRESSABLE,
-      )}
+      // A cell in the ruled grid (styles/clean-settings.css .qs-cell): the
+      // logo, then the name, what it does and what it adds; a fill on hover.
+      className={cn("qs-cell group", PRESSABLE)}
     >
-      {/* Status badges */}
-      <div className="absolute top-5 inset-e-5 flex items-center gap-1.5">
-        {isConnected && (
-          <Badge
-            variant="outline"
-            className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-          >
-            {t("connected")}
-          </Badge>
-        )}
-        <NeedsSetupBadge names={needsSetup} />
-      </div>
-
-      {/* Logo */}
       <IntegrationLogo logo={logoForIntegration(slug, logos)} />
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col gap-1">
-        <span className="flex items-center gap-2 font-medium leading-snug">
-          {name}
-          <ArrowRight
-            aria-hidden
-            className="size-4 text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-          />
-        </span>
-        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex items-start justify-between gap-3">
+          <span className="qs-cell-t flex items-center gap-2">
+            {name}
+            <ArrowRight
+              aria-hidden
+              className="size-4 shrink-0 text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+            />
+          </span>
+          {/* Status */}
+          <span className="flex shrink-0 items-center gap-1.5 pt-0.5">
+            {isConnected && (
+              <span className="qa-status" data-tone="ok">
+                {t("connected")}
+              </span>
+            )}
+            <NeedsSetupBadge names={needsSetup} />
+          </span>
+        </div>
+        <p className="qs-cell-d line-clamp-2 text-sm leading-relaxed text-muted-foreground">
           {description}
         </p>
         <div className="mt-auto flex flex-wrap gap-1 pt-2">

@@ -249,3 +249,237 @@
     max-width: none;
   }
 }
+
+/* =================== Preferences: the theme choices =================== */
+
+/* Three cells sharing their borders, each a drawing of the app over its name. */
+.qs-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hc-line);
+}
+.qs-theme {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px 22px;
+  outline: none;
+  text-align: start;
+  box-shadow: -1px 0 0 var(--hc-line);
+  transition:
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qs-theme:first-child {
+  box-shadow: none;
+}
+.qs-theme:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.qs-theme[data-on] {
+  background: var(--qa-sel);
+}
+.qs-theme:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-theme:not([data-on], :disabled):hover {
+    background: var(--qa-hov);
+  }
+}
+.qs-theme-pic {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 12px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--hc-line);
+  transition: border-color var(--t-colour) ease;
+}
+.qs-theme[data-on] .qs-theme-pic {
+  border-color: var(--hc-blue);
+  box-shadow: 0 0 0 1px var(--hc-blue);
+}
+.qs-theme-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qs-theme[data-on] .qs-theme-name {
+  color: var(--qa-blue2);
+}
+/* The chosen one's mark: a blue square with a tick. */
+.qs-theme-tick {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  background: var(--hc-blue);
+  color: #fff;
+}
+.qs-theme-tick svg {
+  width: 11px;
+  height: 11px;
+}
+.qs-theme-desc {
+  font: 400 13px / 19px var(--hc-sans);
+  color: var(--hc-mute);
+}
+@media (max-width: 639px) {
+  .qs-theme {
+    padding: 12px;
+  }
+  .qs-theme-pic {
+    margin-bottom: 8px;
+  }
+}
+
+/* =================== notices and edge-to-edge parts =================== */
+
+/* A notice inside a page or a panel: a hairline box on the raised grey. */
+.qs .qs-note {
+  padding: 12px 16px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-ink2);
+  text-wrap: pretty;
+}
+/* A hairline that crosses the panel's padding to both edges. */
+.qs .qa-sec .qs-bleed {
+  width: auto;
+  margin-inline: -24px;
+}
+@media (max-width: 639px) {
+  .qs .qa-sec .qs-bleed {
+    margin-inline: -16px;
+  }
+}
+
+/* =================== Integrations: ruled links and cells =================== */
+
+/* Rows that open a page: the logo, the name over a line, an arrow at the end. */
+.qs-links > a + a {
+  border-top: 1px solid var(--hc-line);
+}
+.qs-link {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px;
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qs-link:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-link:hover {
+    background: var(--qa-hov);
+  }
+}
+
+/* Cells sharing their borders: 1 column on phones, 2 from 640 px, 3 from 1280 px. */
+.qs-cells {
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .qs-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .qs-cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Each cell draws its right and bottom hairlines; the grid hides the ones on the panel's edge. */
+.qs-cells > * {
+  margin: 0 -1px -1px 0;
+  border-inline-end: 1px solid var(--hc-line);
+  border-bottom: 1px solid var(--hc-line);
+}
+.qs-cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  gap: 14px;
+  padding: 20px 24px 22px;
+  outline: none;
+  transition:
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qs-cell:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.qs-cell:hover {
+    background: var(--qa-hov);
+  }
+}
+.qs-cell-t {
+  font: 500 15px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qs-cell-d {
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+}
+@media (max-width: 639px) {
+  .qs-link,
+  .qs-cell {
+    padding-inline: 16px;
+  }
+}
+
+/* =================== boxed panels (blocks that aren't a PageSection) =================== */
+
+.qs .qs-box {
+  padding: 24px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qs .qs-box.qs-box-sm {
+  padding: 16px;
+}
+.qs .qs-box h2 {
+  font: 500 16px / 24px var(--hc-sans);
+  letter-spacing: -0.1px;
+  color: var(--hc-ink);
+}
+.qs .qs-box h3 {
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+@media (max-width: 639px) {
+  .qs .qs-box {
+    padding: 16px;
+  }
+}
+/* An integration's head: its name in Funnel Display, as a page title. */
+.qs .qs-dhead h1 {
+  font: 500 26px / 32px var(--hc-disp);
+  letter-spacing: -0.5px;
+  color: var(--hc-ink);
+}
+/* A numbered step: the number in a small hairline square. */
+.qs-step {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line2);
+  font: 400 12px / 1 var(--hc-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink2);
+}

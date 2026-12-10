@@ -3,40 +3,38 @@ import { use } from "react";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { SettingsHeader } from "../components/settings-header";
 
+/** The list page while it loads: the search, then one panel of cells like the real grid. */
 export default function IntegrationsLoading() {
   const t = use(getAppTranslations("app.settings.integrations.loading"));
   return (
-    <div className="space-y-6">
+    <div className="qs space-y-6">
       <SettingsHeader
         title={t("integrations")}
         description={t("connectThirdPartyServicesTo")}
       />
 
-      <div className="space-y-8">
+      <div className="space-y-6">
         {/* Search skeleton */}
-        <Skeleton className="h-9 w-full" />
+        <Skeleton className="h-9 w-full max-w-md" />
 
-        {/* Category section skeleton */}
-        {[1, 2].map((section) => (
-          <div key={section} className="space-y-3">
+        {/* A panel of cells, as the grid (styles/clean-settings.css .qs-cells) */}
+        <section className="qa-sec">
+          <div className="qa-sec-h">
             <Skeleton className="h-4 w-28" />
-            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="rounded-xl border bg-card p-4 space-y-3"
-                >
-                  <Skeleton className="size-10 rounded-lg" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-4 w-24" />
-                    <Skeleton className="h-3 w-full" />
-                    <Skeleton className="h-3 w-3/4" />
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
-        ))}
+          <div className="qs-flush qs-cells">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div className="qs-cell" key={i}>
+                <Skeleton className="size-10" />
+                <div className="flex-1 space-y-2">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-3 w-full" />
+                  <Skeleton className="h-3 w-3/4" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

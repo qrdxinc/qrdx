@@ -258,7 +258,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
   };
 
   return (
-    <div className="rounded-xl border bg-card p-6 space-y-4">
+    <div className="qs-box space-y-4">
       {/* In the page's language, unlike the browser's own confirm() */}
       <AlertDialog
         onOpenChange={(open) => !open && setArchiving(null)}
