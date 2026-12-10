@@ -367,6 +367,60 @@
   }
 }
 
+/*
+ * A table wider than the page (phones) scrolls sideways inside its container
+ * and fades out on the side that has more, never at a hard edge (a
+ * scroll-driven mask; where that isn't supported it just scrolls).
+ */
+@property --qs-fade-s {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --qs-fade-e {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes qs-edge-fade {
+  from {
+    --qs-fade-s: 0px;
+    --qs-fade-e: 40px;
+  }
+  12% {
+    --qs-fade-s: 40px;
+  }
+  88% {
+    --qs-fade-e: 40px;
+  }
+  to {
+    --qs-fade-s: 40px;
+    --qs-fade-e: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .qs-set [data-slot="table-container"] {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--qs-fade-s),
+      #000 calc(100% - var(--qs-fade-e)),
+      transparent
+    );
+    animation: qs-edge-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+  [dir="rtl"] .qs-set [data-slot="table-container"] {
+    mask-image: linear-gradient(
+      to left,
+      transparent,
+      #000 var(--qs-fade-s),
+      #000 calc(100% - var(--qs-fade-e)),
+      transparent
+    );
+  }
+}
+
 /* Empty and plan-wall states: one quiet block between hairlines, no box. */
 .qs-set [data-slot="empty"] {
   border: 0;

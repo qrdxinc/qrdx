@@ -21,6 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@repo/design-system/components/ui/table";
+import { UserRemove } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
@@ -188,7 +189,7 @@ export function MembersTable({
               <TableCell>
                 {canChangeRole(member) ? (
                   <RoleSelect
-                    className="h-8"
+                    className="h-8 max-sm:w-28"
                     disabled={isPending}
                     label={t("roleForEmail", { email: member.email })}
                     onChange={(role) => changeRole(member, role)}
@@ -216,13 +217,16 @@ export function MembersTable({
               {canManage && (
                 <TableCell className="text-end">
                   {canRemove(member) && (
+                    // Phones: the icon alone, so name, role and the action fit.
                     <Button
+                      className="max-sm:size-9 max-sm:px-0"
                       disabled={isPending}
                       onClick={() => setRemoving(member)}
                       size="sm"
                       variant="ghost"
                     >
-                      {t("remove")}
+                      <UserRemove aria-hidden className="sm:hidden" />
+                      <span className="max-sm:sr-only">{t("remove")}</span>
                     </Button>
                   )}
                 </TableCell>
