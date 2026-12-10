@@ -44,10 +44,7 @@ export function ReportForm({
 
   if (state.status === "success") {
     return (
-      <div
-        aria-live="polite"
-        className="flex flex-col items-start gap-3 py-4"
-      >
+      <div aria-live="polite" className="flex flex-col items-start gap-3 py-4">
         <TickCircle
           aria-hidden
           variant="Bulk"
@@ -68,10 +65,7 @@ export function ReportForm({
     error?.field === name ? "report-error" : undefined;
 
   return (
-    <form
-      action={formAction}
-      className="space-y-5"
-    >
+    <form action={formAction} className="space-y-5">
       <div className="space-y-2">
         <Label htmlFor="report-url">QR code link</Label>
         <Input

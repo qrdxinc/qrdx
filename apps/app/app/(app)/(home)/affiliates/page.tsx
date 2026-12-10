@@ -172,7 +172,11 @@ export default function AffiliatesPage() {
       </section>
       <Band />
 
-      <section aria-labelledby="apply-title" className="scroll-mt-24" id="apply">
+      <section
+        aria-labelledby="apply-title"
+        className="scroll-mt-24"
+        id="apply"
+      >
         <SectionHead
           id="apply-title"
           sub="It takes a minute. Once you're approved, your link and earnings are in Settings, under Affiliate program."

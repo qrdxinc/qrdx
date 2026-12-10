@@ -48,7 +48,8 @@ export default async function ReportAbusePage({
   const [params, requestHeaders] = await Promise.all([searchParams, headers()]);
   const defaultUrl = defaultTarget(params, requestHeaders.get("referer"));
 
-  const link = "font-medium text-foreground underline decoration-[var(--hc-line2)] underline-offset-4 transition-colors hover:decoration-current";
+  const link =
+    "font-medium text-foreground underline decoration-[var(--hc-line2)] underline-offset-4 transition-colors hover:decoration-current";
   return (
     <main className="flex w-full flex-col">
       <PageHero

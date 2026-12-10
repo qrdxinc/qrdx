@@ -227,7 +227,11 @@ export default async function SuccessPage({
       {steps.length > 0 && (
         <Row inner={cn("hc-cells", steps.length === 3 ? "c3" : "c2")}>
           {steps.map((step) => (
-            <Link className="hc-cell qx-cell-link" href={step.href} key={step.href}>
+            <Link
+              className="hc-cell qx-cell-link"
+              href={step.href}
+              key={step.href}
+            >
               <step.icon aria-hidden className="hc-ix" />
               <h2>
                 {t(`steps.${step.title}`)}
@@ -280,9 +284,7 @@ function OutcomeIcon({ kind }: { kind: CheckoutOutcome["kind"] }) {
         aria-hidden
         className={cn(
           "size-6",
-          kind === "active"
-            ? "text-[var(--hc-ok)]"
-            : "text-[var(--hc-ink2)]",
+          kind === "active" ? "text-[var(--hc-ok)]" : "text-[var(--hc-ink2)]",
         )}
         variant="Bold"
       />
