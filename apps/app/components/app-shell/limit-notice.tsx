@@ -57,11 +57,11 @@ export function LimitNoticeView({
         <TooltipTrigger asChild>
           <Link
             aria-label={t("lineStatusMorePlanUsage", { line, status, more })}
-            className="text-primary hover:bg-foreground/[0.05] focus-visible:ring-ring/50 flex size-9 items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-[3px]"
+            className="qa-it text-primary"
             href={usageHref}
             onClick={onNavigate}
           >
-            <Warning2 aria-hidden className="size-4" />
+            <Warning2 aria-hidden />
           </Link>
         </TooltipTrigger>
         <TooltipContent side="right">
@@ -73,20 +73,16 @@ export function LimitNoticeView({
   }
 
   return (
-    <Link
-      className="bg-foreground/[0.035] hover:bg-foreground/[0.06] focus-visible:ring-ring/50 block rounded-lg px-3 py-2.5 outline-none transition-colors focus-visible:ring-[3px]"
-      href={usageHref}
-      onClick={onNavigate}
-    >
-      <span className="flex items-baseline justify-between gap-2 text-xs">
-        <span className="truncate font-medium">{top.label}</span>
+    <Link className="qa-limit" href={usageHref} onClick={onNavigate}>
+      <span className="flex items-baseline justify-between gap-2 text-[12.5px]">
+        <span className="text-muted-foreground truncate">{top.label}</span>
         <span className="text-primary shrink-0 font-medium tabular-nums">
           {value}
         </span>
       </span>
       <Progress
         aria-label={t("labelUsed", { label: top.label })}
-        className="mt-2 h-1"
+        className="mt-2.5"
         value={meterPercent(top)}
       />
       <span className="text-muted-foreground mt-1.5 block truncate text-[11px]">

@@ -37,6 +37,13 @@ export const ACCOUNT_PATHS = [
   "/sign-out",
 ] as const;
 
+/**
+ * The signed-in app: the dashboard, settings and the playground's editor.
+ * Both themes, dark the default (owner, 4 Dec 2026): the theme provider
+ * starts dark here unless the person picked a theme (app/providers.tsx).
+ */
+export const APP_PATHS = ["/dashboard", "/settings", "/playground"] as const;
+
 /** "/es/scan" → "/scan": any language prefix. */
 function withoutLanguage(pathname: string): string {
   const match = /^\/([^/]+)(\/.*)?$/.exec(pathname);
@@ -49,5 +56,18 @@ export function isCleanPath(pathname: string | null): boolean {
   const path = withoutLanguage(pathname);
   return [...CLEAN_PATHS, ...ACCOUNT_PATHS].some(
     (clean) => path === clean || path.startsWith(`${clean}/`),
+  );
+}
+
+/**
+ * Whether the theme starts dark at `pathname` for someone who never picked
+ * one: the app's pages, and the pages on the way into an account (light
+ * whatever the theme, so the default only decides the app after signing in).
+ */
+export function startsDark(pathname: string | null): boolean {
+  if (!pathname) return false;
+  const path = withoutLanguage(pathname);
+  return [...APP_PATHS, ...ACCOUNT_PATHS].some(
+    (start) => path === start || path.startsWith(`${start}/`),
   );
 }
