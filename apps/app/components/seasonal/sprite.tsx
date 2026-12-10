@@ -187,17 +187,17 @@ const GRIDS = {
     ".....kkkkk.....",
     "......kkk......",
     "....kkkmkkk....",
-    "..kkmmwwmmwkk..",
-    "..kwmGwwmmwwk..",
-    ".kmmwwmmwwmmwk.",
-    ".kmmwwmmwwmmwk.",
-    "kkwwmmwwmmgwmkk",
-    "kmwwmmwwmmwwmmk",
-    "kkmmwwmmwwmmwkk",
-    ".kmgwwmmwwmmwk.",
-    ".kwwmmwwmmwwmk.",
-    "..kwmmwwmGwwk..",
-    "..kkwwmmwwmkk..",
+    "..kkmwwmwwmkk..",
+    "..kwmGwmwwmwk..",
+    ".kmmmmmmmmmmmk.",
+    ".kwwmwwmwwgwwk.",
+    "kkwwmwwGwwmwwkk",
+    "kmmmmmmmmmmmmmk",
+    "kkwwmwwmwwmwwkk",
+    ".kwwgwwmwwmwwk.",
+    ".kmmmmmmmmmmmk.",
+    "..kwmwwmwGmwk..",
+    "..kkmwwmwwmkk..",
     "....kkkmkkk....",
     "......kkk......",
   ],
@@ -290,11 +290,15 @@ export function balloonsGrid(year: number): string[] {
   return columns[0].map((_, y) => columns.map((column) => column[y]).join(""));
 }
 
-const gridOf = (name: SpriteName): readonly string[] =>
+/** Every sprite's name. */
+export const SPRITE_NAMES = Object.keys(COLOR) as SpriteName[];
+
+/** A sprite's grid (the balloons spell 2027 unless given another year's). */
+export const spriteRows = (name: SpriteName): readonly string[] =>
   name === "balloons" ? balloonsGrid(2027) : GRIDS[name];
 
 /** Width / height of a sprite's grid. */
-export function spriteGrid(name: SpriteName, grid = gridOf(name)) {
+export function spriteGrid(name: SpriteName, grid = spriteRows(name)) {
   return { columns: grid[0]?.length ?? 1, rows: grid.length };
 }
 
@@ -354,7 +358,7 @@ export function Sprite({
   /** Drawn on top, in the grid's own coordinates (eyelids). */
   children?: ReactNode;
 }) {
-  const art = grid ?? gridOf(name);
+  const art = grid ?? spriteRows(name);
   const key = art.join("/");
   let paths = cache.get(key);
   if (!paths) {
