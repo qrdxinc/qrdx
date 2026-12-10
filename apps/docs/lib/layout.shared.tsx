@@ -3,14 +3,13 @@ import { GithubLogo } from "@repo/design-system/components/icons";
 import type { BaseLayoutProps, LinkItemType } from "fumadocs-ui/layouts/shared";
 import { DashboardLink } from "@/components/docs/docs-header-links";
 import { QrdxLogo } from "@/components/qrdx-logo";
-import { QrdxLogoAnimation } from "@/components/qrdx-logo-animation";
 
-export const logo = (
-  <>
-    <QrdxLogo className="size-5 md:hidden block text-primary" />
-    <QrdxLogoAnimation size={24} className="hidden md:block" />
-  </>
-);
+/**
+ * The mark as qrdx.dev's header draws it: still, in the blue (the kit's
+ * .hc-brand). The morphing mark looped forever beside the reading column;
+ * a persistent element doesn't loop.
+ */
+export const logo = <QrdxLogo aria-hidden className="fill-current" />;
 
 /**
  * The header's right-hand items: the Dashboard button (primary, into the
@@ -47,7 +46,7 @@ export function baseOptions(): BaseLayoutProps {
       title: (
         <>
           {logo}
-          <span className="font-medium in-[header_&]:text-[15px]">QRdx</span>
+          <span>QRdx</span>
         </>
       ),
     },
