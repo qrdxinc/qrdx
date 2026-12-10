@@ -870,3 +870,85 @@
   grid-area: d;
   margin-top: -4px;
 }
+
+/* =================== Themes (.qd-th) =================== */
+
+/* A section's head on the page: the title, one muted line, room under it. */
+.qd-sh {
+  margin-bottom: 16px;
+}
+.qd-sh h2 {
+  font: 500 16px / 24px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qd-sh p {
+  margin-top: 2px;
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+/* A well that opens the theme: the blue ring inside it on keyboard focus. */
+.qd-well-link {
+  outline: none;
+}
+.qd-well-link:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+
+/* =================== The page editor's chrome (.qd-pe) =================== */
+
+/*
+ * A customer's page in the app (the editor's phone preview, any .lp-root):
+ * drawn as visitors see it on /p/<slug>, not in the app's look. The clean
+ * scope turns the design system's corners square, its shadows off and its
+ * faces to Funnel; the landing blocks read those tokens (rounded-lg, shadow,
+ * font-sans), so inside a page they're the design system's own again (the
+ * values of packages/design-system/styles/globals.css and the Mona Sans stack
+ * in styles.css; keep them in step).
+ */
+:is(.qx-app, :root:has(.qx-app)) .lp-root {
+  --radius: 1.4rem;
+  --font-mona-sans: "Mona Sans", var(--font-arabic), "Mona Sans Fallback";
+  --font-display: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+  --shadow-2xs: 0px 2px 3px 0px hsl(0 0% 0% / 0.08);
+  --shadow-xs: 0px 2px 3px 0px hsl(0 0% 0% / 0.08);
+  --shadow-sm:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 1px 2px -1px hsl(0 0% 0% / 0.16);
+  --shadow:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 1px 2px -1px hsl(0 0% 0% / 0.16);
+  --shadow-md:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 2px 4px -1px hsl(0 0% 0% / 0.16);
+  --shadow-lg:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 4px 6px -1px hsl(0 0% 0% / 0.16);
+  --shadow-xl:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 8px 10px -1px hsl(0 0% 0% / 0.16);
+  --shadow-2xl: 0px 2px 3px 0px hsl(0 0% 0% / 0.4);
+  font-family: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The blocks: one hairline list (rows share their lines), the open block with a blue edge, a hidden one dimmed. */
+.qd-pe [data-editor-block] {
+  margin-block: 0;
+  border-color: var(--hc-line);
+  background: transparent;
+  box-shadow: none;
+}
+.qd-pe [data-editor-block] + [data-editor-block] {
+  margin-top: -1px;
+}
+.qd-pe [data-editor-block][class*="ring-2"] {
+  position: relative;
+  z-index: 1;
+  border-color: var(--qa-blue2);
+  box-shadow: inset 2px 0 0 var(--qa-blue2);
+}
+/* The notices above the blocks (samples, problems): hairline cells, not grey pills. */
+.qd-pe [role="tabpanel"] > .bg-muted,
+.qd-pe [role="tabpanel"] > p.bg-muted {
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+/* No blocks yet: a dashed hairline. */
+.qd-pe [role="tabpanel"] .border-dashed {
+  border-color: var(--hc-line2);
+}

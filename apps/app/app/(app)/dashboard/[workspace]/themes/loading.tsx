@@ -9,44 +9,40 @@ const CARDS = [0, 1, 2, 3, 4, 5, 6, 7];
 /**
  * The themes page's skeleton (themes/_components/themes-manager.tsx and
  * theme-card.tsx): the header with its badges and New theme, the search
- * and sort row, a section heading and the grid of theme tiles.
+ * and sort toolbar, a section heading and the ruled grid of theme cells.
  */
 export default function ThemesLoading() {
   return (
     <LoadingRegion>
       <PageHeaderSkeleton>
-        <Skeleton className="h-5 w-20 rounded-full" />
-        <Skeleton className="h-5 w-12 rounded-full" />
-        <Skeleton className="h-8 w-28" />
+        <Skeleton className="h-5 w-20" />
+        <Skeleton className="h-5 w-12" />
+        <Skeleton className="h-9 w-32" />
       </PageHeaderSkeleton>
 
-      <div className="space-y-8">
-        <div className="flex flex-wrap items-center justify-end gap-2">
+      <div className="space-y-10">
+        <div className="qd-bar !mb-0">
           <Skeleton className="h-9 w-full sm:w-64" />
-          <Skeleton className="h-9 w-44" />
+          <Skeleton className="qd-end h-9 w-44" />
         </div>
 
         <section className="space-y-4">
-          <div className="space-y-0.5">
-            <div className="flex h-6 items-center">
-              <Skeleton className="h-4 w-32" />
-            </div>
-            <div className="flex h-5 items-center">
-              <Skeleton className="h-4 w-72 max-w-full" />
-            </div>
+          <div className="qd-sh">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="mt-2 h-4 w-72 max-w-full" />
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="qd-grid qd-tiles">
             {CARDS.map((card) => (
-              <div className="flex flex-col rounded-xl" key={card}>
-                <div className="bg-muted/40 flex items-center justify-center rounded-xl p-6">
-                  <Skeleton className="size-32 rounded-md" />
+              <div className="flex flex-col" key={card}>
+                <div className="qd-well flex items-center justify-center p-6">
+                  <Skeleton className="size-32" />
                 </div>
-                <div className="flex items-center justify-between gap-2 p-3">
+                <div className="flex items-start justify-between gap-2 px-4 pt-3 pb-4">
                   <div className="min-w-0 space-y-1.5 py-0.5">
                     <Skeleton className="h-4 w-24" />
                     <Skeleton className="h-3 w-16" />
                   </div>
-                  <Skeleton className="size-9 shrink-0 rounded-full" />
+                  <Skeleton className="size-9 shrink-0" />
                 </div>
               </div>
             ))}

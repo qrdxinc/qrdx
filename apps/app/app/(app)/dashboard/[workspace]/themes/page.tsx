@@ -48,7 +48,7 @@ export default async function ThemesPage() {
   const atLimit = personalThemes.length >= limit;
 
   return (
-    <div className="space-y-6">
+    <div className="qd-th">
       <PageHeader
         description={
           team
@@ -74,7 +74,7 @@ export default async function ThemesPage() {
       </PageHeader>
 
       {limited && atLimit && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
+        <div className="qd-empty mb-6 flex flex-wrap items-center justify-between gap-3 p-4">
           <p className="text-sm">
             {t("theValuePlanIncludesLimit", {
               value: PLAN_NAMES[personalPlan],
