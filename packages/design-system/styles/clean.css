@@ -227,16 +227,64 @@
 /* Square corners everywhere. The theme's radius is 0 above; this catches the classes that don't read it
    (rounded-full, rounded-[6px]): pills, badges, avatars and status dots become squares, as the kit draws them. A
    spinner stays a ring. Codes are SVG shapes and keep their own.
-   A picture of a real device ([data-device]: the phone, apps/app/components/mockups/phone-frame.tsx) keeps its
-   real shape, and so does the hosted page on its screen, which has to look the way it does on a phone (round
-   buttons where its theme has them): neither is squared, and inside one the theme's radius is the design system's
-   normal value (globals.css) again. */
+   A picture of a real device ([data-device]: the phone, apps/app/components/mockups/phone-frame.tsx) keeps its real
+   shape: its body, screen corners, island and buttons aren't squared. What its screen shows is a hosted page
+   (.lp-root), which the rules below draw as visitors see it. */
 :is(.qx-clean, :root:has(.qx-clean))
-  [class*="rounded"]:not(.animate-spin, [data-device], [data-device] *) {
+  [class*="rounded"]:not(
+    .animate-spin,
+    [data-device],
+    [data-device] :not(.lp-root, .lp-root *)
+  ) {
   border-radius: 0;
 }
-:is(.qx-clean, :root:has(.qx-clean)) [data-device] {
+
+/* A hosted page shown inside a clean page (.lp-root: on a device's screen, the community's previews, the page
+   editor's preview) looks as it does at /p/<slug>, not in the kit's look: the design system's own radius, shadows
+   and faces (the values of globals.css and the Mona Sans stack in apps/app/styles/styles.css; keep them in step),
+   and the kit's rules on its corners, headings and buttons undone (revert-layer: back to the layered Tailwind
+   values the page renders with; the doubled class outranks the kit's selectors, hover ones included). */
+:is(.qx-clean, :root:has(.qx-clean)) .lp-root {
   --radius: 1.4rem;
+  --font-mona-sans: "Mona Sans", var(--font-arabic), "Mona Sans Fallback";
+  --font-display: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+  --shadow-2xs: 0px 2px 3px 0px hsl(0 0% 0% / 0.08);
+  --shadow-xs: 0px 2px 3px 0px hsl(0 0% 0% / 0.08);
+  --shadow-sm:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 1px 2px -1px hsl(0 0% 0% / 0.16);
+  --shadow:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 1px 2px -1px hsl(0 0% 0% / 0.16);
+  --shadow-md:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 2px 4px -1px hsl(0 0% 0% / 0.16);
+  --shadow-lg:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 4px 6px -1px hsl(0 0% 0% / 0.16);
+  --shadow-xl:
+    0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 8px 10px -1px hsl(0 0% 0% / 0.16);
+  --shadow-2xl: 0px 2px 3px 0px hsl(0 0% 0% / 0.4);
+  font-family: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .lp-root.lp-root [class*="rounded"] {
+  border-radius: revert-layer;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .lp-root.lp-root
+  :is(h1, h2, h3, .font-display) {
+  font-family: revert-layer;
+  font-stretch: revert-layer;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .lp-root.lp-root [data-slot="button"] {
+  height: revert-layer;
+  border: revert-layer;
+  border-radius: revert-layer;
+  background-color: revert-layer;
+  box-shadow: revert-layer;
+  font-family: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  letter-spacing: revert-layer;
+  text-transform: revert-layer;
+  color: revert-layer;
+  transition: revert-layer;
 }
 
 /* Headings and .font-display in Funnel Display (the design system's utility reads the sans variable). */

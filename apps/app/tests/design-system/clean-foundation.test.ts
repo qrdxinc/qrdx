@@ -102,19 +102,29 @@ describe("clean.css", () => {
     ]) {
       expect(css).toContain(token);
     }
-    expect(css).toMatch(
-      /\[class\*="rounded"\]:not\(\.animate-spin, \[data-device\], \[data-device\] \*\) \{\s*border-radius: 0;/,
+    // Square everywhere but a spinner and a device's own frame
+    expect(css.replace(/\s+/g, " ")).toContain(
+      '[class*="rounded"]:not( .animate-spin, [data-device], [data-device] :not(.lp-root, .lp-root *) ) { border-radius: 0; }',
     );
   });
 
-  it("leaves a device and the page on its screen their real corners", () => {
-    // The design system's own radius, which a hosted page has at /p/<slug>
-    const normal = globals.match(/--radius: ([^;]+);/)?.[1];
-    expect(normal).toBeTruthy();
-    expect(css).toMatch(
-      new RegExp(
-        `\\[data-device\\] \\{\\s*--radius: ${normal?.replace(".", "\\.")};`,
-      ),
+  it("draws a hosted page inside a clean page as visitors see it", () => {
+    const flat = css.replace(/\s+/g, " ");
+    // The design system's own radius and shadows, which a page has at /p/<slug>
+    const block = flat.match(/\.lp-root \{([^}]*)\}/)?.[1] ?? "";
+    for (const token of ["--radius", "--shadow-sm", "--shadow-lg"]) {
+      const normal = globals
+        .replace(/\s+/g, " ")
+        .match(new RegExp(`${token}: ([^;]+);`))?.[1];
+      expect(normal, token).toBeTruthy();
+      expect(block).toContain(`${token}: ${normal};`);
+    }
+    // The kit's corners, headings and buttons undone inside it
+    expect(flat).toContain(
+      '.lp-root.lp-root [class*="rounded"] { border-radius: revert-layer; }',
+    );
+    expect(flat).toMatch(
+      /\.lp-root\.lp-root \[data-slot="button"\] \{ height: revert-layer;/,
     );
     expect(phoneFrame).toContain('data-device="phone"');
   });
