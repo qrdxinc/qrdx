@@ -48,7 +48,6 @@ import {
 import { isNavItemActive } from "./nav-config";
 import type { ShellData } from "./shell-data";
 import { showsSidebarUpgrade, UpgradeRow } from "./upgrade-row";
-import { WhatsNewCards } from "./whats-new-cards";
 
 /** In the icon rail every row is a square with its label in a tooltip. */
 function RailTip({
@@ -327,8 +326,8 @@ function AreaPanel({
  * (nav-areas.ts) are the dashboard, Codes, Pages & forms and Settings; the
  * URL picks the open one, and changing it slides the panels sideways
  * (deeper from the right, back from the left; instant with reduced
- * motion). The logo and the workspace switcher (top), the What's new
- * cards, the notices and Collapse (bottom) stay put in every area.
+ * motion). The logo and the workspace switcher (top), the notices and
+ * Collapse (bottom) stay put in every area.
  * `collapsed` turns it into an icon rail (desktop only).
  * Without shell data (signed out, or the lookup failed) only the account
  * settings are listed.
@@ -459,7 +458,6 @@ export function AppSidebar({
       </div>
 
       <div className="qa-foot">
-        {!collapsed && <WhatsNewCards onNavigate={onNavigate} />}
         {shell && showsSidebarUpgrade(shell.limits) && (
           <UpgradeRow collapsed={collapsed} onNavigate={onNavigate} />
         )}
