@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // The app's skeletons (components/clean/skeleton.tsx) in jsdom, which has no
 // layout: nothing is measured, so a reveal is instant and the content is in
 // the document as soon as its data is. While loading, the sample sits in an
