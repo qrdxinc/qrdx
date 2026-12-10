@@ -21,6 +21,10 @@
 /* =================== the page =================== */
 
 .qs {
+  /* A containing block for what's absolutely positioned inside (hidden inputs of
+     switches and checkboxes, sr-only labels): without one they sit at their place
+     in the long page and make the document itself scroll behind the frame. */
+  position: relative;
   width: 100%;
   max-width: 1040px;
 }
@@ -357,6 +361,16 @@
   }
   .qs-theme-pic {
     margin-bottom: 8px;
+  }
+  .qs-theme-tick {
+    top: 4px;
+    inset-inline-end: 4px;
+    width: 14px;
+    height: 14px;
+  }
+  .qs-theme-tick svg {
+    width: 9px;
+    height: 9px;
   }
 }
 
