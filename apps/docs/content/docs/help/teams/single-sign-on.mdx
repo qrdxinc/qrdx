@@ -70,7 +70,7 @@ A verified domain covers its subdomains too, so `acme.com` also covers `eu.acme.
 
 ## What your team sees
 
-1. On the sign-in page, they enter their work email and click **Email me a code**, like any email sign-in.
+1. On the sign-in page, they enter their work email and click **Continue**, like any email sign-in.
 2. Before sending a code, QRdx checks the address's domain. For your verified domain, it says your company signs in with single sign-on and offers **Continue with SSO**. No code is sent unless they ask for one.
 3. **Continue with SSO** sends them to your identity provider, then back to QRdx, signed in and in your workspace.
 
@@ -119,7 +119,7 @@ Once your domain is verified, you can make your identity provider the only way i
 
 While it's on, for an address at your domain:
 
-- Email codes, Google and GitHub don't sign them in<IfAvailable feature="passkeys">, and nor does **Continue with passkey**</IfAvailable>. They see that your company requires single sign-on, and **Continue with SSO**.
+- Email codes, Google and GitHub don't sign them in<IfAvailable feature="passkeys">, and nor does a passkey on its own</IfAvailable>. They see that your company requires single sign-on, and **Continue with SSO**.
 - Their [two-step verification](/docs/help/privacy-and-security/two-step-verification) still applies after your identity provider signs them in.<IfAvailable feature="passkeys"> A passkey still works as that second step.</IfAvailable>
 - A sign-in lasts 24 hours at most. Then they go through your identity provider again, so someone you unassign there can't sign in to QRdx again, and is signed out within a day.
 - Their QRdx email can't be changed to an address elsewhere, and nobody else's can be changed to one at your domain. Signing in with single sign-on is how an address there gets into QRdx.

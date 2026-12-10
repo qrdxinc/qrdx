@@ -18,7 +18,7 @@ QRdx issues the license key with the agreement. To get one, use the [enterprise 
 
 - Docker with Compose v2 and BuildKit (Docker Desktop and current Docker Engine include both), or Node.js 22 (22.22.3 or later) and [Bun](https://bun.com/docs/installation) 1.4 for the manual setup.
 - At least 8 GB of memory for Docker while the image builds.
-- A way to sign in, so accounts can be created: a GitHub or Google OAuth app, or [Resend](https://resend.com) for email sign-in codes. Sign-in codes are emailed only when `NEXT_PUBLIC_APP_URL` isn't `localhost`. `bun run dev` prints them in the terminal instead, but the Docker image doesn't, so a local Docker test needs GitHub or Google sign-in. The sign-in page shows only the ways in that work on your server, and says sign-in isn't set up when none do. It still offers **Continue with passkey**, which works only for an account that already has a passkey.
+- A way to sign in, so accounts can be created: a GitHub or Google OAuth app, or [Resend](https://resend.com) for email sign-in codes. Sign-in codes are emailed only when `NEXT_PUBLIC_APP_URL` isn't `localhost`. `bun run dev` prints them in the terminal instead, but the Docker image doesn't, so a local Docker test needs GitHub or Google sign-in. The sign-in page shows only the ways in that work on your server, and says sign-in isn't set up when none do. After someone enters their email, it asks for that account's passkey when it has one and passkeys work on your server.
 - Postgres: the container bundled in `docker-compose.yml`, or a [Neon](https://neon.tech) database.
 - For anything beyond a local test, a domain and a reverse proxy that terminates HTTPS.
 
