@@ -228,8 +228,9 @@
     transparent
   );
 }
-/* the rail's arrows: square, a hairline, on the stage's middle */
-.qx-clean .qx-cm-arrow {
+/* the rail's arrows: square, a hairline, on the stage's middle (also the legacy theme dialog's, portalled outside
+   the root: hence :root:has(.qx-clean)) */
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-arrow {
   width: 40px;
   height: 40px;
   border: 1px solid var(--hc-line2);
@@ -243,11 +244,11 @@
     transform var(--t-press) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .qx-clean .qx-cm-arrow:hover {
+  :is(.qx-clean, :root:has(.qx-clean)) .qx-cm-arrow:hover {
     border-color: var(--hc-ink2);
   }
 }
-.qx-clean .qx-cm-arrow:active {
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-arrow:active {
   transform: translateY(-50%) scale(0.97);
 }
 
@@ -255,7 +256,7 @@
 .qx-clean .qx-cm-card {
   background: var(--hc-bg);
 }
-.qx-clean .qx-cm-stage {
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-stage {
   background: var(--hc-bg2);
 }
 .qx-clean .qx-cm-art {
