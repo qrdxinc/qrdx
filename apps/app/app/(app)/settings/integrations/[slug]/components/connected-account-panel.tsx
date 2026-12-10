@@ -273,7 +273,7 @@ function FilePickerSettings({
             </Button>
           </div>
           {picked.warning && (
-            <p className="flex items-start gap-1.5 text-amber-700 text-xs dark:text-amber-400">
+            <p className="flex items-start gap-1.5 text-[var(--hc-warn)] text-xs">
               <Warning2 aria-hidden className="mt-px size-3.5 shrink-0" />
               {picked.warning}
             </p>

@@ -497,7 +497,7 @@ export function TwoFactorSetupDialog({
               ).map(({ value, Icon, title, detail, disabled }) => (
                 <Label
                   className={cn(
-                    "has-[[data-state=checked]]:border-foreground/40 has-[[data-state=checked]]:bg-muted/40 flex cursor-pointer items-start gap-3 rounded-lg border p-4 font-normal transition-colors",
+                    "qs-option flex cursor-pointer items-start gap-3 rounded-lg border p-4 font-normal transition-colors",
                     disabled && "cursor-not-allowed opacity-60",
                   )}
                   htmlFor={`${id}-${value}`}

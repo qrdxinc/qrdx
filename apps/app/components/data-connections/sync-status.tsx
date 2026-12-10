@@ -68,12 +68,13 @@ function statusLabel(
   return t(`status.${status}`);
 }
 
+// The status square's colour: the clean look's status tokens (styles/clean.css).
 const DOTS: Record<SyncState["status"], string> = {
-  idle: "bg-muted-foreground/50",
-  ok: "bg-emerald-500",
-  retrying: "bg-amber-500",
-  failed: "bg-destructive",
-  paused: "bg-muted-foreground/40",
+  idle: "bg-[var(--hc-dim)]",
+  ok: "bg-[var(--hc-ok)]",
+  retrying: "bg-[var(--hc-warn)]",
+  failed: "bg-[var(--hc-bad)]",
+  paused: "bg-[var(--hc-dim)]",
 };
 
 interface SyncStatusProps {
@@ -102,7 +103,7 @@ export function SyncStatus({
         <p className="flex items-center gap-2 text-sm font-medium">
           <span
             aria-hidden
-            className={cn("size-2 rounded-full", DOTS[status])}
+            className={cn("size-[7px] shrink-0", DOTS[status])}
           />
           {statusLabel(status, state.attempts, t)}
         </p>

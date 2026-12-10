@@ -50,7 +50,7 @@ export function AuthorizedAppsView({ apps }: { apps: AuthorizedAppView[] }) {
   const [revoking, setRevoking] = useState<AuthorizedAppView | null>(null);
 
   return (
-    <div className="space-y-6">
+    <div className="qs space-y-6">
       <SettingsHeader
         description={t("appsYouveAllowedToUse")}
         title={t("authorizedApps")}
@@ -76,10 +76,11 @@ export function AuthorizedAppsView({ apps }: { apps: AuthorizedAppView[] }) {
           </EmptyContent>
         </Empty>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border">
+        // One hairline panel of ruled rows (styles/clean-settings.css).
+        <ul className="divide-y border">
           {apps.map((app) => (
             <li
-              className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center"
+              className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:px-6 sm:py-5"
               key={app.id}
             >
               <div className="flex min-w-0 flex-1 items-start gap-4">

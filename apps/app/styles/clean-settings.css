@@ -131,7 +131,7 @@
 
 /* =================== numbers =================== */
 
-/* Cells that share borders, the count in Doto over its label. */
+/* Cells that share borders: the label over the count in Doto. */
 .qs-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -140,8 +140,7 @@
 .qs-stat {
   display: flex;
   min-width: 0;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
+  flex-direction: column;
   gap: 10px;
   padding: 20px 24px 22px;
   box-shadow: -1px 0 0 var(--hc-line);
@@ -163,8 +162,8 @@
   font: 500 15px / 1 var(--hc-sans);
   color: var(--hc-mute);
 }
-/* Money: Funnel Display, tabular (Doto is for counts). */
-.qs-stat[data-kind="money"] dd {
+/* Money and values with words ("3 of 10"): Funnel Display, tabular (Doto is for counts). */
+.qs-stat[data-kind="words"] dd {
   font: 500 24px / 30px var(--hc-disp);
   letter-spacing: -0.3px;
 }
@@ -482,4 +481,39 @@
   font: 400 12px / 1 var(--hc-mono);
   font-variant-numeric: tabular-nums;
   color: var(--hc-ink2);
+}
+
+/* =================== tables =================== */
+
+/* Ruled rows with mono uppercase heads (the design system's table, restyled in place). */
+.qs [data-slot="table-head"] {
+  height: 36px;
+  font: 400 11.5px / 16px var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qs [data-slot="table-cell"] {
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.qs [data-slot="table-row"] {
+  border-color: var(--hc-line);
+}
+
+/* =================== dialogs (portaled, so not under .qs) =================== */
+
+/* A choice in a dialog (two-step setup's passkey or app): hairline, blue once chosen. */
+.qs-option {
+  border-color: var(--hc-line);
+}
+.qs-option:has([data-state="checked"]) {
+  border-color: var(--hc-blue);
+  background: var(--qa-sel);
+  box-shadow: inset 0 0 0 1px var(--hc-blue);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-option:not(:has([data-state="checked"])):hover {
+    background: var(--qa-hov);
+  }
 }

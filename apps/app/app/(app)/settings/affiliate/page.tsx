@@ -1,6 +1,5 @@
 import { auth } from "@repo/auth/server";
 import { SUPPORT_EMAIL } from "@repo/config";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Table,
@@ -18,6 +17,7 @@ import { use } from "react";
 import {
   SettingsRow,
   SettingsSection,
+  StatusMark,
 } from "@/app/(app)/settings/account/_components/settings-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { referralLink } from "@/lib/affiliates/links";
@@ -75,12 +75,22 @@ function Amounts({ totals }: { totals: ByCurrency }) {
   );
 }
 
-function Stat({ label, value }: { label: string; value: React.ReactNode }) {
+function Stat({
+  label,
+  value,
+  money,
+}: {
+  label: string;
+  value: React.ReactNode;
+  /** Amounts: Funnel Display, not Doto (Doto is for counts) */
+  money?: boolean;
+}) {
   return (
-    // One figure of a ruled strip (the grid draws the hairlines), no tile.
-    <div className="bg-background min-w-0 space-y-1 px-4 py-3">
-      <p className="text-muted-foreground text-xs">{label}</p>
-      <p className="truncate text-lg font-semibold tabular-nums">{value}</p>
+    // One cell of a strip that shares its hairlines (styles/clean-settings.css
+    // .qs-stat), the label right before the value.
+    <div className="qs-stat" data-kind={money ? "words" : undefined}>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
     </div>
   );
 }
@@ -155,7 +165,7 @@ export default async function AffiliateSettingsPage({
 
   return (
     <ConfirmIdentityProvider>
-      <div className="space-y-6">
+      <div className="qs space-y-6">
         <SettingsHeader
           description={t("earnAffiliateCommissionPercentOf", {
             AFFILIATE_COMMISSION_PERCENT,
@@ -164,9 +174,7 @@ export default async function AffiliateSettingsPage({
           title={t("affiliateProgram")}
         />
         {!loaded.ready ? (
-          <p className="rounded-lg border p-4 text-sm">
-            {t("theAffiliateProgramIsntAvailable")}
-          </p>
+          <p className="qs-note">{t("theAffiliateProgramIsntAvailable")}</p>
         ) : (
           <Dashboard dashboard={loaded.value} />
         )}
@@ -226,9 +234,9 @@ function Dashboard({ dashboard }: { dashboard: AffiliateDashboard }) {
     <>
       <SettingsSection
         action={
-          <Badge variant={suspended ? "outline" : "default"}>
+          <StatusMark tone={suspended ? "warn" : "ok"}>
             {suspended ? t("suspended") : t("approved")}
-          </Badge>
+          </StatusMark>
         }
         description={
           suspended
@@ -257,7 +265,7 @@ function Dashboard({ dashboard }: { dashboard: AffiliateDashboard }) {
             )}
           </SettingsRow>
         )}
-        <div className="grid grid-cols-1 gap-px bg-border py-5 sm:grid-cols-3">
+        <dl className="qs-stats qs-bleed">
           <Stat
             label={t("linkVisits")}
             value={dashboard.clicks.toLocaleString("en-US")}
@@ -270,7 +278,7 @@ function Dashboard({ dashboard }: { dashboard: AffiliateDashboard }) {
             label={t("payingCustomers")}
             value={dashboard.payingCustomers.toLocaleString("en-US")}
           />
-        </div>
+        </dl>
       </SettingsSection>
 
       <SettingsSection
@@ -280,20 +288,23 @@ function Dashboard({ dashboard }: { dashboard: AffiliateDashboard }) {
         id="earnings"
         title={t("earnings")}
       >
-        <div className="grid grid-cols-1 gap-px bg-border py-5 sm:grid-cols-3">
+        <dl className="qs-stats qs-bleed">
           <Stat
             label={t("onHold")}
+            money
             value={<Amounts totals={dashboard.totals.pending} />}
           />
           <Stat
             label={t("payable")}
+            money
             value={<Amounts totals={dashboard.totals.payable} />}
           />
           <Stat
             label={t("paid")}
+            money
             value={<Amounts totals={dashboard.totals.paid} />}
           />
-        </div>
+        </dl>
         <SettingsRow
           description={t("payoutsGoOutByHand", { AFFILIATE_MIN_PAYOUT_LABEL })}
           label={t("paypalEmail")}
