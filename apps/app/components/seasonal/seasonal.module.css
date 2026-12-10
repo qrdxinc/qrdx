@@ -2,7 +2,7 @@
    and the season's one colour, square speech bubbles and chips on hairlines,
    no shadows, glows or soft gradients. Transform/opacity only; static under
    reduced motion. The tokens fall back to the app's own outside the clean
-   pages' scope (the playground). */
+   pages' scope (the playground); type takes the page's own face. */
 
 /* Pixel sprites: ink is the page's ink, paper its background. */
 .pixel {
@@ -19,7 +19,9 @@
   border: 1px solid var(--hc-line2, var(--border));
   background: var(--hc-bg, var(--background));
   color: var(--hc-ink, var(--foreground));
-  font: 500 11px / 16px var(--hc-sans, inherit);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
   translate: -50% 4px;
   opacity: 0;
   scale: 0.96;
@@ -61,7 +63,9 @@
   border-bottom: 1px solid var(--hc-line, var(--border));
   background: var(--hc-bg, var(--background));
   color: var(--hc-ink2, var(--foreground));
-  font: 400 14px / 20px var(--hc-sans, inherit);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
 }
 
 .barIn {
@@ -128,7 +132,9 @@
   border: 1px solid var(--hc-line2, var(--border));
   background: var(--hc-bg, var(--background));
   color: var(--hc-ink2, var(--foreground));
-  font: 500 13px / 1 var(--hc-sans, inherit);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
   cursor: pointer;
   transition:
     background-color 150ms ease,
