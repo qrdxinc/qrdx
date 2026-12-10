@@ -29,39 +29,29 @@ export function eyebrowItems(tree: Root, url: string): Crumb[] {
 }
 
 /**
- * Above a page's title: the section in the accent, the folder inside it in
- * muted text. Nothing on the docs home, which is in no section.
+ * Above a page's title, as the site's eyebrow: the blue square, then the
+ * section in mono uppercase ink and the folders inside it in grey, apart by
+ * a slanted hairline. Nothing on the docs home, which is in no section.
  */
 export function PageEyebrow({ tree, url }: { tree: Root; url: string }) {
   const items = eyebrowItems(tree, url);
   if (items.length === 0) return null;
   const [section, ...rest] = items;
   return (
-    <p className="not-prose flex flex-wrap items-center gap-x-2 text-[0.8125rem] font-medium">
+    <p className="not-prose dx-eye">
+      <span aria-hidden className="hc-sq" />
       {section.url ? (
-        <Link
-          className="text-fd-primary transition-opacity hover:opacity-80"
-          href={section.url}
-        >
-          {section.name}
-        </Link>
+        <Link href={section.url}>{section.name}</Link>
       ) : (
-        <span className="text-fd-primary">{section.name}</span>
+        <span className="dx-eye-sec">{section.name}</span>
       )}
       {rest.map((item) => (
         <Fragment key={item.url ?? String(item.name)}>
-          <span aria-hidden className="text-fd-muted-foreground/50">
-            /
-          </span>
+          <i aria-hidden />
           {item.url ? (
-            <Link
-              className="text-fd-muted-foreground transition-colors hover:text-fd-foreground"
-              href={item.url}
-            >
-              {item.name}
-            </Link>
+            <Link href={item.url}>{item.name}</Link>
           ) : (
-            <span className="text-fd-muted-foreground">{item.name}</span>
+            <span>{item.name}</span>
           )}
         </Fragment>
       ))}

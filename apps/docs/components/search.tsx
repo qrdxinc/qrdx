@@ -76,7 +76,7 @@ export default function CustomSearchDialog(props: SharedProps) {
         type: "action",
         node: (
           <div className="inline-flex items-center gap-2 text-fd-muted-foreground">
-            <ArrowRight className="size-4" />
+            <ArrowRight className="size-4 shrink-0" />
             <p>
               {t.rich("jumpTo", {
                 name: String(page.name),
@@ -101,12 +101,13 @@ export default function CustomSearchDialog(props: SharedProps) {
       isLoading={query.isLoading}
       {...props}
     >
-      <SearchDialogOverlay />
-      <SearchDialogContent>
-        <SearchDialogHeader>
-          <SearchDialogIcon />
-          <SearchDialogInput />
-          <SearchDialogClose />
+      {/* The clean look: a square hairline dialog on a quiet ink wash (styles/clean-docs.css .dx-sd). */}
+      <SearchDialogOverlay className="dx-sd-overlay" />
+      <SearchDialogContent className="dx-sd">
+        <SearchDialogHeader className="dx-sd-head">
+          <SearchDialogIcon className="dx-sd-icon" />
+          <SearchDialogInput className="dx-sd-input" />
+          <SearchDialogClose className="dx-sd-close" />
         </SearchDialogHeader>
         {/* The Ask AI lane's entry point (components/chat/slot.tsx). */}
         <DocsChatSearchEntry

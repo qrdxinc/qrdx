@@ -39,12 +39,14 @@ export default async function Layout({ children }: LayoutProps<"/docs">) {
         >
           <RootProvider search={{ SearchDialog: CustomSearchDialog }}>
             {/*
-              fumadocs' notebook layout: one header across the top (the
-              logo, search in the middle with its ⌘K hint, Dashboard and
-              GitHub on the right), the tabs (Help, Guides, Developers) in
-              a row under it, the sidebar and the page below. Under `lg` the tabs become a switcher at
-              the top of the sidebar and the header items move into the
-              mobile menu (lib/layout.shared.tsx).
+              fumadocs' notebook layout in the clean look: one header across
+              the top (the logo, search with its ⌘K hint and Ask AI,
+              Dashboard, GitHub, the theme and the sidebar toggle;
+              components/docs/docs-header.tsx), the tabs (Help, Guides,
+              Developers) in a row under it, the sidebar and the page below.
+              Under `lg` the tabs become a switcher at the top of the sidebar
+              and the header items move into the mobile menu
+              (lib/layout.shared.tsx).
             */}
             <DocsLayout
               tree={tree}
@@ -62,14 +64,12 @@ export default async function Layout({ children }: LayoutProps<"/docs">) {
                 title: (
                   <>
                     {logo}
-                    <span className="font-medium text-[15px]">QRdx</span>
-                    <span className="font-normal text-[15px] text-fd-muted-foreground">
-                      {t("docs")}
-                    </span>
+                    <span>QRdx</span>
+                    <span className="dx-brand-sub">{t("docs")}</span>
                   </>
                 ),
               }}
-              sidebar={{ className: "border-e" }}
+              sidebar={{ className: "dx-side" }}
             >
               <JsonLd data={organizationSchema} />
               {children}

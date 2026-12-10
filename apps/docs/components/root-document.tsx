@@ -1,4 +1,5 @@
 import "@/styles/styles.css";
+import { cleanFonts } from "@repo/design-system/lib/clean-fonts";
 import { cn } from "@repo/design-system/lib/utils";
 import { getMessages } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -6,7 +7,6 @@ import { Provider } from "@/app/providers";
 import { ConsentEarlyScript } from "@/components/consent/consent-early-script";
 import { RootIntlProvider } from "@/components/root-intl-provider";
 import { SearchHighlightStyle } from "@/components/search-highlight-style";
-import { fonts } from "@/lib/fonts";
 import {
   CHROME_NAMESPACES,
   DOCS_LOCALE,
@@ -18,6 +18,12 @@ import {
  * (apps/app/components/root-document.tsx) without what only the main app
  * has, such as the sign-in dialog, the editor's saved state and the
  * availability context (the docs decide availability on the server).
+ *
+ * The docs are in the clean look of qrdx.dev's other public pages:
+ * `.qx-clean` and the four faces' variables (`cleanFonts`) sit on <html>,
+ * so what fumadocs and Radix portal to <body> (search, menus, the
+ * assistant, the cookie banner) is inside the scope too
+ * (@repo/design-system/styles/clean.css, styles/clean-docs.css).
  */
 export async function RootDocument({
   children,
@@ -30,7 +36,10 @@ export async function RootDocument({
   const messages = await getMessages();
   return (
     <html
-      className={cn(fonts)}
+      className={cn(
+        cleanFonts,
+        "qx-clean touch-manipulation font-sans antialiased",
+      )}
       dir="ltr"
       lang={DOCS_LOCALE}
       suppressHydrationWarning

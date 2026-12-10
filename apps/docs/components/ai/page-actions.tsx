@@ -8,7 +8,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@repo/design-system/components/ui/dropdown-menu";
-import { cn } from "@repo/design-system/lib/utils";
 import {
   ArrowDown2,
   Copy,
@@ -36,10 +35,10 @@ async function readMarkdown(markdownUrl: string): Promise<string> {
   return content;
 }
 
-const BUTTON =
-  "inline-flex h-8 items-center gap-2 border bg-fd-card text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent disabled:pointer-events-none disabled:opacity-60 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring";
+/** The kit's small secondary button (square, mono uppercase). */
+const BUTTON = "hc-b sec sm";
 
-const ITEM = "gap-2.5 [&_svg]:size-4 [&_svg]:text-fd-muted-foreground";
+const ITEM = "dx-mi";
 
 function OpenAiMark() {
   return (
@@ -58,9 +57,10 @@ function AnthropicMark() {
 }
 
 /**
- * One split button under the page title. The primary action copies the
- * page as Markdown; the menu repeats it, opens the Markdown, hands the page
- * to ChatGPT or Claude, and points at the MCP server docs.
+ * One split button under the page title, square and in the kit's mono
+ * (styles/clean-docs.css .dx-split). The primary action copies the page as
+ * Markdown; the menu repeats it, opens the Markdown, hands the page to
+ * ChatGPT or Claude, and points at the MCP server docs.
  */
 export function PageActions({
   markdownUrl,
@@ -102,32 +102,26 @@ export function PageActions({
     `https://claude.ai/new?${new URLSearchParams({ q: prompt() })}`;
 
   return (
-    <div className="not-prose inline-flex items-stretch">
+    <div className="not-prose dx-split">
       <button
         aria-live="polite"
-        className={cn(BUTTON, "rounded-s-full ps-3.5 pe-3")}
+        className={BUTTON}
         disabled={isLoading}
         onClick={copy}
         type="button"
       >
         {checked ? (
-          <Tick aria-hidden className="size-3.5" />
+          <Tick aria-hidden className="hc-ix" />
         ) : (
-          <Copy aria-hidden className="size-3.5 text-fd-muted-foreground" />
+          <Copy aria-hidden className="hc-ix" />
         )}
         {checked ? t("copied") : t("copyPage")}
       </button>
       <DropdownMenu modal={false}>
-        <DropdownMenuTrigger
-          aria-label={t("more")}
-          className={cn(
-            BUTTON,
-            "-ms-px rounded-e-full px-2.5 data-[state=open]:bg-fd-accent",
-          )}
-        >
-          <ArrowDown2 aria-hidden className="size-3.5" />
+        <DropdownMenuTrigger aria-label={t("more")} className={BUTTON}>
+          <ArrowDown2 aria-hidden className="hc-ix" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-64">
+        <DropdownMenuContent align="start" className="dx-menu w-64">
           <DropdownMenuItem className={ITEM} onSelect={() => copy()}>
             <Copy />
             {t("copyMarkdown")}
@@ -136,7 +130,7 @@ export function PageActions({
             <a href={markdownUrl} rel="noreferrer noopener" target="_blank">
               <DocumentText />
               {t("viewMarkdown")}
-              <ExportSquare className="ms-auto size-3.5!" />
+              <ExportSquare className="dx-mi-end" />
             </a>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
@@ -144,14 +138,14 @@ export function PageActions({
             <a href={chatgpt()} rel="noreferrer noopener" target="_blank">
               <OpenAiMark />
               {tc("openIn", { app: "ChatGPT" })}
-              <ExportSquare className="ms-auto size-3.5!" />
+              <ExportSquare className="dx-mi-end" />
             </a>
           </DropdownMenuItem>
           <DropdownMenuItem asChild className={ITEM}>
             <a href={claude()} rel="noreferrer noopener" target="_blank">
               <AnthropicMark />
               {tc("openIn", { app: "Claude" })}
-              <ExportSquare className="ms-auto size-3.5!" />
+              <ExportSquare className="dx-mi-end" />
             </a>
           </DropdownMenuItem>
           <DropdownMenuSeparator />

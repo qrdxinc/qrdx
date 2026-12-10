@@ -110,23 +110,25 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
       className={page.data.full ? undefined : "*:max-w-(--docs-page-width)"}
       // The section shows as an eyebrow above the title instead.
       breadcrumb={{ enabled: false }}
-      tableOfContent={{ style: "clerk" }}
+      // One section marked at a time, as the site's reading pages do: a
+      // hairline index with the section being read in blue
+      // (styles/clean-docs.css, #nd-toc).
+      tableOfContent={{ style: "normal", single: true }}
+      tableOfContentPopover={{ style: "normal" }}
+      // Previous and next as two ruled cells.
+      footer={{ className: "dx-pn" }}
     >
       <JsonLd data={techArticleSchema(page)} />
       {page.slugs.length > 0 && (
         <JsonLd data={breadcrumbSchema(await docsCrumbs(page))} />
       )}
       {page.slugs.length > 0 && <PageEyebrow tree={tree} url={page.url} />}
-      <DocsTitle className="text-[2rem] leading-[1.15] tracking-tight">
-        {page.data.title}
-      </DocsTitle>
-      <DocsDescription className="mb-3 text-[1.0625rem] leading-relaxed text-pretty">
-        {page.data.description}
-      </DocsDescription>
-      <div className="flex flex-row flex-wrap items-center gap-2 border-b pb-6">
+      <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsDescription>{page.data.description}</DocsDescription>
+      <div className="dx-pagebar">
         <PageActions markdownUrl={markdown} />
       </div>
-      <DocsBody className="text-fd-foreground/90">
+      <DocsBody className="dx-prose">
         {/* One image viewer for the page's framed images (components/mdx/frame.tsx). */}
         <Lightbox>
           <Mdx
@@ -150,11 +152,9 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
                     >
                       {props.children}
                     </HoverCardTrigger>
-                    <HoverCardContent className="text-sm">
-                      <p className="font-medium">{found.page.data.title}</p>
-                      <p className="text-fd-muted-foreground">
-                        {found.page.data.description}
-                      </p>
+                    <HoverCardContent className="dx-peek">
+                      <p className="dx-peek-t">{found.page.data.title}</p>
+                      <p className="dx-peek-d">{found.page.data.description}</p>
                     </HoverCardContent>
                   </HoverCard>
                 );
@@ -166,10 +166,10 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
           />
         </Lightbox>
       </DocsBody>
-      <div className="flex flex-col gap-4">
+      <div className="dx-after">
         <PageFeedback editUrl={editUrl} path={page.url} reportUrl={reportUrl} />
         {page.data.lastModified && (
-          <PageLastUpdate date={page.data.lastModified} />
+          <PageLastUpdate className="dx-edited" date={page.data.lastModified} />
         )}
       </div>
     </DocsPage>

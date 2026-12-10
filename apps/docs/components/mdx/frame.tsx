@@ -4,9 +4,10 @@ import { PictureFrame } from "iconsax-reactjs";
 import type { ComponentProps, ReactNode } from "react";
 
 /**
- * The chrome every picture and clip in the docs sits in: a hairline border,
- * a soft neutral backdrop, rounded corners and an optional caption. Shared
- * by <Frame /> and <Video />; the Shots lane's <Shot /> builds on <Frame />.
+ * The chrome every picture and clip in the docs sits in: a hairline frame on
+ * the quiet grey, square, and an optional caption under a hairline
+ * (styles/clean-docs.css .dx-frame). Shared by <Frame /> and <Video />; the
+ * Shots lane's <Shot /> builds on <Frame />.
  */
 export function FrameShell({
   caption,
@@ -18,17 +19,10 @@ export function FrameShell({
     <figure
       data-docs-frame
       {...props}
-      className={cn(
-        "not-prose my-6 overflow-hidden rounded-xl border bg-fd-muted/50 dark:bg-fd-muted/30",
-        className,
-      )}
+      className={cn("not-prose dx-frame", className)}
     >
       {children}
-      {caption ? (
-        <figcaption className="border-t bg-fd-background/60 px-4 py-2.5 text-center text-sm text-fd-muted-foreground">
-          {caption}
-        </figcaption>
-      ) : null}
+      {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   );
 }
@@ -83,10 +77,7 @@ export function Frame({
             {/* A plain <img>: docs images are files as they are (next.config: images.unoptimized). */}
             <img
               alt={alt}
-              className={cn(
-                "block h-auto max-w-full",
-                !plain && "rounded-lg border bg-fd-background",
-              )}
+              className={cn("block h-auto max-w-full", !plain && "dx-frame-in")}
               decoding="async"
               height={height}
               loading="lazy"

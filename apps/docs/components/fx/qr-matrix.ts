@@ -1,76 +1,12 @@
 import type { EasterEggSlug } from "@/lib/easter-eggs";
-import { hash2 } from "./engine";
 
-// Real, scannable QR codes for https://qrdx.dev, precomputed with the qrdx
-// encoder (Nayuki's qrcodegen) so pages don't encode at runtime.
-// "1" is a dark module. Regenerate with QrCode.encodeText(text, ecc).
-
-/** Version 2 (25 × 25), error correction M. */
-export const QRDX_QR_M: readonly string[] = [
-  "1111111011011010001111111",
-  "1000001010101100001000001",
-  "1011101011000001001011101",
-  "1011101010101100001011101",
-  "1011101010010100101011101",
-  "1000001000101011001000001",
-  "1111111010101010101111111",
-  "0000000011100000100000000",
-  "0110101101001000001011111",
-  "0010100111011100101000001",
-  "1100011011001010001110111",
-  "1100110101001111111100010",
-  "0111001110110010111101011",
-  "0110010001000010111001001",
-  "1011101101000100111100111",
-  "0100100111001101110010010",
-  "1000001010110110111111000",
-  "0000000010000101100011011",
-  "1111111011101101101011011",
-  "1000001000101000100011010",
-  "1011101010101110111111001",
-  "1011101001011101100111100",
-  "1011101010010001010010001",
-  "1000001010101101111011010",
-  "1111111001111100101100011",
-];
-
-/** Version 3 (29 × 29), error correction H: survives a knocked-out centre. */
-export const QRDX_QR_H: readonly string[] = [
-  "11111110110101111010101111111",
-  "10000010110001001001001000001",
-  "10111010110110101011101011101",
-  "10111010011011000101001011101",
-  "10111010001010011001101011101",
-  "10000010111010001010001000001",
-  "11111110101010101010101111111",
-  "00000000110000110001000000000",
-  "00111010100100001010111100111",
-  "01000001010000100000000011001",
-  "10010011100110001100111110000",
-  "01001100111010110100011011010",
-  "01001011101001010110110100111",
-  "11101101010011011101111011011",
-  "10000010111101110110101100000",
-  "00101100100110101010011011011",
-  "10110011001011111010001011101",
-  "11101001000001001010110101011",
-  "10010111111010001101001001000",
-  "10111101111100010101101101010",
-  "10110111100110110111111111110",
-  "00000000111000010111100011011",
-  "11111110010011101001101010010",
-  "10000010011011010101100011010",
-  "10111010101011001100111111111",
-  "10111010111111100101110101000",
-  "10111010110000101001111110110",
-  "10000010000001111001010010010",
-  "11111110001110100110000010000",
-];
+// Real, scannable QR codes, precomputed with the qrdx encoder (Nayuki's
+// qrcodegen) so pages don't encode at runtime. "1" is a dark module. The
+// docs' 404 draws the "lost" one (components/not-found-code.tsx).
 
 /**
- * Easter-egg codes for https://qrdx.dev/m/<slug> (lib/easter-eggs.ts), at the
- * sizes of the codes above so layouts don't move: 25 × 25 is version 2-M,
- * 29 × 29 version 3-H. Regenerate with QrCode.encodeSegments(
+ * Easter-egg codes for https://qrdx.dev/m/<slug> (lib/easter-eggs.ts): 25 × 25
+ * is version 2-M, 29 × 29 version 3-H. Regenerate with QrCode.encodeSegments(
  * QrSegment.makeSegments(url), ecc, version, version).
  */
 export const EGG_QR = {
@@ -195,39 +131,3 @@ export const EGG_QR = {
     "11111110011101101001101110000",
   ],
 } as const satisfies Partial<Record<EasterEggSlug, readonly string[]>>;
-
-// Decorative QR tiles: 29 modules (version 3), finder patterns in three corners.
-export const TILE = 29;
-function finder(x: number, y: number): boolean | null {
-  const inBox = (bx: number, by: number) => {
-    const dx = x - bx;
-    const dy = y - by;
-    if (dx < -1 || dx > 7 || dy < -1 || dy > 7) return null;
-    if (dx === -1 || dx === 7 || dy === -1 || dy === 7) return false;
-    const ring = Math.min(dx, dy, 6 - dx, 6 - dy);
-    return ring !== 1;
-  };
-  return inBox(1, 1) ?? inBox(TILE - 8, 1) ?? inBox(1, TILE - 8);
-}
-
-/** A decorative field of QR-like tiles: is module (x, y) dark? */
-export function tiledModule(x: number, y: number): boolean {
-  const tx = Math.floor(x / TILE);
-  const ty = Math.floor(y / TILE);
-  const lx = x - tx * TILE;
-  const ly = y - ty * TILE;
-  // Gutters between tiles.
-  if (lx === 0 || ly === 0) return false;
-  const f = finder(lx, ly);
-  if (f !== null) return f;
-  if (ly === 7 && lx > 8 && lx < TILE - 9) return lx % 2 === 1;
-  if (lx === 7 && ly > 8 && ly < TILE - 9) return ly % 2 === 1;
-  return hash2(x * 7 + 3, y * 13 + 1) > 0.52;
-}
-
-/** Is (x, y) part of a finder pattern (or its separator) in the tiled field? */
-export function tiledFinder(x: number, y: number): boolean {
-  const lx = x - Math.floor(x / TILE) * TILE;
-  const ly = y - Math.floor(y / TILE) * TILE;
-  return finder(lx, ly) !== null;
-}

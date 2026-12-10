@@ -1,13 +1,12 @@
 "use client";
 
-import { cn } from "@repo/design-system/lib/utils";
 import { Pause, Play } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { FrameShell } from "@/components/mdx/frame";
 
 /**
- * A short looping clip in a frame: muted, inline, playing while it is on
+ * A short clip in a frame: muted, inline, playing once while it is on
  * screen, paused with a click or the button. When the system asks for
  * reduced motion it waits on its poster until the reader presses play.
  */
@@ -43,14 +42,17 @@ export function Video({
     return () => query.removeEventListener("change", update);
   }, []);
 
-  // Plays while in view, unless motion should be reduced.
+  // Plays once while in view (from the start again after it ended and was
+  // scrolled away), unless motion should be reduced; the button replays it.
   useEffect(() => {
     const video = ref.current;
     if (!video || reduced) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) video.play().catch(() => undefined);
-        else video.pause();
+        if (entry?.isIntersecting) {
+          if (video.ended) video.currentTime = 0;
+          video.play().catch(() => undefined);
+        } else video.pause();
       },
       { threshold: 0.4 },
     );
@@ -85,7 +87,6 @@ export function Video({
           aria-label={title}
           className="block w-full cursor-pointer"
           height={height}
-          loop
           muted
           onClick={toggle}
           onPause={() => setPlaying(false)}
@@ -100,9 +101,7 @@ export function Video({
         <button
           aria-label={playing ? t("pause", { title }) : t("play", { title })}
           aria-pressed={playing}
-          className={cn(
-            "absolute end-3 bottom-3 grid size-8 place-items-center rounded-full border bg-fd-background/90 text-fd-foreground shadow-xs backdrop-blur-sm transition-colors hover:bg-fd-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring [&_svg]:size-4",
-          )}
+          className="dx-play"
           onClick={toggle}
           type="button"
         >

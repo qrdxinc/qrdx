@@ -85,7 +85,7 @@ The tests also read the main app's `lib/docs-redirects.ts`, whose redirects must
 
 ## MDX building blocks
 
-Registered in `mdx-components.tsx`; a page uses them without importing. The look is `styles/styles.css` (the design system's palette and one accent in both themes, a smaller radius inside prose, the steps' markers).
+Registered in `mdx-components.tsx`; a page uses them without importing. The look is the clean look of qrdx.dev's public pages: `@repo/design-system/styles/clean.css` (tokens, faces, square corners) and `styles/clean-docs.css` (the header, sidebar, page, index, prose blocks, API reference, search and assistant), in both themes.
 
 | Block | Use | Notes |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Registered in `mdx-components.tsx`; a page uses them without importing. The look
 | `<Tabs items={[...]}>` / `<Tab value>` | Alternatives (languages, package managers) | fumadocs' Tabs; `groupId` and `persist` as there. |
 | `<Accordions>` / `<Accordion title>` | FAQ-style folding sections | fumadocs' Accordions. |
 | `<Frame src alt caption width height />` | A framed image, zoomable on click (and with Enter or Space) | Pass children instead of `src` to frame other content; `plain` keeps the backdrop out. The Shots lane's `<Shot />` builds on it. |
-| `<Video src poster title caption />` | A short looping clip | Muted, inline, plays while on screen, paused with a click or the button. With "reduce motion" on, it waits on its poster. |
+| `<Video src poster title caption />` | A short clip | Muted, inline, plays once each time it comes on screen and holds its last frame; paused or replayed with a click or the button. With "reduce motion" on, it waits on its poster. |
 | `<auto-type-table path="…" type="…" />` | A component's props table from its TypeScript | fumadocs-typescript's `remarkAutoTypeTable` (source.config.ts) renders it as a `TypeTable`; the component pages use it. |
 | Code fences | Every block has a header with the copy button: its `title="…"`, or its language when it has none ("Terminal" for bash). In a tab group the button sits at the end of the tab row and copies the open tab. | `components/mdx/code-block.tsx` |
 | `<IfAvailable feature|path|integration>` | Content for features a deployment may not offer | See `lib/feature-availability.ts`. |

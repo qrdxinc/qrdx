@@ -36,9 +36,9 @@ export function DocsChatSearchEntry({
   const t = useTranslations("docs.chat");
   if (!DOCS_CHAT_ENABLED || query.length < 3) return null;
   return (
-    <div className="px-2 pt-2">
+    <div className="dx-sd-ask">
       <button
-        className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-start text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:bg-fd-accent focus-visible:outline-none"
+        className="flex w-full items-center gap-2 px-3 py-2.5 text-start text-sm text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:bg-fd-accent focus-visible:outline-none"
         data-ask-ai-search=""
         onClick={() => {
           close();
@@ -46,7 +46,7 @@ export function DocsChatSearchEntry({
         }}
         type="button"
       >
-        <Bot className="size-4 shrink-0 text-fd-primary" size={16} />
+        <Bot className="size-4 shrink-0 text-fd-foreground" size={16} />
         <span className="truncate">{t("askAbout", { query })}</span>
       </button>
     </div>

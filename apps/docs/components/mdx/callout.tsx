@@ -1,18 +1,10 @@
 import { cn } from "@repo/design-system/lib/utils";
-import {
-  CloseCircle,
-  Crown1,
-  InfoCircle,
-  Lamp,
-  TickCircle,
-  Warning2,
-} from "iconsax-reactjs";
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 /**
- * `info` (the accent), `tip` (neutral), `warn`, `error`, `success` and
- * `plan` (a paid plan or a role is needed; see <PlanNote />). `warning`
- * and `idea` are fumadocs' names for `warn` and `tip`.
+ * `info` (a note), `tip` (neutral), `warn`, `error`, `success` and `plan`
+ * (a paid plan or a role is needed; see <PlanNote />). `warning` and
+ * `idea` are fumadocs' names for `warn` and `tip`.
  */
 export type CalloutType =
   | "info"
@@ -37,25 +29,6 @@ const VARIANT: Record<CalloutType, Variant> = {
   plan: "plan",
 };
 
-/** The colour token of each variant (styles/styles.css maps them). */
-const COLOR: Record<Variant, string> = {
-  info: "var(--color-fd-info)",
-  tip: "var(--color-fd-idea)",
-  warn: "var(--color-fd-warning)",
-  error: "var(--color-fd-error)",
-  success: "var(--color-fd-success)",
-  plan: "var(--color-fd-info)",
-};
-
-const ICON: Record<Variant, typeof InfoCircle> = {
-  info: InfoCircle,
-  tip: Lamp,
-  warn: Warning2,
-  error: CloseCircle,
-  success: TickCircle,
-  plan: Crown1,
-};
-
 /** A callout whose title starts with "Plan" is a plan requirement. */
 function resolveVariant(
   type: CalloutType | undefined,
@@ -69,48 +42,43 @@ function resolveVariant(
 export interface CalloutProps extends Omit<ComponentProps<"div">, "title"> {
   type?: CalloutType;
   title?: ReactNode;
-  /** Replaces the variant's icon. */
+  /** Replaces the variant's mark. */
   icon?: ReactNode;
 }
 
 /**
- * A quiet note in the flow of a page: an icon, a hairline border and a
- * faint tint in the variant's colour, the text in the foreground. Content
- * writes `<Callout type="info" title="...">`; Markdown blockquotes render
- * through it too (app/docs/[[...slug]]/page.tsx).
+ * A quiet note in the flow of a page, in the clean look: a hairline box on
+ * the quiet grey and a small square mark before its words (blue for a note
+ * or a plan, ink for a tip or a success, the status colour only on a
+ * warning or an error; styles/clean-docs.css .dx-callout). Content writes
+ * `<Callout type="info" title="...">`; Markdown blockquotes render through
+ * it too (app/docs/[[...slug]]/page.tsx).
  */
 export function Callout({
   type,
   title,
   icon,
   className,
-  style,
   children,
   ...props
 }: CalloutProps) {
   const variant = resolveVariant(type, title);
-  const Icon = ICON[variant];
   return (
     <div
       data-callout={variant}
       role="note"
       {...props}
-      className={cn(
-        "my-6 flex gap-3 rounded-xl border border-(--callout-color)/25 bg-(--callout-color)/6 px-4 py-3.5 text-sm leading-relaxed",
-        className,
-      )}
-      style={{ "--callout-color": COLOR[variant], ...style } as CSSProperties}
+      className={cn("dx-callout", className)}
     >
-      <span
-        aria-hidden
-        className="mt-px shrink-0 text-(--callout-color) [&_svg]:size-4.5"
-      >
-        {icon ?? <Icon />}
-      </span>
-      <div className="min-w-0 flex-1 text-fd-foreground/85 prose-no-margin [&_li]:my-0.5 [&_ol]:my-1.5 [&_p]:my-1.5 [&_ul]:my-1.5">
-        {title ? (
-          <p className="mb-1 font-medium text-fd-foreground">{title}</p>
-        ) : null}
+      {icon ? (
+        <span aria-hidden className="mt-0.5 shrink-0 [&_svg]:size-4">
+          {icon}
+        </span>
+      ) : (
+        <span aria-hidden className="dx-callout-mark" />
+      )}
+      <div className="min-w-0 flex-1">
+        {title ? <p className="dx-callout-title">{title}</p> : null}
         {children}
       </div>
     </div>
