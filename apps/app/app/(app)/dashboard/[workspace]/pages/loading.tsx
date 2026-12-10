@@ -1,39 +1,80 @@
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
+import { cookies } from "next/headers";
+import { use } from "react";
+import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
+import { TABLE_PAGE_SIZES } from "@/app/(app)/dashboard/_lib/list-paging";
 import {
-  CapMeterSkeleton,
-  ListHeaderSkeleton,
-  ListPaginationSkeleton,
-  ListRowSkeleton,
-  ListRowsSkeleton,
-  ListToolbarSkeleton,
-  LoadingRegion,
-} from "@/app/(app)/dashboard/_components/loading-skeletons";
-
-const ROWS = [0, 1, 2, 3, 4, 5];
+  DISPLAY_COOKIES,
+  parseDisplay,
+} from "@/app/(app)/dashboard/codes/_lib/display";
+import { PagesListView } from "@/app/(app)/dashboard/pages/_components/pages-list-view";
+import type { LandingPageListItem } from "@/app/(app)/dashboard/pages/_lib/landing-pages";
 
 /**
- * The pages list's skeleton (pages/page.tsx): the title with New page, the
- * usage meter, the toolbar, the rows in their one container with their
- * updated date, and the pager.
+ * The pages list's skeleton: the list's own view (pages-list-view.tsx)
+ * from a sample shaped like the docs' Harbor Lane Coffee pages (a menu, a
+ * feedback form, an event and a links page, each on a code), in the
+ * display this person chose (rows or table, from the same cookie the page
+ * reads), drawn as bars by LoadingRegion's skeleton.
  */
+
+const UPDATED = new Date("2026-12-04T10:00:00.000Z");
+
+const page = (
+  index: number,
+  type: string,
+  title: string,
+  scanCount: number,
+): LandingPageListItem => ({
+  id: `sample-${index}`,
+  type,
+  title,
+  version: 3,
+  createdBy: "sample",
+  createdAt: UPDATED,
+  updatedAt: UPDATED,
+  codes: [
+    {
+      id: `sample-code-${index}`,
+      slug: "Ab3dE5f",
+      shortLink: "https://qrdx.dev/q/Ab3dE5f",
+      pageUrl: "https://qrdx.dev/p/Ab3dE5f",
+      customDomain: null,
+      scanCount,
+      status: "active",
+      inTrash: false,
+    },
+  ],
+  blockTypes: ["header"],
+});
+
+const PAGES = [
+  page(1, "menu", "Harbor Lane menu", 412),
+  page(2, "feedback", "How was your visit?", 71),
+  page(3, "event", "Latte art night", 187),
+  page(4, "links", "Harbor Lane Coffee", 96),
+];
+
 export default function PagesLoading() {
+  const cookieStore = use(cookies());
   return (
-    <LoadingRegion className="space-y-5">
-      <ListHeaderSkeleton>
-        <Skeleton className="h-9 w-28 rounded-full" />
-      </ListHeaderSkeleton>
-      <CapMeterSkeleton />
-      <div className="space-y-4">
-        <ListToolbarSkeleton />
-        <ListRowsSkeleton>
-          {ROWS.map((row) => (
-            <ListRowSkeleton key={row}>
-              <Skeleton className="hidden h-3 w-28 shrink-0 md:block" />
-            </ListRowSkeleton>
-          ))}
-        </ListRowsSkeleton>
-        <ListPaginationSkeleton />
-      </div>
+    <LoadingRegion className="space-y-0">
+      <PagesListView
+        data={{
+          slug: "sample",
+          usage: { plan: "pro", limit: null, used: PAGES.length },
+          types: [],
+          filters: { q: "", type: null, page: 1, size: TABLE_PAGE_SIZES[0] },
+          pages: PAGES,
+          total: PAGES.length,
+          page: 1,
+          display: parseDisplay(cookieStore.get(DISPLAY_COOKIES.pages)?.value),
+          canWrite: true,
+          canDeleteAny: true,
+          userId: "sample",
+          // A skeleton never listens for the list's keys.
+          keyboardShortcuts: false,
+        }}
+      />
     </LoadingRegion>
   );
 }

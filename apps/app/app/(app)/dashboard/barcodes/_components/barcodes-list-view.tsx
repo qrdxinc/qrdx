@@ -6,6 +6,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@repo/design-system/components/ui/empty";
+import { use } from "react";
 import { getUserSettings } from "@/actions/user-settings";
 import { ListPagination } from "@/app/(app)/dashboard/_components/list-pagination";
 import {
@@ -18,6 +19,7 @@ import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { BARCODE_FORMATS } from "@/lib/barcode/formats";
 import {
+  type BarcodeUsage,
   countBarcodeTrash,
   getBarcodeUsage,
   listBarcodes,
@@ -29,7 +31,10 @@ import { PLAN_NAMES } from "@/lib/pricing";
 import { workspaceHref } from "@/lib/workspace-paths";
 import { toBarcodeCard } from "../_lib/cards";
 import {
+  type BarcodeCard,
+  type BarcodesFilters,
   barcodesHref,
+  type FolderOption,
   folderOptions,
   isUnfiltered,
   parseBarcodesFilters,
@@ -52,9 +57,6 @@ export async function BarcodesListView({
   slug: string;
   searchParams: Record<string, string | string[] | undefined>;
 }) {
-  const locale = await getAppLocale();
-  const t = await getAppTranslations("app.dashboard.barcodes.page");
-  const tp = await getAppTranslations("app.dashboard.paging");
   const scope = await requireDashboardScope();
   const basePath = workspaceHref(slug, "/barcodes");
   const filters = parseBarcodesFilters(searchParams);
@@ -91,8 +93,54 @@ export async function BarcodesListView({
     pageSize,
   );
   const folderNames = new Map(folders.map((row) => [row.id, row.name]));
-  const cards = barcodes.map((view) => toBarcodeCard(scope, view, folderNames));
-  const canWrite = can(scope.role, "content.write");
+  return (
+    <BarcodesListBody
+      data={{
+        basePath,
+        usage,
+        filters: effective,
+        folders,
+        trashCount,
+        cards: barcodes.map((view) => toBarcodeCard(scope, view, folderNames)),
+        total,
+        page,
+        canWrite: can(scope.role, "content.write"),
+        keyboardShortcuts: settings?.keyboardShortcuts ?? true,
+      }}
+    />
+  );
+}
+
+/**
+ * What the barcodes list shows, loaded by BarcodesListView; the route's
+ * loading.tsx passes a sample of the same shape, so its skeleton is this
+ * body drawn as bars.
+ */
+export interface BarcodesListData {
+  basePath: string;
+  usage: BarcodeUsage;
+  /** The filters in use (folder ids from old links already dropped) */
+  filters: BarcodesFilters;
+  folders: FolderOption[];
+  trashCount: number;
+  /** This page's cards */
+  cards: BarcodeCard[];
+  total: number;
+  /** The page shown (the last one when the link asked past it) */
+  page: number;
+  canWrite: boolean;
+  keyboardShortcuts: boolean;
+}
+
+/** The list's header, toolbar, grid (or empty state) and pager. */
+export function BarcodesListBody({ data }: { data: BarcodesListData }) {
+  const locale = use(getAppLocale());
+  const t = use(getAppTranslations("app.dashboard.barcodes.page"));
+  const tp = use(getAppTranslations("app.dashboard.paging"));
+  const { basePath, usage, folders, trashCount, cards, total, page } = data;
+  const effective = data.filters;
+  const canWrite = data.canWrite;
+  const pageSize = effective.size;
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
   const brandNew =
     usage.used === 0 && trashCount === 0 && effective.status === "active";
@@ -177,7 +225,7 @@ export async function BarcodesListView({
               basePath={basePath}
               cards={cards}
               folders={folders}
-              keyboardShortcuts={settings?.keyboardShortcuts ?? true}
+              keyboardShortcuts={data.keyboardShortcuts}
               status={effective.status}
             />
           )}

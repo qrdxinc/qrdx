@@ -1,54 +1,86 @@
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
+import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 import {
-  LoadingRegion,
-  PageHeaderSkeleton,
-} from "@/app/(app)/dashboard/_components/loading-skeletons";
-
-const CARDS = [0, 1, 2, 3, 4, 5, 6, 7];
+  type ThemesData,
+  ThemesView,
+} from "@/app/(app)/dashboard/themes/_components/themes-view";
+import type { SavedTheme } from "@/app/(app)/dashboard/themes/_lib/theme";
+import type { ThemeStyles } from "@/types/theme";
 
 /**
- * The themes page's skeleton (themes/_components/themes-manager.tsx and
- * theme-card.tsx): the header with its badges and New theme, the search
- * and sort toolbar, a section heading and the ruled grid of theme cells.
+ * The Themes skeleton: the page's own view (themes-view.tsx) from a sample
+ * shaped like the docs' Harbor Lane Coffee workspace, a team workspace with
+ * its shared themes above your own, one of them the default, drawn as bars
+ * by LoadingRegion's skeleton.
  */
+
+const DATE = new Date("2026-11-20T10:00:00.000Z");
+
+const SQUARE: ThemeStyles = {
+  bgColor: "#FFFFFF",
+  fgColor: "#0B0B0C",
+  bodyPattern: "square",
+  cornerEyePattern: "square",
+  cornerEyeDotPattern: "square",
+  level: "M",
+  margin: 4,
+};
+
+const ROUNDED: ThemeStyles = {
+  ...SQUARE,
+  fgColor: "#1B3FAF",
+  bodyPattern: "rounded",
+  cornerEyePattern: "rounded",
+  cornerEyeDotPattern: "rounded",
+};
+
+const theme = (
+  index: number,
+  name: string,
+  scope: SavedTheme["scope"],
+  style: ThemeStyles,
+  isDefault = false,
+): SavedTheme => ({
+  id: `sample-${index}`,
+  userId: "sample",
+  name,
+  organizationId: scope === "team" ? "sample" : null,
+  isDefault,
+  style,
+  createdAt: DATE,
+  updatedAt: DATE,
+  isPublished: false,
+  scope,
+  canEdit: true,
+  isActiveDefault: isDefault,
+});
+
+const SAMPLE: ThemesData = {
+  personalPlan: "pro",
+  teamThemes: [
+    theme(1, "Harbor Lane house", "team", ROUNDED, true),
+    theme(2, "Window sign", "team", SQUARE),
+    theme(3, "Bean label", "team", ROUNDED),
+    theme(4, "Menu board", "team", SQUARE),
+  ],
+  personalThemes: [
+    theme(5, "Lisbon blue", "personal", ROUNDED),
+    theme(6, "Market stall", "personal", SQUARE),
+    theme(7, "Tasting notes", "personal", ROUNDED),
+  ],
+  team: {
+    name: "Harbor Lane Coffee",
+    canManage: true,
+    readOnly: false,
+    themesAllowed: true,
+    canUpgrade: true,
+    planName: "Pro",
+  },
+};
+
 export default function ThemesLoading() {
   return (
-    <LoadingRegion>
-      <PageHeaderSkeleton>
-        <Skeleton className="h-5 w-20" />
-        <Skeleton className="h-5 w-12" />
-        <Skeleton className="h-9 w-32" />
-      </PageHeaderSkeleton>
-
-      <div className="space-y-10">
-        <div className="qd-bar !mb-0">
-          <Skeleton className="h-9 w-full sm:w-64" />
-          <Skeleton className="qd-end h-9 w-44" />
-        </div>
-
-        <section className="space-y-4">
-          <div className="qd-sh">
-            <Skeleton className="h-4 w-32" />
-            <Skeleton className="mt-2 h-4 w-72 max-w-full" />
-          </div>
-          <div className="qd-grid qd-tiles">
-            {CARDS.map((card) => (
-              <div className="flex flex-col" key={card}>
-                <div className="qd-well flex items-center justify-center p-6">
-                  <Skeleton className="size-32" />
-                </div>
-                <div className="flex items-start justify-between gap-2 px-4 pt-3 pb-4">
-                  <div className="min-w-0 space-y-1.5 py-0.5">
-                    <Skeleton className="h-4 w-24" />
-                    <Skeleton className="h-3 w-16" />
-                  </div>
-                  <Skeleton className="size-9 shrink-0" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
+    <LoadingRegion className="space-y-0">
+      <ThemesView data={SAMPLE} />
     </LoadingRegion>
   );
 }
