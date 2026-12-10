@@ -53,7 +53,10 @@
   border-inline-end: 1px solid var(--hc-line);
   color: var(--hc-ink);
   outline: none;
-  transition: background-color var(--t-colour) ease;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
 }
 .qx-pg-root .qx-pg-brand svg {
   fill: currentColor;
@@ -330,9 +333,21 @@
   font: 500 12px / 1 var(--hc-sans);
   outline: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     color var(--t-colour) ease,
-    background-color var(--t-colour) ease;
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+/* Press feedback on the rail's cells and the content row (the motion skill: 0.97, 160 ms); colour only when the
+   reader asks for less motion */
+.qx-pg-root :is(.qx-pg-rail-item, .qx-pg-chip, .qx-pg-brand):active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-pg-root :is(.qx-pg-rail-item, .qx-pg-chip, .qx-pg-brand):active {
+    transform: none;
+  }
 }
 .qx-pg-root .qx-pg-rail-icon {
   display: grid;
@@ -568,7 +583,10 @@
   color: var(--hc-ink);
   font: 500 13.5px / 1 var(--hc-sans);
   outline: none;
-  transition: background-color var(--t-colour) ease;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
 }
 .qx-pg-root .qx-pg-chip:focus-visible {
   box-shadow: inset 0 0 0 2px var(--hc-blue);
