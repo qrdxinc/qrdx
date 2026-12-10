@@ -162,7 +162,8 @@ export function GetProDialog({
                     {highlighted && (
                       <span
                         aria-hidden
-                        className="pointer-events-none absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-foreground/60 to-transparent"
+                        // Hidden in the app's clean look (styles/clean-app.css), which draws no gradients.
+                        className="qa-gp-glow pointer-events-none absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-foreground/60 to-transparent"
                       />
                     )}
                     <p className="flex items-center justify-between gap-2 font-semibold tracking-tight">
@@ -207,7 +208,7 @@ export function GetProDialog({
               <p className="flex items-start gap-2 px-6 text-sm text-muted-foreground">
                 <ShieldTick
                   aria-hidden
-                  className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400"
+                  className="qa-gp-tick mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400"
                   variant="Bold"
                 />
                 <span>

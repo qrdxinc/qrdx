@@ -273,8 +273,9 @@ describe("the codes rows on a phone (2)", () => {
   const titleLine = (id: string) =>
     row(id)?.querySelector(`a[href="/dashboard/acme/codes/${id}"]`)
       ?.parentElement ?? null;
+  // The statuses are the clean look's square-and-word marks (.qa-status).
   const badgeTexts = (el: Element | null) =>
-    [...(el?.querySelectorAll('[data-slot="badge"]') ?? [])].map(text);
+    [...(el?.querySelectorAll(".qa-status") ?? [])].map(text);
 
   it("keeps the badges beside the title on wide screens", async () => {
     await rows(["shortLink", "destination", "scans"]);

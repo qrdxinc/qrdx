@@ -91,12 +91,12 @@ export function CodesHeader({
   return (
     <div className="flex items-center gap-3">
       <div className="flex min-w-0 flex-1 items-baseline gap-2">
-        <h1 className="-ms-2 min-w-0 text-2xl font-semibold tracking-tight">
+        <h1 className="qa-h1 -ms-2 min-w-0">
           <span className="sr-only">{t("dynamicQrCodes")} </span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                className="hover:bg-muted/60 focus-visible:ring-ring/50 inline-flex max-w-full items-center gap-2 rounded-lg px-2 py-1 outline-none transition-colors focus-visible:ring-[3px]"
+                className="hover:bg-(--qa-hov) focus-visible:ring-ring/50 inline-flex max-w-full items-center gap-2 px-2 py-1 outline-none transition-colors focus-visible:ring-[3px]"
                 type="button"
               >
                 {current ? (
