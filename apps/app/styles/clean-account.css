@@ -1,0 +1,345 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as the kit is; no two of these rules style the same element */
+/*
+ * The pages on the way into an account in the clean look
+ * (components/clean/account-frame.tsx puts .qx-clean .qx-acct on their root):
+ * sign-in and two-step verification, "Confirm it's you", signing out, an app
+ * asking for access, team invitations, join links and linking a Slack
+ * account. The sign-in panel is the one the app's sign-in dialog shows too
+ * (app/(app)/(auth)/components/sign-in-panel.tsx): it is restyled here, from
+ * outside and only inside .qx-acct, through its data-si hooks and the design
+ * system's data-slot names, so the dialog keeps its own look.
+ */
+
+/* ---------- the frame: a slim header, then one row of two cells that fills the window ---------- */
+.qx-acct {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--hc-bg);
+  color: var(--hc-ink2);
+  font-family: var(--hc-sans);
+}
+.qx-acct-top .hc-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+  padding: 0 var(--hc-px);
+}
+.qx-acct-top .hc-b {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.qx-acct-top .hc-b .hc-ix {
+  width: 14px;
+  height: 14px;
+}
+[dir="rtl"] .qx-acct-top .hc-b .hc-ix {
+  transform: scaleX(-1);
+}
+/* The row fills what the header leaves; its column stretches to the bottom of the window. A row direction, so
+   the column's auto margins centre it once it has grown to its 1312 px. */
+.qx-acct-main {
+  display: flex;
+  flex: 1;
+  border-bottom: 0;
+}
+.qx-acct-main > .hc-in {
+  flex: 1;
+}
+.qx-acct-main > .hc-in::before,
+.qx-acct-main > .hc-in::after {
+  display: none;
+}
+.qx-acct-in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.qx-acct-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px var(--hc-px) 64px;
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-acct-box {
+  width: 100%;
+  max-width: 400px;
+}
+/* the code beside the page: dark on white with its quiet zone, in the four corner marks, on the grey stage */
+.qx-acct-code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 56px var(--hc-px);
+  background: var(--hc-bg2);
+}
+.qx-acct-code .hc-fc::after {
+  inset: -14px;
+}
+.qx-acct-code svg {
+  display: block;
+  width: 200px;
+  height: 200px;
+}
+.qx-acct-code p {
+  font: 400 11.5px / 1.5 var(--hc-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+@media (max-width: 860px) {
+  /* the panel as tall as it is; the code's stage takes the rest of the window */
+  .qx-acct-in {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .qx-acct-panel {
+    align-items: flex-start;
+    padding: 36px var(--hc-px) 44px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .qx-acct-code {
+    gap: 22px;
+    padding: 40px var(--hc-px) 44px;
+  }
+  .qx-acct-code svg {
+    width: 148px;
+    height: 148px;
+  }
+}
+
+/* ---------- the panel: left-aligned, the page's own heading, square parts ---------- */
+
+/* the panels' own side padding is the cell's here */
+.qx-acct-box .px-6:not([data-slot="button"]) {
+  padding-inline: 0;
+}
+.qx-acct-box .mx-6 {
+  margin-inline: 0;
+}
+
+/* text starts at the cell's edge, as the heading does */
+.qx-acct-box .text-center {
+  text-align: start;
+}
+
+/* the head: the h1 in Funnel Display, one muted line under it */
+.qx-acct-box [data-si="head"] {
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 0;
+  padding-bottom: 28px;
+  text-align: start;
+}
+.qx-acct-box :is(h1, [data-slot="card-title"]) {
+  font: 500 30px / 36px var(--hc-disp);
+  letter-spacing: -0.6px;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.qx-acct-box [data-si="head"] > p,
+.qx-acct-box [data-slot="card-description"] {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+@media (max-width: 720px) {
+  .qx-acct-box :is(h1, [data-slot="card-title"]) {
+    font-size: 28px;
+    line-height: 33px;
+  }
+}
+
+/* a status line (signed out, a refused sign-in, not set up): a hairline box with a small square */
+.qx-acct-box [data-si="notice"] {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--hc-ink2);
+  text-align: start;
+}
+.qx-acct-box [data-si="notice"]::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  background: var(--hc-dim);
+}
+
+/* buttons a touch taller here, as the sign-in's own; Google and GitHub side by side share their hairline */
+.qx-acct-box [data-slot="button"]:not([data-size^="icon"], [data-size="sm"]) {
+  height: 44px;
+}
+.qx-acct-box [data-slot="button"] svg {
+  width: 17px;
+  height: 17px;
+}
+.qx-acct-box [data-si="providers"].grid-cols-2 {
+  gap: 0;
+}
+.qx-acct-box [data-si="providers"].grid-cols-2 > :nth-child(2) {
+  margin-inline-start: -1px;
+}
+.qx-acct-box
+  [data-si="providers"]
+  [data-slot="button"]:is(:hover, :focus-visible) {
+  position: relative;
+  z-index: 1;
+}
+
+/* "Last used": a small mono tag on the button's top line */
+.qx-acct-box [data-slot="badge"] {
+  height: 16px;
+  padding: 0 6px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 9.5px / 14px var(--hc-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hc-mute);
+}
+
+/* "or" between the providers and the email */
+.qx-acct-box [data-si="or"] {
+  padding-block: 18px;
+}
+.qx-acct-box [data-si="or"] > span {
+  font: 400 11px / 1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qx-acct-box [data-si="or"] [data-slot="separator"] {
+  background: var(--hc-line);
+}
+
+/* fields: square, a hairline that darkens on hover, the blue while typing */
+.qx-acct-box [data-slot="input"] {
+  height: 44px;
+  padding-inline: 12px;
+  border-color: var(--hc-line2);
+  background: var(--hc-bg);
+  font-size: 15px;
+  box-shadow: none;
+  transition: border-color var(--t-colour) ease;
+}
+.qx-acct-box [data-slot="input"]::placeholder {
+  color: var(--hc-dim);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-acct-box [data-slot="input"]:hover:not(:disabled, :focus-visible) {
+    border-color: var(--hc-ink2);
+  }
+}
+.qx-acct-box [data-slot="input"]:focus-visible {
+  border-color: var(--hc-blue);
+  box-shadow: 0 0 0 1px var(--hc-blue);
+}
+.qx-acct-box [data-slot="input"][aria-invalid="true"] {
+  border-color: var(--hc-bad);
+}
+
+/* the six-digit code: two groups of three slots that share their hairlines */
+.qx-acct-box [data-slot="input-otp-slot"] {
+  width: 50px;
+  height: 56px;
+  border-color: var(--hc-line2);
+  background: var(--hc-bg);
+  font: 500 22px / 1 var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+  box-shadow: none;
+}
+.qx-acct-box [data-slot="input-otp-slot"][data-active="true"] {
+  border-color: var(--hc-blue);
+  box-shadow: inset 0 0 0 1px var(--hc-blue);
+}
+.qx-acct-box [data-slot="input-otp-slot"][aria-invalid="true"] {
+  border-color: var(--hc-bad);
+}
+@media (max-width: 420px) {
+  .qx-acct-box [data-slot="input-otp-slot"] {
+    width: 44px;
+    height: 52px;
+    font-size: 20px;
+  }
+}
+
+/* the line under it all and the legal footer, as rows of the cell */
+.qx-acct-box [data-si="new"] {
+  padding-top: 20px;
+  padding-bottom: 0;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: start;
+  color: var(--hc-mute);
+}
+.qx-acct-box [data-si="foot"] {
+  margin-top: 32px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--hc-line);
+  font-size: 12.5px;
+  color: var(--hc-dim);
+}
+.qx-acct-box [data-si="foot"] nav {
+  gap: 16px;
+}
+.qx-acct-box [data-si="foot"] a {
+  color: var(--hc-mute);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-acct-box [data-si="foot"] a:hover {
+    color: var(--hc-ink);
+  }
+}
+
+/* errors in the bad colour, beside their words */
+.qx-acct-box :is(.text-destructive, [data-error="true"]) {
+  color: var(--hc-bad);
+}
+
+/* ---------- the account pages' cards (invites, join links, Slack, OAuth): their content straight in the cell ---------- */
+.qx-acct-box [data-slot="card"] {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.qx-acct-box [data-slot="card-header"] {
+  justify-items: start;
+  gap: 10px;
+  padding: 0 0 28px;
+  text-align: start;
+}
+.qx-acct-box [data-slot="card-content"] {
+  align-items: stretch;
+  padding: 0;
+  text-align: start;
+}
+/* a header's mark sits at the start of the line, as the heading does */
+.qx-acct-box :is([data-slot="card-header"], [data-si="head"]) .mx-auto {
+  margin-inline: 0;
+}
+/* stacks that centred their parts start at the cell's edge too (the code step, the consent's head) */
+.qx-acct-box .flex-col.items-center {
+  align-items: flex-start;
+}
+/* a small label in capitals (the consent's "… will be able to"): the kit's mono caption */
+.qx-acct-box :is(p, span, h2).uppercase {
+  font: 400 11.5px / 1.4 var(--hc-mono);
+  letter-spacing: 0.07em;
+  color: var(--hc-dim);
+}

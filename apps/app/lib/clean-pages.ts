@@ -20,6 +20,23 @@ export const CLEAN_PATHS = [
   "/success",
 ] as const;
 
+/**
+ * The pages on the way into an account, in the same clean look and light
+ * only too (components/clean/account-frame.tsx): sign-in and its second
+ * step, "Confirm it's you", signing out, an app asking for access, team
+ * invitations, join links and linking a Slack account. They sit outside the
+ * marketing layouts, under app/(app).
+ */
+export const ACCOUNT_PATHS = [
+  "/integrations/slack/link",
+  "/invite",
+  "/join",
+  "/oauth",
+  "/session-check",
+  "/sign-in",
+  "/sign-out",
+] as const;
+
 /** "/es/scan" → "/scan": any language prefix. */
 function withoutLanguage(pathname: string): string {
   const match = /^\/([^/]+)(\/.*)?$/.exec(pathname);
@@ -30,7 +47,7 @@ function withoutLanguage(pathname: string): string {
 export function isCleanPath(pathname: string | null): boolean {
   if (!pathname) return false;
   const path = withoutLanguage(pathname);
-  return CLEAN_PATHS.some(
+  return [...CLEAN_PATHS, ...ACCOUNT_PATHS].some(
     (clean) => path === clean || path.startsWith(`${clean}/`),
   );
 }

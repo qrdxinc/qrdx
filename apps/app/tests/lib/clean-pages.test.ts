@@ -1,10 +1,10 @@
 // The clean public pages (lib/clean-pages.ts): every page under the two
 // marketing layouts is light only, in every language; the app's pages are
 // not.
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { CLEAN_PATHS, isCleanPath } from "@/lib/clean-pages";
+import { ACCOUNT_PATHS, CLEAN_PATHS, isCleanPath } from "@/lib/clean-pages";
 
 const app = path.resolve(import.meta.dirname, "../../app");
 
@@ -24,6 +24,26 @@ describe("isCleanPath", () => {
     expect(folders.length).toBeGreaterThan(0);
     expect([...folders].sort()).toEqual([...CLEAN_PATHS].sort());
     for (const folder of folders) expect(isCleanPath(folder)).toBe(true);
+  });
+
+  it("covers the account pages, which live under app/(app)", () => {
+    for (const account of ACCOUNT_PATHS) {
+      // sign-in, sign-out and session-check sit in the (auth) group
+      const folder = ["(app)", "(app)/(auth)"].some((group) =>
+        existsSync(path.join(app, group, account)),
+      );
+      expect(folder, account).toBe(true);
+      expect(isCleanPath(account)).toBe(true);
+    }
+    for (const page of [
+      "/sign-in/two-factor",
+      "/oauth/authorize",
+      "/oauth/confirm",
+      "/invite/abc",
+      "/join/abc",
+    ]) {
+      expect(isCleanPath(page), page).toBe(true);
+    }
   });
 
   it("holds in every language and under each page", () => {
@@ -51,6 +71,8 @@ describe("isCleanPath", () => {
       "/scanner",
       "/p/abc",
       "/stats/abc",
+      "/integrations",
+      "/sign-inside",
       null,
     ]) {
       expect(isCleanPath(path)).toBe(false);

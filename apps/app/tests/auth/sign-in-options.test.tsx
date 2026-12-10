@@ -14,6 +14,12 @@ import type { SignInOptions } from "@/lib/auth/sign-in-options";
 import en from "@/messages/en.json";
 import { renderIntl } from "../support/intl";
 
+// next/font only works inside Next; the account pages' frame loads the clean faces.
+vi.mock(
+  "@repo/design-system/lib/clean-fonts",
+  () => import("../support/clean-fonts"),
+);
+
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   useRouter: () => ({

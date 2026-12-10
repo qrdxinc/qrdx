@@ -203,7 +203,10 @@ export function SignInPanel({
 
   return (
     <>
-      <div className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center">
+      <div
+        className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center"
+        data-si="head"
+      >
         {showMark && <QrdxLogoAnimation size={44} className="mb-3" />}
         <Title className="text-xl font-semibold tracking-tight">
           {twoFactor
@@ -247,6 +250,7 @@ export function SignInPanel({
       {notice && !emailStepPassed && (
         <p
           className="bg-muted/60 mx-6 mb-4 rounded-md px-3 py-2 text-center text-sm"
+          data-si="notice"
           role="status"
         >
           {notice}
@@ -256,6 +260,7 @@ export function SignInPanel({
       {notSetUp && (
         <p
           className="bg-muted/60 mx-6 mb-4 rounded-md px-3 py-2 text-center text-sm text-pretty"
+          data-si="notice"
           role="status"
         >
           {t.rich("runThisSiteThe", {
@@ -275,6 +280,7 @@ export function SignInPanel({
       {askFailed && (
         <p
           className="bg-muted/60 mx-6 mb-4 rounded-md px-3 py-2 text-center text-sm text-pretty"
+          data-si="notice"
           role="status"
         >
           {t.rich("weCouldntCheckHow", {
@@ -317,6 +323,7 @@ export function SignInPanel({
             "grid gap-2 px-6",
             providers.length > 1 && "grid-cols-2",
           )}
+          data-si="providers"
         >
           {providers.map((provider) => (
             <div className="relative" key={provider.id}>
@@ -346,7 +353,7 @@ export function SignInPanel({
       )}
 
       {!emailStepPassed && providers.length > 0 && options.email && (
-        <div className="flex items-center gap-3 px-6 py-4">
+        <div className="flex items-center gap-3 px-6 py-4" data-si="or">
           <Separator className="flex-1" />
           <span className="text-xs text-muted-foreground">{t("or")}</span>
           <Separator className="flex-1" />
@@ -400,7 +407,10 @@ export function SignInPanel({
 
       {/* Google, GitHub, email codes and workspace SSO create the account on first use, so there's no separate sign-up step (a passkey needs an account first). Named only when all three of the first are offered. */}
       {!(emailStepPassed || nothingOffered) && (
-        <p className="px-6 pt-4 pb-6 text-center text-xs text-pretty text-muted-foreground">
+        <p
+          className="px-6 pt-4 pb-6 text-center text-xs text-pretty text-muted-foreground"
+          data-si="new"
+        >
           {options.google && options.github && options.email
             ? t("newToQrdxGoogleGithub")
             : t("newToQrdxYourFirst")}
@@ -410,7 +420,10 @@ export function SignInPanel({
       {/* Room above the legal footer, which the line above gives otherwise. */}
       {nothingOffered && <div className="pb-4" />}
 
-      <footer className="flex items-center justify-between gap-4 border-t px-6 py-3 text-xs text-muted-foreground">
+      <footer
+        className="flex items-center justify-between gap-4 border-t px-6 py-3 text-xs text-muted-foreground"
+        data-si="foot"
+      >
         <span>
           {t("valueQrdx", { value: String(new Date().getFullYear()) })}
         </span>

@@ -8,18 +8,17 @@ import { ExportSquare, InfoCircle } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useRef, useState } from "react";
+import { AccountFrame } from "@/components/clean/account-frame";
 import { ensureConfirmed } from "@/components/confirm-identity/actions";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
 import { useScopeCopy } from "@/components/oauth/scope-copy";
 import type { OAuthScope } from "@/lib/oauth-scopes";
 
+/** The OAuth pages' frame: the account pages' clean one (components/clean/account-frame.tsx). */
 export function AuthorizeShell({ children }: { children: ReactNode }) {
-  return (
-    <main className="bg-background flex min-h-svh items-center justify-center px-4 py-10">
-      <div className="w-full max-w-sm">{children}</div>
-    </main>
-  );
+  const t = useTranslations("app.signIn.signInPage");
+  return <AccountFrame back={t("backToQrdx")}>{children}</AccountFrame>;
 }
 
 export function OAuthRequestError({
