@@ -67,7 +67,8 @@
     display: grid;
     grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
     column-gap: 48px;
-    row-gap: 18px;
+    /* No row gap: the label spans rows that may stay empty; the controls space themselves. */
+    row-gap: 0;
     align-items: start;
   }
   .qs-stack > .qa-sec.qs-row > .qa-sec-h {
@@ -77,6 +78,9 @@
   .qs-stack > .qa-sec.qs-row > :not(.qa-sec-h) {
     grid-column: 2;
     min-width: 0;
+  }
+  .qs-stack > .qa-sec.qs-row > :not(.qa-sec-h) ~ :not(.qa-sec-h) {
+    margin-top: 18px;
   }
   /* The label column has no room for a row of buttons: they go under the line. */
   .qs-stack > .qa-sec.qs-row > .qa-sec-h {

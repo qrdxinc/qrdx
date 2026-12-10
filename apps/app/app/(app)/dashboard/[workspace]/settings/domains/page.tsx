@@ -57,7 +57,7 @@ export default async function DomainsPage({
       description={t("serveYourDynamicQrCodes")}
       title={
         <>
-          {t("customDomains")}
+          {t("customDomains")}{" "}
           <InfoHint align="start" id="custom-domains" side="bottom" />
         </>
       }

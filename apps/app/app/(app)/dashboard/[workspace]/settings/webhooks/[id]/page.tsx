@@ -1,6 +1,5 @@
 import { Badge } from "@repo/design-system/components/ui/badge";
-import { Button } from "@repo/design-system/components/ui/button";
-import { ArrowLeft } from "iconsax-reactjs";
+import { ArrowLeft2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -106,12 +105,13 @@ export default async function WebhookDeliveriesPage({
 
   return (
     <>
-      <Button asChild className="-ms-2 mb-3" size="sm" variant="ghost">
-        <Link href={list}>
-          <ArrowLeft className="rtl:-scale-x-100" />
-          {t("webhooks")}
-        </Link>
-      </Button>
+      <Link
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm transition-colors"
+        href={list}
+      >
+        <ArrowLeft2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
+        {t("webhooks")}
+      </Link>
 
       <PageHeader
         description={<span className="qs-mono break-all">{endpoint.url}</span>}
