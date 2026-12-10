@@ -106,6 +106,15 @@ function copyActions({
   );
 }
 
+/**
+ * fumadocs' CodeBlock with the docs' copy button, for blocks built outside
+ * MDX (the registry's highlighted code): a server component can't hand the
+ * block its Actions function, so it renders this instead.
+ */
+export function DocsCodeBlock(props: ComponentProps<typeof CodeBlock>) {
+  return <CodeBlock {...props} Actions={copyActions} />;
+}
+
 /** The `pre` of every code block (mdx-components.tsx). */
 export function DocsPre({
   children,
