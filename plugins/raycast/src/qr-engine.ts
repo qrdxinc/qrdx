@@ -1,10 +1,10 @@
-import { execSync } from "node:child_process";
 import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { QRProps } from "qrdx";
 import { getFrameDimensions, toSVGString } from "qrdx";
 import { buildFrame } from "./frames";
+import { sipsSync } from "./sips";
 import type { Settings } from "./types";
 
 export type QRRenderProps = QRProps & { size: number };
@@ -189,14 +189,9 @@ export function buildPNGBuffer(props: QRRenderProps): Buffer {
   writeFileSync(svgPath, `<?xml version="1.0" encoding="UTF-8"?>\n${svgString}`, "utf-8");
 
   try {
-    // sips is macOS-native (available since 10.3). Convert SVG → PNG at the
-    // requested pixel dimensions. The --resampleHeightWidth flag (height
-    // first) resizes after the initial rasterisation so the output is always
-    // exactly width × height.
-    execSync(
-      `sips -s format png "${svgPath}" --out "${pngPath}" --resampleHeightWidth ${height} ${width} 2>/dev/null`,
-      { stdio: "pipe" }
-    );
+    // sips is macOS-native (available since 10.3), and it's given the paths
+    // as arguments rather than through a shell.
+    sipsSync(svgPath, pngPath, width, height);
     return readFileSync(pngPath);
   } finally {
     try {
