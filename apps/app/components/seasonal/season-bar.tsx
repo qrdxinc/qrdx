@@ -5,6 +5,7 @@ import { ArrowRight, Ghost, MagicStar, Tree } from "iconsax-reactjs";
 import {
   type ReactNode,
   useEffect,
+  useId,
   useLayoutEffect,
   useState,
   useSyncExternalStore,
@@ -180,19 +181,42 @@ const GLOW: Record<BarSeason, string> = {
     "bg-[radial-gradient(40%_160%_at_50%_0%,rgb(201_162_39/0.16),transparent_70%)]",
 };
 
-/** A thin cap of settled snow along the bar's bottom edge. */
+// The settled snow's pixels, one 48 px tile (x, y, width) on a 3 px row.
+const LEDGE = [
+  [0, 2, 48],
+  [2, 1, 9],
+  [4, 0, 4],
+  [17, 1, 5],
+  [27, 1, 12],
+  [30, 0, 3],
+  [35, 0, 2],
+  [44, 1, 3],
+] as const;
+
+/** A thin cap of settled snow along the bar's bottom edge, in the snow's pixels. */
 function SnowLedge() {
+  const id = useId();
   return (
     <svg
       aria-hidden
-      viewBox="0 0 1200 6"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-x-0 -bottom-px h-1 w-full text-slate-200 dark:text-white/45"
+      shapeRendering="crispEdges"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] w-full text-[rgb(21_93_252/0.24)] dark:text-white/40"
     >
-      <path
-        d="M0 6V3q20-3 40 0t40 0 40-1 40 1 40 0 40-2 40 2 40 0 40-1 40 1 40 0 40-2 40 2 40 0 40-1 40 1 40 0 40-2 40 2 40 0 40-1 40 1 40 0 40-2 40 2 40 0 40-1 40 1 40 0 40-2 40 2 40 0V6Z"
-        fill="currentColor"
-      />
+      <defs>
+        <pattern id={id} width="48" height="3" patternUnits="userSpaceOnUse">
+          {LEDGE.map(([x, y, w]) => (
+            <rect
+              key={`${x}-${y}`}
+              x={x}
+              y={y}
+              width={w}
+              height="1"
+              fill="currentColor"
+            />
+          ))}
+        </pattern>
+      </defs>
+      <rect width="100%" height="3" fill={`url(#${id})`} />
     </svg>
   );
 }
