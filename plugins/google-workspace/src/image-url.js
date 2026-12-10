@@ -27,7 +27,7 @@ const STYLE_PRESETS = [
     id: "blue",
     label: "Blue, rounded",
     params: {
-      fg: "0051ff",
+      fg: "155dfc",
       body: "rounded",
       eye: "extra-rounded",
       dot: "rounded",

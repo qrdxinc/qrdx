@@ -13,7 +13,8 @@ const root = path.resolve(import.meta.dirname, "..");
 const web = path.resolve(root, "../app");
 const sharp = createRequire(path.join(web, "package.json"))("sharp");
 
-const BLUE = "#0051ff";
+// BRAND_BLUE (packages/config/brand.ts); this plain script keeps a copy.
+const BLUE = "#155dfc";
 const DARK = "#0f0f12";
 const MARK = readFileSync(
   path.resolve(
