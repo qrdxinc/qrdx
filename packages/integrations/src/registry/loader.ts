@@ -98,13 +98,13 @@ export function registerAllIntegrations(): void {
 
 /**
  * Origin OAuth callbacks are built on, matching apps/app `baseUrl`:
- * localhost in development, else the production domain or app URL.
+ * localhost in development, else the app URL. Never
+ * VERCEL_PROJECT_PRODUCTION_URL, which can name a customer's custom domain
+ * (@repo/config resolveBaseUrl).
  */
 export function getIntegrationRedirectOrigin(): string {
   if (process.env.NODE_ENV === "development") return "http://localhost:3000";
-  const origin = process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : (process.env.NEXT_PUBLIC_APP_URL ?? CANONICAL_ORIGIN);
+  const origin = process.env.NEXT_PUBLIC_APP_URL || CANONICAL_ORIGIN;
   return origin.replace(/\/+$/, "");
 }
 
