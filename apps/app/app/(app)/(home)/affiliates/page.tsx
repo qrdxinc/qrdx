@@ -1,9 +1,8 @@
-import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowRight, Link21, MoneySend, ProfileAdd } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ToolHero } from "@/components/sections/tools/tool-hero";
+import { Band, PageHero, Row, SectionHead } from "@/components/clean/parts";
 import { referralLinkLabel } from "@/lib/affiliates/links";
 import {
   AFFILIATE_COMMISSION_MONTHS,
@@ -86,159 +85,108 @@ const terms: { term: string; detail: string }[] = [
 export default function AffiliatesPage() {
   if (!isFeatureAvailable("affiliates")) notFound();
   return (
-    <main className="flex min-h-screen w-full flex-col divide-y divide-border">
-      <ToolHero
+    <main className="flex w-full flex-col">
+      <PageHero
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Affiliate program", path: "/affiliates" },
         ]}
-        focus={[0.5, 0.4]}
-        intro={[
-          `Share QRdx with people who make QR codes. When someone you refer becomes a paying customer, you earn ${AFFILIATE_COMMISSION_PERCENT}% of what they pay for their first ${AFFILIATE_COMMISSION_MONTHS} months.`,
-        ]}
-        pattern="halo"
+        lede={`Share QRdx with people who make QR codes. When someone you refer becomes a paying customer, you earn ${AFFILIATE_COMMISSION_PERCENT}% of what they pay for their first ${AFFILIATE_COMMISSION_MONTHS} months.`}
         title={`Earn ${AFFILIATE_COMMISSION_PERCENT}% for ${AFFILIATE_COMMISSION_MONTHS} months`}
       >
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <Button asChild>
-            <Link href="#apply">
-              Apply
-              <ArrowRight className="size-4 rtl:-scale-x-100" />
-            </Link>
-          </Button>
-          <Button asChild variant="outline">
-            <a href="/legal/affiliate-terms">Read the terms</a>
-          </Button>
+        <div className="hc-btns">
+          <a className="hc-b sec" href="/legal/affiliate-terms">
+            Read the terms
+          </a>
+          <Link className="hc-b pri" href="#apply">
+            Apply
+            <ArrowRight aria-hidden className="hc-ix go" />
+          </Link>
         </div>
-      </ToolHero>
+      </PageHero>
+      <Band />
 
-      <section
-        aria-labelledby="how"
-        className="flex w-full flex-col gap-6 px-10 py-12"
-      >
-        <h2
-          className="text-2xl font-medium tracking-tighter text-secondary-foreground"
-          id="how"
-        >
-          How it works
-        </h2>
-        <ol className="grid gap-4 md:grid-cols-3">
+      <section aria-labelledby="how">
+        <SectionHead id="how" title="How it works" />
+        <Row inner="hc-cells c3">
           {steps.map((step, index) => (
-            <li
-              className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5 shadow-sm"
-              key={step.title}
-            >
-              <span className="flex items-center gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg border bg-muted/40">
-                  <step.icon
-                    aria-hidden
-                    className="size-4 text-foreground/80"
-                  />
-                </span>
-                <span className="text-muted-foreground font-mono text-xs">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+            <div className="hc-cell" key={step.title}>
+              <step.icon aria-hidden className="hc-ix" />
+              <span aria-hidden className="qx-num mt-4">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-medium text-secondary-foreground">
-                {step.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {step.body}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section
-        aria-labelledby="terms"
-        className="flex w-full flex-col gap-6 px-10 py-12"
-      >
-        <div className="flex flex-col gap-2">
-          <h2
-            className="text-2xl font-medium tracking-tighter text-secondary-foreground"
-            id="terms"
-          >
-            The terms, in plain words
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            The full text is in the{" "}
-            <a
-              className="font-medium text-foreground underline underline-offset-4"
-              href="/legal/affiliate-terms"
-            >
-              affiliate terms
-            </a>
-            .
-          </p>
-        </div>
-        <dl className="divide-y divide-border rounded-xl border border-border">
-          {terms.map((item) => (
-            <div
-              className="grid gap-1 p-5 md:grid-cols-[12rem_1fr] md:gap-6"
-              key={item.term}
-            >
-              <dt className="font-medium text-secondary-foreground">
-                {item.term}
-              </dt>
-              <dd className="text-sm leading-relaxed text-muted-foreground">
-                {item.detail}
-              </dd>
+              <h3 className="mt-1!">{step.title}</h3>
+              <p>{step.body}</p>
             </div>
           ))}
-        </dl>
+        </Row>
       </section>
+      <Band />
 
-      <section
-        aria-labelledby="tracking"
-        className="flex w-full flex-col gap-4 px-10 py-12"
-      >
-        <h2
-          className="text-2xl font-medium tracking-tighter text-secondary-foreground"
-          id="tracking"
-        >
-          How referrals are counted
-        </h2>
-        <div className="flex max-w-3xl flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
-          <p>
-            Your link takes people to the QRdx home page with your code. If they
-            sign up during that visit, without reloading the page or opening
-            QRdx in a new tab, the code goes along with the sign-up and the new
-            account is your referral.
-          </p>
-          <p>
-            That's the only way a referral counts. No cookie and nothing else is
-            stored on their device, so if they come back later and sign up then,
-            the account isn't your referral.
-          </p>
-          <p>
-            Visits to your link are counted without cookies. You see how many
-            people visited, signed up and became paying customers, never who
-            they are.
-          </p>
-        </div>
+      <section aria-labelledby="terms">
+        <SectionHead
+          id="terms"
+          sub={
+            <>
+              The full text is in the{" "}
+              <a href="/legal/affiliate-terms">affiliate terms</a>.
+            </>
+          }
+          title="The terms, in plain words"
+        />
+        <Row>
+          <dl className="qx-terms">
+            {terms.map((item) => (
+              <div key={item.term}>
+                <dt>{item.term}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </Row>
       </section>
+      <Band />
+
+      <section aria-labelledby="tracking">
+        <SectionHead id="tracking" title="How referrals are counted" />
+        <Row>
+          <div className="hc-text qx-prose">
+            <p>
+              Your link takes people to the QRdx home page with your code. If
+              they sign up during that visit, without reloading the page or
+              opening QRdx in a new tab, the code goes along with the sign-up
+              and the new account is your referral.
+            </p>
+            <p>
+              That's the only way a referral counts. No cookie and nothing else
+              is stored on their device, so if they come back later and sign up
+              then, the account isn't your referral.
+            </p>
+            <p>
+              Visits to your link are counted without cookies. You see how many
+              people visited, signed up and became paying customers, never who
+              they are.
+            </p>
+          </div>
+        </Row>
+      </section>
+      <Band />
 
       <section
         aria-labelledby="apply-title"
-        className="flex w-full scroll-mt-24 flex-col gap-6 px-10 py-12"
+        className="scroll-mt-24"
         id="apply"
       >
-        <div className="flex max-w-xl flex-col gap-2">
-          <h2
-            className="text-2xl font-medium tracking-tighter text-secondary-foreground"
-            id="apply-title"
-          >
-            Apply
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            It takes a minute. Once you're approved, your link and earnings are
-            in Settings, under Affiliate program.
-          </p>
-        </div>
-        <div className="max-w-xl rounded-xl border border-border bg-card p-5 shadow-sm">
-          <ApplyForm />
-        </div>
+        <SectionHead
+          id="apply-title"
+          sub="It takes a minute. Once you're approved, your link and earnings are in Settings, under Affiliate program."
+          title="Apply"
+        />
+        <Row inner="qx-form-cell">
+          <div className="max-w-xl">
+            <ApplyForm />
+          </div>
+        </Row>
       </section>
     </main>
   );

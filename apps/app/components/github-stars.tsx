@@ -16,8 +16,11 @@ import { formatCompactNumber } from "@/utils/format";
 import styles from "./github-stars.module.css";
 import bar from "./header-bar.module.css";
 
-/** From our cached route (app/api/github-stars), not GitHub directly. */
-function useStars() {
+/**
+ * The repository's star count, 0 until it arrives or when it can't be read.
+ * From our cached route (app/api/github-stars), not GitHub directly.
+ */
+export function useGithubStars() {
   return useQuery({
     queryKey: ["github-stars"],
     queryFn: async () => {
@@ -101,14 +104,14 @@ function Odometer({ value }: { value: string }) {
  */
 export function GithubStarCount({ className }: { className?: string }) {
   const t = useTranslations("nav.github");
-  const { data: stars = 0 } = useStars();
+  const { data: stars = 0 } = useGithubStars();
   if (stars <= 0) return null;
   const label = formatCompactNumber(stars);
   return (
     <span
       className={cn("inline-flex items-center gap-1 tabular-nums", className)}
     >
-      <Star aria-hidden variant="Bold" className="size-3" />
+      <Star aria-hidden data-star-glyph variant="Bold" className="size-3" />
       <span aria-hidden>{label}</span>
       <span className="sr-only">{t("stars", { count: label })}</span>
     </span>
@@ -129,7 +132,7 @@ export function GithubStars({
   full?: boolean;
 }) {
   const t = useTranslations("nav.github");
-  const { data: stars = 0, isPending } = useStars();
+  const { data: stars = 0, isPending } = useGithubStars();
   const label = stars > 0 ? formatCompactNumber(stars) : null;
 
   return (

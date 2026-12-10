@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { CommunityContent } from "@/components/community/community-content";
-import { OVERVIEW_ROWS } from "@/components/community/community-skeletons";
 import { DeferredRow } from "@/components/community/deferred-community";
 import { homeRow } from "@/components/community/home-rows";
 import { RowSection } from "@/components/community/row-section";
@@ -48,7 +47,7 @@ export default async function CommunityPage() {
   const sections = pickSections(homeSizes(home));
 
   return (
-    <CommunityContent className={OVERVIEW_ROWS}>
+    <CommunityContent>
       {sections.map((id, index) => {
         const row = homeRow(id, home);
         return (
@@ -57,7 +56,6 @@ export default async function CommunityPage() {
             href={row.href}
             id={id}
             key={id}
-            strip
             sub={row.sub}
             title={row.title}
           >

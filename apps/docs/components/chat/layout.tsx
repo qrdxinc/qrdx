@@ -2,6 +2,8 @@
 
 import { DocsLayout, type DocsLayoutProps } from "fumadocs-ui/layouts/notebook";
 import { lazy, Suspense } from "react";
+import { DocsHeader } from "@/components/docs/docs-header";
+import { DocsThemeSwitch } from "@/components/docs/theme-switch";
 import { SearchAndAskFull, SearchAndAskSmall } from "./launcher";
 import { DocsChatProvider, useDocsChat } from "./provider";
 
@@ -25,9 +27,24 @@ const DocsChatPanel = lazy(() =>
 
 export type DocsChatLayoutProps = Omit<DocsLayoutProps, "aiChat">;
 
+/**
+ * The header, its search box and the theme switch in the clean look
+ * (components/docs/docs-header.tsx, ./launcher, theme-switch.tsx), with or
+ * without the assistant: its buttons render nothing where it is off.
+ */
+function cleanSlots(slots: DocsChatLayoutProps["slots"]) {
+  return {
+    header: DocsHeader,
+    themeSwitch: DocsThemeSwitch,
+    searchTrigger: { sm: SearchAndAskSmall, full: SearchAndAskFull },
+    ...slots,
+  };
+}
+
 function LayoutWithChat(props: DocsChatLayoutProps) {
   const { enabled, open, setOpen } = useDocsChat();
-  if (!enabled) return <DocsLayout {...props} />;
+  if (!enabled)
+    return <DocsLayout {...props} slots={cleanSlots(props.slots)} />;
   return (
     <DocsLayout
       {...props}
@@ -40,10 +57,7 @@ function LayoutWithChat(props: DocsChatLayoutProps) {
           </Suspense>
         ),
       }}
-      slots={{
-        ...props.slots,
-        searchTrigger: { sm: SearchAndAskSmall, full: SearchAndAskFull },
-      }}
+      slots={cleanSlots(props.slots)}
     />
   );
 }

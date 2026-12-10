@@ -1,7 +1,5 @@
 "use client";
 
-import { AIBotBadge } from "@/components/editor/ai/ai-bot-badge";
-import { AIWorkingGlow } from "@/components/editor/ai/ai-working-glow";
 import {
   useLocalizeHref,
   useLocaleRouter as useRouter,
@@ -14,7 +12,6 @@ import { playgroundHref } from "@/lib/playground-links";
 import { usePreferencesStore } from "@/store/preferences-store";
 import type { AIPromptData } from "@/types/ai";
 import { AIChatForm } from "./ai-chat-form";
-import { ChatHeading } from "./chat-heading";
 import { SuggestedPillActions } from "./suggested-pill-actions";
 
 export function AIChatHero() {
@@ -43,31 +40,24 @@ export function AIChatHero() {
     handleRedirectAndThemeGeneration(promptData);
   });
 
+  // The page's own hero holds the heading (app/[lang]/(home)/ai/page.tsx);
+  // this is the prompt box and its quick suggestions under it.
   return (
-    <div className="relative isolate flex w-full flex-1">
-      <AIWorkingGlow scope="viewport" />
-      <div className="@container relative isolate z-1 mx-auto flex max-w-196 flex-1 flex-col justify-center px-4">
-        <AIBotBadge className="mx-auto mb-5" thinking={isGenerating} />
-        <ChatHeading isGeneratingTheme={isGenerating} />
+    <div className="flex w-full flex-col gap-2">
+      <div className="relative isolate z-10 w-full">
+        <AIChatForm
+          onThemeGeneration={handleRedirectAndThemeGeneration}
+          isGeneratingTheme={isGenerating}
+          onCancelThemeGeneration={cancelGeneration}
+        />
+      </div>
 
-        {/* Chat form input and suggestions */}
-        <div className="relative mx-auto flex w-full flex-col gap-2">
-          <div className="relative isolate z-10 w-full">
-            <AIChatForm
-              onThemeGeneration={handleRedirectAndThemeGeneration}
-              isGeneratingTheme={isGenerating}
-              onCancelThemeGeneration={cancelGeneration}
-            />
-          </div>
-
-          {/* Quick suggestions wrap instead of hiding behind the edge */}
-          <div className="flex flex-wrap justify-center gap-2 py-2">
-            <SuggestedPillActions
-              onThemeGeneration={handleRedirectAndThemeGeneration}
-              isGeneratingTheme={isGenerating}
-            />
-          </div>
-        </div>
+      {/* Quick suggestions wrap instead of hiding behind the edge */}
+      <div className="flex flex-wrap gap-2 py-2">
+        <SuggestedPillActions
+          onThemeGeneration={handleRedirectAndThemeGeneration}
+          isGeneratingTheme={isGenerating}
+        />
       </div>
     </div>
   );

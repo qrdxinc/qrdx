@@ -1,7 +1,8 @@
 import { cn } from "@repo/design-system/lib/utils";
 import { highlight } from "fumadocs-core/highlight";
-import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
+import { Pre } from "fumadocs-ui/components/codeblock";
 import type { ComponentProps, ReactNode } from "react";
+import { DocsCodeBlock } from "@/components/mdx/code-block";
 
 interface HighlightedCodeProps {
   code: string;
@@ -14,7 +15,7 @@ interface HighlightedCodeProps {
 
 /**
  * Server-highlighted code block that matches the docs' MDX code blocks
- * (same Shiki themes, same fumadocs CodeBlock with its copy button).
+ * (same fumadocs CodeBlock, with the docs' copy button).
  */
 export async function HighlightedCode({
   code,
@@ -26,21 +27,21 @@ export async function HighlightedCode({
   return highlight(code.trimEnd(), {
     lang,
     // Same pair as the MDX blocks (source.config.ts).
-    themes: { light: "github-light-default", dark: "catppuccin-mocha" },
+    themes: { light: "github-light-default", dark: "github-dark-default" },
     // CSS variables only, like the MDX code blocks. Passing `themes` replaces
     // fumadocs' default, whose `defaultColor: false` would otherwise be lost and
     // Shiki would inline the light theme (a light block in dark mode).
     defaultColor: false,
     components: {
       pre: (props: ComponentProps<"pre">) => (
-        <CodeBlock
+        <DocsCodeBlock
           {...props}
           className={cn(props.className, className)}
           title={title}
           viewportProps={{ className: viewportClassName }}
         >
           <Pre>{props.children}</Pre>
-        </CodeBlock>
+        </DocsCodeBlock>
       ),
     },
   });

@@ -267,3 +267,87 @@
     transition: none;
   }
 }
+
+/* ── The public pages' clean look ──────────────────────────────────────── */
+
+/* Inside .qx-clean (the marketing layouts' root, packages/design-system/
+   styles/clean.css) the menus take the marketing site's look: square
+   corners, the kit's hairlines round the panel, no tint behind a trigger
+   (the text darkens), and the panel hangs from the header's line across the
+   page's column (.hc-in), with one faint shadow so it reads as above the
+   page; the product cards are cells of one ruled grid. The app's header
+   (components/header.tsx) is outside the scope and keeps the rules above. */
+:global(.qx-clean) .nav {
+  --nav-text: var(--hc-ink2);
+  --nav-tint: transparent;
+  --nav-ring: var(--hc-blue);
+  --panel-bg: var(--hc-bg);
+  --panel-border: var(--hc-line2);
+  --panel-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  --panel-rule: var(--hc-line);
+  --panel-muted: var(--hc-bg2);
+  --item-hover: var(--hc-bg3);
+  --box-bg: var(--hc-bg);
+  --box-border: var(--hc-line);
+  --card-bg: var(--hc-bg2);
+  --card-border: var(--hc-line);
+  --paper: #fff;
+  --paper-border: var(--hc-line);
+}
+:global(.qx-clean) .trigger {
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: 0;
+  font-family: var(--hc-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+:global(.qx-clean) .trigger:focus-visible {
+  outline-offset: 2px;
+}
+:global(.qx-clean) .nav > div:has(> [data-slot="navigation-menu-viewport"]) {
+  right: -1px;
+  left: -1px;
+}
+:global(.qx-clean) .nav [data-slot="navigation-menu-viewport"] {
+  max-width: none;
+  margin-top: 1px;
+  border-radius: 0;
+}
+:global(.qx-clean) .item,
+:global(.qx-clean) .box {
+  border-radius: 0;
+}
+:global(.qx-clean) .products {
+  gap: 0;
+  padding: 0;
+}
+:global(.qx-clean) .cardRow {
+  gap: 0;
+  border-bottom: 1px solid var(--card-border);
+}
+:global(.qx-clean) .cardRow:last-child {
+  border-bottom: 0;
+}
+:global(.qx-clean) .card {
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  transition: background-color 150ms ease;
+}
+:global(.qx-clean) .card + .card {
+  border-inline-start: 1px solid var(--card-border);
+}
+:global(.qx-clean) .card:hover,
+:global(.qx-clean) .card:has([data-active]) {
+  background: var(--card-bg);
+}
+:global(.qx-clean) .card:has(:focus-visible) {
+  outline-offset: -2px;
+}
+/* No star glyph beside the GitHub count in the Developers strip (the clean
+   rules: the link's own name says what the number counts). */
+:global(.qx-clean) .strip [data-star-glyph] {
+  display: none;
+}

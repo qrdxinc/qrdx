@@ -19,18 +19,11 @@ export function AIAnnouncement() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <Link
-        href={pricingHref("ai_page")}
-        className="group bg-muted flex items-center justify-between gap-2 rounded-full px-2 py-1.5 shadow-sm transition-all duration-200 hover:shadow-md"
-      >
-        <span className="text-muted-foreground group-hover:text-foreground text-sm font-medium transition-colors">
-          {t("upgrade")}
-        </span>
-
-        {/* Points up and forward, then forward on hover; mirrored right to left. */}
-        <ArrowRight className="text-muted-foreground group-hover:text-foreground size-4 -rotate-45 transition-all group-hover:rotate-0 rtl:-scale-x-100 rtl:rotate-45 rtl:group-hover:rotate-0" />
+    <p className="qx-note">
+      <Link href={pricingHref("ai_page")}>
+        {t("upgrade")}
+        <ArrowRight aria-hidden className="hc-ix rtl:-scale-x-100" />
       </Link>
-    </div>
+    </p>
   );
 }

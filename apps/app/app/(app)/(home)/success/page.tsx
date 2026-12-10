@@ -3,7 +3,6 @@ import { auth } from "@repo/auth/server";
 import { SUPPORT_EMAIL } from "@repo/config";
 import { database as db, subscription } from "@repo/database";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { desc, eq } from "drizzle-orm";
@@ -22,8 +21,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ownerScanEmailsOn } from "@/app/(app)/dashboard/_components/home/pro-moments";
-import { AsciiField, Aurora, Backdrop } from "@/components/fx";
-import { PRESSABLE } from "@/components/mockups/motion";
+import { Row } from "@/components/clean/parts";
 import { SoundCue } from "@/components/sound/sound-cue";
 import { isPricingLinked } from "@/lib/checkout-availability";
 import { pricingHref } from "@/lib/checkout-surface";
@@ -189,45 +187,32 @@ export default async function SuccessPage({
   }
 
   return (
-    <main className="relative w-full overflow-hidden">
+    <main className="flex w-full flex-col">
       {outcome.kind === "active" && <SoundCue name="success" />}
-      <Backdrop>
-        <Aurora tone="neutral" />
-        <AsciiField
-          variant="halo"
-          focus={[0.5, 0.3]}
-          className="[mask-image:radial-gradient(ellipse_70%_70%_at_50%_35%,black_40%,transparent_85%)]"
-        />
-      </Backdrop>
-      <div className="relative mx-auto flex min-h-[70vh] max-w-[50rem] flex-col items-center justify-center gap-10 px-10 py-20 text-center">
-        <div className="flex flex-col items-center gap-4">
-          <OutcomeIcon kind={outcome.kind} />
-          <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
-            {title}
-          </h1>
-          <p className="max-w-md text-pretty text-muted-foreground">{body}</p>
-          <div className="mt-2 flex flex-wrap justify-center gap-2">
-            <OutcomeActions
-              kind={outcome.kind}
-              labels={{
-                goToDashboard: t("goToDashboard"),
-                manageSubscription: t("manageSubscription"),
-                checkNow: t("checkNow"),
-                backToPricing: t("backToPricing"),
-                signIn: t("signIn"),
-              }}
-              signInHref={signInPath(here)}
-              pricing={isPricingLinked()}
-            />
-          </div>
+      <Row inner="hc-ph qx-outcome">
+        <OutcomeIcon kind={outcome.kind} />
+        <h1>{title}</h1>
+        <p className="hc-lede">{body}</p>
+        <div className="hc-btns">
+          <OutcomeActions
+            kind={outcome.kind}
+            labels={{
+              goToDashboard: t("goToDashboard"),
+              manageSubscription: t("manageSubscription"),
+              checkNow: t("checkNow"),
+              backToPricing: t("backToPricing"),
+              signIn: t("signIn"),
+            }}
+            signInHref={signInPath(here)}
+            pricing={isPricingLinked()}
+          />
         </div>
-
         {scanEmailsOn && (
-          <p className="max-w-md text-pretty text-sm text-muted-foreground">
+          <p className="qx-lede2">
             {t.rich("scanEmailsOn", {
               link: (chunks) => (
                 <Link
-                  className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+                  className="font-medium text-foreground underline decoration-[var(--hc-line2)] underline-offset-4 hover:decoration-current"
                   href="/settings/notifications"
                 >
                   {chunks}
@@ -236,51 +221,27 @@ export default async function SuccessPage({
             })}
           </p>
         )}
+      </Row>
 
-        {steps.length > 0 && (
-          <ul
-            className={cn(
-              "grid w-full gap-4 text-start",
-              steps.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
-            )}
-          >
-            {steps.map((step) => (
-              <li key={step.href}>
-                <Link
-                  className="group block h-full rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                  href={step.href}
-                >
-                  <Card
-                    className={cn(
-                      "h-full gap-3 p-5 shadow-xs group-hover:border-foreground/15 group-hover:bg-accent/40",
-                      PRESSABLE,
-                    )}
-                  >
-                    <span className="grid size-9 place-items-center rounded-full border bg-muted/40">
-                      <step.icon
-                        aria-hidden
-                        className="size-4 text-foreground/80"
-                      />
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <h2 className="flex items-center gap-1.5 text-sm font-semibold tracking-tight">
-                        {t(`steps.${step.title}`)}
-                        <ArrowRight
-                          aria-hidden
-                          className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                        />
-                      </h2>
-                      <p className="text-sm text-pretty text-muted-foreground">
-                        {t(`steps.${step.description}`)}
-                      </p>
-                    </div>
-                  </Card>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      {/* What to do next: cells that are links, sharing their hairlines. */}
+      {steps.length > 0 && (
+        <Row inner={cn("hc-cells", steps.length === 3 ? "c3" : "c2")}>
+          {steps.map((step) => (
+            <Link
+              className="hc-cell qx-cell-link"
+              href={step.href}
+              key={step.href}
+            >
+              <step.icon aria-hidden className="hc-ix" />
+              <h2>
+                {t(`steps.${step.title}`)}
+                <ArrowRight aria-hidden className="hc-ix" />
+              </h2>
+              <p>{t(`steps.${step.description}`)}</p>
+            </Link>
+          ))}
+        </Row>
+      )}
       {outcome.kind === "processing" && (
         <CheckAgain
           labels={{
@@ -317,21 +278,13 @@ const ICONS: Record<CheckoutOutcome["kind"], Icon> = {
 function OutcomeIcon({ kind }: { kind: CheckoutOutcome["kind"] }) {
   const Glyph = ICONS[kind];
   return (
-    <span
-      className={cn(
-        "grid size-14 place-items-center rounded-full ring-1",
-        kind === "active"
-          ? "bg-emerald-500/10 ring-emerald-500/20"
-          : "bg-muted/60 ring-border",
-      )}
-    >
+    // A square with the status colour, beside the words that say it.
+    <span className="mb-6 grid size-12 place-items-center border border-[var(--hc-line2)]">
       <Glyph
         aria-hidden
         className={cn(
-          "size-7",
-          kind === "active"
-            ? "text-emerald-600 dark:text-emerald-400"
-            : "text-foreground/70",
+          "size-6",
+          kind === "active" ? "text-[var(--hc-ok)]" : "text-[var(--hc-ink2)]",
         )}
         variant="Bold"
       />

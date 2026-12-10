@@ -341,19 +341,15 @@ export async function Diagram({
   );
   const Drawing = spec.component;
   return (
-    <figure className={cn("not-prose my-6", className)} data-diagram={id}>
+    <figure className={cn("not-prose dx-diagram", className)} data-diagram={id}>
       {/* On a phone a flow keeps a readable size and scrolls sideways inside
           its card; a side-by-side comparison (`fits`) is narrow enough to show whole. */}
-      <div className="overflow-x-auto rounded-xl border border-fd-border bg-fd-card px-4 py-5 sm:px-6">
+      <div className="overflow-x-auto px-4 py-5 sm:px-6">
         <div className={spec.fits ? undefined : "min-w-[36rem]"}>
           <Drawing labels={labels} />
         </div>
       </div>
-      {caption && (
-        <figcaption className="mt-2 text-center text-fd-muted-foreground text-sm">
-          {caption}
-        </figcaption>
-      )}
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

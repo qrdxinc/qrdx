@@ -1,27 +1,22 @@
 import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
-import { ArrowRight2, TickCircle } from "iconsax-reactjs";
+import { ArrowRight, TickCircle } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import {
+  Band,
+  Faq,
+  PageHero,
+  Row,
+  SectionHead,
+} from "@/components/clean/parts";
 import { ClientContent } from "@/components/i18n/client-content";
 import { ClientMessages } from "@/components/i18n/client-messages";
-import { LocaleLink as Link, LocaleLink } from "@/components/i18n/locale-link";
+import { LocaleLink } from "@/components/i18n/locale-link";
 import { McpTerminal } from "@/components/mockups/mcp-terminal";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
-import { SectionHeader } from "@/components/sections/section-header";
-import {
-  IconTile,
-  ruledGridClass,
-  textLinkClass,
-} from "@/components/sections/tools/cards";
-import { FaqList } from "@/components/sections/tools/faq-list";
-import { ToolHero } from "@/components/sections/tools/tool-hero";
-import {
-  ITEM_TITLE,
-  SECTION_LEDE,
-  SECTION_TITLE,
-} from "@/components/sections/type-scale";
+import { ruledGridClass } from "@/components/sections/tools/cards";
 import { MCP_RULES } from "@/lib/i18n/content-rules";
 import { localizeContent } from "@/lib/i18n/content-server";
 import { localizedMetadata } from "@/lib/i18n/metadata";
@@ -96,16 +91,40 @@ export default async function McpPage() {
   ]);
   const pageUrl = new URL(localizeHref("/mcp", locale), baseUrl).toString();
   return (
-    <main className="flex flex-col divide-y divide-border min-h-screen w-full">
-      <ToolHero
-        pattern="qr"
+    <main className="flex w-full flex-col">
+      <PageHero
         crumbs={[
           { name: common("home"), path: "/" },
           { name: t("crumb"), path: "/mcp" },
         ]}
+        eyebrow={t("crumb")}
         title={t("title")}
-        intro={[content.intro]}
+        lede={content.intro}
       >
+        <div className="hc-btns">
+          <LocaleLink className="hc-b sec" href="/docs/developers/mcp">
+            {t("docs")}
+          </LocaleLink>
+          <LocaleLink
+            className="hc-b pri"
+            href={playgroundHref({ open: "code", lang: "mcp" })}
+          >
+            {t("playground")}
+            <ArrowRight aria-hidden className="hc-ix go" />
+          </LocaleLink>
+        </div>
+        <ul className="qx-facts">
+          {(["free", "noKey", "readOnly"] as const).map((fact) => (
+            <li key={fact}>
+              <TickCircle aria-hidden />
+              {t(`facts.${fact}`)}
+            </li>
+          ))}
+        </ul>
+      </PageHero>
+
+      {/* The connection itself, on the stage: a tab per app. */}
+      <Row inner="hc-stage qx-stage">
         <ClientMessages namespaces={["mcp.connect"]}>
           <ClientContent data={CLIENT_CONTENT}>
             <Suspense
@@ -121,44 +140,17 @@ export default async function McpPage() {
             </Suspense>
           </ClientContent>
         </ClientMessages>
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-          <ul className="contents">
-            {(["free", "noKey", "readOnly"] as const).map((fact) => (
-              <li key={fact} className="inline-flex items-center gap-1.5">
-                <TickCircle aria-hidden className="size-3.5" />
-                {t(`facts.${fact}`)}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/docs/developers/mcp"
-            className="inline-flex items-center gap-1 font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
-          >
-            {t("docs")}
-            <ArrowRight2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
-          </Link>
-          <LocaleLink
-            href={playgroundHref({ open: "code", lang: "mcp" })}
-            className="inline-flex items-center gap-1 font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
-          >
-            {t("playground")}
-            <ArrowRight2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
-          </LocaleLink>
-        </div>
-      </ToolHero>
+      </Row>
+      <Band />
 
-      <section aria-labelledby="prompts" className="flex w-full flex-col">
-        <SectionHeader
+      <section aria-labelledby="prompts">
+        <SectionHead
+          id="prompts"
           eyebrow={t("promptsEyebrow")}
-          pattern="scan"
-          align="start"
-        >
-          <h2 id="prompts" className={SECTION_TITLE}>
-            {t("promptsTitle")}
-          </h2>
-          <p className={SECTION_LEDE}>{t("promptsDescription")}</p>
-        </SectionHeader>
-        <div className="px-10 py-12 md:py-16">
+          title={t("promptsTitle")}
+          sub={t("promptsDescription")}
+        />
+        <Row>
           <ClientMessages namespaces={["mcp.connect"]}>
             <ClientContent data={CLIENT_CONTENT}>
               <Suspense
@@ -174,47 +166,48 @@ export default async function McpPage() {
               </Suspense>
             </ClientContent>
           </ClientMessages>
-        </div>
+        </Row>
       </section>
+      <Band />
 
-      <section aria-labelledby="how" className="flex w-full flex-col">
-        <SectionHeader eyebrow={t("howEyebrow")} pattern="qr" align="start">
-          <h2 id="how" className={SECTION_TITLE}>
-            {t("howTitle")}
-          </h2>
-          <p className={SECTION_LEDE}>{t("howDescription")}</p>
-        </SectionHeader>
-        <div className="grid w-full gap-10 px-10 py-12 md:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center">
-          <ol className="flex min-w-0 flex-col border-t">
+      <section aria-labelledby="how">
+        <SectionHead
+          id="how"
+          eyebrow={t("howEyebrow")}
+          title={t("howTitle")}
+          sub={t("howDescription")}
+        />
+        {/* The steps beside what they look like in an assistant. */}
+        <Row inner="qx-split">
+          <ol className="qx-steps">
             {content.steps.map((step, index) => (
-              <li key={step.title} className="flex gap-4 border-b py-5">
-                <span className="pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="flex min-w-0 flex-col gap-1">
-                  <h3 className={ITEM_TITLE}>{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
-                    {step.body}
-                  </p>
+              <li key={step.title}>
+                <span aria-hidden>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <McpTerminal mcpUrl={MCP_URL} />
-        </div>
+          <div className="qx-split-panel">
+            <McpTerminal mcpUrl={MCP_URL} />
+          </div>
+        </Row>
       </section>
+      <Band />
 
-      <section aria-labelledby="setup" className="flex w-full flex-col">
-        <SectionHeader eyebrow={t("setupEyebrow")} pattern="topo" align="start">
-          <h2 id="setup" className={SECTION_TITLE}>
-            {t("setupTitle")}
-          </h2>
-          <p className={SECTION_LEDE}>{t("setupDescription")}</p>
-        </SectionHeader>
+      <section aria-labelledby="setup">
+        <SectionHead
+          id="setup"
+          eyebrow={t("setupEyebrow")}
+          title={t("setupTitle")}
+          sub={t("setupDescription")}
+        />
         <ClientMessages namespaces={["codeSnippet"]}>
-          <div className="flex flex-col gap-4 px-10 py-12 md:py-16">
+          <Row inner="hc-stage qx-snippets">
             <CodeSnippet code={MCP_URL} label={t("setupUrl")} wrap />
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="qx-snippet-grid">
               {SETUP_SNIPPETS.map((snippet) => (
                 <CodeSnippet
                   key={snippet.label}
@@ -224,51 +217,43 @@ export default async function McpPage() {
                 />
               ))}
             </div>
-          </div>
+          </Row>
         </ClientMessages>
       </section>
+      <Band />
 
-      <section aria-labelledby="tools" className="flex w-full flex-col">
-        <SectionHeader eyebrow={t("toolsEyebrow")} pattern="ramp" align="start">
-          <h2 id="tools" className={SECTION_TITLE}>
-            {t("toolsTitle")}
-          </h2>
-          <p className={SECTION_LEDE}>
-            {t.rich("toolsDescription", {
-              count: MCP_TOOLS.length,
-              link: (chunks) => (
-                <Link href="/docs/developers/mcp" className={textLinkClass}>
-                  {chunks}
-                </Link>
-              ),
-            })}
-          </p>
-        </SectionHeader>
-        {/* One ruled grid of tools, rail to rail; the first spans the row. */}
-        <ul className={cn("mx-6", ruledGridClass(content.tools.length - 1))}>
-          {content.tools.map((tool, index) => (
-            <li
-              key={tool.name}
-              className={cn(
-                "flex h-full min-w-0 flex-col gap-3 bg-background p-5",
-                index === 0 &&
-                  "sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-start lg:gap-5",
-              )}
-            >
-              <IconTile icon={tool.icon} />
-              <div className="flex min-w-0 flex-col gap-1.5">
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <h3 className={ITEM_TITLE}>{tool.title}</h3>
-                  <code className="rounded-full border bg-muted/40 px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                    {tool.name}
-                  </code>
+      <section aria-labelledby="tools">
+        <SectionHead
+          id="tools"
+          eyebrow={t("toolsEyebrow")}
+          title={t("toolsTitle")}
+          sub={t.rich("toolsDescription", {
+            count: MCP_TOOLS.length,
+            link: (chunks) => (
+              <LocaleLink href="/docs/developers/mcp">{chunks}</LocaleLink>
+            ),
+          })}
+        />
+        {/* One ruled grid of tools; the first spans the row. */}
+        <Row>
+          <ul className={ruledGridClass(content.tools.length - 1)}>
+            {content.tools.map((tool, index) => (
+              <li
+                key={tool.name}
+                className={cn(
+                  "qx-tool",
+                  index === 0 && "sm:col-span-2 lg:col-span-3",
+                )}
+              >
+                <tool.icon aria-hidden className="hc-ix" />
+                <div className="qx-tool-head">
+                  <h3>{tool.title}</h3>
+                  <code>{tool.name}</code>
                   <span
-                    className={cn(
-                      "rounded-full border px-2 py-0.5 text-xs",
-                      tool.needsKey || tool.needsSignIn
-                        ? "border-foreground/20 text-foreground"
-                        : "text-muted-foreground",
-                    )}
+                    className="qx-tag"
+                    data-strong={
+                      tool.needsKey || tool.needsSignIn ? "" : undefined
+                    }
                   >
                     {tool.needsKey
                       ? t("toolNeedsKey")
@@ -277,21 +262,15 @@ export default async function McpPage() {
                         : t("toolNoKey")}
                   </span>
                 </div>
-                <p
-                  className={cn(
-                    "text-sm leading-relaxed text-muted-foreground text-pretty",
-                    index === 0 && "max-w-3xl",
-                  )}
-                >
-                  {tool.description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+                <p>{tool.description}</p>
+              </li>
+            ))}
+          </ul>
+        </Row>
       </section>
+      <Band />
 
-      <FaqList title={t("faqTitle")} faqs={content.faqs} />
+      <Faq title={t("faqTitle")} faqs={content.faqs} />
     </main>
   );
 }

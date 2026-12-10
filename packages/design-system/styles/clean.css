@@ -1,0 +1,1627 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as the marketing site's kit is; no two of these rules style the same element */
+/*
+ * The clean look (owner-approved on 9 Dec 2026, live on qrdx.dev's marketing
+ * pages since 10 Dec) for the public pages the apps serve themselves: one
+ * frame 1312 px wide whose hairline sides run the whole page, a small outlined
+ * square where a row's bottom line crosses each side, full-width hairlines
+ * between rows, cells that share their borders, square corners, one blue,
+ * Funnel Display and Funnel Sans, mono uppercase only on buttons and small
+ * labels, Doto for big numbers. Nothing sits behind text.
+ *
+ * The scope. Everything that changes how existing parts look sits under
+ * .qx-clean, the class a public layout puts on its root (with the faces'
+ * variables, lib/clean-fonts.ts), so the signed-in app (the dashboard,
+ * settings, the playground's editor) never changes. A page with a .qx-clean
+ * root is clean as a whole: `:root:has(.qx-clean)` carries the same tokens
+ * to the document, so what Radix portals to <body> (menus, tooltips,
+ * dialogs) and the cookie banner, which render outside the root, look the
+ * same. Light is the look (the marketing site is light only); the dark
+ * values are for the docs site, under .dark or [data-theme="dark"] above
+ * the root.
+ *
+ * What mirrors the marketing site. The tokens (--hc-*) and the kit's parts,
+ * with the kit's own class names (hc-: the frame .hc-row/.hc-in and its
+ * nodes, .hc-band, .hc-sq, the corner marks .hc-fc, the buttons .hc-b, the
+ * header .hc-top, the inner hero .hc-ph, the section head .hc-head/.hc-eye/
+ * .hc-sub, cells .hc-cells/.hc-cell, the FAQ .hc-qs, the closing row
+ * .hc-end/.hc-code, the footer .hc-foot/.hc-fb/.hc-fcols, running text
+ * .hc-text), are the site's apps/site/styles/kit.css with its fixed colours
+ * turned into tokens (so the dark values can swap them). The motion tokens
+ * and the press, hover and touch rules are its styles/clean-panels.css
+ * ("pressing, hovering, touching"); the design system's tokens, square
+ * corners and mono buttons are its styles/styles.css; tooltips are its
+ * styles/clean-content.css .c3-tip. The kit's classes stay unscoped, as on
+ * the site (only clean pages use hc- names, and the tokens they read exist
+ * only inside the scope), so the site can import this file in place of its
+ * copy once its own root carries .qx-clean.
+ *
+ * Write the standard `backdrop-filter` only: Lightning CSS adds the prefixed
+ * line itself, and keeps only that one when both are written
+ * (apps/app/tests/design-system/clean-foundation.test.ts).
+ */
+
+/* =================== tokens =================== */
+
+.qx-clean,
+:root:has(.qx-clean) {
+  /* the kit's palette: hairlines, not boxes; ink, text, muted, dim; one blue */
+  --hc-bg: #fff;
+  --hc-bg2: #fafafa;
+  --hc-bg3: #f4f4f5;
+  --hc-ink: #0b0b0c;
+  --hc-ink2: #3a3a40;
+  --hc-mute: #62626a;
+  --hc-dim: #8a8a92;
+  --hc-line: #e2e2e4;
+  --hc-line2: #d4d4d8;
+  --hc-node: #c4c4ca;
+  --hc-blue: #155dfc;
+  --hc-blue-h: #0f4fe0;
+  --hc-blue-t: #e8efff;
+  /* the lede's 75 % ink, the header's glass, a logo cell's resting grey */
+  --hc-lede: rgb(11 11 12 / 0.75);
+  --hc-glass: rgb(255 255 255 / 0.92);
+  --hc-logo: #4a4a52;
+  /* status colours, only on a status mark, an error or a destructive button, always next to a word */
+  --hc-ok: #15803d;
+  --hc-warn: #b45309;
+  --hc-bad: #cc272e;
+  /* the faces: next/font's variables where the root sets them, the faces' own names where it doesn't (a portal) */
+  --hc-disp:
+    var(--font-funnel-display, "Funnel Display", "Funnel Display Fallback"),
+    var(--font-funnel-sans, "Funnel Sans", "Funnel Sans Fallback"),
+    ui-sans-serif, system-ui, sans-serif;
+  --hc-sans:
+    var(--font-funnel-sans, "Funnel Sans", "Funnel Sans Fallback"),
+    ui-sans-serif, system-ui, sans-serif;
+  --hc-mono:
+    var(--font-fragment-mono, "Fragment Mono", "Fragment Mono Fallback"),
+    ui-monospace, SFMono-Regular, Menlo, monospace;
+  --hc-dot: var(--font-doto, "Doto", "Doto Fallback"), ui-monospace, monospace;
+  /* the frame */
+  --hc-fw: 1312px;
+  --hc-px: 32px;
+  --hc-band: 64px;
+  --hc-e: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* the motion skill's curves: enter and exit ease-out, moving on screen ease-in-out, sheets the drawer curve;
+     colour changes use plain ease, constant motion linear, and nothing uses ease-in */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* a press 160 ms, a colour 150, a state 200, an exit 150 (faster than its entry); the page's one entrance 480 */
+  --t-press: 160ms;
+  --t-colour: 150ms;
+  --t-state: 200ms;
+  --t-exit: 150ms;
+  --t-hero: 480ms;
+  /* the sticky header's height (.hc-top): sticky parts sit under it */
+  --header-height: 64px;
+
+  /* the design system's tokens in the kit's palette, so its parts (buttons, fields, menus, dialogs, the cookie
+     banner) match: white, hairlines, ink, one blue, square corners, no shadows but one faint one on a layer */
+  --background: #fff;
+  --foreground: #0b0b0c;
+  --card: #fff;
+  --card-foreground: #0b0b0c;
+  --popover: #fff;
+  --popover-foreground: #0b0b0c;
+  --primary: #155dfc;
+  --primary-foreground: #fff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #0b0b0c;
+  --muted: #f4f4f5;
+  --muted-foreground: #62626a;
+  --accent: #f4f4f5;
+  --accent-foreground: #0b0b0c;
+  --destructive: #cc272e;
+  --border: #e2e2e4;
+  --input: #d4d4d8;
+  --ring: #155dfc;
+  --radius: 0px;
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.08);
+  --shadow-xl: 0 8px 24px rgb(0 0 0 / 0.08);
+  --shadow-2xl: 0 8px 24px rgb(0 0 0 / 0.08);
+  /* the design system's faces: its utilities read --font-mona-sans and --font-geist-mono directly (its @theme is
+     inline), its heading rule reads --font-display */
+  --font-mona-sans: var(
+    --font-funnel-sans,
+    "Funnel Sans",
+    "Funnel Sans Fallback"
+  );
+  --font-geist-mono: var(
+    --font-fragment-mono,
+    "Fragment Mono",
+    "Fragment Mono Fallback"
+  );
+  --font-sans: var(--hc-sans);
+  --font-display: var(--hc-disp);
+  --font-mono: var(--hc-mono);
+  --tracking-tighter: -0.025em;
+  color-scheme: light;
+}
+
+@media (max-width: 720px) {
+  .qx-clean,
+  :root:has(.qx-clean) {
+    --hc-px: 18px;
+    --hc-band: 32px;
+    --header-height: 60px;
+  }
+}
+
+/* Pages in Arabic: Noto Sans Arabic (--font-arabic, the app's lib/fonts.ts) for the Arabic letters, after the
+   Funnel faces, which keep Latin letters and digits. next/font's variables also name each face's metric-matched
+   fallback, a local Arial that has Arabic letters and so would be used first: the stacks are spelled out. The
+   app's own :lang(ar) rule sets --font-mona-sans on every element, so this one does too inside the scope. */
+:is(.qx-clean, :root:has(.qx-clean)):lang(ar),
+:is(.qx-clean, :root:has(.qx-clean)) :lang(ar) {
+  --font-mona-sans: "Funnel Sans", var(--font-arabic), "Funnel Sans Fallback";
+  --hc-sans:
+    "Funnel Sans", var(--font-arabic), "Funnel Sans Fallback", ui-sans-serif,
+    system-ui, sans-serif;
+  --hc-disp:
+    "Funnel Display", var(--font-arabic), "Funnel Display Fallback",
+    ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--hc-sans);
+  --font-display: var(--hc-disp);
+}
+
+/* The dark values (the docs site; the console's clean dark): near-black, raised greys, dark hairlines, the same
+   blue (#3b76ff where blue is text or a ring on dark). */
+.dark .qx-clean,
+.dark.qx-clean,
+:root.dark:has(.qx-clean),
+[data-theme="dark"] .qx-clean,
+[data-theme="dark"].qx-clean,
+:root[data-theme="dark"]:has(.qx-clean) {
+  --hc-bg: #0a0a0b;
+  --hc-bg2: #0f0f11;
+  --hc-bg3: #141416;
+  --hc-ink: #f4f4f5;
+  --hc-ink2: #d4d4d8;
+  --hc-mute: #a1a1aa;
+  --hc-dim: #71717a;
+  --hc-line: #222226;
+  --hc-line2: #2e2e33;
+  --hc-node: #3f3f46;
+  --hc-blue: #155dfc;
+  --hc-blue-h: #3b76ff;
+  --hc-blue-t: rgb(59 118 255 / 0.16);
+  --hc-lede: rgb(244 244 245 / 0.75);
+  --hc-glass: rgb(10 10 11 / 0.88);
+  --hc-logo: #a1a1aa;
+  --hc-ok: #22c55e;
+  --hc-warn: #f59e0b;
+  --hc-bad: #f87171;
+  --background: #0a0a0b;
+  --foreground: #f4f4f5;
+  --card: #141416;
+  --card-foreground: #f4f4f5;
+  --popover: #141416;
+  --popover-foreground: #f4f4f5;
+  --primary: #155dfc;
+  --primary-foreground: #fff;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #1c1c1f;
+  --accent-foreground: #f4f4f5;
+  --destructive: #f87171;
+  --border: #222226;
+  --input: #2e2e33;
+  --ring: #3b76ff;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+  color-scheme: dark;
+}
+
+/* =================== the design system's parts inside the scope =================== */
+
+/* Square corners everywhere. The theme's radius is 0 above; this catches the classes that don't read it
+   (rounded-full, rounded-[6px]): pills, badges, avatars and status dots become squares, as the kit draws them. A
+   spinner stays a ring. Codes are SVG shapes and keep their own. */
+:is(.qx-clean, :root:has(.qx-clean)) [class*="rounded"]:not(.animate-spin) {
+  border-radius: 0;
+}
+
+/* Headings and .font-display in Funnel Display (the design system's utility reads the sans variable). */
+:is(.qx-clean, :root:has(.qx-clean)) .font-display {
+  font-family: var(--hc-disp);
+}
+:is(.qx-clean, :root:has(.qx-clean)) :is(h1, h2, h3, .font-display) {
+  font-stretch: normal;
+}
+
+/* The design system's buttons in the kit's voice: square, mono, uppercase (the kit's own buttons are .hc-b).
+   Icon-only buttons keep their glyph. */
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="button"] {
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease,
+    border-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="button"]:not([data-size^="icon"]) {
+  font-family: var(--hc-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="button"]:active {
+  transform: scale(0.97);
+  /* its own active:scale-95 would compound with this press */
+  scale: none;
+}
+/* The kit's two kinds and sizes: blue fill, or white with a hairline that darkens on hover; 40 px, 36 small. */
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="button"]:is([data-size="default"], [data-size="lg"]) {
+  height: 40px;
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="button"][data-size="sm"] {
+  height: 36px;
+  font-size: 11.5px;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="button"][data-variant="default"] {
+  border-color: transparent;
+  background-color: var(--hc-blue);
+  color: #fff;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="button"]:is(
+    [data-variant="outline"],
+    [data-variant="secondary"]
+  ) {
+  border: 1px solid var(--hc-line2);
+  background-color: var(--hc-bg);
+  color: var(--hc-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="button"][data-variant="default"]:hover {
+    background-color: var(--hc-blue-h);
+  }
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="button"]:is(
+      [data-variant="outline"],
+      [data-variant="secondary"]
+    ):hover {
+    border-color: var(--hc-ink2);
+    background-color: var(--hc-bg);
+    color: var(--hc-ink);
+  }
+}
+
+/* Fields: square, a hairline, Funnel Sans; on touch screens 16 px, or the phone zooms in and stays zoomed. */
+.hc-field {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--hc-line2);
+  border-radius: 0;
+  background: var(--hc-bg);
+  font: 400 14.5px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+  transition: border-color var(--t-colour) ease;
+}
+textarea.hc-field {
+  height: auto;
+  min-height: 96px;
+  padding: 10px 12px;
+}
+.hc-field::placeholder {
+  color: var(--hc-dim);
+}
+.hc-field:hover {
+  border-color: var(--hc-ink2);
+}
+.hc-field:focus-visible {
+  outline: none;
+  border-color: var(--hc-blue);
+  box-shadow: 0 0 0 1px var(--hc-blue);
+}
+.hc-field[aria-invalid="true"] {
+  border-color: var(--hc-bad);
+}
+@media (pointer: coarse) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    :is(
+      input:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="color"]
+      ),
+      textarea,
+      select
+    ) {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* Tooltips: an ink box, white 12.5 px text, square, no arrow. The first waits for its delay, then grows from its
+   trigger (150 ms); the next ones (data-instant) and keyboard focus show at once. */
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="tooltip-content"] {
+  max-width: 260px;
+  padding: 7px 10px;
+  border-radius: 0;
+  background: var(--hc-ink);
+  color: var(--hc-bg);
+  font: 400 12.5px / 17px var(--hc-sans);
+  text-wrap: pretty;
+  animation: none;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="tooltip-content"]
+  > span:has(> svg) {
+  display: none;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="tooltip-content"][data-state="delayed-open"]:not([data-instant]) {
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+@starting-style {
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="tooltip-content"][data-state="delayed-open"]:not(
+      [data-instant]
+    ) {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Menus, selects and popovers: a hairline box, square, one faint shadow; they grow from their trigger, short
+   (Radix sets the origin). */
+:is(.qx-clean, :root:has(.qx-clean))
+  :is(
+    [data-slot="popover-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="select-content"]
+  ) {
+  border-color: var(--hc-line2);
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  --tw-duration: 150ms;
+  --tw-ease: var(--ease-out);
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  :is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="select-item"],
+    [data-slot="dropdown-menu-radio-item"],
+    [data-slot="dropdown-menu-checkbox-item"]
+  ) {
+  border-radius: 0;
+}
+
+/* Dialogs: a hairline box, square, centred; the overlay a quiet ink wash. */
+:is(.qx-clean, :root:has(.qx-clean))
+  :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+  border-color: var(--hc-line2);
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+}
+
+/* A dialog footer whose last button takes the whole row on phones (the cookie settings: Reject all, Accept all,
+   Save choices) keeps that layout at every width: three mono labels don't fit a small dialog's thirds. */
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="dialog-footer"].grid:has(> .col-span-2:last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="dialog-footer"].grid
+  > .col-span-2:last-child {
+  grid-column: 1 / -1;
+}
+
+/* The switch, drawn square (the marketing site's styles/clean-tools.css): the radius rule squares its round track
+   and thumb, which leaves a white square over half a blue track. A hairline track with room round its thumb; off,
+   a white track and a grey thumb at the start; on, a blue track and a white thumb at the end. 36 x 20: 1 px
+   border, 3 px inset, 12 px thumb. */
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="switch"] {
+  width: 36px;
+  height: 20px;
+  padding: 3px;
+  border: 1px solid var(--hc-line2);
+  background-color: var(--hc-bg);
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--t-colour) ease,
+    border-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="switch"][data-state="checked"] {
+  border-color: var(--hc-blue);
+  background-color: var(--hc-blue);
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="switch"]:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="switch"]:active:not(:disabled) {
+  transform: scale(0.97);
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="switch-thumb"] {
+  width: 12px;
+  height: 12px;
+  background-color: var(--hc-dim);
+  translate: 0 0;
+  transition:
+    translate var(--t-colour) var(--ease-in-out),
+    background-color var(--t-colour) ease;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="switch-thumb"][data-state="checked"] {
+  background-color: var(--hc-bg);
+  translate: 16px 0;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [dir="rtl"]
+  [data-slot="switch-thumb"][data-state="checked"],
+:is(.qx-clean, :root:has(.qx-clean))[dir="rtl"]
+  [data-slot="switch-thumb"][data-state="checked"] {
+  translate: -16px 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="switch"][data-state="unchecked"]:hover:not(:disabled) {
+    border-color: var(--hc-dim);
+  }
+}
+
+/* =================== the kit (the marketing site's styles/kit.css) =================== */
+
+.hc-ix {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* ---------- the frame: full-width rows, a 1312 px column with hairline sides, a module at every crossing ---------- */
+.hc-row {
+  border-bottom: 1px solid var(--hc-line);
+}
+.hc-in {
+  position: relative;
+  max-width: var(--hc-fw);
+  margin-inline: auto;
+  border-inline: 1px solid var(--hc-line);
+}
+.hc-in::before,
+.hc-in::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--hc-bg);
+  box-shadow: inset 0 0 0 1px var(--hc-node);
+  pointer-events: none;
+}
+.hc-in::before {
+  inset-inline-start: -4px;
+}
+.hc-in::after {
+  inset-inline-end: -4px;
+}
+/* A row that draws the line above it too (over the row before's own line, if it has one), for a row that can
+   follow anything: the footer's band. */
+.hc-rule-t {
+  box-shadow: 0 -1px 0 var(--hc-line);
+}
+/* A page that isn't built from rows sits in one column from the header to the footer; its rows' crossings are
+   the bands' own nodes, so the column draws none at its foot. */
+.hc-col {
+  /* A flex item: auto margins would shrink it to its content, so it takes its width as the rows' column has it
+     (1312 px, 24 px from the window's sides below 1376 px, 10 px on phones). */
+  width: min(var(--hc-fw), 100% - 48px);
+  max-width: none;
+}
+@media (max-width: 720px) {
+  .hc-col {
+    width: calc(100% - 20px);
+  }
+}
+.hc-col::before,
+.hc-col::after {
+  display: none;
+}
+.hc-band .hc-in {
+  height: var(--hc-band);
+}
+.hc-sq {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--hc-blue);
+  flex: none;
+}
+
+/* four corner marks, like the frame a phone camera draws round a code it is reading */
+.hc-fc {
+  position: relative;
+}
+.hc-fc::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  --c: var(--hc-blue);
+  --l: 10px;
+  --t: 2px;
+  opacity: 0;
+  transition: opacity 0.18s var(--hc-e);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--l) var(--t) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--t) var(--l) no-repeat;
+}
+.hc-fc.on::after,
+.hc-fc[aria-selected="true"]::after {
+  opacity: 1;
+}
+.hc-fc.grey::after {
+  --c: var(--hc-node);
+}
+a.hc-fc:focus-visible,
+button.hc-fc:focus-visible {
+  outline: none;
+}
+a.hc-fc:focus-visible::after,
+button.hc-fc:focus-visible::after {
+  opacity: 1;
+  --c: var(--hc-blue);
+}
+
+/* ---------- buttons: square, mono, uppercase ---------- */
+.hc-b {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  font: 400 12.5px / 1 var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  /* the press on the strong ease-out, colours on plain ease (pressing, hovering, touching, below) */
+  transition:
+    background var(--t-colour) ease,
+    border-color var(--t-colour) ease,
+    color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.hc-b .hc-ix {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--t-state) var(--ease-out);
+}
+.hc-b:hover .hc-ix.go {
+  transform: translateX(3px);
+}
+[dir="rtl"] .hc-b .hc-ix.go {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .hc-b:hover .hc-ix.go {
+  transform: scaleX(-1) translateX(3px);
+}
+.hc-b:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 2px;
+}
+.hc-b.pri {
+  background: var(--hc-blue);
+  color: #fff;
+}
+.hc-b.pri:hover {
+  background: var(--hc-blue-h);
+}
+.hc-b.sec {
+  border-color: var(--hc-line2);
+  color: var(--hc-ink);
+  background: var(--hc-bg);
+}
+.hc-b.sec:hover {
+  border-color: var(--hc-ink2);
+}
+.hc-b.sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 11.5px;
+}
+.hc-b:disabled,
+.hc-b[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.hc-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- header ---------- */
+.hc-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+/* The glass is a layer of its own: a backdrop-filter on the header itself
+   makes it the containing block of the phone menu's fixed sheet (.hc-sheet),
+   which then opens with no height (seen on the marketing site, 10 Dec). */
+.hc-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hc-glass);
+  backdrop-filter: saturate(1.4) blur(10px);
+  pointer-events: none;
+}
+.hc-top > .hc-in {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 var(--hc-px);
+}
+.hc-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 19px / 1 var(--hc-disp);
+  letter-spacing: -0.02em;
+  color: var(--hc-ink);
+}
+.hc-brand svg {
+  width: 22px;
+  height: 22px;
+  color: var(--hc-blue);
+}
+.hc-brand:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 4px;
+}
+.hc-nav {
+  display: flex;
+  gap: 4px;
+  margin-inline: auto;
+}
+.hc-nav > a,
+.hc-nav > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 12px;
+  font: 400 14.5px / 1 var(--hc-sans);
+  color: var(--hc-ink2);
+}
+.hc-nav > a:hover,
+.hc-nav > button:hover,
+.hc-nav > [aria-current="page"],
+.hc-nav > [aria-expanded="true"] {
+  color: var(--hc-ink);
+}
+.hc-nav .hc-ix {
+  width: 13px;
+  height: 13px;
+  color: var(--hc-dim);
+}
+.hc-tr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hc-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--hc-line2);
+  font: 400 12.5px / 1 var(--hc-mono);
+  color: var(--hc-ink);
+  transition: border-color var(--t-colour) ease;
+}
+.hc-stars svg {
+  width: 15px;
+  height: 15px;
+}
+.hc-stars:hover {
+  border-color: var(--hc-ink2);
+}
+.hc-stars:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 2px;
+}
+.hc-menu {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line2);
+  color: var(--hc-ink);
+}
+.hc-menu:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 2px;
+}
+
+/* The phone menu (below 1101 px): a sheet under the header's line, every destination in it. */
+.hc-sheet {
+  position: fixed;
+  inset: 65px 0 0;
+  z-index: 39;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--hc-bg);
+}
+
+/* ---------- a page's own hero (inner pages): eyebrow, H1, lede, buttons, left-aligned ---------- */
+.hc-ph {
+  padding: 96px var(--hc-px) 72px;
+}
+.hc-ph h1 {
+  margin-top: 22px;
+  max-width: 900px;
+  font: 500 56px / 62px var(--hc-disp);
+  letter-spacing: -1.4px;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.hc-ph h1 span {
+  color: var(--hc-mute);
+}
+.hc-ph .hc-lede {
+  margin: 22px 0 0;
+  max-width: 720px;
+}
+.hc-ph .hc-btns {
+  margin-top: 32px;
+}
+
+/* ---------- a centred hero ---------- */
+.hc-hero {
+  padding: 112px var(--hc-px) 88px;
+  text-align: center;
+}
+.hc-hero h1 {
+  font: 500 60px / 66px var(--hc-disp);
+  letter-spacing: -1.5px;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.hc-hero h1 span {
+  color: var(--hc-mute);
+}
+.hc-lede {
+  max-width: 700px;
+  margin: 24px auto 0;
+  font: 400 20px / 28px var(--hc-sans);
+  color: var(--hc-lede);
+  text-wrap: pretty;
+}
+.hc-hero .hc-btns {
+  justify-content: center;
+  margin-top: 36px;
+}
+.hc-proof {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 28px;
+  font-size: 13.5px;
+  color: var(--hc-mute);
+}
+.hc-proof a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color var(--t-colour) ease;
+}
+.hc-proof a:hover {
+  color: var(--hc-ink);
+}
+.hc-proof svg {
+  width: 15px;
+  height: 15px;
+}
+.hc-proof b {
+  font-weight: 500;
+  color: var(--hc-ink);
+}
+.hc-proof .sep {
+  width: 1px;
+  height: 14px;
+  background: var(--hc-line2);
+}
+
+/* ---------- the tab strip and the screen ---------- */
+.hc-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.hc-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 16px;
+  font: 400 15px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+  border-inline-end: 1px solid var(--hc-line);
+  white-space: nowrap;
+  transition:
+    color var(--t-colour) ease,
+    background var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.hc-tab:last-child {
+  border-inline-end: 0;
+}
+.hc-tab:hover {
+  color: var(--hc-ink);
+}
+.hc-tab .hc-ix {
+  width: 17px;
+  height: 17px;
+}
+.hc-tab[aria-selected="true"] {
+  color: var(--hc-ink);
+  background: var(--hc-bg2);
+}
+.hc-tab[aria-selected="true"] .hc-ix {
+  color: var(--hc-blue);
+}
+.hc-tab:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+.hc-stage {
+  padding: 48px 64px 56px;
+  background: var(--hc-bg2);
+}
+.hc-shot {
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+}
+.hc-bar {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--hc-line2);
+  background: var(--hc-bg3);
+}
+.hc-bar > i {
+  width: 8px;
+  height: 8px;
+  background: var(--hc-line2);
+}
+.hc-bar > span {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  transform: translateX(-50%);
+  height: 22px;
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 11.5px / 1 var(--hc-mono);
+  color: var(--hc-mute);
+  white-space: nowrap;
+}
+.hc-bar > span svg {
+  width: 11px;
+  height: 11px;
+  color: var(--hc-dim);
+}
+.hc-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+  font: 400 11.5px / 1.5 var(--hc-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.hc-cap b {
+  font-weight: 400;
+  color: var(--hc-ink2);
+}
+
+/* ---------- numbers ---------- */
+.hc-nums {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hc-num {
+  padding: 36px var(--hc-px) 34px;
+  border-inline-end: 1px solid var(--hc-line);
+}
+.hc-num:last-child {
+  border-inline-end: 0;
+}
+.hc-num b {
+  display: block;
+  font: 700 56px / 1 var(--hc-dot);
+  letter-spacing: -0.02em;
+  color: var(--hc-ink);
+  font-variant-numeric: tabular-nums;
+}
+.hc-num span {
+  display: block;
+  margin-top: 16px;
+  max-width: 240px;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--hc-mute);
+}
+.hc-num a:not(.hc-b),
+.hc-qs details p a:not(.hc-b),
+.hc-text a:not(.hc-b),
+.hc-sub a:not(.hc-b) {
+  color: var(--hc-ink2);
+  text-decoration: underline;
+  text-decoration-color: var(--hc-line2);
+  text-underline-offset: 3px;
+}
+.hc-num a:not(.hc-b):hover,
+.hc-qs details p a:not(.hc-b):hover,
+.hc-text a:not(.hc-b):hover,
+.hc-sub a:not(.hc-b):hover {
+  color: var(--hc-ink);
+  text-decoration-color: currentColor;
+}
+
+/* ---------- sections: eyebrow, H2, one sentence, two buttons, a real screen, four cells ---------- */
+.hc-head {
+  padding: 72px var(--hc-px) 56px;
+}
+.hc-eye {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 12px / 1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-blue);
+}
+.hc-head h2 {
+  margin-top: 22px;
+  font: 500 40px / 48px var(--hc-disp);
+  letter-spacing: -0.8px;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.hc-head h2 span {
+  color: var(--hc-dim);
+}
+.hc-sub {
+  max-width: 760px;
+  margin-top: 20px;
+  font: 400 18px / 28px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.hc-head .hc-btns {
+  margin-top: 32px;
+}
+.hc-cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hc-cell {
+  padding: 28px var(--hc-px) 34px;
+  border-inline-end: 1px solid var(--hc-line);
+}
+.hc-cell:last-child,
+.hc-cells:not(.c3, .c2) > .hc-cell:nth-child(4n),
+.hc-cells.c3 > .hc-cell:nth-child(3n),
+.hc-cells.c2 > .hc-cell:nth-child(2n) {
+  border-inline-end: 0;
+}
+.hc-cells.c3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hc-cells.c2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* an odd count in twos: the last cell takes the whole row, so the ruled grid has no empty cell */
+.hc-cells.c2 > .hc-cell:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+/* a second row of cells starts under a hairline */
+.hc-cells:not(.c3, .c2) > .hc-cell:nth-child(n + 5),
+.hc-cells.c3 > .hc-cell:nth-child(n + 4),
+.hc-cells.c2 > .hc-cell:nth-child(n + 3) {
+  border-top: 1px solid var(--hc-line);
+}
+.hc-cell > .hc-ix {
+  width: 20px;
+  height: 20px;
+  color: var(--hc-ink);
+}
+.hc-cell h3 {
+  margin-top: 18px;
+  font: 500 15.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.hc-cell p {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.hc-cell code,
+.hc-qs code {
+  font: 400 13px / 1 var(--hc-mono);
+  color: var(--hc-ink2);
+}
+
+/* ---------- FAQ ---------- */
+.hc-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.hc-faq .hc-head {
+  border-inline-end: 1px solid var(--hc-line);
+  padding-bottom: 72px;
+}
+.hc-qs details {
+  border-bottom: 1px solid var(--hc-line);
+}
+.hc-qs details:last-child {
+  border-bottom: 0;
+}
+.hc-qs summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 68px;
+  padding: 0 var(--hc-px);
+  list-style: none;
+  cursor: pointer;
+  font: 500 17px / 24px var(--hc-sans);
+  color: var(--hc-ink);
+  transition: background-color var(--t-colour) ease;
+}
+.hc-qs summary::-webkit-details-marker {
+  display: none;
+}
+.hc-qs summary .hc-ix {
+  width: 18px;
+  height: 18px;
+  color: var(--hc-dim);
+  /* the plus turns as the question opens: the state, not a show */
+  transition:
+    transform var(--t-state) var(--ease-out),
+    color var(--t-colour) ease;
+}
+.hc-qs details[open] summary .hc-ix {
+  transform: rotate(45deg);
+  color: var(--hc-blue);
+}
+.hc-qs summary:hover {
+  background: var(--hc-bg2);
+}
+.hc-qs summary:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+.hc-qs details > div {
+  padding: 0 var(--hc-px) 24px;
+  max-width: 640px;
+  font-size: 15.5px;
+  line-height: 25px;
+  color: var(--hc-mute);
+}
+
+/* ---------- closing ---------- */
+.hc-end {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.hc-end .hc-head {
+  padding: 88px var(--hc-px);
+  border-inline-end: 1px solid var(--hc-line);
+}
+.hc-end .hc-head h2 {
+  margin-top: 0;
+  font-size: 48px;
+  line-height: 54px;
+  letter-spacing: -1.2px;
+}
+.hc-code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 56px var(--hc-px);
+}
+.hc-code .hc-fc::after {
+  inset: -14px;
+  opacity: 1;
+}
+.hc-code svg {
+  display: block;
+  width: 200px;
+  height: 200px;
+}
+.hc-code p {
+  font: 400 11.5px / 1.5 var(--hc-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+  text-align: center;
+}
+
+/* ---------- footer ---------- */
+.hc-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+}
+.hc-foot > div {
+  padding: 40px var(--hc-px) 44px;
+  border-inline-end: 1px solid var(--hc-line);
+}
+.hc-foot > div:last-child {
+  border-inline-end: 0;
+}
+.hc-foot .hc-brand {
+  margin-bottom: 16px;
+}
+.hc-foot p {
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 22px;
+}
+.hc-foot h2 {
+  margin-bottom: 14px;
+  font: 400 11.5px / 1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.hc-foot a.l {
+  display: block;
+  padding: 5px 0;
+  font-size: 14px;
+  color: var(--hc-ink2);
+  transition: color var(--t-colour) ease;
+}
+.hc-foot a.l:hover {
+  color: var(--hc-ink);
+}
+.hc-fb .hc-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 var(--hc-px);
+  font: 400 12px / 1 var(--hc-mono);
+  letter-spacing: 0.04em;
+  color: var(--hc-dim);
+}
+.hc-fb .hc-in > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hc-fb svg {
+  width: 16px;
+  height: 16px;
+  color: var(--hc-mute);
+}
+.hc-fb a:hover svg {
+  color: var(--hc-ink);
+}
+.hc-fb .hc-in::before,
+.hc-fb .hc-in::after {
+  display: none;
+}
+/* the link columns: the last column takes what its row has left in a grid of 2, 3, 4 and 7 (the counts come from
+   the markup's --fc-* values), so no row of the ruled grid ends in an empty cell; its links flow into as many
+   columns as it spans */
+.hc-fcols > :last-child {
+  --fc: var(--fc-2, 1);
+  grid-column: span var(--fc);
+}
+.hc-fcols > :last-child ul {
+  display: block;
+  columns: var(--fc);
+  column-gap: 24px;
+  margin-bottom: -6px;
+}
+.hc-fcols > :last-child li {
+  break-inside: avoid;
+  padding-bottom: 6px;
+}
+@media (min-width: 640px) {
+  .hc-fcols > :last-child {
+    --fc: var(--fc-3, 1);
+  }
+}
+@media (min-width: 1024px) {
+  .hc-fcols > :last-child {
+    --fc: var(--fc-4, 1);
+  }
+}
+@media (min-width: 1280px) {
+  .hc-fcols > :last-child {
+    --fc: var(--fc-7, 1);
+  }
+}
+
+/* ---------- running text on a page (legal, guides): the frame's measure ---------- */
+.hc-text {
+  padding: 56px var(--hc-px) 72px;
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 27px;
+  color: var(--hc-ink2);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1376px) {
+  .hc-in {
+    margin-inline: 24px;
+  }
+}
+@media (max-width: 1100px) {
+  .hc-nav {
+    display: none;
+  }
+  .hc-tr {
+    margin-inline-start: auto;
+  }
+  .hc-menu {
+    display: inline-flex;
+  }
+  .hc-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hc-cell {
+    border-inline-end: 1px solid var(--hc-line);
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .hc-cell:nth-child(2n) {
+    border-inline-end: 0;
+  }
+  .hc-cell:nth-last-child(-n + 2):nth-child(odd),
+  .hc-cell:last-child {
+    border-bottom: 0;
+  }
+  .hc-nums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hc-num:nth-child(2) {
+    border-inline-end: 0;
+  }
+  .hc-num:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .hc-foot {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hc-foot > div:first-child {
+    grid-column: 1 / -1;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .hc-stage {
+    padding: 32px 32px 40px;
+  }
+}
+@media (max-width: 720px) {
+  .hc-in {
+    margin-inline: 10px;
+  }
+  .hc-sheet {
+    inset: 61px 0 0;
+  }
+  .hc-top > .hc-in {
+    gap: 12px;
+    height: 60px;
+  }
+  .hc-stars,
+  .hc-tr .hc-b.sec {
+    display: none;
+  }
+  .hc-top .hc-b.pri {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+  .hc-ph {
+    padding: 56px var(--hc-px) 44px;
+  }
+  .hc-ph h1 {
+    font-size: 36px;
+    line-height: 41px;
+    letter-spacing: -0.9px;
+  }
+  .hc-hero {
+    padding: 64px var(--hc-px) 56px;
+  }
+  .hc-hero h1 {
+    font-size: 38px;
+    line-height: 42px;
+    letter-spacing: -1px;
+  }
+  .hc-lede {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .hc-hero .hc-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hc-proof {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hc-proof .sep {
+    display: none;
+  }
+  .hc-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .hc-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .hc-tab {
+    flex: none;
+    min-width: 150px;
+    scroll-snap-align: start;
+  }
+  .hc-stage {
+    padding: 18px 14px 22px;
+  }
+  .hc-bar > span {
+    min-width: 0;
+    left: auto;
+    right: 10px;
+    transform: none;
+  }
+  .hc-cap {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hc-head {
+    padding: 48px var(--hc-px) 36px;
+  }
+  .hc-head h2 {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+  .hc-sub {
+    font-size: 16.5px;
+    line-height: 26px;
+  }
+  .hc-cells {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hc-cell,
+  .hc-cell:nth-child(2n) {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .hc-cell:last-child {
+    border-bottom: 0;
+  }
+  .hc-num {
+    padding: 26px var(--hc-px);
+  }
+  .hc-num b {
+    font-size: 40px;
+  }
+  .hc-faq,
+  .hc-end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hc-faq .hc-head,
+  .hc-end .hc-head {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+    padding-bottom: 40px;
+  }
+  .hc-end .hc-head {
+    padding: 56px var(--hc-px) 44px;
+  }
+  .hc-end .hc-head h2 {
+    font-size: 34px;
+    line-height: 40px;
+  }
+  .hc-qs summary {
+    min-height: 60px;
+    font-size: 16px;
+  }
+  .hc-foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hc-foot > div {
+    padding: 28px var(--hc-px);
+  }
+  .hc-foot > div:nth-child(3) {
+    border-inline-end: 0;
+  }
+  .hc-foot > div:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .hc-foot > div:nth-child(5) {
+    border-inline-end: 0;
+  }
+  .hc-text {
+    padding: 36px var(--hc-px) 48px;
+  }
+}
+
+/* Rows of three and two cells on smaller screens. The kit's .c3 and .c2 outrank its media rules above, so they
+   kept three or two columns on phones, with the two-column hairlines drawn over three: three stay three to
+   721 px, and every row of cells is one column on phones, one hairline between cells. (The marketing site's
+   kit.css has the same rules.) */
+@media (max-width: 1100px) {
+  .hc-cells > .hc-cell.hc-cell:nth-child(n) {
+    border-top: 0;
+  }
+  .hc-cells.c3 > .hc-cell:nth-child(n) {
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--hc-line);
+  }
+  .hc-cells.c3 > .hc-cell:nth-child(3n),
+  .hc-cells.c3 > .hc-cell:last-child {
+    border-inline-end: 0;
+  }
+  .hc-cells.c3 > .hc-cell:nth-child(n + 4) {
+    border-top: 1px solid var(--hc-line);
+  }
+}
+@media (max-width: 720px) {
+  .hc-cells.c3,
+  .hc-cells.c2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hc-cells > .hc-cell.hc-cell:nth-child(n) {
+    border-top: 0;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .hc-cells > .hc-cell.hc-cell:last-child {
+    border-bottom: 0;
+  }
+  .hc-cells.c2 > .hc-cell:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* =================== pressing, hovering, touching (the motion skill, over the kit's parts) =================== */
+
+/* everything pressable answers the press: a slight scale on :active, 160 ms on the strong ease-out; colour moves on
+   plain ease. Rows and list items (FAQ questions, link rows) change colour only. No grey tap flash on touch, no
+   double-tap wait. */
+.hc-b,
+.hc-tab,
+.hc-nav > a,
+.hc-nav > button,
+.hc-stars,
+.hc-menu {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.hc-nav > a,
+.hc-nav > button,
+.hc-menu {
+  transition:
+    color var(--t-colour) ease,
+    border-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.hc-b:active,
+.hc-tab:active,
+.hc-nav > a:active,
+.hc-nav > button:active,
+.hc-stars:active,
+.hc-menu:active {
+  transform: scale(0.97);
+}
+/* a hover only moves things under a fine pointer: on touch the arrow stays put (a tap would leave it nudged) */
+@media (hover: none), (pointer: coarse) {
+  .hc-b:hover .hc-ix.go {
+    transform: none;
+  }
+  [dir="rtl"] .hc-b:hover .hc-ix.go {
+    transform: scaleX(-1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-b:active,
+  .hc-tab:active,
+  .hc-nav > a:active,
+  .hc-nav > button:active,
+  .hc-stars:active,
+  .hc-menu:active,
+  :is(.qx-clean, :root:has(.qx-clean)) [data-slot="button"]:active,
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="switch"]:active:not(:disabled) {
+    transform: none;
+  }
+  :is(.qx-clean, :root:has(.qx-clean)) [data-slot="switch-thumb"] {
+    transition: background-color var(--t-colour) ease;
+  }
+  .hc-b .hc-ix,
+  .hc-qs summary .hc-ix {
+    transition: none;
+  }
+  /* a fade that tells what changed stays, short */
+  .hc-fc::after {
+    transition: opacity var(--t-colour) ease;
+  }
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="tooltip-content"][data-state="delayed-open"]:not(
+      [data-instant]
+    ) {
+    transition: opacity 150ms ease;
+  }
+  @starting-style {
+    :is(.qx-clean, :root:has(.qx-clean))
+      [data-slot="tooltip-content"][data-state="delayed-open"]:not(
+        [data-instant]
+      ) {
+      transform: none;
+    }
+  }
+}

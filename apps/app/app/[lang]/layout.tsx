@@ -46,9 +46,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = rootViewport;
 
 export default async function Layout({ children }: LayoutProps<"/[lang]">) {
-  await rootLocale();
+  // A first segment that isn't a locale can only be a 404 (/pricng): light,
+  // like the clean public pages its not-found.tsx sits beside.
+  const notALocale = !localeFromSegment(await lang());
   return (
-    <RootDocument messages={["editor.scanScore", "editor.connections"]}>
+    <RootDocument
+      lightOnly={notALocale}
+      messages={["editor.scanScore", "editor.connections"]}
+    >
       {children}
       {/* Remembers a translated page's language for the app (after hydration). */}
       <RememberLocale />

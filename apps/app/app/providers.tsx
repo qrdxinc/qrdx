@@ -4,6 +4,7 @@
 import "@/lib/zod-csp";
 import type { PublicAvailability } from "@repo/availability";
 import { DesignSystemProvider } from "@repo/design-system";
+import { usePathname } from "next/navigation";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { type ReactNode, Suspense } from "react";
 import { AuthDialogWrapper } from "@/components/auth-dialog-wrapper";
@@ -16,6 +17,7 @@ import { LandingCapture } from "@/components/landing-capture";
 import { NavigationHistory } from "@/components/navigation-history";
 import { ReferralCapture } from "@/components/referral-capture";
 import { SoundProvider } from "@/components/sound/sound-provider";
+import { isCleanPath } from "@/lib/clean-pages";
 import { ChatProvider } from "@/lib/hooks/use-chat-context";
 import { QueryProvider } from "@/lib/query-client";
 
@@ -36,18 +38,30 @@ const TOASTER = {
 export function Provider({
   availability,
   sitePages,
+  lightOnly = false,
   children,
 }: {
   availability: PublicAvailability;
   /** Whether the marketing site's pages are served here (SITE_ORIGIN set). */
   sitePages: boolean;
+  /** Light whatever the visitor's theme (a 404 in the clean look). */
+  lightOnly?: boolean;
   children: ReactNode;
 }) {
   // next-themes' inline theme script needs the CSP nonce on nonce routes.
   const nonce = useCspNonce();
+  // The clean public pages are light only, as the marketing site is
+  // (lib/clean-pages.ts). Forced from the server render on, so the theme
+  // script never paints them dark first.
+  const pathname = usePathname();
+  const forcedTheme = lightOnly || isCleanPath(pathname) ? "light" : undefined;
   return (
     <AvailabilityProvider value={availability} sitePages={sitePages}>
-      <DesignSystemProvider nonce={nonce} toaster={TOASTER}>
+      <DesignSystemProvider
+        forcedTheme={forcedTheme}
+        nonce={nonce}
+        toaster={TOASTER}
+      >
         <NuqsAdapter>
           <QueryProvider>
             <ChatProvider>

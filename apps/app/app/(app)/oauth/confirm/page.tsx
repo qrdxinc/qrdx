@@ -8,6 +8,7 @@ import {
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { requireAdmin } from "@/app/(app)/admin/_lib/guard";
+import { AccountFrame } from "@/components/clean/account-frame";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { env } from "@/env";
 import { CONFIRMATION_MINUTES } from "@/lib/account/confirmation";
@@ -15,7 +16,6 @@ import { currentSession } from "@/lib/account/confirmation-server";
 import { sessionCheckPath } from "@/lib/account/session-origin";
 import { twoFactorEnabledFor } from "@/lib/account/two-factor-server";
 import { signInPath } from "@/lib/safe-redirect";
-import { AuthorizeShell } from "../authorize/oauth-consent";
 import { ConsoleConfirm, TwoFactorFirst } from "./console-confirm";
 
 // "Confirm it's you" for the back-office console at its own address
@@ -72,7 +72,7 @@ export default async function ConsoleConfirmPage({
 
   return (
     <ConfirmIdentityProvider>
-      <AuthorizeShell>
+      <AccountFrame back="Back to QRdx">
         <div className="flex flex-col items-center text-center">
           <span className="bg-foreground text-background flex size-16 items-center justify-center rounded-2xl border p-4">
             <QrdxLogo />
@@ -101,7 +101,7 @@ export default async function ConsoleConfirmPage({
             <TwoFactorFirst cancel={cancel} />
           )}
         </div>
-      </AuthorizeShell>
+      </AccountFrame>
     </ConfirmIdentityProvider>
   );
 }

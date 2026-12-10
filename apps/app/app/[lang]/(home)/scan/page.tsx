@@ -1,5 +1,4 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
-import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
 import {
   Barcode,
@@ -14,20 +13,21 @@ import {
 } from "iconsax-reactjs";
 import type { Metadata, Viewport } from "next";
 import { getTranslations } from "next-intl/server";
+import {
+  Band,
+  Faq,
+  PageHero,
+  Row,
+  SectionHead,
+} from "@/components/clean/parts";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { RegisterScannerServiceWorker } from "@/components/scanner/register-sw";
 import { Scanner } from "@/components/scanner/scanner";
-import { SectionHeader } from "@/components/sections/section-header";
-import { SectionStrip } from "@/components/sections/section-strip";
-import { type CardIcon, IconTile } from "@/components/sections/tools/cards";
-import { FaqList } from "@/components/sections/tools/faq-list";
-import { ToolHero } from "@/components/sections/tools/tool-hero";
 import {
-  ITEM_TITLE,
-  SECTION_LEDE,
-  SECTION_TITLE,
-} from "@/components/sections/type-scale";
+  type CardIcon,
+  ruledGridClass,
+} from "@/components/sections/tools/cards";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -130,18 +130,14 @@ const FAQS = [
   "share",
 ] as const;
 
-const linkClass =
-  "font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground";
-
 /** The client components' catalog parts (components/scanner). */
 const SCANNER_MESSAGES = ["scanner"];
 
 export default async function ScanPage() {
   const locale = await requireLocale();
-  const [t, common, sections] = await Promise.all([
+  const [t, common] = await Promise.all([
     getTranslations({ locale, namespace: "scan" }),
     getTranslations({ locale, namespace: "common" }),
-    getTranslations({ locale, namespace: "sections" }),
   ]);
   const webRisk = isWebRiskConfigured() ? "yes" : "no";
   const domains = isFeatureAvailable("customDomains") ? "yes" : "no";
@@ -159,10 +155,7 @@ export default async function ScanPage() {
           : t(`faq.${key}Answer`),
   }));
   return (
-    <main
-      className="flex flex-col divide-y divide-border min-h-screen w-full"
-      data-scanner-app=""
-    >
+    <main className="flex w-full flex-col" data-scanner-app="">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -183,122 +176,102 @@ export default async function ScanPage() {
           ],
         }}
       />
-      <ToolHero
-        pattern="scan"
+      <PageHero
         crumbs={[
           { name: common("home"), path: "/" },
           { name: common("tools"), path: "/tools" },
           { name: t("crumb"), path: "/scan" },
         ]}
+        eyebrow={t("crumb")}
         title={t("title")}
-        intro={[t("intro1"), t("intro2", { webRisk })]}
+        lede={t("intro1")}
+        more={t("intro2", { webRisk })}
       />
 
+      {/* The scanner itself, on the stage. Installed as an app, it's all
+          the window shows (styles/styles.css, display-mode: standalone). */}
       <section
         aria-label={t("toolLabel")}
-        className="flex w-full flex-col"
+        className="hc-row"
         data-scanner-tool=""
       >
-        <SectionStrip label={sections("tool")} />
-        <div className="px-10 py-10">
+        <div className="hc-in hc-stage qx-stage">
           <ClientMessages namespaces={SCANNER_MESSAGES}>
             <Scanner />
           </ClientMessages>
           <RegisterScannerServiceWorker scope={scannerScope(locale)} />
         </div>
       </section>
+      <Band />
 
-      <section aria-labelledby="reads" className="flex w-full flex-col">
-        <SectionHeader
+      <section aria-labelledby="reads">
+        <SectionHead
+          id="reads"
           eyebrow={t("formatsEyebrow")}
-          pattern="scan"
-          align="start"
-        >
-          <h2 id="reads" className={SECTION_TITLE}>
-            {t("readsTitle")}
-          </h2>
-          <p className={SECTION_LEDE}>{t("readsDescription", { formats })}</p>
-        </SectionHeader>
-        {/* One ruled grid of content types, rail to rail. */}
-        <ul className="mx-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3 sm:[&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1">
-          {CONTENT_TYPES.map((type) => (
-            <li
-              key={type.key}
-              className="flex min-w-0 items-start gap-3.5 bg-background p-5"
-            >
-              <IconTile icon={type.icon} />
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <h3 className={cn("text-sm", ITEM_TITLE)}>
-                  {t(`types.${type.key}.name`)}
-                </h3>
-                <p className="text-sm leading-snug text-muted-foreground text-pretty">
-                  {t(`types.${type.key}.detail`)}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+          title={t("readsTitle")}
+          sub={t("readsDescription", { formats })}
+        />
+        {/* One ruled grid of content types. */}
+        <Row>
+          <ul className={ruledGridClass(CONTENT_TYPES.length)}>
+            {CONTENT_TYPES.map((type) => (
+              <li key={type.key} className="qx-tool">
+                <type.icon aria-hidden className="hc-ix" />
+                <h3 className="mt-2">{t(`types.${type.key}.name`)}</h3>
+                <p>{t(`types.${type.key}.detail`)}</p>
+              </li>
+            ))}
+          </ul>
+        </Row>
       </section>
+      <Band />
 
-      <section aria-labelledby="safety" className="flex w-full flex-col">
-        <SectionHeader eyebrow={t("safetyEyebrow")} pattern="qr" align="start">
-          <h2 id="safety" className={SECTION_TITLE}>
-            {t("safetyTitle")}
-          </h2>
-          <p className={SECTION_LEDE}>
-            {t.rich("safetyDescription", {
-              generators: (chunks) => (
-                <LocaleLink href="/qr-code-generator" className={linkClass}>
-                  {chunks}
-                </LocaleLink>
-              ),
-              editor: (chunks) => (
-                <LocaleLink href={playgroundHref()} className={linkClass}>
-                  {chunks}
-                </LocaleLink>
-              ),
-              checker: (chunks) => (
-                <LocaleLink href="/tools/scan-checker" className={linkClass}>
-                  {chunks}
-                </LocaleLink>
-              ),
-            })}
-          </p>
-        </SectionHeader>
-        <ol className="mx-auto w-full max-w-3xl px-10 py-12 md:py-16 [&>li+li]:border-t">
-          {[
-            t("safety1"),
-            t("safety2"),
-            t("safety3", { webRisk }),
-            t("safety4"),
-          ].map((step, index) => (
-            <li key={step} className="flex gap-4 py-5 text-sm">
-              <span className="pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="leading-relaxed text-muted-foreground text-pretty">
-                {step}
-              </span>
+      <section aria-labelledby="safety">
+        <SectionHead
+          id="safety"
+          eyebrow={t("safetyEyebrow")}
+          title={t("safetyTitle")}
+          sub={t.rich("safetyDescription", {
+            generators: (chunks) => (
+              <LocaleLink href="/qr-code-generator">{chunks}</LocaleLink>
+            ),
+            editor: (chunks) => (
+              <LocaleLink href={playgroundHref()}>{chunks}</LocaleLink>
+            ),
+            checker: (chunks) => (
+              <LocaleLink href="/tools/scan-checker">{chunks}</LocaleLink>
+            ),
+          })}
+        />
+        <Row>
+          <ol className="qx-steps">
+            {[
+              t("safety1"),
+              t("safety2"),
+              t("safety3", { webRisk }),
+              t("safety4"),
+            ].map((step, index) => (
+              <li key={step}>
+                <span aria-hidden>{String(index + 1).padStart(2, "0")}</span>
+                <p>{step}</p>
+              </li>
+            ))}
+            <li>
+              <span aria-hidden>05</span>
+              <p>
+                {t.rich("safety5", {
+                  report: (chunks) => (
+                    <LocaleLink href="/report-abuse">{chunks}</LocaleLink>
+                  ),
+                })}
+              </p>
             </li>
-          ))}
-          <li className="flex gap-4 py-5 text-sm">
-            <span className="pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">
-              05
-            </span>
-            <span className="leading-relaxed text-muted-foreground text-pretty">
-              {t.rich("safety5", {
-                report: (chunks) => (
-                  <LocaleLink href="/report-abuse" className={linkClass}>
-                    {chunks}
-                  </LocaleLink>
-                ),
-              })}
-            </span>
-          </li>
-        </ol>
+          </ol>
+        </Row>
       </section>
+      <Band />
 
-      <FaqList title={t("faqTitle")} faqs={faqs} />
+      <Faq title={t("faqTitle")} faqs={faqs} />
     </main>
   );
 }
