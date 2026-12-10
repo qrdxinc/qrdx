@@ -610,9 +610,26 @@
   font: 400 14px / 1 var(--hc-sans);
   color: var(--hc-dim);
 }
+/* The wall's codes as ruled cells, like the community's other grids: the tiles sit flush to the column's edges and
+   share a hairline, the line colour showing through a 1 px gap between them. The rows keep their justified widths
+   (components/showcase/showcase-wall.tsx); only the space between tiles changes, on the wall's rows, halves and the
+   placeholders of rows still loading (not the absolute "Load more" overlay). */
 .qx-clean .qx-cm-wall {
-  padding: 32px var(--hc-px) 48px;
+  gap: 1px;
+  padding: 0;
   border-top: 1px solid var(--hc-line);
+  background: var(--hc-line);
+}
+.qx-clean .qx-cm-wall div:not(.absolute) {
+  gap: 1px;
+}
+/* each tile's own inset ring: the hairlines draw its edge now */
+.qx-clean .qx-cm-wall [data-wall-tile] > a > span {
+  box-shadow: none;
+}
+/* a row still loading: its placeholder tiles on the page's colour, not the line's */
+.qx-clean .qx-cm-wall [data-deferred] > [aria-hidden] > div > div > div {
+  background: var(--hc-bg2);
 }
 @media (max-width: 720px) {
   .qx-clean .qx-cm-wall-head {
@@ -621,9 +638,6 @@
   .qx-clean .qx-cm-wall-head h1 {
     font-size: 34px;
     line-height: 40px;
-  }
-  .qx-clean .qx-cm-wall {
-    padding: 20px var(--hc-px) 32px;
   }
 }
 
