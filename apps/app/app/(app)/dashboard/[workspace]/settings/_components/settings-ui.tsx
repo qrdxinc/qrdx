@@ -20,7 +20,10 @@ export function SettingsStack({
 
 export type StatusTone = "ok" | "warn" | "bad" | "blue" | "off";
 
-/** A status: a small square in the status colour and the word. */
+/**
+ * A status: a small square in the status colour and the word (the frame's
+ * .qa-status, styles/clean-app.css; "off" is its dim square).
+ */
 export function StatusMark({
   tone,
   className,
@@ -33,7 +36,11 @@ export function StatusMark({
   children: ReactNode;
 }) {
   return (
-    <span className={cn("qs-st", className)} data-tone={tone} title={title}>
+    <span
+      className={cn("qa-status", className)}
+      data-tone={tone === "off" ? "dim" : tone}
+      title={title}
+    >
       {children}
     </span>
   );

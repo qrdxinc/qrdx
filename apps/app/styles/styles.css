@@ -11,6 +11,8 @@
 @import "./clean-community.css";
 /* The signed-in app (dashboard and settings) in that look, both themes: its frame and shared parts. */
 @import "./clean-app.css";
+/* Workspace settings (under .qs-set, app/(app)/dashboard/[workspace]/settings/layout.tsx), on the app's frame. */
+@import "./clean-settings.css";
 @import "streamdown/styles.css";
 
 @source "../node_modules/streamdown/dist";

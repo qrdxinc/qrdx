@@ -11,8 +11,8 @@
  * hairline. A field section (.qs-row) reads label left, control right; a
  * list section keeps its label row on top and its ruled list across the
  * full width. The danger zone comes last, one ruled row per action. Status
- * is a small square and a word (.qs-st); IDs, keys, hosts and DNS values are
- * mono (.qs-mono); big numbers are Doto (.qs-num).
+ * is the frame's .qa-status (a small square and a word); IDs, keys, hosts and
+ * DNS values are mono (.qs-mono); big numbers are Doto (.qs-num).
  */
 
 /* =================== the page =================== */
@@ -87,39 +87,6 @@
 }
 
 /* =================== parts =================== */
-
-/* Status: a small square and a word. */
-.qs-st {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 500 13px / 20px var(--hc-sans);
-  color: var(--hc-ink2);
-  white-space: nowrap;
-}
-.qs-st::before {
-  content: "";
-  flex: none;
-  width: 7px;
-  height: 7px;
-  background: var(--qs-tone, var(--hc-dim));
-}
-.qs-st[data-tone="ok"] {
-  --qs-tone: var(--hc-ok);
-}
-.qs-st[data-tone="warn"] {
-  --qs-tone: var(--hc-warn);
-}
-.qs-st[data-tone="bad"] {
-  --qs-tone: var(--hc-bad);
-}
-.qs-st[data-tone="blue"] {
-  --qs-tone: var(--hc-blue);
-}
-.qs-st[data-tone="off"] {
-  --qs-tone: var(--hc-node);
-  color: var(--hc-mute);
-}
 
 /* A plain tag beside a title (role, plan, a count): text in a hairline, square, sentence case. */
 .qs-tag {
