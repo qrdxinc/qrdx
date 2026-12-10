@@ -18,7 +18,7 @@ import {
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import type * as React from "react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useDownloadDialogStore } from "@/components/editor/action-bar/download-dialog-store";
 import { AnimatedBot } from "@/components/editor/ai/animated-bot";
 import { ChatInterface } from "@/components/editor/ai/chat-interface";
@@ -117,6 +117,15 @@ export function ControlRail({
   const { settings } = useUserSettings();
   const shortcutsOn = settings?.keyboardShortcuts ?? true;
   const vertical = orientation === "vertical";
+
+  // On phones the row scrolls sideways: keep the open pane in view (a
+  // link's section or a number key can open one off screen).
+  useEffect(() => {
+    if (vertical) return;
+    listRef.current
+      ?.querySelector(`[data-pane="${pane}"]`)
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [pane, vertical]);
 
   // Arrow keys move along the rail (a tab list); Home and End jump to its ends.
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {

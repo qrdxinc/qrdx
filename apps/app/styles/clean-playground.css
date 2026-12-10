@@ -736,9 +736,12 @@
   border-bottom: 1px solid var(--hc-line);
 }
 .qx-pg-root .qx-pg-rail-row .qx-pg-rail-list {
+  flex: none;
   flex-direction: row;
+  width: max-content;
 }
 .qx-pg-root .qx-pg-rail-row .qx-pg-rail-item {
+  flex-shrink: 0;
   width: auto;
   height: 44px;
   padding: 0 16px;
