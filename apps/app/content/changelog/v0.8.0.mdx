@@ -1,0 +1,35 @@
+---
+title: "NFC, codes that change type, precise location and big batches"
+description: "Put a dynamic code on an NFC tag, turn a printed link into a hosted page, route scans by area, import 10,000 codes at once, and see more of your scan history."
+date: "2026-11-20"
+tags: ["Dynamic codes", "Analytics"]
+version: "0.8.0"
+---
+
+## NFC tags and cards
+
+Open a dynamic code and choose **Use with NFC** to put it on an NFC tag, sticker or card. A tap opens the same place as a scan, and taps are counted apart from scans: the code's analytics show **QR scans and NFC taps** side by side, and the CSV export has a `source` column. The page gives you the link to write, steps for Android and iPhone, and which tags fit it. vCard Plus pages can go on an NFC business card the same way. Every plan. [NFC](/docs/nfc).
+
+## Change what a printed code opens
+
+**Change type** turns a code that opens a website into a hosted page, a page back into a link, or one kind of page into another. The short link, the printed code and its scans stay the same, nothing changes for scanners until you publish, and **Switch back** offers the pages the code opened before. The API does the same with `kind` on `PATCH /v1/codes/{id}`. [Change the type](/docs/help/dynamic-codes/change-the-type).
+
+## Precise location and routing by area
+
+On Pro and Business, a code can ask the people who scan it for their precise location (**Settings** → **Precise location**). It's off until you turn it on, and anyone can skip it and go straight to the link. What they share shows on its own card in Analytics, rounded to about 100 m. Smart routing has a new **Area** condition: a point and a radius from 100 m to 500 km, so scans inside it can go somewhere else. [Precise location](/docs/precise-location).
+
+## Big batches
+
+- **API:** `POST /v1/codes` takes up to 1,000 codes in one request. A batch is all or nothing, every problem is listed by row, and an `Idempotency-Key` makes a retry safe.
+- **Import:** **Codes** → **Import** takes a CSV of up to 10,000 rows, shows progress, can pause and pick up again after a reload, and gives you a results file and a ZIP of the images.
+- **CLI:** `qrdx batch codes.csv` makes a static code for every row on your own machine, with no account and no row limit.
+
+Batches over the API and imports of more than one code need Pro or Business. [Import codes](/docs/help/dynamic-codes/import).
+
+## Old links on your own domain
+
+Moving from another QR provider that used your custom domain? Add the old paths, such as `/r/abc`, to a code under **Path aliases** in its **Edit** dialog, or paste the whole old link. Codes already printed with those links then open the QRdx code. Up to 5 aliases a code; the REST API can add and remove them too. [Moving to QRdx](/docs/migrate).
+
+## More scan history
+
+Free now shows a year of scans, up from 90 days, and Pro shows every scan, up from 3 years. Pro and Business can pick **All time** on the Analytics page, a code's Analytics tab, the CSV export and shared stats pages. Scans were never deleted, so older ones show again after an upgrade.
