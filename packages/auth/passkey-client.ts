@@ -67,9 +67,9 @@ export function addPasskeyWith(
 // the server, the platform's passkey prompt, then the assertion back.
 
 export interface PasskeyStepRequests {
-  /** POST /two-factor/passkey/options for the pending challenge. */
+  /** POST /two-factor/passkey/options for the pending challenge (or the email step's). */
   options: () => Promise<Result<Record<string, unknown>>>;
-  /** POST /two-factor/passkey/verify with the assertion. */
+  /** POST /two-factor/passkey/verify with the assertion (or the sign-in's). */
   verify: (body: {
     response: Record<string, unknown>;
   }) => Promise<Result<unknown>>;
@@ -108,14 +108,21 @@ function browserFailure(error: unknown): "prompt" | "aborted" | "browser" {
 }
 
 /**
- * A passkey second step for one pending challenge. `run()` opens the
+ * A passkey second step for one pending challenge, or a passkey sign-in
+ * after the email (the same requests, other endpoints). `run()` opens the
  * browser's passkey prompt and verifies the result; options fetched ahead
- * with `prepare()` (or left over from a closed prompt) are reused while
- * fresh, so a click can open the prompt without a request in between
- * (some browsers only allow it straight from the click).
+ * with `prepare()`, given as `options` (the email step's answer carries
+ * them) or left over from a closed prompt are reused while fresh, so a click
+ * can open the prompt without a request in between (some browsers only
+ * allow it straight from the click).
  */
-export function passkeyStep(requests: PasskeyStepRequests) {
-  let cached: { options: Record<string, unknown>; at: number } | null = null;
+export function passkeyStep(
+  requests: PasskeyStepRequests,
+  { options: initial }: { options?: Record<string, unknown> } = {}
+) {
+  let cached: { options: Record<string, unknown>; at: number } | null = initial
+    ? { options: initial, at: Date.now() }
+    : null;
 
   const load = async (): Promise<
     | { ok: true; options: Record<string, unknown> }
