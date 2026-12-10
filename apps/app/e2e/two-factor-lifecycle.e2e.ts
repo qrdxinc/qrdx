@@ -397,11 +397,11 @@ async function rejectCookies(page: Page) {
 /** /sign-in → email → code. Returns once the code was entered. */
 async function emailCodeStep(page: Page, email: string, next = "/dashboard") {
   await page.goto(`${BASE_URL}/sign-in?next=${encodeURIComponent(next)}`);
-  await waitForText(page, "Email me a code");
+  await waitForText(page, "Pick up where you left off");
   await rejectCookies(page);
   const since = logSize();
   await fill(page, "Email address", email);
-  await clickButton(page, "Email me a code");
+  await clickButton(page, "Continue");
   const [, code] = await waitForLogLine(
     new RegExp(`sign-in code for ${escapeRegExp(email)}: (\\d{6})`),
     since,
