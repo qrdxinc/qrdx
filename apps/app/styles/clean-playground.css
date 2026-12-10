@@ -433,18 +433,26 @@
   text-transform: uppercase;
   color: var(--hc-mute);
 }
-.qx-pg-root .qx-pg-gsum {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  margin-inline-start: auto;
-  overflow: hidden;
-  font: 400 13px / 18px var(--hc-sans);
-  color: var(--hc-dim);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+/* Less mono: chips, filters, presets, segmented choices and quiet links read in Funnel Sans, sentence case; the
+   actions (Upload SVG, Download your code) keep the kit's mono buttons */
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-ibd
+  [data-slot="button"]:is(
+    [aria-pressed],
+    [aria-checked],
+    [role="tab"],
+    [role="radio"],
+    [role="option"],
+    [data-variant="ghost"],
+    [data-variant="link"]
+  ):not([data-size^="icon"]) {
+  font-family: var(--hc-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
+
 /* What scrolls fades at the end that has more (Chromium; elsewhere a hard edge) */
 @supports (animation-timeline: scroll()) {
   .qx-pg-root .qx-pg-scroll [data-slot="scroll-area-viewport"] {

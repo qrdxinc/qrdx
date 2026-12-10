@@ -17,8 +17,9 @@ export const sectionAnchorId = (section: string) => `section-${section}`;
 
 /**
  * Sections inside one of the playground's panes (components/playground/
- * panes.ts) are groups: always open, the header a heading with its value
- * and hint, the shape pickers inline instead of beside the panel.
+ * panes.ts) are groups: always open, the header a heading with its hint
+ * (the controls show their own values), the shape pickers inline instead
+ * of beside the panel.
  */
 export const FlatSectionsContext = createContext(false);
 
@@ -94,7 +95,6 @@ function ControlSection({
             {badge}
             {hint && <InfoHint id={hint} />}
             {showKbd && <Kbd>{kbd}</Kbd>}
-            <span className="qx-pg-gsum">{summary}</span>
           </div>
           <div className={cn("space-y-4", className)}>
             {description && (
