@@ -315,8 +315,8 @@
 .dark #nd-sidebar-mobile {
   background: var(--hc-bg2);
 }
-/* fumadocs' viewport fades both ends always; the docs fade an end only while there is more past it
-   (components/docs/edge-fades.tsx marks it). */
+/* fumadocs' viewport fades both ends always; the docs fade an end only while there is more past it (edge fades,
+   below). */
 :is(#nd-sidebar, #nd-sidebar-mobile) [data-radix-scroll-area-viewport] {
   -webkit-mask-image: none;
   mask-image: none;
@@ -607,9 +607,7 @@ div[data-state]:has(+ #nd-sidebar-mobile) {
 :is(#nd-toc, [data-toc-popover-content]) div.absolute {
   display: none;
 }
-:is(#nd-toc, [data-toc-popover-content]) [data-radix-scroll-area-viewport],
-:is(#nd-toc, [data-toc-popover-content]) > div,
-#nd-toc > div:has(> div > a) {
+:is(#nd-toc, [data-toc-popover-content]) > div {
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -639,6 +637,19 @@ div[data-state]:has(+ #nd-sidebar-mobile) {
 :is(#nd-toc, [data-toc-popover-content]) a[data-active="true"] {
   color: var(--hc-ink);
   border-inline-start-color: var(--hc-blue);
+}
+/* a name in code inside the index: mono, a hairline chip, square */
+:is(#nd-toc, [data-toc-popover-content]) a code {
+  padding: 0 4px;
+  border: 1px solid var(--hc-line);
+  border-radius: 0;
+  background: var(--hc-bg2);
+  font: 400 0.86em / 1 var(--hc-mono);
+  color: inherit;
+}
+:is(#nd-toc, [data-toc-popover-content]) a code::before,
+:is(#nd-toc, [data-toc-popover-content]) a code::after {
+  content: none;
 }
 /* below xl: the index collapsed under the header, at the top of the text (the site's .c3-otp on its reading
    pages), the section being read named in its bar */
@@ -916,6 +927,18 @@ div[data-state]:has(+ #nd-sidebar-mobile) {
     letter-spacing: -0.4px;
   }
 }
+/* keys: a hairline key in the mono face */
+.qx-clean kbd {
+  border-radius: 0;
+}
+.dx-prose :where(kbd):not(:where(.not-prose, .not-prose *)) {
+  padding: 1px 5px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg2);
+  box-shadow: none;
+  font: 400 0.8em / 1 var(--hc-mono);
+  color: var(--hc-ink);
+}
 /* inline code: a hairline chip in the mono face */
 .dx-prose :where(code):not(:where(pre *, .not-prose, .not-prose *)) {
   padding: 1px 5px;
@@ -1126,6 +1149,102 @@ div[data-state]:has(+ #nd-sidebar-mobile) {
   background: none;
 }
 
+.qx-clean [data-docs-codetabs] > [role="tablist"] {
+  height: 40px;
+  border-bottom: 1px solid var(--hc-line);
+}
+
+/* ---------- the registry's Preview | Code and CLI | Manual tabs (the design system's Tabs): sentence-case cells
+   that share a hairline, the open one in ink with the blue under it; the stage on the quiet grey, nothing behind
+   the example ---------- */
+.dx-seg > [data-slot="tabs-list"] {
+  display: inline-flex;
+  height: 40px;
+  padding: 0;
+  gap: 0;
+  border: 1px solid var(--hc-line2);
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--hc-bg2);
+}
+.dx-seg [data-slot="tabs-trigger"] {
+  height: 100%;
+  padding: 0 18px;
+  border: 0;
+  border-inline-end: 1px solid var(--hc-line);
+  border-radius: 0;
+  font: 400 13.5px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.dx-seg [data-slot="tabs-trigger"]:last-child {
+  border-inline-end: 0;
+}
+.dx-seg [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--hc-bg);
+  color: var(--hc-ink);
+  box-shadow: inset 0 -2px 0 var(--hc-blue);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dx-seg [data-slot="tabs-trigger"]:hover {
+    color: var(--hc-ink);
+  }
+}
+.dx-seg [data-slot="tabs-trigger"]:active {
+  transform: scale(0.97);
+}
+.dx-seg > [data-slot="tabs-content"] > figure.shiki,
+.dx-seg > [data-slot="tabs-content"] > div > figure.shiki {
+  margin: 0;
+}
+.dx-stage {
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg2);
+}
+/* a long block cut at its foot: a mask, not a coloured overlay */
+.dx-cut {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 55%,
+    rgb(0 0 0 / 0.35) 85%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 55%,
+    rgb(0 0 0 / 0.35) 85%,
+    transparent
+  );
+}
+/* the links under a component's title: hairline chips in sentence case */
+.dx-chips [data-slot="badge"] {
+  height: 28px;
+  padding: 0 10px;
+  gap: 6px;
+  border: 1px solid var(--hc-line2);
+  border-radius: 0;
+  background: var(--hc-bg);
+  font: 400 12.5px / 1 var(--hc-sans);
+  color: var(--hc-ink2);
+  transition: border-color var(--t-colour) ease;
+}
+.dx-chips [data-slot="badge"] svg {
+  width: 13px;
+  height: 13px;
+  color: var(--hc-dim);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dx-chips [data-slot="badge"]:hover {
+    border-color: var(--hc-ink2);
+    color: var(--hc-ink);
+  }
+}
+
 /* ---------- callouts: a hairline box on the quiet grey, a small square mark (blue for a note, ink for a tip,
    the status colour only on a warning or an error, beside its words) ---------- */
 .dx-callout {
@@ -1271,6 +1390,57 @@ a.dx-card:focus-visible {
   a.dx-card:hover .dx-card-title .hc-ix {
     transform: none;
   }
+}
+
+/* ---------- a grid of tiles that share their hairlines (the QR catalog; the site's .c3-gw/.c3-grid) ---------- */
+.dx-grid-w {
+  border: 1px solid var(--hc-line);
+  overflow: hidden;
+}
+.dx-tiles {
+  gap: 0;
+  margin-block-end: -1px;
+  margin-inline-end: -1px;
+}
+.dx-tiles > li {
+  padding: 12px;
+  border-inline-end: 1px solid var(--hc-line);
+  border-bottom: 1px solid var(--hc-line);
+}
+.dx-tile-code {
+  border: 1px solid var(--hc-line);
+  transition: border-color var(--t-colour) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dx-tile-code:hover {
+    border-color: var(--hc-ink2);
+  }
+}
+.dx-tile-code:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 2px;
+}
+/* a status: a small square and a word (the status colour only on the square, beside its word) */
+.dx-st {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font: 400 12px / 1 var(--hc-sans);
+  color: var(--hc-ink2);
+  white-space: nowrap;
+}
+.dx-st::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--hc-node);
+}
+.dx-st[data-st="ok"]::before {
+  background: var(--hc-ok);
+}
+.dx-st[data-st="bad"]::before {
+  background: var(--hc-bad);
 }
 
 /* ---------- steps ("### 1. Title" under an H2): a numbered square, a hairline joining them ---------- */
@@ -1465,58 +1635,489 @@ a.dx-card:focus-visible {
   font-family: var(--hc-mono);
 }
 
-/* =================== edge fades (the site's, marked by components/docs/edge-fades.tsx) =================== */
-/* Only on an end that has more, as a mask with an eased ramp (no visible edge), so it works on any background. */
-[data-fade-x],
-[data-fade-y] {
-  --dx-fade: 32px;
-  --dx-ramp:
-    #000 calc(100% - var(--dx-fade)),
-    rgb(0 0 0 / 0.9) calc(100% - var(--dx-fade) * 0.8),
-    rgb(0 0 0 / 0.66) calc(100% - var(--dx-fade) * 0.55),
-    rgb(0 0 0 / 0.34) calc(100% - var(--dx-fade) * 0.3),
-    rgb(0 0 0 / 0.1) calc(100% - var(--dx-fade) * 0.1), transparent;
+/* =================== the help home and the 404s =================== */
+/* the big search box (the help home, the docs 404): a square field that opens the search */
+.dx-bigsearch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 52px;
+  margin-block: 24px;
+  padding-inline: 16px 12px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 16px / 1 var(--hc-sans);
+  color: var(--hc-dim);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color var(--t-colour) ease;
 }
-[data-fade-x][data-more="end"] {
-  -webkit-mask-image: linear-gradient(to right, var(--dx-ramp));
-  mask-image: linear-gradient(to right, var(--dx-ramp));
+.dx-bigsearch .hc-ix {
+  width: 18px;
+  height: 18px;
+  color: var(--hc-mute);
 }
-[data-fade-x][data-more="start"] {
-  -webkit-mask-image: linear-gradient(to left, var(--dx-ramp));
-  mask-image: linear-gradient(to left, var(--dx-ramp));
+@media (hover: hover) and (pointer: fine) {
+  .dx-bigsearch:hover {
+    border-color: var(--hc-ink2);
+    color: var(--hc-mute);
+  }
 }
-[data-fade-x][data-more="start end"] {
-  -webkit-mask-image:
-    linear-gradient(to right, var(--dx-ramp)),
-    linear-gradient(to left, var(--dx-ramp));
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, var(--dx-ramp)),
-    linear-gradient(to left, var(--dx-ramp));
-  mask-composite: intersect;
+.dx-bigsearch:focus-visible {
+  outline: none;
+  border-color: var(--hc-blue);
+  box-shadow: 0 0 0 1px var(--hc-blue);
 }
-[data-fade-y][data-more="bottom"] {
-  -webkit-mask-image: linear-gradient(to bottom, var(--dx-ramp));
-  mask-image: linear-gradient(to bottom, var(--dx-ramp));
+/* a quiet box (the site's .c3-box): "Still stuck?" */
+.dx-box {
+  padding: 24px 26px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg2);
+  font: 400 15px / 24px var(--hc-sans);
+  color: var(--hc-ink2);
 }
-[data-fade-y][data-more="top"] {
-  -webkit-mask-image: linear-gradient(to top, var(--dx-ramp));
-  mask-image: linear-gradient(to top, var(--dx-ramp));
+.dx-box-h {
+  font: 500 22px / 28px var(--hc-disp);
+  letter-spacing: -0.3px;
+  color: var(--hc-ink);
 }
-[data-fade-y][data-more="top bottom"] {
-  -webkit-mask-image:
-    linear-gradient(to bottom, var(--dx-ramp)),
-    linear-gradient(to top, var(--dx-ramp));
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, var(--dx-ramp)),
-    linear-gradient(to top, var(--dx-ramp));
-  mask-composite: intersect;
+.dx-box a {
+  color: var(--hc-ink);
+}
+/* the docs 404, inside the layout: the page's eyebrow, title and lede, the search, the sections */
+.dx-nf {
+  max-width: calc(var(--docs-page-width) + 112px);
+  gap: 40px;
+  padding: 56px 16px 72px;
+}
+@media (min-width: 768px) {
+  .dx-nf {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 1280px) {
+  .dx-nf {
+    padding-inline: 56px;
+  }
+}
+.dx-nf h1 {
+  font: 500 44px / 50px var(--hc-disp);
+  letter-spacing: -1px;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.dx-nf-lede {
+  margin-top: 16px;
+  font: 400 18px / 28px var(--hc-sans);
+  color: var(--hc-lede);
+  text-wrap: pretty;
+}
+.dx-nf .dx-cards {
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .dx-nf {
+    padding-top: 32px;
+  }
+  .dx-nf h1 {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: -0.8px;
+  }
+}
+/* the 404 outside the docs (the site's .c3-nf): the code in its frame on the grey beside the words */
+.dx-nfroot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100dvh;
+  padding-block: 48px;
+}
+.dx-nfgrid {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  max-width: 1120px;
+}
+.dx-nfcode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px var(--hc-px);
+  border-inline-end: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.dx-nfqr {
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border: 1px solid var(--hc-line);
+  background: #fff;
+}
+.dx-nfqr.hc-fc::after {
+  inset: -14px;
+}
+.dx-nfqr > * {
+  grid-area: 1 / 1;
+}
+.dx-nfqr svg {
+  width: 232px;
+  height: 232px;
+}
+.dx-nfqr > span {
+  font: 400 26px / 1 var(--hc-mono);
+  letter-spacing: 0.02em;
+  color: #0b0b0c;
+}
+.dx-nftext {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 56px 64px;
+}
+.dx-nftext h1 {
+  font: 500 48px / 54px var(--hc-disp);
+  letter-spacing: -1.2px;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.dx-nftext .hc-lede {
+  margin: 18px 0 0;
+  padding: 0;
+  max-width: 520px;
+  font: 400 18px / 28px var(--hc-sans);
+  color: var(--hc-lede);
+}
+.dx-nftext .hc-btns {
+  margin-top: 28px;
+}
+@media (max-width: 900px) {
+  .dx-nfgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dx-nfcode {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .dx-nftext {
+    padding: 40px var(--hc-px) 48px;
+  }
+  .dx-nftext h1 {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: -0.8px;
+  }
+  .dx-nfqr svg {
+    width: 200px;
+    height: 200px;
+  }
+  .dx-nfqr > span {
+    font-size: 22px;
+  }
 }
 
-/* the text starts under the hairline of the row above */
-.dx-prose {
-  padding-top: 8px;
+/* =================== the API reference (fumadocs-openapi) =================== */
+/* One blue: methods are told apart by their word, mono uppercase, not by colour (in the sidebar and on the
+   pages). */
+.font-mono.font-medium:is(
+  .text-green-600,
+  .text-blue-600,
+  .text-orange-600,
+  .text-yellow-600,
+  .text-red-600
+) {
+  color: var(--hc-mute);
+  font-family: var(--hc-mono);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+:is(#nd-sidebar, #nd-sidebar-mobile)
+  a[data-active="true"]
+  .font-mono.font-medium:is(
+    .text-green-600,
+    .text-blue-600,
+    .text-orange-600,
+    .text-yellow-600,
+    .text-red-600
+  ) {
+  color: var(--hc-ink);
+}
+:is(#nd-sidebar, #nd-sidebar-mobile) .font-mono.font-medium {
+  font-size: 10.5px;
+}
+
+/* names, types and highlighted values in ink and grey: the blue stays for the primary action (Try in
+   Playground, Send) */
+#nd-page[data-full="true"] .text-fd-primary,
+[role="dialog"]:not(#nd-sidebar-mobile) .text-fd-primary {
+  color: var(--hc-ink);
+}
+#nd-page[data-full="true"] .bg-fd-primary\/10,
+[role="dialog"] .bg-fd-primary\/10 {
+  background: var(--hc-bg3);
+}
+/* the operation's buttons (Try in Playground, Send): the kit's blue button, mono uppercase */
+.qx-clean button:has(> svg.lucide-play),
+:is(#nd-page[data-full="true"], [role="dialog"])
+  button[type="submit"].bg-fd-primary {
+  height: 32px;
+  padding-inline: 12px;
+  gap: 8px;
+  border-radius: 0;
+  font: 400 11.5px / 1 var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+.qx-clean button:has(> svg.lucide-play) > svg {
+  width: 11px;
+  height: 11px;
+}
+/* panels, selects and inputs: hairlines, square, Funnel Sans */
+#nd-page[data-full="true"] :is(input, select, textarea),
+[role="dialog"] :is(input:not([type="checkbox"]), textarea) {
+  border-radius: 0;
+}
+#nd-page[data-full="true"] :is(.rounded-xl, .rounded-lg, .rounded-md) {
+  border-radius: 0;
+}
+
+/* =================== search (fumadocs' dialog, components/search.tsx) =================== */
+.dx-sd-overlay {
+  backdrop-filter: none;
+  background: rgb(11 11 12 / 0.3);
+}
+.dark .dx-sd-overlay {
+  background: rgb(0 0 0 / 0.6);
+}
+.dx-sd {
+  border: 1px solid var(--hc-line2);
+  border-radius: 0;
+  background: var(--hc-bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  font-family: var(--hc-sans);
+}
+.dark .dx-sd {
+  box-shadow: none;
+}
+/* in and out like the kit's dialogs: from 0.97 and transparent, short, on the strong ease-out; out faster */
+.dx-sd[data-state="open"] {
+  animation: dx-dialog-in 200ms var(--ease-out);
+}
+.dx-sd[data-state="closed"] {
+  animation: dx-dialog-out 150ms var(--ease-out);
+}
+@keyframes dx-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes dx-dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes dx-dialog-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes dx-dialog-out {
+    to {
+      opacity: 0;
+    }
+  }
+}
+.dx-sd-head {
+  height: 56px;
+  padding: 0 12px 0 18px;
+  gap: 12px;
+  border-bottom: 1px solid var(--hc-line);
+}
+.dx-sd-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--hc-mute);
+}
+.dx-sd-input {
+  font: 400 17px / 24px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.dx-sd-input::placeholder {
+  color: var(--hc-dim);
+}
+.dx-sd-close {
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--hc-line);
+  border-radius: 0;
+  background: var(--hc-bg2);
+  font: 400 11px / 1 var(--hc-mono);
+  letter-spacing: 0.04em;
+  color: var(--hc-mute);
+}
+.dx-sd-ask {
+  border-bottom: 1px solid var(--hc-line);
+}
+.dx-sd [cmdk-list],
+.dx-sd [role="listbox"],
+.dx-sd > div:last-child {
+  font-family: var(--hc-sans);
+}
+/* results: square rows, the open one on the quiet grey, page titles in ink, the match underlined */
+.dx-sd :is([role="option"], [data-selected]) {
+  border-radius: 0;
+}
+.dx-sd .bg-fd-accent {
+  background: var(--hc-bg3);
+}
+.dx-sd .text-fd-primary,
+.dx-sd [class*="first:text-fd-primary"] > :first-child {
+  color: var(--hc-ink);
+}
+.dx-sd .bg-fd-secondary\/50 {
+  background: var(--hc-bg2);
+}
+
+/* =================== the assistant (components/chat): the panel docked on wide screens, a square hairline
+   card on tablets, a full sheet on phones =================== */
+aside:has(> div > [data-docs-chat]) {
+  background: var(--hc-bg);
+  border-color: var(--hc-line);
+}
+@media (max-width: 79.99rem) {
+  aside:has(> div > [data-docs-chat]) {
+    border: 1px solid var(--hc-line2);
+    border-radius: 0;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  }
+  .dark aside:has(> div > [data-docs-chat]) {
+    box-shadow: none;
+  }
+}
+@media (max-width: 767px) {
+  aside:has(> div > [data-docs-chat]) {
+    border: 0;
+    box-shadow: none;
+  }
+}
+[data-docs-chat] header {
+  height: 56px;
+  border-color: var(--hc-line);
+}
+[data-docs-chat] header h2 {
+  font: 500 15px / 1 var(--hc-sans);
+}
+[data-docs-chat] form > div {
+  border-color: var(--hc-line2);
+}
+[data-docs-chat] textarea {
+  font-family: var(--hc-sans);
+}
+/* the mono small label: suggestions, sources */
+.dx-label {
+  font: 400 11px / 1.3 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+
+/* =================== edge fades (Addendum 3): whatever scrolls fades out at an end that has more =================== */
+/* A mask on the scroller itself (never a coloured overlay, so it works on either theme), driven by the scroller's
+   own position through a scroll-driven animation: at the start only the far end fades, at the end only the near
+   one, in between both, and a scroller with nothing to scroll has no timeline, so nothing fades. No script, so
+   nothing to hydrate. Where scroll timelines aren't supported (Firefox today) the rows still scroll; they just
+   don't fade. The ramp is eased (extra stops), so the fade has no visible edge. */
+@property --dx-fs {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --dx-fe {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes dx-fade {
+  0% {
+    --dx-fs: 0px;
+    --dx-fe: 32px;
+  }
+  4% {
+    --dx-fs: 32px;
+  }
+  96% {
+    --dx-fe: 32px;
+  }
+  100% {
+    --dx-fs: 32px;
+    --dx-fe: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  /* sideways: code, tables, tab rows */
+  .qx-clean figure.shiki > [role="region"],
+  .qx-clean [data-docs-table],
+  .dx-tabs,
+  .qx-clean [data-docs-codetabs] [role="tablist"] {
+    animation: dx-fade linear both;
+    animation-timeline: scroll(self inline);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      rgb(0 0 0 / 0.34) calc(var(--dx-fs) * 0.3),
+      rgb(0 0 0 / 0.8) calc(var(--dx-fs) * 0.65),
+      #000 var(--dx-fs),
+      #000 calc(100% - var(--dx-fe)),
+      rgb(0 0 0 / 0.8) calc(100% - var(--dx-fe) * 0.65),
+      rgb(0 0 0 / 0.34) calc(100% - var(--dx-fe) * 0.3),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      rgb(0 0 0 / 0.34) calc(var(--dx-fs) * 0.3),
+      rgb(0 0 0 / 0.8) calc(var(--dx-fs) * 0.65),
+      #000 var(--dx-fs),
+      #000 calc(100% - var(--dx-fe)),
+      rgb(0 0 0 / 0.8) calc(100% - var(--dx-fe) * 0.65),
+      rgb(0 0 0 / 0.34) calc(100% - var(--dx-fe) * 0.3),
+      transparent
+    );
+  }
+  /* down: the sidebar and the index */
+  :is(#nd-sidebar, #nd-sidebar-mobile) [data-radix-scroll-area-viewport],
+  #nd-toc > div:has(a[data-active]),
+  [data-toc-popover-content] > div {
+    animation: dx-fade linear both;
+    animation-timeline: scroll(self block);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(0 0 0 / 0.34) calc(var(--dx-fs) * 0.3),
+      rgb(0 0 0 / 0.8) calc(var(--dx-fs) * 0.65),
+      #000 var(--dx-fs),
+      #000 calc(100% - var(--dx-fe)),
+      rgb(0 0 0 / 0.8) calc(100% - var(--dx-fe) * 0.65),
+      rgb(0 0 0 / 0.34) calc(100% - var(--dx-fe) * 0.3),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(0 0 0 / 0.34) calc(var(--dx-fs) * 0.3),
+      rgb(0 0 0 / 0.8) calc(var(--dx-fs) * 0.65),
+      #000 var(--dx-fs),
+      #000 calc(100% - var(--dx-fe)),
+      rgb(0 0 0 / 0.8) calc(100% - var(--dx-fe) * 0.65),
+      rgb(0 0 0 / 0.34) calc(100% - var(--dx-fe) * 0.3),
+      transparent
+    );
+  }
 }
 
 /* the product links' row: in the page's column, at the reading width, with the page's side padding */

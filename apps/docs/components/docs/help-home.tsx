@@ -5,7 +5,6 @@ import { DiscordLogo } from "@repo/design-system/components/icons";
 import Link from "fumadocs-core/link";
 import { ArrowRight, Messages2, SearchNormal1, Sms } from "iconsax-reactjs";
 import { getTranslations } from "next-intl/server";
-import { HairlineFigure } from "@/components/mockups/hairline";
 import { siteConfig } from "@/config/site";
 import { HelpSearchTrigger } from "./help-search-trigger";
 
@@ -13,33 +12,29 @@ import { HelpSearchTrigger } from "./help-search-trigger";
 export async function HelpSearch() {
   const t = await getTranslations("docs.help");
   return (
-    <HelpSearchTrigger className="not-prose group flex w-full items-center gap-3 rounded-xl border bg-fd-card px-4 py-3.5 text-start text-fd-muted-foreground shadow-xs transition-colors hover:border-fd-foreground/20 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring">
-      <SearchNormal1 aria-hidden className="size-5 shrink-0" />
-      <span className="flex-1 text-base">{t("search")}</span>
-      <kbd className="hidden rounded-md border bg-fd-muted px-1.5 py-0.5 font-mono text-xs sm:inline">
-        ⌘K
-      </kbd>
+    <HelpSearchTrigger className="not-prose dx-bigsearch">
+      <SearchNormal1 aria-hidden className="hc-ix" />
+      <span className="flex-1">{t("search")}</span>
+      <kbd className="dx-kbd dx-md">⌘K</kbd>
     </HelpSearchTrigger>
   );
 }
 
 const githubIssues = `${siteConfig.links.github}/issues`;
 
-/** "Still stuck?": the ways to reach a person, with the help figure. */
+/**
+ * "Still stuck?": the ways to reach a person, in a quiet hairline box. (Its
+ * isometric help figure is gone: the clean look puts no drawing beside
+ * text.)
+ */
 export async function StillStuck() {
   const t = await getTranslations("docs.help.stillStuck");
   const email = siteConfig.links.email;
   return (
-    <section
-      aria-labelledby="still-stuck"
-      className="not-prose mt-10 grid items-center gap-6 rounded-xl border bg-fd-card p-6 sm:grid-cols-[minmax(0,1fr)_10rem]"
-    >
+    <section aria-labelledby="still-stuck" className="not-prose dx-box mt-10">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <h2
-            className="text-lg font-semibold tracking-tight text-fd-foreground"
-            id="still-stuck"
-          >
+          <h2 className="dx-box-h" id="still-stuck">
             {t("title")}
           </h2>
           <p className="text-sm text-fd-muted-foreground text-pretty">
@@ -90,10 +85,6 @@ export async function StillStuck() {
           {t("contact")}
         </Link>
       </div>
-      <HairlineFigure
-        className="hidden aspect-[5/4] w-40 sm:block"
-        figure="Question"
-      />
     </section>
   );
 }

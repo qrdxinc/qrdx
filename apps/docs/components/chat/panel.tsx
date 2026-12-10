@@ -143,14 +143,18 @@ function AnswerLink({
   }
   if (path && isDocsPage(path)) {
     return (
-      <ZoneLink className="text-fd-primary underline" href={path} {...props}>
+      <ZoneLink
+        className="text-fd-foreground underline decoration-fd-border underline-offset-[3px] hover:decoration-fd-muted-foreground"
+        href={path}
+        {...props}
+      >
         {children}
       </ZoneLink>
     );
   }
   return (
     <a
-      className="text-fd-primary underline"
+      className="text-fd-foreground underline decoration-fd-border underline-offset-[3px] hover:decoration-fd-muted-foreground"
       href={href}
       rel="noreferrer noopener"
       target="_blank"
@@ -185,7 +189,7 @@ function AnswerCode({
   }
   return (
     <code
-      className="rounded-md bg-fd-muted px-1.5 py-0.5 font-mono text-[0.85em] text-fd-foreground"
+      className="border bg-fd-card px-1.5 py-0.5 font-mono text-[0.85em] text-fd-foreground"
       {...props}
     >
       {children}
@@ -381,7 +385,7 @@ export function DocsChatPanel() {
       }}
     >
       <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
-        <Bot className="size-4 shrink-0 text-fd-primary" size={16} />
+        <Bot className="size-4 shrink-0 text-fd-foreground" size={16} />
         <h2 className="truncate font-medium text-fd-foreground" id={titleId}>
           {t("title")}
         </h2>
@@ -459,9 +463,7 @@ export function DocsChatPanel() {
                       className="rounded-lg border bg-fd-card p-3"
                       data-docs-chat-sources=""
                     >
-                      <p className="mb-1.5 text-xs font-medium text-fd-muted-foreground">
-                        {t("sources")}
-                      </p>
+                      <p className="dx-label mb-1.5">{t("sources")}</p>
                       <ul className="flex flex-col gap-1">
                         {sources.map((source) => (
                           <li key={source.path}>
@@ -597,9 +599,7 @@ function EmptyState({
         <p className="mt-1 text-fd-muted-foreground">{t("emptyBody")}</p>
       </div>
       <div>
-        <p className="mb-2 text-xs font-medium text-fd-muted-foreground">
-          {t("suggestionsTitle")}
-        </p>
+        <p className="dx-label mb-2">{t("suggestionsTitle")}</p>
         <ul className="flex flex-col gap-1.5">
           {SUGGESTION_KEYS.map((key) => {
             // Looked up by a plain string: the typed template-literal key

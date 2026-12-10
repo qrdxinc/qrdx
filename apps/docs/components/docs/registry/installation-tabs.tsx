@@ -42,12 +42,12 @@ export function InstallationTabs({ name }: { name: string }) {
   );
 
   return (
-    <Tabs className="not-prose my-6 gap-3" defaultValue="cli">
+    <Tabs className="not-prose dx-seg my-6 gap-0" defaultValue="cli">
       <TabsList>
         <TabsTrigger value="cli">CLI</TabsTrigger>
         <TabsTrigger value="manual">Manual</TabsTrigger>
       </TabsList>
-      <TabsContent className="space-y-3" value="cli">
+      <TabsContent className="space-y-3 pt-4" value="cli">
         <PackageManagerTabs
           className="my-0"
           command={`npx shadcn@latest add ${SHADCN_REGISTRY_NAMESPACE}/${name}`}
