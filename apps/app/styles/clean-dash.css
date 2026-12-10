@@ -34,9 +34,11 @@
   border-bottom: 1px solid var(--hc-line);
   background: var(--hc-bg);
 }
+/* From 768 px <main> scrolls, and a sticky box stops at its padding edge: pull it up by the frame's top padding
+   (AppFrame's md:pt-10) so it pins right under the top bar with nothing showing through above it. */
 @media (min-width: 768px) {
   .qd-bar {
-    top: 0;
+    top: calc(var(--spacing, 0.25rem) * -10);
   }
 }
 .qd-bar > .qd-end {
@@ -1013,7 +1015,10 @@
   transition: revert-layer;
 }
 /* The phone around the preview is a picture of a phone: its own rounded body, notch and side buttons. */
-.qd-pe [class*="aspect-[9/19.5]"] [class*="rounded"] {
+:is(.qx-app, :root:has(.qx-app))
+  .qd-pe
+  [class*="aspect-[9/19.5]"]
+  [class*="rounded"] {
   border-radius: revert-layer;
 }
 

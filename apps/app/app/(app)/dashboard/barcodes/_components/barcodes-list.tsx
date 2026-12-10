@@ -496,15 +496,17 @@ function BarcodeCardItem({
             {card.titled && (
               <>
                 {" · "}
-                <span className="text-foreground font-mono">{card.value}</span>
+                <span className="text-foreground font-mono" title={card.value}>
+                  {card.value}
+                </span>
               </>
             )}
           </p>
-          <p className="qd-tile-m mt-1.5 flex min-w-0 items-center gap-1">
+          <p className="qd-tile-m mt-1.5 flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5">
             {card.folderName && (
               <>
                 <Folder2 aria-hidden className="size-3.5 shrink-0" />
-                <span className="truncate">{card.folderName}</span>
+                <span className="min-w-0 break-words">{card.folderName}</span>
                 <span aria-hidden>·</span>
               </>
             )}
