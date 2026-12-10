@@ -211,6 +211,13 @@ interface EmailCodeSignInProps {
   passkeys?: boolean;
   /** This site can email a code (else only a passkey follows the email). */
   emailCodes?: boolean;
+  /**
+   * The button says "Continue": the email can lead to SSO or a passkey on
+   * this deployment. Decided from what the server offers, so the server
+   * render and the browser agree (whether this browser can use a passkey is
+   * only known after mounting).
+   */
+  continueLabel?: boolean;
   /** Google and GitHub, for the passkey step's "Try another way". */
   otherWays?: OtherWayButton[];
   /** The passkey step's address and part on screen, or null when it isn't showing. */
@@ -238,6 +245,7 @@ export function EmailCodeSignIn({
   onSsoOfferChange,
   passkeys = false,
   emailCodes = true,
+  continueLabel = false,
   otherWays = [],
   onPasskeyStepChange,
 }: EmailCodeSignInProps) {
@@ -651,7 +659,7 @@ export function EmailCodeSignIn({
           variant="outline"
         >
           {/* "Continue" where the email can lead to SSO or a passkey; otherwise it's always a code. */}
-          {sso || passkeys ? (
+          {continueLabel ? (
             <span className="font-medium">{t("continue")}</span>
           ) : (
             <>

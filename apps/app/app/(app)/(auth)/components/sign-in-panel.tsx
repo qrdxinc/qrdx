@@ -400,6 +400,7 @@ export function SignInPanel({
 
       {emailStep && (
         <EmailCodeSignIn
+          continueLabel={passkeysOffered || ssoOffered}
           disabled={busy}
           emailCodes={options.email}
           key={emailFormKey}
