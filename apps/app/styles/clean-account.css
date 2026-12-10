@@ -154,8 +154,7 @@
 /* the close button: a square hairline target in the corner */
 .qx-acct-dialog [data-slot="dialog-close"] {
   top: 12px;
-  inset-inline-end: 12px;
-  right: auto;
+  inset-inline: auto 12px;
   display: grid;
   place-items: center;
   width: 32px;
