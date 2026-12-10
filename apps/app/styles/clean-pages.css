@@ -1,0 +1,26 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by page, as the kit is by part; no two of these rules style the same element */
+/*
+ * The core's own public pages in the clean look (components/sections/
+ * marketing-shell.tsx puts .qx-clean on their root): what the kit
+ * (packages/design-system/styles/clean.css) doesn't cover, and the core's
+ * shared widgets restyled from outside, as the marketing site's
+ * styles/clean-tools.css does, so the files the site and the console
+ * compile from this app don't change. Every rule sits under .qx-clean.
+ */
+
+/* ---------- the frame ---------- */
+
+/* A page that isn't built from the kit's rows (each section a full-width
+   .hc-row with its .hc-in column) sits in one column from the header to the
+   footer, hairline sides and all, as the site's MarketingShell does without
+   `rows`. */
+.qx-clean .qx-page:not(:has(.hc-row)) {
+  width: min(var(--hc-fw), 100% - 48px);
+  margin-inline: auto;
+  border-inline: 1px solid var(--hc-line);
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-page:not(:has(.hc-row)) {
+    width: calc(100% - 20px);
+  }
+}

@@ -2,6 +2,8 @@
 /* The public pages' clean look (their layouts put .qx-clean on the root):
    scoped, so the signed-in app doesn't change. */
 @import "@repo/design-system/styles/clean.css";
+/* The core's own public pages and widgets in that look, under .qx-clean. */
+@import "./clean-pages.css";
 @import "streamdown/styles.css";
 
 @source "../node_modules/streamdown/dist";

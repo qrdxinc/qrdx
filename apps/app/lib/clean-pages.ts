@@ -1,0 +1,36 @@
+import { localeFromSegment } from "@repo/i18n/config";
+
+/**
+ * The public pages this app serves in the clean look (packages/design-system/
+ * styles/clean.css): every page under the marketing layouts, app/[lang]/(home)
+ * and app/(app)/(home) (components/sections/marketing-shell.tsx), by its first
+ * segment. They are light only, like the marketing site they sit beside: the
+ * theme provider forces light on them (app/providers.tsx), so a visitor whose
+ * system is dark doesn't see qrdx.dev's home page light and /ai dark.
+ * tests/lib/clean-pages.test.ts checks every folder of both layouts is here.
+ */
+export const CLEAN_PATHS = [
+  "/affiliates",
+  "/ai",
+  "/community",
+  "/legal",
+  "/mcp",
+  "/report-abuse",
+  "/scan",
+  "/success",
+] as const;
+
+/** "/es/scan" → "/scan": any language prefix. */
+function withoutLanguage(pathname: string): string {
+  const match = /^\/([^/]+)(\/.*)?$/.exec(pathname);
+  return match && localeFromSegment(match[1]) ? (match[2] ?? "/") : pathname;
+}
+
+/** Whether the page at `pathname` is one of the clean public pages. */
+export function isCleanPath(pathname: string | null): boolean {
+  if (!pathname) return false;
+  const path = withoutLanguage(pathname);
+  return CLEAN_PATHS.some(
+    (clean) => path === clean || path.startsWith(`${clean}/`),
+  );
+}

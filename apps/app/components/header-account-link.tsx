@@ -1,7 +1,6 @@
 "use client";
 
 import { authClient } from "@repo/auth/client";
-import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import type { MouseEvent } from "react";
@@ -11,9 +10,6 @@ import { useAuthStore } from "@/store/auth-store";
 
 const SIGN_IN = `/sign-in?next=${encodeURIComponent(DEFAULT_NEXT_PATH)}`;
 const EDITOR = "/playground";
-
-/** The bar's buttons: 32 px, a little tighter than the page's. */
-const BAR_BUTTON = "h-[2rem] px-3.5 text-sm";
 
 /**
  * "Sign in" opens the sign-in dialog and lands on the dashboard; a modified
@@ -40,65 +36,73 @@ function useSignInClick(onNavigate?: () => void) {
 }
 
 /**
- * The bar's actions. Visitors get "Sign in" (from `lg`; phones find it at
- * the end of the menu) and the one primary action, "Create a QR code", which
- * opens the free editor. Signed in, the pair becomes "Dashboard". While the
- * session loads, the visitor pair holds its place invisibly.
+ * "Sign in" or "Dashboard": both sit in the same grid cell, the other kept
+ * invisible, so the button is as wide as the wider label from the first
+ * paint and the swap once the session loads moves nothing around it.
+ */
+function AccountLabel({ signedIn }: { signedIn: boolean }) {
+  const t = useTranslations("nav.account");
+  return (
+    <span className="grid text-center">
+      <span className={cn("col-start-1 row-start-1", signedIn && "invisible")}>
+        {t("signIn")}
+      </span>
+      <span className={cn("col-start-1 row-start-1", !signedIn && "invisible")}>
+        {t("dashboard")}
+      </span>
+    </span>
+  );
+}
+
+/** The account link: the dashboard once signed in, else the sign-in dialog. */
+function AccountLink({
+  className,
+  onNavigate,
+}: {
+  className: string;
+  onNavigate?: () => void;
+}) {
+  const { data: session, isPending } = authClient.useSession();
+  const onSignIn = useSignInClick(onNavigate);
+  const signedIn = Boolean(session?.user);
+  return (
+    <Link
+      href={signedIn ? DEFAULT_NEXT_PATH : SIGN_IN}
+      onClick={signedIn ? onNavigate : onSignIn}
+      // While the session loads, the visitor's label holds its place unseen.
+      aria-hidden={isPending || undefined}
+      tabIndex={isPending ? -1 : undefined}
+      className={cn(className, isPending && "invisible")}
+    >
+      <AccountLabel signedIn={signedIn} />
+    </Link>
+  );
+}
+
+/**
+ * The bar's actions, as the marketing site's header has them (the clean
+ * kit's small square buttons, styles/clean.css .hc-b): "Sign in" (from 721
+ * px; phones find it at the end of the menu), "Dashboard" in its place once
+ * signed in, and the one primary action, "Create a QR code", which opens the
+ * free editor.
  */
 export function HeaderAccountLinks({ className }: { className?: string }) {
   const t = useTranslations("nav.account");
-  const { data: session, isPending } = authClient.useSession();
-  const onSignIn = useSignInClick();
-
-  if (session?.user) {
-    return (
-      <Button asChild className={cn(BAR_BUTTON, className)}>
-        <Link href={DEFAULT_NEXT_PATH}>{t("dashboard")}</Link>
-      </Button>
-    );
-  }
-
   return (
-    <div
-      aria-hidden={isPending || undefined}
-      className={cn(
-        "flex items-center gap-2",
-        isPending && "invisible",
-        className,
-      )}
-    >
-      <Button
-        asChild
-        variant="outline"
-        className={cn(BAR_BUTTON, "hidden shadow-none lg:inline-flex")}
-      >
-        <Link
-          href={SIGN_IN}
-          onClick={onSignIn}
-          tabIndex={isPending ? -1 : undefined}
-        >
-          {t("signIn")}
-        </Link>
-      </Button>
-      {/* Tighter on small phones; under 360 px the menu has it instead. */}
-      <Button
-        asChild
-        className={cn(
-          BAR_BUTTON,
-          "max-[379px]:px-2.5 max-[379px]:text-[13px] max-[359px]:hidden",
-        )}
-      >
-        <Link href={EDITOR} tabIndex={isPending ? -1 : undefined}>
-          {t("create")}
-        </Link>
-      </Button>
+    <div className={cn("flex items-center gap-2", className)}>
+      <AccountLink className="hc-b sec sm" />
+      {/* Under 360 px the menu has it instead. (The kit's buttons are
+          unlayered CSS, so a utility that hides one needs the !.) */}
+      <Link href={EDITOR} className="hc-b pri sm max-[359px]:hidden!">
+        {t("create")}
+      </Link>
     </div>
   );
 }
 
 /**
- * The mobile menu's last row: "Sign in" for visitors (and, on the narrowest
- * phones, the bar's "Create a QR code"); nothing once signed in.
+ * The phone menu's last row: "Sign in" ("Dashboard" once signed in) and, on
+ * the narrowest phones, the bar's "Create a QR code".
  */
 export function HeaderSignInRow({
   className,
@@ -108,22 +112,19 @@ export function HeaderSignInRow({
   onNavigate?: () => void;
 }) {
   const t = useTranslations("nav.account");
-  const { data: session, isPending } = authClient.useSession();
-  const onSignIn = useSignInClick(onNavigate);
-  if (isPending || session?.user) return null;
-
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <Button asChild className="h-11 w-full min-[360px]:hidden">
-        <Link href={EDITOR} onClick={onNavigate}>
-          {t("create")}
-        </Link>
-      </Button>
-      <Button asChild variant="outline" className="h-11 w-full">
-        <Link href={SIGN_IN} onClick={onSignIn}>
-          {t("signIn")}
-        </Link>
-      </Button>
+      <Link
+        href={EDITOR}
+        onClick={onNavigate}
+        className="hc-b pri h-[44px]! w-full min-[360px]:hidden!"
+      >
+        {t("create")}
+      </Link>
+      <AccountLink
+        className="hc-b sec h-[44px]! w-full"
+        onNavigate={onNavigate}
+      />
     </div>
   );
 }

@@ -26,6 +26,7 @@ export async function RootDocument({
   children,
   messages: extra = [],
   locale: given,
+  lightOnly = false,
 }: {
   children: ReactNode;
   /** More catalog paths for client components on every page under this root. */
@@ -36,6 +37,11 @@ export async function RootDocument({
    * pages: lib/i18n/request-locale.ts) is resolved later, by the pages.
    */
   locale?: Locale;
+  /**
+   * Light whatever the visitor's theme: a 404 for an address no page has,
+   * in the clean look like the public pages (lib/clean-pages.ts).
+   */
+  lightOnly?: boolean;
 }) {
   const locale = given ?? (await getLocale());
   const messages = await getMessages({ locale });
@@ -64,6 +70,7 @@ export async function RootDocument({
             {/* Features, pages and integrations this deployment can't offer (ids only), and whether it has the marketing site (without it, the menus leave its pages out). */}
             <Provider
               availability={getPublicAvailability()}
+              lightOnly={lightOnly}
               sitePages={Boolean(env.SITE_ORIGIN)}
             >
               {/* The user menu's Admin link: /admin, or the console's address. */}

@@ -377,6 +377,78 @@ textarea.hc-field {
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
 }
 
+/* A dialog footer whose last button takes the whole row on phones (the cookie settings: Reject all, Accept all,
+   Save choices) keeps that layout at every width: three mono labels don't fit a small dialog's thirds. */
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="dialog-footer"].grid:has(> .col-span-2:last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="dialog-footer"].grid
+  > .col-span-2:last-child {
+  grid-column: 1 / -1;
+}
+
+/* The switch, drawn square (the marketing site's styles/clean-tools.css): the radius rule squares its round track
+   and thumb, which leaves a white square over half a blue track. A hairline track with room round its thumb; off,
+   a white track and a grey thumb at the start; on, a blue track and a white thumb at the end. 36 x 20: 1 px
+   border, 3 px inset, 12 px thumb. */
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="switch"] {
+  width: 36px;
+  height: 20px;
+  padding: 3px;
+  border: 1px solid var(--hc-line2);
+  background-color: var(--hc-bg);
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--t-colour) ease,
+    border-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="switch"][data-state="checked"] {
+  border-color: var(--hc-blue);
+  background-color: var(--hc-blue);
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="switch"]:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="switch"]:active:not(:disabled) {
+  transform: scale(0.97);
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="switch-thumb"] {
+  width: 12px;
+  height: 12px;
+  background-color: var(--hc-dim);
+  translate: 0 0;
+  transition:
+    translate var(--t-colour) var(--ease-in-out),
+    background-color var(--t-colour) ease;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="switch-thumb"][data-state="checked"] {
+  background-color: var(--hc-bg);
+  translate: 16px 0;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [dir="rtl"]
+  [data-slot="switch-thumb"][data-state="checked"],
+:is(.qx-clean, :root:has(.qx-clean))[dir="rtl"]
+  [data-slot="switch-thumb"][data-state="checked"] {
+  translate: -16px 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="switch"][data-state="unchecked"]:hover:not(:disabled) {
+    border-color: var(--hc-dim);
+  }
+}
+
 /* =================== the kit (the marketing site's styles/kit.css) =================== */
 
 .hc-ix {
@@ -563,8 +635,18 @@ button.hc-fc:focus-visible::after {
   position: sticky;
   top: 0;
   z-index: 40;
+}
+/* The glass is a layer of its own: a backdrop-filter on the header itself
+   makes it the containing block of the phone menu's fixed sheet (.hc-sheet),
+   which then opens with no height (seen on the marketing site, 10 Dec). */
+.hc-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--hc-glass);
   backdrop-filter: saturate(1.4) blur(10px);
+  pointer-events: none;
 }
 .hc-top > .hc-in {
   height: 64px;
@@ -1433,8 +1515,13 @@ button.hc-fc:focus-visible::after {
   .hc-nav > button:active,
   .hc-stars:active,
   .hc-menu:active,
-  :is(.qx-clean, :root:has(.qx-clean)) [data-slot="button"]:active {
+  :is(.qx-clean, :root:has(.qx-clean)) [data-slot="button"]:active,
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="switch"]:active:not(:disabled) {
     transform: none;
+  }
+  :is(.qx-clean, :root:has(.qx-clean)) [data-slot="switch-thumb"] {
+    transition: background-color var(--t-colour) ease;
   }
   .hc-b .hc-ix,
   .hc-qs summary .hc-ix {
