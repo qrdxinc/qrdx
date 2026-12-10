@@ -27,7 +27,7 @@ export function SeasonCharacters() {
   const season = useActiveSeason();
   return (
     <>
-      {hasSnow(season) && <Snowfall count={season === "winter" ? 72 : 56} />}
+      {hasSnow(season) && <Snowfall count={season === "winter" ? 84 : 64} />}
       {season === "halloween" && <HalloweenSiteCharacters />}
       {season === "christmas" && <ChristmasCharacters />}
       {season === "new-year" && <NewYearCharacters />}

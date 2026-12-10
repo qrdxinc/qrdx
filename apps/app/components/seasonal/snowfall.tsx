@@ -25,9 +25,9 @@ interface Depth {
 }
 
 const DEPTHS: Depth[] = [
-  { share: 0.5, size: 1, speed: [9, 15], sway: [3, 7], alpha: 0.32 },
-  { share: 0.32, size: 2, speed: [16, 24], sway: [5, 10], alpha: 0.46 },
-  { share: 0.18, size: 3, speed: [24, 34], sway: [7, 14], alpha: 0.6 },
+  { share: 0.5, size: 1, speed: [9, 15], sway: [3, 7], alpha: 0.4 },
+  { share: 0.32, size: 2, speed: [16, 24], sway: [5, 10], alpha: 0.5 },
+  { share: 0.18, size: 3, speed: [24, 34], sway: [7, 14], alpha: 0.62 },
 ];
 
 interface Flake {
@@ -188,11 +188,11 @@ export function Snowfall({ count = 56 }: { count?: number }) {
       // white without changing the text's contrast. White on a dark page.
       const dark = document.documentElement.classList.contains("dark");
       const rgb = dark ? "255 255 255" : "21 93 252";
-      const strength = dark ? 0.75 : 0.62;
+      const strength = dark ? 0.75 : 0.85;
       colors = DEPTHS.map(
         (depth) => `rgb(${rgb} / ${(depth.alpha * strength).toFixed(3)})`,
       );
-      drawFrames(rgb, 0.5 * strength);
+      drawFrames(rgb, 0.62 * strength);
     };
 
     let pointer: { x: number; y: number } | null = null;
