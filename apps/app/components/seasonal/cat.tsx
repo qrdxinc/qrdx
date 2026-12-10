@@ -7,12 +7,9 @@ import styles from "./seasonal.module.css";
 import { Sprite } from "./sprite";
 import { addTick, prefersReducedMotion } from "./ticker";
 
-const RATIO = 512 / 295;
-// The render's eyes, in its own pixels (295×512): iris center and radii.
-const EYES = [
-  { id: "left", cx: 85, cy: 128.5, rx: 17, ry: 16.5 },
-  { id: "right", cx: 179, cy: 127.5, rx: 20, ry: 17.5 },
-];
+// The eyes in the sprite's grid (sprite.tsx): 3×2 pixels each, which the
+// lids cover to blink.
+const LIDS = "M3 4h3v2h-3zM8 4h3v2h-3z";
 
 /** Rects (viewport coordinates) a character must never cover. */
 export type AvoidRects = () => DOMRect[];
@@ -74,8 +71,8 @@ export function SittingCat({
       const ease = Math.min(1, dt * 14);
       eyeX += (targetX - eyeX) * ease;
       eyeY += (targetY - eyeY) * ease;
-      cat.style.setProperty("--px", `${eyeX.toFixed(2)}px`);
-      cat.style.setProperty("--py", `${eyeY.toFixed(2)}px`);
+      cat.style.setProperty("--px", `${Math.round(eyeX)}px`);
+      cat.style.setProperty("--py", `${Math.round(eyeY)}px`);
       if (Math.abs(targetX - eyeX) < 0.05 && Math.abs(targetY - eyeY) < 0.05) {
         stopTick = null;
         return false;
@@ -88,9 +85,10 @@ export function SittingCat({
       const dy = event.clientY - (rect.top + rect.height * 0.25);
       const distance = Math.hypot(dx, dy) || 1;
       const reach = Math.min(1, distance / 140);
-      // Offsets in the render's pixels (the overlay shares its viewBox).
-      targetX = (dx / distance) * 7 * reach;
-      targetY = (dy / distance) * 4 * reach;
+      // In the sprite's pixels: one either way, so the slit pupils stay
+      // inside their eyes.
+      targetX = (dx / distance) * reach;
+      targetY = 0;
       if (!stopTick) stopTick = addTick(tick);
     };
 
@@ -189,71 +187,18 @@ export function SittingCat({
       data-bubble="false"
       style={{ right, width: size }}
     >
-      <span
-        ref={bubbleRef}
-        className={cn(
-          styles.bubble,
-          "rounded-full border bg-background px-2 py-0.5 text-[11px] font-semibold text-foreground shadow-sm",
-        )}
-      >
+      <span ref={bubbleRef} className={styles.bubble}>
         Meow!
       </span>
       <span className={cn(styles.catBody, "block")}>
         <Sprite
           name="cat"
           width={size}
-          height={Math.round(size * RATIO)}
-          className="h-auto w-full dark:drop-shadow-[0_0_10px_rgb(167_139_250/0.2)]"
-        />
-        {/* Eye overlay in the render's own coordinates */}
-        <svg
-          aria-hidden
-          viewBox="0 0 295 512"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          parts={{ p: styles.pupil }}
+          className="h-auto w-full"
         >
-          <defs>
-            <radialGradient id="hw-cat-iris" cx="50%" cy="45%" r="60%">
-              <stop offset="0" stopColor="#F2FF9E" />
-              <stop offset=".55" stopColor="#C2EE2C" />
-              <stop offset="1" stopColor="#7DA60E" />
-            </radialGradient>
-          </defs>
-          {EYES.map((eye) => (
-            <g key={eye.id}>
-              <ellipse
-                cx={eye.cx}
-                cy={eye.cy}
-                rx={eye.rx}
-                ry={eye.ry}
-                fill="url(#hw-cat-iris)"
-              />
-              <g className={styles.pupil}>
-                <ellipse
-                  cx={eye.cx}
-                  cy={eye.cy}
-                  rx={eye.rx * 0.3}
-                  ry={eye.ry * 0.82}
-                  fill="#0A0E04"
-                />
-              </g>
-              <circle
-                cx={eye.cx + eye.rx * 0.32}
-                cy={eye.cy - eye.ry * 0.42}
-                r={3.4}
-                fill="#fff"
-                opacity=".9"
-              />
-              <ellipse
-                className={styles.lid}
-                cx={eye.cx}
-                cy={eye.cy}
-                rx={eye.rx + 2}
-                ry={eye.ry + 2}
-                fill="#16161A"
-              />
-            </g>
-          ))}
-        </svg>
+          <path className={styles.lid} d={LIDS} fill="currentColor" />
+        </Sprite>
       </span>
     </button>
   );

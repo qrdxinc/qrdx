@@ -2,6 +2,7 @@
 
 import { type Anchor, HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
+import { spriteRatio } from "./sprite";
 
 export type { Anchor };
 
@@ -26,10 +27,8 @@ export function SpiderRope({
       label="Spider"
       cue="spider"
       width={width}
-      // The render is 243×512 with its silk to the top edge; the legs start ~34% down.
-      ratio={512 / 243}
-      visible={0.7}
-      className={`${styles.wiggle} drop-shadow-[0_2px_3px_rgb(0_0_0/0.35)] dark:drop-shadow-[0_0_3px_rgb(255_255_255/0.3)]`}
+      ratio={spriteRatio("spider")}
+      className={styles.wiggle}
     />
   );
 }

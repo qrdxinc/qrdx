@@ -16,4 +16,4 @@ export function seasonalCue(name: SoundName) {
  * no button chrome, a focus ring only for keyboard focus.
  */
 export const CHARACTER_BUTTON =
-  "cursor-pointer rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "cursor-pointer rounded-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--hc-blue,var(--ring))]";
