@@ -6,7 +6,11 @@
 // plugin with no real screenshots yet has none: never a mockup.
 
 import { GITHUB_REPO_URL } from "@repo/config";
-import { CHROME_WEB_STORE_URL } from "@repo/integrations/src/catalog/entries/plugins";
+import {
+  CHROME_WEB_STORE_URL,
+  GOOGLE_WORKSPACE_MARKETPLACE_URL,
+  RAYCAST_STORE_URL,
+} from "@repo/integrations/src/catalog/entries/plugins";
 
 const REPO = GITHUB_REPO_URL;
 
@@ -107,7 +111,7 @@ export const PLUGINS: PluginInfo[] = [
     kind: "Raycast extension",
     platforms: ["Raycast for macOS", "Raycast AI"],
     store: "Raycast Store",
-    storeUrl: "https://www.raycast.com/ritesh_bucha/qrdx-raycast",
+    storeUrl: RAYCAST_STORE_URL,
     installUrl: `${REPO}/tree/main/plugins/raycast`,
     sourceUrl: `${REPO}/tree/main/plugins/raycast`,
     shots: [
@@ -159,8 +163,7 @@ export const PLUGINS: PluginInfo[] = [
     kind: "Add-on for Docs, Sheets and Slides",
     platforms: ["Google Docs", "Google Sheets", "Google Slides", "On the web"],
     store: "Google Workspace Marketplace",
-    storeUrl:
-      "https://workspace.google.com/marketplace/app/qrdx_%E2%80%93_qr_code_generator/645635853844",
+    storeUrl: GOOGLE_WORKSPACE_MARKETPLACE_URL,
     installUrl: `${REPO}/tree/main/plugins/google-workspace`,
     sourceUrl: `${REPO}/tree/main/plugins/google-workspace`,
     // Real screenshots come from a test deployment (plugins/google-workspace/
