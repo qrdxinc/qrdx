@@ -24,3 +24,343 @@
     width: calc(100% - 20px);
   }
 }
+
+/* ---------- the parts every page shares (components/clean/parts.tsx) ---------- */
+
+/* The trail above a page's title: "Home / Tools / Scan checker". */
+.qx-clean .qx-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 0 0 26px;
+  font-size: 13.5px;
+  color: var(--hc-dim);
+}
+.qx-clean .qx-crumbs li + li::before {
+  content: "/";
+  margin: 0 10px;
+  color: var(--hc-node);
+}
+.qx-clean .qx-crumbs a {
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+.qx-clean .qx-crumbs [aria-current] {
+  color: var(--hc-ink2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-crumbs a:hover {
+    color: var(--hc-ink);
+  }
+}
+/* the hero's h1 sits under the eyebrow, or straight under the trail */
+.qx-clean .hc-ph .qx-crumbs + h1 {
+  margin-top: 0;
+}
+/* a quieter paragraph under a hero's lede */
+.qx-clean .hc-ph .qx-lede2 {
+  margin-top: 14px;
+  max-width: 65ch;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+/* a hero's facts under its buttons: a tick and a few words each */
+.qx-clean .qx-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 28px;
+  font-size: 13.5px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.qx-clean .qx-facts svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--hc-ink2);
+}
+/* a stage that holds a working tool rather than a screenshot: centred, as wide as the tool wants */
+.qx-clean .qx-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.qx-clean .qx-stage > * {
+  width: 100%;
+}
+
+/* A split: a list at the start, a panel at the end that bleeds to the column's edge; one column on phones. */
+.qx-clean .qx-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.qx-clean .qx-split > :first-child {
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-clean .qx-split-panel {
+  display: flex;
+  align-items: center;
+  padding: 48px var(--hc-px);
+  background: var(--hc-bg2);
+}
+.qx-clean .qx-split-panel > * {
+  width: 100%;
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qx-clean .qx-split > :first-child {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .qx-clean .qx-split-panel {
+    padding: 28px var(--hc-px);
+  }
+}
+/* numbered steps as ruled rows */
+.qx-clean .qx-steps li {
+  display: flex;
+  gap: 18px;
+  padding: 26px var(--hc-px) 28px;
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-clean .qx-steps li:last-child {
+  border-bottom: 0;
+}
+.qx-clean .qx-steps li > span {
+  padding-top: 3px;
+  font: 400 12px / 1 var(--hc-mono);
+  letter-spacing: 0.06em;
+  color: var(--hc-blue);
+  font-variant-numeric: tabular-nums;
+}
+.qx-clean .qx-steps h3 {
+  font: 500 15.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-steps h3 + p {
+  margin-top: 6px;
+}
+.qx-clean .qx-steps p {
+  max-width: 72ch;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+
+/* ---------- code: the core's CodeSnippet (allowlisted) restyled from outside ---------- */
+.qx-clean .qx-snippets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.qx-clean .qx-snippet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-snippet-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.qx-clean .qx-snippets > div,
+.qx-clean .qx-snippet-grid > div {
+  border-color: var(--hc-line2);
+  background: var(--hc-bg);
+}
+.qx-clean .qx-snippets pre {
+  font-family: var(--hc-mono);
+  font-size: 12.5px;
+  color: var(--hc-ink2);
+}
+
+/* ---------- the MCP page (app/[lang]/(home)/mcp) ---------- */
+
+/* the connect box on the stage: a hairline box, no card shadow */
+.qx-clean .qx-stage > [data-slot="card"] {
+  max-width: 960px;
+  border-color: var(--hc-line2);
+  box-shadow: none;
+}
+/* the assistant's window beside the steps (components/mockups/mcp-terminal.tsx, allowlisted) */
+.qx-clean .qx-split-panel figure {
+  border-color: var(--hc-line2);
+  background: var(--hc-bg);
+  box-shadow: none;
+}
+/* the tools: a cell each, the icon, the name, its tool id and whether it needs a key */
+.qx-clean .qx-tool {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px var(--hc-px) 30px;
+  background: var(--hc-bg);
+}
+.qx-clean .qx-tool > .hc-ix {
+  width: 20px;
+  height: 20px;
+  color: var(--hc-ink);
+}
+.qx-clean .qx-tool-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 8px;
+}
+.qx-clean .qx-tool h3 {
+  font: 500 15.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-tool code {
+  font: 400 12px / 1 var(--hc-mono);
+  color: var(--hc-mute);
+}
+.qx-clean .qx-tool p {
+  max-width: 72ch;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+/* a small square tag: a word with a hairline, darker where it asks for something */
+.qx-clean .qx-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--hc-line);
+  font: 400 11px / 1 var(--hc-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hc-mute);
+  white-space: nowrap;
+}
+.qx-clean .qx-tag[data-strong] {
+  border-color: var(--hc-line2);
+  color: var(--hc-ink);
+}
+
+/* ---------- the AI page (app/[lang]/(home)/ai) ---------- */
+
+/* the prompt under the hero's lede, as wide as a comfortable line */
+.qx-clean .qx-ai {
+  display: flex;
+  max-width: 780px;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 36px;
+}
+/* the prompt box: a square hairline box, the kit's blue while it has focus or works */
+.qx-clean .qx-prompt {
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  transition: border-color var(--t-colour) ease;
+}
+.qx-clean .qx-prompt:focus-within,
+.qx-clean .qx-prompt[data-working] {
+  border-color: var(--hc-blue);
+  box-shadow: 0 0 0 1px var(--hc-blue);
+}
+/* a quiet link line with an arrow (the art page, the upgrade) */
+.qx-clean .qx-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--hc-ink2);
+  text-decoration: underline;
+  text-decoration-color: var(--hc-line2);
+  text-underline-offset: 4px;
+  transition:
+    color var(--t-colour) ease,
+    text-decoration-color var(--t-colour) ease;
+}
+.qx-clean .qx-note a:hover {
+  color: var(--hc-ink);
+  text-decoration-color: currentColor;
+}
+.qx-clean .qx-note .hc-ix {
+  width: 15px;
+  height: 15px;
+}
+/* the box's tools and the suggestions are chips, not buttons: Funnel Sans, sentence case */
+.qx-clean .qx-ai [data-slot="button"]:not([data-size^="icon"]) {
+  font-family: var(--hc-sans);
+  font-size: 13.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- the AI art page (app/[lang]/(home)/ai/art) ---------- */
+
+/* a cell's step number where an icon would be */
+.qx-clean .qx-num {
+  display: block;
+  font: 400 12px / 20px var(--hc-mono);
+  letter-spacing: 0.06em;
+  color: var(--hc-blue);
+  font-variant-numeric: tabular-nums;
+}
+/* real results, four to a row (two on phones), in cells that share their hairlines */
+.qx-clean .qx-art-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--hc-line);
+}
+.qx-clean .qx-art-grid > li {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 24px 28px;
+  background: var(--hc-bg);
+}
+.qx-clean .qx-art-pic {
+  position: relative;
+  border: 1px solid var(--hc-line);
+}
+.qx-clean .qx-art-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.qx-clean .qx-art-pic .qx-tag {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  background: var(--hc-bg);
+}
+.qx-clean .qx-art-grid p {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-art-grid > li {
+    padding: 16px 14px 20px;
+  }
+}

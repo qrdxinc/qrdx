@@ -148,7 +148,8 @@ g.main:has(> g.plot) > rect {
  */
 @media (display-mode: standalone) {
   main[data-scanner-app] > :not([data-scanner-tool]),
-  main[data-scanner-app] ~ * {
+  main[data-scanner-app] ~ *,
+  .qx-page:has(> main[data-scanner-app]) ~ * {
     display: none;
   }
 }

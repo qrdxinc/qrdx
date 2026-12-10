@@ -262,6 +262,47 @@
 }
 :is(.qx-clean, :root:has(.qx-clean)) [data-slot="button"]:active {
   transform: scale(0.97);
+  /* its own active:scale-95 would compound with this press */
+  scale: none;
+}
+/* The kit's two kinds and sizes: blue fill, or white with a hairline that darkens on hover; 40 px, 36 small. */
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="button"]:is([data-size="default"], [data-size="lg"]) {
+  height: 40px;
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-slot="button"][data-size="sm"] {
+  height: 36px;
+  font-size: 11.5px;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="button"][data-variant="default"] {
+  border-color: transparent;
+  background-color: var(--hc-blue);
+  color: #fff;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-slot="button"]:is(
+    [data-variant="outline"],
+    [data-variant="secondary"]
+  ) {
+  border: 1px solid var(--hc-line2);
+  background-color: var(--hc-bg);
+  color: var(--hc-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="button"][data-variant="default"]:hover {
+    background-color: var(--hc-blue-h);
+  }
+  :is(.qx-clean, :root:has(.qx-clean))
+    [data-slot="button"]:is(
+      [data-variant="outline"],
+      [data-variant="secondary"]
+    ):hover {
+    border-color: var(--hc-ink2);
+    background-color: var(--hc-bg);
+    color: var(--hc-ink);
+  }
 }
 
 /* Fields: square, a hairline, Funnel Sans; on touch screens 16 px, or the phone zooms in and stays zoomed. */
@@ -1466,6 +1507,44 @@ button.hc-fc:focus-visible::after {
   }
   .hc-text {
     padding: 36px var(--hc-px) 48px;
+  }
+}
+
+/* Rows of three and two cells on smaller screens. The kit's .c3 and .c2 outrank its media rules above, so they
+   kept three or two columns on phones, with the two-column hairlines drawn over three: three stay three to
+   721 px, and every row of cells is one column on phones, one hairline between cells. (The marketing site's
+   kit.css has the same rules.) */
+@media (max-width: 1100px) {
+  .hc-cells > .hc-cell.hc-cell:nth-child(n) {
+    border-top: 0;
+  }
+  .hc-cells.c3 > .hc-cell:nth-child(n) {
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--hc-line);
+  }
+  .hc-cells.c3 > .hc-cell:nth-child(3n),
+  .hc-cells.c3 > .hc-cell:last-child {
+    border-inline-end: 0;
+  }
+  .hc-cells.c3 > .hc-cell:nth-child(n + 4) {
+    border-top: 1px solid var(--hc-line);
+  }
+}
+@media (max-width: 720px) {
+  .hc-cells.c3,
+  .hc-cells.c2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hc-cells > .hc-cell.hc-cell:nth-child(n) {
+    border-top: 0;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .hc-cells > .hc-cell.hc-cell:last-child {
+    border-bottom: 0;
+  }
+  .hc-cells.c2 > .hc-cell:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 

@@ -36,6 +36,7 @@ import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useContentText } from "@/components/i18n/content-text";
+import { ruledGridClass } from "@/components/sections/tools/cards";
 import {
   CHATGPT_CONNECTORS_URL,
   chatgptChatUrl,
@@ -256,44 +257,17 @@ type Brand =
   | "codex";
 
 /**
- * Brand colours for the one-click buttons only (the rest of the page stays
- * neutral). Text colours pass 4.5:1 on each fill, light and dark.
+ * The clients' marks for the one-click buttons, which are the clean look's
+ * one blue like every primary action (the mark says which app it opens).
  */
-const BRANDS: Record<Brand, { className: string; logo: string }> = {
-  claude: {
-    // Claude coral with Anthropic's near-black text (white fails contrast).
-    className:
-      "bg-[#D97757] text-[#141413] hover:bg-[#D97757] dark:text-[#141413]",
-    logo: "/integrations/claude.svg",
-  },
-  chatgpt: {
-    className:
-      "bg-black text-white hover:bg-black dark:bg-white dark:text-black dark:hover:bg-white",
-    logo: "/integrations/chatgpt.svg",
-  },
-  cursor: {
-    className:
-      "bg-black text-white hover:bg-black dark:bg-white dark:text-black dark:hover:bg-white",
-    logo: "/integrations/cursor.svg",
-  },
-  vscode: {
-    className: "bg-[#007ACC] text-white hover:bg-[#007ACC] dark:text-white",
-    logo: "/integrations/vscode.svg",
-  },
-  windsurf: {
-    className:
-      "bg-[#0B100F] text-white hover:bg-[#0B100F] dark:bg-white dark:text-[#0B100F] dark:hover:bg-white",
-    logo: "/integrations/windsurf.svg",
-  },
-  gemini: {
-    className: "bg-[#1A73E8] text-white hover:bg-[#1A73E8] dark:text-white",
-    logo: "/integrations/gemini.svg",
-  },
-  codex: {
-    className:
-      "bg-black text-white hover:bg-black dark:bg-white dark:text-black dark:hover:bg-white",
-    logo: "/integrations/codex.svg",
-  },
+const BRANDS: Record<Brand, { logo: string }> = {
+  claude: { logo: "/integrations/claude.svg" },
+  chatgpt: { logo: "/integrations/chatgpt.svg" },
+  cursor: { logo: "/integrations/cursor.svg" },
+  vscode: { logo: "/integrations/vscode.svg" },
+  windsurf: { logo: "/integrations/windsurf.svg" },
+  gemini: { logo: "/integrations/gemini.svg" },
+  codex: { logo: "/integrations/codex.svg" },
 };
 
 /** The brand's logo file drawn in the button's text colour. */
@@ -308,12 +282,9 @@ function BrandMark({ logo }: { logo: string }) {
   );
 }
 
-const brandMotion =
-  "shadow-none transition-[filter,transform] duration-200 ease-[cubic-bezier(.32,.72,0,1)] hover:-translate-y-px hover:brightness-110 active:translate-y-0 active:brightness-95 dark:hover:brightness-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
-
 /**
- * The core Button in a client's brand colours: a link (`href`) or an action
- * (`onClick`), with the client's logo mark and an optional extra glyph.
+ * The core Button with a client's logo mark: a link (`href`) or an action
+ * (`onClick`), with an optional extra glyph.
  */
 function BrandConnectButton({
   brand,
@@ -330,7 +301,7 @@ function BrandConnectButton({
   glyph?: ReactNode;
   children: ReactNode;
 }) {
-  const { className, logo } = BRANDS[brand];
+  const { logo } = BRANDS[brand];
   const handleClick = () => {
     track("mcp_connect_clicked", { client: brand });
     onClick?.();
@@ -346,7 +317,7 @@ function BrandConnectButton({
 
   if (href) {
     return (
-      <Button asChild className={cn(className, brandMotion)}>
+      <Button asChild>
         <a
           href={href}
           onClick={handleClick}
@@ -358,11 +329,7 @@ function BrandConnectButton({
     );
   }
   return (
-    <Button
-      type="button"
-      onClick={handleClick}
-      className={cn(className, brandMotion)}
-    >
+    <Button type="button" onClick={handleClick}>
       {content}
     </Button>
   );
@@ -1043,7 +1010,7 @@ export function McpPromptGalleryView({
         : null;
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={ruledGridClass(MCP_PROMPTS.length)}>
       {MCP_PROMPTS.map((item) => {
         const title = tc(item.title);
         const prompt = tc(item.prompt);
@@ -1051,46 +1018,42 @@ export function McpPromptGalleryView({
         // indentation carried into the text that's copied or sent.
         const full = `${prompt}\n\n${connectHint(tab, url, pageUrl, t)}`;
         return (
-          <li key={item.title} className="min-w-0">
-            <Card className="h-full gap-4 p-5">
-              <div className="flex items-center gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg border bg-muted/40">
-                  <item.icon
-                    aria-hidden
-                    className="size-4 text-foreground/80"
-                  />
-                </span>
-                <h3 className="font-medium text-foreground">{title}</h3>
-              </div>
-              <p className="flex-1 text-sm leading-relaxed text-muted-foreground text-pretty">
-                {t("quoted", { prompt })}
-              </p>
-              <div className="flex flex-wrap items-center gap-2">
-                {tryIn && (
-                  <Button asChild size="sm" variant="secondary">
-                    <a
-                      href={tryIn.build(full)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {t("tryIn", { app: tryIn.name })}
-                      <ArrowRight
-                        aria-hidden
-                        className="size-3.5 rtl:-scale-x-100"
-                      />
-                    </a>
-                  </Button>
-                )}
-                <CopyButton
-                  text={full}
-                  label={t("promptLabel", { title })}
-                  message={t("promptCopied")}
-                  variant={tryIn ? "ghost" : "secondary"}
-                >
-                  {t("copyPrompt")}
-                </CopyButton>
-              </div>
-            </Card>
+          <li
+            key={item.title}
+            className="flex min-w-0 flex-col gap-4 bg-background px-6 pt-6 pb-7 md:px-8"
+          >
+            <item.icon aria-hidden className="size-5 text-foreground" />
+            <h3 className="font-sans text-[15.5px] leading-[22px] font-medium text-foreground">
+              {title}
+            </h3>
+            <p className="flex-1 text-[14.5px] leading-[22px] text-muted-foreground text-pretty">
+              {t("quoted", { prompt })}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              {tryIn && (
+                <Button asChild size="sm" variant="secondary">
+                  <a
+                    href={tryIn.build(full)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("tryIn", { app: tryIn.name })}
+                    <ArrowRight
+                      aria-hidden
+                      className="size-3.5 rtl:-scale-x-100"
+                    />
+                  </a>
+                </Button>
+              )}
+              <CopyButton
+                text={full}
+                label={t("promptLabel", { title })}
+                message={t("promptCopied")}
+                variant={tryIn ? "ghost" : "secondary"}
+              >
+                {t("copyPrompt")}
+              </CopyButton>
+            </div>
           </li>
         );
       })}
