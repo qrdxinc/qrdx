@@ -32,7 +32,14 @@ import { organizationSchema } from "@/lib/seo-schema";
  * the other public pages, in English. It starts the count the community
  * pages' numbered strips (section-strip.tsx) number themselves with.
  */
-export function MarketingShell({ children }: { children: ReactNode }) {
+export function MarketingShell({
+  children,
+  closing = true,
+}: {
+  children: ReactNode;
+  /** The closing row; the 404 goes without it, as the site's does. */
+  closing?: boolean;
+}) {
   return (
     <div
       className={cn(
@@ -44,7 +51,7 @@ export function MarketingShell({ children }: { children: ReactNode }) {
       <SeasonalLayer />
       <Navbar />
       <div className="qx-page flex flex-1 flex-col">{children}</div>
-      <CTASection />
+      {closing && <CTASection />}
       <FooterSection />
       {/* Last: the characters are buttons, after the page in tab order. */}
       <SeasonCharacters />

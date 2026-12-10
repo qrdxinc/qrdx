@@ -151,7 +151,7 @@ export function SectionHead({
   inner,
 }: {
   id: string;
-  eyebrow: ReactNode;
+  eyebrow?: ReactNode;
   title: ReactNode;
   titleRest?: ReactNode;
   sub?: ReactNode;
@@ -162,7 +162,7 @@ export function SectionHead({
 }) {
   return (
     <Row inner={cn("hc-head", inner)}>
-      <Eyebrow>{eyebrow}</Eyebrow>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 id={id}>
         {title}
         {titleRest ? (

@@ -364,3 +364,193 @@
     padding: 16px 14px 20px;
   }
 }
+
+/* ---------- a form beside its notes (app/(app)/(home)/report-abuse, affiliates) ---------- */
+.qx-clean .qx-split-form {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.qx-clean .qx-form-cell {
+  padding: 40px var(--hc-px) 48px;
+}
+.qx-clean .qx-form-cell form {
+  max-width: 640px;
+}
+.qx-clean .qx-aside {
+  background: var(--hc-bg2);
+}
+.qx-clean .qx-aside > section {
+  padding: 32px var(--hc-px) 34px;
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-clean .qx-aside > section:last-child {
+  border-bottom: 0;
+}
+.qx-clean .qx-aside h2 {
+  font: 500 15.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-aside :is(p, ul) {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 23px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qx-clean .qx-aside ul {
+  padding-inline-start: 18px;
+  list-style: square;
+}
+.qx-clean .qx-aside li + li {
+  margin-top: 6px;
+}
+/* the affiliate terms as ruled rows: the term at the start, what it means after it */
+.qx-clean .qx-terms > div {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 6px 32px;
+  padding: 22px var(--hc-px) 24px;
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-clean .qx-terms > div:last-child {
+  border-bottom: 0;
+}
+.qx-clean .qx-terms dt {
+  font: 500 15px / 23px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-terms dd {
+  max-width: 65ch;
+  font-size: 14.5px;
+  line-height: 23px;
+  color: var(--hc-mute);
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-terms > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* running paragraphs in a row */
+.qx-clean .qx-prose > p + p {
+  margin-top: 14px;
+}
+
+/* ---------- after checkout (app/(app)/(home)/success) ---------- */
+.qx-clean .qx-outcome h1 {
+  margin-top: 0;
+}
+/* a cell that is a link: its title with an arrow, a quiet fill on hover, the press on its content */
+.qx-clean .qx-cell-link {
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-colour) ease;
+}
+.qx-clean .qx-cell-link h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font: 500 15.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-cell-link h2 .hc-ix {
+  width: 14px;
+  height: 14px;
+  color: var(--hc-dim);
+  transition: transform var(--t-state) var(--ease-out);
+}
+.qx-clean .qx-cell-link:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cell-link:hover {
+    background: var(--hc-bg2);
+  }
+  .qx-clean .qx-cell-link:hover h2 .hc-ix {
+    transform: translateX(2px);
+  }
+}
+[dir="rtl"] .qx-clean .qx-cell-link h2 .hc-ix {
+  scale: -1 1;
+}
+
+/* ---------- the legal pages without the site (app/(app)/(home)/legal) ---------- */
+.qx-clean .qx-legal-head {
+  padding-top: 56px;
+  padding-bottom: 44px;
+}
+.qx-clean .qx-legal-head h1 {
+  font-size: 44px;
+  line-height: 50px;
+  letter-spacing: -1px;
+}
+.qx-clean .qx-legal-date {
+  margin-top: 18px;
+  font: 400 11.5px / 1.5 var(--hc-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-legal-head h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+/* ---------- the 404 (components/not-found-screen.tsx), as the site's clean 404 ---------- */
+.qx-clean .qx-nf {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+}
+.qx-clean .qx-nf-code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 56px var(--hc-px);
+  border-inline-end: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.qx-clean .qx-nf-code .hc-fc {
+  display: block;
+  padding: 14px;
+  border: 1px solid var(--hc-line);
+  background: #fff;
+}
+.qx-clean .qx-nf-code .hc-fc::after {
+  inset: -14px;
+}
+.qx-clean .qx-nf-code svg {
+  display: block;
+  width: 260px;
+  height: 260px;
+}
+.qx-clean .qx-nf-code p {
+  font: 400 11.5px / 1 var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qx-clean .qx-nf-text .hc-lede {
+  margin-top: 18px;
+}
+.qx-clean .qx-nf-text .hc-btns {
+  margin-top: 28px;
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-nf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qx-clean .qx-nf-code {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-nf-code svg {
+    width: 220px;
+    height: 220px;
+  }
+}

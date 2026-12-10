@@ -46,12 +46,12 @@ export function ReportForm({
     return (
       <div
         aria-live="polite"
-        className="bg-card flex flex-col items-center gap-3 rounded-xl border p-8 text-center"
+        className="flex flex-col items-start gap-3 py-4"
       >
         <TickCircle
           aria-hidden
           variant="Bulk"
-          className="size-8 text-emerald-600 dark:text-emerald-400"
+          className="size-8 text-[var(--hc-ok)]"
         />
         <h2 className="text-xl font-semibold">Thanks, we got your report</h2>
         <p className="text-muted-foreground max-w-md text-sm">
@@ -70,7 +70,7 @@ export function ReportForm({
   return (
     <form
       action={formAction}
-      className="bg-card space-y-5 rounded-xl border p-6"
+      className="space-y-5"
     >
       <div className="space-y-2">
         <Label htmlFor="report-url">QR code link</Label>

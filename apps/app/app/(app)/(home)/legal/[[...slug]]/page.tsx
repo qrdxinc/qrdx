@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { SectionStrip } from "@/components/sections/section-strip";
-import { FRAME_LABEL, PAGE_TITLE } from "@/components/sections/type-scale";
+import { Eyebrow, Row } from "@/components/clean/parts";
 import { getLegalPageImage, legalSource } from "@/lib/content-source";
 import { isPathAvailable } from "@/lib/feature-availability";
 import { createMetadata } from "@/lib/metadata";
@@ -38,13 +37,13 @@ export default async function LegalPage(
 
   return (
     <main className="flex w-full flex-col">
-      <SectionStrip band={false} label={t("label")} />
-      {/* The legal pages and the one open, rail to rail, one hairline between. */}
-      <div className="mx-6 grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+      {/* The legal pages and the one open, in the page's column, one hairline
+          between. */}
+      <Row inner="grid lg:grid-cols-[16rem_minmax(0,1fr)]">
         {/* Sibling legal pages, so a reader is never at a dead end. */}
         <nav
           aria-label={t("label")}
-          className="border-b lg:sticky lg:top-[56px] lg:self-start lg:border-b-0"
+          className="border-b lg:sticky lg:top-[var(--header-height)] lg:self-start lg:border-b-0"
         >
           <ul className="flex overflow-x-auto lg:flex-col lg:overflow-visible">
             {pages.map((item) => {
@@ -68,11 +67,10 @@ export default async function LegalPage(
         </nav>
 
         <article className="min-w-0 lg:border-s">
-          <header className="flex flex-col gap-4 border-b px-4 pt-8 pb-8 md:px-8 md:pt-14">
-            <h1 className={cn(PAGE_TITLE, "text-secondary-foreground")}>
-              {page.data.title}
-            </h1>
-            <p className={cn(FRAME_LABEL, "text-muted-foreground")}>
+          <header className="hc-ph qx-legal-head border-b">
+            <Eyebrow>{t("label")}</Eyebrow>
+            <h1>{page.data.title}</h1>
+            <p className="qx-legal-date">
               {t("lastUpdated")}{" "}
               <time dateTime={lastUpdated}>
                 {new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString(
@@ -88,11 +86,11 @@ export default async function LegalPage(
             </p>
           </header>
 
-          <div className="prose prose-neutral dark:prose-invert max-w-3xl px-4 py-10 md:px-8 md:py-14">
+          <div className="prose prose-neutral max-w-3xl px-[var(--hc-px)] py-10 md:py-14">
             <Mdx components={getMDXComponents()} />
           </div>
         </article>
-      </div>
+      </Row>
     </main>
   );
 }
