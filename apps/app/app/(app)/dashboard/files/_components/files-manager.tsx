@@ -31,7 +31,6 @@ import {
   TabsList,
   TabsTrigger,
 } from "@repo/design-system/components/ui/tabs";
-import { cn } from "@repo/design-system/lib/utils";
 import {
   Copy,
   ExportSquare as ExternalLink,
@@ -151,10 +150,9 @@ function StorageSection({
       {quota !== null && (
         <Progress
           aria-label={t("storageUsed")}
-          className={cn(
-            "qd-meter",
-            over && "[&>[data-slot=progress-indicator]]:bg-destructive",
-          )}
+          className="qd-meter"
+          // Over the plan's storage: the meter turns the destructive colour.
+          data-over={over || undefined}
           value={percent}
         />
       )}

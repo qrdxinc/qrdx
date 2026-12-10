@@ -707,6 +707,9 @@
   border-radius: 0;
   background: var(--hc-blue);
 }
+.qd-meter[data-over] [data-slot="progress-indicator"] {
+  background: var(--hc-bad);
+}
 /* The drop zone: a dashed hairline inset in its cell; blue while a file is over it. */
 .qd-drop {
   min-height: 200px;
