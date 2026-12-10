@@ -59,8 +59,8 @@ export const MAX_NEW_ENTRIES = 5;
 export const USERNAME = "QRdx";
 /** apps/app/public/logo.png: the mark on white, 512×512. */
 export const AVATAR_URL = `${SITE}/logo.png`;
-/** BRAND_BLUE (#0051ff, packages/config/brand.ts) as Discord's number. */
-export const COLOR = 0x00_51_ff;
+/** BRAND_BLUE (#155dfc, packages/config/brand.ts) as Discord's number. */
+export const COLOR = 0x15_5d_fc;
 
 /** Each channel and the secret that holds its webhook URL. */
 export const CHANNELS = {

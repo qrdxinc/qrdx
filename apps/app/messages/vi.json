@@ -8473,6 +8473,7 @@
           "save": "Lưu",
           "deleteName": "Xóa {name}?",
           "deleteTheme": "Xóa chủ đề",
+          "deleteThemePersonal": "Các mã QR bạn đã tạo bằng chủ đề này vẫn giữ nguyên giao diện. Thao tác này chỉ xóa chủ đề đã lưu.",
           "deleteThemeTeam": "Các mã QR bạn đã tạo bằng chủ đề này vẫn giữ nguyên diện mạo. Thao tác này chỉ xóa chủ đề đã lưu đối với mọi người trong không gian làm việc này.",
           "updateTheTagsForName": "Cập nhật thẻ cho \"{name}\".",
           "saveTags": "Lưu thẻ",

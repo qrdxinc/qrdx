@@ -8473,6 +8473,7 @@
           "save": "保存",
           "deleteName": "{name}を削除しますか？",
           "deleteTheme": "テーマを削除",
+          "deleteThemePersonal": "このテーマですでに作成したQRコードの見た目は変わりません。削除されるのは保存済みのテーマのみです。",
           "deleteThemeTeam": "このテーマで作成済みのQRコードは見た目が変わりません。このワークスペースの全員から、保存済みのテーマが削除されるだけです。",
           "updateTheTagsForName": "「{name}」のタグを更新します。",
           "saveTags": "タグを保存",

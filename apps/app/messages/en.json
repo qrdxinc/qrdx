@@ -8873,6 +8873,7 @@
           "save": "Save",
           "deleteName": "Delete {name}?",
           "deleteTheme": "Delete theme",
+          "deleteThemePersonal": "QR codes you already made with this theme keep their look. This only removes the saved theme.",
           "deleteThemeTeam": "QR codes you already made with this theme keep their look. This only removes the saved theme for everyone in this workspace.",
           "updateTheTagsForName": "Update the tags for \"{name}\".",
           "saveTags": "Save tags",

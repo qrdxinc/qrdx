@@ -8473,6 +8473,7 @@
           "save": "Guardar",
           "deleteName": "¿Eliminar {name}?",
           "deleteTheme": "Eliminar tema",
+          "deleteThemePersonal": "Los códigos QR que ya creaste con este tema conservan su aspecto. Esto solo elimina el tema guardado.",
           "deleteThemeTeam": "Los códigos QR que ya creaste con este tema conservan su aspecto. Esto solo elimina el tema guardado para todos los miembros de este espacio de trabajo.",
           "updateTheTagsForName": "Actualiza las etiquetas de “{name}”.",
           "saveTags": "Guardar etiquetas",

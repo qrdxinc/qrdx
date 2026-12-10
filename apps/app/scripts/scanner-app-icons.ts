@@ -7,6 +7,7 @@
 // mark or the brand colour changes, and commit the PNGs.
 import { mkdirSync } from "node:fs";
 import path from "node:path";
+import { BRAND_BLUE } from "@repo/config";
 import { LOGO_MARK_PATH } from "@repo/design-system/components/brand/brand-marks";
 import { Camera, GalleryExport } from "iconsax-reactjs";
 import { createElement } from "react";
@@ -14,7 +15,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import sharp from "sharp";
 
 const OUT = path.join(__dirname, "../public/app-icons/scanner");
-const BLUE = "#0051ff";
+const BLUE = BRAND_BLUE;
 const WHITE = "#ffffff";
 
 /** The mark (a 256 box) centred on a square canvas, `scale` of its width. */
