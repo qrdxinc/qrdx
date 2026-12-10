@@ -23,6 +23,7 @@ const NoQueryAdapter = createAdapterProvider(() => ({
 }));
 
 const ignoreChange = () => undefined;
+const ignoreOpen = () => undefined;
 
 /**
  * The editor as it first looks, for the page's server HTML: the real top
@@ -60,7 +61,12 @@ export function EditorSnapshot({
               <ControlRail />
             </div>
             <div className="qx-pg-canvas-col md:order-3 md:flex-[70_1_0px]">
-              <QRPreviewPanel sampleSrc={sampleSrc} still style={styles} />
+              <QRPreviewPanel
+                onOpenContent={ignoreOpen}
+                sampleSrc={sampleSrc}
+                still
+                style={styles}
+              />
             </div>
             <div
               aria-hidden

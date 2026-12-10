@@ -43,3 +43,9 @@ export function usePane() {
 
   return { pane, go, aiAvailable, focusSection };
 }
+
+/** Opens the Content pane: the canvas's first row (components/qr-preview-panel.tsx). */
+export function useOpenContent() {
+  const { go } = usePane();
+  return () => go("content");
+}

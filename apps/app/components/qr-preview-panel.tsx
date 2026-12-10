@@ -10,7 +10,6 @@ import { lazy, useRef, useState } from "react";
 import { getTypeIcon } from "@/components/editor/content-type-icons";
 import { TypeMark } from "@/components/editor/type-mark";
 import { useContentText } from "@/components/i18n/content-text";
-import { usePane } from "@/components/playground/use-pane";
 import { editorCodeProps } from "@/lib/qr-design/props";
 import { useQREditorStore } from "@/store/editor-store";
 import { CONTENT_TYPES_METADATA } from "@/types/qr-content";
@@ -36,6 +35,11 @@ interface QRPreviewPanelProps {
    * Only for the default look, which the file shows.
    */
   sampleSrc?: string;
+  /**
+   * The canvas's first row, what the code opens, leads back to the Content
+   * pane through this (the playground's editor passes it).
+   */
+  onOpenContent?: () => void;
 }
 
 const QRCode = lazy(() =>
@@ -81,16 +85,15 @@ function SampleLabel({ className }: { className?: string }) {
  * The canvas's first cell: what the code opens (its type and the content,
  * or the sample's hint), a way back to the Content pane.
  */
-function ContentChip() {
+function ContentChip({ onOpen }: { onOpen: () => void }) {
   const tc = useContentText();
   const t = useTranslations("editor.qrPreviewPanel");
   const contentType = useQREditorStore((state) => state.contentType);
   const value = useQREditorStore((state) => state.value);
-  const { go } = usePane();
   const type = CONTENT_TYPES_METADATA.find((item) => item.type === contentType);
   const shown = value.trim();
   return (
-    <button className="qx-pg-chip" onClick={() => go("content")} type="button">
+    <button className="qx-pg-chip" onClick={onOpen} type="button">
       <TypeMark
         className="qx-pg-chip-mark"
         fallbackIcon={getTypeIcon(type?.icon)}
@@ -150,6 +153,7 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
   style,
   still,
   sampleSrc,
+  onOpenContent,
 }) => {
   const storedValue = useQREditorStore((state) => state.value);
   const hasContent = storedValue.trim().length > 0;
@@ -167,9 +171,11 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
 
   return (
     <div className="qx-pg-canvas">
-      <div className="qx-pg-ctop">
-        <ContentChip />
-      </div>
+      {onOpenContent && (
+        <div className="qx-pg-ctop">
+          <ContentChip onOpen={onOpenContent} />
+        </div>
+      )}
       {/* The stage: the code, with the parts' editors over it */}
       <div className="qx-pg-stage" ref={rootRef}>
         {/* Room round the code for the four-corner mark; the seasonal style

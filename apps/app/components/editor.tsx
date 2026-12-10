@@ -31,6 +31,7 @@ import { CommunitySheet } from "./editor/community-sheet";
 import { useCommunitySheetStore } from "./editor/community-sheet-store";
 import { EditorSnapshot } from "./editor/editor-snapshot";
 import { PhotoScanDialog } from "./editor/photo-scan-dialog";
+import { useOpenContent } from "./playground/use-pane";
 import ThemeControlPanel, { ControlRail } from "./qr-control-panel";
 import QRPreviewPanel from "./qr-preview-panel";
 import { ServerSnapshot } from "./server-snapshot";
@@ -121,6 +122,7 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   const isMobile = useIsMobile();
   const communityOpen = useCommunitySheetStore((state) => state.open);
   const isMounted = useMounted();
+  const openContent = useOpenContent();
 
   const themeState = useQREditorStore((state) => state.themeState);
   const setThemeState = useQREditorStore((state) => state.setThemeState);
@@ -201,7 +203,7 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
         <div className="qx-pg-app" data-layout="mobile">
           <ActionBar layout="mobile" />
           <div className="qx-pg-canvas-col">
-            <QRPreviewPanel style={styles} />
+            <QRPreviewPanel onOpenContent={openContent} style={styles} />
             <AIWorkingGlow />
             <TrackQrGenerated />
           </div>
@@ -247,7 +249,7 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
                     communityOpen && "pe-[25rem]",
                   )}
                 >
-                  <QRPreviewPanel style={styles} />
+                  <QRPreviewPanel onOpenContent={openContent} style={styles} />
                   <AIWorkingGlow />
                   <TrackQrGenerated />
                 </div>

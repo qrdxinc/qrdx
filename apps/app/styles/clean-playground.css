@@ -115,7 +115,14 @@
   align-items: stretch;
 }
 /* Each button a full-height cell with a hairline after it */
-:is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top [data-slot="button"] {
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  ) {
   height: var(--pg-bar);
   min-width: var(--pg-bar);
   padding: 0 18px;
@@ -127,18 +134,46 @@
 }
 :is(.qx-clean, :root:has(.qx-clean))
   .qx-pg-top
-  [data-slot="button"][data-size^="icon"] {
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-size^="icon"] {
   width: var(--pg-bar);
   padding: 0;
 }
-.qx-pg-root .qx-pg-top [data-slot="button"] span {
+.qx-pg-root
+  .qx-pg-top
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  )
+  span {
   font-size: inherit;
 }
-.qx-pg-root .qx-pg-top [data-slot="button"] svg {
+.qx-pg-root
+  .qx-pg-top
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  )
+  svg {
   width: 18px;
   height: 18px;
 }
-:is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top [data-slot="button"]:disabled {
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  ):disabled {
   opacity: 1;
   color: var(--hc-dim);
 }
@@ -155,11 +190,23 @@
 }
 :is(.qx-clean, :root:has(.qx-clean))
   .qx-pg-top
-  [data-slot="button"]:focus-visible {
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  ):focus-visible {
   box-shadow: inset 0 0 0 2px var(--hc-blue);
 }
 /* Download: the one blue block, last */
-:is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top [data-slot="button"].qx-pg-dl {
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  ).qx-pg-dl {
   min-width: 168px;
   padding: 0 24px;
   border-inline-end: 0;
@@ -168,7 +215,12 @@
 }
 :is(.qx-clean, :root:has(.qx-clean))
   .qx-pg-top
-  [data-slot="button"].qx-pg-dl:disabled {
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  ).qx-pg-dl:disabled {
   background: var(--hc-bg3);
   color: var(--hc-dim);
 }
@@ -183,7 +235,12 @@
 /* Get Pro: a quiet cell, its diamond in the blue */
 :is(.qx-clean, :root:has(.qx-clean))
   .qx-pg-top
-  [data-slot="button"].qx-pg-pro
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  ).qx-pg-pro
   svg {
   color: var(--hc-blue);
 }
@@ -199,7 +256,12 @@
 @media (min-width: 768px) and (max-width: 1179px) {
   .qx-pg-root
     .qx-pg-top-main
-    [data-slot="button"]
+    :is(
+      [data-slot="button"],
+      [data-slot="dropdown-menu-trigger"],
+      [data-slot="drawer-trigger"],
+      [data-slot="popover-trigger"]
+    )
     > span:not([class*="size-"]) {
     position: absolute;
     width: 1px;
@@ -208,7 +270,14 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  :is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top-main [data-slot="button"] {
+  :is(.qx-clean, :root:has(.qx-clean))
+    .qx-pg-top-main
+    :is(
+      [data-slot="button"],
+      [data-slot="dropdown-menu-trigger"],
+      [data-slot="drawer-trigger"],
+      [data-slot="popover-trigger"]
+    ) {
     padding: 0;
     width: var(--pg-bar);
   }
@@ -693,7 +762,14 @@
 .qx-pg-root .qx-pg-bottom > :last-child {
   flex: 1;
 }
-:is(.qx-clean, :root:has(.qx-clean)) .qx-pg-bottom [data-slot="button"] {
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-bottom
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  ) {
   height: 56px;
   padding: 0 20px;
   border: 0;
@@ -701,7 +777,15 @@
   background: var(--hc-bg);
   color: var(--hc-ink);
 }
-.qx-pg-root .qx-pg-bottom [data-slot="button"] span {
+.qx-pg-root
+  .qx-pg-bottom
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="drawer-trigger"],
+    [data-slot="popover-trigger"]
+  )
+  span {
   font-size: inherit;
 }
 :is(.qx-clean, :root:has(.qx-clean))
@@ -732,7 +816,14 @@
     padding: 0 14px;
     border-inline-end: 0;
   }
-  :is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top [data-slot="button"] {
+  :is(.qx-clean, :root:has(.qx-clean))
+    .qx-pg-top
+    :is(
+      [data-slot="button"],
+      [data-slot="dropdown-menu-trigger"],
+      [data-slot="drawer-trigger"],
+      [data-slot="popover-trigger"]
+    ) {
     border-inline-end: 0;
   }
   .qx-pg-root .qx-pg-top[data-layout="mobile"] > :first-child {
