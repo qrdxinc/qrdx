@@ -2,8 +2,11 @@
 
 export const BRAND_NAME = "QRdx";
 
-/** The brand blue the mark is drawn in (the site's icons and the manifest's theme colour). */
-export const BRAND_BLUE = "#0051ff";
+/**
+ * The brand blue the mark is drawn in (the site's icons and the manifest's theme
+ * colour). The design system's --primary is the same colour, in oklch.
+ */
+export const BRAND_BLUE = "#155dfc";
 
 export const GITHUB_OWNER = "qrdxinc";
 export const GITHUB_REPO = "qrdx";
