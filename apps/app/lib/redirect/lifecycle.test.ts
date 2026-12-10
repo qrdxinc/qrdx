@@ -227,7 +227,7 @@ describe("short link gate", () => {
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("cache-control"), "no-store");
     const html = await response.text();
-    assert.match(html, /<form method="post">/);
+    assert.match(html, /<form class="qs-form" method="post">/);
     assert.match(html, /type="password"/);
     assert.match(html, /report-abuse\?slug=aB3dE5f/);
     assert.doesNotMatch(html, /<script/i);
@@ -241,7 +241,11 @@ describe("short link gate", () => {
     );
     assert.equal(response.status, 401);
     assert.equal(response.headers.get("set-cookie"), null);
-    assert.match(await response.text(), /isn&#39;t right/);
+    const html = await response.text();
+    assert.match(html, /isn&#39;t right/);
+    // The message is announced and tied to the field it's about.
+    assert.match(html, /id="password-error" role="alert"/);
+    assert.match(html, /aria-describedby="password-error" aria-invalid="true"/);
   });
 
   it("rejects an empty or oversized form", async () => {

@@ -1,9 +1,10 @@
-import { ScanBarcode as QrCode } from "iconsax-reactjs";
+import { LogoMark } from "@repo/design-system/components/brand/brand-marks";
 import { useLocale, useTranslations } from "next-intl";
 
 /**
  * Hosted page footer: the plan's "Made with QRdx" badge (Free and Pro;
- * lib/plans.ts getHostedPageFooter) and the
+ * lib/plans.ts getHostedPageFooter; QRdx's mark, square like QRdx's own
+ * pages, in the page's colours) and the
  * "Report abuse" link every public page carries (white-label pages too).
  * QRdx's words, in the scanner's language on /p (lib/i18n/scan-pages.ts),
  * marked with their own `lang`: the page around them is the owner's.
@@ -27,12 +28,12 @@ export function LandingPageFooter({
     >
       {badge && (
         <a
-          className="inline-flex items-center gap-1.5 rounded-full bg-(--lp-muted) px-3 py-1.5 font-medium text-(--lp-fg) hover:brightness-95"
+          className="inline-flex items-center gap-1.5 rounded-none bg-(--lp-muted) px-3 py-1.5 font-medium text-(--lp-fg) hover:brightness-95"
           href={badgeHref}
           rel="noopener"
           target="_blank"
         >
-          <QrCode aria-hidden="true" className="size-3.5" />
+          <LogoMark aria-hidden="true" className="size-3.5 shrink-0" />
           {t("hosted.madeWithQrdx")}
         </a>
       )}
