@@ -226,9 +226,17 @@
 
 /* Square corners everywhere. The theme's radius is 0 above; this catches the classes that don't read it
    (rounded-full, rounded-[6px]): pills, badges, avatars and status dots become squares, as the kit draws them. A
-   spinner stays a ring. Codes are SVG shapes and keep their own. */
-:is(.qx-clean, :root:has(.qx-clean)) [class*="rounded"]:not(.animate-spin) {
+   spinner stays a ring. Codes are SVG shapes and keep their own.
+   A picture of a real device ([data-device]: the phone, apps/app/components/mockups/phone-frame.tsx) keeps its
+   real shape, and so does the hosted page on its screen, which has to look the way it does on a phone (round
+   buttons where its theme has them): neither is squared, and inside one the theme's radius is the design system's
+   normal value (globals.css) again. */
+:is(.qx-clean, :root:has(.qx-clean))
+  [class*="rounded"]:not(.animate-spin, [data-device], [data-device] *) {
   border-radius: 0;
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-device] {
+  --radius: 1.4rem;
 }
 
 /* Headings and .font-display in Funnel Display (the design system's utility reads the sans variable). */

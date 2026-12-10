@@ -261,6 +261,12 @@
 .qx-clean .qx-cm-art {
   border-bottom: 1px solid var(--hc-line);
 }
+/* a page's phone stands flat, as the phone is drawn everywhere (components/mockups/phone-frame.tsx): no contact
+   shadow at rest or lifted (it still rises on hover) */
+.qx-clean [data-light-phone] {
+  --stage-shadow: none;
+  --stage-shadow-lifted: none;
+}
 /* the card's link in focus: the four corner marks round the stage */
 .qx-clean .qx-cm-card:has(> a:focus-visible) .qx-cm-art::before {
   content: "";

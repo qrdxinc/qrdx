@@ -19,6 +19,14 @@ const appStyles = readFileSync(
   path.resolve(import.meta.dirname, "../../styles/styles.css"),
   "utf8",
 );
+const globals = readFileSync(
+  path.join(designSystem, "styles/globals.css"),
+  "utf8",
+);
+const phoneFrame = readFileSync(
+  path.resolve(import.meta.dirname, "../../components/mockups/phone-frame.tsx"),
+  "utf8",
+);
 
 /** Every selector in the sheet, one per comma-separated entry (commas inside :is() and :not() kept). */
 function selectors(source: string): string[] {
@@ -95,8 +103,20 @@ describe("clean.css", () => {
       expect(css).toContain(token);
     }
     expect(css).toMatch(
-      /\[class\*="rounded"\]:not\(\.animate-spin\) \{\s*border-radius: 0;/,
+      /\[class\*="rounded"\]:not\(\.animate-spin, \[data-device\], \[data-device\] \*\) \{\s*border-radius: 0;/,
     );
+  });
+
+  it("leaves a device and the page on its screen their real corners", () => {
+    // The design system's own radius, which a hosted page has at /p/<slug>
+    const normal = globals.match(/--radius: ([^;]+);/)?.[1];
+    expect(normal).toBeTruthy();
+    expect(css).toMatch(
+      new RegExp(
+        `\\[data-device\\] \\{\\s*--radius: ${normal?.replace(".", "\\.")};`,
+      ),
+    );
+    expect(phoneFrame).toContain('data-device="phone"');
   });
 
   it("is loaded by the app's stylesheet", () => {
