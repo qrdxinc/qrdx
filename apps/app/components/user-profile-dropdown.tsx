@@ -94,7 +94,12 @@ export function UserProfileDropdown({
   // the mark tells it this came from the menu, so it doesn't ask again.
   const handleSignOut = () => {
     markSignOutIntent();
-    router.push("/sign-out");
+    // Skeleton shapes remembered in this browser go with the session. The
+    // library loads only here (this menu is on the site's pages too).
+    void import("@/components/clean/skeleton")
+      .then((skeleton) => skeleton.forgetSkeletonShapes())
+      .catch(() => undefined)
+      .finally(() => router.push("/sign-out"));
   };
 
   // While the session loads, hold the exact space of what usually comes
