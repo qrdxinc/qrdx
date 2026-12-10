@@ -42,9 +42,7 @@ export default async function FilesPage({
 
   const header = (
     <PageHeader description={t("pdfsImagesAudioAndVideo")} title={t("files")}>
-      <Badge variant={overview.plan !== "free" ? "default" : "secondary"}>
-        {overview.planName}
-      </Badge>
+      <Badge variant="outline">{overview.planName}</Badge>
     </PageHeader>
   );
 

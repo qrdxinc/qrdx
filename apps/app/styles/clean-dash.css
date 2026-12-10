@@ -126,6 +126,51 @@
   }
 }
 
+/* A row that scrolls sideways (the segmented control on a phone) fades at each end that has more, read from its
+   own scroll position (a scroll-driven animation: where unsupported or nothing overflows, no fade). */
+@property --qd-fs {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --qd-fe {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes qd-edge {
+  from {
+    --qd-fs: 0px;
+    --qd-fe: 32px;
+  }
+  to {
+    --qd-fs: 32px;
+    --qd-fe: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .qd-seg {
+    animation: qd-edge linear both;
+    animation-timeline: scroll(self inline);
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--qd-fs),
+      #000 calc(100% - var(--qd-fe)),
+      transparent
+    );
+  }
+  .qd-seg:dir(rtl) {
+    mask-image: linear-gradient(
+      to left,
+      transparent,
+      #000 var(--qd-fs),
+      #000 calc(100% - var(--qd-fe)),
+      transparent
+    );
+  }
+}
+
 /* A quiet text link in a toolbar ("Compare plans"). */
 .qd-link {
   font: 400 13.5px / 1 var(--hc-sans);
@@ -210,24 +255,21 @@
     transform var(--t-press, 160ms) var(--ease-out);
 }
 
-/* A head whose title is a control (a folder switcher): the title, then a count beside it. */
+/* A head whose title carries a count (and may be a control, a folder switcher): inline, so a long name wraps. */
 .qd-title {
-  display: flex;
   min-width: 0;
-  align-items: baseline;
-  gap: 12px;
 }
-/* A long folder name wraps rather than losing its end. */
 .qd-title > h1 {
-  min-width: 0;
+  display: inline;
   overflow: visible;
   white-space: normal;
 }
 .qd-count {
-  flex: none;
+  margin-inline-start: 12px;
   font: 400 14px / 1 var(--hc-sans);
   font-variant-numeric: tabular-nums;
   color: var(--hc-mute);
+  white-space: nowrap;
 }
 .qa-head .qd-desc {
   max-width: 720px;
@@ -240,6 +282,7 @@
 .qd-switch {
   display: inline-flex;
   max-width: 100%;
+  vertical-align: bottom;
   align-items: center;
   gap: 10px;
   padding: 2px 8px;
@@ -475,10 +518,21 @@
 
 /* =================== Barcodes (.qd-bc) =================== */
 
-/* The grid of saved barcodes: 1 → 2 → 3 → 4 cells across, sharing hairlines. */
-.qd-tiles {
+/* A grid of tiles (barcodes, themes): 1 → 2 → 3 → 4 cells across. Each cell draws its own hairline box and overlaps
+   its neighbours by one pixel, so lines are shared and a part-filled last row draws nothing over the empty space. */
+.qd-grid.qd-tiles {
+  padding: 0 1px 1px 0;
   margin: 0;
+  border: 0;
   list-style: none;
+}
+.qd-grid.qd-tiles > * {
+  margin: 0 -1px -1px 0;
+  border: 1px solid var(--hc-line);
+}
+.qd-grid.qd-tiles > [data-selected] {
+  position: relative;
+  z-index: 1;
 }
 @media (min-width: 560px) {
   .qd-tiles {
@@ -561,6 +615,14 @@
 }
 .qd-bce-ed {
   border: 1px solid var(--hc-line);
+}
+/* The downloads' More menu reads like the buttons beside it (a Radix trigger isn't reached by the kit's button rule). */
+.qd-bce-ed [data-slot="dropdown-menu-trigger"]:not([data-size^="icon"]) {
+  font-family: var(--hc-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 /* The picture's frame inside the generator: the grey well, no radius. */
 .qd-bce-ed [class*="rounded"] {
@@ -924,6 +986,35 @@
     0px 2px 3px 0px hsl(0 0% 0% / 0.16), 0px 8px 10px -1px hsl(0 0% 0% / 0.16);
   --shadow-2xl: 0px 2px 3px 0px hsl(0 0% 0% / 0.4);
   font-family: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+}
+/* The kit's rules on the design system's parts, undone inside a page: back to the layered (Tailwind) values the
+   hosted page renders with. The doubled class outranks the kit's own selectors, hover ones included. */
+:is(.qx-app, :root:has(.qx-app)) .lp-root.lp-root [class*="rounded"] {
+  border-radius: revert-layer;
+}
+:is(.qx-app, :root:has(.qx-app))
+  .lp-root.lp-root
+  :is(h1, h2, h3, .font-display) {
+  font-family: revert-layer;
+  font-stretch: revert-layer;
+}
+:is(.qx-app, :root:has(.qx-app)) .lp-root.lp-root [data-slot="button"] {
+  height: revert-layer;
+  border: revert-layer;
+  border-radius: revert-layer;
+  background-color: revert-layer;
+  box-shadow: revert-layer;
+  font-family: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  letter-spacing: revert-layer;
+  text-transform: revert-layer;
+  color: revert-layer;
+  transition: revert-layer;
+}
+/* The phone around the preview is a picture of a phone: its own rounded body, notch and side buttons. */
+.qd-pe [class*="aspect-[9/19.5]"] [class*="rounded"] {
+  border-radius: revert-layer;
 }
 
 /* The blocks: one hairline list (rows share their lines), the open block with a blue edge, a hidden one dimmed. */

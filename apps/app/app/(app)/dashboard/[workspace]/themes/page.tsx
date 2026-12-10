@@ -62,9 +62,7 @@ export default async function ThemesPage() {
             ? t("lengthLimitSaved", { length: personalThemes.length, limit })
             : t("lengthSaved", { length: personalThemes.length })}
         </Badge>
-        <Badge variant={personalPlan === "free" ? "secondary" : "default"}>
-          {PLAN_NAMES[personalPlan]}
-        </Badge>
+        <Badge variant="outline">{PLAN_NAMES[personalPlan]}</Badge>
         <Button asChild size="sm">
           <Link href={playgroundHref({ tab: "design" })}>
             <Plus className="size-4" />
