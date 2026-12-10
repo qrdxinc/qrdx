@@ -2,6 +2,7 @@ import { type ReactNode, Suspense } from "react";
 import { CodeOptionPlansProvider } from "@/app/(app)/dashboard/codes/_components/code-options";
 import { codeOptionPlansFor } from "@/app/(app)/dashboard/codes/_lib/code-option-plans";
 import { changelogBodies } from "@/components/changelog/changelog-body";
+import { SkeletonProvider } from "@/components/clean/skeleton";
 import { LimitDialogHost } from "@/components/limits/limit-dialog";
 import { PlanLimitsProvider } from "@/components/limits/plan-limits-provider";
 import { WorkspaceProvider } from "@/components/workspace-provider";
@@ -29,6 +30,8 @@ export async function AppShell({ children }: { children: ReactNode }) {
   const items = getChangelogFeed();
 
   const content = (
+    // Skeletons and their reveals for every page in the shell (components/clean/skeleton.tsx).
+    <SkeletonProvider>
     <WorkspaceProvider workspace={shell?.workspace ?? null}>
       <PlanLimitsProvider value={shell?.limits ?? null}>
         <SpotlightProvider
@@ -69,6 +72,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
         </SpotlightProvider>
       </PlanLimitsProvider>
     </WorkspaceProvider>
+    </SkeletonProvider>
   );
 
   // The top bar's create dialog gets the plan's code options up front; with

@@ -1162,3 +1162,17 @@
 :root:has(.qx-app) .qa-gp-tick {
   color: var(--hc-ink);
 }
+
+/* =================== skeletons (components/clean/skeleton.tsx) =================== */
+
+/* The bars: a quiet fill a step off the surface, and a soft highlight sweeping over it (one slow shimmer across the
+   page). Square; light on the public pages and the app's light theme, dark under the app's .dark. */
+:root {
+  --skullet-base: rgb(11 11 12 / 0.06);
+  --skullet-highlight: rgb(255 255 255 / 0.7);
+}
+:root.dark,
+:root[data-theme="dark"] {
+  --skullet-base: rgb(244 244 245 / 0.07);
+  --skullet-highlight: rgb(244 244 245 / 0.06);
+}
