@@ -45,6 +45,69 @@
     line-height: 26px;
   }
 }
+/* The header's ASCII field (components/community/header-field-art.tsx): the community's own address as a QR code
+   drawn in glyphs, faint, on the header's far side and fading toward the text, while a slow wave re-rolls a few
+   glyphs at a time (none with reduced motion). From 721 px up, where it has room beside the text; phones keep the
+   plain header, so nothing sits behind the words. The text and the bar are positioned, so they paint over it. */
+.qx-clean .qx-cm-field {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: none;
+  width: 58%;
+  overflow: hidden;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline-end: var(--hc-px);
+  pointer-events: none;
+  font-size: 9px;
+  color: color-mix(in oklab, var(--hc-ink) 14%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 40%, #000 72%),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+.qx-clean .qx-cm-field pre {
+  font-family: var(--hc-mono);
+}
+.qx-clean[dir="rtl"] .qx-cm-field,
+[dir="rtl"] .qx-clean .qx-cm-field {
+  justify-content: flex-start;
+  mask-image:
+    linear-gradient(to left, transparent 0%, rgb(0 0 0 / 0.35) 40%, #000 72%),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+}
+.qx-clean .qx-cm-hero,
+.qx-clean .qx-cm-bar {
+  position: relative;
+}
+@media (min-width: 721px) {
+  .qx-clean .qx-cm-field {
+    display: flex;
+  }
+}
+@media (min-width: 1024px) {
+  .qx-clean .qx-cm-field {
+    font-size: 10px;
+  }
+}
+@media (min-width: 1280px) {
+  .qx-clean .qx-cm-field {
+    font-size: 11px;
+  }
+}
 .qx-clean .qx-cm-bar {
   display: flex;
   flex-wrap: wrap;
@@ -247,8 +310,22 @@
     border-color: var(--hc-ink2);
   }
 }
+/* the button already sits up by half its height (Tailwind's translate property), so the press only scales */
 .qx-clean .qx-cm-arrow:active {
-  transform: translateY(-50%) scale(0.97);
+  transform: scale(0.97);
+}
+.qx-clean .qx-cm-arrow svg {
+  transition: transform var(--t-state) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  .qx-clean .qx-cm-arrow[data-side="end"]:hover svg {
+    transform: translateX(2px);
+  }
+  .qx-clean .qx-cm-arrow[data-side="start"]:hover svg {
+    transform: translateX(-2px);
+  }
 }
 
 /* ---------- a card: a cell, the design on the grey stage, its caption under a hairline ---------- */
@@ -267,14 +344,18 @@
   --stage-shadow: none;
   --stage-shadow-lifted: none;
 }
-/* the card's link in focus: the four corner marks round the stage */
-.qx-clean .qx-cm-card:has(> a:focus-visible) .qx-cm-art::before {
+/* The card's corner marks round the stage (the kit's selection mark, the frame a camera draws round a code): they
+   close in when the card is hovered (fine pointers) or its link has keyboard focus, in ink on hover and blue on
+   focus, while what stands on the stage moves (components/community/stage.module.css). A maker's cell does the same.
+   Transform and opacity only, under 200 ms; with reduced motion they fade in place. */
+.qx-clean .qx-cm-art::before,
+.qx-clean a.qx-cm-maker::before {
   content: "";
   position: absolute;
   inset: 8px;
   z-index: 4;
   pointer-events: none;
-  --c: var(--hc-blue);
+  --c: var(--hc-ink);
   background:
     linear-gradient(var(--c), var(--c)) 0 0 / 10px 2px no-repeat,
     linear-gradient(var(--c), var(--c)) 0 0 / 2px 10px no-repeat,
@@ -284,6 +365,55 @@
     linear-gradient(var(--c), var(--c)) 0 100% / 2px 10px no-repeat,
     linear-gradient(var(--c), var(--c)) 100% 100% / 10px 2px no-repeat,
     linear-gradient(var(--c), var(--c)) 100% 100% / 2px 10px no-repeat;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--t-exit) var(--ease-out),
+    transform var(--t-state) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cm-card:hover .qx-cm-art::before,
+  .qx-clean a.qx-cm-maker:hover::before {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--t-state);
+  }
+}
+.qx-clean .qx-cm-card:has(> a:focus-visible) .qx-cm-art::before,
+.qx-clean a.qx-cm-maker:focus-visible::before {
+  --c: var(--hc-blue);
+  opacity: 1;
+  transform: none;
+}
+.qx-clean a.qx-cm-maker {
+  position: relative;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* a maker's avatar rises a little with the marks */
+.qx-clean a.qx-cm-maker > :first-child {
+  transition: transform var(--t-state) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  .qx-clean a.qx-cm-maker:hover > :first-child {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qx-clean a.qx-cm-maker:focus-visible > :first-child {
+    transform: translateY(-3px);
+  }
+}
+.qx-clean a.qx-cm-maker:active > :first-child {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean .qx-cm-art::before,
+  .qx-clean a.qx-cm-maker::before {
+    transform: none;
+  }
 }
 .qx-clean .qx-cm-card > a:focus-visible {
   outline: none;
@@ -335,6 +465,28 @@
   letter-spacing: -0.04em;
   color: var(--hc-node);
   font-variant-numeric: tabular-nums;
+  transition: color var(--t-state) ease;
+}
+/* its card hovered or in focus: the number turns blue (what the liquid accent was, in the clean voice) */
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cm-card:hover .qx-cm-rank > span {
+    color: var(--hc-blue);
+  }
+}
+.qx-clean .qx-cm-card:has(> a:focus-visible) .qx-cm-rank > span {
+  color: var(--hc-blue);
+}
+/* the like and bookmark buttons: their colour changes, a press, and the icon fills in place */
+.qx-clean .qx-cm-text button[aria-pressed] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qx-clean .qx-cm-text button[aria-pressed]:active {
+  transform: scale(0.97);
 }
 
 /* ---------- a grid of cards: cells that share their hairlines, no empty cell drawn ---------- */

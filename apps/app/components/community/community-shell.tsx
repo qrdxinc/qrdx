@@ -39,6 +39,7 @@ const HEADER_PX = 64;
 export function CommunityShell({
   tabs,
   actions,
+  field,
   footer,
   children,
 }: {
@@ -46,6 +47,8 @@ export function CommunityShell({
   tabs: readonly TabSpec[];
   /** The header's buttons, after the search */
   actions: ReactNode;
+  /** The header's ASCII field (./header-field-art.tsx), on its far side */
+  field?: ReactNode;
   /** Under every view: the licence line */
   footer: ReactNode;
   children: ReactNode;
@@ -100,7 +103,12 @@ export function CommunityShell({
   return (
     <main className="w-full" ref={main}>
       <header className="hc-row">
-        <div className="hc-in">
+        <div className="hc-in relative">
+          {field && (
+            <div aria-hidden className="qx-cm-field">
+              {field}
+            </div>
+          )}
           <div className="qx-cm-hero">
             {/* One height for every view's title and line, so nothing under
                 it moves: the tallest heading's (the overview's title, or
