@@ -4181,6 +4181,8 @@
       "design": "Design",
       "art": "Art",
       "style": "Style",
+      "export": "Export",
+      "panes": "Parts of your code",
       "downloadYourCode": "Download your code",
       "steps": {
         "content": "Step 1 · What the code opens",

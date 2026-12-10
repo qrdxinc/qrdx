@@ -31,7 +31,7 @@ import { CommunitySheet } from "./editor/community-sheet";
 import { useCommunitySheetStore } from "./editor/community-sheet-store";
 import { EditorSnapshot } from "./editor/editor-snapshot";
 import { PhotoScanDialog } from "./editor/photo-scan-dialog";
-import ThemeControlPanel from "./qr-control-panel";
+import ThemeControlPanel, { ControlRail } from "./qr-control-panel";
 import QRPreviewPanel from "./qr-preview-panel";
 import { ServerSnapshot } from "./server-snapshot";
 
@@ -56,30 +56,35 @@ const SAMPLE_QR_SRC = "/images/editor/sample-qr.svg";
 function EditorShell() {
   const t = useTranslations("editor.editor");
   return (
-    <div
-      aria-busy="true"
-      className="relative isolate flex flex-1 flex-col overflow-hidden"
-    >
-      <div className="h-14 shrink-0 border-b" />
-      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <div className="order-2 flex min-h-0 flex-1 flex-col gap-3 border-t p-4 md:order-1 md:w-[30%] md:min-w-[22rem] md:flex-none md:border-t-0 md:border-e">
-          <div className="bg-muted/60 h-10 animate-pulse rounded-md" />
-          <div className="bg-muted/40 h-12 animate-pulse rounded-xl" />
-          <div className="bg-muted/40 h-9 animate-pulse rounded-md" />
-          <div className="bg-muted/30 hidden h-40 animate-pulse rounded-xl md:block" />
+    <div aria-busy="true" className="qx-pg-app">
+      <div className="qx-pg-topwrap">
+        <div className="qx-pg-top" />
+      </div>
+      <div className="qx-pg-body">
+        <div className="qx-pg-rail max-md:hidden" />
+        <div className="qx-pg-insp-col max-md:order-2">
+          <div className="qx-pg-insp" />
         </div>
-        {/* The preview's padding (p-4 plus px-8 py-10 md:py-12), so the
-            sample sits where the live preview draws it. */}
-        <div className="order-1 flex h-[34svh] min-h-52 shrink-0 items-center justify-center px-12 py-14 md:order-2 md:h-auto md:min-w-0 md:flex-1 md:py-16">
-          <img
-            alt=""
-            className="aspect-square h-full max-w-full object-contain"
-            decoding="async"
-            fetchPriority="high"
-            height={512}
-            src={SAMPLE_QR_SRC}
-            width={512}
-          />
+        {/* The canvas's padding, so the sample sits where the live
+            preview draws it. */}
+        <div className="qx-pg-canvas-col max-md:order-1">
+          <div className="qx-pg-canvas">
+            <div className="qx-pg-ctop" />
+            <div className="qx-pg-stage">
+              <div className="flex size-full items-center justify-center px-6 py-5 md:px-14 md:py-12">
+                <img
+                  alt=""
+                  className="aspect-square h-full max-w-full object-contain"
+                  decoding="async"
+                  fetchPriority="high"
+                  height={512}
+                  src={SAMPLE_QR_SRC}
+                  width={512}
+                />
+              </div>
+            </div>
+            <div className="qx-pg-scorebar" />
+          </div>
         </div>
       </div>
       <span className="sr-only">{t("loadingTheEditor")}</span>
@@ -188,22 +193,20 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   if (!(isMounted && settled)) {
     editor = snapshot;
   } else if (isMobile) {
-    // The top bar, then the preview, which stays in view; the controls sit
-    // in a sheet below it, and Share and Download in the bottom bar.
+    // The top bar, then the canvas, which stays in view; the controls sit
+    // in a sheet below it under the rail's row of panes, and Share and
+    // Download in the bottom bar.
     editor = (
       <DialogActionsProvider>
-        <div className="relative isolate flex flex-1 flex-col overflow-hidden">
+        <div className="qx-pg-app" data-layout="mobile">
           <ActionBar layout="mobile" />
-          <div className="relative flex h-[34svh] min-h-52 shrink-0 flex-col overflow-hidden">
+          <div className="qx-pg-canvas-col">
             <QRPreviewPanel style={styles} />
             <AIWorkingGlow />
             <TrackQrGenerated />
           </div>
-          <div className="bg-background relative z-10 -mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[calc(var(--radius)+0.25rem)] border-t shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.25)]">
-            <div
-              aria-hidden
-              className="bg-muted-foreground/25 mx-auto mt-2 mb-1 h-1 w-10 shrink-0 rounded-full"
-            />
+          <div className="qx-pg-sheet">
+            <ControlRail orientation="horizontal" />
             <ThemeControlPanel styles={styles} onChange={handleStyleChange} />
           </div>
           <MobileActionBar />
@@ -212,42 +215,41 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
       </DialogActionsProvider>
     );
   } else {
-    // Desktop: the top bar across the width, then the controls beside the
-    // preview, which gets the rest of the height.
+    // Desktop: the top bar across the width, then the rail, the inspector
+    // (resizable) and the canvas, which gets the rest.
     editor = (
       <DialogActionsProvider>
-        <div className="relative isolate flex flex-1 flex-col overflow-hidden">
+        <div className="qx-pg-app" data-layout="desktop">
           <ActionBar />
-          <div className="relative isolate flex min-h-0 flex-1 overflow-hidden">
-            <ResizablePanelGroup direction="horizontal" className="isolate">
+          <div className="qx-pg-body">
+            <ControlRail />
+            <ResizablePanelGroup className="isolate" direction="horizontal">
               <ResizablePanel
-                defaultSize={30}
-                minSize={20}
-                maxSize={40}
                 className="z-1 min-w-[max(20%,22rem)]"
+                defaultSize={30}
+                maxSize={40}
+                minSize={20}
               >
-                <div className="relative isolate flex h-full flex-1 flex-col">
+                <div className="qx-pg-insp-col">
                   <ThemeControlPanel
-                    styles={styles}
                     onChange={handleStyleChange}
+                    styles={styles}
                   />
                 </div>
               </ResizablePanel>
-              <ResizableHandle />
+              <ResizableHandle className="qx-pg-handle" />
               <ResizablePanel defaultSize={70}>
                 {/* Room for the docked community sheet (25rem), so the
-                  preview stays in view beside it. */}
+                  canvas stays in view beside it. */}
                 <div
                   className={cn(
-                    "flex h-full flex-col",
+                    "qx-pg-canvas-col",
                     communityOpen && "pe-[25rem]",
                   )}
                 >
-                  <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-                    <QRPreviewPanel style={styles} />
-                    <AIWorkingGlow />
-                    <TrackQrGenerated />
-                  </div>
+                  <QRPreviewPanel style={styles} />
+                  <AIWorkingGlow />
+                  <TrackQrGenerated />
                 </div>
               </ResizablePanel>
             </ResizablePanelGroup>

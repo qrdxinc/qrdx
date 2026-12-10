@@ -4,7 +4,7 @@ import { Kbd } from "@repo/design-system/components/ui/kbd";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowDown2, ArrowRight2 } from "iconsax-reactjs";
 import type * as React from "react";
-import { useEffect, useId, useState } from "react";
+import { createContext, useContext, useEffect, useId, useState } from "react";
 import { InfoHint } from "@/components/help/info-hint";
 import type { HintId } from "@/lib/help/hints";
 import { useUserSettings } from "@/lib/hooks/use-user-settings";
@@ -14,6 +14,19 @@ import { SectionContext } from "./section-context";
 
 /** The anchor of a section a link can open (?section=<id>): `section-<id>`. */
 export const sectionAnchorId = (section: string) => `section-${section}`;
+
+/**
+ * Sections inside one of the playground's panes (components/playground/
+ * panes.ts) are groups: always open, the header a heading with its value
+ * and hint, the shape pickers inline instead of beside the panel.
+ */
+export const FlatSectionsContext = createContext(false);
+
+const alwaysOpen = {
+  isExpanded: true,
+  setIsExpanded: () => undefined,
+  toggleExpanded: () => undefined,
+};
 
 interface Props extends ControlSectionProps {
   /** Shown on the right of the header while collapsed (current value) */
@@ -60,11 +73,41 @@ function ControlSection({
   const { settings } = useUserSettings();
   const showKbd = kbd && (settings?.keyboardShortcuts ?? true);
   const contentId = useId();
+  const flat = useContext(FlatSectionsContext);
 
   // Open when a parent asks for it later (e.g. jumping to "Logo").
   useEffect(() => {
     if (expanded) setIsExpanded(true);
   }, [expanded]);
+
+  if (flat) {
+    return (
+      <SectionContext.Provider value={alwaysOpen}>
+        <section
+          aria-labelledby={contentId}
+          className="qx-pg-grp scroll-mt-2"
+          data-section={section}
+          id={id ?? (section ? sectionAnchorId(section) : undefined)}
+        >
+          <div className="qx-pg-gh">
+            <h3 id={contentId}>{title}</h3>
+            {badge}
+            {hint && <InfoHint id={hint} />}
+            {showKbd && <Kbd>{kbd}</Kbd>}
+            <span className="qx-pg-gsum">{summary}</span>
+          </div>
+          <div className={cn("space-y-4", className)}>
+            {description && (
+              <p className="text-muted-foreground -mt-1 text-xs text-pretty">
+                {description}
+              </p>
+            )}
+            {children}
+          </div>
+        </section>
+      </SectionContext.Provider>
+    );
+  }
 
   return (
     <SectionContext.Provider

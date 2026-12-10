@@ -1,0 +1,776 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part (top bar, rail, inspector, canvas, phone), as clean.css is */
+/*
+ * The playground's editor in the clean look (layout B, signed off on 6 Dec
+ * 2026): a top bar of cells with Download as the one blue block, a rail of
+ * panes, the inspector beside it and the canvas, the scan score under the
+ * code. Both themes: the tokens are clean.css's (.qx-clean; its dark values
+ * apply under html.dark, the app's theme switch). Every rule sits under
+ * .qx-pg-root (components/playground/playground-shell.tsx), so nothing else
+ * changes; what the editor portals to <body> (menus, dialogs, tooltips)
+ * takes clean.css's own rules through :root:has(.qx-clean).
+ *
+ * Specificity: clean.css styles the design system's parts as
+ * `:is(.qx-clean, :root:has(.qx-clean)) [data-slot=…]`; the rules here that
+ * change those parts for one place repeat that prefix and come later.
+ */
+
+.qx-pg-root {
+  --pg-rail: 80px;
+  --pg-bar: 56px;
+  background: var(--hc-bg);
+  color: var(--hc-ink);
+  font-family: var(--hc-sans);
+}
+
+.qx-pg-root .qx-pg-app {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--hc-bg);
+}
+
+/* =================== the top bar: cells on one hairline =================== */
+
+.qx-pg-root .qx-pg-topwrap {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qx-pg-root .qx-pg-top {
+  display: flex;
+  align-items: stretch;
+  height: var(--pg-bar);
+}
+.qx-pg-root .qx-pg-brand {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--pg-rail);
+  border-inline-end: 1px solid var(--hc-line);
+  color: var(--hc-ink);
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qx-pg-root .qx-pg-brand svg {
+  fill: currentColor;
+}
+.qx-pg-root .qx-pg-brand:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--hc-blue);
+}
+/* The name stays for screen readers; the mark is the cell */
+.qx-pg-root .qx-pg-brand-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.qx-pg-root .qx-pg-top-midwrap {
+  flex: 1;
+  min-width: 0;
+}
+.qx-pg-root .qx-pg-top-midwrap > div,
+.qx-pg-root .qx-pg-top-midwrap [data-slot="scroll-area"],
+.qx-pg-root .qx-pg-top-midwrap [data-slot="scroll-area-viewport"] {
+  height: 100%;
+}
+.qx-pg-root .qx-pg-top-mid {
+  width: 100%;
+  min-width: 100%;
+  height: var(--pg-bar);
+  gap: 0;
+}
+.qx-pg-root .qx-pg-top-acts {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+.qx-pg-root .qx-pg-top-hist,
+.qx-pg-root .qx-pg-top-main,
+.qx-pg-root .qx-pg-top-end {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+.qx-pg-root .qx-pg-top-main {
+  border-inline-start: 1px solid var(--hc-line);
+}
+.qx-pg-root .qx-pg-top-end {
+  margin-inline-start: auto;
+}
+/* Tooltip triggers wrap each button in a span: it stretches with its cell */
+.qx-pg-root
+  .qx-pg-top
+  :is(.qx-pg-top-hist, .qx-pg-top-main, .qx-pg-top-end)
+  > *,
+.qx-pg-root .qx-pg-top > span {
+  display: flex;
+  align-items: stretch;
+}
+/* Each button a full-height cell with a hairline after it */
+:is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top [data-slot="button"] {
+  height: var(--pg-bar);
+  min-width: var(--pg-bar);
+  padding: 0 18px;
+  gap: 8px;
+  border: 0;
+  border-inline-end: 1px solid var(--hc-line);
+  background: transparent;
+  color: var(--hc-ink2);
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  [data-slot="button"][data-size^="icon"] {
+  width: var(--pg-bar);
+  padding: 0;
+}
+.qx-pg-root .qx-pg-top [data-slot="button"] span {
+  font-size: inherit;
+}
+.qx-pg-root .qx-pg-top [data-slot="button"] svg {
+  width: 18px;
+  height: 18px;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top [data-slot="button"]:disabled {
+  opacity: 1;
+  color: var(--hc-dim);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    .qx-pg-top
+    [data-slot="button"]:not(:disabled):hover {
+    background: var(--hc-bg2);
+    color: var(--hc-ink);
+  }
+  .qx-pg-root .qx-pg-brand:hover {
+    background: var(--hc-bg2);
+  }
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  [data-slot="button"]:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--hc-blue);
+}
+/* Download: the one blue block, last */
+:is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top [data-slot="button"].qx-pg-dl {
+  min-width: 168px;
+  padding: 0 24px;
+  border-inline-end: 0;
+  background: var(--hc-blue);
+  color: #fff;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  [data-slot="button"].qx-pg-dl:disabled {
+  background: var(--hc-bg3);
+  color: var(--hc-dim);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    .qx-pg-top
+    [data-slot="button"].qx-pg-dl:not(:disabled):hover {
+    background: var(--hc-blue-h);
+    color: #fff;
+  }
+}
+/* Get Pro: a quiet cell, its diamond in the blue */
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  [data-slot="button"].qx-pg-pro
+  svg {
+  color: var(--hc-blue);
+}
+/* The account's avatar (a menu trigger that isn't a design-system button) */
+.qx-pg-root .qx-pg-top-end > button:not([data-slot]) {
+  display: grid;
+  place-items: center;
+  width: var(--pg-bar);
+  border-inline-end: 1px solid var(--hc-line);
+}
+
+/* Below 1180 px the labelled actions keep their icons only (names stay as tooltips and labels) */
+@media (min-width: 768px) and (max-width: 1179px) {
+  .qx-pg-root
+    .qx-pg-top-main
+    [data-slot="button"]
+    > span:not([class*="size-"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top-main [data-slot="button"] {
+    padding: 0;
+    width: var(--pg-bar);
+  }
+  :is(.qx-clean, :root:has(.qx-clean))
+    .qx-pg-top
+    [data-slot="button"].qx-pg-dl {
+    min-width: 0;
+    padding: 0 18px;
+  }
+}
+
+/* =================== the body: rail, inspector, canvas =================== */
+
+.qx-pg-root .qx-pg-body {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The rail: one cell per pane, the open one with a blue edge */
+.qx-pg-root .qx-pg-rail {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--pg-rail);
+  min-height: 0;
+  overflow-y: auto;
+  border-inline-end: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+  scrollbar-width: none;
+}
+.qx-pg-root .qx-pg-rail-list {
+  display: flex;
+  flex-direction: column;
+}
+.qx-pg-root .qx-pg-rail-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 64px;
+  border-bottom: 1px solid var(--hc-line);
+  color: var(--hc-mute);
+  font: 500 12px / 1 var(--hc-sans);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease;
+}
+.qx-pg-root .qx-pg-rail-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+.qx-pg-root .qx-pg-rail-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.qx-pg-root .qx-pg-rail-item[aria-selected="true"] {
+  background: var(--hc-bg2);
+  color: var(--hc-ink);
+}
+.qx-pg-root .qx-pg-rail-item[aria-selected="true"]::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  background: var(--hc-blue);
+  content: "";
+}
+.qx-pg-root .qx-pg-rail-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--hc-blue);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-pg-root .qx-pg-rail-item:hover {
+    color: var(--hc-ink);
+  }
+}
+.qx-pg-root .qx-pg-rail-extra {
+  margin-top: auto;
+  border-top: 1px solid var(--hc-line);
+}
+.qx-pg-root .qx-pg-rail-extra > span {
+  display: flex;
+  width: 100%;
+}
+.qx-pg-root .qx-pg-rail-extra .qx-pg-rail-item {
+  height: 56px;
+}
+.qx-pg-root .qx-pg-rail-extra > span:last-child .qx-pg-rail-item {
+  border-bottom: 0;
+}
+
+/* The inspector: the pane's name and step, then its groups */
+.qx-pg-root .qx-pg-insp-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--hc-bg);
+}
+.qx-pg-root .qx-pg-insp {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.qx-pg-root .qx-pg-ihd {
+  flex-shrink: 0;
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-pg-root .qx-pg-ihd h2 {
+  font: 500 22px / 28px var(--hc-disp);
+  letter-spacing: -0.02em;
+  color: var(--hc-ink);
+}
+.qx-pg-root .qx-pg-ihd p {
+  margin-top: 2px;
+  font: 400 13px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qx-pg-root .qx-pg-ibd {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+/* A pane's groups (flat sections): an eyebrow head, the controls under it */
+.qx-pg-root .qx-pg-grp {
+  padding: 18px 20px 22px;
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-pg-root .qx-pg-gh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  margin-bottom: 14px;
+}
+.qx-pg-root .qx-pg-gh h3 {
+  font: 400 11.5px / 16px var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-mute);
+}
+.qx-pg-root .qx-pg-gsum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-inline-start: auto;
+  overflow: hidden;
+  font: 400 13px / 18px var(--hc-sans);
+  color: var(--hc-dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* What scrolls fades at the end that has more (Chromium; elsewhere a hard edge) */
+@supports (animation-timeline: scroll()) {
+  .qx-pg-root .qx-pg-scroll [data-slot="scroll-area-viewport"] {
+    animation: qx-pg-fade-end linear both;
+    animation-timeline: scroll(self y);
+  }
+  .qx-pg-root .qx-pg-rail-row {
+    animation: qx-pg-fade-side linear both;
+    animation-timeline: scroll(self x);
+  }
+}
+@keyframes qx-pg-fade-end {
+  0%,
+  96% {
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0,
+      #000 calc(100% - 40px),
+      rgb(0 0 0 / 0.4) calc(100% - 16px),
+      transparent
+    );
+  }
+  100% {
+    mask-image: none;
+  }
+}
+@keyframes qx-pg-fade-side {
+  0% {
+    mask-image: linear-gradient(
+      to right,
+      #000 calc(100% - 48px),
+      rgb(0 0 0 / 0.35) calc(100% - 16px),
+      transparent
+    );
+  }
+  4%,
+  96% {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      rgb(0 0 0 / 0.35) 16px,
+      #000 48px,
+      #000 calc(100% - 48px),
+      rgb(0 0 0 / 0.35) calc(100% - 16px),
+      transparent
+    );
+  }
+  100% {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      rgb(0 0 0 / 0.35) 16px,
+      #000 48px
+    );
+  }
+}
+
+/* The quick looks: square tiles on hairlines */
+.qx-pg-root .qx-pg-looks > button {
+  gap: 8px;
+  padding: 0;
+}
+.qx-pg-root .qx-pg-looks > button > span:first-child {
+  padding: 8px;
+  background: var(--hc-bg);
+  box-shadow: inset 0 0 0 1px var(--hc-line);
+}
+.qx-pg-root .qx-pg-looks > button[aria-pressed="true"] {
+  background: transparent;
+}
+.qx-pg-root .qx-pg-looks > button[aria-pressed="true"] > span:first-child {
+  box-shadow: inset 0 0 0 2px var(--hc-blue);
+}
+.qx-pg-root .qx-pg-looks > button > span:last-child {
+  font: 500 12px / 16px var(--hc-sans);
+  text-align: start;
+}
+
+/* The canvas: what the code opens, the code with its corner mark, the score */
+.qx-pg-root .qx-pg-canvas-col {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--hc-bg2);
+}
+.qx-pg-root .qx-pg-canvas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.qx-pg-root .qx-pg-ctop {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  height: 48px;
+  border-bottom: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qx-pg-root .qx-pg-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: min(560px, 100%);
+  padding: 0 16px;
+  border-inline-end: 1px solid var(--hc-line);
+  color: var(--hc-ink);
+  font: 500 13.5px / 1 var(--hc-sans);
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qx-pg-root .qx-pg-chip:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--hc-blue);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-pg-root .qx-pg-chip:hover {
+    background: var(--hc-bg2);
+  }
+}
+.qx-pg-root .qx-pg-chip-mark {
+  flex-shrink: 0;
+}
+.qx-pg-root .qx-pg-chip-type {
+  flex-shrink: 0;
+}
+.qx-pg-root .qx-pg-chip-value {
+  min-width: 0;
+  overflow: hidden;
+  font: 400 12.5px / 1 var(--hc-mono);
+  color: var(--hc-mute);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.qx-pg-root .qx-pg-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+/* The four-corner mark a phone camera draws round a code, just outside it */
+.qx-pg-root .qx-pg-fc {
+  --fc: var(--hc-node);
+  --fl: 14px;
+  --fw: 1.5px;
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--fc), var(--fc)) top left / var(--fl) var(--fw)
+    no-repeat,
+    linear-gradient(var(--fc), var(--fc)) top left / var(--fw) var(--fl)
+    no-repeat,
+    linear-gradient(var(--fc), var(--fc)) top right / var(--fl) var(--fw)
+    no-repeat,
+    linear-gradient(var(--fc), var(--fc)) top right / var(--fw) var(--fl)
+    no-repeat,
+    linear-gradient(var(--fc), var(--fc)) bottom left / var(--fl) var(--fw)
+    no-repeat,
+    linear-gradient(var(--fc), var(--fc)) bottom left / var(--fw) var(--fl)
+    no-repeat,
+    linear-gradient(var(--fc), var(--fc)) bottom right / var(--fl) var(--fw)
+    no-repeat,
+    linear-gradient(var(--fc), var(--fc)) bottom right / var(--fw) var(--fl)
+    no-repeat;
+}
+.qx-pg-root .qx-pg-scorebar {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  padding: 0 16px 20px;
+}
+.qx-pg-root .qx-pg-score {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(440px, 100%);
+  height: 64px;
+  padding: 0 16px 0 18px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qx-pg-root .qx-pg-score-n {
+  min-width: 2ch;
+  font: 700 34px / 1 var(--hc-dot);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+}
+.qx-pg-root .qx-pg-score-tx {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+/* The score's badge (components/editor/scan-score.tsx, shared with the site): a line of text that opens the checks */
+.qx-pg-root .qx-pg-score-badge {
+  height: auto;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  font: 500 13.5px / 18px var(--hc-sans);
+  color: var(--hc-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-pg-root .qx-pg-score-badge:hover {
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--hc-line2);
+  }
+}
+.qx-pg-root .qx-pg-score-badge:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 3px;
+}
+.qx-pg-root .qx-pg-meter {
+  display: flex;
+  gap: 2px;
+}
+.qx-pg-root .qx-pg-meter i {
+  width: 9px;
+  height: 7px;
+  background: var(--hc-line2);
+}
+.qx-pg-root .qx-pg-meter i[data-on] {
+  background: var(--hc-blue);
+}
+/* The sample's line, in the score's place */
+.qx-pg-root .qx-pg-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 14px 0 6px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+  font: 400 13px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+  white-space: nowrap;
+}
+.qx-pg-root .qx-pg-sample-tag {
+  padding: 5px 8px;
+  background: var(--hc-bg3);
+  font: 400 11px / 1 var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-ink);
+}
+.qx-pg-root .qx-pg-handle {
+  background: var(--hc-line);
+}
+
+/* =================== phones: canvas on top, the panes in a sheet =================== */
+
+.qx-pg-root .qx-pg-sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--hc-bg);
+}
+.qx-pg-root .qx-pg-rail-row {
+  flex-direction: row;
+  width: auto;
+  flex-shrink: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-inline-end: 0;
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-pg-root .qx-pg-rail-row .qx-pg-rail-list {
+  flex-direction: row;
+}
+.qx-pg-root .qx-pg-rail-row .qx-pg-rail-item {
+  width: auto;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 0;
+  border-inline-end: 1px solid var(--hc-line);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.qx-pg-root .qx-pg-rail-row .qx-pg-rail-icon {
+  display: none;
+}
+.qx-pg-root .qx-pg-rail-row .qx-pg-rail-item[aria-selected="true"]::before {
+  inset-block: auto 0;
+  inset-inline: 0;
+  width: auto;
+  height: 2px;
+}
+.qx-pg-root .qx-pg-bottom {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  border-top: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.qx-pg-root .qx-pg-bottom > span {
+  display: flex;
+}
+.qx-pg-root .qx-pg-bottom > :last-child {
+  flex: 1;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-pg-bottom [data-slot="button"] {
+  height: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-inline-end: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+  color: var(--hc-ink);
+}
+.qx-pg-root .qx-pg-bottom [data-slot="button"] span {
+  font-size: inherit;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-bottom
+  [data-slot="button"].qx-pg-dl {
+  flex: 1;
+  border-inline-end: 0;
+  background: var(--hc-blue);
+  color: #fff;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-bottom
+  [data-slot="button"].qx-pg-dl:disabled {
+  opacity: 1;
+  background: var(--hc-bg3);
+  color: var(--hc-dim);
+}
+
+@media (max-width: 767px) {
+  .qx-pg-root {
+    --pg-bar: 52px;
+  }
+  .qx-pg-root .qx-pg-body {
+    flex-direction: column;
+  }
+  .qx-pg-root .qx-pg-brand {
+    width: auto;
+    padding: 0 14px;
+    border-inline-end: 0;
+  }
+  :is(.qx-clean, :root:has(.qx-clean)) .qx-pg-top [data-slot="button"] {
+    border-inline-end: 0;
+  }
+  .qx-pg-root .qx-pg-top[data-layout="mobile"] > :first-child {
+    display: flex;
+    align-items: center;
+    padding-inline-start: 6px;
+  }
+  .qx-pg-root .qx-pg-top-end {
+    border-inline-start: 1px solid var(--hc-line);
+  }
+  /* The canvas keeps the top of the screen; the sheet gets the rest */
+  .qx-pg-root .qx-pg-canvas-col {
+    flex: none;
+    height: 40svh;
+    min-height: 15rem;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .qx-pg-root .qx-pg-ctop {
+    display: none;
+  }
+  .qx-pg-root .qx-pg-scorebar {
+    padding: 0 12px 12px;
+  }
+  .qx-pg-root .qx-pg-score {
+    height: 52px;
+    gap: 12px;
+  }
+  .qx-pg-root .qx-pg-score-n {
+    font-size: 28px;
+  }
+  .qx-pg-root .qx-pg-ihd {
+    padding: 14px 16px 12px;
+  }
+  .qx-pg-root .qx-pg-ihd h2 {
+    font-size: 19px;
+    line-height: 24px;
+  }
+  .qx-pg-root .qx-pg-grp {
+    padding: 16px 16px 20px;
+  }
+}

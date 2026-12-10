@@ -8,6 +8,8 @@
 @import "./clean-account.css";
 /* The community's pages, in that look. */
 @import "./clean-community.css";
+/* The playground's editor in that look, both themes (layout B). */
+@import "./clean-playground.css";
 @import "streamdown/styles.css";
 
 @source "../node_modules/streamdown/dist";

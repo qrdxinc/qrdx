@@ -1,32 +1,45 @@
 "use client";
 
 import { ScrollArea } from "@repo/design-system/components/ui/scroll-area";
+import { cn } from "@repo/design-system/lib/utils";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@repo/design-system/components/ui/tabs";
-import { Brush2, Edit2, MagicStar } from "iconsax-reactjs";
+  Brush2,
+  Colorfilter,
+  DocumentDownload,
+  Edit2,
+  Eye,
+  Grid1,
+  type Icon,
+  Image,
+  Keyboard,
+  MagicStar,
+  People,
+  PictureFrame,
+} from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import type * as React from "react";
+import { useRef } from "react";
 import { useDownloadDialogStore } from "@/components/editor/action-bar/download-dialog-store";
 import { AnimatedBot } from "@/components/editor/ai/animated-bot";
 import { ChatInterface } from "@/components/editor/ai/chat-interface";
-import { ShineText } from "@/components/editor/ai/shine-border";
 import { ArtPanel } from "@/components/editor/art/art-panel";
-import { ContentControls } from "@/components/editor/control-sections/content-controls";
+import { useCommunitySheetStore } from "@/components/editor/community-sheet-store";
+import { FlatSectionsContext } from "@/components/editor/control-section";
+import {
+  ContentControls,
+  QuickStyles,
+} from "@/components/editor/control-sections/content-controls";
 import { DesignControls } from "@/components/editor/control-sections/design-controls";
 import { NextStep } from "@/components/editor/next-step";
 import QrPresetSelect from "@/components/editor/qr-preset-select";
 import { useSavedThemes } from "@/components/editor/use-saved-themes";
+import { useKeyboardShortcutsModal } from "@/components/keyboard-shortcuts-trigger";
+import { PANE_SECTIONS, PANES, type Pane } from "@/components/playground/panes";
+import { usePane } from "@/components/playground/use-pane";
+import { TooltipWrapper } from "@/components/tooltip-wrapper";
 import { useAIQRGenerationCore } from "@/lib/hooks/use-ai-qr-generation-core";
-import {
-  type ControlTab,
-  useControlsTabFromUrl,
-} from "@/lib/hooks/use-controls-tab-from-url";
+import { useUserSettings } from "@/lib/hooks/use-user-settings";
 import { useQREditorStore } from "@/store/editor-store";
-import { usePlaygroundFocusStore } from "@/store/playground-focus-store";
 import type { QRStyle } from "@/types/theme";
 
 interface ThemeControlPanelProps {
@@ -34,32 +47,176 @@ interface ThemeControlPanelProps {
   onChange: (styles: QRStyle) => void;
 }
 
+/** The inspector's body, the rail's tab panel. */
+export const INSPECTOR_ID = "qx-pg-inspector";
+
 // Radix renders the viewport child as a table, which lets long rows widen it.
 const scrollAreaClass =
-  "h-full [&_[data-slot=scroll-area-viewport]>div]:!block";
+  "qx-pg-scroll h-full [&_[data-slot=scroll-area-viewport]>div]:!block";
 
-// A flat strip on the panel's hairline, not a filled box: each tab is its
-// label with a 2px line under the open one. Below about 340px across, the
-// icons drop so the labels still fit.
-const listClass = "flex h-11 w-full gap-0 rounded-none bg-transparent p-0";
-const triggerClass =
-  "text-muted-foreground hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground dark:data-[state=active]:border-foreground h-full flex-auto gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-1 text-[13px] shadow-none transition-colors data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:bg-transparent [&>svg]:@max-[19.5rem]:hidden";
+const PANE_ICONS: Record<Exclude<Pane, "ai">, Icon> = {
+  content: Edit2,
+  style: Brush2,
+  dots: Grid1,
+  eyes: Eye,
+  colors: Colorfilter,
+  logo: Image,
+  frame: PictureFrame,
+  art: MagicStar,
+  export: DocumentDownload,
+};
 
-function GenerateTrigger({ thinking }: { thinking: boolean }) {
+/** The quick looks the Style pane opens with (the full gallery is one click on). */
+const STYLE_PANE_LOOKS = 12;
+
+/** Each pane's name, from the keys the tabs and sections already had. */
+function usePaneLabels(): Record<Pane, string> {
+  const panel = useTranslations("editor.qrControlPanel");
+  const design = useTranslations("editor.controlSections.designControls");
+  const logo = useTranslations("editor.controlSections.logoControls");
+  return {
+    content: panel("content"),
+    style: panel("style"),
+    dots: design("dots"),
+    eyes: design("eyes"),
+    colors: design("colors"),
+    logo: logo("logo"),
+    frame: design("frame"),
+    art: panel("art"),
+    ai: panel("generate"),
+    export: panel("export"),
+  };
+}
+
+/** The panes this deployment has: Generate only where AI is on. */
+function usePanes(aiAvailable: boolean): readonly Pane[] {
+  return aiAvailable ? PANES : PANES.filter((pane) => pane !== "ai");
+}
+
+/**
+ * The rail: one tab per pane, in the order the work goes (what it opens,
+ * each part of the look, Art, Generate, export), then the community themes
+ * and the keyboard shortcuts. A column of icon cells beside the inspector;
+ * on phones a row over the controls sheet that scrolls sideways.
+ */
+export function ControlRail({
+  orientation = "vertical",
+}: {
+  orientation?: "vertical" | "horizontal";
+}) {
   const t = useTranslations("editor.qrControlPanel");
-  // Same tab as its siblings (no coloured border); the only accent is a
-  // colour shine passing through the label every few seconds.
+  const more = useTranslations("editor.actionBar.moreMenu");
+  const community = useTranslations("editor.communitySheet");
+  const { pane, go, aiAvailable } = usePane();
+  const { isGenerating } = useAIQRGenerationCore();
+  const labels = usePaneLabels();
+  const panes = usePanes(aiAvailable);
+  const listRef = useRef<HTMLDivElement>(null);
+  const setCommunityOpen = useCommunitySheetStore((state) => state.setOpen);
+  const { setOpen: openShortcuts } = useKeyboardShortcutsModal();
+  const { settings } = useUserSettings();
+  const shortcutsOn = settings?.keyboardShortcuts ?? true;
+  const vertical = orientation === "vertical";
+
+  // Arrow keys move along the rail (a tab list); Home and End jump to its ends.
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const back = vertical ? "ArrowUp" : "ArrowLeft";
+    const forward = vertical ? "ArrowDown" : "ArrowRight";
+    const index = panes.indexOf(pane);
+    let next: number | null = null;
+    if (event.key === forward) next = (index + 1) % panes.length;
+    else if (event.key === back)
+      next = (index - 1 + panes.length) % panes.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = panes.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    go(panes[next]);
+    listRef.current
+      ?.querySelector<HTMLButtonElement>(`[data-pane="${panes[next]}"]`)
+      ?.focus();
+  };
+
   return (
-    <TabsTrigger className={triggerClass} value="ai">
-      <AnimatedBot thinking={thinking} />
-      <ShineText className="font-medium" tone="color">
-        {t("generate")}
-      </ShineText>
-    </TabsTrigger>
+    <nav
+      aria-label={t("panes")}
+      className={cn("qx-pg-rail", !vertical && "qx-pg-rail-row")}
+      data-orientation={orientation}
+    >
+      <div
+        aria-orientation={orientation}
+        className="qx-pg-rail-list"
+        onKeyDown={onKeyDown}
+        ref={listRef}
+        role="tablist"
+      >
+        {panes.map((id) => {
+          const selected = id === pane;
+          const PaneIcon = id === "ai" ? null : PANE_ICONS[id];
+          return (
+            <button
+              aria-controls={INSPECTOR_ID}
+              aria-selected={selected}
+              className="qx-pg-rail-item"
+              data-pane={id}
+              id={`qx-pg-tab-${id}`}
+              key={id}
+              onClick={() => go(id)}
+              role="tab"
+              tabIndex={selected ? 0 : -1}
+              type="button"
+            >
+              {PaneIcon ? (
+                <PaneIcon
+                  aria-hidden
+                  className="qx-pg-rail-icon"
+                  variant={selected ? "Bold" : "Linear"}
+                />
+              ) : (
+                <span aria-hidden className="qx-pg-rail-icon">
+                  <AnimatedBot thinking={isGenerating} />
+                </span>
+              )}
+              <span className="qx-pg-rail-label">{labels[id]}</span>
+            </button>
+          );
+        })}
+      </div>
+      {vertical && (
+        <div className="qx-pg-rail-extra">
+          <TooltipWrapper label={community("communityThemes")} side="right">
+            <button
+              aria-label={community("communityThemes")}
+              className="qx-pg-rail-item"
+              onClick={() => setCommunityOpen(true)}
+              type="button"
+            >
+              <People aria-hidden className="qx-pg-rail-icon" />
+            </button>
+          </TooltipWrapper>
+          {shortcutsOn && (
+            <TooltipWrapper
+              kbd="?"
+              label={more("keyboardShortcuts")}
+              side="right"
+            >
+              <button
+                aria-label={more("keyboardShortcuts")}
+                className="qx-pg-rail-item"
+                onClick={() => openShortcuts(true)}
+                type="button"
+              >
+                <Keyboard aria-hidden className="qx-pg-rail-icon" />
+              </button>
+            </TooltipWrapper>
+          )}
+        </div>
+      )}
+    </nav>
   );
 }
 
-/** Step 3, under the Design and Art tabs on wide screens (phones have the bottom bar). */
+/** Step 3, at the end of the Export and Art panes on wide screens (phones have the bottom bar). */
 function DownloadStep() {
   const t = useTranslations("editor.qrControlPanel");
   const hasContent = useQREditorStore((state) => state.value.trim() !== "");
@@ -76,106 +233,88 @@ function DownloadStep() {
 }
 
 /**
- * The editor's left panel, read as steps: Content (what it opens) → Design
- * (how it looks; Art puts a picture in the code and Generate, only where
- * this deployment has AI, designs from a description) → Download. The old
- * "Settings" tab URL opens Design at the Logo section, and a link's
- * ?section= at its section.
+ * The inspector: the pane the rail picked, under its name and the step it
+ * belongs to. Content (what the code opens) → the look, one part per pane
+ * (Style, Dots, Eyes, Colors, Logo, Frame; Art puts a picture in the code
+ * and Generate, only where this deployment has AI, designs from a
+ * description) → Export, with Download. The old "Settings" tab URL opens
+ * the Logo pane, and a link's ?section= the pane that holds the section.
  */
 const ThemeControlPanel = ({ styles, onChange }: ThemeControlPanelProps) => {
   const t = useTranslations("editor.qrControlPanel");
-  const { tab, handleSetTab, aiAvailable } = useControlsTabFromUrl();
+  const { pane, go, focusSection } = usePane();
   const { isGenerating } = useAIQRGenerationCore();
-  const focusSection = usePlaygroundFocusStore((state) => state.section);
-  const setFocusSection = usePlaygroundFocusStore((state) => state.setSection);
-  const view: ControlTab = tab === "settings" ? "customisations" : tab;
-  const focus =
-    tab === "settings"
-      ? "logo"
-      : view === "customisations"
-        ? (focusSection ?? undefined)
-        : undefined;
-  // The style picker lives in the Design tab; a signed-in person's saved
-  // themes load whichever tab is open.
+  const labels = usePaneLabels();
+  // A signed-in person's saved themes load whichever pane is open.
   useSavedThemes();
 
-  const changeTab = (next: ControlTab) => {
-    setFocusSection(null);
-    handleSetTab(next);
-  };
+  const step =
+    pane === "content" || pane === "art" || pane === "ai"
+      ? t(`steps.${pane}`)
+      : t("steps.customisations");
 
-  const panelContent = (value: ControlTab, children: React.ReactNode) => (
-    <TabsContent
-      className="mt-0 min-h-0 overflow-hidden data-[state=inactive]:hidden"
-      value={value}
-    >
-      {children}
-    </TabsContent>
-  );
+  let body: React.ReactNode;
+  if (pane === "content") {
+    body = (
+      <ScrollArea className={scrollAreaClass}>
+        <ContentControls onNext={() => go("style")} />
+      </ScrollArea>
+    );
+  } else if (pane === "art") {
+    body = (
+      <ScrollArea className={scrollAreaClass}>
+        <ArtPanel onChange={onChange} styles={styles} />
+        <DownloadStep />
+      </ScrollArea>
+    );
+  } else if (pane === "ai") {
+    body = <ChatInterface />;
+  } else {
+    body = (
+      <ScrollArea className={scrollAreaClass}>
+        <FlatSectionsContext.Provider value={true}>
+          {pane === "style" && (
+            <div className="qx-pg-grp space-y-4">
+              <div className="flex items-center gap-2">
+                <span className="text-muted-foreground w-9 shrink-0 text-xs font-medium">
+                  {t("style")}
+                </span>
+                <QrPresetSelect
+                  className="h-9 md:min-w-0"
+                  disabled={isGenerating}
+                  withSavedThemes={false}
+                />
+              </div>
+              <QuickStyles count={STYLE_PANE_LOOKS} />
+            </div>
+          )}
+          <DesignControls
+            focus={focusSection ?? undefined}
+            key={pane}
+            onChange={onChange}
+            only={PANE_SECTIONS[pane]}
+            styles={styles}
+          />
+        </FlatSectionsContext.Provider>
+        {pane === "export" && <DownloadStep />}
+      </ScrollArea>
+    );
+  }
 
   return (
-    <Tabs
-      className="flex min-h-0 w-full flex-1 flex-col gap-0"
-      onValueChange={(next) => changeTab(next as ControlTab)}
-      value={view}
+    <section
+      aria-labelledby={`qx-pg-tab-${pane}`}
+      className="qx-pg-insp"
+      id={INSPECTOR_ID}
+      role="tabpanel"
     >
-      <div className="@container border-b px-3">
-        <TabsList className={listClass}>
-          <TabsTrigger className={triggerClass} value="content">
-            <Edit2 className="size-4" />
-            {t("content")}
-          </TabsTrigger>
-          <TabsTrigger className={triggerClass} value="customisations">
-            <Brush2 className="size-4" />
-            {t("design")}
-          </TabsTrigger>
-          <TabsTrigger className={triggerClass} value="art">
-            <MagicStar className="size-4" />
-            {t("art")}
-          </TabsTrigger>
-          {aiAvailable && <GenerateTrigger thinking={isGenerating} />}
-        </TabsList>
-      </div>
-      {/* Where this tab sits in the work, in plain words. */}
-      <p className="text-muted-foreground shrink-0 px-4 pt-2.5 text-xs">
-        {t(`steps.${view}`)}
-      </p>
-
-      {panelContent(
-        "content",
-        <ScrollArea className={scrollAreaClass}>
-          <ContentControls onNext={() => changeTab("customisations")} />
-        </ScrollArea>,
-      )}
-
-      {panelContent(
-        "customisations",
-        <ScrollArea className={scrollAreaClass}>
-          <div className="flex items-center gap-2 border-b py-2 pe-2 ps-4">
-            <span className="text-muted-foreground w-9 shrink-0 text-xs font-medium">
-              {t("style")}
-            </span>
-            <QrPresetSelect
-              className="h-9 md:min-w-0"
-              disabled={isGenerating}
-              withSavedThemes={false}
-            />
-          </div>
-          <DesignControls focus={focus} onChange={onChange} styles={styles} />
-          <DownloadStep />
-        </ScrollArea>,
-      )}
-
-      {panelContent(
-        "art",
-        <ScrollArea className={scrollAreaClass}>
-          <ArtPanel onChange={onChange} styles={styles} />
-          <DownloadStep />
-        </ScrollArea>,
-      )}
-
-      {aiAvailable && panelContent("ai", <ChatInterface />)}
-    </Tabs>
+      <header className="qx-pg-ihd">
+        <h2>{labels[pane]}</h2>
+        {/* Where this pane sits in the work, in plain words. */}
+        <p>{step}</p>
+      </header>
+      <div className="qx-pg-ibd">{body}</div>
+    </section>
   );
 };
 
