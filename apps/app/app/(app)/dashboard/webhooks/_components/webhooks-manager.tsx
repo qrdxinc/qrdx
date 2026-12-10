@@ -354,9 +354,10 @@ export function WebhooksManager({
   };
 
   return (
-    <div className="space-y-4">
+    <div>
       {canManage && (
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        // A ruled row of the settings stack: what endpoints get, then Add endpoint.
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t py-6">
           <p className="text-muted-foreground text-sm">
             {t("eventsFromThisWorkspaceAre")}
           </p>

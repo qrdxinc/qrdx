@@ -137,7 +137,7 @@ export function UsageMeters({
   return (
     <div className="space-y-8">
       {capped.length > 0 && (
-        <ul className="qs-meters">
+        <ul className="qs-meters" data-n={capped.length}>
           {capped.map((meter) => (
             <MeterRow context={context} key={meter.id} meter={meter} />
           ))}

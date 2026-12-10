@@ -456,12 +456,38 @@
   letter-spacing: -0.4px;
 }
 
-/* The meters: ruled cells sharing their borders. */
+/*
+ * The meters: ruled cells sharing their borders. One column on phones, two
+ * from 640 px, three from 1024 px (four meters read as two by two); a last
+ * cell alone in its row spans the rest of it, so no row ends in an empty cell.
+ */
 .qs-meters {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid var(--hc-line);
   border-inline-start: 1px solid var(--hc-line);
+}
+@media (min-width: 640px) {
+  .qs-meters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qs-meters > li:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) {
+  .qs-meters:not([data-n="4"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .qs-meters:not([data-n="4"]) > li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .qs-meters:not([data-n="4"]) > li:last-child:nth-child(3n + 1) {
+    grid-column: span 3;
+  }
+  .qs-meters:not([data-n="4"]) > li:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
 }
 .qs-meters > li {
   display: flex;

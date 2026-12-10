@@ -131,7 +131,7 @@ export default async function WebhooksPage() {
         )}
 
         {/* Showing a signing secret asks "Confirm it's you". */}
-        <div className="qs-block">
+        <div className="qs-block" data-flush="">
           <ConfirmIdentityProvider>
             <WebhooksManager
               allowed={allowed}
