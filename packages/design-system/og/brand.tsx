@@ -309,17 +309,26 @@ interface ArticleOgImageProps {
 }
 
 /**
- * One article's Open Graph image (a customer story): the brand frame with
- * the section as the eyebrow, and the byline and tag in the bottom row.
+ * One article's card (a customer story): the brand frame with the section as
+ * the eyebrow, and the byline and tag in the bottom row. For an app that
+ * loads the fonts itself (the private site); others use
+ * renderArticleOgImage.
  */
-export async function renderArticleOgImage({
+export function ArticleOgImage({
   section,
   title,
   byline,
   tag,
 }: ArticleOgImageProps) {
-  return new ImageResponse(
-    <Frame eyebrow={section} footer={byline} footerEnd={tag} title={title} />,
-    { ...ogSize, fonts: await loadOgFonts() }
+  return (
+    <Frame eyebrow={section} footer={byline} footerEnd={tag} title={title} />
   );
+}
+
+/** One article's Open Graph image (ArticleOgImage), with the fonts. */
+export async function renderArticleOgImage(props: ArticleOgImageProps) {
+  return new ImageResponse(<ArticleOgImage {...props} />, {
+    ...ogSize,
+    fonts: await loadOgFonts(),
+  });
 }
