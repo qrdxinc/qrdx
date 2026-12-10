@@ -10,34 +10,16 @@ import { HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
 import { SeasonStage } from "./site-characters";
 import { type SlotSizes, useSiteSlots } from "./site-slots";
-import { Sprite } from "./sprite";
+import { Sprite, spriteHeight, spriteRatio } from "./sprite";
 import { addTick, prefersReducedMotion } from "./ticker";
 
+// Widths at twice the sprites' grids (sprite.tsx), so every pixel is 2×2.
 export const TREE_WIDTH = 38;
-const TREE_RATIO = 512 / 309;
 export const SNOWMAN_WIDTH = 38;
-const SNOWMAN_RATIO = 512 / 308;
 const GIFT_WIDTH = 40;
-const GIFT_RATIO = 512 / 436;
 const BAUBLE_WIDTH = 24;
-const BAUBLE_RATIO = 512 / 404;
-
-// Where the tree's lights are in its render (309×512 px).
-const LIGHTS = [
-  [160, 30],
-  [86, 197],
-  [223, 142],
-  [231, 205],
-  [229, 294],
-  [274, 318],
-  [224, 414],
-];
-const LIGHT_IDS = LIGHTS.map((_, i) => `light-${i}`);
-// The snowman's coal eyes in its render (308×512 px): centre and radius.
-const SNOWMAN_EYES = [
-  { id: "left", cx: 109, cy: 151, r: 12 },
-  { id: "right", cx: 199, cy: 150, r: 12 },
-];
+// The gift's lid is the top 6 of its 17 rows.
+const LID_SEAM = 6 / 17;
 
 const overlaps = (a: DOMRect, b: DOMRect, pad = 0) =>
   a.left < b.right + pad &&
@@ -104,22 +86,9 @@ export function ChristmasTree({ left, top }: { left: number; top: number }) {
         <Sprite
           name="tree"
           width={TREE_WIDTH}
-          height={Math.round(TREE_WIDTH * TREE_RATIO)}
+          parts={{ L: styles.lightA, l: styles.lightB }}
           className="h-auto w-full"
         />
-        {LIGHTS.map(([x, y], i) => (
-          <span
-            key={LIGHT_IDS[i]}
-            className={styles.light}
-            style={
-              {
-                left: `${(x / 309) * 100}%`,
-                top: `${(y / 512) * 100}%`,
-                "--delay": `${-(i * 0.37).toFixed(2)}s`,
-              } as CSSProperties
-            }
-          />
-        ))}
       </span>
     </button>
   );
@@ -151,8 +120,8 @@ export function Snowman({
       const ease = Math.min(1, dt * 14);
       eyeX += (targetX - eyeX) * ease;
       eyeY += (targetY - eyeY) * ease;
-      snowman.style.setProperty("--px", `${eyeX.toFixed(2)}px`);
-      snowman.style.setProperty("--py", `${eyeY.toFixed(2)}px`);
+      snowman.style.setProperty("--px", `${Math.round(eyeX)}px`);
+      snowman.style.setProperty("--py", `${Math.round(eyeY)}px`);
       if (Math.abs(targetX - eyeX) < 0.05 && Math.abs(targetY - eyeY) < 0.05) {
         stop = null;
         return false;
@@ -165,9 +134,9 @@ export function Snowman({
       const dy = event.clientY - (rect.top + rect.height * 0.3);
       const distance = Math.hypot(dx, dy) || 1;
       const reach = Math.min(1, distance / 140);
-      // Offsets in the render's pixels (the overlay shares its viewBox).
-      targetX = (dx / distance) * 5 * reach;
-      targetY = (dy / distance) * 4 * reach;
+      // In the sprite's pixels: a pixel either way.
+      targetX = (dx / distance) * reach;
+      targetY = (dy / distance) * 0.6 * reach;
       if (!stop) stop = addTick(tick);
     };
     let hopTimer = 0;
@@ -207,31 +176,9 @@ export function Snowman({
         <Sprite
           name="snowman"
           width={width}
-          height={Math.round(width * SNOWMAN_RATIO)}
+          parts={{ p: styles.pupil }}
           className="h-auto w-full"
         />
-        {/* Coal eyes redrawn so they can look around */}
-        <svg
-          aria-hidden
-          viewBox="0 0 308 512"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        >
-          {SNOWMAN_EYES.map((eye) => (
-            <g key={eye.id}>
-              <circle cx={eye.cx} cy={eye.cy} r={eye.r + 4} fill="#E7E6E9" />
-              <g className={styles.pupil}>
-                <circle cx={eye.cx} cy={eye.cy} r={eye.r} fill="#17171A" />
-                <circle
-                  cx={eye.cx - 3}
-                  cy={eye.cy - 4}
-                  r={3}
-                  fill="#fff"
-                  opacity=".8"
-                />
-              </g>
-            </g>
-          ))}
-        </svg>
       </span>
     </button>
   );
@@ -240,7 +187,7 @@ export function Snowman({
 /** A gift on the bottom edge; a click lifts its lid to show a tiny real QR card. */
 export function Gift({ right }: { right: number }) {
   const ref = useRef<HTMLButtonElement>(null);
-  const height = Math.round(GIFT_WIDTH * GIFT_RATIO);
+  const height = spriteHeight("gift", GIFT_WIDTH);
   useEffect(() => {
     const gift = ref.current;
     if (!gift) return;
@@ -279,19 +226,22 @@ export function Gift({ right }: { right: number }) {
       data-open="false"
       style={{ right, width: GIFT_WIDTH, height }}
     >
-      <span className={styles.giftGlow} />
-      {/* The box: the render below its lid seam (41% down) */}
-      <span className="absolute inset-0 block [clip-path:inset(41%_0_0_0)]">
+      {/* The box: the sprite below its lid seam */}
+      <span
+        className="absolute inset-0 block"
+        style={{ clipPath: `inset(${LID_SEAM * 100}% 0 0 0)` }}
+      >
         {sprite}
       </span>
       <span className={styles.giftCard}>
-        <span className="grid size-full place-items-center rounded-[3px] bg-white p-[2px] shadow-sm ring-1 ring-black/10">
+        <span className="grid size-full place-items-center bg-white p-[2px] ring-1 ring-black/10">
           <QRCodeSVG value={CANONICAL_ORIGIN} size={64} className="size-full" />
         </span>
       </span>
-      {/* The lid: the render above the seam, hinged on its left */}
+      {/* The lid: the sprite above the seam, hinged on its left */}
       <span
-        className={cn(styles.giftLid, "block [clip-path:inset(0_0_59%_0)]")}
+        className={cn(styles.giftLid, "block")}
+        style={{ clipPath: `inset(0 0 ${(1 - LID_SEAM) * 100}% 0)` }}
       >
         {sprite}
       </span>
@@ -300,9 +250,9 @@ export function Gift({ right }: { right: number }) {
 }
 
 const SIZES: SlotSizes = {
-  top: { width: TREE_WIDTH, height: TREE_WIDTH * TREE_RATIO },
-  mid: { width: SNOWMAN_WIDTH, height: SNOWMAN_WIDTH * SNOWMAN_RATIO },
-  bottom: { width: GIFT_WIDTH, height: GIFT_WIDTH * GIFT_RATIO },
+  top: { width: TREE_WIDTH, height: spriteHeight("tree", TREE_WIDTH) },
+  mid: { width: SNOWMAN_WIDTH, height: spriteHeight("snowman", SNOWMAN_WIDTH) },
+  bottom: { width: GIFT_WIDTH, height: spriteHeight("gift", GIFT_WIDTH) },
   rest: 56,
 };
 
@@ -319,12 +269,11 @@ function ChristmasScene({ stage }: { stage: HTMLDivElement }) {
           rest={slots.hang.rest + slots.hang.anchor.y}
           sprite="bauble"
           width={BAUBLE_WIDTH}
-          ratio={BAUBLE_RATIO}
+          ratio={spriteRatio("bauble")}
           onNear="nudge"
           onClick="swing"
           label="Bauble"
           cue="seasonal-bauble"
-          className="drop-shadow-[0_3px_4px_rgb(0_0_0/0.25)]"
         />
       )}
       {slots.top && (
