@@ -46,24 +46,25 @@
   }
 }
 /* The header's ASCII field (components/community/header-field-art.tsx): the community's own address as a QR code
-   drawn in glyphs, faint, on the header's far side and fading toward the text, while a slow wave re-rolls a few
-   glyphs at a time (none with reduced motion). From 721 px up, where it has room beside the text; phones keep the
-   plain header, so nothing sits behind the words. The text and the bar are positioned, so they paint over it. */
+   drawn in glyphs, faint, in the room the header leaves beside its text (the title's measure is 900 px), fading in
+   from that side, while a slow wave re-rolls a few glyphs at a time (none with reduced motion). From 1280 px up,
+   where that room exists; narrower screens keep the plain header, so nothing sits behind the words. The text and
+   the bar are positioned, so they paint over it. */
 .qx-clean .qx-cm-field {
   position: absolute;
   inset-block: 0;
   inset-inline-end: 0;
   display: none;
-  width: 58%;
+  width: calc(100% - 900px - 2 * var(--hc-px));
   overflow: hidden;
   align-items: center;
   justify-content: flex-end;
   padding-inline-end: var(--hc-px);
   pointer-events: none;
-  font-size: 9px;
+  font-size: 11px;
   color: color-mix(in oklab, var(--hc-ink) 14%, transparent);
   mask-image:
-    linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 40%, #000 72%),
+    linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.5) 25%, #000 55%),
     linear-gradient(
       to bottom,
       transparent 0%,
@@ -80,7 +81,7 @@
 [dir="rtl"] .qx-clean .qx-cm-field {
   justify-content: flex-start;
   mask-image:
-    linear-gradient(to left, transparent 0%, rgb(0 0 0 / 0.35) 40%, #000 72%),
+    linear-gradient(to left, transparent 0%, rgb(0 0 0 / 0.5) 25%, #000 55%),
     linear-gradient(
       to bottom,
       transparent 0%,
@@ -93,19 +94,9 @@
 .qx-clean .qx-cm-bar {
   position: relative;
 }
-@media (min-width: 721px) {
-  .qx-clean .qx-cm-field {
-    display: flex;
-  }
-}
-@media (min-width: 1024px) {
-  .qx-clean .qx-cm-field {
-    font-size: 10px;
-  }
-}
 @media (min-width: 1280px) {
   .qx-clean .qx-cm-field {
-    font-size: 11px;
+    display: flex;
   }
 }
 .qx-clean .qx-cm-bar {
