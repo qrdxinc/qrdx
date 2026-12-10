@@ -1,0 +1,36 @@
+---
+title: "Saved barcodes in 23 formats, a scanner that reads more, and new download formats"
+description: "Keep barcodes in your workspace, make 12 more kinds of them, install the scanner as an app, and download QR codes as WebP, BMP, ICO, GIF, TIFF or CMYK TIFF."
+date: "2026-11-25"
+tags: ["Barcodes", "Scanner", "Downloads"]
+version: "0.11.0"
+---
+
+## Barcodes in your workspace
+
+**Barcodes** in the dashboard's sidebar keeps the barcodes you make, with search, a format filter, folders, a trash and bulk actions. **New barcode** opens from that page, from the **Create** menu and from ⌘K. Free keeps up to 1,000 barcodes, Pro 10,000 and Business 100,000.
+
+For developers, `GET /v1/barcode` makes a barcode image with no API key, `/v1/barcodes` saves and manages them with one, and MCP has `generate_barcode` and `save_barcode`. [Barcode API](/docs/developers/barcode-api).
+
+## 23 barcode formats
+
+Twelve are new: Codabar, Code 93, ISBN, ISSN and ISMN (with the number printed above the bars), GS1 DataBar and DataBar Expanded, USPS Intelligent Mail, Micro QR, rMQR, MaxiCode and DotCode. Every format downloads as PNG, JPG, WebP, AVIF, BMP, SVG, PDF or EPS. The scan check covers 21 of the 23. It can't read DotCode or Intelligent Mail, so for those two it says they weren't checked instead of passing or failing them.
+
+## The scanner
+
+[The scanner](/scan) now reads Micro QR, rMQR, MaxiCode (from an upright picture of just the code), every kind of GS1 DataBar, Code 93, Codabar and ITF-14. A DataBar shows as the product's GS1 data.
+
+**Install it as an app.** Under the scanner, **Install app** in Chrome, Edge or Samsung Internet adds **QRdx Scanner** to your phone or computer; on iPhone and iPad, **Add to Home Screen** shows the steps. It opens straight to the scanner in its own window, has **Scan with camera** and **Scan from image** shortcuts, and works offline once you've scanned a code with it.
+
+## More ways to download a QR code
+
+| Format | What it's for |
+| --- | --- |
+| WebP | Small, lossless images for the web |
+| BMP | Older software that wants uncompressed 24-bit images |
+| ICO | A favicon, with 16, 32, 48 and 256 px images in one file |
+| GIF | Up to 256 colors; a design that wouldn't scan in 256 colors can't be saved as GIF |
+| TIFF | 300 dpi files for print and publishing tools |
+| CMYK TIFF | Print files with black as black ink only |
+
+WebP sits next to PNG; the others are under **More formats** in the editor's download dialog and a code's menu. All six are also in bulk ZIPs, in the image API (`format=webp`, `bmp`, `ico`, `gif`, `tiff` or `tiff-cmyk`), the CLI and MCP, on every plan. [Which format to choose](/docs/help/getting-started/download-and-print#which-format-to-choose).
