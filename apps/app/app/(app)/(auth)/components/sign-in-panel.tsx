@@ -25,10 +25,12 @@ import { type AuthDialogMode, showsSignIn } from "@/lib/analytics/auth-prompt";
 import { signUpLanding } from "@/lib/analytics/landing";
 import { offersSignIn, type SignInOptions } from "@/lib/auth/sign-in-options";
 import { pendingInviteCode } from "@/lib/invites/invite-client";
+import { browserHasPasskeys, passkeysWorkOn } from "@/lib/passkeys";
 import { signInPath } from "@/lib/safe-redirect";
 import { socialSignInErrorPath } from "../sign-in/_lib/error-message";
+import { emailStepLastUsed } from "./after-email";
 import { EmailCodeSignIn } from "./email-code-sign-in";
-import { PasskeySignIn } from "./passkey-sign-in";
+import type { PasskeyView } from "./passkey-after-email";
 import type { SecondStep } from "./second-step";
 import { useSignInOptions } from "./use-sign-in-options";
 
@@ -77,13 +79,15 @@ export interface SignInPanelProps {
 }
 
 /**
- * The sign-in UI itself: Google, GitHub, an email code, workspace SSO and a
- * passkey, with "Last used" and the legal footer. Only the ways this
- * deployment can run are shown; with none of them, it says sign-in isn't
- * set up and points whoever runs the site to the self-hosting guide. Where
- * SSO runs, an email whose company signs in with it is offered SSO before a
- * code is sent (email-code-sign-in.tsx). The dialog (auth-dialog.tsx) and
- * the /sign-in page both render it, so the two can't drift apart.
+ * The sign-in UI itself: Google, GitHub, an email and workspace SSO, with
+ * "Last used" and the legal footer. The address comes first: where SSO runs,
+ * an email whose company signs in with it is offered SSO; an account with a
+ * passkey that works here is asked for it (it counts as both steps); else a
+ * code is sent (email-code-sign-in.tsx, after-email.ts). No passkey before
+ * an email. Only the ways this deployment can run are shown; with none of
+ * them, it says sign-in isn't set up and points whoever runs the site to the
+ * self-hosting guide. The dialog (auth-dialog.tsx) and the /sign-in page
+ * both render it, so the two can't drift apart.
  */
 export function SignInPanel({
   mode = "signin",
@@ -110,8 +114,13 @@ export function SignInPanel({
   // whether its domain requires it.
   const [ssoOfferFor, setSsoOfferFor] = useState<string | null>(null);
   const [ssoOfferRequired, setSsoOfferRequired] = useState(false);
-  // A step after the email (the code, or the SSO offer) has the panel.
-  const emailStepPassed = Boolean(codeSentTo || ssoOfferFor);
+  // The address's account has a passkey: its step, and which part shows.
+  const [passkeyStep, setPasskeyStep] = useState<{
+    email: string;
+    view: PasskeyView;
+  } | null>(null);
+  // A step after the email (the code, the SSO offer, the passkey) has the panel.
+  const emailStepPassed = Boolean(codeSentTo || ssoOfferFor || passkeyStep);
   // The email code was right and two-step verification asks for a second
   // step; which method is on screen (null while it's worked out).
   const [twoFactor, setTwoFactor] = useState(false);
@@ -126,10 +135,22 @@ export function SignInPanel({
   const askFailed = nothingOffered && failed;
   const affiliates = useAvailability().has("affiliates");
   const invites = useAvailability().has("inviteRewards");
+  // Passkeys work here: this deployment, this browser and this page's origin
+  // (a preview deployment's URL isn't the app's). Known after mounting.
+  const passkeysOffered = useAvailability().has("passkeys");
+  const [passkeysHere, setPasskeysHere] = useState(false);
 
   useEffect(() => {
     if (shown) setLastLoginMethod(authClient.getLastUsedLoginMethod());
   }, [shown]);
+
+  useEffect(() => {
+    setPasskeysHere(
+      passkeysOffered &&
+        browserHasPasskeys() &&
+        passkeysWorkOn(window.location.origin),
+    );
+  }, [passkeysOffered]);
 
   const socialSignIn = async (
     provider: "google" | "github",
@@ -175,6 +196,7 @@ export function SignInPanel({
     window.setTimeout(() => {
       setCodeSentTo(null);
       setSsoOfferFor(null);
+      setPasskeyStep(null);
       setTwoFactor(false);
       setSecondStep(null);
       setEmailFormKey((key) => key + 1);
@@ -182,6 +204,9 @@ export function SignInPanel({
   };
 
   const busy = isGoogleLoading || isGithubLoading;
+  // The email step: wherever codes can be sent, and where only a passkey can
+  // follow it (no codes here, but Google, GitHub or SSO are, so accounts exist).
+  const emailStep = options.email || (passkeysHere && !nothingOffered);
   const providers = [
     {
       id: "google",
@@ -215,13 +240,17 @@ export function SignInPanel({
               : t("twoStepVerification")
             : codeSentTo
               ? t("checkYourEmail")
-              : ssoOfferFor
-                ? t("signInWithSso")
-                : notSetUp
-                  ? t("signInIsntSetUp")
-                  : isSignIn
-                    ? t("signInToQrdx")
-                    : t("createYourQrdxAccount")}
+              : passkeyStep
+                ? passkeyStep.view === "other"
+                  ? t("chooseHowToSignIn")
+                  : tStep("titles.passkey")
+                : ssoOfferFor
+                  ? t("signInWithSso")
+                  : notSetUp
+                    ? t("signInIsntSetUp")
+                    : isSignIn
+                      ? t("signInToQrdx")
+                      : t("createYourQrdxAccount")}
         </Title>
         <Description className="text-muted-foreground text-sm text-pretty">
           {twoFactor
@@ -235,15 +264,24 @@ export function SignInPanel({
                     </span>
                   ),
                 })
-              : ssoOfferFor
-                ? ssoOfferRequired
-                  ? t("yourCompanyRequiresSingleSign")
-                  : t("yourCompanySignsInWith")
-                : notSetUp
-                  ? t("thisSiteHasNoEmail")
-                  : isSignIn
-                    ? t("pickUpWhereYouLeft")
-                    : t("freeToStartNoCard")}
+              : passkeyStep
+                ? t.rich("signingInAs", {
+                    email: passkeyStep.email,
+                    strong: (chunks) => (
+                      <span className="font-medium break-all text-foreground">
+                        {chunks}
+                      </span>
+                    ),
+                  })
+                : ssoOfferFor
+                  ? ssoOfferRequired
+                    ? t("yourCompanyRequiresSingleSign")
+                    : t("yourCompanySignsInWith")
+                  : notSetUp
+                    ? t("thisSiteHasNoEmail")
+                    : isSignIn
+                      ? t("pickUpWhereYouLeft")
+                      : t("freeToStartNoCard")}
         </Description>
       </div>
 
@@ -352,7 +390,7 @@ export function SignInPanel({
         </div>
       )}
 
-      {!emailStepPassed && providers.length > 0 && options.email && (
+      {!emailStepPassed && providers.length > 0 && emailStep && (
         <div className="flex items-center gap-3 px-6 py-4" data-si="or">
           <Separator className="flex-1" />
           <span className="text-xs text-muted-foreground">{t("or")}</span>
@@ -360,11 +398,13 @@ export function SignInPanel({
         </div>
       )}
 
-      {options.email && (
+      {emailStep && (
         <EmailCodeSignIn
           disabled={busy}
+          emailCodes={options.email}
           key={emailFormKey}
-          lastUsed={lastLoginMethod === "email-otp"}
+          lastUsed={emailStepLastUsed(lastLoginMethod)}
+          onPasskeyStepChange={setPasskeyStep}
           onSecondStepChange={setSecondStep}
           onSentToChange={setCodeSentTo}
           onSignedIn={handleEmailSignedIn}
@@ -376,6 +416,8 @@ export function SignInPanel({
             setTwoFactor(active);
             if (!active) setSecondStep(null);
           }}
+          otherWays={providers}
+          passkeys={passkeysHere}
           redirectTo={redirectTo}
           sentTo={codeSentTo}
           socialSignIn={options.google && options.github}
@@ -392,16 +434,6 @@ export function SignInPanel({
           callbackURL={callbackURL}
           disabled={busy}
           lastUsed={lastLoginMethod === "sso"}
-        />
-      )}
-
-      {/* Last in the list: a passkey signs in on its own (it counts as both steps), but only for someone who already added one. */}
-      {!emailStepPassed && isSignIn && (
-        <PasskeySignIn
-          disabled={busy}
-          lastUsed={lastLoginMethod === "passkey"}
-          onSignedIn={() => onSignedIn?.()}
-          redirectTo={redirectTo}
         />
       )}
 
