@@ -20,7 +20,7 @@ export const SEASON_OVERRIDE_STORAGE_KEY = "qrdx:season-override";
  * A window whose start is after its end wraps the new year.
  */
 const SEASON_WINDOWS: { season: Season; start: number; end: number }[] = [
-  { season: "christmas", start: 1218, end: 1226 },
+  { season: "christmas", start: 1211, end: 1226 },
   { season: "new-year", start: 1227, end: 102 },
   { season: "halloween", start: 1020, end: 1102 },
   { season: "winter", start: 1201, end: 228 },

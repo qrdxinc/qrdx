@@ -19,8 +19,8 @@ describe("season windows (inclusive, UTC)", () => {
     ["2026-11-03", null],
     ["2026-11-30", null],
     ["2026-12-01", "winter"],
-    ["2026-12-17", "winter"],
-    ["2026-12-18", "christmas"],
+    ["2026-12-10", "winter"],
+    ["2026-12-11", "christmas"],
     ["2026-12-26", "christmas"],
     ["2026-12-27", "new-year"],
     ["2026-12-31", "new-year"],
@@ -38,9 +38,9 @@ describe("season windows (inclusive, UTC)", () => {
   }
 
   it("uses UTC days", () => {
-    assert.equal(getActiveSeason(new Date("2026-12-17T23:59:59Z")), "winter");
+    assert.equal(getActiveSeason(new Date("2026-12-10T23:59:59Z")), "winter");
     assert.equal(
-      getActiveSeason(new Date("2026-12-18T00:00:00Z")),
+      getActiveSeason(new Date("2026-12-11T00:00:00Z")),
       "christmas",
     );
   });

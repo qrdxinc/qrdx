@@ -1,15 +1,13 @@
 "use client";
 
 import { track } from "@repo/analytics";
-import { Button } from "@repo/design-system/components/ui/button";
-import { Ghost, MagicStar, Tree } from "iconsax-reactjs";
 import type { ColorConfig } from "qrdx/types";
 import {
   type CSSProperties,
-  type ReactNode,
   type Ref,
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -23,25 +21,36 @@ import { Snowman } from "./christmas";
 import { christmasPresets } from "./christmas-presets";
 import { FloatGhost, type GhostPlacement } from "./ghost";
 import { SpiderWeb } from "./glyphs";
-import { HALLOWEEN_PUMPKIN, halloweenPresets } from "./halloween-presets";
+import { halloweenPresets } from "./halloween-presets";
 import { HalloweenHeaderChrome } from "./header-chrome";
 import { Champagne } from "./new-year";
 import { newYearPresets } from "./new-year-presets";
 import styles from "./seasonal.module.css";
 import { clearRight, reservedRects, type Size } from "./site-slots";
+import {
+  Sprite,
+  type SpriteName,
+  spriteGrid,
+  spriteHeight,
+  spriteRatio,
+} from "./sprite";
 import { useActiveSeason } from "./use-season";
 
-const GHOST_RATIO = 512 / 431;
+const GHOST_SIZE = 36;
 
 type CanvasSeason = "halloween" | "christmas" | "new-year";
 
-/** The character on the canvas's bottom-right edge: its size and preferred `right`. */
+/**
+ * The character on the canvas's bottom-right edge: its size (a whole multiple
+ * of its pixel grid, plus the snow mound under the standing ones) and
+ * preferred `right`.
+ */
 const CORNER: Record<CanvasSeason, Size & { right: number }> = {
-  halloween: { width: 44, height: Math.round(44 * (512 / 295)), right: 14 },
-  christmas: { width: 34, height: Math.round(34 * (512 / 308)) + 8, right: 18 },
+  halloween: { width: 48, height: spriteHeight("cat", 48), right: 14 },
+  christmas: { width: 38, height: spriteHeight("snowman", 38) + 8, right: 18 },
   "new-year": {
-    width: 20,
-    height: Math.round(20 * (512 / 249)) + 8,
+    width: 22,
+    height: spriteHeight("champagne", 22) + 8,
     right: 20,
   },
 };
@@ -79,16 +88,14 @@ const CHIPS: Record<
   CanvasSeason,
   {
     title: string;
-    icon: ReactNode;
+    icon: SpriteName;
     presets: Record<string, ThemePreset>;
     chips: { id: string; label: string }[];
   }
 > = {
   halloween: {
     title: "Try a spooky style",
-    icon: (
-      <Ghost size={14} variant="Bulk" color={HALLOWEEN_PUMPKIN} aria-hidden />
-    ),
+    icon: "pumpkin",
     presets: halloweenPresets,
     chips: [
       { id: "halloweenPumpkin", label: "Pumpkin" },
@@ -99,7 +106,7 @@ const CHIPS: Record<
   },
   christmas: {
     title: "Try a festive style",
-    icon: <Tree size={14} variant="Bulk" color="#1F7A4D" aria-hidden />,
+    icon: "treeMini",
     presets: christmasPresets,
     chips: [
       { id: "christmasCandyCane", label: "Candy Cane" },
@@ -110,7 +117,7 @@ const CHIPS: Record<
   },
   "new-year": {
     title: "Try a New Year style",
-    icon: <MagicStar size={14} variant="Bulk" color="#C9A227" aria-hidden />,
+    icon: "star",
     presets: newYearPresets,
     chips: [
       { id: "newYearChampagne", label: "Champagne" },
@@ -163,6 +170,55 @@ function useLayerIn(
   return layer;
 }
 
+/**
+ * Halloween's fog on the canvas: a dither of single pixels in the page's
+ * ink, faint, fading up from the canvas's foot.
+ */
+function PixelMist({
+  offset = false,
+  style,
+}: {
+  offset?: boolean;
+  style: CSSProperties;
+}) {
+  const id = useId();
+  return (
+    <svg
+      aria-hidden
+      shapeRendering="crispEdges"
+      className={styles.fog}
+      style={style}
+    >
+      <defs>
+        <pattern id={id} width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect
+            x={offset ? 3 : 0}
+            y="0"
+            width="1"
+            height="1"
+            fill="currentColor"
+          />
+          <rect
+            x={offset ? 0 : 3}
+            y="3"
+            width="1"
+            height="1"
+            fill="currentColor"
+          />
+          <rect
+            x={offset ? 4 : 1}
+            y={offset ? 5 : 2}
+            width="1"
+            height="1"
+            fill="currentColor"
+          />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  );
+}
+
 function SeasonChips({
   season,
   chipsRef,
@@ -179,18 +235,19 @@ function SeasonChips({
       ref={chipsRef}
       className="pointer-events-auto absolute top-2 inset-s-2 flex max-w-[calc(100%-1rem)] items-center gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,black_calc(100%-24px),transparent)] [scrollbar-width:none]"
     >
-      <span className="flex shrink-0 items-center gap-1.5 pe-1 ps-1 text-xs text-muted-foreground">
-        {config.icon}
+      <span className="flex shrink-0 items-center gap-2 pe-1 ps-1 text-xs text-muted-foreground">
+        {/* At 1×: one pixel of art per pixel, beside 12 px text */}
+        <Sprite name={config.icon} width={spriteGrid(config.icon).columns} />
         <span className="hidden sm:inline">{config.title}</span>
       </span>
       {config.chips.map((chip) => {
         const look = config.presets[chip.id].styles;
         const active = preset === chip.id;
         return (
-          <Button
+          <button
             key={chip.id}
-            size="sm"
-            variant={active ? "secondary" : "outline"}
+            type="button"
+            className={styles.chip}
             aria-pressed={active}
             onClick={() => {
               applyThemePreset(chip.id);
@@ -199,13 +256,13 @@ function SeasonChips({
           >
             <span
               aria-hidden
-              className="size-3 rounded-full ring-1 ring-border"
+              className={styles.swatch}
               style={{
                 background: `linear-gradient(135deg, ${solid(look.fgColor, "#000")} 50%, ${solid(look.bgColor, "#fff")} 50%)`,
               }}
             />
             {chip.label}
-          </Button>
+          </button>
         );
       })}
     </div>
@@ -265,7 +322,7 @@ function CanvasLayers({
   const ghostPlacement: GhostPlacement = useCallback(
     (size) => {
       const box = front.getBoundingClientRect();
-      const height = size * GHOST_RATIO;
+      const height = size * spriteRatio("ghost");
       const blocks = avoid();
       const spots = [
         { x: 28, y: box.height - height - 64 },
@@ -301,10 +358,10 @@ function CanvasLayers({
       {season === "halloween" &&
         createPortal(
           <>
-            <div className={styles.fog} style={{ left: "-10%" }} />
-            <div
-              className={styles.fog}
-              style={{ left: "35%", "--delay": "-9s" } as CSSProperties}
+            <PixelMist style={{ left: "-10%" }} />
+            <PixelMist
+              offset
+              style={{ left: "30%", "--delay": "-9s" } as CSSProperties}
             />
           </>,
           back,
@@ -315,7 +372,7 @@ function CanvasLayers({
           {season === "halloween" && (
             <>
               <SpiderWeb className="absolute top-0 inset-e-0 size-11 -scale-x-100 text-foreground/15 rtl:scale-x-100" />
-              <FloatGhost placement={ghostPlacement} size={40} />
+              <FloatGhost placement={ghostPlacement} size={GHOST_SIZE} />
               <SittingCat
                 stage={front}
                 avoid={avoid}

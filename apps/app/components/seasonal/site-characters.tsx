@@ -6,8 +6,9 @@ import { SittingCat } from "./cat";
 import { FloatGhost, type GhostPlacement } from "./ghost";
 import { SpiderWeb } from "./glyphs";
 import { HalloweenHeaderChrome } from "./header-chrome";
-import { type SlotSizes, useSiteSlots } from "./site-slots";
+import { HEADER_ZONE, type SlotSizes, useSiteSlots } from "./site-slots";
 import { SpiderRope } from "./spider-rope";
+import { spriteHeight } from "./sprite";
 import { useHalloweenOn } from "./use-halloween";
 
 const GHOST_SIZE = 36;
@@ -19,10 +20,13 @@ const SIZES: SlotSizes = {
   top: { width: ROOST_WIDTH, height: ROOST_HEIGHT, y: 0, nearRail: true },
   mid: {
     width: GHOST_SIZE,
-    height: GHOST_SIZE * (512 / 431),
+    height: spriteHeight("ghost", GHOST_SIZE),
     drift: GHOST_DRIFT,
   },
-  bottom: { width: CAT_SIZE, height: CAT_SIZE * (512 / 295) },
+  bottom: { width: CAT_SIZE, height: spriteHeight("cat", CAT_SIZE) },
+  // The spider's thread, from the web: it hangs below the bar and the
+  // header (HEADER_ZONE), whose glass would blur it.
+  rest: HEADER_ZONE - 24,
 };
 
 /**
