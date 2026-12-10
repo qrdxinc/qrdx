@@ -155,6 +155,8 @@ export function TwoFactorSetupDialog({
   onClose: () => void;
 }) {
   const t = useTranslations("app.settings.account.twoFactorSetupDialog");
+  // copyText's toasts ("Key copied") live with the backup codes' strings.
+  const tCopy = useTranslations("app.settings.account.backupCodes");
   const id = useId();
   const router = useRouter();
   const { withConfirmation } = useConfirmation();
@@ -608,7 +610,7 @@ export function TwoFactorSetupDialog({
                     <Button
                       aria-label={t("copyTheKey")}
                       className="size-10"
-                      onClick={() => copyText(setup.secret, "Key", t)}
+                      onClick={() => copyText(setup.secret, "Key", tCopy)}
                       size="icon"
                       type="button"
                       variant="ghost"
