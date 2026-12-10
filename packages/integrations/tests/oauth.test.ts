@@ -550,6 +550,17 @@ describe("loader", () => {
     );
   });
 
+  it("never builds callbacks on the production domain Vercel names", () => {
+    // Vercel can name a customer's custom domain there: it's one of the
+    // project's production domains.
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "go.brand.com");
+    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://qrdx.dev");
+    expect(getConfig("onedrive").redirectUri).toBe(
+      "https://qrdx.dev/api/integrations/onedrive/callback"
+    );
+  });
+
   it("needs no credentials for API-key providers", () => {
     const config = getIntegrationConfigWithEnv("rebrandly", {});
     expect(config.type).toBe("api_key");

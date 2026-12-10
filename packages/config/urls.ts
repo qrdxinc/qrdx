@@ -39,28 +39,26 @@ export function isQrdxHost(host: string): boolean {
 export const DEV_BASE_URL = "http://localhost:3000";
 
 /**
- * The origin absolute URLs are built on (canonical and Open Graph URLs,
- * template and sample images, links in emails). In development, the dev
- * server's own NEXT_PUBLIC_APP_URL, so a server on another port links to
- * itself; otherwise the production domain Vercel names, then
- * NEXT_PUBLIC_APP_URL, then qrdx.dev.
+ * The origin absolute URLs are built on (canonical and Open Graph URLs, the
+ * sitemap, template and sample images, links in emails). In development,
+ * the dev server's own NEXT_PUBLIC_APP_URL, so a server on another port
+ * links to itself; otherwise NEXT_PUBLIC_APP_URL, then qrdx.dev.
+ *
+ * Never VERCEL_PROJECT_PRODUCTION_URL: Vercel picks it from the project's
+ * production domains, and customers' custom domains are production domains
+ * of the same project, so it can name one of theirs.
  */
 export function resolveBaseUrl({
   nodeEnv,
   devAppUrl,
   appUrl,
-  productionUrl,
 }: {
   nodeEnv: string | undefined;
   /** NEXT_PUBLIC_APP_URL, read only in development */
   devAppUrl: string | undefined;
   /** NEXT_PUBLIC_APP_URL as the process has it */
   appUrl: string | undefined;
-  /** VERCEL_PROJECT_PRODUCTION_URL: a host name, no scheme */
-  productionUrl: string | undefined;
 }): URL {
   if (nodeEnv === "development") return new URL(devAppUrl || DEV_BASE_URL);
-  return new URL(
-    productionUrl ? `https://${productionUrl}` : (appUrl ?? CANONICAL_ORIGIN)
-  );
+  return new URL(appUrl || CANONICAL_ORIGIN);
 }
