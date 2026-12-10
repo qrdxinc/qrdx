@@ -67,7 +67,7 @@ While it runs, your account and the workspaces you own or pay for get Pro's limi
 | Form responses per month | {facts.freeFormResponsesPerMonth} | {facts.proFormResponsesPerMonth} | {facts.businessFormResponsesPerMonth} |
 | API requests per day | {facts.freeApiRequestsPerDay} | {facts.proApiRequestsPerDay}, plus bulk creation | {facts.businessApiRequestsPerDay}, plus bulk creation |
 | AI art images per month | {facts.freeAiArtPerMonth} | {facts.proAiArtPerMonth} | {facts.businessAiArtPerMonth}, pooled per workspace |
-| AI theme generations | 5 in total | Unlimited | Unlimited |
+| AI theme generations | 5 a month | Unlimited | Unlimited |
 | Saved themes | 10 | Unlimited, can be shared with a workspace | Unlimited, can be shared with a workspace |
 | Saved [barcodes](/docs/developers/barcode-api#saved-barcodes) | 1,000 | 10,000 | 100,000 |
 | [Client reports](/docs/client-reports) | No | Yes, with a small "Made with QRdx" | Yes, white-label, can use your custom domain |
@@ -86,6 +86,8 @@ Business also includes workspace [single sign-on](/docs/help/teams/single-sign-o
 Business also includes the workspace [audit log](/docs/help/teams/audit-log).
 
 </IfAvailable>
+
+AI theme generations count per person, not per workspace: they're unlimited with a Pro or Business subscription of your own, and Free's 5 refill on the 1st of each month (UTC).
 
 Analytics history only limits how far back you can look. Scans are kept as long as their code exists, so after an upgrade the older ones show again.
 
@@ -109,7 +111,7 @@ Creating more workspaces needs Pro or Business. A workspace whose owners and bil
 - **Over the daily API allowance:** API calls get `429` until 00:00 UTC. Your codes keep redirecting and the website keeps working.
 - **Downgrading:** codes, landing pages and verified custom domains keep working. Analytics show the history your new plan includes.
 - **Canceling:** your plan stays active until the end of the period you paid for, then your account moves to Free.
-- **A failed payment:** once the subscription lapses, it's the same as canceling. Nothing is paused.
+- **A failed payment:** your plan's features keep working for 7 days while you update your card, and a banner in the app says until when. If the payment still hasn't gone through after that, they stop until it does. Your codes keep redirecting either way.
 
 Codes that end for a reason you chose, such as an expiry date, a pause or a scan limit, send scanners to your fallback URL or to a neutral "This campaign has ended" page, never to a QRdx page.
 
