@@ -135,16 +135,18 @@ export default async function FormResponsesPage({
   );
 
   return (
-    <div className="space-y-6">
-      <Button asChild size="sm" variant="ghost">
-        <Link href={pageHref(page.id)}>
-          <ArrowLeft className="rtl:-scale-x-100" />
-          {t("backToPage")}
-        </Link>
-      </Button>
+    <div className="qd-rs">
+      <Link className="qd-back" href={pageHref(page.id)}>
+        <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
+        {t("backToPage")}
+      </Link>
 
       <PageHeader
-        description={`Answers sent from the forms on ${page.title ? `"${page.title}"` : "this page"}.`}
+        description={
+          page.title
+            ? t("answersSentFromTheForms", { title: page.title })
+            : t("answersSentFromThisPage")
+        }
         title={t("responses")}
       >
         {total > 0 && (
@@ -161,60 +163,62 @@ export default async function FormResponsesPage({
         {total > 0 && <SheetsExport pageId={page.id} />}
       </PageHeader>
 
-      <ResponseUsage
-        limit={usage.limit}
-        plan={usage.plan}
-        resetsAt={usage.resetsAt.toISOString()}
-        used={usage.used}
-      />
+      {/* This month's allowance beside the coupons' redemptions, in one ruled grid. */}
+      <div className="qd-grid" data-cols={coupons.length > 0 ? "2" : undefined}>
+        <div className="qd-rs-use">
+          <ResponseUsage
+            limit={usage.limit}
+            plan={usage.plan}
+            resetsAt={usage.resetsAt.toISOString()}
+            used={usage.used}
+          />
+        </div>
 
-      {coupons.length > 0 && (
-        <PageSection
-          description={t("tapsOnRedeemOnePhone")}
-          id="coupon-redemptions"
-          title={t("couponRedemptions")}
-        >
-          <div>
-            <ul className="divide-y text-sm">
-              {coupons.map((coupon) => (
-                <li
-                  className="flex items-center justify-between gap-3 py-2"
-                  key={coupon.id}
-                >
-                  <span className="min-w-0 truncate">{coupon.headline}</span>
-                  <span className="font-medium tabular-nums">
-                    {formatCount(redemptions.get(coupon.id) ?? 0, locale)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </PageSection>
-      )}
+        {coupons.length > 0 && (
+          <PageSection
+            description={t("tapsOnRedeemOnePhone")}
+            id="coupon-redemptions"
+            size="sm"
+            title={t("couponRedemptions")}
+          >
+            <div>
+              <ul className="qd-cmp text-sm">
+                {coupons.map((coupon) => (
+                  <li
+                    className="flex items-center justify-between gap-3 py-2"
+                    key={coupon.id}
+                  >
+                    <span className="min-w-0 truncate">{coupon.headline}</span>
+                    <span className="font-medium tabular-nums">
+                      {formatCount(redemptions.get(coupon.id) ?? 0, locale)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </PageSection>
+        )}
+      </div>
 
       {multipleForms && (
-        <nav aria-label={t("forms")} className="flex flex-wrap gap-1">
-          {[
-            {
-              id: null,
-              label: t("allForms"),
-              count: [...byBlock.values()].reduce((a, b) => a + b, 0),
-            },
-            ...[...formIds].map((formId) => ({
-              id: formId,
-              label: titles.get(formId) ?? t("removedForm"),
-              count: byBlock.get(formId) ?? 0,
-            })),
-          ].map((tab) => (
-            <Button
-              asChild
-              key={tab.id ?? "all"}
-              size="sm"
-              variant={tab.id === formFilter ? "secondary" : "ghost"}
-            >
+        <div className="qd-bar mt-6">
+          <nav aria-label={t("forms")} className="qd-seg">
+            {[
+              {
+                id: null,
+                label: t("allForms"),
+                count: [...byBlock.values()].reduce((a, b) => a + b, 0),
+              },
+              ...[...formIds].map((formId) => ({
+                id: formId,
+                label: titles.get(formId) ?? t("removedForm"),
+                count: byBlock.get(formId) ?? 0,
+              })),
+            ].map((tab) => (
               <Link
                 aria-current={tab.id === formFilter ? "true" : undefined}
                 href={href({ form: tab.id, page: 1 })}
+                key={tab.id ?? "all"}
                 scroll={false}
               >
                 {tab.label}
@@ -222,50 +226,54 @@ export default async function FormResponsesPage({
                   {tab.count}
                 </span>
               </Link>
-            </Button>
-          ))}
-        </nav>
+            ))}
+          </nav>
+        </div>
       )}
 
-      {items.length === 0 ? (
-        <Empty>
-          <HairlineFigure className="aspect-square w-32" figure="PageForm" />
-          <EmptyHeader>
-            <EmptyTitle>{t("noResponsesYet")}</EmptyTitle>
-            <EmptyDescription>
-              {page.forms.length === 0
-                ? t("addAFormBlockTo")
-                : t("responsesShowUpHereAs")}
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            <Button asChild size="sm" variant="outline">
-              <Link href={pageHref(page.id)}>
+      <div className="qd-rs-list">
+        {items.length === 0 ? (
+          <Empty className="qd-empty">
+            <HairlineFigure className="aspect-square w-32" figure="PageForm" />
+            <EmptyHeader>
+              <EmptyTitle>{t("noResponsesYet")}</EmptyTitle>
+              <EmptyDescription>
                 {page.forms.length === 0
-                  ? t("addAForm")
-                  : t("openThePageEditor")}
-              </Link>
-            </Button>
-          </EmptyContent>
-        </Empty>
-      ) : (
-        <ResponsesList canDelete={canDelete} items={items} pageId={page.id} />
-      )}
+                  ? t("addAFormBlockTo")
+                  : t("responsesShowUpHereAs")}
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button asChild size="sm" variant="outline">
+                <Link href={pageHref(page.id)}>
+                  {page.forms.length === 0
+                    ? t("addAForm")
+                    : t("openThePageEditor")}
+                </Link>
+              </Button>
+            </EmptyContent>
+          </Empty>
+        ) : (
+          <ResponsesList canDelete={canDelete} items={items} pageId={page.id} />
+        )}
+      </div>
 
-      <ListPagination
-        labels={{
-          navigation: t("pagination"),
-          previous: t("newer"),
-          next: t("older"),
-        }}
-        nextHref={pageNumber < pages ? href({ page: pageNumber + 1 }) : null}
-        previousHref={pageNumber > 1 ? href({ page: pageNumber - 1 }) : null}
-        summary={t("pageValueOfPagesValue2", {
-          value: pageNumber,
-          pages,
-          value2: formatCount(total, locale),
-        })}
-      />
+      <div className="qd-foot">
+        <ListPagination
+          labels={{
+            navigation: t("pagination"),
+            previous: t("newer"),
+            next: t("older"),
+          }}
+          nextHref={pageNumber < pages ? href({ page: pageNumber + 1 }) : null}
+          previousHref={pageNumber > 1 ? href({ page: pageNumber - 1 }) : null}
+          summary={t("pageValueOfPagesValue2", {
+            value: pageNumber,
+            pages,
+            value2: formatCount(total, locale),
+          })}
+        />
+      </div>
     </div>
   );
 }

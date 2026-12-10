@@ -1,6 +1,4 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { Button } from "@repo/design-system/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -170,30 +168,32 @@ export default async function PagesPage({
 
   return (
     <ListDisplayProvider initial={display} list="pages" refresh>
-      <div className="space-y-5">
-        <div className="flex items-center gap-3">
-          <div className="flex min-w-0 flex-1 items-baseline gap-2">
-            <h1 className="truncate text-2xl font-semibold tracking-tight">
-              {t("allPages")}
-            </h1>
-            <span className="text-muted-foreground hidden shrink-0 text-sm tabular-nums sm:inline">
+      <div className="qd-pg">
+        <div className="qa-head">
+          <div className="qd-title min-w-0">
+            <h1>{t("allPages")}</h1>
+            <span className="qd-count max-sm:hidden">
               {formatNumber(usage.used, locale)}{" "}
               {usage.used === 1 ? t("page2") : t("pages2")}
             </span>
           </div>
           {canWrite && (
-            <NewPageButton
-              autoOpenType={newType}
-              autoOpenVariant={newVariant}
-              usage={usage}
-            />
+            <div className="qa-acts">
+              <NewPageButton
+                autoOpenType={newType}
+                autoOpenVariant={newVariant}
+                usage={usage}
+              />
+            </div>
           )}
         </div>
 
-        <PageUsageMeter usage={usage} />
+        <div className="qd-usage">
+          <PageUsageMeter usage={usage} />
+        </div>
 
         {usage.used === 0 ? (
-          <Empty>
+          <Empty className="qd-empty">
             <EmptyHeader>
               <HairlineFigure
                 className="mx-auto mb-2 aspect-square w-32"
@@ -215,10 +215,10 @@ export default async function PagesPage({
             )}
           </Empty>
         ) : (
-          <div className="space-y-4">
+          <>
             <PagesToolbar filters={filters} types={types} />
             {rows.length === 0 ? (
-              <p className="text-muted-foreground py-10 text-center text-sm">
+              <p className="qd-empty text-muted-foreground px-6 py-14 text-center text-sm">
                 {t("noPagesMatchTheseFilters")}
               </p>
             ) : (
@@ -231,14 +231,11 @@ export default async function PagesPage({
                 }))}
               >
                 {display.view === "cards" ? (
-                  <ul
-                    aria-label={t("pages")}
-                    className="divide-y overflow-hidden rounded-lg border"
-                  >
+                  <ul aria-label={t("pages")} className="qd-rows">
                     {rows.map((row) => (
                       <PageRow
                         as="li"
-                        className="flex items-center gap-3 px-3 py-3 transition-colors sm:px-4"
+                        className="qd-row"
                         id={row.page.id}
                         key={row.page.id}
                       >
@@ -247,29 +244,36 @@ export default async function PagesPage({
                           id={row.page.id}
                           title={row.title}
                         />
-                        <span className="bg-muted/50 text-muted-foreground grid size-8 shrink-0 place-items-center rounded-full">
-                          <row.Icon aria-hidden className="size-4" />
+                        <span className="qd-ico">
+                          <row.Icon aria-hidden />
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex min-w-0 items-center gap-1.5">
                             <Link
-                              className="truncate text-sm font-medium hover:underline"
+                              className="qa-row-t hover:underline"
                               href={row.href}
                             >
                               {row.title}
                             </Link>
                             {row.code && row.code.status !== "active" && (
-                              <Badge variant="outline">
+                              <span
+                                className="qa-status"
+                                data-tone={
+                                  row.code.status === "archived"
+                                    ? undefined
+                                    : "warn"
+                                }
+                              >
                                 {row.code.status === "archived"
                                   ? t("archived")
                                   : t("disabled")}
-                              </Badge>
+                              </span>
                             )}
                           </div>
-                          <div className="text-muted-foreground mt-0.5 flex min-w-0 items-center gap-1.5 text-xs">
+                          <div className="qd-row-m flex min-w-0 items-center gap-1.5">
                             {row.code ? (
                               <span className="flex min-w-0 items-center gap-0.5">
-                                <span className="text-foreground/80 truncate font-mono">
+                                <span className="qd-mono truncate">
                                   {row.code.pageUrl.replace(/^https?:\/\//, "")}
                                 </span>
                                 <CopyButton
@@ -288,32 +292,26 @@ export default async function PagesPage({
                             </span>
                           </div>
                         </div>
-                        <span className="text-muted-foreground hidden shrink-0 text-xs whitespace-nowrap md:inline">
+                        <span className="qd-row-m hidden shrink-0 whitespace-nowrap md:inline">
                           {t("updatedUpdatedat", {
                             updatedAt: formatDate(row.page.updatedAt, locale),
                           })}
                         </span>
                         {row.isForm && (
-                          <Button
-                            asChild
-                            className="hidden h-7 rounded-full px-2.5 text-xs sm:inline-flex"
-                            size="sm"
-                            variant="outline"
+                          <Link
+                            className="qd-pill max-sm:hidden"
+                            href={`${row.href}/responses`}
                           >
-                            <Link href={`${row.href}/responses`}>
-                              <MessageText aria-hidden />
-                              {t("responses")}
-                            </Link>
-                          </Button>
+                            <MessageText aria-hidden />
+                            {t("responses")}
+                          </Link>
                         )}
                         <span
-                          className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium tabular-nums"
+                          className="qd-pill"
+                          data-static
                           title={t("allTimeScansOfThis")}
                         >
-                          <Chart
-                            aria-hidden
-                            className="text-muted-foreground size-3.5"
-                          />
+                          <Chart aria-hidden />
                           <span className="max-sm:hidden">
                             {scansLabel(row.scans)}
                           </span>
@@ -329,7 +327,7 @@ export default async function PagesPage({
                     ))}
                   </ul>
                 ) : (
-                  <div className="overflow-hidden rounded-lg border">
+                  <div className="qd-table">
                     <Table>
                       <TableHeader>
                         <TableRow>
@@ -365,8 +363,8 @@ export default async function PagesPage({
                             </PageCheckboxCell>
                             <TableCell className="max-w-[240px] max-sm:max-w-[190px]">
                               <div className="flex min-w-0 items-center gap-2.5">
-                                <span className="bg-muted/50 text-muted-foreground grid size-7 shrink-0 place-items-center rounded-full">
-                                  <row.Icon aria-hidden className="size-3.5" />
+                                <span className="qd-ico" data-size="sm">
+                                  <row.Icon aria-hidden />
                                 </span>
                                 <Link
                                   className="truncate font-medium hover:underline"
@@ -377,7 +375,7 @@ export default async function PagesPage({
                               </div>
                             </TableCell>
                             <TableCell className="hidden sm:table-cell">
-                              <span className="text-muted-foreground block max-w-[200px] truncate font-mono text-xs">
+                              <span className="qd-mono block max-w-[200px] truncate">
                                 {row.code
                                   ? row.code.pageUrl.replace(/^https?:\/\//, "")
                                   : t("noQrCodeYet")}
@@ -406,29 +404,31 @@ export default async function PagesPage({
                 )}
               </PagesSelection>
             )}
-            <ListPagination
-              labels={{
-                navigation: tp("navigation"),
-                previous: tp("previous"),
-                next: tp("next"),
-                pageSize: tp("rowsPerPage"),
-              }}
-              nextHref={page < pageCount ? href({ page: page + 1 }) : null}
-              previousHref={page > 1 ? href({ page: page - 1 }) : null}
-              sizes={pageSizeMenu({
-                options: TABLE_PAGE_SIZES,
-                value: filters.size,
-                total,
-                label: (count) => tp("perPage", { count }),
-                href: (size) => href({ size }),
-              })}
-              summary={t("pagePageOfPagecountTotal", {
-                page,
-                pageCount,
-                total: formatNumber(total, locale),
-              })}
-            />
-          </div>
+            <div className="qd-foot">
+              <ListPagination
+                labels={{
+                  navigation: tp("navigation"),
+                  previous: tp("previous"),
+                  next: tp("next"),
+                  pageSize: tp("rowsPerPage"),
+                }}
+                nextHref={page < pageCount ? href({ page: page + 1 }) : null}
+                previousHref={page > 1 ? href({ page: page - 1 }) : null}
+                sizes={pageSizeMenu({
+                  options: TABLE_PAGE_SIZES,
+                  value: filters.size,
+                  total,
+                  label: (count) => tp("perPage", { count }),
+                  href: (size) => href({ size }),
+                })}
+                summary={t("pagePageOfPagecountTotal", {
+                  page,
+                  pageCount,
+                  total: formatNumber(total, locale),
+                })}
+              />
+            </div>
+          </>
         )}
       </div>
     </ListDisplayProvider>

@@ -57,12 +57,7 @@ export function CountBarChart({
           width={32}
         />
         <ChartTooltip content={(props) => <ChartTooltipContent {...props} />} />
-        <Bar
-          dataKey="count"
-          fill="var(--color-count)"
-          // Drawn in its final state: no grow from zero on load.
-          isAnimationActive={false}
-        />
+        <Bar dataKey="count" fill="var(--color-count)" />
       </BarChart>
     </ChartContainer>
   );
@@ -136,8 +131,6 @@ export function CompareChart({
           <Line
             dataKey={item.id}
             dot={false}
-            // Drawn in its final state: no redraw from zero on load.
-            isAnimationActive={false}
             key={item.id}
             stroke={`var(--color-${item.id})`}
             strokeWidth={2}

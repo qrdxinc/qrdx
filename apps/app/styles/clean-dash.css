@@ -197,6 +197,161 @@
   }
 }
 
+/* Press feedback on the controls this file draws. */
+.qd-seg > :active:not(:disabled),
+.qd-chip:active {
+  transform: scale(0.97);
+}
+.qd-seg > *,
+.qd-chip {
+  transition:
+    background-color var(--t-colour) ease,
+    color var(--t-colour) ease,
+    transform var(--t-press, 160ms) var(--ease-out);
+}
+
+/* A head whose title is a control (a folder switcher): the title, then a count beside it. */
+.qd-title {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 12px;
+}
+/* A long folder name wraps rather than losing its end. */
+.qd-title > h1 {
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+}
+.qd-count {
+  flex: none;
+  font: 400 14px / 1 var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-mute);
+}
+.qa-head .qd-desc {
+  max-width: 720px;
+  margin-top: 6px;
+  font: 400 14.5px / 22px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+/* The switcher: the title itself, a hairline square round it on hover and while open. */
+.qd-switch {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px;
+  margin-inline-start: -9px;
+  border: 1px solid transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  outline: none;
+  transition: border-color var(--t-colour) ease;
+}
+.qd-switch[data-state="open"] {
+  border-color: var(--hc-line2);
+}
+.qd-switch:focus-visible {
+  border-color: var(--qa-blue2);
+  box-shadow: 0 0 0 1px var(--qa-blue2);
+}
+.qd-switch-t {
+  min-width: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.qd-switch-m {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--hc-dim);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qd-switch:hover {
+    border-color: var(--hc-line2);
+  }
+}
+
+/* Toolbar buttons (filters, trash, display): Funnel Sans sentence case on a hairline, 36 px; on while pressed or open.
+   Every labelled button in a toolbar reads this way, the shared Display menu's trigger included. */
+:is(.qx-app, :root:has(.qx-app)) .qd-tb[class],
+:is(.qx-app, :root:has(.qx-app))
+  .qd-bar
+  :is([data-slot="button"], [data-slot="dropdown-menu-trigger"]):not(
+    [data-size^="icon"]
+  ) {
+  height: 36px;
+  gap: 8px;
+  padding-inline: 12px;
+  border: 1px solid var(--hc-line2);
+  border-radius: 0;
+  background: transparent;
+  font: 400 13.5px / 1 var(--hc-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hc-ink);
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is(.qd-tb[class], .qd-bar [data-slot="dropdown-menu-trigger"]):is(
+    [aria-pressed="true"],
+    [data-state="open"]
+  ) {
+  border-color: var(--hc-ink2);
+  background: var(--qa-sel);
+}
+.qd-tb svg,
+.qd-bar [data-slot="dropdown-menu-trigger"] svg {
+  width: 16px;
+  height: 16px;
+  color: var(--hc-mute);
+}
+.qd-tb-n {
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-mute);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-app, :root:has(.qx-app)) .qd-tb[class]:hover,
+  :is(.qx-app, :root:has(.qx-app))
+    .qd-bar
+    [data-slot="dropdown-menu-trigger"]:hover {
+    border-color: var(--hc-ink2);
+    background: var(--qa-hov);
+  }
+}
+
+/* A filter in use: a square chip, the word and a cross. */
+.qd-chip {
+  display: inline-flex;
+  height: 30px;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 10px 8px;
+  border: 1px solid var(--hc-line2);
+  background: var(--qa-sel);
+  font: 400 13px / 1 var(--hc-sans);
+  color: var(--hc-ink);
+  outline: none;
+}
+.qd-chip svg {
+  width: 13px;
+  height: 13px;
+  color: var(--hc-mute);
+}
+.qd-chip:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--qa-blue2);
+}
+
+/* A list's foot: the pagination on a hairline under the grid or rows. */
+.qd-foot {
+  padding-top: 14px;
+}
+.qd-foot:empty {
+  display: none;
+}
+
 /* A page's closing note. */
 .qd-note {
   margin-top: 16px;
@@ -316,4 +471,402 @@
   width: 8px;
   height: 8px;
   flex: none;
+}
+
+/* =================== Barcodes (.qd-bc) =================== */
+
+/* The grid of saved barcodes: 1 → 2 → 3 → 4 cells across, sharing hairlines. */
+.qd-tiles {
+  margin: 0;
+  list-style: none;
+}
+@media (min-width: 560px) {
+  .qd-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .qd-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1360px) {
+  .qd-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.qd-tile {
+  transition: background-color var(--t-colour) ease;
+}
+/* Selected: a blue edge inside the cell (the hairlines stay where they are). */
+.qd-tile[data-selected] {
+  background: var(--qa-sel);
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qd-tile:not([data-selected]):hover {
+    background: var(--qa-hov);
+  }
+}
+/* The picture's well: the second surface under a hairline, the barcode on its own white. */
+.qd-well {
+  border-bottom: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.qd-tile-t {
+  display: block;
+  overflow: hidden;
+  font: 500 14.5px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.qd-tile-m {
+  font: 400 12.5px / 16px var(--hc-sans);
+  color: var(--hc-dim);
+}
+.qd-tile-m svg {
+  width: 13px;
+  height: 13px;
+}
+.qd-trash-note {
+  margin: -8px 0 16px;
+  font: 400 12.5px / 18px var(--hc-sans);
+  color: var(--hc-dim);
+}
+
+/* One barcode (.qd-bce): a quiet way back above the head, then the form and the picture as two cells in one hairline box. */
+.qd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+  outline: none;
+  transition: color var(--t-colour) ease;
+}
+.qd-back svg {
+  width: 15px;
+  height: 15px;
+}
+.qd-back:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qd-back:hover {
+    color: var(--hc-ink);
+  }
+}
+.qd-bce-ed {
+  border: 1px solid var(--hc-line);
+}
+/* The picture's frame inside the generator: the grey well, no radius. */
+.qd-bce-ed [class*="rounded"] {
+  border-radius: 0;
+}
+
+/* ---------- ruled rows (files, pages, responses): one hairline box, rows divided ---------- */
+
+.qd-rows {
+  margin: 0;
+  border: 1px solid var(--hc-line);
+  list-style: none;
+}
+.qd-rows > li + li {
+  border-top: 1px solid var(--hc-line);
+}
+.qd-row {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  transition: background-color var(--t-colour) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qd-row:hover {
+    background: var(--qa-hov);
+  }
+}
+/* A row's picture: a 48 px hairline square on the second surface; the kind's icon when there's no picture. */
+.qd-thumb {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  color: var(--hc-mute);
+}
+.qd-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qd-thumb > svg {
+  width: 20px;
+  height: 20px;
+}
+.qd-row-m {
+  margin-top: 3px;
+  font: 400 12.5px / 18px var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-dim);
+}
+
+/* A cell's own label (a cell that isn't a PageSection). */
+.qd-cell-t {
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+
+/* =================== Files (.qd-fs) =================== */
+
+/* Storage: the label and the upgrade, the space used in Doto, the plan's line, a square meter. */
+.qd-fs-store {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+.qd-meter[data-slot="progress"] {
+  height: 4px;
+  border-radius: 0;
+  background: var(--hc-line);
+}
+.qd-meter [data-slot="progress-indicator"] {
+  border-radius: 0;
+  background: var(--hc-blue);
+}
+/* The drop zone: a dashed hairline inset in its cell; blue while a file is over it. */
+.qd-drop {
+  min-height: 200px;
+  padding: 24px;
+  outline: 1px dashed var(--hc-line2);
+  outline-offset: -12px;
+  transition:
+    outline-color var(--t-colour) ease,
+    background-color var(--t-colour) ease;
+}
+.qd-drop[data-dragging] {
+  outline-color: var(--hc-blue);
+  background: var(--hc-blue-t);
+}
+.qd-drop > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--hc-mute);
+}
+
+/* A selected row: the selection grey with a blue edge inside. */
+.qd-row[data-selected] {
+  background: var(--qa-sel);
+  box-shadow: inset 2px 0 0 var(--qa-blue2);
+}
+.qd-row[data-selected]:dir(rtl) {
+  box-shadow: inset -2px 0 0 var(--qa-blue2);
+}
+/* Mono for links and IDs (sentence case, as written). */
+.qd-mono {
+  font-family: var(--hc-mono);
+  font-size: 12.5px;
+  color: var(--hc-ink2);
+}
+/* A small hairline chip with an icon: a link (Responses) or a figure (scans). */
+.qd-pill {
+  display: inline-flex;
+  height: 28px;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 9px;
+  border: 1px solid var(--hc-line2);
+  font: 400 12.5px / 1 var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+  white-space: nowrap;
+  outline: none;
+  transition:
+    border-color var(--t-colour) ease,
+    transform var(--t-press, 160ms) var(--ease-out);
+}
+.qd-pill svg {
+  width: 14px;
+  height: 14px;
+  color: var(--hc-mute);
+}
+.qd-pill:not([data-static]):active {
+  transform: scale(0.97);
+}
+.qd-pill:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qd-pill:not([data-static]):hover {
+    border-color: var(--hc-ink2);
+  }
+}
+/* A type's icon in a hairline square (32 px; 28 in tables). */
+.qd-ico {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  color: var(--hc-mute);
+}
+.qd-ico svg {
+  width: 16px;
+  height: 16px;
+}
+.qd-ico[data-size="sm"] {
+  width: 28px;
+  height: 28px;
+}
+.qd-ico[data-size="sm"] svg {
+  width: 14px;
+  height: 14px;
+}
+/* A table in one hairline box: mono uppercase heads, ruled rows, tabular figures. */
+.qd-table {
+  overflow-x: auto;
+  border: 1px solid var(--hc-line);
+}
+.qd-table [data-slot="table-head"] {
+  height: 40px;
+  font: 400 11.5px / 1 var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qd-table [data-slot="table-row"] {
+  border-color: var(--hc-line);
+}
+.qd-table [data-slot="table-row"][data-state="selected"] {
+  background: var(--qa-sel);
+}
+.qd-table [data-slot="table-cell"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =================== Pages & forms (.qd-pg) =================== */
+
+/* The plan's meter (or the unlimited line) under the head. */
+.qd-usage {
+  margin: -12px 0 8px;
+}
+.qd-usage:empty {
+  display: none;
+}
+
+/* =================== Responses (.qd-rs) =================== */
+
+.qd-rs-use {
+  padding: 18px 20px 20px;
+}
+.qd-rs-list {
+  margin-top: 24px;
+}
+.qd-bar + .qd-rs-list {
+  margin-top: 0;
+}
+.qd-resp-all {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font: 400 13.5px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+}
+/* A response: [select] when · form · via | the answers | [delete]; on phones the answers go under. */
+.qd-resp {
+  display: grid;
+  grid-template-areas:
+    "c m d"
+    "c a a";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  padding: 16px;
+  transition: background-color var(--t-colour) ease;
+}
+.qd-resp:not([data-delete]) {
+  grid-template-areas:
+    "m"
+    "a";
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .qd-resp {
+    grid-template-areas: "c m a d";
+    grid-template-columns: auto 220px minmax(0, 1fr) auto;
+    gap: 16px 20px;
+  }
+  .qd-resp:not([data-delete]) {
+    grid-template-areas: "m a";
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+.qd-resp[data-selected] {
+  background: var(--qa-sel);
+  box-shadow: inset 2px 0 0 var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qd-resp:not([data-selected]):hover {
+    background: var(--qa-hov);
+  }
+}
+.qd-resp-c {
+  grid-area: c;
+  margin-top: 2px;
+}
+.qd-resp-m {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  grid-area: m;
+}
+.qd-resp-m time {
+  font: 500 14px / 20px var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+}
+.qd-resp-a {
+  min-width: 0;
+  grid-area: a;
+}
+.qd-resp-a dl {
+  display: grid;
+  gap: 8px;
+}
+.qd-resp-a dl > div {
+  display: grid;
+  gap: 2px 20px;
+}
+@media (min-width: 640px) {
+  .qd-resp-a dl > div {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  }
+}
+.qd-resp-a dt {
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qd-resp-a dd {
+  min-width: 0;
+  font: 400 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qd-resp-d {
+  grid-area: d;
+  margin-top: -4px;
 }

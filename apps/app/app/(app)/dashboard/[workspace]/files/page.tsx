@@ -50,9 +50,9 @@ export default async function FilesPage({
 
   if (!overview.configured) {
     return (
-      <div className="space-y-6">
+      <div>
         {header}
-        <Empty>
+        <Empty className="qd-empty">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <ServerCog />
@@ -79,7 +79,7 @@ export default async function FilesPage({
   const first = await loadFileRows(scope, { kind: kind ?? undefined });
 
   return (
-    <div className="space-y-6">
+    <div>
       {header}
       <FilesManager
         canManageAll={can(scope.role, "content.manageAll")}

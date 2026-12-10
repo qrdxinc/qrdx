@@ -1,4 +1,3 @@
-import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowLeft } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -53,50 +52,50 @@ export default async function BarcodePage({
       saved.createdBy === scope.userId);
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-4">
-        <Button asChild className="-ms-2" size="sm" variant="ghost">
-          <Link href={basePath}>
-            <ArrowLeft className="rtl:-scale-x-100" />
-            {t("allBarcodes")}
-          </Link>
-        </Button>
-        <div className="flex items-start gap-3">
-          <div className="min-w-0 flex-1 space-y-1">
-            <h1 className="truncate text-2xl font-semibold tracking-tight">
-              {barcodeLabel(saved)}
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              {t("labelUpdatedUpdatedat", {
-                label: getBarcodeFormat(saved.format).label,
-                updatedAt: formatDate(saved.updatedAt, locale),
-              })}
-            </p>
-          </div>
-          {canWrite && (
+    <div className="qd-bce">
+      <Link className="qd-back" href={basePath}>
+        <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
+        {t("allBarcodes")}
+      </Link>
+      <div className="qa-head">
+        <div className="min-w-0">
+          <h1>{barcodeLabel(saved)}</h1>
+          <p>
+            {t("labelUpdatedUpdatedat", {
+              label: getBarcodeFormat(saved.format).label,
+              updatedAt: formatDate(saved.updatedAt, locale),
+            })}
+          </p>
+        </div>
+        {canWrite && (
+          <div className="qa-acts">
             <BarcodeActions
               basePath={basePath}
               canDelete={canDelete}
               id={saved.id}
             />
-          )}
-        </div>
-        {!canWrite && (
-          <ViewOnlyNotice>{t("youHaveViewOnlyAccess")}</ViewOnlyNotice>
+          </div>
         )}
       </div>
-      <BarcodeEditor
-        folders={folderOptions(folders)}
-        readOnly={!canWrite}
-        saved={{
-          id: saved.id,
-          title: saved.title,
-          format: saved.format,
-          value: saved.value,
-          options: saved.options,
-          folderId: saved.folderId,
-        }}
-      />
+      {!canWrite && (
+        <div className="mb-6">
+          <ViewOnlyNotice>{t("youHaveViewOnlyAccess")}</ViewOnlyNotice>
+        </div>
+      )}
+      <div className="qd-bce-ed">
+        <BarcodeEditor
+          folders={folderOptions(folders)}
+          readOnly={!canWrite}
+          saved={{
+            id: saved.id,
+            title: saved.title,
+            format: saved.format,
+            value: saved.value,
+            options: saved.options,
+            folderId: saved.folderId,
+          }}
+        />
+      </div>
     </div>
   );
 }

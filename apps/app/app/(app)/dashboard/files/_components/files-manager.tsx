@@ -11,7 +11,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   DropdownMenu,
@@ -34,7 +33,6 @@ import {
 } from "@repo/design-system/components/ui/tabs";
 import { cn } from "@repo/design-system/lib/utils";
 import {
-  Forbidden2 as Ban,
   Copy,
   ExportSquare as ExternalLink,
   More as MoreHorizontal,
@@ -102,7 +100,11 @@ function usageLabel(
   return t("notUsedYet");
 }
 
-/** The storage meter at the top of the page: a labelled section, not a card. */
+/**
+ * The storage meter at the top of the page: a cell of the page's ruled grid
+ * (styles/clean-dash.css .qd-fs), the space used as its big figure, the
+ * plan's sentence under it, then the meter.
+ */
 function StorageSection({
   overview,
   canUpgrade,
@@ -120,37 +122,37 @@ function StorageSection({
   // Pro workspaces are offered Business, the next plan up, not the plan they have.
   const upgradeTo = overview.plan === "free" ? "pro" : "business";
   return (
-    <section aria-labelledby="files-storage-title" className="space-y-3">
+    <section aria-labelledby="files-storage-title" className="qd-fs-store">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="space-y-1">
-          <h2 className="text-base font-semibold" id="files-storage-title">
-            {t("storage")}
-          </h2>
-          <p className="text-muted-foreground text-sm">
-            {quota === null
-              ? t("storageUsageUnlimited", {
-                  used: formatBytes(overview.usedBytes),
-                  maxFile: formatBytes(overview.maxFileBytes),
-                  plan: overview.planName,
-                })
-              : t("storageUsage", {
-                  used: formatBytes(overview.usedBytes),
-                  quota: formatBytes(quota),
-                  maxFile: formatBytes(overview.maxFileBytes),
-                  plan: overview.planName,
-                })}
-          </p>
-        </div>
+        <h2 className="qd-cell-t" id="files-storage-title">
+          {t("storage")}
+        </h2>
         {canUpgrade && (
           <UpgradeButton onClick={() => openUpgradeDialog(upgradeTo)} size="sm">
             {upgradeTo === "pro" ? t("upgradeToPro") : t("upgradeToBusiness")}
           </UpgradeButton>
         )}
       </div>
+      <p className="qd-kpi-n">{formatBytes(overview.usedBytes)}</p>
+      <p className="text-muted-foreground text-sm">
+        {quota === null
+          ? t("storageUsageUnlimited", {
+              used: formatBytes(overview.usedBytes),
+              maxFile: formatBytes(overview.maxFileBytes),
+              plan: overview.planName,
+            })
+          : t("storageUsage", {
+              used: formatBytes(overview.usedBytes),
+              quota: formatBytes(quota),
+              maxFile: formatBytes(overview.maxFileBytes),
+              plan: overview.planName,
+            })}
+      </p>
       {quota !== null && (
         <Progress
           aria-label={t("storageUsed")}
           className={cn(
+            "qd-meter",
             over && "[&>[data-slot=progress-indicator]]:bg-destructive",
           )}
           value={percent}
@@ -313,64 +315,70 @@ export function FilesManager({
   };
 
   return (
-    <div className="space-y-6">
-      <StorageSection
-        canUpgrade={canUpgrade}
-        isTeam={isTeam}
-        overview={overview}
-      />
+    <div className="qd-fs">
+      {/* Storage beside the drop zone: two cells sharing a hairline. */}
+      <div className="qd-grid" data-cols={canWrite ? "2" : undefined}>
+        <StorageSection
+          canUpgrade={canUpgrade}
+          isTeam={isTeam}
+          overview={overview}
+        />
 
-      {canWrite && (
-        <section
-          aria-label={t("uploadFiles")}
-          className={cn(
-            "flex flex-col items-center gap-3 rounded-lg border-2 border-dashed p-6 text-center transition-colors",
-            dragging && "border-primary bg-primary/5",
-          )}
-          onDragLeave={() => setDragging(false)}
-          onDragOver={(event) => {
-            event.preventDefault();
-            setDragging(true);
-          }}
-          onDrop={onDrop}
-        >
-          <Upload aria-hidden="true" className="size-6 text-muted-foreground" />
-          <div className="space-y-1">
-            <p className="font-medium text-sm">{t("dropFilesHereOrChoose")}</p>
-            <p className="text-muted-foreground text-xs">
-              {t("valueUpToMaxfilebytesEach", {
-                value: formatsForKinds(),
-                maxFileBytes: formatBytes(overview.maxFileBytes),
-              })}
-            </p>
-          </div>
-          <input
-            accept={acceptAttribute()}
-            aria-hidden="true"
-            className="sr-only"
-            multiple
-            onChange={(event) => {
-              const list = Array.from(event.target.files ?? []);
-              event.target.value = "";
-              uploadMany(list);
+        {canWrite && (
+          <section
+            aria-label={t("uploadFiles")}
+            className="qd-drop flex flex-col items-center justify-center gap-3 text-center"
+            data-dragging={dragging || undefined}
+            onDragLeave={() => setDragging(false)}
+            onDragOver={(event) => {
+              event.preventDefault();
+              setDragging(true);
             }}
-            ref={inputRef}
-            tabIndex={-1}
-            type="file"
-          />
-          <Button
-            disabled={busy}
-            onClick={() => inputRef.current?.click()}
-            size="sm"
+            onDrop={onDrop}
           >
-            <Upload />
-            {busy ? t("uploading") : t("chooseFiles")}
-          </Button>
-          <div className="w-full max-w-sm">
-            <UploadProgress state={current} />
-          </div>
-        </section>
-      )}
+            <Upload
+              aria-hidden="true"
+              className="size-6 text-muted-foreground"
+            />
+            <div className="space-y-1">
+              <p className="font-medium text-sm">
+                {t("dropFilesHereOrChoose")}
+              </p>
+              <p className="text-muted-foreground text-xs">
+                {t("valueUpToMaxfilebytesEach", {
+                  value: formatsForKinds(),
+                  maxFileBytes: formatBytes(overview.maxFileBytes),
+                })}
+              </p>
+            </div>
+            <input
+              accept={acceptAttribute()}
+              aria-hidden="true"
+              className="sr-only"
+              multiple
+              onChange={(event) => {
+                const list = Array.from(event.target.files ?? []);
+                event.target.value = "";
+                uploadMany(list);
+              }}
+              ref={inputRef}
+              tabIndex={-1}
+              type="file"
+            />
+            <Button
+              disabled={busy}
+              onClick={() => inputRef.current?.click()}
+              size="sm"
+            >
+              <Upload />
+              {busy ? t("uploading") : t("chooseFiles")}
+            </Button>
+            <div className="w-full max-w-sm">
+              <UploadProgress state={current} />
+            </div>
+          </section>
+        )}
+      </div>
 
       <input
         aria-hidden="true"
@@ -387,7 +395,7 @@ export function FilesManager({
       />
 
       {total === 0 ? (
-        <Empty>
+        <Empty className="qd-empty mt-6">
           <EmptyHeader>
             <EmptyTitle>{t("noFilesYet")}</EmptyTitle>
             <EmptyDescription>
@@ -398,30 +406,33 @@ export function FilesManager({
           </EmptyHeader>
         </Empty>
       ) : (
-        <div className="space-y-3">
-          <Tabs
-            onValueChange={(value) => showKind(value as Filter)}
-            value={filter}
-          >
-            <TabsList className="flex-wrap">
-              <TabsTrigger value="all">
-                {t("allValue", { value: total })}
-              </TabsTrigger>
-              {FILE_KINDS.filter((item) => counts[item] > 0).map((item) => (
-                <TabsTrigger key={item} value={item}>
-                  {FILE_KIND_LABELS[item]} ({counts[item]})
+        <div>
+          {/* The kinds pin under the top bar while the list scrolls. */}
+          <div className="qd-bar mt-6">
+            <Tabs
+              onValueChange={(value) => showKind(value as Filter)}
+              value={filter}
+            >
+              <TabsList className="flex-wrap">
+                <TabsTrigger value="all">
+                  {t("allValue", { value: total })}
                 </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+                {FILE_KINDS.filter((item) => counts[item] > 0).map((item) => (
+                  <TabsTrigger key={item} value={item}>
+                    {FILE_KIND_LABELS[item]} ({counts[item]})
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          </div>
 
-          <ul className="divide-y rounded-lg border">
+          <ul className="qd-rows">
             {files.map((file) => {
               const canManage = canWrite && (canManageAll || file.mine);
               const blocked = file.status === "blocked";
               return (
-                <li className="flex items-center gap-3 p-3" key={file.id}>
-                  <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
+                <li className="qd-row" key={file.id}>
+                  <div className="qd-thumb">
                     {file.kind === "image" && !blocked ? (
                       <img
                         alt=""
@@ -439,17 +450,14 @@ export function FilesManager({
                   </div>
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex min-w-0 items-center gap-2">
-                      <p className="truncate font-medium text-sm">
-                        {file.filename}
-                      </p>
+                      <p className="qa-row-t">{file.filename}</p>
                       {blocked && (
-                        <Badge variant="destructive">
-                          <Ban />
+                        <span className="qa-status" data-tone="bad">
                           {t("blocked")}
-                        </Badge>
+                        </span>
                       )}
                     </div>
-                    <p className="text-muted-foreground text-xs">
+                    <p className="qd-row-m">
                       {FILE_KIND_LABELS[file.kind]} · {formatBytes(file.size)} ·{" "}
                       {dateTimeFormat(locale, DATE_FORMAT_OPTIONS).format(
                         new Date(file.createdAt),
@@ -457,7 +465,7 @@ export function FilesManager({
                       ·{" "}
                       <span
                         title={file.pages
-                          .map((page) => page.title || "Untitled page")
+                          .map((page) => page.title || t("untitledPage"))
                           .join(", ")}
                       >
                         {blocked ? t("notServed") : usageLabel(file, t)}
@@ -546,9 +554,7 @@ export function FilesManager({
             onLoadMore={list.loadMore}
           />
           {files.some((file) => file.status === "blocked") && (
-            <p className="text-muted-foreground text-xs">
-              {t("blockedFilesArentServed")}
-            </p>
+            <p className="qd-note">{t("blockedFilesArentServed")}</p>
           )}
         </div>
       )}
