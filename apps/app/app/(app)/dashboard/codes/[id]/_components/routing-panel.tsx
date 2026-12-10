@@ -1567,7 +1567,7 @@ function RuleTester({ codeId, rules }: { codeId: string; rules: DraftRule[] }) {
                 {result.trace.map((step, index) => (
                   <li className="flex items-center gap-1.5" key={step.ruleId}>
                     {step.matched ? (
-                      <CheckCircle2 className="size-3.5 text-emerald-600" />
+                      <CheckCircle2 className="size-3.5 text-(--hc-ok)" />
                     ) : (
                       <CircleSlash className="size-3.5" />
                     )}

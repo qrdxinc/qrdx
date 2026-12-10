@@ -40,7 +40,7 @@ export function FavoriteButton({ code }: { code: QrCodeListItem }) {
   if (!canWrite) {
     return code.isFavorite ? (
       <span className="p-0.5" title={t("favorite")}>
-        <Star className="size-4 text-amber-400" variant="Bold" />
+        <Star className="text-primary size-4" variant="Bold" />
         <span className="sr-only">{t("favorite")}</span>
       </span>
     ) : null;
@@ -60,7 +60,7 @@ export function FavoriteButton({ code }: { code: QrCodeListItem }) {
       type="button"
     >
       <Star
-        className={cn("size-4", code.isFavorite && "text-amber-400")}
+        className={cn("size-4", code.isFavorite && "text-primary")}
         variant={code.isFavorite ? "Bold" : "Linear"}
       />
     </button>
@@ -94,7 +94,7 @@ export function DestinationIcon({
   const host = code.kind === "page" ? null : iconHost(code.destinationUrl);
   const [failed, setFailed] = useState(false);
   const tile = cn(
-    "bg-muted/50 text-muted-foreground grid size-8 shrink-0 place-items-center overflow-hidden rounded-full text-xs font-medium uppercase",
+    "bg-background text-muted-foreground grid size-8 shrink-0 place-items-center overflow-hidden border text-xs font-medium uppercase",
     className,
   );
   if (code.kind === "page") {
@@ -149,7 +149,7 @@ export function ScansPill({
         label,
         recent: formatNumber(recent, locale),
       })}
-      className="hover:bg-muted focus-visible:ring-ring/50 inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium tabular-nums outline-none transition-colors focus-visible:ring-[3px]"
+      className="hover:bg-(--qa-hov) focus-visible:ring-ring/50 inline-flex h-7 shrink-0 items-center gap-1.5 border border-(--hc-line2) px-2.5 text-xs font-medium tabular-nums outline-none transition-colors focus-visible:ring-[3px]"
       href={href}
       title={t("scansWithTheLast7")}
     >
@@ -195,7 +195,8 @@ export function CodesCards({
   return (
     <ul
       aria-label={t("codes")}
-      className="divide-y overflow-hidden rounded-lg border"
+      // styles/clean-app.css .qa-codes: ruled rows in one hairline box.
+      className="qa-codes divide-y overflow-hidden border"
     >
       {codes.map((code) => {
         const href = inWorkspace(`/codes/${encodeURIComponent(code.id)}`);
@@ -230,7 +231,7 @@ export function CodesCards({
             className={cn(
               "relative flex items-center gap-3 px-3 py-3 transition-colors sm:px-4",
               LIST_ROW_FOCUS,
-              isSelected ? "bg-muted" : "hover:bg-muted/40",
+              isSelected ? "bg-(--qa-sel)" : "hover:bg-(--qa-hov)",
             )}
             key={code.id}
             {...selection.rowProps(code.id)}
@@ -242,7 +243,7 @@ export function CodesCards({
             />
             {/* The code in its saved design, so a list of codes looks like one. */}
             <CodeQr
-              className="bg-muted/40 size-11 shrink-0 rounded-md border p-1"
+              className="bg-background size-12 shrink-0 border p-1"
               style={code.style}
               value={code.shortLink}
             />

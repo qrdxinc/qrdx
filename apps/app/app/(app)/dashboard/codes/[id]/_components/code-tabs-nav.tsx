@@ -22,7 +22,7 @@ export function CodeTabsNav({
   const t = use(getAppTranslations("app.dashboard.codes.codeTabsNav"));
   return (
     <nav aria-label={t("codeSections")} className="border-b">
-      <ul className="-mb-px flex gap-5">
+      <ul className="-mb-px flex gap-1">
         {CODE_TABS.map((tab) => {
           const active = tab === current;
           return (
@@ -30,9 +30,10 @@ export function CodeTabsNav({
               <Link
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "focus-visible:ring-ring/50 inline-flex h-10 items-center border-b-2 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px]",
+                  // The open tab: ink on the one blue underline (the clean look).
+                  "focus-visible:ring-ring/50 inline-flex h-11 items-center border-b-2 px-3 text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset",
                   active
-                    ? "border-foreground text-foreground"
+                    ? "border-primary text-foreground font-medium"
                     : "text-muted-foreground hover:text-foreground border-transparent",
                 )}
                 href={codeTabHref(slug, codeId, tab)}
