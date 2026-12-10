@@ -2314,7 +2314,7 @@ async function testCookieBannerOverlays(page: Page) {
   await page.goto(`${BASE_URL}/playground?tab=design`, { wait: 4000 });
   await install(page);
   await page.waitFor(
-    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!__e2e.byRole("tab", "design"); }`,
+    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!__e2e.byRole("tab", "style"); }`,
     { timeout: 30_000 },
   );
   const result = (await page.evaluate(`async () => {
