@@ -1281,7 +1281,9 @@
     border-color var(--t-colour) ease,
     transform var(--t-press) var(--ease-out);
 }
-:root:has(.qx-app) [data-slot="alert-dialog-footer"] > button:not([data-slot]):active {
+:root:has(.qx-app)
+  [data-slot="alert-dialog-footer"]
+  > button:not([data-slot]):active {
   transform: scale(0.97);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -1300,7 +1302,9 @@
       [data-slot="dialog-trigger"],
       [data-slot="dropdown-menu-trigger"],
       [data-slot="popover-trigger"]
-    ):is([data-variant="outline"], [data-variant="secondary"]):hover:not(.qa-top *) {
+    ):is([data-variant="outline"], [data-variant="secondary"]):hover:not(
+      .qa-top *
+    ) {
     border-color: var(--hc-ink2);
   }
 }
@@ -1312,7 +1316,9 @@
       [data-slot="dropdown-menu-trigger"],
       [data-slot="popover-trigger"]
     )[data-variant]:active:not(.qa-top *),
-  :root:has(.qx-app) [data-slot="alert-dialog-footer"] > button:not([data-slot]):active {
+  :root:has(.qx-app)
+    [data-slot="alert-dialog-footer"]
+    > button:not([data-slot]):active {
     transform: none;
   }
 }

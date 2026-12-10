@@ -1,13 +1,13 @@
 "use client";
 
+import { type ReactNode, useMemo } from "react";
 import { forgetShapes, type RevealSpec, smart } from "skullet";
 import {
   SkeletonBox,
-  Skeleton as SkeletonView,
   SkeletonSuspense,
+  Skeleton as SkeletonView,
   SkulletProvider,
 } from "skullet/react";
-import { type ReactNode, useMemo } from "react";
 import { useCspNonce } from "@/components/csp-nonce";
 
 /**

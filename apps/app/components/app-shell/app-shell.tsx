@@ -32,46 +32,46 @@ export async function AppShell({ children }: { children: ReactNode }) {
   const content = (
     // Skeletons and their reveals for every page in the shell (components/clean/skeleton.tsx).
     <SkeletonProvider>
-    <WorkspaceProvider workspace={shell?.workspace ?? null}>
-      <PlanLimitsProvider value={shell?.limits ?? null}>
-        <SpotlightProvider
-          seen={seen?.spotlights ?? []}
-          viewerId={seen?.viewerId ?? null}
-        >
-          <WhatsNewProvider
-            // The release notes for the entry modal, rendered here once.
-            bodies={changelogBodies(
-              items.map((item) => item.slug),
-              "text-sm",
-            )}
-            items={items}
-            seen={seen}
-            today={toDay(new Date()) ?? ""}
+      <WorkspaceProvider workspace={shell?.workspace ?? null}>
+        <PlanLimitsProvider value={shell?.limits ?? null}>
+          <SpotlightProvider
+            seen={seen?.spotlights ?? []}
+            viewerId={seen?.viewerId ?? null}
           >
-            <CreateProvider codes={shell?.codes ?? null}>
-              <AppFrame
-                // Docs search goes through the docs site (/api/search).
-                docsSearch={Boolean(env.DOCS_ZONE_URL)}
-                limitWarnings={limitWarnings}
-                // A failed payment's banner, streamed: pages never wait on it.
-                notice={
-                  <Suspense fallback={null}>
-                    <PastDueBanner />
-                  </Suspense>
-                }
-                shell={shell}
-              >
-                {children}
-              </AppFrame>
-              {/* "Get set up", bottom right: loads its own tasks. */}
-              <SetupGuide />
-            </CreateProvider>
-            {/* The card a LIMIT_REACHED answer opens (components/limits). */}
-            <LimitDialogHost />
-          </WhatsNewProvider>
-        </SpotlightProvider>
-      </PlanLimitsProvider>
-    </WorkspaceProvider>
+            <WhatsNewProvider
+              // The release notes for the entry modal, rendered here once.
+              bodies={changelogBodies(
+                items.map((item) => item.slug),
+                "text-sm",
+              )}
+              items={items}
+              seen={seen}
+              today={toDay(new Date()) ?? ""}
+            >
+              <CreateProvider codes={shell?.codes ?? null}>
+                <AppFrame
+                  // Docs search goes through the docs site (/api/search).
+                  docsSearch={Boolean(env.DOCS_ZONE_URL)}
+                  limitWarnings={limitWarnings}
+                  // A failed payment's banner, streamed: pages never wait on it.
+                  notice={
+                    <Suspense fallback={null}>
+                      <PastDueBanner />
+                    </Suspense>
+                  }
+                  shell={shell}
+                >
+                  {children}
+                </AppFrame>
+                {/* "Get set up", bottom right: loads its own tasks. */}
+                <SetupGuide />
+              </CreateProvider>
+              {/* The card a LIMIT_REACHED answer opens (components/limits). */}
+              <LimitDialogHost />
+            </WhatsNewProvider>
+          </SpotlightProvider>
+        </PlanLimitsProvider>
+      </WorkspaceProvider>
     </SkeletonProvider>
   );
 

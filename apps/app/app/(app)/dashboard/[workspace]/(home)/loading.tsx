@@ -1,6 +1,6 @@
-import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 import type { HomeData } from "@/app/(app)/dashboard/_components/home/home-data";
 import { HomeView } from "@/app/(app)/dashboard/_components/home/home-view";
+import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 
 /**
  * Home's skeleton: Home's own view (_components/home/home-view.tsx) from a
