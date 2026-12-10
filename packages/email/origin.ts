@@ -13,5 +13,4 @@ export const baseUrl = resolveBaseUrl({
       ? process.env.NEXT_PUBLIC_APP_URL
       : undefined,
   appUrl: process.env.NEXT_PUBLIC_APP_URL,
-  productionUrl: process.env.VERCEL_PROJECT_PRODUCTION_URL,
 });

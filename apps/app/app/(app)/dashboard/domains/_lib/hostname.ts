@@ -24,14 +24,17 @@ function toHostname(value: string | undefined): string | null {
   }
 }
 
-/** QRdx's own hosts: they and their subdomains are never custom domains. */
+/**
+ * QRdx's own hosts: they and their subdomains are never custom domains.
+ * Not VERCEL_PROJECT_PRODUCTION_URL: it can name a customer's custom domain
+ * (@repo/config resolveBaseUrl), which would then stop serving its links.
+ */
 const OWN_HOSTS: ReadonlySet<string> = new Set(
   [
     CANONICAL_HOST,
     baseUrl.hostname,
     toHostname(SHORT_LINK_BASE),
     toHostname(process.env.NEXT_PUBLIC_APP_URL),
-    toHostname(process.env.VERCEL_PROJECT_PRODUCTION_URL),
     toHostname(process.env.VERCEL_BRANCH_URL),
     toHostname(process.env.VERCEL_URL),
   ].filter((host): host is string => Boolean(host)),
