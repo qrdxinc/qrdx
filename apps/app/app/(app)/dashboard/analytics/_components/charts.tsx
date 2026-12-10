@@ -23,7 +23,10 @@ import {
 } from "@/app/(app)/dashboard/codes/_components/format";
 import type { SeriesInterval } from "@/lib/scan-ranges";
 
-/** Vertical bars for a fixed set of buckets (hours, weekdays). */
+/**
+ * Vertical bars for a fixed set of buckets (hours, weekdays). A skeleton
+ * draws it as one block (skullet-block), as it does the compare chart.
+ */
 export function CountBarChart({
   data,
   label,
@@ -40,6 +43,7 @@ export function CountBarChart({
       className="h-[180px] w-full"
       config={barConfig}
       role="img"
+      skullet-block=""
     >
       <BarChart data={data} margin={{ left: 0, right: 8, top: 8 }}>
         <CartesianGrid vertical={false} />
@@ -102,7 +106,11 @@ export function CompareChart({
     ),
   }));
   return (
-    <ChartContainer className="h-[260px] w-full" config={config}>
+    <ChartContainer
+      className="h-[260px] w-full"
+      config={config}
+      skullet-block=""
+    >
       <LineChart data={data} margin={{ left: 0, right: 8, top: 8 }}>
         <CartesianGrid vertical={false} />
         <XAxis

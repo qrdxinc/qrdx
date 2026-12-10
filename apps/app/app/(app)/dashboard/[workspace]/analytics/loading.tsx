@@ -1,95 +1,125 @@
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
+import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 import {
-  LoadingRegion,
-  PageHeaderSkeleton,
-} from "@/app/(app)/dashboard/_components/loading-skeletons";
-
-const RANGES = [0, 1, 2, 3, 4, 5];
-const METRICS = [
-  { id: "codes", hint: false },
-  { id: "scans", hint: true },
-  { id: "range", hint: true },
-  { id: "unique", hint: true },
-];
-const BREAKDOWNS = [0, 1, 2, 3];
-const BREAKDOWN_ROWS = [0, 1, 2, 3, 4];
-
-/** A cell's label row on its hairline, as PageSection draws it in the grid. */
-function CellHead({ description = false }: { description?: boolean }) {
-  return (
-    <div className="space-y-1.5 border-b px-5 pt-3.5 pb-3">
-      <Skeleton className="h-4 w-32 max-w-full" />
-      {description && <Skeleton className="h-4 w-56 max-w-full" />}
-    </div>
-  );
-}
+  type AnalyticsData,
+  AnalyticsView,
+} from "@/app/(app)/dashboard/analytics/_components/analytics-view";
+import { getPlanLimits } from "@/lib/plans";
+import {
+  DEFAULT_SCAN_RANGE,
+  rangeStart,
+  scanRangeDays,
+  seriesDates,
+  seriesInterval,
+} from "@/lib/scan-ranges";
 
 /**
- * The workspace analytics skeleton (analytics/page.tsx): the header, the
- * ranges' toolbar, then the ruled grid: the four figures, the scan source,
- * scans over time and the breakdowns two by two.
+ * The Analytics skeleton: the page's own view (analytics-view.tsx) from a
+ * sample shaped like the docs' Harbor Lane Coffee workspace on the default
+ * range, drawn as bars by LoadingRegion's skeleton, so it is the page's
+ * size line for line. The sample's words and numbers are never shown, only
+ * their widths: typical code titles, eight countries, three kinds of
+ * device, eight languages, a busy hour. Nothing is being compared and
+ * there are no conversions, as on most visits; the charts are one block
+ * each.
  */
+
+const row = (value: string, count: number) => ({ value, count });
+
+const TOP_CODES = [
+  ["Table menu", 412],
+  ["Window poster", 318],
+  ["Loyalty card", 254],
+  ["Latte art night tickets", 187],
+  ["Holiday menu", 143],
+  ["Opening week flyer", 96],
+  ["Feedback card", 71],
+  ["Newsletter sign-up", 58],
+  ["Cup sleeve", 44],
+  ["Catering enquiries", 29],
+] as const;
+
+/** The sample, dated from today (a module-level date would go stale). */
+function sample(): AnalyticsData {
+  const days = scanRangeDays(DEFAULT_SCAN_RANGE, null);
+  const from = rangeStart(days);
+  return {
+    workspace: "sample",
+    params: {},
+    range: DEFAULT_SCAN_RANGE,
+    retentionDays: getPlanLimits("pro").analyticsRetentionDays,
+    upgrade: false,
+    from,
+    days,
+    overview: {
+      codes: 14,
+      allTimeScans: 5295,
+      total: 1612,
+      unique: 1094,
+      interval: seriesInterval(days),
+      series: seriesDates(from, days, seriesInterval(days)).map(
+        (date, index) => ({ date, count: 32 + ((index * 37) % 41) }),
+      ),
+      topCodes: TOP_CODES.map(([title, scans], index) => ({
+        id: `sample-${index}`,
+        title,
+        slug: "Ab3dE5f",
+        scans,
+        unique: Math.round(scans * 0.7),
+      })),
+      countries: [
+        row("PT", 548),
+        row("ES", 226),
+        row("GB", 193),
+        row("US", 145),
+        row("DE", 129),
+        row("FR", 113),
+        row("BR", 81),
+        row("NL", 64),
+      ],
+      devices: [row("mobile", 1290), row("desktop", 241), row("tablet", 81)],
+      sources: { qr: 1531, nfc: 81 },
+    },
+    time: {
+      timeZone: "UTC",
+      hours: Array.from({ length: 24 }, (_, hour) =>
+        hour < 7 ? 4 : 40 + ((hour * 29) % 90),
+      ),
+      weekdays: [298, 181, 196, 204, 219, 236, 278],
+    },
+    languages: {
+      total: 1612,
+      rows: [
+        row("pt-pt", 548),
+        row("es-es", 226),
+        row("en-gb", 193),
+        row("en-us", 145),
+        row("de-de", 129),
+        row("fr-fr", 113),
+        row("pt-br", 81),
+        row("nl-nl", 64),
+      ],
+    },
+    compare: {
+      options: {
+        options: TOP_CODES.slice(0, 5).map(([label], index) => ({
+          id: `sample-${index}`,
+          label,
+        })),
+        more: true,
+      },
+      ids: [],
+      labels: new Map(),
+      sparklines: new Map(),
+      totals: new Map(),
+    },
+    conversions: null,
+  };
+}
+
 export default function AnalyticsLoading() {
   return (
     <LoadingRegion className="space-y-0">
-      <PageHeaderSkeleton />
-
-      <div className="qd-bar">
-        <div className="qd-seg">
-          {RANGES.map((range) => (
-            <span key={range}>
-              <Skeleton className="h-3.5 w-12" />
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="qd-grid" data-cols="2">
-        <div className="qd-kpis qd-span">
-          {METRICS.map(({ id, hint }) => (
-            <div className="qd-kpi" key={id}>
-              <Skeleton className="h-4 w-24 max-w-full" />
-              <Skeleton className="h-10 w-20" />
-              {hint && <Skeleton className="h-3 w-28 max-w-full" />}
-            </div>
-          ))}
-        </div>
-
-        <div className="qd-span">
-          <CellHead description />
-          <div className="space-y-3 px-5 pt-4 pb-5">
-            <Skeleton className="h-1.5 w-full" />
-            <div className="grid grid-cols-2 gap-3">
-              <Skeleton className="h-9 w-20" />
-              <Skeleton className="h-9 w-20" />
-            </div>
-          </div>
-        </div>
-
-        <div className="qd-span">
-          <CellHead description />
-          <div className="px-5 pt-4 pb-5">
-            <Skeleton className="h-[220px] w-full" />
-          </div>
-        </div>
-
-        {BREAKDOWNS.map((card) => (
-          <div key={card}>
-            <CellHead />
-            <div className="space-y-1.5 px-5 pt-4 pb-5">
-              {BREAKDOWN_ROWS.map((row) => (
-                <div
-                  className="flex h-7 items-center justify-between gap-3"
-                  key={row}
-                >
-                  <Skeleton className="h-4 w-1/2 max-w-40" />
-                  <Skeleton className="h-4 w-8 shrink-0" />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <AnalyticsView data={sample()} />
     </LoadingRegion>
   );
 }
