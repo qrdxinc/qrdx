@@ -8,7 +8,7 @@ import { CHARACTER_BUTTON, seasonalCue } from "./cue";
 import { HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
 import { SeasonStage } from "./site-characters";
-import { type SlotSizes, useSiteSlots } from "./site-slots";
+import { HEADER_ZONE, type SlotSizes, useSiteSlots } from "./site-slots";
 import { balloonsGrid, Sprite, spriteHeight, spriteRatio } from "./sprite";
 
 // Widths at twice the sprites' grids (sprite.tsx), so every pixel is 2×2.
@@ -149,7 +149,8 @@ const SIZES: SlotSizes = {
     height: spriteHeight("balloons", BALLOONS_WIDTH),
   },
   mid: { width: BOTTLE_WIDTH, height: spriteHeight("champagne", BOTTLE_WIDTH) },
-  rest: 52,
+  // Hangs below the bar and the header, whose glass would blur it.
+  rest: HEADER_ZONE,
 };
 
 function NewYearScene({ stage }: { stage: HTMLDivElement }) {

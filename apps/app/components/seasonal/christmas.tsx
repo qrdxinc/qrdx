@@ -9,7 +9,7 @@ import { CHARACTER_BUTTON, seasonalCue } from "./cue";
 import { HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
 import { SeasonStage } from "./site-characters";
-import { type SlotSizes, useSiteSlots } from "./site-slots";
+import { HEADER_ZONE, type SlotSizes, useSiteSlots } from "./site-slots";
 import { Sprite, spriteHeight, spriteRatio } from "./sprite";
 import { addTick, prefersReducedMotion } from "./ticker";
 
@@ -253,7 +253,8 @@ const SIZES: SlotSizes = {
   top: { width: TREE_WIDTH, height: spriteHeight("tree", TREE_WIDTH) },
   mid: { width: SNOWMAN_WIDTH, height: spriteHeight("snowman", SNOWMAN_WIDTH) },
   bottom: { width: GIFT_WIDTH, height: spriteHeight("gift", GIFT_WIDTH) },
-  rest: 56,
+  // Hangs below the bar and the header, whose glass would blur it.
+  rest: HEADER_ZONE,
 };
 
 function ChristmasScene({ stage }: { stage: HTMLDivElement }) {
