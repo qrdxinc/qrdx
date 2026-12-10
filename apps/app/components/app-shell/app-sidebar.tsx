@@ -240,9 +240,7 @@ function AreaPanel({
               }
             >
               <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
-              {!collapsed && (
-                <span aria-hidden>{tc(area.back.label)}</span>
-              )}
+              {!collapsed && <span aria-hidden>{tc(area.back.label)}</span>}
             </Link>
           </RailTip>
           {!collapsed && (

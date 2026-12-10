@@ -86,8 +86,9 @@ describe("the Create split button", () => {
       expect(button.className).not.toMatch(/\bbg-primary\b/);
     }
     expect(container.querySelector("[data-variant='default']")).toBeNull();
-    // The border is the pill's, around both halves.
-    expect(buttons()[0]?.parentElement?.className).toMatch(/\bborder\b/);
+    // The hairline is the wrapper's, round both halves (styles/clean-app.css
+    // .qa-split draws it).
+    expect(buttons()[0]?.parentElement?.className).toMatch(/\bqa-split\b/);
     expect(container.textContent).toContain(copy.newCode);
   });
 

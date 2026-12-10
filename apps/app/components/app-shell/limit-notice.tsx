@@ -73,11 +73,7 @@ export function LimitNoticeView({
   }
 
   return (
-    <Link
-      className="qa-limit"
-      href={usageHref}
-      onClick={onNavigate}
-    >
+    <Link className="qa-limit" href={usageHref} onClick={onNavigate}>
       <span className="flex items-baseline justify-between gap-2 text-[12.5px]">
         <span className="text-muted-foreground truncate">{top.label}</span>
         <span className="text-primary shrink-0 font-medium tabular-nums">

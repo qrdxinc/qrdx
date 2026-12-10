@@ -181,7 +181,7 @@
 .qa-ws b {
   display: block;
   overflow: hidden;
-  font: 500 14px/1.2 var(--hc-sans);
+  font: 500 14px / 1.2 var(--hc-sans);
   color: var(--hc-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -190,7 +190,7 @@
   display: block;
   margin-top: 3px;
   overflow: hidden;
-  font: 400 12.5px/1 var(--hc-sans);
+  font: 400 12.5px / 1 var(--hc-sans);
   color: var(--hc-dim);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -246,7 +246,7 @@
   align-items: center;
   gap: 8px;
   padding-inline: 16px;
-  font: 400 13.5px/1 var(--hc-sans);
+  font: 400 13.5px / 1 var(--hc-sans);
   color: var(--hc-mute);
   outline: none;
   transition: color var(--t-colour) ease;
@@ -262,7 +262,7 @@
 .qa-area {
   padding: 4px 16px 8px;
   overflow: hidden;
-  font: 500 20px/1.2 var(--hc-disp);
+  font: 500 20px / 1.2 var(--hc-disp);
   letter-spacing: -0.3px;
   color: var(--hc-ink);
   text-overflow: ellipsis;
@@ -272,7 +272,7 @@
 /* A group's label: mono uppercase, dim. */
 .qa-grp {
   padding: 20px 16px 8px;
-  font: 400 11px/1 var(--hc-mono);
+  font: 400 11px / 1 var(--hc-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--hc-dim);
@@ -293,7 +293,7 @@
   align-items: center;
   gap: 12px;
   padding-inline: 16px;
-  font: 400 14px/1 var(--hc-sans);
+  font: 400 14px / 1 var(--hc-sans);
   color: var(--hc-mute);
   text-align: start;
   outline: none;
@@ -493,7 +493,7 @@
   min-width: 0;
   align-items: center;
   gap: 8px;
-  font: 400 14px/1 var(--hc-sans);
+  font: 400 14px / 1 var(--hc-sans);
   white-space: nowrap;
 }
 .qa-crumb li {
@@ -530,7 +530,7 @@
   padding-inline: 12px 6px;
   border: 1px solid var(--hc-line2);
   background: var(--hc-bg);
-  font: 400 13.5px/1 var(--hc-sans);
+  font: 400 13.5px / 1 var(--hc-sans);
   color: var(--hc-dim);
   text-align: start;
   outline: none;
@@ -560,7 +560,7 @@
   place-items: center;
   padding-inline: 5px;
   border: 1px solid var(--hc-line2);
-  font: 400 11px/1 var(--hc-mono);
+  font: 400 11px / 1 var(--hc-mono);
   color: var(--hc-mute);
 }
 .qa-search:focus-visible {
@@ -574,14 +574,14 @@
 }
 
 /* The bar's icon buttons (search below 1024, help, the menu on phones): 36 px squares, a hairline on hover. */
-.qa-top .qa-ib[data-slot="button"] {
+.qa-top .qa-ib {
   width: 36px;
   height: 36px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--hc-mute);
 }
-.qa-top .qa-ib[data-slot="button"][aria-expanded="true"] {
+.qa-top .qa-ib[aria-expanded="true"] {
   border-color: var(--hc-line2);
   color: var(--hc-ink);
 }
@@ -590,7 +590,7 @@
   height: 18px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .qa-top .qa-ib[data-slot="button"]:hover {
+  .qa-top .qa-ib:hover {
     border-color: var(--hc-line2);
     background: transparent;
     color: var(--hc-ink);
@@ -611,17 +611,17 @@
   background: var(--hc-bg);
   transition: border-color var(--t-colour) ease;
 }
-.qa-split > [data-slot="button"] {
+.qa-split > button {
   height: 100%;
   border: 0;
   background: transparent;
   color: var(--hc-ink);
 }
-.qa-split > [data-slot="button"]:first-child {
+.qa-split > button:first-child {
   gap: 8px;
   padding-inline: 12px;
 }
-.qa-split > [data-slot="button"] + [data-slot="button"] {
+.qa-split > button + button {
   width: 34px;
   border-inline-start: 1px solid var(--hc-line2);
 }
@@ -633,12 +633,12 @@
   .qa-split:hover {
     border-color: var(--qa-bh);
   }
-  .qa-split > [data-slot="button"]:hover {
+  .qa-split > button:hover {
     background: var(--qa-hov);
   }
 }
 @media (max-width: 639px) {
-  .qa-split > [data-slot="button"]:first-child {
+  .qa-split > button:first-child {
     width: 34px;
     padding-inline: 0;
   }
@@ -655,22 +655,22 @@
 }
 
 /* The account menu's button: the person's face in a 36 px hairline square. */
-.qa-top .qa-me[data-slot="button"] {
+.qa-top .qa-me {
   width: 36px;
   height: 36px;
   padding: 0;
   border: 1px solid var(--hc-line2);
   background: var(--hc-bg);
 }
-.qa-top .qa-me[data-slot="button"] > * {
+.qa-top .qa-me > * {
   width: 28px;
   height: 28px;
 }
-.qa-top .qa-me[data-slot="button"][aria-expanded="true"] {
+.qa-top .qa-me[aria-expanded="true"] {
   border-color: var(--qa-bh);
 }
 @media (hover: hover) and (pointer: fine) {
-  .qa-top .qa-me[data-slot="button"]:hover {
+  .qa-top .qa-me:hover {
     border-color: var(--qa-bh);
     background: var(--hc-bg);
   }
@@ -705,7 +705,7 @@
 }
 .qa-head h1 {
   overflow: hidden;
-  font: 500 26px/32px var(--hc-disp);
+  font: 500 26px / 32px var(--hc-disp);
   letter-spacing: -0.5px;
   color: var(--hc-ink);
   text-overflow: ellipsis;
@@ -721,7 +721,7 @@
 .qa-head h1 + p {
   max-width: 640px;
   margin-top: 6px;
-  font: 400 14.5px/22px var(--hc-sans);
+  font: 400 14.5px / 22px var(--hc-sans);
   color: var(--hc-mute);
   text-wrap: pretty;
 }
@@ -735,7 +735,7 @@
   border-bottom: 1px solid var(--hc-line);
 }
 .qa-sec h2 {
-  font: 500 16px/24px var(--hc-sans);
+  font: 500 16px / 24px var(--hc-sans);
   letter-spacing: -0.1px;
   color: var(--hc-ink);
 }
@@ -747,7 +747,7 @@
   color: var(--hc-bad);
 }
 .qa-sec .qa-sec-d {
-  font: 400 14px/21px var(--hc-sans);
+  font: 400 14px / 21px var(--hc-sans);
   color: var(--hc-mute);
 }
 
@@ -778,10 +778,13 @@
   color: var(--hc-mute);
   box-shadow: none;
 }
-:is(.qx-app, :root:has(.qx-app)) [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] {
+:is(.qx-app, :root:has(.qx-app))
+  [data-slot="tabs-trigger"]
+  + [data-slot="tabs-trigger"] {
   border-inline-start: 1px solid var(--hc-line2);
 }
-:is(.qx-app, :root:has(.qx-app)) [data-slot="tabs-trigger"][data-state="active"] {
+:is(.qx-app, :root:has(.qx-app))
+  [data-slot="tabs-trigger"][data-state="active"] {
   background: var(--qa-sel);
   color: var(--hc-ink);
   box-shadow: none;
@@ -789,7 +792,11 @@
 
 /* Fields: the kit's hairline, the blue ring on focus. */
 :is(.qx-app, :root:has(.qx-app))
-  :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"]
+  ) {
   border-color: var(--hc-line2);
   box-shadow: none;
 }
@@ -824,11 +831,21 @@
   font-family: var(--hc-sans);
 }
 :is(.qx-app, :root:has(.qx-app))
-  :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"]) {
+  :is(
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="select-content"],
+    [data-slot="popover-content"]
+  ) {
   background: var(--hc-bg);
 }
 :root.dark:has(.qx-app)
-  :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"]) {
+  :is(
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="select-content"],
+    [data-slot="popover-content"]
+  ) {
   background: var(--hc-bg3);
   box-shadow: none;
 }
@@ -841,7 +858,11 @@
 
 /* Dialogs and sheets: a hairline layer over a quiet wash. */
 :is(.qx-app, :root:has(.qx-app))
-  :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"]) {
+  :is(
+    [data-slot="dialog-overlay"],
+    [data-slot="alert-dialog-overlay"],
+    [data-slot="sheet-overlay"]
+  ) {
   background: var(--qa-scrim);
 }
 :is(.qx-app, :root:has(.qx-app))
@@ -853,7 +874,12 @@
   background: var(--hc-bg2);
   box-shadow: none;
 }
-:is(.qx-app, :root:has(.qx-app)) :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"], [data-slot="sheet-title"]) {
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="dialog-title"],
+    [data-slot="alert-dialog-title"],
+    [data-slot="sheet-title"]
+  ) {
   font-family: var(--hc-disp);
   font-weight: 500;
   letter-spacing: -0.2px;
@@ -869,7 +895,7 @@
 
 /* The command menu: the input row on a hairline, group heads mono uppercase. */
 :is(.qx-app, :root:has(.qx-app)) [cmdk-group-heading] {
-  font: 400 11px/1 var(--hc-mono);
+  font: 400 11px / 1 var(--hc-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--hc-dim);
@@ -877,7 +903,8 @@
 :is(.qx-app, :root:has(.qx-app)) [data-slot="command-input-wrapper"] {
   border-color: var(--hc-line);
 }
-:is(.qx-app, :root:has(.qx-app)) [data-slot="command-item"][data-selected="true"] {
+:is(.qx-app, :root:has(.qx-app))
+  [data-slot="command-item"][data-selected="true"] {
   background: var(--qa-sel);
 }
 
@@ -922,4 +949,184 @@
 }
 .qa-alert[data-slot="alert"] > svg {
   color: var(--hc-warn);
+}
+
+/* =================== shared list parts (any app page may use them) =================== */
+
+/* A status: a small square and a word ("Active", "Paused"). data-tone picks the square's colour. */
+.qa-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  font: 400 13px / 1 var(--hc-sans);
+  color: var(--hc-ink2);
+  white-space: nowrap;
+}
+.qa-status::before {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--hc-dim);
+  content: "";
+}
+.qa-status[data-tone="ok"]::before {
+  background: var(--hc-ok);
+}
+.qa-status[data-tone="warn"]::before {
+  background: var(--hc-warn);
+}
+.qa-status[data-tone="bad"]::before {
+  background: var(--hc-bad);
+}
+.qa-status[data-tone="blue"]::before {
+  background: var(--hc-blue);
+}
+
+/* "View all →": a quiet link at the end of a section's label row. */
+.qa-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 13.5px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+.qa-more svg {
+  width: 14px;
+  height: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-more:hover {
+    color: var(--hc-ink);
+  }
+}
+
+/* Ruled rows: a code's thumbnail, its title over its short link, then figures at the end; 64 px. */
+.qa-rows > li + li {
+  border-top: 1px solid var(--hc-line);
+}
+.qa-row {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px;
+  margin-inline: -8px;
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qa-row:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-row:hover {
+    background: var(--qa-hov);
+  }
+}
+/* A code's thumbnail: the code on its own background in a hairline square, its quiet zone kept. */
+.qa-thumb {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qa-row-t {
+  display: block;
+  overflow: hidden;
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qa-row-s {
+  display: block;
+  overflow: hidden;
+  margin-top: 2px;
+  font: 400 12.5px / 18px var(--hc-mono);
+  color: var(--hc-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qa-row-n {
+  flex: none;
+  font: 400 13px / 1 var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-mute);
+  white-space: nowrap;
+}
+
+/* =================== the dashboard home =================== */
+
+/* The figures: three cells sharing hairlines, the number in Doto (big numbers only). Two up on phones, the last wide. */
+.qa-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--hc-line);
+}
+.qa-kpi {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qa-kpi + .qa-kpi {
+  border-inline-start: 1px solid var(--hc-line);
+}
+.qa-kpi:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+.qa-kpi-l {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 400 13.5px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qa-kpi-l svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--hc-dim);
+  transition: color var(--t-colour) ease;
+}
+.qa-kpi-n {
+  overflow: hidden;
+  font: 700 40px / 44px var(--hc-dot);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-kpi:hover {
+    background: var(--qa-hov);
+  }
+  .qa-kpi:hover .qa-kpi-l svg {
+    color: var(--hc-ink);
+  }
+}
+@media (max-width: 639px) {
+  .qa-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qa-kpi {
+    padding: 16px;
+    gap: 12px;
+  }
+  .qa-kpi:nth-child(3) {
+    grid-column: 1 / -1;
+    border-inline-start: 0;
+    border-top: 1px solid var(--hc-line);
+  }
+  .qa-kpi-n {
+    font-size: 32px;
+    line-height: 36px;
+  }
 }

@@ -59,16 +59,10 @@ export function PageSection({
       >
         <div className="min-w-0 space-y-1">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h2 id={titleId}>
-              {title}
-            </h2>
+            <h2 id={titleId}>{title}</h2>
             {aside}
           </div>
-          {description && (
-            <p className="qa-sec-d text-pretty">
-              {description}
-            </p>
-          )}
+          {description && <p className="qa-sec-d text-pretty">{description}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>
