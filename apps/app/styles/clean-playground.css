@@ -525,6 +525,12 @@
   }
 }
 
+/* Nothing glows behind the Generate pane's empty state (the aurora behind its bot): restraint, as on the public
+   pages */
+.qx-pg-root :is(.qx-aurora-a, .qx-aurora-b, .qx-aurora-c) {
+  display: none;
+}
+
 /* The quick looks: square tiles on hairlines */
 .qx-pg-root .qx-pg-looks > button {
   gap: 8px;
