@@ -1909,36 +1909,16 @@ a.dx-card:focus-visible {
 .dark .dx-sd {
   box-shadow: none;
 }
-/* in and out like the kit's dialogs: from 0.97 and transparent, short, on the strong ease-out; out faster */
-.dx-sd[data-state="open"] {
-  animation: dx-dialog-in 200ms var(--ease-out);
+/* No animation in or out, and the results don't animate their height: search opens from ⌘K many times a day, and
+   motion on a keyboard action reads as delay (the motion skill). */
+.dx-sd,
+.dx-sd-overlay,
+.dx-sd[data-state],
+.dx-sd-overlay[data-state] {
+  animation: none;
 }
-.dx-sd[data-state="closed"] {
-  animation: dx-dialog-out 150ms var(--ease-out);
-}
-@keyframes dx-dialog-in {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-@keyframes dx-dialog-out {
-  to {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  @keyframes dx-dialog-in {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes dx-dialog-out {
-    to {
-      opacity: 0;
-    }
-  }
+.dx-sd .transition-\[height\] {
+  transition: none;
 }
 .dx-sd-head {
   height: 56px;
@@ -2142,6 +2122,29 @@ aside:has(> div > [data-docs-chat]) {
 @media (min-width: 1280px) {
   .dx-footrow > .dx-foot {
     margin-inline: 56px;
+  }
+}
+
+/* =================== touch =================== */
+/* On touch screens every target is at least 44 px (the motion skill's phones rule): the header's icon buttons, the
+   phone menu's rows, the collapsed index's rows; the assistant's composer clears the home indicator. */
+@media (pointer: coarse) {
+  .dx-iconb {
+    width: 44px;
+    height: 44px;
+  }
+  #nd-sidebar-mobile :is(a[data-active], button[data-state]) {
+    min-height: 44px;
+  }
+  :is(#nd-toc, [data-toc-popover-content]) a[data-active],
+  :is(#nd-toc, [data-toc-popover-content]) a[data-active]:first-child,
+  :is(#nd-toc, [data-toc-popover-content]) a[data-active]:last-child {
+    padding-block: 12px;
+  }
+}
+@media (max-width: 767px) {
+  [data-docs-chat] form {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
   }
 }
 
