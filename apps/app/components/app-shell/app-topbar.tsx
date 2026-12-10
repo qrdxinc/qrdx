@@ -1,13 +1,10 @@
 "use client";
 
-import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
-import { cn } from "@repo/design-system/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { Meter } from "@/app/(app)/settings/usage/_lib/meters";
 import { useAvailability } from "@/components/availability-provider";
-import bar from "@/components/header-bar.module.css";
 import { useContentText } from "@/components/i18n/content-text";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import { workspaceHref } from "@/lib/workspace-paths";
@@ -35,28 +32,20 @@ function Breadcrumb({ slug }: { slug: string | null }) {
   const page = item && item.href !== home ? item : null;
 
   return (
-    <nav aria-label={t("breadcrumb")} className="min-w-0">
-      <ol className="flex min-w-0 items-center gap-1.5 text-sm">
+    <nav aria-label={t("breadcrumb")} className="qa-crumb">
+      <ol>
         <li className="hidden shrink-0 sm:block">
-          <Link
-            className="text-muted-foreground hover:text-foreground rounded-sm transition-colors"
-            href={area.href}
-          >
-            {tc(area.label)}
-          </Link>
+          <Link href={area.href}>{tc(area.label)}</Link>
         </li>
         {page && (
           <>
-            <li
-              aria-hidden
-              className="text-muted-foreground/50 hidden shrink-0 sm:block"
-            >
+            <li aria-hidden className="qa-slash hidden sm:block">
               /
             </li>
             <li className="min-w-0">
               <Link
                 aria-current={pathname === page.href ? "page" : undefined}
-                className="block truncate font-medium"
+                className="qa-here block truncate"
                 href={page.href}
               >
                 {tc(page.label)}
@@ -64,16 +53,18 @@ function Breadcrumb({ slug }: { slug: string | null }) {
             </li>
           </>
         )}
-        {!page && <li className="font-medium sm:hidden">{tc(area.label)}</li>}
+        {!page && <li className="qa-here sm:hidden">{tc(area.label)}</li>}
       </ol>
     </nav>
   );
 }
 
 /**
- * The app's own top bar (/dashboard/<slug>, /settings), 48px: logo, where you are,
- * ⌘K, Create, Help and the account menu. No marketing menus; the site keeps
- * its own header.
+ * The app's own top bar (/dashboard/<slug>, /settings), 56px over the page
+ * column (styles/clean-app.css .qa-top): where you are, then search (⌘K),
+ * Create, Help and the account menu. On phones it starts with the menu
+ * button: the side column, logo and switcher included, is a drawer there.
+ * No marketing menus; the site keeps its own header.
  */
 export function AppTopBar({
   shell,
@@ -85,39 +76,17 @@ export function AppTopBar({
   /** The command menu searches the docs (a docs site serves them). */
   docsSearch: boolean;
 }) {
-  const t = useTranslations("app.shell.appTopbar");
   const slug = shell?.workspace.slug ?? null;
   return (
-    // z-40: backdrop-blur makes the bar its own stacking context, so its
-    // menus would otherwise sit under positioned page content.
-    <header
-      className={cn(
-        bar.bar,
-        bar.surface,
-        // Sticky: phones scroll the window, and the bar stays on top.
-        "sticky top-0 z-40 border-b backdrop-blur-md",
-      )}
-    >
-      <div className="flex h-12 items-center gap-2 px-3 md:gap-3 md:px-4">
-        <MobileNav limitWarnings={limitWarnings} shell={shell} />
-        <Link
-          aria-label={t("qrdxDashboard")}
-          className="flex shrink-0 items-center rounded-md p-1"
-          href={slug ? workspaceHref(slug) : "/dashboard"}
-        >
-          <QrdxLogo className="fill-secondary-foreground size-5" />
-        </Link>
-        <span aria-hidden className="text-border hidden text-lg sm:inline">
-          /
-        </span>
-        <Breadcrumb slug={slug} />
+    <header className="qa-top">
+      <MobileNav limitWarnings={limitWarnings} shell={shell} />
+      <Breadcrumb slug={slug} />
 
-        <div className="ms-auto flex shrink-0 items-center gap-1.5 md:gap-2">
-          <CommandMenu docsSearch={docsSearch} />
-          <CreateMenu />
-          <HelpMenu />
-          <UserProfileDropdown plan={shell?.personalPlan} signedIn />
-        </div>
+      <div className="qa-acts">
+        <CommandMenu docsSearch={docsSearch} />
+        <CreateMenu />
+        <HelpMenu />
+        <UserProfileDropdown plan={shell?.personalPlan} signedIn />
       </div>
     </header>
   );

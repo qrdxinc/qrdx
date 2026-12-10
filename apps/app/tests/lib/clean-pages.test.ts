@@ -4,7 +4,12 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ACCOUNT_PATHS, CLEAN_PATHS, isCleanPath } from "@/lib/clean-pages";
+import {
+  ACCOUNT_PATHS,
+  CLEAN_PATHS,
+  isCleanPath,
+  startsDark,
+} from "@/lib/clean-pages";
 
 const app = path.resolve(import.meta.dirname, "../../app");
 
@@ -76,6 +81,42 @@ describe("isCleanPath", () => {
       null,
     ]) {
       expect(isCleanPath(path)).toBe(false);
+    }
+  });
+});
+
+// Dark is the signed-in app's default: the provider starts dark there, and on
+// the pages on the way in (light whatever the theme), so signing in lands
+// dark. Everywhere else, the hosted pages and the scanner included, the
+// visitor's system decides.
+describe("startsDark", () => {
+  it("starts the app and the way into it dark, in every language", () => {
+    for (const path of [
+      "/dashboard",
+      "/dashboard/harbor-lane-coffee/codes",
+      "/settings/general",
+      "/playground",
+      "/es/playground",
+      "/sign-in",
+      "/invite/abc",
+    ]) {
+      expect(startsDark(path), path).toBe(true);
+    }
+  });
+
+  it("leaves customer pages, public pages and look-alikes to the system", () => {
+    for (const path of [
+      "/",
+      "/p/abc",
+      "/q/abc",
+      "/portal/abc",
+      "/stats/abc",
+      "/ai",
+      "/dashboards",
+      "/settingsx",
+      null,
+    ]) {
+      expect(startsDark(path), String(path)).toBe(false);
     }
   });
 });

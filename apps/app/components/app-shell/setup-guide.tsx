@@ -80,7 +80,24 @@ async function fetchSetupGuide(
   return body.tasks;
 }
 
-/** A thin ring filled to done/total, in the accent colour. */
+/** One small square a task, the done ones blue (the launcher from md). */
+function ProgressSquares({ done, total }: { done: number; total: number }) {
+  return (
+    <span aria-hidden className="hidden items-center gap-[3px] md:flex">
+      {Array.from({ length: total }, (_, index) => (
+        <span
+          className={cn(
+            "size-[7px]",
+            index < done ? "bg-primary" : "bg-foreground/15",
+          )}
+          key={index}
+        />
+      ))}
+    </span>
+  );
+}
+
+/** A thin ring filled to done/total, in the accent colour (phones). */
 function ProgressRing({
   done,
   total,
@@ -425,17 +442,18 @@ export function SetupGuide() {
               "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-3 motion-safe:duration-300",
               // Phones: a round progress button.
               "relative size-11",
-              // From md: a pill.
-              "md:h-10 md:w-auto md:gap-2 md:pe-3.5 md:ps-2.5",
+              // From md: a bar, the tasks as squares.
+              "md:h-10 md:w-auto md:gap-2.5 md:pe-3.5 md:ps-3",
             )}
             size="icon-lg"
             variant="outline"
           >
             <ProgressRing
-              className="size-8 md:size-5"
+              className="size-8 md:hidden"
               done={done}
               total={total}
             />
+            <ProgressSquares done={done} total={total} />
             <span
               aria-hidden
               className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold tabular-nums md:hidden"
