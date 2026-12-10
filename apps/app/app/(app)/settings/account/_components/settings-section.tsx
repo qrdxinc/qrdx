@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import { PageSection } from "@/components/app-shell/page-section";
 
 /**
- * A titled settings section: the label row with a hairline under it, then
- * rows separated by hairlines. No card around it; a destructive section
- * (`tone="danger"`) shows its title in the destructive colour and keeps its
- * destructive button, with no red box.
+ * A titled settings section: a hairline panel (styles/clean-settings.css,
+ * inside a page's .qs root) with the label row on top and ruled rows under
+ * it. A destructive section (`tone="danger"`) shows its title in the
+ * destructive colour and keeps its destructive button, with no red box.
  */
 export function SettingsSection({
   id,
@@ -33,17 +33,22 @@ export function SettingsSection({
       title={title}
       tone={tone}
     >
-      <div className="divide-y">{children}</div>
+      <div className="qs-rows divide-y">{children}</div>
     </PageSection>
   );
 }
 
-/** Label and help on the left, the control on the right; stacked on phones. */
+/**
+ * Label and help on the left, the control at the right (from 1024 px; stacked
+ * below). `end` pushes a control that is a single button or a short group to
+ * the right edge; wider controls (fields, a list) fill the control column.
+ */
 export function SettingsRow({
   label,
   description,
   htmlFor,
   className,
+  end,
   children,
 }: {
   label: ReactNode;
@@ -51,30 +56,53 @@ export function SettingsRow({
   /** Id of the control the label names */
   htmlFor?: string;
   className?: string;
+  /** Sit the control against the right edge instead of filling its column */
+  end?: boolean;
   children: ReactNode;
 }) {
   return (
     <div
       className={cn(
-        "grid gap-3 py-5 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-10",
+        "qs-row grid gap-3 py-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center lg:gap-10",
         className,
       )}
     >
       <div className="space-y-1">
         {htmlFor ? (
-          <label className="text-sm font-medium" htmlFor={htmlFor}>
+          <label className="qs-row-l text-sm font-medium" htmlFor={htmlFor}>
             {label}
           </label>
         ) : (
-          <p className="text-sm font-medium">{label}</p>
+          <p className="qs-row-l text-sm font-medium">{label}</p>
         )}
         {description && (
-          <p className="text-muted-foreground text-xs leading-relaxed text-pretty">
+          <p className="qs-row-d text-muted-foreground text-xs leading-relaxed text-pretty">
             {description}
           </p>
         )}
       </div>
-      <div className="min-w-0">{children}</div>
+      <div className={cn("min-w-0", end && "lg:flex lg:justify-end")}>
+        {children}
+      </div>
     </div>
+  );
+}
+
+/**
+ * A status: a small square and a word (the frame's .qa-status). `tone`
+ * colours the square: ok (green), warn (amber), bad (red), blue, or the
+ * default grey for "off".
+ */
+export function StatusMark({
+  tone,
+  children,
+}: {
+  tone?: "ok" | "warn" | "bad" | "blue";
+  children: ReactNode;
+}) {
+  return (
+    <span className="qa-status" data-tone={tone}>
+      {children}
+    </span>
   );
 }

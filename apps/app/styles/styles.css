@@ -11,6 +11,8 @@
 @import "./clean-community.css";
 /* The signed-in app (dashboard and settings) in that look, both themes: its frame and shared parts. */
 @import "./clean-app.css";
+/* Account settings (/settings: profile and security, preferences, notifications, integrations, rewards) in that look. */
+@import "./clean-settings.css";
 @import "streamdown/styles.css";
 
 @source "../node_modules/streamdown/dist";

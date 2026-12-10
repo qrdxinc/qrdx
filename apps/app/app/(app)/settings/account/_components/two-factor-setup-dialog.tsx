@@ -703,7 +703,7 @@ export function TwoFactorSetupDialog({
         {step === "existing-passkey" && (
           <>
             <div className="flex flex-col items-center gap-3 py-1 text-center">
-              <span className="bg-muted/60 flex size-11 items-center justify-center rounded-full border">
+              <span className="qs-tile" data-size="lg">
                 <FingerScan aria-hidden className="size-5" />
               </span>
               <p className="text-muted-foreground text-xs text-pretty">

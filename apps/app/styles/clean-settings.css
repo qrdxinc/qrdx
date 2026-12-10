@@ -1,0 +1,251 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean-app.css is; no two of these rules style the same element */
+/*
+ * Account settings in the clean look (/settings: Profile & security,
+ * Preferences, Notifications, Integrations, Authorized apps, Invite friends,
+ * Affiliate program). Each page's root carries .qs; this builds on the app
+ * frame (styles/clean-app.css: the tokens, .qa-head, .qa-sec, .qa-status,
+ * the design system's parts under .qx-app) and adds the settings' own parts
+ * (qs- prefix):
+ *
+ * - every section (.qa-sec) is a hairline panel: its label row on top, its
+ *   content in ruled rows (.qs-rows) or on the panel's padding;
+ * - a row (.qs-row): label and help on the left, the control at the right;
+ * - method rows start with a square hairline tile (.qs-tile);
+ * - big counts sit in cells that share borders (.qs-stats, Doto figures);
+ * - Profile & security has an "On this page" index (.qs-toc) from 1400 px.
+ *
+ * Both themes through the clean tokens; nothing here reaches a page without
+ * .qs.
+ */
+
+/* =================== the page =================== */
+
+.qs {
+  width: 100%;
+  max-width: 1040px;
+}
+
+/* =================== a section as a panel =================== */
+
+.qs .qa-sec {
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qs .qa-sec > .qa-sec-h {
+  padding: 18px 24px 16px;
+}
+.qs .qa-sec > :not(.qa-sec-h) {
+  padding-inline: 24px;
+}
+/* Content that isn't ruled rows keeps the panel's padding at the bottom. */
+.qs .qa-sec > :last-child:not(.qa-sec-h, .qs-rows, .qs-flush) {
+  padding-bottom: 24px;
+}
+/* Cells and bands that run edge to edge inside a panel. */
+.qs .qa-sec > .qs-flush {
+  padding-inline: 0;
+}
+@media (max-width: 639px) {
+  .qs .qa-sec > .qa-sec-h {
+    padding: 16px 16px 14px;
+  }
+  .qs .qa-sec > :not(.qa-sec-h, .qs-flush) {
+    padding-inline: 16px;
+  }
+  .qs .qa-sec > :last-child:not(.qa-sec-h, .qs-rows, .qs-flush) {
+    padding-bottom: 16px;
+  }
+}
+
+/* A muted band at the foot of a panel: where a setting is kept, a footnote. */
+.qs .qs-foot {
+  border-top: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  padding-block: 14px;
+  font: 400 13px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qs .qa-sec > .qs-foot:last-child {
+  padding-bottom: 14px;
+}
+
+/* =================== rows =================== */
+
+.qs .qs-row-l {
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qs .qs-row-d {
+  font: 400 13px / 19.5px var(--hc-sans);
+  color: var(--hc-mute);
+}
+/* Small print under a control. */
+.qs .qs-help {
+  font: 400 12.5px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+
+/* A method row's icon: a 40 px square with a hairline (round fills before). */
+.qs-tile {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+  color: var(--hc-ink2);
+}
+.qs-tile svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* A list of points: a small blue square before each (how it works, consequences). */
+.qs-points {
+  display: grid;
+  gap: 10px;
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-ink2);
+}
+.qs-points > li {
+  position: relative;
+  padding-inline-start: 20px;
+  text-wrap: pretty;
+}
+.qs-points > li::before {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--hc-blue);
+  content: "";
+}
+.qs-points[data-tone="dim"] > li::before {
+  background: var(--hc-dim);
+}
+
+/* =================== numbers =================== */
+
+/* Cells that share borders, the count in Doto over its label. */
+.qs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid var(--hc-line);
+}
+.qs-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 20px 24px 22px;
+  box-shadow: -1px 0 0 var(--hc-line);
+}
+.qs-stat:first-child {
+  box-shadow: none;
+}
+.qs-stat dt {
+  font: 400 13px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qs-stat dd {
+  font: 700 34px / 1 var(--hc-dot);
+  color: var(--hc-ink);
+  font-variant-numeric: tabular-nums;
+}
+/* A count with words in it ("3 of 10"): the figure in Doto, the words in Funnel Sans. */
+.qs-stat dd small {
+  font: 500 15px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+}
+/* Money: Funnel Display, tabular (Doto is for counts). */
+.qs-stat[data-kind="money"] dd {
+  font: 500 24px / 30px var(--hc-disp);
+  letter-spacing: -0.3px;
+}
+@media (max-width: 639px) {
+  .qs-stats {
+    grid-template-columns: 1fr;
+  }
+  .qs-stat {
+    padding: 16px;
+    box-shadow: 0 -1px 0 var(--hc-line);
+  }
+  .qs-stat:first-child {
+    box-shadow: none;
+  }
+}
+
+/* =================== Profile & security: "On this page" =================== */
+
+.qs-split {
+  display: block;
+}
+.qs-toc {
+  display: none;
+}
+@media (min-width: 1400px) {
+  .qs-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 184px;
+    gap: 40px;
+    align-items: start;
+  }
+  .qs-toc {
+    position: sticky;
+    top: 24px;
+    display: block;
+  }
+}
+.qs-toc p {
+  margin-bottom: 10px;
+  font: 400 11.5px / 16px var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qs-toc ol {
+  border-inline-start: 1px solid var(--hc-line);
+}
+.qs-toc a {
+  display: block;
+  margin-inline-start: -1px;
+  padding-block: 6px;
+  padding-inline: 14px 0;
+  border-inline-start: 1px solid transparent;
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+.qs-toc a[aria-current="true"] {
+  border-inline-start-color: var(--hc-ink);
+  color: var(--hc-ink);
+}
+.qs-toc a:focus-visible {
+  outline: 1.5px solid var(--qa-blue2);
+  outline-offset: -1.5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-toc a:hover {
+    color: var(--hc-ink);
+  }
+}
+/* The bigger tile a dialog's passkey step shows. */
+.qs-tile[data-size="lg"] {
+  width: 44px;
+  height: 44px;
+}
+.qs-tile[data-size="lg"] svg {
+  width: 20px;
+  height: 20px;
+}
+@media (min-width: 1400px) {
+  .qs[data-toc] {
+    max-width: none;
+  }
+}

@@ -5173,7 +5173,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Your profile, how you sign in, where you're signed in, and your data.",
-          "profileSecurity": "Profile & security"
+          "profileSecurity": "Profile & security",
+          "onThisPage": "On this page"
         },
         "deletion": {
           "counts": {

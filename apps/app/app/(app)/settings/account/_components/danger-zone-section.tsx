@@ -25,19 +25,14 @@ import {
   type DeletionSummary,
   isDeleteConfirmed,
 } from "@/lib/account/deletion";
-import { SettingsRow, SettingsSection } from "./settings-section";
+import { SettingsSection } from "./settings-section";
 
 function Consequences({ items }: { items: string[] }) {
   return (
-    <ul className="text-muted-foreground space-y-1.5 text-sm">
+    // A small grey square before each (styles/clean-settings.css .qs-points).
+    <ul className="qs-points text-muted-foreground text-sm" data-tone="dim">
       {items.map((item) => (
-        <li className="flex gap-2.5" key={item}>
-          <span
-            aria-hidden
-            className="bg-muted-foreground/50 mt-2 size-1 shrink-0 rounded-full"
-          />
-          <span className="text-pretty">{item}</span>
-        </li>
+        <li key={item}>{item}</li>
       ))}
     </ul>
   );
@@ -203,22 +198,27 @@ export function DangerZoneSection({ summary }: { summary: DeletionSummary }) {
       title={t("dangerZone")}
       tone="danger"
     >
-      <SettingsRow
-        description={t("deleteYourAccountAndEverything")}
-        label={t("deleteAccount")}
-      >
-        <div className="space-y-4">
+      {/* What deleting does reads across the row; the button sits at the right. */}
+      <div className="qs-row grid gap-4 py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-10">
+        <div className="min-w-0 space-y-4">
+          <div className="space-y-1">
+            <p className="qs-row-l text-sm font-medium">{t("deleteAccount")}</p>
+            <p className="qs-row-d text-muted-foreground text-xs leading-relaxed text-pretty">
+              {t("deleteYourAccountAndEverything")}
+            </p>
+          </div>
           <Consequences items={summary.consequences} />
           {summary.blockers.length > 0 && <Blockers items={summary.blockers} />}
-          <Button
-            disabled={summary.blockers.length > 0}
-            onClick={() => setOpen(true)}
-            variant="destructive"
-          >
-            {t("deleteAccount2")}
-          </Button>
         </div>
-      </SettingsRow>
+        <Button
+          className="justify-self-start"
+          disabled={summary.blockers.length > 0}
+          onClick={() => setOpen(true)}
+          variant="destructive"
+        >
+          {t("deleteAccount2")}
+        </Button>
+      </div>
 
       <DeleteAccountDialog
         onOpenChange={setOpen}
