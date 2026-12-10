@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getAdminUser } from "@/app/(app)/admin/_lib/guard";
+import { GALLERY_GRID } from "@/components/community/browse-sidebar";
 import { STAGE } from "@/components/community/card-layout";
 import { CreatorLine } from "@/components/community/creator-line";
 import { ItemActions } from "@/components/community/item-actions";
@@ -105,258 +106,262 @@ export default async function CommunityItemPage({
   const { page, ...actionItem } = item;
 
   return (
-    <main className="w-full border-b">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-12">
-        <nav
-          aria-label="Breadcrumb"
-          className="text-muted-foreground mb-6 flex min-w-0 items-center gap-1.5 text-sm"
-        >
-          <Link className="hover:text-foreground" href="/community">
-            Community
-          </Link>
-          <span aria-hidden>/</span>
-          <Link
-            className="hover:text-foreground"
-            href={`/community/${TYPE_SEGMENTS[item.type]}`}
+    <main className="w-full">
+      <div className="hc-row">
+        <div className="hc-in">
+          <nav
+            aria-label="Breadcrumb"
+            className="qx-cm-crumbs flex min-w-0 items-center gap-1.5"
           >
-            {typeLabel.many}
-          </Link>
-          <span aria-hidden>/</span>
-          <span className="text-foreground truncate">{item.name}</span>
-        </nav>
+            <Link className="hover:text-foreground" href="/community">
+              Community
+            </Link>
+            <span aria-hidden>/</span>
+            <Link
+              className="hover:text-foreground"
+              href={`/community/${TYPE_SEGMENTS[item.type]}`}
+            >
+              {typeLabel.many}
+            </Link>
+            <span aria-hidden>/</span>
+            <span className="text-foreground truncate">{item.name}</span>
+          </nav>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
-          <div className="min-w-0">
-            {item.type === "collection" ? (
-              <ItemGrid cards={item.entries ?? []} eager={4} />
-            ) : item.unavailable ? (
-              <div className="text-muted-foreground flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed p-8 text-center text-sm text-pretty">
-                This kit is no longer available: its page template was removed
-                from the community.
-              </div>
-            ) : item.type === "kit" ? (
-              // The look with your link, and the page on its phone beside
-              // it, rising from the stage's edge.
-              <TryIt
-                page={
-                  page && (
-                    <LightPhone
-                      className="absolute top-[9%] left-[54%] w-[38%]"
-                      content={page.content}
-                      still
-                    />
-                  )
-                }
-                style={item.preview}
-              />
-            ) : page ? (
-              // The whole page on a light phone, standing on the stage.
-              <div
-                className={cn(
-                  "relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden rounded-2xl",
-                  STAGE,
-                )}
-                data-stage=""
-              >
-                <LightPhone
-                  className="absolute top-[6%] left-1/2 h-[88%] -translate-x-1/2"
-                  content={page.content}
-                  still
+          <div className="qx-cm-item">
+            <div className="qx-cm-item-stage min-w-0">
+              {item.type === "collection" ? (
+                <ItemGrid
+                  cards={item.entries ?? []}
+                  className={GALLERY_GRID}
+                  eager={4}
                 />
-              </div>
-            ) : (
-              <TryIt style={item.preview} />
-            )}
-          </div>
-
-          <div className="min-w-0 space-y-6">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
-                  {item.name}
-                </h1>
-                {item.isOfficial && <Badge variant="outline">Official</Badge>}
-              </div>
-              {isDesign && (
-                <p className="text-sm leading-relaxed text-pretty">
-                  {designSentence(item)}
-                </p>
-              )}
-              <p className="text-muted-foreground text-sm">
-                {typeLabel.one}
-                {item.type === "collection" && item.entries
-                  ? ` · ${item.entries.length} items`
-                  : ` · v${item.version}`}{" "}
-                ·{" "}
-                <a
-                  className="underline underline-offset-2"
-                  href={COMMUNITY_LICENSE_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {COMMUNITY_LICENSE_NAME}
-                </a>
-              </p>
-              <CreatorLine creator={item.creator} size="md" />
-              {item.description && (
-                <p className="text-sm leading-relaxed text-pretty">
-                  {item.description}
-                </p>
-              )}
-              {item.remixedFromLabel && (
-                <p className="text-muted-foreground text-xs">
-                  Remix of{" "}
-                  {item.remixedFrom ? (
-                    <Link
-                      className="text-foreground underline underline-offset-2"
-                      href={itemPath(
-                        item.remixedFrom.type,
-                        item.remixedFrom.slug,
-                      )}
-                    >
-                      {item.remixedFromLabel}
-                    </Link>
-                  ) : (
-                    item.remixedFromLabel
+              ) : item.unavailable ? (
+                <div className="text-muted-foreground flex aspect-[4/3] items-center justify-center border border-dashed p-8 text-center text-sm text-pretty">
+                  This kit is no longer available: its page template was removed
+                  from the community.
+                </div>
+              ) : item.type === "kit" ? (
+                // The look with your link, and the page on its phone beside
+                // it, rising from the stage's edge.
+                <TryIt
+                  page={
+                    page && (
+                      <LightPhone
+                        className="absolute top-[9%] left-[54%] w-[38%]"
+                        content={page.content}
+                        still
+                      />
+                    )
+                  }
+                  style={item.preview}
+                />
+              ) : page ? (
+                // The whole page on a light phone, standing on the stage.
+                <div
+                  className={cn(
+                    "relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden",
+                    STAGE,
                   )}
-                </p>
+                  data-stage=""
+                >
+                  <LightPhone
+                    className="absolute top-[6%] left-1/2 h-[88%] -translate-x-1/2"
+                    content={page.content}
+                    still
+                  />
+                </div>
+              ) : (
+                <TryIt style={item.preview} />
               )}
             </div>
 
-            {isDesign && <ScanCheck item={item} />}
+            <div className="qx-cm-item-info min-w-0 space-y-6">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1>{item.name}</h1>
+                  {item.isOfficial && <Badge variant="outline">Official</Badge>}
+                </div>
+                {isDesign && (
+                  <p className="text-sm leading-relaxed text-pretty">
+                    {designSentence(item)}
+                  </p>
+                )}
+                <p className="text-muted-foreground text-sm">
+                  {typeLabel.one}
+                  {item.type === "collection" && item.entries
+                    ? ` · ${item.entries.length} items`
+                    : ` · v${item.version}`}{" "}
+                  ·{" "}
+                  <a
+                    className="underline underline-offset-2"
+                    href={COMMUNITY_LICENSE_URL}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {COMMUNITY_LICENSE_NAME}
+                  </a>
+                </p>
+                <CreatorLine creator={item.creator} size="md" />
+                {item.description && (
+                  <p className="text-sm leading-relaxed text-pretty">
+                    {item.description}
+                  </p>
+                )}
+                {item.remixedFromLabel && (
+                  <p className="text-muted-foreground text-xs">
+                    Remix of{" "}
+                    {item.remixedFrom ? (
+                      <Link
+                        className="text-foreground underline underline-offset-2"
+                        href={itemPath(
+                          item.remixedFrom.type,
+                          item.remixedFrom.slug,
+                        )}
+                      >
+                        {item.remixedFromLabel}
+                      </Link>
+                    ) : (
+                      item.remixedFromLabel
+                    )}
+                  </p>
+                )}
+              </div>
 
-            <ItemActions
-              item={{ ...actionItem, isMine: item.isMine || managesSource }}
-            />
+              {isDesign && <ScanCheck item={item} />}
 
-            {admin && item.id && (
-              <RemoveItemButton itemId={item.id} name={item.name} />
-            )}
+              <ItemActions
+                item={{ ...actionItem, isMine: item.isMine || managesSource }}
+              />
 
-            {item.type === "theme" && <ThemeContents style={item.preview} />}
-            {frame && <FrameContents parts={frame} />}
+              {admin && item.id && (
+                <RemoveItemButton itemId={item.id} name={item.name} />
+              )}
 
-            <dl className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
-              {page && item.type === "page-template" && (
-                <>
-                  <dt className="text-muted-foreground">Page type</dt>
-                  <dd>{getTemplate(page.type)?.label ?? page.type}</dd>
-                  <dt className="text-muted-foreground">Details</dt>
-                  <dd className="text-pretty">
-                    Links, contact details and photos were taken out when it was
-                    shared. Put in your own after you use it.
-                  </dd>
-                </>
-              )}
-              {item.contentTypes.length > 0 && (
-                <>
-                  <dt className="text-muted-foreground">Works with</dt>
-                  <dd>
-                    {item.contentTypes
-                      .map((type) => contentTypeLabel(type as ContentType))
-                      .join(" · ")}
-                  </dd>
-                </>
-              )}
-              {isDesign && (
-                <>
-                  <dt className="text-muted-foreground">Exports</dt>
-                  <dd>PNG · SVG · PDF · EPS</dd>
-                </>
-              )}
-              {item.tags.length > 0 && (
-                <>
-                  <dt className="text-muted-foreground">Tags</dt>
-                  <dd>{item.tags.join(" · ")}</dd>
-                </>
-              )}
-              {(item.likeCount > 0 ||
-                item.saveCount > 0 ||
-                item.useCount > 0) && (
-                <>
-                  <dt className="text-muted-foreground">Activity</dt>
-                  <dd className="tabular-nums">
-                    {item.useCount} {item.useCount === 1 ? "use" : "uses"} ·{" "}
-                    {item.likeCount} {item.likeCount === 1 ? "like" : "likes"} ·{" "}
-                    {item.saveCount}{" "}
-                    {item.saveCount === 1 ? "bookmark" : "bookmarks"}
-                  </dd>
-                </>
-              )}
-            </dl>
+              {item.type === "theme" && <ThemeContents style={item.preview} />}
+              {frame && <FrameContents parts={frame} />}
+
+              <dl className="qx-cm-facts">
+                {page && item.type === "page-template" && (
+                  <>
+                    <dt className="text-muted-foreground">Page type</dt>
+                    <dd>{getTemplate(page.type)?.label ?? page.type}</dd>
+                    <dt className="text-muted-foreground">Details</dt>
+                    <dd className="text-pretty">
+                      Links, contact details and photos were taken out when it
+                      was shared. Put in your own after you use it.
+                    </dd>
+                  </>
+                )}
+                {item.contentTypes.length > 0 && (
+                  <>
+                    <dt className="text-muted-foreground">Works with</dt>
+                    <dd>
+                      {item.contentTypes
+                        .map((type) => contentTypeLabel(type as ContentType))
+                        .join(" · ")}
+                    </dd>
+                  </>
+                )}
+                {isDesign && (
+                  <>
+                    <dt className="text-muted-foreground">Exports</dt>
+                    <dd>PNG · SVG · PDF · EPS</dd>
+                  </>
+                )}
+                {item.tags.length > 0 && (
+                  <>
+                    <dt className="text-muted-foreground">Tags</dt>
+                    <dd>{item.tags.join(" · ")}</dd>
+                  </>
+                )}
+                {(item.likeCount > 0 ||
+                  item.saveCount > 0 ||
+                  item.useCount > 0) && (
+                  <>
+                    <dt className="text-muted-foreground">Activity</dt>
+                    <dd className="tabular-nums">
+                      {item.useCount} {item.useCount === 1 ? "use" : "uses"} ·{" "}
+                      {item.likeCount} {item.likeCount === 1 ? "like" : "likes"}{" "}
+                      · {item.saveCount}{" "}
+                      {item.saveCount === 1 ? "bookmark" : "bookmarks"}
+                    </dd>
+                  </>
+                )}
+              </dl>
+            </div>
           </div>
         </div>
-
-        <div className="mt-14 space-y-10">
-          {item.type === "frame" && (
-            <RowSection
-              sub="With a sample code, on the things people print it on."
-              title="How it looks"
-            >
-              <FrameInUse style={item.preview} />
-            </RowSection>
-          )}
-          {item.type === "theme" && (
-            <RowSection
-              sub="With a sample code, on the things people print it on."
-              title="How it looks"
-            >
-              <ThemeInUse
-                frames={sampleFrames(item.preview)}
-                look={withoutFrame(item.preview)}
-              />
-            </RowSection>
-          )}
-          <ItemRow cards={remixes} title="Remixes" />
-          <ItemRow
-            cards={more}
-            href={
-              item.creator.handle
-                ? `/community/@${item.creator.handle}`
-                : undefined
-            }
-            title={`More from ${item.creator.displayName}`}
-          />
-          {item.type === "kit" && (
-            <ItemRow cards={item.entries ?? []} title="In this kit" />
-          )}
-          {page && (
-            <section className="bg-muted/30 rounded-xl border p-5 text-sm">
-              <h2 className="font-semibold">How to use it</h2>
-              <ol className="text-muted-foreground mt-2 list-decimal space-y-1 ps-5">
-                <li>Select Use {item.type === "kit" ? "kit" : "template"}.</li>
-                <li>
-                  {item.type === "kit"
-                    ? "The page is copied into your workspace as a draft, and the look as a saved theme. Put in your own links, details and photos."
-                    : "It's copied into your workspace as a draft page. Put in your own links, details and photos."}
-                </li>
-                <li>Create its QR code to put the page live.</li>
-              </ol>
-              <p className="text-muted-foreground mt-3 text-xs">
-                Free under {COMMUNITY_LICENSE_NAME}: use it for anything, no
-                credit needed.
-              </p>
-            </section>
-          )}
-          {isDesign && (
-            <section className="bg-muted/30 rounded-xl border p-5 text-sm">
-              <h2 className="font-semibold">How to use it</h2>
-              <ol className="text-muted-foreground mt-2 list-decimal space-y-1 ps-5">
-                <li>Select Use in editor.</li>
-                <li>
-                  Enter your content
-                  {item.type === "frame" ? " and edit the labels" : ""}.
-                </li>
-                <li>Download, or save it as a dynamic code.</li>
-              </ol>
-              <p className="text-muted-foreground mt-3 text-xs">
-                Free under {COMMUNITY_LICENSE_NAME}: use it for anything, no
-                credit needed.
-              </p>
-            </section>
-          )}
-        </div>
       </div>
+
+      {item.type === "frame" && (
+        <RowSection
+          sub="With a sample code, on the things people print it on."
+          title="How it looks"
+        >
+          <FrameInUse style={item.preview} />
+        </RowSection>
+      )}
+      {item.type === "theme" && (
+        <RowSection
+          sub="With a sample code, on the things people print it on."
+          title="How it looks"
+        >
+          <ThemeInUse
+            frames={sampleFrames(item.preview)}
+            look={withoutFrame(item.preview)}
+          />
+        </RowSection>
+      )}
+      <ItemRow cards={remixes} title="Remixes" />
+      <ItemRow
+        cards={more}
+        href={
+          item.creator.handle ? `/community/@${item.creator.handle}` : undefined
+        }
+        title={`More from ${item.creator.displayName}`}
+      />
+      {item.type === "kit" && (
+        <ItemRow cards={item.entries ?? []} title="In this kit" />
+      )}
+      {page && (
+        <section className="hc-row">
+          <div className="hc-in qx-cm-howto">
+            <h2>How to use it</h2>
+            <ol className="mt-2 list-decimal space-y-1 ps-5">
+              <li>Select Use {item.type === "kit" ? "kit" : "template"}.</li>
+              <li>
+                {item.type === "kit"
+                  ? "The page is copied into your workspace as a draft, and the look as a saved theme. Put in your own links, details and photos."
+                  : "It's copied into your workspace as a draft page. Put in your own links, details and photos."}
+              </li>
+              <li>Create its QR code to put the page live.</li>
+            </ol>
+            <p className="mt-3 text-xs">
+              Free under {COMMUNITY_LICENSE_NAME}: use it for anything, no
+              credit needed.
+            </p>
+          </div>
+        </section>
+      )}
+      {isDesign && (
+        <section className="hc-row">
+          <div className="hc-in qx-cm-howto">
+            <h2>How to use it</h2>
+            <ol className="mt-2 list-decimal space-y-1 ps-5">
+              <li>Select Use in editor.</li>
+              <li>
+                Enter your content
+                {item.type === "frame" ? " and edit the labels" : ""}.
+              </li>
+              <li>Download, or save it as a dynamic code.</li>
+            </ol>
+            <p className="mt-3 text-xs">
+              Free under {COMMUNITY_LICENSE_NAME}: use it for anything, no
+              credit needed.
+            </p>
+          </div>
+        </section>
+      )}
     </main>
   );
 }
@@ -366,7 +371,7 @@ async function ScanCheck({ item }: { item: CommunityItemDetail }) {
   const subject =
     item.type === "frame" ? "On a plain code, it scans" : "It scans";
   return (
-    <div className="space-y-1.5 rounded-lg border p-3 text-sm">
+    <div className="qx-cm-scan space-y-1.5 text-sm">
       <p className="font-medium">Scan check</p>
       <ul className="space-y-1">
         {gate.results.map((result) => (

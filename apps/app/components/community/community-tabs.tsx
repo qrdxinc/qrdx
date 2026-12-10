@@ -3,7 +3,7 @@
 import { cn } from "@repo/design-system/lib/utils";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { REDUCED_MOTION } from "@/components/fx/engine";
 import type { CommunityTab, TabSpec } from "./community-views";
 
@@ -71,10 +71,30 @@ export function CommunityTabs({
     );
   }, [active]);
 
+  // A row wider than the window (phones) fades at its end while there's
+  // more of it to scroll to (styles/clean-community.css).
+  useEffect(() => {
+    const scroller = row.current;
+    if (!scroller) return;
+    const measure = () => {
+      const more =
+        Math.abs(scroller.scrollLeft) + scroller.clientWidth <
+        scroller.scrollWidth - 4;
+      scroller.dataset.moreAfter = String(more);
+    };
+    measure();
+    scroller.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      scroller.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
   return (
-    <nav aria-label={t("community")} className="border-b">
+    <nav aria-label={t("community")} className="hc-row qx-cm-tabs">
       <div
-        className="no-scrollbar mx-6 -mb-px flex gap-1 overflow-x-auto px-1 sm:px-3"
+        className="hc-in no-scrollbar -mb-px flex gap-1 overflow-x-auto px-3 sm:px-5"
         ref={row}
       >
         {tabs.map((tab) => {
@@ -82,12 +102,7 @@ export function CommunityTabs({
           return (
             <Link
               aria-current={current ? "page" : undefined}
-              className={cn(
-                "relative shrink-0 px-3 py-3 text-sm font-medium transition-colors duration-200",
-                current
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
+              className="relative shrink-0 px-3 transition-colors duration-150"
               href={tab.href}
               key={tab.id}
               onNavigate={() => onSelect?.(tab.id)}
@@ -97,7 +112,7 @@ export function CommunityTabs({
               <span
                 aria-hidden
                 className={cn(
-                  "bg-foreground absolute inset-x-0 bottom-0 h-0.5 origin-left",
+                  "absolute inset-x-0 bottom-0 origin-left",
                   !current && "opacity-0",
                 )}
                 ref={(node) => {

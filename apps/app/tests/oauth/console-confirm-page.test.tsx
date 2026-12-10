@@ -14,6 +14,12 @@ import { notFound } from "next/navigation";
 import { isValidElement, type ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// next/font only works inside Next; the account pages' frame loads the clean faces.
+vi.mock(
+  "@repo/design-system/lib/clean-fonts",
+  () => import("../support/clean-fonts"),
+);
+
 const CONSOLE = "https://console.qrdx.dev";
 
 const state = vi.hoisted(() => ({

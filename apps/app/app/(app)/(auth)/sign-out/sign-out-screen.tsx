@@ -2,24 +2,26 @@
 
 import { resetAnalytics, track } from "@repo/analytics";
 import { authClient } from "@repo/auth/client";
-import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AccountFrame } from "@/components/clean/account-frame";
 import { SIGNED_OUT_PATH, takeSignOutIntent } from "./_lib/intent";
 
 type Step = "starting" | "confirm" | "signing-out" | "failed";
 
 /**
- * A calm full-screen step between the app and /sign-in. Opened from the
+ * A calm step between the app and /sign-in, in the account pages' frame
+ * (components/clean/account-frame.tsx). Opened from the
  * account menu it signs out straight away; opened any other way it asks
  * first. Failures say so and offer a retry; nothing pretends to succeed.
  */
 export function SignOutScreen() {
   const t = useTranslations("app.signOut.signOutScreen");
+  const tPage = useTranslations("app.signIn.signInPage");
   const router = useRouter();
   const [step, setStep] = useState<Step>("starting");
   const started = useRef(false);
@@ -60,9 +62,7 @@ export function SignOutScreen() {
   }, [router, signOut]);
 
   return (
-    <main className="bg-background flex min-h-svh flex-col items-center justify-center gap-6 px-4 text-center">
-      <QrdxLogo className="fill-foreground size-8" />
-
+    <AccountFrame back={tPage("backToQrdx")}>
       {(step === "starting" || step === "signing-out") && (
         <div
           aria-live="polite"
@@ -75,8 +75,10 @@ export function SignOutScreen() {
       )}
 
       {step === "confirm" && (
-        <div className="flex max-w-xs flex-col items-center gap-4">
-          <h1 className="text-lg font-semibold">{t("signOutOfQrdx")}</h1>
+        <div className="flex flex-col gap-6">
+          <div data-si="head">
+            <h1 className="text-lg font-semibold">{t("signOutOfQrdx")}</h1>
+          </div>
           <div className="flex gap-2">
             <Button autoFocus onClick={() => void signOut()}>
               {t("signOut")}
@@ -89,8 +91,8 @@ export function SignOutScreen() {
       )}
 
       {step === "failed" && (
-        <div className="flex max-w-xs flex-col items-center gap-4" role="alert">
-          <div className="space-y-1">
+        <div className="flex flex-col gap-6" role="alert">
+          <div className="flex flex-col gap-2" data-si="head">
             <h1 className="text-lg font-semibold">{t("youreStillSignedIn")}</h1>
             <p className="text-muted-foreground text-sm text-pretty">
               {t("signingOutDidntWorkCheck")}
@@ -106,6 +108,6 @@ export function SignOutScreen() {
           </div>
         </div>
       )}
-    </main>
+    </AccountFrame>
   );
 }

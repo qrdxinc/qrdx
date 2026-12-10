@@ -1,0 +1,636 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as the kit is; no two of these rules style the same element */
+/*
+ * The community (app/(app)/(home)/community) in the clean look, inside the
+ * public pages' frame (components/sections/marketing-shell.tsx): its header,
+ * tabs and rows are full-width rows with the page's 1312 px column, the cards
+ * are cells that share their hairlines, square, captions always shown, and
+ * the galleries' sidebar, toolbar and filters are in Funnel Sans. The codes,
+ * frames, themes and pages people made are drawn as they are: only what's
+ * around them changes. Class names start with qx-cm-; the cards' and
+ * galleries' classes come from components/community/card-layout.ts and
+ * browse-geometry.ts, so the loading placeholders match. Every rule sits
+ * under .qx-clean.
+ */
+
+/* ---------- the header: eyebrow, title, line; then the search and the buttons; then the tabs ---------- */
+.qx-clean .qx-cm-hero {
+  padding: 72px var(--hc-px) 40px;
+}
+.qx-clean .qx-cm-hero h1 {
+  margin-top: 22px;
+  max-width: 900px;
+  font: 500 48px / 54px var(--hc-disp);
+  letter-spacing: -1.2px;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.qx-clean .qx-cm-hero .qx-cm-lede {
+  margin-top: 16px;
+  max-width: 760px;
+  font: 400 18px / 28px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-cm-hero {
+    padding: 44px var(--hc-px) 28px;
+  }
+  .qx-clean .qx-cm-hero h1 {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: -0.8px;
+  }
+  .qx-clean .qx-cm-hero .qx-cm-lede {
+    font-size: 16.5px;
+    line-height: 26px;
+  }
+}
+.qx-clean .qx-cm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 0 var(--hc-px) 32px;
+}
+.qx-clean .qx-cm-bar > search {
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-cm-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 24px;
+  }
+  .qx-clean .qx-cm-bar > search {
+    flex-basis: auto;
+    max-width: none;
+  }
+}
+
+/* the search: a square field with its glass, 40 px like the buttons beside it */
+.qx-clean .qx-cm-search [data-slot="input"] {
+  height: 40px;
+  border-color: var(--hc-line2);
+  background: var(--hc-bg);
+  font-size: 14.5px;
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cm-search [data-slot="input"]:hover:not(:focus-visible) {
+    border-color: var(--hc-ink2);
+  }
+}
+.qx-clean .qx-cm-search [data-slot="input"]:focus-visible {
+  border-color: var(--hc-blue);
+  box-shadow: 0 0 0 1px var(--hc-blue);
+}
+
+/* the tabs: Funnel Sans, the one in view in ink with its bar; a row of its own that stays under the header */
+.qx-clean .qx-cm-tabs {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 30;
+}
+.qx-clean .qx-cm-tabs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hc-glass);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+.qx-clean .qx-cm-tabs .hc-in::before,
+.qx-clean .qx-cm-tabs .hc-in::after {
+  bottom: -4px;
+}
+.qx-clean .qx-cm-tabs a {
+  padding-block: 16px;
+  font: 400 14.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.qx-clean .qx-cm-tabs a[aria-current="page"] {
+  color: var(--hc-ink);
+}
+.qx-clean .qx-cm-tabs a > span[aria-hidden] {
+  height: 2px;
+  background: var(--hc-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cm-tabs a:hover {
+    color: var(--hc-ink);
+  }
+}
+.qx-clean .qx-cm-tabs a:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+/* a row of tabs wider than the phone: fades at the side that has more */
+.qx-clean .qx-cm-tabs [data-more-after="true"] {
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 48px),
+    rgb(0 0 0 / 0.6) calc(100% - 28px),
+    rgb(0 0 0 / 0.2) calc(100% - 12px),
+    transparent
+  );
+}
+
+/* the licence line under every view */
+.qx-clean .qx-cm-licence {
+  padding: 22px var(--hc-px);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-cm-licence a {
+  color: var(--hc-ink2);
+  text-decoration: underline;
+  text-decoration-color: var(--hc-line2);
+  text-underline-offset: 3px;
+}
+
+/* ---------- the overview's rows: a head, then a row of cells that scrolls sideways ---------- */
+.qx-clean .qx-cm-row-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 44px var(--hc-px) 28px;
+}
+.qx-clean .qx-cm-row-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 26px / 32px var(--hc-disp);
+  letter-spacing: -0.5px;
+  color: var(--hc-ink);
+}
+.qx-clean .qx-cm-row-head h2 svg {
+  width: 18px;
+  height: 18px;
+  color: var(--hc-blue);
+}
+.qx-clean .qx-cm-row-head p {
+  margin-top: 4px;
+  font-size: 15.5px;
+  line-height: 24px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-cm-row-head {
+    padding: 32px var(--hc-px) 20px;
+  }
+  .qx-clean .qx-cm-row-head h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}
+
+/* the rail: cells side by side sharing their hairlines, under the head's line; it fades at the side that has more */
+.qx-clean .qx-cm-rail-wrap {
+  border-top: 1px solid var(--hc-line);
+}
+.qx-clean .qx-cm-rail > li {
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-clean .qx-cm-rail[data-more-after="true"] {
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 64px),
+    rgb(0 0 0 / 0.6) calc(100% - 36px),
+    rgb(0 0 0 / 0.2) calc(100% - 14px),
+    transparent
+  );
+}
+.qx-clean .qx-cm-rail[data-more-before="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 0.2) 14px,
+    rgb(0 0 0 / 0.6) 36px,
+    #000 64px
+  );
+}
+.qx-clean .qx-cm-rail[data-more-before="true"][data-more-after="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 0.2) 14px,
+    rgb(0 0 0 / 0.6) 36px,
+    #000 64px,
+    #000 calc(100% - 64px),
+    rgb(0 0 0 / 0.6) calc(100% - 36px),
+    rgb(0 0 0 / 0.2) calc(100% - 14px),
+    transparent
+  );
+}
+/* the rail's arrows: square, a hairline, on the stage's middle */
+.qx-clean .qx-cm-arrow {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  color: var(--hc-ink);
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity 200ms ease,
+    border-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cm-arrow:hover {
+    border-color: var(--hc-ink2);
+  }
+}
+.qx-clean .qx-cm-arrow:active {
+  transform: translateY(-50%) scale(0.97);
+}
+
+/* ---------- a card: a cell, the design on the grey stage, its caption under a hairline ---------- */
+.qx-clean .qx-cm-card {
+  background: var(--hc-bg);
+}
+.qx-clean .qx-cm-stage {
+  background: var(--hc-bg2);
+}
+.qx-clean .qx-cm-art {
+  border-bottom: 1px solid var(--hc-line);
+}
+/* the card's link in focus: the four corner marks round the stage */
+.qx-clean .qx-cm-card:has(> a:focus-visible) .qx-cm-art::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 4;
+  pointer-events: none;
+  --c: var(--hc-blue);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 10px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / 2px 10px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 10px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 2px 10px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / 10px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / 2px 10px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 10px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 2px 10px no-repeat;
+}
+.qx-clean .qx-cm-card > a:focus-visible {
+  outline: none;
+}
+.qx-clean .qx-cm-text {
+  padding: 14px 16px 16px;
+}
+.qx-clean .qx-cm-text > div:first-child > span:first-child {
+  font: 500 14.5px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+/* "New" on the stage: a small white tag, the blue square and the word */
+.qx-clean .qx-cm-new {
+  gap: 6px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 10.5px / 18px var(--hc-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hc-ink);
+}
+.qx-clean .qx-cm-new > span {
+  width: 6px;
+  height: 6px;
+  background: var(--hc-blue);
+}
+/* the type mark on the stage's corner: a white square with a hairline */
+.qx-clean .qx-cm-type {
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  color: var(--hc-ink);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cm-type:hover {
+    border-color: var(--hc-ink2);
+  }
+}
+/* a place in a ranked row: the number in Doto, light, beside its card */
+.qx-clean .qx-cm-rank > svg {
+  display: none;
+}
+.qx-clean .qx-cm-rank > span {
+  visibility: visible;
+  font-family: var(--hc-dot);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--hc-node);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- a grid of cards: cells that share their hairlines, no empty cell drawn ---------- */
+/* Each cell draws the line at its end and its foot (borders, so the stage inside can't cover them). The grid runs
+   a pixel past its box at both and clips that pixel, so the outer lines are the frame's own and a short last row
+   just ends. */
+.qx-clean .qx-cm-ruled {
+  gap: 0;
+  margin-inline-end: -1px;
+  margin-bottom: -1px;
+  clip-path: inset(0 1px 1px 0);
+}
+.qx-clean[dir="rtl"] .qx-cm-ruled,
+[dir="rtl"] .qx-clean .qx-cm-ruled {
+  clip-path: inset(0 0 1px 1px);
+}
+.qx-clean .qx-cm-ruled > * {
+  border-inline-end: 1px solid var(--hc-line);
+  border-bottom: 1px solid var(--hc-line);
+}
+
+/* ---------- a gallery: the sidebar, the toolbar under its own line, the grid to the column's edges ---------- */
+/* (The sidebar's rows also show in the "Filters" sheet on phones, which is portalled outside the root: their rules
+   reach it through :root:has(.qx-clean).) */
+.qx-clean .qx-cm-aside {
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-clean .qx-cm-nav {
+  position: sticky;
+  top: calc(var(--header-height) + 53px);
+  max-height: calc(100dvh - var(--header-height) - 53px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 12px 24px;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-side-row {
+  position: relative;
+  min-height: 36px;
+  padding-inline: 12px;
+  font: 400 14px / 20px var(--hc-sans);
+  color: var(--hc-ink2);
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-side-row[aria-current="true"],
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-side-row[aria-pressed="true"] {
+  background: var(--hc-bg3);
+  color: var(--hc-ink);
+  font-weight: 500;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-cm-side-row[aria-current="true"]::before,
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-cm-side-row[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  background: var(--hc-blue);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean)) .qx-cm-side-row:hover {
+    color: var(--hc-ink);
+    background: var(--hc-bg2);
+  }
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-side-row:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-side-row > span + span {
+  font-size: 12.5px;
+  color: var(--hc-dim);
+  font-variant-numeric: tabular-nums;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-side-title {
+  font: 400 11.5px / 1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qx-clean .qx-cm-main {
+  min-width: 0;
+  flex: 1;
+}
+.qx-clean .qx-cm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 53px;
+  padding: 8px var(--hc-px);
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-clean .qx-cm-toolbar h2 {
+  font: 500 15px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+/* the sort menu and "Filters": the kit's small secondary button, in Funnel Sans (they name a state, not an action) */
+.qx-clean .qx-cm-toolbar [data-slot="button"]:not([data-size^="icon"]) {
+  height: 36px;
+  font: 400 13.5px / 1 var(--hc-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- an item's page: the trail, then the item's stage and its details as two cells, then its rows ---------- */
+.qx-clean .qx-cm-crumbs {
+  padding: 28px var(--hc-px) 0;
+  font-size: 13.5px;
+  color: var(--hc-dim);
+}
+.qx-clean .qx-cm-crumbs a {
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+.qx-clean .qx-cm-crumbs > span:last-child {
+  color: var(--hc-ink2);
+}
+.qx-clean .qx-cm-crumbs > span[aria-hidden] {
+  color: var(--hc-node);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cm-crumbs a:hover {
+    color: var(--hc-ink);
+  }
+}
+.qx-clean .qx-cm-item {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  margin-top: 24px;
+  border-top: 1px solid var(--hc-line);
+}
+.qx-clean .qx-cm-item-stage {
+  padding: 32px var(--hc-px) 40px;
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-clean .qx-cm-item-info {
+  padding: 32px var(--hc-px) 40px;
+  font-size: 14.5px;
+  line-height: 23px;
+  color: var(--hc-ink2);
+}
+.qx-clean .qx-cm-item-info h1 {
+  font: 500 40px / 46px var(--hc-disp);
+  letter-spacing: -0.8px;
+  color: var(--hc-ink);
+  text-wrap: balance;
+}
+.qx-clean .qx-cm-item-info [data-slot="badge"] {
+  height: 22px;
+  padding: 0 8px;
+  border-color: var(--hc-line2);
+  font: 400 10.5px / 20px var(--hc-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hc-ink2);
+}
+@media (max-width: 1024px) {
+  .qx-clean .qx-cm-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qx-clean .qx-cm-item-stage {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-cm-item-stage,
+  .qx-clean .qx-cm-item-info {
+    padding: 24px var(--hc-px) 32px;
+  }
+  .qx-clean .qx-cm-item-info h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+/* the scan check: a hairline box, its ticks in ink */
+.qx-clean .qx-cm-scan {
+  padding: 14px 16px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+}
+/* the facts (works with, exports, tags, activity): ruled rows, the term in grey */
+.qx-clean .qx-cm-facts {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  border-top: 1px solid var(--hc-line);
+  font-size: 14px;
+  line-height: 21px;
+}
+.qx-clean .qx-cm-facts > :is(dt, dd) {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-clean .qx-cm-facts > dt {
+  color: var(--hc-mute);
+}
+.qx-clean .qx-cm-facts > dd {
+  color: var(--hc-ink2);
+  font-variant-numeric: tabular-nums;
+}
+/* how to use it: a row of its own, the steps in a measure */
+.qx-clean .qx-cm-howto {
+  padding: 36px var(--hc-px) 40px;
+  font-size: 14.5px;
+  line-height: 23px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-cm-howto > * {
+  max-width: 65ch;
+}
+.qx-clean .qx-cm-howto h2 {
+  font: 500 20px / 26px var(--hc-disp);
+  letter-spacing: -0.3px;
+  color: var(--hc-ink);
+}
+
+/* "How it looks" (components/community/item-previews.tsx): the tiles as cells that share their hairlines, square,
+   on the grey stage; no grain and no glow that follows the pointer (nothing behind the product, no glow). What
+   stands on a tile, and its motion, stay. */
+.qx-clean .qx-cm-tiles {
+  margin-top: 0;
+}
+.qx-clean .qx-cm-tile {
+  border-radius: 0;
+  background: var(--hc-bg2);
+  box-shadow: none;
+}
+.qx-clean .qx-cm-tile::before,
+.qx-clean .qx-cm-tile::after {
+  display: none;
+}
+/* a collection's items fill their cell to its edges, so the cell's own lines close the grid */
+.qx-clean .qx-cm-item-stage:has(> .qx-cm-ruled) {
+  padding: 0;
+}
+
+/* ---------- a profile: who made it, then the type tabs, then the grid to the column's edges ---------- */
+.qx-clean .qx-cm-profile {
+  padding: 56px var(--hc-px) 32px;
+}
+.qx-clean .qx-cm-profile p {
+  max-width: 65ch;
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-cm-profile {
+    padding: 36px var(--hc-px) 24px;
+  }
+}
+/* the numbered pages under a grid: a row of its own */
+.qx-clean .qx-cm-ruled + nav {
+  padding: 20px var(--hc-px);
+  border-top: 1px solid var(--hc-line);
+}
+
+/* ---------- Made with QRdx (components/showcase/community-wall.tsx): its heading row, then a row per section ---------- */
+.qx-clean .qx-cm-wall-head {
+  padding: 72px var(--hc-px) 40px;
+}
+.qx-clean .qx-cm-wall-head h1 {
+  font: 500 48px / 54px var(--hc-disp);
+  letter-spacing: -1.2px;
+  color: var(--hc-ink);
+}
+.qx-clean .qx-cm-wall-head p {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--hc-mute);
+  max-width: 760px;
+}
+.qx-clean .qx-cm-wall-head nav a {
+  font-size: 14px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-cm-row-head h2 > span {
+  font: 400 14px / 1 var(--hc-sans);
+  color: var(--hc-dim);
+}
+.qx-clean .qx-cm-wall {
+  padding: 32px var(--hc-px) 48px;
+  border-top: 1px solid var(--hc-line);
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-cm-wall-head {
+    padding: 44px var(--hc-px) 28px;
+  }
+  .qx-clean .qx-cm-wall-head h1 {
+    font-size: 34px;
+    line-height: 40px;
+  }
+  .qx-clean .qx-cm-wall {
+    padding: 20px var(--hc-px) 32px;
+  }
+}
+
+/* ---------- a new collection or kit (/community/new and its modal): the form in a measure ---------- */
+.qx-clean .qx-cm-form {
+  padding: 32px var(--hc-px) 56px;
+}
+.qx-clean .qx-cm-form > * {
+  max-width: 56rem;
+}

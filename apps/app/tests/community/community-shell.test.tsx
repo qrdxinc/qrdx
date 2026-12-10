@@ -117,7 +117,6 @@ function render(published = ALL_PUBLISHED) {
       <NextIntlClientProvider locale="en" messages={en}>
         <CommunityShell
           actions={<span>actions</span>}
-          field={<pre aria-hidden>field</pre>}
           footer={<p>licence</p>}
           tabs={visibleTabs(published)}
         >

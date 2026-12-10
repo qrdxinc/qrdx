@@ -116,7 +116,7 @@ function Bento({ tone, children }: { tone: string; children: ReactNode }) {
   };
   return (
     <div
-      className={s.grid}
+      className={cn(s.grid, "qx-cm-ruled qx-cm-tiles")}
       onPointerLeave={onPointerLeave}
       onPointerMove={onPointerMove}
       ref={ref}
@@ -147,7 +147,7 @@ function Tile({
 }) {
   return (
     <figure
-      className={cn(s.tile, className)}
+      className={cn(s.tile, "qx-cm-tile", className)}
       data-tile=""
       style={design ? shape(design) : undefined}
       onPointerUp={(event) => {

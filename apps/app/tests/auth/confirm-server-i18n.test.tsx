@@ -18,6 +18,12 @@ import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import { fakeDb } from "../support/fake-db";
 
+// next/font only works inside Next; the account pages' frame loads the clean faces.
+vi.mock(
+  "@repo/design-system/lib/clean-fonts",
+  () => import("../support/clean-fonts"),
+);
+
 const USER = "user_1";
 const SESSION = "session_1";
 

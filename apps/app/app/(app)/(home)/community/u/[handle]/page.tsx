@@ -92,44 +92,41 @@ export default async function CreatorProfilePage({
     ];
 
   return (
-    <main className="w-full border-b">
-      <section className="mx-auto max-w-6xl space-y-4 px-4 pt-12 pb-6 sm:px-6">
-        <CreatorLine creator={profile.creator} link={false} size="lg" />
-        {profile.creator.official && (
-          <p className="text-muted-foreground text-sm">
-            Made and checked by the QRdx team.
+    <main className="w-full">
+      <section className="hc-row">
+        <div className="hc-in qx-cm-profile space-y-4">
+          <CreatorLine creator={profile.creator} link={false} size="lg" />
+          {profile.creator.official && (
+            <p className="text-muted-foreground text-sm">
+              Made and checked by the QRdx team.
+            </p>
+          )}
+          {profile.bio && (
+            <p className="text-muted-foreground max-w-xl text-sm">
+              {profile.bio}
+            </p>
+          )}
+          <p className="text-muted-foreground text-sm tabular-nums">
+            {NUMBER.format(profile.itemCount)}{" "}
+            {profile.itemCount === 1 ? "item" : "items"} ·{" "}
+            {NUMBER.format(profile.useCount)}{" "}
+            {profile.useCount === 1 ? "use" : "uses"} ·{" "}
+            {NUMBER.format(profile.likeCount)}{" "}
+            {profile.likeCount === 1 ? "like" : "likes"}
           </p>
-        )}
-        {profile.bio && (
-          <p className="text-muted-foreground max-w-xl text-sm">
-            {profile.bio}
-          </p>
-        )}
-        <p className="text-muted-foreground text-sm tabular-nums">
-          {NUMBER.format(profile.itemCount)}{" "}
-          {profile.itemCount === 1 ? "item" : "items"} ·{" "}
-          {NUMBER.format(profile.useCount)}{" "}
-          {profile.useCount === 1 ? "use" : "uses"} ·{" "}
-          {NUMBER.format(profile.likeCount)}{" "}
-          {profile.likeCount === 1 ? "like" : "likes"}
-        </p>
-        <p className="text-muted-foreground text-xs">{LICENSE_SHORT}</p>
+          <p className="text-muted-foreground text-xs">{LICENSE_SHORT}</p>
+        </div>
       </section>
 
-      <nav aria-label="Item types" className="border-b">
-        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6">
+      <nav aria-label="Item types" className="hc-row qx-cm-tabs">
+        <div className="hc-in no-scrollbar -mb-px flex gap-1 overflow-x-auto px-3 sm:px-5">
           {tabs.map((entry) => {
             const active = entry.id === tab;
             const href = profileHref(handle, { tab: entry.id });
             return (
               <Link
                 aria-current={active ? "page" : undefined}
-                className={cn(
-                  "-mb-px shrink-0 border-b-2 px-3 py-3 text-sm font-medium transition-colors",
-                  active
-                    ? "border-foreground text-foreground"
-                    : "text-muted-foreground hover:text-foreground border-transparent",
-                )}
+                className="relative shrink-0 px-3 transition-colors duration-150"
                 href={href}
                 key={entry.label}
               >
@@ -137,27 +134,36 @@ export default async function CreatorProfilePage({
                 <span className="text-muted-foreground tabular-nums">
                   {entry.count}
                 </span>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-x-0 bottom-0",
+                    !active && "opacity-0",
+                  )}
+                />
               </Link>
             );
           })}
         </div>
       </nav>
 
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {items.length > 0 ? (
-          <div className="space-y-5">
-            <ItemGrid cards={items} eager={4} />
-            <ItemPages
-              href={(next) => profileHref(handle, { tab, page: next })}
-              page={page}
-              pages={pages}
-            />
-          </div>
-        ) : (
-          <p className="text-muted-foreground py-16 text-center text-sm">
-            Nothing published here yet.
-          </p>
-        )}
+      <div className="hc-row">
+        <div className="hc-in">
+          {items.length > 0 ? (
+            <div>
+              <ItemGrid cards={items} eager={4} />
+              <ItemPages
+                href={(next) => profileHref(handle, { tab, page: next })}
+                page={page}
+                pages={pages}
+              />
+            </div>
+          ) : (
+            <p className="text-muted-foreground py-16 text-center text-sm">
+              Nothing published here yet.
+            </p>
+          )}
+        </div>
       </div>
     </main>
   );

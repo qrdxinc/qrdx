@@ -5,13 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { AccountFrame } from "@/components/clean/account-frame";
 import { signInPath } from "@/lib/safe-redirect";
 import type { SecondStep } from "../../components/second-step";
 import { TwoFactorChallenge } from "../../components/two-factor-challenge";
-import { AuthFrame } from "../auth-frame";
 
 /**
- * The challenge on a page of its own, in /sign-in's frame (auth-frame.tsx).
+ * The challenge on a page of its own, in /sign-in's frame
+ * (components/clean/account-frame.tsx).
  * Without a pending challenge (it expired, or was finished in another tab)
  * it offers to sign in again instead.
  */
@@ -23,16 +24,16 @@ export function TwoFactorPage({
   pending: boolean;
 }) {
   const t = useTranslations("app.signIn.twoFactor.twoFactorPage");
-  // The strip names the step it belongs to, sign-in; the heading names
-  // this one (the long name wraps the strip on phones).
-  const tPage = useTranslations("app.signIn.signInPage");
   const tStep = useTranslations("auth.secondStep");
   const router = useRouter();
   const [step, setStep] = useState<SecondStep | null>(null);
 
   return (
-    <AuthFrame back={t("backToQrdx")} label={tPage("pageTitle")}>
-      <div className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center">
+    <AccountFrame back={t("backToQrdx")}>
+      <div
+        className="flex flex-col items-center gap-2 px-6 pt-8 pb-6 text-center"
+        data-si="head"
+      >
         <h1 className="text-xl font-semibold tracking-tight">
           {pending
             ? step
@@ -58,6 +59,6 @@ export function TwoFactorPage({
           </Button>
         )}
       </div>
-    </AuthFrame>
+    </AccountFrame>
   );
 }

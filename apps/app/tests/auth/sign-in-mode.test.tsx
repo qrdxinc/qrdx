@@ -7,6 +7,12 @@ import { SignInPage } from "@/app/(app)/(auth)/sign-in/sign-in-page";
 import en from "@/messages/en.json";
 import { renderIntl } from "../support/intl";
 
+// next/font only works inside Next; the account pages' frame loads the clean faces.
+vi.mock(
+  "@repo/design-system/lib/clean-fonts",
+  () => import("../support/clean-fonts"),
+);
+
 vi.mock("@repo/auth/server", () => ({
   auth: { api: { getSession: async () => null } },
 }));
