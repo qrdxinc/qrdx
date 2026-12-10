@@ -233,17 +233,18 @@ export function Gift({ right }: { right: number }) {
       >
         {sprite}
       </span>
-      <span className={styles.giftCard}>
-        <span className="grid size-full place-items-center bg-white p-[2px] ring-1 ring-black/10">
-          <QRCodeSVG value={CANONICAL_ORIGIN} size={64} className="size-full" />
-        </span>
-      </span>
       {/* The lid: the sprite above the seam, hinged on its left */}
       <span
         className={cn(styles.giftLid, "block")}
         style={{ clipPath: `inset(0 0 ${(1 - LID_SEAM) * 100}% 0)` }}
       >
         {sprite}
+      </span>
+      {/* In front of the lid, big enough to scan */}
+      <span className={styles.giftCard}>
+        <span className="grid size-full place-items-center bg-white p-[3px] ring-1 ring-black/10">
+          <QRCodeSVG value={CANONICAL_ORIGIN} size={64} className="size-full" />
+        </span>
       </span>
     </button>
   );
