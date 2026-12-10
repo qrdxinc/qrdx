@@ -720,6 +720,20 @@
   margin-inline-start: 0;
 }
 
+/* A page title outside PageHeader (the codes list's folder menu, a code's name): the same face and size. */
+.qa-h1 {
+  font: 500 26px / 32px var(--hc-disp);
+  letter-spacing: -0.5px;
+  color: var(--hc-ink);
+}
+@media (min-width: 768px) {
+  .qa-h1 {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+}
+
 /* A section of a page: its label row on a hairline, then the content. */
 .qa-sec > .qa-sec-h {
   border-bottom: 1px solid var(--hc-line);
@@ -778,6 +792,17 @@
   background: var(--qa-sel);
   color: var(--hc-ink);
   box-shadow: none;
+}
+
+/* Tables: ruled rows; the head in mono uppercase, dim. */
+:is(.qx-app, :root:has(.qx-app)) [data-slot="table-head"] {
+  font: 400 11px / 1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+:is(.qx-app, :root:has(.qx-app)) [data-slot="table-row"] {
+  border-color: var(--hc-line);
 }
 
 /* Fields: the kit's hairline, the blue ring on focus. */
@@ -943,34 +968,35 @@
 
 /* =================== shared list parts (any app page may use them) =================== */
 
-/* A status: a small square and a word ("Active", "Paused"). data-tone picks the square's colour. */
+/* A status: a small square and a word ("Active", "Paused"). data-tone picks the square's colour. The fallbacks keep it
+   readable on pages outside the clean scope that share the component (the old /admin pages). */
 .qa-status {
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 7px;
-  font: 400 13px / 1 var(--hc-sans);
-  color: var(--hc-ink2);
+  font: 400 13px / 1 var(--hc-sans, inherit);
+  color: var(--hc-ink2, currentColor);
   white-space: nowrap;
 }
 .qa-status::before {
   width: 7px;
   height: 7px;
   flex: none;
-  background: var(--hc-dim);
+  background: var(--hc-dim, currentColor);
   content: "";
 }
 .qa-status[data-tone="ok"]::before {
-  background: var(--hc-ok);
+  background: var(--hc-ok, #15803d);
 }
 .qa-status[data-tone="warn"]::before {
-  background: var(--hc-warn);
+  background: var(--hc-warn, #b45309);
 }
 .qa-status[data-tone="bad"]::before {
-  background: var(--hc-bad);
+  background: var(--hc-bad, #cc272e);
 }
 .qa-status[data-tone="blue"]::before {
-  background: var(--hc-blue);
+  background: var(--hc-blue, #155dfc);
 }
 
 /* "View all →": a quiet link at the end of a section's label row. */
@@ -1118,5 +1144,181 @@
   .qa-kpi-n {
     font-size: 32px;
     line-height: 36px;
+  }
+}
+
+/* =================== the codes =================== */
+
+/* The list: ruled rows in one hairline box; the row under the pointer and the selected one on the row greys. */
+.qa-codes > li {
+  min-height: 72px;
+}
+
+/* =================== the Get Pro dialog (it opens from the playground too, outside this look) =================== */
+
+:root:has(.qx-app) .qa-gp-glow {
+  display: none;
+}
+:root:has(.qx-app) .qa-gp-tick {
+  color: var(--hc-ink);
+}
+
+/* =================== skeletons (components/clean/skeleton.tsx) =================== */
+
+/* The bars: a quiet fill a step off the surface, and a soft highlight sweeping over it (one slow shimmer across the
+   page). Square; light on the public pages and the app's light theme, dark under the app's .dark. */
+:root {
+  --skullet-base: rgb(11 11 12 / 0.06);
+  --skullet-highlight: rgb(255 255 255 / 0.7);
+}
+:root.dark,
+:root[data-theme="dark"] {
+  --skullet-base: rgb(244 244 245 / 0.07);
+  --skullet-highlight: rgb(244 244 245 / 0.06);
+}
+
+/* =================== buttons the design system's rules miss (asked by the settings lane) =================== */
+
+/* A Button inside a Radix trigger (asChild: dialog, alert dialog, menu, popover) carries the trigger's data-slot instead
+   of "button", so clean.css's button type misses it; its data-variant and data-size stay. The same type here: mono
+   capitals, 40 px (36 small), blue fill or a hairline, pressed at 0.97. The top bar sizes its own 36 px controls. */
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-variant]:not(.qa-top *) {
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease,
+    border-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-variant]:not([data-size^="icon"], .qa-top *) {
+  font-family: var(--hc-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-variant]:is([data-size="default"], [data-size="lg"]):not(.qa-top *) {
+  height: 40px;
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-variant][data-size="sm"]:not(.qa-top *) {
+  height: 36px;
+  font-size: 11.5px;
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-variant="default"]:not(.qa-top *) {
+  border-color: transparent;
+  background-color: var(--hc-blue);
+  color: #fff;
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  ):is([data-variant="outline"], [data-variant="secondary"]):not(.qa-top *) {
+  border: 1px solid var(--hc-line2);
+  background-color: var(--hc-bg);
+  color: var(--hc-ink);
+}
+:is(.qx-app, :root:has(.qx-app))
+  :is(
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-variant]:active:not(.qa-top *) {
+  transform: scale(0.97);
+  scale: none;
+}
+
+/* An alert dialog's Cancel and its action (AlertDialogCancel/Action: the button classes, no data-slot). Dialogs portal
+   outside the page, so this reads "while an app page is open"; colours stay the variants' own. */
+:root:has(.qx-app) [data-slot="alert-dialog-footer"] > button:not([data-slot]) {
+  height: 40px;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--hc-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease,
+    border-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:root:has(.qx-app)
+  [data-slot="alert-dialog-footer"]
+  > button:not([data-slot]):active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-app, :root:has(.qx-app))
+    :is(
+      [data-slot="alert-dialog-trigger"],
+      [data-slot="dialog-trigger"],
+      [data-slot="dropdown-menu-trigger"],
+      [data-slot="popover-trigger"]
+    )[data-variant="default"]:hover:not(.qa-top *) {
+    background-color: var(--hc-blue-h);
+  }
+  :is(.qx-app, :root:has(.qx-app))
+    :is(
+      [data-slot="alert-dialog-trigger"],
+      [data-slot="dialog-trigger"],
+      [data-slot="dropdown-menu-trigger"],
+      [data-slot="popover-trigger"]
+    ):is([data-variant="outline"], [data-variant="secondary"]):hover:not(
+      .qa-top *
+    ) {
+    border-color: var(--hc-ink2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.qx-app, :root:has(.qx-app))
+    :is(
+      [data-slot="alert-dialog-trigger"],
+      [data-slot="dialog-trigger"],
+      [data-slot="dropdown-menu-trigger"],
+      [data-slot="popover-trigger"]
+    )[data-variant]:active:not(.qa-top *),
+  :root:has(.qx-app)
+    [data-slot="alert-dialog-footer"]
+    > button:not([data-slot]):active {
+    transform: none;
   }
 }

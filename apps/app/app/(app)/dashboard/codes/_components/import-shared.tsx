@@ -97,9 +97,11 @@ export function Note({
   return (
     <div
       className={cn(
-        "flex gap-2.5 rounded-lg border px-3 py-2.5 text-sm [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex gap-2.5 border px-3 py-2.5 text-sm [&_svg]:mt-0.5 [&_svg]:size-4 [&_svg]:shrink-0",
+        // A warning: the status colour on its start edge and icon only
+        // (styles/clean-app.css tokens), the text stays ink.
         tone === "warning"
-          ? "border-amber-500/30 bg-amber-500/5 text-amber-900 dark:text-amber-200 [&_svg]:text-amber-600 dark:[&_svg]:text-amber-400"
+          ? "border-s-2 border-s-(--hc-warn) text-foreground [&_svg]:text-(--hc-warn)"
           : "bg-muted/40 text-muted-foreground [&_svg]:text-foreground/70",
       )}
     >

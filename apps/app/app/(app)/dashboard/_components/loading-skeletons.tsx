@@ -1,13 +1,16 @@
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { cn } from "@repo/design-system/lib/utils";
 import { type ReactNode, use } from "react";
+import { PageSkeleton } from "@/components/clean/skeleton";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 
 /**
  * The pieces the dashboard's loading.tsx files are built from. Each copies
  * the layout classes of the component it stands in for (named in its
  * comment), so a page's skeleton is the size of the page and nothing moves
- * when the page arrives.
+ * when the page arrives. They're plain shapes: LoadingRegion is one measured
+ * skeleton (components/clean/skeleton.tsx), which draws each shape as a bar
+ * in the clean look, all in one shimmer. A page can instead render its own
+ * view from sample data inside LoadingRegion (Home's loading.tsx does).
  */
 
 /** The busy region every dashboard skeleton sits in, with "Loading…" for screen readers. */
@@ -20,15 +23,15 @@ export function LoadingRegion({
 }) {
   const t = use(getAppTranslations("app.dashboard.loading"));
   return (
-    <div
-      aria-busy="true"
-      aria-live="polite"
-      className={cn("space-y-6", className)}
-    >
-      <span className="sr-only">{t("loading")}</span>
+    <PageSkeleton className={cn("space-y-6", className)} label={t("loading")}>
       {children}
-    </div>
+    </PageSkeleton>
   );
+}
+
+/** One shape, drawn as a single bar by the skeleton around it. */
+export function Skeleton({ className }: { className?: string }) {
+  return <div className={className} skullet-block="" />;
 }
 
 /**
