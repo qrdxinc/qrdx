@@ -4,8 +4,6 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { ModuleWave } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Card } from "@repo/design-system/components/ui/card";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { Brush2 } from "iconsax-reactjs";
 import Link from "next/link";
 import {
@@ -21,6 +19,7 @@ import {
   HowToPublish,
   SortMenu,
 } from "@/components/community/browse-sidebar";
+import { CardShape } from "@/components/community/community-skeletons";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import { useCommunityThemes } from "@/lib/hooks/themes/use-community-themes";
 import { playgroundHref } from "@/lib/playground-links";
@@ -197,13 +196,7 @@ export function CommunityThemesContent() {
       {isLoading ? (
         <div className={GALLERY_GRID}>
           {Array.from({ length: 6 }).map((_, i) => (
-            <Card className="gap-0 overflow-hidden py-0 shadow-xs" key={i}>
-              <Skeleton className="h-44 rounded-none" />
-              <div className="flex items-center gap-2 px-4 py-3">
-                <Skeleton className="size-5 rounded-full" />
-                <Skeleton className="h-3 w-1/3" />
-              </div>
-            </Card>
+            <CardShape key={i} />
           ))}
         </div>
       ) : themes.length === 0 ? (

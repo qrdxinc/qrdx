@@ -261,8 +261,8 @@
 .qx-clean .qx-cm-art {
   border-bottom: 1px solid var(--hc-line);
 }
-/* the card's link in focus: the four corner marks round the stage */
-.qx-clean .qx-cm-card:has(> a:focus-visible) .qx-cm-art::before {
+/* the card's link (or, on a legacy theme, its preview button) in focus: the four corner marks round the stage */
+.qx-clean .qx-cm-card:has(> :is(a, button):focus-visible) .qx-cm-art::before {
   content: "";
   position: absolute;
   inset: 8px;
@@ -279,7 +279,7 @@
     linear-gradient(var(--c), var(--c)) 100% 100% / 10px 2px no-repeat,
     linear-gradient(var(--c), var(--c)) 100% 100% / 2px 10px no-repeat;
 }
-.qx-clean .qx-cm-card > a:focus-visible {
+.qx-clean .qx-cm-card > :is(a, button):focus-visible {
   outline: none;
 }
 .qx-clean .qx-cm-text {
@@ -305,6 +305,18 @@
   width: 6px;
   height: 6px;
   background: var(--hc-blue);
+}
+/* a legacy theme's tags on the stage: small white tags with a hairline, in the words their makers chose */
+.qx-clean .qx-cm-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 11.5px / 18px var(--hc-sans);
+  color: var(--hc-ink);
+  white-space: nowrap;
 }
 /* the type mark on the stage's corner: a white square with a hairline */
 .qx-clean .qx-cm-type {
