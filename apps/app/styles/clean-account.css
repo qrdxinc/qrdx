@@ -338,7 +338,7 @@
   align-items: flex-start;
 }
 /* a small label in capitals (the consent's "… will be able to"): the kit's mono caption */
-.qx-acct-box :is(p, span, h2).uppercase {
+.qx-acct-box p.uppercase.text-xs {
   font: 400 11.5px / 1.4 var(--hc-mono);
   letter-spacing: 0.07em;
   color: var(--hc-dim);
