@@ -22,9 +22,6 @@ import {
 } from "@repo/design-system/components/ui/dropdown-menu";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import {
-  TickCircle as CheckCircle2,
-  InfoCircle as CircleAlert,
-  Clock,
   Key as KeyRound,
   Hierarchy2 as ListTree,
   More as MoreHorizontal,
@@ -37,6 +34,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { StatusMark } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { useWorkspaceHref } from "@/components/workspace-provider";
 import type { WebhookEndpointView } from "@/lib/events/endpoints";
@@ -67,26 +65,22 @@ export function LastDelivery({
       <span className="text-muted-foreground">{t("noDeliveriesYet")}</span>
     );
   }
-  const Icon =
-    delivery.status === "succeeded"
-      ? CheckCircle2
-      : delivery.status === "failed"
-        ? CircleAlert
-        : Clock;
+  // The status as a square and its word, then what was sent and when.
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5">
-      <Icon
-        aria-hidden
-        className={
+      <StatusMark
+        tone={
           delivery.status === "succeeded"
-            ? "size-3.5 shrink-0 text-emerald-600"
+            ? "ok"
             : delivery.status === "failed"
-              ? "text-destructive size-3.5 shrink-0"
-              : "size-3.5 shrink-0 text-amber-600"
+              ? "bad"
+              : "warn"
         }
-      />
+      >
+        {statusLabel(delivery.status)}
+      </StatusMark>
       <span className="truncate">
-        {statusLabel(delivery.status)} · {delivery.event} ·{" "}
+        · <span className="qs-mono">{delivery.event}</span> ·{" "}
         {formatDeliveryTime(delivery.createdAt, locale)}
         {delivery.status !== "succeeded" && delivery.lastError
           ? ` · ${delivery.lastError}`
@@ -121,16 +115,16 @@ function EndpointCard({
   const inWorkspace = useWorkspaceHref();
   return (
     // One row of the endpoints list, divided from its neighbours by a hairline.
-    <li className="space-y-3 p-4">
+    <li className="space-y-3 py-5">
       <div>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-mono text-sm font-semibold break-all">
+              <h3 className="qs-mono text-foreground font-medium break-all">
                 {endpoint.url}
               </h3>
               {!endpoint.active && (
-                <Badge variant="outline">{t("disabled")}</Badge>
+                <StatusMark tone="off">{t("disabled")}</StatusMark>
               )}
             </div>
             <div className="flex flex-wrap gap-1">
@@ -384,11 +378,11 @@ export function WebhooksManager({
       )}
 
       {endpoints.length === 0 ? (
-        <p className="text-muted-foreground py-6 text-center text-sm">
+        <p className="text-muted-foreground border-y py-10 text-center text-sm">
           {t("noEndpointsYetAddOne")}
         </p>
       ) : (
-        <ul className="divide-y rounded-lg border">
+        <ul className="qs-list">
           {endpoints.map((endpoint) => (
             <EndpointCard
               allowed={allowed}

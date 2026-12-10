@@ -1,7 +1,6 @@
 "use client";
 
 import { toast } from "@repo/design-system";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Table,
@@ -15,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { cancelInvitation } from "@/actions/organizations";
+import { SettingsTag } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import {
   formatUtcDateTime,
   TEAM_ROLE_LABELS,
@@ -87,9 +87,7 @@ export function PendingInvitations({
               )}
             </TableCell>
             <TableCell>
-              <Badge variant="outline">
-                {TEAM_ROLE_LABELS[invitation.role]}
-              </Badge>
+              <SettingsTag>{TEAM_ROLE_LABELS[invitation.role]}</SettingsTag>
             </TableCell>
             <TableCell className="text-muted-foreground hidden text-sm sm:table-cell">
               {formatUtcDateTime(invitation.expiresAt, locale)}

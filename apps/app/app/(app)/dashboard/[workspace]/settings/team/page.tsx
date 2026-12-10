@@ -1,9 +1,12 @@
 import { isOwnWorkspaceOf } from "@repo/auth/own-workspace-id";
 import { ssoRejoinDomains } from "@repo/auth/sso";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  SettingsStack,
+  SettingsTag,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { InviteForm } from "@/app/(app)/dashboard/team/_components/invite-form";
 import {
@@ -119,12 +122,11 @@ export default async function TeamPage() {
   // "Confirm it's you" first; one dialog serves the whole page.
   return (
     <ConfirmIdentityProvider>
-      <div className="space-y-6">
-        <SettingsHeader
-          description={t("whoCanWorkInName", { name: team.name })}
-          title={t("team")}
-        />
-
+      <SettingsHeader
+        description={t("whoCanWorkInName", { name: team.name })}
+        title={t("team")}
+      />
+      <SettingsStack>
         {received.length > 0 && (
           <PageSection
             description={t("pendingInvitationsSentToEmail", {
@@ -133,7 +135,7 @@ export default async function TeamPage() {
             id="invitations-for-you"
             title={t("invitationsForYou")}
           >
-            <ul className="divide-y">
+            <ul className="qs-list">
               {received.map((invite) => (
                 <li
                   className="flex flex-wrap items-center justify-between gap-2 py-3"
@@ -163,15 +165,12 @@ export default async function TeamPage() {
         <PageSection
           aside={
             <>
-              <Badge
-                title={WORKSPACE_ROLE_DESCRIPTIONS[scope.role]}
-                variant="outline"
-              >
+              <SettingsTag title={WORKSPACE_ROLE_DESCRIPTIONS[scope.role]}>
                 {TEAM_ROLE_LABELS[scope.role]}
-              </Badge>
-              <Badge variant={teamPlan !== "free" ? "default" : "secondary"}>
+              </SettingsTag>
+              <SettingsTag tone={teamPlan !== "free" ? "blue" : undefined}>
                 {PLAN_NAMES[teamPlan]}
-              </Badge>
+              </SettingsTag>
             </>
           }
           description={
@@ -185,7 +184,7 @@ export default async function TeamPage() {
           id="members"
           title={t("members")}
         >
-          <div className="overflow-hidden rounded-lg border">
+          <div>
             <MembersTable
               currentRole={scope.role}
               currentUserId={scope.userId}
@@ -225,48 +224,53 @@ export default async function TeamPage() {
 
         {canManage &&
           (seats > 1 ? (
-            <PageSection
-              description={t("inviteLinksExpireAfter48")}
-              id="invite"
-              title={t("invitePeople")}
-            >
-              <div className="space-y-6">
+            <>
+              {/* Label left, the form right; the invitations it made under it. */}
+              <PageSection
+                className="qs-row"
+                description={t("inviteLinksExpireAfter48")}
+                id="invite"
+                title={t("invitePeople")}
+              >
                 <InviteForm currentRole={scope.role} />
-                <div className="space-y-2">
-                  <h3 className="text-sm font-medium">
-                    {t("pendingInvitations")}
-                  </h3>
-                  <PendingInvitations
-                    invitations={invitations.map((i) => ({
-                      id: i.id,
-                      email: i.email,
-                      role: i.role,
-                      expiresAt: i.expiresAt.toISOString(),
-                      inviterName: i.inviterName,
-                    }))}
-                  />
-                </div>
-              </div>
-            </PageSection>
+              </PageSection>
+              <PageSection id="pending" title={t("pendingInvitations")}>
+                <PendingInvitations
+                  invitations={invitations.map((i) => ({
+                    id: i.id,
+                    email: i.email,
+                    role: i.role,
+                    expiresAt: i.expiresAt.toISOString(),
+                    inviterName: i.inviterName,
+                  }))}
+                />
+              </PageSection>
+            </>
           ) : (
-            <div className="flex flex-col items-start gap-3 rounded-lg border px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-0.5">
-                <p className="font-medium">{t("inviteYourColleagues")}</p>
-                <p className="text-muted-foreground text-sm text-pretty">
-                  {ownWorkspace || can(scope.role, "billing.manage")
-                    ? t("membersArePartOfPro", {
-                        pro: PLAN_NAMES.pro,
-                        business: PLAN_NAMES.business,
-                      })
-                    : t("askAWorkspaceOwnerOr")}
-                </p>
-              </div>
-              {can(scope.role, "billing.manage") && <UpgradeButton size="sm" />}
-            </div>
+            <PageSection
+              className="qs-row"
+              description={
+                ownWorkspace || can(scope.role, "billing.manage")
+                  ? t("membersArePartOfPro", {
+                      pro: PLAN_NAMES.pro,
+                      business: PLAN_NAMES.business,
+                    })
+                  : t("askAWorkspaceOwnerOr")
+              }
+              id="invite"
+              title={t("inviteYourColleagues")}
+            >
+              {can(scope.role, "billing.manage") && (
+                <div>
+                  <UpgradeButton size="sm" />
+                </div>
+              )}
+            </PageSection>
           ))}
 
         {canManage && seats > 1 && (
           <PageSection
+            className="qs-row"
             description={t("oneLinkForTheWhole")}
             id="join-link"
             title={t("joinLink")}
@@ -280,7 +284,7 @@ export default async function TeamPage() {
             )}
           </PageSection>
         )}
-      </div>
+      </SettingsStack>
     </ConfirmIdentityProvider>
   );
 }

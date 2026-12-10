@@ -1,7 +1,6 @@
 "use client";
 
 import { ModuleWave } from "@repo/design-system/components/loaders";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
@@ -17,6 +16,7 @@ import { ArrowDown2, DocumentDownload } from "iconsax-reactjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
+import { SettingsTag } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { LoadMore } from "@/components/load-more";
 import { loadMoreAuditEvents } from "@/ee/audit-log/actions";
 import {
@@ -154,7 +154,7 @@ function Changes({ metadata }: { metadata: Record<string, unknown> }) {
   return (
     <div className="space-y-2">
       {fields.length > 0 && (
-        <div className="overflow-x-auto rounded-md border">
+        <div className="overflow-x-auto border">
           <table className="w-full text-start text-xs">
             <thead className="bg-muted/50">
               <tr>
@@ -215,7 +215,7 @@ function EventRow({
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   return (
-    <li className="px-4 py-3" data-audit-action={event.action}>
+    <li className="py-3.5 sm:px-2" data-audit-action={event.action}>
       <div className="flex items-start gap-3">
         <div className="grid min-w-0 flex-1 gap-1 text-sm sm:grid-cols-[9.5rem_minmax(0,12rem)_minmax(0,1fr)] sm:gap-4">
           <time
@@ -228,9 +228,11 @@ function EventRow({
           <span className="min-w-0">
             <Sentence event={event} />
             {event.category && (
-              <Badge className="ms-2 align-middle" variant="outline">
-                {AUDIT_CATEGORY_LABELS[event.category]}
-              </Badge>
+              <span className="ms-2 inline-block align-middle">
+                <SettingsTag>
+                  {AUDIT_CATEGORY_LABELS[event.category]}
+                </SettingsTag>
+              </span>
             )}
           </span>
         </div>
@@ -249,19 +251,16 @@ function EventRow({
         </Button>
       </div>
       {open && (
-        <dl
-          className="bg-muted/30 mt-3 space-y-2 rounded-md p-3"
-          id={detailsId}
-        >
+        <dl className="bg-muted/30 mt-3 space-y-2 border p-3" id={detailsId}>
           <Detail label="Time">{format(event.createdAt, "long")}</Detail>
           <Detail label="IP address">{event.ip ?? "Not recorded"}</Detail>
           <Detail label="Device">{event.device ?? "Not recorded"}</Detail>
           <Detail label="Action">
-            <code className="font-mono">{event.action}</code>
+            <code className="qs-mono">{event.action}</code>
           </Detail>
           {event.target.id && (
             <Detail label="Target ID">
-              <code className="font-mono">{event.target.id}</code>
+              <code className="qs-mono">{event.target.id}</code>
             </Detail>
           )}
           {event.metadata && <Changes metadata={event.metadata} />}
@@ -417,13 +416,13 @@ export function AuditLogView({
       </p>
 
       {events.length === 0 ? (
-        <p className="text-muted-foreground py-6 text-center text-sm">
+        <p className="text-muted-foreground border-y py-10 text-center text-sm">
           {filtered
             ? "Nothing matches these filters."
             : "Nothing recorded yet. Changes people make in this workspace show up here."}
         </p>
       ) : (
-        <ul aria-label="Audit log" className="divide-y rounded-lg border">
+        <ul aria-label="Audit log" className="qs-list">
           {events.map((event) => (
             <EventRow event={event} format={format} key={event.id} />
           ))}

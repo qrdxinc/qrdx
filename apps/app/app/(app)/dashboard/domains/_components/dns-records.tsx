@@ -30,7 +30,8 @@ export function DnsRecords({
   if (records.length === 0) return null;
 
   return (
-    <div className="rounded-md border">
+    // Ruled like every settings table (styles/clean-settings.css), no box.
+    <div>
       <Table>
         <TableHeader>
           <TableRow>

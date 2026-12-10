@@ -1,5 +1,4 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Empty,
@@ -12,6 +11,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PageHeader } from "@/app/(app)/dashboard/_components/page-header";
+import {
+  SettingsNotice,
+  SettingsStack,
+  SettingsTag,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { DomainsManager } from "@/app/(app)/dashboard/domains/_components/domains-manager";
 import { getDomainsOverview } from "@/app/(app)/dashboard/domains/_lib/domains";
@@ -59,19 +63,19 @@ export default async function DomainsPage({
       }
     >
       {mode !== "disabled" && limit > 0 && (
-        <Badge variant="outline">
+        <SettingsTag>
           {t("lengthLimitDomains", { length: domains.length, limit })}
-        </Badge>
+        </SettingsTag>
       )}
-      <Badge variant={plan !== "free" ? "default" : "secondary"}>
+      <SettingsTag tone={plan !== "free" ? "blue" : undefined}>
         {PLAN_NAMES[plan]}
-      </Badge>
+      </SettingsTag>
     </PageHeader>
   );
 
   if (mode === "disabled") {
     return (
-      <div className="space-y-6">
+      <>
         {header}
         <Empty>
           <EmptyHeader>
@@ -84,13 +88,13 @@ export default async function DomainsPage({
             </Button>
           </EmptyContent>
         </Empty>
-      </div>
+      </>
     );
   }
 
   if (limit === 0 && domains.length === 0) {
     return (
-      <div className="space-y-6">
+      <>
         {header}
         <Empty>
           <EmptyHeader>
@@ -122,7 +126,7 @@ export default async function DomainsPage({
             </Link>
           </EmptyContent>
         </Empty>
-      </div>
+      </>
     );
   }
 
@@ -152,43 +156,37 @@ export default async function DomainsPage({
     pending.length > 0 ? getDomainConnectOffers(pending) : undefined;
 
   return (
-    <div className="space-y-6">
+    <>
       {header}
-
-      {limit === 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
-          <p className="text-sm">
+      <SettingsStack>
+        {limit === 0 && (
+          <SettingsNotice action={!isTeam && <UpgradeButton size="sm" />}>
             {isTeam
               ? t("thisTeamsPlanNoLonger")
               : t("yourPlanNoLongerIncludes")}{" "}
             {t("verifiedDomainsKeepWorkingFor")}
-          </p>
-          {!isTeam && <UpgradeButton size="sm" />}
-        </div>
-      )}
+          </SettingsNotice>
+        )}
 
-      {mode === "manual" && (
-        <p className="text-muted-foreground text-sm">
-          {t.rich("selfHostedModePointEach", {
-            link: (chunks) => (
-              <Link className="underline" href={DOCS_HREF}>
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
-      )}
+        {mode === "manual" && (
+          <SettingsNotice tone="info">
+            {t.rich("selfHostedModePointEach", {
+              link: (chunks) => <Link href={DOCS_HREF}>{chunks}</Link>,
+            })}
+          </SettingsNotice>
+        )}
 
-      <DomainsManager
-        canAdd={limit > 0 && domains.length < limit}
-        canManage={canManage}
-        canUpgrade={!isTeam}
-        connectOffers={connectOffers}
-        connectReturn={connectReturn}
-        defaultHost={new URL(SHORT_LINK_BASE).host}
-        domains={domains}
-        limit={limit}
-      />
-    </div>
+        <DomainsManager
+          canAdd={limit > 0 && domains.length < limit}
+          canManage={canManage}
+          canUpgrade={!isTeam}
+          connectOffers={connectOffers}
+          connectReturn={connectReturn}
+          defaultHost={new URL(SHORT_LINK_BASE).host}
+          domains={domains}
+          limit={limit}
+        />
+      </SettingsStack>
+    </>
   );
 }

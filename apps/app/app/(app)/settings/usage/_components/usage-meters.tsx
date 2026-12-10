@@ -14,6 +14,7 @@ import {
   meterLevel,
   meterPercent,
   meterValue,
+  meterValueParts,
   resetLine,
   splitUnlimited,
 } from "../_lib/meters";
@@ -32,16 +33,10 @@ function MeterRow({
   const intl = use(getMeterIntl());
   if ("failed" in meter) {
     return (
-      <li className="space-y-1 py-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <span className="text-sm font-medium">{meter.label}</span>
-          <span className="text-muted-foreground text-sm">
-            {t("couldntLoad")}
-          </span>
-        </div>
-        <p className="text-muted-foreground text-xs">
-          {t("refreshToTryAgainYour")}
-        </p>
+      <li>
+        <span className="qs-m-l">{meter.label}</span>
+        <span className="qs-m-v">{t("couldntLoad")}</span>
+        <p className="qs-m-d">{t("refreshToTryAgainYour")}</p>
       </li>
     );
   }
@@ -59,49 +54,43 @@ function MeterRow({
     copy ? null : resetLine(meter.resetsAt, intl),
     meter.note ?? null,
   ].filter(Boolean);
+  // "3 of 10" with the used amount drawn large; words alone without a cap.
+  const parts = meterValueParts(meter, intl);
 
   return (
-    <li className="space-y-2 py-4">
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="text-sm font-medium">{meter.label}</span>
-        <span
-          className={cn(
-            "shrink-0 text-sm tabular-nums",
-            level === "excluded" ? "text-muted-foreground" : "font-medium",
-            copy && "text-primary",
-          )}
-        >
-          {meterValue(meter, context.plan, intl)}
-        </span>
-      </div>
+    <li>
+      <span className="qs-m-l">{meter.label}</span>
+      <span className="qs-m-v" data-full={copy ? "" : undefined}>
+        {parts ? (
+          <>
+            {parts.before && <span>{parts.before}</span>}
+            <span className="qs-num">{parts.used}</span>
+            <span>{parts.after}</span>
+          </>
+        ) : (
+          <span
+            className={cn(
+              level !== "excluded" && "text-foreground font-medium",
+            )}
+          >
+            {meterValue(meter, context.plan, intl)}
+          </span>
+        )}
+      </span>
       {capped && (
         <Progress
           aria-label={t("labelUsed", { label: meter.label })}
-          className={cn(
-            "h-1.5",
-            !copy &&
-              "bg-muted [&_[data-slot=progress-indicator]]:bg-foreground/70",
-          )}
           value={meterPercent(meter)}
         />
       )}
-      {details.length > 0 && (
-        <p className="text-muted-foreground text-xs">{details.join(" · ")}</p>
-      )}
-      {meter.detail && (
-        <p className="text-muted-foreground max-w-prose text-xs text-pretty">
-          {meter.detail}
-        </p>
-      )}
+      {details.length > 0 && <p className="qs-m-d">{details.join(" · ")}</p>}
+      {meter.detail && <p className="qs-m-d">{meter.detail}</p>}
       {copy && (
-        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-start sm:justify-between">
-          <p className="text-muted-foreground max-w-prose text-sm text-pretty">
-            {copy.reason}
-          </p>
+        <div className="mt-auto flex flex-col items-start gap-3 pt-1">
+          <p className="text-foreground text-sm text-pretty">{copy.reason}</p>
           {copy.upgrade && (
             <UpgradeButton
               checkout
-              className="shrink-0 self-start"
               surface="plan_usage"
               upgrade={copy.upgrade}
               variant="outline"
@@ -113,38 +102,29 @@ function MeterRow({
   );
 }
 
-/** What the plan doesn't cap: counts only, no bars. */
+/** What the plan doesn't cap: counts only, no bars, two columns of ruled rows. */
 function UnlimitedRow({ meters, plan }: { meters: Meter[]; plan: Plan }) {
   const t = use(getAppTranslations("app.settings.usage.usageMeters"));
   const { locale } = use(getMeterIntl());
   return (
-    <li className="space-y-2 py-4">
-      <span className="text-sm font-medium">
-        {t("unlimitedOnValue", { value: PLAN_NAMES[plan] })}
-      </span>
-      <ul className="grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
+    <div className="qs-unl">
+      <h3>{t("unlimitedOnValue", { value: PLAN_NAMES[plan] })}</h3>
+      <ul>
         {meters.map((meter) => (
-          <li
-            className="flex items-baseline justify-between gap-4 text-sm"
-            key={meter.id}
-          >
-            <span className="text-muted-foreground truncate">
-              {meter.label}
-            </span>
-            <span className="shrink-0 tabular-nums">
-              {meterAmount(meter, meter.used, locale)}
-            </span>
+          <li key={meter.id}>
+            <span>{meter.label}</span>
+            <span>{meterAmount(meter, meter.used, locale)}</span>
           </li>
         ))}
       </ul>
-    </li>
+    </div>
   );
 }
 
 /**
- * Every counted limit of the workspace's plan: a bar for each cap (warning
- * from 90%, with the reason and the upgrade), and one line for everything
- * the plan doesn't cap.
+ * Every counted limit of the workspace's plan: a ruled cell for each cap
+ * (the used amount large, a thin bar, warning from 90% with the reason and
+ * the upgrade), then two columns for everything the plan doesn't cap.
  */
 export function UsageMeters({
   meters,
@@ -155,13 +135,17 @@ export function UsageMeters({
 }) {
   const { capped, unlimited } = splitUnlimited(meters);
   return (
-    <ul className="divide-y">
-      {capped.map((meter) => (
-        <MeterRow context={context} key={meter.id} meter={meter} />
-      ))}
+    <div className="space-y-8">
+      {capped.length > 0 && (
+        <ul className="qs-meters">
+          {capped.map((meter) => (
+            <MeterRow context={context} key={meter.id} meter={meter} />
+          ))}
+        </ul>
+      )}
       {unlimited.length > 0 && (
         <UnlimitedRow meters={unlimited} plan={context.plan} />
       )}
-    </ul>
+    </div>
   );
 }

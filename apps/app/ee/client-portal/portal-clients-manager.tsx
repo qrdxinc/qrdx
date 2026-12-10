@@ -6,7 +6,6 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { toast } from "@repo/design-system";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Checkbox } from "@repo/design-system/components/ui/checkbox";
 import { Input } from "@repo/design-system/components/ui/input";
@@ -14,6 +13,7 @@ import { Label } from "@repo/design-system/components/ui/label";
 import { cn } from "@repo/design-system/lib/utils";
 import { Edit2, Folder2, UserRemove } from "iconsax-reactjs";
 import { type FormEvent, useId, useState, useTransition } from "react";
+import { StatusMark } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { formatDate } from "@/app/(app)/dashboard/codes/_components/format";
 import {
   invitePortalClientAction,
@@ -46,7 +46,7 @@ function FolderChecklist({
   const id = useId();
   if (folders.length === 0) {
     return (
-      <p className="text-muted-foreground rounded-md border border-dashed p-3 text-sm">
+      <p className="text-muted-foreground border-y py-3 text-sm">
         {t("noFoldersYetMakeOne")}
       </p>
     );
@@ -152,20 +152,20 @@ function ClientRow({
   };
 
   return (
-    <li className="space-y-3 py-3 first:pt-0 last:pb-0">
+    <li className="space-y-3 py-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="truncate font-medium">
               {client.name || client.email}
             </span>
-            <Badge variant={client.acceptedAt ? "secondary" : "outline"}>
+            <StatusMark tone={client.acceptedAt ? "ok" : "warn"}>
               {client.acceptedAt
                 ? t("joinedAcceptedat", {
                     acceptedAt: formatDate(client.acceptedAt, locale),
                   })
                 : t("invited")}
-            </Badge>
+            </StatusMark>
           </div>
           {client.name && (
             <p className="text-muted-foreground truncate text-xs">
@@ -238,7 +238,7 @@ function ClientRow({
         </div>
       )}
       {confirming && (
-        <div className="bg-muted/50 flex flex-wrap items-center justify-between gap-2 rounded-md p-2.5 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-sm">
           <span className="text-pretty">
             {t("removeEmailTheyLoseAccess", { email: client.email })}
           </span>
@@ -402,7 +402,7 @@ export function PortalClientsManager({
             {t("noClientsYetInviteOne")}
           </p>
         ) : (
-          <ul className="divide-y">
+          <ul className="qs-list">
             {clients.map((client) => (
               <ClientRow
                 canEdit={canEdit}

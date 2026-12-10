@@ -69,6 +69,7 @@ export function EndpointSecret({
 
   return (
     <PageSection
+      className="qs-row"
       description={t.rich("verifyTheXQrdxSignature", {
         code: (chunks) => <code className="font-mono">{chunks}</code>,
       })}

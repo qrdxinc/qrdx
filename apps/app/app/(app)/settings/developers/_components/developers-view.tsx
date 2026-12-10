@@ -1,10 +1,15 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Add } from "iconsax-reactjs";
 import Link from "next/link";
 import { use } from "react";
+import {
+  SettingsNotice,
+  SettingsStack,
+  SettingsTag,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/upgrade-plan-button";
+import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import type { OAuthAppsOverview } from "@/lib/oauth-apps/service";
@@ -31,47 +36,44 @@ function OAuthAppsSection({
   const atLimit = apps.length >= limit;
 
   return (
-    <section aria-labelledby="oauth-apps-heading" className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
-          <h2 className="text-base font-semibold" id="oauth-apps-heading">
-            {t("oauthApps")}
-          </h2>
-          <p className="text-muted-foreground text-sm">
-            {t.rich("letOtherPeopleConnectTheir", {
-              link: (chunks) => (
-                <Link
-                  className="text-foreground underline underline-offset-4"
-                  href={INTEGRATION_DOCS_HREF}
-                >
-                  {chunks}
-                </Link>
-              ),
-            })}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Badge variant="outline">
+    <PageSection
+      action={
+        canManage &&
+        (atLimit ? (
+          <Button disabled size="sm" variant="outline">
+            <Add />
+            {t("newApp")}
+          </Button>
+        ) : (
+          <Button asChild size="sm" variant="outline">
+            <Link href={`${base}/new`}>
+              <Add />
+              {t("newApp")}
+            </Link>
+          </Button>
+        ))
+      }
+      aside={
+        <>
+          <SettingsTag>
             {apps.length} / {limit} {limit === 1 ? t("app") : t("apps")}
-          </Badge>
-          <Badge variant="secondary">{PLAN_NAMES[plan]}</Badge>
-          {canManage &&
-            (atLimit ? (
-              <Button disabled size="sm" variant="outline">
-                <Add />
-                {t("newApp")}
-              </Button>
-            ) : (
-              <Button asChild size="sm" variant="outline">
-                <Link href={`${base}/new`}>
-                  <Add />
-                  {t("newApp")}
-                </Link>
-              </Button>
-            ))}
-        </div>
-      </div>
-
+          </SettingsTag>
+          <SettingsTag>{PLAN_NAMES[plan]}</SettingsTag>
+        </>
+      }
+      description={t.rich("letOtherPeopleConnectTheir", {
+        link: (chunks) => (
+          <Link
+            className="text-foreground underline underline-offset-4"
+            href={INTEGRATION_DOCS_HREF}
+          >
+            {chunks}
+          </Link>
+        ),
+      })}
+      id="oauth-apps"
+      title={t("oauthApps")}
+    >
       {!canManage && (
         <p className="text-muted-foreground text-sm">
           {t("onlyTeamOwnersCanCreate")}
@@ -79,19 +81,21 @@ function OAuthAppsSection({
       )}
 
       {canManage && atLimit && apps.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4">
-          <p className="text-sm">
-            {isTeam
-              ? `This team's plan includes ${limit === 1 ? "1 app" : `${limit} apps`}. A team owner on a higher plan raises the limit.`
-              : `Your ${PLAN_NAMES[plan]} plan includes ${limit === 1 ? "1 app" : `${limit} apps`}. Upgrade for more.`}
-          </p>
-          {!isTeam && plan !== "business" && (
-            <UpgradePlanButton
-              plan={plan === "free" ? "pro" : "business"}
-              size="sm"
-            />
-          )}
-        </div>
+        <SettingsNotice
+          action={
+            !isTeam &&
+            plan !== "business" && (
+              <UpgradePlanButton
+                plan={plan === "free" ? "pro" : "business"}
+                size="sm"
+              />
+            )
+          }
+        >
+          {isTeam
+            ? `This team's plan includes ${limit === 1 ? "1 app" : `${limit} apps`}. A team owner on a higher plan raises the limit.`
+            : `Your ${PLAN_NAMES[plan]} plan includes ${limit === 1 ? "1 app" : `${limit} apps`}. Upgrade for more.`}
+        </SettingsNotice>
       )}
 
       {apps.length === 0 ? (
@@ -101,7 +105,7 @@ function OAuthAppsSection({
       ) : (
         <OAuthAppList apps={apps} base={base} />
       )}
-    </section>
+    </PageSection>
   );
 }
 
@@ -131,16 +135,16 @@ export function DevelopersView({
   const t = use(getAppTranslations("app.settings.developers.developersView"));
   return (
     <ConfirmIdentityProvider>
-      <div className="space-y-10">
-        <SettingsHeader
-          description={t("apiKeysAndOauthApps")}
-          title={t("apiKeysApps")}
-        >
-          <Button asChild size="sm" variant="outline">
-            <Link href={QUICKSTART_HREF}>{t("docs")}</Link>
-          </Button>
-        </SettingsHeader>
+      <SettingsHeader
+        description={t("apiKeysAndOauthApps")}
+        title={t("apiKeysApps")}
+      >
+        <Button asChild size="sm" variant="outline">
+          <Link href={QUICKSTART_HREF}>{t("docs")}</Link>
+        </Button>
+      </SettingsHeader>
 
+      <SettingsStack>
         <ApiKeysSection
           apiBase={apiBase}
           emptyFigure={
@@ -160,7 +164,7 @@ export function DevelopersView({
             workspaceName={overview.workspaceName}
           />
         )}
-      </div>
+      </SettingsStack>
     </ConfirmIdentityProvider>
   );
 }

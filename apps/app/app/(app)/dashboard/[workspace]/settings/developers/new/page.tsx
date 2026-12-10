@@ -38,9 +38,9 @@ export default async function NewOAuthAppPage({
   if (apps.length >= limit) redirect(base);
 
   return (
-    <div className="space-y-6">
+    <>
       <Link
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm transition-colors"
         href={base}
       >
         <ArrowLeft2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
@@ -51,6 +51,6 @@ export default async function NewOAuthAppPage({
         title={t("newOauthApp")}
       />
       <NewOAuthApp storageEnabled={isStorageConfigured} />
-    </div>
+    </>
   );
 }

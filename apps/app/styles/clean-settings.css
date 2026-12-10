@@ -1,0 +1,433 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean-app.css is; no two of these rules style the same element */
+/*
+ * Workspace settings in the clean look (app/(app)/dashboard/[workspace]/
+ * settings/layout.tsx puts .qs-set round every page): General, Plan & usage,
+ * Team, Domains, API keys & apps, Webhooks, Single sign-on, Client portal and
+ * the Audit log. Built on the app's frame (styles/clean-app.css: the page
+ * head, .qa-sec, the design system's parts under .qx-app) and its tokens
+ * (--hc-*, both themes); nothing here reaches a page outside settings.
+ *
+ * A page is one ruled stack (.qs-stack): every section starts on a
+ * hairline. A field section (.qs-row) reads label left, control right; a
+ * list section keeps its label row on top and its ruled list across the
+ * full width. The danger zone comes last, one ruled row per action. Status
+ * is a small square and a word (.qs-st); IDs, keys, hosts and DNS values are
+ * mono (.qs-mono); big numbers are Doto (.qs-num).
+ */
+
+/* =================== the page =================== */
+
+.qs-set {
+  width: 100%;
+  max-width: 1040px;
+}
+
+/* The stack: sections on hairlines, generous space between. */
+.qs-stack {
+  display: flex;
+  flex-direction: column;
+}
+.qs-stack > :is(section, .qs-block) {
+  margin: 0;
+  padding-block: 28px;
+  border-top: 1px solid var(--hc-line);
+}
+.qs-stack > :is(section, .qs-block):last-child {
+  padding-bottom: 8px;
+}
+/* A list on the stack's line: its own hairlines are the rule. */
+.qs-stack > .qs-block[data-flush] {
+  padding-block: 0;
+  border-top: 0;
+}
+.qs-stack > .qs-block[data-flush]:not(:first-child) {
+  margin-top: 4px;
+}
+/* A block whose content rendered nothing (a notice with nothing to say) takes no line. */
+.qs-stack > .qs-block:empty {
+  display: none;
+}
+/* A section's label row: no hairline of its own inside the stack (the section's top line is the rule). */
+.qs-stack > .qa-sec > .qa-sec-h {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.qs-stack > .qa-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.qs-stack > .qa-sec > * {
+  margin: 0;
+}
+
+/* A field section: the label and its line on the left, the controls on the right. */
+@media (min-width: 1024px) {
+  .qs-stack > .qa-sec.qs-row {
+    display: grid;
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+    column-gap: 48px;
+    row-gap: 18px;
+    align-items: start;
+  }
+  .qs-stack > .qa-sec.qs-row > .qa-sec-h {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+  }
+  .qs-stack > .qa-sec.qs-row > :not(.qa-sec-h) {
+    grid-column: 2;
+    min-width: 0;
+  }
+  /* The label column has no room for a row of buttons: they go under the line. */
+  .qs-stack > .qa-sec.qs-row > .qa-sec-h {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* =================== parts =================== */
+
+/* Status: a small square and a word. */
+.qs-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 13px / 20px var(--hc-sans);
+  color: var(--hc-ink2);
+  white-space: nowrap;
+}
+.qs-st::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--qs-tone, var(--hc-dim));
+}
+.qs-st[data-tone="ok"] {
+  --qs-tone: var(--hc-ok);
+}
+.qs-st[data-tone="warn"] {
+  --qs-tone: var(--hc-warn);
+}
+.qs-st[data-tone="bad"] {
+  --qs-tone: var(--hc-bad);
+}
+.qs-st[data-tone="blue"] {
+  --qs-tone: var(--hc-blue);
+}
+.qs-st[data-tone="off"] {
+  --qs-tone: var(--hc-node);
+  color: var(--hc-mute);
+}
+
+/* A plain tag beside a title (role, plan, a count): text in a hairline, square, sentence case. */
+.qs-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding-inline: 7px;
+  border: 1px solid var(--hc-line2);
+  font: 500 12px / 1 var(--hc-sans);
+  color: var(--hc-ink2);
+  white-space: nowrap;
+}
+.qs-tag[data-tone="blue"] {
+  border-color: var(--hc-blue);
+  color: var(--qa-blue2, var(--hc-blue));
+}
+
+/* IDs, keys, hosts, URLs and DNS values. */
+.qs-mono {
+  font-family: var(--hc-mono);
+  font-size: 12.5px;
+  letter-spacing: 0;
+}
+
+/* A notice in the stack: a small square, the sentence, its button at the end. */
+.qs-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--hc-line);
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-ink2);
+}
+.qs-note > p {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 22rem;
+  text-wrap: pretty;
+}
+.qs-note > p::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-1px);
+  background: var(--qs-tone, var(--hc-warn));
+}
+.qs-note[data-tone="info"] {
+  --qs-tone: var(--hc-dim);
+}
+.qs-note[data-tone="bad"] {
+  --qs-tone: var(--hc-bad);
+}
+/* Inside a section the notice is a line of it, not a rule of the stack. */
+.qa-sec .qs-note {
+  padding-block: 0;
+  border-top: 0;
+}
+.qs-note > p a {
+  color: var(--hc-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The danger zone's rows: what it does on the left, the button on the right. */
+.qs-dz {
+  display: flex;
+  flex-direction: column;
+}
+.qs-dz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-block: 16px;
+  border-top: 1px solid var(--hc-line);
+}
+.qs-dz-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.qs-dz-row > div {
+  min-width: 0;
+  flex: 1 1 20rem;
+}
+.qs-dz-row b {
+  display: block;
+  font: 500 14.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qs-dz-row small {
+  display: block;
+  margin-top: 2px;
+  max-width: 62ch;
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qs-dz-row > p {
+  flex: 1 1 20rem;
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+}
+
+/* A segmented control (the deliveries' filter): square cells on one hairline, the open one on the selection grey. */
+.qs-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--hc-line2);
+}
+.qs-seg > a {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding-inline: 12px;
+  font: 500 13px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.qs-seg > a + a {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+.qs-seg > a[aria-current="page"] {
+  background: var(--qa-sel, var(--hc-bg3));
+  color: var(--hc-ink);
+}
+.qs-seg > a:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-seg > a:not([aria-current="page"]):hover {
+    color: var(--hc-ink);
+  }
+}
+.qs-seg > a:active {
+  transform: scale(0.97);
+}
+
+/* Big numbers (usage). */
+.qs-num {
+  font-family: var(--hc-dot);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--hc-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =================== the design system's parts, inside settings =================== */
+
+/* Ruled lists: rows on hairlines, no outer box. */
+.qs-set .qs-list {
+  border-block: 1px solid var(--hc-line);
+}
+.qs-set .qs-list > li + li {
+  border-top: 1px solid var(--hc-line);
+}
+
+/* Tables: no outer box; the head in mono capitals on a hairline. */
+.qs-set [data-slot="table-container"] {
+  border: 0;
+}
+.qs-set [data-slot="table-head"] {
+  height: 40px;
+  font: 400 11.5px / 1 var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-mute);
+}
+.qs-set [data-slot="table-row"] {
+  border-color: var(--hc-line);
+}
+.qs-set [data-slot="table-header"] [data-slot="table-row"] {
+  border-top: 1px solid var(--hc-line);
+}
+.qs-set [data-slot="table-body"] [data-slot="table-row"]:last-child {
+  border-bottom: 1px solid var(--hc-line);
+}
+.qs-set [data-slot="table-cell"] {
+  height: 52px;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-set [data-slot="table-body"] [data-slot="table-row"] {
+    transition: background-color 150ms ease;
+  }
+  .qs-set [data-slot="table-body"] [data-slot="table-row"]:hover {
+    background-color: var(--qa-hov, transparent);
+  }
+}
+
+/* Empty and plan-wall states: one quiet block between hairlines, no box. */
+.qs-set [data-slot="empty"] {
+  border: 0;
+  border-block: 1px solid var(--hc-line);
+  border-radius: 0;
+  padding-block: 56px;
+}
+.qs-set [data-slot="empty-title"] {
+  font: 500 18px / 26px var(--hc-disp);
+  letter-spacing: -0.2px;
+  color: var(--hc-ink);
+}
+.qs-set [data-slot="empty-description"] {
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-mute);
+}
+
+/* Progress bars: thin, square, blue on the hairline grey. */
+.qs-set [data-slot="progress"] {
+  height: 4px;
+  border-radius: 0;
+  background: var(--hc-line);
+}
+.qs-set [data-slot="progress-indicator"] {
+  background: var(--hc-blue);
+}
+
+/* =================== usage =================== */
+
+/* The plan: its name large (Funnel Display), the line under it, the buttons at the end. */
+.qs-plan > .qa-sec-h h2 {
+  font: 500 24px / 30px var(--hc-disp);
+  letter-spacing: -0.4px;
+}
+
+/* The meters: ruled cells sharing their borders. */
+.qs-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  border-top: 1px solid var(--hc-line);
+  border-inline-start: 1px solid var(--hc-line);
+}
+.qs-meters > li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px 20px 20px;
+  border-inline-end: 1px solid var(--hc-line);
+  border-bottom: 1px solid var(--hc-line);
+}
+.qs-meters .qs-m-l {
+  font: 500 13.5px / 20px var(--hc-sans);
+  color: var(--hc-ink2);
+}
+.qs-meters .qs-m-v {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font: 400 13px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qs-meters .qs-m-v[data-full] .qs-num {
+  color: var(--qa-blue2, var(--hc-blue));
+}
+.qs-meters .qs-m-d {
+  font: 400 12.5px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+
+/* What the plan doesn't cap: two columns of ruled rows. */
+.qs-unl > h3 {
+  margin-bottom: 8px;
+  font: 400 11.5px / 1 var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-mute);
+}
+.qs-unl ul {
+  display: grid;
+  column-gap: 32px;
+}
+@media (min-width: 640px) {
+  .qs-unl ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.qs-unl li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--hc-line);
+  font: 400 14px / 20px var(--hc-sans);
+}
+.qs-unl li > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--hc-ink2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qs-unl li > span:last-child {
+  flex: none;
+  color: var(--hc-ink);
+  font-variant-numeric: tabular-nums;
+}
