@@ -326,6 +326,33 @@
   scale: none;
 }
 
+/*
+ * An alert dialog's Cancel and its action (AlertDialogCancel/Action) are
+ * Radix buttons with the button classes but no data-slot, so clean.css's
+ * button type misses them too. Dialogs portal outside the page, so this
+ * reads "while a settings page is open"; colours stay the variants' own.
+ */
+:root:has(.qs-set) [data-slot="alert-dialog-footer"] > button:not([data-slot]) {
+  height: 40px;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--hc-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root:has(.qs-set)
+  [data-slot="alert-dialog-footer"]
+  > button:not([data-slot]):active {
+  transform: scale(0.97);
+}
+
 /* Ruled lists: rows on hairlines, no outer box. */
 .qs-set .qs-list {
   border-block: 1px solid var(--hc-line);
