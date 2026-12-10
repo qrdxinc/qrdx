@@ -247,7 +247,8 @@ export function CodesCards({
               style={code.style}
               value={code.shortLink}
             />
-            <DestinationIcon code={code} />
+            {/* Phones keep the room for the short link; the code beside it already says which row this is. */}
+            <DestinationIcon className="max-sm:hidden" code={code} />
 
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 items-center gap-1.5">
