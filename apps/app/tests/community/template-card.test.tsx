@@ -1,6 +1,7 @@
 // A page template's card and preview render on the server (the card is a
 // server component, so the page never goes to the browser): the scrubbed
-// page shows, its personal data doesn't.
+// page shows, with example content over its samples
+// (lib/landing/preview-fill.ts), and its personal data doesn't.
 
 import { describe, expect, it, vi } from "vitest";
 import { renderIntl } from "../support/intl";
@@ -30,6 +31,10 @@ import { ItemGrid } from "@/components/community/item-card";
 import { scrubPageContent } from "@/lib/community/page-template";
 import type { CommunityItemCard } from "@/lib/community/types";
 import { createBlock } from "@/lib/landing/blocks";
+import {
+  fillTemplatePreview,
+  templateExample,
+} from "@/lib/landing/preview-fill";
 import { DEFAULT_LANDING_THEME } from "@/types/landing";
 
 describe("page template cards", () => {
@@ -73,8 +78,18 @@ describe("page template cards", () => {
     };
     const html = renderIntl(ItemGrid({ cards: [card] }));
     expect(html).toContain('href="/community/templates/harbour-menu-ab12"');
-    // The page shows its sample text, never what the person wrote.
-    expect(html).toContain("Your name");
+    // The page shows example content over its samples, never what the
+    // person wrote.
+    const shown = fillTemplatePreview(
+      content,
+      templateExample(card) ?? {
+        pageType: "links",
+      },
+    );
+    const title = String(shown.blocks[0]?.props.title);
+    expect(title).not.toBe("Your name");
+    expect(html).toContain(title);
+    expect(html).not.toContain("Your name");
     expect(html).toContain("Page template");
     expect(html).not.toContain("Harbour Café");
     expect(html).not.toContain("anna@harbour.cafe");

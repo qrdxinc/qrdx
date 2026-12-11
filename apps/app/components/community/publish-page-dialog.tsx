@@ -42,7 +42,10 @@ const PagePreview = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="bg-muted aspect-[9/16] w-full animate-pulse rounded-[2.25rem]" />
+      <div
+        className="bg-muted aspect-[9/19.5] w-full animate-pulse rounded-[13.5%/6.23%]"
+        data-device="phone"
+      />
     ),
   },
 );
@@ -205,7 +208,10 @@ export function PublishPageDialog({
                   {preview ? (
                     <PagePreview content={preview.content} />
                   ) : (
-                    <div className="bg-muted aspect-[9/16] w-full animate-pulse rounded-[2.25rem]" />
+                    <div
+                      className="bg-muted aspect-[9/19.5] w-full animate-pulse rounded-[13.5%/6.23%]"
+                      data-device="phone"
+                    />
                   )}
                 </div>
                 <div className="min-w-0 space-y-3 text-sm">

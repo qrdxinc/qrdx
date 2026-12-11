@@ -41,6 +41,7 @@ import {
   typeFromSegment,
 } from "@/lib/community/types";
 import { viewerId } from "@/lib/community/viewer";
+import { templateExample } from "@/lib/landing/preview-fill";
 import { getTemplate } from "@/lib/landing/templates";
 import { createMetadata } from "@/lib/metadata";
 import { contentTypeLabel } from "@/lib/qr-design/content";
@@ -149,6 +150,7 @@ export default async function CommunityItemPage({
                       <LightPhone
                         className="absolute top-[9%] left-[54%] w-[38%]"
                         content={page.content}
+                        example={templateExample(item)}
                         still
                       />
                     )
@@ -167,6 +169,7 @@ export default async function CommunityItemPage({
                   <LightPhone
                     className="absolute top-[6%] left-1/2 h-[88%] -translate-x-1/2"
                     content={page.content}
+                    example={templateExample(item)}
                     still
                   />
                 </div>

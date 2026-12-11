@@ -16,6 +16,7 @@ import {
   PAGE_CHANGE_MESSAGES,
   type PageChangeMessages,
 } from "./messages";
+import { SAMPLE_ADDRESS, STRUCTURAL_KEYS, sampleText } from "./page-samples";
 import { textProblem } from "./text";
 
 // A hosted page published as a community page template. A template is a
@@ -23,7 +24,8 @@ import { textProblem } from "./text";
 // anything is stored the page is scrubbed with an allowlist (fail-closed):
 //
 // - Text: every string the person typed is replaced with neutral sample
-//   text for its field ("Your name", "Event name", "Venue"). Only values on
+//   text for its field ("Your name", "Event name", "Venue"; the table is
+//   ./page-samples.ts, which the previews read too). Only values on
 //   the structural list below (ids, enums, dates, times, colours) are kept
 //   as they are, so a block field added later is scrubbed by default. The
 //   publisher can keep their own text field by field in the review step;
@@ -53,13 +55,6 @@ export const SAMPLE_LINK = "https://example.com";
 const SAMPLE_HOST = new URL(SAMPLE_LINK).hostname;
 export const SAMPLE_EMAIL = "hello@example.com";
 export const SAMPLE_PHONE = "+1 555 0100";
-const SAMPLE_ADDRESS = {
-  street: "123 Main Street",
-  city: "Springfield",
-  region: "",
-  postalCode: "",
-  country: "",
-};
 const SAMPLE_ADDRESS_LINE = "123 Main Street, Springfield";
 const SAMPLE_COUPON_CODE = "SAVE10";
 /** Links that must stay on a host of their kind to stay valid. */
@@ -68,83 +63,6 @@ const SAMPLE_KIND_LINKS: Record<string, string> = {
   playStoreUrl: "https://play.google.com/store/apps",
 };
 
-/** Neutral sample text by field name; anything else becomes "Text". */
-const SAMPLE_TEXT: Record<string, string> = {
-  title: "Title",
-  subtitle: "A line about you",
-  eyebrow: "Label",
-  heading: "Heading",
-  body: "A few words about this.",
-  description: "A short description.",
-  label: "Link",
-  name: "Name",
-  note: "A note",
-  jobTitle: "Your job title",
-  bio: "A line about you",
-  company: "Your company",
-  firstName: "Your",
-  lastName: "Name",
-  venue: "Venue",
-  organizer: "Organizer",
-  headline: "Your offer",
-  terms: "Terms apply.",
-  caption: "Caption",
-  alt: "",
-  submitLabel: "Send",
-  successMessage: "Thank you!",
-  question: "Your question",
-  placeholder: "",
-  priceNote: "",
-  openLabel: "Open",
-};
-/** Sample text that depends on the block. */
-const BLOCK_SAMPLE_TEXT: Record<string, Record<string, string>> = {
-  header: { title: "Your name" },
-  event: { title: "Event name" },
-  menu: { title: "Section", name: "Item" },
-  button: { label: "Button" },
-  coupon: { headline: "Your offer" },
-  "address-map": { name: "Place name" },
-};
-const SAMPLE_FALLBACK = "Text";
-
-/**
- * Values kept as they are: structure, never something a person wrote
- * about themselves. Everything else is replaced (fail-closed).
- */
-const STRUCTURAL_KEYS = new Set([
-  "id",
-  "type",
-  "barcode",
-  "validFrom",
-  "validUntil",
-  "start",
-  "end",
-  "open",
-  "close",
-  "timeZone",
-  "timezone",
-  "currency",
-  "network",
-  "platform",
-  "security",
-  "font",
-  "headingFont",
-  "layout",
-  "style",
-  "size",
-  "align",
-  "shape",
-  "avatarShape",
-  "buttonShape",
-  "texture",
-  "spacing",
-  "columns",
-  "variant",
-  "diet",
-  "allergens",
-  "fileId",
-]);
 const PHONE_KEYS = new Set(["number", "phone", "phoneNumber", "mobile"]);
 const POSTAL_KEYS = ["street", "city", "region", "postalCode", "country"];
 const EMAIL_ONLY = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -304,14 +222,7 @@ class Scrubber {
   }
 
   private sampleFor(key: string, parentKey: string, path: string[]): string {
-    if (parentKey === "options") {
-      return `Option ${Number(path.at(-1) ?? 0) + 1}`;
-    }
-    return (
-      BLOCK_SAMPLE_TEXT[this.block.type]?.[key] ??
-      SAMPLE_TEXT[key] ??
-      SAMPLE_FALLBACK
-    );
+    return sampleText(this.block.type, key, parentKey, path);
   }
 
   private string(

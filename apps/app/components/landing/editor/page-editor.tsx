@@ -731,7 +731,10 @@ export function PageEditor({
           <div className="flex flex-wrap items-center gap-2">{codeLinks}</div>
         </div>
         <ViewOnlyNotice>{t("youHaveViewOnlyAccess")}</ViewOnlyNotice>
-        <PhoneFrame className="mx-auto w-full max-w-[340px]">
+        <PhoneFrame
+          background={initialContent.theme.colors.background}
+          className="mx-auto w-full max-w-[340px]"
+        >
           <LandingRender
             content={initialContent}
             context={{
@@ -1198,7 +1201,10 @@ export function PageEditor({
 
         <div className={cn(view === "edit" && "hidden lg:block")}>
           <div className="sticky top-6 space-y-2">
-            <PhoneFrame className="mx-auto w-full max-w-[340px]">
+            <PhoneFrame
+              background={content.theme.colors.background}
+              className="mx-auto w-full max-w-[340px]"
+            >
               {preview}
             </PhoneFrame>
             <p className="text-muted-foreground text-center text-xs">
