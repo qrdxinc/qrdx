@@ -2,6 +2,7 @@ import { localizePath } from "@repo/i18n/paths";
 import { ENGLISH_SCAN_PAGES, type ScanPagesIntl } from "@/lib/i18n/scan-pages";
 import { baseUrl } from "@/lib/metadata";
 import { escapeHtml } from "@/lib/redirect/pages";
+import { scanDocument } from "@/lib/redirect/scan-page";
 
 export type StatusPageKind =
   | "inactive"
@@ -21,7 +22,8 @@ const PAGES = {
 
 /**
  * Tiny self-contained HTML page (no scripts) for codes that cannot redirect,
- * in the scanner's language (lib/i18n/scan-pages.ts). `message` replaces
+ * in the scanner's language (lib/i18n/scan-pages.ts) and the public pages'
+ * clean look (lib/redirect/scan-page.ts). `message` replaces
  * the standard explanation; it's English (the GS1 parser's), so other
  * languages keep their translated one.
  */
@@ -39,34 +41,21 @@ export function statusPage(
     detail && locale === "en" ? detail : t(`status.${key}.message`),
   );
   const origin = baseUrl.origin;
-  const html = `<!doctype html>
-<html lang="${locale}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${escapeHtml(t("status.titleSuffix", { title: t(`status.${key}.title`) }))}</title>
-<style>
-:root{color-scheme:light dark;--bg:#fafafa;--fg:#0a0a0a;--muted:#737373;--card:#fff;--border:#e5e5e5}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0a0a;--fg:#fafafa;--muted:#a3a3a3;--card:#171717;--border:#262626}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:420px;width:100%;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px 28px}
-img{width:40px;height:40px}
-h1{font-size:20px;line-height:1.3;margin:20px 0 8px}
-p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-a{display:inline-block;margin-top:28px;color:var(--fg);font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--border);border-radius:9999px;padding:8px 16px}
-</style>
-</head>
-<body>
-<main>
-<img src="${origin}/logo-mark.svg" alt="QRdx">
+  // QRdx's own page (unlike the owner's ended and password pages): the
+  // logo row, then the words and the way to make a code.
+  const html = scanDocument({
+    locale,
+    title: escapeHtml(
+      t("status.titleSuffix", { title: t(`status.${key}.title`) }),
+    ),
+    fontsOrigin: origin,
+    body: `<header class="qs-row qs-top"><div class="qs-in"><a class="qs-brand" href="${origin}/"><img src="${origin}/logo-mark.svg" alt="" width="24" height="24">QRdx</a></div></header>
+<main class="qs-row qs-main"><div class="qs-in"><div class="qs-box">
 <h1>${title}</h1>
 <p>${message}</p>
-<a href="${origin}${localizePath("/", locale)}">${escapeHtml(t("status.makeYourOwn"))}</a>
-</main>
-</body>
-</html>`;
+<div class="qs-acts"><a class="qs-b" href="${origin}${localizePath("/", locale)}">${escapeHtml(t("status.makeYourOwn"))}</a></div>
+</div></div></main>`,
+  });
 
   return new Response(html, {
     status,
@@ -78,7 +67,7 @@ a{display:inline-block;margin-top:28px;color:var(--fg);font-size:14px;font-weigh
       Vary: "Accept-Language",
       "X-Robots-Tag": "noindex",
       ...(status === 429 && { "Retry-After": "10" }),
-      "Content-Security-Policy": `default-src 'none'; img-src ${origin}; style-src 'unsafe-inline'`,
+      "Content-Security-Policy": `default-src 'none'; img-src ${origin}; font-src ${origin}; style-src 'unsafe-inline'`,
     },
   });
 }

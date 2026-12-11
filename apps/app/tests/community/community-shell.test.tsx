@@ -67,13 +67,27 @@ let root: Root;
 let animate: ReturnType<typeof vi.fn>;
 let reduced = false;
 
+/** The tab underline's slides (the gallery's skeleton shimmers with animate too). */
+const slides = () =>
+  animate.mock.calls.filter(
+    ([keyframes]) =>
+      Array.isArray(keyframes) &&
+      keyframes.some((frame: Keyframe) => "transform" in frame),
+  );
+
 beforeEach(() => {
   route.segments = [];
   reduced = false;
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
-  animate = vi.fn();
+  // An animation the skeleton's shimmer can set its start time on, too.
+  animate = vi.fn(() => ({
+    startTime: null,
+    cancel: vi.fn(),
+    finish: vi.fn(),
+    finished: Promise.resolve(),
+  }));
   Element.prototype.animate =
     animate as unknown as typeof Element.prototype.animate;
   window.matchMedia = ((query: string) => ({
@@ -248,6 +262,13 @@ describe("choosing a tab", () => {
     act(() => link?.click());
   };
 
+  /** What the busy skeleton says to screen readers, if one is shown. */
+  const loading = () =>
+    [...container.querySelectorAll('[aria-busy="true"] span')]
+      .filter((span) => !span.closest('[aria-hidden="true"]'))
+      .map((span) => span.textContent)
+      .join("");
+
   it("underlines it and shows its view's placeholder before the route changes", () => {
     route.segments = ["(overview)"];
     render();
@@ -259,13 +280,13 @@ describe("choosing a tab", () => {
     // The old view is hidden, the gallery's placeholder is in its place.
     const view = container.querySelector('[data-testid="view"]');
     expect(view?.parentElement?.hidden).toBe(true);
-    expect(container.querySelector('[role="status"]')?.textContent).toBe(
-      en.community.more.loading,
-    );
+    // A busy skeleton of the gallery (components/clean/skeleton.tsx), saying
+    // "Loading" outside its hidden sample.
+    expect(loading()).toBe(en.community.more.loading);
     // The underline slides over from Overview.
-    expect(animate).toHaveBeenCalledTimes(1);
+    expect(slides()).toHaveLength(1);
     // From Overview's box (first) to Frames' (third): two tabs to the left.
-    const [keyframes] = animate.mock.calls[0] as [Keyframe[]];
+    const [keyframes] = slides()[0] as [Keyframe[]];
     expect(keyframes[0]).toEqual({ transform: "translateX(-160px) scaleX(1)" });
     expect(keyframes[1]).toEqual({ transform: "none" });
 
@@ -274,7 +295,7 @@ describe("choosing a tab", () => {
     render();
     expect(activeTab()).toBe("Frames");
     expect(view?.parentElement?.hidden).toBe(false);
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull();
   });
 
   it("moves the underline without sliding under reduced motion", () => {
@@ -283,14 +304,14 @@ describe("choosing a tab", () => {
     render();
     click("Themes");
     expect(activeTab()).toBe("Themes");
-    expect(animate).not.toHaveBeenCalled();
+    expect(slides()).toHaveLength(0);
   });
 
   it("does nothing new for the tab already shown", () => {
     route.segments = ["all"];
     render();
     click("All");
-    expect(container.querySelector('[role="status"]')).toBeNull();
-    expect(animate).not.toHaveBeenCalled();
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull();
+    expect(slides()).toHaveLength(0);
   });
 });

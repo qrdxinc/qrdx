@@ -1,10 +1,12 @@
 import { ENGLISH_SCAN_PAGES, type ScanPagesIntl } from "@/lib/i18n/scan-pages";
 import { baseUrl } from "@/lib/metadata";
 import type { EndedReason } from "./lifecycle";
+import { scanDocument } from "./scan-page";
 
 // Never-Hostage Guarantee: what visitors of an ended or gated code see.
 // Deliberately neutral — no QRdx logo or upsell, just the owner's campaign
-// status and a small "Report abuse" link.
+// status and a small "Report abuse" link — in the scanner screens' clean
+// look (./scan-page.ts).
 
 /** Each reason's HTTP status and its copy in messages/*.json → scanPages.ended. */
 const ENDED_PAGES = {
@@ -30,24 +32,10 @@ export function reportAbuseUrl(slug?: string): string {
   return url.href;
 }
 
-const STYLES = `:root{color-scheme:light dark;--bg:#fafafa;--fg:#0a0a0a;--muted:#737373;--card:#fff;--border:#e5e5e5;--danger:#dc2626}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0a0a;--fg:#fafafa;--muted:#a3a3a3;--card:#171717;--border:#262626;--danger:#f87171}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:420px;width:100%;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px 28px}
-h1{font-size:20px;line-height:1.3;margin:0 0 8px}
-p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-form{display:flex;flex-direction:column;gap:12px;margin-top:24px;text-align:left}
-label{font-size:14px;font-weight:600}
-input{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
-input:focus{outline:2px solid var(--fg);outline-offset:1px}
-button{font:inherit;font-size:16px;font-weight:600;color:var(--card);background:var(--fg);border:0;border-radius:10px;padding:12px;cursor:pointer}
-.error{color:var(--danger);font-size:14px}
-footer a{color:var(--muted);font-size:12px}`;
-
 /**
- * Self-contained HTML (no scripts, no external assets). `body` is trusted
- * HTML; `intl` is the scanner's language (lib/i18n/scan-pages.ts).
+ * Self-contained HTML (no scripts; the only other files are QRdx's fonts).
+ * `body` is trusted HTML, the box's content under the title; `intl` is the
+ * scanner's language (lib/i18n/scan-pages.ts).
  */
 export function neutralPage({
   status,
@@ -62,25 +50,18 @@ export function neutralPage({
   slug?: string;
   intl?: ScanPagesIntl;
 }): Response {
-  const html = `<!doctype html>
-<html lang="${intl.locale}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${escapeHtml(title)}</title>
-<style>
-${STYLES}
-</style>
-</head>
-<body>
-<main>
+  // The owner's page, not QRdx's: the clean look without the logo row, the
+  // words and the owner's form, then the way to report the code.
+  const html = scanDocument({
+    locale: intl.locale,
+    title: escapeHtml(title),
+    fontsOrigin: baseUrl.origin,
+    body: `<main class="qs-row qs-main"><div class="qs-in"><div class="qs-box">
 <h1>${escapeHtml(title)}</h1>
 ${body}
-</main>
-<footer><a href="${escapeHtml(reportAbuseUrl(slug))}" rel="nofollow">${escapeHtml(intl.t("reportAbuse"))}</a></footer>
-</body>
-</html>`;
+</div></div></main>
+<footer class="qs-row qs-foot"><div class="qs-in"><a href="${escapeHtml(reportAbuseUrl(slug))}" rel="nofollow">${escapeHtml(intl.t("reportAbuse"))}</a></div></footer>`,
+  });
 
   return new Response(html, {
     status,
@@ -91,8 +72,7 @@ ${body}
       "Content-Language": intl.locale,
       Vary: "Accept-Language",
       "X-Robots-Tag": "noindex",
-      "Content-Security-Policy":
-        "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+      "Content-Security-Policy": `default-src 'none'; font-src ${baseUrl.origin}; style-src 'unsafe-inline'; frame-ancestors 'none'`,
       "Referrer-Policy": "strict-origin-when-cross-origin",
     },
   });

@@ -3,10 +3,13 @@
 // gallery loads has the gallery's exact frame. No imports and no
 // "use client": the server draws the skeleton, the browser the gallery.
 
+/** Around a gallery: a row of the page's frame. */
+export const GALLERY_FRAME = "hc-row";
+
 /**
  * The gallery: the sidebar, then the toolbar and the grid, in the page's
- * column (.hc-in; its row is GALLERY_FRAME, ./community-skeletons.tsx), in
- * the clean look (styles/clean-community.css).
+ * column (.hc-in; its row is GALLERY_FRAME), in the clean look
+ * (styles/clean-community.css).
  */
 export const BROWSE_ROOT = "hc-in flex min-h-[60vh]";
 

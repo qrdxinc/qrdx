@@ -15,8 +15,8 @@
       "name": "QRdx – QR Code Generator",
       "logoUrl": "https://qrdx.dev/web-app-manifest-192x192.png",
       "layoutProperties": {
-        "primaryColor": "#0051ff",
-        "secondaryColor": "#0051ff"
+        "primaryColor": "#155dfc",
+        "secondaryColor": "#155dfc"
       },
       "homepageTrigger": {
         "runFunction": "onHomepage"

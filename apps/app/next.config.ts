@@ -461,6 +461,19 @@ let nextConfig: NextConfig = {
         missing: [{ type: "host" as const, value: "(?:api|mcp)\\.qrdx\\.dev" }],
         headers: [{ key: "Link", value: links.join(", ") }],
       })),
+      // The scanner screens' faces (lib/redirect/scan-page.ts): read from any
+      // origin, since a custom domain's status pages load them from here.
+      // The version is in each name, so a copy never changes.
+      {
+        source: "/fonts/:file*",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       // Unhashed public media: browsers reuse it for a day, then revalidate.
       ...["images", "samples", "sounds"].map((dir) => ({
         source: `/${dir}/:path*`,

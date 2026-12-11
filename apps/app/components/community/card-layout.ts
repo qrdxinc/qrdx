@@ -99,6 +99,20 @@ export const CARD_TEXT = "qx-cm-text flex min-w-0 flex-col gap-1";
 export const CARD_LINE = "flex min-w-0 items-center justify-between gap-3";
 
 /**
+ * A like or bookmark button on the caption's first line, with its count
+ * (./card-reactions.tsx; the skeletons' sample cards too): as tall as the
+ * line, so it adds no height. The caption above the card's link lets
+ * clicks through everywhere but here (./item-card.tsx).
+ */
+export const REACTION_BUTTON =
+  "pointer-events-auto relative -my-1 flex h-7 min-w-7 items-center justify-center gap-1 rounded-full px-1.5 text-xs tabular-nums transition-colors outline-none hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none";
+
+/** The reactions' counts: "1.2K" past a thousand. */
+export const REACTION_COUNT = new Intl.NumberFormat("en", {
+  notation: "compact",
+});
+
+/**
  * A grid's cells share their hairlines, with no gaps
  * (styles/clean-community.css .qx-cm-ruled).
  */

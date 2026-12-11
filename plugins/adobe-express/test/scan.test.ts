@@ -108,7 +108,7 @@ const THEMES: SavedTheme[] = [
     style: {
       margin: 4,
       bodyPattern: "square",
-      frame: { style: "banner-bottom", text: "Scan me", color: "#0051ff" },
+      frame: { style: "banner-bottom", text: "Scan me", color: "#155dfc" },
     },
   },
   {

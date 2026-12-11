@@ -11,11 +11,11 @@
   --border: #dfe2e8;
   --text: #0b0d12;
   --muted: #5b6270;
-  --accent: #0051ff;
-  --accent-hover: #0044d6;
+  --accent: #155dfc;
+  --accent-hover: #0f4fe0;
   --accent-text: #ffffff;
-  --link: #0047e0;
-  --focus: #0051ff;
+  --link: #0f4fe0;
+  --focus: #155dfc;
   --error: #b42318;
   --warning: #8a5300;
   --success: #12733a;
@@ -29,7 +29,7 @@
   --border: #2d323c;
   --text: #eef0f4;
   --muted: #a3aab7;
-  --accent-hover: #2a6bff;
+  --accent-hover: #3b76ff;
   --link: #8db0ff;
   --focus: #8db0ff;
   --error: #ff8a8a;

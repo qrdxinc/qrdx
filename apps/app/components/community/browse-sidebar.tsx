@@ -84,6 +84,21 @@ export function SidebarButton({
   );
 }
 
+/**
+ * A sidebar row that does nothing: the look alone, for a gallery's skeleton
+ * (./community-skeletons.tsx), which mustn't link anywhere.
+ */
+export function SidebarRow(props: RowProps) {
+  return (
+    <div
+      aria-current={props.active ? "true" : undefined}
+      className={rowClass(props)}
+    >
+      <RowContent {...props} />
+    </div>
+  );
+}
+
 /** A section of the sidebar after the filters ("Tags", "Groups"). */
 export function SidebarSection({
   title,

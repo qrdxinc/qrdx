@@ -245,20 +245,22 @@ function gatePage(
 ): Response {
   const { t } = intl;
   const errorHtml = error
-    ? `<p class="error" id="password-error" role="alert">${escapeHtml(t(`password.${error}`))}</p>`
+    ? `<p class="qs-error" id="password-error" role="alert">${escapeHtml(t(`password.${error}`))}</p>`
     : "";
-  const describedBy = error ? ' aria-describedby="password-error"' : "";
+  const describedBy = error
+    ? ' aria-describedby="password-error" aria-invalid="true"'
+    : "";
   return neutralPage({
     status,
     title: t("password.title"),
     slug: code.slug,
     intl,
     body: `<p>${escapeHtml(t("password.intro"))}</p>
-<form method="post">
+<form class="qs-form" method="post">
 <label for="password">${escapeHtml(t("password.label"))}</label>
 <input id="password" name="password" type="password" autocomplete="current-password" maxlength="${MAX_PASSWORD_LENGTH}" required autofocus${describedBy}>
 ${errorHtml}
-<button type="submit">${escapeHtml(t("password.submit"))}</button>
+<button class="qs-b" type="submit">${escapeHtml(t("password.submit"))}</button>
 </form>`,
   });
 }
