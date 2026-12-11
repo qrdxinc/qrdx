@@ -17,6 +17,8 @@
 @import "./clean-account-settings.css";
 /* Workspace settings (under .qs-set, app/(app)/dashboard/[workspace]/settings/layout.tsx), on the app's frame. */
 @import "./clean-settings.css";
+/* The self-hosted admin (/admin, under .qad), on the app's frame. */
+@import "./clean-admin.css";
 /* The playground editor in that look, both themes (layout B). */
 @import "./clean-playground.css";
 @import "streamdown/styles.css";
