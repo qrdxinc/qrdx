@@ -279,11 +279,11 @@ async function landedOn(path: string, timeout = 30_000) {
 /** /sign-in → email → code (read from the dev log). */
 async function emailCodeStep(email: string, next = "/dashboard") {
   await goto(`${BASE}/sign-in?next=${encodeURIComponent(next)}`);
-  await waitForText("Email me a code");
+  await waitForText("Pick up where you left off");
   await rejectCookies();
   const since = logSize();
   await fill("Email address", email);
-  await clickButton("Email me a code");
+  await clickButton("Continue");
   const [, code] = await waitForLogLine(
     new RegExp(`sign-in code for ${escapeRegExp(email)}: (\\d{6})`),
     since,
@@ -357,7 +357,7 @@ try {
   const refusedEmail = `e2e-unverified-${RUN}@qrdx.test`;
   githubProfile = { id: `${Date.now()}`, email: refusedEmail, verified: false };
   await goto(`${BASE}/sign-in?next=${encodeURIComponent("/dashboard/codes")}`);
-  await waitForText("Email me a code");
+  await waitForText("Pick up where you left off");
   await rejectCookies();
   await clickButton("GitHub");
   await waitForText("GitHub hasn't verified this email address", 30_000);
@@ -410,7 +410,7 @@ try {
   };
   await page.cdp.send("Network.clearBrowserCookies");
   await goto(`${BASE}/sign-in?next=${encodeURIComponent("/settings/account")}`);
-  await waitForText("Email me a code");
+  await waitForText("Pick up where you left off");
   await rejectCookies();
   await clickButton("GitHub");
   await landedOn("/settings/account");

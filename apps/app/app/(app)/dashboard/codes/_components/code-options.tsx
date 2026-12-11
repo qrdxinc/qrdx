@@ -3,7 +3,6 @@
 import { Tick } from "@repo/design-system/components/icons";
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { cn } from "@repo/design-system/lib/utils";
 import {
   Calendar,
@@ -50,6 +49,7 @@ import {
 } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
 import { UtmPanel } from "@/app/(app)/dashboard/codes/[id]/_components/utm-panel";
 import { useAvailability } from "@/components/availability-provider";
+import { Skeleton } from "@/components/clean/skeleton";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { pricingHref } from "@/lib/checkout-surface";
 import { PLAN_NAMES } from "@/lib/pricing";
@@ -106,19 +106,22 @@ function OptionBody({
             </>
           )}
           <span className="ms-auto ps-1">
-            {!plans ? (
-              <Skeleton className="h-5 w-10 rounded-full" />
-            ) : (
-              access?.requiredPlan && (
-                <Badge variant="outline">
-                  {!access.included && <Lock aria-hidden />}
-                  {PLAN_NAMES[access.requiredPlan]}
-                  {!access.included && (
-                    <span className="sr-only">{t("notOnYourPlan")}</span>
-                  )}
-                </Badge>
-              )
-            )}
+            {/* Until the plans are known, a typical plan badge drawn as a bar. */}
+            <Skeleton className="flex" loading={!plans}>
+              {!plans ? (
+                <Badge variant="outline">{PLAN_NAMES.pro}</Badge>
+              ) : (
+                access?.requiredPlan && (
+                  <Badge variant="outline">
+                    {!access.included && <Lock aria-hidden />}
+                    {PLAN_NAMES[access.requiredPlan]}
+                    {!access.included && (
+                      <span className="sr-only">{t("notOnYourPlan")}</span>
+                    )}
+                  </Badge>
+                )
+              )}
+            </Skeleton>
           </span>
         </span>
         <span className="text-muted-foreground block text-xs leading-snug">
@@ -250,7 +253,7 @@ export function CodeOptionPanel({
         {codeOptionCopy(t, option).summary}
       </PlanLock>
     ) : (
-      <PanelFallback />
+      <PanelFallback title={codeOptionCopy(t, option).label} />
     );
   }
   switch (option) {
@@ -268,7 +271,7 @@ export function CodeOptionPanel({
       );
     case "password":
     case "schedule":
-      if (!lifecycle) return <PanelFallback />;
+      if (!lifecycle) return <PanelFallback title={t("accessSchedule")} />;
       return lifecycle.success ? (
         <LifecyclePanelForm
           initial={lifecycle.data}

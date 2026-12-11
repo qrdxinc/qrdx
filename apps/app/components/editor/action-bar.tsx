@@ -26,17 +26,12 @@ interface ActionBarProps {
   layout?: "desktop" | "mobile";
 }
 
-/** The way back to the site: the mark and the name, linking home. */
+/** The way back to the site: the mark in the bar's first cell, linking home. */
 function BrandLink() {
   return (
-    <Link
-      className="focus-visible:ring-ring/50 flex shrink-0 items-center gap-2 rounded-full outline-none focus-visible:ring-[3px]"
-      href="/"
-    >
-      <QrdxLogo className="fill-secondary-foreground size-6" />
-      <span className="text-secondary-foreground text-base font-semibold">
-        QRdx
-      </span>
+    <Link className="qx-pg-brand" href="/">
+      <QrdxLogo aria-hidden className="size-6" />
+      <span className="qx-pg-brand-name">QRdx</span>
     </Link>
   );
 }
@@ -78,35 +73,36 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
     />
   );
 
+  // A row of cells on one hairline: the brand, the history, the actions,
+  // Get Pro and the account, then Download as the one blue block
+  // (styles/clean-playground.css).
   return (
-    <div className="border-b">
+    <div className="qx-pg-topwrap">
       {layout === "mobile" ? (
-        <div className="flex h-14 items-center gap-2 px-3">
+        <div className="qx-pg-top" data-layout="mobile">
           <HeaderMobileMenu />
           <BrandLink />
-          <div className="ms-auto flex items-center gap-1">
+          <div className="qx-pg-top-end">
             {buttons}
             <UserProfileDropdown />
           </div>
         </div>
       ) : (
         <div
-          className={cn(
-            "flex h-14 items-center gap-3 pe-4 ps-5",
-            communityOpen && "md:pe-[26rem]",
-          )}
+          className={cn("qx-pg-top", communityOpen && "md:pe-[25rem]")}
+          data-layout="desktop"
         >
           <BrandLink />
-          <div className="min-w-0 flex-1">
-            <HorizontalScrollArea className="flex h-14 w-full items-center justify-end gap-2 px-2">
+          <div className="qx-pg-top-midwrap">
+            <HorizontalScrollArea className="qx-pg-top-mid">
               {buttons}
             </HorizontalScrollArea>
           </div>
-          <span aria-hidden className="bg-border h-7 w-px shrink-0" />
-          <div className="flex shrink-0 items-center gap-3">
-            <GetProCTA className="h-8" />
+          <div className="qx-pg-top-end">
+            <GetProCTA className="qx-pg-pro" />
             <UserProfileDropdown />
           </div>
+          <DownloadButton className="qx-pg-dl" size="default" />
         </div>
       )}
       <KeepDesignsNudge />
@@ -122,15 +118,14 @@ export function MobileActionBar() {
   const { isGenerating } = useAIQRGenerationCore();
 
   return (
-    <div className="bg-background flex shrink-0 items-center gap-2 border-t px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+    <div className="qx-pg-bottom">
       <ShareButton
-        className="h-10 px-4"
         disabled={isGenerating}
         labelled
         onClick={() => handleShareClick()}
         variant="outline"
       />
-      <DownloadButton className="h-10 flex-1" tooltip={false} />
+      <DownloadButton className="qx-pg-dl" tooltip={false} />
     </div>
   );
 }

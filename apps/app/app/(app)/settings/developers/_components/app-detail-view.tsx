@@ -1,9 +1,13 @@
 import { SUPPORT_EMAIL } from "@repo/config";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowLeft2, Sms } from "iconsax-reactjs";
 import Link from "next/link";
 import { use } from "react";
+import {
+  SettingsNotice,
+  SettingsStack,
+  StatusMark,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
@@ -62,37 +66,37 @@ export function OAuthAppDetailView({
   const t = use(getAppTranslations("app.settings.developers.appDetailView"));
   return (
     <ConfirmIdentityProvider>
-      <div className="space-y-6">
-        <Link
-          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
-          href={base}
-        >
-          <ArrowLeft2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
-          {t("apiKeysApps")}
-        </Link>
+      <Link
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm transition-colors"
+        href={base}
+      >
+        <ArrowLeft2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
+        {t("apiKeysApps")}
+      </Link>
 
-        <SettingsHeader
-          description={t("createdCreatedatUpdatedUpdatedat", {
-            createdAt: formatDate(app.createdAt, locale),
-            updatedAt: formatDate(app.updatedAt, locale),
-          })}
-          title={
-            <span className="flex min-w-0 items-center gap-3">
-              <OAuthAppLogo logoUrl={app.logoUrl} name={app.name} size="sm" />
-              <span className="truncate">{app.name}</span>
-            </span>
-          }
-        >
-          <Badge variant={app.verified ? "secondary" : "outline"}>
-            {app.verified ? t("verified") : t("unverified")}
-          </Badge>
-          {!app.active && <Badge variant="outline">{t("paused")}</Badge>}
-        </SettingsHeader>
+      <SettingsHeader
+        description={t("createdCreatedatUpdatedUpdatedat", {
+          createdAt: formatDate(app.createdAt, locale),
+          updatedAt: formatDate(app.updatedAt, locale),
+        })}
+        title={
+          <span className="flex min-w-0 items-center gap-3">
+            <OAuthAppLogo logoUrl={app.logoUrl} name={app.name} size="sm" />
+            <span className="truncate">{app.name}</span>
+          </span>
+        }
+      >
+        <StatusMark tone={app.verified ? "ok" : "off"}>
+          {app.verified ? t("verified") : t("unverified")}
+        </StatusMark>
+        {!app.active && <StatusMark tone="off">{t("paused")}</StatusMark>}
+      </SettingsHeader>
 
+      <SettingsStack>
         {!canManage && (
-          <p className="text-muted-foreground text-sm">
+          <SettingsNotice tone="info">
             {t("onlyTeamOwnersCanChange")}
-          </p>
+          </SettingsNotice>
         )}
 
         <AppCredentials
@@ -119,6 +123,7 @@ export function OAuthAppDetailView({
         />
 
         <PageSection
+          className="qs-row"
           description={t("onceYourIntegrationWorksEnd")}
           id="get-listed"
           title={t("getListed")}
@@ -131,8 +136,9 @@ export function OAuthAppDetailView({
           </Button>
         </PageSection>
 
+        {/* Last: pausing and deleting. */}
         {canManage && <AppDangerZone app={app} />}
-      </div>
+      </SettingsStack>
     </ConfirmIdentityProvider>
   );
 }

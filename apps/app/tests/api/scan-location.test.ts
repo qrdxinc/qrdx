@@ -262,8 +262,12 @@ describe("the location step (redirect codes)", () => {
     expect(csp).toContain("connect-src 'self'");
     const { html, data } = await stepData(response);
     expect(html).toContain("Share your location?");
-    expect(html).toContain('<button id="allow" type="button">Allow</button>');
-    expect(html).toContain(`<a id="skip" href="${DESTINATION}"`);
+    expect(html).toContain(
+      '<button class="qs-b" id="allow" type="button">Allow</button>',
+    );
+    expect(html).toContain(
+      `<a class="qs-b sec" id="skip" href="${DESTINATION}"`,
+    );
     // Without JavaScript it continues at once.
     expect(html).toContain(
       `<noscript><meta http-equiv="refresh" content="0;url=${DESTINATION}"></noscript>`,

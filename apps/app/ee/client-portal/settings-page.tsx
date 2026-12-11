@@ -10,6 +10,15 @@ import { ExportSquare } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { use } from "react";
+import {
+  daysAgo,
+  SAMPLE_WORKSPACE,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/loading-samples";
+import {
+  SettingsNotice,
+  SettingsStack,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { listFolders } from "@/app/(app)/dashboard/codes/_lib/organize";
 import {
   buildFolderTree,
@@ -35,9 +44,11 @@ import {
   PortalUnavailableError,
   portalUrlFor,
 } from "@/ee/client-portal/manage";
+import { portalPath } from "@/ee/client-portal/paths";
 import { PortalBrandingForm } from "@/ee/client-portal/portal-branding-form";
 import { PortalClientsManager } from "@/ee/client-portal/portal-clients-manager";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { baseUrl } from "@/lib/metadata";
 import { can, forbiddenMessage } from "@/lib/permissions";
 import { getOwnerPlanForOrganization, getPlanLimits } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
@@ -98,12 +109,12 @@ export default async function ClientPortalSettingsPage() {
 
   if (unavailable) {
     return (
-      <div className="space-y-6">
+      <>
         {header}
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
-          {t("theClientPortalIsntAvailable")}
-        </p>
-      </div>
+        <SettingsStack>
+          <SettingsNotice>{t("theClientPortalIsntAvailable")}</SettingsNotice>
+        </SettingsStack>
+      </>
     );
   }
 
@@ -114,28 +125,28 @@ export default async function ClientPortalSettingsPage() {
       buildFolderTree(await listFolders(scope)),
     ).map((row) => ({ id: row.id, name: row.name, depth: row.depth }));
     return (
-      <div className="space-y-6">
+      <>
         {header}
-        <p className="bg-muted/40 rounded-lg border p-4 text-sm text-pretty">
-          {t("theClientPortalIsOff")}
-        </p>
-        <PageSection title={t("clients")}>
-          <PortalClientsManager
-            canEdit={false}
-            canInvite={false}
-            clients={clients}
-            folders={stored}
-          />
-        </PageSection>
-      </div>
+        <SettingsStack>
+          <SettingsNotice>{t("theClientPortalIsOff")}</SettingsNotice>
+          <PageSection title={t("clients")}>
+            <PortalClientsManager
+              canEdit={false}
+              canInvite={false}
+              clients={clients}
+              folders={stored}
+            />
+          </PageSection>
+        </SettingsStack>
+      </>
     );
   }
 
   if (!allowed && clients.length === 0) {
     return (
-      <div className="space-y-6">
+      <>
         {header}
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <EmptyTitle>
               {t("theClientPortalIsPart", { business: PLAN_NAMES.business })}
@@ -160,18 +171,20 @@ export default async function ClientPortalSettingsPage() {
             </Link>
           </EmptyContent>
         </Empty>
-      </div>
+      </>
     );
   }
 
   if (!canManage) {
     return (
-      <div className="space-y-6">
+      <>
         {header}
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
-          {forbiddenMessage(scope.role, "members.manage")}
-        </p>
-      </div>
+        <SettingsStack>
+          <SettingsNotice tone="info">
+            {forbiddenMessage(scope.role, "members.manage")}
+          </SettingsNotice>
+        </SettingsStack>
+      </>
     );
   }
 
@@ -187,71 +200,169 @@ export default async function ClientPortalSettingsPage() {
   const canEditBrand = can(scope.role, "workspace.update");
 
   return (
-    <div className="space-y-10">
+    <>
       {header}
-
-      {!allowed && (
-        <div className="bg-muted/40 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
-          <p className="text-sm text-pretty">
+      <SettingsStack>
+        {!allowed && (
+          <SettingsNotice
+            action={
+              can(scope.role, "billing.manage") && (
+                <UpgradePlanButton plan="business" size="sm" />
+              )
+            }
+          >
             {t("thisWorkspacesPlanNoLonger", { business: PLAN_NAMES.business })}
-          </p>
-          {can(scope.role, "billing.manage") && (
-            <UpgradePlanButton plan="business" size="sm" />
-          )}
-        </div>
-      )}
+          </SettingsNotice>
+        )}
 
-      <PageSection
-        description={t("clientsSignInHereWith")}
-        title={t("portalAddress")}
-      >
-        <div className="flex items-center gap-1">
-          <code className="bg-muted/50 min-w-0 flex-1 truncate rounded-md border px-3 py-2 font-mono text-xs">
-            {portalUrl}
-          </code>
-          <CopyButton
-            className="size-9 shrink-0 [&>svg]:size-4"
-            successMessage={{ title: t("portalLinkCopied") }}
-            textToCopy={portalUrl}
+        <PageSection
+          className="qs-row"
+          description={t("clientsSignInHereWith")}
+          title={t("portalAddress")}
+        >
+          <div className="flex items-center gap-1">
+            <code className="qs-mono bg-muted/50 min-w-0 flex-1 truncate border px-3 py-2">
+              {portalUrl}
+            </code>
+            <CopyButton
+              className="size-9 shrink-0 [&>svg]:size-4"
+              successMessage={{ title: t("portalLinkCopied") }}
+              textToCopy={portalUrl}
+            />
+            <Button asChild size="icon" variant="ghost">
+              <a
+                aria-label={t("openThePortal")}
+                href={portalUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <ExportSquare />
+              </a>
+            </Button>
+          </div>
+        </PageSection>
+
+        <PageSection
+          className="qs-row"
+          description={`${t("thePortalShowsThisName")}${
+            canEditBrand
+              ? ""
+              : ` ${forbiddenMessage(scope.role, "workspace.update")}`
+          }`}
+          title={t("branding")}
+        >
+          <PortalBrandingForm
+            brand={brand}
+            canEdit={canEditBrand && allowed}
+            fallback={{ name: team.name, logo: team.logo }}
           />
-          <Button asChild size="icon" variant="ghost">
-            <a
-              aria-label={t("openThePortal")}
-              href={portalUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
+        </PageSection>
+
+        <PageSection
+          description={t("clientsArentMembersOfThe")}
+          title={t("clients")}
+        >
+          <PortalClientsManager
+            canInvite={allowed}
+            clients={clients}
+            folders={folders}
+          />
+        </PageSection>
+      </SettingsStack>
+    </>
+  );
+}
+
+// What the page's loading.tsx draws as bars while it loads (never shown,
+// only measured): the page's own parts as an owner on Business sees them,
+// with sample data shaped like a workspace in use.
+const SAMPLE_FOLDERS = [
+  { id: "sample-folder-menus", name: "Menus", depth: 0 },
+  { id: "sample-folder-events", name: "Events", depth: 0 },
+  { id: "sample-folder-tables", name: "Table cards", depth: 1 },
+];
+
+/**
+ * The client portal settings from sample data: the portal's address, its
+ * branding and two clients with their folders, for
+ * app/(app)/dashboard/[workspace]/settings/clients/loading.tsx. The plan
+ * wall and notices aren't drawn.
+ */
+export function ClientPortalSettingsSample() {
+  const t = use(getAppTranslations("app.dashboard.settings.clients.page"));
+  const portalUrl = new URL(
+    portalPath(SAMPLE_WORKSPACE.slug),
+    baseUrl.origin,
+  ).toString();
+  return (
+    <>
+      <SettingsHeader
+        description={t("giveClientsAReadOnly")}
+        title={t("clientPortal")}
+      />
+      <SettingsStack>
+        <PageSection
+          className="qs-row"
+          description={t("clientsSignInHereWith")}
+          title={t("portalAddress")}
+        >
+          <div className="flex items-center gap-1">
+            <code className="qs-mono bg-muted/50 min-w-0 flex-1 truncate border px-3 py-2">
+              {portalUrl}
+            </code>
+            <CopyButton
+              className="size-9 shrink-0 [&>svg]:size-4"
+              successMessage={{ title: t("portalLinkCopied") }}
+              textToCopy={portalUrl}
+            />
+            <Button aria-label={t("openThePortal")} size="icon" variant="ghost">
               <ExportSquare />
-            </a>
-          </Button>
-        </div>
-      </PageSection>
+            </Button>
+          </div>
+        </PageSection>
 
-      <PageSection
-        description={`${t("thePortalShowsThisName")}${
-          canEditBrand
-            ? ""
-            : ` ${forbiddenMessage(scope.role, "workspace.update")}`
-        }`}
-        title={t("branding")}
-      >
-        <PortalBrandingForm
-          brand={brand}
-          canEdit={canEditBrand && allowed}
-          fallback={{ name: team.name, logo: team.logo }}
-        />
-      </PageSection>
+        <PageSection
+          className="qs-row"
+          description={t("thePortalShowsThisName")}
+          title={t("branding")}
+        >
+          <PortalBrandingForm
+            brand={null}
+            canEdit
+            fallback={{ name: SAMPLE_WORKSPACE.name, logo: null }}
+          />
+        </PageSection>
 
-      <PageSection
-        description={t("clientsArentMembersOfThe")}
-        title={t("clients")}
-      >
-        <PortalClientsManager
-          canInvite={allowed}
-          clients={clients}
-          folders={folders}
-        />
-      </PageSection>
-    </div>
+        <PageSection
+          description={t("clientsArentMembersOfThe")}
+          title={t("clients")}
+        >
+          <PortalClientsManager
+            canInvite
+            clients={[
+              {
+                id: "sample-client-1",
+                email: "marta@harborevents.example",
+                name: "Marta Lindqvist",
+                folderIds: ["sample-folder-events"],
+                invitedAt: daysAgo(30).toISOString(),
+                acceptedAt: daysAgo(29).toISOString(),
+                lastSeenAt: daysAgo(2).toISOString(),
+              },
+              {
+                id: "sample-client-2",
+                email: "owen@baysidecatering.example",
+                name: "Owen Mbeki",
+                folderIds: ["sample-folder-menus", "sample-folder-tables"],
+                invitedAt: daysAgo(6).toISOString(),
+                acceptedAt: null,
+                lastSeenAt: null,
+              },
+            ]}
+            folders={SAMPLE_FOLDERS}
+          />
+        </PageSection>
+      </SettingsStack>
+    </>
   );
 }

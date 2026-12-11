@@ -207,7 +207,7 @@ describe("Insert in Docs", () => {
     assert.equal(notification(response), "QR code inserted.");
     assert.equal(
       fetch.requests[0].url,
-      "https://api.qrdx.dev/v1/qr?format=png&size=512&fg=0051ff&body=rounded&eye=extra-rounded&dot=rounded&data=https%3A%2F%2Fexample.com%2Fmenu"
+      "https://api.qrdx.dev/v1/qr?format=png&size=512&fg=155dfc&body=rounded&eye=extra-rounded&dot=rounded&data=https%3A%2F%2Fexample.com%2Fmenu"
     );
     assert.equal(fetch.requests[0].options.muteHttpExceptions, true);
     assert.deepEqual(log, [

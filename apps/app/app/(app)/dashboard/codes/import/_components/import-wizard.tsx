@@ -2,7 +2,7 @@
 
 import { track } from "@repo/analytics";
 import { Close as X } from "@repo/design-system/components/icons";
-import { ModuleOrbit, ScanLine } from "@repo/design-system/components/loaders";
+import { ScanLine } from "@repo/design-system/components/loaders";
 import {
   Alert,
   AlertDescription,
@@ -46,6 +46,7 @@ import {
 import { formatPlanList } from "@/app/(app)/dashboard/codes/_lib/code-options";
 import { MAX_TAGS_PER_CODE } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
 import type { ImportPreview } from "@/app/(app)/dashboard/codes/import/_lib/import";
+import { Skeleton } from "@/components/clean/skeleton";
 import { useShowLimit } from "@/components/limits/limit-dialog";
 import { formatCount } from "@/lib/format-count";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
@@ -396,14 +397,6 @@ export function ImportWizard({
       "qrdx-import-errors.csv",
     );
 
-  if (!runner.loaded) {
-    return (
-      <p className="text-muted-foreground flex items-center gap-2 text-sm">
-        <ModuleOrbit aria-hidden className="size-4" />
-        {t("loading")}
-      </p>
-    );
-  }
   if (runner.job?.status === "done") {
     return (
       <ImportResults
@@ -428,7 +421,7 @@ export function ImportWizard({
     );
   }
 
-  return (
+  const steps = (
     <div className="space-y-6">
       {!canBulk && (
         <Alert>
@@ -738,5 +731,12 @@ export function ImportWizard({
         </section>
       )}
     </div>
+  );
+  // Until a saved import is read back (this browser keeps one), the first
+  // step drawn as bars: what nearly every visit gets once it is.
+  return (
+    <Skeleton label={t("loading")} loading={!runner.loaded}>
+      {steps}
+    </Skeleton>
   );
 }

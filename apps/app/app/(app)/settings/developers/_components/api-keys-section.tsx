@@ -10,7 +10,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Dialog,
@@ -25,6 +24,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useState, useTransition } from "react";
+import { StatusMark } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
+import { PageSection } from "@/components/app-shell/page-section";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { useScopeCopy } from "@/components/oauth/scope-copy";
 import type { ApiKeyView } from "@/lib/api-keys/service";
@@ -77,17 +78,17 @@ function KeyList({
 }) {
   const t = useTranslations("app.settings.developers.apiKeysSection");
   return (
-    <ul className="divide-y overflow-hidden rounded-xl border">
+    <ul className="qs-list">
       {keys.map((apiKey) => (
-        <li className="flex items-center gap-4 p-4" key={apiKey.id}>
+        <li className="flex items-center gap-4 py-4" key={apiKey.id}>
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <p className="truncate text-sm font-medium">{apiKey.name}</p>
               {apiKey.expired && (
-                <Badge variant="outline">{t("expired")}</Badge>
+                <StatusMark tone="bad">{t("expired")}</StatusMark>
               )}
             </div>
-            <p className="text-muted-foreground font-mono text-xs">
+            <p className="qs-mono text-muted-foreground">
               {maskedKey(apiKey.start)}
             </p>
             <KeyMeta apiKey={apiKey} />
@@ -193,35 +194,31 @@ export function ApiKeysSection({
     });
 
   return (
-    <section aria-labelledby="api-keys-heading" className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
-          <h2 className="text-base font-semibold" id="api-keys-heading">
-            {t("apiKeys")}
-          </h2>
-          <p className="text-muted-foreground text-sm">
-            {t.rich(isTeam ? "keysActAsYouWithRole" : "keysActAsYou", {
-              workspace: workspaceName,
-              strong: (chunks) => (
-                <span className="text-foreground font-medium">{chunks}</span>
-              ),
-            })}
-          </p>
-        </div>
-        {state.available && keys.length > 0 && (
+    <PageSection
+      action={
+        state.available &&
+        keys.length > 0 && (
           <Button onClick={() => setCreating(true)} size="sm">
             <Add />
             {t("createKey")}
           </Button>
-        )}
-      </div>
-
+        )
+      }
+      description={t.rich(isTeam ? "keysActAsYouWithRole" : "keysActAsYou", {
+        workspace: workspaceName,
+        strong: (chunks) => (
+          <span className="text-foreground font-medium">{chunks}</span>
+        ),
+      })}
+      id="api-keys"
+      title={t("apiKeys")}
+    >
       {!state.available ? (
         <p className="text-muted-foreground text-sm">
           {t("apiKeysArentAvailableOn")}
         </p>
       ) : keys.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
+        <div className="flex flex-col items-center gap-3 border-y px-6 py-12 text-center">
           {emptyFigure}
           <div className="space-y-1">
             <p className="text-sm font-medium">{t("noApiKeysYet")}</p>
@@ -306,6 +303,6 @@ export function ApiKeysSection({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </section>
+    </PageSection>
   );
 }

@@ -32,6 +32,7 @@ import { signInPath } from "@/lib/safe-redirect";
 import { scanGeo } from "@/lib/scans";
 import { isStorageConfigured } from "@/lib/storage/r2";
 import { SettingsHeader } from "../components/settings-header";
+import { AccountToc } from "./_components/account-toc";
 import { CommunityProfileSection } from "./_components/community-profile-section";
 import { DangerZoneSection } from "./_components/danger-zone-section";
 import { DataExportSection } from "./_components/data-export-section";
@@ -150,65 +151,108 @@ export default async function AccountPage({
       deviceWords(await emailIntl(locale)),
     ),
   });
+  // "On this page": the sections' own titles, in page order.
+  const [
+    tProfile,
+    tMethods,
+    tTwoFactor,
+    tSessions,
+    tCommunity,
+    tData,
+    tDanger,
+  ] = await Promise.all([
+    getAppTranslations("app.settings.account.profileSection"),
+    getAppTranslations("app.settings.account.signInMethodsSection"),
+    getAppTranslations("app.settings.account.twoFactorSettings"),
+    getAppTranslations("app.settings.account.sessionsSection"),
+    getAppTranslations("app.settings.account.communityProfileSection"),
+    getAppTranslations("app.settings.account.dataExportSection"),
+    getAppTranslations("app.settings.account.dangerZoneSection"),
+  ]);
+  const toc = [
+    { id: "profile", title: tProfile("profile") },
+    { id: "sign-in", title: tMethods("signInMethods") },
+    { id: "two-factor", title: tTwoFactor("twoStepVerification") },
+    { id: "sessions", title: tSessions("sessions") },
+    // Hidden with its section until the community tables exist.
+    ...(communityProfile
+      ? [{ id: "community", title: tCommunity("communityProfile") }]
+      : []),
+    { id: "data", title: tData("yourData") },
+    { id: "danger", title: tDanger("dangerZone") },
+  ];
   // Changes to the account's security ask "Confirm it's you" first
   // (lib/account/confirmation.ts); one dialog serves the whole page.
   return (
     <ConfirmIdentityProvider>
-      <div className="space-y-6">
+      <div className="qs" data-toc="">
         <SettingsHeader
           description={t("yourProfileHowYouSign")}
           title={t("profileSecurity")}
         />
 
-        <ProfileSection
-          profile={{
-            name: session.user.name ?? "",
-            email: session.user.email,
-            emailVerified: Boolean(session.user.emailVerified),
-            image: session.user.image ?? null,
-            memberSince: formatDate(new Date(session.user.createdAt)),
-            canUpload: isStorageConfigured,
-            // The running server's answer (this page renders per request):
-            // where codes can't reach a new address, the change isn't offered.
-            canChangeEmail: getSignInOptions().email,
-          }}
-        />
+        <div className="qs-split">
+          <div className="min-w-0 space-y-6">
+            <ProfileSection
+              profile={{
+                name: session.user.name ?? "",
+                email: session.user.email,
+                emailVerified: Boolean(session.user.emailVerified),
+                image: session.user.image ?? null,
+                memberSince: formatDate(new Date(session.user.createdAt)),
+                canUpload: isStorageConfigured,
+                // The running server's answer (this page renders per request):
+                // where codes can't reach a new address, the change isn't offered.
+                canChangeEmail: getSignInOptions().email,
+              }}
+            />
 
-        <SignInMethodsSection
-          email={session.user.email}
-          linkable={linkableProviders(accounts, configuredSocialProviders())}
-          methods={toSignInMethods(
-            accounts,
-            formatDate,
-            unlinkBlockMessages(
-              await getAppTranslations("settingsActions.account.unlinkBlocked"),
-            ),
-          )}
-          outcome={linkOutcome(params)}
-        />
+            <SignInMethodsSection
+              email={session.user.email}
+              linkable={linkableProviders(
+                accounts,
+                configuredSocialProviders(),
+              )}
+              methods={toSignInMethods(
+                accounts,
+                formatDate,
+                unlinkBlockMessages(
+                  await getAppTranslations(
+                    "settingsActions.account.unlinkBlocked",
+                  ),
+                ),
+              )}
+              outcome={linkOutcome(params)}
+            />
 
-        {/* Sent here by a workspace that requires two-step verification:
+            {/* Sent here by a workspace that requires two-step verification:
             just above the section, where its link lands. */}
-        <WorkspaceTwoFactorNotice next={first(params.next)} userId={userId} />
+            <WorkspaceTwoFactorNotice
+              next={first(params.next)}
+              userId={userId}
+            />
 
-        <TwoFactorSection email={session.user.email} userId={userId} />
+            <TwoFactorSection email={session.user.email} userId={userId} />
 
-        <SessionsSection sessions={sessions} />
+            <SessionsSection sessions={sessions} />
 
-        {/* Hidden until the community tables exist. */}
-        {communityProfile && (
-          <CommunityProfileSection profile={communityProfile} />
-        )}
+            {/* Hidden until the community tables exist. */}
+            {communityProfile && (
+              <CommunityProfileSection profile={communityProfile} />
+            )}
 
-        <DataExportSection />
+            <DataExportSection />
 
-        <DangerZoneSection
-          summary={describeDeletionPlan(
-            planAccountDeletion(facts),
-            await getAppTranslations("app.settings.account.deletion"),
-            locale,
-          )}
-        />
+            <DangerZoneSection
+              summary={describeDeletionPlan(
+                planAccountDeletion(facts),
+                await getAppTranslations("app.settings.account.deletion"),
+                locale,
+              )}
+            />
+          </div>
+          <AccountToc label={t("onThisPage")} sections={toc} />
+        </div>
       </div>
     </ConfirmIdentityProvider>
   );

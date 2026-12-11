@@ -1,13 +1,15 @@
 "use client";
 
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { Card } from "@repo/design-system/components/ui/card";
 import { cn } from "@repo/design-system/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "facehash";
 import { Heart } from "iconsax-reactjs";
-import { SpotlightCard } from "@/components/fx";
-import { PRESSABLE } from "@/components/mockups/motion";
-import { ThemePreview } from "@/components/theme-preview";
+import {
+  CARD_ART,
+  CARD_FRAME,
+  CARD_LINE,
+  CARD_TEXT,
+} from "@/components/community/card-layout";
+import { ThemeSwatch } from "@/components/community/theme-swatch";
 import { useToggleLike } from "@/lib/hooks/themes";
 import { useSessionGuard } from "@/lib/hooks/use-gaurds";
 import { usePostLoginAction } from "@/lib/hooks/use-post-login-action";
@@ -58,89 +60,72 @@ export function CommunityThemeCard({
     { day: "numeric", month: "short" },
   );
 
+  // The community's card (components/community/item-card.tsx): a cell, the
+  // theme's swatch on the grey stage, its name and likes, then its author.
+  // The whole cell opens the preview; the like button sits above it.
   return (
-    <SpotlightCard
-      aria-label={`Preview ${theme.name}`}
-      as={Card}
-      className={cn(
-        "group h-full cursor-pointer gap-0 overflow-hidden py-0 shadow-xs outline-none hover:border-foreground/15 focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        PRESSABLE,
-      )}
-      onClick={() => onPreview(theme)}
-      onKeyDown={(e: React.KeyboardEvent) => {
-        if (e.target !== e.currentTarget) return;
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onPreview(theme);
-        }
-      }}
-      // The card holds the like <button>, which a <button> wrapper can't nest.
-      role="button"
-      tabIndex={0}
-    >
-      <div className="relative h-44 w-full overflow-hidden border-b">
-        <ThemePreview
-          className="transition-transform duration-300 group-hover:scale-[1.02]"
-          name={theme.name}
-          styles={theme.styles}
-        />
+    <div className={CARD_FRAME}>
+      <button
+        aria-label={`Preview ${theme.name}`}
+        className="absolute inset-0 z-10 cursor-pointer outline-none"
+        onClick={() => onPreview(theme)}
+        type="button"
+      />
+      <div className={CARD_ART} data-stage="">
+        <ThemeSwatch style={theme.styles} />
         {theme.tags.length > 0 && (
-          <div className="pointer-events-none absolute top-2 inset-s-2 flex items-center gap-1">
+          <div className="pointer-events-none absolute top-2.5 inset-s-2.5 z-[3] flex items-center gap-1">
             {theme.tags.slice(0, 2).map((tag) => (
-              <Badge
-                className="border-0 bg-background/85 px-1.5 py-0 text-[10px] text-foreground shadow-sm backdrop-blur-sm"
-                key={tag}
-              >
+              <span className="qx-cm-tag" key={tag}>
                 {tag}
-              </Badge>
+              </span>
             ))}
             {theme.tags.length > 2 && (
-              <Badge className="border-0 bg-background/85 px-1.5 py-0 text-[10px] text-foreground shadow-sm backdrop-blur-sm">
-                +{theme.tags.length - 2}
-              </Badge>
+              <span className="qx-cm-tag">+{theme.tags.length - 2}</span>
             )}
           </div>
         )}
       </div>
-
-      <div className="flex items-center justify-between gap-2 py-2.5 pe-2.5 ps-4">
-        <div className="flex min-w-0 items-center gap-2">
-          <Avatar className="size-5 shrink-0">
-            <AvatarImage
-              alt={theme.author.name}
-              src={theme.author.image}
-              referrerPolicy="no-referrer"
+      <div className={cn(CARD_TEXT, "pointer-events-none relative z-20")}>
+        <div className={CARD_LINE}>
+          <span className="min-w-0 truncate text-sm font-medium">
+            {theme.name}
+          </span>
+          <button
+            aria-label={theme.isLikedByMe ? "Unlike theme" : "Like theme"}
+            aria-pressed={theme.isLikedByMe}
+            className={cn(
+              "pointer-events-auto relative -my-1 flex h-7 min-w-7 shrink-0 items-center justify-center gap-1 px-1.5 text-xs tabular-nums transition-colors outline-none hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+              theme.isLikedByMe ? "text-foreground" : "text-muted-foreground",
+            )}
+            onClick={handleLike}
+            type="button"
+          >
+            <Heart
+              aria-hidden
+              className="size-4"
+              variant={theme.isLikedByMe ? "Bold" : "Linear"}
             />
-            <AvatarFallback className="text-[9px]">
-              {authorInitials}
-            </AvatarFallback>
-          </Avatar>
-          <span className="truncate text-xs font-medium">
-            {theme.author.name}
-          </span>
-          <span className="shrink-0 text-xs text-muted-foreground">
-            {publishedDate}
-          </span>
+            {theme.likeCount > 0 && <span>{theme.likeCount}</span>}
+          </button>
         </div>
-        <button
-          aria-label={theme.isLikedByMe ? "Unlike theme" : "Like theme"}
-          aria-pressed={theme.isLikedByMe}
-          className={cn(
-            "flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium tabular-nums transition-colors",
-            theme.isLikedByMe
-              ? "bg-rose-500/10 text-rose-600 dark:text-rose-400"
-              : "text-muted-foreground hover:bg-accent hover:text-foreground",
-          )}
-          onClick={handleLike}
-          type="button"
-        >
-          <Heart
-            className="size-3.5"
-            variant={theme.isLikedByMe ? "Bold" : "Linear"}
-          />
-          {theme.likeCount > 0 && <span>{theme.likeCount}</span>}
-        </button>
+        <div className={cn(CARD_LINE, "text-xs text-muted-foreground")}>
+          <span className="flex min-w-0 items-center gap-2">
+            <Avatar className="size-5 shrink-0">
+              <AvatarImage
+                alt={theme.author.name}
+                referrerPolicy="no-referrer"
+                src={theme.author.image}
+              />
+              <AvatarFallback className="text-[9px]">
+                {authorInitials}
+              </AvatarFallback>
+            </Avatar>
+            <span className="truncate">{theme.author.name}</span>
+          </span>
+          <span className="shrink-0">{publishedDate}</span>
+        </div>
       </div>
-    </SpotlightCard>
+    </div>
   );
 }

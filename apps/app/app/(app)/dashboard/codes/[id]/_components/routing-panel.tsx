@@ -22,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@repo/design-system/components/ui/select";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { cn } from "@repo/design-system/lib/utils";
 import {
@@ -41,7 +40,6 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import {
   type ReactNode,
-  Suspense,
   use,
   useEffect,
   useId,
@@ -57,6 +55,7 @@ import {
   testCodeRouting,
 } from "@/actions/code-marketing";
 import { PageSection } from "@/components/app-shell/page-section";
+import { Skeleton, SkeletonSuspense } from "@/components/clean/skeleton";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { HintId } from "@/lib/help/hints";
@@ -129,16 +128,46 @@ export function PanelCard({
   );
 }
 
-/** PanelCard's shape while an option's settings load. */
-export function PanelFallback() {
+/**
+ * PanelCard itself as a sample, for the skeletons below: the panel's own
+ * title (or a typical one), a one-line description and a block where its
+ * fields come. Never shown, only measured.
+ */
+function PanelSample({ title }: { title?: string }) {
   return (
-    <div className="space-y-4">
-      <div className="space-y-2 border-b pb-3">
-        <Skeleton className="h-5 w-40" />
-        <Skeleton className="h-4 w-72 max-w-full" />
-      </div>
-      <Skeleton className="h-20 w-full" />
-    </div>
+    <PanelCard
+      description="Send scanners to a different link by device, country or time."
+      title={title ?? "Smart routing"}
+    >
+      <div className="h-20" skullet-block="" />
+    </PanelCard>
+  );
+}
+
+/** PanelCard's shape, drawn as bars, while an option's settings load. */
+export function PanelFallback({ title }: { title?: string }) {
+  return (
+    <Skeleton loading>
+      <PanelSample title={title} />
+    </Skeleton>
+  );
+}
+
+/**
+ * A panel that reads the settings promise: its shape (PanelFallback's) until
+ * they're read, then the panel crossfading in over it.
+ */
+export function PanelSuspense({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <SkeletonSuspense skeleton={<PanelSample title={title} />}>
+      {children}
+    </SkeletonSuspense>
   );
 }
 
@@ -197,7 +226,7 @@ export function MarketingSettingsGate({
       </PanelCard>
     );
   }
-  if (!isClient) return <PanelFallback />;
+  if (!isClient) return <PanelFallback title={title} />;
   return children(result.data);
 }
 
@@ -1567,7 +1596,7 @@ function RuleTester({ codeId, rules }: { codeId: string; rules: DraftRule[] }) {
                 {result.trace.map((step, index) => (
                   <li className="flex items-center gap-1.5" key={step.ruleId}>
                     {step.matched ? (
-                      <CheckCircle2 className="size-3.5 text-emerald-600" />
+                      <CheckCircle2 className="size-3.5 text-(--hc-ok)" />
                     ) : (
                       <CircleSlash className="size-3.5" />
                     )}
@@ -1820,12 +1849,12 @@ export function RoutingPanel({
 }) {
   const t = useTranslations("app.dashboard.codes.routingPanel");
   return (
-    <Suspense fallback={<PanelFallback />}>
+    <PanelSuspense title={t("smartRouting")}>
       <MarketingSettingsGate settings={settings} title={t("smartRouting")}>
         {(data) => (
           <RoutingEditor initial={data} plan={plan} startWith={startWith} />
         )}
       </MarketingSettingsGate>
-    </Suspense>
+    </PanelSuspense>
   );
 }

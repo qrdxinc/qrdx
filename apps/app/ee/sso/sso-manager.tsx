@@ -19,7 +19,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Dialog,
@@ -38,15 +37,13 @@ import {
   TabsTrigger,
 } from "@repo/design-system/components/ui/tabs";
 import { Textarea } from "@repo/design-system/components/ui/textarea";
-import {
-  TickCircle as CheckCircle2,
-  Clock,
-  Edit2,
-  Refresh2 as RefreshCw,
-  Trash as Trash2,
-} from "iconsax-reactjs";
+import { Edit2, Refresh2 as RefreshCw, Trash as Trash2 } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
+import {
+  SettingsNotice,
+  StatusMark,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { RoleSelect } from "@/app/(app)/dashboard/team/_components/role-select";
 import { PageSection } from "@/components/app-shell/page-section";
 import {
@@ -248,6 +245,7 @@ function SetupCard({
 
   return (
     <PageSection
+      className="qs-row"
       description="Create an app for QRdx in your identity provider with the values below, then fill in what it gives you."
       id="set-up-sso"
       title="Set up single sign-on"
@@ -404,15 +402,9 @@ function SetupCard({
 
 function StatusBadge({ verified }: { verified: boolean }) {
   return verified ? (
-    <Badge variant="secondary">
-      <CheckCircle2 />
-      Verified
-    </Badge>
+    <StatusMark tone="ok">Verified</StatusMark>
   ) : (
-    <Badge variant="outline">
-      <Clock />
-      Waiting for DNS
-    </Badge>
+    <StatusMark tone="warn">Waiting for DNS</StatusMark>
   );
 }
 
@@ -578,6 +570,7 @@ function ConnectionCard({
   return (
     // One connection: a labelled section, its buttons on the right, no card.
     <PageSection
+      className="qs-row"
       action={
         canManage && (
           <div className="flex shrink-0 gap-1">
@@ -724,6 +717,7 @@ function VerifyCard({
 
   return (
     <PageSection
+      className="qs-row"
       action={
         <Button
           className="max-sm:h-10"
@@ -808,6 +802,7 @@ function RequireSsoCard({
 
   return (
     <PageSection
+      className="qs-row"
       description={
         <>Make your identity provider the only way in for people at {domain}.</>
       }
@@ -838,11 +833,7 @@ function RequireSsoCard({
             }}
           />
         </div>
-        {blocked && (
-          <p className="text-muted-foreground rounded-md border p-3 text-sm text-pretty">
-            {blocked}
-          </p>
-        )}
+        {blocked && <SettingsNotice tone="info">{blocked}</SettingsNotice>}
       </div>
 
       <AlertDialog onOpenChange={setAsking} open={asking}>
@@ -904,6 +895,7 @@ function JoinRoleCard({
 
   return (
     <PageSection
+      className="qs-row"
       description="The first time someone signs in with SSO, they join this workspace with this role. You can change anyone's role later in Team."
       id="new-members"
       title="New members"
@@ -941,63 +933,56 @@ export function SsoManager({ overview }: { overview: SsoOverview }) {
   if (!connection) {
     if (!canManage) {
       return (
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
+        <SettingsNotice tone="info">
           Single sign-on isn't set up for this workspace.
-        </p>
+        </SettingsNotice>
       );
     }
     return (
       <ConfirmIdentityProvider>
-        <div className="space-y-6">
-          <SetupCard draft={draft} report={report} />
-        </div>
+        <SetupCard draft={draft} report={report} />
       </ConfirmIdentityProvider>
     );
   }
 
   return (
+    // The page's stack holds these sections directly: each on its hairline.
     <ConfirmIdentityProvider>
-      <div className="space-y-6">
-        <ConnectionCard
-          allowed={allowed}
-          canManage={canManage}
+      <ConnectionCard
+        allowed={allowed}
+        canManage={canManage}
+        connection={connection}
+        licensed={licensed}
+        report={report}
+        required={requirement.on}
+      />
+      {canManage && allowed && !connection.verified && (
+        <VerifyCard connection={connection} report={report} />
+      )}
+      {canManage && allowed && connection.verified && (
+        <RequireSsoCard
           connection={connection}
-          licensed={licensed}
           report={report}
-          required={requirement.on}
+          requirement={requirement}
         />
-        {canManage && allowed && !connection.verified && (
-          <VerifyCard connection={connection} report={report} />
-        )}
-        {canManage && allowed && connection.verified && (
-          <RequireSsoCard
-            connection={connection}
-            report={report}
-            requirement={requirement}
-          />
-        )}
-        {canManage && (
-          <PageSection
-            description={
-              connection.protocol === "oidc"
-                ? "Your QRdx app there must allow this redirect URI."
-                : 'Your QRdx app there must use these values. Send the email address as the NameID or as an "email" attribute.'
-            }
-            id="identity-provider"
-            title="In your identity provider"
-          >
-            <div>
-              <IdpValues
-                protocol={connection.protocol}
-                urls={connection.urls}
-              />
-            </div>
-          </PageSection>
-        )}
-        {canManage && allowed && (
-          <JoinRoleCard report={report} role={joinRole} />
-        )}
-      </div>
+      )}
+      {canManage && (
+        <PageSection
+          className="qs-row"
+          description={
+            connection.protocol === "oidc"
+              ? "Your QRdx app there must allow this redirect URI."
+              : 'Your QRdx app there must use these values. Send the email address as the NameID or as an "email" attribute.'
+          }
+          id="identity-provider"
+          title="In your identity provider"
+        >
+          <div>
+            <IdpValues protocol={connection.protocol} urls={connection.urls} />
+          </div>
+        </PageSection>
+      )}
+      {canManage && allowed && <JoinRoleCard report={report} role={joinRole} />}
     </ConfirmIdentityProvider>
   );
 }

@@ -17,7 +17,6 @@ import {
 import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import {
   Chart,
   Copy,
@@ -30,6 +29,7 @@ import {
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { toast } from "sonner";
+import { Skeleton } from "@/components/clean/skeleton";
 import { LoadMore } from "@/components/load-more";
 import { apiFetch } from "@/lib/api-fetch";
 import { useCursorList } from "@/lib/hooks/use-cursor-list";
@@ -60,6 +60,27 @@ const ANALYTICS_GROUPS: AnalyticsGroupBy[] = [
 /** Wait this long after the last keystroke before searching. */
 const SEARCH_DELAY_MS = 300;
 const NO_LINKS: CursorPage<DubLink> = { items: [], nextCursor: null };
+
+/**
+ * What the skeletons are measured from while links and analytics load
+ * (never shown): five links with their clicks, and a month's clicks a day
+ * at a time, the eight rows the panel shows.
+ */
+const SAMPLE_LINKS: DubLink[] = Array.from({ length: 5 }, (_, n) => ({
+  id: `sample-${n}`,
+  domain: "dub.sh",
+  key: "spring-menu",
+  url: "https://example.com/menus/spring?utm_source=qr&utm_medium=print",
+  archived: false,
+  clicks: 120 + n,
+  createdAt: "2026-11-01T00:00:00.000Z",
+}));
+const SAMPLE_ANALYTICS: { analytics: AnalyticsResult } = {
+  analytics: Array.from({ length: 8 }, (_, n) => ({
+    start: `2026-11-${String(10 + n)}T00:00:00.000Z`,
+    clicks: 40 + n,
+  })),
+};
 
 function getShortUrl(link: DubLink) {
   return `https://${link.domain}/${link.key}`;
@@ -99,6 +120,7 @@ interface DubManagementProps {
 
 export function DubManagement({ metadata }: DubManagementProps) {
   const t = useTranslations("app.settings.integrations.dubManagement");
+  const tSettings = useTranslations("app.settings");
   const workspaceName = getWorkspaceName(metadata);
   const [search, setSearch] = React.useState("");
   /** The search the list shows: `search` once typing pauses */
@@ -258,7 +280,7 @@ export function DubManagement({ metadata }: DubManagementProps) {
   };
 
   return (
-    <div className="rounded-xl border bg-card p-6 space-y-4">
+    <div className="qs-box space-y-4">
       {/* In the page's language, unlike the browser's own confirm() */}
       <AlertDialog
         onOpenChange={(open) => !open && setArchiving(null)}
@@ -330,123 +352,130 @@ export function DubManagement({ metadata }: DubManagementProps) {
       )}
 
       <div className="space-y-2">
-        {isLoading ? (
-          <>
-            <Skeleton className="h-16 w-full" />
-            <Skeleton className="h-16 w-full" />
-          </>
-        ) : links.length === 0 ? (
-          <div className="rounded-lg border border-dashed p-6 text-center">
-            <p className="text-sm font-medium">{t("noDubLinksFound")}</p>
-            <p className="text-muted-foreground text-xs">
-              {t("createADubBackedQr")}
-            </p>
-          </div>
-        ) : (
-          links.map((link) => (
-            <div
-              key={link.id}
-              className="rounded-lg border p-3 space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-3"
-            >
-              <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm">
-                    {link.domain}/{link.key}
-                  </span>
-                  {link.clicks !== undefined && (
-                    <Badge variant="secondary">
-                      {t("clicksClicks", { clicks: link.clicks })}
-                    </Badge>
-                  )}
-                </div>
-                {editingLinkId === link.id ? (
-                  <Input
-                    type="url"
-                    value={editUrl}
-                    onChange={(event) => setEditUrl(event.target.value)}
-                  />
-                ) : (
-                  <p className="truncate text-muted-foreground text-xs">
-                    {link.url}
-                  </p>
-                )}
+        <Skeleton
+          data={isLoading ? null : links}
+          label={tSettings("loading")}
+          sample={SAMPLE_LINKS}
+        >
+          {(rows) =>
+            rows.length === 0 ? (
+              <div className="rounded-lg border border-dashed p-6 text-center">
+                <p className="text-sm font-medium">{t("noDubLinksFound")}</p>
+                <p className="text-muted-foreground text-xs">
+                  {t("createADubBackedQr")}
+                </p>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {editingLinkId === link.id ? (
-                  <>
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => handleUpdate(link)}
-                      disabled={!editUrl.trim()}
-                    >
-                      {t("save")}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setEditingLinkId(null)}
-                    >
-                      {t("cancel")}
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleCopy(link)}
-                    >
-                      <Copy className="me-1.5 size-3.5" />
-                      {t("copy")}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => window.open(getShortUrl(link), "_blank")}
-                    >
-                      <ExportSquare className="me-1.5 size-3.5" />
-                      {t("open")}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        setEditingLinkId(link.id);
-                        setEditUrl(link.url);
-                      }}
-                    >
-                      <Edit2 className="me-1.5 size-3.5" />
-                      {t("edit")}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => fetchAnalytics(link)}
-                    >
-                      <Chart className="me-1.5 size-3.5" />
-                      {t("analytics")}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setArchiving(link)}
-                    >
-                      <Trash className="me-1.5 size-3.5" />
-                      {t("archive")}
-                    </Button>
-                  </>
-                )}
+            ) : (
+              <div className="space-y-2">
+                {rows.map((link) => (
+                  <div
+                    key={link.id}
+                    className="rounded-lg border p-3 space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-3"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-sm">
+                          {link.domain}/{link.key}
+                        </span>
+                        {link.clicks !== undefined && (
+                          <Badge variant="secondary">
+                            {t("clicksClicks", { clicks: link.clicks })}
+                          </Badge>
+                        )}
+                      </div>
+                      {editingLinkId === link.id ? (
+                        <Input
+                          type="url"
+                          value={editUrl}
+                          onChange={(event) => setEditUrl(event.target.value)}
+                        />
+                      ) : (
+                        <p className="truncate text-muted-foreground text-xs">
+                          {link.url}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {editingLinkId === link.id ? (
+                        <>
+                          <Button
+                            type="button"
+                            size="sm"
+                            onClick={() => handleUpdate(link)}
+                            disabled={!editUrl.trim()}
+                          >
+                            {t("save")}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setEditingLinkId(null)}
+                          >
+                            {t("cancel")}
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleCopy(link)}
+                          >
+                            <Copy className="me-1.5 size-3.5" />
+                            {t("copy")}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() =>
+                              window.open(getShortUrl(link), "_blank")
+                            }
+                          >
+                            <ExportSquare className="me-1.5 size-3.5" />
+                            {t("open")}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setEditingLinkId(link.id);
+                              setEditUrl(link.url);
+                            }}
+                          >
+                            <Edit2 className="me-1.5 size-3.5" />
+                            {t("edit")}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => fetchAnalytics(link)}
+                          >
+                            <Chart className="me-1.5 size-3.5" />
+                            {t("analytics")}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setArchiving(link)}
+                          >
+                            <Trash className="me-1.5 size-3.5" />
+                            {t("archive")}
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
-          ))
-        )}
+            )
+          }
+        </Skeleton>
         {!(isLoading || error) && links.length > 0 && (
           <LoadMore
             count={links.length}
@@ -496,37 +525,43 @@ export function DubManagement({ metadata }: DubManagementProps) {
             </div>
           </div>
 
-          {isAnalyticsLoading ? (
-            <Skeleton className="h-24 w-full" />
-          ) : Array.isArray(analytics) && analytics.length > 0 ? (
-            <div className="space-y-2">
-              {analytics.slice(0, 8).map((item) => {
-                const label = getAnalyticsLabel(item, t);
-                const value = getAnalyticsValue(item);
+          <Skeleton
+            data={isAnalyticsLoading ? null : { analytics }}
+            label={tSettings("loading")}
+            sample={SAMPLE_ANALYTICS}
+          >
+            {({ analytics: result }) =>
+              Array.isArray(result) && result.length > 0 ? (
+                <div className="space-y-2">
+                  {result.slice(0, 8).map((item) => {
+                    const label = getAnalyticsLabel(item, t);
+                    const value = getAnalyticsValue(item);
 
-                return (
-                  <div
-                    key={`${label}-${value}`}
-                    className="flex items-center justify-between rounded-md bg-background px-3 py-2 text-sm"
-                  >
-                    <span className="truncate text-muted-foreground">
-                      {label}
-                    </span>
-                    <span className="font-medium">{value}</span>
-                  </div>
-                );
-              })}
-            </div>
-          ) : typeof analytics === "number" ? (
-            <div className="rounded-md bg-background px-3 py-2 text-sm">
-              {t("totalClicks")}{" "}
-              <span className="font-medium">{analytics}</span>
-            </div>
-          ) : (
-            <p className="text-muted-foreground text-sm">
-              {t("chooseAnAnalyticsViewTo")}
-            </p>
-          )}
+                    return (
+                      <div
+                        key={`${label}-${value}`}
+                        className="flex items-center justify-between rounded-md bg-background px-3 py-2 text-sm"
+                      >
+                        <span className="truncate text-muted-foreground">
+                          {label}
+                        </span>
+                        <span className="font-medium">{value}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : typeof result === "number" ? (
+                <div className="rounded-md bg-background px-3 py-2 text-sm">
+                  {t("totalClicks")}{" "}
+                  <span className="font-medium">{result}</span>
+                </div>
+              ) : (
+                <p className="text-muted-foreground text-sm">
+                  {t("chooseAnAnalyticsViewTo")}
+                </p>
+              )
+            }
+          </Skeleton>
         </div>
       )}
     </div>

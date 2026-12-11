@@ -60,22 +60,22 @@ export function DataExportSection() {
     >
       <SettingsRow
         description={t("upTo3DownloadsAn")}
+        end
         label={t("downloadMyData")}
       >
-        <div className="space-y-3">
-          <p className="text-muted-foreground text-sm text-pretty">
-            {t("aZipOfYourProfile")}
-          </p>
-          <Button disabled={preparing} onClick={download} variant="outline">
-            {preparing ? (
-              <ModuleOrbit aria-hidden />
-            ) : (
-              <DocumentDownload aria-hidden />
-            )}
-            {preparing ? t("preparingYourData") : t("downloadMyData")}
-          </Button>
-        </div>
+        <Button disabled={preparing} onClick={download} variant="outline">
+          {preparing ? (
+            <ModuleOrbit aria-hidden />
+          ) : (
+            <DocumentDownload aria-hidden />
+          )}
+          {preparing ? t("preparingYourData") : t("downloadMyData")}
+        </Button>
       </SettingsRow>
+      {/* What the ZIP holds: under the row, the panel's full width. */}
+      <p className="qs-help text-muted-foreground py-4 text-sm text-pretty">
+        {t("aZipOfYourProfile")}
+      </p>
     </SettingsSection>
   );
 }

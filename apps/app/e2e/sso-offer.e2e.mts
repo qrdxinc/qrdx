@@ -286,7 +286,7 @@ async function openPanel({ dialog = false } = {}) {
   await dismissCookieBanner();
 }
 
-/** Types `email` and clicks "Email me a code". */
+/** Types `email` and clicks "Continue" (the email step). */
 async function submitEmail(email: string) {
   await evaluate((e: string) => {
     window.__e2e.setValue(
@@ -296,7 +296,7 @@ async function submitEmail(email: string) {
   }, email);
   await evaluate(() =>
     window.__e2e.click(
-      window.__e2e.byRole("button", "Email me a code", {
+      window.__e2e.byRole("button", "Continue", {
         exact: true,
       }) as HTMLElement,
     ),

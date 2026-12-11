@@ -17,7 +17,6 @@ import {
 } from "@repo/design-system/components/ui/dialog";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { ExportSquare, Refresh2 } from "iconsax-reactjs";
 import { useEffect, useId, useState, useTransition } from "react";
@@ -27,10 +26,19 @@ import {
   setPublicStatsShareAction,
 } from "@/actions/public-stats";
 import { useAvailability } from "@/components/availability-provider";
+import { Skeleton } from "@/components/clean/skeleton";
 import { CopyButton } from "@/components/copy-button";
 // Client branding (agency tools, ee/client-portal, QRdx commercial licence)
 import { StatsBrandingSection } from "@/ee/client-portal/stats-branding-section";
 import type { PublicStatsShare } from "@/lib/public-stats-shared";
+
+/** A share as most codes have it (off), for the skeleton while it loads. */
+const SAMPLE_SHARE: PublicStatsShare = {
+  available: true,
+  canManage: true,
+  url: null,
+  since: null,
+};
 
 export function ShareStatsDialog({
   code,
@@ -42,6 +50,7 @@ export function ShareStatsDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const t = useTranslations("app.dashboard.codes.shareStatsDialog");
+  const tLoading = useTranslations("app.dashboard.loading");
   const id = useId();
   // Client branding only exists on servers with the licence key.
   const clientBranding = useAvailability().has("clientPortal");
@@ -112,7 +121,6 @@ export function ShareStatsDialog({
     });
   };
 
-  const on = Boolean(share?.url);
   const name = code.title?.trim() || code.shortLink;
 
   return (
@@ -125,71 +133,82 @@ export function ShareStatsDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {share === null && !error ? (
-          <div className="space-y-3">
-            <Skeleton className="h-9 w-full" />
-            <Skeleton className="h-9 w-full" />
-          </div>
-        ) : share && !share.available ? (
-          <p className="bg-muted/50 text-muted-foreground rounded-md p-3 text-sm">
-            {t("sharingAnalyticsIsntAvailableOn")}
-          </p>
-        ) : share ? (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-4 rounded-lg border p-3">
-              <div className="space-y-0.5">
-                <Label htmlFor={`${id}-on`}>{t("publicAnalyticsPage")}</Label>
-                <p className="text-muted-foreground text-xs">
-                  {share.canManage
-                    ? t("turnItOffAnyTime")
-                    : t("onlyOwnersAndEditorsCan")}
+        {/* While the share loads: sharing as most codes have it (off), drawn as bars. */}
+        {(share || !error) && (
+          <Skeleton
+            data={share}
+            label={tLoading("loading")}
+            sample={SAMPLE_SHARE}
+          >
+            {(current) =>
+              !current.available ? (
+                <p className="bg-muted/50 text-muted-foreground rounded-md p-3 text-sm">
+                  {t("sharingAnalyticsIsntAvailableOn")}
                 </p>
-              </div>
-              <Switch
-                checked={on}
-                disabled={isPending || !share.canManage}
-                id={`${id}-on`}
-                onCheckedChange={toggle}
-              />
-            </div>
-            {share.url && (
-              <div className="space-y-1.5">
-                <Label htmlFor={`${id}-link`}>{t("link")}</Label>
-                <div className="flex items-center gap-1">
-                  <Input
-                    className="font-mono text-xs"
-                    id={`${id}-link`}
-                    onFocus={(event) => event.currentTarget.select()}
-                    readOnly
-                    value={share.url}
-                  />
-                  <CopyButton
-                    className="size-9 shrink-0 [&>svg]:size-4"
-                    successMessage={{ title: t("linkCopied") }}
-                    textToCopy={share.url}
-                  />
-                  <Button asChild size="icon" variant="ghost">
-                    <a
-                      aria-label={t("openTheAnalyticsPage")}
-                      href={share.url}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      <ExportSquare />
-                    </a>
-                  </Button>
+              ) : (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-4 rounded-lg border p-3">
+                    <div className="space-y-0.5">
+                      <Label htmlFor={`${id}-on`}>
+                        {t("publicAnalyticsPage")}
+                      </Label>
+                      <p className="text-muted-foreground text-xs">
+                        {current.canManage
+                          ? t("turnItOffAnyTime")
+                          : t("onlyOwnersAndEditorsCan")}
+                      </p>
+                    </div>
+                    <Switch
+                      checked={Boolean(current.url)}
+                      disabled={isPending || !current.canManage}
+                      id={`${id}-on`}
+                      onCheckedChange={toggle}
+                    />
+                  </div>
+                  {current.url && (
+                    <div className="space-y-1.5">
+                      <Label htmlFor={`${id}-link`}>{t("link")}</Label>
+                      <div className="flex items-center gap-1">
+                        <Input
+                          className="font-mono text-xs"
+                          id={`${id}-link`}
+                          onFocus={(event) => event.currentTarget.select()}
+                          readOnly
+                          value={current.url}
+                        />
+                        <CopyButton
+                          className="size-9 shrink-0 [&>svg]:size-4"
+                          successMessage={{ title: t("linkCopied") }}
+                          textToCopy={current.url}
+                        />
+                        <Button asChild size="icon" variant="ghost">
+                          <a
+                            aria-label={t("openTheAnalyticsPage")}
+                            href={current.url}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <ExportSquare />
+                          </a>
+                        </Button>
+                      </div>
+                      <p className="text-muted-foreground text-xs">
+                        {t("searchEnginesDontIndexIt")}
+                      </p>
+                    </div>
+                  )}
+                  {/* Client branding (agency tools): once the page is on. */}
+                  {current.url && clientBranding && (
+                    <StatsBrandingSection
+                      codeId={code.id}
+                      onShareChange={setShare}
+                    />
+                  )}
                 </div>
-                <p className="text-muted-foreground text-xs">
-                  {t("searchEnginesDontIndexIt")}
-                </p>
-              </div>
-            )}
-            {/* Client branding (agency tools): once the page is on. */}
-            {share.url && clientBranding && (
-              <StatsBrandingSection codeId={code.id} onShareChange={setShare} />
-            )}
-          </div>
-        ) : null}
+              )
+            }
+          </Skeleton>
+        )}
 
         {error && (
           <p className="text-destructive text-sm" role="alert">

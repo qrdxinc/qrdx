@@ -36,6 +36,13 @@ import { pendingReferralCode } from "@/lib/affiliates/referral-client";
 import { encodeLandingHeader, signUpLanding } from "@/lib/analytics/landing";
 import type { Translator } from "@/lib/i18n/translator";
 import { pendingInviteCode } from "@/lib/invites/invite-client";
+import { stepAfterEmail } from "./after-email";
+import {
+  askPasskeyFor,
+  type OtherWayButton,
+  PasskeyAfterEmail,
+  type PasskeyView,
+} from "./passkey-after-email";
 import type { SecondStep } from "./second-step";
 import { TwoFactorChallenge } from "./two-factor-challenge";
 
@@ -46,11 +53,55 @@ const CODE_LIFETIME_MS = 5 * 60_000;
 const RESEND_COOLDOWN_MS = 30_000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DIGITS_ONLY = "^\\d+$";
-// How long the email step waits to hear whether to offer SSO before it just
-// sends the code (a code always works).
+// How long the email step waits to hear whether to offer SSO, or whether
+// the account has a passkey, before it just sends the code (a code always
+// works).
 const SSO_CHECK_TIMEOUT_MS = 4000;
+const PASSKEY_CHECK_TIMEOUT_MS = 4000;
 
 const NO_SSO: SsoSignInOffer = { sso: false };
+
+/** The account's passkey options, when it has a passkey that works here. */
+type PasskeyFor = { email: string; options: Record<string, unknown> };
+
+/**
+ * Whether the address's account has a passkey here, with the options for
+ * its prompt. Null when it hasn't, or when the check fails or is slow (over
+ * the limit, say), so it never stands between someone and their code.
+ */
+async function passkeyOfferedFor(address: string): Promise<PasskeyFor | null> {
+  let timer: number | undefined;
+  try {
+    const answer = await Promise.race([
+      askPasskeyFor(address),
+      new Promise<null>((resolve) => {
+        timer = window.setTimeout(
+          () => resolve(null),
+          PASSKEY_CHECK_TIMEOUT_MS,
+        );
+      }),
+    ]);
+    if (answer === null) {
+      console.warn("The passkey check took too long; sending a code instead.");
+      return null;
+    }
+    if (answer.error) {
+      console.warn(
+        "The passkey check failed; sending a code instead:",
+        answer.error.status,
+      );
+      return null;
+    }
+    return answer.data.passkey
+      ? { email: address, options: answer.data.options }
+      : null;
+  } catch (err) {
+    console.error("The passkey check failed; sending a code instead:", err);
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
 
 /**
  * Whether the address's domain signs in with SSO, and requires it
@@ -153,6 +204,26 @@ interface EmailCodeSignInProps {
    * `required` when its domain requires SSO.
    */
   onSsoOfferChange?: (email: string | null, required: boolean) => void;
+  /**
+   * Passkeys work here (this deployment, this browser, this origin): after
+   * the email, an account with a passkey is asked for it instead of a code.
+   */
+  passkeys?: boolean;
+  /** This site can email a code (else only a passkey follows the email). */
+  emailCodes?: boolean;
+  /**
+   * The button says "Continue": the email can lead to SSO or a passkey on
+   * this deployment. Decided from what the server offers, so the server
+   * render and the browser agree (whether this browser can use a passkey is
+   * only known after mounting).
+   */
+  continueLabel?: boolean;
+  /** Google and GitHub, for the passkey step's "Try another way". */
+  otherWays?: OtherWayButton[];
+  /** The passkey step's address and part on screen, or null when it isn't showing. */
+  onPasskeyStepChange?: (
+    step: { email: string; view: PasskeyView } | null,
+  ) => void;
 }
 
 /**
@@ -172,6 +243,11 @@ export function EmailCodeSignIn({
   onSecondStepChange,
   sso = null,
   onSsoOfferChange,
+  passkeys = false,
+  emailCodes = true,
+  continueLabel = false,
+  otherWays = [],
+  onPasskeyStepChange,
 }: EmailCodeSignInProps) {
   const t = useTranslations("auth.emailCodeSignIn");
   const tErrors = useTranslations("auth.signInErrors");
@@ -202,6 +278,8 @@ export function EmailCodeSignIn({
     required: boolean;
     refused: boolean;
   }>({ required: false, refused: false });
+  // The address's account has a passkey here: its step, while it shows.
+  const [passkeyFor, setPasskeyFor] = useState<PasskeyFor | null>(null);
 
   const secondsLeft = Math.max(0, Math.ceil((resendAt - now) / 1000));
 
@@ -215,8 +293,9 @@ export function EmailCodeSignIn({
     return () => window.clearInterval(timer);
   }, [resendAt]);
 
-  // Back from the code or SSO step: put the cursor in the email field again.
-  const onEmailStep = !(sentTo || ssoFor);
+  // Back from the code, SSO or passkey step: put the cursor in the email
+  // field again.
+  const onEmailStep = !(sentTo || ssoFor || passkeyFor);
   const wasOtherStep = useRef(false);
   useEffect(() => {
     if (!onEmailStep) {
@@ -234,6 +313,11 @@ export function EmailCodeSignIn({
     setSsoFor(address);
     setSsoRequired({ required, refused });
     onSsoOfferChange?.(address, address !== null && required);
+  };
+
+  const showPasskeyStep = (step: PasskeyFor | null) => {
+    setPasskeyFor(step);
+    if (!step) onPasskeyStepChange?.(null);
   };
 
   const requestCode = async (address: string, resend: boolean) => {
@@ -268,6 +352,7 @@ export function EmailCodeSignIn({
         setNotice(t("newCodeSent"));
       } else {
         showSsoOffer(null);
+        showPasskeyStep(null);
         onSentToChange(address);
       }
     } catch (err) {
@@ -278,21 +363,37 @@ export function EmailCodeSignIn({
     }
   };
 
-  // Where SSO runs, ask first: no code is emailed to someone who'll sign in
-  // with SSO anyway, unless they choose it.
+  // Where SSO runs, and where passkeys work, ask first (at once): no code is
+  // emailed to someone who'll sign in with SSO or their passkey anyway,
+  // unless they choose it (after-email.ts).
   const submitEmail = async (address: string) => {
-    if (sso) {
+    if (sso || passkeys) {
       setSending(true);
       setError(null);
       setNotice(null);
-      const offer = await ssoOfferedFor(address);
-      if (offer.sso) {
+    }
+    const [offer, passkey] = await Promise.all([
+      sso ? ssoOfferedFor(address) : NO_SSO,
+      passkeys ? passkeyOfferedFor(address) : null,
+    ]);
+    switch (
+      stepAfterEmail({ sso: offer.sso, passkey: Boolean(passkey), emailCodes })
+    ) {
+      case "sso":
         setSending(false);
         showSsoOffer(address, { required: offer.required === true });
         return;
-      }
+      case "passkey":
+        setSending(false);
+        showPasskeyStep(passkey);
+        return;
+      case "none":
+        setSending(false);
+        setError(t("emailSignInIsntSet"));
+        return;
+      case "code":
+        await requestCode(address, false);
     }
-    await requestCode(address, false);
   };
 
   const handleEmailSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -382,6 +483,7 @@ export function EmailCodeSignIn({
     setError(null);
     setNotice(null);
     setCodeDead(false);
+    showPasskeyStep(null);
     onSentToChange(null);
   };
 
@@ -478,6 +580,29 @@ export function EmailCodeSignIn({
     );
   }
 
+  if (passkeyFor) {
+    // Captured now: closing the dialog clears the caller's callback URL.
+    const target = redirectTo;
+    return (
+      <PasskeyAfterEmail
+        disabled={disabled}
+        email={passkeyFor.email}
+        error={error}
+        onChangeEmail={changeEmail}
+        onEmailCode={
+          emailCodes ? () => void requestCode(passkeyFor.email, false) : null
+        }
+        onSignedIn={() => finish(target)}
+        onViewChange={(view) =>
+          onPasskeyStepChange?.({ email: passkeyFor.email, view })
+        }
+        options={passkeyFor.options}
+        otherWays={otherWays}
+        sendingCode={sending}
+      />
+    );
+  }
+
   if (ssoFor && sso) {
     return (
       <SsoOffer
@@ -533,8 +658,15 @@ export function EmailCodeSignIn({
           type="submit"
           variant="outline"
         >
-          <Sms className="size-5" />
-          <span className="font-medium">{t("emailMeACode")}</span>
+          {/* "Continue" where the email can lead to SSO or a passkey; otherwise it's always a code. */}
+          {continueLabel ? (
+            <span className="font-medium">{t("continue")}</span>
+          ) : (
+            <>
+              <Sms className="size-5" />
+              <span className="font-medium">{t("emailMeACode")}</span>
+            </>
+          )}
           {sending && <ModuleOrbit aria-hidden className="size-4" />}
         </Button>
         {lastUsed && (

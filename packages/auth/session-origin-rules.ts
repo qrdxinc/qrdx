@@ -104,6 +104,7 @@ export const HELD_SESSION_OPEN_PATHS: readonly string[] = [
   "/email-otp/send-verification-otp",
   "/callback/:id",
   "/passkey/generate-authenticate-options",
+  "/sign-in/passkey-options",
   "/passkey/verify-authentication",
   "/sign-in/sso",
   "/sso/callback",

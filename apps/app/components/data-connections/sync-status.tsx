@@ -10,6 +10,25 @@ import type { Translator } from "@/lib/i18n/translator";
 
 type SyncStatusTranslator = Translator<"editor.connections.syncStatus">;
 
+/**
+ * A sync that's on and working, for the panels' skeletons to be measured
+ * from while their settings load (never shown).
+ */
+export const SAMPLE_SYNC_STATE: SyncState = {
+  enabled: true,
+  organizationId: null,
+  cursor: null,
+  attempts: 0,
+  nextAttemptAt: null,
+  leaseUntil: null,
+  status: "ok",
+  lastError: null,
+  lastAttemptAt: "2026-12-01T09:30:00.000Z",
+  lastSuccessAt: "2026-12-01T09:30:00.000Z",
+  delivered: 128,
+  skipped: 3,
+};
+
 /** "4 minutes ago" / "in 3 minutes", in `locale` */
 export function timeFrom(
   iso: string | null,
@@ -68,12 +87,13 @@ function statusLabel(
   return t(`status.${status}`);
 }
 
+// The status square's colour: the clean look's status tokens (styles/clean.css).
 const DOTS: Record<SyncState["status"], string> = {
-  idle: "bg-muted-foreground/50",
-  ok: "bg-emerald-500",
-  retrying: "bg-amber-500",
-  failed: "bg-destructive",
-  paused: "bg-muted-foreground/40",
+  idle: "bg-[var(--hc-dim)]",
+  ok: "bg-[var(--hc-ok)]",
+  retrying: "bg-[var(--hc-warn)]",
+  failed: "bg-[var(--hc-bad)]",
+  paused: "bg-[var(--hc-dim)]",
 };
 
 interface SyncStatusProps {
@@ -102,7 +122,7 @@ export function SyncStatus({
         <p className="flex items-center gap-2 text-sm font-medium">
           <span
             aria-hidden
-            className={cn("size-2 rounded-full", DOTS[status])}
+            className={cn("size-[7px] shrink-0", DOTS[status])}
           />
           {statusLabel(status, state.attempts, t)}
         </p>

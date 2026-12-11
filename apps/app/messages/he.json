@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "רקע (נדרש ללבן)",
         "plate": "רקע",
         "n1Brand": "מותג 1",
-        "valueBrands": "{value} מותגים"
+        "valueBrands": "{value} מותגים",
+        "loadingBrandLogos": "טוען לוגואים של מותגים…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "טעינת עוד",
         "searchDriveFilesAndFolders": "חיפוש קבצים ותיקיות ב-Drive",
         "failedToConnectGoogleDrive": "החיבור ל-Google Drive נכשל",
-        "couldntLoadFiles": "לא ניתן לטעון את הקבצים שלך מ-Google Drive. נסה שוב."
+        "couldntLoadFiles": "לא ניתן לטעון את הקבצים שלך מ-Google Drive. נסה שוב.",
+        "loadingFiles": "טוען קבצים…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "עיצוב",
       "art": "אמנות",
       "style": "סגנון",
+      "export": "ייצוא",
+      "panes": "חלקי הקוד שלך",
       "downloadYourCode": "הורדת הקוד",
       "steps": {
         "content": "שלב 1 · מה הקוד פותח",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "טוען…",
       "general": {
         "language": {
           "title": "שפה",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "הפרופיל שלך, דרכי הכניסה, המכשירים שבהם אתה מחובר והנתונים שלך.",
-          "profileSecurity": "פרופיל ואבטחה"
+          "profileSecurity": "פרופיל ואבטחה",
+          "onThisPage": "בדף זה"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "ברקוד חדש",
           "new": "חדש",
           "barcode": "ברקוד",
-          "barcodes2": "ברקודים"
+          "barcodes2": "ברקודים",
+          "trash": "פח האשפה"
         },
         "barcodesList": {
           "move": "העברה",
@@ -7287,7 +7294,9 @@
             "addAForm": "הוספת טופס",
             "openThePageEditor": "פתיחת עורך הדף",
             "allForms": "כל הטפסים",
-            "removedForm": "טופס שהוסר"
+            "removedForm": "טופס שהוסר",
+            "answersSentFromTheForms": "תשובות שנשלחו מהטפסים ב\"{title}\".",
+            "answersSentFromThisPage": "תשובות שנשלחו מהטפסים בדף זה."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} תגובות החודש בכל הדפים שלך · תוכנית {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "להשתמש באימייל אחר",
       "emailAddress": "כתובת אימייל",
       "emailMeACode": "לשלוח לי קוד באימייל",
+      "continue": "המשך",
+      "tryAnotherWay": "לנסות דרך אחרת",
       "lastUsed": "בשימוש אחרון",
       "signInCode": "קוד כניסה",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "עזרה ומידע משפטי",
       "twoStepVerification": "אימות דו-שלבי",
       "checkYourEmail": "בדיקת המייל",
+      "signingInAs": "מתחברים בתור <strong>{email}</strong>",
+      "chooseHowToSignIn": "בחירת דרך התחברות",
       "signInWithSso": "כניסה עם SSO",
       "signInToQrdx": "כניסה ל-QRdx",
       "createYourQrdxAccount": "יצירת חשבון QRdx",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "צפייה בנתונים",
       "back": "חזרה",
       "loadingThisCode": "טוען את הקוד…",
+      "loadingPageTypes": "טוען סוגי דפים…",
       "whatDoesItOpen": "מה הוא פותח?",
       "websiteLink": "קישור לאתר",
       "hostedPage": "דף מתארח",

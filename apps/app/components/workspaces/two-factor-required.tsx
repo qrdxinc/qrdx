@@ -7,10 +7,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@repo/design-system/components/ui/card";
+import { cleanFonts } from "@repo/design-system/lib/clean-fonts";
 import { cn } from "@repo/design-system/lib/utils";
 import Link from "next/link";
 import { use } from "react";
-import bar from "@/components/header-bar.module.css";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { workspaceHref } from "@/lib/workspace-paths";
@@ -41,19 +41,19 @@ export function TwoFactorRequiredScreen({
 }) {
   const t = use(getAppTranslations("app.workspaces.twoFactorRequired"));
   return (
-    <div className="flex min-h-svh flex-col">
-      <header className={cn(bar.bar, bar.surface, "relative z-40 border-b")}>
-        <div className="flex h-12 items-center gap-2 px-3 md:px-4">
-          <Link
-            aria-label={t("qrdxDashboard")}
-            className="flex shrink-0 items-center rounded-md p-1"
-            href="/dashboard"
-          >
-            <QrdxLogo className="fill-secondary-foreground size-5" />
-          </Link>
-          <div className="ms-auto flex shrink-0 items-center">
-            <UserProfileDropdown signedIn />
-          </div>
+    // The app's clean look (styles/clean-app.css): its top bar's height and
+    // hairline, the logo's square, the account menu.
+    <div className={cn(cleanFonts, "qx-clean qx-app flex min-h-svh flex-col")}>
+      <header className="qa-top">
+        <Link
+          aria-label={t("qrdxDashboard")}
+          className="qa-logo -ms-3 h-full border-e md:-ms-8"
+          href="/dashboard"
+        >
+          <QrdxLogo />
+        </Link>
+        <div className="qa-acts">
+          <UserProfileDropdown signedIn />
         </div>
       </header>
       <main className="flex flex-1 items-start justify-center px-4 py-12 md:py-20">

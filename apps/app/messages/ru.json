@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Подложка (нужна для белого)",
         "plate": "Подложка",
         "n1Brand": "1 бренд",
-        "valueBrands": "Брендов: {value}"
+        "valueBrands": "Брендов: {value}",
+        "loadingBrandLogos": "Загрузка логотипов брендов…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Загрузить ещё",
         "searchDriveFilesAndFolders": "Поиск файлов и папок на Диске",
         "failedToConnectGoogleDrive": "Не удалось подключить Google Drive",
-        "couldntLoadFiles": "Не удалось загрузить ваши файлы Google Drive. Повторите попытку."
+        "couldntLoadFiles": "Не удалось загрузить ваши файлы Google Drive. Повторите попытку.",
+        "loadingFiles": "Загрузка файлов…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Дизайн",
       "art": "Арт",
       "style": "Стиль",
+      "export": "Экспорт",
+      "panes": "Части вашего кода",
       "downloadYourCode": "Скачать код",
       "steps": {
         "content": "Шаг 1 · Что открывает код",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Загрузка…",
       "general": {
         "language": {
           "title": "Язык",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Ваш профиль, способы входа, устройства, на которых выполнен вход, и ваши данные.",
-          "profileSecurity": "Профиль и безопасность"
+          "profileSecurity": "Профиль и безопасность",
+          "onThisPage": "На этой странице"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Новый штрихкод",
           "new": "Новый",
           "barcode": "штрихкод",
-          "barcodes2": "штрихкоды"
+          "barcodes2": "штрихкоды",
+          "trash": "Корзина"
         },
         "barcodesList": {
           "move": "Переместить",
@@ -7287,7 +7294,9 @@
             "addAForm": "Добавить форму",
             "openThePageEditor": "Открыть редактор страницы",
             "allForms": "Все формы",
-            "removedForm": "Удалённая форма"
+            "removedForm": "Удалённая форма",
+            "answersSentFromTheForms": "Ответы, отправленные из форм на странице «{title}».",
+            "answersSentFromThisPage": "Ответы, отправленные из форм на этой странице."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "Ответов за этот месяц на ваших страницах: {value} · тариф {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Другой адрес почты",
       "emailAddress": "Адрес почты",
       "emailMeACode": "Отправить код на почту",
+      "continue": "Продолжить",
+      "tryAnotherWay": "Другой способ",
       "lastUsed": "Последний вход",
       "signInCode": "Код для входа",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Помощь и правовая информация",
       "twoStepVerification": "Двухэтапная проверка",
       "checkYourEmail": "Проверьте почту",
+      "signingInAs": "Вход как <strong>{email}</strong>",
+      "chooseHowToSignIn": "Выберите способ входа",
       "signInWithSso": "Войти через SSO",
       "signInToQrdx": "Вход в QRdx",
       "createYourQrdxAccount": "Создайте учётную запись QRdx",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Посмотреть аналитику",
       "back": "Назад",
       "loadingThisCode": "Загрузка кода…",
+      "loadingPageTypes": "Загрузка типов страниц…",
       "whatDoesItOpen": "Что откроется?",
       "websiteLink": "Ссылка на сайт",
       "hostedPage": "Размещённая страница",

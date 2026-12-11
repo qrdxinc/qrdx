@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "พื้นหลัง (จำเป็นสำหรับสีขาว)",
         "plate": "พื้นหลัง",
         "n1Brand": "1 แบรนด์",
-        "valueBrands": "{value} แบรนด์"
+        "valueBrands": "{value} แบรนด์",
+        "loadingBrandLogos": "กำลังโหลดโลโก้แบรนด์…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "โหลดเพิ่มเติม",
         "searchDriveFilesAndFolders": "ค้นหาไฟล์และโฟลเดอร์ใน Drive",
         "failedToConnectGoogleDrive": "เชื่อมต่อ Google Drive ไม่สำเร็จ",
-        "couldntLoadFiles": "ไม่สามารถโหลดไฟล์ Google Drive ของคุณได้ โปรดลองอีกครั้ง"
+        "couldntLoadFiles": "ไม่สามารถโหลดไฟล์ Google Drive ของคุณได้ โปรดลองอีกครั้ง",
+        "loadingFiles": "กำลังโหลดไฟล์…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "ดีไซน์",
       "art": "ภาพศิลป์",
       "style": "สไตล์",
+      "export": "ส่งออก",
+      "panes": "ส่วนต่าง ๆ ของโค้ด",
       "downloadYourCode": "ดาวน์โหลดโค้ดของคุณ",
       "steps": {
         "content": "ขั้นที่ 1 · สิ่งที่โค้ดจะเปิด",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "กำลังโหลด…",
       "general": {
         "language": {
           "title": "ภาษา",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "โปรไฟล์ วิธีลงชื่อเข้าใช้ อุปกรณ์ที่ลงชื่อเข้าใช้อยู่ และข้อมูลของคุณ",
-          "profileSecurity": "โปรไฟล์และความปลอดภัย"
+          "profileSecurity": "โปรไฟล์และความปลอดภัย",
+          "onThisPage": "ในหน้านี้"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "บาร์โค้ดใหม่",
           "new": "สร้างใหม่",
           "barcode": "บาร์โค้ด",
-          "barcodes2": "บาร์โค้ด"
+          "barcodes2": "บาร์โค้ด",
+          "trash": "ถังขยะ"
         },
         "barcodesList": {
           "move": "ย้าย",
@@ -7287,7 +7294,9 @@
             "addAForm": "เพิ่มฟอร์ม",
             "openThePageEditor": "เปิดตัวแก้ไขหน้า",
             "allForms": "ฟอร์มทั้งหมด",
-            "removedForm": "ฟอร์มที่ถูกลบ"
+            "removedForm": "ฟอร์มที่ถูกลบ",
+            "answersSentFromTheForms": "คำตอบที่ส่งจากแบบฟอร์มบน \"{title}\"",
+            "answersSentFromThisPage": "คำตอบที่ส่งจากแบบฟอร์มบนหน้านี้"
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "การตอบกลับ {value} รายการในเดือนนี้ในทุกหน้าของคุณ · แพ็กเกจ {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "ใช้อีเมลอื่น",
       "emailAddress": "ที่อยู่อีเมล",
       "emailMeACode": "ส่งรหัสให้ทางอีเมล",
+      "continue": "ดำเนินการต่อ",
+      "tryAnotherWay": "ลองวิธีอื่น",
       "lastUsed": "ใช้ล่าสุด",
       "signInCode": "รหัสเข้าสู่ระบบ",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "ความช่วยเหลือและกฎหมาย",
       "twoStepVerification": "การยืนยันตัวตนสองขั้นตอน",
       "checkYourEmail": "ตรวจสอบอีเมลของคุณ",
+      "signingInAs": "กำลังเข้าสู่ระบบในชื่อ <strong>{email}</strong>",
+      "chooseHowToSignIn": "เลือกวิธีเข้าสู่ระบบ",
       "signInWithSso": "ลงชื่อเข้าใช้ด้วย SSO",
       "signInToQrdx": "ลงชื่อเข้าใช้ QRdx",
       "createYourQrdxAccount": "สร้างบัญชี QRdx ของคุณ",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "ดูข้อมูลวิเคราะห์",
       "back": "กลับ",
       "loadingThisCode": "กำลังโหลดโค้ดนี้…",
+      "loadingPageTypes": "กำลังโหลดประเภทหน้าเว็บ…",
       "whatDoesItOpen": "จะเปิดอะไร",
       "websiteLink": "ลิงก์เว็บไซต์",
       "hostedPage": "หน้าเว็บที่โฮสต์",

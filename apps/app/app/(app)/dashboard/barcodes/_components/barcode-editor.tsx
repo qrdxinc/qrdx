@@ -190,6 +190,8 @@ export function BarcodeEditor({
   return (
     <BarcodeGenerator
       footnote={null}
+      // The form and the preview as two cells sharing a hairline (the page wraps them in one, .qd-bce).
+      layout="ruled"
       formTop={
         <BarcodeDetailsFields
           disabled={readOnly}

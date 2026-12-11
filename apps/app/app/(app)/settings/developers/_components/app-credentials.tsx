@@ -62,6 +62,7 @@ export function AppCredentials({
 
   return (
     <PageSection
+      className="qs-row"
       description={t("sendBothWithEveryToken")}
       id="credentials"
       title={t("credentials")}
@@ -70,7 +71,7 @@ export function AppCredentials({
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
           <div className="min-w-0 space-y-1">
             <p className="text-sm font-medium">{t("clientId")}</p>
-            <code className="text-muted-foreground block font-mono text-xs break-all">
+            <code className="qs-mono text-muted-foreground block break-all">
               {clientId}
             </code>
           </div>

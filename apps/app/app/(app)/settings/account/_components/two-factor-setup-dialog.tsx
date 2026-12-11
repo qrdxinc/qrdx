@@ -33,6 +33,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { QRCode } from "qrdx";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import { Skeleton } from "@/components/clean/skeleton";
 import { DialogCloseButton } from "@/components/confirm-identity/dialog-close-button";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import {
@@ -70,6 +71,20 @@ const DIGITS_ONLY = "^\\d+$";
 
 /** Where the dialog starts. */
 export type SetupStart = "choose" | "passkey" | "app" | "existing-passkey";
+
+interface AppSetup {
+  totpUri: string;
+  secret: string;
+}
+
+/**
+ * What the authenticator step's skeleton is measured from while the key is
+ * made (never shown, never a working key): a key of the real length.
+ */
+const SAMPLE_SETUP: AppSetup = {
+  totpUri: "otpauth://totp/QRdx:sample?secret=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  secret: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+};
 type Step = SetupStart | "codes";
 
 type PluginResult<T> =
@@ -155,6 +170,9 @@ export function TwoFactorSetupDialog({
   onClose: () => void;
 }) {
   const t = useTranslations("app.settings.account.twoFactorSetupDialog");
+  // copyText's toasts ("Key copied") live with the backup codes' strings.
+  const tCopy = useTranslations("app.settings.account.backupCodes");
+  const tSettings = useTranslations("app.settings");
   const id = useId();
   const router = useRouter();
   const { withConfirmation } = useConfirmation();
@@ -163,10 +181,7 @@ export function TwoFactorSetupDialog({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState("");
-  const [setup, setSetup] = useState<{
-    totpUri: string;
-    secret: string;
-  } | null>(null);
+  const [setup, setSetup] = useState<AppSetup | null>(null);
   const [code, setCode] = useState("");
   const [codes, setCodes] = useState<string[]>([]);
   const [saved, setSaved] = useState(false);
@@ -497,7 +512,7 @@ export function TwoFactorSetupDialog({
               ).map(({ value, Icon, title, detail, disabled }) => (
                 <Label
                   className={cn(
-                    "has-[[data-state=checked]]:border-foreground/40 has-[[data-state=checked]]:bg-muted/40 flex cursor-pointer items-start gap-3 rounded-lg border p-4 font-normal transition-colors",
+                    "qs-option flex cursor-pointer items-start gap-3 rounded-lg border p-4 font-normal transition-colors",
                     disabled && "cursor-not-allowed opacity-60",
                   )}
                   htmlFor={`${id}-${value}`}
@@ -585,87 +600,13 @@ export function TwoFactorSetupDialog({
 
         {step === "app" && (
           <>
-            {setup ? (
-              <div className="flex flex-col items-center gap-4">
-                <div className="rounded-xl border bg-white p-3">
-                  <QRCode
-                    bodyPattern="square"
-                    cornerEyeDotPattern="square"
-                    cornerEyePattern="square"
-                    level="M"
-                    size={168}
-                    value={setup.totpUri}
-                  />
-                </div>
-                <div className="w-full space-y-1.5">
-                  <p className="text-muted-foreground text-xs">
-                    {t("cantScanItEnterThis")}
-                  </p>
-                  <div className="bg-muted/50 flex items-center gap-2 rounded-md border px-3 py-2">
-                    <code className="min-w-0 flex-1 font-mono text-xs break-normal">
-                      {groupSecret(setup.secret)}
-                    </code>
-                    <Button
-                      aria-label={t("copyTheKey")}
-                      className="size-10"
-                      onClick={() => copyText(setup.secret, "Key", t)}
-                      size="icon"
-                      type="button"
-                      variant="ghost"
-                    >
-                      <Copy className="size-4" />
-                    </Button>
-                  </div>
-                </div>
-                <InputOTP
-                  aria-describedby={`${id}-error`}
-                  aria-label={t("codeFromYourAuthenticatorApp")}
-                  autoComplete="one-time-code"
-                  containerClassName="justify-center gap-3"
-                  disabled={busy}
-                  inputMode="numeric"
-                  maxLength={CODE_LENGTH}
-                  onChange={(value) => {
-                    setCode(value);
-                    if (value) setError(null);
-                  }}
-                  onComplete={(value) => void verifyApp(value)}
-                  pattern={DIGITS_ONLY}
-                  value={code}
-                >
-                  {[0, 3].map((first) => (
-                    <InputOTPGroup key={first}>
-                      {[first, first + 1, first + 2].map((index) => (
-                        <InputOTPSlot
-                          aria-invalid={Boolean(error) && !code}
-                          className="h-11 w-11 text-lg font-medium tabular-nums"
-                          index={index}
-                          key={index}
-                        />
-                      ))}
-                    </InputOTPGroup>
-                  ))}
-                </InputOTP>
-                <div className="flex min-h-5 items-center justify-center">
-                  {busy ? (
-                    <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                      <FinderTrace aria-hidden className="size-3.5" />
-                      {t("checkingCode")}
-                    </p>
-                  ) : (
-                    errorLine
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div className="flex min-h-40 flex-col items-center justify-center gap-3">
-                {busy ? (
-                  <ModuleOrbit
-                    aria-hidden
-                    className="text-muted-foreground size-5"
-                  />
-                ) : (
-                  <>
+            {/* The key's own view while it's made; the error and Try again
+                once making it failed. */}
+            <Skeleton
+              data={setup}
+              error={
+                setup || busy ? undefined : (
+                  <div className="flex min-h-40 flex-col items-center justify-center gap-3">
                     {errorLine}
                     <Button
                       onClick={() => void beginApp()}
@@ -674,10 +615,87 @@ export function TwoFactorSetupDialog({
                     >
                       {t("tryAgain")}
                     </Button>
-                  </>
-                )}
-              </div>
-            )}
+                  </div>
+                )
+              }
+              label={tSettings("loading")}
+              sample={SAMPLE_SETUP}
+            >
+              {(shown) => (
+                <div className="flex flex-col items-center gap-4">
+                  <div className="rounded-xl border bg-white p-3">
+                    <QRCode
+                      bodyPattern="square"
+                      cornerEyeDotPattern="square"
+                      cornerEyePattern="square"
+                      level="M"
+                      size={168}
+                      value={shown.totpUri}
+                    />
+                  </div>
+                  <div className="w-full space-y-1.5">
+                    <p className="text-muted-foreground text-xs">
+                      {t("cantScanItEnterThis")}
+                    </p>
+                    <div className="bg-muted/50 flex items-center gap-2 rounded-md border px-3 py-2">
+                      <code className="min-w-0 flex-1 font-mono text-xs break-normal">
+                        {groupSecret(shown.secret)}
+                      </code>
+                      <Button
+                        aria-label={t("copyTheKey")}
+                        className="size-10"
+                        onClick={() => copyText(shown.secret, "Key", tCopy)}
+                        size="icon"
+                        type="button"
+                        variant="ghost"
+                      >
+                        <Copy className="size-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  <InputOTP
+                    aria-describedby={`${id}-error`}
+                    aria-label={t("codeFromYourAuthenticatorApp")}
+                    autoComplete="one-time-code"
+                    containerClassName="justify-center gap-3"
+                    disabled={busy}
+                    inputMode="numeric"
+                    maxLength={CODE_LENGTH}
+                    onChange={(value) => {
+                      setCode(value);
+                      if (value) setError(null);
+                    }}
+                    onComplete={(value) => void verifyApp(value)}
+                    pattern={DIGITS_ONLY}
+                    value={code}
+                  >
+                    {[0, 3].map((first) => (
+                      <InputOTPGroup key={first}>
+                        {[first, first + 1, first + 2].map((index) => (
+                          <InputOTPSlot
+                            aria-invalid={Boolean(error) && !code}
+                            className="h-11 w-11 text-lg font-medium tabular-nums"
+                            index={index}
+                            key={index}
+                          />
+                        ))}
+                      </InputOTPGroup>
+                    ))}
+                  </InputOTP>
+                  <div className="flex min-h-5 items-center justify-center">
+                    {/* The sample is drawn while the key is made: not checking a code */}
+                    {busy && shown !== SAMPLE_SETUP ? (
+                      <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                        <FinderTrace aria-hidden className="size-3.5" />
+                        {t("checkingCode")}
+                      </p>
+                    ) : (
+                      errorLine
+                    )}
+                  </div>
+                </div>
+              )}
+            </Skeleton>
             <DialogFooter>
               <Button
                 disabled={busy}
@@ -703,7 +721,7 @@ export function TwoFactorSetupDialog({
         {step === "existing-passkey" && (
           <>
             <div className="flex flex-col items-center gap-3 py-1 text-center">
-              <span className="bg-muted/60 flex size-11 items-center justify-center rounded-full border">
+              <span className="qs-tile" data-size="lg">
                 <FingerScan aria-hidden className="size-5" />
               </span>
               <p className="text-muted-foreground text-xs text-pretty">

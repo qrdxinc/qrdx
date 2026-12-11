@@ -11,6 +11,7 @@ import {
   type OfficialFrameIndexEntry,
 } from "qrdx";
 import * as React from "react";
+import { SkeletonBox } from "@/components/clean/skeleton";
 import {
   loadFrameCollection,
   loadFrameIndex,
@@ -143,17 +144,24 @@ function MoreTiles({ onNear }: { onNear: () => void }) {
   return <div aria-hidden className="h-px" ref={ref} />;
 }
 
-/** The shape of a frame that hasn't loaded yet. */
+/**
+ * The bar's colours on a tile's plate, which is white in both themes: the
+ * light theme's (styles/clean-app.css), or a dark theme's bar would vanish.
+ */
+const ON_WHITE = {
+  "--skullet-base": "rgb(11 11 12 / 0.06)",
+  "--skullet-highlight": "rgb(255 255 255 / 0.7)",
+} as React.CSSProperties;
+
+/** The shape of a frame that hasn't loaded yet, drawn as a bar of its size. */
 function Placeholder({ ratio }: { ratio: number }) {
   return (
-    <span
-      aria-hidden
-      className="bg-muted block max-h-full max-w-full animate-pulse rounded-[3px] motion-reduce:animate-none"
-      style={
-        ratio >= 1
-          ? { width: "100%", aspectRatio: String(ratio) }
-          : { height: "100%", aspectRatio: String(ratio) }
-      }
+    <SkeletonBox
+      className="max-h-full max-w-full"
+      height={ratio >= 1 ? "auto" : "100%"}
+      radius={0}
+      style={{ ...ON_WHITE, aspectRatio: String(ratio) }}
+      width={ratio >= 1 ? "100%" : "auto"}
     />
   );
 }

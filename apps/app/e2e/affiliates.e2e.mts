@@ -312,7 +312,7 @@ async function signInThroughDialog(email: string) {
   await clickButton("Sign in");
   await fill("Email address", email);
   const since = logSize();
-  await clickButton("Email me a code");
+  await clickButton("Continue");
   const found = await logLine(
     new RegExp(`sign-in code for ${escapeRegExp(email)}: (\\d{6})`),
     since,
@@ -889,7 +889,7 @@ async function program() {
   );
   await fill("Email address", LATE);
   const sinceLate = logSize();
-  await clickButton("Email me a code");
+  await clickButton("Continue");
   const lateCode = await logLine(
     new RegExp(`sign-in code for ${escapeRegExp(LATE)}: (\\d{6})`),
     sinceLate,

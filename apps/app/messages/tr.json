@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Zemin (beyaz için gerekli)",
         "plate": "Zemin",
         "n1Brand": "1 marka",
-        "valueBrands": "{value} marka"
+        "valueBrands": "{value} marka",
+        "loadingBrandLogos": "Marka logoları yükleniyor…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Daha fazla yükle",
         "searchDriveFilesAndFolders": "Drive dosyalarında ve klasörlerinde ara",
         "failedToConnectGoogleDrive": "Google Drive bağlanamadı",
-        "couldntLoadFiles": "Google Drive dosyalarınız yüklenemedi. Lütfen tekrar deneyin."
+        "couldntLoadFiles": "Google Drive dosyalarınız yüklenemedi. Lütfen tekrar deneyin.",
+        "loadingFiles": "Dosyalar yükleniyor…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Tasarım",
       "art": "Sanat",
       "style": "Stil",
+      "export": "Dışa aktar",
+      "panes": "Kodunuzun bölümleri",
       "downloadYourCode": "Kodunuzu indirin",
       "steps": {
         "content": "Adım 1 · Kodun neyi açacağı",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Yükleniyor…",
       "general": {
         "language": {
           "title": "Dil",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Profiliniz, oturum açma yöntemleriniz, oturum açtığınız yerler ve verileriniz.",
-          "profileSecurity": "Profil ve güvenlik"
+          "profileSecurity": "Profil ve güvenlik",
+          "onThisPage": "Bu sayfada"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Yeni barkod",
           "new": "Yeni",
           "barcode": "barkod",
-          "barcodes2": "barkod"
+          "barcodes2": "barkod",
+          "trash": "Çöp kutusu"
         },
         "barcodesList": {
           "move": "Taşı",
@@ -7287,7 +7294,9 @@
             "addAForm": "Form ekle",
             "openThePageEditor": "Sayfa düzenleyiciyi aç",
             "allForms": "Tüm formlar",
-            "removedForm": "Kaldırılan form"
+            "removedForm": "Kaldırılan form",
+            "answersSentFromTheForms": "\"{title}\" sayfasındaki formlardan gönderilen yanıtlar.",
+            "answersSentFromThisPage": "Bu sayfadaki formlardan gönderilen yanıtlar."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "Sayfalarınızda bu ay {value} yanıt · {value2} planı",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Farklı bir e-posta kullanın",
       "emailAddress": "E-posta adresi",
       "emailMeACode": "Bana kod gönderin",
+      "continue": "Devam",
+      "tryAnotherWay": "Başka bir yol deneyin",
       "lastUsed": "Son kullanılan",
       "signInCode": "Giriş kodu",
       "youExampleCom": "siz@ornek.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Yardım ve yasal",
       "twoStepVerification": "İki adımlı doğrulama",
       "checkYourEmail": "E-postanızı kontrol edin",
+      "signingInAs": "<strong>{email}</strong> olarak giriş yapıyorsunuz",
+      "chooseHowToSignIn": "Giriş yöntemini seçin",
       "signInWithSso": "SSO ile oturum açın",
       "signInToQrdx": "QRdx’e oturum açın",
       "createYourQrdxAccount": "QRdx hesabınızı oluşturun",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Analitiği görüntüle",
       "back": "Geri",
       "loadingThisCode": "Kod yükleniyor…",
+      "loadingPageTypes": "Sayfa türleri yükleniyor…",
       "whatDoesItOpen": "Neyi açsın?",
       "websiteLink": "Web sitesi bağlantısı",
       "hostedPage": "Barındırılan sayfa",

@@ -64,7 +64,7 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
       >
         <div className="min-w-0 space-y-1">
           <div className="flex min-w-0 items-center gap-2">
-            <h1 className="truncate text-xl font-bold md:text-2xl">
+            <h1 className="qa-h1 truncate">
               {code.title || displayUrl(code.destinationUrl)}
             </h1>
             <StatusBadge
@@ -75,7 +75,7 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
               status={code.status}
             />
           </div>
-          <p className="text-muted-foreground truncate text-sm">
+          <p className="text-muted-foreground truncate font-mono text-[13px]">
             {displayUrl(code.shortLink)}
           </p>
         </div>

@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Alas (diperlukan untuk putih)",
         "plate": "Alas",
         "n1Brand": "1 merek",
-        "valueBrands": "{value} merek"
+        "valueBrands": "{value} merek",
+        "loadingBrandLogos": "Memuat logo merek…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Muat lagi",
         "searchDriveFilesAndFolders": "Cari file dan folder Drive",
         "failedToConnectGoogleDrive": "Gagal menghubungkan Google Drive",
-        "couldntLoadFiles": "Tidak dapat memuat file Google Drive Anda. Coba lagi."
+        "couldntLoadFiles": "Tidak dapat memuat file Google Drive Anda. Coba lagi.",
+        "loadingFiles": "Memuat file…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Desain",
       "art": "Seni",
       "style": "Gaya",
+      "export": "Ekspor",
+      "panes": "Bagian kode Anda",
       "downloadYourCode": "Unduh kode Anda",
       "steps": {
         "content": "Langkah 1 · Apa yang dibuka kode",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Memuat…",
       "general": {
         "language": {
           "title": "Bahasa",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Profil Anda, cara Anda masuk, tempat Anda masuk, dan data Anda.",
-          "profileSecurity": "Profil & keamanan"
+          "profileSecurity": "Profil & keamanan",
+          "onThisPage": "Di halaman ini"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Barcode baru",
           "new": "Baru",
           "barcode": "barcode",
-          "barcodes2": "barcode"
+          "barcodes2": "barcode",
+          "trash": "Sampah"
         },
         "barcodesList": {
           "move": "Pindahkan",
@@ -7287,7 +7294,9 @@
             "addAForm": "Tambah formulir",
             "openThePageEditor": "Buka editor halaman",
             "allForms": "Semua formulir",
-            "removedForm": "Formulir dihapus"
+            "removedForm": "Formulir dihapus",
+            "answersSentFromTheForms": "Jawaban yang dikirim dari formulir di \"{title}\".",
+            "answersSentFromThisPage": "Jawaban yang dikirim dari formulir di halaman ini."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} respons bulan ini di semua halaman Anda · paket {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Gunakan email lain",
       "emailAddress": "Alamat email",
       "emailMeACode": "Kirim kode ke email saya",
+      "continue": "Lanjutkan",
+      "tryAnotherWay": "Coba cara lain",
       "lastUsed": "Terakhir dipakai",
       "signInCode": "Kode masuk",
       "youExampleCom": "anda@contoh.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Bantuan dan legal",
       "twoStepVerification": "Verifikasi dua langkah",
       "checkYourEmail": "Periksa email Anda",
+      "signingInAs": "Masuk sebagai <strong>{email}</strong>",
+      "chooseHowToSignIn": "Pilih cara untuk masuk",
       "signInWithSso": "Masuk dengan SSO",
       "signInToQrdx": "Masuk ke QRdx",
       "createYourQrdxAccount": "Buat akun QRdx Anda",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Lihat analitik",
       "back": "Kembali",
       "loadingThisCode": "Memuat kode ini…",
+      "loadingPageTypes": "Memuat jenis halaman…",
       "whatDoesItOpen": "Apa yang dibuka?",
       "websiteLink": "Tautan situs web",
       "hostedPage": "Halaman yang di-hosting",

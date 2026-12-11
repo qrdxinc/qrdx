@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Achtergrond (nodig voor wit)",
         "plate": "Achtergrond",
         "n1Brand": "1 merk",
-        "valueBrands": "{value} merken"
+        "valueBrands": "{value} merken",
+        "loadingBrandLogos": "Merklogo’s laden…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Meer laden",
         "searchDriveFilesAndFolders": "Zoek in Drive-bestanden en -mappen",
         "failedToConnectGoogleDrive": "Google Drive koppelen is mislukt",
-        "couldntLoadFiles": "Je Google Drive-bestanden konden niet worden geladen. Probeer het opnieuw."
+        "couldntLoadFiles": "Je Google Drive-bestanden konden niet worden geladen. Probeer het opnieuw.",
+        "loadingFiles": "Bestanden laden…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Ontwerp",
       "art": "Art",
       "style": "Stijl",
+      "export": "Exporteren",
+      "panes": "Onderdelen van je code",
       "downloadYourCode": "Download je code",
       "steps": {
         "content": "Stap 1 · Wat de code opent",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Laden…",
       "general": {
         "language": {
           "title": "Taal",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Je profiel, hoe je inlogt, waar je bent ingelogd en je gegevens.",
-          "profileSecurity": "Profiel en beveiliging"
+          "profileSecurity": "Profiel en beveiliging",
+          "onThisPage": "Op deze pagina"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Nieuwe barcode",
           "new": "Nieuw",
           "barcode": "barcode",
-          "barcodes2": "barcodes"
+          "barcodes2": "barcodes",
+          "trash": "Prullenbak"
         },
         "barcodesList": {
           "move": "Verplaatsen",
@@ -7287,7 +7294,9 @@
             "addAForm": "Formulier toevoegen",
             "openThePageEditor": "Open de pagina-editor",
             "allForms": "Alle formulieren",
-            "removedForm": "Verwijderd formulier"
+            "removedForm": "Verwijderd formulier",
+            "answersSentFromTheForms": "Antwoorden die zijn verstuurd via de formulieren op \"{title}\".",
+            "answersSentFromThisPage": "Antwoorden die zijn verstuurd via de formulieren op deze pagina."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} reacties deze maand op je pagina’s · {value2}-abonnement",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Ander e-mailadres gebruiken",
       "emailAddress": "E-mailadres",
       "emailMeACode": "Mail me een code",
+      "continue": "Doorgaan",
+      "tryAnotherWay": "Probeer een andere manier",
       "lastUsed": "Laatst gebruikt",
       "signInCode": "Inlogcode",
       "youExampleCom": "jij@voorbeeld.nl",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Hulp en juridisch",
       "twoStepVerification": "Verificatie in twee stappen",
       "checkYourEmail": "Check je e-mail",
+      "signingInAs": "Inloggen als <strong>{email}</strong>",
+      "chooseHowToSignIn": "Kies hoe je wilt inloggen",
       "signInWithSso": "Inloggen met SSO",
       "signInToQrdx": "Inloggen bij QRdx",
       "createYourQrdxAccount": "Maak je QRdx-account aan",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Bekijk analyses",
       "back": "Terug",
       "loadingThisCode": "Code laden…",
+      "loadingPageTypes": "Paginatypes laden…",
       "whatDoesItOpen": "Wat opent de code?",
       "websiteLink": "Websitelink",
       "hostedPage": "Gehoste pagina",

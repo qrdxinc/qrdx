@@ -10,11 +10,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@repo/design-system/components/ui/select";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import type { ShortLink } from "@repo/integrations";
 import { Copy, DocumentCloud, ExportSquare, Warning2 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
+import { Skeleton } from "@/components/clean/skeleton";
 import {
   CloudPickerDialog,
   type PickedLink,
@@ -35,6 +35,22 @@ interface ConnectedAccountPanelProps {
   metadata?: Record<string, unknown>;
 }
 
+/**
+ * What the skeletons are measured from while the account's domains and
+ * links load (never shown): one domain in the picker, and five recent links
+ * (the most the panel lists), each a short link over a longer one.
+ */
+const SAMPLE_DOMAINS: DomainsResponse = {
+  domains: [{ id: "sample", hostname: "links.example.com", branded: true }],
+};
+const NO_DOMAINS: DomainsResponse = { domains: [] };
+const SAMPLE_LINKS: ShortLink[] = Array.from({ length: 5 }, (_, n) => ({
+  id: `sample-${n}`,
+  shortUrl: "https://links.example.com/spring-menu",
+  longUrl: "https://example.com/menus/spring?utm_source=qr&utm_medium=print",
+  domain: "links.example.com",
+}));
+
 function readText(metadata: Record<string, unknown> | undefined, key: string) {
   const value = metadata?.[key];
   return typeof value === "string" && value ? value : null;
@@ -50,7 +66,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-4 rounded-xl border bg-card p-6">
+    <div className="space-y-4 qs-box">
       <div className="space-y-1">
         <h2 className="text-base font-semibold">{title}</h2>
         {description && (
@@ -86,6 +102,7 @@ function ShortLinkSettings({
   metadata,
 }: Omit<ConnectedAccountPanelProps, "kind" | "logo">) {
   const t = useTranslations("app.settings.integrations.connectedAccountPanel");
+  const tSettings = useTranslations("app.settings");
   const selectId = useId();
   const [domains, setDomains] = useState<DomainsResponse | null>(null);
   const [links, setLinks] = useState<ShortLink[] | null>(null);
@@ -139,27 +156,38 @@ function ShortLinkSettings({
         <label className="font-medium text-sm" htmlFor={selectId}>
           {t("defaultDomain")}
         </label>
-        {domains === null && error === null ? (
-          <Skeleton className="h-9 w-full max-w-sm rounded-full" />
-        ) : domains && domains.domains.length > 0 ? (
-          <Select disabled={saving} onValueChange={saveDomain} value={domainId}>
-            <SelectTrigger className="w-full max-w-sm" id={selectId}>
-              <SelectValue placeholder={t("pickADomain")} />
-            </SelectTrigger>
-            <SelectContent>
-              {domains.domains.map((domain) => (
-                <SelectItem key={domain.id} value={domain.id}>
-                  {domain.hostname}
-                  {domain.branded ? "" : t("nameDefault", { name })}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        ) : (
-          <p className="text-muted-foreground text-sm">
-            {t("noDomainsYetAddOne", { name })}
-          </p>
-        )}
+        {/* Loading until the domains come, or the error (said above) */}
+        <Skeleton
+          data={domains ?? (error === null ? null : NO_DOMAINS)}
+          label={tSettings("loading")}
+          sample={SAMPLE_DOMAINS}
+        >
+          {(loaded) =>
+            loaded.domains.length > 0 ? (
+              <Select
+                disabled={saving}
+                onValueChange={saveDomain}
+                value={domainId}
+              >
+                <SelectTrigger className="w-full max-w-sm" id={selectId}>
+                  <SelectValue placeholder={t("pickADomain")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {loaded.domains.map((domain) => (
+                    <SelectItem key={domain.id} value={domain.id}>
+                      {domain.hostname}
+                      {domain.branded ? "" : t("nameDefault", { name })}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            ) : (
+              <p className="text-muted-foreground text-sm">
+                {t("noDomainsYetAddOne", { name })}
+              </p>
+            )
+          }
+        </Skeleton>
       </div>
       {domains?.groups && domains.groups.length > 0 && (
         <p className="text-sm">
@@ -176,29 +204,32 @@ function ShortLinkSettings({
       )}
       <div className="space-y-2">
         <p className="font-medium text-sm">{t("recentLinks")}</p>
-        {links === null ? (
-          <div className="space-y-2">
-            <Skeleton className="h-10 w-full" />
-            <Skeleton className="h-10 w-full" />
-          </div>
-        ) : links.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
-            {t("noLinksYetCreateOne", { name })}
-          </p>
-        ) : (
-          <ul className="divide-y rounded-lg border">
-            {links.map((link) => (
-              <li className="min-w-0 px-3 py-2" key={link.id}>
-                <p className="truncate font-mono text-sm">
-                  {link.shortUrl.replace(/^https?:\/\//, "")}
-                </p>
-                <p className="truncate text-muted-foreground text-xs">
-                  {link.longUrl}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
+        <Skeleton
+          data={links}
+          label={tSettings("loading")}
+          sample={SAMPLE_LINKS}
+        >
+          {(loaded) =>
+            loaded.length === 0 ? (
+              <p className="text-muted-foreground text-sm">
+                {t("noLinksYetCreateOne", { name })}
+              </p>
+            ) : (
+              <ul className="divide-y rounded-lg border">
+                {loaded.map((link) => (
+                  <li className="min-w-0 px-3 py-2" key={link.id}>
+                    <p className="truncate font-mono text-sm">
+                      {link.shortUrl.replace(/^https?:\/\//, "")}
+                    </p>
+                    <p className="truncate text-muted-foreground text-xs">
+                      {link.longUrl}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </Skeleton>
       </div>
     </Section>
   );
@@ -273,7 +304,7 @@ function FilePickerSettings({
             </Button>
           </div>
           {picked.warning && (
-            <p className="flex items-start gap-1.5 text-amber-700 text-xs dark:text-amber-400">
+            <p className="flex items-start gap-1.5 text-[var(--hc-warn)] text-xs">
               <Warning2 aria-hidden className="mt-px size-3.5 shrink-0" />
               {picked.warning}
             </p>

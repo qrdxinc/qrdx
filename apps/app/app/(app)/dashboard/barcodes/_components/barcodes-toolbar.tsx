@@ -1,8 +1,9 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
 
-// The Barcodes list's toolbar: Filter by format, Trash, and live search,
-// like the codes and pages lists. Filters live in the URL.
+// The Barcodes list's toolbar (pinned under the top bar, .qd-bar): Filter by
+// format, Trash, the format in use as a chip, and live search, like the codes
+// and pages lists. Filters live in the URL.
 
 import { Close as X } from "@repo/design-system/components/icons";
 import { Button } from "@repo/design-system/components/ui/button";
@@ -49,79 +50,67 @@ export function BarcodesToolbar({
   const inTrash = filters.status === "trash";
 
   return (
-    <div className="space-y-2">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="flex gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline">
-                <Filter aria-hidden />
-                {t("filter")}
-                {filters.format && (
-                  <span className="bg-foreground text-background rounded-full px-1.5 text-[11px] leading-4 font-medium">
-                    1
-                  </span>
-                )}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuLabel className="text-muted-foreground text-xs font-normal">
-                {t("barcodeType")}
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuRadioGroup
-                onValueChange={(value) =>
-                  go({ format: isBarcodeFormatId(value) ? value : null })
-                }
-                value={filters.format ?? "any"}
-              >
-                <DropdownMenuRadioItem value="any">
-                  {t("everyType")}
-                </DropdownMenuRadioItem>
-                {BARCODE_FORMATS.map((format) => (
-                  <DropdownMenuRadioItem key={format.id} value={format.id}>
-                    {format.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <Button
-            aria-pressed={inTrash}
-            onClick={() => go({ status: inTrash ? "active" : "trash" })}
-            variant={inTrash ? "secondary" : "outline"}
-          >
-            <Trash aria-hidden />
-            {t("trash")}
-            {trashCount > 0 && (
-              <span className="text-muted-foreground tabular-nums">
-                {formatNumber(trashCount, locale)}
-              </span>
-            )}
+    <div className="qd-bar">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button className="qd-tb" variant="outline">
+            <Filter aria-hidden />
+            {t("filter")}
+            {filters.format && <span className="qd-tb-n">1</span>}
           </Button>
-        </div>
-        <ListSearch
-          className="flex-1 sm:ms-auto sm:max-w-sm"
-          label={t("searchBarcodes")}
-          onSearch={(q) => go({ q }, true)}
-          placeholder={t("searchTitlesAndValues")}
-          value={filters.q}
-        />
-      </div>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-56">
+          <DropdownMenuLabel className="text-muted-foreground text-xs font-normal">
+            {t("barcodeType")}
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuRadioGroup
+            onValueChange={(value) =>
+              go({ format: isBarcodeFormatId(value) ? value : null })
+            }
+            value={filters.format ?? "any"}
+          >
+            <DropdownMenuRadioItem value="any">
+              {t("everyType")}
+            </DropdownMenuRadioItem>
+            {BARCODE_FORMATS.map((format) => (
+              <DropdownMenuRadioItem key={format.id} value={format.id}>
+                {format.label}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <Button
+        aria-pressed={inTrash}
+        className="qd-tb"
+        onClick={() => go({ status: inTrash ? "active" : "trash" })}
+        variant="outline"
+      >
+        <Trash aria-hidden />
+        {t("trash")}
+        {trashCount > 0 && (
+          <span className="qd-tb-n">{formatNumber(trashCount, locale)}</span>
+        )}
+      </Button>
       {filters.format && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Button
-            className="h-7 rounded-full"
-            onClick={() => go({ format: null })}
-            size="sm"
-            variant="secondary"
-          >
-            {getBarcodeFormat(filters.format).label}
-            <X aria-hidden />
-            <span className="sr-only">{t("removeFilter")}</span>
-          </Button>
-        </div>
+        <button
+          className="qd-chip"
+          onClick={() => go({ format: null })}
+          type="button"
+        >
+          {getBarcodeFormat(filters.format).label}
+          <X aria-hidden />
+          <span className="sr-only">{t("removeFilter")}</span>
+        </button>
       )}
+      <ListSearch
+        className="qd-end w-full sm:w-72"
+        label={t("searchBarcodes")}
+        onSearch={(q) => go({ q }, true)}
+        placeholder={t("searchTitlesAndValues")}
+        value={filters.q}
+      />
     </div>
   );
 }

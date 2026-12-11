@@ -22,7 +22,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@repo/design-system/components/ui/popover";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import {
   Tabs,
   TabsContent,
@@ -34,6 +33,7 @@ import { ArrowSwapVertical, ExportSquare, InfoCircle } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { toast } from "sonner";
+import { Skeleton } from "@/components/clean/skeleton";
 import {
   IntegrationLogo,
   logoForIntegration,
@@ -393,17 +393,10 @@ export function DubshForm() {
         </TabsContent>
 
         <TabsContent value="select" className="space-y-3">
-          {isLoading ? (
-            <div className="space-y-2">
-              <Label className="text-xs">{t("dubShortLink")}</Label>
-              <Skeleton className="h-10 w-full" />
-              <p className="text-muted-foreground text-[11px]">
-                {t("loadingYourDubLinks")}
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              <Label className="text-xs">{t("dubShortLink")}</Label>
+          <div className="space-y-2">
+            <Label className="text-xs">{t("dubShortLink")}</Label>
+            {/* The picker as it will be once the links are in, as bars */}
+            <Skeleton label={t("loadingYourDubLinks")} loading={isLoading}>
               <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
                   <Button
@@ -494,18 +487,16 @@ export function DubshForm() {
                   </Command>
                 </PopoverContent>
               </Popover>
-              {errors.shortUrl && (
-                <p className="text-destructive text-[11px]">
-                  {errors.shortUrl}
-                </p>
-              )}
-              {!errors.shortUrl && selectedLink && (
-                <p className="text-muted-foreground text-[11px]">
-                  {t("scansGoToUrl", { url: selectedLink.url })}
-                </p>
-              )}
-            </div>
-          )}
+            </Skeleton>
+            {errors.shortUrl && (
+              <p className="text-destructive text-[11px]">{errors.shortUrl}</p>
+            )}
+            {!errors.shortUrl && selectedLink && (
+              <p className="text-muted-foreground text-[11px]">
+                {t("scansGoToUrl", { url: selectedLink.url })}
+              </p>
+            )}
+          </div>
         </TabsContent>
 
         <TabsContent value="manual">{manualForm}</TabsContent>

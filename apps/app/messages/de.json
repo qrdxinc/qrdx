@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Unterlegung (für Weiß nötig)",
         "plate": "Unterlage",
         "n1Brand": "1 Marke",
-        "valueBrands": "{value} Marken"
+        "valueBrands": "{value} Marken",
+        "loadingBrandLogos": "Marken-Logos werden geladen…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Mehr laden",
         "searchDriveFilesAndFolders": "Drive-Dateien und -Ordner durchsuchen",
         "failedToConnectGoogleDrive": "Google Drive konnte nicht verbunden werden",
-        "couldntLoadFiles": "Deine Google-Drive-Dateien konnten nicht geladen werden. Versuch es noch einmal."
+        "couldntLoadFiles": "Deine Google-Drive-Dateien konnten nicht geladen werden. Versuch es noch einmal.",
+        "loadingFiles": "Dateien werden geladen…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Design",
       "art": "Art",
       "style": "Stil",
+      "export": "Export",
+      "panes": "Teile deines Codes",
       "downloadYourCode": "Code herunterladen",
       "steps": {
         "content": "Schritt 1 · Was der Code öffnet",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Lädt …",
       "general": {
         "language": {
           "title": "Sprache",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Dein Profil, wie du dich anmeldest, wo du angemeldet bist und deine Daten.",
-          "profileSecurity": "Profil & Sicherheit"
+          "profileSecurity": "Profil & Sicherheit",
+          "onThisPage": "Auf dieser Seite"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Neuer Barcode",
           "new": "Neu",
           "barcode": "Barcode",
-          "barcodes2": "Barcodes"
+          "barcodes2": "Barcodes",
+          "trash": "Papierkorb"
         },
         "barcodesList": {
           "move": "Verschieben",
@@ -7287,7 +7294,9 @@
             "addAForm": "Formular hinzufügen",
             "openThePageEditor": "Seiteneditor öffnen",
             "allForms": "Alle Formulare",
-            "removedForm": "Entferntes Formular"
+            "removedForm": "Entferntes Formular",
+            "answersSentFromTheForms": "Antworten, die über die Formulare auf „{title}“ gesendet wurden.",
+            "answersSentFromThisPage": "Antworten, die über die Formulare auf dieser Seite gesendet wurden."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} Antworten in diesem Monat über deine Seiten hinweg · Tarif {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Andere E-Mail verwenden",
       "emailAddress": "E-Mail-Adresse",
       "emailMeACode": "Code per E-Mail senden",
+      "continue": "Weiter",
+      "tryAnotherWay": "Andere Möglichkeit wählen",
       "lastUsed": "Zuletzt genutzt",
       "signInCode": "Anmeldecode",
       "youExampleCom": "du@beispiel.de",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Hilfe und Rechtliches",
       "twoStepVerification": "Zwei-Schritt-Verifizierung",
       "checkYourEmail": "Prüfe dein Postfach",
+      "signingInAs": "Anmeldung als <strong>{email}</strong>",
+      "chooseHowToSignIn": "Anmeldemethode wählen",
       "signInWithSso": "Mit SSO anmelden",
       "signInToQrdx": "Bei QRdx anmelden",
       "createYourQrdxAccount": "Erstelle dein QRdx-Konto",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Analytics ansehen",
       "back": "Zurück",
       "loadingThisCode": "Code wird geladen …",
+      "loadingPageTypes": "Seitentypen werden geladen…",
       "whatDoesItOpen": "Was soll sich öffnen?",
       "websiteLink": "Website-Link",
       "hostedPage": "Gehostete Seite",

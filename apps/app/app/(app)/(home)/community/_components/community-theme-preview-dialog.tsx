@@ -167,7 +167,9 @@ export function CommunityThemePreviewDialog({
           <button
             type="button"
             onClick={goToPrev}
-            className="absolute -inset-s-14 top-1/2 -translate-y-1/2 rounded-full border bg-background/80 p-2 text-foreground shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-background"
+            // The rail's square arrow (styles/clean-community.css .qx-cm-arrow):
+            // beside the dialog where there's room, on its stage on phones.
+            className="qx-cm-arrow absolute inset-s-2 top-1/2 z-10 grid -translate-y-1/2 place-items-center sm:-inset-s-14"
             aria-label="Previous theme"
           >
             <ArrowLeft2 className="size-5 rtl:-scale-x-100" />
@@ -177,7 +179,7 @@ export function CommunityThemePreviewDialog({
           <button
             type="button"
             onClick={goToNext}
-            className="absolute -inset-e-14 top-1/2 -translate-y-1/2 rounded-full border bg-background/80 p-2 text-foreground shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-background"
+            className="qx-cm-arrow absolute inset-e-2 top-1/2 z-10 grid -translate-y-1/2 place-items-center sm:-inset-e-14"
             aria-label="Next theme"
           >
             <ArrowRight2 className="size-5 rtl:-scale-x-100" />
@@ -190,7 +192,7 @@ export function CommunityThemePreviewDialog({
               <DialogTitle className="text-base font-semibold">
                 {displayTheme.name}
               </DialogTitle>
-              <span className="text-muted-foreground/40">|</span>
+              <span aria-hidden className="h-4 w-px shrink-0 bg-border" />
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <Avatar className="h-5 w-5">
                   <AvatarImage
@@ -208,7 +210,7 @@ export function CommunityThemePreviewDialog({
           </DialogHeader>
 
           <div className="flex shrink-0 items-center justify-between px-4 py-1">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground/70">
+            <span className="font-mono text-[11px] uppercase tracking-[0.07em] text-muted-foreground">
               Preview
             </span>
             <div className="flex items-center gap-1">
@@ -216,10 +218,10 @@ export function CommunityThemePreviewDialog({
                 type="button"
                 onClick={handleLike}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium tabular-nums transition-colors",
+                  "flex h-8 items-center gap-1.5 px-2.5 text-sm tabular-nums transition-colors hover:bg-accent hover:text-foreground",
                   displayTheme.isLikedByMe
-                    ? "bg-rose-500/10 text-rose-600 hover:bg-rose-500/15 dark:text-rose-400"
-                    : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                    ? "text-foreground"
+                    : "text-muted-foreground",
                 )}
                 title={displayTheme.isLikedByMe ? "Unlike theme" : "Like theme"}
               >
@@ -235,7 +237,7 @@ export function CommunityThemePreviewDialog({
                 type="button"
                 onClick={handleShare}
                 aria-label="Share theme"
-                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                className="grid size-8 place-items-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 title="Share theme"
               >
                 <Share className="size-4" />
@@ -248,7 +250,7 @@ export function CommunityThemePreviewDialog({
             </div>
           </div>
 
-          <div className="min-h-0 flex-1">
+          <div className="qx-cm-stage min-h-0 flex-1 border-t">
             <ScrollArea className="h-full">
               <ExamplesPreviewContainer className="size-full">
                 <div className="flex size-full items-center justify-center p-8">

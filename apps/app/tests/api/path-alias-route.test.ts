@@ -194,7 +194,7 @@ describe("a path alias on a custom domain", () => {
     const gate = await scan("/r/X");
     expect(gate.status).toBe(200);
     expect(gate.headers.get("location")).toBeNull();
-    expect(await gate.text()).toContain('<form method="post">');
+    expect(await gate.text()).toContain('<form class="qs-form" method="post">');
 
     const wrong = await scan("/r/X", {
       method: "POST",

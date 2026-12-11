@@ -330,10 +330,18 @@ const dialogClosed = (page: Page, title: string, timeout = 20_000) =>
     timeout,
   });
 
+/**
+ * The text of the dialog titled `title` once it has loaded: while it loads,
+ * its skeleton draws a sample ([skullet-loading]) with a sample address.
+ */
 const dialogText = (page: Page, title: string) =>
-  page.evaluate(
-    (t: string) => window.__e2e.byRole("dialog", t)?.textContent ?? "",
-    title,
+  page.waitFor(
+    (t: string) => {
+      const dialog = window.__e2e.byRole("dialog", t);
+      if (!dialog || dialog.querySelector("[skullet-loading]")) return "";
+      return dialog.textContent ?? "";
+    },
+    { args: [title] as never[] },
   ) as Promise<string>;
 
 /** Types a code into the 6-digit field of the dialog titled `title`. */
@@ -379,7 +387,11 @@ const preferMethod = (page: Page, method: string) =>
     method,
   );
 
-/** /sign-in → email → the code from the log. */
+/**
+ * /sign-in → email → the code from the log. An account with a passkey is
+ * asked for it after the email instead, and the virtual authenticator
+ * answers on its own: then it's signed in without a code.
+ */
 async function signInWithCode(page: Page, email: string) {
   await page.goto(`${BASE_URL}/sign-in?next=/settings/account`);
   await page.waitFor(() => Boolean(window.__e2e.byLabel("Email address")));
@@ -388,7 +400,14 @@ async function signInWithCode(page: Page, email: string) {
     window.__e2e.setValue(input, value);
   }, email);
   const previous = latestLogged("sign-in code", email);
-  await clickButton(page, "Email me a code");
+  await clickButton(page, "Continue");
+  const step = (await page.waitFor(
+    () =>
+      (window.__e2e.byLabel("Sign-in code") && "code") ||
+      (location.pathname === "/settings/account" && "passkey"),
+    { timeout: 30_000 },
+  )) as string;
+  if (step === "passkey") return;
   const code = await nextLogged("sign-in code", email, previous);
   await page.waitFor(() => Boolean(document.querySelector("[data-input-otp]")));
   await page.evaluate((value: string) => {
@@ -991,7 +1010,7 @@ async function main() {
       // 2FA is on, so the passkey confirms (no emailed confirmation code).
       const code = await nextLogged("email-change code", NEW_EMAIL, previous);
       await page.waitFor(() =>
-        /Enter the 6-digit code we sent/.test(
+        /a 6-digit code should arrive there/.test(
           window.__e2e.byRole("dialog", "Change your email")?.textContent ?? "",
         ),
       );
@@ -1029,7 +1048,12 @@ async function main() {
       // Switch to the passkey: picking it opens the prompt.
       await clickButton(page, "Use another method", CONFIRM);
       await clickButton(page, "Use your passkey", CONFIRM);
-      await page.waitFor(() => location.pathname === "/", { timeout: 30_000 });
+      // Home: "/", or the playground it opens on a server without the
+      // marketing site (SITE_ORIGIN unset).
+      await page.waitFor(
+        () => location.pathname === "/" || location.pathname === "/playground",
+        { timeout: 30_000 },
+      );
       const gone = sql(
         `select count(*) from "user" where email in ('${EMAIL}', '${NEW_EMAIL}');`,
       );

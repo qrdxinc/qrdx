@@ -1,8 +1,6 @@
 "use client";
 
 import { Tick } from "@repo/design-system/components/icons";
-import { Label } from "@repo/design-system/components/ui/label";
-import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
@@ -35,92 +33,48 @@ export function AppearanceForm() {
     setMounted(true);
   }, []);
 
-  // Avoid hydration mismatch by not rendering until mounted
-  if (!mounted) {
-    return (
-      <PageSection
-        description={t("customizeHowTheInterfaceLooks")}
-        id="appearance"
-        title={t("appearance")}
-      >
-        <div>
-          <div className="grid grid-cols-3 gap-2 sm:gap-4">
-            {themes.map((themeOption) => (
-              <div
-                key={themeOption.id}
-                className="relative flex flex-col gap-2 rounded-lg p-2 sm:gap-3 sm:p-4"
-              >
-                <div className="aspect-video overflow-hidden rounded-md border border-border bg-muted">
-                  <div className="h-full w-full animate-pulse bg-muted" />
-                </div>
-                <div className="flex items-center gap-2">
-                  <Label className="font-medium">
-                    {t(`themes.${themeOption.id}.name`)}
-                  </Label>
-                </div>
-                <p className="hidden text-xs text-muted-foreground sm:block">
-                  {t(`themes.${themeOption.id}.description`)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </PageSection>
-    );
-  }
-
+  // The theme is known only once mounted (next-themes): until then the
+  // same cells, nothing chosen and the buttons off.
   return (
     <PageSection
       description={t("customizeHowTheInterfaceLooks")}
       id="appearance"
       title={t("appearance")}
     >
-      <div className="space-y-4">
-        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+      {/* Three cells that share their borders (styles/clean-account-settings.css .qs-themes) */}
+      <div className="qs-flush">
+        <div className="qs-themes">
           {themes.map((themeOption) => {
             const Icon = themeOption.icon;
-            const isSelected = theme === themeOption.id;
-
-            // A choice tile: no box at rest, a soft fill on hover, a fill
-            // and a ring once chosen.
+            const isSelected = mounted && theme === themeOption.id;
             return (
               <button
-                type="button"
+                aria-pressed={mounted ? isSelected : undefined}
+                className="qs-theme"
+                data-on={isSelected ? "" : undefined}
+                disabled={!mounted}
                 key={themeOption.id}
                 onClick={() => setTheme(themeOption.id)}
-                className={cn(
-                  "relative flex flex-col gap-2 rounded-lg p-2 transition-colors sm:gap-3 sm:p-4 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                  isSelected && "bg-muted ring-2 ring-primary",
-                )}
+                type="button"
               >
-                {/* Selected indicator, above the drawing (which is transformed
-                    right to left) */}
-                {isSelected && (
-                  <div className="absolute inset-e-1.5 top-1.5 z-10 flex h-5 w-5 sm:inset-e-3 sm:top-3 items-center justify-center rounded-full bg-primary">
-                    <Tick className="h-3 w-3 text-primary-foreground" />
-                  </div>
-                )}
-
-                {/* Theme preview: a drawing of the app, sidebar first, so it
-                    mirrors right to left like the app */}
-                <div className="aspect-video border border-border bg-muted rtl:-scale-x-100">
-                  <Icon />
-                </div>
-
-                {/* Theme info */}
-                <div className="flex flex-col items-start gap-1 text-start">
-                  <Label
-                    className={cn(
-                      "cursor-pointer font-medium",
-                      isSelected && "text-primary",
-                    )}
-                  >
-                    {t(`themes.${themeOption.id}.name`)}
-                  </Label>
-                  <p className="hidden text-xs text-muted-foreground sm:block">
-                    {t(`themes.${themeOption.id}.description`)}
-                  </p>
-                </div>
+                {/* Theme preview: a drawing of the app, side column first,
+                    so it mirrors right to left like the app */}
+                <span className="qs-theme-pic">
+                  <span className="block size-full rtl:-scale-x-100">
+                    <Icon />
+                  </span>
+                  {isSelected && (
+                    <span aria-hidden className="qs-theme-tick">
+                      <Tick />
+                    </span>
+                  )}
+                </span>
+                <span className="qs-theme-name">
+                  {t(`themes.${themeOption.id}.name`)}
+                </span>
+                <span className="qs-theme-desc hidden sm:block">
+                  {t(`themes.${themeOption.id}.description`)}
+                </span>
               </button>
             );
           })}

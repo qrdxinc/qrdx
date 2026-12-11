@@ -3,6 +3,8 @@
 // creates a session, so an unlisted sign-in path is challenged by default;
 // this test makes sure nobody adds a plugin without deciding what each new
 // path does. Adding a plugin fails here until its paths are listed below.
+
+import { PASSKEY_FOR_EMAIL_PATH } from "@repo/auth/passkey-for-email-rules";
 import {
   CHALLENGE_CODE_PATHS,
   CHALLENGE_COMPLETION_PATHS,
@@ -15,6 +17,7 @@ import {
   TWO_FACTOR_METHODS_PATH,
   UNUSED_TWO_FACTOR_PATHS,
 } from "@repo/auth/sign-in-challenge-rules";
+import { SEND_SIGN_IN_CODE_PATH } from "@repo/auth/sign-in-code-rules";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testLicence } from "../support/ee-license";
 
@@ -154,6 +157,10 @@ const PATHS: Record<string, [Kind, string]> = {
   "/organization/update-member-role": ["no-session", "workspace"],
   "/passkey/delete-passkey": ["no-session", "passkey management"],
   "/passkey/generate-authenticate-options": ["no-session", "a challenge"],
+  "/sign-in/passkey-options": [
+    "no-session",
+    "a challenge for one address's passkeys",
+  ],
   "/passkey/generate-register-options": ["no-session", "a challenge"],
   "/passkey/list-user-passkeys": ["no-session", "passkey management"],
   "/passkey/update-passkey": ["no-session", "passkey management"],
@@ -320,5 +327,18 @@ describe("sign-in challenge coverage", () => {
         expect.objectContaining({ window: 60 }),
       );
     }
+  });
+
+  it("limits the passkey lookup after the email like asking for a code", async () => {
+    // It tells whether an address has an account with a passkey.
+    const auth = await loadAuth();
+    const rules = auth.options.rateLimit?.customRules ?? {};
+    expect(rules[PASSKEY_FOR_EMAIL_PATH]).toEqual({ window: 60, max: 3 });
+    expect(rules[PASSKEY_FOR_EMAIL_PATH]).toEqual(
+      rules[SEND_SIGN_IN_CODE_PATH],
+    );
+    expect(auth.options.disabledPaths ?? []).not.toContain(
+      PASSKEY_FOR_EMAIL_PATH,
+    );
   });
 });

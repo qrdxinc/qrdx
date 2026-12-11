@@ -34,17 +34,12 @@ export function HelpMenu() {
               ? t("helpValueNewUpdates", { value: unreadLabel(unread) })
               : t("help")
           }
-          className="relative size-8"
+          className="qa-ib relative"
           size="icon"
           variant="ghost"
         >
-          <MessageQuestion aria-hidden className="size-5" />
-          {unread > 0 && (
-            <span
-              aria-hidden
-              className="bg-primary ring-background absolute top-1 inset-e-1 size-1.5 rounded-full ring-2"
-            />
-          )}
+          <MessageQuestion aria-hidden />
+          {unread > 0 && <span aria-hidden className="qa-dot" />}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">

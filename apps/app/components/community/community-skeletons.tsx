@@ -1,24 +1,37 @@
-// What a community view shows while it loads: its own frame with
-// placeholders where the cards will be, built from the cards' and the
-// galleries' class constants (./card-layout.ts, ./browse-geometry.ts) so a
-// placeholder keeps the size of what replaces it. Shown by the views'
-// loading.tsx files and, the moment a tab is chosen, by the shared header
-// (./community-shell.tsx). No "use client": the server draws them for
-// loading.tsx, the browser for a tab still loading.
+// What a community view shows while it loads: the view itself, drawn from
+// sample cards and measured into a skeleton (components/clean/skeleton.tsx),
+// a square bar over each line and block in one shimmer, so it takes the
+// view's room line for line and nothing moves when the view arrives. The
+// samples are the real rows (./row-section.tsx), gallery frame
+// (./browse-layout.tsx) and sidebar rows, with cards built from the classes
+// the server's cards use (./card-layout.ts, ./item-card.tsx,
+// ./maker-card.tsx), minus what costs: no designs on the stages, no links,
+// no likes looked up. Their words are never shown, only their length.
+// Shown by the views' loading.tsx files and, the moment a tab is chosen, by
+// the shared header (./community-shell.tsx); a row that loads later
+// (./deferred-community.tsx) stands in with one of its rows. No
+// "use client": the server draws them for loading.tsx, the browser for a
+// tab still loading.
 
 import { cn } from "@repo/design-system/lib/utils";
+import { Archive, Heart } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
+import { PageSkeleton } from "@/components/clean/skeleton";
+import { TOP_TITLES } from "@/lib/community/home-sections";
+import { TYPE_LABELS } from "@/lib/community/types";
+import { GALLERY_FRAME } from "./browse-geometry";
+import { BrowseLayout } from "./browse-layout";
 import {
-  BROWSE_ASIDE,
-  BROWSE_MAIN,
-  BROWSE_NAV,
-  BROWSE_ROOT,
-  BROWSE_TOOLBAR,
-} from "./browse-geometry";
-import { GALLERY_GRID } from "./browse-sidebar";
+  GALLERY_GRID,
+  HowToPublish,
+  SidebarRow,
+  SidebarSection,
+  SortMenu,
+} from "./browse-sidebar";
 import {
   CARD_ART,
   CARD_FRAME,
+  CARD_LINE,
   CARD_TEXT,
   MAKER_CARD,
   RAIL,
@@ -27,39 +40,139 @@ import {
   RAIL_RANKED,
   RANK_ROOM,
   RANK_ROOM_WIDE,
+  REACTION_BUTTON,
+  REACTION_COUNT,
+  TYPE_CHIP,
 } from "./card-layout";
-import type { CommunityTab } from "./community-views";
+import { type CommunityTab, typeOfTab } from "./community-views";
+import { CreatorAvatar, CreatorLine } from "./creator-line";
+import { RowSection } from "./row-section";
 
-/** Around a gallery: a row of the page's frame (the galleries use it too). */
-export const GALLERY_FRAME = "hc-row";
+/** A card's sample: what its caption says, typical in length. */
+interface SampleItem {
+  name: string;
+  creator: string;
+  official?: boolean;
+  likes: number;
+  bookmarks: number;
+}
 
-/** A line of placeholder text: a faint bar, centred in the line's height. */
-const BAR = "bg-foreground/[0.06] rounded-sm";
+/**
+ * Cards as the community's usually read: members' themes and pages, and
+ * QRdx's frames (which have no likes or bookmarks on their cards).
+ */
+const SAMPLE_ITEMS: SampleItem[] = [
+  { name: "Classic", creator: "Noor Haddad", likes: 30, bookmarks: 20 },
+  {
+    name: "Wi-Fi card",
+    creator: "QRdx",
+    official: true,
+    likes: 0,
+    bookmarks: 0,
+  },
+  { name: "Harbor", creator: "Ravi Menon", likes: 28, bookmarks: 18 },
+  { name: "Terracotta", creator: "June Park", likes: 27, bookmarks: 17 },
+  {
+    name: "Order at table",
+    creator: "QRdx",
+    official: true,
+    likes: 0,
+    bookmarks: 0,
+  },
+  { name: "Event tickets", creator: "Teo Rossi", likes: 12, bookmarks: 24 },
+];
 
-/** Cards in a gallery's placeholder grid: two full rows on a wide screen. */
-const GALLERY_CARDS = 6;
+/** A sample's creator, as CreatorLine and CreatorAvatar take one. */
+const creatorOf = (name: string, official = false) => ({
+  profileId: null,
+  handle: official ? null : name.toLowerCase().replace(/\s+/g, ""),
+  displayName: name,
+  avatarUrl: null,
+  official,
+  verified: official,
+});
 
-/** A card's shape: the design's box, then its caption's two lines. */
-export function CardShape() {
+/** The sample at `index`, round the list. */
+const sampleAt = (index: number) =>
+  SAMPLE_ITEMS[index % SAMPLE_ITEMS.length] as SampleItem;
+
+/** Members, for the makers' row (QRdx isn't one). */
+const MEMBERS = SAMPLE_ITEMS.filter((item) => !item.official);
+
+/**
+ * A card as ItemCard (./item-card.tsx) draws it: the stage with the type
+ * mark in its corner, the name with its likes and bookmarks (members'
+ * items), the creator.
+ */
+export function SampleCard({ item }: { item: SampleItem }) {
   return (
-    <div className={CARD_FRAME}>
+    <article className={CARD_FRAME}>
       <div className="relative">
         <div className={CARD_ART} />
+        <div className={cn(TYPE_CHIP, "absolute top-2.5 inset-e-2.5 z-20")} />
       </div>
-      <div className={CARD_TEXT}>
-        <div className="flex h-5 items-center">
-          <div className={cn(BAR, "h-3 w-2/5")} />
+      <div className={cn(CARD_TEXT, "relative z-20")}>
+        <div className={CARD_LINE}>
+          <span className="min-w-0 text-sm font-medium text-pretty">
+            {item.name}
+          </span>
+          {!item.official && (
+            <span className="flex shrink-0 items-center gap-0.5">
+              <span className={REACTION_BUTTON}>
+                <Heart aria-hidden className="size-4" />
+                {REACTION_COUNT.format(item.likes)}
+              </span>
+              <span className={REACTION_BUTTON}>
+                <Archive aria-hidden className="size-4" />
+                {REACTION_COUNT.format(item.bookmarks)}
+              </span>
+            </span>
+          )}
         </div>
-        <div className="flex h-5 items-center">
-          <div className={cn(BAR, "h-2.5 w-1/4")} />
+        <div className={cn(CARD_LINE, "text-muted-foreground text-xs")}>
+          <CreatorLine
+            className="min-w-0"
+            creator={creatorOf(item.creator, item.official)}
+            handle={false}
+            link={false}
+          />
         </div>
       </div>
+    </article>
+  );
+}
+
+/** A member in the makers' row, as MakerCard (./maker-card.tsx) draws one. */
+function SampleMaker({ item }: { item: SampleItem }) {
+  const t = useTranslations("community.makerCard");
+  const creator = creatorOf(item.creator);
+  return (
+    <div className={MAKER_CARD}>
+      <CreatorAvatar
+        className="size-14"
+        creator={creator}
+        initialsClassName="text-base font-medium"
+      />
+      <span className="flex w-full min-w-0 flex-col gap-0.5">
+        <span className="truncate text-sm font-medium">
+          {creator.displayName}
+        </span>
+        <span className="text-muted-foreground truncate text-xs">
+          @{creator.handle}
+        </span>
+      </span>
+      <span className="text-muted-foreground text-xs tabular-nums">
+        {t("itemsAndSaves", { items: 12, saves: item.likes * 4 })}
+      </span>
     </div>
   );
 }
 
-/** An overview row's cards (lib/community/home.ts), laid out as the row's. */
-export function RowCardsShape({
+/**
+ * An overview row's cards (lib/community/home.ts) as CardRail lays them
+ * out, without its arrows (they come with the row).
+ */
+export function SampleRow({
   count,
   kind,
 }: {
@@ -67,161 +180,239 @@ export function RowCardsShape({
   kind: "cards" | "ranked" | "makers";
 }) {
   return (
-    <ol aria-hidden className={RAIL}>
-      {Array.from({ length: count }, (_, index) => {
-        if (kind === "makers") {
+    <div className="relative">
+      <ol className={RAIL}>
+        {Array.from({ length: count }, (_, index) => {
+          if (kind === "makers") {
+            return (
+              <li className={RAIL_MAKER} key={index}>
+                <SampleMaker
+                  item={MEMBERS[index % MEMBERS.length] as SampleItem}
+                />
+              </li>
+            );
+          }
+          const item = sampleAt(index);
+          // A ranked card leaves its numeral's room; the numeral itself
+          // comes with the row.
+          const rank = index + 1;
           return (
-            <li className={RAIL_MAKER} key={index}>
-              <div className={MAKER_CARD} />
+            <li
+              className={
+                kind === "ranked"
+                  ? cn(RAIL_RANKED, rank >= 10 ? RANK_ROOM_WIDE : RANK_ROOM)
+                  : RAIL_CARD
+              }
+              key={index}
+            >
+              <SampleCard item={item} />
             </li>
           );
-        }
-        const rank = index + 1;
-        return (
-          <li
-            className={
-              kind === "ranked"
-                ? cn(RAIL_RANKED, rank >= 10 ? RANK_ROOM_WIDE : RANK_ROOM)
-                : RAIL_CARD
-            }
-            key={index}
-          >
-            <CardShape />
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/** Says a view is loading, to screen readers only. */
-function Status() {
-  const t = useTranslations("community.more");
-  return (
-    <span className="sr-only" role="status">
-      {t("loading")}
-    </span>
-  );
-}
-
-/** A row's heading (./row-section.tsx): its title and grey line. */
-function RowHeadingShape() {
-  return (
-    <div className="min-w-0 space-y-0.5">
-      <div className="flex h-7 items-center">
-        <div className={cn(BAR, "h-4 w-36")} />
-      </div>
-      <div className="flex h-5 items-center">
-        <div className={cn(BAR, "h-3 w-60 max-w-full")} />
-      </div>
+        })}
+      </ol>
     </div>
   );
+}
+
+/** "Loading" for screen readers, in a view's skeleton. */
+function useLoadingLabel() {
+  return useTranslations("community.more")("loading");
 }
 
 /**
- * The overview while it loads: its first rows, ranked then cards, as they
- * usually come (lib/community/home-sections.ts, SECTION_ORDER).
+ * The overview while it loads: its first rows as they usually come
+ * (lib/community/home-sections.ts, SECTION_ORDER), two ranked, then cards.
  */
 export function OverviewSkeleton() {
+  const label = useLoadingLabel();
   const rows = [
-    { kind: "ranked", count: 6 },
-    { kind: "ranked", count: 6 },
-    { kind: "cards", count: 6 },
+    { ...TOP_TITLES.day, href: "/community/all?period=day", kind: "ranked" },
+    {
+      title: "Trending this week",
+      sub: "Bookmarked, used and remixed most in the last 7 days",
+      href: "/community/all?sort=trending&period=week",
+      kind: "ranked",
+    },
+    {
+      title: "Staff picks",
+      sub: "Chosen by the QRdx team",
+      href: "/community/all?sort=newest&from=picks",
+      kind: "cards",
+    },
   ] as const;
   return (
-    <div>
-      <Status />
-      {rows.map((row, index) => (
-        <section aria-hidden className="hc-row" key={index}>
-          <div className="hc-in">
-            <div className="qx-cm-row-head">
-              <RowHeadingShape />
-            </div>
-            <div className="qx-cm-rail-wrap relative">
-              <RowCardsShape count={row.count} kind={row.kind} />
-            </div>
-          </div>
-        </section>
+    <PageSkeleton label={label}>
+      {rows.map((row) => (
+        <RowSection
+          href={row.href}
+          key={row.title}
+          sub={row.sub}
+          title={row.title}
+        >
+          <SampleRow count={6} kind={row.kind} />
+        </RowSection>
       ))}
-    </div>
+    </PageSkeleton>
   );
 }
 
-/** Sidebar rows: the filters (bold) and one titled section after them. */
-function SidebarShape({
+/** A sidebar's rows: the filters (the first in use), then one section. */
+function SampleSidebar({
   filters,
-  section,
+  sections,
 }: {
-  filters: number;
-  section: number;
+  filters: string[];
+  sections: { title: string; rows: [string, number?][]; active?: number }[];
 }) {
   return (
-    <div className={BROWSE_NAV}>
-      {Array.from({ length: filters }, (_, index) => (
-        <div className="flex h-8 items-center px-3" key={index}>
-          <div className={cn(BAR, "h-3", index === 0 ? "w-24" : "w-28")} />
-        </div>
+    <>
+      {filters.map((filter, index) => (
+        <SidebarRow active={index === 0} key={filter} strong>
+          {filter}
+        </SidebarRow>
       ))}
-      <div className="bg-border my-3 h-px" />
-      <div className="flex h-6 items-center px-3">
-        <div className={cn(BAR, "h-2.5 w-12")} />
-      </div>
-      <div className="space-y-0.5">
-        {Array.from({ length: section }, (_, index) => (
-          <div className="flex h-8 items-center px-3" key={index}>
-            <div className={cn(BAR, "h-3", index % 2 ? "w-20" : "w-24")} />
-          </div>
-        ))}
-      </div>
-    </div>
+      {sections.map((section) => (
+        <SidebarSection key={section.title} title={section.title}>
+          {section.rows.map(([name, count], index) => (
+            <SidebarRow
+              active={index === section.active}
+              count={count}
+              key={name}
+            >
+              {name}
+            </SidebarRow>
+          ))}
+        </SidebarSection>
+      ))}
+    </>
   );
 }
 
-/** A toolbar button's box: outlined like the sort menu, or bare. */
-const TOOL = "h-8 rounded-md border";
+/** A gallery's groups (official frames) or tags, with typical counts. */
+const SAMPLE_GROUPS: [string, number][] = [
+  ["Call to action", 134],
+  ["Holidays", 283],
+  ["Seasons", 60],
+  ["Food & drink", 71],
+  ["Shops & packaging", 48],
+  ["Beauty & wellness", 36],
+  ["Events & weddings", 52],
+  ["Places & Wi-Fi", 44],
+];
+const SAMPLE_TAGS: [string, number][] = [
+  ["blue", 4],
+  ["minimal", 3],
+  ["restaurant", 3],
+  ["dots", 2],
+  ["black and white", 2],
+  ["rounded", 1],
+];
+
+/** Cards in a gallery's skeleton: two full rows on a wide screen. */
+const GALLERY_CARDS = 6;
 
 /**
  * A gallery while it loads (frames, themes, collections, page templates,
- * kits, or "All"): the sidebar, the toolbar and a grid of cards, in the
- * gallery's frame (./browse-layout.tsx).
+ * kits, or "All"): its frame (./browse-layout.tsx) with the sidebar, the
+ * toolbar and the grid, as the gallery's page draws them.
  */
 export function GallerySkeleton({ view }: { view: CommunityTab }) {
-  const all = view === "all";
-  return (
-    <div className={GALLERY_FRAME}>
-      <div className={BROWSE_ROOT}>
-        <Status />
-        <div aria-hidden className={BROWSE_ASIDE}>
-          <SidebarShape filters={all ? 3 : 5} section={6} />
-        </div>
-        <div aria-hidden className={BROWSE_MAIN}>
-          <div className={BROWSE_TOOLBAR}>
-            <div className="flex items-center gap-2">
-              <div className={cn(TOOL, "w-[5.25rem] lg:hidden")} />
-              {all ? (
-                <div className={cn(BAR, "h-4 w-44")} />
-              ) : (
-                <div className={cn(TOOL, "w-24")} />
-              )}
-            </div>
-            {!all && (
-              <div className="flex h-8 w-8 items-center justify-center sm:w-32">
-                <div className={cn(BAR, "h-3 w-4 sm:w-24")} />
-              </div>
-            )}
-          </div>
-          <div className={GALLERY_GRID}>
-            {Array.from({ length: GALLERY_CARDS }, (_, index) => (
-              <CardShape key={index} />
+  const label = useLoadingLabel();
+  const type = typeOfTab(view);
+  const cards = Array.from({ length: GALLERY_CARDS }, (_, index) =>
+    sampleAt(index),
+  );
+  // "All" (app/(app)/(home)/community/all/page.tsx): its sorts, periods and
+  // sources, a heading for a toolbar, and the cards in a list.
+  if (!type) {
+    return (
+      <PageSkeleton className={GALLERY_FRAME} label={label}>
+        <BrowseLayout
+          sheetTitle="Everything"
+          sidebar={
+            <SampleSidebar
+              filters={["Most bookmarked", "Trending", "Newest"]}
+              sections={[
+                {
+                  title: "Period",
+                  rows: [
+                    ["Today"],
+                    ["This week"],
+                    ["This month"],
+                    ["All time"],
+                  ],
+                  active: 3,
+                },
+                {
+                  title: "From",
+                  rows: [["Everyone"], ["Members"], ["QRdx"], ["Staff picks"]],
+                  active: 0,
+                },
+              ]}
+            />
+          }
+          toolbar={
+            <h2 className="text-lg font-semibold tracking-tight">
+              Most bookmarked of all time
+            </h2>
+          }
+        >
+          <ol className={GALLERY_GRID}>
+            {cards.map((item, index) => (
+              <li key={index}>
+                <SampleCard item={item} />
+              </li>
             ))}
-          </div>
+          </ol>
+        </BrowseLayout>
+      </PageSkeleton>
+    );
+  }
+  // A gallery (app/(app)/(home)/community/[type]/(gallery)/page.tsx).
+  const many = TYPE_LABELS[type].many.toLowerCase();
+  const makes = type === "collection" || type === "kit";
+  return (
+    <PageSkeleton className={GALLERY_FRAME} label={label}>
+      <BrowseLayout
+        aside={
+          // Its popover never opens here: the button alone
+          <HowToPublish
+            label={makes ? "How to make one" : undefined}
+            title={TYPE_LABELS[type].many}
+          >
+            {null}
+          </HowToPublish>
+        }
+        sheetTitle={TYPE_LABELS[type].many}
+        sidebar={
+          <SampleSidebar
+            filters={[
+              `All ${many}`,
+              "From QRdx",
+              "From the community",
+              `My ${many}`,
+              `Bookmarked ${many}`,
+            ]}
+            sections={[
+              type === "frame"
+                ? { title: "Groups", rows: SAMPLE_GROUPS }
+                : { title: "Tags", rows: SAMPLE_TAGS },
+            ]}
+          />
+        }
+        toolbar={<SortMenu groups={[]} label="Popular" />}
+      >
+        <div className={GALLERY_GRID}>
+          {cards.map((item, index) => (
+            <SampleCard item={item} key={index} />
+          ))}
         </div>
-      </div>
-    </div>
+      </BrowseLayout>
+    </PageSkeleton>
   );
 }
 
-/** The placeholder for a view. */
+/** The skeleton for a view. */
 export function ViewSkeleton({ view }: { view: CommunityTab }) {
   return view === "home" ? (
     <OverviewSkeleton />

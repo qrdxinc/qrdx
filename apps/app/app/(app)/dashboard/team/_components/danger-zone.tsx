@@ -25,15 +25,13 @@ import {
 } from "@/components/confirm-identity/provider";
 import { useRefreshTeams } from "@/components/org-switcher";
 
+/** The only owner can't leave: the settings page says so instead of showing this. */
 export function LeaveTeamButton({
   organizationId,
   teamName,
-  disabledReason,
 }: {
   organizationId: string;
   teamName: string;
-  /** Shown instead of the button, e.g. for the only owner */
-  disabledReason?: string;
 }) {
   const t = useTranslations("app.dashboard.team.dangerZone");
   const refresh = useRefreshTeams();
@@ -54,10 +52,6 @@ export function LeaveTeamButton({
       router.replace("/dashboard");
       refresh();
     });
-
-  if (disabledReason) {
-    return <p className="text-muted-foreground text-sm">{disabledReason}</p>;
-  }
 
   return (
     <AlertDialog onOpenChange={setOpen} open={open}>

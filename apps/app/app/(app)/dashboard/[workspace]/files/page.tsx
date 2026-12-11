@@ -1,19 +1,6 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@repo/design-system/components/ui/empty";
-import { CpuSetting as ServerCog } from "iconsax-reactjs";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PageHeader } from "@/app/(app)/dashboard/_components/page-header";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { FilesManager } from "@/app/(app)/dashboard/files/_components/files-manager";
+import { FilesView } from "@/app/(app)/dashboard/files/_components/files-view";
 import { loadFileRows } from "@/app/(app)/dashboard/files/_lib/rows";
 import { countFilesByKind, getStorageOverview } from "@/lib/files/service";
 import { FILE_KINDS, type FileKind } from "@/lib/files/types";
@@ -29,44 +16,34 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const DOCS_HREF = "/docs/files";
+const NO_FILES = { items: [], nextCursor: null };
 
+/** Loads the workspace's storage and files; FilesView draws them. */
 export default async function FilesPage({
   searchParams,
 }: {
   searchParams: Promise<{ kind?: string | string[] }>;
 }) {
-  const t = await getAppTranslations("app.dashboard.files.page");
   const scope = await requireDashboardScope();
   const overview = await getStorageOverview(scope);
+  const access = {
+    canManageAll: can(scope.role, "content.manageAll"),
+    canUpgrade: isOwnWorkspaceScope(scope) && overview.plan !== "business",
+    isTeam: !isOwnWorkspaceScope(scope),
+  };
 
-  const header = (
-    <PageHeader description={t("pdfsImagesAudioAndVideo")} title={t("files")}>
-      <Badge variant={overview.plan !== "free" ? "default" : "secondary"}>
-        {overview.planName}
-      </Badge>
-    </PageHeader>
-  );
-
+  // Without storage there's nothing to list: the view says how to set it up.
   if (!overview.configured) {
     return (
-      <div className="space-y-6">
-        {header}
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <ServerCog />
-            </EmptyMedia>
-            <EmptyTitle>{t("fileUploadsArentAvailableYet")}</EmptyTitle>
-            <EmptyDescription>{t("untilTheyAreYourPages")}</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            <Button asChild variant="outline">
-              <Link href={DOCS_HREF}>{t("setUpFileStorage")}</Link>
-            </Button>
-          </EmptyContent>
-        </Empty>
-      </div>
+      <FilesView
+        data={{
+          ...access,
+          overview,
+          counts: { pdf: 0, image: 0, audio: 0, video: 0 },
+          first: NO_FILES,
+          kind: null,
+        }}
+      />
     );
   }
 
@@ -78,18 +55,5 @@ export default async function FilesPage({
     requested && counts[requested] > 0 ? requested : null;
   const first = await loadFileRows(scope, { kind: kind ?? undefined });
 
-  return (
-    <div className="space-y-6">
-      {header}
-      <FilesManager
-        canManageAll={can(scope.role, "content.manageAll")}
-        canUpgrade={isOwnWorkspaceScope(scope) && overview.plan !== "business"}
-        counts={counts}
-        first={first}
-        isTeam={!isOwnWorkspaceScope(scope)}
-        kind={kind}
-        overview={overview}
-      />
-    </div>
-  );
+  return <FilesView data={{ ...access, overview, counts, first, kind }} />;
 }

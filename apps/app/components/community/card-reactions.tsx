@@ -13,6 +13,7 @@ import {
 } from "@/actions/community";
 import type { CommunityItemType } from "@/lib/community/types";
 import { useSessionGuard } from "@/lib/hooks/use-gaurds";
+import { REACTION_BUTTON, REACTION_COUNT } from "./card-layout";
 
 // A card's like and bookmark buttons. The cards are drawn on the server and
 // cached for everyone, so what the visitor liked and bookmarked is looked up
@@ -122,16 +123,6 @@ function useMine(id: string): Mine {
   return userId ? (known.get(id) ?? NONE) : NONE;
 }
 
-const COUNT = new Intl.NumberFormat("en", { notation: "compact" });
-
-/**
- * A small round button with its count, as tall as the caption's line, so
- * it adds no height. The caption above the card's link lets clicks through
- * everywhere but here (./item-card.tsx).
- */
-const BUTTON =
-  "pointer-events-auto relative -my-1 flex h-7 min-w-7 items-center justify-center gap-1 rounded-full px-1.5 text-xs tabular-nums transition-colors outline-none hover:bg-foreground/[0.06] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none";
-
 export function CardReactions({
   id,
   type,
@@ -211,7 +202,7 @@ export function CardReactions({
       <button
         aria-pressed={mine.liked}
         className={cn(
-          BUTTON,
+          REACTION_BUTTON,
           mine.liked ? "text-foreground" : "text-muted-foreground",
         )}
         data-reaction="like"
@@ -225,12 +216,12 @@ export function CardReactions({
           variant={mine.liked ? "Bold" : "Linear"}
         />
         <span className="sr-only">{mine.liked ? t("unlike") : t("like")}</span>
-        {likes > 0 && COUNT.format(likes)}
+        {likes > 0 && REACTION_COUNT.format(likes)}
       </button>
       <button
         aria-pressed={mine.bookmarked}
         className={cn(
-          BUTTON,
+          REACTION_BUTTON,
           mine.bookmarked ? "text-foreground" : "text-muted-foreground",
         )}
         data-reaction="bookmark"
@@ -246,7 +237,7 @@ export function CardReactions({
         <span className="sr-only">
           {mine.bookmarked ? t("removeBookmark") : t("bookmark")}
         </span>
-        {bookmarks > 0 && COUNT.format(bookmarks)}
+        {bookmarks > 0 && REACTION_COUNT.format(bookmarks)}
       </button>
     </div>
   );

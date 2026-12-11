@@ -2,12 +2,10 @@
 
 import { authClient } from "@repo/auth/client";
 import { toast } from "@repo/design-system";
-import { Tick } from "@repo/design-system/components/icons";
 import {
   FinderTrace,
   ModuleOrbit,
 } from "@repo/design-system/components/loaders";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { GalleryEdit } from "iconsax-reactjs";
@@ -24,7 +22,7 @@ import {
 import { squareImage } from "@/lib/square-image";
 import { removeAvatar, updateProfileName, uploadAvatar } from "../_lib/actions";
 import { ChangeEmailDialog } from "./change-email-dialog";
-import { SettingsRow, SettingsSection } from "./settings-section";
+import { SettingsRow, SettingsSection, StatusMark } from "./settings-section";
 
 export interface ProfileView {
   name: string;
@@ -50,7 +48,7 @@ function Avatar({
   const [failed, setFailed] = useState<string | null>(null);
   const showImage = image && failed !== image;
   return (
-    <span className="bg-muted text-muted-foreground relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full text-lg font-medium select-none">
+    <span className="bg-muted text-muted-foreground relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border text-lg font-medium select-none">
       {showImage ? (
         <img
           alt=""
@@ -175,7 +173,7 @@ function AvatarField({ profile }: { profile: ProfileView }) {
             </Button>
           )}
         </div>
-        <p className="text-muted-foreground text-xs">
+        <p className="qs-help text-muted-foreground text-xs">
           {profile.canUpload
             ? t("pngJpegOrWebpWe")
             : image
@@ -277,12 +275,9 @@ function EmailField({ profile }: { profile: ProfileView }) {
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <span className="text-sm font-medium break-all">{profile.email}</span>
           {profile.emailVerified ? (
-            <Badge variant="secondary">
-              <Tick aria-hidden />
-              {t("verified")}
-            </Badge>
+            <StatusMark tone="ok">{t("verified")}</StatusMark>
           ) : (
-            <Badge variant="outline">{t("notVerified")}</Badge>
+            <StatusMark tone="warn">{t("notVerified")}</StatusMark>
           )}
         </div>
         {profile.canChangeEmail ? (

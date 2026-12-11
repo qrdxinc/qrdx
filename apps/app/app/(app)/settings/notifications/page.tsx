@@ -38,14 +38,14 @@ export default async function NotificationsPage() {
   // Adding a Slack or Discord webhook asks "Confirm it's you" first.
   return (
     <ConfirmIdentityProvider>
-      <div className="space-y-6">
+      <div className="qs space-y-6">
         <SettingsHeader
           description={t("chooseWhatQrdxTellsYou")}
           title={t("notifications")}
         />
 
         {!isEmailConfigured && (
-          <p className="rounded-lg border p-4 text-sm">
+          <p className="qs-note text-sm">
             {t.rich("emailIsntSetUpOn", {
               link: (chunks) => (
                 <Link className="underline" href="/docs/notifications">

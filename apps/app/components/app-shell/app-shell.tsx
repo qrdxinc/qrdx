@@ -2,6 +2,7 @@ import { type ReactNode, Suspense } from "react";
 import { CodeOptionPlansProvider } from "@/app/(app)/dashboard/codes/_components/code-options";
 import { codeOptionPlansFor } from "@/app/(app)/dashboard/codes/_lib/code-option-plans";
 import { changelogBodies } from "@/components/changelog/changelog-body";
+import { SkeletonProvider } from "@/components/clean/skeleton";
 import { LimitDialogHost } from "@/components/limits/limit-dialog";
 import { PlanLimitsProvider } from "@/components/limits/plan-limits-provider";
 import { WorkspaceProvider } from "@/components/workspace-provider";
@@ -29,46 +30,49 @@ export async function AppShell({ children }: { children: ReactNode }) {
   const items = getChangelogFeed();
 
   const content = (
-    <WorkspaceProvider workspace={shell?.workspace ?? null}>
-      <PlanLimitsProvider value={shell?.limits ?? null}>
-        <SpotlightProvider
-          seen={seen?.spotlights ?? []}
-          viewerId={seen?.viewerId ?? null}
-        >
-          <WhatsNewProvider
-            // The release notes for the entry modal, rendered here once.
-            bodies={changelogBodies(
-              items.map((item) => item.slug),
-              "text-sm",
-            )}
-            items={items}
-            seen={seen}
-            today={toDay(new Date()) ?? ""}
+    // Skeletons and their reveals for every page in the shell (components/clean/skeleton.tsx).
+    <SkeletonProvider>
+      <WorkspaceProvider workspace={shell?.workspace ?? null}>
+        <PlanLimitsProvider value={shell?.limits ?? null}>
+          <SpotlightProvider
+            seen={seen?.spotlights ?? []}
+            viewerId={seen?.viewerId ?? null}
           >
-            <CreateProvider codes={shell?.codes ?? null}>
-              <AppFrame
-                // Docs search goes through the docs site (/api/search).
-                docsSearch={Boolean(env.DOCS_ZONE_URL)}
-                limitWarnings={limitWarnings}
-                // A failed payment's banner, streamed: pages never wait on it.
-                notice={
-                  <Suspense fallback={null}>
-                    <PastDueBanner />
-                  </Suspense>
-                }
-                shell={shell}
-              >
-                {children}
-              </AppFrame>
-              {/* "Get set up", bottom right: loads its own tasks. */}
-              <SetupGuide />
-            </CreateProvider>
-            {/* The card a LIMIT_REACHED answer opens (components/limits). */}
-            <LimitDialogHost />
-          </WhatsNewProvider>
-        </SpotlightProvider>
-      </PlanLimitsProvider>
-    </WorkspaceProvider>
+            <WhatsNewProvider
+              // The release notes for the entry modal, rendered here once.
+              bodies={changelogBodies(
+                items.map((item) => item.slug),
+                "text-sm",
+              )}
+              items={items}
+              seen={seen}
+              today={toDay(new Date()) ?? ""}
+            >
+              <CreateProvider codes={shell?.codes ?? null}>
+                <AppFrame
+                  // Docs search goes through the docs site (/api/search).
+                  docsSearch={Boolean(env.DOCS_ZONE_URL)}
+                  limitWarnings={limitWarnings}
+                  // A failed payment's banner, streamed: pages never wait on it.
+                  notice={
+                    <Suspense fallback={null}>
+                      <PastDueBanner />
+                    </Suspense>
+                  }
+                  shell={shell}
+                >
+                  {children}
+                </AppFrame>
+                {/* "Get set up", bottom right: loads its own tasks. */}
+                <SetupGuide />
+              </CreateProvider>
+              {/* The card a LIMIT_REACHED answer opens (components/limits). */}
+              <LimitDialogHost />
+            </WhatsNewProvider>
+          </SpotlightProvider>
+        </PlanLimitsProvider>
+      </WorkspaceProvider>
+    </SkeletonProvider>
   );
 
   // The top bar's create dialog gets the plan's code options up front; with

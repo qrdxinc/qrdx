@@ -1,7 +1,7 @@
 "use client";
 
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { useTranslations } from "next-intl";
+import { Skeleton } from "@/components/clean/skeleton";
 import { CodeQr } from "./code-qr";
 import { NfcWriter, useWebNfcSupport } from "./nfc-writer";
 
@@ -29,52 +29,47 @@ export function NfcWritePanel({
   const t = useTranslations("app.dashboard.codes.nfcWritePanel");
   const { support, canLock } = useWebNfcSupport();
 
-  if (support === "checking") {
-    return (
-      <div className="flex items-start gap-3">
-        <Skeleton className="size-10 rounded-full" />
-        <div className="flex-1 space-y-2 pt-1">
-          <Skeleton className="h-4 w-40" />
-          <Skeleton className="h-4 w-full max-w-sm" />
-        </div>
-      </div>
-    );
-  }
   if (support === "supported") {
     return <NfcWriter canLock={canLock} url={nfcUrl} />;
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-[1fr_auto]">
-      <div className="min-w-0 space-y-4">
-        <div className="space-y-1">
-          <p className="text-sm font-medium">{t("thisBrowserCantWriteTags")}</p>
-          <p className="text-muted-foreground text-sm">
-            {t("chromeOnAndroidWritesTags")}
-          </p>
+    // While the browser is asked (just after the page loads), the view most
+    // browsers get, drawn as bars.
+    <Skeleton loading={support === "checking"}>
+      <div className="grid gap-6 sm:grid-cols-[1fr_auto]">
+        <div className="min-w-0 space-y-4">
+          <div className="space-y-1">
+            <p className="text-sm font-medium">
+              {t("thisBrowserCantWriteTags")}
+            </p>
+            <p className="text-muted-foreground text-sm">
+              {t("chromeOnAndroidWritesTags")}
+            </p>
+          </div>
+          <div className="space-y-2">
+            <p className="text-sm font-medium">{t("onIphone")}</p>
+            <ol className="text-muted-foreground list-decimal space-y-1.5 ps-5 text-sm marker:tabular-nums">
+              {IPHONE_STEPS.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <p className="text-muted-foreground text-xs">
+              {t("writingNeedsAnIphone7")}
+            </p>
+          </div>
         </div>
-        <div className="space-y-2">
-          <p className="text-sm font-medium">{t("onIphone")}</p>
-          <ol className="text-muted-foreground list-decimal space-y-1.5 ps-5 text-sm marker:tabular-nums">
-            {IPHONE_STEPS.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <p className="text-muted-foreground text-xs">
-            {t("writingNeedsAnIphone7")}
-          </p>
-        </div>
+        <figure className="mx-auto w-40 space-y-2 sm:mx-0">
+          <CodeQr
+            className="bg-background rounded-lg border p-2"
+            style={null}
+            value={pageUrl}
+          />
+          <figcaption className="text-muted-foreground text-center text-xs">
+            {t("openThisPageOnAn")}
+          </figcaption>
+        </figure>
       </div>
-      <figure className="mx-auto w-40 space-y-2 sm:mx-0">
-        <CodeQr
-          className="bg-background rounded-lg border p-2"
-          style={null}
-          value={pageUrl}
-        />
-        <figcaption className="text-muted-foreground text-center text-xs">
-          {t("openThisPageOnAn")}
-        </figcaption>
-      </figure>
-    </div>
+    </Skeleton>
   );
 }

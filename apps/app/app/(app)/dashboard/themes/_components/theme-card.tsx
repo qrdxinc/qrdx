@@ -14,7 +14,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Dialog,
@@ -187,12 +186,13 @@ export function ThemeCard({ theme, workspace, canCopyToTeam }: ThemeCardProps) {
   };
 
   return (
-    // A tile on the page, not a card: the code on its soft surface, the
-    // name and menu under it, a soft fill on hover.
-    <div className="group hover:bg-muted/40 flex flex-col rounded-xl transition-colors">
+    // A cell of the page's ruled grid (styles/clean-dash.css .qd-tile): the
+    // code on its own background in the grey well, the name, its marks and
+    // the menu under it, the row tint on hover.
+    <div className="qd-tile group flex flex-col">
       <Link
         aria-label={t("openNameInThePlayground", { name: theme.name })}
-        className="bg-muted/40 focus-visible:ring-ring/50 flex items-center justify-center rounded-xl p-6 outline-none focus-visible:ring-[3px]"
+        className="qd-well qd-well-link flex items-center justify-center p-6"
         href={playgroundHref({ themeId: theme.id })}
       >
         <CodeQr
@@ -202,35 +202,37 @@ export function ThemeCard({ theme, workspace, canCopyToTeam }: ThemeCardProps) {
         />
       </Link>
 
-      <div className="flex items-center justify-between gap-2 p-3">
+      <div className="flex items-start justify-between gap-2 px-4 pt-3 pb-4">
         <div className="min-w-0">
-          <div className="flex min-w-0 items-center gap-1.5">
-            <h3 className="text-foreground truncate text-sm font-medium">
-              {theme.name}
-            </h3>
-            {theme.isActiveDefault ? (
-              <Badge className="px-1.5 py-0 text-[10px]">{t("default")}</Badge>
-            ) : (
-              theme.isDefault &&
-              !isTeamTheme && (
-                <Badge className="px-1.5 py-0 text-[10px]" variant="outline">
-                  {t("yourDefault")}
-                </Badge>
-              )
-            )}
-            {theme.isPublished && (
-              <Badge className="px-1.5 py-0 text-[10px]" variant="secondary">
-                {t("published")}
-              </Badge>
-            )}
-          </div>
-          <p className="text-muted-foreground text-xs">
+          <h3 className="qd-tile-t">{theme.name}</h3>
+          <p className="qd-tile-m mt-1">
             {new Date(theme.createdAt).toLocaleDateString(intlLocale(locale), {
               day: "numeric",
               month: "short",
               year: "numeric",
             })}
           </p>
+          {(theme.isActiveDefault ||
+            (theme.isDefault && !isTeamTheme) ||
+            theme.isPublished) && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              {theme.isActiveDefault ? (
+                <span className="qa-status" data-tone="blue">
+                  {t("default")}
+                </span>
+              ) : (
+                theme.isDefault &&
+                !isTeamTheme && (
+                  <span className="qa-status">{t("yourDefault")}</span>
+                )
+              )}
+              {theme.isPublished && (
+                <span className="qa-status" data-tone="ok">
+                  {t("published")}
+                </span>
+              )}
+            </div>
+          )}
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

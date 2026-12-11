@@ -2024,6 +2024,37 @@ aside:has(> div > [data-docs-chat]) {
 [data-docs-chat] textarea {
   font-family: var(--hc-sans);
 }
+/* an answer: the pages' own text (.dx-prose) at the panel's size, its lists and paragraphs closer together;
+   Streamdown's own list classes (inside markers, padded items) give way to the pages' outside markers */
+[data-docs-chat] .dx-answer {
+  font-size: 14.5px;
+  line-height: 23px;
+}
+[data-docs-chat]
+  .dx-answer
+  :where(p, ul, ol, blockquote, dl):not(:where(.not-prose, .not-prose *)) {
+  margin-block: 10px;
+}
+[data-docs-chat]
+  .dx-answer
+  :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+  padding-inline-start: 20px;
+}
+[data-docs-chat] .dx-answer :where(li):not(:where(.not-prose, .not-prose *)) {
+  margin-block: 4px;
+  padding-block: 0;
+}
+[data-docs-chat]
+  .dx-answer
+  :where(li > p):not(:where(.not-prose, .not-prose *)) {
+  margin-block: 0;
+}
+[data-docs-chat] .dx-answer > :first-child {
+  margin-top: 0;
+}
+[data-docs-chat] .dx-answer > :last-child {
+  margin-bottom: 0;
+}
 /* the mono small label: suggestions, sources */
 .dx-label {
   font: 400 11px / 1.3 var(--hc-mono);

@@ -289,8 +289,9 @@
     transparent
   );
 }
-/* the rail's arrows: square, a hairline, on the stage's middle */
-.qx-clean .qx-cm-arrow {
+/* the rail's arrows: square, a hairline, on the stage's middle (also the legacy theme dialog's, portalled outside
+   the root: hence :root:has(.qx-clean)) */
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-arrow {
   width: 40px;
   height: 40px;
   border: 1px solid var(--hc-line2);
@@ -304,12 +305,13 @@
     transform var(--t-press) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .qx-clean .qx-cm-arrow:hover {
+  :is(.qx-clean, :root:has(.qx-clean)) .qx-cm-arrow:hover {
     border-color: var(--hc-ink2);
   }
 }
-/* the button already sits up by half its height (Tailwind's translate property), so the press only scales */
-.qx-clean .qx-cm-arrow:active {
+/* the button already sits up by half its height (Tailwind's translate property), so the press only scales (the
+   legacy theme dialog's arrows, portalled outside the root, too) */
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-arrow:active {
   transform: scale(0.97);
 }
 .qx-clean .qx-cm-arrow svg {
@@ -330,7 +332,7 @@
 .qx-clean .qx-cm-card {
   background: var(--hc-bg);
 }
-.qx-clean .qx-cm-stage {
+:is(.qx-clean, :root:has(.qx-clean)) .qx-cm-stage {
   background: var(--hc-bg2);
 }
 .qx-clean .qx-cm-art {
@@ -377,7 +379,8 @@
     transition-duration: var(--t-state);
   }
 }
-.qx-clean .qx-cm-card:has(> a:focus-visible) .qx-cm-art::before,
+/* the card's link (or, on a legacy theme, its preview button) in focus */
+.qx-clean .qx-cm-card:has(> :is(a, button):focus-visible) .qx-cm-art::before,
 .qx-clean a.qx-cm-maker:focus-visible::before {
   --c: var(--hc-blue);
   opacity: 1;
@@ -413,7 +416,7 @@
     transform: none;
   }
 }
-.qx-clean .qx-cm-card > a:focus-visible {
+.qx-clean .qx-cm-card > :is(a, button):focus-visible {
   outline: none;
 }
 .qx-clean .qx-cm-text {
@@ -439,6 +442,18 @@
   width: 6px;
   height: 6px;
   background: var(--hc-blue);
+}
+/* a legacy theme's tags on the stage: small white tags with a hairline, in the words their makers chose */
+.qx-clean .qx-cm-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 11.5px / 18px var(--hc-sans);
+  color: var(--hc-ink);
+  white-space: nowrap;
 }
 /* the type mark on the stage's corner: a white square with a hairline */
 .qx-clean .qx-cm-type {
@@ -783,8 +798,9 @@
 .qx-clean .qx-cm-wall [data-wall-tile] > a > span {
   box-shadow: none;
 }
-/* a row still loading: its placeholder tiles on the page's colour, not the line's */
-.qx-clean .qx-cm-wall [data-deferred] > [aria-hidden] > div > div > div {
+/* a chunk still loading (components/community/deferred-community.tsx): its skeleton's bars on the page's colour, not
+   the line's (the tiles under them are hidden while it loads) */
+.qx-clean .qx-cm-wall [data-deferred] > [aria-busy="true"] {
   background: var(--hc-bg2);
 }
 @media (max-width: 720px) {
