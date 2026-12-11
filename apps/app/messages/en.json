@@ -8935,6 +8935,7 @@
           "viewAll": "View all",
           "noDynamicCodesYetTheyre": "No dynamic codes yet. They're QR codes you can re-point after printing, with scan analytics.",
           "workspaceValuePlan": "{workspace} · {value} plan",
+          "valuePlan": "{value} plan",
           "home": "Home",
           "dynamicQrCodes": "Dynamic QR codes",
           "scansAllTime": "Scans, all time",
@@ -9327,7 +9328,8 @@
         "expandSidebar": "Expand sidebar",
         "collapseSidebar": "Collapse sidebar",
         "upgrade": "Upgrade",
-        "upgradeToPro": "Upgrade to Pro"
+        "upgradeToPro": "Upgrade to Pro",
+        "codesUsed": "{used} of {limit} dynamic codes"
       },
       "appTopbar": {
         "breadcrumb": "Breadcrumb",
@@ -9369,7 +9371,9 @@
         "importCodes": "Import codes",
         "openTheEditor": "Open the editor",
         "newDynamicQrCode": "New dynamic QR code",
-        "moreToCreate": "More to create"
+        "moreToCreate": "More to create",
+        "newPage": "New page",
+        "newBarcode": "New barcode"
       },
       "helpMenu": {
         "helpValueNewUpdates": "Help, {value} new updates",

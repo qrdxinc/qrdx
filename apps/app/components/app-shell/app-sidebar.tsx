@@ -15,7 +15,7 @@ import {
 } from "iconsax-reactjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   type ReactElement,
   Suspense,
@@ -30,6 +30,7 @@ import { useAvailability } from "@/components/availability-provider";
 import { useContentText } from "@/components/i18n/content-text";
 import { OrgSwitcher } from "@/components/org-switcher";
 import { useCan } from "@/components/workspace-provider";
+import { formatCount } from "@/lib/format-count";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { workspaceHref } from "@/lib/workspace-paths";
 import { useCreate } from "./create-actions";
@@ -322,6 +323,39 @@ function AreaPanel({
 }
 
 /**
+ * The foot's usage line on a plan that caps dynamic codes: "3 of 5 dynamic
+ * codes" over a thin meter, linking to Plan & usage. From 90% the limit
+ * notice under it says it louder, so this line steps aside.
+ */
+function CodesUsage({
+  codes,
+  href,
+  onNavigate,
+}: {
+  codes: NonNullable<ShellData["codes"]>;
+  href: string;
+  onNavigate?: () => void;
+}) {
+  const t = useTranslations("app.shell.appSidebar");
+  const locale = useLocale();
+  if (codes.limit <= 0 || codes.used / codes.limit >= 0.9) return null;
+  const share = Math.min(1, codes.used / codes.limit);
+  return (
+    <Link className="qc-use" href={href} onClick={onNavigate}>
+      <span>
+        {t("codesUsed", {
+          used: formatCount(codes.used, locale),
+          limit: formatCount(codes.limit, locale),
+        })}
+      </span>
+      <span aria-hidden className="qc-use-bar">
+        <span style={{ transform: `scaleX(${share})` }} />
+      </span>
+    </Link>
+  );
+}
+
+/**
  * The sidebar, shared by the desktop rail and the mobile sheet. Its areas
  * (nav-areas.ts) are the dashboard, Codes, Pages & forms and Settings; the
  * URL picks the open one, and changing it slides the panels sideways
@@ -458,6 +492,13 @@ export function AppSidebar({
       </div>
 
       <div className="qa-foot">
+        {shell?.codes && !collapsed && (
+          <CodesUsage
+            codes={shell.codes}
+            href={shell.limits.usageHref}
+            onNavigate={onNavigate}
+          />
+        )}
         {shell && showsSidebarUpgrade(shell.limits) && (
           <UpgradeRow collapsed={collapsed} onNavigate={onNavigate} />
         )}

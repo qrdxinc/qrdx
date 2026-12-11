@@ -18,42 +18,70 @@ import {
   ScanBarcode,
   TaskSquare,
 } from "iconsax-reactjs";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { useCan, useWorkspaceHref } from "@/components/workspace-provider";
-import { useCreate } from "./create-actions";
+import {
+  useCan,
+  useWorkspace,
+  useWorkspaceHref,
+} from "@/components/workspace-provider";
+import { workspaceHref } from "@/lib/workspace-paths";
+import { type CreateKind, useCreate } from "./create-actions";
+import { isSettingsPath } from "./nav-config";
+
+/** What the main half makes: a page in Pages & forms, a barcode among the barcodes, else a dynamic code. */
+export function mainCreateKind(
+  pathname: string | null,
+  slug: string | null,
+): Extract<CreateKind, "code" | "page" | "barcode"> {
+  if (!(pathname && slug)) return "code";
+  const at = (path: string) => {
+    const base = workspaceHref(slug, path);
+    return pathname === base || pathname.startsWith(`${base}/`);
+  };
+  if (at("/pages")) return "page";
+  if (at("/barcodes")) return "barcode";
+  return "code";
+}
 
 /**
- * The app's one "make something" entry point, on every app page: a split
- * button. The main half starts a dynamic code; the arrow lists the rest.
- *
- * It is outlined, never filled: Home, Codes and Pages put their own
- * filled "New …" button in the page header, and one filled button a screen
- * is enough. Both halves stay `ghost` inside the bordered wrapper
- * (tests/app-shell/create-menu.test.tsx pins it).
+ * The app's one "make something" entry point and the screen's one primary
+ * action: a blue split button at the end of the top bar (styles/
+ * clean-calm.css .qa-split). The main half makes what the area is about (a
+ * page in Pages & forms, a barcode among the barcodes, else a dynamic code);
+ * the arrow lists everything. Page heads don't repeat it. Settings pages
+ * have their own primary (Save), so it stays out of them.
  */
 export function CreateMenu() {
   const t = useTranslations("app.shell.createMenu");
   const create = useCreate();
   const href = useWorkspaceHref();
+  const pathname = usePathname();
+  const slug = useWorkspace()?.slug ?? null;
   // Viewers and billing members can't create anything in the workspace.
   const canWrite = useCan("content.write");
-  if (!canWrite) return null;
+  if (!canWrite || (pathname && isSettingsPath(pathname))) return null;
+  const main = mainCreateKind(pathname, slug);
+  const mainLabel =
+    main === "page"
+      ? t("newPage")
+      : main === "barcode"
+        ? t("newBarcode")
+        : t("newCode");
 
   return (
-    // styles/clean-app.css .qa-split: one hairline round both halves.
     <div className="qa-split">
       <Button
-        aria-label={t("newDynamicQrCode")}
-        onClick={() => create("code")}
-        variant="ghost"
+        aria-label={main === "code" ? t("newDynamicQrCode") : mainLabel}
+        onClick={() => create(main)}
       >
         <Add aria-hidden />
-        <span className="hidden sm:inline">{t("newCode")}</span>
+        <span className="hidden sm:inline">{mainLabel}</span>
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button aria-label={t("moreToCreate")} variant="ghost">
+          <Button aria-label={t("moreToCreate")}>
             <ArrowDown2 aria-hidden />
           </Button>
         </DropdownMenuTrigger>

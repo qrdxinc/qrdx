@@ -1,0 +1,433 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean-app.css is; no two of these rules style the same element */
+/*
+ * The signed-in app's second pass (12 Dec): calm, with one thing leading.
+ * AppFrame's root carries .qa-calm beside .qx-app (the self-hosted /admin
+ * shares the frame but not this class, so it keeps its look). Loaded after
+ * the app's other sheets (clean-app, clean-dash, clean-account-settings,
+ * clean-settings), so these rules are the last word inside the app.
+ *
+ * The rules of the pass (lane briefs, APP-DESIGN.md):
+ * - One primary per screen: the blue split "New code" at the end of the top
+ *   bar (create-menu.tsx), or a settings page's Save. Everything else is a
+ *   hairline or a quiet text button.
+ * - Space and surfaces, not lines: a raised panel (--qc-panel) groups what
+ *   belongs together; sections are separated by space; at most one hairline
+ *   between major regions; rows inside a panel by a faint divider.
+ * - A four-step type ladder in sentence case: page title (Funnel Display 26,
+ *   semibold), section heading (Funnel Sans 15, semibold), body and labels
+ *   (13–14), meta (12, muted). Mono only for short links, IDs and keys.
+ * - Controls 32 / 36 / 40 px high (the design system's own sm / default / lg).
+ */
+
+/* =================== tokens =================== */
+
+:root:has(.qa-calm) {
+  /* a panel raised a step off the page, its edge (light only), the faint line between rows inside it */
+  --qc-panel: #fafafa;
+  --qc-panel-line: #ececee;
+  --qc-div: #ececee;
+  --qc-hov: #f4f4f5;
+}
+:root.dark:has(.qa-calm),
+:root[data-theme="dark"]:has(.qa-calm) {
+  --qc-panel: #111113;
+  --qc-panel-line: rgb(255 255 255 / 0.04);
+  --qc-div: rgb(255 255 255 / 0.06);
+  --qc-hov: rgb(255 255 255 / 0.035);
+}
+
+/* =================== the voice: buttons in sentence case =================== */
+
+/* Every button in the app (the design system's Button, one a Radix trigger renders asChild, an alert dialog's
+   Cancel and action): Funnel Sans 13.5 medium, as written. The kit's mono capitals stay on the public pages. */
+:is(.qa-calm, :root:has(.qa-calm))
+  :is(
+    [data-slot="button"],
+    [data-slot="alert-dialog-trigger"][data-variant],
+    [data-slot="dialog-trigger"][data-variant],
+    [data-slot="dropdown-menu-trigger"][data-variant],
+    [data-slot="popover-trigger"][data-variant],
+    [data-slot="alert-dialog-footer"] > button
+  ):not([data-size^="icon"]) {
+  font-family: var(--hc-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* The design system's own heights: 36 default, 32 small, 40 large. */
+:is(.qa-calm, :root:has(.qa-calm))
+  :is(
+    [data-slot="button"],
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-size="default"]:not(.qa-top *),
+:root:has(.qa-calm) [data-slot="alert-dialog-footer"] > button {
+  height: 36px;
+}
+:is(.qa-calm, :root:has(.qa-calm))
+  :is(
+    [data-slot="button"],
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-variant][data-size="sm"]:not(.qa-top *) {
+  height: 32px;
+  font-size: 13px;
+}
+:is(.qa-calm, :root:has(.qa-calm))
+  :is(
+    [data-slot="button"],
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dropdown-menu-trigger"],
+    [data-slot="popover-trigger"]
+  )[data-variant][data-size="lg"]:not(.qa-top *) {
+  height: 40px;
+}
+/* A text link dressed as a button reads as a link: no fill, the blue as text. */
+:is(.qa-calm, :root:has(.qa-calm)) [data-slot="button"][data-variant="link"] {
+  height: auto;
+  padding-inline: 0;
+  color: var(--qa-blue2);
+}
+
+/* On a page (not in a dialog), destructive buttons are quiet until meant: red text on a hairline, the fill on
+   hover. A dialog's confirm stays filled. */
+.qa-calm .qa-page [data-slot="button"][data-variant="destructive"],
+.qa-calm
+  .qa-page
+  :is(
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="dialog-trigger"]
+  )[data-variant="destructive"] {
+  border: 1px solid color-mix(in srgb, var(--hc-bad) 45%, transparent);
+  background: transparent;
+  color: var(--hc-bad);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-calm .qa-page [data-slot="button"][data-variant="destructive"]:hover,
+  .qa-calm
+    .qa-page
+    :is(
+      [data-slot="alert-dialog-trigger"],
+      [data-slot="dialog-trigger"]
+    )[data-variant="destructive"]:hover {
+    border-color: var(--hc-bad);
+    background: color-mix(in srgb, var(--hc-bad) 10%, transparent);
+  }
+}
+
+/* Labels that were mono capitals: group labels, table heads, the command menu's groups, small section labels. */
+.qa-calm .qa-grp,
+:is(.qa-calm, :root:has(.qa-calm)) [cmdk-group-heading],
+:is(.qa-calm, :root:has(.qa-calm)) [data-slot="table-head"],
+.qa-calm .qs-toc p,
+.qa-calm .qs-unl > h3 {
+  font-family: var(--hc-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:is(.qa-calm, :root:has(.qa-calm)) [data-slot="table-head"] {
+  color: var(--hc-mute);
+}
+
+/* =================== surfaces =================== */
+
+/* Cards are panels: a raised step off the page, no box line on dark, a faint one on light. Only where grouping means
+   something (a card is never put round a lone section). */
+.qa-calm [data-slot="card"] {
+  border-color: var(--qc-panel-line);
+  background: var(--qc-panel);
+}
+
+/* A panel the pages use directly. */
+.qc-panel {
+  border: 1px solid var(--qc-panel-line);
+  background: var(--qc-panel);
+}
+
+/* =================== the frame =================== */
+
+/* The side column: group labels sit closer to their rows; the rule above the foot goes (space separates it). */
+.qa-calm .qa-grp {
+  padding: 20px 16px 6px;
+  color: var(--hc-dim);
+}
+.qa-calm .qa-it {
+  height: 36px;
+  font-size: 14px;
+}
+.qa-calm .qa-rail .qa-it {
+  height: 40px;
+}
+.qa-calm .qa-foot {
+  border-top: 0;
+}
+
+/* The top bar: the one blue split button at its end; search, help and the account stay quiet. */
+.qa-calm .qa-split {
+  border: 0;
+  background: var(--hc-blue);
+}
+.qa-calm .qa-split > button {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--hc-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+.qa-calm .qa-split > button + button {
+  border-inline-start: 1px solid rgb(255 255 255 / 0.22);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-calm .qa-split:hover {
+    border-color: transparent;
+  }
+  .qa-calm .qa-split > button:hover {
+    background: var(--hc-blue-h);
+  }
+}
+.qa-calm .qa-split > button:active {
+  transform: scale(0.97);
+}
+.qa-calm .qa-search {
+  border-color: var(--hc-line);
+  background: var(--qc-panel);
+}
+.qa-calm .qa-top .qa-me {
+  border-color: transparent;
+}
+
+/* =================== the page head and its sections =================== */
+
+/* The title: Funnel Display 26 semibold; the muted line under it at 14. */
+.qa-calm .qa-head {
+  margin-bottom: 32px;
+}
+.qa-calm .qa-head h1,
+.qa-calm .qa-h1 {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.4px;
+}
+.qa-calm .qa-head h1 + p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+/* A section: its heading (Funnel Sans 15 semibold), then the content; space above it, no rule under its heading. */
+.qa-calm .qa-sec > .qa-sec-h {
+  border-bottom: 0;
+}
+.qa-calm .qa-sec h2 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.1px;
+}
+.qa-calm .qa-sec[data-size="sm"] h2 {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* @media (prefers-reduced-motion: reduce): the presses above are transforms the kit already stills. */
+@media (prefers-reduced-motion: reduce) {
+  .qa-calm .qa-split > button:active {
+    transform: none;
+  }
+}
+
+/* =================== lists: one panel of rows =================== */
+
+/* The rows sit in a panel, divided by a faint line; the row under the pointer a step lighter. */
+.qa-calm .qc-list {
+  border: 1px solid var(--qc-panel-line);
+  background: var(--qc-panel);
+}
+.qa-calm .qc-list > li + li {
+  border-top: 1px solid var(--qc-div);
+}
+.qa-calm .qc-list .qa-row {
+  min-height: 64px;
+  gap: 14px;
+  margin-inline: 0;
+  padding: 10px 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-calm .qc-list .qa-row:hover {
+    background: var(--qc-hov);
+  }
+}
+/* The code itself, on its own background, no frame round it. */
+.qa-calm .qc-list .qa-thumb {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+}
+.qa-calm .qa-row-n b {
+  font-weight: 500;
+  color: var(--hc-ink);
+}
+.qa-calm .qa-row-s {
+  font-size: 12px;
+}
+
+/* An empty list: what to do next, and the way to do it. */
+.qc-empty {
+  padding: 24px;
+  border: 1px dashed var(--hc-line2);
+}
+
+/* =================== Home =================== */
+
+.qc-home {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.qa-calm .qc-home > .qa-head {
+  margin-bottom: 0;
+}
+
+/* The numbers as one quiet summary: scans lead in Doto (the page's one big number); codes and pages beside it in the
+   body face. Each links to its page; no boxes. */
+.qc-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px 64px;
+}
+.qc-hero,
+.qc-fig {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  outline: none;
+}
+.qc-hero {
+  gap: 12px;
+}
+.qc-fig {
+  gap: 6px;
+}
+.qc-hero:focus-visible,
+.qc-fig:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--qa-blue2);
+}
+.qc-sum-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 13px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+.qc-sum-l svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--hc-dim);
+  transition:
+    color var(--t-colour) ease,
+    transform var(--t-state) var(--ease-out);
+}
+.qc-hero-n {
+  font: 700 56px / 56px var(--hc-dot);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+  white-space: nowrap;
+}
+.qc-figs {
+  display: flex;
+  gap: 48px;
+  padding-bottom: 2px;
+}
+.qc-fig-n {
+  font: 600 22px / 28px var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+  color: var(--hc-ink);
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qc-hero, .qc-fig):hover .qc-sum-l {
+    color: var(--hc-ink);
+  }
+  :is(.qc-hero, .qc-fig):hover .qc-sum-l svg {
+    color: var(--hc-ink);
+    transform: translateX(2px);
+  }
+  [dir="rtl"] :is(.qc-hero, .qc-fig):hover .qc-sum-l svg {
+    transform: translateX(-2px) scaleX(-1);
+  }
+}
+@media (max-width: 639px) {
+  .qc-home {
+    gap: 32px;
+  }
+  .qc-hero-n {
+    font-size: 44px;
+    line-height: 44px;
+  }
+  .qc-figs {
+    gap: 32px;
+  }
+  .qc-fig-n {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qc-sum-l svg {
+    transition: color var(--t-colour) ease;
+  }
+}
+
+/* The foot's usage line (capped plans): the count over a thin meter, linking to Plan & usage. */
+.qc-use {
+  display: grid;
+  gap: 8px;
+  padding: 4px 0;
+  font: 400 12.5px / 16px var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-mute);
+  outline: none;
+  transition: color var(--t-colour) ease;
+}
+.qc-use:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--qa-blue2);
+}
+.qc-use-bar {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  background: var(--hc-line);
+}
+.qc-use-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--hc-ink2);
+  transform-origin: left center;
+}
+[dir="rtl"] .qc-use-bar > span {
+  transform-origin: right center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qc-use:hover {
+    color: var(--hc-ink);
+  }
+}

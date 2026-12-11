@@ -12,16 +12,14 @@ import type { HomeFirstRun } from "./first-run-rules";
 import { FirstCodeButton, FirstStepsCard } from "./first-steps-card";
 import type { HomeData } from "./home-data";
 import { InviteCard } from "./invite-card";
-import { NewCodeButton } from "./new-code-button";
 import type { HomeProMoments } from "./pro-moments";
 import { WhereHeardCard } from "./where-heard-card";
 
 /**
- * One figure of the strip under the header (styles/clean-app.css .qa-kpi):
- * the label and an arrow to its page, then the number in Doto. The cells
- * share their hairlines; no box of their own.
+ * A figure beside the hero number (styles/clean-calm.css .qc-fig): the
+ * label and an arrow to its page over the number in the body face.
  */
-function Stat({
+function Figure({
   href,
   label,
   value,
@@ -31,12 +29,12 @@ function Stat({
   value: string;
 }) {
   return (
-    <Link className="qa-kpi" href={href}>
-      <span className="qa-kpi-l">
+    <Link className="qc-fig" href={href}>
+      <span className="qc-sum-l">
         {label}
         <ArrowRight aria-hidden className="rtl:-scale-x-100" />
       </span>
-      <span className="qa-kpi-n">{value}</span>
+      <span className="qc-fig-n">{value}</span>
     </Link>
   );
 }
@@ -69,41 +67,42 @@ export function HomeView({
   const newest = data.recent[0];
 
   return (
-    <div className="space-y-8">
+    // styles/clean-calm.css .qc-home: the workspace and its plan, the numbers
+    // as one quiet summary (scans lead), then what to do next and the newest
+    // codes. New code is the top bar's; Home doesn't repeat it.
+    <div className="qc-home">
       <PageHeader
-        description={t("workspaceValuePlan", {
-          workspace,
-          value: PLAN_NAMES[data.plan],
-        })}
-        title={t("home")}
-      >
-        <NewCodeButton />
-      </PageHeader>
+        description={t("valuePlan", { value: PLAN_NAMES[data.plan] })}
+        title={workspace}
+      />
 
-      {/* One ruled strip of figures, not three cards. */}
-      <div className="qa-kpis">
-        <Stat
-          href={href("/codes")}
-          label={t("dynamicQrCodes")}
-          value={
-            data.codes.limit === null
-              ? number(data.codes.used)
-              : t("usedOfLimit", {
-                  used: number(data.codes.used),
-                  limit: number(data.codes.limit),
-                })
-          }
-        />
-        <Stat
-          href={href("/analytics")}
-          label={t("scansAllTime")}
-          value={number(data.totalScans)}
-        />
-        <Stat
-          href={href("/pages")}
-          label={t("landingPages")}
-          value={number(data.pages)}
-        />
+      <div className="qc-sum">
+        <Link className="qc-hero" href={href("/analytics")}>
+          <span className="qc-sum-l">
+            {t("scansAllTime")}
+            <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+          </span>
+          <span className="qc-hero-n">{number(data.totalScans)}</span>
+        </Link>
+        <div className="qc-figs">
+          <Figure
+            href={href("/codes")}
+            label={t("dynamicQrCodes")}
+            value={
+              data.codes.limit === null
+                ? number(data.codes.used)
+                : t("usedOfLimit", {
+                    used: number(data.codes.used),
+                    limit: number(data.codes.limit),
+                  })
+            }
+          />
+          <Figure
+            href={href("/pages")}
+            label={t("landingPages")}
+            value={number(data.pages)}
+          />
+        </div>
       </div>
 
       {firstRun.firstSteps && (
@@ -123,8 +122,7 @@ export function HomeView({
         />
       )}
 
-      {/* The newest codes sit on the page as ruled rows, with no box around
-          them (styles/clean-app.css .qa-rows). */}
+      {/* The newest codes as one panel of rows (styles/clean-calm.css .qc-list). */}
       <section aria-labelledby="home-recent-title" className="qa-sec">
         <div className="qa-sec-h flex items-center justify-between gap-4 pb-3">
           <h2 id="home-recent-title">{t("recentCodes")}</h2>
@@ -136,14 +134,14 @@ export function HomeView({
           )}
         </div>
         {data.recent.length === 0 ? (
-          <div className="mt-4">
-            <p className="text-muted-foreground text-sm">
+          <div className="qc-empty">
+            <p className="text-muted-foreground text-sm text-pretty">
               {t("noDynamicCodesYetTheyre")}
             </p>
             <FirstCodeButton />
           </div>
         ) : (
-          <ul className="qa-rows">
+          <ul className="qa-rows qc-list">
             {data.recent.map((code) => {
               const status =
                 code.status === "active"
@@ -176,7 +174,7 @@ export function HomeView({
                       </span>
                     )}
                     <span className="qa-row-n">
-                      {number(code.scans)}{" "}
+                      <b>{number(code.scans)}</b>{" "}
                       {code.scans === 1 ? t("scan") : t("scans")}
                     </span>
                   </Link>
