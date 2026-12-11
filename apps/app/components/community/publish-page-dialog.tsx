@@ -45,10 +45,13 @@ const loadPagePreview = () => import("./page-preview");
 function PhoneShape() {
   return (
     <div
-      className="aspect-[9/19.5] w-full rounded-[13.5cqw] [container-type:inline-size]"
+      className="aspect-[9/19.5] w-full [container-type:inline-size]"
       data-device="phone"
-      skullet-block=""
-    />
+    >
+      {/* The body's corners, in units of the phone's width as the phone's
+          own are: an element can't size itself by its own container. */}
+      <div className="size-full rounded-[13.5cqw]" skullet-block="" />
+    </div>
   );
 }
 
