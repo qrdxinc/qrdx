@@ -683,7 +683,8 @@ export function TwoFactorSetupDialog({
                     ))}
                   </InputOTP>
                   <div className="flex min-h-5 items-center justify-center">
-                    {busy ? (
+                    {/* The sample is drawn while the key is made: not checking a code */}
+                    {busy && shown !== SAMPLE_SETUP ? (
                       <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
                         <FinderTrace aria-hidden className="size-3.5" />
                         {t("checkingCode")}
