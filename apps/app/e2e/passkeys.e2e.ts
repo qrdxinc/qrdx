@@ -330,10 +330,18 @@ const dialogClosed = (page: Page, title: string, timeout = 20_000) =>
     timeout,
   });
 
+/**
+ * The text of the dialog titled `title` once it has loaded: while it loads,
+ * its skeleton draws a sample ([skullet-loading]) with a sample address.
+ */
 const dialogText = (page: Page, title: string) =>
-  page.evaluate(
-    (t: string) => window.__e2e.byRole("dialog", t)?.textContent ?? "",
-    title,
+  page.waitFor(
+    (t: string) => {
+      const dialog = window.__e2e.byRole("dialog", t);
+      if (!dialog || dialog.querySelector("[skullet-loading]")) return "";
+      return dialog.textContent ?? "";
+    },
+    { args: [title] as never[] },
   ) as Promise<string>;
 
 /** Types a code into the 6-digit field of the dialog titled `title`. */
@@ -1002,7 +1010,7 @@ async function main() {
       // 2FA is on, so the passkey confirms (no emailed confirmation code).
       const code = await nextLogged("email-change code", NEW_EMAIL, previous);
       await page.waitFor(() =>
-        /Enter the 6-digit code we sent/.test(
+        /a 6-digit code should arrive there/.test(
           window.__e2e.byRole("dialog", "Change your email")?.textContent ?? "",
         ),
       );
@@ -1040,7 +1048,12 @@ async function main() {
       // Switch to the passkey: picking it opens the prompt.
       await clickButton(page, "Use another method", CONFIRM);
       await clickButton(page, "Use your passkey", CONFIRM);
-      await page.waitFor(() => location.pathname === "/", { timeout: 30_000 });
+      // Home: "/", or the playground it opens on a server without the
+      // marketing site (SITE_ORIGIN unset).
+      await page.waitFor(
+        () => location.pathname === "/" || location.pathname === "/playground",
+        { timeout: 30_000 },
+      );
       const gone = sql(
         `select count(*) from "user" where email in ('${EMAIL}', '${NEW_EMAIL}');`,
       );
