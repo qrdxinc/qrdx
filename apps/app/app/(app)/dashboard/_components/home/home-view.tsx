@@ -76,119 +76,132 @@ export function HomeView({
         title={workspace}
       />
 
-      <div className="qc-sum">
-        <Link className="qc-hero" href={href("/analytics")}>
-          <span className="qc-sum-l">
-            {t("scansAllTime")}
-            <ArrowRight aria-hidden className="rtl:-scale-x-100" />
-          </span>
-          <span className="qc-hero-n">{number(data.totalScans)}</span>
-        </Link>
-        <div className="qc-figs">
-          <Figure
-            href={href("/codes")}
-            label={t("dynamicQrCodes")}
-            value={
-              data.codes.limit === null
-                ? number(data.codes.used)
-                : t("usedOfLimit", {
-                    used: number(data.codes.used),
-                    limit: number(data.codes.limit),
-                  })
-            }
-          />
-          <Figure
-            href={href("/pages")}
-            label={t("landingPages")}
-            value={number(data.pages)}
-          />
-        </div>
-      </div>
-
-      {firstRun.firstSteps && (
-        <FirstStepsCard
-          codeHref={
-            newest ? href(`/codes/${encodeURIComponent(newest.id)}`) : null
-          }
-          steps={firstRun.firstSteps}
-        />
-      )}
-
-      {moments.codeLive && (
-        <CodeLiveCard
-          card={moments.codeLive}
-          invite={firstRun.inviteLine}
-          organizationId={organizationId}
-        />
-      )}
-
-      {/* The newest codes as one panel of rows (styles/clean-calm.css .qc-list). */}
-      <section aria-labelledby="home-recent-title" className="qa-sec">
-        <div className="qa-sec-h flex items-center justify-between gap-4 pb-3">
-          <h2 id="home-recent-title">{t("recentCodes")}</h2>
-          {data.recent.length > 0 && (
-            <Link className="qa-more" href={href("/codes")}>
-              {t("viewAll")}
-              <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+      {/* Two columns only when a side card is due (first-run.ts already
+          leaves out the ones the account hid), decided here on the server so
+          nothing jumps when the cards mount. */}
+      <div
+        className="qc-home-cols"
+        data-side={firstRun.invite || firstRun.askWhereHeard ? "" : undefined}
+      >
+        <div className="qc-home-main">
+          <div className="qc-sum">
+            <Link className="qc-hero" href={href("/analytics")}>
+              <span className="qc-sum-l">
+                {t("scansAllTime")}
+                <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+              </span>
+              <span className="qc-hero-n">{number(data.totalScans)}</span>
             </Link>
-          )}
-        </div>
-        {data.recent.length === 0 ? (
-          <div className="qc-empty">
-            <p className="text-muted-foreground text-sm text-pretty">
-              {t("noDynamicCodesYetTheyre")}
-            </p>
-            <FirstCodeButton />
+            <div className="qc-figs">
+              <Figure
+                href={href("/codes")}
+                label={t("dynamicQrCodes")}
+                value={
+                  data.codes.limit === null
+                    ? number(data.codes.used)
+                    : t("usedOfLimit", {
+                        used: number(data.codes.used),
+                        limit: number(data.codes.limit),
+                      })
+                }
+              />
+              <Figure
+                href={href("/pages")}
+                label={t("landingPages")}
+                value={number(data.pages)}
+              />
+            </div>
           </div>
-        ) : (
-          <ul className="qa-rows qc-list">
-            {data.recent.map((code) => {
-              const status =
-                code.status === "active"
-                  ? code.paused
-                    ? t("statuses.paused")
-                    : null
-                  : t(`statuses.${code.status}`);
-              return (
-                <li key={code.id}>
-                  {/* Each code shows as the code itself, in its saved design. */}
-                  <Link
-                    className="qa-row"
-                    href={href(`/codes/${encodeURIComponent(code.id)}`)}
-                  >
-                    <CodeQr
-                      className="qa-thumb"
-                      style={code.style}
-                      value={code.qrValue}
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="qa-row-t">{code.title}</span>
-                      <span className="qa-row-s">{code.shortLink}</span>
-                    </span>
-                    {status && (
-                      <span
-                        className="qa-status"
-                        data-tone={code.status === "active" ? "warn" : "dim"}
+
+          {firstRun.firstSteps && (
+            <FirstStepsCard
+              codeHref={
+                newest ? href(`/codes/${encodeURIComponent(newest.id)}`) : null
+              }
+              steps={firstRun.firstSteps}
+            />
+          )}
+
+          {moments.codeLive && (
+            <CodeLiveCard
+              card={moments.codeLive}
+              invite={firstRun.inviteLine}
+              organizationId={organizationId}
+            />
+          )}
+
+          {/* The newest codes as one panel of rows (styles/clean-calm.css .qc-list). */}
+          <section aria-labelledby="home-recent-title" className="qa-sec">
+            <div className="qa-sec-h flex items-center justify-between gap-4 pb-3">
+              <h2 id="home-recent-title">{t("recentCodes")}</h2>
+              {data.recent.length > 0 && (
+                <Link className="qa-more" href={href("/codes")}>
+                  {t("viewAll")}
+                  <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+                </Link>
+              )}
+            </div>
+            {data.recent.length === 0 ? (
+              <div className="qc-empty">
+                <p className="text-muted-foreground text-sm text-pretty">
+                  {t("noDynamicCodesYetTheyre")}
+                </p>
+                <FirstCodeButton />
+              </div>
+            ) : (
+              <ul className="qa-rows qc-list">
+                {data.recent.map((code) => {
+                  const status =
+                    code.status === "active"
+                      ? code.paused
+                        ? t("statuses.paused")
+                        : null
+                      : t(`statuses.${code.status}`);
+                  return (
+                    <li key={code.id}>
+                      {/* Each code shows as the code itself, in its saved design. */}
+                      <Link
+                        className="qa-row"
+                        href={href(`/codes/${encodeURIComponent(code.id)}`)}
                       >
-                        {status}
-                      </span>
-                    )}
-                    <span className="qa-row-n">
-                      <b>{number(code.scans)}</b>{" "}
-                      {code.scans === 1 ? t("scan") : t("scans")}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-
-      {/* After the visitor's own codes, never ahead of them. */}
-      {firstRun.invite && <InviteCard link={firstRun.invite.link} />}
-
-      {firstRun.askWhereHeard && <WhereHeardCard />}
+                        <CodeQr
+                          className="qa-thumb"
+                          style={code.style}
+                          value={code.qrValue}
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="qa-row-t">{code.title}</span>
+                          <span className="qa-row-s">{code.shortLink}</span>
+                        </span>
+                        {status && (
+                          <span
+                            className="qa-status"
+                            data-tone={
+                              code.status === "active" ? "warn" : "dim"
+                            }
+                          >
+                            {status}
+                          </span>
+                        )}
+                        <span className="qa-row-n">
+                          <b>{number(code.scans)}</b>{" "}
+                          {code.scans === 1 ? t("scan") : t("scans")}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </div>
+        {/* After the visitor's own codes, never ahead of them: beside them
+            from 1,280 px, under them below. */}
+        <aside className="qc-home-side">
+          {firstRun.invite && <InviteCard link={firstRun.invite.link} />}
+          {firstRun.askWhereHeard && <WhereHeardCard />}
+        </aside>
+      </div>
     </div>
   );
 }

@@ -669,12 +669,43 @@
 
 /* =================== the page's width =================== */
 
-/* The content column stays a comfortable width at any screen, aligned to the side column (not centred in what's
-   left): lists and analytics up to 1,120 px; Home, one code's page and settings narrower (1,040). */
+/* The content column stays a comfortable width at any screen and is centred in the page column when there's room
+   (one rule for every page; the side column stays put): Home, lists and analytics up to 1,120 px; one code's page and
+   settings 1,040. */
 .qa-calm .qa-page > .qa-in {
   max-width: 1120px;
-  margin-inline: 0;
+  margin-inline: auto;
 }
-.qa-calm .qa-page > .qa-in:has(.qc-home, .qc-code, .qs, .qs-set) {
+.qa-calm .qa-page > .qa-in:has(.qc-code, .qs, .qs-set) {
   max-width: 1040px;
+}
+
+/* Home from 1,280 px: the summary and the newest codes in the main column, the side cards (the referral card, "Where
+   did you hear about QRdx?") in a narrower column beside them. Stacked below 1,280, and one column when no side card
+   is due (data-side, from the server). */
+.qc-home-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.qc-home-main,
+.qc-home-side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 40px;
+}
+.qc-home-side {
+  gap: 24px;
+}
+.qc-home-cols:not([data-side]) > .qc-home-side {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .qc-home-cols[data-side] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 40px;
+  }
 }

@@ -7532,6 +7532,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# active dynamic code} other {# active dynamic codes}} · {plan} plan, unlimited codes",
+          "unlimitedPlan": "{plan} plan · unlimited codes",
           "archivedNote": "Archived codes don't count. Existing codes keep redirecting on every plan.",
           "newCode": "New code"
         },
@@ -7730,6 +7731,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# page} other {# pages}} · {plan} plan, unlimited pages",
+          "unlimitedPagesPlan": "{plan} plan · unlimited pages",
           "viewLivePage": "View live page",
           "copyShortLink": "Copy short link",
           "qrCodeAnalytics": "QR code & analytics",

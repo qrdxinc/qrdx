@@ -121,10 +121,8 @@ export function PageUsageMeter({ usage }: { usage: PageUsage }) {
   if (usage.limit === null) {
     return (
       <p className="text-muted-foreground text-sm">
-        {t("unlimitedPagesUsage", {
-          count: usage.used,
-          plan: PLAN_NAMES[usage.plan],
-        })}
+        {/* The count is by the title; this line is the plan. */}
+        {t("unlimitedPagesPlan", { plan: PLAN_NAMES[usage.plan] })}
       </p>
     );
   }
