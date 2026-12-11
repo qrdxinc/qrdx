@@ -13,7 +13,13 @@ import {
   SearchZoomIn as ZoomIn,
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { createFrameReader, type DetectedCode, getDetector } from "./detector";
 
 // Torch and zoom are Image Capture extensions, missing from TypeScript's DOM types.
@@ -58,12 +64,15 @@ export function CameraView({
   continuous,
   onActiveChange,
   onDetect,
+  demo,
 }: {
   active: boolean;
   /** Keep scanning after a detection (batch mode). */
   continuous: boolean;
   onActiveChange: (active: boolean) => void;
   onDetect: (codes: DetectedCode[]) => void;
+  /** What the idle box shows above its words until the visitor scans (viewfinder-demo.tsx). */
+  demo?: ReactNode;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const trackRef = useRef<MediaStreamTrack | null>(null);
@@ -344,7 +353,11 @@ export function CameraView({
               </>
             ) : (
               <>
-                <Camera aria-hidden className="size-10 opacity-80" />
+                {demo && !error ? (
+                  demo
+                ) : (
+                  <Camera aria-hidden className="size-10 opacity-80" />
+                )}
                 <p className="max-w-sm text-sm text-white/80">
                   {error ? t(`errors.${error}`) : t("idle")}
                 </p>
