@@ -3,20 +3,30 @@
 import { CANONICAL_ORIGIN } from "@repo/config";
 import { cn } from "@repo/design-system/lib/utils";
 import { QRCodeSVG } from "qrdx";
-import { type CSSProperties, type RefObject, useEffect, useRef } from "react";
 import {
+  type CSSProperties,
+  type RefObject,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
+import {
+  type Box,
   EDGE_GAP,
   type Grid,
+  HANG_CLEAR,
   hangFrom,
+  hangingColumn,
+  headerOf,
   SIDE_GAP,
-  standOn,
+  standingPlacer,
   usePageGrid,
 } from "./anchors";
 import type { AvoidRects } from "./cat";
 import { CHARACTER_BUTTON, seasonalCue } from "./cue";
 import { HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
-import { HeaderStage, SeasonStage } from "./site-characters";
+import { ClearOfHeader, HeaderStage, SeasonStage } from "./site-characters";
 import { CHRISTMAS_RED, Sprite, spriteHeight, spriteRatio } from "./sprite";
 import { addTick, prefersReducedMotion } from "./ticker";
 
@@ -25,6 +35,9 @@ export const TREE_WIDTH = 38;
 export const SNOWMAN_WIDTH = 38;
 const GIFT_WIDTH = 40;
 const BAUBLE_WIDTH = 24;
+const BAUBLE_REST = 56;
+/** How far the lights hang under their rule: the bulbs' last row. */
+const LIGHTS_DROP = 11;
 // The gift's lid is the top 6 of its 17 rows.
 const LID_SEAM = 6 / 17;
 
@@ -274,18 +287,57 @@ export function RuleSnow({
   );
 }
 
-/**
- * A string of lights along the header's rule in the right gutter: the wire
- * dips between pins on the rule, a bulb at each dip, blinking in two groups.
- */
-function Lights({ grid }: { grid: Grid }) {
+/** Where the lights run along the header's rule: two bulbs at least. */
+function lightsSpan(grid: Grid) {
   const top = grid.rules[0];
   const from = grid.right + SIDE_GAP;
   const to = grid.width - EDGE_GAP;
   const span = 28;
   const count = Math.floor((to - from) / span);
   if (top === undefined || count < 2) return null;
-  const width = count * span;
+  return { top, from, span, count, width: count * span };
+}
+
+/**
+ * What hangs from the header's rule in `grid` (the header's, or the page's
+ * seen as the header's): the bauble and the lights, and the columns they
+ * take, which nothing on the page may stand in.
+ */
+function christmasHangs(grid: Grid) {
+  const top = grid.rules[0];
+  const x = hangFrom(grid, "left", BAUBLE_WIDTH);
+  const bauble = x === null || top === undefined ? null : { x, y: top };
+  const lights = lightsSpan(grid);
+  const columns: Box[] = [];
+  if (bauble) {
+    columns.push(
+      hangingColumn(
+        bauble.x,
+        bauble.y,
+        BAUBLE_WIDTH,
+        BAUBLE_REST + spriteHeight("bauble", BAUBLE_WIDTH),
+      ),
+    );
+  }
+  if (lights) {
+    columns.push({
+      left: lights.from,
+      top: lights.top,
+      right: lights.from + lights.width,
+      bottom: lights.top + LIGHTS_DROP + HANG_CLEAR,
+    });
+  }
+  return { bauble, lights, columns };
+}
+
+/**
+ * A string of lights along the header's rule in the right gutter: the wire
+ * dips between pins on the rule, a bulb at each dip, blinking in two groups.
+ */
+function Lights({ grid }: { grid: Grid }) {
+  const lights = lightsSpan(grid);
+  if (!lights) return null;
+  const { top, from, span, count, width } = lights;
   const bulbs = Array.from({ length: count }, (_, i) => ({
     id: `bulb-${i}`,
     x: i * span + span / 2,
@@ -335,15 +387,14 @@ function Lights({ grid }: { grid: Grid }) {
 
 /** What hangs from the header's rule: the bauble (left), the lights (right). */
 function ChristmasHeader({ layer, grid }: { layer: HTMLElement; grid: Grid }) {
-  const x = hangFrom(grid, "left", BAUBLE_WIDTH);
-  const top = grid.rules[0] ?? 0;
+  const { bauble } = christmasHangs(grid);
   return (
     <>
-      {x !== null && (
+      {bauble && (
         <HangingCharacter
           stage={layer}
-          anchor={{ x, y: top }}
-          rest={56}
+          anchor={bauble}
+          rest={BAUBLE_REST}
           sprite="bauble"
           width={BAUBLE_WIDTH}
           ratio={spriteRatio("bauble")}
@@ -358,42 +409,51 @@ function ChristmasHeader({ layer, grid }: { layer: HTMLElement; grid: Grid }) {
   );
 }
 
-/** What stands on the page's rules, beside the corner marks, in the snow. */
+/**
+ * What stands on the page's rules, beside the corner marks, in the snow,
+ * clear of what hangs from the header: a piece whose rule is taken moves
+ * down its gutter, or across, or isn't shown, and it hides while the page
+ * scrolls it through what hangs from the stuck header.
+ */
 function ChristmasPage({ stage }: { stage: HTMLDivElement }) {
   const grid = usePageGrid(stage);
+  const columns = useMemo(() => {
+    const header = grid && headerOf(grid);
+    return header ? christmasHangs(header).columns : [];
+  }, [grid]);
   if (!grid) return null;
-  const [first, second] = grid.rules;
-  const tree = standOn(grid, first, "right", {
-    width: TREE_WIDTH,
-    height: spriteHeight("tree", TREE_WIDTH),
-  });
-  const snowman = standOn(grid, first, "left", {
-    width: SNOWMAN_WIDTH,
-    height: spriteHeight("snowman", SNOWMAN_WIDTH),
-  });
-  const gift = standOn(grid, second, "right", {
-    width: GIFT_WIDTH,
-    height: spriteHeight("gift", GIFT_WIDTH),
-  });
+  const place = standingPlacer(grid, columns);
+  const tree = place(
+    { side: "right", rule: 0 },
+    { width: TREE_WIDTH, height: spriteHeight("tree", TREE_WIDTH) },
+  );
+  const snowman = place(
+    { side: "left", rule: 0 },
+    { width: SNOWMAN_WIDTH, height: spriteHeight("snowman", SNOWMAN_WIDTH) },
+  );
+  const gift = place(
+    { side: "right", rule: 1 },
+    { width: GIFT_WIDTH, height: spriteHeight("gift", GIFT_WIDTH) },
+  );
   return (
     <>
-      {tree && first !== undefined && (
-        <>
-          <RuleSnow x={tree.x} y={first} width={TREE_WIDTH} />
+      {tree && (
+        <ClearOfHeader stage={stage} grid={grid} columns={columns}>
+          <RuleSnow x={tree.x} y={tree.rule} width={TREE_WIDTH} />
           <ChristmasTree left={tree.x} top={tree.y} />
-        </>
+        </ClearOfHeader>
       )}
-      {snowman && first !== undefined && (
-        <>
-          <RuleSnow x={snowman.x} y={first} width={SNOWMAN_WIDTH} />
+      {snowman && (
+        <ClearOfHeader stage={stage} grid={grid} columns={columns}>
+          <RuleSnow x={snowman.x} y={snowman.rule} width={SNOWMAN_WIDTH} />
           <Snowman style={{ left: snowman.x, top: snowman.y }} />
-        </>
+        </ClearOfHeader>
       )}
-      {gift && second !== undefined && (
-        <>
-          <RuleSnow x={gift.x} y={second} width={GIFT_WIDTH} />
+      {gift && (
+        <ClearOfHeader stage={stage} grid={grid} columns={columns}>
+          <RuleSnow x={gift.x} y={gift.rule} width={GIFT_WIDTH} />
           <Gift left={gift.x} top={gift.y} />
-        </>
+        </ClearOfHeader>
       )}
     </>
   );
