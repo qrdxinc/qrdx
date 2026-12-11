@@ -15,6 +15,7 @@ export default function AuditLogLoading() {
         '{"slug":"p000012"}',
       ]}
       search
+      wide={[5]}
       title="Audit Log"
     />
   );

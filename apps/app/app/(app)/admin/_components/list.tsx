@@ -109,6 +109,7 @@ export function SortHead<K extends string>({
   keys,
   hrefFor,
   className,
+  wide = false,
 }: {
   label: string;
   column: K;
@@ -116,6 +117,8 @@ export function SortHead<K extends string>({
   keys: SortKeys<K>;
   hrefFor: (sort: ListSort<K>) => string;
   className?: string;
+  /** A column the row can do without: it goes between 1024 and 1279 px (styles/clean-admin.css). */
+  wide?: boolean;
 }) {
   const active = sort.key === column;
   const ascending = sort.dir === "asc";
@@ -124,6 +127,7 @@ export function SortHead<K extends string>({
     <TableHead
       aria-sort={active ? (ascending ? "ascending" : "descending") : undefined}
       className={className}
+      data-wide={wide ? "" : undefined}
     >
       <Link
         className="qad-sort"

@@ -29,6 +29,7 @@ export function AdminPageSkeleton({
   columns,
   sample,
   rows = 10,
+  wide = [],
   list,
   before,
 }: {
@@ -43,6 +44,8 @@ export function AdminPageSkeleton({
   /** A row of typical content, repeated. */
   sample?: SampleRow;
   rows?: number;
+  /** The columns (by index) the page marks data-wide: they go between 1024 and 1279 px, as on the page. */
+  wide?: readonly number[];
   /** The page's own list when it isn't a table (the abuse page's report rows), drawn from samples. */
   list?: ReactNode;
   /** Anything the page shows above the bar (its figures). */
@@ -79,8 +82,13 @@ export function AdminPageSkeleton({
               <Table className={LIST_TABLE}>
                 <TableHeader>
                   <TableRow>
-                    {columns.map((column) => (
-                      <TableHead key={column}>{column}</TableHead>
+                    {columns.map((column, index) => (
+                      <TableHead
+                        data-wide={wide.includes(index) ? "" : undefined}
+                        key={column}
+                      >
+                        {column}
+                      </TableHead>
                     ))}
                   </TableRow>
                 </TableHeader>
@@ -91,6 +99,7 @@ export function AdminPageSkeleton({
                         <TableCell
                           data-label={index === 0 ? undefined : columns[index]}
                           data-primary={index === 0 ? "" : undefined}
+                        data-wide={wide.includes(index) ? "" : undefined}
                           key={index}
                         >
                           {cell}

@@ -170,6 +170,7 @@ export default async function AdminCodesPage({
                   keys={CODE_SORT}
                   label="Created"
                   sort={sort}
+                  wide
                 />
                 <TableHead>Status</TableHead>
                 <ActionsHead />
@@ -213,7 +214,7 @@ export default async function AdminCodesPage({
                   >
                     {formatNumber(row.scanCount)}
                   </TableCell>
-                  <TableCell data-label="Created">
+                  <TableCell data-label="Created" data-wide="">
                     {formatDate(row.createdAt)}
                   </TableCell>
                   <TableCell data-label="Status">

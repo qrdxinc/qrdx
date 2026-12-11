@@ -76,7 +76,7 @@ export default async function AdminAuditLogPage({
                 <TableHead>Action</TableHead>
                 <TableHead>Target</TableHead>
                 <TableHead>Reason</TableHead>
-                <TableHead>Details</TableHead>
+                <TableHead data-wide="">Details</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -137,6 +137,7 @@ export default async function AdminAuditLogPage({
                     <TableCell
                       className="text-muted-foreground max-w-[320px] truncate font-mono text-xs"
                       data-label="Details"
+                      data-wide=""
                       title={JSON.stringify(details)}
                     >
                       {JSON.stringify(details)}

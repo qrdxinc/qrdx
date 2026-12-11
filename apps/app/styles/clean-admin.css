@@ -389,10 +389,30 @@ a.qad-chip:focus-visible {
   height: 52px;
   font-size: 14px;
 }
+/* From 1024 the row stays a row: values wrap (an address only where it must) rather than push the list sideways,
+   the actions and the cells set to one line (a date and time, a one-line preview) keep it, and below 1280 the columns marked data-wide (the ones a row can do without) go. */
+@media (min-width: 1024px) {
+  .qad-stack [data-slot="table-head"],
+  .qad-stack [data-slot="table-cell"]:not([data-actions], .whitespace-nowrap, .truncate),
+  .qad-stack .qad-sub {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .qad-stack [data-wide] {
+    display: none;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .qad-table [data-slot="table-body"] [data-slot="table-row"]:hover {
     background: var(--qa-hov);
   }
+}
+
+/* Growth's week tables: a long head wraps rather than push the numbers out of the frame. */
+.qad-weeks [data-slot="table-head"] {
+  white-space: normal;
 }
 
 /* A head that sorts: its label and an arrow; the column it sorts by in ink. */
@@ -480,8 +500,9 @@ a.qad-chip:focus-visible {
   gap: 8px;
 }
 
-/* Phones: no head row; each row a block, the first cell on top, the others as label and value, the actions under. */
-@media (max-width: 767px) {
+/* Phones and narrow tablets (below 1024): no head row; each row a block, the first cell on top, the others as label and
+   value, the actions under. A list never scrolls sideways inside its frame. */
+@media (max-width: 1023px) {
   .qad-stack [data-slot="table-header"] {
     display: none;
   }

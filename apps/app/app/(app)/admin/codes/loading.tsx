@@ -28,6 +28,7 @@ export default function CodesLoading() {
         "DISABLE",
       ]}
       search
+      wide={[4]}
       title="QR Codes"
     />
   );
