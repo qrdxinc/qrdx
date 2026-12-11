@@ -79,6 +79,8 @@ export function StepHeader() {
         return (
           <button
             aria-controls={INSPECTOR_ID}
+            // The number is drawn; the tab's name is the step's
+            aria-label={t(step)}
             aria-selected={selected}
             className="qx-pg-step-tab"
             data-step={step}
