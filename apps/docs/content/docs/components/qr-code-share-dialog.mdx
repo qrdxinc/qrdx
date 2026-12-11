@@ -59,7 +59,7 @@ export function ShareAfterSave({ url }: { url: string }) {
 
 ## Accessibility and rendering
 
-- The dialog is your Dialog, so focus moves into it when it opens and returns to the trigger when it closes.
+- The dialog is your Dialog, so focus moves into it when it opens and returns to the trigger when it closes. On open, focus goes to the dialog itself rather than the link field, so the link isn't selected before anyone touches it; Tab reaches the field and the buttons in order.
 - The code has `aria-label="QR code: <url>"`, and the link field has a visually hidden "Link" label. The copy button's label changes to "Link copied" for a moment after a copy.
 - The **Share…** button appears only where `navigator.share` exists, after the first render in the browser, so the server's HTML and the client's first paint match.
 - Clicking the link field selects the whole link. Copying needs a secure context (HTTPS or localhost).

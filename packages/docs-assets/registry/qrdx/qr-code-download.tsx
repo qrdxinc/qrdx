@@ -8,7 +8,7 @@ import {
   getQRData,
   type QRCode,
 } from "qrdx";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useEffect, useState } from "react";
 import { cn } from "@/registry/lib/utils";
 import { Button } from "@/registry/ui/button";
 import {
@@ -125,6 +125,12 @@ export function QrCodeDownload({
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (!done) return;
+    const timer = setTimeout(() => setDone(false), 1500);
+    return () => clearTimeout(timer);
+  }, [done]);
+
   async function run(action: DownloadFormat | "copy") {
     setPending(true);
     setDone(false);
@@ -143,7 +149,6 @@ export function QrCodeDownload({
         setStatus(`Downloaded ${filename}.${action}`);
       }
       setDone(true);
-      setTimeout(() => setDone(false), 1500);
       onComplete?.(action);
     } catch (cause) {
       const failure =

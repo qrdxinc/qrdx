@@ -26,6 +26,14 @@ import { QrCodeScanner } from "@/components/qr-code-scanner";
 
 People drop an image or click to pick one. Decoding runs in the browser with qrdx's [detection helpers](/docs/qr-detection), so the image never leaves the device. The result appears with a **Copy** button, plus an **Open link** button when it is an `http` or `https` URL.
 
+To let people try it without an image of their own, pass `samples`: each one is a button under the drop zone that scans its image when clicked. `src` can be a data URL, a path on your site or a URL that allows cross-origin requests.
+
+```tsx title="components/example.tsx"
+<QrCodeScanner
+  samples={[{ label: "Ticket A114", src: "/tickets/a114.png" }]}
+/>
+```
+
 ## Examples
 
 ### Checking a result
@@ -42,6 +50,7 @@ People drop an image or click to pick one. Decoding runs in the browser with qrd
 | No code in the image | "No QR code found. Try a sharper or closer image." |
 | Not an image file | "Choose an image file." |
 | The image cannot be read | "Could not read that image." |
+| A sample's image cannot be loaded | "Could not load that sample." |
 | Found | The decoded text, with **Copy** and, for links, **Open link** |
 
 The decoder tries the whole image and four crops, at several scales, so a code that fills a small part of a screenshot is still found.
