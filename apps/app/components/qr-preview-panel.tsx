@@ -17,7 +17,11 @@ import {
 import { MIN_MODULE_MM } from "@/lib/print-size";
 import { editorCodeProps } from "@/lib/qr-design/props";
 import { useQREditorStore } from "@/store/editor-store";
-import { CONTENT_TYPES_METADATA } from "@/types/qr-content";
+import {
+  CONTENT_CATEGORIES,
+  CONTENT_TYPES_METADATA,
+  type ContentType,
+} from "@/types/qr-content";
 import type { QRStyle } from "@/types/theme";
 import { ArtCanvas, useShownArt } from "./editor/art/art-canvas";
 import { FrameTextOverlay } from "./editor/frame-inline/frame-text-overlay";
@@ -213,65 +217,166 @@ function SceneSwitch() {
   );
 }
 
-/** A line of text on the drawn object, as a bar (no words: the object is the visitor's to fill). */
-const Line = ({ width }: { width: string }) => (
-  <i data-p="line" style={{ width }} />
+/** What each kind of code asks the person in front of it to do (editor.playground.stage.scan). */
+type ScanAction =
+  | "link"
+  | "wifi"
+  | "contact"
+  | "email"
+  | "call"
+  | "message"
+  | "text"
+  | "pay"
+  | "event"
+  | "map";
+
+const ACTION_OF: Partial<Record<ContentType, ScanAction>> = {
+  wifi: "wifi",
+  vcard: "contact",
+  mecard: "contact",
+  email: "email",
+  phone: "call",
+  facetime: "call",
+  text: "text",
+  "calendar-event": "event",
+  maps: "map",
+  waze: "map",
+};
+const MESSAGE_TYPES = new Set<string>([
+  "sms",
+  "whatsapp",
+  "telegram",
+  "signal",
+  "line",
+  "messenger",
+  "viber",
+  "kakaotalk",
+  "zalo",
+]);
+const PAY_CATEGORIES = new Set(["payments", "crypto"]);
+
+function scanActionOf(type: ContentType): ScanAction {
+  const own = ACTION_OF[type];
+  if (own) return own;
+  if (MESSAGE_TYPES.has(type)) return "message";
+  const category = CONTENT_CATEGORIES.find(
+    (item) => item.id !== "popular" && item.types.includes(type),
+  );
+  return category && PAY_CATEGORIES.has(category.id) ? "pay" : "link";
+}
+
+/** A link as people say it: the host without www, with its first path part for a profile link. */
+function linkName(value: string, withPath: boolean) {
+  try {
+    const url = new URL(value);
+    const host = url.host.replace(/^www\./, "");
+    const first = url.pathname.split("/").find(Boolean);
+    return withPath && first ? `${host}/${first}` : host;
+  } catch {
+    return null;
+  }
+}
+
+/** Short enough for a heading on a card. */
+const clip = (text: string, max = 34) =>
+  text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+
+/**
+ * The words printed on a scene, from the visitor's own content (nothing
+ * invented): a heading naming what the code opens, and the line that asks
+ * people to scan it.
+ */
+function useSceneText(value: string, hasContent: boolean) {
+  const t = useTranslations("editor.playground.stage.scan");
+  const tc = useContentText();
+  const contentType = useQREditorStore((state) => state.contentType);
+  const config = useQREditorStore(
+    (state) => state.contentConfigs[state.contentType],
+  ) as Record<string, unknown> | undefined;
+  const meta = CONTENT_TYPES_METADATA.find((item) => item.type === contentType);
+  const field = (key: string) =>
+    typeof config?.[key] === "string" ? (config[key] as string).trim() : "";
+
+  let heading: string | null = null;
+  if (!hasContent) heading = linkName(value, false);
+  else if (contentType === "url") heading = linkName(value, false);
+  else if (contentType === "wifi") heading = field("ssid");
+  else if (contentType === "vcard" || contentType === "mecard")
+    heading =
+      [field("firstName"), field("lastName")].filter(Boolean).join(" ") ||
+      field("name") ||
+      field("organization");
+  else if (contentType === "email") heading = field("recipient");
+  else if (contentType === "phone") heading = field("phoneNumber");
+  else if (contentType === "text") heading = value.trim().split("\n")[0];
+  else heading = linkName(value, true);
+
+  const action = scanActionOf(hasContent ? contentType : "url");
+  return {
+    heading: clip(heading || (meta ? tc(meta.label) : "")),
+    action: t(action),
+  };
+}
+
+/** The phone's status bar, drawn: signal, Wi-Fi and battery as shapes, no clock. */
+const StatusBar = () => (
+  <span aria-hidden data-p="status">
+    <i data-p="signal" />
+    <i data-p="wifi" />
+    <i data-p="battery" />
+  </span>
 );
 
 /** What's drawn around the code in each scene, before and after it. */
-function sceneParts(scene: StageScene): {
+function sceneParts(
+  scene: StageScene,
+  text: { heading: string; action: string },
+): {
   before: React.ReactNode;
   after: React.ReactNode;
 } {
+  const heading = (
+    <b data-p="heading" dir="auto">
+      {text.heading}
+    </b>
+  );
+  const action = <span data-p="action">{text.action}</span>;
   switch (scene) {
     case "tent":
       return {
-        before: <i data-p="fold" />,
-        after: (
-          <span data-p="lines">
-            <Line width="78%" />
-            <Line width="52%" />
-          </span>
+        before: (
+          <>
+            <i aria-hidden data-p="fold" />
+            {heading}
+          </>
         ),
+        after: action,
       };
     case "poster":
       return {
-        before: (
-          <span data-p="head">
-            <i data-p="title" />
-            <Line width="64%" />
-            <i data-p="block" />
-          </span>
-        ),
-        after: (
-          <span data-p="lines">
-            <Line width="100%" />
-            <Line width="72%" />
-            <Line width="86%" />
-          </span>
-        ),
+        before: <span data-p="head">{heading}</span>,
+        after: <span data-p="foot">{action}</span>,
       };
     case "card":
       return {
         before: (
-          <span data-p="lines">
-            <i data-p="mark" />
-            <Line width="80%" />
-            <Line width="56%" />
-            <Line width="64%" />
+          <span data-p="text">
+            {heading}
+            {action}
           </span>
         ),
         after: null,
       };
     case "phone":
       return {
-        before: <i data-p="notch" />,
-        after: (
-          <span data-p="lines">
-            <Line width="70%" />
-            <Line width="46%" />
-          </span>
+        before: (
+          <>
+            <i aria-hidden data-p="notch" />
+            <StatusBar />
+            {heading}
+          </>
         ),
+        after: action,
       };
     default:
       return { before: null, after: null };
@@ -310,7 +415,6 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
   const tp = useTranslations("editor.playground.stage");
   const pickedScene = useStageSceneStore((state) => state.scene);
   const scene: StageScene = scenes && !still ? pickedScene : "plain";
-  const parts = sceneParts(scene);
   const storedValue = useQREditorStore((state) => state.value);
   const hasContent = storedValue.trim().length > 0;
   const value = hasContent ? storedValue : SAMPLE_PREVIEW_VALUE;
@@ -320,6 +424,10 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const codeRef = useRedraw(shown, still);
   const shownArt = useShownArt();
+  const sceneText = useSceneText(value, hasContent);
+  const parts = sceneParts(scene, sceneText);
+  // The poster's calm tint: the code's own foreground colour, when it's a plain colour
+  const tint = typeof shown.fgColor === "string" ? shown.fgColor : undefined;
   const editors = previewEditors({
     hasContent,
     frameActive: isFrameActive(shown.frame),
@@ -350,7 +458,15 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
                   reads as a printed code, never edge to edge. The SVG scales
                   by its viewBox. The sample is drawn sharp, like a real
                   code; the line under it says it's a sample. */}
-              <div className="qx-pg-scene" data-scene={scene}>
+              <div
+                className="qx-pg-scene"
+                data-scene={scene}
+                style={
+                  tint
+                    ? ({ "--pg-tint": tint } as React.CSSProperties)
+                    : undefined
+                }
+              >
                 <div className="qx-pg-obj" key={scene}>
                   {parts.before}
                   <div

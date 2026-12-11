@@ -1030,6 +1030,10 @@ html.dark .qx-pg-root {
 /* What to show the code on: a quiet segmented row */
 .qx-pg-root .qx-pg-scenes {
   display: flex;
+  flex-shrink: 1;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 2px;
   padding: 3px;
   background: var(--pg-panel);
@@ -1124,7 +1128,8 @@ html.dark .qx-pg-root {
   height: min(100cqw, 100cqh, var(--pg-code-max));
 }
 
-/* The scenes: flat drawings of where the code goes, the real code on them. Plain is the code alone. */
+/* The scenes: flat drawings of where the code goes, the real code and the visitor's own words on them. Plain is the
+   code alone. The objects are paper in both themes, so ink and muted are paper's here. */
 .qx-pg-root .qx-pg-scene {
   display: grid;
   place-items: center;
@@ -1135,11 +1140,14 @@ html.dark .qx-pg-root {
   display: contents;
 }
 .qx-pg-root .qx-pg-scene:not([data-scene="plain"]) .qx-pg-obj {
+  --hc-ink: #0b0b0c;
+  --hc-mute: #62626a;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   background: var(--pg-paper);
+  color: var(--hc-ink);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.06),
     0 18px 40px -24px rgb(0 0 0 / 0.35);
@@ -1156,39 +1164,41 @@ html.dark .qx-pg-root {
   height: auto;
   aspect-ratio: 1 / 1;
 }
-.qx-pg-root .qx-pg-obj [data-p="lines"],
-.qx-pg-root .qx-pg-obj [data-p="head"] {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-}
-.qx-pg-root .qx-pg-obj [data-p="line"] {
+/* The words: a heading in Funnel Display, the scan line in Funnel Sans */
+.qx-pg-root .qx-pg-obj [data-p="heading"] {
   display: block;
-  height: 7px;
-  background: var(--pg-ink-line);
+  max-width: 100%;
+  overflow: hidden;
+  font: 600 calc(var(--h) * 0.05) / 1.15 var(--hc-disp);
+  letter-spacing: -0.01em;
+  color: var(--hc-ink);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
+.qx-pg-root .qx-pg-obj [data-p="action"] {
+  display: block;
+  font: 500 calc(var(--h) * 0.032) / 1.3 var(--hc-sans);
+  color: var(--hc-mute);
+  text-align: center;
+}
+/* Sizes come from the object's own height (--h), so its margins and type scale with it, not with the stage */
 /* Table tent: a folded card standing on a table */
-/* Sizes come from the object's own height (--h), so its margins scale with it, not with the stage */
 .qx-pg-root .qx-pg-scene[data-scene="tent"] .qx-pg-obj {
   --h: min(100cqh, 100cqw / 0.78, 470px);
-  gap: calc(var(--h) * 0.05);
+  justify-content: space-between;
   width: calc(var(--h) * 0.78);
   height: var(--h);
-  padding: 0 calc(var(--h) * 0.08) calc(var(--h) * 0.06);
+  padding: 0 calc(var(--h) * 0.08) calc(var(--h) * 0.07);
 }
 .qx-pg-root .qx-pg-obj [data-p="fold"] {
   align-self: stretch;
-  height: calc(var(--h) * 0.05);
+  height: calc(var(--h) * 0.045);
   margin-inline: calc(var(--h) * -0.08);
   background: linear-gradient(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.02));
 }
 .qx-pg-root .qx-pg-scene[data-scene="tent"] .qx-pg-code {
-  width: 100%;
-}
-.qx-pg-root .qx-pg-scene[data-scene="tent"] [data-p="lines"] {
-  align-items: center;
-  gap: 10px;
+  width: 86%;
 }
 /* The table it stands on */
 .qx-pg-root .qx-pg-scene[data-scene="tent"] .qx-pg-obj::after {
@@ -1199,81 +1209,88 @@ html.dark .qx-pg-root {
   height: 2px;
   background: var(--hc-line2);
 }
-/* Poster: a portrait sheet, a heading and a picture block, the code at the foot */
+/* Poster: a big heading on a calm tint of the code's own colour, the scan line and the code at the foot */
 .qx-pg-root .qx-pg-scene[data-scene="poster"] .qx-pg-obj {
-  display: grid;
-  grid-template-columns: 1fr 40%;
-  grid-template-rows: 1fr auto;
   --h: min(100cqh, 100cqw * 1.414, 540px);
-  gap: calc(var(--h) * 0.04) calc(var(--h) * 0.05);
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: 1fr 42%;
+  grid-template-rows: 1fr auto;
+  gap: calc(var(--h) * 0.05);
   width: calc(var(--h) / 1.414);
   height: var(--h);
-  padding: calc(var(--h) * 0.065);
+  padding: calc(var(--h) * 0.06);
 }
 .qx-pg-root .qx-pg-scene[data-scene="poster"] [data-p="head"] {
   grid-column: 1 / -1;
-  gap: 10px;
-  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  margin: calc(var(--h) * -0.06) calc(var(--h) * -0.06) 0;
+  padding: calc(var(--h) * 0.06);
+  background: color-mix(in srgb, var(--pg-tint, #0b0b0c) 9%, transparent);
 }
-.qx-pg-root .qx-pg-obj [data-p="title"] {
-  display: block;
-  width: 82%;
-  height: 22px;
-  background: #1f1f23;
+.qx-pg-root .qx-pg-scene[data-scene="poster"] [data-p="heading"] {
+  font-size: calc(var(--h) * 0.068);
+  line-height: 1.1;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
-.qx-pg-root .qx-pg-obj [data-p="block"] {
-  display: block;
-  flex: 1;
-  margin-top: 6px;
-  background: #ededf0;
-}
-.qx-pg-root .qx-pg-scene[data-scene="poster"] [data-p="lines"] {
+.qx-pg-root .qx-pg-scene[data-scene="poster"] [data-p="foot"] {
   grid-row: 2;
   grid-column: 1;
-  justify-content: flex-end;
-  gap: 9px;
+  display: flex;
+  align-items: flex-end;
+}
+.qx-pg-root .qx-pg-scene[data-scene="poster"] [data-p="action"] {
+  font-size: calc(var(--h) * 0.03);
+  text-align: start;
 }
 .qx-pg-root .qx-pg-scene[data-scene="poster"] .qx-pg-code {
   grid-row: 2;
   grid-column: 2;
   width: 100%;
 }
-/* Business card: 85 × 55, the details at the start, the code at the end */
+/* Business card: 85 × 55, the words at the start, the code at the end at a real card's size (about 20 mm) */
 .qx-pg-root .qx-pg-scene[data-scene="card"] .qx-pg-obj {
   --w: min(100cqw, 100cqh * 85 / 55, 500px);
+  --h: calc(var(--w) * 55 / 85);
   flex-direction: row;
+  align-items: flex-end;
   gap: calc(var(--w) * 0.06);
   width: var(--w);
-  height: calc(var(--w) * 55 / 85);
-  padding: calc(var(--w) * 0.065);
+  height: var(--h);
+  padding: calc(var(--w) * 0.07);
 }
-.qx-pg-root .qx-pg-scene[data-scene="card"] [data-p="lines"] {
+.qx-pg-root .qx-pg-scene[data-scene="card"] [data-p="text"] {
+  display: flex;
   flex: 1;
-  align-self: stretch;
-  justify-content: flex-end;
-  gap: 9px;
+  flex-direction: column;
+  gap: calc(var(--h) * 0.03);
+  min-width: 0;
 }
-.qx-pg-root .qx-pg-obj [data-p="mark"] {
-  display: block;
-  width: 28px;
-  height: 28px;
-  margin-bottom: auto;
-  background: #1f1f23;
+.qx-pg-root .qx-pg-scene[data-scene="card"] [data-p="heading"] {
+  font-size: calc(var(--h) * 0.085);
+  text-align: start;
+}
+.qx-pg-root .qx-pg-scene[data-scene="card"] [data-p="action"] {
+  font-size: calc(var(--h) * 0.05);
+  text-align: start;
 }
 .qx-pg-root .qx-pg-scene[data-scene="card"] .qx-pg-code {
   width: auto;
-  height: 100%;
+  height: 42%;
 }
 /* Phone screen: the code shown on a phone, as at a counter */
 .qx-pg-root .qx-pg-scene[data-scene="phone"] .qx-pg-obj {
   --h: min(100cqh, 100cqw * 2.05, 540px);
-  gap: calc(var(--h) * 0.04);
+  justify-content: center;
+  gap: calc(var(--h) * 0.035);
   width: calc(var(--h) / 2.05);
   height: var(--h);
-  padding: calc(var(--h) * 0.05) calc(var(--h) * 0.035);
+  padding: calc(var(--h) * 0.08) calc(var(--h) * 0.04) calc(var(--h) * 0.06);
   border: 9px solid #18181b;
   border-radius: 34px;
-  justify-content: center;
 }
 .qx-pg-root .qx-pg-obj [data-p="notch"] {
   position: absolute;
@@ -1283,12 +1300,42 @@ html.dark .qx-pg-root {
   border-radius: 999px;
   background: #18181b;
 }
+.qx-pg-root .qx-pg-obj [data-p="status"] {
+  position: absolute;
+  top: 15px;
+  inset-inline-end: 9%;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.qx-pg-root .qx-pg-obj [data-p="status"] i {
+  display: block;
+  background: #18181b;
+}
+.qx-pg-root .qx-pg-obj [data-p="signal"] {
+  width: 10px;
+  height: 7px;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.qx-pg-root .qx-pg-obj [data-p="wifi"] {
+  width: 9px;
+  height: 7px;
+  border-radius: 9px 9px 0 0;
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+.qx-pg-root .qx-pg-obj [data-p="battery"] {
+  width: 14px;
+  height: 7px;
+  border-radius: 2px;
+}
+.qx-pg-root .qx-pg-scene[data-scene="phone"] [data-p="heading"] {
+  font-size: calc(var(--h) * 0.04);
+}
+.qx-pg-root .qx-pg-scene[data-scene="phone"] [data-p="action"] {
+  font-size: calc(var(--h) * 0.026);
+}
 .qx-pg-root .qx-pg-scene[data-scene="phone"] .qx-pg-code {
   width: 100%;
-}
-.qx-pg-root .qx-pg-scene[data-scene="phone"] [data-p="lines"] {
-  align-items: center;
-  gap: 10px;
 }
 .qx-pg-root .qx-pg-scorebar {
   display: flex;
@@ -1344,16 +1391,19 @@ html.dark .qx-pg-root {
   font: 400 14px / 20px var(--hc-sans);
   color: var(--hc-ink2);
 }
+/* Quiet: the blue Download is the screen's one solid button */
 .qx-pg-root .qx-pg-sample-go {
   height: 32px;
   padding: 0 12px;
-  background: var(--hc-ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--hc-line2);
   font: 600 13.5px / 1 var(--hc-sans);
-  color: var(--pg-stage);
+  color: var(--hc-ink);
 }
 @media (hover: hover) and (pointer: fine) {
   .qx-pg-root .qx-pg-sample-go:hover {
-    background: var(--hc-ink2);
+    background: var(--pg-panel);
+    box-shadow: inset 0 0 0 1px var(--hc-ink2);
   }
 }
 

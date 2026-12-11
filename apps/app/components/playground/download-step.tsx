@@ -31,13 +31,14 @@ const QUICK_FORMATS: readonly { id: Format; label: string }[] = [
   { id: "pdf", label: "PDF" },
 ];
 const VECTOR: readonly Format[] = ["svg", "eps"];
-const SIZES: readonly Exclude<SizePreset, "custom">[] = [
+// The dialog's presets, by their names (editor.actionBar.downloadDialog.sizePresets)
+const SIZES = [
   "small",
   "medium",
   "large",
   "xlarge",
   "3xl",
-];
+] as const satisfies readonly Exclude<SizePreset, "custom">[];
 
 /**
  * Step 3: getting the file. The format and size (the download dialog's own

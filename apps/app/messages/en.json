@@ -4496,6 +4496,18 @@
           "poster": "Poster",
           "card": "Business card",
           "phone": "Phone screen"
+        },
+        "scan": {
+          "link": "Scan to open the page",
+          "wifi": "Scan to join the Wi-Fi",
+          "contact": "Scan to save the contact",
+          "email": "Scan to write an email",
+          "call": "Scan to call",
+          "message": "Scan to start a chat",
+          "text": "Scan to read the message",
+          "pay": "Scan to pay",
+          "event": "Scan to add it to your calendar",
+          "map": "Scan to open the map"
         }
       }
     }
