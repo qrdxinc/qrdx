@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { PageHero } from "@/components/clean/parts";
 import { PageSkeleton, SkeletonProvider } from "@/components/clean/skeleton";
 import { ClientMessages } from "@/components/i18n/client-messages";
+import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { isArtAvailable } from "@/lib/ai/art-availability";
 import { AI_CHAT_NAMESPACES } from "@/lib/i18n/playground";
 import { AIChatHeroSample } from "../components/ai-chat-hero-sample";
@@ -34,11 +35,13 @@ export default function Loading() {
               </ClientMessages>
               {isArtAvailable && (
                 <p className="qx-note">
-                  {/* Styled as the page's link (.qx-note a); nothing to follow */}
-                  <a>
+                  <Link href="/ai/art">
                     {t("artLink")}
-                    <ArrowRight aria-hidden className="hc-ix rtl:-scale-x-100" />
-                  </a>
+                    <ArrowRight
+                      aria-hidden
+                      className="hc-ix rtl:-scale-x-100"
+                    />
+                  </Link>
                 </p>
               )}
             </div>
