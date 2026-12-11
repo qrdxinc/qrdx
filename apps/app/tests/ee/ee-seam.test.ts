@@ -28,6 +28,9 @@ const SEAM: Record<string, string[]> = {
   "actions/code-marketing.ts": ["conversions/access"],
   "app/(app)/dashboard/[workspace]/analytics/page.tsx": [
     "conversions/access",
+    "conversions/queries",
+  ],
+  "app/(app)/dashboard/analytics/_components/analytics-view.tsx": [
     "conversions/analytics-cards",
     "conversions/queries",
   ],
