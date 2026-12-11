@@ -4,13 +4,13 @@ import { useEffect, useRef } from "react";
 import { addTick, prefersReducedMotion } from "./ticker";
 
 // Pixel snow on one canvas behind the page: square flakes snapped to whole
-// device pixels at three depths (far ones small, faint and slow; near ones
-// bigger, clearer and a little faster), and a handful of six-armed crystals
-// that turn as they fall. The crystals are drawn once per angle as crisp
-// frames of device pixels (thin lines, no smoothing) and copied as they are,
-// so a frame is a few dozen fillRect calls and a few drawImage calls. No
-// layout reads per frame: the size comes from resize events, the pointer
-// from pointer events.
+// device pixels at three depths (far ones small, faint and slow; nearer ones
+// bigger, clearer and a little faster), the nearest as small eight-armed
+// pixel snowflakes, and a few six-armed crystals that turn as they fall. The
+// snowflake and the crystals are drawn once (the crystals once per angle) as
+// crisp frames of pixels (no smoothing) and copied as they are, so a frame
+// is a couple of hundred fillRect and drawImage calls. No layout reads per
+// frame: the size comes from resize events, the pointer from pointer events.
 
 interface Depth {
   /** Share of the flakes at this depth */
@@ -22,12 +22,33 @@ interface Depth {
   /** Sideways sway range, CSS px */
   sway: [number, number];
   alpha: number;
+  /** Drawn as the pixel snowflake (FLAKE) rather than a square */
+  flake?: boolean;
 }
 
 const DEPTHS: Depth[] = [
-  { share: 0.5, size: 1, speed: [9, 15], sway: [3, 7], alpha: 0.4 },
-  { share: 0.32, size: 2, speed: [16, 24], sway: [5, 10], alpha: 0.5 },
-  { share: 0.18, size: 3, speed: [24, 34], sway: [7, 14], alpha: 0.62 },
+  { share: 0.44, size: 1, speed: [9, 15], sway: [3, 7], alpha: 0.4 },
+  { share: 0.3, size: 2, speed: [16, 24], sway: [5, 10], alpha: 0.5 },
+  { share: 0.16, size: 3, speed: [24, 34], sway: [7, 14], alpha: 0.62 },
+  {
+    share: 0.1,
+    size: 7,
+    speed: [34, 46],
+    sway: [10, 18],
+    alpha: 0.72,
+    flake: true,
+  },
+];
+
+/** The nearest snow's flake, in CSS pixels: eight arms, 7 px across. */
+const FLAKE = [
+  "...#...",
+  ".#.#.#.",
+  "..###..",
+  "#######",
+  "..###..",
+  ".#.#.#.",
+  "...#...",
 ];
 
 interface Flake {
@@ -60,6 +81,20 @@ const PUSH_RADIUS = 80;
 
 const between = ([min, max]: [number, number]) =>
   min + Math.random() * (max - min);
+
+/**
+ * How much snow a window `width` wide gets: the flakes at each depth (of
+ * `count` on a wide window; fewer on narrower ones) and the crystals.
+ */
+export function snowCounts(count: number, width: number) {
+  // A phone shows its few flakes small: it keeps half, not a third.
+  const scale = width < 640 ? 0.5 : width < 1280 ? 0.7 : 1;
+  const total = Math.round(count * scale);
+  return {
+    flakes: DEPTHS.map((depth) => Math.round(total * depth.share)),
+    crystals: width < 640 ? 4 : width < 1280 ? 6 : 8,
+  };
+}
 
 /** One crystal at `angle`, as a set of whole pixels on a (2r+1)² grid (r in pixels). */
 export function crystalPixels(radius: number, angle: number): Set<number> {
@@ -100,12 +135,12 @@ export function crystalPixels(radius: number, angle: number): Set<number> {
 }
 
 /**
- * Light snowfall behind the page content. `count` is the number of square
- * flakes on a wide window; narrower windows get fewer. One shared frame loop
- * (ticker.ts), stopped while the tab is hidden or the canvas is off screen; a
- * single still frame under reduced motion.
+ * Snowfall behind the page content. `count` is the number of flakes on a
+ * wide window; narrower windows get fewer (snowCounts). One shared frame
+ * loop (ticker.ts), stopped while the tab is hidden or the canvas is off
+ * screen; a single still frame under reduced motion.
  */
-export function Snowfall({ count = 56 }: { count?: number }) {
+export function Snowfall({ count = 160 }: { count?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -121,6 +156,8 @@ export function Snowfall({ count = 56 }: { count?: number }) {
     let colors: string[] = [];
     // frames[form][frame]: a crystal drawn at one angle.
     let frames: HTMLCanvasElement[][] = [];
+    // The nearest snow's flake, drawn once.
+    let flakeArt: HTMLCanvasElement | null = null;
 
     const make = (depth: number, anywhere: boolean): Flake => {
       const spec = DEPTHS[depth];
@@ -166,6 +203,24 @@ export function Snowfall({ count = 56 }: { count?: number }) {
       });
     };
 
+    const drawFlake = (color: string) => {
+      // Whole device pixels per pixel of the drawing, so it stays crisp.
+      const pixel = Math.max(1, Math.round(ratio));
+      const art = document.createElement("canvas");
+      art.width = FLAKE[0].length * pixel;
+      art.height = FLAKE.length * pixel;
+      const pen = art.getContext("2d");
+      if (pen) {
+        pen.fillStyle = color;
+        for (const [y, row] of FLAKE.entries()) {
+          for (const [x, cell] of [...row].entries()) {
+            if (cell === "#") pen.fillRect(x * pixel, y * pixel, pixel, pixel);
+          }
+        }
+      }
+      flakeArt = art;
+    };
+
     const resize = () => {
       ratio = Math.min(2, window.devicePixelRatio || 1);
       width = window.innerWidth;
@@ -173,16 +228,13 @@ export function Snowfall({ count = 56 }: { count?: number }) {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.imageSmoothingEnabled = false;
-      const scale = width < 640 ? 0.35 : width < 1280 ? 0.7 : 1;
-      const total = Math.round(count * scale);
+      const counts = snowCounts(count, width);
       flakes = [];
-      for (const [depth, spec] of DEPTHS.entries()) {
-        const n = Math.round(total * spec.share);
+      for (const [depth, n] of counts.flakes.entries()) {
         for (let i = 0; i < n; i++) flakes.push(make(depth, true));
       }
-      crystals = Array.from(
-        { length: width < 640 ? 2 : width < 1280 ? 3 : 4 },
-        () => makeCrystal(true),
+      crystals = Array.from({ length: counts.crystals }, () =>
+        makeCrystal(true),
       );
       // The public pages are light: the kit's blue, faint, reads as snow on
       // white without changing the text's contrast. White on a dark page.
@@ -193,28 +245,30 @@ export function Snowfall({ count = 56 }: { count?: number }) {
         (depth) => `rgb(${rgb} / ${(depth.alpha * strength).toFixed(3)})`,
       );
       drawFrames(rgb, 0.62 * strength);
+      drawFlake(colors[DEPTHS.length - 1]);
     };
 
     let pointer: { x: number; y: number } | null = null;
     let time = 0;
     const draw = () => {
       context.clearRect(0, 0, canvas.width, canvas.height);
-      // One fill style per depth, flakes snapped to whole device pixels.
+      // One fill style per depth, flakes snapped to whole device pixels;
+      // the nearest copied from their drawing.
       for (const [depth, spec] of DEPTHS.entries()) {
         context.fillStyle = colors[depth];
         const side = Math.max(1, Math.round(spec.size * ratio));
+        const art = spec.flake ? flakeArt : null;
         for (const flake of flakes) {
           if (flake.depth !== depth) continue;
-          const x =
-            flake.x +
-            Math.sin(time * flake.freq + flake.phase) * flake.sway +
-            flake.push;
-          context.fillRect(
-            Math.round(x * ratio),
-            Math.round(flake.y * ratio),
-            side,
-            side,
+          const x = Math.round(
+            (flake.x +
+              Math.sin(time * flake.freq + flake.phase) * flake.sway +
+              flake.push) *
+              ratio,
           );
+          const y = Math.round(flake.y * ratio);
+          if (art) context.drawImage(art, x, y);
+          else context.fillRect(x, y, side, side);
         }
       }
       for (const crystal of crystals) {

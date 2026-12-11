@@ -22,12 +22,12 @@ const NewYearCharacters = dynamic(
   { ssr: false },
 );
 
-/** Marketing pages: the running season's characters (and winter's light snow). */
+/** Marketing pages: the running season's characters, and its snow. */
 export function SeasonCharacters() {
   const season = useActiveSeason();
   return (
     <>
-      {hasSnow(season) && <Snowfall count={season === "winter" ? 84 : 64} />}
+      {hasSnow(season) && <Snowfall count={season === "winter" ? 210 : 160} />}
       {season === "halloween" && <HalloweenSiteCharacters />}
       {season === "christmas" && <ChristmasCharacters />}
       {season === "new-year" && <NewYearCharacters />}
