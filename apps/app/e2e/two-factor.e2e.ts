@@ -263,11 +263,16 @@ async function shot(page: Page, name: string) {
 const pageText = (page: Page) =>
   page.evaluate(() => document.body.innerText) as Promise<string>;
 
+/**
+ * Waits for `text` as a person sees it, in any case: innerText applies CSS,
+ * so a clean-look button reads "ADD PASSKEY".
+ */
 async function waitForText(page: Page, text: string, timeout = 20_000) {
-  await page.waitFor((t: string) => document.body.innerText.includes(t), {
-    args: [text] as never[],
-    timeout,
-  });
+  await page.waitFor(
+    (t: string) =>
+      document.body.innerText.toLowerCase().includes(t.toLowerCase()),
+    { args: [text] as never[], timeout },
+  );
 }
 
 async function clickButton(page: Page, name: string) {
@@ -326,10 +331,18 @@ async function fill(page: Page, label: string, value: string) {
 
 const CONFIRM_DIALOG = "Confirm it's you";
 
+/**
+ * The text of "Confirm it's you" once it has loaded: while it loads, its
+ * skeleton draws a sample ([skullet-loading]) with a sample address.
+ */
 const confirmText = (page: Page) =>
-  page.evaluate(
-    (t: string) => window.__e2e.byRole("dialog", t)?.textContent ?? "",
-    CONFIRM_DIALOG,
+  page.waitFor(
+    (t: string) => {
+      const dialog = window.__e2e.byRole("dialog", t);
+      if (!dialog || dialog.querySelector("[skullet-loading]")) return "";
+      return dialog.textContent ?? "";
+    },
+    { args: [CONFIRM_DIALOG] as never[] },
   ) as Promise<string>;
 
 /** Clicks a button in "Confirm it's you" (it can sit over another dialog). */
@@ -589,6 +602,13 @@ async function enterTotp(page: Page, code: string) {
   await fill(page, "Authenticator code", code);
 }
 
+/**
+ * Home: "/", or the playground it opens on a server without the marketing
+ * site (SITE_ORIGIN unset). Runs in the page.
+ */
+const atHome = () =>
+  location.pathname === "/" || location.pathname === "/playground";
+
 async function landedOn(page: Page, path: string, timeout = 20_000) {
   await page.waitFor((p: string) => location.pathname.startsWith(p), {
     args: [path] as never[],
@@ -691,11 +711,18 @@ async function setUpPasskeyAccount(page: Page) {
   await chooseAuthenticatorApp(page);
   await waitForText(page, "Set up your authenticator app");
   await page.waitFor(() =>
-    Boolean(document.querySelector('[role="dialog"] code')),
+    Boolean(
+      [...document.querySelectorAll('[role="dialog"] code')].find(
+        (el) => !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+      ),
+    ),
   );
   const secret = (
     (await page.evaluate(
-      () => document.querySelector('[role="dialog"] code')?.textContent ?? "",
+      () =>
+        [...document.querySelectorAll('[role="dialog"] code')].find(
+          (el) => !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+        )?.textContent ?? "",
     )) as string
   ).replace(/\s+/g, "");
   await fill(page, "Code from your authenticator app", totp(secret));
@@ -1086,9 +1113,15 @@ async function passkeySecondStep(page: Page) {
     await clickInDialog(page, "Use an authenticator code");
     await holdPrompt(page, authenticatorId, false);
     await clickInDialog(page, "Use your passkey");
-    await page.waitFor(() => !document.querySelector('[role="dialog"]'), {
-      timeout: 20_000,
-    });
+    await page.waitFor(
+      () =>
+        ![...document.querySelectorAll('[role="dialog"]')].some(
+          (el) => !el.closest("[data-radix-popper-content-wrapper]"),
+        ),
+      {
+        timeout: 20_000,
+      },
+    );
     check(
       "passkey: the dialog's passkey step signs in and closes",
       (await session(page))?.user?.id === passkeyUser,
@@ -1234,16 +1267,25 @@ async function main() {
     await confirmByEmail(page, USER_EMAIL);
     await chooseAuthenticatorApp(page);
     await waitForText(page, "Set up your authenticator app");
-    // The secret is made when the step opens.
+    // The secret is made when the step opens (until then the step draws a
+    // hidden sample with a sample key, in [skullet-loading]).
     await page.waitFor(() =>
-      Boolean(document.querySelector('[role="dialog"] code')),
+      Boolean(
+        [...document.querySelectorAll('[role="dialog"] code')].find(
+          (el) => !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+        ),
+      ),
     );
     const hasQr = await page.evaluate(() =>
       Boolean(document.querySelector('[role="dialog"] svg')),
     );
     secret = (
       (await page.evaluate(
-        () => document.querySelector('[role="dialog"] code')?.textContent ?? "",
+        () =>
+          [...document.querySelectorAll('[role="dialog"] code')].find(
+            (el) =>
+              !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+          )?.textContent ?? "",
       )) as string
     ).replace(/\s+/g, "");
     check("setup shows a QR code and the key", hasQr && secret.length >= 16);
@@ -1587,8 +1629,14 @@ async function main() {
           : "confirmed with the app, the emailed code changes the email",
         (await session(page))?.user?.email === to,
       );
-      // Closed (and done animating) before the next dialog is measured.
-      await page.waitFor(() => !document.querySelector('[role="dialog"]'));
+      // Closed (and done animating) before the next dialog is measured. A
+      // popover, like the passkey tip on this page, isn't a dialog here.
+      await page.waitFor(
+        () =>
+          ![...document.querySelectorAll('[role="dialog"]')].some(
+            (el) => !el.closest("[data-radix-popper-content-wrapper]"),
+          ),
+      );
     }
 
     // New backup codes: still inside the email change's confirmation.
@@ -1676,13 +1724,22 @@ async function main() {
     await confirmByEmail(page, USER_EMAIL);
     await chooseAuthenticatorApp(page);
     await waitForText(page, "Set up your authenticator app");
-    // The secret is made when the step opens.
+    // The secret is made when the step opens (until then the step draws a
+    // hidden sample with a sample key, in [skullet-loading]).
     await page.waitFor(() =>
-      Boolean(document.querySelector('[role="dialog"] code')),
+      Boolean(
+        [...document.querySelectorAll('[role="dialog"] code')].find(
+          (el) => !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+        ),
+      ),
     );
     secret = (
       (await page.evaluate(
-        () => document.querySelector('[role="dialog"] code')?.textContent ?? "",
+        () =>
+          [...document.querySelectorAll('[role="dialog"] code')].find(
+            (el) =>
+              !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+          )?.textContent ?? "",
       )) as string
     ).replace(/\s+/g, "");
     await fill(page, "Code from your authenticator app", totp(secret));
@@ -1750,7 +1807,7 @@ async function main() {
     await shot(page, "18-delete-account-wrong-code");
     await confirmByCode(page, totp(secret, Date.now() + 30_000));
     await landedOn(page, "/");
-    await page.waitFor(() => location.pathname === "/");
+    await page.waitFor(atHome);
     check(
       "deleted, confirmed with an authenticator code",
       (await session(page)) === null,
@@ -1804,7 +1861,7 @@ async function main() {
     await shot(page, "19-delete-account-email-code");
     await confirmByEmail(page, USER_EMAIL);
     await landedOn(page, "/");
-    await page.waitFor(() => location.pathname === "/");
+    await page.waitFor(atHome);
     check(
       "without 2FA, deleted with the emailed confirmation code",
       (await session(page)) === null,
