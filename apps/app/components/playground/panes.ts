@@ -2,12 +2,12 @@ import { create } from "zustand";
 import type { ControlTab, DesignSection } from "@/lib/playground-links";
 
 /**
- * The editor's panes, in the rail's order (layout B, signed off on 6 Dec):
- * what the code opens, then each part of the look, then Art, Generate and
- * the export settings. Content, Art and Generate are the ?tab= tabs they
- * always were; the others split the old Design tab, so ?tab=customisations
- * (or design) opens the last design pane and ?section= opens the pane that
- * holds the section.
+ * The editor's panes: what the code opens, then the look (the style
+ * presets, each group of controls, Art and Generate), then the download.
+ * The panel shows them as three steps (steps.ts). Content, Art and
+ * Generate are the ?tab= tabs they always were; the others split the old
+ * Design tab, so ?tab=customisations (or design) opens the last design
+ * pane and ?section= opens the pane that holds the section.
  */
 export const PANES = [
   "content",
@@ -17,6 +17,7 @@ export const PANES = [
   "colors",
   "logo",
   "frame",
+  "effects",
   "art",
   "ai",
   "export",
@@ -27,14 +28,16 @@ export type DesignPane = Exclude<Pane, "content" | "art" | "ai">;
 
 /** The Design sections each design pane shows, top to bottom. */
 export const PANE_SECTIONS: Record<DesignPane, readonly DesignSection[]> = {
-  // The look as a whole: the preset (above the sections), then what goes round the code
-  style: ["corners", "halo", "shadow"],
+  // The look as a whole: the style presets, no section of its own
+  style: [],
   dots: ["dots", "dot-size"],
   eyes: ["eyes", "eye-colors", "eye-shapes"],
   colors: ["colors"],
   // Logo options show under it while a logo is on
   logo: ["logo"],
   frame: ["frame"],
+  // What goes round the code
+  effects: ["corners", "halo", "shadow"],
   // How it prints and scans, next to Download
   export: ["padding", "error-correction"],
 };
@@ -67,7 +70,7 @@ interface DesignPaneStore {
   setPane: (pane: DesignPane) => void;
 }
 
-/** In memory: a reload opens the Design tab at Style. */
+/** In memory: a reload opens the Design tab at the style presets. */
 export const useDesignPaneStore = create<DesignPaneStore>()((set) => ({
   pane: "style",
   setPane: (pane) => set({ pane }),

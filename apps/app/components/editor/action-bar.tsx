@@ -4,7 +4,10 @@ import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
 import { cn } from "@repo/design-system/lib/utils";
 import { ActionBarButtons } from "@/components/editor/action-bar/action-bar-buttons";
 import { useCodeDialogStore } from "@/components/editor/action-bar/code-dialog-store";
-import { DownloadButton } from "@/components/editor/action-bar/download-button";
+import {
+  DownloadButton,
+  useDownloadAction,
+} from "@/components/editor/action-bar/download-button";
 import { DownloadDialog } from "@/components/editor/action-bar/download-dialog";
 import { useDownloadDialogStore } from "@/components/editor/action-bar/download-dialog-store";
 import { KeepDesignsNudge } from "@/components/editor/action-bar/keep-designs-nudge";
@@ -52,14 +55,13 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
   const setCodeDialogOpen = useCodeDialogStore((state) => state.setOpen);
   // Docked at the right (25rem): the actions stay in view beside it.
   const communityOpen = useCommunitySheetStore((state) => state.open);
+  const download = useDownloadAction();
 
   usePlaygroundShortcuts({
     onSave: () => handleSaveClick(),
     onShare: () => handleShareClick(),
-    // Nothing to download while the preview is a sample.
-    onDownload: () => {
-      if (useQREditorStore.getState().value.trim()) setDownloadOpen(true);
-    },
+    // On the sample it asks for the content first, as the button does.
+    onDownload: download.run,
     onCode: () => setCodeDialogOpen(true),
     onReset: () => resetToCurrentPreset(),
   });
@@ -73,9 +75,9 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
     />
   );
 
-  // A row of cells on one hairline: the brand, the history, the actions,
-  // Get Pro and the account, then Download as the one blue block
-  // (styles/clean-playground.css).
+  // One quiet row: the brand and the history at the start, the design's
+  // actions, Get Pro and the account at the end, then Download, the one
+  // blue button (styles/clean-playground.css).
   return (
     <div className="qx-pg-topwrap">
       {layout === "mobile" ? (

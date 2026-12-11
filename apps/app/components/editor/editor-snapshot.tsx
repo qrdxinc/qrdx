@@ -3,7 +3,7 @@
 import { unstable_createAdapterProvider as createAdapterProvider } from "nuqs/adapters/custom";
 import { DialogActionsProvider } from "@/lib/hooks/use-dialog-actions";
 import type { QRStyle } from "@/types/theme";
-import ThemeControlPanel, { ControlRail } from "../qr-control-panel";
+import ThemeControlPanel from "../qr-control-panel";
 import QRPreviewPanel from "../qr-preview-panel";
 import { ActionBar, MobileActionBar } from "./action-bar";
 
@@ -32,11 +32,10 @@ const ignoreOpen = () => undefined;
  * skeleton. Shown through ServerSnapshot (components/server-snapshot.tsx)
  * until the live editor takes over in components/editor.tsx.
  *
- * One tree for both layouts: on phones the top bar, the canvas, the
- * controls sheet (the rail's row over the inspector) and the bottom bar
- * stack (Editor's mobile layout); from md up the top bar spans the width,
- * then the rail, the inspector and the canvas, at the resizable panels'
- * default 30/70 split.
+ * One tree for both layouts: on phones the top bar, the stage, the steps'
+ * sheet and the bottom bar stack (Editor's mobile layout); from md up the
+ * top bar spans the width, then the panel and the stage, at the resizable
+ * panels' default 30/70 split.
  */
 export function EditorSnapshot({
   styles,
@@ -57,9 +56,6 @@ export function EditorSnapshot({
             <ActionBar />
           </div>
           <div className="qx-pg-body">
-            <div className="hidden md:flex">
-              <ControlRail />
-            </div>
             <div className="qx-pg-canvas-col md:order-3 md:flex-[70_1_0px]">
               <QRPreviewPanel
                 onOpenContent={ignoreOpen}
@@ -72,10 +68,7 @@ export function EditorSnapshot({
               aria-hidden
               className="qx-pg-handle hidden w-px shrink-0 md:order-2 md:block"
             />
-            <div className="qx-pg-sheet md:order-1 md:min-w-[max(20%,22rem)] md:flex-[30_1_0px]">
-              <div className="md:hidden">
-                <ControlRail orientation="horizontal" />
-              </div>
+            <div className="qx-pg-sheet md:order-1 md:min-w-[max(24%,22rem)] md:flex-[30_1_0px]">
               <ThemeControlPanel onChange={ignoreChange} styles={styles} />
             </div>
           </div>
