@@ -23,7 +23,6 @@ import {
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -40,6 +39,7 @@ import {
 } from "iconsax-reactjs";
 import type { ScanScoreResult } from "qrdx";
 import {
+  type ComponentType,
   type FormEvent,
   useCallback,
   useEffect,
@@ -71,6 +71,7 @@ import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { PanelFallback } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
 import type { ShellData } from "@/components/app-shell/shell-data";
+import { Skeleton } from "@/components/clean/skeleton";
 import { useAvailability } from "@/components/availability-provider";
 import { CopyButton } from "@/components/copy-button";
 import { AccountSourcePicker } from "@/components/data-connections/source-picker";
@@ -94,6 +95,7 @@ import {
   type OtherDynamicType,
 } from "@/lib/dynamic-content";
 import { offeredPageTypes } from "@/lib/landing/file-page-types";
+import { PAGE_TYPE_IDS } from "@/lib/landing/page-type-ids";
 import { playgroundHref } from "@/lib/playground-links";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
@@ -189,6 +191,26 @@ function fieldsFromCode(
 }
 
 /** The hosted page types, loaded only when "Hosted page" is picked. */
+/** One hosted page type, as the picker lists it. */
+interface PageTypeItem {
+  type: string;
+  label: string;
+  description: string;
+  icon: ComponentType<{ className?: string }>;
+}
+
+/**
+ * The picker as the skeleton measures it while the templates load: every
+ * page type, with a name and a one-line description of the usual length.
+ * Never shown.
+ */
+const SAMPLE_PAGE_TYPES: PageTypeItem[] = PAGE_TYPE_IDS.map((type) => ({
+  type,
+  label: "Page type",
+  description: "One code for the App Store, Google Play and the web",
+  icon: DocumentText1,
+}));
+
 function usePageTypes(enabled: boolean) {
   const [types, setTypes] = useState<
     typeof import("@/lib/landing/templates") | null
@@ -1208,47 +1230,50 @@ export default function CodeBuilderModal({
     </>
   );
 
+  const pageTypeItems: PageTypeItem[] | null = pageTypes
+    ? offeredPageTypes(pageTypes.listTemplates(), fileStorage)
+    : null;
   const pageTypePicker = (
     <div className="space-y-2">
       <p className="text-muted-foreground text-sm">{t("pickAPageTypeYou")}</p>
-      {pageTypes ? (
-        <div className="grid gap-2 sm:grid-cols-2">
-          {offeredPageTypes(pageTypes.listTemplates(), fileStorage).map(
-            (item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-[3px]"
-                  key={item.type}
-                  onClick={() => {
-                    setOpen(false);
-                    onChoosePageType(item.type, fields.style);
-                  }}
-                  type="button"
-                >
-                  <span className="bg-muted/40 text-foreground/80 flex size-9 shrink-0 items-center justify-center rounded-md border">
-                    <Icon className="size-4.5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium">
-                      {item.label}
-                    </span>
-                    <span className="text-muted-foreground block text-xs leading-snug">
-                      {item.description}
-                    </span>
-                  </span>
-                </button>
-              );
-            },
-          )}
-        </div>
-      ) : (
-        <div className="grid gap-2 sm:grid-cols-2">
-          {Array.from({ length: 6 }, (_, index) => (
-            <Skeleton className="h-[66px] rounded-lg" key={index} />
-          ))}
-        </div>
-      )}
+      <Skeleton
+        data={pageTypeItems}
+        label={t("loadingPageTypes")}
+        sample={offeredPageTypes(SAMPLE_PAGE_TYPES, fileStorage)}
+      >
+        {(items: PageTypeItem[]) => (
+          <div className="grid gap-2 sm:grid-cols-2">
+            {items.map(
+                (item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-[3px]"
+                      key={item.type}
+                      onClick={() => {
+                        setOpen(false);
+                        onChoosePageType(item.type, fields.style);
+                      }}
+                      type="button"
+                    >
+                      <span className="bg-muted/40 text-foreground/80 flex size-9 shrink-0 items-center justify-center rounded-md border">
+                        <Icon className="size-4.5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-medium">
+                          {item.label}
+                        </span>
+                        <span className="text-muted-foreground block text-xs leading-snug">
+                          {item.description}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                },
+            )}
+          </div>
+        )}
+      </Skeleton>
     </div>
   );
 

@@ -1,14 +1,10 @@
-import { QrdxLogoAnimation } from "@repo/design-system/components/brand/qrdx-logo-animation";
-import { useTranslations } from "next-intl";
+import { PlaygroundSkeleton } from "@/components/playground/playground-skeleton";
 
+/**
+ * The editor in layout B, drawn as bars, while the page streams in: the
+ * first HTML paints it before the editor's markup arrives (see ./layout.tsx),
+ * and a client-side navigation shows it until the page is ready.
+ */
 export default function Loading() {
-  const t = useTranslations("playground");
-  return (
-    <div className="flex h-screen w-full items-center justify-center">
-      <div className="flex flex-col items-center gap-4">
-        <QrdxLogoAnimation size={86} />
-        <p className="text-muted-foreground text-sm">{t("loading")}</p>
-      </div>
-    </div>
-  );
+  return <PlaygroundSkeleton />;
 }

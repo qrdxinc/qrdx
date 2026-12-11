@@ -900,3 +900,43 @@
     padding: 16px 16px 20px;
   }
 }
+
+/* =================== while it loads (components/playground/playground-skeleton.tsx) =================== */
+
+/* The skeleton's own wrappers sit between the page and layout B: they pass the height down */
+.qx-pg-root .qx-pg-sk,
+.qx-pg-root .qx-pg-sk :is([skullet-pane], [skullet-loading], [skullet-ghost]) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+/* Download's block, the size of the blue cell it stands for */
+.qx-pg-root .qx-pg-dl-sk {
+  display: block;
+  flex-shrink: 0;
+  width: 168px;
+  height: var(--pg-bar);
+}
+.qx-pg-root .qx-pg-bottom .qx-pg-dl-sk {
+  width: auto;
+  height: 56px;
+}
+@media (min-width: 768px) and (max-width: 1179px) {
+  .qx-pg-root .qx-pg-top .qx-pg-dl-sk {
+    width: 140px;
+  }
+}
+/* The first HTML and the skeleton split the body as the live editor's resizable panels open: inspector 30, canvas 70 */
+@media (min-width: 768px) {
+  .qx-pg-root
+    .qx-pg-app:is([data-layout="snapshot"], [data-layout="skeleton"])
+    .qx-pg-canvas-col {
+    flex: 70 1 0px;
+  }
+  .qx-pg-root
+    .qx-pg-app:is([data-layout="snapshot"], [data-layout="skeleton"])
+    .qx-pg-sheet {
+    flex: 30 1 0px;
+  }
+}

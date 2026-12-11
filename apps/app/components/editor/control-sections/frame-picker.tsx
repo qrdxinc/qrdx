@@ -24,6 +24,7 @@ import {
   upcomingOccasions,
   viewerHemisphere,
 } from "@/lib/frames/occasions";
+import { SkeletonBox } from "@/components/clean/skeleton";
 import { useFrameLibrary } from "@/lib/frames/use-frame-library";
 import { useNewFrames } from "../../frames/use-new-frames";
 import { OptionGrid, OptionTile } from "./option-tiles";
@@ -143,17 +144,15 @@ function MoreTiles({ onNear }: { onNear: () => void }) {
   return <div aria-hidden className="h-px" ref={ref} />;
 }
 
-/** The shape of a frame that hasn't loaded yet. */
+/** The shape of a frame that hasn't loaded yet, drawn as a bar of its size. */
 function Placeholder({ ratio }: { ratio: number }) {
   return (
-    <span
-      aria-hidden
-      className="bg-muted block max-h-full max-w-full animate-pulse rounded-[3px] motion-reduce:animate-none"
-      style={
-        ratio >= 1
-          ? { width: "100%", aspectRatio: String(ratio) }
-          : { height: "100%", aspectRatio: String(ratio) }
-      }
+    <SkeletonBox
+      className="max-h-full max-w-full"
+      height={ratio >= 1 ? "auto" : "100%"}
+      radius={0}
+      style={{ aspectRatio: String(ratio) }}
+      width={ratio >= 1 ? "100%" : "auto"}
     />
   );
 }

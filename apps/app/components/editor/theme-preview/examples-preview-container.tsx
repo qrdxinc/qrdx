@@ -1,17 +1,15 @@
-import { QrdxLogoAnimation } from "@repo/design-system/components/brand/qrdx-logo-animation";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { cn } from "@repo/design-system/lib/utils";
 import { Suspense } from "react";
+import { SkeletonBox } from "@/components/clean/skeleton";
 
-const LoadingSkeleton = () => (
-  <div className="absolute inset-0 flex flex-col">
-    <div className="flex flex-1 flex-col">
-      <Skeleton className="w-full flex-1 opacity-50" />
-    </div>
-
-    <div className="absolute inset-0 flex items-center justify-center">
-      <QrdxLogoAnimation size={86} />
-    </div>
+/** The code's own square while its drawing code loads: where it will sit, at its size. */
+const CodeSkeleton = () => (
+  <div className="flex size-full items-center justify-center [container-type:size]">
+    <SkeletonBox
+      height="min(100cqw, 100cqh)"
+      radius={0}
+      width="min(100cqw, 100cqh)"
+    />
   </div>
 );
 
@@ -25,7 +23,7 @@ const ExamplesPreviewContainer = ({
   return (
     <div className={cn("space-y-6", className)}>
       <div className="@container mt-0 h-full w-full space-y-6 flex items-center justify-center">
-        <Suspense fallback={<LoadingSkeleton />}>{children}</Suspense>
+        <Suspense fallback={<CodeSkeleton />}>{children}</Suspense>
       </div>
     </div>
   );

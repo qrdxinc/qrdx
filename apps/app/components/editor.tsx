@@ -31,6 +31,7 @@ import { CommunitySheet } from "./editor/community-sheet";
 import { useCommunitySheetStore } from "./editor/community-sheet-store";
 import { EditorSnapshot } from "./editor/editor-snapshot";
 import { PhotoScanDialog } from "./editor/photo-scan-dialog";
+import { PlaygroundSkeleton } from "./playground/playground-skeleton";
 import { useOpenContent } from "./playground/use-pane";
 import ThemeControlPanel, { ControlRail } from "./qr-control-panel";
 import QRPreviewPanel from "./qr-preview-panel";
@@ -48,50 +49,6 @@ export interface EditorProps {
  * image early (the page's largest paint) instead of waiting for the editor.
  */
 const SAMPLE_QR_SRC = "/images/editor/sample-qr.svg";
-
-/**
- * Static placeholder in the editor's layout (top bar, preview, controls),
- * shown when the browser has to draw the editor before it's ready: a
- * client-side navigation to the playground, which has no server snapshot.
- */
-function EditorShell() {
-  const t = useTranslations("editor.editor");
-  return (
-    <div aria-busy="true" className="qx-pg-app">
-      <div className="qx-pg-topwrap">
-        <div className="qx-pg-top" />
-      </div>
-      <div className="qx-pg-body">
-        <div className="qx-pg-rail max-md:hidden" />
-        <div className="qx-pg-insp-col max-md:order-2">
-          <div className="qx-pg-insp" />
-        </div>
-        {/* The canvas's padding, so the sample sits where the live
-            preview draws it. */}
-        <div className="qx-pg-canvas-col max-md:order-1">
-          <div className="qx-pg-canvas">
-            <div className="qx-pg-ctop" />
-            <div className="qx-pg-stage">
-              <div className="flex size-full items-center justify-center px-6 py-5 md:px-14 md:py-12">
-                <img
-                  alt=""
-                  className="aspect-square h-full max-w-full object-contain"
-                  decoding="async"
-                  fetchPriority="high"
-                  height={512}
-                  src={SAMPLE_QR_SRC}
-                  width={512}
-                />
-              </div>
-            </div>
-            <div className="qx-pg-scorebar" />
-          </div>
-        </div>
-      </div>
-      <span className="sr-only">{t("loadingTheEditor")}</span>
-    </div>
-  );
-}
 
 /**
  * Surfaces over the editor that open from several places (their stores):
@@ -137,7 +94,7 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   // Memoized: the browser must not give the kept markup new props.
   const snapshot = useMemo(
     () => (
-      <ServerSnapshot fallback={<EditorShell />}>
+      <ServerSnapshot fallback={<PlaygroundSkeleton />}>
         <EditorSnapshot
           sampleSrc={sharedStyle ? undefined : SAMPLE_QR_SRC}
           styles={sharedStyle ?? defaultThemeState.styles}
