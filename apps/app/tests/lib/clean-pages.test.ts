@@ -99,6 +99,8 @@ describe("startsDark", () => {
       "/es/playground",
       "/sign-in",
       "/invite/abc",
+      "/admin",
+      "/admin/users/u_1",
     ]) {
       expect(startsDark(path), path).toBe(true);
     }
@@ -114,6 +116,7 @@ describe("startsDark", () => {
       "/ai",
       "/dashboards",
       "/settingsx",
+      "/administrator",
       null,
     ]) {
       expect(startsDark(path), String(path)).toBe(false);

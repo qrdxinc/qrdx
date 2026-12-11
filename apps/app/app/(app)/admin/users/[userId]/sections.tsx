@@ -1,7 +1,7 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
 import Link from "next/link";
 import { abuseReasonLabel } from "@/lib/safety/abuse-reasons";
 import { AdminAction } from "../../_components/admin-action";
+import { Status } from "../../_components/figures";
 import {
   Empty,
   Facts,
@@ -44,6 +44,30 @@ import {
 // may be malicious.
 
 const userLink = (id: string) => `/admin/users/${encodeURIComponent(id)}`;
+
+/**
+ * A status mark in the clean look (a small square and a word), by what the
+ * panel calls it: destructive is bad, secondary is fine, outline is neutral.
+ */
+function Mark({
+  variant,
+  children,
+}: {
+  variant?: "default" | "secondary" | "destructive" | "outline" | "warn";
+  children: React.ReactNode;
+}) {
+  const tone =
+    variant === "destructive"
+      ? "bad"
+      : variant === "secondary"
+        ? "ok"
+        : variant === "warn"
+          ? "warn"
+          : variant === "default"
+            ? "blue"
+            : undefined;
+  return <Status tone={tone}>{children}</Status>;
+}
 
 function Mono({ children }: { children: React.ReactNode }) {
   return <span className="font-mono text-xs">{children}</span>;
@@ -96,7 +120,7 @@ export function SignInSection({ profile }: { profile: UserProfile }) {
         title={
           <>
             Email code
-            <Badge variant="outline">always on</Badge>
+            <Mark variant="outline">always on</Mark>
           </>
         }
         actions={
@@ -165,13 +189,13 @@ export function SignInSection({ profile }: { profile: UserProfile }) {
         title={
           <>
             Two-step verification
-            <Badge variant="outline">
+            <Mark variant="outline">
               {user.twoFactorEnabled ? "on" : "off"}
-            </Badge>
+            </Mark>
             {twoFactorReset && (
-              <Badge variant="secondary">
+              <Mark variant="warn">
                 turns off {formatDate(twoFactorReset.dueAt)}
-              </Badge>
+              </Mark>
             )}
           </>
         }
@@ -347,14 +371,14 @@ export async function TeamsSection({
 type CodeRow = Awaited<ReturnType<typeof loadCodes>>["recent"][number];
 
 function CodeStatus({ code }: { code: CodeRow }) {
-  if (code.deletedAt) return <Badge variant="outline">In trash</Badge>;
-  if (!code.isActive) return <Badge variant="destructive">Disabled</Badge>;
-  if (code.pausedAt) return <Badge variant="outline">Paused</Badge>;
-  if (code.archivedAt) return <Badge variant="outline">Archived</Badge>;
+  if (code.deletedAt) return <Mark variant="outline">In trash</Mark>;
+  if (!code.isActive) return <Mark variant="destructive">Disabled</Mark>;
+  if (code.pausedAt) return <Mark variant="outline">Paused</Mark>;
+  if (code.archivedAt) return <Mark variant="outline">Archived</Mark>;
   if (code.expiresAt && code.expiresAt.getTime() < Date.now()) {
-    return <Badge variant="outline">Expired</Badge>;
+    return <Mark variant="outline">Expired</Mark>;
   }
-  return <Badge variant="secondary">Live</Badge>;
+  return <Mark variant="secondary">Live</Mark>;
 }
 
 export function CodeActions({
@@ -530,10 +554,10 @@ export async function PagesSection({ userId }: { userId: string }) {
                   {page.code ? (
                     <Mono>/p/{page.code.slug}</Mono>
                   ) : (
-                    <Badge variant="outline">no code</Badge>
+                    <Mark variant="outline">no code</Mark>
                   )}
                   {page.code && !page.code.isActive && (
-                    <Badge variant="destructive">Disabled</Badge>
+                    <Mark variant="destructive">Disabled</Mark>
                   )}
                 </>
               }
@@ -634,9 +658,9 @@ export async function WebhooksSection({ userId }: { userId: string }) {
                   <span className="max-w-full truncate font-mono text-xs">
                     {endpoint.url}
                   </span>
-                  {!endpoint.active && <Badge variant="outline">Off</Badge>}
+                  {!endpoint.active && <Mark variant="outline">Off</Mark>}
                   {endpoint.organizationId && (
-                    <Badge variant="outline">team</Badge>
+                    <Mark variant="outline">team</Mark>
                   )}
                 </>
               }
@@ -684,7 +708,7 @@ export async function WebhooksSection({ userId }: { userId: string }) {
                 title={
                   <>
                     <Mono>{delivery.event}</Mono>
-                    <Badge
+                    <Mark
                       variant={
                         delivery.status === "failed"
                           ? "destructive"
@@ -694,7 +718,7 @@ export async function WebhooksSection({ userId }: { userId: string }) {
                       }
                     >
                       {delivery.status}
-                    </Badge>
+                    </Mark>
                   </>
                 }
               />
@@ -752,11 +776,11 @@ export async function IntegrationsSection({ userId }: { userId: string }) {
             title={
               <>
                 {row.provider}
-                <Badge
+                <Mark
                   variant={row.status === "error" ? "destructive" : "outline"}
                 >
                   {row.status}
-                </Badge>
+                </Mark>
               </>
             }
           />
@@ -830,11 +854,11 @@ export async function OAuthSection({ userId }: { userId: string }) {
               title={
                 <>
                   {app.name}
-                  {app.verified && <Badge variant="secondary">Verified</Badge>}
+                  {app.verified && <Mark variant="secondary">Verified</Mark>}
                   {app.suspended ? (
-                    <Badge variant="destructive">Suspended</Badge>
+                    <Mark variant="destructive">Suspended</Mark>
                   ) : (
-                    !app.isActive && <Badge variant="outline">Paused</Badge>
+                    !app.isActive && <Mark variant="outline">Paused</Mark>
                   )}
                 </>
               }
@@ -855,8 +879,8 @@ export async function OAuthSection({ userId }: { userId: string }) {
               title={
                 <>
                   {app.name}
-                  {app.firstParty && <Badge variant="outline">QRdx</Badge>}
-                  {app.paused && <Badge variant="outline">Paused</Badge>}
+                  {app.firstParty && <Mark variant="outline">QRdx</Mark>}
+                  {app.paused && <Mark variant="outline">Paused</Mark>}
                 </>
               }
             />
@@ -924,7 +948,7 @@ export async function ImportsSection({ userId }: { userId: string }) {
           title={
             <>
               {job.provider}
-              <Badge
+              <Mark
                 variant={
                   job.stuck
                     ? "destructive"
@@ -934,7 +958,7 @@ export async function ImportsSection({ userId }: { userId: string }) {
                 }
               >
                 {job.stuck ? "stuck" : job.status}
-              </Badge>
+              </Mark>
               <span className="text-muted-foreground font-normal">
                 {formatDate(job.createdAt)}
               </span>
@@ -1065,11 +1089,11 @@ export async function AbuseSection({
               <>
                 {abuseReasonLabel(report.reason)}
                 {report.codeSlug && <Mono>/q/{report.codeSlug}</Mono>}
-                <Badge
+                <Mark
                   variant={report.status === "open" ? "destructive" : "outline"}
                 >
                   {report.status}
-                </Badge>
+                </Mark>
               </>
             }
           />

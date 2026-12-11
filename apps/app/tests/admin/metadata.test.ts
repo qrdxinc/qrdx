@@ -30,6 +30,12 @@ vi.mock("@/app/(app)/admin/_lib/guard", () => ({
   }),
 }));
 
+// The layout's frame uses the clean look's faces, which only load inside Next.
+vi.mock(
+  "@repo/design-system/lib/clean-fonts",
+  () => import("../support/clean-fonts"),
+);
+
 const ADMIN = { id: "u_admin", email: "admin@example.com", name: "Admin" };
 const NOT_FOUND = "NEXT_HTTP_ERROR_FALLBACK;404";
 
@@ -37,7 +43,8 @@ const NOT_FOUND = "NEXT_HTTP_ERROR_FALLBACK;404";
 const TITLES: Record<string, string> = {
   "page.tsx": "Admin · Overview",
   "abuse/page.tsx": "Admin · Abuse reports",
-  "affiliates/page.tsx": "Admin · Affiliates",
+  // The lists sit in a route group, so their loading.tsx never wraps a record page.
+  "affiliates/(list)/page.tsx": "Admin · Affiliates",
   "affiliates/[affiliateId]/page.tsx": "Admin · Affiliate",
   "ai-usage/page.tsx": "Admin · AI Usage",
   "audit-log/page.tsx": "Admin · Audit Log",
@@ -51,7 +58,7 @@ const TITLES: Record<string, string> = {
   "search/page.tsx": "Admin · Search",
   "subscriptions/page.tsx": "Admin · Subscriptions",
   "themes/page.tsx": "Admin · Themes",
-  "users/page.tsx": "Admin · Users",
+  "users/(list)/page.tsx": "Admin · Users",
   "users/[userId]/page.tsx": "Admin · User",
 };
 

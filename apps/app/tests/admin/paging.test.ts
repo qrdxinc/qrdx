@@ -120,7 +120,7 @@ describe("Pager", () => {
       total: 60,
       params: { q: "summer", status: undefined, kind: "page" },
     });
-    expect(html).toContain("Page 2 of 3 · 60 total");
+    expect(html).toContain("26–50 of 60 · Page 2 of 3");
     expect(hrefs(html)).toEqual([
       "/admin/codes?q=summer&kind=page",
       "/admin/codes?q=summer&kind=page&page=3",
@@ -129,16 +129,17 @@ describe("Pager", () => {
 
   it("counts a page past the end as the last page", () => {
     const html = render({ basePath: "/admin/users", page: 40, total: 60 });
-    expect(html).toContain("Page 3 of 3 · 60 total");
+    expect(html).toContain("51–60 of 60 · Page 3 of 3");
     // Previous goes to page 2, not 39; Next is off.
     expect(hrefs(html)).toEqual(["/admin/users?page=2"]);
     expect(html).toMatch(/<button[^>]*disabled[^>]*>Next<\/button>/);
   });
 
-  it("has no links on a single page", () => {
+  it("has no links or buttons on a single page", () => {
     const html = render({ basePath: "/admin/users", page: 1, total: 3 });
-    expect(html).toContain("Page 1 of 1 · 3 total");
+    expect(html).toContain("1–3 of 3 · Page 1 of 1");
     expect(hrefs(html)).toEqual([]);
+    expect(html).not.toContain("<button");
   });
 
   it("isn't there when there's nothing to page", () => {

@@ -701,6 +701,41 @@ export async function listAffiliatesForAdmin(
   });
 }
 
+/**
+ * What waits on /admin/affiliates, for the admin menu and the overview:
+ * applications waiting, and affiliates with something past its hold and
+ * unpaid. The same counts listAffiliatesForAdmin's stats give, without
+ * loading its lists.
+ */
+export function countAffiliateQueue(
+  now = new Date(),
+): Promise<Loaded<{ applications: number; withPayableBalance: number }>> {
+  return whenReady(async () => {
+    const [[pending], [payable]] = await Promise.all([
+      db
+        .select({ total: count() })
+        .from(affiliate)
+        .innerJoin(user, eq(user.id, affiliate.userId))
+        .where(eq(affiliate.status, "pending")),
+      db
+        .select({ total: countDistinct(affiliateCommission.affiliateId) })
+        .from(affiliateCommission)
+        .innerJoin(affiliate, eq(affiliate.id, affiliateCommission.affiliateId))
+        .innerJoin(user, eq(user.id, affiliate.userId))
+        .where(
+          and(
+            inArray(affiliate.status, ACTIVE_STATUSES),
+            commissionBuckets(now).payable,
+          ),
+        ),
+    ]);
+    return {
+      applications: Number(pending?.total ?? 0),
+      withPayableBalance: Number(payable?.total ?? 0),
+    };
+  });
+}
+
 export interface AdminAffiliateDetail {
   affiliate: AdminAffiliateRow;
   /** One page; the totals on `affiliate` cover every commission. */

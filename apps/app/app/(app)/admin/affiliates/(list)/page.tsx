@@ -1,4 +1,3 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -8,7 +7,8 @@ import {
   TableRow,
 } from "@repo/design-system/components/ui/table";
 import Link from "next/link";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
+import { PageSection } from "@/components/app-shell/page-section";
 import { referralLinkLabel } from "@/lib/affiliates/links";
 import {
   type AdminAffiliateList,
@@ -21,14 +21,15 @@ import {
 } from "@/lib/affiliates/terms";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { PAGE_SIZE, parsePage } from "@/lib/paging";
-import { AdminAction } from "../_components/admin-action";
-import { Pager } from "../_components/pager";
-import { Empty, Row, Rows } from "../_components/panel";
-import { EmptyRow, Section, StatCard } from "../_components/stat-card";
-import { formatDate, formatNumber } from "../_lib/format";
-import { requireAdmin } from "../_lib/guard";
-import { adminMetadata } from "../_lib/metadata";
-import { Money } from "./money";
+import { AdminAction } from "../../_components/admin-action";
+import { Figure, Figures, Status } from "../../_components/figures";
+import { LIST_TABLE, LIST_WRAP, Quiet } from "../../_components/list";
+import { Pager } from "../../_components/pager";
+import { Empty, Row, Rows } from "../../_components/panel";
+import { formatDate, formatNumber } from "../../_lib/format";
+import { requireAdmin } from "../../_lib/guard";
+import { adminMetadata } from "../../_lib/metadata";
+import { Money } from "../money";
 
 export const generateMetadata = adminMetadata("Admin · Affiliates");
 
@@ -75,29 +76,31 @@ export default async function AdminAffiliatesPage({
   const programOn = isFeatureAvailable("affiliates");
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="Affiliates"
         description={`Applications, what each affiliate is owed, and payouts. Commissions wait ${AFFILIATE_HOLD_DAYS} days; payouts are sent by hand through PayPal in US dollars from ${AFFILIATE_MIN_PAYOUT_LABEL} (other currencies converted at the payout date's ECB rate), then marked paid here.`}
       />
 
-      {!programOn && (
-        <p className="bg-muted/40 rounded-lg border p-4 text-sm">
-          The program is off on this server. It runs only where QRdx itself runs
-          (qrdx.dev, its previews and local dev) and needs Polar's{" "}
-          <code>POLAR_WEBHOOK_SECRET</code>.
-        </p>
-      )}
+      <div className="qad-stackpage">
+        {!programOn && (
+          <p className="qad-notice" data-tone="warn">
+            The program is off on this server. It runs only where QRdx itself
+            runs (qrdx.dev, its previews and local dev) and needs Polar's{" "}
+            <code>POLAR_WEBHOOK_SECRET</code>.
+          </p>
+        )}
 
-      {!loaded.ready ? (
-        <p className="bg-muted/40 rounded-lg border p-4 text-sm">
-          The affiliate tables don't exist yet. Update the database schema first
-          (the <code>migrate</code> service with Docker,{" "}
-          <code>bun run db:push</code> otherwise).
-        </p>
-      ) : (
-        <AffiliateLists list={loaded.value} />
-      )}
+        {!loaded.ready ? (
+          <p className="qad-notice" data-tone="warn">
+            The affiliate tables don't exist yet. Update the database schema
+            first (the <code>migrate</code> service with Docker,{" "}
+            <code>bun run db:push</code> otherwise).
+          </p>
+        ) : (
+          <AffiliateLists list={loaded.value} />
+        )}
+      </div>
     </div>
   );
 }
@@ -114,26 +117,31 @@ function AffiliateLists({ list }: { list: AdminAffiliateList }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard
+      <Figures label="Affiliates">
+        <Figure
           alert={stats.applications > 0}
+          href="#applications"
           label="Applications"
           value={formatNumber(stats.applications)}
         />
-        <StatCard label="Approved" value={formatNumber(stats.approved)} />
-        <StatCard
+        <Figure
+          href="#affiliates"
+          label="Approved"
+          value={formatNumber(stats.approved)}
+        />
+        <Figure
+          alert={stats.withPayableBalance > 0}
           hint="Past the hold, not yet paid"
+          href="#affiliates"
           label="With a payable balance"
           value={formatNumber(stats.withPayableBalance)}
         />
-        <StatCard
-          label="Sign-ups referred"
-          value={formatNumber(stats.signUps)}
-        />
-      </div>
+        <Figure label="Sign-ups referred" value={formatNumber(stats.signUps)} />
+      </Figures>
 
-      <Section
+      <PageSection
         description="Approving lets them share their link and earn. Both ask you to confirm it's you."
+        id="applications"
         title="Applications"
       >
         {applications.total === 0 ? (
@@ -188,80 +196,81 @@ function AffiliateLists({ list }: { list: AdminAffiliateList }) {
           pageParam="applications"
           params={pages}
         />
-      </Section>
+      </PageSection>
 
-      <Section
+      <PageSection
         description="Pending: still in the hold. Payable: past it, not yet paid. Amounts stay in the currency the customer paid in."
+        id="affiliates"
         title="Affiliates"
       >
         {affiliates.total === 0 ? (
-          <EmptyRow>No approved affiliates yet.</EmptyRow>
+          <Quiet>No approved affiliates yet.</Quiet>
         ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Affiliate</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-end">Sign-ups</TableHead>
-                <TableHead className="text-end">Paying</TableHead>
-                <TableHead>Pending</TableHead>
-                <TableHead>Payable</TableHead>
-                <TableHead>Paid</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {affiliates.rows.map((row) => (
-                <TableRow key={row.id}>
-                  <TableCell className="max-w-56">
-                    <Link
-                      className="block truncate font-medium hover:underline"
-                      href={detailHref(row.id)}
-                    >
-                      {row.email}
-                    </Link>
-                    <span className="text-muted-foreground font-mono text-xs">
-                      {row.code}
-                    </span>
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={
-                        row.status === "approved" ? "default" : "outline"
-                      }
-                    >
-                      {row.status}
-                    </Badge>
-                    {!row.paypalEmail && row.status === "approved" && (
-                      <span className="text-muted-foreground ms-2 text-xs">
-                        no PayPal yet
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-end tabular-nums">
-                    {formatNumber(row.signUps)}
-                  </TableCell>
-                  <TableCell className="text-end tabular-nums">
-                    {formatNumber(row.payingCustomers)}
-                  </TableCell>
-                  <TableCell>
-                    <Money totals={row.totals.pending} />
-                  </TableCell>
-                  <TableCell>
-                    <Money totals={row.totals.payable} />
-                  </TableCell>
-                  <TableCell>
-                    <Money totals={row.totals.paid} />
-                  </TableCell>
+          <div className={LIST_WRAP}>
+            <Table className={LIST_TABLE}>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Affiliate</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-end">Sign-ups</TableHead>
+                  <TableHead className="text-end">Paying</TableHead>
+                  <TableHead>Pending</TableHead>
+                  <TableHead>Payable</TableHead>
+                  <TableHead>Paid</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {affiliates.rows.map((row) => (
+                  <TableRow key={row.id}>
+                    <TableCell className="max-w-56" data-primary="">
+                      <Link
+                        className="qad-link block truncate"
+                        href={detailHref(row.id)}
+                      >
+                        {row.email}
+                      </Link>
+                      <span className="qad-sub qad-mono">{row.code}</span>
+                    </TableCell>
+                    <TableCell data-label="Status">
+                      <Status tone={row.status === "approved" ? "ok" : "warn"}>
+                        {row.status}
+                      </Status>
+                      {!row.paypalEmail && row.status === "approved" && (
+                        <span className="qad-sub">no PayPal yet</span>
+                      )}
+                    </TableCell>
+                    <TableCell
+                      className="text-end tabular-nums"
+                      data-label="Sign-ups"
+                    >
+                      {formatNumber(row.signUps)}
+                    </TableCell>
+                    <TableCell
+                      className="text-end tabular-nums"
+                      data-label="Paying"
+                    >
+                      {formatNumber(row.payingCustomers)}
+                    </TableCell>
+                    <TableCell data-label="Pending">
+                      <Money totals={row.totals.pending} />
+                    </TableCell>
+                    <TableCell data-label="Payable">
+                      <Money totals={row.totals.payable} />
+                    </TableCell>
+                    <TableCell data-label="Paid">
+                      <Money totals={row.totals.paid} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         )}
         <SectionPager list={affiliates} pageParam="page" params={pages} />
-      </Section>
+      </PageSection>
 
       {rejected.total > 0 && (
-        <Section title="Rejected">
+        <PageSection id="rejected" title="Rejected">
           <Rows>
             {rejected.rows.map((row) => (
               <Row
@@ -284,7 +293,7 @@ function AffiliateLists({ list }: { list: AdminAffiliateList }) {
             ))}
           </Rows>
           <SectionPager list={rejected} pageParam="rejected" params={pages} />
-        </Section>
+        </PageSection>
       )}
     </>
   );

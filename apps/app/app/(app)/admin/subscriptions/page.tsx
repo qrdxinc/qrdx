@@ -1,5 +1,3 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { Button } from "@repo/design-system/components/ui/button";
 import {
   Table,
   TableBody,
@@ -9,12 +7,30 @@ import {
   TableRow,
 } from "@repo/design-system/components/ui/table";
 import Link from "next/link";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
 import { loadPage } from "@/lib/paging";
+import { Figure, Figures, Status } from "../_components/figures";
+import {
+  FilterLinks,
+  LIST_TABLE,
+  LIST_WRAP,
+  ListBar,
+  Quiet,
+  SortHead,
+} from "../_components/list";
 import { Pager } from "../_components/pager";
-import { EmptyRow, StatCard } from "../_components/stat-card";
 import { formatDate, formatMoney, formatNumber } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
+import {
+  SUBSCRIPTION_SORT,
+  type SubscriptionSortKey,
+} from "../_lib/list-orders";
+import {
+  type ListSort,
+  listHref,
+  parseSort,
+  sortParams,
+} from "../_lib/list-sort";
 import { adminMetadata } from "../_lib/metadata";
 import {
   getEstimatedMrr,
@@ -42,121 +58,152 @@ export default async function AdminSubscriptionsPage({
     statusCounts.some((row) => row.status === params.status)
       ? params.status
       : undefined;
+  const sort = parseSort(params, SUBSCRIPTION_SORT, "created");
+  const order = sortParams(sort, SUBSCRIPTION_SORT, "created");
   const { subscriptions, total, page } = await loadPage(
     parsePage(params.page),
-    (page) => listSubscriptions({ status, page }),
+    (page) => listSubscriptions({ status, page, sort }),
   );
+  const hrefFor = (next: ListSort<SubscriptionSortKey>) =>
+    listHref("/admin/subscriptions", {
+      status,
+      ...sortParams(next, SUBSCRIPTION_SORT, "created"),
+    });
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="Subscriptions"
         description="Synced from Polar webhooks into the database; Polar is not queried here."
       />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {mrr.length === 0 ? (
-          <StatCard
-            label="Estimated MRR"
-            value="—"
-            hint="No active subscriptions"
-          />
-        ) : (
-          mrr.map((row) => (
-            <StatCard
-              hint="Active subscriptions, yearly ÷ 12"
-              key={row.currency}
-              label={`Estimated MRR (${row.currency.toUpperCase()})`}
-              value={formatMoney(Math.round(row.cents), row.currency)}
+      <div className="mb-8">
+        <Figures
+          few={mrr.length <= 1 ? 1 : mrr.length === 2 ? 2 : undefined}
+          label="Estimated monthly revenue"
+        >
+          {mrr.length === 0 ? (
+            <Figure
+              hint="No active subscriptions"
+              label="Estimated MRR"
+              value="—"
             />
-          ))
-        )}
+          ) : (
+            mrr.map((row) => (
+              <Figure
+                hint="Active subscriptions, yearly ÷ 12"
+                key={row.currency}
+                label={`Estimated MRR (${row.currency.toUpperCase()})`}
+                value={formatMoney(Math.round(row.cents), row.currency)}
+              />
+            ))
+          )}
+        </Figures>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button asChild size="sm" variant={status ? "ghost" : "secondary"}>
-          <Link href="/admin/subscriptions">All</Link>
-        </Button>
-        {statusCounts.map((row) => (
-          <Button
-            asChild
-            key={row.status}
-            size="sm"
-            variant={row.status === status ? "secondary" : "ghost"}
-          >
-            <Link
-              href={`/admin/subscriptions?status=${encodeURIComponent(row.status)}`}
-            >
-              {row.status} ({formatNumber(row.total)})
-            </Link>
-          </Button>
-        ))}
-      </div>
+      <ListBar>
+        <FilterLinks
+          items={[
+            {
+              current: !status,
+              href: listHref("/admin/subscriptions", order),
+              key: "all",
+              label: "All",
+            },
+            ...statusCounts.map((row) => ({
+              current: row.status === status,
+              href: listHref("/admin/subscriptions", {
+                status: row.status,
+                ...order,
+              }),
+              key: row.status,
+              label: `${row.status} (${formatNumber(row.total)})`,
+            })),
+          ]}
+          label="Status"
+        />
+      </ListBar>
 
       {subscriptions.length === 0 ? (
-        <EmptyRow>No subscriptions</EmptyRow>
+        <Quiet>No subscriptions</Quiet>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>User</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Amount</TableHead>
-              <TableHead>Period end</TableHead>
-              <TableHead>Created</TableHead>
-              <TableHead>From</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {subscriptions.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell>
-                  {row.userId ? (
-                    <Link
-                      className="hover:underline"
-                      href={`/admin/users/${encodeURIComponent(row.userId)}`}
-                    >
-                      {row.email}
-                    </Link>
-                  ) : (
-                    <span className="text-muted-foreground">Unlinked</span>
-                  )}
-                </TableCell>
-                <TableCell>
-                  <Badge
-                    variant={row.status === "active" ? "default" : "outline"}
-                  >
-                    {row.status}
-                  </Badge>
-                  {row.cancelAtPeriodEnd && (
-                    <span className="text-muted-foreground ms-2 text-xs">
-                      cancels at period end
-                    </span>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {formatMoney(row.amount, row.currency)} /{" "}
-                  {row.recurringInterval}
-                </TableCell>
-                <TableCell>{formatDate(row.currentPeriodEnd)}</TableCell>
-                <TableCell>{formatDate(row.createdAt)}</TableCell>
-                <TableCell>
-                  {row.surface ? (
-                    <code className="text-xs">{row.surface}</code>
-                  ) : (
-                    <span className="text-muted-foreground">Not recorded</span>
-                  )}
-                </TableCell>
+        <div className={LIST_WRAP}>
+          <Table className={LIST_TABLE}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>User</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Amount</TableHead>
+                <SortHead
+                  column="periodEnd"
+                  hrefFor={hrefFor}
+                  keys={SUBSCRIPTION_SORT}
+                  label="Period end"
+                  sort={sort}
+                />
+                <SortHead
+                  column="created"
+                  hrefFor={hrefFor}
+                  keys={SUBSCRIPTION_SORT}
+                  label="Created"
+                  sort={sort}
+                />
+                <TableHead>From</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {subscriptions.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell data-primary="">
+                    {row.userId ? (
+                      <Link
+                        className="qad-link"
+                        href={`/admin/users/${encodeURIComponent(row.userId)}`}
+                      >
+                        {row.email}
+                      </Link>
+                    ) : (
+                      <span className="text-muted-foreground">Unlinked</span>
+                    )}
+                  </TableCell>
+                  <TableCell data-label="Status">
+                    <Status tone={row.status === "active" ? "ok" : undefined}>
+                      {row.status}
+                    </Status>
+                    {row.cancelAtPeriodEnd && (
+                      <span className="qad-sub">cancels at period end</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="tabular-nums" data-label="Amount">
+                    {formatMoney(row.amount, row.currency)} /{" "}
+                    {row.recurringInterval}
+                  </TableCell>
+                  <TableCell data-label="Period end">
+                    {formatDate(row.currentPeriodEnd)}
+                  </TableCell>
+                  <TableCell data-label="Created">
+                    {formatDate(row.createdAt)}
+                  </TableCell>
+                  <TableCell data-label="From">
+                    {row.surface ? (
+                      <code className="qad-mono">{row.surface}</code>
+                    ) : (
+                      <span className="text-muted-foreground">
+                        Not recorded
+                      </span>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
 
       <Pager
         basePath="/admin/subscriptions"
         page={page}
-        params={{ status }}
+        params={{ status, ...order }}
         total={total}
       />
     </div>
