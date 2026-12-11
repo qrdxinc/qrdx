@@ -73,6 +73,11 @@ interface DesignControlsProps {
    * tab (Logo). Vector art moved to the Art tab (components/editor/art).
    */
   focus?: DesignSection;
+  /**
+   * Only these sections, in the usual order: one of the playground's panes
+   * (components/playground/panes.ts). All of them when left out.
+   */
+  only?: readonly DesignSection[];
 }
 
 /**
@@ -87,6 +92,7 @@ export function DesignControls({
   styles,
   onChange,
   focus,
+  only,
 }: DesignControlsProps) {
   const frameShapeNames = useFrameShapeNames();
   const t = useTranslations("editor.controlSections.designControls");
@@ -101,6 +107,8 @@ export function DesignControls({
   const updateStyle = <K extends keyof QRStyle>(key: K, value: QRStyle[K]) => {
     onChange({ ...styles, [key]: value });
   };
+
+  const show = (id: DesignSection) => !only || only.includes(id);
 
   /** Expanded on its own (Colors, Dots), or the section a link asked for. */
   const open = (id: DesignSection, byDefault = false) =>
@@ -132,104 +140,112 @@ export function DesignControls({
 
   return (
     <div className="@container" onClickCapture={closeOtherSections}>
-      <ControlSection
-        expanded={open("colors", true)}
-        hint="colors"
-        section="colors"
-        summary={
-          <Swatches
-            colors={[
-              current.bgColor,
-              current.fgColor,
-              current.eyeColor,
-              current.dotColor,
-            ]}
-          />
-        }
-        title={t("colors")}
-      >
-        <div className="grid grid-cols-2 gap-2">
-          {/* While a halo is on, no see-through or picture background (they
+      {show("colors") && (
+        <ControlSection
+          expanded={open("colors", true)}
+          hint="colors"
+          section="colors"
+          summary={
+            <Swatches
+              colors={[
+                current.bgColor,
+                current.fgColor,
+                current.eyeColor,
+                current.dotColor,
+              ]}
+            />
+          }
+          title={t("colors")}
+        >
+          <div className="grid grid-cols-2 gap-2">
+            {/* While a halo is on, no see-through or picture background (they
               always refuse it, halo-rules.ts) */}
-          <GradientPicker
-            {...backgroundPickerFor(current, QR_IMAGE_KINDS)}
-            label={t("background")}
-            name="bgColor"
-            onChange={(color) => updateStyle("bgColor", color)}
-            value={current.bgColor}
-          />
-          <GradientPicker
-            kinds={QR_BODY_KINDS}
-            label={t("foreground")}
-            name="fgColor"
-            onChange={(color) => updateStyle("fgColor", color)}
-            value={current.fgColor}
-          />
-          <GradientPicker
-            kinds={QR_IMAGE_KINDS}
-            label={t("eyes")}
-            name="eyeColor"
-            onChange={(color) => updateStyle("eyeColor", color)}
-            value={current.eyeColor}
-          />
-          <GradientPicker
-            kinds={QR_IMAGE_KINDS}
-            label={t("dots")}
-            name="dotColor"
-            onChange={(color) => updateStyle("dotColor", color)}
-            value={current.dotColor}
-          />
-        </div>
-        {/* Palettes sit right under the four colors they set, and the
+            <GradientPicker
+              {...backgroundPickerFor(current, QR_IMAGE_KINDS)}
+              label={t("background")}
+              name="bgColor"
+              onChange={(color) => updateStyle("bgColor", color)}
+              value={current.bgColor}
+            />
+            <GradientPicker
+              kinds={QR_BODY_KINDS}
+              label={t("foreground")}
+              name="fgColor"
+              onChange={(color) => updateStyle("fgColor", color)}
+              value={current.fgColor}
+            />
+            <GradientPicker
+              kinds={QR_IMAGE_KINDS}
+              label={t("eyes")}
+              name="eyeColor"
+              onChange={(color) => updateStyle("eyeColor", color)}
+              value={current.eyeColor}
+            />
+            <GradientPicker
+              kinds={QR_IMAGE_KINDS}
+              label={t("dots")}
+              name="dotColor"
+              onChange={(color) => updateStyle("dotColor", color)}
+              value={current.dotColor}
+            />
+          </div>
+          {/* Palettes sit right under the four colors they set, and the
             contrast check under them (it used to be a toolbar icon). */}
-        <ColorPresets
-          onApply={(colors) => onChange({ ...styles, ...colors })}
-          style={current}
-        />
-        {mounted && <ContrastChecker currentStyles={current} labelled />}
-      </ControlSection>
+          <ColorPresets
+            onApply={(colors) => onChange({ ...styles, ...colors })}
+            style={current}
+          />
+          {mounted && <ContrastChecker currentStyles={current} labelled />}
+        </ControlSection>
+      )}
 
-      <ControlSection
-        expanded={open("dots", true)}
-        hint="dots"
-        section="dots"
-        summary={patternName(current.bodyPattern)}
-        title={t("dots")}
-      >
-        <div className="space-y-4">
-          <DotPatternControl />
-          {/* Module finishes (qrdx module-finish.ts): one row under the shape */}
-          <FinishControl />
-        </div>
-      </ControlSection>
+      {show("dots") && (
+        <ControlSection
+          expanded={open("dots", true)}
+          hint="dots"
+          section="dots"
+          summary={patternName(current.bodyPattern)}
+          title={t("dots")}
+        >
+          <div className="space-y-4">
+            <DotPatternControl />
+            {/* Module finishes (qrdx module-finish.ts): one row under the shape */}
+            <FinishControl />
+          </div>
+        </ControlSection>
+      )}
 
-      <ControlSection
-        expanded={open("eyes")}
-        hint="eyes"
-        popover
-        section="eyes"
-        summary={eyeSummary(
-          current.cornerEyePattern,
-          current.cornerEyeDotPattern,
-        )}
-        title={t("eyes")}
-      >
-        <EyeControls />
-      </ControlSection>
+      {show("eyes") && (
+        <ControlSection
+          expanded={open("eyes")}
+          hint="eyes"
+          popover
+          section="eyes"
+          summary={eyeSummary(
+            current.cornerEyePattern,
+            current.cornerEyeDotPattern,
+          )}
+          title={t("eyes")}
+        >
+          <EyeControls />
+        </ControlSection>
+      )}
 
       {/* Its own section, anchored as section-logo (logo-controls.tsx). */}
-      <LogoControls
-        expanded={open("logo")}
-        onStyleChange={(next) =>
-          onChange({
-            ...styles,
-            customLogo: next.customLogo,
-            showLogo: next.showLogo,
-            logoOptions: next.logoOptions,
-          })
-        }
-        style={current}
-      />
+      {show("logo") && (
+        <LogoControls
+          expanded={open("logo")}
+          onStyleChange={(next) =>
+            onChange({
+              ...styles,
+              customLogo: next.customLogo,
+              showLogo: next.showLogo,
+              logoOptions: next.logoOptions,
+            })
+          }
+          style={current}
+        />
+      )}
 
       {/* ── Engine options (feat/customization-gaps): logo options, eye
           colors, dot size, code shape. Sections live in
@@ -237,43 +253,50 @@ export function DesignControls({
       <CustomizationSections
         focus={focus}
         onChange={onChange}
+        only={only}
         styles={styles}
       />
       {/* ── end engine options ── */}
 
-      <ControlSection
-        expanded={open("frame")}
-        hint="frame"
-        popover
-        section="frame"
-        summary={frameSummary}
-        title={t("frame")}
-      >
-        <FrameControls />
-      </ControlSection>
+      {show("frame") && (
+        <ControlSection
+          expanded={open("frame")}
+          hint="frame"
+          popover
+          section="frame"
+          summary={frameSummary}
+          title={t("frame")}
+        >
+          <FrameControls />
+        </ControlSection>
+      )}
 
-      <ControlSection
-        expanded={open("padding")}
-        hint="quiet-zone"
-        section="padding"
-        summary={`${margin} ${margin === 1 ? "module" : "modules"}`}
-        title={t("padding")}
-      >
-        <PaddingControls
-          onChange={(value) => updateStyle("margin", value)}
-          value={current.margin}
-        />
-      </ControlSection>
+      {show("padding") && (
+        <ControlSection
+          expanded={open("padding")}
+          hint="quiet-zone"
+          section="padding"
+          summary={`${margin} ${margin === 1 ? "module" : "modules"}`}
+          title={t("padding")}
+        >
+          <PaddingControls
+            onChange={(value) => updateStyle("margin", value)}
+            value={current.margin}
+          />
+        </ControlSection>
+      )}
 
-      <ControlSection
-        expanded={open("error-correction")}
-        hint="error-correction"
-        section="error-correction"
-        summary={level ? `${level.name} · ${level.recovery}` : undefined}
-        title={t("errorCorrection")}
-      >
-        <ErrorLevelControl />
-      </ControlSection>
+      {show("error-correction") && (
+        <ControlSection
+          expanded={open("error-correction")}
+          hint="error-correction"
+          section="error-correction"
+          summary={level ? `${level.name} · ${level.recovery}` : undefined}
+          title={t("errorCorrection")}
+        >
+          <ErrorLevelControl />
+        </ControlSection>
+      )}
     </div>
   );
 }

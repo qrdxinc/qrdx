@@ -1198,8 +1198,13 @@ async function pressEscape(page: Page) {
   await sleep(400);
 }
 
+/**
+ * Opens a pane on the rail (components/playground/panes.ts). The old Design
+ * tab is a set of panes now; "design" opens Dots, where its first groups
+ * are.
+ */
 async function openTab(page: Page, name: string) {
-  await clickByRole(page, "tab", name, true);
+  await clickByRole(page, "tab", name === "design" ? "dots" : name, true);
   await sleep(500);
 }
 
@@ -1462,13 +1467,12 @@ const DESIGN_GROUPS = [
   "Error correction",
 ];
 
-// The Design tab shows a few common shapes per group; the full list (the
-// group's aria-label) appears after opening its section, then "More …"
-// (and, for the separate eye shapes, "Customize outer and center"). Eyes and
-// Frame open beside the panel, and "More" opens the catalog beside it too
-// (in place when it's already inside a side panel); see testSidePanels. The
-// Frame panel shows its whole library at once; its Classic chip narrows it
-// to the built-in frames and templates, so every one of their tiles mounts.
+// Each design pane shows a few common shapes per group; the full list (the
+// group's aria-label) appears after opening its pane, then "More …" (and,
+// for the separate eye shapes, "Customize outer and center"). "More" opens
+// the catalog beside the panel; see testSidePanels. The Frame pane shows its
+// whole library at once; its Classic chip narrows it to the built-in frames
+// and templates, so every one of their tiles mounts.
 const GROUP_OPENERS: Record<
   string,
   { section: string; buttons: string[]; chip?: string }
@@ -1484,17 +1488,14 @@ const GROUP_OPENERS: Record<
     buttons: ["customize outer and center", "more center shapes"],
   },
   "Classic frames": { section: "frame", buttons: [], chip: "classic" },
-  "Error correction": { section: "error correction", buttons: [] },
+  "Error correction": { section: "export", buttons: [] },
 };
 
 async function revealGroup(page: Page, group: string) {
   const opener = GROUP_OPENERS[group];
   if (!opener) return;
-  await page.evaluate(
-    `(section) => { const b = [...document.querySelectorAll('h3 > button[aria-expanded="false"]')].find((el) => __e2e.name(el).startsWith(section)); if (b) __e2e.click(b); return true; }`,
-    opener.section,
-  );
-  await sleep(300);
+  // The section's pane on the rail (Dots, Eyes, Frame, Export)
+  await openTab(page, opener.section);
   for (const label of opener.buttons) {
     await page.evaluate(
       `(label) => { const b = [...document.querySelectorAll('button[aria-expanded="false"]')].find((el) => __e2e.name(el).startsWith(label)); if (b) __e2e.click(b); return true; }`,
@@ -1748,36 +1749,24 @@ async function testSidePanels(page: Page) {
   state = await sidePanel(page, "Dot shape", "more dot shapes");
   record(area, "an outside click closes it", !state.open, `open ${state.open}`);
 
-  // The Eyes row opens its pickers at the side as well.
-  await page.evaluate(
-    `() => { const b = [...document.querySelectorAll("h3 > button")].find((el) => __e2e.name(el).startsWith("eyes")); __e2e.click(b); return true; }`,
-  );
-  await sleep(500);
-  state = await sidePanel(page, "Common eye styles", "eyes");
+  // The Eyes and Frame pickers sit inline in their own panes.
+  await openTab(page, "eyes");
+  const eyesInline = (await page.evaluate(
+    `() => { const g = [...document.querySelectorAll("fieldset[aria-label]")].find((el) => __e2e.visible(el) && __e2e.norm(el.getAttribute("aria-label")) === __e2e.norm("Common eye styles")); return Boolean(g && g.closest("#qx-pg-inspector") && !g.closest('[role="dialog"]')); }`,
+  )) as boolean;
   record(
     area,
-    "the Eyes row opens beside the panel",
-    Boolean(state.open && state.beside),
-    JSON.stringify(state),
-  );
-  await pressEscape(page);
-  state = await sidePanel(page, "Common eye styles", "eyes");
-  record(
-    area,
-    "Esc closes the Eyes panel and focus returns to its row",
-    !state.open && (state.focus ?? "").startsWith("eyes"),
-    `open ${state.open}, focus ${state.focus}`,
+    "the Eyes pane shows its pickers inline",
+    eyesInline,
+    `inline ${eyesInline}`,
   );
 
-  // The Frame panel opens on its whole library: search (focused), Upload
-  // SVG beside it, and no row of common frames to expand.
-  await page.evaluate(
-    `() => { const b = [...document.querySelectorAll("h3 > button")].find((el) => __e2e.name(el).startsWith("frame")); __e2e.click(b); return true; }`,
-  );
-  await sleep(700);
-  state = await sidePanel(page, "Classic frames", "frame");
+  // The Frame pane opens on its whole library: search, Upload SVG beside
+  // it, and no row of common frames to expand.
+  await openTab(page, "frame");
+  await sleep(300);
   const frameParts = (await page.evaluate(`() => {
-    const panel = [...document.querySelectorAll('[role="dialog"]')].find(__e2e.visible);
+    const panel = document.getElementById("qx-pg-inspector");
     const search = panel && panel.querySelector('input[type="search"]');
     const row = search && search.parentElement && search.parentElement.parentElement;
     const buttons = panel ? [...panel.querySelectorAll("button")] : [];
@@ -1795,10 +1784,9 @@ async function testSidePanels(page: Page) {
   };
   record(
     area,
-    "the Frame panel opens on the whole library, search focused",
-    Boolean(state.open && state.beside && frameParts.search) &&
-      state.focus === "search frames",
-    JSON.stringify(state),
+    "the Frame pane shows the whole library, with its search",
+    frameParts.search,
+    JSON.stringify(frameParts),
   );
   record(
     area,
@@ -1808,7 +1796,7 @@ async function testSidePanels(page: Page) {
       !frameParts.more,
     JSON.stringify(frameParts),
   );
-  await pressEscape(page);
+  await openTab(page, "dots");
 
   if (original)
     await pick(page, "Common dot shapes", original).catch(() => undefined);
@@ -1846,9 +1834,9 @@ async function testSidePanels(page: Page) {
   }
 }
 
-/** Opens the preset picker (the Design tab's Style row): the dialog trigger next to "Previous theme". */
+/** Opens the preset picker (the Style pane's Style row): the dialog trigger next to "Previous theme". */
 async function openPresetPicker(page: Page) {
-  await openTab(page, "design");
+  await openTab(page, "style");
   const ok = await page.evaluate(`() => {
     let box = __e2e.byRole("button", "previous theme", { exact: true });
     for (let i = 0; i < 4 && box; i++) {
@@ -2323,10 +2311,13 @@ async function testCookieBannerOverlays(page: Page) {
   await page.evaluate(
     `() => { localStorage.removeItem("c15t"); return true; }`,
   );
-  await page.goto(`${BASE_URL}/playground?tab=design`, { wait: 4000 });
+  // The Colors pane: its four color pickers open popovers near the banner.
+  await page.goto(`${BASE_URL}/playground?tab=design&section=colors`, {
+    wait: 4000,
+  });
   await install(page);
   await page.waitFor(
-    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!__e2e.byRole("tab", "design"); }`,
+    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!__e2e.byRole("tab", "colors"); }`,
     { timeout: 30_000 },
   );
   const result = (await page.evaluate(`async () => {
@@ -2731,7 +2722,7 @@ async function testLanguages(page: Page) {
     record("languages", `${path} lang`, lang === locale, `lang=${lang}`);
     const found = (await page.evaluate(
       `(names) => names.filter((name) => !!__e2e.byRole("tab", name, { exact: true }))`,
-      [tabs.content, tabs.design, tabs.art].filter(Boolean),
+      [tabs.content, tabs.style, tabs.art].filter(Boolean),
     )) as string[];
     record(
       "languages",

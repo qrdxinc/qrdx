@@ -2644,7 +2644,8 @@
         "plateNeededForWhite": "Plate (needed for white)",
         "plate": "Plate",
         "n1Brand": "1 brand",
-        "valueBrands": "{value} brands"
+        "valueBrands": "{value} brands",
+        "loadingBrandLogos": "Loading brand logos…"
       }
     },
     "communitySheet": {
@@ -2781,7 +2782,8 @@
         "loadMore": "Load more",
         "searchDriveFilesAndFolders": "Search Drive files and folders",
         "failedToConnectGoogleDrive": "Failed to connect Google Drive",
-        "couldntLoadFiles": "Couldn't load your Google Drive files. Try again."
+        "couldntLoadFiles": "Couldn't load your Google Drive files. Try again.",
+        "loadingFiles": "Loading files…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -4181,6 +4183,8 @@
       "design": "Design",
       "art": "Art",
       "style": "Style",
+      "export": "Export",
+      "panes": "Parts of your code",
       "downloadYourCode": "Download your code",
       "steps": {
         "content": "Step 1 · What the code opens",
@@ -10999,6 +11003,7 @@
       "viewAnalytics": "View analytics",
       "back": "Back",
       "loadingThisCode": "Loading this code…",
+      "loadingPageTypes": "Loading page types…",
       "whatDoesItOpen": "What does it open?",
       "websiteLink": "Website link",
       "hostedPage": "Hosted page",

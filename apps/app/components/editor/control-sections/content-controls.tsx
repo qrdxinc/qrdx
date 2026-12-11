@@ -170,8 +170,16 @@ export const FORMS: Record<ContentType, React.ComponentType> = {
 
 const QUICK_STYLE_COUNT = 8;
 
-/** A row of built-in presets, so a first-time user gets a look in one click. */
-function QuickStyles() {
+/**
+ * A grid of built-in presets, so a first-time user gets a look in one
+ * click: the playground's Style pane (components/qr-control-panel.tsx).
+ */
+export function QuickStyles({
+  count = QUICK_STYLE_COUNT,
+}: {
+  /** How many presets, the default look first. */
+  count?: number;
+}) {
   const t = useTranslations("editor.controlSections.contentControls");
   const presets = useThemePresetStore((store) => store.presets);
   const activePreset = useQREditorStore((state) => state.themeState.preset);
@@ -186,9 +194,8 @@ function QuickStyles() {
     [presets],
   );
   const ids = useMemo(
-    () =>
-      ["default", ...seasonalPresetsFirst(builtIn)].slice(0, QUICK_STYLE_COUNT),
-    [builtIn],
+    () => ["default", ...seasonalPresetsFirst(builtIn)].slice(0, count),
+    [builtIn, count],
   );
 
   return (
@@ -207,7 +214,7 @@ function QuickStyles() {
         </Button>
         <ThemeGallery onOpenChange={setGalleryOpen} open={galleryOpen} />
       </div>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="qx-pg-looks grid grid-cols-4 gap-2">
         {ids.map((id) => {
           const style = getPresetThemeStyles(id);
           const label =
@@ -269,9 +276,9 @@ function QuickStyles() {
 }
 
 /**
- * The Content tab: what the code opens (type, form and, for a website, the
- * Static/Dynamic choice), then a quick look to start from and a hand-off to
- * the Design tab.
+ * The Content pane: what the code opens (type, form and, for a website, the
+ * Static/Dynamic choice), then a hand-off to the Style pane, which starts
+ * with the same quick looks (QuickStyles) this pane used to end with.
  */
 export function ContentControls({ onNext }: { onNext?: () => void }) {
   const t = useTranslations("editor.controlSections.contentControls");
@@ -284,10 +291,6 @@ export function ContentControls({ onNext }: { onNext?: () => void }) {
         <div className="space-y-5">
           <ContentTypeSelector />
           <ExampleForm Form={Form} key={contentType} type={contentType} />
-        </div>
-
-        <div className="border-t pt-5">
-          <QuickStyles />
         </div>
       </div>
       {onNext && (

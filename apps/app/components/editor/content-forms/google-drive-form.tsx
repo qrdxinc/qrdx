@@ -8,7 +8,6 @@ import {
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import type { DriveFile } from "@repo/integrations";
 import {
   DocumentText as FileText,
@@ -18,6 +17,7 @@ import {
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { toast } from "sonner";
+import { Skeleton } from "@/components/clean/skeleton";
 import { apiFetch } from "@/lib/api-fetch";
 import { useGoogleDriveIntegration } from "@/lib/hooks/use-google-drive-integration";
 import { useIntegrationAvailability } from "@/lib/hooks/use-integration-availability";
@@ -28,6 +28,20 @@ import { googleDriveSchema } from "@/lib/validations/qr-content";
 import { useQREditorStore } from "@/store/editor-store";
 import type { GoogleDriveContent } from "@/types/qr-content";
 import { encodeGoogleDrive } from "@/utils/qr-content-encoder";
+
+/** A first page of a Drive as the skeleton measures it: names of the usual length. Never shown. */
+const SAMPLE_FILES: DriveFile[] = [
+  ["Harbor Lane Coffee", "application/vnd.google-apps.folder"],
+  ["Spring menu 2026.pdf", "application/pdf"],
+  ["Opening hours and directions", "application/vnd.google-apps.document"],
+  ["Barista training handbook.pdf", "application/pdf"],
+].map(([name, mimeType], index) => ({
+  id: `sample-${index}`,
+  name,
+  mimeType,
+  createdTime: "2026-12-01T00:00:00.000Z",
+  modifiedTime: "2026-12-01T00:00:00.000Z",
+}));
 
 function isFolder(file: DriveFile): boolean {
   return file.mimeType === "application/vnd.google-apps.folder";
@@ -213,36 +227,38 @@ export function GoogleDriveForm() {
             </p>
           )}
 
-          <div className="max-h-64 space-y-1 overflow-y-auto">
-            {isLoading && files.length === 0 ? (
-              <>
-                <Skeleton className="h-12 w-full" />
-                <Skeleton className="h-12 w-full" />
-                <Skeleton className="h-12 w-full" />
-              </>
-            ) : (
-              files.map((file) => {
-                const Icon = isFolder(file) ? Folder : FileText;
-                const isSelected = driveData.fileId === file.id;
+          <Skeleton
+            data={isLoading && files.length === 0 ? null : files}
+            label={t("loadingFiles")}
+            sample={SAMPLE_FILES}
+          >
+            {(shown: DriveFile[]) => (
+              <div className="max-h-64 space-y-1 overflow-y-auto">
+                {shown.map((file) => {
+                  const Icon = isFolder(file) ? Folder : FileText;
+                  const isSelected = driveData.fileId === file.id;
 
-                return (
-                  <button
-                    className={`flex w-full items-center gap-3 rounded-lg border p-3 text-start text-sm transition-colors hover:bg-accent ${
-                      isSelected
-                        ? "border-primary bg-primary/5"
-                        : "bg-background"
-                    }`}
-                    key={file.id}
-                    onClick={() => handleFileSelect(file)}
-                    type="button"
-                  >
-                    <Icon className="size-4 shrink-0 text-muted-foreground" />
-                    <span className="min-w-0 flex-1 truncate">{file.name}</span>
-                  </button>
-                );
-              })
+                  return (
+                    <button
+                      className={`flex w-full items-center gap-3 rounded-lg border p-3 text-start text-sm transition-colors hover:bg-accent ${
+                        isSelected
+                          ? "border-primary bg-primary/5"
+                          : "bg-background"
+                      }`}
+                      key={file.id}
+                      onClick={() => handleFileSelect(file)}
+                      type="button"
+                    >
+                      <Icon className="size-4 shrink-0 text-muted-foreground" />
+                      <span className="min-w-0 flex-1 truncate">
+                        {file.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             )}
-          </div>
+          </Skeleton>
 
           {nextPageToken && (
             <Button

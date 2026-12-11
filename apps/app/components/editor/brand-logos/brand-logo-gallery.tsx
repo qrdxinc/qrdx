@@ -22,6 +22,7 @@ import { Switch } from "@repo/design-system/components/ui/switch";
 import { cn } from "@repo/design-system/lib/utils";
 import { SearchNormal1 } from "iconsax-reactjs";
 import * as React from "react";
+import { Skeleton } from "@/components/clean/skeleton";
 import { DialogCloseButton } from "@/components/editor/dialog-close-button";
 import { POPULAR_BRAND_GROUPS } from "@/lib/brand-logos/popular";
 import {
@@ -40,6 +41,7 @@ import { soundEvent } from "@/lib/sound/emit";
 import { type BrandEntry, rankBrands, toBrandEntry } from "./search";
 
 const PAGE = 96;
+const noop = () => undefined;
 
 interface BrandIndex {
   version: string;
@@ -87,6 +89,30 @@ async function loadMark(
   const path = / d="([^"]+)"/.exec(await response.text())?.[1];
   if (!path) throw new Error("No path in the mark");
   return { slug: entry.slug, title: entry.title, hex: entry.hex, path };
+}
+
+/**
+ * The gallery as it opens, for the skeleton to measure while the index
+ * loads: the popular groups, a name of the usual length per brand. Never
+ * shown; sample tiles draw no mark.
+ */
+const SAMPLE_BRANDS: BrandEntry[] = [
+  ...new Set(POPULAR_BRAND_GROUPS.flatMap((group) => group.slugs)),
+].map((slug) => ({ slug, title: slug, hex: "888888", keys: [] }));
+const SAMPLE_INDEX: BrandIndex = {
+  version: "",
+  brands: SAMPLE_BRANDS,
+  bySlug: new Map(SAMPLE_BRANDS.map((entry) => [entry.slug, entry])),
+};
+
+/** The popular groups drawn from an index (the real one or the sample). */
+function groupsOf(index: BrandIndex) {
+  return POPULAR_BRAND_GROUPS.map((group) => ({
+    ...group,
+    brands: group.slugs
+      .map((slug) => index.bySlug.get(slug))
+      .filter((entry): entry is BrandEntry => Boolean(entry)),
+  }));
 }
 
 export interface BrandLogoPick {
@@ -156,18 +182,7 @@ export function BrandLogoGallery({
     [index, query],
   );
 
-  const groups = React.useMemo(
-    () =>
-      index
-        ? POPULAR_BRAND_GROUPS.map((group) => ({
-            ...group,
-            brands: group.slugs
-              .map((slug) => index.bySlug.get(slug))
-              .filter((entry): entry is BrandEntry => Boolean(entry)),
-          }))
-        : [],
-    [index],
-  );
+  const groups = React.useMemo(() => (index ? groupsOf(index) : []), [index]);
 
   const pick = async (entry: BrandEntry) => {
     if (!index || picking) return;
@@ -189,6 +204,20 @@ export function BrandLogoGallery({
       setPicking(null);
     }
   };
+
+  const sampleTile = (entry: BrandEntry) => (
+    <BrandTile
+      busy={false}
+      color={color}
+      entry={entry}
+      key={entry.slug}
+      onPick={noop}
+      plate={plate}
+      sample
+      selected={false}
+      version=""
+    />
+  );
 
   const tile = (entry: BrandEntry) => (
     <BrandTile
@@ -287,70 +316,57 @@ export function BrandLogoGallery({
                   {t("tryAgain")}
                 </Button>
               </div>
-            ) : !index ? (
-              <BrandGrid>
-                {Array.from({ length: 18 }, (_, i) => (
-                  <span
-                    className="bg-muted/60 aspect-square animate-pulse rounded-lg"
-                    key={i}
-                  />
-                ))}
-              </BrandGrid>
-            ) : results ? (
-              results.length === 0 ? (
-                <p className="text-muted-foreground py-16 text-center text-sm text-pretty">
-                  {t("noBrandMatchesQuerySome", { query: query.trim() })}
-                </p>
-              ) : (
-                <section aria-label={t("results")} className="space-y-3">
-                  <h3 className="text-muted-foreground text-xs font-medium">
-                    {results.length === 1
-                      ? t("n1Brand")
-                      : t("valueBrands", {
-                          value: formatCount(results.length, locale),
-                        })}
-                  </h3>
-                  <BrandGrid>{results.slice(0, shown).map(tile)}</BrandGrid>
-                  {results.length > shown && (
-                    <ShowMore onClick={() => setShown((n) => n + PAGE)} />
-                  )}
-                </section>
-              )
             ) : (
-              <div className="space-y-6">
-                {groups.map((group) => (
-                  <section
-                    aria-labelledby={`brand-group-${group.id}`}
-                    className="space-y-3"
-                    key={group.id}
-                  >
-                    <h3
-                      className="text-muted-foreground text-xs font-medium"
-                      id={`brand-group-${group.id}`}
-                    >
-                      {group.label}
-                    </h3>
-                    <BrandGrid>{group.brands.map(tile)}</BrandGrid>
-                  </section>
-                ))}
-                <section
-                  aria-labelledby="brand-group-all"
-                  className="space-y-3"
-                >
-                  <h3
-                    className="text-muted-foreground text-xs font-medium"
-                    id="brand-group-all"
-                  >
-                    {t("allBrandsAToZ")}
-                  </h3>
-                  <BrandGrid>
-                    {index.brands.slice(0, shown).map(tile)}
-                  </BrandGrid>
-                  {index.brands.length > shown && (
-                    <ShowMore onClick={() => setShown((n) => n + PAGE)} />
-                  )}
-                </section>
-              </div>
+              <Skeleton
+                data={index}
+                label={t("loadingBrandLogos")}
+                sample={SAMPLE_INDEX}
+              >
+                {(loaded: BrandIndex) =>
+                  loaded === SAMPLE_INDEX ? (
+                    <BrandGroups
+                      all={SAMPLE_BRANDS.slice(0, PAGE)}
+                      groups={groupsOf(SAMPLE_INDEX)}
+                      idPrefix="brand-sample"
+                      tile={sampleTile}
+                    />
+                  ) : results ? (
+                    results.length === 0 ? (
+                      <p className="text-muted-foreground py-16 text-center text-sm text-pretty">
+                        {t("noBrandMatchesQuerySome", { query: query.trim() })}
+                      </p>
+                    ) : (
+                      <section aria-label={t("results")} className="space-y-3">
+                        <h3 className="text-muted-foreground text-xs font-medium">
+                          {results.length === 1
+                            ? t("n1Brand")
+                            : t("valueBrands", {
+                                value: formatCount(results.length, locale),
+                              })}
+                        </h3>
+                        <BrandGrid>
+                          {results.slice(0, shown).map(tile)}
+                        </BrandGrid>
+                        {results.length > shown && (
+                          <ShowMore onClick={() => setShown((n) => n + PAGE)} />
+                        )}
+                      </section>
+                    )
+                  ) : (
+                    <BrandGroups
+                      all={loaded.brands.slice(0, shown)}
+                      groups={groups}
+                      idPrefix="brand-group"
+                      more={
+                        loaded.brands.length > shown && (
+                          <ShowMore onClick={() => setShown((n) => n + PAGE)} />
+                        )
+                      }
+                      tile={tile}
+                    />
+                  )
+                }
+              </Skeleton>
             )}
           </div>
 
@@ -360,6 +376,52 @@ export function BrandLogoGallery({
         </div>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
+  );
+}
+
+/** The popular groups, then every brand A to Z. */
+function BrandGroups({
+  groups,
+  all,
+  tile,
+  idPrefix,
+  more,
+}: {
+  groups: { id: string; label: string; brands: BrandEntry[] }[];
+  all: BrandEntry[];
+  tile: (entry: BrandEntry) => React.ReactNode;
+  idPrefix: string;
+  more?: React.ReactNode;
+}) {
+  const t = useTranslations("editor.brandLogos.brandLogoGallery");
+  return (
+    <div className="space-y-6">
+      {groups.map((group) => (
+        <section
+          aria-labelledby={`${idPrefix}-${group.id}`}
+          className="space-y-3"
+          key={group.id}
+        >
+          <h3
+            className="text-muted-foreground text-xs font-medium"
+            id={`${idPrefix}-${group.id}`}
+          >
+            {group.label}
+          </h3>
+          <BrandGrid>{group.brands.map(tile)}</BrandGrid>
+        </section>
+      ))}
+      <section aria-labelledby={`${idPrefix}-all`} className="space-y-3">
+        <h3
+          className="text-muted-foreground text-xs font-medium"
+          id={`${idPrefix}-all`}
+        >
+          {t("allBrandsAToZ")}
+        </h3>
+        <BrandGrid>{all.map(tile)}</BrandGrid>
+        {more}
+      </section>
+    </div>
   );
 }
 
@@ -391,6 +453,7 @@ function BrandTile({
   selected,
   busy,
   onPick,
+  sample = false,
 }: {
   entry: BrandEntry;
   version: string;
@@ -398,6 +461,8 @@ function BrandTile({
   plate: boolean;
   selected: boolean;
   busy: boolean;
+  /** A tile for the skeleton to measure: its plate as one bar, no mark to load */
+  sample?: boolean;
   onPick: () => void;
 }) {
   const t = useTranslations("editor.brandLogos.brandLogoGallery");
@@ -417,28 +482,32 @@ function BrandTile({
       title={entry.title}
       type="button"
     >
-      <span
-        className={cn(
-          "grid aspect-square w-full place-items-center ring-1 ring-black/5",
-          withPlate ? "rounded-[22%]" : "rounded-[9px]",
-          busy && "animate-pulse",
-        )}
-        style={{ background }}
-      >
-        <img
-          alt=""
+      {sample ? (
+        <span className="block aspect-square w-full" skullet-block="" />
+      ) : (
+        <span
           className={cn(
-            "size-[52%] object-contain",
-            color === "black" && "brightness-0",
-            color === "white" && "brightness-0 invert",
+            "grid aspect-square w-full place-items-center ring-1 ring-black/5",
+            withPlate ? "rounded-[22%]" : "rounded-[9px]",
+            busy && "animate-pulse",
           )}
-          decoding="async"
-          height={24}
-          loading="lazy"
-          src={markUrl(entry.slug, version)}
-          width={24}
-        />
-      </span>
+          style={{ background }}
+        >
+          <img
+            alt=""
+            className={cn(
+              "size-[52%] object-contain",
+              color === "black" && "brightness-0",
+              color === "white" && "brightness-0 invert",
+            )}
+            decoding="async"
+            height={24}
+            loading="lazy"
+            src={markUrl(entry.slug, version)}
+            width={24}
+          />
+        </span>
+      )}
       <span className="text-muted-foreground group-hover:text-foreground w-full truncate text-center text-[11px] leading-tight">
         {entry.title}
       </span>
