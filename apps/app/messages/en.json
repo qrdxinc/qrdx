@@ -4488,7 +4488,15 @@
         "printsFrom": "Prints well from {size, number} cm wide",
         "addLink": "Add your link",
         "addDetails": "Add your details",
-        "previewing": "Preview"
+        "previewing": "Preview",
+        "scenes": {
+          "label": "Show it on",
+          "plain": "Plain",
+          "tent": "Table tent",
+          "poster": "Poster",
+          "card": "Business card",
+          "phone": "Phone screen"
+        }
       }
     }
   },

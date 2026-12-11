@@ -38,7 +38,6 @@ import {
   eyeSummary,
   patternName,
 } from "@/components/editor/control-sections/pattern-controls";
-import QrPresetSelect from "@/components/editor/qr-preset-select";
 import { ThemeGallery } from "@/components/editor/theme-gallery";
 import { seasonalPresetsFirst } from "@/components/seasonal/preset-order";
 import { storedStyleDefaults } from "@/config/qr";
@@ -65,6 +64,16 @@ const QRCode = lazy(() =>
 
 /** The styles shown as tiles, the default look first, the season's next (the rest one click on). */
 const LOOKS = 9;
+
+/** Longer than this, a style's name loses its leading word on its tile ("Christmas Candy Cane" → "Candy Cane"). */
+const NAME_FIT = 13;
+
+/** The name a tile shows on one line; the full name stays its label and tooltip. */
+function shortName(label: string) {
+  if (label.length <= NAME_FIT) return label;
+  const rest = label.slice(label.indexOf(" ") + 1);
+  return label.includes(" ") && rest ? rest : label;
+}
 
 /** Hover previews on the stage only where hover is real. */
 const finePointer = () =>
@@ -116,11 +125,24 @@ function StylePresets() {
 
   return (
     <div className="qx-pg-looks-wrap">
+      <div className="qx-pg-h-row">
+        <h2 className="qx-pg-h">{t("heading")}</h2>
+        <button
+          className="qx-pg-link"
+          onClick={() => setGalleryOpen(true)}
+          type="button"
+        >
+          <Element3 aria-hidden />
+          {tc("browseAllLength", { length: builtIn.length })}
+        </button>
+        <ThemeGallery onOpenChange={setGalleryOpen} open={galleryOpen} />
+      </div>
       <div aria-label={t("styles")} className="qx-pg-looks" role="group">
         {ids.map((id, index) => {
           const style = getPresetThemeStyles(id);
           const label =
             id === "default" ? t("default") : (presets[id]?.label ?? id);
+          const name = shortName(label);
           const selected = (activePreset ?? "default") === id;
           return (
             <button
@@ -140,6 +162,7 @@ function StylePresets() {
                   showPreview(id, style);
               }}
               onPointerLeave={() => clearPreview(id)}
+              title={name === label ? undefined : label}
               type="button"
             >
               <span className="qx-pg-look-code">
@@ -149,20 +172,12 @@ function StylePresets() {
                   </Suspense>
                 )}
               </span>
-              <span className="qx-pg-look-name">{label}</span>
+              <span className="qx-pg-look-name">{name}</span>
             </button>
           );
         })}
       </div>
       <div className="qx-pg-looks-more">
-        <button
-          className="qx-pg-link"
-          onClick={() => setGalleryOpen(true)}
-          type="button"
-        >
-          <Element3 aria-hidden />
-          {tc("browseAllLength", { length: builtIn.length })}
-        </button>
         <button
           className="qx-pg-link"
           onClick={() => setCommunityOpen(true)}
@@ -171,7 +186,6 @@ function StylePresets() {
           <People aria-hidden />
           {community("communityThemes")}
         </button>
-        <ThemeGallery onOpenChange={setGalleryOpen} open={galleryOpen} />
       </div>
     </div>
   );
@@ -392,14 +406,6 @@ export function DesignStep({
   return (
     <div className="qx-pg-step">
       <div className="qx-pg-step-body">
-        <div className="qx-pg-h-row">
-          <h2 className="qx-pg-h">{t("heading")}</h2>
-          <QrPresetSelect
-            className="qx-pg-preset-select"
-            disabled={isGenerating}
-            withSavedThemes={false}
-          />
-        </div>
         <StylePresets />
         {aiAvailable && <GenerateEntry onOpen={() => go("ai")} />}
         <div className="qx-pg-groups">

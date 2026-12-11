@@ -60,6 +60,7 @@ export function EditorSnapshot({
               <QRPreviewPanel
                 onOpenContent={ignoreOpen}
                 sampleSrc={sampleSrc}
+                scenes
                 still
                 style={styles}
               />

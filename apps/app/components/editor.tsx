@@ -215,7 +215,11 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
                   data-season-canvas=""
                   data-season-floor="bottom"
                 >
-                  <QRPreviewPanel onOpenContent={openContent} style={styles} />
+                  <QRPreviewPanel
+                    onOpenContent={openContent}
+                    scenes
+                    style={styles}
+                  />
                   <AIWorkingGlow />
                   <TrackQrGenerated />
                 </div>

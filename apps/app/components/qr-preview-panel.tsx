@@ -9,6 +9,11 @@ import { getTypeIcon } from "@/components/editor/content-type-icons";
 import { useContentText } from "@/components/i18n/content-text";
 import { useContentFocusStore } from "@/components/playground/content-focus";
 import { usePreviewStyleStore } from "@/components/playground/preview-style-store";
+import {
+  STAGE_SCENES,
+  type StageScene,
+  useStageSceneStore,
+} from "@/components/playground/stage-scene";
 import { MIN_MODULE_MM } from "@/lib/print-size";
 import { editorCodeProps } from "@/lib/qr-design/props";
 import { useQREditorStore } from "@/store/editor-store";
@@ -40,6 +45,11 @@ interface QRPreviewPanelProps {
    * pane through this (the playground's editor passes it).
    */
   onOpenContent?: () => void;
+  /**
+   * The switch that shows the code on a table tent, a poster, a business
+   * card or a phone (wide screens; phones show the plain code).
+   */
+  scenes?: boolean;
 }
 
 const QRCode = lazy(() =>
@@ -138,9 +148,11 @@ function ContentChip({ onOpen }: { onOpen: () => void }) {
 function ScoreLine({
   style,
   value,
+  onOpenContent,
 }: {
   style: Partial<QRStyle>;
   value: string;
+  onOpenContent?: () => void;
 }) {
   const t = useTranslations("editor.playground.stage");
   const minCm = useMemo(() => {
@@ -159,6 +171,7 @@ function ScoreLine({
       data-season-floor="top"
       data-season-keep-clear=""
     >
+      {onOpenContent && <ContentChip onOpen={onOpenContent} />}
       <ScanScoreBadge
         className="qx-pg-score-badge"
         onCheckPhoto={openPhotoCheck}
@@ -173,6 +186,96 @@ function ScoreLine({
       )}
     </div>
   );
+}
+
+/**
+ * Above the code: what to show it on. Plain is the code alone; the others
+ * are flat drawings of a table tent, a poster, a business card and a phone
+ * screen with the visitor's real code on them.
+ */
+function SceneSwitch() {
+  const t = useTranslations("editor.playground.stage.scenes");
+  const scene = useStageSceneStore((state) => state.scene);
+  const setScene = useStageSceneStore((state) => state.setScene);
+  return (
+    <div aria-label={t("label")} className="qx-pg-scenes" role="group">
+      {STAGE_SCENES.map((id) => (
+        <button
+          aria-pressed={id === scene}
+          key={id}
+          onClick={() => setScene(id)}
+          type="button"
+        >
+          {t(id)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** A line of text on the drawn object, as a bar (no words: the object is the visitor's to fill). */
+const Line = ({ width }: { width: string }) => (
+  <i data-p="line" style={{ width }} />
+);
+
+/** What's drawn around the code in each scene, before and after it. */
+function sceneParts(scene: StageScene): {
+  before: React.ReactNode;
+  after: React.ReactNode;
+} {
+  switch (scene) {
+    case "tent":
+      return {
+        before: <i data-p="fold" />,
+        after: (
+          <span data-p="lines">
+            <Line width="78%" />
+            <Line width="52%" />
+          </span>
+        ),
+      };
+    case "poster":
+      return {
+        before: (
+          <span data-p="head">
+            <i data-p="title" />
+            <Line width="64%" />
+            <i data-p="block" />
+          </span>
+        ),
+        after: (
+          <span data-p="lines">
+            <Line width="100%" />
+            <Line width="72%" />
+            <Line width="86%" />
+          </span>
+        ),
+      };
+    case "card":
+      return {
+        before: (
+          <span data-p="lines">
+            <i data-p="mark" />
+            <Line width="80%" />
+            <Line width="56%" />
+            <Line width="64%" />
+          </span>
+        ),
+        after: null,
+      };
+    case "phone":
+      return {
+        before: <i data-p="notch" />,
+        after: (
+          <span data-p="lines">
+            <Line width="70%" />
+            <Line width="46%" />
+          </span>
+        ),
+      };
+    default:
+      return { before: null, after: null };
+  }
 }
 
 /** The code redraws with a short soft settle when its look changes (not on every keystroke). */
@@ -202,8 +305,12 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
   still,
   sampleSrc,
   onOpenContent,
+  scenes = false,
 }) => {
   const tp = useTranslations("editor.playground.stage");
+  const pickedScene = useStageSceneStore((state) => state.scene);
+  const scene: StageScene = scenes && !still ? pickedScene : "plain";
+  const parts = sceneParts(scene);
   const storedValue = useQREditorStore((state) => state.value);
   const hasContent = storedValue.trim().length > 0;
   const value = hasContent ? storedValue : SAMPLE_PREVIEW_VALUE;
@@ -226,7 +333,7 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
     <div className="qx-pg-canvas" data-previewing={preview ? "" : undefined}>
       {onOpenContent && (
         <div className="qx-pg-ctop">
-          <ContentChip onOpen={onOpenContent} />
+          {scenes && <SceneSwitch />}
           {preview && !still && (
             <span className="qx-pg-preview-tag" role="status">
               {tp("previewing")}
@@ -243,29 +350,35 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
                   reads as a printed code, never edge to edge. The SVG scales
                   by its viewBox. The sample is drawn sharp, like a real
                   code; the line under it says it's a sample. */}
-              <div
-                aria-hidden={hasContent ? undefined : true}
-                className="qx-pg-code relative flex items-center justify-center [&>img]:size-full [&>svg]:size-full"
-                data-preview-code=""
-                ref={codeRef}
-              >
-                {sampleSrc && !hasContent ? (
-                  <img
-                    alt=""
-                    decoding="async"
-                    fetchPriority="high"
-                    height={512}
-                    src={sampleSrc}
-                    width={512}
-                  />
-                ) : (
-                  <QRCode
-                    {...editorCodeProps(shown, value)}
-                    frameLabelMarkers
-                    partMarkers
-                    scale={previewScale}
-                  />
-                )}
+              <div className="qx-pg-scene" data-scene={scene}>
+                <div className="qx-pg-obj" key={scene}>
+                  {parts.before}
+                  <div
+                    aria-hidden={hasContent ? undefined : true}
+                    className="qx-pg-code relative flex items-center justify-center [&>img]:size-full [&>svg]:size-full"
+                    data-preview-code=""
+                    ref={codeRef}
+                  >
+                    {sampleSrc && !hasContent ? (
+                      <img
+                        alt=""
+                        decoding="async"
+                        fetchPriority="high"
+                        height={512}
+                        src={sampleSrc}
+                        width={512}
+                      />
+                    ) : (
+                      <QRCode
+                        {...editorCodeProps(shown, value)}
+                        frameLabelMarkers
+                        partMarkers
+                        scale={previewScale}
+                      />
+                    )}
+                  </div>
+                  {parts.after}
+                </div>
               </div>
             </div>
           </ExamplesPreviewContainer>
@@ -274,14 +387,14 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
             they're drawn (part-inline/), under the frame text's buttons,
             and frame text too (frame-inline/). Neither on the sample nor
             on a preview: unmounting keeps an open edit and closes it. */}
-        {editors.parts && !preview && (
+        {editors.parts && !preview && scene === "plain" && (
           <PartOverlay
             disabled={shownArt.visible}
             frame={isFrameActive(shown.frame)}
             rootRef={rootRef}
           />
         )}
-        {editors.frameText && !preview && (
+        {editors.frameText && !preview && scene === "plain" && (
           <FrameTextOverlay
             disabled={shownArt.visible}
             frame={shown.frame}
@@ -293,7 +406,11 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
       </div>
       <div className="qx-pg-scorebar">
         {hasContent ? (
-          <ScoreLine style={style} value={value} />
+          <ScoreLine
+            onOpenContent={onOpenContent}
+            style={style}
+            value={value}
+          />
         ) : (
           <SamplePrompt onOpen={onOpenContent} />
         )}

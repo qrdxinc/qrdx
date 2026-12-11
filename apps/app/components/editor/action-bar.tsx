@@ -14,6 +14,8 @@ import { KeepDesignsNudge } from "@/components/editor/action-bar/keep-designs-nu
 import { QRCodeDialog } from "@/components/editor/action-bar/qr-code-dialog";
 import { ShareButton } from "@/components/editor/action-bar/share-button";
 import { useCommunitySheetStore } from "@/components/editor/community-sheet-store";
+import { stepOfPane } from "@/components/playground/steps";
+import { usePane } from "@/components/playground/use-pane";
 import { GetProCTA } from "@/components/get-pro-cta";
 import { HeaderMobileMenu } from "@/components/header-mobile-nav";
 import { HorizontalScrollArea } from "@/components/horizontal-scroll-area";
@@ -56,6 +58,8 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
   // Docked at the right (25rem): the actions stay in view beside it.
   const communityOpen = useCommunitySheetStore((state) => state.open);
   const download = useDownloadAction();
+  // The Download step has its own blue Download: the bar's goes quiet there
+  const onDownloadStep = stepOfPane(usePane().pane) === "download";
 
   usePlaygroundShortcuts({
     onSave: () => handleSaveClick(),
@@ -104,7 +108,10 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
             <GetProCTA className="qx-pg-pro" />
             <UserProfileDropdown />
           </div>
-          <DownloadButton className="qx-pg-dl" size="default" />
+          <DownloadButton
+            className={cn("qx-pg-dl", onDownloadStep && "qx-pg-dl-quiet")}
+            size="default"
+          />
         </div>
       )}
       <KeepDesignsNudge />

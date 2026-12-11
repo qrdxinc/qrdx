@@ -4,6 +4,7 @@ import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useSyncExternalStore } from "react";
 import { PageSkeleton } from "@/components/clean/skeleton";
+import { STAGE_SCENES } from "./stage-scene";
 
 /**
  * The sample code the preview shows until there's content: the default
@@ -211,24 +212,25 @@ function Inspector() {
 }
 
 /**
- * The stage: what the code opens, the code, the sample line under it. The
+ * The stage: what to show the code on, the code, the sample line under it. The
  * sample code (when the default look is what's coming) and its line are
  * already known, so they show as they will; the rest is bars.
  */
 function Canvas({ sampleSrc }: { sampleSrc?: string }) {
   const t = useTranslations("editor.qrPreviewPanel");
   const stage = useTranslations("editor.playground.stage");
+  const scenes = useTranslations("editor.playground.stage.scenes");
   return (
     <div className="qx-pg-canvas">
-      <Bars>
-        <div className="qx-pg-ctop">
-          <span className="qx-pg-chip">
-            <Block className="qx-pg-chip-mark" />
-            <span className="qx-pg-chip-type">URL</span>
-            <span className="qx-pg-chip-value">{t("sample")}</span>
-          </span>
+      <div className="qx-pg-ctop">
+        <div className="qx-pg-scenes">
+          {STAGE_SCENES.map((id, index) => (
+            <span aria-pressed={index === 0} className="grid place-items-center" key={id}>
+              {scenes(id)}
+            </span>
+          ))}
         </div>
-      </Bars>
+      </div>
       <div className="qx-pg-stage">
         <div className="qx-pg-stage-in flex size-full items-center justify-center">
           <div className="flex size-full items-center justify-center [container-type:size]">
