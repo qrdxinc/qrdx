@@ -1,10 +1,10 @@
 import { hasAdminRole } from "@repo/auth/admin";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
+import { PageSection } from "@/components/app-shell/page-section";
+import { Status } from "../_components/figures";
 import { Empty, Row, Rows } from "../_components/panel";
-import { Section } from "../_components/stat-card";
 import { formatDate, formatNumber } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
 import { adminMetadata } from "../_lib/metadata";
@@ -30,7 +30,7 @@ function Group({
 }) {
   const count = group.rows.length;
   return (
-    <Section title={`${title} (${group.more ? `${count}+` : count})`}>
+    <PageSection title={`${title} (${group.more ? `${count}+` : count})`}>
       {count === 0 ? <Empty>No matches.</Empty> : <Rows>{children}</Rows>}
       {group.more && seeAll && (
         <Link
@@ -40,7 +40,7 @@ function Group({
           See all →
         </Link>
       )}
-    </Section>
+    </PageSection>
   );
 }
 
@@ -51,8 +51,8 @@ function CodeBadge({
   isActive: boolean;
   pausedAt: Date | null;
 }) {
-  if (!isActive) return <Badge variant="destructive">Disabled</Badge>;
-  if (pausedAt) return <Badge variant="outline">Paused</Badge>;
+  if (!isActive) return <Status tone="bad">Disabled</Status>;
+  if (pausedAt) return <Status tone="warn">Paused</Status>;
   return null;
 }
 
@@ -70,8 +70,8 @@ export default async function AdminSearchPage({
     : null;
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         description="Prefix to narrow it: user:, code:, page:, team:, app: (e.g. code:summer). Paste a short link to find its code."
         title="Search"
       />
@@ -81,7 +81,7 @@ export default async function AdminSearchPage({
       ) : !loaded?.ok ? (
         <Empty>Search failed. Try again.</Empty>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-10 lg:grid-cols-2">
           {search.kinds.includes("user") && (
             <Group
               group={loaded.data.users}
@@ -98,11 +98,9 @@ export default async function AdminSearchPage({
                         {row.email}
                       </Link>
                       {hasAdminRole(row.role) && (
-                        <Badge variant="secondary">admin</Badge>
+                        <Status tone="blue">admin</Status>
                       )}
-                      {row.banned && (
-                        <Badge variant="destructive">banned</Badge>
-                      )}
+                      {row.banned && <Status tone="bad">banned</Status>}
                     </>
                   }
                 />
@@ -248,10 +246,8 @@ export default async function AdminSearchPage({
                   title={
                     <>
                       {row.name}
-                      {row.verified && (
-                        <Badge variant="secondary">Verified</Badge>
-                      )}
-                      {!row.isActive && <Badge variant="outline">Off</Badge>}
+                      {row.verified && <Status tone="ok">Verified</Status>}
+                      {!row.isActive && <Status>Off</Status>}
                     </>
                   }
                 />

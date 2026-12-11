@@ -1,4 +1,5 @@
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
+import { FilterLinks, ListBar } from "../_components/list";
 import { Panel, SubHeading } from "../_components/panel";
 import { REAL_SCAN_AFTER } from "../_lib/growth";
 import { requireAdmin } from "../_lib/guard";
@@ -17,18 +18,40 @@ import {
 
 export const generateMetadata = adminMetadata("Admin · Growth");
 
+/** The page's sections, for the bar that jumps to each. */
+const SECTIONS = [
+  ["signups", "Sign-ups by channel"],
+  ["activation", "Activation by weekly cohort"],
+  ["codes", "Codes and scans"],
+  ["developers", "Developers"],
+  ["npm", "npm downloads"],
+  ["search", "Search"],
+] as const;
+
 export default async function AdminGrowthPage() {
   await requireAdmin();
   const now = new Date();
   const weeks = growthWeeks(now);
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         description={`Weekly counts for the last ${GROWTH_WEEKS} UTC weeks (Monday to Sunday; the newest is still running). Admin accounts, test addresses and everything they own are left out. The numbers are small, so counts come first.`}
         title="Growth"
       />
 
+      <ListBar>
+        <FilterLinks
+          items={SECTIONS.map(([id, label]) => ({
+            current: false,
+            href: `#${id}`,
+            label,
+          }))}
+          label="Sections"
+        />
+      </ListBar>
+
+      <div className="qad-stackpage">
       <Panel
         description="Each sign-up's channel is worked out on the server from the visit the account was made in (not the first visit ever). Accounts from before that was recorded are “unknown”."
         id="signups"
@@ -80,6 +103,7 @@ export default async function AdminGrowthPage() {
       >
         <SearchConsole now={now} weeks={weeks} />
       </Panel>
+      </div>
     </div>
   );
 }
