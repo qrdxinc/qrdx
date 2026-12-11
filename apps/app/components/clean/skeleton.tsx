@@ -36,6 +36,47 @@ import { useCspNonce } from "@/components/csp-nonce";
  * aria-hidden copy while loading, so tests query by role.
  */
 
+/** Where a skeleton keeps its sample: laid out to be measured, never shown. */
+const SAMPLE_COPY = "[skullet-loading]";
+
+/**
+ * A sample's links never prefetch. The sample is hidden but still laid out,
+ * and Next's <Link> prefetches whatever one shared IntersectionObserver
+ * reports in view (in production): a codes list's skeleton would fetch
+ * /codes/sample-3 and the rest, ids that don't exist, each a wasted function
+ * call. <Link> reads no context we could set for that part of the tree (it
+ * only checks a router is mounted), so this module, loaded before any
+ * skeleton renders, keeps links and forms inside a sample from being
+ * observed at all. Other observers (animations, lazy parts) are left alone,
+ * so samples measure as before. Content that replaces a skeleton is new
+ * elements outside the sample, observed as usual.
+ * tests/clean/skeleton-prefetch.test.tsx holds it to Next's own <Link>.
+ */
+function keepSampleLinksUnobserved() {
+  if (typeof IntersectionObserver !== "function") {
+    return;
+  }
+  const proto = IntersectionObserver.prototype as IntersectionObserver & {
+    qrdxSampleLinks?: true;
+  };
+  if (proto.qrdxSampleLinks) {
+    return;
+  }
+  const observe = proto.observe;
+  proto.observe = function observeOutsideSamples(target: Element) {
+    if (
+      (target instanceof HTMLAnchorElement ||
+        target instanceof HTMLFormElement) &&
+      target.closest(SAMPLE_COPY)
+    ) {
+      return;
+    }
+    observe.call(this, target);
+  };
+  proto.qrdxSampleLinks = true;
+}
+keepSampleLinksUnobserved();
+
 /** The reveal: `smart`, each piece coming in from a 4px blur. */
 export const SKELETON_REVEAL: RevealSpec = {
   ...smart,
