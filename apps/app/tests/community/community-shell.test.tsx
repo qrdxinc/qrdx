@@ -67,13 +67,27 @@ let root: Root;
 let animate: ReturnType<typeof vi.fn>;
 let reduced = false;
 
+/** The tab underline's slides (the gallery's skeleton shimmers with animate too). */
+const slides = () =>
+  animate.mock.calls.filter(
+    ([keyframes]) =>
+      Array.isArray(keyframes) &&
+      keyframes.some((frame: Keyframe) => "transform" in frame),
+  );
+
 beforeEach(() => {
   route.segments = [];
   reduced = false;
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
-  animate = vi.fn();
+  // An animation the skeleton's shimmer can set its start time on, too.
+  animate = vi.fn(() => ({
+    startTime: null,
+    cancel: vi.fn(),
+    finish: vi.fn(),
+    finished: Promise.resolve(),
+  }));
   Element.prototype.animate =
     animate as unknown as typeof Element.prototype.animate;
   window.matchMedia = ((query: string) => ({
@@ -270,9 +284,9 @@ describe("choosing a tab", () => {
     // "Loading" outside its hidden sample.
     expect(loading()).toBe(en.community.more.loading);
     // The underline slides over from Overview.
-    expect(animate).toHaveBeenCalledTimes(1);
+    expect(slides()).toHaveLength(1);
     // From Overview's box (first) to Frames' (third): two tabs to the left.
-    const [keyframes] = animate.mock.calls[0] as [Keyframe[]];
+    const [keyframes] = slides()[0] as [Keyframe[]];
     expect(keyframes[0]).toEqual({ transform: "translateX(-160px) scaleX(1)" });
     expect(keyframes[1]).toEqual({ transform: "none" });
 
@@ -290,7 +304,7 @@ describe("choosing a tab", () => {
     render();
     click("Themes");
     expect(activeTab()).toBe("Themes");
-    expect(animate).not.toHaveBeenCalled();
+    expect(slides()).toHaveLength(0);
   });
 
   it("does nothing new for the tab already shown", () => {
@@ -298,6 +312,6 @@ describe("choosing a tab", () => {
     render();
     click("All");
     expect(container.querySelector('[aria-busy="true"]')).toBeNull();
-    expect(animate).not.toHaveBeenCalled();
+    expect(slides()).toHaveLength(0);
   });
 });
