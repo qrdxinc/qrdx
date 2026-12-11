@@ -115,30 +115,22 @@ export function OrgSwitcher({
 
   const trigger = (
     <DropdownMenuTrigger asChild>
+      {/* styles/clean-app.css .qa-ws: the side column's top row, or the
+          rail's tile under the logo. */}
       <button
         aria-label={t("switchWorkspaceNowName", { name: active.name })}
-        className={cn(
-          "hover:bg-foreground/[0.05] focus-visible:ring-ring/50 flex items-center rounded-lg text-start outline-none transition-colors focus-visible:ring-[3px]",
-          collapsed ? "size-10 justify-center" : "h-11 w-full gap-2.5 px-1.5",
-          className,
-        )}
+        className={cn("qa-ws", className)}
+        data-collapsed={collapsed ? "" : undefined}
         type="button"
       >
         <WorkspaceAvatar logo={active.logo} name={active.name} size="sm" />
         {!collapsed && (
           <>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-sm font-medium leading-tight">
-                {active.name}
-              </span>
-              <span className="text-muted-foreground truncate text-xs leading-tight">
-                {meta}
-              </span>
+            <span className="min-w-0 flex-1">
+              <b>{active.name}</b>
+              <small>{meta}</small>
             </span>
-            <ChevronsUpDown
-              aria-hidden
-              className="text-muted-foreground size-4 shrink-0"
-            />
+            <ChevronsUpDown aria-hidden />
           </>
         )}
       </button>

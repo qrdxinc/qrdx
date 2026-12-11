@@ -9,7 +9,6 @@ import {
   DialogTitle,
 } from "@repo/design-system/components/ui/dialog";
 import { Kbd, KbdGroup } from "@repo/design-system/components/ui/kbd";
-import { ScrollArea } from "@repo/design-system/components/ui/scroll-area";
 import { Keyboard } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useAvailability } from "@/components/availability-provider";
@@ -136,8 +135,11 @@ export function KeyboardShortcutsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh]">
-        <DialogHeader>
+      {/* A column at most 85% of the screen tall: the list scrolls between
+          the title and the footer, so the Sounds switch and the tip stay
+          inside the dialog on short screens. */}
+      <DialogContent className="flex max-h-[85dvh] max-w-2xl flex-col">
+        <DialogHeader className="shrink-0">
           <DialogTitle className="flex items-center gap-2">
             <Keyboard className="size-5" />
             {t("keyboardShortcuts")}
@@ -147,7 +149,10 @@ export function KeyboardShortcutsModal({
           </DialogDescription>
         </DialogHeader>
 
-        <ScrollArea className="max-h-[calc(85vh-120px)] pe-4">
+        {/* A plain scroller: a flex item that shrinks (min-h-0) scrolls on
+            its own, where the scroll area's viewport would need a set
+            height to resolve its 100% against. */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pe-2 [scrollbar-width:thin]">
           <div className="space-y-6">
             {shortcutCategories.map((category) => (
               <div key={category.id} className="space-y-3">
@@ -178,11 +183,11 @@ export function KeyboardShortcutsModal({
               </div>
             ))}
           </div>
-        </ScrollArea>
+        </div>
 
-        <SoundSwitch className="mt-4" />
+        <SoundSwitch className="shrink-0" />
 
-        <div className="rounded-lg border border-border bg-muted/30 px-4 py-3">
+        <div className="shrink-0 rounded-lg border border-border bg-muted/30 px-4 py-3">
           <p className="text-xs text-muted-foreground">
             {t.rich("proTipPressAnytimeTo", {
               span: (chunks) => (

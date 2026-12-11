@@ -6,7 +6,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@repo/design-system/components/ui/tooltip";
-import { cn } from "@repo/design-system/lib/utils";
 import { Crown1 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import {
@@ -45,20 +44,15 @@ export function UpgradeRow({
   const link = (
     <LocaleLink
       aria-label={collapsed ? t("upgradeToPro") : undefined}
-      className={cn(
-        "hover:bg-foreground/[0.05] hover:text-foreground focus-visible:ring-ring/50 text-muted-foreground flex shrink-0 items-center rounded-md text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset",
-        collapsed ? "size-9 justify-center" : "h-8 w-full gap-2.5 px-2.5",
-      )}
+      className="qa-it"
       href={pricingHref("sidebar_upgrade")}
       onClick={() => {
         track("pricing_opened", { surface: "sidebar_upgrade" });
         onNavigate?.();
       }}
     >
-      <Crown1 aria-hidden className="size-4 shrink-0" />
-      {!collapsed && (
-        <span className="flex-1 truncate text-start">{t("upgrade")}</span>
-      )}
+      <Crown1 aria-hidden />
+      {!collapsed && <span>{t("upgrade")}</span>}
     </LocaleLink>
   );
   if (!collapsed) return link;

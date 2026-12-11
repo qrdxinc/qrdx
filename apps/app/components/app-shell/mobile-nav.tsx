@@ -18,8 +18,8 @@ import { AppSidebar } from "./app-sidebar";
 import type { ShellData } from "./shell-data";
 
 /**
- * Below md the sidebar, workspace switcher included, lives in a sheet, with
- * the same areas and the same slide between them.
+ * Below md the side column, workspace switcher included, lives in a drawer
+ * from the start side, with the same areas and the same slide between them.
  */
 export function MobileNav({
   shell,
@@ -44,15 +44,16 @@ export function MobileNav({
       <SheetTrigger asChild>
         <Button
           aria-label={t("openNavigation")}
-          className="size-8 md:hidden"
+          className="qa-ib md:hidden"
           size="icon"
           variant="ghost"
         >
-          <Menu aria-hidden className="size-5" />
+          <Menu aria-hidden />
         </Button>
       </SheetTrigger>
       <SheetContent
-        className="w-72 gap-0 p-0 pt-10"
+        // The side column itself, at 288px (styles/clean-app.css .qa-drawer).
+        className="qa-drawer w-72 gap-0 p-0"
         // Start in the open area: the others are inert, so the default
         // (first tabbable in the sheet) would skip past the whole nav.
         onOpenAutoFocus={(event) => {
