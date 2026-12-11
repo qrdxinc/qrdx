@@ -114,6 +114,7 @@ export function AIChatForm({
           externalEditorContent={enhancedPromptAsJsonContent}
           isStreamingContent={isEnhancingPrompt}
           placeholders={placeholders}
+          typePlaceholders
         />
 
         <div className="flex items-center justify-between gap-2">

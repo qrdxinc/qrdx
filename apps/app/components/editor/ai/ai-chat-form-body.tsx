@@ -45,6 +45,8 @@ interface AIChatFormBodyProps {
   isStreamingContent?: boolean;
   /** Rotating placeholder ideas while the prompt is empty */
   placeholders?: string[];
+  /** Type the placeholders in (the public /ai page). */
+  typePlaceholders?: boolean;
 }
 
 export function AIChatFormBody({
@@ -61,6 +63,7 @@ export function AIChatFormBody({
   textareaKey,
   isStreamingContent = false,
   placeholders,
+  typePlaceholders,
 }: AIChatFormBodyProps) {
   const t = useTranslations("editor.ai.aiChatFormBody");
   return (
@@ -110,6 +113,7 @@ export function AIChatFormBody({
             externalEditorContent={externalEditorContent}
             isStreamingContent={isStreamingContent}
             placeholders={placeholders}
+            typePlaceholders={typePlaceholders}
           />
         </div>
       </div>
