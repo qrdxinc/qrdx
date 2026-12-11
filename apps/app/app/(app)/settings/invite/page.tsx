@@ -37,12 +37,21 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const PAGE = "/settings/invite";
 
-function Stat({ label, value }: { label: string; value: ReactNode }) {
+function Stat({
+  label,
+  value,
+  words,
+}: {
+  label: string;
+  value: ReactNode;
+  /** A value with words in it ("3 of 10"): Funnel Display, not Doto */
+  words?: boolean;
+}) {
   return (
-    // One figure of a ruled strip (the grid draws the hairlines), no tile.
-    <div className="bg-background min-w-0 space-y-1 px-4 py-3">
-      <p className="text-muted-foreground text-xs">{label}</p>
-      <p className="truncate text-lg font-semibold tabular-nums">{value}</p>
+    // One cell of a strip that shares its hairlines (styles/clean-account-settings.css .qs-stat).
+    <div className="qs-stat" data-kind={words ? "words" : undefined}>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
     </div>
   );
 }
@@ -66,7 +75,7 @@ export default async function InviteFriendsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="qs space-y-6">
       <SettingsHeader
         description={t("description", { count: INVITE_BONUS_CODES })}
         title={t("title")}
@@ -74,7 +83,7 @@ export default async function InviteFriendsPage() {
       {dashboard ? (
         <LinkSection dashboard={dashboard} />
       ) : (
-        <p className="rounded-lg border p-4 text-sm">{t("notReady")}</p>
+        <p className="qs-note">{t("notReady")}</p>
       )}
       <Rules />
     </div>
@@ -94,7 +103,7 @@ async function LinkSection({ dashboard }: { dashboard: InviteDashboard }) {
       <SettingsRow description={t("sameVisit")} label={t("link")}>
         <InviteLinkField link={inviteLink(dashboard.code)} />
       </SettingsRow>
-      <div className="grid grid-cols-1 gap-px bg-border py-5 sm:grid-cols-3">
+      <dl className="qs-stats qs-bleed">
         <Stat
           label={t("friendsJoined")}
           value={formatCount(dashboard.joined, locale)}
@@ -105,14 +114,15 @@ async function LinkSection({ dashboard }: { dashboard: InviteDashboard }) {
             rewarded: dashboard.rewardedFriends,
             max: INVITE_MAX_REWARDED_FRIENDS,
           })}
+          words
         />
         <Stat
           label={t("extraCodes")}
           value={formatCount(dashboard.bonusCodes, locale)}
         />
-      </div>
+      </dl>
       {(dashboard.waiting > 0 || atCap || dashboard.rewardedAsFriend) && (
-        <div className="text-muted-foreground space-y-1.5 pb-5 text-sm text-pretty">
+        <div className="text-muted-foreground space-y-1.5 py-4 text-sm text-pretty">
           {dashboard.waiting > 0 && (
             <p>
               {t("waiting", {
@@ -162,8 +172,9 @@ async function Rules() {
   ];
   return (
     <SettingsSection id="rules" title={t("howItWorks")}>
-      <div className="space-y-3 py-5 text-sm">
-        <ul className="list-disc space-y-1.5 ps-5 text-pretty">
+      <div className="space-y-4 py-5 text-sm">
+        {/* A small blue square before each rule (.qs-points). */}
+        <ul className="qs-points">
           {rules.map((rule) => (
             <li key={rule}>{rule}</li>
           ))}

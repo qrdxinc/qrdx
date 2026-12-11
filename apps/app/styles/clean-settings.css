@@ -116,7 +116,7 @@
 }
 
 /* A notice in the stack: a small square, the sentence, its button at the end. */
-.qs-note {
+.qs-notice {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -127,7 +127,7 @@
   font: 400 14px / 21px var(--hc-sans);
   color: var(--hc-ink2);
 }
-.qs-note > p {
+.qs-notice > p {
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -135,7 +135,7 @@
   flex: 1 1 22rem;
   text-wrap: pretty;
 }
-.qs-note > p::before {
+.qs-notice > p::before {
   content: "";
   flex: none;
   width: 7px;
@@ -143,18 +143,18 @@
   transform: translateY(-1px);
   background: var(--qs-tone, var(--hc-warn));
 }
-.qs-note[data-tone="info"] {
+.qs-notice[data-tone="info"] {
   --qs-tone: var(--hc-dim);
 }
-.qs-note[data-tone="bad"] {
+.qs-notice[data-tone="bad"] {
   --qs-tone: var(--hc-bad);
 }
 /* Inside a section the notice is a line of it, not a rule of the stack. */
-.qa-sec .qs-note {
+.qa-sec .qs-notice {
   padding-block: 0;
   border-top: 0;
 }
-.qs-note > p a {
+.qs-notice > p a {
   color: var(--hc-ink);
   text-decoration: underline;
   text-underline-offset: 4px;

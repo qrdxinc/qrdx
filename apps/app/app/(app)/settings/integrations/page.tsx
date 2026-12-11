@@ -138,7 +138,7 @@ export default async function IntegrationsPage() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="qs space-y-6">
       <SettingsHeader
         title={t("integrations")}
         description={t("connectThirdPartyServicesTo")}

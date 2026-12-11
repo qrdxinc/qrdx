@@ -95,7 +95,7 @@ export function SourceKeyForm({
   };
 
   return (
-    <form className="space-y-5 rounded-xl border bg-card p-6" onSubmit={submit}>
+    <form className="space-y-5 qs-box" onSubmit={submit}>
       <div className="space-y-2">
         <h2 className="text-base font-semibold">
           {reconnect

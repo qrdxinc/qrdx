@@ -81,7 +81,7 @@ export function SettingsNotice({
 }) {
   return (
     <div
-      className={cn("qs-note qs-block", className)}
+      className={cn("qs-notice qs-block", className)}
       data-tone={tone}
       role={tone === "info" ? undefined : "status"}
     >

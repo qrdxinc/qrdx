@@ -153,8 +153,8 @@ export function IntegrationsClient({
   const nothing = filtered.length === 0 && shortcuts.length === 0;
 
   return (
-    <div className="space-y-8">
-      <div className="relative">
+    <div className="space-y-6">
+      <div className="relative max-w-md">
         <SearchNormal1
           aria-hidden
           className="pointer-events-none absolute top-1/2 inset-s-3.5 size-4 -translate-y-1/2 text-muted-foreground"
@@ -169,17 +169,21 @@ export function IntegrationsClient({
         />
       </div>
 
+      {/* Each part a hairline panel (styles/clean-account-settings.css): the
+          connected ones as ruled rows, the rest as cells sharing borders. */}
       {connected.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-sm font-medium text-muted-foreground">
-            {t("connectedLength", { length: connected.length })}
-          </h2>
-          <div className="overflow-hidden rounded-xl border">
+        <section aria-labelledby="integrations-connected" className="qa-sec">
+          <div className="qa-sec-h">
+            <h2 id="integrations-connected">
+              {t("connectedLength", { length: connected.length })}
+            </h2>
+          </div>
+          <div className="qs-flush qs-links">
             {connected.map((integration) => (
               <Link
                 key={integration.slug}
                 href={`/settings/integrations/${integration.slug}`}
-                className="group flex items-center gap-3 border-b px-4 py-3 transition-colors last:border-b-0 hover:bg-accent/40"
+                className="qs-link group"
               >
                 <IntegrationLogo
                   logo={logoForIntegration(integration.slug, integration.logos)}
@@ -211,11 +215,11 @@ export function IntegrationsClient({
       )}
 
       {connectable.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-sm font-medium text-muted-foreground">
-            {t("connectAnAccount")}
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+        <section aria-labelledby="integrations-connect" className="qa-sec">
+          <div className="qa-sec-h">
+            <h2 id="integrations-connect">{t("connectAnAccount")}</h2>
+          </div>
+          <div className="qs-flush qs-cells">
             {connectable.map((integration) => (
               <IntegrationCard
                 key={integration.slug}
@@ -233,20 +237,15 @@ export function IntegrationsClient({
       )}
 
       {shortcuts.length > 0 && (
-        <section className="space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-medium text-muted-foreground">
-              {t("builtIntoQrdx")}
-            </h2>
-            <Link
-              href="/integrations"
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
+        <section aria-labelledby="integrations-built-in" className="qa-sec">
+          <div className="qa-sec-h flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="integrations-built-in">{t("builtIntoQrdx")}</h2>
+            <Link className="qa-more" href="/integrations">
               {t("allIntegrations")}
-              <ArrowRight aria-hidden className="size-3.5 rtl:-scale-x-100" />
+              <ArrowRight aria-hidden className="rtl:-scale-x-100" />
             </Link>
           </div>
-          <div className="overflow-hidden rounded-xl border">
+          <div className="qs-flush qs-links">
             {shortcuts.map((shortcut) => (
               <Link
                 key={shortcut.key}
@@ -255,7 +254,7 @@ export function IntegrationsClient({
                     ? inWorkspace(shortcut.href)
                     : shortcut.href
                 }
-                className="group flex items-center gap-4 border-b px-4 py-3.5 transition-colors last:border-b-0 hover:bg-accent/40"
+                className="qs-link group"
               >
                 <span className="flex shrink-0 -space-x-2">
                   {shortcut.entries.slice(0, 3).map((entry, index) => (
@@ -264,7 +263,7 @@ export function IntegrationsClient({
                       logo={entry.logo}
                       size="sm"
                       className={cn(
-                        "ring-2 ring-card",
+                        "ring-2 ring-[var(--hc-bg)]",
                         index > 0 && "hidden sm:grid",
                       )}
                     />
