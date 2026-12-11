@@ -459,7 +459,10 @@
   transition: opacity var(--t-colour) ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .qa-calm .qa-codes:not([data-selecting]) > li:not(:hover, :focus-within) .qc-check,
+  .qa-calm
+    .qa-codes:not([data-selecting])
+    > li:not(:hover, :focus-within)
+    .qc-check,
   .qa-calm .qa-codes > li:not(:hover, :focus-within) .qc-star:not([data-on]),
   .qa-calm .qa-codes > li:not(:hover, :focus-within) .qc-copy {
     opacity: 0;
@@ -507,14 +510,20 @@
 @media (hover: hover) and (pointer: fine) {
   :is(.qa-calm, :root:has(.qa-calm))
     .qc-bar
-    :is([data-slot="button"], [data-slot$="-trigger"])[data-variant="outline"]:hover {
+    :is(
+      [data-slot="button"],
+      [data-slot$="-trigger"]
+    )[data-variant="outline"]:hover {
     border-color: var(--hc-line2);
     color: var(--hc-ink);
   }
 }
 :is(.qa-calm, :root:has(.qa-calm))
   .qc-bar
-  :is([data-slot="button"], [data-slot$="-trigger"])[data-variant="outline"][data-state="open"] {
+  :is(
+    [data-slot="button"],
+    [data-slot$="-trigger"]
+  )[data-variant="outline"][data-state="open"] {
   border-color: var(--hc-line2);
   color: var(--hc-ink);
 }

@@ -10,9 +10,7 @@ import { CodesList } from "@/app/(app)/dashboard/codes/_components/codes-list";
 import { CodesToolbar } from "@/app/(app)/dashboard/codes/_components/codes-toolbar";
 import { formatNumber } from "@/app/(app)/dashboard/codes/_components/format";
 import { ListDisplayProvider } from "@/app/(app)/dashboard/codes/_components/list-display";
-import {
-  UsageMeter,
-} from "@/app/(app)/dashboard/codes/_components/usage";
+import { UsageMeter } from "@/app/(app)/dashboard/codes/_components/usage";
 import { DEFAULT_DISPLAY } from "@/app/(app)/dashboard/codes/_lib/display";
 import {
   SAMPLE_CODES,

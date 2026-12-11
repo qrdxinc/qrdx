@@ -71,10 +71,7 @@ export function CreateMenu() {
       className="qa-split"
       data-quiet={hasOwnPrimary(pathname, slug) || undefined}
     >
-      <Button
-        aria-label={t("newDynamicQrCode")}
-        onClick={() => create("code")}
-      >
+      <Button aria-label={t("newDynamicQrCode")} onClick={() => create("code")}>
         <Add aria-hidden />
         <span className="hidden sm:inline">{t("newCode")}</span>
       </Button>
