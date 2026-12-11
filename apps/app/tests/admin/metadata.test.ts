@@ -30,6 +30,12 @@ vi.mock("@/app/(app)/admin/_lib/guard", () => ({
   }),
 }));
 
+// The layout's frame uses the clean look's faces, which only load inside Next.
+vi.mock(
+  "@repo/design-system/lib/clean-fonts",
+  () => import("../support/clean-fonts"),
+);
+
 const ADMIN = { id: "u_admin", email: "admin@example.com", name: "Admin" };
 const NOT_FOUND = "NEXT_HTTP_ERROR_FALLBACK;404";
 
