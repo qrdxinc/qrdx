@@ -394,22 +394,19 @@
   }
 }
 
-/* Christmas & New Year: standing characters sit on a little pixel mound of
-   snow, the snow's own colour (snowfall.tsx), two steps high. */
-.mound {
-  --snow: rgb(21 93 252 / 0.22);
+/* Christmas & New Year: snow settled on the real rule a piece stands on, in
+   the snow's colour (snowfall.tsx), two pixel steps lying on the line. */
+.ruleSnow {
+  --snow: rgb(21 93 252 / 0.26);
   position: absolute;
-  left: -16%;
-  right: -16%;
-  bottom: -4px;
-  height: 4px;
+  height: 3px;
   background:
-    linear-gradient(var(--snow), var(--snow)) 50% 0 / 64% 2px no-repeat,
-    linear-gradient(var(--snow), var(--snow)) 50% 100% / 100% 2px no-repeat;
+    linear-gradient(var(--snow), var(--snow)) 0 100% / 100% 2px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) 30% 0 / 44% 1px no-repeat;
   pointer-events: none;
 }
 
-:global(.dark) .mound {
+:global(.dark) .ruleSnow {
   --snow: rgb(255 255 255 / 0.4);
 }
 
@@ -533,9 +530,11 @@
   animation-delay: var(--delay, 0s);
 }
 
+/* The balloons sway about their knot (bottom-left), so the strings stay tied. */
 .balloonsBody {
-  animation: bob 4.2s ease-in-out infinite;
-  transform-origin: 50% 100%;
+  position: relative;
+  animation: sway 4.2s ease-in-out infinite;
+  transform-origin: 0 100%;
 }
 
 .balloons[data-bounce="true"] .balloonsBody {
@@ -606,28 +605,28 @@
   }
 }
 
-@keyframes bob {
+@keyframes sway {
   0%,
   100% {
-    transform: translateY(0) rotate(-2deg);
+    transform: rotate(-3deg);
   }
   50% {
-    transform: translateY(-5px) rotate(2deg);
+    transform: rotate(3deg);
   }
 }
 
 @keyframes bounce {
   0% {
-    transform: scale(1);
+    transform: rotate(0deg);
   }
   30% {
-    transform: translateY(-10px) scale(1.05);
+    transform: rotate(-9deg);
   }
   65% {
-    transform: translateY(2px) scale(0.98);
+    transform: rotate(4deg);
   }
   100% {
-    transform: scale(1);
+    transform: rotate(0deg);
   }
 }
 

@@ -4,13 +4,20 @@ import { CANONICAL_ORIGIN } from "@repo/config";
 import { cn } from "@repo/design-system/lib/utils";
 import { QRCodeSVG } from "qrdx";
 import { type CSSProperties, type RefObject, useEffect, useRef } from "react";
+import {
+  EDGE_GAP,
+  type Grid,
+  hangFrom,
+  SIDE_GAP,
+  standOn,
+  usePageGrid,
+} from "./anchors";
 import type { AvoidRects } from "./cat";
 import { CHARACTER_BUTTON, seasonalCue } from "./cue";
 import { HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
-import { SeasonStage } from "./site-characters";
-import { HEADER_ZONE, type SlotSizes, useSiteSlots } from "./site-slots";
-import { Sprite, spriteHeight, spriteRatio } from "./sprite";
+import { HeaderStage, SeasonStage } from "./site-characters";
+import { CHRISTMAS_RED, Sprite, spriteHeight, spriteRatio } from "./sprite";
 import { addTick, prefersReducedMotion } from "./ticker";
 
 // Widths at twice the sprites' grids (sprite.tsx), so every pixel is 2×2.
@@ -51,7 +58,7 @@ export function useKeepClear(
   }, [ref, avoid]);
 }
 
-/** A small tree on a snow mound; its lights twinkle, a click makes them sparkle. */
+/** A small tree; its lights twinkle, a click makes them sparkle. */
 export function ChristmasTree({ left, top }: { left: number; top: number }) {
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -81,7 +88,6 @@ export function ChristmasTree({ left, top }: { left: number; top: number }) {
       data-sparkle="false"
       style={{ left, top, width: TREE_WIDTH }}
     >
-      <span className={styles.mound} />
       <span className="relative block">
         <Sprite
           name="tree"
@@ -94,7 +100,7 @@ export function ChristmasTree({ left, top }: { left: number; top: number }) {
   );
 }
 
-/** Snowman on a snow mound: its eyes follow the cursor, a click makes it hop. */
+/** Snowman: its eyes follow the cursor, a click makes it hop. */
 export function Snowman({
   style,
   width = SNOWMAN_WIDTH,
@@ -171,7 +177,6 @@ export function Snowman({
       data-hop="false"
       style={{ width, ...style }}
     >
-      <span className={styles.mound} />
       <span className={cn(styles.snowmanBody, "block")}>
         <Sprite
           name="snowman"
@@ -185,7 +190,7 @@ export function Snowman({
 }
 
 /** A gift on the bottom edge; a click lifts its lid to show a tiny real QR card. */
-export function Gift({ right }: { right: number }) {
+export function Gift({ left, top }: { left: number; top: number }) {
   const ref = useRef<HTMLButtonElement>(null);
   const height = spriteHeight("gift", GIFT_WIDTH);
   useEffect(() => {
@@ -222,9 +227,9 @@ export function Gift({ right }: { right: number }) {
       ref={ref}
       type="button"
       aria-label="Gift"
-      className={cn(styles.gift, "bottom-0", CHARACTER_BUTTON)}
+      className={cn(styles.gift, CHARACTER_BUTTON)}
       data-open="false"
-      style={{ right, width: GIFT_WIDTH, height }}
+      style={{ left, top, width: GIFT_WIDTH, height }}
     >
       {/* The box: the sprite below its lid seam */}
       <span
@@ -250,25 +255,95 @@ export function Gift({ right }: { right: number }) {
   );
 }
 
-const SIZES: SlotSizes = {
-  top: { width: TREE_WIDTH, height: spriteHeight("tree", TREE_WIDTH) },
-  mid: { width: SNOWMAN_WIDTH, height: spriteHeight("snowman", SNOWMAN_WIDTH) },
-  bottom: { width: GIFT_WIDTH, height: spriteHeight("gift", GIFT_WIDTH) },
-  // Hangs below the bar and the header, whose glass would blur it.
-  rest: HEADER_ZONE,
-};
+/** Snow settled on the rule a piece stands on, a little wider than the piece. */
+export function RuleSnow({
+  x,
+  y,
+  width,
+}: {
+  x: number;
+  y: number;
+  width: number;
+}) {
+  return (
+    <span
+      aria-hidden
+      className={styles.ruleSnow}
+      style={{ left: x - 5, top: y - 3, width: width + 10 }}
+    />
+  );
+}
 
-function ChristmasScene({ stage }: { stage: HTMLDivElement }) {
-  const slots = useSiteSlots(stage, SIZES);
-  if (!slots) return null;
+/**
+ * A string of lights along the header's rule in the right gutter: the wire
+ * dips between pins on the rule, a bulb at each dip, blinking in two groups.
+ */
+function Lights({ grid }: { grid: Grid }) {
+  const top = grid.rules[0];
+  const from = grid.right + SIDE_GAP;
+  const to = grid.width - EDGE_GAP;
+  const span = 28;
+  const count = Math.floor((to - from) / span);
+  if (top === undefined || count < 2) return null;
+  const width = count * span;
+  const bulbs = Array.from({ length: count }, (_, i) => ({
+    id: `bulb-${i}`,
+    x: i * span + span / 2,
+    group: i % 2 ? styles.lightB : styles.lightA,
+  }));
+  const wire = bulbs.map((b) => `Q${b.x} 9 ${b.x + span / 2} 0`).join("");
+  return (
+    <svg
+      aria-hidden
+      width={width}
+      height={16}
+      viewBox={`0 0 ${width} 16`}
+      shapeRendering="crispEdges"
+      className={cn(styles.pixel, "absolute overflow-visible")}
+      style={{ left: from, top }}
+    >
+      <path
+        d={`M0 0${wire}`}
+        fill="none"
+        stroke="currentColor"
+        strokeOpacity={0.5}
+        strokeWidth={1}
+        shapeRendering="geometricPrecision"
+      />
+      {bulbs.map((bulb) => (
+        <g key={bulb.id} className={bulb.group}>
+          <rect x={bulb.x - 1} y={5} width={2} height={1} fill="currentColor" />
+          <rect
+            x={bulb.x - 2}
+            y={6}
+            width={4}
+            height={4}
+            fill={CHRISTMAS_RED}
+          />
+          <rect
+            x={bulb.x - 1}
+            y={10}
+            width={2}
+            height={1}
+            fill={CHRISTMAS_RED}
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** What hangs from the header's rule: the bauble (left), the lights (right). */
+function ChristmasHeader({ layer, grid }: { layer: HTMLElement; grid: Grid }) {
+  const x = hangFrom(grid, "left", BAUBLE_WIDTH);
+  const top = grid.rules[0] ?? 0;
   return (
     <>
-      {slots.hang && (
-        // Hangs from the top edge above the corner of the content rail.
+      {x !== null && (
         <HangingCharacter
-          stage={stage}
-          anchor={{ x: slots.hang.anchor.x, y: 0 }}
-          rest={slots.hang.rest + slots.hang.anchor.y}
+          stage={layer}
+          anchor={{ x, y: top }}
+          rest={56}
           sprite="bauble"
           width={BAUBLE_WIDTH}
           ratio={spriteRatio("bauble")}
@@ -278,22 +353,70 @@ function ChristmasScene({ stage }: { stage: HTMLDivElement }) {
           cue="seasonal-bauble"
         />
       )}
-      {slots.top && (
-        <ChristmasTree left={slots.top.x - TREE_WIDTH} top={slots.top.y} />
+      <Lights grid={grid} />
+    </>
+  );
+}
+
+/** What stands on the page's rules, beside the corner marks, in the snow. */
+function ChristmasPage({ stage }: { stage: HTMLDivElement }) {
+  const grid = usePageGrid(stage);
+  if (!grid) return null;
+  const [first, second] = grid.rules;
+  const tree = standOn(grid, first, "right", {
+    width: TREE_WIDTH,
+    height: spriteHeight("tree", TREE_WIDTH),
+  });
+  const snowman = standOn(grid, first, "left", {
+    width: SNOWMAN_WIDTH,
+    height: spriteHeight("snowman", SNOWMAN_WIDTH),
+  });
+  const gift = standOn(grid, second, "right", {
+    width: GIFT_WIDTH,
+    height: spriteHeight("gift", GIFT_WIDTH),
+  });
+  return (
+    <>
+      {tree && first !== undefined && (
+        <>
+          <RuleSnow x={tree.x} y={first} width={TREE_WIDTH} />
+          <ChristmasTree left={tree.x} top={tree.y} />
+        </>
       )}
-      {slots.mid && <Snowman style={{ left: slots.mid.x, top: slots.mid.y }} />}
-      {slots.bottom && <Gift right={slots.bottom.right} />}
+      {snowman && first !== undefined && (
+        <>
+          <RuleSnow x={snowman.x} y={first} width={SNOWMAN_WIDTH} />
+          <Snowman style={{ left: snowman.x, top: snowman.y }} />
+        </>
+      )}
+      {gift && second !== undefined && (
+        <>
+          <RuleSnow x={gift.x} y={second} width={GIFT_WIDTH} />
+          <Gift left={gift.x} top={gift.y} />
+        </>
+      )}
     </>
   );
 }
 
 /**
- * Christmas on marketing pages, at the page edges only: a bauble on a thread
- * above the corner of the content rail, a small tree in the right margin, a snowman in the left
- * margin and a gift on a free bottom corner.
+ * Christmas on marketing pages, every piece on the page's lines: a bauble
+ * hanging from the header's rule and a string of lights along it, a tree
+ * and a snowman standing on the first row's rule beside its corner marks, a
+ * gift on the next one, snow settled on the rules under them. A piece whose
+ * gutter is too narrow isn't shown.
  */
 export function ChristmasCharacters() {
   return (
-    <SeasonStage>{(stage) => <ChristmasScene stage={stage} />}</SeasonStage>
+    <SeasonStage>
+      {(stage) => (
+        <>
+          <HeaderStage page={stage}>
+            {(layer, grid) => <ChristmasHeader layer={layer} grid={grid} />}
+          </HeaderStage>
+          <ChristmasPage stage={stage} />
+        </>
+      )}
+    </SeasonStage>
   );
 }
