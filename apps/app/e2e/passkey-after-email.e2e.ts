@@ -113,11 +113,16 @@ async function shot(page: Page, name: string) {
   writeFileSync(join(SHOTS, `${name}.png`), Buffer.from(data, "base64"));
 }
 
+/**
+ * Waits for `text` as a person sees it, in any case: innerText applies CSS,
+ * so a clean-look button reads "ADD PASSKEY".
+ */
 async function waitForText(page: Page, text: string, timeout = 20_000) {
-  await page.waitFor((t: string) => document.body.innerText.includes(t), {
-    args: [text] as never[],
-    timeout,
-  });
+  await page.waitFor(
+    (t: string) =>
+      document.body.innerText.toLowerCase().includes(t.toLowerCase()),
+    { args: [text] as never[], timeout },
+  );
 }
 
 async function clickButton(page: Page, name: string) {
@@ -359,12 +364,17 @@ async function turnOnAuthenticator(page: Page, email: string) {
     return radio.getAttribute("aria-checked") === "true";
   });
   await clickInDialog(page, "Continue");
-  await page.waitFor(() =>
-    Boolean(document.querySelector('[role="dialog"] code')),
-  );
+  // While the key is made the step draws a hidden sample with a sample key
+  // ([skullet-loading]); read the real one.
   const secret = (
-    (await page.evaluate(
-      () => document.querySelector('[role="dialog"] code')?.textContent ?? "",
+    (await page.waitFor(
+      () =>
+        [...document.querySelectorAll('[role="dialog"] code')]
+          .find(
+            (el) =>
+              !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+          )
+          ?.textContent?.trim() || "",
     )) as string
   ).replace(/\s+/g, "");
   await fill(page, "Code from your authenticator app", totp(secret));
