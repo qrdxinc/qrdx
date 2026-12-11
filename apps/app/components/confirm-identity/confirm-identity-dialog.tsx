@@ -44,6 +44,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Skeleton } from "@/components/clean/skeleton";
 import {
   CONFIRM_RETURN_FAILED,
   CONFIRM_RETURNED,
@@ -590,247 +591,247 @@ export function ConfirmIdentityDialog({
       ? t(`reasons.${request.action}`)
       : undefined;
 
-  let body: ReactNode;
-  if (loadError) {
-    body = (
-      <p className="text-destructive text-sm text-pretty" role="alert">
-        {loadError === LOAD_FAILED ? tMessages("failed") : loadError}
-      </p>
-    );
-  } else if (!(options && method)) {
-    body = (
-      <div className="text-muted-foreground flex items-center justify-center gap-2 py-6 text-sm">
-        <ModuleOrbit aria-hidden className="size-4" />
-        {t("loading")}
-      </div>
-    );
-  } else if (choosing) {
-    body = (
-      <div className="space-y-2">
-        <p className="text-sm font-medium">{t("chooseAnotherWay")}</p>
-        <div className="grid gap-2">
-          {others.map((entry) => (
-            <Button
-              className="h-10 justify-start"
-              key={entry}
-              onClick={() => switchTo(entry)}
-              type="button"
-              variant="outline"
-            >
-              {isConfirmSignInProvider(entry)
-                ? t("switchTo.signInWith", { provider: PROVIDER_NAMES[entry] })
-                : t(`switchTo.${entry}`)}
-            </Button>
-          ))}
-        </div>
-      </div>
-    );
-  } else if (method === "passkey") {
-    body = (
-      <div className="flex flex-col items-center gap-3 py-1 text-center">
-        <span className="qs-tile" data-size="lg">
-          <FingerScan aria-hidden className="size-5" />
-        </span>
-        <div className="space-y-1">
-          <p className="text-sm font-medium">{t("useYourPasskey")}</p>
-          <p className="text-muted-foreground text-xs text-pretty">
-            {busy ? t("followThePromptFromYour") : t("touchIdFaceIdWindows")}
-          </p>
-        </div>
-        <Button
-          className="h-10 w-full sm:h-9"
-          disabled={busy}
-          onClick={() => void runPasskey(false)}
-          type="button"
-        >
-          {busy && <ModuleOrbit aria-hidden />}
-          {t("continueWithPasskey")}
-        </Button>
-        {errorLine}
-      </div>
-    );
-  } else if (method === "totp") {
-    body = (
-      <div className="flex flex-col items-center gap-3">
-        <p className="text-sm font-medium" id={`${id}-totp-label`}>
-          {t("enterTheCodeFromYour")}
-        </p>
-        <SixDigits
-          describedBy={errorId}
-          disabled={busy}
-          invalid={Boolean(error) && !code}
-          label={t("codeFromYourAuthenticatorApp")}
-          onChange={(value) => {
-            setCode(value);
-            if (value) setError(null);
-          }}
-          onComplete={(value) => void submitTotp(value)}
-          value={code}
-        />
-        <div className="flex min-h-5 items-center justify-center">
-          {busy ? (
-            <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-              <FinderTrace aria-hidden className="size-3.5" />
-              {t("checkingCode")}
-            </p>
-          ) : (
-            errorLine
-          )}
-        </div>
-      </div>
-    );
-  } else if (method === "backup") {
-    body = (
-      <form className="space-y-3" noValidate onSubmit={submitBackup}>
+  /** The body for one method: the one in use, or the sample's while loading. */
+  const bodyFor = (
+    shownMethod: ConfirmMethod,
+    shownOptions: ConfirmationOptions,
+  ): ReactNode => {
+    if (choosing) {
+      return (
         <div className="space-y-2">
-          <label className="text-sm font-medium" htmlFor={`${id}-backup`}>
-            {t("backupCode")}
-          </label>
-          <Input
-            aria-describedby={`${id}-backup-hint ${errorId}`}
-            aria-invalid={Boolean(error)}
-            autoCapitalize="characters"
-            autoComplete="off"
-            autoCorrect="off"
-            autoFocus
-            className="h-10 font-mono tracking-wider sm:h-9"
-            disabled={busy}
-            id={`${id}-backup`}
-            onChange={(event) => {
-              setBackupCode(event.target.value);
-              setError(null);
-            }}
-            placeholder={t("abcdeFgh23")}
-            spellCheck={false}
-            value={backupCode}
-          />
-          <p
-            className="text-muted-foreground text-xs text-pretty"
-            id={`${id}-backup-hint`}
-          >
-            {t("oneOfTheCodesYou")}
-          </p>
+          <p className="text-sm font-medium">{t("chooseAnotherWay")}</p>
+          <div className="grid gap-2">
+            {others.map((entry) => (
+              <Button
+                className="h-10 justify-start"
+                key={entry}
+                onClick={() => switchTo(entry)}
+                type="button"
+                variant="outline"
+              >
+                {isConfirmSignInProvider(entry)
+                  ? t("switchTo.signInWith", {
+                      provider: PROVIDER_NAMES[entry],
+                    })
+                  : t(`switchTo.${entry}`)}
+              </Button>
+            ))}
+          </div>
         </div>
-        {errorLine}
-        <Button
-          className="h-10 w-full sm:h-9"
-          disabled={busy || !backupCode.trim()}
-          type="submit"
-        >
-          {busy && <ModuleOrbit aria-hidden />}
-          {t("confirm")}
-        </Button>
-      </form>
-    );
-  } else if (method === "email") {
-    body = emailSent ? (
-      <div className="flex flex-col items-center gap-3">
-        <p className="text-muted-foreground text-center text-sm text-pretty">
-          {t.rich("enterTheCodeWeSent", {
-            maskedEmail: options.maskedEmail,
-            CONFIRMATION_CODE_MINUTES,
-            span: (chunks) => (
-              <span className="text-foreground font-medium">{chunks}</span>
-            ),
-          })}
-        </p>
-        <SixDigits
-          describedBy={`${errorId} ${id}-email-status`}
-          disabled={busy}
-          invalid={Boolean(error) && !code}
-          label={t("codeFromTheEmail")}
-          onChange={(value) => {
-            setCode(value);
-            if (value) setError(null);
-          }}
-          onComplete={(value) => void submitEmailCode(value)}
-          value={code}
-        />
-        {errorLine}
-        <div
-          className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1"
-          id={`${id}-email-status`}
-        >
-          <p className="text-muted-foreground text-xs">
-            {notice ?? t("didntGetIt")}
-            {!notice && (
-              <button
+      );
+    }
+    if (shownMethod === "passkey") {
+      return (
+        <div className="flex flex-col items-center gap-3 py-1 text-center">
+          <span className="qs-tile" data-size="lg">
+            <FingerScan aria-hidden className="size-5" />
+          </span>
+          <div className="space-y-1">
+            <p className="text-sm font-medium">{t("useYourPasskey")}</p>
+            <p className="text-muted-foreground text-xs text-pretty">
+              {busy ? t("followThePromptFromYour") : t("touchIdFaceIdWindows")}
+            </p>
+          </div>
+          <Button
+            className="h-10 w-full sm:h-9"
+            disabled={busy}
+            onClick={() => void runPasskey(false)}
+            type="button"
+          >
+            {busy && <ModuleOrbit aria-hidden />}
+            {t("continueWithPasskey")}
+          </Button>
+          {errorLine}
+        </div>
+      );
+    }
+    if (shownMethod === "totp") {
+      return (
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-sm font-medium" id={`${id}-totp-label`}>
+            {t("enterTheCodeFromYour")}
+          </p>
+          <SixDigits
+            describedBy={errorId}
+            disabled={busy}
+            invalid={Boolean(error) && !code}
+            label={t("codeFromYourAuthenticatorApp")}
+            onChange={(value) => {
+              setCode(value);
+              if (value) setError(null);
+            }}
+            onComplete={(value) => void submitTotp(value)}
+            value={code}
+          />
+          <div className="flex min-h-5 items-center justify-center">
+            {busy ? (
+              <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
+                <FinderTrace aria-hidden className="size-3.5" />
+                {t("checkingCode")}
+              </p>
+            ) : (
+              errorLine
+            )}
+          </div>
+        </div>
+      );
+    }
+    if (shownMethod === "backup") {
+      return (
+        <form className="space-y-3" noValidate onSubmit={submitBackup}>
+          <div className="space-y-2">
+            <label className="text-sm font-medium" htmlFor={`${id}-backup`}>
+              {t("backupCode")}
+            </label>
+            <Input
+              aria-describedby={`${id}-backup-hint ${errorId}`}
+              aria-invalid={Boolean(error)}
+              autoCapitalize="characters"
+              autoComplete="off"
+              autoCorrect="off"
+              autoFocus
+              className="h-10 font-mono tracking-wider sm:h-9"
+              disabled={busy}
+              id={`${id}-backup`}
+              onChange={(event) => {
+                setBackupCode(event.target.value);
+                setError(null);
+              }}
+              placeholder={t("abcdeFgh23")}
+              spellCheck={false}
+              value={backupCode}
+            />
+            <p
+              className="text-muted-foreground text-xs text-pretty"
+              id={`${id}-backup-hint`}
+            >
+              {t("oneOfTheCodesYou")}
+            </p>
+          </div>
+          {errorLine}
+          <Button
+            className="h-10 w-full sm:h-9"
+            disabled={busy || !backupCode.trim()}
+            type="submit"
+          >
+            {busy && <ModuleOrbit aria-hidden />}
+            {t("confirm")}
+          </Button>
+        </form>
+      );
+    }
+    if (shownMethod === "email") {
+      return emailSent ? (
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-muted-foreground text-center text-sm text-pretty">
+            {t.rich("enterTheCodeWeSent", {
+              maskedEmail: shownOptions.maskedEmail,
+              CONFIRMATION_CODE_MINUTES,
+              span: (chunks) => (
+                <span className="text-foreground font-medium">{chunks}</span>
+              ),
+            })}
+          </p>
+          <SixDigits
+            describedBy={`${errorId} ${id}-email-status`}
+            disabled={busy}
+            invalid={Boolean(error) && !code}
+            label={t("codeFromTheEmail")}
+            onChange={(value) => {
+              setCode(value);
+              if (value) setError(null);
+            }}
+            onComplete={(value) => void submitEmailCode(value)}
+            value={code}
+          />
+          {errorLine}
+          <div
+            className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1"
+            id={`${id}-email-status`}
+          >
+            <p className="text-muted-foreground text-xs">
+              {notice ?? t("didntGetIt")}
+              {!notice && (
+                <button
+                  className={cn(
+                    TEXT_ACTION,
+                    "-my-3 inline-flex min-h-10 items-center tabular-nums sm:min-h-0",
+                  )}
+                  disabled={busy || secondsLeft > 0}
+                  onClick={() => void sendCode(true)}
+                  type="button"
+                >
+                  {secondsLeft > 0
+                    ? t("resendInSecondsleftS", { secondsLeft })
+                    : t("resendCode")}
+                </button>
+              )}
+            </p>
+            {shownOptions.mailProvider && (
+              <a
                 className={cn(
                   TEXT_ACTION,
-                  "-my-3 inline-flex min-h-10 items-center tabular-nums sm:min-h-0",
+                  "-my-3 inline-flex min-h-10 items-center gap-1 sm:min-h-0",
                 )}
-                disabled={busy || secondsLeft > 0}
-                onClick={() => void sendCode(true)}
-                type="button"
+                href={shownOptions.mailProvider.href}
+                rel="noopener noreferrer"
+                target="_blank"
               >
-                {secondsLeft > 0
-                  ? t("resendInSecondsleftS", { secondsLeft })
-                  : t("resendCode")}
-              </button>
+                {shownOptions.mailProvider.label}
+                <ExportSquare aria-hidden className="size-3" />
+              </a>
             )}
-          </p>
-          {options.mailProvider && (
-            <a
-              className={cn(
-                TEXT_ACTION,
-                "-my-3 inline-flex min-h-10 items-center gap-1 sm:min-h-0",
-              )}
-              href={options.mailProvider.href}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {options.mailProvider.label}
-              <ExportSquare aria-hidden className="size-3" />
-            </a>
-          )}
+          </div>
         </div>
-      </div>
-    ) : (
-      <div className="space-y-3">
-        <p className="text-muted-foreground text-sm text-pretty">
-          {t.rich("wellEmailA6Digit", {
-            maskedEmail: options.maskedEmail,
-            span: (chunks) => (
-              <span className="text-foreground font-medium">{chunks}</span>
-            ),
-          })}
-        </p>
-        {errorLine}
-        <Button
-          className="h-10 w-full sm:h-9"
-          disabled={busy}
-          onClick={() => void sendCode(false)}
-          type="button"
-        >
-          {busy && <ModuleOrbit aria-hidden />}
-          {t("sendCode")}
-        </Button>
-      </div>
-    );
-  } else if (isConfirmSignInProvider(method)) {
-    const Icon = SIGN_IN_ICONS[method];
-    body = (
-      <div className="space-y-3">
-        <p className="text-muted-foreground text-sm text-pretty">
-          {method === "sso"
-            ? t("signInWithSsoAgain")
-            : t("signInWithValueAgain", { value: PROVIDER_NAMES[method] })}
-        </p>
-        {errorLine}
-        <Button
-          className="h-10 w-full sm:h-9"
-          disabled={busy}
-          onClick={() => void signInAgainWith(method)}
-          type="button"
-          variant="outline"
-        >
-          {busy ? <ModuleOrbit aria-hidden /> : <Icon className="size-4" />}
-          {t("continueWith", { method: PROVIDER_NAMES[method] })}
-        </Button>
-      </div>
-    );
-  } else {
-    body = (
+      ) : (
+        <div className="space-y-3">
+          <p className="text-muted-foreground text-sm text-pretty">
+            {t.rich("wellEmailA6Digit", {
+              maskedEmail: shownOptions.maskedEmail,
+              span: (chunks) => (
+                <span className="text-foreground font-medium">{chunks}</span>
+              ),
+            })}
+          </p>
+          {errorLine}
+          <Button
+            className="h-10 w-full sm:h-9"
+            disabled={busy}
+            onClick={() => void sendCode(false)}
+            type="button"
+          >
+            {busy && <ModuleOrbit aria-hidden />}
+            {t("sendCode")}
+          </Button>
+        </div>
+      );
+    }
+    if (isConfirmSignInProvider(shownMethod)) {
+      const Icon = SIGN_IN_ICONS[shownMethod];
+      return (
+        <div className="space-y-3">
+          <p className="text-muted-foreground text-sm text-pretty">
+            {shownMethod === "sso"
+              ? t("signInWithSsoAgain")
+              : t("signInWithValueAgain", {
+                  value: PROVIDER_NAMES[shownMethod],
+                })}
+          </p>
+          {errorLine}
+          <Button
+            className="h-10 w-full sm:h-9"
+            disabled={busy}
+            onClick={() => void signInAgainWith(shownMethod)}
+            type="button"
+            variant="outline"
+          >
+            {busy ? <ModuleOrbit aria-hidden /> : <Icon className="size-4" />}
+            {t("continueWith", { method: PROVIDER_NAMES[shownMethod] })}
+          </Button>
+        </div>
+      );
+    }
+    return (
       <div className="space-y-3">
         <p className="text-muted-foreground text-sm text-pretty">
           {tMessages("signInAgain")}
@@ -844,6 +845,35 @@ export function ConfirmIdentityDialog({
           {t("signOut")}
         </Button>
       </div>
+    );
+  };
+
+  let body: ReactNode;
+  if (loadError) {
+    body = (
+      <p className="text-destructive text-sm text-pretty" role="alert">
+        {loadError === LOAD_FAILED ? tMessages("failed") : loadError}
+      </p>
+    );
+  } else {
+    // The method's own body while the options load, drawn as bars from the
+    // method this browser used last (else the emailed code, the commonest).
+    const sampleMethod = rememberedMethod() ?? "email";
+    body = (
+      <Skeleton
+        data={options && method ? { options, method } : null}
+        label={t("loading")}
+        sample={{
+          method: sampleMethod,
+          options: {
+            methods: [sampleMethod],
+            maskedEmail: "s•••@example.com",
+            mailProvider: null,
+          },
+        }}
+      >
+        {(shown) => bodyFor(shown.method, shown.options)}
+      </Skeleton>
     );
   }
 

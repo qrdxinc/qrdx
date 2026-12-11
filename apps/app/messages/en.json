@@ -4850,6 +4850,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Loading…",
       "general": {
         "language": {
           "title": "Language",

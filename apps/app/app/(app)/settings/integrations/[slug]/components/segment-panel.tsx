@@ -21,7 +21,11 @@ import {
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useState } from "react";
 import { toast } from "sonner";
-import { SyncStatus } from "@/components/data-connections/sync-status";
+import { Skeleton } from "@/components/clean/skeleton";
+import {
+  SAMPLE_SYNC_STATE,
+  SyncStatus,
+} from "@/components/data-connections/sync-status";
 import { emitSound } from "@/components/editor/sound";
 import {
   DataConnectionError,
@@ -31,6 +35,20 @@ import {
   saveSink,
   sendSegmentTestEvent,
 } from "@/lib/data-connections/client";
+
+/**
+ * What the skeleton is measured from while the settings load (never shown):
+ * scans going to Segment, form responses not yet.
+ */
+const SAMPLE_VIEW: SinkViewData = {
+  sync: null,
+  streams: { scans: SAMPLE_SYNC_STATE, responses: null },
+  settings: {},
+  pages: [],
+  pagesCursor: null,
+  selectedPages: [],
+  workspaceId: null,
+};
 
 interface StreamForm {
   enabled: boolean;
@@ -104,6 +122,7 @@ function StreamSection({
  */
 export function SegmentPanel() {
   const t = useTranslations("app.settings.integrations.segmentPanel");
+  const tSettings = useTranslations("app.settings");
   const id = useId();
   const [view, setView] = useState<SinkViewData | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -188,90 +207,88 @@ export function SegmentPanel() {
     }
   };
 
-  if (!view) {
+  if (!view && error) {
     return (
       <div className="qs-box">
-        {error ? (
-          <p className="text-muted-foreground text-sm text-pretty">{error}</p>
-        ) : (
-          <ModuleOrbit
-            aria-hidden
-            className="mx-auto size-5 text-muted-foreground"
-          />
-        )}
+        <p className="text-muted-foreground text-sm text-pretty">{error}</p>
       </div>
     );
   }
 
+  // The panel itself while it loads, drawn as bars from SAMPLE_VIEW.
   return (
-    <div className="space-y-6 qs-box">
-      <div className="space-y-1">
-        <h2 className="text-base font-semibold">{t("title")}</h2>
-        <p className="text-muted-foreground text-sm text-pretty">
-          {t("intro")}
-        </p>
-      </div>
+    <Skeleton data={view} label={tSettings("loading")} sample={SAMPLE_VIEW}>
+      {(shown) => (
+        <div className="space-y-6 qs-box">
+          <div className="space-y-1">
+            <h2 className="text-base font-semibold">{t("title")}</h2>
+            <p className="text-muted-foreground text-sm text-pretty">
+              {t("intro")}
+            </p>
+          </div>
 
-      <div className="space-y-2">
-        <Label htmlFor={`${id}-region`}>{t("region")}</Label>
-        <Select
-          onValueChange={(value) => setRegion(value as SegmentRegion)}
-          value={region}
-        >
-          <SelectTrigger className="w-full sm:max-w-sm" id={`${id}-region`}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="us">{t("regionUs")}</SelectItem>
-            <SelectItem value="eu">{t("regionEu")}</SelectItem>
-          </SelectContent>
-        </Select>
-        <p className="text-muted-foreground text-xs text-pretty">
-          {t("regionHelp")}
-        </p>
-      </div>
+          <div className="space-y-2">
+            <Label htmlFor={`${id}-region`}>{t("region")}</Label>
+            <Select
+              onValueChange={(value) => setRegion(value as SegmentRegion)}
+              value={region}
+            >
+              <SelectTrigger className="w-full sm:max-w-sm" id={`${id}-region`}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="us">{t("regionUs")}</SelectItem>
+                <SelectItem value="eu">{t("regionEu")}</SelectItem>
+              </SelectContent>
+            </Select>
+            <p className="text-muted-foreground text-xs text-pretty">
+              {t("regionHelp")}
+            </p>
+          </div>
 
-      <StreamSection
-        help={t("scansHelp")}
-        noun={t("scansNoun")}
-        onChange={setScans}
-        onRetry={() => retry("scans")}
-        retrying={retrying === "scans"}
-        state={view.streams?.scans ?? null}
-        title={t("scans")}
-        value={scans}
-      />
-      <StreamSection
-        help={t("responsesHelp")}
-        noun={t("responsesNoun")}
-        onChange={setResponses}
-        onRetry={() => retry("responses")}
-        retrying={retrying === "responses"}
-        state={view.streams?.responses ?? null}
-        title={t("responses")}
-        value={responses}
-      />
+          <StreamSection
+            help={t("scansHelp")}
+            noun={t("scansNoun")}
+            onChange={setScans}
+            onRetry={() => retry("scans")}
+            retrying={retrying === "scans"}
+            state={shown.streams?.scans ?? null}
+            title={t("scans")}
+            value={scans}
+          />
+          <StreamSection
+            help={t("responsesHelp")}
+            noun={t("responsesNoun")}
+            onChange={setResponses}
+            onRetry={() => retry("responses")}
+            retrying={retrying === "responses"}
+            state={shown.streams?.responses ?? null}
+            title={t("responses")}
+            value={responses}
+          />
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-2 sm:max-w-md">
-          <p className="text-muted-foreground text-xs text-pretty">
-            {t("testHelp")}
-          </p>
-          <Button
-            disabled={testing}
-            onClick={test}
-            type="button"
-            variant="outline"
-          >
-            {testing && <ModuleOrbit aria-hidden className="size-4" />}
-            {t("sendTest")}
-          </Button>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-2 sm:max-w-md">
+              <p className="text-muted-foreground text-xs text-pretty">
+                {t("testHelp")}
+              </p>
+              <Button
+                disabled={testing}
+                onClick={test}
+                type="button"
+                variant="outline"
+              >
+                {testing && <ModuleOrbit aria-hidden className="size-4" />}
+                {t("sendTest")}
+              </Button>
+            </div>
+            <Button disabled={saving || !named} onClick={save} type="button">
+              {saving && <ModuleOrbit aria-hidden className="size-4" />}
+              {t("save")}
+            </Button>
+          </div>
         </div>
-        <Button disabled={saving || !named} onClick={save} type="button">
-          {saving && <ModuleOrbit aria-hidden className="size-4" />}
-          {t("save")}
-        </Button>
-      </div>
-    </div>
+      )}
+    </Skeleton>
   );
 }

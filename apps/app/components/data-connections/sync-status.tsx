@@ -10,6 +10,25 @@ import type { Translator } from "@/lib/i18n/translator";
 
 type SyncStatusTranslator = Translator<"editor.connections.syncStatus">;
 
+/**
+ * A sync that's on and working, for the panels' skeletons to be measured
+ * from while their settings load (never shown).
+ */
+export const SAMPLE_SYNC_STATE: SyncState = {
+  enabled: true,
+  organizationId: null,
+  cursor: null,
+  attempts: 0,
+  nextAttemptAt: null,
+  leaseUntil: null,
+  status: "ok",
+  lastError: null,
+  lastAttemptAt: "2026-12-01T09:30:00.000Z",
+  lastSuccessAt: "2026-12-01T09:30:00.000Z",
+  delivered: 128,
+  skipped: 3,
+};
+
 /** "4 minutes ago" / "in 3 minutes", in `locale` */
 export function timeFrom(
   iso: string | null,
