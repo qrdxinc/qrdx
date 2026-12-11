@@ -12,8 +12,8 @@ import { useTranslations } from "next-intl";
 import { loadQRArtImage, QRCodeSVG } from "qrdx";
 import type { QRArtImage, QRArtMode } from "qrdx/types";
 import { useEffect, useRef, useState } from "react";
-import { useStory } from "@/components/fx/use-story";
 import { SpotlightCard } from "@/components/fx";
+import { useStory } from "@/components/fx/use-story";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { PRESSABLE } from "@/components/mockups/motion";
 import {

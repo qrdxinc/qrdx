@@ -3,11 +3,7 @@
 // encoded by the editor's own encoders. tests/sections/mcp-story.test.ts
 // checks that each code reads back as its value and that its scan score is
 // Great, the grade the picture shows.
-import {
-  encodeUrl,
-  encodeVCard,
-  encodeWifi,
-} from "@/utils/qr-content-encoder";
+import { encodeUrl, encodeVCard, encodeWifi } from "@/utils/qr-content-encoder";
 
 export interface McpStoryScene {
   /** Index into MCP_PROMPTS. */

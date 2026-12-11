@@ -23,7 +23,8 @@ export function ArtPeeks({
   const on = playing && step % 2 === 0;
 
   useEffect(() => {
-    const items = ref.current?.querySelectorAll<HTMLElement>(":scope > ul > li");
+    const items =
+      ref.current?.querySelectorAll<HTMLElement>(":scope > ul > li");
     items?.forEach((item, index) => {
       if (on && index === cell) item.dataset.peek = "";
       else delete item.dataset.peek;

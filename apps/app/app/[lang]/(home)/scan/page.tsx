@@ -12,9 +12,9 @@ import {
   Wifi,
 } from "iconsax-reactjs";
 import type { Metadata, Viewport } from "next";
-import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import { QRCodeSVG } from "qrdx";
+import type { CSSProperties } from "react";
 import {
   Band,
   Faq,
@@ -167,7 +167,10 @@ export default async function ScanPage() {
     getTranslations({ locale, namespace: "scanner.link" }),
     getTranslations({ locale, namespace: "scanner.kinds" }),
   ]);
-  const scanUrl = new URL(localizeHref(VIEWFINDER_SAMPLE_PATH, locale), baseUrl);
+  const scanUrl = new URL(
+    localizeHref(VIEWFINDER_SAMPLE_PATH, locale),
+    baseUrl,
+  );
   const webRisk = isWebRiskConfigured() ? "yes" : "no";
   const domains = isFeatureAvailable("customDomains") ? "yes" : "no";
   const pageUrl = new URL(localizeHref("/scan", locale), baseUrl).toString();
@@ -251,7 +254,10 @@ export default async function ScanPage() {
             <ul className="qx-reads-grid">
               {CONTENT_TYPES.map((type, index) => (
                 <li key={type.key}>
-                  <div className="qx-read-code" style={{ "--i": index } as CSSProperties}>
+                  <div
+                    className="qx-read-code"
+                    style={{ "--i": index } as CSSProperties}
+                  >
                     <SampleCode size={104} value={READ_SAMPLES[type.key]} />
                   </div>
                   <div className="qx-read-words">

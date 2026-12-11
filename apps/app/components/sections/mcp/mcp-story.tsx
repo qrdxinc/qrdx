@@ -96,18 +96,19 @@ export function McpStory({
               data-on={on}
               key={part.prompt}
             >
-              <p className="qx-chat-ask" data-draft={(on && p < 2) || undefined}>
+              <p
+                className="qx-chat-ask"
+                data-draft={(on && p < 2) || undefined}
+              >
                 <TypeText
                   speed={TYPE_SPEED}
-                  state={
-                    !on || p >= 2 ? "full" : p === 1 ? "typing" : "empty"
-                  }
+                  state={!on || p >= 2 ? "full" : p === 1 ? "typing" : "empty"}
                   text={part.prompt}
                 />
               </p>
               <div className="qx-chat-call qx-pop" data-on={p >= 2}>
                 <i aria-hidden data-busy={p === 2 || undefined} />
-                <code>{labels.tool}</code>
+                <code dir="ltr">{labels.tool}</code>
                 <span className="qx-chat-status">
                   <span className="qx-shimmer qx-swap" data-on={p === 2}>
                     {labels.calling}
@@ -116,15 +117,15 @@ export function McpStory({
                     {labels.called}
                   </span>
                 </span>
-                <span className="qx-chat-args">{part.args}</span>
+                <span className="qx-chat-args" dir="ltr">
+                  {part.args}
+                </span>
               </div>
               <div className="qx-chat-answer">
                 <QrReveal
                   className="qx-chat-code"
                   rows={37}
-                  state={
-                    p < 3 ? "hidden" : on && playing ? "draw" : "shown"
-                  }
+                  state={p < 3 ? "hidden" : on && playing ? "draw" : "shown"}
                 >
                   {part.code}
                 </QrReveal>

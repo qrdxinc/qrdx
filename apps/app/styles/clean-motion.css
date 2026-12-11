@@ -129,7 +129,8 @@
 }
 /* a moving status line: a light passes across the words while it works */
 .qx-clean .qx-shimmer[data-on="true"] {
-  background: linear-gradient(
+  background:
+    linear-gradient(
       90deg,
       var(--hc-mute) 0%,
       var(--hc-mute) 40%,

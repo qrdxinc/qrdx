@@ -18,12 +18,15 @@ const EXPECTED: Record<keyof typeof READ_SAMPLES, string[]> = {
 };
 
 describe("/scan's sample codes", () => {
-  it.each(Object.entries(READ_SAMPLES))("%s reads as its kind", (key, value) => {
-    expect(value).not.toBe("");
-    const parsed = parseScan(value);
-    expect(EXPECTED[key as keyof typeof READ_SAMPLES]).toContain(parsed.kind);
-    if (key === "products" && parsed.kind === "url") {
-      expect(parsed.gs1).toBeTruthy();
-    }
-  });
+  it.each(Object.entries(READ_SAMPLES))(
+    "%s reads as its kind",
+    (key, value) => {
+      expect(value).not.toBe("");
+      const parsed = parseScan(value);
+      expect(EXPECTED[key as keyof typeof READ_SAMPLES]).toContain(parsed.kind);
+      if (key === "products" && parsed.kind === "url") {
+        expect(parsed.gs1).toBeTruthy();
+      }
+    },
+  );
 });

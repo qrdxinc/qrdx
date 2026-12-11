@@ -4,10 +4,7 @@ import { cn } from "@repo/design-system/lib/utils";
 import { useEffect, useRef } from "react";
 
 const escapeHtml = (value: string) =>
-  value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /**
  * Text that types itself in, for a story's prompt or request line. The whole

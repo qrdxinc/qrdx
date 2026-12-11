@@ -140,17 +140,13 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
 
   const canCycle = motionOk && items.length > 1;
   const cycling =
-    canCycle &&
-    !stopped &&
-    !focusWithin &&
-    inView &&
-    progress >= 1;
+    canCycle && !stopped && !focusWithin && inView && progress >= 1;
 
   // A full turn for whichever row became active, by the cycle or a pointer.
   useEffect(() => {
     if (!cycling) return;
     const timer = setTimeout(
-      () => setActive((index) => (index + 1) % items.length),
+      () => setActive((active + 1) % items.length),
       CYCLE_MS,
     );
     return () => clearTimeout(timer);

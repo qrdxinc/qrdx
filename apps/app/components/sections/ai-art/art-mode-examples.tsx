@@ -25,27 +25,27 @@ export async function ArtModeExamples({ locale }: { locale: Locale }) {
           from (the page's own address: ArtCodeSymbol on the page). */}
       <Row>
         <ArtPeeks count={ART_MODE_EXAMPLES.length}>
-        <ul className="qx-art-grid">
-          {ART_MODE_EXAMPLES.map((example) => (
-            <li key={example.id}>
-              <div className="qx-art-pic">
-                <img
-                  alt={t(`alt.${example.id}`)}
-                  decoding="async"
-                  height={512}
-                  loading="lazy"
-                  src={artModeExampleSrc(example.id)}
-                  width={512}
-                />
-                <ArtCode className="qx-art-peek" />
-                <span className="qx-tag">
-                  {t(example.mode === "scene" ? "scene" : "photo")}
-                </span>
-              </div>
-              <p>{t(`caption.${example.id}`)}</p>
-            </li>
-          ))}
-        </ul>
+          <ul className="qx-art-grid">
+            {ART_MODE_EXAMPLES.map((example) => (
+              <li key={example.id}>
+                <div className="qx-art-pic">
+                  <img
+                    alt={t(`alt.${example.id}`)}
+                    decoding="async"
+                    height={512}
+                    loading="lazy"
+                    src={artModeExampleSrc(example.id)}
+                    width={512}
+                  />
+                  <ArtCode className="qx-art-peek" />
+                  <span className="qx-tag">
+                    {t(example.mode === "scene" ? "scene" : "photo")}
+                  </span>
+                </div>
+                <p>{t(`caption.${example.id}`)}</p>
+              </li>
+            ))}
+          </ul>
         </ArtPeeks>
       </Row>
     </section>

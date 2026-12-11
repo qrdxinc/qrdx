@@ -157,7 +157,10 @@ export function useStory(
       clear();
     };
     const onFocusOut = (event: FocusEvent) => {
-      if (event.relatedTarget instanceof Node && el.contains(event.relatedTarget))
+      if (
+        event.relatedTarget instanceof Node &&
+        el.contains(event.relatedTarget)
+      )
         return;
       focused = false;
       if (canRun()) schedule(holdsRef.current[current] ?? 1000);
@@ -169,7 +172,8 @@ export function useStory(
       show(last, false);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (!PASSIVE_KEYS.has(event.key) && !event.key.startsWith("Arrow")) stop();
+      if (!PASSIVE_KEYS.has(event.key) && !event.key.startsWith("Arrow"))
+        stop();
     };
 
     document.addEventListener("visibilitychange", onVisibility);

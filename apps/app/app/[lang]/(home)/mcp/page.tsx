@@ -2,6 +2,7 @@ import { localizeHref } from "@repo/i18n/paths";
 import { Add, ArrowRight, TickCircle } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { QRCodeSVG } from "qrdx";
 import { Suspense } from "react";
 import {
   Band,
@@ -13,7 +14,6 @@ import {
 import { ClientContent } from "@/components/i18n/client-content";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
-import { QRCodeSVG } from "qrdx";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
 import { McpHeroStory } from "@/components/sections/mcp/mcp-hero-story";
 import { McpSteps } from "@/components/sections/mcp/mcp-steps";
@@ -187,11 +187,7 @@ export default async function McpPage() {
       <Band />
 
       <section aria-labelledby="how">
-        <SectionHead
-          id="how"
-          title={t("howTitle")}
-          sub={t("howDescription")}
-        />
+        <SectionHead id="how" title={t("howTitle")} sub={t("howDescription")} />
         {/* The three steps, each with what it looks like, played in turn. */}
         <Row>
           <McpSteps

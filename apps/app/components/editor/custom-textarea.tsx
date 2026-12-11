@@ -193,7 +193,9 @@ export default function CustomTextarea({
       // nothing moves while the prompt has text or the tab is hidden.
       let timer: ReturnType<typeof setTimeout>;
       const redraw = () =>
-        editor.view.dispatch(editor.state.tr.setMeta("placeholder-rotate", true));
+        editor.view.dispatch(
+          editor.state.tr.setMeta("placeholder-rotate", true),
+        );
       const step = () => {
         if (editor.isDestroyed) return;
         const list = placeholderList.current ?? [];

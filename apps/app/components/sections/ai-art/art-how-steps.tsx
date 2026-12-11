@@ -48,14 +48,22 @@ export function ArtHowSteps({
                 <code className="qx-msteps-line">
                   <TypeText
                     speed={40}
-                    state={step === 0 ? "empty" : step === 1 ? "typing" : "full"}
+                    state={
+                      step === 0 ? "empty" : step === 1 ? "typing" : "full"
+                    }
                     text={link}
                   />
                 </code>
                 <QrReveal
                   className="qx-ahow-code"
                   rows={37}
-                  state={step < 2 ? "hidden" : step === 2 && playing ? "draw" : "shown"}
+                  state={
+                    step < 2
+                      ? "hidden"
+                      : step === 2 && playing
+                        ? "draw"
+                        : "shown"
+                  }
                 >
                   {code}
                 </QrReveal>

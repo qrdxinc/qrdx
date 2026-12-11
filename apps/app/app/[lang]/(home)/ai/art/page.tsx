@@ -13,10 +13,7 @@ import { LocaleLink } from "@/components/i18n/locale-link";
 import { AIArtComingSoon } from "@/components/sections/ai-art/ai-art-coming-soon";
 import { AIArtFAQ } from "@/components/sections/ai-art/ai-art-faq";
 import { AIArtStudio } from "@/components/sections/ai-art/ai-art-studio";
-import {
-  ArtCode,
-  ArtCodeSymbol,
-} from "@/components/sections/ai-art/art-code";
+import { ArtCode, ArtCodeSymbol } from "@/components/sections/ai-art/art-code";
 import { ArtHowSteps } from "@/components/sections/ai-art/art-how-steps";
 import { ArtIdleStory } from "@/components/sections/ai-art/art-idle-story";
 import { ArtModeExamples } from "@/components/sections/ai-art/art-mode-examples";

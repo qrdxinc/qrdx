@@ -65,7 +65,9 @@ export function McpSteps({
                   <span className="qx-msteps-dollar">$</span>
                   <TypeText
                     speed={22}
-                    state={step === 0 ? "empty" : step === 1 ? "typing" : "full"}
+                    state={
+                      step === 0 ? "empty" : step === 1 ? "typing" : "full"
+                    }
                     text={command}
                   />
                 </code>
@@ -88,7 +90,13 @@ export function McpSteps({
               <div className="qx-msteps-back">
                 <QrReveal
                   rows={33}
-                  state={step < 4 ? "hidden" : step === 4 && playing ? "draw" : "shown"}
+                  state={
+                    step < 4
+                      ? "hidden"
+                      : step === 4 && playing
+                        ? "draw"
+                        : "shown"
+                  }
                 >
                   {code}
                 </QrReveal>
