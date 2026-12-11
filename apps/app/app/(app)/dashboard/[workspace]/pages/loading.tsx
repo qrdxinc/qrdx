@@ -8,13 +8,16 @@ import {
 } from "@/app/(app)/dashboard/codes/_lib/display";
 import { PagesListView } from "@/app/(app)/dashboard/pages/_components/pages-list-view";
 import type { LandingPageListItem } from "@/app/(app)/dashboard/pages/_lib/landing-pages";
+import { requestWorkspaceSlug } from "@/lib/scope";
 
 /**
  * The pages list's skeleton: the list's own view (pages-list-view.tsx)
  * from a sample shaped like the docs' Harbor Lane Coffee pages (a menu, a
  * feedback form, an event and a links page, each on a code), in the
  * display this person chose (rows or table, from the same cookie the page
- * reads), drawn as bars by LoadingRegion's skeleton.
+ * reads), drawn as bars by LoadingRegion's skeleton. Its links are this
+ * workspace's: a skeleton's links are laid out, and Next prefetches links
+ * it can see.
  */
 
 const UPDATED = new Date("2026-12-04T10:00:00.000Z");
@@ -60,7 +63,7 @@ export default function PagesLoading() {
     <LoadingRegion className="space-y-0">
       <PagesListView
         data={{
-          slug: "sample",
+          slug: use(requestWorkspaceSlug()),
           usage: { plan: "pro", limit: null, used: PAGES.length },
           types: [],
           filters: { q: "", type: null, page: 1, size: TABLE_PAGE_SIZES[0] },

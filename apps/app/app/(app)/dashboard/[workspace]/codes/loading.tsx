@@ -22,10 +22,11 @@ import {
 } from "@/app/(app)/dashboard/codes/_lib/loading-samples";
 import { parseCodesFilters } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { requestWorkspaceSlug } from "@/lib/scope";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
+import { workspaceHref } from "@/lib/workspace-paths";
 
 const FILTERS = parseCodesFilters({});
-const BASE_PATH = "/dashboard/sample/codes";
 
 /**
  * The codes list's skeleton: the list's own parts (codes/_components/
@@ -41,6 +42,12 @@ export default async function CodesLoading() {
   const t = await getAppTranslations("app.dashboard.codes.codesHeader");
   const tv = await getAppTranslations("app.dashboard.codes.codesView");
   const tp = await getAppTranslations("app.dashboard.paging");
+  // This workspace's links: a skeleton's links are laid out, and Next
+  // prefetches links it can see.
+  const BASE_PATH = workspaceHref(
+    (await requestWorkspaceSlug()) ?? "sample",
+    "/codes",
+  );
   const total = SAMPLE_CODES.length;
 
   return (

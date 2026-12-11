@@ -1,3 +1,4 @@
+import { use } from "react";
 import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 import {
   type AnalyticsData,
@@ -11,6 +12,7 @@ import {
   seriesDates,
   seriesInterval,
 } from "@/lib/scan-ranges";
+import { requestWorkspaceSlug } from "@/lib/scope";
 
 /**
  * The Analytics skeleton: the page's own view (analytics-view.tsx) from a
@@ -39,11 +41,11 @@ const TOP_CODES = [
 ] as const;
 
 /** The sample, dated from today (a module-level date would go stale). */
-function sample(): AnalyticsData {
+function sample(workspace: string): AnalyticsData {
   const days = scanRangeDays(DEFAULT_SCAN_RANGE, null);
   const from = rangeStart(days);
   return {
-    workspace: "sample",
+    workspace,
     params: {},
     range: DEFAULT_SCAN_RANGE,
     retentionDays: getPlanLimits("pro").analyticsRetentionDays,
@@ -116,10 +118,17 @@ function sample(): AnalyticsData {
   };
 }
 
+/**
+ * The workspace in the URL, so the sample's links (ranges, lists, the way
+ * back) are this workspace's: a skeleton's links are laid out, and Next
+ * prefetches links it can see.
+ */
+const useSlug = () => use(requestWorkspaceSlug()) ?? "sample";
+
 export default function AnalyticsLoading() {
   return (
     <LoadingRegion className="space-y-0">
-      <AnalyticsView data={sample()} />
+      <AnalyticsView data={sample(useSlug())} />
     </LoadingRegion>
   );
 }

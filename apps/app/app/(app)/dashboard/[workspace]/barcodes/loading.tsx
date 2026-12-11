@@ -1,3 +1,4 @@
+import { use } from "react";
 import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 import { GRID_PAGE_SIZES } from "@/app/(app)/dashboard/_lib/list-paging";
 import {
@@ -6,6 +7,8 @@ import {
 } from "@/app/(app)/dashboard/barcodes/_components/barcodes-list-view";
 import type { BarcodeCard } from "@/app/(app)/dashboard/barcodes/_lib/filters";
 import { type BarcodeFormatId, getBarcodeFormat } from "@/lib/barcode/formats";
+import { requestWorkspaceSlug } from "@/lib/scope";
+import { workspaceHref } from "@/lib/workspace-paths";
 
 /**
  * The barcodes grid's skeleton: the list's own body (barcodes-list-view.tsx)
@@ -43,8 +46,7 @@ const card = (
   imageUrl: "",
 });
 
-const SAMPLE: BarcodesListData = {
-  basePath: "/dashboard/sample/barcodes",
+const SAMPLE: Omit<BarcodesListData, "basePath"> = {
   usage: { plan: "pro", used: 12, limit: null },
   filters: {
     q: "",
@@ -80,10 +82,19 @@ const SAMPLE: BarcodesListData = {
   keyboardShortcuts: false,
 };
 
+/**
+ * The workspace in the URL, so the sample's links (ranges, lists, the way
+ * back) are this workspace's: a skeleton's links are laid out, and Next
+ * prefetches links it can see.
+ */
+const useSlug = () => use(requestWorkspaceSlug()) ?? "sample";
+
 export default function BarcodesLoading() {
   return (
     <LoadingRegion className="space-y-0">
-      <BarcodesListBody data={SAMPLE} />
+      <BarcodesListBody
+        data={{ ...SAMPLE, basePath: workspaceHref(useSlug(), "/barcodes") }}
+      />
     </LoadingRegion>
   );
 }

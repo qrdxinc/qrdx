@@ -1,8 +1,10 @@
+import { use } from "react";
 import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 import type { ResponseItem } from "@/app/(app)/dashboard/pages/[id]/responses/_components/responses-list";
 import { ResponsesView } from "@/app/(app)/dashboard/pages/[id]/responses/_components/responses-view";
 import type { FormAnswer } from "@/lib/landing/blocks/form-fields";
 import { getPlanLimits } from "@/lib/plans";
+import { requestWorkspaceSlug } from "@/lib/scope";
 
 /**
  * A page's Responses skeleton. Without it, the page editor's skeleton (one
@@ -69,12 +71,19 @@ const ITEMS = [
 
 const PRO_RESPONSES = getPlanLimits("pro").formResponsesPerMonth;
 
+/**
+ * The workspace in the URL, so the sample's links (ranges, lists, the way
+ * back) are this workspace's: a skeleton's links are laid out, and Next
+ * prefetches links it can see.
+ */
+const useSlug = () => use(requestWorkspaceSlug()) ?? "sample";
+
 export default function ResponsesLoading() {
   return (
     <LoadingRegion className="space-y-0">
       <ResponsesView
         data={{
-          workspace: "sample",
+          workspace: useSlug(),
           page: {
             id: "sample",
             userId: "sample",
