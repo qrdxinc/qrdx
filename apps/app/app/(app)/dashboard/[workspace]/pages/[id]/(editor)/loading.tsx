@@ -64,7 +64,14 @@ export default function PageEditorLoading() {
         </div>
         <div className="hidden lg:block">
           <div className="space-y-2">
-            <Skeleton className="mx-auto aspect-[9/19.5] w-full max-w-[340px]" />
+            {/* The phone (components/mockups/phone-frame.tsx): its body's
+                corners in units of its width; data-device keeps them round */}
+            <div
+              className="mx-auto aspect-[9/19.5] w-full max-w-[340px] [container-type:inline-size]"
+              data-device="phone"
+            >
+              <Skeleton className="size-full rounded-[13.5cqw]" />
+            </div>
             <p className="text-center text-xs">
               Live preview. Tap a block to edit it.
             </p>
