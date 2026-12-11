@@ -8,7 +8,6 @@ import styles from "./seasonal.module.css";
 import { Sprite } from "./sprite";
 import { prefersReducedMotion } from "./ticker";
 
-const RATIO = 512 / 431;
 const FLEE_RADIUS = 150;
 
 /** Top-left corner for the ghost in stage coordinates, or null to hide it. */
@@ -157,20 +156,8 @@ export function FloatGhost({
               data-bubble="false"
               style={{ width: size }}
             >
-              <span
-                className={cn(
-                  styles.bubble,
-                  "rounded-full border bg-background px-2 py-0.5 text-[11px] font-semibold text-foreground shadow-sm",
-                )}
-              >
-                Boo!
-              </span>
-              <Sprite
-                name="ghost"
-                width={size}
-                height={Math.round(size * RATIO)}
-                className="h-auto w-full drop-shadow-[0_8px_14px_rgb(0_0_0/0.22)]"
-              />
+              <span className={styles.bubble}>Boo!</span>
+              <Sprite name="ghost" width={size} className="h-auto w-full" />
             </button>
           </div>
         </div>

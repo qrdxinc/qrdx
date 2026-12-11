@@ -20,7 +20,7 @@ export const HOME_NUMBERS_REVALIDATE = 43_200;
 
 export const HOME_NUMBERS_CACHE_TAG = "home-numbers";
 
-interface CachedCounts {
+export interface CachedCounts {
   counts: HomeNumberCounts;
   countedAt: string;
 }
@@ -42,25 +42,44 @@ const cachedCounts = unstable_cache(
   { revalidate: HOME_NUMBERS_REVALIDATE, tags: [HOME_NUMBERS_CACHE_TAG] },
 );
 
+function logFailure(error: unknown) {
+  if (buildingWithoutDatabase()) {
+    // Docker builds have no database: the counts appear with the first
+    // background refresh after deploy.
+    console.warn("home numbers: skipped, no database in this build");
+    return;
+  }
+  logError(error instanceof Error ? error : new Error(String(error)), {
+    action: "home-numbers",
+  });
+}
+
+/**
+ * The counts as last read and when, or null when there are none: the first
+ * read failed (nothing cached yet). Never throws; a failure is logged.
+ * /zone/home-numbers.json publishes them for the marketing site.
+ */
+export async function getHomeNumberCounts(): Promise<CachedCounts | null> {
+  try {
+    return await cachedCounts();
+  } catch (error) {
+    logFailure(error);
+    return null;
+  }
+}
+
 /**
  * The numbers for the home page, or null when there are none to show: the
  * first read failed (nothing cached yet), or every count is zero. Never
  * zeros or stand-ins.
  */
 export async function getHomeNumbers(): Promise<HomeNumbers | null> {
+  const cached = await getHomeNumberCounts();
+  if (!cached) return null;
   try {
-    const { counts, countedAt } = await cachedCounts();
-    return buildHomeNumbers(counts, countedAt);
+    return buildHomeNumbers(cached.counts, cached.countedAt);
   } catch (error) {
-    if (buildingWithoutDatabase()) {
-      // Docker builds have no database: the section appears with the first
-      // background refresh after deploy.
-      console.warn("home numbers: skipped, no database in this build");
-      return null;
-    }
-    logError(error instanceof Error ? error : new Error(String(error)), {
-      action: "home-numbers",
-    });
+    logFailure(error);
     return null;
   }
 }

@@ -6,6 +6,12 @@ const REPO = GITHUB_REPO_URL;
 /** The extension's Chrome Web Store listing (live since 2026-11). */
 export const CHROME_WEB_STORE_URL =
   "https://chromewebstore.google.com/detail/bpepiomjdoicpmbihlohodghdglkhicc";
+/** The extension's Raycast Store listing (live since 30 Nov 2026). */
+export const RAYCAST_STORE_URL =
+  "https://www.raycast.com/ritesh_bucha/qrdx-raycast";
+/** The add-on's Google Workspace Marketplace listing (live since 30 Nov 2026). */
+export const GOOGLE_WORKSPACE_MARKETPLACE_URL =
+  "https://workspace.google.com/marketplace/app/qrdx_%E2%80%93_qr_code_generator/645635853844";
 const CLONE = `git clone ${REPO}.git\ncd qrdx && bun install`;
 
 export const plugins: IntegrationCatalogEntry[] = [
@@ -147,21 +153,15 @@ export const plugins: IntegrationCatalogEntry[] = [
     plan: "no-account",
     builtBy: "QRdx",
     website: "https://www.raycast.com",
-    note: "Not in the Raycast Store yet. Install it from source.",
     primaryAction: {
       type: "link",
-      label: "View source",
-      href: `${REPO}/tree/main/plugins/raycast`,
+      label: "Install from the Raycast Store",
+      href: RAYCAST_STORE_URL,
     },
     steps: [
       {
-        title: "Install it as a development extension",
-        body: "With Raycast, Node.js 22 and Bun installed, run this and Raycast imports the extension.",
-        snippet: {
-          label: "Terminal",
-          language: "bash",
-          code: `${CLONE}\nbun run --filter qrdx-raycast dev`,
-        },
+        title: "Install it from the Raycast Store",
+        body: "Open the QRdx listing in the Raycast Store and click Install Extension; Raycast opens and adds it. It's free, and styled codes need no QRdx account.",
       },
       {
         title: "Open it from Raycast",
@@ -267,25 +267,15 @@ export const plugins: IntegrationCatalogEntry[] = [
     plan: "no-account",
     builtBy: "QRdx",
     website: "https://workspace.google.com",
-    note: "Not in the Google Workspace Marketplace yet. Install it from source.",
     primaryAction: {
       type: "link",
-      label: "View source",
-      href: `${REPO}/tree/main/plugins/google-workspace`,
+      label: "Install from the Marketplace",
+      href: GOOGLE_WORKSPACE_MARKETPLACE_URL,
     },
     steps: [
       {
-        title: "Push it to an Apps Script project",
-        body: "Turn on the Google Apps Script API in your Apps Script settings, click New project at script.google.com, and paste its Script ID (Project Settings) into .clasp.json before you push.",
-        snippet: {
-          label: "Terminal",
-          language: "bash",
-          code: `git clone ${REPO}.git\ncd qrdx/plugins/google-workspace\nbunx @google/clasp login\ncp .clasp.example.json .clasp.json\nbunx @google/clasp push --force`,
-        },
-      },
-      {
-        title: "Install a test deployment",
-        body: "In the Apps Script editor, Deploy → Test deployments → Install.",
+        title: "Install it from the Google Workspace Marketplace",
+        body: "Open the QRdx listing in the Google Workspace Marketplace, click Install and allow the access it asks for. It's free and needs no QRdx account.",
       },
       {
         title: "Open it",

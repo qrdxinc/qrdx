@@ -12,6 +12,8 @@ const RAIL_GAP = 8; // minimum distance from the page's vertical rails
 // Announcement bar + header at the top of the page. A constant on purpose: the
 // sticky header moves while scrolling and the characters must not.
 export const HEADER_ZONE = 124;
+/** The page's content column inside the layout (the clean kit's rows). */
+const COLUMN = ".hc-in";
 
 // Floating UI to keep clear of: cookie card, dialogs, toasts, the feedback launcher.
 const OVERLAYS = [
@@ -177,9 +179,16 @@ export function clearRight(
 /**
  * Gutter slots only exist where a character fits fully inside the viewport,
  * clear of the rails, the content and the widgets. Under 1280 px only the
- * hanging character remains; under 640 px only the web corner.
+ * hanging character remains; under 640 px only the web corner. `column` is
+ * the page's content column, whose sides bound the gutters (the clean
+ * pages' 1312 px column); the web and the hanging character stay at the
+ * layout's own left edge (`rail`).
  */
-export function computeSlots(rail: DOMRect, sizes: SlotSizes): SiteSlots {
+export function computeSlots(
+  rail: DOMRect,
+  sizes: SlotSizes,
+  column: Box = rail,
+): SiteSlots {
   const width = window.innerWidth;
   const height = window.innerHeight;
   const reserved = reservedRects(width, height);
@@ -196,8 +205,8 @@ export function computeSlots(rail: DOMRect, sizes: SlotSizes): SiteSlots {
   };
   if (width < 1280) return { web, hang, ...none };
 
-  const left = { from: EDGE, to: rail.left - RAIL_GAP };
-  const right = { from: rail.right + RAIL_GAP, to: width - EDGE };
+  const left = { from: EDGE, to: column.left - RAIL_GAP };
+  const right = { from: column.right + RAIL_GAP, to: width - EDGE };
   const fits = (box: DOMRect) => !reserved.some((r) => overlaps(box, r, 12));
 
   let top: TopSlot | null = null;
@@ -266,12 +275,18 @@ export function useSiteSlots(stage: HTMLElement | null, sizes: SlotSizes) {
   const key = JSON.stringify(sizes);
 
   useEffect(() => {
-    // The stage's parent's edges are the page rails.
+    // The stage's parent is the layout; its rows' column (the kit's .hc-in,
+    // 1312 px with hairline sides) bounds the gutters.
     const rail = stage?.parentElement;
     if (!stage || !rail) return;
     const parsed = JSON.parse(key) as SlotSizes;
     const update = () => {
-      const next = computeSlots(rail.getBoundingClientRect(), parsed);
+      const column = rail.querySelector(COLUMN)?.getBoundingClientRect();
+      const next = computeSlots(
+        rail.getBoundingClientRect(),
+        parsed,
+        column && column.width > 0 ? column : undefined,
+      );
       setSlots((current) =>
         JSON.stringify(current) === JSON.stringify(next) ? current : next,
       );
