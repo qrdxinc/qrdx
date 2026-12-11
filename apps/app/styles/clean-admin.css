@@ -1,0 +1,889 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean-app.css is; no two of these rules style the same element */
+/*
+ * The self-hosted admin (/admin) in the clean look (prefix qad-). It sits in
+ * the app's frame (app/(app)/admin/_components/admin-frame.tsx carries
+ * .qx-clean .qx-app .qa-frame, so clean-app.css's tokens, side column, top
+ * bar, page head, sections and statuses apply), and builds on the
+ * dashboard's shared parts (clean-dash.css: the pinned toolbar .qd-bar, the
+ * segmented control .qd-seg, the figures .qd-kpis, the ruled grid .qd-grid,
+ * the chart styling .qd-chart). Here: the menu's counts, the search box, the
+ * to-do list, the lists (bar, sortable heads, actions column, pager, rows
+ * that stack on phones), a record's head and side column, tabs, and the
+ * panels. Both themes through the tokens; nothing here reaches a page
+ * without .qad.
+ */
+
+/* =================== the frame =================== */
+
+/* Beside the logo: what this is, in the switcher's place. */
+.qad-name {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 14px 12px;
+}
+.qad-name b {
+  font: 500 14px / 1.2 var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qad-name small {
+  margin-top: 3px;
+  font: 400 12.5px / 1 var(--hc-sans);
+  color: var(--hc-dim);
+}
+.qa-rail .qad-name {
+  display: none;
+}
+
+/* A queue's count at the end of its entry: a small square and the number (the words are for screen readers). */
+.qa-it > .qad-count {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font: 400 12px / 1 var(--hc-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-mute);
+}
+.qad-sq {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--hc-warn, #d97706);
+}
+/* In the rail the count is its square alone, at the icon's corner. */
+.qa-rail .qa-it > .qad-count {
+  position: absolute;
+  top: 9px;
+  inset-inline-start: calc(50% + 6px);
+}
+.qa-rail .qad-count-n {
+  display: none;
+}
+
+/* The entry just pressed: a thin bar along its foot while its page loads (only past 120 ms, so fast loads show none). */
+.qa-it > .qad-pending {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--qa-blue2);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+[dir="rtl"] .qa-it > .qad-pending {
+  transform-origin: right;
+}
+.qa-it > .qad-pending[data-on] {
+  opacity: 1;
+  transform: scaleX(0.9);
+  transition:
+    opacity 0ms linear 120ms,
+    transform 1100ms var(--ease-out, ease-out) 120ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qa-it > .qad-pending[data-on] {
+    transform: scaleX(1);
+    transition: opacity 0ms linear 120ms;
+  }
+}
+
+/* The search box: in the top bar from 768 px, the page's first row on phones. */
+.qad-search-top {
+  display: none;
+}
+@media (min-width: 768px) {
+  .qad-search-top {
+    display: block;
+    width: clamp(220px, 32vw, 420px);
+  }
+  .qad-search-phone {
+    display: none;
+  }
+}
+.qad-search-phone {
+  margin-bottom: 20px;
+}
+.qad-search-slot {
+  height: 36px;
+}
+.qad-search form {
+  position: relative;
+  display: flex;
+  height: 36px;
+  align-items: center;
+}
+.qad-search svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  width: 15px;
+  height: 15px;
+  color: var(--hc-dim);
+  pointer-events: none;
+}
+.qad-search input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding-inline: 36px 12px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 13.5px / 1 var(--hc-sans);
+  color: var(--hc-ink);
+  outline: none;
+  transition: border-color var(--t-colour) ease;
+}
+.qad-search input::placeholder {
+  color: var(--hc-dim);
+}
+.qad-search input:focus-visible {
+  border-color: var(--qa-blue2);
+  box-shadow: 0 0 0 1px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qad-search input:hover {
+    border-color: var(--qa-bh);
+  }
+}
+
+/* =================== a page's parts =================== */
+
+/* The page's parts, one under another: 40 px between them. */
+.qad-stackpage {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* A notice (the program is off, the tables aren't there yet): a hairline box, its start edge in the status colour. */
+.qad-notice {
+  padding: 14px 16px;
+  border: 1px solid var(--hc-line);
+  border-inline-start: 2px solid var(--hc-line2);
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qad-notice[data-tone="warn"] {
+  border-inline-start-color: var(--hc-warn, #d97706);
+}
+.qad-notice code {
+  font: 400 12.5px / 1 var(--hc-mono);
+  color: var(--hc-ink);
+}
+
+/* A part's quiet line when there's nothing, or when it failed. */
+.qad-quiet {
+  padding-block: 6px;
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-mute);
+}
+
+/* ---------- the to-do list: what waits, the number, the way there ---------- */
+
+.qad-todo {
+  border: 1px solid var(--hc-line);
+}
+.qad-todo > li + li {
+  border-top: 1px solid var(--hc-line);
+}
+.qad-todo-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 10px 16px;
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qad-todo-row:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qad-todo-row:hover {
+    background: var(--qa-hov);
+  }
+}
+.qad-todo-row .qad-sq[data-off] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--qa-line3);
+}
+.qad-todo-label {
+  display: block;
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qad-todo-hint {
+  display: block;
+  font: 400 12.5px / 18px var(--hc-sans);
+  color: var(--hc-dim);
+}
+.qad-todo-n {
+  font: 700 24px / 1 var(--hc-dot);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+}
+.qad-todo-go {
+  width: 16px;
+  height: 16px;
+  color: var(--hc-dim);
+}
+[dir="rtl"] .qad-todo-go {
+  transform: scaleX(-1);
+}
+.qad-todo-row[data-clear] :is(.qad-todo-label, .qad-todo-n) {
+  color: var(--hc-dim);
+}
+
+/* ---------- figures: the dashboard's strip, in one hairline box; links on the row grey ---------- */
+
+.qad-kpis {
+  border: 1px solid var(--hc-line);
+}
+/* Eight figures: two rows of four (two of two on phones), each row on a hairline. */
+.qad-kpis[data-rows] > .qd-kpi:nth-child(n + 3) {
+  border-top: 1px solid var(--hc-line);
+}
+.qad-kpis[data-rows] > .qd-kpi:nth-child(odd) {
+  border-inline-start: 0;
+}
+@media (min-width: 1024px) {
+  .qad-kpis[data-rows] > .qd-kpi:nth-child(n) {
+    border-top: 0;
+    border-inline-start: 1px solid var(--hc-line);
+  }
+  .qad-kpis[data-rows] > .qd-kpi:nth-child(4n + 1) {
+    border-inline-start: 0;
+  }
+  .qad-kpis[data-rows] > .qd-kpi:nth-child(n + 5) {
+    border-top: 1px solid var(--hc-line);
+  }
+}
+/* One or two figures (a page's own few): only as wide as they need. */
+.qad-kpis[data-few="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 340px;
+}
+.qad-kpis[data-few="2"] {
+  max-width: 680px;
+}
+@media (min-width: 1024px) {
+  .qad-kpis[data-few="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+a.qd-kpi {
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+a.qd-kpi:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.qd-kpi:hover {
+    background: var(--qa-hov);
+  }
+}
+.qd-kpi[data-alert] .qd-kpi-l::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 8px;
+  vertical-align: 1px;
+  background: var(--hc-warn, #d97706);
+  content: "";
+}
+
+/* Chips: a status's count or a provider's ("active: 16"), square on a hairline. */
+.qad-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.qad-chip {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 10px;
+  border: 1px solid var(--hc-line2);
+  font: 400 13px / 1 var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+  outline: none;
+  transition: border-color var(--t-colour) ease;
+}
+.qad-chip[data-tone="bad"] {
+  border-color: color-mix(in srgb, var(--hc-bad) 55%, transparent);
+  color: var(--hc-bad);
+}
+a.qad-chip:focus-visible {
+  border-color: var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.qad-chip:hover {
+    border-color: var(--qa-bh);
+  }
+}
+
+/* ---------- lists: the bar, the table, the actions, the pager ---------- */
+
+/* The bar over a list: its filters at the start, its own search at the end (pinned: .qd-bar). */
+.qad-listbar .qad-listbar-search {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+@media (min-width: 640px) {
+  .qad-listbar .qad-listbar-search {
+    width: auto;
+    margin-inline-start: auto;
+  }
+}
+.qad-listbar .qad-listbar-search input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding-inline: 12px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 13.5px / 1 var(--hc-sans);
+  color: var(--hc-ink);
+  outline: none;
+}
+@media (min-width: 640px) {
+  .qad-listbar .qad-listbar-search input {
+    width: 280px;
+  }
+}
+.qad-listbar .qad-listbar-search input::placeholder {
+  color: var(--hc-dim);
+}
+.qad-listbar .qad-listbar-search input:focus-visible {
+  border-color: var(--qa-blue2);
+  box-shadow: 0 0 0 1px var(--qa-blue2);
+}
+.qad-listbar .qad-listbar-search [data-slot="button"] {
+  height: 36px;
+}
+/* Two rows of filters (codes: status and kind). */
+.qad-listbar .qad-filters {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The list's table: ruled rows, mono heads; a hairline over the first row. */
+.qad-table [data-slot="table-header"] [data-slot="table-row"] {
+  border-color: var(--hc-line2);
+}
+.qad-table [data-slot="table-head"] {
+  height: 40px;
+}
+.qad-table [data-slot="table-cell"] {
+  height: 52px;
+  font-size: 14px;
+}
+/* From 1024 the row stays a row: heads wrap at their spaces and values too (an address only where it must) rather
+   than push the list sideways; the actions and the cells kept to one line (data-nowrap: a date and time; a
+   .truncate preview) keep it. Below 1280 the columns marked data-wide (the ones a row can do without) go. */
+@media (min-width: 1024px) {
+  .qad-stack [data-slot="table-head"] {
+    white-space: normal;
+  }
+  .qad-stack
+    [data-slot="table-cell"]:not([data-actions], [data-nowrap], .truncate),
+  .qad-stack .qad-sub {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .qad-stack [data-wide] {
+    display: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .qad-table [data-slot="table-body"] [data-slot="table-row"]:hover {
+    background: var(--qa-hov);
+  }
+}
+
+/* Growth's week tables: a long head wraps rather than push the numbers out of the frame. */
+.qad-weeks [data-slot="table-head"] {
+  white-space: normal;
+}
+
+/* A head that sorts: its label and an arrow; the column it sorts by in ink. */
+.qad-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  outline: none;
+}
+.qad-sort svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+.qad-sort[data-active] {
+  color: var(--hc-ink);
+}
+.qad-sort[data-active] svg {
+  opacity: 1;
+  color: var(--qa-blue2);
+}
+.qad-sort:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qad-sort:hover {
+    color: var(--hc-ink);
+  }
+}
+
+/* The row's actions, in one last column at the end. */
+.qad-actions-col {
+  width: 1%;
+  text-align: end;
+  white-space: nowrap;
+}
+.qad-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* A cell's second line (a code's title, a description, a note). */
+.qad-sub {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  font: 400 12.5px / 18px var(--hc-sans);
+  color: var(--hc-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qad-mono {
+  font: 400 12.5px / 18px var(--hc-mono);
+}
+.qad-link {
+  font-weight: 500;
+  color: var(--hc-ink);
+  text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qad-link:hover {
+    text-decoration: underline;
+  }
+}
+
+/* The pager: the rows shown out of how many, then Previous and Next. */
+.qad-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+}
+.qad-pager-range {
+  font: 400 13.5px / 20px var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-mute);
+}
+.qad-pager-go {
+  display: flex;
+  gap: 8px;
+}
+
+/* Phones and narrow tablets (below 1024): no head row; each row a block, the first cell on top, the others as label and
+   value, the actions under. A list never scrolls sideways inside its frame. */
+@media (max-width: 1023px) {
+  .qad-stack [data-slot="table-header"] {
+    display: none;
+  }
+  [data-slot="table-container"]:has(> .qad-stack) {
+    overflow: visible;
+  }
+  .qad-stack,
+  .qad-stack [data-slot="table-body"],
+  .qad-stack [data-slot="table-row"] {
+    display: block;
+    width: 100%;
+  }
+  .qad-stack [data-slot="table-row"] {
+    padding-block: 12px;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .qad-stack [data-slot="table-body"] [data-slot="table-row"]:first-child {
+    border-top: 1px solid var(--hc-line2);
+  }
+  .qad-stack [data-slot="table-cell"] {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 12px;
+    height: auto;
+    max-width: none;
+    min-width: 0;
+    padding: 3px 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .qad-stack [data-slot="table-cell"]::before {
+    content: attr(data-label);
+    font: 400 12.5px / 20px var(--hc-sans);
+    color: var(--hc-dim);
+  }
+  .qad-stack [data-slot="table-cell"]:is([data-primary], [data-actions]),
+  .qad-stack [data-slot="table-cell"]:not([data-label]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qad-stack
+    [data-slot="table-cell"]:is([data-primary], [data-actions])::before,
+  .qad-stack [data-slot="table-cell"]:not([data-label])::before {
+    display: none;
+  }
+  .qad-stack [data-slot="table-cell"][data-primary] {
+    padding-bottom: 6px;
+    font-size: 15px;
+  }
+  .qad-stack [data-slot="table-cell"][data-actions] {
+    width: auto;
+    justify-items: start;
+    padding-top: 8px;
+  }
+  /* A value's own parts (a link and its second line) stay in the value's column. */
+  .qad-stack [data-slot="table-cell"][data-label] > * {
+    grid-column: 2;
+  }
+  .qad-stack [data-slot="table-cell"][data-actions]:empty {
+    display: none;
+  }
+  .qad-stack .qad-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .qad-stack .qad-sub,
+  .qad-stack .truncate {
+    white-space: normal;
+  }
+  /* A cell the table cuts to one line (the audit log's details) stays a short preview. */
+  .qad-stack [data-slot="table-cell"].truncate {
+    max-height: 66px;
+    overflow: hidden;
+  }
+}
+
+/* ---------- a report (abuse): what happened, the code, the actions ---------- */
+
+.qad-reports {
+  border: 1px solid var(--hc-line);
+}
+.qad-reports > li + li {
+  border-top: 1px solid var(--hc-line);
+}
+.qad-report {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+@media (min-width: 1024px) {
+  .qad-report {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .qad-report > .qad-report-body {
+    grid-column: 1;
+  }
+  .qad-report > .qad-report-acts {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}
+.qad-report-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.qad-report-reason {
+  font: 500 15px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qad-report-body {
+  display: grid;
+  gap: 8px;
+  font: 400 13.5px / 20px var(--hc-sans);
+}
+.qad-report-details {
+  padding: 10px 12px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  font: 400 14px / 21px var(--hc-sans);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.qad-report-acts > div {
+  justify-content: flex-start;
+}
+@media (min-width: 1024px) {
+  .qad-report-acts > div {
+    max-width: 360px;
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- a record (a user, an affiliate): its head, then the main column and the side ---------- */
+
+.qad-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+  outline: none;
+  transition: color var(--t-colour) ease;
+}
+.qad-back svg {
+  width: 15px;
+  height: 15px;
+}
+[dir="rtl"] .qad-back svg {
+  transform: scaleX(-1);
+}
+.qad-back:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qad-back:hover {
+    color: var(--hc-ink);
+  }
+}
+.qad-record {
+  margin-bottom: 28px;
+}
+.qad-record-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .qad-record-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+.qad-record-name {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.qad-record-name h1 {
+  min-width: 0;
+  font: 500 26px / 32px var(--hc-disp);
+  letter-spacing: -0.5px;
+  color: var(--hc-ink);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .qad-record-name h1 {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+}
+.qad-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.qad-record-meta {
+  margin-top: 6px;
+  font: 400 14.5px / 22px var(--hc-sans);
+  color: var(--hc-mute);
+  overflow-wrap: anywhere;
+}
+.qad-record-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* An id: mono on a hairline. */
+.qad-id {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--hc-line2);
+  font: 400 12px / 16px var(--hc-mono);
+  color: var(--hc-mute);
+  overflow-wrap: anywhere;
+}
+
+.qad-record-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+@media (min-width: 1280px) {
+  .qad-record-body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+  }
+}
+.qad-record-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 40px;
+}
+.qad-record-side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 28px;
+}
+@media (min-width: 1280px) {
+  .qad-record-side {
+    position: sticky;
+    top: 0;
+    padding-inline-start: 24px;
+    border-inline-start: 1px solid var(--hc-line);
+  }
+}
+/* The side's facts: label over value, one per row. */
+.qad-facts {
+  display: grid;
+  gap: 14px;
+}
+.qad-facts dt {
+  font: 400 12.5px / 18px var(--hc-sans);
+  color: var(--hc-dim);
+}
+.qad-facts dd {
+  margin-top: 2px;
+  font: 400 14px / 20px var(--hc-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink);
+  overflow-wrap: anywhere;
+}
+/* The side's actions: one per row, full width, the destructive ones last. */
+.qad-side-acts {
+  display: grid;
+  gap: 8px;
+}
+.qad-side-acts > *,
+.qad-side-acts > * > button,
+.qad-side-acts [data-slot="button"],
+.qad-side-acts [data-slot="dialog-trigger"] {
+  width: 100%;
+}
+.qad-side-h {
+  margin-bottom: 10px;
+  font: 400 11px / 1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qad-side-n {
+  margin-top: 8px;
+  font: 400 12.5px / 18px var(--hc-sans);
+  color: var(--hc-dim);
+}
+
+/* Tabs that are links (?tab=): a row on a hairline, the open one in ink over a blue line. */
+.qad-tabs {
+  display: flex;
+  max-width: 100%;
+  gap: 4px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--hc-line);
+  scrollbar-width: none;
+}
+.qad-tabs > a {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  padding-inline: 12px;
+  font: 400 14px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+  white-space: nowrap;
+  outline: none;
+  transition: color var(--t-colour) ease;
+}
+.qad-tabs > a[aria-current="page"] {
+  font-weight: 500;
+  color: var(--hc-ink);
+}
+.qad-tabs > a[aria-current="page"]::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--hc-blue);
+  content: "";
+}
+.qad-tabs > a:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qad-tabs > a:hover {
+    color: var(--hc-ink);
+  }
+}
+
+/* ---------- panels: sections side by side in a ruled grid (health, a user's tabs) ---------- */
+
+.qad-panels > .qa-sec,
+.qad-panels > .qad-col > .qa-sec {
+  padding: 14px 20px 20px;
+}
+.qad-panels > .qad-col {
+  display: grid;
+  min-width: 0;
+  border: 0;
+}
+.qad-panels > .qad-col > .qa-sec + .qa-sec {
+  border-top: 1px solid var(--hc-line);
+}
+
+/* A panel's rows (Row/Rows in _components/panel.tsx): hairlines between, no box. */
+.qad .qad-rows > li + li {
+  border-top: 1px solid var(--hc-line);
+}
+.qad .qad-sub-h {
+  margin: 16px 0 8px;
+  font: 400 11px / 1 var(--hc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qad .qad-sub-h:first-child {
+  margin-top: 0;
+}
+
+/* Section bars: the growth page's jump row. */
+.qad-jump {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}

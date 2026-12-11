@@ -1,4 +1,4 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
+import { Button } from "@repo/design-system/components/ui/button";
 import {
   Table,
   TableBody,
@@ -9,7 +9,9 @@ import {
 } from "@repo/design-system/components/ui/table";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { Suspense } from "react";
+import { PageHeader } from "@/components/app-shell/page-header";
+import { PageSection } from "@/components/app-shell/page-section";
 import { fetchUsdRates } from "@/lib/affiliates/exchange-rates";
 import { referralLinkLabel } from "@/lib/affiliates/links";
 import {
@@ -27,9 +29,15 @@ import {
 } from "@/lib/affiliates/terms";
 import { parsePage } from "@/lib/paging";
 import { AdminAction } from "../../_components/admin-action";
+import {
+  RecordBody,
+  RecordHead,
+  SideBlock,
+  Status,
+} from "../../_components/figures";
+import { LIST_TABLE, LIST_WRAP } from "../../_components/list";
 import { Pager } from "../../_components/pager";
-import { Empty, Facts, Row, Rows } from "../../_components/panel";
-import { Section } from "../../_components/stat-card";
+import { Empty, PanelSkeleton, Row, Rows } from "../../_components/panel";
 import { formatDate, formatNumber } from "../../_lib/format";
 import { requireAdmin } from "../../_lib/guard";
 import { adminMetadata } from "../../_lib/metadata";
@@ -77,248 +85,304 @@ export default async function AdminAffiliatePage({
   });
   if (!loaded.ready) {
     return (
-      <p className="bg-muted/40 rounded-lg border p-4 text-sm">
-        The affiliate tables don't exist yet. Update the database schema first
-        (the <code>migrate</code> service with Docker,{" "}
-        <code>bun run db:push</code> otherwise).
-      </p>
+      <div>
+        <PageHeader title="Affiliate" />
+        <p className="qad-notice" data-tone="warn">
+          The affiliate tables don't exist yet. Update the database schema first
+          (the <code>migrate</code> service with Docker,{" "}
+          <code>bun run db:push</code> otherwise).
+        </p>
+      </div>
     );
   }
   const detail = loaded.value;
   if (!detail) notFound();
   const { affiliate: row, commissions, payouts } = detail;
   const payable = row.totals.payable;
+
+  return (
+    <div>
+      <RecordHead
+        actions={
+          <Button asChild variant="outline">
+            <Link href={`/admin/users/${encodeURIComponent(row.userId)}`}>
+              Open their account
+            </Link>
+          </Button>
+        }
+        backHref="/admin/affiliates"
+        backLabel="Affiliates"
+        marks={
+          <Status tone={row.status === "approved" ? "ok" : "warn"}>
+            {row.status}
+          </Status>
+        }
+        meta={referralLinkLabel(row.code)}
+        title={row.email}
+      />
+
+      <RecordBody
+        side={
+          <>
+            <SideBlock title="Affiliate">
+              <dl className="qad-facts">
+                {[
+                  { label: "Applied", value: formatDate(row.createdAt) },
+                  { label: "Approved", value: formatDate(row.approvedAt) },
+                  {
+                    label: "Referral code",
+                    value: row.previousCode
+                      ? `${row.code} (chosen; ${row.previousCode} still works)`
+                      : row.code,
+                  },
+                  {
+                    label: "PayPal email",
+                    value: row.paypalEmail
+                      ? `${row.paypalEmail}${row.paypalEmailChangedAt ? `, changed ${daysAgo(row.paypalEmailChangedAt, shownAt)}` : ""}`
+                      : "Not set",
+                  },
+                  { label: "Link clicks", value: formatNumber(row.clickCount) },
+                  { label: "Sign-ups", value: formatNumber(row.signUps) },
+                  {
+                    label: "Paying customers",
+                    value: formatNumber(row.payingCustomers),
+                  },
+                  {
+                    label: "Pending",
+                    value: <Money totals={row.totals.pending} />,
+                  },
+                  { label: "Paid", value: <Money totals={row.totals.paid} /> },
+                ].map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </SideBlock>
+            {(row.status === "approved" || row.status === "suspended") && (
+              <SideBlock title="Access">
+                <div className="qad-side-acts">
+                  {row.status === "approved" && (
+                    <AdminAction
+                      action="suspendAffiliate"
+                      confirmLabel="Suspend"
+                      description="New orders from their referrals earn nothing while they're suspended. Commissions already recorded stay, and the link stops counting."
+                      destructive
+                      input={{ affiliateId: row.id }}
+                      label="Suspend"
+                      success="Suspended"
+                      title="Suspend this affiliate?"
+                    />
+                  )}
+                  {row.status === "suspended" && (
+                    <AdminAction
+                      action="reinstateAffiliate"
+                      confirmLabel="Reinstate"
+                      description="They can earn again from new orders."
+                      input={{ affiliateId: row.id }}
+                      label="Reinstate"
+                      success="Reinstated"
+                      title="Reinstate this affiliate?"
+                    />
+                  )}
+                </div>
+              </SideBlock>
+            )}
+          </>
+        }
+      >
+        <PageSection
+          description={`Everything payable is paid together in US dollars, from ${AFFILIATE_MIN_PAYOUT_LABEL}. Other currencies are converted at the rates shown. Send the money through PayPal first, then record it here with PayPal's transaction ID.`}
+          id="payable"
+          title="Payable now"
+        >
+          {Object.keys(payable).length === 0 ? (
+            <Empty>Nothing is past its hold and unpaid.</Empty>
+          ) : (
+            // The rates may come from the network: the rest of the page doesn't wait for them.
+            <Suspense fallback={<PanelSkeleton />}>
+              <QuotedPayable row={row} shownAt={shownAt} />
+            </Suspense>
+          )}
+        </PageSection>
+
+        <PageSection id="commissions" title="Commissions">
+          {commissions.total === 0 ? (
+            <Empty>No commissions yet.</Empty>
+          ) : (
+            <div className={LIST_WRAP}>
+              <Table className={LIST_TABLE}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Order paid</TableHead>
+                    <TableHead>Order</TableHead>
+                    <TableHead>Commission</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Payable from</TableHead>
+                    <TableHead className="qad-actions-col">
+                      <span className="sr-only">Actions</span>
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {commissions.rows.map((commission) => (
+                    <TableRow key={commission.id}>
+                      <TableCell data-primary="">
+                        {formatDate(commission.orderPaidAt)}
+                      </TableCell>
+                      <TableCell className="tabular-nums" data-label="Order">
+                        {formatMinorAmount(
+                          commission.orderAmount,
+                          commission.currency,
+                        )}
+                        <span className="qad-sub qad-mono">
+                          {commission.polarOrderId}
+                        </span>
+                      </TableCell>
+                      <TableCell
+                        className="tabular-nums"
+                        data-label="Commission"
+                      >
+                        {formatMinorAmount(
+                          commission.amount,
+                          commission.currency,
+                        )}
+                      </TableCell>
+                      <TableCell data-label="Status">
+                        {STATUS_LABELS[commission.status]}
+                        {commission.voidReason && (
+                          <span className="qad-sub">
+                            {VOID_LABELS[commission.voidReason] ??
+                              commission.voidReason}
+                          </span>
+                        )}
+                      </TableCell>
+                      <TableCell data-label="Payable from">
+                        {commission.status === "void"
+                          ? "—"
+                          : formatDate(commission.availableAt)}
+                      </TableCell>
+                      <TableCell className="qad-actions-col" data-actions="">
+                        {(commission.status === "pending" ||
+                          commission.status === "payable") && (
+                          <AdminAction
+                            action="voidCommission"
+                            confirmLabel="Void"
+                            description="For a chargeback Polar didn't report as a refund, or an order that shouldn't have earned. It can't be undone."
+                            destructive
+                            input={{ commissionId: commission.id }}
+                            label="Void"
+                            success="Voided"
+                            title="Void this commission?"
+                            variant="ghost"
+                          />
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+          <Pager
+            basePath={`/admin/affiliates/${encodeURIComponent(row.id)}`}
+            page={commissions.page}
+            total={commissions.total}
+          />
+        </PageSection>
+
+        <PageSection id="payouts" title="Payouts">
+          {payouts.length === 0 ? (
+            <Empty>No payouts yet.</Empty>
+          ) : (
+            <div className={LIST_WRAP}>
+              <Table className={LIST_TABLE}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Paid</TableHead>
+                    <TableHead>Amount</TableHead>
+                    <TableHead className="text-end">Commissions</TableHead>
+                    <TableHead>PayPal</TableHead>
+                    <TableHead>Transaction ID</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {payouts.map((payout) => (
+                    <TableRow key={payout.id}>
+                      <TableCell data-primary="">
+                        {formatDate(payout.paidAt)}
+                      </TableCell>
+                      <TableCell className="tabular-nums" data-label="Amount">
+                        {formatMinorAmount(payout.amount, payout.currency)}
+                        {payout.fxRates && payout.fxDate && (
+                          <span className="qad-sub">
+                            {Object.entries(payout.fxRates)
+                              .map(
+                                ([currency, rate]) =>
+                                  `${currency.toUpperCase()} at ${rate}`,
+                              )
+                              .join(", ")}{" "}
+                            ({payout.fxSource}, {payout.fxDate})
+                          </span>
+                        )}
+                      </TableCell>
+                      <TableCell
+                        className="text-end tabular-nums"
+                        data-label="Commissions"
+                      >
+                        {formatNumber(payout.commissionCount)}
+                      </TableCell>
+                      <TableCell
+                        className="max-w-48 truncate"
+                        data-label="PayPal"
+                      >
+                        {payout.paypalEmail ?? "—"}
+                      </TableCell>
+                      <TableCell
+                        className="font-mono text-xs"
+                        data-label="Transaction ID"
+                      >
+                        {payout.paypalReference}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </PageSection>
+      </RecordBody>
+    </div>
+  );
+}
+
+/** Payable now, in US dollars at the day's rates (fetched only when another currency is owed). */
+async function QuotedPayable({
+  row,
+  shownAt,
+}: {
+  row: {
+    id: string;
+    status: string;
+    paypalEmail: string | null;
+    paypalEmailChangedAt: Date | null;
+    totals: { payable: Record<string, number> };
+  };
+  shownAt: Date;
+}) {
+  const payable = row.totals.payable;
   const needsRates = Object.entries(payable).some(
     ([currency, amount]) =>
       amount !== 0 && currency !== AFFILIATE_PAYOUT_CURRENCY,
   );
-  const quoted: QuoteResult | null =
-    Object.keys(payable).length === 0
-      ? null
-      : quotePayout({
-          affiliateId: row.id,
-          cutoff: shownAt,
-          byCurrency: payable,
-          rates: needsRates ? await fetchUsdRates() : null,
-        });
-
-  return (
-    <div className="space-y-4">
-      <SettingsHeader
-        description={
-          <>
-            <Link className="hover:underline" href="/admin/affiliates">
-              Affiliates
-            </Link>{" "}
-            · {referralLinkLabel(row.code)}
-          </>
-        }
-        title={row.email}
-      />
-
-      <Section title="Affiliate">
-        <Facts
-          items={[
-            {
-              label: "Status",
-              value: (
-                <Badge
-                  variant={row.status === "approved" ? "default" : "outline"}
-                >
-                  {row.status}
-                </Badge>
-              ),
-            },
-            { label: "Applied", value: formatDate(row.createdAt) },
-            { label: "Approved", value: formatDate(row.approvedAt) },
-            {
-              label: "Referral code",
-              value: row.previousCode
-                ? `${row.code} (chosen; ${row.previousCode} still works)`
-                : row.code,
-            },
-            {
-              label: "PayPal email",
-              value: row.paypalEmail
-                ? `${row.paypalEmail}${row.paypalEmailChangedAt ? `, changed ${daysAgo(row.paypalEmailChangedAt, shownAt)}` : ""}`
-                : "Not set",
-            },
-            { label: "Link clicks", value: formatNumber(row.clickCount) },
-            { label: "Sign-ups", value: formatNumber(row.signUps) },
-            {
-              label: "Paying customers",
-              value: formatNumber(row.payingCustomers),
-            },
-            { label: "Pending", value: <Money totals={row.totals.pending} /> },
-            { label: "Paid", value: <Money totals={row.totals.paid} /> },
-          ]}
-        />
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link
-            className="text-sm underline underline-offset-4"
-            href={`/admin/users/${encodeURIComponent(row.userId)}`}
-          >
-            Open their account
-          </Link>
-          {row.status === "approved" && (
-            <AdminAction
-              action="suspendAffiliate"
-              confirmLabel="Suspend"
-              description="New orders from their referrals earn nothing while they're suspended. Commissions already recorded stay, and the link stops counting."
-              destructive
-              input={{ affiliateId: row.id }}
-              label="Suspend"
-              success="Suspended"
-              title="Suspend this affiliate?"
-            />
-          )}
-          {row.status === "suspended" && (
-            <AdminAction
-              action="reinstateAffiliate"
-              confirmLabel="Reinstate"
-              description="They can earn again from new orders."
-              input={{ affiliateId: row.id }}
-              label="Reinstate"
-              success="Reinstated"
-              title="Reinstate this affiliate?"
-            />
-          )}
-        </div>
-      </Section>
-
-      <Section
-        description={`Everything payable is paid together in US dollars, from ${AFFILIATE_MIN_PAYOUT_LABEL}. Other currencies are converted at the rates shown. Send the money through PayPal first, then record it here with PayPal's transaction ID.`}
-        title="Payable now"
-      >
-        {!quoted ? (
-          <Empty>Nothing is past its hold and unpaid.</Empty>
-        ) : (
-          <PayableNow quoted={quoted} row={row} shownAt={shownAt} />
-        )}
-      </Section>
-
-      <Section title="Payouts">
-        {payouts.length === 0 ? (
-          <Empty>No payouts yet.</Empty>
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Paid</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead className="text-end">Commissions</TableHead>
-                <TableHead>PayPal</TableHead>
-                <TableHead>Transaction ID</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {payouts.map((payout) => (
-                <TableRow key={payout.id}>
-                  <TableCell>{formatDate(payout.paidAt)}</TableCell>
-                  <TableCell className="tabular-nums">
-                    {formatMinorAmount(payout.amount, payout.currency)}
-                    {payout.fxRates && payout.fxDate && (
-                      <span className="text-muted-foreground block text-xs">
-                        {Object.entries(payout.fxRates)
-                          .map(
-                            ([currency, rate]) =>
-                              `${currency.toUpperCase()} at ${rate}`,
-                          )
-                          .join(", ")}{" "}
-                        ({payout.fxSource}, {payout.fxDate})
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-end tabular-nums">
-                    {formatNumber(payout.commissionCount)}
-                  </TableCell>
-                  <TableCell className="max-w-48 truncate">
-                    {payout.paypalEmail ?? "—"}
-                  </TableCell>
-                  <TableCell className="font-mono text-xs">
-                    {payout.paypalReference}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-      </Section>
-
-      <Section title="Commissions">
-        {commissions.total === 0 ? (
-          <Empty>No commissions yet.</Empty>
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Order paid</TableHead>
-                <TableHead>Order</TableHead>
-                <TableHead>Commission</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Payable from</TableHead>
-                <TableHead />
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {commissions.rows.map((commission) => (
-                <TableRow key={commission.id}>
-                  <TableCell>{formatDate(commission.orderPaidAt)}</TableCell>
-                  <TableCell className="tabular-nums">
-                    {formatMinorAmount(
-                      commission.orderAmount,
-                      commission.currency,
-                    )}
-                    <span className="text-muted-foreground block font-mono text-xs">
-                      {commission.polarOrderId}
-                    </span>
-                  </TableCell>
-                  <TableCell className="tabular-nums">
-                    {formatMinorAmount(commission.amount, commission.currency)}
-                  </TableCell>
-                  <TableCell>
-                    {STATUS_LABELS[commission.status]}
-                    {commission.voidReason && (
-                      <span className="text-muted-foreground block text-xs">
-                        {VOID_LABELS[commission.voidReason] ??
-                          commission.voidReason}
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    {commission.status === "void"
-                      ? "—"
-                      : formatDate(commission.availableAt)}
-                  </TableCell>
-                  <TableCell className="text-end">
-                    {(commission.status === "pending" ||
-                      commission.status === "payable") && (
-                      <AdminAction
-                        action="voidCommission"
-                        confirmLabel="Void"
-                        description="For a chargeback Polar didn't report as a refund, or an order that shouldn't have earned. It can't be undone."
-                        destructive
-                        input={{ commissionId: commission.id }}
-                        label="Void"
-                        success="Voided"
-                        title="Void this commission?"
-                        variant="ghost"
-                      />
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
-        <Pager
-          basePath={`/admin/affiliates/${encodeURIComponent(row.id)}`}
-          page={commissions.page}
-          total={commissions.total}
-        />
-      </Section>
-    </div>
-  );
+  const quoted = quotePayout({
+    affiliateId: row.id,
+    cutoff: shownAt,
+    byCurrency: payable,
+    rates: needsRates ? await fetchUsdRates() : null,
+  });
+  return <PayableNow quoted={quoted} row={row} shownAt={shownAt} />;
 }
 
 function PayableNow({
@@ -337,7 +401,7 @@ function PayableNow({
 }) {
   if (!quoted.ok) {
     return (
-      <p className="bg-muted/40 rounded-lg border p-4 text-sm" role="alert">
+      <p className="qad-notice" data-tone="warn" role="alert">
         No exchange rate for{" "}
         {quoted.currencies.map((c) => c.toUpperCase()).join(", ")}:{" "}
         {quoted.detail} Nothing is converted without a rate, so this can't be

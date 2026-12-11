@@ -1,5 +1,5 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
+import { PageSection } from "@/components/app-shell/page-section";
 import { NumbersSection } from "@/components/sections/home/numbers/numbers-section";
 import {
   HOME_NUMBERS_FLAG,
@@ -15,8 +15,8 @@ import {
   HOME_NUMBER_IDS,
   type HomeNumberCounts,
 } from "@/lib/home-numbers/stats";
+import { Status } from "../_components/figures";
 import { Empty, Row, Rows } from "../_components/panel";
-import { Section } from "../_components/stat-card";
 import { formatDateTime, formatNumber } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
 import { adminMetadata } from "../_lib/metadata";
@@ -62,82 +62,86 @@ export default async function AdminNumbersPage() {
   const shown = new Map(numbers?.items.map((item) => [item.id, item]));
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="Home page numbers"
         description="A preview of the “QRdx in numbers” section with today's real counts. Only admins can open this page."
       />
 
-      <Section
-        title={on ? "Showing on the home page" : "Hidden on the home page"}
-        description={
-          on
-            ? `${HOME_NUMBERS_FLAG}=1 is set. The home page reads the counts when it's built, then again every ${HOME_NUMBERS_REVALIDATE / 3600} hours in the background.`
-            : `To show it, set ${HOME_NUMBERS_FLAG}=1 in the deployment's environment and redeploy. Until then the home page doesn't query, render or ship any of it.`
-        }
-      >
-        <Badge variant={on ? "default" : "secondary"}>
-          {HOME_NUMBERS_FLAG}={on ? "1" : "unset"}
-        </Badge>
-      </Section>
+      <div className="qad-stackpage">
+        <PageSection
+          title={on ? "Showing on the home page" : "Hidden on the home page"}
+          description={
+            on
+              ? `${HOME_NUMBERS_FLAG}=1 is set. The home page reads the counts when it's built, then again every ${HOME_NUMBERS_REVALIDATE / 3600} hours in the background.`
+              : `To show it, set ${HOME_NUMBERS_FLAG}=1 in the deployment's environment and redeploy. Until then the home page doesn't query, render or ship any of it.`
+          }
+        >
+          <Status tone={on ? "ok" : undefined}>
+            <span className="qad-mono">
+              {HOME_NUMBERS_FLAG}={on ? "1" : "unset"}
+            </span>
+          </Status>
+        </PageSection>
 
-      <Section
-        title="The counts"
-        description={`Read live just now (statement timeout ${HOME_NUMBERS_STATEMENT_TIMEOUT}). The home page shows a copy at most ${HOME_NUMBERS_REVALIDATE / 3600} hours old, rounded down.`}
-      >
-        {read.ok ? (
-          <Rows>
-            {HOME_NUMBER_IDS.map((id) => {
-              const item = shown.get(id);
-              return (
-                <Row
-                  key={id}
-                  title={
-                    <>
-                      <span>{item?.label ?? id}</span>
-                      <span className="text-muted-foreground tabular-nums">
-                        {formatNumber(read.counts[id])}
-                      </span>
-                    </>
-                  }
-                  meta={
-                    item
-                      ? `Shown as ${item.count.text}${item.since ? ` · ${item.since}` : ""}`
-                      : "Zero, so the section leaves it out"
-                  }
-                />
-              );
-            })}
-          </Rows>
-        ) : (
-          <p className="text-destructive text-sm">
-            The query failed, so the home page would show no numbers section:{" "}
-            {read.message}
-          </p>
-        )}
-        {read.ok && (
-          <p className="text-muted-foreground mt-3 text-xs">
-            Counted {formatDateTime(read.countedAt)}.
-          </p>
-        )}
-      </Section>
+        <PageSection
+          title="The counts"
+          description={`Read live just now (statement timeout ${HOME_NUMBERS_STATEMENT_TIMEOUT}). The home page shows a copy at most ${HOME_NUMBERS_REVALIDATE / 3600} hours old, rounded down.`}
+        >
+          {read.ok ? (
+            <Rows>
+              {HOME_NUMBER_IDS.map((id) => {
+                const item = shown.get(id);
+                return (
+                  <Row
+                    key={id}
+                    title={
+                      <>
+                        <span>{item?.label ?? id}</span>
+                        <span className="text-muted-foreground tabular-nums">
+                          {formatNumber(read.counts[id])}
+                        </span>
+                      </>
+                    }
+                    meta={
+                      item
+                        ? `Shown as ${item.count.text}${item.since ? ` · ${item.since}` : ""}`
+                        : "Zero, so the section leaves it out"
+                    }
+                  />
+                );
+              })}
+            </Rows>
+          ) : (
+            <p className="text-destructive text-sm">
+              The query failed, so the home page would show no numbers section:{" "}
+              {read.message}
+            </p>
+          )}
+          {read.ok && (
+            <p className="text-muted-foreground mt-3 text-xs">
+              Counted {formatDateTime(read.countedAt)}.
+            </p>
+          )}
+        </PageSection>
 
-      <Section
-        title="Preview"
-        description="Exactly what the home page renders with these counts."
-      >
-        {numbers ? (
-          <div className="overflow-hidden rounded-xl border">
-            <NumbersSection numbers={numbers} />
-          </div>
-        ) : (
-          <Empty>
-            {read.ok
-              ? "Every count is zero, so the home page would leave the section out."
-              : "Nothing to preview until the query works."}
-          </Empty>
-        )}
-      </Section>
+        <PageSection
+          title="Preview"
+          description="Exactly what the home page renders with these counts."
+        >
+          {numbers ? (
+            <div className="overflow-hidden border border-[var(--hc-line)]">
+              <NumbersSection numbers={numbers} />
+            </div>
+          ) : (
+            <Empty>
+              {read.ok
+                ? "Every count is zero, so the home page would leave the section out."
+                : "Nothing to preview until the query works."}
+            </Empty>
+          )}
+        </PageSection>
+      </div>
     </div>
   );
 }

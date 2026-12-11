@@ -1,4 +1,3 @@
-import { Button } from "@repo/design-system/components/ui/button";
 import {
   Table,
   TableBody,
@@ -8,11 +7,19 @@ import {
   TableRow,
 } from "@repo/design-system/components/ui/table";
 import Link from "next/link";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
 import { loadPage } from "@/lib/paging";
+import {
+  ActionsHead,
+  FilterLinks,
+  LIST_TABLE,
+  LIST_WRAP,
+  ListBar,
+  Quiet,
+  RowActions,
+} from "../_components/list";
 import { Pager } from "../_components/pager";
 import { RemoveThemeButton } from "../_components/remove-theme-button";
-import { EmptyRow } from "../_components/stat-card";
 import { formatDate, formatNumber } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
 import { adminMetadata } from "../_lib/metadata";
@@ -39,72 +46,84 @@ export default async function AdminThemesPage({
   );
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="Themes"
         description="Removing a community theme unpublishes it (likes and tags are deleted); the owner's saved theme is kept."
       />
 
-      <div className="flex gap-2">
-        {VIEWS.map((item) => (
-          <Button
-            asChild
-            key={item.value}
-            size="sm"
-            variant={item.value === view ? "secondary" : "ghost"}
-          >
-            <Link href={`/admin/themes?view=${item.value}`}>{item.label}</Link>
-          </Button>
-        ))}
-      </div>
+      <ListBar>
+        <FilterLinks
+          items={VIEWS.map((item) => ({
+            current: item.value === view,
+            href: `/admin/themes?view=${item.value}`,
+            label: item.label,
+          }))}
+          label="Themes to show"
+        />
+      </ListBar>
 
       {themes.length === 0 ? (
-        <EmptyRow>No themes</EmptyRow>
+        <Quiet>No themes</Quiet>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Owner</TableHead>
-              <TableHead className="text-end">Likes</TableHead>
-              <TableHead>Created</TableHead>
-              <TableHead>Published</TableHead>
-              <TableHead />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {themes.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell className="max-w-[220px] truncate font-medium">
-                  {row.name}
-                </TableCell>
-                <TableCell>
-                  <Link
-                    className="hover:underline"
-                    href={`/admin/users/${encodeURIComponent(row.ownerId)}`}
-                  >
-                    {row.ownerEmail}
-                  </Link>
-                </TableCell>
-                <TableCell className="text-end tabular-nums">
-                  {row.communityThemeId
-                    ? formatNumber(row.likeCount ?? 0)
-                    : "—"}
-                </TableCell>
-                <TableCell>{formatDate(row.createdAt)}</TableCell>
-                <TableCell>{formatDate(row.publishedAt)}</TableCell>
-                <TableCell className="text-end">
-                  {row.communityThemeId && (
-                    <RemoveThemeButton
-                      communityThemeId={row.communityThemeId}
-                      name={row.name}
-                    />
-                  )}
-                </TableCell>
+        <div className={LIST_WRAP}>
+          <Table className={LIST_TABLE}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>Owner</TableHead>
+                <TableHead className="text-end">Likes</TableHead>
+                <TableHead>Created</TableHead>
+                <TableHead>Published</TableHead>
+                <ActionsHead />
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {themes.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell
+                    className="max-w-[220px] truncate font-medium"
+                    data-primary=""
+                  >
+                    {row.name}
+                  </TableCell>
+                  <TableCell data-label="Owner">
+                    <Link
+                      className="hover:underline"
+                      href={`/admin/users/${encodeURIComponent(row.ownerId)}`}
+                    >
+                      {row.ownerEmail}
+                    </Link>
+                  </TableCell>
+                  <TableCell
+                    className="text-end tabular-nums"
+                    data-label="Likes"
+                  >
+                    {row.communityThemeId
+                      ? formatNumber(row.likeCount ?? 0)
+                      : "—"}
+                  </TableCell>
+                  <TableCell data-label="Created">
+                    {formatDate(row.createdAt)}
+                  </TableCell>
+                  <TableCell data-label="Published">
+                    {formatDate(row.publishedAt)}
+                  </TableCell>
+                  <TableCell className="qad-actions-col" data-actions="">
+                    {row.communityThemeId && (
+                      <RowActions>
+                        <RemoveThemeButton
+                          communityThemeId={row.communityThemeId}
+                          name={row.name}
+                        />
+                      </RowActions>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
 
       <Pager

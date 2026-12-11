@@ -39,7 +39,7 @@ export function WeekTable({
   const order = weeks.map((_, i) => i).reverse();
   const current = weeks.length - 1;
   return (
-    <Table>
+    <Table className="qad-weeks">
       <TableHeader>
         <TableRow>
           <TableHead>{firstLabel}</TableHead>

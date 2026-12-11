@@ -1,5 +1,5 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
+import { Status } from "../_components/figures";
 import {
   Empty,
   Facts,
@@ -33,17 +33,19 @@ const STATUS_LABEL: Record<ProbeStatus, string> = {
 
 function StatusBadge({ status }: { status: ProbeStatus }) {
   return (
-    <Badge
-      variant={
+    <Status
+      tone={
         status === "error"
-          ? "destructive"
+          ? "bad"
           : status === "ok"
-            ? "secondary"
-            : "outline"
+            ? "ok"
+            : status === "warn"
+              ? "warn"
+              : undefined
       }
     >
       {STATUS_LABEL[status]}
-    </Badge>
+    </Status>
   );
 }
 
@@ -164,17 +166,17 @@ export default async function AdminHealthPage() {
   const configuration = getConfiguration();
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         description="One read-only check per service, cached for 60 seconds. Secret values are never shown."
         title="System health"
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-10 lg:grid-cols-2">
         <Panel id="services" title="Services">
           <Services />
         </Panel>
-        <div className="grid min-w-0 gap-4">
+        <div className="grid min-w-0 gap-10">
           <Panel id="build" title="This deployment">
             <Facts
               items={[
@@ -229,9 +231,9 @@ export default async function AdminHealthPage() {
                 title={
                   <>
                     {item.name}
-                    <Badge variant={item.on ? "secondary" : "outline"}>
+                    <Status tone={item.on ? "ok" : undefined}>
                       {item.on ? "On" : "Off"}
-                    </Badge>
+                    </Status>
                   </>
                 }
               />

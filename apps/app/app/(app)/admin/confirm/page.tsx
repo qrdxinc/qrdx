@@ -1,5 +1,5 @@
 import { consoleReturnPath } from "@repo/next-config/console-zone";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
 import { CONFIRMATION_MINUTES } from "@/lib/account/confirmation";
 import { requireAdmin } from "../_lib/guard";
 import { adminMetadata } from "../_lib/metadata";
@@ -27,8 +27,8 @@ export default async function AdminConfirmPage({
     consoleReturnPath(typeof next === "string" ? next : null) ?? "/admin";
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="Confirm it's you"
         description={`Some admin changes need a passkey, an authenticator code or a backup code from the last ${CONFIRMATION_MINUTES} minutes. Once you've confirmed, you go back to the page you came from.`}
       />
