@@ -12,8 +12,8 @@ import { requestWorkspaceSlug } from "@/lib/scope";
 
 /**
  * The pages list's skeleton: the list's own view (pages-list-view.tsx)
- * from a sample shaped like the docs' Harbor Lane Coffee pages (a menu, a
- * feedback form, an event and a links page, each on a code), in the
+ * from a sample shaped like the docs' Harbor Lane Coffee pages (its menu
+ * and its feedback form, each on a code, as Home's sample counts), in the
  * display this person chose (rows or table, from the same cookie the page
  * reads), drawn as bars by LoadingRegion's skeleton. Its links are this
  * workspace's: a skeleton's links are laid out, and Next prefetches links
@@ -51,10 +51,8 @@ const page = (
 });
 
 const PAGES = [
-  page(1, "menu", "Harbor Lane menu", 412),
-  page(2, "feedback", "How was your visit?", 71),
-  page(3, "event", "Latte art night", 187),
-  page(4, "links", "Harbor Lane Coffee", 96),
+  page(1, "menu", "Harbor Lane menu", 1352),
+  page(2, "feedback", "How was your visit?", 237),
 ];
 
 export default function PagesLoading() {
