@@ -13,7 +13,8 @@ import { RAIL_CARD } from "@/components/community/card-layout";
 import en from "@/messages/en.json";
 
 const server = vi.hoisted(() => ({
-  loadCommunityChunks: vi.fn<(keys: string[]) => Promise<Record<string, ReactNode>>>(),
+  loadCommunityChunks:
+    vi.fn<(keys: string[]) => Promise<Record<string, ReactNode>>>(),
 }));
 vi.mock("@/app/(app)/(home)/community/actions", () => server);
 
@@ -48,7 +49,12 @@ afterEach(async () => {
 
 /** A request the test answers when it chooses. */
 function pending() {
-  let settle: { resolve: (value: Record<string, ReactNode>) => void; reject: (error: Error) => void } | undefined;
+  let settle:
+    | {
+        resolve: (value: Record<string, ReactNode>) => void;
+        reject: (error: Error) => void;
+      }
+    | undefined;
   server.loadCommunityChunks.mockImplementationOnce(
     () =>
       new Promise((resolve, reject) => {

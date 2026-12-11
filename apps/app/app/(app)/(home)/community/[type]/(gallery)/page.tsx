@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { OFFICIAL_FRAME_COLLECTIONS } from "qrdx";
 import { Suspense } from "react";
+import { GALLERY_FRAME } from "@/components/community/browse-geometry";
 import { BrowseLayout } from "@/components/community/browse-layout";
 import {
   GALLERY_GRID,
@@ -14,7 +15,6 @@ import {
   SidebarSection,
   SortMenu,
 } from "@/components/community/browse-sidebar";
-import { GALLERY_FRAME } from "@/components/community/browse-geometry";
 import { CommunityContent } from "@/components/community/community-content";
 import { GallerySkeleton } from "@/components/community/community-skeletons";
 import { cardKey, ItemCard } from "@/components/community/item-card";

@@ -6,13 +6,13 @@ import { ModuleWave } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Brush2 } from "iconsax-reactjs";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import {
   parseAsArrayOf,
   parseAsString,
   parseAsStringLiteral,
   useQueryState,
 } from "nuqs";
-import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Skeleton } from "@/components/clean/skeleton";
 import { BrowseLayout } from "@/components/community/browse-layout";
@@ -75,12 +75,52 @@ const sampleTheme = (
 });
 
 const SAMPLE_THEMES: CommunityTheme[] = [
-  sampleTheme(1, "Classic", "Noor Haddad", 98, ["black and white", "dots"], "#ffffff", "#000000"),
-  sampleTheme(2, "Modern", "Teo Rossi", 91, ["blue", "rounded"], "#f8fafc", "#0f172a"),
-  sampleTheme(3, "Harbor", "Ravi Menon", 84, ["navy", "blue"], "#f0f7fb", "#0c3b5e"),
+  sampleTheme(
+    1,
+    "Classic",
+    "Noor Haddad",
+    98,
+    ["black and white", "dots"],
+    "#ffffff",
+    "#000000",
+  ),
+  sampleTheme(
+    2,
+    "Modern",
+    "Teo Rossi",
+    91,
+    ["blue", "rounded"],
+    "#f8fafc",
+    "#0f172a",
+  ),
+  sampleTheme(
+    3,
+    "Harbor",
+    "Ravi Menon",
+    84,
+    ["navy", "blue"],
+    "#f0f7fb",
+    "#0c3b5e",
+  ),
   sampleTheme(4, "Terracotta", "June Park", 77, ["warm"], "#fbf3ec", "#5a2617"),
-  sampleTheme(5, "Forest walk", "Noor Haddad", 63, ["green", "calm"], "#f2f7f1", "#1f3d2b"),
-  sampleTheme(6, "Night market", "Teo Rossi", 52, ["dark", "neon"], "#111827", "#f59e0b"),
+  sampleTheme(
+    5,
+    "Forest walk",
+    "Noor Haddad",
+    63,
+    ["green", "calm"],
+    "#f2f7f1",
+    "#1f3d2b",
+  ),
+  sampleTheme(
+    6,
+    "Night market",
+    "Teo Rossi",
+    52,
+    ["dark", "neon"],
+    "#111827",
+    "#f59e0b",
+  ),
 ];
 
 export function CommunityThemesContent() {

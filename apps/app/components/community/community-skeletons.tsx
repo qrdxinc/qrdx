@@ -19,8 +19,8 @@ import { useTranslations } from "next-intl";
 import { PageSkeleton } from "@/components/clean/skeleton";
 import { TOP_TITLES } from "@/lib/community/home-sections";
 import { TYPE_LABELS } from "@/lib/community/types";
-import { BrowseLayout } from "./browse-layout";
 import { GALLERY_FRAME } from "./browse-geometry";
+import { BrowseLayout } from "./browse-layout";
 import {
   GALLERY_GRID,
   HowToPublish,
@@ -44,8 +44,8 @@ import {
   REACTION_COUNT,
   TYPE_CHIP,
 } from "./card-layout";
-import { CreatorAvatar, CreatorLine } from "./creator-line";
 import { type CommunityTab, typeOfTab } from "./community-views";
+import { CreatorAvatar, CreatorLine } from "./creator-line";
 import { RowSection } from "./row-section";
 
 /** A card's sample: what its caption says, typical in length. */
@@ -63,10 +63,22 @@ interface SampleItem {
  */
 const SAMPLE_ITEMS: SampleItem[] = [
   { name: "Classic", creator: "Noor Haddad", likes: 30, bookmarks: 20 },
-  { name: "Wi-Fi card", creator: "QRdx", official: true, likes: 0, bookmarks: 0 },
+  {
+    name: "Wi-Fi card",
+    creator: "QRdx",
+    official: true,
+    likes: 0,
+    bookmarks: 0,
+  },
   { name: "Harbor", creator: "Ravi Menon", likes: 28, bookmarks: 18 },
   { name: "Terracotta", creator: "June Park", likes: 27, bookmarks: 17 },
-  { name: "Order at table", creator: "QRdx", official: true, likes: 0, bookmarks: 0 },
+  {
+    name: "Order at table",
+    creator: "QRdx",
+    official: true,
+    likes: 0,
+    bookmarks: 0,
+  },
   { name: "Event tickets", creator: "Teo Rossi", likes: 12, bookmarks: 24 },
 ];
 
@@ -231,7 +243,12 @@ export function OverviewSkeleton() {
   return (
     <PageSkeleton label={label}>
       {rows.map((row) => (
-        <RowSection href={row.href} key={row.title} sub={row.sub} title={row.title}>
+        <RowSection
+          href={row.href}
+          key={row.title}
+          sub={row.sub}
+          title={row.title}
+        >
           <SampleRow count={6} kind={row.kind} />
         </RowSection>
       ))}
@@ -318,7 +335,12 @@ export function GallerySkeleton({ view }: { view: CommunityTab }) {
               sections={[
                 {
                   title: "Period",
-                  rows: [["Today"], ["This week"], ["This month"], ["All time"]],
+                  rows: [
+                    ["Today"],
+                    ["This week"],
+                    ["This month"],
+                    ["All time"],
+                  ],
                   active: 3,
                 },
                 {

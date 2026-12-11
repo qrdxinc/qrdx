@@ -99,8 +99,10 @@ describe("a gallery's skeleton", () => {
 
   it("holds the same cards in every gallery", () => {
     const grid = (view: "frames" | "themes" | "kits") =>
-      withClass(sampleOf(render(<GallerySkeleton view={view} />)), GALLERY_GRID)[0]
-        ?.outerHTML;
+      withClass(
+        sampleOf(render(<GallerySkeleton view={view} />)),
+        GALLERY_GRID,
+      )[0]?.outerHTML;
     expect(grid("themes")).toBe(grid("frames"));
     expect(grid("kits")).toBe(grid("frames"));
   });

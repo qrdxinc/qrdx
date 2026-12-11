@@ -1,6 +1,7 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GALLERY_FRAME } from "@/components/community/browse-geometry";
 import { BrowseLayout } from "@/components/community/browse-layout";
 import {
   GALLERY_GRID,
@@ -8,7 +9,6 @@ import {
   SidebarSection,
 } from "@/components/community/browse-sidebar";
 import { CommunityContent } from "@/components/community/community-content";
-import { GALLERY_FRAME } from "@/components/community/browse-geometry";
 import { cardKey, ItemCard } from "@/components/community/item-card";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
 import type { RankPeriod } from "@/lib/community/home-sections";
