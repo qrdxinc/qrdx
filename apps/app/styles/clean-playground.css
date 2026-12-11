@@ -940,3 +940,18 @@
     flex: 30 1 0px;
   }
 }
+
+/* =================== a season on the canvas (components/seasonal/playground-layer.tsx) =================== */
+
+/* Desktop: the season's style chips start under the content row */
+@media (min-width: 768px) {
+  .qx-pg-root .qx-pg-canvas-col {
+    --season-chips-top: 48px;
+  }
+}
+/* Phones: the chips sit at the top of the stage; the code moves down to clear them and its corner marks */
+@media (max-width: 767px) {
+  .qx-pg-root .qx-pg-stage:has(> [data-season-layer]) .qx-pg-stage-in {
+    padding-top: 52px;
+  }
+}

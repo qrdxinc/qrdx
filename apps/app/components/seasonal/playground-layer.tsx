@@ -131,8 +131,19 @@ function solid(color: ColorConfig | string | undefined, fallback: string) {
   return "color" in color ? color.color : fallback;
 }
 
-/** The preview canvas: the first positioned element down the preview panel. */
-function findCanvas(main: HTMLElement): HTMLElement | null {
+/**
+ * The preview canvas. The playground marks it with `data-season-canvas`
+ * (components/editor.tsx: desktop's canvas column; components/qr-preview-panel.tsx:
+ * the phone's stage, which holds the code); the markup it had before (the
+ * last resizable panel, or the phone's active Preview tab) stays as a
+ * fallback, taking the first positioned element down it. Never a canvas in
+ * an inert copy (the server's snapshot of the editor).
+ */
+export function findCanvas(main: ParentNode): HTMLElement | null {
+  const marked = [
+    ...main.querySelectorAll<HTMLElement>("[data-season-canvas]"),
+  ].find((el) => !el.closest("[inert]"));
+  if (marked) return marked;
   const panel =
     main.querySelector<HTMLElement>(
       '[data-slot="resizable-panel-group"] > [data-slot="resizable-panel"]:last-child',
@@ -156,6 +167,12 @@ function useLayerIn(
   const [layer] = useState(() => document.createElement("div"));
   useLayoutEffect(() => {
     layer.className = className;
+    // Lets the canvas make room for what the layer shows (the playground
+    // moves its code down under the chips on phones).
+    layer.setAttribute(
+      "data-season-layer",
+      where === "first" ? "back" : "front",
+    );
     // The front layer holds buttons (preset chips, characters); only the
     // back one (fog) is purely decorative.
     if (where === "first") layer.setAttribute("aria-hidden", "true");
@@ -229,7 +246,15 @@ function SeasonChips({
   return (
     <div
       ref={chipsRef}
-      className="pointer-events-auto absolute top-2 inset-s-2 flex max-w-[calc(100%-1rem)] items-center gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,black_calc(100%-24px),transparent)] [scrollbar-width:none]"
+      className={`pointer-events-auto absolute inset-s-2 flex items-center gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-24px),transparent)] rtl:[mask-image:linear-gradient(to_left,black_calc(100%-24px),transparent)] [scrollbar-width:none] ${
+        // Halloween's web hangs in the top-end corner: the row stops short of it.
+        season === "halloween"
+          ? "max-w-[calc(100%-3.75rem)]"
+          : "max-w-[calc(100%-1rem)]"
+      }`}
+      // Under whatever the canvas keeps along its top (the playground's
+      // content row sets --season-chips-top).
+      style={{ top: "calc(var(--season-chips-top, 0px) + 0.5rem)" }}
     >
       <span className="flex shrink-0 items-center gap-2 pe-1 ps-1 text-xs text-muted-foreground">
         {/* At 1×: one pixel of art per pixel, beside 12 px text */}
@@ -298,7 +323,10 @@ function CanvasLayers({
       // Full-size wrapper: each thing it actually shows (the code, the
       // empty-state text, the badges), so a character can stand in the gap
       // between them on the canvas's bottom edge.
-      for (const el of child.querySelectorAll("svg, canvas, img, h3, p")) {
+      // `data-season-keep-clear` marks a part the editor keeps for itself.
+      for (const el of child.querySelectorAll(
+        "svg, canvas, img, h3, p, [data-season-keep-clear]",
+      )) {
         rects.push(el.getBoundingClientRect());
       }
     }

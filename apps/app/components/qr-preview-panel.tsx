@@ -40,6 +40,12 @@ interface QRPreviewPanelProps {
    * pane through this (the playground's editor passes it).
    */
   onOpenContent?: () => void;
+  /**
+   * The stage is where the season's chips and corner character go
+   * (components/seasonal/playground-layer.tsx): the phone editor's, whose
+   * canvas is mostly the code. On desktop the canvas column is.
+   */
+  seasonCanvas?: boolean;
 }
 
 const QRCode = lazy(() =>
@@ -93,7 +99,13 @@ function ContentChip({ onOpen }: { onOpen: () => void }) {
   const type = CONTENT_TYPES_METADATA.find((item) => item.type === contentType);
   const shown = value.trim();
   return (
-    <button className="qx-pg-chip" onClick={onOpen} type="button">
+    <button
+      className="qx-pg-chip"
+      // A season's characters keep off it (components/seasonal/playground-layer.tsx)
+      data-season-keep-clear=""
+      onClick={onOpen}
+      type="button"
+    >
       <TypeMark
         className="qx-pg-chip-mark"
         fallbackIcon={getTypeIcon(type?.icon)}
@@ -126,7 +138,7 @@ function ScoreStrip({
   const [result, setResult] = useState<ScanScoreResult | null>(null);
   const filled = result ? Math.round((result.score / 100) * METER_CELLS) : 0;
   return (
-    <div className="qx-pg-score">
+    <div className="qx-pg-score" data-season-keep-clear="">
       <b aria-hidden className="qx-pg-score-n">
         {result ? result.score : "--"}
       </b>
@@ -154,6 +166,7 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
   still,
   sampleSrc,
   onOpenContent,
+  seasonCanvas = false,
 }) => {
   const storedValue = useQREditorStore((state) => state.value);
   const hasContent = storedValue.trim().length > 0;
@@ -177,10 +190,14 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
         </div>
       )}
       {/* The stage: the code, with the parts' editors over it */}
-      <div className="qx-pg-stage" ref={rootRef}>
+      <div
+        className="qx-pg-stage"
+        data-season-canvas={seasonCanvas ? "" : undefined}
+        ref={rootRef}
+      >
         {/* Room round the code for the four-corner mark; the seasonal style
             strip sits over the top edge. */}
-        <div className="relative isolate flex size-full items-center justify-center overflow-hidden px-6 py-5 md:px-14 md:py-12">
+        <div className="qx-pg-stage-in relative isolate flex size-full items-center justify-center overflow-hidden px-6 py-5 md:px-14 md:py-12">
           <ExamplesPreviewContainer className="size-full">
             <AnimatePresence mode="wait">
               <motion.div

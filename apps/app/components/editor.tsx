@@ -161,7 +161,11 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
         <div className="qx-pg-app" data-layout="mobile">
           <ActionBar layout="mobile" />
           <div className="qx-pg-canvas-col">
-            <QRPreviewPanel onOpenContent={openContent} style={styles} />
+            <QRPreviewPanel
+              onOpenContent={openContent}
+              seasonCanvas
+              style={styles}
+            />
             <AIWorkingGlow />
             <TrackQrGenerated />
           </div>
@@ -201,11 +205,14 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
               <ResizablePanel defaultSize={70}>
                 {/* Room for the docked community sheet (25rem), so the
                   canvas stays in view beside it. */}
+                {/* Where a season's chips and corner character go
+                    (components/seasonal/playground-layer.tsx). */}
                 <div
                   className={cn(
                     "qx-pg-canvas-col",
                     communityOpen && "pe-[25rem]",
                   )}
+                  data-season-canvas=""
                 >
                   <QRPreviewPanel onOpenContent={openContent} style={styles} />
                   <AIWorkingGlow />
