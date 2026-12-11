@@ -644,12 +644,14 @@
   background: var(--hc-blue);
 }
 
-/* The account menu's button: the person's face in a 36 px hairline square. */
+/* The account menu's button: the person's face (a circle) in a 36 px hairline circle; its hover fill and focus ring
+   are that circle too (clean.css [data-avatar-frame]). */
 .qa-top .qa-me {
   width: 36px;
   height: 36px;
   padding: 0;
   border: 1px solid var(--hc-line2);
+  border-radius: 9999px;
   background: var(--hc-bg);
 }
 .qa-top .qa-me > * {

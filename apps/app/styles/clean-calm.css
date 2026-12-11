@@ -206,8 +206,9 @@
   border-color: var(--hc-line);
   background: var(--qc-panel);
 }
+/* The account button: a faint circle round the person's face (clean.css [data-avatar-frame]). */
 .qa-calm .qa-top .qa-me {
-  border-color: transparent;
+  border-color: var(--hc-line);
 }
 
 /* =================== the page head and its sections =================== */
