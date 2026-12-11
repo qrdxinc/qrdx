@@ -7,7 +7,7 @@ import {
   qrCode,
   user,
 } from "@repo/database";
-import { and, count, desc, eq, inArray, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, type SQL } from "drizzle-orm";
 import { type AdminFileView, listFilesForPage } from "@/lib/files/admin";
 import type { AbuseReportStatus } from "@/lib/safety/abuse-reasons";
 import { moderatedIds } from "@/lib/safety/holds";
@@ -59,9 +59,12 @@ export async function countOpenAbuseReports(): Promise<number> {
 export async function listAbuseReports({
   status,
   page,
+  oldestFirst = false,
 }: {
   status: AbuseStatusFilter;
   page: number;
+  /** The report that has waited longest first, to work the queue from it. */
+  oldestFirst?: boolean;
 }): Promise<{ reports: AbuseReportRow[]; total: number }> {
   const where: SQL | undefined =
     status === "all" ? undefined : eq(abuseReport.status, status);
@@ -86,7 +89,11 @@ export async function listAbuseReports({
       .leftJoin(qrCode, eq(qrCode.id, abuseReport.qrCodeId))
       .leftJoin(user, eq(user.id, qrCode.userId))
       .where(where)
-      .orderBy(desc(abuseReport.createdAt), desc(abuseReport.id))
+      .orderBy(
+        ...(oldestFirst
+          ? [asc(abuseReport.createdAt), asc(abuseReport.id)]
+          : [desc(abuseReport.createdAt), desc(abuseReport.id)]),
+      )
       .limit(PAGE_SIZE)
       .offset((page - 1) * PAGE_SIZE),
     db.select({ total: count() }).from(abuseReport).where(where),

@@ -40,7 +40,7 @@ export function DailyChart({
           content={(props) => <ChartTooltipContent {...props} />}
           labelFormatter={(value) => formatDay(String(value))}
         />
-        <Bar dataKey="count" fill="var(--color-count)" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="count" fill="var(--color-count)" radius={0} />
       </BarChart>
     </ChartContainer>
   );

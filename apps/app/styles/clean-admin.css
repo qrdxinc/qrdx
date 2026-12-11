@@ -263,6 +263,19 @@
     border-top: 1px solid var(--hc-line);
   }
 }
+/* One or two figures (a page's own few): only as wide as they need. */
+.qad-kpis[data-few="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 340px;
+}
+.qad-kpis[data-few="2"] {
+  max-width: 680px;
+}
+@media (min-width: 1024px) {
+  .qad-kpis[data-few="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 a.qd-kpi {
   outline: none;
   transition: background-color var(--t-colour) ease;

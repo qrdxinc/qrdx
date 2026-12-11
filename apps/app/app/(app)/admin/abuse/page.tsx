@@ -1,17 +1,11 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@repo/design-system/components/ui/card";
 import Link from "next/link";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
 import { loadPage } from "@/lib/paging";
 import { abuseReasonLabel } from "@/lib/safety/abuse-reasons";
 import { isNewAccount } from "@/lib/safety/velocity";
+import { Status } from "../_components/figures";
+import { FilterLinks, ListBar, Quiet } from "../_components/list";
 import { Pager } from "../_components/pager";
-import { EmptyRow } from "../_components/stat-card";
 import { formatDate, formatDateTime } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
 import { adminMetadata } from "../_lib/metadata";
@@ -37,23 +31,23 @@ const isStatus = (value: unknown): value is AbuseStatusFilter =>
   STATUSES.some((item) => item.value === value);
 
 function StatusBadge({ status }: { status: string }) {
-  if (status === "open") return <Badge variant="destructive">Open</Badge>;
-  if (status === "actioned") return <Badge variant="secondary">Actioned</Badge>;
-  return <Badge variant="outline">Dismissed</Badge>;
+  if (status === "open") return <Status tone="bad">Open</Status>;
+  if (status === "actioned") return <Status tone="ok">Actioned</Status>;
+  return <Status>Dismissed</Status>;
 }
 
 function CodeSummary({ code }: { code: NonNullable<AbuseReportRow["code"]> }) {
   return (
     <div className="space-y-1 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono text-xs">/q/{code.slug}</span>
-        {code.kind === "page" && <Badge variant="outline">Page</Badge>}
+        <span className="qad-mono">/q/{code.slug}</span>
+        {code.kind === "page" && <Status tone="blue">Page</Status>}
         {!code.isActive ? (
-          <Badge variant="destructive">Disabled</Badge>
+          <Status tone="bad">Disabled</Status>
         ) : code.archivedAt ? (
-          <Badge variant="outline">Archived</Badge>
+          <Status>Archived</Status>
         ) : (
-          <Badge variant="secondary">Active</Badge>
+          <Status tone="ok">Active</Status>
         )}
       </div>
       {/* Plain text on purpose: the destination may be malicious. */}
@@ -100,28 +94,28 @@ function ReportCard({ report }: { report: AbuseReportRow }) {
   ];
 
   return (
-    <Card className="gap-3 py-4">
-      <CardHeader className="flex flex-col gap-2 px-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge status={report.status} />
-            <span className="font-medium">
-              {abuseReasonLabel(report.reason)}
-            </span>
-            {report.openReportsForCode > 1 && (
-              <Badge variant="outline">
-                {report.openReportsForCode} open reports on this code
-              </Badge>
-            )}
-            {report.code?.moderated && (
-              <Badge variant="outline">Switched off after a review</Badge>
-            )}
-          </div>
-          <p className="text-muted-foreground text-xs">
-            {formatDateTime(report.createdAt)}
-            {report.reporterEmail && ` · from ${report.reporterEmail}`}
-          </p>
+    <li className="qad-report">
+      <div className="space-y-1">
+        <div className="qad-report-head">
+          <StatusBadge status={report.status} />
+          <span className="qad-report-reason">
+            {abuseReasonLabel(report.reason)}
+          </span>
+          {report.openReportsForCode > 1 && (
+            <Status tone="warn">
+              {report.openReportsForCode} open reports on this code
+            </Status>
+          )}
+          {report.code?.moderated && (
+            <Status>Switched off after a review</Status>
+          )}
         </div>
+        <p className="text-muted-foreground text-xs">
+          {formatDateTime(report.createdAt)}
+          {report.reporterEmail && ` · from ${report.reporterEmail}`}
+        </p>
+      </div>
+      <div className="qad-report-acts">
         <ReportActions
           code={
             report.code
@@ -136,8 +130,8 @@ function ReportCard({ report }: { report: AbuseReportRow }) {
           reportId={report.id}
           status={report.status}
         />
-      </CardHeader>
-      <CardContent className="space-y-3 px-4">
+      </div>
+      <div className="qad-report-body">
         {report.code ? (
           <CodeSummary code={report.code} />
         ) : (
@@ -159,12 +153,10 @@ function ReportCard({ report }: { report: AbuseReportRow }) {
           </p>
         )}
         {report.details && (
-          <p className="bg-muted/50 rounded-md p-3 text-sm whitespace-pre-wrap">
-            {report.details}
-          </p>
+          <p className="qad-report-details">{report.details}</p>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </li>
   );
 }
 
@@ -178,52 +170,67 @@ export default async function AdminAbusePage({
   const status: AbuseStatusFilter = isStatus(params.status)
     ? params.status
     : "open";
+  const oldestFirst = params.order === "oldest";
+  const order = oldestFirst ? "oldest" : undefined;
   const [{ reports, total, page }, openCount] = await Promise.all([
     loadPage(parsePage(params.page), (page) =>
-      listAbuseReports({ status, page }),
+      listAbuseReports({ status, page, oldestFirst }),
     ),
     countOpenAbuseReports(),
   ]);
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="Abuse reports"
         description="Reports from the public form and codes held by the automated checks (new accounts with suspicious links). Disabling a code stops it redirecting and the owner cannot turn it back on; blocking a file makes pages show it as unavailable. Every action is written to the audit log."
       />
 
-      <div className="flex flex-wrap gap-2">
-        {STATUSES.map((item) => (
-          <Button
-            asChild
-            key={item.value}
-            size="sm"
-            variant={item.value === status ? "secondary" : "ghost"}
-          >
-            <Link href={`/admin/abuse?status=${item.value}`}>
-              {item.label}
-              {item.value === "open" && openCount > 0 && ` (${openCount})`}
-            </Link>
-          </Button>
-        ))}
-      </div>
+      <ListBar>
+        <FilterLinks
+          items={STATUSES.map((item) => ({
+            current: item.value === status,
+            href: `/admin/abuse?status=${item.value}${order ? `&order=${order}` : ""}`,
+            label: (
+              <>
+                {item.label}
+                {item.value === "open" && openCount > 0 && ` (${openCount})`}
+              </>
+            ),
+          }))}
+          label="Status"
+        />
+        <FilterLinks
+          items={[
+            {
+              current: !oldestFirst,
+              href: `/admin/abuse?status=${status}`,
+              label: "Newest first",
+            },
+            {
+              current: oldestFirst,
+              href: `/admin/abuse?status=${status}&order=oldest`,
+              label: "Oldest first",
+            },
+          ]}
+          label="Order"
+        />
+      </ListBar>
 
       {reports.length === 0 ? (
-        <EmptyRow>
-          {status === "open" ? "No open reports" : "No reports"}
-        </EmptyRow>
+        <Quiet>{status === "open" ? "No open reports" : "No reports"}</Quiet>
       ) : (
-        <div className="space-y-3">
+        <ul className="qad-reports">
           {reports.map((report) => (
             <ReportCard key={report.id} report={report} />
           ))}
-        </div>
+        </ul>
       )}
 
       <Pager
         basePath="/admin/abuse"
         page={page}
-        params={{ status }}
+        params={{ status, order }}
         total={total}
       />
     </div>

@@ -38,6 +38,12 @@ import { recordedSurface } from "@/lib/checkout-surface";
 import { JOB_STORE_PROVIDER } from "@/lib/migrate/server/repo";
 import { offsetOf, PAGE_SIZE } from "@/lib/paging";
 import { type Plan, planForSubscriptionProduct } from "@/lib/plans";
+import type {
+  CodeSortKey,
+  SubscriptionSortKey,
+  UserSortKey,
+} from "./list-orders";
+import type { ListSort, SortDir } from "./list-sort";
 import { dailySeries, daysAgo, startOfUtcDay } from "./series";
 
 // Paging lives in lib/paging (Settings → Affiliate program pages the same way).
@@ -50,6 +56,12 @@ const countSince = (column: PgColumn, since: Date) =>
   sql<number>`count(*) filter (where ${gte(column, since)})`.mapWith(Number);
 
 const escapeLike = (value: string) => value.replace(/[\\%_]/g, "\\$&");
+
+/** A list's sort column in its direction; nulls last either way. */
+const by = (dir: SortDir, column: PgColumn) =>
+  dir === "asc"
+    ? sql`${column} asc nulls last`
+    : sql`${column} desc nulls last`;
 
 // Overview
 
@@ -103,7 +115,22 @@ export async function getOverviewStats() {
 
 // Users
 
-export async function listUsers({ q, page }: { q?: string; page: number }) {
+const USER_COLUMNS: Record<UserSortKey, PgColumn> = {
+  joined: user.createdAt,
+  email: user.email,
+  name: user.name,
+};
+
+export async function listUsers({
+  q,
+  page,
+  sort = { key: "joined", dir: "desc" },
+}: {
+  q?: string;
+  page: number;
+  /** One of USER_SORT's columns (list-orders.ts); joined, newest first, by default. */
+  sort?: ListSort<UserSortKey>;
+}) {
   const term = q?.trim();
   const where = term
     ? or(
@@ -125,8 +152,8 @@ export async function listUsers({ q, page }: { q?: string; page: number }) {
       })
       .from(user)
       .where(where)
-      // The id breaks ties, so rows sharing a timestamp keep one order across pages.
-      .orderBy(desc(user.createdAt), desc(user.id))
+      // The id breaks ties, so rows sharing a value keep one order across pages.
+      .orderBy(by(sort.dir, USER_COLUMNS[sort.key]), desc(user.id))
       .limit(PAGE_SIZE)
       .offset(offsetOf(page)),
     db.select({ total: count() }).from(user).where(where),
@@ -302,12 +329,20 @@ export async function getEstimatedMrr() {
   return Array.from(byCurrency, ([currency, cents]) => ({ currency, cents }));
 }
 
+const SUBSCRIPTION_COLUMNS: Record<SubscriptionSortKey, PgColumn> = {
+  created: subscription.createdAt,
+  periodEnd: subscription.currentPeriodEnd,
+};
+
 export async function listSubscriptions({
   status,
   page,
+  sort = { key: "created", dir: "desc" },
 }: {
   status?: string;
   page: number;
+  /** One of SUBSCRIPTION_SORT's columns; created, newest first, by default. */
+  sort?: ListSort<SubscriptionSortKey>;
 }) {
   const where = status ? eq(subscription.status, status) : undefined;
 
@@ -329,7 +364,10 @@ export async function listSubscriptions({
       .from(subscription)
       .leftJoin(user, eq(user.id, subscription.userId))
       .where(where)
-      .orderBy(desc(subscription.createdAt), desc(subscription.id))
+      .orderBy(
+        by(sort.dir, SUBSCRIPTION_COLUMNS[sort.key]),
+        desc(subscription.id),
+      )
       .limit(PAGE_SIZE)
       .offset(offsetOf(page)),
     db.select({ total: count() }).from(subscription).where(where),
@@ -467,16 +505,24 @@ const codeStatusWhere: Record<AdminCodeStatus, SQL | undefined> = {
   disabled: eq(qrCode.isActive, false),
 };
 
+const CODE_COLUMNS: Record<CodeSortKey, PgColumn> = {
+  created: qrCode.createdAt,
+  scans: qrCode.scanCount,
+};
+
 export async function listDynamicCodes({
   q,
   status,
   kind,
   page,
+  sort = { key: "created", dir: "desc" },
 }: {
   q?: string;
   status: AdminCodeStatus;
   kind?: "redirect" | "page";
   page: number;
+  /** One of CODE_SORT's columns; created, newest first, by default. */
+  sort?: ListSort<CodeSortKey>;
 }) {
   const term = q?.trim();
   const pattern = term ? `%${escapeLike(term)}%` : null;
@@ -521,7 +567,7 @@ export async function listDynamicCodes({
       .innerJoin(user, eq(user.id, qrCode.userId))
       .where(where)
       // Codes made in one batch share created_at: the id keeps their order.
-      .orderBy(desc(qrCode.createdAt), desc(qrCode.id))
+      .orderBy(by(sort.dir, CODE_COLUMNS[sort.key]), desc(qrCode.id))
       .limit(PAGE_SIZE)
       .offset(offsetOf(page)),
     db

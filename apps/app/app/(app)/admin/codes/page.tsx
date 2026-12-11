@@ -1,6 +1,3 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { Button } from "@repo/design-system/components/ui/button";
-import { Input } from "@repo/design-system/components/ui/input";
 import {
   Table,
   TableBody,
@@ -10,13 +7,26 @@ import {
   TableRow,
 } from "@repo/design-system/components/ui/table";
 import Link from "next/link";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
 import { loadPage } from "@/lib/paging";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
+import { Status } from "../_components/figures";
+import {
+  ActionsHead,
+  FilterLinks,
+  LIST_TABLE,
+  LIST_WRAP,
+  ListBar,
+  ListSearchFields,
+  Quiet,
+  RowActions,
+  SortHead,
+} from "../_components/list";
 import { Pager } from "../_components/pager";
-import { EmptyRow } from "../_components/stat-card";
 import { formatDate, formatNumber } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
+import { CODE_SORT, type CodeSortKey } from "../_lib/list-orders";
+import { type ListSort, listHref, parseSort, sortParams } from "../_lib/list-sort";
 import { adminMetadata } from "../_lib/metadata";
 import {
   type AdminCodeStatus,
@@ -32,6 +42,14 @@ const STATUSES: { value: AdminCodeStatus; label: string }[] = [
   { value: "active", label: "Active" },
   { value: "archived", label: "Archived" },
   { value: "disabled", label: "Disabled" },
+];
+
+// ?kind= was only ever set by a link (the overview's hosted pages); these
+// let it be set and cleared here too.
+const KINDS: { value: "redirect" | "page" | undefined; label: string }[] = [
+  { value: undefined, label: "All kinds" },
+  { value: "redirect", label: "Redirect codes" },
+  { value: "page", label: "Hosted pages" },
 ];
 
 const isStatus = (value: unknown): value is AdminCodeStatus =>
@@ -52,14 +70,24 @@ export default async function AdminCodesPage({
     params.kind === "page" || params.kind === "redirect"
       ? params.kind
       : undefined;
+  const sort = parseSort(params, CODE_SORT, "created");
+  const order = sortParams(sort, CODE_SORT, "created");
   const { codes, total, page } = await loadPage(
     parsePage(params.page),
-    (page) => listDynamicCodes({ q, status, kind, page }),
+    (page) => listDynamicCodes({ q, status, kind, page, sort }),
   );
+  const shownStatus = status === "all" ? undefined : status;
+  const hrefFor = (next: ListSort<CodeSortKey>) =>
+    listHref("/admin/codes", {
+      status: shownStatus,
+      kind,
+      q,
+      ...sortParams(next, CODE_SORT, "created"),
+    });
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="QR Codes"
         description={
           kind === "page"
@@ -68,128 +96,152 @@ export default async function AdminCodesPage({
         }
       />
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
-          {STATUSES.map((item) => (
-            <Button
-              asChild
-              key={item.value}
-              size="sm"
-              variant={item.value === status ? "secondary" : "ghost"}
-            >
-              <Link
-                href={`/admin/codes?${new URLSearchParams({
-                  status: item.value,
-                  ...(q && { q }),
-                  ...(kind && { kind }),
-                })}`}
-              >
-                {item.label}
-              </Link>
-            </Button>
-          ))}
-        </div>
-        <form action="/admin/codes" className="flex gap-2" method="get">
-          <input name="status" type="hidden" value={status} />
-          {kind && <input name="kind" type="hidden" value={kind} />}
-          <Input
-            aria-label="Search codes"
-            className="max-w-sm"
-            defaultValue={q}
-            name="q"
-            placeholder="Slug, destination, title, owner email or id"
-            type="search"
-          />
-          <Button type="submit" variant="outline">
-            Search
-          </Button>
-        </form>
-      </div>
+      <ListBar
+        search={
+          <form
+            action="/admin/codes"
+            className="qad-listbar-search"
+            method="get"
+          >
+            <ListSearchFields
+              keep={{ status, kind, ...order }}
+              label="Search codes"
+              placeholder="Slug, destination, title, owner email or id"
+              value={q}
+            />
+          </form>
+        }
+      >
+        <FilterLinks
+          items={STATUSES.map((item) => ({
+            current: item.value === status,
+            href: `/admin/codes?${new URLSearchParams({
+              status: item.value,
+              ...(q && { q }),
+              ...(kind && { kind }),
+              ...order,
+            })}`,
+            label: item.label,
+          }))}
+          label="Status"
+        />
+        <FilterLinks
+          items={KINDS.map((item) => ({
+            current: item.value === kind,
+            href: listHref("/admin/codes", {
+              status: shownStatus,
+              kind: item.value,
+              q,
+              ...order,
+            }),
+            key: item.label,
+            label: item.label,
+          }))}
+          label="Kind"
+        />
+      </ListBar>
 
       {codes.length === 0 ? (
-        <EmptyRow>No QR codes found</EmptyRow>
+        <Quiet>No QR codes found</Quiet>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Short link</TableHead>
-              <TableHead>Destination</TableHead>
-              <TableHead>Owner</TableHead>
-              <TableHead className="text-end">Scans</TableHead>
-              <TableHead>Created</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {codes.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell className="font-mono text-xs">
-                  {row.kind === "page" ? "/p/" : "/q/"}
-                  {row.slug}
-                  {row.title && (
-                    <span className="text-muted-foreground block max-w-[180px] truncate font-sans">
-                      {row.title}
-                    </span>
-                  )}
-                </TableCell>
-                <TableCell className="max-w-[280px]">
-                  {/* Plain text on purpose: the destination may be malicious. */}
-                  <span
-                    className="block truncate text-xs"
-                    title={row.destinationUrl}
-                  >
-                    {row.destinationUrl}
-                  </span>
-                </TableCell>
-                <TableCell>
-                  <Link
-                    className="hover:underline"
-                    href={`/admin/users/${encodeURIComponent(row.ownerId)}`}
-                  >
-                    {row.ownerEmail}
-                  </Link>
-                  {row.organizationId && (
-                    <span className="text-muted-foreground block text-xs">
-                      Team code
-                    </span>
-                  )}
-                </TableCell>
-                <TableCell className="text-end tabular-nums">
-                  {formatNumber(row.scanCount)}
-                </TableCell>
-                <TableCell>{formatDate(row.createdAt)}</TableCell>
-                <TableCell>
-                  {!row.isActive ? (
-                    <Badge variant="destructive">Disabled</Badge>
-                  ) : row.pausedAt ? (
-                    <Badge variant="outline">Paused</Badge>
-                  ) : row.archivedAt ? (
-                    <Badge variant="outline">Archived</Badge>
-                  ) : (
-                    <Badge variant="secondary">Active</Badge>
-                  )}
-                </TableCell>
-                <TableCell className="text-end">
-                  <CodeStatusButton
-                    codeId={row.id}
-                    isActive={row.isActive}
-                    slug={row.slug}
-                  />
-                </TableCell>
+        <div className={LIST_WRAP}>
+          <Table className={LIST_TABLE}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Short link</TableHead>
+                <TableHead>Destination</TableHead>
+                <TableHead>Owner</TableHead>
+                <SortHead
+                  className="text-end"
+                  column="scans"
+                  hrefFor={hrefFor}
+                  keys={CODE_SORT}
+                  label="Scans"
+                  sort={sort}
+                />
+                <SortHead
+                  column="created"
+                  hrefFor={hrefFor}
+                  keys={CODE_SORT}
+                  label="Created"
+                  sort={sort}
+                />
+                <TableHead>Status</TableHead>
+                <ActionsHead />
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {codes.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell className="qad-mono" data-primary="">
+                    {row.kind === "page" ? "/p/" : "/q/"}
+                    {row.slug}
+                    {row.title && (
+                      <span className="qad-sub max-w-[180px] font-sans">
+                        {row.title}
+                      </span>
+                    )}
+                  </TableCell>
+                  <TableCell className="max-w-[280px]" data-label="Destination">
+                    {/* Plain text on purpose: the destination may be malicious. */}
+                    <span
+                      className="block truncate text-xs"
+                      title={row.destinationUrl}
+                    >
+                      {row.destinationUrl}
+                    </span>
+                  </TableCell>
+                  <TableCell data-label="Owner">
+                    <Link
+                      className="hover:underline"
+                      href={`/admin/users/${encodeURIComponent(row.ownerId)}`}
+                    >
+                      {row.ownerEmail}
+                    </Link>
+                    {row.organizationId && (
+                      <span className="qad-sub">Team code</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="text-end tabular-nums" data-label="Scans">
+                    {formatNumber(row.scanCount)}
+                  </TableCell>
+                  <TableCell data-label="Created">
+                    {formatDate(row.createdAt)}
+                  </TableCell>
+                  <TableCell data-label="Status">
+                    {!row.isActive ? (
+                      <Status tone="bad">Disabled</Status>
+                    ) : row.pausedAt ? (
+                      <Status tone="warn">Paused</Status>
+                    ) : row.archivedAt ? (
+                      <Status>Archived</Status>
+                    ) : (
+                      <Status tone="ok">Active</Status>
+                    )}
+                  </TableCell>
+                  <TableCell className="qad-actions-col" data-actions="">
+                    <RowActions>
+                      <CodeStatusButton
+                        codeId={row.id}
+                        isActive={row.isActive}
+                        slug={row.slug}
+                      />
+                    </RowActions>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
 
       <Pager
         basePath="/admin/codes"
         page={page}
-        params={{ q, kind, status: status === "all" ? undefined : status }}
+        params={{ q, kind, status: shownStatus, ...order }}
         total={total}
       />
-      <p className="text-muted-foreground text-xs">
+      <p className="qd-note">
         Short links resolve at {SHORT_LINK_BASE}/q/&lt;slug&gt;.
       </p>
     </div>

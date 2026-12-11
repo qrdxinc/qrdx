@@ -1,4 +1,3 @@
-import { Button } from "@repo/design-system/components/ui/button";
 import {
   Table,
   TableBody,
@@ -8,7 +7,7 @@ import {
   TableRow,
 } from "@repo/design-system/components/ui/table";
 import Link from "next/link";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
 import { RemoveItemButton } from "@/components/community/remove-item-button";
 import { itemsForReview } from "@/lib/community/queries";
 import {
@@ -20,8 +19,16 @@ import {
   typeFromSegment,
 } from "@/lib/community/types";
 import { loadPage, offsetOf } from "@/lib/paging";
+import {
+  ActionsHead,
+  FilterLinks,
+  LIST_TABLE,
+  LIST_WRAP,
+  ListBar,
+  Quiet,
+  RowActions,
+} from "../_components/list";
 import { Pager } from "../_components/pager";
-import { EmptyRow } from "../_components/stat-card";
 import { formatDate, formatNumber } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
 import { adminMetadata } from "../_lib/metadata";
@@ -57,37 +64,31 @@ export default async function AdminCommunityPage({
   ];
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="Community"
         description="Members' items, newest first. They go live once the automatic checks pass; remove anything that breaks the rules. Copies people made stay theirs (CC0)."
       />
 
-      <div className="flex flex-wrap gap-2">
-        {views.map((view) => (
-          <Button
-            asChild
-            key={view.label}
-            size="sm"
-            variant={view.type === (type ?? null) ? "secondary" : "ghost"}
-          >
-            <Link
-              href={
-                view.type
-                  ? `/admin/community?type=${TYPE_SEGMENTS[view.type]}`
-                  : "/admin/community"
-              }
-            >
-              {view.label}
-            </Link>
-          </Button>
-        ))}
-      </div>
+      <ListBar>
+        <FilterLinks
+          items={views.map((view) => ({
+            current: view.type === (type ?? null),
+            href: view.type
+              ? `/admin/community?type=${TYPE_SEGMENTS[view.type]}`
+              : "/admin/community",
+            key: view.label,
+            label: view.label,
+          }))}
+          label="Type"
+        />
+      </ListBar>
 
       {rows.length === 0 ? (
-        <EmptyRow>Nothing to review</EmptyRow>
+        <Quiet>Nothing to review</Quiet>
       ) : (
-        <Table>
+        <div className={LIST_WRAP}>
+        <Table className={LIST_TABLE}>
           <TableHeader>
             <TableRow>
               <TableHead>Name</TableHead>
@@ -95,13 +96,13 @@ export default async function AdminCommunityPage({
               <TableHead>Creator</TableHead>
               <TableHead className="text-end">Uses</TableHead>
               <TableHead>Published</TableHead>
-              <TableHead />
+              <ActionsHead />
             </TableRow>
           </TableHeader>
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row.id}>
-                <TableCell className="max-w-[240px]">
+                <TableCell className="max-w-[240px]" data-primary="">
                   <Link
                     className="block truncate font-medium hover:underline"
                     href={itemPath(row.type, row.slug)}
@@ -109,13 +110,11 @@ export default async function AdminCommunityPage({
                     {row.name}
                   </Link>
                   {row.description && (
-                    <p className="text-muted-foreground truncate text-xs">
-                      {row.description}
-                    </p>
+                    <span className="qad-sub">{row.description}</span>
                   )}
                 </TableCell>
-                <TableCell>{TYPE_LABELS[row.type].one}</TableCell>
-                <TableCell>
+                <TableCell data-label="Type">{TYPE_LABELS[row.type].one}</TableCell>
+                <TableCell data-label="Creator">
                   {row.createdBy ? (
                     <Link
                       className="hover:underline"
@@ -129,21 +128,24 @@ export default async function AdminCommunityPage({
                     row.displayName
                   )}
                 </TableCell>
-                <TableCell className="text-end tabular-nums">
+                <TableCell className="text-end tabular-nums" data-label="Uses">
                   {formatNumber(row.useCount)}
                 </TableCell>
-                <TableCell>{formatDate(row.publishedAt)}</TableCell>
-                <TableCell className="text-end">
-                  <RemoveItemButton
-                    afterRemove="refresh"
-                    itemId={row.id}
-                    name={row.name}
-                  />
+                <TableCell data-label="Published">{formatDate(row.publishedAt)}</TableCell>
+                <TableCell className="qad-actions-col" data-actions="">
+                  <RowActions>
+                    <RemoveItemButton
+                      afterRemove="refresh"
+                      itemId={row.id}
+                      name={row.name}
+                    />
+                  </RowActions>
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
+        </div>
       )}
 
       <Pager

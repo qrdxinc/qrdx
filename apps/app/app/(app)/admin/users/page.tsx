@@ -1,6 +1,3 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
-import { Button } from "@repo/design-system/components/ui/button";
-import { Input } from "@repo/design-system/components/ui/input";
 import {
   Table,
   TableBody,
@@ -10,12 +7,22 @@ import {
   TableRow,
 } from "@repo/design-system/components/ui/table";
 import Link from "next/link";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { PageHeader } from "@/components/app-shell/page-header";
 import { loadPage } from "@/lib/paging";
+import { Status } from "../_components/figures";
+import {
+  LIST_TABLE,
+  LIST_WRAP,
+  ListBar,
+  ListSearchFields,
+  Quiet,
+  SortHead,
+} from "../_components/list";
 import { Pager } from "../_components/pager";
-import { EmptyRow } from "../_components/stat-card";
 import { formatDate, formatNumber } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
+import { USER_SORT, type UserSortKey } from "../_lib/list-orders";
+import { type ListSort, listHref, parseSort, sortParams } from "../_lib/list-sort";
 import { adminMetadata } from "../_lib/metadata";
 import { listUsers, parsePage } from "../_lib/queries";
 
@@ -29,89 +36,125 @@ export default async function AdminUsersPage({
   await requireAdmin();
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q.slice(0, 200) : undefined;
+  const sort = parseSort(params, USER_SORT, "joined");
+  const order = sortParams(sort, USER_SORT, "joined");
   const { users, total, page } = await loadPage(
     parsePage(params.page),
-    (page) => listUsers({ q, page }),
+    (page) => listUsers({ q, page, sort }),
   );
+  const hrefFor = (next: ListSort<UserSortKey>) =>
+    listHref("/admin/users", { q, ...sortParams(next, USER_SORT, "joined") });
 
   return (
-    <div className="space-y-4">
-      <SettingsHeader
+    <div>
+      <PageHeader
         title="Users"
         description="Search by email, name or id. Open a user for everything about their account and the support actions."
       />
 
-      <form action="/admin/users" className="flex gap-2" method="get">
-        <Input
-          aria-label="Search users"
-          className="max-w-sm"
-          defaultValue={q}
-          name="q"
-          placeholder="Email, name or user id"
-          type="search"
-        />
-        <Button type="submit" variant="outline">
-          Search
-        </Button>
-      </form>
+      <ListBar
+        search={
+          <form
+            action="/admin/users"
+            className="qad-listbar-search"
+            method="get"
+          >
+            <ListSearchFields
+              keep={order}
+              label="Search users"
+              placeholder="Email, name or user id"
+              value={q}
+            />
+          </form>
+        }
+      />
 
       {users.length === 0 ? (
-        <EmptyRow>No users found</EmptyRow>
+        <Quiet>No users found</Quiet>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Email</TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Joined</TableHead>
-              <TableHead>Plan</TableHead>
-              <TableHead className="text-end">AI uses</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {users.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell>
-                  <Link
-                    className="font-medium hover:underline"
-                    href={`/admin/users/${encodeURIComponent(row.id)}`}
-                  >
-                    {row.email}
-                  </Link>
-                </TableCell>
-                <TableCell className="max-w-[180px] truncate">
-                  {row.name}
-                </TableCell>
-                <TableCell>{formatDate(row.createdAt)}</TableCell>
-                <TableCell>
-                  {row.plan !== "free" ? (
-                    <Badge className="capitalize">{row.plan}</Badge>
-                  ) : row.subscriptionStatus ? (
-                    <Badge variant="outline">{row.subscriptionStatus}</Badge>
-                  ) : (
-                    <span className="text-muted-foreground">Free</span>
-                  )}
-                </TableCell>
-                <TableCell className="text-end tabular-nums">
-                  {formatNumber(row.aiUsageCount)}
-                </TableCell>
-                <TableCell>{row.role ?? "user"}</TableCell>
-                <TableCell>
-                  {row.banned ? (
-                    <Badge variant="destructive">Banned</Badge>
-                  ) : (
-                    <span className="text-muted-foreground">Active</span>
-                  )}
-                </TableCell>
+        <div className={LIST_WRAP}>
+          <Table className={LIST_TABLE}>
+            <TableHeader>
+              <TableRow>
+                <SortHead
+                  column="email"
+                  hrefFor={hrefFor}
+                  keys={USER_SORT}
+                  label="Email"
+                  sort={sort}
+                />
+                <SortHead
+                  column="name"
+                  hrefFor={hrefFor}
+                  keys={USER_SORT}
+                  label="Name"
+                  sort={sort}
+                />
+                <SortHead
+                  column="joined"
+                  hrefFor={hrefFor}
+                  keys={USER_SORT}
+                  label="Joined"
+                  sort={sort}
+                />
+                <TableHead>Plan</TableHead>
+                <TableHead className="text-end">AI uses</TableHead>
+                <TableHead>Role</TableHead>
+                <TableHead>Status</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {users.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell data-primary="">
+                    <Link
+                      className="qad-link"
+                      href={`/admin/users/${encodeURIComponent(row.id)}`}
+                    >
+                      {row.email}
+                    </Link>
+                  </TableCell>
+                  <TableCell className="max-w-[180px] truncate" data-label="Name">
+                    {row.name}
+                  </TableCell>
+                  <TableCell data-label="Joined">
+                    {formatDate(row.createdAt)}
+                  </TableCell>
+                  <TableCell data-label="Plan">
+                    {row.plan !== "free" ? (
+                      <Status tone="blue">
+                        <span className="capitalize">{row.plan}</span>
+                      </Status>
+                    ) : row.subscriptionStatus ? (
+                      <Status>{row.subscriptionStatus}</Status>
+                    ) : (
+                      <span className="text-muted-foreground">Free</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="text-end tabular-nums" data-label="AI uses">
+                    {formatNumber(row.aiUsageCount)}
+                  </TableCell>
+                  <TableCell data-label="Role">{row.role ?? "user"}</TableCell>
+                  <TableCell data-label="Status">
+                    {row.banned ? (
+                      <Status tone="bad">Banned</Status>
+                    ) : (
+                      <span className="text-muted-foreground">Active</span>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
 
-      <Pager basePath="/admin/users" page={page} params={{ q }} total={total} />
+      <Pager
+        basePath="/admin/users"
+        page={page}
+        params={{ q, ...order }}
+        total={total}
+      />
     </div>
   );
 }
