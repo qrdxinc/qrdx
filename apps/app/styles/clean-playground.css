@@ -1252,21 +1252,16 @@ html.dark .qx-pg-root {
   flex-direction: column;
   min-height: 0;
 }
-/* Download's block, the size of the blue cell it stands for */
+/* Download's block, the size of the blue button it stands for */
 .qx-pg-root .qx-pg-dl-sk {
   display: block;
   flex-shrink: 0;
-  width: 168px;
-  height: var(--pg-bar);
+  width: 148px;
+  height: 40px;
 }
 .qx-pg-root .qx-pg-bottom .qx-pg-dl-sk {
   width: auto;
-  height: 56px;
-}
-@media (min-width: 768px) and (max-width: 1179px) {
-  .qx-pg-root .qx-pg-top .qx-pg-dl-sk {
-    width: 140px;
-  }
+  height: 44px;
 }
 /* The first HTML and the skeleton split the body as the live editor's resizable panels open: inspector 30, canvas 70 */
 @media (min-width: 768px) {
