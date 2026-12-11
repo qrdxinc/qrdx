@@ -10,7 +10,7 @@ import { Checkbox } from "@repo/design-system/components/ui/checkbox";
 import { cn } from "@repo/design-system/lib/utils";
 import { ArrowRight, Chart, Element2 } from "iconsax-reactjs";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { setQrCodesFavorite } from "@/actions/bulk-codes";
 import {
   LIST_ROW_FOCUS,
@@ -49,7 +49,8 @@ export function FavoriteButton({ code }: { code: QrCodeListItem }) {
     <button
       aria-label={label}
       aria-pressed={code.isFavorite}
-      className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm p-0.5 outline-none focus-visible:ring-2 disabled:opacity-50"
+      className="qc-star text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm p-0.5 outline-none focus-visible:ring-2 disabled:opacity-50"
+      data-on={code.isFavorite || undefined}
       disabled={isPending}
       onClick={() =>
         run(() =>
@@ -93,6 +94,12 @@ export function DestinationIcon({
   const t = useTranslations("app.dashboard.codes.codesCards");
   const host = code.kind === "page" ? null : iconHost(code.destinationUrl);
   const [failed, setFailed] = useState(false);
+  // The letter shows until the icon has arrived, so a slow or missing icon
+  // never leaves an empty white tile.
+  const [loaded, setLoaded] = useState(false);
+  const shown = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
+  }, []);
   const tile = cn(
     "bg-background text-muted-foreground grid size-8 shrink-0 place-items-center overflow-hidden border text-xs font-medium uppercase",
     className,
@@ -104,22 +111,32 @@ export function DestinationIcon({
       </span>
     );
   }
+  const letter = (host ?? displayUrl(code.destinationUrl)).replace(
+    /^www\./,
+    "",
+  )[0];
   if (!host || failed) {
     return (
       <span aria-hidden className={tile}>
-        {(host ?? displayUrl(code.destinationUrl)).replace(/^www\./, "")[0]}
+        {letter}
       </span>
     );
   }
   return (
-    <span aria-hidden className={cn(tile, "bg-white dark:bg-white")}>
+    <span
+      aria-hidden
+      className={cn(tile, "relative", loaded && "bg-white dark:bg-white")}
+    >
+      {!loaded && letter}
       <img
         alt=""
-        className="size-4"
+        className={cn("size-4", !loaded && "absolute opacity-0")}
         decoding="async"
         height={16}
         loading="lazy"
         onError={() => setFailed(true)}
+        onLoad={() => setLoaded(true)}
+        ref={shown}
         referrerPolicy="no-referrer"
         src={`https://${host}/favicon.ico`}
         width={16}
@@ -149,7 +166,8 @@ export function ScansPill({
         label,
         recent: formatNumber(recent, locale),
       })}
-      className="hover:bg-(--qa-hov) focus-visible:ring-ring/50 inline-flex h-7 shrink-0 items-center gap-1.5 border border-(--hc-line2) px-2.5 text-xs font-medium tabular-nums outline-none transition-colors focus-visible:ring-[3px]"
+      // styles/clean-calm.css .qc-scans: the row's key figure, no box.
+      className="qc-scans focus-visible:ring-ring/50 inline-flex h-7 shrink-0 items-center gap-1.5 px-2 tabular-nums outline-none transition-colors focus-visible:ring-[3px]"
       href={href}
       title={t("scansWithTheLast7")}
     >
@@ -160,7 +178,7 @@ export function ScansPill({
       </span>
       {recent > 0 && (
         // Phones show the count alone, so the short link keeps its room.
-        <span className="text-muted-foreground inline-flex items-center gap-1 border-s ps-1.5 max-sm:hidden">
+        <span className="text-muted-foreground inline-flex items-center gap-1 ps-1 max-sm:hidden">
           <Sparkline height={14} values={values} width={32} />
           {t("sevenDaysShort")}
         </span>
@@ -195,8 +213,10 @@ export function CodesCards({
   return (
     <ul
       aria-label={t("codes")}
-      // styles/clean-app.css .qa-codes: ruled rows in one hairline box.
+      // styles/clean-calm.css .qa-codes: one panel of rows; the checkboxes
+      // show on hover, and on every row once something is selected.
       className="qa-codes divide-y overflow-hidden border"
+      data-selecting={selection.count > 0 || undefined}
     >
       {codes.map((code) => {
         const href = inWorkspace(`/codes/${encodeURIComponent(code.id)}`);
@@ -238,17 +258,15 @@ export function CodesCards({
           >
             <Checkbox
               aria-label={t("selectTitle", { title })}
-              className="max-sm:hidden"
+              className="qc-check max-sm:hidden"
               {...selection.checkboxProps(code.id)}
             />
             {/* The code in its saved design, so a list of codes looks like one. */}
             <CodeQr
-              className="bg-background size-12 shrink-0 border p-1"
+              className="size-11 shrink-0 p-0.5"
               style={code.style}
               value={code.shortLink}
             />
-            {/* Phones keep the room for the short link; the code beside it already says which row this is. */}
-            <DestinationIcon className="max-sm:hidden" code={code} />
 
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 items-center gap-1.5">
@@ -283,7 +301,7 @@ export function CodesCards({
                         {displayUrl(code.shortLink)}
                       </span>
                       <CopyButton
-                        className="size-6"
+                        className="qc-copy size-6"
                         successMessage={{ title: t("shortLinkCopied") }}
                         textToCopy={code.shortLink}
                       />
@@ -302,6 +320,9 @@ export function CodesCards({
                         aria-label={t("opens")}
                         className="size-3 shrink-0 rtl:-scale-x-100"
                       />
+                      {/* What it opens at a glance: the site's icon or the
+                          hosted page's mark, small, beside its address. */}
+                      <DestinationIcon className="qc-dest" code={code} />
                       <span className="truncate">
                         {code.kind === "page"
                           ? t("hostedPage")

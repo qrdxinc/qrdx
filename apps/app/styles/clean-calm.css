@@ -175,10 +175,11 @@
   border: 0;
   background: var(--hc-blue);
 }
-.qa-calm .qa-split > button {
+/* (0,4,0): as strong as the kit's 40 px button rule, and later. */
+.qa-calm .qa-top .qa-split > [data-slot] {
   height: 100%;
   border: 0;
-  background: transparent;
+  background: var(--hc-blue);
   color: #fff;
   font-family: var(--hc-sans);
   font-size: 13.5px;
@@ -187,18 +188,18 @@
   text-transform: none;
   box-shadow: none;
 }
-.qa-calm .qa-split > button + button {
+.qa-calm .qa-top .qa-split > [data-slot] + [data-slot] {
   border-inline-start: 1px solid rgb(255 255 255 / 0.22);
 }
 @media (hover: hover) and (pointer: fine) {
   .qa-calm .qa-split:hover {
     border-color: transparent;
   }
-  .qa-calm .qa-split > button:hover {
+  .qa-calm .qa-top .qa-split > [data-slot]:hover {
     background: var(--hc-blue-h);
   }
 }
-.qa-calm .qa-split > button:active {
+.qa-calm .qa-top .qa-split > [data-slot]:active {
   transform: scale(0.97);
 }
 .qa-calm .qa-search {
@@ -245,7 +246,7 @@
 
 /* @media (prefers-reduced-motion: reduce): the presses above are transforms the kit already stills. */
 @media (prefers-reduced-motion: reduce) {
-  .qa-calm .qa-split > button:active {
+  .qa-calm .qa-top .qa-split > [data-slot]:active {
     transform: none;
   }
 }
@@ -430,4 +431,89 @@
   .qc-use:hover {
     color: var(--hc-ink);
   }
+}
+
+/* =================== the codes list =================== */
+
+/* One panel of rows, divided by the faint line; the selected row on the selection grey. */
+.qa-calm .qa-codes {
+  border-color: var(--qc-panel-line);
+  background: var(--qc-panel);
+}
+.qa-calm .qa-codes > li {
+  min-height: 68px;
+  border-color: var(--qc-div);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-calm .qa-codes > li:not([aria-selected="true"]):hover {
+    background: var(--qc-hov);
+  }
+}
+
+/* Bulk selection appears when used: a row's checkbox shows on hover or focus, and every row's once one is ticked.
+   Touch screens keep them (no hover to find them by). */
+.qa-calm .qc-check,
+.qa-calm .qc-star,
+.qa-calm .qc-copy {
+  transition: opacity var(--t-colour) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-calm .qa-codes:not([data-selecting]) > li:not(:hover, :focus-within) .qc-check,
+  .qa-calm .qa-codes > li:not(:hover, :focus-within) .qc-star:not([data-on]),
+  .qa-calm .qa-codes > li:not(:hover, :focus-within) .qc-copy {
+    opacity: 0;
+  }
+}
+
+/* What a code opens: a 16 px mark beside its address, not a tile of its own. */
+.qa-calm .qa-codes .qc-dest {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  font-size: 10px;
+}
+.qa-calm .qa-codes .qc-dest > :is(img, svg) {
+  width: 12px;
+  height: 12px;
+}
+
+/* Scans: the row's key figure at its end, in the body face, no box; the 7-day line beside it, muted. */
+.qa-calm .qc-scans {
+  font: 500 13.5px / 1 var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qa-calm .qc-scans > svg {
+  color: var(--hc-dim);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-calm .qc-scans:hover {
+    background: var(--qc-hov);
+  }
+}
+
+/* The toolbar: search leads; Filter, Display (and Empty trash) as quiet 32 px buttons, a hairline only on hover. */
+.qa-calm .qc-bar [data-slot="input"] {
+  height: 36px;
+}
+:is(.qa-calm, :root:has(.qa-calm))
+  .qc-bar
+  :is([data-slot="button"], [data-slot$="-trigger"])[data-variant="outline"] {
+  height: 36px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--hc-mute);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qa-calm, :root:has(.qa-calm))
+    .qc-bar
+    :is([data-slot="button"], [data-slot$="-trigger"])[data-variant="outline"]:hover {
+    border-color: var(--hc-line2);
+    color: var(--hc-ink);
+  }
+}
+:is(.qa-calm, :root:has(.qa-calm))
+  .qc-bar
+  :is([data-slot="button"], [data-slot$="-trigger"])[data-variant="outline"][data-state="open"] {
+  border-color: var(--hc-line2);
+  color: var(--hc-ink);
 }

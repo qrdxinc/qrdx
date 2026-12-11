@@ -36,12 +36,10 @@ import {
   type FolderRow,
   flattenFolderTree,
 } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
-import type { CodeUsage } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { useCan } from "@/components/workspace-provider";
 import { DeleteFolderDialog, FolderNameDialog } from "./folder-dialogs";
 import { formatNumber } from "./format";
 import { ImportDialog } from "./import-dialog";
-import { NewCodeButton } from "./usage";
 
 type NameMode =
   | { type: "create"; parent: FolderRow | null }
@@ -52,14 +50,12 @@ export function CodesHeader({
   filters,
   folders,
   total,
-  usage,
 }: {
   basePath: string;
   filters: CodesFilters;
   folders: FolderRow[];
   /** Codes matching the filters */
   total: number;
-  usage: CodeUsage;
 }) {
   const locale = useLocale();
   const t = useTranslations("app.dashboard.codes.codesHeader");
@@ -209,14 +205,15 @@ export function CodesHeader({
       </div>
 
       {canWrite && (
+        // New code is the top bar's blue button (create-menu.tsx); the list
+        // keeps the imports in its quiet "…" menu.
         <div className="flex shrink-0 items-center gap-2">
-          <NewCodeButton usage={usage} />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 aria-label={t("moreCodeActions")}
                 size="icon"
-                variant="outline"
+                variant="ghost"
               >
                 <More aria-hidden />
               </Button>
