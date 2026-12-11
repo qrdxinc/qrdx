@@ -10,6 +10,7 @@ import { CTASection } from "@/components/sections/cta-section";
 import { FooterSection } from "@/components/sections/footer-section";
 import { Navbar } from "@/components/sections/navbar";
 import { organizationSchema } from "@/lib/seo-schema";
+import { PublicMotion } from "./public-motion";
 
 /**
  * The frame every public page sits in, in the clean look the marketing site
@@ -44,7 +45,7 @@ export function MarketingShell({
     <div
       className={cn(
         cleanFonts,
-        "qx-clean relative flex w-full flex-1 flex-col overflow-x-clip [counter-reset:qsec]",
+        "qx-clean qx-public relative flex w-full flex-1 flex-col overflow-x-clip [counter-reset:qsec]",
       )}
     >
       <JsonLd data={organizationSchema} />
@@ -55,6 +56,7 @@ export function MarketingShell({
       <FooterSection />
       {/* Last: the characters are buttons, after the page in tab order. */}
       <SeasonCharacters />
+      <PublicMotion />
     </div>
   );
 }

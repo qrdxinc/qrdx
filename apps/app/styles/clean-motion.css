@@ -1,0 +1,212 @@
+/*
+ * The public pages' motion (components/sections/public-motion.tsx and the
+ * story parts in components/fx: use-story, type-text, qr-reveal), under
+ * .qx-clean. Only transform, opacity, filter, clip-path and SVG attributes
+ * move; nothing in the page's flow changes size. Hover answers only under a
+ * fine pointer. Reduced motion: every part shows its still, finished state.
+ */
+
+.qx-clean {
+  /* a pop that overshoots a little, as a spring would (450 ms) */
+  --qx-pop: linear(
+    0,
+    0.22 8%,
+    0.6 18%,
+    0.88 28%,
+    1.02 38%,
+    1.04 46%,
+    1.03 56%,
+    1.005 72%,
+    1
+  );
+  --qx-sweep: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- reveal: a row's blocks rise into place once (set from JS, only below the fold) ---------- */
+.qx-clean [data-rv] {
+  transition:
+    opacity 400ms ease-out,
+    transform 400ms var(--ease-out);
+  transition-delay: var(--rv-d, 0ms);
+}
+.qx-clean [data-rv="0"] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.qx-clean [data-rv="1"] {
+  opacity: 1;
+  transform: none;
+}
+/* a heading in such a row: word by word out of a light blur; the heading itself doesn't rise */
+.qx-clean h2[data-words][data-rv],
+.qx-clean [data-rv] > h2[data-words] {
+  opacity: 1;
+  transform: none;
+}
+.qx-clean [data-words] .qx-w {
+  display: inline-block;
+  animation: qx-word 300ms var(--ease-out) both;
+  animation-delay: calc(var(--rv-d, 0ms) + var(--w-d, 0ms));
+}
+@keyframes qx-word {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- the header: clear at the very top, glass with a firmer line once the page scrolls ---------- */
+.qx-public .hc-top::before {
+  transition: opacity var(--t-state) ease;
+}
+.qx-public .hc-top {
+  transition: border-color var(--t-state) ease;
+}
+.qx-public .hc-top[data-top]::before {
+  opacity: 0;
+}
+.qx-public .hc-top:not([data-top]) {
+  border-bottom-color: var(--hc-line2);
+}
+
+/* ---------- the main buttons: a soft light that follows a fine pointer ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .qx-public .hc-b.pri {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .qx-public .hc-b.pri::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      120px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.28),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity var(--t-state) ease;
+    pointer-events: none;
+  }
+  .qx-public .hc-b.pri:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- typing (components/fx/type-text.tsx): the whole text holds the space ---------- */
+.qx-clean .qx-type-box {
+  display: inline-grid;
+}
+.qx-clean .qx-type-ghost,
+.qx-clean .qx-type-live {
+  grid-area: 1 / 1;
+}
+.qx-clean .qx-type-ghost {
+  visibility: hidden;
+}
+.qx-clean .qx-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.05em;
+  margin-inline-start: 1px;
+  vertical-align: -0.15em;
+  background: var(--hc-blue);
+  opacity: 0;
+}
+.qx-clean .qx-type[data-state="typing"] .qx-caret,
+.qx-clean .qx-type[data-state="empty"] .qx-caret {
+  opacity: 1;
+  animation: qx-caret 1s steps(1, end) infinite;
+}
+@keyframes qx-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- a code drawing in (components/fx/qr-reveal.tsx) ---------- */
+.qx-clean .qx-reveal[data-state="hidden"] {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* ---------- a story's small parts ---------- */
+/* a swap: the old part out, the new one in, out of a light blur (300 ms) */
+.qx-clean .qx-swap {
+  transition:
+    opacity 300ms ease-out,
+    filter 300ms ease-out,
+    transform 300ms var(--ease-out);
+}
+.qx-clean .qx-swap[data-on="false"] {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(4px);
+}
+/* a pop: a chip or a tick arriving with a little overshoot */
+.qx-clean .qx-pop {
+  transition:
+    opacity 200ms ease-out,
+    transform 450ms var(--qx-pop);
+}
+.qx-clean .qx-pop[data-on="false"] {
+  opacity: 0;
+  transform: scale(0.86);
+}
+/* a moving status line: a light passes across the words while it works */
+.qx-clean .qx-shimmer[data-on="true"] {
+  background: linear-gradient(
+      90deg,
+      var(--hc-mute) 0%,
+      var(--hc-mute) 40%,
+      var(--hc-ink) 50%,
+      var(--hc-mute) 60%,
+      var(--hc-mute) 100%
+    )
+    0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: qx-shimmer 1.2s linear infinite;
+}
+@keyframes qx-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+/* a picture resolving over another along the diagonal */
+.qx-clean .qx-diag {
+  clip-path: polygon(0 0, 200% 0, 0 200%);
+}
+.qx-clean .qx-diag[data-on="false"] {
+  clip-path: polygon(0 0, 0 0, 0 0);
+}
+.qx-clean .qx-diag[data-on="true"][data-move] {
+  transition: clip-path 900ms var(--qx-sweep);
+}
+[dir="rtl"] .qx-clean .qx-diag {
+  clip-path: polygon(100% 0, -100% 0, 100% 200%);
+}
+[dir="rtl"] .qx-clean .qx-diag[data-on="false"] {
+  clip-path: polygon(100% 0, 100% 0, 100% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean [data-rv],
+  .qx-clean [data-words] .qx-w,
+  .qx-clean .qx-swap,
+  .qx-clean .qx-pop,
+  .qx-clean .qx-diag {
+    transition: none;
+    animation: none;
+  }
+  .qx-clean .qx-shimmer[data-on="true"],
+  .qx-clean .qx-type .qx-caret {
+    animation: none;
+  }
+}
