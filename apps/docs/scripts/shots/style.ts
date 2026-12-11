@@ -1,14 +1,16 @@
-// The two looks every docs picture gets, applied here and never by hand:
+// The two looks every docs picture gets, applied here and never by hand, in
+// the clean look of the docs (styles/clean-docs.css):
 //
-// - "window": the captured region, corners rounded, on a quiet neutral
-//   backdrop with generous padding and one soft shadow.
-// - "focus": the dialog or control the step is about stays crisp while the
-//   rest of the capture is softly blurred and dimmed behind it; then the
-//   window treatment around that.
+// - "window": the captured region, square, inside a hairline, on the quiet
+//   grey of the docs' picture frame (.dx-frame, --hc-bg2) with generous
+//   padding. No shadow.
+// - "focus": the dialog or control the step is about stays crisp, inside a
+//   hairline, while the rest of the capture is softly blurred and dimmed
+//   behind it; then the window treatment around that.
 //
 // Captures come in at 2x (a 1440 px viewport is a 2880 px PNG). Output is
 // WebP between 1600 and 2000 px wide. No device chrome, no arrows, no
-// gradients, no text burned in.
+// gradients, no shadows, no text burned in.
 import sharp, { type Sharp } from "sharp";
 import type { Box, Theme } from "./types";
 
@@ -20,13 +22,15 @@ const TARGET_WIDTH = 1800;
 const MIN_WIDTH = 1600;
 const MAX_WIDTH = 2000;
 
-const BACKDROP: Record<Theme, string> = { light: "#eef0f3", dark: "#111318" };
-/** A hairline around the captured surface so a white page edge reads as an edge. */
-const EDGE: Record<Theme, { r: number; g: number; b: number; alpha: number }> =
-  {
-    light: { r: 0, g: 0, b: 0, alpha: 0.1 },
-    dark: { r: 255, g: 255, b: 255, alpha: 0.12 },
-  };
+/** The docs' picture frame grey (clean.css --hc-bg2, light and dark). */
+const BACKDROP: Record<Theme, string> = { light: "#fafafa", dark: "#0f0f11" };
+/**
+ * The hairline round the captured surface (--hc-line2), so a white page edge
+ * reads as an edge. 2 CSS px at capture scale: the picture is shown at about
+ * half its width, where it draws as one.
+ */
+const EDGE: Record<Theme, string> = { light: "#d4d4d8", dark: "#2e2e33" };
+const EDGE_WIDTH = 2 * SCALE;
 
 export interface Styled {
   webp: Buffer;
@@ -40,16 +44,52 @@ function roundedMask(width: number, height: number, radius: number): Buffer {
   );
 }
 
-function edgeSvg(
-  width: number,
-  height: number,
-  radius: number,
+/**
+ * A surface (PNG) inside its hairline: the line is drawn outside it, so no
+ * pixel of the capture is covered. Square, or with the element's own corner
+ * radius (a capture of a rounded control).
+ */
+async function edged(
+  surface: Buffer,
   theme: Theme,
-): Buffer {
-  const { r, g, b, alpha } = EDGE[theme];
-  return Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${radius}" ry="${radius}" fill="none" stroke="rgba(${r},${g},${b},${alpha})" stroke-width="1"/></svg>`,
-  );
+  radius = 0,
+): Promise<{ png: Buffer; width: number; height: number }> {
+  const { width, height } = await sharp(surface).metadata();
+  if (!(width && height)) throw new Error("edged: surface has no size");
+  const inner =
+    radius > 0
+      ? await sharp(surface)
+          .composite([
+            { input: roundedMask(width, height, radius), blend: "dest-in" },
+          ])
+          .png()
+          .toBuffer()
+      : surface;
+  const outer = {
+    width: width + 2 * EDGE_WIDTH,
+    height: height + 2 * EDGE_WIDTH,
+  };
+  const outerRadius = radius > 0 ? radius + EDGE_WIDTH : 0;
+  const png = await sharp({
+    create: {
+      ...outer,
+      channels: 4,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    },
+  })
+    .composite([
+      {
+        input: Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${outer.width}" height="${outer.height}"><rect width="${outer.width}" height="${outer.height}" rx="${outerRadius}" ry="${outerRadius}" fill="${EDGE[theme]}"/></svg>`,
+        ),
+        left: 0,
+        top: 0,
+      },
+      { input: inner, left: EDGE_WIDTH, top: EDGE_WIDTH },
+    ])
+    .png()
+    .toBuffer();
+  return { png, ...outer };
 }
 
 /** Clamps a 2x pixel box to the image. */
@@ -94,57 +134,17 @@ export const scaled = (box: Box): Box => ({
 });
 
 /**
- * The window look around a surface (a PNG region): rounded corners, hairline
- * edge, shadow, padding, backdrop; then scaled to the target width.
+ * The window look around a surface (a PNG region): hairline edge, padding,
+ * the frame's grey; then scaled to the target width.
  */
 async function frame(surface: Sharp, theme: Theme): Promise<Styled> {
-  const { width, height } = await surface.metadata();
-  if (!(width && height)) throw new Error("frame: surface has no size");
+  const edgedSurface = await edged(await surface.png().toBuffer(), theme);
+  const { width, height } = edgedSurface;
 
-  const radius = 12 * SCALE;
   // Generous padding; a narrow capture (a phone, one card) gets more at the
   // sides, so every picture is at least TARGET_WIDTH wide without upscaling.
   const padY = 56 * SCALE;
   const padX = Math.max(padY, Math.ceil((TARGET_WIDTH - width) / 2));
-  const rounded = await surface
-    .clone()
-    .composite([
-      { input: roundedMask(width, height, radius), blend: "dest-in" },
-      { input: edgeSvg(width, height, radius, theme), blend: "over" },
-    ])
-    .png()
-    .toBuffer();
-
-  // One soft shadow, offset a little downwards.
-  const blur = 22 * SCALE;
-  const shadow = await sharp({
-    create: {
-      width,
-      height,
-      channels: 4,
-      background: { r: 0, g: 0, b: 0, alpha: theme === "light" ? 0.22 : 0.55 },
-    },
-  })
-    .composite([
-      { input: roundedMask(width, height, radius), blend: "dest-in" },
-    ])
-    .png()
-    .toBuffer();
-  const shadowLayer = await sharp({
-    create: {
-      width: width + padX * 2,
-      height: height + padY * 2,
-      channels: 4,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    },
-  })
-    .composite([{ input: shadow, left: padX, top: padY + 10 * SCALE }])
-    .png()
-    .toBuffer();
-  const blurredShadow = await sharp(shadowLayer)
-    .blur(blur / 2)
-    .png()
-    .toBuffer();
 
   const composed = sharp({
     create: {
@@ -153,10 +153,7 @@ async function frame(surface: Sharp, theme: Theme): Promise<Styled> {
       channels: 3,
       background: BACKDROP[theme],
     },
-  }).composite([
-    { input: blurredShadow, left: 0, top: 0 },
-    { input: rounded, left: padX, top: padY },
-  ]);
+  }).composite([{ input: edgedSurface.png, left: padX, top: padY }]);
 
   const total = width + padX * 2;
   const outWidth = Math.min(
@@ -231,69 +228,35 @@ export async function focusLook(
     .png()
     .toBuffer();
 
-  // The crisp surface, with a soft shadow of its own so it sits above the blur.
-  // Its corners follow the element's own radius, so nothing of the page
-  // behind shows in them.
-  const radius = Math.round(focus.radius ?? 10 * SCALE);
+  // The crisp surface inside its hairline, square, or following the
+  // element's own corner radius, so nothing of the page behind shows in its
+  // corners. No shadow: the blur and the line set it apart.
+  const radius = Math.round(focus.radius ?? 0);
   const crispPng = await sharp(png)
     .extract(extractRegion(crisp))
-    .composite([
-      {
-        input: roundedMask(crisp.width, crisp.height, radius),
-        blend: "dest-in",
-      },
-      {
-        input: edgeSvg(crisp.width, crisp.height, radius, theme),
-        blend: "over",
-      },
-    ])
     .png()
     .toBuffer();
-  const halo = await sharp({
-    create: {
-      width: region.width,
-      height: region.height,
-      channels: 4,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    },
-  })
-    .composite([
-      {
-        input: await sharp({
-          create: {
-            width: crisp.width,
-            height: crisp.height,
-            channels: 4,
-            background: {
-              r: 0,
-              g: 0,
-              b: 0,
-              alpha: theme === "light" ? 0.2 : 0.5,
-            },
-          },
-        })
-          .composite([
-            {
-              input: roundedMask(crisp.width, crisp.height, radius),
-              blend: "dest-in",
-            },
-          ])
-          .png()
-          .toBuffer(),
-        left: crisp.x - region.x,
-        top: crisp.y - region.y + 6 * SCALE,
-      },
-    ])
-    .png()
-    .toBuffer();
-  const blurredHalo = await sharp(halo)
-    .blur(10 * SCALE)
-    .png()
-    .toBuffer();
+  const crispEdged = await edged(crispPng, theme, radius);
 
-  const surface = sharp(backdrop).composite([
-    { input: blurredHalo, left: 0, top: 0 },
-    { input: crispPng, left: crisp.x - region.x, top: crisp.y - region.y },
+  // The blurred region grows by the line's width on every side, so the
+  // element's hairline fits even where the element touches the capture's
+  // edge.
+  const grown = await sharp(backdrop)
+    .extend({
+      top: EDGE_WIDTH,
+      bottom: EDGE_WIDTH,
+      left: EDGE_WIDTH,
+      right: EDGE_WIDTH,
+      background: BACKDROP[theme],
+    })
+    .png()
+    .toBuffer();
+  const surface = sharp(grown).composite([
+    {
+      input: crispEdged.png,
+      left: crisp.x - region.x,
+      top: crisp.y - region.y,
+    },
   ]);
   return frame(sharp(await surface.png().toBuffer()), theme);
 }

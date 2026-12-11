@@ -107,7 +107,7 @@ export interface JobBase {
 export interface ShotJob extends JobBase {
   kind: "shot";
   /**
-   * "window": the captured region on a quiet backdrop with a soft shadow.
+   * "window": the captured region inside a hairline on the frame's grey.
    * "focus": the element named by `focus` stays crisp while the rest of the
    * captured region is softly blurred and dimmed behind it.
    */

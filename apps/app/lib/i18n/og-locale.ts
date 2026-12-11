@@ -5,12 +5,13 @@ import {
 } from "@repo/i18n/config";
 
 /**
- * Languages whose script the Open Graph cards' font can't draw. The cards
- * use Geist (packages/design-system/og/fonts), which has Latin and Cyrillic
- * only, so these keep the English card instead of rows of empty boxes:
+ * Languages whose script the Open Graph cards' fonts can't draw. The cards
+ * use the Funnel faces and Fragment Mono, with Geist for the letters they
+ * lack (packages/design-system/og/fonts): Latin and Cyrillic only, so these
+ * keep the English card instead of rows of empty boxes:
  * Japanese, Korean and Chinese (kana, Hangul, Han), Hindi (Devanagari),
  * Arabic, Hebrew and Thai. tests/i18n/og-locale.test.ts checks the others'
- * card text stays in scripts Geist has.
+ * card text stays in those scripts.
  */
 export const OG_ENGLISH_LOCALES: ReadonlySet<Locale> = new Set<Locale>([
   "ja",
