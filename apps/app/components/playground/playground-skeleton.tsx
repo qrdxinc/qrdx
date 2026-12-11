@@ -59,12 +59,18 @@ function TopBar({ phone }: { phone: boolean }) {
     return (
       <div className="qx-pg-topwrap">
         <div className="qx-pg-top" data-layout="mobile">
-          <Cell />
+          {/* The menu: the design system's own icon button, not a cell */}
+          <span>
+            <span className="grid size-9 place-items-center">
+              <Block className="size-[18px]" />
+            </span>
+          </span>
           {brand}
           <div className="qx-pg-top-end">
             <Cell />
             <Cell />
             <Cell />
+            <Cell icon={false} label={nav("userProfileDropdown.signIn")} />
           </div>
         </div>
       </div>
@@ -88,8 +94,8 @@ function TopBar({ phone }: { phone: boolean }) {
             </div>
           </div>
         </div>
+        {/* Get Pro joins after the plan check; the first paint has none */}
         <div className="qx-pg-top-end">
-          <Cell label={nav("getProCta.getPro")} />
           <Cell icon={false} label={nav("userProfileDropdown.signIn")} />
         </div>
         <Block className="qx-pg-dl-sk" />
@@ -156,7 +162,8 @@ function Rail({ row }: { row: boolean }) {
 /**
  * The Content pane as it opens (components/editor/control-sections/
  * content-controls.tsx): the type and Change, the link's field and its
- * hint, static or dynamic, then Next.
+ * hint, static or dynamic, then Next. Heights the clean look sets in
+ * pixels (the field, the type row, Next) are pixels here too.
  */
 function Inspector() {
   const panel = useTranslations("editor.qrControlPanel");
@@ -173,8 +180,8 @@ function Inspector() {
       <div className="qx-pg-ibd">
         <div className="space-y-6 p-4">
           <div className="space-y-5">
-            <div className="-mx-2 flex h-14 items-center gap-3 px-2">
-              <Block className="size-9 shrink-0" />
+            <div className="-mx-2 flex h-[56px] items-center gap-3 px-2">
+              <Block className="size-[36px] shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] leading-4">
                   {type("qrCodeType")}
@@ -185,24 +192,30 @@ function Inspector() {
               </span>
               <span className="text-xs">{type("change")}</span>
             </div>
-            <div className="space-y-3">
-              <span className="block text-sm font-medium">
-                {url("websiteAddress")}
-              </span>
-              <Block className="block h-10 w-full" />
-              <span className="block text-xs">
-                {url("pasteAnyLinkSocialAnd")}
-              </span>
-              <span className="grid grid-cols-2 gap-2 pt-1">
-                <Block className="block h-[58px]" />
-                <Block className="block h-[58px]" />
-              </span>
-              <span className="block text-xs">{dynamic("signedOutNote")}</span>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <span className="flex min-h-7 items-center text-sm font-medium">
+                  {url("websiteAddress")}
+                </span>
+                <Block className="block h-[40px] w-full" />
+                <span className="block text-xs">
+                  {url("pasteAnyLinkSocialAnd")}
+                </span>
+              </div>
+              <div className="space-y-3">
+                <span className="grid grid-cols-2 gap-2">
+                  <Block className="block h-[58px]" />
+                  <Block className="block h-[58px]" />
+                </span>
+                <span className="block text-xs">
+                  {dynamic("signedOutNote")}
+                </span>
+              </div>
             </div>
           </div>
         </div>
         <div className="border-t px-4 py-4">
-          <span className="flex h-10 items-center gap-2.5 border px-3.5">
+          <span className="flex h-[40px] items-center gap-2.5 border px-3.5">
             <Block className="size-5 shrink-0" />
             <span className="truncate text-sm">
               {next("fineTuneColorsDotsAnd")}
@@ -222,7 +235,7 @@ function Canvas() {
     <div className="qx-pg-canvas">
       <div className="qx-pg-ctop">
         <span className="qx-pg-chip">
-          <Block className="qx-pg-chip-mark size-7" />
+          <Block className="qx-pg-chip-mark size-[28px]" />
           <span className="qx-pg-chip-type">URL</span>
           <span className="qx-pg-chip-value">{t("sample")}</span>
         </span>
