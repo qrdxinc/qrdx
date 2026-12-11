@@ -20,8 +20,9 @@
 // E2E_SESSION_COOKIE (the `better-auth.session_token=…` pair) works instead of
 // E2E_COOKIE_FILE. E2E_BASE_URL defaults to http://localhost:3000;
 // E2E_SUITES=codes,oauth runs a subset. E2E_DEV_LOG=<the dev server's log>
-// lets the oauth suite answer "Confirm it's you" (asked once the session is
-// over 10 minutes old) with the code the dev server logs instead of emailing.
+// lets the oauth and webhooks suites answer "Confirm it's you" (asked once the
+// session is over 10 minutes old) with the code the dev server logs instead of
+// emailing; the account must confirm by email (no passkey or authenticator).
 // Skips (exit 0) without a cookie, a server or Chrome. Everything it creates
 // is named "E2E …" and removed again.
 // Elements are found by role, label or text only.
@@ -1563,6 +1564,9 @@ async function testWebhooks(page: Page) {
           exact: true,
           dialog: true,
         });
+        // Adding a webhook asks "Confirm it's you" once the sign-in is over
+        // 10 minutes old, which a full run reaches by this suite.
+        await confirmIfAsked(page);
         await waitText(page, "endpoint added");
         await click(page, {
           role: "button",
