@@ -3,7 +3,7 @@ import type { FeatureId } from "@repo/availability";
 /**
  * The ways in the sign-in panel offers, as this deployment can run them
  * (@repo/availability: googleSignIn, githubSignIn, emailSignIn, sso).
- * Client-safe. Passkeys keep their own check (passkey-sign-in.tsx): they
+ * Client-safe. Passkeys keep their own check (sign-in-panel.tsx): they
  * need an account first, so they never make a panel without these usable.
  */
 export interface SignInOptions {

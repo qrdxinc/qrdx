@@ -7,6 +7,8 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@repo/design-system/components/ui/dialog";
+import { cleanFonts } from "@repo/design-system/lib/clean-fonts";
+import { cn } from "@repo/design-system/lib/utils";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { AuthDialogMode } from "@/lib/analytics/auth-prompt";
@@ -28,7 +30,11 @@ interface AuthDialogProps {
   callbackURL?: string;
 }
 
-/** Sign-in over the current page. The /sign-in page renders the same panel. */
+/**
+ * Sign-in over the current page. The /sign-in page renders the same panel;
+ * both wear the clean look (styles/clean-account.css): here in a hairline
+ * box, in the app's theme, light or dark.
+ */
 export function AuthDialog({
   open,
   onOpenChange,
@@ -54,17 +60,21 @@ export function AuthDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {trigger}
-      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-sm">
-        <SignInPanel
-          callbackURL={getCallbackUrl}
-          Description={DialogDescription}
-          mode={initialMode}
-          notice={reason ? reasonLine(reason, t) : undefined}
-          onSignedIn={onSignedIn ?? (() => onOpenChange(false))}
-          redirectTo={redirectTo}
-          shown={open}
-          Title={DialogTitle}
-        />
+      <DialogContent
+        className={cn(cleanFonts, "qx-clean qx-acct-dialog gap-0 p-0")}
+      >
+        <div className="qx-acct-box">
+          <SignInPanel
+            callbackURL={getCallbackUrl}
+            Description={DialogDescription}
+            mode={initialMode}
+            notice={reason ? reasonLine(reason, t) : undefined}
+            onSignedIn={onSignedIn ?? (() => onOpenChange(false))}
+            redirectTo={redirectTo}
+            shown={open}
+            Title={DialogTitle}
+          />
+        </div>
       </DialogContent>
     </Dialog>
   );

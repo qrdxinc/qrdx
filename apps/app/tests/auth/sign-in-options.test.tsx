@@ -168,7 +168,9 @@ describe("the sign-in page", () => {
 
   it("(c) with email codes only, shows the email form alone", () => {
     const html = render({ ...NOTHING, email: true });
-    expect(html).toContain(emailForm.emailMeACode);
+    // Passkeys count as offered without a provider, so the email step says
+    // Continue: an account's passkey can follow the email.
+    expect(html).toContain(`>${emailForm.continue}<`);
     expect(html).not.toContain(`>${panel.github}<`);
     expect(html).not.toContain(`>${panel.google}<`);
     expect(html).not.toContain(`>${panel.or}<`);
@@ -186,7 +188,7 @@ describe("the sign-in page", () => {
       `>${panel.google}<`,
       `>${panel.github}<`,
       `>${panel.or}<`,
-      emailForm.emailMeACode,
+      `>${emailForm.continue}<`,
       panel.newToQrdxGoogleGithub,
     ]) {
       expect(html, text).toContain(text);

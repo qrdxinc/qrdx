@@ -50,6 +50,8 @@ import {
   passkeyPolicy,
   SERVER_ONLY_PASSKEY_PATHS,
 } from "./passkey";
+import { passkeyForEmail } from "./passkey-for-email";
+import { PASSKEY_FOR_EMAIL_PATH } from "./passkey-for-email-rules";
 import { passkeyRelyingParty } from "./passkey-rp";
 import { userPlanLimits, workspacePlanLimits } from "./plan";
 import { noteSignUpState, recordNewUser } from "./referral";
@@ -447,6 +449,9 @@ export const auth = betterAuth({
     // ./passkey.ts.
     passkey(passkeyOptions(passkeyRelyingParty(appUrls))),
     passkeyPolicy(),
+    // Sign-in asks for the address first; its account's passkey comes after
+    // it (./passkey-for-email.ts).
+    passkeyForEmail(passkeyRelyingParty(appUrls)),
     // Linking, unlinking and workspace changes over HTTP need "Confirm it's you" (./confirm-gate.ts).
     confirmGate(),
     // Workspaces that require two-step verification, over HTTP (./workspace-two-factor.ts).
@@ -515,9 +520,13 @@ export const auth = betterAuth({
       // the IdP's POST); it checks no codes, only signed cookies, and a
       // whole office signs in from one address, so it's as loose as the ACS.
       [CHALLENGE_CONTINUE_PATH]: { window: 60, max: 120 },
-      // Passkeys: the sign-in panel's button asks for a challenge, and each
-      // sign-in verifies once.
+      // Passkeys: a challenge (the plugin's own, now only "Confirm it's
+      // you" and API callers), and each sign-in verifies once.
       [PASSKEY_SIGN_IN_OPTIONS_PATH]: { window: 60, max: 20 },
+      // Whether an address's account has a passkey, asked once per email
+      // step: limited like asking for an email code, since it tells about
+      // an address too (./passkey-for-email.ts).
+      [PASSKEY_FOR_EMAIL_PATH]: { window: 60, max: 3 },
       [PASSKEY_SIGN_IN_PATH]: { window: 60, max: 10 },
       // Starting an SSO sign-in, and the IdP's return (licensed servers
       // only). Per IP, and a whole company can sit behind one office address

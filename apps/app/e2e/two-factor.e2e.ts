@@ -13,15 +13,16 @@
 //              a pending challenge and returns to `next`; without one it says
 //              to sign in again
 //   passkey    a second account with a passkey (Chrome's virtual
-//              authenticator): its prompt opens on its own after the email
-//              code; the authenticator code and backup code still work from
-//              "Use another method" links; the last method is remembered; a
-//              browser that won't open the prompt gets a button; an assertion
-//              without user verification is refused; "Don't ask again" works
-//              for a passkey; /sign-in/two-factor too; and "Continue with
-//              passkey", last on /sign-in, signs in on its own. (Google and
-//              GitHub can't sign in locally; their callbacks end on the same
-//              /sign-in/two-factor page.)
+//              authenticator): after "Try another way" and the email code,
+//              its prompt opens on its own; the authenticator code and
+//              backup code still work from "Use another method" links; the
+//              last method is remembered; a browser that won't open the
+//              prompt gets a button; an assertion without user verification
+//              is refused; "Don't ask again" works for a passkey;
+//              /sign-in/two-factor too; and on /sign-in no passkey shows
+//              before the email, after which it signs in on its own. (Google
+//              and GitHub can't sign in locally; their callbacks end on the
+//              same /sign-in/two-factor page.)
 //   plain      someone without 2FA is never asked
 //   manage     changing the email, new backup codes and turning it off ask
 //              "Confirm it's you" (an authenticator or backup code, never an
@@ -281,20 +282,29 @@ async function clickButton(page: Page, name: string) {
   if (!ok) throw new Error(`No button "${name}"`);
 }
 
-/** A button inside the open dialog (the page behind can have the same name). */
+/**
+ * A button inside the open dialog (the page behind can have the same name),
+ * once it's there and enabled.
+ */
 async function clickInDialog(page: Page, name: string) {
-  const ok = await page.evaluate((n: string) => {
-    const dialog = document.querySelector(
-      '[role="dialog"], [role="alertdialog"]',
-    );
-    const button = [...(dialog?.querySelectorAll("button") ?? [])].find(
-      (b) => b.textContent?.trim() === n,
-    );
-    if (!button) return false;
-    window.__e2e.click(button);
-    return true;
-  }, name);
-  if (!ok) throw new Error(`No dialog button "${name}"`);
+  await page
+    .waitFor(
+      (n: string) => {
+        const dialog = document.querySelector(
+          '[role="dialog"], [role="alertdialog"]',
+        );
+        const button = [...(dialog?.querySelectorAll("button") ?? [])].find(
+          (b) => b.textContent?.trim() === n && !b.disabled,
+        );
+        if (!button) return false;
+        window.__e2e.click(button);
+        return true;
+      },
+      { args: [name] as never[] },
+    )
+    .catch(() => {
+      throw new Error(`No dialog button "${name}"`);
+    });
 }
 
 async function fill(page: Page, label: string, value: string) {
@@ -466,14 +476,35 @@ async function rejectCookies(page: Page) {
   });
 }
 
-/** /sign-in → email → code. Returns once the code was entered. */
+/**
+ * /sign-in → email → code. Returns once the code was entered. An account
+ * with a passkey is asked for it after the email: this goes through "Try
+ * another way" to the code instead (the prompt held meanwhile, then left as
+ * the caller had it), so the second step after the code is what's tested.
+ */
 async function emailCodeStep(page: Page, email: string, next = "/dashboard") {
   await page.goto(`${BASE_URL}/sign-in?next=${encodeURIComponent(next)}`);
-  await waitForText(page, "Email me a code");
+  await page.waitFor(() => Boolean(window.__e2e.byLabel("Email address")));
   await rejectCookies(page);
   const since = logSize();
   await fill(page, "Email address", email);
-  await clickButton(page, "Email me a code");
+  if (authenticator) await setPresence(page, authenticator.id, false);
+  await clickButton(page, "Continue");
+  const step = (await page.waitFor(() =>
+    window.__e2e.byLabel("Sign-in code")
+      ? "code"
+      : window.__e2e.byRole("button", "Try another way")
+        ? "passkey"
+        : "",
+  )) as string;
+  if (step === "passkey") {
+    await clickButton(page, "Try another way");
+    await waitForText(page, "Choose how to sign in");
+    await clickButton(page, "Email me a code");
+  }
+  if (authenticator) {
+    await setPresence(page, authenticator.id, !authenticator.held);
+  }
   const [, code] = await waitForLogLine(
     new RegExp(`sign-in code for ${escapeRegExp(email)}: (\\d{6})`),
     since,
@@ -585,6 +616,7 @@ async function addAuthenticator(
       },
     },
   )) as { authenticatorId: string };
+  authenticator = { id: authenticatorId, held: false };
   return authenticatorId;
 }
 
@@ -613,12 +645,24 @@ async function swapAuthenticator(
   return next;
 }
 
-/** The authenticator waits for a touch that never comes (presence off). */
-async function holdPrompt(page: Page, authenticatorId: string, held: boolean) {
+/**
+ * The virtual authenticator in use, and whether the test holds its prompt
+ * (emailCodeStep holds it while it goes past the passkey asked for after
+ * the email, then puts it back).
+ */
+let authenticator: { id: string; held: boolean } | null = null;
+
+async function setPresence(page: Page, authenticatorId: string, on: boolean) {
   await page.cdp.send("WebAuthn.setAutomaticPresenceSimulation", {
     authenticatorId,
-    enabled: !held,
+    enabled: on,
   });
+}
+
+/** The authenticator waits for a touch that never comes (presence off). */
+async function holdPrompt(page: Page, authenticatorId: string, held: boolean) {
+  await setPresence(page, authenticatorId, !held);
+  authenticator = { id: authenticatorId, held };
 }
 
 async function dialogOrMainText(page: Page) {
@@ -1018,14 +1062,18 @@ async function passkeySecondStep(page: Page) {
     await page.waitFor(() =>
       Boolean(document.querySelector('[role="dialog"] input[type="email"]')),
     );
-    const dialogSince = logSize();
+    await holdPrompt(page, authenticatorId, true);
     await fill(page, "Email address", PASSKEY_EMAIL);
+    await clickInDialog(page, "Continue");
+    // The passkey is asked for after the email; the code is another way.
+    await waitForText(page, "Waiting for your passkey");
+    await clickInDialog(page, "Try another way");
+    const dialogSince = logSize();
     await clickInDialog(page, "Email me a code");
     const [, dialogCode] = await waitForLogLine(
       new RegExp(`sign-in code for ${escapeRegExp(PASSKEY_EMAIL)}: (\\d{6})`),
       dialogSince,
     );
-    await holdPrompt(page, authenticatorId, true);
     await fill(page, "Sign-in code", dialogCode);
     await waitForText(page, "Waiting for your passkey");
     check(
@@ -1046,19 +1094,17 @@ async function passkeySecondStep(page: Page) {
       (await session(page))?.user?.id === passkeyUser,
     );
 
-    // "Continue with passkey" on /sign-in: last, no autofill, both steps.
+    // /sign-in: no passkey before the email; after it, the passkey signs in
+    // on its own (both steps). Its full flow: e2e/passkey-after-email.e2e.ts.
     await leaveSignedIn(page);
     await page.goto(`${BASE_URL}/sign-in?next=%2Fsettings%2Faccount`);
-    await waitForText(page, "Continue with passkey");
+    await page.waitFor(() => Boolean(window.__e2e.byLabel("Email address")));
     await rejectCookies(page);
     const layout = (await page.evaluate(() => {
       const labels = [
         ...document.querySelectorAll("main button, main input"),
       ].map(
-        (el) =>
-          (el as HTMLElement).innerText?.trim() ||
-          el.getAttribute("autocomplete") ||
-          "",
+        (el) => el.textContent?.trim() || el.getAttribute("autocomplete") || "",
       );
       return {
         labels,
@@ -1068,14 +1114,10 @@ async function passkeySecondStep(page: Page) {
             ?.getAttribute("autocomplete") ?? null,
       };
     })) as { labels: string[]; autocomplete: string | null };
-    const passkeyAt = layout.labels.indexOf("Continue with passkey");
-    const ssoAt = layout.labels.indexOf("Sign in with SSO");
-    const emailAt = layout.labels.indexOf("Email me a code");
     check(
-      "passkey: 'Continue with passkey' is the last way in",
-      passkeyAt > emailAt &&
-        (ssoAt === -1 || passkeyAt > ssoAt) &&
-        passkeyAt === layout.labels.length - 1,
+      "passkey: no passkey button before the email",
+      !layout.labels.some((label) => /passkey/i.test(label)) &&
+        layout.labels.includes("Continue"),
       layout.labels.join(" | "),
     );
     check(
@@ -1084,25 +1126,27 @@ async function passkeySecondStep(page: Page) {
       String(layout.autocomplete),
     );
     await shot(page, "26-sign-in-page");
-    await clickButton(page, "Continue with passkey");
+    await fill(page, "Email address", PASSKEY_EMAIL);
+    await clickButton(page, "Continue");
     await landedOn(page, "/settings/account");
     check(
-      "passkey: 'Continue with passkey' signs in on its own (both steps)",
+      "passkey: the email, then the passkey, signs in on its own (both steps)",
       (await session(page))?.user?.id === passkeyUser,
     );
     await signOutKeepingCookies(page);
     await page.goto(`${BASE_URL}/sign-in`);
-    await waitForText(page, "Continue with passkey");
+    await page.waitFor(() => Boolean(window.__e2e.byLabel("Email address")));
     const lastUsed = await page.evaluate(() => {
-      const button = window.__e2e.byRole("button", "Continue with passkey");
+      const button = window.__e2e.byRole("button", "Continue", { exact: true });
       return Boolean(button?.parentElement?.textContent?.includes("Last used"));
     });
-    check("passkey: the passkey button says 'Last used'", lastUsed);
+    check("passkey: the email step says 'Last used'", lastUsed);
   } finally {
     await page.cdp
       .send("WebAuthn.removeVirtualAuthenticator", { authenticatorId })
       .catch(() => undefined);
     await page.cdp.send("WebAuthn.disable").catch(() => undefined);
+    authenticator = null;
     await forgetSecondStep(page).catch(() => undefined);
     await leaveSignedIn(page);
   }
@@ -1449,7 +1493,7 @@ async function main() {
     await emailCodeStep(page, USER_EMAIL);
     await waitForText(page, "Your account asks for a second step");
     await clickButton(page, "Use another account");
-    await waitForText(page, "Email me a code");
+    await page.waitFor(() => Boolean(window.__e2e.byLabel("Email address")));
     const left = (await page.cdp.send("Network.getCookies", {
       urls: [BASE_URL],
     })) as {

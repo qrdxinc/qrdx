@@ -7,7 +7,7 @@ Your QRdx account has no password, so protecting it means protecting the ways yo
 
 ## No password to leak
 
-QRdx has no passwords. You sign in with Google, GitHub or a one-time code sent to your email<IfAvailable feature="passkeys">, or with a passkey</IfAvailable>.<IfAvailable feature="sso"> If your workspace is on the Business plan, it can also let you sign in with your company's [single sign-on](/docs/help/teams/single-sign-on), or require it.</IfAvailable>
+QRdx has no passwords. You sign in with Google, GitHub or a one-time code sent to your email<IfAvailable feature="passkeys">, or with a passkey, which QRdx asks for after you enter your email</IfAvailable>.<IfAvailable feature="sso"> If your workspace is on the Business plan, it can also let you sign in with your company's [single sign-on](/docs/help/teams/single-sign-on), or require it.</IfAvailable>
 
 That makes your email account, and your Google or GitHub account, keys to QRdx. Turn on two-step verification for them too.
 
@@ -15,7 +15,7 @@ That makes your email account, and your Google or GitHub account, keys to QRdx. 
 
 A Business workspace can [require single sign-on](/docs/help/teams/single-sign-on#require-single-sign-on) for its company's email domain. If your address is at that domain:
 
-- you sign in with single sign-on only: an email code, Google or GitHub<IfAvailable feature="passkeys">, or **Continue with passkey**,</IfAvailable> won't sign you in;
+- you sign in with single sign-on only: an email code, Google or GitHub<IfAvailable feature="passkeys">, or a passkey on its own,</IfAvailable> won't sign you in;
 - two-step verification still applies after your company's sign-in page<IfAvailable feature="passkeys">, and a passkey still works as your second step</IfAvailable>;
 - each sign-in lasts 24 hours at most, then you sign in with single sign-on again;
 - your QRdx email can't be changed to an address outside the domain.
@@ -30,7 +30,7 @@ When the workspace turns it on, you're signed out of sessions that didn't start 
 
 <IfAvailable feature="passkeys" title="Add a passkey">
 
-A [passkey](/docs/help/privacy-and-security/passkeys) checks it's you with your fingerprint, face or screen lock. It only works on QRdx's own site, so a look-alike site can't collect it. It can sign you in on its own with **Continue with passkey**, or be your second step. Adding a passkey while two-step verification is off turns it on, which signs out your other devices.
+A [passkey](/docs/help/privacy-and-security/passkeys) checks it's you with your fingerprint, face or screen lock. It only works on QRdx's own site, so a look-alike site can't collect it. Once you enter your email, QRdx asks for it, and it signs you in on its own; it's also your second step after an email code, Google or GitHub. Adding a passkey while two-step verification is off turns it on, which signs out your other devices.
 
 </IfAvailable>
 

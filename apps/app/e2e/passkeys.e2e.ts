@@ -379,7 +379,11 @@ const preferMethod = (page: Page, method: string) =>
     method,
   );
 
-/** /sign-in → email → the code from the log. */
+/**
+ * /sign-in → email → the code from the log. An account with a passkey is
+ * asked for it after the email instead, and the virtual authenticator
+ * answers on its own: then it's signed in without a code.
+ */
 async function signInWithCode(page: Page, email: string) {
   await page.goto(`${BASE_URL}/sign-in?next=/settings/account`);
   await page.waitFor(() => Boolean(window.__e2e.byLabel("Email address")));
@@ -388,7 +392,14 @@ async function signInWithCode(page: Page, email: string) {
     window.__e2e.setValue(input, value);
   }, email);
   const previous = latestLogged("sign-in code", email);
-  await clickButton(page, "Email me a code");
+  await clickButton(page, "Continue");
+  const step = (await page.waitFor(
+    () =>
+      (window.__e2e.byLabel("Sign-in code") && "code") ||
+      (location.pathname === "/settings/account" && "passkey"),
+    { timeout: 30_000 },
+  )) as string;
+  if (step === "passkey") return;
   const code = await nextLogged("sign-in code", email, previous);
   await page.waitFor(() => Boolean(document.querySelector("[data-input-otp]")));
   await page.evaluate((value: string) => {
