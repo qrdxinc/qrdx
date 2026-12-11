@@ -435,7 +435,7 @@ describe("password-protected codes", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("location")).toBeNull();
     const html = await response.text();
-    expect(html).toContain('<form method="post">');
+    expect(html).toContain('<form class="qs-form" method="post">');
     expect(html).toContain('type="password"');
     expect(html).not.toContain("cafe.example");
   });
