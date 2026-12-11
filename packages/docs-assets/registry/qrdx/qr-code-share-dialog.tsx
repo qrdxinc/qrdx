@@ -72,10 +72,15 @@ export function QrCodeShareDialog({
     setCanShare(typeof navigator !== "undefined" && "share" in navigator);
   }, []);
 
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1500);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
   async function copyLink() {
     await navigator.clipboard.writeText(url);
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
   }
 
   async function downloadPng() {
@@ -105,7 +110,21 @@ export function QrCodeShareDialog({
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent
+        className="sm:max-w-sm"
+        onOpenAutoFocus={(event) => {
+          // Start on the copy button, not the link field. By default Radix
+          // focuses the field and selects the link before anyone has
+          // touched it.
+          event.preventDefault();
+          const dialog = event.currentTarget;
+          if (dialog instanceof HTMLElement) {
+            (
+              dialog.querySelector<HTMLElement>("[data-copy-link]") ?? dialog
+            ).focus();
+          }
+        }}
+      >
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
@@ -133,6 +152,7 @@ export function QrCodeShareDialog({
           />
           <Button
             aria-label={copied ? "Link copied" : "Copy link"}
+            data-copy-link=""
             onClick={copyLink}
             size="icon"
             type="button"
