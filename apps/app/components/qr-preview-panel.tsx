@@ -202,7 +202,7 @@ function SceneSwitch() {
   const scene = useStageSceneStore((state) => state.scene);
   const setScene = useStageSceneStore((state) => state.setScene);
   return (
-    <div aria-label={t("label")} className="qx-pg-scenes" role="group">
+    <fieldset aria-label={t("label")} className="qx-pg-scenes">
       {STAGE_SCENES.map((id) => (
         <button
           aria-pressed={id === scene}
@@ -213,7 +213,7 @@ function SceneSwitch() {
           {t(id)}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
 
@@ -387,13 +387,13 @@ function sceneParts(
 function useRedraw(look: unknown, still?: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   const first = useRef(true);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the look is the trigger, not read inside
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
-    if (still || matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
+    if (still || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     ref.current?.animate(
       [
         { opacity: 0.55, transform: "scale(0.985)" },

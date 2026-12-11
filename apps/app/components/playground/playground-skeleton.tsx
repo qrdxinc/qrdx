@@ -149,8 +149,8 @@ function StepsBar() {
     <div className="qx-pg-steps">
       {(["content", "design", "download"] as const).map((step, index) => (
         <span
-          aria-selected={index === 0}
           className="qx-pg-step-tab"
+          data-selected={index === 0 || undefined}
           data-step={step}
           key={step}
         >
@@ -225,7 +225,11 @@ function Canvas({ sampleSrc }: { sampleSrc?: string }) {
       <div className="qx-pg-ctop">
         <div className="qx-pg-scenes">
           {STAGE_SCENES.map((id, index) => (
-            <span aria-pressed={index === 0} className="grid place-items-center" key={id}>
+            <span
+              className="grid place-items-center"
+              data-selected={index === 0 || undefined}
+              key={id}
+            >
               {scenes(id)}
             </span>
           ))}

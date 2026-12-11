@@ -59,18 +59,14 @@ describe("the editor's skeleton on the server", () => {
     );
   });
 
-  it("draws layout B from the editor's own copy, hidden from people", () => {
+  it("draws the three steps and the Content step from the editor's own copy, hidden from people", () => {
     const html = renderToString(wrap(<PlaygroundSkeleton />));
     expect(html).toContain(en.editor.editor.loadingTheEditor);
-    const { qrControlPanel } = en.editor;
-    for (const pane of [
-      qrControlPanel.content,
-      qrControlPanel.style,
-      qrControlPanel.art,
-      qrControlPanel.export,
-    ]) {
-      expect(html).toContain(`>${pane}<`);
+    const { steps, content } = en.editor.playground;
+    for (const step of [steps.content, steps.design, steps.download]) {
+      expect(html).toContain(`>${step}<`);
     }
+    expect(html).toContain(content.heading);
     expect(html).toContain(en.editor.contentForms.urlForm.websiteAddress);
     expect(html).toMatch(/skullet-loading="" aria-hidden="true"/);
   });

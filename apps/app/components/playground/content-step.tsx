@@ -4,10 +4,10 @@ import { cn } from "@repo/design-system/lib/utils";
 import { Category } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { ExampleForm } from "@/components/editor/content-forms/example-form";
 import { getTypeIcon } from "@/components/editor/content-type-icons";
 import { ContentTypeModal } from "@/components/editor/content-type-modal";
 import { FORMS } from "@/components/editor/control-sections/content-controls";
-import { ExampleForm } from "@/components/editor/content-forms/example-form";
 import { useContentText } from "@/components/i18n/content-text";
 import { soundEvent } from "@/lib/sound/emit";
 import { useQREditorStore } from "@/store/editor-store";
@@ -21,8 +21,7 @@ import { StepFooter } from "./step-parts";
 
 /** The types people pick most, as the type picker's Popular group lists them. */
 const POPULAR: readonly ContentType[] =
-  CONTENT_CATEGORIES.find((category) => category.id === "popular")?.types ??
-  [];
+  CONTENT_CATEGORIES.find((category) => category.id === "popular")?.types ?? [];
 const TILES = 8;
 
 /** The first field of the type's form: a text box, not a button or a menu. */
@@ -46,7 +45,7 @@ function TypeChoices() {
     : [contentType, ...POPULAR.slice(0, TILES - 1)];
 
   return (
-    <div aria-label={t("type")} className="qx-pg-types" role="group">
+    <fieldset aria-label={t("type")} className="qx-pg-types">
       {shown.map((type) => {
         const meta = CONTENT_TYPES_METADATA.find((item) => item.type === type);
         const TypeIcon = getTypeIcon(meta?.icon);
@@ -80,7 +79,7 @@ function TypeChoices() {
         <span>{t("moreTypes")}</span>
       </button>
       <ContentTypeModal onOpenChange={setPickerOpen} open={pickerOpen} />
-    </div>
+    </fieldset>
   );
 }
 
@@ -102,6 +101,7 @@ export function ContentStep({ onNext }: { onNext: () => void }) {
   // The first field, ready to type in: when asked (the sample's prompt,
   // Download on the sample), and on a fine pointer when there's nothing in
   // it yet (on phones focusing would throw the keyboard over the code).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only on an ask or a new type, not on every keystroke
   useEffect(() => {
     const asked = nonce > 0;
     if (!asked && (hasContent || !matchMedia("(pointer: fine)").matches))
@@ -110,7 +110,6 @@ export function ContentStep({ onNext }: { onNext: () => void }) {
       formRef.current?.querySelector<HTMLElement>(FIELD)?.focus();
     });
     return () => cancelAnimationFrame(frame);
-    // Only on an ask or a new type, not on every keystroke
   }, [nonce, contentType]);
 
   useEffect(() => {

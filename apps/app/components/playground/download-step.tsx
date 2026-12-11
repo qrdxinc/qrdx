@@ -82,7 +82,7 @@ export function DownloadStep({
           <p className="qx-pg-label" id="qx-pg-format">
             {dl("format")}
           </p>
-          <div aria-labelledby="qx-pg-format" className="qx-pg-seg" role="group">
+          <fieldset aria-labelledby="qx-pg-format" className="qx-pg-seg">
             {formats.map((item) => (
               <button
                 aria-pressed={item.id === format}
@@ -96,7 +96,7 @@ export function DownloadStep({
             <button onClick={() => openDialog("image")} type="button">
               {dl("moreFormats")}
             </button>
-          </div>
+          </fieldset>
           <p className="qx-pg-meta">{dl(`formatHints.${format}`)}</p>
         </div>
 
@@ -105,7 +105,7 @@ export function DownloadStep({
             <p className="qx-pg-label" id="qx-pg-size">
               {dl("size")}
             </p>
-            <div aria-labelledby="qx-pg-size" className="qx-pg-seg" role="group">
+            <fieldset aria-labelledby="qx-pg-size" className="qx-pg-seg">
               {SIZES.map((id) => (
                 <button
                   aria-pressed={downloadOptions.sizePreset === id}
@@ -117,7 +117,7 @@ export function DownloadStep({
                   {dl(`sizePresets.${id}`)}
                 </button>
               ))}
-            </div>
+            </fieldset>
             <p className="qx-pg-meta">
               {downloadOptions.sizePreset === "custom"
                 ? dl("custom")

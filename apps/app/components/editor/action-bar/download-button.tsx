@@ -7,8 +7,8 @@ import { useTranslations } from "next-intl";
 import { useContentFocusStore } from "@/components/playground/content-focus";
 import { usePane } from "@/components/playground/use-pane";
 import { TooltipWrapper } from "@/components/tooltip-wrapper";
-import { usePreferencesStore } from "@/store/preferences-store";
 import { useQREditorStore } from "@/store/editor-store";
+import { usePreferencesStore } from "@/store/preferences-store";
 import { useDownloadDialogStore } from "./download-dialog-store";
 
 /** The chosen format as the button names it (CMYK TIFF stays TIFF). */

@@ -14,12 +14,12 @@ import { KeepDesignsNudge } from "@/components/editor/action-bar/keep-designs-nu
 import { QRCodeDialog } from "@/components/editor/action-bar/qr-code-dialog";
 import { ShareButton } from "@/components/editor/action-bar/share-button";
 import { useCommunitySheetStore } from "@/components/editor/community-sheet-store";
-import { stepOfPane } from "@/components/playground/steps";
-import { usePane } from "@/components/playground/use-pane";
 import { GetProCTA } from "@/components/get-pro-cta";
 import { HeaderMobileMenu } from "@/components/header-mobile-nav";
 import { HorizontalScrollArea } from "@/components/horizontal-scroll-area";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { stepOfPane } from "@/components/playground/steps";
+import { usePane } from "@/components/playground/use-pane";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import { useAIQRGenerationCore } from "@/lib/hooks/use-ai-qr-generation-core";
 import { useDialogActions } from "@/lib/hooks/use-dialog-actions";

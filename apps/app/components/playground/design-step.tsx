@@ -137,7 +137,7 @@ function StylePresets() {
         </button>
         <ThemeGallery onOpenChange={setGalleryOpen} open={galleryOpen} />
       </div>
-      <div aria-label={t("styles")} className="qx-pg-looks" role="group">
+      <fieldset aria-label={t("styles")} className="qx-pg-looks">
         {ids.map((id, index) => {
           const style = getPresetThemeStyles(id);
           const label =
@@ -176,7 +176,7 @@ function StylePresets() {
             </button>
           );
         })}
-      </div>
+      </fieldset>
       <div className="qx-pg-looks-more">
         <button
           className="qx-pg-link"

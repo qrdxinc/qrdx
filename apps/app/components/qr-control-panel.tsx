@@ -2,6 +2,7 @@
 
 import { ScrollArea } from "@repo/design-system/components/ui/scroll-area";
 import type * as React from "react";
+import { useSavedThemes } from "@/components/editor/use-saved-themes";
 import { ContentStep } from "@/components/playground/content-step";
 import { DesignStep } from "@/components/playground/design-step";
 import { DownloadStep } from "@/components/playground/download-step";
@@ -12,7 +13,6 @@ import {
 } from "@/components/playground/step-parts";
 import { stepOfPane } from "@/components/playground/steps";
 import { usePane } from "@/components/playground/use-pane";
-import { useSavedThemes } from "@/components/editor/use-saved-themes";
 import type { QRStyle } from "@/types/theme";
 
 export { INSPECTOR_ID };
