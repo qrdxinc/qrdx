@@ -9,7 +9,7 @@ import type { ThemeStyles } from "@/types/theme";
 /**
  * The Themes skeleton: the page's own view (themes-view.tsx) from a sample
  * shaped like the docs' Harbor Lane Coffee workspace, a team workspace with
- * its shared themes above your own, one of them the default, drawn as bars
+ * three shared themes (one the default) above two of your own, drawn as bars
  * by LoadingRegion's skeleton.
  */
 
@@ -60,12 +60,10 @@ const SAMPLE: ThemesData = {
     theme(1, "Harbor Lane house", "team", ROUNDED, true),
     theme(2, "Window sign", "team", SQUARE),
     theme(3, "Bean label", "team", ROUNDED),
-    theme(4, "Menu board", "team", SQUARE),
   ],
   personalThemes: [
     theme(5, "Lisbon blue", "personal", ROUNDED),
     theme(6, "Market stall", "personal", SQUARE),
-    theme(7, "Tasting notes", "personal", ROUNDED),
   ],
   team: {
     name: "Harbor Lane Coffee",
