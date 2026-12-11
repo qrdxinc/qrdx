@@ -21,15 +21,15 @@ import {
 } from "@/lib/affiliates/terms";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { PAGE_SIZE, parsePage } from "@/lib/paging";
-import { AdminAction } from "../_components/admin-action";
-import { Figure, Figures, Status } from "../_components/figures";
-import { LIST_TABLE, LIST_WRAP, Quiet } from "../_components/list";
-import { Pager } from "../_components/pager";
-import { Empty, Row, Rows } from "../_components/panel";
-import { formatDate, formatNumber } from "../_lib/format";
-import { requireAdmin } from "../_lib/guard";
-import { adminMetadata } from "../_lib/metadata";
-import { Money } from "./money";
+import { AdminAction } from "../../_components/admin-action";
+import { Figure, Figures, Status } from "../../_components/figures";
+import { LIST_TABLE, LIST_WRAP, Quiet } from "../../_components/list";
+import { Pager } from "../../_components/pager";
+import { Empty, Row, Rows } from "../../_components/panel";
+import { formatDate, formatNumber } from "../../_lib/format";
+import { requireAdmin } from "../../_lib/guard";
+import { adminMetadata } from "../../_lib/metadata";
+import { Money } from "../money";
 
 export const generateMetadata = adminMetadata("Admin · Affiliates");
 

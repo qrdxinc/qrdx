@@ -9,7 +9,7 @@ import {
 import Link from "next/link";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { loadPage } from "@/lib/paging";
-import { Status } from "../_components/figures";
+import { Status } from "../../_components/figures";
 import {
   LIST_TABLE,
   LIST_WRAP,
@@ -17,14 +17,14 @@ import {
   ListSearchFields,
   Quiet,
   SortHead,
-} from "../_components/list";
-import { Pager } from "../_components/pager";
-import { formatDate, formatNumber } from "../_lib/format";
-import { requireAdmin } from "../_lib/guard";
-import { USER_SORT, type UserSortKey } from "../_lib/list-orders";
-import { type ListSort, listHref, parseSort, sortParams } from "../_lib/list-sort";
-import { adminMetadata } from "../_lib/metadata";
-import { listUsers, parsePage } from "../_lib/queries";
+} from "../../_components/list";
+import { Pager } from "../../_components/pager";
+import { formatDate, formatNumber } from "../../_lib/format";
+import { requireAdmin } from "../../_lib/guard";
+import { USER_SORT, type UserSortKey } from "../../_lib/list-orders";
+import { type ListSort, listHref, parseSort, sortParams } from "../../_lib/list-sort";
+import { adminMetadata } from "../../_lib/metadata";
+import { listUsers, parsePage } from "../../_lib/queries";
 
 export const generateMetadata = adminMetadata("Admin · Users");
 
