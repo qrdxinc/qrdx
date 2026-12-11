@@ -13,7 +13,13 @@ import { getAppTranslations } from "@/lib/i18n/app-locale";
  * view from sample data inside LoadingRegion (Home's loading.tsx does).
  */
 
-/** The busy region every dashboard skeleton sits in, with "Loading…" for screen readers. */
+/**
+ * The busy region every dashboard skeleton sits in, with "Loading…" for
+ * screen readers. `className` spaces the parts passed in (`space-y-6` by
+ * default), so it goes on a box right round them, inside the skeleton: on
+ * the skeleton itself it would only reach the library's own wrappers and
+ * the parts would lose their gaps.
+ */
 export function LoadingRegion({
   children,
   className,
@@ -23,8 +29,8 @@ export function LoadingRegion({
 }) {
   const t = use(getAppTranslations("app.dashboard.loading"));
   return (
-    <PageSkeleton className={cn("space-y-6", className)} label={t("loading")}>
-      {children}
+    <PageSkeleton label={t("loading")}>
+      <div className={cn("space-y-6", className)}>{children}</div>
     </PageSkeleton>
   );
 }
