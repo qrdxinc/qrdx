@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Nền đệm (cần cho màu trắng)",
         "plate": "Nền đệm",
         "n1Brand": "1 thương hiệu",
-        "valueBrands": "{value} thương hiệu"
+        "valueBrands": "{value} thương hiệu",
+        "loadingBrandLogos": "Đang tải logo thương hiệu…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Tải thêm",
         "searchDriveFilesAndFolders": "Tìm tệp và thư mục trên Drive",
         "failedToConnectGoogleDrive": "Không thể kết nối Google Drive",
-        "couldntLoadFiles": "Không thể tải các tệp Google Drive của bạn. Vui lòng thử lại."
+        "couldntLoadFiles": "Không thể tải các tệp Google Drive của bạn. Vui lòng thử lại.",
+        "loadingFiles": "Đang tải tệp…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Thiết kế",
       "art": "Nghệ thuật",
       "style": "Kiểu dáng",
+      "export": "Xuất",
+      "panes": "Các phần của mã",
       "downloadYourCode": "Tải mã của bạn",
       "steps": {
         "content": "Bước 1 · Mã mở ra nội dung gì",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Đang tải…",
       "general": {
         "language": {
           "title": "Ngôn ngữ",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Hồ sơ của bạn, cách bạn đăng nhập, nơi bạn đang đăng nhập và dữ liệu của bạn.",
-          "profileSecurity": "Hồ sơ & bảo mật"
+          "profileSecurity": "Hồ sơ & bảo mật",
+          "onThisPage": "Trên trang này"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Mã vạch mới",
           "new": "Mới",
           "barcode": "mã vạch",
-          "barcodes2": "mã vạch"
+          "barcodes2": "mã vạch",
+          "trash": "Thùng rác"
         },
         "barcodesList": {
           "move": "Di chuyển",
@@ -7287,7 +7294,9 @@
             "addAForm": "Thêm biểu mẫu",
             "openThePageEditor": "Mở trình chỉnh sửa trang",
             "allForms": "Tất cả biểu mẫu",
-            "removedForm": "Biểu mẫu đã xóa"
+            "removedForm": "Biểu mẫu đã xóa",
+            "answersSentFromTheForms": "Các câu trả lời được gửi từ biểu mẫu trên \"{title}\".",
+            "answersSentFromThisPage": "Các câu trả lời được gửi từ biểu mẫu trên trang này."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} phản hồi trong tháng này trên các trang của bạn · gói {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Dùng email khác",
       "emailAddress": "Địa chỉ email",
       "emailMeACode": "Gửi mã qua email",
+      "continue": "Tiếp tục",
+      "tryAnotherWay": "Thử cách khác",
       "lastUsed": "Dùng gần đây",
       "signInCode": "Mã đăng nhập",
       "youExampleCom": "ban@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Trợ giúp và pháp lý",
       "twoStepVerification": "Xác minh hai bước",
       "checkYourEmail": "Kiểm tra email của bạn",
+      "signingInAs": "Đăng nhập bằng <strong>{email}</strong>",
+      "chooseHowToSignIn": "Chọn cách đăng nhập",
       "signInWithSso": "Đăng nhập bằng SSO",
       "signInToQrdx": "Đăng nhập vào QRdx",
       "createYourQrdxAccount": "Tạo tài khoản QRdx của bạn",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Xem phân tích",
       "back": "Quay lại",
       "loadingThisCode": "Đang tải mã này…",
+      "loadingPageTypes": "Đang tải các loại trang…",
       "whatDoesItOpen": "Mã này mở gì?",
       "websiteLink": "Liên kết website",
       "hostedPage": "Trang được lưu trữ",

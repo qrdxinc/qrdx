@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Podkład (potrzebny dla bieli)",
         "plate": "Podkład",
         "n1Brand": "1 marka",
-        "valueBrands": "{value} marek"
+        "valueBrands": "{value} marek",
+        "loadingBrandLogos": "Wczytywanie logo marek…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Wczytaj więcej",
         "searchDriveFilesAndFolders": "Szukaj plików i folderów na Dysku",
         "failedToConnectGoogleDrive": "Nie udało się połączyć z Dyskiem Google",
-        "couldntLoadFiles": "Nie udało się wczytać Twoich plików z Google Drive. Spróbuj ponownie."
+        "couldntLoadFiles": "Nie udało się wczytać Twoich plików z Google Drive. Spróbuj ponownie.",
+        "loadingFiles": "Wczytywanie plików…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Wygląd",
       "art": "Grafika",
       "style": "Styl",
+      "export": "Eksport",
+      "panes": "Części kodu",
       "downloadYourCode": "Pobierz swój kod",
       "steps": {
         "content": "Krok 1 · Co otwiera kod",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Wczytywanie…",
       "general": {
         "language": {
           "title": "Język",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Twój profil, sposób logowania, aktywne sesje i Twoje dane.",
-          "profileSecurity": "Profil i bezpieczeństwo"
+          "profileSecurity": "Profil i bezpieczeństwo",
+          "onThisPage": "Na tej stronie"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Nowy kod kreskowy",
           "new": "Nowy",
           "barcode": "kod kreskowy",
-          "barcodes2": "kody kreskowe"
+          "barcodes2": "kody kreskowe",
+          "trash": "Kosz"
         },
         "barcodesList": {
           "move": "Przenieś",
@@ -7287,7 +7294,9 @@
             "addAForm": "Dodaj formularz",
             "openThePageEditor": "Otwórz edytor strony",
             "allForms": "Wszystkie formularze",
-            "removedForm": "Usunięty formularz"
+            "removedForm": "Usunięty formularz",
+            "answersSentFromTheForms": "Odpowiedzi wysłane z formularzy na stronie „{title}”.",
+            "answersSentFromThisPage": "Odpowiedzi wysłane z formularzy na tej stronie."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "Odpowiedzi w tym miesiącu na Twoich stronach: {value} · plan {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Użyj innego adresu e-mail",
       "emailAddress": "Adres e-mail",
       "emailMeACode": "Wyślij mi kod e-mailem",
+      "continue": "Dalej",
+      "tryAnotherWay": "Wybierz inny sposób",
       "lastUsed": "Ostatnio użyte",
       "signInCode": "Kod logowania",
       "youExampleCom": "ty@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Pomoc i prawo",
       "twoStepVerification": "Weryfikacja dwuetapowa",
       "checkYourEmail": "Sprawdź swoją skrzynkę",
+      "signingInAs": "Logujesz się jako <strong>{email}</strong>",
+      "chooseHowToSignIn": "Wybierz sposób logowania",
       "signInWithSso": "Zaloguj się przez SSO",
       "signInToQrdx": "Zaloguj się do QRdx",
       "createYourQrdxAccount": "Załóż konto w QRdx",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Zobacz statystyki",
       "back": "Wstecz",
       "loadingThisCode": "Wczytywanie kodu…",
+      "loadingPageTypes": "Wczytywanie typów stron…",
       "whatDoesItOpen": "Co ma otwierać?",
       "websiteLink": "Link do strony",
       "hostedPage": "Hostowana strona",

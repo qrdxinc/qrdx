@@ -7011,6 +7011,10 @@
     "source": "a5a9a92c3d34",
     "status": "machine"
   },
+  "editor.brandLogos.brandLogoGallery.loadingBrandLogos": {
+    "source": "e310c03a99d6",
+    "status": "machine"
+  },
   "editor.communitySheet.communityThemes": {
     "source": "037a4b1636b8",
     "status": "machine"
@@ -7437,6 +7441,10 @@
   },
   "editor.contentForms.googleDriveForm.couldntLoadFiles": {
     "source": "f1298d01ea66",
+    "status": "machine"
+  },
+  "editor.contentForms.googleDriveForm.loadingFiles": {
+    "source": "4aed40d2ff15",
     "status": "machine"
   },
   "editor.contentForms.googleReviewForm.googlePlaceId": {
@@ -12031,6 +12039,14 @@
     "source": "7e744141b40e",
     "status": "machine"
   },
+  "editor.qrControlPanel.export": {
+    "source": "3664895579f0",
+    "status": "machine"
+  },
+  "editor.qrControlPanel.panes": {
+    "source": "c9b0f1410245",
+    "status": "machine"
+  },
   "editor.qrControlPanel.downloadYourCode": {
     "source": "d19c9b292274",
     "status": "machine"
@@ -14051,6 +14067,10 @@
     "source": "a469ab4ca4e5",
     "status": "machine"
   },
+  "app.settings.loading": {
+    "source": "ba3bbbe10d8b",
+    "status": "machine"
+  },
   "app.settings.general.language.title": {
     "source": "a4fe65264ef7",
     "status": "machine"
@@ -15113,6 +15133,10 @@
   },
   "app.settings.account.page.profileSecurity": {
     "source": "07877769c55c",
+    "status": "machine"
+  },
+  "app.settings.account.page.onThisPage": {
+    "source": "b5658fc8edda",
     "status": "machine"
   },
   "app.settings.account.deletion.counts.codes": {
@@ -18117,6 +18141,10 @@
   },
   "app.dashboard.barcodes.barcodesHeader.barcodes2": {
     "source": "33ab2ebaeb7c",
+    "status": "machine"
+  },
+  "app.dashboard.barcodes.barcodesHeader.trash": {
+    "source": "c560122ac470",
     "status": "machine"
   },
   "app.dashboard.barcodes.barcodesList.move": {
@@ -23717,6 +23745,14 @@
   },
   "app.dashboard.pages.responses.page.removedForm": {
     "source": "75c226ad2bdb",
+    "status": "machine"
+  },
+  "app.dashboard.pages.responses.page.answersSentFromTheForms": {
+    "source": "178ae5044157",
+    "status": "machine"
+  },
+  "app.dashboard.pages.responses.page.answersSentFromThisPage": {
+    "source": "44ab54d644c2",
     "status": "machine"
   },
   "app.dashboard.pages.responses.responseUsage.valueResponsesThisMonthAcross": {
@@ -32215,6 +32251,14 @@
     "source": "88d420398edd",
     "status": "machine"
   },
+  "auth.emailCodeSignIn.continue": {
+    "source": "31fbef162594",
+    "status": "machine"
+  },
+  "auth.emailCodeSignIn.tryAnotherWay": {
+    "source": "2de0643de3e8",
+    "status": "machine"
+  },
   "auth.emailCodeSignIn.lastUsed": {
     "source": "830ec7f812f9",
     "status": "machine"
@@ -32377,6 +32421,14 @@
   },
   "auth.signInPanel.checkYourEmail": {
     "source": "7732287944e2",
+    "status": "machine"
+  },
+  "auth.signInPanel.signingInAs": {
+    "source": "6dab73bcc663",
+    "status": "machine"
+  },
+  "auth.signInPanel.chooseHowToSignIn": {
+    "source": "5818697261a0",
     "status": "machine"
   },
   "auth.signInPanel.signInWithSso": {
@@ -34249,6 +34301,10 @@
   },
   "codeBuilder.codeBuilderModal.loadingThisCode": {
     "source": "b43d46748927",
+    "status": "machine"
+  },
+  "codeBuilder.codeBuilderModal.loadingPageTypes": {
+    "source": "d41f41e76d8c",
     "status": "machine"
   },
   "codeBuilder.codeBuilderModal.whatDoesItOpen": {

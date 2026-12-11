@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Plet (perlu untuk putih)",
         "plate": "Plet",
         "n1Brand": "1 jenama",
-        "valueBrands": "{value} jenama"
+        "valueBrands": "{value} jenama",
+        "loadingBrandLogos": "Memuatkan logo jenama…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Muat lagi",
         "searchDriveFilesAndFolders": "Cari fail dan folder Drive",
         "failedToConnectGoogleDrive": "Gagal menyambung Google Drive",
-        "couldntLoadFiles": "Tidak dapat memuatkan fail Google Drive anda. Cuba lagi."
+        "couldntLoadFiles": "Tidak dapat memuatkan fail Google Drive anda. Cuba lagi.",
+        "loadingFiles": "Memuatkan fail…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Reka bentuk",
       "art": "Seni",
       "style": "Gaya",
+      "export": "Eksport",
+      "panes": "Bahagian kod anda",
       "downloadYourCode": "Muat turun kod anda",
       "steps": {
         "content": "Langkah 1 · Apa yang dibuka oleh kod",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Memuatkan…",
       "general": {
         "language": {
           "title": "Bahasa",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Profil anda, cara anda log masuk, tempat anda log masuk dan data anda.",
-          "profileSecurity": "Profil & keselamatan"
+          "profileSecurity": "Profil & keselamatan",
+          "onThisPage": "Pada halaman ini"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Kod bar baharu",
           "new": "Baharu",
           "barcode": "kod bar",
-          "barcodes2": "kod bar"
+          "barcodes2": "kod bar",
+          "trash": "Tong sampah"
         },
         "barcodesList": {
           "move": "Alih",
@@ -7287,7 +7294,9 @@
             "addAForm": "Tambah borang",
             "openThePageEditor": "Buka editor halaman",
             "allForms": "Semua borang",
-            "removedForm": "Borang dialih keluar"
+            "removedForm": "Borang dialih keluar",
+            "answersSentFromTheForms": "Jawapan yang dihantar daripada borang pada \"{title}\".",
+            "answersSentFromThisPage": "Jawapan yang dihantar daripada borang pada halaman ini."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} respons bulan ini merentas halaman anda · pelan {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Guna e-mel lain",
       "emailAddress": "Alamat e-mel",
       "emailMeACode": "E-melkan kod kepada saya",
+      "continue": "Teruskan",
+      "tryAnotherWay": "Cuba cara lain",
       "lastUsed": "Terakhir guna",
       "signInCode": "Kod log masuk",
       "youExampleCom": "anda@contoh.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Bantuan dan perundangan",
       "twoStepVerification": "Pengesahan dua langkah",
       "checkYourEmail": "Semak e-mel anda",
+      "signingInAs": "Log masuk sebagai <strong>{email}</strong>",
+      "chooseHowToSignIn": "Pilih cara log masuk",
       "signInWithSso": "Log masuk dengan SSO",
       "signInToQrdx": "Log masuk ke QRdx",
       "createYourQrdxAccount": "Cipta akaun QRdx anda",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Lihat analitik",
       "back": "Kembali",
       "loadingThisCode": "Memuatkan kod ini…",
+      "loadingPageTypes": "Memuatkan jenis halaman…",
       "whatDoesItOpen": "Apa yang dibukanya?",
       "websiteLink": "Pautan laman web",
       "hostedPage": "Halaman dihoskan",

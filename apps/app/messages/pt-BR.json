@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Fundo (necessário para branco)",
         "plate": "Fundo",
         "n1Brand": "1 marca",
-        "valueBrands": "{value} marcas"
+        "valueBrands": "{value} marcas",
+        "loadingBrandLogos": "Carregando logos de marcas…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Carregar mais",
         "searchDriveFilesAndFolders": "Buscar arquivos e pastas do Drive",
         "failedToConnectGoogleDrive": "Falha ao conectar o Google Drive",
-        "couldntLoadFiles": "Não foi possível carregar seus arquivos do Google Drive. Tente de novo."
+        "couldntLoadFiles": "Não foi possível carregar seus arquivos do Google Drive. Tente de novo.",
+        "loadingFiles": "Carregando arquivos…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Design",
       "art": "Arte",
       "style": "Estilo",
+      "export": "Exportar",
+      "panes": "Partes do seu código",
       "downloadYourCode": "Baixe seu código",
       "steps": {
         "content": "Passo 1 · O que o código abre",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Carregando…",
       "general": {
         "language": {
           "title": "Idioma",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Seu perfil, como você entra, onde você está conectado e seus dados.",
-          "profileSecurity": "Perfil e segurança"
+          "profileSecurity": "Perfil e segurança",
+          "onThisPage": "Nesta página"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Novo código de barras",
           "new": "Novo",
           "barcode": "código de barras",
-          "barcodes2": "códigos de barras"
+          "barcodes2": "códigos de barras",
+          "trash": "Lixeira"
         },
         "barcodesList": {
           "move": "Mover",
@@ -7287,7 +7294,9 @@
             "addAForm": "Adicionar formulário",
             "openThePageEditor": "Abrir o editor da página",
             "allForms": "Todos os formulários",
-            "removedForm": "Formulário removido"
+            "removedForm": "Formulário removido",
+            "answersSentFromTheForms": "Respostas enviadas pelos formulários de \"{title}\".",
+            "answersSentFromThisPage": "Respostas enviadas pelos formulários desta página."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} respostas este mês nas suas páginas · plano {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Usar outro e-mail",
       "emailAddress": "Endereço de e-mail",
       "emailMeACode": "Enviar código por e-mail",
+      "continue": "Continuar",
+      "tryAnotherWay": "Tentar outro jeito",
       "lastUsed": "Último usado",
       "signInCode": "Código de acesso",
       "youExampleCom": "voce@exemplo.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Ajuda e legal",
       "twoStepVerification": "Verificação em duas etapas",
       "checkYourEmail": "Verifique seu e-mail",
+      "signingInAs": "Entrando como <strong>{email}</strong>",
+      "chooseHowToSignIn": "Escolha como entrar",
       "signInWithSso": "Entrar com SSO",
       "signInToQrdx": "Entrar no QRdx",
       "createYourQrdxAccount": "Crie sua conta do QRdx",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Ver análises",
       "back": "Voltar",
       "loadingThisCode": "Carregando este código…",
+      "loadingPageTypes": "Carregando tipos de página…",
       "whatDoesItOpen": "O que ele abre?",
       "websiteLink": "Link de site",
       "hostedPage": "Página hospedada",

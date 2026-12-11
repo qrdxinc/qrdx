@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "خلفية (مطلوبة للأبيض)",
         "plate": "خلفية",
         "n1Brand": "علامة تجارية 1",
-        "valueBrands": "{value} علامة"
+        "valueBrands": "{value} علامة",
+        "loadingBrandLogos": "جارٍ تحميل شعارات العلامات…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "عرض المزيد",
         "searchDriveFilesAndFolders": "البحث في ملفات Drive ومجلداته",
         "failedToConnectGoogleDrive": "تعذّر ربط Google Drive",
-        "couldntLoadFiles": "تعذّر تحميل ملفات Google Drive الخاصة بك. حاول مرة أخرى."
+        "couldntLoadFiles": "تعذّر تحميل ملفات Google Drive الخاصة بك. حاول مرة أخرى.",
+        "loadingFiles": "جارٍ تحميل الملفات…"
       },
       "googleReviewForm": {
         "googlePlaceId": "معرّف مكان Google *",
@@ -3781,6 +3783,8 @@
       "design": "التصميم",
       "art": "الفن",
       "style": "النمط",
+      "export": "تصدير",
+      "panes": "أجزاء الرمز",
       "downloadYourCode": "تنزيل الرمز",
       "steps": {
         "content": "الخطوة 1 · ما يفتحه الرمز",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "جارٍ التحميل…",
       "general": {
         "language": {
           "title": "اللغة",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "ملفك الشخصي، وطريقة تسجيل دخولك، والأماكن التي سجّلت الدخول منها، وبياناتك.",
-          "profileSecurity": "الملف الشخصي والأمان"
+          "profileSecurity": "الملف الشخصي والأمان",
+          "onThisPage": "في هذه الصفحة"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "باركود جديد",
           "new": "جديد",
           "barcode": "باركود",
-          "barcodes2": "باركودات"
+          "barcodes2": "باركودات",
+          "trash": "المهملات"
         },
         "barcodesList": {
           "move": "نقل",
@@ -7287,7 +7294,9 @@
             "addAForm": "إضافة نموذج",
             "openThePageEditor": "فتح محرر الصفحة",
             "allForms": "كل النماذج",
-            "removedForm": "نموذج محذوف"
+            "removedForm": "نموذج محذوف",
+            "answersSentFromTheForms": "الإجابات المرسلة من النماذج في \"{title}\".",
+            "answersSentFromThisPage": "الإجابات المرسلة من النماذج في هذه الصفحة."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} رد هذا الشهر عبر صفحاتك · خطة {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "استخدام بريد إلكتروني آخر",
       "emailAddress": "عنوان البريد الإلكتروني",
       "emailMeACode": "أرسل لي رمزًا بالبريد",
+      "continue": "متابعة",
+      "tryAnotherWay": "جرّب طريقة أخرى",
       "lastUsed": "آخر استخدام",
       "signInCode": "رمز تسجيل الدخول",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "المساعدة والقانون",
       "twoStepVerification": "التحقق بخطوتين",
       "checkYourEmail": "تحقق من بريدك الإلكتروني",
+      "signingInAs": "تسجيل الدخول باسم <strong>{email}</strong>",
+      "chooseHowToSignIn": "اختر طريقة تسجيل الدخول",
       "signInWithSso": "تسجيل الدخول عبر SSO",
       "signInToQrdx": "تسجيل الدخول إلى QRdx",
       "createYourQrdxAccount": "إنشاء حساب QRdx",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "عرض التحليلات",
       "back": "رجوع",
       "loadingThisCode": "جارٍ تحميل هذا الرمز…",
+      "loadingPageTypes": "جارٍ تحميل أنواع الصفحات…",
       "whatDoesItOpen": "ماذا يفتح؟",
       "websiteLink": "رابط موقع ويب",
       "hostedPage": "صفحة مستضافة",
