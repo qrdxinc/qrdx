@@ -39,7 +39,7 @@ export const MCP_STORY: readonly McpStoryScene[] = [
   {
     // "Business card"
     prompt: 2,
-    args: 'content: { type: "vcard", firstName: "Ada" }, style: { fgColor: "#155dfc" }',
+    args: 'content: { type: "vcard", firstName: "Ada" }, style: { fgColor: "#155dfc", level: "L" }',
     value: encodeVCard({
       type: "vcard",
       firstName: "Ada",
@@ -50,7 +50,9 @@ export const MCP_STORY: readonly McpStoryScene[] = [
       note: "CTO",
     }),
     fgColor: "#155dfc",
-    level: "Q",
+    // A whole vCard is a dense code: at Q or M it fails the small-print
+    // reads and scores only OK; at L it's Great.
+    level: "L",
   },
   {
     // "Event check-in"
