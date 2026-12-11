@@ -260,6 +260,21 @@ async function shot(page: Page, name: string) {
   });
 }
 
+let failShotTaken = false;
+
+/**
+ * The page as the run failed, once: taken before any cleanup navigates away
+ * (the passkey part leaves on about:blank, a white page).
+ */
+async function failShot(page: Page) {
+  if (!SHOTS || failShotTaken) return;
+  failShotTaken = true;
+  const { data } = (await page.cdp.send("Page.captureScreenshot", {
+    format: "png",
+  })) as { data: string };
+  writeFileSync(join(SHOTS, `fail-${RUN}.png`), Buffer.from(data, "base64"));
+}
+
 const pageText = (page: Page) =>
   page.evaluate(() => document.body.innerText) as Promise<string>;
 
@@ -466,7 +481,13 @@ async function session(
   });
 }
 
+/**
+ * Signs out from a page that runs nothing (a JSON reply on this origin): an
+ * app page just landed on still has requests in flight, which the sign-out
+ * turns into redirects, and their errors aren't the app's.
+ */
 async function signOutKeepingCookies(page: Page) {
+  await page.goto(`${BASE_URL}/api/auth/get-session`, { wait: 0 });
   await page.evaluate(async () => {
     await fetch("/api/auth/sign-out", {
       method: "POST",
@@ -1174,6 +1195,9 @@ async function passkeySecondStep(page: Page) {
       return Boolean(button?.parentElement?.textContent?.includes("Last used"));
     });
     check("passkey: the email step says 'Last used'", lastUsed);
+  } catch (error) {
+    await failShot(page);
+    throw error;
   } finally {
     await page.cdp
       .send("WebAuthn.removeVirtualAuthenticator", { authenticatorId })
@@ -1878,15 +1902,7 @@ async function main() {
       false,
       error instanceof Error ? error.message : String(error),
     );
-    if (SHOTS) {
-      const { data } = (await page.cdp.send("Page.captureScreenshot", {
-        format: "png",
-      })) as { data: string };
-      writeFileSync(
-        join(SHOTS, `fail-${RUN}.png`),
-        Buffer.from(data, "base64"),
-      );
-    }
+    await failShot(page);
   } finally {
     await page.close();
   }
