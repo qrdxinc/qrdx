@@ -19,17 +19,17 @@ const VIEWS = [
     page: "[workspace]/analytics/page.tsx",
   },
   {
-    loading: "[workspace]/barcodes/loading.tsx",
+    loading: "[workspace]/barcodes/(list)/loading.tsx",
     view: "BarcodesListBody",
     page: "barcodes/_components/barcodes-list-view.tsx",
   },
   {
-    loading: "[workspace]/codes/loading.tsx",
+    loading: "[workspace]/codes/(list)/loading.tsx",
     view: "CodesList",
     page: "codes/_components/codes-view.tsx",
   },
   {
-    loading: "[workspace]/codes/[id]/loading.tsx",
+    loading: "[workspace]/codes/[id]/(code)/loading.tsx",
     view: "OverviewTabView",
     page: "codes/[id]/_components/overview-tab.tsx",
   },
@@ -39,9 +39,9 @@ const VIEWS = [
     page: "[workspace]/files/page.tsx",
   },
   {
-    loading: "[workspace]/pages/loading.tsx",
+    loading: "[workspace]/pages/(list)/loading.tsx",
     view: "PagesListView",
-    page: "[workspace]/pages/page.tsx",
+    page: "[workspace]/pages/(list)/page.tsx",
   },
   {
     loading: "[workspace]/pages/[id]/responses/loading.tsx",

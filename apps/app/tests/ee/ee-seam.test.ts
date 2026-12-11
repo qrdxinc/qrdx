@@ -70,7 +70,9 @@ const SEAM: Record<string, string[]> = {
   "app/(app)/p/_lib/public-page.ts": ["white-label/access"],
   "app/(app)/p/[slug]/page.tsx": ["white-label/access"],
   "app/(app)/dashboard/pages/_lib/landing-pages.ts": ["white-label/access"],
-  "app/(app)/dashboard/[workspace]/pages/[id]/page.tsx": ["white-label/access"],
+  "app/(app)/dashboard/[workspace]/pages/[id]/(editor)/page.tsx": [
+    "white-label/access",
+  ],
   "app/(app)/dashboard/[workspace]/codes/[id]/change-type/page.tsx": [
     "white-label/access",
   ],

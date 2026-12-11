@@ -9,8 +9,8 @@ import { isArtAvailable } from "@/lib/ai/art-availability";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { AI_CHAT_NAMESPACES } from "@/lib/i18n/playground";
 import { requireLocale } from "@/lib/i18n/server";
-import { AIAnnouncement } from "./components/ai-announcement";
-import { AIChatHero } from "./components/ai-chat-hero";
+import { AIAnnouncement } from "../components/ai-announcement";
+import { AIChatHero } from "../components/ai-chat-hero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requireLocale();

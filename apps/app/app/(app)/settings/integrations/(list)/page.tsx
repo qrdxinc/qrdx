@@ -21,11 +21,11 @@ import {
 } from "@/lib/integration-availability-rules";
 import { localizeIntegrations } from "@/lib/integration-copy-server";
 import { isIntegrationConfigured } from "@/lib/integration-oauth";
-import { SettingsHeader } from "../components/settings-header";
+import { SettingsHeader } from "../../components/settings-header";
 import {
   IntegrationsClient,
   type IntegrationWithStatus,
-} from "./components/integrations-client";
+} from "../components/integrations-client";
 
 // Initialize integrations on module load
 initializeIntegrations();

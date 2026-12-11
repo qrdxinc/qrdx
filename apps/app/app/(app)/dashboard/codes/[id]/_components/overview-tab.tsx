@@ -100,7 +100,7 @@ export async function OverviewTab({
 
 /**
  * The Overview tab drawn from its data; one code's skeleton
- * ([workspace]/codes/[id]/loading.tsx) renders it from a sample.
+ * ([workspace]/codes/[id]/(code)/loading.tsx) renders it from a sample.
  */
 export async function OverviewTabView({
   code,

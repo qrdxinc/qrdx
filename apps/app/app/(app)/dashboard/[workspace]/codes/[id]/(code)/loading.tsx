@@ -20,7 +20,7 @@ import { requestWorkspaceSlug } from "@/lib/scope";
 const CODE = SAMPLE_CODES[0];
 
 /**
- * One code's skeleton ([workspace]/codes/[id]/page.tsx in its Overview
+ * One code's skeleton ([workspace]/codes/[id]/(code)/page.tsx in its Overview
  * shape, the tab most visits open): the back link, the code's header and
  * tabs, then the Overview tab itself (OverviewTabView), all rendered from a
  * sample code with nothing set up yet and drawn as bars by LoadingRegion's

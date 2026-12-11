@@ -40,7 +40,7 @@ export function AIChatHero() {
     handleRedirectAndThemeGeneration(promptData);
   });
 
-  // The page's own hero holds the heading (app/[lang]/(home)/ai/page.tsx);
+  // The page's own hero holds the heading (app/[lang]/(home)/ai/(chat)/page.tsx);
   // this is the prompt box and its quick suggestions under it.
   return (
     <div className="flex w-full flex-col gap-2">
