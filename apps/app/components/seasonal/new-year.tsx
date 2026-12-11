@@ -291,7 +291,12 @@ function NewYearPage({ stage }: { stage: HTMLDivElement }) {
     <>
       {bottle && (
         <ClearOfHeader stage={stage} grid={grid} columns={columns}>
-          <RuleSnow x={bottle.x} y={bottle.rule} width={BOTTLE_WIDTH} />
+          <RuleSnow
+            x={bottle.x}
+            y={bottle.rule}
+            width={BOTTLE_WIDTH}
+            side={bottle.side}
+          />
           <Champagne style={{ left: bottle.x, top: bottle.y }} />
         </ClearOfHeader>
       )}

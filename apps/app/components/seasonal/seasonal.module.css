@@ -394,22 +394,6 @@
   }
 }
 
-/* Christmas & New Year: snow settled on the real rule a piece stands on, in
-   the snow's colour (snowfall.tsx), two pixel steps lying on the line. */
-.ruleSnow {
-  --snow: rgb(21 93 252 / 0.26);
-  position: absolute;
-  height: 3px;
-  background:
-    linear-gradient(var(--snow), var(--snow)) 0 100% / 100% 2px no-repeat,
-    linear-gradient(var(--snow), var(--snow)) 30% 0 / 44% 1px no-repeat;
-  pointer-events: none;
-}
-
-:global(.dark) .ruleSnow {
-  --snow: rgb(255 255 255 / 0.4);
-}
-
 .tree,
 .snowman,
 .gift,

@@ -1,5 +1,5 @@
 import { cn } from "@repo/design-system/lib/utils";
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useId } from "react";
 import { HALLOWEEN_PUMPKIN } from "./halloween-presets";
 import styles from "./seasonal.module.css";
 
@@ -401,6 +401,79 @@ export function Sprite({
         />
       ))}
       {children}
+    </svg>
+  );
+}
+
+// Settled snow's pixels, one 48 px tile (x, y, width) on a 3 px row.
+const LEDGE = [
+  [0, 2, 48],
+  [2, 1, 9],
+  [4, 0, 4],
+  [17, 1, 5],
+  [27, 1, 12],
+  [30, 0, 3],
+  [35, 0, 2],
+  [44, 1, 3],
+] as const;
+
+/**
+ * A thin line of settled snow in the snow's pixels, 3 px tall, its last row
+ * lying on the line under it: the season bar's cap along its bottom edge, and
+ * the snow on a rule where a piece stands (christmas.tsx, RuleSnow). With a
+ * `width` its ends thin out, two pixels a row.
+ */
+export function SnowLedge({
+  width,
+  className,
+  style,
+}: {
+  width?: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const id = useId();
+  const fill = `url(#${id})`;
+  return (
+    <svg
+      aria-hidden
+      width={width}
+      height={3}
+      shapeRendering="crispEdges"
+      className={cn(
+        "pointer-events-none h-[3px] text-[rgb(21_93_252/0.24)] dark:text-white/40",
+        className,
+      )}
+      style={style}
+    >
+      <defs>
+        <pattern id={id} width="48" height="3" patternUnits="userSpaceOnUse">
+          {LEDGE.map(([x, y, w]) => (
+            <rect
+              key={`${x}-${y}`}
+              x={x}
+              y={y}
+              width={w}
+              height="1"
+              fill="currentColor"
+            />
+          ))}
+        </pattern>
+      </defs>
+      {width === undefined ? (
+        <rect width="100%" height="3" fill={fill} />
+      ) : (
+        [0, 1, 2].map((row) => (
+          <rect
+            key={row}
+            x={(2 - row) * 2}
+            y={row}
+            width={Math.max(0, width - (2 - row) * 4)}
+            height="1"
+            fill={fill}
+          />
+        ))
+      )}
     </svg>
   );
 }
