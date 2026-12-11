@@ -1,6 +1,5 @@
 "use client";
 
-import { ModuleWave } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
@@ -17,6 +16,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { SettingsTag } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
+import { Skeleton } from "@/components/clean/skeleton";
 import { LoadMore } from "@/components/load-more";
 import { loadMoreAuditEvents } from "@/ee/audit-log/actions";
 import {
@@ -34,10 +34,13 @@ import type {
   AuditEventView,
   AuditPage,
 } from "@/ee/audit-log/queries";
+import { sampleAuditEvents } from "@/ee/audit-log/samples";
 import { useCursorList } from "@/lib/hooks/use-cursor-list";
 import { useMounted } from "@/lib/hooks/use-mounted";
 
 const ALL = "all";
+/** What "Load more" draws while the next page comes: three typical rows. */
+const NEXT_PAGE_SAMPLE = sampleAuditEvents(3);
 
 /** Until the page has mounted, times show in UTC (the server's rendering). */
 function useTimeFormat() {
@@ -396,7 +399,6 @@ export function AuditLogView({
           </Button>
         )}
         <div className="flex w-full items-center gap-2 sm:ms-auto sm:w-auto">
-          {navigating && <ModuleWave aria-hidden className="size-4" />}
           <Button
             asChild
             className="max-sm:h-10 max-sm:flex-1"
@@ -415,18 +417,32 @@ export function AuditLogView({
         shorter date range at a time.
       </p>
 
-      {events.length === 0 ? (
-        <p className="text-muted-foreground border-y py-10 text-center text-sm">
-          {filtered
-            ? "Nothing matches these filters."
-            : "Nothing recorded yet. Changes people make in this workspace show up here."}
-        </p>
-      ) : (
-        <ul aria-label="Audit log" className="qs-list">
-          {events.map((event) => (
-            <EventRow event={event} format={format} key={event.id} />
-          ))}
-        </ul>
+      {/* Another filter's events load in place: the list turns to bars
+          (its own shapes) until they arrive. */}
+      <Skeleton label="Loading…" loading={navigating}>
+        {events.length === 0 ? (
+          <p className="text-muted-foreground border-y py-10 text-center text-sm">
+            {filtered
+              ? "Nothing matches these filters."
+              : "Nothing recorded yet. Changes people make in this workspace show up here."}
+          </p>
+        ) : (
+          <ul aria-label="Audit log" className="qs-list">
+            {events.map((event) => (
+              <EventRow event={event} format={format} key={event.id} />
+            ))}
+          </ul>
+        )}
+      </Skeleton>
+      {/* The next page's rows, as bars, while it loads (on the list's last line). */}
+      {list.loading && (
+        <Skeleton label="Loading…" loading>
+          <ul className="qs-list -mt-px">
+            {NEXT_PAGE_SAMPLE.map((event) => (
+              <EventRow event={event} format={format} key={event.id} />
+            ))}
+          </ul>
+        </Skeleton>
       )}
 
       <LoadMore

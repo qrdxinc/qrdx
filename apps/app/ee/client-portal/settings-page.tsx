@@ -10,6 +10,11 @@ import { ExportSquare } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { use } from "react";
+import {
+  daysAgo,
+  SAMPLE_WORKSPACE,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/loading-samples";
 import {
   SettingsNotice,
   SettingsStack,
@@ -39,9 +44,11 @@ import {
   PortalUnavailableError,
   portalUrlFor,
 } from "@/ee/client-portal/manage";
+import { portalPath } from "@/ee/client-portal/paths";
 import { PortalBrandingForm } from "@/ee/client-portal/portal-branding-form";
 import { PortalClientsManager } from "@/ee/client-portal/portal-clients-manager";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { baseUrl } from "@/lib/metadata";
 import { can, forbiddenMessage } from "@/lib/permissions";
 import { getOwnerPlanForOrganization, getPlanLimits } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
@@ -259,6 +266,100 @@ export default async function ClientPortalSettingsPage() {
             canInvite={allowed}
             clients={clients}
             folders={folders}
+          />
+        </PageSection>
+      </SettingsStack>
+    </>
+  );
+}
+
+// What the page's loading.tsx draws as bars while it loads (never shown,
+// only measured): the page's own parts as an owner on Business sees them,
+// with sample data shaped like a workspace in use.
+const SAMPLE_FOLDERS = [
+  { id: "sample-folder-menus", name: "Menus", depth: 0 },
+  { id: "sample-folder-events", name: "Events", depth: 0 },
+  { id: "sample-folder-tables", name: "Table cards", depth: 1 },
+];
+
+/**
+ * The client portal settings from sample data: the portal's address, its
+ * branding and two clients with their folders, for
+ * app/(app)/dashboard/[workspace]/settings/clients/loading.tsx. The plan
+ * wall and notices aren't drawn.
+ */
+export function ClientPortalSettingsSample() {
+  const t = use(getAppTranslations("app.dashboard.settings.clients.page"));
+  const portalUrl = new URL(
+    portalPath(SAMPLE_WORKSPACE.slug),
+    baseUrl.origin,
+  ).toString();
+  return (
+    <>
+      <SettingsHeader
+        description={t("giveClientsAReadOnly")}
+        title={t("clientPortal")}
+      />
+      <SettingsStack>
+        <PageSection
+          className="qs-row"
+          description={t("clientsSignInHereWith")}
+          title={t("portalAddress")}
+        >
+          <div className="flex items-center gap-1">
+            <code className="qs-mono bg-muted/50 min-w-0 flex-1 truncate border px-3 py-2">
+              {portalUrl}
+            </code>
+            <CopyButton
+              className="size-9 shrink-0 [&>svg]:size-4"
+              successMessage={{ title: t("portalLinkCopied") }}
+              textToCopy={portalUrl}
+            />
+            <Button aria-label={t("openThePortal")} size="icon" variant="ghost">
+              <ExportSquare />
+            </Button>
+          </div>
+        </PageSection>
+
+        <PageSection
+          className="qs-row"
+          description={t("thePortalShowsThisName")}
+          title={t("branding")}
+        >
+          <PortalBrandingForm
+            brand={null}
+            canEdit
+            fallback={{ name: SAMPLE_WORKSPACE.name, logo: null }}
+          />
+        </PageSection>
+
+        <PageSection
+          description={t("clientsArentMembersOfThe")}
+          title={t("clients")}
+        >
+          <PortalClientsManager
+            canInvite
+            clients={[
+              {
+                id: "sample-client-1",
+                email: "marta@harborevents.example",
+                name: "Marta Lindqvist",
+                folderIds: ["sample-folder-events"],
+                invitedAt: daysAgo(30).toISOString(),
+                acceptedAt: daysAgo(29).toISOString(),
+                lastSeenAt: daysAgo(2).toISOString(),
+              },
+              {
+                id: "sample-client-2",
+                email: "owen@baysidecatering.example",
+                name: "Owen Mbeki",
+                folderIds: ["sample-folder-menus", "sample-folder-tables"],
+                invitedAt: daysAgo(6).toISOString(),
+                acceptedAt: null,
+                lastSeenAt: null,
+              },
+            ]}
+            folders={SAMPLE_FOLDERS}
           />
         </PageSection>
       </SettingsStack>
