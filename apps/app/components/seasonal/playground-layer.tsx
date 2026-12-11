@@ -41,18 +41,14 @@ const GHOST_SIZE = 36;
 type CanvasSeason = "halloween" | "christmas" | "new-year";
 
 /**
- * The character on the canvas's bottom-right edge: its size (a whole multiple
- * of its pixel grid, plus the snow mound under the standing ones) and
- * preferred `right`.
+ * The character standing on the canvas's bottom edge, right corner: its size
+ * (a whole multiple of its pixel grid) and preferred `right`.
  */
 const CORNER: Record<CanvasSeason, Size & { right: number }> = {
-  halloween: { width: 48, height: spriteHeight("cat", 48), right: 14 },
-  christmas: { width: 38, height: spriteHeight("snowman", 38) + 8, right: 18 },
-  "new-year": {
-    width: 22,
-    height: spriteHeight("champagne", 22) + 8,
-    right: 20,
-  },
+  // The cat at 2× (32 px): at 3× it would come too close to the code.
+  halloween: { width: 32, height: spriteHeight("cat", 32), right: 14 },
+  christmas: { width: 38, height: spriteHeight("snowman", 38), right: 18 },
+  "new-year": { width: 22, height: spriteHeight("champagne", 22), right: 20 },
 };
 
 /**
@@ -299,16 +295,12 @@ function CanvasLayers({
         rects.push(rect);
         continue;
       }
-      // Full-size wrapper: use the bounds of what it actually shows.
-      const content = [...child.querySelectorAll("svg, canvas, img, h3, p")]
-        .map((el) => el.getBoundingClientRect())
-        .filter((r) => r.width > 0 && r.height > 0);
-      if (content.length === 0) continue;
-      const left = Math.min(...content.map((r) => r.left));
-      const top = Math.min(...content.map((r) => r.top));
-      const right = Math.max(...content.map((r) => r.right));
-      const bottom = Math.max(...content.map((r) => r.bottom));
-      rects.push(new DOMRect(left, top, right - left, bottom - top));
+      // Full-size wrapper: each thing it actually shows (the code, the
+      // empty-state text, the badges), so a character can stand in the gap
+      // between them on the canvas's bottom edge.
+      for (const el of child.querySelectorAll("svg, canvas, img, h3, p")) {
+        rects.push(el.getBoundingClientRect());
+      }
     }
     const chips = chipsRef.current?.getBoundingClientRect();
     if (chips) rects.push(chips);
@@ -383,14 +375,14 @@ function CanvasLayers({
           )}
           {season === "christmas" && (
             <Snowman
-              style={{ right: cornerRight, bottom: 8 }}
+              style={{ right: cornerRight, bottom: 0 }}
               width={CORNER.christmas.width}
               avoid={avoid}
             />
           )}
           {season === "new-year" && (
             <Champagne
-              style={{ right: cornerRight, bottom: 8 }}
+              style={{ right: cornerRight, bottom: 0 }}
               width={CORNER["new-year"].width}
               avoid={avoid}
             />

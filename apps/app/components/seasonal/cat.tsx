@@ -33,11 +33,15 @@ export function SittingCat({
   avoid,
   right = 20,
   size = 52,
+  at,
 }: {
   stage: HTMLElement;
   avoid?: AvoidRects;
+  /** On a container's bottom edge, this far from its right side */
   right?: number;
   size?: number;
+  /** Or standing at this top-left spot (on a page's rule, anchors.ts) */
+  at?: { x: number; y: number };
 }) {
   const catRef = useRef<HTMLButtonElement>(null);
   const bubbleRef = useRef<HTMLSpanElement>(null);
@@ -185,7 +189,11 @@ export function SittingCat({
       data-mood="idle"
       data-blink="false"
       data-bubble="false"
-      style={{ right, width: size }}
+      style={
+        at
+          ? { left: at.x, top: at.y, bottom: "auto", width: size }
+          : { right, width: size }
+      }
     >
       <span ref={bubbleRef} className={styles.bubble}>
         Meow!

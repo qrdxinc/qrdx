@@ -111,8 +111,8 @@ let nextConfig: NextConfig = {
       },
     },
   },
-  // Geist for the Open Graph images (@repo/design-system/og/brand reads the
-  // fonts at runtime), as in the main app.
+  // The Open Graph images' fonts (@repo/design-system/og/brand reads them at
+  // runtime), as in the main app.
   outputFileTracingIncludes: {
     "/**": [OG_FONT_GLOB],
   },

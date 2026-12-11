@@ -358,9 +358,9 @@ let nextConfig: NextConfig = {
       "process.env.ADMIN_CONSOLE_URL": process.env.ADMIN_CONSOLE_URL ?? "",
     },
   },
-  // Geist (@repo/design-system/og/font-files) for server images: OG cards,
-  // and frame labels drawn from its glyph outlines (lib/qr-text-outline.ts),
-  // read at runtime wherever a PNG is rasterized.
+  // The fonts for server images (@repo/design-system/og/font-files): the OG
+  // cards' faces, and Geist for frame labels drawn from its glyph outlines
+  // (lib/qr-text-outline.ts), read at runtime wherever a PNG is rasterized.
   // The conversion tracking script (ee/conversions/script.ts) is read from
   // disk when /conversions.js is built; traced in case it's ever rebuilt.
   outputFileTracingIncludes: {

@@ -1,5 +1,5 @@
 import { cn } from "@repo/design-system/lib/utils";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { HALLOWEEN_PUMPKIN } from "./halloween-presets";
 import styles from "./seasonal.module.css";
 
@@ -345,6 +345,7 @@ export function Sprite({
   grid,
   parts,
   className,
+  style,
   children,
 }: {
   name: SpriteName;
@@ -355,6 +356,7 @@ export function Sprite({
   /** Classes for the pixels that move: pupils, lights, glints. */
   parts?: Partial<Record<SpritePart, string>>;
   className?: string;
+  style?: CSSProperties;
   /** Drawn on top, in the grid's own coordinates (eyelids). */
   children?: ReactNode;
 }) {
@@ -385,6 +387,7 @@ export function Sprite({
         "pointer-events-none block select-none",
         className,
       )}
+      style={style}
     >
       {[...paths].map(([letter, d]) => (
         <path

@@ -86,17 +86,17 @@ function page(codes: string[], show = 256): string {
 <title>qrdx sample</title>
 <style>
   :root { color-scheme: light dark; }
-  body { margin: 0; background: #eef0f3; }
+  body { margin: 0; background: #fafafa; }
   #stage {
     box-sizing: border-box; width: 900px; margin: 120px auto; padding: 56px 40px;
     display: flex; align-items: center; justify-content: center; gap: 48px;
-    background: #ffffff; border-radius: 12px;
+    background: #ffffff;
   }
   #stage > div { flex: none; width: ${show}px; }
   #stage svg { display: block; width: 100%; height: auto; }
   @media (prefers-color-scheme: dark) {
-    body { background: #111318; }
-    #stage { background: #1b1d23; }
+    body { background: #0f0f11; }
+    #stage { background: #0a0a0b; }
   }
 </style>
 </head>

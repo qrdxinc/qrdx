@@ -1,7 +1,8 @@
-// The [lang] pages' Open Graph cards are drawn with Geist, which has Latin
-// and Cyrillic only (lib/i18n/og-locale.ts). Languages in other scripts keep
-// the English card; every other language's card text must stay in scripts
-// Geist can draw, or the card shows empty boxes.
+// The [lang] pages' Open Graph cards are drawn with the Funnel faces and
+// Geist, which together have Latin and Cyrillic only (lib/i18n/og-locale.ts).
+// Languages in other scripts keep the English card; every other language's
+// card text must stay in scripts those fonts can draw, or the card shows
+// empty boxes.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -21,7 +22,7 @@ function strings(value: unknown): string[] {
 }
 
 describe("Open Graph card text", () => {
-  it("stays English where Geist lacks the script", async () => {
+  it("stays English where the fonts lack the script", async () => {
     for (const locale of OG_ENGLISH_LOCALES) {
       const params = Promise.resolve({ lang: LOCALE_INFO[locale].segment });
       expect(await ogTextLocale(params)).toBe("en");
