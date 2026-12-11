@@ -29,6 +29,7 @@ export function AdminPageSkeleton({
   columns,
   sample,
   rows = 10,
+  list,
   before,
 }: {
   title: string;
@@ -38,10 +39,12 @@ export function AdminPageSkeleton({
   /** The list has its own search at the end of the bar. */
   search?: boolean;
   /** The list's column heads. */
-  columns: readonly string[];
+  columns?: readonly string[];
   /** A row of typical content, repeated. */
-  sample: SampleRow;
+  sample?: SampleRow;
   rows?: number;
+  /** The page's own list when it isn't a table (the abuse page's report rows), drawn from samples. */
+  list?: ReactNode;
   /** Anything the page shows above the bar (its figures). */
   before?: ReactNode;
 }) {
@@ -70,32 +73,35 @@ export function AdminPageSkeleton({
             )}
           </div>
         )}
-        <div className={LIST_WRAP}>
-          <Table className={LIST_TABLE}>
-            <TableHeader>
-              <TableRow>
-                {columns.map((column) => (
-                  <TableHead key={column}>{column}</TableHead>
-                ))}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {Array.from({ length: rows }, (_, row) => (
-                <TableRow key={row}>
-                  {sample.map((cell, index) => (
-                    <TableCell
-                      data-label={index === 0 ? undefined : columns[index]}
-                      data-primary={index === 0 ? "" : undefined}
-                      key={index}
-                    >
-                      {cell}
-                    </TableCell>
+        {list ??
+          (columns && sample && (
+            <div className={LIST_WRAP}>
+              <Table className={LIST_TABLE}>
+                <TableHeader>
+                  <TableRow>
+                    {columns.map((column) => (
+                      <TableHead key={column}>{column}</TableHead>
+                    ))}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {Array.from({ length: rows }, (_, row) => (
+                    <TableRow key={row}>
+                      {sample.map((cell, index) => (
+                        <TableCell
+                          data-label={index === 0 ? undefined : columns[index]}
+                          data-primary={index === 0 ? "" : undefined}
+                          key={index}
+                        >
+                          {cell}
+                        </TableCell>
+                      ))}
+                    </TableRow>
                   ))}
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+                </TableBody>
+              </Table>
+            </div>
+          ))}
       </div>
     </PageSkeleton>
   );
