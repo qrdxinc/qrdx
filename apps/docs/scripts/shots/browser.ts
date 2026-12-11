@@ -115,6 +115,11 @@ export class Browser {
       timezoneId: "Europe/Lisbon",
     });
     await page.cdp.send("Emulation.setLocaleOverride", { locale: "en-US" });
+    // No seasonal layer (snow, holiday pieces, holiday styles first): the app's
+    // own `?season=off` preview, remembered for the tab (lib/seasonal.ts).
+    await page.cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+      source: `try { sessionStorage.setItem("qrdx:season-override", "off"); } catch {}`,
+    });
     const browser = new Browser(page, options);
     await browser.setViewport(
       width,
@@ -199,15 +204,28 @@ export class Browser {
     await sleep(extra);
   }
 
+  /** The sign-in form's button: its label depends on what the deployment offers. */
+  async emailButton(): Promise<string> {
+    return (await this.page.evaluate(
+      `() => window.__e2e.byRole("button", "Email me a code", { exact: true }) ? "Email me a code" : "Continue"`,
+    )) as string;
+  }
+
   /** Signs in as `email` through the sign-in page; the code is read from the dev server's log. */
   async signIn(email: string, devLog: string): Promise<void> {
     const since = statSync(devLog).size;
     await this.page.goto(`${this.baseUrl}/sign-in`, { wait: 1500 });
     await this.settle();
-    await this.driver.waitText("Email me a code", 60_000);
+    await this.driver.waitFor(
+      `() => !!(window.__e2e && window.__e2e.byLabel("Email address"))`,
+      60_000,
+    );
     await this.driver.rejectCookies();
     await this.driver.fill("Email address", email);
-    await this.driver.click("button", "Email me a code", { exact: true });
+    // "Continue" where the address can lead to SSO or a passkey, "Email me a code" elsewhere.
+    await this.driver.click("button", await this.emailButton(), {
+      exact: true,
+    });
     const pattern = new RegExp(
       `sign-in code for ${email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: (\\d{6})`,
     );
@@ -440,10 +458,11 @@ export class Browser {
         await sleep(this.motion ? 250 : 120);
       },
       waitText: async (text, timeout = 20_000) => {
-        await this.page.waitFor(`(t) => document.body.innerText.includes(t)`, {
-          timeout,
-          args: [text] as never[],
-        });
+        // Any case: innerText follows text-transform, and the app sets buttons and labels in capitals.
+        await this.page.waitFor(
+          `(t) => document.body.innerText.toLowerCase().includes(t.toLowerCase())`,
+          { timeout, args: [text] as never[] },
+        );
       },
       waitFor: async (fn, timeout = 20_000) => {
         await this.page.waitFor(fn, { timeout });
