@@ -11,7 +11,8 @@ import { ArrowRight } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { loadQRArtImage, QRCodeSVG } from "qrdx";
 import type { QRArtImage, QRArtMode } from "qrdx/types";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useStory } from "@/components/fx/use-story";
 import { SpotlightCard } from "@/components/fx";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { PRESSABLE } from "@/components/mockups/motion";
@@ -85,6 +86,15 @@ function ArtExample({ style, mode, title }: (typeof EXAMPLES)[number]) {
   const t = useTranslations("aiArt.vector");
   const art = SHOWCASE_STYLES[style].art;
   const image = useArtImage(art?.src, art?.mode ?? "logo");
+  // While the card is on screen, the code turns from plain to its art and
+  // back (a blur crossfade): what Logo QR and Image QR do. It ends on the art.
+  const frame = useRef<HTMLDivElement>(null);
+  const { step, playing } = useStory(frame, {
+    holds: [1600, 2600],
+    startDelay: 1800,
+    disabled: !image,
+  });
+  const plain = playing && step === 0;
 
   return (
     <Link
@@ -98,7 +108,18 @@ function ArtExample({ style, mode, title }: (typeof EXAMPLES)[number]) {
           PRESSABLE,
         )}
       >
-        <div className="grid aspect-square w-full max-w-56 shrink-0 place-items-center self-center rounded-lg bg-white p-4 ring-1 ring-black/5 sm:w-44 sm:self-auto dark:ring-white/10">
+        <div
+          className="grid aspect-square w-full max-w-56 shrink-0 place-items-center self-center rounded-lg bg-white p-4 ring-1 ring-black/5 sm:w-44 sm:self-auto dark:ring-white/10"
+          ref={frame}
+        >
+          {image && (
+            <QRCodeSVG
+              {...showcaseProps(style, { value: VALUE, size: 160 })}
+              aria-hidden="true"
+              className="qx-swap col-start-1 row-start-1 size-full"
+              data-on={plain}
+            />
+          )}
           <QRCodeSVG
             {...showcaseProps(style, {
               value: VALUE,
@@ -106,9 +127,10 @@ function ArtExample({ style, mode, title }: (typeof EXAMPLES)[number]) {
               artImage: image,
             })}
             className={cn(
-              "size-full transition-opacity duration-300",
+              "qx-swap col-start-1 row-start-1 size-full transition-opacity duration-300",
               !image && "opacity-60",
             )}
+            data-on={!plain}
           />
         </div>
         <div className="flex flex-col gap-2">
