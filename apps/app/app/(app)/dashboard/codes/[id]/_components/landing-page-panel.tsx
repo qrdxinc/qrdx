@@ -60,7 +60,8 @@ export async function LandingPagePanel({ codeId }: { codeId: string }) {
               {t("view")}
             </a>
           </Button>
-          <Button asChild size="sm">
+          {/* Outlined: the page head's Edit link is the screen's one filled button. */}
+          <Button asChild size="sm" variant="outline">
             <Link
               href={workspaceLink(
                 slug,

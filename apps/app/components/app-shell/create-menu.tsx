@@ -46,12 +46,29 @@ export function mainCreateKind(
 }
 
 /**
- * The app's one "make something" entry point and the screen's one primary
- * action: a blue split button at the end of the top bar (styles/
- * clean-calm.css .qa-split). The main half makes what the area is about (a
- * page in Pages & forms, a barcode among the barcodes, else a dynamic code);
- * the arrow lists everything. Page heads don't repeat it. Settings pages
- * have their own primary (Save), so it stays out of them.
+ * One code, page or barcode's own page, where that thing's main action
+ * (Edit link, Save) is the screen's filled button and Create steps back.
+ */
+export function isDetailPath(pathname: string | null, slug: string | null) {
+  if (!(pathname && slug)) return false;
+  const rest = pathname.slice(workspaceHref(slug).length);
+  const match = /^\/(codes|pages|barcodes)\/([^/]+)/.exec(rest);
+  if (!match) return false;
+  const [, area, id] = match;
+  if (area === "codes") return id !== "import" && id !== "keep";
+  if (area === "barcodes") return id !== "new";
+  return true;
+}
+
+/**
+ * The app's one "make something" entry point and, on a list or Home, the
+ * screen's one primary action: a blue split button at the end of the top
+ * bar (styles/clean-calm.css .qa-split). The main half makes what the area
+ * is about (a page in Pages & forms, a barcode among the barcodes, else a
+ * dynamic code); the arrow lists everything. Page heads don't repeat it. On
+ * one code's (page's, barcode's) own page it turns outlined, so that
+ * thing's own action leads; settings pages have their own primary (Save),
+ * so it stays out of them.
  */
 export function CreateMenu() {
   const t = useTranslations("app.shell.createMenu");
@@ -71,7 +88,10 @@ export function CreateMenu() {
         : t("newCode");
 
   return (
-    <div className="qa-split">
+    <div
+      className="qa-split"
+      data-quiet={isDetailPath(pathname, slug) || undefined}
+    >
       <Button
         aria-label={main === "code" ? t("newDynamicQrCode") : mainLabel}
         onClick={() => create(main)}

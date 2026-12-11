@@ -517,3 +517,73 @@
   border-color: var(--hc-line2);
   color: var(--hc-ink);
 }
+
+/* On one thing's own page the split steps back to a hairline: that page's own action is the filled one. */
+.qa-calm .qa-split[data-quiet] {
+  border: 1px solid var(--hc-line2);
+  background: transparent;
+}
+.qa-calm .qa-top .qa-split[data-quiet] > [data-slot] {
+  background: transparent;
+  color: var(--hc-ink);
+}
+.qa-calm .qa-top .qa-split[data-quiet] > [data-slot] + [data-slot] {
+  border-inline-start-color: var(--hc-line2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-calm .qa-top .qa-split[data-quiet] > [data-slot]:hover {
+    background: var(--qc-hov);
+  }
+}
+
+/* =================== one code's page =================== */
+
+/* The summary: the code itself (56 px), then its name and status over the short link and what it opens. */
+.qc-code {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.qc-code-qr {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  padding: 3px;
+}
+.qc-code-links {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  font-size: 13px;
+  color: var(--hc-mute);
+}
+.qc-code-links > dd {
+  max-width: 100%;
+}
+.qc-code-short {
+  font: 400 13px / 20px var(--hc-mono);
+  color: var(--hc-ink2);
+}
+.qc-code-dest {
+  min-width: 0;
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qc-code-dest:hover {
+    color: var(--hc-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (max-width: 639px) {
+  .qc-code {
+    align-items: flex-start;
+  }
+  .qc-code-qr {
+    width: 48px;
+    height: 48px;
+  }
+}
