@@ -47,7 +47,7 @@ import {
 } from "react";
 import { type CommunityResult, toggleCommunityLike } from "@/actions/community";
 import { getCommunityThemes } from "@/actions/community-themes";
-import { Skeleton } from "@/components/clean/skeleton";
+import { Skeleton, SkeletonBox } from "@/components/clean/skeleton";
 import { DesignQr } from "@/components/community/design-qr";
 import { PublishThemeDialog } from "@/components/community/publish-theme-dialog";
 import { QRSaveDialog } from "@/components/editor/qr-save-dialog";
@@ -786,14 +786,15 @@ function CommunitySheetBody({
                     {loaded.map((theme) => (
                       <ThemeCard
                         busy={busyId === theme.id}
-                        current={isDeepEqual(
-                          currentStyles,
-                          lookStyles(theme.styles),
-                        )}
+                        current={
+                          loaded !== SAMPLE_THEMES &&
+                          isDeepEqual(currentStyles, lookStyles(theme.styles))
+                        }
                         key={theme.id}
                         onApply={() => apply(theme)}
                         onLike={() => like(theme)}
                         rootRef={scrollRef}
+                        sample={loaded === SAMPLE_THEMES}
                         theme={theme}
                       />
                     ))}
@@ -856,6 +857,7 @@ function CommunitySheetBody({
                           onApply={noop}
                           onLike={noop}
                           rootRef={scrollRef}
+                          sample
                           theme={theme}
                         />
                       ))}
@@ -893,6 +895,7 @@ function ThemeCard({
   onApply,
   onLike,
   rootRef,
+  sample = false,
 }: {
   theme: CommunityTheme;
   current: boolean;
@@ -900,6 +903,8 @@ function ThemeCard({
   onApply: () => void;
   onLike: () => void;
   rootRef: RefObject<HTMLDivElement | null>;
+  /** A card for a skeleton to measure: its design is never drawn */
+  sample?: boolean;
 }) {
   const locale = useLocale();
   const t = useTranslations("editor.communitySheet");
@@ -919,13 +924,13 @@ function ThemeCard({
       >
         <span
           className={cn(
-            "relative block aspect-square overflow-hidden rounded-lg bg-white p-1.5 ring-1 ring-black/5 transition-transform group-active:scale-[0.97] dark:ring-white/10",
+            "relative block aspect-square overflow-hidden rounded-lg p-1.5 ring-1 ring-black/5 transition-transform group-active:scale-[0.97] dark:ring-white/10",
             current && "ring-foreground/60 ring-2",
           )}
           // One bar while a skeleton measures the card (its white plate never shows)
           skullet-block=""
         >
-          <LazyDesign rootRef={rootRef} style={theme.styles} />
+          {!sample && <LazyDesign rootRef={rootRef} style={theme.styles} />}
           {current && (
             <span className="bg-foreground text-background absolute top-1 inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
               <Tick className="size-2.5" />
@@ -1009,9 +1014,16 @@ function LazyDesign({
     return () => observer.disconnect();
   }, [visible, rootRef]);
 
+  // A bar until it's drawn; then the code on its white plate, at once.
   return (
     <span className="block size-full" ref={ref}>
-      {visible && <DesignQr className="size-full" style={style} />}
+      {visible ? (
+        <span className="absolute inset-0 bg-white p-1.5">
+          <DesignQr className="size-full" style={style} />
+        </span>
+      ) : (
+        <SkeletonBox height="100%" radius={0} width="100%" />
+      )}
     </span>
   );
 }

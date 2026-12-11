@@ -2,6 +2,7 @@
 
 import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
+import { useSyncExternalStore } from "react";
 import { PageSkeleton } from "@/components/clean/skeleton";
 
 /** A box drawn as one bar while loading (an icon, a mark, a field, the code). */
@@ -299,4 +300,28 @@ export function PlaygroundSkeleton() {
       </div>
     </PageSkeleton>
   );
+}
+
+const noSubscription = () => () => undefined;
+
+/**
+ * Puts the script that draws skeletons' bars in the first HTML, ahead of
+ * every skeleton on the page. The library sends it with the first skeleton
+ * the server renders, and that isn't always the first one the page paints:
+ * the editor's own fallbacks can render before the route's loading view and
+ * stream in after it, leaving the painted one without bars until then. This
+ * empty, hidden skeleton at the top of the playground renders first; the
+ * browser drops it as soon as the page is live.
+ */
+export function SkeletonScript() {
+  const server = useSyncExternalStore(
+    noSubscription,
+    () => false,
+    () => true,
+  );
+  return server ? (
+    <PageSkeleton className="hidden" label="">
+      <span />
+    </PageSkeleton>
+  ) : null;
 }

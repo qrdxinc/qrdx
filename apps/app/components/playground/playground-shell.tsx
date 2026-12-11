@@ -6,6 +6,7 @@ import { InviteNote } from "@/components/invites/invite-note";
 import { SeasonalPlayground } from "@/components/seasonal/playground-layer";
 import { organizationSchema } from "@/lib/seo-schema";
 import { Providers } from "./playground-providers";
+import { SkeletonScript } from "./playground-skeleton";
 
 /**
  * The playground's page frame: the full-height editor, which carries its
@@ -29,6 +30,7 @@ export function PlaygroundShell({
 }) {
   return (
     <Providers>
+      <SkeletonScript />
       <JsonLd data={organizationSchema} />
       <div
         className={cn(
