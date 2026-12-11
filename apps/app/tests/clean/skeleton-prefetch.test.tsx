@@ -64,19 +64,17 @@ afterAll(() => {
   webpackGlobal.__webpack_require__ = undefined;
 });
 
-const { default: Link } = await import("next/dist/client/app-dir/link");
-const { PageSkeleton, Skeleton } = await import(
-  "@/components/clean/skeleton"
-);
+// What `next/link` is in app/ pages; typed as the public component it is.
+const Link = (await import("next/dist/client/app-dir/link"))
+  .default as unknown as typeof import("next/link").default;
+const { PageSkeleton, Skeleton } = await import("@/components/clean/skeleton");
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 // <Link> only needs a mounted router to prefetch; nothing here navigates.
-const ROUTER = {} as NonNullable<
-  React.ContextType<typeof AppRouterContext>
->;
+const ROUTER = {} as NonNullable<React.ContextType<typeof AppRouterContext>>;
 
 interface Code {
   id: string;
@@ -86,6 +84,22 @@ const SAMPLE: Code = { id: "sample-3", name: "Spring menu" };
 
 function CodeRow({ code }: { code: Code }) {
   return <Link href={`/dashboard/harbor/codes/${code.id}`}>{code.name}</Link>;
+}
+
+/** A part that watches itself scroll into view, as an animation or a lazy list does. */
+const tileSeen = vi.fn();
+function Tile() {
+  return (
+    <div
+      data-tile="sample"
+      ref={(element) => {
+        if (element) {
+          new IntersectionObserver(tileSeen).observe(element);
+          tileSeen(element.dataset.tile);
+        }
+      }}
+    />
+  );
 }
 
 const observedHrefs = () =>
@@ -125,9 +139,7 @@ describe("links inside a skeleton's sample", () => {
         </PageSkeleton>
       </>,
     );
-    const sampleLink = container.querySelector(
-      "a[href$='/codes/sample-3']",
-    );
+    const sampleLink = container.querySelector("a[href$='/codes/sample-3']");
     // The sample's link is there (it's measured), inside the hidden copy.
     expect(sampleLink?.closest("[skullet-loading]")).not.toBeNull();
     expect(observedHrefs()).toEqual(["/dashboard/harbor/codes"]);
@@ -147,28 +159,14 @@ describe("links inside a skeleton's sample", () => {
   });
 
   it("still lets every other observer see what's inside a sample", async () => {
-    const tile = vi.fn();
-    function Tile() {
-      return (
-        <div
-          ref={(element) => {
-            if (element) {
-              new IntersectionObserver(tile).observe(element);
-              tile(element.dataset.tile);
-            }
-          }}
-          data-tile="sample"
-        />
-      );
-    }
     await render(
       <PageSkeleton label="Loading…">
         <Tile />
       </PageSkeleton>,
     );
-    expect(tile).toHaveBeenCalledWith("sample");
-    expect(observed.map((target) => target.getAttribute("data-tile"))).toEqual(
-      ["sample"],
-    );
+    expect(tileSeen).toHaveBeenCalledWith("sample");
+    expect(observed.map((target) => target.getAttribute("data-tile"))).toEqual([
+      "sample",
+    ]);
   });
 });
