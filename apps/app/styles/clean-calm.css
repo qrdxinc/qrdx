@@ -588,3 +588,55 @@
     height: 48px;
   }
 }
+
+/* =================== settings =================== */
+
+/* Account settings read like the workspace's (clean-settings.css .qs-stack): each section on one divider, its heading
+   and line over its rows (label left, control right), no panel round it. */
+.qa-calm .qs .qa-sec {
+  padding-top: 32px;
+  border: 0;
+  border-top: 1px solid var(--hc-line);
+  background: transparent;
+}
+.qa-calm .qs .qa-sec > .qa-sec-h {
+  padding: 0 0 4px;
+}
+.qa-calm .qs .qa-sec > :not(.qa-sec-h) {
+  padding-inline: 0;
+}
+.qa-calm .qs .qa-sec > :last-child:not(.qa-sec-h, .qs-rows, .qs-flush) {
+  padding-bottom: 0;
+}
+.qa-calm .qs .qs-rows > * {
+  border-color: var(--qc-div);
+}
+.qa-calm .qs .qs-foot {
+  padding-inline: 16px;
+  border-top: 0;
+  background: var(--qc-panel);
+}
+
+/* Workspace settings: a little more air between sections, which the divider separates. */
+.qa-calm .qs-stack > :is(section, .qs-block) {
+  padding-block: 36px;
+}
+
+/* =================== numbers =================== */
+
+/* Doto belongs to one hero number a page at most (Home's scans). Analytics' figures, the usage meters and the invite
+   counts read in the body face, tabular. */
+.qa-calm .qd-kpi-n,
+.qa-calm .qs-num,
+.qa-calm .qs-stat dd {
+  font-family: var(--hc-sans);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+.qa-calm .qs-num {
+  font-size: 24px;
+  line-height: 1;
+}
