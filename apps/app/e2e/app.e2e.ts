@@ -772,6 +772,11 @@ async function testOrganize(page: Page) {
         // Rename and Delete act on the folder shown.
         await open(page, ws("/codes"));
         await folderMenu(page, folderName);
+        // Reopening the menu before the folder's view lands can lose it to
+        // that navigation; Delete is only listed once the folder is shown.
+        await until(page, `() => location.search.includes("folder=")`, {
+          what: "the folder view",
+        });
         await folderMenu(page, `delete ${folderName}`);
         await click(page, {
           role: "button",
