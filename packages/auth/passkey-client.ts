@@ -123,6 +123,10 @@ export function passkeyStep(
   let cached: { options: Record<string, unknown>; at: number } | null = initial
     ? { options: initial, at: Date.now() }
     : null;
+  // Ends the run whose options are still loading: cancel() comes before its
+  // prompt exists, which cancelCeremony() can't reach, so without this the
+  // prompt would open after the person moved to another method.
+  let stopLoading: (() => void) | null = null;
 
   const load = async (): Promise<
     | { ok: true; options: Record<string, unknown> }
@@ -150,7 +154,15 @@ export function passkeyStep(
       /** The prompt returned a passkey; the server check starts now. */
       onPromptDone?: () => void;
     } = {}): Promise<PasskeyStepResult> => {
-      const loaded = await load();
+      const stopped = new Promise<null>((resolve) => {
+        stopLoading = () => resolve(null);
+      });
+      // Options that arrive after a cancel stay cached for the next run.
+      const loaded = await Promise.race([load(), stopped]);
+      stopLoading = null;
+      if (!loaded) {
+        return { ok: false, kind: "aborted", promptMs: 0 };
+      }
       if (!loaded.ok) {
         return {
           ok: false,
@@ -194,8 +206,9 @@ export function passkeyStep(
       }
       return { ok: true };
     },
-    /** Closes an open prompt (switching to another method). */
+    /** Closes an open prompt, or one about to open (switching to another method). */
     cancel: () => {
+      stopLoading?.();
       WebAuthnAbortService.cancelCeremony();
     },
   };

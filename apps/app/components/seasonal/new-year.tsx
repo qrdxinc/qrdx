@@ -1,13 +1,16 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useMemo, useRef } from "react";
 import { ringInYear } from "@/lib/seasonal";
 import {
   EDGE_GAP,
   type Grid,
   gutter,
   hangFrom,
-  standOn,
+  hangingColumn,
+  headerOf,
+  type Stand,
+  standingPlacer,
   usePageGrid,
 } from "./anchors";
 import type { AvoidRects } from "./cat";
@@ -15,16 +18,21 @@ import { RuleSnow, useKeepClear } from "./christmas";
 import { CHARACTER_BUTTON, seasonalCue } from "./cue";
 import { HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
-import { HeaderStage, SeasonStage } from "./site-characters";
+import { ClearOfHeader, HeaderStage, SeasonStage } from "./site-characters";
 import { balloonsGrid, Sprite, spriteHeight, spriteRatio } from "./sprite";
 
 // Widths at twice the sprites' grids (sprite.tsx), so every pixel is 2×2.
 const DISCO_WIDTH = 30;
+const DISCO_REST = 52;
 export const BOTTLE_WIDTH = 22;
 const BALLOONS_WIDTH = 56;
 /** Space between the knot and the first balloon, and the strings' drop. */
 const TIE = 6;
 const STRING = 12;
+
+/** The balloons' height over their knot: the year's balloons and strings. */
+const balloonsHeight = (year: number) =>
+  spriteHeight("balloons", BALLOONS_WIDTH, balloonsGrid(year)) + STRING;
 
 const FLECKS = [
   { id: "a", left: "-60%", top: "30%", dx: "-10px", dy: "14px" },
@@ -114,8 +122,8 @@ function Balloons({ knotX, knotY }: { knotX: number; knotY: number }) {
   const ref = useRef<HTMLButtonElement>(null);
   const year = ringInYear();
   const grid = balloonsGrid(year);
-  const height = spriteHeight("balloons", BALLOONS_WIDTH, grid);
-  const total = height + STRING;
+  const total = balloonsHeight(year);
+  const height = total - STRING;
   useEffect(() => {
     const balloons = ref.current;
     if (!balloons) return;
@@ -188,15 +196,35 @@ function Balloons({ knotX, knotY }: { knotX: number; knotY: number }) {
   );
 }
 
+/**
+ * Where the disco ball hangs from the header's rule in `grid` (the header's,
+ * or the page's seen as the header's), and the column it takes, which
+ * nothing on the page may stand in.
+ */
+function discoHang(grid: Grid) {
+  const top = grid.rules[0];
+  const x = hangFrom(grid, "left", DISCO_WIDTH);
+  if (x === null || top === undefined) return null;
+  return {
+    anchor: { x, y: top },
+    column: hangingColumn(
+      x,
+      top,
+      DISCO_WIDTH,
+      DISCO_REST + spriteHeight("discoball", DISCO_WIDTH),
+    ),
+  };
+}
+
 /** The disco ball, hanging from the header's rule in the left gutter. */
 function NewYearHeader({ layer, grid }: { layer: HTMLElement; grid: Grid }) {
-  const x = hangFrom(grid, "left", DISCO_WIDTH);
-  if (x === null) return null;
+  const disco = discoHang(grid);
+  if (!disco) return null;
   return (
     <HangingCharacter
       stage={layer}
-      anchor={{ x, y: grid.rules[0] ?? 0 }}
-      rest={52}
+      anchor={disco.anchor}
+      rest={DISCO_REST}
       sprite="discoball"
       width={DISCO_WIDTH}
       ratio={spriteRatio("discoball")}
@@ -226,28 +254,57 @@ function NewYearHeader({ layer, grid }: { layer: HTMLElement; grid: Grid }) {
   );
 }
 
-/** On the first row's rule: the champagne (left), the balloons tied to its mark (right). */
+/**
+ * Balloons tied to a rule's right corner mark: the mark is 7 px square on
+ * the rule, the knot on its top-right corner, the balloons above it.
+ */
+const tieOn: Stand = (grid, y, side, size) =>
+  side === "right" && gutter(grid, "right") >= 4 + size.width + EDGE_GAP
+    ? { x: grid.right + 4, y: y - size.height }
+    : null;
+
+/**
+ * On the first row's rule: the champagne (left), the balloons tied to its
+ * mark (right), clear of the disco ball's column and the line above (a
+ * piece whose rule is taken moves down its gutter, or across, or isn't
+ * shown; it hides while the page scrolls it through the stuck header's).
+ */
 function NewYearPage({ stage }: { stage: HTMLDivElement }) {
   const grid = usePageGrid(stage);
+  const columns = useMemo(() => {
+    const header = grid && headerOf(grid);
+    const disco = header && discoHang(header);
+    return disco ? [disco.column] : [];
+  }, [grid]);
   if (!grid) return null;
-  const first = grid.rules[0];
-  const bottle = standOn(grid, first, "left", {
-    width: BOTTLE_WIDTH,
-    height: spriteHeight("champagne", BOTTLE_WIDTH),
-  });
-  // The right corner mark is 7 px square on the rule: tied at its top-right.
-  const tied =
-    first !== undefined &&
-    gutter(grid, "right") >= 4 + TIE + BALLOONS_WIDTH + EDGE_GAP;
+  const place = standingPlacer(grid, columns);
+  const bottle = place(
+    { side: "left", rule: 0 },
+    { width: BOTTLE_WIDTH, height: spriteHeight("champagne", BOTTLE_WIDTH) },
+  );
+  const balloons = place(
+    { side: "right", rule: 0 },
+    { width: TIE + BALLOONS_WIDTH, height: balloonsHeight(ringInYear()) + 3 },
+    tieOn,
+  );
   return (
     <>
-      {bottle && first !== undefined && (
-        <>
-          <RuleSnow x={bottle.x} y={first} width={BOTTLE_WIDTH} />
+      {bottle && (
+        <ClearOfHeader stage={stage} grid={grid} columns={columns}>
+          <RuleSnow
+            x={bottle.x}
+            y={bottle.rule}
+            width={BOTTLE_WIDTH}
+            side={bottle.side}
+          />
           <Champagne style={{ left: bottle.x, top: bottle.y }} />
-        </>
+        </ClearOfHeader>
       )}
-      {tied && <Balloons knotX={grid.right + 4} knotY={first - 3} />}
+      {balloons && (
+        <ClearOfHeader stage={stage} grid={grid} columns={columns}>
+          <Balloons knotX={balloons.x} knotY={balloons.rule - 3} />
+        </ClearOfHeader>
+      )}
     </>
   );
 }

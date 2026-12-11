@@ -1,20 +1,32 @@
 "use client";
 
-import { type ReactNode, useCallback, useMemo, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import {
-  cellFor,
+  type Box,
+  cellsFor,
   EDGE_GAP,
   findHeader,
   fits,
   type Grid,
   gutter,
+  HANG_CLEAR,
+  hangingColumn,
+  headerOf,
+  meets,
   SIDE_GAP,
-  standOn,
+  standingPlacer,
   useHeaderGrid,
   usePageGrid,
 } from "./anchors";
-import { BatRoost, ROOST_WIDTH } from "./bats";
+import { BatRoost, ROOST_HEIGHT, ROOST_WIDTH } from "./bats";
 import { SittingCat } from "./cat";
 import { FloatGhost, type GhostPlacement } from "./ghost";
 import { cornerWebPoint, SpiderWeb } from "./glyphs";
@@ -28,7 +40,11 @@ const GHOST_DRIFT = 4;
 const GHOST_SLACK_Y = 24;
 const CAT_SIZE = 48;
 const SPIDER_WIDTH = 22;
+const SPIDER_REST = 64;
+/** How far the spider drops when the cursor comes near (rope.tsx). */
+const SPIDER_DROP = 30;
 const WEB_SIZE = 56;
+const NO_COLUMNS: readonly Box[] = [];
 
 /**
  * The layer every marketing season draws its standing pieces on: over the
@@ -82,6 +98,76 @@ export function HeaderStage({
 }
 
 /**
+ * A page piece, with the snow it stands in, kept out of the columns of what
+ * hangs from the sticky header (`columns`, in the page's coordinates where
+ * the header rests). Once the header sticks and the page scrolls under it,
+ * those columns move down the page with it: the piece is hidden while it
+ * would be in one.
+ */
+export function ClearOfHeader({
+  stage,
+  grid,
+  columns,
+  children,
+}: {
+  stage: HTMLElement;
+  grid: Grid;
+  columns: readonly Box[];
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const piece = ref.current;
+    const header = findHeader(stage.parentElement);
+    const rest = grid.header;
+    if (!(piece && header) || rest === undefined || columns.length === 0) {
+      return;
+    }
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const page = stage.getBoundingClientRect();
+      const shift = header.getBoundingClientRect().bottom - 1 - page.top - rest;
+      const moved = columns.map((column) => ({
+        ...column,
+        top: column.top + shift,
+        bottom: column.bottom + shift,
+      }));
+      const inside =
+        shift > 0.5 &&
+        [...piece.children].some((part) => {
+          const box = part.getBoundingClientRect();
+          const at = {
+            left: box.left - page.left,
+            top: box.top - page.top,
+            right: box.right - page.left,
+            bottom: box.bottom - page.top,
+          };
+          return moved.some((column) => meets(at, column));
+        });
+      piece.style.visibility = inside ? "hidden" : "";
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [stage, grid, columns]);
+  // No box of its own: its pieces stay placed in the stage.
+  return (
+    <div ref={ref} className="contents">
+      {children}
+    </div>
+  );
+}
+
+/**
  * A fine web fitted into the corner the header's rule makes with the
  * column's left side, in the left gutter (its spokes start at that corner).
  * Returns the web and the point on it a spider can hang from.
@@ -117,31 +203,68 @@ export function CornerWeb({
   );
 }
 
+/**
+ * What hangs from the header's rule in `grid` (the header's, or the page's
+ * seen as the header's): the web and its spider in the left gutter, the
+ * bats in the right, and the boxes they take, which nothing on the page may
+ * stand in (the spider's whole thread, dropped as far as it drops).
+ */
+function halloweenHangs(grid: Grid) {
+  const web = cornerWeb(grid);
+  const top = grid.rules[0];
+  const spider = web && fits(grid, "left", SPIDER_WIDTH) ? web.anchor : null;
+  const bats =
+    top !== undefined && fits(grid, "right", ROOST_WIDTH) ? top : null;
+  const columns: Box[] = [];
+  if (web) {
+    columns.push({
+      left: web.left,
+      top: web.top,
+      right: web.left + web.size,
+      bottom: web.top + web.size,
+    });
+  }
+  if (spider) {
+    columns.push(
+      hangingColumn(
+        spider.x,
+        spider.y,
+        SPIDER_WIDTH,
+        SPIDER_REST + SPIDER_DROP + spriteHeight("spider", SPIDER_WIDTH),
+      ),
+    );
+  }
+  if (bats !== null) {
+    columns.push({
+      left: grid.right + SIDE_GAP,
+      top: bats,
+      right: grid.right + SIDE_GAP + ROOST_WIDTH,
+      bottom: bats + ROOST_HEIGHT + HANG_CLEAR,
+    });
+  }
+  return { web, spider, bats, columns };
+}
+
 /** What hangs from the header's rule: the web, its spider, the bats. */
 function HalloweenHeader({ layer, grid }: { layer: HTMLElement; grid: Grid }) {
-  const web = cornerWeb(grid);
-  const top = grid.rules[0] ?? 0;
+  const { web, spider, bats } = halloweenHangs(grid);
   return (
     <>
-      {web && (
-        <>
-          <CornerWeb left={web.left} top={web.top} size={web.size} />
-          {fits(grid, "left", SPIDER_WIDTH) && (
-            <SpiderRope stage={layer} anchor={web.anchor} rest={64} />
-          )}
-        </>
+      {web && <CornerWeb left={web.left} top={web.top} size={web.size} />}
+      {spider && (
+        <SpiderRope stage={layer} anchor={spider} rest={SPIDER_REST} />
       )}
-      {fits(grid, "right", ROOST_WIDTH) && (
+      {bats !== null && (
         // Feet on the rule, beside the corner mark.
         <BatRoost
           stage={layer}
           roost={{
             x: grid.right + SIDE_GAP + ROOST_WIDTH,
-            y: top,
+            y: bats,
             minX: grid.right + SIDE_GAP,
             maxX: grid.width - EDGE_GAP,
-            minY: top + 4,
-            maxY: top + 220,
+            minY: bats + 4,
+            maxY: bats + 220,
           }}
         />
       )}
@@ -149,38 +272,68 @@ function HalloweenHeader({ layer, grid }: { layer: HTMLElement; grid: Grid }) {
   );
 }
 
-/** What stands on the page: the cat on the first row's rule, the ghost by it. */
+/**
+ * What's on the page: the cat sitting on the first row's rule, the ghost in
+ * a cell, both clear of what hangs from the header (the cat moves down its
+ * gutter, or across, or isn't shown; the ghost takes the next cell).
+ */
 function HalloweenPage({ stage }: { stage: HTMLDivElement }) {
   const grid = usePageGrid(stage);
-  const first = grid?.rules[0];
+  const plan = useMemo(() => {
+    if (!grid) return null;
+    const header = headerOf(grid);
+    const taken = header ? halloweenHangs(header).columns : [];
+    const cat = standingPlacer(grid, taken)(
+      { side: "right", rule: 0 },
+      { width: CAT_SIZE, height: spriteHeight("cat", CAT_SIZE) },
+    );
+    return { cat, columns: taken, taken: cat ? [...taken, cat.box] : taken };
+  }, [grid]);
+  const columns = plan?.columns ?? NO_COLUMNS;
   const ghostPlacement: GhostPlacement = useCallback(() => {
     // It haunts the left gutter of the first cell between two rules tall
-    // enough that no line crosses it as it drifts and flees.
-    if (!grid) return null;
+    // enough that no line crosses it as it drifts and flees, and clear of
+    // the spider's thread and the cat.
+    if (!(grid && plan)) return null;
     if (!fits(grid, "left", GHOST_SIZE + GHOST_DRIFT * 2)) return null;
     const height = GHOST_SIZE * spriteRatio("ghost");
-    const cell = cellFor(grid, height + GHOST_SLACK_Y * 2, 24);
-    if (!cell) return null;
-    return {
-      x: grid.left - SIDE_GAP - GHOST_DRIFT - GHOST_SIZE,
-      y: Math.round((cell.top + cell.bottom - height) / 2),
-      slackX: Math.max(0, grid.left - SIDE_GAP - GHOST_SIZE - EDGE_GAP * 2),
-      slackY: GHOST_SLACK_Y,
-    };
-  }, [grid]);
+    for (const cell of cellsFor(grid, height + GHOST_SLACK_Y * 2, 24)) {
+      const y = Math.round((cell.top + cell.bottom - height) / 2);
+      const haunt = {
+        left: 0,
+        top: y - GHOST_SLACK_Y,
+        right: grid.left,
+        bottom: y + height + GHOST_SLACK_Y,
+      };
+      if (plan.taken.some((box) => meets(haunt, box))) continue;
+      return {
+        x: grid.left - SIDE_GAP - GHOST_DRIFT - GHOST_SIZE,
+        y,
+        slackX: Math.max(0, grid.left - SIDE_GAP - GHOST_SIZE - EDGE_GAP * 2),
+        slackY: GHOST_SLACK_Y,
+      };
+    }
+    return null;
+  }, [grid, plan]);
   if (!grid) return null;
-  const cat = standOn(grid, first, "right", {
-    width: CAT_SIZE,
-    height: spriteHeight("cat", CAT_SIZE),
-  });
   return (
     <>
-      <FloatGhost
-        placement={ghostPlacement}
-        size={GHOST_SIZE}
-        drift={GHOST_DRIFT}
-      />
-      {cat && <SittingCat stage={stage} at={cat} size={CAT_SIZE} />}
+      <ClearOfHeader stage={stage} grid={grid} columns={columns}>
+        <FloatGhost
+          placement={ghostPlacement}
+          size={GHOST_SIZE}
+          drift={GHOST_DRIFT}
+        />
+      </ClearOfHeader>
+      {plan?.cat && (
+        <ClearOfHeader stage={stage} grid={grid} columns={columns}>
+          <SittingCat
+            stage={stage}
+            at={{ x: plan.cat.x, y: plan.cat.y }}
+            size={CAT_SIZE}
+          />
+        </ClearOfHeader>
+      )}
     </>
   );
 }
