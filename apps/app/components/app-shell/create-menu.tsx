@@ -71,7 +71,9 @@ export function CreateMenu() {
       className="qa-split"
       data-quiet={hasOwnPrimary(pathname, slug) || undefined}
     >
-      <Button aria-label={t("newDynamicQrCode")} onClick={() => create("code")}>
+      {/* Its name is its visible label (the label shows from 640 px; the
+          icon alone below keeps the same name). */}
+      <Button aria-label={t("newCode")} onClick={() => create("code")}>
         <Add aria-hidden />
         <span className="hidden sm:inline">{t("newCode")}</span>
       </Button>

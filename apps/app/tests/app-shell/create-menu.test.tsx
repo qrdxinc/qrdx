@@ -87,7 +87,7 @@ describe("the Create split button", () => {
   it("is the filled primary on Home, its two halves in one split", async () => {
     await render();
     expect(buttons().map((b) => b.getAttribute("aria-label"))).toEqual([
-      copy.newDynamicQrCode,
+      copy.newCode,
       copy.moreToCreate,
     ]);
     for (const button of buttons()) {
