@@ -14,6 +14,21 @@ import { SIGNED_OUT_PATH, takeSignOutIntent } from "./_lib/intent";
 type Step = "starting" | "confirm" | "signing-out" | "failed";
 
 /**
+ * Forgets the skeleton shapes this browser remembered
+ * (components/clean/skeleton.tsx), so the next person here doesn't get the
+ * last one's. The library loads only now: this page doesn't draw any.
+ */
+async function forgetSkeletonShapes() {
+  try {
+    const skeleton = await import("@/components/clean/skeleton");
+    skeleton.forgetSkeletonShapes();
+  } catch (error) {
+    // Signing out goes on; the shapes stay until the next sign-out.
+    console.error("Forgetting the skeleton shapes failed:", error);
+  }
+}
+
+/**
  * A calm step between the app and /sign-in, in the account pages' frame
  * (components/clean/account-frame.tsx). Opened from the
  * account menu it signs out straight away; opened any other way it asks
@@ -34,6 +49,7 @@ export function SignOutScreen() {
       if (error) throw error;
       track("sign_out");
       resetAnalytics();
+      await forgetSkeletonShapes();
       router.replace(SIGNED_OUT_PATH);
     } catch (error) {
       console.error("Sign-out failed:", error);
@@ -51,9 +67,15 @@ export function SignOutScreen() {
     }
     void authClient
       .getSession()
-      .then(({ data }) => {
-        if (data?.user) setStep("confirm");
-        else router.replace(SIGNED_OUT_PATH);
+      .then(async ({ data }) => {
+        if (data?.user) {
+          setStep("confirm");
+          return;
+        }
+        // Signed out already (elsewhere, or the session ended): what this
+        // browser remembers still belongs to whoever was here.
+        await forgetSkeletonShapes();
+        router.replace(SIGNED_OUT_PATH);
       })
       .catch((error) => {
         console.error("Session check failed:", error);
