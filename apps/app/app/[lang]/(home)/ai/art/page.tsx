@@ -13,7 +13,17 @@ import { LocaleLink } from "@/components/i18n/locale-link";
 import { AIArtComingSoon } from "@/components/sections/ai-art/ai-art-coming-soon";
 import { AIArtFAQ } from "@/components/sections/ai-art/ai-art-faq";
 import { AIArtStudio } from "@/components/sections/ai-art/ai-art-studio";
+import {
+  ArtCode,
+  ArtCodeSymbol,
+} from "@/components/sections/ai-art/art-code";
+import { ArtHowSteps } from "@/components/sections/ai-art/art-how-steps";
+import { ArtIdleStory } from "@/components/sections/ai-art/art-idle-story";
 import { ArtModeExamples } from "@/components/sections/ai-art/art-mode-examples";
+import {
+  ART_MODE_EXAMPLES_TEXT,
+  artModeExampleSrc,
+} from "@/components/sections/ai-art/art-mode-examples-data";
 import { ART_PLAYGROUND_HREF } from "@/components/sections/ai-art/config";
 import { AI_ART_PRESET_COUNT } from "@/components/sections/ai-art/preset-meta";
 import { VectorArtExamples } from "@/components/sections/ai-art/vector-art-examples";
@@ -62,26 +72,16 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 }
 
-/** The steps as one ruled row of cells, numbered. */
-function NumberedSteps({
-  steps,
-}: {
-  steps: { title: string; description: string }[];
-}) {
-  return (
-    <Row inner="hc-cells c3">
-      {steps.map((step, index) => (
-        <div className="hc-cell" key={step.title}>
-          <span aria-hidden className="qx-num">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <h3>{step.title}</h3>
-          <p>{step.description}</p>
-        </div>
-      ))}
-    </Row>
-  );
-}
+/** The idle example's pictures, from the scene and photo examples. */
+const IDLE_EXAMPLES = [
+  "lighthouse",
+  "photo-latte",
+  "painted-townhouses",
+  "zen-garden",
+] as const;
+
+/** The link the plain code holds, as a field shows it. */
+const ART_LINK = ART_MODE_EXAMPLES_TEXT.replace(/^https?:\/\//, "");
 
 type Translate = Awaited<ReturnType<typeof getTranslations<"aiArt">>>;
 
@@ -97,7 +97,6 @@ function VectorArtSection({
   return (
     <section aria-labelledby="vector-art">
       <SectionHead
-        eyebrow={t(lead ? "vectorEyebrowLead" : "vectorEyebrow")}
         id="vector-art"
         sub={t("vectorDescription")}
         title={t(lead ? "vectorTitleLead" : "vectorTitle")}
@@ -130,15 +129,30 @@ function VectorArtSection({
 
 export default async function AIArtPage() {
   const locale = await requireLocale();
-  const [t, sections, content] = await Promise.all([
+  const [t, sections, examples, content] = await Promise.all([
     getTranslations({ locale, namespace: "aiArt" }),
     getTranslations({ locale, namespace: "sections" }),
+    getTranslations({ locale, namespace: "aiArt.artModes.examples" }),
     localizeContent({ steps: STEPS, vectorSteps: VECTOR_STEPS }, locale),
   ]);
+  const idle = (
+    <ArtIdleStory
+      code={<ArtCode />}
+      examples={IDLE_EXAMPLES.map((id) => ({
+        id,
+        src: artModeExampleSrc(id),
+        caption: examples(`caption.${id}`),
+      }))}
+      labels={{
+        example: t("aiArtResult.idleExample"),
+        scans: t("aiArtResult.idleScans"),
+        label: t("aiArtResult.idleLabel"),
+      }}
+    />
+  );
   return (
     <main className="flex w-full flex-col">
       <PageHero
-        eyebrow={t("eyebrow")}
         lede={
           isArtConfigured
             ? t("intro", {
@@ -167,10 +181,12 @@ export default async function AIArtPage() {
 
       {isArtConfigured ? (
         <>
+          {/* The plain code every example was painted from, once. */}
+          <ArtCodeSymbol />
           {/* The studio itself, on the stage. */}
           <Row aria-label={sections("tool")} as="section" inner="hc-stage">
             <ClientMessages namespaces={AI_ART_STUDIO_NAMESPACES}>
-              <AIArtStudio allowances={ALLOWANCES} configured />
+              <AIArtStudio allowances={ALLOWANCES} configured idle={idle} />
             </ClientMessages>
           </Row>
           <Band />
@@ -181,12 +197,16 @@ export default async function AIArtPage() {
           </ClientMessages>
           <Band />
           <section aria-labelledby="how-it-works">
-            <SectionHead
-              eyebrow={sections("howItWorks")}
-              id="how-it-works"
-              title={t("howTitle")}
-            />
-            <NumberedSteps steps={content.steps} />
+            <SectionHead id="how-it-works" title={t("howTitle")} />
+            <Row>
+              <ArtHowSteps
+                art={artModeExampleSrc("lighthouse")}
+                code={<ArtCode />}
+                decoded={t("howDecoded", { link: ART_LINK })}
+                link={ART_LINK}
+                steps={content.steps}
+              />
+            </Row>
           </section>
           <Band />
           <AIArtFAQ allowances={ALLOWANCES} />

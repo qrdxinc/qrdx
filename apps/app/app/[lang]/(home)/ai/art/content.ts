@@ -17,16 +17,16 @@ export const STEPS = [
   {
     title: "A plain QR code",
     description:
-      "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+      "QRdx draws your link as a black-and-white code with the highest error correction (H) and a wide quiet zone.",
   },
   {
     title: `Repainted by ${ART_MODEL_MAKER}`,
-    description: `${ART_MODEL_LABEL} repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.`,
+    description: `${ART_MODEL_LABEL} repaints it as your scene, keeping the module grid, corner eyes and quiet zone. QR visibility sets the balance.`,
   },
   {
     title: "Verified to scan",
     description:
-      "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+      "QRdx decodes every image. One that doesn't scan is strengthened, and nothing that fails is delivered or charged.",
   },
 ];
 

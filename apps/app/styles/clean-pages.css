@@ -897,6 +897,184 @@
   }
 }
 
+/* the tag in sentence case (Scene, Photo): no uppercase labels on the public pages */
+.qx-clean .qx-art-pic .qx-tag {
+  font: 400 11.5px / 1 var(--hc-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* the plain code a picture was painted from, wiped across it in turn (art-peeks.tsx) or under a fine pointer */
+.qx-clean .qx-art-peek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 600ms var(--qx-sweep);
+}
+[dir="rtl"] .qx-clean .qx-art-peek {
+  clip-path: inset(0 0 0 100%);
+}
+.qx-clean .qx-art-grid > li[data-peek] .qx-art-peek {
+  clip-path: inset(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-art-grid > li:hover .qx-art-peek {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean .qx-art-peek {
+    transition: none;
+  }
+}
+/* drawn once for the page and <use>d: takes no room */
+.qx-clean .qx-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* the studio's result square before the visitor starts (art-idle-story.tsx) */
+.qx-clean .qx-art-idle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+.qx-clean .qx-art-idle-code {
+  width: 78%;
+}
+.qx-clean .qx-art-idle-code svg,
+.qx-clean .qx-ahow-code svg,
+.qx-clean .qx-ahow-stack svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.qx-clean .qx-art-idle-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qx-clean .qx-art-idle-tag {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font-size: 12px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-art-idle-foot {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qx-clean .qx-art-idle-foot > .qx-swap {
+  min-width: 0;
+  padding: 5px 9px;
+  background: rgb(255 255 255 / 0.92);
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--hc-ink2);
+}
+.qx-clean .qx-art-idle-foot > .qx-chip {
+  flex: none;
+  align-self: auto;
+}
+
+/* "How AI QR art works": the pictures under each step (art-how-steps.tsx) */
+.qx-clean .qx-ahow-pic {
+  min-height: 230px;
+  align-items: center;
+}
+.qx-clean .qx-ahow-pic .qx-msteps-line {
+  align-self: stretch;
+}
+.qx-clean .qx-ahow-code {
+  width: 132px;
+  border: 1px solid var(--hc-line);
+}
+.qx-clean .qx-ahow-stack,
+.qx-clean .qx-ahow-read {
+  position: relative;
+  width: 190px;
+  aspect-ratio: 1;
+  border: 1px solid var(--hc-line);
+  background: #fff;
+}
+.qx-clean .qx-ahow-stack img,
+.qx-clean .qx-ahow-read img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* a phone camera's four corner brackets, closing on the picture as it reads */
+.qx-clean .qx-ahow-read > i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid #fff;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.5));
+  transition: transform 400ms var(--ease-out);
+}
+.qx-clean .qx-ahow-read > i:nth-of-type(1) {
+  top: 10px;
+  left: 10px;
+  border-width: 3px 0 0 3px;
+  transform: translate(-8px, -8px);
+}
+.qx-clean .qx-ahow-read > i:nth-of-type(2) {
+  top: 10px;
+  right: 10px;
+  border-width: 3px 3px 0 0;
+  transform: translate(8px, -8px);
+}
+.qx-clean .qx-ahow-read > i:nth-of-type(3) {
+  bottom: 10px;
+  left: 10px;
+  border-width: 0 0 3px 3px;
+  transform: translate(-8px, 8px);
+}
+.qx-clean .qx-ahow-read > i:nth-of-type(4) {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 3px 3px 0;
+  transform: translate(8px, 8px);
+}
+.qx-clean .qx-ahow-read[data-on="true"] > i {
+  transform: none;
+}
+.qx-clean .qx-ahow-read .qx-chip {
+  position: absolute;
+  bottom: -14px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+}
+[dir="rtl"] .qx-clean .qx-ahow-read .qx-chip {
+  translate: 50% 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean .qx-ahow-read > i {
+    transition: none;
+  }
+}
+
 /* ---------- a form beside its notes (app/(app)/(home)/report-abuse, affiliates) ---------- */
 .qx-clean .qx-split-form {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
