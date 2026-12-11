@@ -9371,9 +9371,7 @@
         "importCodes": "Import codes",
         "openTheEditor": "Open the editor",
         "newDynamicQrCode": "New dynamic QR code",
-        "moreToCreate": "More to create",
-        "newPage": "New page",
-        "newBarcode": "New barcode"
+        "moreToCreate": "More to create"
       },
       "helpMenu": {
         "helpValueNewUpdates": "Help, {value} new updates",

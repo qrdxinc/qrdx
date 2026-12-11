@@ -27,48 +27,34 @@ import {
   useWorkspaceHref,
 } from "@/components/workspace-provider";
 import { workspaceHref } from "@/lib/workspace-paths";
-import { type CreateKind, useCreate } from "./create-actions";
+import { useCreate } from "./create-actions";
 import { isSettingsPath } from "./nav-config";
 
-/** What the main half makes: a page in Pages & forms, a barcode among the barcodes, else a dynamic code. */
-export function mainCreateKind(
+/**
+ * Pages whose own filled button leads (a page's, barcode's or theme's "New
+ * …", which carry their own limit checks, or one thing's own Edit or Save):
+ * one code's, page's or barcode's page, and the pages, barcodes and themes
+ * lists. Create steps back to a hairline there.
+ */
+export function hasOwnPrimary(
   pathname: string | null,
   slug: string | null,
-): Extract<CreateKind, "code" | "page" | "barcode"> {
-  if (!(pathname && slug)) return "code";
-  const at = (path: string) => {
-    const base = workspaceHref(slug, path);
-    return pathname === base || pathname.startsWith(`${base}/`);
-  };
-  if (at("/pages")) return "page";
-  if (at("/barcodes")) return "barcode";
-  return "code";
-}
-
-/**
- * One code, page or barcode's own page, where that thing's main action
- * (Edit link, Save) is the screen's filled button and Create steps back.
- */
-export function isDetailPath(pathname: string | null, slug: string | null) {
+): boolean {
   if (!(pathname && slug)) return false;
   const rest = pathname.slice(workspaceHref(slug).length);
-  const match = /^\/(codes|pages|barcodes)\/([^/]+)/.exec(rest);
-  if (!match) return false;
-  const [, area, id] = match;
-  if (area === "codes") return id !== "import" && id !== "keep";
-  if (area === "barcodes") return id !== "new";
-  return true;
+  if (/^\/(pages|barcodes|themes)(\/|$)/.test(rest)) return true;
+  const code = /^\/codes\/([^/]+)/.exec(rest)?.[1];
+  return code !== undefined && code !== "import" && code !== "keep";
 }
 
 /**
- * The app's one "make something" entry point and, on a list or Home, the
- * screen's one primary action: a blue split button at the end of the top
- * bar (styles/clean-calm.css .qa-split). The main half makes what the area
- * is about (a page in Pages & forms, a barcode among the barcodes, else a
- * dynamic code); the arrow lists everything. Page heads don't repeat it. On
- * one code's (page's, barcode's) own page it turns outlined, so that
- * thing's own action leads; settings pages have their own primary (Save),
- * so it stays out of them.
+ * The app's one "make something" entry point: a split button at the end of
+ * the top bar (styles/clean-calm.css .qa-split). The main half starts a
+ * dynamic code; the arrow lists everything. On Home, the codes list,
+ * analytics and files it is the screen's one filled button and page heads
+ * don't repeat it; where a page's own button leads (hasOwnPrimary) it is
+ * outlined; settings pages have their own primary (Save), so it stays out
+ * of them.
  */
 export function CreateMenu() {
   const t = useTranslations("app.shell.createMenu");
@@ -79,25 +65,18 @@ export function CreateMenu() {
   // Viewers and billing members can't create anything in the workspace.
   const canWrite = useCan("content.write");
   if (!canWrite || (pathname && isSettingsPath(pathname))) return null;
-  const main = mainCreateKind(pathname, slug);
-  const mainLabel =
-    main === "page"
-      ? t("newPage")
-      : main === "barcode"
-        ? t("newBarcode")
-        : t("newCode");
 
   return (
     <div
       className="qa-split"
-      data-quiet={isDetailPath(pathname, slug) || undefined}
+      data-quiet={hasOwnPrimary(pathname, slug) || undefined}
     >
       <Button
-        aria-label={main === "code" ? t("newDynamicQrCode") : mainLabel}
-        onClick={() => create(main)}
+        aria-label={t("newDynamicQrCode")}
+        onClick={() => create("code")}
       >
         <Add aria-hidden />
-        <span className="hidden sm:inline">{mainLabel}</span>
+        <span className="hidden sm:inline">{t("newCode")}</span>
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

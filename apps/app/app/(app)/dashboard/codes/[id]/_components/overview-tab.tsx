@@ -162,8 +162,10 @@ export async function OverviewTabView({
       {/* NFC (feat/nfc) */}
       {nfc}
       <PageSection title={t("options")}>
+        {/* One panel of rows, like settings (styles/clean-calm.css .qc-opts):
+            what each option does on the left, its plan or tick at the right. */}
         <CodeOptionGrid
-          className="xl:grid-cols-3"
+          className="qc-opts gap-0 sm:grid-cols-1"
           hrefs={hrefs}
           kind={kind}
           plans={plans}

@@ -640,3 +640,32 @@
   font-size: 24px;
   line-height: 1;
 }
+
+/* A code's Options on its Overview: one panel of rows (label and line, the plan tag at the right). */
+.qa-calm .qc-opts {
+  border: 1px solid var(--qc-panel-line);
+  background: var(--qc-panel);
+}
+.qa-calm .qc-opts > li + li {
+  border-top: 1px solid var(--qc-div);
+}
+.qa-calm .qc-opts > li > :is(a, button) {
+  padding: 12px 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qa-calm .qc-opts > li > :is(a, button):hover {
+    background: var(--qc-hov);
+  }
+}
+
+/* =================== the page's width =================== */
+
+/* The content column stays a comfortable width at any screen, aligned to the side column (not centred in what's
+   left): lists and analytics up to 1,120 px; Home, one code's page and settings narrower (1,040). */
+.qa-calm .qa-page > .qa-in {
+  max-width: 1120px;
+  margin-inline: 0;
+}
+.qa-calm .qa-page > .qa-in:has(.qc-home, .qc-code, .qs, .qs-set) {
+  max-width: 1040px;
+}

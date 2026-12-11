@@ -10,14 +10,21 @@ import { useCan } from "@/components/workspace-provider";
  * New barcode, on the Barcodes page: the same modal as Barcode in the top
  * bar's Create menu. `short` says "New" on phones (the header).
  */
-export function NewBarcodeButton({ short }: { short?: boolean }) {
+export function NewBarcodeButton({
+  short,
+  variant,
+}: {
+  short?: boolean;
+  /** "outline" where the page head's own New barcode is already the filled one */
+  variant?: "outline";
+}) {
   const t = useTranslations("app.dashboard.barcodes.barcodesHeader");
   const create = useCreate();
   // Viewers and billing members don't create barcodes (lib/permissions.ts).
   const canWrite = useCan("content.write");
   if (!canWrite) return null;
   return (
-    <Button onClick={() => create("barcode")}>
+    <Button onClick={() => create("barcode")} variant={variant}>
       <Add aria-hidden />
       {short ? (
         <>
