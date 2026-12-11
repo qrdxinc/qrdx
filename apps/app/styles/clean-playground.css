@@ -310,12 +310,43 @@ html.dark .qx-pg-root {
   svg {
   color: var(--hc-blue);
 }
-/* The account's avatar (a menu trigger that isn't a design-system button) */
-.qx-pg-root .qx-pg-top-end > button:not([data-slot]) {
+/* The account's avatar: a person's picture is a circle, and so are its frame, hover and focus ring (the cell
+   around it keeps the bar's layout). data-avatar is the shared hook; .qa-me is the account menu's own class. */
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  :is(
+    [data-slot="button"],
+    [data-slot="dropdown-menu-trigger"],
+    button
+  ):is(.qa-me, [data-avatar]) {
   display: grid;
   place-items: center;
   width: 36px;
+  min-width: 36px;
   height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  :is([data-slot="button"], button):is(.qa-me, [data-avatar])
+  > * {
+  border-radius: 999px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    .qx-pg-top
+    :is([data-slot="button"], button):is(.qa-me, [data-avatar]):hover {
+    background: var(--hc-bg3);
+  }
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  .qx-pg-top
+  :is([data-slot="button"], button):is(.qa-me, [data-avatar]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--hc-blue);
 }
 
 /* 768–1179 px: Save, Share and More keep their icons only (names stay as tooltips and labels) */
@@ -459,8 +490,8 @@ html.dark .qx-pg-root {
 /* A step: its heading, its parts 24 px apart, and the way on at the foot */
 .qx-pg-root .qx-pg-step {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  min-height: 100%;
   animation: qx-pg-fade 180ms var(--ease-out);
 }
 .qx-pg-root .qx-pg-step-body {
@@ -478,9 +509,13 @@ html.dark .qx-pg-root {
 }
 .qx-pg-root .qx-pg-h-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+.qx-pg-root .qx-pg-h-row .qx-pg-h {
+  flex-shrink: 0;
 }
 .qx-pg-root .qx-pg-sub {
   margin: 0 0 4px;
@@ -769,6 +804,9 @@ html.dark .qx-pg-root {
 .qx-pg-root .qx-pg-g + .qx-pg-g {
   box-shadow: inset 0 1px 0 var(--hc-line);
 }
+.qx-pg-root .qx-pg-g {
+  scroll-margin-top: 8px;
+}
 .qx-pg-root .qx-pg-g h3 {
   margin: 0;
 }
@@ -940,13 +978,20 @@ html.dark .qx-pg-root {
   overflow: hidden;
   background: var(--pg-stage);
 }
+/* The code and its line, centred together; what it opens across the top */
 .qx-pg-root .qx-pg-canvas {
+  position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   height: 100%;
   min-height: 0;
+  padding-top: 48px;
 }
 .qx-pg-root .qx-pg-ctop {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -998,7 +1043,7 @@ html.dark .qx-pg-root {
 }
 .qx-pg-root .qx-pg-stage {
   position: relative;
-  flex: 1;
+  flex: 0 1 calc(var(--pg-code-max) + 32px);
   min-height: 0;
 }
 .qx-pg-root .qx-pg-stage-in {
@@ -1177,8 +1222,10 @@ html.dark .qx-pg-root {
     font-size: 19px;
     line-height: 24px;
   }
+  /* Room for the step: the way on comes after its fields, not pinned over them */
   .qx-pg-root .qx-pg-foot {
-    padding: 12px 16px;
+    position: static;
+    padding: 12px 16px 16px;
   }
   .qx-pg-root .qx-pg-type {
     height: 64px;

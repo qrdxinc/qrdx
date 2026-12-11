@@ -13,7 +13,15 @@ import {
 import { useTranslations } from "next-intl";
 import { type ColorConfig, getColorString } from "qrdx";
 import type * as React from "react";
-import { lazy, Suspense, useEffect, useId, useMemo, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useAvailability } from "@/components/availability-provider";
 import { AnimatedBot } from "@/components/editor/ai/animated-bot";
 import { ChatInterface } from "@/components/editor/ai/chat-interface";
@@ -283,8 +291,27 @@ function Group({
   children: React.ReactNode;
 }) {
   const bodyId = useId();
+  const ref = useRef<HTMLElement>(null);
+  const wasOpen = useRef(open);
+  // Opened from its row: bring the row to the top so its controls show
+  useEffect(() => {
+    if (open && !wasOpen.current) {
+      ref.current?.scrollIntoView({
+        block: "start",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+    }
+    wasOpen.current = open;
+  }, [open]);
   return (
-    <section className="qx-pg-g" data-group={id} data-open={open || null}>
+    <section
+      className="qx-pg-g"
+      data-group={id}
+      data-open={open || null}
+      ref={ref}
+    >
       <h3>
         <button
           aria-controls={bodyId}

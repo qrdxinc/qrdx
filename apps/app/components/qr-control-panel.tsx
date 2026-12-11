@@ -22,9 +22,10 @@ interface ThemeControlPanelProps {
   onChange: (styles: QRStyle) => void;
 }
 
-// Radix renders the viewport child as a table, which lets long rows widen it.
+// Radix renders the viewport child as a table, which lets long rows widen
+// it; a column at least the panel's height keeps a step's way on at its foot.
 const scrollAreaClass =
-  "qx-pg-scroll h-full [&_[data-slot=scroll-area-viewport]>div]:!block";
+  "qx-pg-scroll h-full [&_[data-slot=scroll-area-viewport]>div]:!flex [&_[data-slot=scroll-area-viewport]>div]:min-h-full [&_[data-slot=scroll-area-viewport]>div]:flex-col";
 
 /**
  * The panel: the three moves at the top (Content, Design, Download), the
